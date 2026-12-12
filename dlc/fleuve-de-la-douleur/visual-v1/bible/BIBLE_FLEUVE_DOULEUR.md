@@ -6,16 +6,16 @@ Profils humains et créatures natifs, lieux, props et placements, équipements, 
 
 ## État de production
 
-**279 fiches**, **108 PNG runtime**, **8 illustrations de production**, **167 fiches sans image du sujet**, **166 fiches sans aucune image**, **47 salles**, **64 connexions**, **113 familles de props**, **547 placements** et **118 détails de phase**.
+**279 fiches**, **116 PNG runtime**, **16 illustrations de production**, **151 fiches sans image du sujet**, **150 fiches sans aucune image**, **47 salles**, **64 connexions**, **113 familles de props**, **547 placements** et **118 détails de phase**.
 
 Définition, génération, intégration et validations restent distinctes. Les illustrations de production servent à la bible ; leur présence ne modifie pas l’intégration en jeu. Aucun statut de fidélité 1:1 n’est certifié.
 
 | Domaine | Fiches | Avec PNG runtime | Avec illustration de production | Sujet illustré en production | Sans image du sujet | Sans aucune image |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Personnages et créatures | 45 | 28 | 1 | 1 | 16 | 16 |
-| Lieux | 52 | 0 | 3 | 2 | 50 | 49 |
+| Lieux | 52 | 0 | 11 | 10 | 42 | 41 |
 | Armes et équipements | 27 | 15 | 0 | 0 | 12 | 12 |
-| Props et mobilier | 112 | 61 | 1 | 1 | 50 | 50 |
+| Props et mobilier | 112 | 69 | 1 | 1 | 42 | 42 |
 | Véhicules | 5 | 0 | 1 | 1 | 4 | 4 |
 | Vaisseaux | 5 | 0 | 1 | 1 | 4 | 4 |
 | Terrains et matériaux | 31 | 0 | 1 | 1 | 30 | 30 |
@@ -1667,7 +1667,31 @@ Périmètre, niveau 0. Repère : Tour de contrôle et feux d’approche.
 
 **PNG runtime :** Aucun PNG runtime individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Aire d’atterrissage — Feux d’approche sous l’averse
+
+![Aire d’atterrissage — Feux d’approche sous l’averse](production/pad-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-pad-study-v1` ; 1672 × 941 ; 2996457 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu. (S1).
+
+**Interprétations :**
+
+- Le balisage orange se reflète dans l’aire détrempée. Le touret et la rambarde guident le regard vers les bâtiments bas.
+- Repère du modèle du jeu (pad) — Tour de contrôle et feux d’approche.
+
+**Chronologie :** Colonie en 2179, étude d’ambiance sans attribution à une scène précise.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- La tour de contrôle du jeu se confond ici avec les autres bâtiments. Les feux marquent une direction sans fixer les distances de la piste.
+- Image de production en une seule couche. Les collisions, les seuils et la parallaxe restent ceux du jeu.
 
 **À compléter :**
 
@@ -1709,7 +1733,31 @@ Accueil, niveau 0. Repère : Double porte pressurisée, douche de décontaminati
 
 **PNG runtime :** Aucun PNG runtime individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Sas des arrivants — Le seuil de décontamination
+
+![Sas des arrivants — Le seuil de décontamination](production/airlock-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-airlock-study-v1` ; 1672 × 941 ; 2852622 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu. (S1).
+
+**Interprétations :**
+
+- Trois douches longent le couloir. Le tuyau rouge et le cylindre vert balisent le passage vers les deux battants du fond.
+- Repère du modèle du jeu (airlock) — Double porte pressurisée, douche de décontamination.
+
+**Chronologie :** Colonie en 2179, étude d’ambiance sans attribution à une scène précise.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Le cadre du premier seuil reste partiellement hors champ. Les traces de pas et la rigole jaune sont des choix de mise en scène.
+- Image de production en une seule couche. Les collisions, les seuils et la parallaxe restent ceux du jeu.
 
 **À compléter :**
 
@@ -1752,7 +1800,31 @@ Accueil, niveau 0. Repère : Signalétique des blocs, galerie vitrée.
 
 **PNG runtime :** Aucun PNG runtime individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Coursive centrale — La galerie vitrée
+
+![Coursive centrale — La galerie vitrée](production/concourse-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-concourse-study-v1` ; 1672 × 941 ; 2959599 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu. (S1).
+
+**Interprétations :**
+
+- Les bancs et les baies suivent la coursive jusqu’au seuil éclairé. Deux distributeurs jouxtent le panneau des annonces sur le mur opposé.
+- Repère du modèle du jeu (concourse) — Signalétique des blocs, galerie vitrée.
+
+**Chronologie :** Colonie en 2179, étude d’ambiance sans attribution à une scène précise.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Le panneau suggère des avis sans reproduire la signalétique des blocs du jeu. Le tracé précis des embranchements reste à définir.
+- Image de production en une seule couche. Les collisions, les seuils et la parallaxe restent ceux du jeu.
 
 **À compléter :**
 
@@ -1976,7 +2048,31 @@ Habitat, niveau 0. Repère : Tables, cuisine et distributeurs.
 
 **PNG runtime :** Aucun PNG runtime individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Réfectoire — Devant le passe-plat
+
+![Réfectoire — Devant le passe-plat](production/mess-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-mess-study-v1` ; 1672 × 941 ; 2534315 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu. (S1).
+
+**Interprétations :**
+
+- Le plateau et la tasse du premier plan prolongent la rangée de tables jusqu’à la cuisine. La hotte domine le comptoir sous un éclairage plus chaud.
+- Repère du modèle du jeu (mess) — Tables, cuisine et distributeurs.
+
+**Chronologie :** Colonie en 2179, étude d’ambiance sans attribution à une scène précise.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Le distributeur, la vaisselle émaillée et la vue par le hublot donnent une échelle d’ambiance. Les bâtiments au loin sont imaginés.
+- Image de production en une seule couche. Les collisions, les seuils et la parallaxe restent ceux du jeu.
 
 **À compléter :**
 
@@ -2225,7 +2321,31 @@ Recherche, niveau 1. Repère : Bandes de données et baie réseau.
 
 **PNG runtime :** Aucun PNG runtime individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Salle des archives — Entre les bandes magnétiques
+
+![Salle des archives — Entre les bandes magnétiques](production/records-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-records-study-v1` ; 1672 × 941 ; 2691436 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu. (S1).
+
+**Interprétations :**
+
+- Un lecteur à deux bobines borde l’allée de rangement. Un tiroir ouvert mène le regard vers le poste à écran vert sous les lampes ambrées.
+- Repère du modèle du jeu (records) — Bandes de données et baie réseau.
+
+**Chronologie :** Colonie en 2179, étude d’ambiance sans attribution à une scène précise.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les étiquettes et les écrans ne donnent aucun indice de jeu. Le câblage et la baie réseau restent partiellement hors champ.
+- Image de production en une seule couche. Les collisions, les seuils et la parallaxe restent ceux du jeu.
 
 **À compléter :**
 
@@ -2268,7 +2388,31 @@ Logistique, niveau 0. Repère : Tracteur de prospection sur sa voie de service.
 
 **PNG runtime :** Aucun PNG runtime individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Garage des prospecteurs — Sous le pont roulant
+
+![Garage des prospecteurs — Sous le pont roulant](production/garage-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-garage-study-v1` ; 1672 × 941 ; 2833942 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu. (S1).
+
+**Interprétations :**
+
+- Un palan jaune descend au-dessus de la voie de service. Les pneus de rechange, l’escalier et l’établi occupent le mur de droite.
+- Repère du modèle du jeu (garage) — Tracteur de prospection sur sa voie de service.
+
+**Chronologie :** Colonie en 2179, étude d’ambiance sans attribution à une scène précise.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Le tracteur de prospection reste hors champ. Cette étude ne documente ni sa silhouette ni son gabarit.
+- Image de production en une seule couche. Les collisions, les seuils et la parallaxe restent ceux du jeu.
 
 **À compléter :**
 
@@ -2446,7 +2590,31 @@ Maintenance, niveau -1. Repère : Collecteurs, vannes et caniveaux protégés.
 
 **PNG runtime :** Aucun PNG runtime individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Station de pompage — La passerelle des collecteurs
+
+![Station de pompage — La passerelle des collecteurs](production/pump-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-pump-study-v1` ; 1672 × 941 ; 2844531 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu. (S1).
+
+**Interprétations :**
+
+- Le manomètre et les volants rouges précèdent les moteurs bleus, les cuves et les grilles de drainage.
+- Repère du modèle du jeu (pump) — Collecteurs, vannes et caniveaux protégés.
+
+**Chronologie :** Colonie en 2179, étude d’ambiance sans attribution à une scène précise.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- La perspective sépare la passerelle du sol humide. Les raccords et le nombre de cuves constituent une proposition de décor.
+- Image de production en une seule couche. Les collisions, les seuils et la parallaxe restent ceux du jeu.
 
 **À compléter :**
 
@@ -3143,7 +3311,31 @@ Habitat, niveau 0. Repère : Machines, linge abandonné et évier de service.
 
 **PNG runtime :** Aucun PNG runtime individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Buanderie — Une machine entrouverte
+
+![Buanderie — Une machine entrouverte](production/wash-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-wash-study-v1` ; 1672 × 941 ; 2854610 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu. (S1).
+
+**Interprétations :**
+
+- Le linge plié remplit le chariot devant les machines. L’évier se trouve sous le miroir, à côté du dévidoir rouge.
+- Repère du modèle du jeu (wash) — Machines, linge abandonné et évier de service.
+
+**Chronologie :** Colonie en 2179, étude d’ambiance sans attribution à une scène précise.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Le linge resté dans la machine ouverte suggère une tâche interrompue. La disposition des arrivées d’eau et le revêtement du sol sont interprétés.
+- Image de production en une seule couche. Les collisions, les seuils et la parallaxe restent ceux du jeu.
 
 **À compléter :**
 
@@ -4933,7 +5125,7 @@ Guide la circulation d’un espace industriel ou extérieur. 5 placement(s) de b
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Barrière de balisage à six bandes obliques, sur deux pieds métalliques sans socle. Le panneau est un peu plus étroit que le tracé de départ. Matières interprétées à partir des références Canvas du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -4941,17 +5133,16 @@ Guide la circulation d’un espace industriel ou extérieur. 5 placement(s) de b
 
 **Localisation :** Aire d’atterrissage ; Piste du plateau ; Plateau des relevés ; Accès au processeur un ; Terrasse des antennes
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-62,"right":60,"top":-68,"bottom":0,"width":122,"height":68,"centerX":-1,"mountHeight":0},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-barrier](../assets/prop-barrier.png) — 1680 × 936, pose static, ancre 839.5/835
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -5203,7 +5394,7 @@ Plaque technique fixée dans sa paroi. 5 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Plaque à quatre nervures claires de longueurs alternées. Des boulons apparents soulignent les angles du cadre vert. Matières interprétées à partir des références Canvas du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -5211,17 +5402,16 @@ Plaque technique fixée dans sa paroi. 5 placement(s) de base.
 
 **Localisation :** Conduits de l’habitat ; Conduits de l’infirmerie ; Conduits des prospecteurs ; Cache des conduits ; Renfoncement des câbles
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-36,"right":36,"top":-148,"bottom":-99,"width":72,"height":49,"centerX":0,"mountHeight":99},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-bolt-panel](../assets/prop-bolt-panel.png) — 1520 × 1035, pose static, ancre 759.5/893
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -5533,7 +5723,7 @@ Levage nécessitant support et charge cohérents. 4 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Palan suspendu à une seule chaîne terminée par un demi-anneau à droite. Le boîtier est plus étroit et le nombre de maillons diffère du modèle. Matières interprétées à partir des références Canvas du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -5541,17 +5731,16 @@ Levage nécessitant support et charge cohérents. 4 placement(s) de base.
 
 **Localisation :** Garage des prospecteurs ; Monte-charge du processeur ; Hangar scientifique ; Atelier de manutention
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-25,"right":25,"top":-225,"bottom":-41,"width":50,"height":184,"centerX":0,"mountHeight":41},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-chain-hoist](../assets/prop-chain-hoist.png) — 723 × 2176, pose static, ancre 361.5/2093
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -5942,7 +6131,7 @@ Raccord aligné sur les volumes de ventilation. 4 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Raccord de ventilation à onze montants vert sombre. Les fermoirs latéraux et les rivets sont interprétés. Matières interprétées à partir des références Canvas du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -5950,17 +6139,16 @@ Raccord aligné sur les volumes de ventilation. 4 placement(s) de base.
 
 **Localisation :** Conduits de l’habitat ; Conduits de l’infirmerie ; Conduits des prospecteurs ; Renfoncement des câbles
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-66,"right":66,"top":-175,"bottom":-123,"width":132,"height":52,"centerX":0,"mountHeight":123},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-duct-junction](../assets/prop-duct-junction.png) — 1999 × 787, pose static, ancre 999.5/704
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -6767,7 +6955,7 @@ Extraction au-dessus de la cuisson. 2 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Hotte à onze lamelles, filtre métallique et deux attaches couleur laiton. La largeur reste celle du modèle, la hauteur visible est réduite. Matières interprétées à partir des références Canvas du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -6775,17 +6963,16 @@ Extraction au-dessus de la cuisson. 2 placement(s) de base.
 
 **Localisation :** Réfectoire ; Office de la cuisine
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-66,"right":66,"top":-175,"bottom":-123,"width":132,"height":52,"centerX":0,"mountHeight":123},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-kitchen-hood](../assets/prop-kitchen-hood.png) — 1999 × 787, pose static, ancre 999.5/691
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -7634,7 +7821,7 @@ Changement de direction raccordé aux tronçons. 9 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Coude de tuyauterie tourné vers le bas à droite. Les deux colliers du modèle sont présents, avec une bordure rivetée ajoutée. Matières interprétées à partir des références Canvas du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -7642,17 +7829,16 @@ Changement de direction raccordé aux tronçons. 9 placement(s) de base.
 
 **Localisation :** Coursive centrale ; Coursive résidentielle ; Distribution électrique ; Station de pompage ; Galerie technique ; Processeur six ; Soubassements envahis ; Galerie du refroidissement ; Dérivation des eaux grises
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-60,"right":52,"top":-145,"bottom":-24,"width":112,"height":121,"centerX":-4,"mountHeight":24},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-pipe-elbow](../assets/prop-pipe-elbow.png) — 1206 × 1304, pose static, ancre 575/1091
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -8334,7 +8520,7 @@ Arrivée et évacuation dans le sas. 1 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Cabine de douche du sas. Le panneau dépoli est plus clair que dans le modèle. Sa poignée et les gouttes sur la vitre sont ajoutées. Matières interprétées à partir des références Canvas du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -8342,17 +8528,16 @@ Arrivée et évacuation dans le sas. 1 placement(s) de base.
 
 **Localisation :** Sas des arrivants
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-52.5,"right":62.5,"top":-170,"bottom":0,"width":115,"height":170,"centerX":5,"mountHeight":0},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-shower](../assets/prop-shower.png) — 1031 × 1525, pose static, ancre 514.5/1408
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -9495,7 +9680,7 @@ Vitrage intégré à un mur. 3 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Fenêtre à trois vitres bleu sombre avec reflet oblique. Les montants et les renforts aux angles sont plus visibles que dans le tracé du jeu. Matières interprétées à partir des références Canvas du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -9503,17 +9688,16 @@ Vitrage intégré à un mur. 3 placement(s) de base.
 
 **Localisation :** Coursive centrale ; Coursive résidentielle
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-105,"right":105,"top":-175,"bottom":-53,"width":210,"height":122,"centerX":0,"mountHeight":53},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-window](../assets/prop-window.png) — 1646 × 956, pose static, ancre 824/825
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**

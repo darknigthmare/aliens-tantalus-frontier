@@ -1,12 +1,31 @@
 # Reprise technique et validation — Alien: Earth V12
 
-## Continuation PASS8 — 10 décembre 2026
+## Continuation PASS10 — 12 décembre 2026
+
+Le registre charge à la demande huit vues originales RVB de 2 172 × 724 pixels. La sélection recoupe l’identifiant de salle, le chapitre, le thème du lieu, la largeur et l’objectif. Un conduit ou un plan différent garde son décor habituel.
+
+Au dessin, la ligne de sol de chaque original rejoint la ligne 419 du Canvas de 1 280 × 720. La partie supérieure conserve ses proportions. Le sol suit le même défilement horizontal et sa profondeur s’adapte aux 301 pixels disponibles. Le parcours de la caméra expose les deux bords de chaque original. Les supports des appliques et des panneaux rejoignent le réseau existant. Les seuils, les objets, la grille praticable, la lumière et le premier plan sont toujours dessinés par le moteur. En attente, en cas d’erreur de chargement, de dimensions incompatibles ou de refus de dessin, le décor natif recouvre toute la surface.
+
+Le [relevé PASS10](PASS10_20261212.json) détaille les contrôles. Depuis la racine du dépôt, ces commandes créent une sortie temporaire hors de la distribution. Le navigateur doit disposer de Chromium et de Playwright pour Python.
+
+```sh
+sortie=$(mktemp -d)
+node --test modules/alien-earth/v12/tests/*.test.mjs
+ATF_BUILD_OUTPUT="$sortie/site" node scripts/build-alien-earth-dlc.mjs
+node scripts/build-alien-earth-dlc.mjs --standalone --output="$sortie/earth.html"
+python -B scripts/qa-earth-rooms-pass10-20261212.py --root "$sortie/site" --output "$sortie/salles"
+python -B scripts/qa-alien-earth-integration-v12.py --root "$sortie/site" --source-root "$PWD" --output "$sortie/jeu" --skip-title --expected-raster-count 46 --trace-mode light
+```
+
+Le pilote des salles active `?qa=1`. Il prépare les chapitres antérieurs, place le joueur et fige la simulation pour examiner les deux extrémités et le centre de chaque salle. Un second contexte HTTP provoque huit réponses 503 sur les seuls fonds. Les contrôles des accès positionnent le joueur sur chaque seuil et pressent E. Ils préparent uniquement les prérequis locaux lors des essais déverrouillés. Le contrôle historique distinct réalise la marche au clavier aller-retour R01 et R02, la sauvegarde, la reprise et l’import. Ces vérifications laissent la campagne complète et les transferts narratifs à parcourir.
+
+## Historique PASS8 — 10 décembre 2026
 
 Quatre nouveaux originaux Wētā documentés sont intégrés aux rencontres déjà présentes : Facehugger en récupération droite, Mouche adulte, Orchidée fermée et Orchidée ouverte. Le détail des gardes, des 15 IDs concernés et des manques conservés figure dans [le reçu courant](PASS8_20261210.json). Les 34 PNG précédents restent identiques ; aucun cycle complet, personnage, route ou interaction n’est inventé.
 
 Le défaut de paquet indépendant était reproductible : le HTML Earth chargeait la voix par `/src/dlc-voice-v188.js` et une icône par `/assets/...`, alors que ces chemins appartenaient à l’hôte. Le graphe fermé importe maintenant deux copies exactes de la voix hôte ; le builder et l’admission imposent leur égalité. Les octets de l’icône existante sont embarqués dans le HTML. La décision propriétaire RM-5-b-2 continue de s’appliquer aux textes en univers, à FR/EN et au crédit.
 
-Vérifications actuelles : 1 273 tests de module réussis ; 57 raster/cycle de vie inclus ; 11 contrôles HTTP historiques réussis ; huit contrôles Chromium ciblés réussis. Une panne 503 d’une image est injectée et contrôlée précisément, sans ignorer les erreurs réseau inattendues. Le fichier autonome de 25 modules / 38 images fonctionne via HTTP FR/EN sans sous-requête. L’ouverture `file://` demeure bloquée par `ERR_BLOCKED_BY_ADMINISTRATOR` avant le démarrage du code. L’intégration globale reste à rejouer après le gel de la succession du fichier partagé V86 ; le résultat courant 15/16 est conservé comme tel.
+Vérifications PASS8 : 1 273 tests de module réussis ; 57 raster/cycle de vie inclus ; 11 contrôles HTTP historiques réussis ; huit contrôles Chromium ciblés réussis. Une panne 503 d’une image est injectée et contrôlée précisément, sans ignorer les erreurs réseau inattendues. Le fichier autonome de 25 modules / 38 images fonctionne via HTTP FR/EN sans sous-requête. L’ouverture `file://` demeure bloquée par `ERR_BLOCKED_BY_ADMINISTRATOR` avant le démarrage du code. L’intégration globale reste à rejouer après le gel de la succession du fichier partagé V86 ; le résultat courant 15/16 est conservé comme tel.
 
 Le pilote ciblé est `scripts/qa-earth-creatures-pass8-20261210.py`. Il n’écrit pas dans le moteur après les fixtures initiales ; les captures de Canvas en pause sont des lectures, les atlas clair/sombre sont des aperçus détachés identifiés. Le menu hôte et ses retours sont vérifiés séparément par la coordination principale. Aucune certification de campagne complète ni fidélité 1:1 n’est revendiquée.
 

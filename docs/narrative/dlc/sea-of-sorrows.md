@@ -2,6 +2,12 @@
 
 [Retour à l'index des DLC](../DLC_INDEX_20261126.md)
 
+## Continuation 0.10.8 — PASS10 du 12 décembre 2026
+
+Les sols des vingt intérieurs médicaux, administratifs et techniques s’accompagnent désormais de six fonds peints. Les conduites de plafond et les parois suivent la caméra en arrière-plan. Les accès restent ceux de la simulation. Les textures et le mobilier mural sont des choix artistiques du projet.
+
+La [bible structurée](../../mer-des-chagrins-20261126/BIBLE_COMPLETION_20261126.json) distingue 530 travaux ouverts, 32 partiels et 14 résolus dans leur périmètre. Les [essais](../../mer-des-chagrins-20261126/VALIDATION_0_10_8.json) comprennent un parcours au clavier jusqu’au transport sanitaire et des imports de sauvegarde pour les vingt salles. La vérification complète du roman et de tous les trajets reste ouverte.
+
 ## Continuation 0.10.7 — PASS9 du 12 décembre 2026
 
 Quatre nouveaux PNG couvrent les sols de décontamination, d’alimentation électrique, des relais et des ateliers dans douze salles. La galerie présente **158 images pour 302 509 027 octets**. Les 154 images précédentes et leurs métadonnées restent intactes. Les matériaux reprennent la palette des dessins Canvas du projet. Les murs, les plafonds et la profondeur restent à traiter.

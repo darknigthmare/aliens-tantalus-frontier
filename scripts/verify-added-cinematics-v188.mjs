@@ -142,8 +142,13 @@ test('audio cues come from the existing set; sources stay scoped', () => {
   }
   assert.deepEqual(addedCinematicCuesDueV188('cin-73', 2, 2.6), ['door-close']);
   assert.deepEqual(addedCinematicCuesDueV188('cin-73', 0, 12), [], 'cues skipped past by Space are dropped');
-  assert.deepEqual(addedCinematicSourcesV188('cin-10-arriere'), ['/assets/openai/mission/insertion/tantalus-dropship-approach-v62.png']);
-  assert.deepEqual(addedCinematicSourcesV188('cin-21'), []); assert.equal(addedCinematicSourcesV188('cin-02'), null);
+  const plates = (...names) => names.map(name => '/assets/story/mission-pass10/' + name + '.png');
+  assert.deepEqual(addedCinematicSourcesV188('cin-10-arriere'),
+    ['/assets/openai/mission/insertion/tantalus-dropship-approach-v62.png', ...plates('aft-quay', 'access-frame', 'shuttle')]);
+  assert.deepEqual(addedCinematicSourcesV188('cin-21'), plates('north-quay', 'stretcher', 'shuttle'));
+  assert.deepEqual(addedCinematicSourcesV188('cin-59'), plates('basin', 'transport', 'unloading'));
+  assert.deepEqual(addedCinematicSourcesV188('cin-73'), plates('spokes'));
+  assert.equal(addedCinematicSourcesV188('cin-02'), null);
 });
 
 test('dev launcher: one replay entry and one trigger entry per added cinematic; shell admission', () => {

@@ -535,6 +535,585 @@
           "Volumes détaillés, assemblage des panneaux et sas interprétés ; aucune cote officielle ou ouverture jouable certifiée."
         ]
       }
+    },
+    {
+      "file": "production/pad-study-v1.png",
+      "id": "prod-pad-study-v1",
+      "title": "Aire d’atterrissage — Feux d’approche sous l’averse",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:pad",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu."
+        }
+      ],
+      "interpretations": [
+        "Le balisage orange se reflète dans l’aire détrempée. Le touret et la rambarde guident le regard vers les bâtiments bas.",
+        "Repère du modèle du jeu (pad) — Tour de contrôle et feux d’approche."
+      ],
+      "chronology": "Colonie en 2179, étude d’ambiance sans attribution à une scène précise.",
+      "bytes": 2996457,
+      "sha256": "f63464f00c66cdabac07f71ccd4050d4600e02a86a9804ec11196f923127f355",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-12",
+        "prompt": "Wide 16:9 horizontal full-bleed illustration. One unique, carefully composed environment production painting for an original hand-painted 2D game about life at an isolated prospectors' settlement, year 2179, as envisioned by late 1970s industrial designers. The amber-lit exterior LANDING PAD. Low three-quarter view from beside a waist-high perimeter barrier over a wet empty concrete apron, converging rows of old amber approach lights. In foreground a single striped survey post, blue cable spool and dropped cable. Across the apron: an isolated floodlight pole and whip antenna to left, cargo and one small weatherworn tracked utility tractor parked at far right, black volcanic ridges of an inhospitable exomoon behind squat, low corrugated settlement modules. Pelting rain captured in the light. The vast sky is almost black. No spacecraft. Strong atmospheric perspective, clean architectural silhouettes, nuanced and restrained brush texture, fine practical service detail, muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery, no futuristic gloss. Empty of people and animals, no weapons, monsters, vandalism, blood or horror props. No legible words, symbols, branding, credits, border, collage, UI or watermark. Single scene, opaque edge to edge, no inset details or alternative views.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "pad",
+          "propIds": [
+            "pad-set-0",
+            "pad-set-1",
+            "pad-set-2",
+            "pad-set-3",
+            "pad-set-4",
+            "pad-set-5",
+            "pad-cover1",
+            "pad-cover2",
+            "pad-detail-0",
+            "pad-detail-1",
+            "pad-detail-2",
+            "pad-detail-3",
+            "pad-detail-4"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "pad-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "La tour de contrôle du jeu se confond ici avec les autres bâtiments. Les feux marquent une direction sans fixer les distances de la piste.",
+          "Image de production en une seule couche. Les collisions, les seuils et la parallaxe restent ceux du jeu."
+        ]
+      }
+    },
+    {
+      "file": "production/airlock-study-v1.png",
+      "id": "prod-airlock-study-v1",
+      "title": "Sas des arrivants — Le seuil de décontamination",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:airlock",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu."
+        }
+      ],
+      "interpretations": [
+        "Trois douches longent le couloir. Le tuyau rouge et le cylindre vert balisent le passage vers les deux battants du fond.",
+        "Repère du modèle du jeu (airlock) — Double porte pressurisée, douche de décontamination."
+      ],
+      "chronology": "Colonie en 2179, étude d’ambiance sans attribution à une scène précise.",
+      "bytes": 2852622,
+      "sha256": "85e4b1323c1ac6c4ef680ca1b45517a3784bf8a791acf96c73ef1f2299f79ff2",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-12",
+        "prompt": "Wide 16:9 horizontal full-bleed illustration. One unique, carefully composed environment production painting for an original hand-painted 2D game about life at an isolated prospectors' settlement, year 2179, as envisioned by late 1970s industrial designers. Inside the COLD DOUBLE BULKHEAD arrivals vestibule. Both short ends of this rectangular steel interlock are visible, one cropped as a near framing arch, the other heavy two-leaf door closed against blowing rain. View across the wall of decontamination showers with one red hose on a reel, one green cylinder and recessed lockers. A circular extractor fan and a louvered vent are set into old muted blue enamel, wet duckboards lead to a yellow drain. Harsh strip lighting overhead, just one warm amber signal. A few wet muddy footprints drying. Strong atmospheric perspective, clean architectural silhouettes, nuanced and restrained brush texture, fine practical service detail, muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery, no futuristic gloss. Empty of people and animals, no weapons, monsters, vandalism, blood or horror props. No legible words, symbols, branding, credits, border, collage, UI or watermark. Single scene, opaque edge to edge, no inset details or alternative views.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "airlock",
+          "propIds": [
+            "airlock-set-0",
+            "airlock-set-1",
+            "airlock-set-2",
+            "airlock-set-3",
+            "airlock-set-4",
+            "airlock-detail-0",
+            "airlock-detail-1",
+            "airlock-detail-2",
+            "airlock-detail-3",
+            "airlock-detail-4"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "airlock-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Le cadre du premier seuil reste partiellement hors champ. Les traces de pas et la rigole jaune sont des choix de mise en scène.",
+          "Image de production en une seule couche. Les collisions, les seuils et la parallaxe restent ceux du jeu."
+        ]
+      }
+    },
+    {
+      "file": "production/concourse-study-v1.png",
+      "id": "prod-concourse-study-v1",
+      "title": "Coursive centrale — La galerie vitrée",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:concourse",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu."
+        }
+      ],
+      "interpretations": [
+        "Les bancs et les baies suivent la coursive jusqu’au seuil éclairé. Deux distributeurs jouxtent le panneau des annonces sur le mur opposé.",
+        "Repère du modèle du jeu (concourse) — Signalétique des blocs, galerie vitrée."
+      ],
+      "chronology": "Colonie en 2179, étude d’ambiance sans attribution à une scène précise.",
+      "bytes": 2959599,
+      "sha256": "f39e8b88254df63fbd1456f5e6fa5904aadd8c14dc4b740ad136983069f2bb86",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-12",
+        "prompt": "Wide 16:9 horizontal full-bleed illustration. One unique, carefully composed environment production painting for an original hand-painted 2D game about life at an isolated prospectors' settlement, year 2179, as envisioned by late 1970s industrial designers. An unusually long, COLD CENTRAL GLAZED CONCOURSE. Eye-level asymmetrical one-point perspective. A row of large low industrial windows framed in pressed steel to the left looks out into storm and work lights over neighboring low modules, their exterior barely discernible. Timeworn bolted metal benches along the glazing, a cork noticeboard of illegible papers, two boxy olive and orange mechanical vending machines together near the wall opposite, an analog clock and small extractor fan beyond. Pool of icy light on a patched rubber aisle. Still lived in, no debris. Strong atmospheric perspective, clean architectural silhouettes, nuanced and restrained brush texture, fine practical service detail, muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery, no futuristic gloss. Empty of people and animals, no weapons, monsters, vandalism, blood or horror props. No legible words, symbols, branding, credits, border, collage, UI or watermark. Single scene, opaque edge to edge, no inset details or alternative views.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "concourse",
+          "propIds": [
+            "concourse-set-0",
+            "concourse-set-1",
+            "concourse-set-2",
+            "concourse-set-3",
+            "concourse-set-4",
+            "concourse-set-5",
+            "concourse-set-6",
+            "concourse-detail-0",
+            "concourse-detail-1",
+            "concourse-detail-2",
+            "concourse-detail-3",
+            "concourse-detail-4",
+            "concourse-cover1",
+            "concourse-cover2",
+            "concourse-cover3"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "concourse-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Le panneau suggère des avis sans reproduire la signalétique des blocs du jeu. Le tracé précis des embranchements reste à définir.",
+          "Image de production en une seule couche. Les collisions, les seuils et la parallaxe restent ceux du jeu."
+        ]
+      }
+    },
+    {
+      "file": "production/mess-study-v1.png",
+      "id": "prod-mess-study-v1",
+      "title": "Réfectoire — Devant le passe-plat",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:mess",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu."
+        }
+      ],
+      "interpretations": [
+        "Le plateau et la tasse du premier plan prolongent la rangée de tables jusqu’à la cuisine. La hotte domine le comptoir sous un éclairage plus chaud.",
+        "Repère du modèle du jeu (mess) — Tables, cuisine et distributeurs."
+      ],
+      "chronology": "Colonie en 2179, étude d’ambiance sans attribution à une scène précise.",
+      "bytes": 2534315,
+      "sha256": "d937ca15da4e5473bb4f147045d41745a8aef4851bdeeabe85c883a991f5eeea",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-12",
+        "prompt": "Wide 16:9 horizontal full-bleed illustration. One unique, carefully composed environment production painting for an original hand-painted 2D game about life at an isolated prospectors' settlement, year 2179, as envisioned by late 1970s industrial designers. The colony's cold WORKERS' CANTEEN. Looking from the height of a chipped off-white enamel mug with a black rim on the nearest canteen tray, over a small plain kitchen table. In focus beyond are four parallel rows of narrow laminate tables and mixed chairs, one pulled aside. Broad steel serving hatch in the opposite wall, a chunky industrial range, bare stainless sink and large extractor hood behind it. Single worn cream vending machine along a side wall. Warm light over the kitchen hatch contrasts with the hard blue utilitarian overhead strips. Intimate, used and cleaned, not derelict. Strong atmospheric perspective, clean architectural silhouettes, nuanced and restrained brush texture, fine practical service detail, muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery, no futuristic gloss. Empty of people and animals, no weapons, monsters, vandalism, blood or horror props. No legible words, symbols, branding, credits, border, collage, UI or watermark. Single scene, opaque edge to edge, no inset details or alternative views.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "mess",
+          "propIds": [
+            "mess-set-0",
+            "mess-set-1",
+            "mess-set-2",
+            "mess-set-3",
+            "mess-set-4",
+            "mess-set-5",
+            "mess-detail-0",
+            "mess-detail-1",
+            "mess-detail-2",
+            "mess-detail-3",
+            "mess-detail-4",
+            "mess-cover1",
+            "mess-cover2",
+            "mess-cover3"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "mess-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Le distributeur, la vaisselle émaillée et la vue par le hublot donnent une échelle d’ambiance. Les bâtiments au loin sont imaginés.",
+          "Image de production en une seule couche. Les collisions, les seuils et la parallaxe restent ceux du jeu."
+        ]
+      }
+    },
+    {
+      "file": "production/records-study-v1.png",
+      "id": "prod-records-study-v1",
+      "title": "Salle des archives — Entre les bandes magnétiques",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:records",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu."
+        }
+      ],
+      "interpretations": [
+        "Un lecteur à deux bobines borde l’allée de rangement. Un tiroir ouvert mène le regard vers le poste à écran vert sous les lampes ambrées.",
+        "Repère du modèle du jeu (records) — Bandes de données et baie réseau."
+      ],
+      "chronology": "Colonie en 2179, étude d’ambiance sans attribution à une scène précise.",
+      "bytes": 2691436,
+      "sha256": "ec84e45f3bc5e53fa7fa0a6ee478ba0f8f55aa42718de879ac1f155c7f329278",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-12",
+        "prompt": "Wide 16:9 horizontal full-bleed illustration. One unique, carefully composed environment production painting for an original hand-painted 2D game about life at an isolated prospectors' settlement, year 2179, as envisioned by late 1970s industrial designers. Colonial RECORDS ROOM for bulky tapes and physical data cartridges, warm amber tungsten service lights. Shoulder-height view looking through an aisle of rails of deep floor-to-ceiling punched metal racks of magnetic tapes and rectangular data cassettes on the left. Massive computer cabinet on the right, two big cream tape reels above rows of small indicator lights. In the background beneath ceiling cable trays a green phosphor CRT on an operator desk, simple analog clock, rectangular vent cover and an inset curved-glass wall monitor. A single open archive drawer. No office paper clutter, only the machines and the tapes. Strong atmospheric perspective, clean architectural silhouettes, nuanced and restrained brush texture, fine practical service detail, muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery, no futuristic gloss. Empty of people and animals, no weapons, monsters, vandalism, blood or horror props. No legible words, symbols, branding, credits, border, collage, UI or watermark. Single scene, opaque edge to edge, no inset details or alternative views.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "records",
+          "propIds": [
+            "records-set-0",
+            "records-set-1",
+            "records-set-2",
+            "records-set-3",
+            "records-set-4",
+            "records-detail-0",
+            "records-detail-1",
+            "records-detail-2",
+            "records-detail-3",
+            "records-detail-4"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "records-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Les étiquettes et les écrans ne donnent aucun indice de jeu. Le câblage et la baie réseau restent partiellement hors champ.",
+          "Image de production en une seule couche. Les collisions, les seuils et la parallaxe restent ceux du jeu."
+        ]
+      }
+    },
+    {
+      "file": "production/pump-study-v1.png",
+      "id": "prod-pump-study-v1",
+      "title": "Station de pompage — La passerelle des collecteurs",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:pump",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu."
+        }
+      ],
+      "interpretations": [
+        "Le manomètre et les volants rouges précèdent les moteurs bleus, les cuves et les grilles de drainage.",
+        "Repère du modèle du jeu (pump) — Collecteurs, vannes et caniveaux protégés."
+      ],
+      "chronology": "Colonie en 2179, étude d’ambiance sans attribution à une scène précise.",
+      "bytes": 2844531,
+      "sha256": "55856ce521a569c06a2f318af77f7703d00778c003f33b60b678aec10189aadf",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-12",
+        "prompt": "Wide 16:9 horizontal full-bleed illustration. One unique, carefully composed environment production painting for an original hand-painted 2D game about life at an isolated prospectors' settlement, year 2179, as envisioned by late 1970s industrial designers. The PUMP STATION at basement level. View from a steel walkway across an impressive collector wall of corroded dull overhead pipework at mixed diameters, two distinct predominantly oxide red valve wheels and a hanging round pressure dial. Three round shouldered steel tanks in a row against the back wall. Two large heavy ribbed pump motors painted industrial blue bolted to a low plinth in the middle distance. Wet trenches beneath floor grates catch an icy reflection. Lifted conduits on a cable tray. Low, moody pools of cold light, one small amber light. Both functional mechanical clarity and a brooding moment of stillness. Strong atmospheric perspective, clean architectural silhouettes, nuanced and restrained brush texture, fine practical service detail, muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery, no futuristic gloss. Empty of people and animals, no weapons, monsters, vandalism, blood or horror props. No legible words, symbols, branding, credits, border, collage, UI or watermark. Single scene, opaque edge to edge, no inset details or alternative views.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "pump",
+          "propIds": [
+            "pump-set-0",
+            "pump-set-1",
+            "pump-set-2",
+            "pump-set-3",
+            "pump-set-4",
+            "pump-detail-0",
+            "pump-detail-1",
+            "pump-detail-2",
+            "pump-detail-3",
+            "pump-detail-4",
+            "pump-cover1",
+            "pump-cover2"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "pump-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "La perspective sépare la passerelle du sol humide. Les raccords et le nombre de cuves constituent une proposition de décor.",
+          "Image de production en une seule couche. Les collisions, les seuils et la parallaxe restent ceux du jeu."
+        ]
+      }
+    },
+    {
+      "file": "production/wash-study-v1.png",
+      "id": "prod-wash-study-v1",
+      "title": "Buanderie — Une machine entrouverte",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:wash",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu."
+        }
+      ],
+      "interpretations": [
+        "Le linge plié remplit le chariot devant les machines. L’évier se trouve sous le miroir, à côté du dévidoir rouge.",
+        "Repère du modèle du jeu (wash) — Machines, linge abandonné et évier de service."
+      ],
+      "chronology": "Colonie en 2179, étude d’ambiance sans attribution à une scène précise.",
+      "bytes": 2854610,
+      "sha256": "a99ce45f2e7c99a4794171bf02148f3ae765c96bb85320980abd7ce6398d26e0",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-12",
+        "prompt": "Wide 16:9 horizontal full-bleed illustration. One unique, carefully composed environment production painting for an original hand-painted 2D game about life at an isolated prospectors' settlement, year 2179, as envisioned by late 1970s industrial designers. Compact working LAUNDRY and linen room. A close three-quarter view over folded white and faded blue linens on a wheeled square wire rack toward a wall with FOUR built-in industrial FRONT-LOADING washers with thick round glass doors. One door ajar. Amber fluorescent strip lights make the worn ivory enamel warm. A wall clock, a plain dark brown oilskin hanging on its hook, a red hose reel, square enamel utility sink beneath narrow ventilation louver. Slight steaming of mirror, traces of calcification at floor drain. A rare intimate glimpse of domestic life in an industrial outpost. Strong atmospheric perspective, clean architectural silhouettes, nuanced and restrained brush texture, fine practical service detail, muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery, no futuristic gloss. Empty of people and animals, no weapons, monsters, vandalism, blood or horror props. No legible words, symbols, branding, credits, border, collage, UI or watermark. Single scene, opaque edge to edge, no inset details or alternative views.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "wash",
+          "propIds": [
+            "wash-set-0",
+            "wash-set-1",
+            "wash-set-2",
+            "wash-set-3",
+            "wash-set-4",
+            "wash-cover1",
+            "wash-cover2",
+            "wash-detail-0",
+            "wash-detail-1",
+            "wash-detail-2",
+            "wash-detail-3",
+            "wash-detail-4"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "wash-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Le linge resté dans la machine ouverte suggère une tâche interrompue. La disposition des arrivées d’eau et le revêtement du sol sont interprétés.",
+          "Image de production en une seule couche. Les collisions, les seuils et la parallaxe restent ceux du jeu."
+        ]
+      }
+    },
+    {
+      "file": "production/garage-study-v1.png",
+      "id": "prod-garage-study-v1",
+      "title": "Garage des prospecteurs — Sous le pont roulant",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:garage",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu."
+        }
+      ],
+      "interpretations": [
+        "Un palan jaune descend au-dessus de la voie de service. Les pneus de rechange, l’escalier et l’établi occupent le mur de droite.",
+        "Repère du modèle du jeu (garage) — Tracteur de prospection sur sa voie de service."
+      ],
+      "chronology": "Colonie en 2179, étude d’ambiance sans attribution à une scène précise.",
+      "bytes": 2833942,
+      "sha256": "6a197c645df52c326a26fe7464749f32e221a2204d997aa714bf0dade70a1e4a",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-12",
+        "prompt": "Wide 16:9 horizontal full-bleed illustration. One unique, carefully composed environment production painting for an original hand-painted 2D game about life at an isolated prospectors' settlement, year 2179, as envisioned by late 1970s industrial designers. The PROSPECTORS’ SERVICE GARAGE away from the living quarters. Looking across an empty oil-stained repair bay beneath an immense ochre-painted overhead travelling crane, with a chain hoist and hook hanging midair at the left. Tall segmented door closed against the weather. Heavy bolted service gantry in the right background, two heavy spare off-road tires lean against it. Worktable with toolboard, hose reel, steel shipping crate and a small cluster of canisters. Cold top lights through faint mist, dim amber work lamp over the bench. No vehicles. Human scale given by handrails and steps. Strong atmospheric perspective, clean architectural silhouettes, nuanced and restrained brush texture, fine practical service detail, muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery, no futuristic gloss. Empty of people and animals, no weapons, monsters, vandalism, blood or horror props. No legible words, symbols, branding, credits, border, collage, UI or watermark. Single scene, opaque edge to edge, no inset details or alternative views.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "garage",
+          "propIds": [
+            "garage-set-0",
+            "garage-set-1",
+            "garage-set-2",
+            "garage-set-3",
+            "garage-set-4",
+            "garage-detail-0",
+            "garage-detail-1",
+            "garage-detail-2",
+            "garage-detail-3",
+            "garage-detail-4",
+            "garage-cover1",
+            "garage-cover2",
+            "garage-cover3"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "garage-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Le tracteur de prospection reste hors champ. Cette étude ne documente ni sa silhouette ni son gabarit.",
+          "Image de production en une seule couche. Les collisions, les seuils et la parallaxe restent ceux du jeu."
+        ]
+      }
     }
   ]
 }

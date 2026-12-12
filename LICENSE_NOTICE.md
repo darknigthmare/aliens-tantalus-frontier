@@ -8,7 +8,7 @@ Les images rangées sous `assets/openai/` sont générées avec OpenAI pour ce p
 La v49 utilise dans le hub 36 assets runtime distincts : 16 salles, 4 couches lointaines et 16 props PNG indépendants. Les quatre panoramas v48 restent présents comme masters legacy et éléments de provenance, mais ne sont plus chargés par le runtime v49.
 Les références officielles ne sont pas redistribuées comme fichiers sources dans le dépôt.
 
-Les huit fichiers de `assets/audio/` sont des compositions et effets originaux
+Les huit fichiers V132 de `assets/audio/` sont des compositions et effets originaux
 créés pour ce projet par synthèse hors ligne. Ils n'utilisent aucun échantillon
 de film, de jeu ou de bibliothèque commerciale. La partition et le générateur
 sont fournis dans `src/audio-score-v132.js` et `scripts/generate-audio-v132.mjs`.
@@ -17,6 +17,16 @@ Les 40 bruitages prioritaires ajoutés en V188 (`assets/audio/sfx/`, détecteur,
 pas, portes et sas, ascenseurs, alarmes, ambiances, cris et armes) sont eux aussi
 des sons originaux de synthèse hors ligne, sans échantillon. Leurs recettes et
 leur générateur sont `src/audio-cues-v188.js` et `scripts/generate-audio-v188.mjs`.
+
+Le 12 décembre 2026, PASS10 ajoute deux arrangements instrumentaux originaux de
+travail dans `assets/audio/music/`. Le thème du menu M-01 (`menu.webm`, 150 s)
+et le quart de nuit M-02 (`hub.webm`, 180 s) ont été composés pour le projet et
+synthétisés hors ligne par `scripts/compose-music-pass10.py` avec NumPy et SciPy.
+FFmpeg et libopus assurent l’encodage stéréo. Les sons proviennent des
+oscillateurs, du bruit filtré et des réverbérations du programme. Aucun
+échantillon externe ni aucune mélodie d’une œuvre existante n’a été importé.
+Les deux boucles V132 au format Ogg restent disponibles en repli.
+
 Les musiques que le propriétaire produira avec Google Flow Music devront être
 ajoutées ici avec l'outil et la date de génération.
 

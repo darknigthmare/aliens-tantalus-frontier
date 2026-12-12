@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "version": "0.10.8",
+  "date": "2026-12-12",
+  "parentCommit": "695292b0b45f84976a671886de3a30040c90da38",
+  "newOriginalPngs": 6,
+  "successfulImageCalls": 6,
+  "refusedNewAssetIds": [],
+  "generator": "image_gen",
+  "transparentBackground": false,
+  "pixelEditing": false,
+  "canonicalOneToOneCertified": false,
+  "projectSources": [
+    {
+      "path": "dlc/sea-of-sorrows/src/world-art.js",
+      "sha256": "7b9a4d0781f3cfc54a422e5c3a539c317ee3ffcef12f63b07fbb94551aa90e28"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/data/campaign.json",
+      "sha256": "9e6a975031967dc2a18709f24e6cc23523c2418c827c8af6ac09a63e6a0bddf0"
+    }
+  ],
+  "assets": [
+    {
+      "id": "backdrop/medical",
+      "label": "Réseau médical",
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/medical.png",
+      "sha256": "0f23346c1fdb6fcc3dd8014eac551be4c4ddb8342c132d6475bd233eade24fb6",
+      "sizeBytes": 2424389,
+      "width": 2172,
+      "height": 724,
+      "mode": "RGB",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native room kind, rear plane and material palette",
+      "adaptation": "Wall detail and ceiling fittings are original project designs.",
+      "roomIds": [
+        "s03",
+        "s06",
+        "s38",
+        "s40",
+        "s45",
+        "s49"
+      ],
+      "prompt": "Original painted videogame environment background, ultra-wide 3:1 ratio panoramic horizontal image. Perfectly orthographic straight-on elevation of an uninterrupted sealed industrial wall across the full width of a horizontal side-scrolling game, in a weathered mining colony underground. The entire frame is the wall from the bottom edge to the utility ceiling at the top. No ground or floor in frame. No perspective corridor, no door shape, no exit, no doorway, no cracks that could be paths, no people, no aliens, no weapons, no props on floor, no floating particles, no UI, no lettering, no numbers, no logos, no labels. The ceiling band at the very top 18% shows suspended cable ducts, structural ribs and conduits seen slightly from below extending across the top edge. Slightly recessed wall from there down to the bottom edge, all pipes and details integrated flush into panels. Strong sense of scale, many small subtle hard surface details, convincing form and directional light. Paint right up to all edges of frame, no margins or border. Very dark atmospheric workmanlike analogue 1980s industrial science fiction illustration with hand-painted realistic detail, softly scratched metal and patina, soft rich shadows on the deep blue-black surfaces. Keep lights local, small and dim. Avoid distracting high contrast, no extreme black. The lower third should be quieter and particularly low contrast behind characters. Light sources not visible. The same outer edge tones left and right, dark graphite steel rims. Hospital wing wall. Faded ivory ceramic over pale mint metal in dark cyan shadows, narrow strips of a horizontal medical gas outlet manifold inset at waist height, a line of small oxygen regulators and neatly organized thin green and blue flex hoses in a recessed band spanning the wall. Sterile yet worn, cool light."
+    },
+    {
+      "id": "backdrop/office",
+      "label": "Archives des bureaux",
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/office.png",
+      "sha256": "d2c13d22f705950f7b1c56347b4876c169b6395500f0a70c6f94739e82d5a54a",
+      "sizeBytes": 2254731,
+      "width": 2172,
+      "height": 724,
+      "mode": "RGB",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native room kind, rear plane and material palette",
+      "adaptation": "Wall detail and ceiling fittings are original project designs.",
+      "roomIds": [
+        "s04",
+        "s08"
+      ],
+      "prompt": "Original painted videogame environment background, ultra-wide 3:1 ratio panoramic horizontal image. Perfectly orthographic straight-on elevation of an uninterrupted sealed industrial wall across the full width of a horizontal side-scrolling game, in a weathered mining colony underground. The entire frame is the wall from the bottom edge to the utility ceiling at the top. No ground or floor in frame. No perspective corridor, no door shape, no exit, no doorway, no cracks that could be paths, no people, no aliens, no weapons, no props on floor, no floating particles, no UI, no lettering, no numbers, no logos, no labels. The ceiling band at the very top 18% shows suspended cable ducts, structural ribs and conduits seen slightly from below extending across the top edge. Slightly recessed wall from there down to the bottom edge, all pipes and details integrated flush into panels. Strong sense of scale, many small subtle hard surface details, convincing form and directional light. Paint right up to all edges of frame, no margins or border. Very dark atmospheric workmanlike analogue 1980s industrial science fiction illustration with hand-painted realistic detail, softly scratched metal and patina, soft rich shadows on the deep blue-black surfaces. Keep lights local, small and dim. Avoid distracting high contrast, no extreme black. The lower third should be quieter and particularly low contrast behind characters. Light sources not visible. The same outer edge tones left and right, dark graphite steel rims. Administrative records office wall. Green olive-grey steel, faded sand-beige enamel, warm overhead soft amber glow, long banks of analogue filing drawers and tiny index tabs behind smoked amber glass across the upper middle band, narrow thin bronze horizontal trims. Quiet, tidy."
+    },
+    {
+      "id": "backdrop/decon",
+      "label": "Filtres et poste de lavage",
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/decon.png",
+      "sha256": "47b5d90f45ecda24fbc62695c04b698930829daea070a07fd8d6f7cdd46d8e13",
+      "sizeBytes": 2217716,
+      "width": 2172,
+      "height": 724,
+      "mode": "RGB",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native room kind, rear plane and material palette",
+      "adaptation": "Wall detail and ceiling fittings are original project designs.",
+      "roomIds": [
+        "s13",
+        "s41"
+      ],
+      "prompt": "Original painted videogame environment background, ultra-wide 3:1 ratio panoramic horizontal image. Perfectly orthographic straight-on elevation of an uninterrupted sealed industrial wall across the full width of a horizontal side-scrolling game, in a weathered mining colony underground. The entire frame is the wall from the bottom edge to the utility ceiling at the top. No ground or floor in frame. No perspective corridor, no door shape, no exit, no doorway, no cracks that could be paths, no people, no aliens, no weapons, no props on floor, no floating particles, no UI, no lettering, no numbers, no logos, no labels. The ceiling band at the very top 18% shows suspended cable ducts, structural ribs and conduits seen slightly from below extending across the top edge. Slightly recessed wall from there down to the bottom edge, all pipes and details integrated flush into panels. Strong sense of scale, many small subtle hard surface details, convincing form and directional light. Paint right up to all edges of frame, no margins or border. Very dark atmospheric workmanlike analogue 1980s industrial science fiction illustration with hand-painted realistic detail, softly scratched metal and patina, soft rich shadows on the deep blue-black surfaces. Keep lights local, small and dim. Avoid distracting high contrast, no extreme black. The lower third should be quieter and particularly low contrast behind characters. Light sources not visible. The same outer edge tones left and right, dark graphite steel rims. Air filtration and wash station. Cool teal-grey corrosion resistant steel, sealed louvered panels in long horizontal bands, three groups of cylindrical mesh filter cartridges mounted in closed rack recesses, small pipes above, subtle downward mineral streaks on smooth cyan painted cladding. Damp, dim, slightly luminous mist."
+    },
+    {
+      "id": "backdrop/power",
+      "label": "Distribution électrique",
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/power.png",
+      "sha256": "42da89b8550338078699175344ff7eb121fa9166697aa014cdaa4096bc5eef42",
+      "sizeBytes": 2410959,
+      "width": 2172,
+      "height": 724,
+      "mode": "RGB",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native room kind, rear plane and material palette",
+      "adaptation": "Wall detail and ceiling fittings are original project designs.",
+      "roomIds": [
+        "s18",
+        "s34",
+        "s42",
+        "s48"
+      ],
+      "prompt": "Original painted videogame environment background, ultra-wide 3:1 ratio panoramic horizontal image. Perfectly orthographic straight-on elevation of an uninterrupted sealed industrial wall across the full width of a horizontal side-scrolling game, in a weathered mining colony underground. The entire frame is the wall from the bottom edge to the utility ceiling at the top. No ground or floor in frame. No perspective corridor, no door shape, no exit, no doorway, no cracks that could be paths, no people, no aliens, no weapons, no props on floor, no floating particles, no UI, no lettering, no numbers, no logos, no labels. The ceiling band at the very top 18% shows suspended cable ducts, structural ribs and conduits seen slightly from below extending across the top edge. Slightly recessed wall from there down to the bottom edge, all pipes and details integrated flush into panels. Strong sense of scale, many small subtle hard surface details, convincing form and directional light. Paint right up to all edges of frame, no margins or border. Very dark atmospheric workmanlike analogue 1980s industrial science fiction illustration with hand-painted realistic detail, softly scratched metal and patina, soft rich shadows on the deep blue-black surfaces. Keep lights local, small and dim. Avoid distracting high contrast, no extreme black. The lower third should be quieter and particularly low contrast behind characters. Light sources not visible. The same outer edge tones left and right, dark graphite steel rims. Electrical plant wall. Tightly organized heavy copper bus bars, iron-grey transformer cooling fins in horizontal banks, wide steel colonnade, cable glands recessed in a long horizontal slot across the wall, dimly glowing burnt ochre status LEDs, graphite blue shadows and bronze maintenance clips. Power is routed horizontally along the surface."
+    },
+    {
+      "id": "backdrop/relay",
+      "label": "Baies du relais",
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/relay.png",
+      "sha256": "d119e8db80dcc5c47a3ab6fe10e94559e8b530047855becd45456f63e7bb961d",
+      "sizeBytes": 2404614,
+      "width": 2172,
+      "height": 724,
+      "mode": "RGB",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native room kind, rear plane and material palette",
+      "adaptation": "Wall detail and ceiling fittings are original project designs.",
+      "roomIds": [
+        "s16",
+        "s24",
+        "s46"
+      ],
+      "prompt": "Original painted videogame environment background, ultra-wide 3:1 ratio panoramic horizontal image. Perfectly orthographic straight-on elevation of an uninterrupted sealed industrial wall across the full width of a horizontal side-scrolling game, in a weathered mining colony underground. The entire frame is the wall from the bottom edge to the utility ceiling at the top. No ground or floor in frame. No perspective corridor, no door shape, no exit, no doorway, no cracks that could be paths, no people, no aliens, no weapons, no props on floor, no floating particles, no UI, no lettering, no numbers, no logos, no labels. The ceiling band at the very top 18% shows suspended cable ducts, structural ribs and conduits seen slightly from below extending across the top edge. Slightly recessed wall from there down to the bottom edge, all pipes and details integrated flush into panels. Strong sense of scale, many small subtle hard surface details, convincing form and directional light. Paint right up to all edges of frame, no margins or border. Very dark atmospheric workmanlike analogue 1980s industrial science fiction illustration with hand-painted realistic detail, softly scratched metal and patina, soft rich shadows on the deep blue-black surfaces. Keep lights local, small and dim. Avoid distracting high contrast, no extreme black. The lower third should be quieter and particularly low contrast behind characters. Light sources not visible. The same outer edge tones left and right, dark graphite steel rims. Signal relay racks wall. Dense analogue telecom patch fields arranged in different horizontal strips, slim bundles of data lines braided along recessed channels, shielded traces, square banks of tiny muted seafoam pinlights, dull blue-grey metal, cool green tones. No large screens. A few orange pilot LEDs."
+    },
+    {
+      "id": "backdrop/workshop",
+      "label": "Palan de l’atelier",
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/workshop.png",
+      "sha256": "4746537192e859318729cd9ad7a3944dd6c91c580c311fdb21f3c6e7e05e68f4",
+      "sizeBytes": 2475535,
+      "width": 2172,
+      "height": 724,
+      "mode": "RGB",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native room kind, rear plane and material palette",
+      "adaptation": "Wall detail and ceiling fittings are original project designs.",
+      "roomIds": [
+        "s17",
+        "s47",
+        "s50"
+      ],
+      "prompt": "Original painted videogame environment background, ultra-wide 3:1 ratio panoramic horizontal image. Perfectly orthographic straight-on elevation of an uninterrupted sealed industrial wall across the full width of a horizontal side-scrolling game, in a weathered mining colony underground. The entire frame is the wall from the bottom edge to the utility ceiling at the top. No ground or floor in frame. No perspective corridor, no door shape, no exit, no doorway, no cracks that could be paths, no people, no aliens, no weapons, no props on floor, no floating particles, no UI, no lettering, no numbers, no logos, no labels. The ceiling band at the very top 18% shows suspended cable ducts, structural ribs and conduits seen slightly from below extending across the top edge. Slightly recessed wall from there down to the bottom edge, all pipes and details integrated flush into panels. Strong sense of scale, many small subtle hard surface details, convincing form and directional light. Paint right up to all edges of frame, no margins or border. Very dark atmospheric workmanlike analogue 1980s industrial science fiction illustration with hand-painted realistic detail, softly scratched metal and patina, soft rich shadows on the deep blue-black surfaces. Keep lights local, small and dim. Avoid distracting high contrast, no extreme black. The lower third should be quieter and particularly low contrast behind characters. Light sources not visible. The same outer edge tones left and right, dark graphite steel rims. Maintenance workshop wall. Banks of closed shallow steel tool drawers, weathered scratched gunmetal work surfaces, a broad ochre industrial horizontal painted stripe across part of the upper wall, inset perforated pegboard, a few tightly coiled yellow pneumatics hoses above, a mechanical winch travelling on closed rail in the ceiling, warm tungsten glints in blue-green shadow."
+    }
+  ]
+}

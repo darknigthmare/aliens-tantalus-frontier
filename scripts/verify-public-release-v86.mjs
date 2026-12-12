@@ -76,6 +76,8 @@ import { publicHiveWorldGanglionPathAdmissionPass8, verifyPublicHiveWorldGanglio
 import { publicAnnexArtPathAdmissionPass9, verifyPublicAnnexArtPass9 } from './public-annex-art-pass9.mjs';
 import { publicHiveWorldOrgansPathAdmissionPass9, verifyPublicHiveWorldOrgansPass9 } from './public-hive-world-organs-pass9.mjs';
 import { publicRouteDepotArtPathAdmissionPass9, verifyPublicRouteDepotArtPass9 } from './public-route-depot-art-pass9.mjs';
+import { publicMissionArtPathAdmissionPass10, verifyPublicMissionArtPass10 } from './public-mission-art-pass10.mjs';
+import { publicHiveWorldNucleusPathAdmissionPass10, verifyPublicHiveWorldNucleusPass10 } from './public-hive-world-nucleus-pass10.mjs';
 import { publicStoryDossierArtPathAdmissionV188, verifyPublicStoryDossierArtV188 } from './public-story-dossier-art-v188.mjs';
 import { publicStoryDossierArtPathAdmissionV189, verifyPublicStoryDossierArtV189 } from './public-story-dossier-art-v189.mjs';
 import { publicXenoSpritePathAdmissionV189, verifyXenoSpriteAdmissionsV189 } from './public-xeno-sprite-admissions-v189.mjs';
@@ -2075,9 +2077,24 @@ const BIBLES_SOURCE_ONLY_PASS9_20261212 = new Set([
   'scripts/public-route-depot-art-pass9.mjs',
 ]);
 
+const BIBLES_SOURCE_ONLY_PASS10_20261212 = new Set([
+  'docs/development/BIBLES_CONTINUATION_PASS10_20261212.json',
+  'docs/development/TANTALUS_SUIVI_BIBLES_PASS10_20261212.xlsx',
+  'docs/development/MISSION_ART_PASS10_20261212.json',
+  'docs/development/HIVE_WORLD_ART_PASS10_20261212.json',
+  'docs/development/MUSIC_PASS10_20261212.json',
+  'scripts/verify-bibles-continuation-pass10-20261212.mjs',
+  'scripts/verify-mission-art-pass10.mjs',
+  'scripts/verify-music-pass10.mjs',
+  'scripts/public-mission-art-pass10.mjs',
+  'scripts/public-hive-world-nucleus-pass10.mjs',
+  'scripts/compose-music-pass10.py',
+]);
+
 export function isPublicDistributionPathV86(path, { directory = false, built = false } = {}) {
   if (built && typeof path === 'string' && (path === 'scripts' || path.startsWith('scripts/'))) return false;
   if (BIBLES_SOURCE_ONLY_PASS9_20261212.has(path)) return !built && !directory;
+  if (BIBLES_SOURCE_ONLY_PASS10_20261212.has(path)) return !built && !directory;
   const aliensFurnitureAdmissionV131 = publicAliensFurniturePathAdmissionV131(path, { directory, built });
   if (aliensFurnitureAdmissionV131 !== null) return aliensFurnitureAdmissionV131;
   if (path === 'modules/aliens-1986/v131' || path === 'docs/development/aliens-1986-raster-v131') return directory && !built;
@@ -2239,6 +2256,10 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   if (hiveWorldOrgansPass9 !== null) return hiveWorldOrgansPass9;
   const routeDepotPass9 = publicRouteDepotArtPathAdmissionPass9(path, { directory, built });
   if (routeDepotPass9 !== null) return routeDepotPass9;
+  const missionArtPass10 = publicMissionArtPathAdmissionPass10(path, { directory, built });
+  if (missionArtPass10 !== null) return missionArtPass10;
+  const hiveWorldNucleusPass10 = publicHiveWorldNucleusPathAdmissionPass10(path, { directory, built });
+  if (hiveWorldNucleusPass10 !== null) return hiveWorldNucleusPass10;
   const voyageCanopyAdmissionV191 = publicVoyageCanopyPathAdmissionV191(path, { directory });
   if (voyageCanopyAdmissionV191 !== null) return voyageCanopyAdmissionV191;
   const voyageArtAdmissionV190 = publicVoyageArtPathAdmissionV190(path, { directory });
@@ -2347,6 +2368,12 @@ const BIBLES_SOURCE_METADATA_PASS9_20261212 = new Map([
   ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json', '55d90c59d582900c386737a81e2ded4d4ac4ecd6266834f96f7f999253434435'],
 ]);
 
+const BIBLES_SOURCE_METADATA_PASS10_20261212 = new Map([
+  ['dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json', '639809a71d936012b80182f9267b86d969396d91d0c895470362d82567e2eae5'],
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html', 'b1ce68de4466f1a1c8aa1657480b30280efb0e114a0d0e6562610ae61aae79d5'],
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json', 'b245ea9733c9477d8242bc3bbf8c84309c76fb63b337804cf3e7032aa1dfa595'],
+]);
+
 export async function verifyPublicReleaseV86(root = process.cwd(), { built = basename(resolve(root)) === 'dist' } = {}) {
   const validation = validateContent();
   assert.equal(validation.ok, true, `Gameplay registry invalid: ${validation.failures.join(', ')}`);
@@ -2408,7 +2435,7 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
         assert.equal(digest, AI_TOOLS_FILE_SHA256_V188.get(path), `Unreviewed AI tooling bytes: ${path}`);
         continue;
       }
-      const reviewedBibleMetadata = BIBLES_SOURCE_METADATA_PASS9_20261212.get(path) || BIBLES_SOURCE_METADATA_PASS8_20261210.get(path) || BIBLES_SOURCE_METADATA_PASS7_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS6_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS5_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS4_20261203.get(path) || BIBLES_SOURCE_METADATA_20261202.get(path);
+      const reviewedBibleMetadata = BIBLES_SOURCE_METADATA_PASS10_20261212.get(path) || BIBLES_SOURCE_METADATA_PASS9_20261212.get(path) || BIBLES_SOURCE_METADATA_PASS8_20261210.get(path) || BIBLES_SOURCE_METADATA_PASS7_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS6_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS5_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS4_20261203.get(path) || BIBLES_SOURCE_METADATA_20261202.get(path);
       if (!built && reviewedBibleMetadata) {
         const digest = createHash('sha256').update(await readFile(join(directory, entry.name))).digest('hex');
         assert.equal(digest, reviewedBibleMetadata, 'Changed bible generation provenance: ' + path);
@@ -2470,6 +2497,8 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
   await verifyPublicAnnexArtPass9(root, { strict: true });
   await verifyPublicHiveWorldOrgansPass9(root, { strict: true });
   await verifyPublicRouteDepotArtPass9(root, { strict: true });
+  await verifyPublicMissionArtPass10(root, { strict: true });
+  await verifyPublicHiveWorldNucleusPass10(root, { strict: true });
   await verifyPublicStoryDossierArtV188(root);
   await verifyPublicStoryDossierArtV189(root);
   await verifyCampaignArtAdmissionsV180(root);

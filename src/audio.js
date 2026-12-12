@@ -1,5 +1,24 @@
 import { AudioAssetBankV77, emptyAudioManifestV77, normalizeAudioManifestV77, AUDIO_MUSIC_FALLBACK_V184, AUDIO_SLOTS_V77 } from './audio-assets-v77.js';
 
+// The long arrangements only replace the shipped 24-second loops in their
+// own scenes. Keep the order of owner-supplied banks and all indirect moods.
+const SCORE_PASS10 = Object.freeze({
+  menu: {
+    arrangement: '4162fe2aa05a7546afe34b76d843f25407cd78836480c9462372e1c743d29d7b',
+    short: '563bc7a70087c146fccd8c2bc33f193307eac695bcca747d38247fca387bb66f'
+  },
+  hub: {
+    arrangement: '07457edb3d6ed5014651eea6fbf5a116121f8835419f2c93841b0b253e68bcd2',
+    short: 'db2655c13a2bb05942df9ec0664dff384cb952f6272320c0f071560d54bfe4e5'
+  }
+});
+function sceneSourcesPass10(scene, own) {
+  const versions = SCORE_PASS10[scene];
+  if (!versions || own[0]?.sha256 !== versions.short) return own;
+  const arrangement = own.find(source => source.sha256 === versions.arrangement);
+  return arrangement ? [arrangement, ...own.filter(source => source !== arrangement)] : own;
+}
+
 // V188: the scene to return to after a story cinematic. In a mission that did
 // not end meanwhile, the mood that was live before (tension, alert, boss) wins.
 export function cinematicReturnSceneV188({ viewBefore, viewAfter, sceneBefore, viewScene } = {}) {
@@ -19,7 +38,7 @@ export class AudioDirector {
     this.effectBuffers = new Map(); this.effectPending = new Map(); this.decodeFailures = new Map();
     this.effectBytes = 0; this.effectVoices = new Set(); this.timers = new Set();
     this.scene = null; this.sceneGeneration = 0; this.musicVoices = new Set(); this.musicPendingGeneration = -1;
-    this.musicStatus = 'silent'; this.unlockStatus = 'locked';
+    this.musicStatus = 'silent'; this.unlockStatus = 'locked'; this.finishedMusicGeneration = -1;
     try { this.probe = AudioCtor ? new AudioCtor() : null; } catch { this.probe = null; }
   }
   get enabled() { return this._enabled; }
@@ -251,12 +270,15 @@ export class AudioDirector {
     const generation = this.sceneGeneration, scene = this.scene;
     if (this.disposed || !scene || !this._enabled || !this.volumes.music || !this.volumes.master || this.context?.state !== 'running') return false;
     if ([...this.musicVoices].some(voice => voice.scene === scene && !voice.stopping)) return true;
-    if (this.musicPendingGeneration === generation) return false;
+    // The title is a one-shot. Repeated unlock gestures in this scene must
+    // not restart it after the coda. A new scene or unmute has a new generation.
+    if (this.finishedMusicGeneration === generation || this.musicPendingGeneration === generation) return false;
     this.musicPendingGeneration = generation;
     const current = () => !this.disposed && generation === this.sceneGeneration && this._enabled && this.volumes.music > 0 && this.volumes.master > 0;
     try {
       await this.prepare();
-      const own = this.sources('music', scene);
+      if (!current()) return false;
+      const own = sceneSourcesPass10(scene, this.sources('music', scene));
       const playlist = own.length || !AUDIO_MUSIC_FALLBACK_V184[scene] ? own : this.sources('music', AUDIO_MUSIC_FALLBACK_V184[scene]);
       for (const source of playlist) {
         const failureKey = `music:${source.path}:${source.sha256}`;
@@ -267,7 +289,16 @@ export class AudioDirector {
           if (!this.AudioCtor || !this.urlApi?.createObjectURL) break;
           const audio = new this.AudioCtor(), url = this.urlApi.createObjectURL(new Blob([file.data], { type: file.mime }));
           voice = { audio, url, scene, weight: 0, timer: null, stopping: false };
-          audio.loop = true; audio.preload = 'auto'; audio.volume = 0; audio.src = url;
+          audio.loop = scene !== 'menu' || source.sha256 !== SCORE_PASS10.menu.arrangement;
+          if (!audio.loop) audio.onended = () => {
+            if (!this.musicVoices.has(voice)) return;
+            if (current() && !voice.stopping) {
+              this.finishedMusicGeneration = generation;
+              this.musicStatus = 'finished';
+            }
+            this.releaseMusic(voice);
+          };
+          audio.preload = 'auto'; audio.volume = 0; audio.src = url;
           this.musicVoices.add(voice);
           while (this.musicVoices.size > 2) this.releaseMusic(this.musicVoices.values().next().value);
           let timeout;
@@ -304,7 +335,7 @@ export class AudioDirector {
   releaseMusic(voice) {
     if (!voice || !this.musicVoices.delete(voice)) return;
     clearTimeout(voice.timer);
-    try { voice.audio.pause(); voice.audio.removeAttribute('src'); voice.audio.load(); } catch {}
+    try { voice.audio.onended = null; voice.audio.pause(); voice.audio.removeAttribute('src'); voice.audio.load(); } catch {}
     this.urlApi?.revokeObjectURL?.(voice.url);
   }
   stopMusic(fadeSeconds = 0) { for (const voice of this.musicVoices) this.fadeMusic(voice, 0, fadeSeconds); this.musicStatus = 'silent'; }

@@ -1,6 +1,14 @@
 // Generated artwork supplements the existing Canvas renderer. Loading, absent
 // or rejected images leave the historical drawing in charge of the same object.
 // Source rectangles/pivots use original PNG pixels; the PNGs are never rewritten.
+// Each panorama belongs to one authored room. The pivot Y separates the
+// rear elevation and its ground reflection in the unmodified RGB original.
+function earthPanoramaV12(room,chapter,kit,roomWidth,baseline){
+  const id='room-'+room.toLowerCase(),frame=Object.freeze([0,0,2172,724]);
+  return Object.freeze({id,path:'assets/raster-v12/'+id+'.png',width:2172,height:724,
+    bounds:frame,source:frame,pivot:Object.freeze([1086,baseline]),exact:false,
+    room,chapter,kit,roomWidth,kind:'room-background'});
+}
 export const EARTH_RASTER_ASSETS_V12=Object.freeze({
   'facehugger-rest':Object.freeze({id:'facehugger-rest',path:'assets/raster-v12/facehugger-rest.png',width:1983,height:793,bounds:Object.freeze([31,70,1922,661]),source:Object.freeze([23,62,1938,677]),pivot:Object.freeze([1130,731]),kind:'creature',exact:false}),
   'fly-hover':Object.freeze({id:'fly-hover',path:'assets/raster-v12/fly-hover.png',width:1774,height:887,bounds:Object.freeze([37,39,1701,805]),source:Object.freeze([29,31,1717,821]),pivot:Object.freeze([887.5,844]),kind:'creature',exact:false}),
@@ -39,7 +47,15 @@ export const EARTH_RASTER_ASSETS_V12=Object.freeze({
   'zoo-cabinet':Object.freeze({id:'zoo-cabinet',path:'assets/raster-v12/zoo-cabinet.png',width:1086,height:1448,bounds:Object.freeze([96,82,895,1306]),source:Object.freeze([88,74,911,1322]),pivot:Object.freeze([543.5,1388]),kind:'prop',exact:false}),
   'zoo-wall-light':Object.freeze({id:'zoo-wall-light',path:'assets/raster-v12/zoo-wall-light.png',width:1774,height:887,bounds:Object.freeze([115,134,1544,655]),source:Object.freeze([107,126,1560,671]),pivot:Object.freeze([887,789]),kind:'prop',exact:false}),
   'zoo-wall-light-off':Object.freeze({id:'zoo-wall-light-off',path:'assets/raster-v12/zoo-wall-light-off.png',width:1774,height:887,bounds:Object.freeze([113,131,1548,657]),source:Object.freeze([105,123,1564,673]),pivot:Object.freeze([887,788]),kind:'prop',variant:'unlit',exact:false}),
-  'zoo-pipette':Object.freeze({id:'zoo-pipette',path:'assets/raster-v12/zoo-pipette.png',width:1024,height:1536,bounds:Object.freeze([310,63,378,1415]),source:Object.freeze([302,55,394,1431]),pivot:Object.freeze([499,1478]),kind:'prop',exact:false})
+  'zoo-pipette':Object.freeze({id:'zoo-pipette',path:'assets/raster-v12/zoo-pipette.png',width:1024,height:1536,bounds:Object.freeze([310,63,378,1415]),source:Object.freeze([302,55,394,1431]),pivot:Object.freeze([499,1478]),kind:'prop',exact:false}),
+  'room-r01':earthPanoramaV12('R01','C01','neverland',1880,457),
+  'room-r02':earthPanoramaV12('R02','C01','neverland',2240,474),
+  'room-r03':earthPanoramaV12('R03','C01','courtyard',2520,484),
+  'room-r04':earthPanoramaV12('R04','C01','neverland',1880,481),
+  'room-r05':earthPanoramaV12('R05','C02','city',2720,456),
+  'room-r06':earthPanoramaV12('R06','C02','wreck',2360,470),
+  'room-r07':earthPanoramaV12('R07','C02','tower',2480,487),
+  'room-r08':earthPanoramaV12('R08','C02','tower',2040,491),
 });
 
 // These are visual substitutions of existing Zoo objects, never new colliders.
@@ -327,4 +343,38 @@ export function drawEarthRasterBackdropV12(c,room,camera=0){
   const plan=getEarthRasterBackdropPlanV12(room,camera);
   if(!plan||plan.support.x+plan.support.w<0||plan.support.x>1280)return false;
   return drawEarthRasterImageV12(c,plan.asset,plan.sprite,'backdrop:'+plan.id,ctx=>drawEarthRasterSupportV12(ctx,plan.support));
+}
+
+// The elevated part keeps square pixels. Use the same horizontal window on
+// the floor to keep reflections under their sources. Project just the floor
+// depth onto the native 419..720 band. Camera and collision space are intact.
+export function getEarthRoomPanoramaPlanV12(room,camera){
+  if(typeof room?.id!=='string'||room.duct||!Number.isFinite(camera))return null;
+  const asset=rasterAssetV12('room-'+room.id.toLowerCase());
+  if(!asset||asset.room!==room.id||asset.kit!==room.kit||asset.chapter!==room.chapter||
+     asset.roomWidth!==room.width||room.task?.id!=='AE-'+room.id.slice(1))return null;
+  const floorY=419,baseline=asset.pivot[1],width=1280*baseline/floorY;
+  const progress=Math.max(0,Math.min(1,camera/(room.width-1280)));
+  return {id:asset.id,room:room.id,x:(asset.width-width)*progress,width,baseline,
+    height:asset.height,floorY,progress};
+}
+
+export function drawEarthRoomPanoramaV12(c,room,camera){
+  const plan=getEarthRoomPanoramaPlanV12(room,camera);
+  if(!plan||typeof c?.drawImage!=='function')return false;
+  const item=readyEarthRasterV12(plan.id);if(!item)return false;
+  const {x,width,baseline,height,floorY}=plan;
+  c.save();
+  try{
+    c.imageSmoothingEnabled=true;
+    c.drawImage(item.image,x,0,width,baseline,0,0,1280,floorY);
+    c.drawImage(item.image,x,baseline,width,height-baseline,0,floorY,1280,720-floorY);
+  }catch{
+    item.status='error';item.error='image-draw-failed';notifyEarthRasterV12(item);
+    // The full native scenery is repainted even when the lower strip failed.
+    return false;
+  }finally{c.restore();}
+  const previous=earthRasterDrawsV12.get(plan.id);
+  earthRasterDrawsV12.set(plan.id,{count:(previous?.count||0)+1,last:{usage:'panorama:'+room.id,...plan}});
+  return true;
 }

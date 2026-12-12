@@ -16,7 +16,8 @@
     "creatureProfiles": 8,
     "gameplayEquipmentEntries": 21,
     "visualEquipmentReferenceRows": 13,
-    "generatedImages": 38
+    "generatedImages": 46,
+    "completeRoomRasterBackgrounds": 8
   },
   "chapters": [
     {
@@ -417,7 +418,8 @@
       "source": [
         "FX_CHARACTERS",
         "FX_OVERVIEW"
-      ]
+      ],
+      "rasterBackground": "room-r01"
     },
     {
       "id": "R02",
@@ -649,7 +651,8 @@
       "source": [
         "FX_CHARACTERS",
         "FX_OVERVIEW"
-      ]
+      ],
+      "rasterBackground": "room-r02"
     },
     {
       "id": "R03",
@@ -794,7 +797,8 @@
       "source": [
         "FX_CHARACTERS",
         "FX_OVERVIEW"
-      ]
+      ],
+      "rasterBackground": "room-r03"
     },
     {
       "id": "R04",
@@ -1002,7 +1006,8 @@
       "source": [
         "FX_CHARACTERS",
         "FX_OVERVIEW"
-      ]
+      ],
+      "rasterBackground": "room-r04"
     },
     {
       "id": "R05",
@@ -1129,7 +1134,8 @@
       "source": [
         "EP02",
         "FX_CHARACTERS"
-      ]
+      ],
+      "rasterBackground": "room-r05"
     },
     {
       "id": "R06",
@@ -1313,7 +1319,8 @@
       "source": [
         "EP02",
         "FX_CHARACTERS"
-      ]
+      ],
+      "rasterBackground": "room-r06"
     },
     {
       "id": "R07",
@@ -1460,7 +1467,8 @@
       "source": [
         "EP02",
         "FX_CHARACTERS"
-      ]
+      ],
+      "rasterBackground": "room-r07"
     },
     {
       "id": "R08",
@@ -1624,7 +1632,8 @@
       "source": [
         "EP02",
         "FX_CHARACTERS"
-      ]
+      ],
+      "rasterBackground": "room-r08"
     },
     {
       "id": "R09",
@@ -12907,6 +12916,62 @@
       "kind": "creature",
       "useSurface": "world",
       "scope": "EN-26/EN-45 only in windup/cooldown; single open pod original, no mirror, original ceiling stem and 68-unit cooldown shift retained."
+    },
+    {
+      "id": "room-r01",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r01.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R01 • Lit de transfert et verrière sur les arbres. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r02",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r02.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R02 • Passerelle de verre au-dessus du jardin. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r03",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r03.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R03 • Bassin central et portique de mesure. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r04",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r04.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R04 • Console analogique et baie d’archives. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r05",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r05.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R05 • Carrefour sous la coque éventrée. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r06",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r06.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R06 • Nervures de coque encastrées dans le béton. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r07",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r07.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R07 • Ascenseur panoramique et escalier détruit. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r08",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r08.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R08 • Contrepoids arrêté dans la gaine. Vue latérale originale, sol projeté sur le plan natif."
     }
   ],
   "sourcesAsRecordedInV11": [
@@ -13291,7 +13356,7 @@
       "petrovich-idle"
     ],
     "roomMetricBlueprints": "not obtained",
-    "completeRoomRasterBackgrounds": 0,
+    "completeRoomRasterBackgrounds": 8,
     "vehicleExteriorSprites": 0,
     "planetTextures": 0,
     "sourceV11KnownGaps": [
@@ -13308,7 +13373,71 @@
       "orchid": "Transition frames, reverse/depth views, complete native attack cycle and final-screen metric match",
       "eye_caged": "Actual sheep host reference required; a free eye parasite is not this host",
       "eye_host": "Actual human host variant required; healthy Arthur still is not this infected encounter"
-    }
+    },
+    "roomsWithoutCompleteRasterBackground": [
+      "R09",
+      "R10",
+      "R11",
+      "R12",
+      "R13",
+      "R14",
+      "R15",
+      "R16",
+      "R17",
+      "R18",
+      "R19",
+      "R20",
+      "R21",
+      "R22",
+      "R23",
+      "R24",
+      "R25",
+      "R26",
+      "R27",
+      "R28",
+      "R29",
+      "R30",
+      "R31",
+      "R32",
+      "R33",
+      "R34",
+      "R35",
+      "R36",
+      "R37",
+      "R38",
+      "R39",
+      "R40",
+      "R41",
+      "R42",
+      "R43",
+      "R44",
+      "R45",
+      "R46",
+      "R47",
+      "R48",
+      "R49",
+      "R50",
+      "R51",
+      "R52",
+      "R53",
+      "R54",
+      "R55",
+      "R56",
+      "R57",
+      "R58",
+      "R59",
+      "R60",
+      "R61",
+      "R62",
+      "R63",
+      "R64",
+      "R65",
+      "R66",
+      "R67",
+      "R68",
+      "R69",
+      "R70"
+    ]
   },
   "pass8_20261210": {
     "newOriginalPngs": 4,
@@ -13323,5 +13452,22 @@
     ],
     "screenExact": false,
     "flyRightOnly": true
+  },
+  "pass10_20261212": {
+    "newOriginalPngs": 8,
+    "existingMechanicsChanged": false,
+    "schemaChanged": false,
+    "rooms": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R08"
+    ],
+    "remainingRoomCount": 62,
+    "screenExact": false
   }
 }

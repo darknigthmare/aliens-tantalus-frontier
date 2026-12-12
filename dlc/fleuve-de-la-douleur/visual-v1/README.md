@@ -4,6 +4,25 @@ Cette présentation dérive de la version récupérée `0.9.0-candidate.1`. Elle
 des sprites PNG individuels au jeu existant. Ce travail ne constitue pas une
 récupération de la version 0.10 autrefois restée locale.
 
+## PASS10 du 12 décembre 2026 — réseaux, service et habitat
+
+Le jeu utilise [116 sprites](GALLERY.html). Huit nouveaux PNG transparents, soit **11 910 518 octets**, reprennent les dessins Canvas de la colonie. Le moteur les affiche à 33 emplacements décoratifs dans 26 salles. Les [16 illustrations de la bible](bible/README.md) sont comptées séparément.
+
+| Objet | Sprite | Emplacements |
+| --- | --- | ---: |
+| Barrière de balisage | [`prop-barrier`](assets/prop-barrier.png) | 5 |
+| Panneau boulonné | [`prop-bolt-panel`](assets/prop-bolt-panel.png) | 5 |
+| Coude de tuyauterie | [`prop-pipe-elbow`](assets/prop-pipe-elbow.png) | 9 |
+| Raccord de ventilation | [`prop-duct-junction`](assets/prop-duct-junction.png) | 4 |
+| Hotte | [`prop-kitchen-hood`](assets/prop-kitchen-hood.png) | 2 |
+| Palan à chaîne | [`prop-chain-hoist`](assets/prop-chain-hoist.png) | 4 |
+| Fenêtre à trois vitres | [`prop-window`](assets/prop-window.png) | 3 |
+| Cabine de douche | [`prop-shower`](assets/prop-shower.png) | 1 |
+
+Le [journal de génération](GENERATION_LOG.json) conserve les empreintes des dessins de référence, des fichiers originaux et de leurs sources. Les ancrages sont mesurés au seuil alpha 128. Le rendu conserve les proportions de chaque PNG dans l’enveloppe du dessin natif. Certains détails diffèrent, notamment le nombre de maillons du palan et la hauteur de la hotte.
+
+Dans la salle électrique, une ouverture ajustée au cadran laisse voir les aiguilles devant les câbles. Le rendu conserve les deux positions, l’ordre des couches et les objets qui passent devant le cadran. En l’absence du PNG du cadran, le chemin de câbles retrouve son rendu normal. Les objets physiques, les collisions et les sauvegardes restent inchangés.
+
 ## PASS9 du 12 décembre 2026 — objets du quotidien et réseaux techniques
 
 La présentation utilise **108 sprites**. Les huit illustrations de la bible sont comptées à part. Les quatre nouveaux PNG totalisent 4 407 733 octets. Ils reprennent les proportions, la palette et les points d’ancrage des dessins Canvas existants. La matière des objets reste interprétée.

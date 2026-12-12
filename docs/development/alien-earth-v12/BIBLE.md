@@ -1,6 +1,25 @@
 # Alien: Earth — bible de contenu et suivi V12
 
-## État courant — PASS8 du 10 décembre 2026
+## État courant — PASS10 du 12 décembre 2026
+
+**8 salles sur 70** ont désormais un panorama propre. Elles couvrent les quatre salles principales de chaque chapitre C01 et C02. Les annexes suivent leur propre numérotation. Les **62 autres salles** conservent leur décor Canvas. Le [suivi des lieux](inventory.json) énumère leurs identifiants dans `remaining.roomsWithoutCompleteRasterBackground`.
+
+| Chapitre et salle | Original PNG | Repère visuel |
+| --- | --- | --- |
+| C01 / R01 | [Salle de réveil](../../../modules/alien-earth/v12/assets/raster-v12/room-r01.png) | Lit de transfert et verrière sur les arbres |
+| C01 / R02 | [Galerie des hybrides](../../../modules/alien-earth/v12/assets/raster-v12/room-r02.png) | Passerelle de verre au-dessus du jardin |
+| C01 / R03 | [Cour d’entraînement](../../../modules/alien-earth/v12/assets/raster-v12/room-r03.png) | Bassin central et portique de mesure |
+| C01 / R04 | [Annexe des souvenirs](../../../modules/alien-earth/v12/assets/raster-v12/room-r04.png) | Console analogique et baie d’archives |
+| C02 / R05 | [Rue de l’impact](../../../modules/alien-earth/v12/assets/raster-v12/room-r05.png) | Carrefour sous la coque éventrée |
+| C02 / R06 | [Brèche du Maginot](../../../modules/alien-earth/v12/assets/raster-v12/room-r06.png) | Nervures de coque encastrées dans le béton |
+| C02 / R07 | [Atrium de la tour](../../../modules/alien-earth/v12/assets/raster-v12/room-r07.png) | Ascenseur panoramique et escalier détruit |
+| C02 / R08 | [Cage d’ascenseur](../../../modules/alien-earth/v12/assets/raster-v12/room-r08.png) | Contrepoids arrêté dans la gaine |
+
+Chaque vue défile derrière les portes, les personnages et les installations du niveau. Le sol rejoint la base du mur au même endroit dans les huit salles. Les vitrages de Neverland laissent voir la végétation, puis l’éclairage passe du jour à la pluie nocturne lors du transfert vers la ville. Les panneaux, les commandes et les accès gardent les coordonnées du plan jouable. En cas d’indisponibilité de l’image, le moteur reprend son décor Canvas.
+
+Le [manifeste](manifest.json) recense **46 PNG distincts**. Les huit nouveaux fonds sont des compositions originales d’après les plans du jeu. La géométrie à l’écran de la série et ses accessoires de fond restent à documenter. Le lot conserve les [consignes de génération](generation-ledger.json) et le [relevé de contrôle PASS10](PASS10_20261212.json). Les cycles animés, la silhouette de Sullivan et les autres variantes de pose restent ouverts.
+
+## Historique — PASS8 du 10 décembre 2026
 
 La production contient **38 PNG originaux : 25 variantes humaines pour 24 personnages, huit accessoires, une Tique et quatre nouvelles poses de créatures**. Sullivan reste sans image individuelle attribuable. Aucun personnage ni lieu nouveau n’est ajouté ; le monde conserve ses 70 salles, 958 placements de props et 212 enregistrements de portail. **Aucune image n’est certifiée 1:1.** Les sections historiques gardent leurs propres dates et comptages.
 
@@ -17,7 +36,7 @@ Le vrai builder produit **65 fichiers, 25 modules JS et 38 PNG**. Deux copies ex
 
 La suite complète du module passe **1 273/1 273 tests**, dont les **57 tests raster/cycle de vie**. Les **11 contrôles HTTP historiques** et **huit contrôles Chromium ciblés** passent ; ces groupes ont des portées distinctes et ne constituent pas un parcours intégral des huit chapitres. Les quatre sauvegardes de scènes sont des fixtures initiales déclarées, suivies de vraies commandes, pauses et reprises. Le même fichier autonome fonctionne via HTTP en FR/EN sans sous-requête ; son ouverture `file://` est refusée par la politique administrateur de Chromium avant JavaScript. Le contrôle final de succession partagée demeure en attente du gel des fichiers communs : ses 15 autres cas passent, sans relâcher la garde.
 
-[Reçu courant détaillé, empreintes et limites](PASS8_20261210.json) · [Manifeste](manifest.json) · [Références](references.md) · [Journal de génération](generation-ledger.json). Les quatre images n’achèvent ni les animations, ni les variantes de tenue, ni les arrière-plans des salles, véhicules ou textures planétaires.
+[Reçu PASS8, empreintes et limites](PASS8_20261210.json) · [Manifeste](manifest.json) · [Références](references.md) · [Journal de génération](generation-ledger.json). Les quatre images n’achèvent ni les animations, ni les variantes de tenue, ni les arrière-plans des salles, véhicules ou textures planétaires.
 
 ---
 
@@ -221,7 +240,7 @@ Les transferts ci-dessus sont des transitions narratives du module. Leur présen
 | R69 | C04 / Neverland · aile médicale | Baie médicale de Neverland | R13, R14 | 13 |
 | R70 | C04 / Neverland · laboratoire sécurisé | Laboratoire sécurisé · salle des œufs | R14, R16 | 13 |
 
-Le graphe contient 204 faces de seuil physiques, soit102 connexions bidirectionnelles. Les huit transferts de chapitre sont distincts : les données contiennent donc212 portails au total, dont le dernier mène à END. Les portails détaillés, ancres, positions d’arrivée, conditions, sols et sources figurent dans `inventory.json`. La connectivité est une reconstruction de gameplay ; aucun relevé métrique complet des décors n’a été obtenu. Un lien dans le graphe ne suffit pas à prouver une traversée physique ; les tests et parcours gardent une portée distincte.
+Le graphe contient 204 faces de seuil physiques, soit 102 connexions bidirectionnelles. Les huit transferts de chapitre sont distincts : les données contiennent donc 212 portails au total, dont le dernier mène à END. Les portails détaillés, ancres, positions d’arrivée, conditions, sols et sources figurent dans `inventory.json`. La connectivité est une reconstruction de gameplay ; aucun relevé métrique complet des décors n’a été obtenu. Un lien dans le graphe ne suffit pas à prouver une traversée physique ; les tests et parcours gardent une portée distincte.
 
 Le lot V12 ne change pas les données de collision. Les nouveaux objets R18 gardent leurs supports et emprises. Le panneau de nom du Zoo a été replacé dans une bande libre au-dessus du mobilier après observation réelle du rack qui le masquait.
 
@@ -351,16 +370,16 @@ Les six matériaux ci-dessus ont un effet de bruit dans le jeu. Ils ne constitue
 | Véhicules de secours / bateaux | Références de lieu et props comme moteur hors-bord, cordage | Inventaire visuel des véhicules complets, échelle et usages ; aucun véhicule complet nouveau généré |
 | New Siam / Neverland | Décors et parcours reconstruits | Extérieurs complets, raccords spatiaux documentés et variantes de terrain |
 | Terre | Cadre narratif de la campagne | Aucune texture planétaire ni carte globale nouvelle produite ; aucune planète supplémentaire inventée dans ce lot |
-| Fonds de salle | Rendu Canvas existant | Aucun panorama raster complet nouveau ; couches de parallaxe à produire selon les lieux documentés |
+| Fonds de salle | R01 à R08 avec panorama et défilement, décor Canvas de secours | 62 salles restent à illustrer, à commencer par R09 à R12. Les relevés métriques et les variantes d’éclairage restent ouverts. |
 
 ## 10. Manquants prioritaires et critères de clôture
 
-1. Produire les dix silhouettes sans PNG, avec costume et pose compatibles avec leurs scènes ; compléter Morrow équipé du pistolet de campagne avant de promouvoir son attente mains libres hors catalogue.
-2. Compléter les animations des quinze silhouettes générées, notamment déplacements, action et équipement de Wendy/Joe ; ne pas appeler un arrêt sur image une animation terminée.
-3. Compléter les sept profils de créatures sans nouvelle image, en distinguant hôtes et stades et en obtenant des références finales lorsque les concepts seuls sont insuffisants.
+1. Vérifier une référence individuelle de Sullivan avant de compléter les 24 rôles déjà illustrés. Conserver les restrictions de costume et de posture des poses existantes.
+2. Compléter les animations des 25 variantes humaines. Pour les silhouettes réservées au catalogue, identifier une action et un costume réellement présents en jeu avant tout raccord supplémentaire.
+3. Couvrir les quatre profils de créatures sans PNG individuel et les états manquants de ceux qui en ont déjà un. Le détail par stade figure dans `inventory.json`.
 4. Compléter les armes et accessoires des treize lignes de référence, puis les variantes des 49 types de props ; garder les outils inventés séparés de l’équipement attesté.
 5. Documenter véhicules, vaisseau, terrains et extérieurs avant génération ; ne pas remplacer les inconnues par un modèle générique présenté comme canon.
-6. Vérifier les portes, supports, arrivées, collisions et changements de costume dans leur contexte réel ; maintenir la séparation entre preuve de données, test de fonctions et parcours navigateur.
+6. Poursuivre les fonds avec le couloir des appartements, l’appartement traversant et les deux quais de R09 à R12. Vérifier les portes, supports, arrivées, collisions et changements de costume dans leur contexte réel ; maintenir la séparation entre preuve de données, test de fonctions et parcours navigateur.
 
 Les lacunes V11 conservées dans `inventory.json` comprennent les plans métriques, les pièces secondaires relevées plan par plan, toutes les dotations de fond, les variantes de visage/tenue/blessure, les chorégraphies et la continuité extérieure complète. Ce suivi énumère les manques connus ; il ne prétend pas avoir recensé tous les éléments visibles de chaque épisode.
 

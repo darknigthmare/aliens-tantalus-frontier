@@ -12,7 +12,7 @@
     'human', 'alien', 'corpse', 'decor', 'prop', 'egg', 'archive', 'supply',
     'locker', 'armoryRack', 'sensor', 'emitter', 'object', 'device', 'weakpoint',
     'stretcher', 'stasisDisplay', 'door', 'shutter', 'lightPanel',
-    'tacticalGround', 'drawEffects', 'floor',
+    'tacticalGround', 'drawEffects', 'floor', 'backdrop',
   ].map(name => [name, R[name]]));
   const states = new Map(), used = new Map(), methods = new Map();
   let drawCount = 0;
@@ -361,6 +361,35 @@
     }
   };
   const interiorFloors = new Set(['medical', 'office', 'decon', 'power', 'relay', 'workshop']);
+  // Only the rear plane follows the slower native wall parallax. The existing
+  // roof pipes, pillars, signs and entrances are drawn afterward at world speed.
+  R.backdrop = function (t) {
+    const { id, kind } = this.game.room;
+    const png = interiorFloors.has(kind) ? asset('backdrop', kind) : null;
+    if (!png || !png.entry.sceneScope?.includes(id) || !png.entry.terrainScope?.includes(kind))
+      return fallback('backdrop', this, arguments);
+
+    const c = this.ctx, height = this.H * .605, scale = height / png.entry.height;
+    const span = png.entry.width * scale;
+    const offset = this.camera * .34;
+    // Keep the native underpainting at the floor seam, even on a fractional
+    // pixel. Rounded outer edges meet exactly, including left of the origin.
+    fallback('backdrop', this, arguments);
+    let ok = true;
+    c.save();
+    try {
+      c.globalAlpha *= this.highContrast ? .52 : 1;
+      for (let tile = Math.floor(offset / span); tile * span - offset < this.W; tile++) {
+        const x = Math.round(tile * span - offset);
+        const end = Math.round((tile + 1) * span - offset);
+        if (!atSource(this, png, { x, y: 0 }, (end - x) / png.entry.width, scale)) {
+          ok = false;
+          break;
+        }
+      }
+    } finally { c.restore(); }
+    if (!ok) fallback('backdrop', this, arguments);
+  };
   R.floor = function (t) {
     fallback('floor', this, arguments);
     const kind = this.game.room.kind;

@@ -1,5 +1,5 @@
 import { drawReferenceHumanV11, drawReferencePortalV11, drawReferenceBackdropV11 } from './alien-earth-reference-art-v11.js';
-import { drawEarthRasterCreatureV12, drawEarthRasterPropV12, isEarthRasterActionActiveV12 } from './alien-earth-raster-v12.js';
+import { drawEarthRoomPanoramaV12, drawEarthRasterCreatureV12, drawEarthRasterPropV12, isEarthRasterActionActiveV12 } from './alien-earth-raster-v12.js';
 import { drawSecurityGroundV9, drawSecurityDeviceV9 } from './alien-earth-security-art-v9.js';
 import { drawDuctBackdropV7, drawDuctPropV7, drawDuctHatchV7 } from './alien-earth-ducts-art-v7.js';
 import { drawContainmentPadV5 } from './alien-earth-containment-art-v5.js';
@@ -93,8 +93,7 @@ export class EarthRenderer{
  constructor(canvas){this.canvas=canvas;this.c=canvas.getContext('2d',{alpha:false});canvas.width=1280;canvas.height=720;this.camera=0;this.lastRoom=null;this.time=0;this.reduced=false;this.flashlight=false;}
  resetCamera(engine){this.camera=clamp(engine.player.x-400,0,engine.room.width-1280);}
  foot(z){return 411+z*1.08;}
- backdrop(engine){
-  if(drawDuctBackdropV7(this,engine))return;
+ proceduralScenery(engine){
   const c=this.c,r=engine.room,p=PALETTES[r.kit],cam=this.camera,t=this.time;
   const sky=c.createLinearGradient(0,0,0,720);sky.addColorStop(0,p.sky);sky.addColorStop(.65,p.wall);sky.addColorStop(1,'#101a1b');c.fillStyle=sky;c.fillRect(0,0,1280,720);
   // Distant landscape is independent of the playable layer.
@@ -155,11 +154,31 @@ export class EarthRenderer{
   drawRoomArchitectureV2(c,r,cam,t,engine.powered);
   // Floor begins exactly at the base of the structural wall.
   const fg=c.createLinearGradient(0,414,0,720);fg.addColorStop(0,p.floor);fg.addColorStop(1,'#132321');c.fillStyle=fg;c.fillRect(0,419,1280,301);
+ }
+ backdrop(engine){
+  if(drawDuctBackdropV7(this,engine))return;
+  const c=this.c,r=engine.room,p=PALETTES[r.kit],cam=this.camera;
+  const panorama=drawEarthRoomPanoramaV12(c,r,cam);
+  if(!panorama)this.proceduralScenery(engine);
+  else if(r.wiring){
+   // The native wall fixtures scroll with the player, independently of the
+   // distant wall. Carry their brackets from the existing V4 service rail.
+   const rail=r.wiring.height+16;
+   for(const fixture of r.props){
+    if(fixture.render===false||!['wall-light','wall-panel'].includes(fixture.type))continue;
+    const x=fixture.x+fixture.w*.5-cam,y=fixture.type==='wall-light'?225:210;
+    if(x<-30||x>1310)continue;
+    line(c,x,rail,x,y,'#10252ada',7);
+    line(c,x-1,rail,x-1,y,'#87a29a99',1);
+   }
+   for(const x of [259-cam,431-cam])if(x>=0&&x<=1280)line(c,x,372,x,419,'#182929d9',8);
+  }
+  // All interactive overlays, surface marks and signs retain world-space anchors.
   for(let z=25;z<=225;z+=40){const y=this.foot(z);line(c,0,y,1280,y,'#afc2a616',1);}
   for(let x=Math.floor(cam/155)*155;x<cam+1500;x+=155){const sx=x-cam;line(c,sx,420,sx+(sx-640)*.19,720,'#abcdb312',1);}
   if(['city','wreck','dock'].includes(r.kit))for(let i=0;i<22;i++){const x=(i*139-cam*.9)%1500,y=472+hash(i)*190;ellipse(c,x,y,22+hash(i+1)*50,2+hash(i)*7,'#c7dcc614');}
   if(r.kit==='jungle')for(let i=0;i<45;i++)leaf(c,(i*87-cam)%1450,455+hash(i)*245,10+hash(i+10)*12,i,'#69895145');
-  if(!r.duct){c.fillStyle='#2c4542';c.fillRect(0,419,1280,this.foot(25)-419);line(c,0,this.foot(25),1280,this.foot(25),'#758b7f',2);}
+  if(!r.duct){c.fillStyle=panorama?'#0c22294a':'#2c4542';c.fillRect(0,419,1280,this.foot(25)-419);line(c,0,this.foot(25),1280,this.foot(25),'#758b7f',2);}
   drawReferenceBackdropV11(this,engine);
   // A wall sign locates the room without an oversized overlay.
   const sx=230-cam,sy=r.id==='R18'?146:304;if(sx>-220&&sx<1250){c.fillStyle='#101f24d9';rr(c,sx,sy,230,68,3);c.fill();c.fillStyle=p.accent;c.fillRect(sx,sy,3,68);text(c,engine.chapter.id+' / '+r.level,sx+17,sy+22,11,p.accent);text(c,r.title.toUpperCase(),sx+17,sy+47,r.id==='R18'?10:12,p.light);}

@@ -1,0 +1,613 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-12",
+  "title": "Alien Earth V12 • Fonds des salles principales de C01 et C02",
+  "baselineCommit": "695292b0b45f84976a671886de3a30040c90da38",
+  "production": {
+    "beforePngs": 38,
+    "newPngs": 8,
+    "newBytes": 19784385,
+    "totalPngs": 46,
+    "allBytes": 79374170,
+    "generatedBy": "image_gen.imagegen",
+    "rawOriginalBytesPreserved": true,
+    "admittedOutputs": 8,
+    "refusedRoomOutputs": 0,
+    "source": "Données du projet et compositions originales. Les consignes exactes sont dans generation-ledger.json.",
+    "screenExactCertification": false,
+    "productionDeployment": false
+  },
+  "newAssets": [
+    {
+      "id": "room-r01",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r01.png",
+      "bytes": 2377511,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "e65826663eb0e30eb85e088cf056b1db1927bd79cdbccbdc10695e35e2810720",
+      "gitBlobSha": "b9dcaf8205774cd6482f0b00343b421e765b1154",
+      "label": "Salle de réveil",
+      "kind": "room-background",
+      "room": "R01",
+      "kit": "neverland",
+      "roomWidth": 1880,
+      "roomChapter": "C01",
+      "baseline": 457,
+      "landmark": "Lit de transfert et verrière sur les arbres"
+    },
+    {
+      "id": "room-r02",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r02.png",
+      "bytes": 2476145,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "254ecb036e7de0141d54c05f5cf01909c72abead875a1c0af8866f35e1497335",
+      "gitBlobSha": "5fd981d110da3f261938ab0bbd0d42b1ab884d44",
+      "label": "Galerie des hybrides",
+      "kind": "room-background",
+      "room": "R02",
+      "kit": "neverland",
+      "roomWidth": 2240,
+      "roomChapter": "C01",
+      "baseline": 474,
+      "landmark": "Passerelle de verre au-dessus du jardin"
+    },
+    {
+      "id": "room-r03",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r03.png",
+      "bytes": 2734185,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "50d239873edcce00b6bebed137e5f090fd1283367f5fb5ed7672fa76a1eabed0",
+      "gitBlobSha": "a911f3763202f39d0260bb5f8d8b81f85879ccb0",
+      "label": "Cour d’entraînement",
+      "kind": "room-background",
+      "room": "R03",
+      "kit": "courtyard",
+      "roomWidth": 2520,
+      "roomChapter": "C01",
+      "baseline": 484,
+      "landmark": "Bassin central et portique de mesure"
+    },
+    {
+      "id": "room-r04",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r04.png",
+      "bytes": 2220243,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "71848c505c8d9077dac94265c77ef25b55865de391883fd7f9f49f5c4d4ad08a",
+      "gitBlobSha": "977b9978aeb7a802019876d1b7a03b1fcb8ecfcf",
+      "label": "Annexe des souvenirs",
+      "kind": "room-background",
+      "room": "R04",
+      "kit": "neverland",
+      "roomWidth": 1880,
+      "roomChapter": "C01",
+      "baseline": 481,
+      "landmark": "Console analogique et baie d’archives"
+    },
+    {
+      "id": "room-r05",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r05.png",
+      "bytes": 2453537,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "8ddbce469a5c2105170e13e2f621cef408e271ce0d212244b0c192a2dd1e14e2",
+      "gitBlobSha": "38ea7b9ca6d22ad9dd94780d53b9058c924f0f45",
+      "label": "Rue de l’impact",
+      "kind": "room-background",
+      "room": "R05",
+      "kit": "city",
+      "roomWidth": 2720,
+      "roomChapter": "C02",
+      "baseline": 456,
+      "landmark": "Carrefour sous la coque éventrée"
+    },
+    {
+      "id": "room-r06",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r06.png",
+      "bytes": 2253403,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "83f5ed73fdb7cf1ebdbf204aa11f3e8b597ea190fa223893610a4b0588249e45",
+      "gitBlobSha": "75ff9008970619d18dcdf94f5e626c090fcb38fe",
+      "label": "Brèche du Maginot",
+      "kind": "room-background",
+      "room": "R06",
+      "kit": "wreck",
+      "roomWidth": 2360,
+      "roomChapter": "C02",
+      "baseline": 470,
+      "landmark": "Nervures de coque encastrées dans le béton"
+    },
+    {
+      "id": "room-r07",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r07.png",
+      "bytes": 2705372,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "9b3039b7aca34d68939bc98ad2b115ab581a65f23e636ce9dfe068e40a0f08d2",
+      "gitBlobSha": "a8dc54085fc58b16eb0e59a725bf52126c661ce3",
+      "label": "Atrium de la tour",
+      "kind": "room-background",
+      "room": "R07",
+      "kit": "tower",
+      "roomWidth": 2480,
+      "roomChapter": "C02",
+      "baseline": 487,
+      "landmark": "Ascenseur panoramique et escalier détruit"
+    },
+    {
+      "id": "room-r08",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r08.png",
+      "bytes": 2563989,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "a25968513663462a390bd56eccaf7acc8ee3396550b9605ad6ad40174bcf6aa6",
+      "gitBlobSha": "b0f80b862b21f897b5437e746eb57e2f461fcd46",
+      "label": "Cage d’ascenseur",
+      "kind": "room-background",
+      "room": "R08",
+      "kit": "tower",
+      "roomWidth": 2040,
+      "roomChapter": "C02",
+      "baseline": 491,
+      "landmark": "Contrepoids arrêté dans la gaine"
+    }
+  ],
+  "layoutSource": {
+    "id": "project-room-layouts-r01-r08",
+    "label": "R01–R08, salles des chapitres C01 et C02",
+    "kind": "Plans du projet et repères des salles",
+    "path": "modules/alien-earth/v12/src/alien-earth-data.js",
+    "sha256": "c2cfcdea2ed4ca311627bbc43fd072c24a4a3f37692ca98b802cddf36543f432"
+  },
+  "renderer": {
+    "function": "drawEarthRoomPanoramaV12",
+    "camera": "La caméra du moteur traverse les deux bords de chaque vue. La partie supérieure conserve ses proportions. Le sol utilise la même fenêtre horizontale et rejoint le mur à y = 419.",
+    "fallback": "Le décor intégral Canvas est repeint pendant le chargement, en cas de fichier absent, invalide ou incompatible et après un échec de dessin.",
+    "foreground": "Les portes, les libellés, les objets, les acteurs et le réseau électrique restent des couches natives. Les supports rejoignent le réseau existant."
+  },
+  "packaging": {
+    "builtFiles": 73,
+    "javascriptModules": 25,
+    "totalPngs": 46,
+    "sourceAndHttpBuildPngBytesMatch": 46,
+    "portablePngBytesMatch": 46,
+    "portableBytes": 106831588,
+    "portableSha256": "de85d25822b88fd5ead18131da7a3b5571c348d725f95e39039cbdc44f7c9979",
+    "portableFileUrlTested": false
+  },
+  "verification": {
+    "moduleTests": {
+      "command": "node --test --test-concurrency=2 modules/alien-earth/v12/tests/*.test.mjs",
+      "passed": 1276,
+      "failed": 0,
+      "rasterTestsIncluded": 56
+    },
+    "chromium": {
+      "browser": "154.0.8037.57",
+      "scope": "Dérivé HTTP du DLC. Le mode QA prépare les chapitres précédents et place le joueur au centre ou aux deux bords. Pour les accès, il place le joueur sur chaque seuil et fournit les prérequis locaux lors des essais déverrouillés. La touche E déclenche le passage. Aucune sauvegarde de la session n’est écrite.",
+      "driver": "scripts/qa-earth-rooms-pass10-20261212.py",
+      "driverSha256": "7f431e5d834e329b73629222452cad638a30002997b6a4c0001c57348085eefc",
+      "roomDownloadsCompared": 8,
+      "views": 24,
+      "deliberateHttp503": [
+        "room-r01",
+        "room-r02",
+        "room-r03",
+        "room-r04",
+        "room-r05",
+        "room-r06",
+        "room-r07",
+        "room-r08"
+      ],
+      "fallbackViews": 8,
+      "distinctNativeCaptures": 32,
+      "doorPassagesWithExactArrival": 16,
+      "lockedDoorAttempts": 8,
+      "doors": [
+        {
+          "start": "R01",
+          "to": "R02",
+          "goals": [],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R02"
+        },
+        {
+          "start": "R02",
+          "to": "R01",
+          "goals": [],
+          "arrival": [
+            1735,
+            125
+          ],
+          "locked": false,
+          "result": "R01"
+        },
+        {
+          "start": "R02",
+          "to": "R03",
+          "goals": [
+            "AE-02"
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": true,
+          "result": "R02"
+        },
+        {
+          "start": "R02",
+          "to": "R03",
+          "goals": [
+            "AE-02"
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R03"
+        },
+        {
+          "start": "R02",
+          "to": "R04",
+          "goals": [
+            "AE-02"
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": true,
+          "result": "R02"
+        },
+        {
+          "start": "R02",
+          "to": "R04",
+          "goals": [
+            "AE-02"
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R04"
+        },
+        {
+          "start": "R03",
+          "to": "R02",
+          "goals": [
+            "AE-02"
+          ],
+          "arrival": [
+            2095,
+            125
+          ],
+          "locked": true,
+          "result": "R03"
+        },
+        {
+          "start": "R03",
+          "to": "R02",
+          "goals": [
+            "AE-02"
+          ],
+          "arrival": [
+            2095,
+            125
+          ],
+          "locked": false,
+          "result": "R02"
+        },
+        {
+          "start": "R03",
+          "to": "R04",
+          "goals": [],
+          "arrival": [
+            1735,
+            125
+          ],
+          "locked": false,
+          "result": "R04"
+        },
+        {
+          "start": "R04",
+          "to": "R02",
+          "goals": [
+            "AE-02"
+          ],
+          "arrival": [
+            950,
+            95
+          ],
+          "locked": true,
+          "result": "R04"
+        },
+        {
+          "start": "R04",
+          "to": "R02",
+          "goals": [
+            "AE-02"
+          ],
+          "arrival": [
+            950,
+            95
+          ],
+          "locked": false,
+          "result": "R02"
+        },
+        {
+          "start": "R04",
+          "to": "R03",
+          "goals": [],
+          "arrival": [
+            2375,
+            125
+          ],
+          "locked": false,
+          "result": "R03"
+        },
+        {
+          "start": "R05",
+          "to": "R06",
+          "goals": [
+            "AE-05"
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": true,
+          "result": "R05"
+        },
+        {
+          "start": "R05",
+          "to": "R06",
+          "goals": [
+            "AE-05"
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R06"
+        },
+        {
+          "start": "R06",
+          "to": "R05",
+          "goals": [
+            "AE-05"
+          ],
+          "arrival": [
+            2575,
+            125
+          ],
+          "locked": true,
+          "result": "R06"
+        },
+        {
+          "start": "R06",
+          "to": "R05",
+          "goals": [
+            "AE-05"
+          ],
+          "arrival": [
+            2575,
+            125
+          ],
+          "locked": false,
+          "result": "R05"
+        },
+        {
+          "start": "R06",
+          "to": "R07",
+          "goals": [],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R07"
+        },
+        {
+          "start": "R06",
+          "to": "R08",
+          "goals": [],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R08"
+        },
+        {
+          "start": "R07",
+          "to": "R06",
+          "goals": [],
+          "arrival": [
+            2215,
+            125
+          ],
+          "locked": false,
+          "result": "R06"
+        },
+        {
+          "start": "R07",
+          "to": "R08",
+          "goals": [
+            "AE-07"
+          ],
+          "arrival": [
+            1895,
+            125
+          ],
+          "locked": true,
+          "result": "R07"
+        },
+        {
+          "start": "R07",
+          "to": "R08",
+          "goals": [
+            "AE-07"
+          ],
+          "arrival": [
+            1895,
+            125
+          ],
+          "locked": false,
+          "result": "R08"
+        },
+        {
+          "start": "R08",
+          "to": "R06",
+          "goals": [],
+          "arrival": [
+            1015,
+            25
+          ],
+          "locked": false,
+          "result": "R06"
+        },
+        {
+          "start": "R08",
+          "to": "R07",
+          "goals": [
+            "AE-07"
+          ],
+          "arrival": [
+            2335,
+            125
+          ],
+          "locked": true,
+          "result": "R08"
+        },
+        {
+          "start": "R08",
+          "to": "R07",
+          "goals": [
+            "AE-07"
+          ],
+          "arrival": [
+            2335,
+            125
+          ],
+          "locked": false,
+          "result": "R07"
+        }
+      ],
+      "unexpectedResourceOrPageErrors": 0
+    },
+    "independentNativeKeyboardRun": {
+      "driver": "scripts/qa-alien-earth-integration-v12.py",
+      "expectedRasterCount": 46,
+      "checksPassed": 11,
+      "hostTitleSkipped": true,
+      "scope": "Parcours au clavier de R01 à R02 et retour, pause, sauvegarde, reprise, export et import, décodage des 46 PNG, affichage mobile et contrôle du laboratoire R18.",
+      "retry": "Une première relance du parcours a expiré pendant la marche vers R02 sous forte charge. La relance sur les mêmes octets et avec les mêmes commandes passe les onze contrôles."
+    }
+  },
+  "preservation": {
+    "layoutAndSimulationRetained": true,
+    "saveSchemaChanged": false,
+    "existingCharacterOrPropFilesModified": false
+  },
+  "remaining": {
+    "totalRooms": 70,
+    "withPanorama": 8,
+    "withoutPanorama": 62,
+    "ids": [
+      "R09",
+      "R10",
+      "R11",
+      "R12",
+      "R13",
+      "R14",
+      "R15",
+      "R16",
+      "R17",
+      "R18",
+      "R19",
+      "R20",
+      "R21",
+      "R22",
+      "R23",
+      "R24",
+      "R25",
+      "R26",
+      "R27",
+      "R28",
+      "R29",
+      "R30",
+      "R31",
+      "R32",
+      "R33",
+      "R34",
+      "R35",
+      "R36",
+      "R37",
+      "R38",
+      "R39",
+      "R40",
+      "R41",
+      "R42",
+      "R43",
+      "R44",
+      "R45",
+      "R46",
+      "R47",
+      "R48",
+      "R49",
+      "R50",
+      "R51",
+      "R52",
+      "R53",
+      "R54",
+      "R55",
+      "R56",
+      "R57",
+      "R58",
+      "R59",
+      "R60",
+      "R61",
+      "R62",
+      "R63",
+      "R64",
+      "R65",
+      "R66",
+      "R67",
+      "R68",
+      "R69",
+      "R70"
+    ],
+    "limits": [
+      "Les 62 autres salles conservent leur rendu Canvas.",
+      "Huit fonds statiques, sans personnages ni acteurs incrustés. Les variantes d’éclairage et la comparaison métrique avec les lieux restent à documenter.",
+      "Les transferts entre chapitres et la campagne complète restent hors de ce contrôle."
+    ]
+  }
+}

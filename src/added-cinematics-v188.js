@@ -19,9 +19,10 @@
 // They join `CINEMATICS_V188` and play through the same Canvas player: skippable (Escape), next shot (Space,
 // Enter, click), played once per save and recorded in `storyCampaignV188.cinematicsSeen` (additive), replayable
 // from Système → Cinématiques once seen, no reward. Reduced motion: still camera, frozen rain and noise.
-// The eight CIN-A scenes have their own paintings. The original Canvas scenes remain available while
+// The eight CIN-A scenes and four mission sequences have their own paintings. The original Canvas scenes remain available while
 // loading and offline. The aft-quay board reuses the in-level board drawing of QZ-17. Lines are [PROPOSÉ].
 // No story-player import here (the player imports this file).
+import { drawMissionArtPass10, missionSourcesPass10 } from './mission-art-pass10.js';
 import { QZ17_BOARD_ACCESSES_V188, drawQz17AccessStatusV188 } from './qz17-end-access-v188.js';
 
 const t = (fr, en) => Object.freeze({ fr, en });
@@ -117,11 +118,11 @@ export const ADDED_CINEMATIC_TRIGGERS_V188 = Object.freeze({
 
 /** Sources and status of each picture (never « 1:1 »). */
 export const ADDED_CINEMATIC_FIDELITY_V188 = Object.freeze({
-  'cin-10-arriere': 'Documenté : l’arrivée sous la pluie et le détecteur de mouvement « calme » (Aliens, 1986, Hadley’s Hope). Adapté du projet : quai arrière, tableau des quatre accès de QZ-17 (même liste que le niveau), conduit en forçage manuel (V-7d). Réplique [PROPOSÉ].',
-  'cin-21': 'Adapté du projet (bible §5.10, CIN-20) : dalle du quai nord, poste de navette vide, civière. Aucune référence de franchise directe. Répliques [PROPOSÉ].',
+  'cin-10-arriere': 'Documenté : l’arrivée sous la pluie et le détecteur de mouvement « calme » (Aliens, 1986, Hadley’s Hope). Adapté du projet : quai arrière, tableau des quatre accès de QZ-17 (même liste que le niveau), conduit en forçage manuel (V-7d). Décor, navette et console PASS10. Réplique [PROPOSÉ].',
+  'cin-21': 'Adapté du projet (bible §5.10, CIN-20) : dalle du quai nord, poste de navette vide, civière. Deux lieux et navette PASS10. Aucune référence de franchise directe. Répliques [PROPOSÉ].',
   'cin-50': 'Documenté : caméras de casque des marines et leur image dégradée (Aliens, 1986, scène du centre de commandement). Adapté : dégradation progressive (déchirures, blocs, chrominance), coupure. Silhouette au plafond : art existant.',
-  'cin-59': 'Documenté : équipe de la compagnie venue récupérer l’« actif » (Alien 3, 1992, dernière partie). Adapté : transport sans marquage, commandos en deux colonnes, caisses de confinement. Le transport et les commandos sont des primitives à créer. Réplique [PROPOSÉ].',
-  'cin-73': 'Documenté : stations et vaisseaux tournants, IA de gestion (Alien: Isolation, Sevastopol, 2014, pour l’ambiance ; jamais reproduit). Adapté : rayons, sections éteintes vers le moyeu. Réplique [PROPOSÉ].',
+  'cin-59': 'Documenté : équipe de la compagnie venue récupérer l’« actif » (Alien 3, 1992, dernière partie). Adapté : transport sans marquage, commandos en deux colonnes, caisses de confinement. Site et transport PASS10, rampe ouverte et fermée. Équipe et chariots animés en Canvas. Réplique [PROPOSÉ].',
+  'cin-73': 'Documenté : stations et vaisseaux tournants, IA de gestion (Alien: Isolation, Sevastopol, 2014, pour l’ambiance ; jamais reproduit). Adapté : six rayons sur la vue PASS10. Extinction vers le moyeu en cinq temps. Réplique [PROPOSÉ].',
   'cin-a-ecole': 'Adapté du projet (CIN-A, décision du 2026-12-05) : salle de classe de la colonie, pupitres, dessins d’enfants, grille de conduit condamnée. Illustration originale PASS9 avec repli Canvas. Réplique de l’introduction de la mission.',
   'cin-a-pluie': 'Adapté du projet (CIN-A, décision du 2026-12-05) : gouttières, citerne de pluie, eau qui goutte, lampes de l’escouade. Illustration originale PASS9 avec repli Canvas. Réplique de l’introduction de la mission.',
   'cin-a-registre': 'Adapté du projet (CIN-A, décision du 2026-12-05) : capitainerie inondée, étagères, registre au fond, niveau d’eau. Illustration originale PASS9 avec repli Canvas. Réplique de l’introduction de la mission.',
@@ -301,6 +302,9 @@ function ridgeView(ctx, { local, progress, reducedMotion, W, H, commandos = fals
     for (const side of [-1, 1]) { const d = clamp(walk * 1.4 - .3, 0, 1); ctx.fillStyle = '#c8c09a'; ctx.fillRect(640 + side * 20 - 24 + side * d * 60, 538 + d * 16, 48, 26); ctx.fillStyle = '#1a1a14'; ctx.fillRect(640 + side * 20 - 18 + side * d * 60, 546 + d * 16, 36, 4); }
   }
   rain(ctx, local, reducedMotion, W, H, 'rgba(160,190,200,.22)', 140);
+  binoculars(ctx, W, H);
+}
+function binoculars(ctx, W, H) {
   // The observer's binocular frame (two overlapping circles), the ridge rock in the foreground.
   ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.arc(470, 380, 300, 0, Math.PI * 2, true); ctx.clip?.(); // outside the left lens…
   ctx.fillStyle = 'rgba(0,0,0,.72)'; ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.arc(810, 380, 300, 0, Math.PI * 2, true); ctx.fill(); ctx.restore(); // …and the right one
@@ -573,11 +577,23 @@ export function drawHelmetDegradeV188(ctx, { strength = .5, local = 0, reducedMo
   if (s > .35) { ctx.fillStyle = `rgba(233,208,122,${reducedMotion ? .8 : (seed % 4 ? .85 : .3)})`; ctx.font = '700 14px monospace'; ctx.fillText(`TRAMES PERDUES ${Math.round(s * 100)} % · LOST FRAMES`, W - 380, 124); }
 }
 
+function drawMission(ctx, scene, options) {
+  if (!drawMissionArtPass10(ctx, scene, options)) return false;
+  const { local, reducedMotion, W, H } = options;
+  if (scene.startsWith('recovery-')) {
+    rain(ctx, local, reducedMotion, W, H, 'rgba(170,197,208,.19)', 135);
+    binoculars(ctx, W, H);
+  } else if (['qz17-aft-quay', 'north-quay-landing', 'north-quay-stretcher'].includes(scene)) {
+    rain(ctx, local, reducedMotion, W, H, 'rgba(181,203,213,.21)', 162);
+  }
+  return true;
+}
+
 /** Draws one `added-shot`; returns false for any other kind (the caller keeps its own path). */
 export function drawAddedCinematicShotV188(ctx, current, { images = {}, local = 0, progress = 0, lang = 'fr', reducedMotion = false, caption = () => {}, W = 1280, H = 720 } = {}) {
   if (current?.kind !== 'added-shot' || !ADDED_CINEMATIC_SLOTS_V188[current.scene]) return false;
   const options = { images, local, progress, lang, reducedMotion, W, H };
-  switch (current.scene) {
+  if (!drawMission(ctx, current.scene, options)) switch (current.scene) {
     case 'qz17-aft-quay': aftQuay(ctx, images, options); break;
     case 'qz17-access-board': accessBoard(ctx, options); break;
     case 'north-quay-landing': northQuayLanding(ctx, options); break;
@@ -593,6 +609,7 @@ export function drawAddedCinematicShotV188(ctx, current, { images = {}, local = 
 export function drawAddedCinematicBackgroundV188(ctx, images, cinematicId, scene, { time = 0, reducedMotion = false, lang = 'fr', W = 1280, H = 720 } = {}) {
   if (!ADDED_CINEMATICS_V188[cinematicId] || !ADDED_CINEMATIC_SLOTS_V188[scene]) return false;
   const options = { images, local: time, progress: .85, lang, reducedMotion, W, H };
+  if (ADDED_CINEMATICS_V188[cinematicId].shots.at(-1)?.scene === scene && drawMission(ctx, scene, options)) return true;
   if (scene === 'qz17-aft-quay') aftQuay(ctx, images, options);
   else if (scene === 'north-quay-stretcher') northQuayStretcher(ctx, options);
   else if (scene === 'recovery-ridge') ridgeView(ctx, { ...options, commandos: true, still: true });
@@ -602,9 +619,10 @@ export function drawAddedCinematicBackgroundV188(ctx, images, cinematicId, scene
   else return false;
   return true;
 }
-/** A single place per intro, plus the radio bust at the market. Other speakers are loaded by the player. */
+/** Mission plates and sprites or one place per annex, plus the radio bust at the market. Other speakers are loaded by the player. */
 export function addedCinematicSourcesV188(id) {
-  if (id === 'cin-10-arriere') return [DROPSHIP];
+  const sources = missionSourcesPass10(id);
+  if (sources) return id === 'cin-10-arriere' ? [DROPSHIP, ...sources] : sources;
   if (!Object.hasOwn(ADDED_CINEMATICS_V188, id)) return null;
   const plate = ANNEX_ART_PASS9[ADDED_CINEMATICS_V188[id].shots[0].scene];
   if (!plate) return [];

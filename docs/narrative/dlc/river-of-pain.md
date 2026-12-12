@@ -2,6 +2,14 @@
 
 [Retour à l'index des DLC](../DLC_INDEX_20261126.md)
 
+## PASS10 du 12 décembre 2026 — du sas aux pompes
+
+La [bible interactive](../../../dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html) ajoute **huit études de lieux**. L’arrivée relie l’aire d’atterrissage, le sas et la coursive centrale. Le réfectoire et la buanderie montrent la vie quotidienne. Les archives, le garage et la station de pompage détaillent les espaces de travail. Ces vues suivent les repères du jeu. Le garage montre le pont roulant et la voie de service, avec le tracteur hors champ.
+
+La [galerie](../../../dlc/fleuve-de-la-douleur/visual-v1/GALLERY.html) ajoute **huit sprites pour 33 emplacements décoratifs**. Le cadran de la salle électrique reste lisible devant les câbles. Le modèle de collision et les 40 placements physiques des familles couvertes restent inchangés.
+
+Le jeu dispose de **116 sprites** et la bible de **16 illustrations réservées à la production**. Sur 279 fiches, 128 ont une image propre et **151 attendent encore un visuel dédié**, dont 42 lieux et 42 objets. Une fiche dispose seulement d’une vue de contexte. Les 150 autres n’ont aucune image. Les décors en couches, les animations et la comparaison canonique 1:1 restent à vérifier séparément.
+
 ## PASS9 du 12 décembre 2026 — cadrans, tasses, grilles et câbles
 
 Quatre nouveaux sprites remplacent les tracés de **39 éléments du décor**. La colonie compte six cadrans, six tasses, treize grilles d’aération et quatorze chemins de câbles concernés. Leurs proportions, leurs ancrages et leur ordre de dessin restent ceux du jeu. Les surfaces sont des interprétations des dessins Canvas.

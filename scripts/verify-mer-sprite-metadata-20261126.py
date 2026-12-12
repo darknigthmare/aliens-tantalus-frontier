@@ -191,7 +191,34 @@ INDUSTRIAL_PNGS = {
     }
 }
 PUBLISHED_0_10_6_ROWS_SHA256 = 'd5c302b5048a3e4c658200fd16a2276965a5b9bfa22cb4a26b36c66e373c374e'
-NEW_PNGS = {**WALK_PNGS, **COMPLETION_PNGS, **STATE_PNGS, **CONTINUATION_PNGS, **INTERIOR_PNGS, **INDUSTRIAL_PNGS}
+PUBLISHED_0_10_7_ROWS_SHA256 = '411781c816424f87d86fe70914b209e51c8c6b770abec30499f2fdb0552daa0e'
+BACKDROP_PNGS = {
+    "backdrop/medical": {
+        "sizeBytes": 2424389,
+        "sha256": "0f23346c1fdb6fcc3dd8014eac551be4c4ddb8342c132d6475bd233eade24fb6"
+    },
+    "backdrop/office": {
+        "sizeBytes": 2254731,
+        "sha256": "d2c13d22f705950f7b1c56347b4876c169b6395500f0a70c6f94739e82d5a54a"
+    },
+    "backdrop/decon": {
+        "sizeBytes": 2217716,
+        "sha256": "47b5d90f45ecda24fbc62695c04b698930829daea070a07fd8d6f7cdd46d8e13"
+    },
+    "backdrop/power": {
+        "sizeBytes": 2410959,
+        "sha256": "42da89b8550338078699175344ff7eb121fa9166697aa014cdaa4096bc5eef42"
+    },
+    "backdrop/relay": {
+        "sizeBytes": 2404614,
+        "sha256": "d119e8db80dcc5c47a3ab6fe10e94559e8b530047855becd45456f63e7bb961d"
+    },
+    "backdrop/workshop": {
+        "sizeBytes": 2475535,
+        "sha256": "4746537192e859318729cd9ad7a3944dd6c91c580c311fdb21f3c6e7e05e68f4"
+    }
+}
+NEW_PNGS = {**BACKDROP_PNGS, **WALK_PNGS, **COMPLETION_PNGS, **STATE_PNGS, **CONTINUATION_PNGS, **INTERIOR_PNGS, **INDUSTRIAL_PNGS}
 PUBLISHED_0_10_4_ROWS_SHA256 = '2335f0c8d687753d567479510b5208180b1f1724aa22070a3649a825b7d66f43'
 PREVIOUS_ASSET_ROWS_SHA256 = 'b7458b3d7667db1e2acd819ca18a83267e637ab3351b31b4e3818a3bcd86be34'
 
@@ -212,8 +239,8 @@ def verify(repo):
     entries = {f'{category}/{ident}': entry for category, group in pack['assets'].items() for ident, entry in group.items()}
     rows = manifest['assets']
     require(pack['version'] == 1, 'Unexpected coordinate contract')
-    require(len(rows) == len(entries) == len(actual) == 158, 'Expected 158 individual PNG assets')
-    require(pack['spriteCount'] == manifest['counts']['pngFiles'] == 158, 'Declared PNG counts differ')
+    require(len(rows) == len(entries) == len(actual) == 164, 'Expected 164 individual PNG assets')
+    require(pack['spriteCount'] == manifest['counts']['pngFiles'] == 164, 'Declared PNG counts differ')
     require(len({r['id'] for r in rows}) == len(rows), 'Duplicate asset identifiers')
     require({r['metadata']['src'] for r in rows} == set(actual), 'PNG inventory is not exact')
     require(manifest['canonicalOneToOneCertified'] is False, 'Unsupported canon certification')
@@ -226,26 +253,42 @@ def verify(repo):
     require(sum(row['sizeBytes'] for row in historical) == HISTORICAL_BYTES, 'Historical PNG byte total changed')
     require(sha256(records).hexdigest() == HISTORICAL_DIGEST, 'Historical PNG hashes or identifiers changed')
     require(manifest['historicalIntegrity']['sha256'] == HISTORICAL_DIGEST, 'Historical digest declaration differs')
-    previous_rows = sorted([row for row in rows if row['id'] not in STATE_PNGS and row['id'] not in CONTINUATION_PNGS and row['id'] not in INTERIOR_PNGS and row['id'] not in INDUSTRIAL_PNGS], key=lambda row: row['id'])
+    previous_rows = sorted([row for row in rows if row['id'] not in STATE_PNGS and row['id'] not in CONTINUATION_PNGS and row['id'] not in INTERIOR_PNGS and row['id'] not in INDUSTRIAL_PNGS and row['id'] not in BACKDROP_PNGS], key=lambda row: row['id'])
     require(len(previous_rows) == 126, 'Published 0.10.3 inventory changed')
     previous_bytes = json.dumps(previous_rows, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()
     require(sha256(previous_bytes).hexdigest() == PREVIOUS_ASSET_ROWS_SHA256, 'A published 0.10.3 asset row or metadata changed')
     require(manifest['priorEdition0_10_3Integrity']['assetRowsSha256'] == PREVIOUS_ASSET_ROWS_SHA256, '0.10.3 metadata preservation pin differs')
-    published_rows = sorted([row for row in rows if row['id'] not in CONTINUATION_PNGS and row['id'] not in INTERIOR_PNGS and row['id'] not in INDUSTRIAL_PNGS], key=lambda row: row['id'])
+    published_rows = sorted([row for row in rows if row['id'] not in CONTINUATION_PNGS and row['id'] not in INTERIOR_PNGS and row['id'] not in INDUSTRIAL_PNGS and row['id'] not in BACKDROP_PNGS], key=lambda row: row['id'])
     require(len(published_rows) == 139, 'Published 0.10.4 inventory changed')
     published_bytes = json.dumps(published_rows, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()
     require(sha256(published_bytes).hexdigest() == PUBLISHED_0_10_4_ROWS_SHA256, 'A published 0.10.4 asset row or metadata changed')
     require(manifest['priorEdition0_10_4Integrity']['assetRowsSha256'] == PUBLISHED_0_10_4_ROWS_SHA256, '0.10.4 metadata preservation pin differs')
-    published_0_10_5_rows = [row for row in rows if row['id'] not in INTERIOR_PNGS and row['id'] not in INDUSTRIAL_PNGS]
+    published_0_10_5_rows = [row for row in rows if row['id'] not in INTERIOR_PNGS and row['id'] not in INDUSTRIAL_PNGS and row['id'] not in BACKDROP_PNGS]
     require(len(published_0_10_5_rows) == 152, 'Published 0.10.5 inventory changed')
     published_0_10_5_bytes = json.dumps(published_0_10_5_rows, ensure_ascii=False, separators=(',', ':')).encode()
     require(sha256(published_0_10_5_bytes).hexdigest() == PUBLISHED_0_10_5_ROWS_SHA256, 'A published 0.10.5 asset row or metadata changed')
     require(manifest['priorEdition0_10_5Integrity']['completeAssetRowsSha256'] == PUBLISHED_0_10_5_ROWS_SHA256, '0.10.5 metadata preservation pin differs')
-    published_0_10_6_rows = [row for row in rows if row['id'] not in INDUSTRIAL_PNGS]
+    published_0_10_6_rows = [row for row in rows if row['id'] not in INDUSTRIAL_PNGS and row['id'] not in BACKDROP_PNGS]
     require(len(published_0_10_6_rows) == 154, 'Published 0.10.6 inventory changed')
     published_0_10_6_bytes = json.dumps(published_0_10_6_rows, ensure_ascii=False, separators=(',', ':')).encode()
     require(sha256(published_0_10_6_bytes).hexdigest() == PUBLISHED_0_10_6_ROWS_SHA256, 'A published 0.10.6 asset row or metadata changed')
     require(manifest['priorEdition0_10_6Integrity']['completeAssetRowsSha256'] == PUBLISHED_0_10_6_ROWS_SHA256, '0.10.6 metadata preservation pin differs')
+    published_0_10_7_rows = [row for row in rows if row['id'] not in BACKDROP_PNGS]
+    require(len(published_0_10_7_rows) == 158, 'Published 0.10.7 inventory changed')
+    published_0_10_7_bytes = json.dumps(published_0_10_7_rows, ensure_ascii=False, separators=(',', ':')).encode()
+    require(sha256(published_0_10_7_bytes).hexdigest() == PUBLISHED_0_10_7_ROWS_SHA256, 'Published 0.10.7 asset metadata changed')
+    require(manifest['priorEdition0_10_7Integrity']['completeAssetRowsSha256'] == PUBLISHED_0_10_7_ROWS_SHA256, '0.10.7 metadata preservation pin differs')
+    campaign = json.loads((repo / 'dlc/sea-of-sorrows/data/campaign.json').read_text())
+    for key in BACKDROP_PNGS:
+        kind = key.split('/')[1]
+        entry = entries[key]
+        room_ids = [r['id'] for r in campaign['rooms'] if r['kind'] == kind]
+        require(entry['sceneScope'] == room_ids and entry['terrainScope'] == [kind], f'{key}: rear plane room scope changed')
+        require(entry['crop'] == [0, 0, 2172, 724] and entry['pivot'] == [0, 0] and entry['facing'] == 'none',
+                f'{key}: complete rear plane with upper-left origin required')
+    require(manifest['coverage']['backdropKinds'] == len(BACKDROP_PNGS) == 6, 'Wall families differ')
+    require(manifest['coverage']['interiorRoomsWithPaintedBackdrop'] == sum(len(entries[k]['sceneScope']) for k in BACKDROP_PNGS) == 20,
+            'Wall coverage differs')
     by_id = {row['id']: row for row in rows}
     for key, expected in NEW_PNGS.items():
         require(key in by_id and all(by_id[key][field] == value for field, value in expected.items()),
@@ -266,20 +309,26 @@ def verify(repo):
         require(len(data) == row['sizeBytes'], f'{key}: byte length differs')
         require(data[:8] == b'\x89PNG\r\n\x1a\n', f'{key}: invalid PNG signature')
         width, height, depth, color = struct.unpack('>IIBB', data[16:26])
-        require((depth, color) == (8, 6), f'{key}: expected RGBA8 PNG')
+        require((depth, color) == (8, 2 if key in BACKDROP_PNGS else 6), f'{key}: unexpected PNG encoding')
         require((width, height) == (entry['width'], entry['height']), f'{key}: dimensions differ')
         hashes.add(digest)
         total += len(data)
         with Image.open(actual[entry['src']]) as im:
             im.load()
-            require(im.mode == 'RGBA', f'{key}: expected RGBA pixels')
-            alpha = im.getchannel('A')
-            hist = alpha.histogram()
-            require(hist[0] == row['transparentPixelCount'] and hist[0] > 0, f'{key}: transparency changed')
-            require(sum(hist[8:]) == row['visiblePixelCountAlpha8'] and sum(hist[8:]) > 0, f'{key}: visible pixels changed')
-            require(list(alpha.getbbox()) == row['alphaBounds'], f'{key}: alpha bounds differ')
-            bounds = alpha.point(lambda v: 255 if v >= 8 else 0).getbbox()
-            require(list(bounds) == row['visibleBoundsAlpha8'], f'{key}: visible bounds differ')
+            if key in BACKDROP_PNGS:
+                bounds = (0, 0, width, height)
+                require(im.mode == row['mode'] == 'RGB' and 'transparency' not in im.info, f'{key}: expected opaque panorama')
+                require(row['transparentPixelCount'] == 0 and row['visiblePixelCountAlpha8'] == width * height and
+                        row['alphaBounds'] == row['visibleBoundsAlpha8'] == list(bounds), f'{key}: opaque bounds differ')
+            else:
+                require(im.mode == 'RGBA', f'{key}: expected RGBA pixels')
+                alpha = im.getchannel('A')
+                hist = alpha.histogram()
+                require(hist[0] == row['transparentPixelCount'] and hist[0] > 0, f'{key}: transparency changed')
+                require(sum(hist[8:]) == row['visiblePixelCountAlpha8'] and sum(hist[8:]) > 0, f'{key}: visible pixels changed')
+                require(list(alpha.getbbox()) == row['alphaBounds'], f'{key}: alpha bounds differ')
+                bounds = alpha.point(lambda v: 255 if v >= 8 else 0).getbbox()
+                require(list(bounds) == row['visibleBoundsAlpha8'], f'{key}: visible bounds differ')
         x, y, w, h = entry['crop']
         require(all(isinstance(n, int) for n in [x, y, w, h]), f'{key}: crop is not in integer pixels')
         require(0 <= x < width and 0 <= y < height and 0 < w <= width-x and 0 < h <= height-y, f'{key}: crop outside image')
@@ -297,9 +346,13 @@ def verify(repo):
         if key in NEW_PNGS:
             require(provenance.get('kind') == 'imagegen-new-source' and provenance.get('generator') == 'image_gen',
                     f'{key}: new generation must not be classified as recovered artwork')
-            require(source_path == row['path'] and provenance.get('generatedOn') == ('2026-12-12' if key in INDUSTRIAL_PNGS else '2026-12-10' if key in INTERIOR_PNGS else '2026-11-26'),
+            require(source_path == row['path'] and provenance.get('generatedOn') == ('2026-12-12' if key in INDUSTRIAL_PNGS or key in BACKDROP_PNGS else '2026-12-10' if key in INTERIOR_PNGS else '2026-11-26'),
                     f'{key}: new source provenance differs')
-            if key in INDUSTRIAL_PNGS:
+            if key in BACKDROP_PNGS:
+                require(provenance.get('promptId') == key and
+                        provenance.get('promptSource') == 'docs/mer-des-chagrins-20261126/GENERATION_0_10_8.json',
+                        f'{key}: rear plane provenance missing')
+            elif key in INDUSTRIAL_PNGS:
                 require(provenance.get('promptId') == key and
                         provenance.get('promptSource') == 'docs/mer-des-chagrins-20261126/GENERATION_0_10_7.json',
                         f'{key}: industrial material prompt provenance missing')
@@ -327,10 +380,10 @@ def verify(repo):
         require(source_path and (repo / source_path).is_file(), f'{key}: original source file missing')
         require((repo / source_path).read_bytes() == data, f'{key}: original PNG bytes were changed')
 
-    require(len(hashes) == 158, 'Duplicate PNG content assigned to different assets')
-    require(total == manifest['counts']['bytes'] == 302509027, 'Unexpected PNG byte total')
+    require(len(hashes) == 164, 'Duplicate PNG content assigned to different assets')
+    require(total == manifest['counts']['bytes'] == 316696971, 'Unexpected PNG byte total')
     require(manifest['counts']['recoveredOriginalPng'] == 110 and manifest['counts']['preservedNewPng'] == 9 and
-            manifest['counts']['newContinuationPng'] == 39 and manifest['counts']['newThisPassPng'] == 4, 'Recovery and new-generation counts are conflated')
+            manifest['counts']['newContinuationPng'] == 45 and manifest['counts']['newThisPassPng'] == 6, 'Recovery and new-generation counts are conflated')
     require(dict(sorted(Counter(key.split('/')[0] for key in entries).items())) == manifest['counts']['categories'], 'Category inventory differs')
     for key in ['characters/decker-ready', 'characters/decker-crouch-ready', 'characters/decker-dodge-ready', 'characters/manning-ready']:
         require('handAnchor' in entries[key], f'{key}: primary grip attachment missing')
@@ -432,7 +485,7 @@ def verify(repo):
             (frame['width'], frame['height']) == (panel['width'], panel['height']), 'Door panel/frame source canvases differ')
     return {'verifiedPngFiles': len(rows), 'verifiedBytes': total, 'uniquePngHashes': len(hashes),
             'historicalPngFilesUnchanged': HISTORICAL_COUNT, 'historicalInventorySha256': HISTORICAL_DIGEST,
-            'previousEditionPngAndMetadataUnchanged': 154, 'previousEditionAssetRowsSha256': PUBLISHED_0_10_6_ROWS_SHA256, 'newThisEditionPngFiles': len(INDUSTRIAL_PNGS), 'newSourcePngFiles': len(NEW_PNGS), 'categories': manifest['counts']['categories'], 'browserGameplayCertified': False}
+            'previousEditionPngAndMetadataUnchanged': 158, 'previousEditionAssetRowsSha256': PUBLISHED_0_10_7_ROWS_SHA256, 'newThisEditionPngFiles': len(BACKDROP_PNGS), 'newSourcePngFiles': len(NEW_PNGS), 'categories': manifest['counts']['categories'], 'browserGameplayCertified': False}
 
 
 if __name__ == '__main__':

@@ -5,7 +5,7 @@
 root.SoSArtPack = {
   "version": 1,
   "coordinateSpace": "source-image-pixels",
-  "spriteCount": 158,
+  "spriteCount": 164,
   "assets": {
     "characters": {
       "adams": {
@@ -3380,6 +3380,166 @@ root.SoSArtPack = {
         "terrainScope": [
           "workshop"
         ]
+      }
+    },
+    "backdrop": {
+      "medical": {
+        "src": "sprites/backdrop/medical.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          0,
+          0,
+          2172,
+          724
+        ],
+        "pivot": [
+          0,
+          0
+        ],
+        "worldHeight": 724,
+        "facing": "none",
+        "sceneScope": [
+          "s03",
+          "s06",
+          "s38",
+          "s40",
+          "s45",
+          "s49"
+        ],
+        "terrainScope": [
+          "medical"
+        ],
+        "label": "Réseau médical"
+      },
+      "office": {
+        "src": "sprites/backdrop/office.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          0,
+          0,
+          2172,
+          724
+        ],
+        "pivot": [
+          0,
+          0
+        ],
+        "worldHeight": 724,
+        "facing": "none",
+        "sceneScope": [
+          "s04",
+          "s08"
+        ],
+        "terrainScope": [
+          "office"
+        ],
+        "label": "Archives des bureaux"
+      },
+      "decon": {
+        "src": "sprites/backdrop/decon.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          0,
+          0,
+          2172,
+          724
+        ],
+        "pivot": [
+          0,
+          0
+        ],
+        "worldHeight": 724,
+        "facing": "none",
+        "sceneScope": [
+          "s13",
+          "s41"
+        ],
+        "terrainScope": [
+          "decon"
+        ],
+        "label": "Filtres et poste de lavage"
+      },
+      "power": {
+        "src": "sprites/backdrop/power.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          0,
+          0,
+          2172,
+          724
+        ],
+        "pivot": [
+          0,
+          0
+        ],
+        "worldHeight": 724,
+        "facing": "none",
+        "sceneScope": [
+          "s18",
+          "s34",
+          "s42",
+          "s48"
+        ],
+        "terrainScope": [
+          "power"
+        ],
+        "label": "Distribution électrique"
+      },
+      "relay": {
+        "src": "sprites/backdrop/relay.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          0,
+          0,
+          2172,
+          724
+        ],
+        "pivot": [
+          0,
+          0
+        ],
+        "worldHeight": 724,
+        "facing": "none",
+        "sceneScope": [
+          "s16",
+          "s24",
+          "s46"
+        ],
+        "terrainScope": [
+          "relay"
+        ],
+        "label": "Baies du relais"
+      },
+      "workshop": {
+        "src": "sprites/backdrop/workshop.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          0,
+          0,
+          2172,
+          724
+        ],
+        "pivot": [
+          0,
+          0
+        ],
+        "worldHeight": 724,
+        "facing": "none",
+        "sceneScope": [
+          "s17",
+          "s47",
+          "s50"
+        ],
+        "terrainScope": [
+          "workshop"
+        ],
+        "label": "Palan de l’atelier"
       }
     }
   }

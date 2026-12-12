@@ -1455,3 +1455,61 @@ for (const [kind, [room]] of Object.entries(interiorRoomsByKind)) {
     }
   });
 }
+
+function interiorBackdropAssets() {
+  const assets = interiorTerrainAssets();
+  assets.backdrop = Object.fromEntries(Object.entries(interiorRoomsByKind).map(([kind, sceneScope]) =>
+    [kind, entry('backdrop', kind, { width: 2172, height: 724, crop: [0, 0, 2172, 724],
+      pivot: [0, 0], worldHeight: 724, facing: 'none', terrainScope: [kind], sceneScope })]));
+  return assets;
+}
+test('interior back walls tile up to the floor, with camera parallax and reduced contrast', async () => {
+  const f = boot({ assets: interiorBackdropAssets() });
+  await f.api.preload();
+  const seen = Object.fromEntries(Object.keys(interiorRoomsByKind).map(kind => [kind, []]));
+  for (const room of f.context.SoSData.rooms) {
+    f.game.enter(room.id);
+    if (!Object.hasOwn(seen, room.kind)) {
+      assertNativeParity(f, 'backdrop', [0]);
+      continue;
+    }
+    seen[room.kind].push(room.id);
+    for (const camera of [0, 100, -100, 10347]) for (const highContrast of [false, true]) {
+      Object.assign(f.renderer, { camera, highContrast });
+      f.calls.length = 0;
+      assertNoSimulationChange(f, () => f.renderer.backdrop(0));
+      const images = drawn(f);
+      assert.ok(images.length > 0, room.id);
+      let edge = sourcePoint(images[0], [0, 0])[0];
+      assert.ok(edge <= 0);
+      if (camera === 100) close(edge, -34);
+      for (const image of images) {
+        assert.equal(image.src, f.assets.backdrop[room.kind].src);
+        close(image.alpha, highContrast ? .52 : 1);
+        const [left, top] = sourcePoint(image, [0, 0]);
+        close(left, edge);
+        close(top, 0);
+        const [right, bottom] = sourcePoint(image, [2172, 724]);
+        close(bottom, f.renderer.H * .605);
+        edge = right;
+      }
+      assert.ok(edge >= f.renderer.W);
+      f.calls.length = 0;
+      assertNoSimulationChange(f, () => f.renderer.backdrop(90));
+      assert.deepEqual(drawn(f), images, 'the wall moves with the camera only');
+    }
+  }
+  assert.deepEqual(seen, interiorRoomsByKind);
+});
+for (const [kind, [room]] of Object.entries(interiorRoomsByKind)) {
+  test(kind + ' backdrop retains native wall if scope, load or dimensions fail', async () => {
+    for (const mode of ['sceneScope', 'terrainScope', 'pending', 'failed', 'wrong-size']) {
+      const assets = interiorBackdropAssets(), wall = assets.backdrop[kind];
+      if (mode.endsWith('Scope')) wall[mode] = ['foreign'];
+      const f = boot({ assets, behavior: mode.endsWith('Scope') ? {} : { [wall.src]: mode } });
+      if (mode !== 'pending') await f.api.preload();
+      f.game.enter(room);
+      assertNativeParity(f, 'backdrop', [0]);
+    }
+  });
+}

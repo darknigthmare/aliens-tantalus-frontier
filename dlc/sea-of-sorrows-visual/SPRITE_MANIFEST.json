@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "title": "La Mer des Chagrins — édition visuelle 0.10.7, sols techniques",
+  "title": "La Mer des Chagrins — édition visuelle 0.10.8, parois et plafonds",
   "date": "2026-12-12",
   "scope": "Presentation metadata for the immutable Sea of Sorrows 0.10.0 simulation",
   "counts": {
-    "pngFiles": 158,
+    "pngFiles": 164,
     "recoveredOriginalPng": 110,
     "preservedNewPng": 9,
-    "bytes": 302509027,
+    "bytes": 316696971,
     "categories": {
       "characters": 36,
       "corpses": 1,
@@ -24,10 +24,11 @@
       "planets": 1,
       "stretchers": 2,
       "terrain": 9,
-      "weapons": 4
+      "weapons": 4,
+      "backdrop": 6
     },
-    "newContinuationPng": 39,
-    "newThisPassPng": 4
+    "newContinuationPng": 45,
+    "newThisPassPng": 6
   },
   "coordinateContract": {
     "unit": "source-image-pixels",
@@ -43,7 +44,8 @@
     "stretcherOrientation": "facing none; anatomicalFacing head-right",
     "royalParasiteScale": "31.75 world units, already 1.27 times normal 25; no second multiplier",
     "doorAperture": "apertureBounds and aperturePolygon use full source-image pixels; matching frame/leaf share the frame aperture transform.",
-    "effectOrigin": "Directional effects use emissionAnchor; radial impacts use impactAnchor; ground effects use groundAnchor."
+    "effectOrigin": "Directional effects use emissionAnchor; radial impacts use impactAnchor; ground effects use groundAnchor.",
+    "backdrop": "Full image above the native floor seam, scaled uniformly to 60.5% of the viewport height. Adjacent edges rounded to the same horizontal pixel. Camera factor 0.34."
   },
   "coverage": {
     "characterIdentities": 17,
@@ -52,39 +54,41 @@
     "obstacleKinds": 6,
     "baseCampaignRooms": 50,
     "baseCampaignObstaclePlacements": 120,
-    "runtimeWorldMappings": 154,
+    "runtimeWorldMappings": 160,
     "interfaceOnlyAssets": 4,
-    "galleryAssets": 158,
+    "galleryAssets": 164,
     "decorSprites": 52,
     "terrainKindsWithPngSurface": 9,
-    "planetSprites": 1
+    "planetSprites": 1,
+    "backdropKinds": 6,
+    "interiorRoomsWithPaintedBackdrop": 20
   },
   "canonicalOneToOneCertified": false,
   "completeAnimationCycles": false,
   "imageBytesModified": false,
   "sourceCodeReconstructed": true,
   "validation": {
-    "version": "0.10.7",
+    "version": "0.10.8",
     "stage": "scoped-source-Canvas-and-native-browser-verified",
-    "nodeVisualSuite": {
-      "tests": 135,
-      "passed": 135,
-      "failed": 0
-    },
-    "metadataFilesVerified": 158,
-    "nativeCanvas": {
-      "allSourcesDecoded": 158,
-      "actualKindsDrawn": 146,
-      "roomFixtures": 50,
-      "newInteriorFloorFixtures": 48,
-      "interiorFloorFixtures": 80,
-      "totalRenderedCases": 350,
-      "browserJourney": false
-    },
     "canonicalOneToOneCertified": false,
     "fullNovelCompared": false,
-    "browserCampaign": "Native keyboard journey to s03, then twelve independent imports through the save UI. The full campaign was not played.",
-    "nativeBrowserReceipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_7.json"
+    "nodeVisualSuite": {
+      "tests": 142,
+      "passed": 142,
+      "failed": 0
+    },
+    "metadataFilesVerified": 164,
+    "nativeCanvas": {
+      "allSourcesDecoded": 164,
+      "actualKindsDrawn": 152,
+      "roomFixtures": 50,
+      "newInteriorBackdropFixtures": 80,
+      "interiorFloorFixtures": 80,
+      "totalRenderedCases": 430,
+      "browserJourney": false
+    },
+    "browserCampaign": "Native keyboard journey to s03 and twenty independent imports via the save UI. The full campaign was not played.",
+    "nativeBrowserReceipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_8.json"
   },
   "remainingWork": [
     "Prior refused adult, plasma and compact-flamethrower generation requests were not retried in this edition; native adult/plasma presentation and existing flame PNG remain.",
@@ -98,7 +102,7 @@
     "The orbital globe remains an interpretive s39 viewport layer, not a canonical map, coordinates or new playable planet.",
     "Stocked lockers depict generic packages. The mine cage, medical props and orbital globe retain the scoped limitations documented in edition 0.10.4.",
     "Support-hand anatomy, grip occlusion and continuous timing across poses still require dedicated art refinement.",
-    "All 152 images have a declared presentation use (148 world mappings, four interface illustrations); this is not a full-campaign playthrough certification."
+    "164 images have a declared presentation use (160 world mappings, four interface illustrations). Complete campaign verification remains open."
   ],
   "assets": [
     {
@@ -11532,6 +11536,482 @@
         "gallery",
         "world-renderer"
       ]
+    },
+    {
+      "id": "backdrop/medical",
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/medical.png",
+      "sizeBytes": 2424389,
+      "sha256": "0f23346c1fdb6fcc3dd8014eac551be4c4ddb8342c132d6475bd233eade24fb6",
+      "gitBlobSha": "2a3db8a0068ca3757e7cba265223e8347f4bf4b7",
+      "width": 2172,
+      "height": 724,
+      "format": "PNG",
+      "mode": "RGB",
+      "alphaBounds": [
+        0,
+        0,
+        2172,
+        724
+      ],
+      "visibleBoundsAlpha8": [
+        0,
+        0,
+        2172,
+        724
+      ],
+      "transparentPixelCount": 0,
+      "visiblePixelCountAlpha8": 1572528,
+      "pixelCount": 1572528,
+      "metadata": {
+        "src": "sprites/backdrop/medical.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          0,
+          0,
+          2172,
+          724
+        ],
+        "pivot": [
+          0,
+          0
+        ],
+        "worldHeight": 724,
+        "facing": "none",
+        "sceneScope": [
+          "s03",
+          "s06",
+          "s38",
+          "s40",
+          "s45",
+          "s49"
+        ],
+        "terrainScope": [
+          "medical"
+        ],
+        "label": "Réseau médical"
+      },
+      "calibration": {
+        "cropMethod": "Entire opaque source image.",
+        "pivotMethod": "Upper left of the rear plane, ending at the native ground seam.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Rear plane above the floor seam in s03, s06, s38, s40, s45, s49. Both projections and contrasts in Canvas. Imported room starts in Chromium."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-12",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/backdrop/medical.png",
+        "gitBlobSha": "2a3db8a0068ca3757e7cba265223e8347f4bf4b7",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_8.json",
+        "promptId": "backdrop/medical",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/world-art.js"
+        ]
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "backdrop/office",
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/office.png",
+      "sizeBytes": 2254731,
+      "sha256": "d2c13d22f705950f7b1c56347b4876c169b6395500f0a70c6f94739e82d5a54a",
+      "gitBlobSha": "d2c86f045f5df9d319eae65642254a9c53652338",
+      "width": 2172,
+      "height": 724,
+      "format": "PNG",
+      "mode": "RGB",
+      "alphaBounds": [
+        0,
+        0,
+        2172,
+        724
+      ],
+      "visibleBoundsAlpha8": [
+        0,
+        0,
+        2172,
+        724
+      ],
+      "transparentPixelCount": 0,
+      "visiblePixelCountAlpha8": 1572528,
+      "pixelCount": 1572528,
+      "metadata": {
+        "src": "sprites/backdrop/office.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          0,
+          0,
+          2172,
+          724
+        ],
+        "pivot": [
+          0,
+          0
+        ],
+        "worldHeight": 724,
+        "facing": "none",
+        "sceneScope": [
+          "s04",
+          "s08"
+        ],
+        "terrainScope": [
+          "office"
+        ],
+        "label": "Archives des bureaux"
+      },
+      "calibration": {
+        "cropMethod": "Entire opaque source image.",
+        "pivotMethod": "Upper left of the rear plane, ending at the native ground seam.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Rear plane above the floor seam in s04, s08. Both projections and contrasts in Canvas. Imported room starts in Chromium."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-12",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/backdrop/office.png",
+        "gitBlobSha": "d2c86f045f5df9d319eae65642254a9c53652338",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_8.json",
+        "promptId": "backdrop/office",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/world-art.js"
+        ]
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "backdrop/decon",
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/decon.png",
+      "sizeBytes": 2217716,
+      "sha256": "47b5d90f45ecda24fbc62695c04b698930829daea070a07fd8d6f7cdd46d8e13",
+      "gitBlobSha": "01f8517f547c7304261408560170145a78c368ba",
+      "width": 2172,
+      "height": 724,
+      "format": "PNG",
+      "mode": "RGB",
+      "alphaBounds": [
+        0,
+        0,
+        2172,
+        724
+      ],
+      "visibleBoundsAlpha8": [
+        0,
+        0,
+        2172,
+        724
+      ],
+      "transparentPixelCount": 0,
+      "visiblePixelCountAlpha8": 1572528,
+      "pixelCount": 1572528,
+      "metadata": {
+        "src": "sprites/backdrop/decon.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          0,
+          0,
+          2172,
+          724
+        ],
+        "pivot": [
+          0,
+          0
+        ],
+        "worldHeight": 724,
+        "facing": "none",
+        "sceneScope": [
+          "s13",
+          "s41"
+        ],
+        "terrainScope": [
+          "decon"
+        ],
+        "label": "Filtres et poste de lavage"
+      },
+      "calibration": {
+        "cropMethod": "Entire opaque source image.",
+        "pivotMethod": "Upper left of the rear plane, ending at the native ground seam.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Rear plane above the floor seam in s13, s41. Both projections and contrasts in Canvas. Imported room starts in Chromium."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-12",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/backdrop/decon.png",
+        "gitBlobSha": "01f8517f547c7304261408560170145a78c368ba",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_8.json",
+        "promptId": "backdrop/decon",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/world-art.js"
+        ]
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "backdrop/power",
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/power.png",
+      "sizeBytes": 2410959,
+      "sha256": "42da89b8550338078699175344ff7eb121fa9166697aa014cdaa4096bc5eef42",
+      "gitBlobSha": "6a246004bc3e3e6cb9480b9e0afa8100a400bd5e",
+      "width": 2172,
+      "height": 724,
+      "format": "PNG",
+      "mode": "RGB",
+      "alphaBounds": [
+        0,
+        0,
+        2172,
+        724
+      ],
+      "visibleBoundsAlpha8": [
+        0,
+        0,
+        2172,
+        724
+      ],
+      "transparentPixelCount": 0,
+      "visiblePixelCountAlpha8": 1572528,
+      "pixelCount": 1572528,
+      "metadata": {
+        "src": "sprites/backdrop/power.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          0,
+          0,
+          2172,
+          724
+        ],
+        "pivot": [
+          0,
+          0
+        ],
+        "worldHeight": 724,
+        "facing": "none",
+        "sceneScope": [
+          "s18",
+          "s34",
+          "s42",
+          "s48"
+        ],
+        "terrainScope": [
+          "power"
+        ],
+        "label": "Distribution électrique"
+      },
+      "calibration": {
+        "cropMethod": "Entire opaque source image.",
+        "pivotMethod": "Upper left of the rear plane, ending at the native ground seam.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Rear plane above the floor seam in s18, s34, s42, s48. Both projections and contrasts in Canvas. Imported room starts in Chromium."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-12",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/backdrop/power.png",
+        "gitBlobSha": "6a246004bc3e3e6cb9480b9e0afa8100a400bd5e",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_8.json",
+        "promptId": "backdrop/power",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/world-art.js"
+        ]
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "backdrop/relay",
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/relay.png",
+      "sizeBytes": 2404614,
+      "sha256": "d119e8db80dcc5c47a3ab6fe10e94559e8b530047855becd45456f63e7bb961d",
+      "gitBlobSha": "3744e6c39401f91cf78d53aae93e1869f1fed8fc",
+      "width": 2172,
+      "height": 724,
+      "format": "PNG",
+      "mode": "RGB",
+      "alphaBounds": [
+        0,
+        0,
+        2172,
+        724
+      ],
+      "visibleBoundsAlpha8": [
+        0,
+        0,
+        2172,
+        724
+      ],
+      "transparentPixelCount": 0,
+      "visiblePixelCountAlpha8": 1572528,
+      "pixelCount": 1572528,
+      "metadata": {
+        "src": "sprites/backdrop/relay.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          0,
+          0,
+          2172,
+          724
+        ],
+        "pivot": [
+          0,
+          0
+        ],
+        "worldHeight": 724,
+        "facing": "none",
+        "sceneScope": [
+          "s16",
+          "s24",
+          "s46"
+        ],
+        "terrainScope": [
+          "relay"
+        ],
+        "label": "Baies du relais"
+      },
+      "calibration": {
+        "cropMethod": "Entire opaque source image.",
+        "pivotMethod": "Upper left of the rear plane, ending at the native ground seam.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Rear plane above the floor seam in s16, s24, s46. Both projections and contrasts in Canvas. Imported room starts in Chromium."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-12",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/backdrop/relay.png",
+        "gitBlobSha": "3744e6c39401f91cf78d53aae93e1869f1fed8fc",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_8.json",
+        "promptId": "backdrop/relay",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/world-art.js"
+        ]
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "backdrop/workshop",
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/workshop.png",
+      "sizeBytes": 2475535,
+      "sha256": "4746537192e859318729cd9ad7a3944dd6c91c580c311fdb21f3c6e7e05e68f4",
+      "gitBlobSha": "6ebea384396f5f1419973e579c6970b3108b3056",
+      "width": 2172,
+      "height": 724,
+      "format": "PNG",
+      "mode": "RGB",
+      "alphaBounds": [
+        0,
+        0,
+        2172,
+        724
+      ],
+      "visibleBoundsAlpha8": [
+        0,
+        0,
+        2172,
+        724
+      ],
+      "transparentPixelCount": 0,
+      "visiblePixelCountAlpha8": 1572528,
+      "pixelCount": 1572528,
+      "metadata": {
+        "src": "sprites/backdrop/workshop.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          0,
+          0,
+          2172,
+          724
+        ],
+        "pivot": [
+          0,
+          0
+        ],
+        "worldHeight": 724,
+        "facing": "none",
+        "sceneScope": [
+          "s17",
+          "s47",
+          "s50"
+        ],
+        "terrainScope": [
+          "workshop"
+        ],
+        "label": "Palan de l’atelier"
+      },
+      "calibration": {
+        "cropMethod": "Entire opaque source image.",
+        "pivotMethod": "Upper left of the rear plane, ending at the native ground seam.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Rear plane above the floor seam in s17, s47, s50. Both projections and contrasts in Canvas. Imported room starts in Chromium."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-12",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/backdrop/workshop.png",
+        "gitBlobSha": "6ebea384396f5f1419973e579c6970b3108b3056",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_8.json",
+        "promptId": "backdrop/workshop",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/world-art.js"
+        ]
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
     }
   ],
   "referenceSources": [
@@ -11638,5 +12118,33 @@
     "fullNovelCompared": false,
     "browserCampaign": "See separate native browser receipt in VALIDATION_0_10_6.json; no full campaign claim.",
     "nativeBrowserReceipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_6.json"
+  },
+  "priorEdition0_10_7Integrity": {
+    "uniquePng": 158,
+    "completeAssetRowsSha256": "411781c816424f87d86fe70914b209e51c8c6b770abec30499f2fdb0552daa0e",
+    "sourceBytesAndCompleteMetadataPreserved": true
+  },
+  "priorEdition0_10_7Validation": {
+    "version": "0.10.7",
+    "stage": "scoped-source-Canvas-and-native-browser-verified",
+    "nodeVisualSuite": {
+      "tests": 135,
+      "passed": 135,
+      "failed": 0
+    },
+    "metadataFilesVerified": 158,
+    "nativeCanvas": {
+      "allSourcesDecoded": 158,
+      "actualKindsDrawn": 146,
+      "roomFixtures": 50,
+      "newInteriorFloorFixtures": 48,
+      "interiorFloorFixtures": 80,
+      "totalRenderedCases": 350,
+      "browserJourney": false
+    },
+    "canonicalOneToOneCertified": false,
+    "fullNovelCompared": false,
+    "browserCampaign": "Native keyboard journey to s03, then twelve independent imports through the save UI. The full campaign was not played.",
+    "nativeBrowserReceipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_7.json"
   }
 }

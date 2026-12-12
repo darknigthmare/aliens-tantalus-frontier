@@ -126,3 +126,9 @@ La [galerie du fabricant Wētā Workshop](https://www.wetaworkshop.com/projects/
 Les vues de T. Ocellus libre ont été examinées mais ne remplacent aucun hôte : `eye_caged` représente le mouton, `eye_host` l’humain infecté. Sullivan reste sans attribution primaire individuelle suffisamment démontrée. Une source de production, la transparence réelle et le raccord natif ne valent pas certification de silhouette, métrique ou animation 1:1. Les quatre nouveaux dessins conservent leurs octets bruts, sans miroir ni retouche Python.
 
 Les textes exacts des invocations ImageGen ne sont pas conservés dans le relevé courant. Le journal renseigne cette limite et donne des résumés explicitement distincts de prompts exacts ; aucune reconstitution n’est présentée comme une archive d’appel.
+
+## PASS10 du 12 décembre 2026 — R01 à R08
+
+Le [plan de jeu V11](../../../modules/alien-earth/v12/src/alien-earth-data.js) porte les identifiants, les thèmes, les largeurs, les accès et les objets de chaque salle. Son empreinte SHA-256 est `c2cfcdea2ed4ca311627bbc43fd072c24a4a3f37692ca98b802cddf36543f432`. La [bible](BIBLE.md) relie les originaux aux lieux correspondants.
+
+Le lit de transfert, la galerie sur la jungle, le portique, les archives, le carrefour, la brèche, l’atrium et la gaine sont des compositions d’ambiance originales. Les huit commandes du [journal](generation-ledger.json) partent du texte et du plan du jeu. Les couleurs, les éclairages et les éléments éloignés relèvent de l’adaptation. Les dimensions du décor de tournage et une correspondance image par image avec la série ne sont pas établies.

@@ -1,3 +1,13 @@
+# La Mer des Chagrins — édition visuelle 0.10.8 du 12 décembre 2026
+
+**164 PNG pour 316 696 971 octets.** La galerie présente les 164 images. Le moteur peut en afficher 160 dans les salles et quatre sont réservées à l’interface. Les 158 originaux précédents et toutes leurs métadonnées sont préservés. La simulation reste en 0.10.0.
+
+La nouvelle catégorie `backdrop` contient six panoramas originaux de 2 172 × 724 pixels. Le moteur contrôle la famille et l’identifiant de la salle avant de dessiner chaque fond. La paroi s’arrête à la limite du sol, à 60,5 % de la hauteur. Elle se déplace à 34 % de la vitesse de la caméra. Le mode à contraste élevé limite son opacité à 52 %. Les conduites, poteaux, enseignes et ouvertures du premier plan conservent leurs repères natifs. Le dessin précédent prend le relais pendant le chargement ou si le fichier échoue.
+
+Les [tests](VALIDATION_0_10_8.json) couvrent 142 vérifications de présentation, six contrôles de conservation, 430 cas Canvas et neuf contrôles Chromium. Parmi les 430 cas, 80 confrontent les fonds au dessin précédent dans vingt salles, avec les deux réglages de présentation et les deux contrastes. Les [instructions de génération](GENERATION_0_10_8.json) précisent l’origine des images. La [bible](BIBLE_COMPLETION_20261126.md) détaille les travaux de vérification encore ouverts.
+
+Les sections suivantes conservent les résultats de leur édition historique.
+
 # La Mer des Chagrins — édition visuelle 0.10.7 du 12 décembre 2026
 
 Le jeu utilise toujours la simulation 0.10.0. Les **158 PNG** occupent 302 509 027 octets. La galerie expose les 158 images, dont 154 ont un usage dans le monde et quatre servent uniquement à l’interface. Le lot ajoute les sols de décontamination, d’alimentation électrique, des relais et des ateliers dans douze salles.

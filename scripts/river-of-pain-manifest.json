@@ -1198,6 +1198,14 @@
     "dlc/fleuve-de-la-douleur/visual-v1/bible/production/uplink-study-v1.png",
     "dlc/fleuve-de-la-douleur/visual-v1/bible/production/lv426-surface-study-v1.png",
     "dlc/fleuve-de-la-douleur/visual-v1/bible/production/greenhouse-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/pad-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/airlock-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/concourse-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/mess-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/records-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/pump-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/wash-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/garage-study-v1.png",
     "dlc/fleuve-de-la-douleur/visual-v1/bible/README.md",
     "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json",
     "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.md",
@@ -1206,7 +1214,7 @@
   "unrecovered": [
     "Version 0.10 locale mentionnée dans le suivi ; aucun fichier source ni paquet sauvegardé retrouvé."
   ],
-  "visualManifestSha256": "ffdc475d6463fd14e612a57f0faaa3bf8c60d625b095edc49669bb9cec53efc0",
+  "visualManifestSha256": "99e3e7d237054a7f45ded01f395b54416131af62ea7001361460f5f93c9df2c7",
   "visualAssets": [
     {
       "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-idle-right.png",
@@ -1639,6 +1647,38 @@
     {
       "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-cable-tray.png",
       "sha256": "1b760daba12fa6bfa9140112277662fa22baa6cbf53078481d0d8408d4f322f7"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-barrier.png",
+      "sha256": "77a9147c6ef135c47d9a007e82307755d346397082cb387a65bdc01e760725c8"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-bolt-panel.png",
+      "sha256": "cbc202cb49b70fb438861f2d9bd8baccb88693edc87c4ec32802307af457f8ab"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-pipe-elbow.png",
+      "sha256": "5a584a9910365ee7c4e16af38634bc7ea3aed672ab519a98a62c1681d52a8656"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-duct-junction.png",
+      "sha256": "bd2ba119fed5f68c0b9c4ea4e15e6e7407f7bc2562c0fbf91b1ead8836d00fe1"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-kitchen-hood.png",
+      "sha256": "4acf5d5ae9e7c54fe2161977fa97b357a986fe9724c9aeabc8517b9d5a41f04c"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-chain-hoist.png",
+      "sha256": "b4f1e6226a35eb4ae307c45dad7d14822b150a6818ff6800c50ea4bf3496818c"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-window.png",
+      "sha256": "29babd589a15a2d27517ced5270dc634bab671ba07ff799a79a0619fe53c8b96"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-shower.png",
+      "sha256": "c70c13a88630ccdd01fb746319c876ea9b41f82b0e917bbea216340b92a0b374"
     }
   ]
 }

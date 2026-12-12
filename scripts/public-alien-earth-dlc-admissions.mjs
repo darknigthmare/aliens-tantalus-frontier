@@ -48,6 +48,10 @@ export const EARTH_RASTER_FILES_V12 = Object.freeze([
   'assets/raster-v12/zoo-wall-light.png',
   'assets/raster-v12/zoo-wall-light-off.png',
   'assets/raster-v12/zoo-pipette.png',
+  'assets/raster-v12/room-r01.png', 'assets/raster-v12/room-r02.png',
+  'assets/raster-v12/room-r03.png', 'assets/raster-v12/room-r04.png',
+  'assets/raster-v12/room-r05.png', 'assets/raster-v12/room-r06.png',
+  'assets/raster-v12/room-r07.png', 'assets/raster-v12/room-r08.png',
 ]);
 export const EARTH_RUNTIME_FILES_V12 = Object.freeze(['index.html', 'earth.css', ...EARTH_JS_FILES_V12, ...EARTH_RASTER_FILES_V12]);
 export const EARTH_CHANGED_ORIGINALS_V12 = Object.freeze([
@@ -58,14 +62,14 @@ export const EARTH_SOURCE_ONLY_V12 = Object.freeze([
   EARTH_RECOVERY_V11,
   'scripts/build-alien-earth-dlc.mjs', 'scripts/public-alien-earth-dlc-admissions.mjs',
   'scripts/verify-alien-earth-integration-v12.mjs', 'scripts/qa-alien-earth-integration-v12.py',
-  'scripts/qa-earth-creatures-pass8-20261210.py',
+  'scripts/qa-earth-creatures-pass8-20261210.py', 'scripts/qa-earth-rooms-pass10-20261212.py',
   '.github/workflows/alien-earth-dlc.yml',
   'docs/development/ALIEN_EARTH_GITHUB_INTEGRATION_V12.md',
   'docs/development/alien-earth-v12/README.md', 'docs/development/alien-earth-v12/BIBLE.md',
   'docs/development/alien-earth-v12/CONTINUATION.md', 'docs/development/alien-earth-v12/manifest.json',
   'docs/development/alien-earth-v12/references.md', 'docs/development/alien-earth-v12/generation-ledger.json',
   'docs/development/alien-earth-v12/index.html', 'docs/development/alien-earth-v12/inventory.json',
-  'docs/development/alien-earth-v12/PASS8_20261210.json',
+  'docs/development/alien-earth-v12/PASS8_20261210.json', 'docs/development/alien-earth-v12/PASS10_20261212.json',
   'docs/development/alien-earth-v12/qa/browser-report.json',
   'docs/development/alien-earth-v12/qa/test-report.json',
   'docs/development/alien-earth-v12/qa/raster-review.png',

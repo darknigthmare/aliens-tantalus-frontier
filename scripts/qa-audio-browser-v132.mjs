@@ -19,7 +19,7 @@ async function playwrightModule() {
     throw error;
   }
 }
-const report = { startedAt: new Date().toISOString(), checks: [], pageErrors: [], requestFailures: [] };
+const report = { startedAt: new Date().toISOString(), checks: [], pageErrors: [], requestFailures: [], cancelledMedia: [] };
 let browser, page;
 const check = (label, evidence) => report.checks.push({ label, evidence });
 const snapshot = () => page.evaluate(() => {
@@ -27,7 +27,7 @@ const snapshot = () => page.evaluate(() => {
   return audio ? { unlock: audio.unlockStatus, scene: audio.scene, status: audio.musicStatus,
     effects: [...audio.effectBuffers].map(([id, buffer]) => ({ id, duration: buffer.duration, channels: buffer.numberOfChannels })),
     music: [...audio.musicVoices].map(voice => ({ scene: voice.scene, stopping: voice.stopping,
-      paused: voice.audio.paused, time: voice.audio.currentTime, duration: voice.audio.duration })),
+      loop: voice.audio.loop, paused: voice.audio.paused, time: voice.audio.currentTime, duration: voice.audio.duration })),
     volumes: { ...audio.volumes }, voices: audio.effectVoices.size, timers: audio.timers.size } : null;
 });
 async function playing(scene) {
@@ -35,7 +35,9 @@ async function playing(scene) {
     .some(voice => voice.scene === scene && !voice.stopping && !voice.audio.paused
       && Number.isFinite(voice.audio.duration) && voice.audio.currentTime > .1), scene);
   const state = await snapshot(); assert.equal(state.scene, scene); assert.equal(state.status, 'playing');
-  assert(state.music.some(voice => voice.scene === scene && Math.abs(voice.duration - 24) < .05));
+  const duration = { menu: 150, hub: 180, mission: 24 }[scene];
+  assert(state.music.some(voice => voice.scene === scene && Math.abs(voice.duration - duration) < .05
+    && voice.loop === (duration !== 150)));
   check(`Actual ${scene} music decodes and advances after a user gesture`, state);
 }
 async function main() {
@@ -45,11 +47,18 @@ async function main() {
   const context = await browser.newContext({ viewport: { width: 1600, height: 1000 }, serviceWorkers: 'block' });
   page = await context.newPage(); page.setDefaultTimeout(25000);
   page.on('pageerror', error => report.pageErrors.push(error.message));
-  page.on('requestfailed', request => report.requestFailures.push({ url: request.url(), error: request.failure()?.errorText }));
-  await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
+  page.on('requestfailed', request => {
+    const { origin } = new URL(baseUrl), url = request.url(), error = request.failure()?.errorText;
+    // Chromium cancels queued reads on a local audio blob when the scene retires its player.
+    const retiredBlob = error === 'net::ERR_ABORTED' && request.resourceType() === 'media' && url.startsWith(`blob:${origin}/`);
+    (retiredBlob ? report.cancelledMedia : report.requestFailures).push({ url, error, resource: request.resourceType() });
+  });
+  await page.goto(baseUrl, { waitUntil: 'domcontentloaded', timeout: 90000 });
+  await page.locator('#intro-v188').waitFor({ state: 'detached', timeout: 45000 });
   await page.locator('#title-start').click({ timeout: 45000 }); await page.locator('#title-options').click();
   await playing('menu');
-  await page.waitForFunction(() => globalThis.__ATF_AUDIO_V77__.effectBuffers.size === 5);
+  await page.waitForFunction(() => ['shot', 'tracker', 'hit', 'ui', 'alarm'].every(id =>
+    globalThis.__ATF_AUDIO_V77__.effectBuffers.has(id)));
   check('Five real effects decode into reusable audio buffers', (await snapshot()).effects);
   await page.locator('#setting-music').focus(); await page.keyboard.press('Home');
   await page.waitForFunction(() => globalThis.__ATF_AUDIO_V77__.volumes.music === 0 && !globalThis.__ATF_AUDIO_V77__.musicVoices.size);
@@ -61,6 +70,7 @@ async function main() {
   await page.locator('[data-view="hub"]').click(); await playing('hub');
   await page.locator('#exit-hub').click(); await page.locator('#command-mission-v110').selectOption('pair-004-frontier');
   await page.locator('#operation-launch').click();
+  await page.locator('dialog.content-scene-v188 [data-content-choice-v188="depart"]').click();
   for (let i = 0; i < 16; i++) {
     if (await page.evaluate(() => !!globalThis.__ATF_GAME__?.running)) break;
     const advance = page.locator('[data-insertion-action="advance"]'); if (await advance.isVisible()) await advance.click();
@@ -70,10 +80,12 @@ async function main() {
   const state = await snapshot(); assert.equal(state.music.length, 1); assert.equal(state.music[0].scene, 'mission');
   check('Scene transitions retire preceding music and keep one active loop', state);
   await page.screenshot({ path: join(output, 'mission-audio.png'), fullPage: true });
+  await context.close(); page = null;
   const fallbackContext = await browser.newContext({ serviceWorkers: 'block' });
   const fallbackPage = await fallbackContext.newPage();
   await fallbackPage.route('**/assets/audio/manifest.json', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify(emptyAudioManifestV77()) }));
-  await fallbackPage.goto(baseUrl, { waitUntil: 'domcontentloaded' });
+  await fallbackPage.goto(baseUrl, { waitUntil: 'domcontentloaded', timeout: 90000 });
+  await fallbackPage.locator('#intro-v188').waitFor({ state: 'detached', timeout: 45000 });
   await fallbackPage.locator('#title-start').click({ timeout: 45000 }); await fallbackPage.locator('#title-options').click();
   await fallbackPage.waitForFunction(() => globalThis.__ATF_AUDIO_V77__?.musicStatus === 'silent-missing');
   const fallback = await fallbackPage.evaluate(() => ({ status: globalThis.__ATF_AUDIO_V77__.musicStatus,

@@ -856,7 +856,7 @@ function drawSubtitleV188(ctx, images, entry, progress, lang, local, reducedMoti
   if (entry.radio) { const seed = reducedMotion ? 3 : Math.floor(local * 18); ctx.fillStyle = 'rgba(233,208,122,.18)'; for (let i = 0; i < 60; i++) ctx.fillRect(74 + (i * 37 + seed * 11) % 80, top + 8 + (i * 53 + seed * 7) % 80, 2, 2); }
   ctx.fillStyle = entry.radio ? '#e9d07a' : '#83d5a1'; ctx.font = '700 16px monospace'; ctx.fillText(speaker.speaker, 180, top + 22);
   ctx.fillStyle = '#eef4ee'; ctx.font = '21px sans-serif';
-  const text = speaker.text[lang], visible = text.slice(0, Math.ceil(text.length * Math.min(1, progress * 1.6)));
+  const text = speaker.text[lang], visible = reducedMotion ? text : text.slice(0, Math.ceil(text.length * Math.min(1, progress * 1.6)));
   wrap(ctx, visible, W - 260).slice(0, 5).forEach((row, row_) => ctx.fillText(row, 180, top + 54 + row_ * 27));
 }
 

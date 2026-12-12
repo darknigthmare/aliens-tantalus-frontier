@@ -7,9 +7,13 @@
 - [Notes éditoriales](EDITORIAL_NOTES.json) : compléments sourcés et distinctions de continuité.
 - [Registre des illustrations](PRODUCTION_ASSETS.json) : images de production réservées à la bible, avec fichiers, références, interprétations et provenance de génération.
 
-La bible couvre le modèle récupéré de **River of Pain** et les manquants identifiés dans les références consultées : **279 fiches**, **97 PNG runtime**, **547 placements de props**, **118 détails de phase**, **128 portails / 64 connexions**. Les 93 fiches avec PNG runtime peuvent partager une même image ; elles ne constituent pas 93 images distinctes. Les illustrations de production sont comptées séparément à partir de leur registre.
+## PASS10 du 12 décembre 2026
 
-Cette édition contient **8 illustrations de production** totalisant **19 582 657 octets**, liées à **9 fiches**, dont **8 sujets principaux** et **1 fiche avec contexte uniquement**. **178 fiches restent sans image propre au sujet** et **177 sans aucune image associée**. La terrasse des antennes conserve son besoin d’illustration propre ; la tour Uplink dispose d’une fiche documentaire distincte.
+Les **279 fiches** décrivent 547 placements d’objets, 118 détails de phase et 128 portails pour 64 connexions. Les **116 sprites** du jeu correspondent à **112 fiches**. Plusieurs poses d’un même personnage peuvent figurer sur une seule fiche.
+
+Les **16 illustrations de production** totalisent **42 150 169 octets**. Elles apparaissent sur 17 fiches, dont 16 avec un sujet principal. La tour Uplink donne un contexte à la terrasse des antennes, qui attend toujours sa propre vue. Au total, **151 fiches attendent une image dédiée** et **150 n’ont encore aucune image**.
+
+Les huit nouveaux lieux reprennent les repères du modèle de la colonie. Le registre conserve pour chacun le chemin, l’empreinte et les identifiants des objets dans `data.js`. Les couleurs, le mobilier et la perspective sont interprétés. Les vues restent dans la bible. Les fonds du jeu et leurs couches de parallaxe restent à produire.
 
 La récupération spatiale est datée du **16 mai 2179**. Moore reste au poste de pilotage, séparé du groupe qui descend. Le **pistolet-grappin de la navette** et les **bras de capture de la baie** sont deux éléments distincts. La **Terre vue depuis Gateway** est un cadre orbital documentaire, séparé de **LV-426, lune de Hadley’s Hope**.
 
@@ -25,7 +29,7 @@ node scripts/build-river-of-pain-bible.mjs
 
 Le générateur relit le modèle, les notes, le manifeste runtime, le registre de production et les PNG présents. Il vérifie les identifiants, sources, couvertures de placement, signatures PNG, SHA-256 et admission exacte des illustrations, puis reconstruit JSON, Markdown et HTML.
 
-Les documents, d’abord préservés par une reconstruction distante lors de l’interruption, ont ensuite été régénérés localement depuis les 78 PNG réels. Leurs signatures, SHA-256, tailles et dimensions ont été relus et vérifiés. Aucun asset ne conserve de dimension globale ou de taille inconnue dans cette édition. Cette vérification des fichiers reste distincte d’une validation artistique ou d’un parcours en jeu.
+La première reconstruction locale utilisait 78 PNG après une sauvegarde distante pendant l’interruption. La reconstruction courante vérifie les 116 sprites et les 16 études. Leurs signatures, SHA-256, tailles et dimensions ont été relus et vérifiés. Aucun asset ne conserve de dimension globale ou de taille inconnue dans cette édition. Cette vérification des fichiers reste distincte d’une validation artistique ou d’un parcours en jeu.
 
 ## Illustrations de production
 
@@ -41,6 +45,14 @@ Le registre référence uniquement des PNG effectivement livrés dans `productio
 | [Tour Uplink](production/uplink-study-v1.png) | `rop:props:colony-uplink-tower` | `rop:lieux:aerial` |
 | [Surface de LV-426](production/lv426-surface-study-v1.png) | `rop:planetes:lv426` | `rop:terrains:material-exterior` |
 | [Serre](production/greenhouse-study-v1.png) | `rop:lieux:greenhouse` | — |
+| [Aire d’atterrissage](production/pad-study-v1.png) | `rop:lieux:pad` | — |
+| [Sas des arrivants](production/airlock-study-v1.png) | `rop:lieux:airlock` | — |
+| [Coursive centrale](production/concourse-study-v1.png) | `rop:lieux:concourse` | — |
+| [Réfectoire](production/mess-study-v1.png) | `rop:lieux:mess` | — |
+| [Salle des archives](production/records-study-v1.png) | `rop:lieux:records` | — |
+| [Station de pompage](production/pump-study-v1.png) | `rop:lieux:pump` | — |
+| [Buanderie](production/wash-study-v1.png) | `rop:lieux:wash` | — |
+| [Garage des prospecteurs](production/garage-study-v1.png) | `rop:lieux:garage` | — |
 
 Jonesy utilise la version finale sur fond opaque ; les essais de détourage rejetés restent dans l’historique de génération. Pour Daihotai, l’épave et Uplink, les silhouettes principales sont entières au seuil alpha 16 ; quelques pixels faibles en périphérie restent signalés. Ces découpes sont des illustrations de production, sans validation de leur emploi comme sprites.
 
@@ -70,4 +82,4 @@ Définition, PNG présent, intégration sélective et validation en jeu restent 
 
 Le générateur, les documents de ce dossier, le registre et ses illustrations sont des sources de production exclues du build public. Chaque nouveau chemin est admis individuellement dans `visualSourceFiles` de `scripts/river-of-pain-manifest.json`. Les images de ce registre n’entrent pas dans `visualAssets` ou `runtimeFiles`. Le générateur exige l’égalité entre les PNG déclarés et leurs chemins admis, puis contrôle les fichiers réels. Les archives v0.9, sauvegardes, dialogues et collisions ne sont pas réécrits.
 
-Le HTML utilise une pagination de 20 fiches et des images chargées à la demande. La recette finale des 279 fiches et huit illustrations a validé **29 contrôles sur 29** dans Chromium 143, sans erreur JavaScript : compteurs, pagination, filtres runtime/production/sujet, filtre `dedicated-missing`, quatre cas de la fiche `aerial`, décodage des huit images et consultation des métadonnées. Les captures d’ensemble et du Medlab en 1280 × 900, ainsi que celle de Jonesy en 390 × 844, ont été relues sans débordement. Une revue indépendante a également vérifié les fichiers, l’admission source et les rôles sujet/contexte. La validation artistique et le parcours en jeu conservent leurs états propres.
+Le HTML utilise une pagination de 20 fiches et des images chargées à la demande. La recette historique des 279 fiches et des huit premières illustrations a validé **29 contrôles sur 29** dans Chromium 143, sans erreur JavaScript : compteurs, pagination, filtres runtime/production/sujet, filtre `dedicated-missing`, quatre cas de la fiche `aerial`, décodage des huit images et consultation des métadonnées. Les captures d’ensemble et du Medlab en 1280 × 900, ainsi que celle de Jonesy en 390 × 844, ont été relues sans débordement. Une revue indépendante a également vérifié les fichiers, l’admission source et les rôles sujet/contexte. La validation artistique et le parcours en jeu conservent leurs états propres.

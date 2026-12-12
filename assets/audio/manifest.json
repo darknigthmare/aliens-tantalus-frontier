@@ -537,6 +537,12 @@
             "mime": "audio/ogg",
             "bytes": 265318,
             "sha256": "563bc7a70087c146fccd8c2bc33f193307eac695bcca747d38247fca387bb66f"
+          },
+          {
+            "path": "/assets/audio/music/menu.webm",
+            "mime": "audio/webm",
+            "bytes": 3152806,
+            "sha256": "4162fe2aa05a7546afe34b76d843f25407cd78836480c9462372e1c743d29d7b"
           }
         ],
         "fallback": "silence"
@@ -548,6 +554,12 @@
             "mime": "audio/ogg",
             "bytes": 262783,
             "sha256": "db2655c13a2bb05942df9ec0664dff384cb952f6272320c0f071560d54bfe4e5"
+          },
+          {
+            "path": "/assets/audio/music/hub.webm",
+            "mime": "audio/webm",
+            "bytes": 3496761,
+            "sha256": "07457edb3d6ed5014651eea6fbf5a116121f8835419f2c93841b0b253e68bcd2"
           }
         ],
         "fallback": "silence"

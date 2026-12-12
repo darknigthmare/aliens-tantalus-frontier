@@ -91,6 +91,22 @@
         body.alarm > 0 ? '#d6aa7b' : '#91bbb0', 'center');
     }
   };
+  // A wall gauge is drawn in FIXTURES before the ACTORS tray at the same
+  // depth. Leave the actual dial visible through the tray. Preserve intervening
+  // actors, native sorting and both full image transforms.
+  function gaugeOpening(renderer, room, tray, scale) {
+    const sprites = root.ROP_SPRITES, wall = sprites.propLayouts.gauge;
+    const gauge = room.props.find(p => p.kind === 'gauge' && p.layer === 'FIXTURES'
+      && !p.collidable && !p.footprint && p.z === tray.z);
+    if (!gauge) return null;
+    const entry = sprites.select({ category: 'prop', targetId: 'gauge',
+      pose: 'static', weapon: 'none', state: 'normal', facing: 0 });
+    if (!entry) return null;
+    const position = renderer.project(gauge.x, gauge.z), bounds = entry.asset.bounds;
+    const unit = scale * Math.min(wall.width / bounds.w, wall.height / bounds.h);
+    return { x: position.x + wall.centerX * scale, y: position.y + wall.bottom * scale - bounds.h * unit / 2,
+      rx: bounds.w * unit / 2, ry: bounds.h * unit / 2 };
+  }
   function drawPropImage(prop, room, state) {
     const sprites = root.ROP_SPRITES;
     const layout = sprites && Object.hasOwn(sprites.propLayouts, prop.kind) && sprites.propLayouts[prop.kind];
@@ -133,10 +149,25 @@
       // Preserve aspect ratio and the complete PNG, contained in the native
       // body envelope. A wall clock must not descend to the floor, and a wide
       // generated body must not expand into a neighbouring passage.
-      const drawn = sprites.draw(this.ctx, entry, {
-        x: position.x + layout.centerX * scale,
-        y: position.y + layout.bottom * scale, scale: scale * fit, facing: 0
-      });
+      const placement = { x: position.x + layout.centerX * scale,
+        y: position.y + layout.bottom * scale, scale: scale * fit, facing: 0 };
+      const dial = prop.kind === 'cable-tray' && prop.layer === 'ACTORS'
+        && gaugeOpening(this, room, prop, scale);
+      let drawn;
+      if (dial && Math.abs(placement.x - dial.x) < layout.width * scale / 2 + dial.rx) {
+        const c = this.ctx;
+        c.save();
+        try {
+          c.beginPath();
+          c.rect(position.x + layout.left * scale, position.y + layout.top * scale,
+            layout.width * scale, layout.height * scale);
+          c.moveTo(dial.x + dial.rx, dial.y);
+          c.ellipse(dial.x, dial.y, dial.rx, dial.ry, 0, 0, Math.PI * 2);
+          c.clip('evenodd');
+          c.beginPath();
+          drawn = sprites.draw(c, entry, placement);
+        } finally { c.restore(); }
+      } else drawn = sprites.draw(this.ctx, entry, placement);
       if (drawn && Object.hasOwn(propCaptions, prop.kind)) {
         const [text, x, y, size, color] = propCaptions[prop.kind];
         this.ctx.save();

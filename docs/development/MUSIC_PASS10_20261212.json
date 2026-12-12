@@ -1,0 +1,119 @@
+{
+  "date": "2026-12-12",
+  "base": "695292b0b45f84976a671886de3a30040c90da38",
+  "status": "Deux versions instrumentales originales de travail intégrées. Choix artistique et écoute humaine en attente.",
+  "references": [
+    "docs/narrative/CAMPAGNE_PRINCIPALE.md §46.2 à §47, §50.1 et §51",
+    "LICENSE_NOTICE.md"
+  ],
+  "composer": "scripts/compose-music-pass10.py",
+  "composerSha256": "3a3c2065e151fd37d518f16fb241f285a298cdf169c27fc7de355007abde4f9a",
+  "runtime": "src/audio.js",
+  "manifest": "assets/audio/manifest.json",
+  "manifestSha256": "44780ff771270e2d11cf0290461bcbf42eef6fab7f767b09dc9278d97e893ef7",
+  "tracks": {
+    "menu": {
+      "id": "M-01",
+      "path": "assets/audio/music/menu.webm",
+      "bytes": 3152806,
+      "sha256": "4162fe2aa05a7546afe34b76d843f25407cd78836480c9462372e1c743d29d7b",
+      "masterSha256": "15b0d00db8cba7e60375afd8a09dee15febd4072dfadef3691660b9ca1bbef24",
+      "durationSeconds": 150,
+      "channels": 2,
+      "sampleRate": 48000,
+      "decodedFrames": 7200000,
+      "codec": "Opus",
+      "integratedLUFS": -26.0,
+      "peakDBTP": -6.5,
+      "loudnessRangeLU": 14.9,
+      "seamStepPeak": 1.401298464324817e-45,
+      "ordinaryStepRMS": 0.002459524432197213,
+      "masterSeamStepPeak": 0.0,
+      "loop": false,
+      "title": "Thème principal du Tantalus",
+      "bpm": 60,
+      "usage": "Menu principal, y compris le créneau partagé avec CIN-00. Une lecture par entrée dans la scène.",
+      "composition": "Appel de cuivre solitaire, cordes en clusters, pulsations métalliques, caisse claire discrète à partir de la 76e seconde et montée des cors. Après le sommet, le relais revient dans le silence.",
+      "motifSeconds": [
+        [
+          3.88,
+          6.6,
+          10.71
+        ],
+        [
+          124.1,
+          126.82,
+          130.93
+        ]
+      ],
+      "motifMidi": [
+        65,
+        60,
+        59
+      ]
+    },
+    "hub": {
+      "id": "M-02",
+      "path": "assets/audio/music/hub.webm",
+      "bytes": 3496761,
+      "sha256": "07457edb3d6ed5014651eea6fbf5a116121f8835419f2c93841b0b253e68bcd2",
+      "masterSha256": "c4ddeb51e860d1f99e71f6384b81cf62200e10b462a4fdba84fe870dcfc86936",
+      "durationSeconds": 180,
+      "channels": 2,
+      "sampleRate": 48000,
+      "decodedFrames": 8640000,
+      "codec": "Opus",
+      "integratedLUFS": -25.5,
+      "peakDBTP": -10.7,
+      "loudnessRangeLU": 5.9,
+      "seamStepPeak": 0.002104341983795166,
+      "ordinaryStepRMS": 0.001791382092051208,
+      "masterSeamStepPeak": 0.00213623046875,
+      "loop": true,
+      "title": "Tantalus, quart de nuit",
+      "bpm": 55,
+      "usage": "Hub. Lecture en boucle.",
+      "composition": "Piano feutré, bourdonnement mécanique, cordes et nappes. Quinze phrases de onze temps en groupes de quatre, quatre et trois. Le célesta reprend le relais une seule fois, une octave plus haut.",
+      "motifSeconds": [
+        [
+          85.0909,
+          87.8182,
+          91.9091
+        ]
+      ],
+      "motifMidi": [
+        77,
+        72,
+        71
+      ]
+    }
+  },
+  "synthesis": "Synthèse hors ligne sur partition originale du projet. Oscillateurs, banques de partiels gaussiens, piano à cordes désaccordées, bruit filtré et réverbération stéréo par convolution. Aucun échantillon ni mélodie externe. Les propositions Flow prévues du côté du propriétaire restent distinctes.",
+  "software": {
+    "python": "3.12",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "ffmpeg": "7.1.5",
+    "encoder": "libopus, 144 kbit/s VBR"
+  },
+  "reproduction": "python3 scripts/compose-music-pass10.py --out /tmp/score-pass10",
+  "repeatRenderedIdentically": true,
+  "measurements": "Durée et nombre de trames après décodage FFmpeg à 48 kHz. Mesures EBU R128 sur les WebM encodés. Les écarts de raccord sont les valeurs absolues maximales entre le dernier et le premier échantillon de chaque canal. Le conteneur inclut 8 ms de délai de codage. Le navigateur peut ajouter une latence au bouclage.",
+  "playback": "Les deux anciens Ogg de 24 s restent disponibles en cas d’absence du WebM, de codec indisponible ou de rejet du fichier. Les scènes en repli conservent leurs listes V77. Les réglages de volume et le stockage des parties restent inchangés.",
+  "checks": [
+    "npm run audio:check",
+    "node --test scripts/verify-music-pass10.mjs scripts/verify-audio-score-v132.mjs scripts/verify-audio-lifecycle-v162.mjs scripts/verify-audio-cues-v188.mjs scripts/verify-bugfix-audio-settings-v188.mjs"
+  ],
+  "limitations": [
+    "Les morceaux ne sont pas certifiés à l’écoute sur enceintes, casque ou téléphone.",
+    "Un navigateur sans prise en charge du codec peut lire les boucles courtes.",
+    "La mission et les sept autres emplacements conservent leurs règles. Les 29 autres morceaux complets de la bible restent à produire."
+  ],
+  "browser": {
+    "script": "scripts/qa-audio-native-v162.py",
+    "checks": 22,
+    "browser": "154.0.8037.57",
+    "transfers": 51,
+    "method": "Gestes natifs du titre, réglages, navigation, mission et rechargement. Profil importé avec les commandes du jeu. Contextes séparés et réponses 404 simulées pour les deux WebM puis le manifeste."
+  }
+}

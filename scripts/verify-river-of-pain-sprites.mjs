@@ -99,7 +99,7 @@ const decorative = prop => !prop.collidable && !prop.footprint;
 // Independent measurements of the frozen native Canvas geometry, before any
 // PNG is selected. All admitted prop bodies use this flat local transform.
 // Text and the shared floor shadow are separate from the measured body.
-function nativeBodyBounds(calls) {
+function nativeBodyBounds(calls, kind) {
   const points = [];
   for (const { method, args } of calls) {
     const [x, y, a, b] = args;
@@ -111,6 +111,14 @@ function nativeBodyBounds(calls) {
     else if (method === 'ellipse') {
       if (x === 0 && y === 1 && a === 45 && b === 7) continue;
       points.push([x - a, y - b], [x + a, y + b]);
+    }
+    if (method === 'quadraticCurveTo' && kind === 'pipe-elbow') {
+      // The monotone bend stays within the turn and the straight sections.
+      // Only its horizontal outer stroke extends beyond the other bounds.
+      assert.deepEqual(points, [[-60, -136], [17, -136]]);
+      assert.deepEqual(args, [38, -136, 38, -114]);
+      points.push([17, y - 18 / 2], [a, b]);
+      continue;
     }
     assert.ok(!['rotate', 'transform', 'bezierCurveTo', 'quadraticCurveTo'].includes(method),
       'A newly complex body needs a new independent geometry measurement.');
@@ -751,13 +759,13 @@ test('only static noncollidable props change; physical cover, portal and object 
 
 test('decorative prop contracts match real native body bounds, including wall mounts and wheel bottoms', async () => {
   const fixture = await runtime(), candidates = roomProps(fixture.context);
-  assert.equal(Object.keys(propLayouts).length, 56);
+  assert.equal(Object.keys(propLayouts).length, 64);
   for (const [kind, layout] of Object.entries(propLayouts)) {
     const candidate = candidates.find(row => row.prop.kind === kind && decorative(row.prop));
     assert.ok(candidate, kind + ' exists as decorative content in the frozen map.');
     fixture.calls.length = 0;
     fixture.renderer.prop(candidate.prop, candidate.room, fixture.sim.s);
-    const native = nativeBodyBounds(fixture.calls);
+    const native = nativeBodyBounds(fixture.calls, kind);
     for (const side of ['left', 'right', 'top', 'bottom']) {
       // The native plant's thick leaf strokes extend three units beyond their
       // path centreline. Other rows are body geometry without stroke padding.
@@ -777,7 +785,7 @@ test('decorative prop contracts match real native body bounds, including wall mo
   }
 });
 
-test('all 266 admitted map instances use PNGs and all 40 physical instances retain their exact native rendering', async () => {
+test('all 299 admitted map instances use PNGs and all 40 physical instances retain their exact native rendering', async () => {
   const native = await runtime(), covered = await runtime(Object.keys(propLayouts).map(kind => propAsset(kind)));
   const beforeMap = JSON.stringify(covered.context.ROP_DATA.rooms), beforeState = JSON.stringify(covered.sim.s);
   let admitted = 0, physical = 0;
@@ -795,7 +803,7 @@ test('all 266 admitted map instances use PNGs and all 40 physical instances reta
       assert.equal(JSON.stringify(covered.calls), JSON.stringify(native.calls), prop.id + ': complete native body.');
     }
   }
-  assert.equal(admitted, 266); assert.equal(physical, 40);
+  assert.equal(admitted, 299); assert.equal(physical, 40);
   assert.equal(JSON.stringify(covered.context.ROP_DATA.rooms), beforeMap, 'Positions, routes and footprints stay native.');
   assert.equal(JSON.stringify(covered.sim.s), beforeState, 'Rendering does not mutate simulation or saves.');
 });
@@ -823,6 +831,35 @@ test('decorative prop selection excludes synthesized hardware, another room and 
   covered.calls.length = 0;
   covered.renderer.prop({ ...clock.prop, z: .7 }, clock.room, covered.sim.s);
   assert.equal(pngs(covered.calls).length, 1);
+});
+
+test('cable trays respect a mounted dial at equal depth without changing the map or the fallback', async () => {
+  for (const withGauge of [true, false]) {
+    const fixture = await runtime([propAsset('cable-tray'), ...(withGauge ? [propAsset('gauge', { bounds: { x: 10, y: 110, w: 80, h: 80 } })] : [])]);
+    const { renderer, calls } = fixture;
+    renderer.scale = 1.5; renderer.cam = 100; renderer.h = 760;
+    const before = JSON.stringify(fixture.context.ROP_DATA.rooms);
+    for (const { room, prop } of roomProps(fixture.context).filter(row => row.prop.kind === 'cable-tray')) {
+      calls.length = 0;
+      renderer.prop(prop, room, fixture.sim.s);
+      const clip = calls.find(c => c.method === 'clip');
+      assert.equal(pngs(calls).length, 1);
+      const expected = withGauge && ['power', 'pump'].includes(room.id);
+      assert.equal(Boolean(clip), expected, room.id);
+      if (!expected) continue;
+      assert.deepEqual(clip.args, ['evenodd']);
+      const gauge = room.props.find(p => p.kind === 'gauge');
+      const pos = renderer.project(gauge.x, gauge.z), scale = renderer.scale * (.8 + gauge.z * .28);
+      const [x, y, rx, ry] = calls.find(c => c.method === 'ellipse').args;
+      assert.equal(x, pos.x);
+      assert.equal(y + ry, pos.y - 109 * scale);
+      assert.ok(Math.abs(ry - 25 * scale) < 1e-8);
+      assert.ok(Math.abs(rx / ry - 1) < 1e-8);
+      assert.deepEqual(calls.filter(c => ['save', 'restore'].includes(c.method)).map(c => c.method),
+        ['save', 'save', 'restore', 'restore']);
+    }
+    assert.equal(JSON.stringify(fixture.context.ROP_DATA.rooms), before);
+  }
 });
 
 test('each decorative image stays whole, proportional and inside its native body envelope at every tested depth', async () => {

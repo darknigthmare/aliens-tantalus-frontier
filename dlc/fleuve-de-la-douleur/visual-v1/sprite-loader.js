@@ -63,7 +63,11 @@
     beacon: [-18, 18, -142, 0], fuel: [-48, 58, -73, 0],
     antenna: [-40, 40, -230, 0], pipe: [-120, 98, -117, 0], cable: [-120, 98, -117, 0],
     gauge: [-25, 25, -159, -109], mug: [-9, 17, -23, 0],
-    'vent-cover': [-66, 66, -175, -123], 'cable-tray': [-66, 66, -175, -123]
+    'vent-cover': [-66, 66, -175, -123], 'cable-tray': [-66, 66, -175, -123],
+    barrier: [-62, 60, -68, 0], 'bolt-panel': [-36, 36, -148, -99],
+    'pipe-elbow': [-60, 52, -145, -24], 'duct-junction': [-66, 66, -175, -123],
+    'kitchen-hood': [-66, 66, -175, -123], 'chain-hoist': [-25, 25, -225, -41],
+    window: [-105, 105, -175, -53], shower: [-52.5, 62.5, -170, 0]
   };
   const propLayouts = Object.freeze(Object.fromEntries(Object.entries(propEnvelopeRows)
     .map(([kind, [left, right, top, bottom]]) => [kind, Object.freeze({

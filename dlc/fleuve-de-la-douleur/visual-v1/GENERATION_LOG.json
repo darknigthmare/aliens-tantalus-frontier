@@ -4,7 +4,7 @@
   "sourceCommit": "cd5a58a6fea3084dfbbbb5516be9d0f6972d2320",
   "originalStandaloneSha256": "91ae538879b939018cea5dc3ba2eb9e45faea7693fdd952efbe8531b33cdfced",
   "referenceRegister": "../../../docs/development/RIVER_OF_PAIN_SPRITE_REFERENCES.md",
-  "coverage": "108 PNG utilisés par le jeu. Les 104 images précédentes et leurs métadonnées sont conservées. Quatre nouveaux originaux couvrent 39 emplacements décoratifs. Aucun changement de la simulation. La fidélité 1:1 reste à valider.",
+  "coverage": "116 PNG utilisés par le jeu. Les 108 images précédentes et leurs métadonnées sont conservées. Huit nouveaux originaux couvrent 33 emplacements décoratifs. Aucun changement de la simulation. La fidélité 1:1 reste à valider.",
   "assets": [
     {
       "id": "newt-idle-right",
@@ -3095,6 +3095,318 @@
       "referenceCaptureSha256": "b4ab578ed9004e3ae3aac870d1affac61c7a70fe5979a8be93f82fa221316c18",
       "exact": false,
       "visualReview": "Chemin de câbles mural à onze brides. Les faisceaux visibles distinguent ce modèle du cache de ventilation procédural."
+    },
+    {
+      "id": "prop-barrier",
+      "file": "assets/prop-barrier.png",
+      "sha256": "77a9147c6ef135c47d9a007e82307755d346397082cb387a65bdc01e760725c8",
+      "bytes": 719273,
+      "pixels": {
+        "width": 1680,
+        "height": 936
+      },
+      "bounds": {
+        "x": 184,
+        "y": 59,
+        "w": 1311,
+        "h": 776
+      },
+      "anchor": {
+        "x": 839.5,
+        "y": 835
+      },
+      "height": 68,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-12",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Render my attached rough Canvas model as a single finely illustrated industrial prop PNG for a side-scrolling game set in a remote civilian mining colony. A workplace barrier. Horizontal cream board carrying six very dark green diagonal slashes from bottom left to top right. Two very slim straight tubular steel posts below it, absolutely no feet. Match visual proportions 122 : 68. Strictly lock the silhouette, layout, orientation and proportions of the reference. Frontal, orthographic, no perspective. Detailed realistic hand-painted game art, cool satin metal with slightly worn edges and scratches, rivets, charcoal recesses, readable at a small size. Clean crisp edges. Single full object with ample clear space on all sides. Fully transparent background. No text, numbers, labels, logos or words. No ground, scene, figures, floating elements, shadow or glow.",
+      "referenceMethod": "Offscreen Canvas fixture invoking ROP_Renderer.prop with native extraProp available, phase 0, depth 0.5, 1024 x 1024 canvas.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/architecture.js",
+      "referenceSourceSha256": "a34089d2053893c9ca67cab4ad7bad5db878097c348388f090109dafb0e0d72d",
+      "referenceCaptureSha256": "64b1991d01e1efbabc442d59cc9c8056d7f53abea36a0a580156586f0362e065",
+      "exact": false,
+      "visualReview": "Barrière de balisage à six bandes obliques, sur deux pieds métalliques sans socle. Le panneau est un peu plus étroit que le tracé de départ."
+    },
+    {
+      "id": "prop-bolt-panel",
+      "file": "assets/prop-bolt-panel.png",
+      "sha256": "cbc202cb49b70fb438861f2d9bd8baccb88693edc87c4ec32802307af457f8ab",
+      "bytes": 1805770,
+      "pixels": {
+        "width": 1520,
+        "height": 1035
+      },
+      "bounds": {
+        "x": 155,
+        "y": 130,
+        "w": 1209,
+        "h": 763
+      },
+      "anchor": {
+        "x": 759.5,
+        "y": 893
+      },
+      "height": 49,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-12",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Render my attached rough Canvas model as a single finely illustrated industrial prop PNG for a side-scrolling game set in a remote civilian mining colony. A wall mounted rectangular metal fastener panel in dark teal with four visible corner bolts and an inset green rectangle carrying four simple bone colored horizontal embossed ribs alternating LONG, short, LONG, short from the same left position. Ribs are solid and blank. Width : height = 72 : 49. Strictly lock the silhouette, layout, orientation and proportions of the reference. Frontal, orthographic, no perspective. Detailed realistic hand-painted game art, cool satin metal with slightly worn edges and scratches, rivets, charcoal recesses, readable at a small size. Clean crisp edges. Single full object with ample clear space on all sides. Fully transparent background. No text, numbers, labels, logos or words. No ground, scene, figures, floating elements, shadow or glow.",
+      "referenceMethod": "Offscreen Canvas fixture invoking ROP_Renderer.prop with native extraProp available, phase 0, depth 0.5, 1024 x 1024 canvas.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/architecture.js",
+      "referenceSourceSha256": "a34089d2053893c9ca67cab4ad7bad5db878097c348388f090109dafb0e0d72d",
+      "referenceCaptureSha256": "8a0d862afa0afaf09ac2d5058ff24100f3e94cb009f3f19b0754e0dc38ec58b0",
+      "exact": false,
+      "visualReview": "Plaque à quatre nervures claires de longueurs alternées. Des boulons apparents soulignent les angles du cadre vert."
+    },
+    {
+      "id": "prop-pipe-elbow",
+      "file": "assets/prop-pipe-elbow.png",
+      "sha256": "5a584a9910365ee7c4e16af38634bc7ea3aed672ab519a98a62c1681d52a8656",
+      "bytes": 551312,
+      "pixels": {
+        "width": 1206,
+        "height": 1304
+      },
+      "bounds": {
+        "x": 176,
+        "y": 213,
+        "w": 798,
+        "h": 878
+      },
+      "anchor": {
+        "x": 575.0,
+        "y": 1091
+      },
+      "height": 121,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-12",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Render my attached rough Canvas model as a single finely illustrated industrial prop PNG for a side-scrolling game set in a remote civilian mining colony. Steel plumbing pipe elbow. One broad cylindrical tube enters horizontally from the left, gently turns down at top right and descends vertically, two pale metallic clamps with small bolts attach the tube at right as in reference. Match width : height = 112 : 121. Strictly lock the silhouette, layout, orientation and proportions of the reference. Frontal, orthographic, no perspective. Detailed realistic hand-painted game art, cool satin metal with slightly worn edges and scratches, rivets, charcoal recesses, readable at a small size. Clean crisp edges. Single full object with ample clear space on all sides. Fully transparent background. No text, numbers, labels, logos or words. No ground, scene, figures, floating elements, shadow or glow.",
+      "referenceMethod": "Offscreen Canvas fixture invoking ROP_Renderer.prop with native extraProp available, phase 0, depth 0.5, 1024 x 1024 canvas.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/architecture.js",
+      "referenceSourceSha256": "a34089d2053893c9ca67cab4ad7bad5db878097c348388f090109dafb0e0d72d",
+      "referenceCaptureSha256": "9dd7e19afb4b573088defd1777b953b59b070883f2b4f9043e225252afa2478c",
+      "exact": false,
+      "visualReview": "Coude de tuyauterie tourné vers le bas à droite. Les deux colliers du modèle sont présents, avec une bordure rivetée ajoutée."
+    },
+    {
+      "id": "prop-duct-junction",
+      "file": "assets/prop-duct-junction.png",
+      "sha256": "bd2ba119fed5f68c0b9c4ea4e15e6e7407f7bc2562c0fbf91b1ead8836d00fe1",
+      "bytes": 2163525,
+      "pixels": {
+        "width": 1999,
+        "height": 787
+      },
+      "bounds": {
+        "x": 82,
+        "y": 77,
+        "w": 1835,
+        "h": 627
+      },
+      "anchor": {
+        "x": 999.5,
+        "y": 704
+      },
+      "height": 52,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-12",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Render my attached rough Canvas model as a single finely illustrated industrial prop PNG for a side-scrolling game set in a remote civilian mining colony. Wide low industrial air duct junction casing. Eleven vertical teal stiffening struts with dark recesses in between, flat brushed aluminum lip across top, dark blue-green rectangular casing, clasp on each side. Width : height 132 : 52. Strictly lock the silhouette, layout, orientation and proportions of the reference. Frontal, orthographic, no perspective. Detailed realistic hand-painted game art, cool satin metal with slightly worn edges and scratches, rivets, charcoal recesses, readable at a small size. Clean crisp edges. Single full object with ample clear space on all sides. Fully transparent background. No text, numbers, labels, logos or words. No ground, scene, figures, floating elements, shadow or glow.",
+      "referenceMethod": "Offscreen Canvas fixture invoking ROP_Renderer.prop with native extraProp available, phase 0, depth 0.5, 1024 x 1024 canvas.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/architecture.js",
+      "referenceSourceSha256": "a34089d2053893c9ca67cab4ad7bad5db878097c348388f090109dafb0e0d72d",
+      "referenceCaptureSha256": "b4ab578ed9004e3ae3aac870d1affac61c7a70fe5979a8be93f82fa221316c18",
+      "exact": false,
+      "visualReview": "Raccord de ventilation à onze montants vert sombre. Les fermoirs latéraux et les rivets sont interprétés."
+    },
+    {
+      "id": "prop-kitchen-hood",
+      "file": "assets/prop-kitchen-hood.png",
+      "sha256": "4acf5d5ae9e7c54fe2161977fa97b357a986fe9724c9aeabc8517b9d5a41f04c",
+      "bytes": 2471364,
+      "pixels": {
+        "width": 1999,
+        "height": 787
+      },
+      "bounds": {
+        "x": 134,
+        "y": 96,
+        "w": 1731,
+        "h": 595
+      },
+      "anchor": {
+        "x": 999.5,
+        "y": 691
+      },
+      "height": 52,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-12",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Render my attached rough Canvas model as a single finely illustrated industrial prop PNG for a side-scrolling game set in a remote civilian mining colony. A dining hall kitchen range hood rectangular ventilation filter, made of brushed silver stainless steel. Eleven vertical slats across dark grease mesh, minor golden grease spatter, two small brass clasps, top pale horizontal lip barely overhanging. Width : height 132 : 52. Strictly lock the silhouette, layout, orientation and proportions of the reference. Frontal, orthographic, no perspective. Detailed realistic hand-painted game art, cool satin metal with slightly worn edges and scratches, rivets, charcoal recesses, readable at a small size. Clean crisp edges. Single full object with ample clear space on all sides. Fully transparent background. No text, numbers, labels, logos or words. No ground, scene, figures, floating elements, shadow or glow.",
+      "referenceMethod": "Offscreen Canvas fixture invoking ROP_Renderer.prop with native extraProp available, phase 0, depth 0.5, 1024 x 1024 canvas.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/architecture.js",
+      "referenceSourceSha256": "a34089d2053893c9ca67cab4ad7bad5db878097c348388f090109dafb0e0d72d",
+      "referenceCaptureSha256": "b4ab578ed9004e3ae3aac870d1affac61c7a70fe5979a8be93f82fa221316c18",
+      "exact": false,
+      "visualReview": "Hotte à onze lamelles, filtre métallique et deux attaches couleur laiton. La largeur reste celle du modèle, la hauteur visible est réduite."
+    },
+    {
+      "id": "prop-chain-hoist",
+      "file": "assets/prop-chain-hoist.png",
+      "sha256": "b4f1e6226a35eb4ae307c45dad7d14822b150a6818ff6800c50ea4bf3496818c",
+      "bytes": 531977,
+      "pixels": {
+        "width": 723,
+        "height": 2176
+      },
+      "bounds": {
+        "x": 151,
+        "y": 167,
+        "w": 421,
+        "h": 1926
+      },
+      "anchor": {
+        "x": 361.5,
+        "y": 2093
+      },
+      "height": 184,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-12",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Render my attached rough Canvas model as a single finely illustrated industrial prop PNG for a side-scrolling game set in a remote civilian mining colony. One small horizontal rectangular chain hoist housing, old steel rim, with one single long narrow straight strand of linked iron chain hanging vertically from center, ending in an unladen metal lifting hook on the right, no other parts. Keep the chain completely straight with about twenty alternating links. Whole prop aspect ratio width : height 50 : 184. Strictly lock the silhouette, layout, orientation and proportions of the reference. Frontal, orthographic, no perspective. Detailed realistic hand-painted game art, cool satin metal with slightly worn edges and scratches, rivets, charcoal recesses, readable at a small size. Clean crisp edges. Single full object with ample clear space on all sides. Fully transparent background. No text, numbers, labels, logos or words. No ground, scene, figures, floating elements, shadow or glow.",
+      "referenceMethod": "Offscreen Canvas fixture invoking ROP_Renderer.prop with native extraProp available, phase 0, depth 0.5, 1024 x 1024 canvas.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/architecture.js",
+      "referenceSourceSha256": "a34089d2053893c9ca67cab4ad7bad5db878097c348388f090109dafb0e0d72d",
+      "referenceCaptureSha256": "b473468a566df15ecf51c7b40bddfee78cdff7d48cda09dc0380c97d827d9304",
+      "exact": false,
+      "visualReview": "Palan suspendu à une seule chaîne terminée par un demi-anneau à droite. Le boîtier est plus étroit et le nombre de maillons diffère du modèle."
+    },
+    {
+      "id": "prop-window",
+      "file": "assets/prop-window.png",
+      "sha256": "29babd589a15a2d27517ced5270dc634bab671ba07ff799a79a0619fe53c8b96",
+      "bytes": 1747234,
+      "pixels": {
+        "width": 1646,
+        "height": 956
+      },
+      "bounds": {
+        "x": 164,
+        "y": 129,
+        "w": 1320,
+        "h": 696
+      },
+      "anchor": {
+        "x": 824.0,
+        "y": 825
+      },
+      "height": 122,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-12",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Render my attached rough Canvas model as a single finely illustrated industrial prop PNG for a side-scrolling game set in a remote civilian mining colony. A single horizontal metal window frame enclosing three equally sized tall glass panes of smoky deep teal blue. One fine diagonal reflection across them from upper left down to lower right. The glass should be completely opaque and a little dusty. Outside the rectangular frame it must all be completely transparent. Ignore the ground mark. Width : height 210 : 122. Strictly lock the silhouette, layout, orientation and proportions of the reference. Frontal, orthographic, no perspective. Detailed realistic hand-painted game art, cool satin metal with slightly worn edges and scratches, rivets, charcoal recesses, readable at a small size. Clean crisp edges. Single full object with ample clear space on all sides. Fully transparent background. No text, numbers, labels, logos or words. No ground, scene, figures, floating elements, shadow or glow.",
+      "referenceMethod": "Offscreen Canvas fixture invoking ROP_Renderer.prop with native extraProp available, phase 0, depth 0.5, 1024 x 1024 canvas.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/render.js",
+      "referenceSourceSha256": "3c1aa81f368d4aacbaae427ec447750dff0ae112f59b0b0cee460758d577793a",
+      "referenceCaptureSha256": "b4f123e4d196fac22c65648d035410fe8e31b929f86015d76b44715a59562846",
+      "exact": false,
+      "visualReview": "Fenêtre à trois vitres bleu sombre avec reflet oblique. Les montants et les renforts aux angles sont plus visibles que dans le tracé du jeu."
+    },
+    {
+      "id": "prop-shower",
+      "file": "assets/prop-shower.png",
+      "sha256": "c70c13a88630ccdd01fb746319c876ea9b41f82b0e917bbea216340b92a0b374",
+      "bytes": 1920063,
+      "pixels": {
+        "width": 1031,
+        "height": 1525
+      },
+      "bounds": {
+        "x": 114,
+        "y": 159,
+        "w": 801,
+        "h": 1249
+      },
+      "anchor": {
+        "x": 514.5,
+        "y": 1408
+      },
+      "height": 170,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-12",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Render my attached rough Canvas model as a single finely illustrated industrial prop PNG for a side-scrolling game set in a remote civilian mining colony. A tall rectangular wash station shower cabin with industrial metal sides, small bevels top and right. Closed door in blue-green frosted glass, completely opaque, pale steel rim with a simple handle, a few fine condensation droplets. Ignore the ground mark. Width : height 115 : 170. Strictly lock the silhouette, layout, orientation and proportions of the reference. Frontal, orthographic, no perspective. Detailed realistic hand-painted game art, cool satin metal with slightly worn edges and scratches, rivets, charcoal recesses, readable at a small size. Clean crisp edges. Single full object with ample clear space on all sides. Fully transparent background. No text, numbers, labels, logos or words. No ground, scene, figures, floating elements, shadow or glow.",
+      "referenceMethod": "Offscreen Canvas fixture invoking ROP_Renderer.prop with native extraProp available, phase 0, depth 0.5, 1024 x 1024 canvas.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/render.js",
+      "referenceSourceSha256": "3c1aa81f368d4aacbaae427ec447750dff0ae112f59b0b0cee460758d577793a",
+      "referenceCaptureSha256": "a5c7326ac6a5a8a04ce614d6d1be188d6dd7b42f0527f78b8773cbcceb1725a1",
+      "exact": false,
+      "visualReview": "Cabine de douche du sas. Le panneau dépoli est plus clair que dans le modèle. Sa poignée et les gouttes sur la vitre sont ajoutées."
     }
   ],
   "notSelected": [
@@ -4774,6 +5086,173 @@
           "newRows": 4
         }
       }
+    },
+    {
+      "id": "pass10-20261212",
+      "assets": [
+        "prop-barrier",
+        "prop-bolt-panel",
+        "prop-pipe-elbow",
+        "prop-duct-junction",
+        "prop-kitchen-hood",
+        "prop-chain-hoist",
+        "prop-window",
+        "prop-shower"
+      ],
+      "newOriginalPngs": 8,
+      "newOriginalBytes": 11910518,
+      "historicalManifestSha256": "ffdc475d6463fd14e612a57f0faaa3bf8c60d625b095edc49669bb9cec53efc0",
+      "placements": {
+        "barrier": [
+          {
+            "id": "pad-detail-3",
+            "room": "pad"
+          },
+          {
+            "id": "road-detail-3",
+            "room": "road"
+          },
+          {
+            "id": "plateau-detail-3",
+            "room": "plateau"
+          },
+          {
+            "id": "approach-detail-3",
+            "room": "approach"
+          },
+          {
+            "id": "aerial-set-5",
+            "room": "aerial"
+          }
+        ],
+        "bolt-panel": [
+          {
+            "id": "vent_hab-detail-3",
+            "room": "vent_hab"
+          },
+          {
+            "id": "vent_med-detail-3",
+            "room": "vent_med"
+          },
+          {
+            "id": "vent_survey-detail-3",
+            "room": "vent_survey"
+          },
+          {
+            "id": "refuge-detail-3",
+            "room": "refuge"
+          },
+          {
+            "id": "nest-set-5",
+            "room": "nest"
+          }
+        ],
+        "pipe-elbow": [
+          {
+            "id": "concourse-detail-4",
+            "room": "concourse"
+          },
+          {
+            "id": "hab-detail-2",
+            "room": "hab"
+          },
+          {
+            "id": "power-detail-1",
+            "room": "power"
+          },
+          {
+            "id": "pump-detail-1",
+            "room": "pump"
+          },
+          {
+            "id": "service-detail-1",
+            "room": "service"
+          },
+          {
+            "id": "processor6-detail-1",
+            "room": "processor6"
+          },
+          {
+            "id": "hive-detail-3",
+            "room": "hive"
+          },
+          {
+            "id": "coolant-detail-3",
+            "room": "coolant"
+          },
+          {
+            "id": "drain-set-5",
+            "room": "drain"
+          }
+        ],
+        "duct-junction": [
+          {
+            "id": "vent_hab-detail-0",
+            "room": "vent_hab"
+          },
+          {
+            "id": "vent_med-detail-0",
+            "room": "vent_med"
+          },
+          {
+            "id": "vent_survey-detail-0",
+            "room": "vent_survey"
+          },
+          {
+            "id": "nest-set-4",
+            "room": "nest"
+          }
+        ],
+        "kitchen-hood": [
+          {
+            "id": "mess-detail-2",
+            "room": "mess"
+          },
+          {
+            "id": "pantry-set-5",
+            "room": "pantry"
+          }
+        ],
+        "chain-hoist": [
+          {
+            "id": "garage-detail-0",
+            "room": "garage"
+          },
+          {
+            "id": "lift-detail-0",
+            "room": "lift"
+          },
+          {
+            "id": "hangar-detail-0",
+            "room": "hangar"
+          },
+          {
+            "id": "workshop-set-0",
+            "room": "workshop"
+          }
+        ],
+        "window": [
+          {
+            "id": "concourse-set-1",
+            "room": "concourse"
+          },
+          {
+            "id": "concourse-set-4",
+            "room": "concourse"
+          },
+          {
+            "id": "hab-set-1",
+            "room": "hab"
+          }
+        ],
+        "shower": [
+          {
+            "id": "airlock-set-0",
+            "room": "airlock"
+          }
+        ]
+      },
+      "fidelity1to1": "not_certified"
     }
   ],
   "generationAttempts": [

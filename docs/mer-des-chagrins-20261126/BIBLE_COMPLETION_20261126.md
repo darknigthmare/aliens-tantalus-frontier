@@ -1,6 +1,6 @@
 # La Mer des Chagrins — bible de complétion des huit domaines
 
-**L’édition 0.10.7 contient 158 PNG, dont quatre nouveaux sols.** Les 239 fiches et leurs contrats suivent 576 travaux distincts. Chaque édition conserve ses chiffres, ses images et sa portée de preuve.
+**L’édition 0.10.8 contient 164 PNG, dont six nouveaux panoramas de parois et de plafonds.** Les 239 fiches et leurs contrats suivent 576 travaux distincts. Chaque édition conserve ses chiffres, ses images et sa portée de preuve.
 
 **Référence : édition visuelle 0.10.2, PR #58, commit `ff6d538b32f9eb8946f2d296df1b790bf479eef9`.** Ce complément recense les définitions et les images réellement présentes à ce checkpoint, puis détaille le travail restant pour personnages, lieux, armes, props, véhicules, vaisseaux, terrain et planètes. Le roman intégral n’a pas été confronté : le recensement de toutes ses omissions et la fidélité globale 1:1 restent ouverts.
 
@@ -23,6 +23,23 @@ La [version structurée](BIBLE_COMPLETION_20261126.json) conserve les placements
 | Fiches de production | 239 | 29 personnages/variantes, 50 lieux, 7 armes, 119 props, 5 véhicules, 5 vaisseaux, 22 terrains et 2 planètes. |
 
 Le manifeste de référence déclare 117 raccordements de monde et quatre images d’interface. Cela ne signifie pas 117 sprites observés dans chaque parcours : Silas, Muller, Dave et Pritchett ont un portrait mais aucun placement `room.cast` dans les 50 salles. Les mesures de rendu restent celles du reçu qui les a réellement observées.
+
+## Édition 0.10.8 — parois et plafonds du 12 décembre 2026
+
+**530 travaux ouverts, 32 partiels et 14 résolus dans leur périmètre.** Les six compositions de fond s’ajoutent aux sols des deux éditions précédentes. Les murs défilent plus lentement que les piliers et les panneaux des salles. Les passages visibles au premier plan conservent leurs positions et leurs conditions d’accès.
+
+| Famille | Détail peint | Salles |
+| --- | --- | --- |
+| Médical | Faïence et conduites | s03, s06, s38, s40, s45, s49 |
+| Bureaux | Rangées d’archives | s04, s08 |
+| Décontamination | Filtres et équipement de lavage | s13, s41 |
+| Alimentation | Barres de cuivre | s18, s34, s42, s48 |
+| Relais | Baies techniques | s16, s24, s46 |
+| Atelier | Établi, outils et flexibles | s17, s47, s50 |
+
+Les six tâches `W01` de ces familles atteignent leur critère de composition. Les six tâches `W03` avancent grâce à la comparaison des deux réglages de présentation au même point de départ. En mode classique, toutes les salles passent en vue latérale. En mode hybride, neuf salles adoptent la projection hybride, cinq utilisent la profondeur et six gardent la vue latérale (s03, s13, s18, s38, s40 et s41). Le contrôle de chaque accès en mouvement reste à faire. Les six tâches `W02` restent ouvertes en l’absence de sources qui établissent les matières, les teintes et les dimensions exactes.
+
+Les [six originaux](GENERATION_0_10_8.json) représentent 14 187 944 octets. Les [contrôles](VALIDATION_0_10_8.json) distinguent le parcours au clavier jusqu’à s03 et les vingt démarrages sur sauvegardes de contrôle. Les familles partagent leur décor. Les couleurs et les détails des équipements relèvent de l’adaptation artistique.
 
 ## Édition 0.10.7 — sols techniques du 12 décembre 2026
 

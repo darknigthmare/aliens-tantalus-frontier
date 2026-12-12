@@ -5,6 +5,10 @@ import {
   disposeHiveWorldGanglionArtPass8, drawHiveWorldGanglionArtPass8
 } from './hive-world-ganglion-art-pass8.js';
 
+import {
+  HIVE_WORLD_NUCLEUS_PASS10, HIVE_WORLD_GUARDS_PASS10, drawNucleusLightPass10, drawNucleusFragmentsPass10
+} from './hive-world-nucleus-pass10.js';
+
 // Each source window includes a 12 px guard around the alpha>=128 body.
 // Uniform projection preserves proportions. The nucleus pivot is the midpoint
 // between its two feet on the sole line; its large rear fin is off centre.
@@ -27,7 +31,9 @@ export const HIVE_WORLD_ORGANS_PASS9 = Object.freeze({
   'ventricle-depleted': sprite('ventricle-depleted', 'dc9c06f63bf5fa024f9ee163381c8f63788fd1e9059250da85a785b96962a1dc', [386, 337, 500, 569]),
   'ventricle-intact': sprite('ventricle-intact', '44013bd010f3c88b4d6d76ec4723f8ac6e347bad1919adbcf7d86f1b07e8259e', [389, 338, 495, 568]),
 });
-const loaders = new Map(Object.values(HIVE_WORLD_ORGANS_PASS9).map(art => [art, createHiveWorldSpriteLoader(art)]));
+const loaders = new Map([...Object.values(HIVE_WORLD_ORGANS_PASS9), ...Object.values(HIVE_WORLD_NUCLEUS_PASS10),
+  ...Object.values(HIVE_WORLD_GUARDS_PASS10)]
+  .map(art => [art, createHiveWorldSpriteLoader(art)]));
 export function preloadHiveWorldOrgansPass9(images, options) {
   preloadHiveWorldGanglionArtPass8(images, options);
   for (const loader of loaders.values()) loader.preload(images, options);
@@ -54,6 +60,21 @@ function activeHive(engine) {
 
 // IDs overlap with Pangaea and the Choirs. Both the actual current actor and
 // its recorded origin must agree with this chapter before selecting any art.
+function recordedOwner(engine, actor, spec) {
+  const state = engine.ecosystemV131, core = spec.slug === 'nucleus';
+  if (!Array.isArray(state.targets) || state.targets.length !== 4 || state.complete
+    || state.targets.some(done => typeof done !== 'boolean')
+    || !Array.isArray(state.actors) || !Array.isArray(engine.enemies)
+    || !engine.enemies.includes(actor) || engine.ecosystemActorV131?.(actor.id) !== actor
+    || engine.enemies.filter(entry => entry?.id === actor.id).length !== 1) return false;
+  const role = core ? 'boss' : spec.slug === 'guard' ? 'guard' : 'target';
+  const matches = d => d?.id === actor.id && d.label === spec.label && d.role === role
+    && d.targetIndex === spec.index && d.x === spec.x && d.floorY === spec.floorY && d.caste == null;
+  const records = state.actors.filter(d => d?.id === actor.id);
+  if (records.length !== 1 || !matches(records[0]) || !matches(actor.ecosystemActorV131)) return false;
+  return true;
+}
+
 export function hiveWorldOrganSpritePass9(engine, actor) {
   const spec = actors.get(actor?.id);
   if (!spec || !activeHive(engine) || actor.alive !== true || actor.name !== spec.label
@@ -68,22 +89,16 @@ export function hiveWorldOrganSpritePass9(engine, actor) {
   if (actor.health === actor.maxHealth && actor.staggerClock) return null;
   if (core || actor.health === actor.maxHealth ? actor.x !== spec.x : Math.abs(actor.x - spec.x) >= actor.w)
     return null;
-  if (!Array.isArray(state.targets) || state.targets.length !== 4 || state.complete || state.bossDefeated
-    || !Array.isArray(state.actors) || !Array.isArray(engine.enemies)
-    || !engine.enemies.includes(actor) || engine.ecosystemActorV131?.(actor.id) !== actor
-    || engine.enemies.filter(entry => entry?.id === actor.id).length !== 1) return null;
-  const matches = d => d?.id === actor.id && d.label === spec.label && d.role === (core ? 'boss' : 'target')
-    && d.targetIndex === spec.index && d.x === spec.x && d.floorY === spec.floorY && d.caste == null;
-  const records = state.actors.filter(d => d?.id === actor.id);
-  if (records.length !== 1 || !matches(records[0]) || !matches(actor.ecosystemActorV131)) return null;
-
+  if (!recordedOwner(engine, actor, spec) || state.bossDefeated) return null;
   if (core) {
     if (actor.w !== 170 || actor.h !== 210 || actor.maxHealth !== 540 || !actor.isBoss
       || !Number.isFinite(actor.windup) || actor.windup < 0) return null;
     const dormant = state.targets.includes(false);
-    if (dormant ? state.phase !== 'organs' || actor.health !== 540 || actor.windup !== 0
+    if (dormant ? state.phase !== 'organs' || state.bossPhase !== 1 || actor.health !== 540 || actor.windup !== 0
       : ![1, 2, 3].includes(state.bossPhase) || state.phase !== 'nucleus-' + state.bossPhase) return null;
-    return HIVE_WORLD_ORGANS_PASS9.nucleus;
+    if (!dormant && (actor.health > 180 * (4 - state.bossPhase) + .001
+      || actor.health <= 180 * (3 - state.bossPhase) - .001)) return null;
+    return state.bossPhase === 1 ? HIVE_WORLD_ORGANS_PASS9.nucleus : HIVE_WORLD_NUCLEUS_PASS10[state.phase];
   }
   if (actor.w !== 66 || actor.h !== 90 || actor.maxHealth !== 110 || actor.isBoss || actor.windup !== 0
     || state.phase !== 'organs' || state.targets[spec.index] !== false) return null;
@@ -91,20 +106,110 @@ export function hiveWorldOrganSpritePass9(engine, actor) {
   return HIVE_WORLD_ORGANS_PASS9[spec.slug + (actor.health === 110 ? '-intact' : '-depleted')];
 }
 
+const waveGuard = /^eco131-wave-boss-phase-([23])-([01])$/;
+
+export function hiveWorldGuardSpritePass10(engine, actor) {
+  if (!activeHive(engine) || actor?.ecosystemActorV131?.role !== 'guard' || actor.alive !== true
+    || actor.isBoss || actor.w !== 58 || actor.h !== 70 || actor.maxHealth !== 105
+    || !Number.isFinite(actor.health) || actor.health <= 0 || actor.health > actor.maxHealth
+    || !Number.isFinite(actor.x) || actor.x < 0 || actor.x > 5200 - actor.w
+    || !Number.isFinite(actor.windup) || actor.windup < 0 || ![-1, 1].includes(actor.facing)
+    || actor.actionPhase !== 0 || actor.attacking || actor.pendingMelee || actor.dormant || actor.ventTransit
+    || unsupported.some(key => (actor[key] ?? 0) !== 0)) return null;
+  const state = engine.ecosystemV131;
+  const guard = /^eco131-guard-([0-5])$/.exec(actor.id);
+  const wave = waveGuard.exec(actor.id);
+  let spec;
+  if (guard) {
+    const index = Number(guard[1]);
+    spec = { slug: 'guard', label: 'GARDE D’ORGANE', x: 800 + index * 520, floorY: index % 2 ? 355 : 570 };
+  } else if (wave) {
+    const x = actor.ecosystemActorV131.x;
+    if (![3530, 3870].includes(x - 75 * Number(wave[2])) || !Number.isFinite(x)
+      || ![2, 3].includes(state.bossPhase) || state.bossPhase < Number(wave[1])
+      || !Array.isArray(state.journal) || !state.journal.includes('wave-boss-phase-' + wave[1])
+      || !Array.isArray(state.targets) || !state.targets.every(Boolean)) return null;
+    spec = { slug: 'guard', label: 'RENFORT BIOLOGIQUE · ADAPTATION', x, floorY: 570 };
+  } else return null;
+  if (actor.name !== spec.label || actor.y + actor.h !== spec.floorY || !recordedOwner(engine, actor, spec)) return null;
+  return guard ? HIVE_WORLD_GUARDS_PASS10.guard : HIVE_WORLD_GUARDS_PASS10.reinforcement;
+}
+
+// Both waves can share their spawn points. Pack the short captions and bars
+// by current position without moving actors or changing their saved names.
+export function hiveWorldGuardCaptionPass10(engine, actor, translatedGuard) {
+  if (!activeHive(engine) || actor.ecosystemActorV131?.role !== 'guard') return null;
+  const rows = [];
+  for (const other of engine.enemies) {
+    if (!other.alive || other.ecosystemActorV131?.role !== 'guard' || other.y !== actor.y) continue;
+    let row = 0;
+    while (rows[row]?.some(x => Math.abs(x - other.x) < 66)) row++;
+    if (other === actor) {
+      const wave = waveGuard.exec(actor.id);
+      const suffix = wave ? ' ' + ((Number(wave[1]) - 2) * 2 + Number(wave[2]) + 1) : '';
+      return { label: translatedGuard + suffix, y: actor.y - 20 * row };
+    }
+    (rows[row] ||= []).push(other.x);
+  }
+  return null;
+}
+
 export function drawHiveWorldOrgansPass9(ctx, images, engine, actor) {
   if (!activeHive(engine)) return false;
   if (drawHiveWorldGanglionArtPass8(ctx, images, engine, actor)) return true;
-  const art = hiveWorldOrganSpritePass9(engine, actor);
-  if (!art || !loaders.get(art).ready(images)) return false;
-  const core = art === HIVE_WORLD_ORGANS_PASS9.nucleus;
+  const guard = actor.ecosystemActorV131?.role === 'guard';
+  let art = guard ? hiveWorldGuardSpritePass10(engine, actor) : hiveWorldOrganSpritePass9(engine, actor);
+  if (!art) return false;
+  const core = actor.id === 'eco131-boss';
+  // Losing one live variant cannot hide the earlier intact artwork.
+  if (core && !loaders.get(art).ready(images)) art = HIVE_WORLD_ORGANS_PASS9.nucleus;
+  if (!loaders.get(art).ready(images)) return false;
   ctx.save();
   try {
-    ctx.translate(actor.x + actor.w / 2, actor.y + actor.h * (core ? 1 : .52));
-    if (!core) ctx.rotate(actor.facing * .18);
-    // Source faces left. Only the nucleus has the native side projection.
-    ctx.scale(core ? -actor.facing * art.scale : art.scale, art.scale);
+    ctx.translate(actor.x + actor.w / 2, actor.y + actor.h * (core || guard ? 1 : .52));
+    if (!core && !guard) ctx.rotate(actor.facing * .18);
+    // Both side profiles face left.
+    drawPlate(ctx, images, art, core || guard ? -actor.facing : 1);
+    if (core) drawNucleusLightPass10(ctx, engine, actor);
+  } finally { ctx.restore(); }
+  return true;
+}
+
+function drawPlate(ctx, images, art, direction) {
+  ctx.save();
+  try {
+    ctx.scale(direction * art.scale, art.scale);
     ctx.drawImage(images.get(art.imageKey), ...art.sourceRect, -art.pivot[0], -art.pivot[1],
       art.sourceRect[2], art.sourceRect[3]);
+  } finally { ctx.restore(); }
+}
+
+// A spent shell is scenery, not an enemy. It remains at the floor anchor
+// after the native death-clock window and never covers the escaping crew.
+export function spentNucleusReadyPass10(engine, actor) {
+  if (!activeHive(engine) || engine.ecosystemV131.phase !== 'collapse' || actor?.id !== 'eco131-boss'
+    || actor.alive !== false || actor.health !== 0 || !actor.isBoss || actor.maxHealth !== 540
+    || ![-1, 1].includes(actor.facing) || actor.w !== 170 || actor.h !== 210) return false;
+  const spec = actors.get(actor.id), state = engine.ecosystemV131;
+  return state.bossDefeated === true && state.bossPhase === 3 && actor.name === spec.label
+    && actor.x === spec.x && actor.y + actor.h === spec.floorY && recordedOwner(engine, actor, spec)
+    && state.targets.every(Boolean) && Number.isFinite(state.collapseRemaining)
+    && state.collapseRemaining >= 0 && state.collapseRemaining <= 100
+    && loaders.get(HIVE_WORLD_NUCLEUS_PASS10['nucleus-spent']).ready(engine.images);
+}
+
+export function drawSpentNucleusPass10(ctx, engine) {
+  if (engine.ecosystemV131?.phase !== 'collapse') return false;
+  const actor = engine.ecosystemActorV131?.('eco131-boss');
+  if (!spentNucleusReadyPass10(engine, actor)) return false;
+  const x = actor.x + actor.w / 2;
+  if (engine.camera && (x + 300 < engine.camera.x || x - 300 > engine.camera.x + 1280)) return false;
+  ctx.save();
+  try {
+    ctx.translate(x, actor.y + actor.h);
+    drawPlate(ctx, engine.images, HIVE_WORLD_NUCLEUS_PASS10['nucleus-spent'], -actor.facing);
+    if (!engine.reducedMotion && !engine.accessibilityRuntime?.reducedMotion)
+      drawNucleusFragmentsPass10(ctx, 100 - engine.ecosystemV131.collapseRemaining);
   } finally { ctx.restore(); }
   return true;
 }

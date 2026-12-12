@@ -1,0 +1,1217 @@
+{
+  "schema": "tantalus-bibles-pass10-v1",
+  "date": "2026-12-12",
+  "baseCommit": "695292b0b45f84976a671886de3a30040c90da38",
+  "section": "56.33",
+  "status": "Partiel",
+  "countingPolicy": "Les 36 fichiers destinés au moteur et les huit études de lieux sont distincts. Les essais écartés, les copies dans les archives, les captures et les occurrences multiples restent exclus du total. Les tâches des différents registres ne se cumulent pas.",
+  "newOriginalPngCount": 44,
+  "newOriginalBytes": 95318065,
+  "newOriginalsByDomain": {
+    "Campagne": 9,
+    "Ruche-monde": 5,
+    "Alien Earth": 8,
+    "Fleuve de la douleur": 16,
+    "La Mer des Chagrins": 6
+  },
+  "newOriginalsWithAlpha": 16,
+  "illustrationUses": {
+    "game": 36,
+    "productionStudies": 8
+  },
+  "approved1to1": 0,
+  "canonExact": false,
+  "postGenerationPixelEditing": false,
+  "artReview": "Travaux originaux du projet. Les empreintes vérifient les fichiers. Les comparaisons aux références et la validation artistique restent à faire.",
+  "scope": [
+    {
+      "domain": "40e anniversaire",
+      "id": "40th-anniversary",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "Écarts du dossier de reprise à vérifier dans la version actuelle.",
+      "source": "docs/narrative/dlc/40th-anniversary.md",
+      "sha256": "3d68de661b32f3d19a467bea65890f71d8e418edf9c98974ed6be860e19ef1ea"
+    },
+    {
+      "domain": "Nostromo",
+      "id": "alien-1979-nostromo",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "Écarts du dossier de reprise à vérifier dans la version actuelle.",
+      "source": "docs/narrative/dlc/alien-1979-nostromo.md",
+      "sha256": "dda64d18f3b4b35e94c3c14968c5339960164cdbc87cd1f854caf0ad65278151"
+    },
+    {
+      "domain": "Blackout",
+      "id": "alien-blackout",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "Écarts du dossier de reprise à vérifier dans la version actuelle.",
+      "source": "docs/development/ALIEN_BLACKOUT_ART_PASS8_20261210.json",
+      "sha256": "ac9b0354d1a0254068e2cfff096ffe38e944e99dda6bb692f3c8ee8c6f36c510"
+    },
+    {
+      "domain": "Covenant",
+      "id": "alien-covenant",
+      "kind": "Extension",
+      "status": "Partiel",
+      "action": "Cinq PNG • 17 placements dans sept salles. Les 15 autres occurrences des mêmes familles restent en dessin natif.",
+      "source": "docs/covenant/BIBLE_COVENANT_V026.json",
+      "sha256": "c48c36f5d8e19cfdff7218ee4e3e2138b040eccd2b9770860aeb4c1ecd32b2d2"
+    },
+    {
+      "domain": "Alien Earth",
+      "id": "alien-earth",
+      "kind": "Extension",
+      "status": "Partiel",
+      "action": "R01 à R08 illustrées. 62 salles sans fond complet. Sullivan reste sans portrait attribué.",
+      "source": "docs/development/alien-earth-v12/inventory.json",
+      "sha256": "704ff94490d3bcbf54ea56a46f507b224f48ecbe7796c6490c34aa59bad11226"
+    },
+    {
+      "domain": "Isolation",
+      "id": "alien-isolation",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "38 images admises et 13 candidates en réserve au dernier relevé.",
+      "source": "docs/development/alien-isolation-fidelity/README.md",
+      "sha256": "1dcf22811bd37e3a660ed2fc6885dac139cb0ddd01ef16450f6935975aea813d"
+    },
+    {
+      "domain": "Résurrection",
+      "id": "alien-resurrection",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "Écarts du dossier de reprise à vérifier dans la version actuelle.",
+      "source": "docs/narrative/dlc/alien-resurrection.md",
+      "sha256": "01e845de4b7b35afd7de11035f082bb3dcdc9031a8f64cc584f49ed73991ccdf"
+    },
+    {
+      "domain": "Romulus",
+      "id": "alien-romulus",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "Écarts du dossier de reprise à vérifier dans la version actuelle.",
+      "source": "docs/narrative/dlc/alien-romulus.md",
+      "sha256": "40ec93245c24e28f11f8e30b904ac0ef589579c77d8940c143f64e3d34038b23"
+    },
+    {
+      "domain": "Fiorina 161",
+      "id": "alien3-fiorina",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "Cinq corrections écartées. Les matières du manteau et du crâne demandent encore une reprise.",
+      "source": "docs/development/FIORINA_SPRITES_V118.json",
+      "sha256": "3de47a875f944b35275302e5409c1c397bcdfa1611ef176df92628f74047e6ad"
+    },
+    {
+      "domain": "Projet Lazare",
+      "id": "alien5-projet-lazare",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "Écarts du dossier de reprise à vérifier dans la version actuelle.",
+      "source": "docs/narrative/dlc/alien5-projet-lazare.md",
+      "sha256": "9b9595dbee3909d53dede68809d9e71d693d607c17508e62d9ede0e8319cbfda"
+    },
+    {
+      "domain": "Aliens 1986",
+      "id": "aliens-1986",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "Écarts du dossier de reprise à vérifier dans la version actuelle.",
+      "source": "docs/development/aliens-1986-raster-v131/manifest.json",
+      "sha256": "0f059a9715cb954c2de1844a609be941eac1a67949e4b313849fd0fcb81e42c5"
+    },
+    {
+      "domain": "AVP 2004",
+      "id": "avp-2004",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "Écarts du dossier de reprise à vérifier dans la version actuelle.",
+      "source": "docs/narrative/dlc/avp-2004.md",
+      "sha256": "c5bad0ad27a9b9f5525303aa914739e63e9af1297472db54b46d54834771b74a"
+    },
+    {
+      "domain": "AVP Requiem",
+      "id": "avp-requiem",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "Écarts du dossier de reprise à vérifier dans la version actuelle.",
+      "source": "docs/narrative/dlc/avp-requiem.md",
+      "sha256": "c08190206579c62c55b11c48fc3acd29e58c1047a82d1da976e48d31886de991"
+    },
+    {
+      "domain": "Colonial Marines",
+      "id": "colonial-marines",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "Écarts du dossier de reprise à vérifier dans la version actuelle.",
+      "source": "docs/narrative/dlc/colonial-marines.md",
+      "sha256": "6b55e3927aeb10b437b45849e76728c4da88322d7c76844351a70b2645bd43bb"
+    },
+    {
+      "domain": "Hors des ombres",
+      "id": "out-of-the-shadows",
+      "kind": "Extension",
+      "status": "Partiel",
+      "action": "Quatre objets • 38 emplacements dans le Marion et sur le site minier.",
+      "source": "docs/development/HORS_DES_OMBRES_ART_PASS9_20261212.json",
+      "sha256": "2808170309556064685eb0b9169d3a6c8e6dcec59df9bfa0ad83c8e2a40e83e3"
+    },
+    {
+      "domain": "Prometheus",
+      "id": "prometheus",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "Écarts du dossier de reprise à vérifier dans la version actuelle.",
+      "source": "docs/narrative/dlc/prometheus.md",
+      "sha256": "fc8fa8df8a7cd7b592347cb23175897676e1ef807826cc21b1356c0853f65ab2"
+    },
+    {
+      "domain": "Fleuve de la douleur",
+      "id": "river-of-pain",
+      "kind": "Extension",
+      "status": "Partiel",
+      "action": "Huit accessoires, 33 emplacements et huit études supplémentaires. 151 fiches sans visuel dédié.",
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json",
+      "sha256": "b245ea9733c9477d8242bc3bbf8c84309c76fb63b337804cf3e7032aa1dfa595"
+    },
+    {
+      "domain": "La Mer des Chagrins",
+      "id": "sea-of-sorrows",
+      "kind": "Extension",
+      "status": "Partiel",
+      "action": "Six intérieurs sur vingt salles • 530 travaux ouverts, 32 partiels et 14 résolutions de portée limitée.",
+      "source": "docs/mer-des-chagrins-20261126/BIBLE_COMPLETION_20261126.json",
+      "sha256": "c668271413ebc543bcfc6de4384e898ff20ce304fa6bef8469baa082a3e42c9a"
+    },
+    {
+      "domain": "Tantalus",
+      "id": "tantalus-campaign",
+      "kind": "Transversal",
+      "status": "Partiel",
+      "action": "§56.33 • quatre séquences, onze plans et deux maquettes instrumentales. Voir aussi la feuille Décisions.",
+      "source": "docs/narrative/CAMPAGNE_PRINCIPALE.md",
+      "sha256": "e08c1492defdad0a884bb54f5e44f0d5abf40d6c092ea8c6eca940860d96719f"
+    },
+    {
+      "domain": "Tenues",
+      "id": "player-costumes",
+      "kind": "Transversal",
+      "status": "Partiel",
+      "action": "Suivi des 31 tenues, pièces et vérifications de rendu.",
+      "source": "docs/development/COSTUMES_V187.json",
+      "sha256": "cab11695a5ee5652f7498965b61485f1c8ef5ec9da5af4ac11db1fbafa3ebed2"
+    },
+    {
+      "domain": "Arsenal",
+      "id": "arsenal",
+      "kind": "Transversal",
+      "status": "À vérifier",
+      "action": "Les fichiers spécialisés figurent au relevé administratif.",
+      "source": "docs/development/ARSENAL_COMPLETION_V188.md",
+      "sha256": "b101ac8b07a6447eab1d4949047a9cd44ed87dd383d6f46af01e1f22f624eee5"
+    },
+    {
+      "domain": "Bestiaire",
+      "id": "main-enemies-and-bosses",
+      "kind": "Transversal",
+      "status": "Partiel",
+      "action": "TR-0 • trois phases, coque finale, gardes et renforts. Les cycles restent à dessiner.",
+      "source": "docs/narrative/CAMPAGNE_PRINCIPALE.md",
+      "sha256": "e08c1492defdad0a884bb54f5e44f0d5abf40d6c092ea8c6eca940860d96719f"
+    },
+    {
+      "domain": "Xeno Trials",
+      "id": "xeno-trials",
+      "kind": "Transversal",
+      "status": "À vérifier",
+      "action": "66 exigences V250, dont quatre non commencées et cinq bloquées.",
+      "source": "docs/forge/xeno-trials/backlog-v250.json",
+      "sha256": "df6942ff618258cfb299d752dc881c62dfaa46499128bf275aef5ad18567b372"
+    }
+  ],
+  "receipts": [
+    {
+      "path": "docs/narrative/CAMPAGNE_PRINCIPALE.md",
+      "sha256": "e08c1492defdad0a884bb54f5e44f0d5abf40d6c092ea8c6eca940860d96719f"
+    },
+    {
+      "path": "docs/development/MISSION_ART_PASS10_20261212.json",
+      "sha256": "49d4c3b59452b6bfee896c2934d4a9c91bec0b27ff241c2353c46adf0d4586ff"
+    },
+    {
+      "path": "docs/development/HIVE_WORLD_ART_PASS10_20261212.json",
+      "sha256": "d371fa057001d27504f36fa1266a23c2145e9b59f7260c7d75e5303afc2a8106"
+    },
+    {
+      "path": "docs/development/MUSIC_PASS10_20261212.json",
+      "sha256": "577dffe98e70de3635388583b861e00b59a59a680c71b174c3a88baa6a3929a0"
+    },
+    {
+      "path": "docs/development/alien-earth-v12/PASS10_20261212.json",
+      "sha256": "e3e18172d49c2e747bd885f150e8bb30d95785c77b02265b7fe3fd6439b49ee5"
+    },
+    {
+      "path": "docs/development/alien-earth-v12/inventory.json",
+      "sha256": "704ff94490d3bcbf54ea56a46f507b224f48ecbe7796c6490c34aa59bad11226"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json",
+      "sha256": "b245ea9733c9477d8242bc3bbf8c84309c76fb63b337804cf3e7032aa1dfa595"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json",
+      "sha256": "639809a71d936012b80182f9267b86d969396d91d0c895470362d82567e2eae5"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/bible/PRODUCTION_ASSETS.json",
+      "sha256": "882286396156784bfc146aab450286c11f502d41559af9f1e6072d5f4a725f25"
+    },
+    {
+      "path": "docs/mer-des-chagrins-20261126/GENERATION_0_10_8.json",
+      "sha256": "d47189f05a6f972dbade220f9dc4c0f489a21a9f75faa4cbfc63263274bb8938"
+    },
+    {
+      "path": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_8.json",
+      "sha256": "483cfc286de3033af0f22dd6cb16e35bcf82c038cd37d39d300f0526bb740236"
+    },
+    {
+      "path": "docs/mer-des-chagrins-20261126/BIBLE_COMPLETION_20261126.json",
+      "sha256": "c668271413ebc543bcfc6de4384e898ff20ce304fa6bef8469baa082a3e42c9a"
+    }
+  ],
+  "workbook": {
+    "path": "docs/development/TANTALUS_SUIVI_BIBLES_PASS10_20261212.xlsx",
+    "tabs": 36,
+    "linkedTabs": 35,
+    "internalLinks": 77,
+    "formulas": 197,
+    "validatedLists": 27,
+    "filteredTables": 33,
+    "images": 4,
+    "sha256": "d7c6215c4d0fcfbdbc30f0e42ca68540f694048ef48a3966ad9524cd1ca24642",
+    "crc": "ok",
+    "validation": "Ouverture en lecture seule, caches et formules, liens internes, états, filtres, décisions, empreintes et absence de références externes.",
+    "sourceRevision": "695292b0b45f84976a671886de3a30040c90da38",
+    "inputWorkbooks": 32,
+    "trackedInputs": 31,
+    "externalInput": {
+      "path": "TANTALUS-SUIVI-V179.xlsx",
+      "sha256": "6f8118ed4080aa4d2c3af93259ec5c8aa7494e7dea9329c2f19eafaada16ae1b",
+      "sheets": 12
+    },
+    "inputWorksheets": 483,
+    "selectedRecords": 4350,
+    "recordsByScope": {
+      "Archives Trials": 1104,
+      "Covenant": 604,
+      "Covenant · placements": 623,
+      "Covenant · seuils": 134,
+      "Recettes": 71,
+      "Tantalus": 1407,
+      "The Pit": 407
+    },
+    "statusByScope": {
+      "Archives Trials": {
+        "Bloqué": 982,
+        "En cours": 1,
+        "Partiel": 11,
+        "À produire": 110
+      },
+      "Covenant": {
+        "Bloqué": 2,
+        "Non commencé": 3,
+        "Partiel": 20,
+        "Refusé": 2,
+        "À documenter": 419,
+        "À produire": 5,
+        "À préciser": 3,
+        "À vérifier": 150
+      },
+      "Covenant · placements": {
+        "Bloqué": 1,
+        "Partiel": 21,
+        "À documenter": 492,
+        "À vérifier": 109
+      },
+      "Covenant · seuils": {
+        "À tester": 134
+      },
+      "Recettes": {
+        "À tester": 71
+      },
+      "Tantalus": {
+        "Différé": 3,
+        "En cours": 1,
+        "En quarantaine": 19,
+        "Non commencé": 280,
+        "Partiel": 318,
+        "Refusé": 4,
+        "Suspendu": 1,
+        "À documenter": 89,
+        "À produire": 2,
+        "À préciser": 31,
+        "À retrouver": 134,
+        "À tester": 288,
+        "À vérifier": 237
+      },
+      "The Pit": {
+        "Partiel": 13,
+        "À documenter": 12,
+        "À produire": 144,
+        "À vérifier": 238
+      }
+    },
+    "historicalTrialsGridRows": 7356,
+    "additionalReferences": 8068,
+    "sourceWorkbooksModified": 0,
+    "origin": "Les 31 classeurs du dépôt sont intacts. Le relevé antérieur conserve les douze onglets du suivi externe V179. Le classeur PASS9 et ses 35 onglets figurent dans les archives. Ses fiches restent comptées une seule fois.",
+    "campaign": {
+      "missions": 377,
+      "intentions": 184,
+      "priorities": 14,
+      "score": 31
+    }
+  },
+  "changes": {
+    "campaign": {
+      "shots": 11,
+      "radioShots": 4,
+      "seconds": 95,
+      "cinematics": [
+        "cin-10-arriere",
+        "cin-21",
+        "cin-59",
+        "cin-73"
+      ],
+      "reducedMotion": "Affichage immédiat de la réplique dans le lecteur commun."
+    },
+    "hiveWorld": {
+      "newImages": 5,
+      "phases": 3,
+      "finalShell": true,
+      "guards": 6,
+      "reinforcements": 4,
+      "limits": "Une pose par famille. Cycles à créer."
+    },
+    "music": [
+      {
+        "id": "M-01",
+        "path": "assets/audio/music/menu.webm",
+        "bytes": 3152806,
+        "sha256": "4162fe2aa05a7546afe34b76d843f25407cd78836480c9462372e1c743d29d7b",
+        "durationSeconds": 150,
+        "integratedLUFS": -26.0,
+        "loop": false,
+        "title": "Thème principal du Tantalus",
+        "bpm": 60
+      },
+      {
+        "id": "M-02",
+        "path": "assets/audio/music/hub.webm",
+        "bytes": 3496761,
+        "sha256": "07457edb3d6ed5014651eea6fbf5a116121f8835419f2c93841b0b253e68bcd2",
+        "durationSeconds": 180,
+        "integratedLUFS": -25.5,
+        "loop": true,
+        "title": "Tantalus, quart de nuit",
+        "bpm": 55
+      }
+    ],
+    "earth": {
+      "rooms": 70,
+      "new": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08"
+      ],
+      "roomsWithoutFullBackdrop": 62
+    },
+    "river": {
+      "entries": 279,
+      "gameSprites": 116,
+      "newObjects": 8,
+      "newPlacements": 33,
+      "newDedicatedStudies": 8,
+      "withoutDedicatedBefore": 167,
+      "withoutDedicated": 151,
+      "withoutAny": 150,
+      "withDedicated": 128,
+      "limits": "Sur certaines vues, le premier plan recouvre une partie de la barrière et de la plaque. Les infobulles passent parfois devant la fenêtre ou le coude de canalisation.",
+      "occludedGaugePercent": {
+        "pass9": 76.46,
+        "pass10": 0.29
+      }
+    },
+    "sea": {
+      "rooms": 20,
+      "panoramas": 6,
+      "ledger": 576,
+      "open": 530,
+      "partial": 32,
+      "closedWithinScope": 14,
+      "remaining": "Trajets, interactions et reprises à vérifier par accès."
+    }
+  },
+  "openReviews": {
+    "trialsV250": {
+      "En cours": 56,
+      "Bloqué": 5,
+      "Quasi fini": 1,
+      "Non commencé": 4
+    },
+    "earthV12RoomsWithoutFullBackdrop": 62,
+    "earthV12OtherChecks": 29,
+    "incompleteCostumes": [
+      "David 8",
+      "Walter",
+      "Specialist",
+      "Technicien de Dark Descent"
+    ],
+    "historicalRefusals": [
+      {
+        "id": "VILAIN:golic_straitjacket_restrained_v13",
+        "evidence": "V194 · Vilains 33, ligne 19 • docs/development/FIORINA_SPRITES_V115.json, lignes 342–354 et 1856–1865",
+        "note": "La fiche V16 reprend le refus de V13/V14. Le registre de Fiorina contient une seule pose de Golic au repos en tenue ordinaire. Aucune reprise documentée de la camisole attachée.",
+        "action": "Garder la pose ordinaire au catalogue. Suivre séparément la camisole ouverte, déjà suspendue, et maintenir la version attachée hors production."
+      },
+      {
+        "id": "VILAIN:vickers_cryo",
+        "evidence": "V194 · Vilains 33, ligne 21 • src/player-costume-parts-v183.js, lignes 1841–1845 • docs/narrative/dlc/prometheus.md, ligne 40",
+        "note": "Le refus est hérité de V13/V14. La tenue EVA V183 adapte un costume d’exposition au personnage du joueur. Aucune pose de Vickers en cryosommeil ni relance documentée dans ce périmètre.",
+        "action": "Conserver le refus. Réserver la référence EVA à la tenue du joueur et vérifier séparément toute pièce fournie pour le cryosommeil."
+      },
+      {
+        "id": "VILAIN:rook_damaged",
+        "evidence": "V194 · Vilains 33, ligne 22 • src/content-core-v50.js, ligne 569 • src/human-visual-contract-v133.js, lignes 33 et 49",
+        "note": "Le Rook des deux planches de déplacement et de mission est le membre humain de l’équipage de Tantalus. Aucune relance ni pose du personnage endommagé de Romulus identifiée.",
+        "action": "Distinguer les deux homonymes dans les recherches. Conserver le refus du torse endommagé et laisser les planches de l’équipage à leur usage actuel."
+      },
+      {
+        "id": "VILAIN:dark_descent_guardian_model",
+        "evidence": "V194 · Vilains 33, ligne 32 • src/enemy-import-admissions-v106.js, lignes 844–879 • docs/forge/xeno-trials/references-v159.json, ligne 1028 • src/xeno-trials-painted-humanoid-v247.js, lignes 20–63",
+        "note": "Le refus V16 ne livre aucun PNG. Le Guardian de V106 et ses poses de la Forge dérivent du concept de Raymond Sébastien. La référence à Tamás Kerti est documentaire. Aucune reprise du modèle refusé établie.",
+        "action": "Conserver la provenance des poses existantes. Vérifier la source exacte du modèle demandé avant toute nouvelle adaptation."
+      },
+      {
+        "id": "CV-PROFILE:daniels",
+        "evidence": "docs/covenant/CONTINUATION_PASS8_20261210.json, lignes 30–44 et 115 • modules/covenant/dlc/covenant/sprite-registry-v011.js, lignes 38–47 • docs/covenant/BIBLE_COVENANT_V026.json, ligne 3505",
+        "note": "Écart de rattachement. Le reçu PASS8 attribue le refus de la phase 04 à la course en tenue de travail. Cette ligne vise la tenue d’expédition. Les sept autres images restent hors production et aucun cycle de course n’est admis.",
+        "action": "Le refus historique est rattaché à daniels-work dans cette revue. Évaluer la tenue d’expédition sur ses propres images. Les marches et les courses restent distinctes."
+      },
+      {
+        "id": "CV-PROFILE:lope",
+        "evidence": "docs/covenant/BIBLE_COVENANT_V025.json, lignes 3920–3926 • docs/covenant/BIBLE_COVENANT_V026.json, lignes 463–471, 3339–3358 et 3505–3507",
+        "note": "Treize candidats, sept rejets de qualité et arrêt à la phase 04. La phase 05 avait déjà été lancée en parallèle. V026 conserve Lope au catalogue et confirme que le trajet lope-landing reste sans marche illustrée admise.",
+        "action": "Conserver le rendu natif sur lope-landing et l’arrêt consigné. Exclure les candidats incomplets du calcul des cycles de marche."
+      }
+    ],
+    "scope": "Six fiches refusées relues. Aucun refus historique levé. Le suivi conserve les cinq reprises de qualité Fiorina de PASS9. Le premier dessin du moyeu a été remplacé par une version à six branches."
+  },
+  "decisions": [
+    {
+      "id": "01",
+      "domain": "Décors",
+      "label": "Quel lot de décors doit passer en premier ?",
+      "choices": [
+        "Alien Earth • R09 à R16",
+        "Fleuve • lieux encore sans étude",
+        "Mer • extérieurs"
+      ],
+      "action": "Enchaîner sur le couloir des appartements et les quais pour prolonger les deux premiers chapitres illustrés.",
+      "evidence": "Terre • lieux, Fleuve et Mer"
+    },
+    {
+      "id": "02",
+      "domain": "Tenues",
+      "label": "Quel uniforme veux-tu compléter en premier avec les références du projet ?",
+      "choices": [
+        "Walter",
+        "David 8",
+        "Specialist",
+        "Technicien de Dark Descent"
+      ],
+      "action": "Commencer par Walter, dont le haut dispose déjà d’un aperçu. Garder la tenue verrouillée jusqu’au contrôle des pièces et des poses.",
+      "evidence": "Tenues • 4 fiches incomplètes"
+    },
+    {
+      "id": "03",
+      "domain": "Musique",
+      "label": "Après écoute, quelle suite donner aux maquettes du menu et du hub ?",
+      "choices": [
+        "Garder les deux",
+        "Revoir le menu",
+        "Revoir le hub",
+        "Revoir les deux",
+        "Remplacer par les pistes Flow"
+      ],
+      "action": "Conserver les versions de travail durant la revue. Écouter en particulier la fin du menu et le raccord de boucle du hub.",
+      "evidence": "Musiques • M-01 et M-02"
+    },
+    {
+      "id": "04",
+      "domain": "Route du dépôt",
+      "label": "Le raccourci par maintien de E doit-il rester disponible en parallèle du fossé jouable ?",
+      "choices": [
+        "Garder les deux",
+        "Fossé obligatoire",
+        "Raccourci en accessibilité"
+      ],
+      "action": "Garder les deux voies tant que les tests de progression et de reprise s’appuient sur le raccourci.",
+      "evidence": "QUESTIONS_PROPRIETAIRE_V188.md • Q-IF-4-d"
+    },
+    {
+      "id": "05",
+      "domain": "Traduction",
+      "label": "Quelle extension doit recevoir en premier la traduction anglaise des dialogues, objectifs, journaux et codex ?",
+      "choices": [
+        "Alien Earth",
+        "Fleuve de la douleur",
+        "La Mer des Chagrins",
+        "Hors des ombres",
+        "Autre extension à préciser"
+      ],
+      "action": "Vérifier ensemble les textes, les noms de lieux et les objectifs en situation, chapitre par chapitre.",
+      "evidence": "QUESTIONS_PROPRIETAIRE_V188.md • RM-5-b-3"
+    }
+  ],
+  "sourceChecks": {
+    "cinematicNode": 33,
+    "cinematicChromiumFrames": 22,
+    "cinematicChromiumChecks": 101,
+    "replayChecks": 25,
+    "hiveTests": 118,
+    "earthModuleTests": 1276,
+    "earthBrowser": 11,
+    "riverBibleBrowser": 109,
+    "riverRoomBrowser": 284,
+    "seaCanvas": 430,
+    "seaBrowser": 9,
+    "scope": "Contrôles ciblés sur plans, imports et extraits joués. Les parcours complets de la campagne et de chaque extension restent à vérifier."
+  },
+  "newOriginalPngs": [
+    {
+      "domain": "Campagne",
+      "label": "QZ-17 • quai arrière",
+      "id": "aft-quay",
+      "source": "assets/story/mission-pass10/aft-quay.png",
+      "evidence": "src/mission-art-pass10.js",
+      "width": 1942,
+      "height": 809,
+      "alpha": "Non",
+      "bytes": 2802718,
+      "sha256": "40d7c0f08dbb22ddf53932221b5c2e3205ec46d98ddc4dbd4ec74a6e8f273bb0",
+      "status": "En jeu",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Campagne",
+      "label": "Console des accès",
+      "id": "access-frame",
+      "source": "assets/story/mission-pass10/access-frame.png",
+      "evidence": "src/mission-art-pass10.js",
+      "width": 1942,
+      "height": 809,
+      "alpha": "Non",
+      "bytes": 2170098,
+      "sha256": "f0e800cd6c074874a2e0a17ef84d4aaf4579ae04cac650a756d4efdd2d4f8dd5",
+      "status": "En jeu",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Campagne",
+      "label": "QZ-18 • quai nord",
+      "id": "north-quay",
+      "source": "assets/story/mission-pass10/north-quay.png",
+      "evidence": "src/mission-art-pass10.js",
+      "width": 1939,
+      "height": 811,
+      "alpha": "Non",
+      "bytes": 2720870,
+      "sha256": "ae858067dcf902641bfb7736d04940ebf5e39596ee96a38f68818e11deeafb1c",
+      "status": "En jeu",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Campagne",
+      "label": "Poste 2 • civière",
+      "id": "stretcher",
+      "source": "assets/story/mission-pass10/stretcher.png",
+      "evidence": "src/mission-art-pass10.js",
+      "width": 1942,
+      "height": 809,
+      "alpha": "Non",
+      "bytes": 2809610,
+      "sha256": "688612e73f4830ab383fecfc0185d89fabbfd6795a669bd8e40e884c20c9b282",
+      "status": "En jeu",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Campagne",
+      "label": "Navette civile",
+      "id": "shuttle",
+      "source": "assets/story/mission-pass10/shuttle.png",
+      "evidence": "src/mission-art-pass10.js",
+      "width": 1903,
+      "height": 826,
+      "alpha": "Oui",
+      "bytes": 1998337,
+      "sha256": "b9da69e82eb280d719d55b02c9f2112fdf69a116894b1e75e204f22bc8be77b5",
+      "status": "En jeu",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Campagne",
+      "label": "Bassin du dépôt",
+      "id": "basin",
+      "source": "assets/story/mission-pass10/basin.png",
+      "evidence": "src/mission-art-pass10.js",
+      "width": 1942,
+      "height": 809,
+      "alpha": "Non",
+      "bytes": 2836491,
+      "sha256": "772d8bb53a24e1fd192c260c2ba129aaa1754db799df23c93e2bfd5f09c91c4e",
+      "status": "En jeu",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Campagne",
+      "label": "Transport en approche",
+      "id": "transport",
+      "source": "assets/story/mission-pass10/transport.png",
+      "evidence": "src/mission-art-pass10.js",
+      "width": 1902,
+      "height": 827,
+      "alpha": "Oui",
+      "bytes": 1844349,
+      "sha256": "682b3346f2dfeb2541c8d67aa874194d8be8c697efa3f005e69965d523f4d805",
+      "status": "En jeu",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Campagne",
+      "label": "Transport • rampe ouverte",
+      "id": "unloading",
+      "source": "assets/story/mission-pass10/unloading.png",
+      "evidence": "src/mission-art-pass10.js",
+      "width": 1900,
+      "height": 828,
+      "alpha": "Oui",
+      "bytes": 2128590,
+      "sha256": "7664d153537fb02bf6e8425380058160c69f7b809bb99735bd3c27c4e657ee03",
+      "status": "En jeu",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Campagne",
+      "label": "Moyeu de l’Asphodèle",
+      "id": "spokes",
+      "source": "assets/story/mission-pass10/spokes.png",
+      "evidence": "src/mission-art-pass10.js",
+      "width": 1944,
+      "height": 809,
+      "alpha": "Non",
+      "bytes": 2535740,
+      "sha256": "4e9a4e4387d92ab7f6737bb4b2a8eb3f9a0f530c568741e89ca2d3ffe138e65b",
+      "status": "En jeu",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Ruche-monde",
+      "label": "Noyau • phase 2",
+      "id": "nucleus-2",
+      "source": "assets/story/hive-world-pass10/nucleus-2.png",
+      "evidence": "src/hive-world-nucleus-pass10.js",
+      "width": 1290,
+      "height": 1219,
+      "alpha": "Oui",
+      "bytes": 1224345,
+      "sha256": "89df461f242a7789e7cdd7a2cda8039fb51380954551992b972c5f9b841f55b1",
+      "status": "En jeu",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Ruche-monde",
+      "label": "Noyau • phase 3",
+      "id": "nucleus-3",
+      "source": "assets/story/hive-world-pass10/nucleus-3.png",
+      "evidence": "src/hive-world-nucleus-pass10.js",
+      "width": 1290,
+      "height": 1219,
+      "alpha": "Oui",
+      "bytes": 1256674,
+      "sha256": "4cca8518168696f115e8bb91b95e95bc935ba441067f641eb3da3b5f3b147803",
+      "status": "En jeu",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Ruche-monde",
+      "label": "Enveloppe après effondrement",
+      "id": "nucleus-spent",
+      "source": "assets/story/hive-world-pass10/nucleus-spent.png",
+      "evidence": "src/hive-world-nucleus-pass10.js",
+      "width": 1290,
+      "height": 1219,
+      "alpha": "Oui",
+      "bytes": 671975,
+      "sha256": "ccc34886a2330d95a261e5ef1cee135fd6fb352f15ac494faae9ae5cf560278e",
+      "status": "En jeu",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Ruche-monde",
+      "label": "Garde du noyau",
+      "id": "guard",
+      "source": "assets/story/hive-world-pass10/guard.png",
+      "evidence": "src/hive-world-nucleus-pass10.js",
+      "width": 1330,
+      "height": 1182,
+      "alpha": "Oui",
+      "bytes": 930709,
+      "sha256": "b136c7b7b241600779f4f7bfa084422b09c1b87db6a2225b0d63091d5f96a7b9",
+      "status": "En jeu",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Ruche-monde",
+      "label": "Renfort du noyau",
+      "id": "reinforcement",
+      "source": "assets/story/hive-world-pass10/reinforcement.png",
+      "evidence": "src/hive-world-nucleus-pass10.js",
+      "width": 1330,
+      "height": 1182,
+      "alpha": "Oui",
+      "bytes": 937200,
+      "sha256": "cf55d9b11053bcc1c736b068b24728ba48f97523c043add7f1c59f3e41eddadb",
+      "status": "En jeu",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Alien Earth",
+      "label": "R01 • Salle de réveil",
+      "id": "room-r01",
+      "source": "modules/alien-earth/v12/assets/raster-v12/room-r01.png",
+      "evidence": "modules/alien-earth/v12/src/alien-earth-renderer.js",
+      "width": 2172,
+      "height": 724,
+      "alpha": "Non",
+      "bytes": 2377511,
+      "sha256": "e65826663eb0e30eb85e088cf056b1db1927bd79cdbccbdc10695e35e2810720",
+      "status": "En jeu",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Alien Earth",
+      "label": "R02 • Galerie des hybrides",
+      "id": "room-r02",
+      "source": "modules/alien-earth/v12/assets/raster-v12/room-r02.png",
+      "evidence": "modules/alien-earth/v12/src/alien-earth-renderer.js",
+      "width": 2172,
+      "height": 724,
+      "alpha": "Non",
+      "bytes": 2476145,
+      "sha256": "254ecb036e7de0141d54c05f5cf01909c72abead875a1c0af8866f35e1497335",
+      "status": "En jeu",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Alien Earth",
+      "label": "R03 • Cour d’entraînement",
+      "id": "room-r03",
+      "source": "modules/alien-earth/v12/assets/raster-v12/room-r03.png",
+      "evidence": "modules/alien-earth/v12/src/alien-earth-renderer.js",
+      "width": 2172,
+      "height": 724,
+      "alpha": "Non",
+      "bytes": 2734185,
+      "sha256": "50d239873edcce00b6bebed137e5f090fd1283367f5fb5ed7672fa76a1eabed0",
+      "status": "En jeu",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Alien Earth",
+      "label": "R04 • Annexe des souvenirs",
+      "id": "room-r04",
+      "source": "modules/alien-earth/v12/assets/raster-v12/room-r04.png",
+      "evidence": "modules/alien-earth/v12/src/alien-earth-renderer.js",
+      "width": 2172,
+      "height": 724,
+      "alpha": "Non",
+      "bytes": 2220243,
+      "sha256": "71848c505c8d9077dac94265c77ef25b55865de391883fd7f9f49f5c4d4ad08a",
+      "status": "En jeu",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Alien Earth",
+      "label": "R05 • Rue de l’impact",
+      "id": "room-r05",
+      "source": "modules/alien-earth/v12/assets/raster-v12/room-r05.png",
+      "evidence": "modules/alien-earth/v12/src/alien-earth-renderer.js",
+      "width": 2172,
+      "height": 724,
+      "alpha": "Non",
+      "bytes": 2453537,
+      "sha256": "8ddbce469a5c2105170e13e2f621cef408e271ce0d212244b0c192a2dd1e14e2",
+      "status": "En jeu",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Alien Earth",
+      "label": "R06 • Brèche du Maginot",
+      "id": "room-r06",
+      "source": "modules/alien-earth/v12/assets/raster-v12/room-r06.png",
+      "evidence": "modules/alien-earth/v12/src/alien-earth-renderer.js",
+      "width": 2172,
+      "height": 724,
+      "alpha": "Non",
+      "bytes": 2253403,
+      "sha256": "83f5ed73fdb7cf1ebdbf204aa11f3e8b597ea190fa223893610a4b0588249e45",
+      "status": "En jeu",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Alien Earth",
+      "label": "R07 • Atrium de la tour",
+      "id": "room-r07",
+      "source": "modules/alien-earth/v12/assets/raster-v12/room-r07.png",
+      "evidence": "modules/alien-earth/v12/src/alien-earth-renderer.js",
+      "width": 2172,
+      "height": 724,
+      "alpha": "Non",
+      "bytes": 2705372,
+      "sha256": "9b3039b7aca34d68939bc98ad2b115ab581a65f23e636ce9dfe068e40a0f08d2",
+      "status": "En jeu",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Alien Earth",
+      "label": "R08 • Cage d’ascenseur",
+      "id": "room-r08",
+      "source": "modules/alien-earth/v12/assets/raster-v12/room-r08.png",
+      "evidence": "modules/alien-earth/v12/src/alien-earth-renderer.js",
+      "width": 2172,
+      "height": 724,
+      "alpha": "Non",
+      "bytes": 2563989,
+      "sha256": "a25968513663462a390bd56eccaf7acc8ee3396550b9605ad6ad40174bcf6aa6",
+      "status": "En jeu",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Fleuve de la douleur",
+      "label": "Barrière",
+      "id": "prop-barrier",
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-barrier.png",
+      "evidence": "dlc/fleuve-de-la-douleur/visual-v1/actors-props-png.js",
+      "width": 1680,
+      "height": 936,
+      "alpha": "Oui",
+      "bytes": 719273,
+      "sha256": "77a9147c6ef135c47d9a007e82307755d346397082cb387a65bdc01e760725c8",
+      "status": "En jeu",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Fleuve de la douleur",
+      "label": "Plaque boulonnée",
+      "id": "prop-bolt-panel",
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-bolt-panel.png",
+      "evidence": "dlc/fleuve-de-la-douleur/visual-v1/actors-props-png.js",
+      "width": 1520,
+      "height": 1035,
+      "alpha": "Oui",
+      "bytes": 1805770,
+      "sha256": "cbc202cb49b70fb438861f2d9bd8baccb88693edc87c4ec32802307af457f8ab",
+      "status": "En jeu",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Fleuve de la douleur",
+      "label": "Palan à chaîne",
+      "id": "prop-chain-hoist",
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-chain-hoist.png",
+      "evidence": "dlc/fleuve-de-la-douleur/visual-v1/actors-props-png.js",
+      "width": 723,
+      "height": 2176,
+      "alpha": "Oui",
+      "bytes": 531977,
+      "sha256": "b4f1e6226a35eb4ae307c45dad7d14822b150a6818ff6800c50ea4bf3496818c",
+      "status": "En jeu",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Fleuve de la douleur",
+      "label": "Raccord de ventilation",
+      "id": "prop-duct-junction",
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-duct-junction.png",
+      "evidence": "dlc/fleuve-de-la-douleur/visual-v1/actors-props-png.js",
+      "width": 1999,
+      "height": 787,
+      "alpha": "Oui",
+      "bytes": 2163525,
+      "sha256": "bd2ba119fed5f68c0b9c4ea4e15e6e7407f7bc2562c0fbf91b1ead8836d00fe1",
+      "status": "En jeu",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Fleuve de la douleur",
+      "label": "Hotte",
+      "id": "prop-kitchen-hood",
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-kitchen-hood.png",
+      "evidence": "dlc/fleuve-de-la-douleur/visual-v1/actors-props-png.js",
+      "width": 1999,
+      "height": 787,
+      "alpha": "Oui",
+      "bytes": 2471364,
+      "sha256": "4acf5d5ae9e7c54fe2161977fa97b357a986fe9724c9aeabc8517b9d5a41f04c",
+      "status": "En jeu",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Fleuve de la douleur",
+      "label": "Coude de canalisation",
+      "id": "prop-pipe-elbow",
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-pipe-elbow.png",
+      "evidence": "dlc/fleuve-de-la-douleur/visual-v1/actors-props-png.js",
+      "width": 1206,
+      "height": 1304,
+      "alpha": "Oui",
+      "bytes": 551312,
+      "sha256": "5a584a9910365ee7c4e16af38634bc7ea3aed672ab519a98a62c1681d52a8656",
+      "status": "En jeu",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Fleuve de la douleur",
+      "label": "Douche",
+      "id": "prop-shower",
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-shower.png",
+      "evidence": "dlc/fleuve-de-la-douleur/visual-v1/actors-props-png.js",
+      "width": 1031,
+      "height": 1525,
+      "alpha": "Oui",
+      "bytes": 1920063,
+      "sha256": "c70c13a88630ccdd01fb746319c876ea9b41f82b0e917bbea216340b92a0b374",
+      "status": "En jeu",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Fleuve de la douleur",
+      "label": "Fenêtre",
+      "id": "prop-window",
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-window.png",
+      "evidence": "dlc/fleuve-de-la-douleur/visual-v1/actors-props-png.js",
+      "width": 1646,
+      "height": 956,
+      "alpha": "Oui",
+      "bytes": 1747234,
+      "sha256": "29babd589a15a2d27517ced5270dc634bab671ba07ff799a79a0619fe53c8b96",
+      "status": "En jeu",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Fleuve de la douleur",
+      "label": "Aire de pose",
+      "id": "pad-study-v1",
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/pad-study-v1.png",
+      "evidence": "dlc/fleuve-de-la-douleur/visual-v1/bible/PRODUCTION_ASSETS.json",
+      "width": 1672,
+      "height": 941,
+      "alpha": "Non",
+      "bytes": 2996457,
+      "sha256": "f63464f00c66cdabac07f71ccd4050d4600e02a86a9804ec11196f923127f355",
+      "status": "Étude dédiée",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Fleuve de la douleur",
+      "label": "Sas",
+      "id": "airlock-study-v1",
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/airlock-study-v1.png",
+      "evidence": "dlc/fleuve-de-la-douleur/visual-v1/bible/PRODUCTION_ASSETS.json",
+      "width": 1672,
+      "height": 941,
+      "alpha": "Non",
+      "bytes": 2852622,
+      "sha256": "85e4b1323c1ac6c4ef680ca1b45517a3784bf8a791acf96c73ef1f2299f79ff2",
+      "status": "Étude dédiée",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Fleuve de la douleur",
+      "label": "Coursive",
+      "id": "concourse-study-v1",
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/concourse-study-v1.png",
+      "evidence": "dlc/fleuve-de-la-douleur/visual-v1/bible/PRODUCTION_ASSETS.json",
+      "width": 1672,
+      "height": 941,
+      "alpha": "Non",
+      "bytes": 2959599,
+      "sha256": "f39e8b88254df63fbd1456f5e6fa5904aadd8c14dc4b740ad136983069f2bb86",
+      "status": "Étude dédiée",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Fleuve de la douleur",
+      "label": "Réfectoire",
+      "id": "mess-study-v1",
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/mess-study-v1.png",
+      "evidence": "dlc/fleuve-de-la-douleur/visual-v1/bible/PRODUCTION_ASSETS.json",
+      "width": 1672,
+      "height": 941,
+      "alpha": "Non",
+      "bytes": 2534315,
+      "sha256": "d937ca15da4e5473bb4f147045d41745a8aef4851bdeeabe85c883a991f5eeea",
+      "status": "Étude dédiée",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Fleuve de la douleur",
+      "label": "Archives",
+      "id": "records-study-v1",
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/records-study-v1.png",
+      "evidence": "dlc/fleuve-de-la-douleur/visual-v1/bible/PRODUCTION_ASSETS.json",
+      "width": 1672,
+      "height": 941,
+      "alpha": "Non",
+      "bytes": 2691436,
+      "sha256": "ec84e45f3bc5e53fa7fa0a6ee478ba0f8f55aa42718de879ac1f155c7f329278",
+      "status": "Étude dédiée",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Fleuve de la douleur",
+      "label": "Pompes",
+      "id": "pump-study-v1",
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/pump-study-v1.png",
+      "evidence": "dlc/fleuve-de-la-douleur/visual-v1/bible/PRODUCTION_ASSETS.json",
+      "width": 1672,
+      "height": 941,
+      "alpha": "Non",
+      "bytes": 2844531,
+      "sha256": "55856ce521a569c06a2f318af77f7703d00778c003f33b60b678aec10189aadf",
+      "status": "Étude dédiée",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Fleuve de la douleur",
+      "label": "Buanderie",
+      "id": "wash-study-v1",
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/wash-study-v1.png",
+      "evidence": "dlc/fleuve-de-la-douleur/visual-v1/bible/PRODUCTION_ASSETS.json",
+      "width": 1672,
+      "height": 941,
+      "alpha": "Non",
+      "bytes": 2854610,
+      "sha256": "a99ce45f2e7c99a4794171bf02148f3ae765c96bb85320980abd7ce6398d26e0",
+      "status": "Étude dédiée",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Fleuve de la douleur",
+      "label": "Garage",
+      "id": "garage-study-v1",
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/garage-study-v1.png",
+      "evidence": "dlc/fleuve-de-la-douleur/visual-v1/bible/PRODUCTION_ASSETS.json",
+      "width": 1672,
+      "height": 941,
+      "alpha": "Non",
+      "bytes": 2833942,
+      "sha256": "6a197c645df52c326a26fe7464749f32e221a2204d997aa714bf0dade70a1e4a",
+      "status": "Étude dédiée",
+      "cert": "À valider"
+    },
+    {
+      "domain": "La Mer des Chagrins",
+      "label": "Décontamination",
+      "id": "decon",
+      "source": "dlc/sea-of-sorrows-visual/sprites/backdrop/decon.png",
+      "evidence": "dlc/sea-of-sorrows-visual/src/png-renderer.js",
+      "width": 2172,
+      "height": 724,
+      "alpha": "Non",
+      "bytes": 2217716,
+      "sha256": "47b5d90f45ecda24fbc62695c04b698930829daea070a07fd8d6f7cdd46d8e13",
+      "status": "En jeu",
+      "cert": "À valider"
+    },
+    {
+      "domain": "La Mer des Chagrins",
+      "label": "Unité médicale",
+      "id": "medical",
+      "source": "dlc/sea-of-sorrows-visual/sprites/backdrop/medical.png",
+      "evidence": "dlc/sea-of-sorrows-visual/src/png-renderer.js",
+      "width": 2172,
+      "height": 724,
+      "alpha": "Non",
+      "bytes": 2424389,
+      "sha256": "0f23346c1fdb6fcc3dd8014eac551be4c4ddb8342c132d6475bd233eade24fb6",
+      "status": "En jeu",
+      "cert": "À valider"
+    },
+    {
+      "domain": "La Mer des Chagrins",
+      "label": "Bureaux",
+      "id": "office",
+      "source": "dlc/sea-of-sorrows-visual/sprites/backdrop/office.png",
+      "evidence": "dlc/sea-of-sorrows-visual/src/png-renderer.js",
+      "width": 2172,
+      "height": 724,
+      "alpha": "Non",
+      "bytes": 2254731,
+      "sha256": "d2c13d22f705950f7b1c56347b4876c169b6395500f0a70c6f94739e82d5a54a",
+      "status": "En jeu",
+      "cert": "À valider"
+    },
+    {
+      "domain": "La Mer des Chagrins",
+      "label": "Secteur énergie",
+      "id": "power",
+      "source": "dlc/sea-of-sorrows-visual/sprites/backdrop/power.png",
+      "evidence": "dlc/sea-of-sorrows-visual/src/png-renderer.js",
+      "width": 2172,
+      "height": 724,
+      "alpha": "Non",
+      "bytes": 2410959,
+      "sha256": "42da89b8550338078699175344ff7eb121fa9166697aa014cdaa4096bc5eef42",
+      "status": "En jeu",
+      "cert": "À valider"
+    },
+    {
+      "domain": "La Mer des Chagrins",
+      "label": "Relais",
+      "id": "relay",
+      "source": "dlc/sea-of-sorrows-visual/sprites/backdrop/relay.png",
+      "evidence": "dlc/sea-of-sorrows-visual/src/png-renderer.js",
+      "width": 2172,
+      "height": 724,
+      "alpha": "Non",
+      "bytes": 2404614,
+      "sha256": "d119e8db80dcc5c47a3ab6fe10e94559e8b530047855becd45456f63e7bb961d",
+      "status": "En jeu",
+      "cert": "À valider"
+    },
+    {
+      "domain": "La Mer des Chagrins",
+      "label": "Atelier",
+      "id": "workshop",
+      "source": "dlc/sea-of-sorrows-visual/sprites/backdrop/workshop.png",
+      "evidence": "dlc/sea-of-sorrows-visual/src/png-renderer.js",
+      "width": 2172,
+      "height": 724,
+      "alpha": "Non",
+      "bytes": 2475535,
+      "sha256": "4746537192e859318729cd9ad7a3944dd6c91c580c311fdb21f3c6e7e05e68f4",
+      "status": "En jeu",
+      "cert": "À valider"
+    }
+  ]
+}

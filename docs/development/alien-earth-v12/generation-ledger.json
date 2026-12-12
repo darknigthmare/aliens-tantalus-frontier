@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "date": "2026-12-10",
+  "date": "2026-12-12",
   "tool": "image_gen.imagegen",
   "policy": "One individual asset per output; all final generated PNG bytes preserved. Original historical corrections and the three priority idle humans retain their exact prompts and source roles. Source photographs are not redistributed.",
   "entries": [
@@ -505,6 +505,166 @@
       "sourcePixelsModifiedAfterGeneration": false,
       "oppositeViewGenerated": false,
       "screenExact": false
+    },
+    {
+      "id": "room-r01",
+      "date": "2026-12-12",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Paint a single premium ultra-wide BACKGROUND ONLY for an original side-scrolling narrative exploration game. Ratio 3:1 wide panorama. R01 transfer room: pale jade clinical recovery chamber deep in a tropical research institute. Long warm ivory ceiling shell with small recessed observation lamps, rounded ceramic ribs, circular greenish diagnostic lenses. A single EMPTY padded transfer couch with closed harness, under a fine articulated sensor array in the middle distance, slightly left of center, end-on rails under it. A wraparound curved glass wall looks out across layers of misty sunlit tropical trees. A small amber station light left of center. Cool dark petrol polished resin panel floor with a few fine brass seams. Style: sumptuous hand-painted cinematic environment art, retro analog sci-fi architecture, subtle gouache brushwork, fine weathering, believable materials, a softly luminous focal point, atmospheric and a little unsettling, restrained contrast and mid-darks. Mandatory game composition: camera perpendicular to the length of the room, side-on elevation with very shallow top-down depth, all major horizontal lines run straight from left to right with no converging vanishing point. Across the whole image, at about 58 percent down from the top, there is a straight baseline where the backdrop meets an EMPTY FLAT FLOOR. Bottom 42 percent of the image is only the uninterrupted shadowed floor texture, with room for game sprites to walk laterally. All props live above the baseline. No pedestals, rails, plants or rubble in the foreground. Show the complete wall, no added side frame; no skyline cropped black matte or letterbox. No nearby doors or interactive-looking features, absolutely no people, silhouettes, animals, creatures, weapons, logos, signage, text, watermarks, borders or UI. One continuous coherent image, original design, never a scene from a film or show.",
+      "transparentBackground": false,
+      "promptRecordState": "exact",
+      "promptSummary": "R01 • Lit de transfert et verrière sur les arbres. Vue latérale originale, sol projeté sur le plan natif.",
+      "refs": [
+        "project-room-layouts-r01-r08"
+      ],
+      "referenceRole": "Dimensions et repères locaux. Création originale du projet sans plan de tournage.",
+      "sha256": "e65826663eb0e30eb85e088cf056b1db1927bd79cdbccbdc10695e35e2810720",
+      "bytes": 2377511,
+      "width": 2172,
+      "height": 724,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r01.png"
+    },
+    {
+      "id": "room-r02",
+      "date": "2026-12-12",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Paint a single premium ultra-wide BACKGROUND ONLY for an original side-scrolling narrative exploration game. Ratio 3:1 wide panorama. R02 hybrid gallery: interior skyway hanging high over an immense glass-roofed tropical arboretum at dawn. The most striking visual is the suspended glass bridge with a warm pale jade handrail running horizontally across the entire image in side elevation. Thin curved ivory steel braces above; deep behind the rail, lush jungle canopy swathed in sea-green mist rising from the chasm, a pale sun and remote white research pods, small amber bulbs, hanging vines behind the glass. The entire bottom of this background has a continuous, smoked deep petrol glass floor with shadowed braces and very subtle hints of vegetation below. No openings or parts protruding into the walking path. Style: sumptuous hand-painted cinematic environment art, retro analog sci-fi architecture, subtle gouache brushwork, fine weathering, believable materials, a softly luminous focal point, atmospheric and a little unsettling, restrained contrast and mid-darks. Mandatory game composition: camera perpendicular to the length of the room, side-on elevation with very shallow top-down depth, all major horizontal lines run straight from left to right with no converging vanishing point. Across the whole image, at about 58 percent down from the top, there is a straight baseline where the backdrop meets an EMPTY FLAT FLOOR. Bottom 42 percent of the image is only the uninterrupted shadowed floor texture, with room for game sprites to walk laterally. All props live above the baseline. No pedestals, rails, plants or rubble in the foreground. Show the complete wall, no added side frame; no skyline cropped black matte or letterbox. No nearby doors or interactive-looking features, absolutely no people, silhouettes, animals, creatures, weapons, logos, signage, text, watermarks, borders or UI. One continuous coherent image, original design, never a scene from a film or show.",
+      "transparentBackground": false,
+      "promptRecordState": "exact",
+      "promptSummary": "R02 • Passerelle de verre au-dessus du jardin. Vue latérale originale, sol projeté sur le plan natif.",
+      "refs": [
+        "project-room-layouts-r01-r08"
+      ],
+      "referenceRole": "Dimensions et repères locaux. Création originale du projet sans plan de tournage.",
+      "sha256": "254ecb036e7de0141d54c05f5cf01909c72abead875a1c0af8866f35e1497335",
+      "bytes": 2476145,
+      "width": 2172,
+      "height": 724,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r02.png"
+    },
+    {
+      "id": "room-r03",
+      "date": "2026-12-12",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Paint a single premium ultra-wide BACKGROUND ONLY for an original side-scrolling narrative exploration game. Ratio 3:1 wide panorama. R03 outdoor training court on a forested island in mist. The architectural motif of warm ivory retrofuturist research buildings, green glass, and bronze trim, beyond a single dark turquoise ornamental water basin seen in side elevation at center in the rear, behind a low protective raised sill. Focus is a graceful bone-white measuring gantry straddling the little pool with inset mechanical scales, tiny amber running lights, no digits. Layered fan palms and ferns growing in the high terraces, far hills in tropical blue mist. Muted cloudy morning sun through big leaves. Low continuous shadowed foreground of jade basalt tiles with small wet highlights and moss between panels. Style: sumptuous hand-painted cinematic environment art, retro analog sci-fi architecture, subtle gouache brushwork, fine weathering, believable materials, a softly luminous focal point, atmospheric and a little unsettling, restrained contrast and mid-darks. Mandatory game composition: camera perpendicular to the length of the room, side-on elevation with very shallow top-down depth, all major horizontal lines run straight from left to right with no converging vanishing point. Across the whole image, at about 58 percent down from the top, there is a straight baseline where the backdrop meets an EMPTY FLAT FLOOR. Bottom 42 percent of the image is only the uninterrupted shadowed floor texture, with room for game sprites to walk laterally. All props live above the baseline. No pedestals, rails, plants or rubble in the foreground. Show the complete wall, no added side frame; no skyline cropped black matte or letterbox. No nearby doors or interactive-looking features, absolutely no people, silhouettes, animals, creatures, weapons, logos, signage, text, watermarks, borders or UI. One continuous coherent image, original design, never a scene from a film or show.",
+      "transparentBackground": false,
+      "promptRecordState": "exact",
+      "promptSummary": "R03 • Bassin central et portique de mesure. Vue latérale originale, sol projeté sur le plan natif.",
+      "refs": [
+        "project-room-layouts-r01-r08"
+      ],
+      "referenceRole": "Dimensions et repères locaux. Création originale du projet sans plan de tournage.",
+      "sha256": "50d239873edcce00b6bebed137e5f090fd1283367f5fb5ed7672fa76a1eabed0",
+      "bytes": 2734185,
+      "width": 2172,
+      "height": 724,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r03.png"
+    },
+    {
+      "id": "room-r04",
+      "date": "2026-12-12",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Paint a single premium ultra-wide BACKGROUND ONLY for an original side-scrolling narrative exploration game. Ratio 3:1 wide panorama. R04 archive of memories: a library vault in an island institute, warm organic ivory ribs sweeping overhead, green lacquered metal cabinets with hundreds of numbered-looking blank media drawers and muted amber indicator pinlights on the rear wall, array of vintage analog reel-to-reel storage spools behind smoked glass. Just left of center a low built-in analog console behind the sill with an angled bank of dark oscilloscope glass and tiny warm pilot lights. A small jade-glass clerestory window spills misty light from the dense tropical garden into an atmospheric Art Deco laboratory. Bronze accent trims. Main floor of dark petrol polished resin panel tiles with fine brass seams. Style: sumptuous hand-painted cinematic environment art, retro analog sci-fi architecture, subtle gouache brushwork, fine weathering, believable materials, a softly luminous focal point, atmospheric and a little unsettling, restrained contrast and mid-darks. Mandatory game composition: camera perpendicular to the length of the room, side-on elevation with very shallow top-down depth, all major horizontal lines run straight from left to right with no converging vanishing point. Across the whole image, at about 58 percent down from the top, there is a straight baseline where the backdrop meets an EMPTY FLAT FLOOR. Bottom 42 percent of the image is only the uninterrupted shadowed floor texture, with room for game sprites to walk laterally. All props live above the baseline. No pedestals, rails, plants or rubble in the foreground. Show the complete wall, no added side frame; no skyline cropped black matte or letterbox. No nearby doors or interactive-looking features, absolutely no people, silhouettes, animals, creatures, weapons, logos, signage, text, watermarks, borders or UI. One continuous coherent image, original design, never a scene from a film or show.",
+      "transparentBackground": false,
+      "promptRecordState": "exact",
+      "promptSummary": "R04 • Console analogique et baie d’archives. Vue latérale originale, sol projeté sur le plan natif.",
+      "refs": [
+        "project-room-layouts-r01-r08"
+      ],
+      "referenceRole": "Dimensions et repères locaux. Création originale du projet sans plan de tournage.",
+      "sha256": "71848c505c8d9077dac94265c77ef25b55865de391883fd7f9f49f5c4d4ad08a",
+      "bytes": 2220243,
+      "width": 2172,
+      "height": 724,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r04.png"
+    },
+    {
+      "id": "room-r05",
+      "date": "2026-12-12",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Paint a single premium ultra-wide BACKGROUND ONLY for an original side-scrolling narrative exploration game. Ratio 3:1 wide panorama. R05 disaster district: rain-soaked street in an original near-future Southeast Asian port city at blue midnight, crossroads seen from the SIDE, under the belly of an enormous torn-open anonymous industrial star freighter that has crashed high into the urban fabric. Weighty buckled blue steel hull across the upper RIGHT with a long gash, severed conduits, dark smoke, a few orange embers. On the left through rain and steam, layers of shadowy residential towers with cyan windows, low concrete trams and amber crossing lights. Foreground continuous wet dark asphalt street surface with subtle orange and cyan reflections at a few seams, no road barriers. Style: sumptuous hand-painted cinematic environment art, retro analog sci-fi architecture, subtle gouache brushwork, fine weathering, believable materials, a softly luminous focal point, atmospheric and a little unsettling, restrained contrast and mid-darks. Mandatory game composition: camera perpendicular to the length of the room, side-on elevation with very shallow top-down depth, all major horizontal lines run straight from left to right with no converging vanishing point. Across the whole image, at about 58 percent down from the top, there is a straight baseline where the backdrop meets an EMPTY FLAT FLOOR. Bottom 42 percent of the image is only the uninterrupted shadowed floor texture, with room for game sprites to walk laterally. All props live above the baseline. No pedestals, rails, plants or rubble in the foreground. Show the complete wall, no added side frame; no skyline cropped black matte or letterbox. No nearby doors or interactive-looking features, absolutely no people, silhouettes, animals, creatures, weapons, logos, signage, text, watermarks, borders or UI. One continuous coherent image, original design, never a scene from a film or show.",
+      "transparentBackground": false,
+      "promptRecordState": "exact",
+      "promptSummary": "R05 • Carrefour sous la coque éventrée. Vue latérale originale, sol projeté sur le plan natif.",
+      "refs": [
+        "project-room-layouts-r01-r08"
+      ],
+      "referenceRole": "Dimensions et repères locaux. Création originale du projet sans plan de tournage.",
+      "sha256": "8ddbce469a5c2105170e13e2f621cef408e271ce0d212244b0c192a2dd1e14e2",
+      "bytes": 2453537,
+      "width": 2172,
+      "height": 724,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r05.png"
+    },
+    {
+      "id": "room-r06",
+      "date": "2026-12-12",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Paint a single premium ultra-wide BACKGROUND ONLY for an original side-scrolling narrative exploration game. Ratio 3:1 wide panorama. R06 freighter breach: midnight inside an enormous ruined ribbed spaceship flank driven sideways into the concrete perimeter of an apartment tower. Long narrow cross section under a secondary hull of dark industrial green and blue plates. Massive sharply bent steel ribs with distressed ochre bands plunge diagonally into shattered reinforced concrete along the back of the room. Just to the left of center, a split high in the wall frames rain and faded turquoise lights of a port city. Thin strips of hanging insulation, dripping pipes, exposed twisted rebar high above the ground. Tiny amber utility lamps reflect off the damp continuous graphite floor. All damage confined to the rear structure, fully clear floor. Style: sumptuous hand-painted cinematic environment art, retro analog sci-fi architecture, subtle gouache brushwork, fine weathering, believable materials, a softly luminous focal point, atmospheric and a little unsettling, restrained contrast and mid-darks. Mandatory game composition: camera perpendicular to the length of the room, side-on elevation with very shallow top-down depth, all major horizontal lines run straight from left to right with no converging vanishing point. Across the whole image, at about 58 percent down from the top, there is a straight baseline where the backdrop meets an EMPTY FLAT FLOOR. Bottom 42 percent of the image is only the uninterrupted shadowed floor texture, with room for game sprites to walk laterally. All props live above the baseline. No pedestals, rails, plants or rubble in the foreground. Show the complete wall, no added side frame; no skyline cropped black matte or letterbox. No nearby doors or interactive-looking features, absolutely no people, silhouettes, animals, creatures, weapons, logos, signage, text, watermarks, borders or UI. One continuous coherent image, original design, never a scene from a film or show.",
+      "transparentBackground": false,
+      "promptRecordState": "exact",
+      "promptSummary": "R06 • Nervures de coque encastrées dans le béton. Vue latérale originale, sol projeté sur le plan natif.",
+      "refs": [
+        "project-room-layouts-r01-r08"
+      ],
+      "referenceRole": "Dimensions et repères locaux. Création originale du projet sans plan de tournage.",
+      "sha256": "83f5ed73fdb7cf1ebdbf204aa11f3e8b597ea190fa223893610a4b0588249e45",
+      "bytes": 2253403,
+      "width": 2172,
+      "height": 724,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r06.png"
+    },
+    {
+      "id": "room-r07",
+      "date": "2026-12-12",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Paint a single premium ultra-wide BACKGROUND ONLY for an original side-scrolling narrative exploration game. Ratio 3:1 wide panorama. R07 devastated tower lobby: broad residential atrium high in a Southeast Asian port city at rainy midnight. The middle distance contains an empty stationary panoramic glass elevator halfway up in an intact bronze framework on one side, and the broken elevated segment of a sweeping concrete staircase stranded high above the rear lobby on the other side. No stair or lift is accessible. Grand art deco columns in green ceramic and oxidised bronze, a rain-streaked multistory glass wall overlooking layered cyan apartment windows and distant orange fires. Restrained amber edge lights reflect in the wet black basalt tile floor. Unbroken low granite sill and fully clear foreground. Style: sumptuous hand-painted cinematic environment art, retro analog sci-fi architecture, subtle gouache brushwork, fine weathering, believable materials, a softly luminous focal point, atmospheric and a little unsettling, restrained contrast and mid-darks. Mandatory game composition: camera perpendicular to the length of the room, side-on elevation with very shallow top-down depth, all major horizontal lines run straight from left to right with no converging vanishing point. Across the whole image, at about 58 percent down from the top, there is a straight baseline where the backdrop meets an EMPTY FLAT FLOOR. Bottom 42 percent of the image is only the uninterrupted shadowed floor texture, with room for game sprites to walk laterally. All props live above the baseline. No pedestals, rails, plants or rubble in the foreground. Show the complete wall, no added side frame; no skyline cropped black matte or letterbox. No nearby doors or interactive-looking features, absolutely no people, silhouettes, animals, creatures, weapons, logos, signage, text, watermarks, borders or UI. One continuous coherent image, original design, never a scene from a film or show.",
+      "transparentBackground": false,
+      "promptRecordState": "exact",
+      "promptSummary": "R07 • Ascenseur panoramique et escalier détruit. Vue latérale originale, sol projeté sur le plan natif.",
+      "refs": [
+        "project-room-layouts-r01-r08"
+      ],
+      "referenceRole": "Dimensions et repères locaux. Création originale du projet sans plan de tournage.",
+      "sha256": "9b3039b7aca34d68939bc98ad2b115ab581a65f23e636ce9dfe068e40a0f08d2",
+      "bytes": 2705372,
+      "width": 2172,
+      "height": 724,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r07.png"
+    },
+    {
+      "id": "room-r08",
+      "date": "2026-12-12",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Paint a single premium ultra-wide BACKGROUND ONLY for an original side-scrolling narrative exploration game. Ratio 3:1 wide panorama. R08 service gallery high inside a massive elevator shaft, side view. Cold wet blue-green industrial concrete wall, heavy rails running vertically out of frame, a suspended stack of immobile lead counterweight blocks bound in blackened steel with faded yellow diagonal safety paint in the upper middle, metal cables, bulky guide shoes and huge dark pulleys high on the wall. Through distant exposed slots, a handful of cold cyan tower lights glimmer through the rain. Worn copper and steel conduits and a few small amber utility lights. Continuous elevated dark steel plated service platform across the entire width at the base, graphite floor plates with oily seams. No gaps in this walking surface. Style: sumptuous hand-painted cinematic environment art, retro analog sci-fi architecture, subtle gouache brushwork, fine weathering, believable materials, a softly luminous focal point, atmospheric and a little unsettling, restrained contrast and mid-darks. Mandatory game composition: camera perpendicular to the length of the room, side-on elevation with very shallow top-down depth, all major horizontal lines run straight from left to right with no converging vanishing point. Across the whole image, at about 58 percent down from the top, there is a straight baseline where the backdrop meets an EMPTY FLAT FLOOR. Bottom 42 percent of the image is only the uninterrupted shadowed floor texture, with room for game sprites to walk laterally. All props live above the baseline. No pedestals, rails, plants or rubble in the foreground. Show the complete wall, no added side frame; no skyline cropped black matte or letterbox. No nearby doors or interactive-looking features, absolutely no people, silhouettes, animals, creatures, weapons, logos, signage, text, watermarks, borders or UI. One continuous coherent image, original design, never a scene from a film or show.",
+      "transparentBackground": false,
+      "promptRecordState": "exact",
+      "promptSummary": "R08 • Contrepoids arrêté dans la gaine. Vue latérale originale, sol projeté sur le plan natif.",
+      "refs": [
+        "project-room-layouts-r01-r08"
+      ],
+      "referenceRole": "Dimensions et repères locaux. Création originale du projet sans plan de tournage.",
+      "sha256": "a25968513663462a390bd56eccaf7acc8ee3396550b9605ad6ad40174bcf6aa6",
+      "bytes": 2563989,
+      "width": 2172,
+      "height": 724,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r08.png"
     }
   ],
   "pass8CandidatePolicy": "Two earlier orchid outputs and seven stopped Daniels phase outputs stay outside production; no image duplication counted as a new original. Transparent-corner RGB on tool previews is not proof of opaque haze; real Canvas alpha is measured separately."

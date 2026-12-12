@@ -3,10 +3,10 @@
   "project": "Aliens Tantalus",
   "dlc": "Alien: Earth",
   "edition": "V12 — intégration et sprites",
-  "date": "2026-12-10",
-  "status": "pass8-scoped-four-creature-poses-and-closed-packaging",
-  "completedImages": 38,
-  "generatedBytesTotal": 59589785,
+  "date": "2026-12-12",
+  "status": "pass10-scoped-room-panoramas",
+  "completedImages": 46,
+  "generatedBytesTotal": 79374170,
   "originalGenerationBytesPreserved": true,
   "runtimeSourceIncluded": true,
   "productionDeployment": false,
@@ -1634,6 +1634,310 @@
         ],
         "exact": false
       }
+    },
+    {
+      "id": "room-r01",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r01.png",
+      "bytes": 2377511,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "e65826663eb0e30eb85e088cf056b1db1927bd79cdbccbdc10695e35e2810720",
+      "gitBlobSha": "b9dcaf8205774cd6482f0b00343b421e765b1154",
+      "label": "Salle de réveil",
+      "kind": "room-background",
+      "room": "R01",
+      "kit": "neverland",
+      "roomWidth": 1880,
+      "roomChapter": "C01",
+      "baseline": 457,
+      "landmark": "Lit de transfert et verrière sur les arbres",
+      "referenceKeys": [
+        "project-room-layouts-r01-r08"
+      ],
+      "sourceClass": "original-project-layout",
+      "alpha128XYWH": [
+        0,
+        0,
+        2172,
+        724
+      ],
+      "scope": "R01 • Lit de transfert et verrière sur les arbres. Vue latérale originale, sol projeté sur le plan natif.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "PNG RGB opaque en entier.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "Voir PASS10_20261212.json",
+      "useSurface": "world",
+      "renderer": "drawEarthRoomPanoramaV12"
+    },
+    {
+      "id": "room-r02",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r02.png",
+      "bytes": 2476145,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "254ecb036e7de0141d54c05f5cf01909c72abead875a1c0af8866f35e1497335",
+      "gitBlobSha": "5fd981d110da3f261938ab0bbd0d42b1ab884d44",
+      "label": "Galerie des hybrides",
+      "kind": "room-background",
+      "room": "R02",
+      "kit": "neverland",
+      "roomWidth": 2240,
+      "roomChapter": "C01",
+      "baseline": 474,
+      "landmark": "Passerelle de verre au-dessus du jardin",
+      "referenceKeys": [
+        "project-room-layouts-r01-r08"
+      ],
+      "sourceClass": "original-project-layout",
+      "alpha128XYWH": [
+        0,
+        0,
+        2172,
+        724
+      ],
+      "scope": "R02 • Passerelle de verre au-dessus du jardin. Vue latérale originale, sol projeté sur le plan natif.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "PNG RGB opaque en entier.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "Voir PASS10_20261212.json",
+      "useSurface": "world",
+      "renderer": "drawEarthRoomPanoramaV12"
+    },
+    {
+      "id": "room-r03",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r03.png",
+      "bytes": 2734185,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "50d239873edcce00b6bebed137e5f090fd1283367f5fb5ed7672fa76a1eabed0",
+      "gitBlobSha": "a911f3763202f39d0260bb5f8d8b81f85879ccb0",
+      "label": "Cour d’entraînement",
+      "kind": "room-background",
+      "room": "R03",
+      "kit": "courtyard",
+      "roomWidth": 2520,
+      "roomChapter": "C01",
+      "baseline": 484,
+      "landmark": "Bassin central et portique de mesure",
+      "referenceKeys": [
+        "project-room-layouts-r01-r08"
+      ],
+      "sourceClass": "original-project-layout",
+      "alpha128XYWH": [
+        0,
+        0,
+        2172,
+        724
+      ],
+      "scope": "R03 • Bassin central et portique de mesure. Vue latérale originale, sol projeté sur le plan natif.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "PNG RGB opaque en entier.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "Voir PASS10_20261212.json",
+      "useSurface": "world",
+      "renderer": "drawEarthRoomPanoramaV12"
+    },
+    {
+      "id": "room-r04",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r04.png",
+      "bytes": 2220243,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "71848c505c8d9077dac94265c77ef25b55865de391883fd7f9f49f5c4d4ad08a",
+      "gitBlobSha": "977b9978aeb7a802019876d1b7a03b1fcb8ecfcf",
+      "label": "Annexe des souvenirs",
+      "kind": "room-background",
+      "room": "R04",
+      "kit": "neverland",
+      "roomWidth": 1880,
+      "roomChapter": "C01",
+      "baseline": 481,
+      "landmark": "Console analogique et baie d’archives",
+      "referenceKeys": [
+        "project-room-layouts-r01-r08"
+      ],
+      "sourceClass": "original-project-layout",
+      "alpha128XYWH": [
+        0,
+        0,
+        2172,
+        724
+      ],
+      "scope": "R04 • Console analogique et baie d’archives. Vue latérale originale, sol projeté sur le plan natif.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "PNG RGB opaque en entier.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "Voir PASS10_20261212.json",
+      "useSurface": "world",
+      "renderer": "drawEarthRoomPanoramaV12"
+    },
+    {
+      "id": "room-r05",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r05.png",
+      "bytes": 2453537,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "8ddbce469a5c2105170e13e2f621cef408e271ce0d212244b0c192a2dd1e14e2",
+      "gitBlobSha": "38ea7b9ca6d22ad9dd94780d53b9058c924f0f45",
+      "label": "Rue de l’impact",
+      "kind": "room-background",
+      "room": "R05",
+      "kit": "city",
+      "roomWidth": 2720,
+      "roomChapter": "C02",
+      "baseline": 456,
+      "landmark": "Carrefour sous la coque éventrée",
+      "referenceKeys": [
+        "project-room-layouts-r01-r08"
+      ],
+      "sourceClass": "original-project-layout",
+      "alpha128XYWH": [
+        0,
+        0,
+        2172,
+        724
+      ],
+      "scope": "R05 • Carrefour sous la coque éventrée. Vue latérale originale, sol projeté sur le plan natif.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "PNG RGB opaque en entier.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "Voir PASS10_20261212.json",
+      "useSurface": "world",
+      "renderer": "drawEarthRoomPanoramaV12"
+    },
+    {
+      "id": "room-r06",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r06.png",
+      "bytes": 2253403,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "83f5ed73fdb7cf1ebdbf204aa11f3e8b597ea190fa223893610a4b0588249e45",
+      "gitBlobSha": "75ff9008970619d18dcdf94f5e626c090fcb38fe",
+      "label": "Brèche du Maginot",
+      "kind": "room-background",
+      "room": "R06",
+      "kit": "wreck",
+      "roomWidth": 2360,
+      "roomChapter": "C02",
+      "baseline": 470,
+      "landmark": "Nervures de coque encastrées dans le béton",
+      "referenceKeys": [
+        "project-room-layouts-r01-r08"
+      ],
+      "sourceClass": "original-project-layout",
+      "alpha128XYWH": [
+        0,
+        0,
+        2172,
+        724
+      ],
+      "scope": "R06 • Nervures de coque encastrées dans le béton. Vue latérale originale, sol projeté sur le plan natif.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "PNG RGB opaque en entier.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "Voir PASS10_20261212.json",
+      "useSurface": "world",
+      "renderer": "drawEarthRoomPanoramaV12"
+    },
+    {
+      "id": "room-r07",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r07.png",
+      "bytes": 2705372,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "9b3039b7aca34d68939bc98ad2b115ab581a65f23e636ce9dfe068e40a0f08d2",
+      "gitBlobSha": "a8dc54085fc58b16eb0e59a725bf52126c661ce3",
+      "label": "Atrium de la tour",
+      "kind": "room-background",
+      "room": "R07",
+      "kit": "tower",
+      "roomWidth": 2480,
+      "roomChapter": "C02",
+      "baseline": 487,
+      "landmark": "Ascenseur panoramique et escalier détruit",
+      "referenceKeys": [
+        "project-room-layouts-r01-r08"
+      ],
+      "sourceClass": "original-project-layout",
+      "alpha128XYWH": [
+        0,
+        0,
+        2172,
+        724
+      ],
+      "scope": "R07 • Ascenseur panoramique et escalier détruit. Vue latérale originale, sol projeté sur le plan natif.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "PNG RGB opaque en entier.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "Voir PASS10_20261212.json",
+      "useSurface": "world",
+      "renderer": "drawEarthRoomPanoramaV12"
+    },
+    {
+      "id": "room-r08",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r08.png",
+      "bytes": 2563989,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "a25968513663462a390bd56eccaf7acc8ee3396550b9605ad6ad40174bcf6aa6",
+      "gitBlobSha": "b0f80b862b21f897b5437e746eb57e2f461fcd46",
+      "label": "Cage d’ascenseur",
+      "kind": "room-background",
+      "room": "R08",
+      "kit": "tower",
+      "roomWidth": 2040,
+      "roomChapter": "C02",
+      "baseline": 491,
+      "landmark": "Contrepoids arrêté dans la gaine",
+      "referenceKeys": [
+        "project-room-layouts-r01-r08"
+      ],
+      "sourceClass": "original-project-layout",
+      "alpha128XYWH": [
+        0,
+        0,
+        2172,
+        724
+      ],
+      "scope": "R08 • Contrepoids arrêté dans la gaine. Vue latérale originale, sol projeté sur le plan natif.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "PNG RGB opaque en entier.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "Voir PASS10_20261212.json",
+      "useSurface": "world",
+      "renderer": "drawEarthRoomPanoramaV12"
     }
   ],
   "references": [
@@ -1998,6 +2302,13 @@
       "sourceImageBytes": 235351,
       "scope": "Open corolla, internal filaments and lure from Wētā concept; nearby human excluded. Not a final-screen metric model.",
       "sourcePhotographRedistributed": false
+    },
+    {
+      "id": "project-room-layouts-r01-r08",
+      "label": "R01–R08, salles des chapitres C01 et C02",
+      "kind": "Plans du projet et repères des salles",
+      "path": "modules/alien-earth/v12/src/alien-earth-data.js",
+      "sha256": "c2cfcdea2ed4ca311627bbc43fd072c24a4a3f37692ca98b802cddf36543f432"
     }
   ],
   "originalModule": {
@@ -2019,9 +2330,9 @@
     }
   ],
   "verification": {
-    "pngSignature": "all38 checked",
-    "pngIHDRDimensions": "all38 checked",
-    "pngFormat": "RGBA8",
+    "pngSignature": "46 checked",
+    "pngIHDRDimensions": "46 checked",
+    "pngFormat": "38 RGBA8 and 8 RGB8",
     "sha256": "calculated from exact PNG bytes",
     "base8NodeModuleTests": 1240,
     "base8RealBrowserChecks": 13,
@@ -3171,6 +3482,20 @@
       "historicalProofsPreserved": "Earlier portable bytes/hashes, browser reports and the file:// administrator block remain unchanged in the earlier fields. This additive record identifies the synchronized voice and final right-side scope.",
       "screenExact": false,
       "fullSharedIntegration": "Pending root global freeze and replay; no overall success claimed."
+    },
+    "pass10_20261212": {
+      "report": "PASS10_20261212.json",
+      "newOriginalPngs": 8,
+      "rooms": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08"
+      ]
     }
   },
   "history": [
@@ -3240,10 +3565,17 @@
       "generatedBytesTotal": 51039119,
       "sourceBaseCommit": "a2066f8015412aee1cf33b98c02e26e300399d1c",
       "earlierVerificationPreserved": true
+    },
+    {
+      "phase": "before-pass10-room-panoramas",
+      "completedImages": 38,
+      "generatedBytesTotal": 59589785,
+      "sourceBaseCommit": "695292b0b45f84976a671886de3a30040c90da38",
+      "earlierVerificationPreserved": true
     }
   ],
   "validatedCodeCommit": "6ac32413c6b0c00d3e4d9fe8a35561ac430804b0",
-  "finalBrowserValidationScope": "Latest synchronized canonical voice and final right-side guards:11 HTTP DLC checks and8 scoped creature/portable HTTP checks pass. No host-roundtrip or file:// certification; final shared gate replay remains pending.",
+  "finalBrowserValidationScope": "Suivi distinct par lot. Les épreuves des panoramas R01 à R08 figurent dans PASS10_20261212.json. Les 70 salles et toutes les variantes ne sont pas certifiées.",
   "runtimeUnchangedSinceValidatedCommit": false,
-  "continuationBaseCommit": "982c2ded572e8d64decf3190c9b6442ec5317fb1"
+  "continuationBaseCommit": "695292b0b45f84976a671886de3a30040c90da38"
 }

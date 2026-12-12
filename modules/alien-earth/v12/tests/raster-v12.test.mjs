@@ -10,6 +10,7 @@ import {drawReferenceHumanV10,drawReferenceWeaponV10} from '../src/alien-earth-r
 import {drawReferenceHumanV11,drawReferenceWeaponV11,drawReferenceBackdropV11} from '../src/alien-earth-reference-art-v11.js';
 import {
   EARTH_RASTER_ASSETS_V12 as ASSETS,EARTH_RASTER_PROP_OVERRIDES_V12 as OVERRIDES,
+  getEarthRoomPanoramaPlanV12,drawEarthRoomPanoramaV12,
   resolveEarthRasterURLV12,preloadEarthRasterV12,getEarthRasterDiagnosticsV12,resetEarthRasterV12,
   getEarthRasterPlacementV12,getEarthRasterPropPlanV12,getEarthRasterBackdropPlanV12,
   selectEarthRasterHumanV12,selectEarthRasterCreatureV12,selectEarthRasterPropV12,
@@ -92,7 +93,10 @@ test('every admitted PNG matches the independent manifest IDs, bytes and dimensi
     const bytes=readFileSync(new URL('../'+asset.path,import.meta.url));
     assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
     assert.equal(bytes.readUInt32BE(16),asset.width);assert.equal(bytes.readUInt32BE(20),asset.height);
-    assert.equal(bytes[24],8);assert.equal(bytes[25],6);
+    assert.equal(bytes[24],8);
+    const panorama=/^room-r0[1-8]$/.test(asset.id);
+    assert.equal(bytes[25],panorama?2:6);
+    assert.equal(original.pngColorType,bytes[25]);
     assert.equal(bytes.length,original.bytes);assert.equal(createHash('sha256').update(bytes).digest('hex'),original.sha256);
     assert.equal(asset.exact,false);assert.ok(Object.isFrozen(asset)&&Object.isFrozen(asset.source)&&Object.isFrozen(asset.pivot));
     const [x,y,w,h]=asset.source,[bx,by,bw,bh]=asset.bounds;
@@ -375,7 +379,7 @@ test('the real full renderer keeps infected Arthur vectorial and tick telegraph,
   ];
   engine.gear.foamUntil['qa-tick']=engine.state.playSeconds+10;
   const before=JSON.stringify(engine.state),trace=canvasTrace();rendererFor(trace).draw(engine,0);
-  assert.deepEqual(trace.images().map(c=>c.args[0].id),['sylvia-idle','species19-adult']);
+  assert.deepEqual(trace.images().map(c=>c.args[0].id),['room-r01','room-r01','sylvia-idle','species19-adult']);
   assert.ok(trace.calls.some(c=>c.name==='fillText'&&c.args[0]==='!'));
   assert.ok(trace.calls.some(c=>c.name==='fillText'&&c.args[0]==='MOUSSE'));
   assert.ok(trace.calls.some(c=>c.name==='arc'&&c.args[2]===9&&c.stroke==='#92ccc5'));
@@ -774,4 +778,79 @@ test('PASS8 real room renderers draw only the declared existing encounter poses 
     assert.equal(trace.depth(),0);
   }
   assert.equal(JSON.stringify(EARTH_DATA.rooms),beforeData);
+});
+
+test('PASS10 panoramas are scoped to eight authored layouts and scroll the complete original elevation',()=>{
+  const keys=['R01','R02','R03','R04','R05','R06','R07','R08'];
+  const covered=EARTH_DATA.rooms.filter(r=>getEarthRoomPanoramaPlanV12(r,0));
+  assert.deepEqual(covered.map(r=>r.id),keys);
+  for(const room of covered){
+    const id='room-'+room.id.toLowerCase(),spec=ASSETS[id];
+    const left=getEarthRoomPanoramaPlanV12(room,0),right=getEarthRoomPanoramaPlanV12(room,room.width-1280);
+    const center=getEarthRoomPanoramaPlanV12(room,(room.width-1280)/2);
+    assert.equal(left.id,id);assert.equal(left.x,0);assert.equal(left.floorY,419);
+    assert.equal(spec.kind,'room-background');assert.equal(spec.room,room.id);
+    close(left.width/1280,left.baseline/419);
+    close(center.x,right.x/2);close(right.x+right.width,spec.width);
+    assert.ok(right.x>0&&right.width>0&&right.height>right.baseline);
+    assert.deepEqual(getEarthRoomPanoramaPlanV12(room,-2),left);
+    assert.deepEqual(getEarthRoomPanoramaPlanV12(room,room.width),right);
+    assert.equal(getEarthRoomPanoramaPlanV12(room,NaN),null);
+    for(const delta of [{id:room.id.toLowerCase()},{id:'R00'},{kit:'other'},{width:room.width+1},{duct:true},{task:null},{chapter:'C08'}])
+      assert.equal(getEarthRoomPanoramaPlanV12({...room,...delta},0),null);
+  }
+  for(const room of [null,{},'constructor',{id:4},{id:'__proto__'}])
+    assert.equal(getEarthRoomPanoramaPlanV12(room,0),null);
+});
+
+test('PASS10 the actual renderer loads just the current panorama before native interactions and keeps its save',()=>{
+  const beforeData=JSON.stringify(EARTH_DATA.rooms),env=imageEnvironment('ready');
+  for(const room of EARTH_DATA.rooms.slice(0,8)){
+    const state=newState();state.room=room.id;state.visited=[room.id];
+    state.chapter=EARTH_DATA.chapters.findIndex(ch=>ch.id===room.chapter);
+    state.completed=EARTH_DATA.chapters.slice(0,state.chapter).flatMap(ch=>ch.goals);
+    const engine=new EarthEngine(state),trace=canvasTrace(),view=rendererFor(trace);
+    const id='room-'+room.id.toLowerCase(),before=JSON.stringify(engine.snapshot());
+    const previous=env.images.length;
+    view.draw(engine,0);view.draw(engine,0);
+    assert.deepEqual(env.images.slice(previous).filter(i=>i.id.startsWith('room-')).map(i=>i.id),[id]);
+    const drawn=trace.images().filter(c=>c.args[0].id===id);
+    assert.equal(drawn.length,4);assert.deepEqual(drawn[0].args.slice(-4),[0,0,1280,419]);
+    assert.deepEqual(drawn[1].args.slice(-4),[0,419,1280,301]);
+    const [image,sx,,sw,sh]=drawn[0].args;
+    assert.deepEqual(drawn[1].args.slice(0,5),[image,sx,sh,sw,724-sh]);
+    const sign=trace.calls.findIndex(c=>c.name==='fillText'&&c.args[0]===room.title.toUpperCase());
+    assert.ok(sign>trace.calls.indexOf(drawn[1]));
+    assert.equal(diagnostic(id).draws,2);assert.equal(trace.depth(),0);
+    assert.equal(JSON.stringify(engine.snapshot()),before);
+  }
+  assert.equal(JSON.stringify(EARTH_DATA.rooms),beforeData);
+});
+
+test('PASS10 failed loads and rejected floor strips repaint complete native scenery with no stale room',()=>{
+  const engine=new EarthEngine(newState()),id='room-r01';
+  for(const mode of ['loading','error','wrong-size','ready']){
+    const env=imageEnvironment(mode),trace=canvasTrace(),view=rendererFor(trace);
+    let strips=0;
+    view.c=new Proxy(trace.c,{get(target,key){
+      if(key!=='drawImage')return target[key];
+      return (image,...args)=>{
+        if(image.id===id&&++strips===2)throw new Error('Rejected floor strip');
+        target.drawImage(image,...args);
+      };
+    }});
+    view.backdrop(engine);
+    assert.equal(env.images.length,1);assert.equal(trace.depth(),0);
+    const fallback=trace.calls.findIndex(call=>call.name==='fillRect'&&call.args.join(',')==='0,0,1280,720');
+    assert.ok(fallback>=0);assert.equal(diagnostic(id).draws,0);
+    if(mode==='ready'){
+      assert.equal(strips,2);assert.equal(diagnostic(id).error,'image-draw-failed');
+      assert.ok(fallback>trace.calls.indexOf(trace.images()[0]));
+    }
+    if(mode==='loading'){
+      env.images[0].finish();view.c=trace.c;view.backdrop(engine);
+      assert.equal(diagnostic(id).draws,1);
+    }
+    assert.equal(drawEarthRoomPanoramaV12(trace.c,EARTH_DATA.rooms.find(r=>r.id==='R18'),0),false);
+  }
 });

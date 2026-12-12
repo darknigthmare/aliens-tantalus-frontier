@@ -14,8 +14,9 @@ import { preloadQueenMotherGuardArtV188, queenMotherGuardArtReadyV188, isQueenMo
   drawQueenMotherGuardArtV188, queenMotherGuardVisualBoundsV188 } from './queen-mother-guard-art-v188.js';
 import { preloadQueenMotherChoirArtV188, queenMotherChoirArtReadyV188, isQueenMotherChoirArtOwnerV188,
   drawQueenMotherChoirArtV188, queenMotherChoirVisualBoundsV188 } from './queen-mother-choir-art-v188.js';
+import { drawHiveProgressPass10 } from './hive-world-nucleus-pass10.js';
 import { preloadHiveWorldOrgansPass9, disposeHiveWorldOrgansPass9,
-  drawHiveWorldOrgansPass9, drawHiveWorldArteriesPass9 } from './hive-world-organs-pass9.js';
+  hiveWorldGuardCaptionPass10, drawHiveWorldOrgansPass9, drawHiveWorldArteriesPass9, drawSpentNucleusPass10, spentNucleusReadyPass10 } from './hive-world-organs-pass9.js';
 
 const clone = value => structuredClone(value);
 const list = value => Array.isArray(value) ? value : [];
@@ -689,6 +690,7 @@ export function withEcosystemMissionsV131(BaseEngine) {
     }
     drawWorld(ctx) {
       if (!this.isEcosystemV131()) return super.drawWorld(ctx);
+      drawSpentNucleusPass10(ctx, this);
       super.drawWorld(ctx);
       const state = this.ecosystemV131;
       ctx.save(); ctx.font = '11px monospace';
@@ -707,6 +709,8 @@ export function withEcosystemMissionsV131(BaseEngine) {
     }
     drawEnemy(ctx, actor) {
       if (!this.isEcosystemV131() || !own(actor)) return super.drawEnemy(ctx, actor);
+      // The inert core is already painted behind the crew in world space.
+      if (!actor.alive && spentNucleusReadyPass10(this, actor)) return;
       const descriptor = actor.ecosystemActorV131, member = this.ecosystemV131.population.find(member => member.id === actor.id);
       const caste = SAURIA_CASTES_V131.find(caste => caste.id === (member?.caste || descriptor.caste));
       const healthy = member?.status === 'healthy', target = descriptor.role === 'target', boss = descriptor.role === 'boss';
@@ -749,19 +753,25 @@ export function withEcosystemMissionsV131(BaseEngine) {
           ctx.beginPath(); ctx.moveTo(x, -h * .78); ctx.lineTo(x + w * .08, -h * .98); ctx.lineTo(x + w * .13, -h * .72); ctx.stroke(); }
         ctx.restore();
       }
+      const hiveGuard = this.ecosystemV131.operationId === 'hive-world' && descriptor.role === 'guard';
+      if (hiveGuard && !actor.alive) return;
+      const caption = hiveGuard ? hiveWorldGuardCaptionPass10(this, actor, autoTranslateV185('GARDE')) : null;
+      const labelY = caption?.y ?? actor.y;
       ctx.save(); ctx.font = '10px monospace'; ctx.fillStyle = healthy ? '#d8eab5' : '#e0d3d4';
-      ctx.fillText(actor.name, actor.x - 10, actor.y - 15);
-      if (actor.alive) { ctx.fillStyle = '#1d2225'; ctx.fillRect(actor.x, actor.y - 8, actor.w, 4);
-        ctx.fillStyle = healthy ? '#91bd78' : '#b88d9b'; ctx.fillRect(actor.x, actor.y - 8, actor.w * actor.health / actor.maxHealth, 4); }
+      if (caption) ctx.textAlign = 'center';
+      ctx.fillText(caption?.label ?? actor.name, caption ? actor.x + actor.w / 2 : actor.x - 10, labelY - 15);
+      if (actor.alive) { ctx.fillStyle = '#1d2225'; ctx.fillRect(actor.x, labelY - 8, actor.w, 4);
+        ctx.fillStyle = healthy ? '#91bd78' : '#b88d9b'; ctx.fillRect(actor.x, labelY - 8, actor.w * actor.health / actor.maxHealth, 4); }
       ctx.restore();
     }
     drawHud(ctx) {
       super.drawHud(ctx); if (!this.isEcosystemV131()) return;
       const state = this.ecosystemV131, dossier = ecosystemDossierV131(state);
-      ctx.save(); ctx.fillStyle = '#091819ed'; ctx.fillRect(18, 113, 1235, 87); ctx.fillStyle = '#d0dfd4'; ctx.font = '700 13px monospace';
+      ctx.save(); ctx.fillStyle = state.operationId === 'hive-world' ? '#091819' : '#091819ed'; ctx.fillRect(18, 113, 1235, 87); ctx.fillStyle = '#d0dfd4'; ctx.font = '700 13px monospace';
       // V188: each part is translated on its own (the joined line has no catalog
       // entry) and the phase is named, not drawn as its internal id.
       const tr = autoTranslateV185;
+      if (state.operationId === 'hive-world') drawHiveProgressPass10(ctx, state, this.ecosystemActorV131('eco131-boss'), tr);
       ctx.fillText(`${tr(dossier.title)} · ${tr(dossier.pressureLabel)} ${Math.round(dossier.pressure)}% · ${tr(ecosystemPhaseLabelV188(state.phase))}`, 30, 134);
       ctx.font = '11px monospace'; ctx.fillText(dossier.instruction, 30, 155);
       const extra = state.operationId === 'hive-world' ? `SAS ORBITAL : ${Math.ceil(state.collapseRemaining)} S · L’ALERTE ≥70 FERME L’ARTÈRE BASSE ; ROUTE HAUTE ACCESSIBLE`
