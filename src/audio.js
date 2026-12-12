@@ -279,7 +279,10 @@ export class AudioDirector {
       await this.prepare();
       if (!current()) return false;
       const own = sceneSourcesPass10(scene, this.sources('music', scene));
-      const playlist = own.length || !AUDIO_MUSIC_FALLBACK_V184[scene] ? own : this.sources('music', AUDIO_MUSIC_FALLBACK_V184[scene]);
+      // A declared track may be unavailable offline or fail during decode.
+      // Try the same legacy scene as for an empty slot, after all local formats.
+      const fallback = AUDIO_MUSIC_FALLBACK_V184[scene];
+      const playlist = fallback ? [...own, ...this.sources('music', fallback)] : own;
       for (const source of playlist) {
         const failureKey = `music:${source.path}:${source.sha256}`;
         if ((this.decodeFailures.get(failureKey) || 0) > this.now()) continue;

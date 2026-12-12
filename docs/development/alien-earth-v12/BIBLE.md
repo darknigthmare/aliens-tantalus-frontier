@@ -1,6 +1,96 @@
 # Alien: Earth — bible de contenu et suivi V12
 
-## État courant — PASS10 du 12 décembre 2026
+## État courant — PASS11 du 12 décembre 2026
+
+**Les 70 salles ont un panorama distinct.** Les 62 nouveaux fonds couvrent la suite de l’itinéraire principal, les annexes, les huit conduits et les espaces complémentaires du pavillon et du Maginot. Les huit premiers originaux sont présentés dans le [lot précédent](#historique--pass10-du-12-décembre-2026).
+
+La vue suit les deux bords du plan jouable. Dans les 62 salles ordinaires, le raccord du mur et du sol respecte la ligne 419 du jeu. Dans les huit conduits, les machines et les carters encadrent la zone de déplacement. Les grilles, le ventilateur et ses deux freins restent visibles et pilotés par le moteur. Les passages et la progression suivent les règles existantes. En attendant une image ou si elle manque, le moteur dessine son décor de secours.
+
+Le [manifeste](manifest.json) réunit **108 PNG distincts**. Le [journal](generation-ledger.json) contient les consignes exactes des 62 nouvelles créations. Les [contrôles des salles](PASS11_20261212.json) et le [contrôle de la version anglaise](ENGLISH_PASS11_20261212.json) ont chacun leur périmètre. Ces décors sont des interprétations originales des plans du jeu. Les mesures du tournage, les états d’éclairage et la comparaison visuelle plan par plan restent ouverts.
+
+### Salles principales des chapitres C03 à C08
+
+| Chapitre et salle | Original PNG | Repère du lieu |
+| --- | --- | --- |
+| C03 / R09 | [Couloir des appartements](../../../modules/alien-earth/v12/assets/raster-v12/room-r09.png) | Portes numérotées et plafond arraché |
+| C03 / R10 | [Appartement traversant](../../../modules/alien-earth/v12/assets/raster-v12/room-r10.png) | Salon éventré sur deux façades |
+| C03 / R11 | [Quai de chargement · conteneur](../../../modules/alien-earth/v12/assets/raster-v12/room-r11.png) | Conteneur du sauvetage de Joe |
+| C03 / R12 | [Quai · zone de récupération](../../../modules/alien-earth/v12/assets/raster-v12/room-r12.png) | Hélisurface provisoire sous la pluie |
+| C04 / R13 | [Quai de quarantaine](../../../modules/alien-earth/v12/assets/raster-v12/room-r13.png) | Caissons hermétiques et grues de manutention |
+| C04 / R14 | [Anneau de confinement](../../../modules/alien-earth/v12/assets/raster-v12/room-r14.png) | Cylindre de verre et chemin de ronde |
+| C04 / R15 | [Cabine acoustique](../../../modules/alien-earth/v12/assets/raster-v12/room-r15.png) | Arceau acoustique et banc d’analyse |
+| C04 / R16 | [Vivarium](../../../modules/alien-earth/v12/assets/raster-v12/room-r16.png) | Mouton observé derrière la double vitre |
+| C05 / R17 | [Chambre cryogénique étendue](../../../modules/alien-earth/v12/assets/raster-v12/room-r17.png) | Capsules de sommeil et voûte nervurée |
+| C05 / R18 | [Le Zoo · échantillons du Maginot](../../../modules/alien-earth/v12/assets/raster-v12/room-r18.png) | Rack de cinq enceintes et bras articulé |
+| C05 / R19 | [Coursive d’ingénierie du Maginot](../../../modules/alien-earth/v12/assets/raster-v12/room-r19.png) | Turbines, câbles arrachés et vannes |
+| C05 / R20 | [Chambre d’impact](../../../modules/alien-earth/v12/assets/raster-v12/room-r20.png) | Siège de survie dans un anneau blindé |
+| C06 / R21 | [Allée des pavillons](../../../modules/alien-earth/v12/assets/raster-v12/room-r21.png) | Pavillons blancs et sentier noyé de végétation |
+| C06 / R22 | [Clinique de transfert](../../../modules/alien-earth/v12/assets/raster-v12/room-r22.png) | Fauteuil de transfert et baie médicale |
+| C06 / R23 | [Laboratoire déserté](../../../modules/alien-earth/v12/assets/raster-v12/room-r23.png) | Paillasse corrodée et enceinte ouverte |
+| C06 / R24 | [Galerie de maintenance](../../../modules/alien-earth/v12/assets/raster-v12/room-r24.png) | Treuil d’accès et panneaux déposés |
+| C07 / R25 | [Conduits de service](../../../modules/alien-earth/v12/assets/raster-v12/room-r25.png) | Conduit ovale, câbles et trappe basse |
+| C07 / R26 | [Sentier de la réserve](../../../modules/alien-earth/v12/assets/raster-v12/room-r26.png) | Arbre incliné, orchidée suspendue et clôture |
+| C07 / R27 | [Accès à la plage](../../../modules/alien-earth/v12/assets/raster-v12/room-r27.png) | Escalier de pierre et cordon de quarantaine |
+| C07 / R28 | [Embarcadère](../../../modules/alien-earth/v12/assets/raster-v12/room-r28.png) | Ponton, vedette amarrée et radio côtière |
+| C08 / R29 | [Bloc de détention](../../../modules/alien-earth/v12/assets/raster-v12/room-r29.png) | Trois cellules vitrées et console de garde |
+| C08 / R30 | [Laboratoire central](../../../modules/alien-earth/v12/assets/raster-v12/room-r30.png) | Cuve de développement et passerelles concentriques |
+| C08 / R31 | [Résidence de Kavalier](../../../modules/alien-earth/v12/assets/raster-v12/room-r31.png) | Salon ouvert sur la mer et table de commande |
+| C08 / R32 | [Terrasse de Neverland](../../../modules/alien-earth/v12/assets/raster-v12/room-r32.png) | Verrière côtière et lumières au large |
+
+### Annexes des huit chapitres
+
+| Chapitre et salle | Original PNG | Repère du lieu |
+| --- | --- | --- |
+| C01 / R33 | [Serre d’acclimatation](../../../modules/alien-earth/v12/assets/raster-v12/room-r33.png) | Tables de culture, eau recyclée et galerie vitrée |
+| C01 / R34 | [Atelier des prothèses](../../../modules/alien-earth/v12/assets/raster-v12/room-r34.png) | Banc d’ajustement et bras de maintenance |
+| C02 / R35 | [Poste de triage](../../../modules/alien-earth/v12/assets/raster-v12/room-r35.png) | Ambulance de chantier, civières et bâche de secours |
+| C02 / R36 | [Galerie commerciale](../../../modules/alien-earth/v12/assets/raster-v12/room-r36.png) | Boutique fermée, comptoir et accès au monte-charge |
+| C03 / R37 | [Buanderie technique](../../../modules/alien-earth/v12/assets/raster-v12/room-r37.png) | Machines alignées et chariot à linge sous les conduites |
+| C03 / R38 | [Palier des secours](../../../modules/alien-earth/v12/assets/raster-v12/room-r38.png) | Escalier coupé, local coupe-feu et balises du toit |
+| C04 / R39 | [Station de filtration](../../../modules/alien-earth/v12/assets/raster-v12/room-r39.png) | Deux pompes distinctes et bassin fermé sous un caillebotis |
+| C04 / R40 | [Poste d’observation](../../../modules/alien-earth/v12/assets/raster-v12/room-r40.png) | Double vitrage, registres et siège d’observation |
+| C05 / R41 | [Vestiaire de sécurité](../../../modules/alien-earth/v12/assets/raster-v12/room-r41.png) | Armoire scellée et petit atelier de sécurité |
+| C05 / R42 | [Coursive de refroidissement](../../../modules/alien-earth/v12/assets/raster-v12/room-r42.png) | Collecteur, conduite givrée et niche de maintenance |
+| C06 / R43 | [Archives cliniques](../../../modules/alien-earth/v12/assets/raster-v12/room-r43.png) | Tiroirs de données, lecteur local et rideau de séparation |
+| C06 / R44 | [Salle des pompes](../../../modules/alien-earth/v12/assets/raster-v12/room-r44.png) | Pompe couchée, treuil et circulation au pied du réservoir |
+| C07 / R45 | [Abri des balises](../../../modules/alien-earth/v12/assets/raster-v12/room-r45.png) | Abri isolé, antenne et clôture ouverte vers le littoral |
+| C07 / R46 | [Local de la vedette](../../../modules/alien-earth/v12/assets/raster-v12/room-r46.png) | Banc de réparation, moteur hors-bord et cale sèche |
+| C08 / R47 | [Galerie de surveillance](../../../modules/alien-earth/v12/assets/raster-v12/room-r47.png) | Consoles orientées vers trois enceintes de verre |
+| C08 / R48 | [Jardin suspendu](../../../modules/alien-earth/v12/assets/raster-v12/room-r48.png) | Passerelle sur le jardin, garde-corps et ciel au large |
+
+### Galeries de service
+
+| Chapitre et salle | Original PNG | Repère du lieu |
+| --- | --- | --- |
+| C01 / R49 | [Collecteur des jardins](../../../modules/alien-earth/v12/assets/raster-v12/room-r49.png) | Verrière et irrigation du jardin |
+| C02 / R50 | [Gaine du monte-charge](../../../modules/alien-earth/v12/assets/raster-v12/room-r50.png) | Machinerie du monte-charge et câbles de traction |
+| C03 / R51 | [Vide des canalisations](../../../modules/alien-earth/v12/assets/raster-v12/room-r51.png) | Circuit de drainage de la tour |
+| C04 / R52 | [Retour du vivarium](../../../modules/alien-earth/v12/assets/raster-v12/room-r52.png) | Filtres en céramique et feuillage derrière le verre |
+| C05 / R53 | [Double fond du Maginot](../../../modules/alien-earth/v12/assets/raster-v12/room-r53.png) | Joints et raccords de la turbine auxiliaire |
+| C06 / R54 | [Dérivation de la clinique](../../../modules/alien-earth/v12/assets/raster-v12/room-r54.png) | Filtres plissés et veilleuses violettes |
+| C07 / R55 | [Drain du littoral](../../../modules/alien-earth/v12/assets/raster-v12/room-r55.png) | Cuivre oxydé, dépôts de sel et hublot sous-marin |
+| C08 / R56 | [Boucle des enceintes](../../../modules/alien-earth/v12/assets/raster-v12/room-r56.png) | Tuyauterie isolée et veilleuses du circuit de retour |
+
+### Pavillon, ponts du Maginot et laboratoires
+
+| Chapitre et salle | Original PNG | Repère du lieu |
+| --- | --- | --- |
+| C01 / R57 | [Dortoir des hybrides](../../../modules/alien-earth/v12/assets/raster-v12/room-r57.png) | Alcôves de rangement et rideaux de lit |
+| C01 / R58 | [Salle commune des hybrides](../../../modules/alien-earth/v12/assets/raster-v12/room-r58.png) | Pliages de papier et fenêtre ovale |
+| C05 / R59 | [Passerelle du Maginot](../../../modules/alien-earth/v12/assets/raster-v12/room-r59.png) | Horizon planétaire et instruments de veille |
+| C05 / R60 | [Réfectoire du Maginot](../../../modules/alien-earth/v12/assets/raster-v12/room-r60.png) | Comptoir du service et étagères à gobelets |
+| C05 / R61 | [Interface MU/TH/UR](../../../modules/alien-earth/v12/assets/raster-v12/room-r61.png) | Bandes magnétiques et chambre de lecture violette |
+| C05 / R62 | [Armurerie du Maginot](../../../modules/alien-earth/v12/assets/raster-v12/room-r62.png) | Casier technique et armoires scellées |
+| C05 / R63 | [Medbay One](../../../modules/alien-earth/v12/assets/raster-v12/room-r63.png) | Baie de quarantaine et éclairage médical |
+| C05 / R64 | [Salle des machines · Engineering Room](../../../modules/alien-earth/v12/assets/raster-v12/room-r64.png) | Trois échangeurs et collecteurs de refroidissement |
+| C05 / R65 | [Chambre de confinement du Maginot](../../../modules/alien-earth/v12/assets/raster-v12/room-r65.png) | Palans de levage et chaînes suspendues |
+| C01 / R66 | [Lobby de Neverland](../../../modules/alien-earth/v12/assets/raster-v12/room-r66.png) | Auvent en coquille et bas-reliefs botaniques |
+| C01 / R67 | [Atrium de Neverland](../../../modules/alien-earth/v12/assets/raster-v12/room-r67.png) | Double galerie, plantes retombantes et cascade |
+| C01 / R68 | [Salle d’entretien (« Talking Room »)](../../../modules/alien-earth/v12/assets/raster-v12/room-r68.png) | Panneaux acoustiques et vitre sans tain |
+| C04 / R69 | [Baie médicale de Neverland](../../../modules/alien-earth/v12/assets/raster-v12/room-r69.png) | Rideaux de séparation et lampes articulées |
+| C04 / R70 | [Laboratoire sécurisé · salle des œufs](../../../modules/alien-earth/v12/assets/raster-v12/room-r70.png) | Dômes de protection sous verre réfrigéré |
+
+## Historique — PASS10 du 12 décembre 2026
 
 **8 salles sur 70** ont désormais un panorama propre. Elles couvrent les quatre salles principales de chaque chapitre C01 et C02. Les annexes suivent leur propre numérotation. Les **62 autres salles** conservent leur décor Canvas. Le [suivi des lieux](inventory.json) énumère leurs identifiants dans `remaining.roomsWithoutCompleteRasterBackground`.
 
@@ -370,7 +460,7 @@ Les six matériaux ci-dessus ont un effet de bruit dans le jeu. Ils ne constitue
 | Véhicules de secours / bateaux | Références de lieu et props comme moteur hors-bord, cordage | Inventaire visuel des véhicules complets, échelle et usages ; aucun véhicule complet nouveau généré |
 | New Siam / Neverland | Décors et parcours reconstruits | Extérieurs complets, raccords spatiaux documentés et variantes de terrain |
 | Terre | Cadre narratif de la campagne | Aucune texture planétaire ni carte globale nouvelle produite ; aucune planète supplémentaire inventée dans ce lot |
-| Fonds de salle | R01 à R08 avec panorama et défilement, décor Canvas de secours | 62 salles restent à illustrer, à commencer par R09 à R12. Les relevés métriques et les variantes d’éclairage restent ouverts. |
+| Fonds de salle | R01 à R70 avec panorama et défilement, décor Canvas de secours | Les relevés métriques et les variantes d’éclairage restent ouverts. |
 
 ## 10. Manquants prioritaires et critères de clôture
 
@@ -379,7 +469,7 @@ Les six matériaux ci-dessus ont un effet de bruit dans le jeu. Ils ne constitue
 3. Couvrir les quatre profils de créatures sans PNG individuel et les états manquants de ceux qui en ont déjà un. Le détail par stade figure dans `inventory.json`.
 4. Compléter les armes et accessoires des treize lignes de référence, puis les variantes des 49 types de props ; garder les outils inventés séparés de l’équipement attesté.
 5. Documenter véhicules, vaisseau, terrains et extérieurs avant génération ; ne pas remplacer les inconnues par un modèle générique présenté comme canon.
-6. Poursuivre les fonds avec le couloir des appartements, l’appartement traversant et les deux quais de R09 à R12. Vérifier les portes, supports, arrivées, collisions et changements de costume dans leur contexte réel ; maintenir la séparation entre preuve de données, test de fonctions et parcours navigateur.
+6. Vérifier les variantes de lumière, l’occultation et les changements de costume lors d’une campagne suivie. Les contrôles automatisés isolent les portes et les vues de chaque pièce.
 
 Les lacunes V11 conservées dans `inventory.json` comprennent les plans métriques, les pièces secondaires relevées plan par plan, toutes les dotations de fond, les variantes de visage/tenue/blessure, les chorégraphies et la continuité extérieure complète. Ce suivi énumère les manques connus ; il ne prétend pas avoir recensé tous les éléments visibles de chaque épisode.
 

@@ -2,6 +2,12 @@
 
 [Retour à l'index des DLC](../DLC_INDEX_20261126.md)
 
+## PASS11 du 12 décembre 2026 — seize lieux en jeu
+
+Le [jeu](../../../dlc/fleuve-de-la-douleur/visual-v1/JOUER.html) montre le poste des opérations sous la pluie, le couloir habité, les bornes d’arcade, la chambre d’isolement, le laboratoire, les cartes des prospecteurs, les rayonnages du quai et les conduites du sous-sol. Les huit études antérieures rejoignent ces huit nouveaux lieux en fond de scène. La caméra, l’alimentation électrique et les objets au premier plan déterminent ce que le joueur en voit.
+
+Le filtre **Fond peint en jeu** de la [bible](../../../dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html) retrouve les seize fiches. Le jeu conserve ses 116 sprites. Parmi les 279 fiches de la bible, 136 ont un visuel propre, une seule dispose d’une image de contexte et 142 restent sans image. Ces études interprètent les données locales du projet. Les [contrôles](../../development/RIVER_OF_PAIN_SPRITE_QA.md) couvrent les départs de chaque salle sans certifier le roman ni le parcours intégral.
+
 ## PASS10 du 12 décembre 2026 — du sas aux pompes
 
 La [bible interactive](../../../dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html) ajoute **huit études de lieux**. L’arrivée relie l’aire d’atterrissage, le sas et la coursive centrale. Le réfectoire et la buanderie montrent la vie quotidienne. Les archives, le garage et la station de pompage détaillent les espaces de travail. Ces vues suivent les repères du jeu. Le garage montre le pont roulant et la voie de service, avec le tracteur hors champ.

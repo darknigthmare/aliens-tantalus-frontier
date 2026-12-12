@@ -1,0 +1,7954 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-12",
+  "title": "Alien Earth V12 • Décors des huit chapitres et des annexes",
+  "baselineCommit": "493b85fbddcadd60f26a05cfbe117aaa3adaf92d",
+  "production": {
+    "beforePngs": 46,
+    "newPngs": 62,
+    "newBytes": 147366946,
+    "totalPngs": 108,
+    "allBytes": 226741116,
+    "generatedBy": "image_gen.imagegen",
+    "rawOriginalBytesPreserved": true,
+    "admittedOutputs": 62,
+    "refusedRoomOutputs": 0,
+    "source": "Données du projet et compositions originales. Les consignes exactes sont dans generation-ledger.json.",
+    "screenExactCertification": false,
+    "productionDeployment": false
+  },
+  "newAssets": [
+    {
+      "id": "room-r09",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r09.png",
+      "bytes": 2027002,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "f8d2fded08989cc6569d7ac328599529ba483914dc12d445ceb3d3d1bcfb6e7e",
+      "gitBlobSha": "3fbe2d89c6ce642ed9d0c277e12da2d30c0166c0",
+      "label": "Couloir des appartements",
+      "kind": "room-background",
+      "room": "R09",
+      "kit": "tower",
+      "roomWidth": 2280,
+      "roomChapter": "C03",
+      "baseline": 479,
+      "landmark": "Portes numérotées et plafond arraché"
+    },
+    {
+      "id": "room-r10",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r10.png",
+      "bytes": 2665251,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "61ba814e4cd682811a31a9719f9cea2d623a48b98801163fb41b56bb9ed63712",
+      "gitBlobSha": "f0e273be40e716b29801dc14cb942d080ad98458",
+      "label": "Appartement traversant",
+      "kind": "room-background",
+      "room": "R10",
+      "kit": "tower",
+      "roomWidth": 2520,
+      "roomChapter": "C03",
+      "baseline": 469,
+      "landmark": "Salon éventré sur deux façades"
+    },
+    {
+      "id": "room-r11",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r11.png",
+      "bytes": 2308091,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "376a51abe8fa66dbe14f8e985557e675ca5decb4a95e018a2b3b6cd40e8e634f",
+      "gitBlobSha": "847922e5f5da4062d2a83ea7abf46332390b50c4",
+      "label": "Quai de chargement · conteneur",
+      "kind": "room-background",
+      "room": "R11",
+      "kit": "wreck",
+      "roomWidth": 1880,
+      "roomChapter": "C03",
+      "baseline": 482,
+      "landmark": "Conteneur du sauvetage de Joe"
+    },
+    {
+      "id": "room-r12",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r12.png",
+      "bytes": 2393283,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "9ff57820e5d6654d27f59cd59c58c01ab5040e23e7f53363493f72af74fde7e5",
+      "gitBlobSha": "631dfe3321ebdf008712cf107fc1eed98fcc9551",
+      "label": "Quai · zone de récupération",
+      "kind": "room-background",
+      "room": "R12",
+      "kit": "city",
+      "roomWidth": 2480,
+      "roomChapter": "C03",
+      "baseline": 482,
+      "landmark": "Hélisurface provisoire sous la pluie"
+    },
+    {
+      "id": "room-r13",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r13.png",
+      "bytes": 2367787,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "bf9bd4f4faf24c676ca8d0f92e9303003495a9a157ab6c1259a136ab458b7009",
+      "gitBlobSha": "5def58f21671e008095799790bd07adfb068df34",
+      "label": "Quai de quarantaine",
+      "kind": "room-background",
+      "room": "R13",
+      "kit": "dock",
+      "roomWidth": 2520,
+      "roomChapter": "C04",
+      "baseline": 461,
+      "landmark": "Caissons hermétiques et grues de manutention"
+    },
+    {
+      "id": "room-r14",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r14.png",
+      "bytes": 2168545,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "9fdc070ae0bdafbed197420e2e2c6df1e890ef124d9fd55867903b0e95ff81f8",
+      "gitBlobSha": "cf84e10b82ff9f6a610ee716d93606b304162942",
+      "label": "Anneau de confinement",
+      "kind": "room-background",
+      "room": "R14",
+      "kit": "lab",
+      "roomWidth": 2400,
+      "roomChapter": "C04",
+      "baseline": 481,
+      "landmark": "Cylindre de verre et chemin de ronde"
+    },
+    {
+      "id": "room-r15",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r15.png",
+      "bytes": 2464648,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "8e4968fb2fdf18fa161238ae192b345354cb47d9e258905e44abb1a39511769f",
+      "gitBlobSha": "e0d399411489de26be787da398b2a52c8438fbd2",
+      "label": "Cabine acoustique",
+      "kind": "room-background",
+      "room": "R15",
+      "kit": "lab",
+      "roomWidth": 1920,
+      "roomChapter": "C04",
+      "baseline": 485,
+      "landmark": "Arceau acoustique et banc d’analyse"
+    },
+    {
+      "id": "room-r16",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r16.png",
+      "bytes": 2452801,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "81c4024450316a77b7a7c1e793560bba59f06bfa7201f326d973996348d066af",
+      "gitBlobSha": "d730ddaff6c3be9ad36d614c5c4374a702bb7773",
+      "label": "Vivarium",
+      "kind": "room-background",
+      "room": "R16",
+      "kit": "lab",
+      "roomWidth": 2400,
+      "roomChapter": "C04",
+      "baseline": 455,
+      "landmark": "Mouton observé derrière la double vitre"
+    },
+    {
+      "id": "room-r17",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r17.png",
+      "bytes": 2548542,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "db661c6895c16b272818a7ac393a5c29943ac497afa4abae651c120e1d6b542f",
+      "gitBlobSha": "29d5a7c83fd56e54bb631ac00d377603c8cdd125",
+      "label": "Chambre cryogénique étendue",
+      "kind": "room-background",
+      "room": "R17",
+      "kit": "maginot",
+      "roomWidth": 2120,
+      "roomChapter": "C05",
+      "baseline": 474,
+      "landmark": "Capsules de sommeil et voûte nervurée"
+    },
+    {
+      "id": "room-r18",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r18.png",
+      "bytes": 2201186,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "c582de1d862c5a3c5ffb98180673a80cf51aab3f5d30acd7cb7c45e2c7dde266",
+      "gitBlobSha": "15911202119481ecf13d6932dc4185e872b3b13b",
+      "label": "Le Zoo · échantillons du Maginot",
+      "kind": "room-background",
+      "room": "R18",
+      "kit": "maginot",
+      "roomWidth": 2600,
+      "roomChapter": "C05",
+      "baseline": 465,
+      "landmark": "Rack de cinq enceintes et bras articulé"
+    },
+    {
+      "id": "room-r19",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r19.png",
+      "bytes": 2395658,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "38103c5f26d62655a07eb223530c834d6c6f4cb2453d686a13c54367789c4b98",
+      "gitBlobSha": "a5688a169239740c498c0b22ef29391f9dd6478b",
+      "label": "Coursive d’ingénierie du Maginot",
+      "kind": "room-background",
+      "room": "R19",
+      "kit": "maginot",
+      "roomWidth": 2400,
+      "roomChapter": "C05",
+      "baseline": 481,
+      "landmark": "Turbines, câbles arrachés et vannes"
+    },
+    {
+      "id": "room-r20",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r20.png",
+      "bytes": 2273832,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "9eef3b80bc9344c1700b3e36ad5eeb94629bf0d8cebddf806158d74110a764b7",
+      "gitBlobSha": "d7c91acdd3f70d6cc15b19ecade88225341c7ef0",
+      "label": "Chambre d’impact",
+      "kind": "room-background",
+      "room": "R20",
+      "kit": "maginot",
+      "roomWidth": 2000,
+      "roomChapter": "C05",
+      "baseline": 470,
+      "landmark": "Siège de survie dans un anneau blindé"
+    },
+    {
+      "id": "room-r21",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r21.png",
+      "bytes": 2470642,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "f15eec39b5d642b532d5c4859dd2f03934a1e469d7fadce9fd210e0b0f0bacdf",
+      "gitBlobSha": "65285367112dc4fb39c8705e90fb9ce5a91e9113",
+      "label": "Allée des pavillons",
+      "kind": "room-background",
+      "room": "R21",
+      "kit": "courtyard",
+      "roomWidth": 2560,
+      "roomChapter": "C06",
+      "baseline": 484,
+      "landmark": "Pavillons blancs et sentier noyé de végétation"
+    },
+    {
+      "id": "room-r22",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r22.png",
+      "bytes": 2382324,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "86fcecf09111b331e77b9e800ce0e5118f00c4a41f357c901cc90bf935694f4d",
+      "gitBlobSha": "0693d201d8a1a9d81e98a14248e3a781400c04f9",
+      "label": "Clinique de transfert",
+      "kind": "room-background",
+      "room": "R22",
+      "kit": "neverland",
+      "roomWidth": 2160,
+      "roomChapter": "C06",
+      "baseline": 479,
+      "landmark": "Fauteuil de transfert et baie médicale"
+    },
+    {
+      "id": "room-r23",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r23.png",
+      "bytes": 2549039,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "db0daa31089917115b3817d046c5ee89bb0d1ae933449173964418a7af171db8",
+      "gitBlobSha": "8dca5b2b34c87e7160636de829ff8b107891a0fe",
+      "label": "Laboratoire déserté",
+      "kind": "room-background",
+      "room": "R23",
+      "kit": "lab",
+      "roomWidth": 2600,
+      "roomChapter": "C06",
+      "baseline": 481,
+      "landmark": "Paillasse corrodée et enceinte ouverte"
+    },
+    {
+      "id": "room-r24",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r24.png",
+      "bytes": 2562408,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "e6e1885d4a65d97a9aafd136063c1a7c054a360099cd114eeac50db947252ddc",
+      "gitBlobSha": "1e6be7546eeb658d4ef59f80cb41dd6ebf8af984",
+      "label": "Galerie de maintenance",
+      "kind": "room-background",
+      "room": "R24",
+      "kit": "lab",
+      "roomWidth": 2240,
+      "roomChapter": "C06",
+      "baseline": 481,
+      "landmark": "Treuil d’accès et panneaux déposés"
+    },
+    {
+      "id": "room-r25",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r25.png",
+      "bytes": 2303443,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "9229dd0d9997a005187b5b40ab49de8c5ee4bf4f819ce3df35fb02c61688a63c",
+      "gitBlobSha": "fbc25ceec1aa0ebe7164df0c5ff4496d2a7924e7",
+      "label": "Conduits de service",
+      "kind": "room-background",
+      "room": "R25",
+      "kit": "tunnel",
+      "roomWidth": 2160,
+      "roomChapter": "C07",
+      "baseline": 485,
+      "landmark": "Conduit ovale, câbles et trappe basse"
+    },
+    {
+      "id": "room-r26",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r26.png",
+      "bytes": 2904604,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "700172e7eaa468ab5a543d0c433cb5beead40903c5d82d02c017983e02a668ec",
+      "gitBlobSha": "1d1dcb6905580322ee6d8849e2374f58850e4042",
+      "label": "Sentier de la réserve",
+      "kind": "room-background",
+      "room": "R26",
+      "kit": "jungle",
+      "roomWidth": 2800,
+      "roomChapter": "C07",
+      "baseline": 469,
+      "landmark": "Arbre incliné, orchidée suspendue et clôture"
+    },
+    {
+      "id": "room-r27",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r27.png",
+      "bytes": 2685281,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "bdf1a9cb5d890c38a091ef5a552aab16a04e9caca29458a180fe33cfa51e9602",
+      "gitBlobSha": "c39d55f3f1e8447f47dc5b71f6ce3de2b58b41f4",
+      "label": "Accès à la plage",
+      "kind": "room-background",
+      "room": "R27",
+      "kit": "jungle",
+      "roomWidth": 2600,
+      "roomChapter": "C07",
+      "baseline": 471,
+      "landmark": "Escalier de pierre et cordon de quarantaine"
+    },
+    {
+      "id": "room-r28",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r28.png",
+      "bytes": 2034554,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "3fcaf6e5af973510c1b188e4c3a605e10cb141860ff06c24d155775d41e042df",
+      "gitBlobSha": "cca7154056bf5ba2a8ea1d68f05439b982c8ebc5",
+      "label": "Embarcadère",
+      "kind": "room-background",
+      "room": "R28",
+      "kit": "dock",
+      "roomWidth": 2320,
+      "roomChapter": "C07",
+      "baseline": 463,
+      "landmark": "Ponton, vedette amarrée et radio côtière"
+    },
+    {
+      "id": "room-r29",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r29.png",
+      "bytes": 1982237,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "6460762e9e886ded168a647607588dbb9cffcad82aca7349b13ff1c5080a1c95",
+      "gitBlobSha": "1da354f3f8839e696ecc4848abef993a6919cdf4",
+      "label": "Bloc de détention",
+      "kind": "room-background",
+      "room": "R29",
+      "kit": "lab",
+      "roomWidth": 2040,
+      "roomChapter": "C08",
+      "baseline": 483,
+      "landmark": "Trois cellules vitrées et console de garde"
+    },
+    {
+      "id": "room-r30",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r30.png",
+      "bytes": 2272487,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "518f12541b3b7afbc29819f8f72650e40a746cf0ecaacf8bf3c600d6b3e09a0d",
+      "gitBlobSha": "b640cacf88e14aba71f5400ef83a45fa065e722e",
+      "label": "Laboratoire central",
+      "kind": "room-background",
+      "room": "R30",
+      "kit": "lab",
+      "roomWidth": 2800,
+      "roomChapter": "C08",
+      "baseline": 458,
+      "landmark": "Cuve de développement et passerelles concentriques"
+    },
+    {
+      "id": "room-r31",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r31.png",
+      "bytes": 2229463,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "278f535987764cdb6c64042b7f1dd71a1306dd451f9ffeb71ff0f9fc5c7f4b37",
+      "gitBlobSha": "ad5cb97c0cad619cd5c39617e7e40aef7e79d06f",
+      "label": "Résidence de Kavalier",
+      "kind": "room-background",
+      "room": "R31",
+      "kit": "neverland",
+      "roomWidth": 2520,
+      "roomChapter": "C08",
+      "baseline": 462,
+      "landmark": "Salon ouvert sur la mer et table de commande"
+    },
+    {
+      "id": "room-r32",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r32.png",
+      "bytes": 2176316,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "e434039907a6288c1bfa3bb41c082aab4375c9f78a85edcb9a50cf7379978796",
+      "gitBlobSha": "211cb8cc1b91bdb86826420ca6e2744e491c1dac",
+      "label": "Terrasse de Neverland",
+      "kind": "room-background",
+      "room": "R32",
+      "kit": "courtyard",
+      "roomWidth": 2760,
+      "roomChapter": "C08",
+      "baseline": 511,
+      "landmark": "Verrière côtière et lumières au large"
+    },
+    {
+      "id": "room-r33",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r33.png",
+      "bytes": 2673847,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "8d63e205376ce72e680b9545f93d65a778999f3b0215733ffe3e841b937cbbc0",
+      "gitBlobSha": "340e197c1d4f3df793f7591d7d06b87c1cb8eeb4",
+      "label": "Serre d’acclimatation",
+      "kind": "room-background",
+      "room": "R33",
+      "kit": "courtyard",
+      "roomWidth": 1740,
+      "roomChapter": "C01",
+      "baseline": 456,
+      "landmark": "Tables de culture, eau recyclée et galerie vitrée"
+    },
+    {
+      "id": "room-r34",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r34.png",
+      "bytes": 2230225,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "053646f3076b5d16f06cb41c49863d8e9c10f43b0b0e04b849e1544492f17599",
+      "gitBlobSha": "ac75ca38a0a66e486745234dd5aaad4c373925e7",
+      "label": "Atelier des prothèses",
+      "kind": "room-background",
+      "room": "R34",
+      "kit": "neverland",
+      "roomWidth": 1560,
+      "roomChapter": "C01",
+      "baseline": 475,
+      "landmark": "Banc d’ajustement et bras de maintenance"
+    },
+    {
+      "id": "room-r35",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r35.png",
+      "bytes": 2474256,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "2db3050c3fb3c2502968f572967cfd6687adb6dc7a184465aee0c1f21482ef2f",
+      "gitBlobSha": "b52050ef776f91c21cdb7c74dc4a06528c860871",
+      "label": "Poste de triage",
+      "kind": "room-background",
+      "room": "R35",
+      "kit": "city",
+      "roomWidth": 1880,
+      "roomChapter": "C02",
+      "baseline": 481,
+      "landmark": "Ambulance de chantier, civières et bâche de secours"
+    },
+    {
+      "id": "room-r36",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r36.png",
+      "bytes": 2346654,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "d4d458847cffa971c2a4b6b92508c50588e84675c591e5e20a6c828646a8fb7f",
+      "gitBlobSha": "ebe87200f173cd480f7e5a431a25af8f5d06bb8f",
+      "label": "Galerie commerciale",
+      "kind": "room-background",
+      "room": "R36",
+      "kit": "tower",
+      "roomWidth": 1980,
+      "roomChapter": "C02",
+      "baseline": 486,
+      "landmark": "Boutique fermée, comptoir et accès au monte-charge"
+    },
+    {
+      "id": "room-r37",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r37.png",
+      "bytes": 2492958,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "e060123a9ff031aade280aad67aed82c762cabdfa2a087f166bda9e2f0831890",
+      "gitBlobSha": "6000ea570169199c732c806cb059cecaf7fb3cae",
+      "label": "Buanderie technique",
+      "kind": "room-background",
+      "room": "R37",
+      "kit": "tower",
+      "roomWidth": 1600,
+      "roomChapter": "C03",
+      "baseline": 478,
+      "landmark": "Machines alignées et chariot à linge sous les conduites"
+    },
+    {
+      "id": "room-r38",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r38.png",
+      "bytes": 2012213,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "55f96a22e9ae3c1a3c2ac1cf5a42a35b64528cd867398c738ba037095a3e18c0",
+      "gitBlobSha": "b09c2d0cb6990c4517db47fddbd2333342da2fc0",
+      "label": "Palier des secours",
+      "kind": "room-background",
+      "room": "R38",
+      "kit": "tower",
+      "roomWidth": 1780,
+      "roomChapter": "C03",
+      "baseline": 461,
+      "landmark": "Escalier coupé, local coupe-feu et balises du toit"
+    },
+    {
+      "id": "room-r39",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r39.png",
+      "bytes": 2105510,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "b0b44279b9ab662f03ff7aa1f44f925f0a8607b783df79793e9029b0e08e9b40",
+      "gitBlobSha": "373cd3f7cb82d3873f0478ecdc03e64ea8b48877",
+      "label": "Station de filtration",
+      "kind": "room-background",
+      "room": "R39",
+      "kit": "lab",
+      "roomWidth": 1900,
+      "roomChapter": "C04",
+      "baseline": 470,
+      "landmark": "Deux pompes distinctes et bassin fermé sous un caillebotis"
+    },
+    {
+      "id": "room-r40",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r40.png",
+      "bytes": 2011448,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "a24057f1d8361560de3a7e2e9952f34f3728c79bb8aae39494805744302a5ac4",
+      "gitBlobSha": "d802d30eb019a3d369d1270e5ca54648272a7c8a",
+      "label": "Poste d’observation",
+      "kind": "room-background",
+      "room": "R40",
+      "kit": "lab",
+      "roomWidth": 1560,
+      "roomChapter": "C04",
+      "baseline": 478,
+      "landmark": "Double vitrage, registres et siège d’observation"
+    },
+    {
+      "id": "room-r41",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r41.png",
+      "bytes": 2244556,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "f41b2b0a39e7936a5fbeda7dcdccad4c0c74c3cb1d4f54e5c72714449d213f3b",
+      "gitBlobSha": "c2da2f5c35b2b28de69f92d0d197445d26258bf7",
+      "label": "Vestiaire de sécurité",
+      "kind": "room-background",
+      "room": "R41",
+      "kit": "maginot",
+      "roomWidth": 1700,
+      "roomChapter": "C05",
+      "baseline": 485,
+      "landmark": "Armoire scellée et petit atelier de sécurité"
+    },
+    {
+      "id": "room-r42",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r42.png",
+      "bytes": 2600308,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "9b5c9c1c5c543e8ea0e4ea967b049bbfd0a33084d28031dd2f17c96fa79ed5b0",
+      "gitBlobSha": "311958b46ee2a21a664d808392914fd187538080",
+      "label": "Coursive de refroidissement",
+      "kind": "room-background",
+      "room": "R42",
+      "kit": "maginot",
+      "roomWidth": 2140,
+      "roomChapter": "C05",
+      "baseline": 471,
+      "landmark": "Collecteur, conduite givrée et niche de maintenance"
+    },
+    {
+      "id": "room-r43",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r43.png",
+      "bytes": 2260789,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "a477d90f35f73878f762bfe25f3b96390923d4b480c51ef332f6e6b94eb825b8",
+      "gitBlobSha": "5b082de8a0d3232072c1ce07c20c1d26b4f9e176",
+      "label": "Archives cliniques",
+      "kind": "room-background",
+      "room": "R43",
+      "kit": "neverland",
+      "roomWidth": 1760,
+      "roomChapter": "C06",
+      "baseline": 477,
+      "landmark": "Tiroirs de données, lecteur local et rideau de séparation"
+    },
+    {
+      "id": "room-r44",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r44.png",
+      "bytes": 2160971,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "91db6ea2da19b9ed1330556f416e5920b00cb45011e00671103070344259ff7f",
+      "gitBlobSha": "2da21f0a3d1d164a1e37497a500b85cc873a7591",
+      "label": "Salle des pompes",
+      "kind": "room-background",
+      "room": "R44",
+      "kit": "lab",
+      "roomWidth": 1920,
+      "roomChapter": "C06",
+      "baseline": 493,
+      "landmark": "Pompe couchée, treuil et circulation au pied du réservoir"
+    },
+    {
+      "id": "room-r45",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r45.png",
+      "bytes": 2211789,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "6406a71fef483b04bd1fc5a3ebc7dade68b8f35533f271a15756c26ade331447",
+      "gitBlobSha": "b416d0d9e16e12db2b083041bc2f0c99895349dc",
+      "label": "Abri des balises",
+      "kind": "room-background",
+      "room": "R45",
+      "kit": "jungle",
+      "roomWidth": 1660,
+      "roomChapter": "C07",
+      "baseline": 482,
+      "landmark": "Abri isolé, antenne et clôture ouverte vers le littoral"
+    },
+    {
+      "id": "room-r46",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r46.png",
+      "bytes": 2523031,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "bca8dc48f07af73ad9799595eb8896c7b4202b406f28387e6e4a3674a3f956f2",
+      "gitBlobSha": "9507361b7d2c21cb340b5b07606ca68b73e1c365",
+      "label": "Local de la vedette",
+      "kind": "room-background",
+      "room": "R46",
+      "kit": "dock",
+      "roomWidth": 1940,
+      "roomChapter": "C07",
+      "baseline": 477,
+      "landmark": "Banc de réparation, moteur hors-bord et cale sèche"
+    },
+    {
+      "id": "room-r47",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r47.png",
+      "bytes": 2419350,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "85fe23903cb55a96ceaa0a9bd649e6e67f479b256fd97f5f7643fe4ab9e05c92",
+      "gitBlobSha": "74ac6a5e0e2079d0ed081ccb2c972e0ca0adb499",
+      "label": "Galerie de surveillance",
+      "kind": "room-background",
+      "room": "R47",
+      "kit": "lab",
+      "roomWidth": 1820,
+      "roomChapter": "C08",
+      "baseline": 482,
+      "landmark": "Consoles orientées vers trois enceintes de verre"
+    },
+    {
+      "id": "room-r48",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r48.png",
+      "bytes": 2529056,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "50b2f57137ff869d929c0cfc53af8b4ab229532ed8d90f56c4c901d7a2b6524c",
+      "gitBlobSha": "0240d0c1610d5ca6e31dad1f5e4d1f3f26d0db1a",
+      "label": "Jardin suspendu",
+      "kind": "room-background",
+      "room": "R48",
+      "kit": "courtyard",
+      "roomWidth": 2060,
+      "roomChapter": "C08",
+      "baseline": 477,
+      "landmark": "Passerelle sur le jardin, garde-corps et ciel au large"
+    },
+    {
+      "id": "room-r49",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r49.png",
+      "bytes": 2790485,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "c863eb33ef5adc6970b4e8b84c6f7f0dac35b21d77ef66a98f7a6cfe7b518246",
+      "gitBlobSha": "8b90d89ccd7789e8d35c1e024e44bc5eb1e17744",
+      "label": "Collecteur des jardins",
+      "kind": "room-background",
+      "room": "R49",
+      "kit": "tunnel",
+      "roomWidth": 1660,
+      "roomChapter": "C01",
+      "baseline": 444,
+      "landmark": "Conduite basse, carter transversal et deux freins manuels"
+    },
+    {
+      "id": "room-r50",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r50.png",
+      "bytes": 2304554,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "416b94a4596af9580495aa79ae1b0f0c40bd1d160f9e3b84518baed3b5830551",
+      "gitBlobSha": "6bbbbe2ceb6610c017f170280865ba03748fb0c3",
+      "label": "Gaine du monte-charge",
+      "kind": "room-background",
+      "room": "R50",
+      "kit": "tower",
+      "roomWidth": 1900,
+      "roomChapter": "C02",
+      "baseline": 462,
+      "landmark": "Conduite basse, carter transversal et deux freins manuels"
+    },
+    {
+      "id": "room-r51",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r51.png",
+      "bytes": 2478713,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "e5494a0545140de50d8e5d19ced3978afe93677130a4f23b229e2dea18bd6933",
+      "gitBlobSha": "7d76692bb6b475a5f1573c4dc3f0d5beedc031cb",
+      "label": "Vide des canalisations",
+      "kind": "room-background",
+      "room": "R51",
+      "kit": "tower",
+      "roomWidth": 1780,
+      "roomChapter": "C03",
+      "baseline": 466,
+      "landmark": "Conduite basse, carter transversal et deux freins manuels"
+    },
+    {
+      "id": "room-r52",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r52.png",
+      "bytes": 2805982,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "64b261c932b1d7075069c752b82d9847f0d5db92498b4422a8cca27a012a923d",
+      "gitBlobSha": "2ef31d93959553eb46d57d8ed4dced11bb75542f",
+      "label": "Retour du vivarium",
+      "kind": "room-background",
+      "room": "R52",
+      "kit": "lab",
+      "roomWidth": 2020,
+      "roomChapter": "C04",
+      "baseline": 454,
+      "landmark": "Conduite basse, carter transversal et deux freins manuels"
+    },
+    {
+      "id": "room-r53",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r53.png",
+      "bytes": 2352802,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "04f215884e0a39105e3dc645d36f81155408f84f247d2737626322363f881f4c",
+      "gitBlobSha": "44b89e92da2d7992546457e237e3d30babe99ed8",
+      "label": "Double fond du Maginot",
+      "kind": "room-background",
+      "room": "R53",
+      "kit": "maginot",
+      "roomWidth": 2140,
+      "roomChapter": "C05",
+      "baseline": 434,
+      "landmark": "Conduite basse, carter transversal et deux freins manuels"
+    },
+    {
+      "id": "room-r54",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r54.png",
+      "bytes": 2525848,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "d864e2887e793dd060743eadf603f2ac179eae74ba9b8d94aa3a3b89662cd2ff",
+      "gitBlobSha": "5b1ab7b6678726dd3dbbd2c701efd45d34635500",
+      "label": "Dérivation de la clinique",
+      "kind": "room-background",
+      "room": "R54",
+      "kit": "lab",
+      "roomWidth": 1900,
+      "roomChapter": "C06",
+      "baseline": 461,
+      "landmark": "Conduite basse, carter transversal et deux freins manuels"
+    },
+    {
+      "id": "room-r55",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r55.png",
+      "bytes": 2982645,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "267f97a52bff450fceee79343fc311c450b29f52222640edc215560271be4a00",
+      "gitBlobSha": "9674eb8bb90a0c93f1b1128b591542a19fababe8",
+      "label": "Drain du littoral",
+      "kind": "room-background",
+      "room": "R55",
+      "kit": "tunnel",
+      "roomWidth": 2260,
+      "roomChapter": "C07",
+      "baseline": 445,
+      "landmark": "Conduite basse, carter transversal et deux freins manuels"
+    },
+    {
+      "id": "room-r56",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r56.png",
+      "bytes": 2391293,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "a0881247a3f7d841b1917af9a62db61e89e1a30bc5511b40e988449f8dd3944d",
+      "gitBlobSha": "1a9127d0000067b31d0c1f3e93c9d2375eedda8c",
+      "label": "Boucle des enceintes",
+      "kind": "room-background",
+      "room": "R56",
+      "kit": "lab",
+      "roomWidth": 2020,
+      "roomChapter": "C08",
+      "baseline": 474,
+      "landmark": "Conduite basse, carter transversal et deux freins manuels"
+    },
+    {
+      "id": "room-r57",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r57.png",
+      "bytes": 2381607,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "fc4a0a7f296d219345ba2c07dd99a4a6fae5faaa9b721229e77239521aa445cf",
+      "gitBlobSha": "defdf450ce52146ccf03637c8c5f2a24cd7917fc",
+      "label": "Dortoir des hybrides",
+      "kind": "room-background",
+      "room": "R57",
+      "kit": "neverland",
+      "roomWidth": 1900,
+      "roomChapter": "C01",
+      "baseline": 477,
+      "landmark": "Dortoir des hybrides"
+    },
+    {
+      "id": "room-r58",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r58.png",
+      "bytes": 2525658,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "c079290e98f950e35baa8983e5c223d26275007cecf1f3e1496fdf453d7755d0",
+      "gitBlobSha": "42352b972bd4c0084730ddaa622eeb4ac6c8bb0e",
+      "label": "Salle commune des hybrides",
+      "kind": "room-background",
+      "room": "R58",
+      "kit": "neverland",
+      "roomWidth": 1900,
+      "roomChapter": "C01",
+      "baseline": 483,
+      "landmark": "Salle commune des hybrides"
+    },
+    {
+      "id": "room-r59",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r59.png",
+      "bytes": 2163759,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "adcd707e22f45d01e2b38235a8059fe29b6bbbae6eb8e9246107ee1387a13566",
+      "gitBlobSha": "7ba1f0e38a43ded9707b024f7680253b2196f1d3",
+      "label": "Passerelle du Maginot",
+      "kind": "room-background",
+      "room": "R59",
+      "kit": "maginot",
+      "roomWidth": 1900,
+      "roomChapter": "C05",
+      "baseline": 489,
+      "landmark": "Passerelle du Maginot"
+    },
+    {
+      "id": "room-r60",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r60.png",
+      "bytes": 2275371,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "20a088bac39f4f7c4c3c26bb94c6d7055e6a5eabc077a25bd8e90a6f99e3de97",
+      "gitBlobSha": "36d7a2d2ad3d9ffe670a6e306679317dd69d1617",
+      "label": "Réfectoire du Maginot",
+      "kind": "room-background",
+      "room": "R60",
+      "kit": "maginot",
+      "roomWidth": 2300,
+      "roomChapter": "C05",
+      "baseline": 466,
+      "landmark": "Réfectoire du Maginot"
+    },
+    {
+      "id": "room-r61",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r61.png",
+      "bytes": 2080817,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "a93d37c6f9aea759d280bd04774e7df655810cfcc47c24a4903d5e739f28b544",
+      "gitBlobSha": "1b79b3631dc7a0398231056577ac81cbdbca2203",
+      "label": "Interface MU/TH/UR",
+      "kind": "room-background",
+      "room": "R61",
+      "kit": "maginot",
+      "roomWidth": 1900,
+      "roomChapter": "C05",
+      "baseline": 467,
+      "landmark": "Interface MU/TH/UR"
+    },
+    {
+      "id": "room-r62",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r62.png",
+      "bytes": 2359889,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "750343e97c334e016bb193c48f9f3bc20fb84d09b273374b52643e16c831725b",
+      "gitBlobSha": "92a33e02abf87adfa982f4f924f84cbacf1832a6",
+      "label": "Armurerie du Maginot",
+      "kind": "room-background",
+      "room": "R62",
+      "kit": "maginot",
+      "roomWidth": 1900,
+      "roomChapter": "C05",
+      "baseline": 485,
+      "landmark": "Armurerie du Maginot"
+    },
+    {
+      "id": "room-r63",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r63.png",
+      "bytes": 2244761,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "24339e17f7b0cb2760eab59f7e449aa35d60fa50ad0176229b202c0f08a20f5d",
+      "gitBlobSha": "d0da84be338ef0be2fd7c10e18dd898aa1266ba9",
+      "label": "Medbay One",
+      "kind": "room-background",
+      "room": "R63",
+      "kit": "maginot",
+      "roomWidth": 2200,
+      "roomChapter": "C05",
+      "baseline": 469,
+      "landmark": "Medbay One"
+    },
+    {
+      "id": "room-r64",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r64.png",
+      "bytes": 2337800,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "59feae50fe19681631e657660e1831c964be7ecc9cc45c0d83ddb9982cfa90ea",
+      "gitBlobSha": "6046c61d401f0342b5b0f3c7b20a63c4fc64de84",
+      "label": "Salle des machines · Engineering Room",
+      "kind": "room-background",
+      "room": "R64",
+      "kit": "maginot",
+      "roomWidth": 2500,
+      "roomChapter": "C05",
+      "baseline": 458,
+      "landmark": "Salle des machines · Engineering Room"
+    },
+    {
+      "id": "room-r65",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r65.png",
+      "bytes": 2090288,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "eb858b362a96b101f4efdd80126c9cd6220440467c736a222f7c1539d9b564e6",
+      "gitBlobSha": "c36ba80a948b118b88efc6e029caa391b0df52fd",
+      "label": "Chambre de confinement du Maginot",
+      "kind": "room-background",
+      "room": "R65",
+      "kit": "maginot",
+      "roomWidth": 2300,
+      "roomChapter": "C05",
+      "baseline": 477,
+      "landmark": "Chambre de confinement du Maginot"
+    },
+    {
+      "id": "room-r66",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r66.png",
+      "bytes": 2515639,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "9db14ef870383920ae7b04b797ed17e14e1e8c0cfa92366c7516972418d3e062",
+      "gitBlobSha": "9da0e16cb982ab3c77c644103d9b56317925fd4e",
+      "label": "Lobby de Neverland",
+      "kind": "room-background",
+      "room": "R66",
+      "kit": "neverland",
+      "roomWidth": 2200,
+      "roomChapter": "C01",
+      "baseline": 487,
+      "landmark": "Lobby de Neverland"
+    },
+    {
+      "id": "room-r67",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r67.png",
+      "bytes": 2569808,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "364f17144e07f94d4951f224096c3bb19cd65a89677b5d37838ddf90cdf92f3a",
+      "gitBlobSha": "701cae6ca94b7556d19b4d2311f95c2086935fa1",
+      "label": "Atrium de Neverland",
+      "kind": "room-background",
+      "room": "R67",
+      "kit": "neverland",
+      "roomWidth": 2450,
+      "roomChapter": "C01",
+      "baseline": 484,
+      "landmark": "Atrium de Neverland"
+    },
+    {
+      "id": "room-r68",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r68.png",
+      "bytes": 2367216,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "0a0a07e6370e75fdd50b281f48a28e2d0cc13caa04ab285dc24d4178c84d7fa5",
+      "gitBlobSha": "be7a1d43fdac3cbf9f6a45b1f0f7bfc870d1f409",
+      "label": "Salle d’entretien (« Talking Room »)",
+      "kind": "room-background",
+      "room": "R68",
+      "kit": "neverland",
+      "roomWidth": 1900,
+      "roomChapter": "C01",
+      "baseline": 496,
+      "landmark": "Salle d’entretien (« Talking Room »)"
+    },
+    {
+      "id": "room-r69",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r69.png",
+      "bytes": 2255517,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "1daa6ee40400504615cb28efb3eb7db49ab8f16691945a54268f6d83a7168ea5",
+      "gitBlobSha": "dee43b4cebdb5cd62a9f32e1eaf06e977cb39bb0",
+      "label": "Baie médicale de Neverland",
+      "kind": "room-background",
+      "room": "R69",
+      "kit": "neverland",
+      "roomWidth": 2250,
+      "roomChapter": "C04",
+      "baseline": 478,
+      "landmark": "Baie médicale de Neverland"
+    },
+    {
+      "id": "room-r70",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r70.png",
+      "bytes": 2450109,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "9bc320032ed678bebb21c53b11e87e1954ffe1f7d4009c61f6800b2b13a6dff9",
+      "gitBlobSha": "a0df85f28c204074676741a2dd131fc158b20f4b",
+      "label": "Laboratoire sécurisé · salle des œufs",
+      "kind": "room-background",
+      "room": "R70",
+      "kit": "neverland",
+      "roomWidth": 2500,
+      "roomChapter": "C04",
+      "baseline": 462,
+      "landmark": "Laboratoire sécurisé · salle des œufs"
+    }
+  ],
+  "layoutSource": {
+    "id": "project-room-layouts-r09-r70",
+    "label": "R09–R70, salles, annexes et conduits des huit chapitres",
+    "kind": "Plans du projet et repères des salles",
+    "path": "modules/alien-earth/v12/src/alien-earth-data.js",
+    "sha256": "c2cfcdea2ed4ca311627bbc43fd072c24a4a3f37692ca98b802cddf36543f432"
+  },
+  "renderer": {
+    "function": "drawEarthRoomPanoramaV12",
+    "camera": "La caméra traverse les deux bords de chaque vue sur les 70 plans du jeu.",
+    "ordinaryRooms": 62,
+    "groundY": 419,
+    "ducts": 8,
+    "ductNativeRangeInclusive": [
+      305,
+      627
+    ],
+    "fallback": "Le décor intégral Canvas est maintenu ou repeint pendant le chargement, en cas de fichier absent, invalide ou incompatible et après un échec de dessin.",
+    "foreground": "Les portes, libellés, trappes, freins, ventilateurs, objets, acteurs et réseaux restent natifs."
+  },
+  "packaging": {
+    "builtFiles": 136,
+    "javascriptModules": 26,
+    "totalPngs": 108,
+    "sourceAndHttpBuildPngBytesMatch": 108,
+    "portablePngBytesMatch": 108,
+    "portableBytes": 303609059,
+    "portableSha256": "40e145c34f6b10272219666ef410f937dc46182b1d6c21c446399b207b801cc4",
+    "portableFileUrlTested": false,
+    "portableScope": "HTML produit en mémoire par renderEarthStandaloneV12, compilation JavaScript par le constructeur et comparaison intégrale des PNG décodés."
+  },
+  "verification": {
+    "moduleTests": {
+      "command": "node --test --test-concurrency=2 modules/alien-earth/v12/tests/*.test.mjs",
+      "passed": 1282,
+      "failed": 0,
+      "rasterTestsIncluded": 57
+    },
+    "chromium": {
+      "browser": "154.0.8037.57",
+      "scope": "Dérivé HTTP du DLC en français. Le mode QA prépare les chapitres précédents et place le joueur au centre ou aux deux bords. Il place ensuite le joueur sur chaque seuil et fournit les prérequis locaux lors des essais déverrouillés. Pour les traversées des conduits, les grilles sont déjà ouvertes. La touche E déclenche le passage. Aucune sauvegarde de la session n’est écrite.",
+      "sourceDifferences": [
+        {
+          "path": "src/alien-earth-english-v12.js",
+          "testedSha256": "6ffd94038dd6cb175b21b39b8e61580a721f20063d1ba1912aa5ad0fa9a881c8",
+          "finalSha256": "ceda4e65cff77e4fe1466e60ad51f0ad683bae01f048e8b21227c43917345408",
+          "note": "Le premier dérivé français utilisé pour les salles précède la dernière retouche du module anglais. Les PNG et le moteur sont identiques. Voir ENGLISH_PASS11_20261212.json pour la langue anglaise."
+        }
+      ],
+      "driver": "scripts/qa-earth-rooms-pass10-20261212.py",
+      "driverSha256": "6da730d0a35a44a11803df3052db37a73187eac1577d80a3ffc58b3bb9dca58f",
+      "arguments": [
+        "--lot",
+        "all",
+        "--compact"
+      ],
+      "roomDownloadsCompared": 70,
+      "views": 210,
+      "deliberateHttp503": [
+        "room-r01",
+        "room-r02",
+        "room-r03",
+        "room-r04",
+        "room-r05",
+        "room-r06",
+        "room-r07",
+        "room-r08",
+        "room-r09",
+        "room-r10",
+        "room-r11",
+        "room-r12",
+        "room-r13",
+        "room-r14",
+        "room-r15",
+        "room-r16",
+        "room-r17",
+        "room-r18",
+        "room-r19",
+        "room-r20",
+        "room-r21",
+        "room-r22",
+        "room-r23",
+        "room-r24",
+        "room-r25",
+        "room-r26",
+        "room-r27",
+        "room-r28",
+        "room-r29",
+        "room-r30",
+        "room-r31",
+        "room-r32",
+        "room-r33",
+        "room-r34",
+        "room-r35",
+        "room-r36",
+        "room-r37",
+        "room-r38",
+        "room-r39",
+        "room-r40",
+        "room-r41",
+        "room-r42",
+        "room-r43",
+        "room-r44",
+        "room-r45",
+        "room-r46",
+        "room-r47",
+        "room-r48",
+        "room-r49",
+        "room-r50",
+        "room-r51",
+        "room-r52",
+        "room-r53",
+        "room-r54",
+        "room-r55",
+        "room-r56",
+        "room-r57",
+        "room-r58",
+        "room-r59",
+        "room-r60",
+        "room-r61",
+        "room-r62",
+        "room-r63",
+        "room-r64",
+        "room-r65",
+        "room-r66",
+        "room-r67",
+        "room-r68",
+        "room-r69",
+        "room-r70"
+      ],
+      "fallbackViews": 70,
+      "distinctNativeCaptures": 280,
+      "captureHashes": {
+        "R01": {
+          "left": "1e9743737109dbe769380e390d8f61f0459883b72638c382d03a6e297ab0e65c",
+          "center": "41d291faa3238c43a36462958cf5b0bd1135f35ce9b2b4641f05397852fdffc9",
+          "right": "065998382d32e47ff4104eccc2e5840df692215825dfeb408fbfe850403e772d",
+          "error": "abaf705d46682afb32e04ce2dd9c75106fd39261d23be70bfc1a5dd9a5feb8c8"
+        },
+        "R02": {
+          "left": "2c15438dde82ea163ed97ca1cb4ec12d22f15fe34a3b6b2d345f9f43c6a1ab56",
+          "center": "5ad828be37ac2ae4b6a83b5f481df0a02207e34e3804549e0155f0f576c56039",
+          "right": "ecf3dadf4fc2fef10cf5349b9c8d6d3fa4cfa1626b2812c391685ad6dc366fe9",
+          "error": "7154c7fcf2c3a4e5a6a6e903117869d26a7784f091ce1589e885b5984311fe92"
+        },
+        "R03": {
+          "left": "20d0bf76264398e151305032b051ad264581ab73b61b7dee354219b65ae821b5",
+          "center": "249f1d4e898213e21f3b0a49a89810ccf9199877433987faf043ea379f7209c4",
+          "right": "d8a816e88cb5b405258c04bee162fd1489681e2f6f372410b307d9c726c47554",
+          "error": "32745a17850e7351881a83fe0d91c045312855e7095e8757dc6c398e5ef44251"
+        },
+        "R04": {
+          "left": "55dca4736f82d47a11201fd4ece6dd76e398d9615f97ad23699a996a8780445d",
+          "center": "6508dd9fda10a5e1cfa3d022230e8dd8afc2e524cd747105831f45040ff84e5b",
+          "right": "202f5767323bf2972cf9f665d5e4e538fb7f136df1767afc27fc49b22c3e5ad0",
+          "error": "cb69b79058651b3027cc1e241ea34790cf0f239707964659bb6ec70f660481c2"
+        },
+        "R05": {
+          "left": "c4665f58fffb2d313e61627c0f7c2c2c5ec41e38acdc9d825397a2b97df4b1d9",
+          "center": "5b1772acef253662275ae918b4a2e0cffe7789b8f940eb4f3436b3e59ccfdbf2",
+          "right": "275817628b45f938eb7fa2f3067778ba5468b0e1c88fa022a3ecba75ad1d7194",
+          "error": "779758efba8592ed303ac42b69a8c46ee7a5b71ebee264623b745ad1a2d4c4f0"
+        },
+        "R06": {
+          "left": "7ad8cc3657c4c8a36efa3b79558c3e336c41390e2d371b959842e86079100618",
+          "center": "f6020891663e2209e1b45436c4437b1bcfb5973d4906eba1606b57475564fe9a",
+          "right": "2469c57d7c57df9bbd317a3f3675e0af039a6ce82a52bd4f180a154cf7e9eb83",
+          "error": "3598d5f0ab6e56dd1c95ddfeb7cc3ed82807d29be350897ee297980a83c97cb7"
+        },
+        "R07": {
+          "left": "803d2a5a510fc839bb2a656dc80d48a96956fbb108bac48a04cb3b5046e56ba0",
+          "center": "4a36614c63e1b942cdf4f48c91ccefd58c84efa7e625a918b91b5d312d5815fc",
+          "right": "6a77aafe6fc110b1c78f417d9824a1949e3dbbec7dc9c47233d77a1f905ed4ef",
+          "error": "3c2e0bc2e813d4636bb2fd6d9ef08405673e9ac5acfedfb2f5ab306967d49ae8"
+        },
+        "R08": {
+          "left": "7557cba7567294c5eac34aba8de66e6e9bf662cee70f0b627bc29a7fc802677e",
+          "center": "b9767cc2357b3cbf500ce6defb23dc37bd922bcf128163bacd1b896c2dcab846",
+          "right": "c17901c8618329f6dd0db671719fc41cc67948153462a4c915de8fd2314bee20",
+          "error": "8f4fd271be595badbb19b01284810e5e61dcde4b7ea2905d98b78934639e15bb"
+        },
+        "R09": {
+          "left": "3a1e7042fdeab61c29f289c29386230bbd59acbd47989b89ae420a069670cdd4",
+          "center": "67390fe5ac2de234d17cddeca1059b1637e481340627e31f1c98d455ae0d42b3",
+          "right": "6334fb33928d54040d86f41f6531e4a9c5e5d3a0947d9b7eb4de5dc8a8c2d324",
+          "error": "f0b0c7ef2c77039a35f752c542fd49cc72fcae0d6e32d20daf06f85f683afb58"
+        },
+        "R10": {
+          "left": "1f3f866b51df06d60a06a3f0f8b13e82945719bcb6c4a7389b66892ed9f8421f",
+          "center": "61699e472bf9b502e556f672daf9584b652d944377ca348e6a4ee63104c42eb3",
+          "right": "eb9dba30632b4997fa0a7dd1af9ef90a1f81e07539a0d32ef475a38a77384d2d",
+          "error": "1145f4d75d2613e32491061179e19af3be2189f4f4caffe7dbd03d6c1870c69c"
+        },
+        "R11": {
+          "left": "68b3c30e1053601eff0678a0a8467a74198a4b940f7190c2bbe6b844ce295f90",
+          "center": "ef55aaef99551c1eecb1405653ae21072e6bf6d66ecd338479ebdfd5a76b5c31",
+          "right": "32f3d54bb49872ec168f5c4043fc96b42a8a5db258090c8c5e774514f0f3c892",
+          "error": "f3874f1fdb0e56f06f5c9dc6224fb792cf38b52d40357627474c132da83072df"
+        },
+        "R12": {
+          "left": "31f5e9f0f4b436741990d885fe3bec9e11b742d6774e3695039abe771360cb58",
+          "center": "60da01fcf916578113519877693fb7f9ed0d2bbabec04e977cfbe8ca53f95764",
+          "right": "e114bdb689a0bd0f2479a8d224d69b0dfe9881bb7772ec98b7e9aaf7decfa3e0",
+          "error": "9ef9d0ae4bf5ba0b57537f6fa2c2c790fa0e149f6525a820be0b8df77b215faf"
+        },
+        "R13": {
+          "left": "61e2f78a3b6d9d711e07d3a5b51cfde2585f7fe1235e0d2304359d6f455c0f17",
+          "center": "1e89f2d3e9acc4f94de820fbc7d866aa557f35beedaafb3672c96750305a8b79",
+          "right": "f53eba8fb5cc66430ea1b992fb1997d3407d94a84e03a5f999e8fae215210ef5",
+          "error": "513fc3e7980a4b8b4d9348fa6357e5dd94c7ad5c3e222678953026c9f8df5e7f"
+        },
+        "R14": {
+          "left": "dab669b7146729c5abe6dc6441a9ea3760fb8aab185099ddce690125a8dad49a",
+          "center": "a2225d3c60151d1ca58ab1015fc7cd431942f4c0b49cebca03fbc13b78176fda",
+          "right": "9b86da408180fc4a414dd9bd3b486c1add00ffb11d20e00ee1c78f0e47870b1f",
+          "error": "8ee626d85c12222043536f609d2c1eb2ddd27c8661579a9be6a72a580143b8ff"
+        },
+        "R15": {
+          "left": "2131eafebec0cc3ba4b8dc9ce6d2f96fbe8e6a7fdce124b2a9b168fffb24da18",
+          "center": "8714a9dc7f326d704b1964ec1712a7a965cfcdd2faa8d15b1f876658e9deeda2",
+          "right": "4331ddd81600b57f145eaeeaa8d9967b03e04e132b41df755c8ce031ffad3284",
+          "error": "7c84824c06956883969d75232b50dcca76597f9d6f0b6b6117df6ff95685a4d0"
+        },
+        "R16": {
+          "left": "17a9a248993c8434371f8b029239d33f95fbedd74db7bb4cf29e9fcd01a69483",
+          "center": "8e0177aa9401592b67ee0b64db44bff2e2d76a8355242e8f8f1f722895364d69",
+          "right": "1892f338a9f87cd51db99f68547478cb02261d639d86875e46e13ebdf316960f",
+          "error": "c6a1315fec691b558612db70f0bd1e040799e6bc69f1a3728d892f7f802cd0b0"
+        },
+        "R17": {
+          "left": "b4c9a6bdb911064546d1336f8384ce16895bb8d596cde2b0f7a0fbc686d93f9a",
+          "center": "bce43d4421c08c497b4194a6bc42fab7dc0a4c20b465e8ff90d7c823dd52a0dc",
+          "right": "eff8de94b515751f10e7a925489dad6d9ee22f91c2309db0db959a08cfb3d240",
+          "error": "c0b618282a62954a9606422068902bdc40f55a23eb7b9195eef82f1ef2d38d1f"
+        },
+        "R18": {
+          "left": "0f1c7551f635945193581fde558ceda285a785335ca3e1e72a69023f325cf885",
+          "center": "d6e0a65ba2224c56c71e65440194b8b1d7640e955872b40d243123203aeea4b5",
+          "right": "f437bdc055657ebdcc3a0a8efbaada1000d1b755b592822cd4a1b58b550bcfaa",
+          "error": "624d811add8f0c872f16387a76b905655952b2f18188ddfd9d91b000fdd2e5c2"
+        },
+        "R19": {
+          "left": "a105164b5bcb371daeb11e4947dfd3ae2f8225f41c64e223779439490a7f8325",
+          "center": "8e4bdae4ba110720f5964c5083643a926a78d34088f32fd0d0b6ade89f09b3cf",
+          "right": "75626a506cf64f4a27e537e2dbedcc46e9527e1ca1eff731e6e98e6abec131a2",
+          "error": "bac3ba9f1fc769826eb165d193b5949fed63bab0f699706293ebca1379c2eff6"
+        },
+        "R20": {
+          "left": "e99dddae776a16ab4415a16e72e2848f0453ee4d2b78b921f8bdb2c8f3f76e75",
+          "center": "965ccc6e686bab9a151de25ed5edd5c25e1bcdcc193eba64d5acb8c4ad17689e",
+          "right": "e2b9bfc3fdd81c21b9ec7c926d98ded6a8f89a883c4f9e4afe6c629ce9e410ea",
+          "error": "3acb40f78d4f8423652a7988ea52e87bdc2045b1a1289ca1a373970226a45ee6"
+        },
+        "R21": {
+          "left": "85d447d7b1fd3e50bd15ceaed5581b165b014eb5288ef3066005c9a4a9608878",
+          "center": "a7e368a52e5a1ea21272e93c7b4ff7fabbbfdeba10fe6a2567fea67c32868cc1",
+          "right": "fbdd32f203a362b70e0eaf9d22c7e8d274b4a29b4bcfcb9e3a74c1d604f66d78",
+          "error": "54b335f698a05e6075b7f8a5353ca3981e45ae8d5a979c753a288db779505425"
+        },
+        "R22": {
+          "left": "430ed44810ebb90f9b431a64b6801597ce060a094c487188a48d107f6021ad93",
+          "center": "d80729814a01690cd20d0b7d9257cbd7aa01b4b27b3f6ff43b252421dd7b4dfb",
+          "right": "078c480c3b3ffe000cbc916a83adc789bd0f966f6ca46a9474b0dd9260d44f0f",
+          "error": "3d75cbc6ec812d8ba12372c5f7d97747fb51691217aead5e691d2f06cac260a5"
+        },
+        "R23": {
+          "left": "91be2229e677edc20d0b44e5c783591a9cb426f642804130af452c4dfa3e5c9b",
+          "center": "e8d432085fbf2851bd366405fefa3d6a796af607e3959820381bc5fb4fcd3620",
+          "right": "fb1919ce7aec1ac21590aa92a15d4dc9f834badf2d03b7db19098a4a07ab5f9c",
+          "error": "8c467388fc436824262e7410948266722e8340858ab8cf09bf04723836742190"
+        },
+        "R24": {
+          "left": "f2ce5011c5cd0b23d3edc141ac296f9e5a862399ec0fd5b1b1b358fed8b6fac1",
+          "center": "5d456699d16707dd4a2113909caa30d65db4f1d1f5f4450cdace41b95394f9a8",
+          "right": "fec5996995fd4657b7d46108096f94a99a3a873e4a4c19e5f774bd2143cbed46",
+          "error": "5dd37776f5d28340a1d2bac5b97f1cae04e5b94b58bbbfce11e42a34ec90fdff"
+        },
+        "R25": {
+          "left": "51c8c231e55a019abe2d3ee8d488d58deec7aaf7f0da486e77e4d21d495ed454",
+          "center": "a83d2cdc55d644e675ea5759b0bc1111fedc36f06758b2a13656fc3e13c609bc",
+          "right": "9492060d5c580310723c6a5e131c65bf64b453eb6b0fc262419dea8d3fbf533e",
+          "error": "293ebbed4672f2927562908048d95728b5d70ccc5ad5b6171a4e1e09af78d1a1"
+        },
+        "R26": {
+          "left": "f3c77cbe5d48c68edea6caa3f458c63ce1aa9a3065fa2661fe0c311966346c5e",
+          "center": "81f48eafe500ae8bfc13f9de9bb1cfd4b6e11aff64fdb6aa22b8bcd2fdb4be79",
+          "right": "dd311e5b71877ae16d7e66d7d401030fb8c60b8e9c32b1d2ea4037063b2df556",
+          "error": "3c2b97a1bbd957fd24248cf7f007ec918eb7b32374b196aff845904c6a96f863"
+        },
+        "R27": {
+          "left": "31a9f75809f8c96c7651ac855709599149f6e9168dd32fdd167d9e9d383e798a",
+          "center": "29926b33cd4b7d2a4707c358b11e8baec85f01abe3a9a637f7cac2e0c4206dc8",
+          "right": "dc6689e3030e108dedf29ec72e5e3c968671141ab39bbb7fd8c378db1c317b45",
+          "error": "29055e72b24fc659b278837629819e397e24f5eb731675907533d39623e4422d"
+        },
+        "R28": {
+          "left": "487c528ecefe505aea567fc92ebf5a605ddddab0fbfc00fb6034eefad09bcb88",
+          "center": "0e62563f648222f3812d4153be73972a3b10481063280606471aaad02a214e8f",
+          "right": "ecc81957bc525e8e55eb5f4c1e7b88fc9f5153e9f5fdd439e31427aca9ac91a4",
+          "error": "d580fa23e009d28878e44f9a5e540b70eb1257f8960b56d252a2228359cd1090"
+        },
+        "R29": {
+          "left": "1d5855d5290b2336759c08c4abd2e8b6be48105883d02d87053e2f5bd07b4dd7",
+          "center": "6c8765ff9fb4116f0f2d92d1070d8fe046c7dad66d2912c03c336d535589e9c5",
+          "right": "9e1182fb46b59681d78c933715ae064519a7deb388105595399415b0cba86d79",
+          "error": "c2957b140fde6b24e039cdd2aa4d0b414e6115352a665149257d985ce42cc894"
+        },
+        "R30": {
+          "left": "3c20ca70847504d50454ccef263ce19f02ba44118cc7b32ffe99510fb03628c6",
+          "center": "9af11b947b7f7d7df542282a4d7197b35f09d80c04a3221d80cb7f32e081efed",
+          "right": "29ded5ab039d955800843b7f74b4dbe61f4ea922912ce6490d96fa9a86812243",
+          "error": "678db47a011467ef3fe5474c620adfdf4331975d78457fa865d5cbf6a527eb3e"
+        },
+        "R31": {
+          "left": "29cc96190ad7b60270ed89846ee8bebaa55207b457851ef387b5bf78846348ab",
+          "center": "61a47978ee5d9337bfc550c8fe88cedb914d9177361841cd178be62d017ccca9",
+          "right": "630f4af8ac3e26baec17bd9520fc82fe83cc061557610891858cc6ef3f8e9820",
+          "error": "4286fb4bdcd6a992ed2033ff6ecee56d1042651605b6f53287b7921c93316dce"
+        },
+        "R32": {
+          "left": "997ac7594da08bd5d92aa5c3312c93d5ac0ff0458222bc02a79b73956c8173cb",
+          "center": "8bc48a9a547d26ac4dd5544790ed20d87bc0106bee343bc8ee723d0374bbb036",
+          "right": "e6c583fc0aa16cf7c7f4c96153d117c4cf02bb90830db7a6e22d9ea38e418888",
+          "error": "3b1b459821245696477cf395eeb98532c8f417b240b1a78693d6d6b798cda81b"
+        },
+        "R33": {
+          "left": "45e6440a6f75f55cbf1a4a3e28ff2c863afd9a71dcebf90cb395e805d2ff641c",
+          "center": "92ce09ed1f9f050b0b2b8810cb647de3bdcdfcb77dcf8c7b0c1b8f26657a2931",
+          "right": "0a1187d254c6913732b3e0463362368350d930818c79aa963c78f230911c3915",
+          "error": "d49980df4d175c9228c377e6d0979b6038aa6b59f45634ecf7c6d7fe3741076d"
+        },
+        "R34": {
+          "left": "6e17e7a252eb41dfd08e94a2f2a2254a22d1919e20d391b69d6cf9161993f6af",
+          "center": "53fb5863ed1aa32135c96ed757af4d2c630bfa4f8d625942c516a67674057025",
+          "right": "3d3e5316493f4c86ac8a6418a1ba9cc2a80509203c9014a035420316b8b079c2",
+          "error": "6af8d1dcdc5f58c3896adb535977cd42f11e20250a2d0a93f09537ea3ad5031d"
+        },
+        "R35": {
+          "left": "7e197919ddc666c610a90983891525929a7064c5c3b28e5bd7cf3851f90fe311",
+          "center": "59f0c3a10321b9eb5fef673b1db99b242e25206d3c69eb30f48363c9554035ae",
+          "right": "a8c4fa79b365ffa251b01e5c7cf577285f9da734a7d3974d9213fe095bc69c94",
+          "error": "9528599bfb8b4ec215a6a16cd7b10aef560f904c6c1fbb5559a3977917481445"
+        },
+        "R36": {
+          "left": "f6914ebc5ff5bdb36891345ad10c47fc33019392ca0081d88b78fb2079d381a5",
+          "center": "72bc7233d46234a1af1a9f5c65e555e123eb2bd931ab44f7f896bad9e70515f5",
+          "right": "719c0be1ed0fcd5cd6bc8ec28159d665243c77be9f708b363f15fe6d54f80a96",
+          "error": "80b2bfa77d47c2eec329ccb21d6979d253fcdbb33a0f6f85c289a3bbd035cb18"
+        },
+        "R37": {
+          "left": "dffbe54521748afdc10ce30f00779086f698d63ce2f20eb6aad7561f1d28323b",
+          "center": "09a8a7e132a58d0bc990f41ed75a71200ecbb82de4c5d8a40789dd415e937874",
+          "right": "ed47183efadd78ea3f3f7e51d3ae2f4932cae40fc505889e1bc13aa834845837",
+          "error": "c3e92c55b18b56f40d8efb289a63681c8d1d05f149872cef3ae3d8642c37d51c"
+        },
+        "R38": {
+          "left": "1de8cec37b6c200fa0649b7f257fc53b987341a0569a89646619b2a6457ab2d1",
+          "center": "905041dffea4a305155ccf0a13f86fb5055d7597f842de00edf9dd42155adf79",
+          "right": "ebcc96b54bc9d9d3acf689c8be8b986cde726c713957c84bc35697121e3c0bd5",
+          "error": "69c3b962bdf7d81ef436309f5f2307d8d59df21c8615f7b868134e2aebb67521"
+        },
+        "R39": {
+          "left": "56e4474ddcecc1108cd74ae21a3911348de056ffdd591857e8f62e597f1a78a2",
+          "center": "e265ce51c24fb9336f1c22323e3e7ee6d3f92e68f25d842ae712f5e47e2caff7",
+          "right": "4765ebf6b61ef0db1b6d33f3342908b1a8d10675a1cb9c19214d7434bd22c4d8",
+          "error": "f48636cee502c2cf0259971b988d2bc56c16f3a03fa0849bd45f74af8267482d"
+        },
+        "R40": {
+          "left": "64231d0b99c88838a8b8a25dee78336ec62200ad289e107b35590b191320c17b",
+          "center": "cad69d49328803e81fd88935dab66b106339ff786ba74207655795bdb47506d3",
+          "right": "10793e1b8f5ef55fabb9139cbd195fcf40b0b649c2e2df7c06da8898a367046a",
+          "error": "eb12dffebc2989472ffec133bf9a64a8d6ca724e6069b3844b52559cdff1d23a"
+        },
+        "R41": {
+          "left": "7758c057d70b1efe71a3ba26f26436dbd8ab613947efc429695005b31eb69a2b",
+          "center": "a3f998625dbe2b58a7098a3bf2ce00cb821bc742352f8c4241c6e7ea0c05163a",
+          "right": "b960d51a59c6a35e14eb71bdff486f8e7fef3103fe86c19bc1a191d24c314272",
+          "error": "df8da834d3132d6296e87827222b3eea049a7bb45dad306238b05cbb12da9db9"
+        },
+        "R42": {
+          "left": "ccbff11b4b8cad1e7f4ff4acc2b80b8a5cb9aac5cab9f8026f2d9e95d4811b41",
+          "center": "e8b4e81cabcbe08a5965fc63a2df70de128ffdb4ce857eb2b2b489e963057aa9",
+          "right": "c5ed8cac395918e4fbc9913a428e92411fca50e407891373d53a31d3c8c583ac",
+          "error": "d53b069302b1f867e536bbcc72f3f7ac1195efa639fd23e77b340dec6814f2ad"
+        },
+        "R43": {
+          "left": "f6432368eb9907119326bd0c4e445919f76ba736509b70c0e1836afa9ca378d7",
+          "center": "7c16971e2332ab7d5862dd432e0cb96dd4d56671d891688f9c3311a988b07187",
+          "right": "5f174b06bc247eccfa9c1c4e0d46651ca7016ef2ef1e234401b02513fd242b5e",
+          "error": "2418f33220d6533fbb411b5c47795d42a5ca3a40953b82e3718ba4404eacec54"
+        },
+        "R44": {
+          "left": "71b28b9f65592b33f5c3562c3212eec33f05698a3a3ff94735132f73b129dad4",
+          "center": "8b340cdaaf2ddc628224adba11e113196976a00eef090e62efd0fe95a7ad0a36",
+          "right": "0a85ec487c79c43c0e5c41ffa94880f33d4e5f34d880f6f850f1c13603102336",
+          "error": "98ac2463c51dcf9dc66f5da53755e534b6958f90e6db520caefa2a859899602b"
+        },
+        "R45": {
+          "left": "70e3e0cee07a5d774d4944efafd7a19ec363e52ff324f3fab03d9cca93b3740e",
+          "center": "29d4b9862cdaa2db8927f40f3dabe22a2c9af73015e0103d8130457e02acc85d",
+          "right": "8494f7707ecf60a98460beea3b8c9f755e458fc7f7bc0c596ffb3df263f37866",
+          "error": "c25957f5f26e1a9b76f8656cd6aa4f42b84fe04c05c51be7c968de70589a70b9"
+        },
+        "R46": {
+          "left": "b8bd859ac454bf28af9352c531033dbd2ebfd327a5d9fbd517d2a265bce80c26",
+          "center": "1a5c14074b538b3e9ca21081c39aab6d6fa7354ce63552275fc423bb6a374ee2",
+          "right": "91f44880f86d4218a6b7557c341263ffd406cf1762831bc5e84482ebaf7299a9",
+          "error": "cde945ab90a774c5c0453e2dc6aa45d80ea4498f33323363867fb6763ab547b6"
+        },
+        "R47": {
+          "left": "bd68ac471765bf05eb9fdbca865449265fbfa165a5c67b992312bc787516cf1f",
+          "center": "6da81e7b50f4bc844a3730f1b7df894486a1e855818826c8e4546809453e4771",
+          "right": "b747a9418a801754e77077fa934eac203ee227ecb792e11c89b7e2a1081be4d7",
+          "error": "96ff379b735cb31d940620729b764babb280e95e2934c7f60ce10becb808d6b8"
+        },
+        "R48": {
+          "left": "1551c44177f2480a5d2c5e2b205c4209a61ff401636f4ad13b7d975a174e4579",
+          "center": "22f5e178f63a54ada4f48cfa0df59b4c9fb8682e9b376877e2ca2688193a44be",
+          "right": "03df90f963b177a40529f18331fd9d260da2eef8e497f44544b671f810280879",
+          "error": "eca8c8354e03a6384f48ad4a7de67673f63b9f2a1316a71abd779d5eada8fbcf"
+        },
+        "R49": {
+          "left": "8afbbcb0518d7386d32c3d880b85e99a8c410d0529f6664ccc0901d0d7836e58",
+          "center": "cf42a514ad84e07f7ef6db74538ef5c837f716fb4fc0aacceb74ccb297409b5b",
+          "right": "71ee0f16c51e1cc0a3d064d8570cfbd8a0fd1d5ef0f07647458aad336dd73e4f",
+          "error": "af721577f7804ad719d64e55f1e20ef8206adf4b50956fc404bb9586228e3405"
+        },
+        "R50": {
+          "left": "355cca9a90883e6f21188c46fa9e34c5298e24a289b3880a69709f9c5a87d59d",
+          "center": "03cbc85ab2cada663c85e03b3734e68196a9fb25534bbad1d36487b9d02786fc",
+          "right": "597761346b25147c34062dd77d8a342793c8dc0e117f50be99bb6144d3c4198e",
+          "error": "ab23244d384a38d27c0d94d7c36aa76728a10a95dbf45e58cf05b486d7681237"
+        },
+        "R51": {
+          "left": "85ecfd9848286857074b7013c54a5b1f83a1dc0f013ef7fdd367e25e121fbf6d",
+          "center": "019faa0523621145c35b92db500ea43d5b93a74b34809575877b071439ca12c1",
+          "right": "f0f6088c38e0e2120c0716daec894789ff62dafa91154b681b8756d7773935b0",
+          "error": "e20795944eba0ef69c7769e3f7834defcdaa2d00365e94a9a8a9b8cfb3a1f72d"
+        },
+        "R52": {
+          "left": "add466c1684726485568fe95b08722b525ea382194d2a50c1e6a3106a821e7a6",
+          "center": "b392ba68f642ef59b99fbacf352fa5f661c391fcd9f2d160c441d9741e32c2d3",
+          "right": "df0c44a08e3881280aabca31bfe8950e52af0c0f7262d464300d5bd6269c5c90",
+          "error": "e5a82de6d11947840aa476ccd4e67e4c970cf240821c9c623bf3991a2458031b"
+        },
+        "R53": {
+          "left": "566cae4aa5a14dda2c3b2cbc1b5934ed5592049bdc818ddd78aca42284225dd9",
+          "center": "3b4a9cc5d16b002afdb883e142c24ca834fc33088b29ad0cf16151cff6c38e5b",
+          "right": "fe124c962cb2cc06afa7a50720a991caed2a337a4a8705b71183e6e1239a5dfe",
+          "error": "302476892e00cc9a5b8a2558642cbe659ff0047519c12d30718eca05b029e7ef"
+        },
+        "R54": {
+          "left": "336686a894a20bfdc51a7e28e0637a2a32c958ed1a12f42221e9181863d40640",
+          "center": "85290c7962101962cc5d1644d6ee0b1fd14c1c3ca018961e7eef65c5b6d711bb",
+          "right": "0e7e8dd2191bdea8f9c59af5e7ebdc799313dee7ec7bfbd62f7a51f348440204",
+          "error": "d8752c00730d71a8ad896aad27e914fe611572cddd8cc98618eedd475a4f333e"
+        },
+        "R55": {
+          "left": "0538900c80985f75efa0d26b907c00f488ac1b79e6d1589c5c3f605ed6ad6d9f",
+          "center": "8ff7c42eac8d1446254bc33c16d70d0ce0bb6873397fab0b0ecc8cf40b9e2b18",
+          "right": "c8e3c67ff82de65d3c4c4e557e95eb5fb71ac8b206bb4fbea4a633679f07ef2b",
+          "error": "770bb8037d9850b6851f74cf458e10c23ee55f288b8a316b575cbca7aa3475c4"
+        },
+        "R56": {
+          "left": "7aa7edb4ab85f3b0f923841398d6c467e3731d5440e5573c23c58e66d41963e5",
+          "center": "23135ebd4a73bdb7d01f8745b98e91335fe3ccc576457ffb36284155ba65ed5a",
+          "right": "959d18bada5f9a310eca7aaea535607b9ab506041fd51806e43107ac01ed56a8",
+          "error": "ccdf935fbb4d6712714b5f1fb7ab2d3c7125733fc7499acef22ac147c51f4842"
+        },
+        "R57": {
+          "left": "845053d717d2fb71a074f15dcaf91c78bb968ae6406eed7a80f4df4f7405573b",
+          "center": "d6881bd95584a5377db438d994fba48816f42ca9601e86b330adda6573b339b2",
+          "right": "3d52db90bcc01bdde8bacbf0ccd5a0f621e9e9ebca4727a80a832593482b3f05",
+          "error": "3b8b0b8b6ec6a243c971af484ece2695b0f86eebd8dcf9735691199ad9bdd439"
+        },
+        "R58": {
+          "left": "34d01e520a57aec6033f90865ba6aa530b4bbcdc0197da0af8530653d4859a66",
+          "center": "68999238564fb5cbb39d35bdb039dbfc723cdadbc41c55553fee587dcdfde8ab",
+          "right": "85c6bc67a7bd6fe6ac012d3cd1b47de4c02509c44733e4e5cd89adc299952bbd",
+          "error": "cf56e926c700eb119bd4bc4dcb58d5f11bdf1478d772e19bf8a567b654e49119"
+        },
+        "R59": {
+          "left": "5cf7dbf519b373f5831885b3e5da3b9f21a1a45ee6b0ec88bff7364ebba0dbd0",
+          "center": "0d780421d0e190664bcad9ff81d04ce32a5134153e5b4d1c53a98d34c960435c",
+          "right": "e6b29b1faa0ff19245fcc53570b582a4c5469dfa477e4e82801b980439b06dd0",
+          "error": "f13fb886b9b213141ea6fe76b3f75919878ed57e8d4c12e0f08ea76ce63d8850"
+        },
+        "R60": {
+          "left": "6163fc2a9cb373dbe3925593a3343087fdca2ead79683e6ee40d0dca376adab5",
+          "center": "1d44bd9029a6d63281526ccd70b457c6a39de31a1de1d3f0b0e78f4f41b2645d",
+          "right": "d6dd2051ade38c85d566d3a95839718384d5906cf6f433ca1af1a608ea3b4a71",
+          "error": "af3f342ee8c4c12062366eaf7d0baf78b7dc6021b4a44ff958231e2ec82725e2"
+        },
+        "R61": {
+          "left": "f21790f1b2e2106478cfb519391d9be8493569d66ff3eff329a5f8f6581f1985",
+          "center": "99818fc3396d6d2cf915ed9fe3fe4039e3b2d4e0737cd7ae30ac74ee76220ae0",
+          "right": "25e90aae84f3dcc074da987a7698d264613c289f0af930260e145994585d1dad",
+          "error": "67e6620c4a1a13fa06748886c1edb3aebfdd682837bd7645425ae132c1657df2"
+        },
+        "R62": {
+          "left": "670bf1b0d3904706f8b19d80db5b0c48ebf35a9c55344a4b0a8075731a296e24",
+          "center": "f1fa515b8cb207b281aa35f959f3167ddb8c4b354e769e34cf02611454b066f1",
+          "right": "ab087cdbb92cc9432004a3607f629cd9eb88910f83f6545db781b1e02a6b364a",
+          "error": "deecc5107e08d68698603893d05a13935d37d5e6193a5a610df00bdf46153985"
+        },
+        "R63": {
+          "left": "384375f256816346b59b24acb7e5339ca063d0ddd3b5ab379e7552aab3ed9b1a",
+          "center": "5b7e2ffa2e62584a5eb71521dfadfc9db802b18ccb6281c621fa837190875088",
+          "right": "cc27b8e44812753096553d71f65e6fffbde47d72f1be771f8fb04fe6a8b517e9",
+          "error": "0de42619793419cfd9961967743d017f1f44f25ff2c8d68da29a75416767f97d"
+        },
+        "R64": {
+          "left": "24eb2864e33738756c4502e0e0c5ab7350dd4b657ad60a04210547302a90bbde",
+          "center": "967c66f0f576dc64b3a61835cbb9a8d3f108b841848cd3e51b9a89c524d2ec63",
+          "right": "4c7110318150f857dc2637bb14bb7a70145b916b9363b28d60beb5f61feaac92",
+          "error": "14c45702adfbd10d7c46d120383b2ba7ce3e62f1fb031d4aa3de23df28c12898"
+        },
+        "R65": {
+          "left": "a60dc2a493cc082445d8b6986e2e16acd6bdb340d31a81014fe677de6af14c25",
+          "center": "db731592eab3d92fcd7a62d56094a2aa5bfa2a25c0e3360376657d544b8d991b",
+          "right": "888e1cee6c5082bf9ed03b3a55e39526d2d6e88a2a7529c99a36bde9b85c04df",
+          "error": "0b3b8712aecc3a8172721f73ad9849e36a9120543fc310286e7620d712779d2f"
+        },
+        "R66": {
+          "left": "53de8084f7f34bfab7adf4630bdd2bdb2649cd1a2f5ba7074b8a9dc1067075dd",
+          "center": "112c4e16cdd003a59451386655e8666422ee608d94b6a11620200bad647842ee",
+          "right": "d8af23f3c218e8bf70c756b3932080ab0201b2130ab15c7164b5d794f3a29767",
+          "error": "f9a479070d31181c5e089ee9339595f9db60451c549be42b7acf8be2e7be92e6"
+        },
+        "R67": {
+          "left": "f98c4d5b17564f1970da56043c6068e63b1bb80389573e145724164abf121ca5",
+          "center": "fcc70fe0ec3a59e8a676bea12227b3c3d44a6e1fd981fa11c006d665579aa11a",
+          "right": "f2b502b68353493e44a0ea29b2c5101a3a36a392545fcdd393cb1394940c6792",
+          "error": "475ea1806a5b1a6d8c8c6deb2daa3c721c1f6ef812123bb854cb7229e7194b35"
+        },
+        "R68": {
+          "left": "86226bf594de58d1aef70993e988d071729be415ff3d9bed3882311f27c0c801",
+          "center": "7c20a8100e02b8c644daf52cf6c4bc471bbecf038de44bcdc2b7fc4ca757a6d1",
+          "right": "be83b178e44bff10839a5e80cf6e6d909f23742c2180bfd441cae1803a0bed6f",
+          "error": "54c3d290e1ff08e88d8b92a02b25403c7aa82c28d3b4f98e3ee718a9c3de6dee"
+        },
+        "R69": {
+          "left": "28075cb17a26e162df235e4dd9f78736b04b9711a9271474459488d564e5c193",
+          "center": "0f14752a223c4540048060c28fca0ea9e29e7d8a8ba7355675aa6e2561651ba6",
+          "right": "188b6762628037971d49ee5642f9f9b8858da8682831e5a7384d3945d7438e79",
+          "error": "d67ba4271c707131994d9f99ab0f256f9dddbf5a0ef2d450f73e0ae51f31e0e3"
+        },
+        "R70": {
+          "left": "b17bf176e56b92e23b9baa80f83fa1d4f03e8cd3f7af80118ded72f64cc8351e",
+          "center": "09f9ecb75eb7a045a685c9c25ce2790f6a252a53af9e3bb52e82727d46fcc1f1",
+          "right": "c75502aaa3b79740a1123a7eef124079400faddd817ef7ea788eff52a7935fd1",
+          "error": "4144c985fb497f259db900adb5f0bda19753c8f8332bba53da704b58aa3655fa"
+        }
+      },
+      "doorPassagesWithExactArrival": 204,
+      "lockedDoorAttempts": 144,
+      "openHatchPassages": 32,
+      "normalizedSideRoomDepth": [
+        "R52 → R40",
+        "R53 → R42"
+      ],
+      "arrivalScope": "Les deux arrivées en mode SIDE utilisent la profondeur 125 de EarthEngine.enter. Les autres passages reprennent les deux coordonnées du portail.",
+      "doors": [
+        {
+          "start": "R01",
+          "to": "R02",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R02"
+        },
+        {
+          "start": "R01",
+          "to": "R34",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R34"
+        },
+        {
+          "start": "R02",
+          "to": "R01",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            1735,
+            125
+          ],
+          "arrival": [
+            1735,
+            125
+          ],
+          "locked": false,
+          "result": "R01"
+        },
+        {
+          "start": "R02",
+          "to": "R03",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": true,
+          "result": "R02"
+        },
+        {
+          "start": "R02",
+          "to": "R03",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R03"
+        },
+        {
+          "start": "R02",
+          "to": "R04",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": true,
+          "result": "R02"
+        },
+        {
+          "start": "R02",
+          "to": "R04",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R04"
+        },
+        {
+          "start": "R02",
+          "to": "R33",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R33"
+        },
+        {
+          "start": "R02",
+          "to": "R49",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": "R02|R49",
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": true,
+          "result": "R02"
+        },
+        {
+          "start": "R02",
+          "to": "R49",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": "R02|R49",
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R49"
+        },
+        {
+          "start": "R02",
+          "to": "R57",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": null,
+          "portal": [
+            990,
+            95
+          ],
+          "arrival": [
+            990,
+            95
+          ],
+          "locked": true,
+          "result": "R02"
+        },
+        {
+          "start": "R02",
+          "to": "R57",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": null,
+          "portal": [
+            990,
+            95
+          ],
+          "arrival": [
+            990,
+            95
+          ],
+          "locked": false,
+          "result": "R57"
+        },
+        {
+          "start": "R02",
+          "to": "R66",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": null,
+          "portal": [
+            1090,
+            95
+          ],
+          "arrival": [
+            1090,
+            95
+          ],
+          "locked": true,
+          "result": "R02"
+        },
+        {
+          "start": "R02",
+          "to": "R66",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": null,
+          "portal": [
+            1090,
+            95
+          ],
+          "arrival": [
+            1090,
+            95
+          ],
+          "locked": false,
+          "result": "R66"
+        },
+        {
+          "start": "R03",
+          "to": "R02",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": null,
+          "portal": [
+            2095,
+            125
+          ],
+          "arrival": [
+            2095,
+            125
+          ],
+          "locked": true,
+          "result": "R03"
+        },
+        {
+          "start": "R03",
+          "to": "R02",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": null,
+          "portal": [
+            2095,
+            125
+          ],
+          "arrival": [
+            2095,
+            125
+          ],
+          "locked": false,
+          "result": "R02"
+        },
+        {
+          "start": "R03",
+          "to": "R04",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            1735,
+            125
+          ],
+          "arrival": [
+            1735,
+            125
+          ],
+          "locked": false,
+          "result": "R04"
+        },
+        {
+          "start": "R03",
+          "to": "R33",
+          "goals": [
+            "AE-33"
+          ],
+          "hatch": null,
+          "portal": [
+            1595,
+            125
+          ],
+          "arrival": [
+            1595,
+            125
+          ],
+          "locked": true,
+          "result": "R03"
+        },
+        {
+          "start": "R03",
+          "to": "R33",
+          "goals": [
+            "AE-33"
+          ],
+          "hatch": null,
+          "portal": [
+            1595,
+            125
+          ],
+          "arrival": [
+            1595,
+            125
+          ],
+          "locked": false,
+          "result": "R33"
+        },
+        {
+          "start": "R04",
+          "to": "R02",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": null,
+          "portal": [
+            950,
+            95
+          ],
+          "arrival": [
+            950,
+            95
+          ],
+          "locked": true,
+          "result": "R04"
+        },
+        {
+          "start": "R04",
+          "to": "R02",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": null,
+          "portal": [
+            950,
+            95
+          ],
+          "arrival": [
+            950,
+            95
+          ],
+          "locked": false,
+          "result": "R02"
+        },
+        {
+          "start": "R04",
+          "to": "R03",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            2375,
+            125
+          ],
+          "arrival": [
+            2375,
+            125
+          ],
+          "locked": false,
+          "result": "R03"
+        },
+        {
+          "start": "R04",
+          "to": "R34",
+          "goals": [
+            "AE-34"
+          ],
+          "hatch": null,
+          "portal": [
+            1415,
+            125
+          ],
+          "arrival": [
+            1415,
+            125
+          ],
+          "locked": true,
+          "result": "R04"
+        },
+        {
+          "start": "R04",
+          "to": "R34",
+          "goals": [
+            "AE-34"
+          ],
+          "hatch": null,
+          "portal": [
+            1415,
+            125
+          ],
+          "arrival": [
+            1415,
+            125
+          ],
+          "locked": false,
+          "result": "R34"
+        },
+        {
+          "start": "R04",
+          "to": "R58",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": null,
+          "portal": [
+            650,
+            95
+          ],
+          "arrival": [
+            650,
+            95
+          ],
+          "locked": true,
+          "result": "R04"
+        },
+        {
+          "start": "R04",
+          "to": "R58",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": null,
+          "portal": [
+            650,
+            95
+          ],
+          "arrival": [
+            650,
+            95
+          ],
+          "locked": false,
+          "result": "R58"
+        },
+        {
+          "start": "R04",
+          "to": "R68",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": null,
+          "portal": [
+            630,
+            95
+          ],
+          "arrival": [
+            630,
+            95
+          ],
+          "locked": true,
+          "result": "R04"
+        },
+        {
+          "start": "R04",
+          "to": "R68",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": null,
+          "portal": [
+            630,
+            95
+          ],
+          "arrival": [
+            630,
+            95
+          ],
+          "locked": false,
+          "result": "R68"
+        },
+        {
+          "start": "R05",
+          "to": "R06",
+          "goals": [
+            "AE-05"
+          ],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": true,
+          "result": "R05"
+        },
+        {
+          "start": "R05",
+          "to": "R06",
+          "goals": [
+            "AE-05"
+          ],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R06"
+        },
+        {
+          "start": "R05",
+          "to": "R35",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R35"
+        },
+        {
+          "start": "R06",
+          "to": "R05",
+          "goals": [
+            "AE-05"
+          ],
+          "hatch": null,
+          "portal": [
+            2575,
+            125
+          ],
+          "arrival": [
+            2575,
+            125
+          ],
+          "locked": true,
+          "result": "R06"
+        },
+        {
+          "start": "R06",
+          "to": "R05",
+          "goals": [
+            "AE-05"
+          ],
+          "hatch": null,
+          "portal": [
+            2575,
+            125
+          ],
+          "arrival": [
+            2575,
+            125
+          ],
+          "locked": false,
+          "result": "R05"
+        },
+        {
+          "start": "R06",
+          "to": "R07",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R07"
+        },
+        {
+          "start": "R06",
+          "to": "R08",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R08"
+        },
+        {
+          "start": "R06",
+          "to": "R36",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R36"
+        },
+        {
+          "start": "R06",
+          "to": "R50",
+          "goals": [
+            "AE-06"
+          ],
+          "hatch": "R06|R50",
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": true,
+          "result": "R06"
+        },
+        {
+          "start": "R06",
+          "to": "R50",
+          "goals": [
+            "AE-06"
+          ],
+          "hatch": "R06|R50",
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R50"
+        },
+        {
+          "start": "R07",
+          "to": "R06",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            2215,
+            125
+          ],
+          "arrival": [
+            2215,
+            125
+          ],
+          "locked": false,
+          "result": "R06"
+        },
+        {
+          "start": "R07",
+          "to": "R08",
+          "goals": [
+            "AE-07"
+          ],
+          "hatch": null,
+          "portal": [
+            1895,
+            125
+          ],
+          "arrival": [
+            1895,
+            125
+          ],
+          "locked": true,
+          "result": "R07"
+        },
+        {
+          "start": "R07",
+          "to": "R08",
+          "goals": [
+            "AE-07"
+          ],
+          "hatch": null,
+          "portal": [
+            1895,
+            125
+          ],
+          "arrival": [
+            1895,
+            125
+          ],
+          "locked": false,
+          "result": "R08"
+        },
+        {
+          "start": "R07",
+          "to": "R35",
+          "goals": [
+            "AE-35"
+          ],
+          "hatch": null,
+          "portal": [
+            1735,
+            125
+          ],
+          "arrival": [
+            1735,
+            125
+          ],
+          "locked": true,
+          "result": "R07"
+        },
+        {
+          "start": "R07",
+          "to": "R35",
+          "goals": [
+            "AE-35"
+          ],
+          "hatch": null,
+          "portal": [
+            1735,
+            125
+          ],
+          "arrival": [
+            1735,
+            125
+          ],
+          "locked": false,
+          "result": "R35"
+        },
+        {
+          "start": "R08",
+          "to": "R06",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            1015,
+            25
+          ],
+          "arrival": [
+            1015,
+            25
+          ],
+          "locked": false,
+          "result": "R06"
+        },
+        {
+          "start": "R08",
+          "to": "R07",
+          "goals": [
+            "AE-07"
+          ],
+          "hatch": null,
+          "portal": [
+            2335,
+            125
+          ],
+          "arrival": [
+            2335,
+            125
+          ],
+          "locked": true,
+          "result": "R08"
+        },
+        {
+          "start": "R08",
+          "to": "R07",
+          "goals": [
+            "AE-07"
+          ],
+          "hatch": null,
+          "portal": [
+            2335,
+            125
+          ],
+          "arrival": [
+            2335,
+            125
+          ],
+          "locked": false,
+          "result": "R07"
+        },
+        {
+          "start": "R08",
+          "to": "R36",
+          "goals": [
+            "AE-36"
+          ],
+          "hatch": null,
+          "portal": [
+            1835,
+            125
+          ],
+          "arrival": [
+            1835,
+            125
+          ],
+          "locked": true,
+          "result": "R08"
+        },
+        {
+          "start": "R08",
+          "to": "R36",
+          "goals": [
+            "AE-36"
+          ],
+          "hatch": null,
+          "portal": [
+            1835,
+            125
+          ],
+          "arrival": [
+            1835,
+            125
+          ],
+          "locked": false,
+          "result": "R36"
+        },
+        {
+          "start": "R09",
+          "to": "R10",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R10"
+        },
+        {
+          "start": "R09",
+          "to": "R37",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R37"
+        },
+        {
+          "start": "R10",
+          "to": "R09",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            2135,
+            125
+          ],
+          "arrival": [
+            2135,
+            125
+          ],
+          "locked": false,
+          "result": "R09"
+        },
+        {
+          "start": "R10",
+          "to": "R11",
+          "goals": [
+            "AE-10"
+          ],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": true,
+          "result": "R10"
+        },
+        {
+          "start": "R10",
+          "to": "R11",
+          "goals": [
+            "AE-10"
+          ],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R11"
+        },
+        {
+          "start": "R10",
+          "to": "R12",
+          "goals": [
+            "AE-10"
+          ],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": true,
+          "result": "R10"
+        },
+        {
+          "start": "R10",
+          "to": "R12",
+          "goals": [
+            "AE-10"
+          ],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R12"
+        },
+        {
+          "start": "R10",
+          "to": "R38",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R38"
+        },
+        {
+          "start": "R10",
+          "to": "R51",
+          "goals": [
+            "AE-10"
+          ],
+          "hatch": "R10|R51",
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": true,
+          "result": "R10"
+        },
+        {
+          "start": "R10",
+          "to": "R51",
+          "goals": [
+            "AE-10"
+          ],
+          "hatch": "R10|R51",
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R51"
+        },
+        {
+          "start": "R11",
+          "to": "R10",
+          "goals": [
+            "AE-10"
+          ],
+          "hatch": null,
+          "portal": [
+            2375,
+            125
+          ],
+          "arrival": [
+            2375,
+            125
+          ],
+          "locked": true,
+          "result": "R11"
+        },
+        {
+          "start": "R11",
+          "to": "R10",
+          "goals": [
+            "AE-10"
+          ],
+          "hatch": null,
+          "portal": [
+            2375,
+            125
+          ],
+          "arrival": [
+            2375,
+            125
+          ],
+          "locked": false,
+          "result": "R10"
+        },
+        {
+          "start": "R11",
+          "to": "R12",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            2335,
+            125
+          ],
+          "arrival": [
+            2335,
+            125
+          ],
+          "locked": false,
+          "result": "R12"
+        },
+        {
+          "start": "R11",
+          "to": "R37",
+          "goals": [
+            "AE-37"
+          ],
+          "hatch": null,
+          "portal": [
+            1455,
+            125
+          ],
+          "arrival": [
+            1455,
+            125
+          ],
+          "locked": true,
+          "result": "R11"
+        },
+        {
+          "start": "R11",
+          "to": "R37",
+          "goals": [
+            "AE-37"
+          ],
+          "hatch": null,
+          "portal": [
+            1455,
+            125
+          ],
+          "arrival": [
+            1455,
+            125
+          ],
+          "locked": false,
+          "result": "R37"
+        },
+        {
+          "start": "R12",
+          "to": "R10",
+          "goals": [
+            "AE-10"
+          ],
+          "hatch": null,
+          "portal": [
+            950,
+            95
+          ],
+          "arrival": [
+            950,
+            95
+          ],
+          "locked": true,
+          "result": "R12"
+        },
+        {
+          "start": "R12",
+          "to": "R10",
+          "goals": [
+            "AE-10"
+          ],
+          "hatch": null,
+          "portal": [
+            950,
+            95
+          ],
+          "arrival": [
+            950,
+            95
+          ],
+          "locked": false,
+          "result": "R10"
+        },
+        {
+          "start": "R12",
+          "to": "R11",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            1735,
+            125
+          ],
+          "arrival": [
+            1735,
+            125
+          ],
+          "locked": false,
+          "result": "R11"
+        },
+        {
+          "start": "R12",
+          "to": "R38",
+          "goals": [
+            "AE-38"
+          ],
+          "hatch": null,
+          "portal": [
+            1635,
+            125
+          ],
+          "arrival": [
+            1635,
+            125
+          ],
+          "locked": true,
+          "result": "R12"
+        },
+        {
+          "start": "R12",
+          "to": "R38",
+          "goals": [
+            "AE-38"
+          ],
+          "hatch": null,
+          "portal": [
+            1635,
+            125
+          ],
+          "arrival": [
+            1635,
+            125
+          ],
+          "locked": false,
+          "result": "R38"
+        },
+        {
+          "start": "R13",
+          "to": "R14",
+          "goals": [
+            "AE-13"
+          ],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": true,
+          "result": "R13"
+        },
+        {
+          "start": "R13",
+          "to": "R14",
+          "goals": [
+            "AE-13"
+          ],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R14"
+        },
+        {
+          "start": "R13",
+          "to": "R39",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R39"
+        },
+        {
+          "start": "R13",
+          "to": "R69",
+          "goals": [
+            "AE-13"
+          ],
+          "hatch": null,
+          "portal": [
+            1090,
+            95
+          ],
+          "arrival": [
+            1090,
+            95
+          ],
+          "locked": true,
+          "result": "R13"
+        },
+        {
+          "start": "R13",
+          "to": "R69",
+          "goals": [
+            "AE-13"
+          ],
+          "hatch": null,
+          "portal": [
+            1090,
+            95
+          ],
+          "arrival": [
+            1090,
+            95
+          ],
+          "locked": false,
+          "result": "R69"
+        },
+        {
+          "start": "R14",
+          "to": "R13",
+          "goals": [
+            "AE-13"
+          ],
+          "hatch": null,
+          "portal": [
+            2375,
+            125
+          ],
+          "arrival": [
+            2375,
+            125
+          ],
+          "locked": true,
+          "result": "R14"
+        },
+        {
+          "start": "R14",
+          "to": "R13",
+          "goals": [
+            "AE-13"
+          ],
+          "hatch": null,
+          "portal": [
+            2375,
+            125
+          ],
+          "arrival": [
+            2375,
+            125
+          ],
+          "locked": false,
+          "result": "R13"
+        },
+        {
+          "start": "R14",
+          "to": "R15",
+          "goals": [
+            "AE-14"
+          ],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": true,
+          "result": "R14"
+        },
+        {
+          "start": "R14",
+          "to": "R15",
+          "goals": [
+            "AE-14"
+          ],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R15"
+        },
+        {
+          "start": "R14",
+          "to": "R16",
+          "goals": [
+            "AE-14"
+          ],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": true,
+          "result": "R14"
+        },
+        {
+          "start": "R14",
+          "to": "R16",
+          "goals": [
+            "AE-14"
+          ],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R16"
+        },
+        {
+          "start": "R14",
+          "to": "R40",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R40"
+        },
+        {
+          "start": "R14",
+          "to": "R52",
+          "goals": [
+            "AE-14"
+          ],
+          "hatch": "R14|R52",
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": true,
+          "result": "R14"
+        },
+        {
+          "start": "R14",
+          "to": "R52",
+          "goals": [
+            "AE-14"
+          ],
+          "hatch": "R14|R52",
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R52"
+        },
+        {
+          "start": "R14",
+          "to": "R69",
+          "goals": [
+            "AE-13"
+          ],
+          "hatch": null,
+          "portal": [
+            1430,
+            95
+          ],
+          "arrival": [
+            1430,
+            95
+          ],
+          "locked": true,
+          "result": "R14"
+        },
+        {
+          "start": "R14",
+          "to": "R69",
+          "goals": [
+            "AE-13"
+          ],
+          "hatch": null,
+          "portal": [
+            1430,
+            95
+          ],
+          "arrival": [
+            1430,
+            95
+          ],
+          "locked": false,
+          "result": "R69"
+        },
+        {
+          "start": "R14",
+          "to": "R70",
+          "goals": [
+            "AE-14"
+          ],
+          "hatch": null,
+          "portal": [
+            1430,
+            95
+          ],
+          "arrival": [
+            1430,
+            95
+          ],
+          "locked": true,
+          "result": "R14"
+        },
+        {
+          "start": "R14",
+          "to": "R70",
+          "goals": [
+            "AE-14"
+          ],
+          "hatch": null,
+          "portal": [
+            1430,
+            95
+          ],
+          "arrival": [
+            1430,
+            95
+          ],
+          "locked": false,
+          "result": "R70"
+        },
+        {
+          "start": "R15",
+          "to": "R14",
+          "goals": [
+            "AE-14"
+          ],
+          "hatch": null,
+          "portal": [
+            2255,
+            125
+          ],
+          "arrival": [
+            2255,
+            125
+          ],
+          "locked": true,
+          "result": "R15"
+        },
+        {
+          "start": "R15",
+          "to": "R14",
+          "goals": [
+            "AE-14"
+          ],
+          "hatch": null,
+          "portal": [
+            2255,
+            125
+          ],
+          "arrival": [
+            2255,
+            125
+          ],
+          "locked": false,
+          "result": "R14"
+        },
+        {
+          "start": "R15",
+          "to": "R16",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            2255,
+            125
+          ],
+          "arrival": [
+            2255,
+            125
+          ],
+          "locked": false,
+          "result": "R16"
+        },
+        {
+          "start": "R15",
+          "to": "R39",
+          "goals": [
+            "AE-39"
+          ],
+          "hatch": null,
+          "portal": [
+            1755,
+            125
+          ],
+          "arrival": [
+            1755,
+            125
+          ],
+          "locked": true,
+          "result": "R15"
+        },
+        {
+          "start": "R15",
+          "to": "R39",
+          "goals": [
+            "AE-39"
+          ],
+          "hatch": null,
+          "portal": [
+            1755,
+            125
+          ],
+          "arrival": [
+            1755,
+            125
+          ],
+          "locked": false,
+          "result": "R39"
+        },
+        {
+          "start": "R16",
+          "to": "R14",
+          "goals": [
+            "AE-14"
+          ],
+          "hatch": null,
+          "portal": [
+            950,
+            95
+          ],
+          "arrival": [
+            950,
+            95
+          ],
+          "locked": true,
+          "result": "R16"
+        },
+        {
+          "start": "R16",
+          "to": "R14",
+          "goals": [
+            "AE-14"
+          ],
+          "hatch": null,
+          "portal": [
+            950,
+            95
+          ],
+          "arrival": [
+            950,
+            95
+          ],
+          "locked": false,
+          "result": "R14"
+        },
+        {
+          "start": "R16",
+          "to": "R15",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            1775,
+            125
+          ],
+          "arrival": [
+            1775,
+            125
+          ],
+          "locked": false,
+          "result": "R15"
+        },
+        {
+          "start": "R16",
+          "to": "R40",
+          "goals": [
+            "AE-40"
+          ],
+          "hatch": null,
+          "portal": [
+            1415,
+            125
+          ],
+          "arrival": [
+            1415,
+            125
+          ],
+          "locked": true,
+          "result": "R16"
+        },
+        {
+          "start": "R16",
+          "to": "R40",
+          "goals": [
+            "AE-40"
+          ],
+          "hatch": null,
+          "portal": [
+            1415,
+            125
+          ],
+          "arrival": [
+            1415,
+            125
+          ],
+          "locked": false,
+          "result": "R40"
+        },
+        {
+          "start": "R16",
+          "to": "R70",
+          "goals": [
+            "AE-14"
+          ],
+          "hatch": null,
+          "portal": [
+            1090,
+            95
+          ],
+          "arrival": [
+            1090,
+            95
+          ],
+          "locked": true,
+          "result": "R16"
+        },
+        {
+          "start": "R16",
+          "to": "R70",
+          "goals": [
+            "AE-14"
+          ],
+          "hatch": null,
+          "portal": [
+            1090,
+            95
+          ],
+          "arrival": [
+            1090,
+            95
+          ],
+          "locked": false,
+          "result": "R70"
+        },
+        {
+          "start": "R17",
+          "to": "R18",
+          "goals": [
+            "AE-17"
+          ],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": true,
+          "result": "R17"
+        },
+        {
+          "start": "R17",
+          "to": "R18",
+          "goals": [
+            "AE-17"
+          ],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R18"
+        },
+        {
+          "start": "R17",
+          "to": "R41",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R41"
+        },
+        {
+          "start": "R17",
+          "to": "R63",
+          "goals": [
+            "AE-17"
+          ],
+          "hatch": null,
+          "portal": [
+            1090,
+            95
+          ],
+          "arrival": [
+            1090,
+            95
+          ],
+          "locked": true,
+          "result": "R17"
+        },
+        {
+          "start": "R17",
+          "to": "R63",
+          "goals": [
+            "AE-17"
+          ],
+          "hatch": null,
+          "portal": [
+            1090,
+            95
+          ],
+          "arrival": [
+            1090,
+            95
+          ],
+          "locked": false,
+          "result": "R63"
+        },
+        {
+          "start": "R18",
+          "to": "R17",
+          "goals": [
+            "AE-17"
+          ],
+          "hatch": null,
+          "portal": [
+            1975,
+            125
+          ],
+          "arrival": [
+            1975,
+            125
+          ],
+          "locked": true,
+          "result": "R18"
+        },
+        {
+          "start": "R18",
+          "to": "R17",
+          "goals": [
+            "AE-17"
+          ],
+          "hatch": null,
+          "portal": [
+            1975,
+            125
+          ],
+          "arrival": [
+            1975,
+            125
+          ],
+          "locked": false,
+          "result": "R17"
+        },
+        {
+          "start": "R18",
+          "to": "R19",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R19"
+        },
+        {
+          "start": "R18",
+          "to": "R20",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R20"
+        },
+        {
+          "start": "R18",
+          "to": "R42",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R42"
+        },
+        {
+          "start": "R18",
+          "to": "R53",
+          "goals": [
+            "AE-18"
+          ],
+          "hatch": "R18|R53",
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": true,
+          "result": "R18"
+        },
+        {
+          "start": "R18",
+          "to": "R53",
+          "goals": [
+            "AE-18"
+          ],
+          "hatch": "R18|R53",
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R53"
+        },
+        {
+          "start": "R18",
+          "to": "R65",
+          "goals": [
+            "AE-18"
+          ],
+          "hatch": null,
+          "portal": [
+            1090,
+            95
+          ],
+          "arrival": [
+            1090,
+            95
+          ],
+          "locked": true,
+          "result": "R18"
+        },
+        {
+          "start": "R18",
+          "to": "R65",
+          "goals": [
+            "AE-18"
+          ],
+          "hatch": null,
+          "portal": [
+            1090,
+            95
+          ],
+          "arrival": [
+            1090,
+            95
+          ],
+          "locked": false,
+          "result": "R65"
+        },
+        {
+          "start": "R19",
+          "to": "R18",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            2455,
+            125
+          ],
+          "arrival": [
+            2455,
+            125
+          ],
+          "locked": false,
+          "result": "R18"
+        },
+        {
+          "start": "R19",
+          "to": "R20",
+          "goals": [
+            "AE-19"
+          ],
+          "hatch": null,
+          "portal": [
+            1855,
+            125
+          ],
+          "arrival": [
+            1855,
+            125
+          ],
+          "locked": true,
+          "result": "R19"
+        },
+        {
+          "start": "R19",
+          "to": "R20",
+          "goals": [
+            "AE-19"
+          ],
+          "hatch": null,
+          "portal": [
+            1855,
+            125
+          ],
+          "arrival": [
+            1855,
+            125
+          ],
+          "locked": false,
+          "result": "R20"
+        },
+        {
+          "start": "R19",
+          "to": "R41",
+          "goals": [
+            "AE-41"
+          ],
+          "hatch": null,
+          "portal": [
+            1555,
+            125
+          ],
+          "arrival": [
+            1555,
+            125
+          ],
+          "locked": true,
+          "result": "R19"
+        },
+        {
+          "start": "R19",
+          "to": "R41",
+          "goals": [
+            "AE-41"
+          ],
+          "hatch": null,
+          "portal": [
+            1555,
+            125
+          ],
+          "arrival": [
+            1555,
+            125
+          ],
+          "locked": false,
+          "result": "R41"
+        },
+        {
+          "start": "R19",
+          "to": "R59",
+          "goals": [
+            "AE-17",
+            "AE-18"
+          ],
+          "hatch": null,
+          "portal": [
+            990,
+            95
+          ],
+          "arrival": [
+            990,
+            95
+          ],
+          "locked": true,
+          "result": "R19"
+        },
+        {
+          "start": "R19",
+          "to": "R59",
+          "goals": [
+            "AE-17",
+            "AE-18"
+          ],
+          "hatch": null,
+          "portal": [
+            990,
+            95
+          ],
+          "arrival": [
+            990,
+            95
+          ],
+          "locked": false,
+          "result": "R59"
+        },
+        {
+          "start": "R19",
+          "to": "R64",
+          "goals": [
+            "AE-18"
+          ],
+          "hatch": null,
+          "portal": [
+            1430,
+            95
+          ],
+          "arrival": [
+            1430,
+            95
+          ],
+          "locked": true,
+          "result": "R19"
+        },
+        {
+          "start": "R19",
+          "to": "R64",
+          "goals": [
+            "AE-18"
+          ],
+          "hatch": null,
+          "portal": [
+            1430,
+            95
+          ],
+          "arrival": [
+            1430,
+            95
+          ],
+          "locked": false,
+          "result": "R64"
+        },
+        {
+          "start": "R19",
+          "to": "R65",
+          "goals": [
+            "AE-18"
+          ],
+          "hatch": null,
+          "portal": [
+            1430,
+            95
+          ],
+          "arrival": [
+            1430,
+            95
+          ],
+          "locked": true,
+          "result": "R19"
+        },
+        {
+          "start": "R19",
+          "to": "R65",
+          "goals": [
+            "AE-18"
+          ],
+          "hatch": null,
+          "portal": [
+            1430,
+            95
+          ],
+          "arrival": [
+            1430,
+            95
+          ],
+          "locked": false,
+          "result": "R65"
+        },
+        {
+          "start": "R20",
+          "to": "R18",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            950,
+            95
+          ],
+          "arrival": [
+            950,
+            95
+          ],
+          "locked": false,
+          "result": "R18"
+        },
+        {
+          "start": "R20",
+          "to": "R19",
+          "goals": [
+            "AE-19"
+          ],
+          "hatch": null,
+          "portal": [
+            2255,
+            125
+          ],
+          "arrival": [
+            2255,
+            125
+          ],
+          "locked": true,
+          "result": "R20"
+        },
+        {
+          "start": "R20",
+          "to": "R19",
+          "goals": [
+            "AE-19"
+          ],
+          "hatch": null,
+          "portal": [
+            2255,
+            125
+          ],
+          "arrival": [
+            2255,
+            125
+          ],
+          "locked": false,
+          "result": "R19"
+        },
+        {
+          "start": "R20",
+          "to": "R42",
+          "goals": [
+            "AE-42"
+          ],
+          "hatch": null,
+          "portal": [
+            1995,
+            125
+          ],
+          "arrival": [
+            1995,
+            125
+          ],
+          "locked": true,
+          "result": "R20"
+        },
+        {
+          "start": "R20",
+          "to": "R42",
+          "goals": [
+            "AE-42"
+          ],
+          "hatch": null,
+          "portal": [
+            1995,
+            125
+          ],
+          "arrival": [
+            1995,
+            125
+          ],
+          "locked": false,
+          "result": "R42"
+        },
+        {
+          "start": "R21",
+          "to": "R22",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R22"
+        },
+        {
+          "start": "R21",
+          "to": "R43",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R43"
+        },
+        {
+          "start": "R22",
+          "to": "R21",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            2415,
+            125
+          ],
+          "arrival": [
+            2415,
+            125
+          ],
+          "locked": false,
+          "result": "R21"
+        },
+        {
+          "start": "R22",
+          "to": "R23",
+          "goals": [
+            "AE-22"
+          ],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": true,
+          "result": "R22"
+        },
+        {
+          "start": "R22",
+          "to": "R23",
+          "goals": [
+            "AE-22"
+          ],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R23"
+        },
+        {
+          "start": "R22",
+          "to": "R24",
+          "goals": [
+            "AE-22"
+          ],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": true,
+          "result": "R22"
+        },
+        {
+          "start": "R22",
+          "to": "R24",
+          "goals": [
+            "AE-22"
+          ],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R24"
+        },
+        {
+          "start": "R22",
+          "to": "R44",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R44"
+        },
+        {
+          "start": "R22",
+          "to": "R54",
+          "goals": [
+            "AE-22"
+          ],
+          "hatch": "R22|R54",
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": true,
+          "result": "R22"
+        },
+        {
+          "start": "R22",
+          "to": "R54",
+          "goals": [
+            "AE-22"
+          ],
+          "hatch": "R22|R54",
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R54"
+        },
+        {
+          "start": "R23",
+          "to": "R22",
+          "goals": [
+            "AE-22"
+          ],
+          "hatch": null,
+          "portal": [
+            2015,
+            125
+          ],
+          "arrival": [
+            2015,
+            125
+          ],
+          "locked": true,
+          "result": "R23"
+        },
+        {
+          "start": "R23",
+          "to": "R22",
+          "goals": [
+            "AE-22"
+          ],
+          "hatch": null,
+          "portal": [
+            2015,
+            125
+          ],
+          "arrival": [
+            2015,
+            125
+          ],
+          "locked": false,
+          "result": "R22"
+        },
+        {
+          "start": "R23",
+          "to": "R24",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            2095,
+            125
+          ],
+          "arrival": [
+            2095,
+            125
+          ],
+          "locked": false,
+          "result": "R24"
+        },
+        {
+          "start": "R23",
+          "to": "R43",
+          "goals": [
+            "AE-43"
+          ],
+          "hatch": null,
+          "portal": [
+            1615,
+            125
+          ],
+          "arrival": [
+            1615,
+            125
+          ],
+          "locked": true,
+          "result": "R23"
+        },
+        {
+          "start": "R23",
+          "to": "R43",
+          "goals": [
+            "AE-43"
+          ],
+          "hatch": null,
+          "portal": [
+            1615,
+            125
+          ],
+          "arrival": [
+            1615,
+            125
+          ],
+          "locked": false,
+          "result": "R43"
+        },
+        {
+          "start": "R24",
+          "to": "R22",
+          "goals": [
+            "AE-22"
+          ],
+          "hatch": null,
+          "portal": [
+            950,
+            95
+          ],
+          "arrival": [
+            950,
+            95
+          ],
+          "locked": true,
+          "result": "R24"
+        },
+        {
+          "start": "R24",
+          "to": "R22",
+          "goals": [
+            "AE-22"
+          ],
+          "hatch": null,
+          "portal": [
+            950,
+            95
+          ],
+          "arrival": [
+            950,
+            95
+          ],
+          "locked": false,
+          "result": "R22"
+        },
+        {
+          "start": "R24",
+          "to": "R23",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            2455,
+            125
+          ],
+          "arrival": [
+            2455,
+            125
+          ],
+          "locked": false,
+          "result": "R23"
+        },
+        {
+          "start": "R24",
+          "to": "R44",
+          "goals": [
+            "AE-44"
+          ],
+          "hatch": null,
+          "portal": [
+            1775,
+            125
+          ],
+          "arrival": [
+            1775,
+            125
+          ],
+          "locked": true,
+          "result": "R24"
+        },
+        {
+          "start": "R24",
+          "to": "R44",
+          "goals": [
+            "AE-44"
+          ],
+          "hatch": null,
+          "portal": [
+            1775,
+            125
+          ],
+          "arrival": [
+            1775,
+            125
+          ],
+          "locked": false,
+          "result": "R44"
+        },
+        {
+          "start": "R25",
+          "to": "R26",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R26"
+        },
+        {
+          "start": "R25",
+          "to": "R45",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R45"
+        },
+        {
+          "start": "R26",
+          "to": "R25",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            2015,
+            125
+          ],
+          "arrival": [
+            2015,
+            125
+          ],
+          "locked": false,
+          "result": "R25"
+        },
+        {
+          "start": "R26",
+          "to": "R27",
+          "goals": [
+            "AE-26"
+          ],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": true,
+          "result": "R26"
+        },
+        {
+          "start": "R26",
+          "to": "R27",
+          "goals": [
+            "AE-26"
+          ],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R27"
+        },
+        {
+          "start": "R26",
+          "to": "R28",
+          "goals": [
+            "AE-26"
+          ],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": true,
+          "result": "R26"
+        },
+        {
+          "start": "R26",
+          "to": "R28",
+          "goals": [
+            "AE-26"
+          ],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R28"
+        },
+        {
+          "start": "R26",
+          "to": "R46",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R46"
+        },
+        {
+          "start": "R26",
+          "to": "R55",
+          "goals": [
+            "AE-26"
+          ],
+          "hatch": "R26|R55",
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": true,
+          "result": "R26"
+        },
+        {
+          "start": "R26",
+          "to": "R55",
+          "goals": [
+            "AE-26"
+          ],
+          "hatch": "R26|R55",
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R55"
+        },
+        {
+          "start": "R27",
+          "to": "R26",
+          "goals": [
+            "AE-26"
+          ],
+          "hatch": null,
+          "portal": [
+            2655,
+            125
+          ],
+          "arrival": [
+            2655,
+            125
+          ],
+          "locked": true,
+          "result": "R27"
+        },
+        {
+          "start": "R27",
+          "to": "R26",
+          "goals": [
+            "AE-26"
+          ],
+          "hatch": null,
+          "portal": [
+            2655,
+            125
+          ],
+          "arrival": [
+            2655,
+            125
+          ],
+          "locked": false,
+          "result": "R26"
+        },
+        {
+          "start": "R27",
+          "to": "R28",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            2175,
+            125
+          ],
+          "arrival": [
+            2175,
+            125
+          ],
+          "locked": false,
+          "result": "R28"
+        },
+        {
+          "start": "R27",
+          "to": "R45",
+          "goals": [
+            "AE-45"
+          ],
+          "hatch": null,
+          "portal": [
+            1515,
+            125
+          ],
+          "arrival": [
+            1515,
+            125
+          ],
+          "locked": true,
+          "result": "R27"
+        },
+        {
+          "start": "R27",
+          "to": "R45",
+          "goals": [
+            "AE-45"
+          ],
+          "hatch": null,
+          "portal": [
+            1515,
+            125
+          ],
+          "arrival": [
+            1515,
+            125
+          ],
+          "locked": false,
+          "result": "R45"
+        },
+        {
+          "start": "R28",
+          "to": "R26",
+          "goals": [
+            "AE-26"
+          ],
+          "hatch": null,
+          "portal": [
+            950,
+            95
+          ],
+          "arrival": [
+            950,
+            95
+          ],
+          "locked": true,
+          "result": "R28"
+        },
+        {
+          "start": "R28",
+          "to": "R26",
+          "goals": [
+            "AE-26"
+          ],
+          "hatch": null,
+          "portal": [
+            950,
+            95
+          ],
+          "arrival": [
+            950,
+            95
+          ],
+          "locked": false,
+          "result": "R26"
+        },
+        {
+          "start": "R28",
+          "to": "R27",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            2455,
+            125
+          ],
+          "arrival": [
+            2455,
+            125
+          ],
+          "locked": false,
+          "result": "R27"
+        },
+        {
+          "start": "R28",
+          "to": "R46",
+          "goals": [
+            "AE-46"
+          ],
+          "hatch": null,
+          "portal": [
+            1795,
+            125
+          ],
+          "arrival": [
+            1795,
+            125
+          ],
+          "locked": true,
+          "result": "R28"
+        },
+        {
+          "start": "R28",
+          "to": "R46",
+          "goals": [
+            "AE-46"
+          ],
+          "hatch": null,
+          "portal": [
+            1795,
+            125
+          ],
+          "arrival": [
+            1795,
+            125
+          ],
+          "locked": false,
+          "result": "R46"
+        },
+        {
+          "start": "R29",
+          "to": "R30",
+          "goals": [
+            "AE-29"
+          ],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": true,
+          "result": "R29"
+        },
+        {
+          "start": "R29",
+          "to": "R30",
+          "goals": [
+            "AE-29"
+          ],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R30"
+        },
+        {
+          "start": "R29",
+          "to": "R47",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R47"
+        },
+        {
+          "start": "R30",
+          "to": "R29",
+          "goals": [
+            "AE-29"
+          ],
+          "hatch": null,
+          "portal": [
+            1895,
+            125
+          ],
+          "arrival": [
+            1895,
+            125
+          ],
+          "locked": true,
+          "result": "R30"
+        },
+        {
+          "start": "R30",
+          "to": "R29",
+          "goals": [
+            "AE-29"
+          ],
+          "hatch": null,
+          "portal": [
+            1895,
+            125
+          ],
+          "arrival": [
+            1895,
+            125
+          ],
+          "locked": false,
+          "result": "R29"
+        },
+        {
+          "start": "R30",
+          "to": "R31",
+          "goals": [
+            "AE-30"
+          ],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": true,
+          "result": "R30"
+        },
+        {
+          "start": "R30",
+          "to": "R31",
+          "goals": [
+            "AE-30"
+          ],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R31"
+        },
+        {
+          "start": "R30",
+          "to": "R32",
+          "goals": [
+            "AE-30"
+          ],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": true,
+          "result": "R30"
+        },
+        {
+          "start": "R30",
+          "to": "R32",
+          "goals": [
+            "AE-30"
+          ],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R32"
+        },
+        {
+          "start": "R30",
+          "to": "R48",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R48"
+        },
+        {
+          "start": "R30",
+          "to": "R56",
+          "goals": [
+            "AE-30"
+          ],
+          "hatch": "R30|R56",
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": true,
+          "result": "R30"
+        },
+        {
+          "start": "R30",
+          "to": "R56",
+          "goals": [
+            "AE-30"
+          ],
+          "hatch": "R30|R56",
+          "portal": [
+            145,
+            125
+          ],
+          "arrival": [
+            145,
+            125
+          ],
+          "locked": false,
+          "result": "R56"
+        },
+        {
+          "start": "R31",
+          "to": "R30",
+          "goals": [
+            "AE-30"
+          ],
+          "hatch": null,
+          "portal": [
+            2655,
+            125
+          ],
+          "arrival": [
+            2655,
+            125
+          ],
+          "locked": true,
+          "result": "R31"
+        },
+        {
+          "start": "R31",
+          "to": "R30",
+          "goals": [
+            "AE-30"
+          ],
+          "hatch": null,
+          "portal": [
+            2655,
+            125
+          ],
+          "arrival": [
+            2655,
+            125
+          ],
+          "locked": false,
+          "result": "R30"
+        },
+        {
+          "start": "R31",
+          "to": "R32",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            2615,
+            125
+          ],
+          "arrival": [
+            2615,
+            125
+          ],
+          "locked": false,
+          "result": "R32"
+        },
+        {
+          "start": "R31",
+          "to": "R47",
+          "goals": [
+            "AE-47"
+          ],
+          "hatch": null,
+          "portal": [
+            1675,
+            125
+          ],
+          "arrival": [
+            1675,
+            125
+          ],
+          "locked": true,
+          "result": "R31"
+        },
+        {
+          "start": "R31",
+          "to": "R47",
+          "goals": [
+            "AE-47"
+          ],
+          "hatch": null,
+          "portal": [
+            1675,
+            125
+          ],
+          "arrival": [
+            1675,
+            125
+          ],
+          "locked": false,
+          "result": "R47"
+        },
+        {
+          "start": "R32",
+          "to": "R30",
+          "goals": [
+            "AE-30"
+          ],
+          "hatch": null,
+          "portal": [
+            950,
+            95
+          ],
+          "arrival": [
+            950,
+            95
+          ],
+          "locked": true,
+          "result": "R32"
+        },
+        {
+          "start": "R32",
+          "to": "R30",
+          "goals": [
+            "AE-30"
+          ],
+          "hatch": null,
+          "portal": [
+            950,
+            95
+          ],
+          "arrival": [
+            950,
+            95
+          ],
+          "locked": false,
+          "result": "R30"
+        },
+        {
+          "start": "R32",
+          "to": "R31",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            2375,
+            125
+          ],
+          "arrival": [
+            2375,
+            125
+          ],
+          "locked": false,
+          "result": "R31"
+        },
+        {
+          "start": "R32",
+          "to": "R48",
+          "goals": [
+            "AE-48"
+          ],
+          "hatch": null,
+          "portal": [
+            1915,
+            125
+          ],
+          "arrival": [
+            1915,
+            125
+          ],
+          "locked": true,
+          "result": "R32"
+        },
+        {
+          "start": "R32",
+          "to": "R48",
+          "goals": [
+            "AE-48"
+          ],
+          "hatch": null,
+          "portal": [
+            1915,
+            125
+          ],
+          "arrival": [
+            1915,
+            125
+          ],
+          "locked": false,
+          "result": "R48"
+        },
+        {
+          "start": "R33",
+          "to": "R02",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            835,
+            25
+          ],
+          "arrival": [
+            835,
+            25
+          ],
+          "locked": false,
+          "result": "R02"
+        },
+        {
+          "start": "R33",
+          "to": "R03",
+          "goals": [
+            "AE-33"
+          ],
+          "hatch": null,
+          "portal": [
+            1010,
+            95
+          ],
+          "arrival": [
+            1010,
+            95
+          ],
+          "locked": true,
+          "result": "R33"
+        },
+        {
+          "start": "R33",
+          "to": "R03",
+          "goals": [
+            "AE-33"
+          ],
+          "hatch": null,
+          "portal": [
+            1010,
+            95
+          ],
+          "arrival": [
+            1010,
+            95
+          ],
+          "locked": false,
+          "result": "R03"
+        },
+        {
+          "start": "R34",
+          "to": "R01",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            870,
+            95
+          ],
+          "arrival": [
+            870,
+            95
+          ],
+          "locked": false,
+          "result": "R01"
+        },
+        {
+          "start": "R34",
+          "to": "R04",
+          "goals": [
+            "AE-34"
+          ],
+          "hatch": null,
+          "portal": [
+            750,
+            95
+          ],
+          "arrival": [
+            750,
+            95
+          ],
+          "locked": true,
+          "result": "R34"
+        },
+        {
+          "start": "R34",
+          "to": "R04",
+          "goals": [
+            "AE-34"
+          ],
+          "hatch": null,
+          "portal": [
+            750,
+            95
+          ],
+          "arrival": [
+            750,
+            95
+          ],
+          "locked": false,
+          "result": "R04"
+        },
+        {
+          "start": "R34",
+          "to": "R49",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": "R34|R49",
+          "portal": [
+            1515,
+            125
+          ],
+          "arrival": [
+            1515,
+            125
+          ],
+          "locked": true,
+          "result": "R34"
+        },
+        {
+          "start": "R34",
+          "to": "R49",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": "R34|R49",
+          "portal": [
+            1515,
+            125
+          ],
+          "arrival": [
+            1515,
+            125
+          ],
+          "locked": false,
+          "result": "R49"
+        },
+        {
+          "start": "R35",
+          "to": "R05",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            1370,
+            95
+          ],
+          "arrival": [
+            1370,
+            95
+          ],
+          "locked": false,
+          "result": "R05"
+        },
+        {
+          "start": "R35",
+          "to": "R07",
+          "goals": [
+            "AE-35"
+          ],
+          "hatch": null,
+          "portal": [
+            990,
+            95
+          ],
+          "arrival": [
+            990,
+            95
+          ],
+          "locked": true,
+          "result": "R35"
+        },
+        {
+          "start": "R35",
+          "to": "R07",
+          "goals": [
+            "AE-35"
+          ],
+          "hatch": null,
+          "portal": [
+            990,
+            95
+          ],
+          "arrival": [
+            990,
+            95
+          ],
+          "locked": false,
+          "result": "R07"
+        },
+        {
+          "start": "R36",
+          "to": "R06",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            1370,
+            95
+          ],
+          "arrival": [
+            1370,
+            95
+          ],
+          "locked": false,
+          "result": "R06"
+        },
+        {
+          "start": "R36",
+          "to": "R08",
+          "goals": [
+            "AE-36"
+          ],
+          "hatch": null,
+          "portal": [
+            810,
+            95
+          ],
+          "arrival": [
+            810,
+            95
+          ],
+          "locked": true,
+          "result": "R36"
+        },
+        {
+          "start": "R36",
+          "to": "R08",
+          "goals": [
+            "AE-36"
+          ],
+          "hatch": null,
+          "portal": [
+            810,
+            95
+          ],
+          "arrival": [
+            810,
+            95
+          ],
+          "locked": false,
+          "result": "R08"
+        },
+        {
+          "start": "R36",
+          "to": "R50",
+          "goals": [
+            "AE-06"
+          ],
+          "hatch": "R36|R50",
+          "portal": [
+            1755,
+            125
+          ],
+          "arrival": [
+            1755,
+            125
+          ],
+          "locked": true,
+          "result": "R36"
+        },
+        {
+          "start": "R36",
+          "to": "R50",
+          "goals": [
+            "AE-06"
+          ],
+          "hatch": "R36|R50",
+          "portal": [
+            1755,
+            125
+          ],
+          "arrival": [
+            1755,
+            125
+          ],
+          "locked": false,
+          "result": "R50"
+        },
+        {
+          "start": "R37",
+          "to": "R09",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            1050,
+            95
+          ],
+          "arrival": [
+            1050,
+            95
+          ],
+          "locked": false,
+          "result": "R09"
+        },
+        {
+          "start": "R37",
+          "to": "R11",
+          "goals": [
+            "AE-37"
+          ],
+          "hatch": null,
+          "portal": [
+            750,
+            95
+          ],
+          "arrival": [
+            750,
+            95
+          ],
+          "locked": true,
+          "result": "R37"
+        },
+        {
+          "start": "R37",
+          "to": "R11",
+          "goals": [
+            "AE-37"
+          ],
+          "hatch": null,
+          "portal": [
+            750,
+            95
+          ],
+          "arrival": [
+            750,
+            95
+          ],
+          "locked": false,
+          "result": "R11"
+        },
+        {
+          "start": "R38",
+          "to": "R10",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            1430,
+            95
+          ],
+          "arrival": [
+            1430,
+            95
+          ],
+          "locked": false,
+          "result": "R10"
+        },
+        {
+          "start": "R38",
+          "to": "R12",
+          "goals": [
+            "AE-38"
+          ],
+          "hatch": null,
+          "portal": [
+            990,
+            95
+          ],
+          "arrival": [
+            990,
+            95
+          ],
+          "locked": true,
+          "result": "R38"
+        },
+        {
+          "start": "R38",
+          "to": "R12",
+          "goals": [
+            "AE-38"
+          ],
+          "hatch": null,
+          "portal": [
+            990,
+            95
+          ],
+          "arrival": [
+            990,
+            95
+          ],
+          "locked": false,
+          "result": "R12"
+        },
+        {
+          "start": "R38",
+          "to": "R51",
+          "goals": [
+            "AE-10"
+          ],
+          "hatch": "R38|R51",
+          "portal": [
+            1635,
+            125
+          ],
+          "arrival": [
+            1635,
+            125
+          ],
+          "locked": true,
+          "result": "R38"
+        },
+        {
+          "start": "R38",
+          "to": "R51",
+          "goals": [
+            "AE-10"
+          ],
+          "hatch": "R38|R51",
+          "portal": [
+            1635,
+            125
+          ],
+          "arrival": [
+            1635,
+            125
+          ],
+          "locked": false,
+          "result": "R51"
+        },
+        {
+          "start": "R39",
+          "to": "R13",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            1070,
+            95
+          ],
+          "arrival": [
+            1070,
+            95
+          ],
+          "locked": false,
+          "result": "R13"
+        },
+        {
+          "start": "R39",
+          "to": "R15",
+          "goals": [
+            "AE-39"
+          ],
+          "hatch": null,
+          "portal": [
+            770,
+            95
+          ],
+          "arrival": [
+            770,
+            95
+          ],
+          "locked": true,
+          "result": "R39"
+        },
+        {
+          "start": "R39",
+          "to": "R15",
+          "goals": [
+            "AE-39"
+          ],
+          "hatch": null,
+          "portal": [
+            770,
+            95
+          ],
+          "arrival": [
+            770,
+            95
+          ],
+          "locked": false,
+          "result": "R15"
+        },
+        {
+          "start": "R40",
+          "to": "R14",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            835,
+            25
+          ],
+          "arrival": [
+            835,
+            25
+          ],
+          "locked": false,
+          "result": "R14"
+        },
+        {
+          "start": "R40",
+          "to": "R16",
+          "goals": [
+            "AE-40"
+          ],
+          "hatch": null,
+          "portal": [
+            950,
+            95
+          ],
+          "arrival": [
+            950,
+            95
+          ],
+          "locked": true,
+          "result": "R40"
+        },
+        {
+          "start": "R40",
+          "to": "R16",
+          "goals": [
+            "AE-40"
+          ],
+          "hatch": null,
+          "portal": [
+            950,
+            95
+          ],
+          "arrival": [
+            950,
+            95
+          ],
+          "locked": false,
+          "result": "R16"
+        },
+        {
+          "start": "R40",
+          "to": "R52",
+          "goals": [
+            "AE-14"
+          ],
+          "hatch": "R40|R52",
+          "portal": [
+            1875,
+            125
+          ],
+          "arrival": [
+            1875,
+            125
+          ],
+          "locked": true,
+          "result": "R40"
+        },
+        {
+          "start": "R40",
+          "to": "R52",
+          "goals": [
+            "AE-14"
+          ],
+          "hatch": "R40|R52",
+          "portal": [
+            1875,
+            125
+          ],
+          "arrival": [
+            1875,
+            125
+          ],
+          "locked": false,
+          "result": "R52"
+        },
+        {
+          "start": "R41",
+          "to": "R17",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            970,
+            95
+          ],
+          "arrival": [
+            970,
+            95
+          ],
+          "locked": false,
+          "result": "R17"
+        },
+        {
+          "start": "R41",
+          "to": "R19",
+          "goals": [
+            "AE-41"
+          ],
+          "hatch": null,
+          "portal": [
+            950,
+            95
+          ],
+          "arrival": [
+            950,
+            95
+          ],
+          "locked": true,
+          "result": "R41"
+        },
+        {
+          "start": "R41",
+          "to": "R19",
+          "goals": [
+            "AE-41"
+          ],
+          "hatch": null,
+          "portal": [
+            950,
+            95
+          ],
+          "arrival": [
+            950,
+            95
+          ],
+          "locked": false,
+          "result": "R19"
+        },
+        {
+          "start": "R41",
+          "to": "R62",
+          "goals": [
+            "AE-17",
+            "AE-18"
+          ],
+          "hatch": null,
+          "portal": [
+            650,
+            95
+          ],
+          "arrival": [
+            650,
+            95
+          ],
+          "locked": true,
+          "result": "R41"
+        },
+        {
+          "start": "R41",
+          "to": "R62",
+          "goals": [
+            "AE-17",
+            "AE-18"
+          ],
+          "hatch": null,
+          "portal": [
+            650,
+            95
+          ],
+          "arrival": [
+            650,
+            95
+          ],
+          "locked": false,
+          "result": "R62"
+        },
+        {
+          "start": "R42",
+          "to": "R18",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            1370,
+            95
+          ],
+          "arrival": [
+            1370,
+            95
+          ],
+          "locked": false,
+          "result": "R18"
+        },
+        {
+          "start": "R42",
+          "to": "R20",
+          "goals": [
+            "AE-42"
+          ],
+          "hatch": null,
+          "portal": [
+            870,
+            95
+          ],
+          "arrival": [
+            870,
+            95
+          ],
+          "locked": true,
+          "result": "R42"
+        },
+        {
+          "start": "R42",
+          "to": "R20",
+          "goals": [
+            "AE-42"
+          ],
+          "hatch": null,
+          "portal": [
+            870,
+            95
+          ],
+          "arrival": [
+            870,
+            95
+          ],
+          "locked": false,
+          "result": "R20"
+        },
+        {
+          "start": "R42",
+          "to": "R53",
+          "goals": [
+            "AE-18"
+          ],
+          "hatch": "R42|R53",
+          "portal": [
+            1995,
+            125
+          ],
+          "arrival": [
+            1995,
+            125
+          ],
+          "locked": true,
+          "result": "R42"
+        },
+        {
+          "start": "R42",
+          "to": "R53",
+          "goals": [
+            "AE-18"
+          ],
+          "hatch": "R42|R53",
+          "portal": [
+            1995,
+            125
+          ],
+          "arrival": [
+            1995,
+            125
+          ],
+          "locked": false,
+          "result": "R53"
+        },
+        {
+          "start": "R43",
+          "to": "R21",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            1070,
+            95
+          ],
+          "arrival": [
+            1070,
+            95
+          ],
+          "locked": false,
+          "result": "R21"
+        },
+        {
+          "start": "R43",
+          "to": "R23",
+          "goals": [
+            "AE-43"
+          ],
+          "hatch": null,
+          "portal": [
+            1030,
+            95
+          ],
+          "arrival": [
+            1030,
+            95
+          ],
+          "locked": true,
+          "result": "R43"
+        },
+        {
+          "start": "R43",
+          "to": "R23",
+          "goals": [
+            "AE-43"
+          ],
+          "hatch": null,
+          "portal": [
+            1030,
+            95
+          ],
+          "arrival": [
+            1030,
+            95
+          ],
+          "locked": false,
+          "result": "R23"
+        },
+        {
+          "start": "R44",
+          "to": "R22",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            770,
+            95
+          ],
+          "arrival": [
+            770,
+            95
+          ],
+          "locked": false,
+          "result": "R22"
+        },
+        {
+          "start": "R44",
+          "to": "R24",
+          "goals": [
+            "AE-44"
+          ],
+          "hatch": null,
+          "portal": [
+            890,
+            95
+          ],
+          "arrival": [
+            890,
+            95
+          ],
+          "locked": true,
+          "result": "R44"
+        },
+        {
+          "start": "R44",
+          "to": "R24",
+          "goals": [
+            "AE-44"
+          ],
+          "hatch": null,
+          "portal": [
+            890,
+            95
+          ],
+          "arrival": [
+            890,
+            95
+          ],
+          "locked": false,
+          "result": "R24"
+        },
+        {
+          "start": "R44",
+          "to": "R54",
+          "goals": [
+            "AE-22"
+          ],
+          "hatch": "R44|R54",
+          "portal": [
+            1755,
+            125
+          ],
+          "arrival": [
+            1755,
+            125
+          ],
+          "locked": true,
+          "result": "R44"
+        },
+        {
+          "start": "R44",
+          "to": "R54",
+          "goals": [
+            "AE-22"
+          ],
+          "hatch": "R44|R54",
+          "portal": [
+            1755,
+            125
+          ],
+          "arrival": [
+            1755,
+            125
+          ],
+          "locked": false,
+          "result": "R54"
+        },
+        {
+          "start": "R45",
+          "to": "R25",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            990,
+            95
+          ],
+          "arrival": [
+            990,
+            95
+          ],
+          "locked": false,
+          "result": "R25"
+        },
+        {
+          "start": "R45",
+          "to": "R27",
+          "goals": [
+            "AE-45"
+          ],
+          "hatch": null,
+          "portal": [
+            1030,
+            95
+          ],
+          "arrival": [
+            1030,
+            95
+          ],
+          "locked": true,
+          "result": "R45"
+        },
+        {
+          "start": "R45",
+          "to": "R27",
+          "goals": [
+            "AE-45"
+          ],
+          "hatch": null,
+          "portal": [
+            1030,
+            95
+          ],
+          "arrival": [
+            1030,
+            95
+          ],
+          "locked": false,
+          "result": "R27"
+        },
+        {
+          "start": "R46",
+          "to": "R26",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            1550,
+            95
+          ],
+          "arrival": [
+            1550,
+            95
+          ],
+          "locked": false,
+          "result": "R26"
+        },
+        {
+          "start": "R46",
+          "to": "R28",
+          "goals": [
+            "AE-46"
+          ],
+          "hatch": null,
+          "portal": [
+            930,
+            95
+          ],
+          "arrival": [
+            930,
+            95
+          ],
+          "locked": true,
+          "result": "R46"
+        },
+        {
+          "start": "R46",
+          "to": "R28",
+          "goals": [
+            "AE-46"
+          ],
+          "hatch": null,
+          "portal": [
+            930,
+            95
+          ],
+          "arrival": [
+            930,
+            95
+          ],
+          "locked": false,
+          "result": "R28"
+        },
+        {
+          "start": "R46",
+          "to": "R55",
+          "goals": [
+            "AE-26"
+          ],
+          "hatch": "R46|R55",
+          "portal": [
+            2115,
+            125
+          ],
+          "arrival": [
+            2115,
+            125
+          ],
+          "locked": true,
+          "result": "R46"
+        },
+        {
+          "start": "R46",
+          "to": "R55",
+          "goals": [
+            "AE-26"
+          ],
+          "hatch": "R46|R55",
+          "portal": [
+            2115,
+            125
+          ],
+          "arrival": [
+            2115,
+            125
+          ],
+          "locked": false,
+          "result": "R55"
+        },
+        {
+          "start": "R47",
+          "to": "R29",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            930,
+            95
+          ],
+          "arrival": [
+            930,
+            95
+          ],
+          "locked": false,
+          "result": "R29"
+        },
+        {
+          "start": "R47",
+          "to": "R31",
+          "goals": [
+            "AE-47"
+          ],
+          "hatch": null,
+          "portal": [
+            1010,
+            95
+          ],
+          "arrival": [
+            1010,
+            95
+          ],
+          "locked": true,
+          "result": "R47"
+        },
+        {
+          "start": "R47",
+          "to": "R31",
+          "goals": [
+            "AE-47"
+          ],
+          "hatch": null,
+          "portal": [
+            1010,
+            95
+          ],
+          "arrival": [
+            1010,
+            95
+          ],
+          "locked": false,
+          "result": "R31"
+        },
+        {
+          "start": "R48",
+          "to": "R30",
+          "goals": [],
+          "hatch": null,
+          "portal": [
+            1370,
+            95
+          ],
+          "arrival": [
+            1370,
+            95
+          ],
+          "locked": false,
+          "result": "R30"
+        },
+        {
+          "start": "R48",
+          "to": "R32",
+          "goals": [
+            "AE-48"
+          ],
+          "hatch": null,
+          "portal": [
+            1070,
+            95
+          ],
+          "arrival": [
+            1070,
+            95
+          ],
+          "locked": true,
+          "result": "R48"
+        },
+        {
+          "start": "R48",
+          "to": "R32",
+          "goals": [
+            "AE-48"
+          ],
+          "hatch": null,
+          "portal": [
+            1070,
+            95
+          ],
+          "arrival": [
+            1070,
+            95
+          ],
+          "locked": false,
+          "result": "R32"
+        },
+        {
+          "start": "R48",
+          "to": "R56",
+          "goals": [
+            "AE-30"
+          ],
+          "hatch": "R48|R56",
+          "portal": [
+            1875,
+            125
+          ],
+          "arrival": [
+            1875,
+            125
+          ],
+          "locked": true,
+          "result": "R48"
+        },
+        {
+          "start": "R48",
+          "to": "R56",
+          "goals": [
+            "AE-30"
+          ],
+          "hatch": "R48|R56",
+          "portal": [
+            1875,
+            125
+          ],
+          "arrival": [
+            1875,
+            125
+          ],
+          "locked": false,
+          "result": "R56"
+        },
+        {
+          "start": "R49",
+          "to": "R02",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": "R02|R49",
+          "portal": [
+            1570,
+            195
+          ],
+          "arrival": [
+            1570,
+            195
+          ],
+          "locked": true,
+          "result": "R49"
+        },
+        {
+          "start": "R49",
+          "to": "R02",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": "R02|R49",
+          "portal": [
+            1570,
+            195
+          ],
+          "arrival": [
+            1570,
+            195
+          ],
+          "locked": false,
+          "result": "R02"
+        },
+        {
+          "start": "R49",
+          "to": "R34",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": "R34|R49",
+          "portal": [
+            1150,
+            195
+          ],
+          "arrival": [
+            1150,
+            195
+          ],
+          "locked": true,
+          "result": "R49"
+        },
+        {
+          "start": "R49",
+          "to": "R34",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": "R34|R49",
+          "portal": [
+            1150,
+            195
+          ],
+          "arrival": [
+            1150,
+            195
+          ],
+          "locked": false,
+          "result": "R34"
+        },
+        {
+          "start": "R50",
+          "to": "R06",
+          "goals": [
+            "AE-06"
+          ],
+          "hatch": "R06|R50",
+          "portal": [
+            1650,
+            195
+          ],
+          "arrival": [
+            1650,
+            195
+          ],
+          "locked": true,
+          "result": "R50"
+        },
+        {
+          "start": "R50",
+          "to": "R06",
+          "goals": [
+            "AE-06"
+          ],
+          "hatch": "R06|R50",
+          "portal": [
+            1650,
+            195
+          ],
+          "arrival": [
+            1650,
+            195
+          ],
+          "locked": false,
+          "result": "R06"
+        },
+        {
+          "start": "R50",
+          "to": "R36",
+          "goals": [
+            "AE-06"
+          ],
+          "hatch": "R36|R50",
+          "portal": [
+            1390,
+            195
+          ],
+          "arrival": [
+            1390,
+            195
+          ],
+          "locked": true,
+          "result": "R50"
+        },
+        {
+          "start": "R50",
+          "to": "R36",
+          "goals": [
+            "AE-06"
+          ],
+          "hatch": "R36|R50",
+          "portal": [
+            1390,
+            195
+          ],
+          "arrival": [
+            1390,
+            195
+          ],
+          "locked": false,
+          "result": "R36"
+        },
+        {
+          "start": "R51",
+          "to": "R10",
+          "goals": [
+            "AE-10"
+          ],
+          "hatch": "R10|R51",
+          "portal": [
+            1770,
+            195
+          ],
+          "arrival": [
+            1770,
+            195
+          ],
+          "locked": true,
+          "result": "R51"
+        },
+        {
+          "start": "R51",
+          "to": "R10",
+          "goals": [
+            "AE-10"
+          ],
+          "hatch": "R10|R51",
+          "portal": [
+            1770,
+            195
+          ],
+          "arrival": [
+            1770,
+            195
+          ],
+          "locked": false,
+          "result": "R10"
+        },
+        {
+          "start": "R51",
+          "to": "R38",
+          "goals": [
+            "AE-10"
+          ],
+          "hatch": "R38|R51",
+          "portal": [
+            1250,
+            195
+          ],
+          "arrival": [
+            1250,
+            195
+          ],
+          "locked": true,
+          "result": "R51"
+        },
+        {
+          "start": "R51",
+          "to": "R38",
+          "goals": [
+            "AE-10"
+          ],
+          "hatch": "R38|R51",
+          "portal": [
+            1250,
+            195
+          ],
+          "arrival": [
+            1250,
+            195
+          ],
+          "locked": false,
+          "result": "R38"
+        },
+        {
+          "start": "R52",
+          "to": "R14",
+          "goals": [
+            "AE-14"
+          ],
+          "hatch": "R14|R52",
+          "portal": [
+            1510,
+            195
+          ],
+          "arrival": [
+            1510,
+            195
+          ],
+          "locked": true,
+          "result": "R52"
+        },
+        {
+          "start": "R52",
+          "to": "R14",
+          "goals": [
+            "AE-14"
+          ],
+          "hatch": "R14|R52",
+          "portal": [
+            1510,
+            195
+          ],
+          "arrival": [
+            1510,
+            195
+          ],
+          "locked": false,
+          "result": "R14"
+        },
+        {
+          "start": "R52",
+          "to": "R40",
+          "goals": [
+            "AE-14"
+          ],
+          "hatch": "R40|R52",
+          "portal": [
+            810,
+            195
+          ],
+          "arrival": [
+            810,
+            125
+          ],
+          "locked": true,
+          "result": "R52"
+        },
+        {
+          "start": "R52",
+          "to": "R40",
+          "goals": [
+            "AE-14"
+          ],
+          "hatch": "R40|R52",
+          "portal": [
+            810,
+            195
+          ],
+          "arrival": [
+            810,
+            125
+          ],
+          "locked": false,
+          "result": "R40"
+        },
+        {
+          "start": "R53",
+          "to": "R18",
+          "goals": [
+            "AE-18"
+          ],
+          "hatch": "R18|R53",
+          "portal": [
+            1690,
+            195
+          ],
+          "arrival": [
+            1690,
+            195
+          ],
+          "locked": true,
+          "result": "R53"
+        },
+        {
+          "start": "R53",
+          "to": "R18",
+          "goals": [
+            "AE-18"
+          ],
+          "hatch": "R18|R53",
+          "portal": [
+            1690,
+            195
+          ],
+          "arrival": [
+            1690,
+            195
+          ],
+          "locked": false,
+          "result": "R18"
+        },
+        {
+          "start": "R53",
+          "to": "R42",
+          "goals": [
+            "AE-18"
+          ],
+          "hatch": "R42|R53",
+          "portal": [
+            1170,
+            195
+          ],
+          "arrival": [
+            1170,
+            125
+          ],
+          "locked": true,
+          "result": "R53"
+        },
+        {
+          "start": "R53",
+          "to": "R42",
+          "goals": [
+            "AE-18"
+          ],
+          "hatch": "R42|R53",
+          "portal": [
+            1170,
+            195
+          ],
+          "arrival": [
+            1170,
+            125
+          ],
+          "locked": false,
+          "result": "R42"
+        },
+        {
+          "start": "R54",
+          "to": "R22",
+          "goals": [
+            "AE-22"
+          ],
+          "hatch": "R22|R54",
+          "portal": [
+            1510,
+            195
+          ],
+          "arrival": [
+            1510,
+            195
+          ],
+          "locked": true,
+          "result": "R54"
+        },
+        {
+          "start": "R54",
+          "to": "R22",
+          "goals": [
+            "AE-22"
+          ],
+          "hatch": "R22|R54",
+          "portal": [
+            1510,
+            195
+          ],
+          "arrival": [
+            1510,
+            195
+          ],
+          "locked": false,
+          "result": "R22"
+        },
+        {
+          "start": "R54",
+          "to": "R44",
+          "goals": [
+            "AE-22"
+          ],
+          "hatch": "R44|R54",
+          "portal": [
+            1295,
+            200
+          ],
+          "arrival": [
+            1295,
+            200
+          ],
+          "locked": true,
+          "result": "R54"
+        },
+        {
+          "start": "R54",
+          "to": "R44",
+          "goals": [
+            "AE-22"
+          ],
+          "hatch": "R44|R54",
+          "portal": [
+            1295,
+            200
+          ],
+          "arrival": [
+            1295,
+            200
+          ],
+          "locked": false,
+          "result": "R44"
+        },
+        {
+          "start": "R55",
+          "to": "R26",
+          "goals": [
+            "AE-26"
+          ],
+          "hatch": "R26|R55",
+          "portal": [
+            1950,
+            195
+          ],
+          "arrival": [
+            1950,
+            195
+          ],
+          "locked": true,
+          "result": "R55"
+        },
+        {
+          "start": "R55",
+          "to": "R26",
+          "goals": [
+            "AE-26"
+          ],
+          "hatch": "R26|R55",
+          "portal": [
+            1950,
+            195
+          ],
+          "arrival": [
+            1950,
+            195
+          ],
+          "locked": false,
+          "result": "R26"
+        },
+        {
+          "start": "R55",
+          "to": "R46",
+          "goals": [
+            "AE-26"
+          ],
+          "hatch": "R46|R55",
+          "portal": [
+            1350,
+            195
+          ],
+          "arrival": [
+            1350,
+            195
+          ],
+          "locked": true,
+          "result": "R55"
+        },
+        {
+          "start": "R55",
+          "to": "R46",
+          "goals": [
+            "AE-26"
+          ],
+          "hatch": "R46|R55",
+          "portal": [
+            1350,
+            195
+          ],
+          "arrival": [
+            1350,
+            195
+          ],
+          "locked": false,
+          "result": "R46"
+        },
+        {
+          "start": "R56",
+          "to": "R30",
+          "goals": [
+            "AE-30"
+          ],
+          "hatch": "R30|R56",
+          "portal": [
+            1850,
+            195
+          ],
+          "arrival": [
+            1850,
+            195
+          ],
+          "locked": true,
+          "result": "R56"
+        },
+        {
+          "start": "R56",
+          "to": "R30",
+          "goals": [
+            "AE-30"
+          ],
+          "hatch": "R30|R56",
+          "portal": [
+            1850,
+            195
+          ],
+          "arrival": [
+            1850,
+            195
+          ],
+          "locked": false,
+          "result": "R30"
+        },
+        {
+          "start": "R56",
+          "to": "R48",
+          "goals": [
+            "AE-30"
+          ],
+          "hatch": "R48|R56",
+          "portal": [
+            1450,
+            195
+          ],
+          "arrival": [
+            1450,
+            195
+          ],
+          "locked": true,
+          "result": "R56"
+        },
+        {
+          "start": "R56",
+          "to": "R48",
+          "goals": [
+            "AE-30"
+          ],
+          "hatch": "R48|R56",
+          "portal": [
+            1450,
+            195
+          ],
+          "arrival": [
+            1450,
+            195
+          ],
+          "locked": false,
+          "result": "R48"
+        },
+        {
+          "start": "R57",
+          "to": "R02",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": null,
+          "portal": [
+            1550,
+            95
+          ],
+          "arrival": [
+            1550,
+            95
+          ],
+          "locked": true,
+          "result": "R57"
+        },
+        {
+          "start": "R57",
+          "to": "R02",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": null,
+          "portal": [
+            1550,
+            95
+          ],
+          "arrival": [
+            1550,
+            95
+          ],
+          "locked": false,
+          "result": "R02"
+        },
+        {
+          "start": "R57",
+          "to": "R58",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": null,
+          "portal": [
+            990,
+            95
+          ],
+          "arrival": [
+            990,
+            95
+          ],
+          "locked": true,
+          "result": "R57"
+        },
+        {
+          "start": "R57",
+          "to": "R58",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": null,
+          "portal": [
+            990,
+            95
+          ],
+          "arrival": [
+            990,
+            95
+          ],
+          "locked": false,
+          "result": "R58"
+        },
+        {
+          "start": "R58",
+          "to": "R57",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": null,
+          "portal": [
+            650,
+            95
+          ],
+          "arrival": [
+            650,
+            95
+          ],
+          "locked": true,
+          "result": "R58"
+        },
+        {
+          "start": "R58",
+          "to": "R57",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": null,
+          "portal": [
+            650,
+            95
+          ],
+          "arrival": [
+            650,
+            95
+          ],
+          "locked": false,
+          "result": "R57"
+        },
+        {
+          "start": "R58",
+          "to": "R04",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": null,
+          "portal": [
+            970,
+            95
+          ],
+          "arrival": [
+            970,
+            95
+          ],
+          "locked": true,
+          "result": "R58"
+        },
+        {
+          "start": "R58",
+          "to": "R04",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": null,
+          "portal": [
+            970,
+            95
+          ],
+          "arrival": [
+            970,
+            95
+          ],
+          "locked": false,
+          "result": "R04"
+        },
+        {
+          "start": "R59",
+          "to": "R19",
+          "goals": [
+            "AE-17",
+            "AE-18"
+          ],
+          "hatch": null,
+          "portal": [
+            1370,
+            95
+          ],
+          "arrival": [
+            1370,
+            95
+          ],
+          "locked": true,
+          "result": "R59"
+        },
+        {
+          "start": "R59",
+          "to": "R19",
+          "goals": [
+            "AE-17",
+            "AE-18"
+          ],
+          "hatch": null,
+          "portal": [
+            1370,
+            95
+          ],
+          "arrival": [
+            1370,
+            95
+          ],
+          "locked": false,
+          "result": "R19"
+        },
+        {
+          "start": "R59",
+          "to": "R60",
+          "goals": [
+            "AE-17",
+            "AE-18"
+          ],
+          "hatch": null,
+          "portal": [
+            1110,
+            95
+          ],
+          "arrival": [
+            1110,
+            95
+          ],
+          "locked": true,
+          "result": "R59"
+        },
+        {
+          "start": "R59",
+          "to": "R60",
+          "goals": [
+            "AE-17",
+            "AE-18"
+          ],
+          "hatch": null,
+          "portal": [
+            1110,
+            95
+          ],
+          "arrival": [
+            1110,
+            95
+          ],
+          "locked": false,
+          "result": "R60"
+        },
+        {
+          "start": "R59",
+          "to": "R63",
+          "goals": [
+            "AE-17"
+          ],
+          "hatch": null,
+          "portal": [
+            1430,
+            95
+          ],
+          "arrival": [
+            1430,
+            95
+          ],
+          "locked": true,
+          "result": "R59"
+        },
+        {
+          "start": "R59",
+          "to": "R63",
+          "goals": [
+            "AE-17"
+          ],
+          "hatch": null,
+          "portal": [
+            1430,
+            95
+          ],
+          "arrival": [
+            1430,
+            95
+          ],
+          "locked": false,
+          "result": "R63"
+        },
+        {
+          "start": "R60",
+          "to": "R59",
+          "goals": [
+            "AE-17",
+            "AE-18"
+          ],
+          "hatch": null,
+          "portal": [
+            650,
+            95
+          ],
+          "arrival": [
+            650,
+            95
+          ],
+          "locked": true,
+          "result": "R60"
+        },
+        {
+          "start": "R60",
+          "to": "R59",
+          "goals": [
+            "AE-17",
+            "AE-18"
+          ],
+          "hatch": null,
+          "portal": [
+            650,
+            95
+          ],
+          "arrival": [
+            650,
+            95
+          ],
+          "locked": false,
+          "result": "R59"
+        },
+        {
+          "start": "R60",
+          "to": "R61",
+          "goals": [
+            "AE-17",
+            "AE-18"
+          ],
+          "hatch": null,
+          "portal": [
+            990,
+            95
+          ],
+          "arrival": [
+            990,
+            95
+          ],
+          "locked": true,
+          "result": "R60"
+        },
+        {
+          "start": "R60",
+          "to": "R61",
+          "goals": [
+            "AE-17",
+            "AE-18"
+          ],
+          "hatch": null,
+          "portal": [
+            990,
+            95
+          ],
+          "arrival": [
+            990,
+            95
+          ],
+          "locked": false,
+          "result": "R61"
+        },
+        {
+          "start": "R60",
+          "to": "R64",
+          "goals": [
+            "AE-18"
+          ],
+          "hatch": null,
+          "portal": [
+            1090,
+            95
+          ],
+          "arrival": [
+            1090,
+            95
+          ],
+          "locked": true,
+          "result": "R60"
+        },
+        {
+          "start": "R60",
+          "to": "R64",
+          "goals": [
+            "AE-18"
+          ],
+          "hatch": null,
+          "portal": [
+            1090,
+            95
+          ],
+          "arrival": [
+            1090,
+            95
+          ],
+          "locked": false,
+          "result": "R64"
+        },
+        {
+          "start": "R61",
+          "to": "R60",
+          "goals": [
+            "AE-17",
+            "AE-18"
+          ],
+          "hatch": null,
+          "portal": [
+            1430,
+            95
+          ],
+          "arrival": [
+            1430,
+            95
+          ],
+          "locked": true,
+          "result": "R61"
+        },
+        {
+          "start": "R61",
+          "to": "R60",
+          "goals": [
+            "AE-17",
+            "AE-18"
+          ],
+          "hatch": null,
+          "portal": [
+            1430,
+            95
+          ],
+          "arrival": [
+            1430,
+            95
+          ],
+          "locked": false,
+          "result": "R60"
+        },
+        {
+          "start": "R61",
+          "to": "R62",
+          "goals": [
+            "AE-17",
+            "AE-18"
+          ],
+          "hatch": null,
+          "portal": [
+            990,
+            95
+          ],
+          "arrival": [
+            990,
+            95
+          ],
+          "locked": true,
+          "result": "R61"
+        },
+        {
+          "start": "R61",
+          "to": "R62",
+          "goals": [
+            "AE-17",
+            "AE-18"
+          ],
+          "hatch": null,
+          "portal": [
+            990,
+            95
+          ],
+          "arrival": [
+            990,
+            95
+          ],
+          "locked": false,
+          "result": "R62"
+        },
+        {
+          "start": "R62",
+          "to": "R61",
+          "goals": [
+            "AE-17",
+            "AE-18"
+          ],
+          "hatch": null,
+          "portal": [
+            650,
+            95
+          ],
+          "arrival": [
+            650,
+            95
+          ],
+          "locked": true,
+          "result": "R62"
+        },
+        {
+          "start": "R62",
+          "to": "R61",
+          "goals": [
+            "AE-17",
+            "AE-18"
+          ],
+          "hatch": null,
+          "portal": [
+            650,
+            95
+          ],
+          "arrival": [
+            650,
+            95
+          ],
+          "locked": false,
+          "result": "R61"
+        },
+        {
+          "start": "R62",
+          "to": "R41",
+          "goals": [
+            "AE-17",
+            "AE-18"
+          ],
+          "hatch": null,
+          "portal": [
+            955,
+            25
+          ],
+          "arrival": [
+            955,
+            25
+          ],
+          "locked": true,
+          "result": "R62"
+        },
+        {
+          "start": "R62",
+          "to": "R41",
+          "goals": [
+            "AE-17",
+            "AE-18"
+          ],
+          "hatch": null,
+          "portal": [
+            955,
+            25
+          ],
+          "arrival": [
+            955,
+            25
+          ],
+          "locked": false,
+          "result": "R41"
+        },
+        {
+          "start": "R63",
+          "to": "R17",
+          "goals": [
+            "AE-17"
+          ],
+          "hatch": null,
+          "portal": [
+            1370,
+            95
+          ],
+          "arrival": [
+            1370,
+            95
+          ],
+          "locked": true,
+          "result": "R63"
+        },
+        {
+          "start": "R63",
+          "to": "R17",
+          "goals": [
+            "AE-17"
+          ],
+          "hatch": null,
+          "portal": [
+            1370,
+            95
+          ],
+          "arrival": [
+            1370,
+            95
+          ],
+          "locked": false,
+          "result": "R17"
+        },
+        {
+          "start": "R63",
+          "to": "R59",
+          "goals": [
+            "AE-17"
+          ],
+          "hatch": null,
+          "portal": [
+            1430,
+            95
+          ],
+          "arrival": [
+            1430,
+            95
+          ],
+          "locked": true,
+          "result": "R63"
+        },
+        {
+          "start": "R63",
+          "to": "R59",
+          "goals": [
+            "AE-17"
+          ],
+          "hatch": null,
+          "portal": [
+            1430,
+            95
+          ],
+          "arrival": [
+            1430,
+            95
+          ],
+          "locked": false,
+          "result": "R59"
+        },
+        {
+          "start": "R64",
+          "to": "R19",
+          "goals": [
+            "AE-18"
+          ],
+          "hatch": null,
+          "portal": [
+            1550,
+            95
+          ],
+          "arrival": [
+            1550,
+            95
+          ],
+          "locked": true,
+          "result": "R64"
+        },
+        {
+          "start": "R64",
+          "to": "R19",
+          "goals": [
+            "AE-18"
+          ],
+          "hatch": null,
+          "portal": [
+            1550,
+            95
+          ],
+          "arrival": [
+            1550,
+            95
+          ],
+          "locked": false,
+          "result": "R19"
+        },
+        {
+          "start": "R64",
+          "to": "R60",
+          "goals": [
+            "AE-18"
+          ],
+          "hatch": null,
+          "portal": [
+            1610,
+            95
+          ],
+          "arrival": [
+            1610,
+            95
+          ],
+          "locked": true,
+          "result": "R64"
+        },
+        {
+          "start": "R64",
+          "to": "R60",
+          "goals": [
+            "AE-18"
+          ],
+          "hatch": null,
+          "portal": [
+            1610,
+            95
+          ],
+          "arrival": [
+            1610,
+            95
+          ],
+          "locked": false,
+          "result": "R60"
+        },
+        {
+          "start": "R65",
+          "to": "R18",
+          "goals": [
+            "AE-18"
+          ],
+          "hatch": null,
+          "portal": [
+            835,
+            25
+          ],
+          "arrival": [
+            835,
+            25
+          ],
+          "locked": true,
+          "result": "R65"
+        },
+        {
+          "start": "R65",
+          "to": "R18",
+          "goals": [
+            "AE-18"
+          ],
+          "hatch": null,
+          "portal": [
+            835,
+            25
+          ],
+          "arrival": [
+            835,
+            25
+          ],
+          "locked": false,
+          "result": "R18"
+        },
+        {
+          "start": "R65",
+          "to": "R19",
+          "goals": [
+            "AE-18"
+          ],
+          "hatch": null,
+          "portal": [
+            770,
+            95
+          ],
+          "arrival": [
+            770,
+            95
+          ],
+          "locked": true,
+          "result": "R65"
+        },
+        {
+          "start": "R65",
+          "to": "R19",
+          "goals": [
+            "AE-18"
+          ],
+          "hatch": null,
+          "portal": [
+            770,
+            95
+          ],
+          "arrival": [
+            770,
+            95
+          ],
+          "locked": false,
+          "result": "R19"
+        },
+        {
+          "start": "R66",
+          "to": "R02",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": null,
+          "portal": [
+            1730,
+            95
+          ],
+          "arrival": [
+            1730,
+            95
+          ],
+          "locked": true,
+          "result": "R66"
+        },
+        {
+          "start": "R66",
+          "to": "R02",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": null,
+          "portal": [
+            1730,
+            95
+          ],
+          "arrival": [
+            1730,
+            95
+          ],
+          "locked": false,
+          "result": "R02"
+        },
+        {
+          "start": "R66",
+          "to": "R67",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": null,
+          "portal": [
+            1430,
+            95
+          ],
+          "arrival": [
+            1430,
+            95
+          ],
+          "locked": true,
+          "result": "R66"
+        },
+        {
+          "start": "R66",
+          "to": "R67",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": null,
+          "portal": [
+            1430,
+            95
+          ],
+          "arrival": [
+            1430,
+            95
+          ],
+          "locked": false,
+          "result": "R67"
+        },
+        {
+          "start": "R67",
+          "to": "R66",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": null,
+          "portal": [
+            1430,
+            95
+          ],
+          "arrival": [
+            1430,
+            95
+          ],
+          "locked": true,
+          "result": "R67"
+        },
+        {
+          "start": "R67",
+          "to": "R66",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": null,
+          "portal": [
+            1430,
+            95
+          ],
+          "arrival": [
+            1430,
+            95
+          ],
+          "locked": false,
+          "result": "R66"
+        },
+        {
+          "start": "R67",
+          "to": "R68",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": null,
+          "portal": [
+            990,
+            95
+          ],
+          "arrival": [
+            990,
+            95
+          ],
+          "locked": true,
+          "result": "R67"
+        },
+        {
+          "start": "R67",
+          "to": "R68",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": null,
+          "portal": [
+            990,
+            95
+          ],
+          "arrival": [
+            990,
+            95
+          ],
+          "locked": false,
+          "result": "R68"
+        },
+        {
+          "start": "R68",
+          "to": "R67",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": null,
+          "portal": [
+            1090,
+            95
+          ],
+          "arrival": [
+            1090,
+            95
+          ],
+          "locked": true,
+          "result": "R68"
+        },
+        {
+          "start": "R68",
+          "to": "R67",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": null,
+          "portal": [
+            1090,
+            95
+          ],
+          "arrival": [
+            1090,
+            95
+          ],
+          "locked": false,
+          "result": "R67"
+        },
+        {
+          "start": "R68",
+          "to": "R04",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": null,
+          "portal": [
+            1370,
+            95
+          ],
+          "arrival": [
+            1370,
+            95
+          ],
+          "locked": true,
+          "result": "R68"
+        },
+        {
+          "start": "R68",
+          "to": "R04",
+          "goals": [
+            "AE-02"
+          ],
+          "hatch": null,
+          "portal": [
+            1370,
+            95
+          ],
+          "arrival": [
+            1370,
+            95
+          ],
+          "locked": false,
+          "result": "R04"
+        },
+        {
+          "start": "R69",
+          "to": "R13",
+          "goals": [
+            "AE-13"
+          ],
+          "hatch": null,
+          "portal": [
+            1370,
+            95
+          ],
+          "arrival": [
+            1370,
+            95
+          ],
+          "locked": true,
+          "result": "R69"
+        },
+        {
+          "start": "R69",
+          "to": "R13",
+          "goals": [
+            "AE-13"
+          ],
+          "hatch": null,
+          "portal": [
+            1370,
+            95
+          ],
+          "arrival": [
+            1370,
+            95
+          ],
+          "locked": false,
+          "result": "R13"
+        },
+        {
+          "start": "R69",
+          "to": "R14",
+          "goals": [
+            "AE-13"
+          ],
+          "hatch": null,
+          "portal": [
+            1570,
+            95
+          ],
+          "arrival": [
+            1570,
+            95
+          ],
+          "locked": true,
+          "result": "R69"
+        },
+        {
+          "start": "R69",
+          "to": "R14",
+          "goals": [
+            "AE-13"
+          ],
+          "hatch": null,
+          "portal": [
+            1570,
+            95
+          ],
+          "arrival": [
+            1570,
+            95
+          ],
+          "locked": false,
+          "result": "R14"
+        },
+        {
+          "start": "R70",
+          "to": "R14",
+          "goals": [
+            "AE-14"
+          ],
+          "hatch": null,
+          "portal": [
+            2030,
+            95
+          ],
+          "arrival": [
+            2030,
+            95
+          ],
+          "locked": true,
+          "result": "R70"
+        },
+        {
+          "start": "R70",
+          "to": "R14",
+          "goals": [
+            "AE-14"
+          ],
+          "hatch": null,
+          "portal": [
+            2030,
+            95
+          ],
+          "arrival": [
+            2030,
+            95
+          ],
+          "locked": false,
+          "result": "R14"
+        },
+        {
+          "start": "R70",
+          "to": "R16",
+          "goals": [
+            "AE-14"
+          ],
+          "hatch": null,
+          "portal": [
+            1370,
+            95
+          ],
+          "arrival": [
+            1370,
+            95
+          ],
+          "locked": true,
+          "result": "R70"
+        },
+        {
+          "start": "R70",
+          "to": "R16",
+          "goals": [
+            "AE-14"
+          ],
+          "hatch": null,
+          "portal": [
+            1370,
+            95
+          ],
+          "arrival": [
+            1370,
+            95
+          ],
+          "locked": false,
+          "result": "R16"
+        }
+      ],
+      "unexpectedResourceOrPageErrors": 0
+    },
+    "independentNativeKeyboardRun": {
+      "driver": "scripts/qa-alien-earth-integration-v12.py",
+      "expectedRasterCount": 108,
+      "checksPassed": 11,
+      "hostTitleSkipped": true,
+      "scope": "Parcours au clavier de R01 à R02 et retour, pause, sauvegarde, reprise, export et import, décodage des 108 PNG, affichage mobile et contrôle du laboratoire R18."
+    }
+  },
+  "preservation": {
+    "layoutAndSimulationRetained": true,
+    "saveSchemaChanged": false,
+    "existingCharacterOrPropFilesModified": false
+  },
+  "remaining": {
+    "totalRooms": 70,
+    "withPanorama": 70,
+    "withoutPanorama": 0,
+    "ids": [],
+    "limits": [
+      "Les fonds sont statiques. Les acteurs, les interactions et les objets de premier plan conservent leurs couches natives.",
+      "Les variantes d’éclairage et la comparaison métrique avec les lieux restent à documenter.",
+      "Les transferts entre chapitres, l’ouverture manuelle des trappes et la campagne complète restent hors du contrôle des portes."
+    ]
+  }
+}

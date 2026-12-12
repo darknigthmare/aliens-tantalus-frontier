@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-12",
+  "campaign": "story-route-depot",
+  "pass": 11,
+  "reference": "Q-IF-4-c · traversée du fossé",
+  "purpose": "Le joueur peut imposer la traversée à pied pour cette approche. Le raccourci et la route restent disponibles par défaut.",
+  "controls": [
+    {
+      "at": "patrol",
+      "fr": "Sur la route à l’entrée du fossé, maintenir E pendant 3 s pour le raccourci, descendre avec ↓ pour marcher ou continuer sur la route vers la patrouille.",
+      "en": "At the first ladder, hold E for 3 seconds for the shortcut, press ↓ to walk through the ditch or stay on the road and face the patrol."
+    },
+    {
+      "at": "entry",
+      "fr": "Au premier accès, ↑ impose la traversée à pied. Pour changer d’avis, remonter par cette même échelle, relâcher puis appuyer de nouveau sur ↑.",
+      "en": "At the first entrance, press ↑ to require a crossing on foot. To change your mind, climb back up the same ladder, release ↑ and press it again."
+    },
+    {
+      "at": "exit",
+      "fr": "Suivre le fossé vers la droite. Remonter par la seconde échelle pour rejoindre la grille sans alerter la patrouille.",
+      "en": "Follow the ditch to the right. Climb the second ladder to reach the grille without alerting the patrol."
+    }
+  ],
+  "resume": {
+    "schema": 188,
+    "checkpoint": "story-route-depot-patrol",
+    "optionalField": "addedMissionV188.crossingPass11",
+    "markers": {
+      "road": "Chaussée au premier accès",
+      "entry": "Pied de la première échelle",
+      "exit": "Pied de la seconde échelle"
+    },
+    "rules": "Le mode imposé reprend au dernier palier atteint. Une partie antérieure, un mode libre ou un repère invalide conserve la reprise de phase. Le repère disparaît au retour au mode libre ou au passage à la grille.",
+    "results": [
+      "drain",
+      "fence"
+    ]
+  },
+  "node": {
+    "suite": "scripts/verify-route-depot-crossing-pass11.mjs",
+    "passed": 8,
+    "failed": 0,
+    "fixture": "Moteur de production, graine 7 et hôte de test Node. Un parcours au clavier va de l’arrivée à l’écoute de la grille, sauts d’épaves inclus. Les autres cas placent le personnage aux quatre indices puis à l’entrée. Les échecs de mission, captures JSON et reprises sont injectés."
+  },
+  "browser": {
+    "version": "Chromium 154.0.8037.57",
+    "launcher": "cinematic-trigger-cin-50",
+    "method": "Session de développement isolée. Positionnement aux quatre indices avec interaction native, puis à l’entrée. Commandes clavier ou événements tactiles Chromium sur les boutons du jeu. Aucune modification du personnage entre le choix et la phase grille.",
+    "runs": [
+      {
+        "language": "fr",
+        "input": "keyboard",
+        "viewport": [
+          1280,
+          800
+        ],
+        "markers": [
+          "road",
+          "entry",
+          "exit"
+        ],
+        "feetY": [
+          636,
+          636,
+          806,
+          806,
+          636
+        ],
+        "phase": "grille",
+        "route": "drain",
+        "patrol": 0,
+        "pageErrors": []
+      },
+      {
+        "language": "en",
+        "input": "touch",
+        "viewport": [
+          1024,
+          660
+        ],
+        "markers": [
+          "road",
+          "entry",
+          "exit"
+        ],
+        "feetY": [
+          636,
+          636,
+          806,
+          806,
+          636
+        ],
+        "phase": "grille",
+        "route": "drain",
+        "patrol": 0,
+        "pageErrors": []
+      },
+      {
+        "language": "fr",
+        "input": "touch",
+        "viewport": [
+          1024,
+          660
+        ],
+        "markers": [],
+        "feetY": [
+          636,
+          636
+        ],
+        "phase": "grille",
+        "route": "drain",
+        "patrol": 0,
+        "pageErrors": []
+      }
+    ]
+  },
+  "limits": [
+    "Les essais tactiles utilisent l’émulation Chromium. Aucun appareil physique ni manette testés.",
+    "Le choix est réservé au personnage principal. Les essais ne couvrent pas deux joueurs simultanés.",
+    "Le parcours réutilise les décors PASS9. Aucune équivalence métrique à un lieu de tournage n’est revendiquée."
+  ]
+}

@@ -1513,3 +1513,74 @@ for (const [kind, [room]] of Object.entries(interiorRoomsByKind)) {
     }
   });
 }
+
+const panoramaRooms = {
+  'sand': [
+    's01',
+    's02',
+    's11',
+    's36'
+  ],
+  'camp': [
+    's12'
+  ],
+  'ruins': [
+    's21',
+    's22',
+    's43'
+  ],
+  'bridge': [
+    's25'
+  ],
+  'lift': [
+    's14',
+    's15',
+    's30'
+  ],
+  'hangar': [
+    's10',
+    's37'
+  ]
+};
+function panoramaAssets() {
+  const assets = interiorBackdropAssets();
+  for (const [kind, sceneScope] of Object.entries(panoramaRooms)) {
+    assets.backdrop[kind] = entry('backdrop', kind, { width: 2172, height: 724,
+      crop: [0, 0, 2172, 724], pivot: [0, 0], worldHeight: 724, facing: 'none', terrainScope: [kind], sceneScope });
+  }
+  return assets;
+}
+test('fourteen panorama rooms use a single uniformly scaled background, with no repeating horizon', async () => {
+  const f = boot({ assets: panoramaAssets() });
+  await f.api.preload();
+  for (const [kind, rooms] of Object.entries(panoramaRooms)) for (const room of rooms) {
+    f.game.enter(room);
+    assert.equal(f.game.room.kind, kind);
+    for (const highContrast of [false, true]) for (const camera of [0, 100, -100, 10347]) {
+      Object.assign(f.renderer, { camera, highContrast });
+      f.calls.length = 0;
+      assertNoSimulationChange(f, () => f.renderer.backdrop(0));
+      const images = drawn(f);
+      assert.equal(images.length, 1, room);
+      const image = images[0];
+      assert.equal(image.src, f.assets.backdrop[kind].src);
+      close(image.alpha, highContrast ? .52 : 1);
+      const [x, y] = sourcePoint(image, [0, 0]);
+      const [end, bottom] = sourcePoint(image, [2172, 724]);
+      assert.ok(x <= 1e-6 && y <= 1e-6 && end >= f.renderer.W - 1e-6 && bottom >= f.renderer.H * .605 - 1e-6);
+      close(end - x, (bottom - y) * 3);
+    }
+  }
+});
+for (const [kind, [room]] of Object.entries(panoramaRooms)) {
+  test(kind + ' backdrop retains native wall if scope, load or dimensions fail', async () => {
+    for (const mode of ['sceneScope', 'terrainScope', 'pending', 'failed', 'wrong-size']) {
+      const assets = panoramaAssets(), wall = assets.backdrop[kind];
+      if (mode.endsWith('Scope')) wall[mode] = ['foreign'];
+      const f = boot({ assets, behavior: mode.endsWith('Scope') ? {} : { [wall.src]: mode } });
+      if (mode !== 'pending') await f.api.preload();
+      f.game.enter(room);
+      assertNativeParity(f, 'backdrop', [0]);
+    }
+  });
+}

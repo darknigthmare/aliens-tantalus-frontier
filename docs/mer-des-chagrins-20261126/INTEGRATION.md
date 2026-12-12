@@ -1,3 +1,13 @@
+# La Mer des Chagrins — édition visuelle 0.10.9 du 12 décembre 2026
+
+**170 PNG pour 330 295 361 octets.** La [galerie](../../dlc/sea-of-sorrows-visual/galerie.html) affiche 170 entrées. Le moteur peut en utiliser 166 dans les salles et quatre dans l’interface. Les 164 entrées précédentes conservent leurs octets et leurs métadonnées. La simulation reste en 0.10.0.
+
+Les 12 fonds peints se répartissent sur 34 salles. Les six nouveaux panoramas de 2 172 × 724 pixels défilent sans répétition sur la largeur de la vue. La caméra parcourt au plus 24 % de cette largeur supplémentaire. Chaque peinture est mise à l’échelle uniformément et limitée à la zone au-dessus du sol. Le vent du sable reste animé sauf en mode de mouvement réduit. Le décor procédural prend le relais quand une image manque ou tarde à charger.
+
+Les [contrôles de l’édition](VALIDATION_0_10_9.json) comprennent 149 tests du rendu, les 170 métadonnées, six tests de récupération et 486 cas Canvas. Sur les 136 cas dédiés aux arrière-plans, 56 concernent les nouveautés. Le parcours au clavier rejoint s03. Les 14 autres départs chargent des sauvegardes de contrôle indépendantes. Les deux présentations ont été comparées à chaque départ. Le test de panne des six images vérifie le dessin de secours, le mouvement et les sauvegardes.
+
+La [bible](BIBLE_COMPLETION_20261126.md) et le [registre des peintures](GENERATION_0_10_9.json) précisent le périmètre de chaque salle. La campagne intégrale et la fidélité au roman restent à vérifier.
+
 # La Mer des Chagrins — édition visuelle 0.10.8 du 12 décembre 2026
 
 **164 PNG pour 316 696 971 octets.** La galerie présente les 164 images. Le moteur peut en afficher 160 dans les salles et quatre sont réservées à l’interface. Les 158 originaux précédents et toutes leurs métadonnées sont préservés. La simulation reste en 0.10.0.

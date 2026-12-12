@@ -949,7 +949,13 @@ function setupXenoTrialsUiV96() {
 
 // Once the story ending is reached, the briefing table plays the ending theme (also after a cinematic).
 function viewAudioSceneV188(name) {
-  return ['operations', 'command'].includes(name) && storyEndingReachedV188(saveSystem.data) ? 'ending' : resolveViewAudioSceneV77(name);
+  return ['operations', 'command'].includes(name) && storyEndingReachedV188(saveSystem.data) ? 'ending'
+    : resolveViewAudioSceneV77(name, name === 'hub' ? shipMusicContextPass11() : null);
+}
+function shipMusicContextPass11() {
+  if (standaloneContext || hubEngine.isPortMeridienV90?.() || hubEngine.isAsphodeleV188?.()) return null;
+  const ship = saveSystem.data.hub;
+  return { roomId: (hubEngine.running && hubEngine.currentRoom?.()?.id) || ship.roomId, activeCrisis: ship.activeCrisis };
 }
 function showView(name) {
   name = resolvePlayerViewV110(name, developerModeV110);
@@ -3538,6 +3544,12 @@ function translateObjectiveV185(kind, objective) {
 
 function renderHubStatus(status = lastHubStatus) {
   lastHubStatus = status || lastHubStatus;
+  // Crossing the briefing threshold or resolving a crisis changes the score
+  // in place. A running cinematic owns its music until the normal return.
+  if (activeView === 'hub' && hubEngine.running && !cinematicReturnV188 && !cinematicPlayerV188.active) {
+    const mood = viewAudioSceneV188('hub');
+    if (mood !== audio.scene) audio.setMusicMoodV188(mood);
+  }
   const deck = status?.deck ?? saveSystem.data.hub.deck;
   const room = status?.roomName || HUB_DECKS[deck]?.rooms.find((entry) => entry.id === saveSystem.data.hub.roomId)?.name || saveSystem.data.hub.roomId;
   byId('hub-deck-label').textContent = tFromFrenchV185(status?.deckName || HUB_DECKS[deck]?.name || `PONT ${deck + 1}`);

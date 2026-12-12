@@ -1,0 +1,2172 @@
+{
+  "schemaVersion": 1,
+  "title": "La Mer des Chagrins — édition visuelle 0.10.9",
+  "date": "2026-12-12",
+  "baseCommit": "493b85fbddcadd60f26a05cfbe117aaa3adaf92d",
+  "scope": {
+    "visualVersion": "0.10.9",
+    "simulationVersion": "0.10.0",
+    "pngFiles": 170,
+    "newOriginalPngFiles": 6,
+    "newPngBytes": 13598390,
+    "totalPngBytes": 330295361,
+    "worldRendererMappings": 166,
+    "interfaceOnlyPng": 4,
+    "canonicalOneToOneCertified": false,
+    "fullNovelCompared": false,
+    "fullCampaignPlayed": false
+  },
+  "source": {
+    "visual": {
+      "command": "npm run test:mer-des-chagrins-visual",
+      "tests": 149,
+      "passed": 149,
+      "failed": 0,
+      "logSha256": "7c25e95b3a2d08611cf1f02a5da6a63810ce02ae347cd4c2a84c692ed7b1570b"
+    },
+    "recovery": {
+      "command": "npm run test:mer-des-chagrins-recovery",
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "logSha256": "4b709443c1ab9a6d0fac14e144aedd0b6ea7e3af456ff0196bf52fc5e10ba25c",
+      "reconstructedRuntimeRevisions": [
+        "0.10.8",
+        "0.10.7",
+        "0.10.6",
+        "0.10.5"
+      ]
+    },
+    "metadata": {
+      "command": "python3 -B scripts/verify-mer-sprite-metadata-20261126.py",
+      "verifiedPngFiles": 170,
+      "verifiedBytes": 330295361,
+      "uniquePngHashes": 170,
+      "historicalPngFilesUnchanged": 119,
+      "historicalInventorySha256": "5aaa154ce42483758ffc2693dd117938f3c50fd4f3b50d01c17c3c99d746ee7e",
+      "previousEditionPngAndMetadataUnchanged": 164,
+      "previousEditionAssetRowsSha256": "2436c1131f6c5784931a2b0fe572e136367bbc0bcf1a256cd21a63be525fd9bf",
+      "newThisEditionPngFiles": 12,
+      "newSourcePngFiles": 51,
+      "categories": {
+        "characters": 36,
+        "corpses": 1,
+        "creatures": 2,
+        "decor": 52,
+        "devices": 6,
+        "doors": 5,
+        "effects": 6,
+        "equipment": 20,
+        "objectives": 5,
+        "obstacles": 6,
+        "organic": 1,
+        "parasites": 2,
+        "planets": 1,
+        "stretchers": 2,
+        "terrain": 9,
+        "weapons": 4,
+        "backdrop": 12
+      },
+      "browserGameplayCertified": false
+    },
+    "currentRuntimeManifestSha256": "b07530b98ca9dfdc87e0341324f9ab4651fa393351d3954d0854f4e68c999c23",
+    "restore": {
+      "command": "python3 -B scripts/verify-mer-des-chagrins-restore.py",
+      "tests": 21,
+      "passed": 21,
+      "failed": 0,
+      "logSha256": "7f69a1bfc32775bfc8eb71e4838914da16da4f503faa2a8ec062b61eb91cfab7",
+      "fullArchiveReconstruction": false
+    }
+  },
+  "canvas": {
+    "script": "scripts/qa-mer-visual-canvas-20261126.mjs",
+    "command": "node scripts/qa-mer-visual-canvas-20261126.mjs",
+    "rawReportSha256": "fa12c4a8e86f821ae50a8589e51a79e6a95c4cc517ec2af91ae0de4032b1634c",
+    "engine": "@napi-rs/canvas",
+    "engineVersion": "0.1.100",
+    "browserJourney": false,
+    "totalCases": 486,
+    "newBackdropCases": 56,
+    "counts": {
+      "declared": 170,
+      "loaded": 170,
+      "rooms": 50,
+      "savedRoomCaptures": 8,
+      "poseAndWeaponCases": 24,
+      "locomotionCases": 16,
+      "walkingCases": 8,
+      "restCases": 4,
+      "reducedMotionCases": 4,
+      "detailCases": 38,
+      "detailGroups": {
+        "effect": 6,
+        "lamp": 4,
+        "light-panel": 2,
+        "shutter": 3,
+        "bulkhead": 4,
+        "native-door-fallback": 19
+      },
+      "savedDiagnosticCaptures": 7,
+      "capturedDetailCases": 23,
+      "continuationCases": 11,
+      "editionCases": 35,
+      "capturedEditionCases": 26,
+      "extensionCases": 96,
+      "extensionGroups": {
+        "armed-gait": 36,
+        "device-state": 22,
+        "sensor-state": 5,
+        "weakpoint-state": 6,
+        "frontal-portal": 22,
+        "hive-terrain": 5
+      },
+      "capturedExtensionCases": 38,
+      "interiorTerrainCases": 80,
+      "backdropCases": 136,
+      "newAssetKindsDrawn": 6,
+      "previousEditionSourceInventory": 164,
+      "pngKindsDrawn": 158
+    },
+    "checks": {
+      "allImageDimensionsMatch": true,
+      "allImageSourcesUnchanged": true,
+      "immutableCampaignModulesUnchanged": true,
+      "simulationPrototypeUnchanged": true,
+      "targetingArchitectureAndEventAdmissionUnchanged": true,
+      "unmodifiedNativeMethods": [
+        "architecture",
+        "pickTarget",
+        "worldDressing",
+        "lightOverlay",
+        "tacticalOverlay",
+        "addEffect"
+      ],
+      "allRoomStatesUnchangedByRendering": true,
+      "allFixtureSavesUnchangedByRendering": true,
+      "restAndReducedMotionPixelsStable": true,
+      "nativeDoorFallbackPixelsIdentical": true,
+      "sixEffectsUseNativeActionsAndState": true,
+      "armedGaitsRespectActorAndActionScope": true,
+      "completedDeviceNativeLabelsRetained": true,
+      "sensorStatesUseNativeActions": true,
+      "weakpointDestructionUsesNativeDamage": true,
+      "frontalPortalNativeWallsAndLabelsRetained": true,
+      "nativeApproachMarkersFollowPngSurfaces": true,
+      "hiveGroundLimitedToTwoExistingRooms": true,
+      "interiorGroundLimitedToTwentyExistingRooms": true,
+      "interiorGroundBothPresentationsAndContrasts": true,
+      "interiorGroundClockIndependent": true,
+      "backdropScopeAndParallax": true
+    },
+    "newBackdropAssets": [
+      "backdrop/bridge",
+      "backdrop/camp",
+      "backdrop/hangar",
+      "backdrop/lift",
+      "backdrop/ruins",
+      "backdrop/sand"
+    ],
+    "newBackdropFixtures": [
+      {
+        "id": "backdrop/s01/HYBRID/false",
+        "room": "s01",
+        "presentation": "HYBRID",
+        "highContrast": false,
+        "drawn": [
+          "backdrop/sand"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "28538fb67045c7fa27d635d3e7e57d2875eb1d6a66bcf1f5bdbce3476f593528",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": false,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s01/HYBRID/true",
+        "room": "s01",
+        "presentation": "HYBRID",
+        "highContrast": true,
+        "drawn": [
+          "backdrop/sand"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "709077c8d85ffb084442c424d6270b1de93cae6c31c24328a06d7022d5c60135",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": false,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s01/CLASSIC/false",
+        "room": "s01",
+        "presentation": "CLASSIC",
+        "highContrast": false,
+        "drawn": [
+          "backdrop/sand"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "28538fb67045c7fa27d635d3e7e57d2875eb1d6a66bcf1f5bdbce3476f593528",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": false,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s01/CLASSIC/true",
+        "room": "s01",
+        "presentation": "CLASSIC",
+        "highContrast": true,
+        "drawn": [
+          "backdrop/sand"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "709077c8d85ffb084442c424d6270b1de93cae6c31c24328a06d7022d5c60135",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": false,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s02/HYBRID/false",
+        "room": "s02",
+        "presentation": "HYBRID",
+        "highContrast": false,
+        "drawn": [
+          "backdrop/sand"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "80f5a71d4a53197c5d349a5d182638388e9439ae31551742d7670eabec81a50d",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": false,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s02/HYBRID/true",
+        "room": "s02",
+        "presentation": "HYBRID",
+        "highContrast": true,
+        "drawn": [
+          "backdrop/sand"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "57b33ea63241fbaa7eae600c0e5bc406955de5933ed8b73ac19a73c51c9db66f",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": false,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s02/CLASSIC/false",
+        "room": "s02",
+        "presentation": "CLASSIC",
+        "highContrast": false,
+        "drawn": [
+          "backdrop/sand"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "80f5a71d4a53197c5d349a5d182638388e9439ae31551742d7670eabec81a50d",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": false,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s02/CLASSIC/true",
+        "room": "s02",
+        "presentation": "CLASSIC",
+        "highContrast": true,
+        "drawn": [
+          "backdrop/sand"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "57b33ea63241fbaa7eae600c0e5bc406955de5933ed8b73ac19a73c51c9db66f",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": false,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s10/HYBRID/false",
+        "room": "s10",
+        "presentation": "HYBRID",
+        "highContrast": false,
+        "drawn": [
+          "backdrop/hangar"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "bebcba53ce3b7e61bb75bfba6660a4bd1abcbdadfd8015a78cfe2f2128e4c624",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s10/HYBRID/true",
+        "room": "s10",
+        "presentation": "HYBRID",
+        "highContrast": true,
+        "drawn": [
+          "backdrop/hangar"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "b36f5d4cfc975d858cf42c3f94194caaca789290cfa933a63a8f0e920eba7b00",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s10/CLASSIC/false",
+        "room": "s10",
+        "presentation": "CLASSIC",
+        "highContrast": false,
+        "drawn": [
+          "backdrop/hangar"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "bebcba53ce3b7e61bb75bfba6660a4bd1abcbdadfd8015a78cfe2f2128e4c624",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s10/CLASSIC/true",
+        "room": "s10",
+        "presentation": "CLASSIC",
+        "highContrast": true,
+        "drawn": [
+          "backdrop/hangar"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "b36f5d4cfc975d858cf42c3f94194caaca789290cfa933a63a8f0e920eba7b00",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s11/HYBRID/false",
+        "room": "s11",
+        "presentation": "HYBRID",
+        "highContrast": false,
+        "drawn": [
+          "backdrop/sand"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "b21190ffeef064c797514d84b33029018a31795713be151b6fa85480fa553f6c",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": false,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s11/HYBRID/true",
+        "room": "s11",
+        "presentation": "HYBRID",
+        "highContrast": true,
+        "drawn": [
+          "backdrop/sand"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "ebf00a596e3f0a3152d84dd315d5c5510cba64b057c3e5241549d30aad69ce77",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": false,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s11/CLASSIC/false",
+        "room": "s11",
+        "presentation": "CLASSIC",
+        "highContrast": false,
+        "drawn": [
+          "backdrop/sand"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "b21190ffeef064c797514d84b33029018a31795713be151b6fa85480fa553f6c",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": false,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s11/CLASSIC/true",
+        "room": "s11",
+        "presentation": "CLASSIC",
+        "highContrast": true,
+        "drawn": [
+          "backdrop/sand"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "ebf00a596e3f0a3152d84dd315d5c5510cba64b057c3e5241549d30aad69ce77",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": false,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s12/HYBRID/false",
+        "room": "s12",
+        "presentation": "HYBRID",
+        "highContrast": false,
+        "drawn": [
+          "backdrop/camp"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "ac629e1a7ddb44c46d005c5e0addde6c006467c72fb321ef88d6608edacbc4c1",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s12/HYBRID/true",
+        "room": "s12",
+        "presentation": "HYBRID",
+        "highContrast": true,
+        "drawn": [
+          "backdrop/camp"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "2dd06f08d83633a596e00f5374449a5ebf9d4554cd5cbc9a0848577883fd1d4e",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s12/CLASSIC/false",
+        "room": "s12",
+        "presentation": "CLASSIC",
+        "highContrast": false,
+        "drawn": [
+          "backdrop/camp"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "ac629e1a7ddb44c46d005c5e0addde6c006467c72fb321ef88d6608edacbc4c1",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s12/CLASSIC/true",
+        "room": "s12",
+        "presentation": "CLASSIC",
+        "highContrast": true,
+        "drawn": [
+          "backdrop/camp"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "2dd06f08d83633a596e00f5374449a5ebf9d4554cd5cbc9a0848577883fd1d4e",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s14/HYBRID/false",
+        "room": "s14",
+        "presentation": "HYBRID",
+        "highContrast": false,
+        "drawn": [
+          "backdrop/lift"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "b0c11c3bf394a0dfa8f68dc8f5bdbcc5a971cab06dffa446ce81d6e5cec11397",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s14/HYBRID/true",
+        "room": "s14",
+        "presentation": "HYBRID",
+        "highContrast": true,
+        "drawn": [
+          "backdrop/lift"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "b4b3f0ea8ef2e4f2ec4e6f31defa37156391ebb8fe4cb0f7af9ca41d7abadb49",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s14/CLASSIC/false",
+        "room": "s14",
+        "presentation": "CLASSIC",
+        "highContrast": false,
+        "drawn": [
+          "backdrop/lift"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "b0c11c3bf394a0dfa8f68dc8f5bdbcc5a971cab06dffa446ce81d6e5cec11397",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s14/CLASSIC/true",
+        "room": "s14",
+        "presentation": "CLASSIC",
+        "highContrast": true,
+        "drawn": [
+          "backdrop/lift"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "b4b3f0ea8ef2e4f2ec4e6f31defa37156391ebb8fe4cb0f7af9ca41d7abadb49",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s15/HYBRID/false",
+        "room": "s15",
+        "presentation": "HYBRID",
+        "highContrast": false,
+        "drawn": [
+          "backdrop/lift"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "39c1274f41c60e9b27f882b9aa02050f37dd4e173fca90eae87649cb5039a2f0",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s15/HYBRID/true",
+        "room": "s15",
+        "presentation": "HYBRID",
+        "highContrast": true,
+        "drawn": [
+          "backdrop/lift"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "73c63d636d0773110242a1885c9942f12b82e61930ec88d9aaac35dc60045948",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s15/CLASSIC/false",
+        "room": "s15",
+        "presentation": "CLASSIC",
+        "highContrast": false,
+        "drawn": [
+          "backdrop/lift"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "39c1274f41c60e9b27f882b9aa02050f37dd4e173fca90eae87649cb5039a2f0",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s15/CLASSIC/true",
+        "room": "s15",
+        "presentation": "CLASSIC",
+        "highContrast": true,
+        "drawn": [
+          "backdrop/lift"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "73c63d636d0773110242a1885c9942f12b82e61930ec88d9aaac35dc60045948",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s21/HYBRID/false",
+        "room": "s21",
+        "presentation": "HYBRID",
+        "highContrast": false,
+        "drawn": [
+          "backdrop/ruins"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "2e03836cea627c6cf5110c511ec9bbfd7043afb7189596ce7f8fb23a1a6725ed",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s21/HYBRID/true",
+        "room": "s21",
+        "presentation": "HYBRID",
+        "highContrast": true,
+        "drawn": [
+          "backdrop/ruins"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "ac3900c887c02456bb51d51af0cfe25ae3128f8c43f3c6b4d8ba97c7fe7d9e7c",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s21/CLASSIC/false",
+        "room": "s21",
+        "presentation": "CLASSIC",
+        "highContrast": false,
+        "drawn": [
+          "backdrop/ruins"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "2e03836cea627c6cf5110c511ec9bbfd7043afb7189596ce7f8fb23a1a6725ed",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s21/CLASSIC/true",
+        "room": "s21",
+        "presentation": "CLASSIC",
+        "highContrast": true,
+        "drawn": [
+          "backdrop/ruins"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "ac3900c887c02456bb51d51af0cfe25ae3128f8c43f3c6b4d8ba97c7fe7d9e7c",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s22/HYBRID/false",
+        "room": "s22",
+        "presentation": "HYBRID",
+        "highContrast": false,
+        "drawn": [
+          "backdrop/ruins"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "0e35c8a0d940d16656414944b76c442dd6f1efd00c8191785af93fa7cec79d98",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s22/HYBRID/true",
+        "room": "s22",
+        "presentation": "HYBRID",
+        "highContrast": true,
+        "drawn": [
+          "backdrop/ruins"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "7ca355b741d236d68e4352a5ec99445581c16d54599e7ea6370a4614268af334",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s22/CLASSIC/false",
+        "room": "s22",
+        "presentation": "CLASSIC",
+        "highContrast": false,
+        "drawn": [
+          "backdrop/ruins"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "0e35c8a0d940d16656414944b76c442dd6f1efd00c8191785af93fa7cec79d98",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s22/CLASSIC/true",
+        "room": "s22",
+        "presentation": "CLASSIC",
+        "highContrast": true,
+        "drawn": [
+          "backdrop/ruins"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "7ca355b741d236d68e4352a5ec99445581c16d54599e7ea6370a4614268af334",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s25/HYBRID/false",
+        "room": "s25",
+        "presentation": "HYBRID",
+        "highContrast": false,
+        "drawn": [
+          "backdrop/bridge"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "49f3fd419fc85f518ba529b3e441cfc0c8c6c7b9cdfe2a4bf8ef58cdbc276fa5",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s25/HYBRID/true",
+        "room": "s25",
+        "presentation": "HYBRID",
+        "highContrast": true,
+        "drawn": [
+          "backdrop/bridge"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "5c5947199823b9473c226a619e04bc426857c27edb4ff8f7aa5e0af7b99c12bd",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s25/CLASSIC/false",
+        "room": "s25",
+        "presentation": "CLASSIC",
+        "highContrast": false,
+        "drawn": [
+          "backdrop/bridge"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "49f3fd419fc85f518ba529b3e441cfc0c8c6c7b9cdfe2a4bf8ef58cdbc276fa5",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s25/CLASSIC/true",
+        "room": "s25",
+        "presentation": "CLASSIC",
+        "highContrast": true,
+        "drawn": [
+          "backdrop/bridge"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "5c5947199823b9473c226a619e04bc426857c27edb4ff8f7aa5e0af7b99c12bd",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s30/HYBRID/false",
+        "room": "s30",
+        "presentation": "HYBRID",
+        "highContrast": false,
+        "drawn": [
+          "backdrop/lift"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "1ad6bc94367a08cfd2c9a52520ad9dba29d0a27e0fb5e3576940db7710dbc0a7",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s30/HYBRID/true",
+        "room": "s30",
+        "presentation": "HYBRID",
+        "highContrast": true,
+        "drawn": [
+          "backdrop/lift"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "f0b9c276b44a46183fe65ea2af8d7e69f6a67b153d1948e70d4217e9c64cc38d",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s30/CLASSIC/false",
+        "room": "s30",
+        "presentation": "CLASSIC",
+        "highContrast": false,
+        "drawn": [
+          "backdrop/lift"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "1ad6bc94367a08cfd2c9a52520ad9dba29d0a27e0fb5e3576940db7710dbc0a7",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s30/CLASSIC/true",
+        "room": "s30",
+        "presentation": "CLASSIC",
+        "highContrast": true,
+        "drawn": [
+          "backdrop/lift"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "f0b9c276b44a46183fe65ea2af8d7e69f6a67b153d1948e70d4217e9c64cc38d",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s36/HYBRID/false",
+        "room": "s36",
+        "presentation": "HYBRID",
+        "highContrast": false,
+        "drawn": [
+          "backdrop/sand"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "5a474bd3e1096733f43781cb76c900b2cb733b8a1819a0e8999b09b592742b6e",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": false,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s36/HYBRID/true",
+        "room": "s36",
+        "presentation": "HYBRID",
+        "highContrast": true,
+        "drawn": [
+          "backdrop/sand"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "c99c8da571e3e18345ae36df0d306441d5f2375bb50aaf6708131789639ee118",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": false,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s36/CLASSIC/false",
+        "room": "s36",
+        "presentation": "CLASSIC",
+        "highContrast": false,
+        "drawn": [
+          "backdrop/sand"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "5a474bd3e1096733f43781cb76c900b2cb733b8a1819a0e8999b09b592742b6e",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": false,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s36/CLASSIC/true",
+        "room": "s36",
+        "presentation": "CLASSIC",
+        "highContrast": true,
+        "drawn": [
+          "backdrop/sand"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "c99c8da571e3e18345ae36df0d306441d5f2375bb50aaf6708131789639ee118",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": false,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s37/HYBRID/false",
+        "room": "s37",
+        "presentation": "HYBRID",
+        "highContrast": false,
+        "drawn": [
+          "backdrop/hangar"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "10cebf4075feebb2b8968c3992f69abbb906aa1a61a6d8df1f63674e80a1735b",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s37/HYBRID/true",
+        "room": "s37",
+        "presentation": "HYBRID",
+        "highContrast": true,
+        "drawn": [
+          "backdrop/hangar"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "96db5c564ab46fe3b688df3191bb43019516fa4013669ff74b7370743722ccd2",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s37/CLASSIC/false",
+        "room": "s37",
+        "presentation": "CLASSIC",
+        "highContrast": false,
+        "drawn": [
+          "backdrop/hangar"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "10cebf4075feebb2b8968c3992f69abbb906aa1a61a6d8df1f63674e80a1735b",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s37/CLASSIC/true",
+        "room": "s37",
+        "presentation": "CLASSIC",
+        "highContrast": true,
+        "drawn": [
+          "backdrop/hangar"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "96db5c564ab46fe3b688df3191bb43019516fa4013669ff74b7370743722ccd2",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s43/HYBRID/false",
+        "room": "s43",
+        "presentation": "HYBRID",
+        "highContrast": false,
+        "drawn": [
+          "backdrop/ruins"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "2c14593e4632b2b4ea0a4860d27d3ae484ae3c22dba19bea99d08b1b5f9a7f9a",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s43/HYBRID/true",
+        "room": "s43",
+        "presentation": "HYBRID",
+        "highContrast": true,
+        "drawn": [
+          "backdrop/ruins"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "79a0ccb4372e46fe3f8c516ae8ad53f1dcf6136e5768ed43977093b49fa1e05f",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s43/CLASSIC/false",
+        "room": "s43",
+        "presentation": "CLASSIC",
+        "highContrast": false,
+        "drawn": [
+          "backdrop/ruins"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "2c14593e4632b2b4ea0a4860d27d3ae484ae3c22dba19bea99d08b1b5f9a7f9a",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      },
+      {
+        "id": "backdrop/s43/CLASSIC/true",
+        "room": "s43",
+        "presentation": "CLASSIC",
+        "highContrast": true,
+        "drawn": [
+          "backdrop/ruins"
+        ],
+        "saveUnchanged": true,
+        "activeWorkUnchanged": true,
+        "pixelSha256": "79a0ccb4372e46fe3f8c516ae8ad53f1dcf6136e5768ed43977093b49fa1e05f",
+        "width": 600,
+        "height": 380,
+        "changedBoundsAgainstNative": [
+          0,
+          0,
+          600,
+          230
+        ],
+        "clockIndependent": true,
+        "reducedMotionStable": true,
+        "cameraParallax": true
+      }
+    ]
+  },
+  "nativeBrowser": {
+    "chromium": "154.0.8037.57",
+    "productionBuild": false,
+    "counts": {
+      "checks": 9,
+      "passed": 9,
+      "failed": 0,
+      "declaredImportedRooms": 14,
+      "nativeCampaignCompleted": false
+    },
+    "sourceHashes": {
+      "dlc/sea-of-sorrows/src/main.js": "3ade64a967abd10672afac1ed6fda14888b67a288a49f9467b113071a3941825",
+      "dlc/sea-of-sorrows/src/core.js": "987dfd21417803619c2dfbe655f9daba090684d88a27ae3f406cf7988fb7001d",
+      "dlc/sea-of-sorrows/src/data.js": "09a0b144929bba6892ed66319687fc49d98e59c0fdc3f4405add8dc175aea51c",
+      "dlc/sea-of-sorrows/src/render.js": "19ce8ed0e479f23de97cf891fe5a01cc18028c24c44e2851a9a285ae90dcac83",
+      "dlc/sea-of-sorrows-visual/src/art-pack.js": "6109a2a52840d0b81b57f59d178fa8ab0aca431d4b6aaf6b5819fc3f9e38ba2f",
+      "dlc/sea-of-sorrows-visual/src/png-renderer.js": "0814c5586fc8d8717b71a07dde5f04da0be67aedcd4aa9502b52fba9a0fcc998",
+      "dlc/sea-of-sorrows-visual/sprites/backdrop/medical.png": "0f23346c1fdb6fcc3dd8014eac551be4c4ddb8342c132d6475bd233eade24fb6",
+      "dlc/sea-of-sorrows-visual/sprites/backdrop/office.png": "d2c13d22f705950f7b1c56347b4876c169b6395500f0a70c6f94739e82d5a54a",
+      "dlc/sea-of-sorrows-visual/sprites/backdrop/decon.png": "47b5d90f45ecda24fbc62695c04b698930829daea070a07fd8d6f7cdd46d8e13",
+      "dlc/sea-of-sorrows-visual/sprites/backdrop/power.png": "42da89b8550338078699175344ff7eb121fa9166697aa014cdaa4096bc5eef42",
+      "dlc/sea-of-sorrows-visual/sprites/backdrop/relay.png": "d119e8db80dcc5c47a3ab6fe10e94559e8b530047855becd45456f63e7bb961d",
+      "dlc/sea-of-sorrows-visual/sprites/backdrop/workshop.png": "4746537192e859318729cd9ad7a3944dd6c91c580c311fdb21f3c6e7e05e68f4"
+    },
+    "sourceBytesUnchanged": true,
+    "driverSha256": "460b729d56011c1bd351141003ab139c10bcfc35f4da0598271a50ac9b8db36e",
+    "fixtureDeclaration": {
+      "nativeJourney": "New exploration game through the real UI. Actual keyboard, native door transfer and carottier operation. Read-only game/renderer inspection through existing ?qa hook. No writes to the live game object.",
+      "storage": "One explicitly named unrelated localStorage sentinel. No campaign save is injected into storage.",
+      "importFixtures": "Fourteen independent new games, one per imported room. Each fixture was produced with the native enter and exportSave methods and loaded through the save import control.",
+      "failedImageContext": "A fresh context changes only the six backdrop image URLs to declared HTTP404 URLs through actual native Image loading. The gameplay and all other images remain native."
+    },
+    "rawReportSha256": "090ce333ce6c3780da2a5fc4b5c62e87b0819e4d4c6a05c3c4467ad9e57f7c04",
+    "checks": [
+      {
+        "name": "Real new expedition starts with UI and native initial state",
+        "passed": true
+      },
+      {
+        "name": "Native exterior passage works there and back through keyboard interaction",
+        "passed": true
+      },
+      {
+        "name": "Native carottier operation completes and transfers into existing medical room with active wall",
+        "passed": true
+      },
+      {
+        "name": "Pause gates movement; actual map and codex controls open",
+        "passed": true
+      },
+      {
+        "name": "Actual F6 presentation switch preserves progression",
+        "passed": true
+      },
+      {
+        "name": "Native UI save and real export survive full page reload",
+        "passed": true
+      },
+      {
+        "name": "Visible mobile control moves the player and preserves unrelated storage",
+        "passed": true
+      },
+      {
+        "name": "Fourteen declared native save imports consume only their scoped new panorama on desktop/mobile",
+        "passed": true
+      },
+      {
+        "name": "Fresh-context real failed wall images retain native wall, keyboard and save",
+        "passed": true
+      }
+    ],
+    "journey": {
+      "Real new expedition starts with UI and native initial state": {
+        "room": "s01",
+        "x": 180,
+        "z": 0.55,
+        "hp": 100,
+        "presentation": "HYBRID",
+        "objectiveIndex": 0,
+        "completed": [],
+        "flags": {}
+      },
+      "Native exterior passage works there and back through keyboard interaction": {
+        "before": {
+          "room": "s01",
+          "x": 180,
+          "z": 0.55,
+          "hp": 100,
+          "presentation": "HYBRID",
+          "objectiveIndex": 0,
+          "completed": [],
+          "flags": {}
+        },
+        "there": {
+          "room": "s02",
+          "x": 192,
+          "z": 0.55,
+          "hp": 100,
+          "presentation": "HYBRID",
+          "objectiveIndex": 0,
+          "completed": [],
+          "flags": {}
+        },
+        "back": {
+          "room": "s01",
+          "x": 1768,
+          "z": 0.55,
+          "hp": 100,
+          "presentation": "HYBRID",
+          "objectiveIndex": 0,
+          "completed": [],
+          "flags": {}
+        },
+        "final": {
+          "room": "s02",
+          "x": 192,
+          "z": 0.55,
+          "hp": 100,
+          "presentation": "HYBRID",
+          "objectiveIndex": 0,
+          "completed": [],
+          "flags": {}
+        },
+        "inputs": "actual ArrowRight/Left and KeyE; no object writes"
+      },
+      "Native carottier operation completes and transfers into existing medical room with active wall": {
+        "before": {
+          "room": "s02",
+          "x": 1087.0504999999973,
+          "z": 0.55,
+          "hp": 100,
+          "presentation": "HYBRID",
+          "objectiveIndex": 0,
+          "completed": [],
+          "flags": {}
+        },
+        "after": {
+          "room": "s03",
+          "x": 180,
+          "z": 0.55,
+          "hp": 100,
+          "presentation": "HYBRID",
+          "objectiveIndex": 1,
+          "completed": [
+            "o01-01"
+          ],
+          "flags": {
+            "accident": true
+          }
+        },
+        "operation": "native 3-second held interaction at the actual carottier; accident/story then physical keyboard walk to the unlocked transport passage",
+        "operationCompletedBeforePassage": {
+          "room": "s02",
+          "x": 1087.0504999999973,
+          "z": 0.55,
+          "hp": 100,
+          "presentation": "HYBRID",
+          "objectiveIndex": 1,
+          "completed": [
+            "o01-01"
+          ],
+          "flags": {
+            "accident": true
+          }
+        },
+        "medicalPngDraws": 62
+      },
+      "Pause gates movement; actual map and codex controls open": {
+        "pausePositionStable": true,
+        "mapTitle": "Carte de l’expédition",
+        "codexTitle": "Dossiers de l’expédition",
+        "codexSearch": "actual input; no dossier unlock injected"
+      },
+      "Actual F6 presentation switch preserves progression": {
+        "before": "HYBRID",
+        "after": "CLASSIC",
+        "restored": "HYBRID",
+        "progressionPreserved": true
+      },
+      "Native UI save and real export survive full page reload": {
+        "saved": {
+          "room": "s03",
+          "x": 180,
+          "z": 0.55,
+          "hp": 100,
+          "presentation": "HYBRID",
+          "objectiveIndex": 1,
+          "completed": [
+            "o01-01"
+          ],
+          "flags": {
+            "accident": true
+          }
+        },
+        "restored": {
+          "room": "s03",
+          "x": 180,
+          "z": 0.55,
+          "hp": 100,
+          "presentation": "HYBRID",
+          "objectiveIndex": 1,
+          "completed": [
+            "o01-01"
+          ],
+          "flags": {
+            "accident": true
+          }
+        },
+        "sha256": "31ac32471d2586866a555c9abbb03370ec2bfcce6bdc00dc7de1a446585c2fc1",
+        "bytes": 6522,
+        "unrelatedKeysPreserved": [
+          "atf:qa:mer-pass11:unrelated"
+        ]
+      },
+      "Visible mobile control moves the player and preserves unrelated storage": {
+        "beforeX": 180,
+        "afterX": 292.68850000000054,
+        "viewport": {
+          "viewport": 390,
+          "document": 390
+        },
+        "nativePointerHold": true
+      }
+    },
+    "independentSaveImports": [
+      {
+        "room": "s01",
+        "kind": "sand",
+        "presentation": "HYBRID",
+        "nativeMode": "DEPTH",
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "backdropDrawsBefore": 19,
+        "backdropDrawsAfter": 47,
+        "otherBackdropDrawsUnchanged": true,
+        "floorAlsoDrawn": true,
+        "objectiveIndex": 0,
+        "unrelatedStoragePreserved": true,
+        "declaredInputSha256": "852b8de2d96c6d4cc43ee905d178b7564ca9dd77f260f642b5ce5a4dce814f94"
+      },
+      {
+        "room": "s02",
+        "kind": "sand",
+        "presentation": "CLASSIC",
+        "nativeMode": "SIDE",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "backdropDrawsBefore": 101,
+        "backdropDrawsAfter": 132,
+        "otherBackdropDrawsUnchanged": true,
+        "floorAlsoDrawn": true,
+        "objectiveIndex": 0,
+        "unrelatedStoragePreserved": true,
+        "declaredInputSha256": "6ca4db0b96e023a15234fde846931cffcdf3a7e0ce17bcd12702235f462b3e9d"
+      },
+      {
+        "room": "s11",
+        "kind": "sand",
+        "presentation": "HYBRID",
+        "nativeMode": "DEPTH",
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "backdropDrawsBefore": 168,
+        "backdropDrawsAfter": 197,
+        "otherBackdropDrawsUnchanged": true,
+        "floorAlsoDrawn": true,
+        "objectiveIndex": 0,
+        "unrelatedStoragePreserved": true,
+        "declaredInputSha256": "2acfcb6452f3544653fd193bc1c097a8ccb4bfaf78b4129fac605d53fd34d6d9"
+      },
+      {
+        "room": "s36",
+        "kind": "sand",
+        "presentation": "CLASSIC",
+        "nativeMode": "SIDE",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "backdropDrawsBefore": 232,
+        "backdropDrawsAfter": 251,
+        "otherBackdropDrawsUnchanged": true,
+        "floorAlsoDrawn": true,
+        "objectiveIndex": 0,
+        "unrelatedStoragePreserved": true,
+        "declaredInputSha256": "bba8eeed1e61ab500c255ff6acae30e9cc2b1f1144ca6a1983183e7ad9e16e59"
+      },
+      {
+        "room": "s12",
+        "kind": "camp",
+        "presentation": "HYBRID",
+        "nativeMode": "HYBRID",
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "backdropDrawsBefore": 2,
+        "backdropDrawsAfter": 23,
+        "otherBackdropDrawsUnchanged": true,
+        "floorAlsoDrawn": false,
+        "objectiveIndex": 0,
+        "unrelatedStoragePreserved": true,
+        "declaredInputSha256": "0ef843465acf0e59706c75b058493e19ca5ee986f0da82b30c09ea38765ca33c"
+      },
+      {
+        "room": "s21",
+        "kind": "ruins",
+        "presentation": "CLASSIC",
+        "nativeMode": "SIDE",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "backdropDrawsBefore": 0,
+        "backdropDrawsAfter": 26,
+        "otherBackdropDrawsUnchanged": true,
+        "floorAlsoDrawn": false,
+        "objectiveIndex": 0,
+        "unrelatedStoragePreserved": true,
+        "declaredInputSha256": "21e1927eb0fbf4bb192dc7c45f522d037eb5188b7a2030907bc6fb4099777f74"
+      },
+      {
+        "room": "s22",
+        "kind": "ruins",
+        "presentation": "HYBRID",
+        "nativeMode": "DEPTH",
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "backdropDrawsBefore": 61,
+        "backdropDrawsAfter": 84,
+        "otherBackdropDrawsUnchanged": true,
+        "floorAlsoDrawn": false,
+        "objectiveIndex": 0,
+        "unrelatedStoragePreserved": true,
+        "declaredInputSha256": "4c59f059a8692031a6c7da703117fb8e8448c66469d1d9070491d68508bf2423"
+      },
+      {
+        "room": "s43",
+        "kind": "ruins",
+        "presentation": "CLASSIC",
+        "nativeMode": "SIDE",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "backdropDrawsBefore": 126,
+        "backdropDrawsAfter": 157,
+        "otherBackdropDrawsUnchanged": true,
+        "floorAlsoDrawn": false,
+        "objectiveIndex": 0,
+        "unrelatedStoragePreserved": true,
+        "declaredInputSha256": "9b9350a8f231b0eeaf2e17b2ab8793f84f2bfd3be41648c71a55bd64a1872a02"
+      },
+      {
+        "room": "s25",
+        "kind": "bridge",
+        "presentation": "HYBRID",
+        "nativeMode": "SIDE",
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "backdropDrawsBefore": 4,
+        "backdropDrawsAfter": 33,
+        "otherBackdropDrawsUnchanged": true,
+        "floorAlsoDrawn": false,
+        "objectiveIndex": 0,
+        "unrelatedStoragePreserved": true,
+        "declaredInputSha256": "9299d7886c78b9fec07f23bbafe2831b0ac41ddd76c972e41a9fdbada733cad2"
+      },
+      {
+        "room": "s14",
+        "kind": "lift",
+        "presentation": "CLASSIC",
+        "nativeMode": "SIDE",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "backdropDrawsBefore": 0,
+        "backdropDrawsAfter": 26,
+        "otherBackdropDrawsUnchanged": true,
+        "floorAlsoDrawn": false,
+        "objectiveIndex": 0,
+        "unrelatedStoragePreserved": true,
+        "declaredInputSha256": "b1b8db54107e72c8317c65183aaafb85bb80de6b39de78ae8d89a9f2aebda155"
+      },
+      {
+        "room": "s15",
+        "kind": "lift",
+        "presentation": "HYBRID",
+        "nativeMode": "HYBRID",
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "backdropDrawsBefore": 63,
+        "backdropDrawsAfter": 90,
+        "otherBackdropDrawsUnchanged": true,
+        "floorAlsoDrawn": false,
+        "objectiveIndex": 0,
+        "unrelatedStoragePreserved": true,
+        "declaredInputSha256": "35b72900eb5e279bee5ba900529a6e9cf44f22eee6386d4ddf395cda3aa87b49"
+      },
+      {
+        "room": "s30",
+        "kind": "lift",
+        "presentation": "CLASSIC",
+        "nativeMode": "SIDE",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "backdropDrawsBefore": 133,
+        "backdropDrawsAfter": 161,
+        "otherBackdropDrawsUnchanged": true,
+        "floorAlsoDrawn": false,
+        "objectiveIndex": 0,
+        "unrelatedStoragePreserved": true,
+        "declaredInputSha256": "68e110e29547d9fe94e54b46a39b9bcba926becd6924447fa0280553d6f0ff5a"
+      },
+      {
+        "room": "s10",
+        "kind": "hangar",
+        "presentation": "HYBRID",
+        "nativeMode": "DEPTH",
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "backdropDrawsBefore": 0,
+        "backdropDrawsAfter": 21,
+        "otherBackdropDrawsUnchanged": true,
+        "floorAlsoDrawn": false,
+        "objectiveIndex": 0,
+        "unrelatedStoragePreserved": true,
+        "declaredInputSha256": "bb3a4e053c7d28d24b7395be1e44e4aa753a4cb0bb4f27b48e9f8ba63a2afc7b"
+      },
+      {
+        "room": "s37",
+        "kind": "hangar",
+        "presentation": "CLASSIC",
+        "nativeMode": "SIDE",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "backdropDrawsBefore": 55,
+        "backdropDrawsAfter": 84,
+        "otherBackdropDrawsUnchanged": true,
+        "floorAlsoDrawn": false,
+        "objectiveIndex": 0,
+        "unrelatedStoragePreserved": true,
+        "declaredInputSha256": "275d367baa981d1a395eb8c5888470f1660c19532ecd92e8188c70a36b8f5303"
+      }
+    ],
+    "activeSceneCaptureDriverSha256": "49b4d05a4d2d178696dc8aab6a116e5a90ecc1823646c06982863d2648b0d1db",
+    "activeSceneScope": "Fourteen independently imported save starts. Two frames per room after an actual F6 switch. Position, objective index and completed objectives are unchanged. Each plane is drawn in both presentations. Desktop and mobile alternate between rooms. CLASSIC uses SIDE in all rooms. HYBRID follows each room’s native projection (3 HYBRID, 10 DEPTH, 1 SIDE).",
+    "failedImageFixtures": [
+      {
+        "room": "s01",
+        "assetStatus": "failed",
+        "newBackdropImageDraws": 0,
+        "nativeBackdropCalls": 82,
+        "keyboardBeforeX": 180,
+        "keyboardAfterX": 190.25,
+        "uiSaveRestoresRoom": "s01"
+      },
+      {
+        "room": "s12",
+        "assetStatus": "failed",
+        "newBackdropImageDraws": 0,
+        "nativeBackdropCalls": 175,
+        "keyboardBeforeX": 180,
+        "keyboardAfterX": 220.97950000000031,
+        "uiSaveRestoresRoom": "s12"
+      },
+      {
+        "room": "s21",
+        "assetStatus": "failed",
+        "newBackdropImageDraws": 0,
+        "nativeBackdropCalls": 282,
+        "keyboardBeforeX": 180,
+        "keyboardAfterX": 238.0765000000006,
+        "uiSaveRestoresRoom": "s21"
+      },
+      {
+        "room": "s25",
+        "assetStatus": "failed",
+        "newBackdropImageDraws": 0,
+        "nativeBackdropCalls": 376,
+        "keyboardBeforeX": 180,
+        "keyboardAfterX": 224.40299999999974,
+        "uiSaveRestoresRoom": "s25"
+      },
+      {
+        "room": "s14",
+        "assetStatus": "failed",
+        "newBackdropImageDraws": 0,
+        "nativeBackdropCalls": 475,
+        "keyboardBeforeX": 180,
+        "keyboardAfterX": 248.36749999999856,
+        "uiSaveRestoresRoom": "s14"
+      },
+      {
+        "room": "s10",
+        "assetStatus": "failed",
+        "newBackdropImageDraws": 0,
+        "nativeBackdropCalls": 572,
+        "keyboardBeforeX": 180,
+        "keyboardAfterX": 261.9795000000003,
+        "uiSaveRestoresRoom": "s10"
+      }
+    ],
+    "declaredHttp404": 6,
+    "pageErrors": 0,
+    "failedRequests": 0,
+    "consoleDiagnostics": {
+      "deliberateWallFailures": 6,
+      "localServerMissingFavicon": 1
+    },
+    "projectionPairs": [
+      {
+        "room": "s01",
+        "classicMode": "SIDE",
+        "hybridMode": "DEPTH",
+        "hybridSha256": "377432594370a9b376e6ca74b30bf9f5e9a840a03a7cbe0fd51760d3caee48cf",
+        "classicSha256": "cb01abb1435ff195874ca00bd3c704a9b51e72798d8a2ef7a37b7f4e26b5b581"
+      },
+      {
+        "room": "s02",
+        "classicMode": "SIDE",
+        "hybridMode": "DEPTH",
+        "hybridSha256": "975fc4c5b2dd63c2c8d772184b5e88314a84bd6aac9dbd049785d4b01f13547d",
+        "classicSha256": "f5ff32cdfafe62668cdda45f2031ae6ac9a0f35dcb1a05e6f3b63d8d12d4e2de"
+      },
+      {
+        "room": "s10",
+        "classicMode": "SIDE",
+        "hybridMode": "DEPTH",
+        "hybridSha256": "66ee3f9af30e2f78fbe0d69a67186e3631706a393b35cc8b0cab54030a20c1cc",
+        "classicSha256": "39480671d01e32fa7e9737efaab781f36d4e14b3d80cc780c773c88595f154ab"
+      },
+      {
+        "room": "s11",
+        "classicMode": "SIDE",
+        "hybridMode": "DEPTH",
+        "hybridSha256": "dadc9502d8d41f91b6568170593fb42b9103357368f37c2c8e7df1d64340531e",
+        "classicSha256": "de2a11985e657fc7db8a851f8c640728a400ef4ea383ea01d709fee9f2e52f7f"
+      },
+      {
+        "room": "s12",
+        "classicMode": "SIDE",
+        "hybridMode": "HYBRID",
+        "hybridSha256": "08db68ecbad533821de8a7ecf323946c4ec2f12df658d01d8571774e2385a0fc",
+        "classicSha256": "6a112ada074efac3c8969583ccb3fc8a4710beb4cf81afd057b6bed2d42e684a"
+      },
+      {
+        "room": "s14",
+        "classicMode": "SIDE",
+        "hybridMode": "DEPTH",
+        "hybridSha256": "f6bf367efcd9f4637960fae8dc9867e3a49c1ab7572d532b062581f13c83fe9e",
+        "classicSha256": "388366c7e1348702f9f08a670f3c49ac8a34bb64336958bb30346abfc5b98ba0"
+      },
+      {
+        "room": "s15",
+        "classicMode": "SIDE",
+        "hybridMode": "HYBRID",
+        "hybridSha256": "f2442df2d964b823ef606658f5d6225913e752fef06616a9e307165a0ed24551",
+        "classicSha256": "9fe9971b454be075d0b1b5e47633ce626cd77df5e1c81c819bb807fac13fc4b3"
+      },
+      {
+        "room": "s21",
+        "classicMode": "SIDE",
+        "hybridMode": "DEPTH",
+        "hybridSha256": "e9a723772c1b2045747c1872d16ce10ff54ed2dcded5d95069db264878f1379c",
+        "classicSha256": "bfa2b68f34f5f5c312207531a0b846741a2339763b100be549f608fc2cea97cd"
+      },
+      {
+        "room": "s22",
+        "classicMode": "SIDE",
+        "hybridMode": "DEPTH",
+        "hybridSha256": "fe55d2d247b34deccf8cd832e500340262f3eb9b2e914b27ec3821a66cf8262b",
+        "classicSha256": "f6124e45080d4230890414779d5a603935754425672adc0b3d9336141e296d7b"
+      },
+      {
+        "room": "s25",
+        "classicMode": "SIDE",
+        "hybridMode": "SIDE",
+        "hybridSha256": "cae940a7f328ceca486f1976835e215d2c26cc443589efcd288d6bd2d2701a0f",
+        "classicSha256": "2398b0dc8afa098f2c291265aee6995d889edf855a3f9abdd3edd01b0d66c9d3"
+      },
+      {
+        "room": "s30",
+        "classicMode": "SIDE",
+        "hybridMode": "DEPTH",
+        "hybridSha256": "da6f369edf2df9059f5dcaa5224ccd985debd8a0c021aa6844e5e52b8dcf335d",
+        "classicSha256": "3223f59709050ec9d5f9d9f63603c6984f75bd21a6e0d65a27c213b34a513aca"
+      },
+      {
+        "room": "s36",
+        "classicMode": "SIDE",
+        "hybridMode": "DEPTH",
+        "hybridSha256": "2c76455090fd2e790221f5f274765f15a5aa80f8cb4214a914545cc368b06779",
+        "classicSha256": "8772b544b8c9b14422920e4b25470550a4586fa0b6e7e99385596a69023b552a"
+      },
+      {
+        "room": "s37",
+        "classicMode": "SIDE",
+        "hybridMode": "DEPTH",
+        "hybridSha256": "ea34dc7c8dc86847ade776388a94101221645feb899a2248fb4f3d13b19ab39d",
+        "classicSha256": "3f27730d094c1147c36b48add4e99ce7308ed2f39b5b44cc9a118698eabd5a31"
+      },
+      {
+        "room": "s43",
+        "classicMode": "SIDE",
+        "hybridMode": "HYBRID",
+        "hybridSha256": "2e399872043244481d286199507f23a97811145d20a290434d6e23b5347390f1",
+        "classicSha256": "5987853110796c7523416ab96a3c5373380ef0848a4857762a31d7d8f7c6be4d"
+      }
+    ],
+    "captureSha256": {
+      "01-new-game": "cfb31f42f2c3911ab7a08d04500d3d450f681daed2ce336735e92859ae7e25c2",
+      "02-native-door-roundtrip": "cebbe74c99f3f4971906ede0b7442309db64c3c541fb829546583eaa97be25fc",
+      "03-native-carottier-to-medical": "e7a5b567defd3e2e7e531460029b33fd1ef267d54c9fa98e9e00254115c77788",
+      "04-native-map": "7046cfda408a5eca14a51c8d8faff73d3a14bef61c66fe7f1791885f22218db4",
+      "05-reload-native-save": "c55aa8cf58a47a84e3a47918b7de83ec109f604a025ad2d260f2d46be2144c4c",
+      "06-native-mobile-control": "08d7d723ad594564c871fe3a5688b6a79dc29e713bb171efd5ea9e244a03b1e0",
+      "fixture-s01": "71b73cd3155ff0709f6ca506a42405c53be62a698a86c7105d61a2b0e0ecdf42",
+      "fixture-s02": "e51d85d8b44badf160038b6defffa1f2a2815e02d613b937d9dea1496e2518a7",
+      "fixture-s11": "8cb22a28cedd06a629257a18aecf64617c90dbac378747143ca8d1c2a365fd3c",
+      "fixture-s36": "355c3505a6a1ed49d55cc6bc1e8760c0e1d4254cd28cf95371717602768e82f9",
+      "fixture-s12": "503b0d3783e7c239f9f6b07b29deeaa8118504f729c2ffd45c78476ba8571b37",
+      "fixture-s21": "a4cd7703f7c294411d20909a632ed29a3f43849f028702ae6997cf352a9ae685",
+      "fixture-s22": "2274fd47afdaaaf3b052e3ae55cc94446ccde9045d567b0a69ebd34f1e3175b4",
+      "fixture-s43": "8226932e1be7563802950cf5ee862a49488c8ca120aee5e90193274f5430c3ec",
+      "fixture-s25": "f329983e4e15fbc0a9bd4af1f4317cee9e0d6b1d9f43040c9246d1221a54b7b3",
+      "fixture-s14": "94385cef36b2d5a4a13c7a5b3ef22cdb9d50db173065a88f945933a2b5db22ba",
+      "fixture-s15": "0f29cfb9b0a3e0b63b3789466325709d0fceea5e2f843c938d2bfa213033240c",
+      "fixture-s30": "9d3200c64f654bdd144705bd2158c9435ce76abc6a73ef98d6515c0c6251d742",
+      "fixture-s10": "7535f9a02910836e56c709ccd7030b00a54171aa0ead5eb06a7fa1dc5474ea9c",
+      "fixture-s37": "50ce61616ee91c52d7e5a1783092a2d04a311d5b7d625b5365a06790e17dc78f",
+      "failed-s01": "9179fe737bacf42971e71934738762e9b0cd8288d8c99882fcd3d998602431be",
+      "failed-s12": "803634e057c131589ff412a5dc0a2076701e1b20397c6e1039220c5f9fd5ade3",
+      "failed-s21": "48be9ab330b0f8a5e1ccff7b5070c1523f30e2f81fdc2260d65932a780e386f9",
+      "failed-s25": "9180d09e29163afc59f1745287b114aa9d46982f38e9f89e5db919098aa643f7",
+      "failed-s14": "c7f7794d054b1f11644441a3dc6525feb774c2761e492d2f0d24ce3d677b0da4",
+      "failed-s10": "1805f8a5a2871ec39f5a030befafb20a8f8fdd9520332d805d921c987f245dfb"
+    }
+  },
+  "scopeLimits": [
+    "Le parcours au clavier va de s01 à s03. Les quatorze démarrages séparés utilisent des sauvegardes de contrôle importées. La campagne et les trajets de chaque seuil restent à vérifier.",
+    "La vérification porte sur les sources locales. Le build et le mode hors connexion relèvent des contrôles de diffusion.",
+    "Les couleurs, équipements et proportions sont des adaptations du projet. Les preuves ne certifient aucune fidélité intégrale au roman.",
+    "Les captures et rapports bruts restent dans le dossier de travail. Les empreintes identifient les résultats de cette exécution."
+  ],
+  "browserGallery": {
+    "scope": "Galerie locale, filtres, fiches et téléchargement des six originaux.",
+    "files": [
+      {
+        "assetId": "backdrop/sand",
+        "title": "La colonie au-delà des dunes",
+        "downloadSha256": "d533a955e07141425cfb61ac0744f1b68df699312b91bbded7d4f45480b17971"
+      },
+      {
+        "assetId": "backdrop/camp",
+        "title": "Cartes et toile du camp",
+        "downloadSha256": "d2573354e8a801088769a1aa675762b2e7b6a7e6c340add9a451f85dd2860e02"
+      },
+      {
+        "assetId": "backdrop/ruins",
+        "title": "Arches du site enfoui",
+        "downloadSha256": "c376b21c6cd0a1649b5023f88f4eba404921638bc71d095bf6643afce038ffa6"
+      },
+      {
+        "assetId": "backdrop/bridge",
+        "title": "Haubans au-dessus du gouffre",
+        "downloadSha256": "044b7ea2847984c72dd9ca4b4dd1fd9505fd7cf3785b87e52d0230d00e345b2f"
+      },
+      {
+        "assetId": "backdrop/lift",
+        "title": "Poulies du puits de mine",
+        "downloadSha256": "3eece95d7aa368c2559bfa266da57f7d1bc9ab5fdb4aa66cca4d251d14b34d10"
+      },
+      {
+        "assetId": "backdrop/hangar",
+        "title": "Charpente du hangar",
+        "downloadSha256": "f207a5b5ad8ed41901b59afe110130867799870ea07568a83fab5f4106e14d54"
+      }
+    ],
+    "chromium": "154.0.8037.57",
+    "visibleBackdrops": 12,
+    "totalEntries": 170,
+    "ruinsSearchMatches": 1,
+    "downloadedPngFiles": 6,
+    "downloadsMatchSources": true,
+    "escapeRestoresFocus": true,
+    "mobileWidth": 390,
+    "noHorizontalOverflow": true,
+    "desktopCaptureSha256": "fb277e22fa4d1df998a90dbf4f9324ecb7b1a926e42d66b9b1d5b52d62346cb6",
+    "mobileCaptureSha256": "104b4e9ad3c30fb3c455d1a00e9cffa858a21f47a37595a21a4ab2050484498a",
+    "driverSha256": "1bb6e80d178c08495fcd20c0bf38c350fbd380fbb6ef9732c1111c9e00bf6c88"
+  }
+}

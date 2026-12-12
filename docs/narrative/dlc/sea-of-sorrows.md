@@ -2,6 +2,12 @@
 
 [Retour à l'index des DLC](../DLC_INDEX_20261126.md)
 
+## Continuation 0.10.9 — PASS11 du 12 décembre 2026
+
+Les dunes et le camp de prospection débouchent sur les arches des fouilles, la passerelle, les poulies du puits et le hangar. Ces six peintures apparaissent dans 14 salles de [l’édition visuelle](../../../dlc/sea-of-sorrows-visual/index.html). Les éléments de jeu et les chemins restent ceux de la simulation. Les douze fonds peints couvrent maintenant 34 salles.
+
+Le [suivi des travaux](../../mer-des-chagrins-20261126/BIBLE_COMPLETION_20261126.md) compte 519 tâches ouvertes, 42 partielles et 15 résolues dans leur périmètre. Les [contrôles de la 0.10.9](../../mer-des-chagrins-20261126/VALIDATION_0_10_9.json) identifient les démarrages importés et les passages réellement joués. Les visuels interprètent les indications du projet sans certification 1:1.
+
 ## Continuation 0.10.8 — PASS10 du 12 décembre 2026
 
 Les sols des vingt intérieurs médicaux, administratifs et techniques s’accompagnent désormais de six fonds peints. Les conduites de plafond et les parois suivent la caméra en arrière-plan. Les accès restent ceux de la simulation. Les textures et le mobilier mural sont des choix artistiques du projet.

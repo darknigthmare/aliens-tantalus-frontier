@@ -3,6 +3,85 @@
 (function (root) {
   'use strict';
   const P = root.ROP_Renderer.prototype;
+  const roomPlanes = Object.freeze({
+    pad: { file: 'planes/pad.png', width: 1672, height: 941 },
+    airlock: { file: 'planes/airlock.png', width: 1672, height: 941 },
+    concourse: { file: 'planes/concourse.png', width: 1672, height: 941 },
+    mess: { file: 'planes/mess.png', width: 1672, height: 941 },
+    records: { file: 'planes/records.png', width: 1672, height: 941 },
+    pump: { file: 'planes/pump.png', width: 1672, height: 941 },
+    wash: { file: 'planes/wash.png', width: 1672, height: 941 },
+    garage: { file: 'planes/garage.png', width: 1672, height: 941 },
+    ops: { file: 'planes/ops.png', width: 1672, height: 941 },
+    hab: { file: 'planes/hab.png', width: 1672, height: 941 },
+    recreation: { file: 'planes/recreation.png', width: 1672, height: 941 },
+    isolation: { file: 'planes/isolation.png', width: 1672, height: 941 },
+    science: { file: 'planes/science.png', width: 1672, height: 941 },
+    survey: { file: 'planes/survey.png', width: 1672, height: 941 },
+    stores: { file: 'planes/stores.png', width: 1672, height: 941 },
+    service: { file: 'planes/service.png', width: 1672, height: 941 }
+  });
+  // Passing a painted study through the existing wall layer preserves all live
+  // floor, threshold, fog, foreground and character draws. Cache only the last
+  // three rooms, including failed requests, so a missing PNG never spins.
+  const plates = new Map();
+  function plateFor(roomId) {
+    if (!Object.hasOwn(roomPlanes, roomId) || !root.Image) return null;
+    const plate = roomPlanes[roomId];
+    let image = plates.get(roomId);
+    if (!image) {
+      image = new root.Image();
+      image.decoding = 'async';
+      image.src = new URL(plate.file, root.document.baseURI).href;
+      if (plates.size >= 3) plates.delete(plates.keys().next().value);
+    } else plates.delete(roomId);
+    plates.set(roomId, image);
+    return image.complete && image.naturalWidth === plate.width && image.naturalHeight === plate.height ? image : null;
+  }
+
+  const originalArchitecture = P.architecture;
+  P.architecture = function (room, state) {
+    originalArchitecture.call(this, room, state);
+    const image = plateFor(room.id);
+    if (!image) return;
+    const exterior = room.kind === 'exterior';
+    const g = this.ctx, w = this.w, h = this.h, unit = this.scale;
+    const top = exterior ? 0 : h * room.architecture.ceilingRatio + 18 * unit;
+    const bottom = h * .681 - (exterior ? 0 : 18 * unit);
+    const height = bottom - top;
+    if (!(height > 0 && w > 0 && unit > 0)) return;
+    const travel = Math.max(0, room.width * unit - w);
+    const fraction = travel > 0 ? Math.max(0, Math.min(1, this.cam * unit / travel)) : .5;
+    const drift = Math.min(travel * (exterior ? .11 : .23), w * .17);
+    const scale = Math.max((w + drift) / image.naturalWidth, height / image.naturalHeight);
+    const span = scale * image.naturalWidth, full = scale * image.naturalHeight;
+    const offset = (span - w) * .5 + (fraction - .5) * drift;
+    const live = root.ROP_COLONY.isPowered(state, room);
+    g.save();
+    try {
+      g.beginPath(); g.rect(0, top, w, height); g.clip();
+      g.drawImage(image, -offset, top - (full - height) * (exterior ? .37 : .44), span, full);
+      const veil = g.createLinearGradient(0, top, 0, bottom);
+      veil.addColorStop(0, '#03151f40'); veil.addColorStop(.38, '#03212d18'); veil.addColorStop(1, '#061921b0');
+      g.fillStyle = veil; g.fillRect(0, top, w, height);
+      if (!live) { g.fillStyle = '#041520a3'; g.fillRect(0, top, w, height); }
+    } catch { return; }
+    finally { g.restore(); }
+    if (exterior) return;
+    // Near window supports scroll at the speed of the extensible architecture
+    // and stay anchored at the floor seam. The distant painting moves slowly.
+    const spacing = room.width * unit / room.architecture.wallModules;
+    if (spacing > 0) for (let x = -(this.cam * unit % spacing); x < w; x += spacing) {
+      this.rect(x, top, 10 * unit, height, '#11252b', '#67807b');
+      for (let y = top + 20 * unit; y < bottom; y += 65 * unit)
+        this.circle(x + 5 * unit, y, 1.6 * unit, '#a3b8a188');
+    }
+    const sign = this.project(room.width * .52, .25).x;
+    this.rect(sign - 145 * unit, top + 11 * unit, 290 * unit, 27 * unit, '#14282feb', '#869c7655');
+    this.text(room.name.toUpperCase(), sign, top + 29 * unit, 11 * unit, '#c4d1b4', 'center');
+  };
+
+
   const originalPerson = P.person, originalResident = P.resident;
   const originalProp = P.prop, originalExtraProp = P.extraProp;
   const propKinds = new Set(['case', 'glass', 'egg', 'sealed-egg', 'egg-bed', 'specimen']);

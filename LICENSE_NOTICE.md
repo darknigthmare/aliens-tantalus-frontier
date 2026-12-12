@@ -27,6 +27,14 @@ oscillateurs, du bruit filtré et des réverbérations du programme. Aucun
 échantillon externe ni aucune mélodie d’une œuvre existante n’a été importé.
 Les deux boucles V132 au format Ogg restent disponibles en repli.
 
+Le même jour, PASS11 ajoute trois compositions originales en boucle pour
+l’alerte à bord M-03 (`alert.webm`, 150 s), le voyage M-04 (`travel.webm`,
+180 s) et le briefing M-05 (`briefing.webm`, 120 s). Le programme
+`scripts/compose-music-pass11.py` reprend les instruments de PASS10 et y
+ajoute les anches, les coups d’archet et les percussions de cette partition.
+La synthèse et l’encodage suivent le même procédé, sans échantillon externe.
+Les pistes Ogg V132 restent disponibles en cas d’échec de lecture.
+
 Les musiques que le propriétaire produira avec Google Flow Music devront être
 ajoutées ici avec l'outil et la date de génération.
 

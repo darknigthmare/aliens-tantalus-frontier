@@ -1,6 +1,6 @@
 # La Mer des Chagrins — bible de complétion des huit domaines
 
-**L’édition 0.10.8 contient 164 PNG, dont six nouveaux panoramas de parois et de plafonds.** Les 239 fiches et leurs contrats suivent 576 travaux distincts. Chaque édition conserve ses chiffres, ses images et sa portée de preuve.
+**L’édition 0.10.9 contient 170 PNG, dont six nouveaux panoramas pour quatorze salles.** Les 239 fiches et leurs contrats suivent 576 travaux distincts. Chaque édition conserve ses chiffres, ses images et sa portée de preuve.
 
 **Référence : édition visuelle 0.10.2, PR #58, commit `ff6d538b32f9eb8946f2d296df1b790bf479eef9`.** Ce complément recense les définitions et les images réellement présentes à ce checkpoint, puis détaille le travail restant pour personnages, lieux, armes, props, véhicules, vaisseaux, terrain et planètes. Le roman intégral n’a pas été confronté : le recensement de toutes ses omissions et la fidélité globale 1:1 restent ouverts.
 
@@ -23,6 +23,25 @@ La [version structurée](BIBLE_COMPLETION_20261126.json) conserve les placements
 | Fiches de production | 239 | 29 personnages/variantes, 50 lieux, 7 armes, 119 props, 5 véhicules, 5 vaisseaux, 22 terrains et 2 planètes. |
 
 Le manifeste de référence déclare 117 raccordements de monde et quatre images d’interface. Cela ne signifie pas 117 sprites observés dans chaque parcours : Silas, Muller, Dave et Pritchett ont un portrait mais aucun placement `room.cast` dans les 50 salles. Les mesures de rendu restent celles du reçu qui les a réellement observées.
+
+## Édition 0.10.9 — horizons et décors de la mine du 12 décembre 2026
+
+**519 travaux ouverts, 42 partiels et 15 résolus dans leur périmètre.** Les six nouvelles peintures couvrent quatorze salles. La caméra parcourt une seule composition à la fois pour éviter de répéter le soleil, les arches ou la chute d’eau. Les accès et les objets restent devant le décor.
+
+| Famille | Détail peint | Salles |
+| --- | --- | --- |
+| Sable noir | Les dunes et les bâtiments sous l’orage | s01, s02, s11, s36 |
+| Camp | Lampes et cartes suspendues à la toile | s12 |
+| Fouilles | Arches brisées sous un puits de lumière | s21, s22, s43 |
+| Passerelle | Haubans et cascade dans la brume | s25 |
+| Puits | Tambours, poulies et câbles | s14, s15, s30 |
+| Hangar | Travées et poutres du pont roulant | s10, s37 |
+
+Le sable réunit le sol de la 0.10.4, le nouvel horizon et le vent du jeu. Le travail de composition `MER-TERRAIN-sand-W01` est résolu dans ce périmètre. Le vent se fige quand le joueur réduit les animations. Les cinq autres fonds utilisent encore les sols procéduraux du moteur. Leurs tâches `W01` restent partielles.
+
+Les six tâches `W03` avancent grâce à 14 paires de captures en présentation HYBRID puis CLASSIC ou dans l’ordre inverse. Les deux présentations de s25 restent latérales. Les départs contrôlés laissent à vérifier chaque trajet complet et le franchissement des accès. Les références de couleurs, de matériaux et de proportions restent ouvertes pour les six tâches `W02`.
+
+Les [six peintures originales](GENERATION_0_10_9.json) totalisent 13 598 390 octets. Les [contrôles](VALIDATION_0_10_9.json) couvrent les images, le rendu et les importations de sauvegardes. Les visuels interprètent les données locales du jeu. La fidélité au roman reste à établir.
 
 ## Édition 0.10.8 — parois et plafonds du 12 décembre 2026
 

@@ -6,14 +6,14 @@ Profils humains et créatures natifs, lieux, props et placements, équipements, 
 
 ## État de production
 
-**279 fiches**, **116 PNG runtime**, **16 illustrations de production**, **151 fiches sans image du sujet**, **150 fiches sans aucune image**, **47 salles**, **64 connexions**, **113 familles de props**, **547 placements** et **118 détails de phase**.
+**279 fiches**, **116 sprites en jeu**, **16 lieux avec fond peint**, **24 illustrations de production**, **143 fiches sans image du sujet**, **142 fiches sans aucune image**, **47 salles**, **64 connexions**, **113 familles de props**, **547 placements** et **118 détails de phase**.
 
-Définition, génération, intégration et validations restent distinctes. Les illustrations de production servent à la bible ; leur présence ne modifie pas l’intégration en jeu. Aucun statut de fidélité 1:1 n’est certifié.
+Définition, génération, intégration et validations restent distinctes. Les fiches distinguent les sprites des copies d’études utilisées en arrière-plan dans la version visuelle. Aucun statut de fidélité 1:1 n’est certifié.
 
-| Domaine | Fiches | Avec PNG runtime | Avec illustration de production | Sujet illustré en production | Sans image du sujet | Sans aucune image |
+| Domaine | Fiches | Avec sprite en jeu | Avec illustration de production | Sujet illustré en production | Sans image du sujet | Sans aucune image |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Personnages et créatures | 45 | 28 | 1 | 1 | 16 | 16 |
-| Lieux | 52 | 0 | 11 | 10 | 42 | 41 |
+| Lieux | 52 | 0 | 19 | 18 | 34 | 33 |
 | Armes et équipements | 27 | 15 | 0 | 0 | 12 | 12 |
 | Props et mobilier | 112 | 69 | 1 | 1 | 42 | 42 |
 | Véhicules | 5 | 0 | 1 | 1 | 4 | 4 |
@@ -1667,6 +1667,8 @@ Périmètre, niveau 0. Repère : Tour de contrôle et feux d’approche.
 
 **PNG runtime :** Aucun PNG runtime individuel référencé.
 
+**Fond en jeu** · [Copie du décor](../planes/pad.png) · 1672 × 941
+
 **Production documentaire :** illustration_present.
 
 #### Illustration de production — Aire d’atterrissage — Feux d’approche sous l’averse
@@ -1732,6 +1734,8 @@ Accueil, niveau 0. Repère : Double porte pressurisée, douche de décontaminati
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
 **PNG runtime :** Aucun PNG runtime individuel référencé.
+
+**Fond en jeu** · [Copie du décor](../planes/airlock.png) · 1672 × 941
 
 **Production documentaire :** illustration_present.
 
@@ -1799,6 +1803,8 @@ Accueil, niveau 0. Repère : Signalétique des blocs, galerie vitrée.
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
 **PNG runtime :** Aucun PNG runtime individuel référencé.
+
+**Fond en jeu** · [Copie du décor](../planes/concourse.png) · 1672 × 941
 
 **Production documentaire :** illustration_present.
 
@@ -1870,7 +1876,33 @@ Administration, niveau 1. Repère : Baie de supervision et consoles de communica
 
 **PNG runtime :** Aucun PNG runtime individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/ops.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Contrôle colonial — La veille sous la pluie
+
+![Contrôle colonial — La veille sous la pluie](production/ops-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-ops-study-v1` ; 1672 × 941 ; 2941210 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu. (S1).
+
+**Interprétations :**
+
+- Un casque suspendu ouvre la rangée de consoles à écrans verts. Les lampes se reflètent sur les vitres inclinées de la baie.
+- Repère du modèle du jeu (ops) — Baie de supervision et consoles de communications.
+
+**Chronologie :** Colonie en 2179, étude d’ambiance sans attribution à une scène précise.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- La position des tours, le détail des écrans et l’heure de la pendule sont interprétés.
+- La version visuelle utilise une copie identique en arrière-plan. Les seuils et collisions restent ceux du jeu.
 
 **À compléter :**
 
@@ -1959,7 +1991,33 @@ Habitat, niveau 1. Repère : Portes numérotées et fenêtres des logements.
 
 **PNG runtime :** Aucun PNG runtime individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/hab.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Coursive résidentielle — Le banc du palier
+
+![Coursive résidentielle — Le banc du palier](production/hab-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-hab-study-v1` ; 1672 × 941 ; 2501885 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu. (S1).
+
+**Interprétations :**
+
+- Des bottes attendent près du paillasson. Un tricot repose sur le banc, sous les pots de la fenêtre éclairée.
+- Repère du modèle du jeu (hab) — Portes numérotées et fenêtres des logements.
+
+**Chronologie :** Colonie en 2179, étude d’ambiance sans attribution à une scène précise.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les plaques sur les portes restent vierges. La vue ne donne pas les numéros des appartements.
+- La version visuelle utilise une copie identique en arrière-plan. Les seuils et collisions restent ceux du jeu.
 
 **À compléter :**
 
@@ -2048,6 +2106,8 @@ Habitat, niveau 0. Repère : Tables, cuisine et distributeurs.
 
 **PNG runtime :** Aucun PNG runtime individuel référencé.
 
+**Fond en jeu** · [Copie du décor](../planes/mess.png) · 1672 × 941
+
 **Production documentaire :** illustration_present.
 
 #### Illustration de production — Réfectoire — Devant le passe-plat
@@ -2117,7 +2177,33 @@ Habitat, niveau 0. Repère : Jeux, bancs et accès à la maintenance.
 
 **PNG runtime :** Aucun PNG runtime individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/recreation.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Centre de loisirs — Après la fête
+
+![Centre de loisirs — Après la fête](production/recreation-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-recreation-study-v1` ; 1672 × 941 ; 2802992 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu. (S1).
+
+**Interprétations :**
+
+- Une guirlande relie les trois bornes d’arcade. La table de ping-pong repliée dégage la vue sur les banquettes.
+- Repère du modèle du jeu (recreation) — Jeux, bancs et accès à la maintenance.
+
+**Chronologie :** Colonie en 2179, étude d’ambiance sans attribution à une scène précise.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les reliefs de la baie et la décoration sont imaginés. Les écrans ne présentent aucun jeu.
+- La version visuelle utilise une copie identique en arrière-plan. Les seuils et collisions restent ceux du jeu.
 
 **À compléter :**
 
@@ -2233,7 +2319,33 @@ Médical, niveau 0. Repère : Lit d’observation et hublot de quarantaine.
 
 **PNG runtime :** Aucun PNG runtime individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/isolation.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Chambre d’isolement — Le cercle du hublot
+
+![Chambre d’isolement — Le cercle du hublot](production/isolation-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-isolation-study-v1` ; 1672 × 941 ; 2543598 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu. (S1).
+
+**Interprétations :**
+
+- Sur le bureau, le téléphone et le registre se trouvent à portée de main. Au-delà du hublot, une lampe éclaire le lit vide.
+- Repère du modèle du jeu (isolation) — Lit d’observation et hublot de quarantaine.
+
+**Chronologie :** Colonie en 2179, étude d’ambiance sans attribution à une scène précise.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Le hublot circulaire et le mobilier du poste sont proposés pour cette vue. La chambre ne représente aucun patient.
+- La version visuelle utilise une copie identique en arrière-plan. Les seuils et collisions restent ceux du jeu.
 
 **À compléter :**
 
@@ -2276,7 +2388,33 @@ Recherche, niveau 0. Repère : Paillasses, cuves et racks de confinement.
 
 **PNG runtime :** Aucun PNG runtime individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/science.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Laboratoire de la Compagnie — Sous les suspensions
+
+![Laboratoire de la Compagnie — Sous les suspensions](production/science-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-science-study-v1` ; 1672 × 941 ; 2929155 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu. (S1).
+
+**Interprétations :**
+
+- Deux cuves vitrées vides se détachent devant le paysage. Un microscope et des casiers occupent la longue paillasse.
+- Repère du modèle du jeu (science) — Paillasses, cuves et racks de confinement.
+
+**Chronologie :** Colonie en 2179, étude d’ambiance sans attribution à une scène précise.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les instruments donnent une échelle à la pièce. Aucun protocole ni contenu des cuves ne peut en être déduit.
+- La version visuelle utilise une copie identique en arrière-plan. Les seuils et collisions restent ceux du jeu.
 
 **À compléter :**
 
@@ -2320,6 +2458,8 @@ Recherche, niveau 1. Repère : Bandes de données et baie réseau.
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
 **PNG runtime :** Aucun PNG runtime individuel référencé.
+
+**Fond en jeu** · [Copie du décor](../planes/records.png) · 1672 × 941
 
 **Production documentaire :** illustration_present.
 
@@ -2387,6 +2527,8 @@ Logistique, niveau 0. Repère : Tracteur de prospection sur sa voie de service.
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
 **PNG runtime :** Aucun PNG runtime individuel référencé.
+
+**Fond en jeu** · [Copie du décor](../planes/garage.png) · 1672 × 941
 
 **Production documentaire :** illustration_present.
 
@@ -2458,7 +2600,33 @@ Logistique, niveau 0. Repère : Cartes topographiques et postes radio.
 
 **PNG runtime :** Aucun PNG runtime individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/survey.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Bureau des prospecteurs — La table des prospecteurs
+
+![Bureau des prospecteurs — La table des prospecteurs](production/survey-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-survey-study-v1` ; 1672 × 941 ; 2927233 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu. (S1).
+
+**Interprétations :**
+
+- La lampe articulée éclaire le plateau miniature et les courbes de niveau tracées sur le papier. L’imperméable sèche derrière le poste de radio.
+- Repère du modèle du jeu (survey) — Cartes topographiques et postes radio.
+
+**Chronologie :** Colonie en 2179, étude d’ambiance sans attribution à une scène précise.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les cartes et la maquette représentent une topographie inventée. Elles ne servent pas à la navigation.
+- La version visuelle utilise une copie identique en arrière-plan. Les seuils et collisions restent ceux du jeu.
 
 **À compléter :**
 
@@ -2502,7 +2670,33 @@ Logistique, niveau 0. Repère : Palettes, rack de levage et allées dégagées.
 
 **PNG runtime :** Aucun PNG runtime individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/stores.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Magasin de fret — Les rayonnages du quai
+
+![Magasin de fret — Les rayonnages du quai](production/stores-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-stores-study-v1` ; 1672 × 941 ; 2791572 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu. (S1).
+
+**Interprétations :**
+
+- Les travées de stockage convergent vers le quai éclairé. Un chariot jaune stationne au pied d’une palette retenue par un filet.
+- Repère du modèle du jeu (stores) — Palettes, rack de levage et allées dégagées.
+
+**Chronologie :** Colonie en 2179, étude d’ambiance sans attribution à une scène précise.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les conteneurs et la profondeur de l’allée donnent une échelle au dépôt. Leur nombre ne décrit pas l’inventaire.
+- La version visuelle utilise une copie identique en arrière-plan. Les seuils et collisions restent ceux du jeu.
 
 **À compléter :**
 
@@ -2590,6 +2784,8 @@ Maintenance, niveau -1. Repère : Collecteurs, vannes et caniveaux protégés.
 
 **PNG runtime :** Aucun PNG runtime individuel référencé.
 
+**Fond en jeu** · [Copie du décor](../planes/pump.png) · 1672 × 941
+
 **Production documentaire :** illustration_present.
 
 #### Illustration de production — Station de pompage — La passerelle des collecteurs
@@ -2659,7 +2855,33 @@ Maintenance, niveau -1. Repère : Passage sous les bâtiments, conduites continu
 
 **PNG runtime :** Aucun PNG runtime individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/service.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Galerie technique — La grille déposée
+
+![Galerie technique — La grille déposée](production/service-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-service-study-v1` ; 1672 × 941 ; 2974359 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu. (S1).
+
+**Interprétations :**
+
+- La lumière des ampoules se reflète dans les caillebotis mouillés. La plaque appuyée au mur laisse voir les tuyaux sous le sol.
+- Repère du modèle du jeu (service) — Passage sous les bâtiments, conduites continues.
+
+**Chronologie :** Colonie en 2179, étude d’ambiance sans attribution à une scène précise.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- L’ouverture du premier plan fait partie de la peinture et ne marque aucun passage utilisable.
+- La version visuelle utilise une copie identique en arrière-plan. Les seuils et collisions restent ceux du jeu.
 
 **À compléter :**
 
@@ -3310,6 +3532,8 @@ Habitat, niveau 0. Repère : Machines, linge abandonné et évier de service.
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
 **PNG runtime :** Aucun PNG runtime individuel référencé.
+
+**Fond en jeu** · [Copie du décor](../planes/wash.png) · 1672 × 941
 
 **Production documentaire :** illustration_present.
 

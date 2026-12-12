@@ -16,8 +16,8 @@
     "creatureProfiles": 8,
     "gameplayEquipmentEntries": 21,
     "visualEquipmentReferenceRows": 13,
-    "generatedImages": 46,
-    "completeRoomRasterBackgrounds": 8
+    "generatedImages": 108,
+    "completeRoomRasterBackgrounds": 70
   },
   "chapters": [
     {
@@ -1757,7 +1757,8 @@
       "source": [
         "EP03",
         "FX_CHARACTERS"
-      ]
+      ],
+      "rasterBackground": "room-r09"
     },
     {
       "id": "R10",
@@ -1945,7 +1946,8 @@
       "source": [
         "EP03",
         "FX_CHARACTERS"
-      ]
+      ],
+      "rasterBackground": "room-r10"
     },
     {
       "id": "R11",
@@ -2089,7 +2091,8 @@
       "source": [
         "EP03",
         "FX_CHARACTERS"
-      ]
+      ],
+      "rasterBackground": "room-r11"
     },
     {
       "id": "R12",
@@ -2253,7 +2256,8 @@
       "source": [
         "EP03",
         "FX_CHARACTERS"
-      ]
+      ],
+      "rasterBackground": "room-r12"
     },
     {
       "id": "R13",
@@ -2402,7 +2406,8 @@
       "source": [
         "EP04",
         "WETA_CREATURES"
-      ]
+      ],
+      "rasterBackground": "room-r13"
     },
     {
       "id": "R14",
@@ -2639,7 +2644,8 @@
       "source": [
         "EP04",
         "WETA_CREATURES"
-      ]
+      ],
+      "rasterBackground": "room-r14"
     },
     {
       "id": "R15",
@@ -2782,7 +2788,8 @@
       "source": [
         "EP04",
         "WETA_CREATURES"
-      ]
+      ],
+      "rasterBackground": "room-r15"
     },
     {
       "id": "R16",
@@ -2968,7 +2975,8 @@
       "source": [
         "EP04",
         "WETA_CREATURES"
-      ]
+      ],
+      "rasterBackground": "room-r16"
     },
     {
       "id": "R17",
@@ -3118,7 +3126,8 @@
         "EP05",
         "WETA_PROJECT",
         "FX_MORROW"
-      ]
+      ],
+      "rasterBackground": "room-r17"
     },
     {
       "id": "R18",
@@ -3325,7 +3334,8 @@
         "EP05",
         "WETA_PROJECT",
         "FX_MORROW"
-      ]
+      ],
+      "rasterBackground": "room-r18"
     },
     {
       "id": "R19",
@@ -3541,7 +3551,8 @@
         "EP05",
         "WETA_PROJECT",
         "FX_MORROW"
-      ]
+      ],
+      "rasterBackground": "room-r19"
     },
     {
       "id": "R20",
@@ -3706,7 +3717,8 @@
         "EP05",
         "WETA_PROJECT",
         "FX_MORROW"
-      ]
+      ],
+      "rasterBackground": "room-r20"
     },
     {
       "id": "R21",
@@ -3827,7 +3839,8 @@
       "source": [
         "EP06",
         "WETA_CREATURES"
-      ]
+      ],
+      "rasterBackground": "room-r21"
     },
     {
       "id": "R22",
@@ -4013,7 +4026,8 @@
       "source": [
         "EP06",
         "WETA_CREATURES"
-      ]
+      ],
+      "rasterBackground": "room-r22"
     },
     {
       "id": "R23",
@@ -4162,7 +4176,8 @@
       "source": [
         "EP06",
         "WETA_CREATURES"
-      ]
+      ],
+      "rasterBackground": "room-r23"
     },
     {
       "id": "R24",
@@ -4327,7 +4342,8 @@
       "source": [
         "EP06",
         "WETA_CREATURES"
-      ]
+      ],
+      "rasterBackground": "room-r24"
     },
     {
       "id": "R25",
@@ -4452,7 +4468,8 @@
       "source": [
         "EP07",
         "EP08"
-      ]
+      ],
+      "rasterBackground": "room-r25"
     },
     {
       "id": "R26",
@@ -4638,7 +4655,8 @@
       "source": [
         "EP07",
         "EP08"
-      ]
+      ],
+      "rasterBackground": "room-r26"
     },
     {
       "id": "R27",
@@ -4782,7 +4800,8 @@
       "source": [
         "EP07",
         "EP08"
-      ]
+      ],
+      "rasterBackground": "room-r27"
     },
     {
       "id": "R28",
@@ -4945,7 +4964,8 @@
       "source": [
         "EP07",
         "EP08"
-      ]
+      ],
+      "rasterBackground": "room-r28"
     },
     {
       "id": "R29",
@@ -5073,7 +5093,8 @@
       "source": [
         "EP08",
         "FX_CHARACTERS"
-      ]
+      ],
+      "rasterBackground": "room-r29"
     },
     {
       "id": "R30",
@@ -5264,7 +5285,8 @@
       "source": [
         "EP08",
         "FX_CHARACTERS"
-      ]
+      ],
+      "rasterBackground": "room-r30"
     },
     {
       "id": "R31",
@@ -5410,7 +5432,8 @@
       "source": [
         "EP08",
         "FX_CHARACTERS"
-      ]
+      ],
+      "rasterBackground": "room-r31"
     },
     {
       "id": "R32",
@@ -5573,7 +5596,8 @@
       "source": [
         "EP08",
         "FX_CHARACTERS"
-      ]
+      ],
+      "rasterBackground": "room-r32"
     },
     {
       "id": "R33",
@@ -5701,7 +5725,8 @@
         },
         "optional": true
       },
-      "source": []
+      "source": [],
+      "rasterBackground": "room-r33"
     },
     {
       "id": "R34",
@@ -5855,7 +5880,8 @@
         },
         "optional": true
       },
-      "source": []
+      "source": [],
+      "rasterBackground": "room-r34"
     },
     {
       "id": "R35",
@@ -5987,7 +6013,8 @@
         },
         "optional": true
       },
-      "source": []
+      "source": [],
+      "rasterBackground": "room-r35"
     },
     {
       "id": "R36",
@@ -6142,7 +6169,8 @@
         },
         "optional": true
       },
-      "source": []
+      "source": [],
+      "rasterBackground": "room-r36"
     },
     {
       "id": "R37",
@@ -6271,7 +6299,8 @@
         },
         "optional": true
       },
-      "source": []
+      "source": [],
+      "rasterBackground": "room-r37"
     },
     {
       "id": "R38",
@@ -6427,7 +6456,8 @@
         },
         "optional": true
       },
-      "source": []
+      "source": [],
+      "rasterBackground": "room-r38"
     },
     {
       "id": "R39",
@@ -6560,7 +6590,8 @@
         },
         "optional": true
       },
-      "source": []
+      "source": [],
+      "rasterBackground": "room-r39"
     },
     {
       "id": "R40",
@@ -6714,7 +6745,8 @@
         },
         "optional": true
       },
-      "source": []
+      "source": [],
+      "rasterBackground": "room-r40"
     },
     {
       "id": "R41",
@@ -6870,7 +6902,8 @@
         },
         "optional": true
       },
-      "source": []
+      "source": [],
+      "rasterBackground": "room-r41"
     },
     {
       "id": "R42",
@@ -7024,7 +7057,8 @@
         },
         "optional": true
       },
-      "source": []
+      "source": [],
+      "rasterBackground": "room-r42"
     },
     {
       "id": "R43",
@@ -7154,7 +7188,8 @@
         },
         "optional": true
       },
-      "source": []
+      "source": [],
+      "rasterBackground": "room-r43"
     },
     {
       "id": "R44",
@@ -7309,7 +7344,8 @@
         },
         "optional": true
       },
-      "source": []
+      "source": [],
+      "rasterBackground": "room-r44"
     },
     {
       "id": "R45",
@@ -7441,7 +7477,8 @@
         },
         "optional": true
       },
-      "source": []
+      "source": [],
+      "rasterBackground": "room-r45"
     },
     {
       "id": "R46",
@@ -7596,7 +7633,8 @@
         },
         "optional": true
       },
-      "source": []
+      "source": [],
+      "rasterBackground": "room-r46"
     },
     {
       "id": "R47",
@@ -7726,7 +7764,8 @@
         },
         "optional": true
       },
-      "source": []
+      "source": [],
+      "rasterBackground": "room-r47"
     },
     {
       "id": "R48",
@@ -7878,7 +7917,8 @@
         },
         "optional": true
       },
-      "source": []
+      "source": [],
+      "rasterBackground": "room-r48"
     },
     {
       "id": "R49",
@@ -7979,7 +8019,8 @@
         "optional": true,
         "reward": null
       },
-      "source": []
+      "source": [],
+      "rasterBackground": "room-r49"
     },
     {
       "id": "R50",
@@ -8080,7 +8121,8 @@
         "optional": true,
         "reward": null
       },
-      "source": []
+      "source": [],
+      "rasterBackground": "room-r50"
     },
     {
       "id": "R51",
@@ -8181,7 +8223,8 @@
         "optional": true,
         "reward": null
       },
-      "source": []
+      "source": [],
+      "rasterBackground": "room-r51"
     },
     {
       "id": "R52",
@@ -8282,7 +8325,8 @@
         "optional": true,
         "reward": null
       },
-      "source": []
+      "source": [],
+      "rasterBackground": "room-r52"
     },
     {
       "id": "R53",
@@ -8383,7 +8427,8 @@
         "optional": true,
         "reward": null
       },
-      "source": []
+      "source": [],
+      "rasterBackground": "room-r53"
     },
     {
       "id": "R54",
@@ -8484,7 +8529,8 @@
         "optional": true,
         "reward": null
       },
-      "source": []
+      "source": [],
+      "rasterBackground": "room-r54"
     },
     {
       "id": "R55",
@@ -8585,7 +8631,8 @@
         "optional": true,
         "reward": null
       },
-      "source": []
+      "source": [],
+      "rasterBackground": "room-r55"
     },
     {
       "id": "R56",
@@ -8686,7 +8733,8 @@
         "optional": true,
         "reward": null
       },
-      "source": []
+      "source": [],
+      "rasterBackground": "room-r56"
     },
     {
       "id": "R57",
@@ -8798,7 +8846,8 @@
         "optional": true,
         "reward": null
       },
-      "source": []
+      "source": [],
+      "rasterBackground": "room-r57"
     },
     {
       "id": "R58",
@@ -8913,7 +8962,8 @@
         "optional": true,
         "reward": null
       },
-      "source": []
+      "source": [],
+      "rasterBackground": "room-r58"
     },
     {
       "id": "R59",
@@ -9049,7 +9099,8 @@
         "optional": true,
         "reward": null
       },
-      "source": []
+      "source": [],
+      "rasterBackground": "room-r59"
     },
     {
       "id": "R60",
@@ -9185,7 +9236,8 @@
         "optional": true,
         "reward": null
       },
-      "source": []
+      "source": [],
+      "rasterBackground": "room-r60"
     },
     {
       "id": "R61",
@@ -9297,7 +9349,8 @@
         "optional": true,
         "reward": null
       },
-      "source": []
+      "source": [],
+      "rasterBackground": "room-r61"
     },
     {
       "id": "R62",
@@ -9411,7 +9464,8 @@
         "optional": true,
         "reward": null
       },
-      "source": []
+      "source": [],
+      "rasterBackground": "room-r62"
     },
     {
       "id": "R63",
@@ -9526,7 +9580,8 @@
       },
       "source": [
         "EP05_SPACES"
-      ]
+      ],
+      "rasterBackground": "room-r63"
     },
     {
       "id": "R64",
@@ -9642,7 +9697,8 @@
       },
       "source": [
         "LATIMES_SETS"
-      ]
+      ],
+      "rasterBackground": "room-r64"
     },
     {
       "id": "R65",
@@ -9758,7 +9814,8 @@
       },
       "source": [
         "FX_IMMERSIVE"
-      ]
+      ],
+      "rasterBackground": "room-r65"
     },
     {
       "id": "R66",
@@ -9874,7 +9931,8 @@
       },
       "source": [
         "FX_SETTOUR"
-      ]
+      ],
+      "rasterBackground": "room-r66"
     },
     {
       "id": "R67",
@@ -9989,7 +10047,8 @@
       },
       "source": [
         "FX_SETTOUR"
-      ]
+      ],
+      "rasterBackground": "room-r67"
     },
     {
       "id": "R68",
@@ -10105,7 +10164,8 @@
       },
       "source": [
         "FX_SETTOUR"
-      ]
+      ],
+      "rasterBackground": "room-r68"
     },
     {
       "id": "R69",
@@ -10221,7 +10281,8 @@
       },
       "source": [
         "FX_SETTOUR"
-      ]
+      ],
+      "rasterBackground": "room-r69"
     },
     {
       "id": "R70",
@@ -10337,7 +10398,8 @@
       },
       "source": [
         "FX_SETTOUR"
-      ]
+      ],
+      "rasterBackground": "room-r70"
     }
   ],
   "characters": [
@@ -12972,6 +13034,440 @@
       "kind": "room-background",
       "useSurface": "world",
       "scope": "R08 • Contrepoids arrêté dans la gaine. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r09",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r09.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R09 • Portes numérotées et plafond arraché. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r10",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r10.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R10 • Salon éventré sur deux façades. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r11",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r11.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R11 • Conteneur du sauvetage de Joe. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r12",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r12.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R12 • Hélisurface provisoire sous la pluie. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r13",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r13.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R13 • Caissons hermétiques et grues de manutention. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r14",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r14.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R14 • Cylindre de verre et chemin de ronde. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r15",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r15.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R15 • Arceau acoustique et banc d’analyse. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r16",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r16.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R16 • Mouton observé derrière la double vitre. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r17",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r17.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R17 • Capsules de sommeil et voûte nervurée. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r18",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r18.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R18 • Rack de cinq enceintes et bras articulé. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r19",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r19.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R19 • Turbines, câbles arrachés et vannes. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r20",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r20.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R20 • Siège de survie dans un anneau blindé. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r21",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r21.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R21 • Pavillons blancs et sentier noyé de végétation. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r22",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r22.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R22 • Fauteuil de transfert et baie médicale. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r23",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r23.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R23 • Paillasse corrodée et enceinte ouverte. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r24",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r24.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R24 • Treuil d’accès et panneaux déposés. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r25",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r25.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R25 • Conduit ovale, câbles et trappe basse. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r26",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r26.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R26 • Arbre incliné, orchidée suspendue et clôture. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r27",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r27.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R27 • Escalier de pierre et cordon de quarantaine. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r28",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r28.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R28 • Ponton, vedette amarrée et radio côtière. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r29",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r29.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R29 • Trois cellules vitrées et console de garde. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r30",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r30.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R30 • Cuve de développement et passerelles concentriques. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r31",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r31.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R31 • Salon ouvert sur la mer et table de commande. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r32",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r32.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R32 • Verrière côtière et lumières au large. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r33",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r33.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R33 • Tables de culture, eau recyclée et galerie vitrée. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r34",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r34.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R34 • Banc d’ajustement et bras de maintenance. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r35",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r35.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R35 • Ambulance de chantier, civières et bâche de secours. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r36",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r36.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R36 • Boutique fermée, comptoir et accès au monte-charge. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r37",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r37.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R37 • Machines alignées et chariot à linge sous les conduites. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r38",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r38.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R38 • Escalier coupé, local coupe-feu et balises du toit. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r39",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r39.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R39 • Deux pompes distinctes et bassin fermé sous un caillebotis. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r40",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r40.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R40 • Double vitrage, registres et siège d’observation. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r41",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r41.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R41 • Armoire scellée et petit atelier de sécurité. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r42",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r42.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R42 • Collecteur, conduite givrée et niche de maintenance. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r43",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r43.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R43 • Tiroirs de données, lecteur local et rideau de séparation. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r44",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r44.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R44 • Pompe couchée, treuil et circulation au pied du réservoir. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r45",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r45.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R45 • Abri isolé, antenne et clôture ouverte vers le littoral. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r46",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r46.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R46 • Banc de réparation, moteur hors-bord et cale sèche. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r47",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r47.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R47 • Consoles orientées vers trois enceintes de verre. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r48",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r48.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R48 • Passerelle sur le jardin, garde-corps et ciel au large. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r49",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r49.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R49 • Carter technique en deux bandes. Passage, freins et ventilateur natifs."
+    },
+    {
+      "id": "room-r50",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r50.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R50 • Carter technique en deux bandes. Passage, freins et ventilateur natifs."
+    },
+    {
+      "id": "room-r51",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r51.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R51 • Carter technique en deux bandes. Passage, freins et ventilateur natifs."
+    },
+    {
+      "id": "room-r52",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r52.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R52 • Carter technique en deux bandes. Passage, freins et ventilateur natifs."
+    },
+    {
+      "id": "room-r53",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r53.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R53 • Carter technique en deux bandes. Passage, freins et ventilateur natifs."
+    },
+    {
+      "id": "room-r54",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r54.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R54 • Carter technique en deux bandes. Passage, freins et ventilateur natifs."
+    },
+    {
+      "id": "room-r55",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r55.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R55 • Carter technique en deux bandes. Passage, freins et ventilateur natifs."
+    },
+    {
+      "id": "room-r56",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r56.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R56 • Carter technique en deux bandes. Passage, freins et ventilateur natifs."
+    },
+    {
+      "id": "room-r57",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r57.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R57 • Dortoir des hybrides. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r58",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r58.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R58 • Salle commune des hybrides. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r59",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r59.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R59 • Passerelle du Maginot. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r60",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r60.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R60 • Réfectoire du Maginot. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r61",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r61.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R61 • Interface MU/TH/UR. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r62",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r62.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R62 • Armurerie du Maginot. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r63",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r63.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R63 • Medbay One. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r64",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r64.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R64 • Salle des machines · Engineering Room. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r65",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r65.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R65 • Chambre de confinement du Maginot. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r66",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r66.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R66 • Lobby de Neverland. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r67",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r67.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R67 • Atrium de Neverland. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r68",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r68.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R68 • Salle d’entretien (« Talking Room »). Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r69",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r69.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R69 • Baie médicale de Neverland. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "room-r70",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r70.png",
+      "kind": "room-background",
+      "useSurface": "world",
+      "scope": "R70 • Laboratoire sécurisé · salle des œufs. Vue latérale originale, sol projeté sur le plan natif."
     }
   ],
   "sourcesAsRecordedInV11": [
@@ -13356,7 +13852,7 @@
       "petrovich-idle"
     ],
     "roomMetricBlueprints": "not obtained",
-    "completeRoomRasterBackgrounds": 8,
+    "completeRoomRasterBackgrounds": 70,
     "vehicleExteriorSprites": 0,
     "planetTextures": 0,
     "sourceV11KnownGaps": [
@@ -13374,7 +13870,44 @@
       "eye_caged": "Actual sheep host reference required; a free eye parasite is not this host",
       "eye_host": "Actual human host variant required; healthy Arthur still is not this infected encounter"
     },
-    "roomsWithoutCompleteRasterBackground": [
+    "roomsWithoutCompleteRasterBackground": []
+  },
+  "pass8_20261210": {
+    "newOriginalPngs": 4,
+    "existingMechanicsChanged": false,
+    "schemaChanged": false,
+    "creatureFamiliesWithNewScopedPoses": 3,
+    "scopedNonDuctEncounterIds": 15,
+    "facehuggerRightCooldownOnly": true,
+    "completeAnimationsAdded": 0,
+    "humansStillMissing": [
+      "sullivan"
+    ],
+    "screenExact": false,
+    "flyRightOnly": true
+  },
+  "pass10_20261212": {
+    "newOriginalPngs": 8,
+    "existingMechanicsChanged": false,
+    "schemaChanged": false,
+    "rooms": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R08"
+    ],
+    "remainingRoomCount": 62,
+    "screenExact": false
+  },
+  "pass11_20261212": {
+    "newOriginalPngs": 62,
+    "existingMechanicsChanged": false,
+    "schemaChanged": false,
+    "rooms": [
       "R09",
       "R10",
       "R11",
@@ -13437,37 +13970,8 @@
       "R68",
       "R69",
       "R70"
-    ]
-  },
-  "pass8_20261210": {
-    "newOriginalPngs": 4,
-    "existingMechanicsChanged": false,
-    "schemaChanged": false,
-    "creatureFamiliesWithNewScopedPoses": 3,
-    "scopedNonDuctEncounterIds": 15,
-    "facehuggerRightCooldownOnly": true,
-    "completeAnimationsAdded": 0,
-    "humansStillMissing": [
-      "sullivan"
     ],
-    "screenExact": false,
-    "flyRightOnly": true
-  },
-  "pass10_20261212": {
-    "newOriginalPngs": 8,
-    "existingMechanicsChanged": false,
-    "schemaChanged": false,
-    "rooms": [
-      "R01",
-      "R02",
-      "R03",
-      "R04",
-      "R05",
-      "R06",
-      "R07",
-      "R08"
-    ],
-    "remainingRoomCount": 62,
+    "remainingRoomCount": 0,
     "screenExact": false
   }
 }

@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
   "root": "dlc/sea-of-sorrows-visual",
-  "revision": "0.10.8",
+  "revision": "0.10.9",
   "upstreamRuntime": "dlc/sea-of-sorrows",
   "originalRuntimeTree": "1024a04d3615e135a0a9de7cbff6819e107a2492",
   "files": [
     {
       "path": "dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json",
-      "sizeBytes": 372923,
-      "sha256": "77499337f9d85ca8cfb383ce2c0bcb7cdd23dea5ae4386c367a232ee3c8e57fa",
+      "sizeBytes": 387936,
+      "sha256": "7c771cbbec3cea40ea866c6cb237dda0acc56e42b49a6152babd509d9b8a8010",
       "public": false
     },
     {
       "path": "dlc/sea-of-sorrows-visual/galerie.html",
       "sizeBytes": 7922,
-      "sha256": "02a7265f2e5dbf572c9e00f279ac3a43b1d36aaaa9cebf007ed42fada89e52a2",
+      "sha256": "731fef503201f2ea0ded63c5eb443532f43da1010f7a5db911acfa8468782cd1",
       "public": true
     },
     {
       "path": "dlc/sea-of-sorrows-visual/index.html",
       "sizeBytes": 7217,
-      "sha256": "819a365c5a784dc181eeb0e9a80cc167a3c7498b05dd8af1eedf139c337f666a",
+      "sha256": "c1e6298bd363a55b1bf45839b257011e233b8794af0d20e4b2ce1e4e4340456c",
       "public": true
     },
     {
@@ -96,10 +96,34 @@
       "public": false
     },
     {
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/bridge.png",
+      "public": true,
+      "sizeBytes": 2176166,
+      "sha256": "044b7ea2847984c72dd9ca4b4dd1fd9505fd7cf3785b87e52d0230d00e345b2f"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/camp.png",
+      "public": true,
+      "sizeBytes": 2342577,
+      "sha256": "d2573354e8a801088769a1aa675762b2e7b6a7e6c340add9a451f85dd2860e02"
+    },
+    {
       "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/decon.png",
       "public": true,
       "sizeBytes": 2217716,
       "sha256": "47b5d90f45ecda24fbc62695c04b698930829daea070a07fd8d6f7cdd46d8e13"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/hangar.png",
+      "public": true,
+      "sizeBytes": 2158890,
+      "sha256": "f207a5b5ad8ed41901b59afe110130867799870ea07568a83fab5f4106e14d54"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/lift.png",
+      "public": true,
+      "sizeBytes": 2421758,
+      "sha256": "3eece95d7aa368c2559bfa266da57f7d1bc9ab5fdb4aa66cca4d251d14b34d10"
     },
     {
       "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/medical.png",
@@ -124,6 +148,18 @@
       "public": true,
       "sizeBytes": 2404614,
       "sha256": "d119e8db80dcc5c47a3ab6fe10e94559e8b530047855becd45456f63e7bb961d"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/ruins.png",
+      "public": true,
+      "sizeBytes": 2611106,
+      "sha256": "c376b21c6cd0a1649b5023f88f4eba404921638bc71d095bf6643afce038ffa6"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/sand.png",
+      "public": true,
+      "sizeBytes": 1887893,
+      "sha256": "d533a955e07141425cfb61ac0744f1b68df699312b91bbded7d4f45480b17971"
     },
     {
       "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/workshop.png",
@@ -1081,8 +1117,8 @@
     },
     {
       "path": "dlc/sea-of-sorrows-visual/src/art-pack.js",
-      "sizeBytes": 67366,
-      "sha256": "fd6f54186feb7829e429a57c37558176a35e3b27b6953629f91c5a57dbdcf9f0",
+      "sizeBytes": 70265,
+      "sha256": "6109a2a52840d0b81b57f59d178fa8ab0aca431d4b6aaf6b5819fc3f9e38ba2f",
       "public": true
     },
     {
@@ -1100,13 +1136,13 @@
     {
       "path": "dlc/sea-of-sorrows-visual/src/gallery.js",
       "sizeBytes": 6142,
-      "sha256": "7a569ed3ba2aa2d3f695d804be382c35e16559cc4755cd370ea34b58417fb207",
+      "sha256": "5b65df7ada44a07400d8576ed758fc46b1bfe45e9256289ab45b74ed71bad5e6",
       "public": true
     },
     {
       "path": "dlc/sea-of-sorrows-visual/src/png-renderer.js",
-      "sizeBytes": 48874,
-      "sha256": "cd73596afb7bf1333a4535ecb8c79837465f97e2c39aca04748baad53c47b2c7",
+      "sizeBytes": 50097,
+      "sha256": "0814c5586fc8d8717b71a07dde5f04da0be67aedcd4aa9502b52fba9a0fcc998",
       "public": true
     }
   ]

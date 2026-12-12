@@ -4,6 +4,14 @@ Cette présentation dérive de la version récupérée `0.9.0-candidate.1`. Elle
 des sprites PNG individuels au jeu existant. Ce travail ne constitue pas une
 récupération de la version 0.10 autrefois restée locale.
 
+## PASS11 du 12 décembre 2026 — décors en couches
+
+Les [seize fonds peints](bible/BIBLE_FLEUVE_DOULEUR.html) suivent la caméra derrière les acteurs, les équipements et les seuils. Les supports des baies défilent à la vitesse du premier plan. L’éclairage dépend du circuit de chaque salle. La zone de marche et les collisions gardent les coordonnées d’origine.
+
+Le jeu charge la copie de chaque tableau à l’entrée dans le lieu. Il conserve les trois dernières images en mémoire. Le dessin du moteur reste visible en cas d’absence, de chargement incomplet ou de dimensions incorrectes. Les copies dans `planes/` sont vérifiées par rapport aux études et à l’index de diffusion. Les dossiers documentaires restent exclus du jeu distribué.
+
+La galerie conserve les 116 sprites transparents. Le filtre **Fond peint en jeu** de la bible donne accès aux 16 autres images de la présentation. Le contrôle dans Chromium utilise seize départs importés. La vérification de l’intégralité du parcours et la fidélité au roman restent ouvertes.
+
 ## PASS10 du 12 décembre 2026 — réseaux, service et habitat
 
 Le jeu utilise [116 sprites](GALLERY.html). Huit nouveaux PNG transparents, soit **11 910 518 octets**, reprennent les dessins Canvas de la colonie. Le moteur les affiche à 33 emplacements décoratifs dans 26 salles. Les [16 illustrations de la bible](bible/README.md) sont comptées séparément.

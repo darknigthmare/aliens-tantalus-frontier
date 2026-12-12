@@ -226,7 +226,8 @@
     "qa:hive-world:ganglion:pass8": "python3 -B scripts/qa-hive-world-ganglion-art-pass8.py",
     "qa:trials:armorsuit:v250": "node scripts/qa-xeno-trials-armorsuit-v250.mjs",
     "test:bibles:continuation:20261212:pass9": "node --test scripts/verify-bibles-continuation-pass9-20261212.mjs scripts/verify-route-depot-art-pass9.mjs",
-    "test:bibles:continuation:20261212:pass10": "node --test scripts/verify-bibles-continuation-pass10-20261212.mjs scripts/verify-mission-art-pass10.mjs scripts/verify-music-pass10.mjs"
+    "test:bibles:continuation:20261212:pass10": "node --test scripts/verify-bibles-continuation-pass10-20261212.mjs scripts/verify-mission-art-pass10.mjs scripts/verify-music-pass10.mjs",
+    "test:bibles:continuation:20261212:pass11": "node --test scripts/verify-bibles-continuation-pass11-20261212.mjs scripts/verify-route-depot-crossing-pass11.mjs scripts/verify-player-ensembles-pass11.mjs scripts/verify-music-pass11.mjs modules/alien-earth/v12/tests/*.test.mjs"
   },
   "engines": {
     "node": ">=22"

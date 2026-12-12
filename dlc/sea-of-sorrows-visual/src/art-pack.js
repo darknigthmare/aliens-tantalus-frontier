@@ -5,7 +5,7 @@
 root.SoSArtPack = {
   "version": 1,
   "coordinateSpace": "source-image-pixels",
-  "spriteCount": 164,
+  "spriteCount": 170,
   "assets": {
     "characters": {
       "adams": {
@@ -3540,6 +3540,158 @@ root.SoSArtPack = {
           "workshop"
         ],
         "label": "Palan de l’atelier"
+      },
+      "bridge": {
+        "src": "sprites/backdrop/bridge.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          0,
+          0,
+          2172,
+          724
+        ],
+        "pivot": [
+          0,
+          0
+        ],
+        "worldHeight": 724,
+        "facing": "none",
+        "sceneScope": [
+          "s25"
+        ],
+        "terrainScope": [
+          "bridge"
+        ],
+        "label": "Haubans au-dessus du gouffre"
+      },
+      "camp": {
+        "src": "sprites/backdrop/camp.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          0,
+          0,
+          2172,
+          724
+        ],
+        "pivot": [
+          0,
+          0
+        ],
+        "worldHeight": 724,
+        "facing": "none",
+        "sceneScope": [
+          "s12"
+        ],
+        "terrainScope": [
+          "camp"
+        ],
+        "label": "Cartes et toile du camp"
+      },
+      "hangar": {
+        "src": "sprites/backdrop/hangar.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          0,
+          0,
+          2172,
+          724
+        ],
+        "pivot": [
+          0,
+          0
+        ],
+        "worldHeight": 724,
+        "facing": "none",
+        "sceneScope": [
+          "s10",
+          "s37"
+        ],
+        "terrainScope": [
+          "hangar"
+        ],
+        "label": "Charpente du hangar"
+      },
+      "lift": {
+        "src": "sprites/backdrop/lift.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          0,
+          0,
+          2172,
+          724
+        ],
+        "pivot": [
+          0,
+          0
+        ],
+        "worldHeight": 724,
+        "facing": "none",
+        "sceneScope": [
+          "s14",
+          "s15",
+          "s30"
+        ],
+        "terrainScope": [
+          "lift"
+        ],
+        "label": "Poulies du puits de mine"
+      },
+      "ruins": {
+        "src": "sprites/backdrop/ruins.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          0,
+          0,
+          2172,
+          724
+        ],
+        "pivot": [
+          0,
+          0
+        ],
+        "worldHeight": 724,
+        "facing": "none",
+        "sceneScope": [
+          "s21",
+          "s22",
+          "s43"
+        ],
+        "terrainScope": [
+          "ruins"
+        ],
+        "label": "Arches du site enfoui"
+      },
+      "sand": {
+        "src": "sprites/backdrop/sand.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          0,
+          0,
+          2172,
+          724
+        ],
+        "pivot": [
+          0,
+          0
+        ],
+        "worldHeight": 724,
+        "facing": "none",
+        "sceneScope": [
+          "s01",
+          "s02",
+          "s11",
+          "s36"
+        ],
+        "terrainScope": [
+          "sand"
+        ],
+        "label": "La colonie au-delà des dunes"
       }
     }
   }

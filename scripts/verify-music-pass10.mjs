@@ -117,6 +117,8 @@ for (const scene of ['menu', 'hub']) {
 
 test('PASS10: the legacy fallback scenes and user-supplied Ogg files keep their normal priority', async t => {
   const { director, loads, voice } = setup(t);
+  // Recreate the PASS10 manifest before M-03 to M-05 were delivered.
+  for (const id of ['travel', 'briefing', 'alert']) director.manifest.tracks.music[id].sources = [];
   for (const [scene, original] of Object.entries({ travel: 'menu', archives: 'menu', ending: 'menu', briefing: 'menu', calm: 'hub' })) {
     assert(await director.setScene(scene));
     assert.equal(voice().audio.loop, true);

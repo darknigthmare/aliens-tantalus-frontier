@@ -1,8 +1,8 @@
 # Alien: Earth — intégration et sprites V12
 
-Le module contient **46 PNG originaux**. Les huit panoramas de R01 à R08 complètent les 25 variantes humaines de 24 rôles, les huit accessoires et les cinq poses de créatures. Sullivan reste sans PNG individuel attribué. Les 62 autres salles utilisent encore leur décor Canvas. Les sauvegardes et les plans de jeu sont conservés.
+Le module contient **108 PNG originaux**. Les 70 panoramas complètent les 25 variantes humaines de 24 rôles, les huit accessoires et les cinq poses de créatures. Chaque salle dispose de son propre fond et conserve son décor de secours. Sullivan reste sans PNG individuel attribué. Les sauvegardes et les plans de jeu sont conservés.
 
-Le [relevé PASS10](PASS10_20261212.json) réunit les contrôles du nouveau lot. La [bible](BIBLE.md) relie chaque salle à son original et précise les suites. Le [reçu PASS8](PASS8_20261210.json) reste la référence historique des quatre poses de créatures ajoutées à cette étape.
+Le [relevé PASS11](PASS11_20261212.json) documente les 62 nouveaux fonds et le contrôle des 70 salles. Le [relevé anglais](ENGLISH_PASS11_20261212.json) porte sur les traductions. Le [relevé PASS10](PASS10_20261212.json) décrit les huit premiers panoramas. La [bible](BIBLE.md) relie chaque salle à son original et précise les suites. Le [reçu PASS8](PASS8_20261210.json) reste la référence historique des quatre poses de créatures ajoutées à cette étape.
 
 ## Ressources et usages
 
@@ -10,6 +10,10 @@ Le [relevé PASS10](PASS10_20261212.json) réunit les contrôles du nouveau lot.
 | --- | --- | --- |
 | R01 à R04 | Monde, Neverland | Salle de réveil, Galerie des hybrides, Cour d’entraînement et Annexe des souvenirs. |
 | R05 à R08 | Monde, ville et tour | Rue de l’impact, Brèche du Maginot, Atrium de la tour et Cage d’ascenseur. |
+| R09 à R32 | Monde, chapitres C03 à C08 | De la tour aux enceintes, via le Maginot, la clinique et le littoral. |
+| R33 à R48 | Monde, annexes | Seize lieux, de la serre au jardin suspendu. |
+| R49 à R56 | Monde, conduits | Deux bandes de machinerie autour du couloir interactif. |
+| R57 à R70 | Monde, pavillon et Maginot | Espaces de vie, passerelle, réfectoire, postes médicaux et laboratoires. |
 | MCS-X | Monde et catalogue | Fusil autonome, profil droit. Aucun autre armement remplacé. |
 | Species 19 — adulte | Monde | Profil tick adulte uniquement. Une pose ; animation non générée. |
 | Facehugger — repos droit | Monde | Cinq IDs hors conduits, récupération `cooldown` et côté droit seulement ; aucun miroir, marche ou attaque. |

@@ -38,6 +38,7 @@ import { publicHiveWorldOrgansPathAdmissionPass9 } from './public-hive-world-org
 import { publicRouteDepotArtPathAdmissionPass9 } from './public-route-depot-art-pass9.mjs';
 import { publicMissionArtPathAdmissionPass10 } from './public-mission-art-pass10.mjs';
 import { publicHiveWorldNucleusPathAdmissionPass10 } from './public-hive-world-nucleus-pass10.mjs';
+import { publicPlayerEnsemblesPathAdmissionPass11 } from './public-player-ensembles-pass11.mjs';
 import { publicStoryDossierArtPathAdmissionV188 } from './public-story-dossier-art-v188.mjs';
 import { publicStoryDossierArtPathAdmissionV189 } from './public-story-dossier-art-v189.mjs';
 import { relative } from 'node:path';
@@ -394,6 +395,9 @@ export function createBuildAssetFilter(projectRoot, {
     if (missionArtPass10 !== null) return missionArtPass10;
     const hiveWorldNucleusPass10 = publicHiveWorldNucleusPathAdmissionPass10(sourcePath, { directory: sourcePath === 'assets/story/hive-world-pass10', built: true });
     if (hiveWorldNucleusPass10 !== null) return hiveWorldNucleusPass10;
+    const playerEnsemblesPass11 = publicPlayerEnsemblesPathAdmissionPass11(sourcePath, { directory: sourcePath === 'assets/story/ensembles-pass11', built: true });
+    if (playerEnsemblesPass11 !== null) return playerEnsemblesPass11;
+    if (/^src\/route-depot-crossing-pass11/i.test(sourcePath)) return sourcePath === 'src/route-depot-crossing-pass11.js';
     const voyageCanopyAdmissionV191 = publicVoyageCanopyPathAdmissionV191(sourcePath, { directory: sourcePath === 'assets/story/voyage-v191' });
     if (voyageCanopyAdmissionV191 !== null) return voyageCanopyAdmissionV191;
     const voyageArtAdmissionV190 = publicVoyageArtPathAdmissionV190(sourcePath, { directory: sourcePath === 'assets/story/voyage-v190' });

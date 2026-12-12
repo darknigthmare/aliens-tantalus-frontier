@@ -361,11 +361,13 @@
     }
   };
   const interiorFloors = new Set(['medical', 'office', 'decon', 'power', 'relay', 'workshop']);
+  const panoramas = new Set(['sand', 'camp', 'ruins', 'bridge', 'lift', 'hangar']);
   // Only the rear plane follows the slower native wall parallax. The existing
   // roof pipes, pillars, signs and entrances are drawn afterward at world speed.
   R.backdrop = function (t) {
     const { id, kind } = this.game.room;
-    const png = interiorFloors.has(kind) ? asset('backdrop', kind) : null;
+    const panoramic = panoramas.has(kind);
+    const png = panoramic || interiorFloors.has(kind) ? asset('backdrop', kind) : null;
     if (!png || !png.entry.sceneScope?.includes(id) || !png.entry.terrainScope?.includes(kind))
       return fallback('backdrop', this, arguments);
 
@@ -379,7 +381,24 @@
     c.save();
     try {
       c.globalAlpha *= this.highContrast ? .52 : 1;
-      for (let tile = Math.floor(offset / span); tile * span - offset < this.W; tile++) {
+      if (panoramic) {
+        // Keep the sun, falls and ruins unique, even on a wide viewport.
+        // Leave extra image width for a single uninterrupted camera pan.
+        const travel = Math.max(0, this.game.room.width - this.W);
+        const ratio = travel ? Math.max(0, Math.min(1, this.camera / travel)) : .5;
+        const drift = Math.min(this.W * .24, travel * (kind === 'sand' ? .19 : .34));
+        const zoom = Math.max(scale, (this.W + drift) / png.entry.width);
+        const x = (this.W - zoom * png.entry.width) / 2 + (.5 - ratio) * drift;
+        const y = (height - zoom * png.entry.height) * (kind === 'sand' ? .22 : .5);
+        c.beginPath(); c.rect(0, 0, this.W, height); c.clip();
+        ok = atSource(this, png, { x, y }, zoom, zoom);
+        if (ok && kind === 'sand') {
+          // Carry the native wind across the painted dunes.
+          for (let i = 0; i < 6; i++) this.ellipse(
+            (i * 313 - this.camera * .05 + (this.reduced ? 0 : t * 3)) % (this.W + 250),
+            this.H * (.22 + i * .031), 200, 9, '#ddd0a512');
+        }
+      } else for (let tile = Math.floor(offset / span); tile * span - offset < this.W; tile++) {
         const x = Math.round(tile * span - offset);
         const end = Math.round((tile + 1) * span - offset);
         if (!atSource(this, png, { x, y: 0 }, (end - x) / png.entry.width, scale)) {

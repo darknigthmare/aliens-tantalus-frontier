@@ -5,7 +5,7 @@
     creatures: 'Créatures', corpses: 'Restes', equipment: 'Équipement',
     weapons: 'Armes', effects: 'Effets', devices: 'Dispositifs', doors: 'Portes',
     objectives: 'Objectifs', organic: 'Organismes', parasites: 'Parasites', stretchers: 'Brancards',
-    terrain: 'Terrains', planets: 'Planètes', backdrop: 'Parois et plafonds',
+    terrain: 'Terrains', planets: 'Planètes', backdrop: 'Horizons et parois',
   };
   const names = {
     foam: 'Mousse', cryo: 'Capsule de stase', valve: 'Vanne', crate: 'Caisse',

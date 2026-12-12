@@ -576,11 +576,25 @@
         "fallback": "silence"
       },
       "travel": {
-        "sources": [],
+        "sources": [
+          {
+            "path": "/assets/audio/music/travel.webm",
+            "mime": "audio/webm",
+            "bytes": 3745358,
+            "sha256": "2c2faf9aa6063447bd0ff153dd9c0c2c1f4917b395c9fdabcd3d9ee5fcc7c108"
+          }
+        ],
         "fallback": "silence"
       },
       "briefing": {
-        "sources": [],
+        "sources": [
+          {
+            "path": "/assets/audio/music/briefing.webm",
+            "mime": "audio/webm",
+            "bytes": 2346467,
+            "sha256": "c18d51aef6d8ea520f839441e0f04a52857b58327793aa1e3148d4fa6f167758"
+          }
+        ],
         "fallback": "silence"
       },
       "archives": {
@@ -588,7 +602,14 @@
         "fallback": "silence"
       },
       "alert": {
-        "sources": [],
+        "sources": [
+          {
+            "path": "/assets/audio/music/alert.webm",
+            "mime": "audio/webm",
+            "bytes": 3086809,
+            "sha256": "6f618ef5d2f8c8a6aa1aa7bb4e19aae98b8782b96166c4dfc3b428a5de6a1a2b"
+          }
+        ],
         "fallback": "silence"
       },
       "boss": {

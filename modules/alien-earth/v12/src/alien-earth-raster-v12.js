@@ -2,12 +2,12 @@
 // or rejected images leave the historical drawing in charge of the same object.
 // Source rectangles/pivots use original PNG pixels; the PNGs are never rewritten.
 // Each panorama belongs to one authored room. The pivot Y separates the
-// rear elevation and its ground reflection in the unmodified RGB original.
-function earthPanoramaV12(room,chapter,kit,roomWidth,baseline){
+// rear elevation and its reflection, or duct machinery and lower panels.
+function earthPanoramaV12(room,chapter,kit,roomWidth,baseline,ductId=null){
   const id='room-'+room.toLowerCase(),frame=Object.freeze([0,0,2172,724]);
   return Object.freeze({id,path:'assets/raster-v12/'+id+'.png',width:2172,height:724,
     bounds:frame,source:frame,pivot:Object.freeze([1086,baseline]),exact:false,
-    room,chapter,kit,roomWidth,kind:'room-background'});
+    room,chapter,kit,roomWidth,ductId,kind:'room-background'});
 }
 export const EARTH_RASTER_ASSETS_V12=Object.freeze({
   'facehugger-rest':Object.freeze({id:'facehugger-rest',path:'assets/raster-v12/facehugger-rest.png',width:1983,height:793,bounds:Object.freeze([31,70,1922,661]),source:Object.freeze([23,62,1938,677]),pivot:Object.freeze([1130,731]),kind:'creature',exact:false}),
@@ -56,6 +56,68 @@ export const EARTH_RASTER_ASSETS_V12=Object.freeze({
   'room-r06':earthPanoramaV12('R06','C02','wreck',2360,470),
   'room-r07':earthPanoramaV12('R07','C02','tower',2480,487),
   'room-r08':earthPanoramaV12('R08','C02','tower',2040,491),
+  'room-r09':earthPanoramaV12('R09','C03','tower',2280,479),
+  'room-r10':earthPanoramaV12('R10','C03','tower',2520,469),
+  'room-r11':earthPanoramaV12('R11','C03','wreck',1880,482),
+  'room-r12':earthPanoramaV12('R12','C03','city',2480,482),
+  'room-r13':earthPanoramaV12('R13','C04','dock',2520,461),
+  'room-r14':earthPanoramaV12('R14','C04','lab',2400,481),
+  'room-r15':earthPanoramaV12('R15','C04','lab',1920,485),
+  'room-r16':earthPanoramaV12('R16','C04','lab',2400,455),
+  'room-r17':earthPanoramaV12('R17','C05','maginot',2120,474),
+  'room-r18':earthPanoramaV12('R18','C05','maginot',2600,465),
+  'room-r19':earthPanoramaV12('R19','C05','maginot',2400,481),
+  'room-r20':earthPanoramaV12('R20','C05','maginot',2000,470),
+  'room-r21':earthPanoramaV12('R21','C06','courtyard',2560,484),
+  'room-r22':earthPanoramaV12('R22','C06','neverland',2160,479),
+  'room-r23':earthPanoramaV12('R23','C06','lab',2600,481),
+  'room-r24':earthPanoramaV12('R24','C06','lab',2240,481),
+  'room-r25':earthPanoramaV12('R25','C07','tunnel',2160,485),
+  'room-r26':earthPanoramaV12('R26','C07','jungle',2800,469),
+  'room-r27':earthPanoramaV12('R27','C07','jungle',2600,471),
+  'room-r28':earthPanoramaV12('R28','C07','dock',2320,463),
+  'room-r29':earthPanoramaV12('R29','C08','lab',2040,483),
+  'room-r30':earthPanoramaV12('R30','C08','lab',2800,458),
+  'room-r31':earthPanoramaV12('R31','C08','neverland',2520,462),
+  'room-r32':earthPanoramaV12('R32','C08','courtyard',2760,511),
+  'room-r33':earthPanoramaV12('R33','C01','courtyard',1740,456),
+  'room-r34':earthPanoramaV12('R34','C01','neverland',1560,475),
+  'room-r35':earthPanoramaV12('R35','C02','city',1880,481),
+  'room-r36':earthPanoramaV12('R36','C02','tower',1980,486),
+  'room-r37':earthPanoramaV12('R37','C03','tower',1600,478),
+  'room-r38':earthPanoramaV12('R38','C03','tower',1780,461),
+  'room-r39':earthPanoramaV12('R39','C04','lab',1900,470),
+  'room-r40':earthPanoramaV12('R40','C04','lab',1560,478),
+  'room-r41':earthPanoramaV12('R41','C05','maginot',1700,485),
+  'room-r42':earthPanoramaV12('R42','C05','maginot',2140,471),
+  'room-r43':earthPanoramaV12('R43','C06','neverland',1760,477),
+  'room-r44':earthPanoramaV12('R44','C06','lab',1920,493),
+  'room-r45':earthPanoramaV12('R45','C07','jungle',1660,482),
+  'room-r46':earthPanoramaV12('R46','C07','dock',1940,477),
+  'room-r47':earthPanoramaV12('R47','C08','lab',1820,482),
+  'room-r48':earthPanoramaV12('R48','C08','courtyard',2060,477),
+  'room-r49':earthPanoramaV12('R49','C01','tunnel',1660,444,'DT-01'),
+  'room-r50':earthPanoramaV12('R50','C02','tower',1900,462,'DT-02'),
+  'room-r51':earthPanoramaV12('R51','C03','tower',1780,466,'DT-03'),
+  'room-r52':earthPanoramaV12('R52','C04','lab',2020,454,'DT-04'),
+  'room-r53':earthPanoramaV12('R53','C05','maginot',2140,434,'DT-05'),
+  'room-r54':earthPanoramaV12('R54','C06','lab',1900,461,'DT-06'),
+  'room-r55':earthPanoramaV12('R55','C07','tunnel',2260,445,'DT-07'),
+  'room-r56':earthPanoramaV12('R56','C08','lab',2020,474,'DT-08'),
+  'room-r57':earthPanoramaV12('R57','C01','neverland',1900,477),
+  'room-r58':earthPanoramaV12('R58','C01','neverland',1900,483),
+  'room-r59':earthPanoramaV12('R59','C05','maginot',1900,489),
+  'room-r60':earthPanoramaV12('R60','C05','maginot',2300,466),
+  'room-r61':earthPanoramaV12('R61','C05','maginot',1900,467),
+  'room-r62':earthPanoramaV12('R62','C05','maginot',1900,485),
+  'room-r63':earthPanoramaV12('R63','C05','maginot',2200,469),
+  'room-r64':earthPanoramaV12('R64','C05','maginot',2500,458),
+  'room-r65':earthPanoramaV12('R65','C05','maginot',2300,477),
+  'room-r66':earthPanoramaV12('R66','C01','neverland',2200,487),
+  'room-r67':earthPanoramaV12('R67','C01','neverland',2450,484),
+  'room-r68':earthPanoramaV12('R68','C01','neverland',1900,496),
+  'room-r69':earthPanoramaV12('R69','C04','neverland',2250,478),
+  'room-r70':earthPanoramaV12('R70','C04','neverland',2500,462),
 });
 
 // These are visual substitutions of existing Zoo objects, never new colliders.
@@ -349,29 +411,36 @@ export function drawEarthRasterBackdropV12(c,room,camera=0){
 // the floor to keep reflections under their sources. Project just the floor
 // depth onto the native 419..720 band. Camera and collision space are intact.
 export function getEarthRoomPanoramaPlanV12(room,camera){
-  if(typeof room?.id!=='string'||room.duct||!Number.isFinite(camera))return null;
+  if(typeof room?.id!=='string'||!Number.isFinite(camera))return null;
   const asset=rasterAssetV12('room-'+room.id.toLowerCase());
   if(!asset||asset.room!==room.id||asset.kit!==room.kit||asset.chapter!==room.chapter||
      asset.roomWidth!==room.width||room.task?.id!=='AE-'+room.id.slice(1))return null;
-  const floorY=419,baseline=asset.pivot[1],width=1280*baseline/floorY;
+  if(asset.ductId ? room.duct?.id!==asset.ductId||room.duct.task!==room.task.id : room.duct)return null;
+  // Duct machinery and lower panels frame V7's full service and crawl area.
+  // Leave [305,628) untouched, including the sign and solid floor at y=546.
+  const floorY=asset.ductId?305:419,lowerY=asset.ductId?628:419;
+  const baseline=asset.pivot[1],width=1280*baseline/floorY;
+  if(width>=asset.width)return null;
   const progress=Math.max(0,Math.min(1,camera/(room.width-1280)));
   return {id:asset.id,room:room.id,x:(asset.width-width)*progress,width,baseline,
-    height:asset.height,floorY,progress};
+    height:asset.height,floorY,lowerY,progress};
 }
 
-export function drawEarthRoomPanoramaV12(c,room,camera){
+export function drawEarthRoomPanoramaV12(c,room,camera,repaint){
   const plan=getEarthRoomPanoramaPlanV12(room,camera);
   if(!plan||typeof c?.drawImage!=='function')return false;
   const item=readyEarthRasterV12(plan.id);if(!item)return false;
-  const {x,width,baseline,height,floorY}=plan;
+  const {x,width,baseline,height,floorY,lowerY}=plan;
   c.save();
   try{
     c.imageSmoothingEnabled=true;
     c.drawImage(item.image,x,0,width,baseline,0,0,1280,floorY);
-    c.drawImage(item.image,x,baseline,width,height-baseline,0,floorY,1280,720-floorY);
+    c.drawImage(item.image,x,baseline,width,height-baseline,0,lowerY,1280,720-lowerY);
   }catch{
     item.status='error';item.error='image-draw-failed';notifyEarthRasterV12(item);
-    // The full native scenery is repainted even when the lower strip failed.
+    // If only the first band painted, restore the native duct underneath.
+    // Regular rooms fall through to the scenery call in the renderer.
+    repaint?.();
     return false;
   }finally{c.restore();}
   const previous=earthRasterDrawsV12.get(plan.id);

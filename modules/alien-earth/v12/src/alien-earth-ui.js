@@ -1,4 +1,4 @@
-import { installExpeditionVoiceV188 } from './dlc-voice-v188.js';
+import { earthLanguageV12, installEarthVoiceV12, earthFieldReportV12 } from './alien-earth-english-v12.js';
 import { getEarthRasterPreviewPoseV12 } from './alien-earth-raster-v12.js';
 import { drawReferenceHumanV11, drawReferenceWeaponV11 } from './alien-earth-reference-art-v11.js';
 import { sectorReportV8, makeFieldReportV8 } from './alien-earth-investigations-v8.js';
@@ -7,6 +7,7 @@ import { EarthEngine, ROOM_BY_ID, SAVE_KEY, sanitizeSave, newState, clamp } from
 import { persistEarthProgress } from './alien-earth-storage-v2.js';
 import { EarthRenderer } from './alien-earth-renderer.js';
 
+const displayLanguageV12=earthLanguageV12(window);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let engine=new EarthEngine(),renderer=new EarthRenderer($('game')),modal='title',started=false,saved=null,saveError='',protectSave=false;
@@ -71,7 +72,7 @@ function close(){
  if(!started||returnTo==='title'){showTitle();returnTo=started?'game':'title';}else if(engine.state.finished)finished();else resume();
 }
 function showTitle(){
- returnTo='title';open('title',`<div class="eyebrow">TANTALUS FRONTIER · CAMPAGNE ADDITIONNELLE</div><h1 class="brand" id="modalHeading">ALIEN</h1><div class="earth">EARTH</div><h2>Les enfants de Neverland</h2><p>Un nouveau corps. Une île qui se croit à l’abri.<br>Et quelque chose qui n’aurait jamais dû arriver jusqu’ici.</p>${saveError?`<div class="alert">${esc(saveError)} Vos anciennes données ne seront pas remplacées sans votre accord.</div>`:''}<div class="buttons">${saved?'<button class="primary" data-act="continue">Continuer la campagne</button>':'<button class="primary" data-act="new">Commencer</button>'}<button data-act="chapters">Les huit chapitres</button><button data-act="codex">Dossiers de Neverland</button><button data-act="fidelity">Lieux, silhouettes & références</button><button data-act="options">Options & commandes</button>${saved?'<button data-act="new">Nouvelle campagne</button>':'<button data-act="import">Importer une sauvegarde</button>'}${hostReturnUrlV12?'<button data-act="host">Retour au Tantalus</button>':''}</div><p class="fine">Adaptation non officielle de la saison 1 · contient des révélations.<br>Dialogues et plans originaux. Version 12.0.0 · Les enfants de Neverland.<br>Clavier et commandes tactiles.</p>`,'title');
+ returnTo='title';open('title',`<div class="eyebrow">TANTALUS FRONTIER · CAMPAGNE ADDITIONNELLE</div><h1 class="brand" id="modalHeading">ALIEN</h1><div class="earth">EARTH</div><h2>Les enfants de Neverland</h2><p>Un nouveau corps. Une île qui se croit à l’abri.<br>Et quelque chose qui n’aurait jamais dû arriver jusqu’ici.</p>${saveError?`<div class="alert">${esc(saveError)} Vos anciennes données ne seront pas remplacées sans votre accord.</div>`:''}<div class="buttons">${saved?'<button class="primary" data-act="continue">Continuer la campagne</button>':'<button class="primary" data-act="new">Commencer</button>'}<button data-act="chapters">Les huit chapitres</button><button data-act="codex">Dossiers de Neverland</button><button data-act="fidelity">Lieux, silhouettes & références</button><button data-act="options">Options & commandes</button>${saved?'<button data-act="new">Nouvelle campagne</button>':'<button data-act="import">Importer une sauvegarde</button>'}${hostReturnUrlV12?'<button data-act="host">Retour au Tantalus</button>':''}<button data-act="earthLanguage" lang="${displayLanguageV12==='en'?'fr':'en'}">${displayLanguageV12==='en'?'Français':'English'}</button></div><p class="fine">Adaptation non officielle de la saison 1 · contient des révélations.<br>Dialogues et plans originaux. Version 12.0.0 · Les enfants de Neverland.<br>Clavier et commandes tactiles.</p>`,'title');
 }
 function briefing(){returnTo='game';const c=engine.chapter;open('briefing',`<span class="chapter-number">${String(engine.state.chapter+1).padStart(2,'0')}</span>${header(c.subtitle,c.title,false)}<p class="lede">${esc(c.context)}</p><div class="tag">${esc(engine.character.name)} · ${esc(engine.character.type)}</div><p>${esc(engine.character.role)}</p><div class="actions"><button class="primary" data-act="start">Entrer dans le chapitre</button><button data-act="help">Lire les commandes</button></div><p class="source-note">Le récit conserve les grands événements de la saison 1. Les trajets, les tâches intermédiaires et les dialogues sont adaptés pour le jeu.</p>`,'briefing');}
 function newGame(){
@@ -186,7 +187,7 @@ function handleEvents(){
 }
 function exportFieldReport(){
  if(!started){notify('Commencez une campagne avant de produire un rapport.');return;}
- const data=engine.fieldReport(),blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ const data=earthFieldReportV12(engine.fieldReport(),displayLanguageV12),blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download='ALIEN_EARTH_RAPPORT_TERRAIN_V9.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);notify('Rapport de terrain exporté. Ce fichier n’est pas une sauvegarde.');
 }
 function exportSave(){
@@ -256,6 +257,11 @@ window.addEventListener('pagehide',()=>{if(started&&!engine.dead)save();});
 window.addEventListener('pageshow',()=>{hostNavigationPendingV12=null;});
 document.addEventListener('click',event=>{
  const b=event.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;sound('click');
+ if(a==='earthLanguage'&&modal==='title'){
+  const url=new URL(location.href);
+  url.searchParams.set('lang',displayLanguageV12==='en'?'fr':'en');
+  location.replace(url.href);return;
+ }
  if(a==='host'){returnHostV12();return;}
  if(a==='hostForce'){returnHostV12(true);return;}
  if(a==='fidelity'){showFidelity(b.dataset.tab||'places');return;}
@@ -529,4 +535,4 @@ function drawFidelityCanvasesV12(){
 document.addEventListener('earth-raster-ready-v12',()=>{if(modal==='fidelity')drawFidelityCanvasesV12();});
 
 // The same host voice is local to this closed module graph and portable export.
-installExpeditionVoiceV188(window,{expedition:'alien-earth'});
+installEarthVoiceV12(window,displayLanguageV12);

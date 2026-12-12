@@ -17,8 +17,15 @@ export const AUDIO_SLOTS_V77 = Object.freeze({
 export const AUDIO_MUSIC_FALLBACK_V184 = Object.freeze({ travel: 'menu', briefing: 'menu', archives: 'menu',
   alert: 'mission', boss: 'mission', ending: 'menu', calm: 'hub' });
 // Leaving a playable world must invalidate its pending music and delayed effects.
-export const resolveViewAudioSceneV77 = view => ['play', 'bioforge'].includes(view) ? 'mission' : view === 'hub' ? 'hub'
-  : view === 'galaxy' ? 'travel' : view === 'operations' ? 'briefing' : view === 'archives' ? 'archives' : 'menu';
+export function resolveViewAudioSceneV77(view, ship = null) {
+  if (view === 'hub') {
+    if (ship?.activeCrisis?.id && !ship.activeCrisis.resolved) return 'alert';
+    return ship?.roomId === 'briefing' ? 'briefing' : 'hub';
+  }
+  if (view === 'play' || view === 'bioforge') return 'mission';
+  if (view === 'command' || view === 'operations') return 'briefing';
+  return view === 'galaxy' ? 'travel' : view === 'archives' ? 'archives' : 'menu';
+}
 export const emptyAudioManifestV77 = () => ({ schema: 1, tracks: Object.fromEntries(Object.entries(AUDIO_SLOTS_V77)
   .map(([kind, ids]) => [kind, Object.fromEntries(ids.map(id => [id, { sources: [], fallback: kind === 'sfx' ? 'synth' : 'silence' }]))])) });
 

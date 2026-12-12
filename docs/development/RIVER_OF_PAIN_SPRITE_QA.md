@@ -1,5 +1,34 @@
 # Fleuve de la Douleur — qualification du rendu PNG
 
+## PASS11 — décors en jeu du 12 décembre 2026
+
+Les huit nouveaux originaux totalisent **22 412 004 octets**. Les seize copies destinées au jeu pèsent 44 979 516 octets. Chacune a la même empreinte que l’étude dans le registre documentaire. Les 116 sprites et les 16 études antérieures gardent leurs métadonnées. Le manifeste d’admission limite la diffusion à 16 chemins sous `visual-v1/planes/`. L’index documentaire et les sources de génération restent hors du build.
+
+La commande `node --test scripts/verify-river-of-pain-{integration,sprites,launcher}.mjs` a réussi 63 tests. Les contrôles incluent le nom des salles, les chemins, les dimensions, les empreintes, les chargements incomplets, la purge du cache et l’absence de mutation de la simulation.
+
+Dans Chromium 154.0.8037.57, les 16 départs de contrôle ont été préparés avec la validation et la sauvegarde du jeu puis chargés par le bouton d’importation. L’observation de `drawImage` sur la scène a confirmé le bon fond dans chaque lieu et la couverture de toute la largeur du canevas. Les 16 requêtes ont abouti sans erreur JavaScript. Le filtre de la bible fournit les 16 liens attendus aux largeurs 1 280, 390 et 320 pixels. La recherche de `rop:lieux:ops` retrouve son illustration dans ces trois formats.
+
+| Lieu | Fenêtre | Empreinte SHA-256 de la capture |
+| --- | --- | --- |
+| pad | 1280 × 800 | `fe213dc15e85da97444f4491cce94fdbc55e7c6930b1a9b668255d5caddbd10c` |
+| airlock | 390 × 844 | `a10c4e58c9be379fe2ee5b008c074230bcf2510cba09fc3aedc359562e0df11c` |
+| concourse | 1280 × 800 | `852444917ee6f11ae3cedfe780324c39319e10eece11f771db27fc945766a4d1` |
+| mess | 390 × 844 | `aebf34ccee1fe7cd8e1238a9af96531f202e07e0b14b5111d119978434e30642` |
+| records | 1280 × 800 | `c6cd799e2e423a5202bda6aca0858e84dac02a7ac44c6dcfb8f9a83f66ddd09f` |
+| pump | 390 × 844 | `e5d6c4380ab8ba485074d65ac5f24bd6b611d6d9d124748d64d52089eb40dbc5` |
+| wash | 1280 × 800 | `1f04e6b23b5cc1f3d2b05d536cbab81a53816cf19bef501f7506af2c72d48758` |
+| garage | 390 × 844 | `492e1b4e194adf771e2b5755d3f907081bd79126cd22591defb7e39ff90f39cc` |
+| ops | 1280 × 800 | `b1b30f229a0966003a445aa460161d6d8c078cdb90961061e5c2a9ee1468597b` |
+| hab | 390 × 844 | `936328213d6db9353d7b6f5466091967074f1b03262fc2b656870f510f3704f3` |
+| recreation | 1280 × 800 | `47f7958457edc370104142ee7ead952031773fad75e769e825b4c1c5f6fd1224` |
+| isolation | 390 × 844 | `30bb98e889b015b1003b131137287e8a0b8d82211853e3715567719e8f0206f5` |
+| science | 1280 × 800 | `06a07944d4fa80d2412677c022bc409b8417d7c0832e73723e8c5489fefc6855` |
+| survey | 390 × 844 | `f815fd4b31c14e18fe1d69f6e06ae9551b436fe1ebb918c0ab31df9f70d15980` |
+| stores | 1280 × 800 | `4b2637c03ef6ebe97bc02c841ee8d263bf0c684bb9d2a6f1cabca55a197984f2` |
+| service | 390 × 844 | `d7a6109c3db72c32b978341eeb1ac14153702155521d8943e66e1bbe016894c6` |
+
+Les captures sont conservées dans le dossier de vérification local. Les portraits d’écran étroits cadrent une fraction du panorama et les seuils peuvent en masquer une partie. Les seize départs indépendants ne valident pas une campagne continue. Les couleurs et les proportions restent des choix artistiques.
+
 ## Lot 4 — huit illustrations dans la bible, 26 novembre 2026
 
 ### Livraison et périmètre

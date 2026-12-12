@@ -1,6 +1,29 @@
 # Reprise technique et validation — Alien: Earth V12
 
-## Continuation PASS10 — 12 décembre 2026
+## Continuation PASS11 — 12 décembre 2026
+
+Les 70 panoramas RVB de 2 172 × 724 pixels se chargent à la demande. Les 62 nouveaux originaux occupent 147 366 946 octets. Les 108 PNG du lot complet occupent 226 741 116 octets. Le jeu compilé comprend ces PNG, 26 modules JavaScript, son document HTML et sa feuille de style.
+
+Le registre associe un point de raccord mesuré sur chaque original au chapitre, au thème, à la largeur et à l’objectif de la salle. Les salles ordinaires gardent la ligne de sol à 419. Les conduits R49 à R56 exigent aussi l’identifiant du conduit et son objectif. Ils dessinent les machines de 0 à 304 et les carters de 628 à 719. Entre ces bandes, le rendu V7 conserve visuellement le passage bas et ses interactions. Le moteur redessine le décor natif si le tracé de la seconde bande échoue.
+
+### Reproduire les contrôles
+
+Depuis la racine du dépôt, avec Node, Chromium et Playwright pour Python, créer une sortie temporaire. Adapter la variable ATF_CHROMIUM_EXECUTABLE au besoin.
+
+```sh
+sortie=$(mktemp -d)
+node --test --test-concurrency=2 modules/alien-earth/v12/tests/*.test.mjs
+ATF_BUILD_OUTPUT="$sortie/site" node scripts/build-alien-earth-dlc.mjs
+node scripts/build-alien-earth-dlc.mjs --standalone --output="$sortie/earth.html"
+python -B scripts/qa-earth-rooms-pass10-20261212.py --lot all --compact --root "$sortie/site" --output "$sortie/salles"
+python -B scripts/qa-alien-earth-integration-v12.py --root "$sortie/site" --source-root "$PWD" --output "$sortie/jeu" --skip-title --expected-raster-count 108 --trace-mode light
+```
+
+Le pilote des panoramas accepte `--lot pass10` pour R01 à R08, `--lot pass11` pour R09 à R70 et `--lot all` pour la totalité des connexions entre les salles. L’option `--compact` ne garde sur disque que les vues centrales. Chaque vue reste contrôlée à la définition native, y compris les deux extrémités et la vue de secours après réponse HTTP 503.
+
+Le pilote utilise le mode QA, place le joueur au seuil puis presse E. Il prépare les prérequis locaux et ouvre les grilles lors des passages autorisés. Les sorties R52 vers R40 et R53 vers R42 rejoignent la ligne 125 commune à leur salle latérale, conformément à `EarthEngine.enter`. Les autres sorties utilisent les deux coordonnées du portail. Les huit transitions narratives et une campagne suivie restent hors du contrôle des portes. Voir les [preuves des salles](PASS11_20261212.json) et le [relevé anglais](ENGLISH_PASS11_20261212.json).
+
+## Historique PASS10 — 12 décembre 2026
 
 Le registre charge à la demande huit vues originales RVB de 2 172 × 724 pixels. La sélection recoupe l’identifiant de salle, le chapitre, le thème du lieu, la largeur et l’objectif. Un conduit ou un plan différent garde son décor habituel.
 

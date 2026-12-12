@@ -1194,3 +1194,53 @@ test('derived build preserves the original bytes and inserts adapters before nat
     await assert.rejects(buildRiverOfPainVisuals({ root: directory }), /Original v0\.9 bytes failed/);
   } finally { await rm(directory, { recursive: true, force: true }); }
 });
+
+test('painted rooms preserve the native architecture until ready and when image dimensions are invalid', async () => {
+  const images = [];
+  class Plane {
+    constructor() { images.push(this); }
+  }
+  const { context, renderer, sim, calls, canvasState } = await runtime([], null, { ImageClass: Plane });
+  const { visualPlanes } = JSON.parse(await readFile(join(root, 'scripts/river-of-pain-manifest.json')));
+  const rooms = new Map(context.ROP_DATA.rooms.map(room => [room.id, room]));
+  const snapshot = JSON.stringify(sim.s);
+  const draw = room => {
+    calls.length = 0;
+    renderer.architecture(room, sim.s);
+    assert.equal(canvasState().depth, 0);
+    return pngs(calls);
+  };
+  const unknown = context.ROP_DATA.rooms.find(room => !visualPlanes.some(row => row.room === room.id));
+  assert.deepEqual(draw(unknown), []);
+  assert.equal(images.length, 0);
+  for (const [index, row] of visualPlanes.entries()) {
+    const room = rooms.get(row.room);
+    renderer.cam = 0;
+    assert.deepEqual(draw(room), []);
+    const native = [...calls];
+    const image = images.at(-1);
+    assert.equal(images.length, index + 1);
+    assert.equal(image.src, 'https://example.test/' + row.path);
+    image.complete = true;
+    image.naturalWidth = row.width - 1;
+    image.naturalHeight = row.height;
+    draw(room);
+    assert.deepEqual(calls, native, 'wrong dimensions retain every native draw');
+    image.naturalWidth = row.width;
+    const painted = draw(room);
+    assert.equal(painted.length, 1);
+    assert.deepEqual(calls.slice(0, native.length), native);
+    const [source, x, , width, height] = painted[0].args;
+    assert.equal(source, image);
+    assert.ok(x <= 1e-6 && x + width >= renderer.w - 1e-6, 'unbroken wall');
+    assert.ok(Math.abs(width / height - row.width / row.height) < 1e-6);
+    renderer.cam = Math.max(0, room.width - renderer.w);
+    const moved = draw(room)[0].args;
+    assert.ok(moved[1] + moved[3] >= renderer.w - 1e-6);
+    if (renderer.cam) assert.ok(moved[1] < x && x - moved[1] < renderer.cam);
+    assert.equal(images.length, index + 1, 'cached requests, including pending and failed loads');
+  }
+  assert.deepEqual(draw(rooms.get(visualPlanes[0].room)), [], 'first room was evicted');
+  assert.equal(images.length, visualPlanes.length + 1);
+  assert.equal(JSON.stringify(sim.s), snapshot);
+});

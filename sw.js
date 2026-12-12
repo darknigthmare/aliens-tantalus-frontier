@@ -1,5 +1,5 @@
 // Static offline shell. The release builder verifies local imports and stamps this cache.
-const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-bibles-pass8-20261210-bibles-pass9-20261212-bibles-pass10-20261212';
+const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-bibles-pass8-20261210-bibles-pass9-20261212-bibles-pass10-20261212-bibles-pass11-20261212';
 const SHELL = Object.freeze([
   '/assets/openai/xeno-trials-v250/humanoid/drive-engineer-chair-suit-low-evade-atlas-v250.png',
   '/assets/openai/xeno-trials-v250/humanoid/engineer-armorsuit-heavy-guard-atlas-v250.png',
@@ -475,6 +475,8 @@ const SHELL = Object.freeze([
   '/src/route-depot-art-pass9.js',
   '/src/mission-art-pass10.js',
   '/src/hive-world-nucleus-pass10.js',
+  '/src/player-ensembles-pass11.js',
+  '/src/route-depot-crossing-pass11.js',
   '/src/story-dossier-illustrations-v188.js',
   '/src/story-dossier-illustrations-v189.js',
   '/src/player-costume-atlases-v165.js',
@@ -1519,6 +1521,15 @@ const STORY_ART_PATHS_PASS10_20261212 = new Set([
   '/assets/story/hive-world-pass10/guard.png',
   '/assets/story/hive-world-pass10/reinforcement.png'
 ]);
+const STORY_ART_PATHS_PASS11_20261212 = new Set([
+  '/assets/story/ensembles-pass11/watch-legs.png',
+  '/assets/story/ensembles-pass11/liaison-legs.png',
+  '/assets/story/ensembles-pass11/specialist-legs.png',
+  '/assets/story/ensembles-pass11/technician-legs.png',
+  '/assets/story/ensembles-pass11/liaison-upper.png',
+  '/assets/story/ensembles-pass11/specialist-upper.png',
+  '/assets/story/ensembles-pass11/technician-upper.png'
+]);
 const MAX_RUNTIME_ENTRIES_V143 = 256;
 const MAX_ENEMY_ATLAS_BATCH_V65 = 12;
 const PRIVATE_HEADERS_V143 = ['authorization', 'proxy-authorization', 'apikey', 'x-api-key', 'x-auth-token'];
@@ -1550,6 +1561,7 @@ function cacheableRequestV143(request) {
     if (STORY_ART_PATHS_PASS8_20261210.has(path)) return true;
     if (STORY_ART_PATHS_PASS9_20261212.has(path)) return true;
     if (STORY_ART_PATHS_PASS10_20261212.has(path)) return true;
+    if (STORY_ART_PATHS_PASS11_20261212.has(path)) return true;
     // No API, account, save, unknown document or third-party endpoint can enter
     // Cache Storage, even when it returns HTTP 200 or an image-like extension.
     return /^\/assets\/(?:openai|user|equipment)\/[a-z0-9/_.-]+\.(?:png|webp|jpg|jpeg)$/i.test(path)

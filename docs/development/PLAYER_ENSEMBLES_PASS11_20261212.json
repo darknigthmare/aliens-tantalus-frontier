@@ -1,0 +1,376 @@
+{
+  "schema": "player-ensembles-pass11",
+  "date": "2026-12-12",
+  "base": "493b85fbddcadd60f26a05cfbe117aaa3adaf92d",
+  "scope": "Quatre ensembles pour Echo9 accessibles depuis les quatre fiches historiques incomplètes et le groupe « Tenues du Tantalus » de l’Armurerie. Le bouton de la fiche ouvre le choix de J1. Le joueur peut aussi préparer J2 et mélanger les pièces. Les opérations actives gardent leur verrou.",
+  "counts": {
+    "outfits": 4,
+    "newSelectablePieces": 10,
+    "reusedSelectablePieces": 2,
+    "newSheets": 7,
+    "newRegisteredParts": 89,
+    "completeArchiveUniforms": 27,
+    "archiveTotal": 31,
+    "approved1to1": 0
+  },
+  "archives": {
+    "franchise-walter": {
+      "preset": "tantalus-watch-pass11",
+      "name": "Quart de bord",
+      "slots": {
+        "helmet": null,
+        "mask": null,
+        "torso": "torso-walter-board-upper-v187",
+        "arms": "arms-walter-board-upper-v187",
+        "legs": "legs-tantalus-watch-pass11",
+        "back": null
+      },
+      "sourceWork": "Alien: Covenant (2017)",
+      "sourceCharacter": "Walter",
+      "sourceLink": "https://www.holovis.com/entertainment/alien-escape-madame-tussauds",
+      "archiveLayers": {
+        "underLayer": "Uniforme de bord",
+        "armorLayer": null,
+        "helmet": null,
+        "accessories": [],
+        "environmentSuit": null
+      },
+      "variant": "Uniforme gris de bord de Walter à bord du Covenant",
+      "currentEvidence": "Le haut V187 dérive de la référence Holovis. Le pantalon et les bottines sont une adaptation des vêtements du sprite fourni dans la bible Covenant V017, section « walter — Walter — tenue de bord ».",
+      "needed": [
+        "pantalon et chaussures de Walter en uniforme de bord visibles de plain-pied",
+        "profil opposé du haut de bord et détail de son insigne"
+      ],
+      "excluded": [
+        "parka d’expédition",
+        "tenue de terrain",
+        "sprite V014 utilisé comme preuve du film"
+      ],
+      "sourceUniformComplete": false,
+      "humanApproval": false
+    },
+    "franchise-david8": {
+      "preset": "tantalus-liaison-pass11",
+      "name": "Liaison de bord",
+      "slots": {
+        "helmet": null,
+        "mask": null,
+        "torso": "torso-tantalus-liaison-pass11",
+        "arms": "arms-tantalus-liaison-pass11",
+        "legs": "legs-tantalus-liaison-pass11",
+        "back": null
+      },
+      "sourceWork": "Prometheus (2012)",
+      "sourceCharacter": "David",
+      "sourceLink": null,
+      "archiveLayers": {
+        "underLayer": "Uniforme de bord",
+        "armorLayer": null,
+        "helmet": null,
+        "accessories": [],
+        "environmentSuit": null
+      },
+      "variant": "Uniforme de bord de David 8 à bord du Prometheus",
+      "currentEvidence": "Le dossier David de Prometheus ne contient pas de vue de référence suffisante pour cet uniforme. La coupe, le bleu, le passepoil et les chaussures de liaison sont des choix originaux.",
+      "needed": [
+        "vues de David 8 en uniforme de bord du Prometheus montrant col, manches et marquages",
+        "pantalon et chaussures avec le même haut"
+      ],
+      "excluded": [
+        "scaphandre EVA",
+        "David de Covenant",
+        "androïde David 8R du projet"
+      ],
+      "sourceUniformComplete": false,
+      "humanApproval": false
+    },
+    "franchise-fireteam-specialist": {
+      "preset": "tantalus-specialist-pass11",
+      "name": "Secours extérieur",
+      "slots": {
+        "helmet": null,
+        "mask": null,
+        "torso": "torso-tantalus-specialist-pass11",
+        "arms": "arms-tantalus-specialist-pass11",
+        "legs": "legs-tantalus-specialist-pass11",
+        "back": null
+      },
+      "sourceWork": "Aliens: Fireteam Elite (2021)",
+      "sourceCharacter": "Marine colonial",
+      "sourceLink": "https://www.aliensfireteamelite.com/en/releasenotes/",
+      "archiveLayers": {
+        "underLayer": "Treillis colonial",
+        "armorLayer": "Kit Specialist",
+        "helmet": null,
+        "accessories": [],
+        "environmentSuit": null
+      },
+      "variant": "Treillis colonial et kit Specialist de Fireteam Elite",
+      "currentEvidence": "Les notes officielles et la sculpture Lancer ne permettent pas d’attribuer un modèle final au kit Specialist. La tenue de secours est une création distincte.",
+      "needed": [
+        "identification explicite de la variante Specialist de Fireteam Elite",
+        "vues de la même variante en jeu avec protections, treillis, marquages et couleurs finales"
+      ],
+      "excluded": [
+        "sculpture Lancer du dossier V187",
+        "autre classe de Marine"
+      ],
+      "sourceUniformComplete": false,
+      "humanApproval": false
+    },
+    "franchise-dark-descent-technician": {
+      "preset": "tantalus-technician-pass11",
+      "name": "Atelier mobile",
+      "slots": {
+        "helmet": null,
+        "mask": null,
+        "torso": "torso-tantalus-technician-pass11",
+        "arms": "arms-tantalus-technician-pass11",
+        "legs": "legs-tantalus-technician-pass11",
+        "back": null
+      },
+      "sourceWork": "Aliens: Dark Descent (2023)",
+      "sourceCharacter": "Technicien colonial",
+      "sourceLink": null,
+      "archiveLayers": {
+        "underLayer": "Treillis technique",
+        "armorLayer": "Protection coloniale",
+        "helmet": null,
+        "accessories": [],
+        "environmentSuit": null
+      },
+      "variant": "Treillis technique et protection coloniale du technicien de Lethe",
+      "currentEvidence": "Le dossier V187 confirme une classe de terrain. Le vêtement du technicien n’est pas établi par une vue complète. La tenue de maintenance est une création distincte.",
+      "needed": [
+        "vue identifiant la classe de technicien déployé à Lethe dans Dark Descent",
+        "vues du même treillis technique avec protection coloniale et accessoires de la classe"
+      ],
+      "excluded": [
+        "ingénieur civil",
+        "concept préliminaire du Marine standard",
+        "personnel de maintenance du Tantalus"
+      ],
+      "sourceUniformComplete": false,
+      "humanApproval": false
+    }
+  },
+  "sourceRecords": [
+    {
+      "path": "docs/development/COSTUMES_V187.json",
+      "sha256": "cab11695a5ee5652f7498965b61485f1c8ef5ec9da5af4ac11db1fbafa3ebed2",
+      "bytes": 18298
+    },
+    {
+      "path": "docs/covenant/BIBLE_COVENANT_V017.md",
+      "sha256": "a01be6dfbccd4e282cf98b2422d4fd0be8f6f06759dfd972b4f6fa6567d8586a",
+      "bytes": 1656669
+    }
+  ],
+  "art": {
+    "liaison-legs": {
+      "path": "assets/story/ensembles-pass11/liaison-legs.png",
+      "sha256": "88ce8c41524897c7595c840159cd0cef6a2953d59902849c82bf6e70bde98841",
+      "bytes": 1293857,
+      "width": 1254,
+      "height": 1254,
+      "alpha": true,
+      "parts": 14,
+      "prompt": "Create a replacement transparent LOWER GARMENT parts atlas for an existing modular side-view player character in a hand-painted realistic science-fiction game. Keep the FIRST reference's square composition and 14 separate detached parts in EXACTLY the same positions, orientation, rounded ends, dimensions and count. Vary only the clothing material, details, style and color. The first image is a precise technical layout template. Render leg sections as short articulated cloth tubes, keep the same thickness and angle. Do not combine parts into legs. Do not draw a person. Match the first image's crisp edges, fine wrinkles, hand-painted realistic forms and lighting. No floor shadows, no text, no guide lines, no borders. Keep at least 10 pixels of empty transparent background between pieces. The UPPER half must have exactly seven detached pieces, one pelvis, two diagonal thigh pieces, two nearly vertical lower leg pieces and two footwear pieces BOTH pointing LEFT. The LOWER half repeats the exact same arrangement, seven detached pieces except both shoes now point RIGHT. Transparent background. All 14 must be fully visible with margin, each separate from the others. Square PNG. Clothing: An original ship’s diplomatic liaison winter uniform. Dark blue rich midnight navy serge dress trousers with a subtle thin desaturated cobalt outer seam and tiny brass zipper pulls, matte dark blue narrow belt and small muted brass buckle. Clean formal fabric with tailored folds. No cargo pockets, no armor plates, no knee guards or straps. Low neatly polished dark navy Chelsea boots with elastic side and clean leather finish.",
+      "references": [
+        {
+          "path": "assets/openai/sprites/player/costume-parts-v186/dark-descent-marine/legs.png",
+          "sha256": "f607a831af8ccd54821c7d1f749882925f65db727b4c50e18b8a3e390d109f3c",
+          "bytes": 1398254
+        }
+      ],
+      "sourceUnedited": true
+    },
+    "liaison-upper": {
+      "path": "assets/story/ensembles-pass11/liaison-upper.png",
+      "sha256": "cbd7589b61a04111d5697f59759938f87eff21a8ad197c43e034d9a235d09773",
+      "bytes": 1408323,
+      "width": 1254,
+      "height": 1254,
+      "alpha": true,
+      "parts": 11,
+      "prompt": "Recolor the FIRST transparent image into a midnight navy ship uniform. Keep the 14 independent hand-painted modular 2D game clothing parts in the exact same positions, sizes, angles. Keep ALL transparent gaps and holes in FIRST reference strictly unchanged. In particular retain the fully transparent triangular gap between the folded hood and collar, as well as hollow arm socket, on every torso. Preserve the shape and folded hood in every detail. Only replace charcoal with the rich midnight navy of second reference, with understated fine muted-blue satin piping and very thin brass front zipper. Remove chest badge. Long sleeves navy fitted fabric with the same blue side seam as second reference. Leave bare hands. Do not copy parts or trousers from reference two, it is strictly a color reference. No extra objects, no people, no faces, no labels, no shadows. 1254x1254 transparent RGBA PNG. Preserve full transparency of openings, especially through the neck and shoulders. No painted fills.",
+      "references": [
+        {
+          "path": "assets/openai/sprites/player/costume-parts-v187/walter-board-upper/upper.png",
+          "sha256": "480b8b4facf48b20a07e38c3c6bc727cbd8cb29ae596fcf10c569ddcec919aaf",
+          "bytes": 1349198
+        },
+        {
+          "path": "assets/story/ensembles-pass11/liaison-legs.png",
+          "sha256": "88ce8c41524897c7595c840159cd0cef6a2953d59902849c82bf6e70bde98841",
+          "bytes": 1293857
+        }
+      ],
+      "sourceUnedited": true
+    },
+    "specialist-legs": {
+      "path": "assets/story/ensembles-pass11/specialist-legs.png",
+      "sha256": "0ee49a6a8bf5fc912919fa6b7e66eb71f8f00deae90f45e26f62ae52cd8d6cd9",
+      "bytes": 1741848,
+      "width": 1254,
+      "height": 1254,
+      "alpha": true,
+      "parts": 14,
+      "prompt": "Create a replacement transparent LOWER GARMENT parts atlas for an existing modular side-view player character in a hand-painted realistic science-fiction game. Keep the FIRST reference's square composition and 14 separate detached parts in EXACTLY the same positions, orientation, rounded ends, dimensions and count. Vary only the clothing material, details, style and color. The first image is a precise technical layout template. Render leg sections as short articulated cloth tubes, keep the same thickness and angle. Do not combine parts into legs. Do not draw a person. Match the first image's crisp edges, fine wrinkles, hand-painted realistic forms and lighting. No floor shadows, no text, no guide lines, no borders. Keep at least 10 pixels of empty transparent background between pieces. The UPPER half must have exactly seven detached pieces, one pelvis, two diagonal thigh pieces, two nearly vertical lower leg pieces and two footwear pieces BOTH pointing LEFT. The LOWER half repeats the exact same arrangement, seven detached pieces except both shoes now point RIGHT. Transparent background. All 14 must be fully visible with margin, each separate from the others. Square PNG. Clothing: An original high-visibility heavy industrial rescue uniform. Cool blue-gray, slate and muted petrol blue reinforced work trousers with chunky matte charcoal composite knee guards and shin plates, a single hazard orange horizontal reflective band on the shins, matching bright orange trim on the thigh pockets. Metal belt, smoked black rubber outsole boots. Coherent shapes on all pieces. Strong edge highlights.",
+      "references": [
+        {
+          "path": "assets/openai/sprites/player/costume-parts-v186/dark-descent-marine/legs.png",
+          "sha256": "f607a831af8ccd54821c7d1f749882925f65db727b4c50e18b8a3e390d109f3c",
+          "bytes": 1398254
+        }
+      ],
+      "sourceUnedited": true
+    },
+    "specialist-upper": {
+      "path": "assets/story/ensembles-pass11/specialist-upper.png",
+      "sha256": "a23a9ea8e69cad475ad73f3e8b409a04ecc000588ad5684ecdc6866709faca75",
+      "bytes": 1723107,
+      "width": 1254,
+      "height": 1254,
+      "alpha": true,
+      "parts": 11,
+      "prompt": "Create a replacement transparent UPPER GARMENT atlas for an existing modular player in a hand-painted realistic science-fiction game. The FIRST reference is a precise technical layout template. Retain the same 14 pieces exactly as in the FIRST reference keeping scale, positions, proportions, poses, holes, angles and margins. Change only material, style, color and details so these tops match the trousers in second reference. The second reference is only a textile reference. Never depict trousers or shoes. Do NOT draw a person. Match the first image's crisp edges, fine wrinkles, hand-painted realistic forms and lighting. No floor shadows, no text, no guide lines, no borders or logos. Keep at least 10 pixels empty transparent background between pieces. Square RGBA PNG. EXACTLY 6 sleeveless torsos, 2 detached upper sleeves, 2 detached forearm pieces, 2 detached closed hands with cuffs, and 2 detached open hands with cuffs. It is critical that each sleeveless torso's NECK HOLE and ARM HOLE is fully TRANSPARENT throughout, retaining the exact outlines from the first reference. No attached sleeves, black hole fills or faces. No hoods. All pieces must be fully visible with margin, each separate from the others. Garment design for this original shipboard uniform: smoky slate-blue workwear with weathered metallic grey reinforcements, bright orange piping, two horizontal silver reflective stripes on each sleeve, black gloves with orange detail and two small front graphite pockets. Emergency rescue crew, robust outdoor outfit. The first priority is preserving the placement, view and spacing of every piece.",
+      "references": [
+        {
+          "path": "assets/openai/sprites/player/costume-parts-v187/walter-board-upper/upper.png",
+          "sha256": "480b8b4facf48b20a07e38c3c6bc727cbd8cb29ae596fcf10c569ddcec919aaf",
+          "bytes": 1349198
+        },
+        {
+          "path": "assets/story/ensembles-pass11/specialist-legs.png",
+          "sha256": "0ee49a6a8bf5fc912919fa6b7e66eb71f8f00deae90f45e26f62ae52cd8d6cd9",
+          "bytes": 1741848
+        }
+      ],
+      "sourceUnedited": true
+    },
+    "technician-legs": {
+      "path": "assets/story/ensembles-pass11/technician-legs.png",
+      "sha256": "04f3e0040e630794169d844f7a3e5e4cba475c27528d06577338b9ee6660379f",
+      "bytes": 1648343,
+      "width": 1254,
+      "height": 1254,
+      "alpha": true,
+      "parts": 14,
+      "prompt": "Create a replacement transparent LOWER GARMENT parts atlas for an existing modular side-view player character in a hand-painted realistic science-fiction game. Keep the FIRST reference's square composition and 14 separate detached parts in EXACTLY the same positions, orientation, rounded ends, dimensions and count. Vary only the clothing material, details, style and color. The first image is a precise technical layout template. Render leg sections as short articulated cloth tubes, keep the same thickness and angle. Do not combine parts into legs. Do not draw a person. Match the first image's crisp edges, fine wrinkles, hand-painted realistic forms and lighting. No floor shadows, no text, no guide lines, no borders. Keep at least 10 pixels of empty transparent background between pieces. The UPPER half must have exactly seven detached pieces, one pelvis, two diagonal thigh pieces, two nearly vertical lower leg pieces and two footwear pieces BOTH pointing LEFT. The LOWER half repeats the exact same arrangement, seven detached pieces except both shoes now point RIGHT. Transparent background. All 14 must be fully visible with margin, each separate from the others. Square PNG. Clothing: An original maintenance crew uniform in a grounded dark science fiction setting. Gray olive ripstop trousers, narrow brushed steel belt buckle, one pocket on each thigh with a reflective mustard yellow tab, brushed dark bronze knee guards, olive shin wrap, single mustard yellow reflective tape above each ankle. Brown heavy machine-shop work boots with dark rubber soles, yellow heel pull tab. Warm edge lighting.",
+      "references": [
+        {
+          "path": "assets/openai/sprites/player/costume-parts-v186/dark-descent-marine/legs.png",
+          "sha256": "f607a831af8ccd54821c7d1f749882925f65db727b4c50e18b8a3e390d109f3c",
+          "bytes": 1398254
+        }
+      ],
+      "sourceUnedited": true
+    },
+    "technician-upper": {
+      "path": "assets/story/ensembles-pass11/technician-upper.png",
+      "sha256": "21b1c3b51f2c1285ec021f8c72395c67b51ae3ab8030df66f09a2e2ac0229e9e",
+      "bytes": 1654548,
+      "width": 1254,
+      "height": 1254,
+      "alpha": true,
+      "parts": 11,
+      "prompt": "Create a replacement transparent UPPER GARMENT atlas for an existing modular player in a hand-painted realistic science-fiction game. The FIRST reference is a precise technical layout template. Retain the same 14 pieces exactly as in the FIRST reference keeping scale, positions, proportions, poses, holes, angles and margins. Change only material, style, color and details so these tops match the trousers in second reference. The second reference is only a textile reference. Never depict trousers or shoes. Do NOT draw a person. Match the first image's crisp edges, fine wrinkles, hand-painted realistic forms and lighting. No floor shadows, no text, no guide lines, no borders or logos. Keep at least 10 pixels empty transparent background between pieces. Square RGBA PNG. EXACTLY 6 sleeveless torsos, 2 detached upper sleeves, 2 detached forearm pieces, 2 detached closed hands with cuffs, and 2 detached open hands with cuffs. It is critical that each sleeveless torso's NECK HOLE and ARM HOLE is fully TRANSPARENT throughout, retaining the exact outlines from the first reference. No attached sleeves, black hole fills or faces. No hoods. All pieces must be fully visible with margin, each separate from the others. Garment design for this original shipboard uniform: oiled umber canvas and olive green workwear with brown leather reinforcements, narrow yellow reflective bands around sleeves, brown leather gloves, small front pocket with yellow tab, brass buckles. Industrial maintenance, robust and weathered. The first priority is preserving the placement, view and spacing of every piece.",
+      "references": [
+        {
+          "path": "assets/openai/sprites/player/costume-parts-v187/walter-board-upper/upper.png",
+          "sha256": "480b8b4facf48b20a07e38c3c6bc727cbd8cb29ae596fcf10c569ddcec919aaf",
+          "bytes": 1349198
+        },
+        {
+          "path": "assets/story/ensembles-pass11/technician-legs.png",
+          "sha256": "04f3e0040e630794169d844f7a3e5e4cba475c27528d06577338b9ee6660379f",
+          "bytes": 1648343
+        }
+      ],
+      "sourceUnedited": true
+    },
+    "watch-legs": {
+      "path": "assets/story/ensembles-pass11/watch-legs.png",
+      "sha256": "dd13db928eae22fa4ac03919c20910f5dca67cdfbb00b832b40135e9d4f68544",
+      "bytes": 1474187,
+      "width": 1254,
+      "height": 1254,
+      "alpha": true,
+      "parts": 14,
+      "prompt": "Create a replacement transparent LOWER GARMENT parts atlas for an existing modular side-view player character in a hand-painted realistic science-fiction game. Keep the FIRST reference's square composition and 14 separate detached parts in EXACTLY the same positions, orientation, rounded ends, dimensions and count. Vary only the clothing material, details, style and color. The first image is a precise technical layout template. Render leg sections as short articulated cloth tubes, keep the same thickness and angle. Do not combine parts into legs. Do not draw a person. Match the first image's crisp edges, fine wrinkles, hand-painted realistic forms and lighting. No floor shadows, no text, no guide lines, no borders. Keep at least 10 pixels of empty transparent background between pieces. The UPPER half must have exactly seven detached pieces, one pelvis, two diagonal thigh pieces, two nearly vertical lower leg pieces and two footwear pieces BOTH pointing LEFT. The LOWER half repeats the exact same arrangement, seven detached pieces except both shoes now point RIGHT. Transparent background. All 14 must be fully visible with margin, each separate from the others. Square PNG. Clothing: Use the SECOND reference only to reproduce the specific gray fabric, basic smooth trouser tailoring, black low laced work shoes and dark rubber sole of its shipboard uniform. Across all fourteen pieces remove armor, knee pads, cargo pockets, side straps and brown tones from the first template. Replace those details with the smooth charcoal-grey, finely woven fabric, restrained creases, single understated dark side seam, black low-cut lace-up shoes shown in reference two. Narrow black dress belt with simple brushed metal buckle. The first and only priority is preserving the placement, view and spacing of every single piece.",
+      "references": [
+        {
+          "path": "assets/openai/sprites/player/costume-parts-v186/dark-descent-marine/legs.png",
+          "sha256": "f607a831af8ccd54821c7d1f749882925f65db727b4c50e18b8a3e390d109f3c",
+          "bytes": 1398254
+        },
+        {
+          "path": "assets/openai/sprites/alien-covenant-v014/walter-walk-01.png",
+          "sha256": "041afc1c15181d0594fd4388048dc06cc6b1dadab06d2861a1d7d14f7e5a6b9c",
+          "bytes": 1609450
+        }
+      ],
+      "sourceUnedited": true
+    }
+  },
+  "integration": {
+    "generator": "OpenAI imagegen",
+    "normalization": "Articulations dérivées des pièces Echo9 V186 pour les jambes et V187 pour le haut. Les formes sont mesurées à un seuil alpha de 128. Les neuf cols et emmanchures des trois nouveaux hauts restent ouverts. Les seize semelles reposent sur un pixel opaque. Les quatorze pièces de chaque bas distinguent les deux orientations. Onze pièces sont retenues par nouveau haut, trois poses du torse et huit segments de bras et de mains. Les trois autres torses de chaque planche restent hors du rendu.",
+    "fit": "Le point de fixation des manches est enfoncé d’un huitième de la hauteur de la pièce pour couvrir le creux d’épaule, y compris sur les manches V187 de Walter. La fenêtre du tibia rentre le bord ouvert sous la cuisse sans déplacer les appuis ni modifier les fichiers PNG.",
+    "rejectedDraft": "Le premier haut de liaison laissait deux cols opaques. La seconde génération est celle intégrée et contrôlée.",
+    "playable": "Les réglages des six emplacements restent cosmétiques. Les autres priorités de rendu du jeu, notamment les costumes dédiés, continuent de s’appliquer."
+  },
+  "verification": {
+    "node": "node --test scripts/verify-player-ensembles-pass11.mjs",
+    "browser": "python scripts/qa-player-ensembles-pass11.py --base http://127.0.0.1:4173 --output <répertoire-vide-hors-dépôt>",
+    "scope": "Les tests Node utilisent les dimensions PNG et un contexte de dessin simulé pour les 112 combinaisons de 14 postures et deux profils. Le navigateur vérifie le dessin réel, le trajet depuis les archives, le choix séparé des deux joueurs, la reprise, les déplacements de J1 dans le hub et sur un sol de test importé dans Forge.",
+    "sourceOnly": true,
+    "observed": {
+      "browser": "Chromium 154.0.8037.57",
+      "source": "Arbre de travail servi localement, profil neuf par tenue, service worker désactivé. Sauvegarde par défaut importée après création du joueur, coopération désactivée, mouvements réduits.",
+      "archivePreviews": {
+        "watch-archive.png": "7936f116f0d06dd44ed3497b3760150c2359e1e836a0a773c0cea149dbf5ad9d",
+        "liaison-archive.png": "c34e492dfdbe28ae6b32b991535599f79492afc2ce11484d757c48aa8b8697fd",
+        "specialist-archive.png": "813ee862166db0864a457c8cd1fcd3e60d031d56dcfcf8a18f055f48bd4e074f",
+        "technician-archive.png": "d184e64c99f127ba881cb811d62c07c7bb40ae1aad00f9657c624fd11d1d157e"
+      },
+      "captures": 56,
+      "hubAndForgeMovementStates": 16,
+      "hubOperator": [
+        44,
+        92
+      ],
+      "missionOperator": [
+        42,
+        92
+      ],
+      "reportSha256": "8c6942f93cae12d791fc64e1a0b28c20277e72c474f36fcf9665d625faa3ac2c",
+      "liaisonReplaySha256": "d55141441433c2df494b5ea556e9071690ed403426b84b6610525c1e85f1c901",
+      "httpOrPageErrors": 0,
+      "notes": [
+        "Le navigateur est revenu directement dans le hub après reprise. Le parcours de contrôle attend le canevas existant et sort ensuite par le bouton de retour au commandement.",
+        "Le gabarit natif du joueur mesure 44 × 92 dans le hub et 42 × 92 en mission. Le contrôle utilise désormais les dimensions de chaque contexte.",
+        "Sur Liaison de bord, le talon dépassait la semelle d’une ligne et inclinait les bottines à droite. Les deux appuis ont été recalés sur l’avant-pied, la dernière ligne du talon est exclue du cadrage et le contrôle de l’angle couvre les seize chaussures. Le parcours de cette tenue a été rejoué intégralement, avec remplacement de ses quatorze captures dans le décompte."
+      ]
+    },
+    "nodeSuites": {
+      "tests": 91,
+      "failures": 0,
+      "logSha256": "050883accb2e17746163fb7be0e04b0047b317268b601cafce70274a3c6711ea",
+      "files": [
+        "scripts/verify-player-ensembles-pass11.mjs",
+        "scripts/verify-costume-atlases-v165.mjs",
+        "scripts/verify-player-appearance-v126.mjs",
+        "scripts/verify-costume-parts-v187.mjs",
+        "scripts/verify-player-modular-rig-v126.mjs",
+        "scripts/verify-player-climb-contacts-v139.mjs",
+        "scripts/verify-player-body-alignment-v142.mjs"
+      ]
+    }
+  },
+  "limitations": [
+    "L’équipabilité des ensembles du Tantalus laisse quatre références historiques incomplètes. Les originaux ne suffisent pas à certifier leur ressemblance aux sources.",
+    "La silhouette, le visage et les animations restent ceux du joueur Echo9. Le jeu en coopération à deux personnes et les matériels réels restent hors de cette observation."
+  ]
+}

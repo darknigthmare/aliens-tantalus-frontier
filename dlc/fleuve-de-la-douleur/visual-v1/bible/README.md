@@ -7,6 +7,14 @@
 - [Notes éditoriales](EDITORIAL_NOTES.json) : compléments sourcés et distinctions de continuité.
 - [Registre des illustrations](PRODUCTION_ASSETS.json) : images de production réservées à la bible, avec fichiers, références, interprétations et provenance de génération.
 
+## PASS11 du 12 décembre 2026 — les fonds en jeu
+
+Le filtre **Fond peint en jeu** regroupe seize lieux. La fiche de chacun porte un lien vers la copie chargée dans la [version visuelle](../JOUER.html). Les 16 copies conservent les octets des études. Les 116 sprites et leurs ancres restent inchangés.
+
+Huit nouvelles études de 1 672 × 941 pixels montrent les opérations, le couloir résidentiel, les loisirs, la chambre d’isolement, le laboratoire, le bureau des prospecteurs, les réserves et la galerie de service. Le registre conserve les repères du jeu, le texte de génération, les dimensions, les empreintes et les limites de chaque composition.
+
+Les 24 illustrations totalisent 64 562 173 octets. Sur 279 fiches, **136 ont un visuel dédié**. Une autre n’a qu’une vue de contexte. Les 142 fiches restantes n’ont aucune image. Il reste 34 lieux sans illustration propre parmi les 52 salles. Une étude de lieu représente une seule composition et ne documente pas chacun des angles ou événements du roman.
+
 ## PASS10 du 12 décembre 2026
 
 Les **279 fiches** décrivent 547 placements d’objets, 118 détails de phase et 128 portails pour 64 connexions. Les **116 sprites** du jeu correspondent à **112 fiches**. Plusieurs poses d’un même personnage peuvent figurer sur une seule fiche.
@@ -74,7 +82,7 @@ Les champs `assets` et `status.integration` des fiches continuent à décrire le
 
 La provenance de génération conserve les prompts exacts, les références HTTPS publiques, les identifiants d’essais stables et leur historique. Un `parentAttemptId` renvoie à une entrée de cet historique. Les chemins locaux transitoires de sortie ou de références ne font pas partie du registre ; le validateur les refuse. Le fichier canonique et son SHA-256 identifient l’image effectivement livrée.
 
-Les filtres distinguent PNG runtime, illustrations de production, sujet illustré en production, absence de PNG runtime, absence d’image du sujet et absence de toute image. Le compteur « sans aucune image » inclut uniquement les fiches sans PNG runtime et sans illustration associée. Le compteur « sans image du sujet » inclut les fiches sans PNG runtime et sans illustration de production au rôle `subject` ; il conserve donc les fiches illustrées uniquement en contexte parmi les manquants dédiés.
+Les filtres distinguent sprites en jeu, fonds peints en jeu, illustrations de production, sujet illustré en production, absence de sprite en jeu, absence d’image du sujet et absence de toute image. Le compteur « sans aucune image » inclut uniquement les fiches sans PNG runtime et sans illustration associée. Le compteur « sans image du sujet » inclut les fiches sans PNG runtime et sans illustration de production au rôle `subject` ; il conserve donc les fiches illustrées uniquement en contexte parmi les manquants dédiés.
 
 ## Validation et distribution
 

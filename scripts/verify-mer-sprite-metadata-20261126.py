@@ -192,7 +192,35 @@ INDUSTRIAL_PNGS = {
 }
 PUBLISHED_0_10_6_ROWS_SHA256 = 'd5c302b5048a3e4c658200fd16a2276965a5b9bfa22cb4a26b36c66e373c374e'
 PUBLISHED_0_10_7_ROWS_SHA256 = '411781c816424f87d86fe70914b209e51c8c6b770abec30499f2fdb0552daa0e'
+PUBLISHED_0_10_8_ROWS_SHA256 = '2436c1131f6c5784931a2b0fe572e136367bbc0bcf1a256cd21a63be525fd9bf'
+PANORAMA_PNGS = {
+    "backdrop/bridge": {
+        "sizeBytes": 2176166,
+        "sha256": "044b7ea2847984c72dd9ca4b4dd1fd9505fd7cf3785b87e52d0230d00e345b2f"
+    },
+    "backdrop/camp": {
+        "sizeBytes": 2342577,
+        "sha256": "d2573354e8a801088769a1aa675762b2e7b6a7e6c340add9a451f85dd2860e02"
+    },
+    "backdrop/hangar": {
+        "sizeBytes": 2158890,
+        "sha256": "f207a5b5ad8ed41901b59afe110130867799870ea07568a83fab5f4106e14d54"
+    },
+    "backdrop/lift": {
+        "sizeBytes": 2421758,
+        "sha256": "3eece95d7aa368c2559bfa266da57f7d1bc9ab5fdb4aa66cca4d251d14b34d10"
+    },
+    "backdrop/ruins": {
+        "sizeBytes": 2611106,
+        "sha256": "c376b21c6cd0a1649b5023f88f4eba404921638bc71d095bf6643afce038ffa6"
+    },
+    "backdrop/sand": {
+        "sizeBytes": 1887893,
+        "sha256": "d533a955e07141425cfb61ac0744f1b68df699312b91bbded7d4f45480b17971"
+    }
+}
 BACKDROP_PNGS = {
+    **PANORAMA_PNGS,
     "backdrop/medical": {
         "sizeBytes": 2424389,
         "sha256": "0f23346c1fdb6fcc3dd8014eac551be4c4ddb8342c132d6475bd233eade24fb6"
@@ -239,8 +267,8 @@ def verify(repo):
     entries = {f'{category}/{ident}': entry for category, group in pack['assets'].items() for ident, entry in group.items()}
     rows = manifest['assets']
     require(pack['version'] == 1, 'Unexpected coordinate contract')
-    require(len(rows) == len(entries) == len(actual) == 164, 'Expected 164 individual PNG assets')
-    require(pack['spriteCount'] == manifest['counts']['pngFiles'] == 164, 'Declared PNG counts differ')
+    require(len(rows) == len(entries) == len(actual) == 170, 'Expected 170 individual PNG assets')
+    require(pack['spriteCount'] == manifest['counts']['pngFiles'] == 170, 'Declared PNG counts differ')
     require(len({r['id'] for r in rows}) == len(rows), 'Duplicate asset identifiers')
     require({r['metadata']['src'] for r in rows} == set(actual), 'PNG inventory is not exact')
     require(manifest['canonicalOneToOneCertified'] is False, 'Unsupported canon certification')
@@ -279,6 +307,11 @@ def verify(repo):
     require(sha256(published_0_10_7_bytes).hexdigest() == PUBLISHED_0_10_7_ROWS_SHA256, 'Published 0.10.7 asset metadata changed')
     require(manifest['priorEdition0_10_7Integrity']['completeAssetRowsSha256'] == PUBLISHED_0_10_7_ROWS_SHA256, '0.10.7 metadata preservation pin differs')
     campaign = json.loads((repo / 'dlc/sea-of-sorrows/data/campaign.json').read_text())
+    published_0_10_8_rows = [row for row in rows if row['id'] not in PANORAMA_PNGS]
+    require(len(published_0_10_8_rows) == 164, 'Published 0.10.8 inventory changed')
+    published_0_10_8_bytes = json.dumps(published_0_10_8_rows, ensure_ascii=False, separators=(',', ':')).encode()
+    require(sha256(published_0_10_8_bytes).hexdigest() == PUBLISHED_0_10_8_ROWS_SHA256, 'Published 0.10.8 asset metadata changed')
+    require(manifest['priorEdition0_10_8Integrity']['completeAssetRowsSha256'] == PUBLISHED_0_10_8_ROWS_SHA256, '0.10.8 metadata preservation pin differs')
     for key in BACKDROP_PNGS:
         kind = key.split('/')[1]
         entry = entries[key]
@@ -286,9 +319,13 @@ def verify(repo):
         require(entry['sceneScope'] == room_ids and entry['terrainScope'] == [kind], f'{key}: rear plane room scope changed')
         require(entry['crop'] == [0, 0, 2172, 724] and entry['pivot'] == [0, 0] and entry['facing'] == 'none',
                 f'{key}: complete rear plane with upper-left origin required')
-    require(manifest['coverage']['backdropKinds'] == len(BACKDROP_PNGS) == 6, 'Wall families differ')
-    require(manifest['coverage']['interiorRoomsWithPaintedBackdrop'] == sum(len(entries[k]['sceneScope']) for k in BACKDROP_PNGS) == 20,
+    require(manifest['coverage']['backdropKinds'] == len(BACKDROP_PNGS) == 12, 'Wall families differ')
+    require(manifest['coverage']['interiorRoomsWithPaintedBackdrop'] == sum(len(entries[k]['sceneScope']) for k in BACKDROP_PNGS if k not in PANORAMA_PNGS) == 20,
             'Wall coverage differs')
+    require(manifest['coverage']['additionalRoomsWithPaintedBackdrop'] == sum(len(entries[k]['sceneScope']) for k in PANORAMA_PNGS) == 14,
+            'Panorama coverage differs')
+    require(manifest['coverage']['roomsWithPaintedBackdrop'] == len({room for k in BACKDROP_PNGS for room in entries[k]['sceneScope']}) == 34,
+            'Total room coverage differs')
     by_id = {row['id']: row for row in rows}
     for key, expected in NEW_PNGS.items():
         require(key in by_id and all(by_id[key][field] == value for field, value in expected.items()),
@@ -350,7 +387,8 @@ def verify(repo):
                     f'{key}: new source provenance differs')
             if key in BACKDROP_PNGS:
                 require(provenance.get('promptId') == key and
-                        provenance.get('promptSource') == 'docs/mer-des-chagrins-20261126/GENERATION_0_10_8.json',
+                        provenance.get('promptSource') == ('docs/mer-des-chagrins-20261126/GENERATION_0_10_9.json' if key in PANORAMA_PNGS else
+                                                           'docs/mer-des-chagrins-20261126/GENERATION_0_10_8.json'),
                         f'{key}: rear plane provenance missing')
             elif key in INDUSTRIAL_PNGS:
                 require(provenance.get('promptId') == key and
@@ -380,10 +418,10 @@ def verify(repo):
         require(source_path and (repo / source_path).is_file(), f'{key}: original source file missing')
         require((repo / source_path).read_bytes() == data, f'{key}: original PNG bytes were changed')
 
-    require(len(hashes) == 164, 'Duplicate PNG content assigned to different assets')
-    require(total == manifest['counts']['bytes'] == 316696971, 'Unexpected PNG byte total')
+    require(len(hashes) == 170, 'Duplicate PNG content assigned to different assets')
+    require(total == manifest['counts']['bytes'] == 330295361, 'Unexpected PNG byte total')
     require(manifest['counts']['recoveredOriginalPng'] == 110 and manifest['counts']['preservedNewPng'] == 9 and
-            manifest['counts']['newContinuationPng'] == 45 and manifest['counts']['newThisPassPng'] == 6, 'Recovery and new-generation counts are conflated')
+            manifest['counts']['newContinuationPng'] == 51 and manifest['counts']['newThisPassPng'] == 6, 'Recovery and new-generation counts are conflated')
     require(dict(sorted(Counter(key.split('/')[0] for key in entries).items())) == manifest['counts']['categories'], 'Category inventory differs')
     for key in ['characters/decker-ready', 'characters/decker-crouch-ready', 'characters/decker-dodge-ready', 'characters/manning-ready']:
         require('handAnchor' in entries[key], f'{key}: primary grip attachment missing')
@@ -485,7 +523,7 @@ def verify(repo):
             (frame['width'], frame['height']) == (panel['width'], panel['height']), 'Door panel/frame source canvases differ')
     return {'verifiedPngFiles': len(rows), 'verifiedBytes': total, 'uniquePngHashes': len(hashes),
             'historicalPngFilesUnchanged': HISTORICAL_COUNT, 'historicalInventorySha256': HISTORICAL_DIGEST,
-            'previousEditionPngAndMetadataUnchanged': 158, 'previousEditionAssetRowsSha256': PUBLISHED_0_10_7_ROWS_SHA256, 'newThisEditionPngFiles': len(BACKDROP_PNGS), 'newSourcePngFiles': len(NEW_PNGS), 'categories': manifest['counts']['categories'], 'browserGameplayCertified': False}
+            'previousEditionPngAndMetadataUnchanged': 164, 'previousEditionAssetRowsSha256': PUBLISHED_0_10_8_ROWS_SHA256, 'newThisEditionPngFiles': len(BACKDROP_PNGS), 'newSourcePngFiles': len(NEW_PNGS), 'categories': manifest['counts']['categories'], 'browserGameplayCertified': False}
 
 
 if __name__ == '__main__':

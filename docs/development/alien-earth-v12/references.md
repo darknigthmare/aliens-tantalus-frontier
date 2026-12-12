@@ -132,3 +132,9 @@ Les textes exacts des invocations ImageGen ne sont pas conservés dans le relev�
 Le [plan de jeu V11](../../../modules/alien-earth/v12/src/alien-earth-data.js) porte les identifiants, les thèmes, les largeurs, les accès et les objets de chaque salle. Son empreinte SHA-256 est `c2cfcdea2ed4ca311627bbc43fd072c24a4a3f37692ca98b802cddf36543f432`. La [bible](BIBLE.md) relie les originaux aux lieux correspondants.
 
 Le lit de transfert, la galerie sur la jungle, le portique, les archives, le carrefour, la brèche, l’atrium et la gaine sont des compositions d’ambiance originales. Les huit commandes du [journal](generation-ledger.json) partent du texte et du plan du jeu. Les couleurs, les éclairages et les éléments éloignés relèvent de l’adaptation. Les dimensions du décor de tournage et une correspondance image par image avec la série ne sont pas établies.
+
+## PASS11 du 12 décembre 2026 — R09 à R70
+
+Le [plan de jeu](../../../modules/alien-earth/v12/src/alien-earth-data.js) conserve la même empreinte que pour PASS10. Les repères et les dimensions de chaque salle guident les compositions. Les huit [galeries techniques](../../../modules/alien-earth/v12/src/alien-earth-ducts-art-v7.js) conservent le couloir et le mouvement des pièces actives.
+
+Les 62 créations de cette passe proviennent de descriptions textuelles originales. Le [journal de génération](generation-ledger.json) en conserve les formulations exactes. Le [manifeste](manifest.json) donne la somme SHA-256, le point de raccord et l’emplacement de chaque fichier. Les éclairages, les finitions et les éléments éloignés sont des choix artistiques. La comparaison métrique avec les lieux de tournage reste ouverte.

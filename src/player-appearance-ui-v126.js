@@ -52,6 +52,9 @@ export function playerAppearancePanelHtmlV126(save, { owner = 'player', facing =
   const model = playerAppearanceUiModelV126(save, owner);
   const modes = getPlayerAppearancePreviewModesV128(weaponDescriptor);
   const selectedAnimation = normalizePlayerAppearancePreviewAnimationV128(animation, weaponDescriptor);
+  const originals = model.presets.filter(preset => preset.collection === 'tantalus-pass11');
+  const references = model.presets.filter(preset => preset.collection !== 'tantalus-pass11');
+  const presetButtons = presets => presets.map(preset => `<button type="button" class="button appearance-preset-v129 ${preset.selected ? '' : 'ghost'}" data-appearance-owner-v126="${model.owner}" data-appearance-preset-v129="${preset.id}" aria-pressed="${preset.selected}"${model.locked ? ' disabled' : ''}><strong>${escapeHtml(preset.name)}</strong><span>${escapeHtml(preset.description)}</span></button>`).join('');
   return `<div class="appearance-heading-v126"><div><span class="eyebrow">ÉQUIPEMENT PERSONNEL</span><h3>Tenue de terrain</h3></div><div class="appearance-owners-v126" role="group" aria-label="Opérateur à habiller">${['player', 'coop'].map(target => `<button type="button" class="button compact ${target === model.owner ? '' : 'ghost'}" data-appearance-owner-v126="${target}" aria-pressed="${target === model.owner}">${target === 'player' ? 'J1' : 'J2'}</button>`).join('')}</div></div>
     <p class="appearance-intro-v126">Composez séparément le casque, le visage, le haut, les bras, les jambes et le paquetage. Vos choix sont enregistrés automatiquement. Cette dotation d’apparence est incluse ; les protections, les munitions et les outils restent ceux de votre équipement.</p>
     <div class="appearance-overview-v126">
@@ -66,9 +69,13 @@ export function playerAppearancePanelHtmlV126(save, { owner = 'player', facing =
       </figure>
       <div class="appearance-status-v126" data-appearance-effective-v126="${model.effective}" data-appearance-reason-v126="${model.reason || ''}"><strong>${escapeHtml(model.ownerLabel)}</strong><p>${escapeHtml(model.status)}</p>${model.locked ? '<p>Opération active : les choix de J1 et J2 sont verrouillés jusqu’au retour.</p>' : ''}</div>
     </div>
+    <section class="appearance-presets-v129" aria-labelledby="appearance-ensembles-${model.owner}">
+      <div class="appearance-presets-heading-v129"><h4 id="appearance-ensembles-${model.owner}">Tenues du Tantalus</h4><p>Choisissez un ensemble de l’équipage, puis ajustez ses pièces.</p></div>
+      <div class="appearance-preset-choices-v129" role="group" aria-label="Ensembles du Tantalus pour ${escapeHtml(model.ownerLabel)}">${presetButtons(originals)}</div>
+    </section>
     <section class="appearance-presets-v129" aria-labelledby="appearance-presets-title-${model.owner}-v129">
       <div class="appearance-presets-heading-v129"><h4 id="appearance-presets-title-${model.owner}-v129">Tenues de référence adaptées</h4><p>Appliquez une tenue complète, puis ajustez chaque pièce.</p></div>
-      <div class="appearance-preset-choices-v129" role="group" aria-label="Tenue complète de ${escapeHtml(model.ownerLabel)}">${model.presets.map(preset => `<button type="button" class="button appearance-preset-v129 ${preset.selected ? '' : 'ghost'}" data-appearance-owner-v126="${model.owner}" data-appearance-preset-v129="${preset.id}" aria-pressed="${preset.selected}"${model.locked ? ' disabled' : ''}><strong>${escapeHtml(preset.name)}</strong><span>${escapeHtml(preset.description)}</span></button>`).join('')}</div>
+      <div class="appearance-preset-choices-v129" role="group" aria-label="Tenue complète de ${escapeHtml(model.ownerLabel)}">${presetButtons(references)}</div>
       <p class="appearance-preset-selection-v129" data-appearance-preset-status-v129 role="status" aria-live="polite">${model.selectedPresetId ? `Tenue complète préparée : ${escapeHtml(model.presets.find(preset => preset.selected).name)}.` : 'Tenue composée pièce par pièce.'}</p>
     </section>
     <div class="appearance-slots-v126">${model.slots.map(slot => `<section class="appearance-slot-v126" aria-labelledby="appearance-title-${model.owner}-${slot.id}-v126"><h4 id="appearance-title-${model.owner}-${slot.id}-v126">${escapeHtml(slot.label)}</h4><div class="appearance-choices-v126" role="group" aria-label="${escapeHtml(slot.label)} — ${escapeHtml(model.ownerLabel)}">${slot.choices.map(choice => `<button type="button" class="button compact ${slot.selectedItemId === choice.id ? '' : 'ghost'}" data-appearance-owner-v126="${model.owner}" data-appearance-slot-v126="${slot.id}" data-appearance-item-v126="${choice.id || ''}" aria-pressed="${slot.selectedItemId === choice.id}"${choice.description ? ` title="${escapeHtml(choice.description)}"` : ''}${model.locked ? ' disabled' : ''}>${escapeHtml(choice.name)}</button>`).join('')}</div></section>`).join('')}</div>

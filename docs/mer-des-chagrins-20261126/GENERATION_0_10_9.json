@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "version": "0.10.9",
+  "date": "2026-12-12",
+  "parentCommit": "493b85fbddcadd60f26a05cfbe117aaa3adaf92d",
+  "newOriginalPngs": 6,
+  "successfulImageCalls": 6,
+  "refusedNewAssetIds": [],
+  "generator": "image_gen",
+  "transparentBackground": false,
+  "pixelEditing": false,
+  "canonicalOneToOneCertified": false,
+  "projectSources": [
+    {
+      "path": "dlc/sea-of-sorrows/src/world-art.js",
+      "sha256": "7b9a4d0781f3cfc54a422e5c3a539c317ee3ffcef12f63b07fbb94551aa90e28"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/data/campaign.json",
+      "sha256": "9e6a975031967dc2a18709f24e6cc23523c2418c827c8af6ac09a63e6a0bddf0"
+    }
+  ],
+  "assets": [
+    {
+      "id": "backdrop/bridge",
+      "label": "Haubans au-dessus du gouffre",
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/bridge.png",
+      "sha256": "044b7ea2847984c72dd9ca4b4dd1fd9505fd7cf3785b87e52d0230d00e345b2f",
+      "sizeBytes": 2176166,
+      "width": 2172,
+      "height": 724,
+      "mode": "RGB",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native room kind, rear plane and material palette",
+      "adaptation": "Landscape, light, architecture and material details are original project designs.",
+      "roomIds": [
+        "s25"
+      ],
+      "prompt": "Original ultra-wide 3:1 ratio panoramic horizontal image, background plate for a 2D horizontal side-scrolling game, straight-on elevation from the side. The entire composition is the FAR background behind the action, no foreground objects, no floor or ground plane to walk on. No playable-looking doorway, no visible path, no person, animal, vessel, no text, brands, numbers, UI or watermark. One opaque uninterrupted painting edge to edge, no border. Believable industrial science fiction of a remote mining colony, hand-painted realistic detail, analog retrofuturism, intricate joinery and softly weathered materials, moody subdued midtone values behind characters and quiet low contrast lower third. Darkest values on the lower edge. Mature cinematic palette, atmospheric scale. Vast dark blue slate cavern viewed from a suspended mining gantry. The far wall rises straight up, striated graphite stone, waterfall of silvery condensation through a narrow fissure far right, faint rows of warm pinpricks of maintenance beacons set in a distant ledge. Heavy dark suspension cables emerge at different heights from heavy bolts fixed in the rock, descending diagonally out of the picture at the lower edges. A deep haze at the bottom, no bridge deck visible."
+    },
+    {
+      "id": "backdrop/camp",
+      "label": "Cartes et toile du camp",
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/camp.png",
+      "sha256": "d2573354e8a801088769a1aa675762b2e7b6a7e6c340add9a451f85dd2860e02",
+      "sizeBytes": 2342577,
+      "width": 2172,
+      "height": 724,
+      "mode": "RGB",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native room kind, rear plane and material palette",
+      "adaptation": "Landscape, light, architecture and material details are original project designs.",
+      "roomIds": [
+        "s12"
+      ],
+      "prompt": "Original ultra-wide 3:1 ratio panoramic horizontal image, background plate for a 2D horizontal side-scrolling game, straight-on elevation from the side. The entire composition is the FAR background behind the action, no foreground objects, no floor or ground plane to walk on. No playable-looking doorway, no visible path, no person, animal, vessel, no text, brands, numbers, UI or watermark. One opaque uninterrupted painting edge to edge, no border. Believable industrial science fiction of a remote mining colony, hand-painted realistic detail, analog retrofuturism, intricate joinery and softly weathered materials, moody subdued midtone values behind characters and quiet low contrast lower third. Darkest values on the lower edge. Mature cinematic palette, atmospheric scale. Inside a large expedition field shelter with muted olive canvas walls stretched over dark ribbed curved galvanized sections, seen from inside in direct elevation. Row of canvas equipment pouches, unlabelled survey papers pinned over one panel, miniature air conditioning vent and two caged tungsten lamps. Waterproof seam strips. Canvas ceiling slopes over the top with wide steel braces. Dark olive and grey beige."
+    },
+    {
+      "id": "backdrop/hangar",
+      "label": "Charpente du hangar",
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/hangar.png",
+      "sha256": "f207a5b5ad8ed41901b59afe110130867799870ea07568a83fab5f4106e14d54",
+      "sizeBytes": 2158890,
+      "width": 2172,
+      "height": 724,
+      "mode": "RGB",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native room kind, rear plane and material palette",
+      "adaptation": "Landscape, light, architecture and material details are original project designs.",
+      "roomIds": [
+        "s10",
+        "s37"
+      ],
+      "prompt": "Original ultra-wide 3:1 ratio panoramic horizontal image, background plate for a 2D horizontal side-scrolling game, straight-on elevation from the side. The entire composition is the FAR background behind the action, no foreground objects, no floor or ground plane to walk on. No playable-looking doorway, no visible path, no person, animal, vessel, no text, brands, numbers, UI or watermark. One opaque uninterrupted painting edge to edge, no border. Believable industrial science fiction of a remote mining colony, hand-painted realistic detail, analog retrofuturism, intricate joinery and softly weathered materials, moody subdued midtone values behind characters and quiet low contrast lower third. Darkest values on the lower edge. Mature cinematic palette, atmospheric scale. Rear bulkhead in a utilitarian space cargo shuttle hangar. Repeating thick pressure ribs, dark olive steel, metal grille vents, cable troughs, recessed rectangular equipment hatches with rows of tiny rivets. Upper section has a ceiling-mounted crane rail, yellow winch motors and a line of utility light slits recessed between dark parallel overhead pipes. Small groups of black and ochre diagonal markings on the pillars. Deep indigo shadows."
+    },
+    {
+      "id": "backdrop/lift",
+      "label": "Poulies du puits de mine",
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/lift.png",
+      "sha256": "3eece95d7aa368c2559bfa266da57f7d1bc9ab5fdb4aa66cca4d251d14b34d10",
+      "sizeBytes": 2421758,
+      "width": 2172,
+      "height": 724,
+      "mode": "RGB",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native room kind, rear plane and material palette",
+      "adaptation": "Landscape, light, architecture and material details are original project designs.",
+      "roomIds": [
+        "s14",
+        "s15",
+        "s30"
+      ],
+      "prompt": "Original ultra-wide 3:1 ratio panoramic horizontal image, background plate for a 2D horizontal side-scrolling game, straight-on elevation from the side. The entire composition is the FAR background behind the action, no foreground objects, no floor or ground plane to walk on. No playable-looking doorway, no visible path, no person, animal, vessel, no text, brands, numbers, UI or watermark. One opaque uninterrupted painting edge to edge, no border. Believable industrial science fiction of a remote mining colony, hand-painted realistic detail, analog retrofuturism, intricate joinery and softly weathered materials, moody subdued midtone values behind characters and quiet low contrast lower third. Darkest values on the lower edge. Mature cinematic palette, atmospheric scale. Rear surface of mine hoist machinery in a deep industrial shaft. Cross beams with thick dark vertical steel guide rails, large cable pulleys near the ceiling, multiple greasy steel ropes, cable guides and winding drums integrated behind protective mesh. Girders and concrete, two small yellow warning lights behind mesh, amber accents over dark rust-red and deep petroleum blue. No lift opening or cabin, solid equipment wall."
+    },
+    {
+      "id": "backdrop/ruins",
+      "label": "Arches du site enfoui",
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/ruins.png",
+      "sha256": "c376b21c6cd0a1649b5023f88f4eba404921638bc71d095bf6643afce038ffa6",
+      "sizeBytes": 2611106,
+      "width": 2172,
+      "height": 724,
+      "mode": "RGB",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native room kind, rear plane and material palette",
+      "adaptation": "Landscape, light, architecture and material details are original project designs.",
+      "roomIds": [
+        "s21",
+        "s22",
+        "s43"
+      ],
+      "prompt": "Original ultra-wide 3:1 ratio panoramic horizontal image, background plate for a 2D horizontal side-scrolling game, straight-on elevation from the side. The entire composition is the FAR background behind the action, no foreground objects, no floor or ground plane to walk on. No playable-looking doorway, no visible path, no person, animal, vessel, no text, brands, numbers, UI or watermark. One opaque uninterrupted painting edge to edge, no border. Believable industrial science fiction of a remote mining colony, hand-painted realistic detail, analog retrofuturism, intricate joinery and softly weathered materials, moody subdued midtone values behind characters and quiet low contrast lower third. Darkest values on the lower edge. Mature cinematic palette, atmospheric scale. Grand underground archaeological dig in an enormous cave. A buried stone city, recessed terraces, endless rows of tall sculpted mineral buttresses vanishing into murky blue gloom. Monumental and completely unfamiliar sculpted stone shapes, a few collapsed solid arches partly buried in shale. A fine veil of airborne sediment picked up in a narrow shaft of reflected golden light top right. Shadowy excavation scaffolds across the lower edge with tiny pools of cool worklight. Dark jade shadows and pale ochre sediment."
+    },
+    {
+      "id": "backdrop/sand",
+      "label": "La colonie au-delà des dunes",
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/sand.png",
+      "sha256": "d533a955e07141425cfb61ac0744f1b68df699312b91bbded7d4f45480b17971",
+      "sizeBytes": 1887893,
+      "width": 2172,
+      "height": 724,
+      "mode": "RGB",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native room kind, rear plane and material palette",
+      "adaptation": "Landscape, light, architecture and material details are original project designs.",
+      "roomIds": [
+        "s01",
+        "s02",
+        "s11",
+        "s36"
+      ],
+      "prompt": "Original ultra-wide 3:1 ratio panoramic horizontal image, background plate for a 2D horizontal side-scrolling game, straight-on elevation from the side. The entire composition is the FAR background behind the action, no foreground objects, no floor or ground plane to walk on. No playable-looking doorway, no visible path, no person, animal, vessel, no text, brands, numbers, UI or watermark. One opaque uninterrupted painting edge to edge, no border. Believable industrial science fiction of a remote mining colony, hand-painted realistic detail, analog retrofuturism, intricate joinery and softly weathered materials, moody subdued midtone values behind characters and quiet low contrast lower third. Darkest values on the lower edge. Mature cinematic palette, atmospheric scale. Windswept mineral desert at an industrial frontier outpost. A tiny distant cluster of squat cylindrical storage tanks, survey antennae, water towers, weather mast, maintenance sheds barely lit by amber work lights, under a huge sky with a pale amber sun behind storm cloud in upper right. Undulating layers of black sand dunes with a few clumps of straw grass. Teal shadows, smoke ochre and slate sky, bruised sunlight through dust above the mountain silhouettes. No roads or paths. Black sand embankment across the bottom edge."
+    }
+  ]
+}

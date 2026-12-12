@@ -8,6 +8,8 @@
 // longer, slower jumps and slower walking, floating debris), unseen observation with sentry cones and
 // a detection meter (`story-recuperation`), drainage ditch or noisy fence (`story-route-depot`),
 // escort, defence of stalls, nest clearing. The road retains a Canvas fallback for each painted slot.
+import { DITCH_LADDER_REACH_PASS11, DITCH_ON_FOOT_PASS11, drawDepotCrossingPass11, markDepotLandingPass11,
+  restoreDepotLandingPass11, stepDepotCrossingPass11 } from './route-depot-crossing-pass11.js';
 import { loadDepotArtPass9 } from './route-depot-art-pass9.js';
 import { colonySpawnXV188 } from './colony-mission-levels-v188.js';
 import { drawColonyCivilianV188, drawWeldSparksV188 } from './colony-level-art-v188.js';
@@ -107,7 +109,7 @@ export function withAddedMissionsV188(Base) {
       const saved = this.lastResumeResult?.applied ? options.resumeState?.addedMissionV188 : null;
       if (saved?.schema === 188 && saved.id === spec.id && Number.isInteger(saved.phase) && saved.progress) this.restoreAddedPhaseV188(saved, { reposition: true });
       else { this.addedMissionV188.snapshot = { phase: 0, progress: clone(this.addedMissionV188.progress) }; this.enterAddedPhaseV188(); }
-      this.addedMessageV188(tx(spec.intro), 6);
+      this.addedMessageV188(tx(this.addedMissionV188.runtime.crossingPass11 ? DITCH_ON_FOOT_PASS11 : spec.intro), 6);
       return result;
     }
     /**
@@ -359,16 +361,18 @@ export function withAddedMissionsV188(Base) {
         this.checkpoint = { id: m.checkpointId, x: saved.x, y: m.places.floorY - (this.player?.h || 92) };
         if (reposition && this.player) Object.assign(this.player, { x: saved.x, y: this.checkpoint.y, vx: 0, vy: 0, depthZ: 0 });
       }
+      if (saved.crossingPass11) restoreDepotLandingPass11(this, saved);
       return true;
     }
     captureResumeState() {
       const state = super.captureResumeState(), m = this.addedMissionV188;
       return m?.snapshot ? { ...state, addedMissionV188: { schema: 188, id: m.id, phase: m.snapshot.phase, progress: clone(m.snapshot.progress), checkpoint: m.checkpointId,
+        ...(m.runtime.crossingPass11 ? { crossingPass11: m.runtime.crossingPass11 } : {}),
         x: this.checkpoint?.id === m.checkpointId ? this.checkpoint.x : null, finished: Boolean(m.finished) } } : state;
     }
     restartFromCheckpoint() {
       const restarted = super.restartFromCheckpoint(), m = this.addedMissionV188;
-      if (restarted && m?.snapshot) this.restoreAddedPhaseV188({ ...m.snapshot, checkpoint: m.checkpointId, x: this.checkpoint?.x });
+      if (restarted && m?.snapshot) this.restoreAddedPhaseV188({ ...m.snapshot, crossingPass11: m.runtime.crossingPass11, checkpoint: m.checkpointId, x: this.checkpoint?.x });
       return restarted;
     }
 
@@ -408,15 +412,9 @@ export function withAddedMissionsV188(Base) {
       }
       // Q-IF-4-c: walking the trench below the road is the silent way; the patrol is drawn only by a body on the road.
       const ditch = this.routeDepotRoadV188?.ditch, inDitch = Boolean(ditch && this.player?.alive && inRouteDepotDitchV188(ditch, this.player));
-      if (inDitch && !m.runtime.ditchEntered) { m.runtime.ditchEntered = true; this.addedMessageV188(tx({ fr: 'Dans le fossé : la route ne vous voit plus.', en: 'In the ditch: the road can no longer see you.' }), 4); }
-      if (open?.kind === 'choice' && open.values?.hold && ditch) {
-        if (inDitch && centre(this.player) >= ditch.exitX - 50) m.runtime.ditchExitReached = true;
-        else if (inDitch && centre(this.player) < ditch.exitX - 120) m.runtime.ditchExitReached = false;
-        if (m.runtime.ditchExitReached && !inDitch && !this.player.climbing && Math.abs(feet(this.player) - p.floorY) < 3 && Math.abs(centre(this.player) - ditch.exitX) < 90) {
-          m.runtime.ditchExitReached = false; this.addedCompleteStepV188(open, open.values.hold);
-        }
-      }
-      if (open?.kind === 'choice' && this.player?.alive && !inDitch && !this.player.climbing && centre(this.player) >= p.at(open.beyond) && !m.runtime.patrol) {
+      if (open?.kind === 'choice' && ditch && stepDepotCrossingPass11(this, inDitch, lang())) {
+        this.addedCompleteStepV188(open, open.values.hold);
+      } else if (open?.kind === 'choice' && !m.runtime.crossingPass11 && this.player?.alive && !inDitch && !this.player.climbing && centre(this.player) >= p.at(open.beyond) && !m.runtime.patrol) {
         m.runtime.patrol = true; this.addedMessageV188(tx({ fr: 'Patrouille de drones : la nettoyer, dans le bruit.', en: 'Drone patrol: clear it, in the noise.' }), 5);
         for (let i = 0; i < open.patrol; i++) this.spawnAddedEnemyV188({ near: p.at(open.beyond) + 700 + i * 90, tag: 'patrol' });
       }
@@ -443,6 +441,11 @@ export function withAddedMissionsV188(Base) {
       if (!holding) return;
       const entry = this.addedPhaseV188()?.steps.find(item => item.key === holding.key), p = m.places;
       if (!entry) { m.runtime.holding = null; return; }
+      if (entry.kind === 'choice' && (m.runtime.crossingPass11 || m.runtime.patrol || this.player?.climbing)) {
+        m.runtime.holding = null;
+        delete m.progress.holdProgress[entry.key];
+        return;
+      }
       const inReach = this.player?.alive && Math.abs(centre(this.player) - p.at(entry.at)) <= R.reach + 10 && Math.abs(feet(this.player) - p.floorY) < 40;
       const held = this.keys?.has('KeyE'), sinceHit = (this.mission?.elapsed || 0) - m.lastHitAt;
       holding.paused = !held || !inReach || sinceHit < R.damagePause || (entry.kind === 'observe' && m.progress.spotted);
@@ -552,6 +555,26 @@ export function withAddedMissionsV188(Base) {
     }
 
     // —— Interaction ——
+    setHeldGameplayKeyV77(code, active, source = 'keyboard') {
+      const up = code === 'ArrowUp' || code === 'KeyW';
+      const press = this.routeDepotRoadV188 && active && !this.keys?.has(code)
+        && (up ? !this.keys?.has('ArrowUp') && !this.keys?.has('KeyW') : code === 'KeyE' && source === 'touch-KeyE');
+      const result = super.setHeldGameplayKeyV77(code, active, source);
+      if (!press || !this.keys.has(code) || !this.canPerformGameplayAction?.(this.player)) return result;
+      const m = this.addedMissionV188, step = this.addedOpenStepV188(), player = this.player;
+      if (up && step?.key === 'approach' && !m.runtime.patrol && !player.climbing && player.grounded
+        && !this.keys.has('ShiftLeft') && Math.abs(feet(player) - m.places.floorY) < 3
+        && Math.abs(centre(player) - m.places.at(step.at)) <= R.reach) {
+        markDepotLandingPass11(this, m.runtime.crossingPass11 ? null : 'road', lang());
+        this.audio?.ui?.();
+      } else if (!up && (step?.kind === 'choice' || step?.kind === 'hold')
+        && this.selectInteractionTargetV188?.(player)?.key === step.key) {
+        // The touch button's click fires on release. Start a timed action on
+        // pointerdown, retaining the native click for all one-shot inspections.
+        this.interact(player);
+      }
+      return result;
+    }
     addedCandidatesV188(actor) {
       const m = this.addedMissionV188;
       if (!m || !actor?.alive || actor.downed || this.mission?.state !== 'active') return [];
@@ -560,7 +583,7 @@ export function withAddedMissionsV188(Base) {
       const steps = (ph?.steps || []).filter(entry => !m.progress.done.includes(entry.key) && !m.progress.values[entry.key] && ['inspect', 'hold', 'observe', 'choice'].includes(entry.kind));
       const open = this.addedOpenStepV188();
       for (const entry of steps) {
-        if (entry !== open) continue;
+        if (entry !== open || (entry.kind === 'choice' && (m.runtime.crossingPass11 || m.runtime.patrol || actor.climbing))) continue;
         const x = p.at(entry.at);
         if (Math.abs(centre(actor) - x) > R.reach || Math.abs(feet(actor) - p.floorY) >= 40) continue;
         const progress = Math.round((m.progress.holdProgress[entry.key] || 0) * 100), holding = m.runtime.holding?.key === entry.key;
@@ -597,7 +620,7 @@ export function withAddedMissionsV188(Base) {
       const m = this.addedMissionV188;
       if (!m) return '';
       if (m.finished) return m.progress.followers.some(f => f.state === 'follow') ? (lang() === 'en' ? 'PEOPLE NOT ABOARD YET' : 'PERSONNES PAS ENCORE À BORD') : '';
-      return tx(this.addedPhaseV188().label).toUpperCase();
+      return tx(m.runtime.crossingPass11 ? DITCH_ON_FOOT_PASS11 : this.addedPhaseV188().label).toUpperCase();
     }
     // Like the convoy and relay layers, the mission's own steps replace the template objective's requirements.
     missingObjectiveRequirement(options) { return this.addedMissionV188 ? this.addedMissingV188() : super.missingObjectiveRequirement(options); }
@@ -606,12 +629,12 @@ export function withAddedMissionsV188(Base) {
       if (this.addedMissionV188 && target && target === this.powerNode) return false;
       return super.admitNativeTerminalInteractionV156 ? super.admitNativeTerminalInteractionV156(actor, target) : true;
     }
-    phaseLabel() { const m = this.addedMissionV188; return m ? tx(this.addedPhaseV188().label).toUpperCase() : super.phaseLabel(); }
+    phaseLabel() { const m = this.addedMissionV188; return m ? tx(m.runtime.crossingPass11 ? DITCH_ON_FOOT_PASS11 : this.addedPhaseV188().label).toUpperCase() : super.phaseLabel(); }
     objectivePanelContentV188(language) {
       const m = this.addedMissionV188;
       if (!m) return super.objectivePanelContentV188?.(language) || null;
       const l = language === 'en' ? 'en' : 'fr';
-      return { steps: m.spec.phases.map((entry, index) => ({ key: entry.id, label: entry.label[l], done: index < m.phase || (index === m.phase && Boolean(m.finished)) })) };
+      return { steps: m.spec.phases.map((entry, index) => ({ key: entry.id, label: (index === m.phase && m.runtime.crossingPass11 ? DITCH_ON_FOOT_PASS11 : entry.label)[l], done: index < m.phase || (index === m.phase && Boolean(m.finished)) })) };
     }
     addedMissionResultV188() {
       const m = this.addedMissionV188;
@@ -717,7 +740,7 @@ export function withAddedMissionsV188(Base) {
       const found = super.nearestLadder(entity, direction), ditch = this.routeDepotRoadV188?.ditch;
       if (found || !this.routeDitchBodyV188(entity)) return found;
       const c = centre(entity), f = feet(entity);
-      return ditch.ladders.filter(ladder => Math.abs(c - ladder.x) < 46 && f >= ladder.top - 2 && f <= ladder.bottom + 2
+      return ditch.ladders.filter(ladder => Math.abs(c - ladder.x) < DITCH_LADDER_REACH_PASS11 && f >= ladder.top - 2 && f <= ladder.bottom + 2
         && (direction >= 0 || f > ladder.top + .01) && (direction <= 0 || f < ladder.bottom - .01))
         .sort((a, b) => Number(b.id === entity.ladderId) - Number(a.id === entity.ladderId) || Math.abs(c - a.x) - Math.abs(c - b.x))[0];
     }
@@ -732,7 +755,16 @@ export function withAddedMissionsV188(Base) {
     }
     resolveHorizontal(entity, previousX) {
       const result = super.resolveHorizontal(entity, previousX), ditch = this.routeDepotRoadV188?.ditch;
-      if (!this.routeDitchBodyV188(entity) || entity.climbing || feet(entity) <= ditch.floorY + 6) return result;
+      if (!this.routeDitchBodyV188(entity) || entity.climbing) return result;
+      if (feet(entity) <= ditch.floorY + 6) {
+        // Constrain the lead marine only, before leaving the road. Backtracking
+        // remains possible, and the second ladder always leads to the grille.
+        const rt = this.addedMissionV188?.runtime;
+        if (entity === this.player && rt?.crossingPass11 && !rt.ditchExitReached && centre(entity) > ditch.entryX + 30) {
+          entity.x = ditch.entryX + 30 - entity.w / 2; entity.vx = 0;
+        }
+        return result;
+      }
       // The banks close the trench: in at one mouth, out at the other.
       const min = ditch.x, max = ditch.x + ditch.w - entity.w;
       if (entity.x < min || entity.x > max) { entity.x = Math.max(min, Math.min(max, entity.x)); entity.vx = 0; }
@@ -784,6 +816,7 @@ export function withAddedMissionsV188(Base) {
       try {
         ctx.textAlign = 'center'; ctx.font = '700 12px monospace'; ctx.fillStyle = '#e2d6a8';
         this.addedHudLinesV188().slice(1).forEach((line, index) => ctx.fillText(line, 640, 190 + index * 16));
+        if (this.routeDepotRoadV188?.ditch) drawDepotCrossingPass11(ctx, this, lang(), R.reach);
         if (m.degrade > 0) { ctx.globalAlpha = Math.min(.8, m.degrade / 2.5); for (let i = 0; i < 40; i++) { ctx.fillStyle = i % 2 ? '#d8d8d8' : '#202020'; ctx.fillRect(0, (i * 37 + Math.floor((this.mission?.elapsed || 0) * 400)) % 720, 1280, 3); } ctx.globalAlpha = 1; }
         if (m.message) { ctx.font = '14px sans-serif'; ctx.fillStyle = 'rgba(4,12,9,.82)'; ctx.fillRect(140, 600, 1000, 28); ctx.fillStyle = '#d8e6d8'; ctx.fillText(m.message.text, 640, 619); }
       } finally { ctx.restore(); }

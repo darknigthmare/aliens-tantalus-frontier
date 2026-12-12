@@ -156,7 +156,10 @@ export class EarthRenderer{
   const fg=c.createLinearGradient(0,414,0,720);fg.addColorStop(0,p.floor);fg.addColorStop(1,'#132321');c.fillStyle=fg;c.fillRect(0,419,1280,301);
  }
  backdrop(engine){
-  if(drawDuctBackdropV7(this,engine))return;
+  if(drawDuctBackdropV7(this,engine)){
+   drawEarthRoomPanoramaV12(this.c,engine.room,this.camera,()=>drawDuctBackdropV7(this,engine));
+   return;
+  }
   const c=this.c,r=engine.room,p=PALETTES[r.kit],cam=this.camera;
   const panorama=drawEarthRoomPanoramaV12(c,r,cam);
   if(!panorama)this.proceduralScenery(engine);

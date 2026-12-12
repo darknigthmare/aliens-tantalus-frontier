@@ -1,0 +1,190 @@
+{
+  "date": "2026-12-12",
+  "base": "493b85fbddcadd60f26a05cfbe117aaa3adaf92d",
+  "status": "Trois compositions originales de travail intégrées. Choix artistique et écoute humaine en attente.",
+  "references": [
+    "docs/narrative/CAMPAGNE_PRINCIPALE.md §46.2 à §47, §50.1 et §51",
+    "LICENSE_NOTICE.md"
+  ],
+  "composer": "scripts/compose-music-pass11.py",
+  "composerSha256": "f710cb2dbc30ec4bcd707801d8cf7d75802687f818dca4476343f4f4eee098e2",
+  "instruments": "scripts/compose-music-pass10.py",
+  "instrumentsSha256": "3a3c2065e151fd37d518f16fb241f285a298cdf169c27fc7de355007abde4f9a",
+  "runtime": [
+    "src/audio.js",
+    "src/audio-assets-v77.js",
+    "src/app.js"
+  ],
+  "manifest": "assets/audio/manifest.json",
+  "manifestSha256": "7b708b53443f97b005eea113b4ccf52aab34134756f21f70c5e49d1fb8773911",
+  "tracks": {
+    "alert": {
+      "id": "M-03",
+      "path": "assets/audio/music/alert.webm",
+      "bytes": 3086809,
+      "sha256": "6f618ef5d2f8c8a6aa1aa7bb4e19aae98b8782b96166c4dfc3b428a5de6a1a2b",
+      "masterSha256": "5b05c716a26cfdac722bc26ffcb9403d48d41630cee10900f86a4743fc6282f9",
+      "durationSeconds": 150,
+      "channels": 2,
+      "sampleRate": 48000,
+      "decodedFrames": 7200000,
+      "codec": "Opus",
+      "integratedLUFS": -24.8,
+      "peakDBTP": -7.2,
+      "loudnessRangeLU": 8.0,
+      "seamStepPeak": 0.004058874677866697,
+      "ordinaryStepRMS": 0.0028350618667900562,
+      "masterSeamStepPeak": 0.0013427734375,
+      "loop": true,
+      "title": "Tantalus, alerte à bord",
+      "bpm": 120,
+      "usage": "Crise active sur le vaisseau, interlude CIN-40 et scènes utilisant déjà le signal musical alert.",
+      "composition": "Ostinato grave groupé en trois, trois et deux croches, trémolos de cordes, appels dissonants de cuivres, métal et roulements de caisse claire. Deux suspensions presque silencieuses précèdent des reprises brutales.",
+      "nearSilenceSeconds": [
+        [
+          29.34,
+          35.5
+        ],
+        [
+          94.62,
+          99.25
+        ]
+      ]
+    },
+    "travel": {
+      "id": "M-04",
+      "path": "assets/audio/music/travel.webm",
+      "bytes": 3745358,
+      "sha256": "2c2faf9aa6063447bd0ff153dd9c0c2c1f4917b395c9fdabcd3d9ee5fcc7c108",
+      "masterSha256": "25da5ad2a8773090dc79994dcb16e8860623243756c2d844f2c2b6ce7cdd83a6",
+      "durationSeconds": 180,
+      "channels": 2,
+      "sampleRate": 48000,
+      "decodedFrames": 8640000,
+      "codec": "Opus",
+      "integratedLUFS": -26.0,
+      "peakDBTP": -11.4,
+      "loudnessRangeLU": 6.1,
+      "seamStepPeak": 0.0018796329386532307,
+      "ordinaryStepRMS": 0.0021782449912279844,
+      "masterSeamStepPeak": 0.000823974609375,
+      "loop": true,
+      "title": "Hypersommeil",
+      "bpm": null,
+      "usage": "Carte galactique.",
+      "composition": "Huit accords suspendus de durées inégales, cordes de verre, souffles, battements sourds irréguliers et harmoniques de harpe. Sans batterie ni tempo fixe.",
+      "loopRotationFrames": 7730
+    },
+    "briefing": {
+      "id": "M-05",
+      "path": "assets/audio/music/briefing.webm",
+      "bytes": 2346467,
+      "sha256": "c18d51aef6d8ea520f839441e0f04a52857b58327793aa1e3148d4fa6f167758",
+      "masterSha256": "4d8c192bb6dedd1a4b2884bc2cd97ac3fee2624c43f50a44476b3278da86f03b",
+      "durationSeconds": 120,
+      "channels": 2,
+      "sampleRate": 48000,
+      "decodedFrames": 5760000,
+      "codec": "Opus",
+      "integratedLUFS": -25.4,
+      "peakDBTP": -7.8,
+      "loudnessRangeLU": 8.4,
+      "seamStepPeak": 0.0013580843806266785,
+      "ordinaryStepRMS": 0.0022166080307215452,
+      "masterSeamStepPeak": 0.00079345703125,
+      "loop": true,
+      "title": "Briefing",
+      "bpm": 80,
+      "usage": "Salle de briefing à bord, choix des missions et écran des opérations. Le thème de fin garde la priorité au commandement une fois la campagne terminée.",
+      "composition": "Cordes graves en réponses alternées, caisse claire assourdie, appels de cors et basses électroniques. Le motif décroissant du relais passe aux cors graves, une octave sous le thème du menu.",
+      "motifSeconds": [
+        [
+          3,
+          5.25,
+          8.25
+        ],
+        [
+          51,
+          53.25,
+          56.25
+        ],
+        [
+          96,
+          98.25,
+          101.25
+        ]
+      ],
+      "motifMidi": [
+        53,
+        48,
+        47
+      ]
+    }
+  },
+  "retained": {
+    "menu": {
+      "id": "M-01",
+      "path": "assets/audio/music/menu.webm",
+      "bytes": 3152806,
+      "sha256": "4162fe2aa05a7546afe34b76d843f25407cd78836480c9462372e1c743d29d7b",
+      "masterSha256": "15b0d00db8cba7e60375afd8a09dee15febd4072dfadef3691660b9ca1bbef24",
+      "durationSeconds": 150,
+      "channels": 2,
+      "sampleRate": 48000,
+      "decodedFrames": 7200000,
+      "codec": "Opus",
+      "integratedLUFS": -26.0,
+      "peakDBTP": -6.5,
+      "loudnessRangeLU": 14.9,
+      "seamStepPeak": 1.401298464324817e-45,
+      "ordinaryStepRMS": 0.002459524432197213,
+      "masterSeamStepPeak": 0.0,
+      "loop": false
+    },
+    "hub": {
+      "id": "M-02",
+      "path": "assets/audio/music/hub.webm",
+      "bytes": 3496761,
+      "sha256": "07457edb3d6ed5014651eea6fbf5a116121f8835419f2c93841b0b253e68bcd2",
+      "masterSha256": "c4ddeb51e860d1f99e71f6384b81cf62200e10b462a4fdba84fe870dcfc86936",
+      "durationSeconds": 180,
+      "channels": 2,
+      "sampleRate": 48000,
+      "decodedFrames": 8640000,
+      "codec": "Opus",
+      "integratedLUFS": -25.5,
+      "peakDBTP": -10.7,
+      "loudnessRangeLU": 5.9,
+      "seamStepPeak": 0.002104341983795166,
+      "ordinaryStepRMS": 0.001791382092051208,
+      "masterSeamStepPeak": 0.00213623046875,
+      "loop": true
+    }
+  },
+  "synthesis": "Synthèse hors ligne sur partition originale du projet. Les instruments de PASS10 sont complétés par une anche à filtre variable, des cordes désaccordées avec trémolo et une banque de percussions de peau et de métal. Aucun échantillon ni mélodie externe. Les propositions Flow prévues du côté du propriétaire restent distinctes.",
+  "software": {
+    "python": "3.12",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "ffmpeg": "7.1.5",
+    "encoder": "libopus, 144 kbit/s VBR"
+  },
+  "reproduction": "python3 scripts/compose-music-pass11.py --out /tmp/score-pass11",
+  "repeatRenderedIdentically": true,
+  "measurements": "Durée et nombre de trames après décodage FFmpeg à 48 kHz. Mesures EBU R128 sur les WebM encodés. Les écarts de raccord sont les valeurs absolues maximales entre le dernier et le premier échantillon de chaque canal. Le conteneur inclut 8 ms de délai de codage. Le navigateur peut ajouter une latence au bouclage.",
+  "edits": "Les mesures des deux premières compositions confirment les niveaux et les empreintes des fichiers existants. La coupe circulaire de M-04 a été décalée de 7 730 trames pour ramener le saut maximal entre les extrémités de 0,00507 à 0,00188 après décodage.",
+  "playback": "Après les formats du créneau choisi, une indisponibilité du WebM ou un échec au décodage déclenche le retour aux boucles de 24 s de la mission pour M-03 et du menu pour M-04 et M-05. Les réglages de volume et le stockage des parties restent inchangés.",
+  "checks": [
+    "npm run audio:check",
+    "node --test scripts/verify-music-pass10.mjs scripts/verify-music-pass11.mjs scripts/verify-audio-score-v132.mjs scripts/verify-audio-lifecycle-v162.mjs scripts/verify-audio-cues-v188.mjs scripts/verify-bugfix-audio-settings-v188.mjs scripts/verify-bugfix-campaign-v188.mjs"
+  ],
+  "limitations": [
+    "Les morceaux ne sont pas certifiés à l’écoute sur enceintes, casque ou téléphone.",
+    "Un navigateur sans prise en charge du codec peut lire les boucles courtes.",
+    "Les 26 autres morceaux complets de la bible restent à produire."
+  ],
+  "loops": {
+    "browser": "154.0.8037.57",
+    "method": "AudioDirector sur une page isolée chargée localement. Un déplacement du curseur juste avant la fin confirme dans le lecteur le retour au début des quatre boucles et la libération du lecteur en fin de menu. Aucune écoute humaine."
+  }
+}

@@ -1015,17 +1015,23 @@ await flushDecodeFinalizers();
 // to detect an apparent visual change on the walking strip, even if a subsequent
 // opaque floor pass would have hidden it in the final frame.
 const backdropResults = [];
+const panoramaKinds = ['sand', 'camp', 'ruins', 'bridge', 'lift', 'hangar'];
+const backdropRooms = interiorRooms.concat(context.SoSData.rooms.filter(r => panoramaKinds.includes(r.kind)));
+assert.equal(backdropRooms.length, 34);
 for (const room of context.SoSData.rooms) {
-  const applies = interiorRooms.some(r => r.id === room.id);
+  const applies = backdropRooms.some(r => r.id === room.id);
   const uses = roomResults.find(r => r.room === room.id).imageUses.filter(id => id.startsWith('backdrop/'));
   assert.deepEqual(uses, applies ? ['backdrop/' + room.kind] : [], room.id + ': scope in the production renderer');
 }
-for (const room of interiorRooms) for (const presentation of ['HYBRID', 'CLASSIC']) for (const highContrast of [false, true]) {
+for (const room of backdropRooms) for (const presentation of ['HYBRID', 'CLASSIC']) for (const highContrast of [false, true]) {
   const g = fixtureGame(room.id); g.state.presentation = presentation;
   const options = { width: 600, height: 380, unit: 1.1, focusX: Math.min(room.width / 2, 800) };
   const id = 'backdrop/' + room.id + '/' + presentation + '/' + highContrast;
   const r = stage(g, options), reference = stage(g, options), later = stage(g, options);
   r.highContrast = reference.highContrast = later.highContrast = highContrast;
+  // The native wind on the dunes is deliberately time-dependent. Compare
+  // parallax at rest here, then check the moving wind independently.
+  if (room.kind === 'sand') r.reduced = reference.reduced = later.reduced = true;
   originalBackdrop.call(reference, 0);
   const result = await observe(g, r, id, () => r.backdrop(0));
   assert.deepEqual(result.drawn, ['backdrop/' + room.kind]);
@@ -1033,11 +1039,17 @@ for (const room of interiorRooms) for (const presentation of ['HYBRID', 'CLASSIC
   assert.deepEqual(bounds, [0, 0, 600, Math.ceil(380 * .605)], id + ': full width and height, never the walkable strip');
   const settled = await observe(g, later, id + '/later', () => later.backdrop(99));
   assert.equal(settled.pixelSha256, result.pixelSha256, id + ': parallax follows only the camera');
+  if (room.kind === 'sand') {
+    later.reduced = false;
+    const wind = await observe(g, later, id + '/wind', () => later.backdrop(99));
+    assert.notEqual(wind.pixelSha256, result.pixelSha256, id + ': native wind still moves');
+    later.reduced = true;
+  }
   later.camera += 200;
   const moved = await observe(g, later, id + '/moved', () => later.backdrop(99));
   assert.notEqual(moved.pixelSha256, result.pixelSha256, id + ': camera movement changes the wall');
   backdropResults.push({ id, room: room.id, presentation, highContrast, ...result,
-    changedBoundsAgainstNative: bounds, clockIndependent: true, cameraParallax: true });
+    changedBoundsAgainstNative: bounds, clockIndependent: room.kind !== 'sand', reducedMotionStable: true, cameraParallax: true });
 }
 await flushDecodeFinalizers();
 
@@ -1056,14 +1068,15 @@ const compatibilityAssetIds0_10_5 = [...armedGaitIds, 'devices/isolation-closed'
   'equipment/sensor-off', 'equipment/weakpoint-destroyed', 'doors/rock-breach', 'doors/boarding-ramp', 'terrain/hive'];
 previousEditionAssetIds.push(...compatibilityAssetIds0_10_5, 'terrain/medical', 'terrain/office');
 previousEditionAssetIds.push('terrain/decon', 'terrain/power', 'terrain/relay', 'terrain/workshop');
-const newAssetIds = ['medical', 'office', 'decon', 'power', 'relay', 'workshop'].map(kind => 'backdrop/' + kind);
+previousEditionAssetIds.push(...['medical', 'office', 'decon', 'power', 'relay', 'workshop'].map(kind => 'backdrop/' + kind));
+const newAssetIds = panoramaKinds.map(kind => 'backdrop/' + kind);
 for (const id of previousEditionAssetIds) assert.ok(status.drawn[id] > 0, 'previous edition source remains observable: ' + id);
 for (const id of newAssetIds) assert.ok(status.drawn[id] > 0, 'new source actually reached drawImage: ' + id);
 const detailCounts = Object.fromEntries([...new Set(detailResults.map(r => r.kind))].map(kind => [kind, detailResults.filter(r => r.kind === kind).length]));
 const extensionCounts = Object.fromEntries([...new Set(extensionResults.map(r => r.group))].map(group => [group, extensionResults.filter(r => r.group === group).length]));
 const report = {
   schemaVersion: 5,
-  edition: '0.10.8',
+  edition: '0.10.9',
   engine: '@napi-rs/canvas', engineVersion: canvasVersion,
   browserJourney: false,
   explanation: 'Real Canvas pixels rendered from the original simulation and PNG adapter. Rooms, equipment, actor positions and diagnostic camera magnification are explicit fixtures. Six effects originate from native shoot/hurtEnemy actions. Device completion (apart from the explicit embark fixture), sensor deployment/shutdown/depletion/recovery and attachment destruction use the original native actions after stated setup. This is neither a keyboard journey nor a full campaign completion.',

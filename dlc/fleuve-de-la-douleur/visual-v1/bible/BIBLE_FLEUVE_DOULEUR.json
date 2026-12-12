@@ -12,7 +12,7 @@
       "model": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
       "manifest": "99e3e7d237054a7f45ded01f395b54416131af62ea7001361460f5f93c9df2c7",
       "notes": "11ec53b29cf8bdec71af9758a0f8ca64e88f6c00fcd8cd02872c02c9f692c2ca",
-      "production": "882286396156784bfc146aab450286c11f502d41559af9f1e6072d5f4a725f25"
+      "production": "61aae07096f78bafccf9efa9564556312f4c11d00ae7bc48d7edf75e172143c0"
     }
   },
   "scope": "Profils humains et créatures natifs, lieux, props et placements, équipements, mobilité, matériaux et mondes du DLC récupéré, avec les manquants identifiés dans les sources consultées.",
@@ -84,6 +84,7 @@
   },
   "summary": {
     "records": 279,
+    "paintedRooms": 16,
     "byCategory": {
       "personnages": 45,
       "lieux": 52,
@@ -97,14 +98,14 @@
     "pngFiles": 116,
     "recordsWithPng": 112,
     "recordsWithoutPng": 167,
-    "productionPngFiles": 16,
-    "recordsWithProductionPng": 17,
-    "recordsWithPrimaryProductionPng": 16,
+    "productionPngFiles": 24,
+    "recordsWithProductionPng": 25,
+    "recordsWithPrimaryProductionPng": 24,
     "recordsWithProductionContextOnly": 1,
-    "recordsWithAnyPng": 129,
-    "recordsWithoutAnyPng": 150,
-    "recordsWithDedicatedPng": 128,
-    "recordsWithoutDedicatedPng": 151,
+    "recordsWithAnyPng": 137,
+    "recordsWithoutAnyPng": 142,
+    "recordsWithDedicatedPng": 136,
+    "recordsWithoutDedicatedPng": 143,
     "imageCoverageByCategory": {
       "personnages": {
         "runtime": 28,
@@ -115,10 +116,10 @@
       },
       "lieux": {
         "runtime": 0,
-        "production": 11,
-        "productionSubject": 10,
-        "withoutAny": 41,
-        "withoutDedicated": 42
+        "production": 19,
+        "productionSubject": 18,
+        "withoutAny": 33,
+        "withoutDedicated": 34
       },
       "armes_equipements": {
         "runtime": 15,
@@ -4713,6 +4714,14 @@
       "productionAssetIds": [
         "prod-pad-study-v1"
       ],
+      "runtimePlane": {
+        "room": "pad",
+        "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/pad.png",
+        "sha256": "f63464f00c66cdabac07f71ccd4050d4600e02a86a9804ec11196f923127f355",
+        "width": 1672,
+        "height": 941,
+        "productionAssetId": "prod-pad-study-v1"
+      },
       "productionStatus": {
         "generation": "illustration_present",
         "usage": "bible_only",
@@ -4947,6 +4956,14 @@
       "productionAssetIds": [
         "prod-airlock-study-v1"
       ],
+      "runtimePlane": {
+        "room": "airlock",
+        "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/airlock.png",
+        "sha256": "85e4b1323c1ac6c4ef680ca1b45517a3784bf8a791acf96c73ef1f2299f79ff2",
+        "width": 1672,
+        "height": 941,
+        "productionAssetId": "prod-airlock-study-v1"
+      },
       "productionStatus": {
         "generation": "illustration_present",
         "usage": "bible_only",
@@ -5257,6 +5274,14 @@
       "productionAssetIds": [
         "prod-concourse-study-v1"
       ],
+      "runtimePlane": {
+        "room": "concourse",
+        "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/concourse.png",
+        "sha256": "f39e8b88254df63fbd1456f5e6fa5904aadd8c14dc4b740ad136983069f2bb86",
+        "width": 1672,
+        "height": 941,
+        "productionAssetId": "prod-concourse-study-v1"
+      },
       "productionStatus": {
         "generation": "illustration_present",
         "usage": "bible_only",
@@ -5268,7 +5293,8 @@
       "provenance": "lieu_reconstitue_plan_original_non_cote",
       "sourceIds": [],
       "sourcePaths": [
-        "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js"
+        "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+        "dlc/fleuve-de-la-douleur/visual-v1/bible/PRODUCTION_ASSETS.json"
       ],
       "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
       "appearance": "Famille command, variante observation_bay, ambiance amber. Parcours relié et jouable. Implantation et distances non attestées dans le texte intégral.",
@@ -5498,10 +5524,97 @@
         "fidelity1to1": "not_certified"
       },
       "assets": [],
-      "productionAssets": [],
-      "productionAssetIds": [],
+      "productionAssets": [
+        {
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/ops-study-v1.png",
+          "id": "prod-ops-study-v1",
+          "title": "Contrôle colonial — La veille sous la pluie",
+          "kind": "environment_study",
+          "targets": [
+            {
+              "recordId": "rop:lieux:ops",
+              "role": "subject"
+            }
+          ],
+          "sourceIds": [
+            "S1"
+          ],
+          "sourceClaims": [
+            {
+              "sourceId": "S1",
+              "claim": "La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu."
+            }
+          ],
+          "interpretations": [
+            "Un casque suspendu ouvre la rangée de consoles à écrans verts. Les lampes se reflètent sur les vitres inclinées de la baie.",
+            "Repère du modèle du jeu (ops) — Baie de supervision et consoles de communications."
+          ],
+          "chronology": "Colonie en 2179, étude d’ambiance sans attribution à une scène précise.",
+          "bytes": 2941210,
+          "sha256": "7716f20f3b44d28e72493cf3d83086f8e6904343599f367228af2e2fdb67247e",
+          "pixels": {
+            "width": 1672,
+            "height": 941
+          },
+          "usage": "bible_only",
+          "scale": null,
+          "generation": {
+            "tool": "image_gen",
+            "createdOn": "2026-12-12",
+            "prompt": "Wide 16:9 horizontal full-bleed illustration. One unique, carefully composed environment production painting for an original hand-painted 2D game about life at an isolated prospectors’ settlement, year 2179, as envisioned by late 1970s industrial designers. Colonial CONTROL ROOM. A long observation bay looking across a rain-swept skyline of industrial towers. Wraparound clusters of communications consoles with tiny amber and bottle green phosphor CRTs, old swivel chairs, a coiled headset hanging from a bracket in close view, multi-channel radio banks and a simple circular clock. Subdued greenish ceiling lights, a narrow amber lamp reflected in the glass. Strong atmospheric perspective, clean architectural silhouettes, nuanced and restrained brush texture, fine practical service detail, muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery, no futuristic gloss. Empty of people and animals, no weapons, monsters, vandalism, blood or horror props. No legible words, symbols, branding, credits, border, collage, UI or watermark. Single scene, opaque edge to edge, no inset details or alternative views.",
+            "referenceUrls": [],
+            "projectSource": {
+              "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+              "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+              "roomId": "ops",
+              "propIds": [
+                "ops-set-0",
+                "ops-set-1",
+                "ops-set-2",
+                "ops-set-3",
+                "ops-set-4",
+                "ops-set-5",
+                "ops-detail-0",
+                "ops-detail-1",
+                "ops-detail-2",
+                "ops-detail-3",
+                "ops-detail-4",
+                "ops-cover1",
+                "ops-cover2"
+              ]
+            },
+            "nativeBytesPreserved": true,
+            "pixelEditing": "none",
+            "transparentBackgroundRequested": false,
+            "attempt": "ops-study-v1",
+            "history": []
+          },
+          "validation": {
+            "visual": "reviewed_with_limitations",
+            "fidelity1to1": "not_certified",
+            "notes": [
+              "La position des tours, le détail des écrans et l’heure de la pendule sont interprétés.",
+              "La version visuelle utilise une copie identique en arrière-plan. Les seuils et collisions restent ceux du jeu."
+            ],
+            "file": "file_sha256_and_png_dimensions_verified"
+          },
+          "viewerFile": "production/ops-study-v1.png",
+          "relation": "subject"
+        }
+      ],
+      "productionAssetIds": [
+        "prod-ops-study-v1"
+      ],
+      "runtimePlane": {
+        "room": "ops",
+        "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/ops.png",
+        "sha256": "7716f20f3b44d28e72493cf3d83086f8e6904343599f367228af2e2fdb67247e",
+        "width": 1672,
+        "height": 941,
+        "productionAssetId": "prod-ops-study-v1"
+      },
       "productionStatus": {
-        "generation": "no_production_image",
+        "generation": "illustration_present",
         "usage": "bible_only",
         "fidelity1to1": "not_certified"
       }
@@ -5677,7 +5790,8 @@
       "provenance": "lieu_reconstitue_plan_original_non_cote",
       "sourceIds": [],
       "sourcePaths": [
-        "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js"
+        "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+        "dlc/fleuve-de-la-douleur/visual-v1/bible/PRODUCTION_ASSETS.json"
       ],
       "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
       "appearance": "Famille residential, variante numbered_alcoves, ambiance cold. Parcours relié et jouable. Implantation et distances non attestées dans le texte intégral.",
@@ -5890,10 +6004,95 @@
         "fidelity1to1": "not_certified"
       },
       "assets": [],
-      "productionAssets": [],
-      "productionAssetIds": [],
+      "productionAssets": [
+        {
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/hab-study-v1.png",
+          "id": "prod-hab-study-v1",
+          "title": "Coursive résidentielle — Le banc du palier",
+          "kind": "environment_study",
+          "targets": [
+            {
+              "recordId": "rop:lieux:hab",
+              "role": "subject"
+            }
+          ],
+          "sourceIds": [
+            "S1"
+          ],
+          "sourceClaims": [
+            {
+              "sourceId": "S1",
+              "claim": "La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu."
+            }
+          ],
+          "interpretations": [
+            "Des bottes attendent près du paillasson. Un tricot repose sur le banc, sous les pots de la fenêtre éclairée.",
+            "Repère du modèle du jeu (hab) — Portes numérotées et fenêtres des logements."
+          ],
+          "chronology": "Colonie en 2179, étude d’ambiance sans attribution à une scène précise.",
+          "bytes": 2501885,
+          "sha256": "2cfee25f62c18c306917c246ce8d8d625a65cd20df77179f77212f9584f70015",
+          "pixels": {
+            "width": 1672,
+            "height": 941
+          },
+          "usage": "bible_only",
+          "scale": null,
+          "generation": {
+            "tool": "image_gen",
+            "createdOn": "2026-12-12",
+            "prompt": "Wide 16:9 horizontal full-bleed illustration. One unique, carefully composed environment production painting for an original hand-painted 2D game about life at an isolated prospectors’ settlement, year 2179, as envisioned by late 1970s industrial designers. Colonial residential corridor. A long inhabited sky-blue and cream passage seen at a shallow angle, a row of domestic metal pressure doors with small black geometric apartment plaques and narrow horizontal strip windows, a pair of wellington boots beside a faded ochre doormat, a small potted plant on a windowsill, a dropped knitted scarf on a bench, warm light leaking from vertical blinds. An overhead row of soft fluorescent strips. Strong atmospheric perspective, clean architectural silhouettes, nuanced and restrained brush texture, fine practical service detail, muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery, no futuristic gloss. Empty of people and animals, no weapons, monsters, vandalism, blood or horror props. No legible words, symbols, branding, credits, border, collage, UI or watermark. Single scene, opaque edge to edge, no inset details or alternative views.",
+            "referenceUrls": [],
+            "projectSource": {
+              "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+              "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+              "roomId": "hab",
+              "propIds": [
+                "hab-set-0",
+                "hab-set-1",
+                "hab-set-2",
+                "hab-set-3",
+                "hab-set-4",
+                "hab-set-5",
+                "hab-detail-0",
+                "hab-detail-1",
+                "hab-detail-2",
+                "hab-detail-3",
+                "hab-detail-4"
+              ]
+            },
+            "nativeBytesPreserved": true,
+            "pixelEditing": "none",
+            "transparentBackgroundRequested": false,
+            "attempt": "hab-study-v1",
+            "history": []
+          },
+          "validation": {
+            "visual": "reviewed_with_limitations",
+            "fidelity1to1": "not_certified",
+            "notes": [
+              "Les plaques sur les portes restent vierges. La vue ne donne pas les numéros des appartements.",
+              "La version visuelle utilise une copie identique en arrière-plan. Les seuils et collisions restent ceux du jeu."
+            ],
+            "file": "file_sha256_and_png_dimensions_verified"
+          },
+          "viewerFile": "production/hab-study-v1.png",
+          "relation": "subject"
+        }
+      ],
+      "productionAssetIds": [
+        "prod-hab-study-v1"
+      ],
+      "runtimePlane": {
+        "room": "hab",
+        "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/hab.png",
+        "sha256": "2cfee25f62c18c306917c246ce8d8d625a65cd20df77179f77212f9584f70015",
+        "width": 1672,
+        "height": 941,
+        "productionAssetId": "prod-hab-study-v1"
+      },
       "productionStatus": {
-        "generation": "no_production_image",
+        "generation": "illustration_present",
         "usage": "bible_only",
         "fidelity1to1": "not_certified"
       }
@@ -6372,6 +6571,14 @@
       "productionAssetIds": [
         "prod-mess-study-v1"
       ],
+      "runtimePlane": {
+        "room": "mess",
+        "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/mess.png",
+        "sha256": "d937ca15da4e5473bb4f147045d41745a8aef4851bdeeabe85c883a991f5eeea",
+        "width": 1672,
+        "height": 941,
+        "productionAssetId": "prod-mess-study-v1"
+      },
       "productionStatus": {
         "generation": "illustration_present",
         "usage": "bible_only",
@@ -6385,7 +6592,8 @@
         "R1"
       ],
       "sourcePaths": [
-        "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js"
+        "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+        "dlc/fleuve-de-la-douleur/visual-v1/bible/PRODUCTION_ASSETS.json"
       ],
       "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
       "appearance": "Famille leisure, variante recessed_arcades, ambiance cold. Parcours relié et jouable. Implantation et distances non attestées dans le texte intégral.",
@@ -6575,10 +6783,96 @@
         "fidelity1to1": "not_certified"
       },
       "assets": [],
-      "productionAssets": [],
-      "productionAssetIds": [],
+      "productionAssets": [
+        {
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/recreation-study-v1.png",
+          "id": "prod-recreation-study-v1",
+          "title": "Centre de loisirs — Après la fête",
+          "kind": "environment_study",
+          "targets": [
+            {
+              "recordId": "rop:lieux:recreation",
+              "role": "subject"
+            }
+          ],
+          "sourceIds": [
+            "S1"
+          ],
+          "sourceClaims": [
+            {
+              "sourceId": "S1",
+              "claim": "La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu."
+            }
+          ],
+          "interpretations": [
+            "Une guirlande relie les trois bornes d’arcade. La table de ping-pong repliée dégage la vue sur les banquettes.",
+            "Repère du modèle du jeu (recreation) — Jeux, bancs et accès à la maintenance."
+          ],
+          "chronology": "Colonie en 2179, étude d’ambiance sans attribution à une scène précise.",
+          "bytes": 2802992,
+          "sha256": "5f494e9254b66b890058c801b97cfeb2b8a91e7b5f7c6be8962e3017e9d99817",
+          "pixels": {
+            "width": 1672,
+            "height": 941
+          },
+          "usage": "bible_only",
+          "scale": null,
+          "generation": {
+            "tool": "image_gen",
+            "createdOn": "2026-12-12",
+            "prompt": "Wide 16:9 horizontal full-bleed illustration. One unique, carefully composed environment production painting for an original hand-painted 2D game about life at an isolated prospectors’ settlement, year 2179, as envisioned by late 1970s industrial designers. An empty colonial recreation lounge. Up close a cluster of three old coin-op arcade cabinets with curved dark CRT glass, amber and violet reflections and rounded joysticks. A low row of blue vinyl benches, a folded metal ping pong table and an insulated coffee flask on a scratched low table. A tiny flush service hatch near the far skirting, ceiling ducts visible overhead, torn geometric bunting left from a party. Old soft warm work lights. Strong atmospheric perspective, clean architectural silhouettes, nuanced and restrained brush texture, fine practical service detail, muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery, no futuristic gloss. Empty of people and animals, no weapons, monsters, vandalism, blood or horror props. No legible words, symbols, branding, credits, border, collage, UI or watermark. Single scene, opaque edge to edge, no inset details or alternative views.",
+            "referenceUrls": [],
+            "projectSource": {
+              "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+              "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+              "roomId": "recreation",
+              "propIds": [
+                "recreation-set-0",
+                "recreation-set-1",
+                "recreation-set-2",
+                "recreation-set-3",
+                "recreation-set-4",
+                "recreation-detail-0",
+                "recreation-detail-1",
+                "recreation-detail-2",
+                "recreation-detail-3",
+                "recreation-detail-4",
+                "recreation-cover1",
+                "recreation-cover2"
+              ]
+            },
+            "nativeBytesPreserved": true,
+            "pixelEditing": "none",
+            "transparentBackgroundRequested": false,
+            "attempt": "recreation-study-v1",
+            "history": []
+          },
+          "validation": {
+            "visual": "reviewed_with_limitations",
+            "fidelity1to1": "not_certified",
+            "notes": [
+              "Les reliefs de la baie et la décoration sont imaginés. Les écrans ne présentent aucun jeu.",
+              "La version visuelle utilise une copie identique en arrière-plan. Les seuils et collisions restent ceux du jeu."
+            ],
+            "file": "file_sha256_and_png_dimensions_verified"
+          },
+          "viewerFile": "production/recreation-study-v1.png",
+          "relation": "subject"
+        }
+      ],
+      "productionAssetIds": [
+        "prod-recreation-study-v1"
+      ],
+      "runtimePlane": {
+        "room": "recreation",
+        "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/recreation.png",
+        "sha256": "5f494e9254b66b890058c801b97cfeb2b8a91e7b5f7c6be8962e3017e9d99817",
+        "width": 1672,
+        "height": 941,
+        "productionAssetId": "prod-recreation-study-v1"
+      },
       "productionStatus": {
-        "generation": "no_production_image",
+        "generation": "illustration_present",
         "usage": "bible_only",
         "fidelity1to1": "not_certified"
       }
@@ -6902,7 +7196,8 @@
       "provenance": "lieu_reconstitue_plan_original_non_cote",
       "sourceIds": [],
       "sourcePaths": [
-        "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js"
+        "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+        "dlc/fleuve-de-la-douleur/visual-v1/bible/PRODUCTION_ASSETS.json"
       ],
       "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
       "appearance": "Famille medical, variante sealed_observation, ambiance cold. Parcours relié et jouable. Implantation et distances non attestées dans le texte intégral.",
@@ -7054,10 +7349,94 @@
         "fidelity1to1": "not_certified"
       },
       "assets": [],
-      "productionAssets": [],
-      "productionAssetIds": [],
+      "productionAssets": [
+        {
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/isolation-study-v1.png",
+          "id": "prod-isolation-study-v1",
+          "title": "Chambre d’isolement — Le cercle du hublot",
+          "kind": "environment_study",
+          "targets": [
+            {
+              "recordId": "rop:lieux:isolation",
+              "role": "subject"
+            }
+          ],
+          "sourceIds": [
+            "S1"
+          ],
+          "sourceClaims": [
+            {
+              "sourceId": "S1",
+              "claim": "La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu."
+            }
+          ],
+          "interpretations": [
+            "Sur le bureau, le téléphone et le registre se trouvent à portée de main. Au-delà du hublot, une lampe éclaire le lit vide.",
+            "Repère du modèle du jeu (isolation) — Lit d’observation et hublot de quarantaine."
+          ],
+          "chronology": "Colonie en 2179, étude d’ambiance sans attribution à une scène précise.",
+          "bytes": 2543598,
+          "sha256": "82e1c5fb4b6bc9f0337cf2d1a3d1963f8cef9c054cb04be2dd4f1e16cbb9b54e",
+          "pixels": {
+            "width": 1672,
+            "height": 941
+          },
+          "usage": "bible_only",
+          "scale": null,
+          "generation": {
+            "tool": "image_gen",
+            "createdOn": "2026-12-12",
+            "prompt": "Wide 16:9 horizontal full-bleed illustration. One unique, carefully composed environment production painting for an original hand-painted 2D game about life at an isolated prospectors’ settlement, year 2179, as envisioned by late 1970s industrial designers. An unoccupied quarantine observation cubicle in a remote clinic. View from the nurses’ station through a thick round observation porthole, glimpsing a single neatly made observation bed with cream, pale mint and grey bedding, a wheeled instrument stand and a wall panel with an old amber monitor and physical switches. A reading lamp illuminates the crease of an empty pillow. Restrained cold blue steel on the outside and cream light beyond. Strong atmospheric perspective, clean architectural silhouettes, nuanced and restrained brush texture, fine practical service detail, muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery, no futuristic gloss. Empty of people and animals, no weapons, monsters, vandalism, blood or horror props. No legible words, symbols, branding, credits, border, collage, UI or watermark. Single scene, opaque edge to edge, no inset details or alternative views.",
+            "referenceUrls": [],
+            "projectSource": {
+              "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+              "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+              "roomId": "isolation",
+              "propIds": [
+                "isolation-set-0",
+                "isolation-set-1",
+                "isolation-set-2",
+                "isolation-set-3",
+                "isolation-set-4",
+                "isolation-detail-0",
+                "isolation-detail-1",
+                "isolation-detail-2",
+                "isolation-detail-3",
+                "isolation-detail-4"
+              ]
+            },
+            "nativeBytesPreserved": true,
+            "pixelEditing": "none",
+            "transparentBackgroundRequested": false,
+            "attempt": "isolation-study-v1",
+            "history": []
+          },
+          "validation": {
+            "visual": "reviewed_with_limitations",
+            "fidelity1to1": "not_certified",
+            "notes": [
+              "Le hublot circulaire et le mobilier du poste sont proposés pour cette vue. La chambre ne représente aucun patient.",
+              "La version visuelle utilise une copie identique en arrière-plan. Les seuils et collisions restent ceux du jeu."
+            ],
+            "file": "file_sha256_and_png_dimensions_verified"
+          },
+          "viewerFile": "production/isolation-study-v1.png",
+          "relation": "subject"
+        }
+      ],
+      "productionAssetIds": [
+        "prod-isolation-study-v1"
+      ],
+      "runtimePlane": {
+        "room": "isolation",
+        "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/isolation.png",
+        "sha256": "82e1c5fb4b6bc9f0337cf2d1a3d1963f8cef9c054cb04be2dd4f1e16cbb9b54e",
+        "width": 1672,
+        "height": 941,
+        "productionAssetId": "prod-isolation-study-v1"
+      },
       "productionStatus": {
-        "generation": "no_production_image",
+        "generation": "illustration_present",
         "usage": "bible_only",
         "fidelity1to1": "not_certified"
       }
@@ -7067,7 +7446,8 @@
       "provenance": "lieu_reconstitue_plan_original_non_cote",
       "sourceIds": [],
       "sourcePaths": [
-        "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js"
+        "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+        "dlc/fleuve-de-la-douleur/visual-v1/bible/PRODUCTION_ASSETS.json"
       ],
       "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
       "appearance": "Famille laboratory, variante containment_bays, ambiance cold. Parcours relié et jouable. Implantation et distances non attestées dans le texte intégral.",
@@ -7273,10 +7653,97 @@
         "fidelity1to1": "not_certified"
       },
       "assets": [],
-      "productionAssets": [],
-      "productionAssetIds": [],
+      "productionAssets": [
+        {
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/science-study-v1.png",
+          "id": "prod-science-study-v1",
+          "title": "Laboratoire de la Compagnie — Sous les suspensions",
+          "kind": "environment_study",
+          "targets": [
+            {
+              "recordId": "rop:lieux:science",
+              "role": "subject"
+            }
+          ],
+          "sourceIds": [
+            "S1"
+          ],
+          "sourceClaims": [
+            {
+              "sourceId": "S1",
+              "claim": "La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu."
+            }
+          ],
+          "interpretations": [
+            "Deux cuves vitrées vides se détachent devant le paysage. Un microscope et des casiers occupent la longue paillasse.",
+            "Repère du modèle du jeu (science) — Paillasses, cuves et racks de confinement."
+          ],
+          "chronology": "Colonie en 2179, étude d’ambiance sans attribution à une scène précise.",
+          "bytes": 2929155,
+          "sha256": "434f9e2baa447fd1cd16995b28804702b07e10c78ba08e3be0aee7c0284a1c18",
+          "pixels": {
+            "width": 1672,
+            "height": 941
+          },
+          "usage": "bible_only",
+          "scale": null,
+          "generation": {
+            "tool": "image_gen",
+            "createdOn": "2026-12-12",
+            "prompt": "Wide 16:9 horizontal full-bleed illustration. One unique, carefully composed environment production painting for an original hand-painted 2D game about life at an isolated prospectors’ settlement, year 2179, as envisioned by late 1970s industrial designers. Quiet abandoned planetary geology laboratory. A long lit workbench with a period analog microscope and sealed sample drawers, two empty glass-cylinder observation tanks in steel frames, a row of square containment racks, amber service hose, hanging big metal lamps, tactile steel ceiling trays. Greenish polycarbonate, creamy benches, cold cyan reflected light. No experiments underway. Strong atmospheric perspective, clean architectural silhouettes, nuanced and restrained brush texture, fine practical service detail, muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery, no futuristic gloss. Empty of people and animals, no weapons, monsters, vandalism, blood or horror props. No legible words, symbols, branding, credits, border, collage, UI or watermark. Single scene, opaque edge to edge, no inset details or alternative views.",
+            "referenceUrls": [],
+            "projectSource": {
+              "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+              "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+              "roomId": "science",
+              "propIds": [
+                "science-set-0",
+                "science-set-1",
+                "science-set-2",
+                "science-set-3",
+                "science-set-4",
+                "science-set-5",
+                "science-detail-0",
+                "science-detail-1",
+                "science-detail-2",
+                "science-detail-3",
+                "science-detail-4",
+                "science-cover1",
+                "science-cover2"
+              ]
+            },
+            "nativeBytesPreserved": true,
+            "pixelEditing": "none",
+            "transparentBackgroundRequested": false,
+            "attempt": "science-study-v1",
+            "history": []
+          },
+          "validation": {
+            "visual": "reviewed_with_limitations",
+            "fidelity1to1": "not_certified",
+            "notes": [
+              "Les instruments donnent une échelle à la pièce. Aucun protocole ni contenu des cuves ne peut en être déduit.",
+              "La version visuelle utilise une copie identique en arrière-plan. Les seuils et collisions restent ceux du jeu."
+            ],
+            "file": "file_sha256_and_png_dimensions_verified"
+          },
+          "viewerFile": "production/science-study-v1.png",
+          "relation": "subject"
+        }
+      ],
+      "productionAssetIds": [
+        "prod-science-study-v1"
+      ],
+      "runtimePlane": {
+        "room": "science",
+        "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/science.png",
+        "sha256": "434f9e2baa447fd1cd16995b28804702b07e10c78ba08e3be0aee7c0284a1c18",
+        "width": 1672,
+        "height": 941,
+        "productionAssetId": "prod-science-study-v1"
+      },
       "productionStatus": {
-        "generation": "no_production_image",
+        "generation": "illustration_present",
         "usage": "bible_only",
         "fidelity1to1": "not_certified"
       }
@@ -7517,6 +7984,14 @@
       "productionAssetIds": [
         "prod-records-study-v1"
       ],
+      "runtimePlane": {
+        "room": "records",
+        "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/records.png",
+        "sha256": "ec84e45f3bc5e53fa7fa0a6ee478ba0f8f55aa42718de879ac1f155c7f329278",
+        "width": 1672,
+        "height": 941,
+        "productionAssetId": "prod-records-study-v1"
+      },
       "productionStatus": {
         "generation": "illustration_present",
         "usage": "bible_only",
@@ -7840,6 +8315,14 @@
       "productionAssetIds": [
         "prod-garage-study-v1"
       ],
+      "runtimePlane": {
+        "room": "garage",
+        "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/garage.png",
+        "sha256": "6a197c645df52c326a26fe7464749f32e221a2204d997aa714bf0dade70a1e4a",
+        "width": 1672,
+        "height": 941,
+        "productionAssetId": "prod-garage-study-v1"
+      },
       "productionStatus": {
         "generation": "illustration_present",
         "usage": "bible_only",
@@ -7851,7 +8334,8 @@
       "provenance": "lieu_reconstitue_plan_original_non_cote",
       "sourceIds": [],
       "sourcePaths": [
-        "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js"
+        "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+        "dlc/fleuve-de-la-douleur/visual-v1/bible/PRODUCTION_ASSETS.json"
       ],
       "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
       "appearance": "Famille command, variante survey_wall, ambiance cold. Parcours relié et jouable. Implantation et distances non attestées dans le texte intégral.",
@@ -8062,10 +8546,96 @@
         "fidelity1to1": "not_certified"
       },
       "assets": [],
-      "productionAssets": [],
-      "productionAssetIds": [],
+      "productionAssets": [
+        {
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/survey-study-v1.png",
+          "id": "prod-survey-study-v1",
+          "title": "Bureau des prospecteurs — La table des prospecteurs",
+          "kind": "environment_study",
+          "targets": [
+            {
+              "recordId": "rop:lieux:survey",
+              "role": "subject"
+            }
+          ],
+          "sourceIds": [
+            "S1"
+          ],
+          "sourceClaims": [
+            {
+              "sourceId": "S1",
+              "claim": "La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu."
+            }
+          ],
+          "interpretations": [
+            "La lampe articulée éclaire le plateau miniature et les courbes de niveau tracées sur le papier. L’imperméable sèche derrière le poste de radio.",
+            "Repère du modèle du jeu (survey) — Cartes topographiques et postes radio."
+          ],
+          "chronology": "Colonie en 2179, étude d’ambiance sans attribution à une scène précise.",
+          "bytes": 2927233,
+          "sha256": "7937bc23712c2e159d33ae04f2b2c9f01ecde9ff97683f5ec7235011df3ccbe8",
+          "pixels": {
+            "width": 1672,
+            "height": 941
+          },
+          "usage": "bible_only",
+          "scale": null,
+          "generation": {
+            "tool": "image_gen",
+            "createdOn": "2026-12-12",
+            "prompt": "Wide 16:9 horizontal full-bleed illustration. One unique, carefully composed environment production painting for an original hand-painted 2D game about life at an isolated prospectors’ settlement, year 2179, as envisioned by late 1970s industrial designers. Frontier surveyors’ planning office at night. A broad topographic relief table with a raised miniature basalt plateau under an anglepoise desk lamp, paper contour maps pinned to a corkboard, grease pencils, radio desks with headphones and green CRTs in the background. A parked damp orange work coat hanging from a peg, dark windows on a barren rocky landscape seen through rain. Strong atmospheric perspective, clean architectural silhouettes, nuanced and restrained brush texture, fine practical service detail, muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery, no futuristic gloss. Empty of people and animals, no weapons, monsters, vandalism, blood or horror props. No legible words, symbols, branding, credits, border, collage, UI or watermark. Single scene, opaque edge to edge, no inset details or alternative views.",
+            "referenceUrls": [],
+            "projectSource": {
+              "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+              "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+              "roomId": "survey",
+              "propIds": [
+                "survey-set-0",
+                "survey-set-1",
+                "survey-set-2",
+                "survey-set-3",
+                "survey-set-4",
+                "survey-cover1",
+                "survey-cover2",
+                "survey-detail-0",
+                "survey-detail-1",
+                "survey-detail-2",
+                "survey-detail-3",
+                "survey-detail-4"
+              ]
+            },
+            "nativeBytesPreserved": true,
+            "pixelEditing": "none",
+            "transparentBackgroundRequested": false,
+            "attempt": "survey-study-v1",
+            "history": []
+          },
+          "validation": {
+            "visual": "reviewed_with_limitations",
+            "fidelity1to1": "not_certified",
+            "notes": [
+              "Les cartes et la maquette représentent une topographie inventée. Elles ne servent pas à la navigation.",
+              "La version visuelle utilise une copie identique en arrière-plan. Les seuils et collisions restent ceux du jeu."
+            ],
+            "file": "file_sha256_and_png_dimensions_verified"
+          },
+          "viewerFile": "production/survey-study-v1.png",
+          "relation": "subject"
+        }
+      ],
+      "productionAssetIds": [
+        "prod-survey-study-v1"
+      ],
+      "runtimePlane": {
+        "room": "survey",
+        "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/survey.png",
+        "sha256": "7937bc23712c2e159d33ae04f2b2c9f01ecde9ff97683f5ec7235011df3ccbe8",
+        "width": 1672,
+        "height": 941,
+        "productionAssetId": "prod-survey-study-v1"
+      },
       "productionStatus": {
-        "generation": "no_production_image",
+        "generation": "illustration_present",
         "usage": "bible_only",
         "fidelity1to1": "not_certified"
       }
@@ -8075,7 +8645,8 @@
       "provenance": "lieu_reconstitue_plan_original_non_cote",
       "sourceIds": [],
       "sourcePaths": [
-        "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js"
+        "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+        "dlc/fleuve-de-la-douleur/visual-v1/bible/PRODUCTION_ASSETS.json"
       ],
       "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
       "appearance": "Famille warehouse, variante loading_racks, ambiance amber. Parcours relié et jouable. Implantation et distances non attestées dans le texte intégral.",
@@ -8260,10 +8831,98 @@
         "fidelity1to1": "not_certified"
       },
       "assets": [],
-      "productionAssets": [],
-      "productionAssetIds": [],
+      "productionAssets": [
+        {
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/stores-study-v1.png",
+          "id": "prod-stores-study-v1",
+          "title": "Magasin de fret — Les rayonnages du quai",
+          "kind": "environment_study",
+          "targets": [
+            {
+              "recordId": "rop:lieux:stores",
+              "role": "subject"
+            }
+          ],
+          "sourceIds": [
+            "S1"
+          ],
+          "sourceClaims": [
+            {
+              "sourceId": "S1",
+              "claim": "La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu."
+            }
+          ],
+          "interpretations": [
+            "Les travées de stockage convergent vers le quai éclairé. Un chariot jaune stationne au pied d’une palette retenue par un filet.",
+            "Repère du modèle du jeu (stores) — Palettes, rack de levage et allées dégagées."
+          ],
+          "chronology": "Colonie en 2179, étude d’ambiance sans attribution à une scène précise.",
+          "bytes": 2791572,
+          "sha256": "5e2c64e5ec4f94c4a0de472b0bd3104fd4887292448acaee0e9d471ebe8501a0",
+          "pixels": {
+            "width": 1672,
+            "height": 941
+          },
+          "usage": "bible_only",
+          "scale": null,
+          "generation": {
+            "tool": "image_gen",
+            "createdOn": "2026-12-12",
+            "prompt": "Wide 16:9 horizontal full-bleed illustration. One unique, carefully composed environment production painting for an original hand-painted 2D game about life at an isolated prospectors’ settlement, year 2179, as envisioned by late 1970s industrial designers. An industrial freight storeroom behind the colony loading dock. Sturdy green and rust-red pallet racks with worn wooden pallets, a yellow lift carriage parked to the left, sealed steel food containers strapped in place under a net, a wide clear aisle, grey metal loading tiles, ceiling rail. Small regular pools of cold white light against deep earthy shadows. Strong atmospheric perspective, clean architectural silhouettes, nuanced and restrained brush texture, fine practical service detail, muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery, no futuristic gloss. Empty of people and animals, no weapons, monsters, vandalism, blood or horror props. No legible words, symbols, branding, credits, border, collage, UI or watermark. Single scene, opaque edge to edge, no inset details or alternative views.",
+            "referenceUrls": [],
+            "projectSource": {
+              "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+              "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+              "roomId": "stores",
+              "propIds": [
+                "stores-set-0",
+                "stores-set-1",
+                "stores-set-2",
+                "stores-set-3",
+                "stores-set-4",
+                "stores-set-5",
+                "stores-detail-0",
+                "stores-detail-1",
+                "stores-detail-2",
+                "stores-detail-3",
+                "stores-detail-4",
+                "stores-cover1",
+                "stores-cover2",
+                "stores-cover3"
+              ]
+            },
+            "nativeBytesPreserved": true,
+            "pixelEditing": "none",
+            "transparentBackgroundRequested": false,
+            "attempt": "stores-study-v1",
+            "history": []
+          },
+          "validation": {
+            "visual": "reviewed_with_limitations",
+            "fidelity1to1": "not_certified",
+            "notes": [
+              "Les conteneurs et la profondeur de l’allée donnent une échelle au dépôt. Leur nombre ne décrit pas l’inventaire.",
+              "La version visuelle utilise une copie identique en arrière-plan. Les seuils et collisions restent ceux du jeu."
+            ],
+            "file": "file_sha256_and_png_dimensions_verified"
+          },
+          "viewerFile": "production/stores-study-v1.png",
+          "relation": "subject"
+        }
+      ],
+      "productionAssetIds": [
+        "prod-stores-study-v1"
+      ],
+      "runtimePlane": {
+        "room": "stores",
+        "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/stores.png",
+        "sha256": "5e2c64e5ec4f94c4a0de472b0bd3104fd4887292448acaee0e9d471ebe8501a0",
+        "width": 1672,
+        "height": 941,
+        "productionAssetId": "prod-stores-study-v1"
+      },
       "productionStatus": {
-        "generation": "no_production_image",
+        "generation": "illustration_present",
         "usage": "bible_only",
         "fidelity1to1": "not_certified"
       }
@@ -8758,6 +9417,14 @@
       "productionAssetIds": [
         "prod-pump-study-v1"
       ],
+      "runtimePlane": {
+        "room": "pump",
+        "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/pump.png",
+        "sha256": "55856ce521a569c06a2f318af77f7703d00778c003f33b60b678aec10189aadf",
+        "width": 1672,
+        "height": 941,
+        "productionAssetId": "prod-pump-study-v1"
+      },
       "productionStatus": {
         "generation": "illustration_present",
         "usage": "bible_only",
@@ -8769,7 +9436,8 @@
       "provenance": "lieu_reconstitue_plan_original_non_cote",
       "sourceIds": [],
       "sourcePaths": [
-        "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js"
+        "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+        "dlc/fleuve-de-la-douleur/visual-v1/bible/PRODUCTION_ASSETS.json"
       ],
       "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
       "appearance": "Famille maintenance, variante pipe_trench, ambiance amber. Parcours relié et jouable. Implantation et distances non attestées dans le texte intégral.",
@@ -8943,10 +9611,94 @@
         "fidelity1to1": "not_certified"
       },
       "assets": [],
-      "productionAssets": [],
-      "productionAssetIds": [],
+      "productionAssets": [
+        {
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/service-study-v1.png",
+          "id": "prod-service-study-v1",
+          "title": "Galerie technique — La grille déposée",
+          "kind": "environment_study",
+          "targets": [
+            {
+              "recordId": "rop:lieux:service",
+              "role": "subject"
+            }
+          ],
+          "sourceIds": [
+            "S1"
+          ],
+          "sourceClaims": [
+            {
+              "sourceId": "S1",
+              "claim": "La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu."
+            }
+          ],
+          "interpretations": [
+            "La lumière des ampoules se reflète dans les caillebotis mouillés. La plaque appuyée au mur laisse voir les tuyaux sous le sol.",
+            "Repère du modèle du jeu (service) — Passage sous les bâtiments, conduites continues."
+          ],
+          "chronology": "Colonie en 2179, étude d’ambiance sans attribution à une scène précise.",
+          "bytes": 2974359,
+          "sha256": "3091403c084bd0d925f8a1bcb11c1cbdfba275aa359d42d7cfe1475a91bc3ebf",
+          "pixels": {
+            "width": 1672,
+            "height": 941
+          },
+          "usage": "bible_only",
+          "scale": null,
+          "generation": {
+            "tool": "image_gen",
+            "createdOn": "2026-12-12",
+            "prompt": "Wide 16:9 horizontal full-bleed illustration. One unique, carefully composed environment production painting for an original hand-painted 2D game about life at an isolated prospectors’ settlement, year 2179, as envisioned by late 1970s industrial designers. An undercroft service gallery under the colony. A mass of continuous overhead water pipes and thick metal ducts turning down a passage, condensation in droplets, metal gratings with narrow open drainage slots, worn faded yellow safety paint on a wall bracket, amber utility bulbs in wire cages diminishing into cold mist. Near camera a floor-level utility opening with its loose grille leaning against the wall. Strong atmospheric perspective, clean architectural silhouettes, nuanced and restrained brush texture, fine practical service detail, muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery, no futuristic gloss. Empty of people and animals, no weapons, monsters, vandalism, blood or horror props. No legible words, symbols, branding, credits, border, collage, UI or watermark. Single scene, opaque edge to edge, no inset details or alternative views.",
+            "referenceUrls": [],
+            "projectSource": {
+              "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+              "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+              "roomId": "service",
+              "propIds": [
+                "service-set-0",
+                "service-set-1",
+                "service-set-2",
+                "service-set-3",
+                "service-set-4",
+                "service-detail-0",
+                "service-detail-1",
+                "service-detail-2",
+                "service-detail-3",
+                "service-detail-4"
+              ]
+            },
+            "nativeBytesPreserved": true,
+            "pixelEditing": "none",
+            "transparentBackgroundRequested": false,
+            "attempt": "service-study-v1",
+            "history": []
+          },
+          "validation": {
+            "visual": "reviewed_with_limitations",
+            "fidelity1to1": "not_certified",
+            "notes": [
+              "L’ouverture du premier plan fait partie de la peinture et ne marque aucun passage utilisable.",
+              "La version visuelle utilise une copie identique en arrière-plan. Les seuils et collisions restent ceux du jeu."
+            ],
+            "file": "file_sha256_and_png_dimensions_verified"
+          },
+          "viewerFile": "production/service-study-v1.png",
+          "relation": "subject"
+        }
+      ],
+      "productionAssetIds": [
+        "prod-service-study-v1"
+      ],
+      "runtimePlane": {
+        "room": "service",
+        "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/service.png",
+        "sha256": "3091403c084bd0d925f8a1bcb11c1cbdfba275aa359d42d7cfe1475a91bc3ebf",
+        "width": 1672,
+        "height": 941,
+        "productionAssetId": "prod-service-study-v1"
+      },
       "productionStatus": {
-        "generation": "no_production_image",
+        "generation": "illustration_present",
         "usage": "bible_only",
         "fidelity1to1": "not_certified"
       }
@@ -11719,6 +12471,14 @@
       "productionAssetIds": [
         "prod-wash-study-v1"
       ],
+      "runtimePlane": {
+        "room": "wash",
+        "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/wash.png",
+        "sha256": "a99ce45f2e7c99a4794171bf02148f3ae765c96bb85320980abd7ce6398d26e0",
+        "width": 1672,
+        "height": 941,
+        "productionAssetId": "prod-wash-study-v1"
+      },
       "productionStatus": {
         "generation": "illustration_present",
         "usage": "bible_only",
@@ -39328,9 +40088,600 @@
           "file": "file_sha256_and_png_dimensions_verified"
         },
         "viewerFile": "production/garage-study-v1.png"
+      },
+      {
+        "file": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/hab-study-v1.png",
+        "id": "prod-hab-study-v1",
+        "title": "Coursive résidentielle — Le banc du palier",
+        "kind": "environment_study",
+        "targets": [
+          {
+            "recordId": "rop:lieux:hab",
+            "role": "subject"
+          }
+        ],
+        "sourceIds": [
+          "S1"
+        ],
+        "sourceClaims": [
+          {
+            "sourceId": "S1",
+            "claim": "La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu."
+          }
+        ],
+        "interpretations": [
+          "Des bottes attendent près du paillasson. Un tricot repose sur le banc, sous les pots de la fenêtre éclairée.",
+          "Repère du modèle du jeu (hab) — Portes numérotées et fenêtres des logements."
+        ],
+        "chronology": "Colonie en 2179, étude d’ambiance sans attribution à une scène précise.",
+        "bytes": 2501885,
+        "sha256": "2cfee25f62c18c306917c246ce8d8d625a65cd20df77179f77212f9584f70015",
+        "pixels": {
+          "width": 1672,
+          "height": 941
+        },
+        "usage": "bible_only",
+        "scale": null,
+        "generation": {
+          "tool": "image_gen",
+          "createdOn": "2026-12-12",
+          "prompt": "Wide 16:9 horizontal full-bleed illustration. One unique, carefully composed environment production painting for an original hand-painted 2D game about life at an isolated prospectors’ settlement, year 2179, as envisioned by late 1970s industrial designers. Colonial residential corridor. A long inhabited sky-blue and cream passage seen at a shallow angle, a row of domestic metal pressure doors with small black geometric apartment plaques and narrow horizontal strip windows, a pair of wellington boots beside a faded ochre doormat, a small potted plant on a windowsill, a dropped knitted scarf on a bench, warm light leaking from vertical blinds. An overhead row of soft fluorescent strips. Strong atmospheric perspective, clean architectural silhouettes, nuanced and restrained brush texture, fine practical service detail, muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery, no futuristic gloss. Empty of people and animals, no weapons, monsters, vandalism, blood or horror props. No legible words, symbols, branding, credits, border, collage, UI or watermark. Single scene, opaque edge to edge, no inset details or alternative views.",
+          "referenceUrls": [],
+          "projectSource": {
+            "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+            "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+            "roomId": "hab",
+            "propIds": [
+              "hab-set-0",
+              "hab-set-1",
+              "hab-set-2",
+              "hab-set-3",
+              "hab-set-4",
+              "hab-set-5",
+              "hab-detail-0",
+              "hab-detail-1",
+              "hab-detail-2",
+              "hab-detail-3",
+              "hab-detail-4"
+            ]
+          },
+          "nativeBytesPreserved": true,
+          "pixelEditing": "none",
+          "transparentBackgroundRequested": false,
+          "attempt": "hab-study-v1",
+          "history": []
+        },
+        "validation": {
+          "visual": "reviewed_with_limitations",
+          "fidelity1to1": "not_certified",
+          "notes": [
+            "Les plaques sur les portes restent vierges. La vue ne donne pas les numéros des appartements.",
+            "La version visuelle utilise une copie identique en arrière-plan. Les seuils et collisions restent ceux du jeu."
+          ],
+          "file": "file_sha256_and_png_dimensions_verified"
+        },
+        "viewerFile": "production/hab-study-v1.png"
+      },
+      {
+        "file": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/isolation-study-v1.png",
+        "id": "prod-isolation-study-v1",
+        "title": "Chambre d’isolement — Le cercle du hublot",
+        "kind": "environment_study",
+        "targets": [
+          {
+            "recordId": "rop:lieux:isolation",
+            "role": "subject"
+          }
+        ],
+        "sourceIds": [
+          "S1"
+        ],
+        "sourceClaims": [
+          {
+            "sourceId": "S1",
+            "claim": "La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu."
+          }
+        ],
+        "interpretations": [
+          "Sur le bureau, le téléphone et le registre se trouvent à portée de main. Au-delà du hublot, une lampe éclaire le lit vide.",
+          "Repère du modèle du jeu (isolation) — Lit d’observation et hublot de quarantaine."
+        ],
+        "chronology": "Colonie en 2179, étude d’ambiance sans attribution à une scène précise.",
+        "bytes": 2543598,
+        "sha256": "82e1c5fb4b6bc9f0337cf2d1a3d1963f8cef9c054cb04be2dd4f1e16cbb9b54e",
+        "pixels": {
+          "width": 1672,
+          "height": 941
+        },
+        "usage": "bible_only",
+        "scale": null,
+        "generation": {
+          "tool": "image_gen",
+          "createdOn": "2026-12-12",
+          "prompt": "Wide 16:9 horizontal full-bleed illustration. One unique, carefully composed environment production painting for an original hand-painted 2D game about life at an isolated prospectors’ settlement, year 2179, as envisioned by late 1970s industrial designers. An unoccupied quarantine observation cubicle in a remote clinic. View from the nurses’ station through a thick round observation porthole, glimpsing a single neatly made observation bed with cream, pale mint and grey bedding, a wheeled instrument stand and a wall panel with an old amber monitor and physical switches. A reading lamp illuminates the crease of an empty pillow. Restrained cold blue steel on the outside and cream light beyond. Strong atmospheric perspective, clean architectural silhouettes, nuanced and restrained brush texture, fine practical service detail, muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery, no futuristic gloss. Empty of people and animals, no weapons, monsters, vandalism, blood or horror props. No legible words, symbols, branding, credits, border, collage, UI or watermark. Single scene, opaque edge to edge, no inset details or alternative views.",
+          "referenceUrls": [],
+          "projectSource": {
+            "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+            "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+            "roomId": "isolation",
+            "propIds": [
+              "isolation-set-0",
+              "isolation-set-1",
+              "isolation-set-2",
+              "isolation-set-3",
+              "isolation-set-4",
+              "isolation-detail-0",
+              "isolation-detail-1",
+              "isolation-detail-2",
+              "isolation-detail-3",
+              "isolation-detail-4"
+            ]
+          },
+          "nativeBytesPreserved": true,
+          "pixelEditing": "none",
+          "transparentBackgroundRequested": false,
+          "attempt": "isolation-study-v1",
+          "history": []
+        },
+        "validation": {
+          "visual": "reviewed_with_limitations",
+          "fidelity1to1": "not_certified",
+          "notes": [
+            "Le hublot circulaire et le mobilier du poste sont proposés pour cette vue. La chambre ne représente aucun patient.",
+            "La version visuelle utilise une copie identique en arrière-plan. Les seuils et collisions restent ceux du jeu."
+          ],
+          "file": "file_sha256_and_png_dimensions_verified"
+        },
+        "viewerFile": "production/isolation-study-v1.png"
+      },
+      {
+        "file": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/ops-study-v1.png",
+        "id": "prod-ops-study-v1",
+        "title": "Contrôle colonial — La veille sous la pluie",
+        "kind": "environment_study",
+        "targets": [
+          {
+            "recordId": "rop:lieux:ops",
+            "role": "subject"
+          }
+        ],
+        "sourceIds": [
+          "S1"
+        ],
+        "sourceClaims": [
+          {
+            "sourceId": "S1",
+            "claim": "La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu."
+          }
+        ],
+        "interpretations": [
+          "Un casque suspendu ouvre la rangée de consoles à écrans verts. Les lampes se reflètent sur les vitres inclinées de la baie.",
+          "Repère du modèle du jeu (ops) — Baie de supervision et consoles de communications."
+        ],
+        "chronology": "Colonie en 2179, étude d’ambiance sans attribution à une scène précise.",
+        "bytes": 2941210,
+        "sha256": "7716f20f3b44d28e72493cf3d83086f8e6904343599f367228af2e2fdb67247e",
+        "pixels": {
+          "width": 1672,
+          "height": 941
+        },
+        "usage": "bible_only",
+        "scale": null,
+        "generation": {
+          "tool": "image_gen",
+          "createdOn": "2026-12-12",
+          "prompt": "Wide 16:9 horizontal full-bleed illustration. One unique, carefully composed environment production painting for an original hand-painted 2D game about life at an isolated prospectors’ settlement, year 2179, as envisioned by late 1970s industrial designers. Colonial CONTROL ROOM. A long observation bay looking across a rain-swept skyline of industrial towers. Wraparound clusters of communications consoles with tiny amber and bottle green phosphor CRTs, old swivel chairs, a coiled headset hanging from a bracket in close view, multi-channel radio banks and a simple circular clock. Subdued greenish ceiling lights, a narrow amber lamp reflected in the glass. Strong atmospheric perspective, clean architectural silhouettes, nuanced and restrained brush texture, fine practical service detail, muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery, no futuristic gloss. Empty of people and animals, no weapons, monsters, vandalism, blood or horror props. No legible words, symbols, branding, credits, border, collage, UI or watermark. Single scene, opaque edge to edge, no inset details or alternative views.",
+          "referenceUrls": [],
+          "projectSource": {
+            "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+            "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+            "roomId": "ops",
+            "propIds": [
+              "ops-set-0",
+              "ops-set-1",
+              "ops-set-2",
+              "ops-set-3",
+              "ops-set-4",
+              "ops-set-5",
+              "ops-detail-0",
+              "ops-detail-1",
+              "ops-detail-2",
+              "ops-detail-3",
+              "ops-detail-4",
+              "ops-cover1",
+              "ops-cover2"
+            ]
+          },
+          "nativeBytesPreserved": true,
+          "pixelEditing": "none",
+          "transparentBackgroundRequested": false,
+          "attempt": "ops-study-v1",
+          "history": []
+        },
+        "validation": {
+          "visual": "reviewed_with_limitations",
+          "fidelity1to1": "not_certified",
+          "notes": [
+            "La position des tours, le détail des écrans et l’heure de la pendule sont interprétés.",
+            "La version visuelle utilise une copie identique en arrière-plan. Les seuils et collisions restent ceux du jeu."
+          ],
+          "file": "file_sha256_and_png_dimensions_verified"
+        },
+        "viewerFile": "production/ops-study-v1.png"
+      },
+      {
+        "file": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/recreation-study-v1.png",
+        "id": "prod-recreation-study-v1",
+        "title": "Centre de loisirs — Après la fête",
+        "kind": "environment_study",
+        "targets": [
+          {
+            "recordId": "rop:lieux:recreation",
+            "role": "subject"
+          }
+        ],
+        "sourceIds": [
+          "S1"
+        ],
+        "sourceClaims": [
+          {
+            "sourceId": "S1",
+            "claim": "La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu."
+          }
+        ],
+        "interpretations": [
+          "Une guirlande relie les trois bornes d’arcade. La table de ping-pong repliée dégage la vue sur les banquettes.",
+          "Repère du modèle du jeu (recreation) — Jeux, bancs et accès à la maintenance."
+        ],
+        "chronology": "Colonie en 2179, étude d’ambiance sans attribution à une scène précise.",
+        "bytes": 2802992,
+        "sha256": "5f494e9254b66b890058c801b97cfeb2b8a91e7b5f7c6be8962e3017e9d99817",
+        "pixels": {
+          "width": 1672,
+          "height": 941
+        },
+        "usage": "bible_only",
+        "scale": null,
+        "generation": {
+          "tool": "image_gen",
+          "createdOn": "2026-12-12",
+          "prompt": "Wide 16:9 horizontal full-bleed illustration. One unique, carefully composed environment production painting for an original hand-painted 2D game about life at an isolated prospectors’ settlement, year 2179, as envisioned by late 1970s industrial designers. An empty colonial recreation lounge. Up close a cluster of three old coin-op arcade cabinets with curved dark CRT glass, amber and violet reflections and rounded joysticks. A low row of blue vinyl benches, a folded metal ping pong table and an insulated coffee flask on a scratched low table. A tiny flush service hatch near the far skirting, ceiling ducts visible overhead, torn geometric bunting left from a party. Old soft warm work lights. Strong atmospheric perspective, clean architectural silhouettes, nuanced and restrained brush texture, fine practical service detail, muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery, no futuristic gloss. Empty of people and animals, no weapons, monsters, vandalism, blood or horror props. No legible words, symbols, branding, credits, border, collage, UI or watermark. Single scene, opaque edge to edge, no inset details or alternative views.",
+          "referenceUrls": [],
+          "projectSource": {
+            "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+            "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+            "roomId": "recreation",
+            "propIds": [
+              "recreation-set-0",
+              "recreation-set-1",
+              "recreation-set-2",
+              "recreation-set-3",
+              "recreation-set-4",
+              "recreation-detail-0",
+              "recreation-detail-1",
+              "recreation-detail-2",
+              "recreation-detail-3",
+              "recreation-detail-4",
+              "recreation-cover1",
+              "recreation-cover2"
+            ]
+          },
+          "nativeBytesPreserved": true,
+          "pixelEditing": "none",
+          "transparentBackgroundRequested": false,
+          "attempt": "recreation-study-v1",
+          "history": []
+        },
+        "validation": {
+          "visual": "reviewed_with_limitations",
+          "fidelity1to1": "not_certified",
+          "notes": [
+            "Les reliefs de la baie et la décoration sont imaginés. Les écrans ne présentent aucun jeu.",
+            "La version visuelle utilise une copie identique en arrière-plan. Les seuils et collisions restent ceux du jeu."
+          ],
+          "file": "file_sha256_and_png_dimensions_verified"
+        },
+        "viewerFile": "production/recreation-study-v1.png"
+      },
+      {
+        "file": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/science-study-v1.png",
+        "id": "prod-science-study-v1",
+        "title": "Laboratoire de la Compagnie — Sous les suspensions",
+        "kind": "environment_study",
+        "targets": [
+          {
+            "recordId": "rop:lieux:science",
+            "role": "subject"
+          }
+        ],
+        "sourceIds": [
+          "S1"
+        ],
+        "sourceClaims": [
+          {
+            "sourceId": "S1",
+            "claim": "La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu."
+          }
+        ],
+        "interpretations": [
+          "Deux cuves vitrées vides se détachent devant le paysage. Un microscope et des casiers occupent la longue paillasse.",
+          "Repère du modèle du jeu (science) — Paillasses, cuves et racks de confinement."
+        ],
+        "chronology": "Colonie en 2179, étude d’ambiance sans attribution à une scène précise.",
+        "bytes": 2929155,
+        "sha256": "434f9e2baa447fd1cd16995b28804702b07e10c78ba08e3be0aee7c0284a1c18",
+        "pixels": {
+          "width": 1672,
+          "height": 941
+        },
+        "usage": "bible_only",
+        "scale": null,
+        "generation": {
+          "tool": "image_gen",
+          "createdOn": "2026-12-12",
+          "prompt": "Wide 16:9 horizontal full-bleed illustration. One unique, carefully composed environment production painting for an original hand-painted 2D game about life at an isolated prospectors’ settlement, year 2179, as envisioned by late 1970s industrial designers. Quiet abandoned planetary geology laboratory. A long lit workbench with a period analog microscope and sealed sample drawers, two empty glass-cylinder observation tanks in steel frames, a row of square containment racks, amber service hose, hanging big metal lamps, tactile steel ceiling trays. Greenish polycarbonate, creamy benches, cold cyan reflected light. No experiments underway. Strong atmospheric perspective, clean architectural silhouettes, nuanced and restrained brush texture, fine practical service detail, muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery, no futuristic gloss. Empty of people and animals, no weapons, monsters, vandalism, blood or horror props. No legible words, symbols, branding, credits, border, collage, UI or watermark. Single scene, opaque edge to edge, no inset details or alternative views.",
+          "referenceUrls": [],
+          "projectSource": {
+            "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+            "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+            "roomId": "science",
+            "propIds": [
+              "science-set-0",
+              "science-set-1",
+              "science-set-2",
+              "science-set-3",
+              "science-set-4",
+              "science-set-5",
+              "science-detail-0",
+              "science-detail-1",
+              "science-detail-2",
+              "science-detail-3",
+              "science-detail-4",
+              "science-cover1",
+              "science-cover2"
+            ]
+          },
+          "nativeBytesPreserved": true,
+          "pixelEditing": "none",
+          "transparentBackgroundRequested": false,
+          "attempt": "science-study-v1",
+          "history": []
+        },
+        "validation": {
+          "visual": "reviewed_with_limitations",
+          "fidelity1to1": "not_certified",
+          "notes": [
+            "Les instruments donnent une échelle à la pièce. Aucun protocole ni contenu des cuves ne peut en être déduit.",
+            "La version visuelle utilise une copie identique en arrière-plan. Les seuils et collisions restent ceux du jeu."
+          ],
+          "file": "file_sha256_and_png_dimensions_verified"
+        },
+        "viewerFile": "production/science-study-v1.png"
+      },
+      {
+        "file": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/service-study-v1.png",
+        "id": "prod-service-study-v1",
+        "title": "Galerie technique — La grille déposée",
+        "kind": "environment_study",
+        "targets": [
+          {
+            "recordId": "rop:lieux:service",
+            "role": "subject"
+          }
+        ],
+        "sourceIds": [
+          "S1"
+        ],
+        "sourceClaims": [
+          {
+            "sourceId": "S1",
+            "claim": "La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu."
+          }
+        ],
+        "interpretations": [
+          "La lumière des ampoules se reflète dans les caillebotis mouillés. La plaque appuyée au mur laisse voir les tuyaux sous le sol.",
+          "Repère du modèle du jeu (service) — Passage sous les bâtiments, conduites continues."
+        ],
+        "chronology": "Colonie en 2179, étude d’ambiance sans attribution à une scène précise.",
+        "bytes": 2974359,
+        "sha256": "3091403c084bd0d925f8a1bcb11c1cbdfba275aa359d42d7cfe1475a91bc3ebf",
+        "pixels": {
+          "width": 1672,
+          "height": 941
+        },
+        "usage": "bible_only",
+        "scale": null,
+        "generation": {
+          "tool": "image_gen",
+          "createdOn": "2026-12-12",
+          "prompt": "Wide 16:9 horizontal full-bleed illustration. One unique, carefully composed environment production painting for an original hand-painted 2D game about life at an isolated prospectors’ settlement, year 2179, as envisioned by late 1970s industrial designers. An undercroft service gallery under the colony. A mass of continuous overhead water pipes and thick metal ducts turning down a passage, condensation in droplets, metal gratings with narrow open drainage slots, worn faded yellow safety paint on a wall bracket, amber utility bulbs in wire cages diminishing into cold mist. Near camera a floor-level utility opening with its loose grille leaning against the wall. Strong atmospheric perspective, clean architectural silhouettes, nuanced and restrained brush texture, fine practical service detail, muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery, no futuristic gloss. Empty of people and animals, no weapons, monsters, vandalism, blood or horror props. No legible words, symbols, branding, credits, border, collage, UI or watermark. Single scene, opaque edge to edge, no inset details or alternative views.",
+          "referenceUrls": [],
+          "projectSource": {
+            "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+            "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+            "roomId": "service",
+            "propIds": [
+              "service-set-0",
+              "service-set-1",
+              "service-set-2",
+              "service-set-3",
+              "service-set-4",
+              "service-detail-0",
+              "service-detail-1",
+              "service-detail-2",
+              "service-detail-3",
+              "service-detail-4"
+            ]
+          },
+          "nativeBytesPreserved": true,
+          "pixelEditing": "none",
+          "transparentBackgroundRequested": false,
+          "attempt": "service-study-v1",
+          "history": []
+        },
+        "validation": {
+          "visual": "reviewed_with_limitations",
+          "fidelity1to1": "not_certified",
+          "notes": [
+            "L’ouverture du premier plan fait partie de la peinture et ne marque aucun passage utilisable.",
+            "La version visuelle utilise une copie identique en arrière-plan. Les seuils et collisions restent ceux du jeu."
+          ],
+          "file": "file_sha256_and_png_dimensions_verified"
+        },
+        "viewerFile": "production/service-study-v1.png"
+      },
+      {
+        "file": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/stores-study-v1.png",
+        "id": "prod-stores-study-v1",
+        "title": "Magasin de fret — Les rayonnages du quai",
+        "kind": "environment_study",
+        "targets": [
+          {
+            "recordId": "rop:lieux:stores",
+            "role": "subject"
+          }
+        ],
+        "sourceIds": [
+          "S1"
+        ],
+        "sourceClaims": [
+          {
+            "sourceId": "S1",
+            "claim": "La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu."
+          }
+        ],
+        "interpretations": [
+          "Les travées de stockage convergent vers le quai éclairé. Un chariot jaune stationne au pied d’une palette retenue par un filet.",
+          "Repère du modèle du jeu (stores) — Palettes, rack de levage et allées dégagées."
+        ],
+        "chronology": "Colonie en 2179, étude d’ambiance sans attribution à une scène précise.",
+        "bytes": 2791572,
+        "sha256": "5e2c64e5ec4f94c4a0de472b0bd3104fd4887292448acaee0e9d471ebe8501a0",
+        "pixels": {
+          "width": 1672,
+          "height": 941
+        },
+        "usage": "bible_only",
+        "scale": null,
+        "generation": {
+          "tool": "image_gen",
+          "createdOn": "2026-12-12",
+          "prompt": "Wide 16:9 horizontal full-bleed illustration. One unique, carefully composed environment production painting for an original hand-painted 2D game about life at an isolated prospectors’ settlement, year 2179, as envisioned by late 1970s industrial designers. An industrial freight storeroom behind the colony loading dock. Sturdy green and rust-red pallet racks with worn wooden pallets, a yellow lift carriage parked to the left, sealed steel food containers strapped in place under a net, a wide clear aisle, grey metal loading tiles, ceiling rail. Small regular pools of cold white light against deep earthy shadows. Strong atmospheric perspective, clean architectural silhouettes, nuanced and restrained brush texture, fine practical service detail, muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery, no futuristic gloss. Empty of people and animals, no weapons, monsters, vandalism, blood or horror props. No legible words, symbols, branding, credits, border, collage, UI or watermark. Single scene, opaque edge to edge, no inset details or alternative views.",
+          "referenceUrls": [],
+          "projectSource": {
+            "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+            "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+            "roomId": "stores",
+            "propIds": [
+              "stores-set-0",
+              "stores-set-1",
+              "stores-set-2",
+              "stores-set-3",
+              "stores-set-4",
+              "stores-set-5",
+              "stores-detail-0",
+              "stores-detail-1",
+              "stores-detail-2",
+              "stores-detail-3",
+              "stores-detail-4",
+              "stores-cover1",
+              "stores-cover2",
+              "stores-cover3"
+            ]
+          },
+          "nativeBytesPreserved": true,
+          "pixelEditing": "none",
+          "transparentBackgroundRequested": false,
+          "attempt": "stores-study-v1",
+          "history": []
+        },
+        "validation": {
+          "visual": "reviewed_with_limitations",
+          "fidelity1to1": "not_certified",
+          "notes": [
+            "Les conteneurs et la profondeur de l’allée donnent une échelle au dépôt. Leur nombre ne décrit pas l’inventaire.",
+            "La version visuelle utilise une copie identique en arrière-plan. Les seuils et collisions restent ceux du jeu."
+          ],
+          "file": "file_sha256_and_png_dimensions_verified"
+        },
+        "viewerFile": "production/stores-study-v1.png"
+      },
+      {
+        "file": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/survey-study-v1.png",
+        "id": "prod-survey-study-v1",
+        "title": "Bureau des prospecteurs — La table des prospecteurs",
+        "kind": "environment_study",
+        "targets": [
+          {
+            "recordId": "rop:lieux:survey",
+            "role": "subject"
+          }
+        ],
+        "sourceIds": [
+          "S1"
+        ],
+        "sourceClaims": [
+          {
+            "sourceId": "S1",
+            "claim": "La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu."
+          }
+        ],
+        "interpretations": [
+          "La lampe articulée éclaire le plateau miniature et les courbes de niveau tracées sur le papier. L’imperméable sèche derrière le poste de radio.",
+          "Repère du modèle du jeu (survey) — Cartes topographiques et postes radio."
+        ],
+        "chronology": "Colonie en 2179, étude d’ambiance sans attribution à une scène précise.",
+        "bytes": 2927233,
+        "sha256": "7937bc23712c2e159d33ae04f2b2c9f01ecde9ff97683f5ec7235011df3ccbe8",
+        "pixels": {
+          "width": 1672,
+          "height": 941
+        },
+        "usage": "bible_only",
+        "scale": null,
+        "generation": {
+          "tool": "image_gen",
+          "createdOn": "2026-12-12",
+          "prompt": "Wide 16:9 horizontal full-bleed illustration. One unique, carefully composed environment production painting for an original hand-painted 2D game about life at an isolated prospectors’ settlement, year 2179, as envisioned by late 1970s industrial designers. Frontier surveyors’ planning office at night. A broad topographic relief table with a raised miniature basalt plateau under an anglepoise desk lamp, paper contour maps pinned to a corkboard, grease pencils, radio desks with headphones and green CRTs in the background. A parked damp orange work coat hanging from a peg, dark windows on a barren rocky landscape seen through rain. Strong atmospheric perspective, clean architectural silhouettes, nuanced and restrained brush texture, fine practical service detail, muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery, no futuristic gloss. Empty of people and animals, no weapons, monsters, vandalism, blood or horror props. No legible words, symbols, branding, credits, border, collage, UI or watermark. Single scene, opaque edge to edge, no inset details or alternative views.",
+          "referenceUrls": [],
+          "projectSource": {
+            "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+            "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+            "roomId": "survey",
+            "propIds": [
+              "survey-set-0",
+              "survey-set-1",
+              "survey-set-2",
+              "survey-set-3",
+              "survey-set-4",
+              "survey-cover1",
+              "survey-cover2",
+              "survey-detail-0",
+              "survey-detail-1",
+              "survey-detail-2",
+              "survey-detail-3",
+              "survey-detail-4"
+            ]
+          },
+          "nativeBytesPreserved": true,
+          "pixelEditing": "none",
+          "transparentBackgroundRequested": false,
+          "attempt": "survey-study-v1",
+          "history": []
+        },
+        "validation": {
+          "visual": "reviewed_with_limitations",
+          "fidelity1to1": "not_certified",
+          "notes": [
+            "Les cartes et la maquette représentent une topographie inventée. Elles ne servent pas à la navigation.",
+            "La version visuelle utilise une copie identique en arrière-plan. Les seuils et collisions restent ceux du jeu."
+          ],
+          "file": "file_sha256_and_png_dimensions_verified"
+        },
+        "viewerFile": "production/survey-study-v1.png"
       }
     ],
-    "policy": "Illustrations documentaires. Les liens de contexte sont identifiés ; aucune illustration ne modifie le statut d’intégration en jeu ou ne certifie une fidélité 1:1."
+    "policy": "Les études restent documentaires. La fiche signale séparément chaque copie utilisée comme fond en jeu. La fidélité 1:1 reste à vérifier."
   },
   "spatialAudit": {
     "links": [

@@ -190,8 +190,11 @@ test('RM-5-b-2 / RM-7-b: the title opens pinned expedition pages in the host fra
   // Earth owns local module copies so the independent source package has no /src dependency.
   const earthIndex=read('modules/alien-earth/v12/index.html'),earthUi=read('modules/alien-earth/v12/src/alien-earth-ui.js');
   assert.match(earthIndex,/<script type="module" src="src\/alien-earth-ui\.js"><\/script>/);
-  assert.match(earthUi,/^import \{ installExpeditionVoiceV188 \} from '\.\/dlc-voice-v188\.js';/m);
-  assert.match(earthUi,/^installExpeditionVoiceV188\(window,\{expedition:'alien-earth'\}\);/m);
+  const english=read('modules/alien-earth/v12/src/alien-earth-english-v12.js');
+  assert.match(earthUi,/^import \{ earthLanguageV12, installEarthVoiceV12, earthFieldReportV12 \} from '\.\/alien-earth-english-v12\.js';/m);
+  assert.match(earthUi,/^installEarthVoiceV12\(window,displayLanguageV12\);/m);
+  assert.match(english,/^import \{ installExpeditionVoiceV188, readExpeditionLanguageV188 \} from '\.\/dlc-voice-v188\.js';/m);
+  assert.match(english,/return installExpeditionVoiceV188\(win, \{ expedition: 'alien-earth', language \}\);/);
   assert.match(read('modules/alien-earth/v12/src/dlc-voice-v188.js'),/import \{ EXPEDITION_VOICE_TEXTS_V188 \} from '\.\/dlc-voice-texts-v188\.js';/);
   for(const module of ['dlc-voice-v188.js','dlc-voice-texts-v188.js'])
     assert.deepEqual(readFileSync(new URL('../modules/alien-earth/v12/src/'+module,import.meta.url)),readFileSync(new URL('../src/'+module,import.meta.url)),'Earth local module must remain byte-identical: '+module);
