@@ -509,8 +509,23 @@ def main():
                     page.go_back(wait_until="commit")
                     return_method = "real browser history back"
                 page.wait_for_url(lambda url: "/dlc/alien-earth/" not in url, wait_until="commit", timeout=15000)
-                page.wait_for_load_state("networkidle")
-                page.wait_for_timeout(300)
+                # A restored page has already finished loading. Chromium emits a
+                # persisted pageshow, but may never emit a second networkidle.
+                # Inspect the latest return only, then check the menu is usable
+                # regardless of whether this is a restoration or a fresh load.
+                page.wait_for_function("""() => document.readyState === 'complete'
+                    && document.visibilityState === 'visible'
+                    && window.__ATF_QA_PAGESHOWS?.length > 0""")
+                restored = page.evaluate("() => window.__ATF_QA_PAGESHOWS.at(-1).persisted")
+                if not restored:
+                    page.wait_for_load_state("networkidle")
+                button = page.locator('#title-start:visible, #title-dlc:visible, #title-alien-earth:visible').first
+                button.click(trial=True)
+                report.setdefault("restorations", []).append({
+                    "cycle": cycle, "fromCache": restored, "networkIdleChecked": not restored,
+                    "actionableMenu": True,
+                })
+                page.screenshot(path=str(args.output / f"host-after-return-{cycle}.png"))
                 native_intact(page)
                 assert read_storage(page, [EARTH_KEY])[EARTH_KEY] == fixture["earth"], "Repeated return changed Earth bytes"
                 native_after = document_observation(page)

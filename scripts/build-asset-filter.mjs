@@ -123,6 +123,7 @@ import { WEAPON_NATIVE_PROFILES_V117 } from '../src/weapon-native-visuals-v117.j
 import { VEHICLE_NATIVE_POSES_V117 } from '../src/vehicle-native-visuals-v117.js';
 import { WEAPON_NATIVE_PROFILES_V118 } from '../src/weapon-native-visuals-v118.js';
 import { VEHICLE_NATIVE_POSES_V118 } from '../src/vehicle-native-visuals-v118.js';
+import { AUDIO_FORMATS_V77, AUDIO_SLOTS_V77 } from '../src/audio-assets-v77.js';
 import { ENEMY_SOURCE_ADAPTATIONS_V118 } from '../src/enemy-source-adaptations-v118.js';
 import { publicReleasePathAdmissionV119, validatePlayerCostumeAdmissionsV119 } from './public-release-admissions-v119.mjs';
 import { publicReleasePathAdmissionV120 } from './public-release-admissions-v120.mjs';
@@ -187,6 +188,9 @@ export const EXCLUDED_BUILD_ASSET_PATHS = Object.freeze([
     ['frames', 'reference-masters', 'previews', 'metadata'].map((directory) =>
       `assets/openai/sprites/${directory}/${version}`))
 ]);
+
+const musicFiles = new Set(AUDIO_SLOTS_V77.music.flatMap(id =>
+  AUDIO_FORMATS_V77.map(format => 'assets/audio/music/' + id + '.' + format.extension)));
 
 export function createBuildAssetFilter(projectRoot, {
   readyV66Assets = V66_READY_ENEMY_PROFILE_ASSETS,
@@ -320,6 +324,7 @@ export function createBuildAssetFilter(projectRoot, {
     // fs.cp also visits the source root (relative path ''). This is a container,
     // not a distributable filename; descend before applying file-path rules.
     if (sourcePath === '') return true;
+    if (/^assets\/audio\/music(?:\/|$)/i.test(sourcePath)) return sourcePath === 'assets/audio/music' || musicFiles.has(sourcePath);
     const covenantAdmission = publicCovenantPathAdmissionV011(sourcePath, { directory: sourcePath === 'assets/openai/sprites/alien-covenant-v011', built: true });
     if (covenantAdmission !== null) return covenantAdmission;
     const merAdmission = merDesChagrinsPathAdmission20261125(sourcePath, {
@@ -398,6 +403,7 @@ export function createBuildAssetFilter(projectRoot, {
     const playerEnsemblesPass11 = publicPlayerEnsemblesPathAdmissionPass11(sourcePath, { directory: sourcePath === 'assets/story/ensembles-pass11', built: true });
     if (playerEnsemblesPass11 !== null) return playerEnsemblesPass11;
     if (/^src\/route-depot-crossing-pass11/i.test(sourcePath)) return sourcePath === 'src/route-depot-crossing-pass11.js';
+    if (/^src\/music-score-pass12/i.test(sourcePath)) return sourcePath === 'src/music-score-pass12.js';
     const voyageCanopyAdmissionV191 = publicVoyageCanopyPathAdmissionV191(sourcePath, { directory: sourcePath === 'assets/story/voyage-v191' });
     if (voyageCanopyAdmissionV191 !== null) return voyageCanopyAdmissionV191;
     const voyageArtAdmissionV190 = publicVoyageArtPathAdmissionV190(sourcePath, { directory: sourcePath === 'assets/story/voyage-v190' });

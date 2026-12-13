@@ -3,10 +3,10 @@
   "project": "Aliens Tantalus",
   "dlc": "Alien: Earth",
   "edition": "V12 — intégration et sprites",
-  "date": "2026-12-12",
-  "status": "pass11-scoped-room-panoramas",
-  "completedImages": 108,
-  "generatedBytesTotal": 226741116,
+  "date": "2026-12-13",
+  "status": "pass12-scoped-archives-and-poses",
+  "completedImages": 116,
+  "generatedBytesTotal": 237717265,
   "originalGenerationBytesPreserved": true,
   "runtimeSourceIncluded": true,
   "productionDeployment": false,
@@ -94,7 +94,7 @@
       "sourcePixelsModifiedAfterGeneration": false,
       "runtimeHookState": "implemented-in-this-revision",
       "visualValidation": "reviewed-in-browser-with-declared-scope; not-screen-exact",
-      "useSurface": "world",
+      "useSurface": "world+codex",
       "renderer": {
         "bounds": [
           73,
@@ -475,8 +475,8 @@
         "fx-kirsh",
         "d23-group"
       ],
-      "scope": "Catalogue et sélecteur idle sain sans arme. Aucune tâche talk ne fait apparaître ce sprite comme PNJ dans la campagne actuelle.",
-      "useSurface": "catalogue",
+      "scope": "Catalogue, borne et relecture de AR-02. Aucune nouvelle présence physique.",
+      "useSurface": "catalogue+terminal+archive",
       "sourceClass": "official-photographs-with-adapted-pose-or-hidden-details",
       "screenExact": false,
       "animationFrames": 1,
@@ -495,7 +495,7 @@
         1501
       ],
       "sourcePixelsModifiedAfterGeneration": false,
-      "runtimeHookState": "implemented-in-this-revision",
+      "runtimeHookState": "catalogue-and-archive-viewer",
       "visualValidation": "reviewed-in-browser-with-declared-scope; not-screen-exact",
       "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
       "renderer": {
@@ -516,7 +516,8 @@
           1525
         ],
         "exact": false
-      }
+      },
+      "priorScope": "Catalogue et sélecteur idle sain sans arme. Aucune tâche talk ne fait apparaître ce sprite comme PNJ dans la campagne actuelle."
     },
     {
       "id": "curly-idle",
@@ -526,8 +527,8 @@
         "fx-curly",
         "d23-group"
       ],
-      "scope": "Catalogue C03/index2, idle mains libres. La tâche talk existante est en R21/C06 : ce costume C03 ne la remplace pas.",
-      "useSurface": "catalogue",
+      "scope": "Catalogue, borne et relecture de AR-09. Aucune nouvelle présence physique.",
+      "useSurface": "catalogue+terminal+archive",
       "sourceClass": "official-photographs-with-adapted-pose-or-hidden-details",
       "screenExact": false,
       "animationFrames": 1,
@@ -546,7 +547,7 @@
         1507
       ],
       "sourcePixelsModifiedAfterGeneration": false,
-      "runtimeHookState": "implemented-in-this-revision",
+      "runtimeHookState": "catalogue-and-archive-viewer",
       "visualValidation": "reviewed-in-browser-with-declared-scope; not-screen-exact",
       "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
       "renderer": {
@@ -567,7 +568,8 @@
           1527
         ],
         "exact": false
-      }
+      },
+      "priorScope": "Catalogue C03/index2, idle mains libres. La tâche talk existante est en R21/C06 : ce costume C03 ne la remplace pas."
     },
     {
       "id": "nibs-idle",
@@ -577,8 +579,8 @@
         "fx-nibs",
         "d23-group"
       ],
-      "scope": "Catalogue C03/index2, idle mains libres. Aucun PNJ talk ou survivant Nibs présent dans les données actuelles.",
-      "useSurface": "catalogue",
+      "scope": "Catalogue, borne et relecture de AR-10. Aucune nouvelle présence physique.",
+      "useSurface": "catalogue+terminal+archive",
       "sourceClass": "official-photographs-with-adapted-pose-or-hidden-details",
       "screenExact": false,
       "animationFrames": 1,
@@ -597,7 +599,7 @@
         1504
       ],
       "sourcePixelsModifiedAfterGeneration": false,
-      "runtimeHookState": "implemented-in-this-revision",
+      "runtimeHookState": "catalogue-and-archive-viewer",
       "visualValidation": "reviewed-in-browser-with-declared-scope; not-screen-exact",
       "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
       "renderer": {
@@ -618,7 +620,8 @@
           1523
         ],
         "exact": false
-      }
+      },
+      "priorScope": "Catalogue C03/index2, idle mains libres. Aucun PNJ talk ou survivant Nibs présent dans les données actuelles."
     },
     {
       "id": "zoo-wall-light",
@@ -795,14 +798,16 @@
         438,
         1508
       ],
-      "scope": "Catalogue/aperçu mains libres C05 seulement : le pistolet WY imposé en campagne conserve le rendu animé.",
+      "scope": "Catalogue, borne et relecture de AR-20. Aucune nouvelle présence physique.",
       "screenExact": false,
       "animationFrames": 1,
       "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
       "sourcePixelsModifiedAfterGeneration": false,
-      "runtimeHookState": "implemented-in-this-revision",
+      "runtimeHookState": "catalogue-and-archive-viewer",
       "sourceLimit": "Portrait only: lower body and standing pose adapted.",
-      "costumeChapter": 4
+      "costumeChapter": 4,
+      "priorScope": "Catalogue/aperçu mains libres C05 seulement : le pistolet WY imposé en campagne conserve le rendu animé.",
+      "useSurface": "catalogue+terminal+archive"
     },
     {
       "id": "sylvia-idle",
@@ -889,16 +894,18 @@
         443,
         1501
       ],
-      "scope": "Catalogue natif seulement, aperçu explicite de la tenue grise du groupe officiel; aucun PNJ talk ni personnage joueur ajouté.",
+      "scope": "Catalogue, borne et relecture de AR-11. Aucune nouvelle présence physique.",
       "screenExact": false,
       "animationFrames": 1,
       "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
       "sourcePixelsModifiedAfterGeneration": false,
-      "runtimeHookState": "native-catalogue-preview-only",
+      "runtimeHookState": "catalogue-and-archive-viewer",
       "sourceLimit": "Portrait identity and group uniform documented; standing side view, occluded pockets/back, boot detail and fine seams adapted.",
       "costumeChapter": 2,
       "catalogueOnly": true,
-      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
+      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds.",
+      "priorScope": "Catalogue natif seulement, aperçu explicite de la tenue grise du groupe officiel; aucun PNJ talk ni personnage joueur ajouté.",
+      "useSurface": "catalogue+terminal+archive"
     },
     {
       "id": "slightly-idle",
@@ -923,16 +930,18 @@
         396,
         1467
       ],
-      "scope": "Catalogue natif seulement, aperçu explicite de la tenue grise du groupe officiel; aucun PNJ talk ni personnage joueur ajouté.",
+      "scope": "Catalogue, borne et relecture de AR-12. Aucune nouvelle présence physique.",
       "screenExact": false,
       "animationFrames": 1,
       "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
       "sourcePixelsModifiedAfterGeneration": false,
-      "runtimeHookState": "native-catalogue-preview-only",
+      "runtimeHookState": "catalogue-and-archive-viewer",
       "sourceLimit": "Portrait identity and group uniform documented; standing side view, occluded pockets/back, boot detail and fine seams adapted.",
       "costumeChapter": 2,
       "catalogueOnly": true,
-      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
+      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds.",
+      "priorScope": "Catalogue natif seulement, aperçu explicite de la tenue grise du groupe officiel; aucun PNJ talk ni personnage joueur ajouté.",
+      "useSurface": "catalogue+terminal+archive"
     },
     {
       "id": "tootles-idle",
@@ -957,16 +966,18 @@
         402,
         1493
       ],
-      "scope": "Catalogue natif seulement, aperçu explicite de la tenue grise du groupe officiel; aucun PNJ talk ni personnage joueur ajouté.",
+      "scope": "Catalogue, borne et relecture de AR-57. Aucune nouvelle présence physique.",
       "screenExact": false,
       "animationFrames": 1,
       "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
       "sourcePixelsModifiedAfterGeneration": false,
-      "runtimeHookState": "native-catalogue-preview-only",
+      "runtimeHookState": "catalogue-and-archive-viewer",
       "sourceLimit": "Portrait identity and group uniform documented; standing side view, occluded pockets/back, boot detail and fine seams adapted.",
       "costumeChapter": 2,
       "catalogueOnly": true,
-      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
+      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds.",
+      "priorScope": "Catalogue natif seulement, aperçu explicite de la tenue grise du groupe officiel; aucun PNJ talk ni personnage joueur ajouté.",
+      "useSurface": "catalogue+terminal+archive"
     },
     {
       "id": "siberian-idle",
@@ -990,17 +1001,19 @@
         433,
         1505
       ],
-      "scope": "Catalogue natif seulement, aperçu adapté du portrait FX; aucune présence PNJ ni rôle jouable ajouté.",
+      "scope": "Catalogue, borne et relecture de AR-06. Aucune nouvelle présence physique.",
       "screenExact": false,
       "animationFrames": 1,
       "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
       "sourcePixelsModifiedAfterGeneration": false,
-      "runtimeHookState": "native-catalogue-preview-only",
+      "runtimeHookState": "catalogue-and-archive-viewer",
       "sourceLimit": "Only an upper-body portrait is documented. Side pose, obscured details, lower jacket, trousers, footwear and reverse side are restrained adaptations.",
       "costumeSource": "fx-portrait",
       "catalogueOnly": true,
       "fullBodyReferenceAvailable": false,
-      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
+      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds.",
+      "priorScope": "Catalogue natif seulement, aperçu adapté du portrait FX; aucune présence PNJ ni rôle jouable ajouté.",
+      "useSurface": "catalogue+terminal+archive"
     },
     {
       "id": "rashidi-idle",
@@ -1024,17 +1037,19 @@
         438,
         1519
       ],
-      "scope": "Catalogue natif seulement, aperçu adapté du portrait FX; aucune présence PNJ ni rôle jouable ajouté.",
+      "scope": "Catalogue, borne et relecture de AR-35. Aucune nouvelle présence physique.",
       "screenExact": false,
       "animationFrames": 1,
       "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
       "sourcePixelsModifiedAfterGeneration": false,
-      "runtimeHookState": "native-catalogue-preview-only",
+      "runtimeHookState": "catalogue-and-archive-viewer",
       "sourceLimit": "Only an upper-body portrait is documented. Side pose, obscured details, lower jacket, trousers, footwear and reverse side are restrained adaptations.",
       "costumeSource": "fx-portrait",
       "catalogueOnly": true,
       "fullBodyReferenceAvailable": false,
-      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
+      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds.",
+      "priorScope": "Catalogue natif seulement, aperçu adapté du portrait FX; aucune présence PNJ ni rôle jouable ajouté.",
+      "useSurface": "catalogue+terminal+archive"
     },
     {
       "id": "atom-idle",
@@ -1058,17 +1073,19 @@
         425,
         1508
       ],
-      "scope": "Catalogue natif seulement, aperçu adapté du portrait FX; aucune présence PNJ ni rôle jouable ajouté.",
+      "scope": "Catalogue, borne et relecture de AR-68. Aucune nouvelle présence physique.",
       "screenExact": false,
       "animationFrames": 1,
       "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
       "sourcePixelsModifiedAfterGeneration": false,
-      "runtimeHookState": "native-catalogue-preview-only",
+      "runtimeHookState": "catalogue-and-archive-viewer",
       "sourceLimit": "Only an upper-body portrait is documented. Side pose, obscured details, lower jacket, trousers, footwear and reverse side are restrained adaptations.",
       "costumeSource": "fx-portrait",
       "catalogueOnly": true,
       "fullBodyReferenceAvailable": false,
-      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
+      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds.",
+      "priorScope": "Catalogue natif seulement, aperçu adapté du portrait FX; aucune présence PNJ ni rôle jouable ajouté.",
+      "useSurface": "catalogue+terminal+archive"
     },
     {
       "id": "yutani-idle",
@@ -1092,17 +1109,19 @@
         399,
         1512
       ],
-      "scope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "scope": "Catalogue, borne et relecture de AR-31. Aucune nouvelle présence physique.",
       "screenExact": false,
       "animationFrames": 1,
       "alphaBoundsMeasurement": "Alpha >=128 measured from final original PNG; XYWH; no pixel edit.",
       "sourcePixelsModifiedAfterGeneration": false,
-      "runtimeHookState": "native-catalogue-preview-only",
+      "runtimeHookState": "catalogue-and-archive-viewer",
       "sourceLimit": "Only head and shoulders documented. Lower jacket, trousers, footwear, side pose, face direction and reverse side are adaptations.",
       "costumeSource": "fx-portrait",
       "catalogueOnly": true,
       "fullBodyReferenceAvailable": false,
-      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds."
+      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds.",
+      "priorScope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "useSurface": "catalogue+terminal+archive"
     },
     {
       "id": "zaveri-idle",
@@ -1126,17 +1145,19 @@
         401,
         1502
       ],
-      "scope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "scope": "Catalogue, borne et relecture de AR-63. Aucune nouvelle présence physique.",
       "screenExact": false,
       "animationFrames": 1,
       "alphaBoundsMeasurement": "Alpha >=128 measured from final original PNG; XYWH; no pixel edit.",
       "sourcePixelsModifiedAfterGeneration": false,
-      "runtimeHookState": "native-catalogue-preview-only",
+      "runtimeHookState": "catalogue-and-archive-viewer",
       "sourceLimit": "Source is a turned upper-body action with a blowtorch. Empty-handed upright pose, full trouser legs, boots, simplified belt/holster and reverse side are adaptations; no tool action reproduced. FX alt spells Zaverni; the established character ID remains zaveri.",
       "costumeSource": "fx-episode5",
       "catalogueOnly": true,
       "fullBodyReferenceAvailable": false,
-      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds."
+      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds.",
+      "priorScope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "useSurface": "catalogue+terminal+archive"
     },
     {
       "id": "rahim-idle",
@@ -1160,17 +1181,19 @@
         465,
         1521
       ],
-      "scope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "scope": "Catalogue, borne et relecture de AR-59. Aucune nouvelle présence physique.",
       "screenExact": false,
       "animationFrames": 1,
       "alphaBoundsMeasurement": "Alpha >=128 measured from final original PNG; XYWH; no pixel edit.",
       "sourcePixelsModifiedAfterGeneration": false,
-      "runtimeHookState": "native-catalogue-preview-only",
+      "runtimeHookState": "catalogue-and-archive-viewer",
       "sourceLimit": "Only upper body documented. Lower trousers, footwear, relaxed arms, reverse side and simplified/omitted shoulder/chest insignia are adaptations; name typography is not certified.",
       "costumeSource": "fx-episode5",
       "catalogueOnly": true,
       "fullBodyReferenceAvailable": false,
-      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds."
+      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds.",
+      "priorScope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "useSurface": "catalogue+terminal+archive"
     },
     {
       "id": "clem-idle",
@@ -1194,17 +1217,19 @@
         457,
         1508
       ],
-      "scope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "scope": "Catalogue, borne et relecture de AR-17. Aucune nouvelle présence physique.",
       "screenExact": false,
       "animationFrames": 1,
       "alphaBoundsMeasurement": "Alpha >=128 measured from final original PNG; XYWH; no pixel edit.",
       "sourcePixelsModifiedAfterGeneration": false,
-      "runtimeHookState": "native-catalogue-preview-only",
+      "runtimeHookState": "catalogue-and-archive-viewer",
       "sourceLimit": "Seated photograph documents face, shirt, vest and partial trousers only. Standing pose, full lower legs, footwear, rear/reverse side and unreadable patch glyphs are adaptations; facial likeness is not certified.",
       "costumeSource": "fx-episode5",
       "catalogueOnly": true,
       "fullBodyReferenceAvailable": false,
-      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds."
+      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds.",
+      "priorScope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "useSurface": "catalogue+terminal+archive"
     },
     {
       "id": "teng-idle",
@@ -1228,17 +1253,19 @@
         451,
         1509
       ],
-      "scope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "scope": "Catalogue, borne et relecture de AR-18. Aucune nouvelle présence physique.",
       "screenExact": false,
       "animationFrames": 1,
       "alphaBoundsMeasurement": "Alpha >=128 measured from final original PNG; XYWH; no pixel edit.",
       "sourcePixelsModifiedAfterGeneration": false,
-      "runtimeHookState": "native-catalogue-preview-only",
+      "runtimeHookState": "catalogue-and-archive-viewer",
       "sourceLimit": "Photograph documents bald head, brown collar and partial navy jacket only. Standing frontal construction, pocket layout, cuffs, waistband, trousers, footwear and rear/reverse side are adaptations; facial likeness and insignia are not certified.",
       "costumeSource": "fx-episode5",
       "catalogueOnly": true,
       "fullBodyReferenceAvailable": false,
-      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds."
+      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds.",
+      "priorScope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "useSurface": "catalogue+terminal+archive"
     },
     {
       "id": "chibuzo-idle",
@@ -1262,17 +1289,19 @@
         429,
         1505
       ],
-      "scope": "Catalogue natif seulement. Aucun acteur ni dialogue ajouté.",
+      "scope": "Catalogue, borne et relecture de AR-60. Aucune nouvelle présence physique.",
       "screenExact": false,
       "animationFrames": 1,
       "alphaBoundsMeasurement": "Alpha >=128; XYWH; original pixels unchanged.",
       "sourcePixelsModifiedAfterGeneration": false,
-      "runtimeHookState": "native-catalogue-preview-only",
+      "runtimeHookState": "catalogue-and-archive-viewer",
       "sourceLimit": "Partial seated photograph only. Standing pose, full lower body, footwear, rear and reverse profile adapted. Face, hair volume, badge glyphs and occluded tailoring not certified. Original faint alpha halo retained without pixel editing.",
       "costumeSource": "fx-episode5",
       "catalogueOnly": true,
       "fullBodyReferenceAvailable": false,
-      "alphaLimit": "Original faint alpha halo retained without editing; visible on contrasting backgrounds."
+      "alphaLimit": "Original faint alpha halo retained without editing; visible on contrasting backgrounds.",
+      "priorScope": "Catalogue natif seulement. Aucun acteur ni dialogue ajouté.",
+      "useSurface": "catalogue+terminal+archive"
     },
     {
       "id": "malachite-idle",
@@ -1296,17 +1325,19 @@
         435,
         1508
       ],
-      "scope": "Catalogue natif seulement. Aucun acteur ni dialogue ajouté.",
+      "scope": "Catalogue, borne et relecture de AR-65. Aucune nouvelle présence physique.",
       "screenExact": false,
       "animationFrames": 1,
       "alphaBoundsMeasurement": "Alpha >=128; XYWH; original pixels unchanged.",
       "sourcePixelsModifiedAfterGeneration": false,
-      "runtimeHookState": "native-catalogue-preview-only",
+      "runtimeHookState": "catalogue-and-archive-viewer",
       "sourceLimit": "Partial seated photograph only. Standing pose, full lower body, footwear, rear and reverse profile adapted. Face, hair volume, badge glyphs and occluded tailoring not certified. Original faint alpha halo retained without pixel editing.",
       "costumeSource": "fx-episode5",
       "catalogueOnly": true,
       "fullBodyReferenceAvailable": false,
-      "alphaLimit": "Original faint alpha halo retained without editing; visible on contrasting backgrounds."
+      "alphaLimit": "Original faint alpha halo retained without editing; visible on contrasting backgrounds.",
+      "priorScope": "Catalogue natif seulement. Aucun acteur ni dialogue ajouté.",
+      "useSurface": "catalogue+terminal+archive"
     },
     {
       "id": "shmuel-idle",
@@ -1330,17 +1361,19 @@
         465,
         1515
       ],
-      "scope": "Catalogue natif seulement. Aucun acteur ni dialogue ajouté.",
+      "scope": "Catalogue, borne et relecture de AR-64. Aucune nouvelle présence physique.",
       "screenExact": false,
       "animationFrames": 1,
       "alphaBoundsMeasurement": "Alpha >=128; XYWH; original pixels unchanged.",
       "sourcePixelsModifiedAfterGeneration": false,
-      "runtimeHookState": "native-catalogue-preview-only",
+      "runtimeHookState": "catalogue-and-archive-viewer",
       "sourceLimit": "Partial seated photograph only. Standing pose, full lower body, footwear, rear and reverse profile adapted. Face, hair volume, badge glyphs and occluded tailoring not certified. Original faint alpha halo retained without pixel editing.",
       "costumeSource": "fx-episode5",
       "catalogueOnly": true,
       "fullBodyReferenceAvailable": false,
-      "alphaLimit": "Original faint alpha halo retained without editing; visible on contrasting backgrounds."
+      "alphaLimit": "Original faint alpha halo retained without editing; visible on contrasting backgrounds.",
+      "priorScope": "Catalogue natif seulement. Aucun acteur ni dialogue ajouté.",
+      "useSurface": "catalogue+terminal+archive"
     },
     {
       "id": "petrovich-idle",
@@ -1364,12 +1397,12 @@
         446,
         1512
       ],
-      "scope": "Catalogue natif seulement. Aucun acteur ni dialogue ajouté.",
+      "scope": "Catalogue, borne et relecture de AR-19. Aucune nouvelle présence physique.",
       "screenExact": false,
       "animationFrames": 1,
       "alphaBoundsMeasurement": "Alpha >=128; XYWH; original pixels unchanged.",
       "sourcePixelsModifiedAfterGeneration": false,
-      "runtimeHookState": "native-catalogue-preview-only",
+      "runtimeHookState": "catalogue-and-archive-viewer",
       "sourceLimit": "Official FX opening frame at 260.000 s identifies PETROVITCH by readable chest tape, not actor resemblance. Only seated head and upper costume documented. Standing pose, trousers, footwear, rear, reverse profile and occluded tailoring adapted. Face, hair, insignia glyphs and colours under scene lighting not certified. Original faint alpha halo retained without pixel editing.",
       "costumeSource": "fx-opening-scene",
       "catalogueOnly": true,
@@ -1378,7 +1411,9 @@
       "alphaRange": [
         0,
         254
-      ]
+      ],
+      "priorScope": "Catalogue natif seulement. Aucun acteur ni dialogue ajouté.",
+      "useSurface": "catalogue+terminal+archive"
     },
     {
       "id": "curly-neverland-idle",
@@ -1463,7 +1498,7 @@
       "sourcePixelsModifiedAfterGeneration": false,
       "runtimeHookState": "implemented-in-this-revision",
       "visualValidation": "real-browser-scoped-native-encounter-and-light-dark-alpha-review; not-screen-exact",
-      "useSurface": "world",
+      "useSurface": "world+codex",
       "renderer": {
         "bounds": [
           31,
@@ -1513,7 +1548,7 @@
       "sourcePixelsModifiedAfterGeneration": false,
       "runtimeHookState": "implemented-in-this-revision",
       "visualValidation": "real-browser-scoped-native-encounter-and-light-dark-alpha-review; not-screen-exact",
-      "useSurface": "world",
+      "useSurface": "world+codex",
       "renderer": {
         "bounds": [
           37,
@@ -1614,7 +1649,7 @@
       "sourcePixelsModifiedAfterGeneration": false,
       "runtimeHookState": "implemented-in-this-revision",
       "visualValidation": "real-browser-scoped-native-encounter-and-light-dark-alpha-review; not-screen-exact",
-      "useSurface": "world",
+      "useSurface": "world+codex",
       "renderer": {
         "bounds": [
           37,
@@ -4294,6 +4329,281 @@
       "visualValidation": "Voir PASS11_20261212.json",
       "useSurface": "world",
       "renderer": "drawEarthRoomPanoramaV12"
+    },
+    {
+      "id": "sullivan-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/sullivan-idle.png",
+      "bytes": 1559498,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "3086842476288b615328ef06071d94b1f51f28a0eb8b7041dee79446c14066a3",
+      "gitBlobSha": "2eba06fb60b44a22e0064cc2d16b4aa98877c261",
+      "label": "Sullivan · tenue MGT",
+      "kind": "human",
+      "alpha128XYWH": [
+        283,
+        32,
+        419,
+        1488
+      ],
+      "referenceKeys": [
+        "earth-pass12-alien-earth-data",
+        "earth-pass12-alien-earth-renderer",
+        "earth-pass12-alien-earth-reference-art-v11",
+        "earth-pass12-alien-earth-reference-art-v10",
+        "earth-pass12-teng-idle"
+      ],
+      "sourceClass": "project-supplied-drawing",
+      "scope": "Registre et borne de AR-61. Visage et tenue provisoires d’après le dessin du jeu.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >= 128. XYWH. Pixels sources conservés.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS12_20261213.json",
+      "useSurface": "catalogue+terminal+archive",
+      "renderer": "drawEarthRasterPlateV12 / drawEarthRasterHumanV12",
+      "sourceLimit": "Étude adaptée au jeu. Les couleurs et le volume du modèle ne certifient aucune ressemblance avec un plan filmé."
+    },
+    {
+      "id": "field-xeno-maginot",
+      "path": "modules/alien-earth/v12/assets/raster-v12/field-xeno-maginot.png",
+      "bytes": 856050,
+      "width": 1426,
+      "height": 1103,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "3a395ab1d6698f1072c70b3c9e1c3b7ad13bf871ffa3889c9f7021631476e3f7",
+      "gitBlobSha": "d514b78edb3a6c8aad3bec2f8a46fbb066bb2ab9",
+      "label": "Maginot · spécimen sombre",
+      "kind": "creature",
+      "alpha128XYWH": [
+        98,
+        107,
+        1206,
+        906
+      ],
+      "referenceKeys": [
+        "earth-pass12-alien-earth-data",
+        "earth-pass12-alien-earth-renderer"
+      ],
+      "sourceClass": "project-supplied-drawing",
+      "scope": "Codex et récupération vers la droite de EN-07, EN-10, EN-18 et EN-20.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >= 128. XYWH. Pixels sources conservés.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS12_20261213.json",
+      "useSurface": "world+codex",
+      "renderer": "drawEarthRasterCreatureV12",
+      "sourceLimit": "Étude adaptée au jeu. Les couleurs et le volume du modèle ne certifient aucune ressemblance avec un plan filmé."
+    },
+    {
+      "id": "field-xeno-neverland",
+      "path": "modules/alien-earth/v12/assets/raster-v12/field-xeno-neverland.png",
+      "bytes": 787256,
+      "width": 1426,
+      "height": 1103,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "07764c290db4a926a22fef5bf54f38d2ab2ef9dc24479ee8ee20658a186f94e9",
+      "gitBlobSha": "96e2f5b5d2997ebb05bc9bd09d322655b219718e",
+      "label": "Neverland · spécimen clair",
+      "kind": "creature",
+      "alpha128XYWH": [
+        111,
+        166,
+        1213,
+        792
+      ],
+      "referenceKeys": [
+        "earth-pass12-alien-earth-data",
+        "earth-pass12-alien-earth-renderer"
+      ],
+      "sourceClass": "project-supplied-drawing",
+      "scope": "Codex et récupération vers la droite de EN-30.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >= 128. XYWH. Pixels sources conservés.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS12_20261213.json",
+      "useSurface": "world+codex",
+      "renderer": "drawEarthRasterCreatureV12",
+      "sourceLimit": "Étude adaptée au jeu. Les couleurs et le volume du modèle ne certifient aucune ressemblance avec un plan filmé."
+    },
+    {
+      "id": "field-eye-caged",
+      "path": "modules/alien-earth/v12/assets/raster-v12/field-eye-caged.png",
+      "bytes": 1744920,
+      "width": 1426,
+      "height": 1103,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "01f00e9f3f8a6007c3d685a0412326aad408d333dd9976400ed713862182181c",
+      "gitBlobSha": "ef08ca3e007d6215962bf5062030847959d7bec3",
+      "label": "L’Œil · hôte ovin",
+      "kind": "creature",
+      "alpha128XYWH": [
+        169,
+        105,
+        1143,
+        894
+      ],
+      "referenceKeys": [
+        "earth-pass12-alien-earth-data",
+        "earth-pass12-alien-earth-renderer"
+      ],
+      "sourceClass": "project-supplied-drawing",
+      "scope": "Codex et observation immobile de l’hôte ovin EN-16.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >= 128. XYWH. Pixels sources conservés.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS12_20261213.json",
+      "useSurface": "world+codex",
+      "renderer": "drawEarthRasterCreatureV12",
+      "sourceLimit": "Étude adaptée au jeu. Les couleurs et le volume du modèle ne certifient aucune ressemblance avec un plan filmé."
+    },
+    {
+      "id": "field-eye-host",
+      "path": "modules/alien-earth/v12/assets/raster-v12/field-eye-host.png",
+      "bytes": 911933,
+      "width": 1103,
+      "height": 1426,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "fd43b86d4eb9881bc744a302a665c46943c1806cf56c78fc9089b128a311e88c",
+      "gitBlobSha": "a04531e1c816a223e29cf6275dc196a0649e28f3",
+      "label": "L’Œil · hôte humanoïde",
+      "kind": "creature",
+      "alpha128XYWH": [
+        314,
+        48,
+        467,
+        1338
+      ],
+      "referenceKeys": [
+        "earth-pass12-alien-earth-data",
+        "earth-pass12-alien-earth-renderer",
+        "earth-pass12-alien-earth-reference-art-v11",
+        "earth-pass12-alien-earth-reference-art-v10"
+      ],
+      "sourceClass": "project-supplied-drawing",
+      "scope": "Codex et récupération vers la gauche de l’hôte humanoïde EN-27. Silhouette abstraite du jeu.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >= 128. XYWH. Pixels sources conservés.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS12_20261213.json",
+      "useSurface": "world+codex",
+      "renderer": "drawEarthRasterCreatureV12",
+      "sourceLimit": "Étude adaptée au jeu. Les couleurs et le volume du modèle ne certifient aucune ressemblance avec un plan filmé."
+    },
+    {
+      "id": "facehugger-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/facehugger-left.png",
+      "bytes": 1525861,
+      "width": 1983,
+      "height": 793,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "8f5407329c144c05606865af157d249fb9d114b79081610caf18f298b69f1a2a",
+      "gitBlobSha": "c7d46470c12f7f094071fc438a46c734b274ee4e",
+      "label": "Spécimen au repos · profil gauche",
+      "kind": "creature",
+      "alpha128XYWH": [
+        20,
+        201,
+        1945,
+        523
+      ],
+      "referenceKeys": [
+        "earth-pass12-facehugger-rest"
+      ],
+      "sourceClass": "project-supplied-drawing",
+      "scope": "Récupération vers la gauche de cinq rencontres hors conduits.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >= 128. XYWH. Pixels sources conservés.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS12_20261213.json",
+      "useSurface": "world",
+      "renderer": "drawEarthRasterCreatureV12",
+      "sourceLimit": "Étude adaptée au jeu. Les couleurs et le volume du modèle ne certifient aucune ressemblance avec un plan filmé."
+    },
+    {
+      "id": "fly-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/fly-left.png",
+      "bytes": 1698745,
+      "width": 1774,
+      "height": 887,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "9e0369874869aafe22263e66bc313a136cd58fcbea5e34d15a58b4c02d676e2d",
+      "gitBlobSha": "e462b7b57bdae6bcb48bc9aba47430899666af5e",
+      "label": "Mouche · profil gauche, ailes levées",
+      "kind": "creature",
+      "alpha128XYWH": [
+        178,
+        10,
+        1460,
+        871
+      ],
+      "referenceKeys": [
+        "earth-pass12-fly-hover"
+      ],
+      "sourceClass": "project-supplied-drawing",
+      "scope": "Vue gauche, ailes hautes, des huit rencontres admises. Le vol est une pose fixe.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >= 128. XYWH. Pixels sources conservés.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS12_20261213.json",
+      "useSurface": "world",
+      "renderer": "drawEarthRasterCreatureV12",
+      "sourceLimit": "Étude adaptée au jeu. Les couleurs et le volume du modèle ne certifient aucune ressemblance avec un plan filmé."
+    },
+    {
+      "id": "orchid-opening",
+      "path": "modules/alien-earth/v12/assets/raster-v12/orchid-opening.png",
+      "bytes": 1891886,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "c436cc4d2642eed85229decbd1a97cdbafc0adc2e9f160d2a48559f324e5c879",
+      "gitBlobSha": "2fa9bdcf6bcfe14f27be5510cffb627bdf0e9fb4",
+      "label": "Orchidée · ouverture partielle",
+      "kind": "creature",
+      "alpha128XYWH": [
+        153,
+        10,
+        703,
+        1503
+      ],
+      "referenceKeys": [
+        "earth-pass12-orchid-closed",
+        "earth-pass12-orchid-open"
+      ],
+      "sourceClass": "project-supplied-drawing",
+      "scope": "Début de l’ouverture des spécimens EN-26 et EN-45, entre les poses fermée et ouverte.",
+      "screenExact": false,
+      "animationFrames": 1,
+      "alphaBoundsMeasurement": "Alpha >= 128. XYWH. Pixels sources conservés.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS12_20261213.json",
+      "useSurface": "world",
+      "renderer": "drawEarthRasterCreatureV12",
+      "sourceLimit": "Étude adaptée au jeu. Les couleurs et le volume du modèle ne certifient aucune ressemblance avec un plan filmé."
     }
   ],
   "references": [
@@ -4672,6 +4982,78 @@
       "kind": "Plans du projet et repères des salles",
       "path": "modules/alien-earth/v12/src/alien-earth-data.js",
       "sha256": "c2cfcdea2ed4ca311627bbc43fd072c24a4a3f37692ca98b802cddf36543f432"
+    },
+    {
+      "id": "earth-pass12-alien-earth-data",
+      "label": "alien-earth-data.js",
+      "kind": "Matériel graphique du projet",
+      "path": "modules/alien-earth/v12/src/alien-earth-data.js",
+      "sha256": "c2cfcdea2ed4ca311627bbc43fd072c24a4a3f37692ca98b802cddf36543f432",
+      "sourceBaseCommit": "dc1c5bd65e9596fdfc84a2844027613a00bb96b9"
+    },
+    {
+      "id": "earth-pass12-alien-earth-renderer",
+      "label": "alien-earth-renderer.js",
+      "kind": "Matériel graphique du projet",
+      "path": "modules/alien-earth/v12/src/alien-earth-renderer.js",
+      "sha256": "459e568d4a84fd9858f9fcdb532a63969d2ee228a0e87fdc85d3f5e7b7cc3c1b",
+      "sourceBaseCommit": "dc1c5bd65e9596fdfc84a2844027613a00bb96b9"
+    },
+    {
+      "id": "earth-pass12-alien-earth-reference-art-v11",
+      "label": "alien-earth-reference-art-v11.js",
+      "kind": "Matériel graphique du projet",
+      "path": "modules/alien-earth/v12/src/alien-earth-reference-art-v11.js",
+      "sha256": "e28c9a08c93580df63851919a3758c0697541e758568ae2d01b407eb96bc6212",
+      "sourceBaseCommit": "dc1c5bd65e9596fdfc84a2844027613a00bb96b9"
+    },
+    {
+      "id": "earth-pass12-alien-earth-reference-art-v10",
+      "label": "alien-earth-reference-art-v10.js",
+      "kind": "Matériel graphique du projet",
+      "path": "modules/alien-earth/v12/src/alien-earth-reference-art-v10.js",
+      "sha256": "b38f359e0729c0be9c5910ea40b0f7ed8e9780f3983b0fe4924305a03e1156d0",
+      "sourceBaseCommit": "dc1c5bd65e9596fdfc84a2844027613a00bb96b9"
+    },
+    {
+      "id": "earth-pass12-teng-idle",
+      "label": "teng-idle.png",
+      "kind": "Matériel graphique du projet",
+      "path": "modules/alien-earth/v12/assets/raster-v12/teng-idle.png",
+      "sha256": "388e2ef0222e863adc3532f49699987366417855b30b35bc590674986be29203",
+      "sourceBaseCommit": "dc1c5bd65e9596fdfc84a2844027613a00bb96b9"
+    },
+    {
+      "id": "earth-pass12-facehugger-rest",
+      "label": "facehugger-rest.png",
+      "kind": "Matériel graphique du projet",
+      "path": "modules/alien-earth/v12/assets/raster-v12/facehugger-rest.png",
+      "sha256": "a30c7ecd5fb6e24a86f884d0dd4d59a86f40428d54842febc4ec7492f2682779",
+      "sourceBaseCommit": "dc1c5bd65e9596fdfc84a2844027613a00bb96b9"
+    },
+    {
+      "id": "earth-pass12-fly-hover",
+      "label": "fly-hover.png",
+      "kind": "Matériel graphique du projet",
+      "path": "modules/alien-earth/v12/assets/raster-v12/fly-hover.png",
+      "sha256": "38acf32a831c11f3d2f64a825cf4b5fa28aa19ef1cde8c2d7f4a0b4f57150903",
+      "sourceBaseCommit": "dc1c5bd65e9596fdfc84a2844027613a00bb96b9"
+    },
+    {
+      "id": "earth-pass12-orchid-closed",
+      "label": "orchid-closed.png",
+      "kind": "Matériel graphique du projet",
+      "path": "modules/alien-earth/v12/assets/raster-v12/orchid-closed.png",
+      "sha256": "38cf2105e5827c117f8745974d7f4c519d7a358ae6905331357901e31e52637a",
+      "sourceBaseCommit": "dc1c5bd65e9596fdfc84a2844027613a00bb96b9"
+    },
+    {
+      "id": "earth-pass12-orchid-open",
+      "label": "orchid-open.png",
+      "kind": "Matériel graphique du projet",
+      "path": "modules/alien-earth/v12/assets/raster-v12/orchid-open.png",
+      "sha256": "0b6d3643e9756e339f896ebffbb773c024858c7c95e2a0bccafd056ec4d7fe9c",
+      "sourceBaseCommit": "dc1c5bd65e9596fdfc84a2844027613a00bb96b9"
     }
   ],
   "originalModule": {
@@ -4693,9 +5075,9 @@
     }
   ],
   "verification": {
-    "pngSignature": "108 checked",
-    "pngIHDRDimensions": "108 checked",
-    "pngFormat": "38 RGBA8 and 70 RGB8",
+    "pngSignature": "116 checked",
+    "pngIHDRDimensions": "116 checked",
+    "pngFormat": "46 RGBA8 and 70 RGB8",
     "sha256": "calculated from exact PNG bytes",
     "base8NodeModuleTests": 1240,
     "base8RealBrowserChecks": 13,
@@ -5927,6 +6309,12 @@
         "R69",
         "R70"
       ]
+    },
+    "pass12_20261213": {
+      "report": "PASS12_20261213.json",
+      "newOriginalPngs": 8,
+      "terminalCount": 20,
+      "organismGuidePlates": 8
     }
   },
   "history": [
@@ -6010,10 +6398,17 @@
       "generatedBytesTotal": 79374170,
       "sourceBaseCommit": "493b85fbddcadd60f26a05cfbe117aaa3adaf92d",
       "earlierVerificationPreserved": true
+    },
+    {
+      "phase": "before-pass12-archive-and-creature-studies",
+      "completedImages": 108,
+      "generatedBytesTotal": 226741116,
+      "sourceBaseCommit": "dc1c5bd65e9596fdfc84a2844027613a00bb96b9",
+      "earlierVerificationPreserved": true
     }
   ],
   "validatedCodeCommit": "6ac32413c6b0c00d3e4d9fe8a35561ac430804b0",
-  "finalBrowserValidationScope": "PASS11_20261212.json porte sur les 70 salles et leurs panoramas. Les variantes d’éclairage et la fidélité à l’écran restent à documenter.",
+  "finalBrowserValidationScope": "PASS12_20261213.json couvre les bornes de 20 archives, le codex et les poses ajoutées. Les animations et la conformité aux plans de tournage restent partielles.",
   "runtimeUnchangedSinceValidatedCommit": false,
-  "continuationBaseCommit": "493b85fbddcadd60f26a05cfbe117aaa3adaf92d"
+  "continuationBaseCommit": "dc1c5bd65e9596fdfc84a2844027613a00bb96b9"
 }

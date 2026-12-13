@@ -1,0 +1,745 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-13",
+  "title": "Alien Earth V12 • Portraits d’archives et études de terrain",
+  "baselineCommit": "dc1c5bd65e9596fdfc84a2844027613a00bb96b9",
+  "production": {
+    "beforePngs": 108,
+    "newPngs": 8,
+    "newBytes": 10976149,
+    "totalPngs": 116,
+    "allBytes": 237717265,
+    "generatedBy": "image_gen.imagegen",
+    "rawOriginalBytesPreserved": true,
+    "admittedOutputs": 8,
+    "source": "Silhouettes et PNG du projet. Références et limites dans references.md.",
+    "screenExactCertification": false,
+    "productionDeployment": false
+  },
+  "newAssets": [
+    {
+      "id": "sullivan-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/sullivan-idle.png",
+      "bytes": 1559498,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "3086842476288b615328ef06071d94b1f51f28a0eb8b7041dee79446c14066a3",
+      "gitBlobSha": "2eba06fb60b44a22e0064cc2d16b4aa98877c261",
+      "label": "Sullivan · tenue MGT",
+      "kind": "human",
+      "alpha128XYWH": [
+        283,
+        32,
+        419,
+        1488
+      ]
+    },
+    {
+      "id": "field-xeno-maginot",
+      "path": "modules/alien-earth/v12/assets/raster-v12/field-xeno-maginot.png",
+      "bytes": 856050,
+      "width": 1426,
+      "height": 1103,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "3a395ab1d6698f1072c70b3c9e1c3b7ad13bf871ffa3889c9f7021631476e3f7",
+      "gitBlobSha": "d514b78edb3a6c8aad3bec2f8a46fbb066bb2ab9",
+      "label": "Maginot · spécimen sombre",
+      "kind": "creature",
+      "alpha128XYWH": [
+        98,
+        107,
+        1206,
+        906
+      ]
+    },
+    {
+      "id": "field-xeno-neverland",
+      "path": "modules/alien-earth/v12/assets/raster-v12/field-xeno-neverland.png",
+      "bytes": 787256,
+      "width": 1426,
+      "height": 1103,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "07764c290db4a926a22fef5bf54f38d2ab2ef9dc24479ee8ee20658a186f94e9",
+      "gitBlobSha": "96e2f5b5d2997ebb05bc9bd09d322655b219718e",
+      "label": "Neverland · spécimen clair",
+      "kind": "creature",
+      "alpha128XYWH": [
+        111,
+        166,
+        1213,
+        792
+      ]
+    },
+    {
+      "id": "field-eye-caged",
+      "path": "modules/alien-earth/v12/assets/raster-v12/field-eye-caged.png",
+      "bytes": 1744920,
+      "width": 1426,
+      "height": 1103,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "01f00e9f3f8a6007c3d685a0412326aad408d333dd9976400ed713862182181c",
+      "gitBlobSha": "ef08ca3e007d6215962bf5062030847959d7bec3",
+      "label": "L’Œil · hôte ovin",
+      "kind": "creature",
+      "alpha128XYWH": [
+        169,
+        105,
+        1143,
+        894
+      ]
+    },
+    {
+      "id": "field-eye-host",
+      "path": "modules/alien-earth/v12/assets/raster-v12/field-eye-host.png",
+      "bytes": 911933,
+      "width": 1103,
+      "height": 1426,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "fd43b86d4eb9881bc744a302a665c46943c1806cf56c78fc9089b128a311e88c",
+      "gitBlobSha": "a04531e1c816a223e29cf6275dc196a0649e28f3",
+      "label": "L’Œil · hôte humanoïde",
+      "kind": "creature",
+      "alpha128XYWH": [
+        314,
+        48,
+        467,
+        1338
+      ]
+    },
+    {
+      "id": "facehugger-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/facehugger-left.png",
+      "bytes": 1525861,
+      "width": 1983,
+      "height": 793,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "8f5407329c144c05606865af157d249fb9d114b79081610caf18f298b69f1a2a",
+      "gitBlobSha": "c7d46470c12f7f094071fc438a46c734b274ee4e",
+      "label": "Spécimen au repos · profil gauche",
+      "kind": "creature",
+      "alpha128XYWH": [
+        20,
+        201,
+        1945,
+        523
+      ]
+    },
+    {
+      "id": "fly-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/fly-left.png",
+      "bytes": 1698745,
+      "width": 1774,
+      "height": 887,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "9e0369874869aafe22263e66bc313a136cd58fcbea5e34d15a58b4c02d676e2d",
+      "gitBlobSha": "e462b7b57bdae6bcb48bc9aba47430899666af5e",
+      "label": "Mouche · profil gauche, ailes levées",
+      "kind": "creature",
+      "alpha128XYWH": [
+        178,
+        10,
+        1460,
+        871
+      ]
+    },
+    {
+      "id": "orchid-opening",
+      "path": "modules/alien-earth/v12/assets/raster-v12/orchid-opening.png",
+      "bytes": 1891886,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "c436cc4d2642eed85229decbd1a97cdbafc0adc2e9f160d2a48559f324e5c879",
+      "gitBlobSha": "2fa9bdcf6bcfe14f27be5510cffb627bdf0e9fb4",
+      "label": "Orchidée · ouverture partielle",
+      "kind": "creature",
+      "alpha128XYWH": [
+        153,
+        10,
+        703,
+        1503
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "category": "humansWithoutIndividualPNG",
+      "item": "sullivan",
+      "asset": "sullivan-idle",
+      "status": "adapted-still",
+      "scope": "Registre et borne de AR-61. Visage et tenue provisoires d’après le dessin du jeu.",
+      "screenExact": false
+    },
+    {
+      "category": "creatureProfilesWithoutNewPNG",
+      "item": "xeno_maginot",
+      "asset": "field-xeno-maginot",
+      "status": "adapted-still",
+      "scope": "Codex et récupération vers la droite de EN-07, EN-10, EN-18 et EN-20.",
+      "screenExact": false
+    },
+    {
+      "category": "creatureProfilesWithoutNewPNG",
+      "item": "xeno_neverland",
+      "asset": "field-xeno-neverland",
+      "status": "adapted-still",
+      "scope": "Codex et récupération vers la droite de EN-30.",
+      "screenExact": false
+    },
+    {
+      "category": "creatureProfilesWithoutNewPNG",
+      "item": "eye_caged",
+      "asset": "field-eye-caged",
+      "status": "adapted-still",
+      "scope": "Codex et observation immobile de l’hôte ovin EN-16.",
+      "screenExact": false
+    },
+    {
+      "category": "creatureProfilesWithoutNewPNG",
+      "item": "eye_host",
+      "asset": "field-eye-host",
+      "status": "adapted-still",
+      "scope": "Codex et récupération vers la gauche de l’hôte humanoïde EN-27. Silhouette abstraite du jeu.",
+      "screenExact": false
+    },
+    {
+      "category": "gameWorldUseMissingForGeneratedCharacters",
+      "item": "kirsh-idle",
+      "asset": "kirsh-idle",
+      "status": "terminal-and-archive",
+      "scope": "AR-02",
+      "screenExact": false
+    },
+    {
+      "category": "gameWorldUseMissingForGeneratedCharacters",
+      "item": "curly-idle",
+      "asset": "curly-idle",
+      "status": "terminal-and-archive",
+      "scope": "AR-09",
+      "screenExact": false
+    },
+    {
+      "category": "gameWorldUseMissingForGeneratedCharacters",
+      "item": "nibs-idle",
+      "asset": "nibs-idle",
+      "status": "terminal-and-archive",
+      "scope": "AR-10",
+      "screenExact": false
+    },
+    {
+      "category": "gameWorldUseMissingForGeneratedCharacters",
+      "item": "morrow-idle",
+      "asset": "morrow-idle",
+      "status": "terminal-and-archive",
+      "scope": "AR-20",
+      "screenExact": false
+    },
+    {
+      "category": "gameWorldUseMissingForGeneratedCharacters",
+      "item": "smee-idle",
+      "asset": "smee-idle",
+      "status": "terminal-and-archive",
+      "scope": "AR-11",
+      "screenExact": false
+    },
+    {
+      "category": "gameWorldUseMissingForGeneratedCharacters",
+      "item": "slightly-idle",
+      "asset": "slightly-idle",
+      "status": "terminal-and-archive",
+      "scope": "AR-12",
+      "screenExact": false
+    },
+    {
+      "category": "gameWorldUseMissingForGeneratedCharacters",
+      "item": "tootles-idle",
+      "asset": "tootles-idle",
+      "status": "terminal-and-archive",
+      "scope": "AR-57",
+      "screenExact": false
+    },
+    {
+      "category": "gameWorldUseMissingForGeneratedCharacters",
+      "item": "siberian-idle",
+      "asset": "siberian-idle",
+      "status": "terminal-and-archive",
+      "scope": "AR-06",
+      "screenExact": false
+    },
+    {
+      "category": "gameWorldUseMissingForGeneratedCharacters",
+      "item": "rashidi-idle",
+      "asset": "rashidi-idle",
+      "status": "terminal-and-archive",
+      "scope": "AR-35",
+      "screenExact": false
+    },
+    {
+      "category": "gameWorldUseMissingForGeneratedCharacters",
+      "item": "atom-idle",
+      "asset": "atom-idle",
+      "status": "terminal-and-archive",
+      "scope": "AR-68",
+      "screenExact": false
+    },
+    {
+      "category": "gameWorldUseMissingForGeneratedCharacters",
+      "item": "yutani-idle",
+      "asset": "yutani-idle",
+      "status": "terminal-and-archive",
+      "scope": "AR-31",
+      "screenExact": false
+    },
+    {
+      "category": "gameWorldUseMissingForGeneratedCharacters",
+      "item": "zaveri-idle",
+      "asset": "zaveri-idle",
+      "status": "terminal-and-archive",
+      "scope": "AR-63",
+      "screenExact": false
+    },
+    {
+      "category": "gameWorldUseMissingForGeneratedCharacters",
+      "item": "rahim-idle",
+      "asset": "rahim-idle",
+      "status": "terminal-and-archive",
+      "scope": "AR-59",
+      "screenExact": false
+    },
+    {
+      "category": "gameWorldUseMissingForGeneratedCharacters",
+      "item": "clem-idle",
+      "asset": "clem-idle",
+      "status": "terminal-and-archive",
+      "scope": "AR-17",
+      "screenExact": false
+    },
+    {
+      "category": "gameWorldUseMissingForGeneratedCharacters",
+      "item": "teng-idle",
+      "asset": "teng-idle",
+      "status": "terminal-and-archive",
+      "scope": "AR-18",
+      "screenExact": false
+    },
+    {
+      "category": "gameWorldUseMissingForGeneratedCharacters",
+      "item": "chibuzo-idle",
+      "asset": "chibuzo-idle",
+      "status": "terminal-and-archive",
+      "scope": "AR-60",
+      "screenExact": false
+    },
+    {
+      "category": "gameWorldUseMissingForGeneratedCharacters",
+      "item": "malachite-idle",
+      "asset": "malachite-idle",
+      "status": "terminal-and-archive",
+      "scope": "AR-65",
+      "screenExact": false
+    },
+    {
+      "category": "gameWorldUseMissingForGeneratedCharacters",
+      "item": "shmuel-idle",
+      "asset": "shmuel-idle",
+      "status": "terminal-and-archive",
+      "scope": "AR-64",
+      "screenExact": false
+    },
+    {
+      "category": "gameWorldUseMissingForGeneratedCharacters",
+      "item": "petrovich-idle",
+      "asset": "petrovich-idle",
+      "status": "terminal-and-archive",
+      "scope": "AR-19",
+      "screenExact": false
+    },
+    {
+      "category": "newCreaturePoseGaps",
+      "item": "facehugger",
+      "asset": "facehugger-left",
+      "status": "partial-poses",
+      "scope": "Conduits, cycles complets de marche et de saut. Les deux profils de récupération sont intégrés hors conduits.",
+      "screenExact": false
+    },
+    {
+      "category": "newCreaturePoseGaps",
+      "item": "fly",
+      "asset": "fly-left",
+      "status": "partial-poses",
+      "scope": "Cycles de battement et autres volumes. Deux poses distinctes selon le côté.",
+      "screenExact": false
+    },
+    {
+      "category": "newCreaturePoseGaps",
+      "item": "orchid",
+      "asset": "orchid-opening",
+      "status": "partial-poses",
+      "scope": "Vues inverses, profondeur et cycle complet. Une pose intermédiaire est intégrée.",
+      "screenExact": false
+    },
+    {
+      "category": "newCreaturePoseGaps",
+      "item": "eye_caged",
+      "asset": "field-eye-caged",
+      "status": "partial-poses",
+      "scope": "Référence filmée et mouvements fins de l’hôte ovin. Étude immobile adaptée au dessin du jeu.",
+      "screenExact": false
+    },
+    {
+      "category": "newCreaturePoseGaps",
+      "item": "eye_host",
+      "asset": "field-eye-host",
+      "status": "partial-poses",
+      "scope": "Référence filmée et marche de l’hôte. Étude de récupération adaptée au dessin du jeu.",
+      "screenExact": false
+    }
+  ],
+  "archiveRecords": [
+    {
+      "room": "R02",
+      "archive": "AR-02",
+      "role": "kirsh",
+      "section": "Encadrement des hybrides",
+      "name": "Kirsh",
+      "asset": "kirsh-idle"
+    },
+    {
+      "room": "R06",
+      "archive": "AR-06",
+      "role": "siberian",
+      "section": "Équipe de Prodigy",
+      "name": "Siberian",
+      "asset": "siberian-idle"
+    },
+    {
+      "room": "R09",
+      "archive": "AR-09",
+      "role": "curly",
+      "section": "Groupe de secours",
+      "name": "Curly",
+      "asset": "curly-idle"
+    },
+    {
+      "room": "R10",
+      "archive": "AR-10",
+      "role": "nibs",
+      "section": "Groupe de secours",
+      "name": "Nibs",
+      "asset": "nibs-idle"
+    },
+    {
+      "room": "R11",
+      "archive": "AR-11",
+      "role": "smee",
+      "section": "Groupe de secours",
+      "name": "Smee",
+      "asset": "smee-idle"
+    },
+    {
+      "room": "R12",
+      "archive": "AR-12",
+      "role": "slightly",
+      "section": "Groupe de secours",
+      "name": "Slightly",
+      "asset": "slightly-idle"
+    },
+    {
+      "room": "R17",
+      "archive": "AR-17",
+      "role": "clem",
+      "section": "Équipage du Maginot",
+      "name": "Clem",
+      "asset": "clem-idle"
+    },
+    {
+      "room": "R18",
+      "archive": "AR-18",
+      "role": "teng",
+      "section": "Équipage du Maginot",
+      "name": "Teng",
+      "asset": "teng-idle"
+    },
+    {
+      "room": "R19",
+      "archive": "AR-19",
+      "role": "petrovich",
+      "section": "Équipage du Maginot",
+      "name": "Petrovich",
+      "asset": "petrovich-idle"
+    },
+    {
+      "room": "R20",
+      "archive": "AR-20",
+      "role": "morrow",
+      "section": "Chambre de survie",
+      "name": "Morrow",
+      "asset": "morrow-idle"
+    },
+    {
+      "room": "R31",
+      "archive": "AR-31",
+      "role": "yutani",
+      "section": "Direction de Weyland-Yutani",
+      "name": "Yutani",
+      "asset": "yutani-idle"
+    },
+    {
+      "room": "R35",
+      "archive": "AR-35",
+      "role": "rashidi",
+      "section": "Équipe de secours",
+      "name": "Rashidi",
+      "asset": "rashidi-idle"
+    },
+    {
+      "room": "R57",
+      "archive": "AR-57",
+      "role": "tootles",
+      "section": "Dortoir des hybrides",
+      "name": "Tootles",
+      "asset": "tootles-idle"
+    },
+    {
+      "room": "R59",
+      "archive": "AR-59",
+      "role": "rahim",
+      "section": "Équipage du Maginot",
+      "name": "Rahim",
+      "asset": "rahim-idle"
+    },
+    {
+      "room": "R60",
+      "archive": "AR-60",
+      "role": "chibuzo",
+      "section": "Équipage du Maginot",
+      "name": "Chibuzo",
+      "asset": "chibuzo-idle"
+    },
+    {
+      "room": "R61",
+      "archive": "AR-61",
+      "role": "sullivan",
+      "section": "Équipage du Maginot",
+      "name": "Sullivan",
+      "asset": "sullivan-idle"
+    },
+    {
+      "room": "R63",
+      "archive": "AR-63",
+      "role": "zaveri",
+      "section": "Médecine de bord",
+      "name": "Dr. Zaveri",
+      "asset": "zaveri-idle"
+    },
+    {
+      "room": "R64",
+      "archive": "AR-64",
+      "role": "shmuel",
+      "section": "Machines du Maginot",
+      "name": "Shmuel",
+      "asset": "shmuel-idle"
+    },
+    {
+      "room": "R65",
+      "archive": "AR-65",
+      "role": "malachite",
+      "section": "Machines du Maginot",
+      "name": "Malachite",
+      "asset": "malachite-idle"
+    },
+    {
+      "room": "R68",
+      "archive": "AR-68",
+      "role": "atom",
+      "section": "Conseil de Boy Kavalier",
+      "name": "Atom Eins",
+      "asset": "atom-idle"
+    }
+  ],
+  "guidePlates": {
+    "xeno_maginot": "field-xeno-maginot",
+    "xeno_neverland": "field-xeno-neverland",
+    "eye_caged": "field-eye-caged",
+    "eye_host": "field-eye-host",
+    "facehugger": "facehugger-rest",
+    "fly": "fly-hover",
+    "tick": "species19-adult",
+    "orchid": "orchid-open"
+  },
+  "packaging": {
+    "javascriptModules": 27,
+    "totalPngs": 116,
+    "runtimeFiles": 145
+  },
+  "verification": {
+    "moduleTests": {
+      "command": "node --test --test-concurrency=1 modules/alien-earth/v12/tests/*.test.mjs",
+      "passed": 1287,
+      "failed": 0,
+      "skipped": 0
+    },
+    "english": {
+      "added": 13,
+      "revised": 20,
+      "source": "modules/alien-earth/v12/src/alien-earth-english-v12.js",
+      "sha256": "5cf53758186448c02a29fc35ace61919fef65c07e405e4c8c1a22a86c3f09154",
+      "postReviewTargetedTests": 10
+    },
+    "chromium": {
+      "script": "scripts/qa-earth-records-pass12-20261213.py",
+      "scope": "Module source en HTTP local. Les positions et les phases sont préparées par le harnais QA. Les décors au premier plan peuvent masquer une partie des spécimens.",
+      "languages": [
+        {
+          "language": "fr",
+          "archives": [
+            "AR-02",
+            "AR-06",
+            "AR-09",
+            "AR-10",
+            "AR-11",
+            "AR-12",
+            "AR-17",
+            "AR-18",
+            "AR-19",
+            "AR-20",
+            "AR-31",
+            "AR-35",
+            "AR-57",
+            "AR-59",
+            "AR-60",
+            "AR-61",
+            "AR-63",
+            "AR-64",
+            "AR-65",
+            "AR-68"
+          ],
+          "guide": [
+            "xeno_maginot",
+            "xeno_neverland",
+            "facehugger",
+            "tick",
+            "fly",
+            "eye_caged",
+            "eye_host",
+            "orchid"
+          ],
+          "reread": "AR-61"
+        },
+        {
+          "language": "en",
+          "archives": [
+            "AR-02",
+            "AR-06",
+            "AR-09",
+            "AR-10",
+            "AR-11",
+            "AR-12",
+            "AR-17",
+            "AR-18",
+            "AR-19",
+            "AR-20",
+            "AR-31",
+            "AR-35",
+            "AR-57",
+            "AR-59",
+            "AR-60",
+            "AR-61",
+            "AR-63",
+            "AR-64",
+            "AR-65",
+            "AR-68"
+          ],
+          "guide": [
+            "xeno_maginot",
+            "xeno_neverland",
+            "facehugger",
+            "tick",
+            "fly",
+            "eye_caged",
+            "eye_host",
+            "orchid"
+          ],
+          "reread": "AR-61"
+        }
+      ],
+      "poses": [
+        [
+          "R07",
+          "cooldown",
+          1,
+          "field-xeno-maginot"
+        ],
+        [
+          "R30",
+          "cooldown",
+          1,
+          "field-xeno-neverland"
+        ],
+        [
+          "R16",
+          "observing",
+          1,
+          "field-eye-caged"
+        ],
+        [
+          "R27",
+          "cooldown",
+          -1,
+          "field-eye-host"
+        ],
+        [
+          "R24",
+          "cooldown",
+          -1,
+          "facehugger-left"
+        ],
+        [
+          "R12",
+          "patrol",
+          -1,
+          "fly-left"
+        ],
+        [
+          "R26",
+          "windup",
+          1,
+          "orchid-opening"
+        ]
+      ],
+      "fallbacks": [
+        "sullivan-idle",
+        "field-xeno-maginot"
+      ],
+      "pageErrors": []
+    }
+  },
+  "preservation": {
+    "dataAndEngineByteIdentical": true,
+    "storageByteIdentical": true,
+    "newPhysicalActors": 0,
+    "playerProgressRequiredForReread": true,
+    "previousPngsPreserved": 108
+  },
+  "remaining": {
+    "partialPoseFamilies": [
+      "facehugger",
+      "fly",
+      "orchid",
+      "eye_caged",
+      "eye_host"
+    ],
+    "actorScope": "Les 20 portraits de bornes sont des renvois thématiques. Aucun personnage supplémentaire n’est placé sur le terrain.",
+    "sourceLimits": "Les tenues par scène, les mouvements complets, les visages et la géométrie métrique des décors restent à documenter.",
+    "screenExactCertification": false
+  }
+}

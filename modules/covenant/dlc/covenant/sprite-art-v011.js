@@ -195,8 +195,13 @@
       let key = o.kind;
       if (key === 'recordingscreen') key += (o.referenceIds || []).includes('ACOV-005') ? '-branson' : '-signal';
       const sprite = this.visual('prop', o.id) || this.visual('prop', key);
-      if (!sprite || sprite.entry.surfaceKind
-        && (o.kind !== sprite.entry.surfaceKind || o.solid !== false)) return super.prop(o);
+      // The survey shelter is the sole solid occurrence in these four
+      // families. Never replace another obstacle, or a changed collision box.
+      const shelterLog = o.id === 'surveyblind-v8-p10' && E.room.id === 'surveyblind';
+      if (!sprite || sprite.entry.surfaceKind && (
+        o.kind !== sprite.entry.surfaceKind || o.solid !== shelterLog ||
+        (shelterLog && (o.x !== 655 || o.z !== .5 || o.w !== 110 || o.h !== 40))
+      )) return super.prop(o);
       const p = this.propPoint(o), w = o.w, h = o.h;
       if (p.x < -w || p.x > this.W + w) return;
       this.c.save(); this.c.translate(p.x, p.y); this.c.scale(p.s, p.s);
@@ -210,7 +215,15 @@
       const b = sprite.entry.alphaBounds;
       const fit = Math.min(maxW / (b[2] - b[0]), maxH / (b[3] - b[1]));
       this.c.translate(0, ground);
-      this.drawPose(sprite, (b[3] - b[1]) * fit);
+      const height = (b[3] - b[1]) * fit;
+      this.drawPose(sprite, height);
+      if (shelterLog) {
+        // Two overlapping pieces of driftwood reach the exact top of the
+        // jumpable obstacle without stretching the original narrow silhouette.
+        this.c.translate(0, height - h);
+        this.c.scale(-1, 1);
+        this.drawPose(sprite, height);
+      }
       this.c.restore(); this.spriteDrawsV011.prop++;
     }
   }

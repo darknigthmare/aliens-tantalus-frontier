@@ -1015,9 +1015,10 @@ await flushDecodeFinalizers();
 // to detect an apparent visual change on the walking strip, even if a subsequent
 // opaque floor pass would have hidden it in the final frame.
 const backdropResults = [];
-const panoramaKinds = ['sand', 'camp', 'ruins', 'bridge', 'lift', 'hangar'];
+const newKinds = ['home', 'ship', 'armory', 'derelict', 'alien', 'ossuary', 'silica', 'hive', 'stairs', 'queen'];
+const panoramaKinds = [...newKinds, 'sand', 'camp', 'ruins', 'bridge', 'lift', 'hangar'];
 const backdropRooms = interiorRooms.concat(context.SoSData.rooms.filter(r => panoramaKinds.includes(r.kind)));
-assert.equal(backdropRooms.length, 34);
+assert.equal(backdropRooms.length, 50);
 for (const room of context.SoSData.rooms) {
   const applies = backdropRooms.some(r => r.id === room.id);
   const uses = roomResults.find(r => r.room === room.id).imageUses.filter(id => id.startsWith('backdrop/'));
@@ -1069,14 +1070,15 @@ const compatibilityAssetIds0_10_5 = [...armedGaitIds, 'devices/isolation-closed'
 previousEditionAssetIds.push(...compatibilityAssetIds0_10_5, 'terrain/medical', 'terrain/office');
 previousEditionAssetIds.push('terrain/decon', 'terrain/power', 'terrain/relay', 'terrain/workshop');
 previousEditionAssetIds.push(...['medical', 'office', 'decon', 'power', 'relay', 'workshop'].map(kind => 'backdrop/' + kind));
-const newAssetIds = panoramaKinds.map(kind => 'backdrop/' + kind);
+previousEditionAssetIds.push(...panoramaKinds.filter(kind => !newKinds.includes(kind)).map(kind => 'backdrop/' + kind));
+const newAssetIds = newKinds.map(kind => 'backdrop/' + kind);
 for (const id of previousEditionAssetIds) assert.ok(status.drawn[id] > 0, 'previous edition source remains observable: ' + id);
 for (const id of newAssetIds) assert.ok(status.drawn[id] > 0, 'new source actually reached drawImage: ' + id);
 const detailCounts = Object.fromEntries([...new Set(detailResults.map(r => r.kind))].map(kind => [kind, detailResults.filter(r => r.kind === kind).length]));
 const extensionCounts = Object.fromEntries([...new Set(extensionResults.map(r => r.group))].map(group => [group, extensionResults.filter(r => r.group === group).length]));
 const report = {
   schemaVersion: 5,
-  edition: '0.10.9',
+  edition: '0.10.10',
   engine: '@napi-rs/canvas', engineVersion: canvasVersion,
   browserJourney: false,
   explanation: 'Real Canvas pixels rendered from the original simulation and PNG adapter. Rooms, equipment, actor positions and diagnostic camera magnification are explicit fixtures. Six effects originate from native shoot/hurtEnemy actions. Device completion (apart from the explicit embark fixture), sensor deployment/shutdown/depletion/recovery and attachment destruction use the original native actions after stated setup. This is neither a keyboard journey nor a full campaign completion.',

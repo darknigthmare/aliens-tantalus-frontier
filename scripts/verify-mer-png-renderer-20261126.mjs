@@ -1515,6 +1515,17 @@ for (const [kind, [room]] of Object.entries(interiorRoomsByKind)) {
 }
 
 const panoramaRooms = {
+  home: ['s05'],
+  ship: ['s07', 's39'],
+  armory: ['s09'],
+  derelict: ['s19'],
+  alien: ['s20'],
+  ossuary: ['s23'],
+  silica: ['s26', 's27', 's29', 's44'],
+  hive: ['s28', 's32'],
+  stairs: ['s31', 's35'],
+  queen: ['s33'],
+
   'sand': [
     's01',
     's02',
@@ -1550,7 +1561,7 @@ function panoramaAssets() {
   }
   return assets;
 }
-test('fourteen panorama rooms use a single uniformly scaled background, with no repeating horizon', async () => {
+test('thirty panorama rooms use a single uniformly scaled background, with no repeating horizon', async () => {
   const f = boot({ assets: panoramaAssets() });
   await f.api.preload();
   for (const [kind, rooms] of Object.entries(panoramaRooms)) for (const room of rooms) {
@@ -1584,3 +1595,31 @@ for (const [kind, [room]] of Object.entries(panoramaRooms)) {
     }
   });
 }
+
+test('painted s11 and s22 keep the horizon visible and ground both frontal openings', async () => {
+  for (const [room, id] of [['s11', 'link-42-a'], ['s22', 'link-24-a']]) {
+    const assets = edition105Assets();
+    assets.backdrop = panoramaAssets().backdrop;
+    const f = boot({ assets });
+    await f.api.preload();
+    f.game.enter(room);
+    const door = f.game.room.doors.find(d => d.id === id);
+    const geometry = geometryRecorder(f);
+    const paintDoor = () => {
+      f.calls.length = 0; geometry.length = 0;
+      assertNoSimulationChange(f, () => f.renderer.door(door));
+      assert.ok(drawn(f).some(a => a.src === 'sprites/doors/' + door.portal.type + '.png'));
+      return geometry.filter(a => a.name === 'rect' && a.args[2] > 500);
+    };
+    assert.ok(paintDoor().length > 0, 'without any painted backdrop the full native wall stays');
+    assertNoSimulationChange(f, () => f.renderer.backdrop(0));
+    assert.equal(f.renderer.paintedBackdrop, room);
+    assert.equal(paintDoor().length, 0, 'a single bay leaves the scenery visible');
+    const threshold = f.renderer.pos(door.x, door.portal.apertureZ);
+    const bases = geometry.filter(a => a.name === 'path' && a.args[0].some(([, y]) => y === threshold.y));
+    assert.ok(bases.length >= 2);
+    f.assets.backdrop[f.game.room.kind].sceneScope = [];
+    assertNoSimulationChange(f, () => f.renderer.backdrop(0));
+    assert.ok(paintDoor().length > 0, 'no stale framing after a fallback');
+  }
+});

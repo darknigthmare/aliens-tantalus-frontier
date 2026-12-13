@@ -16,8 +16,10 @@
     "creatureProfiles": 8,
     "gameplayEquipmentEntries": 21,
     "visualEquipmentReferenceRows": 13,
-    "generatedImages": 108,
-    "completeRoomRasterBackgrounds": 70
+    "generatedImages": 116,
+    "completeRoomRasterBackgrounds": 70,
+    "archivePortraits": 20,
+    "organismGuidePlates": 8
   },
   "chapters": [
     {
@@ -10466,7 +10468,8 @@
         "C05"
       ],
       "screenExact": false,
-      "generatedAssetScope": "Catalogue/aperçu mains libres seulement; aucune apparition campagne avec ce PNG, car le pistolet WY reste imposé."
+      "generatedAssetScope": "Catalogue/aperçu mains libres seulement; aucune apparition campagne avec ce PNG, car le pistolet WY reste imposé.",
+      "archivePortrait": "AR-20"
     },
     {
       "id": "kirsh",
@@ -10483,7 +10486,8 @@
       "generatedAsset": "kirsh-idle",
       "talkRooms": [],
       "playableChapters": [],
-      "screenExact": false
+      "screenExact": false,
+      "archivePortrait": "AR-02"
     },
     {
       "id": "sylvia",
@@ -10541,7 +10545,8 @@
         "R21"
       ],
       "playableChapters": [],
-      "screenExact": false
+      "screenExact": false,
+      "archivePortrait": "AR-09"
     },
     {
       "id": "boy",
@@ -10578,7 +10583,8 @@
       "generatedAsset": "nibs-idle",
       "talkRooms": [],
       "playableChapters": [],
-      "screenExact": false
+      "screenExact": false,
+      "archivePortrait": "AR-10"
     },
     {
       "id": "smee",
@@ -10597,7 +10603,8 @@
       "playableChapters": [],
       "screenExact": false,
       "generatedAssetScope": "Catalogue natif seulement, aperçu explicite de la tenue grise du groupe officiel; aucun PNJ talk ni personnage joueur ajouté.",
-      "observedAppearance20261202": "Portrait FX: cheveux courts texturés, moustache et barbe courte. Costume de groupe D23; poches et bottes partiellement occultées."
+      "observedAppearance20261202": "Portrait FX: cheveux courts texturés, moustache et barbe courte. Costume de groupe D23; poches et bottes partiellement occultées.",
+      "archivePortrait": "AR-11"
     },
     {
       "id": "slightly",
@@ -10616,7 +10623,8 @@
       "playableChapters": [],
       "screenExact": false,
       "generatedAssetScope": "Catalogue natif seulement, aperçu explicite de la tenue grise du groupe officiel; aucun PNJ talk ni personnage joueur ajouté.",
-      "observedAppearance20261202": "Portrait FX: cheveux noirs avec raie latérale, sourcils épais, barbe légère. Costume de groupe D23."
+      "observedAppearance20261202": "Portrait FX: cheveux noirs avec raie latérale, sourcils épais, barbe légère. Costume de groupe D23.",
+      "archivePortrait": "AR-12"
     },
     {
       "id": "tootles",
@@ -10635,7 +10643,8 @@
       "playableChapters": [],
       "screenExact": false,
       "generatedAssetScope": "Catalogue natif seulement, aperçu explicite de la tenue grise du groupe officiel; aucun PNJ talk ni personnage joueur ajouté.",
-      "observedAppearance20261202": "Portrait FX: visage allongé, boucles sombres hautes. Costume de groupe D23."
+      "observedAppearance20261202": "Portrait FX: visage allongé, boucles sombres hautes. Costume de groupe D23.",
+      "archivePortrait": "AR-57"
     },
     {
       "id": "siberian",
@@ -10654,7 +10663,8 @@
       "playableChapters": [],
       "screenExact": false,
       "generatedAssetScope": "Catalogue natif seulement, aperçu adapté du portrait FX; aucune présence PNJ ni rôle jouable ajouté.",
-      "observedAppearance20261202FXPortraits": "Portrait FX: tresses bordeaux/magenta et casque de communication, veste de secours à sangles visibles. Les jambes ne sont pas documentées."
+      "observedAppearance20261202FXPortraits": "Portrait FX: tresses bordeaux/magenta et casque de communication, veste de secours à sangles visibles. Les jambes ne sont pas documentées.",
+      "archivePortrait": "AR-06"
     },
     {
       "id": "rashidi",
@@ -10673,7 +10683,8 @@
       "playableChapters": [],
       "screenExact": false,
       "generatedAssetScope": "Catalogue natif seulement, aperçu adapté du portrait FX; aucune présence PNJ ni rôle jouable ajouté.",
-      "observedAppearance20261202FXPortraits": "Portrait FX: cheveux sombres ondulés, barbe courte, petite boucle argentée et chaîne fine, débardeur gris; bas de tenue adapté."
+      "observedAppearance20261202FXPortraits": "Portrait FX: cheveux sombres ondulés, barbe courte, petite boucle argentée et chaîne fine, débardeur gris; bas de tenue adapté.",
+      "archivePortrait": "AR-35"
     },
     {
       "id": "atom",
@@ -10692,7 +10703,8 @@
       "playableChapters": [],
       "screenExact": false,
       "generatedAssetScope": "Catalogue natif seulement, aperçu adapté du portrait FX; aucune présence PNJ ni rôle jouable ajouté.",
-      "observedAppearance20261202FXPortraits": "Portrait FX: crâne chauve, visage rasé, costume marine, chemise blanche et cravate sombre; bas de tenue adapté."
+      "observedAppearance20261202FXPortraits": "Portrait FX: crâne chauve, visage rasé, costume marine, chemise blanche et cravate sombre; bas de tenue adapté.",
+      "archivePortrait": "AR-68"
     },
     {
       "id": "yutani",
@@ -10710,7 +10722,8 @@
       "talkRooms": [],
       "playableChapters": [],
       "screenExact": false,
-      "observedAppearance20261203FX": "Portrait FX : coiffure sculptée, fines boucles dorées, vêtement sombre texturé et large col blanc croisé."
+      "observedAppearance20261203FX": "Portrait FX : coiffure sculptée, fines boucles dorées, vêtement sombre texturé et large col blanc croisé.",
+      "archivePortrait": "AR-31"
     },
     {
       "id": "zaveri",
@@ -10728,7 +10741,8 @@
       "talkRooms": [],
       "playableChapters": [],
       "screenExact": false,
-      "observedAppearance20261203FX": "Photo FX épisode 5 : carré sombre, débardeur côtelé écru et ceinture noire ; pose sans outil adaptée."
+      "observedAppearance20261203FX": "Photo FX épisode 5 : carré sombre, débardeur côtelé écru et ceinture noire ; pose sans outil adaptée.",
+      "archivePortrait": "AR-63"
     },
     {
       "id": "rahim",
@@ -10746,7 +10760,8 @@
       "talkRooms": [],
       "playableChapters": [],
       "screenExact": false,
-      "observedAppearance20261203FX": "Photo FX épisode 5 : cheveux ondulés, barbe fournie, chemise olive à poches et tricot ajouré ; insignes simplifiés."
+      "observedAppearance20261203FX": "Photo FX épisode 5 : cheveux ondulés, barbe fournie, chemise olive à poches et tricot ajouré ; insignes simplifiés.",
+      "archivePortrait": "AR-59"
     },
     {
       "id": "chibuzo",
@@ -10763,7 +10778,8 @@
       "generatedAsset": "chibuzo-idle",
       "talkRooms": [],
       "playableChapters": [],
-      "screenExact": false
+      "screenExact": false,
+      "archivePortrait": "AR-60"
     },
     {
       "id": "shmuel",
@@ -10780,7 +10796,8 @@
       "generatedAsset": "shmuel-idle",
       "talkRooms": [],
       "playableChapters": [],
-      "screenExact": false
+      "screenExact": false,
+      "archivePortrait": "AR-64"
     },
     {
       "id": "malachite",
@@ -10797,7 +10814,8 @@
       "generatedAsset": "malachite-idle",
       "talkRooms": [],
       "playableChapters": [],
-      "screenExact": false
+      "screenExact": false,
+      "archivePortrait": "AR-65"
     },
     {
       "id": "clem",
@@ -10815,7 +10833,8 @@
       "talkRooms": [],
       "playableChapters": [],
       "screenExact": false,
-      "observedAppearancePass5FX": "Photo FX épisode5 : cheveux sombres séparés, chemise grège à manches retroussées et gilet olive à poches ; écussons simplifiés."
+      "observedAppearancePass5FX": "Photo FX épisode5 : cheveux sombres séparés, chemise grège à manches retroussées et gilet olive à poches ; écussons simplifiés.",
+      "archivePortrait": "AR-17"
     },
     {
       "id": "petrovich",
@@ -10832,7 +10851,8 @@
       "generatedAsset": "petrovich-idle",
       "talkRooms": [],
       "playableChapters": [],
-      "screenExact": false
+      "screenExact": false,
+      "archivePortrait": "AR-19"
     },
     {
       "id": "teng",
@@ -10850,7 +10870,8 @@
       "talkRooms": [],
       "playableChapters": [],
       "screenExact": false,
-      "observedAppearancePass5FX": "Photo FX épisode5 : crâne chauve, veste marine à col brun et sous-col clair ; coupe frontale et poches adaptées."
+      "observedAppearancePass5FX": "Photo FX épisode5 : crâne chauve, veste marine à col brun et sous-col clair ; coupe frontale et poches adaptées.",
+      "archivePortrait": "AR-18"
     },
     {
       "id": "sullivan",
@@ -10864,10 +10885,11 @@
       "note": "Équipage du Maginot ; profil visuel provisoire.",
       "source": "EP05_SPACES",
       "status": "silhouette sourcée mais stylisée ; variantes de scène incomplètes",
-      "generatedAsset": null,
+      "generatedAsset": "sullivan-idle",
       "talkRooms": [],
       "playableChapters": [],
-      "screenExact": false
+      "screenExact": false,
+      "archivePortrait": "AR-61"
     }
   ],
   "playable": [
@@ -10967,7 +10989,9 @@
       "source": "WETA_INTERVIEW",
       "status": "CANON + COMPORTEMENT LUDIQUE ADAPTÉ",
       "placements": 4,
-      "generatedAsset": null
+      "generatedAsset": "field-xeno-maginot",
+      "guidePlate": "field-xeno-maginot",
+      "generationScope": "Codex et récupération vers la droite de EN-07, EN-10, EN-18 et EN-20."
     },
     {
       "id": "xeno_neverland",
@@ -10978,7 +11002,9 @@
       "source": "WETA_INTERVIEW",
       "status": "CANON + COMPORTEMENT LUDIQUE ADAPTÉ",
       "placements": 1,
-      "generatedAsset": null
+      "generatedAsset": "field-xeno-neverland",
+      "guidePlate": "field-xeno-neverland",
+      "generationScope": "Codex et récupération vers la droite de EN-30."
     },
     {
       "id": "facehugger",
@@ -10989,8 +11015,12 @@
       "source": "EP06",
       "status": "CANON + RISQUE ABSTRAIT POUR LE JEU",
       "placements": 8,
-      "generatedAsset": "facehugger-rest",
-      "generationScope": "PASS8 single prepared poses on exact existing encounter IDs only; no complete animation or opposite-side certification."
+      "generatedAsset": [
+        "facehugger-rest",
+        "facehugger-left"
+      ],
+      "generationScope": "Récupération vers la gauche de cinq rencontres hors conduits.",
+      "guidePlate": "facehugger-rest"
     },
     {
       "id": "tick",
@@ -11001,7 +11031,8 @@
       "source": "WETA_CREATURES",
       "status": "CANON + ZONE DE DANGER ADAPTÉE",
       "placements": 11,
-      "generatedAsset": "species19-adult"
+      "generatedAsset": "species19-adult",
+      "guidePlate": "species19-adult"
     },
     {
       "id": "fly",
@@ -11012,8 +11043,12 @@
       "source": "WETA_INTERVIEW",
       "status": "CANON + BALISTIQUE ADAPTÉE",
       "placements": 8,
-      "generatedAsset": "fly-hover",
-      "generationScope": "PASS8 single prepared poses on exact existing encounter IDs only; no complete animation or opposite-side certification."
+      "generatedAsset": [
+        "fly-hover",
+        "fly-left"
+      ],
+      "generationScope": "Vue gauche, ailes hautes, des huit rencontres admises. Le vol est une pose fixe.",
+      "guidePlate": "fly-hover"
     },
     {
       "id": "eye_caged",
@@ -11024,7 +11059,9 @@
       "source": "WETA_CREATURES",
       "status": "RENCONTRE D’OBSERVATION",
       "placements": 1,
-      "generatedAsset": null
+      "generatedAsset": "field-eye-caged",
+      "guidePlate": "field-eye-caged",
+      "generationScope": "Codex et observation immobile de l’hôte ovin EN-16."
     },
     {
       "id": "eye_host",
@@ -11035,7 +11072,9 @@
       "source": "EP08",
       "status": "CANON + HÔTE SIMPLIFIÉ",
       "placements": 1,
-      "generatedAsset": null
+      "generatedAsset": "field-eye-host",
+      "guidePlate": "field-eye-host",
+      "generationScope": "Codex et récupération vers la gauche de l’hôte humanoïde EN-27. Silhouette abstraite du jeu."
     },
     {
       "id": "orchid",
@@ -11048,9 +11087,11 @@
       "placements": 2,
       "generatedAsset": [
         "orchid-closed",
+        "orchid-opening",
         "orchid-open"
       ],
-      "generationScope": "PASS8 single prepared poses on exact existing encounter IDs only; no complete animation or opposite-side certification."
+      "generationScope": "Début de l’ouverture des spécimens EN-26 et EN-45, entre les poses fermée et ouverte.",
+      "guidePlate": "orchid-open"
     }
   ],
   "props": [
@@ -12196,7 +12237,7 @@
       "id": "species19-adult",
       "path": "modules/alien-earth/v12/assets/raster-v12/species19-adult.png",
       "kind": "creature",
-      "useSurface": "world",
+      "useSurface": "world+codex",
       "scope": "Profil tick adulte uniquement. Une pose ; animation non générée."
     },
     {
@@ -12252,22 +12293,25 @@
       "id": "kirsh-idle",
       "path": "modules/alien-earth/v12/assets/raster-v12/kirsh-idle.png",
       "kind": "character",
-      "useSurface": "catalogue",
-      "scope": "Catalogue et sélecteur idle sain sans arme. Aucune tâche talk ne fait apparaître ce sprite comme PNJ dans la campagne actuelle."
+      "useSurface": "catalogue+terminal+archive",
+      "scope": "Catalogue, borne et relecture de AR-02. Aucune nouvelle présence physique.",
+      "priorScope": "Catalogue et sélecteur idle sain sans arme. Aucune tâche talk ne fait apparaître ce sprite comme PNJ dans la campagne actuelle."
     },
     {
       "id": "curly-idle",
       "path": "modules/alien-earth/v12/assets/raster-v12/curly-idle.png",
       "kind": "character",
-      "useSurface": "catalogue",
-      "scope": "Catalogue C03/index2, idle mains libres. La tâche talk existante est en R21/C06 : ce costume C03 ne la remplace pas."
+      "useSurface": "catalogue+terminal+archive",
+      "scope": "Catalogue, borne et relecture de AR-09. Aucune nouvelle présence physique.",
+      "priorScope": "Catalogue C03/index2, idle mains libres. La tâche talk existante est en R21/C06 : ce costume C03 ne la remplace pas."
     },
     {
       "id": "nibs-idle",
       "path": "modules/alien-earth/v12/assets/raster-v12/nibs-idle.png",
       "kind": "character",
-      "useSurface": "catalogue",
-      "scope": "Catalogue C03/index2, idle mains libres. Aucun PNJ talk ou survivant Nibs présent dans les données actuelles."
+      "useSurface": "catalogue+terminal+archive",
+      "scope": "Catalogue, borne et relecture de AR-10. Aucune nouvelle présence physique.",
+      "priorScope": "Catalogue C03/index2, idle mains libres. Aucun PNJ talk ou survivant Nibs présent dans les données actuelles."
     },
     {
       "id": "zoo-wall-light",
@@ -12312,14 +12356,16 @@
         438,
         1508
       ],
-      "scope": "Catalogue/aperçu mains libres C05 seulement : le pistolet WY imposé en campagne conserve le rendu animé.",
+      "scope": "Catalogue, borne et relecture de AR-20. Aucune nouvelle présence physique.",
       "screenExact": false,
       "animationFrames": 1,
       "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
       "sourcePixelsModifiedAfterGeneration": false,
       "runtimeHookState": "implemented-in-this-revision",
       "sourceLimit": "Portrait only: lower body and standing pose adapted.",
-      "costumeChapter": 4
+      "costumeChapter": 4,
+      "priorScope": "Catalogue/aperçu mains libres C05 seulement : le pistolet WY imposé en campagne conserve le rendu animé.",
+      "useSurface": "catalogue+terminal+archive"
     },
     {
       "id": "sylvia-idle",
@@ -12406,7 +12452,7 @@
         443,
         1501
       ],
-      "scope": "Catalogue natif seulement, aperçu explicite de la tenue grise du groupe officiel; aucun PNJ talk ni personnage joueur ajouté.",
+      "scope": "Catalogue, borne et relecture de AR-11. Aucune nouvelle présence physique.",
       "screenExact": false,
       "animationFrames": 1,
       "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
@@ -12415,7 +12461,9 @@
       "sourceLimit": "Portrait identity and group uniform documented; standing side view, occluded pockets/back, boot detail and fine seams adapted.",
       "costumeChapter": 2,
       "catalogueOnly": true,
-      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
+      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds.",
+      "priorScope": "Catalogue natif seulement, aperçu explicite de la tenue grise du groupe officiel; aucun PNJ talk ni personnage joueur ajouté.",
+      "useSurface": "catalogue+terminal+archive"
     },
     {
       "id": "slightly-idle",
@@ -12440,7 +12488,7 @@
         396,
         1467
       ],
-      "scope": "Catalogue natif seulement, aperçu explicite de la tenue grise du groupe officiel; aucun PNJ talk ni personnage joueur ajouté.",
+      "scope": "Catalogue, borne et relecture de AR-12. Aucune nouvelle présence physique.",
       "screenExact": false,
       "animationFrames": 1,
       "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
@@ -12449,7 +12497,9 @@
       "sourceLimit": "Portrait identity and group uniform documented; standing side view, occluded pockets/back, boot detail and fine seams adapted.",
       "costumeChapter": 2,
       "catalogueOnly": true,
-      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
+      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds.",
+      "priorScope": "Catalogue natif seulement, aperçu explicite de la tenue grise du groupe officiel; aucun PNJ talk ni personnage joueur ajouté.",
+      "useSurface": "catalogue+terminal+archive"
     },
     {
       "id": "tootles-idle",
@@ -12474,7 +12524,7 @@
         402,
         1493
       ],
-      "scope": "Catalogue natif seulement, aperçu explicite de la tenue grise du groupe officiel; aucun PNJ talk ni personnage joueur ajouté.",
+      "scope": "Catalogue, borne et relecture de AR-57. Aucune nouvelle présence physique.",
       "screenExact": false,
       "animationFrames": 1,
       "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
@@ -12483,7 +12533,9 @@
       "sourceLimit": "Portrait identity and group uniform documented; standing side view, occluded pockets/back, boot detail and fine seams adapted.",
       "costumeChapter": 2,
       "catalogueOnly": true,
-      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
+      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds.",
+      "priorScope": "Catalogue natif seulement, aperçu explicite de la tenue grise du groupe officiel; aucun PNJ talk ni personnage joueur ajouté.",
+      "useSurface": "catalogue+terminal+archive"
     },
     {
       "id": "siberian-idle",
@@ -12507,7 +12559,7 @@
         433,
         1505
       ],
-      "scope": "Catalogue natif seulement, aperçu adapté du portrait FX; aucune présence PNJ ni rôle jouable ajouté.",
+      "scope": "Catalogue, borne et relecture de AR-06. Aucune nouvelle présence physique.",
       "screenExact": false,
       "animationFrames": 1,
       "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
@@ -12517,7 +12569,9 @@
       "costumeSource": "fx-portrait",
       "catalogueOnly": true,
       "fullBodyReferenceAvailable": false,
-      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
+      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds.",
+      "priorScope": "Catalogue natif seulement, aperçu adapté du portrait FX; aucune présence PNJ ni rôle jouable ajouté.",
+      "useSurface": "catalogue+terminal+archive"
     },
     {
       "id": "rashidi-idle",
@@ -12541,7 +12595,7 @@
         438,
         1519
       ],
-      "scope": "Catalogue natif seulement, aperçu adapté du portrait FX; aucune présence PNJ ni rôle jouable ajouté.",
+      "scope": "Catalogue, borne et relecture de AR-35. Aucune nouvelle présence physique.",
       "screenExact": false,
       "animationFrames": 1,
       "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
@@ -12551,7 +12605,9 @@
       "costumeSource": "fx-portrait",
       "catalogueOnly": true,
       "fullBodyReferenceAvailable": false,
-      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
+      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds.",
+      "priorScope": "Catalogue natif seulement, aperçu adapté du portrait FX; aucune présence PNJ ni rôle jouable ajouté.",
+      "useSurface": "catalogue+terminal+archive"
     },
     {
       "id": "atom-idle",
@@ -12575,7 +12631,7 @@
         425,
         1508
       ],
-      "scope": "Catalogue natif seulement, aperçu adapté du portrait FX; aucune présence PNJ ni rôle jouable ajouté.",
+      "scope": "Catalogue, borne et relecture de AR-68. Aucune nouvelle présence physique.",
       "screenExact": false,
       "animationFrames": 1,
       "alphaBoundsMeasurement": "Alpha >=128 bounds measured from final original PNG; XYWH; no pixel edit.",
@@ -12585,7 +12641,9 @@
       "costumeSource": "fx-portrait",
       "catalogueOnly": true,
       "fullBodyReferenceAvailable": false,
-      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds."
+      "alphaLimit": "Original native alpha retains a subtle edge halo, potentially visible on light backgrounds.",
+      "priorScope": "Catalogue natif seulement, aperçu adapté du portrait FX; aucune présence PNJ ni rôle jouable ajouté.",
+      "useSurface": "catalogue+terminal+archive"
     },
     {
       "id": "yutani-idle",
@@ -12609,7 +12667,7 @@
         399,
         1512
       ],
-      "scope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "scope": "Catalogue, borne et relecture de AR-31. Aucune nouvelle présence physique.",
       "screenExact": false,
       "animationFrames": 1,
       "alphaBoundsMeasurement": "Alpha >=128 measured from final original PNG; XYWH; no pixel edit.",
@@ -12619,7 +12677,9 @@
       "costumeSource": "fx-portrait",
       "catalogueOnly": true,
       "fullBodyReferenceAvailable": false,
-      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds."
+      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds.",
+      "priorScope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "useSurface": "catalogue+terminal+archive"
     },
     {
       "id": "zaveri-idle",
@@ -12643,7 +12703,7 @@
         401,
         1502
       ],
-      "scope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "scope": "Catalogue, borne et relecture de AR-63. Aucune nouvelle présence physique.",
       "screenExact": false,
       "animationFrames": 1,
       "alphaBoundsMeasurement": "Alpha >=128 measured from final original PNG; XYWH; no pixel edit.",
@@ -12653,7 +12713,9 @@
       "costumeSource": "fx-episode5",
       "catalogueOnly": true,
       "fullBodyReferenceAvailable": false,
-      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds."
+      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds.",
+      "priorScope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "useSurface": "catalogue+terminal+archive"
     },
     {
       "id": "rahim-idle",
@@ -12677,7 +12739,7 @@
         465,
         1521
       ],
-      "scope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "scope": "Catalogue, borne et relecture de AR-59. Aucune nouvelle présence physique.",
       "screenExact": false,
       "animationFrames": 1,
       "alphaBoundsMeasurement": "Alpha >=128 measured from final original PNG; XYWH; no pixel edit.",
@@ -12687,7 +12749,9 @@
       "costumeSource": "fx-episode5",
       "catalogueOnly": true,
       "fullBodyReferenceAvailable": false,
-      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds."
+      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds.",
+      "priorScope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "useSurface": "catalogue+terminal+archive"
     },
     {
       "id": "clem-idle",
@@ -12711,7 +12775,7 @@
         457,
         1508
       ],
-      "scope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "scope": "Catalogue, borne et relecture de AR-17. Aucune nouvelle présence physique.",
       "screenExact": false,
       "animationFrames": 1,
       "alphaBoundsMeasurement": "Alpha >=128 measured from final original PNG; XYWH; no pixel edit.",
@@ -12721,7 +12785,9 @@
       "costumeSource": "fx-episode5",
       "catalogueOnly": true,
       "fullBodyReferenceAvailable": false,
-      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds."
+      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds.",
+      "priorScope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "useSurface": "catalogue+terminal+archive"
     },
     {
       "id": "teng-idle",
@@ -12745,7 +12811,7 @@
         451,
         1509
       ],
-      "scope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "scope": "Catalogue, borne et relecture de AR-18. Aucune nouvelle présence physique.",
       "screenExact": false,
       "animationFrames": 1,
       "alphaBoundsMeasurement": "Alpha >=128 measured from final original PNG; XYWH; no pixel edit.",
@@ -12755,7 +12821,9 @@
       "costumeSource": "fx-episode5",
       "catalogueOnly": true,
       "fullBodyReferenceAvailable": false,
-      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds."
+      "alphaLimit": "Original faint alpha halo retained without editing; can remain visible on contrasting backgrounds.",
+      "priorScope": "Catalogue natif seulement. Aucun acteur, dialogue, outil ou présence de monde ajouté.",
+      "useSurface": "catalogue+terminal+archive"
     },
     {
       "id": "chibuzo-idle",
@@ -12779,7 +12847,7 @@
         429,
         1505
       ],
-      "scope": "Catalogue natif seulement. Aucun acteur ni dialogue ajouté.",
+      "scope": "Catalogue, borne et relecture de AR-60. Aucune nouvelle présence physique.",
       "screenExact": false,
       "animationFrames": 1,
       "alphaBoundsMeasurement": "Alpha >=128; XYWH; original pixels unchanged.",
@@ -12789,7 +12857,9 @@
       "costumeSource": "fx-episode5",
       "catalogueOnly": true,
       "fullBodyReferenceAvailable": false,
-      "alphaLimit": "Original faint alpha halo retained without editing; visible on contrasting backgrounds."
+      "alphaLimit": "Original faint alpha halo retained without editing; visible on contrasting backgrounds.",
+      "priorScope": "Catalogue natif seulement. Aucun acteur ni dialogue ajouté.",
+      "useSurface": "catalogue+terminal+archive"
     },
     {
       "id": "malachite-idle",
@@ -12813,7 +12883,7 @@
         435,
         1508
       ],
-      "scope": "Catalogue natif seulement. Aucun acteur ni dialogue ajouté.",
+      "scope": "Catalogue, borne et relecture de AR-65. Aucune nouvelle présence physique.",
       "screenExact": false,
       "animationFrames": 1,
       "alphaBoundsMeasurement": "Alpha >=128; XYWH; original pixels unchanged.",
@@ -12823,7 +12893,9 @@
       "costumeSource": "fx-episode5",
       "catalogueOnly": true,
       "fullBodyReferenceAvailable": false,
-      "alphaLimit": "Original faint alpha halo retained without editing; visible on contrasting backgrounds."
+      "alphaLimit": "Original faint alpha halo retained without editing; visible on contrasting backgrounds.",
+      "priorScope": "Catalogue natif seulement. Aucun acteur ni dialogue ajouté.",
+      "useSurface": "catalogue+terminal+archive"
     },
     {
       "id": "shmuel-idle",
@@ -12847,7 +12919,7 @@
         465,
         1515
       ],
-      "scope": "Catalogue natif seulement. Aucun acteur ni dialogue ajouté.",
+      "scope": "Catalogue, borne et relecture de AR-64. Aucune nouvelle présence physique.",
       "screenExact": false,
       "animationFrames": 1,
       "alphaBoundsMeasurement": "Alpha >=128; XYWH; original pixels unchanged.",
@@ -12857,7 +12929,9 @@
       "costumeSource": "fx-episode5",
       "catalogueOnly": true,
       "fullBodyReferenceAvailable": false,
-      "alphaLimit": "Original faint alpha halo retained without editing; visible on contrasting backgrounds."
+      "alphaLimit": "Original faint alpha halo retained without editing; visible on contrasting backgrounds.",
+      "priorScope": "Catalogue natif seulement. Aucun acteur ni dialogue ajouté.",
+      "useSurface": "catalogue+terminal+archive"
     },
     {
       "id": "petrovich-idle",
@@ -12881,7 +12955,7 @@
         446,
         1512
       ],
-      "scope": "Catalogue natif seulement. Aucun acteur ni dialogue ajouté.",
+      "scope": "Catalogue, borne et relecture de AR-19. Aucune nouvelle présence physique.",
       "screenExact": false,
       "animationFrames": 1,
       "alphaBoundsMeasurement": "Alpha >=128; XYWH; original pixels unchanged.",
@@ -12895,7 +12969,9 @@
       "alphaRange": [
         0,
         254
-      ]
+      ],
+      "priorScope": "Catalogue natif seulement. Aucun acteur ni dialogue ajouté.",
+      "useSurface": "catalogue+terminal+archive"
     },
     {
       "id": "curly-neverland-idle",
@@ -12955,14 +13031,14 @@
       "id": "facehugger-rest",
       "path": "modules/alien-earth/v12/assets/raster-v12/facehugger-rest.png",
       "kind": "creature",
-      "useSurface": "world",
+      "useSurface": "world+codex",
       "scope": "Five exact non-duct encounter IDs only, native cooldown and right-facing recovery; all other modes/sides keep original native art. One pose; no gait or opposite-side image."
     },
     {
       "id": "fly-hover",
       "path": "modules/alien-earth/v12/assets/raster-v12/fly-hover.png",
       "kind": "creature",
-      "useSurface": "world",
+      "useSurface": "world+codex",
       "scope": "Eight exact authored fly encounter IDs only, right-facing original in patrol/investigate/hunt/windup/cooldown; single pose with native bob/shadow, never mirrored. Left-facing, wing motion/jet/sides remain native, no full animation."
     },
     {
@@ -12976,7 +13052,7 @@
       "id": "orchid-open",
       "path": "modules/alien-earth/v12/assets/raster-v12/orchid-open.png",
       "kind": "creature",
-      "useSurface": "world",
+      "useSurface": "world+codex",
       "scope": "EN-26/EN-45 only in windup/cooldown; single open pod original, no mirror, original ceiling stem and 68-unit cooldown shift retained."
     },
     {
@@ -13468,6 +13544,62 @@
       "kind": "room-background",
       "useSurface": "world",
       "scope": "R70 • Laboratoire sécurisé · salle des œufs. Vue latérale originale, sol projeté sur le plan natif."
+    },
+    {
+      "id": "sullivan-idle",
+      "path": "modules/alien-earth/v12/assets/raster-v12/sullivan-idle.png",
+      "kind": "character",
+      "useSurface": "catalogue+terminal+archive",
+      "scope": "Registre et borne de AR-61. Visage et tenue provisoires d’après le dessin du jeu."
+    },
+    {
+      "id": "field-xeno-maginot",
+      "path": "modules/alien-earth/v12/assets/raster-v12/field-xeno-maginot.png",
+      "kind": "creature",
+      "useSurface": "world+codex",
+      "scope": "Codex et récupération vers la droite de EN-07, EN-10, EN-18 et EN-20."
+    },
+    {
+      "id": "field-xeno-neverland",
+      "path": "modules/alien-earth/v12/assets/raster-v12/field-xeno-neverland.png",
+      "kind": "creature",
+      "useSurface": "world+codex",
+      "scope": "Codex et récupération vers la droite de EN-30."
+    },
+    {
+      "id": "field-eye-caged",
+      "path": "modules/alien-earth/v12/assets/raster-v12/field-eye-caged.png",
+      "kind": "creature",
+      "useSurface": "world+codex",
+      "scope": "Codex et observation immobile de l’hôte ovin EN-16."
+    },
+    {
+      "id": "field-eye-host",
+      "path": "modules/alien-earth/v12/assets/raster-v12/field-eye-host.png",
+      "kind": "creature",
+      "useSurface": "world+codex",
+      "scope": "Codex et récupération vers la gauche de l’hôte humanoïde EN-27. Silhouette abstraite du jeu."
+    },
+    {
+      "id": "facehugger-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/facehugger-left.png",
+      "kind": "creature",
+      "useSurface": "world",
+      "scope": "Récupération vers la gauche de cinq rencontres hors conduits."
+    },
+    {
+      "id": "fly-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/fly-left.png",
+      "kind": "creature",
+      "useSurface": "world",
+      "scope": "Vue gauche, ailes hautes, des huit rencontres admises. Le vol est une pose fixe."
+    },
+    {
+      "id": "orchid-opening",
+      "path": "modules/alien-earth/v12/assets/raster-v12/orchid-opening.png",
+      "kind": "creature",
+      "useSurface": "world",
+      "scope": "Début de l’ouverture des spécimens EN-26 et EN-45, entre les poses fermée et ouverte."
     }
   ],
   "sourcesAsRecordedInV11": [
@@ -13819,38 +13951,11 @@
     }
   ],
   "remaining": {
-    "humansWithoutIndividualPNG": [
-      "sullivan"
-    ],
-    "creatureProfilesWithoutNewPNG": [
-      "xeno_maginot",
-      "xeno_neverland",
-      "eye_caged",
-      "eye_host"
-    ],
+    "humansWithoutIndividualPNG": [],
+    "creatureProfilesWithoutNewPNG": [],
     "allCharacterAnimationSets": "incomplete; one still per generated character",
     "allSceneCostumeVariants": "incomplete",
-    "gameWorldUseMissingForGeneratedCharacters": [
-      "kirsh-idle",
-      "curly-idle",
-      "nibs-idle",
-      "morrow-idle",
-      "smee-idle",
-      "slightly-idle",
-      "tootles-idle",
-      "siberian-idle",
-      "rashidi-idle",
-      "atom-idle",
-      "yutani-idle",
-      "zaveri-idle",
-      "rahim-idle",
-      "clem-idle",
-      "teng-idle",
-      "chibuzo-idle",
-      "malachite-idle",
-      "shmuel-idle",
-      "petrovich-idle"
-    ],
+    "gameWorldUseMissingForGeneratedCharacters": [],
     "roomMetricBlueprints": "not obtained",
     "completeRoomRasterBackgrounds": 70,
     "vehicleExteriorSprites": 0,
@@ -13864,13 +13969,35 @@
       "Architecture extérieure complète de New Siam/Neverland à l’échelle réelle et continuité 3D entre tous les intérieurs."
     ],
     "newCreaturePoseGaps": {
-      "facehugger": "Three duct encounters, all non-recovery modes, opposite side, complete gait/jump",
-      "fly": "All actual wingbeat/flight/attack cycles, inflated/projecting variant, opposite views",
-      "orchid": "Transition frames, reverse/depth views, complete native attack cycle and final-screen metric match",
-      "eye_caged": "Actual sheep host reference required; a free eye parasite is not this host",
-      "eye_host": "Actual human host variant required; healthy Arthur still is not this infected encounter"
+      "facehugger": "Conduits, cycles complets de marche et de saut. Les deux profils de récupération sont intégrés hors conduits.",
+      "fly": "Cycles de battement et autres volumes. Deux poses distinctes selon le côté.",
+      "orchid": "Vues inverses, profondeur et cycle complet. Une pose intermédiaire est intégrée.",
+      "eye_caged": "Référence filmée et mouvements fins de l’hôte ovin. Étude immobile adaptée au dessin du jeu.",
+      "eye_host": "Référence filmée et marche de l’hôte. Étude de récupération adaptée au dessin du jeu."
     },
-    "roomsWithoutCompleteRasterBackground": []
+    "roomsWithoutCompleteRasterBackground": [],
+    "portraitsOnTerminalsWithoutAdditionalPhysicalActor": [
+      "kirsh-idle",
+      "siberian-idle",
+      "curly-idle",
+      "nibs-idle",
+      "smee-idle",
+      "slightly-idle",
+      "clem-idle",
+      "teng-idle",
+      "petrovich-idle",
+      "morrow-idle",
+      "yutani-idle",
+      "rashidi-idle",
+      "tootles-idle",
+      "rahim-idle",
+      "chibuzo-idle",
+      "sullivan-idle",
+      "zaveri-idle",
+      "shmuel-idle",
+      "malachite-idle",
+      "atom-idle"
+    ]
   },
   "pass8_20261210": {
     "newOriginalPngs": 4,
@@ -13973,5 +14100,184 @@
     ],
     "remainingRoomCount": 0,
     "screenExact": false
+  },
+  "pass12_20261213": {
+    "newOriginalPngs": 8,
+    "existingMechanicsChanged": false,
+    "schemaChanged": false,
+    "screenExact": false,
+    "archivePortraits": [
+      {
+        "room": "R02",
+        "archive": "AR-02",
+        "role": "kirsh",
+        "section": "Encadrement des hybrides",
+        "name": "Kirsh",
+        "asset": "kirsh-idle"
+      },
+      {
+        "room": "R06",
+        "archive": "AR-06",
+        "role": "siberian",
+        "section": "Équipe de Prodigy",
+        "name": "Siberian",
+        "asset": "siberian-idle"
+      },
+      {
+        "room": "R09",
+        "archive": "AR-09",
+        "role": "curly",
+        "section": "Groupe de secours",
+        "name": "Curly",
+        "asset": "curly-idle"
+      },
+      {
+        "room": "R10",
+        "archive": "AR-10",
+        "role": "nibs",
+        "section": "Groupe de secours",
+        "name": "Nibs",
+        "asset": "nibs-idle"
+      },
+      {
+        "room": "R11",
+        "archive": "AR-11",
+        "role": "smee",
+        "section": "Groupe de secours",
+        "name": "Smee",
+        "asset": "smee-idle"
+      },
+      {
+        "room": "R12",
+        "archive": "AR-12",
+        "role": "slightly",
+        "section": "Groupe de secours",
+        "name": "Slightly",
+        "asset": "slightly-idle"
+      },
+      {
+        "room": "R17",
+        "archive": "AR-17",
+        "role": "clem",
+        "section": "Équipage du Maginot",
+        "name": "Clem",
+        "asset": "clem-idle"
+      },
+      {
+        "room": "R18",
+        "archive": "AR-18",
+        "role": "teng",
+        "section": "Équipage du Maginot",
+        "name": "Teng",
+        "asset": "teng-idle"
+      },
+      {
+        "room": "R19",
+        "archive": "AR-19",
+        "role": "petrovich",
+        "section": "Équipage du Maginot",
+        "name": "Petrovich",
+        "asset": "petrovich-idle"
+      },
+      {
+        "room": "R20",
+        "archive": "AR-20",
+        "role": "morrow",
+        "section": "Chambre de survie",
+        "name": "Morrow",
+        "asset": "morrow-idle"
+      },
+      {
+        "room": "R31",
+        "archive": "AR-31",
+        "role": "yutani",
+        "section": "Direction de Weyland-Yutani",
+        "name": "Yutani",
+        "asset": "yutani-idle"
+      },
+      {
+        "room": "R35",
+        "archive": "AR-35",
+        "role": "rashidi",
+        "section": "Équipe de secours",
+        "name": "Rashidi",
+        "asset": "rashidi-idle"
+      },
+      {
+        "room": "R57",
+        "archive": "AR-57",
+        "role": "tootles",
+        "section": "Dortoir des hybrides",
+        "name": "Tootles",
+        "asset": "tootles-idle"
+      },
+      {
+        "room": "R59",
+        "archive": "AR-59",
+        "role": "rahim",
+        "section": "Équipage du Maginot",
+        "name": "Rahim",
+        "asset": "rahim-idle"
+      },
+      {
+        "room": "R60",
+        "archive": "AR-60",
+        "role": "chibuzo",
+        "section": "Équipage du Maginot",
+        "name": "Chibuzo",
+        "asset": "chibuzo-idle"
+      },
+      {
+        "room": "R61",
+        "archive": "AR-61",
+        "role": "sullivan",
+        "section": "Équipage du Maginot",
+        "name": "Sullivan",
+        "asset": "sullivan-idle"
+      },
+      {
+        "room": "R63",
+        "archive": "AR-63",
+        "role": "zaveri",
+        "section": "Médecine de bord",
+        "name": "Dr. Zaveri",
+        "asset": "zaveri-idle"
+      },
+      {
+        "room": "R64",
+        "archive": "AR-64",
+        "role": "shmuel",
+        "section": "Machines du Maginot",
+        "name": "Shmuel",
+        "asset": "shmuel-idle"
+      },
+      {
+        "room": "R65",
+        "archive": "AR-65",
+        "role": "malachite",
+        "section": "Machines du Maginot",
+        "name": "Malachite",
+        "asset": "malachite-idle"
+      },
+      {
+        "room": "R68",
+        "archive": "AR-68",
+        "role": "atom",
+        "section": "Conseil de Boy Kavalier",
+        "name": "Atom Eins",
+        "asset": "atom-idle"
+      }
+    ],
+    "organismGuidePlates": {
+      "xeno_maginot": "field-xeno-maginot",
+      "xeno_neverland": "field-xeno-neverland",
+      "eye_caged": "field-eye-caged",
+      "eye_host": "field-eye-host",
+      "facehugger": "facehugger-rest",
+      "fly": "fly-hover",
+      "tick": "species19-adult",
+      "orchid": "orchid-open"
+    },
+    "scope": "Les 20 bornes affichent des portraits associés au thème du document. Aucun PNJ supplémentaire."
   }
 }

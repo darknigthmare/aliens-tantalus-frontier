@@ -10,6 +10,14 @@ function earthPanoramaV12(room,chapter,kit,roomWidth,baseline,ductId=null){
     room,chapter,kit,roomWidth,ductId,kind:'room-background'});
 }
 export const EARTH_RASTER_ASSETS_V12=Object.freeze({
+  'facehugger-left':Object.freeze({id:'facehugger-left',path:'assets/raster-v12/facehugger-left.png',width:1983,height:793,bounds:Object.freeze([20,201,1945,523]),source:Object.freeze([12,193,1961,539]),pivot:Object.freeze([798,724]),kind:'creature',exact:false}),
+  'fly-left':Object.freeze({id:'fly-left',path:'assets/raster-v12/fly-left.png',width:1774,height:887,bounds:Object.freeze([178,10,1460,871]),source:Object.freeze([170,2,1476,885]),pivot:Object.freeze([908.0,881]),kind:'creature',exact:false}),
+  'orchid-opening':Object.freeze({id:'orchid-opening',path:'assets/raster-v12/orchid-opening.png',width:1024,height:1536,bounds:Object.freeze([153,10,703,1503]),source:Object.freeze([145,2,719,1519]),pivot:Object.freeze([580,1513]),kind:'creature',exact:false}),
+  'sullivan-idle':Object.freeze({id:'sullivan-idle',path:'assets/raster-v12/sullivan-idle.png',width:1024,height:1536,bounds:Object.freeze([283,32,419,1488]),source:Object.freeze([275,24,435,1504]),pivot:Object.freeze([492.5,1520]),kind:'human',exact:false,catalogueOnly:true,costumeSource:'game-silhouette'}),
+  'field-xeno-maginot':Object.freeze({id:'field-xeno-maginot',path:'assets/raster-v12/field-xeno-maginot.png',width:1426,height:1103,bounds:Object.freeze([98,107,1206,906]),source:Object.freeze([90,99,1222,922]),pivot:Object.freeze([938,1013]),kind:'creature',exact:false}),
+  'field-xeno-neverland':Object.freeze({id:'field-xeno-neverland',path:'assets/raster-v12/field-xeno-neverland.png',width:1426,height:1103,bounds:Object.freeze([111,166,1213,792]),source:Object.freeze([103,158,1229,808]),pivot:Object.freeze([941,958]),kind:'creature',exact:false}),
+  'field-eye-caged':Object.freeze({id:'field-eye-caged',path:'assets/raster-v12/field-eye-caged.png',width:1426,height:1103,bounds:Object.freeze([169,105,1143,894]),source:Object.freeze([161,97,1159,910]),pivot:Object.freeze([680,999]),kind:'creature',exact:false}),
+  'field-eye-host':Object.freeze({id:'field-eye-host',path:'assets/raster-v12/field-eye-host.png',width:1103,height:1426,bounds:Object.freeze([314,48,467,1338]),source:Object.freeze([306,40,483,1354]),pivot:Object.freeze([547.5,1386]),kind:'creature',exact:false}),
   'facehugger-rest':Object.freeze({id:'facehugger-rest',path:'assets/raster-v12/facehugger-rest.png',width:1983,height:793,bounds:Object.freeze([31,70,1922,661]),source:Object.freeze([23,62,1938,677]),pivot:Object.freeze([1130,731]),kind:'creature',exact:false}),
   'fly-hover':Object.freeze({id:'fly-hover',path:'assets/raster-v12/fly-hover.png',width:1774,height:887,bounds:Object.freeze([37,39,1701,805]),source:Object.freeze([29,31,1717,821]),pivot:Object.freeze([887.5,844]),kind:'creature',exact:false}),
   'orchid-closed':Object.freeze({id:'orchid-closed',path:'assets/raster-v12/orchid-closed.png',width:1024,height:1536,bounds:Object.freeze([130,7,723,1523]),source:Object.freeze([122,0,739,1536]),pivot:Object.freeze([600,1530]),kind:'creature',exact:false}),
@@ -245,12 +253,25 @@ export function drawEarthRasterWeaponV12(c,x,y,id){
   return drawEarthRasterImageV12(c,asset,{x,y,maxWidth:79,maxHeight:40},'weapon:'+id);
 }
 
+// Field guide and archive images have their own presentation. A plate never
+// selects an actor pose. Align the visible rectangle, independent of its
+// in-world pivot (the pivot can be a foot, tail base or ceiling attachment).
+export function drawEarthRasterPlateV12(c,id,x,y,maxWidth,maxHeight,usage){
+  const asset=rasterAssetV12(id);
+  if(!asset||!['terminal','archive','codex'].includes(usage)||asset.kind!==(usage==='codex'?'creature':'human'))return false;
+  const [left,top,width,height]=asset.bounds,scale=Math.min(maxWidth/width,maxHeight/height);
+  return drawEarthRasterImageV12(c,id,{maxWidth,maxHeight,
+    x:x+(asset.pivot[0]-left-width/2)*scale,
+    y:y+(asset.pivot[1]-top-height)*scale},usage+':'+id);
+}
+
 export function selectEarthRasterHumanV12(role,pose={}){
   if(pose.raster===false||pose.moving||pose.acting||pose.crouching||pose.lowPassage||pose.carrying)return null;
   const weapon=pose.weapon??(role==='joe'?'mcsx':role==='morrow'?'wy-pistol':'none');
   if(role==='curly'&&pose.chapter===5&&pose.nativeRoomId==='R21'&&pose.nativeTaskId==='AE-21'&&weapon==='none'&&!pose.initial)return 'curly-neverland-idle';
   // These uniforms have no authored campaign actor. An ordinary world pose
   // never opts into a catalogue image or silently invents a new NPC presence.
+  if(role==='sullivan')return pose.cataloguePreview===true&&pose.referenceCostume==='game-sullivan'&&weapon==='none'&&!pose.initial?'sullivan-idle':null;
   if(['smee','slightly','tootles'].includes(role))return pose.cataloguePreview===true&&pose.chapter===2&&weapon==='none'&&!pose.initial?role+'-idle':null;
   if(['siberian','rashidi','atom','yutani','zaveri','rahim','clem','teng','chibuzo','malachite','shmuel','petrovich'].includes(role))return pose.cataloguePreview===true&&pose.referenceCostume==='fx-'+role&&weapon==='none'&&!pose.initial?role+'-idle':null;
   if(role==='joe'&&weapon==='mcsx'&&pose.chapter!==6)return 'joe-mcsx-idle';
@@ -268,6 +289,8 @@ export function isEarthRasterActionActiveV12(engine){
 // Catalogue-only preview of a documented costume; callers must not write this
 // pose into an actor or save. Gameplay continues to use its actual chapter.
 export function getEarthRasterPreviewPoseV12(role){
+  if(role==='sullivan')return {weapon:'none',cataloguePreview:true,referenceCostume:'game-sullivan',
+    referenceLabel:'Étude d’après la silhouette du jeu',referenceNote:'Membre du Maginot. Visage et tenue provisoires.'};
   const pass6Note={"chibuzo":"Chemise de travail olive et écusson Maginot. Bas de tenue, pose debout et vue opposée adaptés ; volume des cheveux et petits marquages non certifiés.","malachite":"Veste olive et écharpe claire. Bas de tenue, pose debout et vue opposée adaptés ; détails du devant masqués et marquages non certifiés.","shmuel":"Veste camel, lunettes relevées et mitaines. Bas de tenue, pose debout et vue opposée adaptés ; bretelles et détails masqués reconstitués.","petrovich":"Chemise grège, moustache, bande PETROVITCH et écusson Maginot du plan FX. Bas de tenue, pose debout et vue opposée adaptés ; couleurs, visage et petits marquages non certifiés."}[role];
   if(pass6Note)return {weapon:'none',initial:false,moving:false,acting:false,crouching:false,lowPassage:false,carrying:false,cataloguePreview:true,referenceCostume:'fx-'+role,referenceLabel:'Référence FX · aperçu adapté',referenceNote:pass6Note};
   const pass5Note={clem:'Chemise grège retroussée et gilet olive. Pose debout, bas de tenue et vue opposée adaptés ; écussons simplifiés.',teng:'Veste marine à col brun. Coupe frontale, poches, bas de tenue et vue opposée adaptés.'}[role];
@@ -288,9 +311,14 @@ export function drawEarthRasterHumanV12(c,x,y,role,pose={}){
   });
 }
 
-// PASS8: only the existing authored encounters can use these single poses.
-// Duct facehuggers, human hosts, the observing sheep and xenomorphs keep their
-// native presentation. The source definitions, damage, pathing and saves stay authoritative.
+// Only authored encounters can use a single, stationary view. Source
+// definitions, damage, pathing, telegraphs and saves remain authoritative.
+export const EARTH_FIELD_POSES_V12=Object.freeze({
+  xeno_maginot:Object.freeze(['EN-07','EN-10','EN-18','EN-20']),
+  xeno_neverland:Object.freeze(['EN-30']),
+  eye_caged:Object.freeze(['EN-16']),
+  eye_host:Object.freeze(['EN-27'])
+});
 export const EARTH_CREATURE_POSES_PASS8=Object.freeze({
   facehugger:Object.freeze(['EN-08','EN-09','EN-24','EN-25','EN-36']),
   fly:Object.freeze(['EN-12','EN-14','EN-19','EN-23','EN-29','EN-38','EN-42','EN-44']),
@@ -298,27 +326,46 @@ export const EARTH_CREATURE_POSES_PASS8=Object.freeze({
 });
 export function selectEarthRasterCreatureV12(enemy){
   if(enemy?.kind==='tick')return 'species19-adult';
-  if(!enemy||!Object.hasOwn(EARTH_CREATURE_POSES_PASS8,enemy.kind)
-    ||!EARTH_CREATURE_POSES_PASS8[enemy.kind].includes(enemy.id)
-    ||!Number.isFinite(enemy.hp)||enemy.hp<=0||!Number.isFinite(enemy.x)||!Number.isFinite(enemy.z)
+  if(!enemy||!Number.isFinite(enemy.hp)||enemy.hp<=0||!Number.isFinite(enemy.x)||!Number.isFinite(enemy.z)
     ||Number(enemy.stun)>0)return null;
-  if(enemy.kind==='facehugger')return enemy.mode==='cooldown'&&enemy.facing!==-1?'facehugger-rest':null;
+  if(Object.hasOwn(EARTH_FIELD_POSES_V12,enemy.kind)){
+    if(!EARTH_FIELD_POSES_V12[enemy.kind].includes(enemy.id))return null;
+    // The sheep is fixed and always looks right in the original drawing.
+    if(enemy.kind==='eye_caged')return enemy.mode==='observing'&&enemy.stationary===true?'field-eye-caged':null;
+    if(enemy.mode!=='cooldown'||enemy.stationary||!(enemy.timer>0&&enemy.timer<=1.6))return null;
+    if(enemy.kind==='eye_host')return enemy.facing===-1?'field-eye-host':null;
+    if(enemy.facing!==1)return null;
+    return enemy.kind==='xeno_maginot'?'field-xeno-maginot':'field-xeno-neverland';
+  }
+  if(!Object.hasOwn(EARTH_CREATURE_POSES_PASS8,enemy.kind)||!EARTH_CREATURE_POSES_PASS8[enemy.kind].includes(enemy.id))return null;
+  if(enemy.kind==='facehugger'){
+    if(enemy.mode!=='cooldown')return null;
+    return enemy.facing===-1?'facehugger-left':'facehugger-rest';
+  }
   if(!['patrol','investigate','hunt','windup','cooldown'].includes(enemy.mode))return null;
-  if(enemy.kind==='fly')return enemy.facing!==-1?'fly-hover':null;
+  if(enemy.kind==='fly')return enemy.facing===-1?'fly-left':'fly-hover';
+  if(enemy.mode==='windup'&&enemy.timer>.66&&enemy.timer<=1.1)return 'orchid-opening';
   return ['windup','cooldown'].includes(enemy.mode)?'orchid-open':'orchid-closed';
 }
 export function drawEarthRasterCreatureV12(c,x,y,enemy,time,scale=1){
   const asset=selectEarthRasterCreatureV12(enemy);if(!asset)return false;
   // New originals keep their authored side. No mirrored opposite view is claimed.
   const facing=1;
-  if(asset==='facehugger-rest')return drawEarthRasterImageV12(c,asset,{x,y,maxWidth:112,maxHeight:42,scale,facing},'creature:'+enemy.kind);
-  if(asset==='fly-hover'){
+  if(asset.startsWith('field-')){
+    const sheep=asset==='field-eye-caged',host=asset==='field-eye-host',ship=asset==='field-xeno-maginot';
+    const maxWidth=sheep?94:host?52:225,maxHeight=sheep?70:host?122:ship?150:139;
+    return drawEarthRasterImageV12(c,asset,{x,y,maxWidth,maxHeight,scale,facing},'creature:'+enemy.kind,ctx=>{
+      ctx.fillStyle='#0007';ctx.beginPath();ctx.ellipse(x,y,(sheep?38:host?25:31)*scale,7*scale,0,0,Math.PI*2);ctx.fill();
+    });
+  }
+  if(asset==='facehugger-rest'||asset==='facehugger-left')return drawEarthRasterImageV12(c,asset,{x,y,maxWidth:112,maxHeight:42,scale,facing},'creature:'+enemy.kind);
+  if(asset==='fly-hover'||asset==='fly-left'){
     const bob=Math.sin(time*5)*7;
     return drawEarthRasterImageV12(c,asset,{x,y:y+(-54+bob)*scale,maxWidth:116,maxHeight:78,scale,facing},'creature:'+enemy.kind,ctx=>{
       ctx.fillStyle='#0005';ctx.beginPath();ctx.ellipse(x,y,20*scale,5*scale,0,0,Math.PI*2);ctx.fill();
     });
   }
-  if(asset==='orchid-open'||asset==='orchid-closed'){
+  if(asset==='orchid-open'||asset==='orchid-closed'||asset==='orchid-opening'){
     const length=enemy.mode==='cooldown'?68:0;
     return drawEarthRasterImageV12(c,asset,{x,y:y+(-53+length)*scale,maxWidth:144,maxHeight:190,scale,facing:1},'creature:'+enemy.kind,ctx=>{
       // Same ceiling attachment as the original renderer, behind the new pod.

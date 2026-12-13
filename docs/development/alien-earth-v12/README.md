@@ -1,8 +1,8 @@
 # Alien: Earth — intégration et sprites V12
 
-Le module contient **108 PNG originaux**. Les 70 panoramas complètent les 25 variantes humaines de 24 rôles, les huit accessoires et les cinq poses de créatures. Chaque salle dispose de son propre fond et conserve son décor de secours. Sullivan reste sans PNG individuel attribué. Les sauvegardes et les plans de jeu sont conservés.
+Le module contient **116 PNG originaux**. Les 70 panoramas, 26 tenues de 25 rôles, huit accessoires et douze poses de créatures se chargent à la demande. Les huit ajouts de la [passe du 13 décembre](PASS12_20261213.json) reprennent les dessins du jeu. Le portrait de Sullivan est provisoire.
 
-Le [relevé PASS11](PASS11_20261212.json) documente les 62 nouveaux fonds et le contrôle des 70 salles. Le [relevé anglais](ENGLISH_PASS11_20261212.json) porte sur les traductions. Le [relevé PASS10](PASS10_20261212.json) décrit les huit premiers panoramas. La [bible](BIBLE.md) relie chaque salle à son original et précise les suites. Le [reçu PASS8](PASS8_20261210.json) reste la référence historique des quatre poses de créatures ajoutées à cette étape.
+Le [relevé PASS12](PASS12_20261213.json) couvre 20 bornes, la relecture, les huit fiches de spécimens et sept poses en jeu. Le [relevé PASS11](PASS11_20261212.json) documente les 62 nouveaux fonds et le contrôle des 70 salles. Le [relevé anglais](ENGLISH_PASS11_20261212.json) porte sur les traductions. Le [relevé PASS10](PASS10_20261212.json) décrit les huit premiers panoramas. La [bible](BIBLE.md) relie chaque salle à son original et précise les suites. Le [reçu PASS8](PASS8_20261210.json) reste la référence historique des quatre poses de créatures ajoutées à cette étape.
 
 ## Ressources et usages
 
@@ -15,11 +15,13 @@ Le [relevé PASS11](PASS11_20261212.json) documente les 62 nouveaux fonds et le 
 | R49 à R56 | Monde, conduits | Deux bandes de machinerie autour du couloir interactif. |
 | R57 à R70 | Monde, pavillon et Maginot | Espaces de vie, passerelle, réfectoire, postes médicaux et laboratoires. |
 | MCS-X | Monde et catalogue | Fusil autonome, profil droit. Aucun autre armement remplacé. |
-| Species 19 — adulte | Monde | Profil tick adulte uniquement. Une pose ; animation non générée. |
-| Facehugger — repos droit | Monde | Cinq IDs hors conduits, récupération `cooldown` et côté droit seulement ; aucun miroir, marche ou attaque. |
-| Mouche — adulte | Monde | Huit IDs exacts, côté droit, une pose avec le balancement natif ; aucun miroir, battement d’ailes complet ou phase de projection. |
-| Orchidée — fermée | Monde | EN-26 / EN-45 en attente/recherche ; tige et feuillage natifs conservés. |
-| Orchidée — ouverte | Monde | EN-26 / EN-45 en préparation/récupération ; mêmes tige et décalage natifs, transitions encore manquantes. |
+| Tique adulte | Monde et codex | Une pose fixe. |
+| Facehugger | Monde et codex | Deux vues distinctes au repos, cinq rencontres hors conduits. |
+| Mouche | Monde et codex | Deux vues, ailes baissées à droite et levées à gauche. Huit rencontres. |
+| Orchidée | Monde et codex | Trois poses en EN-26 et EN-45. La nouvelle étape précède l’ouverture complète. |
+| Hôtes de l’Œil | Monde et codex | Mouton en observation et hôte humanoïde au repos vers la gauche. |
+| Maginot et Neverland | Monde et codex | Deux profils distincts au repos vers la droite. |
+| Sullivan | Registre, borne et dossier | AR-61 dans l’interface MU/TH/UR. Tenue et visage adaptés de la silhouette native. |
 | Joe / Hermit — MCS-X, attente | Monde et catalogue | Joe immobile, MCS-X, sans casque. Fusil inclus dans le PNG ; aucun doublon. Exclure déplacement, accroupissement, conduit bas, portage et costume de chapitre d’index 6. |
 | Zoo — cylindre de confinement | Monde | R18-0 et R18-4 uniquement, trois cylindres sur support continu ; conserver l’emprise physique. |
 | Zoo — console murale | Monde | R18-wall1 et R18-wall3 uniquement. Support mural original y210–267 ; pas de substitution de R18-1 au premier plan. |
@@ -27,15 +29,15 @@ Le [relevé PASS11](PASS11_20261212.json) documente les 62 nouveaux fonds et le 
 | Zoo — meuble à vitrages dépolis | Monde | Décor mural R18, centré à x450 et posé à y300 ; hors panneau de nom, portes et volumes de collision. |
 | Arthur — état sain, attente | Monde et catalogue | Arthur sain immobile uniquement. Le portrait ne documente pas entièrement le pantalon et les chaussures. Exclure explicitement eye_host. |
 | Wendy — tenue de sauvetage | Monde et catalogue | C03/index 2 seulement, idle debout et mains libres ; joueur et aperçu. Les actions et le massicot gardent leur rendu animé. |
-| Kirsh — tenue grise | Catalogue | Catalogue et sélecteur idle sain sans arme. Aucune tâche talk ne fait apparaître ce sprite comme PNJ dans la campagne actuelle. |
-| Curly — tenue de sauvetage | Catalogue | Catalogue C03/index 2, idle mains libres. La tâche talk existante est en R21/C06 : ce costume C03 ne la remplace pas. |
+| Kirsh — tenue grise | Catalogue et archives | Catalogue et sélecteur idle sain sans arme. Aucune tâche talk ne fait apparaître ce sprite comme PNJ dans la campagne actuelle. |
+| Curly — tenue de sauvetage | Catalogue et archives | Catalogue C03/index 2, idle mains libres. La tâche talk existante est en R21/C06 : ce costume C03 ne la remplace pas. |
 | Curly — tenue marine de Neverland | Monde | R21/AE-21/C06 seulement ; tenue E04 adaptée à la scène originale du jeu. |
-| Nibs — tenue de sauvetage | Catalogue | Catalogue C03/index 2, idle mains libres. Aucun PNJ talk ou survivant Nibs présent dans les données actuelles. |
+| Nibs — tenue de sauvetage | Catalogue et archives | Catalogue C03/index 2, idle mains libres. Aucun PNJ talk ou survivant Nibs présent dans les données actuelles. |
 | Zoo — applique allumée à deux bandes | Aperçu de référence | Référence visuelle et aperçu de validation. Le sélecteur alimenté est prêt, mais R18 reste intrinsèquement hors tension. |
 | Zoo — applique éteinte à deux bandes | Monde | État réellement utilisé sur R18-wall0, R18-wall2 et R18-wall4, sans modifier alimentation ni collisions. |
 | Zoo — pipette et support | Monde | Décoration posée sur R18-island lorsque la table raster est dessinée ; aucun nouveau volume de collision. |
 
-Kirsh, Nibs et la tenue de sauvetage de Curly restent des aperçus de catalogue. La variante marine de Curly est admise seulement pour le dialogue existant R21/AE-21/C06. Les poses et détails masqués sont adaptés, et aucune image n’est certifiée identique à l’écran. Les animations restent à compléter.
+Vingt portraits paraissent aussi sur les bornes du terrain et dans les archives acquises. La [bible](BIBLE.md) précise l’association de chaque nom au document. Les tenues du répertoire ne créent aucun PNJ. Le dialogue de Curly en R21 conserve sa tenue marine propre.
 
 ## Jouer et générer les fichiers
 

@@ -4,7 +4,7 @@
   "sourceCommit": "cd5a58a6fea3084dfbbbb5516be9d0f6972d2320",
   "originalStandaloneSha256": "91ae538879b939018cea5dc3ba2eb9e45faea7693fdd952efbe8531b33cdfced",
   "referenceRegister": "../../../docs/development/RIVER_OF_PAIN_SPRITE_REFERENCES.md",
-  "coverage": "116 PNG utilisés par le jeu. Les 108 images précédentes et leurs métadonnées sont conservées. Huit nouveaux originaux couvrent 33 emplacements décoratifs. Aucun changement de la simulation. La fidélité 1:1 reste à valider.",
+  "coverage": "143 PNG utilisés par le jeu. Les 116 images précédentes et leurs métadonnées sont conservées. Les 27 nouveaux originaux couvrent 79 emplacements décoratifs. La simulation reste inchangée. La fidélité 1:1 reste à valider.",
   "assets": [
     {
       "id": "newt-idle-right",
@@ -3407,6 +3407,1194 @@
       "referenceCaptureSha256": "a5c7326ac6a5a8a04ce614d6d1be188d6dd7b42f0527f78b8773cbcceb1725a1",
       "exact": false,
       "visualReview": "Cabine de douche du sas. Le panneau dépoli est plus clair que dans le modèle. Sa poignée et les gouttes sur la vitre sont ajoutées."
+    },
+    {
+      "id": "prop-tractor",
+      "file": "assets/prop-tractor.png",
+      "sha256": "1c7954f2b3fc298ee637735d7f94e7ca5e2f593235fd5ad08cf4f7b8e882fc0c",
+      "bytes": 2199887,
+      "pixels": {
+        "width": 1895,
+        "height": 830
+      },
+      "bounds": {
+        "x": 42,
+        "y": 18,
+        "w": 1832,
+        "h": 785
+      },
+      "anchor": {
+        "x": 958.0,
+        "y": 803
+      },
+      "height": 158,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-13",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "An individual game sprite of one isolated object for a hand-painted 2D side-scroller set in a retrofuturist 2179 industrial prospecting colony. Large heavy 6-wheeled service tractor, broad square-cornered windscreen leaning forward, orange ribbed rugged steel bonnet and compact cab near the left nose, blue-green rear cargo chassis, six wheels total (three visible) with tread, white roof and ladder. Aspect 2.28 to one. Strict side-on orthographic view facing us, no isometric distortion or perspective. Realistic hand-brushed matte paint, bold clean silhouette, tactile surface details and highlights readable at small scale. Palette of blue-green painted steel, charcoal, brass, amber and worn ivory. Original design. Exactly one complete isolated object centered in the canvas, 8 percent margin on every side. Genuine transparent background including holes. No shadow floating outside object. No environment, floor, checkerboard, ground, people or extra objects. No words, letters, watermarks, logos, or text.",
+      "referenceMethod": "Body measured by calling the native ROP_Renderer.prop on a map decoration with an instrumented Canvas context. Text and floor shadow excluded from bounds.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+      "referenceSourceSha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+      "referenceEnvelope": {
+        "left": -180,
+        "right": 180,
+        "top": -143,
+        "bottom": 15
+      },
+      "exact": false,
+      "visualReview": "Tracteur de service à cabine orange et châssis allongé."
+    },
+    {
+      "id": "prop-shuttle",
+      "file": "assets/prop-shuttle.png",
+      "sha256": "2b399b22b711515fa4e99ea57773d4f976d9c6a72e4933c80d0f9dc524c0625f",
+      "bytes": 1578280,
+      "pixels": {
+        "width": 1954,
+        "height": 805
+      },
+      "bounds": {
+        "x": 70,
+        "y": 80,
+        "w": 1810,
+        "h": 645
+      },
+      "anchor": {
+        "x": 975.0,
+        "y": 725
+      },
+      "height": 189,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-13",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "An individual game sprite of one isolated object for a hand-painted 2D side-scroller set in a retrofuturist 2179 industrial prospecting colony. One small parked civilian science shuttle in side profile facing left, horizontal wedge fuselage and blunt warm cream weather-beaten cowl, slim cockpit glazing, orange stripes and short landing legs, simple short rounded thruster fairing at rear. Aspect 2.43 to one. Strict side-on orthographic view facing us, no isometric distortion or perspective. Realistic hand-brushed matte paint, bold clean silhouette, tactile surface details and highlights readable at small scale. Palette of blue-green painted steel, charcoal, brass, amber and worn ivory. Original design. Exactly one complete isolated object centered in the canvas, 8 percent margin on every side. Genuine transparent background including holes. No shadow floating outside object. No environment, floor, checkerboard, ground, people or extra objects. No words, letters, watermarks, logos, or text.",
+      "referenceMethod": "Body measured by calling the native ROP_Renderer.prop on a map decoration with an instrumented Canvas context. Text and floor shadow excluded from bounds.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+      "referenceSourceSha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+      "referenceEnvelope": {
+        "left": -230,
+        "right": 230,
+        "top": -178,
+        "bottom": 11
+      },
+      "exact": false,
+      "visualReview": "Navette de recherche posée sur son train, hublots sombres et carénage clair."
+    },
+    {
+      "id": "prop-rock",
+      "file": "assets/prop-rock.png",
+      "sha256": "2493b4f9e14fdd9f2bb9baa33c6854a3a59fa570ab0ea8e97b21527b1dca433a",
+      "bytes": 1683031,
+      "pixels": {
+        "width": 1900,
+        "height": 828
+      },
+      "bounds": {
+        "x": 80,
+        "y": 111,
+        "w": 1743,
+        "h": 611
+      },
+      "anchor": {
+        "x": 951.5,
+        "y": 722
+      },
+      "height": 76,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-13",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "An individual game sprite of one isolated object for a hand-painted 2D side-scroller set in a retrofuturist 2179 industrial prospecting colony. One low weathered piece of dark grey basalt boulder with warm fissures and shallow horizontal gold seams. Aspect 2.3 to one. Strict side-on orthographic view facing us, no isometric distortion or perspective. Realistic hand-brushed matte paint, bold clean silhouette, tactile surface details and highlights readable at small scale. Palette of blue-green painted steel, charcoal, brass, amber and worn ivory. Original design. Exactly one complete isolated object centered in the canvas, 8 percent margin on every side. Genuine transparent background including holes. No shadow floating outside object. No environment, floor, checkerboard, ground, people or extra objects. No words, letters, watermarks, logos, or text.",
+      "referenceMethod": "Body measured by calling the native ROP_Renderer.prop on a map decoration with an instrumented Canvas context. Text and floor shadow excluded from bounds.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+      "referenceSourceSha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+      "referenceEnvelope": {
+        "left": -86,
+        "right": 89,
+        "top": -73,
+        "bottom": 3
+      },
+      "exact": false,
+      "visualReview": "Bloc de basalte à strate claire."
+    },
+    {
+      "id": "prop-rock-fragment",
+      "file": "assets/prop-rock-fragment.png",
+      "sha256": "243f3d637d2ac4c8686cb67822a55019808f25827654ca2292d62697fec45858",
+      "bytes": 1363179,
+      "pixels": {
+        "width": 1729,
+        "height": 910
+      },
+      "bounds": {
+        "x": 100,
+        "y": 112,
+        "w": 1533,
+        "h": 699
+      },
+      "anchor": {
+        "x": 866.5,
+        "y": 811
+      },
+      "height": 32,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-13",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "An individual game sprite of one isolated object for a hand-painted 2D side-scroller set in a retrofuturist 2179 industrial prospecting colony. One chipped shard of deep charcoal volcanic rock, two split points and one bright fracture plane. Aspect 1.9 to one. Strict side-on orthographic view facing us, no isometric distortion or perspective. Realistic hand-brushed matte paint, bold clean silhouette, tactile surface details and highlights readable at small scale. Palette of blue-green painted steel, charcoal, brass, amber and worn ivory. Original design. Exactly one complete isolated object centered in the canvas, 8 percent margin on every side. Genuine transparent background including holes. No shadow floating outside object. No environment, floor, checkerboard, ground, people or extra objects. No words, letters, watermarks, logos, or text.",
+      "referenceMethod": "Body measured by calling the native ROP_Renderer.prop on a map decoration with an instrumented Canvas context. Text and floor shadow excluded from bounds.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+      "referenceSourceSha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+      "referenceEnvelope": {
+        "left": -25,
+        "right": 35,
+        "top": -32,
+        "bottom": 0
+      },
+      "exact": false,
+      "visualReview": "Éclat de roche sombre à face de fracture claire."
+    },
+    {
+      "id": "prop-survey-stake",
+      "file": "assets/prop-survey-stake.png",
+      "sha256": "fb64e28fb003dc5f82ce19267a7c96b6034bf9d3d0080cbc24301b6ba6317e76",
+      "bytes": 665397,
+      "pixels": {
+        "width": 1254,
+        "height": 1254
+      },
+      "bounds": {
+        "x": 314,
+        "y": 65,
+        "w": 626,
+        "h": 1139
+      },
+      "anchor": {
+        "x": 627.0,
+        "y": 1204
+      },
+      "height": 128,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-13",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "An individual game sprite of one isolated object for a hand-painted 2D side-scroller set in a retrofuturist 2179 industrial prospecting colony. A solitary upright terrain survey stake. Wide square orange reflector plate, two triangular side vanes on mid-height bracket, thick black spike at foot, clean profile from the front. No letters. Overall silhouette nearly square. Strict side-on orthographic view facing us, no isometric distortion or perspective. Realistic hand-brushed matte paint, bold clean silhouette, tactile surface details and highlights readable at small scale. Palette of blue-green painted steel, charcoal, brass, amber and worn ivory. Original design. Exactly one complete isolated object centered in the canvas, 8 percent margin on every side. Genuine transparent background including holes. No shadow floating outside object. No environment, floor, checkerboard, ground, people or extra objects. No words, letters, watermarks, logos, or text.",
+      "referenceMethod": "Body measured by calling the native ROP_Renderer.prop on a map decoration with an instrumented Canvas context. Text and floor shadow excluded from bounds.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+      "referenceSourceSha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+      "referenceEnvelope": {
+        "left": -64,
+        "right": 64,
+        "top": -124,
+        "bottom": 4
+      },
+      "exact": false,
+      "visualReview": "Jalon de prospection orange sur un unique pied."
+    },
+    {
+      "id": "prop-screen",
+      "file": "assets/prop-screen.png",
+      "sha256": "4f285d32a83bdfd18a5e652dfbd2d1aac729db4f61933bba83b883e0f0e713e8",
+      "bytes": 2086600,
+      "pixels": {
+        "width": 1635,
+        "height": 962
+      },
+      "bounds": {
+        "x": 48,
+        "y": 147,
+        "w": 1539,
+        "h": 668
+      },
+      "anchor": {
+        "x": 817.5,
+        "y": 815
+      },
+      "height": 104,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-13",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "An individual game sprite of one isolated object for a hand-painted 2D side-scroller set in a retrofuturist 2179 industrial prospecting colony. A wide rectangular flat wall-mounted electronic screen in a thick blue-grey metal bezel showing dim amber vertical bars and little green abstract oscilloscope waves. Width 1.7 times height. Strict side-on orthographic view facing us, no isometric distortion or perspective. Realistic hand-brushed matte paint, bold clean silhouette, tactile surface details and highlights readable at small scale. Palette of blue-green painted steel, charcoal, brass, amber and worn ivory. Original design. Exactly one complete isolated object centered in the canvas, 8 percent margin on every side. Genuine transparent background including holes. No shadow floating outside object. No environment, floor, checkerboard, ground, people or extra objects. No words, letters, watermarks, logos, or text.",
+      "referenceMethod": "Body measured by calling the native ROP_Renderer.prop on a map decoration with an instrumented Canvas context. Text and floor shadow excluded from bounds.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+      "referenceSourceSha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+      "referenceEnvelope": {
+        "left": -90,
+        "right": 90,
+        "top": -160,
+        "bottom": -56
+      },
+      "exact": false,
+      "visualReview": "Écran de contrôle à tracé lumineux."
+    },
+    {
+      "id": "prop-map",
+      "file": "assets/prop-map.png",
+      "sha256": "969bcb4939ffb428a9b8c9b1a08a60605004e21c10d8fac4bf37a2cdf3e605ce",
+      "bytes": 2841073,
+      "pixels": {
+        "width": 1635,
+        "height": 962
+      },
+      "bounds": {
+        "x": 78,
+        "y": 97,
+        "w": 1477,
+        "h": 767
+      },
+      "anchor": {
+        "x": 816.5,
+        "y": 864
+      },
+      "height": 104,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-13",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "An individual game sprite of one isolated object for a hand-painted 2D side-scroller set in a retrofuturist 2179 industrial prospecting colony. Flat wall map in a rectangular frame with riveted corners. Warm buff paper, a green coastline, ochre contour lines and a small folded corner. Width 1.7 times height. Strict side-on orthographic view facing us, no isometric distortion or perspective. Realistic hand-brushed matte paint, bold clean silhouette, tactile surface details and highlights readable at small scale. Palette of blue-green painted steel, charcoal, brass, amber and worn ivory. Original design. Exactly one complete isolated object centered in the canvas, 8 percent margin on every side. Genuine transparent background including holes. No shadow floating outside object. No environment, floor, checkerboard, ground, people or extra objects. No words, letters, watermarks, logos, or text.",
+      "referenceMethod": "Body measured by calling the native ROP_Renderer.prop on a map decoration with an instrumented Canvas context. Text and floor shadow excluded from bounds.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+      "referenceSourceSha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+      "referenceEnvelope": {
+        "left": -90,
+        "right": 90,
+        "top": -160,
+        "bottom": -56
+      },
+      "exact": false,
+      "visualReview": "Carte murale encadrée à courbes de niveau."
+    },
+    {
+      "id": "prop-radio-mast",
+      "file": "assets/prop-radio-mast.png",
+      "sha256": "5b76c22283b5a88736edfe78e0f67b16a283b9a45ba83ad13a6bf49abcb167a0",
+      "bytes": 704010,
+      "pixels": {
+        "width": 865,
+        "height": 1818
+      },
+      "bounds": {
+        "x": 130,
+        "y": 35,
+        "w": 605,
+        "h": 1746
+      },
+      "anchor": {
+        "x": 432.5,
+        "y": 1781
+      },
+      "height": 266,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-13",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "An individual game sprite of one isolated object for a hand-painted 2D side-scroller set in a retrofuturist 2179 industrial prospecting colony. A solitary needle-tall thin weathered steel communications mast. Several horizontal crossbars, small orange aerial and broad low triangular support legs with round bases. Height 2.1 times width. Strict side-on orthographic view facing us, no isometric distortion or perspective. Realistic hand-brushed matte paint, bold clean silhouette, tactile surface details and highlights readable at small scale. Palette of blue-green painted steel, charcoal, brass, amber and worn ivory. Original design. Exactly one complete isolated object centered in the canvas, 8 percent margin on every side. Genuine transparent background including holes. No shadow floating outside object. No environment, floor, checkerboard, ground, people or extra objects. No words, letters, watermarks, logos, or text.",
+      "referenceMethod": "Body measured by calling the native ROP_Renderer.prop on a map decoration with an instrumented Canvas context. Text and floor shadow excluded from bounds.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+      "referenceSourceSha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+      "referenceEnvelope": {
+        "left": -64,
+        "right": 64,
+        "top": -266,
+        "bottom": 0
+      },
+      "exact": false,
+      "visualReview": "Mât de communication sur des pieds évasés."
+    },
+    {
+      "id": "prop-hab-door",
+      "file": "assets/prop-hab-door.png",
+      "sha256": "2bfe182506c001af398a1a9b48b1f06a11a613b6dc39cc7683bd1199ea93b0a4",
+      "bytes": 2270211,
+      "pixels": {
+        "width": 959,
+        "height": 1639
+      },
+      "bounds": {
+        "x": 100,
+        "y": 76,
+        "w": 759,
+        "h": 1486
+      },
+      "anchor": {
+        "x": 479.5,
+        "y": 1562
+      },
+      "height": 158,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-13",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "An individual game sprite of one isolated object for a hand-painted 2D side-scroller set in a retrofuturist 2179 industrial prospecting colony. A closed flat household pressure door, front facing. Rounded blue-grey painted steel with a pull handle, plain blank cream nameplate about one third down, two stiles, dark rubber threshold. Height 1.75 times width. Strict side-on orthographic view facing us, no isometric distortion or perspective. Realistic hand-brushed matte paint, bold clean silhouette, tactile surface details and highlights readable at small scale. Palette of blue-green painted steel, charcoal, brass, amber and worn ivory. Original design. Exactly one complete isolated object centered in the canvas, 8 percent margin on every side. Genuine transparent background including holes. No shadow floating outside object. No environment, floor, checkerboard, ground, people or extra objects. No words, letters, watermarks, logos, or text.",
+      "referenceMethod": "Body measured by calling the native ROP_Renderer.prop on a map decoration with an instrumented Canvas context. Text and floor shadow excluded from bounds.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+      "referenceSourceSha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+      "referenceEnvelope": {
+        "left": -45,
+        "right": 45,
+        "top": -158,
+        "bottom": 0
+      },
+      "exact": false,
+      "visualReview": "Porte de logement fermée au seuil renforcé."
+    },
+    {
+      "id": "prop-door-plaque",
+      "file": "assets/prop-door-plaque.png",
+      "sha256": "7078c7d2dae46d217423d63f62704c53291a0993625ccc205c6630a08aad1602",
+      "bytes": 2275813,
+      "pixels": {
+        "width": 1519,
+        "height": 1035
+      },
+      "bounds": {
+        "x": 64,
+        "y": 168,
+        "w": 1391,
+        "h": 684
+      },
+      "anchor": {
+        "x": 759.5,
+        "y": 852
+      },
+      "height": 49,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-13",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "An individual game sprite of one isolated object for a hand-painted 2D side-scroller set in a retrofuturist 2179 industrial prospecting colony. An old broad flat apartment door plaque in a thick rectangular dull green frame with rounded corners and two screw heads. Plain ochre panel, narrow horizontal white and dark stripes occupying its lower half. Width 1.47 times height. Strict side-on orthographic view facing us, no isometric distortion or perspective. Realistic hand-brushed matte paint, bold clean silhouette, tactile surface details and highlights readable at small scale. Palette of blue-green painted steel, charcoal, brass, amber and worn ivory. Original design. Exactly one complete isolated object centered in the canvas, 8 percent margin on every side. Genuine transparent background including holes. No shadow floating outside object. No environment, floor, checkerboard, ground, people or extra objects. No words, letters, watermarks, logos, or text.",
+      "referenceMethod": "Body measured by calling the native ROP_Renderer.prop on a map decoration with an instrumented Canvas context. Text and floor shadow excluded from bounds.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+      "referenceSourceSha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+      "referenceEnvelope": {
+        "left": -36,
+        "right": 36,
+        "top": -148,
+        "bottom": -99
+      },
+      "exact": false,
+      "visualReview": "Plaque de logement bordée de métal."
+    },
+    {
+      "id": "prop-drawing",
+      "file": "assets/prop-drawing.png",
+      "sha256": "67dddf4823a16df1789863b595bc429df86dd344729c3514ae345b492d72a0d3",
+      "bytes": 2722678,
+      "pixels": {
+        "width": 1354,
+        "height": 1161
+      },
+      "bounds": {
+        "x": 61,
+        "y": 45,
+        "w": 1229,
+        "h": 1059
+      },
+      "anchor": {
+        "x": 675.5,
+        "y": 1104
+      },
+      "height": 57,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-13",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "An individual game sprite of one isolated object for a hand-painted 2D side-scroller set in a retrofuturist 2179 industrial prospecting colony. Single flat scrap of cream paper with an expressive colorful crayon drawing of a red triangular roofed home, sun and tree. Lower margin blank, corners taped. Width 1.17 times height. Strict side-on orthographic view facing us, no isometric distortion or perspective. Realistic hand-brushed matte paint, bold clean silhouette, tactile surface details and highlights readable at small scale. Palette of blue-green painted steel, charcoal, brass, amber and worn ivory. Original design. Exactly one complete isolated object centered in the canvas, 8 percent margin on every side. Genuine transparent background including holes. No shadow floating outside object. No environment, floor, checkerboard, ground, people or extra objects. No words, letters, watermarks, logos, or text.",
+      "referenceMethod": "Body measured by calling the native ROP_Renderer.prop on a map decoration with an instrumented Canvas context. Text and floor shadow excluded from bounds.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+      "referenceSourceSha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+      "referenceEnvelope": {
+        "left": -33,
+        "right": 34,
+        "top": -117,
+        "bottom": -60
+      },
+      "exact": false,
+      "visualReview": "Maison et soleil dessinés sur une feuille fixée au mur."
+    },
+    {
+      "id": "prop-toy",
+      "file": "assets/prop-toy.png",
+      "sha256": "549e425f8a566667972bd9f53e6c885a0f25ef1d81c2b48b252d8dcb7dc34b43",
+      "bytes": 2566982,
+      "pixels": {
+        "width": 1060,
+        "height": 1484
+      },
+      "bounds": {
+        "x": 73,
+        "y": 61,
+        "w": 909,
+        "h": 1376
+      },
+      "anchor": {
+        "x": 527.5,
+        "y": 1437
+      },
+      "height": 56,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-13",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "An individual game sprite of one isolated object for a hand-painted 2D side-scroller set in a retrofuturist 2179 industrial prospecting colony. Small seated fabric bear with blue knitted overalls, caramel brown fur, round ears and a careworn stitched muzzle, missing one button on its overalls. Height 1.4 times width. Strict side-on orthographic view facing us, no isometric distortion or perspective. Realistic hand-brushed matte paint, bold clean silhouette, tactile surface details and highlights readable at small scale. Palette of blue-green painted steel, charcoal, brass, amber and worn ivory. Original design. Exactly one complete isolated object centered in the canvas, 8 percent margin on every side. Genuine transparent background including holes. No shadow floating outside object. No environment, floor, checkerboard, ground, people or extra objects. No words, letters, watermarks, logos, or text.",
+      "referenceMethod": "Body measured by calling the native ROP_Renderer.prop on a map decoration with an instrumented Canvas context. Text and floor shadow excluded from bounds.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+      "referenceSourceSha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+      "referenceEnvelope": {
+        "left": -20,
+        "right": 20,
+        "top": -49,
+        "bottom": 7
+      },
+      "exact": false,
+      "visualReview": "Ourson en tissu vêtu de bleu."
+    },
+    {
+      "id": "prop-photo",
+      "file": "assets/prop-photo.png",
+      "sha256": "59f1edb3b00969310febb5b8d2ac066ceb7359bb869edc24817b1ddb3ed3f26b",
+      "bytes": 2506432,
+      "pixels": {
+        "width": 1510,
+        "height": 1042
+      },
+      "bounds": {
+        "x": 95,
+        "y": 73,
+        "w": 1323,
+        "h": 885
+      },
+      "anchor": {
+        "x": 756.5,
+        "y": 958
+      },
+      "height": 49,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-13",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "An individual game sprite of one isolated object for a hand-painted 2D side-scroller set in a retrofuturist 2179 industrial prospecting colony. Old framed faded sepia household photo of an original anonymous smiling elderly couple, simplified tiny faces in painted silhouette, in a light ivory picture frame. Width 1.45 times height. Strict side-on orthographic view facing us, no isometric distortion or perspective. Realistic hand-brushed matte paint, bold clean silhouette, tactile surface details and highlights readable at small scale. Palette of blue-green painted steel, charcoal, brass, amber and worn ivory. Original design. Exactly one complete isolated object centered in the canvas, 8 percent margin on every side. Genuine transparent background including holes. No shadow floating outside object. No environment, floor, checkerboard, ground, people or extra objects. No words, letters, watermarks, logos, or text.",
+      "referenceMethod": "Body measured by calling the native ROP_Renderer.prop on a map decoration with an instrumented Canvas context. Text and floor shadow excluded from bounds.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+      "referenceSourceSha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+      "referenceEnvelope": {
+        "left": -36,
+        "right": 36,
+        "top": -148,
+        "bottom": -99
+      },
+      "exact": false,
+      "visualReview": "Portrait de famille aux teintes sépia dans un cadre clair."
+    },
+    {
+      "id": "prop-tray",
+      "file": "assets/prop-tray.png",
+      "sha256": "78cb3aef44138ee750956a34b665d8a7756e78941379da0676221f0e3324219f",
+      "bytes": 800606,
+      "pixels": {
+        "width": 2172,
+        "height": 724
+      },
+      "bounds": {
+        "x": 60,
+        "y": 274,
+        "w": 2052,
+        "h": 177
+      },
+      "anchor": {
+        "x": 1086.0,
+        "y": 451
+      },
+      "height": 11,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-13",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "An individual game sprite of one isolated object for a hand-painted 2D side-scroller set in a retrofuturist 2179 industrial prospecting colony. Single empty stainless steel mess tray with a fine ribbed edge seen almost from the side, on the flat with just a thin strip of its upper surface visible. Extremely low and wide, width six times height. Strict side-on orthographic view facing us, no isometric distortion or perspective. Realistic hand-brushed matte paint, bold clean silhouette, tactile surface details and highlights readable at small scale. Palette of blue-green painted steel, charcoal, brass, amber and worn ivory. Original design. Exactly one complete isolated object centered in the canvas, 8 percent margin on every side. Genuine transparent background including holes. No shadow floating outside object. No environment, floor, checkerboard, ground, people or extra objects. No words, letters, watermarks, logos, or text.",
+      "referenceMethod": "Body measured by calling the native ROP_Renderer.prop on a map decoration with an instrumented Canvas context. Text and floor shadow excluded from bounds.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+      "referenceSourceSha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+      "referenceEnvelope": {
+        "left": -35,
+        "right": 38,
+        "top": -16,
+        "bottom": -5
+      },
+      "exact": false,
+      "visualReview": "Plateau métallique bas vu de profil."
+    },
+    {
+      "id": "prop-tools",
+      "file": "assets/prop-tools.png",
+      "sha256": "18d61498b5f031b96d4253646e2480f55c8ecb36b8d603ef1ce791bbfccfa2cd",
+      "bytes": 2052221,
+      "pixels": {
+        "width": 1635,
+        "height": 962
+      },
+      "bounds": {
+        "x": 60,
+        "y": 111,
+        "w": 1514,
+        "h": 740
+      },
+      "anchor": {
+        "x": 817.0,
+        "y": 851
+      },
+      "height": 40,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-13",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "An individual game sprite of one isolated object for a hand-painted 2D side-scroller set in a retrofuturist 2179 industrial prospecting colony. A practical handmade industrial repair toolbox closed with two nickel latches, corner rubber, dark green metal paint and one leather handle folded onto the lid. Broad undecorated center label space. Width 1.7 times height. Strict side-on orthographic view facing us, no isometric distortion or perspective. Realistic hand-brushed matte paint, bold clean silhouette, tactile surface details and highlights readable at small scale. Palette of blue-green painted steel, charcoal, brass, amber and worn ivory. Original design. Exactly one complete isolated object centered in the canvas, 8 percent margin on every side. Genuine transparent background including holes. No shadow floating outside object. No environment, floor, checkerboard, ground, people or extra objects. No words, letters, watermarks, logos, or text.",
+      "referenceMethod": "Body measured by calling the native ROP_Renderer.prop on a map decoration with an instrumented Canvas context. Text and floor shadow excluded from bounds.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+      "referenceSourceSha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+      "referenceEnvelope": {
+        "left": -29,
+        "right": 39,
+        "top": -40,
+        "bottom": 0
+      },
+      "exact": false,
+      "visualReview": "Caisse à outils à fermoirs clairs et poignée."
+    },
+    {
+      "id": "prop-pallet",
+      "file": "assets/prop-pallet.png",
+      "sha256": "2b2e3ff2720f204e4b48603ede138118efbf6df20495cd7578b6b5662bd3cd2a",
+      "bytes": 2455515,
+      "pixels": {
+        "width": 1510,
+        "height": 1041
+      },
+      "bounds": {
+        "x": 96,
+        "y": 119,
+        "w": 1318,
+        "h": 837
+      },
+      "anchor": {
+        "x": 755.0,
+        "y": 956
+      },
+      "height": 73,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-13",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "An individual game sprite of one isolated object for a hand-painted 2D side-scroller set in a retrofuturist 2179 industrial prospecting colony. A short wooden flat pallet supporting a plain tan tightly secured rectangular bundle of cream food crates with a blank central paper label. Black straps are on left and right edge only. Width 1.45 times height. Strict side-on orthographic view facing us, no isometric distortion or perspective. Realistic hand-brushed matte paint, bold clean silhouette, tactile surface details and highlights readable at small scale. Palette of blue-green painted steel, charcoal, brass, amber and worn ivory. Original design. Exactly one complete isolated object centered in the canvas, 8 percent margin on every side. Genuine transparent background including holes. No shadow floating outside object. No environment, floor, checkerboard, ground, people or extra objects. No words, letters, watermarks, logos, or text.",
+      "referenceMethod": "Body measured by calling the native ROP_Renderer.prop on a map decoration with an instrumented Canvas context. Text and floor shadow excluded from bounds.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+      "referenceSourceSha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+      "referenceEnvelope": {
+        "left": -48,
+        "right": 58,
+        "top": -73,
+        "bottom": 0
+      },
+      "exact": false,
+      "visualReview": "Chargement sanglé sur une palette de bois."
+    },
+    {
+      "id": "prop-transformer",
+      "file": "assets/prop-transformer.png",
+      "sha256": "70a4c17cbda9e889acffc8c52bb31ce9ec0bee6f1cf9074250fa5f0a06e02fca",
+      "bytes": 1952488,
+      "pixels": {
+        "width": 1052,
+        "height": 1494
+      },
+      "bounds": {
+        "x": 59,
+        "y": 32,
+        "w": 937,
+        "h": 1432
+      },
+      "anchor": {
+        "x": 527.5,
+        "y": 1464
+      },
+      "height": 184,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-13",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "An individual game sprite of one isolated object for a hand-painted 2D side-scroller set in a retrofuturist 2179 industrial prospecting colony. Tall free-standing electric transformer in a boxy teal green steel oil-filled tank, aged white ceramic fittings, very prominent ribbed blue-black radiator fins at side. Height 1.42 times width. Strict side-on orthographic view facing us, no isometric distortion or perspective. Realistic hand-brushed matte paint, bold clean silhouette, tactile surface details and highlights readable at small scale. Palette of blue-green painted steel, charcoal, brass, amber and worn ivory. Original design. Exactly one complete isolated object centered in the canvas, 8 percent margin on every side. Genuine transparent background including holes. No shadow floating outside object. No environment, floor, checkerboard, ground, people or extra objects. No words, letters, watermarks, logos, or text.",
+      "referenceMethod": "Body measured by calling the native ROP_Renderer.prop on a map decoration with an instrumented Canvas context. Text and floor shadow excluded from bounds.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+      "referenceSourceSha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+      "referenceEnvelope": {
+        "left": -55,
+        "right": 75,
+        "top": -182,
+        "bottom": 2
+      },
+      "exact": false,
+      "visualReview": "Transformateur à ailettes et isolateurs de céramique."
+    },
+    {
+      "id": "prop-coil",
+      "file": "assets/prop-coil.png",
+      "sha256": "955809aba6a23e98b12f3c9f3ea2bd916940bfd6afe08298ef45e0a5442499cb",
+      "bytes": 2112826,
+      "pixels": {
+        "width": 971,
+        "height": 1620
+      },
+      "bounds": {
+        "x": 56,
+        "y": 57,
+        "w": 860,
+        "h": 1507
+      },
+      "anchor": {
+        "x": 486.0,
+        "y": 1564
+      },
+      "height": 184,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-13",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "An individual game sprite of one isolated object for a hand-painted 2D side-scroller set in a retrofuturist 2179 industrial prospecting colony. Vertical industrial spool of warm copper wire, constrained by a weathered olive support frame and broad paired round caps at the top and bottom, on a worn stand. Height 1.67 times width. Strict side-on orthographic view facing us, no isometric distortion or perspective. Realistic hand-brushed matte paint, bold clean silhouette, tactile surface details and highlights readable at small scale. Palette of blue-green painted steel, charcoal, brass, amber and worn ivory. Original design. Exactly one complete isolated object centered in the canvas, 8 percent margin on every side. Genuine transparent background including holes. No shadow floating outside object. No environment, floor, checkerboard, ground, people or extra objects. No words, letters, watermarks, logos, or text.",
+      "referenceMethod": "Body measured by calling the native ROP_Renderer.prop on a map decoration with an instrumented Canvas context. Text and floor shadow excluded from bounds.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+      "referenceSourceSha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+      "referenceEnvelope": {
+        "left": -55,
+        "right": 55,
+        "top": -182,
+        "bottom": 2
+      },
+      "exact": false,
+      "visualReview": "Enroulement de cuivre sur un bâti industriel."
+    },
+    {
+      "id": "prop-tower",
+      "file": "assets/prop-tower.png",
+      "sha256": "456313539a01dd98e8169be3f94fb8dd89543e3d0eff45fc1e2c18d12d8c2b7d",
+      "bytes": 1963624,
+      "pixels": {
+        "width": 962,
+        "height": 1635
+      },
+      "bounds": {
+        "x": 100,
+        "y": 42,
+        "w": 686,
+        "h": 1537
+      },
+      "anchor": {
+        "x": 443.0,
+        "y": 1579
+      },
+      "height": 184,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-13",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "An individual game sprite of one isolated object for a hand-painted 2D side-scroller set in a retrofuturist 2179 industrial prospecting colony. A remote industrial plant tower in pale weathered blue-green steel, broad pipework, orange platforms and railings spiralling around its diameter, dark band markings, cut at base. Height 1.7 times width. Strict side-on orthographic view facing us, no isometric distortion or perspective. Realistic hand-brushed matte paint, bold clean silhouette, tactile surface details and highlights readable at small scale. Palette of blue-green painted steel, charcoal, brass, amber and worn ivory. Original design. Exactly one complete isolated object centered in the canvas, 8 percent margin on every side. Genuine transparent background including holes. No shadow floating outside object. No environment, floor, checkerboard, ground, people or extra objects. No words, letters, watermarks, logos, or text.",
+      "referenceMethod": "Body measured by calling the native ROP_Renderer.prop on a map decoration with an instrumented Canvas context. Text and floor shadow excluded from bounds.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+      "referenceSourceSha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+      "referenceEnvelope": {
+        "left": -55,
+        "right": 55,
+        "top": -182,
+        "bottom": 2
+      },
+      "exact": false,
+      "visualReview": "Tour de traitement bordée de passerelles."
+    },
+    {
+      "id": "prop-cocoon",
+      "file": "assets/prop-cocoon.png",
+      "sha256": "ec3c41cca48e5e448bb23218b2c6c82083a9b733f1d2ce5dc22f23a64191670e",
+      "bytes": 1782589,
+      "pixels": {
+        "width": 864,
+        "height": 1821
+      },
+      "bounds": {
+        "x": 94,
+        "y": 9,
+        "w": 668,
+        "h": 1799
+      },
+      "anchor": {
+        "x": 428.0,
+        "y": 1808
+      },
+      "height": 164,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-13",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "An individual game sprite of one isolated object for a hand-painted 2D side-scroller set in a retrofuturist 2179 industrial prospecting colony. One fantastical desiccated cocoon of dark honey amber resin and curved black interwoven roots with a split dry opening, empty and suspended. Eerie landscape object. Height 2.16 times width. Strict side-on orthographic view facing us, no isometric distortion or perspective. Realistic hand-brushed matte paint, bold clean silhouette, tactile surface details and highlights readable at small scale. Palette of blue-green painted steel, charcoal, brass, amber and worn ivory. Original design. Exactly one complete isolated object centered in the canvas, 8 percent margin on every side. Genuine transparent background including holes. No shadow floating outside object. No environment, floor, checkerboard, ground, people or extra objects. No words, letters, watermarks, logos, or text.",
+      "referenceMethod": "Body measured by calling the native ROP_Renderer.prop on a map decoration with an instrumented Canvas context. Text and floor shadow excluded from bounds.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+      "referenceSourceSha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+      "referenceEnvelope": {
+        "left": -38,
+        "right": 38,
+        "top": -170,
+        "bottom": -6
+      },
+      "exact": false,
+      "visualReview": "Cocon de résine vide à nervures sombres."
+    },
+    {
+      "id": "prop-trace-mark",
+      "file": "assets/prop-trace-mark.png",
+      "sha256": "52e33a19b08a3cfd32d489bf47c7310be424e133033defa576935b8c1665bc30",
+      "bytes": 2300766,
+      "pixels": {
+        "width": 1520,
+        "height": 1035
+      },
+      "bounds": {
+        "x": 92,
+        "y": 155,
+        "w": 1335,
+        "h": 726
+      },
+      "anchor": {
+        "x": 759.5,
+        "y": 881
+      },
+      "height": 49,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-13",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "An individual game sprite of one isolated object for a hand-painted 2D side-scroller set in a retrofuturist 2179 industrial prospecting colony. A weathered small flat orange trail marker board, very simple black mountain pictogram of two diagonal mountain peaks on its front face, fastened at two corners with dull rivets. Width 1.47 times height. Strict side-on orthographic view facing us, no isometric distortion or perspective. Realistic hand-brushed matte paint, bold clean silhouette, tactile surface details and highlights readable at small scale. Palette of blue-green painted steel, charcoal, brass, amber and worn ivory. Original design. Exactly one complete isolated object centered in the canvas, 8 percent margin on every side. Genuine transparent background including holes. No shadow floating outside object. No environment, floor, checkerboard, ground, people or extra objects. No words, letters, watermarks, logos, or text.",
+      "referenceMethod": "Body measured by calling the native ROP_Renderer.prop on a map decoration with an instrumented Canvas context. Text and floor shadow excluded from bounds.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+      "referenceSourceSha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+      "referenceEnvelope": {
+        "left": -36,
+        "right": 36,
+        "top": -148,
+        "bottom": -99
+      },
+      "exact": false,
+      "visualReview": "Repère orange portant un pictogramme de montagne."
+    },
+    {
+      "id": "prop-blanket",
+      "file": "assets/prop-blanket.png",
+      "sha256": "ce7e295c16b1fc3fbe53ef3c72447c3ca044a9e359d4d2b1ad0390a68b4f438b",
+      "bytes": 2051754,
+      "pixels": {
+        "width": 2127,
+        "height": 739
+      },
+      "bounds": {
+        "x": 83,
+        "y": 198,
+        "w": 1970,
+        "h": 396
+      },
+      "anchor": {
+        "x": 1068.0,
+        "y": 594
+      },
+      "height": 27,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-13",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "An individual game sprite of one isolated object for a hand-painted 2D side-scroller set in a retrofuturist 2179 industrial prospecting colony. A single tightly folded plaid blanket, faded green wool and subtle ivory stripes, seen almost edge-on resting horizontally. Neat folds and small tassels. Width 3.8 times height. Strict side-on orthographic view facing us, no isometric distortion or perspective. Realistic hand-brushed matte paint, bold clean silhouette, tactile surface details and highlights readable at small scale. Palette of blue-green painted steel, charcoal, brass, amber and worn ivory. Original design. Exactly one complete isolated object centered in the canvas, 8 percent margin on every side. Genuine transparent background including holes. No shadow floating outside object. No environment, floor, checkerboard, ground, people or extra objects. No words, letters, watermarks, logos, or text.",
+      "referenceMethod": "Body measured by calling the native ROP_Renderer.prop on a map decoration with an instrumented Canvas context. Text and floor shadow excluded from bounds.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+      "referenceSourceSha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+      "referenceEnvelope": {
+        "left": -50,
+        "right": 53,
+        "top": -25,
+        "bottom": 2
+      },
+      "exact": false,
+      "visualReview": "Couverture verte pliée, à carreaux clairs."
+    },
+    {
+      "id": "prop-ration",
+      "file": "assets/prop-ration.png",
+      "sha256": "d6bd1360eaceddf7c967a6948cd8ca0fd82373dec38e8fe5e258aa1e43a036cb",
+      "bytes": 2295676,
+      "pixels": {
+        "width": 1635,
+        "height": 962
+      },
+      "bounds": {
+        "x": 73,
+        "y": 122,
+        "w": 1488,
+        "h": 725
+      },
+      "anchor": {
+        "x": 817.0,
+        "y": 847
+      },
+      "height": 40,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-13",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "An individual game sprite of one isolated object for a hand-painted 2D side-scroller set in a retrofuturist 2179 industrial prospecting colony. Plain sealed rectangular parcel of emergency food in a faded tan waxed wrapper with green edges. Central label area is completely blank. Width 1.7 times height. Strict side-on orthographic view facing us, no isometric distortion or perspective. Realistic hand-brushed matte paint, bold clean silhouette, tactile surface details and highlights readable at small scale. Palette of blue-green painted steel, charcoal, brass, amber and worn ivory. Original design. Exactly one complete isolated object centered in the canvas, 8 percent margin on every side. Genuine transparent background including holes. No shadow floating outside object. No environment, floor, checkerboard, ground, people or extra objects. No words, letters, watermarks, logos, or text.",
+      "referenceMethod": "Body measured by calling the native ROP_Renderer.prop on a map decoration with an instrumented Canvas context. Text and floor shadow excluded from bounds.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+      "referenceSourceSha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+      "referenceEnvelope": {
+        "left": -29,
+        "right": 39,
+        "top": -40,
+        "bottom": 0
+      },
+      "exact": false,
+      "visualReview": "Ration individuelle emballée."
+    },
+    {
+      "id": "prop-seat",
+      "file": "assets/prop-seat.png",
+      "sha256": "aaa23107943fdeaf88f55b5fcea114619e5bf271176e214f6fc502abb2198a6e",
+      "bytes": 2210977,
+      "pixels": {
+        "width": 1681,
+        "height": 936
+      },
+      "bounds": {
+        "x": 67,
+        "y": 97,
+        "w": 1546,
+        "h": 765
+      },
+      "anchor": {
+        "x": 840.0,
+        "y": 862
+      },
+      "height": 69,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-13",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "An individual game sprite of one isolated object for a hand-painted 2D side-scroller set in a retrofuturist 2179 industrial prospecting colony. A short two-person integrated lounge bench with ribbed blue moss-green upholstery over a rectangular black metal box frame. Width 1.8 times height. Strict side-on orthographic view facing us, no isometric distortion or perspective. Realistic hand-brushed matte paint, bold clean silhouette, tactile surface details and highlights readable at small scale. Palette of blue-green painted steel, charcoal, brass, amber and worn ivory. Original design. Exactly one complete isolated object centered in the canvas, 8 percent margin on every side. Genuine transparent background including holes. No shadow floating outside object. No environment, floor, checkerboard, ground, people or extra objects. No words, letters, watermarks, logos, or text.",
+      "referenceMethod": "Body measured by calling the native ROP_Renderer.prop on a map decoration with an instrumented Canvas context. Text and floor shadow excluded from bounds.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+      "referenceSourceSha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+      "referenceEnvelope": {
+        "left": -64,
+        "right": 61,
+        "top": -69,
+        "bottom": 0
+      },
+      "exact": false,
+      "visualReview": "Banquette capitonnée sur bâti de métal sombre."
+    },
+    {
+      "id": "prop-planter",
+      "file": "assets/prop-planter.png",
+      "sha256": "4e0e24cf222528586fe17bc4dd0818a7fd84117712fc8eea6841f42c47dddd81",
+      "bytes": 1950132,
+      "pixels": {
+        "width": 1860,
+        "height": 846
+      },
+      "bounds": {
+        "x": 69,
+        "y": 127,
+        "w": 1721,
+        "h": 609
+      },
+      "anchor": {
+        "x": 929.5,
+        "y": 736
+      },
+      "height": 103.30515485383202,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-13",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "An individual game sprite of one isolated object for a hand-painted 2D side-scroller set in a retrofuturist 2179 industrial prospecting colony. A low broad rectangular raised herb planter on short metal stilts with a drip tray, teal enameled rectangular base and four little clumps of green salad leaves. Width 2.2 times height. Strict side-on orthographic view facing us, no isometric distortion or perspective. Realistic hand-brushed matte paint, bold clean silhouette, tactile surface details and highlights readable at small scale. Palette of blue-green painted steel, charcoal, brass, amber and worn ivory. Original design. Exactly one complete isolated object centered in the canvas, 8 percent margin on every side. Genuine transparent background including holes. No shadow floating outside object. No environment, floor, checkerboard, ground, people or extra objects. No words, letters, watermarks, logos, or text.",
+      "referenceMethod": "Body measured by calling the native ROP_Renderer.prop on a map decoration with an instrumented Canvas context. Text and floor shadow excluded from bounds.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+      "referenceSourceSha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+      "referenceEnvelope": {
+        "left": -110,
+        "right": 115,
+        "top": -84.30515485383202,
+        "bottom": 19
+      },
+      "exact": false,
+      "visualReview": "Bac de culture sur pieds avec végétation."
+    },
+    {
+      "id": "prop-sign",
+      "file": "assets/prop-sign.png",
+      "sha256": "a5d0152c4ba128376138cf1db88e5c1b0a9329a355f9312443363b90cc8fd27c",
+      "bytes": 1412307,
+      "pixels": {
+        "width": 2172,
+        "height": 724
+      },
+      "bounds": {
+        "x": 92,
+        "y": 186,
+        "w": 1988,
+        "h": 351
+      },
+      "anchor": {
+        "x": 1086.0,
+        "y": 537
+      },
+      "height": 40,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-13",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "An individual game sprite of one isolated object for a hand-painted 2D side-scroller set in a retrofuturist 2179 industrial prospecting colony. A single long and very flat rectangular blank wall sign with a recessed, plain dark blue-green center occupying 90 percent of its surface. A narrow riveted dull silver bezel along the edges. No writing. Width 4.25 times height. Strict side-on orthographic view facing us, no isometric distortion or perspective. Realistic hand-brushed matte paint, bold clean silhouette, tactile surface details and highlights readable at small scale. Palette of blue-green painted steel, charcoal, brass, amber and worn ivory. Original design. Exactly one complete isolated object centered in the canvas, 8 percent margin on every side. Genuine transparent background including holes. No shadow floating outside object. No environment, floor, checkerboard, ground, people or extra objects. No words, letters, watermarks, logos, or text.",
+      "referenceMethod": "Body measured by calling the native ROP_Renderer.prop on a map decoration with an instrumented Canvas context. Text and floor shadow excluded from bounds.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+      "referenceSourceSha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+      "referenceEnvelope": {
+        "left": -85,
+        "right": 85,
+        "top": -170,
+        "bottom": -130
+      },
+      "exact": false,
+      "visualReview": "Panneau bleu-vert à bordure rivetée."
+    },
+    {
+      "id": "prop-panel",
+      "file": "assets/prop-panel.png",
+      "sha256": "e078b32e6d196bdbcaf9c22d430f03573cb5264ab46759ab2e686e39d2bc4b14",
+      "bytes": 2279661,
+      "pixels": {
+        "width": 1345,
+        "height": 1169
+      },
+      "bounds": {
+        "x": 81,
+        "y": 73,
+        "w": 1183,
+        "h": 1020
+      },
+      "anchor": {
+        "x": 672.5,
+        "y": 1093
+      },
+      "height": 78,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-13",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "An individual game sprite of one isolated object for a hand-painted 2D side-scroller set in a retrofuturist 2179 industrial prospecting colony. A vintage workstation control console as a single object. Thick green CRT in a squat grey case with short keyboard, cabinets underneath, a pair of orange buttons, broad flat base. Width 1.15 times height. Strict side-on orthographic view facing us, no isometric distortion or perspective. Realistic hand-brushed matte paint, bold clean silhouette, tactile surface details and highlights readable at small scale. Palette of blue-green painted steel, charcoal, brass, amber and worn ivory. Original design. Exactly one complete isolated object centered in the canvas, 8 percent margin on every side. Genuine transparent background including holes. No shadow floating outside object. No environment, floor, checkerboard, ground, people or extra objects. No words, letters, watermarks, logos, or text.",
+      "referenceMethod": "Body measured by calling the native ROP_Renderer.prop on a map decoration with an instrumented Canvas context. Text and floor shadow excluded from bounds.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+      "referenceSourceSha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+      "referenceEnvelope": {
+        "left": -40,
+        "right": 50,
+        "top": -78,
+        "bottom": 0
+      },
+      "exact": false,
+      "visualReview": "Poste à écran cathodique et pupitre intégré."
     }
   ],
   "notSelected": [
@@ -5249,6 +6437,414 @@
           {
             "id": "airlock-set-0",
             "room": "airlock"
+          }
+        ]
+      },
+      "fidelity1to1": "not_certified"
+    },
+    {
+      "id": "pass12-20261213",
+      "assets": [
+        "prop-tractor",
+        "prop-shuttle",
+        "prop-rock",
+        "prop-rock-fragment",
+        "prop-survey-stake",
+        "prop-screen",
+        "prop-map",
+        "prop-radio-mast",
+        "prop-hab-door",
+        "prop-door-plaque",
+        "prop-drawing",
+        "prop-toy",
+        "prop-photo",
+        "prop-tray",
+        "prop-tools",
+        "prop-pallet",
+        "prop-transformer",
+        "prop-coil",
+        "prop-tower",
+        "prop-cocoon",
+        "prop-trace-mark",
+        "prop-blanket",
+        "prop-ration",
+        "prop-seat",
+        "prop-planter",
+        "prop-sign",
+        "prop-panel"
+      ],
+      "newOriginalPngs": 27,
+      "newOriginalBytes": 53084715,
+      "historicalManifestSha256": "99e3e7d237054a7f45ded01f395b54416131af62ea7001361460f5f93c9df2c7",
+      "placements": {
+        "tractor": [
+          {
+            "id": "pad-set-5",
+            "room": "pad"
+          },
+          {
+            "id": "workshop-set-1",
+            "room": "workshop"
+          }
+        ],
+        "shuttle": [
+          {
+            "id": "hangar-set-0",
+            "room": "hangar"
+          }
+        ],
+        "rock": [
+          {
+            "id": "road-set-1",
+            "room": "road"
+          },
+          {
+            "id": "road-set-2",
+            "room": "road"
+          },
+          {
+            "id": "plateau-set-0",
+            "room": "plateau"
+          },
+          {
+            "id": "plateau-set-1",
+            "room": "plateau"
+          },
+          {
+            "id": "plateau-set-3",
+            "room": "plateau"
+          }
+        ],
+        "rock-fragment": [
+          {
+            "id": "pad-detail-4",
+            "room": "pad"
+          },
+          {
+            "id": "road-detail-4",
+            "room": "road"
+          },
+          {
+            "id": "plateau-detail-4",
+            "room": "plateau"
+          },
+          {
+            "id": "derelict-detail-2",
+            "room": "derelict"
+          },
+          {
+            "id": "approach-detail-4",
+            "room": "approach"
+          }
+        ],
+        "survey-stake": [
+          {
+            "id": "pad-detail-0",
+            "room": "pad"
+          },
+          {
+            "id": "road-detail-0",
+            "room": "road"
+          },
+          {
+            "id": "plateau-detail-0",
+            "room": "plateau"
+          },
+          {
+            "id": "approach-detail-0",
+            "room": "approach"
+          }
+        ],
+        "screen": [
+          {
+            "id": "ops-set-1",
+            "room": "ops"
+          },
+          {
+            "id": "ops-set-4",
+            "room": "ops"
+          },
+          {
+            "id": "records-set-4",
+            "room": "records"
+          },
+          {
+            "id": "shuttle-set-3",
+            "room": "shuttle"
+          }
+        ],
+        "map": [
+          {
+            "id": "ops-set-5",
+            "room": "ops"
+          },
+          {
+            "id": "survey-set-0",
+            "room": "survey"
+          }
+        ],
+        "radio-mast": [
+          {
+            "id": "ops-detail-2",
+            "room": "ops"
+          },
+          {
+            "id": "survey-detail-2",
+            "room": "survey"
+          },
+          {
+            "id": "aerial-set-0",
+            "room": "aerial"
+          },
+          {
+            "id": "aerial-set-1",
+            "room": "aerial"
+          }
+        ],
+        "hab-door": [
+          {
+            "id": "hab-set-0",
+            "room": "hab"
+          },
+          {
+            "id": "hab-set-2",
+            "room": "hab"
+          },
+          {
+            "id": "hab-set-4",
+            "room": "hab"
+          }
+        ],
+        "door-plaque": [
+          {
+            "id": "hab-detail-0",
+            "room": "hab"
+          }
+        ],
+        "drawing": [
+          {
+            "id": "hab-set-5",
+            "room": "hab"
+          },
+          {
+            "id": "jorden-set-2",
+            "room": "jorden"
+          },
+          {
+            "id": "recreation-set-4",
+            "room": "recreation"
+          },
+          {
+            "id": "vent_hab-set-4",
+            "room": "vent_hab"
+          },
+          {
+            "id": "refuge-set-3",
+            "room": "refuge"
+          },
+          {
+            "id": "nest-set-0",
+            "room": "nest"
+          }
+        ],
+        "toy": [
+          {
+            "id": "jorden-set-5",
+            "room": "jorden"
+          },
+          {
+            "id": "refuge-set-0",
+            "room": "refuge"
+          },
+          {
+            "id": "nest-set-2",
+            "room": "nest"
+          }
+        ],
+        "photo": [
+          {
+            "id": "jorden-detail-0",
+            "room": "jorden"
+          },
+          {
+            "id": "refuge-detail-1",
+            "room": "refuge"
+          },
+          {
+            "id": "nest-set-8",
+            "room": "nest"
+          }
+        ],
+        "tray": [
+          {
+            "id": "mess-detail-3",
+            "room": "mess"
+          }
+        ],
+        "tools": [
+          {
+            "id": "garage-set-0",
+            "room": "garage"
+          },
+          {
+            "id": "garage-set-1",
+            "room": "garage"
+          },
+          {
+            "id": "survey-set-3",
+            "room": "survey"
+          }
+        ],
+        "pallet": [
+          {
+            "id": "stores-set-2",
+            "room": "stores"
+          },
+          {
+            "id": "hangar-set-4",
+            "room": "hangar"
+          }
+        ],
+        "transformer": [
+          {
+            "id": "power-set-0",
+            "room": "power"
+          },
+          {
+            "id": "power-set-2",
+            "room": "power"
+          }
+        ],
+        "coil": [
+          {
+            "id": "power-set-5",
+            "room": "power"
+          }
+        ],
+        "tower": [
+          {
+            "id": "approach-set-0",
+            "room": "approach"
+          },
+          {
+            "id": "approach-set-3",
+            "room": "approach"
+          }
+        ],
+        "cocoon": [
+          {
+            "id": "hive-set-1",
+            "room": "hive"
+          },
+          {
+            "id": "hive-set-5",
+            "room": "hive"
+          },
+          {
+            "id": "hive-detail-2",
+            "room": "hive"
+          },
+          {
+            "id": "coolant-set-2",
+            "room": "coolant"
+          },
+          {
+            "id": "coolant-detail-2",
+            "room": "coolant"
+          }
+        ],
+        "trace-mark": [
+          {
+            "id": "vent_hab-detail-4",
+            "room": "vent_hab"
+          },
+          {
+            "id": "vent_med-detail-4",
+            "room": "vent_med"
+          },
+          {
+            "id": "vent_survey-detail-4",
+            "room": "vent_survey"
+          },
+          {
+            "id": "refuge-detail-2",
+            "room": "refuge"
+          },
+          {
+            "id": "nest-set-3",
+            "room": "nest"
+          }
+        ],
+        "blanket": [
+          {
+            "id": "refuge-set-1",
+            "room": "refuge"
+          },
+          {
+            "id": "nest-set-1",
+            "room": "nest"
+          }
+        ],
+        "ration": [
+          {
+            "id": "refuge-set-2",
+            "room": "refuge"
+          },
+          {
+            "id": "pantry-set-4",
+            "room": "pantry"
+          }
+        ],
+        "seat": [
+          {
+            "id": "shuttle-set-0",
+            "room": "shuttle"
+          },
+          {
+            "id": "shuttle-set-1",
+            "room": "shuttle"
+          }
+        ],
+        "planter": [
+          {
+            "id": "greenhouse-v09-4",
+            "room": "greenhouse"
+          },
+          {
+            "id": "greenhouse-v09-5",
+            "room": "greenhouse"
+          },
+          {
+            "id": "greenhouse-v09-6",
+            "room": "greenhouse"
+          },
+          {
+            "id": "greenhouse-v09-7",
+            "room": "greenhouse"
+          }
+        ],
+        "sign": [
+          {
+            "id": "concourse-set-2",
+            "room": "concourse"
+          }
+        ],
+        "panel": [
+          {
+            "id": "airlock-set-3",
+            "room": "airlock"
+          },
+          {
+            "id": "power-set-1",
+            "room": "power"
+          },
+          {
+            "id": "power-set-3",
+            "room": "power"
+          },
+          {
+            "id": "lift-set-1",
+            "room": "lift"
           }
         ]
       },

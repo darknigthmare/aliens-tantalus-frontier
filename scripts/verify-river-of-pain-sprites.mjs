@@ -759,7 +759,7 @@ test('only static noncollidable props change; physical cover, portal and object 
 
 test('decorative prop contracts match real native body bounds, including wall mounts and wheel bottoms', async () => {
   const fixture = await runtime(), candidates = roomProps(fixture.context);
-  assert.equal(Object.keys(propLayouts).length, 64);
+  assert.equal(Object.keys(propLayouts).length, 91);
   for (const [kind, layout] of Object.entries(propLayouts)) {
     const candidate = candidates.find(row => row.prop.kind === kind && decorative(row.prop));
     assert.ok(candidate, kind + ' exists as decorative content in the frozen map.');
@@ -785,7 +785,7 @@ test('decorative prop contracts match real native body bounds, including wall mo
   }
 });
 
-test('all 299 admitted map instances use PNGs and all 40 physical instances retain their exact native rendering', async () => {
+test('all 378 admitted map instances use PNGs and all 59 physical instances retain their exact native rendering', async () => {
   const native = await runtime(), covered = await runtime(Object.keys(propLayouts).map(kind => propAsset(kind)));
   const beforeMap = JSON.stringify(covered.context.ROP_DATA.rooms), beforeState = JSON.stringify(covered.sim.s);
   let admitted = 0, physical = 0;
@@ -803,7 +803,7 @@ test('all 299 admitted map instances use PNGs and all 40 physical instances reta
       assert.equal(JSON.stringify(covered.calls), JSON.stringify(native.calls), prop.id + ': complete native body.');
     }
   }
-  assert.equal(admitted, 299); assert.equal(physical, 40);
+  assert.equal(admitted, 378); assert.equal(physical, 59);
   assert.equal(JSON.stringify(covered.context.ROP_DATA.rooms), beforeMap, 'Positions, routes and footprints stay native.');
   assert.equal(JSON.stringify(covered.sim.s), beforeState, 'Rendering does not mutate simulation or saves.');
 });
@@ -933,7 +933,15 @@ test('native captions retain their exact words, world position, size and colour 
       assert.equal(imagePaint.globalAlpha, originalPaint.globalAlpha);
     }
   }
-  assert.deepEqual([...labels].sort(), ['!', 'FIRE', 'FUEL', 'STOCK', 'UNITÉ OBSTÉTRICALE', 'W-Y']);
+  assert.deepEqual([...labels].sort(), ['!', 'FIRE', 'FOOD', 'FUEL', 'HAB 11', 'HADLEY’S HOPE', 'HOME', 'SERVICE', 'STOCK', 'UNITÉ OBSTÉTRICALE', 'W-Y']);
+  const doors = roomProps(covered.context).filter(row => row.prop.kind === 'hab-door' && decorative(row.prop));
+  assert.equal(doors.length, 3);
+  for (const { room, prop } of doors) {
+    native.calls.length = 0; covered.calls.length = 0;
+    native.renderer.prop(prop, room, native.sim.s);
+    covered.renderer.prop(prop, room, covered.sim.s);
+    assert.deepEqual(words(covered.calls), words(native.calls), prop.id + ' retains its own address.');
+  }
 });
 
 test('new decorative PNG failures restore the whole native body and caption without changing save state', async () => {
@@ -957,7 +965,7 @@ test('new decorative PNG failures restore the whole native body and caption with
 test('static admitted native bodies remain stable; other dynamic hardware remains native', async () => {
   const fixture = await runtime([], null, { recordStyles: true });
   const candidates = roomProps(fixture.context);
-  for (const kind of Object.keys(propLayouts).filter(kind => !['bed', 'beacon', 'antenna'].includes(kind))) {
+  for (const kind of Object.keys(propLayouts).filter(kind => !['bed', 'beacon', 'antenna', 'radio-mast', 'survey-stake'].includes(kind))) {
     const { room, prop } = candidates.find(row => row.prop.kind === kind && decorative(row.prop));
     fixture.sim.s.phase = 0; fixture.renderer.time = 0;
     fixture.calls.length = 0; fixture.renderer.prop(prop, room, fixture.sim.s);
@@ -1022,6 +1030,44 @@ test('illustrated beds, tanks, beacons and antennas retain their exact native st
       if (kind === 'beacon' || kind === 'antenna') assert.equal(actual[1].args[4], phase < 2 ? '#e4d29e' : '#d79666');
     }
   }
+});
+
+test('survey stakes and radio masts retain the native light and power state at every placement', async () => {
+  const kinds = ['radio-mast', 'survey-stake'];
+  const native = await runtime(), covered = await runtime(kinds.map(kind => propAsset(kind)));
+  function watch(fixture) {
+    const lights = [];
+    for (const method of ['glow', 'rect']) {
+      const original = fixture.renderer[method];
+      fixture.renderer[method] = function (...args) {
+        lights.push({ method, args });
+        return original.apply(this, args);
+      };
+    }
+    return lights;
+  }
+  const expected = watch(native), actual = watch(covered), modes = new Set();
+  const placements = roomProps(covered.context).filter(({ prop }) => kinds.includes(prop.kind) && decorative(prop));
+  assert.equal(placements.length, 8);
+  for (const { prop, room } of placements) {
+    for (const phase of [0, 1, 2, 3, 4]) for (const power of [0, 5]) {
+      for (const fixture of [native, covered]) {
+        fixture.sim.s.phase = phase;
+        for (const circuit of Object.keys(fixture.sim.s.systems.circuits)) fixture.sim.s.systems.circuits[circuit] = power;
+        fixture.calls.length = 0;
+      }
+      const before = JSON.stringify(covered.sim.s), canvas = covered.canvasState();
+      expected.length = actual.length = 0;
+      native.renderer.prop(prop, room, native.sim.s);
+      covered.renderer.prop(prop, room, covered.sim.s);
+      assert.deepEqual(actual, expected, prop.id + ' preserves lamp colour and glow.');
+      assert.equal(pngs(covered.calls).length, 1);
+      assert.equal(JSON.stringify(covered.sim.s), before);
+      assert.deepEqual(covered.canvasState(), canvas);
+      modes.add(actual.some(draw => draw.method === 'glow'));
+    }
+  }
+  assert.deepEqual([...modes].sort(), [false, true]);
 });
 
 test('inventory PNGs decorate the real armory factory without replacing its controls or granting supplies', async () => {
@@ -1210,7 +1256,9 @@ test('painted rooms preserve the native architecture until ready and when image 
     assert.equal(canvasState().depth, 0);
     return pngs(calls);
   };
-  const unknown = context.ROP_DATA.rooms.find(room => !visualPlanes.some(row => row.room === room.id));
+  assert.deepEqual(visualPlanes.map(row => row.room).sort(), [...rooms.keys()].sort());
+  // All current rooms have a painting. A new id must still fall back safely.
+  const unknown = { ...rooms.get('pad'), id: 'unlisted_room' };
   assert.deepEqual(draw(unknown), []);
   assert.equal(images.length, 0);
   for (const [index, row] of visualPlanes.entries()) {

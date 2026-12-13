@@ -1,5 +1,15 @@
 # Références visuelles — Alien: Earth V12
 
+## PASS12 — dessins de référence du projet
+
+Les huit images du 13 décembre 2026 utilisent le matériel du dépôt au commit `dc1c5bd65e9596fdfc84a2844027613a00bb96b9`. Les empreintes figurent dans [le manifeste](manifest.json) et les instructions de génération dans [le registre](generation-ledger.json).
+
+Le point de départ de Sullivan est le tracé natif de `drawHuman` sans arme, orienté à droite, sur un canevas de 620 × 480. Le portrait de Teng fournit un repère de rendu. Le visage de Sullivan et la construction du vêtement restent une interprétation. La mention MGT et la palette viennent du dessin de jeu.
+
+Les deux individus et les deux hôtes reprennent le tracé de `drawCreature` à l’instant 0,32 du rendu. Le modèle de Neverland est plus clair et ramassé. Le mouton est orienté à droite et la silhouette en tenue bleue regarde à gauche. L’étude de l’hôte mobile conserve l’abstraction du visage à œil unique propre au jeu.
+
+Les profils gauches de la Mouche et du Facehugger s’appuient sur les PNG de la passe 8. L’étape intermédiaire de l’Orchidée reprend les deux états précédents. Les huit originaux sont conservés sans retouche. Les bords translucides peuvent produire un léger halo. Les tests de sélection protègent les vues et poses incompatibles.
+
 Les photographies et concepts servent de références et ne sont pas redistribués. Les PNG générés sont distincts des images sources. Le manifeste conserve la page primaire, un nom descriptif et l’empreinte des octets de la référence consultée. Les adresses techniques CDN à identifiants opaques restent hors de ce suivi public.
 
 ## Sources utilisées

@@ -33,6 +33,17 @@
     ['world-planet4-fern-spread', { kind: 'fern', instances: ['forest-detail-4', 'aqueduct-v7-p15', 'windfall-v8-p7', 'sporehollow-v8-p6'] }],
     ['world-planet4-driftwood', { kind: 'log', instances: ['landing-detail-4', 'forest-detail-3', 'reeds-detail-5', 'windfall-v8-p12', 'sporehollow-v8-p12'] }],
   ]);
+  // Additional V017 workbook rows verified against native room geometry.
+  // The V026 source manifest and the checks on its original keys stay intact.
+  // Each extra placement is indexed only after validating its source sprite.
+  const SURFACE_PLACEMENTS_PASS12 = new Map([
+    ['prop-landing-cargo-crate', ['burning-detail-3', 'plaza-detail-4', 'lifter-detail-2',
+      'cargo-detail-1', 'cargo-detail-2']],
+    ['world-planet4-fern-crown', ['ravine-detail-3', 'surveyblind-v8-p12',
+      'windfall-v8-p8', 'sporehollow-v8-p9']],
+    ['world-planet4-fern-spread', ['garden-detail-3', 'windfall-v8-p9', 'sporehollow-v8-p8']],
+    ['world-planet4-driftwood', ['wheat-detail-5', 'burning-detail-4', 'surveyblind-v8-p10']]
+  ]);
   // These are the actual player costume scopes; the three ducts require crawling.
   // The independent activation tableau never borrows a campaign costume or cycle.
   const WALK_ROOMS = Object.freeze({
@@ -227,12 +238,13 @@
           || input.renderLayer !== undefined || input.backgroundFit !== undefined) {
         throw new Error('Invalid opaque background admission: ' + id);
       }
+      const extra = SURFACE_PLACEMENTS_PASS12.get(id) || [];
       const entry = Object.freeze({ id, kind, key, state, path, width, height, bytes, sha256,
         alphaBounds: Object.freeze(b.slice()), anchor, logicalHeight: input.logicalHeight,
         sourceFacing: input.sourceFacing, verified1to1: false,
-        rooms: rooms && Object.freeze(rooms.slice()),
+        rooms: rooms && Object.freeze(rooms.concat(extra.map(instance => instance.split('-')[0]))),
         ...(surface ? { surfaceKind: surface.kind } : {}),
-        ...(surface || reviewedSeat ? { instances: Object.freeze(input.instances.slice()) } : {}),
+        ...(surface || reviewedSeat ? { instances: Object.freeze(input.instances.concat(extra)) } : {}),
         ...(actors ? { actors: Object.freeze(actors.slice()) } : {}),
         ...(input.imagePolicy ? { imagePolicy: input.imagePolicy } : {}),
         ...(background ? { renderLayer: input.renderLayer, backgroundFit: input.backgroundFit } : {}),

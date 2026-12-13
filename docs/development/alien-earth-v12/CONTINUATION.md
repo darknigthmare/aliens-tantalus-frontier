@@ -1,5 +1,13 @@
 # Reprise technique et validation — Alien: Earth V12
 
+## Continuation PASS12 — 13 décembre 2026
+
+Le jeu reçoit huit PNG RGBA de 10 976 149 octets au total. Les 116 images occupent 237 717 265 octets. Le graphe d’exécution comprend 27 modules JavaScript. Le nouveau module `src/alien-earth-records-pass12.js` associe les bornes et les fiches aux images du registre. La sauvegarde ne reçoit aucun champ supplémentaire.
+
+Pour vérifier le raccord, servir le dossier du module en HTTP local, puis lancer depuis la racine `python scripts/qa-earth-records-pass12-20261213.py URL DOSSIER_DE_SORTIE`. Le test pilote Chromium, positionne le joueur près de chaque archive et vérifie la collecte en français et en anglais. Il relit le document AR-61 via le journal, contrôle le codex, observe sept poses avec leur minuterie figée et simule deux images manquantes. Le [reçu](PASS12_20261213.json) détaille le périmètre.
+
+La suite vise les cycles animés, les variantes de scène et les silhouettes des conduits. Les limites antérieures concernant les costumes et la géométrie filmée restent valables. Le registre contient désormais un portrait provisoire de Sullivan et les quatre profils jusque-là sans illustration.
+
 ## Continuation PASS11 — 12 décembre 2026
 
 Les 70 panoramas RVB de 2 172 × 724 pixels se chargent à la demande. Les 62 nouveaux originaux occupent 147 366 946 octets. Les 108 PNG du lot complet occupent 226 741 116 octets. Le jeu compilé comprend ces PNG, 26 modules JavaScript, son document HTML et sa feuille de style.

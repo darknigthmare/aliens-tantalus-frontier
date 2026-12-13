@@ -7,6 +7,27 @@
 - [Notes éditoriales](EDITORIAL_NOTES.json) : compléments sourcés et distinctions de continuité.
 - [Registre des illustrations](PRODUCTION_ASSETS.json) : images de production réservées à la bible, avec fichiers, références, interprétations et provenance de génération.
 
+## PASS12 du 13 décembre 2026 — repères de lecture
+
+**251 fiches sur 279** ont désormais une image de leur sujet. La [galerie](../GALLERY.html) contient 143 sprites et le [registre](PRODUCTION_ASSETS.json) contient 73 études de production, soit 204 555 168 octets. Sur ces études, 47 sont également utilisées en jeu. Les copies de diffusion conservent les octets d’origine et restent hors du décompte des nouveaux dessins.
+
+| Domaine | Fiches illustrées | Fiches à illustrer |
+| --- | ---: | ---: |
+| Personnages et créatures | 29 | 16 |
+| Lieux | 52 | 0 |
+| Armes et équipements | 19 | 8 |
+| Accessoires et mobilier | 109 | 3 |
+| Véhicules | 4 | 1 |
+| Vaisseaux | 5 | 0 |
+| Terrains et matériaux | 31 | 0 |
+| Planètes et satellites | 2 | 0 |
+
+Les **35 vues nouvelles** comprennent les 29 nouveaux décors, la [Terre depuis la station](production/earth-study-v1.png) et cinq intérieurs hors parcours. Les salles de récupération, la cabine de descente et l’hôpital orbital restent indépendants de la carte de la colonie.
+
+Les **14 planches nouvelles** comprennent treize études à quatre sujets et une [étude de navette](production/sheet-canot-study-v1.png) à quatre vues. Les 52 fiches des planches collectives indiquent la position de leur vignette, dans l’ordre de lecture. La [planche des reliefs](production/sheet-mineraux-study-v1.png) rapproche le gravier, les ornières, la résine et une nervure minérale. Les textures répétables et les raccords en jeu restent à produire.
+
+Les 28 fiches encore ouvertes comprennent seize personnages, onze éléments liés à l’armement et un engin dont la présence dans le texte reste à vérifier. Les études proposent des formes et des couleurs. Aucune fiche ne certifie une fidélité 1:1.
+
 ## PASS11 du 12 décembre 2026 — les fonds en jeu
 
 Le filtre **Fond peint en jeu** regroupe seize lieux. La fiche de chacun porte un lien vers la copie chargée dans la [version visuelle](../JOUER.html). Les 16 copies conservent les octets des études. Les 116 sprites et leurs ancres restent inchangés.

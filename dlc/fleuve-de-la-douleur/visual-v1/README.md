@@ -4,6 +4,16 @@ Cette présentation dérive de la version récupérée `0.9.0-candidate.1`. Elle
 des sprites PNG individuels au jeu existant. Ce travail ne constitue pas une
 récupération de la version 0.10 autrefois restée locale.
 
+## PASS12 du 13 décembre 2026 — les 47 salles de la colonie
+
+Les 47 salles du [jeu visuel](JOUER.html) ont leur propre fond peint. Les 31 ajouts comprennent 29 peintures originales, l’infirmerie et la serre. L’[étude du seuil](bible/production/derelict-threshold-study-v1.png) distingue l’accès à l’épave de la [vue extérieure du vaisseau](bible/production/derelict-study-v1.png).
+
+Les [143 sprites](GALLERY.html) incluent 27 nouveaux PNG transparents, soit 53 084 715 octets. Ces derniers habillent 79 emplacements décoratifs. Les 19 exemplaires des mêmes familles qui servent d’obstacles gardent leur dessin natif. Sur la route, le tracteur pilotable conserve ses commandes et son propre rendu. La navette posée dans le hangar et sa cabine ont chacune une illustration.
+
+Les numéros de porte suivent les identifiants des logements. Les mâts radio et les piquets de prospection conservent leurs voyants et leur halo lié à l’alimentation. Les tests comparent le dessin de ces signaux aux appels du moteur d’origine dans les cinq phases.
+
+La [bible](bible/README.md) détaille les limites des images et distingue les fiches documentaires du contenu jouable. Les adaptations restent à confronter aux sources avant toute validation de fidélité 1:1.
+
 ## PASS11 du 12 décembre 2026 — décors en couches
 
 Les [seize fonds peints](bible/BIBLE_FLEUVE_DOULEUR.html) suivent la caméra derrière les acteurs, les équipements et les seuils. Les supports des baies défilent à la vitesse du premier plan. L’éclairage dépend du circuit de chaque salle. La zone de marche et les collisions gardent les coordonnées d’origine.

@@ -1,0 +1,201 @@
+{
+  "schema": 1,
+  "version": "0.10.10",
+  "date": "2026-12-13",
+  "parentCommit": "dc1c5bd65e9596fdfc84a2844027613a00bb96b9",
+  "newOriginalPngs": 10,
+  "successfulImageCalls": 10,
+  "refusedNewAssetIds": [],
+  "generator": "image_gen",
+  "transparentBackground": false,
+  "pixelEditing": false,
+  "canonicalOneToOneCertified": false,
+  "projectSources": [
+    {
+      "path": "dlc/sea-of-sorrows/src/world-art.js",
+      "sha256": "7b9a4d0781f3cfc54a422e5c3a539c317ee3ffcef12f63b07fbb94551aa90e28"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/data/campaign.json",
+      "sha256": "9e6a975031967dc2a18709f24e6cc23523c2418c827c8af6ac09a63e6a0bddf0"
+    }
+  ],
+  "assets": [
+    {
+      "id": "backdrop/home",
+      "label": "Fenêtres sur la ville",
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/home.png",
+      "sha256": "79384f900ee9173dc57f9b0e38263abeef65dd3bf0164ba591662b7acb63ca73",
+      "sizeBytes": 2196370,
+      "width": 2172,
+      "height": 724,
+      "mode": "RGB",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native room kind, rear plane and material palette",
+      "adaptation": "Landscape, light, architecture and material details are original project designs.",
+      "roomIds": [
+        "s05"
+      ],
+      "prompt": "Original ultra-wide 3:1 panoramic horizontal background plate for a 2D scrolling adventure. Straight-on elevation from the side. One continuous landscape edge to edge, no border. The far background behind action only. No foreground, no walkable floor or path, no playable-looking door, no people or animals, no recognisable creatures, no tools, no weapons, no text, numbers, symbols, UI, logos or watermark. Realistic painterly industrial science fiction, intricate weathered materials, muted atmospheric depth, subdued light and tones behind characters, dark quiet lower third. Deep cyan shadows, occasional warm ochre accents. Intimate industrial workers apartment, a wall of open shelves of unmarked books, two small potted trailing plants, family crockery, amber light from a warm wall lamp, rumpled blankets on inset bunk, narrow rain-beaded window overlooking a distant sleeping city of soft glows."
+    },
+    {
+      "id": "backdrop/ship",
+      "label": "Le limbe au hublot",
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/ship.png",
+      "sha256": "833207924489d53881bf5d8babaa9cde18f65b4ac77bd9809ea541b86531c210",
+      "sizeBytes": 2275933,
+      "width": 2172,
+      "height": 724,
+      "mode": "RGB",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native room kind, rear plane and material palette",
+      "adaptation": "Landscape, light, architecture and material details are original project designs.",
+      "roomIds": [
+        "s07",
+        "s39"
+      ],
+      "prompt": "Original ultra-wide 3:1 panoramic horizontal background plate for a 2D scrolling adventure. Straight-on elevation from the side. One continuous landscape edge to edge, no border. The far background behind action only. No foreground, no walkable floor or path, no playable-looking door, no people or animals, no recognisable creatures, no tools, no weapons, no text, numbers, symbols, UI, logos or watermark. Realistic painterly industrial science fiction, intricate weathered materials, muted atmospheric depth, subdued light and tones behind characters, dark quiet lower third. Deep cyan shadows, occasional warm ochre accents. Interior pressurised observation room on an old industrial space tug, wide oval horizontal window with thick segmented steel mullions, the softly glowing amber limb of a beige planet streaked with storm clouds against deep space visible high through the window. Worn steel panels and bundled insulated conduits on the surrounding walls."
+    },
+    {
+      "id": "backdrop/armory",
+      "label": "Casiers de dotation",
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/armory.png",
+      "sha256": "b76c075b9b8228d38cefe238c11380732e493c9648791d2f45930fbf139343e0",
+      "sizeBytes": 2002132,
+      "width": 2172,
+      "height": 724,
+      "mode": "RGB",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native room kind, rear plane and material palette",
+      "adaptation": "Landscape, light, architecture and material details are original project designs.",
+      "roomIds": [
+        "s09"
+      ],
+      "prompt": "Original ultra-wide 3:1 panoramic horizontal background plate for a 2D scrolling adventure. Straight-on elevation from the side. One continuous landscape edge to edge, no border. The far background behind action only. No foreground, no walkable floor or path, no playable-looking door, no people or animals, no recognisable creatures, no tools, no weapons, no text, numbers, symbols, UI, logos or watermark. Realistic painterly industrial science fiction, intricate weathered materials, muted atmospheric depth, subdued light and tones behind characters, dark quiet lower third. Deep cyan shadows, occasional warm ochre accents. Inside a work depot. Closed dusty metal cabinets in neat staggered tiers, closed steel drawers with blank tags, structural ribbed steel columns, pipes, muted amber and blue ceiling strip lights and a few plain closed cargo crates, no equipment or supplies visible."
+    },
+    {
+      "id": "backdrop/derelict",
+      "label": "Carène sous les strates",
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/derelict.png",
+      "sha256": "34ef825c67979e3e2a174be99a4eee19a9e0558d525560df52cdc3305a643e1b",
+      "sizeBytes": 2481171,
+      "width": 2172,
+      "height": 724,
+      "mode": "RGB",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native room kind, rear plane and material palette",
+      "adaptation": "Landscape, light, architecture and material details are original project designs.",
+      "roomIds": [
+        "s19"
+      ],
+      "prompt": "Original ultra-wide 3:1 panoramic horizontal background plate for a 2D scrolling adventure. Straight-on elevation from the side. One continuous landscape edge to edge, no border. The far background behind action only. No foreground, no walkable floor or path, no playable-looking door, no people or animals, no recognisable creatures, no tools, no weapons, no text, numbers, symbols, UI, logos or watermark. Realistic painterly industrial science fiction, intricate weathered materials, muted atmospheric depth, subdued light and tones behind characters, dark quiet lower third. Deep cyan shadows, occasional warm ochre accents. Inside a monumental deep mine, the curved hull of a buried abandoned transport half sunk into layers of fine pale mineral deposits. Ancient patina of verdigris on the massive overlapping hull plates and long arched reinforcing beams, softly falling dust lit from above, no holes or openings."
+    },
+    {
+      "id": "backdrop/alien",
+      "label": "Côtes de céramique",
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/alien.png",
+      "sha256": "f328c23b494d653660b6dbbd02fe76629336f9ac46e500f37c51b6b3564b26c4",
+      "sizeBytes": 2443037,
+      "width": 2172,
+      "height": 724,
+      "mode": "RGB",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native room kind, rear plane and material palette",
+      "adaptation": "Landscape, light, architecture and material details are original project designs.",
+      "roomIds": [
+        "s20"
+      ],
+      "prompt": "Original ultra-wide 3:1 panoramic horizontal background plate for a 2D scrolling adventure. Straight-on elevation from the side. One continuous landscape edge to edge, no border. The far background behind action only. No foreground, no walkable floor or path, no playable-looking door, no people or animals, no recognisable creatures, no tools, no weapons, no text, numbers, symbols, UI, logos or watermark. Realistic painterly industrial science fiction, intricate weathered materials, muted atmospheric depth, subdued light and tones behind characters, dark quiet lower third. Deep cyan shadows, occasional warm ochre accents. Inside a mysterious wreck. Concave sculpted hull made of three-dimensional fluted ceramic bronze, interlocking ribs deeply fractured at a single jagged horizontal fracture across the midsection, crust of jade mineral deposits, a few ochre reflections, absolutely no holes or openings."
+    },
+    {
+      "id": "backdrop/ossuary",
+      "label": "Vertèbres fossiles",
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/ossuary.png",
+      "sha256": "19467c03483041db3e9c986e1b62a255207a4dc5e68dede1f0b2e2caab5e9b98",
+      "sizeBytes": 2451114,
+      "width": 2172,
+      "height": 724,
+      "mode": "RGB",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native room kind, rear plane and material palette",
+      "adaptation": "Landscape, light, architecture and material details are original project designs.",
+      "roomIds": [
+        "s23"
+      ],
+      "prompt": "Original ultra-wide 3:1 panoramic horizontal background plate for a 2D scrolling adventure. Straight-on elevation from the side. One continuous landscape edge to edge, no border. The far background behind action only. No foreground, no walkable floor or path, no playable-looking door, no people or animals, no recognisable creatures, no tools, no weapons, no text, numbers, symbols, UI, logos or watermark. Realistic painterly industrial science fiction, intricate weathered materials, muted atmospheric depth, subdued light and tones behind characters, dark quiet lower third. Deep cyan shadows, occasional warm ochre accents. Cavern of rich layered ochre sediment where huge ancient fossils lie half buried, scattered mineralized curved ribs, ivory vertebral fragments locked in the stone wall between strata, flecks of amber and tiny quartz inclusions, no skulls, blood or bodies."
+    },
+    {
+      "id": "backdrop/silica",
+      "label": "Orgues de silice",
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/silica.png",
+      "sha256": "ddadce05a240ede69fa5dd44c5e56325bbdffc85e005aa3693e313cba0be78d2",
+      "sizeBytes": 2299457,
+      "width": 2172,
+      "height": 724,
+      "mode": "RGB",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native room kind, rear plane and material palette",
+      "adaptation": "Landscape, light, architecture and material details are original project designs.",
+      "roomIds": [
+        "s26",
+        "s27",
+        "s29",
+        "s44"
+      ],
+      "prompt": "Original ultra-wide 3:1 panoramic horizontal background plate for a 2D scrolling adventure. Straight-on elevation from the side. One continuous landscape edge to edge, no border. The far background behind action only. No foreground, no walkable floor or path, no playable-looking door, no people or animals, no recognisable creatures, no tools, no weapons, no text, numbers, symbols, UI, logos or watermark. Realistic painterly industrial science fiction, intricate weathered materials, muted atmospheric depth, subdued light and tones behind characters, dark quiet lower third. Deep cyan shadows, occasional warm ochre accents. Subterranean tubular geode cavern of silica. Huge translucent smoky quartz tubes meeting along striated fractured joints with sharp glittering edges, prismatic flecks suspended in the mineral, dawn glimmer refracted from above over a dim crystalline wall, varied scale and layers."
+    },
+    {
+      "id": "backdrop/hive",
+      "label": "Rideaux de résine",
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/hive.png",
+      "sha256": "38d52db562a249e4113624c4ce090f2f80ea43e24c89f80eddef7b78460e85a7",
+      "sizeBytes": 2219160,
+      "width": 2172,
+      "height": 724,
+      "mode": "RGB",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native room kind, rear plane and material palette",
+      "adaptation": "Landscape, light, architecture and material details are original project designs.",
+      "roomIds": [
+        "s28",
+        "s32"
+      ],
+      "prompt": "Original ultra-wide 3:1 panoramic horizontal background plate for a 2D scrolling adventure. Straight-on elevation from the side. One continuous landscape edge to edge, no border. The far background behind action only. No foreground, no walkable floor or path, no playable-looking door, no people or animals, no recognisable creatures, no tools, no weapons, no text, numbers, symbols, UI, logos or watermark. Realistic painterly industrial science fiction, intricate weathered materials, muted atmospheric depth, subdued light and tones behind characters, dark quiet lower third. Deep cyan shadows, occasional warm ochre accents. Abstract resin cavern interior. Repeated colossal glossy organic charcoal buttresses sweeping upward to distant canopy. Masses of translucent honey-brown resin seep down in intricate folded curtains and small flowing raised pockets, wet cool rimlights and deep shadows, no eggs or nests."
+    },
+    {
+      "id": "backdrop/stairs",
+      "label": "Volées suspendues",
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/stairs.png",
+      "sha256": "98ecc92b72441e587805cc20a8d766b78c172f22826dec26cb8444c6021184aa",
+      "sizeBytes": 2197026,
+      "width": 2172,
+      "height": 724,
+      "mode": "RGB",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native room kind, rear plane and material palette",
+      "adaptation": "Landscape, light, architecture and material details are original project designs.",
+      "roomIds": [
+        "s31",
+        "s35"
+      ],
+      "prompt": "Original ultra-wide 3:1 panoramic horizontal background plate for a 2D scrolling adventure. Straight-on elevation from the side. One continuous landscape edge to edge, no border. The far background behind action only. No foreground, no walkable floor or path, no playable-looking door, no people or animals, no recognisable creatures, no tools, no weapons, no text, numbers, symbols, UI, logos or watermark. Realistic painterly industrial science fiction, intricate weathered materials, muted atmospheric depth, subdued light and tones behind characters, dark quiet lower third. Deep cyan shadows, occasional warm ochre accents. Deep concrete stairwell seen from the side beyond a safety railing. Straight steep diagonal flights of steel stairs with landings recede in switchbacks into smoky darkness, all of them FAR away in the mid upper zone. Large faded blue steel supports, old amber work lights, cable trays and grating."
+    },
+    {
+      "id": "backdrop/queen",
+      "label": "Nef ambrée",
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/queen.png",
+      "sha256": "34350eb30ca5767f30cfadb818c07334abce682e36d6eb43463b2f1a606905bb",
+      "sizeBytes": 2064752,
+      "width": 2172,
+      "height": 724,
+      "mode": "RGB",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native room kind, rear plane and material palette",
+      "adaptation": "Landscape, light, architecture and material details are original project designs.",
+      "roomIds": [
+        "s33"
+      ],
+      "prompt": "Original ultra-wide 3:1 panoramic horizontal background plate for a 2D scrolling adventure. Straight-on elevation from the side. One continuous landscape edge to edge, no border. The far background behind action only. No foreground, no walkable floor or path, no playable-looking door, no people or animals, no recognisable creatures, no tools, no weapons, no text, numbers, symbols, UI, logos or watermark. Realistic painterly industrial science fiction, intricate weathered materials, muted atmospheric depth, subdued light and tones behind characters, dark quiet lower third. Deep cyan shadows, occasional warm ochre accents. Majestic subterranean cathedral-size chamber of dark lacquered amber resin, extremely tall layered tapered twisting fins sweeping upward to the ceiling, opening to a fan-shaped golden throne-like geological relief high at center back set behind distant flanking columns. Deep cool mist, quiet and empty."
+    }
+  ]
+}

@@ -361,11 +361,13 @@
     }
   };
   const interiorFloors = new Set(['medical', 'office', 'decon', 'power', 'relay', 'workshop']);
-  const panoramas = new Set(['sand', 'camp', 'ruins', 'bridge', 'lift', 'hangar']);
+  const panoramas = new Set(['sand', 'camp', 'ruins', 'bridge', 'lift', 'hangar',
+    'home', 'ship', 'armory', 'derelict', 'alien', 'ossuary', 'silica', 'hive', 'stairs', 'queen']);
   // Only the rear plane follows the slower native wall parallax. The existing
   // roof pipes, pillars, signs and entrances are drawn afterward at world speed.
   R.backdrop = function (t) {
     const { id, kind } = this.game.room;
+    this.paintedBackdrop = null;
     const panoramic = panoramas.has(kind);
     const png = panoramic || interiorFloors.has(kind) ? asset('backdrop', kind) : null;
     if (!png || !png.entry.sceneScope?.includes(id) || !png.entry.terrainScope?.includes(kind))
@@ -407,7 +409,8 @@
         }
       }
     } finally { c.restore(); }
-    if (!ok) fallback('backdrop', this, arguments);
+    if (ok) this.paintedBackdrop = id;
+    else fallback('backdrop', this, arguments);
   };
   R.floor = function (t) {
     fallback('floor', this, arguments);
@@ -523,6 +526,38 @@
     }
     c.restore(); return true;
   }
+  // A full-width enclosing wall is useful over the native backdrop, but
+  // masks the dunes and the sunken arches in the painted version. Bound
+  // each frontal facade to its own bay. Keep its paired approach uncut.
+  function limitBay(renderer, left, right, x, w) {
+    if (!renderer.paintedBackdrop || renderer.paintedBackdrop !== renderer.game.room.id) return;
+    left.x = Math.max(left.x, x - w * 1.34);
+    right.x = Math.min(right.x, x + w * 1.34);
+  }
+  // A short pair of buttresses grounds the rim or the loading ramp when
+  // the rear plane has actually drawn. Their bases stop at the aperture.
+  function portalSupports(renderer, q, w, h, rock) {
+    const u = renderer.unit;
+    renderer.ellipse(q.x, q.y, w * 1.32, 8 * u, '#07151880');
+    for (const sign of [-1, 1]) {
+      const point = (x, y) => [q.x + sign * w * x, q.y - h * y];
+      const facet = (vertices, color, edge) => renderer.path(vertices.map(v => point(...v)), color, edge, 1.2 * u);
+      if (rock) {
+        facet([[.45,0],[.55,.63],[.13,1],[.4,1.15],[.83,.96],[1.02,.51],[.98,.32],[1.25,0]], '#434b41', '#848872');
+        facet([[.82,.96],[.66,.61],[.53,.46],[.4,1.15]], '#69705d');
+        facet([[1.02,.51],[.98,.32],[.69,.26],[.66,.61],[.83,.96]], '#525b4d');
+        facet([[.57,.17],[.95,.39],[1.17,.12],[1.25,0],[.48,0]], '#363f35', '#7c806b');
+        facet([[.9,0],[1,.17],[1.24,.12],[1.34,0]], '#565e51', '#717966');
+      } else {
+        facet([[.55,0],[.56,1.03],[.74,1.04],[.92,.7],[.92,.1],[1,0]], '#30434a', '#98a8a4');
+        facet([[.74,.99],[.88,.71],[.88,.18],[.75,.18]], '#1a2f36');
+        facet([[.57,0],[.69,.28],[.86,.28],[1,.05],[1,0]], '#576769', '#899a96');
+        for (let j = 0; j < 4; j++) renderer.line(...point(.75,.38 + j * .08),
+          ...point(.86,.38 + j * .08), '#819598', 3 * u);
+      }
+    }
+    if (!rock) renderer.rect(q.x - w * .74, q.y - h * 1.12, w * 1.48, h * .08, '#31444c', '#819698');
+  }
   function frontalPortal(renderer, d, type, mount) {
     const g = renderer.game, c = renderer.ctx, u = renderer.unit, p = d.portal || {};
     const png = asset('doors', type), rock = type === 'rock-breach';
@@ -540,20 +575,25 @@
       y: q.y - h * (rock ? 1.10 : .47) - bounds[1] * sy };
     c.save();
     if (front && Math.abs(g.p.x - d.x) < 170) c.globalAlpha = .42;
-    // Keep the authored enclosing facade and bay. Only the frontal rocky rim
-    // or the ramp surface is replaced; lateral portals retain their own art.
+    // Lateral portals retain their own art. On a missing backdrop, use
+    // the full native facade with the same opening and approach.
     const keep = c.globalAlpha, wallH = h * 1.13;
     if (front) c.globalAlpha = .48;
-    const fill = rock ? '#273d38' : '#243e49';
-    renderer.rect(left.x, q.y - wallH, Math.max(0, q.x - w * .61 - left.x), wallH + renderer.H * .12, fill);
-    renderer.rect(q.x + w * .61, q.y - wallH, Math.max(0, right.x - q.x - w * .61), wallH + renderer.H * .12, fill);
-    for (let x = left.x + 25 * u; x < right.x; x += 140 * u) {
-      if (Math.abs(x - q.x) < w * .8) continue;
-      renderer.line(x, q.y - wallH + 5 * u, x, q.y + renderer.H * .11, rock ? '#5d796e' : '#718a91', 4 * u);
-      renderer.line(x + 7 * u, q.y - wallH + 5 * u, x + 7 * u, q.y + renderer.H * .11, '#0c2028', 2 * u);
+    if (renderer.paintedBackdrop && renderer.paintedBackdrop === g.room.id) {
+      portalSupports(renderer, q, w, h, rock);
+      c.globalAlpha = keep;
+    } else {
+      const fill = rock ? '#273d38' : '#243e49';
+      renderer.rect(left.x, q.y - wallH, Math.max(0, q.x - w * .61 - left.x), wallH + renderer.H * .12, fill);
+      renderer.rect(q.x + w * .61, q.y - wallH, Math.max(0, right.x - q.x - w * .61), wallH + renderer.H * .12, fill);
+      for (let x = left.x + 25 * u; x < right.x; x += 140 * u) {
+        if (Math.abs(x - q.x) < w * .8) continue;
+        renderer.line(x, q.y - wallH + 5 * u, x, q.y + renderer.H * .11, rock ? '#5d796e' : '#718a91', 4 * u);
+        renderer.line(x + 7 * u, q.y - wallH + 5 * u, x + 7 * u, q.y + renderer.H * .11, '#0c2028', 2 * u);
+      }
+      renderer.line(left.x, q.y, right.x, q.y, '#9bafa7', 4 * u); c.globalAlpha = keep;
+      renderer.line(left.x, q.y - h * 1.13, right.x, q.y - h * 1.13, '#758c93', 3 * u);
     }
-    renderer.line(left.x, q.y, right.x, q.y, '#9bafa7', 4 * u); c.globalAlpha = keep;
-    renderer.line(left.x, q.y - h * 1.13, right.x, q.y - h * 1.13, '#758c93', 3 * u);
     if (!rock) {
       renderer.rect(q.x - w * .60, q.y - h * 1.08, w * 1.2, h * 1.08, '#52666a', '#adc0b9');
       renderer.rect(q.x - w * .5, q.y - h, w, h, '#081a23', '#8fa8a7');
@@ -589,7 +629,19 @@
       if (!frontalPortal(this, d, type, mount)) return fallback('door', this, arguments);
       return;
     }
-    // Oblique walls, travel and stairs keep their authored native
+    if (['building-entrance', 'crawl-opening', 'stairwell'].includes(type) &&
+        ['front', 'back'].includes(mount) && this.paintedBackdrop && this.paintedBackdrop === g.room.id) {
+      // These three supports belong to the native renderer. Keep its roof,
+      // approach lines, marker and labels, but stop its wall at the pier.
+      const q = this.pos(d.x, p.apertureZ ?? g.zFor(d));
+      const half = Math.max(186, (p.width || 110) * u * 1.55);
+      c.save();
+      try {
+        c.beginPath(); c.rect(q.x - half, 0, half * 2, this.H); c.clip();
+        return fallback('door', this, arguments);
+      } finally { c.restore(); }
+    }
+    // Oblique walls and travel keep their authored native
     // geometry. This front-facing pair only fits actual industrial bays.
     if (type !== 'bulkhead' || !['back', 'front'].includes(mount)) return fallback('door', this, arguments);
     const status = g.doorStatus(d), frame = asset('doors', 'bulkhead-frame');
@@ -601,11 +653,12 @@
     const approach = this.pos(d.x, g.zFor(d)), q = this.pos(d.x, p.apertureZ ?? g.zFor(d));
     const h = 152 * u, w = (p.width || 110) * u, front = mount === 'front';
     const left = this.pos(0, front ? .95 : .10), right = this.pos(g.room.width, front ? .95 : .10);
+    limitBay(this, left, right, q.x, w);
     const sx = w / aperture[2], sy = h / aperture[3];
     const origin = { x: q.x - (aperture[0] + aperture[2] / 2) * sx, y: q.y - (aperture[1] + aperture[3]) * sy };
     c.save();
     if (front && Math.abs(g.p.x - d.x) < 170) c.globalAlpha = .42;
-    // Preserve the exact native enclosing wall and approach. Only its frame
+    // Preserve the native height and approach. Only the frame
     // and leaf are replaced, so transparency is not composited twice.
     const keep = c.globalAlpha, wallH = h * 1.13;
     if (front) c.globalAlpha = .48;

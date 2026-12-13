@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "tool": "image_gen.imagegen",
   "policy": "One individual asset per output; all final generated PNG bytes preserved. Original historical corrections and the three priority idle humans retain their exact prompts and source roles. Source photographs are not redistributed.",
   "entries": [
@@ -1905,6 +1905,177 @@
       "height": 724,
       "sourcePixelsModifiedAfterGeneration": false,
       "path": "modules/alien-earth/v12/assets/raster-v12/room-r70.png"
+    },
+    {
+      "id": "sullivan-idle",
+      "date": "2026-12-13",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Make a finished full-length high-detail game sprite by adapting the provided first drawing. Preserve its simple sage-gray crew top with cream rectangular MGT badge on chest, dark graphite utility trousers, black ankle boots, warm medium tan complexion, very short dark hair and the orientation facing to the right. An original fictional adult male crew member aged 33, newly designed individual face with a slightly crooked eyebrow, slender build. Realistic natural anatomy and same painted game-art rendering quality, framing, fabric textures and light from upper left as the second figure reference. Keep the first clothing colors and design. Neutral upright pose, both hands empty at sides, head turned to the right. One figure entirely in frame, visible full shoes, centered, fills 92 percent of portrait frame height. Crisp clean silhouette, real transparent alpha outside, zero background lighting, no cast shadow, no glow.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Registre et borne de AR-61. Visage et tenue provisoires d’après le dessin du jeu.",
+      "refs": [
+        "earth-pass12-alien-earth-data",
+        "earth-pass12-alien-earth-renderer",
+        "earth-pass12-alien-earth-reference-art-v11",
+        "earth-pass12-alien-earth-reference-art-v10",
+        "earth-pass12-teng-idle"
+      ],
+      "referenceRole": "Modèle fourni par le projet. Voir references.md pour le rendu de départ.",
+      "sha256": "3086842476288b615328ef06071d94b1f51f28a0eb8b7041dee79446c14066a3",
+      "bytes": 1559498,
+      "width": 1024,
+      "height": 1536,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/sullivan-idle.png"
+    },
+    {
+      "id": "field-xeno-maginot",
+      "date": "2026-12-13",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Adapt the supplied game drawing into one highly detailed concept study for a sci-fi field guide. Same right-facing profile, exact body proportions, overall shape and colors of the supplied reference. Anatomically plausible supporting joints, grounded matte textures, a soft cold rim light from the upper left edged into the silhouette. Center the entire figure, tip to toe and all details in frame, 8 percent clear margin. Real transparency around the figure, no background, no shadow, no glow or text, one isolated figure. Dark green nearly black segmented carapace, large long smooth jade tinted canopy, six distinct ribs across abdomen, upward flexed three fingered forelimbs, narrow downward dorsal fins behind the neck, two powerful striding legs, and a long undulating tail ending in a triangular tip to the left. Tall, lean mature specimen. Preserve all features from the drawing as a finished natural history plate.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Codex et récupération vers la droite de EN-07, EN-10, EN-18 et EN-20.",
+      "refs": [
+        "earth-pass12-alien-earth-data",
+        "earth-pass12-alien-earth-renderer"
+      ],
+      "referenceRole": "Modèle fourni par le projet. Voir references.md pour le rendu de départ.",
+      "sha256": "3a395ab1d6698f1072c70b3c9e1c3b7ad13bf871ffa3889c9f7021631476e3f7",
+      "bytes": 856050,
+      "width": 1426,
+      "height": 1103,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/field-xeno-maginot.png"
+    },
+    {
+      "id": "field-xeno-neverland",
+      "date": "2026-12-13",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Adapt the supplied game drawing into one highly detailed concept study for a sci-fi field guide. Same right-facing profile, exact body proportions, overall shape and colors of the supplied reference. Anatomically plausible supporting joints, grounded matte textures, a soft cold rim light from the upper left edged into the silhouette. Center the entire figure, tip to toe and all details in frame, 8 percent clear margin. Real transparency around the figure, no background, no shadow, no glow or text, one isolated figure. Very light sage gray juvenile specimen with compact squat body, translucent opalescent sea green smooth oval canopy over tiny angular chin. The small body has ribbed moss green armor. Slightly bent knees, raised three fingered forelimbs and long slender segmented wavy tail ending in a triangular tip on the left. One polished natural history plate.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Codex et récupération vers la droite de EN-30.",
+      "refs": [
+        "earth-pass12-alien-earth-data",
+        "earth-pass12-alien-earth-renderer"
+      ],
+      "referenceRole": "Modèle fourni par le projet. Voir references.md pour le rendu de départ.",
+      "sha256": "07764c290db4a926a22fef5bf54f38d2ab2ef9dc24479ee8ee20658a186f94e9",
+      "bytes": 787256,
+      "width": 1426,
+      "height": 1103,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/field-xeno-neverland.png"
+    },
+    {
+      "id": "field-eye-caged",
+      "date": "2026-12-13",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Adapt the supplied game drawing into one highly detailed concept study for a sci-fi field guide. Same right-facing profile, exact body proportions, overall shape and colors of the supplied reference. Anatomically plausible supporting joints, grounded matte textures, a soft cold rim light from the upper left edged into the silhouette. Center the entire figure, tip to toe and all details in frame, 8 percent clear margin. Real transparency around the figure, no background, no shadow, no glow or text, one isolated figure. Small sheep-like alien specimen, with a squarish mass of curled grey-sage wool, four parallel gray legs with tiny cloven hooves, and a round muted sage head made up entirely of one huge polished amber eye with one black vertical pupil looking to the right. Neutral non-threatening stationary stance. Show every feature in fine naturalist detail.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Codex et observation immobile de l’hôte ovin EN-16.",
+      "refs": [
+        "earth-pass12-alien-earth-data",
+        "earth-pass12-alien-earth-renderer"
+      ],
+      "referenceRole": "Modèle fourni par le projet. Voir references.md pour le rendu de départ.",
+      "sha256": "01f00e9f3f8a6007c3d685a0412326aad408d333dd9976400ed713862182181c",
+      "bytes": 1744920,
+      "width": 1426,
+      "height": 1103,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/field-eye-caged.png"
+    },
+    {
+      "id": "field-eye-host",
+      "date": "2026-12-13",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Adapt the supplied game drawing into one highly detailed concept study for a sci-fi field guide. Same left-facing profile, exact body proportions, overall shape and colors of the supplied reference. Anatomically plausible supporting joints, grounded matte textures, a soft cold rim light from the upper left edged into the silhouette. Center the entire figure, tip to toe and all details in frame, 8 percent clear margin. Real transparency around the figure, no background, no shadow, no glow or text, one isolated figure. An anonymous humanoid sci-fi creature with a large single golden eye and vertical dark pupil for a face. Its eye looks left. It has a short brown rounded cap of fur as in reference. Upright fully clothed adult humanoid body, powder blue zipped work jacket with single thin horizontal contrasting orange stripe, dark slate grey straight trousers and black shoes, hands empty at sides. Quiet, dreamlike and surreal, no injuries. Highly rendered game artwork.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Codex et récupération vers la gauche de l’hôte humanoïde EN-27. Silhouette abstraite du jeu.",
+      "refs": [
+        "earth-pass12-alien-earth-data",
+        "earth-pass12-alien-earth-renderer",
+        "earth-pass12-alien-earth-reference-art-v11",
+        "earth-pass12-alien-earth-reference-art-v10"
+      ],
+      "referenceRole": "Modèle fourni par le projet. Voir references.md pour le rendu de départ.",
+      "sha256": "fd43b86d4eb9881bc744a302a665c46943c1806cf56c78fc9089b128a311e88c",
+      "bytes": 911933,
+      "width": 1103,
+      "height": 1426,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/field-eye-host.png"
+    },
+    {
+      "id": "facehugger-left",
+      "date": "2026-12-13",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Prepare ONE matching additional sprite for this supplied game. Keep the supplied detailed texture, lighting and color palette. Full body isolated on true transparent alpha, all tips complete within a 5 percent margin, no inscriptions or backgrounds or cast shadow. An alternate original view of this same arthropod crouched low, facing distinctly LEFT. The eight cream jointed legs flexed, body crouching to rest to the LEFT and single segmented tail curled to the RIGHT. Low side three-quarter view in a wide landscape frame. Natural realistic skin. No other subject.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Récupération vers la gauche de cinq rencontres hors conduits.",
+      "refs": [
+        "earth-pass12-facehugger-rest"
+      ],
+      "referenceRole": "Modèle fourni par le projet. Voir references.md pour le rendu de départ.",
+      "sha256": "8f5407329c144c05606865af157d249fb9d114b79081610caf18f298b69f1a2a",
+      "bytes": 1525861,
+      "width": 1983,
+      "height": 793,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/facehugger-left.png"
+    },
+    {
+      "id": "fly-left",
+      "date": "2026-12-13",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Prepare ONE matching additional sprite for this supplied game. Keep the supplied detailed texture, lighting and color palette. Full body isolated on true transparent alpha, all tips complete within a 5 percent margin, no inscriptions or backgrounds or cast shadow. The same specimen seen from the other side in flight, so the head and long downward-curved pale feeding proboscis are pointing LEFT, dark segmented black abdomen extends to the RIGHT. Both large dark leathery wings raised on the upstroke. Wide landscape frame.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Vue gauche, ailes hautes, des huit rencontres admises. Le vol est une pose fixe.",
+      "refs": [
+        "earth-pass12-fly-hover"
+      ],
+      "referenceRole": "Modèle fourni par le projet. Voir references.md pour le rendu de départ.",
+      "sha256": "9e0369874869aafe22263e66bc313a136cd58fcbea5e34d15a58b4c02d676e2d",
+      "bytes": 1698745,
+      "width": 1774,
+      "height": 887,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/fly-left.png"
+    },
+    {
+      "id": "orchid-opening",
+      "date": "2026-12-13",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Prepare ONE matching additional sprite for this supplied game. Keep the supplied detailed texture, lighting and color palette. Full body isolated on true transparent alpha, all tips complete within a 5 percent margin, no inscriptions or backgrounds or cast shadow. Create the transition still between these two reference sprites: same hanging plant on a short topmost green stem, half-open bud with unrolling petals, rosy inside just visible, its outside olive yellow green with delicate ridges. Single trailing long red tendril dangling in a loop beneath like the references, same proportions. The outer petals curl up at the bottom, only slightly splayed, showing just a small opening. Vertical frame.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Début de l’ouverture des spécimens EN-26 et EN-45, entre les poses fermée et ouverte.",
+      "refs": [
+        "earth-pass12-orchid-closed",
+        "earth-pass12-orchid-open"
+      ],
+      "referenceRole": "Modèle fourni par le projet. Voir references.md pour le rendu de départ.",
+      "sha256": "c436cc4d2642eed85229decbd1a97cdbafc0adc2e9f160d2a48559f324e5c879",
+      "bytes": 1891886,
+      "width": 1024,
+      "height": 1536,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/orchid-opening.png"
     }
   ],
   "pass8CandidatePolicy": "Two earlier orchid outputs and seven stopped Daniels phase outputs stay outside production; no image duplication counted as a new original. Transparent-corner RGB on tool previews is not proof of opaque haze; real Canvas alpha is measured separately."

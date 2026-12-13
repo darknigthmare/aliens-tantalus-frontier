@@ -56,12 +56,17 @@ function admittedVisualRows(rows) {
 export const RIVER_OF_PAIN_VISUAL_ASSETS = Object.freeze(admittedVisualRows(RIVER_OF_PAIN_MANIFEST.visualAssets));
 // Full-color backgrounds have no sprite anchors. Only these explicitly
 // approved copies ship. The reference library and prompts remain source-only.
+export function riverOfPainPlaneStudy(room) {
+  // The historical derelict study depicts the vessel, not the walkable entrance.
+  const stem = room === 'derelict' ? 'derelict-threshold' : room === 'med' ? 'medlab' : room.replaceAll('_', '-');
+  return RIVER_OF_PAIN_VISUAL_ROOT + '/bible/production/' + stem + '-study-v1.png';
+}
 export function riverOfPainPlaneRows(rows) {
-  assert.ok(Array.isArray(rows) && rows.length === 16, 'Expected 16 painted backgrounds.');
+  assert.ok(Array.isArray(rows) && rows.length === 47, 'Expected 47 painted backgrounds.');
   const rooms = new Set();
   const admitted = rows.map(row => {
     assert.deepEqual(Object.keys(row).sort(), ['height', 'path', 'room', 'sha256', 'width']);
-    assert.match(row.room, /^[a-z]+$/);
+    assert.match(row.room, /^[a-z][a-z0-9]*(?:_[a-z]+)*$/);
     assert.ok(!rooms.has(row.room), 'Duplicate background room.');
     rooms.add(row.room);
     assert.equal(row.path, RIVER_OF_PAIN_VISUAL_ROOT + '/planes/' + row.room + '.png', 'Invalid background path.');
@@ -69,7 +74,7 @@ export function riverOfPainPlaneRows(rows) {
     assert.ok([row.width, row.height].every(n => Number.isInteger(n) && n > 0 && n <= 4096));
     return Object.freeze({ ...row });
   });
-  assert.equal(hash(JSON.stringify(admitted)), '19e8a7066e167f83a9a679cf93f07e529396d536890b150da44e5313cbbcabc4',
+  assert.equal(hash(JSON.stringify(admitted)), '9717e647e59cf62a692ab8601f9f3f1225210734f99056a5cc20dcb14b6e57a2',
     'Background index differs from the admitted rooms, dimensions or hashes.');
   return Object.freeze(admitted);
 }
@@ -158,7 +163,7 @@ export async function verifyRiverOfPainVisualSource(root) {
     const image = await readFile(await checkedFile(root, path));
     assert.equal(hash(image), sha256, 'Background bytes differ: ' + path);
     assert.deepEqual([image.readUInt32BE(16), image.readUInt32BE(20)], [width, height], path);
-    const study = RIVER_OF_PAIN_VISUAL_ROOT + '/bible/production/' + room + '-study-v1.png';
+    const study = riverOfPainPlaneStudy(room);
     assert.equal(hash(await readFile(await checkedFile(root, study))), sha256, 'Background differs from study: ' + room);
     assert.ok(renderer.includes(room + ": { file: 'planes/" + room + ".png', width: " + width + ", height: " + height + " }"),
       'Renderer missing admitted room or dimensions: ' + room);

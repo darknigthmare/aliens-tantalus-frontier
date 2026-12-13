@@ -12,6 +12,8 @@ const read = path => readFileSync(new URL('../' + path, import.meta.url));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const name = 'BIBLES_CONTINUATION_PASS11_SUCCESSORS_20261212';
 const receipts = audit[name];
+const nextName = 'BIBLES_CONTINUATION_PASS12_SUCCESSORS_20261213';
+const latest = (path, digest) => audit.reviewedPostPasse12Tail20261205(path, digest);
 const previous = audit.BIBLES_CONTINUATION_PASS10_SUCCESSORS_20261212;
 const terminal = 'scripts/audit-dlc-avp-2004-20261125.mjs';
 const recovery = 'scripts/post-passe12-recovery-20261205.mjs';
@@ -21,8 +23,8 @@ const report = 'docs/development/BIBLES_CONTINUATION_PASS11_20261212.json';
 const workbook = 'docs/development/TANTALUS_SUIVI_BIBLES_PASS11_20261212.xlsx';
 const rows = Object.entries(receipts);
 
-function stripNewBlock(source, kind) {
-  const marker = tag => '// ' + tag + ' POST-PASSE-12 ' + kind + ' ' + name;
+function stripNewBlock(source, kind, link = name) {
+  const marker = tag => '// ' + tag + ' POST-PASSE-12 ' + kind + ' ' + link;
   const start = marker('BEGIN'), end = marker('END');
   assert.equal(source.split(start).length, 2, kind);
   assert.equal(source.split(end).length, 2, kind);
@@ -38,12 +40,15 @@ function stripNewBlock(source, kind) {
 test('PASS11 preserves the complete PASS10 terminal, 45 successor tables, 22 inverse blocks and three prior tests', () => {
   assert.equal(audit.BIBLES_CONTINUATION_PASS11_BASELINE_20261212, '493b85fbddcadd60f26a05cfbe117aaa3adaf92d');
   let prior = read(terminal).toString('utf8');
+  for (const kind of ['LINK', 'CHAIN CHECK', 'RUNTIME CHECK']) prior = stripNewBlock(prior, kind, nextName);
+  prior = prior.replace(', ' + nextName + '];', '];');
   for (const kind of ['LINK', 'CHAIN CHECK', 'RUNTIME CHECK']) prior = stripNewBlock(prior, kind);
   assert.equal(sha(prior.replace(', ' + name + '];', '];')), 'd541b496ad60a1d6e5c012654630ee3d58a4e0611b5499e5336d3361b6aa5db0');
-  const oldRecovery = stripNewBlock(read(recovery).toString('utf8'), 'RECOVERY');
+  const publishedRecovery = stripNewBlock(read(recovery).toString('utf8'), 'RECOVERY', nextName);
+  const oldRecovery = stripNewBlock(publishedRecovery, 'RECOVERY');
   assert.equal((oldRecovery.match(/^\/\/ BEGIN POST-PASSE-12 RECOVERY /gm) || []).length, 22);
   assert.equal(sha(oldRecovery), 'db7b47ce9612718d9be33172d7fab4381709e2601c30d5f0e6508bdbbe4dcede');
-  const oldTables = Object.keys(audit).filter(key => key !== name && typeof audit[key] === 'object');
+  const oldTables = Object.keys(audit).filter(key => key !== name && key !== nextName && typeof audit[key] === 'object');
   assert.equal(oldTables.filter(key => key.includes('SUCCESSORS_')).length, 45);
   assert.equal(sha(JSON.stringify(oldTables.map(key => [key, audit[key], Object.isFrozen(audit[key])]))),
     'f0d991fd04de02ae27e2b940583d86a4adf83d93917f0fe8c774458d16098d11');
@@ -75,7 +80,9 @@ test('PASS11 checks current bytes and exact inverses independently of Git, with 
     assert.notEqual(previousSha256, currentSha256, path);
     if (Object.hasOwn(previous, path)) assert.equal(previousSha256, previous[path].currentSha256, path);
     const bytes = read(path);
-    assert.equal(sha(bytes), currentSha256, path);
+    assert.equal(sha(bytes), latest(path, currentSha256), path);
+    const published = Object.hasOwn(audit[nextName], path) ? inverse(path, bytes, currentSha256) : bytes;
+    assert.equal(sha(published), currentSha256, path);
     assert.equal(sha(inverse(path, bytes, previousSha256)), previousSha256, path);
     const forged = Buffer.concat([bytes, Buffer.from('\n')]);
     assert.throws(() => inverse(path, forged, previousSha256), /Unreviewed post-passe-12 bytes/);
@@ -106,7 +113,7 @@ test('PASS11 rejects forged, repeated and skipped predecessors but keeps immutab
     for (const digest of starts) {
       const input = Object.freeze({ [path]: digest }), output = runtime(input);
       assert.deepEqual(input, { [path]: digest });
-      assert.deepEqual(output, { [path]: currentSha256 }, path);
+      assert.deepEqual(output, { [path]: latest(path, currentSha256) }, path);
       assert.ok(Object.isFrozen(output));
       assert.deepEqual(runtime(output), output);
     }

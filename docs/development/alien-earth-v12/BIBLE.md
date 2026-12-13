@@ -1,6 +1,51 @@
 # Alien: Earth — bible de contenu et suivi V12
 
-## État courant — PASS11 du 12 décembre 2026
+## État courant — PASS12 du 13 décembre 2026
+
+**Les 25 rôles du registre et les huit fiches de spécimens ont une illustration.** L’ensemble comprend 116 PNG, dont huit ajouts. Les 70 panoramas de la passe précédente demeurent inchangés. Les images reprennent les dessins fournis par le projet. La conformité exacte aux images filmées reste à vérifier.
+
+### Portraits associés aux archives
+
+En approchant d’une borne, le joueur voit le portrait et le nom associés au document. Après la collecte, le journal permet de retrouver la fiche dans les documents récupérés. Le portrait indique une association thématique. Il ne désigne ni l’auteur du document ni un acteur présent dans la salle. Les rôles, actions et dialogues conservent leurs conditions d’origine.
+
+| Salle | Document | Portrait | Classement |
+| --- | --- | --- | --- |
+| R02 | AR-02 | [Kirsh](../../../modules/alien-earth/v12/assets/raster-v12/kirsh-idle.png) | Encadrement des hybrides |
+| R06 | AR-06 | [Siberian](../../../modules/alien-earth/v12/assets/raster-v12/siberian-idle.png) | Équipe de Prodigy |
+| R09 | AR-09 | [Curly](../../../modules/alien-earth/v12/assets/raster-v12/curly-idle.png) | Groupe de secours |
+| R10 | AR-10 | [Nibs](../../../modules/alien-earth/v12/assets/raster-v12/nibs-idle.png) | Groupe de secours |
+| R11 | AR-11 | [Smee](../../../modules/alien-earth/v12/assets/raster-v12/smee-idle.png) | Groupe de secours |
+| R12 | AR-12 | [Slightly](../../../modules/alien-earth/v12/assets/raster-v12/slightly-idle.png) | Groupe de secours |
+| R17 | AR-17 | [Clem](../../../modules/alien-earth/v12/assets/raster-v12/clem-idle.png) | Équipage du Maginot |
+| R18 | AR-18 | [Teng](../../../modules/alien-earth/v12/assets/raster-v12/teng-idle.png) | Équipage du Maginot |
+| R19 | AR-19 | [Petrovich](../../../modules/alien-earth/v12/assets/raster-v12/petrovich-idle.png) | Équipage du Maginot |
+| R20 | AR-20 | [Morrow](../../../modules/alien-earth/v12/assets/raster-v12/morrow-idle.png) | Chambre de survie |
+| R31 | AR-31 | [Yutani](../../../modules/alien-earth/v12/assets/raster-v12/yutani-idle.png) | Direction de Weyland-Yutani |
+| R35 | AR-35 | [Rashidi](../../../modules/alien-earth/v12/assets/raster-v12/rashidi-idle.png) | Équipe de secours |
+| R57 | AR-57 | [Tootles](../../../modules/alien-earth/v12/assets/raster-v12/tootles-idle.png) | Dortoir des hybrides |
+| R59 | AR-59 | [Rahim](../../../modules/alien-earth/v12/assets/raster-v12/rahim-idle.png) | Équipage du Maginot |
+| R60 | AR-60 | [Chibuzo](../../../modules/alien-earth/v12/assets/raster-v12/chibuzo-idle.png) | Équipage du Maginot |
+| R61 | AR-61 | [Sullivan](../../../modules/alien-earth/v12/assets/raster-v12/sullivan-idle.png) | Équipage du Maginot |
+| R63 | AR-63 | [Dr. Zaveri](../../../modules/alien-earth/v12/assets/raster-v12/zaveri-idle.png) | Médecine de bord |
+| R64 | AR-64 | [Shmuel](../../../modules/alien-earth/v12/assets/raster-v12/shmuel-idle.png) | Machines du Maginot |
+| R65 | AR-65 | [Malachite](../../../modules/alien-earth/v12/assets/raster-v12/malachite-idle.png) | Machines du Maginot |
+| R68 | AR-68 | [Atom Eins](../../../modules/alien-earth/v12/assets/raster-v12/atom-idle.png) | Conseil de Boy Kavalier |
+
+### Études de terrain
+
+| Sujet | Déclenchement de la nouvelle pose | Limite conservée |
+| --- | --- | --- |
+| [Maginot](../../../modules/alien-earth/v12/assets/raster-v12/field-xeno-maginot.png) | Récupération vers la droite en EN-07, EN-10, EN-18 et EN-20 | Autres orientations et phases dessinées par le moteur |
+| [Neverland](../../../modules/alien-earth/v12/assets/raster-v12/field-xeno-neverland.png) | Même condition en EN-30 | Modèle clair du jeu |
+| [Œil en observation](../../../modules/alien-earth/v12/assets/raster-v12/field-eye-caged.png) | Hôte ovin immobile de EN-16 | Déplacement hors de l’enclos absent |
+| [Œil mobile](../../../modules/alien-earth/v12/assets/raster-v12/field-eye-host.png) | Récupération vers la gauche en EN-27 | Hôte abstrait du jeu, marche native |
+| [Facehugger](../../../modules/alien-earth/v12/assets/raster-v12/facehugger-left.png) | Profil gauche au repos | Les trois conduits conservent leurs silhouettes |
+| [Mouche](../../../modules/alien-earth/v12/assets/raster-v12/fly-left.png) | Profil gauche, ailes hautes | Battement complet manquant |
+| [Orchidée](../../../modules/alien-earth/v12/assets/raster-v12/orchid-opening.png) | Entrebâillement au début de l’ouverture | Cycle complet et vues en profondeur manquants |
+
+Les 29 lignes antérieures ont été examinées. Un portrait et quatre espèces ont reçu une image, 19 portraits existants ont rejoint les bornes et les cinq séries de poses ont progressé. Ces cinq séries restent partielles. Le [relevé détaillé](PASS12_20261213.json) distingue les vues fixes des séquences animées. Les raccords de tenues par scène et les plans métriques demandent encore des références.
+
+## Historique — PASS11 du 12 décembre 2026
 
 **Les 70 salles ont un panorama distinct.** Les 62 nouveaux fonds couvrent la suite de l’itinéraire principal, les annexes, les huit conduits et les espaces complémentaires du pavillon et du Maginot. Les huit premiers originaux sont présentés dans le [lot précédent](#historique--pass10-du-12-décembre-2026).
 

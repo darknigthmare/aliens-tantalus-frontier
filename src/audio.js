@@ -1,3 +1,4 @@
+import { fallbackPass12, singlePlayPass12, tableScorePass12 } from './music-score-pass12.js';
 import { AudioAssetBankV77, emptyAudioManifestV77, normalizeAudioManifestV77, AUDIO_MUSIC_FALLBACK_V184, AUDIO_SLOTS_V77 } from './audio-assets-v77.js';
 
 // The long arrangements only replace the shipped 24-second loops in their
@@ -6,6 +7,10 @@ const SCORE_PASS10 = Object.freeze({
   menu: {
     arrangement: '4162fe2aa05a7546afe34b76d843f25407cd78836480c9462372e1c743d29d7b',
     short: '563bc7a70087c146fccd8c2bc33f193307eac695bcca747d38247fca387bb66f'
+  },
+  mission: {
+    arrangement: 'f147ab166bd5ca41edf116ee76515512f3a10b76415f5e8b996b7d72a43c431a',
+    short: 'f956d3cb9bcca77f65b118de0b6ed2e2d182a576bb7d50708e354d8f5a12f3d6'
   },
   hub: {
     arrangement: '07457edb3d6ed5014651eea6fbf5a116121f8835419f2c93841b0b253e68bcd2',
@@ -21,8 +26,8 @@ function sceneSourcesPass10(scene, own) {
 
 // V188: the scene to return to after a story cinematic. In a mission that did
 // not end meanwhile, the mood that was live before (tension, alert, boss) wins.
-export function cinematicReturnSceneV188({ viewBefore, viewAfter, sceneBefore, viewScene } = {}) {
-  return viewBefore === 'play' && viewAfter === 'play' && AUDIO_SLOTS_V77.music.includes(sceneBefore) ? sceneBefore : viewScene;
+export function cinematicReturnSceneV188({ viewBefore, viewAfter, sceneBefore, viewScene, cinematicScore } = {}) {
+  return viewBefore === 'play' && viewAfter === 'play' && AUDIO_SLOTS_V77.music.includes(sceneBefore) ? sceneBefore : tableScorePass12(viewAfter, viewScene, cinematicScore);
 }
 const level = (value, fallback = 1) => Number.isFinite(Number(value)) ? Math.max(0, Math.min(1, Number(value))) : fallback;
 export class AudioDirector {
@@ -270,8 +275,8 @@ export class AudioDirector {
     const generation = this.sceneGeneration, scene = this.scene;
     if (this.disposed || !scene || !this._enabled || !this.volumes.music || !this.volumes.master || this.context?.state !== 'running') return false;
     if ([...this.musicVoices].some(voice => voice.scene === scene && !voice.stopping)) return true;
-    // The title is a one-shot. Repeated unlock gestures in this scene must
-    // not restart it after the coda. A new scene or unmute has a new generation.
+    // The title and finales play once. Repeated unlock gestures must
+    // not restart a cue after its coda. A new scene or unmute has a new generation.
     if (this.finishedMusicGeneration === generation || this.musicPendingGeneration === generation) return false;
     this.musicPendingGeneration = generation;
     const current = () => !this.disposed && generation === this.sceneGeneration && this._enabled && this.volumes.music > 0 && this.volumes.master > 0;
@@ -281,7 +286,7 @@ export class AudioDirector {
       const own = sceneSourcesPass10(scene, this.sources('music', scene));
       // A declared track may be unavailable offline or fail during decode.
       // Try the same legacy scene as for an empty slot, after all local formats.
-      const fallback = AUDIO_MUSIC_FALLBACK_V184[scene];
+      const fallback = AUDIO_MUSIC_FALLBACK_V184[scene] || fallbackPass12(scene);
       const playlist = fallback ? [...own, ...this.sources('music', fallback)] : own;
       for (const source of playlist) {
         const failureKey = `music:${source.path}:${source.sha256}`;
@@ -292,7 +297,8 @@ export class AudioDirector {
           if (!this.AudioCtor || !this.urlApi?.createObjectURL) break;
           const audio = new this.AudioCtor(), url = this.urlApi.createObjectURL(new Blob([file.data], { type: file.mime }));
           voice = { audio, url, scene, weight: 0, timer: null, stopping: false };
-          audio.loop = scene !== 'menu' || source.sha256 !== SCORE_PASS10.menu.arrangement;
+          audio.loop = (scene !== 'menu' || source.sha256 !== SCORE_PASS10.menu.arrangement)
+            && !singlePlayPass12(scene, source);
           if (!audio.loop) audio.onended = () => {
             if (!this.musicVoices.has(voice)) return;
             if (current() && !voice.stopping) {

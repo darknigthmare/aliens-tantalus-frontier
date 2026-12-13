@@ -1,11 +1,12 @@
+import { getEarthFieldRecordV12, drawEarthRecordPortraitV12, EARTH_ORGANISM_PLATES_V12 } from './alien-earth-records-pass12.js';
 import { earthLanguageV12, installEarthVoiceV12, earthFieldReportV12 } from './alien-earth-english-v12.js';
-import { getEarthRasterPreviewPoseV12 } from './alien-earth-raster-v12.js';
+import { getEarthRasterPreviewPoseV12, drawEarthRasterPlateV12 } from './alien-earth-raster-v12.js';
 import { drawReferenceHumanV11, drawReferenceWeaponV11 } from './alien-earth-reference-art-v11.js';
 import { sectorReportV8, makeFieldReportV8 } from './alien-earth-investigations-v8.js';
 import { EARTH_DATA } from './alien-earth-data.js';
 import { EarthEngine, ROOM_BY_ID, SAVE_KEY, sanitizeSave, newState, clamp } from './alien-earth-core.js';
 import { persistEarthProgress } from './alien-earth-storage-v2.js';
-import { EarthRenderer } from './alien-earth-renderer.js';
+import { EarthRenderer, drawEarthGuideFallbackV12 } from './alien-earth-renderer.js';
 
 const displayLanguageV12=earthLanguageV12(window);
 const $=id=>document.getElementById(id);
@@ -62,6 +63,7 @@ function open(type,html,style=''){
  if(['dialog','puzzle','service','containment','sensors','investigation','security'].includes(modal)&&type!==modal&&!(modal==='service'&&['investigation','security'].includes(type)))engine.cancelInteraction();
  $('hud').inert=true;$('touch').inert=true;
  modal=type;keys.clear();$('overlay').hidden=false;$('panel').className='panel '+style;$('panel').innerHTML=html;$('panel').scrollTop=0;
+ if(type==='archive'||type==='codex')drawEarthRecordsV12();
  $('shell').dataset.state=type;requestAnimationFrame(()=>{const f=$('panel').querySelector('button:not([disabled]),input,select,a');if(f)f.focus({preventScroll:true});});
 }
 function resume(){$('hud').inert=false;$('touch').inert=false;modal=null;keys.clear();$('overlay').hidden=true;$('shell').dataset.state='playing';$('game').focus({preventScroll:true});last=performance.now();}
@@ -125,12 +127,40 @@ function options(){
  <div class="controls-grid">${[
  ['Références & fidélité','5'],['Changer de dotation','6'],['Mousse du KSG-AL','7'],['Marcher','Q/D ou A/D'],['Profondeur / plan','Z/S ou W/S'],['Interagir / maintenir','E'],['Repousser','F'],['Tirer (Joe / Morrow)','J'],['Recharger','R'],['Résonance de Wendy','V'],['Balise sonore','B'],['Kit de stabilisation','U'],['Relevé de terrain','N maintenu'],['Équipement & secours','I'],['Verrou de porte','X maintenu'],['Réparer le verrou','M maintenu'],['Porter / déposer','P maintenu'],['Écouter à la porte','G maintenu'],['Rassurer un compagnon','T maintenu'],['Regrouper / attendre','H / Y'],['Journal des indices','O'],['Confinement','E au plateau'],['Poser une sonde','1 maintenu'],['Récepteur des sondes','2'],['S’accroupir','C maintenu'],['Courir','Maj maintenu'],['Torche','L'],['Carte / dossiers','Tab / K'],['Pause / vue','Échap / F6']].map(([l,k])=>`<div><span>${l}</span><kbd>${k}</kbd></div>`).join('')}</div><p class="fine">Grilles : E maintenu deux secondes, puis E pour passer. Galeries : marche accroupie imposée, pas de tir ou de portage. Frein : E maintenu 2,5 secondes depuis chaque côté. Les flèches directionnelles fonctionnent aussi. En vue classique, changez de plan aux repères ↕. Il n’y a pas de saut, de conduite libre, de coop ni de manette configurée dans cette version.</p><div class="actions"><button class="primary" data-act="${origin==='briefing'?'briefing':'close'}">Revenir</button><button data-act="export">Exporter</button><button data-act="import">Importer</button></div>`);
 }
+function archiveRecordV12(id){
+ const record=getEarthFieldRecordV12(id);if(!record)return '';
+ return `<aside style="display:flex;align-items:center;gap:16px;border-block:1px solid #416361;padding:8px 0">
+ <canvas aria-hidden="true" width="224" height="300" style="width:clamp(72px,20%,112px);height:auto" data-record="${record.archive}"></canvas>
+ <div><small>${esc(record.section)}</small><h3>${esc(record.name)}</h3>
+ <p class="fine">Portrait associé au thème du document. La présence de cette personne sur place reste à vérifier.</p></div></aside>`;
+}
+function organismPlateV12(d){
+ return `<figure style="margin:12px 0"><canvas width="640" height="360" aria-hidden="true" style="display:block;width:min(100%,320px);height:auto" data-organism="${d.id}"></canvas>
+ <figcaption class="fine">Étude stylisée du jeu</figcaption></figure>`;
+}
+function drawEarthRecordsV12(onlyAsset){
+ const recordCanvas=$('panel').querySelector('canvas[data-record]');
+ if(recordCanvas){
+  const record=getEarthFieldRecordV12(recordCanvas.dataset.record);
+  if(!record||onlyAsset&&onlyAsset!==record.asset)return;
+  const c=recordCanvas.getContext('2d');c.clearRect(0,0,224,300);
+  drawEarthRecordPortraitV12(c,record,112,288,272);
+ }
+ const plate=$('panel').querySelector('canvas[data-organism]');
+ if(!plate)return;
+ const kind=plate.dataset.organism,id=EARTH_ORGANISM_PLATES_V12[kind];
+ if(!id||onlyAsset&&onlyAsset!==id)return;
+ const c=plate.getContext('2d');
+ c.save();c.scale(2,2);c.fillStyle='#15292d';c.fillRect(0,0,320,180);
+ if(!drawEarthRasterPlateV12(c,id,160,166,292,152,'codex'))drawEarthGuideFallbackV12(c,kind);
+ c.restore();
+}
 function showCodex(tab=codexTab,index=codexIndex){
  codexTab=tab;codexIndex=index;if(started&&returnTo!=='title')returnTo='game';
  const tabs=[['equipment','Équipement'],['organisms','Organismes'],['people','Personnes'],['places','Lieux'],['rules','Protocoles'],['sources','Sources']];
  let list=[],detail='';
  if(tab==='equipment'){list=EARTH_DATA.equipment;index=clamp(index,0,list.length-1);const item=list[index];detail=`<span class="tag">${esc(item.key)}</span><h3>${esc(item.name)}</h3><p>${esc(item.description)}</p>`;}else if(tab==='organisms'){
-  list=EARTH_DATA.creatures;index=clamp(index,0,list.length-1);const d=list[index];detail=`<span class="tag">${esc(d.status)}</span><h3>${esc(d.name)}</h3><p class="field-status">${engine.state.research.includes(d.id)?'✓ Relevé de terrain conservé':'N maintenu sur le terrain · relevé non effectué'}</p><h4>Repère narratif</h4><p>${esc(d.canon)}</p><h4>Comportement dans ce jeu</h4><p>${esc(d.behavior)}</p><h4>Réagir</h4><p>${esc(d.counter)}</p><p class="fine">Source de référence : ${esc(d.source)}. Les valeurs de vitesse, les attaques et leurs délais sont des choix de l’adaptation.</p>`;
+  list=EARTH_DATA.creatures;index=clamp(index,0,list.length-1);const d=list[index];detail=`<span class="tag">${esc(d.status)}</span><h3>${esc(d.name)}</h3><p class="field-status">${engine.state.research.includes(d.id)?'✓ Relevé de terrain conservé':'N maintenu sur le terrain · relevé non effectué'}</p>${organismPlateV12(d)}<h4>Repère narratif</h4><p>${esc(d.canon)}</p><h4>Comportement dans ce jeu</h4><p>${esc(d.behavior)}</p><h4>Réagir</h4><p>${esc(d.counter)}</p><p class="fine">Source de référence : ${esc(d.source)}. Les valeurs de vitesse, les attaques et leurs délais sont des choix de l’adaptation.</p>`;
  }else if(tab==='people'){
   list=EARTH_DATA.characters;index=clamp(index,0,list.length-1);const d=list[index];detail=`<span class="tag">${esc(d.type)} · PERSONNAGE JOUABLE</span><h3>${esc(d.name)}</h3><h4>Identité</h4><p>${esc(d.canon)}</p><h4>Dans la campagne</h4><p>${esc(d.role)}</p><h4>Les autres personnages</h4><p>Kirsh, Dame Sylvia, Arthur, Boy Kavalier, Curly, Nibs et les autres hybrides apparaissent dans les dialogues et les événements du récit. Leurs actions intermédiaires sont condensées ; ils ne disposent pas chacun d’une campagne jouable autonome.</p>`;
  }else if(tab==='places'){
@@ -175,7 +205,7 @@ function handleEvents(){
   else if(e.type==='cameraReport')showCameraReport(e.frame.camera);
   else if(e.type==='puzzle')puzzle(e.task);
   else if(e.type==='dialog')dialog(e.task);
-  else if(e.type==='archive'){returnTo='game';open('archive',header('Archive retrouvée',e.archive.title)+`<p class="lede">${esc(e.archive.text)}</p><p class="fine">Note originale de l’adaptation, pas une citation de la série.</p><div class="actions"><button class="primary" data-act="close">Refermer le dossier</button></div>`);}
+  else if(e.type==='archive'){returnTo='game';open('archive',header('Archive retrouvée',e.archive.title)+`<p class="lede">${esc(e.archive.text)}</p>${archiveRecordV12(e.archive.id)}<p class="fine">Note originale de l’adaptation, pas une citation de la série.</p><div class="actions"><button class="primary" data-act="close">Refermer le dossier</button></div>`);}
   else if(e.type==='goal'){notify(e.text+' — terminé.');sound('goal');}
   else if(e.type==='chapterEnd')chapterEnd(e.chapter);
   else if(e.type==='chapterStart')briefing();
@@ -487,7 +517,7 @@ function showArchiveIndex(){
 }
 function reviewOwnedArchive(id){
  const r=EARTH_DATA.rooms.find(r=>r.archive.id===id);if(!r||!engine.state.archives.includes(id)){notify('Ce document n’a pas été retrouvé.');return;}
- engine.cancelInteraction();returnTo='game';open('archive',header(r.chapter+' · '+r.title,r.archive.title)+`<p class="lede">${esc(r.archive.text)}</p><p class="fine">Note originale de l’adaptation, retrouvée sur le terrain. Cette relecture ne produit aucun gain.</p><div class="actions"><button data-act="archiveIndex">Les autres documents</button><button data-act="investigations">Tableau d’enquêtes</button><button class="primary" data-act="resume">Revenir au terrain</button></div>`);
+ engine.cancelInteraction();returnTo='game';open('archive',header(r.chapter+' · '+r.title,r.archive.title)+`<p class="lede">${esc(r.archive.text)}</p>${archiveRecordV12(r.archive.id)}<p class="fine">Note originale de l’adaptation, retrouvée sur le terrain. Cette relecture ne produit aucun gain.</p><div class="actions"><button data-act="archiveIndex">Les autres documents</button><button data-act="investigations">Tableau d’enquêtes</button><button class="primary" data-act="resume">Revenir au terrain</button></div>`);
 }
 function showFieldReport(chapterId=engine.chapter.id){
  if(!started)return;returnTo='game';engine.cancelInteraction();
@@ -532,7 +562,10 @@ function drawFidelityCanvasesV12(){
  for(const canvas of document.querySelectorAll('[data-weapon]')){const c=canvas.getContext('2d');c.fillStyle='#23363a';c.fillRect(0,0,350,85);c.save();c.translate(100,42);c.scale(3,3);drawReferenceWeaponV11(c,0,0,canvas.dataset.weapon);c.restore();}
 }
 
-document.addEventListener('earth-raster-ready-v12',()=>{if(modal==='fidelity')drawFidelityCanvasesV12();});
+document.addEventListener('earth-raster-ready-v12',event=>{
+ if(modal==='fidelity')drawFidelityCanvasesV12();
+ if((modal==='archive'||modal==='codex')&&event.detail?.status==='ready')drawEarthRecordsV12(event.detail.id);
+});
 
 // The same host voice is local to this closed module graph and portable export.
 installEarthVoiceV12(window,displayLanguageV12);

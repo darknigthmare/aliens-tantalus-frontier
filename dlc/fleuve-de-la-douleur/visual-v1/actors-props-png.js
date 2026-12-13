@@ -19,7 +19,38 @@
     science: { file: 'planes/science.png', width: 1672, height: 941 },
     survey: { file: 'planes/survey.png', width: 1672, height: 941 },
     stores: { file: 'planes/stores.png', width: 1672, height: 941 },
-    service: { file: 'planes/service.png', width: 1672, height: 941 }
+    service: { file: 'planes/service.png', width: 1672, height: 941 },
+    briefing: { file: 'planes/briefing.png', width: 1672, height: 941 },
+    jorden: { file: 'planes/jorden.png', width: 1672, height: 941 },
+    power: { file: 'planes/power.png', width: 1672, height: 941 },
+    road: { file: 'planes/road.png', width: 1672, height: 941 },
+    plateau: { file: 'planes/plateau.png', width: 1672, height: 941 },
+    derelict: { file: 'planes/derelict.png', width: 1672, height: 941 },
+    processor6: { file: 'planes/processor6.png', width: 1672, height: 941 },
+    approach: { file: 'planes/approach.png', width: 1672, height: 941 },
+    lift: { file: 'planes/lift.png', width: 1672, height: 941 },
+    hive: { file: 'planes/hive.png', width: 1672, height: 941 },
+    coolant: { file: 'planes/coolant.png', width: 1672, height: 941 },
+    vent_hab: { file: 'planes/vent_hab.png', width: 1672, height: 941 },
+    vent_med: { file: 'planes/vent_med.png', width: 1672, height: 941 },
+    vent_survey: { file: 'planes/vent_survey.png', width: 1672, height: 941 },
+    refuge: { file: 'planes/refuge.png', width: 1672, height: 941 },
+    hangar: { file: 'planes/hangar.png', width: 1672, height: 941 },
+    shuttle: { file: 'planes/shuttle.png', width: 1672, height: 941 },
+    relay: { file: 'planes/relay.png', width: 1672, height: 941 },
+    clinic_store: { file: 'planes/clinic_store.png', width: 1672, height: 941 },
+    pantry: { file: 'planes/pantry.png', width: 1672, height: 941 },
+    biomed: { file: 'planes/biomed.png', width: 1672, height: 941 },
+    aerial: { file: 'planes/aerial.png', width: 1672, height: 941 },
+    workshop: { file: 'planes/workshop.png', width: 1672, height: 941 },
+    drain: { file: 'planes/drain.png', width: 1672, height: 941 },
+    nest: { file: 'planes/nest.png', width: 1672, height: 941 },
+    armory: { file: 'planes/armory.png', width: 1672, height: 941 },
+    derelict_gallery: { file: 'planes/derelict_gallery.png', width: 1672, height: 941 },
+    pilot_chamber: { file: 'planes/pilot_chamber.png', width: 1672, height: 941 },
+    egg_vault: { file: 'planes/egg_vault.png', width: 1672, height: 941 },
+    med: { file: 'planes/med.png', width: 1672, height: 941 },
+    greenhouse: { file: 'planes/greenhouse.png', width: 1774, height: 887 }
   });
   // Passing a painted study through the existing wall layer preserves all live
   // floor, threshold, fog, foreground and character draws. Cache only the last
@@ -85,6 +116,11 @@
   const originalPerson = P.person, originalResident = P.resident;
   const originalProp = P.prop, originalExtraProp = P.extraProp;
   const propKinds = new Set(['case', 'glass', 'egg', 'sealed-egg', 'egg-bed', 'specimen']);
+  // Keep the per-door address derived by render.js from the placement id.
+  function housingLabel(prop) {
+    const seed = [...prop.id].reduce((value, letter) => (value * 31 + letter.charCodeAt(0)) >>> 0, 97);
+    return 'HAB ' + (seed % 50 + 1);
+  }
   const propCaptions = Object.freeze({
     'natal-unit': ['UNITÉ OBSTÉTRICALE', 0, -123, 9, '#d4dfc8'],
     'fire-cabinet': ['FIRE', 0, -112, 8, '#c0cbaa'],
@@ -93,7 +129,13 @@
     fridge: ['STOCK', 0, -98, 9, '#c3c4a2'],
     crate: ['W-Y', 0, -37, 10, '#2d3e39'],
     fuel: ['FUEL', 0, -37, 10, '#2d3e39'],
-    'warning-board': ['!', 0, -115, 17, '#daca8c']
+    'warning-board': ['!', 0, -115, 17, '#daca8c'],
+    'hab-door': [housingLabel, 0, -98, 9, '#c3c4a2'],
+    drawing: ['HOME', 0, -75, 9, '#667250'],
+    tools: ['SERVICE', 0, -18, 7, '#314a3f'],
+    pallet: ['W-Y', 0, -37, 10, '#2d3e39'],
+    ration: ['FOOD', 0, -18, 7, '#314a3f'],
+    sign: ['HADLEY’S HOPE', 0, -144, 13, '#cbd6bc']
   });
   P.person = function (body, id, player, multiplier) {
     player = Boolean(player);
@@ -224,7 +266,10 @@
     const position = this.project(prop.x, prop.z), scale = this.scale * (.8 + prop.z * .28);
     if (layout) {
       const visibleWidth = entry.asset.height * entry.asset.bounds.w / entry.asset.bounds.h;
-      const fit = Math.min(1, layout.width / visibleWidth);
+      // For the survey marks the native envelope also includes a light halo.
+      // Scale the metal body to its fitting. The lamp and bloom remain live.
+      const signal = prop.kind === 'radio-mast' ? 202 : prop.kind === 'survey-stake' ? 60 : 0;
+      const fit = Math.min(signal ? (signal + 13) / entry.asset.height : 1, layout.width / visibleWidth);
       // Preserve aspect ratio and the complete PNG, contained in the native
       // body envelope. A wall clock must not descend to the floor, and a wide
       // generated body must not expand into a neighbouring passage.
@@ -248,19 +293,25 @@
         } finally { c.restore(); }
       } else drawn = sprites.draw(this.ctx, entry, placement);
       if (drawn && Object.hasOwn(propCaptions, prop.kind)) {
-        const [text, x, y, size, color] = propCaptions[prop.kind];
+        const [label, x, y, size, color] = propCaptions[prop.kind];
+        const text = typeof label === 'function' ? label(prop) : label;
         this.ctx.save();
         try { this.text(text, position.x + x * scale, position.y + y * scale, size * scale, color, 'center'); }
         finally { this.ctx.restore(); }
       }
-      if (drawn && ['bed', 'tank', 'beacon', 'antenna'].includes(prop.kind)) {
+      if (drawn && (signal || ['bed', 'tank', 'beacon', 'antenna'].includes(prop.kind))) {
         // Keep the exact native state surfaces above the illustrated body.
         // In particular a collapse changes the blanket and beacon signal;
         // baking either colour into a static PNG would lose that information.
         this.ctx.save();
         try {
           this.ctx.translate(position.x, position.y); this.ctx.scale(scale, scale);
-          if (prop.kind === 'bed')
+          if (signal) {
+            const powered = root.ROP_COLONY.isPowered(state, room);
+            this.rect(-22, -signal - 13, 44, 16, '#193139', '#adc0a0');
+            this.rect(-17, -signal - 9, 34, 8, powered ? '#e4deb2' : '#9d7454');
+            if (powered) this.glow(0, -signal, 64, '#dbd3a411');
+          } else if (prop.kind === 'bed')
             this.rect(-73, -28, 100, 19, state.phase < 2 ? '#566d69' : '#524b3e');
           else if (prop.kind === 'tank') {
             this.rect(-13, -112, 26, 31, '#082e33', '#a7b39c');

@@ -1689,6 +1689,3463 @@
           "La version visuelle utilise une copie identique en arrière-plan. Les seuils et collisions restent ceux du jeu."
         ]
       }
+    },
+    {
+      "file": "production/briefing-study-v1.png",
+      "id": "prod-briefing-study-v1",
+      "title": "Poste de la garnison — étude d’ambiance",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:briefing",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "Les imperméables orange ponctuent le mur de casiers. Les cartes roulées et les tabourets situent le rassemblement à venir."
+      ],
+      "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
+      "bytes": 2667649,
+      "sha256": "7c32c6e5a6128a001aa801ab640f0a37e011dfcfd71a1d89f1971527a7e819b5",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "Wide 16:9 horizontal full-bleed single painting for a hand-painted side-view 2D game about a remote prospecting settlement in 2179, as envisioned by late 1970s industrial designers. An orderly workers' briefing hall, cold steel-blue lockers with vented doors, bench with rolled maps, battered team stools, angular white lamps and orange fireproof rain jackets on hooks. Strong atmospheric perspective across the middle band, clean architectural silhouettes, nuanced brushwork and fine practical detail. Muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery. Empty of people and animals. No weapons, logos, monsters, horror props, readable text, UI, border, insets, alternative views or watermark. Entirely original design. No movie scene.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "briefing",
+          "propIds": [
+            "briefing-set-0",
+            "briefing-set-1",
+            "briefing-set-2",
+            "briefing-set-3",
+            "briefing-set-4",
+            "briefing-set-5",
+            "briefing-detail-0",
+            "briefing-detail-1",
+            "briefing-detail-2",
+            "briefing-detail-3",
+            "briefing-detail-4"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "briefing-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable."
+        ]
+      }
+    },
+    {
+      "file": "production/jorden-study-v1.png",
+      "id": "prod-jorden-study-v1",
+      "title": "Logement des Jorden — étude d’ambiance",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:jorden",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "Une lampe éclaire la table et les couchettes superposées. Un oiseau de bois et des soleils dessinés occupent l’étagère du haut."
+      ],
+      "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
+      "bytes": 2897226,
+      "sha256": "8ddb31b2be21a943b763789fbe0b369b35550d0ea17d7b57d3fe410e0b1d6727",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "Wide 16:9 horizontal full-bleed single painting for a hand-painted side-view 2D game about a remote prospecting settlement in 2179, as envisioned by late 1970s industrial designers. A low cozy family apartment, warm evening amber reading lamp, stacked bunk beds with checkered blankets, small wooden carved bird figurine and paper suns taped to a duct hatch, kitchenette glimpsed at left. Strong atmospheric perspective across the middle band, clean architectural silhouettes, nuanced brushwork and fine practical detail. Muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery. Empty of people and animals. No weapons, logos, monsters, horror props, readable text, UI, border, insets, alternative views or watermark. Entirely original design. No movie scene.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "jorden",
+          "propIds": [
+            "jorden-set-0",
+            "jorden-set-1",
+            "jorden-set-2",
+            "jorden-set-3",
+            "jorden-set-4",
+            "jorden-set-5",
+            "jorden-detail-0",
+            "jorden-detail-1",
+            "jorden-detail-2",
+            "jorden-detail-3",
+            "jorden-detail-4",
+            "jorden-cover1",
+            "jorden-cover2"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "jorden-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable."
+        ]
+      }
+    },
+    {
+      "file": "production/power-study-v1.png",
+      "id": "prod-power-study-v1",
+      "title": "Distribution électrique — étude d’ambiance",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:power",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "De hauts isolateurs de céramique dominent les armoires vertes. Les lignes de cuivre se perdent dans le bleu de la salle."
+      ],
+      "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
+      "bytes": 2658935,
+      "sha256": "78593fa9efba7bd1a5946a7ec852ea249dfc8163ed6a6744832e3a5342e849be",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "Wide 16:9 horizontal full-bleed single painting for a hand-painted side-view 2D game about a remote prospecting settlement in 2179, as envisioned by late 1970s industrial designers. Great power distribution hall under cold light with bulky forest green enamel cabinets, tall ceramic couplings, bands of oxidized copper tracing the ceiling, distant amber status lamps. Strong atmospheric perspective across the middle band, clean architectural silhouettes, nuanced brushwork and fine practical detail. Muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery. Empty of people and animals. No weapons, logos, monsters, horror props, readable text, UI, border, insets, alternative views or watermark. Entirely original design. No movie scene.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "power",
+          "propIds": [
+            "power-set-0",
+            "power-set-1",
+            "power-set-2",
+            "power-set-3",
+            "power-set-4",
+            "power-set-5",
+            "power-detail-0",
+            "power-detail-1",
+            "power-detail-2",
+            "power-detail-3",
+            "power-detail-4",
+            "power-cover1",
+            "power-cover2"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "power-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable."
+        ]
+      }
+    },
+    {
+      "file": "production/road-study-v1.png",
+      "id": "prod-road-study-v1",
+      "title": "Piste du plateau — étude d’ambiance",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:road",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "La pluie creuse les ornières entre les falaises de basalte. Les bornes reliées par une chaîne suivent le virage."
+      ],
+      "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
+      "bytes": 3077474,
+      "sha256": "45db4fe665bbfc318478d10a4386edb7fec2a880c3a3eed6296406eeadb76aaa",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "Wide 16:9 horizontal full-bleed single painting for a hand-painted side-view 2D game about a remote prospecting settlement in 2179, as envisioned by late 1970s industrial designers. Outside in a barren volcanic badland. A rough prospectors' road carved into a basalt escarpment, two parallel muddy tread marks, weathered road bollards and a distance marker without text under cold rain. Horizon near center. Strong atmospheric perspective across the middle band, clean architectural silhouettes, nuanced brushwork and fine practical detail. Muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery. Empty of people and animals. No weapons, logos, monsters, horror props, readable text, UI, border, insets, alternative views or watermark. Entirely original design. No movie scene.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "road",
+          "propIds": [
+            "road-set-0",
+            "road-set-1",
+            "road-set-2",
+            "road-set-3",
+            "road-set-4",
+            "road-cover1",
+            "road-cover2",
+            "road-detail-0",
+            "road-detail-1",
+            "road-detail-2",
+            "road-detail-3",
+            "road-detail-4"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "road-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable."
+        ]
+      }
+    },
+    {
+      "file": "production/plateau-study-v1.png",
+      "id": "prod-plateau-study-v1",
+      "title": "Plateau des relevés — étude d’ambiance",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:plateau",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "Le trépied et les fanions orange marquent le bord du plateau. Les reliefs lointains disparaissent dans la brume."
+      ],
+      "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
+      "bytes": 2858674,
+      "sha256": "ab22a24079d8dc63b90a9791cb0b2b7b9fdfa6e12945eb2434299c548757a11d",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "Wide 16:9 horizontal full-bleed single painting for a hand-painted side-view 2D game about a remote prospecting settlement in 2179, as envisioned by late 1970s industrial designers. Outside on a vast survey ridge of pale layered basalt illuminated by cold blue twilight, with an isolated survey tripod, small wind-torn orange marker flags and distant lightning revealing a desolate crater range. Strong atmospheric perspective across the middle band, clean architectural silhouettes, nuanced brushwork and fine practical detail. Muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery. Empty of people and animals. No weapons, logos, monsters, horror props, readable text, UI, border, insets, alternative views or watermark. Entirely original design. No movie scene.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "plateau",
+          "propIds": [
+            "plateau-set-0",
+            "plateau-set-1",
+            "plateau-set-2",
+            "plateau-set-3",
+            "plateau-set-4",
+            "plateau-cover1",
+            "plateau-cover2",
+            "plateau-detail-0",
+            "plateau-detail-1",
+            "plateau-detail-2",
+            "plateau-detail-3",
+            "plateau-detail-4"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "plateau-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable."
+        ]
+      }
+    },
+    {
+      "file": "production/derelict-threshold-study-v1.png",
+      "id": "prod-derelict-threshold-study-v1",
+      "title": "Seuil de l’épave — étude d’ambiance",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:derelict",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "Une lumière ambrée émane du seuil. Des concrétions minérales composent le relief de ses bords."
+      ],
+      "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
+      "bytes": 3005238,
+      "sha256": "cccf128d1bdd6b5ee9a1670c0d2a650cf6a58c698ce933c76e4ff3580c841396",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "Wide 16:9 horizontal full-bleed single painting for a hand-painted side-view 2D game about a remote prospecting settlement in 2179, as envisioned by late 1970s industrial designers. Entrance to an original ancient fossilized wreck, huge elliptical threshold of dark mineralized ridges with amber mineral light from the opening, glacial dust at its base and pale blue light outside. Hand-shaped petrified fluting evokes a cavern, abstract industrial geology. Strong atmospheric perspective across the middle band, clean architectural silhouettes, nuanced brushwork and fine practical detail. Muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery. Empty of people and animals. No weapons, logos, monsters, horror props, readable text, UI, border, insets, alternative views or watermark. Entirely original design. No movie scene.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "derelict",
+          "propIds": [
+            "derelict-set-0",
+            "derelict-set-1",
+            "derelict-set-2",
+            "derelict-set-3",
+            "derelict-set-4",
+            "derelict-cover1",
+            "derelict-cover2",
+            "derelict-detail-0",
+            "derelict-detail-1",
+            "derelict-detail-2",
+            "derelict-detail-3",
+            "derelict-detail-4"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "derelict-threshold-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable."
+        ]
+      }
+    },
+    {
+      "file": "production/processor6-study-v1.png",
+      "id": "prod-processor6-study-v1",
+      "title": "Processeur six — étude d’ambiance",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:processor6",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "Des instruments ronds rythment la file des échangeurs. La vapeur efface les machines les plus éloignées de la passerelle."
+      ],
+      "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
+      "bytes": 2659318,
+      "sha256": "aa25c351400f04d2821b4d68ee880faf2084958bb00b763f6641d961057f591a",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "Wide 16:9 horizontal full-bleed single painting for a hand-painted side-view 2D game about a remote prospecting settlement in 2179, as envisioned by late 1970s industrial designers. A massive planetary industrial heat exchanger hall. Tangled rows of giant black embossed heat exchange drums with silver caps lost in cold steam across a grated elevated service deck. Repeating round gauges in the middle row. Strong atmospheric perspective across the middle band, clean architectural silhouettes, nuanced brushwork and fine practical detail. Muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery. Empty of people and animals. No weapons, logos, monsters, horror props, readable text, UI, border, insets, alternative views or watermark. Entirely original design. No movie scene.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "processor6",
+          "propIds": [
+            "processor6-set-0",
+            "processor6-set-1",
+            "processor6-set-2",
+            "processor6-set-3",
+            "processor6-set-4",
+            "processor6-detail-0",
+            "processor6-detail-1",
+            "processor6-detail-2",
+            "processor6-detail-3",
+            "processor6-detail-4",
+            "processor6-cover1",
+            "processor6-cover2"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "processor6-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable."
+        ]
+      }
+    },
+    {
+      "file": "production/approach-study-v1.png",
+      "id": "prod-approach-study-v1",
+      "title": "Accès au processeur un — étude d’ambiance",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:approach",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "Sous le processeur, le chemin disparaît sous les piliers. Les reflets des projecteurs traversent les flaques."
+      ],
+      "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
+      "bytes": 2898832,
+      "sha256": "d04dc1d8fdc1d6c93d2376b7fc11633ae5702e9793887efd7cc4c56793798fc5",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "Wide 16:9 horizontal full-bleed single painting for a hand-painted side-view 2D game about a remote prospecting settlement in 2179, as envisioned by late 1970s industrial designers. Outside underneath vast pillars supporting an atmosphere plant, leaning braces, service gantries high overhead in cold rain. A narrow path and shallow puddles through the support forest are crossed by angled floodlights. Strong atmospheric perspective across the middle band, clean architectural silhouettes, nuanced brushwork and fine practical detail. Muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery. Empty of people and animals. No weapons, logos, monsters, horror props, readable text, UI, border, insets, alternative views or watermark. Entirely original design. No movie scene.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "approach",
+          "propIds": [
+            "approach-set-0",
+            "approach-set-1",
+            "approach-set-2",
+            "approach-set-3",
+            "approach-set-4",
+            "approach-cover1",
+            "approach-cover2",
+            "approach-detail-0",
+            "approach-detail-1",
+            "approach-detail-2",
+            "approach-detail-3",
+            "approach-detail-4"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "approach-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable."
+        ]
+      }
+    },
+    {
+      "file": "production/lift-study-v1.png",
+      "id": "prod-lift-study-v1",
+      "title": "Monte-charge du processeur — étude d’ambiance",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:lift",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "La cage rouge et les seuils rayés découpent les paliers. Les câbles verticaux soulignent la hauteur du puits."
+      ],
+      "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
+      "bytes": 2838347,
+      "sha256": "a0442cd518ec82eb82ed99326fae92d2dfe48b187a21f87a514cf21c1bce47f2",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "Wide 16:9 horizontal full-bleed single painting for a hand-painted side-view 2D game about a remote prospecting settlement in 2179, as envisioned by late 1970s industrial designers. The open shaft of an amber-lit freight elevator, great low-slung counterweights, thick vertical suspension ropes, cage-like brick red framework and striped loading sills at multiple heights. Still machinery, no workers. Strong atmospheric perspective across the middle band, clean architectural silhouettes, nuanced brushwork and fine practical detail. Muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery. Empty of people and animals. No weapons, logos, monsters, horror props, readable text, UI, border, insets, alternative views or watermark. Entirely original design. No movie scene.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "lift",
+          "propIds": [
+            "lift-set-0",
+            "lift-set-1",
+            "lift-set-2",
+            "lift-set-3",
+            "lift-detail-0",
+            "lift-detail-1",
+            "lift-detail-2",
+            "lift-detail-3",
+            "lift-detail-4"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "lift-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable."
+        ]
+      }
+    },
+    {
+      "file": "production/hive-study-v1.png",
+      "id": "prod-hive-study-v1",
+      "title": "Soubassements envahis — étude d’ambiance",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:hive",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "La résine emprisonne les poutres. Quelques reflets bleu nuit distinguent les conduites de leurs nouvelles enveloppes."
+      ],
+      "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
+      "bytes": 2638118,
+      "sha256": "05c8a6b29b24ef57df710767808516cd05b74cea85f864eeb055dc5d4594d518",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "Wide 16:9 horizontal full-bleed single painting for a hand-painted side-view 2D game about a remote prospecting settlement in 2179, as envisioned by late 1970s industrial designers. An old industrial undercroft transformed by natural accretion. Midnight blue bands of glossy rootlike black resin wind around steel girders and overhead pipes forming a dense, eerie arcade. Distant cold spill light. The place is absolutely empty. Strong atmospheric perspective across the middle band, clean architectural silhouettes, nuanced brushwork and fine practical detail. Muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery. Empty of people and animals. No weapons, logos, monsters, horror props, readable text, UI, border, insets, alternative views or watermark. Entirely original design. No movie scene.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "hive",
+          "propIds": [
+            "hive-set-0",
+            "hive-set-1",
+            "hive-set-2",
+            "hive-set-3",
+            "hive-set-4",
+            "hive-set-5",
+            "hive-cover1",
+            "hive-cover2",
+            "hive-detail-0",
+            "hive-detail-1",
+            "hive-detail-2",
+            "hive-detail-3",
+            "hive-detail-4"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "hive-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable."
+        ]
+      }
+    },
+    {
+      "file": "production/coolant-study-v1.png",
+      "id": "prod-coolant-study-v1",
+      "title": "Galerie du refroidissement — étude d’ambiance",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:coolant",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "Un brouillard vert longe les conduites isolées. Les brides claires guident le regard au-dessus des dépôts noirs."
+      ],
+      "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
+      "bytes": 2652129,
+      "sha256": "654218bdb4ec718c67e8fe2e667a6acfa8421c5d2f825a7a56fc8d37fe2db76e",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "Wide 16:9 horizontal full-bleed single painting for a hand-painted side-view 2D game about a remote prospecting settlement in 2179, as envisioned by late 1970s industrial designers. An industrial plant coolant gallery. Pairs of bright cold white condenser flanges and insulated teal pipes half submerged in waves of black mineral accretion, low green mist escaping around pipe joints. Steel catwalk reflection. Strong atmospheric perspective across the middle band, clean architectural silhouettes, nuanced brushwork and fine practical detail. Muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery. Empty of people and animals. No weapons, logos, monsters, horror props, readable text, UI, border, insets, alternative views or watermark. Entirely original design. No movie scene.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "coolant",
+          "propIds": [
+            "coolant-set-0",
+            "coolant-set-1",
+            "coolant-set-2",
+            "coolant-set-3",
+            "coolant-set-4",
+            "coolant-cover1",
+            "coolant-cover2",
+            "coolant-detail-0",
+            "coolant-detail-1",
+            "coolant-detail-2",
+            "coolant-detail-3",
+            "coolant-detail-4"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "coolant-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable."
+        ]
+      }
+    },
+    {
+      "file": "production/vent-hab-study-v1.png",
+      "id": "prod-vent-hab-study-v1",
+      "title": "Conduits de l’habitat — étude d’ambiance",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:vent_hab",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "La lumière chaude traverse les lames de la grille. Un ruban rouge donne une échelle aux canalisations gainées."
+      ],
+      "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
+      "bytes": 2728476,
+      "sha256": "4e9ea422fbdd99bd7e969f7acc77dea81b86e497b80720f15a7a86fa25e9e5c1",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "Wide 16:9 horizontal full-bleed single painting for a hand-painted side-view 2D game about a remote prospecting settlement in 2179, as envisioned by late 1970s industrial designers. Cross section of a low domestic ventilation passage behind heated apartment walls. Amber light behind metallic louvres, bundled pipes wrapped in old ivory fabric, a small red fabric bow caught on a rivet. Strong atmospheric perspective across the middle band, clean architectural silhouettes, nuanced brushwork and fine practical detail. Muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery. Empty of people and animals. No weapons, logos, monsters, horror props, readable text, UI, border, insets, alternative views or watermark. Entirely original design. No movie scene.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "vent_hab",
+          "propIds": [
+            "vent_hab-set-0",
+            "vent_hab-set-1",
+            "vent_hab-set-2",
+            "vent_hab-set-3",
+            "vent_hab-set-4",
+            "vent_hab-detail-0",
+            "vent_hab-detail-1",
+            "vent_hab-detail-2",
+            "vent_hab-detail-3",
+            "vent_hab-detail-4"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "vent-hab-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable."
+        ]
+      }
+    },
+    {
+      "file": "production/vent-med-study-v1.png",
+      "id": "prod-vent-med-study-v1",
+      "title": "Conduits de l’infirmerie — étude d’ambiance",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:vent_med",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "Une grille horizontale donne sur l’infirmerie. Les reflets bleus sur les rivets reprennent la lumière de la pièce."
+      ],
+      "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
+      "bytes": 2436745,
+      "sha256": "f287409807a24282a25e070d616aac78a01e9869eab0f52ee429886642495c90",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "Wide 16:9 horizontal full-bleed single painting for a hand-painted side-view 2D game about a remote prospecting settlement in 2179, as envisioned by late 1970s industrial designers. Cross section of a low clean ventilation passage looking through a long horizontal observation grille into a cold pale blue empty medical room. Steel vents and rubber insulation, faint glow on rivets. Strong atmospheric perspective across the middle band, clean architectural silhouettes, nuanced brushwork and fine practical detail. Muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery. Empty of people and animals. No weapons, logos, monsters, horror props, readable text, UI, border, insets, alternative views or watermark. Entirely original design. No movie scene.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "vent_med",
+          "propIds": [
+            "vent_med-set-0",
+            "vent_med-set-1",
+            "vent_med-set-2",
+            "vent_med-set-3",
+            "vent_med-detail-0",
+            "vent_med-detail-1",
+            "vent_med-detail-2",
+            "vent_med-detail-3",
+            "vent_med-detail-4"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "vent-med-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable."
+        ]
+      }
+    },
+    {
+      "file": "production/vent-survey-study-v1.png",
+      "id": "prod-vent-survey-study-v1",
+      "title": "Conduits des prospecteurs — étude d’ambiance",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:vent_survey",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "Une coupe dégage la galerie sous le poste de relevés. Une lumière ambrée éclaire les supports et les câbles au pied des bâtiments."
+      ],
+      "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
+      "bytes": 2837733,
+      "sha256": "fc3096408caf7ceda7fedcd2324647ab7752b6931188571be64867867a32c3b2",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "Wide 16:9 horizontal full-bleed single painting for a hand-painted side-view 2D game about a remote prospecting settlement in 2179, as envisioned by late 1970s industrial designers. Cross section of a low service duct adjacent to a survey workshop. Amber light, dusty orange cable trunking, worn yellow brackets, scraps of ochre rock dust along the vent. Strong atmospheric perspective across the middle band, clean architectural silhouettes, nuanced brushwork and fine practical detail. Muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery. Empty of people and animals. No weapons, logos, monsters, horror props, readable text, UI, border, insets, alternative views or watermark. Entirely original design. No movie scene.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "vent_survey",
+          "propIds": [
+            "vent_survey-set-0",
+            "vent_survey-set-1",
+            "vent_survey-set-2",
+            "vent_survey-set-3",
+            "vent_survey-detail-0",
+            "vent_survey-detail-1",
+            "vent_survey-detail-2",
+            "vent_survey-detail-3",
+            "vent_survey-detail-4"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "vent-survey-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable."
+        ]
+      }
+    },
+    {
+      "file": "production/refuge-study-v1.png",
+      "id": "prod-refuge-study-v1",
+      "title": "Cache des conduits — étude d’ambiance",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:refuge",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "Une guirlande d’étoiles en papier éclaire la petite tente entre les gaines de service. Le refuge donne ici sur une terrasse ouverte."
+      ],
+      "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
+      "bytes": 2522929,
+      "sha256": "5bc0cdf58828940944808138f8cc329df21fe62abcc12cbbcb8c4cbbe5b1a24c",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "Wide 16:9 horizontal full-bleed single painting for a hand-painted side-view 2D game about a remote prospecting settlement in 2179, as envisioned by late 1970s industrial designers. A private, improvised hideout in an amber-lit service recess behind broad vertical ducts. A rolled tartan blanket, ragged little canvas shelter, paper stars on wires and a worn lunch box. Quiet human warmth. Strong atmospheric perspective across the middle band, clean architectural silhouettes, nuanced brushwork and fine practical detail. Muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery. Empty of people and animals. No weapons, logos, monsters, horror props, readable text, UI, border, insets, alternative views or watermark. Entirely original design. No movie scene.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "refuge",
+          "propIds": [
+            "refuge-set-0",
+            "refuge-set-1",
+            "refuge-set-2",
+            "refuge-set-3",
+            "refuge-detail-0",
+            "refuge-detail-1",
+            "refuge-detail-2",
+            "refuge-detail-3",
+            "refuge-detail-4"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "refuge-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable."
+        ]
+      }
+    },
+    {
+      "file": "production/hangar-study-v1.png",
+      "id": "prod-hangar-study-v1",
+      "title": "Hangar scientifique — étude d’ambiance",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:hangar",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "La charpente domine le berceau vide. Les colis regroupés sur le côté dégagent la rampe."
+      ],
+      "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
+      "bytes": 2832678,
+      "sha256": "900e85344981700e5cae9a2370e37dd20b3d5f8399751e5ad379ac32314c49c3",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "Wide 16:9 horizontal full-bleed single painting for a hand-painted side-view 2D game about a remote prospecting settlement in 2179, as envisioned by late 1970s industrial designers. A cavernous blue steel science hangar with one large empty shuttle cradle, towering structural steel trusses, long unlit loading ramp, a few tightly bound white cargo bundles, vertical amber utility lamps. Strong atmospheric perspective across the middle band, clean architectural silhouettes, nuanced brushwork and fine practical detail. Muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery. Empty of people and animals. No weapons, logos, monsters, horror props, readable text, UI, border, insets, alternative views or watermark. Entirely original design. No movie scene.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "hangar",
+          "propIds": [
+            "hangar-set-0",
+            "hangar-set-1",
+            "hangar-set-2",
+            "hangar-set-3",
+            "hangar-set-4",
+            "hangar-detail-0",
+            "hangar-detail-1",
+            "hangar-detail-2",
+            "hangar-detail-3",
+            "hangar-detail-4",
+            "hangar-cover1",
+            "hangar-cover2"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "hangar-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable."
+        ]
+      }
+    },
+    {
+      "file": "production/shuttle-study-v1.png",
+      "id": "prod-shuttle-study-v1",
+      "title": "Navette de la Compagnie — étude d’ambiance",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:shuttle",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "Deux rangées de sièges sous harnais encadrent la coursive. La coque arrondie se referme autour du hublot."
+      ],
+      "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
+      "bytes": 2804311,
+      "sha256": "b84ee4b45144aa91669d4b8bc29e829df54c4a62da06100d8e1070cd7ca9ba6d",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "Wide 16:9 horizontal full-bleed single painting for a hand-painted side-view 2D game about a remote prospecting settlement in 2179, as envisioned by late 1970s industrial designers. Inside a scientific commuter shuttle. Pressurized curved white cabin shell, two rows of navy travel harness seats, safety orange cabin rails and a recessed elliptical blue viewport, used seat fabric and cold light. Strong atmospheric perspective across the middle band, clean architectural silhouettes, nuanced brushwork and fine practical detail. Muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery. Empty of people and animals. No weapons, logos, monsters, horror props, readable text, UI, border, insets, alternative views or watermark. Entirely original design. No movie scene.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "shuttle",
+          "propIds": [
+            "shuttle-set-0",
+            "shuttle-set-1",
+            "shuttle-set-2",
+            "shuttle-set-3",
+            "shuttle-set-4",
+            "shuttle-detail-0",
+            "shuttle-detail-1",
+            "shuttle-detail-2",
+            "shuttle-detail-3",
+            "shuttle-detail-4"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "shuttle-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable."
+        ]
+      }
+    },
+    {
+      "file": "production/relay-study-v1.png",
+      "id": "prod-relay-study-v1",
+      "title": "Relais de communications — étude d’ambiance",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:relay",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "Les câbles de liaison pendent entre les baies informatiques. Un siège pliant marque le poste de veille."
+      ],
+      "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
+      "bytes": 2906930,
+      "sha256": "7a590291dfb0356e8e8bf4ef83f192f886e8e30aec9526714a38058d3ac193db",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "Wide 16:9 horizontal full-bleed single painting for a hand-painted side-view 2D game about a remote prospecting settlement in 2179, as envisioned by late 1970s industrial designers. Communications relay backbone. Vault of vintage computer frames with muted green oscilloscopes, dark blue-grey woven patch leads looping from one cabinet to another, a faded ivory console in the left foreground and one folding chair. Strong atmospheric perspective across the middle band, clean architectural silhouettes, nuanced brushwork and fine practical detail. Muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery. Empty of people and animals. No weapons, logos, monsters, horror props, readable text, UI, border, insets, alternative views or watermark. Entirely original design. No movie scene.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "relay",
+          "propIds": [
+            "relay-set-0",
+            "relay-set-1",
+            "relay-set-2",
+            "relay-set-3",
+            "relay-detail-0",
+            "relay-detail-1",
+            "relay-detail-2",
+            "relay-detail-3",
+            "relay-detail-4"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "relay-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable."
+        ]
+      }
+    },
+    {
+      "file": "production/clinic-store-study-v1.png",
+      "id": "prod-clinic-store-study-v1",
+      "title": "Réserve médicale — étude d’ambiance",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:clinic_store",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "Des piles de linge clair occupent les rayonnages entre les meubles réfrigérés."
+      ],
+      "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
+      "bytes": 2714908,
+      "sha256": "2a02ddb43cf157aabe49a7d6c058fa3d838fb77705e1070421fdbf5a71ba9be2",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "Wide 16:9 horizontal full-bleed single painting for a hand-painted side-view 2D game about a remote prospecting settlement in 2179, as envisioned by late 1970s industrial designers. An empty infirmary storeroom in cold light. Pairs of frosted pale blue refrigerator cabinets with steel handles, latching drawers and several neatly folded piles of sterile cream linen, no medical procedures. Strong atmospheric perspective across the middle band, clean architectural silhouettes, nuanced brushwork and fine practical detail. Muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery. Empty of people and animals. No weapons, logos, monsters, horror props, readable text, UI, border, insets, alternative views or watermark. Entirely original design. No movie scene.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "clinic_store",
+          "propIds": [
+            "clinic_store-set-0",
+            "clinic_store-set-1",
+            "clinic_store-set-2",
+            "clinic_store-set-3",
+            "clinic_store-detail-0",
+            "clinic_store-detail-1",
+            "clinic_store-detail-2",
+            "clinic_store-detail-3",
+            "clinic_store-detail-4"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "clinic-store-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable."
+        ]
+      }
+    },
+    {
+      "file": "production/pantry-study-v1.png",
+      "id": "prod-pantry-study-v1",
+      "title": "Office de la cuisine — étude d’ambiance",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:pantry",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "Des bandes colorées distinguent les rations. La lumière ambrée de la cuisine déborde sur l’évier en acier."
+      ],
+      "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
+      "bytes": 2761698,
+      "sha256": "7d1e8d3ef611cfbaeb149e4e9b7c87e9099b00711fa58f371a547fd5c3f5fdf9",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "Wide 16:9 horizontal full-bleed single painting for a hand-painted side-view 2D game about a remote prospecting settlement in 2179, as envisioned by late 1970s industrial designers. A warm light kitchen pantry at the back of an outpost diner. Receding ivory shelves lined with tins and vacuum foil meals with abstract color bands, prep counter, amber lamp above brushed steel sink, steam in a serving hatch. Strong atmospheric perspective across the middle band, clean architectural silhouettes, nuanced brushwork and fine practical detail. Muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery. Empty of people and animals. No weapons, logos, monsters, horror props, readable text, UI, border, insets, alternative views or watermark. Entirely original design. No movie scene.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "pantry",
+          "propIds": [
+            "pantry-set-0",
+            "pantry-set-1",
+            "pantry-set-2",
+            "pantry-set-3",
+            "pantry-set-4",
+            "pantry-set-5",
+            "pantry-set-6",
+            "pantry-set-7",
+            "pantry-set-8",
+            "pantry-set-9",
+            "pantry-cover1",
+            "pantry-cover2"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "pantry-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable."
+        ]
+      }
+    },
+    {
+      "file": "production/biomed-study-v1.png",
+      "id": "prod-biomed-study-v1",
+      "title": "Atelier biomédical — étude d’ambiance",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:biomed",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "Une loupe et des lampes articulées encadrent les moniteurs de l’établi. Des outils sont rangés sur la cloison latérale."
+      ],
+      "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
+      "bytes": 2614078,
+      "sha256": "344e65bc292ea9827e97831ea8e56e195cd552a2f5ce3d2eece9f0b64463921f",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "Wide 16:9 horizontal full-bleed single painting for a hand-painted side-view 2D game about a remote prospecting settlement in 2179, as envisioned by late 1970s industrial designers. A quiet medical equipment repair bench under several articulated amber desk lamps, broken-down vintage monitors, empty instrument trays, a magnifying lens on a stand, tidy tool wall. Only electronics, no living specimens. Strong atmospheric perspective across the middle band, clean architectural silhouettes, nuanced brushwork and fine practical detail. Muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery. Empty of people and animals. No weapons, logos, monsters, horror props, readable text, UI, border, insets, alternative views or watermark. Entirely original design. No movie scene.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "biomed",
+          "propIds": [
+            "biomed-set-0",
+            "biomed-set-1",
+            "biomed-set-2",
+            "biomed-set-3",
+            "biomed-set-4",
+            "biomed-set-5",
+            "biomed-set-6",
+            "biomed-set-7",
+            "biomed-set-8",
+            "biomed-set-9",
+            "biomed-cover1",
+            "biomed-cover2",
+            "biomed-cover3"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "biomed-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable."
+        ]
+      }
+    },
+    {
+      "file": "production/aerial-study-v1.png",
+      "id": "prod-aerial-study-v1",
+      "title": "Terrasse des antennes — étude d’ambiance",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:aerial",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "Les paraboles se découpent dans l’orage. Les câbles posés sur le toit longent le garde-corps."
+      ],
+      "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
+      "bytes": 2971914,
+      "sha256": "9ed4cef2080f1e737e4f1ea139d388542db1342b40ea5bec0b8d2b288f78d7d2",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "Wide 16:9 horizontal full-bleed single painting for a hand-painted side-view 2D game about a remote prospecting settlement in 2179, as envisioned by late 1970s industrial designers. An exposed rooftop terrace in driving rain. Multiple communication dishes with deep orange running lights in wet haze, braided surface cables and railings against an immense storm silhouette. An amber maintenance shelter at left. Strong atmospheric perspective across the middle band, clean architectural silhouettes, nuanced brushwork and fine practical detail. Muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery. Empty of people and animals. No weapons, logos, monsters, horror props, readable text, UI, border, insets, alternative views or watermark. Entirely original design. No movie scene.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "aerial",
+          "propIds": [
+            "aerial-set-0",
+            "aerial-set-1",
+            "aerial-set-2",
+            "aerial-set-3",
+            "aerial-set-4",
+            "aerial-set-5",
+            "aerial-set-6",
+            "aerial-set-7",
+            "aerial-set-8",
+            "aerial-set-9",
+            "aerial-cover1",
+            "aerial-cover2"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "aerial-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable."
+        ]
+      }
+    },
+    {
+      "file": "production/workshop-study-v1.png",
+      "id": "prod-workshop-study-v1",
+      "title": "Atelier de manutention — étude d’ambiance",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:workshop",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "Le pont roulant rouge surplombe le chariot et le capot jaune. Des traces d’huile brillent sur le sol."
+      ],
+      "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
+      "bytes": 2666844,
+      "sha256": "ef3918e9c9fe598d7f0ad6275e993bfcc3df2f8b1fdffa6cc1bd31975661269c",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "Wide 16:9 horizontal full-bleed single painting for a hand-painted side-view 2D game about a remote prospecting settlement in 2179, as envisioned by late 1970s industrial designers. A cargo handling workshop with a rust red service crane, a trolley with a huge yellow engine cowl, oily floor and mint-green wall cabinets. Amber ceiling lamps and cool atmospheric perspective through girders. Strong atmospheric perspective across the middle band, clean architectural silhouettes, nuanced brushwork and fine practical detail. Muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery. Empty of people and animals. No weapons, logos, monsters, horror props, readable text, UI, border, insets, alternative views or watermark. Entirely original design. No movie scene.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "workshop",
+          "propIds": [
+            "workshop-set-0",
+            "workshop-set-1",
+            "workshop-set-2",
+            "workshop-set-3",
+            "workshop-set-4",
+            "workshop-set-5",
+            "workshop-set-6",
+            "workshop-set-7",
+            "workshop-set-8",
+            "workshop-set-9",
+            "workshop-cover1",
+            "workshop-cover2",
+            "workshop-cover3"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "workshop-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable."
+        ]
+      }
+    },
+    {
+      "file": "production/drain-study-v1.png",
+      "id": "prod-drain-study-v1",
+      "title": "Dérivation des eaux grises — étude d’ambiance",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:drain",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "La passerelle en caillebotis franchit un mince filet d’eau entre les conduites oxydées."
+      ],
+      "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
+      "bytes": 2928204,
+      "sha256": "db2949e195ca3fff49a06f06e8de78d56d726492dcda43ad046a610cb92df99e",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "Wide 16:9 horizontal full-bleed single painting for a hand-painted side-view 2D game about a remote prospecting settlement in 2179, as envisioned by late 1970s industrial designers. A gray-water bypass chamber. Low grated steel platforms span sluices with a thin reflecting stream. Large circular inspection covers, oxidized green pipes, three barred amber shades cut by drifting steam. Worn and damp. Strong atmospheric perspective across the middle band, clean architectural silhouettes, nuanced brushwork and fine practical detail. Muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery. Empty of people and animals. No weapons, logos, monsters, horror props, readable text, UI, border, insets, alternative views or watermark. Entirely original design. No movie scene.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "drain",
+          "propIds": [
+            "drain-set-0",
+            "drain-set-1",
+            "drain-set-2",
+            "drain-set-3",
+            "drain-set-4",
+            "drain-set-5",
+            "drain-set-6",
+            "drain-set-7",
+            "drain-set-8",
+            "drain-set-9",
+            "drain-cover1",
+            "drain-cover2",
+            "drain-cover3"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "drain-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable."
+        ]
+      }
+    },
+    {
+      "file": "production/nest-study-v1.png",
+      "id": "prod-nest-study-v1",
+      "title": "Renfoncement des câbles — étude d’ambiance",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:nest",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "Les câbles composent une niche au-dessus de la couche de fortune. Le garde-corps laisse voir les bâtiments en contrebas."
+      ],
+      "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
+      "bytes": 2625064,
+      "sha256": "ac49abd8b345762fd2cd572b3b5db49f475ee1467bbfd11c03307ca013897911",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "Wide 16:9 horizontal full-bleed single painting for a hand-painted side-view 2D game about a remote prospecting settlement in 2179, as envisioned by late 1970s industrial designers. A secluded high cable alcove with great looping black electrical conduits and amber service lights. Tucked between them a small makeshift bed from burlap and a faded hand-drawn postcard. Deep shadows, quiet. Strong atmospheric perspective across the middle band, clean architectural silhouettes, nuanced brushwork and fine practical detail. Muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery. Empty of people and animals. No weapons, logos, monsters, horror props, readable text, UI, border, insets, alternative views or watermark. Entirely original design. No movie scene.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "nest",
+          "propIds": [
+            "nest-set-0",
+            "nest-set-1",
+            "nest-set-2",
+            "nest-set-3",
+            "nest-set-4",
+            "nest-set-5",
+            "nest-set-6",
+            "nest-set-7",
+            "nest-set-8",
+            "nest-set-9"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "nest-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable."
+        ]
+      }
+    },
+    {
+      "file": "production/armory-study-v1.png",
+      "id": "prod-armory-study-v1",
+      "title": "Armurerie de la garnison — étude d’ambiance",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:armory",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "Des casiers grillagés et des bacs fermés longent un sol à carreaux sous les tubes fluorescents."
+      ],
+      "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
+      "bytes": 2720414,
+      "sha256": "6469c08d2eaa32ec8d115387ad7725dc755004b11afe01669689a4cf2730a0fa",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "Wide 16:9 horizontal full-bleed single painting for a hand-painted side-view 2D game about a remote prospecting settlement in 2179, as envisioned by late 1970s industrial designers. A utilitarian quartermaster storeroom lined with narrow empty, lockable wire-mesh cabinets and closed anonymous storage bins, lit by a cold overhead fluorescent. A plain checked floor, faint blue reflected light. Strong atmospheric perspective across the middle band, clean architectural silhouettes, nuanced brushwork and fine practical detail. Muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery. Empty of people and animals. No weapons, logos, monsters, horror props, readable text, UI, border, insets, alternative views or watermark. Entirely original design. No movie scene.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "armory",
+          "propIds": [
+            "armory-v09-0",
+            "armory-v09-1",
+            "armory-v09-2",
+            "armory-v09-3",
+            "armory-v09-4",
+            "armory-v09-5",
+            "armory-v09-6",
+            "armory-v09-7",
+            "armory-v09-8"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "armory-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable."
+        ]
+      }
+    },
+    {
+      "file": "production/derelict-gallery-study-v1.png",
+      "id": "prod-derelict-gallery-study-v1",
+      "title": "Galerie biomécanique — étude d’ambiance",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:derelict_gallery",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "Des arches minérales longent une coursive bordée de câbles. Des lumières froides et chaudes alternent sous la voûte."
+      ],
+      "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
+      "bytes": 2926280,
+      "sha256": "346467e3efad9688d15925640e2f97d0e5e9dd66621e5f1a27a929ed29067e3a",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "Wide 16:9 horizontal full-bleed single painting for a hand-painted side-view 2D game about a remote prospecting settlement in 2179, as envisioned by late 1970s industrial designers. Within an ancient original fossilized wreck. A sweeping gallery of amber stone-like archways made from fluted mineral growths and half-buried bronze geometric vein patterns. Horizontal opening into misty blue inner cavern at far left. Strong atmospheric perspective across the middle band, clean architectural silhouettes, nuanced brushwork and fine practical detail. Muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery. Empty of people and animals. No weapons, logos, monsters, horror props, readable text, UI, border, insets, alternative views or watermark. Entirely original design. No movie scene.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "derelict_gallery",
+          "propIds": [
+            "derelict_gallery-v09-0",
+            "derelict_gallery-v09-1",
+            "derelict_gallery-v09-2",
+            "derelict_gallery-v09-3",
+            "derelict_gallery-v09-4",
+            "derelict_gallery-v09-5",
+            "derelict_gallery-v09-6",
+            "derelict_gallery-v09-7"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "derelict-gallery-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable."
+        ]
+      }
+    },
+    {
+      "file": "production/pilot-chamber-study-v1.png",
+      "id": "prod-pilot-chamber-study-v1",
+      "title": "Chambre du pilote — étude d’ambiance",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:pilot_chamber",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "Un siège de pierre fait face à un instrument circulaire. Les arcades ouvrent la salle sur un horizon orangé."
+      ],
+      "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
+      "bytes": 2595531,
+      "sha256": "d69102d71e5849e08c4f10870e09e6316a24078ab2da7d27d5813afce479ea63",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "Wide 16:9 horizontal full-bleed single painting for a hand-painted side-view 2D game about a remote prospecting settlement in 2179, as envisioned by late 1970s industrial designers. An empty vaulted antique navigation chamber with central monolithic high chair carved from an ochre mineral, a dry curved instrument console like an enormous circular astrolabe, and ancient fluted masonry disappearing in amber dusk. No bodies, no statues. Strong atmospheric perspective across the middle band, clean architectural silhouettes, nuanced brushwork and fine practical detail. Muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery. Empty of people and animals. No weapons, logos, monsters, horror props, readable text, UI, border, insets, alternative views or watermark. Entirely original design. No movie scene.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "pilot_chamber",
+          "propIds": [
+            "pilot_chamber-v09-0",
+            "pilot_chamber-v09-1",
+            "pilot_chamber-v09-2",
+            "pilot_chamber-v09-3",
+            "pilot_chamber-v09-4",
+            "pilot_chamber-v09-5",
+            "pilot_chamber-v09-6",
+            "pilot_chamber-v09-7",
+            "pilot_chamber-v09-8",
+            "pilot_chamber-v09-9",
+            "pilot_chamber-v09-10"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "pilot-chamber-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable."
+        ]
+      }
+    },
+    {
+      "file": "production/egg-vault-study-v1.png",
+      "id": "prod-egg-vault-study-v1",
+      "title": "Cale aux œufs — étude d’ambiance",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:egg_vault",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "Des volumes sombres aux reflets d’ambre affleurent dans la résine noire. Une lumière bleue traverse la cale. Le relief suggère le lit d’œufs sans en préciser la forme ou le nombre."
+      ],
+      "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
+      "bytes": 2624563,
+      "sha256": "2c8f248883a3d5609e1c081a04535dafabbe4da0e33d3f365c43bbc0707832ac",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "Wide 16:9 horizontal full-bleed single painting for a hand-painted side-view 2D game about a remote prospecting settlement in 2179, as envisioned by late 1970s industrial designers. A cavernous canted amber cargo vault in a fossilized wreck. Clusters of large dark mottled smooth oval geodes, half sunk in a low rippling bed of black translucent mineral resin. A line of cool blue light passes over the scene. No recognizable creatures. Strong atmospheric perspective across the middle band, clean architectural silhouettes, nuanced brushwork and fine practical detail. Muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery. Empty of people and animals. No weapons, logos, monsters, horror props, readable text, UI, border, insets, alternative views or watermark. Entirely original design. No movie scene.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "roomId": "egg_vault",
+          "propIds": [
+            "egg_vault-v09-0",
+            "egg_vault-v09-1",
+            "egg_vault-v09-2",
+            "egg_vault-v09-3",
+            "egg_vault-v09-4",
+            "egg_vault-v09-5",
+            "egg_vault-v09-6",
+            "egg_vault-v09-7",
+            "egg_vault-v09-8",
+            "egg_vault-v09-9",
+            "egg_vault-v09-10",
+            "egg_vault-v09-11",
+            "egg_vault-v09-12",
+            "egg_vault-v09-13",
+            "egg_vault-v09-14",
+            "egg_vault-v09-15",
+            "egg_vault-v09-16",
+            "egg_vault-v09-17",
+            "egg_vault-v09-18"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "egg-vault-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable."
+        ]
+      }
+    },
+    {
+      "file": "production/salvage-bay-study-v1.png",
+      "id": "prod-salvage-bay-study-v1",
+      "title": "Baie et sas du récupérateur — étude d’ambiance",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:salvage_bay",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "R1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "R1",
+          "claim": "L’extrait situe la séquence dans le récit. La composition et les proportions sont libres."
+        }
+      ],
+      "interpretations": [
+        "Le grand cadre d’amarrage fait face au chariot. La rambarde jaune souligne le seuil du sas latéral."
+      ],
+      "chronology": "Scène indépendante de la carte coloniale ; ellipse de récit explicite.",
+      "bytes": 2625168,
+      "sha256": "179c5dc4b345bbb074b4b7507cde6fcd7fe4d767df009134e123531b75167e46",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "Wide 16:9 horizontal full-bleed single painting for a hand-painted side-view 2D game about a remote prospecting settlement in 2179, as envisioned by late 1970s industrial designers. Vacuum-rated salvage ship receiving bay with square docking collar, yellow railings, workshop lights, raised side entrance airlock and a small unmanned orange moving trolley. Strong atmospheric perspective across the middle band, clean architectural silhouettes, nuanced brushwork and fine practical detail. Muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery. Empty of people and animals. No weapons, logos, monsters, horror props, readable text, UI, border, insets, alternative views or watermark. Entirely original design. No movie scene.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "recordId": "rop:lieux:salvage_bay"
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "salvage-bay-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément."
+        ]
+      }
+    },
+    {
+      "file": "production/salvage-shuttle-study-v1.png",
+      "id": "prod-salvage-shuttle-study-v1",
+      "title": "Navette retrouvée / couchette de Ripley — étude d’ambiance",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:salvage_shuttle",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "R1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "R1",
+          "claim": "L’extrait situe la séquence dans le récit. La composition et les proportions sont libres."
+        }
+      ],
+      "interpretations": [
+        "La couchette ouverte et les couvertures défaites occupent l’étroite cabine éclairée par le hublot."
+      ],
+      "chronology": "Scène indépendante de la carte coloniale ; ellipse de récit explicite.",
+      "bytes": 2495963,
+      "sha256": "224d25080efaf0f37ebcaff813f93e371385932283e3d83a19fb999f6b3694a2",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "Wide 16:9 horizontal full-bleed single painting for a hand-painted side-view 2D game about a remote prospecting settlement in 2179, as envisioned by late 1970s industrial designers. Inside a small privately built recovered rescue pod. A single empty open sleeper bunk and broken blankets, compact curved ivory cabinetry and dim blue dawn filtering in from one small porthole. No occupant. Strong atmospheric perspective across the middle band, clean architectural silhouettes, nuanced brushwork and fine practical detail. Muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery. Empty of people and animals. No weapons, logos, monsters, horror props, readable text, UI, border, insets, alternative views or watermark. Entirely original design. No movie scene.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "recordId": "rop:lieux:salvage_shuttle"
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "salvage-shuttle-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément."
+        ]
+      }
+    },
+    {
+      "file": "production/orbital-medical-study-v1.png",
+      "id": "prod-orbital-medical-study-v1",
+      "title": "Service médical de Gateway Station — étude d’ambiance",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:orbital_medical",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "R1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "R1",
+          "claim": "L’extrait situe la séquence dans le récit. La composition et les proportions sont libres."
+        }
+      ],
+      "interpretations": [
+        "La courbe de la Terre emplit la fenêtre inclinée. Une couverture bleue et des fougères adoucissent la lumière du poste médical."
+      ],
+      "chronology": "Scène indépendante de la carte coloniale ; ellipse de récit explicite.",
+      "bytes": 2696554,
+      "sha256": "bc26ec8247fcc3ea840f723e231c866fce5cb87bdc4437d01ad9d5b70167381c",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "Wide 16:9 horizontal full-bleed single painting for a hand-painted side-view 2D game about a remote prospecting settlement in 2179, as envisioned by late 1970s industrial designers. Hospital suite on an orbital station, wide inclined window with the bright cloud layers of Earth below it, a plain white medical bed with rounded wooden side panels, healthy potted ferns and a blue blanket. Strong atmospheric perspective across the middle band, clean architectural silhouettes, nuanced brushwork and fine practical detail. Muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery. Empty of people and animals. No weapons, logos, monsters, horror props, readable text, UI, border, insets, alternative views or watermark. Entirely original design. No movie scene.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "recordId": "rop:lieux:orbital_medical"
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "orbital-medical-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément."
+        ]
+      }
+    },
+    {
+      "file": "production/dropship-arrival-study-v1.png",
+      "id": "prod-dropship-arrival-study-v1",
+      "title": "Cabine de descente de Brackett — étude d’ambiance",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:dropship_arrival",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "R1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "R1",
+          "claim": "L’extrait situe la séquence dans le récit. La composition et les proportions sont libres."
+        }
+      ],
+      "interpretations": [
+        "Les sièges à harnais orange longent les hublots striés de pluie. Les poignées épaisses ponctuent la cabine."
+      ],
+      "chronology": "Scène indépendante de la carte coloniale ; ellipse de récit explicite.",
+      "bytes": 3040428,
+      "sha256": "4f90aebbd42528acb032e517aafa799715c8198eb2a4fcf1379699988d3a017c",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "Wide 16:9 horizontal full-bleed single painting for a hand-painted side-view 2D game about a remote prospecting settlement in 2179, as envisioned by late 1970s industrial designers. Interior of a compact rugged transatmospheric passenger lander during turbulent descent, sprung orange harness seats on olive metal frames, thick handholds and contrasting rain veins on portholes. Strong atmospheric perspective across the middle band, clean architectural silhouettes, nuanced brushwork and fine practical detail. Muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery. Empty of people and animals. No weapons, logos, monsters, horror props, readable text, UI, border, insets, alternative views or watermark. Entirely original design. No movie scene.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "recordId": "rop:lieux:dropship_arrival"
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "dropship-arrival-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément."
+        ]
+      }
+    },
+    {
+      "file": "production/salvage-flight-deck-study-v1.png",
+      "id": "prod-salvage-flight-deck-study-v1",
+      "title": "Pont de pilotage du récupérateur — étude d’ambiance",
+      "kind": "environment_study",
+      "targets": [
+        {
+          "recordId": "rop:lieux:salvage_flight_deck",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "R1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "R1",
+          "claim": "L’extrait situe la séquence dans le récit. La composition et les proportions sont libres."
+        }
+      ],
+      "interpretations": [
+        "Deux fauteuils usés font face à la baie du remorqueur. Un écran rond se détache parmi les instruments de navigation."
+      ],
+      "chronology": "16 mai 2179 — récupération spatiale.",
+      "bytes": 2826032,
+      "sha256": "94011f3d57d25590fc69e99660a9a577a47184b52032397fc43d0d2d8869277c",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "Wide 16:9 horizontal full-bleed single painting for a hand-painted side-view 2D game about a remote prospecting settlement in 2179, as envisioned by late 1970s industrial designers. Flight deck of a weathered civilian salvage tug. Two battered pilot chairs, green radar-like navigation rings on round CRT screens, switches in worn tan consoles, bright starlight through a wide panorama window. Strong atmospheric perspective across the middle band, clean architectural silhouettes, nuanced brushwork and fine practical detail. Muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery. Empty of people and animals. No weapons, logos, monsters, horror props, readable text, UI, border, insets, alternative views or watermark. Entirely original design. No movie scene.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "recordId": "rop:lieux:salvage_flight_deck"
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "salvage-flight-deck-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément."
+        ]
+      }
+    },
+    {
+      "file": "production/earth-study-v1.png",
+      "id": "prod-earth-study-v1",
+      "title": "Terre — cadre orbital de Gateway — étude d’ambiance",
+      "kind": "world_study",
+      "targets": [
+        {
+          "recordId": "rop:planetes:earth",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "R1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "R1",
+          "claim": "L’extrait situe la séquence dans le récit. La composition et les proportions sont libres."
+        }
+      ],
+      "interpretations": [
+        "Depuis une ouverture de la station, la mer et les terres ocre se distinguent sous les nuages. Un trait bleu souligne l’atmosphère."
+      ],
+      "chronology": "Séquence de Gateway en 2179 ; ne pas la fusionner avec le prologue colonial de 2173.",
+      "bytes": 2877885,
+      "sha256": "61f94144c967f7b8b24ee1f1f8ce288c7cc8aad36a5e21d8abd3a7f46e2d6ab9",
+      "pixels": {
+        "width": 1672,
+        "height": 941
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "Wide 16:9 horizontal full-bleed single painting for a hand-painted side-view 2D game about a remote prospecting settlement in 2179, as envisioned by late 1970s industrial designers. A majestic specific planetary view of Earth from an orbital station. Rich deep cobalt seas and recognizable ochre North Africa, Mediterranean and spirals of white cloud, slender blue atmospheric limb, framed by a small part of a copper docking collar in shadow at upper left. Strong atmospheric perspective across the middle band, clean architectural silhouettes, nuanced brushwork and fine practical detail. Muted palette of oxidized blue steel, worn ivory enamel, charcoal rubber, amber lamps. Believable weight and joinery. Empty of people and animals. No weapons, logos, monsters, horror props, readable text, UI, border, insets, alternative views or watermark. Entirely original design. No movie scene.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "recordId": "rop:planetes:earth"
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "earth-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément."
+        ]
+      }
+    },
+    {
+      "file": "production/sheet-mineraux-study-v1.png",
+      "id": "prod-sheet-mineraux-study-v1",
+      "title": "Basalte, ornières et concrétions",
+      "kind": "terrain_study",
+      "targets": [
+        {
+          "recordId": "rop:terrains:road-gravel",
+          "role": "subject",
+          "panel": 1
+        },
+        {
+          "recordId": "rop:terrains:plateau-ruts",
+          "role": "subject",
+          "panel": 2
+        },
+        {
+          "recordId": "rop:terrains:prop-resin",
+          "role": "subject",
+          "panel": 3
+        },
+        {
+          "recordId": "rop:terrains:prop-rib",
+          "role": "subject",
+          "panel": 4
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "GRAVIER MEUBLE en haut à gauche.",
+        "ORNIÈRES en haut à droite.",
+        "Résine organique en bas à gauche.",
+        "Nervure biomécanique en bas à droite.",
+        "Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes."
+      ],
+      "chronology": "Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.",
+      "bytes": 3537290,
+      "sha256": "9329c9ae94ad480a1d1a4dd798eaab39c6ae65d71675ee17dbf5443a3c2a7a57",
+      "pixels": {
+        "width": 1254,
+        "height": 1254
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "An art book plate for a retrofuture 2179 civilian industrial colony. Square canvas containing a precisely aligned 2x2 square grid with four equally sized, visually separate painted studies. Scuffed teal steel, amber lamps and worn enamel. Tactile painted gouache realism, crisp and detailed studio quality. No people, no monsters, no weapons, no movie scenes. No letters, words, numbers, logos, labels, signatures or borders anywhere. Macro close up material studies. Entire panels filled with detailed surface texture. Upper left: dark shale and loose angular gravel on a dirt road. Upper right: two parallel tire ruts in wet ochre mud. Lower left: warm honey-colored organic resin draped like amber over a metal beam. Lower right: one dark ribbed structure of black fossilized arching organic fluted mineral.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "recordIds": [
+            "rop:terrains:road-gravel",
+            "rop:terrains:plateau-ruts",
+            "rop:terrains:prop-resin",
+            "rop:terrains:prop-rib"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "sheet-mineraux-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément."
+        ]
+      }
+    },
+    {
+      "file": "production/sheet-ateliers-study-v1.png",
+      "id": "prod-sheet-ateliers-study-v1",
+      "title": "Du hangar aux quais de fret",
+      "kind": "terrain_study",
+      "targets": [
+        {
+          "recordId": "rop:terrains:material-hangar",
+          "role": "subject",
+          "panel": 1
+        },
+        {
+          "recordId": "rop:terrains:material-industrial",
+          "role": "subject",
+          "panel": 2
+        },
+        {
+          "recordId": "rop:terrains:material-maintenance",
+          "role": "subject",
+          "panel": 3
+        },
+        {
+          "recordId": "rop:terrains:material-warehouse",
+          "role": "subject",
+          "panel": 4
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "Matériaux du hangar en haut à gauche.",
+        "Matériaux des processeurs en haut à droite.",
+        "Matériaux de maintenance en bas à gauche.",
+        "Matériaux du fret en bas à droite.",
+        "Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes."
+      ],
+      "chronology": "Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.",
+      "bytes": 3439148,
+      "sha256": "b2e0c517c57fb763851b31097fcfa41e99af76157ef8c815e49a0f5c61d4631a",
+      "pixels": {
+        "width": 1254,
+        "height": 1254
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "An art book plate for a retrofuture 2179 civilian industrial colony. Square canvas containing a precisely aligned 2x2 square grid with four equally sized, visually separate painted studies. Scuffed teal steel, amber lamps and worn enamel. Tactile painted gouache realism, crisp and detailed studio quality. No people, no monsters, no weapons, no movie scenes. No letters, words, numbers, logos, labels, signatures or borders anywhere. Macro close up material studies. Entire panels filled with detailed surface texture. Upper left: hangar concrete slab with worn yellow chevrons. Upper right: heavy silver steel ridged treadplates in front of thick red pipes. Lower left: thin dark wire grating on aqua catwalk over pipework. Lower right: grey slatted cargo deck with iron tie down rings and wooden palette in corner.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "recordIds": [
+            "rop:terrains:material-hangar",
+            "rop:terrains:material-industrial",
+            "rop:terrains:material-maintenance",
+            "rop:terrains:material-warehouse"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "sheet-ateliers-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément."
+        ]
+      }
+    },
+    {
+      "file": "production/sheet-habitats-study-v1.png",
+      "id": "prod-sheet-habitats-study-v1",
+      "title": "Les sols du quotidien",
+      "kind": "terrain_study",
+      "targets": [
+        {
+          "recordId": "rop:terrains:material-domestic",
+          "role": "subject",
+          "panel": 1
+        },
+        {
+          "recordId": "rop:terrains:material-residential",
+          "role": "subject",
+          "panel": 2
+        },
+        {
+          "recordId": "rop:terrains:material-leisure",
+          "role": "subject",
+          "panel": 3
+        },
+        {
+          "recordId": "rop:terrains:material-canteen",
+          "role": "subject",
+          "panel": 4
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "Matériaux domestiques en haut à gauche.",
+        "Matériaux résidentiels en haut à droite.",
+        "Matériaux des loisirs en bas à gauche.",
+        "Matériaux de restauration en bas à droite.",
+        "Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes."
+      ],
+      "chronology": "Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.",
+      "bytes": 3470515,
+      "sha256": "fd945f388f431c8954bede2db91aa3103b070014a06109c729405334da1e7b92",
+      "pixels": {
+        "width": 1254,
+        "height": 1254
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "An art book plate for a retrofuture 2179 civilian industrial colony. Square canvas containing a precisely aligned 2x2 square grid with four equally sized, visually separate painted studies. Scuffed teal steel, amber lamps and worn enamel. Tactile painted gouache realism, crisp and detailed studio quality. No people, no monsters, no weapons, no movie scenes. No letters, words, numbers, logos, labels, signatures or borders anywhere. Macro close up material studies. Entire panels filled with detailed surface texture. Upper left: a woven rust-red rug on plastic kitchen tile. Upper right: ribbed blue rubber corridor mat under painted apartment doors. Lower left: patterned rainbow arcade carpet with three colored dots. Lower right: white and green checkerboard linoleum below a stainless steel table.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "recordIds": [
+            "rop:terrains:material-domestic",
+            "rop:terrains:material-residential",
+            "rop:terrains:material-leisure",
+            "rop:terrains:material-canteen"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "sheet-habitats-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément."
+        ]
+      }
+    },
+    {
+      "file": "production/sheet-postes-study-v1.png",
+      "id": "prod-sheet-postes-study-v1",
+      "title": "Revêtements des postes de travail",
+      "kind": "terrain_study",
+      "targets": [
+        {
+          "recordId": "rop:terrains:material-command",
+          "role": "subject",
+          "panel": 1
+        },
+        {
+          "recordId": "rop:terrains:material-barracks",
+          "role": "subject",
+          "panel": 2
+        },
+        {
+          "recordId": "rop:terrains:material-archive",
+          "role": "subject",
+          "panel": 3
+        },
+        {
+          "recordId": "rop:terrains:material-garrison",
+          "role": "subject",
+          "panel": 4
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "Matériaux du contrôle en haut à gauche.",
+        "Matériaux de la garnison en haut à droite.",
+        "Matériaux des archives en bas à gauche.",
+        "Matériaux de l’armurerie en bas à droite.",
+        "Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes."
+      ],
+      "chronology": "Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.",
+      "bytes": 3307699,
+      "sha256": "a71344d5e002cc530508314b4e7e0b0e13fcf9cf02c76c318d296bfd7e7082ea",
+      "pixels": {
+        "width": 1254,
+        "height": 1254
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "An art book plate for a retrofuture 2179 civilian industrial colony. Square canvas containing a precisely aligned 2x2 square grid with four equally sized, visually separate painted studies. Scuffed teal steel, amber lamps and worn enamel. Tactile painted gouache realism, crisp and detailed studio quality. No people, no monsters, no weapons, no movie scenes. No letters, words, numbers, logos, labels, signatures or borders anywhere. Macro close up material studies. Entire panels filled with detailed surface texture. Upper left: dark raised computer floor panels with coiled cable under green console. Upper right: brown ridged rubber mat in front of closed olive lockers. Lower left: pale grey recessed gridded panels under orange filing drawers. Lower right: aqua nonslip steel plates with yellow line in front of plain grey steel wall.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "recordIds": [
+            "rop:terrains:material-command",
+            "rop:terrains:material-barracks",
+            "rop:terrains:material-archive",
+            "rop:terrains:material-garrison"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "sheet-postes-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément."
+        ]
+      }
+    },
+    {
+      "file": "production/sheet-passages-study-v1.png",
+      "id": "prod-sheet-passages-study-v1",
+      "title": "Du couloir à la cabine",
+      "kind": "terrain_study",
+      "targets": [
+        {
+          "recordId": "rop:terrains:material-concourse",
+          "role": "subject",
+          "panel": 1
+        },
+        {
+          "recordId": "rop:terrains:material-vent",
+          "role": "subject",
+          "panel": 2
+        },
+        {
+          "recordId": "rop:terrains:material-shaft",
+          "role": "subject",
+          "panel": 3
+        },
+        {
+          "recordId": "rop:terrains:material-shuttle",
+          "role": "subject",
+          "panel": 4
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "Matériaux des coursives centrales en haut à gauche.",
+        "Matériaux des conduits en haut à droite.",
+        "Matériaux des puits en bas à gauche.",
+        "Matériaux de la navette en bas à droite.",
+        "Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes."
+      ],
+      "chronology": "Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.",
+      "bytes": 3272097,
+      "sha256": "26f833360d7848d8131a6daa399dee14dc15e1c55209a986ab71b1c68cdaceaf",
+      "pixels": {
+        "width": 1254,
+        "height": 1254
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "An art book plate for a retrofuture 2179 civilian industrial colony. Square canvas containing a precisely aligned 2x2 square grid with four equally sized, visually separate painted studies. Scuffed teal steel, amber lamps and worn enamel. Tactile painted gouache realism, crisp and detailed studio quality. No people, no monsters, no weapons, no movie scenes. No letters, words, numbers, logos, labels, signatures or borders anywhere. Macro close up material studies. Entire panels filled with detailed surface texture. Upper left: ivory corridor floor panels with twin orange wayfinding lines. Upper right: a corrugated galvanized ventilation tube with mesh. Lower left: black steel grid over deep vertical elevator shaft with chain and amber glow. Lower right: spacer transport cabin dimpled blue panels under curved white seats.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "recordIds": [
+            "rop:terrains:material-concourse",
+            "rop:terrains:material-vent",
+            "rop:terrains:material-shaft",
+            "rop:terrains:material-shuttle"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "sheet-passages-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément."
+        ]
+      }
+    },
+    {
+      "file": "production/sheet-soins-study-v1.png",
+      "id": "prod-sheet-soins-study-v1",
+      "title": "Humidité et surfaces lavables",
+      "kind": "terrain_study",
+      "targets": [
+        {
+          "recordId": "rop:terrains:material-greenhouse",
+          "role": "subject",
+          "panel": 1
+        },
+        {
+          "recordId": "rop:terrains:material-medical",
+          "role": "subject",
+          "panel": 2
+        },
+        {
+          "recordId": "rop:terrains:material-laboratory",
+          "role": "subject",
+          "panel": 3
+        },
+        {
+          "recordId": "rop:terrains:material-decontamination",
+          "role": "subject",
+          "panel": 4
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "Matériaux de la serre en haut à gauche.",
+        "Matériaux médicaux en haut à droite.",
+        "Matériaux de laboratoire en bas à gauche.",
+        "Matériaux du sas en bas à droite.",
+        "Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes."
+      ],
+      "chronology": "Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.",
+      "bytes": 3293870,
+      "sha256": "284277f193a0521c58238fb4533ba13437d4ab7b911eaf0f3876cc2e20dc397a",
+      "pixels": {
+        "width": 1254,
+        "height": 1254
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "An art book plate for a retrofuture 2179 civilian industrial colony. Square canvas containing a precisely aligned 2x2 square grid with four equally sized, visually separate painted studies. Scuffed teal steel, amber lamps and worn enamel. Tactile painted gouache realism, crisp and detailed studio quality. No people, no monsters, no weapons, no movie scenes. No letters, words, numbers, logos, labels, signatures or borders anywhere. Macro close up material studies. Entire panels filled with detailed surface texture. Upper left: damp tiles with steel runoff channels under deep green foliage. Upper right: pale blue softly polished floor reflecting a clinic lamp. Lower left: white square laboratory tiles with cyan grout and feet of a glass workstation. Lower right: grating of brushed stainless steel with water drops and brass drain.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "recordIds": [
+            "rop:terrains:material-greenhouse",
+            "rop:terrains:material-medical",
+            "rop:terrains:material-laboratory",
+            "rop:terrains:material-decontamination"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "sheet-soins-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément."
+        ]
+      }
+    },
+    {
+      "file": "production/sheet-recoins-study-v1.png",
+      "id": "prod-sheet-recoins-study-v1",
+      "title": "Roches, tissus et résine",
+      "kind": "terrain_study",
+      "targets": [
+        {
+          "recordId": "rop:terrains:material-derelict",
+          "role": "subject",
+          "panel": 1
+        },
+        {
+          "recordId": "rop:terrains:material-refuge",
+          "role": "subject",
+          "panel": 2
+        },
+        {
+          "recordId": "rop:terrains:material-hive",
+          "role": "subject",
+          "panel": 3
+        },
+        {
+          "recordId": "rop:terrains:material-utility",
+          "role": "subject",
+          "panel": 4
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "Matériaux de l’épave en haut à gauche.",
+        "Matériaux des cachettes en haut à droite.",
+        "Matériaux de ruche en bas à gauche.",
+        "Matériaux des services en bas à droite.",
+        "Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes."
+      ],
+      "chronology": "Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.",
+      "bytes": 3672354,
+      "sha256": "8e1527b3b76684ce25f070777686e596b7d93b4f71392571970567e11f36a7d0",
+      "pixels": {
+        "width": 1254,
+        "height": 1254
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "An art book plate for a retrofuture 2179 civilian industrial colony. Square canvas containing a precisely aligned 2x2 square grid with four equally sized, visually separate painted studies. Scuffed teal steel, amber lamps and worn enamel. Tactile painted gouache realism, crisp and detailed studio quality. No people, no monsters, no weapons, no movie scenes. No letters, words, numbers, logos, labels, signatures or borders anywhere. Macro close up material studies. Entire panels filled with detailed surface texture. Upper left: fossilized stone floor with curved black organic ridges. Upper right: a patchwork of folded fabric over a dull grate in a small illuminated alcove. Lower left: a dark honeycombed resin surface across a metal walkway. Lower right: stone grey washable laundry floor with drain and water streaks.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "recordIds": [
+            "rop:terrains:material-derelict",
+            "rop:terrains:material-refuge",
+            "rop:terrains:material-hive",
+            "rop:terrains:material-utility"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "sheet-recoins-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément."
+        ]
+      }
+    },
+    {
+      "file": "production/sheet-lampes-study-v1.png",
+      "id": "prod-sheet-lampes-study-v1",
+      "title": "Lumières de la colonie",
+      "kind": "equipment_study",
+      "targets": [
+        {
+          "recordId": "rop:props:prop-bed-lamp",
+          "role": "subject",
+          "panel": 1
+        },
+        {
+          "recordId": "rop:props:prop-ceiling-light",
+          "role": "subject",
+          "panel": 2
+        },
+        {
+          "recordId": "rop:props:prop-floodlight",
+          "role": "subject",
+          "panel": 3
+        },
+        {
+          "recordId": "rop:props:prop-lamp",
+          "role": "subject",
+          "panel": 4
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "Lampe de chevet en haut à gauche.",
+        "Éclairage de plafond en haut à droite.",
+        "Projecteur en bas à gauche.",
+        "Luminaire de service en bas à droite.",
+        "Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes."
+      ],
+      "chronology": "Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.",
+      "bytes": 2499728,
+      "sha256": "48d0e102f0b3feeb6f406949598f73ca7a0f593caf700e0120c8ea34e90ef5e4",
+      "pixels": {
+        "width": 1254,
+        "height": 1254
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "An art book plate for a retrofuture 2179 civilian industrial colony. Square canvas containing a precisely aligned 2x2 square grid with four equally sized, visually separate painted studies. Scuffed teal steel, amber lamps and worn enamel. Tactile painted gouache realism, crisp and detailed studio quality. No people, no monsters, no weapons, no movie scenes. No letters, words, numbers, logos, labels, signatures or borders anywhere. Distinct full, isolated object silhouettes with generous margins on a warm pale neutral paper backdrop. Upper left: domestic brass bedside reading lamp with cream shade. Upper right: ceiling fluorescent lighting unit behind grating. Lower left: large workshop floodlight on tripod. Lower right: oval amber bulkhead lamp under wire cage.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "recordIds": [
+            "rop:props:prop-bed-lamp",
+            "rop:props:prop-ceiling-light",
+            "rop:props:prop-floodlight",
+            "rop:props:prop-lamp"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "sheet-lampes-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément."
+        ]
+      }
+    },
+    {
+      "file": "production/sheet-machines-study-v1.png",
+      "id": "prod-sheet-machines-study-v1",
+      "title": "Machines et manutention",
+      "kind": "equipment_study",
+      "targets": [
+        {
+          "recordId": "rop:props:prop-cart",
+          "role": "subject",
+          "panel": 1
+        },
+        {
+          "recordId": "rop:props:prop-fan",
+          "role": "subject",
+          "panel": 2
+        },
+        {
+          "recordId": "rop:props:prop-server",
+          "role": "subject",
+          "panel": 3
+        },
+        {
+          "recordId": "rop:props:prop-wheel",
+          "role": "subject",
+          "panel": 4
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "Chariot de manutention en haut à gauche.",
+        "Ventilateur en haut à droite.",
+        "Baie informatique en bas à gauche.",
+        "Roue de réserve en bas à droite.",
+        "Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes."
+      ],
+      "chronology": "Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.",
+      "bytes": 2919518,
+      "sha256": "ec1bf545543f3f1442ffe3d233fd709d30e8e1cea44c68a51fe4e8bdc15c71b2",
+      "pixels": {
+        "width": 1254,
+        "height": 1254
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "An art book plate for a retrofuture 2179 civilian industrial colony. Square canvas containing a precisely aligned 2x2 square grid with four equally sized, visually separate painted studies. Scuffed teal steel, amber lamps and worn enamel. Tactile painted gouache realism, crisp and detailed studio quality. No people, no monsters, no weapons, no movie scenes. No letters, words, numbers, logos, labels, signatures or borders anywhere. Distinct full, isolated object silhouettes with generous margins on a warm pale neutral paper backdrop. Upper left: low orange service cart with high side handles. Upper right: large four-blade fan in square grille. Lower left: old computer server cabinet with rows of lights. Lower right: one large rubber spare tire with steel hub.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "recordIds": [
+            "rop:props:prop-cart",
+            "rop:props:prop-fan",
+            "rop:props:prop-server",
+            "rop:props:prop-wheel"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "sheet-machines-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément."
+        ]
+      }
+    },
+    {
+      "file": "production/sheet-indices-study-v1.png",
+      "id": "prod-sheet-indices-study-v1",
+      "title": "Indices de passage",
+      "kind": "equipment_study",
+      "targets": [
+        {
+          "recordId": "rop:props:prop-broken-light",
+          "role": "subject",
+          "panel": 1
+        },
+        {
+          "recordId": "rop:props:prop-emergency-arrow",
+          "role": "subject",
+          "panel": 2
+        },
+        {
+          "recordId": "rop:props:prop-paper-trail",
+          "role": "subject",
+          "panel": 3
+        },
+        {
+          "recordId": "rop:props:prop-scorch",
+          "role": "subject",
+          "panel": 4
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "Éclairage défaillant en haut à gauche.",
+        "Flèche d’urgence en haut à droite.",
+        "Papiers dispersés en bas à gauche.",
+        "Trace de brûlure en bas à droite.",
+        "Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes."
+      ],
+      "chronology": "Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.",
+      "bytes": 2749434,
+      "sha256": "16d019b1ac4ebb581b7ca965b86facfc079a0589259686f3a7da8a38ff0398a5",
+      "pixels": {
+        "width": 1254,
+        "height": 1254
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "An art book plate for a retrofuture 2179 civilian industrial colony. Square canvas containing a precisely aligned 2x2 square grid with four equally sized, visually separate painted studies. Scuffed teal steel, amber lamps and worn enamel. Tactile painted gouache realism, crisp and detailed studio quality. No people, no monsters, no weapons, no movie scenes. No letters, words, numbers, logos, labels, signatures or borders anywhere. Distinct full, isolated object silhouettes with generous margins on a warm pale neutral paper backdrop. Upper left: broken wall light fixture with loose wires. Upper right: thick green emergency directional arrow on white sign pointing right. Lower left: loose white papers scattered on floor. Lower right: dark scorched black burn mark on steel plate.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "recordIds": [
+            "rop:props:prop-broken-light",
+            "rop:props:prop-emergency-arrow",
+            "rop:props:prop-paper-trail",
+            "rop:props:prop-scorch"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "sheet-indices-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément."
+        ]
+      }
+    },
+    {
+      "file": "production/sheet-signes-study-v1.png",
+      "id": "prod-sheet-signes-study-v1",
+      "title": "Repères de la colonie et du récit orbital",
+      "kind": "equipment_study",
+      "targets": [
+        {
+          "recordId": "rop:props:prop-egg-bed",
+          "role": "subject",
+          "panel": 1
+        },
+        {
+          "recordId": "rop:props:prop-pilot-seat",
+          "role": "subject",
+          "panel": 2
+        },
+        {
+          "recordId": "rop:props:prop-named-doctor",
+          "role": "subject",
+          "panel": 3
+        },
+        {
+          "recordId": "rop:props:salvage-capture-arms",
+          "role": "subject",
+          "panel": 4
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "Lit d’œufs en haut à gauche.",
+        "Siège du pilote de l’épave en haut à droite.",
+        "Présence médicale signalée en bas à gauche.",
+        "Bras de capture du récupérateur en bas à droite.",
+        "Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes."
+      ],
+      "chronology": "Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.",
+      "bytes": 2978363,
+      "sha256": "ffb2dd78e7f9830674adf0022b367b454d3b5cf26bb90c67af992a7265e203a5",
+      "pixels": {
+        "width": 1254,
+        "height": 1254
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "An art book plate for a retrofuture 2179 civilian industrial colony. Square canvas containing a precisely aligned 2x2 square grid with four equally sized, visually separate painted studies. Scuffed teal steel, amber lamps and worn enamel. Tactile painted gouache realism, crisp and detailed studio quality. No people, no monsters, no weapons, no movie scenes. No letters, words, numbers, logos, labels, signatures or borders anywhere. Distinct full, isolated object silhouettes with generous margins on a warm pale neutral paper backdrop. Upper left: nest of half a dozen smooth opal eggs resting on ochre dry moss. Upper right: empty tall mineral throne grown into fossilized steering bridge. Lower left: ivory wall sign of medical office with big red cross and blank horizontal brass nameplate. Lower right: pair of mechanical salvage ship arms gripping a closed cargo pallet.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "recordIds": [
+            "rop:props:prop-egg-bed",
+            "rop:props:prop-pilot-seat",
+            "rop:props:prop-named-doctor",
+            "rop:props:salvage-capture-arms"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "sheet-signes-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément."
+        ]
+      }
+    },
+    {
+      "file": "production/sheet-secours-study-v1.png",
+      "id": "prod-sheet-secours-study-v1",
+      "title": "Secours et récupération",
+      "kind": "equipment_study",
+      "targets": [
+        {
+          "recordId": "rop:armes_equipements:marker",
+          "role": "subject",
+          "panel": 1
+        },
+        {
+          "recordId": "rop:armes_equipements:cutter",
+          "role": "subject",
+          "panel": 2
+        },
+        {
+          "recordId": "rop:armes_equipements:scanner",
+          "role": "subject",
+          "panel": 3
+        },
+        {
+          "recordId": "rop:armes_equipements:suit",
+          "role": "subject",
+          "panel": 4
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "Balise de repli en haut à gauche.",
+        "Robot de découpe de récupération en haut à droite.",
+        "Scanner de récupération en bas à gauche.",
+        "Scaphandre de récupération en bas à droite.",
+        "Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes."
+      ],
+      "chronology": "Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.",
+      "bytes": 2862138,
+      "sha256": "f518ce636a98611ac9dac3b74e9dabd88ced84c5bf680196d8e0741a40f49a05",
+      "pixels": {
+        "width": 1254,
+        "height": 1254
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "An art book plate for a retrofuture 2179 civilian industrial colony. Square canvas containing a precisely aligned 2x2 square grid with four equally sized, visually separate painted studies. Scuffed teal steel, amber lamps and worn enamel. Tactile painted gouache realism, crisp and detailed studio quality. No people, no monsters, no weapons, no movie scenes. No letters, words, numbers, logos, labels, signatures or borders anywhere. Distinct full, isolated object silhouettes with generous margins on a warm pale neutral paper backdrop. Upper left: orange emergency beacon with glowing warning light. Upper right: small tracked civilian industrial salvage robot with orange mechanical cutting tool. Lower left: chunky dark portable object scanner with green oscilloscope screen. Lower right: one empty deep space recovery suit in ivory and blue, broad spherical visor, boots and gloves.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "recordIds": [
+            "rop:armes_equipements:marker",
+            "rop:armes_equipements:cutter",
+            "rop:armes_equipements:scanner",
+            "rop:armes_equipements:suit"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "sheet-secours-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément."
+        ]
+      }
+    },
+    {
+      "file": "production/sheet-transports-study-v1.png",
+      "id": "prod-sheet-transports-study-v1",
+      "title": "Transports de surface et de récupération",
+      "kind": "vehicle_study",
+      "targets": [
+        {
+          "recordId": "rop:vehicules:prospector-01",
+          "role": "subject",
+          "panel": 1
+        },
+        {
+          "recordId": "rop:vehicules:heavy-crawler-reference",
+          "role": "subject",
+          "panel": 2
+        },
+        {
+          "recordId": "rop:vaisseaux:brackett-dropship",
+          "role": "subject",
+          "panel": 3
+        },
+        {
+          "recordId": "rop:vaisseaux:salvage-ship",
+          "role": "subject",
+          "panel": 4
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet."
+        }
+      ],
+      "interpretations": [
+        "Tracteur de prospection 01 en haut à gauche.",
+        "Heavy-crawler — récupération en haut à droite.",
+        "Véhicule de descente de Brackett en bas à gauche.",
+        "Vaisseau récupérateur en bas à droite.",
+        "Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes."
+      ],
+      "chronology": "Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.",
+      "bytes": 2725125,
+      "sha256": "afff5b5d656be6babe80f848c58235eb4e032013a2076cd19d817f41ea214d54",
+      "pixels": {
+        "width": 1254,
+        "height": 1254
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "An art book plate for a retrofuture 2179 civilian industrial colony. Square canvas containing a precisely aligned 2x2 square grid with four equally sized, visually separate painted studies. Scuffed teal steel, amber lamps and worn enamel. Tactile painted gouache realism, crisp and detailed studio quality. No people, no monsters, no weapons, no movie scenes. No letters, words, numbers, logos, labels, signatures or borders anywhere. Distinct full, isolated object silhouettes with generous margins on a warm pale neutral paper backdrop. Upper left: wheeled orange geological exploration tractor with huge low cabin and six large tires. Upper right: massive yellow industrial recovery vehicle on broad caterpillar tracks. Lower left: compact civilian passenger landing spacecraft with blue sides and two vertical lift nacelles. Lower right: long salvage carrier spacecraft with cargo gantries around central bay and a wide rectangular observation deck.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "recordIds": [
+            "rop:vehicules:prospector-01",
+            "rop:vehicules:heavy-crawler-reference",
+            "rop:vaisseaux:brackett-dropship",
+            "rop:vaisseaux:salvage-ship"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "sheet-transports-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément."
+        ]
+      }
+    },
+    {
+      "file": "production/sheet-canot-study-v1.png",
+      "id": "prod-sheet-canot-study-v1",
+      "title": "La navette retrouvée sous quatre angles",
+      "kind": "ship_study",
+      "targets": [
+        {
+          "recordId": "rop:vaisseaux:ripley-shuttle",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "R1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "R1",
+          "claim": "L’extrait situe la séquence dans le récit. La composition et les proportions sont libres."
+        }
+      ],
+      "interpretations": [
+        "Les points de vue explorent la forme du canot. Les divergences entre les vues restent à résoudre avant toute modélisation."
+      ],
+      "chronology": "Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.",
+      "bytes": 2632446,
+      "sha256": "7e7e545eba889c09d2a15c90981f11a5a6e9eb6c7bd72f71a3acfb2b3d8f217b",
+      "pixels": {
+        "width": 1254,
+        "height": 1254
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "An art book plate for a retrofuture 2179 civilian industrial colony. Square canvas containing a precisely aligned 2x2 square grid with four equally sized, visually separate painted studies. Scuffed teal steel, amber lamps and worn enamel. Tactile painted gouache realism, crisp and detailed studio quality. No people, no monsters, no weapons, no movie scenes. No letters, words, numbers, logos, labels, signatures or borders anywhere. Distinct full, isolated object silhouettes with generous margins on a warm pale neutral paper backdrop. Upper left: one original ivory emergency space lifeboat with a squat triangular hull and round blue side entrance, three-quarter front view. Upper right: its side view. Lower left: its stern with two red exhaust ports. Lower right: its upper view.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+          "sha256": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
+          "recordIds": [
+            "rop:vaisseaux:ripley-shuttle"
+          ]
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "sheet-canot-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément."
+        ]
+      }
     }
   ]
 }

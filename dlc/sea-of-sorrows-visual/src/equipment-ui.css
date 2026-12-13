@@ -19,3 +19,16 @@
 .contrast .sos-tool{border-color:#b9cfc6}
 @media(max-width:800px){.loadout>.sos-respirator-caption{grid-column:1/-1}}
 @media(max-width:620px){.sos-tools-grid{grid-template-columns:1fr}.sos-tool{display:grid;grid-template-columns:86px 1fr;column-gap:14px}.sos-tool>.sos-equipment-image{grid-row:1/4;height:100%;min-height:90px}.sos-tool>.sos-equipment-image img{height:90px}.sos-tool h4,.sos-tool p{grid-column:2}.sos-tool h4{margin-top:0}.sos-tool p{margin:3px 0}}
+
+.sos-exits{margin-block:20px;border-top:1px solid #436365}
+.sos-exits h3{font-size:16px;letter-spacing:.05em;color:#e7d9af}
+.sos-exit-list{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,216px),1fr))}
+.sos-exit{display:flex;flex-direction:column;gap:6px;padding:14px;border:1px solid #41635e;border-top:3px solid #83b3a8;background:#122327;overflow-wrap:anywhere}
+.sos-exit[data-open=false]{border-top-color:#dfab76}
+.sos-exit small{color:#aec7cc;text-transform:uppercase;letter-spacing:.07em}
+.sos-exit h4{margin:0;color:#e5ede3;font-size:15px}
+.sos-exit p{font-size:13px;margin:0;line-height:1.45}
+.sos-exit p.sos-exit-status{color:#ace1ce;margin-bottom:8px}
+.sos-exit[data-open=false] p.sos-exit-status{color:#fac58f}
+.sos-exit button{margin-top:auto}
+.sos-exit button:disabled{opacity:1;color:#efce7f;border-color:#a29266}

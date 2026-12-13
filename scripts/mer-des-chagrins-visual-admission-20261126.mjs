@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 
 export const MER_VISUAL_ROOT_20261126 = 'dlc/sea-of-sorrows-visual';
 export const MER_VISUAL_MANIFEST_20261126 = MER_VISUAL_ROOT_20261126 + '/RUNTIME_MANIFEST.json';
-export const MER_VISUAL_MANIFEST_SHA256_20261126 = 'b07530b98ca9dfdc87e0341324f9ab4651fa393351d3954d0854f4e68c999c23';
+export const MER_VISUAL_MANIFEST_SHA256_20261126 = 'b1a46a6b7e8f14867469fdc2f1897647b638531abdb31958019b60dcba75b3f6';
 export const MER_VISUAL_SOURCE_FILES_20261126 = Object.freeze([
   'scripts/mer-des-chagrins-visual-admission-20261126.mjs',
   'scripts/verify-mer-des-chagrins-visual-admission-20261126.mjs',
@@ -35,6 +35,8 @@ export const MER_VISUAL_SOURCE_FILES_20261126 = Object.freeze([
   'docs/mer-des-chagrins-20261126/VALIDATION_0_10_8.json',
   'docs/mer-des-chagrins-20261126/GENERATION_0_10_9.json',
   'docs/mer-des-chagrins-20261126/VALIDATION_0_10_9.json',
+  'docs/mer-des-chagrins-20261126/GENERATION_0_10_10.json',
+  'docs/mer-des-chagrins-20261126/VALIDATION_0_10_10.json',
   ...['s01', 's14', 's26', 's33', 's34', 's50', 'locomotion', 'details'].map(id => 'docs/mer-des-chagrins-20261126/canvas/' + id + '.png'),
   ...['s01', 's03', 's14', 's26', 's33', 's34', 's50', 'locomotion', 'details', 'medical-queen', 'poses-weapons'].map(id => 'docs/mer-des-chagrins-20261126/canvas-0.10.3/' + id + '.png'),
   ...['s01', 's03', 's14', 's26', 's33', 's34', 's39', 's50', 'locomotion', 'details', 'medical-queen', 'poses-weapons', 'states-and-world'].map(id => 'docs/mer-des-chagrins-20261126/canvas-0.10.4/' + id + '.png'),

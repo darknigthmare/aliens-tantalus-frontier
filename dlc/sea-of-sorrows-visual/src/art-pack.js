@@ -5,7 +5,7 @@
 root.SoSArtPack = {
   "version": 1,
   "coordinateSpace": "source-image-pixels",
-  "spriteCount": 170,
+  "spriteCount": 180,
   "assets": {
     "characters": {
       "adams": {
@@ -3692,6 +3692,252 @@ root.SoSArtPack = {
           "sand"
         ],
         "label": "La colonie au-delà des dunes"
+      },
+      "home": {
+        "src": "sprites/backdrop/home.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          0,
+          0,
+          2172,
+          724
+        ],
+        "pivot": [
+          0,
+          0
+        ],
+        "worldHeight": 724,
+        "facing": "none",
+        "sceneScope": [
+          "s05"
+        ],
+        "terrainScope": [
+          "home"
+        ],
+        "label": "Fenêtres sur la ville"
+      },
+      "ship": {
+        "src": "sprites/backdrop/ship.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          0,
+          0,
+          2172,
+          724
+        ],
+        "pivot": [
+          0,
+          0
+        ],
+        "worldHeight": 724,
+        "facing": "none",
+        "sceneScope": [
+          "s07",
+          "s39"
+        ],
+        "terrainScope": [
+          "ship"
+        ],
+        "label": "Le limbe au hublot"
+      },
+      "armory": {
+        "src": "sprites/backdrop/armory.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          0,
+          0,
+          2172,
+          724
+        ],
+        "pivot": [
+          0,
+          0
+        ],
+        "worldHeight": 724,
+        "facing": "none",
+        "sceneScope": [
+          "s09"
+        ],
+        "terrainScope": [
+          "armory"
+        ],
+        "label": "Casiers de dotation"
+      },
+      "derelict": {
+        "src": "sprites/backdrop/derelict.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          0,
+          0,
+          2172,
+          724
+        ],
+        "pivot": [
+          0,
+          0
+        ],
+        "worldHeight": 724,
+        "facing": "none",
+        "sceneScope": [
+          "s19"
+        ],
+        "terrainScope": [
+          "derelict"
+        ],
+        "label": "Carène sous les strates"
+      },
+      "alien": {
+        "src": "sprites/backdrop/alien.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          0,
+          0,
+          2172,
+          724
+        ],
+        "pivot": [
+          0,
+          0
+        ],
+        "worldHeight": 724,
+        "facing": "none",
+        "sceneScope": [
+          "s20"
+        ],
+        "terrainScope": [
+          "alien"
+        ],
+        "label": "Côtes de céramique"
+      },
+      "ossuary": {
+        "src": "sprites/backdrop/ossuary.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          0,
+          0,
+          2172,
+          724
+        ],
+        "pivot": [
+          0,
+          0
+        ],
+        "worldHeight": 724,
+        "facing": "none",
+        "sceneScope": [
+          "s23"
+        ],
+        "terrainScope": [
+          "ossuary"
+        ],
+        "label": "Vertèbres fossiles"
+      },
+      "silica": {
+        "src": "sprites/backdrop/silica.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          0,
+          0,
+          2172,
+          724
+        ],
+        "pivot": [
+          0,
+          0
+        ],
+        "worldHeight": 724,
+        "facing": "none",
+        "sceneScope": [
+          "s26",
+          "s27",
+          "s29",
+          "s44"
+        ],
+        "terrainScope": [
+          "silica"
+        ],
+        "label": "Orgues de silice"
+      },
+      "hive": {
+        "src": "sprites/backdrop/hive.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          0,
+          0,
+          2172,
+          724
+        ],
+        "pivot": [
+          0,
+          0
+        ],
+        "worldHeight": 724,
+        "facing": "none",
+        "sceneScope": [
+          "s28",
+          "s32"
+        ],
+        "terrainScope": [
+          "hive"
+        ],
+        "label": "Rideaux de résine"
+      },
+      "stairs": {
+        "src": "sprites/backdrop/stairs.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          0,
+          0,
+          2172,
+          724
+        ],
+        "pivot": [
+          0,
+          0
+        ],
+        "worldHeight": 724,
+        "facing": "none",
+        "sceneScope": [
+          "s31",
+          "s35"
+        ],
+        "terrainScope": [
+          "stairs"
+        ],
+        "label": "Volées suspendues"
+      },
+      "queen": {
+        "src": "sprites/backdrop/queen.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          0,
+          0,
+          2172,
+          724
+        ],
+        "pivot": [
+          0,
+          0
+        ],
+        "worldHeight": 724,
+        "facing": "none",
+        "sceneScope": [
+          "s33"
+        ],
+        "terrainScope": [
+          "queen"
+        ],
+        "label": "Nef ambrée"
       }
     }
   }

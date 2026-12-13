@@ -525,10 +525,18 @@ test('Zaveri remains the R63 field console speaker and the three catalogue refer
   const before=JSON.stringify(engine.state);renderer.draw(engine,0);
   assert.equal(engine.room.task.kind,'field');assert.equal(engine.room.task.speaker,'Zaveri');
   assert.ok(props.some(prop=>prop.type==='console'&&prop.x===engine.room.task.x-48&&prop.w===96&&prop.h===85));
-  assert.equal(trace.images().filter(call=>['yutani-idle','zaveri-idle','rahim-idle'].includes(call.args[0].id)).length,0);
+  // The uncollected archive is nearby. Its monitor may use one portrait,
+  // independently of the existing task console and its speaker.
+  const portraits=()=>trace.images().map(call=>call.args[0].id).filter(id=>['yutani-idle','zaveri-idle','rahim-idle'].includes(id));
+  assert.deepEqual(portraits(),['zaveri-idle']);
+  assert.equal(diagnostic('zaveri-idle').lastDraw.usage,'terminal:zaveri-idle');
+  assert.equal(JSON.stringify(engine.state),before);
+  assert.equal(engine.interact().id,'AR-63');
+  renderer.draw(engine,0);
+  assert.deepEqual(portraits(),['zaveri-idle']);
   for(const role of ['yutani','zaveri','rahim'])
     assert.equal(EARTH_DATA.rooms.filter(room=>room.task?.kind==='talk'&&EARTH_DATA.speakerRoles[room.task.speaker]===role).length,0);
-  assert.equal(JSON.stringify(engine.state),before);assert.equal(trace.depth(),0);
+  assert.equal(trace.depth(),0);
 });
 
 test('Clem and Teng require their own catalogue costume and preserve world, action and image fallbacks',()=>{
@@ -733,8 +741,8 @@ test('PASS8 creature poses require exact authored identities and native modes, l
   }
   for(const kind of ['xeno_maginot','xeno_neverland','eye_caged','eye_host'])assert.equal(selectEarthRasterCreatureV12({...sample('EN-12','patrol'),kind}),null);
   for(const id of ['R52-facehugger-v7','R53-facehugger-v7','R56-facehugger-v7'])assert.equal(selectEarthRasterCreatureV12(sample(id,'cooldown')),null);
-  assert.equal(selectEarthRasterCreatureV12({...sample('EN-24','cooldown'),facing:-1}),null,'no mirrored facehugger opposite side');
-  assert.equal(selectEarthRasterCreatureV12({...sample('EN-12','patrol'),facing:-1}),null,'no mirrored fly opposite side');
+  assert.equal(selectEarthRasterCreatureV12({...sample('EN-24','cooldown'),facing:-1}),'facehugger-left','independent left-side facehugger');
+  assert.equal(selectEarthRasterCreatureV12({...sample('EN-12','patrol'),facing:-1}),'fly-left','distinct left-side fly');
   for(const mode of ['patrol','investigate','hunt','windup','strike'])assert.equal(selectEarthRasterCreatureV12(sample('EN-24',mode)),null);
 });
 

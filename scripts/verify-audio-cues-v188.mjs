@@ -19,7 +19,10 @@ test('the 40 cues follow the bible §56.4 families and extend the V184 slots', (
   assert.deepEqual(families, { tracker: 4, step: 5, door: 5, airlock: 2, lift: 2, alarm: 3, ambience: 4, cry: 8, weapon: 8 });
   assert.deepEqual(AUDIO_SLOTS_V77.sfx.slice(0, 10), ['shot', 'tracker', 'hit', 'ui', 'alarm', 'checkpoint', 'locked', 'kill', 'pickup', 'victory']);
   assert.deepEqual(AUDIO_SLOTS_V77.sfx.slice(10), AUDIO_CUE_IDS_V188);
-  assert.deepEqual(AUDIO_SLOTS_V77.music, ['menu', 'hub', 'mission', 'travel', 'briefing', 'archives', 'alert', 'boss', 'ending', 'calm']);
+  assert.deepEqual(AUDIO_SLOTS_V77.music, ['menu', 'hub', 'mission', 'travel', 'briefing', 'archives', 'alert', 'boss', 'ending', 'calm',
+    'inquiry', 'contact', 'convoy', 'colony', 'siege', 'asphodel', 'cassius', 'orbital',
+    'depot', 'relay', 'freight', 'survivors', 'deep', 'queens', 'synthetics', 'choir',
+    'builders', 'sleeper', 'fever', 'company', 'titan', 'legacy', 'hearing', 'reserve']);
   assert.deepEqual(AUDIO_MUSIC_FALLBACK_V184, { travel: 'menu', briefing: 'menu', archives: 'menu', alert: 'mission', boss: 'mission', ending: 'menu', calm: 'hub' });
 });
 
@@ -91,9 +94,12 @@ test('production engine: walking emits surface footsteps every stride, teleports
   engine.stop();
 });
 
-test('app routes cues and music moods from game events', () => {
+test('app routes cues and music moods from game events', async () => {
   const app = read('src/app.js').toString();
   assert.match(app, /const cueV188 = enemyV188 \? casteCueV188\(enemyV188\) : cueForGameEventV188\(event\);/);
-  assert.match(app, /audio\.setMusicMoodV188\(event\.phase === 'peak' \? 'alert'/);
-  assert.match(app, /audio\.setMusicMoodV188\('boss'\)/);
+  assert.match(app, /eventScorePass12\(operation, event, audio\.scene, enemyV188\?\.isBoss\)/);
+  assert.match(app, /if \(score\) audio\.setMusicMoodV188\(score\)/);
+  const { eventScorePass12 } = await import('../src/music-score-pass12.js');
+  assert.equal(eventScorePass12(null, { type: 'tension-phase-v188', phase: 'peak' }), 'alert');
+  assert.equal(eventScorePass12(null, { type: 'spotted' }, 'mission', true), 'boss');
 });

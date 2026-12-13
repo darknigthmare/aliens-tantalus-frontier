@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { RIVER_OF_PAIN_MANIFEST as manifest, RIVER_OF_PAIN_ROOT as dlc,
   RIVER_OF_PAIN_RUNTIME as runtime, riverOfPainPathAdmission,
   RIVER_OF_PAIN_VISUAL_ROOT as visualRoot, RIVER_OF_PAIN_VISUAL_ASSETS as visualAssets,
-  riverOfPainVisualAssetRows, riverOfPainPlaneRows, RIVER_OF_PAIN_PLANES as planes,
+  riverOfPainVisualAssetRows, riverOfPainPlaneRows, riverOfPainPlaneStudy, RIVER_OF_PAIN_PLANES as planes,
   verifyRiverOfPainRecovery, copyRiverOfPainRuntime, verifyRiverOfPainRuntime } from './river-of-pain-distribution.mjs';
 import { isPublicDistributionPathV86, isPublicDistributionTextV86 } from './verify-public-release-v86.mjs';
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -174,6 +174,11 @@ test('visual tooling and standalone metadata stay source-only and satisfy the sh
     ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html", "d5183653d3c52715720005458be8cb9476496bbee3ea9f26feb656936529f8af"],
     ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json", "617316898753f9c2a0a8d3e0eac97990620fb6b234397d08a208c4a2424e6c48"],
   ]);
+  const pass12SourceOnlyMetadata = new Map([
+    ["dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json", "1ea17d4759460cb2b6c21361dc53c31408e46f83f4bf80524c622718948009ac"],
+    ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html", "db5aa79fa20926b3d58285e5cc6379e98a196df3d64c29a07ff43b9d70f0626d"],
+    ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json", "8083502f67facd5eb9bbda03dcba6ef739f4f19fcb9ad298c14fdfe58331ace1"],
+  ]);
   for (const path of [...manifest.visualSourceFiles,
     'docs/development/RIVER_OF_PAIN_SPRITE_INVENTORY.md',
     'docs/development/RIVER_OF_PAIN_SPRITE_REFERENCES.md',
@@ -186,7 +191,7 @@ test('visual tooling and standalone metadata stay source-only and satisfy the sh
     if (/\.(?:js|mjs|py|json|css|html|md|webmanifest)$/i.test(path)) {
       const bytes = await readFile(join(root, path));
       if (sourceOnlyMetadata.has(path)) {
-        assert.equal(createHash('sha256').update(bytes).digest('hex'), pass11SourceOnlyMetadata.get(path) || pass10SourceOnlyMetadata.get(path) || pass9SourceOnlyMetadata.get(path) || pass8SourceOnlyMetadata.get(path) || pass7SourceOnlyMetadata.get(path) || pass6SourceOnlyMetadata.get(path) || pass5SourceOnlyMetadata.get(path) || currentSourceOnlyMetadata.get(path) || sourceOnlyMetadata.get(path),
+        assert.equal(createHash('sha256').update(bytes).digest('hex'), pass12SourceOnlyMetadata.get(path) || pass11SourceOnlyMetadata.get(path) || pass10SourceOnlyMetadata.get(path) || pass9SourceOnlyMetadata.get(path) || pass8SourceOnlyMetadata.get(path) || pass7SourceOnlyMetadata.get(path) || pass6SourceOnlyMetadata.get(path) || pass5SourceOnlyMetadata.get(path) || currentSourceOnlyMetadata.get(path) || sourceOnlyMetadata.get(path),
           'Changed exact source-only provenance: ' + path);
         assert.equal(isPublicDistributionTextV86(bytes.toString('utf8')), false,
           'Generation UUIDs must remain rejected by the public-text scanner: ' + path);
@@ -272,14 +277,16 @@ test('unknown DLC routes cannot become the Frontier HTML fallback', async () => 
 });
 
 test('painted backgrounds require approved study bytes, room, dimensions and runtime path', () => {
-  assert.equal(planes.length, 16);
+  assert.equal(planes.length, 47);
   for (const row of planes) {
-    assert.equal(riverOfPainPathAdmission(visualRoot + '/bible/production/' + row.room + '-study-v1.png', { built: true }), false);
+    const source = riverOfPainPlaneStudy(row.room);
+    assert.equal(riverOfPainPathAdmission(source), true, source);
+    assert.equal(riverOfPainPathAdmission(source, { built: true }), false, source);
   }
   for (const invalid of [{ path: visualRoot + '/planes/../pad.png' }, { room: 'outside' },
     { width: planes[0].width + 1 }, { sha256: '0'.repeat(64) }, { extra: 'invalid' }]) {
     assert.throws(() => riverOfPainPlaneRows([{ ...planes[0], ...invalid }, ...planes.slice(1)]));
   }
   assert.throws(() => riverOfPainPlaneRows([planes[1], ...planes.slice(1)]), /Duplicate background/);
-  assert.throws(() => riverOfPainPlaneRows(planes.slice(1)), /Expected 16/);
+  assert.throws(() => riverOfPainPlaneRows(planes.slice(1)), /Expected 47/);
 });

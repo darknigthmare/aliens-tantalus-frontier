@@ -50,8 +50,61 @@
     };
     figure.append(img); host.prepend(figure); img.src = a.src;
   }
+  const accessNames = {
+    'exterior-path': 'Sentier', transit: 'Transport', 'urban-transit': 'Trajet urbain',
+    interlude: 'Transition', boarding: 'Embarquement', 'boarding-ramp': 'Rampe',
+    'building-entrance': 'Entrée', bulkhead: 'Cloison', 'lift-cage': 'Cage',
+    'rock-breach': 'Brèche', stairwell: 'Escalier', 'crawl-opening': 'Conduit',
+  };
+  const faces = { left: 'à gauche', right: 'à droite', front: 'au premier plan', back: 'au fond' };
+  // The map is paused and its native content is recreated after each action.
+  // Reuse its redacted labels, selector and save handler. Never move the party.
+  function showExits(game) {
+    const picker = doc.getElementById('routeTarget'), submit = doc.getElementById('setRoute');
+    if (!picker || !submit || !content.contains(picker) || doc.getElementById('sos-exits')) return;
+    const section = element('section', 'sos-exits');
+    section.id = 'sos-exits';
+    section.setAttribute('aria-labelledby', 'sos-exits-title');
+    const title = element('h3', '', 'Accès · ' + game.room.name);
+    title.id = 'sos-exits-title';
+    section.append(title);
+    const list = element('div', 'sos-exit-list');
+    const destinations = new Map(Array.from(picker.options, opt => [opt.value, opt.textContent]));
+    for (const door of [...game.room.doors].sort((a, b) => a.x - b.x)) {
+      const target = root.SoSCore.ROOMS[door.to];
+      if (!target || !destinations.has(door.to)) continue;
+      const card = element('article', 'sos-exit');
+      card.dataset.door = door.id;
+      const portal = door.portal;
+      const physical = game.doorStatus(door);
+      const back = target.doors.find(d => d.pair === door.pair);
+      const reversible = physical.open && back && game.doorStatus(back, target.id, false).open;
+      const movement = back ? reversible ? 'Retour possible' : 'Passage conditionnel'
+        : 'Ellipse narrative · aller simple';
+      const label = destinations.get(door.to);
+      const current = game.state.waypoint === door.to;
+      const mark = element('button', '', current ? 'Repère actif' : 'Marquer');
+      mark.type = 'button';
+      mark.setAttribute('aria-label', mark.textContent + ' · ' + label);
+      mark.disabled = current;
+      mark.addEventListener('click', () => {
+        picker.value = door.to;
+        if (picker.value === door.to) submit.click();
+      });
+      card.dataset.open = String(physical.open);
+      card.append(element('small', '', accessNames[portal.type] + ' ' + faces[portal.mount]),
+        element('h4', '', label), element('p', '', movement),
+        element('p', 'sos-exit-status', physical.open ?
+          (game.state.rescue.active ? 'Ouvert · brancards réunis' : 'Ouvert') : physical.reason), mark);
+      list.append(card);
+    }
+    section.append(list);
+    content.append(section);
+  }
+
   function decorate(game) {
     if (!panel.classList.contains('open')) return;
+    showExits(game);
     const values = describe(game);
     if (!values) return;
     const kit = doc.getElementById('useKit'), filter = doc.getElementById('useFilter');

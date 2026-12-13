@@ -1,3 +1,4 @@
+import { drawEarthArchiveTerminalV12 } from './alien-earth-records-pass12.js';
 import { drawReferenceHumanV11, drawReferencePortalV11, drawReferenceBackdropV11 } from './alien-earth-reference-art-v11.js';
 import { drawEarthRoomPanoramaV12, drawEarthRasterCreatureV12, drawEarthRasterPropV12, isEarthRasterActionActiveV12 } from './alien-earth-raster-v12.js';
 import { drawSecurityGroundV9, drawSecurityDeviceV9 } from './alien-earth-security-art-v9.js';
@@ -88,6 +89,12 @@ function drawCreature(c,x,y,e,t,scale){
   ellipse(c,-7,-101,8,10,'#c6a47e');ellipse(c,-7,-101,3,7,'#171e24');
  }
  c.restore();
+}
+// Static codex fallback, drawn from the same native geometry as the encounter.
+export function drawEarthGuideFallbackV12(c,kind){
+ const [x,y,scale]=({fly:[160,188,1.1],orchid:[160,172,.53],facehugger:[183,103,1.8],
+   eye_caged:[160,145,1.5],eye_host:[160,161,1.17]})[kind]||[kind.startsWith('xeno')?205:160,159,.96];
+ drawCreature(c,x,y,{kind,mode:'patrol',facing:kind==='eye_host'?-1:1},0,scale);
 }
 export class EarthRenderer{
  constructor(canvas){this.canvas=canvas;this.c=canvas.getContext('2d',{alpha:false});canvas.width=1280;canvas.height=720;this.camera=0;this.lastRoom=null;this.time=0;this.reduced=false;this.flashlight=false;}
@@ -338,6 +345,7 @@ export class EarthRenderer{
   if(!engine.powered){c.fillStyle='#00101735';c.fillRect(0,0,1280,720);}
   if(engine.state.lightOn){const x=p.x-this.camera,y=this.foot(p.z)-75;c.save();c.globalCompositeOperation='screen';const glow=c.createRadialGradient(x+p.facing*150,y,5,x+p.facing*150,y,220);glow.addColorStop(0,'#bdd6ba18');glow.addColorStop(1,'#bdd6ba00');c.fillStyle=glow;c.fillRect(x-250,y-250,500,500);c.restore();}
   const vignette=c.createRadialGradient(640,350,250,640,350,780);vignette.addColorStop(0,'#00000000');vignette.addColorStop(1,engine.powered?'#020c0a55':'#020c0a99');c.fillStyle=vignette;c.fillRect(0,0,1280,720);
+  drawEarthArchiveTerminalV12(c,engine,this.camera,this.foot(ar.z));
   drawFieldActionV3(this,engine);drawServiceActionV4(this,engine);
   if(engine.hold){const x=p.x-this.camera,y=this.foot(p.z)+23;c.fillStyle='#132526';c.fillRect(x-46,y,92,5);c.fillStyle=palette.accent;c.fillRect(x-46,y,92*clamp(engine.hold.time/r.task.duration,0,1),5);}
  }

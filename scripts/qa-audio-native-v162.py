@@ -26,10 +26,10 @@ if output == repo or repo in output.parents:
 output.mkdir(parents=True, exist_ok=True)
 report = {'status': 'running', 'checks': [], 'captures': [], 'pageErrors': [], 'requestFailures': [], 'httpErrors': [],
           'controlledHttpResponses': [], 'audioResponses': [],
-          'method': 'Native title/navigation, Save file input, keyboard sliders, held fire, real reload, native tab/window switching. Read-only audio observations. HTTP404 for one absent manifest and five missing long arrangements in separate contexts.',
+          'method': 'Native title/navigation, Save file input, keyboard sliders, held fire, real reload, native tab/window switching. Read-only audio observations. Separate browser transfers for the 25 extra scores outside this mission. HTTP404 for one absent manifest and five missing long arrangements in separate contexts.',
           'limitations': ['Automated Chromium, not human listening or physical speaker/headphone validation.',
                          'Every published effect buffer and the advancing original music tracks prove decode/playback, not canonical franchise sound or recorded audible output.',
-                         'PASS10 and PASS11 include five instrumental arrangements. The legacy recordings retain their original bytes.',
+                         'The primary profile plays M-01 through M-06. qa-music-pass12.py separately tests native playback of M-06 through M-31.',
                          'Background playback may continue or pause under browser policy; only an actually observed hidden state is counted as hidden-tab coverage.']}
 
 
@@ -99,9 +99,9 @@ def watch(page, scenario):
             else:
                 report['httpErrors'].append(row)
         # Count each published bank in the scenario in which it is actually used.
-        # Effects and the mission loop are already observed on the primary page.
+        # The long mission score is heard on the primary page. The missing alert uses the short mission loop.
         old_bank = scenario == 'missing-arrangements' and path in {
-            '/assets/audio/music/menu.ogg', '/assets/audio/music/hub.ogg'}
+            '/assets/audio/music/menu.ogg', '/assets/audio/music/hub.ogg', '/assets/audio/music/mission.ogg'}
         crisis_bank = scenario == 'crisis' and path == '/assets/audio/music/alert.webm'
         if (scenario == 'native-banks' or old_bank or crisis_bank) and path.startswith('/assets/audio/') and path.endswith(('.wav', '.ogg', '.webm')) and response.ok:
             try:
@@ -150,7 +150,7 @@ def playing(page, scene, *, short=False):
         &&Number.isFinite(v.audio.duration)&&v.audio.currentTime>.12&&v.audio.volume>0)}''', arg=scene, timeout=45000)
     state = observed(page)
     live = [v for v in state['music'] if v['scene'] == scene and not v['stopping']]
-    duration = 24 if short or scene == 'mission' else arrangements[scene]
+    duration = 24 if short else 180 if scene == 'mission' else arrangements[scene]
     check('Actual ' + scene + ' music decodes and advances after native gestures (' + str(duration) + ' s)',
           len(live) == 1 and abs(live[0]['duration'] - duration) < .05 and live[0]['volume'] > 0
           and live[0]['loop'] == (short or scene != 'menu'))
@@ -412,6 +412,18 @@ with sync_playwright() as pw:
         old_ctx.close()
         page.bring_to_front()
 
+        # These scenes require other campaigns, bosses and mutually exclusive
+        # endings. Verify their exact HTTP transfers here without changing the
+        # game state. The separate PASS12 recipe exercises each decoder.
+        step('separate HTTP checks for scores outside the selected campaigns')
+        extra_scores = [source['path'] for scene, sources in expected_banks['music'].items()
+                        if scene not in arrangements and scene != 'mission' for source in sources]
+        assert len(extra_scores) == 25
+        report['additionalTransferPaths'] = extra_scores
+        for path in extra_scores:
+            page.evaluate('''async path => { const response = await fetch(path);
+              if (!response.ok) throw Error(path);
+              await response.arrayBuffer(); }''', path)
         received = {}
         for entry in report['audioResponses']:
             received.setdefault(entry['path'], []).append(entry)

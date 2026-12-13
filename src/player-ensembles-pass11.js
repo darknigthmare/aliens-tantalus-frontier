@@ -199,7 +199,7 @@ function fit(template, [x, y, right, bottom, a, b, c, d]) {
     for (const key of ['waist', 'near', 'far', 'belt']) part[key] = point(template[key]);
   } else if (template.ankle) {
     part.sourceFacing = template.sourceFacing;
-    part.ankle = part.proximal = point(template.ankle);
+    const ankle = point(template.ankle);
     part.heel = point(template.heel);
     part.toe = point(template.toe);
     // A protruding heel on the right liaison boots belongs one row below
@@ -209,6 +209,13 @@ function fit(template, [x, y, right, bottom, a, b, c, d]) {
       part.alphaBounds[3] -= b;
     }
     part.sole = part.distal = { x: a, y: part.alphaBounds[3] - 1 };
+    // V129 and V128 place a flat sole 9 units ahead of and 11 below
+    // the ankle. Project the template ankle onto that axis, preserving
+    // the measured contact pixel and minimizing the registration shift.
+    // Fitting X/Y independently otherwise pitches the toe into the deck.
+    const forward = 9 * part.sourceFacing;
+    const scale = ((a - ankle.x) * forward + (part.sole.y - ankle.y) * 11) / (9 ** 2 + 11 ** 2);
+    part.ankle = part.proximal = { x: a - forward * scale, y: part.sole.y - 11 * scale };
     part.supportMethod = 'actual opaque bottom row';
   } else {
     part.proximal = point(template.proximal);

@@ -35,6 +35,14 @@ ajoute les anches, les coups d’archet et les percussions de cette partition.
 La synthèse et l’encodage suivent le même procédé, sans échantillon externe.
 Les pistes Ogg V132 restent disponibles en cas d’échec de lecture.
 
+Le 13 décembre 2026, PASS12 ajoute les 26 compositions originales M-06 à
+M-31 dans `assets/audio/music/`. La partition et les instruments de synthèse
+figurent dans `scripts/compose-music-pass12.py`, avec les outils de PASS10.
+Le chœur sans paroles et les ambiances sont synthétisés sur place, sans voix
+enregistrée, échantillon externe ni reprise d'une bande originale. Les masters
+stéréo sont encodés avec FFmpeg et libopus. Les trois boucles Ogg de V132 sont
+conservées. Les lieux et les personnages cités désignent les scènes du jeu.
+
 Les musiques que le propriétaire produira avec Google Flow Music devront être
 ajoutées ici avec l'outil et la date de génération.
 

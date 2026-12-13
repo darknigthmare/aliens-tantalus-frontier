@@ -1,6 +1,6 @@
 # La Mer des Chagrins — bible de complétion des huit domaines
 
-**L’édition 0.10.9 contient 170 PNG, dont six nouveaux panoramas pour quatorze salles.** Les 239 fiches et leurs contrats suivent 576 travaux distincts. Chaque édition conserve ses chiffres, ses images et sa portée de preuve.
+**Édition visuelle 0.10.10 du 13 décembre 2026.** Les 50 lieux disposent désormais d’un arrière-plan peint. La carte permet de choisir une sortie de la salle et de comprendre les restrictions de passage. [Voir le bilan de cette édition](#edition-01010).
 
 **Référence : édition visuelle 0.10.2, PR #58, commit `ff6d538b32f9eb8946f2d296df1b790bf479eef9`.** Ce complément recense les définitions et les images réellement présentes à ce checkpoint, puis détaille le travail restant pour personnages, lieux, armes, props, véhicules, vaisseaux, terrain et planètes. Le roman intégral n’a pas été confronté : le recensement de toutes ses omissions et la fidélité globale 1:1 restent ouverts.
 
@@ -23,6 +23,62 @@ La [version structurée](BIBLE_COMPLETION_20261126.json) conserve les placements
 | Fiches de production | 239 | 29 personnages/variantes, 50 lieux, 7 armes, 119 props, 5 véhicules, 5 vaisseaux, 22 terrains et 2 planètes. |
 
 Le manifeste de référence déclare 117 raccordements de monde et quatre images d’interface. Cela ne signifie pas 117 sprites observés dans chaque parcours : Silas, Muller, Dave et Pritchett ont un portrait mais aucun placement `room.cast` dans les 50 salles. Les mesures de rendu restent celles du reçu qui les a réellement observées.
+
+<a id="edition-01010"></a>
+
+## Édition 0.10.10 du 13 décembre 2026
+
+### Suivre une sortie
+
+Ouvrir **Carte** et faire défiler jusqu’à **Accès**. Les départs sont rangés de gauche à droite. Chaque fiche indique l’emplacement de l’ouverture, le type de passage et la condition à remplir. **Marquer** reprend le repère du jeu. Une destination inconnue conserve son numéro jusqu’à sa découverte. Les transferts à sens unique sont signalés avant le départ.
+
+La rampe de l’aire d’atterrissage en s11 et la brèche de l’esplanade en s22 s’appuient sur des contreforts locaux. Le paysage reste visible de part et d’autre. Si le fond manque, le moteur restitue la paroi continue. Les portes, les collisions, la progression et le format des sauvegardes restent ceux de la campagne 0.10.0.
+
+### Dix fonds nouveaux pour les seize derniers lieux
+
+Les [dix originaux](GENERATION_0_10_10.json) apportent 22 630 152 octets. Ils sont conservés sans modification. Les 180 PNG du [manifeste](../../dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json) totalisent 352 925 513 octets. La répartition couvre 176 raccordements au monde et quatre images d’interface. Les 22 familles partagent leurs fonds entre les salles. Neuf familles disposent aussi d’un module de sol en PNG.
+
+| Famille | Peinture | Lieux |
+| --- | --- | --- |
+| Appartement habité | [Fenêtres sur la ville](../../dlc/sea-of-sorrows-visual/sprites/backdrop/home.png) | s05 |
+| Coursive et observatoire du transport | [Le limbe au hublot](../../dlc/sea-of-sorrows-visual/sprites/backdrop/ship.png) | s07, s39 |
+| Armurerie | [Casiers de dotation](../../dlc/sea-of-sorrows-visual/sprites/backdrop/armory.png) | s09 |
+| Carène enfouie | [Carène sous les strates](../../dlc/sea-of-sorrows-visual/sprites/backdrop/derelict.png) | s19 |
+| Brèche de coque | [Côtes de céramique](../../dlc/sea-of-sorrows-visual/sprites/backdrop/alien.png) | s20 |
+| Restes enfouis | [Vertèbres fossiles](../../dlc/sea-of-sorrows-visual/sprites/backdrop/ossuary.png) | s23 |
+| Tubes de silice | [Orgues de silice](../../dlc/sea-of-sorrows-visual/sprites/backdrop/silica.png) | s26, s27, s29, s44 |
+| Ruche et résine | [Rideaux de résine](../../dlc/sea-of-sorrows-visual/sprites/backdrop/hive.png) | s28, s32 |
+| Escalier et paliers | [Volées suspendues](../../dlc/sea-of-sorrows-visual/sprites/backdrop/stairs.png) | s31, s35 |
+| Chambre royale | [Nef ambrée](../../dlc/sea-of-sorrows-visual/sprites/backdrop/queen.png) | s33 |
+
+### Travaux sur les 239 fiches
+
+| Domaine | Ouverts | Partiels | Résolus dans le périmètre déclaré | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Personnages et créatures | 63 | 6 | 5 | 74 |
+| Lieux | 1 | 51 | 101 | 153 |
+| Objets et passages | 107 | 22 | 104 | 233 |
+| Terrains | 0 | 35 | 31 | 66 |
+| Véhicules | 9 | 0 | 1 | 10 |
+| Vaisseaux | 11 | 1 | 1 | 13 |
+| Planètes | 3 | 0 | 1 | 4 |
+| Armement | 21 | 2 | 0 | 23 |
+| **Ensemble** | **215** | **117** | **244** | **576** |
+
+Les **229 résolutions supplémentaires** se répartissent entre 164 attributions documentaires ou qualifications de créations du jeu, 50 vérifications de lieux, 12 vérifications de familles de passages, deux raccords de sols et de fonds et une distinction narrative sur la chambre royale. La description du résumé et les trois attaches de jeu sont séparées dans la fiche s33.
+
+Dans la [bible structurée](BIBLE_COMPLETION_20261126.json), chaque nouvelle attribution figure dans `traitAttribution`. Elle précise le trait étayé, la source, la preuve de projet et la part d’interprétation. Les dimensions en pixels concernent les fichiers. Les dix annexes restent des créations du jeu. Les références littéraires viennent des notices déjà consignées. Aucun texte intégral n’a été comparé et aucune fidélité graphique 1:1 n’est certifiée. Les statuts d’origine restent consultables dans `missingWork` et les changements dans `currentWorkLedger`.
+
+### Vérifications reproductibles
+
+Le [reçu de contrôle](VALIDATION_0_10_10.json) détaille les résultats par porte et par présentation. Le [test des parcours](../../scripts/verify-mer-routes-pass12-20261213.mjs) relance deux campagnes en exploration et compare les résultats aux mêmes identifiants.
+
+- Les campagnes du moteur ont atteint chacune les 33 objectifs et les 50 salles. Le pilote a ensuite bifurqué depuis les sauvegardes obtenues en jouant.
+- Pour chaque réglage, 113 départs ont été franchis, dont 17 en convoi. Après réimport, 108 retours ont emprunté le seuil réciproque. Les cinq autres passages ont abouti à leur ancre narrative. Une interaction fermée a été vérifiée sur 29 seuils par réglage.
+- Dans Chromium, 226 sauvegardes au seuil ont servi aux essais de la carte, du choix et de l’effacement du repère, puis de la touche **E** et de l’arrivée. Ces essais discontinus ont porté sur les sources locales. Sur les 50 salles, 37 changent de projection et 13 restent latérales dans les deux réglages.
+- Le contrôle Canvas a décodé 180 PNG et observé 168 images distinctes dessinées. Ses 550 cas comprennent 200 compositions de fond, avec les deux réglages de présentation et de contraste. Les 160 tests du rendu et de l’admission visuelle ainsi que les six contrôles de récupération ont réussi.
+
+Le contrôle des coordonnées, des consignes et de la visibilité des sorties au seuil laisse ouverte la lecture détaillée des silhouettes et des pieds pendant tout le trajet. Les priorités restantes sont regroupées par domaine dans `currentEdition.remainingPriorities`. Les éditions antérieures sont conservées ci-dessous avec leurs décomptes historiques.
 
 ## Édition 0.10.9 — horizons et décors de la mine du 12 décembre 2026
 

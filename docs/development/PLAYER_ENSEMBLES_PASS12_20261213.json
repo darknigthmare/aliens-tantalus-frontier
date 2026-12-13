@@ -1,0 +1,130 @@
+{
+  "schema": "player-ensembles-pass12",
+  "date": "2026-12-13",
+  "base": "dc1c5bd6",
+  "approved1to1": 0,
+  "scope": "Les quatre adaptations sont disponibles dans l’Armurerie. Les 27 tenues équipables du catalogue historique et les quatre uniformes à compléter conservent leur statut.",
+  "prior": [
+    "docs/development/PLAYER_ENSEMBLES_PASS11_20261212.json",
+    "docs/development/COSTUMES_V187.json"
+  ],
+  "sources": {
+    "holovis": {
+      "kind": "prestataire de l’attraction",
+      "scope": "Le prestataire identifie la figure de Walter. V187 documente le haut à partir de cette représentation.",
+      "link": "https://www.holovis.com/entertainment/alien-escape-madame-tussauds",
+      "retrieved": "https://www.holovis.com/entertainment/alien-escape-madame-tussauds",
+      "status": 200,
+      "title": "Alien Escape: Madame Tussauds — Holovis",
+      "bytes": 781922,
+      "sha256": "5b2559c3ce9e2f980d017c5d3efd10f540e9f3bfdfe6008543f27965ed90d29e"
+    },
+    "prometheus": {
+      "kind": "studio du film",
+      "scope": "Fiche du film de 2012 et distribution. Les détails de confection restent à vérifier.",
+      "link": "https://www.20thcenturystudios.com/movies/prometheus",
+      "retrieved": "https://www.20thcenturystudios.com/movies/prometheus",
+      "status": 200,
+      "title": "Prometheus | 20th Century Studios",
+      "bytes": 760995,
+      "sha256": "d23d93fcbdc939c01de133049ad5263f36496272b46e1bfa47508376b1692030"
+    },
+    "david": {
+      "kind": "chronologie secondaire",
+      "scope": "Le récit distingue David à bord du Prometheus et le moment où il prend les vêtements de Walter dans Alien Covenant.",
+      "link": "https://www.avpgalaxy.net/characters/david/",
+      "retrieved": "https://www.avpgalaxy.net/characters/david/",
+      "status": 200,
+      "title": "David (Android) | Biography, Lore & Trivia | Alien Universe",
+      "bytes": 248383,
+      "sha256": "c18f6846dac34f50a7665c65b9cc4dff4334460e324e15b6dacc9a842aecf0f7"
+    },
+    "afe": {
+      "kind": "notes de mise à jour du jeu",
+      "scope": "Les notes du Lancer distinguent Specialist et Specialist Elite parmi les apparences compatibles.",
+      "link": "https://www.aliensfireteamelite.com/en/releasenotes/",
+      "retrieved": "https://www.aliensfireteamelite.com/en/releasenotes/",
+      "status": 200,
+      "title": "RELEASE NOTES\r\n | Aliens Fireteam Elite",
+      "bytes": 238981,
+      "sha256": "8f6b7fb64cb00ac2bf718ecf2fcef44b65b38f1ada852607b00791868f6a948a"
+    },
+    "tecker": {
+      "kind": "annonce du jeu publiée sur Steam",
+      "scope": "L’annonce Steam du 26 octobre 2023 identifie Tecker parmi les cinq classes. Le relevé provient du flux public Steam et le lien ouvre le billet.",
+      "link": "https://store.steampowered.com/news/app/1150440/view/5229301621575528860",
+      "retrieved": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=1150440&count=100&maxlength=0&format=json",
+      "status": 200,
+      "title": "A Free New Game+ Mode Makes Landfall in Aliens: Dark Descent · 5229301621575528860",
+      "bytes": 91641,
+      "sha256": "ff8ef96998f27f7a5580bcba3631a12e9c96cdb184c7cb9059b448694a48b682"
+    }
+  },
+  "archives": {
+    "franchise-walter": {
+      "preset": "tantalus-watch-pass11",
+      "sources": [
+        "holovis"
+      ],
+      "contribution": "Haut V187 et silhouettes de marche du projet pour les volumes du bas.",
+      "open": [
+        "Silhouette de profil du pantalon et des bottines du film",
+        "Dos de la capuche"
+      ],
+      "historicalUniformComplete": false
+    },
+    "franchise-david8": {
+      "preset": "tantalus-liaison-pass11",
+      "sources": [
+        "prometheus",
+        "david"
+      ],
+      "contribution": "Veste et bottines originales de Liaison de bord. La fiche distingue les périodes du personnage.",
+      "open": [
+        "Col et poignets de l’uniforme de bord de 2012",
+        "Taille, pantalon et chaussures du même plan"
+      ],
+      "historicalUniformComplete": false
+    },
+    "franchise-fireteam-specialist": {
+      "preset": "tantalus-specialist-pass11",
+      "sources": [
+        "afe"
+      ],
+      "contribution": "Tenue de secours du Tantalus. La sculpture du Lancer reste un dossier distinct.",
+      "open": [
+        "Classe et variante Specialist sélectionnées en jeu",
+        "Épaules, gants et jambes sur la même variante"
+      ],
+      "historicalUniformComplete": false
+    },
+    "franchise-dark-descent-technician": {
+      "preset": "tantalus-technician-pass11",
+      "sources": [
+        "tecker"
+      ],
+      "contribution": "Atelier mobile conserve ses poches et sa toile brune. Tecker permet de retrouver la classe dans les archives.",
+      "open": [
+        "Vues de face, de profil et de dos sur un même Tecker",
+        "Protections, paquetage et bottes visibles"
+      ],
+      "historicalUniformComplete": false
+    }
+  },
+  "registration": {
+    "parts": 16,
+    "rig": "V128 et V129",
+    "method": "Projection de la cheville sur l’axe de la semelle à plat, à neuf unités vers l’avant et onze vers le bas. Le pixel de contact inférieur est conservé.",
+    "alphaAtRoundedAnkleMinimum": 252,
+    "measure": "Alpha source des seize points projetés, arrondis au pixel le plus proche sur les quatre feuilles de jambes RGBA.",
+    "atlasPixelsModified": false,
+    "physicsModified": false
+  },
+  "checks": {
+    "node": "node --test scripts/verify-player-ensembles-pass11.mjs scripts/verify-player-ensembles-pass12.mjs",
+    "chromium": "python scripts/qa-player-ensembles-pass12.py --base http://127.0.0.1:4173 --output /tmp/tantalus-pass12-ensembles",
+    "setup": "Profil neuf par duo, sauvegarde initiale avec création terminée, coopération et mouvement réduit activés. Sol plat dans la Forge. Les commandes passent par l’interface et le clavier.",
+    "coverage": "Le script parcourt huit poses fixes dans chaque sens par ensemble, puis prépare chaque tenue pour J1 et J2. Il contrôle la sauvegarde, les pièces dessinées, les déplacements dans les deux sens et la position accroupie.",
+    "limits": "Le protocole local ne vaut ni partie complète ni validation artistique. Les pages externes sont accessibles sur demande uniquement. Aucun fichier visuel externe ajouté."
+  }
+}

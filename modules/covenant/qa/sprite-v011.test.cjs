@@ -1610,7 +1610,7 @@ test('injured-Walter archive import resets observations and final identity retai
 const surfaceManifest = () => JSON.parse(fs.readFileSync(
   path.join(__dirname, '../../../dlc/covenant/sprites-v011.json'), 'utf8'));
 
-test('V026 adds five surface sprites to exactly seventeen static non-solid placements', () => {
+test('V026 original 17 placements and 15 PASS12 placements use the exact room and prop keys', () => {
   const raw = surfaceManifest(), compiled = compileManifest(raw);
   const previous = fs.readFileSync(path.join(__dirname, '../../../docs/covenant/history/RUNTIME_V025.json'));
   assert.equal(require('node:crypto').createHash('sha256').update(previous).digest('hex'),
@@ -1627,7 +1627,7 @@ test('V026 adds five surface sprites to exactly seventeen static non-solid place
     for (const [i, id] of entry.instances.entries()) {
       const room = data.rooms.find(r => r.id === entry.rooms[i]);
       const prop = room.props.find(p => p.id === id);
-      assert.equal(prop.solid, false);
+      assert.equal(prop.solid, id === 'surveyblind-v8-p10');
       assert.equal(prop.kind, entry.surfaceKind);
       assert.equal(placements.has(id), false);
       placements.add(id);
@@ -1637,10 +1637,19 @@ test('V026 adds five surface sprites to exactly seventeen static non-solid place
       }
     }
   }
-  assert.equal(placements.size, 17);
-  for (const [id, room] of [['surveyblind-v8-p10', 'surveyblind'], ['burning-detail-3', 'burning'],
-    ['landing-detail-5', 'landing'], ['garden-detail-3', 'garden'], ['windfall-v8-p9', 'windfall']]) {
-    assert.equal(compiled.resolve('prop', id, 'idle', room), null);
+  const packed = raw.assets.filter(asset => asset.path.includes('alien-covenant-v026/'));
+  assert.equal(packed.flatMap(asset => asset.instances).length, 17);
+  for (const asset of packed) {
+    const entry = compiled.get(asset.id);
+    assert.deepEqual(entry.instances.slice(0,asset.instances.length),asset.instances);
+    assert.deepEqual(entry.rooms.slice(0,asset.rooms.length),asset.rooms);
+  }
+  const kinds = new Set(added.map(e => e.surfaceKind));
+  const expected = data.rooms.flatMap(r => r.props.filter(p => kinds.has(p.kind)).map(p => p.id));
+  assert.equal(placements.size, 32);
+  assert.deepEqual(placements, new Set(expected));
+  for (const id of ['landing-detail-5', 'surveyblind-v8-p11', 'cargo-detail-3']) {
+    assert.equal(compiled.resolve('prop', id, 'idle', id.split('-')[0]), null);
   }
 });
 
@@ -1688,4 +1697,25 @@ test('V026 preserves native feet and aspect ratio, with fallback on changed prop
     assert.equal(inherited.at(-1)[1], prop);
     assert.equal(commands.filter(row => row[0] === 'drawImage').length, 1);
   }
+});
+
+test('PASS12 · the jumpable log keeps its geometry and falls back when altered', () => {
+  const room = require('../dlc/covenant/content.js').rooms.find(r => r.id === 'surveyblind');
+  const log = room.props.find(o => o.id === 'surveyblind-v8-p10');
+  const { renderer, commands, inherited } = harness([], { manifest: surfaceManifest(), room });
+  renderer.W = room.width;
+  const before = JSON.stringify(room);
+  renderer.prop(log);
+  assert.equal(JSON.stringify(room), before);
+  const images = commands.filter(c => c[0] === 'drawImage');
+  assert.equal(images.length, 2);
+  const height = images[0][9];
+  assert.ok(height < log.h && height * 2 >= log.h);
+  assert.ok(commands.some(r => r[0] === 'translate' && r[1] === 0 && r[2] === height - log.h));
+  assert.equal(inherited.length, 0);
+  for (const change of [{solid:false}, {kind:'fern'}, {w:120}, {h:20}, {x:656}, {z:.55}]) {
+    renderer.prop({...log,...change});
+  }
+  assert.equal(inherited.length, 6);
+  assert.equal(commands.filter(c => c[0] === 'drawImage').length, 2);
 });

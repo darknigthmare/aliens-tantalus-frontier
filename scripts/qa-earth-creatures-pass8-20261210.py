@@ -23,11 +23,13 @@ for(const [roomId,id,mode,asset] of [['R24','EN-24','cooldown','facehugger-rest'
  s.completed=EARTH_DATA.chapters.slice(0,s.chapter).flatMap(c=>c.goals);s.player.x=def.x-280;s.player.z=def.z;
  if(blocked(r,s.player.x,s.player.z))throw Error('fixture player collides');
  const engine=new EarthEngine(s),enemy=engine.enemies.find(e=>e.id===id);
- enemy.mode=mode;enemy.facing=1;enemy.timer=mode==='cooldown'?(enemy.kind==='fly'?1.1:1.6):mode==='windup'?1.1:0;
+ // The first .44 s of an orchid windup now displays the separate opening
+ // pose. Start this original open-pose fixture inside the remaining interval.
+ enemy.mode=mode;enemy.facing=1;enemy.timer=mode==='cooldown'?(enemy.kind==='fly'?1.1:1.6):mode==='windup' ? .6 : 0;
  if(mode==='windup')enemy.target={x:engine.player.x,z:engine.player.z};
  fixtures.push({room:roomId,id,mode,asset,save:JSON.stringify(engine.snapshot())});
 }
-process.stdout.write(JSON.stringify({fixtures,declaration:'Four independent initial saved-state fixtures: R24/EN-24 recovery facing right, R12/EN-12 right-facing cooldown (native 1.1 seconds), R26/EN-26 closed patrol, R45/EN-45 windup. Only earlier chapter goals are complete for access. Player starts 280 world units left of the existing creature at its existing depth, collision checked; timer/target/mode are declared prepared initial conditions, not a played campaign. All later simulation uses actual UI and keyboard. Opposite facehugger/fly views and complete animations remain unprovided.'}));
+process.stdout.write(JSON.stringify({fixtures,declaration:'Four independent initial saved-state fixtures: R24/EN-24 recovery facing right, R12/EN-12 right-facing cooldown (native 1.1 seconds), R26/EN-26 closed patrol, R45/EN-45 windup with 0.6 seconds left. Only earlier chapter goals are complete for access. Player starts 280 world units left of the existing creature at its existing depth, collision checked; timer/target/mode are declared prepared initial conditions, not a played campaign. All later simulation uses actual UI and keyboard. Opposite views are checked separately in PASS12. Complete animations remain unprovided.'}));
 """
     result = subprocess.run([shutil.which('node') or 'node', '--input-type=module', '-',
         (root/'modules/alien-earth/v12/src/alien-earth-core.js').as_uri(),

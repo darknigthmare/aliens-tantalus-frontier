@@ -2104,11 +2104,29 @@ const BIBLES_SOURCE_ONLY_PASS11_20261212 = new Set([
   'scripts/compose-music-pass11.py',
 ]);
 
+const BIBLES_SOURCE_ONLY_PASS12_20261213 = new Set([
+  'docs/development/BIBLES_CONTINUATION_PASS12_20261213.json',
+  'docs/development/TANTALUS_SUIVI_BIBLES_PASS12_20261213.xlsx',
+  'docs/development/PLAYER_ENSEMBLES_PASS12_20261213.json',
+  'docs/development/MUSIC_PASS12_20261213.json',
+  'docs/development/COVENANT_SURFACE_PASS12_20261213.json',
+  'scripts/verify-bibles-continuation-pass12-20261213.mjs',
+  'scripts/verify-music-pass12.mjs',
+  'scripts/verify-player-ensembles-pass12.mjs',
+  'scripts/verify-mer-routes-pass12-20261213.mjs',
+  'scripts/verify-covenant-passages-pass12.mjs',
+  'scripts/qa-player-ensembles-pass12.py',
+  'scripts/compose-music-pass12.py',
+  'scripts/qa-music-pass12.py',
+]);
+
 export function isPublicDistributionPathV86(path, { directory = false, built = false } = {}) {
   if (built && typeof path === 'string' && (path === 'scripts' || path.startsWith('scripts/'))) return false;
   if (BIBLES_SOURCE_ONLY_PASS9_20261212.has(path)) return !built && !directory;
   if (BIBLES_SOURCE_ONLY_PASS10_20261212.has(path)) return !built && !directory;
   if (BIBLES_SOURCE_ONLY_PASS11_20261212.has(path)) return !built && !directory;
+  if (BIBLES_SOURCE_ONLY_PASS12_20261213.has(path)) return !built && !directory;
+  if (/^assets\/audio\/music(?:\/|$)/i.test(path)) return directory ? path === 'assets/audio/music' : AUDIO_FILES.has(path);
   const aliensFurnitureAdmissionV131 = publicAliensFurniturePathAdmissionV131(path, { directory, built });
   if (aliensFurnitureAdmissionV131 !== null) return aliensFurnitureAdmissionV131;
   if (path === 'modules/aliens-1986/v131' || path === 'docs/development/aliens-1986-raster-v131') return directory && !built;
@@ -2277,6 +2295,7 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   const playerEnsemblesPass11 = publicPlayerEnsemblesPathAdmissionPass11(path, { directory, built });
   if (playerEnsemblesPass11 !== null) return playerEnsemblesPass11;
   if (/^src\/route-depot-crossing-pass11/i.test(path)) return !directory && path === 'src/route-depot-crossing-pass11.js';
+  if (/^src\/music-score-pass12/i.test(path)) return !directory && path === 'src/music-score-pass12.js';
   const voyageCanopyAdmissionV191 = publicVoyageCanopyPathAdmissionV191(path, { directory });
   if (voyageCanopyAdmissionV191 !== null) return voyageCanopyAdmissionV191;
   const voyageArtAdmissionV190 = publicVoyageArtPathAdmissionV190(path, { directory });
@@ -2396,6 +2415,12 @@ const BIBLES_SOURCE_METADATA_PASS11_20261212 = new Map([
   ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json', '617316898753f9c2a0a8d3e0eac97990620fb6b234397d08a208c4a2424e6c48'],
 ]);
 
+const BIBLES_SOURCE_METADATA_PASS12_20261213 = new Map([
+  ['dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json', '1ea17d4759460cb2b6c21361dc53c31408e46f83f4bf80524c622718948009ac'],
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html', 'db5aa79fa20926b3d58285e5cc6379e98a196df3d64c29a07ff43b9d70f0626d'],
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json', '8083502f67facd5eb9bbda03dcba6ef739f4f19fcb9ad298c14fdfe58331ace1'],
+]);
+
 export async function verifyPublicReleaseV86(root = process.cwd(), { built = basename(resolve(root)) === 'dist' } = {}) {
   const validation = validateContent();
   assert.equal(validation.ok, true, `Gameplay registry invalid: ${validation.failures.join(', ')}`);
@@ -2457,7 +2482,7 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
         assert.equal(digest, AI_TOOLS_FILE_SHA256_V188.get(path), `Unreviewed AI tooling bytes: ${path}`);
         continue;
       }
-      const reviewedBibleMetadata = BIBLES_SOURCE_METADATA_PASS11_20261212.get(path) || BIBLES_SOURCE_METADATA_PASS10_20261212.get(path) || BIBLES_SOURCE_METADATA_PASS9_20261212.get(path) || BIBLES_SOURCE_METADATA_PASS8_20261210.get(path) || BIBLES_SOURCE_METADATA_PASS7_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS6_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS5_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS4_20261203.get(path) || BIBLES_SOURCE_METADATA_20261202.get(path);
+      const reviewedBibleMetadata = BIBLES_SOURCE_METADATA_PASS12_20261213.get(path) || BIBLES_SOURCE_METADATA_PASS11_20261212.get(path) || BIBLES_SOURCE_METADATA_PASS10_20261212.get(path) || BIBLES_SOURCE_METADATA_PASS9_20261212.get(path) || BIBLES_SOURCE_METADATA_PASS8_20261210.get(path) || BIBLES_SOURCE_METADATA_PASS7_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS6_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS5_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS4_20261203.get(path) || BIBLES_SOURCE_METADATA_20261202.get(path);
       if (!built && reviewedBibleMetadata) {
         const digest = createHash('sha256').update(await readFile(join(directory, entry.name))).digest('hex');
         assert.equal(digest, reviewedBibleMetadata, 'Changed bible generation provenance: ' + path);

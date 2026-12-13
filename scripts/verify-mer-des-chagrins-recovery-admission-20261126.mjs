@@ -1077,6 +1077,394 @@ const merVisualRuntimePass11 = Object.freeze({
   ]
 });
 
+const merVisualRuntimePass12 = Object.freeze({
+  "baseline": "dc1c5bd65e9596fdfc84a2844027613a00bb96b9",
+  "previousRuntimeSha256": "b07530b98ca9dfdc87e0341324f9ab4651fa393351d3954d0854f4e68c999c23",
+  "currentRuntimeSha256": "b1a46a6b7e8f14867469fdc2f1897647b638531abdb31958019b60dcba75b3f6",
+  "previousRevision": "0.10.9",
+  "currentRevision": "0.10.10",
+  "previousFiles": 190,
+  "currentFiles": 200,
+  "changed": [
+    {
+      "path": "dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json",
+      "previous": {
+        "path": "dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json",
+        "sizeBytes": 387936,
+        "sha256": "7c771cbbec3cea40ea866c6cb237dda0acc56e42b49a6152babd509d9b8a8010",
+        "public": false
+      },
+      "current": {
+        "path": "dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json",
+        "sizeBytes": 412038,
+        "sha256": "3fa4d23c88fc3daebc269c34a71ffec401bc43403cc8b52f3556069813ccc4b8",
+        "public": false
+      },
+      "inverse": [
+        [
+          0,
+          24
+        ],
+        "  \"title\": \"La Mer des Chagrins — édition visuelle 0.10.9, horizons et décors de la mine\",\n  \"date\": \"2026-12-12\",\n",
+        [
+          145,
+          246
+        ],
+        "    \"pngFiles\": 170,\n",
+        [
+          267,
+          326
+        ],
+        "    \"bytes\": 330295361,\n",
+        [
+          350,
+          706
+        ],
+        "      \"backdrop\": 12\n",
+        [
+          727,
+          734
+        ],
+        "    \"newContinuationPng\": 51,\n    \"newThisPassPng\": 6\n",
+        [
+          789,
+          2105
+        ],
+        "    \"runtimeWorldMappings\": 166,\n",
+        [
+          2138,
+          2168
+        ],
+        "    \"galleryAssets\": 170,\n",
+        [
+          2194,
+          2279
+        ],
+        "    \"backdropKinds\": 12,\n",
+        [
+          2304,
+          2348
+        ],
+        "    \"additionalRoomsWithPaintedBackdrop\": 14,\n    \"roomsWithPaintedBackdrop\": 34\n",
+        [
+          2429,
+          2593
+        ],
+        "    \"version\": \"0.10.9\",\n",
+        [
+          2619,
+          2782
+        ],
+        "      \"tests\": 149,\n      \"passed\": 149,\n",
+        [
+          2823,
+          2848
+        ],
+        "    \"metadataFilesVerified\": 170,\n",
+        [
+          2882,
+          2904
+        ],
+        "      \"allSourcesDecoded\": 170,\n      \"actualKindsDrawn\": 158,\n",
+        [
+          2967,
+          2993
+        ],
+        "      \"priorBackdropFixtures\": 80,\n      \"newBackdropFixtures\": 56,\n",
+        [
+          3062,
+          3097
+        ],
+        "      \"totalRenderedCases\": 486,\n",
+        [
+          3130,
+          3167
+        ],
+        "    \"browserCampaign\": \"Native keyboard journey to s03 and fourteen independent imports via the save UI. The full campaign was not played.\",\n    \"nativeBrowserReceipt\": \"docs/mer-des-chagrins-20261126/VALIDATION_0_10_9.json\"\n",
+        [
+          3465,
+          5258
+        ],
+        "    \"170 images have a declared presentation use (166 world mappings, four interface illustrations). Complete campaign verification remains open.\"\n",
+        [
+          5451,
+          379135
+        ],
+        [
+          402062,
+          410981
+        ],
+        [
+          412032,
+          412038
+        ]
+      ]
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/galerie.html",
+      "previous": {
+        "path": "dlc/sea-of-sorrows-visual/galerie.html",
+        "sizeBytes": 7922,
+        "sha256": "731fef503201f2ea0ded63c5eb443532f43da1010f7a5db911acfa8468782cd1",
+        "public": true
+      },
+      "current": {
+        "path": "dlc/sea-of-sorrows-visual/galerie.html",
+        "sizeBytes": 7923,
+        "sha256": "3fab3f8a1fd9b853e7f6ea215bcb8f845dfaa0007e1d8e46497629de321416a1",
+        "public": true
+      },
+      "inverse": [
+        [
+          0,
+          5264
+        ],
+        "<main><section class=\"hero\"><p class=\"eyebrow\">La Mer des Chagrins · Collection visuelle 0.10.9</p><h1>Visages, machines<br>& organismes.</h1><p>Les sprites de l’expédition, à examiner et à télécharger individuellement. Les silhouettes sont détourées et les panoramas montrent les parois et plafonds des salles. La collection réunit les dessins disponibles pour cette campagne.</p><p>Les détails attestés guident les dessins. Les visages, les costumes et le matériel non décrits précisément dans les références restent des interprétations du projet.</p><div class=\"actions\"><a class=\"action primary\" href=\"./\">Entrer dans l’expédition</a><a class=\"action\" href=\"../sea-of-sorrows/\">Ouvrir la version originale</a></div></section>\n",
+        [
+          6018,
+          7923
+        ]
+      ]
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/index.html",
+      "previous": {
+        "path": "dlc/sea-of-sorrows-visual/index.html",
+        "sizeBytes": 7217,
+        "sha256": "c1e6298bd363a55b1bf45839b257011e233b8794af0d20e4b2ce1e4e4340456c",
+        "public": true
+      },
+      "current": {
+        "path": "dlc/sea-of-sorrows-visual/index.html",
+        "sizeBytes": 7218,
+        "sha256": "6a1ec505724643cd464e7e0d00a1341dd51625b02bd1227e3a1d685243a4223d",
+        "public": true
+      },
+      "inverse": [
+        [
+          0,
+          3217
+        ],
+        "<div id=\"menu\" class=\"screen open\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"menuTitle\"><div class=\"menuPane\"><div class=\"eyebrow\">UNE EXPÉDITION SOUS LES SABLES DE NEW GALVESTON</div><div class=\"alienLogo\">ALIEN</div><h1 id=\"menuTitle\">LA MER<br>DES CHAGRINS</h1><p class=\"tagline\">Vous percevez leur présence.<br>Elles reconnaissent la vôtre.</p><div class=\"menuActions\"><button id=\"continueBtn\" class=\"primary\">Reprendre</button><button id=\"recoveryBtn\">Points de repli</button><button id=\"newBtn\">Nouvelle traversée</button><button id=\"optionsBtn\">Réglages de terrain</button><button id=\"fidelityBtn\">Fidélité et sources</button><button id=\"helpBtn\">Commandes et mission</button></div><div class=\"settings\"><label>Expérience<select id=\"difficulty\"><option value=\"exploration\">Exploration</option><option value=\"survival\" selected>Survie</option><option value=\"oppression\">Oppression</option></select></label><label>Présentation<select id=\"presentation\"><option value=\"HYBRID\">Hybride</option><option value=\"CLASSIC\">Latérale</option></select></label><label class=\"check\"><input type=\"checkbox\" id=\"sound\">Ambiance sonore</label><label class=\"check\"><input type=\"checkbox\" id=\"reduceMotion\">Mouvements réduits</label><label class=\"check\"><input type=\"checkbox\" id=\"contrast\">Contraste renforcé</label><label>Éclairage<input type=\"range\" min=\"0.8\" max=\"1.5\" step=\"0.1\" value=\"1\" id=\"brightness\"></label></div><div class=\"inputInfo\"><span id=\"inputStatus\">CLAVIER / SOURIS</span><button id=\"controllerHelpBtn\">Manette</button></div><small class=\"legal\">Adaptation non officielle du roman de James A. Moore.<br>Édition visuelle 0.10.9 · Campagne 0.10.0.<br>Sauvegarde indépendante · <a href=\"../\" style=\"color:inherit\">Expéditions</a>.</small><p id=\"saveWarning\" role=\"status\"></p></div><aside class=\"menuQuote\"><span>RAPPORT D’INSPECTION / LV–178</span><p>Le sous-sol n’est pas vide.</p><div class=\"line\"></div><small>LES SEUILS DE LA MÉMOIRE</small></aside></div>\n",
+        [
+          5216,
+          7218
+        ]
+      ]
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/src/art-pack.js",
+      "previous": {
+        "path": "dlc/sea-of-sorrows-visual/src/art-pack.js",
+        "sizeBytes": 70265,
+        "sha256": "6109a2a52840d0b81b57f59d178fa8ab0aca431d4b6aaf6b5819fc3f9e38ba2f",
+        "public": true
+      },
+      "current": {
+        "path": "dlc/sea-of-sorrows-visual/src/art-pack.js",
+        "sizeBytes": 74937,
+        "sha256": "0506c789fcf95a1a7902303eb010526930598b7ec8da7d937907e7a63872cf45",
+        "public": true
+      },
+      "inverse": [
+        [
+          0,
+          293
+        ],
+        "  \"spriteCount\": 170,\n",
+        [
+          315,
+          70228
+        ],
+        [
+          74900,
+          74937
+        ]
+      ]
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/src/equipment-ui.css",
+      "previous": {
+        "path": "dlc/sea-of-sorrows-visual/src/equipment-ui.css",
+        "sizeBytes": 1788,
+        "sha256": "c57194d4aa4f12ad0fe3c3643cdfcd815f4655979a09cd261ab31e13b0a49a27",
+        "public": true
+      },
+      "current": {
+        "path": "dlc/sea-of-sorrows-visual/src/equipment-ui.css",
+        "sizeBytes": 2644,
+        "sha256": "80c5a97c5efd1728f74b4dfb63997db09d84e15cc99808291fe53f42071f060c",
+        "public": true
+      },
+      "inverse": [
+        [
+          0,
+          1788
+        ]
+      ]
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/src/equipment-ui.js",
+      "previous": {
+        "path": "dlc/sea-of-sorrows-visual/src/equipment-ui.js",
+        "sizeBytes": 5778,
+        "sha256": "777401f4e943782923c55bdfee16975db57ac37de5baef5c39315b978a8b0784",
+        "public": true
+      },
+      "current": {
+        "path": "dlc/sea-of-sorrows-visual/src/equipment-ui.js",
+        "sizeBytes": 8624,
+        "sha256": "2ef7b7da525ad8e08aca2dc85d3e14d63e08358df613138338768a162ed320aa",
+        "public": true
+      },
+      "inverse": [
+        [
+          0,
+          2602
+        ],
+        [
+          5427,
+          5506
+        ],
+        [
+          5527,
+          8624
+        ]
+      ]
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/src/png-renderer.js",
+      "previous": {
+        "path": "dlc/sea-of-sorrows-visual/src/png-renderer.js",
+        "sizeBytes": 50097,
+        "sha256": "0814c5586fc8d8717b71a07dde5f04da0be67aedcd4aa9502b52fba9a0fcc998",
+        "public": true
+      },
+      "current": {
+        "path": "dlc/sea-of-sorrows-visual/src/png-renderer.js",
+        "sizeBytes": 53036,
+        "sha256": "0ee88ceb7e25ad46df1908abbece5f8dd0fd97d6293047c11fbb56523173a306",
+        "public": true
+      },
+      "inverse": [
+        [
+          0,
+          19227
+        ],
+        "  const panoramas = new Set(['sand', 'camp', 'ruins', 'bridge', 'lift', 'hangar']);\n",
+        [
+          19410,
+          19642
+        ],
+        [
+          19675,
+          21869
+        ],
+        "    if (!ok) fallback('backdrop', this, arguments);\n",
+        [
+          21956,
+          29752
+        ],
+        [
+          31684,
+          33083
+        ],
+        "    // Keep the authored enclosing facade and bay. Only the frontal rocky rim\n    // or the ramp surface is replaced; lateral portals retain their own art.\n",
+        [
+          33221,
+          33307
+        ],
+        "    const fill = rock ? '#273d38' : '#243e49';\n    renderer.rect(left.x, q.y - wallH, Math.max(0, q.x - w * .61 - left.x), wallH + renderer.H * .12, fill);\n    renderer.rect(q.x + w * .61, q.y - wallH, Math.max(0, right.x - q.x - w * .61), wallH + renderer.H * .12, fill);\n    for (let x = left.x + 25 * u; x < right.x; x += 140 * u) {\n      if (Math.abs(x - q.x) < w * .8) continue;\n      renderer.line(x, q.y - wallH + 5 * u, x, q.y + renderer.H * .11, rock ? '#5d796e' : '#718a91', 4 * u);\n      renderer.line(x + 7 * u, q.y - wallH + 5 * u, x + 7 * u, q.y + renderer.H * .11, '#0c2028', 2 * u);\n",
+        [
+          34270,
+          34276
+        ],
+        "    renderer.line(left.x, q.y, right.x, q.y, '#9bafa7', 4 * u); c.globalAlpha = keep;\n    renderer.line(left.x, q.y - h * 1.13, right.x, q.y - h * 1.13, '#758c93', 3 * u);\n",
+        [
+          34276,
+          36276
+        ],
+        "    // Oblique walls, travel and stairs keep their authored native\n",
+        [
+          36982,
+          37957
+        ],
+        [
+          37998,
+          38246
+        ],
+        "    // Preserve the exact native enclosing wall and approach. Only its frame\n",
+        [
+          38309,
+          53036
+        ]
+      ]
+    }
+  ],
+  "added": [
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/alien.png",
+      "public": true,
+      "sizeBytes": 2443037,
+      "sha256": "f328c23b494d653660b6dbbd02fe76629336f9ac46e500f37c51b6b3564b26c4"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/armory.png",
+      "public": true,
+      "sizeBytes": 2002132,
+      "sha256": "b76c075b9b8228d38cefe238c11380732e493c9648791d2f45930fbf139343e0"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/derelict.png",
+      "public": true,
+      "sizeBytes": 2481171,
+      "sha256": "34ef825c67979e3e2a174be99a4eee19a9e0558d525560df52cdc3305a643e1b"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/hive.png",
+      "public": true,
+      "sizeBytes": 2219160,
+      "sha256": "38d52db562a249e4113624c4ce090f2f80ea43e24c89f80eddef7b78460e85a7"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/home.png",
+      "public": true,
+      "sizeBytes": 2196370,
+      "sha256": "79384f900ee9173dc57f9b0e38263abeef65dd3bf0164ba591662b7acb63ca73"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/ossuary.png",
+      "public": true,
+      "sizeBytes": 2451114,
+      "sha256": "19467c03483041db3e9c986e1b62a255207a4dc5e68dede1f0b2e2caab5e9b98"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/queen.png",
+      "public": true,
+      "sizeBytes": 2064752,
+      "sha256": "34350eb30ca5767f30cfadb818c07334abce682e36d6eb43463b2f1a606905bb"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/ship.png",
+      "public": true,
+      "sizeBytes": 2275933,
+      "sha256": "833207924489d53881bf5d8babaa9cde18f65b4ac77bd9809ea541b86531c210"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/silica.png",
+      "public": true,
+      "sizeBytes": 2299457,
+      "sha256": "ddadce05a240ede69fa5dd44c5e56325bbdffc85e005aa3693e313cba0be78d2"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/backdrop/stairs.png",
+      "public": true,
+      "sizeBytes": 2197026,
+      "sha256": "98ecc92b72441e587805cc20a8d766b78c172f22826dec26cb8444c6021184aa"
+    }
+  ]
+});
+
 async function previousVisualEdition(runtimeBytes, receipt, kinds, restoredText, folder = 'terrain') {
   assert.equal(sha(runtimeBytes), receipt.currentRuntimeSha256);
   const runtime = JSON.parse(runtimeBytes);
@@ -1127,14 +1515,16 @@ test('the independent recovery pin preserves every source path and excludes all 
   // The immutable recovery archive and the successive visual editions have independent receipts.
   const runtime = await readFile(new URL('../dlc/sea-of-sorrows-visual/RUNTIME_MANIFEST.json', import.meta.url));
   const restoredText = new Map();
-  const pass10 = await previousVisualEdition(runtime, merVisualRuntimePass11,
+  const pass11 = await previousVisualEdition(runtime, merVisualRuntimePass12,
+    ['alien', 'armory', 'derelict', 'hive', 'home', 'ossuary', 'queen', 'ship', 'silica', 'stairs'], restoredText, 'backdrop');
+  const pass10 = await previousVisualEdition(pass11, merVisualRuntimePass11,
     ['bridge', 'camp', 'hangar', 'lift', 'ruins', 'sand'], restoredText, 'backdrop');
   const pass9 = await previousVisualEdition(pass10, merVisualRuntimePass10,
     ['decon', 'medical', 'office', 'power', 'relay', 'workshop'], restoredText, 'backdrop');
   const pass8 = await previousVisualEdition(pass9, merVisualRuntimePass9,
     ['decon', 'power', 'relay', 'workshop'], restoredText);
   const pass7 = await previousVisualEdition(pass8, merVisualRuntimePass8, ['medical', 'office'], restoredText);
-  for (const [bytes, version, count] of [[runtime, '0.10.9', 190], [pass10, '0.10.8', 184], [pass9, '0.10.7', 178], [pass8, '0.10.6', 174], [pass7, '0.10.5', 172]]) {
+  for (const [bytes, version, count] of [[runtime, '0.10.10', 200], [pass11, '0.10.9', 190], [pass10, '0.10.8', 184], [pass9, '0.10.7', 178], [pass8, '0.10.6', 174], [pass7, '0.10.5', 172]]) {
     const { revision, files } = JSON.parse(bytes);
     assert.equal(revision, version);
     assert.equal(files.length, count);

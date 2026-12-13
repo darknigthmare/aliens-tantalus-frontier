@@ -303,10 +303,18 @@ test('PASS9, PASS10 and PASS11 story art: build filter and source admission agre
     }
   }
 });
-test('PASS10 and PASS11 music stays optional and replays only complete WebM responses offline', async () => {
+test('PASS10 to PASS12 music stays optional and replays only complete WebM responses offline', async () => {
   const h = host();
   const cache = await h.caches.open(h.api.CACHE);
-  for (const id of ['menu', 'hub', 'alert', 'travel', 'briefing']) {
+  const tracks = [
+    'menu', 'hub', 'alert', 'travel', 'briefing',
+    'mission', 'inquiry', 'contact', 'convoy', 'colony', 'siege', 'asphodel',
+    'cassius', 'orbital', 'depot', 'relay', 'freight', 'survivors', 'deep',
+    'queens', 'synthetics', 'choir', 'builders', 'sleeper', 'fever', 'company',
+    'titan', 'archives', 'legacy', 'hearing', 'reserve',
+  ];
+  assert.equal(new Set(tracks).size, 31);
+  for (const id of tracks) {
     const path = '/assets/audio/music/' + id + '.webm';
     assert.equal(h.api.SHELL.includes(path), false);
     assert.equal(isPublicDistributionPathV86(path.slice(1), { built: true }), true);
@@ -327,7 +335,7 @@ test('PASS10 and PASS11 music stays optional and replays only complete WebM resp
 });
 test('Reviewed scene art: Asphodele, Act V, biological evidence, prologue, Matriarch, MANTA, HADAL, Broodstorm, Queen Mother and adapted guards stay lazy through installation and survive a later network interruption', async () => {
   const h = host();
-  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-bibles-pass8-20261210-bibles-pass9-20261212-bibles-pass10-20261212-bibles-pass11-20261212');
+  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-bibles-pass8-20261210-bibles-pass9-20261212-bibles-pass10-20261212-bibles-pass11-20261212-bibles-pass12-20261213');
   await h.dispatch('install');
   const cache = await h.caches.open(h.api.CACHE);
   assert.equal(h.api.SHELL.filter(path => path === '/src/biological-art-v188.js').length, 1,
@@ -359,7 +367,7 @@ test('Reviewed scene art: Asphodele, Act V, biological evidence, prologue, Matri
   assert.equal(h.api.SHELL.filter(path => path === '/src/queen-mother-choir-art-v188.js').length, 1,
     'the original local Choir renderer is an explicit offline-shell dependency');
   assert.ok(await cache.match(req('/src/queen-mother-choir-art-v188.js')));
-  for (const path of ['/src/hive-world-organs-pass9.js', '/src/route-depot-art-pass9.js', '/src/mission-art-pass10.js', '/src/hive-world-nucleus-pass10.js', '/src/player-ensembles-pass11.js', '/src/route-depot-crossing-pass11.js']) {
+  for (const path of ['/src/hive-world-organs-pass9.js', '/src/route-depot-art-pass9.js', '/src/mission-art-pass10.js', '/src/hive-world-nucleus-pass10.js', '/src/player-ensembles-pass11.js', '/src/route-depot-crossing-pass11.js', '/src/music-score-pass12.js']) {
     assert.equal(h.api.SHELL.filter(entry => entry === path).length, 1, path);
     assert.ok(await cache.match(req(path)), path);
   }
