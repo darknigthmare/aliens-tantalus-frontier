@@ -1,5 +1,11 @@
 # Références visuelles — Alien: Earth V12
 
+## PASS14 — 40 poses et 18 planches consultables
+
+Les références sont les originaux de `94cb829c938c4e5ef81c62ca14fa2d7f96999aae`. Les deux silhouettes du Maginot et de Neverland, la Tique adulte, les deux Mouches fixes et les deux planches de marche du Facehugger ont guidé les dix nouvelles planches ImageGen. Les premiers essais gauches du Maginot et de Neverland présentaient le dôme dans le sens inverse du déplacement. Les nouvelles versions retenues replacent la grille claire vers la gauche.
+
+Le [registre de production](generation-ledger.json) conserve les consignes des planches retenues. Le [manifeste](manifest.json) fournit les références, les empreintes SHA-256 et les points d’ancrage du corps. Les PNG sont utilisés sans retouche. Des contours translucides peuvent subsister. Les teintes de l’abdomen gonflé, les appuis et la posture du bond sont des interprétations du jeu. Les transitions et la conformité image par image restent à instruire.
+
 ## PASS13 — huit planches de mouvement
 
 Le point de départ de cette passe est le dépôt au commit `7ccd51b0d2272a255bdb2c9e5514a17f5617aff7`. Les deux poses au repos du Facehugger, les deux profils de la Mouche, les deux états de l’Orchidée et les deux hôtes de l’Œil viennent de ses PNG. Chaque planche a été produite à partir des références correspondantes avec ImageGen.

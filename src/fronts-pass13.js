@@ -7,12 +7,13 @@ export const WORLD_PASS13 = Object.freeze({ gateway: 'world-17-gateway-station',
 const fronts = Object.keys(WORLD_PASS13);
 const local = language => (fr, en) => language === 'en' ? en : fr;
 const choice = (id, label) => ({ id, label });
-const WITNESSES = Object.freeze({ wren: 'Tomas Wren', rask: 'Tobiah Rask' });
+const WITNESSES = Object.freeze({ wren: 'Tomas Wren', rask: 'Tobiah Rask', szabo: 'Dr Hana Szabo' });
 
 function witnesses(save) {
   const available = [];
   if (save.galaxy?.completedCampaignIds?.includes('colony-a-quai')) available.push('wren');
   if (save.sideCampaignsV188?.queens?.done?.includes('queens-a-rask')) available.push('rask');
+  if (save.frontsPass14?.reports?.clemence?.length) available.push('szabo');
   return available;
 }
 
@@ -78,8 +79,8 @@ function gateway(save, log, inventory, lang) {
   if (!log.length) return dock(t('Terminal des arrivées', 'Arrivals terminal'),
     names.length ? t('La commission siège dans trois minutes. La sûreté privée a réservé les ascenseurs. Qui accompagnez-vous ?',
       'The hearing starts in three minutes. Private security has reserved the lifts. Who will you escort?')
-      : t('Aucun témoin disponible. Retrouvez les carnets de Wren au port ou secourez Rask dans le canyon. Le greffe accepte aussi un dossier écrit.',
-        'No witness available. Recover Wren’s notebooks at the port or rescue Rask in the canyon. Written evidence is also accepted.'),
+      : t('Aucun témoin disponible. Retrouvez les carnets de Wren au port, sauvez Rask dans le canyon ou secourez Szabo sur le Clémence. Le greffe accepte aussi un dossier écrit.',
+        'No witness available. Recover Wren’s notebooks at the port, help Rask in the canyon or rescue Szabo aboard Clémence. Written evidence is also accepted.'),
     [...names.map(id => choice(id, WITNESSES[id])), choice('written', t('Déposer le dossier sans témoin', 'File without a witness'))]);
 
   // A detour buys privacy but costs two of the three minutes. With the

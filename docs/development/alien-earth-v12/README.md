@@ -1,8 +1,8 @@
 # Alien: Earth — intégration et sprites V12
 
-Le module contient **124 PNG originaux**. Les 70 panoramas, 26 tenues de 25 rôles, huit accessoires, douze poses fixes et huit planches animées se chargent à la demande. Les 32 nouvelles vues reprennent les dessins du jeu. Le portrait de Sullivan reste provisoire.
+Le module contient **134 PNG originaux**. Les 70 panoramas, 26 tenues de 25 rôles, huit accessoires, douze poses fixes et 18 planches animées se chargent à la demande. Les 72 poses des huit profils de créatures sont consultables dans **Dossiers de Neverland → Organismes → Étude du mouvement**. Le portrait de Sullivan reste provisoire.
 
-Le [relevé PASS13](PASS13_20261213.json) suit les mouvements des cinq familles et les treize situations testées dans le navigateur. Le [relevé PASS12](PASS12_20261213.json) couvre 20 bornes, la relecture, les huit fiches de spécimens et sept poses en jeu. Le [relevé PASS11](PASS11_20261212.json) documente les 62 nouveaux fonds et le contrôle des 70 salles. Le [relevé anglais](ENGLISH_PASS11_20261212.json) porte sur les traductions. Le [relevé PASS10](PASS10_20261212.json) décrit les huit premiers panoramas. La [bible](BIBLE.md) relie chaque salle à son original et précise les suites. Le [reçu PASS8](PASS8_20261210.json) reste la référence historique des quatre poses de créatures ajoutées à cette étape.
+Le [relevé PASS14](PASS14_20261213.json) porte sur dix nouvelles planches dans 32 salles et le feuilletage des huit fiches en français et en anglais. Le [relevé PASS13](PASS13_20261213.json) suit les mouvements des cinq familles et les treize situations testées dans le navigateur. Le [relevé PASS12](PASS12_20261213.json) couvre 20 bornes, la relecture, les huit fiches de spécimens et sept poses en jeu. Le [relevé PASS11](PASS11_20261212.json) documente les 62 nouveaux fonds et le contrôle des 70 salles. Le [relevé anglais](ENGLISH_PASS11_20261212.json) porte sur les traductions. Le [relevé PASS10](PASS10_20261212.json) décrit les huit premiers panoramas. La [bible](BIBLE.md) relie chaque salle à son original et précise les suites. Le [reçu PASS8](PASS8_20261210.json) reste la référence historique des quatre poses de créatures ajoutées à cette étape.
 
 ## Ressources et usages
 
@@ -15,12 +15,12 @@ Le [relevé PASS13](PASS13_20261213.json) suit les mouvements des cinq familles 
 | R49 à R56 | Monde, conduits | Deux bandes de machinerie autour du couloir interactif. |
 | R57 à R70 | Monde, pavillon et Maginot | Espaces de vie, passerelle, réfectoire, postes médicaux et laboratoires. |
 | MCS-X | Monde et catalogue | Fusil autonome, profil droit. Aucun autre armement remplacé. |
-| Tique adulte | Monde et codex | Une pose fixe. |
-| Facehugger | Monde et codex | Déplacement et saut dans huit rencontres, dont les trois conduits. Deux poses de récupération hors conduits. |
-| Mouche | Monde et codex | Deux cycles de vol selon le côté et deux poses fixes de récupération. |
+| Tique adulte | Monde et codex | Marche orientée dans onze rencontres, dont les quatre conduits concernés. La pose fixe reste disponible. |
+| Facehugger | Monde et codex | Marche et séquence de bond distincte dans huit rencontres, dont trois en conduit. Deux poses de récupération hors conduits. |
+| Mouche | Monde et codex | Vol, gonflement et dégonflement des deux côtés. Deux poses fixes de récupération. |
 | Orchidée | Monde et codex | Ouverture et fermeture selon la minuterie de EN-26 et EN-45. Trois poses fixes de secours. |
 | Hôtes de l’Œil | Monde et codex | Clignement du mouton et marche de l’hôte humanoïde dans les deux sens. |
-| Maginot et Neverland | Monde et codex | Deux profils distincts au repos vers la droite. |
+| Maginot et Neverland | Monde et codex | Cycles de marche des deux côtés pour chaque individu. Les images fixes montrent leur profil droit. |
 | Sullivan | Registre, borne et dossier | AR-61 dans l’interface MU/TH/UR. Tenue et visage adaptés de la silhouette native. |
 | Joe / Hermit — MCS-X, attente | Monde et catalogue | Joe immobile, MCS-X, sans casque. Fusil inclus dans le PNG ; aucun doublon. Exclure déplacement, accroupissement, conduit bas, portage et costume de chapitre d’index 6. |
 | Zoo — cylindre de confinement | Monde | R18-0 et R18-4 uniquement, trois cylindres sur support continu ; conserver l’emprise physique. |

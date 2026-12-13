@@ -5,7 +5,7 @@
 root.SoSArtPack = {
   "version": 1,
   "coordinateSpace": "source-image-pixels",
-  "spriteCount": 193,
+  "spriteCount": 199,
   "assets": {
     "characters": {
       "adams": {
@@ -1811,6 +1811,74 @@ root.SoSArtPack = {
         "sceneScope": [
           "s03"
         ]
+      },
+      "tram": {
+        "src": "sprites/decor/tram.png",
+        "width": 1774,
+        "height": 887,
+        "crop": [
+          27,
+          124,
+          1722,
+          663
+        ],
+        "pivot": [
+          888.0,
+          455.5
+        ],
+        "worldHeight": 110,
+        "facing": "none",
+        "label": "Tram de Chicago",
+        "travelScope": [
+          "s04",
+          "s05"
+        ]
+      },
+      "carlyle": {
+        "src": "sprites/decor/carlyle.png",
+        "width": 1672,
+        "height": 941,
+        "crop": [
+          34,
+          110,
+          1609,
+          678
+        ],
+        "pivot": [
+          838.5,
+          449.0
+        ],
+        "worldHeight": 110,
+        "facing": "none",
+        "label": "Transport sanitaire Carlyle",
+        "travelScope": [
+          "s02",
+          "s03"
+        ]
+      },
+      "contractual": {
+        "src": "sprites/decor/contractual.png",
+        "width": 1774,
+        "height": 887,
+        "crop": [
+          16,
+          126,
+          1746,
+          605
+        ],
+        "pivot": [
+          889.0,
+          428.5
+        ],
+        "worldHeight": 110,
+        "facing": "none",
+        "label": "Transport sous contrat",
+        "travelScope": [
+          "s05",
+          "s07",
+          "s37",
+          "s38"
+        ]
       }
     },
     "devices": {
@@ -2759,6 +2827,72 @@ root.SoSArtPack = {
         "worldHeight": 160,
         "facing": "none",
         "stateSource": "equipment/weakpoint"
+      },
+      "shutter-closed": {
+        "src": "sprites/equipment/shutter-closed.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          213,
+          15,
+          1087,
+          987
+        ],
+        "pivot": [
+          756.5,
+          1000
+        ],
+        "worldHeight": 27,
+        "facing": "none",
+        "label": "Commande de cloison · fermée",
+        "sceneScope": [
+          "s13",
+          "s15",
+          "s17",
+          "s18",
+          "s30",
+          "s35",
+          "s37",
+          "s42"
+        ],
+        "shutterState": "closed",
+        "statusAnchor": [
+          921,
+          278
+        ]
+      },
+      "shutter-broken": {
+        "src": "sprites/equipment/shutter-broken.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          211,
+          17,
+          1087,
+          985
+        ],
+        "pivot": [
+          754.5,
+          1000
+        ],
+        "worldHeight": 27,
+        "facing": "none",
+        "label": "Commande de cloison · rompue",
+        "sceneScope": [
+          "s13",
+          "s15",
+          "s17",
+          "s18",
+          "s30",
+          "s35",
+          "s37",
+          "s42"
+        ],
+        "shutterState": "broken",
+        "statusAnchor": [
+          921,
+          278
+        ]
       }
     },
     "objectives": {
@@ -3196,6 +3330,28 @@ root.SoSArtPack = {
           "s39"
         ],
         "label": "New Galveston · vue orbitale"
+      },
+      "earth-orbital": {
+        "src": "sprites/planets/earth-orbital.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          291,
+          34,
+          954,
+          954
+        ],
+        "pivot": [
+          768.0,
+          511.0
+        ],
+        "worldHeight": 110,
+        "facing": "none",
+        "label": "Retour sur Terre",
+        "travelScope": [
+          "s03",
+          "s04"
+        ]
       }
     },
     "terrain": {

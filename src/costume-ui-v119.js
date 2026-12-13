@@ -1,3 +1,4 @@
+import { getEnsembleByArchivePass14 } from './player-ensembles-pass14.js';
 import { getFieldEnsemblePass13, STEWARD_PRESET_PASS13 } from './player-ensembles-pass13.js';
 import { getEnsembleByArchivePass11 } from './player-ensembles-pass11.js';
 import { PLAYER_COSTUME_OUTFITS_V186 } from './player-costume-parts-v186.js';
@@ -38,26 +39,26 @@ const appearancePresetByCostumeV129 = Object.freeze({
 // supply player items and cannot make an archive costume equipable.
 const dossiers = {
   watch: {
-    alias: 'Madame Tussauds',
-    fact: 'La figure de Walter chez Madame Tussauds documente le haut à capuche. Les vues de marche du projet guident la silhouette de Quart de bord.',
-    missing: 'Il manque une vue de profil du pantalon et des bottines du film, ainsi que le dos de la capuche.'
+    alias: 'Madame Tussauds ACOV-016 matelassé capuche',
+    fact: 'La figure de Walter chez Madame Tussauds documente le haut à capuche. Relevé de terrain suit la veste de pluie, les sangles, les cuisses matelassées et les bottes à deux boucles du modèle de terrain V011 du jeu.',
+    missing: 'La tenue de terrain est distincte du quart de bord. Il manque le profil des bottines de bord et le dos de la capuche dans le film.'
   },
   liaison: {
-    alias: 'AVP Galaxy Intendance de bord Janty Yates',
-    fact: 'La costumière Janty Yates distingue la combinaison, la veste avec pantalon et la variante vert foncé. Elle décrit aussi le pantalon court et les tongs de David. La bible de Covenant distingue son déguisement en Walter.',
+    alias: 'AVP Galaxy Intendance de bord Janty Yates bleu gris combinaison',
+    fact: 'La costumière Janty Yates distingue une combinaison en une pièce, une veste avec pantalon et une variante vert foncé. Le bleu gris de la combinaison vient du Tantalus. Elle décrit aussi le pantalon court et les tongs de David. La bible de Covenant distingue son déguisement en Walter.',
     missing: 'Il manque des vues du même plan de 2012 reliant le col, les poignets, la taille et les chaussures à une seule variante.',
     links: [['Entretien avec Janty Yates · Clothes on Film', 'https://clothesonfilm.net/2013/01/13/prometheus-exclusive-interview-with-costume-designer-janty-yates/'],
       ['Fiche du studio', 'https://www.20thcenturystudios.com/movies/prometheus'],
       ['Chronologie de David · AVP Galaxy', 'https://www.avpgalaxy.net/characters/david/']]
   },
   specialist: {
-    alias: 'Specialist Elite',
-    fact: 'Les notes du jeu distinguent les apparences Specialist et Specialist Elite. Le modèle de production du Lancer ne suffit pas à identifier la peinture de la variante Specialist.',
+    alias: 'Specialist Elite Lancer ivoire',
+    fact: 'Les notes du jeu distinguent les apparences Specialist et Specialist Elite. Secours en altitude reprend les volumes de la sculpture du Lancer V187. Le rouge et l’ivoire sont des choix du Tantalus.',
     missing: 'Il manque des vues en jeu de Specialist, avec la classe sélectionnée, les épaules, les gants et les jambes visibles.'
   },
   technician: {
-    alias: 'Tecker',
-    fact: 'Le studio nomme Tecker l’une des cinq classes de marines de Dark Descent. La classe seule ne permet pas de déduire les pièces portées.',
+    alias: 'Tecker marine olive',
+    fact: 'Le studio nomme Tecker l’une des cinq classes de marines de Dark Descent. Maintenance des relais reprend le gilet, les poches et les bottes du marine générique V186. Les bandes ocre et les détails de maintenance sont des choix du Tantalus.',
     missing: 'Il manque des vues de la même tenue de Tecker de face, de profil et de dos pour distinguer les protections, le paquetage et les bottes.',
     links: [['Annonce du 26 octobre 2023 · Steam', 'https://store.steampowered.com/news/app/1150440/view/5229301621575528860']]
   }
@@ -75,6 +76,14 @@ function dossierDetails(ensemble) {
 }
 
 function preparedPieces(ensemble, slots) {
+  const variant = getEnsembleByArchivePass14(ensemble.archiveId);
+  const clothes = ['torso', 'arms', 'legs'];
+  if (variant && clothes.every(slot => slots?.[slot] === variant.slots[slot])) {
+    const packed = getEnsembleByArchivePass14(ensemble.archiveId, true);
+    const exactPack = slots.back === packed.slots.back;
+    const selected = exactPack ? packed : variant;
+    return selected.name + (slots.helmet || slots.mask || (!exactPack && slots.back) ? ' · accessoires' : '');
+  }
   if (ensemble.archiveId === STEWARD_PRESET_PASS13.archiveId &&
       ['torso', 'arms', 'legs'].every(slot => slots?.[slot] === STEWARD_PRESET_PASS13.slots[slot])) {
     return STEWARD_PRESET_PASS13.name;
@@ -88,16 +97,19 @@ function preparedPieces(ensemble, slots) {
 }
 
 function ensemblePanel(ensemble, player, coop, locked, reducedMotion) {
+  const alternate = getEnsembleByArchivePass14(ensemble.archiveId);
   const field = getFieldEnsemblePass13(ensemble.archiveId);
   const name = escapeHtml(ensemble.name);
   return `<aside class="costume-ensemble-pass12" aria-label="Ensemble du Tantalus · ${name}">
-    <dl><dt class="eyebrow">ENSEMBLE DU TANTALUS</dt><dd><strong>${name}</strong></dd></dl>
+    <dl><dt class="eyebrow">ENSEMBLE DU TANTALUS</dt><dd><strong data-ensemble-name-pass14 aria-live="polite">${name}</strong></dd></dl>
     <div class="costume-archive-missing-v119" data-ensemble-pass11="${ensemble.id}"><span>Aperçu de l’ensemble disponible à l’Armurerie.</span></div>
     <div class="costume-ensemble-controls-pass12">
       <div class="costume-archives-filters-v119">
         <label>Geste<select data-ensemble-pose-pass12>${archivePoses.map(({ id, label }) => `<option value="${id}">${escapeHtml(label)}</option>`).join('')}</select></label>
         <label>Orientation<select data-ensemble-facing-pass12><option value="1">Droite</option><option value="-1">Gauche</option></select></label>
       </div>
+      <label class="ensemble-pack-pass13"><input type="checkbox" data-ensemble-alternate-pass14> Essayer ${escapeHtml(alternate.name)}</label>
+      <p data-ensemble-caption-pass14>${escapeHtml(alternate.description)}</p>
       <label class="ensemble-pack-pass13"><input type="checkbox" data-ensemble-field-pass13> Ajouter le paquetage · ${escapeHtml(field.pack)}</label>
       ${ensemble.archiveId === STEWARD_PRESET_PASS13.archiveId ? `<label class="ensemble-pack-pass13"><input type="checkbox" data-ensemble-steward-pass13> Essayer Intendance de bord</label>
         <p>Cette étude réunit plusieurs détails décrits par la costumière. Elle remplace la tenue de liaison et son paquetage.</p>` : ''}
@@ -133,7 +145,7 @@ export function buildCostumeArchivesModelV119({ save={}, COSTUMES=[], filters={}
         (filters.availability === 'ready') !== canEquipCostumeV119(entry.id, COSTUMES)) return false;
     return Object.entries(filterFields).every(([key,field]) => !filters[key] || filters[key] === 'all' || entry[field] === filters[key])
       && searchable([entry.name, entry.sourceWork, entry.sourceCharacter, entry.sourceFaction, entry.era, entry.type,
-        ensemble?.name, getFieldEnsemblePass13(entry.id)?.pack, dossiers[ensemble?.key]?.alias].join(' ')).includes(query);
+        ensemble?.name, getFieldEnsemblePass13(entry.id)?.pack, getEnsembleByArchivePass14(entry.id)?.name, dossiers[ensemble?.key]?.alias].join(' ')).includes(query);
   });
   return { entries,facets,locked,reducedMotion:Boolean(save.settings?.reducedMotion),selectedId:save.player?.costumeId || null,
     appearanceSlots:save.player?.appearanceV126?.slots || null,
@@ -203,7 +215,10 @@ function selectedEnsemblePass13(base, panel) {
   if (!panel) return base;
   if (base.archiveId === STEWARD_PRESET_PASS13.archiveId && panel.querySelector?.('[data-ensemble-steward-pass13]')?.checked)
     return STEWARD_PRESET_PASS13;
-  return panel.querySelector?.('[data-ensemble-field-pass13]')?.checked ? getFieldEnsemblePass13(base.archiveId) : base;
+  const packed = Boolean(panel.querySelector?.('[data-ensemble-field-pass13]')?.checked);
+  if (panel.querySelector?.('[data-ensemble-alternate-pass14]')?.checked)
+    return getEnsembleByArchivePass14(base.archiveId, packed);
+  return packed ? getFieldEnsemblePass13(base.archiveId) : base;
 }
 
 // A still releases its source images after drawing. Only an explicit play
@@ -324,11 +339,21 @@ export function observeCostumeCardsV119(root) {
     observer.observe(placeholder);
   };
   const changePose = event => {
-    if (!event.target.matches('[data-ensemble-pose-pass12], [data-ensemble-facing-pass12], [data-ensemble-field-pass13], [data-ensemble-time-pass13], [data-ensemble-steward-pass13]')) return;
+    if (!event.target.matches('[data-ensemble-pose-pass12], [data-ensemble-facing-pass12], [data-ensemble-field-pass13], [data-ensemble-time-pass13], [data-ensemble-steward-pass13], [data-ensemble-alternate-pass14]')) return;
     const panel = event.target.closest('aside');
     if (event.target.checked) {
-      for (const toggle of panel.querySelectorAll('[data-ensemble-field-pass13], [data-ensemble-steward-pass13]'))
-        if (toggle !== event.target) toggle.checked = false;
+      const steward = panel.querySelector('[data-ensemble-steward-pass13]');
+      if (event.target === steward) {
+        for (const toggle of panel.querySelectorAll('[data-ensemble-field-pass13], [data-ensemble-alternate-pass14]'))
+          toggle.checked = false;
+      } else if (steward) steward.checked = false;
+    }
+    if (event.target.type === 'checkbox') {
+      const archive = panel.closest('[data-archive-costume]').dataset.archiveCostume;
+      const picked = selectedEnsemblePass13(getEnsembleByArchivePass11(archive), panel);
+      panel.querySelector('[data-ensemble-name-pass14]').textContent = picked.name;
+      for (const [attribute, owner] of [['data-costume-appearance-v129', 'J1'], ['data-ensemble-coop-pass12', 'J2']])
+        panel.querySelector('[' + attribute + ']').setAttribute('aria-label', 'Préparer ' + picked.name + ' à l’Armurerie pour ' + owner);
     }
     const time = panel.querySelector('[data-ensemble-time-pass13]');
     if (event.target.matches('[data-ensemble-pose-pass12]')) {

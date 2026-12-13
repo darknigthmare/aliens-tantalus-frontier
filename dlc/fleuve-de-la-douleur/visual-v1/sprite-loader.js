@@ -103,7 +103,7 @@
     })])));
   // Presentation only, in model units. A few crowded wall fixtures need
   // separate mounting points. Keys are exact room placement ids. Floor props
-  // only move sideways; collisions, interactive hardware and labels stay put.
+  // only move sideways; only printed labels follow their painted housing.
   const decorativeMounts = Object.freeze({
     'pad-detail-3': Object.freeze([-120, 0]),
     'concourse-set-3': Object.freeze([-24, 0]),
@@ -119,15 +119,17 @@
     'med-detail-2': Object.freeze([-48, 0]),
     'med-v09-15': Object.freeze([0, -80]),
     'isolation-detail-0': Object.freeze([144, 0]),
-    'science-set-3': Object.freeze([-96, 0]),
-    'science-detail-0': Object.freeze([56, 0]),
-    'science-detail-2': Object.freeze([-104, 0]),
+    'science-set-3': Object.freeze([56, 0]),
+    'science-detail-0': Object.freeze([-92, 0]),
+    'science-detail-1': Object.freeze([-36, 0]),
+    'science-detail-2': Object.freeze([48, 0]),
     'records-detail-2': Object.freeze([0, -64]),
     'garage-detail-2': Object.freeze([48, 0]),
     'garage-detail-3': Object.freeze([96, 0]),
     'stores-detail-1': Object.freeze([40, 0]),
     'power-set-3': Object.freeze([-72, 0]),
     'power-set-4': Object.freeze([104, 0]),
+    'power-detail-4': Object.freeze([-32, -40]),
     'pump-detail-2': Object.freeze([40, 0]),
     'service-detail-2': Object.freeze([0, -96]),
     'service-detail-3': Object.freeze([0, -96]),
@@ -144,7 +146,10 @@
     'hangar-detail-0': Object.freeze([-96, 0]),
     'shuttle-set-2': Object.freeze([72, 0]),
     'shuttle-detail-0': Object.freeze([-80, 0]),
-    'wash-detail-0': Object.freeze([0, -128]),
+    'wash-detail-0': Object.freeze([-88, -128]),
+    'wash-detail-4': Object.freeze([-24, -104]),
+    'pantry-set-4': Object.freeze([-48, 0]),
+    'workshop-set-0': Object.freeze([-108, 0]),
     'wash-detail-1': Object.freeze([-40, -32]),
     'relay-detail-4': Object.freeze([72, 0]),
     'clinic_store-detail-3': Object.freeze([32, 0]),

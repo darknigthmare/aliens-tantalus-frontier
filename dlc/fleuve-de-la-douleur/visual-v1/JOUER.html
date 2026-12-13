@@ -211,7 +211,7 @@ globalThis.ROP_SPRITE_MANIFEST = {"schema":1,"id":"river-of-pain-visual-v1","ass
     })])));
   // Presentation only, in model units. A few crowded wall fixtures need
   // separate mounting points. Keys are exact room placement ids. Floor props
-  // only move sideways; collisions, interactive hardware and labels stay put.
+  // only move sideways; only printed labels follow their painted housing.
   const decorativeMounts = Object.freeze({
     'pad-detail-3': Object.freeze([-120, 0]),
     'concourse-set-3': Object.freeze([-24, 0]),
@@ -227,15 +227,17 @@ globalThis.ROP_SPRITE_MANIFEST = {"schema":1,"id":"river-of-pain-visual-v1","ass
     'med-detail-2': Object.freeze([-48, 0]),
     'med-v09-15': Object.freeze([0, -80]),
     'isolation-detail-0': Object.freeze([144, 0]),
-    'science-set-3': Object.freeze([-96, 0]),
-    'science-detail-0': Object.freeze([56, 0]),
-    'science-detail-2': Object.freeze([-104, 0]),
+    'science-set-3': Object.freeze([56, 0]),
+    'science-detail-0': Object.freeze([-92, 0]),
+    'science-detail-1': Object.freeze([-36, 0]),
+    'science-detail-2': Object.freeze([48, 0]),
     'records-detail-2': Object.freeze([0, -64]),
     'garage-detail-2': Object.freeze([48, 0]),
     'garage-detail-3': Object.freeze([96, 0]),
     'stores-detail-1': Object.freeze([40, 0]),
     'power-set-3': Object.freeze([-72, 0]),
     'power-set-4': Object.freeze([104, 0]),
+    'power-detail-4': Object.freeze([-32, -40]),
     'pump-detail-2': Object.freeze([40, 0]),
     'service-detail-2': Object.freeze([0, -96]),
     'service-detail-3': Object.freeze([0, -96]),
@@ -252,7 +254,10 @@ globalThis.ROP_SPRITE_MANIFEST = {"schema":1,"id":"river-of-pain-visual-v1","ass
     'hangar-detail-0': Object.freeze([-96, 0]),
     'shuttle-set-2': Object.freeze([72, 0]),
     'shuttle-detail-0': Object.freeze([-80, 0]),
-    'wash-detail-0': Object.freeze([0, -128]),
+    'wash-detail-0': Object.freeze([-88, -128]),
+    'wash-detail-4': Object.freeze([-24, -104]),
+    'pantry-set-4': Object.freeze([-48, 0]),
+    'workshop-set-0': Object.freeze([-108, 0]),
     'wash-detail-1': Object.freeze([-40, -32]),
     'relay-detail-4': Object.freeze([72, 0]),
     'clinic_store-detail-3': Object.freeze([32, 0]),
@@ -22818,6 +22823,101 @@ root.ROP_FIDELITY_UI=function({getSim,openDialog,closeDialog,events,esc}){
     root.ROP_SPRITES.subscribe(decorateArsenal);
     root.ROP_SPRITES.subscribe(decorateInventory);
   }
+
+  // The menu uses static studies only. Keep these requests separate from the
+  // sprite loader, simulation, save format and rendering of active characters.
+  function installPortraits(doc) {
+    const menu = doc?.querySelector?.('#menu .menu-actions');
+    if (!menu || !doc.createElement || !doc.body) return;
+    const dialog = doc.createElement('dialog');
+    if (typeof dialog.showModal !== 'function') return;
+    const studies = [
+      {"id": "otto-finch", "name": "Otto Finch", "role": "Prospecteur, l’un des frères Finch.", "group": "Prospection", "file": "portraits/prospection.png", "side": 0},
+      {"id": "curtis-finch", "name": "Curtis Finch", "role": "Prospecteur distinct d’Otto.", "group": "Prospection", "file": "portraits/prospection.png", "side": 1},
+      {"id": "coughlin", "name": "Sergent Coughlin", "role": "Marine de la garnison.", "group": "La garnison", "file": "portraits/garnison.png", "side": 0},
+      {"id": "stamovich", "name": "Soldat Stamovich", "role": "Marine de la garnison.", "group": "La garnison", "file": "portraits/garnison.png", "side": 1},
+      {"id": "marvin-draper", "name": "Sergent Marvin Draper", "role": "Marine identifié dans le chapitre 7.", "group": "Équipe de quart", "file": "portraits/quart.png", "side": 0},
+      {"id": "yousseff", "name": "Yousseff", "role": "Membre de la garnison cité dans l’extrait.", "group": "Équipe de quart", "file": "portraits/quart.png", "side": 1},
+      {"id": "reese", "name": "Dr Reese", "role": "Chercheur de la Compagnie.", "group": "Les chercheurs", "file": "portraits/recherche.png", "side": 0},
+      {"id": "hidalgo", "name": "Dr Hidalgo", "role": "Chercheur distinct de Mori et Reese.", "group": "Les chercheurs", "file": "portraits/recherche.png", "side": 1},
+      {"id": "monet", "name": "Samantha Monet", "role": "Identité du registre historique, sans profil individuel.", "group": "Arrivées", "file": "portraits/arrivees.png", "side": 0},
+      {"id": "tressa", "name": "Tressa", "role": "Pilote du véhicule de descente de Brackett.", "group": "Arrivées", "file": "portraits/arrivees.png", "side": 1},
+      {"id": "jernigan", "name": "Jernigan", "role": "Membre de la récupération spatiale.", "group": "Récupération spatiale", "file": "portraits/recuperation.png", "side": 0},
+      {"id": "landers", "name": "Landers", "role": "Membre de la récupération.", "group": "Récupération spatiale", "file": "portraits/recuperation.png", "side": 1},
+      {"id": "fleet", "name": "Fleet", "role": "Membre de la récupération.", "group": "À bord", "file": "portraits/equipage.png", "side": 0},
+      {"id": "moore", "name": "Moore", "role": "Reste au poste de pilotage pendant que les trois autres récupérateurs descendent.", "group": "À bord", "file": "portraits/equipage.png", "side": 1}
+    ];
+    const open = doc.createElement('button');
+    open.type = 'button';
+    open.id = 'rop-open-portraits';
+    open.textContent = 'VISAGES DU RÉCIT';
+    open.setAttribute('aria-haspopup', 'dialog');
+    const style = doc.createElement('style');
+    style.textContent = [
+      '#rop-portraits{padding:clamp(14px,3vw,30px);background:#0e2025;color:var(--ink);border:1px solid #537269;width:min(790px,95vw);max-width:95vw;max-height:95dvh;overflow:auto}',
+      '#rop-portraits::backdrop{background:#010809de}',
+      '#rop-portraits header,#rop-portraits footer{display:flex;align-items:center;justify-content:space-between;gap:8px}',
+      '#rop-portraits header{margin-bottom:18px;color:var(--green);font:12px monospace;letter-spacing:.14em}',
+      '#rop-portraits button{padding:11px 14px;font-size:11px;min-height:40px}',
+      '#rop-portraits article{display:grid;grid-template-columns:1fr 1fr;gap:clamp(15px,3vw,34px);align-items:center}',
+      '#rop-portraits figure{margin:0;overflow:hidden;aspect-ratio:1;display:grid;place-items:center;background:#193137}',
+      '#rop-portraits img{width:200%;height:auto;max-width:none;display:block;justify-self:start}',
+      '#rop-portraits img[data-side="1"]{transform:translateX(-50%)}',
+      '#rop-portraits h2{font:400 clamp(23px,3.4vw,34px)/1.12 Arial,sans-serif;margin:9px 0 12px}',
+      '#rop-portraits p{font:15px/1.5 Arial,sans-serif;margin:0 0 16px}',
+      '#rop-portraits small{display:block;color:var(--gold);font:12px monospace;letter-spacing:.06em;text-transform:uppercase}',
+      '#rop-portraits select{background:#12282c;color:var(--ink);font-size:14px;padding:10px;border:1px solid #537269;width:100%;text-transform:none;letter-spacing:0}',
+      '#rop-portraits footer{border-top:1px solid #36514d;margin-top:18px;padding-top:16px}',
+      '#rop-portraits footer span{max-width:300px;color:var(--muted);font-size:12px;line-height:1.4;text-align:center}',
+      '@media(max-width:590px){#rop-portraits article{grid-template-columns:100%}#rop-portraits figure{width:min(94%,34dvh);margin:auto}#rop-portraits footer{flex-wrap:wrap}#rop-portraits footer span{order:3;max-width:100%;width:100%}#rop-portraits button{padding:9px}}'
+    ].join('\n');
+    dialog.id = 'rop-portraits';
+    dialog.setAttribute('aria-labelledby', 'rop-portrait-title');
+    dialog.innerHTML = '<header><span id="rop-portrait-title">VISAGES DU RÉCIT</span><button type="button" autofocus>FERMER ×</button></header>'
+      + '<article><figure></figure><div><div aria-live="polite" aria-atomic="true"><small></small><h2></h2><p></p></div>'
+      + '<select aria-label="Choisir un personnage"></select></div></article>'
+      + '<footer><button type="button">← PRÉCÉDENT</button><span>Études originales sur les tenues du projet. Les visages sont imaginés.</span>'
+      + '<button type="button">SUIVANT →</button></footer>';
+    const [close, prev, next] = dialog.querySelectorAll('button');
+    const figure = dialog.querySelector('figure'), select = dialog.querySelector('select');
+    for (const row of studies) {
+      const option = doc.createElement('option');
+      option.textContent = row.name;
+      option.value = row.id;
+      select.append(option);
+    }
+    let index = 0;
+    function show(requested) {
+      index = (requested + studies.length) % studies.length;
+      const row = studies[index];
+      select.selectedIndex = index;
+      dialog.querySelector('small').textContent = String(index + 1).padStart(2, '0') + ' / ' + studies.length + ' · ' + row.group;
+      dialog.querySelector('h2').textContent = row.name;
+      dialog.querySelector('p').textContent = row.role;
+      const img = doc.createElement('img');
+      img.alt = 'Portrait proposé pour ' + row.name;
+      img.dataset.side = row.side;
+      img.onerror = () => { if (img.parentNode === figure) figure.textContent = 'Portrait indisponible'; };
+      figure.replaceChildren(img);
+      img.src = row.file;
+    }
+    select.onchange = () => show(select.selectedIndex);
+    open.onclick = () => { show(index); dialog.showModal(); };
+    close.onclick = () => dialog.close();
+    dialog.onclose = () => open.focus();
+    prev.onclick = () => show(index - 1);
+    next.onclick = () => show(index + 1);
+    dialog.onkeydown = event => {
+      event.stopPropagation();
+      if (event.target === select || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      show(index + (event.key === 'ArrowRight' ? 1 : -1));
+    };
+    doc.head.append(style);
+    doc.body.append(dialog);
+    menu.append(open);
+  }
+  installPortraits(root.document);
 })(globalThis);
 
 </script>

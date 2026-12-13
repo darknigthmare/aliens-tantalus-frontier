@@ -145,6 +145,7 @@ import { mountLetheContinuityV163 } from './campaign-lethe-continuity-ui-v163.js
 import { withHubMotionTrackerV160 } from './motion-tracker-v160.js';
 import { GameEngine } from './game-production-runtime.js';
 import { bindTacticalReloadButtonV77 } from './mission-input-v77.js';
+import { expeditionsPass14 } from './fronts-ui-pass14.js';
 import { mountFrontsPass13 } from './fronts-ui-pass13.js';
 import { cinematicScorePass12, eventScorePass12, missionScorePass12 } from './music-score-pass12.js';
 import { resolveViewAudioSceneV77 } from './audio-assets-v77.js';
@@ -1728,7 +1729,7 @@ function renderCommand() {
     .map(message => `<article class="alert-item travel-message-v188" data-travel-message-v188="${escapeHtml(message.kind)}"><span>${escapeHtml(message.label)}</span><div><strong>${escapeHtml(message.from)}</strong><p>${escapeHtml(message.body)}${message.kind === 'colony' && ageingLineV188(saveSystem.data, 'colony', langV188) ? ` ${escapeHtml(ageingLineV188(saveSystem.data, 'colony', langV188))}` : ''}</p></div></article>`).join('');
   byId('frontier-alerts').innerHTML = lateV188 + (saveSystem.data.galaxy.alerts || []).slice(0, 6).map((alert) => `<article class="alert-item"><span>${escapeHtml(alert.severity || 'info')}</span><div><strong>${escapeHtml(alert.type || 'signal')}</strong><p>${escapeHtml(alert.message || '')}</p></div></article>`).join('') || '<p class="detail-copy">Aucune alerte stratégique.</p>';
   renderCommandMissionsV110();
-  mountFrontsPass13({
+  const remoteOptions = {
     anchor: byId('story-dossier-v188'), getSave: () => saveSystem.data, owner: currentOwnerV84,
     canAct: owner => activeView === 'command' && ownsTimelineV84(owner) && !saveSystem.recoveryNeeded
       && !standaloneContext && !creatorOwnerV84 && !cinematicReturnV188 && !cinematicPlayerV188.active,
@@ -1738,6 +1739,17 @@ function renderCommand() {
     },
     music: scene => audio.setMusicMoodV188(scene),
     restore: () => { if (['hearing', 'inquiry', 'reserve'].includes(audio.scene)) audio.restoreMoodV188(viewAudioSceneV188('command')); }
+  };
+  mountFrontsPass13(remoteOptions);
+  mountFrontsPass13({
+    ...remoteOptions, anchor: byId('fronts-pass13'), missions: expeditionsPass14,
+    commit: frontsPass14 => {
+      try { saveSystem.commit({ frontsPass14 }); return true; }
+      catch (error) { toast(error.message); return false; }
+    },
+    restore: () => {
+      if (expeditionsPass14.scores.includes(audio.scene)) audio.restoreMoodV188(viewAudioSceneV188('command'));
+    }
   });
 }
 

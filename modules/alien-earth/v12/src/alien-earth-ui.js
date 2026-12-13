@@ -1,6 +1,7 @@
+import { earthMotionStudiesV14 } from './alien-earth-cycles-pass14.js';
 import { getEarthFieldRecordV12, drawEarthRecordPortraitV12, EARTH_ORGANISM_PLATES_V12 } from './alien-earth-records-pass12.js';
 import { earthLanguageV12, installEarthVoiceV12, earthFieldReportV12 } from './alien-earth-english-v12.js';
-import { getEarthRasterPreviewPoseV12, drawEarthRasterPlateV12 } from './alien-earth-raster-v12.js';
+import { getEarthRasterPreviewPoseV12, drawEarthRasterPlateV12, drawEarthMotionPlateV14 } from './alien-earth-raster-v12.js';
 import { drawReferenceHumanV11, drawReferenceWeaponV11 } from './alien-earth-reference-art-v11.js';
 import { sectorReportV8, makeFieldReportV8 } from './alien-earth-investigations-v8.js';
 import { EARTH_DATA } from './alien-earth-data.js';
@@ -135,8 +136,24 @@ function archiveRecordV12(id){
  <p class="fine">Portrait associé au thème du document. La présence de cette personne sur place reste à vérifier.</p></div></aside>`;
 }
 function organismPlateV12(d){
- return `<figure style="margin:12px 0"><canvas width="640" height="360" aria-hidden="true" style="display:block;width:min(100%,320px);height:auto" data-organism="${d.id}"></canvas>
- <figcaption class="fine">Étude stylisée du jeu</figcaption></figure>`;
+ const en=displayLanguageV12==='en',studies=earthMotionStudiesV14(d.id,displayLanguageV12);
+ const options=studies.map(row=>`<option value="${row.id}">${esc(row.label)}</option>`).join('');
+ return `<figure class="motion-plate">
+ <canvas width="640" height="360" aria-hidden="true" data-organism="${d.id}" data-frame="0"></canvas>
+ <figcaption>
+ <label for="studySheet">${en?'Movement study':'Étude du mouvement'}</label>
+ <select id="studySheet"><option value="">${en?'Still view':'Vue fixe'}</option>${options}</select>
+ <div id="studyControls" hidden>
+ <button data-act="studyPrev" aria-label="${en?'Previous pose':'Pose précédente'}">‹</button>
+ <span role="status" id="studyStatus"></span>
+ <button data-act="studyNext" aria-label="${en?'Next pose':'Pose suivante'}">›</button>
+ </div></figcaption></figure>`;
+}
+function stepEarthStudyV14(delta){
+ const plate=$('panel').querySelector('canvas[data-organism]');
+ if(modal!=='codex'||!plate||!$('studySheet').value)return;
+ plate.dataset.frame=String((Number(plate.dataset.frame)+delta+4)%4);
+ drawEarthRecordsV12();
 }
 function drawEarthRecordsV12(onlyAsset){
  const recordCanvas=$('panel').querySelector('canvas[data-record]');
@@ -149,10 +166,18 @@ function drawEarthRecordsV12(onlyAsset){
  const plate=$('panel').querySelector('canvas[data-organism]');
  if(!plate)return;
  const kind=plate.dataset.organism,id=EARTH_ORGANISM_PLATES_V12[kind];
- if(!id||onlyAsset&&onlyAsset!==id)return;
- const c=plate.getContext('2d');
+ const study=earthMotionStudiesV14(kind,displayLanguageV12).find(row=>row.id===$('studySheet').value);
+ if(!id||onlyAsset&&onlyAsset!==id&&onlyAsset!==study?.id)return;
+ const c=plate.getContext('2d'),frame=Number(plate.dataset.frame),en=displayLanguageV12==='en';
  c.save();c.scale(2,2);c.fillStyle='#15292d';c.fillRect(0,0,320,180);
- if(!drawEarthRasterPlateV12(c,id,160,166,292,152,'codex'))drawEarthGuideFallbackV12(c,kind);
+ $('studyControls').hidden=!study;
+ const status=study&&drawEarthMotionPlateV14(c,study.id,frame);
+ if(study){
+  const message=status==='ready'?'Pose '+(frame+1)+' / 4':status==='loading'?
+   (en?'Loading…':'Chargement…'):(en?'Motion unavailable':'Mouvement indisponible');
+  if($('studyStatus').textContent!==message)$('studyStatus').textContent=message;
+ }
+ if(status!=='ready'&&!drawEarthRasterPlateV12(c,id,160,166,292,152,'codex'))drawEarthGuideFallbackV12(c,kind);
  c.restore();
 }
 function showCodex(tab=codexTab,index=codexIndex){
@@ -337,6 +362,7 @@ document.addEventListener('click',event=>{
  else if(a==='journal')showJournal();else if(a==='track'){engine.trackRoom(b.dataset.room);handleEvents();showMap();}else if(a==='order'){engine.commandSurvivors(b.dataset.order);handleEvents();showBag();}
  else if(a==='chapters')showChapters();else if(a==='options'||a==='help')options();else if(a==='briefing')briefing();
  else if(a==='codex'){if(!modal&&started)returnTo='game';showCodex();}
+ else if(a==='studyPrev'||a==='studyNext')stepEarthStudyV14(a==='studyNext'?1:-1);
  else if(a==='codexTab')showCodex(b.dataset.tab,0);else if(a==='codexItem')showCodex(codexTab,Number(b.dataset.index));
  else if(a==='export')exportSave();else if(a==='import')$('importFile').click();
  else if(a==='dialogChoice'){if(engine.resolveDialog(Number(b.dataset.choice)))resume();handleEvents();}
@@ -350,6 +376,9 @@ document.addEventListener('click',event=>{
 });
 document.addEventListener('change',event=>{
  if(event.target.dataset.proofSlot!==undefined){investigationAnswer[Number(event.target.dataset.proofSlot)]=event.target.value;const s=$('associationStatus');if(s)s.textContent='Association modifiée. Relisez les sources avant de préparer la conservation.';}
+ if(event.target.id==='studySheet'&&modal==='codex'){
+  $('panel').querySelector('canvas[data-organism]').dataset.frame='0';drawEarthRecordsV12();
+ }
  if(event.target.id==='presentation'){engine.setPresentation(event.target.value);handleEvents();}
  if(event.target.id==='difficulty'){engine.state.difficulty=event.target.value;if(started)save();}
  if(event.target.id==='audio'){audioOn=event.target.checked;sound('goal');}
@@ -564,7 +593,7 @@ function drawFidelityCanvasesV12(){
 
 document.addEventListener('earth-raster-ready-v12',event=>{
  if(modal==='fidelity')drawFidelityCanvasesV12();
- if((modal==='archive'||modal==='codex')&&event.detail?.status==='ready')drawEarthRecordsV12(event.detail.id);
+ if((modal==='archive'||modal==='codex')&&event.detail?.id)drawEarthRecordsV12(event.detail.id);
 });
 
 // The same host voice is local to this closed module graph and portable export.

@@ -730,13 +730,15 @@
     fallback('shutter', this, arguments);
     const g = this.game, far = this.pos(s.x, g.mode === 'SIDE' ? .55 : .13);
     if (far.x < -180 || far.x > this.W + 180) return;
-    const png = asset('equipment', 'shutter-control'), status = png && localPoint(png, 'statusAnchor');
-    if (!status) return;
     const a = g.rs.shutters[s.id], u = this.unit;
+    const name = { open: 'shutter-control', closed: 'shutter-closed', broken: 'shutter-broken' }[a.status];
+    const png = name && asset('equipment', name), status = png && localPoint(png, 'statusAnchor');
+    if (!status || (a.status !== 'open' &&
+        (png.entry.shutterState !== a.status || !png.entry.sceneScope?.includes(g.room.id)))) return;
     const color = a.status === 'closed' ? '#c1a680' : a.status === 'broken' ? '#925f50' : '#97bab3';
     // Keep the real shutter, integrity/progress, supports and G/E prompts.
-    // The painted lever is static; the live indicator and native label carry
-    // open/closed/broken state at both actual control positions.
+    // The native prompt sits at -127 units. Keep each box between -77
+    // and -50 on both supports, including the lowered and broken handles.
     for (const n of g.shutterControls(s)) {
       const q = this.pos(n.x, g.zFor(n)), panel = { x: q.x, y: q.y - 50 * u };
       if (atWorld(this, png, panel)) {

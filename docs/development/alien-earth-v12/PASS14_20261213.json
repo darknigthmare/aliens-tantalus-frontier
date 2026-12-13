@@ -1,0 +1,1539 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-13",
+  "title": "Alien Earth V12 • Animations et études du mouvement",
+  "baselineCommit": "94cb829c938c4e5ef81c62ca14fa2d7f96999aae",
+  "production": {
+    "beforePngs": 124,
+    "newPngs": 10,
+    "newBytes": 16526950,
+    "totalPngs": 134,
+    "allBytes": 267770124,
+    "generatedBy": "image_gen.imagegen",
+    "rawOriginalBytesPreserved": true,
+    "admittedOutputs": 10,
+    "newFrames": 40,
+    "allFrames": 72,
+    "source": "Illustrations du dépôt. Références et limites dans references.md.",
+    "screenExactCertification": false,
+    "productionDeployment": false
+  },
+  "newAssets": [
+    {
+      "id": "cycle-leap-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-leap-left.png",
+      "bytes": 1263322,
+      "width": 1774,
+      "height": 887,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "ea3a4214fc3265ecd48ad323c0eec58829bc10683513bec6607f9553d6b2deb2",
+      "gitBlobSha": "7b02c45a1e4bef31538945066161ee77ccce4a5d",
+      "label": "Facehugger · bond à gauche",
+      "kind": "cycle",
+      "creature": "facehugger",
+      "alpha128XYWH": [
+        20,
+        38,
+        1724,
+        802
+      ],
+      "frameAlpha128XYWH": [
+        [
+          225,
+          136,
+          565,
+          235
+        ],
+        [
+          939,
+          38,
+          761,
+          333
+        ],
+        [
+          20,
+          532,
+          851,
+          247
+        ],
+        [
+          1004,
+          471,
+          740,
+          369
+        ]
+      ],
+      "frames": [
+        [
+          221,
+          132,
+          573,
+          243,
+          421,
+          371,
+          0.13
+        ],
+        [
+          935,
+          34,
+          769,
+          341,
+          1271,
+          371,
+          0.13
+        ],
+        [
+          16,
+          528,
+          859,
+          255,
+          355,
+          779,
+          0.13
+        ],
+        [
+          1000,
+          467,
+          748,
+          377,
+          1260,
+          840,
+          0.13
+        ]
+      ]
+    },
+    {
+      "id": "cycle-leap-right",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-leap-right.png",
+      "bytes": 1131161,
+      "width": 1774,
+      "height": 887,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "0ab2d24f3e70fd9f2238d3453175d4facf8da54c3aa920bc525d0e71f367e12c",
+      "gitBlobSha": "abfd2ace0c06d8d21643a442b88f251334741ad4",
+      "label": "Facehugger · bond à droite",
+      "kind": "cycle",
+      "creature": "facehugger",
+      "alpha128XYWH": [
+        29,
+        24,
+        1698,
+        824
+      ],
+      "frameAlpha128XYWH": [
+        [
+          116,
+          131,
+          557,
+          260
+        ],
+        [
+          929,
+          24,
+          786,
+          369
+        ],
+        [
+          29,
+          481,
+          841,
+          302
+        ],
+        [
+          918,
+          498,
+          809,
+          350
+        ]
+      ],
+      "frames": [
+        [
+          112,
+          127,
+          565,
+          268,
+          467,
+          391,
+          0.13
+        ],
+        [
+          925,
+          20,
+          794,
+          377,
+          1340,
+          393,
+          0.13
+        ],
+        [
+          25,
+          477,
+          849,
+          310,
+          478,
+          783,
+          0.13
+        ],
+        [
+          914,
+          494,
+          817,
+          358,
+          1356,
+          848,
+          0.13
+        ]
+      ]
+    },
+    {
+      "id": "cycle-maginot-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-maginot-left.png",
+      "bytes": 1380343,
+      "width": 1448,
+      "height": 1086,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "b2dcd8fc0d46b1841ecc0a309a5f9d85669a663e71ede34a2784501b74177857",
+      "gitBlobSha": "61356473fbcfb53c2984fccf03f0935629169b24",
+      "label": "Maginot · marche à gauche",
+      "kind": "cycle",
+      "creature": "xeno_maginot",
+      "alpha128XYWH": [
+        64,
+        34,
+        1341,
+        1013
+      ],
+      "frameAlpha128XYWH": [
+        [
+          64,
+          34,
+          617,
+          473
+        ],
+        [
+          786,
+          34,
+          619,
+          474
+        ],
+        [
+          77,
+          569,
+          610,
+          477
+        ],
+        [
+          785,
+          569,
+          615,
+          478
+        ]
+      ],
+      "frames": [
+        [
+          60,
+          30,
+          625,
+          481,
+          274,
+          507,
+          0.313
+        ],
+        [
+          782,
+          30,
+          627,
+          482,
+          975,
+          508,
+          0.313
+        ],
+        [
+          73,
+          565,
+          618,
+          485,
+          272,
+          1046,
+          0.313
+        ],
+        [
+          781,
+          565,
+          623,
+          486,
+          978,
+          1047,
+          0.313
+        ]
+      ]
+    },
+    {
+      "id": "cycle-maginot-right",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-maginot-right.png",
+      "bytes": 1854020,
+      "width": 1536,
+      "height": 1024,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "b80b9a0fd36849deafda6c3d7cfd202b09d7df938b679ff0c0310023cec8553d",
+      "gitBlobSha": "cf1c43da3fe193986cc7846ac14d5dc3a50a6c92",
+      "label": "Maginot · marche à droite",
+      "kind": "cycle",
+      "creature": "xeno_maginot",
+      "alpha128XYWH": [
+        71,
+        10,
+        1320,
+        968
+      ],
+      "frameAlpha128XYWH": [
+        [
+          71,
+          20,
+          580,
+          436
+        ],
+        [
+          866,
+          10,
+          522,
+          447
+        ],
+        [
+          76,
+          537,
+          585,
+          440
+        ],
+        [
+          839,
+          522,
+          552,
+          456
+        ]
+      ],
+      "frames": [
+        [
+          67,
+          16,
+          588,
+          444,
+          470,
+          456,
+          0.329
+        ],
+        [
+          862,
+          6,
+          530,
+          455,
+          1217,
+          457,
+          0.329
+        ],
+        [
+          72,
+          533,
+          593,
+          448,
+          473,
+          977,
+          0.329
+        ],
+        [
+          835,
+          518,
+          560,
+          464,
+          1213,
+          978,
+          0.329
+        ]
+      ]
+    },
+    {
+      "id": "cycle-neverland-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-neverland-left.png",
+      "bytes": 1399188,
+      "width": 1448,
+      "height": 1086,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "838e3f8b1a3cf62a1c58118ec7ad01cfc9e1803585233179af907311a6babad3",
+      "gitBlobSha": "1c72f9428db986f872aff943634fa497b9b6fadd",
+      "label": "Neverland · marche à gauche",
+      "kind": "cycle",
+      "creature": "xeno_neverland",
+      "alpha128XYWH": [
+        52,
+        36,
+        1353,
+        1020
+      ],
+      "frameAlpha128XYWH": [
+        [
+          70,
+          36,
+          614,
+          465
+        ],
+        [
+          799,
+          36,
+          606,
+          473
+        ],
+        [
+          52,
+          581,
+          636,
+          466
+        ],
+        [
+          783,
+          578,
+          622,
+          478
+        ]
+      ],
+      "frames": [
+        [
+          66,
+          32,
+          622,
+          473,
+          270,
+          501,
+          0.289
+        ],
+        [
+          795,
+          32,
+          614,
+          481,
+          974,
+          509,
+          0.289
+        ],
+        [
+          48,
+          577,
+          644,
+          474,
+          256,
+          1047,
+          0.289
+        ],
+        [
+          779,
+          574,
+          630,
+          486,
+          961,
+          1056,
+          0.289
+        ]
+      ]
+    },
+    {
+      "id": "cycle-neverland-right",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-neverland-right.png",
+      "bytes": 1893447,
+      "width": 1536,
+      "height": 1024,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "fc30fdbfa7e77fb950d7079f250c9f0db28944c77a15fa9989c41e1143c019e3",
+      "gitBlobSha": "f657821f4c68cd30009bc0682134566e4571fe81",
+      "label": "Neverland · marche à droite",
+      "kind": "cycle",
+      "creature": "xeno_neverland",
+      "alpha128XYWH": [
+        50,
+        20,
+        1362,
+        945
+      ],
+      "frameAlpha128XYWH": [
+        [
+          51,
+          43,
+          638,
+          408
+        ],
+        [
+          854,
+          20,
+          556,
+          433
+        ],
+        [
+          50,
+          545,
+          627,
+          419
+        ],
+        [
+          822,
+          533,
+          590,
+          432
+        ]
+      ],
+      "frames": [
+        [
+          47,
+          39,
+          646,
+          416,
+          487,
+          451,
+          0.317
+        ],
+        [
+          850,
+          16,
+          564,
+          441,
+          1221,
+          453,
+          0.317
+        ],
+        [
+          46,
+          541,
+          635,
+          427,
+          491,
+          964,
+          0.317
+        ],
+        [
+          818,
+          529,
+          598,
+          440,
+          1214,
+          965,
+          0.317
+        ]
+      ]
+    },
+    {
+      "id": "cycle-swell-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-swell-left.png",
+      "bytes": 1740566,
+      "width": 1774,
+      "height": 887,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "334a844ee43a4f88a57db76fdf34aff8b01246ab9f95a6f3ee7b1cfca4982aa9",
+      "gitBlobSha": "940aa8c690f11a6aa6e3c4b6fca5379d7ba206c6",
+      "label": "Mouche · gonflement à gauche",
+      "kind": "cycle",
+      "creature": "fly",
+      "alpha128XYWH": [
+        59,
+        13,
+        1672,
+        847
+      ],
+      "frameAlpha128XYWH": [
+        [
+          134,
+          13,
+          632,
+          410
+        ],
+        [
+          958,
+          101,
+          710,
+          307
+        ],
+        [
+          59,
+          455,
+          743,
+          405
+        ],
+        [
+          894,
+          494,
+          837,
+          366
+        ]
+      ],
+      "frames": [
+        [
+          130,
+          9,
+          640,
+          418,
+          380,
+          220,
+          0.144
+        ],
+        [
+          954,
+          97,
+          718,
+          315,
+          1260,
+          223,
+          0.144
+        ],
+        [
+          55,
+          451,
+          751,
+          413,
+          371,
+          661,
+          0.144
+        ],
+        [
+          890,
+          490,
+          845,
+          374,
+          1255,
+          660,
+          0.144
+        ]
+      ]
+    },
+    {
+      "id": "cycle-swell-right",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-swell-right.png",
+      "bytes": 2246831,
+      "width": 1774,
+      "height": 887,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "0788e0dc275d9f6cb4876ee4f1bfa5da4394c95f16f3c3b0f4544e8079cae3d2",
+      "gitBlobSha": "743f87be3d94f8af2467f6cf6feec776175cdabb",
+      "label": "Mouche · gonflement à droite",
+      "kind": "cycle",
+      "creature": "fly",
+      "alpha128XYWH": [
+        88,
+        9,
+        1662,
+        848
+      ],
+      "frameAlpha128XYWH": [
+        [
+          110,
+          9,
+          671,
+          409
+        ],
+        [
+          982,
+          66,
+          755,
+          342
+        ],
+        [
+          88,
+          454,
+          713,
+          401
+        ],
+        [
+          934,
+          465,
+          816,
+          392
+        ]
+      ],
+      "frames": [
+        [
+          106,
+          5,
+          679,
+          417,
+          479,
+          191,
+          0.144
+        ],
+        [
+          978,
+          62,
+          763,
+          350,
+          1368,
+          192,
+          0.144
+        ],
+        [
+          84,
+          450,
+          721,
+          409,
+          478,
+          640,
+          0.144
+        ],
+        [
+          930,
+          461,
+          824,
+          400,
+          1367,
+          640,
+          0.144
+        ]
+      ]
+    },
+    {
+      "id": "cycle-tick-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-tick-left.png",
+      "bytes": 2075586,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "13616a8bcde63c6d973ebb1963830e26641090c1751579083c06846850430d12",
+      "gitBlobSha": "c60927d0341b1e941b19abfa056f38811388039b",
+      "label": "Tique · marche à gauche",
+      "kind": "cycle",
+      "creature": "tick",
+      "alpha128XYWH": [
+        41,
+        38,
+        2077,
+        640
+      ],
+      "frameAlpha128XYWH": [
+        [
+          41,
+          63,
+          989,
+          251
+        ],
+        [
+          1229,
+          38,
+          885,
+          280
+        ],
+        [
+          90,
+          406,
+          941,
+          263
+        ],
+        [
+          1154,
+          421,
+          964,
+          257
+        ]
+      ],
+      "frames": [
+        [
+          37,
+          59,
+          997,
+          259,
+          474,
+          314,
+          0.08
+        ],
+        [
+          1225,
+          34,
+          893,
+          288,
+          1560,
+          318,
+          0.08
+        ],
+        [
+          86,
+          402,
+          949,
+          271,
+          472,
+          669,
+          0.08
+        ],
+        [
+          1150,
+          417,
+          972,
+          265,
+          1558,
+          678,
+          0.08
+        ]
+      ]
+    },
+    {
+      "id": "cycle-tick-right",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-tick-right.png",
+      "bytes": 1542486,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "6a50fd964b9ef0bf006d90d6a25dac99be431e4d4b98478f0a94d0a0b03a9bfa",
+      "gitBlobSha": "d66795d352b6f63bd970912aed161c4368a8dcec",
+      "label": "Tique · marche à droite",
+      "kind": "cycle",
+      "creature": "tick",
+      "alpha128XYWH": [
+        56,
+        21,
+        2074,
+        657
+      ],
+      "frameAlpha128XYWH": [
+        [
+          56,
+          48,
+          1003,
+          264
+        ],
+        [
+          1171,
+          21,
+          878,
+          285
+        ],
+        [
+          83,
+          398,
+          932,
+          280
+        ],
+        [
+          1153,
+          397,
+          977,
+          273
+        ]
+      ],
+      "frames": [
+        [
+          52,
+          44,
+          1011,
+          272,
+          599,
+          312,
+          0.08
+        ],
+        [
+          1167,
+          17,
+          886,
+          293,
+          1680,
+          306,
+          0.08
+        ],
+        [
+          79,
+          394,
+          940,
+          288,
+          591,
+          678,
+          0.08
+        ],
+        [
+          1149,
+          393,
+          985,
+          281,
+          1679,
+          670,
+          0.08
+        ]
+      ]
+    }
+  ],
+  "creatureCycles": {
+    "newOriginalPngs": 10,
+    "newAnimationFrames": 40,
+    "existingMechanicsChanged": false,
+    "schemaChanged": false,
+    "screenExact": false,
+    "sheets": {
+      "xeno_maginot": [
+        "cycle-maginot-left",
+        "cycle-maginot-right"
+      ],
+      "xeno_neverland": [
+        "cycle-neverland-left",
+        "cycle-neverland-right"
+      ],
+      "tick": [
+        "cycle-tick-left",
+        "cycle-tick-right"
+      ],
+      "facehugger": [
+        "cycle-leap-left",
+        "cycle-leap-right"
+      ],
+      "fly": [
+        "cycle-swell-left",
+        "cycle-swell-right"
+      ]
+    },
+    "scope": {
+      "xeno_maginot": "Marche du Maginot des deux côtés dans EN-07, EN-10, EN-18 et EN-20.",
+      "xeno_neverland": "Marche de Neverland des deux côtés dans EN-30.",
+      "tick": "Marche des deux côtés dans onze rencontres dont les conduits R50, R51, R54 et R55.",
+      "facehugger": "Préparation et bond des deux côtés dans les huit rencontres avec arc abaissé en conduit.",
+      "fly": "Gonflement et retour à la pose de repos dans les huit rencontres."
+    },
+    "manualCodexSheets": 18
+  },
+  "packaging": {
+    "javascriptModules": 29,
+    "totalPngs": 134,
+    "runtimeFiles": 165,
+    "portablePngBytesMatch": 134,
+    "portableBytes": 358345506,
+    "portableSha256": "71487a9c8abe202c635fa8ac74f88e50c4ab93f9db773f8d50585b3f7f851b61",
+    "portableFileUrlTested": false,
+    "portableScope": "Contrôle du document HTML, de la feuille de style, des 29 modules et des octets des 134 PNG embarqués."
+  },
+  "verification": {
+    "moduleTests": {
+      "command": "node --test --test-concurrency=1 modules/alien-earth/v12/tests/*.test.mjs",
+      "passed": 1299,
+      "failed": 0,
+      "skipped": 0
+    },
+    "chromium": {
+      "script": "scripts/qa-earth-cycles-pass14-20261213.py",
+      "scope": "Jeu source servi en HTTP local. Contrôles en deux séries. Les distances, sens et minuteries des 35 situations sont préparés dans 32 salles. La marche de la Tique en R05 est également observée sur l’horloge réelle. La présence de décors au premier plan peut masquer des parties du corps.",
+      "samples": [
+        {
+          "room": "R07",
+          "mode": "patrol",
+          "side": 1,
+          "sheet": "cycle-maginot-right",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R10",
+          "mode": "investigate",
+          "side": -1,
+          "sheet": "cycle-maginot-left",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R18",
+          "mode": "hunt",
+          "side": 1,
+          "sheet": "cycle-maginot-right",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R20",
+          "mode": "patrol",
+          "side": -1,
+          "sheet": "cycle-maginot-left",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R30",
+          "mode": "patrol",
+          "side": 1,
+          "sheet": "cycle-neverland-right",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R30",
+          "mode": "investigate",
+          "side": -1,
+          "sheet": "cycle-neverland-left",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R05",
+          "mode": "patrol",
+          "side": 1,
+          "sheet": "cycle-tick-right",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R06",
+          "mode": "investigate",
+          "side": -1,
+          "sheet": "cycle-tick-left",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R13",
+          "mode": "hunt",
+          "side": 1,
+          "sheet": "cycle-tick-right",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R28",
+          "mode": "patrol",
+          "side": -1,
+          "sheet": "cycle-tick-left",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R35",
+          "mode": "investigate",
+          "side": 1,
+          "sheet": "cycle-tick-right",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R39",
+          "mode": "hunt",
+          "side": -1,
+          "sheet": "cycle-tick-left",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R46",
+          "mode": "patrol",
+          "side": 1,
+          "sheet": "cycle-tick-right",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R50",
+          "mode": "investigate",
+          "side": -1,
+          "sheet": "cycle-tick-left",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R51",
+          "mode": "hunt",
+          "side": 1,
+          "sheet": "cycle-tick-right",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R54",
+          "mode": "patrol",
+          "side": -1,
+          "sheet": "cycle-tick-left",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R55",
+          "mode": "investigate",
+          "side": 1,
+          "sheet": "cycle-tick-right",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R08",
+          "mode": "strike",
+          "side": 1,
+          "sheet": "cycle-leap-right",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R09",
+          "mode": "strike",
+          "side": -1,
+          "sheet": "cycle-leap-left",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R24",
+          "mode": "strike",
+          "side": 1,
+          "sheet": "cycle-leap-right",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R25",
+          "mode": "strike",
+          "side": -1,
+          "sheet": "cycle-leap-left",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R36",
+          "mode": "strike",
+          "side": 1,
+          "sheet": "cycle-leap-right",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R52",
+          "mode": "strike",
+          "side": -1,
+          "sheet": "cycle-leap-left",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R53",
+          "mode": "strike",
+          "side": 1,
+          "sheet": "cycle-leap-right",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R56",
+          "mode": "strike",
+          "side": -1,
+          "sheet": "cycle-leap-left",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R12",
+          "mode": "windup",
+          "side": 1,
+          "sheet": "cycle-swell-right",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R14",
+          "mode": "windup",
+          "side": -1,
+          "sheet": "cycle-swell-left",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R19",
+          "mode": "windup",
+          "side": 1,
+          "sheet": "cycle-swell-right",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R23",
+          "mode": "windup",
+          "side": -1,
+          "sheet": "cycle-swell-left",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R29",
+          "mode": "windup",
+          "side": 1,
+          "sheet": "cycle-swell-right",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R38",
+          "mode": "windup",
+          "side": -1,
+          "sheet": "cycle-swell-left",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R42",
+          "mode": "windup",
+          "side": 1,
+          "sheet": "cycle-swell-right",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R44",
+          "mode": "windup",
+          "side": -1,
+          "sheet": "cycle-swell-left",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R12",
+          "mode": "cooldown",
+          "side": 1,
+          "sheet": "cycle-swell-right",
+          "order": [
+            3,
+            2,
+            1,
+            0
+          ]
+        },
+        {
+          "room": "R14",
+          "mode": "cooldown",
+          "side": -1,
+          "sheet": "cycle-swell-left",
+          "order": [
+            3,
+            2,
+            1,
+            0
+          ]
+        }
+      ],
+      "liveClock": {
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "seconds": 0.5664999999999963
+      },
+      "fallback": true,
+      "reducedMotion": true,
+      "errors": []
+    },
+    "codex": {
+      "cards": [
+        {
+          "language": "fr",
+          "width": 1280,
+          "kind": "xeno_maginot",
+          "sheets": [
+            "cycle-maginot-left",
+            "cycle-maginot-right"
+          ]
+        },
+        {
+          "language": "fr",
+          "width": 1280,
+          "kind": "xeno_neverland",
+          "sheets": [
+            "cycle-neverland-left",
+            "cycle-neverland-right"
+          ]
+        },
+        {
+          "language": "fr",
+          "width": 1280,
+          "kind": "facehugger",
+          "sheets": [
+            "cycle-crawl-left",
+            "cycle-crawl-right",
+            "cycle-leap-left",
+            "cycle-leap-right"
+          ]
+        },
+        {
+          "language": "fr",
+          "width": 1280,
+          "kind": "tick",
+          "sheets": [
+            "cycle-tick-left",
+            "cycle-tick-right"
+          ]
+        },
+        {
+          "language": "fr",
+          "width": 1280,
+          "kind": "fly",
+          "sheets": [
+            "cycle-flight-left",
+            "cycle-flight-right",
+            "cycle-swell-left",
+            "cycle-swell-right"
+          ]
+        },
+        {
+          "language": "fr",
+          "width": 1280,
+          "kind": "eye_caged",
+          "sheets": [
+            "cycle-observation"
+          ]
+        },
+        {
+          "language": "fr",
+          "width": 1280,
+          "kind": "eye_host",
+          "sheets": [
+            "cycle-host-left",
+            "cycle-host-right"
+          ]
+        },
+        {
+          "language": "fr",
+          "width": 1280,
+          "kind": "orchid",
+          "sheets": [
+            "cycle-bloom"
+          ]
+        },
+        {
+          "language": "en",
+          "width": 390,
+          "kind": "xeno_maginot",
+          "sheets": [
+            "cycle-maginot-left",
+            "cycle-maginot-right"
+          ]
+        },
+        {
+          "language": "en",
+          "width": 390,
+          "kind": "xeno_neverland",
+          "sheets": [
+            "cycle-neverland-left",
+            "cycle-neverland-right"
+          ]
+        },
+        {
+          "language": "en",
+          "width": 390,
+          "kind": "facehugger",
+          "sheets": [
+            "cycle-crawl-left",
+            "cycle-crawl-right",
+            "cycle-leap-left",
+            "cycle-leap-right"
+          ]
+        },
+        {
+          "language": "en",
+          "width": 390,
+          "kind": "tick",
+          "sheets": [
+            "cycle-tick-left",
+            "cycle-tick-right"
+          ]
+        },
+        {
+          "language": "en",
+          "width": 390,
+          "kind": "fly",
+          "sheets": [
+            "cycle-flight-left",
+            "cycle-flight-right",
+            "cycle-swell-left",
+            "cycle-swell-right"
+          ]
+        },
+        {
+          "language": "en",
+          "width": 390,
+          "kind": "eye_caged",
+          "sheets": [
+            "cycle-observation"
+          ]
+        },
+        {
+          "language": "en",
+          "width": 390,
+          "kind": "eye_host",
+          "sheets": [
+            "cycle-host-left",
+            "cycle-host-right"
+          ]
+        },
+        {
+          "language": "en",
+          "width": 390,
+          "kind": "orchid",
+          "sheets": [
+            "cycle-bloom"
+          ]
+        }
+      ],
+      "manualStepSequence": [
+        3,
+        0,
+        1,
+        2,
+        3
+      ],
+      "indexesStartAt": 0,
+      "posesPerLanguage": 72,
+      "stillImageFallback": true,
+      "errors": []
+    }
+  },
+  "preservation": {
+    "engineByteIdentical": true,
+    "dataByteIdentical": true,
+    "storageByteIdentical": true,
+    "previousPngsPreserved": 124
+  },
+  "remaining": {
+    "animationDetails": {
+      "facehugger": "Les quatre poses de bond sont adaptées au jeu. Les raccords en profondeur et la cadence filmée restent à vérifier.",
+      "fly": "Le gonflement est dessiné des deux côtés. Couleurs et détail de la projection restent à documenter.",
+      "orchid": "Vues arrière et latérales, détails et chronométrage des phases filmées.",
+      "eye_caged": "Respiration, variations de tête et conformité filmée de l’hôte ovin.",
+      "eye_host": "Changement d’hôte, transitions entre marche et arrêt et conformité filmée.",
+      "xeno_maginot": "Transitions entre la marche, la charge et la récupération. Angles de profondeur à documenter.",
+      "xeno_neverland": "Pose d’écoute, charge et transitions. Exactitude des teintes et des proportions à contrôler.",
+      "tick": "Respiration et séquences immobiles. Taille et phases de croissance à vérifier."
+    },
+    "sourceLimit": "Les 18 planches couvrent huit profils, avec au moins un mouvement par profil. Les angles de caméra, les transitions et les durées ne bénéficient pas de validation image par image. Le portrait de Sullivan reste provisoire.",
+    "screenExactCertification": false
+  }
+}

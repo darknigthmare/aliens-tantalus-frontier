@@ -19,7 +19,7 @@ const assets = new Map(manifest.assets.map(a => [a.id, a]));
 const rooms = Object.values(ROOMS);
 
 test('Mer · 22 floor families, 50 room matches and 13 newly preserved PNGs', () => {
-  assert.equal(manifest.counts.pngFiles, 193);
+  assert.equal(manifest.priorEdition0_10_11Integrity.uniquePng, 193);
   assert.equal(generation.assets.length, 13);
   const covered = new Set();
   for (const row of generation.assets) {
@@ -115,7 +115,7 @@ test('Mer · silhouette measurements preserve the 56 reference PNGs and all hist
     assert.equal(row.projectWorldHeight, asset.metadata.worldHeight);
     assert.ok(bible.entries.find(e => e.id === id).visual.baselineAssetIds.includes(row.assetId));
   }
-  const ledger = bible.currentWorkLedger;
+  const ledger = bible.editionHistory.find(e => e.version === '0.10.11').currentWorkLedger;
   const previous = bible.editionHistory.find(e => e.version === '0.10.10').currentWorkLedger;
   assert.equal(ledger.items.length, 576);
   assert.deepEqual(ledger.items.map(w => w.id), previous.items.map(w => w.id));

@@ -9,7 +9,7 @@
   const content = doc.getElementById('panelContent'), panel = doc.getElementById('panel');
   if (!content || !panel) return;
   const pack = root.SoSArtPack.assets;
-  const safeSource = /^sprites\/(equipment|weapons)\/[a-z0-9-]+\.png$/;
+  const safeSource = /^sprites\/(equipment|weapons|decor|planets|characters|stretchers|parasites)\/[a-z0-9-]+\.png$/;
   const element = (tag, className, text) => {
     const el = doc.createElement(tag);
     if (className) el.className = className;
@@ -57,6 +57,185 @@
     'rock-breach': 'Brèche', stairwell: 'Escalier', 'crawl-opening': 'Conduit',
   };
   const faces = { left: 'à gauche', right: 'à droite', front: 'au premier plan', back: 'au fond' };
+  const accessDetails = {
+    'exterior-path': 'Suivez le balisage au bord du terrain.',
+    transit: 'Le voyage médical sépare deux lieux éloignés.',
+    'urban-transit': 'Le tram dessert deux stations distinctes à Chicago.',
+    interlude: 'Changement de lieu et de moment après la visite.',
+    boarding: 'Rejoignez la navette pour quitter le secteur.',
+    'boarding-ramp': 'Le plan incliné relie la piste à la soute.',
+    'building-entrance': 'Le seuil sépare la piste de l’intérieur.',
+    bulkhead: 'Rejoignez le montant de la baie métallique.',
+    'lift-cage': 'Le trajet en cage relie deux niveaux du puits.',
+    'rock-breach': 'Suivez la faille dans la roche.',
+    stairwell: 'Les marches relient deux paliers.',
+    'crawl-opening': 'Cherchez l’ouverture basse au pied de la paroi.',
+  };
+  const passages = {
+    'link-02': ['decor', 'carlyle', 'Évacuation sanitaire · Carlyle'],
+    'link-03': ['planets', 'earth-orbital', 'Retour sur Terre · Chicago'],
+    'link-04': ['decor', 'tram', 'Tram · Chicago'],
+    'link-06': ['decor', 'contractual', 'Départ à bord du transport'],
+    'link-10': ['decor', 'dropship', 'Descente vers New Galveston'],
+    'link-43': ['decor', 'contractual', 'Retour au transport'],
+  };
+  function passageCard(game, door, target, back, card) {
+    const { type, mount } = door.portal;
+    const known = game.state.visited.includes(target.id);
+    const arrival = back?.portal.mount || (target.arrivalAnchors.some(a => a.pair === door.pair) ? 'arrival' : '');
+    const details = element('details', 'sos-passage');
+    details.dataset.type = type;
+    details.dataset.departure = mount;
+    details.dataset.arrival = arrival;
+    details.append(element('summary', '', 'Voir le passage'), element('p', '', accessDetails[type]));
+    if (back) {
+      details.append(element('p', '', known
+        ? 'Accès en sens inverse · ' + accessNames[back.portal.type] + ' ' + faces[arrival]
+        : 'Repère de retour disponible après la première visite.'));
+    } else if (arrival) {
+      details.append(element('p', '', 'À l’arrivée, le point de dépose ne permet pas de revenir.'));
+    }
+    const vehicle = passages[door.pair];
+    if (vehicle && known) {
+      illustrate(details, vehicle[0], vehicle[1]);
+      details.append(element('p', 'sos-transfer-name', vehicle[2]));
+    }
+    card.insertBefore(details, card.lastElementChild);
+  }
+
+  // The crossing log is reconstructed from recorded visits. No extra save
+  // fields, teleports or invented return links for one-way arrivals.
+  function crossingLog(game, section) {
+    const visited = game.state.visited;
+    const route = element('details', 'sos-crossings');
+    const list = element('div', 'sos-crossing-list');
+    const seen = new Set();
+    for (const id of visited) {
+      const room = root.SoSCore.ROOMS[id];
+      for (const door of room.doors) {
+        const info = passages[door.pair];
+        const target = root.SoSCore.ROOMS[door.to];
+        if (!info || seen.has(door.pair) || !visited.includes(door.to)) continue;
+        seen.add(door.pair);
+        const item = element('article');
+        item.dataset.crossing = door.pair;
+        illustrate(item, info[0], info[1]);
+        item.append(element('h4', '', info[2]), element('p', '',
+          room.name + (target.doors.some(d => d.pair === door.pair) ? ' ↔ ' : ' → ') + target.name));
+        list.append(item);
+      }
+    }
+    if (seen.size) {
+      route.append(element('summary', '', 'Carnet de voyage · ' + seen.size), list);
+      section.append(route);
+    }
+  }
+
+  // Offer only destinations that the native route picker already reveals.
+  function shortcuts(game, picker, destinations) {
+    const menu = element('div', 'sos-quick-routes');
+    const add = (title, room) => {
+      if (!room || !destinations.has(room) || room === game.room.id) return;
+      const button = element('button', '', title);
+      button.type = 'button';
+      button.dataset.preview = room;
+      button.addEventListener('click', () => {
+        picker.value = room;
+        picker.dispatchEvent(new Event('change', { bubbles: true }));
+        picker.focus();
+      });
+      menu.append(button);
+    };
+    add('Vers l’objectif', game.current?.room);
+    const candidates = game.state.visited.filter(id => id !== game.room.id && destinations.has(id));
+    const route = id => game.routeTo(id);
+    const supply = candidates.filter(id => root.SoSCore.ROOMS[id].supply && !game.state.roomStates[id]?.supplyUsed)
+      .map(id => ({ id, path: route(id) })).filter(d => d.path?.length && !game.routeBarrier(d.path))
+      .sort((a, b) => a.path.length - b.path.length)[0];
+    add('Ravitaillement le plus proche', supply?.id);
+    if (menu.childElementCount) picker.closest('.routePicker').before(menu);
+  }
+
+  const reports = [
+    ['silas', 'Nigel Silas', 'Archéologie', 'Les recherches sur les vestiges précèdent l’expédition. Voir le dossier de Silas.', s => s.archives.includes('dossier-silas')],
+    ['muller', 'Muller', 'Équipe de la remontée', 'Mercenaire associé à la remontée. Le récit de son parcours reste incomplet.', s => s.flags.hosts_secured],
+    ['dave', 'Dave', 'Équipe de la remontée', 'Mercenaire associé à la remontée. Son dernier emplacement reste inconnu.', s => s.flags.hosts_secured],
+    ['pritchett', 'Pritchett', 'Pilotage de la navette', 'Le dossier mentionne la mort du pilote. Les circonstances restent à établir.', s => s.flags.live_capture],
+  ];
+  function personnel(game) {
+    const search = doc.getElementById('codexSearch');
+    if (!search || !content.contains(search) || search.dataset.personnel) return;
+    search.dataset.personnel = 'ready';
+    const grid = element('div', 'sos-personnel');
+    for (const [id, name, role, note, unlocked] of reports) {
+      if (!unlocked(game.state)) continue;
+      const item = element('article');
+      item.dataset.profile = id;
+      illustrate(item, 'characters', id);
+      item.append(element('small', '', 'Archives · ' + role), element('h4', '', name), element('p', '', note));
+      grid.append(item);
+    }
+    if (!grid.childElementCount) return;
+    const filter = () => {
+      for (const item of grid.children) item.hidden = !item.textContent.toLocaleLowerCase('fr').includes(search.value.trim().toLocaleLowerCase('fr'));
+      const list = doc.getElementById('dossierList');
+      const empty = list?.querySelector(':scope > p:only-child');
+      if (empty) empty.hidden = !!grid.querySelector('article:not([hidden])');
+    };
+    doc.getElementById('dossierList').before(grid);
+    search.addEventListener('input', filter);
+    filter();
+  }
+
+  function patients(game) {
+    const group = content.querySelector('.escortPatients');
+    const rescue = game.state.rescue;
+    if (!group || group.dataset.patients || !rescue.actors.length || !(rescue.active || rescue.aboard)) return;
+    group.dataset.patients = 'ready';
+    const records = element('div', 'sos-transfer-patients');
+    for (const patient of rescue.actors) {
+      const id = patient.id, kind = id === 'adams' ? 'royal' : 'normal';
+      const host = pack.stretchers?.[id], parasite = pack.parasites?.[kind];
+      if (!host?.faceAnchor || !parasite?.pivot) continue;
+      const record = element('article');
+      record.dataset.patient = id;
+      const caption = game.state.flags.specimens_delivered ? 'Transfert confirmé' : rescue.aboard ? 'Arrimage confirmé'
+        : patient.status === 'aboard' ? 'Arrimé' : 'En convoi';
+      const title = element('h4', '', patient.name + ' · ' + caption);
+      const stack = element('span', 'sos-carrier');
+      const layer = element('span', 'sos-parasite');
+      const portrait = element('span', 'sos-identity');
+      illustrate(portrait, 'characters', id);
+      illustrate(stack, 'stretchers', id);
+      illustrate(layer, 'parasites', kind);
+      // Match the world renderer: natural source pixels, the face anchor
+      // and the existing height ratio, exactly once at any display width.
+      const ratio = parasite.worldHeight / host.worldHeight * host.crop[3] / parasite.crop[3];
+      stack.style.aspectRatio = host.width + '/' + host.height;
+      layer.style.width = 100 * parasite.width * ratio / host.width + '%';
+      layer.style.left = 100 * (host.faceAnchor[0] - parasite.pivot[0] * ratio) / host.width + '%';
+      layer.style.top = 100 * (host.faceAnchor[1] - parasite.pivot[1] * ratio) / host.height + '%';
+      stack.append(layer);
+      record.append(title, portrait, stack, element('small', '', 'Parasite toujours attaché · ' + (kind === 'royal' ? 'forme royale' : 'forme commune')));
+      records.append(record);
+    }
+    group.after(records);
+  }
+
+  function sensors(game) {
+    if (!doc.getElementById('sensorBackWheel') || !game.state.flags.equipped) return;
+    const grid = content.querySelector('.sensorGrid');
+    if (!grid || grid.dataset.illustrated) return;
+    const reports = game.sensorReports();
+    for (const card of grid.querySelectorAll('[data-sensor-card]')) {
+      const sensor = reports.find(s => s.id === card.dataset.sensorCard);
+      if (!sensor) continue;
+      const active = sensor.powered && sensor.room && sensor.charge > 0;
+      illustrate(card, 'equipment', active ? 'sensor' : 'sensor-off');
+    }
+    grid.dataset.illustrated = 'ready';
+  }
+
   function previewRoute(game, picker, destinations) {
     const preview = element('section', 'sos-journey');
     preview.id = 'sos-journey';
@@ -115,6 +294,8 @@
     const list = element('div', 'sos-exit-list');
     const destinations = new Map(Array.from(picker.options, opt => [opt.value, opt.textContent]));
     previewRoute(game, picker, destinations);
+    shortcuts(game, picker, destinations);
+    crossingLog(game, section);
     for (const door of [...game.room.doors].sort((a, b) => a.x - b.x)) {
       const target = root.SoSCore.ROOMS[door.to];
       if (!target || !destinations.has(door.to)) continue;
@@ -141,6 +322,7 @@
         element('h4', '', label), element('p', '', movement),
         element('p', 'sos-exit-status', physical.open ?
           (game.state.rescue.active ? 'Ouvert · brancards réunis' : 'Ouvert') : physical.reason), mark);
+      passageCard(game, door, target, back, card);
       list.append(card);
     }
     section.append(list);
@@ -150,6 +332,9 @@
   function decorate(game) {
     if (!panel.classList.contains('open')) return;
     showExits(game);
+    personnel(game);
+    patients(game);
+    sensors(game);
     const values = describe(game);
     if (!values) return;
     const kit = doc.getElementById('useKit'), filter = doc.getElementById('useFilter');
@@ -178,6 +363,15 @@
           const card = element('article', 'sos-tool'); card.dataset.tool = id;
           illustrate(card, 'equipment', id);
           card.append(element('h4', '', name), element('p', 'sos-tool-status'), element('p', 'sos-tool-description', description));
+          grid.append(card);
+        }
+        if (game.state.flags.equipped) {
+          const card = element('article', 'sos-tool');
+          card.dataset.stock = 'decoys';
+          card.dataset.available = String(game.p.decoys > 0);
+          if (game.p.decoys > 0) illustrate(card, 'equipment', 'decoy');
+          card.append(element('h4', '', 'Leurres'), element('p', 'sos-tool-status',
+            game.p.decoys > 0 ? 'En réserve · ' + game.p.decoys : 'Réserve vide'));
           grid.append(card);
         }
         content.append(tools);

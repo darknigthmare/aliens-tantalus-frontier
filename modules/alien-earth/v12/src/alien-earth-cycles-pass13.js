@@ -1,7 +1,7 @@
 // Original RGBA sheets. Each tuple is [x,y,w,h,pivotX,pivotY,unitsPerPixel]
 // in native source pixels. The four poses use their own foot, wing or stem
 // anchor. All world-space transforms preserve aspect ratio and handedness.
-function earthCycleSheetV13(id,width,height,box,frames){
+export function earthCycleSheetV13(id,width,height,box,frames){
   return Object.freeze({id,path:'assets/raster-v12/'+id+'.png',width,height,kind:'cycle',exact:false,
     bounds:Object.freeze(box),source:Object.freeze([0,0,width,height]),pivot:Object.freeze([width/2,height]),
     frames:Object.freeze(frames.map(frame=>Object.freeze(frame)))});
@@ -59,7 +59,7 @@ export const EARTH_CYCLE_SHEETS_V13=Object.freeze({
 
 // Only these geometry and phase combinations have source art. The gait clock
 // belongs to the renderer. Saves and the simulation never receive frame data.
-const cycleMembersV13=Object.freeze({
+export const cycleMembersV13=Object.freeze({
   facehugger:Object.freeze(['EN-08','EN-09','EN-24','EN-25','EN-36','R52-facehugger-v7','R53-facehugger-v7','R56-facehugger-v7']),
   fly:Object.freeze(['EN-12','EN-14','EN-19','EN-23','EN-29','EN-38','EN-42','EN-44']),
   orchid:Object.freeze(['EN-26','EN-45']),
@@ -69,7 +69,7 @@ const cycleMembersV13=Object.freeze({
 
 export function earthCycleMotionV13(tracks,enemy,seconds){
   if(!Number.isFinite(seconds)||seconds<0)return null;
-  if(!['facehugger','eye_host'].includes(enemy.kind))return {seconds,distance:0};
+  if(!['facehugger','eye_host','xeno_maginot','xeno_neverland','tick'].includes(enemy.kind))return {seconds,distance:0};
   const previous=tracks.get(enemy),{x,z}=enemy;
   let distance=0;
   if(previous&&seconds>=previous.seconds&&seconds-previous.seconds<.3){

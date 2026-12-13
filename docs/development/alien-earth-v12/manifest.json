@@ -4,9 +4,9 @@
   "dlc": "Alien: Earth",
   "edition": "V12 — intégration et sprites",
   "date": "2026-12-13",
-  "status": "pass13-creature-cycles",
-  "completedImages": 124,
-  "generatedBytesTotal": 251243174,
+  "status": "pass14-creature-cycles",
+  "completedImages": 134,
+  "generatedBytesTotal": 267770124,
   "originalGenerationBytesPreserved": true,
   "runtimeSourceIncluded": true,
   "productionDeployment": false,
@@ -4700,7 +4700,7 @@
       "sourcePixelsModifiedAfterGeneration": false,
       "runtimeHookState": "implemented-in-this-checkout",
       "visualValidation": "PASS13_20261213.json",
-      "useSurface": "world",
+      "useSurface": "world-and-codex",
       "renderer": "drawEarthCycleV13",
       "sourceLimit": "Cycle adapté à partir du projet. Une étude dessinée de quatre poses ne certifie ni la cadence ni le détail filmé."
     },
@@ -4791,14 +4791,14 @@
         "earth-pass13-facehugger-left"
       ],
       "sourceClass": "project-supplied-sprite",
-      "scope": "Marche et bond des cinq rencontres principales et des trois conduits, des deux côtés.",
+      "scope": "Marche des cinq rencontres principales et des trois conduits. Secours visuel pendant le bond si la planche dédiée manque.",
       "screenExact": false,
       "animationFrames": 4,
       "alphaBoundsMeasurement": "Alpha >= 128. XYWH. Chaque vue possède son ancrage dans le PNG original.",
       "sourcePixelsModifiedAfterGeneration": false,
       "runtimeHookState": "implemented-in-this-checkout",
       "visualValidation": "PASS13_20261213.json",
-      "useSurface": "world",
+      "useSurface": "world-and-codex",
       "renderer": "drawEarthCycleV13",
       "sourceLimit": "Cycle adapté à partir du projet. Une étude dessinée de quatre poses ne certifie ni la cadence ni le détail filmé."
     },
@@ -4889,14 +4889,14 @@
         "earth-pass13-facehugger-rest"
       ],
       "sourceClass": "project-supplied-sprite",
-      "scope": "Marche et bond des cinq rencontres principales et des trois conduits, des deux côtés.",
+      "scope": "Marche des cinq rencontres principales et des trois conduits. Secours visuel pendant le bond si la planche dédiée manque.",
       "screenExact": false,
       "animationFrames": 4,
       "alphaBoundsMeasurement": "Alpha >= 128. XYWH. Chaque vue possède son ancrage dans le PNG original.",
       "sourcePixelsModifiedAfterGeneration": false,
       "runtimeHookState": "implemented-in-this-checkout",
       "visualValidation": "PASS13_20261213.json",
-      "useSurface": "world",
+      "useSurface": "world-and-codex",
       "renderer": "drawEarthCycleV13",
       "sourceLimit": "Cycle adapté à partir du projet. Une étude dessinée de quatre poses ne certifie ni la cadence ni le détail filmé."
     },
@@ -4994,7 +4994,7 @@
       "sourcePixelsModifiedAfterGeneration": false,
       "runtimeHookState": "implemented-in-this-checkout",
       "visualValidation": "PASS13_20261213.json",
-      "useSurface": "world",
+      "useSurface": "world-and-codex",
       "renderer": "drawEarthCycleV13",
       "sourceLimit": "Cycle adapté à partir du projet. Une étude dessinée de quatre poses ne certifie ni la cadence ni le détail filmé."
     },
@@ -5092,7 +5092,7 @@
       "sourcePixelsModifiedAfterGeneration": false,
       "runtimeHookState": "implemented-in-this-checkout",
       "visualValidation": "PASS13_20261213.json",
-      "useSurface": "world",
+      "useSurface": "world-and-codex",
       "renderer": "drawEarthCycleV13",
       "sourceLimit": "Cycle adapté à partir du projet. Une étude dessinée de quatre poses ne certifie ni la cadence ni le détail filmé."
     },
@@ -5190,7 +5190,7 @@
       "sourcePixelsModifiedAfterGeneration": false,
       "runtimeHookState": "implemented-in-this-checkout",
       "visualValidation": "PASS13_20261213.json",
-      "useSurface": "world",
+      "useSurface": "world-and-codex",
       "renderer": "drawEarthCycleV13",
       "sourceLimit": "Cycle adapté à partir du projet. Une étude dessinée de quatre poses ne certifie ni la cadence ni le détail filmé."
     },
@@ -5288,7 +5288,7 @@
       "sourcePixelsModifiedAfterGeneration": false,
       "runtimeHookState": "implemented-in-this-checkout",
       "visualValidation": "PASS13_20261213.json",
-      "useSurface": "world",
+      "useSurface": "world-and-codex",
       "renderer": "drawEarthCycleV13",
       "sourceLimit": "Cycle adapté à partir du projet. Une étude dessinée de quatre poses ne certifie ni la cadence ni le détail filmé."
     },
@@ -5386,7 +5386,987 @@
       "sourcePixelsModifiedAfterGeneration": false,
       "runtimeHookState": "implemented-in-this-checkout",
       "visualValidation": "PASS13_20261213.json",
-      "useSurface": "world",
+      "useSurface": "world-and-codex",
+      "renderer": "drawEarthCycleV13",
+      "sourceLimit": "Cycle adapté à partir du projet. Une étude dessinée de quatre poses ne certifie ni la cadence ni le détail filmé."
+    },
+    {
+      "id": "cycle-leap-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-leap-left.png",
+      "bytes": 1263322,
+      "width": 1774,
+      "height": 887,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "ea3a4214fc3265ecd48ad323c0eec58829bc10683513bec6607f9553d6b2deb2",
+      "gitBlobSha": "7b02c45a1e4bef31538945066161ee77ccce4a5d",
+      "label": "Facehugger · bond à gauche",
+      "kind": "cycle",
+      "creature": "facehugger",
+      "alpha128XYWH": [
+        20,
+        38,
+        1724,
+        802
+      ],
+      "frameAlpha128XYWH": [
+        [
+          225,
+          136,
+          565,
+          235
+        ],
+        [
+          939,
+          38,
+          761,
+          333
+        ],
+        [
+          20,
+          532,
+          851,
+          247
+        ],
+        [
+          1004,
+          471,
+          740,
+          369
+        ]
+      ],
+      "frames": [
+        [
+          221,
+          132,
+          573,
+          243,
+          421,
+          371,
+          0.13
+        ],
+        [
+          935,
+          34,
+          769,
+          341,
+          1271,
+          371,
+          0.13
+        ],
+        [
+          16,
+          528,
+          859,
+          255,
+          355,
+          779,
+          0.13
+        ],
+        [
+          1000,
+          467,
+          748,
+          377,
+          1260,
+          840,
+          0.13
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass14-cycle-crawl-left"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Préparation et bond des deux côtés dans les huit rencontres avec arc abaissé en conduit.",
+      "screenExact": false,
+      "animationFrames": 4,
+      "alphaBoundsMeasurement": "Alpha >= 128. XYWH. Chaque vue possède son ancrage dans le PNG original.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS14_20261213.json",
+      "useSurface": "world-and-codex",
+      "renderer": "drawEarthCycleV13",
+      "sourceLimit": "Cycle adapté à partir du projet. Une étude dessinée de quatre poses ne certifie ni la cadence ni le détail filmé."
+    },
+    {
+      "id": "cycle-leap-right",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-leap-right.png",
+      "bytes": 1131161,
+      "width": 1774,
+      "height": 887,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "0ab2d24f3e70fd9f2238d3453175d4facf8da54c3aa920bc525d0e71f367e12c",
+      "gitBlobSha": "abfd2ace0c06d8d21643a442b88f251334741ad4",
+      "label": "Facehugger · bond à droite",
+      "kind": "cycle",
+      "creature": "facehugger",
+      "alpha128XYWH": [
+        29,
+        24,
+        1698,
+        824
+      ],
+      "frameAlpha128XYWH": [
+        [
+          116,
+          131,
+          557,
+          260
+        ],
+        [
+          929,
+          24,
+          786,
+          369
+        ],
+        [
+          29,
+          481,
+          841,
+          302
+        ],
+        [
+          918,
+          498,
+          809,
+          350
+        ]
+      ],
+      "frames": [
+        [
+          112,
+          127,
+          565,
+          268,
+          467,
+          391,
+          0.13
+        ],
+        [
+          925,
+          20,
+          794,
+          377,
+          1340,
+          393,
+          0.13
+        ],
+        [
+          25,
+          477,
+          849,
+          310,
+          478,
+          783,
+          0.13
+        ],
+        [
+          914,
+          494,
+          817,
+          358,
+          1356,
+          848,
+          0.13
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass14-cycle-crawl-right"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Préparation et bond des deux côtés dans les huit rencontres avec arc abaissé en conduit.",
+      "screenExact": false,
+      "animationFrames": 4,
+      "alphaBoundsMeasurement": "Alpha >= 128. XYWH. Chaque vue possède son ancrage dans le PNG original.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS14_20261213.json",
+      "useSurface": "world-and-codex",
+      "renderer": "drawEarthCycleV13",
+      "sourceLimit": "Cycle adapté à partir du projet. Une étude dessinée de quatre poses ne certifie ni la cadence ni le détail filmé."
+    },
+    {
+      "id": "cycle-maginot-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-maginot-left.png",
+      "bytes": 1380343,
+      "width": 1448,
+      "height": 1086,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "b2dcd8fc0d46b1841ecc0a309a5f9d85669a663e71ede34a2784501b74177857",
+      "gitBlobSha": "61356473fbcfb53c2984fccf03f0935629169b24",
+      "label": "Maginot · marche à gauche",
+      "kind": "cycle",
+      "creature": "xeno_maginot",
+      "alpha128XYWH": [
+        64,
+        34,
+        1341,
+        1013
+      ],
+      "frameAlpha128XYWH": [
+        [
+          64,
+          34,
+          617,
+          473
+        ],
+        [
+          786,
+          34,
+          619,
+          474
+        ],
+        [
+          77,
+          569,
+          610,
+          477
+        ],
+        [
+          785,
+          569,
+          615,
+          478
+        ]
+      ],
+      "frames": [
+        [
+          60,
+          30,
+          625,
+          481,
+          274,
+          507,
+          0.313
+        ],
+        [
+          782,
+          30,
+          627,
+          482,
+          975,
+          508,
+          0.313
+        ],
+        [
+          73,
+          565,
+          618,
+          485,
+          272,
+          1046,
+          0.313
+        ],
+        [
+          781,
+          565,
+          623,
+          486,
+          978,
+          1047,
+          0.313
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass14-field-xeno-maginot"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Marche du Maginot des deux côtés dans EN-07, EN-10, EN-18 et EN-20.",
+      "screenExact": false,
+      "animationFrames": 4,
+      "alphaBoundsMeasurement": "Alpha >= 128. XYWH. Chaque vue possède son ancrage dans le PNG original.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS14_20261213.json",
+      "useSurface": "world-and-codex",
+      "renderer": "drawEarthCycleV13",
+      "sourceLimit": "Cycle adapté à partir du projet. Une étude dessinée de quatre poses ne certifie ni la cadence ni le détail filmé."
+    },
+    {
+      "id": "cycle-maginot-right",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-maginot-right.png",
+      "bytes": 1854020,
+      "width": 1536,
+      "height": 1024,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "b80b9a0fd36849deafda6c3d7cfd202b09d7df938b679ff0c0310023cec8553d",
+      "gitBlobSha": "cf1c43da3fe193986cc7846ac14d5dc3a50a6c92",
+      "label": "Maginot · marche à droite",
+      "kind": "cycle",
+      "creature": "xeno_maginot",
+      "alpha128XYWH": [
+        71,
+        10,
+        1320,
+        968
+      ],
+      "frameAlpha128XYWH": [
+        [
+          71,
+          20,
+          580,
+          436
+        ],
+        [
+          866,
+          10,
+          522,
+          447
+        ],
+        [
+          76,
+          537,
+          585,
+          440
+        ],
+        [
+          839,
+          522,
+          552,
+          456
+        ]
+      ],
+      "frames": [
+        [
+          67,
+          16,
+          588,
+          444,
+          470,
+          456,
+          0.329
+        ],
+        [
+          862,
+          6,
+          530,
+          455,
+          1217,
+          457,
+          0.329
+        ],
+        [
+          72,
+          533,
+          593,
+          448,
+          473,
+          977,
+          0.329
+        ],
+        [
+          835,
+          518,
+          560,
+          464,
+          1213,
+          978,
+          0.329
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass14-field-xeno-maginot"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Marche du Maginot des deux côtés dans EN-07, EN-10, EN-18 et EN-20.",
+      "screenExact": false,
+      "animationFrames": 4,
+      "alphaBoundsMeasurement": "Alpha >= 128. XYWH. Chaque vue possède son ancrage dans le PNG original.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS14_20261213.json",
+      "useSurface": "world-and-codex",
+      "renderer": "drawEarthCycleV13",
+      "sourceLimit": "Cycle adapté à partir du projet. Une étude dessinée de quatre poses ne certifie ni la cadence ni le détail filmé."
+    },
+    {
+      "id": "cycle-neverland-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-neverland-left.png",
+      "bytes": 1399188,
+      "width": 1448,
+      "height": 1086,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "838e3f8b1a3cf62a1c58118ec7ad01cfc9e1803585233179af907311a6babad3",
+      "gitBlobSha": "1c72f9428db986f872aff943634fa497b9b6fadd",
+      "label": "Neverland · marche à gauche",
+      "kind": "cycle",
+      "creature": "xeno_neverland",
+      "alpha128XYWH": [
+        52,
+        36,
+        1353,
+        1020
+      ],
+      "frameAlpha128XYWH": [
+        [
+          70,
+          36,
+          614,
+          465
+        ],
+        [
+          799,
+          36,
+          606,
+          473
+        ],
+        [
+          52,
+          581,
+          636,
+          466
+        ],
+        [
+          783,
+          578,
+          622,
+          478
+        ]
+      ],
+      "frames": [
+        [
+          66,
+          32,
+          622,
+          473,
+          270,
+          501,
+          0.289
+        ],
+        [
+          795,
+          32,
+          614,
+          481,
+          974,
+          509,
+          0.289
+        ],
+        [
+          48,
+          577,
+          644,
+          474,
+          256,
+          1047,
+          0.289
+        ],
+        [
+          779,
+          574,
+          630,
+          486,
+          961,
+          1056,
+          0.289
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass14-field-xeno-neverland"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Marche de Neverland des deux côtés dans EN-30.",
+      "screenExact": false,
+      "animationFrames": 4,
+      "alphaBoundsMeasurement": "Alpha >= 128. XYWH. Chaque vue possède son ancrage dans le PNG original.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS14_20261213.json",
+      "useSurface": "world-and-codex",
+      "renderer": "drawEarthCycleV13",
+      "sourceLimit": "Cycle adapté à partir du projet. Une étude dessinée de quatre poses ne certifie ni la cadence ni le détail filmé."
+    },
+    {
+      "id": "cycle-neverland-right",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-neverland-right.png",
+      "bytes": 1893447,
+      "width": 1536,
+      "height": 1024,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "fc30fdbfa7e77fb950d7079f250c9f0db28944c77a15fa9989c41e1143c019e3",
+      "gitBlobSha": "f657821f4c68cd30009bc0682134566e4571fe81",
+      "label": "Neverland · marche à droite",
+      "kind": "cycle",
+      "creature": "xeno_neverland",
+      "alpha128XYWH": [
+        50,
+        20,
+        1362,
+        945
+      ],
+      "frameAlpha128XYWH": [
+        [
+          51,
+          43,
+          638,
+          408
+        ],
+        [
+          854,
+          20,
+          556,
+          433
+        ],
+        [
+          50,
+          545,
+          627,
+          419
+        ],
+        [
+          822,
+          533,
+          590,
+          432
+        ]
+      ],
+      "frames": [
+        [
+          47,
+          39,
+          646,
+          416,
+          487,
+          451,
+          0.317
+        ],
+        [
+          850,
+          16,
+          564,
+          441,
+          1221,
+          453,
+          0.317
+        ],
+        [
+          46,
+          541,
+          635,
+          427,
+          491,
+          964,
+          0.317
+        ],
+        [
+          818,
+          529,
+          598,
+          440,
+          1214,
+          965,
+          0.317
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass14-field-xeno-neverland"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Marche de Neverland des deux côtés dans EN-30.",
+      "screenExact": false,
+      "animationFrames": 4,
+      "alphaBoundsMeasurement": "Alpha >= 128. XYWH. Chaque vue possède son ancrage dans le PNG original.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS14_20261213.json",
+      "useSurface": "world-and-codex",
+      "renderer": "drawEarthCycleV13",
+      "sourceLimit": "Cycle adapté à partir du projet. Une étude dessinée de quatre poses ne certifie ni la cadence ni le détail filmé."
+    },
+    {
+      "id": "cycle-swell-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-swell-left.png",
+      "bytes": 1740566,
+      "width": 1774,
+      "height": 887,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "334a844ee43a4f88a57db76fdf34aff8b01246ab9f95a6f3ee7b1cfca4982aa9",
+      "gitBlobSha": "940aa8c690f11a6aa6e3c4b6fca5379d7ba206c6",
+      "label": "Mouche · gonflement à gauche",
+      "kind": "cycle",
+      "creature": "fly",
+      "alpha128XYWH": [
+        59,
+        13,
+        1672,
+        847
+      ],
+      "frameAlpha128XYWH": [
+        [
+          134,
+          13,
+          632,
+          410
+        ],
+        [
+          958,
+          101,
+          710,
+          307
+        ],
+        [
+          59,
+          455,
+          743,
+          405
+        ],
+        [
+          894,
+          494,
+          837,
+          366
+        ]
+      ],
+      "frames": [
+        [
+          130,
+          9,
+          640,
+          418,
+          380,
+          220,
+          0.144
+        ],
+        [
+          954,
+          97,
+          718,
+          315,
+          1260,
+          223,
+          0.144
+        ],
+        [
+          55,
+          451,
+          751,
+          413,
+          371,
+          661,
+          0.144
+        ],
+        [
+          890,
+          490,
+          845,
+          374,
+          1255,
+          660,
+          0.144
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass14-fly-left"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Gonflement et retour à la pose de repos dans les huit rencontres.",
+      "screenExact": false,
+      "animationFrames": 4,
+      "alphaBoundsMeasurement": "Alpha >= 128. XYWH. Chaque vue possède son ancrage dans le PNG original.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS14_20261213.json",
+      "useSurface": "world-and-codex",
+      "renderer": "drawEarthCycleV13",
+      "sourceLimit": "Cycle adapté à partir du projet. Une étude dessinée de quatre poses ne certifie ni la cadence ni le détail filmé."
+    },
+    {
+      "id": "cycle-swell-right",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-swell-right.png",
+      "bytes": 2246831,
+      "width": 1774,
+      "height": 887,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "0788e0dc275d9f6cb4876ee4f1bfa5da4394c95f16f3c3b0f4544e8079cae3d2",
+      "gitBlobSha": "743f87be3d94f8af2467f6cf6feec776175cdabb",
+      "label": "Mouche · gonflement à droite",
+      "kind": "cycle",
+      "creature": "fly",
+      "alpha128XYWH": [
+        88,
+        9,
+        1662,
+        848
+      ],
+      "frameAlpha128XYWH": [
+        [
+          110,
+          9,
+          671,
+          409
+        ],
+        [
+          982,
+          66,
+          755,
+          342
+        ],
+        [
+          88,
+          454,
+          713,
+          401
+        ],
+        [
+          934,
+          465,
+          816,
+          392
+        ]
+      ],
+      "frames": [
+        [
+          106,
+          5,
+          679,
+          417,
+          479,
+          191,
+          0.144
+        ],
+        [
+          978,
+          62,
+          763,
+          350,
+          1368,
+          192,
+          0.144
+        ],
+        [
+          84,
+          450,
+          721,
+          409,
+          478,
+          640,
+          0.144
+        ],
+        [
+          930,
+          461,
+          824,
+          400,
+          1367,
+          640,
+          0.144
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass14-fly-hover"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Gonflement et retour à la pose de repos dans les huit rencontres.",
+      "screenExact": false,
+      "animationFrames": 4,
+      "alphaBoundsMeasurement": "Alpha >= 128. XYWH. Chaque vue possède son ancrage dans le PNG original.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS14_20261213.json",
+      "useSurface": "world-and-codex",
+      "renderer": "drawEarthCycleV13",
+      "sourceLimit": "Cycle adapté à partir du projet. Une étude dessinée de quatre poses ne certifie ni la cadence ni le détail filmé."
+    },
+    {
+      "id": "cycle-tick-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-tick-left.png",
+      "bytes": 2075586,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "13616a8bcde63c6d973ebb1963830e26641090c1751579083c06846850430d12",
+      "gitBlobSha": "c60927d0341b1e941b19abfa056f38811388039b",
+      "label": "Tique · marche à gauche",
+      "kind": "cycle",
+      "creature": "tick",
+      "alpha128XYWH": [
+        41,
+        38,
+        2077,
+        640
+      ],
+      "frameAlpha128XYWH": [
+        [
+          41,
+          63,
+          989,
+          251
+        ],
+        [
+          1229,
+          38,
+          885,
+          280
+        ],
+        [
+          90,
+          406,
+          941,
+          263
+        ],
+        [
+          1154,
+          421,
+          964,
+          257
+        ]
+      ],
+      "frames": [
+        [
+          37,
+          59,
+          997,
+          259,
+          474,
+          314,
+          0.08
+        ],
+        [
+          1225,
+          34,
+          893,
+          288,
+          1560,
+          318,
+          0.08
+        ],
+        [
+          86,
+          402,
+          949,
+          271,
+          472,
+          669,
+          0.08
+        ],
+        [
+          1150,
+          417,
+          972,
+          265,
+          1558,
+          678,
+          0.08
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass14-species19-adult"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Marche des deux côtés dans onze rencontres dont les conduits R50, R51, R54 et R55.",
+      "screenExact": false,
+      "animationFrames": 4,
+      "alphaBoundsMeasurement": "Alpha >= 128. XYWH. Chaque vue possède son ancrage dans le PNG original.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS14_20261213.json",
+      "useSurface": "world-and-codex",
+      "renderer": "drawEarthCycleV13",
+      "sourceLimit": "Cycle adapté à partir du projet. Une étude dessinée de quatre poses ne certifie ni la cadence ni le détail filmé."
+    },
+    {
+      "id": "cycle-tick-right",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-tick-right.png",
+      "bytes": 1542486,
+      "width": 2172,
+      "height": 724,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "6a50fd964b9ef0bf006d90d6a25dac99be431e4d4b98478f0a94d0a0b03a9bfa",
+      "gitBlobSha": "d66795d352b6f63bd970912aed161c4368a8dcec",
+      "label": "Tique · marche à droite",
+      "kind": "cycle",
+      "creature": "tick",
+      "alpha128XYWH": [
+        56,
+        21,
+        2074,
+        657
+      ],
+      "frameAlpha128XYWH": [
+        [
+          56,
+          48,
+          1003,
+          264
+        ],
+        [
+          1171,
+          21,
+          878,
+          285
+        ],
+        [
+          83,
+          398,
+          932,
+          280
+        ],
+        [
+          1153,
+          397,
+          977,
+          273
+        ]
+      ],
+      "frames": [
+        [
+          52,
+          44,
+          1011,
+          272,
+          599,
+          312,
+          0.08
+        ],
+        [
+          1167,
+          17,
+          886,
+          293,
+          1680,
+          306,
+          0.08
+        ],
+        [
+          79,
+          394,
+          940,
+          288,
+          591,
+          678,
+          0.08
+        ],
+        [
+          1149,
+          393,
+          985,
+          281,
+          1679,
+          670,
+          0.08
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass14-species19-adult"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Marche des deux côtés dans onze rencontres dont les conduits R50, R51, R54 et R55.",
+      "screenExact": false,
+      "animationFrames": 4,
+      "alphaBoundsMeasurement": "Alpha >= 128. XYWH. Chaque vue possède son ancrage dans le PNG original.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS14_20261213.json",
+      "useSurface": "world-and-codex",
       "renderer": "drawEarthCycleV13",
       "sourceLimit": "Cycle adapté à partir du projet. Une étude dessinée de quatre poses ne certifie ni la cadence ni le détail filmé."
     }
@@ -5903,6 +6883,62 @@
       "path": "modules/alien-earth/v12/assets/raster-v12/orchid-open.png",
       "sha256": "0b6d3643e9756e339f896ebffbb773c024858c7c95e2a0bccafd056ec4d7fe9c",
       "sourceBaseCommit": "7ccd51b0d2272a255bdb2c9e5514a17f5617aff7"
+    },
+    {
+      "id": "earth-pass14-cycle-crawl-left",
+      "label": "Facehugger · gauche",
+      "kind": "PNG fourni par le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-crawl-left.png",
+      "sha256": "1ada10bfcbe2e7e2cb97b178e9fb48e2629478063f40c1e7d40b13b97718e81c",
+      "sourceBaseCommit": "94cb829c938c4e5ef81c62ca14fa2d7f96999aae"
+    },
+    {
+      "id": "earth-pass14-cycle-crawl-right",
+      "label": "Facehugger · droite",
+      "kind": "PNG fourni par le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-crawl-right.png",
+      "sha256": "dd56890d069e177b582e2b2c1935abda82b4c70df7097a08fdaccc7a2c9fe83e",
+      "sourceBaseCommit": "94cb829c938c4e5ef81c62ca14fa2d7f96999aae"
+    },
+    {
+      "id": "earth-pass14-field-xeno-maginot",
+      "label": "Maginot · spécimen sombre",
+      "kind": "PNG fourni par le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/field-xeno-maginot.png",
+      "sha256": "3a395ab1d6698f1072c70b3c9e1c3b7ad13bf871ffa3889c9f7021631476e3f7",
+      "sourceBaseCommit": "94cb829c938c4e5ef81c62ca14fa2d7f96999aae"
+    },
+    {
+      "id": "earth-pass14-field-xeno-neverland",
+      "label": "Neverland · spécimen clair",
+      "kind": "PNG fourni par le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/field-xeno-neverland.png",
+      "sha256": "07764c290db4a926a22fef5bf54f38d2ab2ef9dc24479ee8ee20658a186f94e9",
+      "sourceBaseCommit": "94cb829c938c4e5ef81c62ca14fa2d7f96999aae"
+    },
+    {
+      "id": "earth-pass14-fly-hover",
+      "label": "D. brachychaeta — pose de vol",
+      "kind": "PNG fourni par le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/fly-hover.png",
+      "sha256": "38acf32a831c11f3d2f64a825cf4b5fa28aa19ef1cde8c2d7f4a0b4f57150903",
+      "sourceBaseCommit": "94cb829c938c4e5ef81c62ca14fa2d7f96999aae"
+    },
+    {
+      "id": "earth-pass14-fly-left",
+      "label": "Mouche · profil gauche, ailes levées",
+      "kind": "PNG fourni par le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/fly-left.png",
+      "sha256": "9e0369874869aafe22263e66bc313a136cd58fcbea5e34d15a58b4c02d676e2d",
+      "sourceBaseCommit": "94cb829c938c4e5ef81c62ca14fa2d7f96999aae"
+    },
+    {
+      "id": "earth-pass14-species19-adult",
+      "label": "Species 19 — adulte",
+      "kind": "PNG fourni par le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/species19-adult.png",
+      "sha256": "92fb77ae25d3c52cc80f38ba45e4758d3d74cf86e708bfbf1e7984fdd444334c",
+      "sourceBaseCommit": "94cb829c938c4e5ef81c62ca14fa2d7f96999aae"
     }
   ],
   "originalModule": {
@@ -5924,9 +6960,9 @@
     }
   ],
   "verification": {
-    "pngSignature": "124 checked",
-    "pngIHDRDimensions": "124 checked",
-    "pngFormat": "54 RGBA8 and 70 RGB8",
+    "pngSignature": "134 checked",
+    "pngIHDRDimensions": "134 checked",
+    "pngFormat": "64 RGBA8 and 70 RGB8",
     "sha256": "calculated from exact PNG bytes",
     "base8NodeModuleTests": 1240,
     "base8RealBrowserChecks": 13,
@@ -7170,6 +8206,12 @@
       "newOriginalPngs": 8,
       "newFrames": 32,
       "animatedFamilies": 5
+    },
+    "pass14_20261213": {
+      "report": "PASS14_20261213.json",
+      "newOriginalPngs": 10,
+      "newFrames": 40,
+      "animatedFamilies": 8
     }
   },
   "history": [
@@ -7267,10 +8309,17 @@
       "generatedBytesTotal": 237717265,
       "sourceBaseCommit": "7ccd51b0d2272a255bdb2c9e5514a17f5617aff7",
       "earlierVerificationPreserved": true
+    },
+    {
+      "phase": "before-pass14-creature-cycles",
+      "completedImages": 124,
+      "generatedBytesTotal": 251243174,
+      "sourceBaseCommit": "94cb829c938c4e5ef81c62ca14fa2d7f96999aae",
+      "earlierVerificationPreserved": true
     }
   ],
   "validatedCodeCommit": "6ac32413c6b0c00d3e4d9fe8a35561ac430804b0",
-  "finalBrowserValidationScope": "PASS13_20261213.json décrit les cinq familles animées sur les dessins du jeu. Les cycles ne sont pas mesurés sur des plans de la série.",
+  "finalBrowserValidationScope": "PASS14_20261213.json décrit les huit fiches de mouvement et les cinq familles enrichies en jeu. Les cycles ne sont pas mesurés sur des plans de la série.",
   "runtimeUnchangedSinceValidatedCommit": false,
-  "continuationBaseCommit": "7ccd51b0d2272a255bdb2c9e5514a17f5617aff7"
+  "continuationBaseCommit": "94cb829c938c4e5ef81c62ca14fa2d7f96999aae"
 }

@@ -198,6 +198,39 @@ COMPOSITION = r"""({offset,limit}) => {
 }"""
 
 
+def portrait_journey(frame, report, check, screenshot):
+    """Exercise the menu before starting a game, using the admitted left/right order."""
+    sheets = json.loads((REPO / "scripts/river-of-pain-manifest.json").read_text(encoding="utf-8"))["visualPortraits"]
+    dialog = frame.locator("#rop-portraits")
+    check("The menu defers portraits until opened", frame.evaluate("""() => !performance.getEntriesByType('resource')
+          .some(r => r.name.includes('/visual-v1/portraits/'))"""))
+    frame.locator("#rop-open-portraits").click()
+    report["portraits"] = []
+    for sheet in sheets:
+        for side, subject in enumerate(sheet["ids"]):
+            if report["portraits"]:
+                dialog.locator("footer button").last.click()
+            frame.wait_for_function("document.querySelector('#rop-portraits img')?.naturalWidth>0")
+            card = dialog.evaluate("""d => {
+              const i=d.querySelector('img'),image=i.getBoundingClientRect(),crop=i.parentNode.getBoundingClientRect();
+              return {id:d.querySelector('select').value,side:Number(i.dataset.side),path:new URL(i.src).pathname,
+                name:d.querySelector('h2').textContent,width:i.naturalWidth,height:i.naturalHeight,
+                cropped:image.width===2*crop.width && Math.abs(image.height-crop.height)<1
+                  && Math.abs(image.left+Number(i.dataset.side)*crop.width-crop.left)<1};
+            }""")
+            report["portraits"].append(card)
+            check("Correct subject and half of sheet for " + subject,
+                  card["id"] == subject and card["name"] and card["side"] == side and card["cropped"]
+                  and card["path"] == "/" + sheet["path"]
+                  and card["width"] == sheet["width"] and card["height"] == sheet["height"])
+    screenshot("menu-portrait.png")
+    frame.keyboard.press("ArrowRight")
+    check("Right arrow cycles back to the first portrait", dialog.locator("select").input_value() == sheets[0]["ids"][0])
+    frame.keyboard.press("Escape")
+    dialog.wait_for(state="hidden")
+    check("Closing the portraits restores menu focus", frame.evaluate("document.activeElement.id==='rop-open-portraits'"))
+
+
 def campaign_journey(frame, report, check):
     """Exercise the shipping simulation via the recovered campaign pilot."""
     source = (REPO / ROUTE.lstrip("/") / "tests/traversal.cjs").read_text(encoding="utf-8")
@@ -391,6 +424,8 @@ def main():
                 else:
                     check("HTTP relative PNG resolves: " + asset["id"],
                         urlparse(asset["url"]).path == ROUTE + "visual-v1/" + asset["file"])
+            if args.campaign_only:
+                portrait_journey(frame, report, check, screenshot)
             frame.locator("#difficulty").select_option("story")
             frame.locator("#start").click()
             if args.campaign_only:

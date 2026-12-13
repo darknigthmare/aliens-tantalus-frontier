@@ -7,6 +7,24 @@
 - [Notes éditoriales](EDITORIAL_NOTES.json) : compléments sourcés et distinctions de continuité.
 - [Registre des illustrations](PRODUCTION_ASSETS.json) : images de production réservées à la bible, avec fichiers, références, interprétations et provenance de génération.
 
+## PASS14 du 13 décembre 2026 — les quatorze portraits
+
+**268 des 279 fiches** possèdent une image de leur sujet. Les 11 fiches sans visuel dédié relèvent de l’armement ou de son rangement. Le [registre](PRODUCTION_ASSETS.json) réunit 97 études, dont 7 nouvelles planches de deux portraits, soit 19 151 285 octets supplémentaires. Le [menu](../JOUER.html) affiche chaque moitié séparément à partir de sept copies identiques aux originaux. Les 143 sprites et les 47 fonds restent distincts.
+
+Dans le [lecteur](BIBLE_FLEUVE_DOULEUR.html), le filtre **Portrait au menu** isole les 14 fiches. Chacune indique le côté de la planche, la référence de tenue et les éléments inventés. Les sept planches juxtaposent des études individuelles sans décrire une rencontre. Les traits et les couleurs restent à vérifier. Aucune de ces études ne vaut certification 1:1 ni intégration d’un personnage dans la campagne.
+
+| Planche | À gauche | À droite |
+| --- | --- | --- |
+| [Prospection](production/portraits-prospection-study-v1.png) | Otto Finch | Curtis Finch |
+| [La garnison](production/portraits-garnison-study-v1.png) | Sergent Coughlin | Soldat Stamovich |
+| [Équipe de quart](production/portraits-quart-study-v1.png) | Sergent Marvin Draper | Yousseff |
+| [Recherche](production/portraits-recherche-study-v1.png) | Dr Reese | Dr Hidalgo |
+| [Arrivées](production/portraits-arrivees-study-v1.png) | Samantha Monet | Tressa |
+| [Récupération spatiale](production/portraits-recuperation-study-v1.png) | Jernigan | Landers |
+| [À bord](production/portraits-equipage-study-v1.png) | Fleet | Moore |
+
+Le filtre **Décor repositionné** regroupe 34 fiches pour 50 ajustements dans 32 salles. Le [détail des contrôles](../README.md) précise le seuil de recouvrement et ses limites.
+
 ## PASS13 du 13 décembre 2026 — costumes et références
 
 La [bible](BIBLE_FLEUVE_DOULEUR.html) compte **254 fiches avec une image de leur sujet**, **14 avec une étude de tenue uniquement** et **11 sans illustration**, sur 279 fiches. Les onze dernières concernent l’armement ou son rangement. Le [registre de production](PRODUCTION_ASSETS.json) contient 90 images. Les 143 sprites du jeu restent inchangés.

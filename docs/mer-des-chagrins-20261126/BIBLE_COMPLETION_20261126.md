@@ -1,6 +1,6 @@
 # La Mer des Chagrins — bible de complétion des huit domaines
 
-**Édition visuelle 0.10.11 du 13 décembre 2026.** Les 50 salles associent désormais chacune un sol et un arrière-plan illustrés. La carte détaille les étapes d’un trajet et le jeu affiche un guidage au sol vers le prochain seuil. [Consulter le bilan](#edition-01011).
+**Édition visuelle 0.10.12 du 13 décembre 2026.** La carte propose un carnet de voyage et des raccourcis vers les réserves et l’objectif. Les dossiers, la console d’escorte et les commandes de cloison suivent les états de la partie. [Consulter le bilan](#edition-01012).
 
 **Référence : édition visuelle 0.10.2, PR #58, commit `ff6d538b32f9eb8946f2d296df1b790bf479eef9`.** Ce complément recense les définitions et les images réellement présentes à ce checkpoint, puis détaille le travail restant pour personnages, lieux, armes, props, véhicules, vaisseaux, terrain et planètes. Le roman intégral n’a pas été confronté : le recensement de toutes ses omissions et la fidélité globale 1:1 restent ouverts.
 
@@ -23,6 +23,38 @@ La [version structurée](BIBLE_COMPLETION_20261126.json) conserve les placements
 | Fiches de production | 239 | 29 personnages/variantes, 50 lieux, 7 armes, 119 props, 5 véhicules, 5 vaisseaux, 22 terrains et 2 planètes. |
 
 Le manifeste de référence déclare 117 raccordements de monde et quatre images d’interface. Cela ne signifie pas 117 sprites observés dans chaque parcours : Silas, Muller, Dave et Pritchett ont un portrait mais aucun placement `room.cast` dans les 50 salles. Les mesures de rendu restent celles du reçu qui les a réellement observées.
+
+<a id="edition-01012"></a>
+
+## Édition 0.10.12 du 13 décembre 2026
+
+### Retrouver un passage ou un ravitaillement
+
+1. Ouvrir **Carte**. Le bouton **Vers l’objectif** apparaît lorsque sa salle figure parmi les destinations possibles. **Ravitaillement le plus proche** propose un poste déjà visité dont la réserve reste disponible. La comparaison porte sur le nombre de passages ouverts. Le trajet peut encore comporter des dangers.
+2. Vérifier l’aperçu, puis choisir **Marquer le chemin** pour enregistrer le repère. Tant que le trajet reste en aperçu, la destination enregistrée est conservée.
+3. Sous **Accès**, ouvrir **Voir le passage**. Le détail distingue le montage de départ, le retour après découverte et les points de dépose sans retour. Le **Carnet de voyage** conserve les trajets dont les deux extrémités ont été visitées. Les cinq transferts à sens unique sont distingués de la liaison en tram entre les deux stations de Chicago.
+
+### Suivre le groupe et le matériel
+
+Les portraits de Silas, Muller, Dave et Pritchett deviennent consultables dans **Dossiers** au fil de la campagne. La recherche porte aussi sur ces fiches. Silas dépend de son dossier d’origine, Muller et Dave de la préparation des deux patients, Pritchett de la capture vivante. Ces jalons relèvent du jeu. Les interventions détaillées des quatre personnes restent à confronter au roman.
+
+La console d’escorte associe le portrait de chaque patient au brancard. La forme royale reste attachée à Adams et la forme commune à Elway, y compris lors de la stase. L’indication d’arrimage évolue avec le convoi. Les leurres disparaissent de l’illustration de réserve au dernier usage. Le panneau des capteurs représente leur mise en veille et leur arrêt. Les leviers des cloisons se présentent levés, abaissés ou cassés selon l’état réel.
+
+### Images et contrôles
+
+Les [six illustrations](GENERATION_0_10_12.json) totalisent 12 053 464 octets. La Terre, le tram, le Carlyle et le transport sous contrat apparaissent dans le carnet. Les deux variantes de levier utilisent le boîtier de référence du projet. Le [manifeste](../../dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json) réunit 199 PNG distincts, dont 191 associés au rendu du monde et huit réservés à l’interface.
+
+| Contrôle | Résultat et portée |
+| --- | --- |
+| Jeu continu du moteur | 50 salles et 33 objectifs dans chacune des deux présentations en exploration. |
+| Reprises dans Chromium | 226 départs, arrivées praticables et réimportations. Les 113 accès couvrent 12 familles. |
+| Interface dans Chromium | 70 ouvertures de panneaux. L’écart entre ancrage facial et parasite reste inférieur à un pixel CSS sur les fiches d’escorte mesurées. |
+| Appels de rendu après reprise | 353 états isolés dont 184 pour les objectifs, 78 pour les dispositifs, 60 pour les armoires et 31 pour les réserves. Le huitième état épuisé est observé uniquement dans la présentation hybride. |
+| Canvas | 670 cas, 199 PNG chargés et 183 effectivement dessinés dans cette suite. |
+
+Le [reçu](VALIDATION_0_10_12.json) donne les observations et leurs limites. Le [test des passages](../../scripts/verify-mer-passages-pass14-20261213.mjs) les rapproche des définitions et rejoue les deux parcours dans le moteur. Les essais du navigateur partent de sauvegardes distinctes.
+
+**Sur les 576 travaux, 463 sont résolus pour leur portée déclarée, 16 restent partiels et 97 ouverts.** Les 60 résolutions supplémentaires couvrent les passages, les états des objets, la présentation des patients et les attributions documentaires. L’identité des modèles, la géographie, les extérieurs des vaisseaux et les proportions graphiques restent interprétés. La campagne continue dans le navigateur et la comparaison intégrale du roman restent ouvertes.
 
 <a id="edition-01011"></a>
 

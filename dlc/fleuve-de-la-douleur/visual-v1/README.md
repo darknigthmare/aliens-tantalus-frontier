@@ -4,6 +4,20 @@ Cette présentation dérive de la version récupérée `0.9.0-candidate.1`. Elle
 des sprites PNG individuels au jeu existant. Ce travail ne constitue pas une
 récupération de la version 0.10 autrefois restée locale.
 
+## PASS14 du 13 décembre 2026 — Visages du récit
+
+Dans le [menu du jeu](JOUER.html), ouvrir **Visages du récit**. Choisir un nom dans la liste ou faire défiler les portraits avec les flèches gauche et droite. Échap ferme la galerie. L’illustration se charge à la première consultation de la planche. Si ce chargement échoue, le nom et le rôle restent lisibles.
+
+Les sept planches présentent **14 portraits originaux**. Les vêtements reprennent les [études de la bible](bible/README.md). Les visages sont des interprétations. Les fiches du menu restent indépendantes des personnages contrôlables et des sauvegardes.
+
+### Dégagement de cinq espaces
+
+La version visuelle ajuste désormais **50 accessoires dans 32 salles**. Au laboratoire, le meuble sur roulettes reste au sol à côté de la paillasse. Le chemin de câbles passe au-dessus du cadran. La buanderie sépare le manteau, le coffret et la machine. Dans l’office, le paquet de provisions dégage le placard. Dans l’atelier, la chaîne se situe au bord du portique. Les inscriptions des deux boîtiers marqués « FIRE » et « FOOD » suivent leur support.
+
+Le test des 378 accessoires décoratifs mesure chaque paire de rectangles dans une projection de 760 unités de haut. Il relève **0 paire avec un recouvrement supérieur à 35 % du plus petit rectangle**, contre 5 à la révision précédente et 53 aux positions natives. Des recouvrements plus petits restent possibles. Le contrôle porte uniquement sur les accessoires admissibles et ne couvre pas toutes les configurations de caméra ni les personnages mobiles. Les emplacements physiques, accès et interactions restent inchangés.
+
+La commande de parcours ci-dessous vérifie aussi la sélection des 14 portraits avant la première mission.
+
 ## PASS13 du 13 décembre 2026 — dégagement des décors
 
 Dans la salle de contrôle, les écrans, le tableau d’affichage et l’horloge disposent désormais de supports distincts. La [version visuelle](JOUER.html) ajuste le dessin de **45 accessoires dans 30 salles**. Seuls des éléments décoratifs se déplacent. Les légendes, voyants, portes, obstacles, interactions et coordonnées de sauvegarde conservent leur place. Si un PNG manque, le moteur utilise la position d’origine.

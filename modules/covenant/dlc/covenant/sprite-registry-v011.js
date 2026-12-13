@@ -139,6 +139,73 @@
     ])
   });
   const DAVID_ROOMS = Object.freeze({ 'david-necropolis': 'necropolis', 'david-court': 'court' });
+  // Art only. Every room/identity pair corresponds to a placement in content.js
+  // or to a non-duct location reached by the one mobile ship intruder.
+  const FAUNA = Object.freeze({
+    'neo-site': ['neomorph', 'burning'],
+    'neo-reeds': ['neomorph', 'reeds'],
+    'neo-basin': ['neomorph', 'effigybasin'],
+    'hugger-crypt': ['facehugger', 'crypt'],
+    'hugger-stairs': ['facehugger', 'catacomb'],
+    'xeno-lifter': ['xenomorph', 'lifter'],
+    'xeno-cargo': ['xenomorph', 'cargo', 'corridor', 'stores', 'relay']
+  });
+  for (const row of Object.values(FAUNA)) Object.freeze(row);
+  function plate(id, width, height, bytes, sha256) {
+    return { id, width, height, bytes, sha256, path: '/assets/story/covenant-pass14/' + id + '.png' };
+  }
+  function creatureSheet(id, width, height, bytes, sha256, bodyHeight, boxes) {
+    const scale = bodyHeight / Math.max(...boxes.map(b => b[3] - b[1]));
+    const frames = boxes.map(([l, t, r, b, x], i) => Object.freeze({
+      id: id + '-0' + (i + 1), alphaBounds: Object.freeze([l, t, r, b]),
+      anchor: Object.freeze([x, b]), sourceFacing: 1, logicalHeight: (b - t) * scale
+    }));
+    return Object.freeze({ ...plate(id, width, height, bytes, sha256), frames: Object.freeze(frames) });
+  }
+  const FAUNA_SHEETS = Object.freeze({
+    'protomorph-idle': creatureSheet('protomorph-idle', 1254, 1254, 1189675,
+      'ce2bcdab8a1286bdda54a6254e21d6b43c32f468b599496150eecdae6155b406', 169, [
+        [65, 80, 486, 582, 355], [694, 31, 1097, 581, 967],
+        [95, 699, 560, 1192, 340], [692, 716, 1152, 1191, 965]
+      ]),
+    'protomorph-move': creatureSheet('protomorph-move', 1254, 1254, 871535,
+      'c74223a09fdcf80daffb2a221003c65ad19f55c3f3f6669f17681e0b32af4573', 169, [
+        [46, 153, 603, 494, 386], [678, 173, 1173, 491, 986],
+        [34, 778, 604, 1097, 390], [701, 756, 1212, 1138, 968]
+      ]),
+    'facehugger-idle': creatureSheet('facehugger-idle', 1536, 1024, 1438678,
+      'c9c88ee93168b16e166b629c30381a85bab1714dc7279b66a2dc34e0d473f63c', 42, [
+        [32, 240, 756, 370, 439], [793, 215, 1526, 370, 1212],
+        [31, 695, 758, 854, 441], [793, 719, 1526, 854, 1213]
+      ]),
+    'neomorph-idle': creatureSheet('neomorph-idle', 1254, 1254, 887338,
+      '67d9412696b1038c6d02a1fd5ef24c8d02cf9181669d7431b85c74e805d1bdc9', 176, [
+        [14, 126, 600, 550, 382], [634, 87, 1224, 550, 1010],
+        [14, 770, 612, 1168, 359], [642, 763, 1205, 1168, 994]
+      ]),
+    'neomorph-move': creatureSheet('neomorph-move', 1254, 1254, 772565,
+      'ce25180d25b9ff220c0f37467567ad91f40965c05e054a7345f8b1262e7a805f', 176, [
+        [9, 145, 617, 490, 371], [659, 162, 1205, 487, 1022],
+        [15, 775, 622, 1111, 343], [646, 767, 1231, 1128, 989]
+      ]),
+    'facehugger-move': creatureSheet('facehugger-move', 1536, 1024, 1573409,
+      'd77fc21f2dc912d06a7f32775c9670f49aa45e9d925e920df27c9a6974927ced', 42, [
+        [16, 212, 760, 367, 433], [787, 213, 1483, 368, 1208],
+        [17, 695, 760, 841, 423], [785, 695, 1523, 839, 1207]
+      ])
+  });
+  const IRIS_PLATES = Object.freeze([
+    Object.freeze(plate('iris-0', 1254, 1254, 1611970,
+      '91dc697d31b553cf3174cd7d65056a943c39f7a475de68e16bccdf4c5f2100c3')),
+    Object.freeze(plate('iris-25', 1254, 1254, 1561366,
+      'd53319ce99d2c82be976ee6084ec03437338f00dd8b06953d4073dcdc5016fe3')),
+    Object.freeze(plate('iris-50', 1254, 1254, 1436974,
+      '0482111599cb554cc76d7dc3b9d76e781dd8c0d3d77ffe7e4f6af19210a52634')),
+    Object.freeze(plate('iris-75', 1254, 1254, 1411183,
+      'd6a02cec128eddb46fb65c8ca4f3243cf9c4bb14103da9d0024f408f97b4753b')),
+    Object.freeze(plate('iris-100', 1254, 1254, 1176193,
+      '3a7bd9417ea3a95fd334f73fa9a17ddfdc016a4d14efd1304dd9a044db8be465'))
+  ]);
   const MANIFEST_URL = '/dlc/covenant/sprites-v011.json';
   const KINDS = new Set(['human', 'creature', 'weapon', 'prop', 'background']);
   const STATES = new Set(['idle', 'attack', 'walk', 'run', 'crawl', 'dead', 'armed']);
@@ -424,6 +491,17 @@
     return Object.freeze({ load, useManifest,
       entries: () => compiled.entries,
       entry: (kind, key, state = 'idle', room = null, time = 0, actorId = null) => compiled.resolve(kind, key, state, room, time, actorId),
+      fauna: (actorId, kind, room, moving, phase) => {
+        const allowed = FAUNA[actorId];
+        if (status !== 'ready' || !Array.isArray(allowed) || kind !== allowed[0]
+            || allowed.indexOf(room, 1) === -1 || !Number.isFinite(phase) || phase < 0) return null;
+        const key = kind === 'xenomorph' ? 'protomorph' : kind;
+        const sheet = FAUNA_SHEETS[key + (moving ? '-move' : '-idle')];
+        const image = imageFor(sheet);
+        if (!image) return null;
+        const entry = sheet.frames[Math.floor(phase * sheet.frames.length) % sheet.frames.length];
+        return { image, entry, cycle: sheet.id };
+      },
       motionSheet: (key, state, room, time, actorId = null) => {
         if (status !== 'ready' || !Number.isFinite(time) || time < 0) return null;
         const sheet = MOTION_SHEETS[key];
@@ -455,7 +533,7 @@
         images: [...images].map(([id, value]) => ({ id, status: value.status })) }) });
   }
   const api = Object.freeze({ ASSET_ROOT, ASSET_ROOT_V012, ASSET_ROOT_V013, ASSET_ROOT_V014, ASSET_ROOT_V015, ASSET_ROOT_V016, ASSET_ROOT_V017, WALK_ROOMS, NPC_WALK_SCOPES,
-    MOTION_SHEETS, MANIFEST_URL, compileManifest, createRegistry });
+    FAUNA_SHEETS, IRIS_PLATES, MOTION_SHEETS, MANIFEST_URL, compileManifest, createRegistry });
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.CovenantSpriteRegistryV011 = api;

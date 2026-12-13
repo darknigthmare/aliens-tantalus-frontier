@@ -1,34 +1,34 @@
 {
   "schemaVersion": 1,
-  "title": "La Mer des Chagrins — édition visuelle 0.10.11, sols et itinéraires",
+  "title": "La Mer des Chagrins — édition visuelle 0.10.12, passages et escorte",
   "date": "2026-12-13",
   "scope": "Presentation metadata for the immutable Sea of Sorrows 0.10.0 simulation",
   "counts": {
-    "pngFiles": 193,
+    "pngFiles": 199,
     "recoveredOriginalPng": 110,
     "preservedNewPng": 9,
-    "bytes": 388032978,
+    "bytes": 400086442,
     "categories": {
       "characters": 36,
       "corpses": 1,
       "creatures": 2,
-      "decor": 52,
+      "decor": 55,
       "devices": 6,
       "doors": 5,
       "effects": 6,
-      "equipment": 20,
+      "equipment": 22,
       "objectives": 5,
       "obstacles": 6,
       "organic": 1,
       "parasites": 2,
-      "planets": 1,
+      "planets": 2,
       "stretchers": 2,
       "terrain": 22,
       "weapons": 4,
       "backdrop": 22
     },
-    "newContinuationPng": 74,
-    "newThisPassPng": 13
+    "newContinuationPng": 80,
+    "newThisPassPng": 6
   },
   "coordinateContract": {
     "unit": "source-image-pixels",
@@ -54,12 +54,12 @@
     "obstacleKinds": 6,
     "baseCampaignRooms": 50,
     "baseCampaignObstaclePlacements": 120,
-    "runtimeWorldMappings": 189,
-    "interfaceOnlyAssets": 4,
-    "galleryAssets": 193,
-    "decorSprites": 52,
+    "runtimeWorldMappings": 191,
+    "interfaceOnlyAssets": 8,
+    "galleryAssets": 199,
+    "decorSprites": 55,
     "terrainKindsWithPngSurface": 22,
-    "planetSprites": 1,
+    "planetSprites": 2,
     "backdropKinds": 22,
     "interiorRoomsWithPaintedBackdrop": 20,
     "additionalRoomsWithPaintedBackdrop": 30,
@@ -71,18 +71,27 @@
   "imageBytesModified": false,
   "sourceCodeReconstructed": true,
   "validation": {
-    "version": "0.10.11",
-    "stage": "scoped-source-and-native-browser-verified",
+    "version": "0.10.12",
+    "stage": "scoped-source-Canvas-and-native-browser-verified",
     "nodeVisualSuite": {
-      "tests": 162,
-      "passed": 162,
+      "tests": 163,
+      "passed": 163,
       "failed": 0
     },
-    "metadataFilesVerified": 193,
-    "nativeBrowserReceipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_11.json",
-    "browserCampaign": "Movement, waypoints and local guidance in 226 threshold save imports and the two resumed report operations.",
+    "metadataFilesVerified": 199,
+    "nativeBrowserReceipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_12.json",
+    "browserCampaign": "226 departures and reloaded arrivals, 70 interface checks.",
     "canonicalOneToOneCertified": false,
-    "fullNovelCompared": false
+    "fullNovelCompared": false,
+    "nativeCanvas": {
+      "allSourcesDecoded": 199,
+      "actualKindsDrawn": 183,
+      "roomFixtures": 50,
+      "backdropFixtures": 200,
+      "floorFixtures": 200,
+      "totalRenderedCases": 670,
+      "browserJourney": false
+    }
   },
   "remainingWork": [
     "Prior refused adult, plasma and compact-flamethrower generation requests were not retried in this edition; native adult/plasma presentation and existing flame PNG remain.",
@@ -93,10 +102,10 @@
     "The rock frame covers nine front/back apertures; twenty-one lateral rock portals retain native art. A frontal module is not a completed cave or location.",
     "The boarding ramp covers the two existing s11/s37 boarding-ramp thresholds; ship hulls, boarding portals of another type, flight and full vehicle interiors remain separate work.",
     "Sand, silica and hive are decorative low-relief patches with stable world anchors; physical terrain, hazards and collision remain native.",
-    "The orbital globe remains an interpretive s39 viewport layer, not a canonical map, coordinates or new playable planet.",
+    "The s39 viewport depicts LV-178. The travel log shows Earth after the crossing to Chicago. Both views are interpretations.",
     "Stocked lockers depict generic packages. The mine cage, medical props and orbital globe retain the scoped limitations documented in edition 0.10.4.",
     "Support-hand anatomy, grip occlusion and continuous timing across poses still require dedicated art refinement.",
-    "193 images have a declared presentation use (189 world mappings, four interface illustrations). Threshold movement in Chromium is sampled on imported saves. Continuous browser play and a novel-wide comparison remain open."
+    "199 PNGs have a declared presentation use (191 world mappings, eight interface illustrations). Browser checks sample crossing saves. A continuous browser campaign and full novel comparison remain open."
   ],
   "assets": [
     {
@@ -14260,6 +14269,492 @@
         "gallery",
         "world-renderer"
       ]
+    },
+    {
+      "id": "planets/earth-orbital",
+      "path": "dlc/sea-of-sorrows-visual/sprites/planets/earth-orbital.png",
+      "sizeBytes": 2306330,
+      "sha256": "b67b84d174a2d8fb281bb6996b33eaea9c2feebbad4060f3de1da113fb42b6da",
+      "gitBlobSha": "a88ce7573076f957895c3f1fe60005a01a758fbf",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        57,
+        31,
+        1508,
+        1024
+      ],
+      "visibleBoundsAlpha8": [
+        293,
+        36,
+        1243,
+        986
+      ],
+      "transparentPixelCount": 860667,
+      "visiblePixelCountAlpha8": 703903,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/planets/earth-orbital.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          291,
+          34,
+          954,
+          954
+        ],
+        "pivot": [
+          768.0,
+          511.0
+        ],
+        "worldHeight": 110,
+        "facing": "none",
+        "label": "Retour sur Terre",
+        "travelScope": [
+          "s03",
+          "s04"
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Centred illustration for the travel log, natural aspect ratio.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Travel log entry on the map after visiting both endpoints."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-13",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/planets/earth-orbital.png",
+        "gitBlobSha": "a88ce7573076f957895c3f1fe60005a01a758fbf",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_12.json",
+        "promptId": "planets/earth-orbital",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js"
+        ]
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "travel-log"
+      ]
+    },
+    {
+      "id": "decor/tram",
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/tram.png",
+      "sizeBytes": 1906325,
+      "sha256": "da0f9601eaf0b6d311214e04ae0f1914eb2f9450a3cd71d2f1cc559bef9568e6",
+      "gitBlobSha": "29f19e88743c8087b78c6d7fbb1e63597de00af1",
+      "width": 1774,
+      "height": 887,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        7,
+        1755,
+        887
+      ],
+      "visibleBoundsAlpha8": [
+        29,
+        126,
+        1747,
+        785
+      ],
+      "transparentPixelCount": 695930,
+      "visiblePixelCountAlpha8": 856149,
+      "pixelCount": 1573538,
+      "metadata": {
+        "src": "sprites/decor/tram.png",
+        "width": 1774,
+        "height": 887,
+        "crop": [
+          27,
+          124,
+          1722,
+          663
+        ],
+        "pivot": [
+          888.0,
+          455.5
+        ],
+        "worldHeight": 110,
+        "facing": "none",
+        "label": "Tram de Chicago",
+        "travelScope": [
+          "s04",
+          "s05"
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Centred illustration for the travel log, natural aspect ratio.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Travel log entry on the map after visiting both endpoints."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-13",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/tram.png",
+        "gitBlobSha": "29f19e88743c8087b78c6d7fbb1e63597de00af1",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_12.json",
+        "promptId": "decor/tram",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js"
+        ]
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "travel-log"
+      ]
+    },
+    {
+      "id": "decor/carlyle",
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/carlyle.png",
+      "sizeBytes": 1705994,
+      "sha256": "98ab3e70eccf81deb1de5bb381b6d5b7a2a4c89a2ad9133961bb12b474f9f790",
+      "gitBlobSha": "32f975d509d6b09f816310b73afbc661d19ad634",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        25,
+        9,
+        1658,
+        941
+      ],
+      "visibleBoundsAlpha8": [
+        36,
+        112,
+        1641,
+        786
+      ],
+      "transparentPixelCount": 840099,
+      "visiblePixelCountAlpha8": 718802,
+      "pixelCount": 1573352,
+      "metadata": {
+        "src": "sprites/decor/carlyle.png",
+        "width": 1672,
+        "height": 941,
+        "crop": [
+          34,
+          110,
+          1609,
+          678
+        ],
+        "pivot": [
+          838.5,
+          449.0
+        ],
+        "worldHeight": 110,
+        "facing": "none",
+        "label": "Transport sanitaire Carlyle",
+        "travelScope": [
+          "s02",
+          "s03"
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Centred illustration for the travel log, natural aspect ratio.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Travel log entry on the map after visiting both endpoints."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-13",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/carlyle.png",
+        "gitBlobSha": "32f975d509d6b09f816310b73afbc661d19ad634",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_12.json",
+        "promptId": "decor/carlyle",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js"
+        ]
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "travel-log"
+      ]
+    },
+    {
+      "id": "decor/contractual",
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/contractual.png",
+      "sizeBytes": 1452304,
+      "sha256": "2680718faf02dc230c7329afc7a330292245d52edf135b4edea6ee14e8fa9613",
+      "gitBlobSha": "dd057f4fbac9f613e49c0c50b0f6eeca200648a3",
+      "width": 1774,
+      "height": 887,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        9,
+        1766,
+        887
+      ],
+      "visibleBoundsAlpha8": [
+        18,
+        128,
+        1760,
+        729
+      ],
+      "transparentPixelCount": 932860,
+      "visiblePixelCountAlpha8": 607922,
+      "pixelCount": 1573538,
+      "metadata": {
+        "src": "sprites/decor/contractual.png",
+        "width": 1774,
+        "height": 887,
+        "crop": [
+          16,
+          126,
+          1746,
+          605
+        ],
+        "pivot": [
+          889.0,
+          428.5
+        ],
+        "worldHeight": 110,
+        "facing": "none",
+        "label": "Transport sous contrat",
+        "travelScope": [
+          "s05",
+          "s07",
+          "s37",
+          "s38"
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Centred illustration for the travel log, natural aspect ratio.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Travel log entry on the map after visiting both endpoints."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-13",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/contractual.png",
+        "gitBlobSha": "dd057f4fbac9f613e49c0c50b0f6eeca200648a3",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_12.json",
+        "promptId": "decor/contractual",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js"
+        ]
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "travel-log"
+      ]
+    },
+    {
+      "id": "equipment/shutter-closed",
+      "path": "dlc/sea-of-sorrows-visual/sprites/equipment/shutter-closed.png",
+      "sizeBytes": 2284567,
+      "sha256": "ac2c882286dd9029d910a1cc76a2470c4662863a437040865ae5b861ccd91537",
+      "gitBlobSha": "eda8bf255fcfd4016557d3c912d2cde28f54a9fa",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        9,
+        1518,
+        1008
+      ],
+      "visibleBoundsAlpha8": [
+        215,
+        17,
+        1298,
+        1000
+      ],
+      "transparentPixelCount": 636282,
+      "visiblePixelCountAlpha8": 921425,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/equipment/shutter-closed.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          213,
+          15,
+          1087,
+          987
+        ],
+        "pivot": [
+          756.5,
+          1000
+        ],
+        "worldHeight": 27,
+        "facing": "none",
+        "label": "Commande de cloison · fermée",
+        "sceneScope": [
+          "s13",
+          "s15",
+          "s17",
+          "s18",
+          "s30",
+          "s35",
+          "s37",
+          "s42"
+        ],
+        "shutterState": "closed",
+        "statusAnchor": [
+          921,
+          278
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Bottom centre of the box.",
+        "manualSourcePixelAnchors": {
+          "statusAnchor": [
+            921,
+            278
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Control panels in the native renderer."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-13",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/equipment/shutter-closed.png",
+        "gitBlobSha": "eda8bf255fcfd4016557d3c912d2cde28f54a9fa",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_12.json",
+        "promptId": "equipment/shutter-closed",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/equipment/shutter-control.png"
+        ]
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "equipment/shutter-broken",
+      "path": "dlc/sea-of-sorrows-visual/sprites/equipment/shutter-broken.png",
+      "sizeBytes": 2397944,
+      "sha256": "921befbd96649378d4d21fa147fb38d1a2312355e0209a54349ec0dac51665a9",
+      "gitBlobSha": "abb742029a8273a991620f74de75865d8db5cd2f",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        15,
+        1490,
+        1024
+      ],
+      "visibleBoundsAlpha8": [
+        213,
+        19,
+        1296,
+        1000
+      ],
+      "transparentPixelCount": 634223,
+      "visiblePixelCountAlpha8": 915494,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/equipment/shutter-broken.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          211,
+          17,
+          1087,
+          985
+        ],
+        "pivot": [
+          754.5,
+          1000
+        ],
+        "worldHeight": 27,
+        "facing": "none",
+        "label": "Commande de cloison · rompue",
+        "sceneScope": [
+          "s13",
+          "s15",
+          "s17",
+          "s18",
+          "s30",
+          "s35",
+          "s37",
+          "s42"
+        ],
+        "shutterState": "broken",
+        "statusAnchor": [
+          921,
+          278
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Bottom centre of the box.",
+        "manualSourcePixelAnchors": {
+          "statusAnchor": [
+            921,
+            278
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Control panels in the native renderer."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-13",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/equipment/shutter-broken.png",
+        "gitBlobSha": "abb742029a8273a991620f74de75865d8db5cd2f",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_12.json",
+        "promptId": "equipment/shutter-broken",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/equipment/shutter-control.png"
+        ]
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
     }
   ],
   "referenceSources": [
@@ -14480,5 +14975,24 @@
     },
     "browserCampaign": "Chromium on real saves from the exploration driver. Continuous campaigns in the engine, separate imported states in Chromium. See the validation receipt for the scope of keyboard checks.",
     "nativeBrowserReceipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_10.json"
+  },
+  "priorEdition0_10_11Integrity": {
+    "uniquePng": 193,
+    "completeAssetRowsSha256": "d31f0fb75280ba29572b1b5802c6d846dd730b37c9248066d7f8a55293f3c5c3",
+    "sourceBytesAndCompleteMetadataPreserved": true
+  },
+  "priorEdition0_10_11Validation": {
+    "version": "0.10.11",
+    "stage": "scoped-source-and-native-browser-verified",
+    "nodeVisualSuite": {
+      "tests": 162,
+      "passed": 162,
+      "failed": 0
+    },
+    "metadataFilesVerified": 193,
+    "nativeBrowserReceipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_11.json",
+    "browserCampaign": "Movement, waypoints and local guidance in 226 threshold save imports and the two resumed report operations.",
+    "canonicalOneToOneCertified": false,
+    "fullNovelCompared": false
   }
 }

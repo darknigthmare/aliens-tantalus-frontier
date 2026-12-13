@@ -10,7 +10,7 @@ const read = path => readFileSync(new URL('../' + path, import.meta.url));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const name = 'BIBLES_CONTINUATION_PASS10_SUCCESSORS_20261212';
 const receipts = audit[name];
-const laterNames = ['BIBLES_CONTINUATION_PASS13_SUCCESSORS_20261213', 'BIBLES_CONTINUATION_PASS12_SUCCESSORS_20261213', 'BIBLES_CONTINUATION_PASS11_SUCCESSORS_20261212'];
+const laterNames = ['BIBLES_CONTINUATION_PASS14_SUCCESSORS_20261213', 'BIBLES_CONTINUATION_PASS13_SUCCESSORS_20261213', 'BIBLES_CONTINUATION_PASS12_SUCCESSORS_20261213', 'BIBLES_CONTINUATION_PASS11_SUCCESSORS_20261212'];
 const latest = (path, digest) => audit.reviewedPostPasse12Tail20261205(path, digest);
 const previous = audit.BIBLES_CONTINUATION_PASS9_SUCCESSORS_20261212;
 const terminal = 'scripts/audit-dlc-avp-2004-20261125.mjs';

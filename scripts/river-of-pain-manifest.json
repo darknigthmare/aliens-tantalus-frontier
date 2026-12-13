@@ -1280,6 +1280,13 @@
     "dlc/fleuve-de-la-douleur/visual-v1/bible/production/reference-ripley-v115.png",
     "dlc/fleuve-de-la-douleur/visual-v1/bible/production/reference-burke-v115.png",
     "dlc/fleuve-de-la-douleur/visual-v1/bible/production/reference-p5000-v115.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/portraits-prospection-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/portraits-garnison-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/portraits-quart-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/portraits-recherche-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/portraits-arrivees-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/portraits-recuperation-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/portraits-equipage-study-v1.png",
     "dlc/fleuve-de-la-douleur/visual-v1/bible/README.md",
     "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json",
     "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.md",
@@ -2190,6 +2197,85 @@
       "room": "greenhouse",
       "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/greenhouse.png",
       "sha256": "4d7182df7f763562ba15cfb7256dad8cff14fb44c5894fc4f82c1f1a314df028",
+      "width": 1774,
+      "height": 887
+    }
+  ],
+  "visualPortraits": [
+    {
+      "key": "prospection",
+      "ids": [
+        "otto-finch",
+        "curtis-finch"
+      ],
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/portraits/prospection.png",
+      "sha256": "12700328491ba5b83266c017fe8b6a65f7806892185529c5026036cedf9e6e39",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "key": "garnison",
+      "ids": [
+        "coughlin",
+        "stamovich"
+      ],
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/portraits/garnison.png",
+      "sha256": "0b0489eff888fc7fb070e73f8b8a1b5c965f3c3252bb406d9e2b518f3070af6a",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "key": "quart",
+      "ids": [
+        "marvin-draper",
+        "yousseff"
+      ],
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/portraits/quart.png",
+      "sha256": "3dc24996b4f58d7fd53f8ba2456596332d5583bc8af0eaf36f81d1993aed2207",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "key": "recherche",
+      "ids": [
+        "reese",
+        "hidalgo"
+      ],
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/portraits/recherche.png",
+      "sha256": "b5a36c555f02cfcd2ce79e2cd826def4142b0869fe761c42896c786c81863e32",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "key": "arrivees",
+      "ids": [
+        "monet",
+        "tressa"
+      ],
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/portraits/arrivees.png",
+      "sha256": "10bba8dc03221efb76ebc7afe07a939d42307f8d47b291248851c198262fbb40",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "key": "recuperation",
+      "ids": [
+        "jernigan",
+        "landers"
+      ],
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/portraits/recuperation.png",
+      "sha256": "f9cde0ab3bbc6fd8cce406df33d28c34199cb83851876b86e3f399d21c566597",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "key": "equipage",
+      "ids": [
+        "fleet",
+        "moore"
+      ],
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/portraits/equipage.png",
+      "sha256": "f5479392a236e93b0f00a858da755ccd22b1627d683e1eaa38a97d73aa88d512",
       "width": 1774,
       "height": 887
     }

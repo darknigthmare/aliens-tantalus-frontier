@@ -1,0 +1,301 @@
+{
+  "schema": "player-ensembles-pass14",
+  "date": "2026-12-13",
+  "base": "94cb829c",
+  "approved1to1": 0,
+  "scope": "Quatre nouvelles adaptations du Tantalus. Les 27 tenues historiques équipables et les quatre dossiers incomplets gardent leurs statuts. Le réglage ne modifie que l’apparence de l’opérateur.",
+  "prior": [
+    "docs/development/PLAYER_ENSEMBLES_PASS13_20261213.json",
+    "docs/development/PLAYER_ENSEMBLES_PASS12_20261213.json"
+  ],
+  "archives": {
+    "franchise-walter": {
+      "preset": "tantalus-watch-pass11",
+      "contribution": "La silhouette de terrain V011 présente une veste à capuche, une bande verticale claire, des sangles, un pantalon matelassé et deux boucles sur les bottes. ACOV-016 distinguait cette planche du personnage de bord et de la version blessée.",
+      "open": [
+        "Silhouette de profil du pantalon et des bottines du film",
+        "Dos de la capuche"
+      ],
+      "historicalUniformComplete": false,
+      "fieldPreset": "tantalus-watch-field-pass13",
+      "pack": "back-tantalus-watch-pass13",
+      "alternatePass14": "tantalus-survey-pass14",
+      "packedPass14": "tantalus-survey-field-pass14",
+      "name": "Relevé de terrain",
+      "pieces": [
+        "torso-tantalus-survey-pass14",
+        "arms-tantalus-survey-pass14",
+        "legs-tantalus-survey-pass14"
+      ],
+      "limitation": "Le modèle V011 du projet ne suffit pas à confirmer la tenue de bord du film. La casquette à rabats reste à traiter.",
+      "evidence": [
+        "docs/covenant/BIBLE_COVENANT_V017.md",
+        "docs/development/COSTUMES_V187.json"
+      ]
+    },
+    "franchise-david8": {
+      "preset": "tantalus-liaison-pass11",
+      "contribution": "Janty Yates distingue la combinaison en une pièce de deux versions avec veste et pantalon. La continuité de tissu entre le haut et le bas reprend cette première coupe.",
+      "open": [
+        "Un même plan de 2012 reliant le col et les poignets à la taille du pantalon et aux chaussures",
+        "Profil et dos de cette même variante"
+      ],
+      "historicalUniformComplete": false,
+      "fieldPreset": "tantalus-liaison-field-pass13",
+      "pack": "back-tantalus-liaison-pass13",
+      "alternative": "tantalus-steward-pass13",
+      "alternatePass14": "tantalus-boiler-pass14",
+      "packedPass14": "tantalus-boiler-field-pass14",
+      "name": "Combinaison de bord",
+      "pieces": [
+        "torso-tantalus-boiler-pass14",
+        "arms-tantalus-boiler-pass14",
+        "legs-tantalus-boiler-pass14"
+      ],
+      "limitation": "Le bleu gris, la patte de boutonnage, la coupe du col et les bottines sont des choix du Tantalus. Il manque une vue de la combinaison portée de face, de dos et de profil.",
+      "evidence": [
+        "docs/development/PLAYER_ENSEMBLES_PASS13_20261213.json#/sources/costumes"
+      ]
+    },
+    "franchise-fireteam-specialist": {
+      "preset": "tantalus-specialist-pass11",
+      "contribution": "La sculpture du Lancer reprise dans V187 renseigne les épaules, le plastron, les coques de cuisse et les tibias. Les notes du jeu distinguent Specialist et Specialist Elite.",
+      "open": [
+        "Classe et variante Specialist sélectionnées en jeu",
+        "Épaules, gants et jambes sur la même variante"
+      ],
+      "historicalUniformComplete": false,
+      "fieldPreset": "tantalus-specialist-field-pass13",
+      "pack": "back-tantalus-specialist-pass13",
+      "alternatePass14": "tantalus-rescue-pass14",
+      "packedPass14": "tantalus-rescue-field-pass14",
+      "name": "Secours en altitude",
+      "pieces": [
+        "torso-tantalus-rescue-pass14",
+        "arms-tantalus-rescue-pass14",
+        "legs-tantalus-rescue-pass14"
+      ],
+      "limitation": "Le rouge brique et l’ivoire sont une proposition du Tantalus. Le modèle de production ne suffit pas à établir la classe sélectionnée ni sa variante en jeu.",
+      "evidence": [
+        "docs/development/COSTUMES_V187.json",
+        "docs/development/PLAYER_ENSEMBLES_PASS13_20261213.json#/sources/afe"
+      ]
+    },
+    "franchise-dark-descent-technician": {
+      "preset": "tantalus-technician-pass11",
+      "contribution": "Les études du marine générique V186 renseignent les sangles, le gilet, les poches et les chaussures. Le communiqué du studio confirme la classe Tecker.",
+      "open": [
+        "Vues de face, de profil et de dos sur un même Tecker",
+        "Protections, paquetage et bottes visibles"
+      ],
+      "historicalUniformComplete": false,
+      "fieldPreset": "tantalus-technician-field-pass13",
+      "pack": "back-tantalus-technician-pass13",
+      "alternatePass14": "tantalus-relay-pass14",
+      "packedPass14": "tantalus-relay-field-pass14",
+      "name": "Maintenance des relais",
+      "pieces": [
+        "torso-tantalus-relay-pass14",
+        "arms-tantalus-relay-pass14",
+        "legs-tantalus-relay-pass14"
+      ],
+      "limitation": "Les bandes ocre, les gants et les voyants de maintenance appartiennent au Tantalus. Les plans disponibles ne permettent pas d’établir la tenue propre à Tecker.",
+      "evidence": [
+        "docs/development/COSTUMES_V186.json",
+        "docs/development/PLAYER_ENSEMBLES_PASS13_20261213.json#/sources/tecker"
+      ]
+    }
+  },
+  "play": {
+    "menu": "Équipage → Archives des tenues → Ensemble du Tantalus. Essayer la variante, ajouter le paquetage si souhaité, puis préparer J1 ou J2 dans l’Armurerie.",
+    "archiveGestures": [
+      "idle",
+      "walk",
+      "crouch",
+      "medical",
+      "interact",
+      "climb-up",
+      "climb-down",
+      "revive"
+    ],
+    "slots": "Le haut, les manches et les jambes se modifient séparément. Le sac associé est celui de la tenue de terrain PASS13. Les quatre variantes disposent chacune d’un choix avec ou sans sac.",
+    "lock": "La préparation des tenues reste verrouillée pendant une opération. Les gestes et les orientations des aperçus restent consultables."
+  },
+  "generation": "Huit adaptations par ImageGen des planches du projet, conservées en RGBA sans retouche. Les fenêtres de lecture, les pivots et les semelles sont déterminés à partir des pixels opaques.",
+  "assets": [
+    {
+      "path": "assets/story/ensembles-pass14/boiler-legs.png",
+      "bytes": 1445860,
+      "sha256": "6d33567063fc5bd73a80044e9d64943534c126f011c67e063d09dd7e37c1c4db",
+      "width": 1254,
+      "height": 1254,
+      "pixelEditsAfterGeneration": false,
+      "references": [
+        {
+          "path": "assets/story/ensembles-pass11/liaison-legs.png",
+          "bytes": 1293857,
+          "sha256": "88ce8c41524897c7595c840159cd0cef6a2953d59902849c82bf6e70bde98841"
+        }
+      ]
+    },
+    {
+      "path": "assets/story/ensembles-pass14/boiler-upper.png",
+      "bytes": 1765295,
+      "sha256": "588703e38356cbddf77516b06d0ec1e10b69edf5b6bf01b17fff1f41489812f0",
+      "width": 1254,
+      "height": 1254,
+      "pixelEditsAfterGeneration": false,
+      "references": [
+        {
+          "path": "assets/story/ensembles-pass11/liaison-upper.png",
+          "bytes": 1408323,
+          "sha256": "cbd7589b61a04111d5697f59759938f87eff21a8ad197c43e034d9a235d09773"
+        }
+      ]
+    },
+    {
+      "path": "assets/story/ensembles-pass14/relay-legs.png",
+      "bytes": 1450199,
+      "sha256": "24b957bf714994bb17cedc30cab2d88fb6a868fc50a15b23755b75eaf2af2a37",
+      "width": 1254,
+      "height": 1254,
+      "pixelEditsAfterGeneration": false,
+      "references": [
+        {
+          "path": "assets/story/ensembles-pass11/liaison-legs.png",
+          "bytes": 1293857,
+          "sha256": "88ce8c41524897c7595c840159cd0cef6a2953d59902849c82bf6e70bde98841"
+        },
+        {
+          "path": "assets/openai/sprites/player/costume-parts-v186/dark-descent-marine/legs.png",
+          "bytes": 1398254,
+          "sha256": "f607a831af8ccd54821c7d1f749882925f65db727b4c50e18b8a3e390d109f3c"
+        }
+      ]
+    },
+    {
+      "path": "assets/story/ensembles-pass14/relay-upper.png",
+      "bytes": 1673807,
+      "sha256": "6b4de81421383cce3e5fc41a2389c7f9e49b2a235461c890a084d3c8008b97b5",
+      "width": 1254,
+      "height": 1254,
+      "pixelEditsAfterGeneration": false,
+      "references": [
+        {
+          "path": "assets/story/ensembles-pass11/liaison-upper.png",
+          "bytes": 1408323,
+          "sha256": "cbd7589b61a04111d5697f59759938f87eff21a8ad197c43e034d9a235d09773"
+        },
+        {
+          "path": "assets/openai/sprites/player/costume-parts-v186/dark-descent-marine/upper.png",
+          "bytes": 1905806,
+          "sha256": "f84e70ffcd88c2cd0da19f7811939ee9693017402033cb064701c69b222f183b"
+        }
+      ]
+    },
+    {
+      "path": "assets/story/ensembles-pass14/rescue-legs.png",
+      "bytes": 1565232,
+      "sha256": "13925b98de3e0d9eb26c910cd2e5b8d32254c3b97aed1b6c37b98ed1038ba49b",
+      "width": 1254,
+      "height": 1254,
+      "pixelEditsAfterGeneration": false,
+      "references": [
+        {
+          "path": "assets/story/ensembles-pass11/liaison-legs.png",
+          "bytes": 1293857,
+          "sha256": "88ce8c41524897c7595c840159cd0cef6a2953d59902849c82bf6e70bde98841"
+        },
+        {
+          "path": "assets/openai/sprites/player/costume-parts-v187/lancer-production-sculpt/legs.png",
+          "bytes": 1294599,
+          "sha256": "57f8f7be9d5d8e0f50b26ecd7f0efdb490684ced9ade6ad7f5ca1847eb75c3b8"
+        }
+      ]
+    },
+    {
+      "path": "assets/story/ensembles-pass14/rescue-upper.png",
+      "bytes": 1647251,
+      "sha256": "c875310af2dbe98ef49a32e05e3fe6d532e2053d3017089d5b2330bac4a14f99",
+      "width": 1254,
+      "height": 1254,
+      "pixelEditsAfterGeneration": false,
+      "references": [
+        {
+          "path": "assets/story/ensembles-pass11/liaison-upper.png",
+          "bytes": 1408323,
+          "sha256": "cbd7589b61a04111d5697f59759938f87eff21a8ad197c43e034d9a235d09773"
+        },
+        {
+          "path": "assets/openai/sprites/player/costume-parts-v187/lancer-production-sculpt/upper.png",
+          "bytes": 1847023,
+          "sha256": "dc0eef6993ae78fde40851cfa61caa515eac19f131a66cc61aed2cb019c32775"
+        }
+      ]
+    },
+    {
+      "path": "assets/story/ensembles-pass14/survey-legs.png",
+      "bytes": 1683041,
+      "sha256": "ece8438131fa7974868cd6c1390c91aa3c68756ef2bb325a46ce0ad61eca1c2f",
+      "width": 1254,
+      "height": 1254,
+      "pixelEditsAfterGeneration": false,
+      "references": [
+        {
+          "path": "assets/story/ensembles-pass11/liaison-legs.png",
+          "bytes": 1293857,
+          "sha256": "88ce8c41524897c7595c840159cd0cef6a2953d59902849c82bf6e70bde98841"
+        },
+        {
+          "path": "assets/openai/sprites/alien-covenant-v011/walter-field.png",
+          "bytes": 1729773,
+          "sha256": "5612335b92ae4c4db10b1ebacba9732aafcaa1deb949cba0bd14400774307375"
+        }
+      ]
+    },
+    {
+      "path": "assets/story/ensembles-pass14/survey-upper.png",
+      "bytes": 1814431,
+      "sha256": "8eebf638e671b3ed0c9ad29bbe5f2974dc2e70d87070526f197530e7cad68ecc",
+      "width": 1254,
+      "height": 1254,
+      "pixelEditsAfterGeneration": false,
+      "references": [
+        {
+          "path": "assets/story/ensembles-pass11/liaison-upper.png",
+          "bytes": 1408323,
+          "sha256": "cbd7589b61a04111d5697f59759938f87eff21a8ad197c43e034d9a235d09773"
+        },
+        {
+          "path": "assets/openai/sprites/alien-covenant-v011/walter-field.png",
+          "bytes": 1729773,
+          "sha256": "5612335b92ae4c4db10b1ebacba9732aafcaa1deb949cba0bd14400774307375"
+        }
+      ]
+    }
+  ],
+  "bytes": 13045116,
+  "geometry": {
+    "upperPerVariant": 11,
+    "lowerPerVariant": 14,
+    "registeredPieces": 100,
+    "torsoFamilies": [
+      "upright",
+      "forward",
+      "compact"
+    ],
+    "shoulders": "Les vestes de secours et de maintenance présentent une doublure opaque. Leur manche au premier plan est affichée après le torse. La veste de terrain et la combinaison ont une ouverture de bras transparente qui laisse voir la manche en dessous."
+  },
+  "tests": {
+    "node": "node --test scripts/verify-player-ensembles-pass14.mjs",
+    "nativeSamples": 256,
+    "sampleTimesSeconds": [
+      0.1,
+      0.85
+    ],
+    "outfits": 8,
+    "facings": 2,
+    "archiveGestures": 8,
+    "browser": "python scripts/qa-player-ensembles-pass14.py --base http://127.0.0.1:4173 --output /tmp/tenues-pass14"
+  }
+}

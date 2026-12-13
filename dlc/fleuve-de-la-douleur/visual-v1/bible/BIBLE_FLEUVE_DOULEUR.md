@@ -1,18 +1,18 @@
 # Fleuve de la Douleur — bible de production détaillée
 
-Révision 2026-12-13.13 · Base récupérée 0.9.0-candidate.1
+Révision 2026-12-13.14 · Base récupérée 0.9.0-candidate.1
 
 Profils humains et créatures natifs, lieux, props et placements, équipements, mobilité, matériaux et mondes du DLC récupéré, avec les manquants identifiés dans les sources consultées.
 
 ## État de production
 
-**279 fiches**, **143 sprites en jeu**, **47 lieux avec fond peint**, **90 illustrations de production**, **25 fiches sans image du sujet**, **11 fiches sans aucune image**, **47 salles**, **64 connexions**, **113 familles de props**, **547 placements** et **118 détails de phase**.
+**279 fiches**, **143 sprites en jeu**, **47 lieux avec fond peint**, **97 illustrations de production**, **14 portraits au menu sur 7 planches**, **11 fiches sans image du sujet**, **11 fiches sans aucune image**, **47 salles**, **64 connexions**, **113 familles de props**, **547 placements** et **118 détails de phase**.
 
 Définition, génération, intégration et validations restent distinctes. Les fiches distinguent les sprites des copies d’études utilisées en arrière-plan dans la version visuelle. Aucun statut de fidélité 1:1 n’est certifié.
 
 | Domaine | Fiches | Avec sprite en jeu | Avec illustration de production | Sujet illustré en production | Sans image du sujet | Sans aucune image |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Personnages et créatures | 45 | 28 | 17 | 3 | 14 | 0 |
+| Personnages et créatures | 45 | 28 | 17 | 17 | 0 | 0 |
 | Lieux | 52 | 0 | 52 | 52 | 0 | 0 |
 | Armes et équipements | 27 | 15 | 4 | 4 | 8 | 8 |
 | Props et mobilier | 112 | 92 | 17 | 17 | 3 | 3 |
@@ -975,11 +975,11 @@ Prospecteur, l’un des frères Finch.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
 
-**Apparence :** Visage, costume précis et couleurs à documenter. Proposition sur mannequin anonyme. Le ciré jaune tombe au-dessus du genou. Une sacoche brune en bandoulière et des bottes à semelle ocre évoquent les sorties sous la pluie.
+**Apparence :** Traits et couleurs proposés par le projet. Le ciré jaune tombe au-dessus du genou. Une sacoche brune en bandoulière et des bottes à semelle ocre évoquent les sorties sous la pluie.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Profil de jeu et placement à définir dans la séquence correspondante.
+**Jeu :** Portrait consultable dans « Visages du récit » depuis le menu. Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** Hors parcours ou scène à préciser.
 
@@ -989,7 +989,9 @@ Prospecteur, l’un des frères Finch.
 
 **PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** context_image_only.
+**Visages du récit** · Portrait à gauche sur la [planche du menu](../portraits/prospection.png).
+
+**Production documentaire :** illustration_present.
 
 #### Illustration de production — Otto Finch — Le ciré de prospection
 
@@ -1011,12 +1013,36 @@ Prospecteur, l’un des frères Finch.
 
 **Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
 
-- La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire.
+- La tenue est présentée sur mannequin anonyme. Une planche distincte propose un visage. Les poses et états jouables restent à produire.
+
+#### Illustration de production — Prospection — Otto Finch et Curtis Finch
+
+**Emplacement sur la planche** · à gauche.
+
+![Prospection — Otto Finch et Curtis Finch](production/portraits-prospection-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-portraits-prospection-study-v1` ; 1774 × 887 ; 2621152 octets.
+
+**Sources :** [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
+
+- Le registre associe les deux noms à cette source. Les vêtements reprennent les deux études sur mannequin du projet. (R5).
+
+**Interprétations :**
+
+- Les boucles rousses et la barbe d’Otto reprennent les tons du ciré jaune. Le casque à lampe et les taches de rousseur distinguent Curtis.
+
+**Chronologie :** Étude de personnages du récit de 2179. La juxtaposition des portraits ne suppose aucune rencontre.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les traits du visage, l’âge apparent et la coiffure sont des propositions originales. La copie du menu présente chaque moitié séparément.
 
 **À compléter :**
 
-- Portrait et vêtements portés dans la scène précise à documenter.
-- Profil en jeu, PNG runtime et états propres à la scène à produire.
+- Confronter la proposition de visage et la tenue aux sources de la scène concernée.
+- Profil, sprites et états de jeu propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
 **Contrôles attendus :**
@@ -1032,11 +1058,11 @@ Prospecteur distinct d’Otto.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
 
-**Apparence :** Visage, costume précis et couleurs à documenter. Proposition sur mannequin anonyme. Le plastron vert à poches contraste avec le pull côtelé couleur rouille. La loupe du casque et les gants clairs distinguent cette proposition de celle d’Otto.
+**Apparence :** Traits et couleurs proposés par le projet. Le plastron vert à poches contraste avec le pull côtelé couleur rouille. La loupe du casque et les gants clairs distinguent cette proposition de celle d’Otto.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Profil de jeu et placement à définir dans la séquence correspondante.
+**Jeu :** Portrait consultable dans « Visages du récit » depuis le menu. Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** Hors parcours ou scène à préciser.
 
@@ -1046,7 +1072,9 @@ Prospecteur distinct d’Otto.
 
 **PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** context_image_only.
+**Visages du récit** · Portrait à droite sur la [planche du menu](../portraits/prospection.png).
+
+**Production documentaire :** illustration_present.
 
 #### Illustration de production — Curtis Finch — Salopette et casque de terrain
 
@@ -1068,12 +1096,36 @@ Prospecteur distinct d’Otto.
 
 **Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
 
-- La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire.
+- La tenue est présentée sur mannequin anonyme. Une planche distincte propose un visage. Les poses et états jouables restent à produire.
+
+#### Illustration de production — Prospection — Otto Finch et Curtis Finch
+
+**Emplacement sur la planche** · à droite.
+
+![Prospection — Otto Finch et Curtis Finch](production/portraits-prospection-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-portraits-prospection-study-v1` ; 1774 × 887 ; 2621152 octets.
+
+**Sources :** [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
+
+- Le registre associe les deux noms à cette source. Les vêtements reprennent les deux études sur mannequin du projet. (R5).
+
+**Interprétations :**
+
+- Les boucles rousses et la barbe d’Otto reprennent les tons du ciré jaune. Le casque à lampe et les taches de rousseur distinguent Curtis.
+
+**Chronologie :** Étude de personnages du récit de 2179. La juxtaposition des portraits ne suppose aucune rencontre.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les traits du visage, l’âge apparent et la coiffure sont des propositions originales. La copie du menu présente chaque moitié séparément.
 
 **À compléter :**
 
-- Portrait et vêtements portés dans la scène précise à documenter.
-- Profil en jeu, PNG runtime et états propres à la scène à produire.
+- Confronter la proposition de visage et la tenue aux sources de la scène concernée.
+- Profil, sprites et états de jeu propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
 **Contrôles attendus :**
@@ -1089,11 +1141,11 @@ Marine de la garnison.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
 
-**Apparence :** Petit et corpulent ; traits fins et tenue à préciser. Proposition sur mannequin anonyme. Le mannequin trapu porte une veste vert bouteille serrée à la taille. Le pantalon ample se resserre au-dessus des bottines.
+**Apparence :** Petit et corpulent ; traits fins et tenue à préciser. Le mannequin trapu porte une veste vert bouteille serrée à la taille. Le pantalon ample se resserre au-dessus des bottines.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Profil de jeu et placement à définir dans la séquence correspondante.
+**Jeu :** Portrait consultable dans « Visages du récit » depuis le menu. Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** Hors parcours ou scène à préciser.
 
@@ -1103,7 +1155,9 @@ Marine de la garnison.
 
 **PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** context_image_only.
+**Visages du récit** · Portrait à gauche sur la [planche du menu](../portraits/garnison.png).
+
+**Production documentaire :** illustration_present.
 
 #### Illustration de production — Sergent Coughlin — La veste courte
 
@@ -1125,12 +1179,36 @@ Marine de la garnison.
 
 **Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
 
-- La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire.
+- La tenue est présentée sur mannequin anonyme. Une planche distincte propose un visage. Les poses et états jouables restent à produire.
+
+#### Illustration de production — La garnison — Sergent Coughlin et Soldat Stamovich
+
+**Emplacement sur la planche** · à gauche.
+
+![La garnison — Sergent Coughlin et Soldat Stamovich](production/portraits-garnison-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-portraits-garnison-study-v1` ; 1774 × 887 ; 2671114 octets.
+
+**Sources :** [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
+
+- Le registre associe les deux noms à cette source. Les vêtements reprennent les deux études sur mannequin du projet. (R5).
+
+**Interprétations :**
+
+- Les épaules larges de Coughlin contrastent avec le visage étroit de Stamovich. La vue de face permet difficilement de juger le profil du nez de ce dernier.
+
+**Chronologie :** Étude de personnages du récit de 2179. La juxtaposition des portraits ne suppose aucune rencontre.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les traits du visage, l’âge apparent et la coiffure sont des propositions originales. La copie du menu présente chaque moitié séparément.
 
 **À compléter :**
 
-- Portrait et vêtements portés dans la scène précise à documenter.
-- Profil en jeu, PNG runtime et états propres à la scène à produire.
+- Confronter la proposition de visage et la tenue aux sources de la scène concernée.
+- Profil, sprites et états de jeu propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
 **Contrôles attendus :**
@@ -1146,11 +1224,11 @@ Marine de la garnison.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
 
-**Apparence :** Mince, pâle, nez aquilin ; tenue détaillée à documenter. Proposition sur mannequin anonyme. Sur la silhouette élancée, les manches vertes prolongent les épaules grises. Le pantalon se termine par un revers court sur la chaussure noire.
+**Apparence :** Mince, pâle, nez aquilin ; tenue détaillée à documenter. Sur la silhouette élancée, les manches vertes prolongent les épaules grises. Le pantalon se termine par un revers court sur la chaussure noire.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Profil de jeu et placement à définir dans la séquence correspondante.
+**Jeu :** Portrait consultable dans « Visages du récit » depuis le menu. Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** Hors parcours ou scène à préciser.
 
@@ -1160,7 +1238,9 @@ Marine de la garnison.
 
 **PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** context_image_only.
+**Visages du récit** · Portrait à droite sur la [planche du menu](../portraits/garnison.png).
+
+**Production documentaire :** illustration_present.
 
 #### Illustration de production — Soldat Stamovich — La chemise bicolore
 
@@ -1182,12 +1262,36 @@ Marine de la garnison.
 
 **Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
 
-- La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire.
+- La tenue est présentée sur mannequin anonyme. Une planche distincte propose un visage. Les poses et états jouables restent à produire.
+
+#### Illustration de production — La garnison — Sergent Coughlin et Soldat Stamovich
+
+**Emplacement sur la planche** · à droite.
+
+![La garnison — Sergent Coughlin et Soldat Stamovich](production/portraits-garnison-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-portraits-garnison-study-v1` ; 1774 × 887 ; 2671114 octets.
+
+**Sources :** [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
+
+- Le registre associe les deux noms à cette source. Les vêtements reprennent les deux études sur mannequin du projet. (R5).
+
+**Interprétations :**
+
+- Les épaules larges de Coughlin contrastent avec le visage étroit de Stamovich. La vue de face permet difficilement de juger le profil du nez de ce dernier.
+
+**Chronologie :** Étude de personnages du récit de 2179. La juxtaposition des portraits ne suppose aucune rencontre.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les traits du visage, l’âge apparent et la coiffure sont des propositions originales. La copie du menu présente chaque moitié séparément.
 
 **À compléter :**
 
-- Portrait et vêtements portés dans la scène précise à documenter.
-- Profil en jeu, PNG runtime et états propres à la scène à produire.
+- Confronter la proposition de visage et la tenue aux sources de la scène concernée.
+- Profil, sprites et états de jeu propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
 **Contrôles attendus :**
@@ -1203,11 +1307,11 @@ Marine identifié dans le chapitre 7.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
 
-**Apparence :** Visage, costume précis et couleurs à documenter. Proposition sur mannequin anonyme. Une veste ouverte laisse voir le col ocre. La casquette pliée glissée sous la patte d’épaule et le pli du pantalon donnent une allure soignée.
+**Apparence :** Traits et couleurs proposés par le projet. Une veste ouverte laisse voir le col ocre. La casquette pliée glissée sous la patte d’épaule et le pli du pantalon donnent une allure soignée.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Profil de jeu et placement à définir dans la séquence correspondante.
+**Jeu :** Portrait consultable dans « Visages du récit » depuis le menu. Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** Hors parcours ou scène à préciser.
 
@@ -1217,7 +1321,9 @@ Marine identifié dans le chapitre 7.
 
 **PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** context_image_only.
+**Visages du récit** · Portrait à gauche sur la [planche du menu](../portraits/quart.png).
+
+**Production documentaire :** illustration_present.
 
 #### Illustration de production — Sergent Marvin Draper — Le col roulé ocre
 
@@ -1239,12 +1345,36 @@ Marine identifié dans le chapitre 7.
 
 **Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
 
-- La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire.
+- La tenue est présentée sur mannequin anonyme. Une planche distincte propose un visage. Les poses et états jouables restent à produire.
+
+#### Illustration de production — Équipe de quart — Sergent Marvin Draper et Yousseff
+
+**Emplacement sur la planche** · à gauche.
+
+![Équipe de quart — Sergent Marvin Draper et Yousseff](production/portraits-quart-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-portraits-quart-study-v1` ; 1774 × 887 ; 2647040 octets.
+
+**Sources :** [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
+
+- Le registre associe les deux noms à cette source. Les vêtements reprennent les deux études sur mannequin du projet. (R5).
+
+**Interprétations :**
+
+- Le col ocre de Draper souligne sa barbe grise. Les cheveux courts et le foulard bleu de Yousseff dégagent le col de la combinaison.
+
+**Chronologie :** Étude de personnages du récit de 2179. La juxtaposition des portraits ne suppose aucune rencontre.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les traits du visage, l’âge apparent et la coiffure sont des propositions originales. La copie du menu présente chaque moitié séparément.
 
 **À compléter :**
 
-- Portrait et vêtements portés dans la scène précise à documenter.
-- Profil en jeu, PNG runtime et états propres à la scène à produire.
+- Confronter la proposition de visage et la tenue aux sources de la scène concernée.
+- Profil, sprites et états de jeu propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
 **Contrôles attendus :**
@@ -1260,11 +1390,11 @@ Membre de la garnison cité dans l’extrait.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
 
-**Apparence :** Visage, costume précis et couleurs à documenter. Proposition sur mannequin anonyme. Les manches retroussées laissent voir le tricot clair. Un foulard bleu au col et des chaussures de toile ivoire éclaircissent la silhouette vert sauge.
+**Apparence :** Traits et couleurs proposés par le projet. Les manches retroussées laissent voir le tricot clair. Un foulard bleu au col et des chaussures de toile ivoire éclaircissent la silhouette vert sauge.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Profil de jeu et placement à définir dans la séquence correspondante.
+**Jeu :** Portrait consultable dans « Visages du récit » depuis le menu. Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** Hors parcours ou scène à préciser.
 
@@ -1274,7 +1404,9 @@ Membre de la garnison cité dans l’extrait.
 
 **PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** context_image_only.
+**Visages du récit** · Portrait à droite sur la [planche du menu](../portraits/quart.png).
+
+**Production documentaire :** illustration_present.
 
 #### Illustration de production — Yousseff — La combinaison de service
 
@@ -1296,12 +1428,36 @@ Membre de la garnison cité dans l’extrait.
 
 **Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
 
-- La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire.
+- La tenue est présentée sur mannequin anonyme. Une planche distincte propose un visage. Les poses et états jouables restent à produire.
+
+#### Illustration de production — Équipe de quart — Sergent Marvin Draper et Yousseff
+
+**Emplacement sur la planche** · à droite.
+
+![Équipe de quart — Sergent Marvin Draper et Yousseff](production/portraits-quart-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-portraits-quart-study-v1` ; 1774 × 887 ; 2647040 octets.
+
+**Sources :** [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
+
+- Le registre associe les deux noms à cette source. Les vêtements reprennent les deux études sur mannequin du projet. (R5).
+
+**Interprétations :**
+
+- Le col ocre de Draper souligne sa barbe grise. Les cheveux courts et le foulard bleu de Yousseff dégagent le col de la combinaison.
+
+**Chronologie :** Étude de personnages du récit de 2179. La juxtaposition des portraits ne suppose aucune rencontre.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les traits du visage, l’âge apparent et la coiffure sont des propositions originales. La copie du menu présente chaque moitié séparément.
 
 **À compléter :**
 
-- Portrait et vêtements portés dans la scène précise à documenter.
-- Profil en jeu, PNG runtime et états propres à la scène à produire.
+- Confronter la proposition de visage et la tenue aux sources de la scène concernée.
+- Profil, sprites et états de jeu propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
 **Contrôles attendus :**
@@ -1317,11 +1473,11 @@ Chercheur de la Compagnie.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
 
-**Apparence :** Visage, costume précis et couleurs à documenter. Proposition sur mannequin anonyme. Une blouse longue à boutonnage décentré couvre le pantalon gris. Deux crayons signalent la poche de poitrine.
+**Apparence :** Traits et couleurs proposés par le projet. Une blouse longue à boutonnage décentré couvre le pantalon gris. Deux crayons signalent la poche de poitrine.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Profil de jeu et placement à définir dans la séquence correspondante.
+**Jeu :** Portrait consultable dans « Visages du récit » depuis le menu. Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** Hors parcours ou scène à préciser.
 
@@ -1331,7 +1487,9 @@ Chercheur de la Compagnie.
 
 **PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** context_image_only.
+**Visages du récit** · Portrait à gauche sur la [planche du menu](../portraits/recherche.png).
+
+**Production documentaire :** illustration_present.
 
 #### Illustration de production — Dr Reese — La blouse ivoire
 
@@ -1353,12 +1511,36 @@ Chercheur de la Compagnie.
 
 **Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
 
-- La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire.
+- La tenue est présentée sur mannequin anonyme. Une planche distincte propose un visage. Les poses et états jouables restent à produire.
+
+#### Illustration de production — Les chercheurs — Dr Reese et Dr Hidalgo
+
+**Emplacement sur la planche** · à gauche.
+
+![Les chercheurs — Dr Reese et Dr Hidalgo](production/portraits-recherche-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-portraits-recherche-study-v1` ; 1774 × 887 ; 2815011 octets.
+
+**Sources :** [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
+
+- Le registre associe les deux noms à cette source. Les vêtements reprennent les deux études sur mannequin du projet. (R5).
+
+**Interprétations :**
+
+- Des lunettes fines soulignent le regard de Reese. La chevelure sombre et bouclée de Hidalgo contraste avec le pull moutarde.
+
+**Chronologie :** Étude de personnages du récit de 2179. La juxtaposition des portraits ne suppose aucune rencontre.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les traits du visage, l’âge apparent et la coiffure sont des propositions originales. La copie du menu présente chaque moitié séparément.
 
 **À compléter :**
 
-- Portrait et vêtements portés dans la scène précise à documenter.
-- Profil en jeu, PNG runtime et états propres à la scène à produire.
+- Confronter la proposition de visage et la tenue aux sources de la scène concernée.
+- Profil, sprites et états de jeu propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
 **Contrôles attendus :**
@@ -1374,11 +1556,11 @@ Chercheur distinct de Mori et Reese.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
 
-**Apparence :** Visage, costume précis et couleurs à documenter. Proposition sur mannequin anonyme. Le manteau bleu usé reste ouvert sur un pull moutarde et un pantalon clair. Les lunettes accrochées à la poche permettent de distinguer la silhouette de celle de Reese.
+**Apparence :** Traits et couleurs proposés par le projet. Le manteau bleu usé reste ouvert sur un pull moutarde et un pantalon clair. Les lunettes accrochées à la poche permettent de distinguer la silhouette de celle de Reese.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Profil de jeu et placement à définir dans la séquence correspondante.
+**Jeu :** Portrait consultable dans « Visages du récit » depuis le menu. Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** Hors parcours ou scène à préciser.
 
@@ -1388,7 +1570,9 @@ Chercheur distinct de Mori et Reese.
 
 **PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** context_image_only.
+**Visages du récit** · Portrait à droite sur la [planche du menu](../portraits/recherche.png).
+
+**Production documentaire :** illustration_present.
 
 #### Illustration de production — Dr Hidalgo — Le manteau de travail bleu
 
@@ -1410,12 +1594,36 @@ Chercheur distinct de Mori et Reese.
 
 **Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
 
-- La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire.
+- La tenue est présentée sur mannequin anonyme. Une planche distincte propose un visage. Les poses et états jouables restent à produire.
+
+#### Illustration de production — Les chercheurs — Dr Reese et Dr Hidalgo
+
+**Emplacement sur la planche** · à droite.
+
+![Les chercheurs — Dr Reese et Dr Hidalgo](production/portraits-recherche-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-portraits-recherche-study-v1` ; 1774 × 887 ; 2815011 octets.
+
+**Sources :** [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
+
+- Le registre associe les deux noms à cette source. Les vêtements reprennent les deux études sur mannequin du projet. (R5).
+
+**Interprétations :**
+
+- Des lunettes fines soulignent le regard de Reese. La chevelure sombre et bouclée de Hidalgo contraste avec le pull moutarde.
+
+**Chronologie :** Étude de personnages du récit de 2179. La juxtaposition des portraits ne suppose aucune rencontre.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les traits du visage, l’âge apparent et la coiffure sont des propositions originales. La copie du menu présente chaque moitié séparément.
 
 **À compléter :**
 
-- Portrait et vêtements portés dans la scène précise à documenter.
-- Profil en jeu, PNG runtime et états propres à la scène à produire.
+- Confronter la proposition de visage et la tenue aux sources de la scène concernée.
+- Profil, sprites et états de jeu propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
 **Contrôles attendus :**
@@ -1431,11 +1639,11 @@ Identité du registre historique, sans profil individuel.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
 
-**Apparence :** Visage, costume précis et couleurs à documenter. Proposition sur mannequin anonyme. Gilet matelassé brique, pull à grosses mailles et pantalon de denim indigo. La sacoche et les bottines en cuir reprennent les tons chauds du gilet.
+**Apparence :** Traits et couleurs proposés par le projet. Gilet matelassé brique, pull à grosses mailles et pantalon de denim indigo. La sacoche et les bottines en cuir reprennent les tons chauds du gilet.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Profil de jeu et placement à définir dans la séquence correspondante.
+**Jeu :** Portrait consultable dans « Visages du récit » depuis le menu. Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** Hors parcours ou scène à préciser.
 
@@ -1445,7 +1653,9 @@ Identité du registre historique, sans profil individuel.
 
 **PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** context_image_only.
+**Visages du récit** · Portrait à gauche sur la [planche du menu](../portraits/arrivees.png).
+
+**Production documentaire :** illustration_present.
 
 #### Illustration de production — Samantha Monet — Une tenue civile
 
@@ -1467,12 +1677,36 @@ Identité du registre historique, sans profil individuel.
 
 **Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
 
-- La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire.
+- La tenue est présentée sur mannequin anonyme. Une planche distincte propose un visage. Les poses et états jouables restent à produire.
+
+#### Illustration de production — Arrivées — Samantha Monet et Tressa
+
+**Emplacement sur la planche** · à gauche.
+
+![Arrivées — Samantha Monet et Tressa](production/portraits-arrivees-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-portraits-arrivees-study-v1` ; 1774 × 887 ; 2830171 octets.
+
+**Sources :** [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
+
+- Le registre associe les deux noms à cette source. Les vêtements reprennent les deux études sur mannequin du projet. (R1).
+
+**Interprétations :**
+
+- Les cheveux roux de Samantha Monet reprennent la couleur du gilet. Le casque à micro de Tressa et les sangles claires évoquent le poste de pilotage.
+
+**Chronologie :** Étude de personnages du récit de 2179. La juxtaposition des portraits ne suppose aucune rencontre.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les traits du visage, l’âge apparent et la coiffure sont des propositions originales. La copie du menu présente chaque moitié séparément.
 
 **À compléter :**
 
-- Portrait et vêtements portés dans la scène précise à documenter.
-- Profil en jeu, PNG runtime et états propres à la scène à produire.
+- Confronter la proposition de visage et la tenue aux sources de la scène concernée.
+- Profil, sprites et états de jeu propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
 **Contrôles attendus :**
@@ -1660,11 +1894,11 @@ Pilote du véhicule de descente de Brackett.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
 
-**Apparence :** Visage, costume précis et couleurs à documenter. Proposition sur mannequin anonyme. Un harnais en toile claire traverse la combinaison orange. Les renforts aux genoux, les bottes bleues et le casque à micro proposent une lecture immédiate du poste de pilotage.
+**Apparence :** Traits et couleurs proposés par le projet. Un harnais en toile claire traverse la combinaison orange. Les renforts aux genoux, les bottes bleues et le casque à micro proposent une lecture immédiate du poste de pilotage.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Profil de jeu et placement à définir dans la séquence correspondante.
+**Jeu :** Portrait consultable dans « Visages du récit » depuis le menu. Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** dropship_arrival
 
@@ -1674,7 +1908,9 @@ Pilote du véhicule de descente de Brackett.
 
 **PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** context_image_only.
+**Visages du récit** · Portrait à droite sur la [planche du menu](../portraits/arrivees.png).
+
+**Production documentaire :** illustration_present.
 
 #### Illustration de production — Tressa — La tenue de descente
 
@@ -1696,12 +1932,36 @@ Pilote du véhicule de descente de Brackett.
 
 **Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
 
-- La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire.
+- La tenue est présentée sur mannequin anonyme. Une planche distincte propose un visage. Les poses et états jouables restent à produire.
+
+#### Illustration de production — Arrivées — Samantha Monet et Tressa
+
+**Emplacement sur la planche** · à droite.
+
+![Arrivées — Samantha Monet et Tressa](production/portraits-arrivees-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-portraits-arrivees-study-v1` ; 1774 × 887 ; 2830171 octets.
+
+**Sources :** [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
+
+- Le registre associe les deux noms à cette source. Les vêtements reprennent les deux études sur mannequin du projet. (R1).
+
+**Interprétations :**
+
+- Les cheveux roux de Samantha Monet reprennent la couleur du gilet. Le casque à micro de Tressa et les sangles claires évoquent le poste de pilotage.
+
+**Chronologie :** Étude de personnages du récit de 2179. La juxtaposition des portraits ne suppose aucune rencontre.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les traits du visage, l’âge apparent et la coiffure sont des propositions originales. La copie du menu présente chaque moitié séparément.
 
 **À compléter :**
 
-- Portrait et vêtements portés dans la scène précise à documenter.
-- Profil en jeu, PNG runtime et états propres à la scène à produire.
+- Confronter la proposition de visage et la tenue aux sources de la scène concernée.
+- Profil, sprites et états de jeu propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
 **Contrôles attendus :**
@@ -1717,11 +1977,11 @@ Membre de la récupération spatiale.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
 
-**Apparence :** Visage, costume précis et couleurs à documenter. Proposition sur mannequin anonyme. Sur le scaphandre ivoire, les épaules orange, les moufles brunes et la visière ambrée permettent de distinguer le premier membre de l’équipe de récupération.
+**Apparence :** Traits et couleurs proposés par le projet. Sur le scaphandre ivoire, les épaules orange, les moufles brunes et la visière ambrée permettent de distinguer le premier membre de l’équipe de récupération.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Profil de jeu et placement à définir dans la séquence correspondante.
+**Jeu :** Portrait consultable dans « Visages du récit » depuis le menu. Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** salvage_bay
 
@@ -1731,7 +1991,9 @@ Membre de la récupération spatiale.
 
 **PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** context_image_only.
+**Visages du récit** · Portrait à gauche sur la [planche du menu](../portraits/recuperation.png).
+
+**Production documentaire :** illustration_present.
 
 #### Illustration de production — Jernigan — Empiècements orange
 
@@ -1753,12 +2015,36 @@ Membre de la récupération spatiale.
 
 **Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
 
-- La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire.
+- La tenue est présentée sur mannequin anonyme. Une planche distincte propose un visage. Les poses et états jouables restent à produire.
+
+#### Illustration de production — Récupération spatiale — Jernigan et Landers
+
+**Emplacement sur la planche** · à gauche.
+
+![Récupération spatiale — Jernigan et Landers](production/portraits-recuperation-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-portraits-recuperation-study-v1` ; 1774 × 887 ; 2787483 octets.
+
+**Sources :** [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
+
+- Le registre associe les deux noms à cette source. Les vêtements reprennent les deux études sur mannequin du projet. (R1).
+
+**Interprétations :**
+
+- Le visage buriné de Jernigan et les cheveux ras de Landers se détachent des cols rigides. Les casques retirés permettent de comparer les deux expressions.
+
+**Chronologie :** Étude de personnages du récit de 2179. La juxtaposition des portraits ne suppose aucune rencontre.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les traits du visage, l’âge apparent et la coiffure sont des propositions originales. La copie du menu présente chaque moitié séparément.
 
 **À compléter :**
 
-- Portrait et vêtements portés dans la scène précise à documenter.
-- Profil en jeu, PNG runtime et états propres à la scène à produire.
+- Confronter la proposition de visage et la tenue aux sources de la scène concernée.
+- Profil, sprites et états de jeu propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
 **Contrôles attendus :**
@@ -1774,11 +2060,11 @@ Membre de la récupération à individualiser.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
 
-**Apparence :** Visage, costume précis et couleurs à documenter. Proposition sur mannequin anonyme. Les gants bleus reprennent la couleur du plastron et des guêtres. Une poche de toile latérale accompagne le vêtement de récupération.
+**Apparence :** Traits et couleurs proposés par le projet. Les gants bleus reprennent la couleur du plastron et des guêtres. Une poche de toile latérale accompagne le vêtement de récupération.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Profil de jeu et placement à définir dans la séquence correspondante.
+**Jeu :** Portrait consultable dans « Visages du récit » depuis le menu. Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** salvage_bay
 
@@ -1788,7 +2074,9 @@ Membre de la récupération à individualiser.
 
 **PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** context_image_only.
+**Visages du récit** · Portrait à droite sur la [planche du menu](../portraits/recuperation.png).
+
+**Production documentaire :** illustration_present.
 
 #### Illustration de production — Landers — Le plastron bleu
 
@@ -1810,12 +2098,36 @@ Membre de la récupération à individualiser.
 
 **Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
 
-- La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire.
+- La tenue est présentée sur mannequin anonyme. Une planche distincte propose un visage. Les poses et états jouables restent à produire.
+
+#### Illustration de production — Récupération spatiale — Jernigan et Landers
+
+**Emplacement sur la planche** · à droite.
+
+![Récupération spatiale — Jernigan et Landers](production/portraits-recuperation-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-portraits-recuperation-study-v1` ; 1774 × 887 ; 2787483 octets.
+
+**Sources :** [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
+
+- Le registre associe les deux noms à cette source. Les vêtements reprennent les deux études sur mannequin du projet. (R1).
+
+**Interprétations :**
+
+- Le visage buriné de Jernigan et les cheveux ras de Landers se détachent des cols rigides. Les casques retirés permettent de comparer les deux expressions.
+
+**Chronologie :** Étude de personnages du récit de 2179. La juxtaposition des portraits ne suppose aucune rencontre.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les traits du visage, l’âge apparent et la coiffure sont des propositions originales. La copie du menu présente chaque moitié séparément.
 
 **À compléter :**
 
-- Portrait et vêtements portés dans la scène précise à documenter.
-- Profil en jeu, PNG runtime et états propres à la scène à produire.
+- Confronter la proposition de visage et la tenue aux sources de la scène concernée.
+- Profil, sprites et états de jeu propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
 **Contrôles attendus :**
@@ -1831,11 +2143,11 @@ Membre de la récupération à individualiser.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
 
-**Apparence :** Visage, costume précis et couleurs à documenter. Proposition sur mannequin anonyme. Des rayures jaunes sur les manches reprennent le jaune des épaules. Une lampe domine la visière et les renforts gris signalent les articulations.
+**Apparence :** Traits et couleurs proposés par le projet. Des rayures jaunes sur les manches reprennent le jaune des épaules. Une lampe domine la visière et les renforts gris signalent les articulations.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Profil de jeu et placement à définir dans la séquence correspondante.
+**Jeu :** Portrait consultable dans « Visages du récit » depuis le menu. Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** salvage_bay
 
@@ -1845,7 +2157,9 @@ Membre de la récupération à individualiser.
 
 **PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** context_image_only.
+**Visages du récit** · Portrait à gauche sur la [planche du menu](../portraits/equipage.png).
+
+**Production documentaire :** illustration_present.
 
 #### Illustration de production — Fleet — Les brassards jaunes
 
@@ -1867,12 +2181,36 @@ Membre de la récupération à individualiser.
 
 **Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
 
-- La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire.
+- La tenue est présentée sur mannequin anonyme. Une planche distincte propose un visage. Les poses et états jouables restent à produire.
+
+#### Illustration de production — À bord — Fleet et Moore
+
+**Emplacement sur la planche** · à gauche.
+
+![À bord — Fleet et Moore](production/portraits-equipage-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-portraits-equipage-study-v1` ; 1774 × 887 ; 2779314 octets.
+
+**Sources :** [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
+
+- Le registre associe les deux noms à cette source. Les vêtements reprennent les deux études sur mannequin du projet. (R1).
+
+**Interprétations :**
+
+- Les cheveux noirs de Fleet contrastent avec les bandes jaunes du vêtement. Moore garde un casque audio autour du cou, au-dessus du blouson en cuir.
+
+**Chronologie :** Étude de personnages du récit de 2179. La juxtaposition des portraits ne suppose aucune rencontre.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les traits du visage, l’âge apparent et la coiffure sont des propositions originales. La copie du menu présente chaque moitié séparément.
 
 **À compléter :**
 
-- Portrait et vêtements portés dans la scène précise à documenter.
-- Profil en jeu, PNG runtime et états propres à la scène à produire.
+- Confronter la proposition de visage et la tenue aux sources de la scène concernée.
+- Profil, sprites et états de jeu propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
 **Contrôles attendus :**
@@ -1888,11 +2226,11 @@ Reste au poste de pilotage pendant que les trois autres récupérateurs descende
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
 
-**Apparence :** Visage, costume précis et couleurs à documenter. Proposition sur mannequin anonyme. Le blouson court en cuir usé laisse voir les poignets rayés de la combinaison marine. Un casque audio repose autour du cou.
+**Apparence :** Traits et couleurs proposés par le projet. Le blouson court en cuir usé laisse voir les poignets rayés de la combinaison marine. Un casque audio repose autour du cou.
 
 **Chronologie :** Récupération spatiale, 16 mai 2179.
 
-**Jeu :** Profil de jeu et placement à définir dans la séquence correspondante.
+**Jeu :** Portrait consultable dans « Visages du récit » depuis le menu. Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** salvage_flight_deck
 
@@ -1902,7 +2240,9 @@ Reste au poste de pilotage pendant que les trois autres récupérateurs descende
 
 **PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** context_image_only.
+**Visages du récit** · Portrait à droite sur la [planche du menu](../portraits/equipage.png).
+
+**Production documentaire :** illustration_present.
 
 #### Illustration de production — Moore — La veste du quart
 
@@ -1924,12 +2264,36 @@ Reste au poste de pilotage pendant que les trois autres récupérateurs descende
 
 **Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
 
-- La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire.
+- La tenue est présentée sur mannequin anonyme. Une planche distincte propose un visage. Les poses et états jouables restent à produire.
+
+#### Illustration de production — À bord — Fleet et Moore
+
+**Emplacement sur la planche** · à droite.
+
+![À bord — Fleet et Moore](production/portraits-equipage-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-portraits-equipage-study-v1` ; 1774 × 887 ; 2779314 octets.
+
+**Sources :** [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
+
+- Le registre associe les deux noms à cette source. Les vêtements reprennent les deux études sur mannequin du projet. (R1).
+
+**Interprétations :**
+
+- Les cheveux noirs de Fleet contrastent avec les bandes jaunes du vêtement. Moore garde un casque audio autour du cou, au-dessus du blouson en cuir.
+
+**Chronologie :** Étude de personnages du récit de 2179. La juxtaposition des portraits ne suppose aucune rencontre.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les traits du visage, l’âge apparent et la coiffure sont des propositions originales. La copie du menu présente chaque moitié séparément.
 
 **À compléter :**
 
-- Portrait et vêtements portés dans la scène précise à documenter.
-- Profil en jeu, PNG runtime et états propres à la scène à produire.
+- Confronter la proposition de visage et la tenue aux sources de la scène concernée.
+- Profil, sprites et états de jeu propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
 **Contrôles attendus :**
@@ -7095,7 +7459,7 @@ Support mural ou suspendu pour réseaux. 14 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 3 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 4 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Salle des archives ; Magasin de fret ; Distribution électrique ; Station de pompage ; Galerie technique ; Processeur six ; Monte-charge du processeur ; Soubassements envahis ; Galerie du refroidissement ; Conduits de l’habitat ; Conduits de l’infirmerie ; Conduits des prospecteurs ; Relais de communications ; Terrasse des antennes
 
@@ -7104,6 +7468,7 @@ Support mural ou suspendu pour réseaux. 14 placement(s) de base.
 **Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
 
 - records-detail-2 · records · x 0 · y -64
+- power-detail-4 · power · x -32 · y -40
 - service-detail-3 · service · x 0 · y -96
 - vent_med-detail-2 · vent_med · x 0 · y -48
 
@@ -7349,7 +7714,7 @@ Levage nécessitant support et charge cohérents. 4 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 2 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Garage des prospecteurs ; Monte-charge du processeur ; Hangar scientifique ; Atelier de manutention
 
@@ -7358,6 +7723,7 @@ Levage nécessitant support et charge cohérents. 4 placement(s) de base.
 **Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
 
 - hangar-detail-0 · hangar · x -96 · y 0
+- workshop-set-0 · workshop · x -108 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -8001,11 +8367,15 @@ Coffret mural de secours, légende conservée. 9 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Coursive centrale ; Coursive résidentielle ; Réfectoire ; Centre de loisirs ; Magasin de fret ; Galerie technique ; Buanderie ; Atelier de manutention ; Dérivation des eaux grises
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-31,"right":31,"top":-128,"bottom":-26,"width":62,"height":102,"centerX":0,"mountHeight":26},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- wash-detail-4 · wash · x -24 · y -104
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -8350,7 +8720,7 @@ Rangement au vitrage réellement transparent. 2 placement(s) de base.
 
 **Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
 
-- science-detail-0 · science · x 56 · y 0
+- science-detail-0 · science · x -92 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -8567,7 +8937,7 @@ Vêtement accroché à hauteur cohérente. 5 placement(s) de base.
 **Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
 
 - shuttle-detail-0 · shuttle · x -80 · y 0
-- wash-detail-0 · wash · x 0 · y -128
+- wash-detail-0 · wash · x -88 · y -128
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -8737,11 +9107,15 @@ Plan de travail scientifique ; certaines instances sont physiques. 3 placement(s
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor avec 2 exemplaire(s) physique(s) conservés sous rendu natif. 
+**Jeu :** Décor avec 2 exemplaire(s) physique(s) conservés sous rendu natif.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Laboratoire de la Compagnie ; Atelier biomédical
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-77,"right":77,"top":-114,"bottom":-3,"width":154,"height":111,"centerX":0,"mountHeight":3},"physicalFootprints":[{"id":"science-cover1","room":"science","footprint":{"w":210,"d":0.15}},{"id":"biomed-cover2","room":"biomed","footprint":{"w":190,"d":0.14}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- science-detail-1 · science · x -36 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -9367,7 +9741,7 @@ Réservoir, régulateur et support stable. 7 placement(s) de base.
 
 **Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
 
-- science-detail-2 · science · x -104 · y 0
+- science-detail-2 · science · x 48 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -10036,11 +10410,15 @@ Réserve visible distincte de l’objet d’inventaire. 2 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Cache des conduits ; Office de la cuisine
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-29,"right":39,"top":-40,"bottom":0,"width":68,"height":40,"centerX":5,"mountHeight":0},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- pantry-set-4 · pantry · x -48 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -10495,7 +10873,7 @@ Cuve, robinet et raccords. 7 placement(s) de base.
 
 **Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
 
-- science-set-3 · science · x -96 · y 0
+- science-set-3 · science · x 56 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 

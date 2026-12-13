@@ -915,7 +915,7 @@ test('decorative mounts separate crowded drawings without moving map data or blo
   const seen = new Set(), rooms = new Set(), saved = JSON.stringify(fixture.sim.s);
   const map = JSON.stringify(fixture.context.ROP_DATA.rooms);
   const onWall = new Set(['screen', 'noticeboard', 'wall-clock', 'medical-cross', 'white-monitor',
-    'cable-tray', 'vent-cover', 'duct-junction', 'hanging-coat', 'hose-reel']);
+    'cable-tray', 'vent-cover', 'duct-junction', 'hanging-coat', 'hose-reel', 'fire-cabinet']);
   const overlap = (a, b) => {
     const width = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left));
     const height = Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
@@ -952,7 +952,9 @@ test('decorative mounts separate crowded drawings without moving map data or blo
         assert.equal(pngs(calls).length, 1, prop.id);
         const [tx, ty] = calls.find(c => c.method === 'translate').args;
         assert.ok(Math.abs(tx - x - dx) < 1e-6 && Math.abs(ty - y - dy) < 1e-6, prop.id);
-        assert.equal(words(calls).length, 0, 'No native caption may be displaced.');
+        // Only the inscriptions printed on these two bodies may move.
+        const print = { 'pantry-set-4': 'FOOD', 'wash-detail-4': 'FIRE' }[prop.id];
+        assert.deepEqual(words(calls), print ? [print] : [], prop.id);
         assert.ok(current.left >= 64 && current.right <= room.width - 64);
         for (const door of room.portals) {
           const zone = { left: door.x - 76, right: door.x + 76, top: 230, bottom: 670, area: 152 * 440 };
@@ -967,13 +969,14 @@ test('decorative mounts separate crowded drawings without moving map data or blo
     }
   }
   assert.deepEqual([...seen].sort(), Object.keys(decorativeMounts).sort());
-  assert.equal(rooms.size, 30);
-  assert.deepEqual([before, after], [53, 5], 'More than 35% of the smaller rectangle overlaps: ' + before + ' -> ' + after);
+  assert.equal(rooms.size, 32);
+  assert.equal(seen.size, 50);
+  assert.deepEqual([before, after], [53, 0], 'More than 35% of the smaller rectangle overlaps: ' + before + ' -> ' + after);
   assert.equal(JSON.stringify(fixture.context.ROP_DATA.rooms), map);
   assert.equal(JSON.stringify(fixture.sim.s), saved);
 });
 
-test('native captions retain their exact words, world position, size and colour above decorative PNGs', async () => {
+test('native captions retain their exact words, position relative to each housing, size and colour above decorative PNGs', async () => {
   const native = await runtime(), covered = await runtime(Object.keys(propLayouts).map(kind => propAsset(kind)));
   native.renderer.scale = covered.renderer.scale = 1.35;
   native.renderer.cam = covered.renderer.cam = 100;
@@ -985,8 +988,9 @@ test('native captions retain their exact words, world position, size and colour 
     globalAlpha: .63, font: '13px serif', textAlign: 'right'
   });
   const labels = new Set();
-  for (const kind of Object.keys(propLayouts)) {
-    const { room, prop } = roomProps(covered.context).find(row => row.prop.kind === kind && decorative(row.prop));
+  for (const { room, prop } of roomProps(covered.context)) {
+    const kind = prop.kind;
+    if (!Object.hasOwn(propLayouts, kind) || !decorative(prop)) continue;
     native.calls.length = 0; covered.calls.length = 0;
     const nativeBefore = native.canvasState(), coveredBefore = covered.canvasState();
     native.renderer.prop(prop, room, native.sim.s);
@@ -1000,7 +1004,10 @@ test('native captions retain their exact words, world position, size and colour 
       labels.add(label.args[0]);
       const [tx, ty] = native.calls.find(call => call.method === 'translate').args;
       const [sx, sy] = native.calls.find(call => call.method === 'scale').args;
-      assert.deepEqual(imageLabels[index].args, [label.args[0], tx + label.args[1] * sx, ty + label.args[2] * sy]);
+      const [dx, dy] = decorativeMounts[prop.id] || [0, 0];
+      assert.deepEqual(imageLabels[index].args, [label.args[0],
+        tx + dx * covered.renderer.scale + label.args[1] * sx,
+        ty + dy * covered.renderer.scale + label.args[2] * sy], prop.id);
       // Compare the paint captured at fillText, not the correctly restored
       // post-draw context. Native text is scaled by its enclosing transform.
       const originalPaint = label.styles, imagePaint = imageLabels[index].styles;
@@ -1012,7 +1019,7 @@ test('native captions retain their exact words, world position, size and colour 
       assert.equal(imagePaint.globalAlpha, originalPaint.globalAlpha);
     }
   }
-  assert.deepEqual([...labels].sort(), ['!', 'FIRE', 'FOOD', 'FUEL', 'HAB 11', 'HADLEY’S HOPE', 'HOME', 'SERVICE', 'STOCK', 'UNITÉ OBSTÉTRICALE', 'W-Y']);
+  assert.deepEqual([...labels].sort(), ['!', 'FIRE', 'FOOD', 'FUEL', 'HAB 11', 'HAB 13', 'HAB 15', 'HADLEY’S HOPE', 'HOME', 'SERVICE', 'STOCK', 'UNITÉ OBSTÉTRICALE', 'W-Y']);
   const doors = roomProps(covered.context).filter(row => row.prop.kind === 'hab-door' && decorative(row.prop));
   assert.equal(doors.length, 3);
   for (const { room, prop } of doors) {

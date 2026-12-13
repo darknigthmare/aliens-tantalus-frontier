@@ -40,7 +40,9 @@ import { publicMissionArtPathAdmissionPass10 } from './public-mission-art-pass10
 import { publicHiveWorldNucleusPathAdmissionPass10 } from './public-hive-world-nucleus-pass10.mjs';
 import { publicPlayerEnsemblesPathAdmissionPass11 } from './public-player-ensembles-pass11.mjs';
 import { publicPlayerEnsemblesPathAdmissionPass13 } from './public-player-ensembles-pass13.mjs';
+import { publicPlayerEnsemblesPathAdmissionPass14 } from './public-player-ensembles-pass14.mjs';
 import { publicCovenantCyclesPathAdmissionPass13 } from './public-covenant-cycles-pass13.mjs';
+import { publicCovenantFaunaPathAdmissionPass14 } from './public-covenant-fauna-pass14.mjs';
 import { publicStoryDossierArtPathAdmissionV188 } from './public-story-dossier-art-v188.mjs';
 import { publicStoryDossierArtPathAdmissionV189 } from './public-story-dossier-art-v189.mjs';
 import { relative } from 'node:path';
@@ -406,11 +408,16 @@ export function createBuildAssetFilter(projectRoot, {
     if (playerEnsemblesPass11 !== null) return playerEnsemblesPass11;
     const playerEnsemblesPass13 = publicPlayerEnsemblesPathAdmissionPass13(sourcePath, { directory: sourcePath === 'assets/story/ensembles-pass13', built: true });
     if (playerEnsemblesPass13 !== null) return playerEnsemblesPass13;
+    const playerEnsemblesPass14 = publicPlayerEnsemblesPathAdmissionPass14(sourcePath, { directory: sourcePath === 'assets/story/ensembles-pass14', built: true });
+    if (playerEnsemblesPass14 !== null) return playerEnsemblesPass14;
     const covenantCyclesPass13 = publicCovenantCyclesPathAdmissionPass13(sourcePath, { directory: sourcePath === 'assets/story/covenant-pass13', built: true });
     if (covenantCyclesPass13 !== null) return covenantCyclesPass13;
+    const covenantFaunaPass14 = publicCovenantFaunaPathAdmissionPass14(sourcePath, { directory: sourcePath === 'assets/story/covenant-pass14', built: true });
+    if (covenantFaunaPass14 !== null) return covenantFaunaPass14;
     if (/^src\/route-depot-crossing-pass11/i.test(sourcePath)) return sourcePath === 'src/route-depot-crossing-pass11.js';
     if (/^src\/music-score-pass12/i.test(sourcePath)) return sourcePath === 'src/music-score-pass12.js';
     if (/^src\/fronts(?:-ui)?-pass13/i.test(sourcePath)) return sourcePath === 'src/fronts-pass13.js' || sourcePath === 'src/fronts-ui-pass13.js';
+    if (/^src\/fronts(?:-ui)?-pass14/i.test(sourcePath)) return sourcePath === 'src/fronts-pass14.js' || sourcePath === 'src/fronts-ui-pass14.js';
     const voyageCanopyAdmissionV191 = publicVoyageCanopyPathAdmissionV191(sourcePath, { directory: sourcePath === 'assets/story/voyage-v191' });
     if (voyageCanopyAdmissionV191 !== null) return voyageCanopyAdmissionV191;
     const voyageArtAdmissionV190 = publicVoyageArtPathAdmissionV190(sourcePath, { directory: sourcePath === 'assets/story/voyage-v190' });

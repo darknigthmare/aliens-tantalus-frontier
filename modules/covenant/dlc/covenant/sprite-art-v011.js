@@ -35,6 +35,7 @@
   class CovenantSpriteRenderer extends Parent {
     constructor(canvas, engine) {
       super(canvas, engine);
+      this.faunaObservers = new WeakMap();
       this.spriteRegistry = root.CovenantSpritesV011;
       this.spriteDrawsV011 = { human: 0, creature: 0, weapon: 0, prop: 0, background: 0 };
       this.spriteFrameDrawsV012 = Object.create(null);
@@ -148,14 +149,41 @@
       this.c.restore(); this.spriteDrawsV011.human++;
       if (sprite.cycle) this.spriteFrameDrawsV012[sprite.entry.id] = (this.spriteFrameDrawsV012[sprite.entry.id] || 0) + 1;
     }
+    faunaPose(enemy) {
+      const E = this.engine, time = E.state.time, room = E.room.id;
+      // An idle animal can patrol. An investigating one can be stationary.
+      // Integrate observed travel only, discarding discontinuities and warps.
+      const previous = this.faunaObservers.get(enemy);
+      if (enemy.room !== room || enemy.pursuit || enemy.y ||
+          !['idle', 'chase', 'investigate', 'search', 'recover'].includes(enemy.phase)
+          || ![time, enemy.x, enemy.z].every(Number.isFinite)) {
+        this.faunaObservers.delete(enemy);
+        return null;
+      }
+      const fresh = !previous || previous.state !== E.state || previous.room !== room
+        || time < previous.time || time - previous.time > .15;
+      const delta = fresh ? 0 : Math.hypot(enemy.x - previous.x, (enemy.z - previous.z) * 510);
+      const held = !fresh && time === previous.time && delta === 0 && previous.action === enemy.phase;
+      const moving = held ? previous.moving :
+        !fresh && time > previous.time && delta > .01 && delta <= 300 * (time - previous.time) + 1;
+      const distance = moving ? previous.distance + delta : 0;
+      const stride = enemy.kind === 'facehugger' ? 50 : enemy.kind === 'neomorph' ? 108 : 123;
+      this.faunaObservers.set(enemy, { state: E.state, room, time, x: enemy.x, z: enemy.z,
+        moving, distance, action: enemy.phase });
+      return this.spriteRegistry?.fauna?.(enemy.id, enemy.kind, room, moving,
+        moving ? distance / stride : time / 1.6);
+    }
     creature(enemy) {
       const E = this.engine, sequence = E.state.sequence;
       if (!enemy.alive || E.room.crawl || sequence?.enemy === enemy.id || enemy.phase === 'captured'
-        || enemy.phase === 'retreated' || enemy.phase === 'windup' || enemy.stun > 0) return super.creature(enemy);
+        || enemy.phase === 'retreated' || enemy.phase === 'windup' || enemy.stun > 0) {
+        this.faunaObservers.delete(enemy);
+        return super.creature(enemy);
+      }
       // An airborne attack sprite is valid only during the actual lunge.
       const state = enemy.phase === 'lunge' ? 'attack'
         : ['idle', 'search', 'recover'].includes(enemy.phase) ? 'idle' : 'walk';
-      const sprite = this.visual('creature', enemy.kind, state);
+      const sprite = this.faunaPose(enemy) || this.visual('creature', enemy.kind, state);
       if (!sprite) return super.creature(enemy);
       const p = this.project(enemy.x, enemy.z);
       if (p.x < -320 || p.x > this.W + 320) return;
@@ -165,6 +193,7 @@
       this.c.scale(p.s * (enemy.facing || -1) * sprite.entry.sourceFacing, p.s);
       this.drawPose(sprite, sprite.entry.logicalHeight); this.c.restore();
       this.spriteDrawsV011.creature++;
+      if (sprite.cycle) this.spriteFrameDrawsV012[sprite.entry.id] = (this.spriteFrameDrawsV012[sprite.entry.id] || 0) + 1;
     }
     gun(id, x = 19, y = -73, scale = 1) {
       const sprite = this.visual('weapon', id), box = WEAPON_BOX[id];
@@ -250,6 +279,15 @@
 .expedition-position{margin:8px 0 12px;color:var(--ink);font-variant-numeric:tabular-nums}
 .expedition-record button{font-size:12px;min-height:40px;padding:8px 12px}
 `;
+    style.textContent += `
+.bay-record figure{width:min(240px,46%);margin:0;line-height:0}
+.bay-record img{width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+.bay-record h4{font:400 20px Georgia,serif;margin:8px 0;color:var(--ink)}
+.bay-record label{display:block;font-size:13px;font-variant-numeric:tabular-nums}
+.bay-record input{display:block;height:34px;width:100%;margin:0 0 5px;accent-color:var(--warm)}
+.bay-record output{color:var(--warm);font-weight:bold}
+@media(max-width:540px){.bay-record figure{width:100%;max-width:190px}.bay-record{justify-content:center}}
+`;
     document.head.append(style);
     // Only react to rebuilding the page or its selected article. Updating
     // the frame counter must never start another image request.
@@ -258,6 +296,7 @@
       const button = selectedEntry();
       if (!button || !panel.open || !document.getElementById('codexRead')) return;
       if (document.querySelector('#codexRead .expedition-record')) return;
+      if (button.dataset.entry === 'room-juggernaut') return irisRecord(panel, button);
       expeditionRecord(panel, { button, id: button.dataset.entry, title: button.textContent });
     }).observe(body, { childList: true, subtree: true });
   }
@@ -314,6 +353,48 @@
     };
     image.decoding = 'async';
     image.src = sheet.path;
+  }
+  // The native wreck dossier is earned on entry. The player can examine the
+  // aperture at five detents. This panel does not control any map exit.
+  function irisRecord(panel, button) {
+    const plates = root.CovenantSpriteRegistryV011?.IRIS_PLATES;
+    if (!plates || plates.length !== 5) return;
+    const host = root.document.getElementById('codexRead');
+    const active = () => host.isConnected && panel.open && selectedEntry() === button;
+    const requests = plates.map(plate => new Promise(resolve => {
+      const image = new root.Image();
+      image.onload = () => resolve(image.naturalWidth === plate.width && image.naturalHeight === plate.height
+        ? image : null);
+      image.onerror = () => resolve(null);
+      image.decoding = 'async';
+      image.src = plate.path;
+    }));
+    Promise.all(requests).then(images => {
+      if (!active() || images.some(img => !img)) return;
+      const record = root.document.createElement('section');
+      record.className = 'expedition-record bay-record';
+      record.innerHTML = '<figure></figure><div><small>RELEVÉ DE SOUTE</small>' +
+        '<h4>Iris du Juggernaut</h4><label>Ouverture · cran <output>1 / 5</output>' +
+        '<input type="range" min="0" max="100" step="25" value="0"></label>' +
+        '<button type="button">Fermer</button> <button type="button">Ouvrir</button></div>';
+      const slider = record.querySelector('input'), value = record.querySelector('output');
+      const [close, open] = record.querySelectorAll('button');
+      function display(index) {
+        const img = images[index];
+        value.value = (index + 1) + ' / 5';
+        slider.value = index * 25;
+        slider.setAttribute('aria-valuetext', value.value);
+        img.alt = 'Iris de soute · cran ' + value.value;
+        record.querySelector('figure').replaceChildren(img);
+        close.disabled = !index;
+        open.disabled = index === images.length - 1;
+      }
+      close.onclick = () => display(Math.max(0, slider.valueAsNumber / 25 - 1));
+      open.onclick = () => display(Math.min(4, slider.valueAsNumber / 25 + 1));
+      slider.oninput = () => display(slider.valueAsNumber / 25);
+      display(0);
+      host.append(record);
+    });
   }
   installExpeditionRecords();
   root.CovenantRenderer = CovenantSpriteRenderer;

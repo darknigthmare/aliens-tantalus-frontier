@@ -262,6 +262,7 @@ export function resolvePlayerModularRigV126({bodyRig,appearance,images}={}) {
     point(belt.x+512,belt.y-512),point(belt.x+512,belt.y+3*bodyRig.scale),
     point(belt.x-512,belt.y+3*bodyRig.scale)],clipMatrix:{a:1,b:0,c:0,d:1,e:0,f:0},
     sourceSeparation:'jacket-above-articulated-belt'} : {};
+  if (torsoPart.sleeveInFront) beltClip.sleeveInFront = true;
   layers.push(layer('torso','torso',slots.torso,colonialTorso?.asset || UPPER,anatomical.family,torsoPart,torsoMatrix,beltClip));
   if(waistPouch) {
     const p=waistPouch.part,beltPoint=validPoint(bodyRig.modularBeltV142)
@@ -416,7 +417,11 @@ export function drawPlayerModularRigV126(ctx,options={}) {
   };
   ctx.save();
   const back=resolved.layers.find(l=>l.id==='back');if(back)draw(back);
-  drawArm('far','upper');drawArm('far','fore');drawArm('near','upper');
+  // The heavy jackets have an opaque lining inside the arm opening.
+  // Place the sleeve over that lining and behind the front accessories.
+  const frontSleeve = !identity && resolved.layers.some(l => l.id === 'torso' && l.sleeveInFront);
+  drawArm('far','upper');drawArm('far','fore');
+  if (!frontSleeve) drawArm('near','upper');
   let identityLegs=false;
   for(const l of resolved.layers) {
     if(l.id==='back')continue;
@@ -438,6 +443,7 @@ export function drawPlayerModularRigV126(ctx,options={}) {
       continue;
     }
     draw(l);
+    if (frontSleeve && l.id === 'torso') drawArm('near','upper');
   }
   if(hasWeapon) {
     ctx.save();options.drawWeapon(ctx,weaponPose);ctx.restore();

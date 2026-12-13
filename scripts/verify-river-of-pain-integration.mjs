@@ -10,6 +10,7 @@ import { RIVER_OF_PAIN_MANIFEST as manifest, RIVER_OF_PAIN_ROOT as dlc,
   RIVER_OF_PAIN_RUNTIME as runtime, riverOfPainPathAdmission,
   RIVER_OF_PAIN_VISUAL_ROOT as visualRoot, RIVER_OF_PAIN_VISUAL_ASSETS as visualAssets,
   riverOfPainVisualAssetRows, riverOfPainPlaneRows, riverOfPainPlaneStudy, RIVER_OF_PAIN_PLANES as planes,
+  riverOfPainPortraitRows, riverOfPainPortraitStudy, RIVER_OF_PAIN_PORTRAITS as portraits,
   verifyRiverOfPainRecovery, copyRiverOfPainRuntime, verifyRiverOfPainRuntime } from './river-of-pain-distribution.mjs';
 import { isPublicDistributionPathV86, isPublicDistributionTextV86 } from './verify-public-release-v86.mjs';
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -183,6 +184,10 @@ test('visual tooling and standalone metadata stay source-only and satisfy the sh
     ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html", "d1664e1e5b2745d2511f8bf076d0e04092fa75f8f97fb83abfc9a6643903988e"],
     ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json", "e21fef62bb98a523ab1b265a5a85a749137d7461694afb53a4a9cece8edba8f1"],
   ]);
+  const pass14SourceOnlyMetadata = new Map([
+    ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html", "2e85291a550745a32eb4ae87c098e44c6c2d1951ebc15c54356a72b1b9682c7d"],
+    ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json", "367ca3f615d0177bde666035b80ff6918cfbcfc6784f0717bec50f98bb13925b"],
+  ]);
   for (const path of [...manifest.visualSourceFiles,
     'docs/development/RIVER_OF_PAIN_SPRITE_INVENTORY.md',
     'docs/development/RIVER_OF_PAIN_SPRITE_REFERENCES.md',
@@ -195,7 +200,7 @@ test('visual tooling and standalone metadata stay source-only and satisfy the sh
     if (/\.(?:js|mjs|py|json|css|html|md|webmanifest)$/i.test(path)) {
       const bytes = await readFile(join(root, path));
       if (sourceOnlyMetadata.has(path)) {
-        assert.equal(createHash('sha256').update(bytes).digest('hex'), pass13SourceOnlyMetadata.get(path) || pass12SourceOnlyMetadata.get(path) || pass11SourceOnlyMetadata.get(path) || pass10SourceOnlyMetadata.get(path) || pass9SourceOnlyMetadata.get(path) || pass8SourceOnlyMetadata.get(path) || pass7SourceOnlyMetadata.get(path) || pass6SourceOnlyMetadata.get(path) || pass5SourceOnlyMetadata.get(path) || currentSourceOnlyMetadata.get(path) || sourceOnlyMetadata.get(path),
+        assert.equal(createHash('sha256').update(bytes).digest('hex'), pass14SourceOnlyMetadata.get(path) || pass13SourceOnlyMetadata.get(path) || pass12SourceOnlyMetadata.get(path) || pass11SourceOnlyMetadata.get(path) || pass10SourceOnlyMetadata.get(path) || pass9SourceOnlyMetadata.get(path) || pass8SourceOnlyMetadata.get(path) || pass7SourceOnlyMetadata.get(path) || pass6SourceOnlyMetadata.get(path) || pass5SourceOnlyMetadata.get(path) || currentSourceOnlyMetadata.get(path) || sourceOnlyMetadata.get(path),
           'Changed exact source-only provenance: ' + path);
         assert.equal(isPublicDistributionTextV86(bytes.toString('utf8')), false,
           'Generation UUIDs must remain rejected by the public-text scanner: ' + path);
@@ -306,7 +311,9 @@ test('costume studies document context only and V115 references keep their origi
     const r = records.get(a.targets[0].recordId);
     assert.equal(r.category, 'personnages');
     assert.deepEqual(a.targets, [{ recordId: r.id, role: 'context' }]);
-    assert.equal(r.productionStatus.generation, 'context_image_only');
+    assert.equal(r.productionStatus.generation, 'illustration_present');
+    assert.ok(r.menuPortrait);
+    assert.equal(r.productionAssets.filter(a => a.relation === 'subject').length, 1);
     assert.equal(r.status.integration, 'absent');
     assert.equal(r.assetIds.length, 0);
     assert.equal(a.validation.fidelity1to1, 'not_certified');
@@ -328,4 +335,51 @@ test('costume studies document context only and V115 references keep their origi
     assert.ok(original.equals(await readFile(join(root, copy.file))));
     assert.equal(riverOfPainPathAdmission(copy.file, { built: true }), false);
   }
+});
+
+test('portrait sheets retain both costume references, menu order and bytes without adding playable sprites', async () => {
+  const bible = JSON.parse(await readFile(join(root, visualRoot, 'bible/BIBLE_FLEUVE_DOULEUR.json')));
+  const renderer = await readFile(join(root, visualRoot, 'actors-props-png.js'), 'utf8');
+  const menu = JSON.parse(renderer.match(/const studies = (\[[\s\S]*?\n    \]);/)[1]);
+  assert.equal(menu.length, 14);
+  assert.equal(bible.summary.portraitSubjects, menu.length);
+  assert.equal(bible.summary.portraitStudies, portraits.length);
+  assert.equal(bible.summary.recordsWithDedicatedPng, 268);
+  assert.equal(bible.summary.recordsWithProductionContextOnly, 0);
+  assert.equal(bible.summary.confirmed1to1Records, 0);
+  assert.equal(bible.summary.pngFiles, 143);
+  for (const [index, sheet] of portraits.entries()) {
+    const source = riverOfPainPortraitStudy(sheet.key);
+    assert.equal(riverOfPainPathAdmission(source), true);
+    assert.equal(riverOfPainPathAdmission(source, { built: true }), false);
+    assert.equal(riverOfPainPathAdmission(sheet.path, { built: true }), true);
+    const original = await readFile(join(root, source));
+    assert.ok(original.equals(await readFile(join(root, sheet.path))));
+    assert.equal(createHash('sha256').update(original).digest('hex'), sheet.sha256);
+    for (const [side, id] of sheet.ids.entries()) {
+      const r = bible.records.find(r => r.id === 'rop:personnages:' + id);
+      const card = menu[index * 2 + side];
+      assert.deepEqual([card.id, card.name, card.side, visualRoot + '/' + card.file], [id, r.name, side, sheet.path]);
+      const portrait = r.productionAssets.find(a => a.kind === 'portrait_study');
+      const outfit = r.productionAssets.find(a => a.kind === 'costume_study');
+      assert.deepEqual(portrait.generation.projectSources[side], { recordId: r.id, path: outfit.file, sha256: outfit.sha256 });
+      assert.equal(outfit.relation, 'context');
+      assert.equal(portrait.relation, 'subject');
+      assert.equal(portrait.file, source);
+      assert.equal(portrait.sha256, sheet.sha256);
+      assert.equal(portrait.panelLocation, side ? 'à droite' : 'à gauche');
+      assert.equal(r.menuPortrait.side, side ? 'right' : 'left');
+      assert.equal(r.menuPortrait.productionAssetId, portrait.id);
+      assert.equal(r.status.integration, 'absent');
+      assert.equal(r.assetIds.length, 0);
+    }
+  }
+  const [first, ...rest] = portraits;
+  for (const invalid of [{ path: visualRoot + '/portraits/../private.png' }, { key: 'other' },
+    { ids: first.ids.slice().reverse() }, { ids: [first.ids[0], first.ids[0]] }, { ids: [first.ids[0]] },
+    { height: first.height + 1 }, { sha256: '0'.repeat(64) }, { extra: 'invalid' }]) {
+    assert.throws(() => riverOfPainPortraitRows([{ ...first, ...invalid }, ...rest]));
+  }
+  assert.throws(() => riverOfPainPortraitRows([rest[0], ...rest]), /Duplicate portrait sheet/);
+  assert.throws(() => riverOfPainPortraitRows(rest), /Expected seven/);
 });

@@ -1,3 +1,4 @@
+import { EARTH_CYCLE_SHEETS_V14, selectEarthCycleV14 } from './alien-earth-cycles-pass14.js';
 import { EARTH_CYCLE_SHEETS_V13, earthCyclePlacementV13, selectEarthCycleV13 } from './alien-earth-cycles-pass13.js';
 // Generated artwork supplements the existing Canvas renderer. Loading, absent
 // or rejected images leave the historical drawing in charge of the same object.
@@ -12,6 +13,7 @@ function earthPanoramaV12(room,chapter,kit,roomWidth,baseline,ductId=null){
 }
 export const EARTH_RASTER_ASSETS_V12=Object.freeze({
   ...EARTH_CYCLE_SHEETS_V13,
+  ...EARTH_CYCLE_SHEETS_V14,
   'facehugger-left':Object.freeze({id:'facehugger-left',path:'assets/raster-v12/facehugger-left.png',width:1983,height:793,bounds:Object.freeze([20,201,1945,523]),source:Object.freeze([12,193,1961,539]),pivot:Object.freeze([798,724]),kind:'creature',exact:false}),
   'fly-left':Object.freeze({id:'fly-left',path:'assets/raster-v12/fly-left.png',width:1774,height:887,bounds:Object.freeze([178,10,1460,871]),source:Object.freeze([170,2,1476,885]),pivot:Object.freeze([908.0,881]),kind:'creature',exact:false}),
   'orchid-opening':Object.freeze({id:'orchid-opening',path:'assets/raster-v12/orchid-opening.png',width:1024,height:1536,bounds:Object.freeze([153,10,703,1503]),source:Object.freeze([145,2,719,1519]),pivot:Object.freeze([580,1513]),kind:'creature',exact:false}),
@@ -350,8 +352,7 @@ export function selectEarthRasterCreatureV12(enemy){
   if(enemy.mode==='windup'&&enemy.timer>.66&&enemy.timer<=1.1)return 'orchid-opening';
   return ['windup','cooldown'].includes(enemy.mode)?'orchid-open':'orchid-closed';
 }
-function drawEarthCycleV13(c,x,y,enemy,motion,scale){
-  const pose=selectEarthCycleV13(enemy,motion);
+function drawEarthCycleV13(c,x,y,enemy,motion,scale,pose){
   if(!pose)return false;
   const {id,frame}=pose;
   let rise=pose.rise||0;
@@ -363,7 +364,7 @@ function drawEarthCycleV13(c,x,y,enemy,motion,scale){
       ctx.strokeStyle='#4f7757';ctx.lineWidth=7;
       ctx.beginPath();ctx.moveTo(0,-310);ctx.bezierCurveTo(20,-230,-20,-195,0,-135);ctx.stroke();
     }else{
-      const radius=enemy.kind==='eye_caged'?38:enemy.kind==='fly'?20:26;
+      const radius=enemy.kind==='eye_caged'?38:enemy.kind==='fly'?20:enemy.kind==='tick'?28:enemy.kind.startsWith('xeno')?31:26;
       ctx.fillStyle='#0006';ctx.beginPath();ctx.ellipse(0,0,radius,5,0,0,Math.PI*2);ctx.fill();
     }
     ctx.restore();
@@ -371,7 +372,10 @@ function drawEarthCycleV13(c,x,y,enemy,motion,scale){
 }
 
 export function drawEarthRasterCreatureV12(c,x,y,enemy,time,scale=1,motion=null){
-  if(motion&&drawEarthCycleV13(c,x,y,enemy,motion,scale))return true;
+  if(motion){
+    if(drawEarthCycleV13(c,x,y,enemy,motion,scale,selectEarthCycleV14(enemy,motion)))return true;
+    if(drawEarthCycleV13(c,x,y,enemy,motion,scale,selectEarthCycleV13(enemy,motion)))return true;
+  }
   const asset=selectEarthRasterCreatureV12(enemy);if(!asset)return false;
   // New originals keep their authored side. No mirrored opposite view is claimed.
   const facing=1;
@@ -517,4 +521,21 @@ export function drawEarthRoomPanoramaV12(c,room,camera,repaint){
   const previous=earthRasterDrawsV12.get(plan.id);
   earthRasterDrawsV12.set(plan.id,{count:(previous?.count||0)+1,last:{usage:'panorama:'+room.id,...plan}});
   return true;
+}
+
+// Fit a whole motion to a single preview viewport. Reuse one origin and
+// magnification for all four poses so that the ground and torso stay fixed.
+export function drawEarthMotionPlateV14(c,id,frame){
+  const sheet=rasterAssetV12(id);
+  if(sheet?.kind!=='cycle'||!Number.isInteger(frame)||frame<0||frame>3)return 'error';
+  const state=requestEarthRasterV12(id).status;
+  if(state!=='ready')return state;
+  let left=0,right=0,top=0,bottom=0;
+  for(const [x,y,w,h,ax,ay,scale] of sheet.frames){
+    left=Math.max(left,(ax-x)*scale);right=Math.max(right,(x+w-ax)*scale);
+    top=Math.max(top,(ay-y)*scale);bottom=Math.max(bottom,(y+h-ay)*scale);
+  }
+  const scale=Math.min(292/(left+right),152/(top+bottom));
+  const x=160+(left-right)*scale/2,y=90+(top-bottom)*scale/2;
+  return drawEarthRasterImageV12(c,id,{frame,x,y,scale},'codex:motion')?'ready':'error';
 }

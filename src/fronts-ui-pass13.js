@@ -107,19 +107,22 @@ function button(label, onClick) {
   return item;
 }
 
-export function mountFrontsPass13({ anchor, getSave, owner, canAct, commit, music, restore }) {
+export function mountFrontsPass13({ anchor, getSave, owner, canAct, commit, music, restore, missions }) {
   if (!anchor) return;
   const t = (fr, en) => document.documentElement.lang === 'en' ? en : fr;
-  const names = { gateway: 'Gateway', reserve: 'LV-742' };
-  const read = front => frontViewPass13(getSave(), front, document.documentElement.lang);
-  let panel = document.getElementById('fronts-pass13');
+  const names = missions?.names || { gateway: 'Gateway', reserve: 'LV-742' };
+  const panelId = missions?.panel || 'fronts-pass13';
+  const view = missions?.view || frontViewPass13;
+  const decide = missions?.decide || decideFrontPass13;
+  const read = front => view(getSave(), front, document.documentElement.lang);
+  let panel = document.getElementById(panelId);
   if (!panel) {
-    panel = make('section'); panel.id = 'fronts-pass13'; panel.className = 'story-dossier-v188';
+    panel = make('section'); panel.id = panelId; panel.className = 'story-dossier-v188';
     anchor.after(panel);
   }
   function paint() {
-    panel.replaceChildren(make('h4', t('Opérations à distance', 'Remote operations')));
-    for (const front of Object.keys(WORLD_PASS13)) {
+    panel.replaceChildren(make('h4', missions?.heading(t) || t('Opérations à distance', 'Remote operations')));
+    for (const front of Object.keys(missions?.names || WORLD_PASS13)) {
       const v = read(front);
       const state = v.done ? t('Bilan', 'Report') : v.started ? t('Reprendre', 'Resume') : t('Ouvrir', 'Open');
       const open = button(names[front] + ' · ' + v.title + ' · ' + state, () => launch(front));
@@ -136,13 +139,15 @@ export function mountFrontsPass13({ anchor, getSave, owner, canAct, commit, musi
       'overflow:auto;overscroll-behavior:contain;background:#0a171a;color:#e2efdc;border:1px solid #78ac98;' +
       'box-shadow:0 0 0 100vmax #000b,0 25px 75px #000c;font:inherit;line-height:1.45;box-sizing:border-box;border-radius:6px');
     modal.dataset.frontPass13 = front;
+    if (missions) modal.dataset.operationGroup = panelId;
     modal.setAttribute('aria-labelledby', 'fronts-heading-pass13');
     const close = button(t('Fermer', 'Close'), () => modal.close());
+    close.style.flexShrink = '0';
     const top = make('header', '', 'display:flex;align-items:center;justify-content:space-between;gap:8px');
     const caption = make('strong', '', 'color:#95debb;font:700 14px monospace;letter-spacing:1px');
     top.append(caption, close);
     const canvas = make('canvas', '', 'display:block;width:100%;height:auto;margin:10px 0 14px;border-radius:3px');
-    canvas.width = 840; canvas.height = 208; canvas.setAttribute('aria-hidden', 'true');
+    canvas.width = 840; canvas.height = missions?.height || 208; canvas.setAttribute('aria-hidden', 'true');
     const content = make('div');
     const error = make('p', '', 'color:#ffc875;margin:4px 0');
     error.setAttribute('role', 'alert');
@@ -150,8 +155,9 @@ export function mountFrontsPass13({ anchor, getSave, owner, canAct, commit, musi
     function update() {
       const v = read(front);
       modal.dataset.mission = v.id;
-      caption.textContent = names[front].toUpperCase() + '  /  ' + v.title;
-      drawLocation(canvas, v);
+      caption.textContent = names[front].toUpperCase() + '  /  ' + (v.index && !v.done
+        ? t('Étape ', 'Stage ') + v.index + ' / ' + v.count : v.title);
+      (missions?.draw || drawLocation)(canvas, v);
       const heading = make('h2', v.step, 'font-size:clamp(18px,3vw,26px);margin:0 0 8px;color:#c7efda');
       heading.id = 'fronts-heading-pass13'; heading.tabIndex = -1;
       const text = make('p', v.body, 'font-size:1rem;line-height:1.5;margin:10px 0');
@@ -165,10 +171,17 @@ export function mountFrontsPass13({ anchor, getSave, owner, canAct, commit, musi
         }
       }
       const list = make('div', '', 'display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:8px;margin:16px 0 10px');
+      if (v.chartText) {
+        const description = make('span', v.chartText, 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)');
+        description.id = 'fronts-chart-description';
+        content.append(description);
+        heading.setAttribute('aria-describedby', description.id);
+      }
+      if (v.board && !v.done && !v.failed) list.style.gridTemplateColumns = 'repeat(3,minmax(0,1fr))';
       for (const option of v.choices) {
         const action = button(option.label, () => {
           if (!modal.open || !action.isConnected || !canAct(timeline)) return;
-          const next = decideFrontPass13(getSave(), front, option.id);
+          const next = decide(getSave(), front, option.id);
           if (!next || !commit(next)) {
             error.textContent = t('Action non enregistrée. Fermez le dossier et vérifiez le profil.', 'Action unsaved. Close the file and check the profile.');
             return;
@@ -182,9 +195,20 @@ export function mountFrontsPass13({ anchor, getSave, owner, canAct, commit, musi
       content.append(list, make('small', t('Chaque choix est sauvegardé. Fermez pour reprendre plus tard.',
         'Each decision is saved. Close to resume later.'), 'color:#a7bcb0'));
       if (modal.open) { heading.focus({ preventScroll: true }); modal.scrollTop = 0; }
-      music(v.score);
+      if (modal.dataset.music !== v.score) {
+        music(v.score);
+        modal.dataset.music = v.score;
+      }
     }
-    modal.addEventListener('keydown', event => event.stopPropagation());
+    modal.addEventListener('keydown', event => {
+      event.stopPropagation();
+      if (event.repeat || event.altKey || event.metaKey || event.ctrlKey) return;
+      const id = missions?.shortcuts?.[event.key];
+      if (id) {
+        const action = content.querySelector('[data-front-action="' + id + '"]');
+        if (action) { event.preventDefault(); action.click(); }
+      }
+    });
     modal.addEventListener('close', () => {
       modal.remove();
       if (canAct(timeline)) {

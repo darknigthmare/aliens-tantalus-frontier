@@ -1831,6 +1831,300 @@ const merVisualRuntimePass13 = Object.freeze({
   ]
 });
 
+const merVisualRuntimePass14 = Object.freeze({
+  "baseline": "94cb829c938c4e5ef81c62ca14fa2d7f96999aae",
+  "previousRuntimeSha256": "fd93b6f3f408941c4c2e663a647cf8142185d5e56a54a66416f6d702cb4358fc",
+  "currentRuntimeSha256": "6b0f324d2952e1d93a7fb37541e799215ca765f3324cc028d8b03523a26a6508",
+  "previousRevision": "0.10.11",
+  "currentRevision": "0.10.12",
+  "previousFiles": 213,
+  "currentFiles": 219,
+  "changed": [
+    {
+      "path": "dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json",
+      "previous": {
+        "path": "dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json",
+        "sizeBytes": 442835,
+        "sha256": "91670c88a01d6272b1c6a1877c398c5f00b4431b304f47799c191c0c75f1221a",
+        "public": false
+      },
+      "current": {
+        "path": "dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json",
+        "sizeBytes": 457840,
+        "sha256": "0d931dfee413f8add64ebb3894dd5178dad1772aafe4c90f6736036d0fa456fa",
+        "public": false
+      },
+      "inverse": [
+        [
+          0,
+          24
+        ],
+        "  \"title\": \"La Mer des Chagrins — édition visuelle 0.10.11, sols et itinéraires\",\n",
+        [
+          109,
+          234
+        ],
+        "    \"pngFiles\": 193,\n",
+        [
+          255,
+          314
+        ],
+        "    \"bytes\": 388032978,\n",
+        [
+          338,
+          424
+        ],
+        "      \"decor\": 52,\n",
+        [
+          443,
+          501
+        ],
+        "      \"equipment\": 20,\n",
+        [
+          524,
+          611
+        ],
+        "      \"planets\": 1,\n",
+        [
+          631,
+          723
+        ],
+        "    \"newContinuationPng\": 74,\n    \"newThisPassPng\": 13\n",
+        [
+          777,
+          2093
+        ],
+        "    \"runtimeWorldMappings\": 189,\n    \"interfaceOnlyAssets\": 4,\n    \"galleryAssets\": 193,\n    \"decorSprites\": 52,\n",
+        [
+          2206,
+          2244
+        ],
+        "    \"planetSprites\": 1,\n",
+        [
+          2268,
+          2611
+        ],
+        "    \"version\": \"0.10.11\",\n    \"stage\": \"scoped-source-and-native-browser-verified\",\n",
+        [
+          2702,
+          2727
+        ],
+        "      \"tests\": 162,\n      \"passed\": 162,\n",
+        [
+          2768,
+          2793
+        ],
+        "    \"metadataFilesVerified\": 193,\n    \"nativeBrowserReceipt\": \"docs/mer-des-chagrins-20261126/VALIDATION_0_10_11.json\",\n    \"browserCampaign\": \"Movement, waypoints and local guidance in 226 threshold save imports and the two resumed report operations.\",\n",
+        [
+          2998,
+          3039
+        ],
+        "    \"fullNovelCompared\": false\n",
+        [
+          3310,
+          4703
+        ],
+        "    \"The orbital globe remains an interpretive s39 viewport layer, not a canonical map, coordinates or new playable planet.\",\n",
+        [
+          4833,
+          5107
+        ],
+        "    \"193 images have a declared presentation use (189 world mappings, four interface illustrations). Threshold movement in Chromium is sampled on imported saves. Continuous browser play and a novel-wide comparison remain open.\"\n",
+        [
+          5315,
+          431911
+        ],
+        [
+          445979,
+          457077
+        ],
+        [
+          457834,
+          457840
+        ]
+      ]
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/src/art-pack.js",
+      "previous": {
+        "path": "dlc/sea-of-sorrows-visual/src/art-pack.js",
+        "sizeBytes": 81126,
+        "sha256": "b8d7fc15a82ac1b2c81882efccce388c78e75fcc3d4bc638568837fb40cb64d5",
+        "public": true
+      },
+      "current": {
+        "path": "dlc/sea-of-sorrows-visual/src/art-pack.js",
+        "sizeBytes": 84223,
+        "sha256": "d36634815dc3adf73f381ebd84ce127d5ce6caa6e3030f01eef1ab1a114de12f",
+        "public": true
+      },
+      "inverse": [
+        [
+          0,
+          293
+        ],
+        "  \"spriteCount\": 193,\n",
+        [
+          315,
+          35380
+        ],
+        [
+          36716,
+          53917
+        ],
+        [
+          55236,
+          63455
+        ],
+        [
+          63897,
+          84223
+        ]
+      ]
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/src/equipment-ui.css",
+      "previous": {
+        "path": "dlc/sea-of-sorrows-visual/src/equipment-ui.css",
+        "sizeBytes": 3220,
+        "sha256": "7f63410b821770bfe0684977adc0d31deb6e4f2bfeb84f8dbaf97e5b0dbb1fdd",
+        "public": true
+      },
+      "current": {
+        "path": "dlc/sea-of-sorrows-visual/src/equipment-ui.css",
+        "sizeBytes": 5145,
+        "sha256": "f1bb343d6a449ef23f63d546eb6307aecfaa2732702f6198c9becfe8bed098b1",
+        "public": true
+      },
+      "inverse": [
+        [
+          0,
+          3220
+        ]
+      ]
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/src/equipment-ui.js",
+      "previous": {
+        "path": "dlc/sea-of-sorrows-visual/src/equipment-ui.js",
+        "sizeBytes": 10760,
+        "sha256": "374f34e7927cb6692ecc11976606df369e7ce073fc428e0d4905880467b37aa1",
+        "public": true
+      },
+      "current": {
+        "path": "dlc/sea-of-sorrows-visual/src/equipment-ui.js",
+        "sizeBytes": 20813,
+        "sha256": "49057f2f5c6bb98f2a03eb6b3268ebd62616dd6a6c0afeba3ee6f6806d3dd78d",
+        "public": true
+      },
+      "inverse": [
+        [
+          0,
+          577
+        ],
+        "  const safeSource = /^sprites\\/(equipment|weapons)\\/[a-z0-9-]+\\.png$/;\n",
+        [
+          695,
+          3107
+        ],
+        [
+          12446,
+          15390
+        ],
+        [
+          15465,
+          16932
+        ],
+        [
+          16983,
+          17174
+        ],
+        [
+          17234,
+          19353
+        ],
+        [
+          19835,
+          20813
+        ]
+      ]
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/src/png-renderer.js",
+      "previous": {
+        "path": "dlc/sea-of-sorrows-visual/src/png-renderer.js",
+        "sizeBytes": 55212,
+        "sha256": "bf06cc685a183814d8f5d73a6c025e6ee267ef47bdc7fb3efe2c34f3796df649",
+        "public": true
+      },
+      "current": {
+        "path": "dlc/sea-of-sorrows-visual/src/png-renderer.js",
+        "sizeBytes": 55437,
+        "sha256": "1d94f187c8df48ec2a7c5a93cb746fb4dd4add96e2d9a3062a83671faac2f70a",
+        "public": true
+      },
+      "inverse": [
+        [
+          0,
+          42498
+        ],
+        "    const png = asset('equipment', 'shutter-control'), status = png && localPoint(png, 'statusAnchor');\n    if (!status) return;\n",
+        [
+          42498,
+          42548
+        ],
+        [
+          42900,
+          43077
+        ],
+        "    // The painted lever is static; the live indicator and native label carry\n    // open/closed/broken state at both actual control positions.\n",
+        [
+          43223,
+          55437
+        ]
+      ]
+    }
+  ],
+  "added": [
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/carlyle.png",
+      "public": true,
+      "sizeBytes": 1705994,
+      "sha256": "98ab3e70eccf81deb1de5bb381b6d5b7a2a4c89a2ad9133961bb12b474f9f790"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/contractual.png",
+      "public": true,
+      "sizeBytes": 1452304,
+      "sha256": "2680718faf02dc230c7329afc7a330292245d52edf135b4edea6ee14e8fa9613"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/tram.png",
+      "public": true,
+      "sizeBytes": 1906325,
+      "sha256": "da0f9601eaf0b6d311214e04ae0f1914eb2f9450a3cd71d2f1cc559bef9568e6"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/equipment/shutter-broken.png",
+      "public": true,
+      "sizeBytes": 2397944,
+      "sha256": "921befbd96649378d4d21fa147fb38d1a2312355e0209a54349ec0dac51665a9"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/equipment/shutter-closed.png",
+      "public": true,
+      "sizeBytes": 2284567,
+      "sha256": "ac2c882286dd9029d910a1cc76a2470c4662863a437040865ae5b861ccd91537"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/planets/earth-orbital.png",
+      "public": true,
+      "sizeBytes": 2306330,
+      "sha256": "b67b84d174a2d8fb281bb6996b33eaea9c2feebbad4060f3de1da113fb42b6da"
+    }
+  ]
+});
+
 async function previousVisualEdition(runtimeBytes, receipt, kinds, restoredText, folder = 'terrain') {
   assert.equal(sha(runtimeBytes), receipt.currentRuntimeSha256);
   const runtime = JSON.parse(runtimeBytes);
@@ -1852,7 +2146,7 @@ async function previousVisualEdition(runtimeBytes, receipt, kinds, restoredText,
     previousRows.set(change.path, change.previous);
   }
   const addedPaths = new Set(receipt.added.map(entry => entry.path));
-  assert.deepEqual([...addedPaths], kinds.map(kind => runtime.root + '/sprites/' + folder + '/' + kind + '.png'));
+  assert.deepEqual([...addedPaths], kinds.map(kind => runtime.root + '/sprites/' + (folder ? folder + '/' : '') + kind + '.png'));
   for (const entry of receipt.added) {
     assert.deepEqual(rows.get(entry.path), entry);
     const bytes = await readFile(new URL('../' + entry.path, import.meta.url));
@@ -1881,7 +2175,9 @@ test('the independent recovery pin preserves every source path and excludes all 
   // The immutable recovery archive and the successive visual editions have independent receipts.
   const runtime = await readFile(new URL('../dlc/sea-of-sorrows-visual/RUNTIME_MANIFEST.json', import.meta.url));
   const restoredText = new Map();
-  const pass12 = await previousVisualEdition(runtime, merVisualRuntimePass13,
+  const pass13 = await previousVisualEdition(runtime, merVisualRuntimePass14,
+    ['decor/carlyle', 'decor/contractual', 'decor/tram', 'equipment/shutter-broken', 'equipment/shutter-closed', 'planets/earth-orbital'], restoredText, '');
+  const pass12 = await previousVisualEdition(pass13, merVisualRuntimePass13,
     ['alien', 'armory', 'bridge', 'camp', 'derelict', 'hangar', 'home', 'lift', 'ossuary', 'queen', 'ruins', 'ship', 'stairs'], restoredText, 'terrain');
   const pass11 = await previousVisualEdition(pass12, merVisualRuntimePass12,
     ['alien', 'armory', 'derelict', 'hive', 'home', 'ossuary', 'queen', 'ship', 'silica', 'stairs'], restoredText, 'backdrop');
@@ -1892,7 +2188,7 @@ test('the independent recovery pin preserves every source path and excludes all 
   const pass8 = await previousVisualEdition(pass9, merVisualRuntimePass9,
     ['decon', 'power', 'relay', 'workshop'], restoredText);
   const pass7 = await previousVisualEdition(pass8, merVisualRuntimePass8, ['medical', 'office'], restoredText);
-  for (const [bytes, version, count] of [[runtime, '0.10.11', 213], [pass12, '0.10.10', 200], [pass11, '0.10.9', 190], [pass10, '0.10.8', 184], [pass9, '0.10.7', 178], [pass8, '0.10.6', 174], [pass7, '0.10.5', 172]]) {
+  for (const [bytes, version, count] of [[runtime, '0.10.12', 219], [pass13, '0.10.11', 213], [pass12, '0.10.10', 200], [pass11, '0.10.9', 190], [pass10, '0.10.8', 184], [pass9, '0.10.7', 178], [pass8, '0.10.6', 174], [pass7, '0.10.5', 172]]) {
     const { revision, files } = JSON.parse(bytes);
     assert.equal(revision, version);
     assert.equal(files.length, count);

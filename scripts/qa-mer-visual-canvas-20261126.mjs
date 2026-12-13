@@ -678,10 +678,11 @@ for (const status of ['open', 'closed', 'broken']) {
   Object.assign(g.rs.shutters[s.id], { status, integrity: status === 'broken' ? 0 : 100, progress: 0 });
   Object.assign(g.p, { x: s.x - 80, z: .55 });
   const r = stage(g, { unit: 1.2, focusX: s.x, focusZ: .55 });
-  const priorUses = drawnStatus()['equipment/shutter-control'] || 0;
+  const lever = 'equipment/shutter-' + (status === 'open' ? 'control' : status);
+  const priorUses = drawnStatus()[lever] || 0;
   const result = await addDetail(`shutter/${status}`, 'shutter', `Cloison · ${status} · deux commandes réelles`, g, r, () => r.shutter(s, 0), { status, room: g.room.id, shutter: s.id, controls: g.shutterControls(s).map(n => ({ id: n.id, x: n.x, z: n.z })) });
-  assert.ok(result.drawn.includes('equipment/shutter-control'));
-  assert.equal(drawnStatus()['equipment/shutter-control'] - priorUses, 2, 'both authored shutter controls drawn');
+  assert.deepEqual(result.drawn.filter(id => id.startsWith('equipment/shutter-')), [lever]);
+  assert.equal(drawnStatus()[lever] - priorUses, 2, 'both authored shutter controls drawn');
   shutterResults.push(result);
 }
 assert.equal(new Set(shutterResults.map(r => r.pixelSha256)).size, 3, 'open/closed/broken mechanisms have distinct pixels');
@@ -1081,7 +1082,10 @@ previousEditionAssetIds.push(...compatibilityAssetIds0_10_5, 'terrain/medical', 
 previousEditionAssetIds.push('terrain/decon', 'terrain/power', 'terrain/relay', 'terrain/workshop');
 previousEditionAssetIds.push(...['medical', 'office', 'decon', 'power', 'relay', 'workshop'].map(kind => 'backdrop/' + kind));
 previousEditionAssetIds.push(...panoramaKinds.map(kind => 'backdrop/' + kind));
-const newAssetIds = ['home', 'ship', 'armory', 'derelict', 'alien', 'ossuary', 'stairs', 'queen', 'camp', 'ruins', 'bridge', 'lift', 'hangar'].map(kind => 'terrain/' + kind);
+const floorIds = ['home', 'ship', 'armory', 'derelict', 'alien', 'ossuary', 'stairs', 'queen', 'camp', 'ruins', 'bridge', 'lift', 'hangar'].map(kind => 'terrain/' + kind);
+previousEditionAssetIds.push(...floorIds);
+const newAssetIds = ['equipment/shutter-closed', 'equipment/shutter-broken'];
+const newInterfaceIds = ['decor/carlyle', 'decor/tram', 'decor/contractual', 'planets/earth-orbital'];
 for (const id of previousEditionAssetIds) assert.ok(status.drawn[id] > 0, 'previous edition source remains observable: ' + id);
 for (const id of newAssetIds) assert.ok(status.drawn[id] > 0, 'new source actually reached drawImage: ' + id);
 const detailCounts = Object.fromEntries([...new Set(detailResults.map(r => r.kind))].map(kind => [kind, detailResults.filter(r => r.kind === kind).length]));
@@ -1103,9 +1107,9 @@ const report = {
     ancillaryMetadataExcludedInMemory: 'caBX provenance chunks only; the installed Skia decoder rejects these chunks. All source files and all IDAT compressed pixel chunks are retained byte-for-byte.',
     imagesWithCaBX: [...inputChecks.values()].filter(a => a.omittedAncillaryCaBX > 0).length,
   },
-  counts: { declared: loaded.total, loaded: loaded.ready, rooms: roomResults.length, savedRoomCaptures: captureResults.length, poseAndWeaponCases: poseResults.length, locomotionCases: locomotionResults.length, walkingCases: locomotionResults.filter(r => r.mode === 'walking').length, restCases: locomotionResults.filter(r => r.mode === 'rest').length, reducedMotionCases: locomotionResults.filter(r => r.mode === 'reduced-motion').length, detailCases: detailResults.length, detailGroups: detailCounts, savedDiagnosticCaptures: 7, capturedDetailCases: detailCells.length, continuationCases: continuationResults.length, editionCases: editionResults.length, capturedEditionCases: editionCells.length, extensionCases: extensionResults.length, extensionGroups: extensionCounts, capturedExtensionCases: armedCells.length + extensionCells.length, interiorTerrainCases: interiorTerrainResults.filter(r => interiorRooms.some(room => room.id === r.room)).length, surfaceCases: interiorTerrainResults.length, backdropCases: backdropResults.length, newAssetKindsDrawn: newAssetIds.length, previousEditionSourceInventory: expectedPng - newAssetIds.length, pngKindsDrawn: Object.keys(status.drawn).length },
+  counts: { declared: loaded.total, loaded: loaded.ready, rooms: roomResults.length, savedRoomCaptures: captureResults.length, poseAndWeaponCases: poseResults.length, locomotionCases: locomotionResults.length, walkingCases: locomotionResults.filter(r => r.mode === 'walking').length, restCases: locomotionResults.filter(r => r.mode === 'rest').length, reducedMotionCases: locomotionResults.filter(r => r.mode === 'reduced-motion').length, detailCases: detailResults.length, detailGroups: detailCounts, savedDiagnosticCaptures: 7, capturedDetailCases: detailCells.length, continuationCases: continuationResults.length, editionCases: editionResults.length, capturedEditionCases: editionCells.length, extensionCases: extensionResults.length, extensionGroups: extensionCounts, capturedExtensionCases: armedCells.length + extensionCells.length, interiorTerrainCases: interiorTerrainResults.filter(r => interiorRooms.some(room => room.id === r.room)).length, surfaceCases: interiorTerrainResults.length, backdropCases: backdropResults.length, newAssetKindsDrawn: newAssetIds.length, previousEditionSourceInventory: expectedPng - newAssetIds.length - newInterfaceIds.length, pngKindsDrawn: Object.keys(status.drawn).length },
   checks: { allImageDimensionsMatch: true, allImageSourcesUnchanged: true, immutableCampaignModulesUnchanged: true, simulationPrototypeUnchanged: true, targetingArchitectureAndEventAdmissionUnchanged: true, unmodifiedNativeMethods: Object.keys(unmodifiedMethods), allRoomStatesUnchangedByRendering: true, allFixtureSavesUnchangedByRendering: true, restAndReducedMotionPixelsStable: true, nativeDoorFallbackPixelsIdentical: true, sixEffectsUseNativeActionsAndState: true, armedGaitsRespectActorAndActionScope: true, completedDeviceNativeLabelsRetained: true, sensorStatesUseNativeActions: true, weakpointDestructionUsesNativeDamage: true, frontalPortalNativeWallsAndLabelsRetained: true, nativeApproachMarkersFollowPngSurfaces: true, hiveGroundLimitedToTwoExistingRooms: true, floorCoverageAcrossFiftyRooms: true, interiorGroundBothPresentationsAndContrasts: true, interiorGroundClockIndependent: true, backdropScopeAndParallax: true },
-  captures: captureResults, contactSheet: relative(repo, posesPath), diagnosticCaptures: { locomotion: locomotionCapture, details: detailsCapture, continuation: continuationCapture, edition: editionCapture, armedGaits: armedGaitsCapture, statesPortals: statesPortalsCapture, interiorTerrain: interiorTerrainCapture }, rooms: roomResults, poses: poseResults, locomotion: locomotionResults, details: detailResults, continuation: continuationResults, editionResults, extensionResults, interiorTerrainResults, backdropResults, newAssetIds, previousEditionAssetIds, status,
+  captures: captureResults, contactSheet: relative(repo, posesPath), diagnosticCaptures: { locomotion: locomotionCapture, details: detailsCapture, continuation: continuationCapture, edition: editionCapture, armedGaits: armedGaitsCapture, statesPortals: statesPortalsCapture, interiorTerrain: interiorTerrainCapture }, rooms: roomResults, poses: poseResults, locomotion: locomotionResults, details: detailResults, continuation: continuationResults, editionResults, extensionResults, interiorTerrainResults, backdropResults, newAssetIds, newInterfaceIds, previousEditionAssetIds, status,
   images: [...inputChecks.values()],
 };
 const reportPath = resolve(output, 'canvas-report.json');

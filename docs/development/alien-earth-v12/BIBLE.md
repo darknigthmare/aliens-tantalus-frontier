@@ -1,6 +1,22 @@
 # Alien: Earth — bible de contenu et suivi V12
 
-## État courant — PASS13 du 13 décembre 2026
+## État courant — PASS14 du 13 décembre 2026
+
+**Les huit profils de créatures ont désormais au moins un mouvement animé.** Les trois profils précédemment fixes apparaissent dans 16 rencontres. La Mouche et le Facehugger bénéficient chacun d’une deuxième séquence dans les 16 autres rencontres concernées par cette passe.
+
+Dans **Dossiers de Neverland → Organismes**, choisir une fiche puis une étude du mouvement. Les deux flèches permettent de comparer les quatre poses successives. Le premier clic sur la flèche gauche depuis la pose 1 revient à la pose 4. Sélectionner **Vue fixe** pour retrouver le dessin de référence. Le lecteur est manuel, y compris avec le réglage de réduction des animations.
+
+| Profil | Nouvelles planches | Usage dans le jeu |
+| --- | --- | --- |
+| Maginot | [Gauche](../../../modules/alien-earth/v12/assets/raster-v12/cycle-maginot-left.png) et [droite](../../../modules/alien-earth/v12/assets/raster-v12/cycle-maginot-right.png) | Les appuis suivent le déplacement en R07, R10, R18 et R20. Le dôme vert sombre et le corps long le distinguent de l’individu de Neverland. |
+| Neverland | [Gauche](../../../modules/alien-earth/v12/assets/raster-v12/cycle-neverland-left.png) et [droite](../../../modules/alien-earth/v12/assets/raster-v12/cycle-neverland-right.png) | Les foulées sont plus courtes en R30. La silhouette est plus compacte, le dôme plus clair. |
+| Tique | [Gauche](../../../modules/alien-earth/v12/assets/raster-v12/cycle-tick-left.png) et [droite](../../../modules/alien-earth/v12/assets/raster-v12/cycle-tick-right.png) | Onze déplacements, dont R50, R51, R54 et R55 en conduit. Les quatre poses de marche remplacent la translation de l’image fixe. |
+| Facehugger | [Gauche](../../../modules/alien-earth/v12/assets/raster-v12/cycle-leap-left.png) et [droite](../../../modules/alien-earth/v12/assets/raster-v12/cycle-leap-right.png) | Les pattes se replient, se détendent au départ puis s’écartent avant la réception. L’arc du bond est abaissé dans les trois conduits. |
+| Mouche | [Gauche](../../../modules/alien-earth/v12/assets/raster-v12/cycle-swell-left.png) et [droite](../../../modules/alien-earth/v12/assets/raster-v12/cycle-swell-right.png) | L’abdomen se gonfle pendant les 0,95 s de préparation et se résorbe au début de la récupération. Le vol utilise toujours les planches précédentes. |
+
+Le [relevé des essais](PASS14_20261213.json) distingue les observations en jeu des vues du codex. Les illustrations proviennent des dessins du projet. Les angles filmés, les chronométrages et les transitions absentes restent à vérifier pour le 1:1. Les besoins de costumes, de décors et de poses humaines consignés dans [l’inventaire](inventory.json) restent ouverts.
+
+## Historique — PASS13 du 13 décembre 2026
 
 **Cinq familles disposent de cycles animés.** Huit planches de quatre poses complètent les images fixes. Le moteur prélève les 32 vues dans les PNG originaux, sans retourner les profils ni déformer les corps. Les déplacements et les minuteries de chaque rencontre déterminent le mouvement à afficher.
 

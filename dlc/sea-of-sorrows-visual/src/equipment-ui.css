@@ -41,3 +41,26 @@
 .sos-journey li::marker{color:#86d1c1}
 .sos-journey li span,.sos-journey li small{margin-left:14px;color:#b4cccc}
 .sos-journey .sos-journey-alert,.sos-journey li .sos-journey-alert{color:#fac58f}
+
+.sos-quick-routes{display:flex;gap:8px;flex-wrap:wrap;margin-block:12px}
+.sos-quick-routes button{font-size:13px;padding:8px 13px}
+.sos-crossings,.sos-passage{color:#c2d7d3;font-size:13px;line-height:1.55;margin-bottom:12px}
+.sos-crossings summary,.sos-passage summary{cursor:pointer;color:#d7cb9f;padding-block:7px}
+.sos-passage .sos-transfer-name{color:#d7cb9f;margin-top:6px}
+.sos-crossings{border-block:1px solid #436365;padding:6px 0}
+.sos-crossings summary{font-weight:bold;font-size:15px}
+.sos-crossing-list,.sos-personnel,.sos-transfer-patients{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-block:10px 16px}
+.sos-crossing-list article,.sos-personnel article,.sos-transfer-patients article{background:#12272a;padding:14px;border:1px solid #476664;overflow-wrap:anywhere}
+.sos-crossing-list h4,.sos-personnel h4,.sos-transfer-patients h4{font-size:15px;color:#dfd4ad;margin:8px 0 4px}
+.sos-crossing-list p,.sos-personnel p{font-size:13px;color:#c2d7d3;line-height:1.45;margin:0}
+.sos-personnel small,.sos-transfer-patients small{color:#a3c5bc}
+.sos-personnel article[hidden]{display:none}
+.sos-transfer-patients article{display:grid;grid-template-columns:18% 1fr;gap:9px;align-items:center}
+.sos-transfer-patients h4,.sos-transfer-patients small{grid-column:1/-1}
+.sos-carrier{position:relative;display:block}
+.sos-parasite{position:absolute;display:block}
+.sos-carrier .sos-equipment-image,.sos-carrier .sos-equipment-image img{height:auto;width:100%;display:block}
+.sos-carrier .sos-equipment-image img[hidden]{display:none}
+.sos-carrier:not(:has(.sos-parasite [data-state=ready]))>.sos-equipment-image,.sos-carrier:not(:has(>[data-state=ready])) .sos-parasite{visibility:hidden}
+.sos-identity .sos-equipment-image,.sos-identity .sos-equipment-image img{height:110px;max-width:100%}
+.sensorCard>.sos-equipment-image,.sensorCard>.sos-equipment-image img{height:80px}

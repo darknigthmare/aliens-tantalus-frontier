@@ -18,7 +18,7 @@ CASES = [
     ("R52", "investigate", 1, "cycle-crawl-right"),
     ("R53", "hunt", -1, "cycle-crawl-left"),
     ("R56", "patrol", 1, "cycle-crawl-right"),
-    ("R24", "strike", 1, "cycle-crawl-right"),
+    ("R24", "strike", 1, "cycle-leap-right"),
     ("R12", "patrol", 1, "cycle-flight-right"),
     ("R14", "hunt", -1, "cycle-flight-left"),
     ("R26", "windup", 1, "cycle-bloom"),

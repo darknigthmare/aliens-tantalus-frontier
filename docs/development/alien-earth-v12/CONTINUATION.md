@@ -1,5 +1,15 @@
 # Reprise technique et validation — Alien: Earth V12
 
+## Continuation PASS14 — 13 décembre 2026
+
+Le jeu regroupe 134 PNG et 29 modules JavaScript, soit 165 fichiers avec le HTML et la feuille de style. Les dix planches de la passe ajoutent 16 526 950 octets. Le poids cumulé des PNG est de 267 770 124 octets.
+
+Le registre de `src/alien-earth-cycles-pass14.js` définit les profils admis et leurs rectangles source. Les déplacements du Maginot, de Neverland et de la Tique utilisent respectivement 29, 24 et 9 unités par changement d’appui. La durée du bond est de 0,52 s, la hauteur du tracé passe de 41 à 22 unités en conduit. La Mouche parcourt la séquence inverse pendant les 0,4 premières secondes de récupération. Les temps sont ceux du jeu. Aucun nouveau champ n’entre dans une sauvegarde.
+
+Chaque fiche du codex débute sur son image fixe. Le lecteur charge le mouvement demandé et emploie une échelle commune aux quatre vues. Un échec laisse l’étude fixe visible et signale l’indisponibilité du mouvement. Dans le monde, les anciennes poses prennent le relais selon l’espèce.
+
+Pour reproduire les essais, servir localement `modules/alien-earth/v12` et exécuter depuis la racine du dépôt `python -B scripts/qa-earth-cycles-pass14-20261213.py URL DOSSIER`. Les 35 situations préparées couvrent 32 identifiants de salle. La marche de la Tique en R05 est aussi suivie à l’horloge réelle. Les fiches sont parcourues en français et en anglais. Pour le contrôle d’intégration en distribution, choisir `--expected-raster-count 134`.
+
 ## Continuation PASS13 — 13 décembre 2026
 
 Le jeu contient 124 PNG et 28 modules JavaScript, pour 154 fichiers avec HTML et CSS. Les huit planches ajoutent 13 525 909 octets. Les PNG occupent ensemble 251 243 174 octets.

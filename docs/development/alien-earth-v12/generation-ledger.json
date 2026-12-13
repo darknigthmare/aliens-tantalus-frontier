@@ -2237,6 +2237,206 @@
       "height": 1103,
       "sourcePixelsModifiedAfterGeneration": false,
       "path": "modules/alien-earth/v12/assets/raster-v12/cycle-observation.png"
+    },
+    {
+      "id": "cycle-leap-left",
+      "date": "2026-12-13",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Adapt this supplied original game sprite to a professionally rendered 2x2 ANIMATION SPRITE SHEET. Exactly FOUR full poses of the same creature, one centered in each quadrant, wide landscape image, transparent RGBA background. Separate sprites with generous transparent gutters at the boundaries between panels. COMPOSITION MANDATORY: each complete body including tail and extremities fits within its own quarter with margin. All four poses show the same size, lighting, anatomical proportions, textures, and coloring as the supplied sprite, fixed camera. No cropped body parts, no shadows under the feet, no text, no outlines, no numbers, no motion trails, no frame borders, no other subjects. The supplied sheet shows four stages of walking. Create equivalent four distinct frames of an athletic LEAP for the very same beige spiderlike animal, all moving towards the LEFT, a single long tail trailing to the RIGHT. Maintain the skin details and all digits. Top left creature tightly coiled ready to spring, with fingerlike legs folded under body and tail curled. Top right the front digits point HIGH IN THE AIR at 45 degrees forward to the LEFT, rear digits push off and stretch back. Bottom left creature FULLY AIRBORNE with all fingers stretched out far as possible in all directions and single tail stretched long behind in a curve, limbs splayed. Bottom right creature coming in to land, front limbs bent pointing down to impact, rear limbs and tail thrown high in air behind. Keep horizontal 2x2 landscape sheet.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Préparation et bond des deux côtés dans les huit rencontres avec arc abaissé en conduit.",
+      "refs": [
+        "earth-pass14-cycle-crawl-left"
+      ],
+      "referenceRole": "Images du jeu à la base de quatre phases successives. Voir references.md.",
+      "sha256": "ea3a4214fc3265ecd48ad323c0eec58829bc10683513bec6607f9553d6b2deb2",
+      "bytes": 1263322,
+      "width": 1774,
+      "height": 887,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-leap-left.png"
+    },
+    {
+      "id": "cycle-leap-right",
+      "date": "2026-12-13",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Adapt this supplied original game sprite to a professionally rendered 2x2 ANIMATION SPRITE SHEET. Exactly FOUR full poses of the same creature, one centered in each quadrant, wide landscape image, transparent RGBA background. Separate sprites with generous transparent gutters at the boundaries between panels. COMPOSITION MANDATORY: each complete body including tail and extremities fits within its own quarter with margin. All four poses show the same size, lighting, anatomical proportions, textures, and coloring as the supplied sprite, fixed camera. No cropped body parts, no shadows under the feet, no text, no outlines, no numbers, no motion trails, no frame borders, no other subjects. The supplied sheet shows four stages of walking. Create equivalent four distinct frames of an athletic LEAP for the very same beige spiderlike animal, all moving towards the RIGHT, a single long tail trailing to the LEFT. Maintain the skin details and all digits. Top left creature tightly coiled ready to spring, with fingerlike legs folded under body and tail curled. Top right the front digits point HIGH IN THE AIR at 45 degrees forward to the RIGHT, rear digits push off and stretch back. Bottom left creature FULLY AIRBORNE with all fingers stretched out far as possible in all directions and single tail stretched long behind in a curve, limbs splayed. Bottom right creature coming in to land, front limbs bent pointing down to impact, rear limbs and tail thrown high in air behind. Keep horizontal 2x2 landscape sheet.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Préparation et bond des deux côtés dans les huit rencontres avec arc abaissé en conduit.",
+      "refs": [
+        "earth-pass14-cycle-crawl-right"
+      ],
+      "referenceRole": "Images du jeu à la base de quatre phases successives. Voir references.md.",
+      "sha256": "0ab2d24f3e70fd9f2238d3453175d4facf8da54c3aa920bc525d0e71f367e12c",
+      "bytes": 1131161,
+      "width": 1774,
+      "height": 887,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-leap-right.png"
+    },
+    {
+      "id": "cycle-maginot-left",
+      "date": "2026-12-13",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Adapt the supplied sprite for a video game. Turn this supplied character to face LEFT. IMPORTANT: The head dome AND body both face LEFT now. Its small bright ivory rectangular grille, its mouth, is at the LEFT EDGE of the dome just ahead of the neck, looking LEFT. The elongated dark pointed back end of its head must extend behind it toward the RIGHT above its single segmented tail which trails behind to the RIGHT. This is like a 180 degree rotation of the entire creature as viewed from the other side. All its feet point left. Preserve its exact detailing and coloring, lighting and proportions. Now portray a 2x2 animation sprite sheet. Exactly four distinct poses of its LEFT-FACING profile walking to the left. Top left near foot planted far ahead, near arm swinging back. Top right far leg bent at knee lifted in passing, supporting near leg straight. Bottom left far foot planted forward, near arm swinging forward. Bottom right near foot raised and passing far shin; far leg straight and bearing weight. Each quadrant of the landscape sheet contains one full pose including all extremities, with no cropping, the same scale and profile facing left. Leave at least 5% margin in each quadrant and clear gutters, no overlaps. Transparent PNG, no ground, no shadows, no borders, no text, no other elements. Always preserve the bright rectangular grille along the LEFT edge of its dome.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Marche du Maginot des deux côtés dans EN-07, EN-10, EN-18 et EN-20.",
+      "refs": [
+        "earth-pass14-field-xeno-maginot"
+      ],
+      "referenceRole": "Images du jeu à la base de quatre phases successives. Voir references.md.",
+      "sha256": "b2dcd8fc0d46b1841ecc0a309a5f9d85669a663e71ede34a2784501b74177857",
+      "bytes": 1380343,
+      "width": 1448,
+      "height": 1086,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-maginot-left.png"
+    },
+    {
+      "id": "cycle-maginot-right",
+      "date": "2026-12-13",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Adapt this supplied original game sprite to a professionally rendered 2x2 ANIMATION SPRITE SHEET. Exactly FOUR full poses of the same creature, one centered in each quadrant, wide landscape image, transparent RGBA background. Separate sprites with generous transparent gutters at the boundaries between panels. COMPOSITION MANDATORY: each complete body including tail and extremities fits within its own quarter with margin. All four poses show the same size, lighting, anatomical proportions, textures, and coloring as the supplied sprite, fixed camera. No cropped body parts, no shadows under the feet, no text, no outlines, no numbers, no motion trails, no frame borders, no other subjects. The creature is the exact same dark emerald and black, tall, translucent green domed biped from the supplied reference. In all four frames the head grille at the front points RIGHT and a single long segmented tail trails behind to the LEFT. Both feet point RIGHT. All sprites face and walk to the RIGHT. Four distinct frames of a walk cycle. 1 top-left takes a long step with the nearer foot planted forward and near arm back, rear leg stretched behind. 2 top-right farther knee rises in passing pose, near leg straight and bearing weight, body raised, arms passing by sides and tail arcing up. 3 bottom-left opposite step, near leg reaching back with heel raised as far foot lands forward, near arm out in front. 4 bottom-right near knee up and forward, far leg straight supporting body, both arms swinging by sides, tail tip low. Preserve the distinctive head with no eyes and rectangular pale vent exactly. ",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Marche du Maginot des deux côtés dans EN-07, EN-10, EN-18 et EN-20.",
+      "refs": [
+        "earth-pass14-field-xeno-maginot"
+      ],
+      "referenceRole": "Images du jeu à la base de quatre phases successives. Voir references.md.",
+      "sha256": "b80b9a0fd36849deafda6c3d7cfd202b09d7df938b679ff0c0310023cec8553d",
+      "bytes": 1854020,
+      "width": 1536,
+      "height": 1024,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-maginot-right.png"
+    },
+    {
+      "id": "cycle-neverland-left",
+      "date": "2026-12-13",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Adapt the supplied sprite for a video game. Turn this supplied character to face LEFT. IMPORTANT: The head dome AND body both face LEFT now. Its small bright ivory rectangular grille, its mouth, is at the LEFT EDGE of the dome just ahead of the neck, looking LEFT. The elongated dark pointed back end of its head must extend behind it toward the RIGHT above its single segmented tail which trails behind to the RIGHT. This is like a 180 degree rotation of the entire creature as viewed from the other side. All its feet point left. Preserve its exact detailing and coloring, lighting and proportions. Now portray a 2x2 animation sprite sheet. Exactly four distinct poses of its LEFT-FACING profile walking to the left. Top left near foot planted far ahead, near arm swinging back. Top right far leg bent at knee lifted in passing, supporting near leg straight. Bottom left far foot planted forward, near arm swinging forward. Bottom right near foot raised and passing far shin; far leg straight and bearing weight. Each quadrant of the landscape sheet contains one full pose including all extremities, with no cropping, the same scale and profile facing left. Leave at least 5% margin in each quadrant and clear gutters, no overlaps. Transparent PNG, no ground, no shadows, no borders, no text, no other elements. Always preserve the bright rectangular grille along the LEFT edge of its dome.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Marche de Neverland des deux côtés dans EN-30.",
+      "refs": [
+        "earth-pass14-field-xeno-neverland"
+      ],
+      "referenceRole": "Images du jeu à la base de quatre phases successives. Voir references.md.",
+      "sha256": "838e3f8b1a3cf62a1c58118ec7ad01cfc9e1803585233179af907311a6babad3",
+      "bytes": 1399188,
+      "width": 1448,
+      "height": 1086,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-neverland-left.png"
+    },
+    {
+      "id": "cycle-neverland-right",
+      "date": "2026-12-13",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Adapt this supplied original game sprite to a professionally rendered 2x2 ANIMATION SPRITE SHEET. Exactly FOUR full poses of the same creature, one centered in each quadrant, wide landscape image, transparent RGBA background. Separate sprites with generous transparent gutters at the boundaries between panels. COMPOSITION MANDATORY: each complete body including tail and extremities fits within its own quarter with margin. All four poses show the same size, lighting, anatomical proportions, textures, and coloring as the supplied sprite, fixed camera. No cropped body parts, no shadows under the feet, no text, no outlines, no numbers, no motion trails, no frame borders, no other subjects. The creature is the exact same short and stocky, pale olive metal and pale blue opalescent transparent domed biped from the supplied reference. In all four frames the head grille at the front points RIGHT and a single long segmented tail trails behind to the LEFT. Both feet point RIGHT. All sprites face and walk to the RIGHT. Four distinct frames of a walk cycle. 1 top-left takes a long step with the nearer foot planted forward and near arm back, rear leg stretched behind. 2 top-right farther knee rises in passing pose, near leg straight and bearing weight, body raised, arms passing by sides and tail arcing up. 3 bottom-left opposite step, near leg reaching back with heel raised as far foot lands forward, near arm out in front. 4 bottom-right near knee up and forward, far leg straight supporting body, both arms swinging by sides, tail tip low. Preserve the distinctive head with no eyes and rectangular pale vent exactly. ",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Marche de Neverland des deux côtés dans EN-30.",
+      "refs": [
+        "earth-pass14-field-xeno-neverland"
+      ],
+      "referenceRole": "Images du jeu à la base de quatre phases successives. Voir references.md.",
+      "sha256": "fc30fdbfa7e77fb950d7079f250c9f0db28944c77a15fa9989c41e1143c019e3",
+      "bytes": 1893447,
+      "width": 1536,
+      "height": 1024,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-neverland-right.png"
+    },
+    {
+      "id": "cycle-swell-left",
+      "date": "2026-12-13",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Adapt this supplied original game sprite to a professionally rendered 2x2 ANIMATION SPRITE SHEET. Exactly FOUR full poses of the same creature, one centered in each quadrant, wide landscape image, transparent RGBA background. Separate sprites with generous transparent gutters at the boundaries between panels. COMPOSITION MANDATORY: each complete body including tail and extremities fits within its own quarter with margin. All four poses show the same size, lighting, anatomical proportions, textures, and coloring as the supplied sprite, fixed camera. No cropped body parts, no shadows under the feet, no text, no outlines, no numbers, no motion trails, no frame borders, no other subjects. All four show this same airborne dark charcoal fly with two batlike wings, fuzzy thorax, pale cream proboscis pointing to the LEFT and a large segmented abdomen to the RIGHT. Create a sequence of four anatomically distinct frames where the leathery abdomen gradually swells as the fly breathes in and raises its trunk. Top left regular slim abdomen and lowered proboscis, wings stretched high. Top right slightly larger abdomen and half raised trunk with wings flapping down. Bottom left abdomen clearly ballooned with the segments stretched apart and soft pale amber bulges between them while the wings beat upwards, proboscis pointing away. Bottom right abdomen fully distended into a glistening translucent honey brown balloon twice the original girth as the wings beat down and the trunk extends fully. Keep the same head and scale.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Gonflement et retour à la pose de repos dans les huit rencontres.",
+      "refs": [
+        "earth-pass14-fly-left"
+      ],
+      "referenceRole": "Images du jeu à la base de quatre phases successives. Voir references.md.",
+      "sha256": "334a844ee43a4f88a57db76fdf34aff8b01246ab9f95a6f3ee7b1cfca4982aa9",
+      "bytes": 1740566,
+      "width": 1774,
+      "height": 887,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-swell-left.png"
+    },
+    {
+      "id": "cycle-swell-right",
+      "date": "2026-12-13",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Adapt this supplied original game sprite to a professionally rendered 2x2 ANIMATION SPRITE SHEET. Exactly FOUR full poses of the same creature, one centered in each quadrant, wide landscape image, transparent RGBA background. Separate sprites with generous transparent gutters at the boundaries between panels. COMPOSITION MANDATORY: each complete body including tail and extremities fits within its own quarter with margin. All four poses show the same size, lighting, anatomical proportions, textures, and coloring as the supplied sprite, fixed camera. No cropped body parts, no shadows under the feet, no text, no outlines, no numbers, no motion trails, no frame borders, no other subjects. All four show this same airborne dark charcoal fly with two batlike wings, fuzzy thorax, pale cream proboscis pointing to the RIGHT and a large segmented abdomen to the LEFT. Create a sequence of four anatomically distinct frames where the leathery abdomen gradually swells as the fly breathes in and raises its trunk. Top left regular slim abdomen and lowered proboscis, wings stretched high. Top right slightly larger abdomen and half raised trunk with wings flapping down. Bottom left abdomen clearly ballooned with the segments stretched apart and soft pale amber bulges between them while the wings beat upwards, proboscis pointing away. Bottom right abdomen fully distended into a glistening translucent honey brown balloon twice the original girth as the wings beat down and the trunk extends fully. Keep the same head and scale.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Gonflement et retour à la pose de repos dans les huit rencontres.",
+      "refs": [
+        "earth-pass14-fly-hover"
+      ],
+      "referenceRole": "Images du jeu à la base de quatre phases successives. Voir references.md.",
+      "sha256": "0788e0dc275d9f6cb4876ee4f1bfa5da4394c95f16f3c3b0f4544e8079cae3d2",
+      "bytes": 2246831,
+      "width": 1774,
+      "height": 887,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-swell-right.png"
+    },
+    {
+      "id": "cycle-tick-left",
+      "date": "2026-12-13",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Adapt this supplied original game sprite to a professionally rendered 2x2 ANIMATION SPRITE SHEET. Exactly FOUR full poses of the same creature, one centered in each quadrant, wide landscape image, transparent RGBA background. Separate sprites with generous transparent gutters at the boundaries between panels. COMPOSITION MANDATORY: each complete body including tail and extremities fits within its own quarter with margin. All four poses show the same size, lighting, anatomical proportions, textures, and coloring as the supplied sprite, fixed camera. No cropped body parts, no shadows under the feet, no text, no outlines, no numbers, no motion trails, no frame borders, no other subjects. The subject has a small bronze head at the LEFT and long translucent pointed abdominal sack trailing to the RIGHT, in all four. Exact matching profile, all four walk to the LEFT. Create four clearly distinct frames of a scuttling gait. Top left front legs extending forward, rear legs back, body low. Top right forelegs folding underneath, middle legs advancing, body lifted. Bottom left nearer legs now trail behind and farther legs extend. Bottom right forelegs are lifted, sweeping forward as the abdomen descends. Always one abdomen, visible tapered tip, no new body parts.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Marche des deux côtés dans onze rencontres dont les conduits R50, R51, R54 et R55.",
+      "refs": [
+        "earth-pass14-species19-adult"
+      ],
+      "referenceRole": "Images du jeu à la base de quatre phases successives. Voir references.md.",
+      "sha256": "13616a8bcde63c6d973ebb1963830e26641090c1751579083c06846850430d12",
+      "bytes": 2075586,
+      "width": 2172,
+      "height": 724,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-tick-left.png"
+    },
+    {
+      "id": "cycle-tick-right",
+      "date": "2026-12-13",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Adapt this supplied original game sprite to a professionally rendered 2x2 ANIMATION SPRITE SHEET. Exactly FOUR full poses of the same creature, one centered in each quadrant, wide landscape image, transparent RGBA background. Separate sprites with generous transparent gutters at the boundaries between panels. COMPOSITION MANDATORY: each complete body including tail and extremities fits within its own quarter with margin. All four poses show the same size, lighting, anatomical proportions, textures, and coloring as the supplied sprite, fixed camera. No cropped body parts, no shadows under the feet, no text, no outlines, no numbers, no motion trails, no frame borders, no other subjects. The subject has a small bronze head at the RIGHT and long translucent pointed abdominal sack trailing to the LEFT, in all four. Exact matching profile, all four walk to the RIGHT. Create four clearly distinct frames of a scuttling gait. Top left front legs extending forward, rear legs back, body low. Top right forelegs folding underneath, middle legs advancing, body lifted. Bottom left nearer legs now trail behind and farther legs extend. Bottom right forelegs are lifted, sweeping forward as the abdomen descends. Always one abdomen, visible tapered tip, no new body parts.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Marche des deux côtés dans onze rencontres dont les conduits R50, R51, R54 et R55.",
+      "refs": [
+        "earth-pass14-species19-adult"
+      ],
+      "referenceRole": "Images du jeu à la base de quatre phases successives. Voir references.md.",
+      "sha256": "6a50fd964b9ef0bf006d90d6a25dac99be431e4d4b98478f0a94d0a0b03a9bfa",
+      "bytes": 1542486,
+      "width": 2172,
+      "height": 724,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-tick-right.png"
     }
   ],
   "pass8CandidatePolicy": "Two earlier orchid outputs and seven stopped Daniels phase outputs stay outside production; no image duplication counted as a new original. Transparent-corner RGB on tool previews is not proof of opaque haze; real Canvas alpha is measured separately."

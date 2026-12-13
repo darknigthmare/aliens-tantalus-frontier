@@ -86,6 +86,11 @@ function fixtureAssets() {
   Object.assign(assets.equipment.lamp, { worldHeight: 9, mountAnchor: [80, 280], emitterAnchor: [200, 160] });
   Object.assign(assets.equipment['light-panel'], { facing: 'none', worldHeight: 39, onAnchor: [190, 100], offAnchor: [190, 60] });
   Object.assign(assets.equipment['shutter-control'], { facing: 'none', worldHeight: 27, statusAnchor: [190, 90] });
+  for (const status of ['closed', 'broken']) {
+    assets.equipment['shutter-' + status] = entry('equipment', 'shutter-' + status, {
+      facing: 'none', worldHeight: 27, statusAnchor: [190, 90], sceneScope: ['s13'], shutterState: status,
+    });
+  }
   for (const value of Object.values(assets.doors)) Object.assign(value, { width: 500, height: 700, crop: [20, 20, 460, 640], pivot: [250, 660], worldHeight: 180, facing: 'none' });
   assets.doors['bulkhead-frame'].apertureBounds = [100, 100, 300, 520];
   Object.assign(assets.doors['bulkhead-panel'], { crop: [92, 91, 316, 537], pivot: [250, 628], canvasMatch: 'bulkhead-frame' });
@@ -560,8 +565,9 @@ for (const status of ['open', 'closed', 'broken']) test(`both actual shutter con
   Object.assign(f.game.p, { x: controls[0].x, z: controls[0].z });
   const before = snapshot(f); f.renderer.shutter(s, 0); assert.equal(snapshot(f), before);
   const images = drawn(f); assert.equal(images.length, 2);
-  const a = f.assets.equipment['shutter-control'], color = status === 'closed' ? '#c1a680' : status === 'broken' ? '#925f50' : '#97bab3';
+  const a = f.assets.equipment[status === 'open' ? 'shutter-control' : 'shutter-' + status], color = status === 'closed' ? '#c1a680' : status === 'broken' ? '#925f50' : '#97bab3';
   for (const [i, image] of images.entries()) {
+    assert.equal(image.src, a.src);
     const q = f.renderer.pos(controls[i].x, f.game.zFor(controls[i])), base = sourcePoint(image, a.pivot);
     close(base[0], q.x); close(base[1], q.y - 50);
     const bulb = sourcePoint(image, a.statusAnchor);
@@ -1685,4 +1691,23 @@ test('a floor guide appears only for the chosen passable exit and never mutates 
   g.setWaypoint(door.to);
   g.routeBarrier = () => ({ label: 'Closed fixture' });
   assert.equal(markers().length, 0);
+});
+
+
+test('shutter variants do not depict a working lever on a broken or mismatched control', async () => {
+  for (const state of ['closed', 'broken']) {
+    for (const invalid of ['scope', 'state', 'missing']) {
+      const assets = fixtureAssets();
+      const variant = assets.equipment['shutter-' + state];
+      if (invalid === 'scope') variant.sceneScope = ['s15'];
+      if (invalid === 'state') variant.shutterState = 'open';
+      if (invalid === 'missing') delete assets.equipment['shutter-' + state];
+      const f = boot({ assets });
+      await f.api.preload();
+      f.game.enter('s13');
+      const shutter = f.game.room.shutters[0];
+      f.game.rs.shutters[shutter.id].status = state;
+      assertNativeParity(f, 'shutter', [shutter, 0]);
+    }
+  }
 });
