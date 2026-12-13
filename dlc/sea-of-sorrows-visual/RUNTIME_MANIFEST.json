@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
   "root": "dlc/sea-of-sorrows-visual",
-  "revision": "0.10.12",
+  "revision": "0.10.13",
   "upstreamRuntime": "dlc/sea-of-sorrows",
   "originalRuntimeTree": "1024a04d3615e135a0a9de7cbff6819e107a2492",
   "files": [
     {
       "path": "dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json",
-      "sizeBytes": 457840,
-      "sha256": "0d931dfee413f8add64ebb3894dd5178dad1772aafe4c90f6736036d0fa456fa",
+      "sizeBytes": 485459,
+      "sha256": "b90d549bd532bab4813820502795421d1dfd586d871fae6d3f5c72059dd115f8",
       "public": false
     },
     {
       "path": "dlc/sea-of-sorrows-visual/galerie.html",
       "sizeBytes": 7923,
-      "sha256": "7a808dd9df8436a372b64fae96551c6f9ab2dfa8a0d6ac5bed00ec91d252d4f5",
+      "sha256": "8b56710ee76a7ff09d60497c248990f0df8d7c67e35a4972189b48c743c3d85b",
       "public": true
     },
     {
       "path": "dlc/sea-of-sorrows-visual/index.html",
       "sizeBytes": 7218,
-      "sha256": "bac50a945419de44708bd0a9439ac3899636a20281bea48f831eeaf38565a820",
+      "sha256": "62f3130dcdbf89eace88b210fa8bd341b4e70cbd68fbda17c5d8bd68a48f7599",
       "public": true
     },
     {
@@ -228,10 +228,22 @@
       "sha256": "4746537192e859318729cd9ad7a3944dd6c91c580c311fdb21f3c6e7e05e68f4"
     },
     {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/adams-dialogue.png",
+      "public": true,
+      "sizeBytes": 1812723,
+      "sha256": "53e4b31113d7be4969cea29166be027bb22d6af63f1853a8568e7ca4c6e02f49"
+    },
+    {
       "path": "dlc/sea-of-sorrows-visual/sprites/characters/adams.png",
       "sizeBytes": 1772101,
       "sha256": "3fc67597bdf89b97cb018f20fddf2843dca86b70a0d9d09dc13cff7517c44778",
       "public": true
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/badejo-dialogue.png",
+      "public": true,
+      "sizeBytes": 1700631,
+      "sha256": "2a1996ebaf787263a9e53bcd565c9a8e64fe2d12f52102806c7c724bdd478c7a"
     },
     {
       "path": "dlc/sea-of-sorrows-visual/sprites/characters/badejo.png",
@@ -240,10 +252,22 @@
       "public": true
     },
     {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/bronson-dialogue.png",
+      "public": true,
+      "sizeBytes": 1816968,
+      "sha256": "c56c9c27e14829909c1a4d236e407ec5278eb0a42382c4594adee6f77704e1e3"
+    },
+    {
       "path": "dlc/sea-of-sorrows-visual/sprites/characters/bronson.png",
       "sizeBytes": 1779643,
       "sha256": "5ee1aadf105c6baf8b6c22a2a46267c13c1fda7bc1f1877027b7f91d9e3b2b67",
       "public": true
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/carlyle-physician-dialogue.png",
+      "public": true,
+      "sizeBytes": 1703557,
+      "sha256": "41a31b3ce8b592edd35fba426f73f335c79a17a1c53cdaad48a7f1bf1ee50df4"
     },
     {
       "path": "dlc/sea-of-sorrows-visual/sprites/characters/carlyle-physician.png",
@@ -252,10 +276,22 @@
       "public": true
     },
     {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/cherbourg-dialogue.png",
+      "public": true,
+      "sizeBytes": 1466922,
+      "sha256": "02f670fe5743f43c8de5296e0f6e8665a2b144d3af79f8d4376bbd4c8737c18b"
+    },
+    {
       "path": "dlc/sea-of-sorrows-visual/sprites/characters/cherbourg.png",
       "sizeBytes": 1426947,
       "sha256": "d6393f978fbf34e6f7d006164aa92e1e95dc5e8e9078179d4a69e46cc3fd19f2",
       "public": true
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/cho-dialogue.png",
+      "public": true,
+      "sizeBytes": 1685987,
+      "sha256": "b89be9eb9a026c9744c75d9deea8b88222c6e731b1d856803c8ead354b4a0be7"
     },
     {
       "path": "dlc/sea-of-sorrows-visual/sprites/characters/cho.png",
@@ -360,10 +396,22 @@
       "public": true
     },
     {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/elway-dialogue.png",
+      "public": true,
+      "sizeBytes": 1745720,
+      "sha256": "7684a5c7e0d70fcf400906ab0a572199934df0f405da2599f7e8461ad1fa39f7"
+    },
+    {
       "path": "dlc/sea-of-sorrows-visual/sprites/characters/elway.png",
       "sizeBytes": 1674049,
       "sha256": "0c41e21aeb7641924bbd906ca0a89088e0c1102ca91200336f012dd3c2c73bd6",
       "public": true
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/harriman-dialogue.png",
+      "public": true,
+      "sizeBytes": 1651355,
+      "sha256": "2f84a73c1713175507ba21d5d4f7134c0f537b2102b8e8bf46fead5056f2d92e"
     },
     {
       "path": "dlc/sea-of-sorrows-visual/sprites/characters/harriman.png",
@@ -408,6 +456,12 @@
       "public": true
     },
     {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/medic-dialogue.png",
+      "public": true,
+      "sizeBytes": 1598424,
+      "sha256": "9bcd758549f6a9522b1be976702cc65807c959e64e11373731c68d440198a1f9"
+    },
+    {
       "path": "dlc/sea-of-sorrows-visual/sprites/characters/medic.png",
       "sizeBytes": 1584745,
       "sha256": "fb8c5bfe9dfe8d1267c54e665fd20bc8a94d6de8b3450a6d5ead61deae12c3e6",
@@ -426,10 +480,22 @@
       "public": true
     },
     {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/rand-dialogue.png",
+      "public": true,
+      "sizeBytes": 1900416,
+      "sha256": "b70fccbe5024f3907cdc9e105c091163399e8f10c1bb3becb96bb514da908247"
+    },
+    {
       "path": "dlc/sea-of-sorrows-visual/sprites/characters/rand.png",
       "sizeBytes": 1753979,
       "sha256": "30dd8d3896acb52b15e2fcab9329f72a08d0b84995fe66ce6445d6dd298b5dca",
       "public": true
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/rollins-dialogue.png",
+      "public": true,
+      "sizeBytes": 1490311,
+      "sha256": "3806aae4895d8d80a473ffedf7886a72a68ba435956e3fc34ac709c2ab202ab5"
     },
     {
       "path": "dlc/sea-of-sorrows-visual/sprites/characters/rollins.png",
@@ -1291,20 +1357,20 @@
     },
     {
       "path": "dlc/sea-of-sorrows-visual/src/art-pack.js",
-      "sizeBytes": 84223,
-      "sha256": "d36634815dc3adf73f381ebd84ce127d5ce6caa6e3030f01eef1ab1a114de12f",
+      "sizeBytes": 89374,
+      "sha256": "ee8b2f3c1de8c72a2a61c04c0457fc468fd25636e4fbe9690d7475cea492ab5a",
       "public": true
     },
     {
       "path": "dlc/sea-of-sorrows-visual/src/equipment-ui.css",
-      "sizeBytes": 5145,
-      "sha256": "f1bb343d6a449ef23f63d546eb6307aecfaa2732702f6198c9becfe8bed098b1",
+      "sizeBytes": 6762,
+      "sha256": "df9bdb1bacc49fee8eb455f6f1955f4536cd8cd7f8ff78df77861692d141532e",
       "public": true
     },
     {
       "path": "dlc/sea-of-sorrows-visual/src/equipment-ui.js",
-      "sizeBytes": 20813,
-      "sha256": "49057f2f5c6bb98f2a03eb6b3268ebd62616dd6a6c0afeba3ee6f6806d3dd78d",
+      "sizeBytes": 23879,
+      "sha256": "08542dbc2ddb7a8413887321efbc3f9dbcf8fbc347a1584a29edea3daf5e0bbe",
       "public": true
     },
     {
@@ -1315,8 +1381,8 @@
     },
     {
       "path": "dlc/sea-of-sorrows-visual/src/png-renderer.js",
-      "sizeBytes": 55437,
-      "sha256": "1d94f187c8df48ec2a7c5a93cb746fb4dd4add96e2d9a3062a83671faac2f70a",
+      "sizeBytes": 55990,
+      "sha256": "abc2c5853a0105379b61c976784e6ba99d024b3dee7455b3aa0014e6bc0c7a3a",
       "public": true
     }
   ]

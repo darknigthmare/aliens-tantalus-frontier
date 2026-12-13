@@ -6,6 +6,7 @@ it does not modify the live simulation or stand in for a campaign playthrough.
 """
 from __future__ import annotations
 import argparse
+import base64
 import hashlib
 import importlib.metadata
 import json
@@ -160,7 +161,11 @@ COMPOSITION = r"""({offset,limit}) => {
       if(a.category==='person'){
         const resident=ROP_DATA.life.residents.find(def=>def.id===id);
         if(resident)body.appearance=resident;
-        body.crouch=a.pose==='crouch';body.stowed=a.pose==='stowed'
+        if(a.pose.startsWith('walk')){
+          body.walk=(Number(a.pose.slice(-1))-.5)*Math.PI/2;
+          renderer.reduced=false;
+        }
+        body.crouch=a.pose==='crouch';body.stowed=a.pose==='stowed'||a.pose.startsWith('walk')
           ||a.pose==='crouch'&&a.weapon==='none'&&['brackett','paris'].includes(id);
         if(resident&&a.accessory)renderer.resident({...body,wait:1,alarm:0},resident,renderer.fidelitySim);
         else renderer.person(body,resident?'anne':id,Boolean(ROP_DATA.characters[id]));
@@ -231,7 +236,7 @@ def portrait_journey(frame, report, check, screenshot):
     check("Closing the portraits restores menu focus", frame.evaluate("document.activeElement.id==='rop-open-portraits'"))
 
 
-def campaign_journey(frame, report, check):
+def campaign_journey(frame, report, check, output):
     """Exercise the shipping simulation via the recovered campaign pilot."""
     source = (REPO / ROUTE.lstrip("/") / "tests/traversal.cjs").read_text(encoding="utf-8")
     report["pilotSHA256"] = hashlib.sha256(source.encode()).hexdigest()
@@ -246,20 +251,41 @@ def campaign_journey(frame, report, check):
       const C=ROP_CORE,D=ROP_DATA,renderer=ROP_APP.renderer;
       const require=path=>window['ROP_'+path.split('/').at(-1).split('.')[0].toUpperCase()];
       const visits=[],rooms=new Set(),chapters=new Set(),frames=[];
+      const walks={}, drawn=new Set(), nativeDraw=ROP_SPRITES.draw;
+      const wanted=ROP_SPRITES.entries.filter(e=>e.asset.pose.startsWith('walk')).map(e=>e.asset.id);
+      ROP_SPRITES.draw=function(ctx,entry,placement){
+        const ok=nativeDraw.call(this,ctx,entry,placement);
+        if(ok && ctx===renderer.ctx && entry.asset.pose.startsWith('walk'))drawn.add(entry.asset.id);
+        return ok;
+      };
       function observe(sim,tick) {
         const s=sim.s;
         if(visits.at(-1)?.room!==s.room) visits.push({room:s.room,tick,chapter:s.chapter+1});
-        if(!rooms.has(s.room)||!chapters.has(s.chapter)){
+        const passage=s.passages.transit;
+        const stairs=passage?.stage==='travel'&&passage.type==='stairs';
+        const eligible=stairs||(!passage&&!s.player.crouch&&['anne','newt'].includes(s.character));
+        const phase=stairs?Math.min(1,passage.timer/passage.duration)*26:s.player.walk;
+        const expected=s.character+'-walk'+(1+Math.floor(phase*2/Math.PI)%4)+'-right';
+        const sample=eligible&&!(s.character==='newt'&&s.phase>=3)&&wanted.includes(expected)&&!walks[expected];
+        if(sample||!rooms.has(s.room)||!chapters.has(s.chapter)){
+          drawn.clear();
           rooms.add(s.room);
           chapters.add(s.chapter);
           renderer.render(sim,.05);
           frames.push({room:s.room,tick,chapter:s.chapter+1,x:s.player.x,z:s.player.z});
+          if(sample && drawn.has(expected)){
+            walks[expected]={room:s.room,tick,chapter:s.chapter+1,phase,stairs,
+              png:document.getElementById('scene').toDataURL('image/png').split(',')[1]};
+          }
         }
       }
       """ + pilot + """
-      const {state,...progress}=runCampaign('hybrid','story',true,true,true,true,true,true);
+      let result;
+      try { result=runCampaign('hybrid','story',true,true,true,true,true,true); }
+      finally { ROP_SPRITES.draw=nativeDraw; }
+      const {state,...progress}=result;
       const restored=ROP_CORE.parseSave(ROP_APP.simulation.save());
-      return {visits,rooms:[...rooms],chaptersRendered:chapters.size,frames,progress,
+      return {visits,rooms:[...rooms],chaptersRendered:chapters.size,frames,progress,walks,wanted,
         savedStatus:restored.state?.status??restored.status,active:state===ROP_APP.simulation.s};
     }"""
     # Keep the opening briefing on screen. The deterministic pilot advances the
@@ -271,6 +297,16 @@ def campaign_journey(frame, report, check):
     }"""))
     result = frame.evaluate(driver)
     report["campaign"] = result
+    for key, row in result["walks"].items():
+        if key not in result["wanted"] or not key.isascii() or not key.replace("-", "").isalnum():
+            raise AssertionError("Unexpected captured asset name")
+        data = base64.b64decode(row.pop("png"), validate=True)
+        row["file"] = key + ".png"
+        row["sha256"] = hashlib.sha256(data).hexdigest()
+        (output / row["file"]).write_bytes(data)
+        report["captures"].append({"file": row["file"], "kind": "native-campaign-canvas"})
+    check("All admitted walk phases appeared during native traversal",
+          len(result["wanted"]) > 0 and set(result["walks"]) == set(result["wanted"]))
     progress = result["progress"]
     check("Completed the active game and parsed its final save",
           result["active"] and progress["passed"] and progress["status"] == result["savedStatus"] == "complete")
@@ -429,7 +465,7 @@ def main():
             frame.locator("#difficulty").select_option("story")
             frame.locator("#start").click()
             if args.campaign_only:
-                campaign_journey(frame, report, check)
+                campaign_journey(frame, report, check, output)
                 # The accelerated pilot can finish while the final backgrounds
                 # are in flight. Observe their real loads before closing the page.
                 frame.wait_for_function("""() => new Set(performance.getEntriesByType('resource')

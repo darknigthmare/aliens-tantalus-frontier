@@ -146,16 +146,18 @@ test('standalone build contains only the admitted page, runtime manifest and ori
     const { compiled } = await covenantManifestV011(root);
     assert.equal(result.sprites, compiled.entries.length);
     assert.deepEqual((await readdir(join(out, 'dlc/covenant'))).sort(), ['index.html', 'sprites-v011.json']);
+    const furniture = ['prop-console-covenant-bridge', 'prop-holotable-covenant-bridge', 'prop-console-lander-main', 'prop-medbay-table'];
     for (const base of COVENANT_ASSET_ROOTS) {
       const entries = compiled.entries.filter(row => row.path.startsWith('/' + base + '/'));
       if (entries.length) assert.deepEqual((await readdir(join(out, base))).sort(),
-        entries.map(row => row.id + '.png').sort());
+        entries.map(row => row.id + '.png').concat(base === COVENANT_SOURCE_ONLY_ASSETS_V015
+          ? furniture.map(id => id + '.png') : []).sort());
       else await assert.rejects(readdir(join(out, base)), error => error.code === 'ENOENT');
     }
     assert.deepEqual((await readdir(join(out, COVENANT_SOURCE_ONLY_ASSETS_V015))).sort(),
       [...['oram', 'ricks'].flatMap(key => Array.from({ length: 8 }, (_, i) => key + '-walk-0' + (i + 1) + '.png')),
-        'prop-seat-covenant-bridge.png', 'prop-seat-lander.png'].sort(),
-      'Only sixteen V019 walk frames and the two exact V020 seat originals may enter the standalone build');
+        'prop-seat-covenant-bridge.png', 'prop-seat-lander.png', ...furniture.map(id => id + '.png')].sort(),
+      'Only sixteen V019 walk frames, two V020 seats and four PASS15 stations may enter the V015 folder');
     assert.equal((await readdir(out)).includes('modules'), false);
     assert.equal((await readdir(out)).includes('docs'), false);
     assert.equal((await readdir(out)).includes('scripts'), false);
@@ -370,7 +372,7 @@ test('V014 extends rendering with only the actual unarmed cryo Walter and the la
 });
 
 
-test('V015 preserves all 22 originals while V019 walks and two V020 seats have exact public consumers', async () => {
+test('V015 preserves 22 originals including the four exact PASS15 station sources', async () => {
   const path = COVENANT_SOURCE_ONLY_PROVENANCE_V015;
   const bytes = await readFile(join(root, path));
   assert.equal(reviewedCovenantSourceMetadataV011(path, bytes), true);
@@ -415,7 +417,7 @@ test('V015 preserves all 22 originals while V019 walks and two V020 seats have e
     assert.equal(original.readUInt32BE(16), row.width, 'Changed native width: ' + row.id);
     assert.equal(original.readUInt32BE(20), row.height, 'Changed native height: ' + row.id);
     assert.equal(admit(row.path, { built: false }), true);
-    assert.equal(admit(row.path, { built: true }), /^(?:(?:ricks|oram)-walk-0[1-8]|prop-seat-(?:covenant-bridge|lander))$/.test(row.id));
+    assert.equal(admit(row.path, { built: true }), true, row.id);
   }
   const { manifest, compiled } = await covenantManifestV011(root);
   assert.equal(manifest.release, '0.26.0', 'The cumulative release must identify its actual runtime');

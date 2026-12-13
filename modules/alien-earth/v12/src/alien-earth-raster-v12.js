@@ -11,7 +11,29 @@ function earthPanoramaV12(room,chapter,kit,roomWidth,baseline,ductId=null){
     bounds:frame,source:frame,pivot:Object.freeze([1086,baseline]),exact:false,
     room,chapter,kit,roomWidth,ductId,kind:'room-background'});
 }
+function earthAtlasAssetV15(id,kind,room,bounds){
+  return Object.freeze({id,kind,room,path:'assets/raster-v12/'+id+'.png',width:1774,height:887,
+    bounds:Object.freeze(bounds),source:Object.freeze([0,0,1774,887]),pivot:Object.freeze([887,887]),exact:false});
+}
+const atlasV15=Object.freeze({
+  'earth-day':earthAtlasAssetV15('earth-day','planet','R59',[0,0,1774,887]),
+  'earth-night':earthAtlasAssetV15('earth-night','planet','R61',[0,0,1774,887]),
+  'vehicle-ambulance':earthAtlasAssetV15('vehicle-ambulance','vehicle','R35',[96,97,1582,705]),
+  'vehicle-launch':earthAtlasAssetV15('vehicle-launch','vehicle','R28',[30,23,1715,809]),
+});
+export const EARTH_ATLAS_IDS_V15=Object.freeze(Object.keys(atlasV15));
+export function earthAtlasRoomV15(id){
+  return Object.hasOwn(atlasV15,id)?atlasV15[id].room:null;
+}
+export function drawEarthAtlasV15(c,id){
+  if(!Object.hasOwn(atlasV15,id))return 'error';
+  const status=requestEarthRasterV12(id).status;
+  if(status!=='ready')return status;
+  const asset=atlasV15[id];
+  return drawEarthRasterImageV12(c,id,{x:887,y:887,maxWidth:asset.bounds[2]},'atlas:'+asset.room)?'ready':'error';
+}
 export const EARTH_RASTER_ASSETS_V12=Object.freeze({
+  ...atlasV15,
   ...EARTH_CYCLE_SHEETS_V13,
   ...EARTH_CYCLE_SHEETS_V14,
   'facehugger-left':Object.freeze({id:'facehugger-left',path:'assets/raster-v12/facehugger-left.png',width:1983,height:793,bounds:Object.freeze([20,201,1945,523]),source:Object.freeze([12,193,1961,539]),pivot:Object.freeze([798,724]),kind:'creature',exact:false}),

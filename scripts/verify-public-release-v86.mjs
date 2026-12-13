@@ -81,8 +81,10 @@ import { publicHiveWorldNucleusPathAdmissionPass10, verifyPublicHiveWorldNucleus
 import { publicPlayerEnsemblesPathAdmissionPass11, verifyPublicPlayerEnsemblesPass11 } from './public-player-ensembles-pass11.mjs';
 import { publicPlayerEnsemblesPathAdmissionPass13, verifyPublicPlayerEnsemblesPass13 } from './public-player-ensembles-pass13.mjs';
 import { publicPlayerEnsemblesPathAdmissionPass14, verifyPublicPlayerEnsemblesPass14 } from './public-player-ensembles-pass14.mjs';
+import { publicPlayerEnsemblesPathAdmissionPass15, verifyPublicPlayerEnsemblesPass15 } from './public-player-ensembles-pass15.mjs';
 import { publicCovenantCyclesPathAdmissionPass13, verifyPublicCovenantCyclesPass13 } from './public-covenant-cycles-pass13.mjs';
 import { publicCovenantFaunaPathAdmissionPass14, verifyPublicCovenantFaunaPass14 } from './public-covenant-fauna-pass14.mjs';
+import { publicCovenantCrewPathAdmissionPass15, verifyPublicCovenantCrewPass15 } from './public-covenant-crew-pass15.mjs';
 import { publicStoryDossierArtPathAdmissionV188, verifyPublicStoryDossierArtV188 } from './public-story-dossier-art-v188.mjs';
 import { publicStoryDossierArtPathAdmissionV189, verifyPublicStoryDossierArtV189 } from './public-story-dossier-art-v189.mjs';
 import { publicXenoSpritePathAdmissionV189, verifyXenoSpriteAdmissionsV189 } from './public-xeno-sprite-admissions-v189.mjs';
@@ -2154,6 +2156,21 @@ const BIBLES_SOURCE_ONLY_PASS14_20261213 = new Set([
   'scripts/qa-covenant-fauna-pass14.py',
 ]);
 
+const BIBLES_SOURCE_ONLY_PASS15_20261214 = new Set([
+  'docs/development/BIBLES_CONTINUATION_PASS15_20261214.json',
+  'docs/development/TANTALUS_SUIVI_BIBLES_PASS15_20261214.xlsx',
+  'docs/development/PLAYER_ENSEMBLES_PASS15_20261214.json',
+  'docs/development/FRONTS_PASS15_20261214.json',
+  'docs/development/COVENANT_PASS15_20261214.json',
+  'scripts/verify-bibles-continuation-pass15-20261214.mjs',
+  'scripts/verify-mer-dialogues-pass15-20261214.mjs',
+  'scripts/verify-fronts-pass15.mjs',
+  'scripts/qa-fronts-pass15.py',
+  'scripts/public-covenant-crew-pass15.mjs',
+  'scripts/verify-covenant-crew-pass15.mjs',
+  'scripts/qa-covenant-crew-pass15.py',
+]);
+
 export function isPublicDistributionPathV86(path, { directory = false, built = false } = {}) {
   if (built && typeof path === 'string' && (path === 'scripts' || path.startsWith('scripts/'))) return false;
   if (BIBLES_SOURCE_ONLY_PASS9_20261212.has(path)) return !built && !directory;
@@ -2162,6 +2179,7 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   if (BIBLES_SOURCE_ONLY_PASS12_20261213.has(path)) return !built && !directory;
   if (BIBLES_SOURCE_ONLY_PASS13_20261213.has(path)) return !built && !directory;
   if (BIBLES_SOURCE_ONLY_PASS14_20261213.has(path)) return !built && !directory;
+  if (BIBLES_SOURCE_ONLY_PASS15_20261214.has(path)) return !built && !directory;
   if (/^assets\/audio\/music(?:\/|$)/i.test(path)) return directory ? path === 'assets/audio/music' : AUDIO_FILES.has(path);
   const aliensFurnitureAdmissionV131 = publicAliensFurniturePathAdmissionV131(path, { directory, built });
   if (aliensFurnitureAdmissionV131 !== null) return aliensFurnitureAdmissionV131;
@@ -2334,14 +2352,20 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   if (playerEnsemblesPass13 !== null) return playerEnsemblesPass13;
   const playerEnsemblesPass14 = publicPlayerEnsemblesPathAdmissionPass14(path, { directory, built });
   if (playerEnsemblesPass14 !== null) return playerEnsemblesPass14;
+  const playerEnsemblesPass15 = publicPlayerEnsemblesPathAdmissionPass15(path, { directory, built });
+  if (playerEnsemblesPass15 !== null) return playerEnsemblesPass15;
   const covenantCyclesPass13 = publicCovenantCyclesPathAdmissionPass13(path, { directory, built });
   if (covenantCyclesPass13 !== null) return covenantCyclesPass13;
   const covenantFaunaPass14 = publicCovenantFaunaPathAdmissionPass14(path, { directory, built });
   if (covenantFaunaPass14 !== null) return covenantFaunaPass14;
+  const covenantCrewPass15 = publicCovenantCrewPathAdmissionPass15(path, { directory, built });
+  if (covenantCrewPass15 !== null) return covenantCrewPass15;
   if (/^src\/route-depot-crossing-pass11/i.test(path)) return !directory && path === 'src/route-depot-crossing-pass11.js';
   if (/^src\/music-score-pass12/i.test(path)) return !directory && path === 'src/music-score-pass12.js';
   if (/^src\/fronts(?:-ui)?-pass13/i.test(path)) return !directory && (path === 'src/fronts-pass13.js' || path === 'src/fronts-ui-pass13.js');
   if (/^src\/fronts(?:-ui)?-pass14/i.test(path)) return !directory && (path === 'src/fronts-pass14.js' || path === 'src/fronts-ui-pass14.js');
+  if (/^src\/fronts(?:-ui)?-pass15/i.test(path)) return !directory && (path === 'src/fronts-pass15.js' || path === 'src/fronts-ui-pass15.js');
+  if (/^src\/nacre-pursuit(?:-ui)?-pass15/i.test(path)) return !directory && (path === 'src/nacre-pursuit-pass15.js' || path === 'src/nacre-pursuit-ui-pass15.js');
   const voyageCanopyAdmissionV191 = publicVoyageCanopyPathAdmissionV191(path, { directory });
   if (voyageCanopyAdmissionV191 !== null) return voyageCanopyAdmissionV191;
   const voyageArtAdmissionV190 = publicVoyageArtPathAdmissionV190(path, { directory });
@@ -2477,6 +2501,12 @@ const BIBLES_SOURCE_METADATA_PASS14_20261213 = new Map([
   ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json', '367ca3f615d0177bde666035b80ff6918cfbcfc6784f0717bec50f98bb13925b'],
 ]);
 
+const BIBLES_SOURCE_METADATA_PASS15_20261214 = new Map([
+  ['dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json', '2a52e1e70eaf8e119f95b0930b728a44c78f249d52182099820c6d12d9bc5621'],
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html', 'ba8ffbe58df45dbdbd1a9848c0838d6006e38f6ed39f365c4a364fef1e3ba83a'],
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json', '493c0d61ab699736218bddd9b7f974caaf214e218e2bdbf0b574eefb1543566e'],
+]);
+
 export async function verifyPublicReleaseV86(root = process.cwd(), { built = basename(resolve(root)) === 'dist' } = {}) {
   const validation = validateContent();
   assert.equal(validation.ok, true, `Gameplay registry invalid: ${validation.failures.join(', ')}`);
@@ -2538,7 +2568,7 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
         assert.equal(digest, AI_TOOLS_FILE_SHA256_V188.get(path), `Unreviewed AI tooling bytes: ${path}`);
         continue;
       }
-      const reviewedBibleMetadata = BIBLES_SOURCE_METADATA_PASS14_20261213.get(path) || BIBLES_SOURCE_METADATA_PASS13_20261213.get(path) || BIBLES_SOURCE_METADATA_PASS12_20261213.get(path) || BIBLES_SOURCE_METADATA_PASS11_20261212.get(path) || BIBLES_SOURCE_METADATA_PASS10_20261212.get(path) || BIBLES_SOURCE_METADATA_PASS9_20261212.get(path) || BIBLES_SOURCE_METADATA_PASS8_20261210.get(path) || BIBLES_SOURCE_METADATA_PASS7_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS6_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS5_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS4_20261203.get(path) || BIBLES_SOURCE_METADATA_20261202.get(path);
+      const reviewedBibleMetadata = BIBLES_SOURCE_METADATA_PASS15_20261214.get(path) || BIBLES_SOURCE_METADATA_PASS14_20261213.get(path) || BIBLES_SOURCE_METADATA_PASS13_20261213.get(path) || BIBLES_SOURCE_METADATA_PASS12_20261213.get(path) || BIBLES_SOURCE_METADATA_PASS11_20261212.get(path) || BIBLES_SOURCE_METADATA_PASS10_20261212.get(path) || BIBLES_SOURCE_METADATA_PASS9_20261212.get(path) || BIBLES_SOURCE_METADATA_PASS8_20261210.get(path) || BIBLES_SOURCE_METADATA_PASS7_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS6_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS5_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS4_20261203.get(path) || BIBLES_SOURCE_METADATA_20261202.get(path);
       if (!built && reviewedBibleMetadata) {
         const digest = createHash('sha256').update(await readFile(join(directory, entry.name))).digest('hex');
         assert.equal(digest, reviewedBibleMetadata, 'Changed bible generation provenance: ' + path);
@@ -2605,8 +2635,10 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
   await verifyPublicPlayerEnsemblesPass11(root, { strict: true });
   await verifyPublicPlayerEnsemblesPass13(root, { strict: true });
   await verifyPublicPlayerEnsemblesPass14(root, { strict: true });
+  await verifyPublicPlayerEnsemblesPass15(root, { strict: true });
   await verifyPublicCovenantCyclesPass13(root, { strict: true });
   await verifyPublicCovenantFaunaPass14(root, { strict: true });
+  await verifyPublicCovenantCrewPass15(root, { strict: true });
   await verifyPublicStoryDossierArtV188(root);
   await verifyPublicStoryDossierArtV189(root);
   await verifyCampaignArtAdmissionsV180(root);

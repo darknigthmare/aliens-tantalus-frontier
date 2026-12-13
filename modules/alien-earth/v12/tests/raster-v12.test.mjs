@@ -96,7 +96,8 @@ test('every admitted PNG matches the independent manifest IDs, bytes and dimensi
     assert.equal(bytes.readUInt32BE(16),asset.width);assert.equal(bytes.readUInt32BE(20),asset.height);
     assert.equal(bytes[24],8);
     const panorama=PANORAMA_ROOMS.some(room=>'room-'+room.toLowerCase()===asset.id);
-    assert.equal(bytes[25],panorama?2:6);
+    const texture=['earth-day','earth-night'].includes(asset.id);
+    assert.equal(bytes[25],panorama||texture?2:6);
     if(panorama){
       assert.equal(original.baseline,asset.pivot[1]);
       assert.equal(original.roomWidth,asset.roomWidth);

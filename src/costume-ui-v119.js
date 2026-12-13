@@ -1,3 +1,4 @@
+import { getEnsembleByArchivePass15 } from './player-ensembles-pass15.js';
 import { getEnsembleByArchivePass14 } from './player-ensembles-pass14.js';
 import { getFieldEnsemblePass13, STEWARD_PRESET_PASS13 } from './player-ensembles-pass13.js';
 import { getEnsembleByArchivePass11 } from './player-ensembles-pass11.js';
@@ -11,7 +12,7 @@ import { PLAYER_COSTUME_OUTFITS_V181 } from './player-costume-parts-v181.js';
 import { PLAYER_COSTUME_OUTFITS_V180 } from './player-costume-parts-v180.js';
 import { FRANCHISE_COSTUMES_V119, canEquipCostumeV119 } from './franchise-costumes-v119.js';
 import { getPlayerCostumeSkinV119 } from './player-costume-skins-v119.js';
-import { createPlayerAppearancePreviewV126, PLAYER_APPEARANCE_PREVIEW_MODES_V128 } from './player-appearance-preview-v126.js';
+import { createPlayerAppearancePreviewV126, PLAYER_APPEARANCE_PREVIEW_MODES_V128, PLAYER_ARCHIVE_MOTIONS_PASS15 } from './player-appearance-preview-v126.js';
 import { getPlayerAppearancePresetV129 } from './player-appearance-v126.js';
 import { PLAYER_COSTUME_OUTFITS_V165, getCostumeOutfitV165 } from './player-costume-outfits-v165.js';
 import { getPlayerCostumePreviewSkinV165 } from './player-costume-atlases-v165.js';
@@ -40,7 +41,7 @@ const appearancePresetByCostumeV129 = Object.freeze({
 const dossiers = {
   watch: {
     alias: 'Madame Tussauds ACOV-016 matelassé capuche',
-    fact: 'La figure de Walter chez Madame Tussauds documente le haut à capuche. Relevé de terrain suit la veste de pluie, les sangles, les cuisses matelassées et les bottes à deux boucles du modèle de terrain V011 du jeu.',
+    fact: 'La figure de Walter chez Madame Tussauds documente le haut à capuche. Relevé de terrain suit la veste de pluie, les sangles, les cuisses matelassées et les bottes à deux boucles du modèle de terrain V011 du jeu. La casquette à rabats reprend la toile claire de ce même modèle.',
     missing: 'La tenue de terrain est distincte du quart de bord. Il manque le profil des bottines de bord et le dos de la capuche dans le film.'
   },
   liaison: {
@@ -63,8 +64,12 @@ const dossiers = {
     links: [['Annonce du 26 octobre 2023 · Steam', 'https://store.steampowered.com/news/app/1150440/view/5229301621575528860']]
   }
 };
-const archivePoses = PLAYER_APPEARANCE_PREVIEW_MODES_V128.filter(mode =>
-  ['idle', 'walk', 'crouch', 'medical', 'interact', 'climb-up', 'climb-down', 'revive'].includes(mode.id));
+const archivePoses = [
+  ...PLAYER_APPEARANCE_PREVIEW_MODES_V128.filter(mode =>
+    ['idle', 'walk', 'crouch', 'medical', 'interact', 'climb-up', 'climb-down', 'revive'].includes(mode.id)),
+  ...PLAYER_ARCHIVE_MOTIONS_PASS15,
+  ...PLAYER_APPEARANCE_PREVIEW_MODES_V128.filter(mode => ['downed', 'death'].includes(mode.id))
+];
 const availability = { ready: 'Tenue équipable', missing: 'Tenue à compléter', ensemble: 'Ensemble du Tantalus' };
 
 function dossierDetails(ensemble) {
@@ -81,6 +86,9 @@ function preparedPieces(ensemble, slots) {
   if (variant && clothes.every(slot => slots?.[slot] === variant.slots[slot])) {
     const packed = getEnsembleByArchivePass14(ensemble.archiveId, true);
     const exactPack = slots.back === packed.slots.back;
+    const covered = getEnsembleByArchivePass15(ensemble.archiveId, exactPack);
+    if (covered && slots.helmet === covered.slots.helmet)
+      return covered.name + (slots.mask || (!exactPack && slots.back) ? ' · accessoires' : '');
     const selected = exactPack ? packed : variant;
     return selected.name + (slots.helmet || slots.mask || (!exactPack && slots.back) ? ' · accessoires' : '');
   }
@@ -98,6 +106,7 @@ function preparedPieces(ensemble, slots) {
 
 function ensemblePanel(ensemble, player, coop, locked, reducedMotion) {
   const alternate = getEnsembleByArchivePass14(ensemble.archiveId);
+  const covered = getEnsembleByArchivePass15(ensemble.archiveId);
   const field = getFieldEnsemblePass13(ensemble.archiveId);
   const name = escapeHtml(ensemble.name);
   return `<aside class="costume-ensemble-pass12" aria-label="Ensemble du Tantalus · ${name}">
@@ -109,6 +118,7 @@ function ensemblePanel(ensemble, player, coop, locked, reducedMotion) {
         <label>Orientation<select data-ensemble-facing-pass12><option value="1">Droite</option><option value="-1">Gauche</option></select></label>
       </div>
       <label class="ensemble-pack-pass13"><input type="checkbox" data-ensemble-alternate-pass14> Essayer ${escapeHtml(alternate.name)}</label>
+      <label class="ensemble-pack-pass13"><input type="checkbox" data-ensemble-head-pass15> ${escapeHtml(covered.headLabel)} · ${escapeHtml(alternate.name)}</label>
       <p data-ensemble-caption-pass14>${escapeHtml(alternate.description)}</p>
       <label class="ensemble-pack-pass13"><input type="checkbox" data-ensemble-field-pass13> Ajouter le paquetage · ${escapeHtml(field.pack)}</label>
       ${ensemble.archiveId === STEWARD_PRESET_PASS13.archiveId ? `<label class="ensemble-pack-pass13"><input type="checkbox" data-ensemble-steward-pass13> Essayer Intendance de bord</label>
@@ -145,7 +155,7 @@ export function buildCostumeArchivesModelV119({ save={}, COSTUMES=[], filters={}
         (filters.availability === 'ready') !== canEquipCostumeV119(entry.id, COSTUMES)) return false;
     return Object.entries(filterFields).every(([key,field]) => !filters[key] || filters[key] === 'all' || entry[field] === filters[key])
       && searchable([entry.name, entry.sourceWork, entry.sourceCharacter, entry.sourceFaction, entry.era, entry.type,
-        ensemble?.name, getFieldEnsemblePass13(entry.id)?.pack, getEnsembleByArchivePass14(entry.id)?.name, dossiers[ensemble?.key]?.alias].join(' ')).includes(query);
+        ensemble?.name, getFieldEnsemblePass13(entry.id)?.pack, getEnsembleByArchivePass14(entry.id)?.name, getEnsembleByArchivePass15(entry.id)?.headLabel, dossiers[ensemble?.key]?.alias].join(' ')).includes(query);
   });
   return { entries,facets,locked,reducedMotion:Boolean(save.settings?.reducedMotion),selectedId:save.player?.costumeId || null,
     appearanceSlots:save.player?.appearanceV126?.slots || null,
@@ -216,6 +226,8 @@ function selectedEnsemblePass13(base, panel) {
   if (base.archiveId === STEWARD_PRESET_PASS13.archiveId && panel.querySelector?.('[data-ensemble-steward-pass13]')?.checked)
     return STEWARD_PRESET_PASS13;
   const packed = Boolean(panel.querySelector?.('[data-ensemble-field-pass13]')?.checked);
+  if (panel.querySelector?.('[data-ensemble-head-pass15]')?.checked)
+    return getEnsembleByArchivePass15(base.archiveId, packed);
   if (panel.querySelector?.('[data-ensemble-alternate-pass14]')?.checked)
     return getEnsembleByArchivePass14(base.archiveId, packed);
   return packed ? getFieldEnsemblePass13(base.archiveId) : base;
@@ -339,12 +351,16 @@ export function observeCostumeCardsV119(root) {
     observer.observe(placeholder);
   };
   const changePose = event => {
-    if (!event.target.matches('[data-ensemble-pose-pass12], [data-ensemble-facing-pass12], [data-ensemble-field-pass13], [data-ensemble-time-pass13], [data-ensemble-steward-pass13], [data-ensemble-alternate-pass14]')) return;
+    if (!event.target.matches('[data-ensemble-pose-pass12], [data-ensemble-facing-pass12], [data-ensemble-field-pass13], [data-ensemble-time-pass13], [data-ensemble-steward-pass13], [data-ensemble-alternate-pass14], [data-ensemble-head-pass15]')) return;
     const panel = event.target.closest('aside');
+    const head = panel.querySelector('[data-ensemble-head-pass15]');
+    const alternate = panel.querySelector('[data-ensemble-alternate-pass14]');
+    if (event.target === head && head.checked) alternate.checked = true;
+    if (event.target === alternate && !alternate.checked) head.checked = false;
     if (event.target.checked) {
       const steward = panel.querySelector('[data-ensemble-steward-pass13]');
       if (event.target === steward) {
-        for (const toggle of panel.querySelectorAll('[data-ensemble-field-pass13], [data-ensemble-alternate-pass14]'))
+        for (const toggle of panel.querySelectorAll('[data-ensemble-field-pass13], [data-ensemble-alternate-pass14], [data-ensemble-head-pass15]'))
           toggle.checked = false;
       } else if (steward) steward.checked = false;
     }

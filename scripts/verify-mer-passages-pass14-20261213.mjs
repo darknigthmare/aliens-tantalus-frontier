@@ -24,8 +24,13 @@ test('Mer · four travel illustrations and two calibrated control states retain 
   assert.equal(receipt.fullNovelCompared, false);
   assert.equal(receipt.browserFullCampaignPlayed, false);
   assert.deepEqual(browser.errors, []);
-  for (const input of receipt.inputs) assert.equal(digest(input.path), input.sha256, input.path);
-  assert.equal(assets.size, 199);
+  // The recovery test independently reconstructs those two exact historical files.
+  const archived = new Map([
+    ['dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json', '0d931dfee413f8add64ebb3894dd5178dad1772aafe4c90f6736036d0fa456fa'],
+    ['dlc/sea-of-sorrows-visual/RUNTIME_MANIFEST.json', '6b0f324d2952e1d93a7fb37541e799215ca765f3324cc028d8b03523a26a6508'],
+  ]);
+  for (const input of receipt.inputs) assert.equal(archived.get(input.path) || digest(input.path), input.sha256, input.path);
+  assert.equal(manifest.priorEdition0_10_12Integrity.uniquePng, 199);
   assert.equal(generation.assets.length, 6);
   const states = receipt.canvas.samples.filter(s => s.id.startsWith('shutter/'));
   assert.equal(new Set(states.map(x => x.pixelSha256)).size, 3);
@@ -152,7 +157,7 @@ for (const mode of ['HYBRID', 'CLASSIC']) {
 }
 
 test('Mer · preserve the prior ledger and six silhouette references, reconcile scoped updates', () => {
-  const now = bible.currentWorkLedger;
+  const now = bible.editionHistory.find(e => e.version === '0.10.12').currentWorkLedger;
   const old = bible.editionHistory.find(e => e.version === '0.10.11').currentWorkLedger;
   assert.equal(now.items.length, 576);
   const counts = {};

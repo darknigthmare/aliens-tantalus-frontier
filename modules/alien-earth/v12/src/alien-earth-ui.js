@@ -1,7 +1,7 @@
 import { earthMotionStudiesV14 } from './alien-earth-cycles-pass14.js';
 import { getEarthFieldRecordV12, drawEarthRecordPortraitV12, EARTH_ORGANISM_PLATES_V12 } from './alien-earth-records-pass12.js';
 import { earthLanguageV12, installEarthVoiceV12, earthFieldReportV12 } from './alien-earth-english-v12.js';
-import { getEarthRasterPreviewPoseV12, drawEarthRasterPlateV12, drawEarthMotionPlateV14 } from './alien-earth-raster-v12.js';
+import { getEarthRasterPreviewPoseV12, drawEarthRasterPlateV12, drawEarthMotionPlateV14, EARTH_ATLAS_IDS_V15, earthAtlasRoomV15, drawEarthAtlasV15 } from './alien-earth-raster-v12.js';
 import { drawReferenceHumanV11, drawReferenceWeaponV11 } from './alien-earth-reference-art-v11.js';
 import { sectorReportV8, makeFieldReportV8 } from './alien-earth-investigations-v8.js';
 import { EARTH_DATA } from './alien-earth-data.js';
@@ -102,7 +102,7 @@ function sectorSvg(){
 }
 function showMap(){
  if(!started){showChapters();return;}returnTo='game';const c=engine.chapter,ids=EARTH_DATA.rooms.filter(r=>r.chapter===c.id).map(r=>r.id);
- open('map',header(c.subtitle,'Les chemins du secteur')+serviceStrip()+`<div class="map-legend"><span>— Porte</span><span>┄ Passage de secours</span><span>··· Grille technique</span><span>Vert : guidage</span><span class="locked-key">Brun : accès verrouillé</span></div>${sectorSvg()}<div class="map-grid">${ids.map(id=>{
+ open('map',header(c.subtitle,'Les chemins du secteur')+serviceStrip()+`<div class="map-legend"><button data-act="atlas" data-sheet="${EARTH_ATLAS_IDS_V15.find(id=>earthAtlasRoomV15(id)===engine.room.id)||'earth-day'}">Atlas</button><span>— Porte</span><span>┄ Passage de secours</span><span>··· Grille technique</span><span>Vert : guidage</span><span class="locked-key">Brun : accès verrouillé</span></div>${sectorSvg()}<div class="map-grid">${ids.map(id=>{
   const r=ROOM_BY_ID[id],here=id===engine.state.room,done=engine.state.completed.includes(r.task.id);return `<article class="map-room ${here?'here':''} ${done?'complete':''}"><small>${esc(r.level)}${here?' · ICI':''}${r.duct?' · GALERIE':r.optional?' · FACULTATIF':''}${engine.state.trackedRoom===id?' · SUIVI':''}</small><h3>${esc(r.title)}</h3><p class="objective-status">${done?'✓':'◇'} ${esc(r.task.label)}</p><p class="route">${r.portals.filter(d=>d.kind==='door').map(d=>`${(d.requires||[]).every(g=>engine.state.completed.includes(g))?'↔':'⊗'} ${esc(ROOM_BY_ID[d.to].title)}`).join('<br>')}</p>${engine.state.intel[id]?`<p class="intel-note">Dernière écoute · ${Math.max(0,Math.floor(engine.state.playSeconds-engine.state.intel[id].time))} s : ${{quiet:'aucun bruit distinct',movement:'mouvement',heavy:'pas lourds'}[engine.state.intel[id].level]}</p>`:''}${EARTH_DATA.containmentPads.some(p=>p.room===id)?`<p class="pod-map-status">Confinement · ${EARTH_DATA.containmentPads.filter(p=>p.room===id&&engine.podState(p.id).status==='sealed').length} occupé / ${EARTH_DATA.containmentPads.filter(p=>p.room===id).length} plateau</p>`:''}${sensorMapLine(id)}${securityMapLine(id)}${r.duct?`<p class="duct-map-state">Turbine : ${done?'consignée':here?engine.ductFan().label.toLowerCase():'cycle local, non observé'} · passage accroupi</p>`:''}<button data-act="track" data-room="${id}" class="track-button">${engine.state.trackedRoom===id?'Objectif suivi':'Suivre ce lieu'}</button></article>`;}).join('')}</div><p class="fine">${c.goals.filter(id=>engine.state.completed.includes(id)).length}/4 actions principales · ${c.annexes.filter(id=>engine.state.completed.includes(ROOM_BY_ID[id].task.id)).length}/2 passages rétablis. Plan schématique ; les changements d’étage sont indiqués sur le terrain.</p><div class="actions"><button class="primary" data-act="resume">Retour sur le terrain</button></div>`,'map-panel');
 }
 function showJournal(){
@@ -180,16 +180,66 @@ function drawEarthRecordsV12(onlyAsset){
  if(status!=='ready'&&!drawEarthRasterPlateV12(c,id,160,166,292,152,'codex'))drawEarthGuideFallbackV12(c,kind);
  c.restore();
 }
+// The atlas is editorial. Opening it never visits or unlocks a room. The
+// existing route action is offered only for a site in the current chapter.
+function atlasEntryV15(id){
+ const en=displayLanguageV12==='en';
+ const rows={
+  'earth-day':[en?'Daylight':'Jour',en?'Earth by day':'La Terre de jour',
+   en?'Cloud bands and continental shelves in daylight. This illustrated map is an aid to reading the bridge log. The location of Neverland remains uncertain.':
+    'Bandes nuageuses et plateaux continentaux en plein jour. Cette carte illustre le journal de navigation de la passerelle. La position de Neverland reste incertaine.'],
+  'earth-night':[en?'Night':'Nuit',en?'Earth at night':'La Terre de nuit',
+   en?'The coastlines stand out against the dark oceans. These city lights illustrate a connection to Earth. They do not locate individual transmissions.':
+    'Les côtes se détachent sur les océans sombres. Ces lumières urbaines illustrent la liaison avec la Terre. Elles ne localisent aucune transmission précise.'],
+  'vehicle-ambulance':[en?'Ambulance':'Ambulance',en?'Triage van':'Ambulance du poste de triage',
+   en?'Look for the ivory stripe and the two lights on the roof. The stretchers are under the shelter on the other side of the triage post.':
+    'Repérez la bande ivoire et les deux feux de toit. Les civières se trouvent sous la tente, de l’autre côté du poste de triage.'],
+  'vehicle-launch':[en?'Launch':'Vedette',en?'Coastal launch':'Vedette de liaison',
+   en?'A long orange hull and a cream cabin mark the landing. The lower hull, hidden behind the quay, has been reconstructed for this profile.':
+    'La longue coque orange et la cabine crème signalent l’embarcadère. Le bas de la coque, caché derrière le quai, a été reconstitué pour cette vue de profil.']
+ };
+ return Object.hasOwn(rows,id)?rows[id]:null;
+}
+function atlasLinkV15(room){
+ const id=EARTH_ATLAS_IDS_V15.find(key=>earthAtlasRoomV15(key)===room);
+ return id?`<button data-act="atlas" data-sheet="${id}">Atlas · ${esc(atlasEntryV15(id)[1])}</button>`:'';
+}
+function showEarthAtlasV15(id){
+ const item=atlasEntryV15(id);
+ if(!item)return;
+ const en=displayLanguageV12==='en',room=ROOM_BY_ID[earthAtlasRoomV15(id)];
+ const index=EARTH_DATA.rooms.findIndex(r=>r.id===room.id);
+ const track=started&&returnTo==='game'&&engine.chapter.id===room.chapter&&!engine.state.finished;
+ open('atlas',header(en?'FIELD RECORDS':'DOSSIERS DE TERRAIN',en?'Earth atlas':'Atlas terrestre')+`
+  <nav class="tabs">${EARTH_ATLAS_IDS_V15.map(key=>`<button data-act="atlas" data-sheet="${key}" aria-pressed="${id===key}" class="${id===key?'selected':''}">${esc(atlasEntryV15(key)[0])}</button>`).join('')}</nav>
+  <figure style="margin:12px auto;max-width:750px">
+   <canvas id="earthAtlas" data-sheet="${id}" width="1774" height="887" aria-label="${esc(item[1])}" role="img" style="display:block;width:100%;height:auto;background:#102629;border:1px solid var(--line)"></canvas>
+   <div role="status" id="atlasStatus"></div>
+   <figcaption><h3>${esc(item[1])}</h3><p>${esc(item[2])}</p></figcaption>
+   <div class="actions"><button data-act="atlasRoom" data-index="${index}">${room.id} · ${esc(room.title)}</button>
+   ${track?`<button data-act="track" data-room="${room.id}">${en?'Track this room':'Suivre cette salle'}</button>`:''}
+   <button data-act="codex">${en?'Files':'Dossiers'}</button>${started&&returnTo==='game'?'<button data-act="map">'+(en?'Sector map':'Plan du secteur')+'</button>':''}</div>
+  </figure>`);
+ paintEarthAtlasV15(id);
+}
+function paintEarthAtlasV15(id){
+ const canvas=$('earthAtlas');
+ if(modal!=='atlas'||!canvas||canvas.dataset.sheet!==id)return;
+ const result=drawEarthAtlasV15(canvas.getContext('2d'),id),en=displayLanguageV12==='en';
+ $('atlasStatus').textContent=result==='ready'?'':result==='loading'?(en?'Loading…':'Chargement…'):
+   (en?'Image unavailable. The room record is still accessible.':'Image indisponible. La fiche du lieu reste accessible.');
+}
+
 function showCodex(tab=codexTab,index=codexIndex){
  codexTab=tab;codexIndex=index;if(started&&returnTo!=='title')returnTo='game';
- const tabs=[['equipment','Équipement'],['organisms','Organismes'],['people','Personnes'],['places','Lieux'],['rules','Protocoles'],['sources','Sources']];
+ const tabs=[['equipment','Équipement'],['organisms','Organismes'],['people','Personnes'],['places','Lieux'],['atlas','Atlas'],['rules','Protocoles'],['sources','Sources']];
  let list=[],detail='';
  if(tab==='equipment'){list=EARTH_DATA.equipment;index=clamp(index,0,list.length-1);const item=list[index];detail=`<span class="tag">${esc(item.key)}</span><h3>${esc(item.name)}</h3><p>${esc(item.description)}</p>`;}else if(tab==='organisms'){
   list=EARTH_DATA.creatures;index=clamp(index,0,list.length-1);const d=list[index];detail=`<span class="tag">${esc(d.status)}</span><h3>${esc(d.name)}</h3><p class="field-status">${engine.state.research.includes(d.id)?'✓ Relevé de terrain conservé':'N maintenu sur le terrain · relevé non effectué'}</p>${organismPlateV12(d)}<h4>Repère narratif</h4><p>${esc(d.canon)}</p><h4>Comportement dans ce jeu</h4><p>${esc(d.behavior)}</p><h4>Réagir</h4><p>${esc(d.counter)}</p><p class="fine">Source de référence : ${esc(d.source)}. Les valeurs de vitesse, les attaques et leurs délais sont des choix de l’adaptation.</p>`;
  }else if(tab==='people'){
   list=EARTH_DATA.characters;index=clamp(index,0,list.length-1);const d=list[index];detail=`<span class="tag">${esc(d.type)} · PERSONNAGE JOUABLE</span><h3>${esc(d.name)}</h3><h4>Identité</h4><p>${esc(d.canon)}</p><h4>Dans la campagne</h4><p>${esc(d.role)}</p><h4>Les autres personnages</h4><p>Kirsh, Dame Sylvia, Arthur, Boy Kavalier, Curly, Nibs et les autres hybrides apparaissent dans les dialogues et les événements du récit. Leurs actions intermédiaires sont condensées ; ils ne disposent pas chacun d’une campagne jouable autonome.</p>`;
  }else if(tab==='places'){
-  list=EARTH_DATA.rooms;index=clamp(index,0,list.length-1);const r=list[index];detail=`<span class="tag">${esc(r.level)}${r.optional?' · ANNEXE ORIGINALE':''}</span><h3>${esc(r.title)}</h3><p>${esc(r.landmark)}</p><h4>Action locale</h4><p>${esc(r.task.label)}</p><h4>Circulation</h4><p>${r.portals.map(d=>`${d.kind==='chapter'?'Transfert':'Porte'} : ${esc(d.label)}`).join('<br>')}</p><h4>Réseau local</h4><p>${esc(r.serviceContract||'')}<br>Appareils : ${r.interactables.filter(i=>['powercab','workbench','cameraConsole','scrap'].includes(i.kind)).map(i=>esc(i.label)).join(' · ')||'éclairage de service'}.</p><h4>Confinement</h4><p>${esc(r.containmentContract||'Aucun plateau dans cette pièce.')}</p><h4>Sondes portables</h4><p>${esc(r.sensorContract||'Pose sur sol libre, sans obstruer les commandes.')}</p><h4>Construction</h4><p>${r.props.length} éléments de décor placés. ${r.enemies.length?'Rencontre : '+esc(EARTH_DATA.creatures.find(e=>e.id===r.enemies[0].kind)?.name):'Aucune menace mobile imposée.'}</p><p class="fine">${esc(r.geometryStatus)}. Longueur de la scène : ${r.width} unités de jeu, et non des mètres attestés.</p>`;
+  list=EARTH_DATA.rooms;index=clamp(index,0,list.length-1);const r=list[index];detail=`<span class="tag">${esc(r.level)}${r.optional?' · ANNEXE ORIGINALE':''}</span><h3>${esc(r.title)}</h3><p>${esc(r.landmark)}</p>${atlasLinkV15(r.id)}<h4>Action locale</h4><p>${esc(r.task.label)}</p><h4>Circulation</h4><p>${r.portals.map(d=>`${d.kind==='chapter'?'Transfert':'Porte'} : ${esc(d.label)}`).join('<br>')}</p><h4>Réseau local</h4><p>${esc(r.serviceContract||'')}<br>Appareils : ${r.interactables.filter(i=>['powercab','workbench','cameraConsole','scrap'].includes(i.kind)).map(i=>esc(i.label)).join(' · ')||'éclairage de service'}.</p><h4>Confinement</h4><p>${esc(r.containmentContract||'Aucun plateau dans cette pièce.')}</p><h4>Sondes portables</h4><p>${esc(r.sensorContract||'Pose sur sol libre, sans obstruer les commandes.')}</p><h4>Construction</h4><p>${r.props.length} éléments de décor placés. ${r.enemies.length?'Rencontre : '+esc(EARTH_DATA.creatures.find(e=>e.id===r.enemies[0].kind)?.name):'Aucune menace mobile imposée.'}</p><p class="fine">${esc(r.geometryStatus)}. Longueur de la scène : ${r.width} unités de jeu, et non des mètres attestés.</p>`;
  }else if(tab==='rules'){
   list=[...new Set(EARTH_DATA.rules.map(r=>r.category))].map(x=>({id:x,name:x}));index=clamp(index,0,list.length-1);detail=`<h3>Codex de level design</h3><p>${EARTH_DATA.rules.length} règles de production. Leur présence dans ce dossier ne constitue pas, à elle seule, une preuve de validation.</p><div class="rules">${EARTH_DATA.rules.filter(r=>r.category===list[index].name).map(r=>`<article><span class="rule-code">${r.id} · ${esc(r.category)}</span><p>${esc(r.text)}</p></article>`).join('')}</div>`;
  }else{
@@ -363,6 +413,9 @@ document.addEventListener('click',event=>{
  else if(a==='chapters')showChapters();else if(a==='options'||a==='help')options();else if(a==='briefing')briefing();
  else if(a==='codex'){if(!modal&&started)returnTo='game';showCodex();}
  else if(a==='studyPrev'||a==='studyNext')stepEarthStudyV14(a==='studyNext'?1:-1);
+ else if(a==='atlas')showEarthAtlasV15(b.dataset.sheet);
+ else if(a==='atlasRoom')showCodex('places',Number(b.dataset.index));
+ else if(a==='codexTab'&&b.dataset.tab==='atlas')showEarthAtlasV15('earth-day');
  else if(a==='codexTab')showCodex(b.dataset.tab,0);else if(a==='codexItem')showCodex(codexTab,Number(b.dataset.index));
  else if(a==='export')exportSave();else if(a==='import')$('importFile').click();
  else if(a==='dialogChoice'){if(engine.resolveDialog(Number(b.dataset.choice)))resume();handleEvents();}
@@ -593,6 +646,7 @@ function drawFidelityCanvasesV12(){
 
 document.addEventListener('earth-raster-ready-v12',event=>{
  if(modal==='fidelity')drawFidelityCanvasesV12();
+ if(modal==='atlas')paintEarthAtlasV15(event.detail?.id);
  if((modal==='archive'||modal==='codex')&&event.detail?.id)drawEarthRecordsV12(event.detail.id);
 });
 

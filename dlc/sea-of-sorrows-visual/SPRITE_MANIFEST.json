@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "title": "La Mer des Chagrins — édition visuelle 0.10.12, passages et escorte",
-  "date": "2026-12-13",
+  "title": "La Mer des Chagrins — édition visuelle 0.10.13, dialogues et guidage",
+  "date": "2026-12-14",
   "scope": "Presentation metadata for the immutable Sea of Sorrows 0.10.0 simulation",
   "counts": {
-    "pngFiles": 199,
+    "pngFiles": 210,
     "recoveredOriginalPng": 110,
     "preservedNewPng": 9,
-    "bytes": 400086442,
+    "bytes": 418659456,
     "categories": {
-      "characters": 36,
+      "characters": 47,
       "corpses": 1,
       "creatures": 2,
       "decor": 55,
@@ -27,8 +27,8 @@
       "weapons": 4,
       "backdrop": 22
     },
-    "newContinuationPng": 80,
-    "newThisPassPng": 6
+    "newContinuationPng": 91,
+    "newThisPassPng": 11
   },
   "coordinateContract": {
     "unit": "source-image-pixels",
@@ -49,14 +49,14 @@
   },
   "coverage": {
     "characterIdentities": 17,
-    "additionalCharacterPoses": 19,
+    "additionalCharacterPoses": 30,
     "decorKinds": 50,
     "obstacleKinds": 6,
     "baseCampaignRooms": 50,
     "baseCampaignObstaclePlacements": 120,
-    "runtimeWorldMappings": 191,
+    "runtimeWorldMappings": 202,
     "interfaceOnlyAssets": 8,
-    "galleryAssets": 199,
+    "galleryAssets": 210,
     "decorSprites": 55,
     "terrainKindsWithPngSurface": 22,
     "planetSprites": 2,
@@ -71,27 +71,11 @@
   "imageBytesModified": false,
   "sourceCodeReconstructed": true,
   "validation": {
-    "version": "0.10.12",
-    "stage": "scoped-source-Canvas-and-native-browser-verified",
-    "nodeVisualSuite": {
-      "tests": 163,
-      "passed": 163,
-      "failed": 0
-    },
-    "metadataFilesVerified": 199,
-    "nativeBrowserReceipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_12.json",
-    "browserCampaign": "226 departures and reloaded arrivals, 70 interface checks.",
+    "version": "0.10.13",
+    "stage": "scoped-dialogue-and-guidance-browser-verification",
+    "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_13.json",
     "canonicalOneToOneCertified": false,
-    "fullNovelCompared": false,
-    "nativeCanvas": {
-      "allSourcesDecoded": 199,
-      "actualKindsDrawn": 183,
-      "roomFixtures": 50,
-      "backdropFixtures": 200,
-      "floorFixtures": 200,
-      "totalRenderedCases": 670,
-      "browserJourney": false
-    }
+    "fullNovelCompared": false
   },
   "remainingWork": [
     "Prior refused adult, plasma and compact-flamethrower generation requests were not retried in this edition; native adult/plasma presentation and existing flame PNG remain.",
@@ -105,7 +89,7 @@
     "The s39 viewport depicts LV-178. The travel log shows Earth after the crossing to Chicago. Both views are interpretations.",
     "Stocked lockers depict generic packages. The mine cage, medical props and orbital globe retain the scoped limitations documented in edition 0.10.4.",
     "Support-hand anatomy, grip occlusion and continuous timing across poses still require dedicated art refinement.",
-    "199 PNGs have a declared presentation use (191 world mappings, eight interface illustrations). Browser checks sample crossing saves. A continuous browser campaign and full novel comparison remain open."
+    "210 PNGs (202 world mappings, eight interface illustrations). Dialogue checks use native saves. Complete movement cycles, a continuous browser campaign and a full novel comparison remain open."
   ],
   "assets": [
     {
@@ -14755,6 +14739,866 @@
         "gallery",
         "world-renderer"
       ]
+    },
+    {
+      "id": "characters/rand-dialogue",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/rand-dialogue.png",
+      "sizeBytes": 1900416,
+      "sha256": "b70fccbe5024f3907cdc9e105c091163399e8f10c1bb3becb96bb514da908247",
+      "gitBlobSha": "5e9b76661c1be7cb645041b4189fd4442305cfcf",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        33,
+        10,
+        1006,
+        1536
+      ],
+      "visibleBoundsAlpha8": [
+        132,
+        12,
+        969,
+        1524
+      ],
+      "transparentPixelCount": 1092602,
+      "visiblePixelCountAlpha8": 459377,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/characters/rand-dialogue.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          130,
+          10,
+          841,
+          1516
+        ],
+        "pivot": [
+          499.5,
+          1524
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Rand · Dialogue",
+        "sceneScope": [
+          "s01"
+        ],
+        "speaker": "rand"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Foot contact centre over the lowest seven percent of the visible body.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Native conversation in each listed room."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/rand-dialogue.png",
+        "gitBlobSha": "5e9b76661c1be7cb645041b4189fd4442305cfcf",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_13.json",
+        "promptId": "characters/rand-dialogue",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/characters/rand.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/rand.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer",
+        "dialogue"
+      ]
+    },
+    {
+      "id": "characters/bronson-dialogue",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/bronson-dialogue.png",
+      "sizeBytes": 1816968,
+      "sha256": "c56c9c27e14829909c1a4d236e407ec5278eb0a42382c4594adee6f77704e1e3",
+      "gitBlobSha": "52538c5ed18e04f9d6afa559f00f4f9dbb7e7c76",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        9,
+        1004,
+        1536
+      ],
+      "visibleBoundsAlpha8": [
+        272,
+        12,
+        846,
+        1529
+      ],
+      "transparentPixelCount": 1080086,
+      "visiblePixelCountAlpha8": 477286,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/characters/bronson-dialogue.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          270,
+          10,
+          578,
+          1521
+        ],
+        "pivot": [
+          515.0,
+          1529
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Bronson · Dialogue",
+        "sceneScope": [
+          "s02"
+        ],
+        "speaker": "bronson"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Foot contact centre over the lowest seven percent of the visible body.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Native conversation in each listed room."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/bronson-dialogue.png",
+        "gitBlobSha": "52538c5ed18e04f9d6afa559f00f4f9dbb7e7c76",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_13.json",
+        "promptId": "characters/bronson-dialogue",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/characters/bronson.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/bronson.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer",
+        "dialogue"
+      ]
+    },
+    {
+      "id": "characters/badejo-dialogue",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/badejo-dialogue.png",
+      "sizeBytes": 1700631,
+      "sha256": "2a1996ebaf787263a9e53bcd565c9a8e64fe2d12f52102806c7c724bdd478c7a",
+      "gitBlobSha": "d1d4c26a7267885dc813672f02ea95148b31b91b",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1008,
+        1536
+      ],
+      "visibleBoundsAlpha8": [
+        278,
+        9,
+        800,
+        1530
+      ],
+      "transparentPixelCount": 1145684,
+      "visiblePixelCountAlpha8": 409766,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/characters/badejo-dialogue.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          276,
+          7,
+          526,
+          1525
+        ],
+        "pivot": [
+          508.0,
+          1530
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Badejo · Dialogue",
+        "sceneScope": [
+          "s02"
+        ],
+        "speaker": "badejo"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Foot contact centre over the lowest seven percent of the visible body.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Native conversation in each listed room."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/badejo-dialogue.png",
+        "gitBlobSha": "d1d4c26a7267885dc813672f02ea95148b31b91b",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_13.json",
+        "promptId": "characters/badejo-dialogue",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/characters/badejo.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/badejo.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer",
+        "dialogue"
+      ]
+    },
+    {
+      "id": "characters/carlyle-physician-dialogue",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/carlyle-physician-dialogue.png",
+      "sizeBytes": 1703557,
+      "sha256": "41a31b3ce8b592edd35fba426f73f335c79a17a1c53cdaad48a7f1bf1ee50df4",
+      "gitBlobSha": "81e23a6acbdf61d2c8b0fce83ca77855186cc63f",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        3,
+        976,
+        1536
+      ],
+      "visibleBoundsAlpha8": [
+        273,
+        11,
+        877,
+        1529
+      ],
+      "transparentPixelCount": 1103449,
+      "visiblePixelCountAlpha8": 454667,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/characters/carlyle-physician-dialogue.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          271,
+          9,
+          608,
+          1522
+        ],
+        "pivot": [
+          472.0,
+          1529
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Médecin du Carlyle · Dialogue",
+        "sceneScope": [
+          "s03"
+        ],
+        "speaker": "medic"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Foot contact centre over the lowest seven percent of the visible body.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Native conversation in each listed room."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/carlyle-physician-dialogue.png",
+        "gitBlobSha": "81e23a6acbdf61d2c8b0fce83ca77855186cc63f",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_13.json",
+        "promptId": "characters/carlyle-physician-dialogue",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/characters/carlyle-physician.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/carlyle-physician.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer",
+        "dialogue"
+      ]
+    },
+    {
+      "id": "characters/harriman-dialogue",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/harriman-dialogue.png",
+      "sizeBytes": 1651355,
+      "sha256": "2f84a73c1713175507ba21d5d4f7134c0f537b2102b8e8bf46fead5056f2d92e",
+      "gitBlobSha": "e7ebfbc069792f952b1dc6a630e8634c9b4995f5",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        6,
+        1018,
+        1536
+      ],
+      "visibleBoundsAlpha8": [
+        274,
+        10,
+        879,
+        1530
+      ],
+      "transparentPixelCount": 1088513,
+      "visiblePixelCountAlpha8": 468772,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/characters/harriman-dialogue.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          272,
+          8,
+          609,
+          1524
+        ],
+        "pivot": [
+          519.5,
+          1530
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Harriman · Dialogue",
+        "sceneScope": [
+          "s04"
+        ],
+        "speaker": "harriman"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Foot contact centre over the lowest seven percent of the visible body.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Native conversation in each listed room."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/harriman-dialogue.png",
+        "gitBlobSha": "e7ebfbc069792f952b1dc6a630e8634c9b4995f5",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_13.json",
+        "promptId": "characters/harriman-dialogue",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/characters/harriman.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/harriman.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer",
+        "dialogue"
+      ]
+    },
+    {
+      "id": "characters/medic-dialogue",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/medic-dialogue.png",
+      "sizeBytes": 1598424,
+      "sha256": "9bcd758549f6a9522b1be976702cc65807c959e64e11373731c68d440198a1f9",
+      "gitBlobSha": "dcc260ed9d514ef6bac9ea5a4879aae557391cd5",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        43,
+        0,
+        1006,
+        1522
+      ],
+      "visibleBoundsAlpha8": [
+        269,
+        9,
+        986,
+        1520
+      ],
+      "transparentPixelCount": 1121582,
+      "visiblePixelCountAlpha8": 432411,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/characters/medic-dialogue.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          267,
+          7,
+          721,
+          1515
+        ],
+        "pivot": [
+          514.0,
+          1520
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Médecin · Dialogue",
+        "sceneScope": [
+          "s06"
+        ],
+        "speaker": "medic"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Foot contact centre over the lowest seven percent of the visible body.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Native conversation in each listed room."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/medic-dialogue.png",
+        "gitBlobSha": "dcc260ed9d514ef6bac9ea5a4879aae557391cd5",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_13.json",
+        "promptId": "characters/medic-dialogue",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/characters/medic.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/medic.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer",
+        "dialogue"
+      ]
+    },
+    {
+      "id": "characters/rollins-dialogue",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/rollins-dialogue.png",
+      "sizeBytes": 1490311,
+      "sha256": "3806aae4895d8d80a473ffedf7886a72a68ba435956e3fc34ac709c2ab202ab5",
+      "gitBlobSha": "6bfcc2e65af870225a4f23faa49b7d6e24d9e61d",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        996,
+        1536
+      ],
+      "visibleBoundsAlpha8": [
+        264,
+        7,
+        734,
+        1529
+      ],
+      "transparentPixelCount": 1111998,
+      "visiblePixelCountAlpha8": 445210,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/characters/rollins-dialogue.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          262,
+          5,
+          474,
+          1526
+        ],
+        "pivot": [
+          518.5,
+          1529
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Rollins · Dialogue",
+        "sceneScope": [
+          "s08",
+          "s38"
+        ],
+        "speaker": "rollins"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Foot contact centre over the lowest seven percent of the visible body.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Native conversation in each listed room."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/rollins-dialogue.png",
+        "gitBlobSha": "6bfcc2e65af870225a4f23faa49b7d6e24d9e61d",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_13.json",
+        "promptId": "characters/rollins-dialogue",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/characters/rollins.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/rollins.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer",
+        "dialogue"
+      ]
+    },
+    {
+      "id": "characters/adams-dialogue",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/adams-dialogue.png",
+      "sizeBytes": 1812723,
+      "sha256": "53e4b31113d7be4969cea29166be027bb22d6af63f1853a8568e7ca4c6e02f49",
+      "gitBlobSha": "fc37226fb8c43c89a281251616e169ff991058a3",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        59,
+        0,
+        1006,
+        1536
+      ],
+      "visibleBoundsAlpha8": [
+        161,
+        10,
+        875,
+        1528
+      ],
+      "transparentPixelCount": 1121059,
+      "visiblePixelCountAlpha8": 435388,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/characters/adams-dialogue.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          159,
+          8,
+          718,
+          1522
+        ],
+        "pivot": [
+          502.0,
+          1528
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Adams · Dialogue",
+        "sceneScope": [
+          "s09",
+          "s12"
+        ],
+        "speaker": "adams"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Foot contact centre over the lowest seven percent of the visible body.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Native conversation in each listed room."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/adams-dialogue.png",
+        "gitBlobSha": "fc37226fb8c43c89a281251616e169ff991058a3",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_13.json",
+        "promptId": "characters/adams-dialogue",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/characters/adams.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/adams.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer",
+        "dialogue"
+      ]
+    },
+    {
+      "id": "characters/elway-dialogue",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/elway-dialogue.png",
+      "sizeBytes": 1745720,
+      "sha256": "7684a5c7e0d70fcf400906ab0a572199934df0f405da2599f7e8461ad1fa39f7",
+      "gitBlobSha": "9a994b07caac2e5ca7e84208724e352bcace4210",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1006,
+        1536
+      ],
+      "visibleBoundsAlpha8": [
+        239,
+        10,
+        921,
+        1530
+      ],
+      "transparentPixelCount": 1100026,
+      "visiblePixelCountAlpha8": 453477,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/characters/elway-dialogue.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          237,
+          8,
+          686,
+          1524
+        ],
+        "pivot": [
+          506.5,
+          1530
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Elway · Dialogue",
+        "sceneScope": [
+          "s10"
+        ],
+        "speaker": "elway"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Foot contact centre over the lowest seven percent of the visible body.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Native conversation in each listed room."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/elway-dialogue.png",
+        "gitBlobSha": "9a994b07caac2e5ca7e84208724e352bcace4210",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_13.json",
+        "promptId": "characters/elway-dialogue",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/characters/elway.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/elway.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer",
+        "dialogue"
+      ]
+    },
+    {
+      "id": "characters/cho-dialogue",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/cho-dialogue.png",
+      "sizeBytes": 1685987,
+      "sha256": "b89be9eb9a026c9744c75d9deea8b88222c6e731b1d856803c8ead354b4a0be7",
+      "gitBlobSha": "a30f5861c24223929279326171948abf1ad58727",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        65,
+        3,
+        1004,
+        1536
+      ],
+      "visibleBoundsAlpha8": [
+        176,
+        9,
+        758,
+        1525
+      ],
+      "transparentPixelCount": 1092231,
+      "visiblePixelCountAlpha8": 465461,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/characters/cho-dialogue.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          174,
+          7,
+          586,
+          1520
+        ],
+        "pivot": [
+          500.5,
+          1525
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Cho · Dialogue",
+        "sceneScope": [
+          "s16"
+        ],
+        "speaker": "cho"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Foot contact centre over the lowest seven percent of the visible body.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Native conversation in each listed room."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/cho-dialogue.png",
+        "gitBlobSha": "a30f5861c24223929279326171948abf1ad58727",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_13.json",
+        "promptId": "characters/cho-dialogue",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/characters/cho.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/cho.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer",
+        "dialogue"
+      ]
+    },
+    {
+      "id": "characters/cherbourg-dialogue",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/cherbourg-dialogue.png",
+      "sizeBytes": 1466922,
+      "sha256": "02f670fe5743f43c8de5296e0f6e8665a2b144d3af79f8d4376bbd4c8737c18b",
+      "gitBlobSha": "77d637f413feefa9797a9da8bf006934b48c6cdb",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1010,
+        1536
+      ],
+      "visibleBoundsAlpha8": [
+        255,
+        7,
+        932,
+        1532
+      ],
+      "transparentPixelCount": 1135268,
+      "visiblePixelCountAlpha8": 423976,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/characters/cherbourg-dialogue.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          253,
+          5,
+          681,
+          1529
+        ],
+        "pivot": [
+          517.0,
+          1532
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Cherbourg · Dialogue",
+        "sceneScope": [
+          "s39"
+        ],
+        "speaker": "cherbourg"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Foot contact centre over the lowest seven percent of the visible body.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Native conversation in each listed room."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/cherbourg-dialogue.png",
+        "gitBlobSha": "77d637f413feefa9797a9da8bf006934b48c6cdb",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_13.json",
+        "promptId": "characters/cherbourg-dialogue",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/characters/cherbourg.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/cherbourg.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer",
+        "dialogue"
+      ]
     }
   ],
   "referenceSources": [
@@ -14994,5 +15838,33 @@
     "browserCampaign": "Movement, waypoints and local guidance in 226 threshold save imports and the two resumed report operations.",
     "canonicalOneToOneCertified": false,
     "fullNovelCompared": false
+  },
+  "priorEdition0_10_12Integrity": {
+    "uniquePng": 199,
+    "completeAssetRowsSha256": "ea7594cda0e27ef798eefbf41226ca4040a38c428a1d267aa1e96b94656bd7e0",
+    "sourceBytesAndCompleteMetadataPreserved": true
+  },
+  "priorEdition0_10_12Validation": {
+    "version": "0.10.12",
+    "stage": "scoped-source-Canvas-and-native-browser-verified",
+    "nodeVisualSuite": {
+      "tests": 163,
+      "passed": 163,
+      "failed": 0
+    },
+    "metadataFilesVerified": 199,
+    "nativeBrowserReceipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_12.json",
+    "browserCampaign": "226 departures and reloaded arrivals, 70 interface checks.",
+    "canonicalOneToOneCertified": false,
+    "fullNovelCompared": false,
+    "nativeCanvas": {
+      "allSourcesDecoded": 199,
+      "actualKindsDrawn": 183,
+      "roomFixtures": 50,
+      "backdropFixtures": 200,
+      "floorFixtures": 200,
+      "totalRenderedCases": 670,
+      "browserJourney": false
+    }
   }
 }

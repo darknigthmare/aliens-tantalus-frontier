@@ -174,7 +174,12 @@
     const armedWalk = armedWalking ? actualPlayer ?
       'decker-walk-' + (Math.floor(clock * 4) % 2 ? 'b' : 'a') + '-ready' :
       ['manning-walk-a-ready', 'manning-walk-pass-a-ready', 'manning-walk-b-ready', 'manning-walk-pass-b-ready'][phase] : null;
+    const talking = !portrait && actor.id === role && root.SoSEquipmentArt?.speaker?.(g) === actor;
+    const speech = talking ? (medicalPose || role) + '-dialogue' : null;
+    const pose = speech && pack.characters?.[speech];
     const candidates = portrait ? [role] : [...new Set([
+      ...(pose && pose.speaker === role && pose.sceneScope?.includes(g.room.id) &&
+        pose.facing === 'right' && pose.worldHeight === 110 ? [speech] : []),
       ...(report ? ['decker-medical-report'] : []),
       ...(medicalPose ? [medicalPose] : []),
       ...(focus ? ['decker-focus'] : []),
@@ -471,19 +476,21 @@
   const guides = new WeakMap();
   function routeGuide(renderer) {
     const g = renderer.game, target = g.state.waypoint;
-    if (!target || target === g.room.id) { guides.delete(renderer); return; }
-    const route = g.routeTo(target), door = route?.[0];
-    if (!door || g.routeBarrier(route)) { guides.delete(renderer); return; }
+    const contact = root.SoSEquipmentArt?.selectedContact?.(g);
+    if (!contact && (!target || target === g.room.id)) { guides.delete(renderer); return; }
+    const route = contact ? null : g.routeTo(target);
+    const door = contact || route?.[0];
+    if (!door || (!contact && g.routeBarrier(route))) { guides.delete(renderer); return; }
     const now = g.state.stats.time;
     let guide = guides.get(renderer);
     if (!guide || guide.state !== g.state || guide.door !== door || guide.mode !== g.mode ||
         now < guide.time || now - guide.time >= .24 || g.distance(guide.start, g.p) > 48) {
       guide = { state: g.state, door, mode: g.mode, time: now, start: { x: g.p.x, z: g.p.z },
-        points: g.pathTo(g.p, door), ready: g.doorStatus(door).open };
+        points: g.pathTo(g.p, door), ready: !!contact || g.doorStatus(door).open };
       guides.set(renderer, guide);
     }
     if (!guide.points.length) return;
-    const u = renderer.unit, ink = guide.ready ? '#89eddb' : '#ffcb75';
+    const u = renderer.unit, ink = contact ? '#f3c584' : guide.ready ? '#89eddb' : '#ffcb75';
     let start = g.p, length = 0, next = 32;
     for (const end of guide.points) {
       if (!g.navigable(start, end)) return;

@@ -5887,3 +5887,16 @@ Le [classeur de suivi](../development/TANTALUS_SUIVI_BIBLES_PASS14_20261213.xlsx
 - **La Mer des Chagrins.** Quatre illustrations rejoignent le carnet de voyage et deux vues représentent le volet. Après les [vérifications de la version 0.10.12](../mer-des-chagrins-20261126/VALIDATION_0_10_12.json), le registre compte 97 travaux ouverts, 16 partiels et 463 clôturés dans les limites décrites pour chaque entrée.
 
 Le [bilan de production](../development/BIBLES_CONTINUATION_PASS14_20261213.json) distingue les 42 nouveaux PNG des sept copies de diffusion du Fleuve. Le classeur conserve les refus historiques. L’examen des silhouettes, des expressions et des mouvements par rapport aux références reste nécessaire pour évaluer la fidélité visuelle 1:1.
+
+### 56.38 Nacre-7, retours de mission et dialogues du 2026-12-14 — [PARTIEL] PASS15
+
+Le [classeur de suivi](../development/TANTALUS_SUIVI_BIBLES_PASS15_20261214.xlsx) conserve les états historiques des 4 350 fiches et donne les suites dans les notes. « Images » distingue les 46 nouveaux originaux des fichiers réutilisés. « Décisions » regroupe cinq questions de revue en jeu.
+
+- **Campagne.** À Nacre-7, le pilote du MANTA-6 franchit quinze passages répartis entre la poursuite, le nid et la remontée. Les courants et la musique changent au nid. Les [huit retours de mission](../development/FRONTS_PASS15_20261214.json) ont chacun un effet à la première réussite. Quatre parcours fournissent des pièces pour l’audience de Gateway. Les autres scènes tactiques restent sur carte et la présence sous-marine de la Reine est signalée par des échos.
+- **Covenant.** Après une action, les voyants du mobilier changent dans six salles. Le [relevé des huit emplacements](../development/COVENANT_PASS15_20261214.json) associe quatre images V015 conservées et quatre vues actives aux sept actions concernées. Six membres de l’équipage ont un portrait dans les échanges et le dossier débloqué. Leurs planches de marche restent consultables dans les archives.
+- **Alien Earth.** Les [vues de la Terre](../development/alien-earth-v12/PASS15_20261214.json) de jour et de nuit, l’ambulance et l’embarcation portent le module à 138 PNG. Le contrôle de retour au menu vérifie aussi la sélection du profil et les sauvegardes après chaque trajet.
+- **Vestiaire.** Les [quatre coiffes](../development/PLAYER_ENSEMBLES_PASS15_20261214.json) complètent les tenues de terrain, de bord, de secours et de maintenance. Les quatre références historiques restent à comparer pose par pose.
+- **Fleuve de la douleur.** Anne, Brackett, Newt et Paris ont chacun quatre poses de marche. Anne peut aussi s’accroupir. Sur 279 fiches de la [bible du Fleuve](../../dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json), 268 disposent d’une illustration dédiée et 11 en attendent une.
+- **La Mer des Chagrins.** Onze portraits accompagnent treize rencontres dans douze salles. Le [contrôle de la version 0.10.13](../mer-des-chagrins-20261126/VALIDATION_0_10_13.json) laisse 85 travaux ouverts et 18 partiels. Les 473 clôtures se limitent au périmètre vérifié.
+
+Le [bilan de production](../development/BIBLES_CONTINUATION_PASS15_20261214.json) recense les sources et les limites de chaque lot. La conformité des fichiers aux empreintes publiées ne suffit pas à certifier la fidélité visuelle 1:1.

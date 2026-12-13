@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-14",
+  "title": "Alien Earth V12 • Atlas terrestre et vérification des profils",
+  "baselineCommit": "01a642cd8296fdb555ad423077921cc8fed1d742",
+  "production": {
+    "beforePngs": 134,
+    "newPngs": 4,
+    "newBytes": 9626006,
+    "totalPngs": 138,
+    "allBytes": 277396130,
+    "generatedBy": "image_gen.imagegen",
+    "rawOriginalBytesPreserved": true,
+    "admittedOutputs": 4,
+    "source": "Deux panoramas du jeu et deux cartes originales. Les références sont détaillées dans references.md.",
+    "screenExactCertification": false,
+    "productionDeployment": false
+  },
+  "newAssets": [
+    {
+      "id": "earth-day",
+      "path": "modules/alien-earth/v12/assets/raster-v12/earth-day.png",
+      "bytes": 3566317,
+      "width": 1774,
+      "height": 887,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "dda671295f33ef30bd06baed28f955213bf5f6f2be1b02b6e84c69d58cf8f7d3",
+      "gitBlobSha": "3348c2bf1e2b302ee3c0c9a06ac6f4de956f6a70",
+      "label": "Terre · vue de jour",
+      "kind": "planet",
+      "room": "R59",
+      "bounds": [
+        0,
+        0,
+        1774,
+        887
+      ]
+    },
+    {
+      "id": "earth-night",
+      "path": "modules/alien-earth/v12/assets/raster-v12/earth-night.png",
+      "bytes": 2642726,
+      "width": 1774,
+      "height": 887,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "89d8cb7fb908f54118c1bffd739ff3f8b68771ee74fddec02ae2927db39780de",
+      "gitBlobSha": "d2e7f29aa27539b44f47467ba310dc3a66af6e3e",
+      "label": "Terre · vue de nuit",
+      "kind": "planet",
+      "room": "R61",
+      "bounds": [
+        0,
+        0,
+        1774,
+        887
+      ]
+    },
+    {
+      "id": "vehicle-ambulance",
+      "path": "modules/alien-earth/v12/assets/raster-v12/vehicle-ambulance.png",
+      "bytes": 2026446,
+      "width": 1774,
+      "height": 887,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "b7c8e7c0b67295e2c8c4eed14b314bb2159195d0a326d2beaee97757c04dc4a2",
+      "gitBlobSha": "2cc855c872caedd97120f1bd1bdf828802bfe2ff",
+      "label": "Ambulance du poste de triage",
+      "kind": "vehicle",
+      "room": "R35",
+      "bounds": [
+        96,
+        97,
+        1582,
+        705
+      ]
+    },
+    {
+      "id": "vehicle-launch",
+      "path": "modules/alien-earth/v12/assets/raster-v12/vehicle-launch.png",
+      "bytes": 1390517,
+      "width": 1774,
+      "height": 887,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "88a75aed34b6e02d9165b72289e3721499de6ee72796c3384e9b24a4e61f17a6",
+      "gitBlobSha": "ad01fe1e6849a8be17e7febefb7b4bf76bd7ac5c",
+      "label": "Vedette de l’embarcadère",
+      "kind": "vehicle",
+      "room": "R28",
+      "bounds": [
+        30,
+        23,
+        1715,
+        809
+      ]
+    }
+  ],
+  "atlas": {
+    "newOriginalPngs": 4,
+    "atlasRooms": {
+      "earth-day": "R59",
+      "earth-night": "R61",
+      "vehicle-ambulance": "R35",
+      "vehicle-launch": "R28"
+    },
+    "existingMechanicsChanged": false,
+    "schemaChanged": false,
+    "screenExact": false
+  },
+  "packaging": {
+    "javascriptModules": 29,
+    "totalPngs": 138,
+    "runtimeFiles": 169,
+    "portablePngBytesMatch": 138,
+    "portableBytes": 371186122,
+    "portableSha256": "9985cc76d707461b3bbbeae1e0f21e49918bba6476805d8bfc5b795212c59fcc",
+    "portableFileUrlTested": false
+  },
+  "verification": {
+    "moduleTests": {
+      "command": "node --test --test-concurrency=1 modules/alien-earth/v12/tests/*.test.mjs",
+      "passed": 1302,
+      "failed": 0,
+      "skipped": 0
+    },
+    "chromium": {
+      "script": "scripts/qa-earth-atlas-pass15-20261214.py",
+      "scope": "Contrôle du jeu source sur HTTP local. Les cartes sont ouvertes depuis les dossiers. Les essais de guidage utilisent le chargement QA des quatre salles.",
+      "samples": [
+        {
+          "language": "fr",
+          "width": 1280,
+          "sheet": "earth-day",
+          "room": "R59"
+        },
+        {
+          "language": "fr",
+          "width": 1280,
+          "sheet": "earth-night",
+          "room": "R61"
+        },
+        {
+          "language": "fr",
+          "width": 1280,
+          "sheet": "vehicle-ambulance",
+          "room": "R35"
+        },
+        {
+          "language": "fr",
+          "width": 1280,
+          "sheet": "vehicle-launch",
+          "room": "R28"
+        },
+        {
+          "language": "en",
+          "width": 390,
+          "sheet": "earth-day",
+          "room": "R59"
+        },
+        {
+          "language": "en",
+          "width": 390,
+          "sheet": "earth-night",
+          "room": "R61"
+        },
+        {
+          "language": "en",
+          "width": 390,
+          "sheet": "vehicle-ambulance",
+          "room": "R35"
+        },
+        {
+          "language": "en",
+          "width": 390,
+          "sheet": "vehicle-launch",
+          "room": "R28"
+        }
+      ],
+      "fallback": true,
+      "routeTargets": [
+        "R59",
+        "R61",
+        "R35",
+        "R28"
+      ],
+      "errors": []
+    },
+    "storage": {
+      "script": "scripts/qa-alien-earth-integration-v12.py",
+      "scope": "Deux allers et retours dans la distribution PASS14 de référence. La page neutre est servie sur la même origine avant le menu. Six lectures supplémentaires valident les trois profils et la sélection. La cause de l’écart observé lors de la passe précédente reste indéterminée.",
+      "browser": "154.0.8037.57",
+      "neutralDocument": "__earth-qa-initial-storage__.html",
+      "expected": {
+        "atf-v47-profile-1": {
+          "bytes": 133410,
+          "sha256": "5e7eed9f6bfdfba7474ab96f0d2a4aa1c4f0b4ffab18cccad01d091b5d967982"
+        },
+        "atf-v47-profile-2": {
+          "bytes": 133408,
+          "sha256": "e14da4f2282971e69ede5234ed74ad27daafd1b4659087c1173be0ab05b4dccc"
+        },
+        "atf-v47-profile-3": {
+          "bytes": 133398,
+          "sha256": "e4d66968ae8bb0056b310b16557d98c15241621f7fa55685d2b4fee73f6bb35e"
+        },
+        "atf-v78-selected-profile": {
+          "bytes": 1,
+          "sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+        },
+        "atf.dlc.alien-earth.s1.profile-1": {
+          "bytes": 3820,
+          "sha256": "ee5b85fe008a49821ee5f006ed3265b9f6db65ccba985ad0e220105d752223f8"
+        }
+      },
+      "observed": {
+        "atf-v47-profile-1": {
+          "bytes": 133410,
+          "sha256": "5e7eed9f6bfdfba7474ab96f0d2a4aa1c4f0b4ffab18cccad01d091b5d967982"
+        },
+        "atf-v47-profile-2": {
+          "bytes": 133408,
+          "sha256": "e14da4f2282971e69ede5234ed74ad27daafd1b4659087c1173be0ab05b4dccc"
+        },
+        "atf-v47-profile-3": {
+          "bytes": 133398,
+          "sha256": "e4d66968ae8bb0056b310b16557d98c15241621f7fa55685d2b4fee73f6bb35e"
+        },
+        "atf-v78-selected-profile": {
+          "bytes": 1,
+          "sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+        },
+        "atf.dlc.alien-earth.s1.profile-1": {
+          "bytes": 3820,
+          "sha256": "ee5b85fe008a49821ee5f006ed3265b9f6db65ccba985ad0e220105d752223f8"
+        }
+      },
+      "selectedProfile": "2",
+      "nativeIntegrityChecks": 6,
+      "roundTrips": 2,
+      "afterStartReinjection": false,
+      "rejectedControls": [
+        {
+          "case": "missing",
+          "beforeGame": true,
+          "missing": [
+            "atf-v47-profile-2"
+          ],
+          "different": []
+        },
+        {
+          "case": "wrong-selection",
+          "beforeGame": true,
+          "missing": [],
+          "different": [
+            "atf-v78-selected-profile"
+          ]
+        },
+        {
+          "case": "late-change",
+          "beforeGame": false,
+          "missing": [
+            "atf-v47-profile-3"
+          ],
+          "different": []
+        }
+      ],
+      "secondInjectionRejected": true,
+      "pageErrors": [],
+      "resourceErrors": [],
+      "audio": "Une annulation de transfert local est survenue lors du premier essai. La vérification attend maintenant plus d’une seconde de lecture avec le transfert en mémoire avant de naviguer. Le contrôle des échecs reste actif."
+    }
+  },
+  "preservation": {
+    "previousPngsPreserved": 134,
+    "saveSchemaChanged": false
+  },
+  "remaining": {
+    "planetTextures": "Deux vues de la Terre disponibles. Correspondance géographique et raccord des deux cartes à contrôler.",
+    "vehicleExteriorSprites": "Deux profils civils disponibles. Autres angles, déplacements et totalité des véhicules à documenter.",
+    "screenExactCertification": false
+  }
+}

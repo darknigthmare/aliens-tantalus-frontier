@@ -236,6 +236,78 @@
     grid.dataset.illustrated = 'ready';
   }
 
+  // A conversation is identified by the campaign's actual speaker, line
+  // and room. Story beats, namesakes and inactive cast members never match.
+  const contacts = new WeakMap();
+  const story = doc.getElementById('story');
+  function speaker(game) {
+    if (!story?.classList.contains('open')) return null;
+    const title = doc.getElementById('storyTitle')?.textContent;
+    const line = doc.getElementById('storyText')?.textContent;
+    const caption = doc.getElementById('storyKicker')?.textContent;
+    return game.castForRoom().find(actor => {
+      const profile = root.SoSData.fidelity.characters[actor.id];
+      return profile && profile.name === title && caption === 'DIALOGUE ORIGINAL · ' + profile.role &&
+        line === game.castLine(actor.id);
+    }) || null;
+  }
+  function selectedContact(game) {
+    const actor = contacts.get(game.state);
+    if (!actor) return null;
+    if (!game.castForRoom().includes(actor) || actor === speaker(game)) {
+      contacts.delete(game.state);
+      return null;
+    }
+    return actor;
+  }
+  function showContacts(game, section) {
+    const cast = game.castForRoom();
+    if (!cast.length) return;
+    const list = element('div', 'sos-contacts');
+    list.append(element('h3', '', 'Parler dans cette salle'), element('p', '',
+      'Suivez les points dorés puis utilisez la commande d’interaction. Le repère de voyage reprend après la conversation.'));
+    const buttons = new Map();
+    function refresh() {
+      const selected = selectedContact(game);
+      for (const [actor, button] of buttons) {
+        const name = root.SoSData.fidelity.characters[actor.id].name;
+        button.textContent = (selected === actor ? 'Annuler · ' : 'Rejoindre · ') + name;
+        button.setAttribute('aria-pressed', String(selected === actor));
+      }
+    }
+    for (const actor of cast) {
+      const button = element('button');
+      button.type = 'button';
+      button.dataset.contact = actor.id;
+      button.addEventListener('click', () => {
+        if (actor === selectedContact(game)) contacts.delete(game.state);
+        else contacts.set(game.state, actor);
+        refresh();
+      });
+      buttons.set(actor, button);
+      list.append(button);
+    }
+    refresh();
+    section.append(list);
+  }
+  function conversation(game) {
+    if (!story) return;
+    const actor = speaker(game);
+    const previous = story.querySelector('.sos-speaker');
+    const role = actor?.id;
+    const identity = role === 'medic' && game.room.id === 's03' ? 'carlyle-physician' : role;
+    const id = identity + '-dialogue';
+    if (actor && previous?.dataset.pose === id) return;
+    previous?.remove();
+    if (!actor) return;
+    const entry = pack.characters?.[id];
+    if (!entry?.sceneScope?.includes(game.room.id) || entry.speaker !== role) return;
+    const image = element('span', 'sos-speaker');
+    image.dataset.pose = id;
+    illustrate(image, 'characters', id);
+    story.querySelector('section').prepend(image);
+  }
+
   function previewRoute(game, picker, destinations) {
     const preview = element('section', 'sos-journey');
     preview.id = 'sos-journey';
@@ -295,6 +367,7 @@
     const destinations = new Map(Array.from(picker.options, opt => [opt.value, opt.textContent]));
     previewRoute(game, picker, destinations);
     shortcuts(game, picker, destinations);
+    showContacts(game, section);
     crossingLog(game, section);
     for (const door of [...game.room.doors].sort((a, b) => a.x - b.x)) {
       const target = root.SoSCore.ROOMS[door.to];
@@ -330,6 +403,7 @@
   }
 
   function decorate(game) {
+    conversation(game);
     if (!panel.classList.contains('open')) return;
     showExits(game);
     personnel(game);
@@ -395,5 +469,5 @@
     if (this.canvas?.id === 'scene') decorate(this.game);
     return result;
   };
-  root.SoSEquipmentArt = Object.freeze({ version: 1, describe, decorate });
+  root.SoSEquipmentArt = Object.freeze({ version: 1, describe, decorate, speaker, selectedContact });
 })(globalThis);

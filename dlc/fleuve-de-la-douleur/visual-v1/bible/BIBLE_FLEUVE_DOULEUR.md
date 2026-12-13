@@ -1,12 +1,12 @@
 # Fleuve de la Douleur — bible de production détaillée
 
-Révision 2026-12-13.14 · Base récupérée 0.9.0-candidate.1
+Révision 2026-12-14.15 · Base récupérée 0.9.0-candidate.1
 
 Profils humains et créatures natifs, lieux, props et placements, équipements, mobilité, matériaux et mondes du DLC récupéré, avec les manquants identifiés dans les sources consultées.
 
 ## État de production
 
-**279 fiches**, **143 sprites en jeu**, **47 lieux avec fond peint**, **97 illustrations de production**, **14 portraits au menu sur 7 planches**, **11 fiches sans image du sujet**, **11 fiches sans aucune image**, **47 salles**, **64 connexions**, **113 familles de props**, **547 placements** et **118 détails de phase**.
+**279 fiches**, **160 sprites en jeu**, **4 marches en quatre poses**, **47 lieux avec fond peint**, **97 illustrations de production**, **14 portraits au menu sur 7 planches**, **11 fiches sans image du sujet**, **11 fiches sans aucune image**, **47 salles**, **64 connexions**, **113 familles de props**, **547 placements** et **118 détails de phase**.
 
 Définition, génération, intégration et validations restent distinctes. Les fiches distinguent les sprites des copies d’études utilisées en arrière-plan dans la version visuelle. Aucun statut de fidélité 1:1 n’est certifié.
 
@@ -62,7 +62,7 @@ Capitaine de la garnison, personnage jouable.
 
 **Chronologie :** Variante 2179. Un passage situé en 2173 ne valide pas automatiquement la tenue ou la scène de 2179.
 
-**Jeu :** Jouable. Capitaine · garnison coloniale. Arme de base : M41A.
+**Jeu :** Jouable. Capitaine · garnison coloniale. Arme de base : M41A. Quatre phases de marche mains libres dans les escaliers pendant le transfert. Les pas suivent la progression du personnage. Toute image manquante rétablit la marche native.
 
 **Localisation :** Aire d’atterrissage ; Garage des prospecteurs ; Contrôle colonial ; Accès au processeur un ; Hangar scientifique
 
@@ -70,13 +70,13 @@ Capitaine de la garnison, personnage jouable.
 
 **État :** génération = png_present ; intégration = png_selectif_repli_natif_pour_etats_absents ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** [brackett-stowed-right](../assets/brackett-stowed-right.png) — 1024 × 1536, pose stowed, ancre 500/1516 ; [brackett-crouch-stowed-right](../assets/brackett-crouch-stowed-right.png) — 1207 × 1303, pose crouch, ancre 586/1257 ; [brackett-crouch-pulse-right](../assets/brackett-crouch-pulse-right.png) — 1207 × 1303, pose crouch, ancre 580/1260 ; [brackett-idle-pulse-right](../assets/brackett-idle-pulse-right.png) — 1024 × 1536, pose idle, ancre 505/1512
+**PNG runtime :** [brackett-stowed-right](../assets/brackett-stowed-right.png) — 1024 × 1536, pose stowed, ancre 500/1516 ; [brackett-crouch-stowed-right](../assets/brackett-crouch-stowed-right.png) — 1207 × 1303, pose crouch, ancre 586/1257 ; [brackett-crouch-pulse-right](../assets/brackett-crouch-pulse-right.png) — 1207 × 1303, pose crouch, ancre 580/1260 ; [brackett-idle-pulse-right](../assets/brackett-idle-pulse-right.png) — 1024 × 1536, pose idle, ancre 505/1512 ; [brackett-walk1-right](../assets/brackett-walk1-right.png) — 1024 × 1536, pose walk1, ancre 496.6/1509 ; [brackett-walk2-right](../assets/brackett-walk2-right.png) — 1024 × 1536, pose walk2, ancre 519.8/1494 ; [brackett-walk3-right](../assets/brackett-walk3-right.png) — 1024 × 1536, pose walk3, ancre 484.8/1508 ; [brackett-walk4-right](../assets/brackett-walk4-right.png) — 1024 × 1536, pose walk4, ancre 505.2/1501
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- Cycles de marche/course et transitions complets absents du registre PNG.
+- Course spécifique, transitions et marche accroupie à produire. Vérifier l’alternance des appuis et la continuité du visage. Les autres déplacements conservent le dessin natif.
 - Accroupissement avec M240, interaction, blessure, franchissement et actions d’arme applicables à produire puis raccorder ; les poses accroupies immobiles avec M41A ou mains vides possèdent leurs PNG propres.
 - Comparer visage, costume, proportions et détails asymétriques aux références de la période.
 
@@ -98,7 +98,7 @@ Lieutenant Paris, personnage jouable.
 
 **Chronologie :** Variante 2179. Un passage situé en 2173 ne valide pas automatiquement la tenue ou la scène de 2179.
 
-**Jeu :** Jouable. Marine · garnison coloniale. Arme de base : M41A.
+**Jeu :** Jouable. Marine · garnison coloniale. Arme de base : M41A. Quatre phases de marche mains libres dans les escaliers pendant le transfert. Les pas suivent la progression du personnage. Toute image manquante rétablit la marche native.
 
 **Localisation :** Aire d’atterrissage ; Infirmerie ; Laboratoire de la Compagnie
 
@@ -106,13 +106,13 @@ Lieutenant Paris, personnage jouable.
 
 **État :** génération = png_present ; intégration = png_selectif_repli_natif_pour_etats_absents ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** [paris-stowed-right](../assets/paris-stowed-right.png) — 1024 × 1536, pose stowed, ancre 490/1523 ; [paris-crouch-stowed-right](../assets/paris-crouch-stowed-right.png) — 1207 × 1303, pose crouch, ancre 560/1265 ; [paris-crouch-pulse-right](../assets/paris-crouch-pulse-right.png) — 1207 × 1303, pose crouch, ancre 560/1267 ; [paris-idle-pulse-right](../assets/paris-idle-pulse-right.png) — 1024 × 1536, pose idle, ancre 485/1522
+**PNG runtime :** [paris-stowed-right](../assets/paris-stowed-right.png) — 1024 × 1536, pose stowed, ancre 490/1523 ; [paris-crouch-stowed-right](../assets/paris-crouch-stowed-right.png) — 1207 × 1303, pose crouch, ancre 560/1265 ; [paris-crouch-pulse-right](../assets/paris-crouch-pulse-right.png) — 1207 × 1303, pose crouch, ancre 560/1267 ; [paris-idle-pulse-right](../assets/paris-idle-pulse-right.png) — 1024 × 1536, pose idle, ancre 485/1522 ; [paris-walk1-right](../assets/paris-walk1-right.png) — 1024 × 1536, pose walk1, ancre 490.9/1493 ; [paris-walk2-right](../assets/paris-walk2-right.png) — 1024 × 1536, pose walk2, ancre 483.5/1490 ; [paris-walk3-right](../assets/paris-walk3-right.png) — 1024 × 1536, pose walk3, ancre 482.3/1503 ; [paris-walk4-right](../assets/paris-walk4-right.png) — 1024 × 1536, pose walk4, ancre 476.5/1512
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- Cycles de marche/course et transitions complets absents du registre PNG.
+- Course spécifique, transitions et marche accroupie à produire. Vérifier l’alternance des appuis et la continuité du visage. Les autres déplacements conservent le dessin natif.
 - Accroupissement avec M240, interaction, blessure, franchissement et actions d’arme applicables à produire puis raccorder ; les poses accroupies immobiles avec M41A ou mains vides possèdent leurs PNG propres.
 - Comparer visage, costume, proportions et détails asymétriques aux références de la période.
 
@@ -134,7 +134,7 @@ Prospectrice, mère de Newt.
 
 **Chronologie :** Variante 2179. Un passage situé en 2173 ne valide pas automatiquement la tenue ou la scène de 2179.
 
-**Jeu :** Jouable. Prospectrice · Hadley’s Hope. Arme de base : aucune.
+**Jeu :** Jouable. Prospectrice · Hadley’s Hope. Arme de base : aucune. Quatre phases de marche mains libres sur le terrain et dans les escaliers. Les pas suivent la progression du personnage. Toute image manquante rétablit la marche native.
 
 **Localisation :** Logement des Jorden ; Bureau des prospecteurs ; Infirmerie
 
@@ -142,14 +142,14 @@ Prospectrice, mère de Newt.
 
 **État :** génération = png_present ; intégration = png_selectif_repli_natif_pour_etats_absents ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** [anne-idle-right](../assets/anne-idle-right.png) — 1024 × 1536, pose idle, ancre 517/1532
+**PNG runtime :** [anne-idle-right](../assets/anne-idle-right.png) — 1024 × 1536, pose idle, ancre 517/1532 ; [anne-walk1-right](../assets/anne-walk1-right.png) — 1024 × 1536, pose walk1, ancre 467.7/1513 ; [anne-walk2-right](../assets/anne-walk2-right.png) — 1024 × 1536, pose walk2, ancre 492.1/1510 ; [anne-walk3-right](../assets/anne-walk3-right.png) — 1024 × 1536, pose walk3, ancre 497/1511 ; [anne-walk4-right](../assets/anne-walk4-right.png) — 1024 × 1536, pose walk4, ancre 509.8/1514 ; [anne-crouch-right](../assets/anne-crouch-right.png) — 1024 × 1536, pose crouch, ancre 485/1421
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- Cycles de marche/course et transitions complets absents du registre PNG.
-- Accroupissement, interaction, blessure, franchissement et actions d’arme applicables à produire puis raccorder.
+- Course spécifique, transitions et marche accroupie à produire. Vérifier l’alternance des appuis et la continuité du visage.
+- Accroupissement immobile disponible. Interaction, blessure et franchissement à produire.
 - Comparer visage, costume, proportions et détails asymétriques aux références de la période.
 
 **Contrôles attendus :**
@@ -170,7 +170,7 @@ Rebecca Jorden, enfant jouable dans les conduits.
 
 **Chronologie :** Six ans en juin 2179. Distinguer cette variante du nouveau-né de 2173.
 
-**Jeu :** Jouable. Habitat · conduits. Arme de base : aucune.
+**Jeu :** Jouable. Habitat · conduits. Arme de base : aucune. Quatre phases de marche mains libres sur le terrain et dans les escaliers. La tenue de début de colonie exclut la phase tardive. Les pas suivent la progression du personnage. Toute image manquante rétablit la marche native.
 
 **Localisation :** Bureau des prospecteurs ; Logement des Jorden ; Cache des conduits
 
@@ -178,14 +178,14 @@ Rebecca Jorden, enfant jouable dans les conduits.
 
 **État :** génération = png_present ; intégration = png_selectif_repli_natif_pour_etats_absents ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** [newt-idle-right](../assets/newt-idle-right.png) — 887 × 1774, pose idle, ancre 453/1766 ; [newt-crouch-right](../assets/newt-crouch-right.png) — 1102 × 1428, pose crouch, ancre 540/1391
+**PNG runtime :** [newt-idle-right](../assets/newt-idle-right.png) — 887 × 1774, pose idle, ancre 453/1766 ; [newt-crouch-right](../assets/newt-crouch-right.png) — 1102 × 1428, pose crouch, ancre 540/1391 ; [newt-walk1-right](../assets/newt-walk1-right.png) — 1024 × 1536, pose walk1, ancre 472.5/1514 ; [newt-walk2-right](../assets/newt-walk2-right.png) — 1024 × 1536, pose walk2, ancre 520.8/1517 ; [newt-walk3-right](../assets/newt-walk3-right.png) — 1024 × 1536, pose walk3, ancre 488.5/1517 ; [newt-walk4-right](../assets/newt-walk4-right.png) — 1024 × 1536, pose walk4, ancre 481/1508
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- Cycles de marche/course et transitions complets absents du registre PNG.
-- Interaction, blessure et franchissement à produire puis raccorder ; pose accroupie immobile sans arme disponible pour la tenue de début de colonie, variante tardive après la chute non couverte.
+- Course spécifique, transitions et marche accroupie à produire. Vérifier l’alternance des appuis et la continuité du visage.
+- Interaction, blessure et franchissement à produire. Pose accroupie immobile de début de colonie disponible, variante tardive à produire.
 - Comparer visage, costume, proportions et détails asymétriques aux références de la période.
 
 **Contrôles attendus :**

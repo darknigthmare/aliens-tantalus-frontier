@@ -1,3 +1,4 @@
+import { advancePlayerMotionStateV188, PLAYER_MOTION_V188 } from './player-motion-v188.js';
 import { normalizePlayerAppearanceV126 } from './player-appearance-v126.js';
 import { PLAYER_BODY_RIG_ASSETS_V125, resolvePlayerBodyRigV125 } from './player-body-rig-v125.js';
 import { resolvePlayerModularRigV126, drawPlayerModularRigV126 } from './player-modular-rig-v126.js';
@@ -119,24 +120,69 @@ export function samplePlayerAppearancePreviewV127({ animation = 'idle', timeSeco
     reducedMotion: Boolean(reducedMotion) };
 }
 
+// The archive can inspect extra movements without changing the historical
+// armory menu or its saved selection. All four are unarmed samples.
+export const PLAYER_ARCHIVE_MOTIONS_PASS15 = Object.freeze([
+  Object.freeze({ id: 'run', label: 'Course', fixedTime: .2 }),
+  Object.freeze({ id: 'crouch-walk', label: 'Marche accroupie', fixedTime: .35 }),
+  Object.freeze({ id: 'jump', label: 'Saut en course', fixedTime: .35 }),
+  Object.freeze({ id: 'climb-hold', label: 'Arrêt sur l’échelle', fixedTime: .5, transit: true })
+]);
+
+const archiveMotion = id => PLAYER_ARCHIVE_MOTIONS_PASS15.find(mode => mode.id === id);
+const previewMode = (id, descriptor) => archiveMotion(id)?.id || normalizePlayerAppearancePreviewAnimationV128(id, descriptor);
+
+// Nominal speeds, impulse and gravity from game-v51-runtime. The route
+// starts at cruising speed and tracks the actor horizontally. No commands,
+// collision queries or changes to mission state are issued by a preview.
+function sampleTravel(options, mode, time) {
+  const sample = samplePlayerAppearancePreviewV127({ ...options, animation: 'idle', timeSeconds: time });
+  const low = mode.id === 'crouch-walk';
+  const speed = low ? 105 : 245;
+  const position = seconds => {
+    const vx = sample.actor.facing * speed;
+    const actor = { ...sample.actor, crouching: low, vx, x: vx * seconds,
+      weaponRigMotionV125: { ...sample.actor.weaponRigMotionV125, distance: speed * seconds, time: seconds } };
+    if (mode.id === 'jump') {
+      const impulse = 665, gravity = 1900, elapsed = seconds % 1.5;
+      if (elapsed < 2 * impulse / gravity) {
+        actor.grounded = false;
+        actor.vy = gravity * elapsed - impulse;
+        actor.y = elapsed * (gravity * elapsed / 2 - impulse);
+      }
+    }
+    return actor;
+  };
+  // Reconstruct a short pair of observations for the mission's secondary
+  // motion solver. This keeps the split stride in mid-air and arms counter
+  // to the legs when seeking directly to an instant on a paused preview.
+  const actor = position(time);
+  const start = Math.max(0, time - PLAYER_MOTION_V188.airborne.blendIn);
+  const previous = advancePlayerMotionStateV188(null, position(start), start);
+  const motionState = advancePlayerMotionStateV188(previous, actor, time);
+  return { ...sample, actor, motionState, animation: mode.id, transit: false, timeSeconds: time };
+}
+
 /** The preview observes presentation actors through the same pure transition
  * function as the mission. An already fallen actor starts in a settled pose;
  * collapse and revival come from observed changes. The ladder's supports
  * depend on travelled world distance rather than on elapsed display time.
  */
 export function samplePlayerAppearancePreviewV128(options = {}) {
-  const animation = normalizePlayerAppearancePreviewAnimationV128(options.animation, options.weaponDescriptor);
-  const mode = PLAYER_APPEARANCE_PREVIEW_MODES_V128.find(entry => entry.id === animation);
-  if (!mode.transit) return { ...samplePlayerAppearancePreviewV127({ ...options, animation }), transit: false };
+  const animation = previewMode(options.animation, options.weaponDescriptor);
+  const travel = archiveMotion(animation);
+  const mode = travel || PLAYER_APPEARANCE_PREVIEW_MODES_V128.find(entry => entry.id === animation);
   const time = options.reducedMotion ? mode.fixedTime : Math.max(0, finite(options.timeSeconds));
+  if (travel && !mode.transit) return sampleTravel(options, mode, time);
+  if (!mode.transit) return { ...samplePlayerAppearancePreviewV127({ ...options, animation }), transit: false };
   const sample = samplePlayerAppearancePreviewV127({ ...options, animation: 'idle', timeSeconds: time });
   const actor = sample.actor;
   const context = 'appearance-preview-v128';
   let ladder = null, transitState = null, sampledTime = time;
-  if (animation === 'climb-up' || animation === 'climb-down') {
+  if (animation === 'climb-up' || animation === 'climb-down' || animation === 'climb-hold') {
     // Four rung intervals produce a seamless repeat. The camera tracks the
     // actor; the rung grid remains in world space and passes under the limbs.
-    const direction = animation === 'climb-up' ? -1 : 1;
+    const direction = animation === 'climb-hold' ? 0 : animation === 'climb-up' ? -1 : 1;
     const travelled = time * 44 % 88;
     actor.y = direction * travelled;
     actor.vy = direction * 44;
@@ -195,7 +241,7 @@ export function createPlayerAppearancePreviewV126(canvas, {
       || getPlayerColonialTorsoWithVariantsV141(selected.slots.torso,facing))?.asset).filter(Boolean),
     ...(profile?.portable ? [profile] : [])];
   let disposed = false, frame = null, lastFrame = -Infinity, ready = false, loadEpoch = 0, pendingLoad = null;
-  let currentAnimation = normalizePlayerAppearancePreviewAnimationV128(animation, weaponDescriptor);
+  let currentAnimation = previewMode(animation, weaponDescriptor);
   let currentFacing = facingOf(facing), beganAt = now();
   let snapshot = { ready: false, reason: 'loading', animation: currentAnimation, facing: currentFacing };
   const width = canvas.width || 320, height = canvas.height || 360;
@@ -213,7 +259,7 @@ export function createPlayerAppearancePreviewV126(canvas, {
     const options = { actor: sample.actor, appearance: selected, images,
       surface: 'mission', timeSeconds: sample.timeSeconds, reducedMotion };
     const decorateBodyRigV129 = bodyRig => resolvePlayerLocomotionRigV129({
-      actor: sample.actor, bodyRig, appearance: selected, images,
+      actor: sample.actor, bodyRig, appearance: selected, images, motionState: sample.motionState,
       legDefinitions: CLOTHING_LEG_DEFINITIONS_V165 }).bodyRig;
     const transitCandidate = sample.transit ? resolvePlayerTransitRigV128({ ...options,
       ladder: sample.ladder, transitState: sample.transitState,
@@ -252,9 +298,10 @@ export function createPlayerAppearancePreviewV126(canvas, {
       }
       // Fixed framing keeps all poses and control positions stable. Every
       // admitted long gun fits inside this body-relative stage in both views.
-      const scale = Math.min((height - 72) / 125, (width - 72) / 150);
+      const jumping = currentAnimation === 'jump';
+      const scale = Math.min((height - 72) / (jumping ? 235 : 125), (width - 72) / 150);
       ctx.translate(width / 2 - (actor.x + actor.w / 2) * scale,
-        floor - (actor.y + actor.h) * scale);
+        floor - ((jumping ? 0 : actor.y) + actor.h) * scale);
       ctx.scale(scale, scale);
       if (sample.ladder) drawPreviewLadderV128(ctx, sample.ladder);
       if (transitRig) {
@@ -284,6 +331,8 @@ export function createPlayerAppearancePreviewV126(canvas, {
       locomotion: bodyRig.locomotionV129 || null,
       layers: drawn ? render.layers.map(layer => ({ id: layer.id, slot: layer.slot,
         itemId: layer.itemId, imageKey: layer.imageKey, sourceRect: layer.sourceRect })) : [],
+      travel: archiveMotion(currentAnimation) ? { x: actor.x, y: actor.y, vx: actor.vx,
+        vy: actor.vy, grounded: actor.grounded, crouching: Boolean(actor.crouching) } : null,
       previewActor: sample.transit ? { x: actor.x, y: actor.y, w: actor.w, h: actor.h,
         alive: actor.alive, downed: Boolean(actor.downed), climbing: Boolean(actor.climbing) } : null,
       previewLadder: sample.ladder,
@@ -295,7 +344,7 @@ export function createPlayerAppearancePreviewV126(canvas, {
 
   function report() {
     if (disposed) return;
-    const mode = PLAYER_APPEARANCE_PREVIEW_MODES_V128.find(entry => entry.id === currentAnimation);
+    const mode = archiveMotion(currentAnimation) || PLAYER_APPEARANCE_PREVIEW_MODES_V128.find(entry => entry.id === currentAnimation);
     const unavailable = snapshot.reason === 'weapon-image-unavailable';
     const weaponName = mode.armed && profile ? ` · ${profile.name}` : '';
     onStatus({ ready: snapshot.ready, reason: snapshot.reason,
@@ -385,7 +434,7 @@ export function createPlayerAppearancePreviewV126(canvas, {
   return { ready: loaded,
     setAnimation(value) {
       if (disposed) return currentAnimation;
-      const normalized = normalizePlayerAppearancePreviewAnimationV128(value, weaponDescriptor);
+      const normalized = previewMode(value, weaponDescriptor);
       if (normalized === currentAnimation) return currentAnimation;
       currentAnimation = normalized;
       beganAt = now();

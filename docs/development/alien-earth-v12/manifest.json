@@ -3,10 +3,10 @@
   "project": "Aliens Tantalus",
   "dlc": "Alien: Earth",
   "edition": "V12 — intégration et sprites",
-  "date": "2026-12-13",
-  "status": "pass14-creature-cycles",
-  "completedImages": 134,
-  "generatedBytesTotal": 267770124,
+  "date": "2026-12-14",
+  "status": "pass15-atlas",
+  "completedImages": 138,
+  "generatedBytesTotal": 277396130,
   "originalGenerationBytesPreserved": true,
   "runtimeSourceIncluded": true,
   "productionDeployment": false,
@@ -6369,6 +6369,130 @@
       "useSurface": "world-and-codex",
       "renderer": "drawEarthCycleV13",
       "sourceLimit": "Cycle adapté à partir du projet. Une étude dessinée de quatre poses ne certifie ni la cadence ni le détail filmé."
+    },
+    {
+      "id": "earth-day",
+      "path": "modules/alien-earth/v12/assets/raster-v12/earth-day.png",
+      "bytes": 3566317,
+      "width": 1774,
+      "height": 887,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "dda671295f33ef30bd06baed28f955213bf5f6f2be1b02b6e84c69d58cf8f7d3",
+      "gitBlobSha": "3348c2bf1e2b302ee3c0c9a06ac6f4de956f6a70",
+      "label": "Terre · vue de jour",
+      "kind": "planet",
+      "room": "R59",
+      "bounds": [
+        0,
+        0,
+        1774,
+        887
+      ],
+      "referenceKeys": [],
+      "sourceClass": "original-planet-texture",
+      "scope": "Vue de jour de la Terre, interprétation graphique pour la navigation.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS15_20261214.json",
+      "useSurface": "atlas",
+      "renderer": "drawEarthAtlasV15",
+      "sourceLimit": "Carte artistique originale. Les littoraux et les nuages varient entre le jour et la nuit. Géographie approximative."
+    },
+    {
+      "id": "earth-night",
+      "path": "modules/alien-earth/v12/assets/raster-v12/earth-night.png",
+      "bytes": 2642726,
+      "width": 1774,
+      "height": 887,
+      "pngBitDepth": 8,
+      "pngColorType": 2,
+      "sha256": "89d8cb7fb908f54118c1bffd739ff3f8b68771ee74fddec02ae2927db39780de",
+      "gitBlobSha": "d2e7f29aa27539b44f47467ba310dc3a66af6e3e",
+      "label": "Terre · vue de nuit",
+      "kind": "planet",
+      "room": "R61",
+      "bounds": [
+        0,
+        0,
+        1774,
+        887
+      ],
+      "referenceKeys": [],
+      "sourceClass": "original-planet-texture",
+      "scope": "Éclairage nocturne de la Terre, interprétation graphique pour la liaison du bord.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS15_20261214.json",
+      "useSurface": "atlas",
+      "renderer": "drawEarthAtlasV15",
+      "sourceLimit": "Carte artistique originale. Les littoraux et les nuages varient entre le jour et la nuit. Géographie approximative."
+    },
+    {
+      "id": "vehicle-ambulance",
+      "path": "modules/alien-earth/v12/assets/raster-v12/vehicle-ambulance.png",
+      "bytes": 2026446,
+      "width": 1774,
+      "height": 887,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "b7c8e7c0b67295e2c8c4eed14b314bb2159195d0a326d2beaee97757c04dc4a2",
+      "gitBlobSha": "2cc855c872caedd97120f1bd1bdf828802bfe2ff",
+      "label": "Ambulance du poste de triage",
+      "kind": "vehicle",
+      "room": "R35",
+      "bounds": [
+        96,
+        97,
+        1582,
+        705
+      ],
+      "referenceKeys": [
+        "earth-pass15-room-r35"
+      ],
+      "sourceClass": "project-supplied-panorama",
+      "scope": "Profil droit de l’ambulance orange dans le poste de triage.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS15_20261214.json",
+      "useSurface": "atlas",
+      "renderer": "drawEarthAtlasV15",
+      "sourceLimit": "Étude inspirée du panorama du jeu. Face opposée et proportions exactes non documentées."
+    },
+    {
+      "id": "vehicle-launch",
+      "path": "modules/alien-earth/v12/assets/raster-v12/vehicle-launch.png",
+      "bytes": 1390517,
+      "width": 1774,
+      "height": 887,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "88a75aed34b6e02d9165b72289e3721499de6ee72796c3384e9b24a4e61f17a6",
+      "gitBlobSha": "ad01fe1e6849a8be17e7febefb7b4bf76bd7ac5c",
+      "label": "Vedette de l’embarcadère",
+      "kind": "vehicle",
+      "room": "R28",
+      "bounds": [
+        30,
+        23,
+        1715,
+        809
+      ],
+      "referenceKeys": [
+        "earth-pass15-room-r28"
+      ],
+      "sourceClass": "project-supplied-panorama",
+      "scope": "Profil droit de la vedette côtière. Les parties cachées sous le quai sont reconstituées.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS15_20261214.json",
+      "useSurface": "atlas",
+      "renderer": "drawEarthAtlasV15",
+      "sourceLimit": "Étude inspirée du panorama du jeu. Face opposée et proportions exactes non documentées."
     }
   ],
   "references": [
@@ -6939,6 +7063,22 @@
       "path": "modules/alien-earth/v12/assets/raster-v12/species19-adult.png",
       "sha256": "92fb77ae25d3c52cc80f38ba45e4758d3d74cf86e708bfbf1e7984fdd444334c",
       "sourceBaseCommit": "94cb829c938c4e5ef81c62ca14fa2d7f96999aae"
+    },
+    {
+      "id": "earth-pass15-room-r35",
+      "label": "Poste de triage",
+      "kind": "Panorama fourni par le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r35.png",
+      "sha256": "2db3050c3fb3c2502968f572967cfd6687adb6dc7a184465aee0c1f21482ef2f",
+      "sourceBaseCommit": "01a642cd8296fdb555ad423077921cc8fed1d742"
+    },
+    {
+      "id": "earth-pass15-room-r28",
+      "label": "Embarcadère",
+      "kind": "Panorama fourni par le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/room-r28.png",
+      "sha256": "3fcaf6e5af973510c1b188e4c3a605e10cb141860ff06c24d155775d41e042df",
+      "sourceBaseCommit": "01a642cd8296fdb555ad423077921cc8fed1d742"
     }
   ],
   "originalModule": {
@@ -6960,9 +7100,9 @@
     }
   ],
   "verification": {
-    "pngSignature": "134 checked",
-    "pngIHDRDimensions": "134 checked",
-    "pngFormat": "64 RGBA8 and 70 RGB8",
+    "pngSignature": "138 checked",
+    "pngIHDRDimensions": "138 checked",
+    "pngFormat": "66 RGBA8 and 72 RGB8",
     "sha256": "calculated from exact PNG bytes",
     "base8NodeModuleTests": 1240,
     "base8RealBrowserChecks": 13,
@@ -8212,6 +8352,12 @@
       "newOriginalPngs": 10,
       "newFrames": 40,
       "animatedFamilies": 8
+    },
+    "pass15_20261214": {
+      "report": "PASS15_20261214.json",
+      "newOriginalPngs": 4,
+      "planetTextures": 2,
+      "vehicleExteriorSprites": 2
     }
   },
   "history": [
@@ -8316,10 +8462,17 @@
       "generatedBytesTotal": 251243174,
       "sourceBaseCommit": "94cb829c938c4e5ef81c62ca14fa2d7f96999aae",
       "earlierVerificationPreserved": true
+    },
+    {
+      "phase": "before-pass15-atlas",
+      "completedImages": 134,
+      "generatedBytesTotal": 267770124,
+      "sourceBaseCommit": "01a642cd8296fdb555ad423077921cc8fed1d742",
+      "earlierVerificationPreserved": true
     }
   ],
   "validatedCodeCommit": "6ac32413c6b0c00d3e4d9fe8a35561ac430804b0",
-  "finalBrowserValidationScope": "PASS14_20261213.json décrit les huit fiches de mouvement et les cinq familles enrichies en jeu. Les cycles ne sont pas mesurés sur des plans de la série.",
+  "finalBrowserValidationScope": "PASS15_20261214.json décrit les quatre planches du nouvel atlas en français et en anglais.",
   "runtimeUnchangedSinceValidatedCommit": false,
-  "continuationBaseCommit": "94cb829c938c4e5ef81c62ca14fa2d7f96999aae"
+  "continuationBaseCommit": "01a642cd8296fdb555ad423077921cc8fed1d742"
 }

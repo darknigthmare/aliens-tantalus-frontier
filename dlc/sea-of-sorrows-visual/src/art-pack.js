@@ -5,7 +5,7 @@
 root.SoSArtPack = {
   "version": 1,
   "coordinateSpace": "source-image-pixels",
-  "spriteCount": 199,
+  "spriteCount": 210,
   "assets": {
     "characters": {
       "adams": {
@@ -861,6 +861,250 @@ root.SoSArtPack = {
           "walk"
         ],
         "armedOnly": true
+      },
+      "rand-dialogue": {
+        "src": "sprites/characters/rand-dialogue.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          130,
+          10,
+          841,
+          1516
+        ],
+        "pivot": [
+          499.5,
+          1524
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Rand · Dialogue",
+        "sceneScope": [
+          "s01"
+        ],
+        "speaker": "rand"
+      },
+      "bronson-dialogue": {
+        "src": "sprites/characters/bronson-dialogue.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          270,
+          10,
+          578,
+          1521
+        ],
+        "pivot": [
+          515.0,
+          1529
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Bronson · Dialogue",
+        "sceneScope": [
+          "s02"
+        ],
+        "speaker": "bronson"
+      },
+      "badejo-dialogue": {
+        "src": "sprites/characters/badejo-dialogue.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          276,
+          7,
+          526,
+          1525
+        ],
+        "pivot": [
+          508.0,
+          1530
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Badejo · Dialogue",
+        "sceneScope": [
+          "s02"
+        ],
+        "speaker": "badejo"
+      },
+      "carlyle-physician-dialogue": {
+        "src": "sprites/characters/carlyle-physician-dialogue.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          271,
+          9,
+          608,
+          1522
+        ],
+        "pivot": [
+          472.0,
+          1529
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Médecin du Carlyle · Dialogue",
+        "sceneScope": [
+          "s03"
+        ],
+        "speaker": "medic"
+      },
+      "harriman-dialogue": {
+        "src": "sprites/characters/harriman-dialogue.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          272,
+          8,
+          609,
+          1524
+        ],
+        "pivot": [
+          519.5,
+          1530
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Harriman · Dialogue",
+        "sceneScope": [
+          "s04"
+        ],
+        "speaker": "harriman"
+      },
+      "medic-dialogue": {
+        "src": "sprites/characters/medic-dialogue.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          267,
+          7,
+          721,
+          1515
+        ],
+        "pivot": [
+          514.0,
+          1520
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Médecin · Dialogue",
+        "sceneScope": [
+          "s06"
+        ],
+        "speaker": "medic"
+      },
+      "rollins-dialogue": {
+        "src": "sprites/characters/rollins-dialogue.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          262,
+          5,
+          474,
+          1526
+        ],
+        "pivot": [
+          518.5,
+          1529
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Rollins · Dialogue",
+        "sceneScope": [
+          "s08",
+          "s38"
+        ],
+        "speaker": "rollins"
+      },
+      "adams-dialogue": {
+        "src": "sprites/characters/adams-dialogue.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          159,
+          8,
+          718,
+          1522
+        ],
+        "pivot": [
+          502.0,
+          1528
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Adams · Dialogue",
+        "sceneScope": [
+          "s09",
+          "s12"
+        ],
+        "speaker": "adams"
+      },
+      "elway-dialogue": {
+        "src": "sprites/characters/elway-dialogue.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          237,
+          8,
+          686,
+          1524
+        ],
+        "pivot": [
+          506.5,
+          1530
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Elway · Dialogue",
+        "sceneScope": [
+          "s10"
+        ],
+        "speaker": "elway"
+      },
+      "cho-dialogue": {
+        "src": "sprites/characters/cho-dialogue.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          174,
+          7,
+          586,
+          1520
+        ],
+        "pivot": [
+          500.5,
+          1525
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Cho · Dialogue",
+        "sceneScope": [
+          "s16"
+        ],
+        "speaker": "cho"
+      },
+      "cherbourg-dialogue": {
+        "src": "sprites/characters/cherbourg-dialogue.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          253,
+          5,
+          681,
+          1529
+        ],
+        "pivot": [
+          517.0,
+          1532
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Cherbourg · Dialogue",
+        "sceneScope": [
+          "s39"
+        ],
+        "speaker": "cherbourg"
       }
     },
     "corpses": {

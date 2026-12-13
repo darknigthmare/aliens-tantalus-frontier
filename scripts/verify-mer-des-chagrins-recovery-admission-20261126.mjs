@@ -2125,6 +2125,355 @@ const merVisualRuntimePass14 = Object.freeze({
   ]
 });
 
+const merVisualRuntimePass15 = Object.freeze({
+  "baseline": "01a642cd8296fdb555ad423077921cc8fed1d742",
+  "previousRuntimeSha256": "6b0f324d2952e1d93a7fb37541e799215ca765f3324cc028d8b03523a26a6508",
+  "currentRuntimeSha256": "064ea9c234446239056206287ceca621995a66fb66064d68af74f56cafe97a44",
+  "previousRevision": "0.10.12",
+  "currentRevision": "0.10.13",
+  "previousFiles": 219,
+  "currentFiles": 230,
+  "changed": [
+    {
+      "path": "dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json",
+      "previous": {
+        "path": "dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json",
+        "sizeBytes": 457840,
+        "sha256": "0d931dfee413f8add64ebb3894dd5178dad1772aafe4c90f6736036d0fa456fa",
+        "public": false
+      },
+      "current": {
+        "path": "dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json",
+        "sizeBytes": 485459,
+        "sha256": "b90d549bd532bab4813820502795421d1dfd586d871fae6d3f5c72059dd115f8",
+        "public": false
+      },
+      "inverse": [
+        [
+          0,
+          24
+        ],
+        "  \"title\": \"La Mer des Chagrins — édition visuelle 0.10.12, passages et escorte\",\n  \"date\": \"2026-12-13\",\n",
+        [
+          134,
+          235
+        ],
+        "    \"pngFiles\": 199,\n",
+        [
+          256,
+          315
+        ],
+        "    \"bytes\": 400086442,\n",
+        [
+          339,
+          359
+        ],
+        "      \"characters\": 36,\n",
+        [
+          383,
+          724
+        ],
+        "    \"newContinuationPng\": 80,\n    \"newThisPassPng\": 6\n",
+        [
+          779,
+          1941
+        ],
+        "    \"additionalCharacterPoses\": 19,\n",
+        [
+          1977,
+          2095
+        ],
+        "    \"runtimeWorldMappings\": 191,\n",
+        [
+          2128,
+          2158
+        ],
+        "    \"galleryAssets\": 199,\n",
+        [
+          2184,
+          2613
+        ],
+        "    \"version\": \"0.10.12\",\n    \"stage\": \"scoped-source-Canvas-and-native-browser-verified\",\n    \"nodeVisualSuite\": {\n      \"tests\": 163,\n      \"passed\": 163,\n      \"failed\": 0\n    },\n    \"metadataFilesVerified\": 199,\n    \"nativeBrowserReceipt\": \"docs/mer-des-chagrins-20261126/VALIDATION_0_10_12.json\",\n    \"browserCampaign\": \"226 departures and reloaded arrivals, 70 interface checks.\",\n",
+        [
+          2778,
+          2819
+        ],
+        "    \"fullNovelCompared\": false,\n    \"nativeCanvas\": {\n      \"allSourcesDecoded\": 199,\n      \"actualKindsDrawn\": 183,\n      \"roomFixtures\": 50,\n      \"backdropFixtures\": 200,\n      \"floorFixtures\": 200,\n      \"totalRenderedCases\": 670,\n      \"browserJourney\": false\n    }\n",
+        [
+          2850,
+          4647
+        ],
+        "    \"199 PNGs have a declared presentation use (191 world mappings, eight interface illustrations). Browser checks sample crossing saves. A continuous browser campaign and full novel comparison remain open.\"\n",
+        [
+          4846,
+          445510
+        ],
+        [
+          472643,
+          484498
+        ],
+        [
+          485453,
+          485459
+        ]
+      ]
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/galerie.html",
+      "previous": {
+        "path": "dlc/sea-of-sorrows-visual/galerie.html",
+        "sizeBytes": 7923,
+        "sha256": "7a808dd9df8436a372b64fae96551c6f9ab2dfa8a0d6ac5bed00ec91d252d4f5",
+        "public": true
+      },
+      "current": {
+        "path": "dlc/sea-of-sorrows-visual/galerie.html",
+        "sizeBytes": 7923,
+        "sha256": "8b56710ee76a7ff09d60497c248990f0df8d7c67e35a4972189b48c743c3d85b",
+        "public": true
+      },
+      "inverse": [
+        [
+          0,
+          5264
+        ],
+        "<main><section class=\"hero\"><p class=\"eyebrow\">La Mer des Chagrins · Collection visuelle 0.10.11</p><h1>Visages, machines<br>& organismes.</h1><p>Les sprites de l’expédition, à examiner et à télécharger individuellement. Les silhouettes sont détourées et les panoramas montrent les parois et plafonds des salles. La collection réunit les dessins disponibles pour cette campagne.</p><p>Les détails attestés guident les dessins. Les visages, les costumes et le matériel non décrits précisément dans les références restent des interprétations du projet.</p><div class=\"actions\"><a class=\"action primary\" href=\"./\">Entrer dans l’expédition</a><a class=\"action\" href=\"../sea-of-sorrows/\">Ouvrir la version originale</a></div></section>\n",
+        [
+          6018,
+          7923
+        ]
+      ]
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/index.html",
+      "previous": {
+        "path": "dlc/sea-of-sorrows-visual/index.html",
+        "sizeBytes": 7218,
+        "sha256": "bac50a945419de44708bd0a9439ac3899636a20281bea48f831eeaf38565a820",
+        "public": true
+      },
+      "current": {
+        "path": "dlc/sea-of-sorrows-visual/index.html",
+        "sizeBytes": 7218,
+        "sha256": "62f3130dcdbf89eace88b210fa8bd341b4e70cbd68fbda17c5d8bd68a48f7599",
+        "public": true
+      },
+      "inverse": [
+        [
+          0,
+          3217
+        ],
+        "<div id=\"menu\" class=\"screen open\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"menuTitle\"><div class=\"menuPane\"><div class=\"eyebrow\">UNE EXPÉDITION SOUS LES SABLES DE NEW GALVESTON</div><div class=\"alienLogo\">ALIEN</div><h1 id=\"menuTitle\">LA MER<br>DES CHAGRINS</h1><p class=\"tagline\">Vous percevez leur présence.<br>Elles reconnaissent la vôtre.</p><div class=\"menuActions\"><button id=\"continueBtn\" class=\"primary\">Reprendre</button><button id=\"recoveryBtn\">Points de repli</button><button id=\"newBtn\">Nouvelle traversée</button><button id=\"optionsBtn\">Réglages de terrain</button><button id=\"fidelityBtn\">Fidélité et sources</button><button id=\"helpBtn\">Commandes et mission</button></div><div class=\"settings\"><label>Expérience<select id=\"difficulty\"><option value=\"exploration\">Exploration</option><option value=\"survival\" selected>Survie</option><option value=\"oppression\">Oppression</option></select></label><label>Présentation<select id=\"presentation\"><option value=\"HYBRID\">Hybride</option><option value=\"CLASSIC\">Latérale</option></select></label><label class=\"check\"><input type=\"checkbox\" id=\"sound\">Ambiance sonore</label><label class=\"check\"><input type=\"checkbox\" id=\"reduceMotion\">Mouvements réduits</label><label class=\"check\"><input type=\"checkbox\" id=\"contrast\">Contraste renforcé</label><label>Éclairage<input type=\"range\" min=\"0.8\" max=\"1.5\" step=\"0.1\" value=\"1\" id=\"brightness\"></label></div><div class=\"inputInfo\"><span id=\"inputStatus\">CLAVIER / SOURIS</span><button id=\"controllerHelpBtn\">Manette</button></div><small class=\"legal\">Adaptation non officielle du roman de James A. Moore.<br>Édition visuelle 0.10.11 · Campagne 0.10.0.<br>Sauvegarde indépendante · <a href=\"../\" style=\"color:inherit\">Expéditions</a>.</small><p id=\"saveWarning\" role=\"status\"></p></div><aside class=\"menuQuote\"><span>RAPPORT D’INSPECTION / LV–178</span><p>Le sous-sol n’est pas vide.</p><div class=\"line\"></div><small>LES SEUILS DE LA MÉMOIRE</small></aside></div>\n",
+        [
+          5216,
+          7218
+        ]
+      ]
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/src/art-pack.js",
+      "previous": {
+        "path": "dlc/sea-of-sorrows-visual/src/art-pack.js",
+        "sizeBytes": 84223,
+        "sha256": "d36634815dc3adf73f381ebd84ce127d5ce6caa6e3030f01eef1ab1a114de12f",
+        "public": true
+      },
+      "current": {
+        "path": "dlc/sea-of-sorrows-visual/src/art-pack.js",
+        "sizeBytes": 89374,
+        "sha256": "ee8b2f3c1de8c72a2a61c04c0457fc468fd25636e4fbe9690d7475cea492ab5a",
+        "public": true
+      },
+      "inverse": [
+        [
+          0,
+          293
+        ],
+        "  \"spriteCount\": 199,\n",
+        [
+          315,
+          17470
+        ],
+        [
+          22621,
+          89374
+        ]
+      ]
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/src/equipment-ui.css",
+      "previous": {
+        "path": "dlc/sea-of-sorrows-visual/src/equipment-ui.css",
+        "sizeBytes": 5145,
+        "sha256": "f1bb343d6a449ef23f63d546eb6307aecfaa2732702f6198c9becfe8bed098b1",
+        "public": true
+      },
+      "current": {
+        "path": "dlc/sea-of-sorrows-visual/src/equipment-ui.css",
+        "sizeBytes": 6762,
+        "sha256": "df9bdb1bacc49fee8eb455f6f1955f4536cd8cd7f8ff78df77861692d141532e",
+        "public": true
+      },
+      "inverse": [
+        [
+          0,
+          5145
+        ]
+      ]
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/src/equipment-ui.js",
+      "previous": {
+        "path": "dlc/sea-of-sorrows-visual/src/equipment-ui.js",
+        "sizeBytes": 20813,
+        "sha256": "49057f2f5c6bb98f2a03eb6b3268ebd62616dd6a6c0afeba3ee6f6806d3dd78d",
+        "public": true
+      },
+      "current": {
+        "path": "dlc/sea-of-sorrows-visual/src/equipment-ui.js",
+        "sizeBytes": 23879,
+        "sha256": "08542dbc2ddb7a8413887321efbc3f9dbcf8fbc347a1584a29edea3daf5e0bbe",
+        "public": true
+      },
+      "inverse": [
+        [
+          0,
+          12446
+        ],
+        [
+          15429,
+          18416
+        ],
+        [
+          18449,
+          20118
+        ],
+        [
+          20142,
+          23761
+        ],
+        "  root.SoSEquipmentArt = Object.freeze({ version: 1, describe, decorate });\n",
+        [
+          23863,
+          23879
+        ]
+      ]
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/src/png-renderer.js",
+      "previous": {
+        "path": "dlc/sea-of-sorrows-visual/src/png-renderer.js",
+        "sizeBytes": 55437,
+        "sha256": "1d94f187c8df48ec2a7c5a93cb746fb4dd4add96e2d9a3062a83671faac2f70a",
+        "public": true
+      },
+      "current": {
+        "path": "dlc/sea-of-sorrows-visual/src/png-renderer.js",
+        "sizeBytes": 55990,
+        "sha256": "abc2c5853a0105379b61c976784e6ba99d024b3dee7455b3aa0014e6bc0c7a3a",
+        "public": true
+      },
+      "inverse": [
+        [
+          0,
+          9289
+        ],
+        [
+          9516,
+          9573
+        ],
+        [
+          9734,
+          25893
+        ],
+        "    if (!target || target === g.room.id) { guides.delete(renderer); return; }\n    const route = g.routeTo(target), door = route?.[0];\n    if (!door || g.routeBarrier(route)) { guides.delete(renderer); return; }\n",
+        [
+          26234,
+          26587
+        ],
+        "        points: g.pathTo(g.p, door), ready: g.doorStatus(door).open };\n",
+        [
+          26671,
+          26750
+        ],
+        "    const u = renderer.unit, ink = guide.ready ? '#89eddb' : '#ffcb75';\n",
+        [
+          26844,
+          55990
+        ]
+      ]
+    }
+  ],
+  "added": [
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/adams-dialogue.png",
+      "public": true,
+      "sizeBytes": 1812723,
+      "sha256": "53e4b31113d7be4969cea29166be027bb22d6af63f1853a8568e7ca4c6e02f49"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/badejo-dialogue.png",
+      "public": true,
+      "sizeBytes": 1700631,
+      "sha256": "2a1996ebaf787263a9e53bcd565c9a8e64fe2d12f52102806c7c724bdd478c7a"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/bronson-dialogue.png",
+      "public": true,
+      "sizeBytes": 1816968,
+      "sha256": "c56c9c27e14829909c1a4d236e407ec5278eb0a42382c4594adee6f77704e1e3"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/carlyle-physician-dialogue.png",
+      "public": true,
+      "sizeBytes": 1703557,
+      "sha256": "41a31b3ce8b592edd35fba426f73f335c79a17a1c53cdaad48a7f1bf1ee50df4"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/cherbourg-dialogue.png",
+      "public": true,
+      "sizeBytes": 1466922,
+      "sha256": "02f670fe5743f43c8de5296e0f6e8665a2b144d3af79f8d4376bbd4c8737c18b"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/cho-dialogue.png",
+      "public": true,
+      "sizeBytes": 1685987,
+      "sha256": "b89be9eb9a026c9744c75d9deea8b88222c6e731b1d856803c8ead354b4a0be7"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/elway-dialogue.png",
+      "public": true,
+      "sizeBytes": 1745720,
+      "sha256": "7684a5c7e0d70fcf400906ab0a572199934df0f405da2599f7e8461ad1fa39f7"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/harriman-dialogue.png",
+      "public": true,
+      "sizeBytes": 1651355,
+      "sha256": "2f84a73c1713175507ba21d5d4f7134c0f537b2102b8e8bf46fead5056f2d92e"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/medic-dialogue.png",
+      "public": true,
+      "sizeBytes": 1598424,
+      "sha256": "9bcd758549f6a9522b1be976702cc65807c959e64e11373731c68d440198a1f9"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/rand-dialogue.png",
+      "public": true,
+      "sizeBytes": 1900416,
+      "sha256": "b70fccbe5024f3907cdc9e105c091163399e8f10c1bb3becb96bb514da908247"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/rollins-dialogue.png",
+      "public": true,
+      "sizeBytes": 1490311,
+      "sha256": "3806aae4895d8d80a473ffedf7886a72a68ba435956e3fc34ac709c2ab202ab5"
+    }
+  ]
+});
+
 async function previousVisualEdition(runtimeBytes, receipt, kinds, restoredText, folder = 'terrain') {
   assert.equal(sha(runtimeBytes), receipt.currentRuntimeSha256);
   const runtime = JSON.parse(runtimeBytes);
@@ -2175,7 +2524,9 @@ test('the independent recovery pin preserves every source path and excludes all 
   // The immutable recovery archive and the successive visual editions have independent receipts.
   const runtime = await readFile(new URL('../dlc/sea-of-sorrows-visual/RUNTIME_MANIFEST.json', import.meta.url));
   const restoredText = new Map();
-  const pass13 = await previousVisualEdition(runtime, merVisualRuntimePass14,
+  const pass14 = await previousVisualEdition(runtime, merVisualRuntimePass15,
+    ['adams-dialogue', 'badejo-dialogue', 'bronson-dialogue', 'carlyle-physician-dialogue', 'cherbourg-dialogue', 'cho-dialogue', 'elway-dialogue', 'harriman-dialogue', 'medic-dialogue', 'rand-dialogue', 'rollins-dialogue'], restoredText, 'characters');
+  const pass13 = await previousVisualEdition(pass14, merVisualRuntimePass14,
     ['decor/carlyle', 'decor/contractual', 'decor/tram', 'equipment/shutter-broken', 'equipment/shutter-closed', 'planets/earth-orbital'], restoredText, '');
   const pass12 = await previousVisualEdition(pass13, merVisualRuntimePass13,
     ['alien', 'armory', 'bridge', 'camp', 'derelict', 'hangar', 'home', 'lift', 'ossuary', 'queen', 'ruins', 'ship', 'stairs'], restoredText, 'terrain');
@@ -2188,7 +2539,7 @@ test('the independent recovery pin preserves every source path and excludes all 
   const pass8 = await previousVisualEdition(pass9, merVisualRuntimePass9,
     ['decon', 'power', 'relay', 'workshop'], restoredText);
   const pass7 = await previousVisualEdition(pass8, merVisualRuntimePass8, ['medical', 'office'], restoredText);
-  for (const [bytes, version, count] of [[runtime, '0.10.12', 219], [pass13, '0.10.11', 213], [pass12, '0.10.10', 200], [pass11, '0.10.9', 190], [pass10, '0.10.8', 184], [pass9, '0.10.7', 178], [pass8, '0.10.6', 174], [pass7, '0.10.5', 172]]) {
+  for (const [bytes, version, count] of [[runtime, '0.10.13', 230], [pass14, '0.10.12', 219], [pass13, '0.10.11', 213], [pass12, '0.10.10', 200], [pass11, '0.10.9', 190], [pass10, '0.10.8', 184], [pass9, '0.10.7', 178], [pass8, '0.10.6', 174], [pass7, '0.10.5', 172]]) {
     const { revision, files } = JSON.parse(bytes);
     assert.equal(revision, version);
     assert.equal(files.length, count);

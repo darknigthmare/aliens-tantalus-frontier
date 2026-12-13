@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-14",
+  "base": "01a642cd8296fdb555ad423077921cc8fed1d742",
+  "references": [
+    "docs/narrative/CAMPAGNE_PRINCIPALE.md §§14.4, 15.9, 16.8, 17.5, 18.5, 22, 27.2 et 30.1",
+    "docs/development/FRONTS_PASS14_20261213.json",
+    "docs/development/MUSIC_PASS12_20261213.json"
+  ],
+  "scenes": [
+    {
+      "id": "nacre-pursuit",
+      "title": "Poursuite",
+      "track": "M-20",
+      "score": "queens",
+      "status": "jouable en déplacement latéral",
+      "placement": "Portes 1 à 5. Poursuite du double écho dans le fossé de Nacre-7.",
+      "gap": "La Reine est signalée par ses échos. Son animation aquatique reste à produire."
+    },
+    {
+      "id": "nacre-nest",
+      "title": "Le nid",
+      "track": "M-19",
+      "score": "deep",
+      "status": "jouable en déplacement latéral",
+      "placement": "Portes 6 à 10. Courants inversés et changement de musique au passage du nid.",
+      "gap": "Traversée de précision entre les parois, sans exploration libre du nid."
+    },
+    {
+      "id": "nacre-ascent",
+      "title": "Remontée",
+      "track": "M-20",
+      "score": "queens",
+      "status": "jouable en déplacement latéral",
+      "placement": "Portes 11 à 15. Retour au câble dans une fenêtre de passage plus étroite. La première remontée donne au plus 4 de quarantaine à Nacre-7.",
+      "gap": "La coque fournie reste statique. Les éléments mobiles du sous-marin ne sont pas articulés."
+    }
+  ],
+  "tracks": {
+    "M-19": {
+      "score": "deep",
+      "sceneIds": [
+        "nacre-nest"
+      ],
+      "placement": "Portes 6 à 10. Courants inversés et changement de musique au passage du nid.",
+      "adaptation": false,
+      "gap": null
+    },
+    "M-20": {
+      "score": "queens",
+      "sceneIds": [
+        "nacre-pursuit",
+        "nacre-ascent"
+      ],
+      "placement": "Portes 1 à 5. Poursuite du double écho dans le fossé de Nacre-7. Portes 11 à 15. Retour au câble dans une fenêtre de passage plus étroite. La première remontée donne au plus 4 de quarantaine à Nacre-7.",
+      "adaptation": false,
+      "gap": null
+    }
+  },
+  "routes": {
+    "reef": {
+      "title": "Nacre-7",
+      "condition": "Remettre la carte du nid ou les échos à Navarre.",
+      "effects": {
+        "nest": "Nacre-7 gagne 5 de stabilité et le vaisseau 2 de carburant.",
+        "wake": "5 de recherche, 2 de loyauté pour Inez."
+      },
+      "exhibit": null
+    },
+    "clemence": {
+      "title": "Clémence",
+      "condition": "Confier le registre aux familles ou le déposer sous scellé.",
+      "effects": {
+        "names": "Pallas Rift gagne 5 de stabilité. 2 unités médicales et 2 de loyauté pour Noor.",
+        "seal": "Pallas Rift gagne 4 de quarantaine. 3 unités médicales et le registre pour la commission."
+      },
+      "exhibit": "clemence-register"
+    },
+    "directive": {
+      "title": "Kéos et Murmure",
+      "condition": "Faire parvenir le résultat de la décision du Chœur.",
+      "effects": {
+        "coexistence": "6 de stabilité à Sable Meridian et 3 de carburant.",
+        "crown": "7 de recherche, perte de 4 de stabilité à Sable Meridian.",
+        "severance": "7 de quarantaine et perte de 2 de stabilité à Sable Meridian.",
+        "sacrifice": "4 de stabilité à Sable Meridian et 2 unités médicales.",
+        "save": "Le sauvetage de l’ancien modèle ajoute 2 unités d’alliage."
+      },
+      "exhibit": null
+    },
+    "builders": {
+      "title": "Tyndare et Hiéron",
+      "condition": "Choisir le sort de la chambre et de la carte.",
+      "effects": {
+        "erase": "5 de quarantaine sur LV-223 et 4 de loyauté pour Noor.",
+        "keep": "9 de recherche et 3 de loyauté pour Inez. Cocyte perd 3 de quarantaine.",
+        "give": "180 crédits. Khepri Forge perd 4 de stabilité."
+      },
+      "exhibit": null
+    },
+    "transport": {
+      "title": "Bonne-Espérance",
+      "condition": "Conduire le transport à bon port. La déposition est indépendante du choix du port.",
+      "effects": {
+        "asphodel": "Cocyte gagne 6 de quarantaine, le bord reçoit 4 unités médicales.",
+        "colony": "Cocyte gagne 2 000 habitants et 4 de stabilité, perd 3 de quarantaine.",
+        "read": "La déposition devient disponible à la prochaine audience."
+      },
+      "exhibit": "transport-log"
+    },
+    "acheron": {
+      "title": "Acheron",
+      "condition": "Déterminer le destinataire des relevés.",
+      "effects": {
+        "crew": "6 unités d’alliage et 75 crédits.",
+        "icc": "3 de recherche, 3 de stabilité sur Acheron et les balises pour le greffe."
+      },
+      "exhibit": "acheron-beacons"
+    },
+    "fury": {
+      "title": "Fiorina 161",
+      "condition": "Protéger les noms ou transmettre les chiffres anonymisés.",
+      "effects": {
+        "sealed": "3 de loyauté pour Noor et 3 unités médicales.",
+        "anonymous": "4 de recherche, 1 unité médicale et l’inventaire pour le greffe."
+      },
+      "exhibit": "fury-inventory"
+    },
+    "sevastopol": {
+      "title": "Sevastopol",
+      "condition": "Ramener le synthétique ou seulement le journal.",
+      "effects": {
+        "embark": "4 unités d’alliage et 2 de carburant.",
+        "log": "4 de recherche et 40 crédits."
+      },
+      "exhibit": null
+    }
+  },
+  "scope": "Trois phases de pilotage du MANTA-6, huit comptes rendus de retour, quatre pièces à présenter aux trois objections de Gateway.",
+  "access": "Commandement → Retour des expéditions. Terminer la carte tactique de Nacre-7 pour piloter le MANTA-6. Chaque bilan d’expédition est soumis à validation individuelle.",
+  "controls": "Régler la profondeur au toucher, à la souris ou avec les flèches, puis confirmer par le bouton ou la barre d’espace. L’anneau indique la profondeur à atteindre après dérive. Les impacts et les passages hors de l’anneau ramènent à la dernière porte enregistrée.",
+  "persistence": "Les anciens résultats restent disponibles sans paiement automatique. La validation écrit ensemble le choix et ses conséquences. Le dernier rapport validé reste acquis après un autre parcours. L’audience fige les pièces au dépôt du dossier. Les pièces de retour ne changent pas le conseil antérieur et ne remplacent pas les pièces principales de QZ17.",
+  "limitations": [
+    "Le pilotage suit une traversée continue par ordre de profondeur. Il ne remplace pas le chapitre HADAL et ne permet pas de naviguer librement dans tous les axes.",
+    "La coque MANTA-6 provient du projet. Les parois, la lumière et les repères sont tracés en jeu. La fidélité 1:1 des décors et des mouvements reste à vérifier.",
+    "Les effets chiffrés sont des choix de mise en œuvre. Les bornes du jeu s’appliquent à la validation. Les membres décédés, disparus ou captifs ne gagnent aucune loyauté. Aucun recrutement, nouveau déploiement ou événement de crise n’est créé par ce lot."
+  ],
+  "checks": [
+    "node --test scripts/verify-fronts-pass15.mjs",
+    "python3 scripts/qa-fronts-pass15.py --output /tmp/nacre-pilot"
+  ],
+  "sha256": {
+    "src/app.js": "f6406a600eb7f0c93eacefb3e80e81fd28ce6f05f42855998a88eb8e650bfb90",
+    "src/save.js": "0bf977f3673aeaf4189621072ed749373094c9ab6fc594a9c7980cd3962bff86",
+    "src/fronts-pass13.js": "9694975b467189e34582649f0bccea8fea40b49eac33bd376bc0a6542f3d900e",
+    "src/fronts-pass15.js": "7edf65c4b9457196865a2641fdae6253220dd509501b5d12a89132e9d53a4d64",
+    "src/fronts-ui-pass15.js": "bb5a2897e24b323bcc18b617a4bea9587f723fe32c2e8486daf443bcabb08cff",
+    "src/nacre-pursuit-pass15.js": "98d88a2adae1891d3fd5b8789b393f5018954d3defba61fbcc8426058fe2bb88",
+    "src/nacre-pursuit-ui-pass15.js": "7ec33840849f8130dc12a4caefaf4e6e423761ed6e0a3fb37362e34cbf4b5b59",
+    "scripts/verify-fronts-pass15.mjs": "2ac034cb1fda55a4f2f178aac2422b0e3b5723e4ea4d3c9844fb9bd9b86a6f65",
+    "scripts/qa-fronts-pass15.py": "cd45b9c3dfab46059661584fd018140f5cd6b009453d60b5e80fe0b3fd923de3",
+    "assets/abyss/v188/manta-6-hull.png": "9aa46795758c27e5871fdb561e3508e5298d6771109c9f5014618a287d629a07"
+  }
+}

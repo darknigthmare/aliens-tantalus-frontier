@@ -4,6 +4,20 @@ Cette présentation dérive de la version récupérée `0.9.0-candidate.1`. Elle
 des sprites PNG individuels au jeu existant. Ce travail ne constitue pas une
 récupération de la version 0.10 autrefois restée locale.
 
+## PASS15 du 14 décembre 2026 — la marche des quatre personnages
+
+Dans la [version visuelle](JOUER.html), les quatre personnages jouables disposent chacun de quatre poses de marche mains libres. Les pieds se calent sur la position calculée par le moteur. Au sol, la progression du pas suit la distance parcourue. Dans les escaliers, elle suit celle du transfert. Le mode de mouvement réduit conserve le rendu natif des déplacements.
+
+| Personnage | Où observer le mouvement |
+| --- | --- |
+| Anne | Déplacements au sol et dans les escaliers. À l’arrêt, la touche C affiche aussi sa nouvelle posture basse. |
+| Newt | Déplacements au sol et dans les escaliers avec la tenue de début de colonie. Les déplacements après la chute gardent le dessin natif. |
+| Brackett et Paris | Passage d’un étage à l’autre dans les escaliers. La marche ordinaire conserve le rendu natif. |
+
+Le [registre](sprite-manifest.json) contient **160 sprites**, dont **17 nouveaux PNG transparents** totalisant **31 148 090 octets**. Une image qui manque ou échoue au décodage suffit à désactiver le cycle concerné. Les échelles, les cordes, les cabines et les compagnons de trajet gardent leur comportement. Les mouvements rapides reprennent les mêmes poses à cadence accélérée. La course dédiée, la marche accroupie et les transitions restent à produire.
+
+La commande de parcours ci-dessous enregistre également le premier dessin observé de chaque phase de marche. Chaque entrée du rapport indique la salle, le chapitre, le pas de simulation et l’empreinte de la capture du canevas.
+
 ## PASS14 du 13 décembre 2026 — Visages du récit
 
 Dans le [menu du jeu](JOUER.html), ouvrir **Visages du récit**. Choisir un nom dans la liste ou faire défiler les portraits avec les flèches gauche et droite. Échap ferme la galerie. L’illustration se charge à la première consultation de la planche. Si ce chargement échoue, le nom et le rôle restent lisibles.

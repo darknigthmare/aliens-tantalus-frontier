@@ -1,3 +1,4 @@
+import { getEnsembleHeadPass15 } from './player-ensembles-pass15.js';
 import { PLAYER_ENSEMBLE_LEGS_PASS14, getEnsembleTorsoPass14, getEnsembleArmsPass14 } from './player-ensembles-pass14.js';
 import { STEWARD_LEGS_PASS13, getStewardTorsoPass13, getStewardArmsPass13 } from './player-ensembles-pass13.js';
 import { PLAYER_ENSEMBLE_LEGS_PASS11, getEnsembleTorsoPass11, getEnsembleArmsPass11 } from './player-ensembles-pass11.js';
@@ -7064,4 +7065,4 @@ export const getPlayerCostumeTorsoV165=(id,facing=1,family='upright')=>{
   return part?{asset:kit.upperAsset,part}:null;
 };
 export const getPlayerCostumeArmsV165=id=>{const kit=armsById.get(id);return kit?{asset:kit.upperAsset,parts:kit.arms}:getEnsembleArmsPass14(id)||getStewardArmsPass13(id)||getEnsembleArmsPass11(id)||getPlayerCostumeArmsV187(id)||getPlayerCostumeArmsV186(id)||getPlayerCostumeArmsV185(id)||getPlayerCostumeArmsV184(id)||getPlayerCostumeArmsV183(id)||getPlayerCostumeArmsV182(id)||getPlayerCostumeArmsV181(id)||getPlayerCostumeArmsV180(id);};
-export const getPlayerCostumeHelmetV165=(id,facing=1)=>getPlayerCostumeHelmetV187(id,facing)||getPlayerCostumeHelmetV186(id,facing)||getPlayerCostumeHelmetV185(id,facing)||getPlayerCostumeHelmetV184(id,facing)||getPlayerCostumeHelmetV183(id,facing)||(id==='helmet-sevastopol-security-v165'?PLAYER_COSTUME_PARTS_V165['sevastopol-security']?.helmet?.[facing<0?'left':'right']||null:null);
+export const getPlayerCostumeHelmetV165=(id,facing=1)=>getEnsembleHeadPass15(id,facing)||getPlayerCostumeHelmetV187(id,facing)||getPlayerCostumeHelmetV186(id,facing)||getPlayerCostumeHelmetV185(id,facing)||getPlayerCostumeHelmetV184(id,facing)||getPlayerCostumeHelmetV183(id,facing)||(id==='helmet-sevastopol-security-v165'?PLAYER_COSTUME_PARTS_V165['sevastopol-security']?.helmet?.[facing<0?'left':'right']||null:null);

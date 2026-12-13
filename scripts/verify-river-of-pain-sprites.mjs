@@ -1378,3 +1378,89 @@ test('painted rooms preserve the native architecture until ready and when image 
   assert.equal(images.length, visualPlanes.length + 1);
   assert.equal(JSON.stringify(sim.s), snapshot);
 });
+
+function walkingAssets(id) {
+  return [1, 2, 3, 4].map(n => asset({ id: id + '-walk' + n, file: 'assets/' + id + '-walk' + n + '.png',
+    pose: 'walk' + n, weapon: 'none', targetIds: [id] }));
+}
+
+test('walking requires four distinct unarmed phases for one supported person and all four decodes', async () => {
+  const walk = walkingAssets('anne');
+  const check = assets => validateManifest({ ...empty(), assets });
+  check(walk);
+  assert.throws(() => check(walk.slice(1)), /incomplete walk cycle/);
+  for (const invalid of [{ pose: 'walk5' }, { pose: 'walk2' }, { facing: -1 }, { weapon: 'pulse' },
+    { targetIds: ['anne', 'newt'] }, { targetIds: ['joel'] }, { accessory: 'mug' }, { state: 'dead' }]) {
+    assert.throws(() => check([{ ...walk[0], ...invalid }, ...walk.slice(1)]));
+  }
+  const fixture = await runtime(walk);
+  const registry = fixture.context.ROP_SPRITES;
+  for (const phase of [-1, NaN, Infinity, undefined]) assert.equal(registry.walking('anne', phase), null);
+  for (const status of ['pending', 'error']) {
+    registry.entries[2].status = status;
+    assert.equal(registry.walking('anne', .2), null);
+    fixture.calls.length = 0;
+    fixture.renderer.person(person({ walk: .2 }), 'anne', true);
+    assert.equal(pngs(fixture.calls).length, 0);
+  }
+});
+
+test('motion follows the live walk phase and facing, with native fallback for unsupported actions', async () => {
+  for (const id of ['anne', 'newt', 'brackett', 'paris']) {
+    const { renderer, calls, sim } = await runtime(walkingAssets(id));
+    sim.s.character = id;
+    const prior = JSON.stringify(sim.s);
+    for (const facing of [1, -1]) for (let n = 0; n < 8; n++) {
+      const body = person({ facing, stowed: true, walk: (n + .5) * Math.PI / 2 });
+      const snapshot = JSON.stringify(body);
+      calls.length = 0;
+      renderer.person(body, id, true);
+      const drawn = pngs(calls);
+      assert.equal(drawn.length, 1, id);
+      assert.equal(drawn[0].args.length, 5);
+      assert.ok(drawn[0].args[0].src.endsWith('/' + id + '-walk' + (1 + n % 4) + '.png'));
+      assert.equal(Math.sign(calls.find(c => c.method === 'scale').args[0]), facing);
+      assert.equal(JSON.stringify(body), snapshot);
+      calls.length = 0;
+      renderer.person(body, id, true);
+      assert.equal(pngs(calls).length, 0, 'Stopped actor must not freeze in mid-stride.');
+    }
+    let walk = 20;
+    for (const changes of [{ crouch: true }, { hp: 0 }, { hurt: .5 }, { reload: 1 }, { aim: { x: 1, z: 0 } }]) {
+      calls.length = 0;
+      renderer.person(person({ stowed: true, walk: ++walk, ...changes }), id, true);
+      assert.equal(pngs(calls).length, 0);
+    }
+    assert.equal(JSON.stringify(sim.s), prior);
+    if (id === 'newt') {
+      sim.s.phase = 3;
+      calls.length = 0;
+      renderer.person(person({ walk: ++walk }), id, true);
+      assert.equal(pngs(calls).length, 0);
+    }
+  }
+});
+
+test('stair travel uses its own projected foot position and excludes other connector types and escorts', async () => {
+  const { renderer, calls, sim } = await runtime(walkingAssets('brackett'));
+  renderer.reduced = false;
+  for (const [stage, type, id, expected] of [['travel', 'stairs', 'brackett', true],
+    ['travel', 'lift', 'brackett', false], ['travel', 'ladder', 'brackett', false],
+    ['boarding', 'stairs', 'brackett', false], ['travel', 'stairs', 'civilian', false]]) {
+    sim.s.passages.transit = { stage, type };
+    const before = JSON.stringify(sim.s), projection = renderer.project;
+    calls.length = 0;
+    renderer.connectorActor(180, 320, id, 2);
+    assert.equal(pngs(calls).length, Number(expected));
+    assert.equal(renderer.project, projection);
+    assert.equal(JSON.stringify(sim.s), before);
+    if (expected) {
+      assert.deepEqual(calls.find(c => c.method === 'translate').args, [180, 320]);
+      assert.ok(pngs(calls)[0].args[0].src.endsWith('/brackett-walk2.png'));
+    }
+  }
+  renderer.reduced = true;
+  calls.length = 0;
+  renderer.connectorActor(180, 320, 'brackett', 2);
+  assert.equal(pngs(calls).length, 0);
+});

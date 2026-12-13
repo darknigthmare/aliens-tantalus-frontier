@@ -193,6 +193,12 @@ const PROMOTED_SEAT_PNG_PATHS_V020 = new Set([
   COVENANT_SOURCE_ONLY_ASSETS_V015 + '/prop-seat-covenant-bridge.png',
   COVENANT_SOURCE_ONLY_ASSETS_V015 + '/prop-seat-lander.png'
 ]);
+const FURNITURE_PASS15 = new Set([
+  COVENANT_SOURCE_ONLY_ASSETS_V015 + '/prop-console-covenant-bridge.png',
+  COVENANT_SOURCE_ONLY_ASSETS_V015 + '/prop-holotable-covenant-bridge.png',
+  COVENANT_SOURCE_ONLY_ASSETS_V015 + '/prop-console-lander-main.png',
+  COVENANT_SOURCE_ONLY_ASSETS_V015 + '/prop-medbay-table.png'
+]);
 const cache = new Map();
 
 function admittedAssets(built) {
@@ -254,10 +260,11 @@ export function publicCovenantPathAdmissionV011(path, { directory = false, built
   if (architecture !== null) return architecture;
   const recovered = covenantLocalRecoveryAdmission(path, { directory, built });
   if (recovered !== null) return recovered;
-  // V019's sixteen walk frames and V020's two seats are the only promoted
-  // V015 originals. Consoles, metadata and unknown paths remain source-only.
+  // PASS15 adds four exact V015 room props outside the historical V026
+  // manifest. The archive metadata and any unknown asset remain excluded.
   if (path === COVENANT_SOURCE_ONLY_ASSETS_V015) return directory;
   if (path.startsWith(COVENANT_SOURCE_ONLY_ASSETS_V015 + '/')) {
+    if (built && FURNITURE_PASS15.has(path)) return !directory && admittedAssets(false).has(path);
     if (built) return !directory && (PROMOTED_WALK_PNG_PATHS_V019.has(path)
       || PROMOTED_SEAT_PNG_PATHS_V020.has(path)) && admittedAssets(true).has(path);
     return !built && !directory && (path === COVENANT_SOURCE_ONLY_PROVENANCE_V015

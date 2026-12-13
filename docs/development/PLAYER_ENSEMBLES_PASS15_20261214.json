@@ -1,0 +1,298 @@
+{
+  "schema": "player-ensembles-pass15",
+  "date": "2026-12-14",
+  "base": "01a642cd",
+  "approved1to1": 0,
+  "scope": "Quatre couvre-chefs pour Echo9, avec profils distincts et deux choix de paquetage. Les 27 tenues historiques équipables et les quatre dossiers incomplets conservent leur statut.",
+  "prior": [
+    "docs/development/PLAYER_ENSEMBLES_PASS14_20261213.json"
+  ],
+  "archives": {
+    "franchise-walter": {
+      "name": "Relevé de terrain",
+      "headLabel": "Casquette à rabats",
+      "headItem": "helmet-tantalus-survey-pass15",
+      "unpacked": "tantalus-survey-head-pass15",
+      "packed": "tantalus-survey-field-head-pass15",
+      "historicalUniformComplete": false,
+      "open": [
+        "Silhouette de profil du pantalon et des bottines du film",
+        "Dos de la capuche"
+      ],
+      "limitation": "Le modèle V011 du projet ne suffit pas à confirmer la tenue de bord du film.",
+      "contribution": "Le modèle de terrain V011 du jeu porte une casquette écrue à rabats. Les deux profils s’en inspirent pour Relevé de terrain. Les plis, l’écusson sans texte et le raccord à la nuque restent interprétés."
+    },
+    "franchise-david8": {
+      "name": "Combinaison de bord",
+      "headLabel": "Casquette de service",
+      "headItem": "helmet-tantalus-boiler-pass15",
+      "unpacked": "tantalus-boiler-head-pass15",
+      "packed": "tantalus-boiler-field-head-pass15",
+      "historicalUniformComplete": false,
+      "open": [
+        "Un même plan de 2012 reliant le col et les poignets à la taille du pantalon et aux chaussures",
+        "Profil et dos de cette même variante"
+      ],
+      "limitation": "Le bleu gris, la patte de boutonnage, la coupe du col et les bottines sont des choix du Tantalus. Il manque une vue de la combinaison portée de face, de dos et de profil.",
+      "contribution": "Accessoire original inspiré des couleurs et tissus de la variante du Tantalus. Il ne documente pas le costume de la licence."
+    },
+    "franchise-fireteam-specialist": {
+      "name": "Secours en altitude",
+      "headLabel": "Casque de secours",
+      "headItem": "helmet-tantalus-rescue-pass15",
+      "unpacked": "tantalus-rescue-head-pass15",
+      "packed": "tantalus-rescue-field-head-pass15",
+      "historicalUniformComplete": false,
+      "open": [
+        "Classe et variante Specialist sélectionnées en jeu",
+        "Épaules, gants et jambes sur la même variante"
+      ],
+      "limitation": "Le rouge brique et l’ivoire sont une proposition du Tantalus. Le modèle de production ne suffit pas à établir la classe sélectionnée ni sa variante en jeu.",
+      "contribution": "Accessoire original inspiré des couleurs et tissus de la variante du Tantalus. Il ne documente pas le costume de la licence."
+    },
+    "franchise-dark-descent-technician": {
+      "name": "Maintenance des relais",
+      "headLabel": "Casquette à écouteur",
+      "headItem": "helmet-tantalus-relay-pass15",
+      "unpacked": "tantalus-relay-head-pass15",
+      "packed": "tantalus-relay-field-head-pass15",
+      "historicalUniformComplete": false,
+      "open": [
+        "Vues de face, de profil et de dos sur un même Tecker",
+        "Protections, paquetage et bottes visibles"
+      ],
+      "limitation": "Les bandes ocre, les gants et les voyants de maintenance appartiennent au Tantalus. Les plans disponibles ne permettent pas d’établir la tenue propre à Tecker.",
+      "contribution": "Accessoire original inspiré des couleurs et tissus de la variante du Tantalus. Il ne documente pas le costume de la licence."
+    }
+  },
+  "play": {
+    "menu": "Équipage → Archives des tenues → Ensemble du Tantalus. Cocher le couvre-chef active sa variante. Ajouter le paquetage au besoin, puis préparer J1 ou J2 dans l’Armurerie.",
+    "archiveGestures": [
+      "idle",
+      "walk",
+      "crouch",
+      "medical",
+      "interact",
+      "climb-up",
+      "climb-down",
+      "revive",
+      "run",
+      "crouch-walk",
+      "jump",
+      "climb-hold",
+      "downed",
+      "death"
+    ],
+    "slots": "Le couvre-chef utilise la sélection Casque et reste amovible indépendamment du sac. Les quatre variantes disposent chacune de deux préparations.",
+    "lock": "La préparation des tenues reste verrouillée pendant une opération. Les gestes et les orientations des aperçus restent consultables."
+  },
+  "generation": "Quatre fichiers RGBA produits par ImageGen à partir des planches du projet et conservés sans retouche. Les deux profils sont mesurés séparément.",
+  "assets": [
+    {
+      "path": "assets/story/ensembles-pass15/boiler-head.png",
+      "bytes": 1381070,
+      "sha256": "7560a827bc9e7d5920dcb1b7245124ae60a566c9de8488a9d9b08bbfafd2326d",
+      "width": 1254,
+      "height": 1254,
+      "pixelEditsAfterGeneration": false,
+      "references": [
+        {
+          "path": "assets/story/ensembles-pass14/boiler-upper.png",
+          "bytes": 1765295,
+          "sha256": "588703e38356cbddf77516b06d0ec1e10b69edf5b6bf01b17fff1f41489812f0"
+        }
+      ],
+      "profiles": [
+        {
+          "source": {
+            "x": 138,
+            "y": 104,
+            "width": 976,
+            "height": 402
+          },
+          "ear": {
+            "x": 433,
+            "y": 654
+          },
+          "fitScale": 0.232,
+          "sourceFacing": 1
+        },
+        {
+          "source": {
+            "x": 140,
+            "y": 734,
+            "width": 974,
+            "height": 403
+          },
+          "ear": {
+            "x": 819,
+            "y": 1284
+          },
+          "fitScale": 0.232,
+          "sourceFacing": -1
+        }
+      ]
+    },
+    {
+      "path": "assets/story/ensembles-pass15/relay-head.png",
+      "bytes": 1276225,
+      "sha256": "0adef10f05899dfa0fa28d11fe398cada5633ef13b17602d5b87426bccdf57eb",
+      "width": 1254,
+      "height": 1254,
+      "pixelEditsAfterGeneration": false,
+      "references": [
+        {
+          "path": "assets/story/ensembles-pass14/relay-upper.png",
+          "bytes": 1673807,
+          "sha256": "6b4de81421383cce3e5fc41a2389c7f9e49b2a235461c890a084d3c8008b97b5"
+        }
+      ],
+      "profiles": [
+        {
+          "source": {
+            "x": 234,
+            "y": 42,
+            "width": 785,
+            "height": 534
+          },
+          "ear": {
+            "x": 490,
+            "y": 441
+          },
+          "fitScale": 0.31,
+          "sourceFacing": 1
+        },
+        {
+          "source": {
+            "x": 234,
+            "y": 669,
+            "width": 786,
+            "height": 535
+          },
+          "ear": {
+            "x": 764,
+            "y": 1068
+          },
+          "fitScale": 0.31,
+          "sourceFacing": -1
+        }
+      ]
+    },
+    {
+      "path": "assets/story/ensembles-pass15/rescue-head.png",
+      "bytes": 737486,
+      "sha256": "c209b8b01ec9189b9778e73a09aea61514f29dacb6e1770fa6d9dff380f9d2de",
+      "width": 1254,
+      "height": 1254,
+      "pixelEditsAfterGeneration": false,
+      "references": [
+        {
+          "path": "assets/story/ensembles-pass14/rescue-upper.png",
+          "bytes": 1647251,
+          "sha256": "c875310af2dbe98ef49a32e05e3fe6d532e2053d3017089d5b2330bac4a14f99"
+        }
+      ],
+      "profiles": [
+        {
+          "source": {
+            "x": 360,
+            "y": 53,
+            "width": 553,
+            "height": 494
+          },
+          "ear": {
+            "x": 534,
+            "y": 417
+          },
+          "fitScale": 0.374,
+          "sourceFacing": 1
+        },
+        {
+          "source": {
+            "x": 341,
+            "y": 680,
+            "width": 553,
+            "height": 494
+          },
+          "ear": {
+            "x": 720,
+            "y": 1044
+          },
+          "fitScale": 0.374,
+          "sourceFacing": -1
+        }
+      ]
+    },
+    {
+      "path": "assets/story/ensembles-pass15/survey-head.png",
+      "bytes": 810571,
+      "sha256": "db2f0fddf17656e14343a198c3d2ae820d55a49164154a9736e215ce2619f306",
+      "width": 1254,
+      "height": 1254,
+      "pixelEditsAfterGeneration": false,
+      "references": [
+        {
+          "path": "assets/openai/sprites/alien-covenant-v011/walter-field.png",
+          "bytes": 1729773,
+          "sha256": "5612335b92ae4c4db10b1ebacba9732aafcaa1deb949cba0bd14400774307375"
+        }
+      ],
+      "profiles": [
+        {
+          "source": {
+            "x": 397,
+            "y": 14,
+            "width": 491,
+            "height": 535
+          },
+          "ear": {
+            "x": 547,
+            "y": 302
+          },
+          "fitScale": 0.44,
+          "sourceFacing": 1
+        },
+        {
+          "source": {
+            "x": 366,
+            "y": 664,
+            "width": 490,
+            "height": 544
+          },
+          "ear": {
+            "x": 706,
+            "y": 951
+          },
+          "fitScale": 0.44,
+          "sourceFacing": -1
+        }
+      ]
+    }
+  ],
+  "bytes": 4205352,
+  "geometry": {
+    "registeredPieces": 8,
+    "source": "Une fenêtre par profil, délimitée par les pixels d’alpha supérieur ou égal à 128 puis étendue de quatre pixels. Le pivot de l’oreille peut se trouver en dehors de la casquette.",
+    "motion": "La course et la marche accroupie suivent les vitesses nominales de game-v51-runtime.js. Le saut part à 665 px/s et suit une accélération verticale de 1 900 px/s². L’observateur V188 répartit la foulée en l’air et fait osciller les bras. Les prises sur l’échelle et les chutes sont résolues par V128.",
+    "horizontalSpeedPxPerSecond": {
+      "run": 245,
+      "crouchWalk": 105
+    },
+    "jumpApexSeconds": 0.35,
+    "jumpHeightPixels": 116.375,
+    "flightSeconds": 0.7,
+    "previewLoopSeconds": 1.5
+  },
+  "tests": {
+    "node": "node --test scripts/verify-player-ensembles-pass15.mjs",
+    "nativeSamples": 448,
+    "sampleTimesSeconds": [
+      0.1,
+      0.85
+    ],
+    "outfits": 8,
+    "facings": 2,
+    "archiveGestures": 14,
+    "browser": "python scripts/qa-player-ensembles-pass15.py --base http://127.0.0.1:4173 --output /tmp/tenues-pass15"
+  }
+}

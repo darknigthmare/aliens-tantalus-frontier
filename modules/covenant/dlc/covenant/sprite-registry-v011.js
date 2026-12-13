@@ -206,6 +206,103 @@
     Object.freeze(plate('iris-100', 1254, 1254, 1176193,
       '3a7bd9417ea3a95fd334f73fa9a17ddfdc016a4d14efd1304dd9a044db8be465'))
   ]);
+  // The first panel on the bridge reads the transmission. The table at the
+  // second panel displays the selected landing point. Keep both action anchors.
+  function station(room, kind, x, z, w, h, image, action) {
+    return Object.freeze({ room, kind, x, z, w, h, image, action });
+  }
+  const STATIONS = Object.freeze({
+    'bridge-p0': station('bridge', 'console', 740, .28, 140, 100, 'bridge-station', 'bridge-a1'),
+    'bridge-p2': station('bridge', 'console', 1490, .62, 150, 105, 'descent-table', 'bridge-a2'),
+    'landercockpit-f10-1': station('landercockpit', 'console', 1090, .08, 230, 105, 'pilot-console', 'landercockpit-a1'),
+    'cryo-p4': station('cryo', 'medical', 1180, .1, 180, 65, 'care-bed', 'cryo-a2'),
+    'medlander-p0': station('medlander', 'medical', 440, .1, 210, 90, 'care-bed', 'medlander-a1'),
+    'infirmary-p0': station('infirmary', 'medical', 530, .1, 210, 90, 'care-bed', 'infirmary-a1'),
+    'infirmary-p1': station('infirmary', 'medical', 910, .1, 210, 90, 'care-bed', 'infirmary-a1'),
+    'landermed-f10-0': station('landermed', 'medical', 910, .13, 260, 80, 'care-bed', 'landermed-a1')
+  });
+  const STATION_ART = Object.freeze({
+    'bridge-station-base': Object.freeze({
+      id: 'prop-console-covenant-bridge', path: '/assets/openai/sprites/alien-covenant-v015/prop-console-covenant-bridge.png',
+      width: 1536, height: 1024, bytes: 2331264,
+      sha256: '2658b50c49273fc947eb6886feb6876d76f935bf262952daa10a807d1c15e84d',
+      alphaBounds: Object.freeze([12, 92, 1524, 963]), anchor: Object.freeze([768.0, 963])
+    }),
+    'bridge-station': Object.freeze({
+      id: 'bridge-station', path: '/assets/story/covenant-pass15/bridge-station.png',
+      width: 1536, height: 1024, bytes: 2566862,
+      sha256: '652be9ff1817a9d9b725bfff2e18af8b55e6ab269adbcd8550428050661d7ed5',
+      alphaBounds: Object.freeze([12, 74, 1521, 960]), anchor: Object.freeze([766.5, 960])
+    }),
+    'descent-table-base': Object.freeze({
+      id: 'prop-holotable-covenant-bridge', path: '/assets/openai/sprites/alien-covenant-v015/prop-holotable-covenant-bridge.png',
+      width: 1536, height: 1024, bytes: 2460007,
+      sha256: 'e5dee7cebc33fe1418f7bc045d48b98b3e1dd4ae65f0d1cc50912ccf6d81dd71',
+      alphaBounds: Object.freeze([33, 86, 1485, 965]), anchor: Object.freeze([759.0, 965])
+    }),
+    'descent-table': Object.freeze({
+      id: 'descent-table', path: '/assets/story/covenant-pass15/descent-table.png',
+      width: 1536, height: 1024, bytes: 2684653,
+      sha256: '02f1dbba7e563a5bebbdec10d0d92d25022e09b0da07f3183e83bbe9ef32f921',
+      alphaBounds: Object.freeze([37, 85, 1487, 966]), anchor: Object.freeze([762.0, 966])
+    }),
+    'pilot-console-base': Object.freeze({
+      id: 'prop-console-lander-main', path: '/assets/openai/sprites/alien-covenant-v015/prop-console-lander-main.png',
+      width: 1536, height: 1024, bytes: 2228274,
+      sha256: 'febd03250f501a6e8875f5b585c8408ffc9a4c6f4ab883b9f0592530582e955d',
+      alphaBounds: Object.freeze([16, 117, 1529, 927]), anchor: Object.freeze([772.5, 927])
+    }),
+    'pilot-console': Object.freeze({
+      id: 'pilot-console', path: '/assets/story/covenant-pass15/pilot-console.png',
+      width: 1536, height: 1024, bytes: 2400888,
+      sha256: 'c90296e88c4ecbdceadfc581c75a4a56458cfa5f9236c47b1c558033df47c497',
+      alphaBounds: Object.freeze([12, 110, 1529, 928]), anchor: Object.freeze([770.5, 928])
+    }),
+    'care-bed-base': Object.freeze({
+      id: 'prop-medbay-table', path: '/assets/openai/sprites/alien-covenant-v015/prop-medbay-table.png',
+      width: 1536, height: 1024, bytes: 1619178,
+      sha256: 'af4940ea7ee371ffcbf22d0d48e9ae2600ad18254b9015e1429d78053b47cfd0',
+      alphaBounds: Object.freeze([71, 41, 1455, 993]), anchor: Object.freeze([763.0, 993])
+    }),
+    'care-bed': Object.freeze({
+      id: 'care-bed', path: '/assets/story/covenant-pass15/care-bed.png',
+      width: 1536, height: 1024, bytes: 1687043,
+      sha256: '34d1285b579af07b761844ff67934f5bf15c5db83790020e05521080a586876a',
+      alphaBounds: Object.freeze([69, 43, 1435, 991]), anchor: Object.freeze([752.0, 991])
+    }),
+  });
+  const CREW_PORTRAITS = Object.freeze({
+    'ankor-expedition': Object.freeze({
+      id: 'ankor', path: '/assets/story/covenant-pass15/ankor.png',
+      width: 1254, height: 1254, bytes: 2473466,
+      sha256: '15625baf9f690b94e96e8b441a3286d4bd95cfdc9e28d7f4ef5c134422486dee'
+    }),
+    'cole-expedition': Object.freeze({
+      id: 'cole', path: '/assets/story/covenant-pass15/cole.png',
+      width: 1254, height: 1254, bytes: 2726627,
+      sha256: '1735a0f97736ac4b7587fa5c45cf9c0040c36f35aaceb03c9b2ff7779be2e51f'
+    }),
+    'hallett-expedition': Object.freeze({
+      id: 'hallett', path: '/assets/story/covenant-pass15/hallett.png',
+      width: 1254, height: 1254, bytes: 2629190,
+      sha256: '68733fa1cbd3d7d77f2fe4a327f681f2dcefe58fe992d0d470deca29f38ea858'
+    }),
+    'ledward-expedition': Object.freeze({
+      id: 'ledward', path: '/assets/story/covenant-pass15/ledward.png',
+      width: 1254, height: 1254, bytes: 2493748,
+      sha256: 'e0d5eff20bc9dcfd2a084b49504be860d7ce1667131834c9952ecd43180816a2'
+    }),
+    'lope-landing': Object.freeze({
+      id: 'lope', path: '/assets/story/covenant-pass15/lope.png',
+      width: 1254, height: 1254, bytes: 2535888,
+      sha256: '21e9c13e3212872d297e3e862da7c17c338133cea2d8e6880da0777ce7bd0d7b'
+    }),
+    'rosenthal-expedition': Object.freeze({
+      id: 'rosenthal', path: '/assets/story/covenant-pass15/rosenthal.png',
+      width: 1254, height: 1254, bytes: 2478404,
+      sha256: '63bf26deba5d588c41f6821fbffdeaa527bfbeac9b2061f0a14718ce905fbd44'
+    }),
+  });
   const MANIFEST_URL = '/dlc/covenant/sprites-v011.json';
   const KINDS = new Set(['human', 'creature', 'weapon', 'prop', 'background']);
   const STATES = new Set(['idle', 'attack', 'walk', 'run', 'crawl', 'dead', 'armed']);
@@ -491,6 +588,17 @@
     return Object.freeze({ load, useManifest,
       entries: () => compiled.entries,
       entry: (kind, key, state = 'idle', room = null, time = 0, actorId = null) => compiled.resolve(kind, key, state, room, time, actorId),
+      station: (room, prop, active) => {
+        const site = STATIONS[prop?.id];
+        if (status !== 'ready' || !site || site.room !== room || prop.solid !== false ||
+            prop.kind !== site.kind || prop.x !== site.x || prop.z !== site.z ||
+            prop.w !== site.w || prop.h !== site.h) return null;
+        // On an unavailable image retain the native drawing, never the other
+        // state. This also avoids stale indicators on chapter replay.
+        const entry = STATION_ART[site.image + (active ? '' : '-base')];
+        const image = imageFor(entry);
+        return image ? { entry, image } : null;
+      },
       fauna: (actorId, kind, room, moving, phase) => {
         const allowed = FAUNA[actorId];
         if (status !== 'ready' || !Array.isArray(allowed) || kind !== allowed[0]
@@ -533,7 +641,7 @@
         images: [...images].map(([id, value]) => ({ id, status: value.status })) }) });
   }
   const api = Object.freeze({ ASSET_ROOT, ASSET_ROOT_V012, ASSET_ROOT_V013, ASSET_ROOT_V014, ASSET_ROOT_V015, ASSET_ROOT_V016, ASSET_ROOT_V017, WALK_ROOMS, NPC_WALK_SCOPES,
-    FAUNA_SHEETS, IRIS_PLATES, MOTION_SHEETS, MANIFEST_URL, compileManifest, createRegistry });
+    STATIONS, STATION_ART, CREW_PORTRAITS, FAUNA_SHEETS, IRIS_PLATES, MOTION_SHEETS, MANIFEST_URL, compileManifest, createRegistry });
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.CovenantSpriteRegistryV011 = api;

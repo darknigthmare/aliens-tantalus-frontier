@@ -1,0 +1,385 @@
+{
+  "schema": "covenant-pass15-v1",
+  "date": "2026-12-14",
+  "base": "01a642cd8296fdb555ad423077921cc8fed1d742",
+  "canonExact": false,
+  "verified1to1": false,
+  "postGenerationPixelEditing": false,
+  "generator": "image_gen",
+  "scope": {
+    "rooms": 6,
+    "placements": 8,
+    "nativeActions": 7,
+    "portraits": 6,
+    "limits": [
+      "Les quatre variantes actives affichent les actions consignées. Le journal et les collisions conservent leur fonctionnement.",
+      "Les portraits adaptés des six images V011 illustrent le dialogue et le dossier après un échange. Les six cycles de marche en dossier ne remplacent pas les patrouilles en salle.",
+      "Le contrôle de reprise utilise un export puis un import. La revue visuelle par rapport aux références reste ouverte."
+    ]
+  },
+  "assets": [
+    {
+      "id": "ankor",
+      "path": "assets/story/covenant-pass15/ankor.png",
+      "sha256": "15625baf9f690b94e96e8b441a3286d4bd95cfdc9e28d7f4ef5c134422486dee",
+      "bytes": 2473466,
+      "width": 1254,
+      "height": 1254,
+      "label": "Portrait · Ankor",
+      "kind": "portrait",
+      "source": "assets/openai/sprites/alien-covenant-v011/ankor.png",
+      "sourceSha256": "accb60303b6c78e8bc47624c8396c273ea0b4e7c8a3e57d006078f54e06b2caa",
+      "consumer": "ankor-expedition"
+    },
+    {
+      "id": "cole",
+      "path": "assets/story/covenant-pass15/cole.png",
+      "sha256": "1735a0f97736ac4b7587fa5c45cf9c0040c36f35aaceb03c9b2ff7779be2e51f",
+      "bytes": 2726627,
+      "width": 1254,
+      "height": 1254,
+      "label": "Portrait · Cole",
+      "kind": "portrait",
+      "source": "assets/openai/sprites/alien-covenant-v011/cole.png",
+      "sourceSha256": "d480556468ad43211af110dd9fa72f5e722f2cc1b1cb43851dee517e67e934ba",
+      "consumer": "cole-expedition"
+    },
+    {
+      "id": "hallett",
+      "path": "assets/story/covenant-pass15/hallett.png",
+      "sha256": "68733fa1cbd3d7d77f2fe4a327f681f2dcefe58fe992d0d470deca29f38ea858",
+      "bytes": 2629190,
+      "width": 1254,
+      "height": 1254,
+      "label": "Portrait · Hallett",
+      "kind": "portrait",
+      "source": "assets/openai/sprites/alien-covenant-v011/hallett.png",
+      "sourceSha256": "925a129b06b191c14c16104f6c6690340b6dd6eff092d1ef7c5108589addec34",
+      "consumer": "hallett-expedition"
+    },
+    {
+      "id": "ledward",
+      "path": "assets/story/covenant-pass15/ledward.png",
+      "sha256": "e0d5eff20bc9dcfd2a084b49504be860d7ce1667131834c9952ecd43180816a2",
+      "bytes": 2493748,
+      "width": 1254,
+      "height": 1254,
+      "label": "Portrait · Ledward",
+      "kind": "portrait",
+      "source": "assets/openai/sprites/alien-covenant-v011/ledward.png",
+      "sourceSha256": "1fee22ec40b39e1da4f5d275e3503484494df465bc82c015a4fbe99938aaf161",
+      "consumer": "ledward-expedition"
+    },
+    {
+      "id": "lope",
+      "path": "assets/story/covenant-pass15/lope.png",
+      "sha256": "21e9c13e3212872d297e3e862da7c17c338133cea2d8e6880da0777ce7bd0d7b",
+      "bytes": 2535888,
+      "width": 1254,
+      "height": 1254,
+      "label": "Portrait · Lope",
+      "kind": "portrait",
+      "source": "assets/openai/sprites/alien-covenant-v011/lope.png",
+      "sourceSha256": "0abd03ce52373e1fd8aa008243fe7a8706b94b077751b59964abc02480e8cd9a",
+      "consumer": "lope-landing"
+    },
+    {
+      "id": "rosenthal",
+      "path": "assets/story/covenant-pass15/rosenthal.png",
+      "sha256": "63bf26deba5d588c41f6821fbffdeaa527bfbeac9b2061f0a14718ce905fbd44",
+      "bytes": 2478404,
+      "width": 1254,
+      "height": 1254,
+      "label": "Portrait · Rosenthal",
+      "kind": "portrait",
+      "source": "assets/openai/sprites/alien-covenant-v011/rosenthal.png",
+      "sourceSha256": "c5968863303be61ad9cfaba51d0f3a717547dab8b09ab6bc21326a743e4f8901",
+      "consumer": "rosenthal-expedition"
+    },
+    {
+      "id": "bridge-station",
+      "path": "assets/story/covenant-pass15/bridge-station.png",
+      "sha256": "652be9ff1817a9d9b725bfff2e18af8b55e6ab269adbcd8550428050661d7ed5",
+      "bytes": 2566862,
+      "width": 1536,
+      "height": 1024,
+      "alphaBounds": [
+        12,
+        74,
+        1521,
+        960
+      ],
+      "anchor": [
+        766.5,
+        960
+      ],
+      "label": "Analyse de la transmission",
+      "kind": "station",
+      "source": "assets/openai/sprites/alien-covenant-v015/prop-console-covenant-bridge.png",
+      "sourceSha256": "2658b50c49273fc947eb6886feb6876d76f935bf262952daa10a807d1c15e84d",
+      "consumer": null
+    },
+    {
+      "id": "descent-table",
+      "path": "assets/story/covenant-pass15/descent-table.png",
+      "sha256": "02f1dbba7e563a5bebbdec10d0d92d25022e09b0da07f3183e83bbe9ef32f921",
+      "bytes": 2684653,
+      "width": 1536,
+      "height": 1024,
+      "alphaBounds": [
+        37,
+        85,
+        1487,
+        966
+      ],
+      "anchor": [
+        762.0,
+        966
+      ],
+      "label": "Point de descente",
+      "kind": "station",
+      "source": "assets/openai/sprites/alien-covenant-v015/prop-holotable-covenant-bridge.png",
+      "sourceSha256": "e5dee7cebc33fe1418f7bc045d48b98b3e1dd4ae65f0d1cc50912ccf6d81dd71",
+      "consumer": null
+    },
+    {
+      "id": "pilot-console",
+      "path": "assets/story/covenant-pass15/pilot-console.png",
+      "sha256": "c90296e88c4ecbdceadfc581c75a4a56458cfa5f9236c47b1c558033df47c497",
+      "bytes": 2400888,
+      "width": 1536,
+      "height": 1024,
+      "alphaBounds": [
+        12,
+        110,
+        1529,
+        928
+      ],
+      "anchor": [
+        770.5,
+        928
+      ],
+      "label": "Navigation de la navette",
+      "kind": "station",
+      "source": "assets/openai/sprites/alien-covenant-v015/prop-console-lander-main.png",
+      "sourceSha256": "febd03250f501a6e8875f5b585c8408ffc9a4c6f4ab883b9f0592530582e955d",
+      "consumer": null
+    },
+    {
+      "id": "care-bed",
+      "path": "assets/story/covenant-pass15/care-bed.png",
+      "sha256": "34d1285b579af07b761844ff67934f5bf15c5db83790020e05521080a586876a",
+      "bytes": 1687043,
+      "width": 1536,
+      "height": 1024,
+      "alphaBounds": [
+        69,
+        43,
+        1435,
+        991
+      ],
+      "anchor": [
+        752.0,
+        991
+      ],
+      "label": "Lit médical",
+      "kind": "station",
+      "source": "assets/openai/sprites/alien-covenant-v015/prop-medbay-table.png",
+      "sourceSha256": "af4940ea7ee371ffcbf22d0d48e9ae2600ad18254b9015e1429d78053b47cfd0",
+      "consumer": null
+    }
+  ],
+  "originals": [
+    {
+      "id": "prop-console-covenant-bridge",
+      "path": "assets/openai/sprites/alien-covenant-v015/prop-console-covenant-bridge.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2331264,
+      "sha256": "2658b50c49273fc947eb6886feb6876d76f935bf262952daa10a807d1c15e84d",
+      "alphaBounds": [
+        12,
+        92,
+        1524,
+        963
+      ],
+      "anchor": [
+        768,
+        963
+      ]
+    },
+    {
+      "id": "prop-holotable-covenant-bridge",
+      "path": "assets/openai/sprites/alien-covenant-v015/prop-holotable-covenant-bridge.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2460007,
+      "sha256": "e5dee7cebc33fe1418f7bc045d48b98b3e1dd4ae65f0d1cc50912ccf6d81dd71",
+      "alphaBounds": [
+        33,
+        86,
+        1485,
+        965
+      ],
+      "anchor": [
+        759,
+        965
+      ]
+    },
+    {
+      "id": "prop-console-lander-main",
+      "path": "assets/openai/sprites/alien-covenant-v015/prop-console-lander-main.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2228274,
+      "sha256": "febd03250f501a6e8875f5b585c8408ffc9a4c6f4ab883b9f0592530582e955d",
+      "alphaBounds": [
+        16,
+        117,
+        1529,
+        927
+      ],
+      "anchor": [
+        772.5,
+        927
+      ]
+    },
+    {
+      "id": "prop-medbay-table",
+      "path": "assets/openai/sprites/alien-covenant-v015/prop-medbay-table.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1619178,
+      "sha256": "af4940ea7ee371ffcbf22d0d48e9ae2600ad18254b9015e1429d78053b47cfd0",
+      "alphaBounds": [
+        71,
+        41,
+        1455,
+        993
+      ],
+      "anchor": [
+        763,
+        993
+      ]
+    }
+  ],
+  "stations": {
+    "bridge-p0": {
+      "room": "bridge",
+      "kind": "console",
+      "x": 740,
+      "z": 0.28,
+      "w": 140,
+      "h": 100,
+      "image": "bridge-station",
+      "action": "bridge-a1"
+    },
+    "bridge-p2": {
+      "room": "bridge",
+      "kind": "console",
+      "x": 1490,
+      "z": 0.62,
+      "w": 150,
+      "h": 105,
+      "image": "descent-table",
+      "action": "bridge-a2"
+    },
+    "landercockpit-f10-1": {
+      "room": "landercockpit",
+      "kind": "console",
+      "x": 1090,
+      "z": 0.08,
+      "w": 230,
+      "h": 105,
+      "image": "pilot-console",
+      "action": "landercockpit-a1"
+    },
+    "cryo-p4": {
+      "room": "cryo",
+      "kind": "medical",
+      "x": 1180,
+      "z": 0.1,
+      "w": 180,
+      "h": 65,
+      "image": "care-bed",
+      "action": "cryo-a2"
+    },
+    "medlander-p0": {
+      "room": "medlander",
+      "kind": "medical",
+      "x": 440,
+      "z": 0.1,
+      "w": 210,
+      "h": 90,
+      "image": "care-bed",
+      "action": "medlander-a1"
+    },
+    "infirmary-p0": {
+      "room": "infirmary",
+      "kind": "medical",
+      "x": 530,
+      "z": 0.1,
+      "w": 210,
+      "h": 90,
+      "image": "care-bed",
+      "action": "infirmary-a1"
+    },
+    "infirmary-p1": {
+      "room": "infirmary",
+      "kind": "medical",
+      "x": 910,
+      "z": 0.1,
+      "w": 210,
+      "h": 90,
+      "image": "care-bed",
+      "action": "infirmary-a1"
+    },
+    "landermed-f10-0": {
+      "room": "landermed",
+      "kind": "medical",
+      "x": 910,
+      "z": 0.13,
+      "w": 260,
+      "h": 80,
+      "image": "care-bed",
+      "action": "landermed-a1"
+    }
+  },
+  "contacts": {
+    "ankor-expedition": "ankor",
+    "cole-expedition": "cole",
+    "hallett-expedition": "hallett",
+    "ledward-expedition": "ledward",
+    "lope-landing": "lope",
+    "rosenthal-expedition": "rosenthal"
+  },
+  "sources": {
+    "scripts/verify-covenant-crew-pass15.mjs": "91769f406b025f7f444a92ac5f54027b9dc5a8943eb792c746bcbfb891e0309a",
+    "scripts/qa-covenant-crew-pass15.py": "b612f5fe21fe85e33232cb0bcad2a18131611c3359395041333a52e1da1765a1",
+    "scripts/build-covenant-v011.mjs": "02f36c223e12039fbc6776c2625c4cc4f8f6a71393549699a191b61ff573eb1c",
+    "scripts/public-covenant-admissions-v011.mjs": "62b2008be8acc2692b80deb01b3a924e29ffddaece7e7b52e6885e31a4e78cb7",
+    "scripts/public-covenant-crew-pass15.mjs": "d22611ff1fbda17fe52565561934b3f16fcf843d2054b6ebb3e43fdd05895702",
+    "scripts/verify-covenant-integration-v011.mjs": "042fc16f60616e0b0531559a3bd7171153a877ac6f1a98ec78ff89c0f99747bd",
+    "modules/covenant/dlc/covenant/sprite-art-v011.js": "abfeaa8730b747b0c370343b479dd2539c40fe503957c80a18d56d44dc31d5c3",
+    "modules/covenant/dlc/covenant/sprite-registry-v011.js": "55d970bbee362240cc5b290d9c4ce5c3c6d6773e17ecb338a2235bdd8cd60c27",
+    "dlc/covenant/index.html": "f7d92680f51c15b600b597122f3286fb045367a82631e181deb248adeda87c49"
+  },
+  "validation": {
+    "nodePass": 122,
+    "nodeCommand": "node --test scripts/verify-covenant-crew-pass15.mjs scripts/verify-covenant-fauna-pass14.mjs modules/covenant/qa/sprite-v011.test.cjs scripts/verify-covenant-cycles-pass13.mjs scripts/verify-covenant-integration-v011.mjs",
+    "browserChecks": 88,
+    "chromium": "154.0.8037.57",
+    "stationChecks": 64,
+    "contactChecks": 24,
+    "fixture": "Covenant PASS15. Room loading, preceding action records and proximity are\nprepared. tryAction and the dialogue controls drive the actual transitions.\nNo contacts or voice entries are injected. A second run blocks the artwork.",
+    "formats": [
+      "1366x768",
+      "844x390"
+    ],
+    "modes": [
+      "normal",
+      "images bloquées"
+    ],
+    "command": "python -B scripts/qa-covenant-crew-pass15.py --output /tmp/covenant-pass15"
+  }
+}

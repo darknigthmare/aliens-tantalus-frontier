@@ -52,7 +52,7 @@ export function playerAppearancePanelHtmlV126(save, { owner = 'player', facing =
   const model = playerAppearanceUiModelV126(save, owner);
   const modes = getPlayerAppearancePreviewModesV128(weaponDescriptor);
   const selectedAnimation = normalizePlayerAppearancePreviewAnimationV128(animation, weaponDescriptor);
-  const isTantalus = preset => ['tantalus-pass11', 'tantalus-pass13', 'tantalus-pass14'].includes(preset.collection);
+  const isTantalus = preset => ['tantalus-pass11', 'tantalus-pass13', 'tantalus-pass14', 'tantalus-pass15'].includes(preset.collection);
   const originals = model.presets.filter(isTantalus);
   const references = model.presets.filter(preset => !isTantalus(preset));
   const presetButtons = presets => presets.map(preset => `<button type="button" class="button appearance-preset-v129 ${preset.selected ? '' : 'ghost'}" data-appearance-owner-v126="${model.owner}" data-appearance-preset-v129="${preset.id}" aria-pressed="${preset.selected}"${model.locked ? ' disabled' : ''}><strong>${escapeHtml(preset.name)}</strong><span>${escapeHtml(preset.description)}</span></button>`).join('');

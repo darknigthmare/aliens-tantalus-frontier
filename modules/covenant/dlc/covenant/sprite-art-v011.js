@@ -35,6 +35,7 @@
   class CovenantSpriteRenderer extends Parent {
     constructor(canvas, engine) {
       super(canvas, engine);
+      installExpeditionRecords(engine);
       this.faunaObservers = new WeakMap();
       this.spriteRegistry = root.CovenantSpritesV011;
       this.spriteDrawsV011 = { human: 0, creature: 0, weapon: 0, prop: 0, background: 0 };
@@ -225,6 +226,23 @@
       }
       if (o.renderSuppressedByExit && E.room.exits.some(e => e.id === o.renderSuppressedByExit)) return;
       if (o.renderSuppressedBy && E.room.props.some(p => p.id === o.renderSuppressedBy)) return;
+      // The eight furnishings are non-solid set dressing. Select their lights
+      // from the native action journal, including when returning to a room.
+      const station = root.CovenantSpriteRegistryV011?.STATIONS?.[o.id];
+      if (station && this.spriteRegistry?.station) {
+        const plate = this.spriteRegistry.station(E.room.id, o, E.done(station.action));
+        if (plate) {
+          const p = this.propPoint(o);
+          if (p.x < -o.w || p.x > this.W + o.w) return;
+          const [l, t, r, b] = plate.entry.alphaBounds;
+          const height = Math.min(o.h, (b - t) * o.w / (r - l));
+          this.ellipse(p.x, p.y + p.s, (r - l) * height / (b - t) * .46 * p.s, 4 * p.s, '#06101580');
+          this.c.save(); this.c.translate(p.x, p.y); this.c.scale(p.s, p.s);
+          this.drawPose(plate, height);
+          this.c.restore(); this.spriteDrawsV011.prop++;
+          return;
+        }
+      }
       if (LIVE_PROPS.has(o.kind)
         || o.kind === 'terraformer' && (E.state.sequence?.kind === 'airlock' || E.done('cargo-a3'))
         || o.kind === 'lander' && E.room.id === 'burning') return super.prop(o);
@@ -267,7 +285,23 @@
   function selectedEntry() {
     return root.document.querySelector('#codexList button.active[data-entry]');
   }
-  function installExpeditionRecords() {
+  // Conversations already carry the actor ID. Avoid guessing identities
+  // by displayed names, which may be shared or translated.
+  function contactPortrait(host, id, stillVisible) {
+    const art = root.CovenantSpriteRegistryV011?.CREW_PORTRAITS?.[id];
+    if (!art || !host) return;
+    const image = new root.Image();
+    image.className = 'contact-portrait';
+    image.alt = ''; // The adjacent heading identifies the speaker.
+    image.decoding = 'async';
+    image.onload = () => {
+      if (image.naturalWidth === art.width && image.naturalHeight === art.height &&
+          host.isConnected && stillVisible() && !host.querySelector('.contact-portrait'))
+        host.prepend(image);
+    };
+    image.src = art.path;
+  }
+  function installExpeditionRecords(engine) {
     const document = root.document, panel = document?.getElementById?.('panel');
     const body = document?.getElementById?.('panelBody');
     if (!panel || !body || !root.MutationObserver) return;
@@ -288,11 +322,26 @@
 .bay-record output{color:var(--warm);font-weight:bold}
 @media(max-width:540px){.bay-record figure{width:100%;max-width:190px}.bay-record{justify-content:center}}
 `;
+    style.textContent += `
+.contact-portrait{display:block;aspect-ratio:1/1;object-fit:cover;border-radius:3px;border:1px solid #93aa9366}
+.speaker-plate .contact-portrait{width:min(100%,206px);margin:0 auto 16px}
+.expedition-record .contact-portrait{width:min(25%,128px)}
+@media(max-width:800px),(max-height:520px){
+  .speaker-plate .contact-portrait{float:left;width:78px;margin:0 14px 6px 0}
+  .speaker-plate{display:flow-root}
+}
+`;
     document.head.append(style);
     // Only react to rebuilding the page or its selected article. Updating
     // the frame counter must never start another image request.
     new root.MutationObserver(changes => {
       if (!changes.some(change => change.target === body || change.target.id === 'codexRead')) return;
+      const speaker = body.querySelector('.dialogue-scene .speaker-plate');
+      if (panel.open && speaker && engine.conversation) {
+        const id = engine.conversation;
+        contactPortrait(speaker, id, () => panel.open && engine.conversation === id);
+        return;
+      }
       const button = selectedEntry();
       if (!button || !panel.open || !document.getElementById('codexRead')) return;
       if (document.querySelector('#codexRead .expedition-record')) return;
@@ -300,7 +349,7 @@
       expeditionRecord(panel, { button, id: button.dataset.entry, title: button.textContent });
     }).observe(body, { childList: true, subtree: true });
   }
-  // The recovered voice entry is the only way to expose an expedition portrait.
+  // A recovered voice entry also exposes the archived expedition walk.
   // Frame selection and playback are local to the panel, never persisted.
   function expeditionRecord(panel, chosen) {
     const profile = {
@@ -349,6 +398,7 @@
       step.onclick = () => { pause(); next(); };
       host.querySelector('.expedition-record')?.remove();
       host.append(box);
+      contactPortrait(box, chosen.id.slice(6), current);
       paint();
     };
     image.decoding = 'async';
@@ -396,7 +446,6 @@
       host.append(record);
     });
   }
-  installExpeditionRecords();
   root.CovenantRenderer = CovenantSpriteRenderer;
   root.CovenantSpriteRendererV011 = CovenantSpriteRenderer;
 })(globalThis);

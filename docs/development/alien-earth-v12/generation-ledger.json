@@ -2437,6 +2437,82 @@
       "height": 724,
       "sourcePixelsModifiedAfterGeneration": false,
       "path": "modules/alien-earth/v12/assets/raster-v12/cycle-tick-right.png"
+    },
+    {
+      "id": "earth-day",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Produce an original Earth DAY planetary texture atlas for a science fiction game navigation panel, 2:1 landscape equirectangular plate carrée projection, full global Earth satellite albedo map with realistic bathymetry and color. NORTH UP. Left and right edges in the Pacific, Americas on the left, Europe and Africa at center and East Asia and Australia on the right. Antarctica along full bottom. Realistic subtle cloud cover, strongly readable turquoise shelf waters, dusty gold deserts, cool green temperate forests, snow-capped ridges, tropical Pacific storms. Crisp detailed satellite artwork, dark jade-blue ocean. Full bleed texture, flat rectangular world map filling every pixel, no borders. No perspective or globe silhouette, no shadows, no space, no graphic overlay, no text, no coordinates, no labels or symbols.",
+      "transparentBackground": false,
+      "promptRecordState": "exact",
+      "promptSummary": "Vue de jour de la Terre, interprétation graphique pour la navigation.",
+      "refs": [],
+      "referenceRole": "Carte artistique originale. Les littoraux et les nuages varient entre le jour et la nuit. Géographie approximative.",
+      "sha256": "dda671295f33ef30bd06baed28f955213bf5f6f2be1b02b6e84c69d58cf8f7d3",
+      "bytes": 3566317,
+      "width": 1774,
+      "height": 887,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/earth-day.png"
+    },
+    {
+      "id": "earth-night",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Original orbital night lights texture of planet Earth for an exploration videogame. Wide rectangular 2:1 equirectangular projection, flat world map. Full bleed, no margins or map border, Pacific on both edges, Europe/Africa in center, Americas to left, Asia and Australia to right. Antarctica along entire bottom. North up. Ocean dark blue-black, faint moonlit coasts, diffuse cloud fronts, a few muted teal aurora bands along polar edges. Fine strings of warm golden pinpoints visible in coastal conurbations, eastern United States, European low countries, Nile corridor, Southeast Asia and Japan. Soft cold blue moonshine makes the ocean and land shapes readable. Hand painted orbital telemetry for a retro-futuristic game, detailed and atmospheric. No outlines or borders, NO graphics or overlays, NO text or symbols, no space, no globe, no background outside the map.",
+      "transparentBackground": false,
+      "promptRecordState": "exact",
+      "promptSummary": "Éclairage nocturne de la Terre, interprétation graphique pour la liaison du bord.",
+      "refs": [],
+      "referenceRole": "Carte artistique originale. Les littoraux et les nuages varient entre le jour et la nuit. Géographie approximative.",
+      "sha256": "89d8cb7fb908f54118c1bffd739ff3f8b68771ee74fddec02ae2927db39780de",
+      "bytes": 2642726,
+      "width": 1774,
+      "height": 887,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/earth-night.png"
+    },
+    {
+      "id": "vehicle-ambulance",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Adapt ONLY the orange municipal ambulance in this supplied project artwork. Produce one vehicle cutout sprite of the same short angular orange utility van in full side profile pointing right, ivory single beltline, rain beading, two dark long side windows, sloping windscreen, dual old roof beacons, two wheels fully visible from this side, black bumpers. Match proportions, patina, paint and soft amber reflections in the supplied scene. Realistic hand-painted sprite for a side-scrolling game. Transparent background, no ground shadow, no backdrop, no text, no symbols, no logos, no people. Vehicle entirely inside a wide 2:1 canvas, 6 percent transparent margin around all edges.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Profil droit de l’ambulance orange dans le poste de triage.",
+      "refs": [
+        "earth-pass15-room-r35"
+      ],
+      "referenceRole": "Étude inspirée du panorama du jeu. Face opposée et proportions exactes non documentées.",
+      "sha256": "b7c8e7c0b67295e2c8c4eed14b314bb2159195d0a326d2beaee97757c04dc4a2",
+      "bytes": 2026446,
+      "width": 1774,
+      "height": 887,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/vehicle-ambulance.png"
+    },
+    {
+      "id": "vehicle-launch",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Adapt ONLY the weathered civilian passenger launch at the pier in this supplied project panorama. A single full-height cutout vehicle sprite of that same long flat-deck orange and ivory cabin boat, in strict right facing side profile. Sharp weathered hand-painted game art. Match its squared aft roof, railings, five side windows, low angled wheelhouse, fine radio antennae and chipped cream painted cabin. Finish drawing the hull concealed below the quay, with dark waterline and complete marine hull taper. Transparent background, entire silhouette floating in isolation, no shadow, no terrain, no water, no quay, no text or logo, no people. A wide 2:1 canvas, comfortable clear margin on every side, no clipped mast.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Profil droit de la vedette côtière. Les parties cachées sous le quai sont reconstituées.",
+      "refs": [
+        "earth-pass15-room-r28"
+      ],
+      "referenceRole": "Étude inspirée du panorama du jeu. Face opposée et proportions exactes non documentées.",
+      "sha256": "88a75aed34b6e02d9165b72289e3721499de6ee72796c3384e9b24a4e61f17a6",
+      "bytes": 1390517,
+      "width": 1774,
+      "height": 887,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/vehicle-launch.png"
     }
   ],
   "pass8CandidatePolicy": "Two earlier orchid outputs and seven stopped Daniels phase outputs stay outside production; no image duplication counted as a new original. Transparent-corner RGB on tool previews is not proof of opaque haze; real Canvas alpha is measured separately."

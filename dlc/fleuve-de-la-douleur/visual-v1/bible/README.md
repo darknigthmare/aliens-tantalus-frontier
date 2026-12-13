@@ -7,6 +7,14 @@
 - [Notes éditoriales](EDITORIAL_NOTES.json) : compléments sourcés et distinctions de continuité.
 - [Registre des illustrations](PRODUCTION_ASSETS.json) : images de production réservées à la bible, avec fichiers, références, interprétations et provenance de génération.
 
+## PASS15 du 14 décembre 2026 — les cycles de marche
+
+Dans le [lecteur](BIBLE_FLEUVE_DOULEUR.html), le filtre **Cycle de marche** réunit Anne, Newt, Brackett et Paris. La rubrique « walkCycle » du JSON conserve les quatre identifiants dans l’ordre de lecture, la limite de phase de la tenue de Newt et les restrictions de parcours. La [galerie](../GALLERY.html) présente chaque PNG entier, dont la nouvelle [pose basse d’Anne](../assets/anne-crouch-right.png).
+
+**17 nouvelles poses** portent le registre à **160 sprites**. Les quatre personnages disposaient déjà d’une silhouette. Le nombre de fiches illustrées reste donc de **268 sur 279**. Les 97 illustrations documentaires et les 47 fonds sont inchangés.
+
+Les quatre références proviennent des silhouettes debout du projet. Pour chaque pose, le [journal de génération](../GENERATION_LOG.json) conserve la référence, ses empreintes, les dimensions, les limites alpha et le point d’appui. Les variations de mains, de visage et de tissu restent à comparer. Le miroir gauche et les poses intermédiaires ne certifient aucune fidélité 1:1.
+
 ## PASS14 du 13 décembre 2026 — les quatorze portraits
 
 **268 des 279 fiches** possèdent une image de leur sujet. Les 11 fiches sans visuel dédié relèvent de l’armement ou de son rangement. Le [registre](PRODUCTION_ASSETS.json) réunit 97 études, dont 7 nouvelles planches de deux portraits, soit 19 151 285 octets supplémentaires. Le [menu](../JOUER.html) affiche chaque moitié séparément à partir de sept copies identiques aux originaux. Les 143 sprites et les 47 fonds restent distincts.

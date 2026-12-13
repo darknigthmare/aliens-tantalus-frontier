@@ -16,13 +16,15 @@
     "creatureProfiles": 8,
     "gameplayEquipmentEntries": 21,
     "visualEquipmentReferenceRows": 13,
-    "generatedImages": 134,
+    "generatedImages": 138,
     "completeRoomRasterBackgrounds": 70,
     "archivePortraits": 20,
     "organismGuidePlates": 8,
     "creatureAnimationSheets": 18,
     "creatureAnimationFrames": 72,
-    "animatedCreatureFamilies": 8
+    "animatedCreatureFamilies": 8,
+    "vehicleExteriorSprites": 2,
+    "planetTextures": 2
   },
   "chapters": [
     {
@@ -13789,6 +13791,38 @@
       "useSurface": "world-and-codex",
       "scope": "Marche des deux côtés dans onze rencontres dont les conduits R50, R51, R54 et R55.",
       "animationFrames": 4
+    },
+    {
+      "id": "earth-day",
+      "path": "modules/alien-earth/v12/assets/raster-v12/earth-day.png",
+      "kind": "planet",
+      "useSurface": "atlas",
+      "scope": "Vue de jour de la Terre, interprétation graphique pour la navigation.",
+      "room": "R59"
+    },
+    {
+      "id": "earth-night",
+      "path": "modules/alien-earth/v12/assets/raster-v12/earth-night.png",
+      "kind": "planet",
+      "useSurface": "atlas",
+      "scope": "Éclairage nocturne de la Terre, interprétation graphique pour la liaison du bord.",
+      "room": "R61"
+    },
+    {
+      "id": "vehicle-ambulance",
+      "path": "modules/alien-earth/v12/assets/raster-v12/vehicle-ambulance.png",
+      "kind": "vehicle",
+      "useSurface": "atlas",
+      "scope": "Profil droit de l’ambulance orange dans le poste de triage.",
+      "room": "R35"
+    },
+    {
+      "id": "vehicle-launch",
+      "path": "modules/alien-earth/v12/assets/raster-v12/vehicle-launch.png",
+      "kind": "vehicle",
+      "useSurface": "atlas",
+      "scope": "Profil droit de la vedette côtière. Les parties cachées sous le quai sont reconstituées.",
+      "room": "R28"
     }
   ],
   "sourcesAsRecordedInV11": [
@@ -14147,8 +14181,8 @@
     "gameWorldUseMissingForGeneratedCharacters": [],
     "roomMetricBlueprints": "not obtained",
     "completeRoomRasterBackgrounds": 70,
-    "vehicleExteriorSprites": 0,
-    "planetTextures": 0,
+    "vehicleExteriorSprites": "Deux profils civils disponibles. Autres angles, déplacements et totalité des véhicules à documenter.",
+    "planetTextures": "Deux vues de la Terre disponibles. Correspondance géographique et raccord des deux cartes à contrôler.",
     "sourceV11KnownGaps": [
       "Plans métriques complets et positions exactes de toutes les portes/corridors des décors de tournage.",
       "Inventaire image par image de toutes les pièces secondaires des huit épisodes, y compris sanitaires, zones de service et variantes de corridors.",
@@ -14542,5 +14576,17 @@
       "fly": "Gonflement et retour à la pose de repos dans les huit rencontres."
     },
     "manualCodexSheets": 18
+  },
+  "pass15_20261214": {
+    "newOriginalPngs": 4,
+    "atlasRooms": {
+      "earth-day": "R59",
+      "earth-night": "R61",
+      "vehicle-ambulance": "R35",
+      "vehicle-launch": "R28"
+    },
+    "existingMechanicsChanged": false,
+    "schemaChanged": false,
+    "screenExact": false
   }
 }

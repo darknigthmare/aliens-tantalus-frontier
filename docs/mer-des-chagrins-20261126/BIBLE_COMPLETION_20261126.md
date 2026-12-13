@@ -1,6 +1,6 @@
 # La Mer des Chagrins — bible de complétion des huit domaines
 
-**Édition visuelle 0.10.12 du 13 décembre 2026.** La carte propose un carnet de voyage et des raccourcis vers les réserves et l’objectif. Les dossiers, la console d’escorte et les commandes de cloison suivent les états de la partie. [Consulter le bilan](#edition-01012).
+**Édition visuelle 0.10.13 du 14 décembre 2026.** La carte aide à rejoindre les personnes présentes dans la salle. Onze poses illustrent les conversations dans le décor et dans la fenêtre de dialogue. [Consulter le bilan](#edition-01013).
 
 **Référence : édition visuelle 0.10.2, PR #58, commit `ff6d538b32f9eb8946f2d296df1b790bf479eef9`.** Ce complément recense les définitions et les images réellement présentes à ce checkpoint, puis détaille le travail restant pour personnages, lieux, armes, props, véhicules, vaisseaux, terrain et planètes. Le roman intégral n’a pas été confronté : le recensement de toutes ses omissions et la fidélité globale 1:1 restent ouverts.
 
@@ -23,6 +23,30 @@ La [version structurée](BIBLE_COMPLETION_20261126.json) conserve les placements
 | Fiches de production | 239 | 29 personnages/variantes, 50 lieux, 7 armes, 119 props, 5 véhicules, 5 vaisseaux, 22 terrains et 2 planètes. |
 
 Le manifeste de référence déclare 117 raccordements de monde et quatre images d’interface. Cela ne signifie pas 117 sprites observés dans chaque parcours : Silas, Muller, Dave et Pritchett ont un portrait mais aucun placement `room.cast` dans les 50 salles. Les mesures de rendu restent celles du reçu qui les a réellement observées.
+
+<a id="edition-01013"></a>
+
+## Édition 0.10.13 du 14 décembre 2026
+
+### Rejoindre un interlocuteur
+
+Dans la **Carte**, ouvrez la rubrique **Parler dans cette salle**. Sélectionnez une personne, fermez la carte et suivez les points dorés. Le trajet utilise les passages praticables calculés par le jeu. Appuyez sur la commande d’interaction à proximité. Votre repère de voyage revient après le dialogue. Pour abandonner le guidage, sélectionnez de nouveau la même personne.
+
+Sur le terrain et dans la fenêtre de dialogue, la pose change pendant la réplique. La personne reprend ensuite sa posture initiale. Les onze [images de dialogue](GENERATION_0_10_13.json) partent des portraits en pied du projet. Chaque fichier conserve ses octets de sortie du générateur. Les costumes et les gestes sont des interprétations. Il s’agit de poses clés, sans animation intermédiaire ni synchronisation labiale.
+
+| Rencontres | Salles | Portée |
+| --- | --- | --- |
+| Rand, Bronson, Badejo | s01 et s02 | La sélection distingue les deux interlocuteurs qui se trouvent ensemble dans la deuxième salle. |
+| Équipes médicales | s03 et s06 | Le médecin du Carlyle montre son dossier. L’autre équipe conserve son propre costume et sa propre gestuelle. |
+| Harriman, Rollins, Cherbourg | s04, s08, s38 et s39 | Le retour de Rollins réutilise son modèle et suit la réplique locale. |
+| Adams, Elway | s09, s10 et s12 | Les poses de dialogue s’appliquent aux rencontres avant transport. Les mouvements des brancards, les haltes et l’arrimage restent à animer. |
+| Cho | s16 | Cho porte sa radio à la bouche pour demander un signalement. Ce geste conserve les règles de communication et les réserves du jeu. |
+
+### Vérification et registre
+
+Le [test des dialogues](../../scripts/verify-mer-dialogues-pass15-20261214.mjs) parcourt les 50 salles et les 33 objectifs dans chaque mode. Il restaure les points de départ, marche jusqu’aux personnes et vérifie les répliques. Le [reçu Chromium](VALIDATION_0_10_13.json) porte sur 26 reprises locales, soit les 13 rencontres en hybride puis en classique. Il documente la sélection et son annulation, le dessin effectif de la pose, sa présence dans la fenêtre et le retour au repos. Les sauvegardes sont identiques avant et après chaque dialogue. La partie continue dans le navigateur reste à vérifier.
+
+Le manifeste réunit **210 PNG** dont les 199 de l’édition précédente. Les onze nouveaux fichiers totalisent 18 573 014 octets. Le registre des 576 travaux compte **473 résolus dans leur périmètre**, **18 partiels** et **85 ouverts**. Dix travaux sont résolus dans cette édition et deux progressent partiellement. La comparaison intégrale avec le roman et une fidélité visuelle globale de 1:1 restent à établir.
 
 <a id="edition-01012"></a>
 

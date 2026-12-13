@@ -1,5 +1,17 @@
 # Reprise technique et validation — Alien: Earth V12
 
+## Continuation PASS15 — 14 décembre 2026
+
+Le module contient 138 PNG, 29 modules JavaScript, le HTML et la feuille de style, soit 169 fichiers d’exécution. Les quatre nouveaux originaux ajoutent 9 626 006 octets et portent l’ensemble des PNG à 277 396 130 octets. Les deux textures RVB et les deux véhicules RVBA mesurent 1 774 × 887 pixels. Le lecteur respecte le cadre entier et le sens d’origine. Un échec de chargement signale l’indisponibilité de l’image tout en conservant le texte et le lien de la salle.
+
+### Reproduire les contrôles
+
+Depuis la racine, lancer `python -B scripts/qa-earth-atlas-pass15-20261214.py DOSSIER` pour tester les vues en français et en anglais, le retour aux lieux, le guidage des quatre salles et les cas de stockage. Le script utilise Chromium et Playwright. La suite Node s’exécute avec `node --test --test-concurrency=1 modules/alien-earth/v12/tests/*.test.mjs`.
+
+Dans `scripts/qa-alien-earth-integration-v12.py`, chaque contexte démarre sur une page HTML vide servie par le pilote HTTP local. Cette page n’exécute aucun code du jeu. Le pilote initialise le stockage vide une seule fois, puis le relit séparément. Le rapport `storageChecks` compare les octets et les empreintes des trois profils natifs, la sélection du deuxième profil et la présence ou l’absence de la sauvegarde Earth attendue. Un profil manquant ou différent arrête la procédure. Les contrôles suivants lisent le stockage sans réinitialiser les profils.
+
+Pour la distribution complète, utiliser `--expected-raster-count 138`. Le scénario `--scenario host-roundtrips` permet d’isoler deux retours consécutifs via le menu puis l’historique du navigateur. Le contrôle initial reste actif dans chaque contexte.
+
 ## Continuation PASS14 — 13 décembre 2026
 
 Le jeu regroupe 134 PNG et 29 modules JavaScript, soit 165 fichiers avec le HTML et la feuille de style. Les dix planches de la passe ajoutent 16 526 950 octets. Le poids cumulé des PNG est de 267 770 124 octets.

@@ -1,6 +1,19 @@
 # Alien: Earth — bible de contenu et suivi V12
 
-## État courant — PASS14 du 13 décembre 2026
+## État courant — PASS15 du 14 décembre 2026
+
+L’**Atlas terrestre** permet de consulter quatre vues depuis les dossiers de Neverland ou le plan du secteur. Chaque vue renvoie à la fiche d’un lieu. La fiche permet de retrouver l’image. En cours de partie, le bouton **Suivre cette salle** apparaît pour le chapitre actif. Il reprend le guidage existant et laisse les objectifs intacts.
+
+| Vue | Fiche associée | Origine et limites |
+| --- | --- | --- |
+| [Terre de jour](../../../modules/alien-earth/v12/assets/raster-v12/earth-day.png) | R59 · Passerelle du Maginot | Illustration du journal de navigation. Les nuages et les côtes sont interprétés pour le jeu. |
+| [Terre de nuit](../../../modules/alien-earth/v12/assets/raster-v12/earth-night.png) | R61 · Interface MU/TH/UR | Les lumières urbaines illustrent la liaison du bord. Aucun emplacement de Neverland n’est déduit de la carte. |
+| [Ambulance](../../../modules/alien-earth/v12/assets/raster-v12/vehicle-ambulance.png) | R35 · Poste de triage | Le profil droit reprend la bande ivoire et les deux feux de toit du véhicule visible dans le panorama. |
+| [Vedette](../../../modules/alien-earth/v12/assets/raster-v12/vehicle-launch.png) | R28 · Embarcadère | La cabine et la coque reprennent le panorama du quai. La partie immergée est une reconstitution. |
+
+Les cartes de jour et de nuit sont deux textures indépendantes. Leurs contours ne coïncident pas partout. Les véhicules restent des illustrations consultables. La conduite, les autres angles et les étapes de déplacement restent à documenter. Les [preuves de contrôle](PASS15_20261214.json) couvrent les interfaces française et anglaise. La validation 1:1 reste ouverte.
+
+## Historique — PASS14 du 13 décembre 2026
 
 **Les huit profils de créatures ont désormais au moins un mouvement animé.** Les trois profils précédemment fixes apparaissent dans 16 rencontres. La Mouche et le Facehugger bénéficient chacun d’une deuxième séquence dans les 16 autres rencontres concernées par cette passe.
 
@@ -534,16 +547,16 @@ Les six matériaux ci-dessus ont un effet de bruit dans le jeu. Ils ne constitue
 | --- | --- | --- |
 | Maginot | Salles intérieures et connexions jouables | Sprite extérieur complet, vues et animations du vaisseau, confrontation aux plans de tournage |
 | Navettes / transferts | Libellés narratifs des chapitres | Modèles visuels sourcés, intérieurs/extérieur si retenus, animation d’embarquement ; aucun pilotage revendiqué |
-| Véhicules de secours / bateaux | Références de lieu et props comme moteur hors-bord, cordage | Inventaire visuel des véhicules complets, échelle et usages ; aucun véhicule complet nouveau généré |
+| Véhicules de secours / bateaux | Profils droits de l’ambulance et de la vedette dans l’atlas, panoramas des deux lieux, moteur hors-bord et cordage | Autres véhicules et angles, échelle et usages |
 | New Siam / Neverland | Décors et parcours reconstruits | Extérieurs complets, raccords spatiaux documentés et variantes de terrain |
-| Terre | Cadre narratif de la campagne | Aucune texture planétaire ni carte globale nouvelle produite ; aucune planète supplémentaire inventée dans ce lot |
+| Terre | Atlas de jour et de nuit accessible dans les dossiers et sur le plan du secteur | Raccord géographique et précision des vues |
 | Fonds de salle | R01 à R70 avec panorama et défilement, décor Canvas de secours | Les relevés métriques et les variantes d’éclairage restent ouverts. |
 
 ## 10. Manquants prioritaires et critères de clôture
 
-1. Vérifier une référence individuelle de Sullivan avant de compléter les 24 rôles déjà illustrés. Conserver les restrictions de costume et de posture des poses existantes.
-2. Compléter les animations des 25 variantes humaines. Pour les silhouettes réservées au catalogue, identifier une action et un costume réellement présents en jeu avant tout raccord supplémentaire.
-3. Couvrir les quatre profils de créatures sans PNG individuel et les états manquants de ceux qui en ont déjà un. Le détail par stade figure dans `inventory.json`.
+1. Vérifier une référence individuelle de Sullivan. Sa silhouette provisoire complète le registre des 25 rôles.
+2. Compléter les animations des 26 variantes humaines. Pour les silhouettes réservées au catalogue, identifier une action et un costume réellement présents en jeu avant tout raccord supplémentaire.
+3. Compléter les transitions et angles manquants des huit profils de créatures. Les 72 poses du lecteur manuel et leurs limites figurent dans `inventory.json`.
 4. Compléter les armes et accessoires des treize lignes de référence, puis les variantes des 49 types de props ; garder les outils inventés séparés de l’équipement attesté.
 5. Documenter véhicules, vaisseau, terrains et extérieurs avant génération ; ne pas remplacer les inconnues par un modèle générique présenté comme canon.
 6. Vérifier les variantes de lumière, l’occultation et les changements de costume lors d’une campagne suivie. Les contrôles automatisés isolent les portes et les vues de chaque pièce.

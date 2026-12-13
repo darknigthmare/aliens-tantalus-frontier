@@ -1,6 +1,7 @@
 // Two optional operations played from Command (§22.9 and §22.16).
 // Only a bounded journal of accepted decisions is saved. A result is derived
 // by replay, never imported as a reward or credited to the main campaign.
+import { frontExhibitsPass15 } from './fronts-pass15.js';
 import { storyDossierV188 } from './story-dossier-v188.js';
 
 export const WORLD_PASS13 = Object.freeze({ gateway: 'world-17-gateway-station', reserve: 'world-25-lv-742' });
@@ -35,7 +36,7 @@ function hearingQuestions(t) {
       topic: t('01 · Le chargement', '01 · Loading'),
       objection: t('« Le quai a reçu du matériel de forage. Pourquoi remettre le manifeste en cause ? »',
         '“The quay received drilling equipment. Why question the manifest?”'),
-      evidence: ['pda-email', 'seal-or-cradle', 'wren-testimony', 'depot-cradles'],
+      evidence: ['pda-email', 'seal-or-cradle', 'wren-testimony', 'depot-cradles', 'transport-log', 'fury-inventory'],
       replies: [
         choice('accuse', t('Accuser le contremaître de falsification.', 'Accuse the foreman of forgery.')),
         choice('compare', t('Comparer le bordereau et le chargement constaté.', 'Compare the waybill with the observed cargo.'))
@@ -47,7 +48,7 @@ function hearingQuestions(t) {
       topic: t('02 · Les transmissions', '02 · Transmissions'),
       objection: t('« La panne du relais explique le silence. Avez-vous une trace d’arbitrage ? »',
         '“A relay fault explains the silence. Do you have a record of intervention?”'),
-      evidence: ['priority-1843', 'cassius-orders'],
+      evidence: ['priority-1843', 'cassius-orders', 'acheron-beacons'],
       replies: [
         choice('queue', t('Demander la chronologie du fret et de la détresse.', 'Request the freight and distress timeline.')),
         choice('name', t('Désigner le technicien qui portait le badge.', 'Name the technician wearing the badge.'))
@@ -59,7 +60,7 @@ function hearingQuestions(t) {
       topic: t('03 · La chaîne de décision', '03 · Chain of command'),
       objection: t('« Une équipe isolée peut avoir agi sans ordre. Qui a fixé sa priorité ? »',
         '“An isolated crew may have acted alone. Who set its priorities?”'),
-      evidence: ['bishop-directive', 'written-order', 'cassius-orders'],
+      evidence: ['bishop-directive', 'written-order', 'cassius-orders', 'clemence-register'],
       replies: [
         choice('rumour', t('Rapporter une rumeur du quai.', 'Repeat a rumour from the quay.')),
         choice('instruction', t('Faire verser les instructions reçues au procès-verbal.', 'Enter the instructions into the record.'))
@@ -107,7 +108,7 @@ function gateway(save, log, inventory, lang) {
   const start = witness ? 3 : 1;
   const rounds = log.slice(start);
   const questions = hearingQuestions(t);
-  const exhibits = storyDossierV188(save, lang).pieces.filter(p => inventory.includes(p.id));
+  const exhibits = exhibitsAtGateway(save, lang).filter(p => inventory.includes(p.id));
   const findings = [];
   for (let i = 0; i < Math.floor(rounds.length / 2); i++) {
     const q = questions[i], item = rounds[i * 2], reply = rounds[i * 2 + 1];
@@ -237,8 +238,12 @@ export function emptyFrontsPass13() {
 }
 
 const inHearing = log => log.length >= (log[0] === 'written' ? 1 : 3);
+function exhibitsAtGateway(save, lang) {
+  return [...storyDossierV188(save, lang).pieces.filter(p => p.held), ...frontExhibitsPass15(save, lang)];
+}
+
 function held(save) {
-  return storyDossierV188(save).pieces.filter(p => p.held).map(p => p.id);
+  return exhibitsAtGateway(save, 'fr').map(p => p.id);
 }
 
 function scene(save, state, front, lang) {
@@ -258,7 +263,7 @@ export function normalizeFrontsPass13(save, raw = save?.frontsPass13) {
       if (!view.choices.some(c => c.id === id)) break;
       state[front].push(id);
       if (front === 'gateway' && inHearing(state.gateway) && view.id === 'active-gateway-2') {
-        const list = Array.isArray(raw.inventory) ? raw.inventory.slice(0, 8) : [];
+        const list = Array.isArray(raw.inventory) ? raw.inventory.slice(0, 12) : [];
         state.inventory = held(save).filter(key => list.includes(key));
       }
     }

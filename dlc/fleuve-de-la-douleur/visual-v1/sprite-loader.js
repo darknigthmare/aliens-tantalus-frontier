@@ -21,7 +21,7 @@
 })(globalThis, function () {
   'use strict';
   const categories = {
-    person: new Set(['idle', 'crouch', 'stowed']),
+    person: new Set(['idle', 'crouch', 'stowed', 'walk1', 'walk2', 'walk3', 'walk4']),
     creature: new Set(['idle']),
     weapon: new Set(['inventory']),
     prop: new Set(['static']),
@@ -167,7 +167,7 @@
     requireValue(record(manifest) && manifest.schema === 1, 'schema must be 1.');
     requireValue(manifest.id === 'river-of-pain-visual-v1', 'unexpected visual identity.');
     requireValue(Array.isArray(manifest.assets) && manifest.assets.length <= 512, 'assets must be a bounded array.');
-    const ids = new Set(), coverage = new Set();
+    const ids = new Set(), coverage = new Set(), walkers = new Set();
     for (const asset of manifest.assets) {
       requireValue(record(asset) && identifier.test(asset.id || ''), 'invalid asset id.');
       requireValue(!ids.has(asset.id), 'duplicate id: ' + asset.id);
@@ -204,6 +204,11 @@
         'inventory items must target a native life item or equipment control.');
       requireValue(asset.category !== 'weapon' || ['pulse', 'flame'].includes(asset.weapon),
         'inventory weapon selector must be pulse or flame.');
+      if (asset.pose.startsWith('walk')) {
+        requireValue(asset.targetIds.length === 1 && ['anne', 'newt', 'brackett', 'paris'].includes(asset.targetIds[0])
+          && asset.weapon === 'none' && asset.facing === 1, 'walk frames must be right-facing individual unarmed poses.');
+        walkers.add(asset.targetIds[0]);
+      }
       if (Object.hasOwn(asset, 'accessory'))
         requireValue(asset.category === 'person' && asset.pose === 'idle' && asset.weapon === 'none'
           && typeof asset.accessory === 'string'
@@ -224,6 +229,10 @@
         requireValue(!coverage.has(key), 'ambiguous visual coverage: ' + key);
         coverage.add(key);
       }
+    }
+    for (const id of walkers) for (let n = 1; n <= 4; n++) {
+      requireValue(coverage.has(['person', id, 'walk' + n, 'none', 'normal', 1].join('|')),
+        'incomplete walk cycle: ' + id);
     }
     return manifest;
   }
@@ -306,12 +315,27 @@
     const jobs = Array.from({ length: Math.min(4, entries.length) }, async () => {
       while (nextEntry < entries.length) await load(entries[nextEntry++]);
     });
+    // Admit a cycle as a single unit. A pending or failed frame must not
+    // make the actor alternate between two render styles on every step.
+    const cycles = new Map();
+    for (const entry of entries) {
+      const { pose, targetIds } = entry.asset;
+      if (!pose.startsWith('walk')) continue;
+      if (!cycles.has(targetIds[0])) cycles.set(targetIds[0], []);
+      cycles.get(targetIds[0])[Number(pose.slice(-1)) - 1] = entry;
+    }
     const registry = {
       manifest,
       entries,
       propLayouts, decorativeMounts,
       settled: Promise.all(jobs).then(() => entries),
       subscribe(listener) { listeners.add(listener); return () => listeners.delete(listener); },
+      walking(id, phase) {
+        const frames = cycles.get(id);
+        if (!frames || !Number.isFinite(phase) || phase < 0 || frames.some(e => e.status !== 'ready')) return null;
+        // The simulation integrates walk in radians as distance / 18.
+        return frames[Math.floor(phase * 2 / Math.PI) % 4];
+      },
       select(query) {
         const matches = entries.filter(entry => entry.status === 'ready'
           && entry.asset.category === query.category && entry.asset.targetIds.includes(query.targetId)

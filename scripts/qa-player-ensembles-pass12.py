@@ -92,6 +92,8 @@ def poses(card, kit):
     pose = card.locator('[data-ensemble-pose-pass12]')
     facing = card.locator('[data-ensemble-facing-pass12]')
     modes = pose.locator('option').evaluate_all('nodes => nodes.map(n=>n.value)')
+    # PASS15 also offers travel and fall samples. Retain this historical suite's original poses.
+    modes = [mode for mode in modes if mode in ('idle', 'walk', 'crouch', 'medical', 'interact', 'climb-up', 'climb-down', 'revive')]
     assert len(modes) == 8
     hashes = set()
     for mode in modes:

@@ -23,7 +23,7 @@ export const COVENANT_ASSETS_V026 = 'assets/openai/sprites/alien-covenant-v026';
 export const COVENANT_ASSET_ROOTS = Object.freeze([COVENANT_ASSETS_V011, COVENANT_ASSETS_V012, COVENANT_ASSETS_V013, COVENANT_ASSETS_V014, COVENANT_ASSETS_V015, COVENANT_ASSETS_V016, COVENANT_ASSETS_V017, COVENANT_ASSETS_V021, COVENANT_ASSETS_V022, COVENANT_ASSETS_V023, COVENANT_ASSETS_V024, COVENANT_ASSETS_V025, COVENANT_ASSETS_V026]);
 // Historical export names remain stable. V019 promotes sixteen walk frames;
 // V020 admits two seat originals at four native decorative occurrences.
-// Other V015 furniture remains source-only.
+// PASS15 admits four V015 station sprites and preserves their catalogue metadata.
 export const COVENANT_SOURCE_ONLY_ASSETS_V015 = 'assets/openai/sprites/alien-covenant-v015';
 export const COVENANT_SOURCE_ONLY_PROVENANCE_V015 = COVENANT_SOURCE_ONLY_ASSETS_V015 + '/manifest.json';
 export const COVENANT_MANIFEST_V011 = COVENANT_PUBLIC_V011 + '/sprites-v011.json';
@@ -86,7 +86,7 @@ const REVIEWED_COVENANT_SOURCE_METADATA = new Map([
   [COVENANT_PROVENANCE_V012, REVIEWED_COVENANT_PROVENANCE_SHA256_V012],
   [COVENANT_PROVENANCE_V013, REVIEWED_COVENANT_PROVENANCE_SHA256_V013],
   [COVENANT_PROVENANCE_V014, REVIEWED_COVENANT_PROVENANCE_SHA256_V014],
-  // Exact source-only preservation; this does not admit V015 into the runtime.
+  // Preserve the historical metadata independently of the exact PNG admissions.
   [COVENANT_SOURCE_ONLY_PROVENANCE_V015, '0b6679217b73a5c07c43e7384ada3a31f080bbb33d618f61c74331a46c9ddb62'],
   ['docs/covenant/BIBLE_COVENANT_V015.json', '1fa0e0a235148347252eb6d94f80086705bf614f75de6cfc7d3f6ecd3a2a47a1'],
   ['docs/covenant/BIBLE_COVENANT_V015.md', '15dedfd844560f2084a95ecdcd2293ee4cfa6cb17ca87450e61e8cb17732e938'],
@@ -120,8 +120,9 @@ export async function covenantManifestV011(root) {
 }
 
 function supplementalArtwork() {
-  const { MOTION_SHEETS, FAUNA_SHEETS, IRIS_PLATES } = require('../modules/covenant/dlc/covenant/sprite-registry-v011.js');
-  return [...Object.values(MOTION_SHEETS), ...Object.values(FAUNA_SHEETS), ...IRIS_PLATES];
+  const { MOTION_SHEETS, FAUNA_SHEETS, IRIS_PLATES, STATION_ART, CREW_PORTRAITS } = require('../modules/covenant/dlc/covenant/sprite-registry-v011.js');
+  return [...Object.values(MOTION_SHEETS), ...Object.values(FAUNA_SHEETS), ...IRIS_PLATES,
+    ...Object.values(STATION_ART), ...Object.values(CREW_PORTRAITS)];
 }
 
 export async function verifyCovenantAssetsV011(root) {

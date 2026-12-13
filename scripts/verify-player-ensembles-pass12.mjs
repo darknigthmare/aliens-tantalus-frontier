@@ -24,7 +24,7 @@ test('PASS12 the alternate filter finds exactly four separate outfits without ch
     assert.match(html, /<details class="costume-dossier-pass12">/);
     assert.match(html, /<a href="https:\/\/[^"]+" target="_blank" rel="noopener noreferrer">/);
     assert.doesNotMatch(html, /data-costume-id=|data-costume-pose=/);
-    assert.equal(html.match(/<option value=/g).length, 10);
+    assert.equal(html.match(/<option value=/g).length, 16);
     assert.equal(html.match(/data-costume-appearance-v129=/g).length, 1);
     assert.equal(html.match(/data-ensemble-coop-pass12=/g).length, 1);
   }

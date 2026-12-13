@@ -1,5 +1,11 @@
 # Références visuelles — Alien: Earth V12
 
+## PASS15 — atlas terrestre et véhicules civils
+
+Les profils de la vedette et de l’ambulance sont des adaptations ImageGen des panoramas R28 et R35 du dépôt `01a642cd8296fdb555ad423077921cc8fed1d742`. La référence de la vedette ne montre pas la coque entière. La partie basse et certains détails du profil de l’ambulance restent interprétés.
+
+Les deux textures terrestres sont des créations originales pour l’interface des dossiers. Les littoraux, zones éclairées et nuages sont approximatifs. La position de l’île n’est pas établie. Le [journal de génération](generation-ledger.json) conserve les quatre consignes et le [manifeste](manifest.json) fournit les empreintes des originaux. Les quatre PNG conservent les octets produits, sans retouche.
+
 ## PASS14 — 40 poses et 18 planches consultables
 
 Les références sont les originaux de `94cb829c938c4e5ef81c62ca14fa2d7f96999aae`. Les deux silhouettes du Maginot et de Neverland, la Tique adulte, les deux Mouches fixes et les deux planches de marche du Facehugger ont guidé les dix nouvelles planches ImageGen. Les premiers essais gauches du Maginot et de Neverland présentaient le dôme dans le sens inverse du déplacement. Les nouvelles versions retenues replacent la grille claire vers la gauche.

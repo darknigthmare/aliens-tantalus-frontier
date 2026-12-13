@@ -145,6 +145,7 @@ import { mountLetheContinuityV163 } from './campaign-lethe-continuity-ui-v163.js
 import { withHubMotionTrackerV160 } from './motion-tracker-v160.js';
 import { GameEngine } from './game-production-runtime.js';
 import { bindTacticalReloadButtonV77 } from './mission-input-v77.js';
+import { mountFrontsPass15 } from './fronts-ui-pass15.js';
 import { expeditionsPass14 } from './fronts-ui-pass14.js';
 import { mountFrontsPass13 } from './fronts-ui-pass13.js';
 import { cinematicScorePass12, eventScorePass12, missionScorePass12 } from './music-score-pass12.js';
@@ -1740,17 +1741,31 @@ function renderCommand() {
     music: scene => audio.setMusicMoodV188(scene),
     restore: () => { if (['hearing', 'inquiry', 'reserve'].includes(audio.scene)) audio.restoreMoodV188(viewAudioSceneV188('command')); }
   };
+  const showReturns = () => mountFrontsPass15({
+    ...remoteOptions, anchor: byId('fronts-pass14'),
+    commit: patch => {
+      try { saveSystem.commit(patch); return true; }
+      catch (error) { toast(error.message); return false; }
+    },
+    refresh: renderCommand,
+    restore: () => {
+      if (['queens', 'deep'].includes(audio.scene)) audio.restoreMoodV188(viewAudioSceneV188('command'));
+    }
+  });
   mountFrontsPass13(remoteOptions);
   mountFrontsPass13({
     ...remoteOptions, anchor: byId('fronts-pass13'), missions: expeditionsPass14,
     commit: frontsPass14 => {
-      try { saveSystem.commit({ frontsPass14 }); return true; }
+      try { saveSystem.commit({ frontsPass14 }); }
       catch (error) { toast(error.message); return false; }
+      showReturns();
+      return true;
     },
     restore: () => {
       if (expeditionsPass14.scores.includes(audio.scene)) audio.restoreMoodV188(viewAudioSceneV188('command'));
     }
   });
+  showReturns();
 }
 
 const COLONY_REASONS_V188 = {

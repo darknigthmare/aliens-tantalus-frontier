@@ -146,12 +146,12 @@
     const identity = body.appearance ? body.appearance.id : id;
     const key = (body.appearance ? 'resident:' : player ? 'player:' : 'person:') + identity;
     const moving = sprites && sprites.moving(this, key, body);
-    if (!sprites || !identity || moving || body.aim || body.hurt > 0 || body.hp <= 0
+    if (!sprites || !identity || body.aim || body.hurt > 0 || body.hp <= 0
       || body.reload > 0
       || state && state.passages && state.passages.transit
       // This crouch keeps both overall straps from the early-colony reference.
       // The late collapse has a different native wardrobe state.
-      || identity === 'newt' && body.crouch && state && state.phase >= 3
+      || identity === 'newt' && (body.crouch || moving) && state && state.phase >= 3
       || player && state && state.status === 'dead'
       || player && sim && sim.cooldown > 0) return originalPerson.call(this, body, id, player, multiplier);
     const armed = !body.appearance && (id === 'brackett' || id === 'paris');
@@ -161,7 +161,10 @@
     // their weapon. A standing stowed PNG cannot represent that lower pose.
     const pose = body.crouch ? 'crouch' : body.stowed ? 'stowed' : 'idle';
     const facing = body.facing || 1;
-    let entry = sprites.select({ category: 'person', targetId: identity,
+    const entryForMotion = moving && !this.reduced && player && !body.appearance && !body.crouch
+      && weapon === 'none' && body.walk > 0 && sprites.walking(identity, body.walk);
+    if (moving && !entryForMotion) return originalPerson.call(this, body, id, player, multiplier);
+    let entry = entryForMotion || sprites.select({ category: 'person', targetId: identity,
       pose, weapon, state: 'normal', facing });
     // In both native person renderers, stowed only changes an armed Marine's
     // hands/weapon. Unarmed standing portraits have the exact idle silhouette.
@@ -178,6 +181,21 @@
       drawn = sprites.draw(this.ctx, entry, { x: position.x, y: position.y, scale, facing });
     } finally { this.ctx.restore(); }
     if (!drawn) return originalPerson.call(this, body, id, player, multiplier);
+  };
+  // In the dedicated stair view the traveller has free hands. Preserve
+  // the connector's own projection, timing and reduced-motion setting.
+  // Climbing, boarding, lifts and accompanying residents stay native.
+  const originalConnector = P.connectorActor;
+  if (originalConnector) P.connectorActor = function (x, y, id, walk, facing = 1, stowed = false) {
+    const state = this.fidelitySim?.s, transit = state?.passages?.transit;
+    const frame = transit?.stage === 'travel' && transit.type === 'stairs'
+      && state.character === id && !this.reduced && !(id === 'newt' && state.phase >= 3)
+      && root.ROP_SPRITES?.walking(id, walk);
+    if (frame) {
+      const scale = this.scale * (.82 + .7 * .28) * 1.02;
+      if (root.ROP_SPRITES.draw(this.ctx, frame, { x, y, scale, facing })) return;
+    }
+    return originalConnector.call(this, x, y, id, walk, facing, stowed);
   };
   if (originalResident) P.resident = function (body, definition, sim) {
     const sprites = root.ROP_SPRITES;
