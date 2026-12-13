@@ -1270,9 +1270,19 @@ export const XENO_TRIALS_PORT_ASSET_ROOTS_V250 = Object.freeze([
   'assets/openai/xeno-trials-v248',
   'assets/openai/xeno-trials-v249',
   'assets/openai/xeno-trials-v250',
-  'assets/openai/xeno-trials-v251'
+  'assets/openai/xeno-trials-v251',
+  'assets/openai/xeno-trials-v252'
 ]);
 export const XENO_TRIALS_PORT_PUBLIC_ASSETS_V250 = new Set([
+  'assets/openai/xeno-trials-v252/arbiter-council.png',
+  'assets/openai/xeno-trials-v252/humanoid/drive-engineer-chair-suit-light-low-atlas-v252.png',
+  'assets/openai/xeno-trials-v252/humanoid/engineer-armorsuit-low-evade-atlas-v252.png',
+  'assets/openai/xeno-trials-v252/humanoid/engineer-battlesuit-low-evade-atlas-v252.png',
+  'assets/openai/xeno-trials-v252/humanoid/engineer-ceremonialsuit-light-guard-atlas-v252.png',
+  'assets/openai/xeno-trials-v252/humanoid/engineer-mala-kak-light-guard-atlas-v252.png',
+  'assets/openai/xeno-trials-v252/humanoid/engineer-respirator-light-evade-atlas-v252.png',
+  'assets/openai/xeno-trials-v252/humanoid/engineer-spacejokey-heavy-guard-atlas-v252.png',
+  'assets/openai/xeno-trials-v252/humanoid/engineer-suit-open-heavy-guard-atlas-v252.png',
   'assets/openai/xeno-trials-v251/arbiter-gallery.png',
   'assets/openai/xeno-trials-v251/humanoid/drive-engineer-chair-suit-heavy-guard-atlas-v251.png',
   'assets/openai/xeno-trials-v251/humanoid/engineer-armorsuit-light-low-atlas-v251.png',
@@ -1537,6 +1547,15 @@ export async function verifyXenoTrialsPortAssetsV250(root = process.cwd()) {
   return XENO_TRIALS_PORT_PUBLIC_ASSETS_V250.size;
 }
 const XENO_TRIALS_PORT_SOURCE_ONLY_V250 = new Set([
+  'docs/forge/xeno-trials/V252-GAMEPLAY.md',
+  'scripts/xeno-trials-character-route-test-host.mjs',
+  'scripts/verify-xeno-trials-ai-v252.mjs',
+  'scripts/verify-xeno-trials-character-routes-v252.mjs',
+  'scripts/verify-xeno-trials-council-v252.mjs',
+  'scripts/verify-xeno-trials-horde-relay-v252.mjs',
+  'scripts/verify-xeno-trials-whiff-punish-training-v252.mjs',
+  'scripts/verify-xeno-trials-painted-humanoid-v252.mjs',
+  'scripts/verify-xeno-trials-painted-atlas-v252.mjs',
   'docs/forge/xeno-trials/V251-GAMEPLAY.md',
   'scripts/verify-xeno-trials-ai-v251.mjs',
   'scripts/verify-xeno-trials-arbiter-log-v251.mjs',

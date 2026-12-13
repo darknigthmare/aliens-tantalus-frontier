@@ -68,9 +68,19 @@ function retainsIds(claims, restored) {
 
 function retainsProgress(input, restored) {
   if (!COUNTERS.every(key => input[key] === restored[key]) || !retainsIds(input.unlocked, restored.unlocked)) return false;
+  for (const [key, value] of Object.entries(input)) {
+    if (/^(?:practice|practiceLabs|advancedTraining|modelTraining)ClearedV\d+$/.test(key)
+      && !retainsIds(value, restored[key])) return false;
+    if (/^investigationsV\d+$/.test(key)) {
+      if (!record(value)) return false;
+      for (const field of ['clues', 'claimed']) {
+        if (Object.hasOwn(value, field) && !retainsIds(value[field], restored[key]?.[field])) return false;
+      }
+    }
+  }
   const modes = restored.modesV119;
   for (const [key, value] of Object.entries(input.modesV119)) {
-    if (['campaignCleared', 'challengesCleared', 'hordeCleared', 'operationsCleared', 'dossiers'].includes(key)
+    if (['campaignCleared', 'challengesCleared', 'hordeCleared', 'operationsCleared', 'dossiers', 'claimedContracts'].includes(key)
       || key === 'characterRoutesClearedV231') {
       if (!retainsIds(value, modes[key])) return false;
     } else if (/^characterRoutesClearedV\d+$/.test(key)) {

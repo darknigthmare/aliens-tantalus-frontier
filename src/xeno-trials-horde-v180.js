@@ -3,6 +3,7 @@ import { XENO_TRIALS_BOSS_STAGES_V179 } from './xeno-trials-boss-stages-v179.js'
 import { createXenoTrialsBossProtocolsV186, getXenoTrialsHordeSlotV186 } from './xeno-trials-horde-bosses-v186.js';
 import { getArbiterHordeProtocolV191 } from './xeno-arbiter-protocols-v191.js';
 import { XENO_TRIALS_HORDE_MINIGAMES_V213, getXenoTrialsHordeMinigameV213 } from './xeno-trials-horde-minigames-v213.js';
+import { resolveXenoTrialsHordeRelayV252 } from './xeno-trials-horde-relay-v252.js';
 
 /** Original simulation tuning, not canonical biology or animation evidence.
  * The director shares the native fighter, attacks and CPU with ordinary duels.
@@ -91,6 +92,7 @@ export function advanceXenoTrialsHordeDirectorV180(match, spawn, notify = () => 
   match.projectiles = match.projectiles.filter(projectile => projectile.owner === 'player' || owners.has(projectile.ownerInstanceV180));
   if (state.phase === 'intermission') {
     if (match.tick < state.nextWaveTick) { state.alive = 0; state.remaining = 0; return false; }
+    resolveXenoTrialsHordeRelayV252(match, notify);
     state.wave++; state.waveSpawned = 0; state.waveKills = 0; state.phase = 'active'; state.nextSpawnTick = match.tick;
   }
   const wave = protocol.waves[state.wave - 1];

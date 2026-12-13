@@ -14,6 +14,29 @@ import { getXenoTrialsOpponentCandidatesV119 } from '../src/xeno-trials-selectio
 import { XENO_TRIALS_MENU_ATLASES_V222 } from '../src/xeno-trials-menu-atlases-v222.js';
 import { getXenoTrialsOfflineDuelV223 } from '../src/xeno-trials-offline-v223.js';
 
+// The build plan and its generated worker can agree even when the builder still
+// imports an older atlas. Check both installed shells against the gameplay art.
+export async function verifyPaintedTrialsPrecacheV252({ base, frames, assets, mainShell, trialsShell, fingerprints }) {
+  const sheets = new Map();
+  for (const { path, sha256 } of frames) {
+    assert.match(path, /^\/assets\/openai\/xeno-trials-v\d+\/(?:[a-z0-9_-]+\/)*[a-z0-9._-]+\.png$/, 'Invalid painted sheet path.');
+    assert.match(sha256, /^[a-f0-9]{64}$/, path);
+    if (sheets.has(path)) assert.equal(sheets.get(path), sha256, `Conflicting sheet digests: ${path}`);
+    sheets.set(path, sha256);
+  }
+  assert.ok(sheets.size > 0, 'Missing painted Trials registry.');
+  assert.deepEqual(new Set(assets), new Set(sheets.keys()), 'Painted asset list differs from the frame registry.');
+  for (const [path, sha256] of sheets) {
+    assert.ok(mainShell.has(path), `Missing painted sheet in the campaign precache: ${path}`);
+    assert.ok(trialsShell.has(path), `Missing painted sheet in the standalone precache: ${path}`);
+    // Standalone fingerprints come from a fresh fileManifestV143 walk below.
+    assert.equal(fingerprints.get(path), sha256, `Standalone sheet differs from the registry: ${path}`);
+    const bytes = await readFile(join(base, path.slice(1)));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), sha256, `Campaign sheet differs from the registry: ${path}`);
+  }
+  return sheets.size;
+}
+
 export async function verifyXenoTrialsArtifactV207(root) {
   const base = resolveSafeBuildOutput(root, process.env.ATF_BUILD_OUTPUT || 'dist');
   const output = resolveSafeTrialsBuildOutput(root);
@@ -43,7 +66,8 @@ export async function verifyXenoTrialsArtifactV207(root) {
   assert.deepEqual(shipped.filter(row => copied.has(row.path)), baseInfo.files.filter(row => copied.has(row.path)), 'Shared Trials files differ from the base release.');
 
   const worker = await readFile(join(output, 'sw.js'), 'utf8');
-  assert.equal(worker, xenoTrialsWorkerV207(await readFile(join(base, 'sw.js'), 'utf8'), info.cacheName, plan.shell, plan.duelMedia, plan.duelCatalog));
+  const mainWorker = await readFile(join(base, 'sw.js'), 'utf8');
+  assert.equal(worker, xenoTrialsWorkerV207(mainWorker, info.cacheName, plan.shell, plan.duelMedia, plan.duelCatalog));
   const origin = 'https://xeno-trials.example';
   const context = vm.createContext({ self: { addEventListener() {}, location: { origin } }, URL });
   vm.runInContext(worker + ';globalThis.checked={CACHE,SHELL,DUEL_MEDIA_V223,offlineDuelRecipeV225,cacheableRequestV143};', context);
@@ -64,6 +88,13 @@ export async function verifyXenoTrialsArtifactV207(root) {
   }
   for (const stage of XENO_TRIALS_STAGES_V96) verifyRecipe({ stageId: stage.id });
   const offlinePaths = new Set(context.checked.SHELL);
+  const mainContext = vm.createContext({ self: { addEventListener() {}, location: { origin } }, URL });
+  vm.runInContext(mainWorker + ';globalThis.checkedShell=SHELL;', mainContext);
+  const { XENO_TRIALS_PAINTED_FRAMES_V252, getXenoTrialsPaintedAssetsV252 } = await import('../src/xeno-trials-painted-atlas-v252.js');
+  await verifyPaintedTrialsPrecacheV252({
+    base, frames: XENO_TRIALS_PAINTED_FRAMES_V252, assets: getXenoTrialsPaintedAssetsV252(),
+    mainShell: new Set(mainContext.checkedShell), trialsShell: offlinePaths, fingerprints,
+  });
   for (const atlas of Object.values(XENO_TRIALS_MENU_ATLASES_V222)) {
     assert.ok(offlinePaths.has(atlas.path), `Missing offline menu atlas: ${atlas.path}`);
     assert.equal(shipped.find(file => '/' + file.path === atlas.path)?.sha256, atlas.sha256, atlas.path);

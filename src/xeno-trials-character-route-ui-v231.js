@@ -1,6 +1,6 @@
-import { XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V251 as branch,
-  XENO_TRIALS_CHARACTER_ROUTES_V251 as XENO_TRIALS_CHARACTER_ROUTES_V236,
-  resolveXenoTrialsCharacterRouteChapterV251 as resolveXenoTrialsCharacterRouteChapterV236 } from './xeno-trials-character-routes-v251.js';
+import { XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V252 as branch,
+  XENO_TRIALS_CHARACTER_ROUTES_V252 as XENO_TRIALS_CHARACTER_ROUTES_V236,
+  resolveXenoTrialsCharacterRouteChapterV252 as resolveXenoTrialsCharacterRouteChapterV236 } from './xeno-trials-character-routes-v252.js';
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g, character =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
@@ -52,7 +52,7 @@ export function renderXenoTrialsCharacterRouteStoryV231(view, language = 'fr', i
     <h2>${text('label')}</h2>${image}
     <p>${view.completed ? english ? `Permanent MIRE authorization. ${specimen} is available in the roster.` : `Autorisation permanente MIRE. ${specimen} est disponible dans le registre.`
       : view.startsUnlocked ? english ? `${specimen} is already authorized. Validate this dossier while retaining its existing roster access.` : `${specimen} est déjà autorisé. Validez ce dossier en conservant son accès au registre.`
-        : english ? `${specimen} is assigned to these trials on loan. Complete the route to retain its authorization.` : `${specimen} est prêt${view.id === 'specimen-six' ? 'ée' : 'é'} pour ces épreuves. Terminez le parcours pour conserver son autorisation.`}</p>
+        : english ? `${specimen} is assigned to these trials on loan. Complete the route to retain its authorization.` : `${specimen} est prêt${view.id === 'specimen-six' || view.id === 'eloise' ? 'ée' : 'é'} pour ces épreuves. Terminez le parcours pour conserver son autorisation.`}</p>
     <strong>${view.clearedCount} / ${view.chapters.length} ${english ? 'READINGS VALIDATED' : 'RELEVÉS VALIDÉS'}</strong>
   </div><div class="xt-briefing-orders">
     <h3>${view.completed ? english ? 'Epilogue' : 'Épilogue' : english ? 'Prologue' : 'Prologue'}</h3>

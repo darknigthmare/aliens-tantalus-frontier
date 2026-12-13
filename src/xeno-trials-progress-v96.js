@@ -2,6 +2,7 @@ import { normalizeXenoTrialsModelTrainingMarksV240, validCompletionV240 } from '
 import { XENO_TRIALS_LOW_DEFENSE_ID_V243, validXenoTrialsLowDefenseCompletionV243 } from './xeno-trials-low-defense-training-v243.js';
 import { XENO_TRIALS_ASSIST_PUNISH_ID_V246, validXenoTrialsAssistPunishCompletionV246 } from './xeno-trials-assist-punish-training-v246.js';
 import { XENO_TRIALS_PROJECTILE_DEFENSE_ID_V247, validXenoTrialsProjectileDefenseCompletionV247 } from './xeno-trials-projectile-defense-training-v247.js';
+import { XENO_TRIALS_WHIFF_ID_V252, validXenoTrialsWhiffCompletionV252 } from './xeno-trials-whiff-punish-training-v252.js';
 import { XENO_TRIALS_ADVANCED_TRAINING_V235 as XENO_TRIALS_ADVANCED_TRAINING_V234 } from './xeno-trials-advanced-training-v235.js';
 import { normalizeXenoTrialsInvestigationsProgressV235, collectXenoTrialsInvestigationClueStateV235,
   claimXenoTrialsInvestigationStateV235 } from './xeno-trials-investigations-v235.js';
@@ -13,9 +14,9 @@ import { normalizeXenoTrialsSandboxV208 } from './xeno-trials-practice-v208.js';
 import { getXenoTrialsPracticeV207, normalizeXenoTrialsPracticeV207 } from './xeno-trials-practice-v207.js';
 import { XENO_TRIALS_FIGHTERS_V96, XENO_TRIALS_FACTIONS_V96, XENO_TRIALS_STAGES_V96 } from './xeno-trials-data-v96.js';
 import { createXenoTrialsModesProgressV119, normalizeXenoTrialsRulesV119 } from './xeno-trials-modes-v119.js';
-import { normalizeXenoTrialsModesProgressV251 as normalizeXenoTrialsModesProgressV119,
-  resolveXenoTrialsActivityV251 as resolveXenoTrialsActivityV119,
-  settleXenoTrialsActivityV251 as settleXenoTrialsActivityV119 } from './xeno-trials-character-route-modes-v251.js';
+import { normalizeXenoTrialsModesProgressV252 as normalizeXenoTrialsModesProgressV119,
+  resolveXenoTrialsActivityV252 as resolveXenoTrialsActivityV119,
+  settleXenoTrialsActivityV252 as settleXenoTrialsActivityV119 } from './xeno-trials-character-route-modes-v252.js';
 import { XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V231 } from './xeno-trials-character-routes-v231.js';
 import { getXenoTrialsHordeProtocolV180 } from './xeno-trials-horde-v180.js';
 import { createXenoTrialsHordeCheckpointV186, normalizeXenoTrialsHordeCheckpointV186,
@@ -133,7 +134,7 @@ export function normalizeXenoTrialsProgressV96(value) {
   if (modelTrainingMarksV240.length) base.modelTrainingClearedV240 = modelTrainingMarksV240;
   if (Array.isArray(value.advancedTrainingClearedV234)) base.advancedTrainingClearedV234 = [...new Set(value.advancedTrainingClearedV234)]
       .filter(id => id === XENO_TRIALS_LOW_DEFENSE_ID_V243 || id === XENO_TRIALS_ASSIST_PUNISH_ID_V246 || id === XENO_TRIALS_PROJECTILE_DEFENSE_ID_V247
-        || XENO_TRIALS_ADVANCED_TRAINING_V234.some(entry => entry.id === id));
+        || id === XENO_TRIALS_WHIFF_ID_V252 || XENO_TRIALS_ADVANCED_TRAINING_V234.some(entry => entry.id === id));
   if (value.investigationsV235 !== undefined)
     base.investigationsV235 = normalizeXenoTrialsInvestigationsProgressV235(value.investigationsV235, base);
   if (value.investigationsV236 !== undefined)
@@ -446,6 +447,16 @@ export function completeXenoTrialsProjectileDefenseTrainingV247(value, receipt) 
   if (state.advancedTrainingClearedV234?.includes(XENO_TRIALS_PROJECTILE_DEFENSE_ID_V247))
     return { applied: false, state, reason: 'already-complete' };
   state.advancedTrainingClearedV234 = [...(state.advancedTrainingClearedV234 || []), XENO_TRIALS_PROJECTILE_DEFENSE_ID_V247];
+  return { applied: true, state };
+}
+
+export function completeXenoTrialsWhiffTrainingV252(value, receipt) {
+  const state = normalizeXenoTrialsProgressV96(value);
+  if (state.pending || !validXenoTrialsWhiffCompletionV252(receipt, state))
+    return { applied: false, state, reason: 'whiff-workshop-unavailable' };
+  if (state.advancedTrainingClearedV234?.includes(XENO_TRIALS_WHIFF_ID_V252))
+    return { applied: false, state, reason: 'already-complete' };
+  state.advancedTrainingClearedV234 = [...(state.advancedTrainingClearedV234 || []), XENO_TRIALS_WHIFF_ID_V252];
   return { applied: true, state };
 }
 

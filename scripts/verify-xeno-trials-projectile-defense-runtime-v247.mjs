@@ -129,6 +129,8 @@ test('native pause during flight expires the witness; Rejouer opens a new ordina
   await h.start(); drive(h, s => s.advancedTrainingV234.secondEmitted);
   const tick = h.snapshot().tick, old = h.runtime(); assert.equal(old.pause(), true); h.frames(40);
   assert.equal(h.snapshot().tick, tick); assert.equal(h.snapshot().advancedTrainingV234.state, 'retry');
+  assert.equal(h.el('pause-overlay').hidden, true);
+  assert.equal(h.el('advanced-actions').hidden, false);
   assert.equal(old.getAdvancedTrainingCompletionV234(), null); assert.equal(old.resume(), false);
   await h.start(); assert.notEqual(h.runtime(), old); assert.equal(h.snapshot().advancedTrainingV234.phase, 0);
   assert.equal(h.snapshot().fighters[0].hp, 220); assert.equal(h.snapshot().fighters[0].superMeterV148, 0);
@@ -139,6 +141,7 @@ test('a safe pause before firing freezes ticks and resumes through the native in
   await h.start(); h.runtime().setInput('guard', true); h.frames(3);
   const tick = h.snapshot().tick; assert.equal(h.runtime().pause(), true); h.frames(30);
   assert.equal(h.snapshot().tick, tick); assert.equal(h.snapshot().advancedTrainingV234.state, 'active');
+  assert.equal(h.el('pause-overlay').hidden, false);
   h.runtime().setInput('guard', false); assert.equal(h.runtime().resume(), true); h.frames(2);
   drive(h, s => s.advancedTrainingV234.state === 'complete'); assert.equal(h.progress.credits, 150);
 }));

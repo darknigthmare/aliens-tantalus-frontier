@@ -18,6 +18,35 @@ function browserStorage(initial = {}) {
   };
 }
 
+test('training, investigation and contract receipts survive migration or leave the original save untouched', () => {
+  const storage = browserStorage();
+  const store = createStandaloneTrialsStore(storage);
+  const data = store.profile();
+  data.progress.practiceClearedV207 = ['distance'];
+  data.progress.advancedTrainingClearedV234 = ['whiff-punish'];
+  data.progress.modesV119.claimedContracts = ['xtc119-0-1'];
+  store.importBackup(JSON.stringify(data));
+  const saved = storage.getItem(STANDALONE_TRIALS_STORAGE_KEY);
+  const loaded = createStandaloneTrialsStore(storage);
+  assert.deepEqual(loaded.progress().advancedTrainingClearedV234, ['whiff-punish']);
+  for (const edit of [
+    p => p.practiceClearedV207.push('unknown'),
+    p => p.advancedTrainingClearedV234.push('unknown'),
+    p => { p.modelTrainingClearedV240 = ['unknown']; },
+    p => { p.practiceLabsClearedV209 = ['unknown']; },
+    p => { p.investigationsV235 = { clues: ['unknown'] }; },
+    p => { p.investigationsV236 = { claimed: ['unknown'] }; },
+    p => { p.advancedTrainingClearedV999 = ['unknown']; },
+    p => p.modesV119.claimedContracts.push('unknown')
+  ]) {
+    const altered = JSON.parse(saved);
+    edit(altered.progress);
+    assert.throws(() => loaded.importBackup(JSON.stringify(altered)), /profile-incompatible/);
+    assert.equal(storage.getItem(STANDALONE_TRIALS_STORAGE_KEY), saved);
+    assert.deepEqual(loaded.profile(), JSON.parse(saved));
+  }
+});
+
 test('a new standalone terminal uses the native starters and persists settings in its own slot', () => {
   const campaign = '{"schema":52,"sentinel":"campaign-profile"}';
   const storage = browserStorage({ campaign, 'atf-language-v185': 'fr' });
