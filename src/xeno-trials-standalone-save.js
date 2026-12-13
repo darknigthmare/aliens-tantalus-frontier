@@ -57,9 +57,37 @@ function normalizeProfile(value) {
   return { format: SAVE_FORMAT, schema: SAVE_SCHEMA, progress, settings: normalizeSettings(value.settings) };
 }
 
+// A newer catalog can contain rights or chapters this client cannot restore.
+// Compare claimed IDs after native migration, allowing deduplication, ordering
+// and defaults for older saves, but never silently removing earned progress.
+function retainsIds(claims, restored) {
+  if (!Array.isArray(claims)) return false;
+  const ids = new Set(restored);
+  return claims.every(id => ids.has(id));
+}
+
+function retainsProgress(input, restored) {
+  if (!COUNTERS.every(key => input[key] === restored[key]) || !retainsIds(input.unlocked, restored.unlocked)) return false;
+  const modes = restored.modesV119;
+  for (const [key, value] of Object.entries(input.modesV119)) {
+    if (['campaignCleared', 'challengesCleared', 'hordeCleared', 'operationsCleared', 'dossiers'].includes(key)
+      || key === 'characterRoutesClearedV231') {
+      if (!retainsIds(value, modes[key])) return false;
+    } else if (/^characterRoutesClearedV\d+$/.test(key)) {
+      // V231 used a single array. Later routes each own a chapter list.
+      if (!record(value) || !Object.entries(value).every(([id, chapters]) =>
+        retainsIds(chapters, Object.hasOwn(modes[key] ?? {}, id) ? modes[key][id] : undefined))) return false;
+    }
+  }
+  return true;
+}
+
 function parseProfile(source) {
   if (!fits(source)) throw new Error('profile-size');
-  return normalizeProfile(JSON.parse(source));
+  const input = JSON.parse(source);
+  const profile = normalizeProfile(input);
+  if (!retainsProgress(input.progress, profile.progress)) throw new Error('profile-incompatible');
+  return profile;
 }
 
 /** Owns the standalone slot. Game transactions become visible only after the browser stores them. */
@@ -67,15 +95,28 @@ export function createStandaloneTrialsStore(storage) {
   let raw = null;
   let profile = createProfile();
   let issue = null;
+  let readBlocked = false;
   try {
     raw = storage.getItem(STANDALONE_TRIALS_STORAGE_KEY);
     if (raw !== null) profile = parseProfile(raw);
-  } catch {
-    issue = raw === null ? 'storage-unavailable' : 'profile-unreadable';
+  } catch (error) {
+    issue = raw === null ? 'storage-unavailable'
+      : error.message === 'profile-incompatible' ? 'profile-incompatible' : 'profile-unreadable';
   }
 
   function assertCurrent() {
-    if (storage?.getItem(STANDALONE_TRIALS_STORAGE_KEY) !== raw) {
+    // A failed initial read has no known baseline. A confirmed ownership
+    // change must also remain blocked until the launcher reloads the slot.
+    if (issue === 'storage-unavailable' || issue === 'profile-changed') throw new Error(issue);
+    let current;
+    try {
+      current = storage.getItem(STANDALONE_TRIALS_STORAGE_KEY);
+      readBlocked = false;
+    } catch {
+      readBlocked = true;
+      throw new Error('storage-unavailable');
+    }
+    if (current !== raw) {
       issue = 'profile-changed';
       throw new Error(issue);
     }
@@ -92,11 +133,12 @@ export function createStandaloneTrialsStore(storage) {
   }
 
   function requireProfile() {
+    if (readBlocked) assertCurrent();
     if (issue) throw new Error(issue);
   }
 
   return {
-    get issue() { return issue; },
+    get issue() { return readBlocked ? 'storage-unavailable' : issue; },
     get hasSave() { return raw !== null; },
     isCurrent() {
       try { assertCurrent(); return true; } catch { return false; }

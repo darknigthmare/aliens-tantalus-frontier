@@ -21,6 +21,13 @@ const intent = (airborne, axis) => Object.freeze({ ...(!airborne ? { jump: true 
  * predicted gravity arc the actual one. Continuation uses visible geometry and
  * needs no extra checkpoint/brain state. Other situations retain legacy AI. */
 export function getXenoTrialsAcidJumpPlanV248(match, cpu, target, brain, dt) {
+  return getXenoTrialsHorizontalJumpPlanV248(match, cpu, target, brain, dt, acceptsAcid);
+}
+const acceptsAcid = shot => shot.style === 'acid';
+
+/** Ordinary acid and pulse use the same swept horizontal collision, reaction
+ * window, arena limits and gravity. Each tactic admits its own shot geometry. */
+export function getXenoTrialsHorizontalJumpPlanV248(match, cpu, target, brain, dt, acceptsShot) {
   const tuning = XENO_TRIALS_ACID_JUMP_V248;
   if (!cpu || !target || !brain || !cpu.previousInput || !cpu.rearmControls || !Array.isArray(match?.projectiles)
     || match?.config?.difficulty !== 'hard' || match.phase !== 'active' || match.paused || match.result
@@ -39,11 +46,11 @@ export function getXenoTrialsAcidJumpPlanV248(match, cpu, target, brain, dt) {
   const shots = match.projectiles?.filter(projectile => projectile.owner !== cpu.side && projectile.life > 0) || [];
   if (shots.length !== 1) return null;
   const shot = shots[0], vx = shot.vx ?? shot.direction * 560;
-  if (shot.owner !== target.side || shot.style !== 'acid' || shot.signatureIdV147 || shot.ownerAssistInstanceV233
+  if (shot.owner !== target.side || shot.signatureIdV147 || shot.ownerAssistInstanceV233
     || shot.vy || !Number.isFinite(vx) || vx === 0 || Math.sign(vx) !== -cpu.facing
     || ![shot.x, shot.y, shot.life, cpu.x, cpu.y, cpu.vy].every(Number.isFinite)) return null;
   const body = getXenoTrialsBodyBoundsV105(cpu), observed = brain?.observation;
-  if (!(shot.y > 0 && shot.y < body.height)) return null;
+  if (!(shot.y > 0 && shot.y < body.height) || !acceptsShot(shot, body)) return null;
   let reactionTicks = null, earliestEmissionTick = null;
   if (!airborne) {
     const launch = match.events?.find(event => event.id === shot.id + 1 && event.type === 'attack'

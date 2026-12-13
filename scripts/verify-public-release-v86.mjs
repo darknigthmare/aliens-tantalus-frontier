@@ -1269,9 +1269,15 @@ export const XENO_TRIALS_PORT_ASSET_ROOTS_V250 = Object.freeze([
   'assets/openai/xeno-trials-v247',
   'assets/openai/xeno-trials-v248',
   'assets/openai/xeno-trials-v249',
-  'assets/openai/xeno-trials-v250'
+  'assets/openai/xeno-trials-v250',
+  'assets/openai/xeno-trials-v251'
 ]);
 export const XENO_TRIALS_PORT_PUBLIC_ASSETS_V250 = new Set([
+  'assets/openai/xeno-trials-v251/arbiter-gallery.png',
+  'assets/openai/xeno-trials-v251/humanoid/drive-engineer-chair-suit-heavy-guard-atlas-v251.png',
+  'assets/openai/xeno-trials-v251/humanoid/engineer-armorsuit-light-low-atlas-v251.png',
+  'assets/openai/xeno-trials-v251/humanoid/engineer-battlesuit-light-low-atlas-v251.png',
+  'assets/openai/xeno-trials-v251/humanoid/engineer-respirator-heavy-low-atlas-v251.png',
   'assets/openai/xeno-trials-menu-v222/fighter.webp',
   'assets/openai/xeno-trials-menu-v222/stage.webp',
   'assets/openai/xeno-trials-v209/characters/arachnoid-heavy-impact.png',
@@ -1531,6 +1537,13 @@ export async function verifyXenoTrialsPortAssetsV250(root = process.cwd()) {
   return XENO_TRIALS_PORT_PUBLIC_ASSETS_V250.size;
 }
 const XENO_TRIALS_PORT_SOURCE_ONLY_V250 = new Set([
+  'docs/forge/xeno-trials/V251-GAMEPLAY.md',
+  'scripts/verify-xeno-trials-ai-v251.mjs',
+  'scripts/verify-xeno-trials-arbiter-log-v251.mjs',
+  'scripts/verify-xeno-trials-character-routes-v251.mjs',
+  'scripts/verify-xeno-trials-horde-breach-v251.mjs',
+  'scripts/verify-xeno-trials-painted-humanoid-v251.mjs',
+  'scripts/verify-xeno-trials-painted-atlas-v251.mjs',
   'docs/forge/xeno-trials/V207-STANDALONE-GAMEPLAY.md',
   'docs/forge/xeno-trials/V208-GAMEPLAY.md',
   'docs/forge/xeno-trials/V209-GAMEPLAY.md',

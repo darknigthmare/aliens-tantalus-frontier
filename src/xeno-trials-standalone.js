@@ -1,4 +1,5 @@
 import { AudioDirector } from './audio.js';
+import { getArbiterLogV251, renderArbiterLogV251 } from './xeno-trials-arbiter-log-v251.js';
 import { installAutoTranslationV185 } from './i18n-auto-v185.js';
 import { setLanguageV185 } from './i18n-v185.js';
 import { APP_RELEASE_V143 } from './release-info-v143.js';
@@ -13,6 +14,7 @@ import {
 const COPY = {
   fr: {
     unit: 'Liaison autonome',
+    previous: 'Précédent', following: 'Suivant', certification: 'Campagne MIRE',
     intro: 'Dispositif de simulation biologique',
     description: 'Un terminal MIRE récupéré donne accès aux simulations clandestines de Weyland-Yutani. Traversez la campagne, tenez face aux hordes et remontez jusqu’aux archives Arbiter.',
     settings: 'Paramètres et sauvegarde',
@@ -33,12 +35,14 @@ const COPY = {
     imported: 'La sauvegarde a été restaurée.',
     'profile-unreadable': 'La sauvegarde locale est illisible. Restaurez un fichier Xeno Trials pour récupérer l’accès au terminal.',
     'profile-changed': 'La sauvegarde a changé dans un autre onglet. Rechargez pour continuer.',
-    'storage-unavailable': 'Ce navigateur ne permet pas d’accéder à la sauvegarde locale.',
+    'storage-unavailable': 'Accès à la sauvegarde interrompu. Vérifiez le stockage du navigateur puis rechargez la sauvegarde.',
+    'profile-incompatible': 'Cette version du terminal ne peut pas restaurer toute la progression. La sauvegarde locale est intacte.',
     'backup-invalid': 'La restauration a échoué. Vérifiez que le fichier est une sauvegarde Xeno Trials valide.',
     'save-failed': 'Impossible d’enregistrer les réglages. Les réglages précédents ont été conservés.',
   },
   en: {
     unit: 'Standalone terminal',
+    previous: 'Previous', following: 'Next', certification: 'MIRE campaign',
     intro: 'Biological simulation device',
     description: 'A recovered MIRE terminal opens Weyland-Yutani’s clandestine simulations. Complete the campaign, survive the hordes, and trace the results back to the Arbiter archives.',
     settings: 'Settings and save',
@@ -59,7 +63,8 @@ const COPY = {
     imported: 'Backup restored.',
     'profile-unreadable': 'The local save is unreadable. Restore a Xeno Trials backup to regain terminal access.',
     'profile-changed': 'The save changed in another tab. Reload to continue.',
-    'storage-unavailable': 'This browser cannot access the local save.',
+    'storage-unavailable': 'Save access interrupted. Check browser storage, then reload the save.',
+    'profile-incompatible': 'This terminal version cannot restore all progress. Your local save is untouched.',
     'backup-invalid': 'Restoring failed. Check that the file is a valid Xeno Trials backup.',
     'save-failed': 'Could not save the settings. Your previous settings are still in effect.',
   },
@@ -79,6 +84,7 @@ const controls = el('settings').elements;
 let playing = false;
 let importing = false;
 let notification = null;
+let logPosition = null;
 
 function applyPreferences() {
   const settings = store.settings();
@@ -91,6 +97,13 @@ function applyPreferences() {
   controls.reducedMotion.checked = settings.reducedMotion;
 }
 
+function showRecord(position) {
+  const language = store.settings().language;
+  logPosition = renderArbiterLogV251(el, getArbiterLogV251(store.progress(), language), language, position);
+}
+el('previous').addEventListener('click', () => showRecord(logPosition - 1));
+el('following').addEventListener('click', () => showRecord(logPosition + 1));
+
 function renderLauncher() {
   const copy = COPY[store.settings().language];
   const issue = store.issue;
@@ -99,9 +112,13 @@ function renderLauncher() {
   el('build').textContent = APP_RELEASE_V143.builtAt ? copy.build(APP_RELEASE_V143.displayVersion) : copy.development;
   el('play').textContent = copy[progress.pending ? 'resume' : 'play'];
   el('play').disabled = Boolean(issue) || importing;
+  el('journal').hidden = Boolean(issue);
+  if (!issue) showRecord(logPosition);
+  el('briefing').disabled = Boolean(issue) || importing;
+  if (issue) el('briefing').hidden = true;
   el('stats').textContent = issue ? '' : copy.stats(progress);
   el('status').textContent = copy[notification ?? issue] ?? '';
-  el('reload').hidden = issue !== 'profile-changed';
+  el('reload').hidden = issue !== 'profile-changed' && issue !== 'storage-unavailable';
   el('settings-fields').disabled = Boolean(issue) || importing;
   el('export').disabled = Boolean(issue) || importing;
   el('import').disabled = importing || issue === 'storage-unavailable' || issue === 'profile-changed';
@@ -114,16 +131,19 @@ function returnToLauncher({ close = false } = {}) {
   root.classList.remove('active');
   root.hidden = true;
   launcher.hidden = false;
+  logPosition = null;
   void audio.setScene('menu');
   renderLauncher();
-  const target = store.issue === 'profile-changed' ? el('reload') : el('play');
+  const target = !el('reload').hidden ? el('reload') : store.issue ? el('import') : el('play');
   target.focus({ preventScroll: true });
 }
 
 const trials = new XenoTrialsUiV96({
   root,
   getProgress: store.progress,
-  canCommit: () => playing && !store.issue,
+  // Native result and checkpoint retries must be able to recover from a
+  // temporary storage outage, but only while this tab still owns the slot.
+  canCommit: () => playing && (!store.issue || store.issue === 'storage-unavailable' && store.isCurrent()),
   onCommit: store.commitProgress,
   onReturn: returnToLauncher,
   audioDirector: audio,
@@ -148,14 +168,25 @@ window.addEventListener('online', refreshMenuMedia);
 if (offlineDuels) navigator.serviceWorker.addEventListener('controllerchange', refreshMenuMedia);
 
 function verifyOwnership() {
-  if (store.issue !== 'storage-unavailable' && store.isCurrent()) return true;
+  const unavailable = store.issue === 'storage-unavailable';
+  if (store.isCurrent()) {
+    if (unavailable && !playing) renderLauncher();
+    return true;
+  }
   notification = null;
+  if (playing && store.issue === 'storage-unavailable') {
+    trials.runtime?.pause();
+    trials.message(COPY[store.settings().language]['storage-unavailable']);
+    return false;
+  }
   returnToLauncher({ close: playing });
   return false;
 }
 
-el('play').addEventListener('click', () => {
+function openTerminal(briefing) {
   if (playing || importing || store.issue || !verifyOwnership()) return;
+  const target = briefing && getArbiterLogV251(store.progress()).target;
+  if (briefing && !target) return;
   notification = null;
   playing = true;
   launcher.hidden = true;
@@ -164,8 +195,12 @@ el('play').addEventListener('click', () => {
   void audio.unlock();
   trials.open();
   if (!store.progress().pending) trials.showHomeV119();
-  root.querySelector('[data-xt="return"]').focus({ preventScroll: true });
-});
+  if (target && trials.chooseBranchV119(target.branch) && target.id) trials.chooseActivityV119(target.id);
+  const focus = target && root.querySelector(target.id ? '[data-xt="confirm-fighters"]' : '[data-xt="home-return"]');
+  (focus && !focus.disabled && focus.getClientRects().length ? focus : root.querySelector('[data-xt="return"]')).focus({ preventScroll: true });
+}
+el('play').addEventListener('click', () => openTerminal(false));
+el('briefing').addEventListener('click', () => openTerminal(true));
 
 el('settings').addEventListener('submit', event => event.preventDefault());
 el('settings').addEventListener('change', () => {
@@ -206,9 +241,13 @@ el('file').addEventListener('change', async event => {
   try {
     if (file.size > STANDALONE_TRIALS_SAVE_LIMIT) throw new Error('profile-size');
     store.importBackup(await file.text());
+    logPosition = null;
     notification = 'imported';
     applyPreferences();
-  } catch { notification = store.issue === 'profile-changed' ? null : 'backup-invalid'; }
+  } catch (error) {
+    notification = ['profile-changed', 'storage-unavailable'].includes(store.issue) ? null
+      : error.message === 'profile-incompatible' ? 'profile-incompatible' : 'backup-invalid';
+  }
   finally {
     importing = false;
     renderLauncher();

@@ -804,3 +804,68 @@ recovery.push([REVIEW_DECISIONS_D_SUCCESSORS_20261206, {
   }
 }]);
 // END POST-PASSE-12 RECOVERY REVIEW_DECISIONS_D_SUCCESSORS_20261206
+// BEGIN POST-PASSE-12 RECOVERY XENO_TRIALS_V251_SUCCESSORS_20261213
+import { XENO_TRIALS_V251_SUCCESSORS_20261213 } from './audit-dlc-avp-2004-20261125.mjs';
+recovery.push([XENO_TRIALS_V251_SUCCESSORS_20261213, {
+  "package.json": {
+    "edc5e344d91030e6ce4119b746aa2afddb66dd0438ffe4c4a1d93f9facb5a2cb": [[0, 44082], [44413, 44897]]
+  },
+  "scripts/build-xeno-trials-v207.mjs": {
+    "864892b27878753d7fce960357579cffa28b15d8c248ec02a1af47f4b1c66140": ["import { getXenoTrialsPaintedAssetsV250 } from '../src/xeno-trials-painted-atlas-v250.js';\n", [91, 2086], "export const XENO_TRIALS_BUILD_REVISION = 250;\n", [2133, 5161], "  const paintedMediaV250 = getXenoTrialsPaintedAssetsV250().map(path => required(path.slice(1)));\n", [5259, 5352], "  const assets = new Set([...bootstrapArt, ...audioAssets, ...poseAssets, ...researchAssets, ...researchMedia, ...menuMedia, ...transitMedia, ...paintedMediaV250]);\n", [5517, 8237], "  const shellPaths = [manifestPath, audioManifest, ...modules, ...css, ...bootstrapArt, ...starterArt, ...poseAssets, ...researchMedia, ...researchMenuMedia, ...menuMedia, ...transitMedia, ...paintedMediaV250]\n", [8447, 13820]]
+  },
+  "scripts/verify-audit-v143.mjs": {
+    "4ec08cfddc261cea4b7df77a2e8c5286acd4afaf491abbd812e891d3387fa37f": [[0, 20062], "  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d');\n", [20242, 48615]]
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "dafd116035f7e2facec025b58d18d627a18f498419b9700246ffd9c0df4624d7": [[0, 71849], "  'assets/openai/xeno-trials-v250'\n", [71920, 71985], [72408, 92393], [92760, 144954]]
+  },
+  "scripts/verify-xeno-trials-spatial-outro-v220.mjs": {
+    "85e21f6c65e840ac316db0d99993a471f246248e3d46ce227eeb198a60dab111": [[0, 664], "import { advanceXenoTrialsOutroV155, createXenoTrialsExitV157, createXenoTrialsOutroV155,\n", [783, 7330], [12278, 15101]]
+  },
+  "scripts/verify-xeno-trials-standalone.mjs": {
+    "ffe1be870fa8966edd983d7e0fcbe2237a38fde21b5f277725286bfc4818dfda": [[0, 469], [766, 5802], [10981, 12486]]
+  },
+  "src/xeno-trials-ai-v248.js": {
+    "8f4e608a69f4ef57682f8d7a762ba30a8ebfaa0144b92d2da489888df1a154b2": [[0, 1652], [2054, 3549], "  if (shot.owner !== target.side || shot.style !== 'acid' || shot.signatureIdV147 || shot.ownerAssistInstanceV233\n", [3638, 3897], "  if (!(shot.y > 0 && shot.y < body.height)) return null;\n", [3983, 7399]]
+  },
+  "src/xeno-trials-character-route-ui-v231.js": {
+    "4158978d4e1842469522da8ae0bde0ceee04508caf07710f29bb12371df776c8": ["import { XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V245 as branch,\n  XENO_TRIALS_CHARACTER_ROUTES_V245 as XENO_TRIALS_CHARACTER_ROUTES_V236,\n  resolveXenoTrialsCharacterRouteChapterV245 as resolveXenoTrialsCharacterRouteChapterV236 } from './xeno-trials-character-routes-v245.js';\n", [275, 4594]]
+  },
+  "src/xeno-trials-engine-v96.js": {
+    "ae8d92221849c3e3e43aeb5dd9506a0344da1bb7e145407ca6e7cdcab65a83ff": [[0, 1911], "import { chooseXenoTrialsHardTacticsV250 as chooseXenoTrialsHardTacticsV209 } from './xeno-trials-ai-v250.js';\n", [2022, 92884]]
+  },
+  "src/xeno-trials-presentation-art-v230.js": {
+    "9d7b8ea655d6165bbeb0078cbd422d376c920ce0fc6a09c2e81a46c048058319": ["import { getXenoTrialsPaintedPresentationV250 as getXenoTrialsPaintedPresentationV240 } from './xeno-trials-painted-atlas-v250.js';\n", [132, 2052]]
+  },
+  "src/xeno-trials-progress-v96.js": {
+    "0551472ecb9e156c2950f5591ca6738688e7fc78d32dc382e4c9856b3ab910d6": [[0, 1660], "import { normalizeXenoTrialsModesProgressV245 as normalizeXenoTrialsModesProgressV119,\n  resolveXenoTrialsActivityV245 as resolveXenoTrialsActivityV119,\n  settleXenoTrialsActivityV245 as settleXenoTrialsActivityV119 } from './xeno-trials-character-route-modes-v245.js';\n", [1930, 36406]]
+  },
+  "src/xeno-trials-replay-v232.js": {
+    "ef88be7347ce4fb637e05080eeac7c88c4f59a19ae129c3338a2060952c8cf50": [[0, 1496], "export const XENO_TRIALS_REPLAY_SOURCE_HASH_V232 = '5787ce604c9ffd355aa75cd7974679a30f0f36c00303415e65095381ce908bb7';\n", [1615, 32308]]
+  },
+  "src/xeno-trials-runtime-v96.js": {
+    "1eb161a16877c22414cd391811998ee6b3f5021a4df49cda9b214744d2a904a1": ["import { getXenoTrialsPaintedAssetsV250 as getXenoTrialsPaintedAssetsV240, getXenoTrialsPaintedEntriesV250 as getXenoTrialsPaintedEntriesV240, getXenoTrialsPaintedNativePoseV250 as getXenoTrialsPaintedNativePoseV240, getXenoTrialsPaintedEnvelopeV250 as getXenoTrialsPaintedEnvelopeV240, getXenoTrialsPaintedFighterEnvelopeV250 as getXenoTrialsPaintedFighterEnvelopeV240, drawXenoTrialsPaintedFrameV250 as drawXenoTrialsPaintedFrameV240 } from './xeno-trials-painted-atlas-v250.js';\n", [482, 7946], "import { drawXenoTrialsReinforcementV201 } from './xeno-trials-reinforcements-v201.js';\n", [8030, 50424], "      ? drawXenoTrialsReinforcementV201(context, match, cameraView, reduceMotion()) : null;\n", [50514, 133573]]
+  },
+  "src/xeno-trials-sequences-v155.js": {
+    "185007daf80db9d232f66ffb8c6d5d2dadf408870cf59ca9f601e582c4ec41b5": [[0, 28225], " let exitElapsed=state.elapsedMs;\n", [28271, 29205], [29224, 29250], " const travel=omitted?1:clamp((exitElapsed-XENO_TRIALS_EXIT_V157.turnMs)/p.travelMs);\n", [29585, 30154]]
+  },
+  "src/xeno-trials-standalone-save.js": {
+    "5eb792e435758f1ce7070a2c9b27e2b2af70f4568f23db9c7ed283120435945d": [[0, 2872], [4103, 4189], "  return normalizeProfile(JSON.parse(source));\n", [4385, 4616], [4643, 4760], "  } catch {\n    issue = raw === null ? 'storage-unavailable' : 'profile-unreadable';\n", [4927, 4961], "    if (storage?.getItem(STANDALONE_TRIALS_STORAGE_KEY) !== raw) {\n", [5444, 5827], [5865, 5920], "    get issue() { return issue; },\n", [5993, 6695]]
+  },
+  "src/xeno-trials-standalone.js": {
+    "aaddce3ccfee5877d41dbdd1ac7586732be66b89ec68e20b24976ce8d6d8a9ef": [[0, 44], [137, 660], [743, 2014], "    'storage-unavailable': 'Ce navigateur ne permet pas d’accéder à la sauvegarde locale.',\n", [2281, 2557], [2634, 3757], "    'storage-unavailable': 'This browser cannot access the local save.',\n", [3969, 4711], [4735, 5264], [5609, 6108], [6288, 6415], "  el('reload').hidden = issue !== 'profile-changed';\n", [6503, 6974], [6996, 7047], "  const target = store.issue === 'profile-changed' ? el('reload') : el('play');\n", [7143, 7263], "  canCommit: () => playing && !store.issue,\n", [7520, 8623], "  if (store.issue !== 'storage-unavailable' && store.isCurrent()) return true;\n", [8783, 8806], [8991, 9050], "el('play').addEventListener('click', () => {\n", [9084, 9157], [9265, 9483], "  root.querySelector('[data-xt=\"return\"]').focus({ preventScroll: true });\n});\n", [9988, 11366], [11390, 11445], "  } catch { notification = store.issue === 'profile-changed' ? null : 'backup-invalid'; }\n", [11654, 12659]]
+  },
+  "src/xeno-trials-ui-v96.js": {
+    "e942089d1b30c462e85ce4364719f5710c9226ea5acce24f06197d6b13037d87": [[0, 2127], "import { XENO_TRIALS_CHARACTER_ROUTES_V245 as XENO_TRIALS_CHARACTER_ROUTES_V234, getXenoTrialsCharacterRouteViewV245 as getXenoTrialsCharacterRouteViewV234 } from './xeno-trials-character-routes-v245.js';\nimport { resolveXenoTrialsActivityV245 as resolveXenoTrialsActivityV119 } from './xeno-trials-character-route-modes-v245.js';\n", [2458, 113486], [113731, 116160], [116241, 121596], "    story.innerHTML = route ? renderXenoTrialsCharacterRouteStoryV231(route, currentLanguageV185(), routeStage ? stagePreviewImageV192(routeStage, routeStage.label, this.usesLocalMenuMediaV222()) : '') : '';\n", [121906, 226935]]
+  },
+  "sw.js": {
+    "66b85a2e393b6b6ec493d521fe068f5ce23107935d4fa8daf09c1b3dd99bebe9": [[0, 91], "const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d';\n", [256, 286], [1022, 73348]]
+  },
+  "xeno-trials-standalone.css": {
+    "1f00e8860a129bf1d9e8d6353ec6ea1c3f74e2aef7315e6d45959b0b4385cd5f": [[0, 1060], ".xts-hero-picture { object-fit: cover; object-position: center; }\n", [1127, 1177], "  background: linear-gradient(to top, #070d0b 4%, #070d0bcc 35%, transparent 76%),\n    linear-gradient(to right, #08110ecf, #08110e5c 40%, #08110e0d 75%);\n", [1333, 1336], ".xts-intro { width: 100%; padding: clamp(24px, 5vw, 72px); }\n", [1399, 2324], [2651, 2874], [4669, 6026], "@media (max-width: 600px) {\n", [6246, 6301], "  .xts-hero-picture { object-position: 43%; }\n  .xts-hero::after { background: linear-gradient(to top, #070d0b 5%, #070d0bde 34%, #070d0b22 75%); }\n  .xts-hero { min-height: max(430px, 68svh); }\n", [7001, 7004], [7536, 7678]]
+  },
+  "xeno-trials.html": {
+    "b7736a80f8c07bd04fb01494989290c8d239d05f0d21e3e1b0ac289551b3288e": [[0, 1227], "      <img class=\"xts-hero-picture\" src=\"/assets/openai/campaign/xeno-arbiter-v190/arbiter-recovery.png\" alt=\"\" width=\"1672\" height=\"941\" fetchpriority=\"high\">\n", [1376, 1941], [2044, 2457], [3819, 5619]]
+  }
+}]);
+// END POST-PASSE-12 RECOVERY XENO_TRIALS_V251_SUCCESSORS_20261213

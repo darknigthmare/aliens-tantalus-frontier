@@ -1,6 +1,18 @@
 // Static offline shell. The release builder verifies local imports and stamps this cache.
-const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d';
+const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-xeno-trials-v251';
 const SHELL = Object.freeze([
+  '/assets/openai/xeno-trials-v251/arbiter-gallery.png',
+  '/assets/openai/xeno-trials-v251/humanoid/drive-engineer-chair-suit-heavy-guard-atlas-v251.png',
+  '/assets/openai/xeno-trials-v251/humanoid/engineer-armorsuit-light-low-atlas-v251.png',
+  '/assets/openai/xeno-trials-v251/humanoid/engineer-battlesuit-light-low-atlas-v251.png',
+  '/assets/openai/xeno-trials-v251/humanoid/engineer-respirator-heavy-low-atlas-v251.png',
+  '/src/xeno-trials-ai-v251.js',
+  '/src/xeno-trials-arbiter-log-v251.js',
+  '/src/xeno-trials-character-routes-v251.js',
+  '/src/xeno-trials-character-route-modes-v251.js',
+  '/src/xeno-trials-horde-breach-v251.js',
+  '/src/xeno-trials-painted-atlas-v251.js',
+  '/src/xeno-trials-painted-humanoid-v251.js',
   '/assets/openai/xeno-trials-v250/humanoid/drive-engineer-chair-suit-low-evade-atlas-v250.png',
   '/assets/openai/xeno-trials-v250/humanoid/engineer-armorsuit-heavy-guard-atlas-v250.png',
   '/assets/openai/xeno-trials-v250/humanoid/engineer-battlesuit-heavy-guard-atlas-v250.png',

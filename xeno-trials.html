@@ -22,13 +22,14 @@
       <span class="xts-build" data-xts="build"></span>
     </header>
     <section class="xts-hero" aria-labelledby="xts-title">
-      <img class="xts-hero-picture" src="/assets/openai/campaign/xeno-arbiter-v190/arbiter-recovery.png" alt="" width="1672" height="941" fetchpriority="high">
+      <img class="xts-hero-picture" src="/assets/openai/xeno-trials-v251/arbiter-gallery.png" alt="" width="1672" height="941" fetchpriority="high">
       <div class="xts-intro">
         <p class="xts-kicker" data-xts-copy="intro">Dispositif de simulation biologique</p>
         <h1 id="xts-title">Xeno <span>Trials</span></h1>
         <p class="xts-description" data-xts-copy="description">Un terminal MIRE récupéré donne accès aux simulations clandestines de Weyland-Yutani. Traversez la campagne, tenez face aux hordes et remontez jusqu’aux archives Arbiter.</p>
         <div class="xts-actions">
           <button type="button" class="button primary" data-xts="play" disabled>Ouvrir le terminal</button>
+          <button type="button" class="button" data-xts="briefing" hidden>Briefing de mission</button>
           <a class="xts-settings-link" href="#xts-settings" data-xts-copy="settings">Paramètres et sauvegarde</a>
         </div>
         <p class="xts-stats" data-xts="stats"></p>
@@ -36,6 +37,28 @@
     </section>
     <p class="xts-status" data-xts="status" role="status" aria-live="polite"></p>
     <button type="button" class="button" data-xts="reload" data-xts-copy="reload" hidden>Recharger la sauvegarde</button>
+    <section class="xts-journal" data-xts="journal" aria-labelledby="xts-journal-title" hidden>
+      <div class="xts-evidence">
+        <img src="/assets/openai/campaign/xeno-arbiter-v190/arbiter-recovery.png" alt="" width="1672" height="941" loading="lazy">
+        <span data-xts="journal-id"></span>
+      </div>
+      <div class="xts-transcript">
+        <div class="xts-track"><span data-xts="record-number"></span><div data-xts="record-nav">
+          <button type="button" data-xts="previous"><span aria-hidden="true">←</span> <span data-xts-copy="previous">Précédent</span></button>
+          <button type="button" data-xts="following"><span data-xts-copy="following">Suivant</span> <span aria-hidden="true">→</span></button>
+        </div></div>
+        <div aria-live="polite" aria-atomic="true">
+          <h2 id="xts-journal-title" data-xts="record-title"></h2>
+          <p data-xts="record-body"></p>
+        </div>
+      </div>
+      <div class="xts-clearance">
+        <div class="xts-track"><label for="xts-clearance" data-xts-copy="certification">Campagne MIRE</label><span data-xts="campaign-count"></span></div>
+        <progress id="xts-clearance" data-xts="campaign-progress" value="0" max="19"></progress>
+        <strong data-xts="campaign-target"></strong>
+        <span data-xts="record-next"></span>
+      </div>
+    </section>
     <section class="xts-settings" id="xts-settings" aria-labelledby="xts-settings-title">
       <h2 id="xts-settings-title" data-xts-copy="settings">Paramètres et sauvegarde</h2>
       <form data-xts="settings" class="xts-settings-form">

@@ -4,6 +4,9 @@ import { ARBITER_PROGRAMS_V191 } from '../src/xeno-arbiter-protocols-v191.js';
 import { getXenoTrialsArchiveAccessV207 } from '../src/xeno-trials-archive-access-v207.js';
 import { createXenoTrialsMatchV96, getXenoTrialsSnapshotV96, stepXenoTrialsMatchV96, XENO_TRIALS_STEP_V96 } from '../src/xeno-trials-engine-v96.js';
 import { XENO_TRIALS_CAMPAIGN_V119 } from '../src/xeno-trials-modes-v119.js';
+import { XENO_TRIALS_BIG_CHAP_ROUTE_V231 } from '../src/xeno-trials-character-routes-v231.js';
+import { XENO_TRIALS_NEW_CHARACTER_ROUTES_V245 } from '../src/xeno-trials-character-routes-v245.js';
+import { XENO_TRIALS_NEW_CHARACTER_ROUTES_V251 } from '../src/xeno-trials-character-routes-v251.js';
 import { beginXenoTrialsV96, checkpointXenoTrialsDuelV197 } from '../src/xeno-trials-progress-v96.js';
 import { createStandaloneTrialsStore, STANDALONE_TRIALS_STORAGE_KEY } from '../src/xeno-trials-standalone-save.js';
 
@@ -91,6 +94,101 @@ test('an unreadable slot is preserved until a valid backup explicitly replaces i
   damaged.importBackup(backup.exportBackup());
   assert.equal(damaged.issue, null);
   assert.deepEqual(damaged.profile(), backup.profile());
+});
+
+test('a temporary read outage blocks writes until the same slot is verified, including on a native retry', () => {
+  const storage = browserStorage();
+  const store = createStandaloneTrialsStore(storage);
+  store.commitSettings({ effects: 42 });
+  const read = storage.getItem;
+  const saved = read(STANDALONE_TRIALS_STORAGE_KEY);
+  storage.getItem = () => { throw new Error('access denied'); };
+  assert.equal(store.isCurrent(), false);
+  assert.equal(store.issue, 'storage-unavailable');
+  assert.throws(() => store.commitSettings({ effects: 75 }), /storage-unavailable/);
+  assert.equal(read(STANDALONE_TRIALS_STORAGE_KEY), saved);
+  assert.equal(store.settings().effects, 42);
+  storage.getItem = read;
+  const started = beginXenoTrialsV96(store.progress(), { playerId: 'warrior' }, { standaloneV207: true });
+  assert.equal(started.applied, true);
+  store.commitProgress(started.state);
+  assert.equal(store.issue, null);
+  assert.equal(createStandaloneTrialsStore(storage).progress().pending.matchId, started.config.matchId);
+  assert.equal(store.settings().effects, 42);
+
+  const other = createStandaloneTrialsStore(storage);
+  storage.getItem = () => { throw new Error('another interruption'); };
+  assert.equal(store.isCurrent(), false);
+  storage.getItem = read;
+  other.commitSettings({ effects: 26 });
+  assert.throws(() => store.commitSettings({ effects: 99 }), /profile-changed/);
+  assert.equal(store.issue, 'profile-changed');
+  assert.equal(createStandaloneTrialsStore(storage).settings().effects, 26);
+});
+
+test('failed first reads require reloading and do not give a blank store ownership of an existing profile', () => {
+  const storage = browserStorage();
+  const owner = createStandaloneTrialsStore(storage);
+  owner.commitSettings({ language: 'en', music: 5 });
+  const read = storage.getItem;
+  storage.getItem = () => { throw new Error('security'); };
+  const blocked = createStandaloneTrialsStore(storage);
+  assert.equal(blocked.issue, 'storage-unavailable');
+  storage.getItem = read;
+  assert.equal(blocked.isCurrent(), false);
+  assert.throws(() => blocked.importBackup(createStandaloneTrialsStore(browserStorage()).exportBackup()), /storage-unavailable/);
+  assert.deepEqual(createStandaloneTrialsStore(storage).profile(), owner.profile());
+});
+
+test('a backup cannot silently lose credits, unlocks, campaign victories or route chapters on restore', () => {
+  const storage = browserStorage();
+  const store = createStandaloneTrialsStore(storage);
+  store.commitSettings({ language: 'en', music: 22 });
+  const saved = storage.getItem(STANDALONE_TRIALS_STORAGE_KEY);
+  const route = XENO_TRIALS_NEW_CHARACTER_ROUTES_V251[0];
+  for (const damage of [
+    p => { p.credits = 1_000_001; },
+    p => { p.unlocked.push('future-unsupported-specimen'); },
+    p => { p.modesV119.campaignCleared.push('unavailable-campaign-mission'); },
+    p => { p.modesV119.characterRoutesClearedV231 = [XENO_TRIALS_BIG_CHAP_ROUTE_V231.chapters[1].id]; },
+    p => { p.modesV119.characterRoutesClearedV251 = { [route.id]: [route.chapters[1].id] }; },
+    p => { p.modesV119.characterRoutesClearedV999 = { unknown: ['future-chapter'] }; },
+  ]) {
+    const input = JSON.parse(saved);
+    damage(input.progress);
+    const file = JSON.stringify(input);
+    assert.throws(() => store.importBackup(file), /profile-incompatible/);
+    assert.equal(store.exportBackup(), saved);
+    assert.equal(storage.getItem(STANDALONE_TRIALS_STORAGE_KEY), saved);
+    const newer = browserStorage({ [STANDALONE_TRIALS_STORAGE_KEY]: file });
+    const incompatible = createStandaloneTrialsStore(newer);
+    assert.equal(incompatible.issue, 'profile-incompatible');
+    assert.throws(() => incompatible.commitSettings({ music: 91 }), /profile-incompatible/);
+    assert.equal(newer.getItem(STANDALONE_TRIALS_STORAGE_KEY), file);
+    incompatible.importBackup(saved);
+    assert.equal(incompatible.issue, null);
+    assert.deepEqual(incompatible.profile(), store.profile());
+  }
+});
+
+test('legacy and current route history migrate together without requiring optional fields or granting a loan', () => {
+  const storage = browserStorage();
+  const store = createStandaloneTrialsStore(storage);
+  const legacy = store.profile();
+  const first = XENO_TRIALS_BIG_CHAP_ROUTE_V231.chapters[0].id;
+  const older = XENO_TRIALS_NEW_CHARACTER_ROUTES_V245[0];
+  const current = XENO_TRIALS_NEW_CHARACTER_ROUTES_V251[0];
+  legacy.progress.modesV119.characterRoutesClearedV231 = [first, first];
+  legacy.progress.modesV119.characterRoutesClearedV245 = { [older.id]: [older.chapters[0].id] };
+  delete legacy.progress.modesV119.operationsCleared;
+  store.importBackup(JSON.stringify(legacy));
+  assert.deepEqual(store.progress().modesV119.characterRoutesClearedV231, [first]);
+  assert.deepEqual(store.progress().modesV119.operationsCleared, []);
+  const next = store.profile();
+  next.progress.modesV119.characterRoutesClearedV251 = { [current.id]: current.chapters.slice(0, 2).map(chapter => chapter.id) };
+  store.importBackup(JSON.stringify(next));
+  assert.deepEqual(createStandaloneTrialsStore(storage).profile(), next);
+  assert.deepEqual(store.progress().unlocked, legacy.progress.unlocked);
 });
 
 test('every standalone Arbiter ticket requires completion of the MIRE campaign and uses the native ticket engine', () => {

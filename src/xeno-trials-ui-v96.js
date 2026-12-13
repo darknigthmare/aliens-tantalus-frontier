@@ -14,8 +14,8 @@ import { getXenoTrialsAdvancedTrainingConfigV247 as getXenoTrialsAdvancedTrainin
 import { renderXenoTrialsAdvancedTrainingBoardV247 as renderXenoTrialsAdvancedTrainingBoardV234, readXenoTrialsAdvancedTrainingSelectionV247 as readXenoTrialsAdvancedTrainingSelectionV234 } from './xeno-trials-projectile-defense-training-ui-v247.js';
 import { createXenoTrialsArchiveMapV234, loadXenoTrialsArchiveMapV234, saveXenoTrialsArchiveMapV234,
   selectXenoTrialsArchiveNodeV234, claimXenoTrialsArchiveFragmentV234, renderXenoTrialsArchiveMapV234 } from './xeno-trials-archive-map-v234.js';
-import { XENO_TRIALS_CHARACTER_ROUTES_V245 as XENO_TRIALS_CHARACTER_ROUTES_V234, getXenoTrialsCharacterRouteViewV245 as getXenoTrialsCharacterRouteViewV234 } from './xeno-trials-character-routes-v245.js';
-import { resolveXenoTrialsActivityV245 as resolveXenoTrialsActivityV119 } from './xeno-trials-character-route-modes-v245.js';
+import { XENO_TRIALS_CHARACTER_ROUTES_V251 as XENO_TRIALS_CHARACTER_ROUTES_V234, getXenoTrialsCharacterRouteViewV251 as getXenoTrialsCharacterRouteViewV234 } from './xeno-trials-character-routes-v251.js';
+import { resolveXenoTrialsActivityV251 as resolveXenoTrialsActivityV119 } from './xeno-trials-character-route-modes-v251.js';
 import { renderReplayArchiveV232 } from './xeno-trials-exhibition-ui-v232.js';
 import { renderXenoTrialsExhibitionFormV239 as renderXenoTrialsExhibitionFormV233, buildExhibitionConfigV239 as buildExhibitionConfigV233, readXenoTrialsExhibitionSelectionV239 as readXenoTrialsExhibitionSelectionV233 } from './xeno-trials-exhibition-ui-v239.js';
 import { getXenoTrialsTouchZonesV233 } from './xeno-trials-exhibition-presentation-v233.js';
@@ -1222,6 +1222,10 @@ export class XenoTrialsUiV96 {
     const config = this.state().pending?.config;
     if (!config) return;
     this.activityV119 = config.activityV119 || null; this.branchV119 = getArbiterProgramV191(config.activityV119?.id) ? ARCHIVE_BRANCH_V191 : config.activityV119?.branch === 'challenges' ? challengeBranchV179(config.activityV119.id) : config.activityV119?.branch || 'on-demand';
+    if (this.branchV119 === CHARACTER_ROUTES) {
+      const route = XENO_TRIALS_CHARACTER_ROUTES_V234.find(entry => entry.chapters.some(chapter => chapter.id === this.activityV119.id));
+      if (route) this.characterRouteV232 = route.id;
+    }
     if (FIGHTERS.some(f => f.id === config.playerId)) this.selected = config.playerId;
     if (FACTIONS.some(f => f.id === config.factionId)) this.form.elements.factionId.value = config.factionId;
     this.updateOpponents(config.opponentId);
@@ -1252,6 +1256,7 @@ export class XenoTrialsUiV96 {
     const activity = resolveXenoTrialsActivityV119({ branch, id }, this.state().modesV119);
     if (!activity) return false;
     this.activityV119 = { branch, id };
+    if (branch === CHARACTER_ROUTES) this.characterRouteV232 = activity.routeId;
     if (activity.forcedPlayerId) this.selected = activity.forcedPlayerId;
     if (this.state().modesV119.challengeRun?.id === id) this.selected = this.state().modesV119.challengeRun.playerId;
     if (activity.requiredFamily) this.el('family').value = activity.requiredFamily;
@@ -1289,7 +1294,9 @@ export class XenoTrialsUiV96 {
     const story = this.el('character-route-story');
     story.hidden = !route;
     const routeStage = route && STAGES.find(stage => stage.id === route.chapters[Math.min(route.clearedCount, route.chapters.length - 1)].stageId);
-    story.innerHTML = route ? renderXenoTrialsCharacterRouteStoryV231(route, currentLanguageV185(), routeStage ? stagePreviewImageV192(routeStage, routeStage.label, this.usesLocalMenuMediaV222()) : '') : '';
+    story.innerHTML = route ? renderXenoTrialsCharacterRouteStoryV231(
+      { ...route, startsUnlocked: route.startsUnlocked || state.unlocked.includes(route.fighterId) },
+      currentLanguageV185(), routeStage ? stagePreviewImageV192(routeStage, routeStage.label, this.usesLocalMenuMediaV222()) : '') : '';
     if (this.branchV119 === 'practice') {
       const cleared = state.practiceClearedV207 || [];
       if (sandboxForm.elements) for (const [name, value] of Object.entries(normalizeXenoTrialsSandboxV208(state.practiceSandboxV208))) {

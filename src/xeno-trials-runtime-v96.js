@@ -1,4 +1,4 @@
-import { getXenoTrialsPaintedAssetsV250 as getXenoTrialsPaintedAssetsV240, getXenoTrialsPaintedEntriesV250 as getXenoTrialsPaintedEntriesV240, getXenoTrialsPaintedNativePoseV250 as getXenoTrialsPaintedNativePoseV240, getXenoTrialsPaintedEnvelopeV250 as getXenoTrialsPaintedEnvelopeV240, getXenoTrialsPaintedFighterEnvelopeV250 as getXenoTrialsPaintedFighterEnvelopeV240, drawXenoTrialsPaintedFrameV250 as drawXenoTrialsPaintedFrameV240 } from './xeno-trials-painted-atlas-v250.js';
+import { getXenoTrialsPaintedAssetsV251 as getXenoTrialsPaintedAssetsV240, getXenoTrialsPaintedEntriesV251 as getXenoTrialsPaintedEntriesV240, getXenoTrialsPaintedNativePoseV251 as getXenoTrialsPaintedNativePoseV240, getXenoTrialsPaintedEnvelopeV251 as getXenoTrialsPaintedEnvelopeV240, getXenoTrialsPaintedFighterEnvelopeV251 as getXenoTrialsPaintedFighterEnvelopeV240, drawXenoTrialsPaintedFrameV251 as drawXenoTrialsPaintedFrameV240 } from './xeno-trials-painted-atlas-v251.js';
 import { getXenoTrialsCurrentStageV239, getXenoTrialsStageLinksViewV239, XENO_TRIALS_STAGE_LINKS_V239 } from './xeno-trials-stage-links-v239.js';
 import { XENO_TRIALS_TRANSIT_ART_V239, drawXenoTrialsTransitArtV239 } from './xeno-trials-transit-art-v239.js';
 import { createXenoTrialsInputBufferV239 } from './xeno-trials-input-buffer-v239.js';
@@ -69,7 +69,7 @@ import { drawXenoTrialsNeutralFinisherV211 } from './xeno-trials-finishers-v211.
 import { drawXenoTrialsIsolationApproachV212 } from './xeno-trials-finishers-v212.js';
 import { drawXenoTrialsContactStepV213 } from './xeno-trials-finishers-v213.js';
 import { getXenoTrialsHordeProtocolV180 } from './xeno-trials-horde-v180.js';
-import { drawXenoTrialsReinforcementV201 } from './xeno-trials-reinforcements-v201.js';
+import { drawXenoTrialsHordeBreachV251 } from './xeno-trials-horde-breach-v251.js';
 import { getXenoTrialsStageAssetsV180, getXenoTrialsStageDepthViewV180 } from './xeno-trials-stage-depth-v180.js';
 import { getXenoTrialsStageSceneV190, getXenoTrialsStageAssetsV190 } from './xeno-trials-stage-scenes-v190.js';
 import { drawXenoTrialsStageRearV190, drawXenoTrialsStageFrontV190 } from './xeno-trials-stage-scenes-render-v190.js';
@@ -606,7 +606,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     replaySceneDirtyV232 = false;
     drawXenoTrialsStageEventsV211(context, stage, cameraView, stageEventsV211);
     reinforcementV201 = loaded && !assetFailure && !presentationView().blocksSimulation
-      ? drawXenoTrialsReinforcementV201(context, match, cameraView, reduceMotion()) : null;
+      ? drawXenoTrialsHordeBreachV251(context, match, cameraView, reduceMotion()) : null;
   }
   function drawFighter(fighter, preparedReaction = null) {
     const exitView=getXenoTrialsExitViewV157(match,fighter,exitV157,reduceMotion());
