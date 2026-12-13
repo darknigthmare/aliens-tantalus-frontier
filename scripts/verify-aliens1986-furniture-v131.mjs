@@ -29,7 +29,9 @@ test('local V131 advances exactly the reviewed V130 builder endpoint and keeps o
  assert.equal(v131[builderPathV131].previousSha256,v130[builderPathV131].currentSha256);
  assert.equal(v131[builderPathV131].currentSha256,'59a292fe83c8d3f5ae027a38227977847c6ecb0a452cd4a37db2023ddb678f33');
  const actual=createHash('sha256').update(await readFile(join(checkoutV131,builderPathV131))).digest('hex');
- assert.equal(advance(builderPathV131,v130[builderPathV131].currentSha256),actual);
+ const endpoint = advance(builderPathV131,v130[builderPathV131].currentSha256);
+ assert.equal(endpoint,v131[builderPathV131].currentSha256);
+ assert.equal(sourceAdmissionsV131.reviewedAliens1986RasterDigestV132(builderPathV131,endpoint),actual);
  for(const endpoint of [v130[builderPathV131].previousSha256,v131[builderPathV131].currentSha256,'0'.repeat(64),undefined])assert.throws(()=>advance(builderPathV131,endpoint),/Broken Aliens 1986 V131 presentation predecessor/);
  for(const path of ['constructor','__proto__','toString',builderPathV131+'/extra','scripts/derive-aliens1986-raster-v117.mjs','modules/aliens-1986/v131/raster-furniture-v131.mjs'])assert.equal(advance(path,'unchanged-foreign-endpoint'),'unchanged-foreign-endpoint');
 });

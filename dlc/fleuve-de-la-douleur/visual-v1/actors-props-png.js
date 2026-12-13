@@ -137,6 +137,11 @@
     ration: ['FOOD', 0, -18, 7, '#314a3f'],
     sign: ['HADLEY’S HOPE', 0, -144, 13, '#cbd6bc']
   });
+  // Mirrors the phase boundary in the native overalls drawing. Both still
+  // and moving poses must revert to that drawing when the matching PNG fails.
+  function outfit(id, state) {
+    return id === 'newt' && state?.phase >= 3 ? 'late' : 'normal';
+  }
   P.person = function (body, id, player, multiplier) {
     player = Boolean(player);
     if (multiplier === undefined) multiplier = 1;
@@ -149,9 +154,6 @@
     if (!sprites || !identity || body.aim || body.hurt > 0 || body.hp <= 0
       || body.reload > 0
       || state && state.passages && state.passages.transit
-      // This crouch keeps both overall straps from the early-colony reference.
-      // The late collapse has a different native wardrobe state.
-      || identity === 'newt' && (body.crouch || moving) && state && state.phase >= 3
       || player && state && state.status === 'dead'
       || player && sim && sim.cooldown > 0) return originalPerson.call(this, body, id, player, multiplier);
     const armed = !body.appearance && (id === 'brackett' || id === 'paris');
@@ -160,18 +162,18 @@
     // Crouching is a real body state, including when a Marine has put away
     // their weapon. A standing stowed PNG cannot represent that lower pose.
     const pose = body.crouch ? 'crouch' : body.stowed ? 'stowed' : 'idle';
-    const facing = body.facing || 1;
-    const entryForMotion = moving && !this.reduced && player && !body.appearance && !body.crouch
-      && weapon === 'none' && body.walk > 0 && sprites.walking(identity, body.walk);
+    const facing = body.facing || 1, wardrobe = outfit(identity, state);
+    const entryForMotion = moving && !this.reduced && player && !body.appearance
+      && weapon === 'none' && body.walk > 0 && sprites.walking(identity, body.walk, wardrobe, body.crouch);
     if (moving && !entryForMotion) return originalPerson.call(this, body, id, player, multiplier);
     let entry = entryForMotion || sprites.select({ category: 'person', targetId: identity,
-      pose, weapon, state: 'normal', facing });
+      pose, weapon, state: wardrobe, facing });
     // In both native person renderers, stowed only changes an armed Marine's
     // hands/weapon. Unarmed standing portraits have the exact idle silhouette.
     // Keep explicit stowed art first; never borrow idle for crouch or motion.
     if (!entry && !armed && body.stowed && !body.crouch)
       entry = sprites.select({ category: 'person', targetId: identity,
-        pose: 'idle', weapon: 'none', state: 'normal', facing });
+        pose: 'idle', weapon: 'none', state: wardrobe, facing });
     if (!entry) return originalPerson.call(this, body, id, player, multiplier);
     const position = this.project(body.x, body.z), scale = this.scale * (.82 + body.z * .28) * multiplier;
     let drawn = false;
@@ -189,8 +191,8 @@
   if (originalConnector) P.connectorActor = function (x, y, id, walk, facing = 1, stowed = false) {
     const state = this.fidelitySim?.s, transit = state?.passages?.transit;
     const frame = transit?.stage === 'travel' && transit.type === 'stairs'
-      && state.character === id && !this.reduced && !(id === 'newt' && state.phase >= 3)
-      && root.ROP_SPRITES?.walking(id, walk);
+      && state.character === id && !this.reduced
+      && root.ROP_SPRITES?.walking(id, walk, outfit(id, state));
     if (frame) {
       const scale = this.scale * (.82 + .7 * .28) * 1.02;
       if (root.ROP_SPRITES.draw(this.ctx, frame, { x, y, scale, facing })) return;

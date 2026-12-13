@@ -1,0 +1,95 @@
+{
+  "schema": "player-ensembles-pass16",
+  "date": "2026-12-14",
+  "base": "e957f9c6",
+  "approved1to1": 0,
+  "scope": "Accroupissement, pas bas, reprise et relèvement des avatars modulaires. Cas de référence, Secours en altitude, profil gauche à 0,35 s.",
+  "prior": [
+    "docs/development/PLAYER_ENSEMBLES_PASS15_20261214.json"
+  ],
+  "changes": [
+    "Le bassin se décale vers l’arrière et remonte selon l’appui de la jambe arrière. La ceinture du pantalon suit les deux hanches au-dessous de la veste.",
+    "La botte libre garde sa hauteur pendant le croisement. Les semelles en appui restent aux points de contact calculés à partir du déplacement réel.",
+    "Les mains libres restent devant les épaules, coudes pliés. Chacune accompagne le pas de la jambe opposée. Les gestes spécialisés conservent leurs propres cibles.",
+    "La flexion reprend au niveau atteint lors d’un relâchement ou d’un nouvel appui. Le torse conserve son pivot d’origine pendant la respiration et les transitions."
+  ],
+  "history": {
+    "complete": 27,
+    "incomplete": 4,
+    "newVisualFiles": 0,
+    "archives": [
+      "franchise-walter",
+      "franchise-david8",
+      "franchise-fireteam-specialist",
+      "franchise-dark-descent-technician"
+    ]
+  },
+  "sources": {
+    "src/player-locomotion-rig-v129.js": "746670cd09ff67357680664315a43e9d9bc4882c16365df154c0834f54e17d03",
+    "src/player-modular-rig-v126.js": "7b4238669663bdfbaabb6a4e97789fb302c588dde2c8d954d66d6a057e142e42",
+    "src/player-posture-v188.js": "9da2f68c4ea09d3b66fa15f4987df29871b28d8a9b33f193f43ca177d31b37dc"
+  },
+  "stride": {
+    "sample": "361 instants par sens sur un cycle, vitesse de 105 px/s. Minima entre centres articulaires ou points des semelles, en pixels du modèle avant mise à l’échelle. Les mains mesurées sont libres.",
+    "frames": 722,
+    "stationaryPairs": 1032,
+    "before": {
+      "ankles": 1.78,
+      "hands": 4.832,
+      "kneeFloor": 6.055,
+      "kneeSole": 9.004,
+      "handKnee": 11.774,
+      "handAnkle": 11.841
+    },
+    "after": {
+      "ankles": 3.602,
+      "hands": 26.382,
+      "kneeFloor": 23.168,
+      "kneeSole": 24.025,
+      "handKnee": 20.119,
+      "handAnkle": 65.653
+    }
+  },
+  "transition": {
+    "sample": "Séquence à 120 Hz dans les deux directions, une marche, un arrêt et deux changements interrompus. Déplacement maximal entre deux pas de simulation, en pixels du monde.",
+    "frames": 456,
+    "blendedFrames": 108,
+    "before": {
+      "maxHandStep": 4.37,
+      "maxKneeStep": 9.879
+    },
+    "after": {
+      "maxHandStep": 4.549,
+      "maxKneeStep": 3.278
+    }
+  },
+  "checks": [
+    "node --test scripts/verify-player-ensembles-pass16.mjs",
+    "python scripts/qa-player-ensembles-pass16.py --output /tmp/qa-tenues-pass16"
+  ],
+  "limits": [
+    "En vue latérale les deux jambes peuvent se masquer au croisement. Les mesures portent sur les articulations, sans garantie de séparation de chaque pixel.",
+    "Les quatre adaptations du vestiaire ne ferment pas les dossiers historiques. Aucun nouveau dessin ni aucune approbation de fidélité sur cette passe."
+  ],
+  "browser": {
+    "chromium": "154.0.8037.57",
+    "captures": 128,
+    "pairs": {
+      "stable": 8,
+      "changed": 48,
+      "missionPairs": 8
+    },
+    "errors": 0,
+    "protocol": "Par série, 56 aperçus fixes sur quatre tenues dans les deux sens, puis huit vues de la mission Forge coopérative. La marche debout sert de témoin. Les poses synchronisées concernent les aperçus. La mission attend des distances minimales de parcours.",
+    "owners": [
+      "J1 Secours en altitude avec sac",
+      "J2 Maintenance des relais sans sac"
+    ],
+    "examples": {
+      "after/mission-right-66.png": "5305a0a85c07e997ad54387a97dfe79f108b58d0e197f88745596ec46c02242d",
+      "after/rescue-left-crouch-walk-0.35.png": "82cd67aead8c145163c63b1f829edfa31744c8e0e39db6ccea21200ef2d37a63",
+      "before/mission-right-66.png": "be3281e6102b39a08f926a9b32e0f99e8f759009096b116911d98ab5114f0d64",
+      "before/rescue-left-crouch-walk-0.35.png": "0901fab01343d6f510d74c9d788347fe3bea5f6923b4e8602c2ed11997b7ab07"
+    }
+  }
+}

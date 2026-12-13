@@ -120,7 +120,20 @@ const REVIEWED_STORY_ART_PASS15 = [
   '/assets/story/covenant-pass15/pilot-console.png',
   '/assets/story/covenant-pass15/rosenthal.png'
 ];
-const REVIEWED_RUNTIME_ART_V188 = [...ASPHODELE_RUNTIME_ART_V188, ...ACT5_RUNTIME_ART_V188, ...BIOLOGICAL_RUNTIME_ART_V188, ...PROLOGUE_RUNTIME_ART_V188, ...CARGO_ABYSS_RUNTIME_ART_V188, ...HADAL_RUNTIME_ART_V188, ...BROODSTORM_QUEEN_RUNTIME_ART_V188, ...QUEEN_MOTHER_RUNTIME_ART_V188, ...QUEEN_MOTHER_GUARD_RUNTIME_ART_V188, ...QUEEN_MOTHER_CHOIR_RUNTIME_ART_V188, ...REVIEWED_STORY_ART_PASS9, ...REVIEWED_STORY_ART_PASS10, ...REVIEWED_STORY_ART_PASS11, ...REVIEWED_STORY_ART_PASS13, ...REVIEWED_STORY_ART_PASS14, ...REVIEWED_STORY_ART_PASS15];
+const REVIEWED_CAMPAIGN_ART_PASS16 = [
+  '/assets/abyss/pass16/nacre-depths.png',
+  '/assets/abyss/pass16/nacre-trawler.png',
+  '/assets/story/aliens1986-pass16/frame-breached.png',
+  '/assets/story/aliens1986-pass16/frame-reverse.png',
+  '/assets/story/aliens1986-pass16/rail-breached.png',
+  '/assets/story/aliens1986-pass16/rail-damaged.png',
+  '/assets/story/aliens1986-pass16/rail-intact.png',
+  '/assets/story/aliens1986-pass16/rail-reinforced.png',
+  '/assets/story/aliens1986-pass16/reverse-breached.png',
+  '/assets/story/aliens1986-pass16/reverse-damaged.png',
+  '/assets/story/aliens1986-pass16/reverse-reinforced.png'
+];
+const REVIEWED_RUNTIME_ART_V188 = [...ASPHODELE_RUNTIME_ART_V188, ...ACT5_RUNTIME_ART_V188, ...BIOLOGICAL_RUNTIME_ART_V188, ...PROLOGUE_RUNTIME_ART_V188, ...CARGO_ABYSS_RUNTIME_ART_V188, ...HADAL_RUNTIME_ART_V188, ...BROODSTORM_QUEEN_RUNTIME_ART_V188, ...QUEEN_MOTHER_RUNTIME_ART_V188, ...QUEEN_MOTHER_GUARD_RUNTIME_ART_V188, ...QUEEN_MOTHER_CHOIR_RUNTIME_ART_V188, ...REVIEWED_STORY_ART_PASS9, ...REVIEWED_STORY_ART_PASS10, ...REVIEWED_STORY_ART_PASS11, ...REVIEWED_STORY_ART_PASS13, ...REVIEWED_STORY_ART_PASS14, ...REVIEWED_STORY_ART_PASS15, ...REVIEWED_CAMPAIGN_ART_PASS16];
 const ORIGIN = 'https://tantalus.test';
 const req = (path, options) => new Request(new URL(path, ORIGIN), options);
 function response(path, { private: secret = false, status = 200, mime, vary } = {}) {
@@ -388,7 +401,7 @@ test('PASS10 to PASS12 music stays optional and replays only complete WebM respo
 });
 test('Reviewed scene art: Asphodele, Act V, biological evidence, prologue, Matriarch, MANTA, HADAL, Broodstorm, Queen Mother and adapted guards stay lazy through installation and survive a later network interruption', async () => {
   const h = host();
-  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-bibles-pass8-20261210-bibles-pass9-20261212-bibles-pass10-20261212-bibles-pass11-20261212-bibles-pass12-20261213-bibles-pass13-20261213-bibles-pass14-20261213-bibles-pass15-20261214');
+  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-bibles-pass8-20261210-bibles-pass9-20261212-bibles-pass10-20261212-bibles-pass11-20261212-bibles-pass12-20261213-bibles-pass13-20261213-bibles-pass14-20261213-bibles-pass15-20261214-bibles-pass16-20261214');
   await h.dispatch('install');
   const cache = await h.caches.open(h.api.CACHE);
   assert.equal(h.api.SHELL.filter(path => path === '/src/biological-art-v188.js').length, 1,
@@ -420,7 +433,7 @@ test('Reviewed scene art: Asphodele, Act V, biological evidence, prologue, Matri
   assert.equal(h.api.SHELL.filter(path => path === '/src/queen-mother-choir-art-v188.js').length, 1,
     'the original local Choir renderer is an explicit offline-shell dependency');
   assert.ok(await cache.match(req('/src/queen-mother-choir-art-v188.js')));
-  for (const path of ['/src/hive-world-organs-pass9.js', '/src/route-depot-art-pass9.js', '/src/mission-art-pass10.js', '/src/hive-world-nucleus-pass10.js', '/src/player-ensembles-pass11.js', '/src/route-depot-crossing-pass11.js', '/src/music-score-pass12.js', '/src/fronts-pass13.js', '/src/fronts-ui-pass13.js', '/src/player-ensembles-pass13.js', '/src/fronts-pass14.js', '/src/fronts-ui-pass14.js', '/src/player-ensembles-pass14.js', '/src/fronts-pass15.js', '/src/fronts-ui-pass15.js', '/src/nacre-pursuit-pass15.js', '/src/nacre-pursuit-ui-pass15.js', '/src/player-ensembles-pass15.js']) {
+  for (const path of ['/src/hive-world-organs-pass9.js', '/src/route-depot-art-pass9.js', '/src/mission-art-pass10.js', '/src/hive-world-nucleus-pass10.js', '/src/player-ensembles-pass11.js', '/src/route-depot-crossing-pass11.js', '/src/music-score-pass12.js', '/src/fronts-pass13.js', '/src/fronts-ui-pass13.js', '/src/player-ensembles-pass13.js', '/src/fronts-pass14.js', '/src/fronts-ui-pass14.js', '/src/player-ensembles-pass14.js', '/src/fronts-pass15.js', '/src/fronts-ui-pass15.js', '/src/nacre-pursuit-pass15.js', '/src/nacre-pursuit-ui-pass15.js', '/src/player-ensembles-pass15.js', '/src/nacre-depths-pass16.js', '/src/nacre-depths-ui-pass16.js']) {
     assert.equal(h.api.SHELL.filter(entry => entry === path).length, 1, path);
     assert.ok(await cache.match(req(path)), path);
   }
@@ -543,6 +556,11 @@ test('Reviewed scene art: exact paths reject unreviewed neighbors, out-of-scope 
       [artPath.replace(/\.png$/, '-extra.png'), {}], [artPath.replace('/story/', '/story/nested/'), {}],
       [artPath.replace('-pass15/', '-pass16/'), {}], [artPath.replace(/\.png$/, '.webp'), {}],
       [artPath.replace('/story/', '/STORY/'), {}], [artPath.replace('/story/', '/%73tory/'), {}]
+    ]),
+    ...REVIEWED_CAMPAIGN_ART_PASS16.flatMap(artPath => [
+      [artPath.replace(/\.png$/, '-extra.png'), {}], [artPath.replace(/\.png$/, '.webp'), {}],
+      [artPath.replace('pass16/', 'pass16/nested/'), {}], [artPath.replace('pass16/', 'pass17/'), {}],
+      [artPath.replace('/assets/', '/ASSETS/'), {}], [artPath.replace('/assets/', '/%61ssets/'), {}]
     ]),
     ...REVIEWED_RUNTIME_ART_V188.flatMap(artPath => [
       [`https://foreign.test${artPath}`, {}], [`${artPath}?version=1`, {}],

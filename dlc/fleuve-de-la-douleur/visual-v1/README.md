@@ -4,6 +4,14 @@ Cette présentation dérive de la version récupérée `0.9.0-candidate.1`. Elle
 des sprites PNG individuels au jeu existant. Ce travail ne constitue pas une
 récupération de la version 0.10 autrefois restée locale.
 
+## PASS16 du 14 décembre 2026 — les deux tenues de Newt
+
+Dans [le jeu](JOUER.html), Newt porte ses deux bretelles au chapitre 7. Aux chapitres 15 et 16, l’une se détache et la salopette est poussiéreuse. Cette différence suit la phase 3 définie dans le [rendu de la colonie](../src/river-of-pain/fidelity-visuals.js). Chaque tenue possède désormais huit poses à comparer dans la [bible](bible/BIBLE_FLEUVE_DOULEUR.html).
+
+Utiliser **C** à l’arrêt pour se baisser, puis **Q** ou **D** pour marcher accroupie. La distance parcourue détermine le changement d’appui. Deux poses alternent en position basse et quatre en position debout. Dans les escaliers, le mouvement debout suit toujours le transfert entre étages. Le mode de mouvement réduit garde le déplacement natif.
+
+Les **10 PNG** ajoutés représentent **19 815 585 octets** et portent le [registre](sprite-manifest.json) à **170 sprites**. Si une des phases échoue au décodage, le jeu dessine le mouvement natif pour le cycle concerné. Il ne mélange pas les deux tenues. L’apparence n’ajoute aucun champ de sauvegarde. Les deux appuis bas restent une ébauche de mouvement, avec les transitions et l’alternance anatomique des jambes à affiner. La bretelle change de côté lors du miroir gauche.
+
 ## PASS15 du 14 décembre 2026 — la marche des quatre personnages
 
 Dans la [version visuelle](JOUER.html), les quatre personnages jouables disposent chacun de quatre poses de marche mains libres. Les pieds se calent sur la position calculée par le moteur. Au sol, la progression du pas suit la distance parcourue. Dans les escaliers, elle suit celle du transfert. Le mode de mouvement réduit conserve le rendu natif des déplacements.

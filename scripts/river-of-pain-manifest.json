@@ -1295,7 +1295,7 @@
   "unrecovered": [
     "Version 0.10 locale mentionnée dans le suivi ; aucun fichier source ni paquet sauvegardé retrouvé."
   ],
-  "visualManifestSha256": "926fff0d8f92b01eeba5ee08332df7ac571452803822a86fd36bd503102230a2",
+  "visualManifestSha256": "2d47a46d48d454195f4c7d914b8cc0e5aeb86d760022e74d49613650d8f497a8",
   "visualAssets": [
     {
       "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-idle-right.png",
@@ -1936,6 +1936,46 @@
     {
       "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/paris-walk4-right.png",
       "sha256": "c29d8c791d89219c81c53f62c0a2ab3098acfc89da86616ecc59f2ba92656a2e"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-idle-right.png",
+      "sha256": "98f460744eddfbde69dcced86a6d878ebd3722950ad9700cbde99d981b071ebe"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-walk1-right.png",
+      "sha256": "653b361026bafaeab47b04567178fd156309e77674f3c340b1802111c7bc0049"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-walk2-right.png",
+      "sha256": "15a4a7801997a1304c8540724f0f5eadb44092a66df20c2103122819e047d1da"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-walk3-right.png",
+      "sha256": "dfe628281e99c3844afdb28bb30705ba2727e913d66f404c3a7017538cfe1ff8"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-walk4-right.png",
+      "sha256": "85436c7b4c4a5dfa21006a686a5cd48c9e822e5104000ec242ab82b71d22b100"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-crouch-right.png",
+      "sha256": "2a0cce05f015052f55aaf276a0de06249d483932e51107fb304d7ec6bcd52475"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-sneak1-right.png",
+      "sha256": "2577ca8f29e8a1b6b8403c1ae6f6bb6e3b77c758436aee3f03b7b5ebc343e1c3"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-sneak2-right.png",
+      "sha256": "4f30ef5bb8cc030006c2ec0fc9cbd5167390a17168d344e3186608c8676e83d4"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-sneak1-right.png",
+      "sha256": "fdc5bc23a0a9044b85a24cd23b0ec4433b0dc1cf10a825700180915346c56928"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-sneak2-right.png",
+      "sha256": "620058e8c2beb2d20cf69fac81e463bcfc27666888c677659405720282a29c7d"
     }
   ],
   "visualPlanes": [

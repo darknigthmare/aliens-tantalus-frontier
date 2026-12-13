@@ -24,6 +24,19 @@ function sceneSourcesPass10(scene, own) {
   return arrangement ? [arrangement, ...own.filter(source => source !== arrangement)] : own;
 }
 
+// The title's full-length score is already verified and resident in the
+// asset bank. Chromium can leave a Blob range open while reporting IDLE and
+// a fully buffered track. Unloading it to enter a DLC then aborts that read.
+// Give the media element the complete bytes instead, just for this cue.
+function inlineMenuScore(blob, Reader) {
+  return new Promise((resolve, reject) => {
+    const reader = new Reader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reader.onabort = () => reject(reader.error || new Error('menu-audio-read'));
+    reader.readAsDataURL(blob);
+  });
+}
+
 // V188: the scene to return to after a story cinematic. In a mission that did
 // not end meanwhile, the mood that was live before (tension, alert, boss) wins.
 export function cinematicReturnSceneV188({ viewBefore, viewAfter, sceneBefore, viewScene, cinematicScore } = {}) {
@@ -33,8 +46,8 @@ const level = (value, fallback = 1) => Number.isFinite(Number(value)) ? Math.max
 export class AudioDirector {
   constructor({ manifestUrl = '/assets/audio/manifest.json', fetchImpl = globalThis.fetch?.bind(globalThis),
     AudioContextCtor = globalThis.AudioContext || globalThis.webkitAudioContext, AudioCtor = globalThis.Audio,
-    urlApi = globalThis.URL, now = () => Date.now(), bank = null } = {}) {
-    Object.assign(this, { manifestUrl, fetchImpl, AudioContextCtor, AudioCtor, urlApi, now });
+    FileReaderCtor = globalThis.FileReader, urlApi = globalThis.URL, now = () => Date.now(), bank = null } = {}) {
+    Object.assign(this, { manifestUrl, fetchImpl, AudioContextCtor, AudioCtor, FileReaderCtor, urlApi, now });
     this.context = null; this.master = null; this._enabled = true; this.disposed = false;
     this.volumes = { master: 1, effects: 0.7, music: 0.6 };
     this.bank = bank || new AudioAssetBankV77({ fetchImpl, now });
@@ -295,7 +308,11 @@ export class AudioDirector {
         let voice;
         try {
           if (!this.AudioCtor || !this.urlApi?.createObjectURL) break;
-          const audio = new this.AudioCtor(), url = this.urlApi.createObjectURL(new Blob([file.data], { type: file.mime }));
+          const blob = new Blob([file.data], { type: file.mime });
+          const inline = scene === 'menu' && source.sha256 === SCORE_PASS10.menu.arrangement && typeof this.FileReaderCtor === 'function';
+          const data = inline ? await inlineMenuScore(blob, this.FileReaderCtor) : null;
+          if (!current()) return false;
+          const audio = new this.AudioCtor(), url = inline ? null : this.urlApi.createObjectURL(blob);
           voice = { audio, url, scene, weight: 0, timer: null, stopping: false };
           audio.loop = (scene !== 'menu' || source.sha256 !== SCORE_PASS10.menu.arrangement)
             && !singlePlayPass12(scene, source);
@@ -307,7 +324,7 @@ export class AudioDirector {
             }
             this.releaseMusic(voice);
           };
-          audio.preload = 'auto'; audio.volume = 0; audio.src = url;
+          audio.preload = 'auto'; audio.volume = 0; audio.src = data ?? url;
           this.musicVoices.add(voice);
           while (this.musicVoices.size > 2) this.releaseMusic(this.musicVoices.values().next().value);
           let timeout;
@@ -345,7 +362,7 @@ export class AudioDirector {
     if (!voice || !this.musicVoices.delete(voice)) return;
     clearTimeout(voice.timer);
     try { voice.audio.onended = null; voice.audio.pause(); voice.audio.removeAttribute('src'); voice.audio.load(); } catch {}
-    this.urlApi?.revokeObjectURL?.(voice.url);
+    if (voice.url) this.urlApi?.revokeObjectURL?.(voice.url);
   }
   stopMusic(fadeSeconds = 0) { for (const voice of this.musicVoices) this.fadeMusic(voice, 0, fadeSeconds); this.musicStatus = 'silent'; }
   dispose() {

@@ -489,7 +489,7 @@ test('standing Marines keep their own M41A PNG while native action states and ot
   }
 });
 
-test('Newt crouches unarmed in her early-colony wardrobe and keeps the late-collapse body native', async () => {
+test('Newt crouches unarmed in her early-colony wardrobe and falls back to native if late-collapse PNGs are absent', async () => {
   const manifest = JSON.parse(await readFile(join(visual, 'sprite-manifest.json'), 'utf8'));
   const pose = manifest.assets.find(row => row.id==='newt-crouch-right');assert.ok(pose);
   class RealNewtImage extends FakeImage {
@@ -1463,4 +1463,118 @@ test('stair travel uses its own projected foot position and excludes other conne
   calls.length = 0;
   renderer.connectorActor(180, 320, 'brackett', 2);
   assert.equal(pngs(calls).length, 0);
+});
+
+function wardrobeAssets() {
+  const early = [
+    ...['idle', 'crouch'].map(pose => asset({ id: 'newt-' + pose, pose,
+      targetIds: ['newt'], file: 'assets/newt-' + pose + '.png', weapon: 'none' })),
+    ...walkingAssets('newt')
+  ];
+  const late = early.map(a => ({ ...a, state: 'late', id: a.id.replace('newt-', 'newt-late-'),
+    file: a.file.replace('newt-', 'newt-late-') }));
+  return { early, late };
+}
+
+test('late wardrobe is restricted to Newt and each wardrobe must have its own complete walk', () => {
+  const { early, late } = wardrobeAssets();
+  const check = assets => validateManifest({ ...empty(), assets });
+  check([...early, ...late]);
+  for (const incomplete of [[...early, ...late.slice(0, -1)], [...early.slice(1, -1), ...late]]) {
+    assert.throws(() => check(incomplete), /incomplete walk cycle/);
+  }
+  for (const change of [{ targetIds: ['anne'] }, { targetIds: ['newt', 'anne'] }, { pose: 'stowed' },
+    { category: 'creature' }, { state: 'unknown' }, { facing: -1 }]) {
+    assert.throws(() => check([{ ...late[0], ...change }]));
+  }
+});
+
+test('Newt changes wardrobe at phase 3 across stationary, crouched, ground and stair poses', async () => {
+  const { early, late } = wardrobeAssets();
+  const { renderer, sim, calls } = await runtime([...early, ...late]);
+  renderer.reduced = false;
+  sim.s.character = 'newt';
+  for (const phase of [0, 1, 2, 3, 1]) {
+    sim.s.phase = phase;
+    const before = JSON.stringify(sim.s);
+    const expect = pose => {
+      const images = pngs(calls);
+      assert.equal(images.length, 1);
+      const name = (phase === 3 ? 'newt-late-' : 'newt-') + pose + '.png';
+      assert.ok(images[0].args[0].src.endsWith('/' + name), name);
+    };
+    const facing = phase < 3 ? 1 : -1;
+    for (const pose of ['idle', 'crouch', 'stowed']) {
+      calls.length = 0;
+      const actor = person({ crouch: pose === 'crouch', stowed: pose === 'stowed', facing });
+      renderer.person(actor, 'newt', true);
+      // A moving actor can retain its previous integrated phase for a draw.
+      calls.length = 0;
+      renderer.person(actor, 'newt', true);
+      expect(pose === 'crouch' ? pose : 'idle');
+    }
+    for (let n = 1; n <= 4; n++) {
+      const walk = (n - .5) * Math.PI / 2;
+      calls.length = 0;
+      renderer.person(person({ walk, facing }), 'newt', true);
+      expect('walk' + n);
+      sim.s.passages.transit = { stage: 'travel', type: 'stairs' };
+      calls.length = 0;
+      renderer.connectorActor(180, 320, 'newt', walk, facing);
+      expect('walk' + n);
+      sim.s.passages.transit = null;
+    }
+    assert.equal(JSON.stringify(sim.s), before);
+  }
+});
+
+test('a missing late phase never borrows an early image or disables the early cycle', async () => {
+  const { early, late } = wardrobeAssets();
+  const { context, renderer, sim, calls } = await runtime([...early, ...late]);
+  const registry = context.ROP_SPRITES;
+  registry.entries.find(e => e.asset.id === 'newt-late-walk3').status = 'failed';
+  registry.entries.find(e => e.asset.id === 'newt-late-idle').status = 'failed';
+  sim.s.character = 'newt';
+  sim.s.phase = 3;
+  renderer.reduced = false;
+  for (const walk of [0, .5, 2, 4, 5]) {
+    assert.equal(registry.walking('newt', walk, 'late'), null);
+    assert.equal(registry.walking('newt', walk).asset.state, 'normal');
+    calls.length = 0;
+    renderer.person(person({ walk }), 'newt', true);
+    assert.equal(pngs(calls).length, 0);
+  }
+});
+
+test('low steps alternate by distance, remain independent of upright cycles and retain native fallback', async () => {
+  const { early, late } = wardrobeAssets();
+  const low = ['normal', 'late'].flatMap(state => [1, 2].map(i => {
+    const name = 'newt-' + state + '-sneak' + i;
+    return asset({ id: name, file: 'assets/' + name + '.png', state, weapon: 'none',
+      targetIds: ['newt'], pose: 'sneak' + i });
+  }));
+  const check = assets => validateManifest({ ...empty(), assets });
+  assert.throws(() => check([...early, ...late, ...low.slice(1)]), /incomplete walk cycle/);
+  assert.throws(() => check(low.slice(0, 2).map(a => ({ ...a, targetIds: ['anne'] }))));
+  const { renderer, calls, context, sim } = await runtime([...early, ...late, ...low]);
+  const registry = context.ROP_SPRITES;
+  renderer.reduced = false;
+  sim.s.character = 'newt';
+  for (const phase of [1, 3]) {
+    sim.s.phase = phase;
+    for (let n = 0; n < 4; n++) {
+      calls.length = 0;
+      renderer.person(person({ crouch: true, walk: n * Math.PI + .2 }), 'newt', true);
+      const src = pngs(calls)[0].args[0].src;
+      assert.ok(src.endsWith('/newt-' + (phase === 3 ? 'late' : 'normal') + '-sneak' + (n % 2 + 1) + '.png'));
+    }
+  }
+  renderer.reduced = true;
+  calls.length = 0;
+  renderer.person(person({ crouch: true, walk: 18 }), 'newt', true);
+  assert.equal(pngs(calls).length, 0);
+  registry.entries.find(e => e.asset.id === 'newt-late-sneak2').status = 'failed';
+  assert.equal(registry.walking('newt', .2, 'late', true), null);
+  assert.equal(registry.walking('newt', .2, 'late').asset.pose, 'walk1');
+  assert.equal(registry.walking('newt', .2, 'normal', true).asset.pose, 'sneak1');
 });

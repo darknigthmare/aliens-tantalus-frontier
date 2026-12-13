@@ -5,7 +5,7 @@
 root.SoSArtPack = {
   "version": 1,
   "coordinateSpace": "source-image-pixels",
-  "spriteCount": 210,
+  "spriteCount": 218,
   "assets": {
     "characters": {
       "adams": {
@@ -3137,6 +3137,126 @@ root.SoSArtPack = {
           921,
           278
         ]
+      },
+      "hazard-safe": {
+        "src": "sprites/equipment/hazard-safe.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          154,
+          31,
+          1208,
+          962
+        ],
+        "pivot": [
+          758.0,
+          512.0
+        ],
+        "worldHeight": 40,
+        "facing": "none",
+        "label": "Intervalle libre",
+        "sceneScope": [
+          "s18",
+          "s19",
+          "s25",
+          "s29",
+          "s31",
+          "s35",
+          "s36",
+          "s42",
+          "s44"
+        ],
+        "phase": "safe"
+      },
+      "hazard-warning": {
+        "src": "sprites/equipment/hazard-warning.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          152,
+          30,
+          1210,
+          964
+        ],
+        "pivot": [
+          757.0,
+          512.0
+        ],
+        "worldHeight": 40,
+        "facing": "none",
+        "label": "Alerte imminente",
+        "sceneScope": [
+          "s18",
+          "s19",
+          "s25",
+          "s29",
+          "s31",
+          "s35",
+          "s36",
+          "s42",
+          "s44"
+        ],
+        "phase": "warning"
+      },
+      "hazard-active": {
+        "src": "sprites/equipment/hazard-active.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          156,
+          31,
+          1206,
+          962
+        ],
+        "pivot": [
+          759.0,
+          512.0
+        ],
+        "worldHeight": 40,
+        "facing": "none",
+        "label": "Danger actif",
+        "sceneScope": [
+          "s18",
+          "s19",
+          "s25",
+          "s29",
+          "s31",
+          "s35",
+          "s36",
+          "s42",
+          "s44"
+        ],
+        "phase": "active"
+      },
+      "hazard-stopped": {
+        "src": "sprites/equipment/hazard-stopped.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          154,
+          31,
+          1207,
+          962
+        ],
+        "pivot": [
+          757.5,
+          512.0
+        ],
+        "worldHeight": 40,
+        "facing": "none",
+        "label": "Installation consignée",
+        "sceneScope": [
+          "s18",
+          "s19",
+          "s25",
+          "s29",
+          "s31",
+          "s35",
+          "s36",
+          "s42",
+          "s44"
+        ],
+        "phase": "stopped"
       }
     },
     "objectives": {
@@ -3435,6 +3555,200 @@ root.SoSArtPack = {
           130
         ],
         "anatomicalFacing": "head-right"
+      },
+      "hub": {
+        "src": "sprites/stretchers/hub.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          43,
+          46,
+          1158,
+          1178
+        ],
+        "pivot": [
+          629,
+          628
+        ],
+        "worldHeight": 11,
+        "facing": "none",
+        "label": "Moyeu de brancard",
+        "sceneScope": [
+          "s11",
+          "s34",
+          "s35",
+          "s36",
+          "s37",
+          "s45",
+          "s46",
+          "s49",
+          "s50",
+          "s38"
+        ],
+        "chassisState": "hub",
+        "hostMounts": {
+          "adams": [
+            [
+              306,
+              624
+            ],
+            [
+              1804,
+              624
+            ]
+          ],
+          "elway": [
+            [
+              309,
+              625
+            ],
+            [
+              1813,
+              625
+            ]
+          ]
+        }
+      },
+      "brake": {
+        "src": "sprites/stretchers/brake.png",
+        "width": 1774,
+        "height": 887,
+        "crop": [
+          73,
+          153,
+          1626,
+          556
+        ],
+        "pivot": [
+          886.0,
+          431.0
+        ],
+        "worldHeight": 9,
+        "facing": "none",
+        "label": "Frein de maintien",
+        "sceneScope": [
+          "s11",
+          "s34",
+          "s35",
+          "s36",
+          "s37",
+          "s45",
+          "s46",
+          "s49",
+          "s50"
+        ],
+        "chassisState": "brake",
+        "hostMounts": {
+          "adams": [
+            [
+              299,
+              542
+            ],
+            [
+              1800,
+              542
+            ]
+          ],
+          "elway": [
+            [
+              303,
+              543
+            ],
+            [
+              1805,
+              543
+            ]
+          ]
+        }
+      },
+      "service": {
+        "src": "sprites/stretchers/service.png",
+        "width": 1983,
+        "height": 793,
+        "crop": [
+          15,
+          24,
+          1955,
+          740
+        ],
+        "pivot": [
+          992.5,
+          394.0
+        ],
+        "worldHeight": 23,
+        "facing": "none",
+        "label": "Trappe de réparation",
+        "sceneScope": [
+          "s11",
+          "s34",
+          "s35",
+          "s36",
+          "s37",
+          "s45",
+          "s46",
+          "s49",
+          "s50"
+        ],
+        "chassisState": "service",
+        "hostMounts": {
+          "adams": [
+            [
+              1067,
+              554
+            ]
+          ],
+          "elway": [
+            [
+              1070,
+              558
+            ]
+          ]
+        }
+      },
+      "dock": {
+        "src": "sprites/stretchers/dock.png",
+        "width": 1312,
+        "height": 1199,
+        "crop": [
+          48,
+          82,
+          1215,
+          1030
+        ],
+        "pivot": [
+          655.5,
+          597.0
+        ],
+        "worldHeight": 26,
+        "facing": "none",
+        "label": "Ancrage de soute",
+        "sceneScope": [
+          "s37",
+          "s38"
+        ],
+        "chassisState": "dock",
+        "hostMounts": {
+          "adams": [
+            [
+              506,
+              571
+            ],
+            [
+              1581,
+              571
+            ]
+          ],
+          "elway": [
+            [
+              512,
+              574
+            ],
+            [
+              1588,
+              574
+            ]
+          ]
+        }
       }
     },
     "weapons": {

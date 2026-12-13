@@ -4497,6 +4497,286 @@
         "status": "supplied-sprite-adaptation",
         "note": "Seconde flexion de la jambe libre. Utilisation dans les escaliers pendant le transfert. Adaptation de la silhouette du projet. La continuité anatomique et les détails asymétriques restent à comparer."
       }
+    },
+    {
+      "id": "newt-late-idle-right",
+      "file": "assets/newt-late-idle-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "idle",
+      "facing": 1,
+      "height": 76.29,
+      "bounds": {
+        "x": 323,
+        "y": 21,
+        "w": 350,
+        "h": 1510
+      },
+      "anchor": {
+        "x": 498.0,
+        "y": 1531
+      },
+      "weapon": "none",
+      "state": "late",
+      "sha256": "98f460744eddfbde69dcced86a6d878ebd3722950ad9700cbde99d981b071ebe",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue de la chute. La bretelle flottante est une interprétation du tracé natif. Debout à l’arrêt. La continuité du visage, des appuis et du tissu reste à comparer."
+      }
+    },
+    {
+      "id": "newt-late-walk1-right",
+      "file": "assets/newt-late-walk1-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "walk1",
+      "facing": 1,
+      "height": 74.5353,
+      "bounds": {
+        "x": 62,
+        "y": 28,
+        "w": 895,
+        "h": 1485
+      },
+      "anchor": {
+        "x": 473.3,
+        "y": 1513
+      },
+      "weapon": "none",
+      "state": "late",
+      "sha256": "653b361026bafaeab47b04567178fd156309e77674f3c340b1802111c7bc0049",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue de la chute. La bretelle flottante est une interprétation du tracé natif. Marche, appui 1 sur 4. La continuité du visage, des appuis et du tissu reste à comparer."
+      }
+    },
+    {
+      "id": "newt-late-walk2-right",
+      "file": "assets/newt-late-walk2-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "walk2",
+      "facing": 1,
+      "height": 76.29,
+      "bounds": {
+        "x": 216,
+        "y": 21,
+        "w": 506,
+        "h": 1497
+      },
+      "anchor": {
+        "x": 521.1,
+        "y": 1518
+      },
+      "weapon": "none",
+      "state": "late",
+      "sha256": "15a4a7801997a1304c8540724f0f5eadb44092a66df20c2103122819e047d1da",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue de la chute. La bretelle flottante est une interprétation du tracé natif. Marche, appui 2 sur 4. La continuité du visage, des appuis et du tissu reste à comparer."
+      }
+    },
+    {
+      "id": "newt-late-walk3-right",
+      "file": "assets/newt-late-walk3-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "walk3",
+      "facing": 1,
+      "height": 74.5353,
+      "bounds": {
+        "x": 23,
+        "y": 17,
+        "w": 969,
+        "h": 1500
+      },
+      "anchor": {
+        "x": 489.4,
+        "y": 1517
+      },
+      "weapon": "none",
+      "state": "late",
+      "sha256": "dfe628281e99c3844afdb28bb30705ba2727e913d66f404c3a7017538cfe1ff8",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue de la chute. La bretelle flottante est une interprétation du tracé natif. Marche, appui 3 sur 4. La continuité du visage, des appuis et du tissu reste à comparer."
+      }
+    },
+    {
+      "id": "newt-late-walk4-right",
+      "file": "assets/newt-late-walk4-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "walk4",
+      "facing": 1,
+      "height": 76.29,
+      "bounds": {
+        "x": 274,
+        "y": 26,
+        "w": 441,
+        "h": 1482
+      },
+      "anchor": {
+        "x": 483.0,
+        "y": 1508
+      },
+      "weapon": "none",
+      "state": "late",
+      "sha256": "85436c7b4c4a5dfa21006a686a5cd48c9e822e5104000ec242ab82b71d22b100",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue de la chute. La bretelle flottante est une interprétation du tracé natif. Marche, appui 4 sur 4. La continuité du visage, des appuis et du tissu reste à comparer."
+      }
+    },
+    {
+      "id": "newt-late-crouch-right",
+      "file": "assets/newt-late-crouch-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "crouch",
+      "facing": 1,
+      "height": 62.9943,
+      "bounds": {
+        "x": 153,
+        "y": 68,
+        "w": 726,
+        "h": 1447
+      },
+      "anchor": {
+        "x": 516.0,
+        "y": 1515
+      },
+      "weapon": "none",
+      "state": "late",
+      "sha256": "2a0cce05f015052f55aaf276a0de06249d483932e51107fb304d7ec6bcd52475",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue de la chute. La bretelle flottante est une interprétation du tracé natif. Accroupie à l’arrêt. La continuité du visage, des appuis et du tissu reste à comparer."
+      }
+    },
+    {
+      "id": "newt-late-sneak1-right",
+      "file": "assets/newt-late-sneak1-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "sneak1",
+      "facing": 1,
+      "height": 62.9943,
+      "bounds": {
+        "x": 18,
+        "y": 261,
+        "w": 996,
+        "h": 1064
+      },
+      "anchor": {
+        "x": 487.1,
+        "y": 1325
+      },
+      "weapon": "none",
+      "state": "late",
+      "sha256": "2577ca8f29e8a1b6b8403c1ae6f6bb6e3b77c758436aee3f03b7b5ebc343e1c3",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue de la chute. La bretelle flottante est une interprétation du tracé natif. Premier appui en marche accroupie. La continuité du visage, des appuis et du tissu reste à comparer."
+      }
+    },
+    {
+      "id": "newt-late-sneak2-right",
+      "file": "assets/newt-late-sneak2-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "sneak2",
+      "facing": 1,
+      "height": 62.9943,
+      "bounds": {
+        "x": 11,
+        "y": 236,
+        "w": 1005,
+        "h": 1124
+      },
+      "anchor": {
+        "x": 397.6,
+        "y": 1360
+      },
+      "weapon": "none",
+      "state": "late",
+      "sha256": "4f30ef5bb8cc030006c2ec0fc9cbd5167390a17168d344e3186608c8676e83d4",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue de la chute. La bretelle flottante est une interprétation du tracé natif. Second appui en marche accroupie. La continuité du visage, des appuis et du tissu reste à comparer."
+      }
+    },
+    {
+      "id": "newt-sneak1-right",
+      "file": "assets/newt-sneak1-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "sneak1",
+      "facing": 1,
+      "height": 62.9943,
+      "bounds": {
+        "x": 12,
+        "y": 229,
+        "w": 994,
+        "h": 1124
+      },
+      "anchor": {
+        "x": 478.2,
+        "y": 1353
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "fdc5bc23a0a9044b85a24cd23b0ec4433b0dc1cf10a825700180915346c56928",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue du début de colonie. Premier appui en marche accroupie. La continuité du visage, des appuis et du tissu reste à comparer."
+      }
+    },
+    {
+      "id": "newt-sneak2-right",
+      "file": "assets/newt-sneak2-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "sneak2",
+      "facing": 1,
+      "height": 62.9943,
+      "bounds": {
+        "x": 18,
+        "y": 209,
+        "w": 1004,
+        "h": 1174
+      },
+      "anchor": {
+        "x": 362.8,
+        "y": 1383
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "620058e8c2beb2d20cf69fac81e463bcfc27666888c677659405720282a29c7d",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue du début de colonie. Second appui en marche accroupie. La continuité du visage, des appuis et du tissu reste à comparer."
+      }
     }
   ]
 }

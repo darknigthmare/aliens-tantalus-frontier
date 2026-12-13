@@ -1,0 +1,6147 @@
+{
+  "schema": 1,
+  "version": "0.10.14",
+  "date": "2026-12-14",
+  "parentCommit": "e957f9c65c995e5800f94db4f5f1f4335ecf099e",
+  "generationRecord": "GENERATION_0_10_14.json",
+  "originalCampaignChanged": false,
+  "canonicalOneToOneCertified": false,
+  "fullNovelCompared": false,
+  "browserFullCampaignPlayed": false,
+  "visualChecks": 163,
+  "metadata": {
+    "verifiedPngFiles": 218,
+    "verifiedBytes": 436379815,
+    "uniquePngHashes": 218,
+    "historicalPngFilesUnchanged": 119,
+    "historicalInventorySha256": "5aaa154ce42483758ffc2693dd117938f3c50fd4f3b50d01c17c3c99d746ee7e",
+    "previousEditionPngAndMetadataUnchanged": 210,
+    "previousEditionAssetRowsSha256": "8b69abe952859c9d7622bf476f2d9d765b0d7148804195564320cebd35542ac4",
+    "newThisEditionPngFiles": 8,
+    "newSourcePngFiles": 99,
+    "categories": {
+      "characters": 47,
+      "corpses": 1,
+      "creatures": 2,
+      "decor": 55,
+      "devices": 6,
+      "doors": 5,
+      "effects": 6,
+      "equipment": 26,
+      "objectives": 5,
+      "obstacles": 6,
+      "organic": 1,
+      "parasites": 2,
+      "planets": 2,
+      "stretchers": 6,
+      "terrain": 22,
+      "weapons": 4,
+      "backdrop": 22
+    },
+    "browserGameplayCertified": false
+  },
+  "inputs": [
+    {
+      "path": "dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json",
+      "sha256": "5e7b5fb5f018f28c4a2813060a202b2468c2c33dfa8c39a16100b187b11ebffe"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/RUNTIME_MANIFEST.json",
+      "sha256": "fb82a1d15e5adc5f0fb83e5ac362651c5beb20497d8e8e54dda7aae2f0b63031"
+    },
+    {
+      "path": "docs/mer-des-chagrins-20261126/GENERATION_0_10_14.json",
+      "sha256": "8a2b6c8f7d047f9fe8bc3567d2ddc37a2f30206fd266fab0bca9299076bf29b2"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/data/campaign.json",
+      "sha256": "9e6a975031967dc2a18709f24e6cc23523c2418c827c8af6ac09a63e6a0bddf0"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/data/fidelity.json",
+      "sha256": "d96799d500c58e5cad44cb9042aacc569fe7b998569f738f97bb6f9e58b28359"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/src/core.js",
+      "sha256": "987dfd21417803619c2dfbe655f9daba090684d88a27ae3f406cf7988fb7001d"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/qa/tactical.cjs",
+      "sha256": "f5f6a7f59a2d202cbdf244b5c239d66d8b3399ea87eb72f0cb67dc04e820d618"
+    }
+  ],
+  "workLedger": {
+    "itemCount": 576,
+    "counts": {
+      "resolved-for-declared-scope": 480,
+      "partially-implemented": 15,
+      "open": 81
+    },
+    "priorResolved": 473,
+    "changedToResolved": 7
+  },
+  "engineJourneys": [
+    {
+      "presentation": "HYBRID",
+      "difficulty": "exploration",
+      "passed": true,
+      "objectives": 33,
+      "rooms": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s06",
+        "s05",
+        "s07",
+        "s08",
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s41",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s42",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s43",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s44",
+        "s30",
+        "s31",
+        "s32",
+        "s33",
+        "s34",
+        "s35",
+        "s45",
+        "s36",
+        "s46",
+        "s37",
+        "s38",
+        "s39",
+        "s40"
+      ],
+      "ticks": 14625,
+      "simulationSeconds": 731.2499999998827
+    },
+    {
+      "presentation": "CLASSIC",
+      "difficulty": "exploration",
+      "passed": true,
+      "objectives": 33,
+      "rooms": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s06",
+        "s05",
+        "s07",
+        "s08",
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s41",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s42",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s43",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s44",
+        "s30",
+        "s31",
+        "s32",
+        "s33",
+        "s34",
+        "s35",
+        "s45",
+        "s36",
+        "s46",
+        "s37",
+        "s38",
+        "s39",
+        "s40"
+      ],
+      "ticks": 14893,
+      "simulationSeconds": 744.6499999998705
+    },
+    {
+      "storageTour": true,
+      "presentation": "HYBRID",
+      "difficulty": "exploration",
+      "passed": true,
+      "objectives": 33,
+      "rooms": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s06",
+        "s05",
+        "s07",
+        "s08",
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s41",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s42",
+        "s47",
+        "s48",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s43",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s44",
+        "s30",
+        "s31",
+        "s32",
+        "s33",
+        "s34",
+        "s35",
+        "s45",
+        "s49",
+        "s50",
+        "s36",
+        "s46",
+        "s37",
+        "s38",
+        "s39",
+        "s40"
+      ],
+      "ticks": 20201,
+      "simulationSeconds": 1010.0499999996291
+    },
+    {
+      "storageTour": true,
+      "presentation": "CLASSIC",
+      "difficulty": "exploration",
+      "passed": true,
+      "objectives": 33,
+      "rooms": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s06",
+        "s05",
+        "s07",
+        "s08",
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s41",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s42",
+        "s47",
+        "s48",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s43",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s44",
+        "s30",
+        "s31",
+        "s32",
+        "s33",
+        "s34",
+        "s35",
+        "s45",
+        "s49",
+        "s50",
+        "s36",
+        "s46",
+        "s37",
+        "s38",
+        "s39",
+        "s40"
+      ],
+      "ticks": 20467,
+      "simulationSeconds": 1023.349999999617
+    }
+  ],
+  "browser": {
+    "engine": "Chromium",
+    "version": "154.0.8037.57",
+    "source": "Local HTTP, dlc/sea-of-sorrows-visual/?qa",
+    "viewport": [
+      1220,
+      780
+    ],
+    "errors": [],
+    "method": "Reprises locales d’exploration. Contrôle des appels drawImage et des matrices du canevas. Les positions sont celles des acteurs du moteur. Les mesures des ancrages de stase utilisent le dessin des berceaux. Les sauvegardes sont vérifiées avant et après rendu. Le jeu dans le navigateur se fait en séquences distinctes.",
+    "repairs": [
+      {
+        "mode": "HYBRID",
+        "index": 0,
+        "phases": [
+          {
+            "key": "moving",
+            "ui": "hub",
+            "caption": "En mouvement · 100 %",
+            "picture": "stretchers/hub",
+            "parts": 6,
+            "subject": "adams",
+            "room": "s35",
+            "hosts": [
+              {
+                "id": "adams",
+                "phase": "hub",
+                "moving": true,
+                "hp": 100,
+                "x": 739,
+                "z": 0.55,
+                "parasite": "parasites/royal",
+                "faceError": 2.3047806383808567e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub"
+                ],
+                "maxMountError": 2.618320870554541e-06
+              },
+              {
+                "id": "elway",
+                "phase": "hub",
+                "moving": true,
+                "hp": 100,
+                "x": 521.5,
+                "z": 0.55,
+                "parasite": "parasites/normal",
+                "faceError": 1.5906663440461279e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub"
+                ],
+                "maxMountError": 9.448195545875166e-07
+              }
+            ],
+            "signs": [
+              "equipment/hazard-safe"
+            ]
+          },
+          {
+            "key": "held",
+            "ui": "brake",
+            "caption": "Frein serré · 100 %",
+            "picture": "stretchers/brake",
+            "parts": 6,
+            "subject": "adams",
+            "room": "s35",
+            "hosts": [
+              {
+                "id": "adams",
+                "phase": "brake",
+                "moving": false,
+                "hp": 100,
+                "x": 801,
+                "z": 0.55,
+                "parasite": "parasites/royal",
+                "faceError": 2.3047806383808567e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake"
+                ],
+                "maxMountError": 2.618320870554541e-06
+              },
+              {
+                "id": "elway",
+                "phase": "brake",
+                "moving": false,
+                "hp": 100,
+                "x": 583.5,
+                "z": 0.55,
+                "parasite": "parasites/normal",
+                "faceError": 1.5906663440461279e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake"
+                ],
+                "maxMountError": 2.4869346381638225e-06
+              }
+            ],
+            "signs": [
+              "equipment/hazard-safe"
+            ]
+          },
+          {
+            "key": "damaged",
+            "ui": "brake",
+            "caption": "Frein serré · 90 %Maintenez la commande de réparation. Un renfort sera consommé à la fin.",
+            "picture": "stretchers/brake",
+            "parts": 6,
+            "subject": "adams",
+            "room": "s35",
+            "hosts": [
+              {
+                "id": "adams",
+                "phase": "brake",
+                "moving": false,
+                "hp": 89.20000000000002,
+                "x": 801,
+                "z": 0.55,
+                "parasite": "parasites/royal",
+                "faceError": 2.3047806383808567e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake"
+                ],
+                "maxMountError": 2.618320870554541e-06
+              },
+              {
+                "id": "elway",
+                "phase": "brake",
+                "moving": false,
+                "hp": 100,
+                "x": 583.5,
+                "z": 0.55,
+                "parasite": "parasites/normal",
+                "faceError": 1.5906663440461279e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake"
+                ],
+                "maxMountError": 2.4869346381638225e-06
+              }
+            ],
+            "signs": [
+              "equipment/hazard-safe"
+            ]
+          },
+          {
+            "key": "repairing",
+            "ui": "brake",
+            "caption": "Réparation suspendue · 90 %Réparation à 33 %. Maintenez la commande de réparation. Un renfort sera consommé à la fin.",
+            "picture": "stretchers/service",
+            "parts": 6,
+            "subject": "adams",
+            "room": "s35",
+            "hosts": [
+              {
+                "id": "adams",
+                "phase": "service",
+                "moving": false,
+                "hp": 89.20000000000002,
+                "x": 801,
+                "z": 0.55,
+                "parasite": "parasites/royal",
+                "faceError": 2.3047806383808567e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake",
+                  "service"
+                ],
+                "maxMountError": 2.618320870554541e-06
+              },
+              {
+                "id": "elway",
+                "phase": "brake",
+                "moving": false,
+                "hp": 100,
+                "x": 583.5,
+                "z": 0.55,
+                "parasite": "parasites/normal",
+                "faceError": 1.5906663440461279e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake"
+                ],
+                "maxMountError": 2.4869346381638225e-06
+              }
+            ],
+            "signs": [
+              "equipment/hazard-safe"
+            ]
+          },
+          {
+            "key": "interrupted",
+            "ui": "brake",
+            "caption": "Réparation suspendue · 90 %Réparation à 33 %. Maintenez la commande de réparation. Un renfort sera consommé à la fin.",
+            "picture": "stretchers/service",
+            "parts": 6,
+            "subject": "adams",
+            "room": "s35",
+            "hosts": [
+              {
+                "id": "adams",
+                "phase": "brake",
+                "moving": false,
+                "hp": 89.20000000000002,
+                "x": 801,
+                "z": 0.55,
+                "parasite": "parasites/royal",
+                "faceError": 2.3047806383808567e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake"
+                ],
+                "maxMountError": 2.618320870554541e-06
+              },
+              {
+                "id": "elway",
+                "phase": "brake",
+                "moving": false,
+                "hp": 100,
+                "x": 583.5,
+                "z": 0.55,
+                "parasite": "parasites/normal",
+                "faceError": 1.5906663440461279e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake"
+                ],
+                "maxMountError": 2.4869346381638225e-06
+              }
+            ],
+            "signs": [
+              "equipment/hazard-safe"
+            ]
+          },
+          {
+            "key": "restored",
+            "ui": "brake",
+            "caption": "Frein serré · 100 %",
+            "picture": "stretchers/brake",
+            "parts": 5,
+            "subject": "adams",
+            "room": "s35",
+            "hosts": [
+              {
+                "id": "adams",
+                "phase": "brake",
+                "moving": false,
+                "hp": 100,
+                "x": 801,
+                "z": 0.55,
+                "parasite": "parasites/royal",
+                "faceError": 2.3047806383808567e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake"
+                ],
+                "maxMountError": 2.618320870554541e-06
+              },
+              {
+                "id": "elway",
+                "phase": "brake",
+                "moving": false,
+                "hp": 100,
+                "x": 583.5,
+                "z": 0.55,
+                "parasite": "parasites/normal",
+                "faceError": 1.5906663440461279e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake"
+                ],
+                "maxMountError": 2.4869346381638225e-06
+              }
+            ],
+            "signs": [
+              "equipment/hazard-safe"
+            ]
+          },
+          {
+            "key": "resumed",
+            "ui": "hub",
+            "caption": "En mouvement · 100 %",
+            "picture": "stretchers/hub",
+            "parts": 5,
+            "subject": "adams",
+            "room": "s35",
+            "hosts": [
+              {
+                "id": "adams",
+                "phase": "hub",
+                "moving": true,
+                "hp": 100,
+                "x": 824.25,
+                "z": 0.55,
+                "parasite": "parasites/royal",
+                "faceError": 2.3047806383808567e-06,
+                "angle": 3.019480519480519,
+                "parts": [
+                  "hub",
+                  "hub"
+                ],
+                "maxMountError": 2.618320870554541e-06
+              },
+              {
+                "id": "elway",
+                "phase": "hub",
+                "moving": true,
+                "hp": 100,
+                "x": 606.75,
+                "z": 0.55,
+                "parasite": "parasites/normal",
+                "faceError": 1.590666318896844e-06,
+                "angle": 3.019480519480519,
+                "parts": [
+                  "hub",
+                  "hub"
+                ],
+                "maxMountError": 9.448195332927427e-07
+              }
+            ],
+            "signs": [
+              "equipment/hazard-safe"
+            ]
+          }
+        ],
+        "angles": [
+          -2.2572112812055605,
+          -1.2507177747120537,
+          -0.24422426821854715
+        ],
+        "reduced": [
+          0,
+          0
+        ],
+        "valid": true
+      },
+      {
+        "mode": "HYBRID",
+        "index": 1,
+        "phases": [
+          {
+            "key": "moving",
+            "ui": "hub",
+            "caption": "En mouvement · 100 %",
+            "picture": "stretchers/hub",
+            "parts": 6,
+            "subject": "elway",
+            "room": "s35",
+            "hosts": [
+              {
+                "id": "adams",
+                "phase": "hub",
+                "moving": true,
+                "hp": 100,
+                "x": 870.75,
+                "z": 0.55,
+                "parasite": "parasites/royal",
+                "faceError": 2.3047806383808567e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub"
+                ],
+                "maxMountError": 2.618320870554541e-06
+              },
+              {
+                "id": "elway",
+                "phase": "hub",
+                "moving": true,
+                "hp": 100,
+                "x": 653.25,
+                "z": 0.55,
+                "parasite": "parasites/normal",
+                "faceError": 1.5906663440461279e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub"
+                ],
+                "maxMountError": 9.448195545875166e-07
+              }
+            ],
+            "signs": [
+              "equipment/hazard-safe"
+            ]
+          },
+          {
+            "key": "held",
+            "ui": "brake",
+            "caption": "Frein serré · 100 %",
+            "picture": "stretchers/brake",
+            "parts": 6,
+            "subject": "elway",
+            "room": "s35",
+            "hosts": [
+              {
+                "id": "adams",
+                "phase": "brake",
+                "moving": false,
+                "hp": 100,
+                "x": 1018,
+                "z": 0.55,
+                "parasite": "parasites/royal",
+                "faceError": 2.3047806383808567e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake"
+                ],
+                "maxMountError": 2.618320870554541e-06
+              },
+              {
+                "id": "elway",
+                "phase": "brake",
+                "moving": false,
+                "hp": 100,
+                "x": 800.5,
+                "z": 0.55,
+                "parasite": "parasites/normal",
+                "faceError": 1.5906663440461279e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake"
+                ],
+                "maxMountError": 2.4869346381638225e-06
+              }
+            ],
+            "signs": [
+              "equipment/hazard-warning"
+            ]
+          },
+          {
+            "key": "damaged",
+            "ui": "brake",
+            "caption": "Frein serré · 90 %Maintenez la commande de réparation. Un renfort sera consommé à la fin.",
+            "picture": "stretchers/brake",
+            "parts": 6,
+            "subject": "elway",
+            "room": "s35",
+            "hosts": [
+              {
+                "id": "adams",
+                "phase": "brake",
+                "moving": false,
+                "hp": 100,
+                "x": 1018,
+                "z": 0.55,
+                "parasite": "parasites/royal",
+                "faceError": 2.3047806383808567e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake"
+                ],
+                "maxMountError": 2.618320870554541e-06
+              },
+              {
+                "id": "elway",
+                "phase": "brake",
+                "moving": false,
+                "hp": 89.20000000000002,
+                "x": 800.5,
+                "z": 0.55,
+                "parasite": "parasites/normal",
+                "faceError": 1.5906663440461279e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake"
+                ],
+                "maxMountError": 2.4869346381638225e-06
+              }
+            ],
+            "signs": [
+              "equipment/hazard-safe"
+            ]
+          },
+          {
+            "key": "repairing",
+            "ui": "brake",
+            "caption": "Réparation suspendue · 90 %Réparation à 33 %. Maintenez la commande de réparation. Un renfort sera consommé à la fin.",
+            "picture": "stretchers/service",
+            "parts": 6,
+            "subject": "elway",
+            "room": "s35",
+            "hosts": [
+              {
+                "id": "adams",
+                "phase": "brake",
+                "moving": false,
+                "hp": 100,
+                "x": 1018,
+                "z": 0.55,
+                "parasite": "parasites/royal",
+                "faceError": 2.3047806383808567e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake"
+                ],
+                "maxMountError": 2.618320870554541e-06
+              },
+              {
+                "id": "elway",
+                "phase": "service",
+                "moving": false,
+                "hp": 89.20000000000002,
+                "x": 800.5,
+                "z": 0.55,
+                "parasite": "parasites/normal",
+                "faceError": 1.590666318896844e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake",
+                  "service"
+                ],
+                "maxMountError": 2.4869346381638225e-06
+              }
+            ],
+            "signs": [
+              "equipment/hazard-safe"
+            ]
+          },
+          {
+            "key": "interrupted",
+            "ui": "brake",
+            "caption": "Réparation suspendue · 90 %Réparation à 33 %. Maintenez la commande de réparation. Un renfort sera consommé à la fin.",
+            "picture": "stretchers/service",
+            "parts": 6,
+            "subject": "elway",
+            "room": "s35",
+            "hosts": [
+              {
+                "id": "adams",
+                "phase": "brake",
+                "moving": false,
+                "hp": 100,
+                "x": 1018,
+                "z": 0.55,
+                "parasite": "parasites/royal",
+                "faceError": 2.3047806383808567e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake"
+                ],
+                "maxMountError": 2.618320870554541e-06
+              },
+              {
+                "id": "elway",
+                "phase": "brake",
+                "moving": false,
+                "hp": 89.20000000000002,
+                "x": 800.5,
+                "z": 0.55,
+                "parasite": "parasites/normal",
+                "faceError": 1.590666318896844e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake"
+                ],
+                "maxMountError": 2.4869346381638225e-06
+              }
+            ],
+            "signs": [
+              "equipment/hazard-safe"
+            ]
+          },
+          {
+            "key": "restored",
+            "ui": "brake",
+            "caption": "Frein serré · 100 %",
+            "picture": "stretchers/brake",
+            "parts": 5,
+            "subject": "elway",
+            "room": "s35",
+            "hosts": [
+              {
+                "id": "adams",
+                "phase": "brake",
+                "moving": false,
+                "hp": 100,
+                "x": 1018,
+                "z": 0.55,
+                "parasite": "parasites/royal",
+                "faceError": 2.3047806383808567e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake"
+                ],
+                "maxMountError": 2.618320870554541e-06
+              },
+              {
+                "id": "elway",
+                "phase": "brake",
+                "moving": false,
+                "hp": 100,
+                "x": 800.5,
+                "z": 0.55,
+                "parasite": "parasites/normal",
+                "faceError": 1.590666318896844e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake"
+                ],
+                "maxMountError": 2.4869346381638225e-06
+              }
+            ],
+            "signs": [
+              "equipment/hazard-safe"
+            ]
+          },
+          {
+            "key": "resumed",
+            "ui": "hub",
+            "caption": "En mouvement · 100 %",
+            "picture": "stretchers/hub",
+            "parts": 5,
+            "subject": "elway",
+            "room": "s35",
+            "hosts": [
+              {
+                "id": "adams",
+                "phase": "hub",
+                "moving": true,
+                "hp": 100,
+                "x": 1041.25,
+                "z": 0.55,
+                "parasite": "parasites/royal",
+                "faceError": 2.3047806383808567e-06,
+                "angle": 3.019480519480519,
+                "parts": [
+                  "hub",
+                  "hub"
+                ],
+                "maxMountError": 2.618320870554541e-06
+              },
+              {
+                "id": "elway",
+                "phase": "hub",
+                "moving": true,
+                "hp": 100,
+                "x": 823.75,
+                "z": 0.55,
+                "parasite": "parasites/normal",
+                "faceError": 1.590666318896844e-06,
+                "angle": 3.019480519480519,
+                "parts": [
+                  "hub",
+                  "hub"
+                ],
+                "maxMountError": 9.448195332927427e-07
+              }
+            ],
+            "signs": [
+              "equipment/hazard-safe"
+            ]
+          }
+        ],
+        "angles": [
+          -2.2572112812055605,
+          -1.2507177747120537,
+          -0.24422426821854715
+        ],
+        "reduced": [
+          0,
+          0
+        ],
+        "valid": true
+      },
+      {
+        "mode": "CLASSIC",
+        "index": 0,
+        "phases": [
+          {
+            "key": "moving",
+            "ui": "hub",
+            "caption": "En mouvement · 100 %",
+            "picture": "stretchers/hub",
+            "parts": 6,
+            "subject": "adams",
+            "room": "s35",
+            "hosts": [
+              {
+                "id": "adams",
+                "phase": "hub",
+                "moving": true,
+                "hp": 100,
+                "x": 739,
+                "z": 0.55,
+                "parasite": "parasites/royal",
+                "faceError": 2.3047806383808567e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub"
+                ],
+                "maxMountError": 2.618320870554541e-06
+              },
+              {
+                "id": "elway",
+                "phase": "hub",
+                "moving": true,
+                "hp": 100,
+                "x": 521.5,
+                "z": 0.55,
+                "parasite": "parasites/normal",
+                "faceError": 1.5906663440461279e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub"
+                ],
+                "maxMountError": 9.448195545875166e-07
+              }
+            ],
+            "signs": [
+              "equipment/hazard-safe"
+            ]
+          },
+          {
+            "key": "held",
+            "ui": "brake",
+            "caption": "Frein serré · 100 %",
+            "picture": "stretchers/brake",
+            "parts": 6,
+            "subject": "adams",
+            "room": "s35",
+            "hosts": [
+              {
+                "id": "adams",
+                "phase": "brake",
+                "moving": false,
+                "hp": 100,
+                "x": 801,
+                "z": 0.55,
+                "parasite": "parasites/royal",
+                "faceError": 2.3047806383808567e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake"
+                ],
+                "maxMountError": 2.618320870554541e-06
+              },
+              {
+                "id": "elway",
+                "phase": "brake",
+                "moving": false,
+                "hp": 100,
+                "x": 583.5,
+                "z": 0.55,
+                "parasite": "parasites/normal",
+                "faceError": 1.5906663440461279e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake"
+                ],
+                "maxMountError": 2.4869346381638225e-06
+              }
+            ],
+            "signs": [
+              "equipment/hazard-safe"
+            ]
+          },
+          {
+            "key": "damaged",
+            "ui": "brake",
+            "caption": "Frein serré · 90 %Maintenez la commande de réparation. Un renfort sera consommé à la fin.",
+            "picture": "stretchers/brake",
+            "parts": 6,
+            "subject": "adams",
+            "room": "s35",
+            "hosts": [
+              {
+                "id": "adams",
+                "phase": "brake",
+                "moving": false,
+                "hp": 89.20000000000002,
+                "x": 801,
+                "z": 0.55,
+                "parasite": "parasites/royal",
+                "faceError": 2.3047806383808567e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake"
+                ],
+                "maxMountError": 2.618320870554541e-06
+              },
+              {
+                "id": "elway",
+                "phase": "brake",
+                "moving": false,
+                "hp": 100,
+                "x": 583.5,
+                "z": 0.55,
+                "parasite": "parasites/normal",
+                "faceError": 1.5906663440461279e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake"
+                ],
+                "maxMountError": 2.4869346381638225e-06
+              }
+            ],
+            "signs": [
+              "equipment/hazard-safe"
+            ]
+          },
+          {
+            "key": "repairing",
+            "ui": "brake",
+            "caption": "Réparation suspendue · 90 %Réparation à 33 %. Maintenez la commande de réparation. Un renfort sera consommé à la fin.",
+            "picture": "stretchers/service",
+            "parts": 6,
+            "subject": "adams",
+            "room": "s35",
+            "hosts": [
+              {
+                "id": "adams",
+                "phase": "service",
+                "moving": false,
+                "hp": 89.20000000000002,
+                "x": 801,
+                "z": 0.55,
+                "parasite": "parasites/royal",
+                "faceError": 2.3047806383808567e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake",
+                  "service"
+                ],
+                "maxMountError": 2.618320870554541e-06
+              },
+              {
+                "id": "elway",
+                "phase": "brake",
+                "moving": false,
+                "hp": 100,
+                "x": 583.5,
+                "z": 0.55,
+                "parasite": "parasites/normal",
+                "faceError": 1.5906663440461279e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake"
+                ],
+                "maxMountError": 2.4869346381638225e-06
+              }
+            ],
+            "signs": [
+              "equipment/hazard-safe"
+            ]
+          },
+          {
+            "key": "interrupted",
+            "ui": "brake",
+            "caption": "Réparation suspendue · 90 %Réparation à 33 %. Maintenez la commande de réparation. Un renfort sera consommé à la fin.",
+            "picture": "stretchers/service",
+            "parts": 6,
+            "subject": "adams",
+            "room": "s35",
+            "hosts": [
+              {
+                "id": "adams",
+                "phase": "brake",
+                "moving": false,
+                "hp": 89.20000000000002,
+                "x": 801,
+                "z": 0.55,
+                "parasite": "parasites/royal",
+                "faceError": 2.3047806383808567e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake"
+                ],
+                "maxMountError": 2.618320870554541e-06
+              },
+              {
+                "id": "elway",
+                "phase": "brake",
+                "moving": false,
+                "hp": 100,
+                "x": 583.5,
+                "z": 0.55,
+                "parasite": "parasites/normal",
+                "faceError": 1.5906663440461279e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake"
+                ],
+                "maxMountError": 2.4869346381638225e-06
+              }
+            ],
+            "signs": [
+              "equipment/hazard-safe"
+            ]
+          },
+          {
+            "key": "restored",
+            "ui": "brake",
+            "caption": "Frein serré · 100 %",
+            "picture": "stretchers/brake",
+            "parts": 5,
+            "subject": "adams",
+            "room": "s35",
+            "hosts": [
+              {
+                "id": "adams",
+                "phase": "brake",
+                "moving": false,
+                "hp": 100,
+                "x": 801,
+                "z": 0.55,
+                "parasite": "parasites/royal",
+                "faceError": 2.3047806383808567e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake"
+                ],
+                "maxMountError": 2.618320870554541e-06
+              },
+              {
+                "id": "elway",
+                "phase": "brake",
+                "moving": false,
+                "hp": 100,
+                "x": 583.5,
+                "z": 0.55,
+                "parasite": "parasites/normal",
+                "faceError": 1.5906663440461279e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake"
+                ],
+                "maxMountError": 2.4869346381638225e-06
+              }
+            ],
+            "signs": [
+              "equipment/hazard-safe"
+            ]
+          },
+          {
+            "key": "resumed",
+            "ui": "hub",
+            "caption": "En mouvement · 100 %",
+            "picture": "stretchers/hub",
+            "parts": 5,
+            "subject": "adams",
+            "room": "s35",
+            "hosts": [
+              {
+                "id": "adams",
+                "phase": "hub",
+                "moving": true,
+                "hp": 100,
+                "x": 824.25,
+                "z": 0.55,
+                "parasite": "parasites/royal",
+                "faceError": 2.3047806383808567e-06,
+                "angle": 3.019480519480519,
+                "parts": [
+                  "hub",
+                  "hub"
+                ],
+                "maxMountError": 2.618320870554541e-06
+              },
+              {
+                "id": "elway",
+                "phase": "hub",
+                "moving": true,
+                "hp": 100,
+                "x": 606.75,
+                "z": 0.55,
+                "parasite": "parasites/normal",
+                "faceError": 1.590666318896844e-06,
+                "angle": 3.019480519480519,
+                "parts": [
+                  "hub",
+                  "hub"
+                ],
+                "maxMountError": 9.448195332927427e-07
+              }
+            ],
+            "signs": [
+              "equipment/hazard-safe"
+            ]
+          }
+        ],
+        "angles": [
+          -2.2572112812055605,
+          -1.2507177747120537,
+          -0.24422426821854715
+        ],
+        "reduced": [
+          0,
+          0
+        ],
+        "valid": true
+      },
+      {
+        "mode": "CLASSIC",
+        "index": 1,
+        "phases": [
+          {
+            "key": "moving",
+            "ui": "hub",
+            "caption": "En mouvement · 100 %",
+            "picture": "stretchers/hub",
+            "parts": 6,
+            "subject": "elway",
+            "room": "s35",
+            "hosts": [
+              {
+                "id": "adams",
+                "phase": "hub",
+                "moving": true,
+                "hp": 100,
+                "x": 870.75,
+                "z": 0.55,
+                "parasite": "parasites/royal",
+                "faceError": 2.3047806383808567e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub"
+                ],
+                "maxMountError": 2.618320870554541e-06
+              },
+              {
+                "id": "elway",
+                "phase": "hub",
+                "moving": true,
+                "hp": 100,
+                "x": 653.25,
+                "z": 0.55,
+                "parasite": "parasites/normal",
+                "faceError": 1.5906663440461279e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub"
+                ],
+                "maxMountError": 9.448195545875166e-07
+              }
+            ],
+            "signs": [
+              "equipment/hazard-safe"
+            ]
+          },
+          {
+            "key": "held",
+            "ui": "brake",
+            "caption": "Frein serré · 100 %",
+            "picture": "stretchers/brake",
+            "parts": 6,
+            "subject": "elway",
+            "room": "s35",
+            "hosts": [
+              {
+                "id": "adams",
+                "phase": "brake",
+                "moving": false,
+                "hp": 100,
+                "x": 1018,
+                "z": 0.55,
+                "parasite": "parasites/royal",
+                "faceError": 2.3047806383808567e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake"
+                ],
+                "maxMountError": 2.618320870554541e-06
+              },
+              {
+                "id": "elway",
+                "phase": "brake",
+                "moving": false,
+                "hp": 100,
+                "x": 800.5,
+                "z": 0.55,
+                "parasite": "parasites/normal",
+                "faceError": 1.5906663440461279e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake"
+                ],
+                "maxMountError": 2.4869346381638225e-06
+              }
+            ],
+            "signs": [
+              "equipment/hazard-warning"
+            ]
+          },
+          {
+            "key": "damaged",
+            "ui": "brake",
+            "caption": "Frein serré · 90 %Maintenez la commande de réparation. Un renfort sera consommé à la fin.",
+            "picture": "stretchers/brake",
+            "parts": 6,
+            "subject": "elway",
+            "room": "s35",
+            "hosts": [
+              {
+                "id": "adams",
+                "phase": "brake",
+                "moving": false,
+                "hp": 100,
+                "x": 1018,
+                "z": 0.55,
+                "parasite": "parasites/royal",
+                "faceError": 2.3047806383808567e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake"
+                ],
+                "maxMountError": 2.618320870554541e-06
+              },
+              {
+                "id": "elway",
+                "phase": "brake",
+                "moving": false,
+                "hp": 89.20000000000002,
+                "x": 800.5,
+                "z": 0.55,
+                "parasite": "parasites/normal",
+                "faceError": 1.5906663440461279e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake"
+                ],
+                "maxMountError": 2.4869346381638225e-06
+              }
+            ],
+            "signs": [
+              "equipment/hazard-safe"
+            ]
+          },
+          {
+            "key": "repairing",
+            "ui": "brake",
+            "caption": "Réparation suspendue · 90 %Réparation à 33 %. Maintenez la commande de réparation. Un renfort sera consommé à la fin.",
+            "picture": "stretchers/service",
+            "parts": 6,
+            "subject": "elway",
+            "room": "s35",
+            "hosts": [
+              {
+                "id": "adams",
+                "phase": "brake",
+                "moving": false,
+                "hp": 100,
+                "x": 1018,
+                "z": 0.55,
+                "parasite": "parasites/royal",
+                "faceError": 2.3047806383808567e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake"
+                ],
+                "maxMountError": 2.618320870554541e-06
+              },
+              {
+                "id": "elway",
+                "phase": "service",
+                "moving": false,
+                "hp": 89.20000000000002,
+                "x": 800.5,
+                "z": 0.55,
+                "parasite": "parasites/normal",
+                "faceError": 1.590666318896844e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake",
+                  "service"
+                ],
+                "maxMountError": 2.4869346381638225e-06
+              }
+            ],
+            "signs": [
+              "equipment/hazard-safe"
+            ]
+          },
+          {
+            "key": "interrupted",
+            "ui": "brake",
+            "caption": "Réparation suspendue · 90 %Réparation à 33 %. Maintenez la commande de réparation. Un renfort sera consommé à la fin.",
+            "picture": "stretchers/service",
+            "parts": 6,
+            "subject": "elway",
+            "room": "s35",
+            "hosts": [
+              {
+                "id": "adams",
+                "phase": "brake",
+                "moving": false,
+                "hp": 100,
+                "x": 1018,
+                "z": 0.55,
+                "parasite": "parasites/royal",
+                "faceError": 2.3047806383808567e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake"
+                ],
+                "maxMountError": 2.618320870554541e-06
+              },
+              {
+                "id": "elway",
+                "phase": "brake",
+                "moving": false,
+                "hp": 89.20000000000002,
+                "x": 800.5,
+                "z": 0.55,
+                "parasite": "parasites/normal",
+                "faceError": 1.590666318896844e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake"
+                ],
+                "maxMountError": 2.4869346381638225e-06
+              }
+            ],
+            "signs": [
+              "equipment/hazard-safe"
+            ]
+          },
+          {
+            "key": "restored",
+            "ui": "brake",
+            "caption": "Frein serré · 100 %",
+            "picture": "stretchers/brake",
+            "parts": 5,
+            "subject": "elway",
+            "room": "s35",
+            "hosts": [
+              {
+                "id": "adams",
+                "phase": "brake",
+                "moving": false,
+                "hp": 100,
+                "x": 1018,
+                "z": 0.55,
+                "parasite": "parasites/royal",
+                "faceError": 2.3047806383808567e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake"
+                ],
+                "maxMountError": 2.618320870554541e-06
+              },
+              {
+                "id": "elway",
+                "phase": "brake",
+                "moving": false,
+                "hp": 100,
+                "x": 800.5,
+                "z": 0.55,
+                "parasite": "parasites/normal",
+                "faceError": 1.590666318896844e-06,
+                "angle": 0,
+                "parts": [
+                  "hub",
+                  "hub",
+                  "brake",
+                  "brake"
+                ],
+                "maxMountError": 2.4869346381638225e-06
+              }
+            ],
+            "signs": [
+              "equipment/hazard-safe"
+            ]
+          },
+          {
+            "key": "resumed",
+            "ui": "hub",
+            "caption": "En mouvement · 100 %",
+            "picture": "stretchers/hub",
+            "parts": 5,
+            "subject": "elway",
+            "room": "s35",
+            "hosts": [
+              {
+                "id": "adams",
+                "phase": "hub",
+                "moving": true,
+                "hp": 100,
+                "x": 1041.25,
+                "z": 0.55,
+                "parasite": "parasites/royal",
+                "faceError": 2.3047806383808567e-06,
+                "angle": 3.019480519480519,
+                "parts": [
+                  "hub",
+                  "hub"
+                ],
+                "maxMountError": 2.618320870554541e-06
+              },
+              {
+                "id": "elway",
+                "phase": "hub",
+                "moving": true,
+                "hp": 100,
+                "x": 823.75,
+                "z": 0.55,
+                "parasite": "parasites/normal",
+                "faceError": 1.590666318896844e-06,
+                "angle": 3.019480519480519,
+                "parts": [
+                  "hub",
+                  "hub"
+                ],
+                "maxMountError": 9.448195332927427e-07
+              }
+            ],
+            "signs": [
+              "equipment/hazard-safe"
+            ]
+          }
+        ],
+        "angles": [
+          -2.2572112812055605,
+          -1.2507177747120537,
+          -0.24422426821854715
+        ],
+        "reduced": [
+          0,
+          0
+        ],
+        "valid": true
+      }
+    ],
+    "transfers": [
+      {
+        "mode": "HYBRID",
+        "key": "before-24",
+        "subject": null,
+        "start": false,
+        "aboard": false,
+        "delivered": false,
+        "scene": {
+          "room": "s34",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "brake",
+              "moving": false,
+              "hp": 100,
+              "x": 920,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub",
+                "brake",
+                "brake"
+              ],
+              "maxMountError": 2.618320984210972e-06
+            },
+            {
+              "id": "elway",
+              "phase": "brake",
+              "moving": false,
+              "hp": 100,
+              "x": 1450,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.5906664194939796e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub",
+                "brake",
+                "brake"
+              ],
+              "maxMountError": 2.486934747925163e-06
+            }
+          ],
+          "signs": []
+        },
+        "after": null,
+        "ui": null
+      },
+      {
+        "mode": "HYBRID",
+        "key": "before-25",
+        "subject": null,
+        "start": false,
+        "aboard": false,
+        "delivered": false,
+        "scene": {
+          "room": "s34",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "brake",
+              "moving": false,
+              "hp": 100,
+              "x": 920,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub",
+                "brake",
+                "brake"
+              ],
+              "maxMountError": 2.618320870554541e-06
+            },
+            {
+              "id": "elway",
+              "phase": "brake",
+              "moving": false,
+              "hp": 100,
+              "x": 1450,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub",
+                "brake",
+                "brake"
+              ],
+              "maxMountError": 2.486934747925163e-06
+            }
+          ],
+          "signs": []
+        },
+        "after": null,
+        "ui": null
+      },
+      {
+        "mode": "HYBRID",
+        "key": "operation-device-embark",
+        "subject": [
+          "s37-e0",
+          "captureAdult",
+          68,
+          "stunned"
+        ],
+        "start": false,
+        "aboard": true,
+        "delivered": false,
+        "scene": {
+          "room": "s37",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "hub",
+              "moving": true,
+              "hp": 100,
+              "x": 492.6514404632599,
+              "z": 0.5550940415354038,
+              "parasite": "parasites/royal",
+              "faceError": 2.3083205515162946e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.622342310448829e-06
+            },
+            {
+              "id": "elway",
+              "phase": "hub",
+              "moving": true,
+              "hp": 100,
+              "x": 685.9014404632278,
+              "z": 0.55509424709407,
+              "parasite": "parasites/normal",
+              "faceError": 1.5931094709326852e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.462707874570864e-07
+            }
+          ],
+          "signs": []
+        },
+        "after": {
+          "room": "s37",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "dock",
+              "moving": false,
+              "hp": 100,
+              "x": 570,
+              "z": 0.72,
+              "parasite": "parasites/royal",
+              "faceError": 2.422915168060754e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub",
+                "dock",
+                "dock"
+              ],
+              "maxMountError": 2.7525262780583586e-06
+            },
+            {
+              "id": "elway",
+              "phase": "dock",
+              "moving": false,
+              "hp": 100,
+              "x": 780,
+              "z": 0.72,
+              "parasite": "parasites/normal",
+              "faceError": 1.6721979179625685e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub",
+                "dock",
+                "dock"
+              ],
+              "maxMountError": 1.0090672927673322e-06
+            }
+          ],
+          "signs": []
+        },
+        "ui": [
+          "dock",
+          "dock"
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "key": "secured-s37",
+        "subject": [
+          "s37-e0",
+          "captureAdult",
+          68,
+          "stunned"
+        ],
+        "start": true,
+        "aboard": true,
+        "delivered": false,
+        "scene": {
+          "room": "s37",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "dock",
+              "moving": false,
+              "hp": 100,
+              "x": 570,
+              "z": 0.72,
+              "parasite": "parasites/royal",
+              "faceError": 2.422915168060754e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub",
+                "dock",
+                "dock"
+              ],
+              "maxMountError": 2.7525262780583586e-06
+            },
+            {
+              "id": "elway",
+              "phase": "dock",
+              "moving": false,
+              "hp": 100,
+              "x": 780,
+              "z": 0.72,
+              "parasite": "parasites/normal",
+              "faceError": 1.6721979179625685e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub",
+                "dock",
+                "dock"
+              ],
+              "maxMountError": 1.0090672927673322e-06
+            }
+          ],
+          "signs": []
+        },
+        "after": null,
+        "ui": [
+          "dock",
+          "dock"
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "key": "loaded",
+        "subject": [
+          "s37-e0",
+          "captureAdult",
+          68,
+          "captured"
+        ],
+        "start": true,
+        "aboard": true,
+        "delivered": false,
+        "scene": {
+          "room": "s37",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "dock",
+              "moving": false,
+              "hp": 100,
+              "x": 570,
+              "z": 0.72,
+              "parasite": "parasites/royal",
+              "faceError": 2.422915130645837e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub",
+                "dock",
+                "dock"
+              ],
+              "maxMountError": 2.7525262780583586e-06
+            },
+            {
+              "id": "elway",
+              "phase": "dock",
+              "moving": false,
+              "hp": 100,
+              "x": 780,
+              "z": 0.72,
+              "parasite": "parasites/normal",
+              "faceError": 1.672197980835778e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub",
+                "dock",
+                "dock"
+              ],
+              "maxMountError": 1.0090673136363194e-06
+            }
+          ],
+          "signs": []
+        },
+        "after": null,
+        "ui": [
+          "dock",
+          "dock"
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "key": "secured-s38",
+        "subject": null,
+        "start": true,
+        "aboard": true,
+        "delivered": false,
+        "scene": {
+          "room": "s38",
+          "hosts": [],
+          "signs": []
+        },
+        "after": null,
+        "ui": [
+          "dock",
+          "dock"
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "key": "stasis",
+        "subject": null,
+        "start": true,
+        "aboard": true,
+        "delivered": true,
+        "scene": {
+          "room": "s38",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "dock",
+              "moving": false,
+              "hp": 100,
+              "x": 570,
+              "z": 0.72,
+              "parasite": "parasites/royal",
+              "faceError": 2.1310534934333475e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub",
+                "dock",
+                "dock"
+              ],
+              "maxMountError": 2.4209600306343174e-06
+            },
+            {
+              "id": "elway",
+              "phase": "dock",
+              "moving": false,
+              "hp": 100,
+              "x": 780,
+              "z": 0.72,
+              "parasite": "parasites/normal",
+              "faceError": 1.470766901335482e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub",
+                "dock",
+                "dock"
+              ],
+              "maxMountError": 8.87516197766077e-07
+            }
+          ],
+          "signs": []
+        },
+        "after": null,
+        "ui": [
+          "dock",
+          "dock"
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "key": "secured-s39",
+        "subject": null,
+        "start": true,
+        "aboard": true,
+        "delivered": true,
+        "scene": {
+          "room": "s39",
+          "hosts": [],
+          "signs": []
+        },
+        "after": null,
+        "ui": [
+          "dock",
+          "dock"
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "key": "before-24",
+        "subject": null,
+        "start": false,
+        "aboard": false,
+        "delivered": false,
+        "scene": {
+          "room": "s34",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "brake",
+              "moving": false,
+              "hp": 100,
+              "x": 920,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub",
+                "brake",
+                "brake"
+              ],
+              "maxMountError": 2.618320984210972e-06
+            },
+            {
+              "id": "elway",
+              "phase": "brake",
+              "moving": false,
+              "hp": 100,
+              "x": 1450,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.5906664194939796e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub",
+                "brake",
+                "brake"
+              ],
+              "maxMountError": 2.486934747925163e-06
+            }
+          ],
+          "signs": []
+        },
+        "after": null,
+        "ui": null
+      },
+      {
+        "mode": "CLASSIC",
+        "key": "before-25",
+        "subject": null,
+        "start": false,
+        "aboard": false,
+        "delivered": false,
+        "scene": {
+          "room": "s34",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "brake",
+              "moving": false,
+              "hp": 100,
+              "x": 920,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub",
+                "brake",
+                "brake"
+              ],
+              "maxMountError": 2.618320870554541e-06
+            },
+            {
+              "id": "elway",
+              "phase": "brake",
+              "moving": false,
+              "hp": 100,
+              "x": 1450,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub",
+                "brake",
+                "brake"
+              ],
+              "maxMountError": 2.486934747925163e-06
+            }
+          ],
+          "signs": []
+        },
+        "after": null,
+        "ui": null
+      },
+      {
+        "mode": "CLASSIC",
+        "key": "operation-device-embark",
+        "subject": [
+          "s37-e0",
+          "captureAdult",
+          68,
+          "stunned"
+        ],
+        "start": false,
+        "aboard": true,
+        "delivered": false,
+        "scene": {
+          "room": "s37",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 518.5,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320870554541e-06
+            },
+            {
+              "id": "elway",
+              "phase": "hub",
+              "moving": true,
+              "hp": 100,
+              "x": 697.25,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": []
+        },
+        "after": {
+          "room": "s37",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "dock",
+              "moving": false,
+              "hp": 100,
+              "x": 570,
+              "z": 0.72,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub",
+                "dock",
+                "dock"
+              ],
+              "maxMountError": 2.618320870554541e-06
+            },
+            {
+              "id": "elway",
+              "phase": "dock",
+              "moving": false,
+              "hp": 100,
+              "x": 780,
+              "z": 0.72,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub",
+                "dock",
+                "dock"
+              ],
+              "maxMountError": 9.598680685734645e-07
+            }
+          ],
+          "signs": []
+        },
+        "ui": [
+          "dock",
+          "dock"
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "key": "secured-s37",
+        "subject": [
+          "s37-e0",
+          "captureAdult",
+          68,
+          "stunned"
+        ],
+        "start": true,
+        "aboard": true,
+        "delivered": false,
+        "scene": {
+          "room": "s37",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "dock",
+              "moving": false,
+              "hp": 100,
+              "x": 570,
+              "z": 0.72,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub",
+                "dock",
+                "dock"
+              ],
+              "maxMountError": 2.618320870554541e-06
+            },
+            {
+              "id": "elway",
+              "phase": "dock",
+              "moving": false,
+              "hp": 100,
+              "x": 780,
+              "z": 0.72,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub",
+                "dock",
+                "dock"
+              ],
+              "maxMountError": 9.598680685734645e-07
+            }
+          ],
+          "signs": []
+        },
+        "after": null,
+        "ui": [
+          "dock",
+          "dock"
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "key": "loaded",
+        "subject": [
+          "s37-e0",
+          "captureAdult",
+          68,
+          "captured"
+        ],
+        "start": true,
+        "aboard": true,
+        "delivered": false,
+        "scene": {
+          "room": "s37",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "dock",
+              "moving": false,
+              "hp": 100,
+              "x": 570,
+              "z": 0.72,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806633241343e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub",
+                "dock",
+                "dock"
+              ],
+              "maxMountError": 2.618320870554541e-06
+            },
+            {
+              "id": "elway",
+              "phase": "dock",
+              "moving": false,
+              "hp": 100,
+              "x": 780,
+              "z": 0.72,
+              "parasite": "parasites/normal",
+              "faceError": 1.5906663440461279e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub",
+                "dock",
+                "dock"
+              ],
+              "maxMountError": 9.598680477044772e-07
+            }
+          ],
+          "signs": []
+        },
+        "after": null,
+        "ui": [
+          "dock",
+          "dock"
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "key": "secured-s38",
+        "subject": null,
+        "start": true,
+        "aboard": true,
+        "delivered": false,
+        "scene": {
+          "room": "s38",
+          "hosts": [],
+          "signs": []
+        },
+        "after": null,
+        "ui": [
+          "dock",
+          "dock"
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "key": "stasis",
+        "subject": null,
+        "start": true,
+        "aboard": true,
+        "delivered": true,
+        "scene": {
+          "room": "s38",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "dock",
+              "moving": false,
+              "hp": 100,
+              "x": 570,
+              "z": 0.72,
+              "parasite": "parasites/royal",
+              "faceError": 2.1310534934333475e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub",
+                "dock",
+                "dock"
+              ],
+              "maxMountError": 2.4209600306343174e-06
+            },
+            {
+              "id": "elway",
+              "phase": "dock",
+              "moving": false,
+              "hp": 100,
+              "x": 780,
+              "z": 0.72,
+              "parasite": "parasites/normal",
+              "faceError": 1.470766901335482e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub",
+                "dock",
+                "dock"
+              ],
+              "maxMountError": 8.87516197766077e-07
+            }
+          ],
+          "signs": []
+        },
+        "after": null,
+        "ui": [
+          "dock",
+          "dock"
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "key": "secured-s39",
+        "subject": null,
+        "start": true,
+        "aboard": true,
+        "delivered": true,
+        "scene": {
+          "room": "s39",
+          "hosts": [],
+          "signs": []
+        },
+        "after": null,
+        "ui": [
+          "dock",
+          "dock"
+        ]
+      }
+    ],
+    "hazards": [
+      {
+        "mode": "HYBRID",
+        "requested": "safe",
+        "room": "s35",
+        "signs": [
+          "equipment/hazard-safe"
+        ],
+        "id": "winch-steam",
+        "kind": "steam",
+        "phase": "safe",
+        "remaining": 6.45,
+        "valid": true,
+        "ticks": 0,
+        "ui": "safe",
+        "caption": "Vapeur · Refoulement du treuil\nIntervalle libre · encore 6,5 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,5 s\nAlerte · 1,5 s\nDanger actif · 2 s",
+        "picture": "equipment/hazard-safe",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "HYBRID",
+        "requested": "warning",
+        "room": "s35",
+        "signs": [
+          "equipment/hazard-warning"
+        ],
+        "id": "winch-steam",
+        "kind": "steam",
+        "phase": "warning",
+        "remaining": 1.4500000000000153,
+        "valid": true,
+        "ticks": 130,
+        "ui": "warning",
+        "caption": "Vapeur · Refoulement du treuil\nAlerte · encore 1,5 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,5 s\nAlerte · 1,5 s\nDanger actif · 2 s",
+        "picture": "equipment/hazard-warning",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "HYBRID",
+        "requested": "active",
+        "room": "s35",
+        "signs": [
+          "equipment/hazard-active"
+        ],
+        "id": "winch-steam",
+        "kind": "steam",
+        "phase": "active",
+        "remaining": 1.9500000000000206,
+        "valid": true,
+        "ticks": 160,
+        "ui": "active",
+        "caption": "Vapeur · Refoulement du treuil\nDanger actif · encore 2,0 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,5 s\nAlerte · 1,5 s\nDanger actif · 2 s",
+        "picture": "equipment/hazard-active",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "HYBRID",
+        "requested": "stopped",
+        "room": "s35",
+        "signs": [
+          "equipment/hazard-stopped"
+        ],
+        "id": "winch-steam",
+        "kind": "steam",
+        "phase": "stopped",
+        "remaining": 0,
+        "valid": true,
+        "ticks": 0,
+        "ui": "stopped",
+        "caption": "Vapeur · Refoulement du treuil\nConsigné\n\nLe cycle de cette installation est interrompu.",
+        "picture": "equipment/hazard-stopped",
+        "cycle": 0,
+        "current": 0
+      },
+      {
+        "mode": "HYBRID",
+        "requested": "safe",
+        "room": "s18",
+        "signs": [
+          "equipment/hazard-safe"
+        ],
+        "id": "arc-main",
+        "kind": "arc",
+        "phase": "safe",
+        "remaining": 6.2,
+        "valid": true,
+        "ticks": 0,
+        "ui": "safe",
+        "caption": "Arc électrique · Desserte haute tension\nIntervalle libre · encore 6,2 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,25 s\nAlerte · 1,25 s\nDanger actif · 1,5 s",
+        "picture": "equipment/hazard-safe",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "HYBRID",
+        "requested": "warning",
+        "room": "s18",
+        "signs": [
+          "equipment/hazard-warning"
+        ],
+        "id": "arc-main",
+        "kind": "arc",
+        "phase": "warning",
+        "remaining": 1.2000000000000144,
+        "valid": true,
+        "ticks": 125,
+        "ui": "warning",
+        "caption": "Arc électrique · Desserte haute tension\nAlerte · encore 1,2 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,25 s\nAlerte · 1,25 s\nDanger actif · 1,5 s",
+        "picture": "equipment/hazard-warning",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "HYBRID",
+        "requested": "active",
+        "room": "s18",
+        "signs": [
+          "equipment/hazard-active"
+        ],
+        "id": "arc-main",
+        "kind": "arc",
+        "phase": "active",
+        "remaining": 1.4500000000000188,
+        "valid": true,
+        "ticks": 150,
+        "ui": "active",
+        "caption": "Arc électrique · Desserte haute tension\nDanger actif · encore 1,5 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,25 s\nAlerte · 1,25 s\nDanger actif · 1,5 s",
+        "picture": "equipment/hazard-active",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "HYBRID",
+        "requested": "stopped",
+        "room": "s18",
+        "signs": [
+          "equipment/hazard-stopped"
+        ],
+        "id": "arc-main",
+        "kind": "arc",
+        "phase": "stopped",
+        "remaining": 0,
+        "valid": true,
+        "ticks": 0,
+        "ui": "stopped",
+        "caption": "Arc électrique · Desserte haute tension\nConsigné\n\nLe cycle de cette installation est interrompu.",
+        "picture": "equipment/hazard-stopped",
+        "cycle": 0,
+        "current": 0
+      },
+      {
+        "mode": "HYBRID",
+        "requested": "safe",
+        "room": "s19",
+        "signs": [
+          "equipment/hazard-safe"
+        ],
+        "id": "hull-vent",
+        "kind": "gas",
+        "phase": "safe",
+        "remaining": 7.45,
+        "valid": true,
+        "ticks": 0,
+        "ui": "safe",
+        "caption": "Gaz · Conduite fissurée\nIntervalle libre · encore 7,5 s\n\nLe panache sature votre filtre.\n\nIntervalle libre · 7,5 s\nAlerte · 1,5 s\nDanger actif · 2 s",
+        "picture": "equipment/hazard-safe",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "HYBRID",
+        "requested": "warning",
+        "room": "s19",
+        "signs": [
+          "equipment/hazard-warning"
+        ],
+        "id": "hull-vent",
+        "kind": "gas",
+        "phase": "warning",
+        "remaining": 1.4500000000000188,
+        "valid": true,
+        "ticks": 150,
+        "ui": "warning",
+        "caption": "Gaz · Conduite fissurée\nAlerte · encore 1,5 s\n\nLe panache sature votre filtre.\n\nIntervalle libre · 7,5 s\nAlerte · 1,5 s\nDanger actif · 2 s",
+        "picture": "equipment/hazard-warning",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "HYBRID",
+        "requested": "active",
+        "room": "s19",
+        "signs": [
+          "equipment/hazard-active"
+        ],
+        "id": "hull-vent",
+        "kind": "gas",
+        "phase": "active",
+        "remaining": 1.9500000000000064,
+        "valid": true,
+        "ticks": 180,
+        "ui": "active",
+        "caption": "Gaz · Conduite fissurée\nDanger actif · encore 2,0 s\n\nLe panache sature votre filtre.\n\nIntervalle libre · 7,5 s\nAlerte · 1,5 s\nDanger actif · 2 s",
+        "picture": "equipment/hazard-active",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "HYBRID",
+        "requested": "stopped",
+        "room": "s19",
+        "signs": [
+          "equipment/hazard-stopped"
+        ],
+        "id": "hull-vent",
+        "kind": "gas",
+        "phase": "stopped",
+        "remaining": 0,
+        "valid": true,
+        "ticks": 0,
+        "ui": "stopped",
+        "caption": "Gaz · Conduite fissurée\nConsigné\n\nLe cycle de cette installation est interrompu.",
+        "picture": "equipment/hazard-stopped",
+        "cycle": 0,
+        "current": 0
+      },
+      {
+        "mode": "HYBRID",
+        "requested": "safe",
+        "room": "s25",
+        "signs": [
+          "equipment/hazard-safe"
+        ],
+        "id": "bridge-steam",
+        "kind": "steam",
+        "phase": "safe",
+        "remaining": 6.45,
+        "valid": true,
+        "ticks": 0,
+        "ui": "safe",
+        "caption": "Vapeur · Purge de passerelle\nIntervalle libre · encore 6,5 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,5 s\nAlerte · 1,5 s\nDanger actif · 2 s",
+        "picture": "equipment/hazard-safe",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "HYBRID",
+        "requested": "warning",
+        "room": "s25",
+        "signs": [
+          "equipment/hazard-warning"
+        ],
+        "id": "bridge-steam",
+        "kind": "steam",
+        "phase": "warning",
+        "remaining": 1.4500000000000153,
+        "valid": true,
+        "ticks": 130,
+        "ui": "warning",
+        "caption": "Vapeur · Purge de passerelle\nAlerte · encore 1,5 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,5 s\nAlerte · 1,5 s\nDanger actif · 2 s",
+        "picture": "equipment/hazard-warning",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "HYBRID",
+        "requested": "active",
+        "room": "s25",
+        "signs": [
+          "equipment/hazard-active"
+        ],
+        "id": "bridge-steam",
+        "kind": "steam",
+        "phase": "active",
+        "remaining": 1.9500000000000206,
+        "valid": true,
+        "ticks": 160,
+        "ui": "active",
+        "caption": "Vapeur · Purge de passerelle\nDanger actif · encore 2,0 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,5 s\nAlerte · 1,5 s\nDanger actif · 2 s",
+        "picture": "equipment/hazard-active",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "HYBRID",
+        "requested": "stopped",
+        "room": "s25",
+        "signs": [
+          "equipment/hazard-stopped"
+        ],
+        "id": "bridge-steam",
+        "kind": "steam",
+        "phase": "stopped",
+        "remaining": 0,
+        "valid": true,
+        "ticks": 0,
+        "ui": "stopped",
+        "caption": "Vapeur · Purge de passerelle\nConsigné\n\nLe cycle de cette installation est interrompu.",
+        "picture": "equipment/hazard-stopped",
+        "cycle": 0,
+        "current": 0
+      },
+      {
+        "mode": "HYBRID",
+        "requested": "safe",
+        "room": "s29",
+        "signs": [
+          "equipment/hazard-safe"
+        ],
+        "id": "amber-vent",
+        "kind": "steam",
+        "phase": "safe",
+        "remaining": 6.65,
+        "valid": true,
+        "ticks": 0,
+        "ui": "safe",
+        "caption": "Vapeur · Souffle de la dérivation\nIntervalle libre · encore 6,7 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,7 s\nAlerte · 1,5 s\nDanger actif · 1,8 s",
+        "picture": "equipment/hazard-safe",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "HYBRID",
+        "requested": "warning",
+        "room": "s29",
+        "signs": [
+          "equipment/hazard-warning"
+        ],
+        "id": "amber-vent",
+        "kind": "steam",
+        "phase": "warning",
+        "remaining": 1.4500000000000153,
+        "valid": true,
+        "ticks": 134,
+        "ui": "warning",
+        "caption": "Vapeur · Souffle de la dérivation\nAlerte · encore 1,5 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,7 s\nAlerte · 1,5 s\nDanger actif · 1,8 s",
+        "picture": "equipment/hazard-warning",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "HYBRID",
+        "requested": "active",
+        "room": "s29",
+        "signs": [
+          "equipment/hazard-active"
+        ],
+        "id": "amber-vent",
+        "kind": "steam",
+        "phase": "active",
+        "remaining": 1.7500000000000178,
+        "valid": true,
+        "ticks": 164,
+        "ui": "active",
+        "caption": "Vapeur · Souffle de la dérivation\nDanger actif · encore 1,8 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,7 s\nAlerte · 1,5 s\nDanger actif · 1,8 s",
+        "picture": "equipment/hazard-active",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "HYBRID",
+        "requested": "stopped",
+        "room": "s29",
+        "signs": [
+          "equipment/hazard-stopped"
+        ],
+        "id": "amber-vent",
+        "kind": "steam",
+        "phase": "stopped",
+        "remaining": 0,
+        "valid": true,
+        "ticks": 0,
+        "ui": "stopped",
+        "caption": "Vapeur · Souffle de la dérivation\nConsigné\n\nLe cycle de cette installation est interrompu.",
+        "picture": "equipment/hazard-stopped",
+        "cycle": 0,
+        "current": 0
+      },
+      {
+        "mode": "HYBRID",
+        "requested": "safe",
+        "room": "s31",
+        "signs": [
+          "equipment/hazard-safe"
+        ],
+        "id": "stairs-arc",
+        "kind": "arc",
+        "phase": "safe",
+        "remaining": 6.05,
+        "valid": true,
+        "ticks": 0,
+        "ui": "safe",
+        "caption": "Arc électrique · Retour de câble arraché\nIntervalle libre · encore 6,0 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,1 s\nAlerte · 1,4 s\nDanger actif · 1,5 s",
+        "picture": "equipment/hazard-safe",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "HYBRID",
+        "requested": "warning",
+        "room": "s31",
+        "signs": [
+          "equipment/hazard-warning"
+        ],
+        "id": "stairs-arc",
+        "kind": "arc",
+        "phase": "warning",
+        "remaining": 1.3500000000000139,
+        "valid": true,
+        "ticks": 122,
+        "ui": "warning",
+        "caption": "Arc électrique · Retour de câble arraché\nAlerte · encore 1,4 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,1 s\nAlerte · 1,4 s\nDanger actif · 1,5 s",
+        "picture": "equipment/hazard-warning",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "HYBRID",
+        "requested": "active",
+        "room": "s31",
+        "signs": [
+          "equipment/hazard-active"
+        ],
+        "id": "stairs-arc",
+        "kind": "arc",
+        "phase": "active",
+        "remaining": 1.4500000000000188,
+        "valid": true,
+        "ticks": 150,
+        "ui": "active",
+        "caption": "Arc électrique · Retour de câble arraché\nDanger actif · encore 1,5 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,1 s\nAlerte · 1,4 s\nDanger actif · 1,5 s",
+        "picture": "equipment/hazard-active",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "HYBRID",
+        "requested": "stopped",
+        "room": "s31",
+        "signs": [
+          "equipment/hazard-stopped"
+        ],
+        "id": "stairs-arc",
+        "kind": "arc",
+        "phase": "stopped",
+        "remaining": 0,
+        "valid": true,
+        "ticks": 0,
+        "ui": "stopped",
+        "caption": "Arc électrique · Retour de câble arraché\nConsigné\n\nLe cycle de cette installation est interrompu.",
+        "picture": "equipment/hazard-stopped",
+        "cycle": 0,
+        "current": 0
+      },
+      {
+        "mode": "HYBRID",
+        "requested": "safe",
+        "room": "s36",
+        "signs": [
+          "equipment/hazard-safe"
+        ],
+        "id": "ravine-plume",
+        "kind": "gas",
+        "phase": "safe",
+        "remaining": 7.45,
+        "valid": true,
+        "ticks": 0,
+        "ui": "safe",
+        "caption": "Gaz · Fuite dans le ravin\nIntervalle libre · encore 7,5 s\n\nLe panache sature votre filtre.\n\nIntervalle libre · 7,5 s\nAlerte · 2 s\nDanger actif · 2,5 s",
+        "picture": "equipment/hazard-safe",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "HYBRID",
+        "requested": "warning",
+        "room": "s36",
+        "signs": [
+          "equipment/hazard-warning"
+        ],
+        "id": "ravine-plume",
+        "kind": "gas",
+        "phase": "warning",
+        "remaining": 1.9500000000000188,
+        "valid": true,
+        "ticks": 150,
+        "ui": "warning",
+        "caption": "Gaz · Fuite dans le ravin\nAlerte · encore 2,0 s\n\nLe panache sature votre filtre.\n\nIntervalle libre · 7,5 s\nAlerte · 2 s\nDanger actif · 2,5 s",
+        "picture": "equipment/hazard-warning",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "HYBRID",
+        "requested": "active",
+        "room": "s36",
+        "signs": [
+          "equipment/hazard-active"
+        ],
+        "id": "ravine-plume",
+        "kind": "gas",
+        "phase": "active",
+        "remaining": 2.5,
+        "valid": true,
+        "ticks": 189,
+        "ui": "active",
+        "caption": "Gaz · Fuite dans le ravin\nDanger actif · encore 2,5 s\n\nLe panache sature votre filtre.\n\nIntervalle libre · 7,5 s\nAlerte · 2 s\nDanger actif · 2,5 s",
+        "picture": "equipment/hazard-active",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "HYBRID",
+        "requested": "stopped",
+        "room": "s36",
+        "signs": [
+          "equipment/hazard-stopped"
+        ],
+        "id": "ravine-plume",
+        "kind": "gas",
+        "phase": "stopped",
+        "remaining": 0,
+        "valid": true,
+        "ticks": 0,
+        "ui": "stopped",
+        "caption": "Gaz · Fuite dans le ravin\nConsigné\n\nLe cycle de cette installation est interrompu.",
+        "picture": "equipment/hazard-stopped",
+        "cycle": 0,
+        "current": 0
+      },
+      {
+        "mode": "HYBRID",
+        "requested": "safe",
+        "room": "s42",
+        "signs": [
+          "equipment/hazard-safe"
+        ],
+        "id": "pump-steam",
+        "kind": "steam",
+        "phase": "safe",
+        "remaining": 6.45,
+        "valid": true,
+        "ticks": 0,
+        "ui": "safe",
+        "caption": "Vapeur · Soupape de desserte\nIntervalle libre · encore 6,5 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,5 s\nAlerte · 1,5 s\nDanger actif · 2 s",
+        "picture": "equipment/hazard-safe",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "HYBRID",
+        "requested": "warning",
+        "room": "s42",
+        "signs": [
+          "equipment/hazard-warning"
+        ],
+        "id": "pump-steam",
+        "kind": "steam",
+        "phase": "warning",
+        "remaining": 1.4500000000000153,
+        "valid": true,
+        "ticks": 130,
+        "ui": "warning",
+        "caption": "Vapeur · Soupape de desserte\nAlerte · encore 1,5 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,5 s\nAlerte · 1,5 s\nDanger actif · 2 s",
+        "picture": "equipment/hazard-warning",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "HYBRID",
+        "requested": "active",
+        "room": "s42",
+        "signs": [
+          "equipment/hazard-active"
+        ],
+        "id": "pump-steam",
+        "kind": "steam",
+        "phase": "active",
+        "remaining": 1.9500000000000206,
+        "valid": true,
+        "ticks": 160,
+        "ui": "active",
+        "caption": "Vapeur · Soupape de desserte\nDanger actif · encore 2,0 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,5 s\nAlerte · 1,5 s\nDanger actif · 2 s",
+        "picture": "equipment/hazard-active",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "HYBRID",
+        "requested": "stopped",
+        "room": "s42",
+        "signs": [
+          "equipment/hazard-stopped"
+        ],
+        "id": "pump-steam",
+        "kind": "steam",
+        "phase": "stopped",
+        "remaining": 0,
+        "valid": true,
+        "ticks": 0,
+        "ui": "stopped",
+        "caption": "Vapeur · Soupape de desserte\nConsigné\n\nLe cycle de cette installation est interrompu.",
+        "picture": "equipment/hazard-stopped",
+        "cycle": 0,
+        "current": 0
+      },
+      {
+        "mode": "HYBRID",
+        "requested": "safe",
+        "room": "s44",
+        "signs": [
+          "equipment/hazard-safe"
+        ],
+        "id": "return-steam",
+        "kind": "steam",
+        "phase": "safe",
+        "remaining": 6.45,
+        "valid": true,
+        "ticks": 0,
+        "ui": "safe",
+        "caption": "Vapeur · Purge dans le conduit\nIntervalle libre · encore 6,5 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,5 s\nAlerte · 1,5 s\nDanger actif · 2 s",
+        "picture": "equipment/hazard-safe",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "HYBRID",
+        "requested": "warning",
+        "room": "s44",
+        "signs": [
+          "equipment/hazard-warning"
+        ],
+        "id": "return-steam",
+        "kind": "steam",
+        "phase": "warning",
+        "remaining": 1.4500000000000153,
+        "valid": true,
+        "ticks": 130,
+        "ui": "warning",
+        "caption": "Vapeur · Purge dans le conduit\nAlerte · encore 1,5 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,5 s\nAlerte · 1,5 s\nDanger actif · 2 s",
+        "picture": "equipment/hazard-warning",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "HYBRID",
+        "requested": "active",
+        "room": "s44",
+        "signs": [
+          "equipment/hazard-active"
+        ],
+        "id": "return-steam",
+        "kind": "steam",
+        "phase": "active",
+        "remaining": 1.9500000000000206,
+        "valid": true,
+        "ticks": 160,
+        "ui": "active",
+        "caption": "Vapeur · Purge dans le conduit\nDanger actif · encore 2,0 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,5 s\nAlerte · 1,5 s\nDanger actif · 2 s",
+        "picture": "equipment/hazard-active",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "HYBRID",
+        "requested": "stopped",
+        "room": "s44",
+        "signs": [
+          "equipment/hazard-stopped"
+        ],
+        "id": "return-steam",
+        "kind": "steam",
+        "phase": "stopped",
+        "remaining": 0,
+        "valid": true,
+        "ticks": 0,
+        "ui": "stopped",
+        "caption": "Vapeur · Purge dans le conduit\nConsigné\n\nLe cycle de cette installation est interrompu.",
+        "picture": "equipment/hazard-stopped",
+        "cycle": 0,
+        "current": 0
+      },
+      {
+        "mode": "CLASSIC",
+        "requested": "safe",
+        "room": "s35",
+        "signs": [
+          "equipment/hazard-safe"
+        ],
+        "id": "winch-steam",
+        "kind": "steam",
+        "phase": "safe",
+        "remaining": 6.45,
+        "valid": true,
+        "ticks": 0,
+        "ui": "safe",
+        "caption": "Vapeur · Refoulement du treuil\nIntervalle libre · encore 6,5 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,5 s\nAlerte · 1,5 s\nDanger actif · 2 s",
+        "picture": "equipment/hazard-safe",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "CLASSIC",
+        "requested": "warning",
+        "room": "s35",
+        "signs": [
+          "equipment/hazard-warning"
+        ],
+        "id": "winch-steam",
+        "kind": "steam",
+        "phase": "warning",
+        "remaining": 1.4500000000000153,
+        "valid": true,
+        "ticks": 130,
+        "ui": "warning",
+        "caption": "Vapeur · Refoulement du treuil\nAlerte · encore 1,5 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,5 s\nAlerte · 1,5 s\nDanger actif · 2 s",
+        "picture": "equipment/hazard-warning",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "CLASSIC",
+        "requested": "active",
+        "room": "s35",
+        "signs": [
+          "equipment/hazard-active"
+        ],
+        "id": "winch-steam",
+        "kind": "steam",
+        "phase": "active",
+        "remaining": 1.9500000000000206,
+        "valid": true,
+        "ticks": 160,
+        "ui": "active",
+        "caption": "Vapeur · Refoulement du treuil\nDanger actif · encore 2,0 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,5 s\nAlerte · 1,5 s\nDanger actif · 2 s",
+        "picture": "equipment/hazard-active",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "CLASSIC",
+        "requested": "stopped",
+        "room": "s35",
+        "signs": [
+          "equipment/hazard-stopped"
+        ],
+        "id": "winch-steam",
+        "kind": "steam",
+        "phase": "stopped",
+        "remaining": 0,
+        "valid": true,
+        "ticks": 0,
+        "ui": "stopped",
+        "caption": "Vapeur · Refoulement du treuil\nConsigné\n\nLe cycle de cette installation est interrompu.",
+        "picture": "equipment/hazard-stopped",
+        "cycle": 0,
+        "current": 0
+      },
+      {
+        "mode": "CLASSIC",
+        "requested": "safe",
+        "room": "s18",
+        "signs": [
+          "equipment/hazard-safe"
+        ],
+        "id": "arc-main",
+        "kind": "arc",
+        "phase": "safe",
+        "remaining": 6.2,
+        "valid": true,
+        "ticks": 0,
+        "ui": "safe",
+        "caption": "Arc électrique · Desserte haute tension\nIntervalle libre · encore 6,2 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,25 s\nAlerte · 1,25 s\nDanger actif · 1,5 s",
+        "picture": "equipment/hazard-safe",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "CLASSIC",
+        "requested": "warning",
+        "room": "s18",
+        "signs": [
+          "equipment/hazard-warning"
+        ],
+        "id": "arc-main",
+        "kind": "arc",
+        "phase": "warning",
+        "remaining": 1.2000000000000144,
+        "valid": true,
+        "ticks": 125,
+        "ui": "warning",
+        "caption": "Arc électrique · Desserte haute tension\nAlerte · encore 1,2 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,25 s\nAlerte · 1,25 s\nDanger actif · 1,5 s",
+        "picture": "equipment/hazard-warning",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "CLASSIC",
+        "requested": "active",
+        "room": "s18",
+        "signs": [
+          "equipment/hazard-active"
+        ],
+        "id": "arc-main",
+        "kind": "arc",
+        "phase": "active",
+        "remaining": 1.4500000000000188,
+        "valid": true,
+        "ticks": 150,
+        "ui": "active",
+        "caption": "Arc électrique · Desserte haute tension\nDanger actif · encore 1,5 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,25 s\nAlerte · 1,25 s\nDanger actif · 1,5 s",
+        "picture": "equipment/hazard-active",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "CLASSIC",
+        "requested": "stopped",
+        "room": "s18",
+        "signs": [
+          "equipment/hazard-stopped"
+        ],
+        "id": "arc-main",
+        "kind": "arc",
+        "phase": "stopped",
+        "remaining": 0,
+        "valid": true,
+        "ticks": 0,
+        "ui": "stopped",
+        "caption": "Arc électrique · Desserte haute tension\nConsigné\n\nLe cycle de cette installation est interrompu.",
+        "picture": "equipment/hazard-stopped",
+        "cycle": 0,
+        "current": 0
+      },
+      {
+        "mode": "CLASSIC",
+        "requested": "safe",
+        "room": "s19",
+        "signs": [
+          "equipment/hazard-safe"
+        ],
+        "id": "hull-vent",
+        "kind": "gas",
+        "phase": "safe",
+        "remaining": 7.45,
+        "valid": true,
+        "ticks": 0,
+        "ui": "safe",
+        "caption": "Gaz · Conduite fissurée\nIntervalle libre · encore 7,5 s\n\nLe panache sature votre filtre.\n\nIntervalle libre · 7,5 s\nAlerte · 1,5 s\nDanger actif · 2 s",
+        "picture": "equipment/hazard-safe",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "CLASSIC",
+        "requested": "warning",
+        "room": "s19",
+        "signs": [
+          "equipment/hazard-warning"
+        ],
+        "id": "hull-vent",
+        "kind": "gas",
+        "phase": "warning",
+        "remaining": 1.4500000000000188,
+        "valid": true,
+        "ticks": 150,
+        "ui": "warning",
+        "caption": "Gaz · Conduite fissurée\nAlerte · encore 1,5 s\n\nLe panache sature votre filtre.\n\nIntervalle libre · 7,5 s\nAlerte · 1,5 s\nDanger actif · 2 s",
+        "picture": "equipment/hazard-warning",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "CLASSIC",
+        "requested": "active",
+        "room": "s19",
+        "signs": [
+          "equipment/hazard-active"
+        ],
+        "id": "hull-vent",
+        "kind": "gas",
+        "phase": "active",
+        "remaining": 1.9500000000000064,
+        "valid": true,
+        "ticks": 180,
+        "ui": "active",
+        "caption": "Gaz · Conduite fissurée\nDanger actif · encore 2,0 s\n\nLe panache sature votre filtre.\n\nIntervalle libre · 7,5 s\nAlerte · 1,5 s\nDanger actif · 2 s",
+        "picture": "equipment/hazard-active",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "CLASSIC",
+        "requested": "stopped",
+        "room": "s19",
+        "signs": [
+          "equipment/hazard-stopped"
+        ],
+        "id": "hull-vent",
+        "kind": "gas",
+        "phase": "stopped",
+        "remaining": 0,
+        "valid": true,
+        "ticks": 0,
+        "ui": "stopped",
+        "caption": "Gaz · Conduite fissurée\nConsigné\n\nLe cycle de cette installation est interrompu.",
+        "picture": "equipment/hazard-stopped",
+        "cycle": 0,
+        "current": 0
+      },
+      {
+        "mode": "CLASSIC",
+        "requested": "safe",
+        "room": "s25",
+        "signs": [
+          "equipment/hazard-safe"
+        ],
+        "id": "bridge-steam",
+        "kind": "steam",
+        "phase": "safe",
+        "remaining": 6.45,
+        "valid": true,
+        "ticks": 0,
+        "ui": "safe",
+        "caption": "Vapeur · Purge de passerelle\nIntervalle libre · encore 6,5 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,5 s\nAlerte · 1,5 s\nDanger actif · 2 s",
+        "picture": "equipment/hazard-safe",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "CLASSIC",
+        "requested": "warning",
+        "room": "s25",
+        "signs": [
+          "equipment/hazard-warning"
+        ],
+        "id": "bridge-steam",
+        "kind": "steam",
+        "phase": "warning",
+        "remaining": 1.4500000000000153,
+        "valid": true,
+        "ticks": 130,
+        "ui": "warning",
+        "caption": "Vapeur · Purge de passerelle\nAlerte · encore 1,5 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,5 s\nAlerte · 1,5 s\nDanger actif · 2 s",
+        "picture": "equipment/hazard-warning",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "CLASSIC",
+        "requested": "active",
+        "room": "s25",
+        "signs": [
+          "equipment/hazard-active"
+        ],
+        "id": "bridge-steam",
+        "kind": "steam",
+        "phase": "active",
+        "remaining": 1.9500000000000206,
+        "valid": true,
+        "ticks": 160,
+        "ui": "active",
+        "caption": "Vapeur · Purge de passerelle\nDanger actif · encore 2,0 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,5 s\nAlerte · 1,5 s\nDanger actif · 2 s",
+        "picture": "equipment/hazard-active",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "CLASSIC",
+        "requested": "stopped",
+        "room": "s25",
+        "signs": [
+          "equipment/hazard-stopped"
+        ],
+        "id": "bridge-steam",
+        "kind": "steam",
+        "phase": "stopped",
+        "remaining": 0,
+        "valid": true,
+        "ticks": 0,
+        "ui": "stopped",
+        "caption": "Vapeur · Purge de passerelle\nConsigné\n\nLe cycle de cette installation est interrompu.",
+        "picture": "equipment/hazard-stopped",
+        "cycle": 0,
+        "current": 0
+      },
+      {
+        "mode": "CLASSIC",
+        "requested": "safe",
+        "room": "s29",
+        "signs": [
+          "equipment/hazard-safe"
+        ],
+        "id": "amber-vent",
+        "kind": "steam",
+        "phase": "safe",
+        "remaining": 6.65,
+        "valid": true,
+        "ticks": 0,
+        "ui": "safe",
+        "caption": "Vapeur · Souffle de la dérivation\nIntervalle libre · encore 6,7 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,7 s\nAlerte · 1,5 s\nDanger actif · 1,8 s",
+        "picture": "equipment/hazard-safe",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "CLASSIC",
+        "requested": "warning",
+        "room": "s29",
+        "signs": [
+          "equipment/hazard-warning"
+        ],
+        "id": "amber-vent",
+        "kind": "steam",
+        "phase": "warning",
+        "remaining": 1.4500000000000153,
+        "valid": true,
+        "ticks": 134,
+        "ui": "warning",
+        "caption": "Vapeur · Souffle de la dérivation\nAlerte · encore 1,5 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,7 s\nAlerte · 1,5 s\nDanger actif · 1,8 s",
+        "picture": "equipment/hazard-warning",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "CLASSIC",
+        "requested": "active",
+        "room": "s29",
+        "signs": [
+          "equipment/hazard-active"
+        ],
+        "id": "amber-vent",
+        "kind": "steam",
+        "phase": "active",
+        "remaining": 1.7500000000000178,
+        "valid": true,
+        "ticks": 164,
+        "ui": "active",
+        "caption": "Vapeur · Souffle de la dérivation\nDanger actif · encore 1,8 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,7 s\nAlerte · 1,5 s\nDanger actif · 1,8 s",
+        "picture": "equipment/hazard-active",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "CLASSIC",
+        "requested": "stopped",
+        "room": "s29",
+        "signs": [
+          "equipment/hazard-stopped"
+        ],
+        "id": "amber-vent",
+        "kind": "steam",
+        "phase": "stopped",
+        "remaining": 0,
+        "valid": true,
+        "ticks": 0,
+        "ui": "stopped",
+        "caption": "Vapeur · Souffle de la dérivation\nConsigné\n\nLe cycle de cette installation est interrompu.",
+        "picture": "equipment/hazard-stopped",
+        "cycle": 0,
+        "current": 0
+      },
+      {
+        "mode": "CLASSIC",
+        "requested": "safe",
+        "room": "s31",
+        "signs": [
+          "equipment/hazard-safe"
+        ],
+        "id": "stairs-arc",
+        "kind": "arc",
+        "phase": "safe",
+        "remaining": 6.05,
+        "valid": true,
+        "ticks": 0,
+        "ui": "safe",
+        "caption": "Arc électrique · Retour de câble arraché\nIntervalle libre · encore 6,0 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,1 s\nAlerte · 1,4 s\nDanger actif · 1,5 s",
+        "picture": "equipment/hazard-safe",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "CLASSIC",
+        "requested": "warning",
+        "room": "s31",
+        "signs": [
+          "equipment/hazard-warning"
+        ],
+        "id": "stairs-arc",
+        "kind": "arc",
+        "phase": "warning",
+        "remaining": 1.3500000000000139,
+        "valid": true,
+        "ticks": 122,
+        "ui": "warning",
+        "caption": "Arc électrique · Retour de câble arraché\nAlerte · encore 1,4 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,1 s\nAlerte · 1,4 s\nDanger actif · 1,5 s",
+        "picture": "equipment/hazard-warning",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "CLASSIC",
+        "requested": "active",
+        "room": "s31",
+        "signs": [
+          "equipment/hazard-active"
+        ],
+        "id": "stairs-arc",
+        "kind": "arc",
+        "phase": "active",
+        "remaining": 1.4500000000000188,
+        "valid": true,
+        "ticks": 150,
+        "ui": "active",
+        "caption": "Arc électrique · Retour de câble arraché\nDanger actif · encore 1,5 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,1 s\nAlerte · 1,4 s\nDanger actif · 1,5 s",
+        "picture": "equipment/hazard-active",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "CLASSIC",
+        "requested": "stopped",
+        "room": "s31",
+        "signs": [
+          "equipment/hazard-stopped"
+        ],
+        "id": "stairs-arc",
+        "kind": "arc",
+        "phase": "stopped",
+        "remaining": 0,
+        "valid": true,
+        "ticks": 0,
+        "ui": "stopped",
+        "caption": "Arc électrique · Retour de câble arraché\nConsigné\n\nLe cycle de cette installation est interrompu.",
+        "picture": "equipment/hazard-stopped",
+        "cycle": 0,
+        "current": 0
+      },
+      {
+        "mode": "CLASSIC",
+        "requested": "safe",
+        "room": "s36",
+        "signs": [
+          "equipment/hazard-safe"
+        ],
+        "id": "ravine-plume",
+        "kind": "gas",
+        "phase": "safe",
+        "remaining": 7.45,
+        "valid": true,
+        "ticks": 0,
+        "ui": "safe",
+        "caption": "Gaz · Fuite dans le ravin\nIntervalle libre · encore 7,5 s\n\nLe panache sature votre filtre.\n\nIntervalle libre · 7,5 s\nAlerte · 2 s\nDanger actif · 2,5 s",
+        "picture": "equipment/hazard-safe",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "CLASSIC",
+        "requested": "warning",
+        "room": "s36",
+        "signs": [
+          "equipment/hazard-warning"
+        ],
+        "id": "ravine-plume",
+        "kind": "gas",
+        "phase": "warning",
+        "remaining": 1.9500000000000188,
+        "valid": true,
+        "ticks": 150,
+        "ui": "warning",
+        "caption": "Gaz · Fuite dans le ravin\nAlerte · encore 2,0 s\n\nLe panache sature votre filtre.\n\nIntervalle libre · 7,5 s\nAlerte · 2 s\nDanger actif · 2,5 s",
+        "picture": "equipment/hazard-warning",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "CLASSIC",
+        "requested": "active",
+        "room": "s36",
+        "signs": [
+          "equipment/hazard-active"
+        ],
+        "id": "ravine-plume",
+        "kind": "gas",
+        "phase": "active",
+        "remaining": 2.5,
+        "valid": true,
+        "ticks": 189,
+        "ui": "active",
+        "caption": "Gaz · Fuite dans le ravin\nDanger actif · encore 2,5 s\n\nLe panache sature votre filtre.\n\nIntervalle libre · 7,5 s\nAlerte · 2 s\nDanger actif · 2,5 s",
+        "picture": "equipment/hazard-active",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "CLASSIC",
+        "requested": "stopped",
+        "room": "s36",
+        "signs": [
+          "equipment/hazard-stopped"
+        ],
+        "id": "ravine-plume",
+        "kind": "gas",
+        "phase": "stopped",
+        "remaining": 0,
+        "valid": true,
+        "ticks": 0,
+        "ui": "stopped",
+        "caption": "Gaz · Fuite dans le ravin\nConsigné\n\nLe cycle de cette installation est interrompu.",
+        "picture": "equipment/hazard-stopped",
+        "cycle": 0,
+        "current": 0
+      },
+      {
+        "mode": "CLASSIC",
+        "requested": "safe",
+        "room": "s42",
+        "signs": [
+          "equipment/hazard-safe"
+        ],
+        "id": "pump-steam",
+        "kind": "steam",
+        "phase": "safe",
+        "remaining": 6.45,
+        "valid": true,
+        "ticks": 0,
+        "ui": "safe",
+        "caption": "Vapeur · Soupape de desserte\nIntervalle libre · encore 6,5 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,5 s\nAlerte · 1,5 s\nDanger actif · 2 s",
+        "picture": "equipment/hazard-safe",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "CLASSIC",
+        "requested": "warning",
+        "room": "s42",
+        "signs": [
+          "equipment/hazard-warning"
+        ],
+        "id": "pump-steam",
+        "kind": "steam",
+        "phase": "warning",
+        "remaining": 1.4500000000000153,
+        "valid": true,
+        "ticks": 130,
+        "ui": "warning",
+        "caption": "Vapeur · Soupape de desserte\nAlerte · encore 1,5 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,5 s\nAlerte · 1,5 s\nDanger actif · 2 s",
+        "picture": "equipment/hazard-warning",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "CLASSIC",
+        "requested": "active",
+        "room": "s42",
+        "signs": [
+          "equipment/hazard-active"
+        ],
+        "id": "pump-steam",
+        "kind": "steam",
+        "phase": "active",
+        "remaining": 1.9500000000000206,
+        "valid": true,
+        "ticks": 160,
+        "ui": "active",
+        "caption": "Vapeur · Soupape de desserte\nDanger actif · encore 2,0 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,5 s\nAlerte · 1,5 s\nDanger actif · 2 s",
+        "picture": "equipment/hazard-active",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "CLASSIC",
+        "requested": "stopped",
+        "room": "s42",
+        "signs": [
+          "equipment/hazard-stopped"
+        ],
+        "id": "pump-steam",
+        "kind": "steam",
+        "phase": "stopped",
+        "remaining": 0,
+        "valid": true,
+        "ticks": 0,
+        "ui": "stopped",
+        "caption": "Vapeur · Soupape de desserte\nConsigné\n\nLe cycle de cette installation est interrompu.",
+        "picture": "equipment/hazard-stopped",
+        "cycle": 0,
+        "current": 0
+      },
+      {
+        "mode": "CLASSIC",
+        "requested": "safe",
+        "room": "s44",
+        "signs": [
+          "equipment/hazard-safe"
+        ],
+        "id": "return-steam",
+        "kind": "steam",
+        "phase": "safe",
+        "remaining": 6.45,
+        "valid": true,
+        "ticks": 0,
+        "ui": "safe",
+        "caption": "Vapeur · Purge dans le conduit\nIntervalle libre · encore 6,5 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,5 s\nAlerte · 1,5 s\nDanger actif · 2 s",
+        "picture": "equipment/hazard-safe",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "CLASSIC",
+        "requested": "warning",
+        "room": "s44",
+        "signs": [
+          "equipment/hazard-warning"
+        ],
+        "id": "return-steam",
+        "kind": "steam",
+        "phase": "warning",
+        "remaining": 1.4500000000000153,
+        "valid": true,
+        "ticks": 130,
+        "ui": "warning",
+        "caption": "Vapeur · Purge dans le conduit\nAlerte · encore 1,5 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,5 s\nAlerte · 1,5 s\nDanger actif · 2 s",
+        "picture": "equipment/hazard-warning",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "CLASSIC",
+        "requested": "active",
+        "room": "s44",
+        "signs": [
+          "equipment/hazard-active"
+        ],
+        "id": "return-steam",
+        "kind": "steam",
+        "phase": "active",
+        "remaining": 1.9500000000000206,
+        "valid": true,
+        "ticks": 160,
+        "ui": "active",
+        "caption": "Vapeur · Purge dans le conduit\nDanger actif · encore 2,0 s\n\nLa zone concerne aussi les brancards.\n\nIntervalle libre · 6,5 s\nAlerte · 1,5 s\nDanger actif · 2 s",
+        "picture": "equipment/hazard-active",
+        "cycle": 3,
+        "current": 1
+      },
+      {
+        "mode": "CLASSIC",
+        "requested": "stopped",
+        "room": "s44",
+        "signs": [
+          "equipment/hazard-stopped"
+        ],
+        "id": "return-steam",
+        "kind": "steam",
+        "phase": "stopped",
+        "remaining": 0,
+        "valid": true,
+        "ticks": 0,
+        "ui": "stopped",
+        "caption": "Vapeur · Purge dans le conduit\nConsigné\n\nLe cycle de cette installation est interrompu.",
+        "picture": "equipment/hazard-stopped",
+        "cycle": 0,
+        "current": 0
+      }
+    ],
+    "arrivals": [
+      {
+        "mode": "HYBRID",
+        "id": "link-39-a",
+        "near": "link-39-a",
+        "destination": "s35",
+        "crossed": true,
+        "assembly": [
+          "true",
+          "true"
+        ],
+        "start": {
+          "room": "s34",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1834.5,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047805386077447e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320984210972e-06
+            },
+            {
+              "id": "elway",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1659.25,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": []
+        },
+        "end": {
+          "room": "s35",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 367,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320870554541e-06
+            },
+            {
+              "id": "elway",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 537,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": [
+            "equipment/hazard-safe"
+          ]
+        },
+        "reloaded": "s35",
+        "same": true
+      },
+      {
+        "mode": "HYBRID",
+        "id": "link-50-a",
+        "near": "link-50-a",
+        "destination": "s45",
+        "crossed": true,
+        "assembly": [
+          "true",
+          "true"
+        ],
+        "start": {
+          "room": "s35",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1878.25,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320984210972e-06
+            },
+            {
+              "id": "elway",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1699.5,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": [
+            "equipment/hazard-safe"
+          ]
+        },
+        "end": {
+          "room": "s45",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 865,
+              "z": 0.6784615384615384,
+              "parasite": "parasites/royal",
+              "faceError": 2.3940497473009135e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.719734030050706e-06
+            },
+            {
+              "id": "elway",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 695,
+              "z": 0.6784615384615384,
+              "parasite": "parasites/normal",
+              "faceError": 1.652276200771039e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.814143932357122e-07
+            }
+          ],
+          "signs": []
+        },
+        "reloaded": "s45",
+        "same": true
+      },
+      {
+        "mode": "HYBRID",
+        "id": "link-50-b",
+        "near": "link-50-b",
+        "destination": "s35",
+        "crossed": true,
+        "assembly": [
+          "true",
+          "true"
+        ],
+        "start": {
+          "room": "s45",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 871.6696792764321,
+              "z": 0.670063916961872,
+              "parasite": "parasites/royal",
+              "faceError": 2.3882140653305685e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.713104485113687e-06
+            },
+            {
+              "id": "elway",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 695,
+              "z": 0.6784615384615384,
+              "parasite": "parasites/normal",
+              "faceError": 1.652276200771039e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.814143932357122e-07
+            }
+          ],
+          "signs": []
+        },
+        "end": {
+          "room": "s35",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1813,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320984210972e-06
+            },
+            {
+              "id": "elway",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1643,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": [
+            "equipment/hazard-safe"
+          ]
+        },
+        "reloaded": "s35",
+        "same": true
+      },
+      {
+        "mode": "HYBRID",
+        "id": "link-40-a",
+        "near": "link-40-a",
+        "destination": "s36",
+        "crossed": true,
+        "assembly": [
+          "true",
+          "true"
+        ],
+        "start": {
+          "room": "s35",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 2363.25,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047805386077447e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320984210972e-06
+            },
+            {
+              "id": "elway",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 2185.5,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": [
+            "equipment/hazard-stopped"
+          ]
+        },
+        "end": {
+          "room": "s36",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 367,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320870554541e-06
+            },
+            {
+              "id": "elway",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 537,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": [
+            "equipment/hazard-safe"
+          ]
+        },
+        "reloaded": "s36",
+        "same": true
+      },
+      {
+        "mode": "HYBRID",
+        "id": "link-41-a",
+        "near": "link-41-a",
+        "destination": "s11",
+        "crossed": true,
+        "assembly": [
+          "true",
+          "true"
+        ],
+        "start": {
+          "room": "s36",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 2405.25,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047805386077447e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320984210972e-06
+            },
+            {
+              "id": "elway",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 2226.5,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": [
+            "equipment/hazard-stopped"
+          ]
+        },
+        "end": {
+          "room": "s11",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 367,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320870554541e-06
+            },
+            {
+              "id": "elway",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 537,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": []
+        },
+        "reloaded": "s11",
+        "same": true
+      },
+      {
+        "mode": "HYBRID",
+        "id": "link-51-a",
+        "near": "link-51-a",
+        "destination": "s46",
+        "crossed": true,
+        "assembly": [
+          "true",
+          "true"
+        ],
+        "start": {
+          "room": "s11",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1955.6644338442973,
+              "z": 0.5500297670148093,
+              "parasite": "parasites/royal",
+              "faceError": 2.3048012708735918e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.6183442956107847e-06
+            },
+            {
+              "id": "elway",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1777.023865399585,
+              "z": 0.5504706295927941,
+              "parasite": "parasites/normal",
+              "faceError": 1.5908920573895727e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.449535918649497e-07
+            }
+          ],
+          "signs": []
+        },
+        "end": {
+          "room": "s46",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1115,
+              "z": 0.32153846153846155,
+              "parasite": "parasites/royal",
+              "faceError": 2.1460207694942066e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.4379633743015184e-06
+            },
+            {
+              "id": "elway",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1285,
+              "z": 0.32153846153846155,
+              "parasite": "parasites/normal",
+              "faceError": 1.4810966890523852e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 8.797376134240747e-07
+            }
+          ],
+          "signs": []
+        },
+        "reloaded": "s46",
+        "same": true
+      },
+      {
+        "mode": "HYBRID",
+        "id": "link-51-b",
+        "near": "link-51-b",
+        "destination": "s11",
+        "crossed": true,
+        "assembly": [
+          "true",
+          "true"
+        ],
+        "start": {
+          "room": "s46",
+          "hosts": [
+            {
+              "id": "elway",
+              "phase": "hub",
+              "moving": true,
+              "hp": 100,
+              "x": 1192.0002914662214,
+              "z": 0.3219288965843683,
+              "parasite": "parasites/normal",
+              "faceError": 1.4812839069787444e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 8.798489116188172e-07
+            },
+            {
+              "id": "adams",
+              "phase": "hub",
+              "moving": true,
+              "hp": 100,
+              "x": 1022.0214054552772,
+              "z": 0.32578363907468044,
+              "parasite": "parasites/royal",
+              "faceError": 2.1489706751681654e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.4413146792748955e-06
+            }
+          ],
+          "signs": []
+        },
+        "end": {
+          "room": "s11",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "hub",
+              "moving": true,
+              "hp": 100,
+              "x": 1965,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320984210972e-06
+            },
+            {
+              "id": "elway",
+              "phase": "hub",
+              "moving": true,
+              "hp": 100,
+              "x": 1795,
+              "z": 0.6784615384615384,
+              "parasite": "parasites/normal",
+              "faceError": 1.6522763013681757e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.814145068078402e-07
+            }
+          ],
+          "signs": []
+        },
+        "reloaded": "s11",
+        "same": true
+      },
+      {
+        "mode": "HYBRID",
+        "id": "link-42-a",
+        "near": "link-42-a",
+        "destination": "s37",
+        "crossed": true,
+        "assembly": [
+          "true",
+          "true"
+        ],
+        "start": {
+          "room": "s11",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1355.0851987525236,
+              "z": 0.3378250966866449,
+              "parasite": "parasites/royal",
+              "faceError": 2.1573383694195945e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.4508207017239395e-06
+            },
+            {
+              "id": "elway",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1530.1665485523836,
+              "z": 0.35109809326117963,
+              "parasite": "parasites/normal",
+              "faceError": 1.4952732866738939e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 8.8815825378291e-07
+            }
+          ],
+          "signs": []
+        },
+        "end": {
+          "room": "s37",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1525,
+              "z": 0.6784615384615384,
+              "parasite": "parasites/royal",
+              "faceError": 2.3940497473009135e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.719734030050706e-06
+            },
+            {
+              "id": "elway",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1355,
+              "z": 0.6784615384615384,
+              "parasite": "parasites/normal",
+              "faceError": 1.652276200771039e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.814143932357122e-07
+            }
+          ],
+          "signs": []
+        },
+        "reloaded": "s37",
+        "same": true
+      },
+      {
+        "mode": "CLASSIC",
+        "id": "link-39-a",
+        "near": "link-39-a",
+        "destination": "s35",
+        "crossed": true,
+        "assembly": [
+          "true",
+          "true"
+        ],
+        "start": {
+          "room": "s34",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1834.5,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047805386077447e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320984210972e-06
+            },
+            {
+              "id": "elway",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1659.25,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": []
+        },
+        "end": {
+          "room": "s35",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 367,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320870554541e-06
+            },
+            {
+              "id": "elway",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 537,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": [
+            "equipment/hazard-safe"
+          ]
+        },
+        "reloaded": "s35",
+        "same": true
+      },
+      {
+        "mode": "CLASSIC",
+        "id": "link-50-a",
+        "near": "link-50-a",
+        "destination": "s45",
+        "crossed": true,
+        "assembly": [
+          "true",
+          "true"
+        ],
+        "start": {
+          "room": "s35",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1878.25,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320984210972e-06
+            },
+            {
+              "id": "elway",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1699.5,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": [
+            "equipment/hazard-safe"
+          ]
+        },
+        "end": {
+          "room": "s45",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 773,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320870554541e-06
+            },
+            {
+              "id": "elway",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 603,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": []
+        },
+        "reloaded": "s45",
+        "same": true
+      },
+      {
+        "mode": "CLASSIC",
+        "id": "link-50-b",
+        "near": "link-50-b",
+        "destination": "s35",
+        "crossed": true,
+        "assembly": [
+          "true",
+          "true"
+        ],
+        "start": {
+          "room": "s45",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 834.75,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320870554541e-06
+            },
+            {
+              "id": "elway",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 657,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": []
+        },
+        "end": {
+          "room": "s35",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1813,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320984210972e-06
+            },
+            {
+              "id": "elway",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1643,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": [
+            "equipment/hazard-safe"
+          ]
+        },
+        "reloaded": "s35",
+        "same": true
+      },
+      {
+        "mode": "CLASSIC",
+        "id": "link-40-a",
+        "near": "link-40-a",
+        "destination": "s36",
+        "crossed": true,
+        "assembly": [
+          "true",
+          "true"
+        ],
+        "start": {
+          "room": "s35",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 2363.25,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047805386077447e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320984210972e-06
+            },
+            {
+              "id": "elway",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 2185.5,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": [
+            "equipment/hazard-stopped"
+          ]
+        },
+        "end": {
+          "room": "s36",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 367,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320870554541e-06
+            },
+            {
+              "id": "elway",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 537,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": [
+            "equipment/hazard-safe"
+          ]
+        },
+        "reloaded": "s36",
+        "same": true
+      },
+      {
+        "mode": "CLASSIC",
+        "id": "link-41-a",
+        "near": "link-41-a",
+        "destination": "s11",
+        "crossed": true,
+        "assembly": [
+          "true",
+          "true"
+        ],
+        "start": {
+          "room": "s36",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 2405.25,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047805386077447e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320984210972e-06
+            },
+            {
+              "id": "elway",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 2226.5,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": [
+            "equipment/hazard-stopped"
+          ]
+        },
+        "end": {
+          "room": "s11",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 367,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320870554541e-06
+            },
+            {
+              "id": "elway",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 537,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": []
+        },
+        "reloaded": "s11",
+        "same": true
+      },
+      {
+        "mode": "CLASSIC",
+        "id": "link-51-a",
+        "near": "link-51-a",
+        "destination": "s46",
+        "crossed": true,
+        "assembly": [
+          "true",
+          "true"
+        ],
+        "start": {
+          "room": "s11",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1940.25,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320984210972e-06
+            },
+            {
+              "id": "elway",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1761.5,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": []
+        },
+        "end": {
+          "room": "s46",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1207,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320984210972e-06
+            },
+            {
+              "id": "elway",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1377,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": []
+        },
+        "reloaded": "s46",
+        "same": true
+      },
+      {
+        "mode": "CLASSIC",
+        "id": "link-51-b",
+        "near": "link-51-b",
+        "destination": "s11",
+        "crossed": true,
+        "assembly": [
+          "true",
+          "true"
+        ],
+        "start": {
+          "room": "s46",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1199.25,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320984210972e-06
+            },
+            {
+              "id": "elway",
+              "phase": "hub",
+              "moving": true,
+              "hp": 100,
+              "x": 1260.75,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": []
+        },
+        "end": {
+          "room": "s11",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1873,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320984210972e-06
+            },
+            {
+              "id": "elway",
+              "phase": "hub",
+              "moving": true,
+              "hp": 100,
+              "x": 1703,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": []
+        },
+        "reloaded": "s11",
+        "same": true
+      },
+      {
+        "mode": "CLASSIC",
+        "id": "link-42-a",
+        "near": "link-42-a",
+        "destination": "s37",
+        "crossed": true,
+        "assembly": [
+          "true",
+          "true"
+        ],
+        "start": {
+          "room": "s11",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1377.25,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320984210972e-06
+            },
+            {
+              "id": "elway",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1555.75,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": []
+        },
+        "end": {
+          "room": "s37",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1433,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320870554541e-06
+            },
+            {
+              "id": "elway",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1263,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": []
+        },
+        "reloaded": "s37",
+        "same": true
+      }
+    ],
+    "captures": {
+      "hub.png": "0444acc2134248d03c79f8e93f8b3ce0f7cfa1b9a05a2c4a9c20c7bf2ba4f2be",
+      "brake.png": "860224ee405c6cc7a12bee5ecdb76610bea1afc0db4cee52a4a05fe5c02a1c43",
+      "service.png": "76c5f6c9549d7f2065410a3747a13c3b89813ee8c62cb8d8ff839097c1c291f4",
+      "dock.png": "48730fb6a5384dfc287e0097f8e64cf19caa2ae0633cfc49a0690991d0e5de9b",
+      "hazard-safe.png": "d5ad648992d6b9d7a7b48fd4d128870e2399a94f80cb4fd535aa6624cadd0866",
+      "hazard-warning.png": "d924efb26fb3ceaaf79fa5ae878d3cf9720fba2fe1ffe9195bdf56f387c7d6e8",
+      "hazard-active.png": "094dbfa6b84af5ac8d96c6ed00349994255671a1156fab133db28bb8769aa26d",
+      "hazard-stopped.png": "0ca493fc0c964ab2b07768ac293348b74d1dc891ad29e46d53ebc4a384a718ea"
+    },
+    "storageArrivals": [
+      {
+        "mode": "HYBRID",
+        "id": "link-57-a",
+        "near": "link-57-a",
+        "destination": "s49",
+        "crossed": true,
+        "assembly": [
+          "true",
+          "true"
+        ],
+        "start": {
+          "room": "s35",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "hub",
+              "moving": true,
+              "hp": 100,
+              "x": 1807.6,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320984210972e-06
+            },
+            {
+              "id": "elway",
+              "phase": "hub",
+              "moving": true,
+              "hp": 100,
+              "x": 1891.4000000000042,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": [
+            "equipment/hazard-active"
+          ]
+        },
+        "end": {
+          "room": "s49",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "hub",
+              "moving": true,
+              "hp": 100,
+              "x": 1035,
+              "z": 0.32153846153846155,
+              "parasite": "parasites/royal",
+              "faceError": 2.1460207694942066e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.4379633743015184e-06
+            },
+            {
+              "id": "elway",
+              "phase": "hub",
+              "moving": true,
+              "hp": 100,
+              "x": 1205,
+              "z": 0.32153846153846155,
+              "parasite": "parasites/normal",
+              "faceError": 1.4810966890523852e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 8.797376134240747e-07
+            }
+          ],
+          "signs": []
+        },
+        "reloaded": "s49",
+        "same": true
+      },
+      {
+        "mode": "HYBRID",
+        "id": "link-58-a",
+        "near": "link-58-a",
+        "destination": "s50",
+        "crossed": true,
+        "assembly": [
+          "true",
+          "true"
+        ],
+        "start": {
+          "room": "s49",
+          "hosts": [
+            {
+              "id": "elway",
+              "phase": "hub",
+              "moving": true,
+              "hp": 100,
+              "x": 1780.9790067558922,
+              "z": 0.5528524863976315,
+              "parasite": "parasites/normal",
+              "faceError": 1.5920343525091194e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.456320772364877e-07
+            },
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1963.580863150116,
+              "z": 0.5528526066280349,
+              "parasite": "parasites/royal",
+              "faceError": 2.3067629871711076e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.620572926693834e-06
+            }
+          ],
+          "signs": []
+        },
+        "end": {
+          "room": "s50",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 367,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320870554541e-06
+            },
+            {
+              "id": "elway",
+              "phase": "hub",
+              "moving": true,
+              "hp": 100,
+              "x": 537,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": []
+        },
+        "reloaded": "s50",
+        "same": true
+      },
+      {
+        "mode": "HYBRID",
+        "id": "link-58-b",
+        "near": "link-58-b",
+        "destination": "s49",
+        "crossed": true,
+        "assembly": [
+          "true",
+          "true"
+        ],
+        "start": {
+          "room": "s50",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 280.60000000000036,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320870554541e-06
+            },
+            {
+              "id": "elway",
+              "phase": "hub",
+              "moving": true,
+              "hp": 100,
+              "x": 456.00000000000045,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": []
+        },
+        "end": {
+          "room": "s49",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1873,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320984210972e-06
+            },
+            {
+              "id": "elway",
+              "phase": "hub",
+              "moving": true,
+              "hp": 100,
+              "x": 1703,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": []
+        },
+        "reloaded": "s49",
+        "same": true
+      },
+      {
+        "mode": "HYBRID",
+        "id": "link-57-b",
+        "near": "link-57-b",
+        "destination": "s35",
+        "crossed": true,
+        "assembly": [
+          "true",
+          "true"
+        ],
+        "start": {
+          "room": "s49",
+          "hosts": [
+            {
+              "id": "elway",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1172.775720606671,
+              "z": 0.3280610374488392,
+              "parasite": "parasites/normal",
+              "faceError": 1.4842249142382556e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 8.815957667598764e-07
+            },
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1013.9257213337467,
+              "z": 0.3316161989255152,
+              "parasite": "parasites/royal",
+              "faceError": 2.15302387275697e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.4459192609091464e-06
+            }
+          ],
+          "signs": []
+        },
+        "end": {
+          "room": "s35",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1273,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320870554541e-06
+            },
+            {
+              "id": "elway",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1103,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": [
+            "equipment/hazard-active"
+          ]
+        },
+        "reloaded": "s35",
+        "same": true
+      },
+      {
+        "mode": "CLASSIC",
+        "id": "link-57-a",
+        "near": "link-57-a",
+        "destination": "s49",
+        "crossed": true,
+        "assembly": [
+          "true",
+          "true"
+        ],
+        "start": {
+          "room": "s35",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "hub",
+              "moving": true,
+              "hp": 100,
+              "x": 1807.6,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320984210972e-06
+            },
+            {
+              "id": "elway",
+              "phase": "hub",
+              "moving": true,
+              "hp": 100,
+              "x": 1891.4000000000042,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": [
+            "equipment/hazard-active"
+          ]
+        },
+        "end": {
+          "room": "s49",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "hub",
+              "moving": true,
+              "hp": 100,
+              "x": 1127,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320984210972e-06
+            },
+            {
+              "id": "elway",
+              "phase": "hub",
+              "moving": true,
+              "hp": 100,
+              "x": 1297,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": []
+        },
+        "reloaded": "s49",
+        "same": true
+      },
+      {
+        "mode": "CLASSIC",
+        "id": "link-58-a",
+        "near": "link-58-a",
+        "destination": "s50",
+        "crossed": true,
+        "assembly": [
+          "true",
+          "true"
+        ],
+        "start": {
+          "room": "s49",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1958.600000000014,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047805386077447e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320984210972e-06
+            },
+            {
+              "id": "elway",
+              "phase": "hub",
+              "moving": true,
+              "hp": 100,
+              "x": 1783.0000000000082,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": []
+        },
+        "end": {
+          "room": "s50",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 367,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320870554541e-06
+            },
+            {
+              "id": "elway",
+              "phase": "hub",
+              "moving": true,
+              "hp": 100,
+              "x": 537,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": []
+        },
+        "reloaded": "s50",
+        "same": true
+      },
+      {
+        "mode": "CLASSIC",
+        "id": "link-58-b",
+        "near": "link-58-b",
+        "destination": "s49",
+        "crossed": true,
+        "assembly": [
+          "true",
+          "true"
+        ],
+        "start": {
+          "room": "s50",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 280.60000000000036,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320870554541e-06
+            },
+            {
+              "id": "elway",
+              "phase": "hub",
+              "moving": true,
+              "hp": 100,
+              "x": 456.00000000000045,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": []
+        },
+        "end": {
+          "room": "s49",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1873,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320984210972e-06
+            },
+            {
+              "id": "elway",
+              "phase": "hub",
+              "moving": true,
+              "hp": 100,
+              "x": 1703,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": []
+        },
+        "reloaded": "s49",
+        "same": true
+      },
+      {
+        "mode": "CLASSIC",
+        "id": "link-57-b",
+        "near": "link-57-b",
+        "destination": "s35",
+        "crossed": true,
+        "assembly": [
+          "true",
+          "true"
+        ],
+        "start": {
+          "room": "s49",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1072.999999999999,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320984210972e-06
+            },
+            {
+              "id": "elway",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1232.199999999999,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": []
+        },
+        "end": {
+          "room": "s35",
+          "hosts": [
+            {
+              "id": "adams",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1273,
+              "z": 0.55,
+              "parasite": "parasites/royal",
+              "faceError": 2.3047806383808567e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 2.618320870554541e-06
+            },
+            {
+              "id": "elway",
+              "phase": "idle",
+              "moving": false,
+              "hp": 100,
+              "x": 1103,
+              "z": 0.55,
+              "parasite": "parasites/normal",
+              "faceError": 1.590666318896844e-06,
+              "angle": 0,
+              "parts": [
+                "hub",
+                "hub"
+              ],
+              "maxMountError": 9.448195332927427e-07
+            }
+          ],
+          "signs": [
+            "equipment/hazard-active"
+          ]
+        },
+        "reloaded": "s35",
+        "same": true
+      }
+    ]
+  },
+  "negativeUnitCase": "Sur une copie de la sauvegarde après arrimage et avant capture, la perte simulée du spécimen doit faire échouer la mission. Ce test est indépendant des parcours et ne constitue pas une observation en campagne."
+}

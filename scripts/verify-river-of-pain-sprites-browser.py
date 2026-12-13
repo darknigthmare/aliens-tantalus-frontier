@@ -151,7 +151,7 @@ COMPOSITION = r"""({offset,limit}) => {
     renderer.reduced=true;
     renderer.project=()=>position;
     // This is a separate presentation context, not ROP_APP.simulation.s.
-    renderer.fidelitySim={s:{room:'presentation-fixture',character:id,phase:0,status:'playing',player:{x:0,z:.7},
+    renderer.fidelitySim={s:{room:'presentation-fixture',character:id,phase:a.state==='late'?3:0,status:'playing',player:{x:0,z:.7},
       passages:{transit:null},armory:{kits:{brackett:{selected:a.weapon},paris:{selected:a.weapon}}}},cooldown:0};
     let draws=0,sourcePropId=null,sourceRoom=null;
     const drawImage=ctx.drawImage;
@@ -161,11 +161,12 @@ COMPOSITION = r"""({offset,limit}) => {
       if(a.category==='person'){
         const resident=ROP_DATA.life.residents.find(def=>def.id===id);
         if(resident)body.appearance=resident;
-        if(a.pose.startsWith('walk')){
-          body.walk=(Number(a.pose.slice(-1))-.5)*Math.PI/2;
+        const sneak=a.pose.startsWith('sneak');
+        if(a.pose.startsWith('walk')||sneak){
+          body.walk=(Number(a.pose.slice(-1))-.5)*Math.PI/(sneak?1:2);
           renderer.reduced=false;
         }
-        body.crouch=a.pose==='crouch';body.stowed=a.pose==='stowed'||a.pose.startsWith('walk')
+        body.crouch=a.pose==='crouch'||sneak;body.stowed=a.pose==='stowed'||a.pose.startsWith('walk')
           ||a.pose==='crouch'&&a.weapon==='none'&&['brackett','paris'].includes(id);
         if(resident&&a.accessory)renderer.resident({...body,wait:1,alarm:0},resident,renderer.fidelitySim);
         else renderer.person(body,resident?'anne':id,Boolean(ROP_DATA.characters[id]));
@@ -265,8 +266,9 @@ def campaign_journey(frame, report, check, output):
         const stairs=passage?.stage==='travel'&&passage.type==='stairs';
         const eligible=stairs||(!passage&&!s.player.crouch&&['anne','newt'].includes(s.character));
         const phase=stairs?Math.min(1,passage.timer/passage.duration)*26:s.player.walk;
-        const expected=s.character+'-walk'+(1+Math.floor(phase*2/Math.PI)%4)+'-right';
-        const sample=eligible&&!(s.character==='newt'&&s.phase>=3)&&wanted.includes(expected)&&!walks[expected];
+        const late=s.character==='newt'&&s.phase>=3;
+        const expected=s.character+(late?'-late':'')+'-walk'+(1+Math.floor(phase*2/Math.PI)%4)+'-right';
+        const sample=eligible&&wanted.includes(expected)&&!walks[expected];
         if(sample||!rooms.has(s.room)||!chapters.has(s.chapter)){
           drawn.clear();
           rooms.add(s.room);
@@ -274,7 +276,7 @@ def campaign_journey(frame, report, check, output):
           renderer.render(sim,.05);
           frames.push({room:s.room,tick,chapter:s.chapter+1,x:s.player.x,z:s.player.z});
           if(sample && drawn.has(expected)){
-            walks[expected]={room:s.room,tick,chapter:s.chapter+1,phase,stairs,
+            walks[expected]={room:s.room,tick,chapter:s.chapter+1,phase,stairs,wardrobe:late?'late':'normal',
               png:document.getElementById('scene').toDataURL('image/png').split(',')[1]};
           }
         }

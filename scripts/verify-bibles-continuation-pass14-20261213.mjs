@@ -13,7 +13,7 @@ const read = path => readFileSync(new URL('../' + path, import.meta.url));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const name = 'BIBLES_CONTINUATION_PASS14_SUCCESSORS_20261213';
 const receipts = audit[name];
-const nextName = 'BIBLES_CONTINUATION_PASS15_SUCCESSORS_20261214';
+const laterNames = ['BIBLES_CONTINUATION_PASS16_SUCCESSORS_20261214', 'BIBLES_CONTINUATION_PASS15_SUCCESSORS_20261214'];
 const latest = (path, digest) => audit.reviewedPostPasse12Tail20261205(path, digest);
 const previous = audit.BIBLES_CONTINUATION_PASS13_SUCCESSORS_20261213;
 const terminal = 'scripts/audit-dlc-avp-2004-20261125.mjs';
@@ -41,15 +41,17 @@ function stripNewBlock(source, kind, link = name) {
 test('PASS14 preserves the complete PASS13 terminal, 48 successor tables, 25 inverse blocks and six prior tests', () => {
   assert.equal(audit.BIBLES_CONTINUATION_PASS14_BASELINE_20261213, '94cb829c938c4e5ef81c62ca14fa2d7f96999aae');
   let prior = read(terminal).toString('utf8');
-  for (const kind of ['LINK', 'CHAIN CHECK', 'RUNTIME CHECK']) prior = stripNewBlock(prior, kind, nextName);
-  prior = prior.replace(', ' + nextName + '];', '];');
+  for (const link of laterNames) {
+    for (const kind of ['LINK', 'CHAIN CHECK', 'RUNTIME CHECK']) prior = stripNewBlock(prior, kind, link);
+    prior = prior.replace(', ' + link + '];', '];');
+  }
   for (const kind of ['LINK', 'CHAIN CHECK', 'RUNTIME CHECK']) prior = stripNewBlock(prior, kind);
   assert.equal(sha(prior.replace(', ' + name + '];', '];')), 'e11cba72787a09864d5c625d113bda32d53151dac9d5a1156d42a6e91af61049');
-  const publishedRecovery = stripNewBlock(read(recovery).toString('utf8'), 'RECOVERY', nextName);
+  const publishedRecovery = laterNames.reduce((text, link) => stripNewBlock(text, 'RECOVERY', link), read(recovery).toString('utf8'));
   const oldRecovery = stripNewBlock(publishedRecovery, 'RECOVERY');
   assert.equal((oldRecovery.match(/^\/\/ BEGIN POST-PASSE-12 RECOVERY /gm) || []).length, 25);
   assert.equal(sha(oldRecovery), '336b4831171f9993a7ed96eaa97d200a10874474c0cbcf31b76faef2afcc03b6');
-  const oldTables = Object.keys(audit).filter(key => key !== name && key !== nextName && typeof audit[key] === 'object');
+  const oldTables = Object.keys(audit).filter(key => key !== name && !laterNames.includes(key) && typeof audit[key] === 'object');
   assert.equal(oldTables.filter(key => key.includes('SUCCESSORS_')).length, 48);
   assert.equal(sha(JSON.stringify(oldTables.map(key => [key, audit[key], Object.isFrozen(audit[key])]))),
     'a616709ff03956a72f22c3c0ebce8e01a369ef7a472f4b6f4669080130564bf1');
@@ -85,7 +87,7 @@ test('PASS14 checks current bytes and exact inverses independently of Git, with 
     if (Object.hasOwn(previous, path)) assert.equal(previousSha256, previous[path].currentSha256, path);
     const bytes = read(path);
     assert.equal(sha(bytes), latest(path, currentSha256), path);
-    const published = Object.hasOwn(audit[nextName], path) ? inverse(path, bytes, currentSha256) : bytes;
+    const published = laterNames.some(link => Object.hasOwn(audit[link], path)) ? inverse(path, bytes, currentSha256) : bytes;
     assert.equal(sha(published), currentSha256, path);
     assert.equal(sha(inverse(path, bytes, previousSha256)), previousSha256, path);
     const forged = Buffer.concat([bytes, Buffer.from('\n')]);

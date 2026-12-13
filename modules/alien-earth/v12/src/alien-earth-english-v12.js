@@ -1971,7 +1971,7 @@ export const EARTH_ENGLISH_V12 = Object.freeze({
   "FIN DE LA SAISON 1": "END OF SEASON ONE",
   "La nuit n’est pas finie": "The night isn’t over",
   "Le complexe a changé de mains. Au large, les lumières se rapprochent. L’avenir de Neverland reste ouvert.": "The complex has changed hands. Offshore, the lights are getting closer. Neverland’s future is still unwritten.",
-  "32 principales + 30 facultatives": "32 main + 30 optional",
+  "32 principales + 38 facultatives": "32 main + 38 optional",
   "Archives retrouvées": "Archives recovered",
   "Pièces parcourues": "Rooms explored",
   "/4 personnes évacuées, dont": "/4 evacuated, including",

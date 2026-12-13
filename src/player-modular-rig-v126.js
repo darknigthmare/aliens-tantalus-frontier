@@ -331,6 +331,21 @@ export function createPlayerNeutralPoseV126(bodyRig) {
     :point(bodyRig.shoulders.near.x+f*8*s+sway,bodyRig.shoulders.near.y+55*s);
   const support=swing?point(bodyRig.shoulders.far.x-f*8*s+swing.far.x,bodyRig.shoulders.far.y+55*s+swing.far.y)
     :point(bodyRig.shoulders.far.x-f*8*s-sway,bodyRig.shoulders.far.y+55*s);
+  // In a squat the old standing targets put both empty hands within
+  // the arc of the knees. Bend both elbows and oppose the actual stride.
+  // A support-owned blend also handles entry, release and interrupted stops.
+  if (gait?.lowStance) {
+    const { blend } = gait.lowStance;
+    const span = (gait.legs.near.ankle.x - gait.legs.far.ankle.x) * f;
+    const swing = Math.tanh(span / (24 * s)) * envelope;
+    const lift = (from, shoulder, x, y) => point(
+      from.x + (shoulder.x + f * x * s - from.x) * blend,
+      from.y + (shoulder.y + y * s - from.y) * blend);
+    const near = lift(grip, bodyRig.shoulders.near, 25 - 4 * swing, -1 + 3 * swing);
+    const far = lift(support, bodyRig.shoulders.far, 35 + 5 * swing, 3 - 2 * swing);
+    return freeze({ unarmed:true, visible:false, grip:near, support:far,
+      serviceHand:far, translation:point(0, 0) });
+  }
   return freeze({unarmed:true,visible:false,grip,support,serviceHand:support,translation:point(0,0)});
 }
 

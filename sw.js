@@ -1,5 +1,5 @@
 // Static offline shell. The release builder verifies local imports and stamps this cache.
-const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-bibles-pass8-20261210-bibles-pass9-20261212-bibles-pass10-20261212-bibles-pass11-20261212-bibles-pass12-20261213-bibles-pass13-20261213-bibles-pass14-20261213-bibles-pass15-20261214';
+const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-bibles-pass8-20261210-bibles-pass9-20261212-bibles-pass10-20261212-bibles-pass11-20261212-bibles-pass12-20261213-bibles-pass13-20261213-bibles-pass14-20261213-bibles-pass15-20261214-bibles-pass16-20261214';
 const SHELL = Object.freeze([
   '/assets/openai/xeno-trials-v250/humanoid/drive-engineer-chair-suit-low-evade-atlas-v250.png',
   '/assets/openai/xeno-trials-v250/humanoid/engineer-armorsuit-heavy-guard-atlas-v250.png',
@@ -489,6 +489,8 @@ const SHELL = Object.freeze([
   '/src/nacre-pursuit-pass15.js',
   '/src/nacre-pursuit-ui-pass15.js',
   '/src/player-ensembles-pass15.js',
+  '/src/nacre-depths-pass16.js',
+  '/src/nacre-depths-ui-pass16.js',
   '/src/story-dossier-illustrations-v188.js',
   '/src/story-dossier-illustrations-v189.js',
   '/src/player-costume-atlases-v165.js',
@@ -1595,6 +1597,19 @@ const STORY_ART_PATHS_PASS15_20261214 = new Set([
   '/assets/story/covenant-pass15/pilot-console.png',
   '/assets/story/covenant-pass15/rosenthal.png'
 ]);
+const CAMPAIGN_ART_PATHS_PASS16_20261214 = new Set([
+  '/assets/abyss/pass16/nacre-depths.png',
+  '/assets/abyss/pass16/nacre-trawler.png',
+  '/assets/story/aliens1986-pass16/frame-breached.png',
+  '/assets/story/aliens1986-pass16/frame-reverse.png',
+  '/assets/story/aliens1986-pass16/rail-breached.png',
+  '/assets/story/aliens1986-pass16/rail-damaged.png',
+  '/assets/story/aliens1986-pass16/rail-intact.png',
+  '/assets/story/aliens1986-pass16/rail-reinforced.png',
+  '/assets/story/aliens1986-pass16/reverse-breached.png',
+  '/assets/story/aliens1986-pass16/reverse-damaged.png',
+  '/assets/story/aliens1986-pass16/reverse-reinforced.png'
+]);
 const MAX_RUNTIME_ENTRIES_V143 = 256;
 const MAX_ENEMY_ATLAS_BATCH_V65 = 12;
 const PRIVATE_HEADERS_V143 = ['authorization', 'proxy-authorization', 'apikey', 'x-api-key', 'x-auth-token'];
@@ -1630,6 +1645,7 @@ function cacheableRequestV143(request) {
     if (STORY_ART_PATHS_PASS13_20261213.has(path)) return true;
     if (STORY_ART_PATHS_PASS14_20261213.has(path)) return true;
     if (STORY_ART_PATHS_PASS15_20261214.has(path)) return true;
+    if (CAMPAIGN_ART_PATHS_PASS16_20261214.has(path)) return true;
     // No API, account, save, unknown document or third-party endpoint can enter
     // Cache Storage, even when it returns HTTP 200 or an image-like extension.
     return /^\/assets\/(?:openai|user|equipment)\/[a-z0-9/_.-]+\.(?:png|webp|jpg|jpeg)$/i.test(path)

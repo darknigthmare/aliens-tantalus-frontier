@@ -62,6 +62,14 @@ const remaining = (state, timeSeconds) => {
   const since = finite(timeSeconds, state.time) - finite(state.startedAt, -Infinity);
   return since >= 0 && since < P.duration ? 1 - smoothHumanStepV136(since / P.duration) : 0;
 };
+// Keep the fraction actually reached when a second input interrupts
+// the first. Shoulder displacement includes pose-specific registration
+// and therefore cannot serve as a percentage of the leg bend.
+const squat = family => family === 'crouch' ? 1 : 0;
+function displayedSquat(state, timeSeconds) {
+  const target = squat(state.family);
+  return target + (finite(state.squatFrom, target) - target) * remaining(state, timeSeconds);
+}
 const displayed = (state, timeSeconds) => {
   const k = remaining(state, timeSeconds);
   return point(state.raw.x + state.offset.x * k, state.raw.y + state.offset.y * k);
@@ -107,10 +115,14 @@ export function advancePlayerPostureStateV188(previous, actor, timeSeconds,
   const keepFeet = !feetChange && prior.feetFrom && timeSeconds - prior.feetAt < P.duration;
   const feet = feetChange ? { feetFrom: prior.feet, feetAt: timeSeconds }
     : keepFeet ? { feetFrom: prior.feetFrom, feetAt: prior.feetAt } : {};
-  if (family === prior.family) return freeze({ ...base, ...feet, offset: prior.offset, startedAt: prior.startedAt });
+  if (family === prior.family) return freeze({ ...base, ...feet, offset: prior.offset, startedAt: prior.startedAt,
+    ...(Number.isFinite(prior.squatFrom) && remaining(prior, timeSeconds) ? { squatFrom: prior.squatFrom } : {}) });
+  const lowChange = (prior.family === 'crouch' && family === 'stand')
+    || (prior.family === 'stand' && family === 'crouch');
   const from = displayed(prior, timeSeconds);
   const offset = bounded(point(from.x - raw.x, from.y - raw.y));
-  return freeze({ ...base, ...feet, offset, startedAt: offset.x || offset.y ? timeSeconds : null, from: prior.family });
+  return freeze({ ...base, ...feet, ...(lowChange ? { squatFrom: displayedSquat(prior, timeSeconds) } : {}),
+    offset, startedAt: offset.x || offset.y ? timeSeconds : null, from: prior.family });
 }
 
 /** World boots to blend from after a take-off or a landing, with the remaining
@@ -144,5 +156,7 @@ export function samplePlayerPostureOffsetV188(state, bodyRig, timeSeconds = body
     local = bounded(point(from.x - raw.x, from.y - raw.y));
   }
   if (!(Math.abs(local.x) + Math.abs(local.y) > 1e-9)) return null;
-  return freeze({ x: local.x * f, y: local.y, family, from: family === state.family ? state.from || null : state.family });
+  return freeze({ x: local.x * f, y: local.y, family,
+    ...(family === state.family && Number.isFinite(state.squatFrom) ? { squat: displayedSquat(state, timeSeconds) } : {}),
+    from: family === state.family ? state.from || null : state.family });
 }

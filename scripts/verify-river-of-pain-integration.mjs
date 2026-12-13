@@ -188,10 +188,10 @@ test('visual tooling and standalone metadata stay source-only and satisfy the sh
     ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html", "2e85291a550745a32eb4ae87c098e44c6c2d1951ebc15c54356a72b1b9682c7d"],
     ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json", "367ca3f615d0177bde666035b80ff6918cfbcfc6784f0717bec50f98bb13925b"],
   ]);
-  const pass15SourceOnlyMetadata = new Map([
-    ["dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json", "2a52e1e70eaf8e119f95b0930b728a44c78f249d52182099820c6d12d9bc5621"],
-    ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html", "ba8ffbe58df45dbdbd1a9848c0838d6006e38f6ed39f365c4a364fef1e3ba83a"],
-    ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json", "493c0d61ab699736218bddd9b7f974caaf214e218e2bdbf0b574eefb1543566e"],
+  const pass16SourceOnlyMetadata = new Map([
+    ["dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json", "ad581dc253fd855f3fb5fd637350666904fcde5eb572d379b70ef307f4fb2d29"],
+    ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html", "6be62c0346678ff04b8312c81963c493d41bebbf795901076dd60f095d900a2e"],
+    ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json", "3c067c67cdb7cbcd5609cd03a6bf8c7740d226a654c52f4b24fc627814ed2183"],
   ]);
   for (const path of [...manifest.visualSourceFiles,
     'docs/development/RIVER_OF_PAIN_SPRITE_INVENTORY.md',
@@ -205,7 +205,7 @@ test('visual tooling and standalone metadata stay source-only and satisfy the sh
     if (/\.(?:js|mjs|py|json|css|html|md|webmanifest)$/i.test(path)) {
       const bytes = await readFile(join(root, path));
       if (sourceOnlyMetadata.has(path)) {
-        assert.equal(createHash('sha256').update(bytes).digest('hex'), pass15SourceOnlyMetadata.get(path) || pass14SourceOnlyMetadata.get(path) || pass13SourceOnlyMetadata.get(path) || pass12SourceOnlyMetadata.get(path) || pass11SourceOnlyMetadata.get(path) || pass10SourceOnlyMetadata.get(path) || pass9SourceOnlyMetadata.get(path) || pass8SourceOnlyMetadata.get(path) || pass7SourceOnlyMetadata.get(path) || pass6SourceOnlyMetadata.get(path) || pass5SourceOnlyMetadata.get(path) || currentSourceOnlyMetadata.get(path) || sourceOnlyMetadata.get(path),
+        assert.equal(createHash('sha256').update(bytes).digest('hex'), pass16SourceOnlyMetadata.get(path) || pass14SourceOnlyMetadata.get(path) || pass13SourceOnlyMetadata.get(path) || pass12SourceOnlyMetadata.get(path) || pass11SourceOnlyMetadata.get(path) || pass10SourceOnlyMetadata.get(path) || pass9SourceOnlyMetadata.get(path) || pass8SourceOnlyMetadata.get(path) || pass7SourceOnlyMetadata.get(path) || pass6SourceOnlyMetadata.get(path) || pass5SourceOnlyMetadata.get(path) || currentSourceOnlyMetadata.get(path) || sourceOnlyMetadata.get(path),
           'Changed exact source-only provenance: ' + path);
         assert.equal(isPublicDistributionTextV86(bytes.toString('utf8')), false,
           'Generation UUIDs must remain rejected by the public-text scanner: ' + path);
@@ -352,7 +352,7 @@ test('portrait sheets retain both costume references, menu order and bytes witho
   assert.equal(bible.summary.recordsWithDedicatedPng, 268);
   assert.equal(bible.summary.recordsWithProductionContextOnly, 0);
   assert.equal(bible.summary.confirmed1to1Records, 0);
-  assert.equal(bible.summary.pngFiles, 160);
+  assert.equal(bible.summary.pngFiles, 170);
   for (const [index, sheet] of portraits.entries()) {
     const source = riverOfPainPortraitStudy(sheet.key);
     assert.equal(riverOfPainPathAdmission(source), true);
@@ -396,14 +396,38 @@ test('walking sheets identify four distinct unarmed phases per traveller and a s
   const walkers = bible.records.filter(r => r.walkCycle);
   assert.deepEqual(walkers.map(r => r.nativeId).sort(), ['anne', 'brackett', 'newt', 'paris']);
   const phases = walkers.flatMap(r => {
-    const rows = r.assets.filter(a => a.pose.startsWith('walk'));
+    const rows = r.assets.filter(a => a.state === 'normal' && a.pose.startsWith('walk'));
     assert.deepEqual(rows.map(a => a.pose), ['walk1', 'walk2', 'walk3', 'walk4']);
     assert.deepEqual(rows.map(a => a.id), r.walkCycle.frames);
     assert.equal(r.walkCycle.stairsOnly, ['paris', 'brackett'].includes(r.nativeId));
     return r.walkCycle.frames;
   });
-  assert.equal(bible.summary.walkFrames, phases.length);
-  const ids = [...phases, 'anne-crouch-right'];
+  const newt = walkers.find(r => r.nativeId === 'newt');
+  assert.equal(newt.walkCycle.phaseLimit, 2);
+  assert.equal(newt.lateWalkCycle.phaseStart, 3);
+  assert.deepEqual(newt.lateWalkCycle.chapters, [15, 16]);
+  assert.deepEqual(newt.lateWalkCycle.frames,
+    newt.assets.filter(a => a.state === 'late' && a.pose.startsWith('walk')).map(a => a.id));
+  assert.equal(bible.summary.walkCycles, 5);
+  assert.equal(bible.summary.walkFrames, phases.length + newt.lateWalkCycle.frames.length);
+  assert.equal(bible.summary.lateWardrobeSprites, 8);
+  assert.equal(bible.summary.crouchWalkCycles, 2);
+  assert.equal(bible.summary.crouchWalkFrames, 4);
+  assert.deepEqual(newt.wardrobeComparison.map(p => p.pose),
+    ['idle', 'walk1', 'walk2', 'walk3', 'walk4', 'crouch', 'sneak1', 'sneak2']);
+  for (const pair of newt.wardrobeComparison) {
+    const early = newt.assets.find(a => a.id === pair.early);
+    const late = newt.assets.find(a => a.id === pair.late);
+    assert.deepEqual([early.state, late.state], ['normal', 'late']);
+    assert.deepEqual([early.pose, late.pose], [pair.pose, pair.pose]);
+    assert.notEqual(early.sha256, late.sha256);
+  }
+  for (const cycle of newt.crouchWalkCycles) {
+    assert.deepEqual(cycle.frames, newt.wardrobeComparison.slice(-2).map(row => row[cycle.wardrobe]));
+  }
+  const added = newt.assets.filter(a => a.state === 'late' || a.pose.startsWith('sneak')).map(a => a.id);
+  assert.equal(added.length, 10);
+  const ids = [...phases, 'anne-crouch-right', ...added];
   const hashes = new Set();
   for (const id of ids) {
     const row = generation.assets.find(a => a.id === id);
@@ -421,5 +445,5 @@ test('walking sheets identify four distinct unarmed phases per traveller and a s
     assert.equal(createHash('sha256').update(await readFile(join(root, visualRoot, sprite.file))).digest('hex'), sprite.sha256);
     hashes.add(sprite.sha256);
   }
-  assert.equal(hashes.size, 17);
+  assert.equal(hashes.size, 27);
 });

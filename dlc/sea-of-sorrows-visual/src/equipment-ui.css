@@ -83,3 +83,19 @@
  .storyScreen section:has(.sos-speaker [data-state=ready]) button{min-width:min(140px,100%)}
  .sos-speaker .sos-equipment-image,.sos-speaker .sos-equipment-image img{height:170px}
 }
+
+.sos-hazard,.sos-chassis{display:flex;align-items:center;gap:16px;padding:12px;background:#122322;border:1px solid #45615a}
+.sos-hazard{margin:12px 0;border-left:3px solid #78b4bd}
+.sos-hazard[data-phase=active]{border-left-color:#ff8a73}
+.sos-hazard[data-phase=warning]{border-left-color:#efc374}
+.sos-hazard[data-phase=stopped]{border-left-color:#74c998}
+.sos-hazard .sos-equipment-image,.sos-chassis .sos-equipment-image{width:100px;height:70px;flex:none}
+.sos-chassis .sos-equipment-image{width:54px;height:42px}
+.sos-hazard h4,.sos-hazard p,.sos-chassis p{margin:4px 0}
+.sos-chassis{grid-column:1/-1;font-size:13px}
+.sos-intervals,.sos-assembly{list-style:none;margin:8px 0;padding:0;display:flex;gap:6px;flex-wrap:wrap}
+.sos-intervals li,.sos-assembly li{font-size:12px;padding:5px 8px;border:1px solid #496560;color:#c8d7d3}
+.sos-intervals [aria-current=step]{background:#dce6d5;color:#17271e;font-weight:bold}
+.sos-assembly [data-assembled=true]{color:#8fe0ba}
+@media(max-width:540px){.sos-hazard{align-items:start;flex-direction:column;gap:6px}.sos-hazard .sos-equipment-image{width:70px;height:48px}}
+.sos-hazard .sos-equipment-image img,.sos-chassis .sos-equipment-image img{height:100%;min-width:0;min-height:0}

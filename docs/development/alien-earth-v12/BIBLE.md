@@ -1,6 +1,26 @@
 # Alien: Earth — bible de contenu et suivi V12
 
-## État courant — PASS15 du 14 décembre 2026
+## État courant — PASS16 du 14 décembre 2026
+
+Le menu **Les huit chapitres** reprend les nombres d’actions principales, d’actions facultatives et d’archives du bilan de terrain. La mention **Départ disponible** indique que les quatre objectifs du secteur sont remplis. La fiche passe à **Terminé** quand le départ a été enregistré. Les huit fiches restent consultatives.
+
+Au seuil d’un secteur, appuyer sur **E** pour consulter la suite du récit et les trois compteurs. **Voir le bilan avant départ** permet de relire les secteurs accessibles. Fermer ce bilan avec **Échap** ou **Revenir** ramène au choix de départ du secteur courant. **Rester dans le secteur** reprend l’exploration. Le joueur peut ensuite revenir au seuil.
+
+| Secteur | Sortie | Arrivée | Principales | Facultatives | Archives |
+| --- | --- | --- | ---: | ---: | ---: |
+| C01 · Une seconde naissance | R04 | R05 | 4 | 8 | 12 |
+| C02 · La ville sous la coque | R08 | R09 | 4 | 3 | 7 |
+| C03 · Ne me laisse pas ici | R12 | R13 | 4 | 3 | 7 |
+| C04 · Derrière le verre | R16 | R17 | 4 | 5 | 9 |
+| C05 · Avant la chute | R20 | R21 | 4 | 10 | 14 |
+| C06 · Les voix qu’on efface | R24 | R25 | 4 | 3 | 7 |
+| C07 · Au bout des conduits | R28 | R29 | 4 | 3 | 7 |
+| C08 · Ceux qui restent | R32 | Fin de saison | 4 | 3 | 7 |
+| **Total** | | | **32** | **38** | **70** |
+
+Le décompte de fin de saison inclut les huit objectifs des conduits. Les [essais Chromium](PASS16_20261214.json) s’appuient sur des sauvegardes indépendantes. Une campagne continue, les variantes de lumière et de costume et la comparaison 1:1 restent à vérifier. Les 138 images sont inchangées.
+
+## Historique — PASS15 du 14 décembre 2026
 
 L’**Atlas terrestre** permet de consulter quatre vues depuis les dossiers de Neverland ou le plan du secteur. Chaque vue renvoie à la fiche d’un lieu. La fiche permet de retrouver l’image. En cours de partie, le bouton **Suivre cette salle** apparaît pour le chapitre actif. Il reprend le guidage existant et laisse les objectifs intacts.
 

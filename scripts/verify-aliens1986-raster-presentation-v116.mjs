@@ -171,10 +171,10 @@ export async function runPresentationChecksV116({root=process.cwd()}={}) {
   const presentationOnly=new Set(['preview/renderer.mjs','preview/app.mjs','src/fidelity-v114.mjs']);
   for(const [key,entry] of Object.entries(before))if(!presentationOnly.has(key))assert.deepEqual(after[key],entry,'Unrelated V114 module changed: '+key);
   assert.match(first.html,/<meta name="aliens-raster-version" content="116">/);
-  assert.match(first.html,/<meta name="aliens-raster-extension-version" content="131">/);
-  assert.match(first.html,/<meta name="aliens-raster-asset-version" content="130">/);
-  assert.equal(first.assetRevision,130);assert.equal(first.presentationExtensionRevision,131);
-  assert.equal(first.assets.length,174);
+  assert.match(first.html,/<meta name="aliens-raster-extension-version" content="132">/);
+  assert.match(first.html,/<meta name="aliens-raster-asset-version" content="132">/);
+  assert.equal(first.assetRevision,132);assert.equal(first.presentationExtensionRevision,132);
+  assert.equal(first.assets.length,183);
   assert.equal(after['preview/renderer.mjs'].deps['../v118/raster-props-v118.mjs'],'v118/raster-props-v118.mjs');
   assert.deepEqual(after['v118/raster-props-v118.mjs'].deps,{'../v116/sprite-loader-v116.mjs':'v116/sprite-loader-v116.mjs'});
   const rendererSource=after['preview/renderer.mjs'].source;
@@ -244,8 +244,11 @@ export async function runPresentationChecksV116({root=process.cwd()}={}) {
   assert.deepEqual(first.assets.slice(0,172),manifests.flatMap(m=>m.assets).map(({id,path,sha256,bytes})=>({id,path,sha256,bytes})),'All172 V127 records remain byte-identical with no V128 raster addition.');
   const v130Text=await readFile(resolve(root,SUPPLEMENT_PATH_V130),'utf8');
   const compiled130=compileAliens1986RasterSupplementV130(...await Promise.all(manifestPaths.map(path=>readFile(resolve(root,path),'utf8'))),v130Text);
-  assert.deepEqual(first.assets,compiled130.assets.map(({id,path,sha256,bytes})=>({id,path,sha256,bytes})));
-  assert.deepEqual(first.assets.slice(172).map(asset=>asset.id),['door-frame-damaged','door-frame-reinforced']);
+  assert.deepEqual(first.assets.slice(0,174),compiled130.assets.map(({id,path,sha256,bytes})=>({id,path,sha256,bytes})));
+  assert.deepEqual(first.assets.slice(172,174).map(asset=>asset.id),['door-frame-damaged','door-frame-reinforced']);
+  const frames=JSON.parse(await readFile(resolve(root,'docs/development/ALIENS1986_FRAMES_PASS16.json'),'utf8'));
+  assert.deepEqual(first.assets.slice(174),frames.assets.map(({id,path,sha256,bytes})=>({id,path,sha256,bytes})));
+  assert.ok(rendererSource.includes('installFramesV132(Renderer,'));
   const previousEntries=validateSpriteEntriesV116(manifests.flatMap(m=>m.assets));
   const entries=compiled130.entries;
   assert.deepEqual(entries.slice(0,172),previousEntries);

@@ -1,5 +1,32 @@
 # Reprise technique et validation — Alien: Earth V12
 
+## Continuation PASS16 — 14 décembre 2026
+
+### Transferts narratifs
+
+Avant cette passe, le bilan effaçait le choix de départ en attente. Sa fermeture renvoyait au terrain et il fallait interagir de nouveau avec le seuil. Le bilan conserve maintenant ce choix lors de la consultation des onglets. Le bouton de retour et la touche Échap rouvrent la confirmation du secteur courant. Rester dans le secteur annule le départ. La validation du transfert continue de dépendre du moteur.
+
+Dans les deux langues, les compteurs du menu et de la confirmation sont calculés par `sectorReportV8`. La mention de fin de saison compte les objectifs des huit chapitres et les salles facultatives du registre. Le profil et la structure des sauvegardes restent inchangés.
+
+### Retour au Tantalus
+
+Lors du passage au DLC, Chromium peut annoncer le tampon de la musique complet alors que la lecture de la plage d’octets d’une URL Blob reste ouverte. Le retrait de la source sonore déclenche alors une annulation. Le menu fournit désormais directement au lecteur les octets déjà vérifiés de son arrangement WebM. Après la lecture asynchrone, le directeur contrôle que la scène reste active. Les pistes personnalisées, le repli Ogg et les autres scènes conservent leur chemin habituel.
+
+Le pilote vérifie la lecture effective, le nombre d’octets et le SHA-256 de la piste de titre avant le départ et après chaque retour depuis le cache. Tous les échecs de requête restent consignés et bloquants. Les essais unitaires couvrent aussi la lecture qui aboutit après le départ et le recours au son de secours.
+
+### Reproduire les essais
+
+Depuis la racine du dépôt, avec Chromium et Playwright disponibles, choisir un répertoire de travail et une distribution compilée à jour.
+
+```sh
+sortie=$(mktemp -d)
+python -B scripts/qa-earth-transfers-pass16-20261214.py "$sortie/transferts"
+python -B scripts/qa-earth-transfers-pass16-20261214.py --objectives "$sortie/actions"
+python -B scripts/qa-alien-earth-integration-v12.py --root dist --source-root "$PWD" --scenario host-roundtrips --trace-mode light --expected-raster-count 138 --output "$sortie/retours"
+```
+
+Les sorties sont vérifiées en français à 1 280 pixels et en anglais à 390 pixels. Chaque cas part d’une sauvegarde préparée au seuil et vérifie l’enregistrement, le rechargement puis la poursuite du récit. Huit autres sauvegardes laissent un objectif manquant et doivent empêcher le transfert. Le contrôle des actions utilise des positions initiales au voisinage de l’objectif et préremplit les objectifs principaux précédents. Les commandes passent ensuite par les boutons et le clavier, sans interface de débogage ni écriture du pilote dans une partie commencée. Ces contrôles distincts laissent à vérifier la continuité du parcours complet.
+
 ## Continuation PASS15 — 14 décembre 2026
 
 Le module contient 138 PNG, 29 modules JavaScript, le HTML et la feuille de style, soit 169 fichiers d’exécution. Les quatre nouveaux originaux ajoutent 9 626 006 octets et portent l’ensemble des PNG à 277 396 130 octets. Les deux textures RVB et les deux véhicules RVBA mesurent 1 774 × 887 pixels. Le lecteur respecte le cadre entier et le sens d’origine. Un échec de chargement signale l’indisponibilité de l’image tout en conservant le texte et le lien de la salle.

@@ -1,12 +1,12 @@
 # Fleuve de la Douleur — bible de production détaillée
 
-Révision 2026-12-14.15 · Base récupérée 0.9.0-candidate.1
+Révision 2026-12-14.16 · Base récupérée 0.9.0-candidate.1
 
 Profils humains et créatures natifs, lieux, props et placements, équipements, mobilité, matériaux et mondes du DLC récupéré, avec les manquants identifiés dans les sources consultées.
 
 ## État de production
 
-**279 fiches**, **160 sprites en jeu**, **4 marches en quatre poses**, **47 lieux avec fond peint**, **97 illustrations de production**, **14 portraits au menu sur 7 planches**, **11 fiches sans image du sujet**, **11 fiches sans aucune image**, **47 salles**, **64 connexions**, **113 familles de props**, **547 placements** et **118 détails de phase**.
+**279 fiches**, **170 sprites en jeu**, **5 marches en quatre poses**, **2 marches accroupies en deux poses**, **47 lieux avec fond peint**, **97 illustrations de production**, **14 portraits au menu sur 7 planches**, **11 fiches sans image du sujet**, **11 fiches sans aucune image**, **47 salles**, **64 connexions**, **113 familles de props**, **547 placements** et **118 détails de phase**.
 
 Définition, génération, intégration et validations restent distinctes. Les fiches distinguent les sprites des copies d’études utilisées en arrière-plan dans la version visuelle. Aucun statut de fidélité 1:1 n’est certifié.
 
@@ -170,7 +170,7 @@ Rebecca Jorden, enfant jouable dans les conduits.
 
 **Chronologie :** Six ans en juin 2179. Distinguer cette variante du nouveau-né de 2173.
 
-**Jeu :** Jouable. Habitat · conduits. Arme de base : aucune. Quatre phases de marche mains libres sur le terrain et dans les escaliers. La tenue de début de colonie exclut la phase tardive. Les pas suivent la progression du personnage. Toute image manquante rétablit la marche native.
+**Jeu :** Jouable. Habitat · conduits. Arme de base : aucune. Quatre phases de marche mains libres sur le terrain et dans les escaliers. Au chapitre 7, Newt porte ses deux bretelles. Aux chapitres 15 et 16, son pull et sa salopette sont couverts de poussière. La bretelle détachée du dessin natif est interprétée dans les huit poses. La touche C permet de se baisser. En avançant ainsi, Newt alterne deux appuis. Les pas suivent la progression du personnage. Toute image manquante rétablit la marche native.
 
 **Localisation :** Bureau des prospecteurs ; Logement des Jorden ; Cache des conduits
 
@@ -178,14 +178,14 @@ Rebecca Jorden, enfant jouable dans les conduits.
 
 **État :** génération = png_present ; intégration = png_selectif_repli_natif_pour_etats_absents ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** [newt-idle-right](../assets/newt-idle-right.png) — 887 × 1774, pose idle, ancre 453/1766 ; [newt-crouch-right](../assets/newt-crouch-right.png) — 1102 × 1428, pose crouch, ancre 540/1391 ; [newt-walk1-right](../assets/newt-walk1-right.png) — 1024 × 1536, pose walk1, ancre 472.5/1514 ; [newt-walk2-right](../assets/newt-walk2-right.png) — 1024 × 1536, pose walk2, ancre 520.8/1517 ; [newt-walk3-right](../assets/newt-walk3-right.png) — 1024 × 1536, pose walk3, ancre 488.5/1517 ; [newt-walk4-right](../assets/newt-walk4-right.png) — 1024 × 1536, pose walk4, ancre 481/1508
+**PNG runtime :** [newt-idle-right](../assets/newt-idle-right.png) — 887 × 1774, pose idle, ancre 453/1766 ; [newt-crouch-right](../assets/newt-crouch-right.png) — 1102 × 1428, pose crouch, ancre 540/1391 ; [newt-walk1-right](../assets/newt-walk1-right.png) — 1024 × 1536, pose walk1, ancre 472.5/1514 ; [newt-walk2-right](../assets/newt-walk2-right.png) — 1024 × 1536, pose walk2, ancre 520.8/1517 ; [newt-walk3-right](../assets/newt-walk3-right.png) — 1024 × 1536, pose walk3, ancre 488.5/1517 ; [newt-walk4-right](../assets/newt-walk4-right.png) — 1024 × 1536, pose walk4, ancre 481/1508 ; [newt-late-idle-right](../assets/newt-late-idle-right.png) — 1024 × 1536, pose idle, ancre 498/1531 ; [newt-late-walk1-right](../assets/newt-late-walk1-right.png) — 1024 × 1536, pose walk1, ancre 473.3/1513 ; [newt-late-walk2-right](../assets/newt-late-walk2-right.png) — 1024 × 1536, pose walk2, ancre 521.1/1518 ; [newt-late-walk3-right](../assets/newt-late-walk3-right.png) — 1024 × 1536, pose walk3, ancre 489.4/1517 ; [newt-late-walk4-right](../assets/newt-late-walk4-right.png) — 1024 × 1536, pose walk4, ancre 483/1508 ; [newt-late-crouch-right](../assets/newt-late-crouch-right.png) — 1024 × 1536, pose crouch, ancre 516/1515 ; [newt-late-sneak1-right](../assets/newt-late-sneak1-right.png) — 1024 × 1536, pose sneak1, ancre 487.1/1325 ; [newt-late-sneak2-right](../assets/newt-late-sneak2-right.png) — 1024 × 1536, pose sneak2, ancre 397.6/1360 ; [newt-sneak1-right](../assets/newt-sneak1-right.png) — 1024 × 1536, pose sneak1, ancre 478.2/1353 ; [newt-sneak2-right](../assets/newt-sneak2-right.png) — 1024 × 1536, pose sneak2, ancre 362.8/1383
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- Course spécifique, transitions et marche accroupie à produire. Vérifier l’alternance des appuis et la continuité du visage.
-- Interaction, blessure et franchissement à produire. Pose accroupie immobile de début de colonie disponible, variante tardive à produire.
+- Course spécifique et transitions à produire. Ajouter les passages intermédiaires du pas accroupi. Vérifier l’alternance des appuis et la continuité du visage.
+- Interaction, blessure et franchissement à produire. Vérifier la forme et le côté de la bretelle flottante sur les poses tardives.
 - Comparer visage, costume, proportions et détails asymétriques aux références de la période.
 
 **Contrôles attendus :**

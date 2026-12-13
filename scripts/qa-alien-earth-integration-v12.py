@@ -362,26 +362,35 @@ def main():
         browser = launch_browser()
         report["browser"] = browser.version
         def wait_for_menu_audio(pg, stage):
-            # play() can resolve before Chromium has consumed its local Blob.
-            # The title releases that URL on navigation, so complete this transfer
-            # before using the real menu button. Every failure remains fatal.
+            # NETWORK_IDLE and buffered can be true before a Chromium Blob
+            # range completes. Verify actual playback and the bytes handed to
+            # the media element. No media request failure is exempt.
             pg.wait_for_function('''() => {
               const a=globalThis.__ATF_AUDIO_V77__;
               if(!a || a.disposed || a.scene!=='menu')return false;
-              if(a.musicStatus==='finished')return true;
               return a.musicStatus==='playing' && [...a.musicVoices].some(({scene,stopping,audio})=>
                 scene==='menu' && !stopping && !audio.paused && !audio.error
                 && audio.readyState===HTMLMediaElement.HAVE_ENOUGH_DATA
                 && audio.networkState===HTMLMediaElement.NETWORK_IDLE
-                && Number.isFinite(audio.duration) && audio.currentTime>1
+                && Number.isFinite(audio.duration) && audio.currentTime>0
                 && audio.buffered.length>0 && audio.buffered.end(audio.buffered.length-1)>=audio.duration-.05);
             }''', timeout=45000)
             assert not report['resourceErrors'], f'Failed resource before {stage}: {report["resourceErrors"][:2]}'
+            tracks = pg.evaluate('''async () => Promise.all([...globalThis.__ATF_AUDIO_V77__.musicVoices].map(async ({audio, scene}) => {
+              const src = audio.currentSrc, inline = src.startsWith('data:audio/webm;base64,');
+              const bytes = inline ? Uint8Array.from(atob(src.slice(src.indexOf(',')+1)), c => c.charCodeAt(0)) : null;
+              const hash = bytes && new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+              return {scene, inline, bytes:bytes?.length, sha256:hash && [...hash].map(n=>n.toString(16).padStart(2,'0')).join(''),
+                ready:audio.readyState,network:audio.networkState,time:audio.currentTime,duration:audio.duration,
+                buffered:audio.buffered.length?audio.buffered.end(audio.buffered.length-1):0};
+            }))''')
             report.setdefault('menuAudioTransfers', []).append({
-                'stage': stage, 'tracks': pg.evaluate('''()=>[...globalThis.__ATF_AUDIO_V77__.musicVoices].map(({audio})=>({
-                    ready:audio.readyState,network:audio.networkState,time:audio.currentTime,duration:audio.duration,
-                    buffered:audio.buffered.length?audio.buffered.end(audio.buffered.length-1):0}))'''),
-                'status': pg.evaluate('globalThis.__ATF_AUDIO_V77__.musicStatus')})
+                'stage': stage, 'tracks': tracks, 'status': pg.evaluate('globalThis.__ATF_AUDIO_V77__.musicStatus')})
+            assert len(tracks) == 1 and tracks[0]['scene'] == 'menu' and tracks[0]['inline'], tracks
+            expected = args.source_root / 'assets/audio/music/menu.webm'
+            assert tracks[0]['bytes'] == expected.stat().st_size
+            assert tracks[0]['sha256'] == hashlib.sha256(expected.read_bytes()).hexdigest(), tracks
+            assert not report['resourceErrors'], report['resourceErrors']
 
         def new_context(stage, with_earth=False, earth_override=None):
             storage = dict(fixture["native"])
@@ -617,6 +626,8 @@ def main():
                     page.wait_for_load_state("networkidle")
                 button = page.locator('#title-start:visible, #title-dlc:visible, #title-alien-earth:visible').first
                 button.click(trial=True)
+                if restored:
+                    wait_for_menu_audio(page, f'restored-{cycle}')
                 report.setdefault("restorations", []).append({
                     "cycle": cycle, "fromCache": restored, "networkIdleChecked": not restored,
                     "actionableMenu": True,

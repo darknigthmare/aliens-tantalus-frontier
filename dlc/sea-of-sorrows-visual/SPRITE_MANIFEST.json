@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "title": "La Mer des Chagrins — édition visuelle 0.10.13, dialogues et guidage",
+  "title": "La Mer des Chagrins — édition visuelle 0.10.14, brancards et dangers industriels",
   "date": "2026-12-14",
   "scope": "Presentation metadata for the immutable Sea of Sorrows 0.10.0 simulation",
   "counts": {
-    "pngFiles": 210,
+    "pngFiles": 218,
     "recoveredOriginalPng": 110,
     "preservedNewPng": 9,
-    "bytes": 418659456,
+    "bytes": 436379815,
     "categories": {
       "characters": 47,
       "corpses": 1,
@@ -16,19 +16,19 @@
       "devices": 6,
       "doors": 5,
       "effects": 6,
-      "equipment": 22,
+      "equipment": 26,
       "objectives": 5,
       "obstacles": 6,
       "organic": 1,
       "parasites": 2,
       "planets": 2,
-      "stretchers": 2,
+      "stretchers": 6,
       "terrain": 22,
       "weapons": 4,
       "backdrop": 22
     },
-    "newContinuationPng": 91,
-    "newThisPassPng": 11
+    "newContinuationPng": 99,
+    "newThisPassPng": 8
   },
   "coordinateContract": {
     "unit": "source-image-pixels",
@@ -54,9 +54,9 @@
     "obstacleKinds": 6,
     "baseCampaignRooms": 50,
     "baseCampaignObstaclePlacements": 120,
-    "runtimeWorldMappings": 202,
+    "runtimeWorldMappings": 210,
     "interfaceOnlyAssets": 8,
-    "galleryAssets": 210,
+    "galleryAssets": 218,
     "decorSprites": 55,
     "terrainKindsWithPngSurface": 22,
     "planetSprites": 2,
@@ -71,9 +71,9 @@
   "imageBytesModified": false,
   "sourceCodeReconstructed": true,
   "validation": {
-    "version": "0.10.13",
-    "stage": "scoped-dialogue-and-guidance-browser-verification",
-    "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_13.json",
+    "version": "0.10.14",
+    "stage": "scoped-escort-and-hazards-browser-verification",
+    "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_14.json",
     "canonicalOneToOneCertified": false,
     "fullNovelCompared": false
   },
@@ -89,7 +89,7 @@
     "The s39 viewport depicts LV-178. The travel log shows Earth after the crossing to Chicago. Both views are interpretations.",
     "Stocked lockers depict generic packages. The mine cage, medical props and orbital globe retain the scoped limitations documented in edition 0.10.4.",
     "Support-hand anatomy, grip occlusion and continuous timing across poses still require dedicated art refinement.",
-    "210 PNGs (202 world mappings, eight interface illustrations). Dialogue checks use native saves. Complete movement cycles, a continuous browser campaign and a full novel comparison remain open."
+    "218 PNGs (210 world mappings, eight interface illustrations). Chassis and hazard checks use native saves. Complete movement cycles, a continuous browser campaign and a full novel comparison remain open."
   ],
   "assets": [
     {
@@ -15599,6 +15599,768 @@
         "world-renderer",
         "dialogue"
       ]
+    },
+    {
+      "id": "stretchers/hub",
+      "path": "dlc/sea-of-sorrows-visual/sprites/stretchers/hub.png",
+      "sizeBytes": 2531359,
+      "sha256": "2d34e3817bd81bebb2cc08055e031c170425a8b19ea22ded9d7b9a4602110e28",
+      "gitBlobSha": "f3ea6fcf712128127906bea7979a79f32e396459",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        19,
+        1253,
+        1254
+      ],
+      "visibleBoundsAlpha8": [
+        45,
+        48,
+        1199,
+        1222
+      ],
+      "transparentPixelCount": 509531,
+      "visiblePixelCountAlpha8": 1055021,
+      "pixelCount": 1572516,
+      "metadata": {
+        "src": "sprites/stretchers/hub.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          43,
+          46,
+          1158,
+          1178
+        ],
+        "pivot": [
+          629,
+          628
+        ],
+        "worldHeight": 11,
+        "facing": "none",
+        "label": "Moyeu de brancard",
+        "sceneScope": [
+          "s11",
+          "s34",
+          "s35",
+          "s36",
+          "s37",
+          "s45",
+          "s46",
+          "s49",
+          "s50",
+          "s38"
+        ],
+        "chassisState": "hub",
+        "hostMounts": {
+          "adams": [
+            [
+              306,
+              624
+            ],
+            [
+              1804,
+              624
+            ]
+          ],
+          "elway": [
+            [
+              309,
+              625
+            ],
+            [
+              1813,
+              625
+            ]
+          ]
+        }
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Centred mounting point. Wheel rotates around the measured axle.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Native chassis and hazard states sampled during browser QA."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/stretchers/hub.png",
+        "gitBlobSha": "f3ea6fcf712128127906bea7979a79f32e396459",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_14.json",
+        "promptId": "stretchers/hub",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/stretchers/adams.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/stretchers/adams.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer",
+        "escort"
+      ]
+    },
+    {
+      "id": "stretchers/brake",
+      "path": "dlc/sea-of-sorrows-visual/sprites/stretchers/brake.png",
+      "sizeBytes": 1464190,
+      "sha256": "26a3019693b424e323baae1517e227dd7256f94aedb63e3ef515bbe29781c726",
+      "gitBlobSha": "9b33574c6b1127c4bc2af60eed23769eb02b2b79",
+      "width": 1774,
+      "height": 887,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1752,
+        887
+      ],
+      "visibleBoundsAlpha8": [
+        75,
+        155,
+        1697,
+        707
+      ],
+      "transparentPixelCount": 951277,
+      "visiblePixelCountAlpha8": 593613,
+      "pixelCount": 1573538,
+      "metadata": {
+        "src": "sprites/stretchers/brake.png",
+        "width": 1774,
+        "height": 887,
+        "crop": [
+          73,
+          153,
+          1626,
+          556
+        ],
+        "pivot": [
+          886.0,
+          431.0
+        ],
+        "worldHeight": 9,
+        "facing": "none",
+        "label": "Frein de maintien",
+        "sceneScope": [
+          "s11",
+          "s34",
+          "s35",
+          "s36",
+          "s37",
+          "s45",
+          "s46",
+          "s49",
+          "s50"
+        ],
+        "chassisState": "brake",
+        "hostMounts": {
+          "adams": [
+            [
+              299,
+              542
+            ],
+            [
+              1800,
+              542
+            ]
+          ],
+          "elway": [
+            [
+              303,
+              543
+            ],
+            [
+              1805,
+              543
+            ]
+          ]
+        }
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Centred mounting point. Wheel rotates around the measured axle.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Native chassis and hazard states sampled during browser QA."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/stretchers/brake.png",
+        "gitBlobSha": "9b33574c6b1127c4bc2af60eed23769eb02b2b79",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_14.json",
+        "promptId": "stretchers/brake",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/stretchers/adams.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/stretchers/adams.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer",
+        "escort"
+      ]
+    },
+    {
+      "id": "stretchers/service",
+      "path": "dlc/sea-of-sorrows-visual/sprites/stretchers/service.png",
+      "sizeBytes": 2869456,
+      "sha256": "2631f55e1e57cbc743b4d2397d053eb98f8801ab583056f7879b1f60284534ad",
+      "gitBlobSha": "7cad294091aab196624373d57bb9f06e99b28982",
+      "width": 1983,
+      "height": 793,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        16,
+        1971,
+        773
+      ],
+      "visibleBoundsAlpha8": [
+        17,
+        26,
+        1968,
+        762
+      ],
+      "transparentPixelCount": 192576,
+      "visiblePixelCountAlpha8": 1366671,
+      "pixelCount": 1572519,
+      "metadata": {
+        "src": "sprites/stretchers/service.png",
+        "width": 1983,
+        "height": 793,
+        "crop": [
+          15,
+          24,
+          1955,
+          740
+        ],
+        "pivot": [
+          992.5,
+          394.0
+        ],
+        "worldHeight": 23,
+        "facing": "none",
+        "label": "Trappe de réparation",
+        "sceneScope": [
+          "s11",
+          "s34",
+          "s35",
+          "s36",
+          "s37",
+          "s45",
+          "s46",
+          "s49",
+          "s50"
+        ],
+        "chassisState": "service",
+        "hostMounts": {
+          "adams": [
+            [
+              1067,
+              554
+            ]
+          ],
+          "elway": [
+            [
+              1070,
+              558
+            ]
+          ]
+        }
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Centred mounting point. Wheel rotates around the measured axle.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Native chassis and hazard states sampled during browser QA."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/stretchers/service.png",
+        "gitBlobSha": "7cad294091aab196624373d57bb9f06e99b28982",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_14.json",
+        "promptId": "stretchers/service",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/stretchers/adams.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/stretchers/adams.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer",
+        "escort"
+      ]
+    },
+    {
+      "id": "stretchers/dock",
+      "path": "dlc/sea-of-sorrows-visual/sprites/stretchers/dock.png",
+      "sizeBytes": 1992115,
+      "sha256": "f8bb8029c40901edcb73516e9c890bdbfc466aab3e8c03c7c2c5567cc0ef4b05",
+      "gitBlobSha": "4550b28d5b68ae6ba693b3d6b49063b8201b7e61",
+      "width": 1312,
+      "height": 1199,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        23,
+        1306,
+        1199
+      ],
+      "visibleBoundsAlpha8": [
+        50,
+        84,
+        1261,
+        1110
+      ],
+      "transparentPixelCount": 646680,
+      "visiblePixelCountAlpha8": 888373,
+      "pixelCount": 1573088,
+      "metadata": {
+        "src": "sprites/stretchers/dock.png",
+        "width": 1312,
+        "height": 1199,
+        "crop": [
+          48,
+          82,
+          1215,
+          1030
+        ],
+        "pivot": [
+          655.5,
+          597.0
+        ],
+        "worldHeight": 26,
+        "facing": "none",
+        "label": "Ancrage de soute",
+        "sceneScope": [
+          "s37",
+          "s38"
+        ],
+        "chassisState": "dock",
+        "hostMounts": {
+          "adams": [
+            [
+              506,
+              571
+            ],
+            [
+              1581,
+              571
+            ]
+          ],
+          "elway": [
+            [
+              512,
+              574
+            ],
+            [
+              1588,
+              574
+            ]
+          ]
+        }
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Centred mounting point. Wheel rotates around the measured axle.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Native chassis and hazard states sampled during browser QA."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/stretchers/dock.png",
+        "gitBlobSha": "4550b28d5b68ae6ba693b3d6b49063b8201b7e61",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_14.json",
+        "promptId": "stretchers/dock",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/stretchers/adams.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/stretchers/adams.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer",
+        "escort"
+      ]
+    },
+    {
+      "id": "equipment/hazard-safe",
+      "path": "dlc/sea-of-sorrows-visual/sprites/equipment/hazard-safe.png",
+      "sizeBytes": 2204570,
+      "sha256": "f11dc57ed544982fa74dd50a6f3fd9707ecb08b35afa961809743b8358365bb3",
+      "gitBlobSha": "7ffc65edc0ea5713d384a34a9d8c93b359097ba6",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        8,
+        1404,
+        1024
+      ],
+      "visibleBoundsAlpha8": [
+        156,
+        33,
+        1360,
+        991
+      ],
+      "transparentPixelCount": 550080,
+      "visiblePixelCountAlpha8": 1009466,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/equipment/hazard-safe.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          154,
+          31,
+          1208,
+          962
+        ],
+        "pivot": [
+          758.0,
+          512.0
+        ],
+        "worldHeight": 40,
+        "facing": "none",
+        "label": "Intervalle libre",
+        "sceneScope": [
+          "s18",
+          "s19",
+          "s25",
+          "s29",
+          "s31",
+          "s35",
+          "s36",
+          "s42",
+          "s44"
+        ],
+        "phase": "safe"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Centred mounting point. Wheel rotates around the measured axle.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Native chassis and hazard states sampled during browser QA."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/equipment/hazard-safe.png",
+        "gitBlobSha": "7ffc65edc0ea5713d384a34a9d8c93b359097ba6",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_14.json",
+        "promptId": "equipment/hazard-safe",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/equipment/light-panel.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/equipment/light-panel.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer",
+        "map"
+      ]
+    },
+    {
+      "id": "equipment/hazard-warning",
+      "path": "dlc/sea-of-sorrows-visual/sprites/equipment/hazard-warning.png",
+      "sizeBytes": 2231473,
+      "sha256": "f42e33849afc6a6c7c6dd99e239ea45e97fc2a0e900019eca83eef800123bd2b",
+      "gitBlobSha": "a28ffdd050ecb88f9653fb98da4443d9dbeb4c8f",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        9,
+        1510,
+        1024
+      ],
+      "visibleBoundsAlpha8": [
+        154,
+        32,
+        1360,
+        992
+      ],
+      "transparentPixelCount": 551016,
+      "visiblePixelCountAlpha8": 1009968,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/equipment/hazard-warning.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          152,
+          30,
+          1210,
+          964
+        ],
+        "pivot": [
+          757.0,
+          512.0
+        ],
+        "worldHeight": 40,
+        "facing": "none",
+        "label": "Alerte imminente",
+        "sceneScope": [
+          "s18",
+          "s19",
+          "s25",
+          "s29",
+          "s31",
+          "s35",
+          "s36",
+          "s42",
+          "s44"
+        ],
+        "phase": "warning"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Centred mounting point. Wheel rotates around the measured axle.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Native chassis and hazard states sampled during browser QA."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/equipment/hazard-warning.png",
+        "gitBlobSha": "a28ffdd050ecb88f9653fb98da4443d9dbeb4c8f",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_14.json",
+        "promptId": "equipment/hazard-warning",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/equipment/light-panel.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/equipment/light-panel.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer",
+        "map"
+      ]
+    },
+    {
+      "id": "equipment/hazard-active",
+      "path": "dlc/sea-of-sorrows-visual/sprites/equipment/hazard-active.png",
+      "sizeBytes": 2239493,
+      "sha256": "a7e10256dac4df8e34da8a1c3e17a4942ae423ad81becf977548c3fbb3f0821b",
+      "gitBlobSha": "7677a4993fdeb2532c964793ae78090c814bb7ff",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        81,
+        28,
+        1362,
+        1024
+      ],
+      "visibleBoundsAlpha8": [
+        158,
+        33,
+        1360,
+        991
+      ],
+      "transparentPixelCount": 553691,
+      "visiblePixelCountAlpha8": 1006509,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/equipment/hazard-active.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          156,
+          31,
+          1206,
+          962
+        ],
+        "pivot": [
+          759.0,
+          512.0
+        ],
+        "worldHeight": 40,
+        "facing": "none",
+        "label": "Danger actif",
+        "sceneScope": [
+          "s18",
+          "s19",
+          "s25",
+          "s29",
+          "s31",
+          "s35",
+          "s36",
+          "s42",
+          "s44"
+        ],
+        "phase": "active"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Centred mounting point. Wheel rotates around the measured axle.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Native chassis and hazard states sampled during browser QA."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/equipment/hazard-active.png",
+        "gitBlobSha": "7677a4993fdeb2532c964793ae78090c814bb7ff",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_14.json",
+        "promptId": "equipment/hazard-active",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/equipment/light-panel.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/equipment/light-panel.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer",
+        "map"
+      ]
+    },
+    {
+      "id": "equipment/hazard-stopped",
+      "path": "dlc/sea-of-sorrows-visual/sprites/equipment/hazard-stopped.png",
+      "sizeBytes": 2187703,
+      "sha256": "0da95e31f25e87625c29e2d279242b0f65b0964723570a763461d5994db32230",
+      "gitBlobSha": "90bbe4d810c39635e408fd716c71cc3283a7462e",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1528,
+        1024
+      ],
+      "visibleBoundsAlpha8": [
+        156,
+        33,
+        1359,
+        991
+      ],
+      "transparentPixelCount": 551813,
+      "visiblePixelCountAlpha8": 1006998,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/equipment/hazard-stopped.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          154,
+          31,
+          1207,
+          962
+        ],
+        "pivot": [
+          757.5,
+          512.0
+        ],
+        "worldHeight": 40,
+        "facing": "none",
+        "label": "Installation consignée",
+        "sceneScope": [
+          "s18",
+          "s19",
+          "s25",
+          "s29",
+          "s31",
+          "s35",
+          "s36",
+          "s42",
+          "s44"
+        ],
+        "phase": "stopped"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Centred mounting point. Wheel rotates around the measured axle.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Native chassis and hazard states sampled during browser QA."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/equipment/hazard-stopped.png",
+        "gitBlobSha": "90bbe4d810c39635e408fd716c71cc3283a7462e",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_14.json",
+        "promptId": "equipment/hazard-stopped",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/equipment/light-panel.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/equipment/light-panel.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer",
+        "map"
+      ]
     }
   ],
   "referenceSources": [
@@ -15866,5 +16628,17 @@
       "totalRenderedCases": 670,
       "browserJourney": false
     }
+  },
+  "priorEdition0_10_13Integrity": {
+    "uniquePng": 210,
+    "completeAssetRowsSha256": "8b69abe952859c9d7622bf476f2d9d765b0d7148804195564320cebd35542ac4",
+    "sourceBytesAndCompleteMetadataPreserved": true
+  },
+  "priorEdition0_10_13Validation": {
+    "version": "0.10.13",
+    "stage": "scoped-dialogue-and-guidance-browser-verification",
+    "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_13.json",
+    "canonicalOneToOneCertified": false,
+    "fullNovelCompared": false
   }
 }

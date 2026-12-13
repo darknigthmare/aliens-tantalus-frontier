@@ -638,8 +638,34 @@ export function aliens1986RecoveryFile(path) {
 }
 
 /** null delegates unrelated modules to the established release policy. */
+export const ALIENS1986_RASTER_SOURCE_SUCCESSORS_V132 = Object.freeze({
+  'scripts/derive-aliens1986-raster-v116.mjs': Object.freeze({
+    previousSha256: '59a292fe83c8d3f5ae027a38227977847c6ecb0a452cd4a37db2023ddb678f33',
+    currentSha256: 'a0bb775ff856efa4b0c954eed2926414ec87437518948470c41be648394c581a',
+  }),
+});
+export function reviewedAliens1986RasterDigestV132(path, endpoint) {
+  if (!Object.hasOwn(ALIENS1986_RASTER_SOURCE_SUCCESSORS_V132,path)) return endpoint;
+  const row = ALIENS1986_RASTER_SOURCE_SUCCESSORS_V132[path];
+  assert.equal(endpoint,row.previousSha256,'Broken Aliens 1986 V132 presentation predecessor: '+path);
+  assert.match(row.currentSha256,/^[a-f0-9]{64}$/);
+  assert.notEqual(row.currentSha256,endpoint);
+  return row.currentSha256;
+}
+
+const sourceOnlyV132 = new Set([
+  'modules/aliens-1986/v132/raster-frames-v132.mjs',
+  'docs/development/ALIENS1986_FRAMES_PASS16.json',
+  'docs/development/ALIENS1986_PASS16_20261214.json',
+  'scripts/qa-aliens1986-frames-pass16.py',
+  'scripts/verify-aliens1986-frames-pass16.mjs'
+]);
+
 export function publicAliens1986DlcPathAdmission(path, { directory = false, built = false } = {}) {
   if (!validPath(path)) return false;
+  if (sourceOnlyV132.has(path)) return !built && !directory;
+  if (path === 'modules/aliens-1986/v132') return !built && directory;
+  if (path.startsWith('modules/aliens-1986/v132/')) return false;
   if (path === ALIENS1986_RASTER_ASSET_ROOT_V130 || path.startsWith(ALIENS1986_RASTER_ASSET_ROOT_V130 + '/'))
     return directory ? ALIENS1986_RASTER_ASSET_DIRECTORIES_V130.includes(path) : ALIENS1986_RASTER_ASSET_FILES_V130.includes(path);
   if (ALIENS1986_RASTER_SOURCE_ONLY_FILES_V130.includes(path)) return !built && !directory;
@@ -823,7 +849,7 @@ export async function verifyAliens1986RasterSourcesV116(sourceRoot = checkoutRoo
   const base = resolve(sourceRoot);
   const inputs = [
     ...Object.entries(ALIENS1986_RASTER_SOURCE_SHA256_V116).map(([path, previous]) =>
-      [path, reviewedAliens1986RasterDigestV130(path, reviewedAliens1986RasterDigestV129(path, reviewedAliens1986RasterDigestV128(path, reviewedAliens1986RasterDigestV127(path, reviewedAliens1986RasterDigestV126(path, reviewedAliens1986RasterDigestV125(path, reviewedAliens1986RasterDigestV124(path, reviewedAliens1986RasterDigestV123(path, reviewedAliens1986RasterDigestV122(path, reviewedAliens1986RasterDigestV121(path, reviewedAliens1986RasterDigestV120(path, reviewedAliens1986RasterDigestV119(path, reviewedAliens1986RasterDigestV118(path, reviewedAliens1986RasterDigestV117(path, previous))))))))))))))]).map(([path, endpoint]) => [path, reviewedAliens1986RasterDigestV131(path, endpoint)]),
+      [path, reviewedAliens1986RasterDigestV130(path, reviewedAliens1986RasterDigestV129(path, reviewedAliens1986RasterDigestV128(path, reviewedAliens1986RasterDigestV127(path, reviewedAliens1986RasterDigestV126(path, reviewedAliens1986RasterDigestV125(path, reviewedAliens1986RasterDigestV124(path, reviewedAliens1986RasterDigestV123(path, reviewedAliens1986RasterDigestV122(path, reviewedAliens1986RasterDigestV121(path, reviewedAliens1986RasterDigestV120(path, reviewedAliens1986RasterDigestV119(path, reviewedAliens1986RasterDigestV118(path, reviewedAliens1986RasterDigestV117(path, previous))))))))))))))]).map(([path, endpoint]) => [path, reviewedAliens1986RasterDigestV132(path, reviewedAliens1986RasterDigestV131(path, endpoint))]),
     ...Object.entries(ALIENS1986_RASTER_SOURCE_SHA256_V117),
     ...Object.entries(ALIENS1986_RASTER_SOURCE_SHA256_V118),
     ...Object.entries(ALIENS1986_RASTER_SOURCE_SHA256_V119),

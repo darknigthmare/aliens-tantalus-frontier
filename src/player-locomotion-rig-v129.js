@@ -73,7 +73,12 @@ function stepShape(state, side, scale, crouching, staticAction) {
   // targets retain their exact world-space contact trajectory.
   const recovery = (state.direction ?? state.facing ?? 1) < 0
     ? humanFootSwingV136(1-swing, profile.duty, stride) : freeFoot;
-  let lift = hasStride && swinging ? recovery.liftWeight * profile.lift * scale * settle * entrance : 0;
+  // The low gait has only a short clearance window. Keep the free boot
+  // raised until it has passed the planted ankle, in either direction.
+  const clearance = crouching && swinging
+    ? smoothHumanStepV136(swing / .32) * smoothHumanStepV136((1 - swing) / .32)
+    : recovery.liftWeight;
+  let lift = hasStride && swinging ? clearance * profile.lift * scale * settle * entrance : 0;
   let offset = !hasStride ? 0 : swinging
     ? freeFoot.offset
     : (profile.duty / 2 - phase) * stride;
@@ -465,6 +470,43 @@ export function resolvePlayerLocomotionRigV129({ actor, bodyRig, appearance = ac
     const pelvisY = grounded && !staticAction ? supportY : Math.min(waist.y + postureOffset.y + 28 * s, supportY);
     hips.near.y = hips.far.y = pelvisY;
   }
+  // Bend at the hips as the trailing leg bears weight. At a fixed squat
+  // height the old geometry folded a 47 px shin parallel to the deck and
+  // put the kneecap through the trailing boot. Retain the physical foot
+  // targets and the registered shoulders, compensating inside the pelvis.
+  const supportCenter = point((hips.near.x + hips.far.x) / 2, hips.near.y);
+  let lowStance = null;
+  if (grounded && !staticAction && !bodyRig.hadalPresentationV188 && !bodyRig.actionV127
+      && !actor.aimingV124 && !actor.aiming && !actor.reloading
+      && (crouching || posture) && bodyRig.stance !== 'cover-peek') {
+    const { standing, crouching: lowered } = HUMAN_PELVIS_HEIGHT_V136;
+    const blend = posture?.squat ?? (crouching ? 1 : 0);
+    // The shoulders and the pelvis travel different distances. Reuse the
+    // observed easing once, without inheriting the horizontal torso shift.
+    if (Number.isFinite(posture?.squat)) {
+      const target = floor - mix(standing, lowered, blend) * s;
+      const reach = (C.upperLeg + C.lowerLeg) * s - 1e-4;
+      let height = target;
+      for (const side of ['near', 'far']) {
+        hips[side].x -= posture.x;
+        const ankle = requestedFeet[side].foot.ankle;
+        const dx = ankle.x - hips[side].x;
+        height = Math.max(height, ankle.y - Math.sqrt(Math.max(0, reach * reach - dx * dx)));
+      }
+      hips.near.y = hips.far.y = height;
+    }
+    const trailing = Math.max(0, ...['near', 'far'].map(side =>
+      (hips[side].x - requestedFeet[side].foot.ankle.x) * f / s));
+    const load = blend * (.65 + .35 * smooth((trailing + 4) / 35));
+    const rise = 6 * s * load, rear = 19 * f * s * load;
+    if (blend > 0) {
+      lowStance = { blend, rise, rear };
+      for (const side of ['near', 'far']) {
+        hips[side].x -= rear;
+        hips[side].y -= rise;
+      }
+    }
+  }
   for (const side of ['near', 'far']) {
     let { foot, contact } = requestedFeet[side];
     foot = requestedFeet[side].rolledV188 || requestedFeet[side].airV188 || foot;
@@ -521,8 +563,8 @@ export function resolvePlayerLocomotionRigV129({ actor, bodyRig, appearance = ac
   // transfer now carries chest, neck, shoulders, arms and weapon together.
   // The original foot pivot, collision and actual leg contacts stay fixed.
   const weightTransfer = grounded && !staticAction ? point(
-    (hips.near.x + hips.far.x) / 2 - (hadalPelvis?.x ?? actor.x + actor.w / 2),
-    hips.near.y - (hadalPelvis?.y ?? floor - (crouching ? HUMAN_PELVIS_HEIGHT_V136.crouching : HUMAN_PELVIS_HEIGHT_V136.standing) * s)
+    supportCenter.x - (hadalPelvis?.x ?? actor.x + actor.w / 2),
+    supportCenter.y - (hadalPelvis?.y ?? floor - (crouching ? HUMAN_PELVIS_HEIGHT_V136.crouching : HUMAN_PELVIS_HEIGHT_V136.standing) * s)
       + postureResidualY
   ) : postureOffset;
   const translated = p => point(p.x + weightTransfer.x, p.y + weightTransfer.y);
@@ -532,9 +574,14 @@ export function resolvePlayerLocomotionRigV129({ actor, bodyRig, appearance = ac
   const bodyShoulders = transfersWeight
     ? Object.fromEntries(Object.entries(bodyRig.shoulders).map(([side, p]) => [side, translated(p)])) : bodyRig.shoulders;
   const registeredWaist = translated(waist);
-  const anatomicalBelt = grounded && !staticAction
+  const motionPivot = grounded && !staticAction
     ? hadalPelvis ? registeredWaist
-      : point(registeredWaist.x, Math.min(registeredWaist.y, hips.near.y - 12 * s)) : registeredWaist;
+      : point(registeredWaist.x, Math.min(registeredWaist.y, supportCenter.y - 12 * s)) : registeredWaist;
+  // The trouser panel follows the sockets but breathing still pivots
+  // around the unchanged torso registration during the posture blend.
+  const anatomicalBelt = lowStance
+    ? point(registeredWaist.x - lowStance.rear * .6, Math.min(registeredWaist.y, hips.near.y - 12 * s))
+    : motionPivot;
   const lower = buildPlayerArticulatedLowerLayersV128({ waist: anatomicalBelt, hips, legs, scale: s, facing: f,
     legDefinitions, pelvisBelt: grounded && !staticAction,
     projectedHipSpread: PLAYER_HUMAN_PROPORTIONS_V160.sourceHipSpreadRatio });
@@ -552,6 +599,7 @@ export function resolvePlayerLocomotionRigV129({ actor, bodyRig, appearance = ac
   const detail = { schema: 129, mode: !grounded ? 'airborne' : staticAction ? bodyRig.stance
     : state.moving ? crouching ? 'crouch-move' : state.gait : state.settleProgress < 1 || state.stopRecoveryV165 ? 'settling' : 'idle',
     source: state.source, phase: mod(state.cycles), stride: state.stride,
+    ...(lowStance ? { lowStance } : {}),
     presentationV133: { schema: 133, cadenceSource: 'supported-stature-and-world-distance',
       stepsPerSecond: state.moving ? 2 * Math.abs(finite(actor.vx)) / state.stride : 0,
       standingHeight: 193 * s, footLiftLimit: (state.gaitTransition ? C.run.lift : state.footLift ?? C[state.gait].lift) * s, pelvisBob: pelvisBob * s },
@@ -586,7 +634,7 @@ export function resolvePlayerLocomotionRigV129({ actor, bodyRig, appearance = ac
     modularLowerLayersV128: lower, locomotionV129: detail,
     ...(posture ? { postureV188: posture } : {}),
     ...(motion ? { motionV188: samplePlayerMotionV188(motion, { timeSeconds: bodyRig.timeSeconds, facing: f,
-      belt: anatomicalBelt, legs, stride: state.stride, envelope: motionEnvelope, run: runBlend, grounded }) } : {}) });
+      belt: motionPivot, legs, stride: state.stride, envelope: motionEnvelope, run: runBlend, grounded }) } : {}) });
   const modular = resolvePlayerModularRigV126({ bodyRig: decorated, appearance, images });
   const requiredAssets = modular.requiredAssets || [];
   const missingAssets = requiredAssets.filter(asset => !playerBodyRigImageReadyV125(imageFrom(images, asset.imageKey), asset));

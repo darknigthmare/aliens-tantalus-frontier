@@ -4,7 +4,7 @@
   "sourceCommit": "cd5a58a6fea3084dfbbbb5516be9d0f6972d2320",
   "originalStandaloneSha256": "91ae538879b939018cea5dc3ba2eb9e45faea7693fdd952efbe8531b33cdfced",
   "referenceRegister": "../../../docs/development/RIVER_OF_PAIN_SPRITE_REFERENCES.md",
-  "coverage": "160 PNG dans le registre du jeu. Les 143 images précédentes sont conservées. Les 17 nouveaux dessins couvrent quatre cycles de marche et la posture accroupie d’Anne. Les poses non couvertes gardent leur rendu natif.",
+  "coverage": "170 PNG dans le registre du jeu. Les 160 images précédentes sont conservées. Les 10 nouveaux dessins couvrent la tenue tardive de Newt et les premiers appuis en marche accroupie dans ses deux tenues. Les poses non couvertes gardent leur rendu natif.",
   "assets": [
     {
       "id": "newt-idle-right",
@@ -5257,6 +5257,402 @@
       "referenceSourceSha256": "1b51611c61d4ea40d247ec43604eceb8dcc398b8bfd99bef4a824f4573bc6944",
       "exact": false,
       "visualReview": "Seconde flexion de la jambe libre. Utilisation dans les escaliers pendant le transfert. Adaptation de la silhouette du projet. La continuité anatomique et les détails asymétriques restent à comparer."
+    },
+    {
+      "id": "newt-late-idle-right",
+      "file": "assets/newt-late-idle-right.png",
+      "sha256": "98f460744eddfbde69dcced86a6d878ebd3722950ad9700cbde99d981b071ebe",
+      "bytes": 1629159,
+      "pixels": {
+        "width": 1024,
+        "height": 1536
+      },
+      "bounds": {
+        "x": 323,
+        "y": 21,
+        "w": 350,
+        "h": 1510
+      },
+      "anchor": {
+        "x": 498.0,
+        "y": 1531
+      },
+      "height": 76.29,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-14",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Transparent PNG game sprite wardrobe variant. Edit only the clothing detail and add faint dust to this exact supplied sprite. Keep the entire child's pose EXACTLY, identical arm swing, feet, right-facing direction, proportions, age, lighting and painterly detail as provided. Keep her fully dressed with a warm taupe long-sleeve sweater, full-length work overalls and boots, wearing the same outfit in a dusty place. Specific change required: on her side CLOSEST to the viewer the gray-blue work overall strap has come unclipped and HANGS LOOSE as a narrow strip down from the top of the bib to her hip. Her taupe sweater shoulder is visible instead of that strap. The other strap on her far shoulder remains fastened properly. Add a little soot smudge to her cheek, the sweater sleeves and the trouser knees. No damage to clothes. Keep her exact same standing pose. Both hands empty. One isolated complete full-body figure centered on transparent alpha with small breathing room around all edges, both shoes completely included. Vertical 2:3, no floor, no cast shadow, no text, no other objects or people.",
+      "referenceMethod": "Adaptation du sprite fourni au générateur. Ancrage au sol, abscisse pondérée sur le torse et les hanches ou centrée pour les poses immobiles.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-idle-right.png",
+      "referenceSourceSha256": "d05fa2224dc42bf5e5e9841560bd7aa948c81c255f9786cee81ecf9e29b1e1b5",
+      "exact": false,
+      "visualReview": "Tenue de la chute. La bretelle flottante est une interprétation du tracé natif. Debout à l’arrêt. La continuité du visage, des appuis et du tissu reste à comparer."
+    },
+    {
+      "id": "newt-late-walk1-right",
+      "file": "assets/newt-late-walk1-right.png",
+      "sha256": "653b361026bafaeab47b04567178fd156309e77674f3c340b1802111c7bc0049",
+      "bytes": 2044207,
+      "pixels": {
+        "width": 1024,
+        "height": 1536
+      },
+      "bounds": {
+        "x": 62,
+        "y": 28,
+        "w": 895,
+        "h": 1485
+      },
+      "anchor": {
+        "x": 473.3,
+        "y": 1513
+      },
+      "height": 74.5353,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-14",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Transparent PNG game sprite wardrobe variant. Edit only the clothing detail and add faint dust to this exact supplied sprite. Keep the entire child's pose EXACTLY, identical arm swing, feet, right-facing direction, proportions, age, lighting and painterly detail as provided. Keep her fully dressed with a warm taupe long-sleeve sweater, full-length work overalls and boots, wearing the same outfit in a dusty place. Specific change required: on her side CLOSEST to the viewer the gray-blue work overall strap has come unclipped and HANGS LOOSE as a narrow strip down from the top of the bib to her hip. Her taupe sweater shoulder is visible instead of that strap. The other strap on her far shoulder remains fastened properly. Add a little soot smudge to her cheek, the sweater sleeves and the trouser knees. No damage to clothes. Keep her exact same long walking stride with nearest arm behind her pose. Both hands empty. One isolated complete full-body figure centered on transparent alpha with small breathing room around all edges, both shoes completely included. Vertical 2:3, no floor, no cast shadow, no text, no other objects or people.",
+      "referenceMethod": "Adaptation du sprite fourni au générateur. Ancrage au sol, abscisse pondérée sur le torse et les hanches ou centrée pour les poses immobiles.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-walk1-right.png",
+      "referenceSourceSha256": "f7c8870bf11b3585c4adb1f3269ee86f1e7369a18a179953ea95b6b5ae7e7c90",
+      "exact": false,
+      "visualReview": "Tenue de la chute. La bretelle flottante est une interprétation du tracé natif. Marche, appui 1 sur 4. La continuité du visage, des appuis et du tissu reste à comparer."
+    },
+    {
+      "id": "newt-late-walk2-right",
+      "file": "assets/newt-late-walk2-right.png",
+      "sha256": "15a4a7801997a1304c8540724f0f5eadb44092a66df20c2103122819e047d1da",
+      "bytes": 1733692,
+      "pixels": {
+        "width": 1024,
+        "height": 1536
+      },
+      "bounds": {
+        "x": 216,
+        "y": 21,
+        "w": 506,
+        "h": 1497
+      },
+      "anchor": {
+        "x": 521.1,
+        "y": 1518
+      },
+      "height": 76.29,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-14",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Transparent PNG game sprite wardrobe variant. Edit only the clothing detail and add faint dust to this exact supplied sprite. Keep the entire child's pose EXACTLY, identical arm swing, feet, right-facing direction, proportions, age, lighting and painterly detail as provided. Keep her fully dressed with a warm taupe long-sleeve sweater, full-length work overalls and boots, wearing the same outfit in a dusty place. Specific change required: on her side CLOSEST to the viewer the gray-blue work overall strap has come unclipped and HANGS LOOSE as a narrow strip down from the top of the bib to her hip. Her taupe sweater shoulder is visible instead of that strap. The other strap on her far shoulder remains fastened properly. Add a little soot smudge to her cheek, the sweater sleeves and the trouser knees. No damage to clothes. Keep her exact same midstep walking pose. Both hands empty. One isolated complete full-body figure centered on transparent alpha with small breathing room around all edges, both shoes completely included. Vertical 2:3, no floor, no cast shadow, no text, no other objects or people.",
+      "referenceMethod": "Adaptation du sprite fourni au générateur. Ancrage au sol, abscisse pondérée sur le torse et les hanches ou centrée pour les poses immobiles.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-walk2-right.png",
+      "referenceSourceSha256": "1ecc82bc4d9011cf055f7823b4339547c935fe2a331a86be9f0f02879c1dd98d",
+      "exact": false,
+      "visualReview": "Tenue de la chute. La bretelle flottante est une interprétation du tracé natif. Marche, appui 2 sur 4. La continuité du visage, des appuis et du tissu reste à comparer."
+    },
+    {
+      "id": "newt-late-walk3-right",
+      "file": "assets/newt-late-walk3-right.png",
+      "sha256": "dfe628281e99c3844afdb28bb30705ba2727e913d66f404c3a7017538cfe1ff8",
+      "bytes": 2053641,
+      "pixels": {
+        "width": 1024,
+        "height": 1536
+      },
+      "bounds": {
+        "x": 23,
+        "y": 17,
+        "w": 969,
+        "h": 1500
+      },
+      "anchor": {
+        "x": 489.4,
+        "y": 1517
+      },
+      "height": 74.5353,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-14",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Transparent PNG game sprite wardrobe variant. Edit only the clothing detail and add faint dust to this exact supplied sprite. Keep the entire child's pose EXACTLY, identical arm swing, feet, right-facing direction, proportions, age, lighting and painterly detail as provided. Keep her fully dressed with a warm taupe long-sleeve sweater, full-length work overalls and boots, wearing the same outfit in a dusty place. Specific change required: on her side CLOSEST to the viewer the gray-blue work overall strap has come unclipped and HANGS LOOSE as a narrow strip down from the top of the bib to her hip. Her taupe sweater shoulder is visible instead of that strap. The other strap on her far shoulder remains fastened properly. Add a little soot smudge to her cheek, the sweater sleeves and the trouser knees. No damage to clothes. Keep her exact same walking stride with nearest arm forward pose. Both hands empty. One isolated complete full-body figure centered on transparent alpha with small breathing room around all edges, both shoes completely included. Vertical 2:3, no floor, no cast shadow, no text, no other objects or people.",
+      "referenceMethod": "Adaptation du sprite fourni au générateur. Ancrage au sol, abscisse pondérée sur le torse et les hanches ou centrée pour les poses immobiles.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-walk3-right.png",
+      "referenceSourceSha256": "89cbffbcc1051c9053e8b6bea48016694d5229cb051028fc1132d4009b07b0c8",
+      "exact": false,
+      "visualReview": "Tenue de la chute. La bretelle flottante est une interprétation du tracé natif. Marche, appui 3 sur 4. La continuité du visage, des appuis et du tissu reste à comparer."
+    },
+    {
+      "id": "newt-late-walk4-right",
+      "file": "assets/newt-late-walk4-right.png",
+      "sha256": "85436c7b4c4a5dfa21006a686a5cd48c9e822e5104000ec242ab82b71d22b100",
+      "bytes": 1648839,
+      "pixels": {
+        "width": 1024,
+        "height": 1536
+      },
+      "bounds": {
+        "x": 274,
+        "y": 26,
+        "w": 441,
+        "h": 1482
+      },
+      "anchor": {
+        "x": 483.0,
+        "y": 1508
+      },
+      "height": 76.29,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-14",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Transparent PNG game sprite wardrobe variant. Edit only the clothing detail and add faint dust to this exact supplied sprite. Keep the entire child's pose EXACTLY, identical arm swing, feet, right-facing direction, proportions, age, lighting and painterly detail as provided. Keep her fully dressed with a warm taupe long-sleeve sweater, full-length work overalls and boots, wearing the same outfit in a dusty place. Specific change required: on her side CLOSEST to the viewer the gray-blue work overall strap has come unclipped and HANGS LOOSE as a narrow strip down from the top of the bib to her hip. Her taupe sweater shoulder is visible instead of that strap. The other strap on her far shoulder remains fastened properly. Add a little soot smudge to her cheek, the sweater sleeves and the trouser knees. No damage to clothes. Keep her exact same walking with bent lifted knee pose. Both hands empty. One isolated complete full-body figure centered on transparent alpha with small breathing room around all edges, both shoes completely included. Vertical 2:3, no floor, no cast shadow, no text, no other objects or people.",
+      "referenceMethod": "Adaptation du sprite fourni au générateur. Ancrage au sol, abscisse pondérée sur le torse et les hanches ou centrée pour les poses immobiles.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-walk4-right.png",
+      "referenceSourceSha256": "e69d4618aac5f573ede92b30d6be8c44431a8dc2b89d11bfdc6b69dff3ef8664",
+      "exact": false,
+      "visualReview": "Tenue de la chute. La bretelle flottante est une interprétation du tracé natif. Marche, appui 4 sur 4. La continuité du visage, des appuis et du tissu reste à comparer."
+    },
+    {
+      "id": "newt-late-crouch-right",
+      "file": "assets/newt-late-crouch-right.png",
+      "sha256": "2a0cce05f015052f55aaf276a0de06249d483932e51107fb304d7ec6bcd52475",
+      "bytes": 2343203,
+      "pixels": {
+        "width": 1024,
+        "height": 1536
+      },
+      "bounds": {
+        "x": 153,
+        "y": 68,
+        "w": 726,
+        "h": 1447
+      },
+      "anchor": {
+        "x": 516.0,
+        "y": 1515
+      },
+      "height": 62.9943,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-14",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Transparent PNG game sprite wardrobe variant. Edit only the clothing detail and add faint dust to this exact supplied sprite. Keep the entire child's pose EXACTLY, identical arm swing, feet, right-facing direction, proportions, age, lighting and painterly detail as provided. Keep her fully dressed with a warm taupe long-sleeve sweater, full-length work overalls and boots, wearing the same outfit in a dusty place. Specific change required: on her side CLOSEST to the viewer the gray-blue work overall strap has come unclipped and HANGS LOOSE as a narrow strip down from the top of the bib to her hip. Her taupe sweater shoulder is visible instead of that strap. The other strap on her far shoulder remains fastened properly. Add a little soot smudge to her cheek, the sweater sleeves and the trouser knees. No damage to clothes. Keep her exact same low squatting on both feet pose. Both hands empty. One isolated complete full-body figure centered on transparent alpha with small breathing room around all edges, both shoes completely included. Vertical 2:3, no floor, no cast shadow, no text, no other objects or people.",
+      "referenceMethod": "Adaptation du sprite fourni au générateur. Ancrage au sol, abscisse pondérée sur le torse et les hanches ou centrée pour les poses immobiles.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-crouch-right.png",
+      "referenceSourceSha256": "2a7c8a0d80e987ebb79f578de056306394495c519fcc058bcb64b83e8fde0ba4",
+      "exact": false,
+      "visualReview": "Tenue de la chute. La bretelle flottante est une interprétation du tracé natif. Accroupie à l’arrêt. La continuité du visage, des appuis et du tissu reste à comparer."
+    },
+    {
+      "id": "newt-late-sneak1-right",
+      "file": "assets/newt-late-sneak1-right.png",
+      "sha256": "2577ca8f29e8a1b6b8403c1ae6f6bb6e3b77c758436aee3f03b7b5ebc343e1c3",
+      "bytes": 2016864,
+      "pixels": {
+        "width": 1024,
+        "height": 1536
+      },
+      "bounds": {
+        "x": 18,
+        "y": 261,
+        "w": 996,
+        "h": 1064
+      },
+      "anchor": {
+        "x": 487.1,
+        "y": 1325
+      },
+      "height": 62.9943,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-14",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Pose variant of the supplied existing game sprite. TRANSPARENT PNG CUTOUT, portrait orientation 2:3. Please keep the exact face, proportions, age, hairstyle, painterly detail, sweater and overalls, boots, loose hanging strap from the bib, other strap fastened, dusty sweater as the supplied fully clothed child character. Change pose to a cautious CROUCH WALK, keeping very low as she walks under a low ceiling. Both knees very bent and her back leaning forward. Face in strict profile looking towards the RIGHT edge of the picture, both feet facing right. Her nearest leg takes a short step forward at right with bent knee, the far foot behind her at the left on toes, and her NEAR arm swings gently BACK toward the left edge of the frame, her far arm reaches forward. Short stride with clear space between feet, keep the low center of gravity. Relaxed empty hands. Unchanged appearance. One whole fully clothed character only, clear margin around all sides, entirety of shoes and hair included, no text or other objects, no floor or cast shadow, isolated on true transparent alpha.",
+      "referenceMethod": "Adaptation du sprite fourni au générateur. Ancrage au sol, abscisse pondérée sur le torse et les hanches ou centrée pour les poses immobiles.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-crouch-right.png",
+      "referenceSourceSha256": "2a0cce05f015052f55aaf276a0de06249d483932e51107fb304d7ec6bcd52475",
+      "exact": false,
+      "visualReview": "Tenue de la chute. La bretelle flottante est une interprétation du tracé natif. Premier appui en marche accroupie. La continuité du visage, des appuis et du tissu reste à comparer."
+    },
+    {
+      "id": "newt-late-sneak2-right",
+      "file": "assets/newt-late-sneak2-right.png",
+      "sha256": "4f30ef5bb8cc030006c2ec0fc9cbd5167390a17168d344e3186608c8676e83d4",
+      "bytes": 2194248,
+      "pixels": {
+        "width": 1024,
+        "height": 1536
+      },
+      "bounds": {
+        "x": 11,
+        "y": 236,
+        "w": 1005,
+        "h": 1124
+      },
+      "anchor": {
+        "x": 397.6,
+        "y": 1360
+      },
+      "height": 62.9943,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-14",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Pose variant of the supplied existing game sprite. TRANSPARENT PNG CUTOUT, portrait orientation 2:3. Please keep the exact face, proportions, age, hairstyle, painterly detail, sweater and overalls, boots, loose hanging strap from the bib, other strap fastened, dusty sweater as the supplied fully clothed child character. Change pose to a cautious CROUCH WALK, keeping very low as she walks under a low ceiling.  FULLY SIDE-ON to the camera, she is facing the RIGHT edge of the frame. The RIGHT ARM closest to the camera REACHES FORWARD ACROSS THE FRONT of her chest with her hand just ahead of her face, almost touching the wall ahead (wall is invisible). The right arm should be clearly visible in front of her, her right hand is the rightmost part of the picture. Left hand rests on her left knee, far side. Both knees bent very deeply, torso leaning forward. Her left foot is planted flat, her right foot lifted slightly off the ground, moving past it in mid-stride; BOTH SHOES ARE CLOSE TOGETHER directly under the body (one half shoe length apart), no wide stance. One single isolated fully clothed character on true transparent alpha, hair and shoes completely included, no text, no objects or other people, no floor or shadows, no cropping.",
+      "referenceMethod": "Adaptation du sprite fourni au générateur. Ancrage au sol, abscisse pondérée sur le torse et les hanches ou centrée pour les poses immobiles.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-crouch-right.png",
+      "referenceSourceSha256": "2a0cce05f015052f55aaf276a0de06249d483932e51107fb304d7ec6bcd52475",
+      "exact": false,
+      "visualReview": "Tenue de la chute. La bretelle flottante est une interprétation du tracé natif. Second appui en marche accroupie. La continuité du visage, des appuis et du tissu reste à comparer.",
+      "history": [
+        {
+          "prompt": "Pose variant of the supplied existing game sprite. TRANSPARENT PNG CUTOUT, portrait orientation 2:3. Please keep the exact face, proportions, age, hairstyle, painterly detail, sweater and overalls, boots, loose hanging strap from the bib, other strap fastened, dusty sweater as the supplied fully clothed child character. Change pose to a cautious CROUCH WALK, keeping very low as she walks under a low ceiling. Both knees very bent and her back leaning forward. Face in strict profile looking towards the RIGHT edge of the picture, both feet facing right. Her nearest foot is back on toes at the LEFT, her far leg takes a short step forward with the bent knee at right; her NEAR arm reaches forward towards the right edge of the frame, her far arm swings gently BACK. Short stride with clear space between feet, keep the low center of gravity. Relaxed empty hands. Unchanged appearance. One whole fully clothed character only, clear margin around all sides, entirety of shoes and hair included, no text or other objects, no floor or cast shadow, isolated on true transparent alpha.",
+          "sha256": "c4ee7a9f0bf703b8bcb420a826fd86e5fb053eb9726d91929743c19cde688257",
+          "status": "superseded",
+          "reason": "Nouvelle passe pour mieux distinguer la position des bras."
+        }
+      ]
+    },
+    {
+      "id": "newt-sneak1-right",
+      "file": "assets/newt-sneak1-right.png",
+      "sha256": "fdc5bc23a0a9044b85a24cd23b0ec4433b0dc1cf10a825700180915346c56928",
+      "bytes": 2030042,
+      "pixels": {
+        "width": 1024,
+        "height": 1536
+      },
+      "bounds": {
+        "x": 12,
+        "y": 229,
+        "w": 994,
+        "h": 1124
+      },
+      "anchor": {
+        "x": 478.2,
+        "y": 1353
+      },
+      "height": 62.9943,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-14",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Pose variant of the supplied existing game sprite. TRANSPARENT PNG CUTOUT, portrait orientation 2:3. Please keep the exact face, proportions, age, hairstyle, painterly detail, sweater and overalls, boots, both overall straps correctly fastened over sweater shoulders as the supplied fully clothed child character. Change pose to a cautious CROUCH WALK, keeping very low as she walks under a low ceiling. Both knees very bent and her back leaning forward. Face in strict profile looking towards the RIGHT edge of the picture, both feet facing right. Her nearest leg takes a short step forward at right with bent knee, the far foot behind her at the left on toes, and her NEAR arm swings gently BACK toward the left edge of the frame, her far arm reaches forward. Short stride with clear space between feet, keep the low center of gravity. Relaxed empty hands. Unchanged appearance. One whole fully clothed character only, clear margin around all sides, entirety of shoes and hair included, no text or other objects, no floor or cast shadow, isolated on true transparent alpha.",
+      "referenceMethod": "Adaptation du sprite fourni au générateur. Ancrage au sol, abscisse pondérée sur le torse et les hanches ou centrée pour les poses immobiles.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-crouch-right.png",
+      "referenceSourceSha256": "2a7c8a0d80e987ebb79f578de056306394495c519fcc058bcb64b83e8fde0ba4",
+      "exact": false,
+      "visualReview": "Tenue du début de colonie. Premier appui en marche accroupie. La continuité du visage, des appuis et du tissu reste à comparer."
+    },
+    {
+      "id": "newt-sneak2-right",
+      "file": "assets/newt-sneak2-right.png",
+      "sha256": "620058e8c2beb2d20cf69fac81e463bcfc27666888c677659405720282a29c7d",
+      "bytes": 2121690,
+      "pixels": {
+        "width": 1024,
+        "height": 1536
+      },
+      "bounds": {
+        "x": 18,
+        "y": 209,
+        "w": 1004,
+        "h": 1174
+      },
+      "anchor": {
+        "x": 362.8,
+        "y": 1383
+      },
+      "height": 62.9943,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-14",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Pose variant of the supplied existing game sprite. TRANSPARENT PNG CUTOUT, portrait orientation 2:3. Please keep the exact face, proportions, age, hairstyle, painterly detail, sweater and overalls, boots, both overall straps correctly fastened over sweater shoulders as the supplied fully clothed child character. Change pose to a cautious CROUCH WALK, keeping very low as she walks under a low ceiling.  FULLY SIDE-ON to the camera, she is facing the RIGHT edge of the frame. The RIGHT ARM closest to the camera REACHES FORWARD ACROSS THE FRONT of her chest with her hand just ahead of her face, almost touching the wall ahead (wall is invisible). The right arm should be clearly visible in front of her, her right hand is the rightmost part of the picture. Left hand rests on her left knee, far side. Both knees bent very deeply, torso leaning forward. Her left foot is planted flat, her right foot lifted slightly off the ground, moving past it in mid-stride; BOTH SHOES ARE CLOSE TOGETHER directly under the body (one half shoe length apart), no wide stance. One single isolated fully clothed character on true transparent alpha, hair and shoes completely included, no text, no objects or other people, no floor or shadows, no cropping.",
+      "referenceMethod": "Adaptation du sprite fourni au générateur. Ancrage au sol, abscisse pondérée sur le torse et les hanches ou centrée pour les poses immobiles.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-crouch-right.png",
+      "referenceSourceSha256": "2a7c8a0d80e987ebb79f578de056306394495c519fcc058bcb64b83e8fde0ba4",
+      "exact": false,
+      "visualReview": "Tenue du début de colonie. Second appui en marche accroupie. La continuité du visage, des appuis et du tissu reste à comparer.",
+      "history": [
+        {
+          "prompt": "Pose variant of the supplied existing game sprite. TRANSPARENT PNG CUTOUT, portrait orientation 2:3. Please keep the exact face, proportions, age, hairstyle, painterly detail, sweater and overalls, boots, both overall straps correctly fastened over sweater shoulders as the supplied fully clothed child character. Change pose to a cautious CROUCH WALK, keeping very low as she walks under a low ceiling. Both knees very bent and her back leaning forward. Face in strict profile looking towards the RIGHT edge of the picture, both feet facing right. Her nearest foot is back on toes at the LEFT, her far leg takes a short step forward with the bent knee at right; her NEAR arm reaches forward towards the right edge of the frame, her far arm swings gently BACK. Short stride with clear space between feet, keep the low center of gravity. Relaxed empty hands. Unchanged appearance. One whole fully clothed character only, clear margin around all sides, entirety of shoes and hair included, no text or other objects, no floor or cast shadow, isolated on true transparent alpha.",
+          "sha256": "766dd0e79d1c99d81e86f936fe09cf2fe5c832a189ddf1690b484c942b962bba",
+          "status": "superseded",
+          "reason": "Nouvelle passe pour mieux distinguer la position des bras."
+        }
+      ]
     }
   ],
   "notSelected": [
@@ -7536,6 +7932,25 @@
       "newOriginalPngs": 17,
       "newOriginalBytes": 31148090,
       "historicalManifestSha256": "5b146e6f7aeaf1dfb1ca69cb0308a4536a7819320689029bc18c1afeffe10b16",
+      "fidelity1to1": "not_certified"
+    },
+    {
+      "id": "pass16-20261214",
+      "assets": [
+        "newt-late-idle-right",
+        "newt-late-walk1-right",
+        "newt-late-walk2-right",
+        "newt-late-walk3-right",
+        "newt-late-walk4-right",
+        "newt-late-crouch-right",
+        "newt-late-sneak1-right",
+        "newt-late-sneak2-right",
+        "newt-sneak1-right",
+        "newt-sneak2-right"
+      ],
+      "newOriginalPngs": 10,
+      "newOriginalBytes": 19815585,
+      "historicalManifestSha256": "926fff0d8f92b01eeba5ee08332df7ac571452803822a86fd36bd503102230a2",
       "fidelity1to1": "not_certified"
     }
   ],

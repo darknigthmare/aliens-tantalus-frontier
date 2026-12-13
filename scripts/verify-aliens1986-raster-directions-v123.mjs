@@ -73,7 +73,14 @@ try:
         start = manifest['counts']['base']
         expected = [{key: value[key] for key in fields} for value in manifest['assets']]
         assert start == 172 and len(expected) == 2
-        assert actual[start:] == expected
+        assert actual[start:start + 2] == expected
+    if canonical['assetRevision'] >= 132:
+        latest = 'docs/development/ALIENS1986_FRAMES_PASS16.json'
+        assert latest in hashes
+        manifest = json.loads((root / latest).read_bytes())
+        expected = [{key: value[key] for key in fields} for value in manifest['assets']]
+        assert manifest['priorCount'] == 174 and len(expected) == 9
+        assert actual[174:] == expected
     failures = []
     # These are declared response-view doubles, after the positive call ran the
     # actual canonical source verifier. No source/PNG/manifest bytes are edited.

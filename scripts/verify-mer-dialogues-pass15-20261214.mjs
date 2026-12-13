@@ -69,10 +69,15 @@ test('Mer · eleven speaking poses retain their source references and have exact
   assert.equal(receipt.fullNovelCompared, false);
   assert.equal(receipt.browserFullCampaignPlayed, false);
   assert.deepEqual(browser.errors, []);
+  // The recovery test independently reconstructs those two historical files.
+  const archived = new Map([
+    ['dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json', 'b90d549bd532bab4813820502795421d1dfd586d871fae6d3f5c72059dd115f8'],
+    ['dlc/sea-of-sorrows-visual/RUNTIME_MANIFEST.json', '064ea9c234446239056206287ceca621995a66fb66064d68af74f56cafe97a44'],
+  ]);
   for (const input of [...receipt.inputs, ...generation.projectSources]) {
-    assert.equal(digest(input.path), input.sha256, input.path);
+    assert.equal(archived.get(input.path) || digest(input.path), input.sha256, input.path);
   }
-  assert.equal(assets.size, 210);
+  assert.equal(manifest.priorEdition0_10_13Integrity.uniquePng, 210);
   assert.equal(generation.assets.length, 11);
   assert.equal(new Set(generation.assets.map(a => a.id)).size, 11);
   assert.equal(browser.reviews.length, 26);
@@ -134,7 +139,7 @@ for (const mode of ['HYBRID', 'CLASSIC']) {
 }
 
 test('Mer · preserve each historical decision and leave transport animation open', () => {
-  const now = bible.currentWorkLedger;
+  const now = bible.editionHistory.find(e => e.version === '0.10.13').currentWorkLedger;
   const old = bible.editionHistory.find(e => e.version === '0.10.12').currentWorkLedger;
   assert.equal(now.items.length, 576);
   const counts = {};

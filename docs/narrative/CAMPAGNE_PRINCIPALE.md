@@ -5900,3 +5900,16 @@ Le [classeur de suivi](../development/TANTALUS_SUIVI_BIBLES_PASS15_20261214.xlsx
 - **La Mer des Chagrins.** Onze portraits accompagnent treize rencontres dans douze salles. Le [contrôle de la version 0.10.13](../mer-des-chagrins-20261126/VALIDATION_0_10_13.json) laisse 85 travaux ouverts et 18 partiels. Les 473 clôtures se limitent au périmètre vérifié.
 
 Le [bilan de production](../development/BIBLES_CONTINUATION_PASS15_20261214.json) recense les sources et les limites de chaque lot. La conformité des fichiers aux empreintes publiées ne suffit pas à certifier la fidélité visuelle 1:1.
+
+### 56.39 Exploration de la fosse, portes et convois du 2026-12-14 — [PARTIEL] PASS16
+
+Le [classeur](../development/TANTALUS_SUIVI_BIBLES_PASS16_20261214.xlsx) conserve les états des sept registres et les 4 350 fiches sélectionnées. Les notes rapprochent les demandes historiques des contrôles actuels. Le [bilan de production](../development/BIBLES_CONTINUATION_PASS16_20261214.json) inventorie 29 nouveaux PNG, chacun avec son empreinte.
+
+- **Nacre-7.** Depuis le ponton de Sous-Récif, le pilote rejoint [la fosse](../development/FRONTS_PASS16_20261214.json). Il règle la poussée sur deux axes, compose avec les courants, rejoint la borne et peut remonter avec la balise et les deux boîtes noires. Les quinze passages de la poursuite restent une mission distincte.
+- **Aliens 1986.** Les [neuf dessins de structure](../development/ALIENS1986_FRAMES_PASS16.json) rendent visibles les brèches des sept façades avant, les trois façades arrière et les montants des trente passages latéraux. Les vingt-cinq portes intérieures utilisent les montants intacts. Le [relevé V132](../development/ALIENS1986_PASS16_20261214.json) distingue les états préparés pour le contrôle visuel du franchissement en jeu. Les apparences précises du film restent à examiner.
+- **Alien Earth.** Les [contrôles des chapitres](../development/alien-earth-v12/PASS16_20261214.json) couvrent les huit sorties et la reprise. Le catalogue rend compte des 38 missions facultatives. Le contrôle des retours au menu suit le chargement audio et les profils sauvegardés.
+- **Tenues.** La [révision du mouvement accroupi](../development/PLAYER_ENSEMBLES_PASS16_20261214.json) porte sur les appuis et les positions des genoux, des mains et des bottes. Le vestiaire et la mission partagent la correction. Les quatre modèles historiques attendent toujours leurs planches dédiées.
+- **Fleuve de la douleur.** La seconde tenue de Newt dispose du repos, de la posture basse et des quatre phases de marche. Deux phases de déplacement accroupi complètent chacune de ses tenues. Les 170 sprites du jeu sont recensés dans la [bible du Fleuve](../../dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json). Onze fiches sur 279 restent sans illustration dédiée.
+- **La Mer des Chagrins.** Les brancards d’Adams et d’Elway se déplacent, s’arrêtent et peuvent rejoindre leur point d’arrimage. Le changement de salle reste une coupe après regroupement. Neuf dangers industriels sont suivis sur la carte et en salle. Le [contrôle 0.10.14](../mer-des-chagrins-20261126/VALIDATION_0_10_14.json) recense 81 travaux ouverts, 15 partiels et 480 clôturés dans leur périmètre.
+
+Les contrôles portent sur le jeu et les sources du projet. La fidélité visuelle 1:1 des adaptations reste à valider.

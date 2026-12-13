@@ -511,6 +511,16 @@
   R.tacticalGround = function (t) {
     routeGuide(this);
     fallback('tacticalGround', this, arguments);
+    // Match the native cycle from the room clock. Its footprint, effects,
+    // warning text and damage logic remain entirely owned by the campaign.
+    const g = this.game, u = this.unit;
+    for (const hazard of g.room.hazards || []) {
+      const { phase } = g.hazardStatus(hazard);
+      const panel = asset('equipment', 'hazard-' + phase);
+      if (panel?.entry.phase !== phase || !panel.entry.sceneScope?.includes(g.room.id)) continue;
+      const q = this.pos(hazard.x, g.mode === 'SIDE' ? .55 : hazard.z);
+      atWorld(this, panel, { x: q.x + 54 + 28 * u, y: q.y - 144 * u });
+    }
     // This native stage runs before corpses and actors. The original draw()
     // still paints acid's bubbles, footprint and ACIDE warning over the PNG.
     for (const a of this.game.rs.acid) if (a.time > 0) {
@@ -893,6 +903,59 @@
     if (!png || !atWorld(this, png, this.pos(w.x, this.game.zFor(w)))) return fallback('weakpoint', this, arguments);
   };
 
+  // Chassis accessories use coordinates measured on the two original hosts.
+  // No operation below moves a patient, their face or the attached parasite.
+  const wheelTravel = new WeakMap();
+  function chassisState(g, a) {
+    const convoy = g.state.rescue;
+    if (convoy.aboard && a.status === 'aboard') return 'dock';
+    if (convoy.active && convoy.order === 'hold' && g.activeWork?.id === 'repair-' + a.id &&
+        g.state.repair?.actor === a.id && g.activeWork.progress > 0) return 'service';
+    if (a.status === 'waiting' || a.status === 'ready' || convoy.order === 'hold') return 'brake';
+    return a.moving ? 'hub' : 'idle';
+  }
+  function wheelAngle(renderer, a, state) {
+    const game = renderer.game;
+    const previous = wheelTravel.get(a);
+    let angle = 0;
+    if (previous && previous.room === game.room.id && previous.mode === game.mode &&
+        previous.state === game.state && previous.time <= game.time && !renderer.reduced) {
+      angle = previous.angle;
+      if (state === 'hub' && game.time > previous.time) {
+        // Use measured travel, including depth. Never count a portal arrival or
+        // a discontinuous repositioning as wheel travel between adjacent frames.
+        const dx = a.x - previous.x, depth = (game.zFor(a) - previous.z) * 470;
+        const distance = Math.hypot(dx, depth);
+        if (distance <= (game.time - previous.time) * game.formation().speed + 1) {
+          angle += (Math.sign(dx) || Math.sign(depth)) * distance / 7.7;
+        }
+      }
+    }
+    wheelTravel.set(a, { state: game.state, room: game.room.id, mode: game.mode,
+      time: game.time, angle, x: a.x, z: game.zFor(a) });
+    return angle;
+  }
+  function chassis(renderer, a, host) {
+    const g = renderer.game, c = renderer.ctx, part = chassisState(g, a);
+    const angle = wheelAngle(renderer, a, part);
+    function place(key, rotation = 0) {
+      const image = asset('stretchers', key);
+      const mounts = image?.entry.hostMounts?.[a.id];
+      if (!Array.isArray(mounts) || image.entry.chassisState !== key) return;
+      for (const p of mounts) {
+        if (!pair(p) || p[0] < 0 || p[0] > host.entry.width || p[1] < 0 || p[1] > host.entry.height) continue;
+        c.save();
+        c.translate((p[0] - host.entry.pivot[0]) * host.scale, (p[1] - host.entry.pivot[1]) * host.scale);
+        if (rotation) c.rotate(rotation);
+        paint(c, image);
+        c.restore();
+      }
+    }
+    place('hub', angle);
+    if (part === 'brake' || part === 'service') place('brake');
+    if (part === 'service' || part === 'dock') place(part);
+  }
+
   R.stretcher = function (a, t) {
     const png = asset('stretchers', a.id);
     const parasite = asset('parasites', a.id === 'adams' ? 'royal' : 'normal');
@@ -906,6 +969,7 @@
     c.save(); c.translate(q.x, q.y); c.scale(s, s);
     if (!paint(c, png)) { c.restore(); return fallback('stretcher', this, arguments); }
     c.save(); c.translate(face.x, face.y); paint(c, parasite); c.restore();
+    chassis(this, a, png);
     // royal.worldHeight already includes the 1.27 size relation. No extra
     // multiplier belongs here (nor in the vector fallback).
     if (near(this, a, 270) || a.status === 'waiting' || a.status === 'ready') {
@@ -938,7 +1002,7 @@
     };
   }
   root.SoSPngRenderer = Object.freeze({
-    version: 1,
+    version: 1, chassisState,
     // Loading is demand-driven during play. The gallery and QA may explicitly
     // preload every image; gameplay never waits on the network to start.
     preload(categories) {

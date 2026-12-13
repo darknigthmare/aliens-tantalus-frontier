@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-14",
+  "title": "Alien Earth V12 • Huit sorties narratives et lecture de la musique du menu",
+  "baselineCommit": "e957f9c65c995e5800f94db4f5f1f4335ecf099e",
+  "production": {
+    "totalPngs": 138,
+    "newPngs": 0,
+    "javascriptModules": 29,
+    "runtimeFiles": 169,
+    "saveSchemaChanged": false,
+    "screenExactCertification": false,
+    "productionDeployment": false
+  },
+  "audio": {
+    "historicalFailure": "Le contrôle PASS15 a reçu net::ERR_ABORTED sur une URL Blob avant le deuxième départ. Le lecteur indiquait pourtant une piste de 150,008 s entièrement en mémoire.",
+    "diagnostic": "Une observation séparée de la version PASS15 montre une réponse 206, puis un événement abort au retrait de la source. Cette observation reproduit le cycle du lecteur sans nouvel échec de requête.",
+    "fix": "Le lecteur du menu reçoit directement les octets de la piste WebM déjà contrôlée. La scène et le volume sont vérifiés à la fin de la lecture asynchrone. Les autres pistes conservent leur mode de chargement.",
+    "source": "assets/audio/music/menu.webm",
+    "bytes": 3152806,
+    "sha256": "4162fe2aa05a7546afe34b76d843f25407cd78836480c9462372e1c743d29d7b"
+  },
+  "verification": {
+    "moduleTests": {
+      "command": "node --test --test-concurrency=1 modules/alien-earth/v12/tests/*.test.mjs",
+      "passed": 1302,
+      "failed": 0,
+      "skipped": 0
+    },
+    "musicTests": {
+      "files": [
+        "scripts/verify-music-pass10.mjs",
+        "scripts/verify-music-pass11.mjs",
+        "scripts/verify-music-pass12.mjs",
+        "scripts/verify-audio-lifecycle-v162.mjs",
+        "scripts/verify-bugfix-audio-settings-v188.mjs"
+      ],
+      "passed": 52,
+      "failed": 0
+    },
+    "targetedIntegration": {
+      "script": "scripts/verify-alien-earth-integration-v12.mjs",
+      "namePattern": "menu read|title read|title score|native music transfer|closed admission|archive inventory",
+      "passed": 6,
+      "failed": 0
+    },
+    "host": {
+      "script": "scripts/qa-alien-earth-integration-v12.py",
+      "scenario": "host-roundtrips",
+      "scope": "Distribution locale PASS15 avec src/audio.js de cette passe. Deux allers et retours dans le même navigateur, par le bouton du jeu puis par l’historique.",
+      "browser": "154.0.8037.57",
+      "roundTrips": 2,
+      "restorations": [
+        {
+          "cycle": 1,
+          "fromCache": true,
+          "networkIdleChecked": false,
+          "actionableMenu": true
+        },
+        {
+          "cycle": 2,
+          "fromCache": true,
+          "networkIdleChecked": false,
+          "actionableMenu": true
+        }
+      ],
+      "menuAudioTransfers": [
+        {
+          "stage": "roundtrip-1",
+          "tracks": [
+            {
+              "scene": "menu",
+              "inline": true,
+              "bytes": 3152806,
+              "sha256": "4162fe2aa05a7546afe34b76d843f25407cd78836480c9462372e1c743d29d7b",
+              "ready": 4,
+              "network": 1,
+              "time": 1.104448,
+              "duration": 150.008,
+              "buffered": 150.008
+            }
+          ],
+          "status": "playing"
+        },
+        {
+          "stage": "restored-1",
+          "tracks": [
+            {
+              "scene": "menu",
+              "inline": true,
+              "bytes": 3152806,
+              "sha256": "4162fe2aa05a7546afe34b76d843f25407cd78836480c9462372e1c743d29d7b",
+              "ready": 4,
+              "network": 1,
+              "time": 0.779544,
+              "duration": 150.008,
+              "buffered": 150.008
+            }
+          ],
+          "status": "playing"
+        },
+        {
+          "stage": "roundtrip-2",
+          "tracks": [
+            {
+              "scene": "menu",
+              "inline": true,
+              "bytes": 3152806,
+              "sha256": "4162fe2aa05a7546afe34b76d843f25407cd78836480c9462372e1c743d29d7b",
+              "ready": 4,
+              "network": 1,
+              "time": 2.396025,
+              "duration": 150.008,
+              "buffered": 150.008
+            }
+          ],
+          "status": "playing"
+        },
+        {
+          "stage": "restored-2",
+          "tracks": [
+            {
+              "scene": "menu",
+              "inline": true,
+              "bytes": 3152806,
+              "sha256": "4162fe2aa05a7546afe34b76d843f25407cd78836480c9462372e1c743d29d7b",
+              "ready": 4,
+              "network": 1,
+              "time": 0.644555,
+              "duration": 150.008,
+              "buffered": 150.008
+            }
+          ],
+          "status": "playing"
+        }
+      ],
+      "storageChecks": 7,
+      "resourceErrors": [],
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    "transfers": {
+      "script": "scripts/qa-earth-transfers-pass16-20261214.py",
+      "browser": "154.0.8037.57",
+      "scope": "Chaque sortie est testée depuis une sauvegarde de départ indépendante avec une action facultative et un document récupérés dans le secteur. Les objectifs principaux sont préparés. Chaque cas bloqué omet le dernier objectif principal.",
+      "cases": 24,
+      "passed": 24,
+      "accepted": 16,
+      "refusedAsExpected": 8,
+      "acceptedViews": [
+        "fr 1280 × 800",
+        "en 390 × 800"
+      ],
+      "lockedView": "fr 1280 × 800",
+      "checks": [
+        "Bilan puis retour à la confirmation",
+        "Rester et interagir de nouveau",
+        "Départ enregistré",
+        "Rechargement et reprise",
+        "Profils natifs intacts"
+      ],
+      "storageChecks": 48,
+      "rows": [
+        {
+          "chapter": "C01",
+          "source": "R04",
+          "destination": "R05",
+          "finished": false,
+          "missingGoalRefused": "AE-04",
+          "sampleCounts": [
+            "4/4",
+            "1/8",
+            "1/12"
+          ]
+        },
+        {
+          "chapter": "C02",
+          "source": "R08",
+          "destination": "R09",
+          "finished": false,
+          "missingGoalRefused": "AE-08",
+          "sampleCounts": [
+            "4/4",
+            "1/3",
+            "1/7"
+          ]
+        },
+        {
+          "chapter": "C03",
+          "source": "R12",
+          "destination": "R13",
+          "finished": false,
+          "missingGoalRefused": "AE-12",
+          "sampleCounts": [
+            "4/4",
+            "1/3",
+            "1/7"
+          ]
+        },
+        {
+          "chapter": "C04",
+          "source": "R16",
+          "destination": "R17",
+          "finished": false,
+          "missingGoalRefused": "AE-16",
+          "sampleCounts": [
+            "4/4",
+            "1/5",
+            "1/9"
+          ]
+        },
+        {
+          "chapter": "C05",
+          "source": "R20",
+          "destination": "R21",
+          "finished": false,
+          "missingGoalRefused": "AE-20",
+          "sampleCounts": [
+            "4/4",
+            "1/10",
+            "1/14"
+          ]
+        },
+        {
+          "chapter": "C06",
+          "source": "R24",
+          "destination": "R25",
+          "finished": false,
+          "missingGoalRefused": "AE-24",
+          "sampleCounts": [
+            "4/4",
+            "1/3",
+            "1/7"
+          ]
+        },
+        {
+          "chapter": "C07",
+          "source": "R28",
+          "destination": "R29",
+          "finished": false,
+          "missingGoalRefused": "AE-28",
+          "sampleCounts": [
+            "4/4",
+            "1/3",
+            "1/7"
+          ]
+        },
+        {
+          "chapter": "C08",
+          "source": "R32",
+          "destination": "R32",
+          "finished": true,
+          "missingGoalRefused": "AE-32",
+          "sampleCounts": [
+            "4/4",
+            "1/3",
+            "1/7"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  },
+  "remaining": [
+    "Campagne continue depuis une partie neuve",
+    "Variantes de costume et d’éclairage",
+    "Fidélité visuelle 1:1"
+  ]
+}

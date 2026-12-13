@@ -187,6 +187,92 @@
     filter();
   }
 
+  const bands = {
+    safe: 'Intervalle libre', warning: 'Alerte', active: 'Danger actif', stopped: 'Consigné',
+  };
+  const zones = { steam: 'Vapeur', arc: 'Arc électrique', gas: 'Gaz' };
+
+  function hazardCards(game, section) {
+    for (const h of game.room.hazards || []) {
+      const { phase, remaining } = game.hazardStatus(h);
+      const card = element('article', 'sos-hazard');
+      card.dataset.hazard = h.id;
+      card.dataset.phase = phase;
+      illustrate(card, 'equipment', 'hazard-' + phase);
+      const details = element('div');
+      const delay = remaining ? ' · encore ' + remaining.toFixed(1).replace('.', ',') + ' s' : '';
+      details.append(element('h4', '', zones[h.kind] + ' · ' + h.label),
+        element('strong', '', bands[phase] + delay));
+      if (phase !== 'stopped') {
+        const exposed = [game.inHazard(game.p, h) ? 'vous' : null];
+        if (game.state.rescue.active) {
+          for (const a of game.state.rescue.actors) {
+            if (a.room === game.room.id && game.inHazard(a, h)) exposed.push(a.name);
+          }
+        }
+        const occupied = exposed.filter(Boolean).join(', ');
+        details.append(element('p', '', (occupied ? 'Dans la zone · ' + occupied + '. ' : '') +
+          (h.kind === 'gas' ? 'Le panache sature votre filtre.' :
+            'La zone concerne aussi les brancards.')));
+        const cycle = element('ol', 'sos-intervals');
+        for (const [key, seconds] of [['safe', h.period - h.warning - h.active],
+          ['warning', h.warning], ['active', h.active]]) {
+          const step = element('li', '', bands[key] + ' · ' + String(seconds).replace('.', ',') + ' s');
+          if (phase === key) step.setAttribute('aria-current', 'step');
+          cycle.append(step);
+        }
+        details.append(cycle);
+      } else {
+        details.append(element('p', '', 'Le cycle de cette installation est interrompu.'));
+      }
+      card.append(details);
+      section.append(card);
+    }
+  }
+
+  function care(game, patient, record) {
+    const state = root.SoSPngRenderer?.chassisState?.(game, patient);
+    if (!state) return;
+    // Opening the panel releases held inputs. Retain the saved work order
+    // as a paused repair, while the world shows the applied brake.
+    const paused = state === 'brake' && game.state.repair?.actor === patient.id &&
+      game.state.repair.progress > 0 && patient.integrity < 100;
+    const captions = { brake: 'Frein serré', idle: 'En attente du groupe', hub: 'En mouvement',
+      dock: 'Berceaux verrouillés', service: 'Réparation en cours' };
+    const strip = element('div', 'sos-chassis');
+    strip.dataset.chassis = state;
+    if (paused) strip.dataset.suspended = 'true';
+    if (state !== 'idle') illustrate(strip, 'stretchers', paused ? 'service' : state);
+    const text = element('div');
+    text.append(element('strong', '', (paused ? 'Réparation suspendue' : captions[state]) + ' · ' + Math.ceil(patient.integrity) + ' %'));
+    if (game.state.rescue.active && patient.integrity < 100) {
+      const repair = game.state.repair;
+      const progress = repair.actor === patient.id ? Math.floor(repair.progress / 3 * 100) : 0;
+      const guidance = game.p.parts < 1 ? 'Aucun renfort disponible.' :
+        game.state.rescue.order !== 'hold' ? 'Donnez l’ordre de halte pour intervenir.' :
+        game.repairTarget()?.id !== patient.id ? 'Rapprochez-vous de ce brancard.' :
+        'Maintenez la commande de réparation. Un renfort sera consommé à la fin.';
+      text.append(element('p', '', (progress ? 'Réparation à ' + progress + ' %. ' : '') + guidance));
+    }
+    strip.append(text);
+    record.append(strip);
+  }
+
+  function readiness(game, door, card) {
+    if (!game.state.rescue.active) return;
+    const checks = element('ul', 'sos-assembly');
+    for (const patient of game.state.rescue.actors) {
+      const here = patient.room === game.room.id && patient.status === 'following';
+      const reachable = here && game.pathTo(patient, door).length > 0;
+      const ready = reachable && game.distance(patient, door) <= 420;
+      const label = !reachable ? 'Trajet indisponible' : ready ? 'Au seuil' : 'À rapprocher';
+      const row = element('li', '', patient.name + ' · ' + label);
+      row.dataset.assembled = String(ready);
+      checks.append(row);
+    }
+    card.append(checks);
+  }
+
   function patients(game) {
     const group = content.querySelector('.escortPatients');
     const rescue = game.state.rescue;
@@ -217,6 +303,7 @@
       layer.style.top = 100 * (host.faceAnchor[1] - parasite.pivot[1] * ratio) / host.height + '%';
       stack.append(layer);
       record.append(title, portrait, stack, element('small', '', 'Parasite toujours attaché · ' + (kind === 'royal' ? 'forme royale' : 'forme commune')));
+      care(game, patient, record);
       records.append(record);
     }
     group.after(records);
@@ -367,6 +454,7 @@
     const destinations = new Map(Array.from(picker.options, opt => [opt.value, opt.textContent]));
     previewRoute(game, picker, destinations);
     shortcuts(game, picker, destinations);
+    hazardCards(game, section);
     showContacts(game, section);
     crossingLog(game, section);
     for (const door of [...game.room.doors].sort((a, b) => a.x - b.x)) {
@@ -395,6 +483,7 @@
         element('h4', '', label), element('p', '', movement),
         element('p', 'sos-exit-status', physical.open ?
           (game.state.rescue.active ? 'Ouvert · brancards réunis' : 'Ouvert') : physical.reason), mark);
+      readiness(game, door, card);
       passageCard(game, door, target, back, card);
       list.append(card);
     }

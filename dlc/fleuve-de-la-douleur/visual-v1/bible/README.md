@@ -7,6 +7,14 @@
 - [Notes éditoriales](EDITORIAL_NOTES.json) : compléments sourcés et distinctions de continuité.
 - [Registre des illustrations](PRODUCTION_ASSETS.json) : images de production réservées à la bible, avec fichiers, références, interprétations et provenance de génération.
 
+## PASS16 du 14 décembre 2026 — comparer les tenues de Newt
+
+Dans le [lecteur](BIBLE_FLEUVE_DOULEUR.html), choisir **Comparer les tenues** pour afficher simultanément les versions du chapitre 7 et des chapitres 15 et 16. Le sélecteur propose huit postures. Un clic sur chaque silhouette ouvre le PNG original.
+
+Le [JSON](BIBLE_FLEUVE_DOULEUR.json) associe les huit paires sous « wardrobeComparison ». Les marches debout se trouvent sous « walkCycle » et « lateWalkCycle ». Les deux appuis accroupis de chaque tenue se trouvent sous « crouchWalkCycles ». Pour les quatre personnages, la bible recense désormais **5 marches de quatre poses** et **2 marches accroupies de deux poses**. Le nombre de fiches avec représentation du sujet reste de **268 sur 279**.
+
+Les dix nouveaux sprites sont des adaptations des dessins du jeu. Les six postures de la tenue tardive reprennent chacune le PNG correspondant de début de colonie. Les quatre dessins de marche basse partent de la [pose initiale](../assets/newt-crouch-right.png) ou de la [pose tardive](../assets/newt-late-crouch-right.png). Le [journal](../GENERATION_LOG.json) conserve les empreintes des sources, les deux essais remplacés et les mesures d’ancrage. La bretelle, les pieds et la continuité du visage restent à examiner. Aucune correspondance 1:1 n’est certifiée.
+
 ## PASS15 du 14 décembre 2026 — les cycles de marche
 
 Dans le [lecteur](BIBLE_FLEUVE_DOULEUR.html), le filtre **Cycle de marche** réunit Anne, Newt, Brackett et Paris. La rubrique « walkCycle » du JSON conserve les quatre identifiants dans l’ordre de lecture, la limite de phase de la tenue de Newt et les restrictions de parcours. La [galerie](../GALLERY.html) présente chaque PNG entier, dont la nouvelle [pose basse d’Anne](../assets/anne-crouch-right.png).

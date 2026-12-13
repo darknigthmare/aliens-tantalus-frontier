@@ -1,6 +1,6 @@
 # La Mer des Chagrins — bible de complétion des huit domaines
 
-**Édition visuelle 0.10.13 du 14 décembre 2026.** La carte aide à rejoindre les personnes présentes dans la salle. Onze poses illustrent les conversations dans le décor et dans la fenêtre de dialogue. [Consulter le bilan](#edition-01013).
+**Édition visuelle 0.10.14 du 14 décembre 2026.** Suivez l’état des brancards d’Adams et d’Elway, vérifiez leur regroupement à chaque accès et consultez les cycles des installations sur la carte. [Consulter le bilan](#edition-01014).
 
 **Référence : édition visuelle 0.10.2, PR #58, commit `ff6d538b32f9eb8946f2d296df1b790bf479eef9`.** Ce complément recense les définitions et les images réellement présentes à ce checkpoint, puis détaille le travail restant pour personnages, lieux, armes, props, véhicules, vaisseaux, terrain et planètes. Le roman intégral n’a pas été confronté : le recensement de toutes ses omissions et la fidélité globale 1:1 restent ouverts.
 
@@ -23,6 +23,36 @@ La [version structurée](BIBLE_COMPLETION_20261126.json) conserve les placements
 | Fiches de production | 239 | 29 personnages/variantes, 50 lieux, 7 armes, 119 props, 5 véhicules, 5 vaisseaux, 22 terrains et 2 planètes. |
 
 Le manifeste de référence déclare 117 raccordements de monde et quatre images d’interface. Cela ne signifie pas 117 sprites observés dans chaque parcours : Silas, Muller, Dave et Pritchett ont un portrait mais aucun placement `room.cast` dans les 50 salles. Les mesures de rendu restent celles du reçu qui les a réellement observées.
+
+<a id="edition-01014"></a>
+
+## Édition 0.10.14 du 14 décembre 2026
+
+### Ramener les deux patients
+
+La console **Escorte** indique le mouvement, la halte, les réparations et l’arrimage de chaque brancard. La **Carte** détaille les deux présences à chaque seuil. Quand un seul patient manque, vous pouvez repérer lequel doit encore rejoindre le groupe.
+
+| Étape | Ce qui change à l’écran |
+| --- | --- |
+| Déplacement | Les repères des roues tournent en fonction de la distance parcourue. Le réglage de réduction des mouvements les garde fixes. |
+| Halte | Les freins apparaissent. Si un châssis a besoin d’une intervention, la console indique comment s’en approcher et si des renforts restent disponibles. |
+| Intervention | La trappe apparaît pendant le travail sur le brancard concerné. En pause, la console indique le pourcentage conservé. Seule une réparation terminée consomme un renfort. |
+| Franchissement | Les deux patients doivent rejoindre le seuil. Le passage à la salle suivante conserve la coupe du jeu. Une reprise restitue les deux positions d’arrivée. |
+| Soute et stase | Deux ancrages par châssis confirment l’arrimage. Le parasite royal reste sur Adams et le parasite commun sur Elway. |
+
+### Lire une installation
+
+Dans neuf salles, la carte et le pupitre du décor reprennent le cycle de l’installation. Le chevron bleu marque l’intervalle libre, le triangle jaune annonce l’alerte et la croix rouge indique la phase active. Le cadenas vert apparaît lorsque l’installation est consignée. La carte affiche aussi les durées et les personnes présentes dans la zone. Le chronomètre reste en pause pendant la consultation.
+
+### Vérifications et limites
+
+Le [reçu Chromium](VALIDATION_0_10_14.json) rassemble 116 séquences sur reprises locales en modes hybride et classique. Elles couvrent 72 observations des installations, 24 franchissements avec le convoi, 16 observations du transfert et quatre séquences de réparation. Les mesures de rendu relient les roues et les ancrages à chaque châssis et les parasites à chaque visage avec moins de 0,01 pixel d’écart sur le canevas.
+
+Les quatre parcours du moteur terminent les 33 objectifs. Deux visitent 46 salles et deux incluent aussi les quatre annexes de stockage. Le [test d’escorte](../../scripts/verify-mer-escort-pass16-20261214.mjs) distingue le trajet avec le spécimen vivant et un test indépendant où sa perte provoque bien l’échec de la mission.
+
+Les [huit nouveaux PNG](GENERATION_0_10_14.json) dérivent du brancard d’Adams et de la commande d’éclairage du projet. Les fichiers générés totalisent 17 720 359 octets. Les 210 images précédentes restent inchangées. Les accessoires et les indicateurs sont des choix graphiques du jeu. La comparaison intégrale avec le roman, la fidélité globale de 1:1 et une campagne continue dans le navigateur restent à vérifier.
+
+Le registre compte désormais **480 travaux résolus dans leur périmètre**, **15 partiels** et **81 ouverts** sur 576. Les sept travaux résolus comprennent trois travaux auparavant partiels.
 
 <a id="edition-01013"></a>
 

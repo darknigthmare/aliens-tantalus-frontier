@@ -1,0 +1,236 @@
+{
+  "schema": 1,
+  "version": "0.10.14",
+  "date": "2026-12-14",
+  "parentCommit": "e957f9c65c995e5800f94db4f5f1f4335ecf099e",
+  "newOriginalPngs": 8,
+  "successfulImageCalls": 8,
+  "supersededCandidates": [],
+  "refusedNewAssetIds": [],
+  "generator": "image_gen",
+  "transparentBackground": true,
+  "pixelEditing": false,
+  "canonicalOneToOneCertified": false,
+  "projectSources": [
+    {
+      "path": "dlc/sea-of-sorrows/data/campaign.json",
+      "sha256": "9e6a975031967dc2a18709f24e6cc23523c2418c827c8af6ac09a63e6a0bddf0"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/src/core.js",
+      "sha256": "987dfd21417803619c2dfbe655f9daba090684d88a27ae3f406cf7988fb7001d"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/stretchers/adams.png",
+      "sha256": "a67e7f862ace2a220ae1c3bb59f48cf4304f970718fbdcacb93bdaf4f889c33c"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/equipment/light-panel.png",
+      "sha256": "54c0679f52bfff706a10b1e7a1dcd93ce31523024a17bdc1707a35396a038e56"
+    }
+  ],
+  "assets": [
+    {
+      "id": "stretchers/hub",
+      "label": "Moyeu de brancard",
+      "path": "dlc/sea-of-sorrows-visual/sprites/stretchers/hub.png",
+      "sha256": "2d34e3817bd81bebb2cc08055e031c170425a8b19ea22ded9d7b9a4602110e28",
+      "sizeBytes": 2531359,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native chassis state and positions.",
+      "adaptation": "Artwork created for this game. Not a canonical model.",
+      "roomIds": [
+        "s11",
+        "s34",
+        "s35",
+        "s36",
+        "s37",
+        "s45",
+        "s46",
+        "s49",
+        "s50",
+        "s38"
+      ],
+      "prompt": "Create a new isolated detail from this supplied project reference image for a game. Show only the circular outer hubcap on one of the small stretcher wheels, viewed exactly along the axis. A perfectly circular, symmetrical round disc with a dark rim, a central bolt and one highly visible single vivid amber radial paint stripe at the top from the bolt to the outer edge as a rotating movement marker. Square 1:1 canvas. No wheel forks or support brackets. The reference has hand painted photorealistic worn dark olive green metal, bevelled rims with subtle silvery scratches, small fasteners. Match this exact industrial art style, materials, level diffuse lighting from above. Strictly orthographic flat side view straight-on like the reference, no perspective, centered, no vanishing lines, complete isolated part surrounded by narrow margins fully transparent, RGBA PNG. Absolutely no person, stretcher, furniture, tools, floor, shadow, scene, labels, letters, border, callouts, backdrop or other objects. Show just the described object, one instance, large in the canvas.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/stretchers/adams.png"
+    },
+    {
+      "id": "stretchers/brake",
+      "label": "Frein de maintien",
+      "path": "dlc/sea-of-sorrows-visual/sprites/stretchers/brake.png",
+      "sha256": "26a3019693b424e323baae1517e227dd7256f94aedb63e3ef515bbe29781c726",
+      "sizeBytes": 1464190,
+      "width": 1774,
+      "height": 887,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native chassis state and positions.",
+      "adaptation": "Artwork created for this game. Not a canonical model.",
+      "roomIds": [
+        "s11",
+        "s34",
+        "s35",
+        "s36",
+        "s37",
+        "s45",
+        "s46",
+        "s49",
+        "s50"
+      ],
+      "prompt": "Create a new isolated detail from this supplied project reference image for a game. Show only the engaged stop latch of a small stretcher caster. A single red-orange painted short horizontal metal brake pedal with a black rubber pad and three raised silver diagonal ridges. On the right a circular pivot bolt at its hinge. Long horizontal silhouette, roughly twice as wide as tall. No wheel or fork. The reference has hand painted photorealistic worn dark olive green metal, bevelled rims with subtle silvery scratches, small fasteners. Match this exact industrial art style, materials, level diffuse lighting from above. Strictly orthographic flat side view straight-on like the reference, no perspective, centered, no vanishing lines, complete isolated part surrounded by narrow margins fully transparent, RGBA PNG. Absolutely no person, stretcher, furniture, tools, floor, shadow, scene, labels, letters, border, callouts, backdrop or other objects. Show just the described object, one instance, large in the canvas.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/stretchers/adams.png"
+    },
+    {
+      "id": "stretchers/service",
+      "label": "Trappe de réparation",
+      "path": "dlc/sea-of-sorrows-visual/sprites/stretchers/service.png",
+      "sha256": "2631f55e1e57cbc743b4d2397d053eb98f8801ab583056f7879b1f60284534ad",
+      "sizeBytes": 2869456,
+      "width": 1983,
+      "height": 793,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native chassis state and positions.",
+      "adaptation": "Artwork created for this game. Not a canonical model.",
+      "roomIds": [
+        "s11",
+        "s34",
+        "s35",
+        "s36",
+        "s37",
+        "s45",
+        "s46",
+        "s49",
+        "s50"
+      ],
+      "prompt": "Create a new isolated detail from this supplied project reference image for a game. Show only a single rectangular open service hatch of the olive powered stretcher. Wide and shallow with horizontal top and bottom edges, a recessed dark metal casing contains three clearly visible amber-orange battery cells, coarse mechanical details, with a small upward-lifted cover painted in diagonal amber and black stripes hinged at the top edge. The open hatch itself completely fills this image with narrow transparent margins. Horizontal aspect ratio, about two and a half times as wide as tall. The reference has hand painted photorealistic worn dark olive green metal, bevelled rims with subtle silvery scratches, small fasteners. Match this exact industrial art style, materials, level diffuse lighting from above. Strictly orthographic flat side view straight-on like the reference, no perspective, centered, no vanishing lines, complete isolated part surrounded by narrow margins fully transparent, RGBA PNG. Absolutely no person, stretcher, furniture, tools, floor, shadow, scene, labels, letters, border, callouts, backdrop or other objects. Show just the described object, one instance, large in the canvas.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/stretchers/adams.png"
+    },
+    {
+      "id": "stretchers/dock",
+      "label": "Ancrage de soute",
+      "path": "dlc/sea-of-sorrows-visual/sprites/stretchers/dock.png",
+      "sha256": "f8bb8029c40901edcb73516e9c890bdbfc466aab3e8c03c7c2c5567cc0ef4b05",
+      "sizeBytes": 1992115,
+      "width": 1312,
+      "height": 1199,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native chassis state and positions.",
+      "adaptation": "Artwork created for this game. Not a canonical model.",
+      "roomIds": [
+        "s37",
+        "s38"
+      ],
+      "prompt": "Create a new isolated detail from this supplied project reference image for a game. Show only a closed upright docking clamp which attaches the dark olive stretcher lower chassis to the floor. One small squat squared-off U-shaped clamp of heavy steel embracing an EMPTY short section of rectangular horizontal bar. A broad bright teal green glowing inset rectangular stripe on its square front face. Smooth dark base flange resting level with the bottom edge, squat shape about as wide as tall. The reference has hand painted photorealistic worn dark olive green metal, bevelled rims with subtle silvery scratches, small fasteners. Match this exact industrial art style, materials, level diffuse lighting from above. Strictly orthographic flat side view straight-on like the reference, no perspective, centered, no vanishing lines, complete isolated part surrounded by narrow margins fully transparent, RGBA PNG. Absolutely no person, stretcher, furniture, tools, floor, shadow, scene, labels, letters, border, callouts, backdrop or other objects. Show just the described object, one instance, large in the canvas.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/stretchers/adams.png"
+    },
+    {
+      "id": "equipment/hazard-safe",
+      "label": "Intervalle libre",
+      "path": "dlc/sea-of-sorrows-visual/sprites/equipment/hazard-safe.png",
+      "sha256": "f11dc57ed544982fa74dd50a6f3fd9707ecb08b35afa961809743b8358365bb3",
+      "sizeBytes": 2204570,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native hazard phase and room clock.",
+      "adaptation": "Artwork created for this game. Not a canonical model.",
+      "roomIds": [
+        "s18",
+        "s19",
+        "s25",
+        "s29",
+        "s31",
+        "s35",
+        "s36",
+        "s42",
+        "s44"
+      ],
+      "prompt": "Edit this exact existing industrial console sprite from our game. Keep the existing matching detailed painting, wear, silhouette, exact parts, orientation, fastener locations and proportions. Show exactly one entire console isolated on a completely transparent ground, no wall, no shadow, no background. Same horizontal 3:2 canvas and framing. Keep every control, switch, mounting tab and screw in exactly its place. Changed state limited to the central dark rectangular display and small round indicators. Display a very large bright icy cyan right-facing single chevron on a dark cyan screen, indicating a traversable aisle. Only lower indicator illuminated cyan. No text, no words, no letters, no extra objects, no border, no surrounding cables or external glow. RGBA PNG.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/equipment/light-panel.png"
+    },
+    {
+      "id": "equipment/hazard-warning",
+      "label": "Alerte imminente",
+      "path": "dlc/sea-of-sorrows-visual/sprites/equipment/hazard-warning.png",
+      "sha256": "f42e33849afc6a6c7c6dd99e239ea45e97fc2a0e900019eca83eef800123bd2b",
+      "sizeBytes": 2231473,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native hazard phase and room clock.",
+      "adaptation": "Artwork created for this game. Not a canonical model.",
+      "roomIds": [
+        "s18",
+        "s19",
+        "s25",
+        "s29",
+        "s31",
+        "s35",
+        "s36",
+        "s42",
+        "s44"
+      ],
+      "prompt": "Edit this exact existing industrial console sprite from our game. Keep the existing matching detailed painting, wear, silhouette, exact parts, orientation, fastener locations and proportions. Show exactly one entire console isolated on a completely transparent ground, no wall, no shadow, no background. Same horizontal 3:2 canvas and framing. Keep every control, switch, mounting tab and screw in exactly its place. Changed state limited to the central dark rectangular display and small round indicators. Display a very large bright amber hollow warning triangle with a thick exclamation point on dark amber screen. Only upper indicator illuminated amber. No text, no words, no letters, no extra objects, no border, no surrounding cables or external glow. RGBA PNG.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/equipment/light-panel.png"
+    },
+    {
+      "id": "equipment/hazard-active",
+      "label": "Danger actif",
+      "path": "dlc/sea-of-sorrows-visual/sprites/equipment/hazard-active.png",
+      "sha256": "a7e10256dac4df8e34da8a1c3e17a4942ae423ad81becf977548c3fbb3f0821b",
+      "sizeBytes": 2239493,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native hazard phase and room clock.",
+      "adaptation": "Artwork created for this game. Not a canonical model.",
+      "roomIds": [
+        "s18",
+        "s19",
+        "s25",
+        "s29",
+        "s31",
+        "s35",
+        "s36",
+        "s42",
+        "s44"
+      ],
+      "prompt": "Edit this exact existing industrial console sprite from our game. Keep the existing matching detailed painting, wear, silhouette, exact parts, orientation, fastener locations and proportions. Show exactly one entire console isolated on a completely transparent ground, no wall, no shadow, no background. Same horizontal 3:2 canvas and framing. Keep every control, switch, mounting tab and screw in exactly its place. Changed state limited to the central dark rectangular display and small round indicators. Display a very large bright scarlet diagonal X cross on a dark red screen to indicate no crossing. Both small indicator lenses bright red. No text, no words, no letters, no extra objects, no border, no surrounding cables or external glow. RGBA PNG.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/equipment/light-panel.png"
+    },
+    {
+      "id": "equipment/hazard-stopped",
+      "label": "Installation consignée",
+      "path": "dlc/sea-of-sorrows-visual/sprites/equipment/hazard-stopped.png",
+      "sha256": "0da95e31f25e87625c29e2d279242b0f65b0964723570a763461d5994db32230",
+      "sizeBytes": 2187703,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native hazard phase and room clock.",
+      "adaptation": "Artwork created for this game. Not a canonical model.",
+      "roomIds": [
+        "s18",
+        "s19",
+        "s25",
+        "s29",
+        "s31",
+        "s35",
+        "s36",
+        "s42",
+        "s44"
+      ],
+      "prompt": "Edit this exact existing industrial console sprite from our game. Keep the existing matching detailed painting, wear, silhouette, exact parts, orientation, fastener locations and proportions. Show exactly one entire console isolated on a completely transparent ground, no wall, no shadow, no background. Same horizontal 3:2 canvas and framing. Keep every control, switch, mounting tab and screw in exactly its place. Changed state limited to the central dark rectangular display and small round indicators. Display a luminous mint green closed padlock pictogram, very large on a dark green screen indicating that the industrial hazard is isolated. Lower small indicator glows green. No text, no words, no letters, no extra objects, no border, no surrounding cables or external glow. RGBA PNG.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/equipment/light-panel.png"
+    }
+  ]
+}

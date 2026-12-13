@@ -21,7 +21,7 @@
 })(globalThis, function () {
   'use strict';
   const categories = {
-    person: new Set(['idle', 'crouch', 'stowed', 'walk1', 'walk2', 'walk3', 'walk4']),
+    person: new Set(['idle', 'crouch', 'stowed', 'walk1', 'walk2', 'walk3', 'walk4', 'sneak1', 'sneak2']),
     creature: new Set(['idle']),
     weapon: new Set(['inventory']),
     prop: new Set(['static']),
@@ -204,10 +204,12 @@
         'inventory items must target a native life item or equipment control.');
       requireValue(asset.category !== 'weapon' || ['pulse', 'flame'].includes(asset.weapon),
         'inventory weapon selector must be pulse or flame.');
-      if (asset.pose.startsWith('walk')) {
-        requireValue(asset.targetIds.length === 1 && ['anne', 'newt', 'brackett', 'paris'].includes(asset.targetIds[0])
+      const sneak = asset.pose.startsWith('sneak');
+      if (sneak || asset.pose.startsWith('walk')) {
+        const actors = sneak ? ['newt'] : ['anne', 'newt', 'brackett', 'paris'];
+        requireValue(asset.targetIds.length === 1 && actors.includes(asset.targetIds[0])
           && asset.weapon === 'none' && asset.facing === 1, 'walk frames must be right-facing individual unarmed poses.');
-        walkers.add(asset.targetIds[0]);
+        walkers.add([asset.targetIds[0], asset.state, sneak ? 'sneak' : 'walk'].join('|'));
       }
       if (Object.hasOwn(asset, 'accessory'))
         requireValue(asset.category === 'person' && asset.pose === 'idle' && asset.weapon === 'none'
@@ -215,10 +217,13 @@
           && asset.targetIds.every(id => Object.hasOwn(residentAccessories, id)
             && residentAccessories[id] === asset.accessory),
         'accessory must match the native tool of each targeted idle, unarmed resident.');
-      requireValue(asset.state === 'normal' || asset.state === 'dead'
+      const lateOutfit = asset.state === 'late' && asset.category === 'person'
+        && asset.targetIds.length === 1 && asset.targetIds[0] === 'newt'
+        && asset.weapon === 'none' && asset.facing === 1 && asset.pose !== 'stowed';
+      requireValue(asset.state === 'normal' || lateOutfit || asset.state === 'dead'
         && asset.category === 'creature' && asset.pose === 'idle'
         && asset.targetIds.every(id => ['adult', 'facehugger'].includes(id)),
-      'only normal images or explicit native creature dead states are admitted.');
+      'only normal images, Newt’s late wardrobe or explicit native creature dead states are admitted.');
       requireValue(record(asset.fidelity) && typeof asset.fidelity.status === 'string'
         && asset.fidelity.status.length > 0 && asset.fidelity.status.length <= 120
         && typeof asset.fidelity.note === 'string' && asset.fidelity.note.length <= 2400,
@@ -230,9 +235,13 @@
         coverage.add(key);
       }
     }
-    for (const id of walkers) for (let n = 1; n <= 4; n++) {
-      requireValue(coverage.has(['person', id, 'walk' + n, 'none', 'normal', 1].join('|')),
-        'incomplete walk cycle: ' + id);
+    for (const key of walkers) {
+      const [id, state, gait] = key.split('|');
+      const count = gait === 'sneak' ? 2 : 4;
+      for (let n = 1; n <= count; n++) {
+        requireValue(coverage.has(['person', id, gait + n, 'none', state, 1].join('|')),
+          'incomplete walk cycle: ' + key);
+      }
     }
     return manifest;
   }
@@ -320,9 +329,10 @@
     const cycles = new Map();
     for (const entry of entries) {
       const { pose, targetIds } = entry.asset;
-      if (!pose.startsWith('walk')) continue;
-      if (!cycles.has(targetIds[0])) cycles.set(targetIds[0], []);
-      cycles.get(targetIds[0])[Number(pose.slice(-1)) - 1] = entry;
+      if (!pose.startsWith('walk') && !pose.startsWith('sneak')) continue;
+      const key = [targetIds[0], entry.asset.state, pose.slice(0, -1)].join('|');
+      if (!cycles.has(key)) cycles.set(key, []);
+      cycles.get(key)[Number(pose.slice(-1)) - 1] = entry;
     }
     const registry = {
       manifest,
@@ -330,11 +340,11 @@
       propLayouts, decorativeMounts,
       settled: Promise.all(jobs).then(() => entries),
       subscribe(listener) { listeners.add(listener); return () => listeners.delete(listener); },
-      walking(id, phase) {
-        const frames = cycles.get(id);
+      walking(id, phase, state = 'normal', crouch = false) {
+        const frames = cycles.get([id, state, crouch ? 'sneak' : 'walk'].join('|'));
         if (!frames || !Number.isFinite(phase) || phase < 0 || frames.some(e => e.status !== 'ready')) return null;
         // The simulation integrates walk in radians as distance / 18.
-        return frames[Math.floor(phase * 2 / Math.PI) % 4];
+        return frames[Math.floor(phase * frames.length / (2 * Math.PI)) % frames.length];
       },
       select(query) {
         const matches = entries.filter(entry => entry.status === 'ready'

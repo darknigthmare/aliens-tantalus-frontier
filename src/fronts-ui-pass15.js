@@ -1,3 +1,4 @@
+import { mountDepthsPass16 } from './nacre-depths-ui-pass16.js';
 import { filePass15, pursuitLockPass15, returnsPass15 } from './fronts-pass15.js';
 import { openPursuitPass15 } from './nacre-pursuit-ui-pass15.js';
 
@@ -33,6 +34,7 @@ export function mountFrontsPass15(options) {
   launch.disabled = Boolean(lock);
   panel.append(launch);
   if (lock) panel.append(make('p', lock, 'color:#b1c6ba'));
+  mountDepthsPass16({ ...options, panel, make, button, t, lang });
   if (!rows.length) return;
   panel.append(make('p', t('Validez le bilan choisi une seule fois. Rejouer une carte conserve les effets déjà appliqués.',
     'Confirm one outcome per route. Replaying a map keeps the effects you have already accepted.')));

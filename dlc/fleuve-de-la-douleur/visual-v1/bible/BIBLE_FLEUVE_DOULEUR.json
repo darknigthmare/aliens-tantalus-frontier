@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "river-of-pain-detailed-bible",
-  "revision": "2026-12-14.15",
+  "revision": "2026-12-14.16",
   "title": "Fleuve de la Douleur — bible de production détaillée",
   "baseline": {
     "branch": "codex/river-of-pain-props-v2",
@@ -10,7 +10,7 @@
     "rebuildMode": "local_png_bytes_verified",
     "currentSourceHashes": {
       "model": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
-      "manifest": "926fff0d8f92b01eeba5ee08332df7ac571452803822a86fd36bd503102230a2",
+      "manifest": "2d47a46d48d454195f4c7d914b8cc0e5aeb86d760022e74d49613650d8f497a8",
       "notes": "11ec53b29cf8bdec71af9758a0f8ca64e88f6c00fcd8cd02872c02c9f692c2ca",
       "production": "840dc8b081b0c703d27bba49894ad9a7efe4916eafc21e34fb973038464fa9f0"
     }
@@ -83,8 +83,11 @@
     "planetes": "Planètes et satellites"
   },
   "summary": {
-    "walkCycles": 4,
-    "walkFrames": 16,
+    "crouchWalkCycles": 2,
+    "crouchWalkFrames": 4,
+    "walkCycles": 5,
+    "walkFrames": 20,
+    "lateWardrobeSprites": 8,
     "portraitStudies": 7,
     "portraitSubjects": 14,
     "costumeStudies": 14,
@@ -103,7 +106,7 @@
       "terrains": 31,
       "planetes": 2
     },
-    "pngFiles": 160,
+    "pngFiles": 170,
     "recordsWithPng": 139,
     "recordsWithoutPng": 140,
     "productionPngFiles": 97,
@@ -1364,11 +1367,13 @@
         "R1"
       ],
       "sourcePaths": [
-        "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js"
+        "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js",
+        "dlc/fleuve-de-la-douleur/src/river-of-pain/fidelity-visuals.js",
+        "dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json"
       ],
       "chronology": "Six ans en juin 2179. Distinguer cette variante du nouveau-né de 2173.",
       "appearance": "silhouette inspirée du film/licence ; pas de casque de Hicks dans cette époque Tenue et salissures selon phase. Le casque de Hicks appartient à une scène ultérieure, exclue de cette variante.",
-      "gameplay": "Jouable. Habitat · conduits. Arme de base : aucune. Quatre phases de marche mains libres sur le terrain et dans les escaliers. La tenue de début de colonie exclut la phase tardive. Les pas suivent la progression du personnage. Toute image manquante rétablit la marche native.",
+      "gameplay": "Jouable. Habitat · conduits. Arme de base : aucune. Quatre phases de marche mains libres sur le terrain et dans les escaliers. Au chapitre 7, Newt porte ses deux bretelles. Aux chapitres 15 et 16, son pull et sa salopette sont couverts de poussière. La bretelle détachée du dessin natif est interprétée dans les huit poses. La touche C permet de se baisser. En avançant ainsi, Newt alterne deux appuis. Les pas suivent la progression du personnage. Toute image manquante rétablit la marche native.",
       "locations": [
         "survey",
         "jorden",
@@ -1397,11 +1402,21 @@
         "newt-walk1-right",
         "newt-walk2-right",
         "newt-walk3-right",
-        "newt-walk4-right"
+        "newt-walk4-right",
+        "newt-late-idle-right",
+        "newt-late-walk1-right",
+        "newt-late-walk2-right",
+        "newt-late-walk3-right",
+        "newt-late-walk4-right",
+        "newt-late-crouch-right",
+        "newt-late-sneak1-right",
+        "newt-late-sneak2-right",
+        "newt-sneak1-right",
+        "newt-sneak2-right"
       ],
       "missing": [
-        "Course spécifique, transitions et marche accroupie à produire. Vérifier l’alternance des appuis et la continuité du visage.",
-        "Interaction, blessure et franchissement à produire. Pose accroupie immobile de début de colonie disponible, variante tardive à produire.",
+        "Course spécifique et transitions à produire. Ajouter les passages intermédiaires du pas accroupi. Vérifier l’alternance des appuis et la continuité du visage.",
+        "Interaction, blessure et franchissement à produire. Vérifier la forme et le côté de la bretelle flottante sur les poses tardives.",
         "Comparer visage, costume, proportions et détails asymétriques aux références de la période."
       ],
       "acceptance": [
@@ -1420,6 +1435,87 @@
         "phaseLimit": 2,
         "source": "visual-v1/actors-props-png.js"
       },
+      "lateWalkCycle": {
+        "frames": [
+          "newt-late-walk1-right",
+          "newt-late-walk2-right",
+          "newt-late-walk3-right",
+          "newt-late-walk4-right"
+        ],
+        "stairsOnly": false,
+        "phaseStart": 3,
+        "chapters": [
+          15,
+          16
+        ],
+        "source": "visual-v1/actors-props-png.js"
+      },
+      "wardrobeComparison": [
+        {
+          "pose": "idle",
+          "label": "Debout",
+          "early": "newt-idle-right",
+          "late": "newt-late-idle-right"
+        },
+        {
+          "pose": "walk1",
+          "label": "Marche · 1 sur 4",
+          "early": "newt-walk1-right",
+          "late": "newt-late-walk1-right"
+        },
+        {
+          "pose": "walk2",
+          "label": "Marche · 2 sur 4",
+          "early": "newt-walk2-right",
+          "late": "newt-late-walk2-right"
+        },
+        {
+          "pose": "walk3",
+          "label": "Marche · 3 sur 4",
+          "early": "newt-walk3-right",
+          "late": "newt-late-walk3-right"
+        },
+        {
+          "pose": "walk4",
+          "label": "Marche · 4 sur 4",
+          "early": "newt-walk4-right",
+          "late": "newt-late-walk4-right"
+        },
+        {
+          "pose": "crouch",
+          "label": "Accroupie",
+          "early": "newt-crouch-right",
+          "late": "newt-late-crouch-right"
+        },
+        {
+          "pose": "sneak1",
+          "label": "Pas accroupi · 1 sur 2",
+          "early": "newt-sneak1-right",
+          "late": "newt-late-sneak1-right"
+        },
+        {
+          "pose": "sneak2",
+          "label": "Pas accroupi · 2 sur 2",
+          "early": "newt-sneak2-right",
+          "late": "newt-late-sneak2-right"
+        }
+      ],
+      "crouchWalkCycles": [
+        {
+          "wardrobe": "early",
+          "frames": [
+            "newt-sneak1-right",
+            "newt-sneak2-right"
+          ]
+        },
+        {
+          "wardrobe": "late",
+          "frames": [
+            "newt-late-sneak1-right",
+            "newt-late-sneak2-right"
+          ]
+        }
+      ],
       "status": {
         "definition": "documented",
         "generation": "png_present",
@@ -1625,6 +1721,336 @@
           "fidelity": {
             "status": "supplied-sprite-adaptation",
             "note": "Seconde flexion de la jambe libre. La tenue de début de colonie exclut la phase tardive. Adaptation de la silhouette du projet. La continuité anatomique et les détails asymétriques restent à comparer."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        },
+        {
+          "id": "newt-late-idle-right",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-idle-right.png",
+          "sha256": "98f460744eddfbde69dcced86a6d878ebd3722950ad9700cbde99d981b071ebe",
+          "bytes": 1629159,
+          "pixels": {
+            "width": 1024,
+            "height": 1536
+          },
+          "alphaBounds": {
+            "x": 323,
+            "y": 21,
+            "w": 350,
+            "h": 1510
+          },
+          "anchor": {
+            "x": 498,
+            "y": 1531
+          },
+          "displayHeight": 76.29,
+          "pose": "idle",
+          "facing": 1,
+          "weapon": "none",
+          "state": "late",
+          "fidelity": {
+            "status": "supplied-sprite-adaptation",
+            "note": "Tenue de la chute. La bretelle flottante est une interprétation du tracé natif. Debout à l’arrêt. La continuité du visage, des appuis et du tissu reste à comparer."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        },
+        {
+          "id": "newt-late-walk1-right",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-walk1-right.png",
+          "sha256": "653b361026bafaeab47b04567178fd156309e77674f3c340b1802111c7bc0049",
+          "bytes": 2044207,
+          "pixels": {
+            "width": 1024,
+            "height": 1536
+          },
+          "alphaBounds": {
+            "x": 62,
+            "y": 28,
+            "w": 895,
+            "h": 1485
+          },
+          "anchor": {
+            "x": 473.3,
+            "y": 1513
+          },
+          "displayHeight": 74.5353,
+          "pose": "walk1",
+          "facing": 1,
+          "weapon": "none",
+          "state": "late",
+          "fidelity": {
+            "status": "supplied-sprite-adaptation",
+            "note": "Tenue de la chute. La bretelle flottante est une interprétation du tracé natif. Marche, appui 1 sur 4. La continuité du visage, des appuis et du tissu reste à comparer."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        },
+        {
+          "id": "newt-late-walk2-right",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-walk2-right.png",
+          "sha256": "15a4a7801997a1304c8540724f0f5eadb44092a66df20c2103122819e047d1da",
+          "bytes": 1733692,
+          "pixels": {
+            "width": 1024,
+            "height": 1536
+          },
+          "alphaBounds": {
+            "x": 216,
+            "y": 21,
+            "w": 506,
+            "h": 1497
+          },
+          "anchor": {
+            "x": 521.1,
+            "y": 1518
+          },
+          "displayHeight": 76.29,
+          "pose": "walk2",
+          "facing": 1,
+          "weapon": "none",
+          "state": "late",
+          "fidelity": {
+            "status": "supplied-sprite-adaptation",
+            "note": "Tenue de la chute. La bretelle flottante est une interprétation du tracé natif. Marche, appui 2 sur 4. La continuité du visage, des appuis et du tissu reste à comparer."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        },
+        {
+          "id": "newt-late-walk3-right",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-walk3-right.png",
+          "sha256": "dfe628281e99c3844afdb28bb30705ba2727e913d66f404c3a7017538cfe1ff8",
+          "bytes": 2053641,
+          "pixels": {
+            "width": 1024,
+            "height": 1536
+          },
+          "alphaBounds": {
+            "x": 23,
+            "y": 17,
+            "w": 969,
+            "h": 1500
+          },
+          "anchor": {
+            "x": 489.4,
+            "y": 1517
+          },
+          "displayHeight": 74.5353,
+          "pose": "walk3",
+          "facing": 1,
+          "weapon": "none",
+          "state": "late",
+          "fidelity": {
+            "status": "supplied-sprite-adaptation",
+            "note": "Tenue de la chute. La bretelle flottante est une interprétation du tracé natif. Marche, appui 3 sur 4. La continuité du visage, des appuis et du tissu reste à comparer."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        },
+        {
+          "id": "newt-late-walk4-right",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-walk4-right.png",
+          "sha256": "85436c7b4c4a5dfa21006a686a5cd48c9e822e5104000ec242ab82b71d22b100",
+          "bytes": 1648839,
+          "pixels": {
+            "width": 1024,
+            "height": 1536
+          },
+          "alphaBounds": {
+            "x": 274,
+            "y": 26,
+            "w": 441,
+            "h": 1482
+          },
+          "anchor": {
+            "x": 483,
+            "y": 1508
+          },
+          "displayHeight": 76.29,
+          "pose": "walk4",
+          "facing": 1,
+          "weapon": "none",
+          "state": "late",
+          "fidelity": {
+            "status": "supplied-sprite-adaptation",
+            "note": "Tenue de la chute. La bretelle flottante est une interprétation du tracé natif. Marche, appui 4 sur 4. La continuité du visage, des appuis et du tissu reste à comparer."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        },
+        {
+          "id": "newt-late-crouch-right",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-crouch-right.png",
+          "sha256": "2a0cce05f015052f55aaf276a0de06249d483932e51107fb304d7ec6bcd52475",
+          "bytes": 2343203,
+          "pixels": {
+            "width": 1024,
+            "height": 1536
+          },
+          "alphaBounds": {
+            "x": 153,
+            "y": 68,
+            "w": 726,
+            "h": 1447
+          },
+          "anchor": {
+            "x": 516,
+            "y": 1515
+          },
+          "displayHeight": 62.9943,
+          "pose": "crouch",
+          "facing": 1,
+          "weapon": "none",
+          "state": "late",
+          "fidelity": {
+            "status": "supplied-sprite-adaptation",
+            "note": "Tenue de la chute. La bretelle flottante est une interprétation du tracé natif. Accroupie à l’arrêt. La continuité du visage, des appuis et du tissu reste à comparer."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        },
+        {
+          "id": "newt-late-sneak1-right",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-sneak1-right.png",
+          "sha256": "2577ca8f29e8a1b6b8403c1ae6f6bb6e3b77c758436aee3f03b7b5ebc343e1c3",
+          "bytes": 2016864,
+          "pixels": {
+            "width": 1024,
+            "height": 1536
+          },
+          "alphaBounds": {
+            "x": 18,
+            "y": 261,
+            "w": 996,
+            "h": 1064
+          },
+          "anchor": {
+            "x": 487.1,
+            "y": 1325
+          },
+          "displayHeight": 62.9943,
+          "pose": "sneak1",
+          "facing": 1,
+          "weapon": "none",
+          "state": "late",
+          "fidelity": {
+            "status": "supplied-sprite-adaptation",
+            "note": "Tenue de la chute. La bretelle flottante est une interprétation du tracé natif. Premier appui en marche accroupie. La continuité du visage, des appuis et du tissu reste à comparer."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        },
+        {
+          "id": "newt-late-sneak2-right",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-sneak2-right.png",
+          "sha256": "4f30ef5bb8cc030006c2ec0fc9cbd5167390a17168d344e3186608c8676e83d4",
+          "bytes": 2194248,
+          "pixels": {
+            "width": 1024,
+            "height": 1536
+          },
+          "alphaBounds": {
+            "x": 11,
+            "y": 236,
+            "w": 1005,
+            "h": 1124
+          },
+          "anchor": {
+            "x": 397.6,
+            "y": 1360
+          },
+          "displayHeight": 62.9943,
+          "pose": "sneak2",
+          "facing": 1,
+          "weapon": "none",
+          "state": "late",
+          "fidelity": {
+            "status": "supplied-sprite-adaptation",
+            "note": "Tenue de la chute. La bretelle flottante est une interprétation du tracé natif. Second appui en marche accroupie. La continuité du visage, des appuis et du tissu reste à comparer."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        },
+        {
+          "id": "newt-sneak1-right",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-sneak1-right.png",
+          "sha256": "fdc5bc23a0a9044b85a24cd23b0ec4433b0dc1cf10a825700180915346c56928",
+          "bytes": 2030042,
+          "pixels": {
+            "width": 1024,
+            "height": 1536
+          },
+          "alphaBounds": {
+            "x": 12,
+            "y": 229,
+            "w": 994,
+            "h": 1124
+          },
+          "anchor": {
+            "x": 478.2,
+            "y": 1353
+          },
+          "displayHeight": 62.9943,
+          "pose": "sneak1",
+          "facing": 1,
+          "weapon": "none",
+          "state": "normal",
+          "fidelity": {
+            "status": "supplied-sprite-adaptation",
+            "note": "Tenue du début de colonie. Premier appui en marche accroupie. La continuité du visage, des appuis et du tissu reste à comparer."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        },
+        {
+          "id": "newt-sneak2-right",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-sneak2-right.png",
+          "sha256": "620058e8c2beb2d20cf69fac81e463bcfc27666888c677659405720282a29c7d",
+          "bytes": 2121690,
+          "pixels": {
+            "width": 1024,
+            "height": 1536
+          },
+          "alphaBounds": {
+            "x": 18,
+            "y": 209,
+            "w": 1004,
+            "h": 1174
+          },
+          "anchor": {
+            "x": 362.8,
+            "y": 1383
+          },
+          "displayHeight": 62.9943,
+          "pose": "sneak2",
+          "facing": 1,
+          "weapon": "none",
+          "state": "normal",
+          "fidelity": {
+            "status": "supplied-sprite-adaptation",
+            "note": "Tenue du début de colonie. Second appui en marche accroupie. La continuité du visage, des appuis et du tissu reste à comparer."
           },
           "validation": {
             "source": "file_sha256_and_png_dimensions_verified",
