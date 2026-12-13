@@ -231,9 +231,9 @@ function seatSleeve(cap) {
   return { ...cap, proximal: { ...cap.proximal, y: cap.proximal.y + inset } };
 }
 
-function assemble(name, template) {
+function assemble(measurements, template) {
   const parts = {};
-  for (const [path, bounds] of Object.entries(sheets[name].parts)) {
+  for (const [path, bounds] of Object.entries(measurements)) {
     const keys = path.split('.'), field = keys.pop();
     let target = parts, source = template;
     for (const key of keys) {
@@ -259,12 +259,15 @@ const shared = { collection: 'tantalus-pass11', cosmeticOnly: true, exact: false
   sourceWork: 'Tantalus Frontier', sourceCharacter: 'Echo9', provenance: 'tantalus-operator-ensemble' };
 const watchUpper = PLAYER_COSTUME_PARTS_V187['walter-board-upper'];
 const legTemplate = PLAYER_COSTUME_PARTS_V186['dark-descent-marine'];
+export function assembleEnsemblePass11(upper, lower) {
+  return freeze({ ...assemble(upper, watchUpper), ...assemble(lower, legTemplate) });
+}
 const legs = {}, torsos = new Map(), arms = new Map(), assets = [], items = [], presets = [];
 for (const ensemble of ensembles) {
   const { key, name, description } = ensemble;
   const slots = { helmet: null, mask: null, torso: null, arms: null, legs: itemId('legs', key), back: null };
   const lowerName = key + '-legs', lowerAsset = asset(lowerName);
-  const lower = assemble(lowerName, legTemplate);
+  const lower = assemble(sheets[lowerName].parts, legTemplate);
   legs[slots.legs] = { asset: lowerAsset, parts: lower.legs, partsLeft: lower.legsLeft };
   assets.push(lowerAsset);
   const labels = { legs: 'Pantalon et chaussures' };
@@ -278,7 +281,7 @@ for (const ensemble of ensembles) {
     slots.torso = itemId('torso', key);
     slots.arms = itemId('arms', key);
     const upperName = key + '-upper', upperAsset = asset(upperName);
-    const upper = assemble(upperName, watchUpper);
+    const upper = assemble(sheets[upperName].parts, watchUpper);
     assets.push(upperAsset);
     torsos.set(slots.torso, freeze({ asset: upperAsset, parts: upper.torso }));
     arms.set(slots.arms, freeze({ asset: upperAsset, parts: upper.arms }));

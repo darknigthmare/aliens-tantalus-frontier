@@ -1,5 +1,15 @@
 # Reprise technique et validation — Alien: Earth V12
 
+## Continuation PASS13 — 13 décembre 2026
+
+Le jeu contient 124 PNG et 28 modules JavaScript, pour 154 fichiers avec HTML et CSS. Les huit planches ajoutent 13 525 909 octets. Les PNG occupent ensemble 251 243 174 octets.
+
+Le module `src/alien-earth-cycles-pass13.js` décrit les rectangles source, points d’ancrage et échelles des 32 poses. Le moteur de rendu conserve la distance du dernier appui dans une table faible liée aux corps à l’écran. La pause et les changements de salle n’avancent pas les pas. Aucun nouvel état n’est sérialisé. Seule la hauteur affichée du bond varie. Les déplacements de jeu et interactions suivent les règles existantes.
+
+Le contrôle `python scripts/qa-earth-cycles-pass13-20261213.py URL DOSSIER` utilise l’URL locale du module. Les treize cas isolent distance, sens et minuterie. Le clignement est aussi observé sur l’horloge réelle. Deux cas supplémentaires contrôlent l’échec de chargement et la préférence système de mouvement réduit.
+
+Le parcours titre et retour du script d’intégration attend la lecture et la fin du transfert audio avant la navigation. Il conserve les erreurs de requêtes et les contrôles de sauvegarde. La version portable est testée sur un serveur local.
+
 ## Continuation PASS12 — 13 décembre 2026
 
 Le jeu reçoit huit PNG RGBA de 10 976 149 octets au total. Les 116 images occupent 237 717 265 octets. Le graphe d’exécution comprend 27 modules JavaScript. Le nouveau module `src/alien-earth-records-pass12.js` associe les bornes et les fiches aux images du registre. La sauvegarde ne reçoit aucun champ supplémentaire.

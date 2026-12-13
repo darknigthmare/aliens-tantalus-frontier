@@ -5146,6 +5146,967 @@
           "Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément."
         ]
       }
+    },
+    {
+      "file": "production/costume-otto-finch-study-v1.png",
+      "id": "prod-costume-otto-finch-study-v1",
+      "title": "Otto Finch — Le ciré de prospection",
+      "kind": "costume_study",
+      "targets": [
+        {
+          "recordId": "rop:personnages:otto-finch",
+          "role": "context"
+        }
+      ],
+      "sourceIds": [
+        "R5"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "R5",
+          "claim": "La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes."
+        }
+      ],
+      "interpretations": [
+        "Le ciré jaune tombe au-dessus du genou. Une sacoche brune en bandoulière et des bottes à semelle ocre évoquent les sorties sous la pluie."
+      ],
+      "chronology": "Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.",
+      "bytes": 2676237,
+      "sha256": "a8220c06e4c812a4389388cd5b3a94742bcd2a7a82bae879dcc1e64e0a936a79",
+      "pixels": {
+        "width": 1024,
+        "height": 1536
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "An original theatrical costume design plate for a lived-in industrial mining colony of 2179, drawn by a 1970s costume illustrator. A weather-beaten prospecting outfit on a broad shouldered stocky adult mannequin. Mustard-yellow oiled canvas thigh-length rain cape with a straight cut and a furled hood, graphite work trousers, long gumboots with ochre soles and a small brown leather survey satchel. One front three-quarter full length upright tailor's mannequin, still, with a blank unpainted smooth charcoal featureless head, fully dressed from head to toe. No human face or visible skin. Arms relaxed at sides, body slightly turned left, feet apart. Carefully rendered gouache and graphite on a single unmarked aged ivory paper background. Subtle woven cloth texture, refined hems, seams, tailoring, practical construction, brass details and slight work wear. Slim portrait format with clear margin above and below the figure. Small ground shadow. No other objects outside the mannequin, no secondary view. No labels, logos, visible writing, text, numbers, flags, badges of rank, weapons, ammunition, armor or combat equipment. Original workwear design, no film imagery.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/visual-v1/bible/EDITORIAL_NOTES.json",
+          "sha256": "11ec53b29cf8bdec71af9758a0f8ca64e88f6c00fcd8cd02872c02c9f692c2ca",
+          "recordId": "rop:personnages:otto-finch"
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "costume-otto-finch-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire."
+        ]
+      }
+    },
+    {
+      "file": "production/costume-curtis-finch-study-v1.png",
+      "id": "prod-costume-curtis-finch-study-v1",
+      "title": "Curtis Finch — Salopette et casque de terrain",
+      "kind": "costume_study",
+      "targets": [
+        {
+          "recordId": "rop:personnages:curtis-finch",
+          "role": "context"
+        }
+      ],
+      "sourceIds": [
+        "R5"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "R5",
+          "claim": "La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes."
+        }
+      ],
+      "interpretations": [
+        "Le plastron vert à poches contraste avec le pull côtelé couleur rouille. La loupe du casque et les gants clairs distinguent cette proposition de celle d’Otto."
+      ],
+      "chronology": "Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.",
+      "bytes": 2680846,
+      "sha256": "09a5b858de020bef1f3c33bdbe3b6f0196bd679397adc11f3d55971177120a61",
+      "pixels": {
+        "width": 1024,
+        "height": 1536
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "An original theatrical costume design plate for a lived-in industrial mining colony of 2179, drawn by a 1970s costume illustrator. A lean adult geological survey worker mannequin. Dark pine-green bib overalls over a copper padded long-sleeve sweater. Pouches for mineral samples on the bib. White stitched work gloves. Short green hardhat with a small clipped loupe. Sturdy steel toe shoes. One front three-quarter full length upright tailor's mannequin, still, with a blank unpainted smooth charcoal featureless head, fully dressed from head to toe. No human face or visible skin. Arms relaxed at sides, body slightly turned left, feet apart. Carefully rendered gouache and graphite on a single unmarked aged ivory paper background. Subtle woven cloth texture, refined hems, seams, tailoring, practical construction, brass details and slight work wear. Slim portrait format with clear margin above and below the figure. Small ground shadow. No other objects outside the mannequin, no secondary view. No labels, logos, visible writing, text, numbers, flags, badges of rank, weapons, ammunition, armor or combat equipment. Original workwear design, no film imagery.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/visual-v1/bible/EDITORIAL_NOTES.json",
+          "sha256": "11ec53b29cf8bdec71af9758a0f8ca64e88f6c00fcd8cd02872c02c9f692c2ca",
+          "recordId": "rop:personnages:curtis-finch"
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "costume-curtis-finch-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire."
+        ]
+      }
+    },
+    {
+      "file": "production/costume-coughlin-study-v1.png",
+      "id": "prod-costume-coughlin-study-v1",
+      "title": "Sergent Coughlin — La veste courte",
+      "kind": "costume_study",
+      "targets": [
+        {
+          "recordId": "rop:personnages:coughlin",
+          "role": "context"
+        }
+      ],
+      "sourceIds": [
+        "R5"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "R5",
+          "claim": "La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes."
+        }
+      ],
+      "interpretations": [
+        "Le mannequin trapu porte une veste vert bouteille serrée à la taille. Le pantalon ample se resserre au-dessus des bottines."
+      ],
+      "chronology": "Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.",
+      "bytes": 2807112,
+      "sha256": "908f13916a834d9dae0066add26c02fc7b637bba8e1fc4605e6959a94799da34",
+      "pixels": {
+        "width": 1024,
+        "height": 1536
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "An original theatrical costume design plate for a lived-in industrial mining colony of 2179, drawn by a 1970s costume illustrator. A short, sturdy, heavyset adult outpost maintenance supervisor mannequin. Bottle green waist-length jacket with squared shoulders and dark brown elbow patches over a cream thermal shirt, wide straight trousers bloused into brown boots. Plain small round cap. One front three-quarter full length upright tailor's mannequin, still, with a blank unpainted smooth charcoal featureless head, fully dressed from head to toe. No human face or visible skin. Arms relaxed at sides, body slightly turned left, feet apart. Carefully rendered gouache and graphite on a single unmarked aged ivory paper background. Subtle woven cloth texture, refined hems, seams, tailoring, practical construction, brass details and slight work wear. Slim portrait format with clear margin above and below the figure. Small ground shadow. No other objects outside the mannequin, no secondary view. No labels, logos, visible writing, text, numbers, flags, badges of rank, weapons, ammunition, armor or combat equipment. Original workwear design, no film imagery.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/visual-v1/bible/EDITORIAL_NOTES.json",
+          "sha256": "11ec53b29cf8bdec71af9758a0f8ca64e88f6c00fcd8cd02872c02c9f692c2ca",
+          "recordId": "rop:personnages:coughlin"
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "costume-coughlin-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire."
+        ]
+      }
+    },
+    {
+      "file": "production/costume-stamovich-study-v1.png",
+      "id": "prod-costume-stamovich-study-v1",
+      "title": "Soldat Stamovich — La chemise bicolore",
+      "kind": "costume_study",
+      "targets": [
+        {
+          "recordId": "rop:personnages:stamovich",
+          "role": "context"
+        }
+      ],
+      "sourceIds": [
+        "R5"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "R5",
+          "claim": "La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes."
+        }
+      ],
+      "interpretations": [
+        "Sur la silhouette élancée, les manches vertes prolongent les épaules grises. Le pantalon se termine par un revers court sur la chaussure noire."
+      ],
+      "chronology": "Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.",
+      "bytes": 2581479,
+      "sha256": "3e094142bb83ade8457e2d9ea6e81bb2ced4c42975dfe7ba7a0d7d01c13b74c8",
+      "pixels": {
+        "width": 1024,
+        "height": 1536
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "An original theatrical costume design plate for a lived-in industrial mining colony of 2179, drawn by a 1970s costume illustrator. A tall slender adult mannequin showing a service uniform. Cool pale grey duty shirt with twin pockets and contrasting dark green long sleeves, high-waisted straight olive work trousers with turn-ups, grey cap and lace-up black shoes. One front three-quarter full length upright tailor's mannequin, still, with a blank unpainted smooth charcoal featureless head, fully dressed from head to toe. No human face or visible skin. Arms relaxed at sides, body slightly turned left, feet apart. Carefully rendered gouache and graphite on a single unmarked aged ivory paper background. Subtle woven cloth texture, refined hems, seams, tailoring, practical construction, brass details and slight work wear. Slim portrait format with clear margin above and below the figure. Small ground shadow. No other objects outside the mannequin, no secondary view. No labels, logos, visible writing, text, numbers, flags, badges of rank, weapons, ammunition, armor or combat equipment. Original workwear design, no film imagery.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/visual-v1/bible/EDITORIAL_NOTES.json",
+          "sha256": "11ec53b29cf8bdec71af9758a0f8ca64e88f6c00fcd8cd02872c02c9f692c2ca",
+          "recordId": "rop:personnages:stamovich"
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "costume-stamovich-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire."
+        ]
+      }
+    },
+    {
+      "file": "production/costume-marvin-draper-study-v1.png",
+      "id": "prod-costume-marvin-draper-study-v1",
+      "title": "Sergent Marvin Draper — Le col roulé ocre",
+      "kind": "costume_study",
+      "targets": [
+        {
+          "recordId": "rop:personnages:marvin-draper",
+          "role": "context"
+        }
+      ],
+      "sourceIds": [
+        "R5"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "R5",
+          "claim": "La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes."
+        }
+      ],
+      "interpretations": [
+        "Une veste ouverte laisse voir le col ocre. La casquette pliée glissée sous la patte d’épaule et le pli du pantalon donnent une allure soignée."
+      ],
+      "chronology": "Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.",
+      "bytes": 2715691,
+      "sha256": "6229729b9166102ca1ff05443b58a305cea1c50dcb477f1856d3502c7c5bdf5a",
+      "pixels": {
+        "width": 1024,
+        "height": 1536
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "An original theatrical costume design plate for a lived-in industrial mining colony of 2179, drawn by a 1970s costume illustrator. An adult watch supervisor mannequin. Olive heavy twill collared jacket with dark green epaulets unbuttoned over an ochre turtleneck. Neatly creased graphite pants. Polished black working boots, folded olive cap tucked under the left shoulder strap. One front three-quarter full length upright tailor's mannequin, still, with a blank unpainted smooth charcoal featureless head, fully dressed from head to toe. No human face or visible skin. Arms relaxed at sides, body slightly turned left, feet apart. Carefully rendered gouache and graphite on a single unmarked aged ivory paper background. Subtle woven cloth texture, refined hems, seams, tailoring, practical construction, brass details and slight work wear. Slim portrait format with clear margin above and below the figure. Small ground shadow. No other objects outside the mannequin, no secondary view. No labels, logos, visible writing, text, numbers, flags, badges of rank, weapons, ammunition, armor or combat equipment. Original workwear design, no film imagery.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/visual-v1/bible/EDITORIAL_NOTES.json",
+          "sha256": "11ec53b29cf8bdec71af9758a0f8ca64e88f6c00fcd8cd02872c02c9f692c2ca",
+          "recordId": "rop:personnages:marvin-draper"
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "costume-marvin-draper-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire."
+        ]
+      }
+    },
+    {
+      "file": "production/costume-yousseff-study-v1.png",
+      "id": "prod-costume-yousseff-study-v1",
+      "title": "Yousseff — La combinaison de service",
+      "kind": "costume_study",
+      "targets": [
+        {
+          "recordId": "rop:personnages:yousseff",
+          "role": "context"
+        }
+      ],
+      "sourceIds": [
+        "R5"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "R5",
+          "claim": "La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes."
+        }
+      ],
+      "interpretations": [
+        "Les manches retroussées laissent voir le tricot clair. Un foulard bleu au col et des chaussures de toile ivoire éclaircissent la silhouette vert sauge."
+      ],
+      "chronology": "Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.",
+      "bytes": 2769206,
+      "sha256": "c588cbd14bd07e9496612bc995515047fdb6cf80d9ed2f79a9062b82ede7dc68",
+      "pixels": {
+        "width": 1024,
+        "height": 1536
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "An original theatrical costume design plate for a lived-in industrial mining colony of 2179, drawn by a 1970s costume illustrator. An adult outpost service worker mannequin in a fine sage-green zip-front utility jumpsuit with contrasting darker trousers, elbow-length rolled sleeves over ivory thermal undershirt, simple brown web belt, deep blue scarf tucked into the collar, light-colored work boots. One front three-quarter full length upright tailor's mannequin, still, with a blank unpainted smooth charcoal featureless head, fully dressed from head to toe. No human face or visible skin. Arms relaxed at sides, body slightly turned left, feet apart. Carefully rendered gouache and graphite on a single unmarked aged ivory paper background. Subtle woven cloth texture, refined hems, seams, tailoring, practical construction, brass details and slight work wear. Slim portrait format with clear margin above and below the figure. Small ground shadow. No other objects outside the mannequin, no secondary view. No labels, logos, visible writing, text, numbers, flags, badges of rank, weapons, ammunition, armor or combat equipment. Original workwear design, no film imagery.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/visual-v1/bible/EDITORIAL_NOTES.json",
+          "sha256": "11ec53b29cf8bdec71af9758a0f8ca64e88f6c00fcd8cd02872c02c9f692c2ca",
+          "recordId": "rop:personnages:yousseff"
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "costume-yousseff-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire."
+        ]
+      }
+    },
+    {
+      "file": "production/costume-reese-study-v1.png",
+      "id": "prod-costume-reese-study-v1",
+      "title": "Dr Reese — La blouse ivoire",
+      "kind": "costume_study",
+      "targets": [
+        {
+          "recordId": "rop:personnages:reese",
+          "role": "context"
+        }
+      ],
+      "sourceIds": [
+        "R5"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "R5",
+          "claim": "La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes."
+        }
+      ],
+      "interpretations": [
+        "Une blouse longue à boutonnage décentré couvre le pantalon gris. Deux crayons signalent la poche de poitrine."
+      ],
+      "chronology": "Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.",
+      "bytes": 2650605,
+      "sha256": "b5a082d4414077a704ab3a0a32b47f60a2e788bc30c33447bf65b9e53af7fe23",
+      "pixels": {
+        "width": 1024,
+        "height": 1536
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "An original theatrical costume design plate for a lived-in industrial mining colony of 2179, drawn by a 1970s costume illustrator. An adult scientific research staff mannequin. Long ivory laboratory smock buttoned asymmetrically, grey trousers, cocoa dress shoes, a blank copper name badge and two pencils above the breast pocket, clear round spectacles perched on the collar. One front three-quarter full length upright tailor's mannequin, still, with a blank unpainted smooth charcoal featureless head, fully dressed from head to toe. No human face or visible skin. Arms relaxed at sides, body slightly turned left, feet apart. Carefully rendered gouache and graphite on a single unmarked aged ivory paper background. Subtle woven cloth texture, refined hems, seams, tailoring, practical construction, brass details and slight work wear. Slim portrait format with clear margin above and below the figure. Small ground shadow. No other objects outside the mannequin, no secondary view. No labels, logos, visible writing, text, numbers, flags, badges of rank, weapons, ammunition, armor or combat equipment. Original workwear design, no film imagery.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/visual-v1/bible/EDITORIAL_NOTES.json",
+          "sha256": "11ec53b29cf8bdec71af9758a0f8ca64e88f6c00fcd8cd02872c02c9f692c2ca",
+          "recordId": "rop:personnages:reese"
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "costume-reese-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire."
+        ]
+      }
+    },
+    {
+      "file": "production/costume-hidalgo-study-v1.png",
+      "id": "prod-costume-hidalgo-study-v1",
+      "title": "Dr Hidalgo — Le manteau de travail bleu",
+      "kind": "costume_study",
+      "targets": [
+        {
+          "recordId": "rop:personnages:hidalgo",
+          "role": "context"
+        }
+      ],
+      "sourceIds": [
+        "R5"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "R5",
+          "claim": "La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes."
+        }
+      ],
+      "interpretations": [
+        "Le manteau bleu usé reste ouvert sur un pull moutarde et un pantalon clair. Les lunettes accrochées à la poche permettent de distinguer la silhouette de celle de Reese."
+      ],
+      "chronology": "Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.",
+      "bytes": 2741764,
+      "sha256": "6e6d026fb0bff652831e5b0640d20ff75fd0d72eaf43166b2be0c7a8da187e31",
+      "pixels": {
+        "width": 1024,
+        "height": 1536
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "An original theatrical costume design plate for a lived-in industrial mining colony of 2179, drawn by a 1970s costume illustrator. An adult research engineer mannequin. Calf-length open dust-blue work coat with navy piping over an ochre rollneck sweater. Cream high waist trousers, charcoal shoes. A pair of bulky inspection glasses tucked into a side pocket. One front three-quarter full length upright tailor's mannequin, still, with a blank unpainted smooth charcoal featureless head, fully dressed from head to toe. No human face or visible skin. Arms relaxed at sides, body slightly turned left, feet apart. Carefully rendered gouache and graphite on a single unmarked aged ivory paper background. Subtle woven cloth texture, refined hems, seams, tailoring, practical construction, brass details and slight work wear. Slim portrait format with clear margin above and below the figure. Small ground shadow. No other objects outside the mannequin, no secondary view. No labels, logos, visible writing, text, numbers, flags, badges of rank, weapons, ammunition, armor or combat equipment. Original workwear design, no film imagery.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/visual-v1/bible/EDITORIAL_NOTES.json",
+          "sha256": "11ec53b29cf8bdec71af9758a0f8ca64e88f6c00fcd8cd02872c02c9f692c2ca",
+          "recordId": "rop:personnages:hidalgo"
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "costume-hidalgo-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire."
+        ]
+      }
+    },
+    {
+      "file": "production/costume-monet-study-v1.png",
+      "id": "prod-costume-monet-study-v1",
+      "title": "Samantha Monet — Une tenue civile",
+      "kind": "costume_study",
+      "targets": [
+        {
+          "recordId": "rop:personnages:monet",
+          "role": "context"
+        }
+      ],
+      "sourceIds": [
+        "R1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "R1",
+          "claim": "Le registre du projet mentionne cette identité. L’extrait associé ne fournit pas une référence graphique complète."
+        }
+      ],
+      "interpretations": [
+        "Gilet matelassé brique, pull à grosses mailles et pantalon de denim indigo. La sacoche et les bottines en cuir reprennent les tons chauds du gilet."
+      ],
+      "chronology": "Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.",
+      "bytes": 2755340,
+      "sha256": "eb9b5b76535d8521b404e49933fb808ed836a1c22233a00e9561c188d943d4d4",
+      "pixels": {
+        "width": 1024,
+        "height": 1536
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "An original theatrical costume design plate for a lived-in industrial mining colony of 2179, drawn by a 1970s costume illustrator. An adult deep space colony resident mannequin in a brick-red quilted vest over an oatmeal knit sweater. Heavy denim work trousers in dark indigo. Cuffed suede boots and one canvas shoulder bag in warm brown. One front three-quarter full length upright tailor's mannequin, still, with a blank unpainted smooth charcoal featureless head, fully dressed from head to toe. No human face or visible skin. Arms relaxed at sides, body slightly turned left, feet apart. Carefully rendered gouache and graphite on a single unmarked aged ivory paper background. Subtle woven cloth texture, refined hems, seams, tailoring, practical construction, brass details and slight work wear. Slim portrait format with clear margin above and below the figure. Small ground shadow. No other objects outside the mannequin, no secondary view. No labels, logos, visible writing, text, numbers, flags, badges of rank, weapons, ammunition, armor or combat equipment. Original workwear design, no film imagery.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/visual-v1/bible/EDITORIAL_NOTES.json",
+          "sha256": "11ec53b29cf8bdec71af9758a0f8ca64e88f6c00fcd8cd02872c02c9f692c2ca",
+          "recordId": "rop:personnages:monet"
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "costume-monet-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire."
+        ]
+      }
+    },
+    {
+      "file": "production/costume-tressa-study-v1.png",
+      "id": "prod-costume-tressa-study-v1",
+      "title": "Tressa — La tenue de descente",
+      "kind": "costume_study",
+      "targets": [
+        {
+          "recordId": "rop:personnages:tressa",
+          "role": "context"
+        }
+      ],
+      "sourceIds": [
+        "R1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "R1",
+          "claim": "La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes."
+        }
+      ],
+      "interpretations": [
+        "Un harnais en toile claire traverse la combinaison orange. Les renforts aux genoux, les bottes bleues et le casque à micro proposent une lecture immédiate du poste de pilotage."
+      ],
+      "chronology": "Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.",
+      "bytes": 2685398,
+      "sha256": "6f7e442ef0063a2e51b3dbc25c9f8ab29949e0f3cd2bb480a3d567ce9d626dca",
+      "pixels": {
+        "width": 1024,
+        "height": 1536
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "An original theatrical costume design plate for a lived-in industrial mining colony of 2179, drawn by a 1970s costume illustrator. An adult landing craft civilian pilot mannequin. Orange flight coveralls with blue-grey ribbed reinforcement at knees, wide pale nylon shoulder straps, white flight gloves, padded navy boots. Slim civilian radio headset over its head with boom microphone. One front three-quarter full length upright tailor's mannequin, still, with a blank unpainted smooth charcoal featureless head, fully dressed from head to toe. No human face or visible skin. Arms relaxed at sides, body slightly turned left, feet apart. Carefully rendered gouache and graphite on a single unmarked aged ivory paper background. Subtle woven cloth texture, refined hems, seams, tailoring, practical construction, brass details and slight work wear. Slim portrait format with clear margin above and below the figure. Small ground shadow. No other objects outside the mannequin, no secondary view. No labels, logos, visible writing, text, numbers, flags, badges of rank, weapons, ammunition, armor or combat equipment. Original workwear design, no film imagery.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/visual-v1/bible/EDITORIAL_NOTES.json",
+          "sha256": "11ec53b29cf8bdec71af9758a0f8ca64e88f6c00fcd8cd02872c02c9f692c2ca",
+          "recordId": "rop:personnages:tressa"
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "costume-tressa-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire."
+        ]
+      }
+    },
+    {
+      "file": "production/costume-jernigan-study-v1.png",
+      "id": "prod-costume-jernigan-study-v1",
+      "title": "Jernigan — Empiècements orange",
+      "kind": "costume_study",
+      "targets": [
+        {
+          "recordId": "rop:personnages:jernigan",
+          "role": "context"
+        }
+      ],
+      "sourceIds": [
+        "R1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "R1",
+          "claim": "La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes."
+        }
+      ],
+      "interpretations": [
+        "Sur le scaphandre ivoire, les épaules orange, les moufles brunes et la visière ambrée permettent de distinguer le premier membre de l’équipe de récupération."
+      ],
+      "chronology": "Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.",
+      "bytes": 2786237,
+      "sha256": "a84e24b416fa847ec899978054094410e570fb4394d0b3f03f4b03678b9c1bf1",
+      "pixels": {
+        "width": 1024,
+        "height": 1536
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "An original theatrical costume design plate for a lived-in industrial mining colony of 2179, drawn by a 1970s costume illustrator. An adult salvage deck worker mannequin displaying an ivory vacuum work suit in matte white fabric with bright burnt orange shoulder panels, chunky cuff rings, brown mitts and large round closed smoked glass pressure helmet. Compact squarish air pack. One front three-quarter full length upright tailor's mannequin, still, with a blank unpainted smooth charcoal featureless head, fully dressed from head to toe. No human face or visible skin. Arms relaxed at sides, body slightly turned left, feet apart. Carefully rendered gouache and graphite on a single unmarked aged ivory paper background. Subtle woven cloth texture, refined hems, seams, tailoring, practical construction, brass details and slight work wear. Slim portrait format with clear margin above and below the figure. Small ground shadow. No other objects outside the mannequin, no secondary view. No labels, logos, visible writing, text, numbers, flags, badges of rank, weapons, ammunition, armor or combat equipment. Original workwear design, no film imagery.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/visual-v1/bible/EDITORIAL_NOTES.json",
+          "sha256": "11ec53b29cf8bdec71af9758a0f8ca64e88f6c00fcd8cd02872c02c9f692c2ca",
+          "recordId": "rop:personnages:jernigan"
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "costume-jernigan-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire."
+        ]
+      }
+    },
+    {
+      "file": "production/costume-landers-study-v1.png",
+      "id": "prod-costume-landers-study-v1",
+      "title": "Landers — Le plastron bleu",
+      "kind": "costume_study",
+      "targets": [
+        {
+          "recordId": "rop:personnages:landers",
+          "role": "context"
+        }
+      ],
+      "sourceIds": [
+        "R1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "R1",
+          "claim": "La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes."
+        }
+      ],
+      "interpretations": [
+        "Les gants bleus reprennent la couleur du plastron et des guêtres. Une poche de toile latérale accompagne le vêtement de récupération."
+      ],
+      "chronology": "Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.",
+      "bytes": 2673554,
+      "sha256": "9b45b48e267029f340b2151bb1c6c037faeac723c66ba695c8f6fc4867f33b6e",
+      "pixels": {
+        "width": 1024,
+        "height": 1536
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "An original theatrical costume design plate for a lived-in industrial mining colony of 2179, drawn by a 1970s costume illustrator. An adult civilian orbital rescue worker mannequin. Ivory vacuum work suit with a broad petrol-blue chest patch, matching shin guards and a pair of blue gloves. Spherical helmet with closed smoky grey visor and two raised round ear disks. Large grey boots and one bulky canvas sample pouch. One front three-quarter full length upright tailor's mannequin, still, with a blank unpainted smooth charcoal featureless head, fully dressed from head to toe. No human face or visible skin. Arms relaxed at sides, body slightly turned left, feet apart. Carefully rendered gouache and graphite on a single unmarked aged ivory paper background. Subtle woven cloth texture, refined hems, seams, tailoring, practical construction, brass details and slight work wear. Slim portrait format with clear margin above and below the figure. Small ground shadow. No other objects outside the mannequin, no secondary view. No labels, logos, visible writing, text, numbers, flags, badges of rank, weapons, ammunition, armor or combat equipment. Original workwear design, no film imagery.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/visual-v1/bible/EDITORIAL_NOTES.json",
+          "sha256": "11ec53b29cf8bdec71af9758a0f8ca64e88f6c00fcd8cd02872c02c9f692c2ca",
+          "recordId": "rop:personnages:landers"
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "costume-landers-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire."
+        ]
+      }
+    },
+    {
+      "file": "production/costume-fleet-study-v1.png",
+      "id": "prod-costume-fleet-study-v1",
+      "title": "Fleet — Les brassards jaunes",
+      "kind": "costume_study",
+      "targets": [
+        {
+          "recordId": "rop:personnages:fleet",
+          "role": "context"
+        }
+      ],
+      "sourceIds": [
+        "R1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "R1",
+          "claim": "La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes."
+        }
+      ],
+      "interpretations": [
+        "Des rayures jaunes sur les manches reprennent le jaune des épaules. Une lampe domine la visière et les renforts gris signalent les articulations."
+      ],
+      "chronology": "Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.",
+      "bytes": 2738461,
+      "sha256": "bdd70865f0c19dcbd093368c63068f8d9d133d365aa3b8c23525757577a0d67f",
+      "pixels": {
+        "width": 1024,
+        "height": 1536
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "An original theatrical costume design plate for a lived-in industrial mining colony of 2179, drawn by a 1970s costume illustrator. An adult civilian rescue crew mannequin in a worn ivory EVA recovery suit with two wide yellow bands across the sleeves, amber fabric yoke, articulated dark grey elbows and knees, ivory boots, an oval closed dark faceplate and an inspection lamp above the forehead. One front three-quarter full length upright tailor's mannequin, still, with a blank unpainted smooth charcoal featureless head, fully dressed from head to toe. No human face or visible skin. Arms relaxed at sides, body slightly turned left, feet apart. Carefully rendered gouache and graphite on a single unmarked aged ivory paper background. Subtle woven cloth texture, refined hems, seams, tailoring, practical construction, brass details and slight work wear. Slim portrait format with clear margin above and below the figure. Small ground shadow. No other objects outside the mannequin, no secondary view. No labels, logos, visible writing, text, numbers, flags, badges of rank, weapons, ammunition, armor or combat equipment. Original workwear design, no film imagery.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/visual-v1/bible/EDITORIAL_NOTES.json",
+          "sha256": "11ec53b29cf8bdec71af9758a0f8ca64e88f6c00fcd8cd02872c02c9f692c2ca",
+          "recordId": "rop:personnages:fleet"
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "costume-fleet-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire."
+        ]
+      }
+    },
+    {
+      "file": "production/costume-moore-study-v1.png",
+      "id": "prod-costume-moore-study-v1",
+      "title": "Moore — La veste du quart",
+      "kind": "costume_study",
+      "targets": [
+        {
+          "recordId": "rop:personnages:moore",
+          "role": "context"
+        }
+      ],
+      "sourceIds": [
+        "R1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "R1",
+          "claim": "La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes."
+        }
+      ],
+      "interpretations": [
+        "Le blouson court en cuir usé laisse voir les poignets rayés de la combinaison marine. Un casque audio repose autour du cou."
+      ],
+      "chronology": "Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.",
+      "bytes": 2717013,
+      "sha256": "b36c30f6cd135a02e452a78ddfb0aa12de88953b48e516678b80286db8a43254",
+      "pixels": {
+        "width": 1024,
+        "height": 1536
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "image_gen",
+        "createdOn": "2026-12-13",
+        "prompt": "An original theatrical costume design plate for a lived-in industrial mining colony of 2179, drawn by a 1970s costume illustrator. An adult civilian tugboat bridge operator mannequin. Navy zip-front flight suit with yellow striped cuffs and one yellow pen pocket on the left arm. Waist-length worn tan leather aviator jacket. Espresso brown shoes, a pair of wired headphones rests around the collar. One front three-quarter full length upright tailor's mannequin, still, with a blank unpainted smooth charcoal featureless head, fully dressed from head to toe. No human face or visible skin. Arms relaxed at sides, body slightly turned left, feet apart. Carefully rendered gouache and graphite on a single unmarked aged ivory paper background. Subtle woven cloth texture, refined hems, seams, tailoring, practical construction, brass details and slight work wear. Slim portrait format with clear margin above and below the figure. Small ground shadow. No other objects outside the mannequin, no secondary view. No labels, logos, visible writing, text, numbers, flags, badges of rank, weapons, ammunition, armor or combat equipment. Original workwear design, no film imagery.",
+        "referenceUrls": [],
+        "projectSource": {
+          "path": "dlc/fleuve-de-la-douleur/visual-v1/bible/EDITORIAL_NOTES.json",
+          "sha256": "11ec53b29cf8bdec71af9758a0f8ca64e88f6c00fcd8cd02872c02c9f692c2ca",
+          "recordId": "rop:personnages:moore"
+        },
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none",
+        "transparentBackgroundRequested": false,
+        "attempt": "costume-moore-study-v1",
+        "history": []
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire."
+        ]
+      }
+    },
+    {
+      "file": "production/reference-ripley-v115.png",
+      "id": "prod-reference-ripley-v115",
+      "title": "Ripley — audience à Gateway · référence de projet V115",
+      "kind": "character_study",
+      "targets": [
+        {
+          "recordId": "rop:personnages:ripley",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "R1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "R1",
+          "claim": "Le récit situe cette identité à Gateway. La tenue représentée provient de la collection visuelle Aliens 1986 du projet."
+        }
+      ],
+      "interpretations": [
+        "La chemise claire et le pantalon taille haute correspondent à l’audience de Gateway dans la collection V115. La couchette et l’hôpital demandent chacun une tenue différente."
+      ],
+      "chronology": "Référence comparative du projet Aliens 1986. Son emploi dans la séquence du roman reste à vérifier.",
+      "bytes": 1492531,
+      "sha256": "9e2c1ff85cdd98d5417749b4d2e796e5085f6b4751ab2d36feb4d4e23ec2e9af",
+      "pixels": {
+        "width": 1024,
+        "height": 1536
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "built-in-imagegen",
+        "createdOn": "2026-11-25",
+        "prompt": "Edit the Ellen Ripley character sprite in image 1 into her ALIENS (1986) GATEWAY INQUIRY costume using the actual film still in image 2 for clothing. Remove bomber and action equipment. Off-white long-sleeved shirt with raised open collar and sleeves rolled to forearms, blue-grey high-waisted tailored trousers with dark slim belt, plain muted shoes. Dark brown curly hair a little longer and fuller at nape than her rescue haircut, serious composed expression. Hands empty relaxed at sides, upright neutral stance. No military armor, gun, harness, badge invention or hospital gown. Preserve a consistent matte realistically painted 2D sprite finish, anatomically normal human proportions, same facial identity as the generated base, soft neutral light, RIGHT-facing side view with a small three-quarter reveal of face and torso. One complete person head to both soles, adult scale, safe 8 percent margin on every side, actual transparent alpha outside the silhouette and between limbs. No environment, floor, shadow, vignette, reference photo border or title.",
+        "referenceUrls": [
+          "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg9_kTGWtZJNk-PVLdnaFuGrLVIiacbn3-mXDrFzaaLYzmIegIkeYEoTAT1z6QVXkRaANbIYANNMYwedN_AfkWu5R-jgeZkzq8m6J9HFmZSR0C9WHwkQ24otQ_jraNWPPb5FgsbOeBSFRs/s640/aliensripleyshirt.jpg",
+          "https://hellotailor.blogspot.com/2012/03/aliens-james-cameron-says-put-gun-on-it.html"
+        ],
+        "projectSource": {
+          "path": "assets/dlc/aliens-1986/v115/variants/ripley-gateway.png",
+          "sha256": "9e2c1ff85cdd98d5417749b4d2e796e5085f6b4751ab2d36feb4d4e23ec2e9af",
+          "id": "ripley-gateway",
+          "manifest": "docs/development/aliens-1986-sprites-v115/manifest.json",
+          "revision": 1
+        },
+        "reusedOn": "2026-12-13",
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none"
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Cette copie conserve les octets du visuel V115. La comparaison concerne le sujet représenté, sans attestation de scène ni nouvelle intégration en jeu."
+        ]
+      }
+    },
+    {
+      "file": "production/reference-burke-v115.png",
+      "id": "prod-reference-burke-v115",
+      "title": "Burke — gilet et chemise de terrain · référence de projet V115",
+      "kind": "character_study",
+      "targets": [
+        {
+          "recordId": "rop:personnages:burke",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "R1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "R1",
+          "claim": "Le récit situe cette identité à Gateway. La tenue représentée provient de la collection visuelle Aliens 1986 du projet."
+        }
+      ],
+      "interpretations": [
+        "La chemise à carreaux et le gilet beige appartiennent à la tenue de terrain V115. La tenue de visite à Gateway reste à documenter séparément."
+      ],
+      "chronology": "Référence comparative du projet Aliens 1986. Son emploi dans la séquence du roman reste à vérifier.",
+      "bytes": 1592804,
+      "sha256": "ace8149a7ea4fa0eb0bea083f5e32f9799c3dce87f70ee5a7612b5811ca701d8",
+      "pixels": {
+        "width": 1024,
+        "height": 1536
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "built-in-imagegen",
+        "createdOn": "2026-11-25",
+        "prompt": "Edit image 1 only, preserving Paul Reiser's Carter Burke face, full-body pose, proportions and right-facing orientation. Image 2 contains film photos for costume reference only. Replace the generic brown jacket outfit with his EXACT LV426 field outfit shown upper LEFT of reference: tan/beige sleeveless cloth vest, BLUE AND WHITE PLAID shirt with sleeves rolled up to elbows, muted blue trousers, black web belt with black side-release buckle, dark practical shoes, metal wristwatch. Do NOT use the suit and tie from the upper-right photo. Keep the sprite high-detail matte and realistic. Remove all surrounding halo/haze/background pixels; genuine clean transparent alpha outside the figure and between limbs, no floor/shadow/gradient. No reference page, no text captions. Exactly one full character, unchanged framing.",
+        "referenceUrls": [
+          "https://spotterup.com/wp-content/uploads/2017/06/alienscosplayguide.pdf"
+        ],
+        "projectSource": {
+          "path": "assets/dlc/aliens-1986/v115/characters/burke-idle-right.png",
+          "sha256": "ace8149a7ea4fa0eb0bea083f5e32f9799c3dce87f70ee5a7612b5811ca701d8",
+          "id": "burke-idle-right",
+          "manifest": "docs/development/aliens-1986-sprites-v115/manifest.json",
+          "revision": 2
+        },
+        "reusedOn": "2026-12-13",
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none"
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Cette copie conserve les octets du visuel V115. La comparaison concerne le sujet représenté, sans attestation de scène ni nouvelle intégration en jeu."
+        ]
+      }
+    },
+    {
+      "file": "production/reference-p5000-v115.png",
+      "id": "prod-reference-p5000-v115",
+      "title": "P5000 — poste vide, orienté à droite · référence de projet V115",
+      "kind": "vehicle_study",
+      "targets": [
+        {
+          "recordId": "rop:vehicules:p5000",
+          "role": "subject"
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "sourceClaims": [
+        {
+          "sourceId": "S1",
+          "claim": "La présentation de l’éditeur situe la campagne dans la colonie. Elle ne confirme pas la présence de cet engin."
+        }
+      ],
+      "interpretations": [
+        "La vue de l’engin vide permet de comparer sa silhouette au matériel de manutention. Sa présence dans le roman reste à établir. Aucun véhicule jouable supplémentaire n’est introduit."
+      ],
+      "chronology": "Référence comparative du projet Aliens 1986. Son emploi dans la séquence du roman reste à vérifier.",
+      "bytes": 1647148,
+      "sha256": "12b0230b20a173c9b4fec76bf954d8c220ea3264a3ef565c0dd2eea69e227a2a",
+      "pixels": {
+        "width": 1312,
+        "height": 1199
+      },
+      "usage": "bible_only",
+      "scale": null,
+      "generation": {
+        "tool": "built-in-imagegen",
+        "createdOn": "2026-11-25",
+        "prompt": "Transform the P5000 power-loader shown in these ALIENS (1986) reference images into One isolated, fully visible matte realistically painted 2D game sprite with actual transparent alpha background, generous clear margins and neutral diffuse lighting. No environment, ground shadow, display stand, collage, caption or separate props. Show the COMPLETE yellow P-5000 cargo exoskeleton facing RIGHT, almost exact side elevation with a very slight front reveal to read the EMPTY black padded operator space. The film image supplies the proportions and the second reference supplies its empty interior. No person. Preserve open yellow tubular protective cage, blue harness with red center buckle, two tall top posts and unlit amber beacon, black hoses and large silver hydraulic cylinders behind shoulders and shins, two articulated industrial arms with TWO opposed long rectangular clamp fingers per hand, massive thick striped foot platforms. Neutral standing pose, both clamps ahead to right and slightly open, both feet level. Yellow paint worn realistically, black diagonal warning bands. NOT a closed robot, cabin, forklift truck, plastic toy or glossy 3D render. Preserve structural fidelity, reconstruct hidden areas conservatively. All spaces in cage and between limbs must be transparent. Full top poles and soles inside image.",
+        "referenceUrls": [
+          "https://store.necaonline.com/products/aliens-40th-anniversary-power-loader-p-5000-deluxe-vehicle",
+          "https://store.necaonline.com/cdn/shop/files/51799-Power_Loader_3.jpg?v=1777214130&width=1500",
+          "https://www.avpcentral.com/images/p-5000-power-loader/p-5000-power-loader-backside.webp"
+        ],
+        "projectSource": {
+          "path": "assets/dlc/aliens-1986/v115/vehicles/p5000-right.png",
+          "sha256": "12b0230b20a173c9b4fec76bf954d8c220ea3264a3ef565c0dd2eea69e227a2a",
+          "id": "p5000-right",
+          "manifest": "docs/development/aliens-1986-sprites-v115/manifest.json",
+          "revision": 1
+        },
+        "reusedOn": "2026-12-13",
+        "nativeBytesPreserved": true,
+        "pixelEditing": "none"
+      },
+      "validation": {
+        "visual": "reviewed_with_limitations",
+        "fidelity1to1": "not_certified",
+        "notes": [
+          "Cette copie conserve les octets du visuel V115. La comparaison concerne le sujet représenté, sans attestation de scène ni nouvelle intégration en jeu."
+        ]
+      }
     }
   ]
 }

@@ -9,8 +9,9 @@ function node(documentRef, tag, text = '', attributes = {}) {
 // Uses the existing focus-loss-aware overlay contract. Never resumes a simulation
 // that was paused before reading, or that lost browser focus while a file was open.
 export class ArchiveRelayReaderV122 {
-  constructor({ engine, canvas, documentRef = globalThis.document, parent = documentRef?.body } = {}) {
+  constructor({ engine, canvas, onAnalysis = () => {}, documentRef = globalThis.document, parent = documentRef?.body } = {}) {
     if (!engine || !canvas || !documentRef || !parent) throw new TypeError('QZ-18 reader requires engine, canvas, document and parent.');
+    this.onAnalysis = onAnalysis;
     this.engine = engine; this.document = documentRef; this.selected = null; this.terminal = null; this.status = '';
     const prefix = `qz18-reader-${++readerSerialV122}`;
     this.root = node(documentRef, 'section', '', { role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': `${prefix}-title`, tabindex: '-1' });
@@ -23,7 +24,12 @@ export class ArchiveRelayReaderV122 {
       reader: { open: terminal => this.render(terminal) }, documentRef });
     const closeOverlay = this.overlay.close.bind(this.overlay);
     this.overlay.close = options => {
-      const changed = closeOverlay(options); if (changed) { engine.closeArchiveRelayReaderV122?.(); this.terminal = null; }
+      const changed = closeOverlay(options);
+      if (changed) {
+        engine.closeArchiveRelayReaderV122?.();
+        if (this.terminal === 'analysis') this.onAnalysis(false, options?.resume !== false);
+        this.terminal = null;
+      }
       return changed;
     };
   }
@@ -31,7 +37,11 @@ export class ArchiveRelayReaderV122 {
   open(terminal) {
     if (!this.engine.canArchiveRelayReadV122?.() || terminal !== this.engine.archiveRelayReaderTerminalV122
       || !this.engine.getArchiveRelayReaderV122(terminal)) return false;
-    this.terminal = terminal; this.selected = null; this.status = ''; return this.overlay.open(terminal);
+    const previous = this.openState && this.terminal === 'analysis';
+    this.terminal = terminal; this.selected = null; this.status = '';
+    const opened = this.overlay.open(terminal);
+    if (opened && previous !== (terminal === 'analysis')) this.onAnalysis(terminal === 'analysis', true);
+    return opened;
   }
   close(options) { return this.overlay.close(options); }
   select(documentId) {

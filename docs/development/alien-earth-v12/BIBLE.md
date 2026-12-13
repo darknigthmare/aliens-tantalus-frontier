@@ -1,6 +1,22 @@
 # Alien: Earth — bible de contenu et suivi V12
 
-## État courant — PASS12 du 13 décembre 2026
+## État courant — PASS13 du 13 décembre 2026
+
+**Cinq familles disposent de cycles animés.** Huit planches de quatre poses complètent les images fixes. Le moteur prélève les 32 vues dans les PNG originaux, sans retourner les profils ni déformer les corps. Les déplacements et les minuteries de chaque rencontre déterminent le mouvement à afficher.
+
+| Sujet | Planches | Mouvement et limite |
+| --- | --- | --- |
+| Facehugger | [Gauche](../../../modules/alien-earth/v12/assets/raster-v12/cycle-crawl-left.png) et [droite](../../../modules/alien-earth/v12/assets/raster-v12/cycle-crawl-right.png) | Les appuis suivent la distance parcourue dans huit rencontres, dont R52, R53 et R56. Le saut utilise les quatre poses et suit la durée ludique de 0,52 s. Sa hauteur visuelle est réduite dans les conduits. |
+| Mouche | [Gauche](../../../modules/alien-earth/v12/assets/raster-v12/cycle-flight-left.png) et [droite](../../../modules/alien-earth/v12/assets/raster-v12/cycle-flight-right.png) | Quatre temps de battement par cycle pendant le vol dans huit rencontres. La forme gonflée reste à documenter. |
+| Orchidée | [Éclosion](../../../modules/alien-earth/v12/assets/raster-v12/cycle-bloom.png) | Ouverture progressive puis pose ouverte. Les pétales se referment en sens inverse sur le temps de récupération de EN-26 et EN-45. |
+| Œil en observation | [Regard](../../../modules/alien-earth/v12/assets/raster-v12/cycle-observation.png) | L’hôte ovin cligne de l’œil toutes les 2,8 secondes dans EN-16. Ses quatre appuis restent au sol. |
+| Œil mobile | [Gauche](../../../modules/alien-earth/v12/assets/raster-v12/cycle-host-left.png) et [droite](../../../modules/alien-earth/v12/assets/raster-v12/cycle-host-right.png) | La marche de EN-27 suit le déplacement. Le changement d’hôte reste narratif. |
+
+Le codex conserve ses huit études fixes. Le réglage de réduction des animations du système laisse les poses de secours actives. Les images manquantes rétablissent le dessin natif selon les règles de chaque espèce.
+
+Le [reçu de contrôle](PASS13_20261213.json) décrit la couverture et les limites. Les cycles de cette passe reposent sur les silhouettes du projet. Les chronométrages, profils absents des sources et variations filmées restent à contrôler avant toute validation 1:1.
+
+## Historique — PASS12 du 13 décembre 2026
 
 **Les 25 rôles du registre et les huit fiches de spécimens ont une illustration.** L’ensemble comprend 116 PNG, dont huit ajouts. Les 70 panoramas de la passe précédente demeurent inchangés. Les images reprennent les dessins fournis par le projet. La conformité exacte aux images filmées reste à vérifier.
 

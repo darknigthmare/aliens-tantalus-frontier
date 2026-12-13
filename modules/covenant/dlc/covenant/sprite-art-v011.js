@@ -1,4 +1,4 @@
-/* Supplied static poses, attack poses and explicitly admitted walk cycles.
+/* Supplied static poses, attack poses and explicitly admitted walk and run cycles.
  * All decisions read the existing engine; this renderer writes no game state.
  */
 (function (root) {
@@ -14,6 +14,8 @@
     'landercockpit-f10-0': Object.freeze({ room: 'landercockpit', kind: 'chair', xOffset: 0 })
   });
   const NPC_WALK_ACTORS = Object.freeze({
+    'david-necropolis': Object.freeze({ room: 'necropolis', role: 'david', profile: 'david', untilVisited: 'court' }),
+    'david-court': Object.freeze({ room: 'court', role: 'david', profile: 'david' }),
     'walter-cryo': Object.freeze({ room: 'cryo', role: 'walter', profile: 'walter' }),
     'upworth-comms': Object.freeze({ room: 'comms', role: 'upworth', profile: 'upworth' }),
     'ricks-bridge': Object.freeze({ room: 'bridge', role: 'ricks', profile: 'ricks', untilVisited: 'infirmary' }),
@@ -114,12 +116,17 @@
       // Its anatomical left-hand state must never be horizontally reflected.
       const visualKey = !player && profile.id === 'walter-injured' && state === 'walk'
         ? profile.id + ((actor.facing || 1) === -1 ? '-left' : '-right') : profile.id;
-      const sprite = !special && this.visual('human', visualKey, state, actor.id || null);
+      const useSheet = !special && !gun && (player
+        ? E.motion?.moving && state === 'run' && !E.motion.haul
+        : npcMoving && profile.id === 'david');
+      const sheet = useSheet && this.spriteRegistry?.motionSheet?.(profile.id, state, E.room.id,
+        E.state.time, actor.id || null);
+      const sprite = sheet || (!special && this.visual('human', visualKey, state, actor.id || null));
       // Free hands in the neutral source do not imply a validated armed pose.
       if (!sprite || gun && !sprite.entry.heldGrip) return super.human(actor, role, moving);
       // Player cycles retain their native moved flag. The NPC cycle additionally
       // requires its exact actor/room/profile and an observed simulation step.
-      if (sprite.cycle && (player ? !E.motion?.moving || E.motion?.run || gun
+      if (sprite.cycle && (player ? !E.motion?.moving || (E.motion?.run && !sheet) || gun
         : sprite.consumer !== 'npc' || !npcMoving || gun))
         return super.human(actor, role, moving);
       // Mirroring would move Walter's left-hand injury to the wrong anatomical side.
@@ -227,6 +234,88 @@
       this.c.restore(); this.spriteDrawsV011.prop++;
     }
   }
+
+  function selectedEntry() {
+    return root.document.querySelector('#codexList button.active[data-entry]');
+  }
+  function installExpeditionRecords() {
+    const document = root.document, panel = document?.getElementById?.('panel');
+    const body = document?.getElementById?.('panelBody');
+    if (!panel || !body || !root.MutationObserver) return;
+    const style = document.createElement('style');
+    style.textContent = `
+.expedition-record{display:flex;align-items:center;flex-wrap:wrap;gap:12px;border:1px solid var(--line);background:linear-gradient(115deg,#244037,#0a1915);padding:8px}
+.expedition-record canvas{width:min(162px,45%);height:auto;background:repeating-linear-gradient(0deg,#91aa980e 0 1px,transparent 1px 20px)}
+.expedition-record small{letter-spacing:.14em;color:var(--warm);font-size:10px}
+.expedition-position{margin:8px 0 12px;color:var(--ink);font-variant-numeric:tabular-nums}
+.expedition-record button{font-size:12px;min-height:40px;padding:8px 12px}
+`;
+    document.head.append(style);
+    // Only react to rebuilding the page or its selected article. Updating
+    // the frame counter must never start another image request.
+    new root.MutationObserver(changes => {
+      if (!changes.some(change => change.target === body || change.target.id === 'codexRead')) return;
+      const button = selectedEntry();
+      if (!button || !panel.open || !document.getElementById('codexRead')) return;
+      if (document.querySelector('#codexRead .expedition-record')) return;
+      expeditionRecord(panel, { button, id: button.dataset.entry, title: button.textContent });
+    }).observe(body, { childList: true, subtree: true });
+  }
+  // The recovered voice entry is the only way to expose an expedition portrait.
+  // Frame selection and playback are local to the panel, never persisted.
+  function expeditionRecord(panel, chosen) {
+    const profile = {
+      'voice-lope-landing': 'lope', 'voice-ankor-expedition': 'ankor',
+      'voice-cole-expedition': 'cole', 'voice-rosenthal-expedition': 'rosenthal',
+      'voice-ledward-expedition': 'ledward', 'voice-hallett-expedition': 'hallett'
+    }[chosen.id];
+    const sheet = root.CovenantSpriteRegistryV011?.MOTION_SHEETS?.[profile];
+    if (sheet?.consumer !== 'archive') return;
+    const host = document.getElementById('codexRead'), image = new root.Image();
+    const current = () => host.isConnected && panel.open && selectedEntry() === chosen.button;
+    image.onload = () => {
+      if (!current() || image.naturalWidth !== sheet.width || image.naturalHeight !== sheet.height) return;
+      const box = root.document.createElement('section');
+      box.className = 'expedition-record';
+      box.innerHTML = '<canvas width="384" height="384" role="img"></canvas>' +
+        '<div><small>ARCHIVE DE BORD</small><div class="expedition-position"></div>' +
+        '<button type="button">Lire</button> <button type="button">Vue suivante</button></div>';
+      const canvas = box.querySelector('canvas'), ctx = canvas.getContext('2d');
+      canvas.setAttribute('aria-label', chosen.title + ' · tenue d’expédition');
+      const [play, step] = box.querySelectorAll('button');
+      const position = box.querySelector('.expedition-position');
+      let frame = 0, timer = null;
+      function paint() {
+        const pose = sheet.frames[frame], [l, t, r, b] = pose.alphaBounds;
+        const scale = 344 * pose.logicalHeight / (122 * (b - t));
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(image, l, t, r - l, b - t, 192 + (l - pose.anchor[0]) * scale,
+          364 - (b - t) * scale, (r - l) * scale, (b - t) * scale);
+        position.textContent = 'Marche · ' + (frame + 1) + ' / ' + sheet.frames.length;
+      }
+      function pause() {
+        clearInterval(timer); timer = null;
+        play.textContent = 'Lire';
+      }
+      function next() {
+        if (!current() || !box.isConnected) return pause();
+        frame = (frame + 1) % sheet.frames.length;
+        paint();
+      }
+      play.onclick = () => {
+        if (timer !== null) return pause();
+        timer = setInterval(next, 1000 / sheet.fps);
+        play.textContent = 'Pause';
+      };
+      step.onclick = () => { pause(); next(); };
+      host.querySelector('.expedition-record')?.remove();
+      host.append(box);
+      paint();
+    };
+    image.decoding = 'async';
+    image.src = sheet.path;
+  }
+  installExpeditionRecords();
   root.CovenantRenderer = CovenantSpriteRenderer;
   root.CovenantSpriteRendererV011 = CovenantSpriteRenderer;
 })(globalThis);

@@ -1,0 +1,978 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-13",
+  "title": "Alien Earth V12 • Cycles de terrain",
+  "baselineCommit": "7ccd51b0d2272a255bdb2c9e5514a17f5617aff7",
+  "production": {
+    "beforePngs": 116,
+    "newPngs": 8,
+    "newBytes": 13525909,
+    "totalPngs": 124,
+    "allBytes": 251243174,
+    "generatedBy": "image_gen.imagegen",
+    "rawOriginalBytesPreserved": true,
+    "admittedOutputs": 8,
+    "newFrames": 32,
+    "source": "Illustrations du dépôt. Références et limites dans references.md.",
+    "screenExactCertification": false,
+    "productionDeployment": false
+  },
+  "newAssets": [
+    {
+      "id": "cycle-bloom",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-bloom.png",
+      "bytes": 2329186,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "eb54e9a3031224eea4e4b47195960a28c1893c9a0a4e8771f13108bc61830d78",
+      "gitBlobSha": "7502cb2b5d9553cce54806a80b57485d94fd0e4d",
+      "label": "Orchidée · ouverture",
+      "kind": "cycle",
+      "creature": "orchid",
+      "alpha128XYWH": [
+        50,
+        26,
+        952,
+        1508
+      ],
+      "frameAlpha128XYWH": [
+        [
+          50,
+          26,
+          327,
+          701
+        ],
+        [
+          543,
+          26,
+          332,
+          701
+        ],
+        [
+          56,
+          792,
+          398,
+          712
+        ],
+        [
+          523,
+          784,
+          479,
+          750
+        ]
+      ],
+      "frames": [
+        [
+          46,
+          22,
+          335,
+          709,
+          268,
+          26,
+          0.271041
+        ],
+        [
+          539,
+          22,
+          340,
+          709,
+          754,
+          26,
+          0.271041
+        ],
+        [
+          52,
+          788,
+          406,
+          720,
+          251,
+          792,
+          0.266854
+        ],
+        [
+          519,
+          780,
+          487,
+          756,
+          767,
+          784,
+          0.253333
+        ]
+      ]
+    },
+    {
+      "id": "cycle-crawl-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-crawl-left.png",
+      "bytes": 2342273,
+      "width": 1774,
+      "height": 887,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "1ada10bfcbe2e7e2cb97b178e9fb48e2629478063f40c1e7d40b13b97718e81c",
+      "gitBlobSha": "60e762b1c88e266ad4d727f79050565690a3401f",
+      "label": "Facehugger · gauche",
+      "kind": "cycle",
+      "creature": "facehugger",
+      "alpha128XYWH": [
+        17,
+        95,
+        1725,
+        707
+      ],
+      "frameAlpha128XYWH": [
+        [
+          17,
+          118,
+          824,
+          241
+        ],
+        [
+          946,
+          95,
+          796,
+          265
+        ],
+        [
+          116,
+          478,
+          724,
+          324
+        ],
+        [
+          899,
+          556,
+          839,
+          246
+        ]
+      ],
+      "frames": [
+        [
+          13,
+          114,
+          832,
+          249,
+          381,
+          359,
+          0.13
+        ],
+        [
+          942,
+          91,
+          804,
+          273,
+          1290,
+          360,
+          0.13
+        ],
+        [
+          112,
+          474,
+          732,
+          332,
+          369,
+          802,
+          0.13
+        ],
+        [
+          895,
+          552,
+          847,
+          254,
+          1280,
+          802,
+          0.13
+        ]
+      ]
+    },
+    {
+      "id": "cycle-crawl-right",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-crawl-right.png",
+      "bytes": 1334052,
+      "width": 1774,
+      "height": 887,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "dd56890d069e177b582e2b2c1935abda82b4c70df7097a08fdaccc7a2c9fe83e",
+      "gitBlobSha": "1eca391a79fc5dddb4044d8c8eeef9b3357fa6bf",
+      "label": "Facehugger · droite",
+      "kind": "cycle",
+      "creature": "facehugger",
+      "alpha128XYWH": [
+        35,
+        73,
+        1711,
+        732
+      ],
+      "frameAlpha128XYWH": [
+        [
+          35,
+          152,
+          813,
+          215
+        ],
+        [
+          930,
+          73,
+          790,
+          293
+        ],
+        [
+          43,
+          536,
+          803,
+          269
+        ],
+        [
+          917,
+          575,
+          829,
+          230
+        ]
+      ],
+      "frames": [
+        [
+          31,
+          148,
+          821,
+          223,
+          470,
+          367,
+          0.13
+        ],
+        [
+          926,
+          69,
+          798,
+          301,
+          1340,
+          366,
+          0.13
+        ],
+        [
+          39,
+          532,
+          811,
+          277,
+          481,
+          805,
+          0.13
+        ],
+        [
+          913,
+          571,
+          837,
+          238,
+          1350,
+          805,
+          0.13
+        ]
+      ]
+    },
+    {
+      "id": "cycle-flight-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-flight-left.png",
+      "bytes": 1654016,
+      "width": 1774,
+      "height": 887,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "59fd8644dd6a5757f8b2d106135a55d316c1ef54612b337707c567b476cc4763",
+      "gitBlobSha": "abfb0c7fe09161dc75fcc4cf10c968c856e7886d",
+      "label": "Mouche · gauche",
+      "kind": "cycle",
+      "creature": "fly",
+      "alpha128XYWH": [
+        71,
+        4,
+        1639,
+        849
+      ],
+      "frameAlpha128XYWH": [
+        [
+          107,
+          4,
+          674,
+          431
+        ],
+        [
+          912,
+          114,
+          798,
+          316
+        ],
+        [
+          71,
+          513,
+          705,
+          340
+        ],
+        [
+          950,
+          466,
+          718,
+          373
+        ]
+      ],
+      "frames": [
+        [
+          103,
+          0,
+          682,
+          439,
+          373,
+          221,
+          0.139
+        ],
+        [
+          908,
+          110,
+          806,
+          324,
+          1248,
+          221,
+          0.139
+        ],
+        [
+          67,
+          509,
+          713,
+          348,
+          368,
+          625,
+          0.139
+        ],
+        [
+          946,
+          462,
+          726,
+          381,
+          1240,
+          625,
+          0.139
+        ]
+      ]
+    },
+    {
+      "id": "cycle-flight-right",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-flight-right.png",
+      "bytes": 1414948,
+      "width": 1774,
+      "height": 887,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "410abee42f4eb5bef07058456010f73f8be1123fa1bffffbc2859089d219da2e",
+      "gitBlobSha": "956fb4da786c0417fe3269871282b8c6c24c7c6d",
+      "label": "Mouche · droite",
+      "kind": "cycle",
+      "creature": "fly",
+      "alpha128XYWH": [
+        121,
+        7,
+        1631,
+        862
+      ],
+      "frameAlpha128XYWH": [
+        [
+          170,
+          7,
+          604,
+          425
+        ],
+        [
+          930,
+          80,
+          822,
+          352
+        ],
+        [
+          121,
+          505,
+          692,
+          364
+        ],
+        [
+          974,
+          496,
+          717,
+          364
+        ]
+      ],
+      "frames": [
+        [
+          166,
+          3,
+          612,
+          433,
+          472,
+          211,
+          0.139
+        ],
+        [
+          926,
+          76,
+          830,
+          360,
+          1340,
+          211,
+          0.139
+        ],
+        [
+          117,
+          501,
+          700,
+          372,
+          451,
+          642,
+          0.139
+        ],
+        [
+          970,
+          492,
+          725,
+          372,
+          1350,
+          642,
+          0.139
+        ]
+      ]
+    },
+    {
+      "id": "cycle-host-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-host-left.png",
+      "bytes": 1097870,
+      "width": 1103,
+      "height": 1426,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "b6b790ef7cd0c8bdca464ca6008d35cb9c0bbe2873d08729befd04813617a4e3",
+      "gitBlobSha": "f84647b9ce2a5a51409545e854682df3253d5e9b",
+      "label": "Hôte mobile · gauche",
+      "kind": "cycle",
+      "creature": "eye_host",
+      "alpha128XYWH": [
+        53,
+        17,
+        888,
+        1377
+      ],
+      "frameAlpha128XYWH": [
+        [
+          64,
+          17,
+          421,
+          662
+        ],
+        [
+          699,
+          17,
+          236,
+          661
+        ],
+        [
+          53,
+          730,
+          446,
+          663
+        ],
+        [
+          694,
+          731,
+          247,
+          663
+        ]
+      ],
+      "frames": [
+        [
+          60,
+          13,
+          429,
+          670,
+          285,
+          679,
+          0.183
+        ],
+        [
+          695,
+          13,
+          244,
+          669,
+          832,
+          678,
+          0.183
+        ],
+        [
+          49,
+          726,
+          454,
+          671,
+          286,
+          1393,
+          0.183
+        ],
+        [
+          690,
+          727,
+          255,
+          671,
+          849,
+          1394,
+          0.183
+        ]
+      ]
+    },
+    {
+      "id": "cycle-host-right",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-host-right.png",
+      "bytes": 1266973,
+      "width": 1103,
+      "height": 1426,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "b38098577a5545acc29ac41e7620809f5c6e0abdc92f27656dc967cb9932c565",
+      "gitBlobSha": "6cb6f5a43ddfe6b8ed536f10fa10c801f5ec40ab",
+      "label": "Hôte mobile · droite",
+      "kind": "cycle",
+      "creature": "eye_host",
+      "alpha128XYWH": [
+        58,
+        14,
+        884,
+        1348
+      ],
+      "frameAlpha128XYWH": [
+        [
+          58,
+          16,
+          458,
+          661
+        ],
+        [
+          689,
+          14,
+          243,
+          665
+        ],
+        [
+          73,
+          712,
+          465,
+          649
+        ],
+        [
+          663,
+          705,
+          279,
+          657
+        ]
+      ],
+      "frames": [
+        [
+          54,
+          12,
+          466,
+          669,
+          275,
+          677,
+          0.183
+        ],
+        [
+          685,
+          10,
+          251,
+          673,
+          807,
+          679,
+          0.183
+        ],
+        [
+          69,
+          708,
+          473,
+          657,
+          275,
+          1361,
+          0.183
+        ],
+        [
+          659,
+          701,
+          287,
+          665,
+          801,
+          1362,
+          0.183
+        ]
+      ]
+    },
+    {
+      "id": "cycle-observation",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-observation.png",
+      "bytes": 2086591,
+      "width": 1426,
+      "height": 1103,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "afb8b457487e383246a189051fa7e3265891d9ace3523ce9a28c9717a7f43277",
+      "gitBlobSha": "99f60a3acfb0eb6490c4d6cedbae21a658135f98",
+      "label": "Hôte ovin · clignement",
+      "kind": "cycle",
+      "creature": "eye_caged",
+      "alpha128XYWH": [
+        53,
+        17,
+        1344,
+        1046
+      ],
+      "frameAlpha128XYWH": [
+        [
+          53,
+          17,
+          627,
+          493
+        ],
+        [
+          767,
+          17,
+          629,
+          493
+        ],
+        [
+          54,
+          570,
+          632,
+          493
+        ],
+        [
+          767,
+          569,
+          630,
+          494
+        ]
+      ],
+      "frames": [
+        [
+          49,
+          13,
+          635,
+          501,
+          336,
+          510,
+          0.142
+        ],
+        [
+          763,
+          13,
+          637,
+          501,
+          1049,
+          510,
+          0.142
+        ],
+        [
+          50,
+          566,
+          640,
+          501,
+          336,
+          1063,
+          0.142
+        ],
+        [
+          763,
+          565,
+          638,
+          502,
+          1049,
+          1063,
+          0.142
+        ]
+      ]
+    }
+  ],
+  "creatureCycles": {
+    "newOriginalPngs": 8,
+    "newAnimationFrames": 32,
+    "existingMechanicsChanged": false,
+    "schemaChanged": false,
+    "screenExact": false,
+    "sheets": {
+      "facehugger": [
+        "cycle-crawl-left",
+        "cycle-crawl-right"
+      ],
+      "fly": [
+        "cycle-flight-left",
+        "cycle-flight-right"
+      ],
+      "eye_host": [
+        "cycle-host-left",
+        "cycle-host-right"
+      ],
+      "eye_caged": [
+        "cycle-observation"
+      ],
+      "orchid": [
+        "cycle-bloom"
+      ]
+    },
+    "scope": {
+      "facehugger": "Marche et bond des cinq rencontres principales et des trois conduits, des deux côtés.",
+      "fly": "Battement en vol des deux côtés pour les huit rencontres.",
+      "eye_host": "Marche orientée de l’hôte de EN-27. Le pas dépend de la distance parcourue.",
+      "eye_caged": "Clignement et regard de l’hôte ovin immobile de EN-16.",
+      "orchid": "Ouverture et fermeture entre les poses fixes de EN-26 et EN-45."
+    }
+  },
+  "packaging": {
+    "javascriptModules": 28,
+    "totalPngs": 124,
+    "runtimeFiles": 154,
+    "portablePngBytesMatch": 124,
+    "portableBytes": 336299143,
+    "portableSha256": "2e5bcbb4e5c12a6aa94eca3674205e342746038878c2b37a2548ce93873148f2",
+    "portableFileUrlTested": false,
+    "portableScope": "Document autonome servi sur HTTP local. Vérification intégrale des 124 PNG, du catalogue, du déplacement et du rechargement de sauvegarde. Aucune ressource supplémentaire reçue par HTTP."
+  },
+  "verification": {
+    "moduleTests": {
+      "command": "node --test --test-concurrency=1 modules/alien-earth/v12/tests/*.test.mjs",
+      "passed": 1293,
+      "failed": 0,
+      "skipped": 0
+    },
+    "chromium": {
+      "script": "scripts/qa-earth-cycles-pass13-20261213.py",
+      "scope": "Jeu source servi en HTTP. Treize cas avec distances, sens et temps préparés. Le clignement est aussi observé sur l’horloge réelle. Les éléments au premier plan peuvent masquer certaines parties.",
+      "samples": [
+        {
+          "room": "R08",
+          "mode": "patrol",
+          "side": 1,
+          "sheet": "cycle-crawl-right",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R24",
+          "mode": "hunt",
+          "side": -1,
+          "sheet": "cycle-crawl-left",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R52",
+          "mode": "investigate",
+          "side": 1,
+          "sheet": "cycle-crawl-right",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R53",
+          "mode": "hunt",
+          "side": -1,
+          "sheet": "cycle-crawl-left",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R56",
+          "mode": "patrol",
+          "side": 1,
+          "sheet": "cycle-crawl-right",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R24",
+          "mode": "strike",
+          "side": 1,
+          "sheet": "cycle-crawl-right",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R12",
+          "mode": "patrol",
+          "side": 1,
+          "sheet": "cycle-flight-right",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R14",
+          "mode": "hunt",
+          "side": -1,
+          "sheet": "cycle-flight-left",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R26",
+          "mode": "windup",
+          "side": 1,
+          "sheet": "cycle-bloom",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R45",
+          "mode": "cooldown",
+          "side": 1,
+          "sheet": "cycle-bloom",
+          "order": [
+            3,
+            2,
+            1,
+            0
+          ]
+        },
+        {
+          "room": "R16",
+          "mode": "observing",
+          "side": 1,
+          "sheet": "cycle-observation",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R27",
+          "mode": "patrol",
+          "side": 1,
+          "sheet": "cycle-host-right",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R27",
+          "mode": "hunt",
+          "side": -1,
+          "sheet": "cycle-host-left",
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "liveClock": {
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "seconds": 2.6831000000000045
+      },
+      "fallback": true,
+      "reducedMotion": true,
+      "errors": []
+    },
+    "menuAudio": {
+      "script": "scripts/qa-alien-earth-integration-v12.py",
+      "scope": "Vérification ciblée de deux retours rapides sur la distribution de référence avant compilation générale. Contrôle des transferts et des sauvegardes.",
+      "observed": [
+        {
+          "stage": "roundtrip-1",
+          "tracks": [
+            {
+              "ready": 4,
+              "network": 1,
+              "time": 0.626467,
+              "duration": 150.008,
+              "buffered": 150.008
+            }
+          ],
+          "status": "playing"
+        },
+        {
+          "stage": "roundtrip-2",
+          "tracks": [
+            {
+              "ready": 4,
+              "network": 1,
+              "time": 4.531116,
+              "duration": 150.008,
+              "buffered": 150.008
+            }
+          ],
+          "status": "playing"
+        }
+      ],
+      "resourceErrors": [],
+      "pageErrors": []
+    },
+    "portableHTTP": {
+      "decoded": 124,
+      "reloadPreserved": true,
+      "additionalRequests": 0,
+      "pageErrors": [],
+      "resourceErrors": []
+    }
+  },
+  "preservation": {
+    "engineByteIdentical": true,
+    "dataByteIdentical": true,
+    "storageByteIdentical": true,
+    "previousPngsPreserved": 116
+  },
+  "remaining": {
+    "animationDetails": {
+      "facehugger": "Cadence filmée et raccords en profondeur du bond. Les quatre poses de marche servent aussi durant le saut.",
+      "fly": "Profil gonflé et séquence de projection complète. Les deux battements sont adaptés.",
+      "orchid": "Vues arrière et latérales, détails et chronométrage des phases filmées.",
+      "eye_caged": "Respiration, variations de tête et conformité filmée de l’hôte ovin.",
+      "eye_host": "Changement d’hôte, transitions entre marche et arrêt et conformité filmée."
+    },
+    "sourceLimit": "Les huit planches couvrent cinq familles de mouvements adaptés. Les angles de caméra, les variantes et les durées ne bénéficient pas de validation image par image.",
+    "screenExactCertification": false
+  }
+}

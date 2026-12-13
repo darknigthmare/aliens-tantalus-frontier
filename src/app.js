@@ -145,6 +145,7 @@ import { mountLetheContinuityV163 } from './campaign-lethe-continuity-ui-v163.js
 import { withHubMotionTrackerV160 } from './motion-tracker-v160.js';
 import { GameEngine } from './game-production-runtime.js';
 import { bindTacticalReloadButtonV77 } from './mission-input-v77.js';
+import { mountFrontsPass13 } from './fronts-ui-pass13.js';
 import { cinematicScorePass12, eventScorePass12, missionScorePass12 } from './music-score-pass12.js';
 import { resolveViewAudioSceneV77 } from './audio-assets-v77.js';
 import { buildMissionLevelV52 } from './mission-levels-v52.js';
@@ -983,6 +984,7 @@ function showView(name) {
   if (name !== 'play') squadCommandDockV132?.close({ restoreFocus: false });
   closeHubDialogue({ resume: false, restoreFocus: false });
   closeHubStation({ resume: false });
+  if (name !== 'command') document.querySelector('dialog[data-front-pass13][open]')?.close();
   if (activeView === 'play' && name !== 'play') engine.stop();
   if (name !== 'armory') disposePlayerAppearancePreviewV126();
   if (activeView === 'hub' && name !== 'hub') hubEngine.stop();
@@ -1351,7 +1353,8 @@ function playStoryCinematicV188(id, { once = true, record = true, context = {} }
   const restore = cinematicReturnV188 = outer
     ? { ...outer, resumeHub: outer.resumeHub || resumeHub, resumeMission: outer.resumeMission || resumeMission }
     : { viewBefore: activeView, sceneBefore: audio.scene, resumeHub, resumeMission };
-  const music = /^cin-(60|90-)/.test(id) ? cinematicScorePass12(id, CINEMATICS_V188[id].music) : CINEMATICS_V188[id].music;
+  const music = ['cin-qz17-retour', 'cin-20', 'cin-20-rook'].includes(id) ? 'inquiry'
+    : /^cin-(60|90-)/.test(id) ? cinematicScorePass12(id, CINEMATICS_V188[id].music) : CINEMATICS_V188[id].music;
   if (music) audio.setMusicMoodV188(music); else audio.stopMusic?.(0.6);
   return cinematicPlayerV188.play(id, { language: document.documentElement.lang, context, onCue: cue => audio.cue(cue),
     reducedMotion: Boolean(saveSystem.data?.settings?.reducedMotion || globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) }).then(result => {
@@ -1659,6 +1662,7 @@ function launchTitleDlcV188(entry, label, button) {
 }
 
 function showTitleScreen() {
+  document.querySelector('dialog[data-front-pass13][open]')?.close();
   disposePlayerAppearancePreviewV126();
   refugeControllerV87.close();
   closeHubDialogue({ resume: false, restoreFocus: false });
@@ -1724,6 +1728,17 @@ function renderCommand() {
     .map(message => `<article class="alert-item travel-message-v188" data-travel-message-v188="${escapeHtml(message.kind)}"><span>${escapeHtml(message.label)}</span><div><strong>${escapeHtml(message.from)}</strong><p>${escapeHtml(message.body)}${message.kind === 'colony' && ageingLineV188(saveSystem.data, 'colony', langV188) ? ` ${escapeHtml(ageingLineV188(saveSystem.data, 'colony', langV188))}` : ''}</p></div></article>`).join('');
   byId('frontier-alerts').innerHTML = lateV188 + (saveSystem.data.galaxy.alerts || []).slice(0, 6).map((alert) => `<article class="alert-item"><span>${escapeHtml(alert.severity || 'info')}</span><div><strong>${escapeHtml(alert.type || 'signal')}</strong><p>${escapeHtml(alert.message || '')}</p></div></article>`).join('') || '<p class="detail-copy">Aucune alerte stratégique.</p>';
   renderCommandMissionsV110();
+  mountFrontsPass13({
+    anchor: byId('story-dossier-v188'), getSave: () => saveSystem.data, owner: currentOwnerV84,
+    canAct: owner => activeView === 'command' && ownsTimelineV84(owner) && !saveSystem.recoveryNeeded
+      && !standaloneContext && !creatorOwnerV84 && !cinematicReturnV188 && !cinematicPlayerV188.active,
+    commit: frontsPass13 => {
+      try { saveSystem.commit({ frontsPass13 }); return true; }
+      catch (error) { toast(error.message); return false; }
+    },
+    music: scene => audio.setMusicMoodV188(scene),
+    restore: () => { if (['hearing', 'inquiry', 'reserve'].includes(audio.scene)) audio.restoreMoodV188(viewAudioSceneV188('command')); }
+  });
 }
 
 const COLONY_REASONS_V188 = {
@@ -3896,7 +3911,18 @@ function setupMissionArchiveOverlayV68() {
 }
 
 function setupArchiveRelayReaderV122() {
-  archiveRelayReaderV122 ||= new ArchiveRelayReaderV122({ engine, canvas: byId('game-canvas') });
+  let beforeAnalysis = null;
+  archiveRelayReaderV122 ||= new ArchiveRelayReaderV122({ engine, canvas: byId('game-canvas'),
+    onAnalysis: (opened, resume) => {
+      if (opened) {
+        beforeAnalysis = audio.scene;
+        audio.setMusicMoodV188('inquiry');
+      } else {
+        if (resume && activeView === 'play' && audio.scene === 'inquiry') audio.restoreMoodV188(beforeAnalysis);
+        beforeAnalysis = null;
+      }
+    }
+  });
   return archiveRelayReaderV122;
 }
 
@@ -4167,6 +4193,7 @@ function destroyMissionInsertionUiV62() {
 function discardProfileRuntimeV78() {
   // Revoke all callbacks BEFORE any close/stop hook can attempt persistence.
   profileEpochV78 += 1;
+  document.querySelector('dialog[data-front-pass13][open]')?.close();
   missionOwnerV78 = null;
   hubOwnerV84 = null;
   bioforgeOwnerV84 = null;
@@ -6077,6 +6104,7 @@ function bind() {
   // restore the table on the next selection outside these two panels.
   for (const id of ['story-dossier-v188', 'colony-reconstruction-v188']) byId(id)?.setAttribute('tabindex', '0');
   function tableSelectionPass12(event) {
+    if (document.querySelector('dialog[data-front-pass13][open]')) return;
     if (activeView !== 'command' || cinematicReturnV188 || cinematicPlayerV188.active || act5FlowOpenV188) return;
     const panel = event.target.closest?.('[data-panel="command"]');
     if (!panel) return;

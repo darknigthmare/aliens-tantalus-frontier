@@ -1,6 +1,6 @@
 # La Mer des Chagrins — bible de complétion des huit domaines
 
-**Édition visuelle 0.10.10 du 13 décembre 2026.** Les 50 lieux disposent désormais d’un arrière-plan peint. La carte permet de choisir une sortie de la salle et de comprendre les restrictions de passage. [Voir le bilan de cette édition](#edition-01010).
+**Édition visuelle 0.10.11 du 13 décembre 2026.** Les 50 salles associent désormais chacune un sol et un arrière-plan illustrés. La carte détaille les étapes d’un trajet et le jeu affiche un guidage au sol vers le prochain seuil. [Consulter le bilan](#edition-01011).
 
 **Référence : édition visuelle 0.10.2, PR #58, commit `ff6d538b32f9eb8946f2d296df1b790bf479eef9`.** Ce complément recense les définitions et les images réellement présentes à ce checkpoint, puis détaille le travail restant pour personnages, lieux, armes, props, véhicules, vaisseaux, terrain et planètes. Le roman intégral n’a pas été confronté : le recensement de toutes ses omissions et la fidélité globale 1:1 restent ouverts.
 
@@ -23,6 +23,61 @@ La [version structurée](BIBLE_COMPLETION_20261126.json) conserve les placements
 | Fiches de production | 239 | 29 personnages/variantes, 50 lieux, 7 armes, 119 props, 5 véhicules, 5 vaisseaux, 22 terrains et 2 planètes. |
 
 Le manifeste de référence déclare 117 raccordements de monde et quatre images d’interface. Cela ne signifie pas 117 sprites observés dans chaque parcours : Silas, Muller, Dave et Pritchett ont un portrait mais aucun placement `room.cast` dans les 50 salles. Les mesures de rendu restent celles du reçu qui les a réellement observées.
+
+<a id="edition-01011"></a>
+
+## Édition 0.10.11 du 13 décembre 2026
+
+### Préparer son itinéraire
+
+1. Ouvrir **Carte** et choisir une **Destination repérée**. L’aperçu présente les étapes, la position de chaque ouverture et les éventuels allers simples. Une destination encore inconnue garde son numéro. La sélection peut être modifiée avant confirmation.
+2. Choisir **Marquer le chemin** pour remplacer le repère actif. Le pointillé suit le chemin calculé par le moteur dans la salle actuelle. Une cloison fermée suspend le guidage. Le tracé ne garantit ni l’absence de danger ni la présence de tout le groupe.
+3. Revenir sur la carte et choisir **Effacer** pour retirer le repère. Les sauvegardes conservent le format de la campagne d’origine.
+
+### Matières et lecture en mouvement
+
+Les [13 nouvelles surfaces](GENERATION_0_10_11.json) couvrent les 20 derniers lieux. Le [manifeste](../../dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json) recense 193 PNG pour 388 032 978 octets, dont 35 107 465 octets de sols supplémentaires. Deux essais ont été remplacés car leurs marges ne comportaient aucun pixel totalement transparent. Les PNG retenus sont les originaux intacts.
+
+| Famille | Surface | Lieux |
+| --- | --- | --- |
+| Appartement habité | [Dalles en vinyle](../../dlc/sea-of-sorrows-visual/sprites/terrain/home.png) | s05 |
+| Coursive et observatoire du transport | [Pont pressurisé](../../dlc/sea-of-sorrows-visual/sprites/terrain/ship.png) | s07, s39 |
+| Armurerie | [Plaques antidérapantes](../../dlc/sea-of-sorrows-visual/sprites/terrain/armory.png) | s09 |
+| Carène enfouie | [Dépôts calcaires](../../dlc/sea-of-sorrows-visual/sprites/terrain/derelict.png) | s19 |
+| Brèche de coque | [Céramique fracturée](../../dlc/sea-of-sorrows-visual/sprites/terrain/alien.png) | s20 |
+| Restes enfouis | [Silt fossilifère](../../dlc/sea-of-sorrows-visual/sprites/terrain/ossuary.png) | s23 |
+| Escalier et paliers | [Tôle de palier](../../dlc/sea-of-sorrows-visual/sprites/terrain/stairs.png) | s31, s35 |
+| Chambre royale | [Éventail de résine](../../dlc/sea-of-sorrows-visual/sprites/terrain/queen.png) | s33 |
+| Abri Quonset | [Plancher ensablé](../../dlc/sea-of-sorrows-visual/sprites/terrain/camp.png) | s12 |
+| Fouilles ensevelies | [Blocs de basalte](../../dlc/sea-of-sorrows-visual/sprites/terrain/ruins.png) | s21, s22, s43 |
+| Passerelle de fouille | [Grille de passerelle](../../dlc/sea-of-sorrows-visual/sprites/terrain/bridge.png) | s25 |
+| Puits et recettes | [Plaques de mine](../../dlc/sea-of-sorrows-visual/sprites/terrain/lift.png) | s14, s15, s30 |
+| Hangar et soute | [Béton de piste](../../dlc/sea-of-sorrows-visual/sprites/terrain/hangar.png) | s10, s37 |
+
+Les 22 familles disposent chacune d’un sol et d’un fond. Le jeu assemble ces couches, l’architecture, les accessoires et les personnages à l’exécution. Les plans, les matériaux et les dimensions restent des adaptations.
+
+### Mesures et contrôles
+
+- Le [reçu](VALIDATION_0_10_11.json) associe les 113 départs aux deux réglages de présentation. Les 226 séquences Chromium partent de sauvegardes obtenues en exploration. Chaque contrôle vérifie la prévisualisation du trajet, la sauvegarde du repère, le mouvement, la position projetée des pieds et les consignes de l’interface. Les salles latérales conservent leur projection d’origine.
+- Le rapport du Carlyle a été rejoué dans les deux présentations. Le lecteur est sur son support avant l’action, puis visible dans la pose de consultation. Après une seconde, la sauvegarde est réimportée. L’envoi survient à deux secondes et le nouvel objectif persiste après une seconde reprise.
+- Les 56 modules fixes ont une mesure de silhouette en huit bandes, un contrôle d’alpha et une teinte moyenne. **50** ont aussi une taille observée à l’écran. Les objets sans mesure en contexte restent partiels. Les comparaisons portent sur les fichiers publiés du projet.
+- Le [test de scènes](../../scripts/verify-mer-scenes-pass13-20261213.mjs) rapproche le reçu de la campagne, des PNG et du registre. Les 162 tests visuels ont réussi.
+
+### Registre des 239 fiches
+
+| Domaine | Ouverts | Partiels | Résolus dans le périmètre déclaré | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Personnages et créatures | 56 | 4 | 14 | 74 |
+| Lieux | 1 | 0 | 152 | 153 |
+| Objets et passages | 48 | 26 | 159 | 233 |
+| Terrains | 0 | 0 | 66 | 66 |
+| Véhicules | 6 | 0 | 4 | 10 |
+| Vaisseaux | 5 | 1 | 7 | 13 |
+| Planètes | 3 | 0 | 1 | 4 |
+| Armement | 21 | 2 | 0 | 23 |
+| **Ensemble** | **140** | **33** | **403** | **576** |
+
+La [version structurée](BIBLE_COMPLETION_20261126.json) conserve les preuves antérieures. Les 159 résolutions supplémentaires comprennent des mesures graphiques et des décisions documentaires. Les sept variantes audio restent distinctes du parcours du roman. Les informations de profil utilisent les notices déjà relevées. Les observations de déplacement portent sur les abords des seuils. Une partie continue en navigateur, la comparaison complète avec le texte et la fidélité visuelle 1:1 restent à vérifier.
 
 <a id="edition-01010"></a>
 

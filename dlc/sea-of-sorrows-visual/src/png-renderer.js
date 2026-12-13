@@ -412,16 +412,18 @@
     if (ok) this.paintedBackdrop = id;
     else fallback('backdrop', this, arguments);
   };
+  const additionalFloors = new Set(['home', 'ship', 'armory', 'derelict', 'alien', 'ossuary', 'stairs', 'queen', 'camp', 'ruins', 'bridge', 'lift', 'hangar']);
   R.floor = function (t) {
     fallback('floor', this, arguments);
     const kind = this.game.room.kind;
     const interior = interiorFloors.has(kind);
-    if (!interior && !['sand', 'silica', 'hive'].includes(kind)) return;
+    const continuous = additionalFloors.has(kind);
+    if (!interior && !continuous && !['sand', 'silica', 'hive'].includes(kind)) return;
     const png = asset('terrain', kind);
-    if (!png || !png.entry.terrainScope?.includes(kind)) return;
-    const c = this.ctx, spacing = interior ? 140 : 440;
+    if (!png || !png.entry.terrainScope?.includes(kind) || continuous && !png.entry.sceneScope?.includes(this.game.room.id)) return;
+    const c = this.ctx, spacing = continuous ? 112 : interior ? 140 : 440;
     c.save(); c.beginPath(); c.rect(0, this.H * .605, this.W, this.H * .395); c.clip();
-    c.globalAlpha *= this.highContrast ? .2 : .38;
+    c.globalAlpha *= this.highContrast ? .2 : continuous ? .32 : .38;
     // Fixed world positions prevent texture swimming when the camera moves.
     // Native hazards, footprints and actors are painted at later draw stages.
     const first = Math.max(0, Math.floor((this.camera - 600) / spacing));
@@ -464,7 +466,43 @@
       c.restore();
     }
   };
+  // Keep the local guide behind the party and all hazard warnings. Use
+  // only the game pathfinder, with no straight-line fallback through walls.
+  const guides = new WeakMap();
+  function routeGuide(renderer) {
+    const g = renderer.game, target = g.state.waypoint;
+    if (!target || target === g.room.id) { guides.delete(renderer); return; }
+    const route = g.routeTo(target), door = route?.[0];
+    if (!door || g.routeBarrier(route)) { guides.delete(renderer); return; }
+    const now = g.state.stats.time;
+    let guide = guides.get(renderer);
+    if (!guide || guide.state !== g.state || guide.door !== door || guide.mode !== g.mode ||
+        now < guide.time || now - guide.time >= .24 || g.distance(guide.start, g.p) > 48) {
+      guide = { state: g.state, door, mode: g.mode, time: now, start: { x: g.p.x, z: g.p.z },
+        points: g.pathTo(g.p, door), ready: g.doorStatus(door).open };
+      guides.set(renderer, guide);
+    }
+    if (!guide.points.length) return;
+    const u = renderer.unit, ink = guide.ready ? '#89eddb' : '#ffcb75';
+    let start = g.p, length = 0, next = 32;
+    for (const end of guide.points) {
+      if (!g.navigable(start, end)) return;
+      const distance = g.distance(start, end);
+      for (; next <= length + distance && distance > 0; next += 34) {
+        const ratio = (next - length) / distance;
+        const p = renderer.pos(start.x + (end.x - start.x) * ratio, g.zFor(start) + (g.zFor(end) - g.zFor(start)) * ratio);
+        if (p.x < -8 || p.x > renderer.W + 8) continue;
+        renderer.ellipse(p.x, p.y, 5 * u, 3 * u, '#071e24');
+        renderer.ellipse(p.x, p.y, 3.4 * u, 1.8 * u, ink);
+      }
+      length += distance;
+      start = end;
+    }
+    const p = renderer.pos(door.x, g.zFor(door));
+    renderer.ellipse(p.x, p.y, 26 * u, 8 * u, ink + '44');
+  }
   R.tacticalGround = function (t) {
+    routeGuide(this);
     fallback('tacticalGround', this, arguments);
     // This native stage runs before corpses and actors. The original draw()
     // still paints acid's bubbles, footprint and ACIDE warning over the PNG.

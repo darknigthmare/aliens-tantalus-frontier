@@ -1,22 +1,22 @@
 # Fleuve de la Douleur — bible de production détaillée
 
-Révision 2026-11-26.3 · Base récupérée 0.9.0-candidate.1
+Révision 2026-12-13.13 · Base récupérée 0.9.0-candidate.1
 
 Profils humains et créatures natifs, lieux, props et placements, équipements, mobilité, matériaux et mondes du DLC récupéré, avec les manquants identifiés dans les sources consultées.
 
 ## État de production
 
-**279 fiches**, **143 sprites en jeu**, **47 lieux avec fond peint**, **73 illustrations de production**, **28 fiches sans image du sujet**, **28 fiches sans aucune image**, **47 salles**, **64 connexions**, **113 familles de props**, **547 placements** et **118 détails de phase**.
+**279 fiches**, **143 sprites en jeu**, **47 lieux avec fond peint**, **90 illustrations de production**, **25 fiches sans image du sujet**, **11 fiches sans aucune image**, **47 salles**, **64 connexions**, **113 familles de props**, **547 placements** et **118 détails de phase**.
 
 Définition, génération, intégration et validations restent distinctes. Les fiches distinguent les sprites des copies d’études utilisées en arrière-plan dans la version visuelle. Aucun statut de fidélité 1:1 n’est certifié.
 
 | Domaine | Fiches | Avec sprite en jeu | Avec illustration de production | Sujet illustré en production | Sans image du sujet | Sans aucune image |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Personnages et créatures | 45 | 28 | 1 | 1 | 16 | 16 |
+| Personnages et créatures | 45 | 28 | 17 | 3 | 14 | 0 |
 | Lieux | 52 | 0 | 52 | 52 | 0 | 0 |
 | Armes et équipements | 27 | 15 | 4 | 4 | 8 | 8 |
 | Props et mobilier | 112 | 92 | 17 | 17 | 3 | 3 |
-| Véhicules | 5 | 1 | 3 | 3 | 1 | 1 |
+| Véhicules | 5 | 1 | 4 | 4 | 0 | 0 |
 | Vaisseaux | 5 | 1 | 4 | 4 | 0 | 0 |
 | Terrains et matériaux | 31 | 2 | 29 | 29 | 0 | 0 |
 | Planètes et satellites | 2 | 0 | 2 | 2 | 0 | 0 |
@@ -975,11 +975,11 @@ Prospecteur, l’un des frères Finch.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
 
-**Apparence :** Visage, costume précis et couleurs à documenter.
+**Apparence :** Visage, costume précis et couleurs à documenter. Proposition sur mannequin anonyme. Le ciré jaune tombe au-dessus du genou. Une sacoche brune en bandoulière et des bottes à semelle ocre évoquent les sorties sous la pluie.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Fiche de production manquante ; ni profil ni spawn ajouté par la bible.
+**Jeu :** Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** Hors parcours ou scène à préciser.
 
@@ -989,10 +989,33 @@ Prospecteur, l’un des frères Finch.
 
 **PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** context_image_only.
+
+#### Illustration de production — Otto Finch — Le ciré de prospection
+
+![Otto Finch — Le ciré de prospection](production/costume-otto-finch-study-v1.png)
+
+**Rôle :** étude de tenue sur mannequin anonyme. **Fichier :** `prod-costume-otto-finch-study-v1` ; 1024 × 1536 ; 2676237 octets.
+
+**Sources :** [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
+
+- La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes. (R5).
+
+**Interprétations :**
+
+- Le ciré jaune tombe au-dessus du genou. Une sacoche brune en bandoulière et des bottes à semelle ocre évoquent les sorties sous la pluie.
+
+**Chronologie :** Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire.
 
 **À compléter :**
 
+- Portrait et vêtements portés dans la scène précise à documenter.
 - Profil en jeu, PNG runtime et états propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
@@ -1009,11 +1032,11 @@ Prospecteur distinct d’Otto.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
 
-**Apparence :** Visage, costume précis et couleurs à documenter.
+**Apparence :** Visage, costume précis et couleurs à documenter. Proposition sur mannequin anonyme. Le plastron vert à poches contraste avec le pull côtelé couleur rouille. La loupe du casque et les gants clairs distinguent cette proposition de celle d’Otto.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Fiche de production manquante ; ni profil ni spawn ajouté par la bible.
+**Jeu :** Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** Hors parcours ou scène à préciser.
 
@@ -1023,10 +1046,33 @@ Prospecteur distinct d’Otto.
 
 **PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** context_image_only.
+
+#### Illustration de production — Curtis Finch — Salopette et casque de terrain
+
+![Curtis Finch — Salopette et casque de terrain](production/costume-curtis-finch-study-v1.png)
+
+**Rôle :** étude de tenue sur mannequin anonyme. **Fichier :** `prod-costume-curtis-finch-study-v1` ; 1024 × 1536 ; 2680846 octets.
+
+**Sources :** [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
+
+- La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes. (R5).
+
+**Interprétations :**
+
+- Le plastron vert à poches contraste avec le pull côtelé couleur rouille. La loupe du casque et les gants clairs distinguent cette proposition de celle d’Otto.
+
+**Chronologie :** Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire.
 
 **À compléter :**
 
+- Portrait et vêtements portés dans la scène précise à documenter.
 - Profil en jeu, PNG runtime et états propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
@@ -1043,11 +1089,11 @@ Marine de la garnison.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
 
-**Apparence :** Petit et corpulent ; traits fins et tenue à préciser.
+**Apparence :** Petit et corpulent ; traits fins et tenue à préciser. Proposition sur mannequin anonyme. Le mannequin trapu porte une veste vert bouteille serrée à la taille. Le pantalon ample se resserre au-dessus des bottines.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Fiche de production manquante ; ni profil ni spawn ajouté par la bible.
+**Jeu :** Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** Hors parcours ou scène à préciser.
 
@@ -1057,10 +1103,33 @@ Marine de la garnison.
 
 **PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** context_image_only.
+
+#### Illustration de production — Sergent Coughlin — La veste courte
+
+![Sergent Coughlin — La veste courte](production/costume-coughlin-study-v1.png)
+
+**Rôle :** étude de tenue sur mannequin anonyme. **Fichier :** `prod-costume-coughlin-study-v1` ; 1024 × 1536 ; 2807112 octets.
+
+**Sources :** [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
+
+- La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes. (R5).
+
+**Interprétations :**
+
+- Le mannequin trapu porte une veste vert bouteille serrée à la taille. Le pantalon ample se resserre au-dessus des bottines.
+
+**Chronologie :** Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire.
 
 **À compléter :**
 
+- Portrait et vêtements portés dans la scène précise à documenter.
 - Profil en jeu, PNG runtime et états propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
@@ -1077,11 +1146,11 @@ Marine de la garnison.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
 
-**Apparence :** Mince, pâle, nez aquilin ; tenue détaillée à documenter.
+**Apparence :** Mince, pâle, nez aquilin ; tenue détaillée à documenter. Proposition sur mannequin anonyme. Sur la silhouette élancée, les manches vertes prolongent les épaules grises. Le pantalon se termine par un revers court sur la chaussure noire.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Fiche de production manquante ; ni profil ni spawn ajouté par la bible.
+**Jeu :** Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** Hors parcours ou scène à préciser.
 
@@ -1091,10 +1160,33 @@ Marine de la garnison.
 
 **PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** context_image_only.
+
+#### Illustration de production — Soldat Stamovich — La chemise bicolore
+
+![Soldat Stamovich — La chemise bicolore](production/costume-stamovich-study-v1.png)
+
+**Rôle :** étude de tenue sur mannequin anonyme. **Fichier :** `prod-costume-stamovich-study-v1` ; 1024 × 1536 ; 2581479 octets.
+
+**Sources :** [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
+
+- La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes. (R5).
+
+**Interprétations :**
+
+- Sur la silhouette élancée, les manches vertes prolongent les épaules grises. Le pantalon se termine par un revers court sur la chaussure noire.
+
+**Chronologie :** Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire.
 
 **À compléter :**
 
+- Portrait et vêtements portés dans la scène précise à documenter.
 - Profil en jeu, PNG runtime et états propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
@@ -1111,11 +1203,11 @@ Marine identifié dans le chapitre 7.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
 
-**Apparence :** Visage, costume précis et couleurs à documenter.
+**Apparence :** Visage, costume précis et couleurs à documenter. Proposition sur mannequin anonyme. Une veste ouverte laisse voir le col ocre. La casquette pliée glissée sous la patte d’épaule et le pli du pantalon donnent une allure soignée.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Fiche de production manquante ; ni profil ni spawn ajouté par la bible.
+**Jeu :** Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** Hors parcours ou scène à préciser.
 
@@ -1125,10 +1217,33 @@ Marine identifié dans le chapitre 7.
 
 **PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** context_image_only.
+
+#### Illustration de production — Sergent Marvin Draper — Le col roulé ocre
+
+![Sergent Marvin Draper — Le col roulé ocre](production/costume-marvin-draper-study-v1.png)
+
+**Rôle :** étude de tenue sur mannequin anonyme. **Fichier :** `prod-costume-marvin-draper-study-v1` ; 1024 × 1536 ; 2715691 octets.
+
+**Sources :** [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
+
+- La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes. (R5).
+
+**Interprétations :**
+
+- Une veste ouverte laisse voir le col ocre. La casquette pliée glissée sous la patte d’épaule et le pli du pantalon donnent une allure soignée.
+
+**Chronologie :** Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire.
 
 **À compléter :**
 
+- Portrait et vêtements portés dans la scène précise à documenter.
 - Profil en jeu, PNG runtime et états propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
@@ -1145,11 +1260,11 @@ Membre de la garnison cité dans l’extrait.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
 
-**Apparence :** Visage, costume précis et couleurs à documenter.
+**Apparence :** Visage, costume précis et couleurs à documenter. Proposition sur mannequin anonyme. Les manches retroussées laissent voir le tricot clair. Un foulard bleu au col et des chaussures de toile ivoire éclaircissent la silhouette vert sauge.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Fiche de production manquante ; ni profil ni spawn ajouté par la bible.
+**Jeu :** Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** Hors parcours ou scène à préciser.
 
@@ -1159,10 +1274,33 @@ Membre de la garnison cité dans l’extrait.
 
 **PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** context_image_only.
+
+#### Illustration de production — Yousseff — La combinaison de service
+
+![Yousseff — La combinaison de service](production/costume-yousseff-study-v1.png)
+
+**Rôle :** étude de tenue sur mannequin anonyme. **Fichier :** `prod-costume-yousseff-study-v1` ; 1024 × 1536 ; 2769206 octets.
+
+**Sources :** [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
+
+- La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes. (R5).
+
+**Interprétations :**
+
+- Les manches retroussées laissent voir le tricot clair. Un foulard bleu au col et des chaussures de toile ivoire éclaircissent la silhouette vert sauge.
+
+**Chronologie :** Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire.
 
 **À compléter :**
 
+- Portrait et vêtements portés dans la scène précise à documenter.
 - Profil en jeu, PNG runtime et états propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
@@ -1179,11 +1317,11 @@ Chercheur de la Compagnie.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
 
-**Apparence :** Visage, costume précis et couleurs à documenter.
+**Apparence :** Visage, costume précis et couleurs à documenter. Proposition sur mannequin anonyme. Une blouse longue à boutonnage décentré couvre le pantalon gris. Deux crayons signalent la poche de poitrine.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Fiche de production manquante ; ni profil ni spawn ajouté par la bible.
+**Jeu :** Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** Hors parcours ou scène à préciser.
 
@@ -1193,10 +1331,33 @@ Chercheur de la Compagnie.
 
 **PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** context_image_only.
+
+#### Illustration de production — Dr Reese — La blouse ivoire
+
+![Dr Reese — La blouse ivoire](production/costume-reese-study-v1.png)
+
+**Rôle :** étude de tenue sur mannequin anonyme. **Fichier :** `prod-costume-reese-study-v1` ; 1024 × 1536 ; 2650605 octets.
+
+**Sources :** [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
+
+- La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes. (R5).
+
+**Interprétations :**
+
+- Une blouse longue à boutonnage décentré couvre le pantalon gris. Deux crayons signalent la poche de poitrine.
+
+**Chronologie :** Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire.
 
 **À compléter :**
 
+- Portrait et vêtements portés dans la scène précise à documenter.
 - Profil en jeu, PNG runtime et états propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
@@ -1213,11 +1374,11 @@ Chercheur distinct de Mori et Reese.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
 
-**Apparence :** Visage, costume précis et couleurs à documenter.
+**Apparence :** Visage, costume précis et couleurs à documenter. Proposition sur mannequin anonyme. Le manteau bleu usé reste ouvert sur un pull moutarde et un pantalon clair. Les lunettes accrochées à la poche permettent de distinguer la silhouette de celle de Reese.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Fiche de production manquante ; ni profil ni spawn ajouté par la bible.
+**Jeu :** Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** Hors parcours ou scène à préciser.
 
@@ -1227,10 +1388,33 @@ Chercheur distinct de Mori et Reese.
 
 **PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** context_image_only.
+
+#### Illustration de production — Dr Hidalgo — Le manteau de travail bleu
+
+![Dr Hidalgo — Le manteau de travail bleu](production/costume-hidalgo-study-v1.png)
+
+**Rôle :** étude de tenue sur mannequin anonyme. **Fichier :** `prod-costume-hidalgo-study-v1` ; 1024 × 1536 ; 2741764 octets.
+
+**Sources :** [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
+
+- La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes. (R5).
+
+**Interprétations :**
+
+- Le manteau bleu usé reste ouvert sur un pull moutarde et un pantalon clair. Les lunettes accrochées à la poche permettent de distinguer la silhouette de celle de Reese.
+
+**Chronologie :** Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire.
 
 **À compléter :**
 
+- Portrait et vêtements portés dans la scène précise à documenter.
 - Profil en jeu, PNG runtime et états propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
@@ -1247,11 +1431,11 @@ Identité du registre historique, sans profil individuel.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
 
-**Apparence :** Visage, costume précis et couleurs à documenter.
+**Apparence :** Visage, costume précis et couleurs à documenter. Proposition sur mannequin anonyme. Gilet matelassé brique, pull à grosses mailles et pantalon de denim indigo. La sacoche et les bottines en cuir reprennent les tons chauds du gilet.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Fiche de production manquante ; ni profil ni spawn ajouté par la bible.
+**Jeu :** Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** Hors parcours ou scène à préciser.
 
@@ -1261,10 +1445,33 @@ Identité du registre historique, sans profil individuel.
 
 **PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** context_image_only.
+
+#### Illustration de production — Samantha Monet — Une tenue civile
+
+![Samantha Monet — Une tenue civile](production/costume-monet-study-v1.png)
+
+**Rôle :** étude de tenue sur mannequin anonyme. **Fichier :** `prod-costume-monet-study-v1` ; 1024 × 1536 ; 2755340 octets.
+
+**Sources :** [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
+
+- Le registre du projet mentionne cette identité. L’extrait associé ne fournit pas une référence graphique complète. (R1).
+
+**Interprétations :**
+
+- Gilet matelassé brique, pull à grosses mailles et pantalon de denim indigo. La sacoche et les bottines en cuir reprennent les tons chauds du gilet.
+
+**Chronologie :** Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire.
 
 **À compléter :**
 
+- Portrait et vêtements portés dans la scène précise à documenter.
 - Profil en jeu, PNG runtime et états propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
@@ -1281,11 +1488,11 @@ Personnage de la récupération et de Gateway.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
 
-**Apparence :** Visage, costume précis et couleurs à documenter.
+**Apparence :** Visage, costume précis et couleurs à documenter. La chemise claire et le pantalon taille haute correspondent à l’audience de Gateway dans la collection V115. La couchette et l’hôpital demandent chacun une tenue différente.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Fiche de production manquante ; ni profil ni spawn ajouté par la bible.
+**Jeu :** Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** salvage_shuttle ; orbital_medical
 
@@ -1295,7 +1502,29 @@ Personnage de la récupération et de Gateway.
 
 **PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Ripley — audience à Gateway · référence de projet V115
+
+![Ripley — audience à Gateway · référence de projet V115](production/reference-ripley-v115.png)
+
+**Rôle :** référence du projet Aliens 1986 V115. **Fichier :** `prod-reference-ripley-v115` ; 1024 × 1536 ; 1492531 octets.
+
+**Sources :** [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
+
+- Le récit situe cette identité à Gateway. La tenue représentée provient de la collection visuelle Aliens 1986 du projet. (R1).
+
+**Interprétations :**
+
+- La chemise claire et le pantalon taille haute correspondent à l’audience de Gateway dans la collection V115. La couchette et l’hôpital demandent chacun une tenue différente.
+
+**Chronologie :** Référence comparative du projet Aliens 1986. Son emploi dans la séquence du roman reste à vérifier.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Cette copie conserve les octets du visuel V115. La comparaison concerne le sujet représenté, sans attestation de scène ni nouvelle intégration en jeu.
 
 **À compléter :**
 
@@ -1315,11 +1544,11 @@ Personnage lié à Gateway.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
 
-**Apparence :** Visage, costume précis et couleurs à documenter.
+**Apparence :** Visage, costume précis et couleurs à documenter. La chemise à carreaux et le gilet beige appartiennent à la tenue de terrain V115. La tenue de visite à Gateway reste à documenter séparément.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Fiche de production manquante ; ni profil ni spawn ajouté par la bible.
+**Jeu :** Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** orbital_medical
 
@@ -1329,7 +1558,29 @@ Personnage lié à Gateway.
 
 **PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Burke — gilet et chemise de terrain · référence de projet V115
+
+![Burke — gilet et chemise de terrain · référence de projet V115](production/reference-burke-v115.png)
+
+**Rôle :** référence du projet Aliens 1986 V115. **Fichier :** `prod-reference-burke-v115` ; 1024 × 1536 ; 1592804 octets.
+
+**Sources :** [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
+
+- Le récit situe cette identité à Gateway. La tenue représentée provient de la collection visuelle Aliens 1986 du projet. (R1).
+
+**Interprétations :**
+
+- La chemise à carreaux et le gilet beige appartiennent à la tenue de terrain V115. La tenue de visite à Gateway reste à documenter séparément.
+
+**Chronologie :** Référence comparative du projet Aliens 1986. Son emploi dans la séquence du roman reste à vérifier.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Cette copie conserve les octets du visuel V115. La comparaison concerne le sujet représenté, sans attestation de scène ni nouvelle intégration en jeu.
 
 **À compléter :**
 
@@ -1353,7 +1604,7 @@ Chat de Ripley ; acteur animal distinct des créatures hostiles.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Fiche de production manquante ; ni profil ni spawn ajouté par la bible.
+**Jeu :** Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** salvage_shuttle
 
@@ -1409,11 +1660,11 @@ Pilote du véhicule de descente de Brackett.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
 
-**Apparence :** Visage, costume précis et couleurs à documenter.
+**Apparence :** Visage, costume précis et couleurs à documenter. Proposition sur mannequin anonyme. Un harnais en toile claire traverse la combinaison orange. Les renforts aux genoux, les bottes bleues et le casque à micro proposent une lecture immédiate du poste de pilotage.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Fiche de production manquante ; ni profil ni spawn ajouté par la bible.
+**Jeu :** Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** dropship_arrival
 
@@ -1423,10 +1674,33 @@ Pilote du véhicule de descente de Brackett.
 
 **PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** context_image_only.
+
+#### Illustration de production — Tressa — La tenue de descente
+
+![Tressa — La tenue de descente](production/costume-tressa-study-v1.png)
+
+**Rôle :** étude de tenue sur mannequin anonyme. **Fichier :** `prod-costume-tressa-study-v1` ; 1024 × 1536 ; 2685398 octets.
+
+**Sources :** [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
+
+- La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes. (R1).
+
+**Interprétations :**
+
+- Un harnais en toile claire traverse la combinaison orange. Les renforts aux genoux, les bottes bleues et le casque à micro proposent une lecture immédiate du poste de pilotage.
+
+**Chronologie :** Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire.
 
 **À compléter :**
 
+- Portrait et vêtements portés dans la scène précise à documenter.
 - Profil en jeu, PNG runtime et états propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
@@ -1443,11 +1717,11 @@ Membre de la récupération spatiale.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
 
-**Apparence :** Visage, costume précis et couleurs à documenter.
+**Apparence :** Visage, costume précis et couleurs à documenter. Proposition sur mannequin anonyme. Sur le scaphandre ivoire, les épaules orange, les moufles brunes et la visière ambrée permettent de distinguer le premier membre de l’équipe de récupération.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Fiche de production manquante ; ni profil ni spawn ajouté par la bible.
+**Jeu :** Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** salvage_bay
 
@@ -1457,10 +1731,33 @@ Membre de la récupération spatiale.
 
 **PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** context_image_only.
+
+#### Illustration de production — Jernigan — Empiècements orange
+
+![Jernigan — Empiècements orange](production/costume-jernigan-study-v1.png)
+
+**Rôle :** étude de tenue sur mannequin anonyme. **Fichier :** `prod-costume-jernigan-study-v1` ; 1024 × 1536 ; 2786237 octets.
+
+**Sources :** [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
+
+- La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes. (R1).
+
+**Interprétations :**
+
+- Sur le scaphandre ivoire, les épaules orange, les moufles brunes et la visière ambrée permettent de distinguer le premier membre de l’équipe de récupération.
+
+**Chronologie :** Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire.
 
 **À compléter :**
 
+- Portrait et vêtements portés dans la scène précise à documenter.
 - Profil en jeu, PNG runtime et états propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
@@ -1477,11 +1774,11 @@ Membre de la récupération à individualiser.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
 
-**Apparence :** Visage, costume précis et couleurs à documenter.
+**Apparence :** Visage, costume précis et couleurs à documenter. Proposition sur mannequin anonyme. Les gants bleus reprennent la couleur du plastron et des guêtres. Une poche de toile latérale accompagne le vêtement de récupération.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Fiche de production manquante ; ni profil ni spawn ajouté par la bible.
+**Jeu :** Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** salvage_bay
 
@@ -1491,10 +1788,33 @@ Membre de la récupération à individualiser.
 
 **PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** context_image_only.
+
+#### Illustration de production — Landers — Le plastron bleu
+
+![Landers — Le plastron bleu](production/costume-landers-study-v1.png)
+
+**Rôle :** étude de tenue sur mannequin anonyme. **Fichier :** `prod-costume-landers-study-v1` ; 1024 × 1536 ; 2673554 octets.
+
+**Sources :** [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
+
+- La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes. (R1).
+
+**Interprétations :**
+
+- Les gants bleus reprennent la couleur du plastron et des guêtres. Une poche de toile latérale accompagne le vêtement de récupération.
+
+**Chronologie :** Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire.
 
 **À compléter :**
 
+- Portrait et vêtements portés dans la scène précise à documenter.
 - Profil en jeu, PNG runtime et états propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
@@ -1511,11 +1831,11 @@ Membre de la récupération à individualiser.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
 
-**Apparence :** Visage, costume précis et couleurs à documenter.
+**Apparence :** Visage, costume précis et couleurs à documenter. Proposition sur mannequin anonyme. Des rayures jaunes sur les manches reprennent le jaune des épaules. Une lampe domine la visière et les renforts gris signalent les articulations.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Fiche de production manquante ; ni profil ni spawn ajouté par la bible.
+**Jeu :** Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** salvage_bay
 
@@ -1525,10 +1845,33 @@ Membre de la récupération à individualiser.
 
 **PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** context_image_only.
+
+#### Illustration de production — Fleet — Les brassards jaunes
+
+![Fleet — Les brassards jaunes](production/costume-fleet-study-v1.png)
+
+**Rôle :** étude de tenue sur mannequin anonyme. **Fichier :** `prod-costume-fleet-study-v1` ; 1024 × 1536 ; 2738461 octets.
+
+**Sources :** [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
+
+- La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes. (R1).
+
+**Interprétations :**
+
+- Des rayures jaunes sur les manches reprennent le jaune des épaules. Une lampe domine la visière et les renforts gris signalent les articulations.
+
+**Chronologie :** Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire.
 
 **À compléter :**
 
+- Portrait et vêtements portés dans la scène précise à documenter.
 - Profil en jeu, PNG runtime et états propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
@@ -1545,11 +1888,11 @@ Reste au poste de pilotage pendant que les trois autres récupérateurs descende
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
 
-**Apparence :** Visage, costume précis et couleurs à documenter.
+**Apparence :** Visage, costume précis et couleurs à documenter. Proposition sur mannequin anonyme. Le blouson court en cuir usé laisse voir les poignets rayés de la combinaison marine. Un casque audio repose autour du cou.
 
 **Chronologie :** Récupération spatiale, 16 mai 2179.
 
-**Jeu :** Fiche de production manquante ; ni profil ni spawn ajouté par la bible.
+**Jeu :** Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** salvage_flight_deck
 
@@ -1559,10 +1902,33 @@ Reste au poste de pilotage pendant que les trois autres récupérateurs descende
 
 **PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** context_image_only.
+
+#### Illustration de production — Moore — La veste du quart
+
+![Moore — La veste du quart](production/costume-moore-study-v1.png)
+
+**Rôle :** étude de tenue sur mannequin anonyme. **Fichier :** `prod-costume-moore-study-v1` ; 1024 × 1536 ; 2717013 octets.
+
+**Sources :** [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
+
+- La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes. (R1).
+
+**Interprétations :**
+
+- Le blouson court en cuir usé laisse voir les poignets rayés de la combinaison marine. Un casque audio repose autour du cou.
+
+**Chronologie :** Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- La tenue est présentée sur mannequin anonyme. Le visage, le portrait individuel et les états de jeu restent à produire.
 
 **À compléter :**
 
+- Portrait et vêtements portés dans la scène précise à documenter.
 - Profil en jeu, PNG runtime et états propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
@@ -6232,11 +6598,15 @@ Machine du centre de loisirs avec état d’alimentation cohérent. 3 placement(
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor avec 1 exemplaire(s) physique(s) conservés sous rendu natif. 
+**Jeu :** Décor avec 1 exemplaire(s) physique(s) conservés sous rendu natif.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Centre de loisirs
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-41,"right":51,"top":-176,"bottom":0,"width":92,"height":176,"centerX":5,"mountHeight":0},"physicalFootprints":[{"id":"recreation-cover1","room":"recreation","footprint":{"w":125,"d":0.17}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- recreation-set-0 · recreation · x 24 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -6275,11 +6645,15 @@ Guide la circulation d’un espace industriel ou extérieur. 5 placement(s) de b
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Aire d’atterrissage ; Piste du plateau ; Plateau des relevés ; Accès au processeur un ; Terrasse des antennes
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-62,"right":60,"top":-68,"bottom":0,"width":122,"height":68,"centerX":-1,"mountHeight":0},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- pad-detail-3 · pad · x -120 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -6571,11 +6945,15 @@ Plaque technique fixée dans sa paroi. 5 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Conduits de l’habitat ; Conduits de l’infirmerie ; Conduits des prospecteurs ; Cache des conduits ; Renfoncement des câbles
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-36,"right":36,"top":-148,"bottom":-99,"width":72,"height":49,"centerX":0,"mountHeight":99},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- refuge-detail-3 · refuge · x 80 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -6615,11 +6993,15 @@ Liaison à raccorder à un appareil ou cheminement. 9 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Aire d’atterrissage ; Distribution électrique ; Galerie technique ; Plateau des relevés ; Monte-charge du processeur ; Conduits de l’habitat ; Conduits de l’infirmerie ; Conduits des prospecteurs ; Renfoncement des câbles
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-120,"right":98,"top":-117,"bottom":0,"width":218,"height":117,"centerX":-11,"mountHeight":0},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- power-set-4 · power · x 104 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -6663,11 +7045,16 @@ Réserve de câble sur bobine. 6 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 2 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Aire d’atterrissage ; Piste du plateau ; Plateau des relevés ; Accès au processeur un ; Terrasse des antennes ; Atelier de manutention
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-51,"right":51,"top":-67,"bottom":-9,"width":102,"height":58,"centerX":0,"mountHeight":9},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- road-detail-2 · road · x -120 · y 0
+- approach-detail-2 · approach · x 136 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -6708,11 +7095,17 @@ Support mural ou suspendu pour réseaux. 14 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 3 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Salle des archives ; Magasin de fret ; Distribution électrique ; Station de pompage ; Galerie technique ; Processeur six ; Monte-charge du processeur ; Soubassements envahis ; Galerie du refroidissement ; Conduits de l’habitat ; Conduits de l’infirmerie ; Conduits des prospecteurs ; Relais de communications ; Terrasse des antennes
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-66,"right":66,"top":-175,"bottom":-123,"width":132,"height":52,"centerX":0,"mountHeight":123},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- records-detail-2 · records · x 0 · y -64
+- service-detail-3 · service · x 0 · y -96
+- vent_med-detail-2 · vent_med · x 0 · y -48
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -6956,11 +7349,15 @@ Levage nécessitant support et charge cohérents. 4 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Garage des prospecteurs ; Monte-charge du processeur ; Hangar scientifique ; Atelier de manutention
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-25,"right":25,"top":-225,"bottom":-41,"width":50,"height":184,"centerX":0,"mountHeight":41},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- hangar-detail-0 · hangar · x -96 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -6999,11 +7396,15 @@ Assise des postes ou des espaces civils. 4 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Contrôle colonial ; Réfectoire ; Centre de loisirs ; Bureau des prospecteurs
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-24,"right":24,"top":-86,"bottom":0,"width":48,"height":86,"centerX":0,"mountHeight":0},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- mess-detail-0 · mess · x 104 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -7042,11 +7443,15 @@ Volume organique lié à la phase d’envahissement. 6 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor avec 1 exemplaire(s) physique(s) conservés sous rendu natif. 
+**Jeu :** Décor avec 1 exemplaire(s) physique(s) conservés sous rendu natif.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Soubassements envahis ; Galerie du refroidissement
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-38,"right":38,"top":-170,"bottom":-6,"width":76,"height":164,"centerX":0,"mountHeight":6},"physicalFootprints":[{"id":"hive-cover2","room":"hive","footprint":{"w":190,"d":0.14}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- coolant-set-2 · coolant · x -56 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -7130,11 +7535,16 @@ Pupitre et affichage associés à une fonction réelle. 10 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor avec 2 exemplaire(s) physique(s) conservés sous rendu natif. 
+**Jeu :** Décor avec 2 exemplaire(s) physique(s) conservés sous rendu natif.  Le décalage visuel de 2 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Contrôle colonial ; Laboratoire de la Compagnie ; Salle des archives ; Bureau des prospecteurs ; Hangar scientifique ; Navette de la Compagnie ; Relais de communications
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-40,"right":50,"top":-78,"bottom":0,"width":90,"height":78,"centerX":5,"mountHeight":0},"physicalFootprints":[{"id":"ops-cover1","room":"ops","footprint":{"w":210,"d":0.16}},{"id":"ops-cover2","room":"ops","footprint":{"w":170,"d":0.14}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- ops-set-2 · ops · x 56 · y 0
+- shuttle-set-2 · shuttle · x 72 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -7360,11 +7770,16 @@ Raccord aligné sur les volumes de ventilation. 4 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 2 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Conduits de l’habitat ; Conduits de l’infirmerie ; Conduits des prospecteurs ; Renfoncement des câbles
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-66,"right":66,"top":-175,"bottom":-123,"width":132,"height":52,"centerX":0,"mountHeight":123},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- vent_med-detail-0 · vent_med · x 0 · y -48
+- vent_survey-detail-0 · vent_survey · x 8 · y -96
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -7927,11 +8342,15 @@ Rangement au vitrage réellement transparent. 2 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Laboratoire de la Compagnie ; Atelier biomédical
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-57,"right":57,"top":-154,"bottom":3,"width":114,"height":157,"centerX":0,"mountHeight":-3},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- science-detail-0 · science · x 56 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -8139,11 +8558,16 @@ Vêtement accroché à hauteur cohérente. 5 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 2 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Poste de la garnison ; Logement des Jorden ; Navette de la Compagnie ; Buanderie ; Office de la cuisine
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-36,"right":36,"top":-145,"bottom":-33,"width":72,"height":112,"centerX":0,"mountHeight":33},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- shuttle-detail-0 · shuttle · x -80 · y 0
+- wash-detail-0 · wash · x 0 · y -128
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -8223,11 +8647,16 @@ Flexible sur support de service. 5 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 2 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Sas des arrivants ; Garage des prospecteurs ; Hangar scientifique ; Buanderie ; Dérivation des eaux grises
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-37,"right":37,"top":-107,"bottom":-4,"width":74,"height":103,"centerX":0,"mountHeight":4},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- garage-detail-2 · garage · x 48 · y 0
+- wash-detail-1 · wash · x -40 · y -32
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -8548,11 +8977,15 @@ Repère mural au-dessus du poste ou passage. 4 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Infirmerie ; Chambre d’isolement ; Réserve médicale ; Atelier biomédical
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-25,"right":25,"top":-142,"bottom":-90,"width":50,"height":52,"centerX":0,"mountHeight":90},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- med-detail-2 · med · x -48 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -8591,11 +9024,15 @@ Fournitures sur rangement médical identifiable. 4 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Infirmerie ; Réserve médicale ; Atelier biomédical
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-62,"right":62,"top":-170,"bottom":1,"width":124,"height":171,"centerX":0,"mountHeight":-1},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- biomed-set-5 · biomed · x -144 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -8871,11 +9308,16 @@ Informations murales de la colonie. 7 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 2 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Coursive centrale ; Contrôle colonial ; Poste de la garnison ; Coursive résidentielle ; Centre de loisirs ; Bureau des prospecteurs ; Office de la cuisine
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-36,"right":36,"top":-148,"bottom":-99,"width":72,"height":49,"centerX":0,"mountHeight":99},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- ops-detail-1 · ops · x 0 · y -64
+- briefing-detail-2 · briefing · x 0 · y -64
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -8917,11 +9359,15 @@ Réservoir, régulateur et support stable. 7 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Sas des arrivants ; Infirmerie ; Chambre d’isolement ; Laboratoire de la Compagnie ; Navette de la Compagnie ; Réserve médicale ; Atelier biomédical
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-18,"right":18,"top":-99,"bottom":1,"width":36,"height":100,"centerX":0,"mountHeight":-1},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- science-detail-2 · science · x -104 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -9008,11 +9454,15 @@ Interface fixée à la cloison ou à l’appareil. 4 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Sas des arrivants ; Distribution électrique ; Monte-charge du processeur
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-40,"right":50,"top":-78,"bottom":0,"width":90,"height":78,"centerX":5,"mountHeight":0},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- power-set-3 · power · x -72 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -9164,11 +9614,15 @@ Réseau technique continu avec fixations. 9 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor avec 1 exemplaire(s) physique(s) conservés sous rendu natif. 
+**Jeu :** Décor avec 1 exemplaire(s) physique(s) conservés sous rendu natif.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Station de pompage ; Galerie technique ; Processeur six ; Accès au processeur un ; Conduits de l’infirmerie ; Dérivation des eaux grises
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-120,"right":98,"top":-117,"bottom":0,"width":218,"height":117,"centerX":-11,"mountHeight":0},"physicalFootprints":[{"id":"processor6-cover2","room":"processor6","footprint":{"w":210,"d":0.14}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- drain-set-1 · drain · x -160 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -9213,11 +9667,17 @@ Changement de direction raccordé aux tronçons. 9 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 3 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Coursive centrale ; Coursive résidentielle ; Distribution électrique ; Station de pompage ; Galerie technique ; Processeur six ; Soubassements envahis ; Galerie du refroidissement ; Dérivation des eaux grises
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-60,"right":52,"top":-145,"bottom":-24,"width":112,"height":121,"centerX":-4,"mountHeight":24},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- concourse-detail-4 · concourse · x 48 · y 0
+- hab-detail-2 · hab · x -112 · y 0
+- processor6-detail-1 · processor6 · x -80 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -9349,11 +9809,15 @@ Séparation mobile autour des soins. 4 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Infirmerie ; Chambre d’isolement ; Réserve médicale ; Atelier biomédical
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-57,"right":57,"top":-154,"bottom":3,"width":114,"height":157,"centerX":0,"mountHeight":-3},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- isolation-detail-0 · isolation · x 144 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -9392,11 +9856,15 @@ Machine reliée au réseau, parfois physique. 7 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor avec 2 exemplaire(s) physique(s) conservés sous rendu natif. 
+**Jeu :** Décor avec 2 exemplaire(s) physique(s) conservés sous rendu natif.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Distribution électrique ; Station de pompage ; Processeur six ; Atelier de manutention ; Dérivation des eaux grises
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-70,"right":79,"top":-83,"bottom":0,"width":149,"height":83,"centerX":4.5,"mountHeight":0},"physicalFootprints":[{"id":"pump-cover2","room":"pump","footprint":{"w":175,"d":0.14}},{"id":"drain-cover2","room":"drain","footprint":{"w":240,"d":0.13}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- pump-detail-2 · pump · x 40 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -9691,11 +10159,15 @@ Affichage lié au contrôle local. 4 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Contrôle colonial ; Salle des archives ; Navette de la Compagnie
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-90,"right":90,"top":-160,"bottom":-56,"width":180,"height":104,"centerX":0,"mountHeight":56},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- ops-set-4 · ops · x -24 · y -128
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -10015,11 +10487,15 @@ Cuve, robinet et raccords. 7 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Réfectoire ; Infirmerie ; Chambre d’isolement ; Laboratoire de la Compagnie ; Buanderie ; Office de la cuisine ; Atelier biomédical
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-50,"right":60,"top":-107,"bottom":0,"width":110,"height":107,"centerX":5,"mountHeight":0},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- science-set-3 · science · x -96 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -10332,11 +10808,16 @@ Rangement mural d’outils. 5 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 2 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Garage des prospecteurs ; Magasin de fret ; Hangar scientifique ; Atelier biomédical ; Atelier de manutention
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-53,"right":53,"top":-139,"bottom":-78,"width":106,"height":61,"centerX":0,"mountHeight":78},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- garage-detail-3 · garage · x 96 · y 0
+- stores-detail-1 · stores · x 40 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -10504,11 +10985,15 @@ Indice au sol associé au passage et à la phase. 5 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Conduits de l’habitat ; Conduits de l’infirmerie ; Conduits des prospecteurs ; Cache des conduits ; Renfoncement des câbles
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-36,"right":36,"top":-148,"bottom":-99,"width":72,"height":49,"centerX":0,"mountHeight":99},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- vent_med-detail-4 · vent_med · x 112 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -10717,11 +11202,15 @@ Mobilier de service ; certaines instances restent physiques. 3 placement(s) de b
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor avec 1 exemplaire(s) physique(s) conservés sous rendu natif. 
+**Jeu :** Décor avec 1 exemplaire(s) physique(s) conservés sous rendu natif.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Coursive centrale ; Réfectoire
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-41,"right":51,"top":-176,"bottom":0,"width":92,"height":176,"centerX":5,"mountHeight":0},"physicalFootprints":[{"id":"concourse-cover2","room":"concourse","footprint":{"w":220,"d":0.14}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- concourse-set-3 · concourse · x -24 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -10760,11 +11249,16 @@ Grille fixée à une bouche ou un conduit. 13 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 2 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Sas des arrivants ; Logement des Jorden ; Laboratoire de la Compagnie ; Salle des archives ; Galerie technique ; Conduits de l’habitat ; Conduits de l’infirmerie ; Conduits des prospecteurs ; Cache des conduits ; Navette de la Compagnie ; Buanderie ; Relais de communications ; Renfoncement des câbles
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-66,"right":66,"top":-175,"bottom":-123,"width":132,"height":52,"centerX":0,"mountHeight":123},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- service-detail-2 · service · x 0 · y -96
+- vent_survey-detail-1 · vent_survey · x -104 · y -96
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -10812,11 +11306,17 @@ Repère horaire accroché au mur. 12 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 3 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Coursive centrale ; Contrôle colonial ; Poste de la garnison ; Centre de loisirs ; Infirmerie ; Chambre d’isolement ; Salle des archives ; Bureau des prospecteurs ; Buanderie ; Relais de communications ; Réserve médicale ; Office de la cuisine
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-25,"right":25,"top":-159,"bottom":-109,"width":50,"height":50,"centerX":0,"mountHeight":109},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- briefing-detail-3 · briefing · x -40 · y 0
+- relay-detail-4 · relay · x 72 · y 0
+- clinic_store-detail-3 · clinic_store · x 32 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -11075,11 +11575,15 @@ Châssis blanc, témoins verts et bleus. 1 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Infirmerie
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-26,"right":27,"top":-103,"bottom":0,"width":53,"height":103,"centerX":0.5,"mountHeight":0},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- med-v09-15 · med · x 0 · y -80
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -11758,7 +12262,7 @@ Piste historique du registre, sans présence authentifiée dans ce récit.
 
 **Provenance :** presence_dans_ce_recit_a_verifier. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Ne pas ajouter l’exosquelette sur la seule base d’autres scènes Aliens.
+**Apparence :** Ne pas ajouter l’exosquelette sur la seule base d’autres scènes Aliens. La vue de l’engin vide permet de comparer sa silhouette au matériel de manutention. Sa présence dans le roman reste à établir. Aucun véhicule jouable supplémentaire n’est introduit.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -11772,7 +12276,29 @@ Piste historique du registre, sans présence authentifiée dans ce récit.
 
 **PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — P5000 — poste vide, orienté à droite · référence de projet V115
+
+![P5000 — poste vide, orienté à droite · référence de projet V115](production/reference-p5000-v115.png)
+
+**Rôle :** référence du projet Aliens 1986 V115. **Fichier :** `prod-reference-p5000-v115` ; 1312 × 1199 ; 1647148 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de l’éditeur situe la campagne dans la colonie. Elle ne confirme pas la présence de cet engin. (S1).
+
+**Interprétations :**
+
+- La vue de l’engin vide permet de comparer sa silhouette au matériel de manutention. Sa présence dans le roman reste à établir. Aucun véhicule jouable supplémentaire n’est introduit.
+
+**Chronologie :** Référence comparative du projet Aliens 1986. Son emploi dans la séquence du roman reste à vérifier.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Cette copie conserve les octets du visuel V115. La comparaison concerne le sujet représenté, sans attestation de scène ni nouvelle intégration en jeu.
 
 **À compléter :**
 

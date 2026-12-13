@@ -4,9 +4,9 @@
   "dlc": "Alien: Earth",
   "edition": "V12 — intégration et sprites",
   "date": "2026-12-13",
-  "status": "pass12-scoped-archives-and-poses",
-  "completedImages": 116,
-  "generatedBytesTotal": 237717265,
+  "status": "pass13-creature-cycles",
+  "completedImages": 124,
+  "generatedBytesTotal": 251243174,
   "originalGenerationBytesPreserved": true,
   "runtimeSourceIncluded": true,
   "productionDeployment": false,
@@ -4604,6 +4604,791 @@
       "useSurface": "world",
       "renderer": "drawEarthRasterCreatureV12",
       "sourceLimit": "Étude adaptée au jeu. Les couleurs et le volume du modèle ne certifient aucune ressemblance avec un plan filmé."
+    },
+    {
+      "id": "cycle-bloom",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-bloom.png",
+      "bytes": 2329186,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "eb54e9a3031224eea4e4b47195960a28c1893c9a0a4e8771f13108bc61830d78",
+      "gitBlobSha": "7502cb2b5d9553cce54806a80b57485d94fd0e4d",
+      "label": "Orchidée · ouverture",
+      "kind": "cycle",
+      "creature": "orchid",
+      "alpha128XYWH": [
+        50,
+        26,
+        952,
+        1508
+      ],
+      "frameAlpha128XYWH": [
+        [
+          50,
+          26,
+          327,
+          701
+        ],
+        [
+          543,
+          26,
+          332,
+          701
+        ],
+        [
+          56,
+          792,
+          398,
+          712
+        ],
+        [
+          523,
+          784,
+          479,
+          750
+        ]
+      ],
+      "frames": [
+        [
+          46,
+          22,
+          335,
+          709,
+          268,
+          26,
+          0.271041
+        ],
+        [
+          539,
+          22,
+          340,
+          709,
+          754,
+          26,
+          0.271041
+        ],
+        [
+          52,
+          788,
+          406,
+          720,
+          251,
+          792,
+          0.266854
+        ],
+        [
+          519,
+          780,
+          487,
+          756,
+          767,
+          784,
+          0.253333
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass13-orchid-closed",
+        "earth-pass13-orchid-open"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Ouverture et fermeture entre les poses fixes de EN-26 et EN-45.",
+      "screenExact": false,
+      "animationFrames": 4,
+      "alphaBoundsMeasurement": "Alpha >= 128. XYWH. Chaque vue possède son ancrage dans le PNG original.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS13_20261213.json",
+      "useSurface": "world",
+      "renderer": "drawEarthCycleV13",
+      "sourceLimit": "Cycle adapté à partir du projet. Une étude dessinée de quatre poses ne certifie ni la cadence ni le détail filmé."
+    },
+    {
+      "id": "cycle-crawl-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-crawl-left.png",
+      "bytes": 2342273,
+      "width": 1774,
+      "height": 887,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "1ada10bfcbe2e7e2cb97b178e9fb48e2629478063f40c1e7d40b13b97718e81c",
+      "gitBlobSha": "60e762b1c88e266ad4d727f79050565690a3401f",
+      "label": "Facehugger · gauche",
+      "kind": "cycle",
+      "creature": "facehugger",
+      "alpha128XYWH": [
+        17,
+        95,
+        1725,
+        707
+      ],
+      "frameAlpha128XYWH": [
+        [
+          17,
+          118,
+          824,
+          241
+        ],
+        [
+          946,
+          95,
+          796,
+          265
+        ],
+        [
+          116,
+          478,
+          724,
+          324
+        ],
+        [
+          899,
+          556,
+          839,
+          246
+        ]
+      ],
+      "frames": [
+        [
+          13,
+          114,
+          832,
+          249,
+          381,
+          359,
+          0.13
+        ],
+        [
+          942,
+          91,
+          804,
+          273,
+          1290,
+          360,
+          0.13
+        ],
+        [
+          112,
+          474,
+          732,
+          332,
+          369,
+          802,
+          0.13
+        ],
+        [
+          895,
+          552,
+          847,
+          254,
+          1280,
+          802,
+          0.13
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass13-facehugger-left"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Marche et bond des cinq rencontres principales et des trois conduits, des deux côtés.",
+      "screenExact": false,
+      "animationFrames": 4,
+      "alphaBoundsMeasurement": "Alpha >= 128. XYWH. Chaque vue possède son ancrage dans le PNG original.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS13_20261213.json",
+      "useSurface": "world",
+      "renderer": "drawEarthCycleV13",
+      "sourceLimit": "Cycle adapté à partir du projet. Une étude dessinée de quatre poses ne certifie ni la cadence ni le détail filmé."
+    },
+    {
+      "id": "cycle-crawl-right",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-crawl-right.png",
+      "bytes": 1334052,
+      "width": 1774,
+      "height": 887,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "dd56890d069e177b582e2b2c1935abda82b4c70df7097a08fdaccc7a2c9fe83e",
+      "gitBlobSha": "1eca391a79fc5dddb4044d8c8eeef9b3357fa6bf",
+      "label": "Facehugger · droite",
+      "kind": "cycle",
+      "creature": "facehugger",
+      "alpha128XYWH": [
+        35,
+        73,
+        1711,
+        732
+      ],
+      "frameAlpha128XYWH": [
+        [
+          35,
+          152,
+          813,
+          215
+        ],
+        [
+          930,
+          73,
+          790,
+          293
+        ],
+        [
+          43,
+          536,
+          803,
+          269
+        ],
+        [
+          917,
+          575,
+          829,
+          230
+        ]
+      ],
+      "frames": [
+        [
+          31,
+          148,
+          821,
+          223,
+          470,
+          367,
+          0.13
+        ],
+        [
+          926,
+          69,
+          798,
+          301,
+          1340,
+          366,
+          0.13
+        ],
+        [
+          39,
+          532,
+          811,
+          277,
+          481,
+          805,
+          0.13
+        ],
+        [
+          913,
+          571,
+          837,
+          238,
+          1350,
+          805,
+          0.13
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass13-facehugger-rest"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Marche et bond des cinq rencontres principales et des trois conduits, des deux côtés.",
+      "screenExact": false,
+      "animationFrames": 4,
+      "alphaBoundsMeasurement": "Alpha >= 128. XYWH. Chaque vue possède son ancrage dans le PNG original.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS13_20261213.json",
+      "useSurface": "world",
+      "renderer": "drawEarthCycleV13",
+      "sourceLimit": "Cycle adapté à partir du projet. Une étude dessinée de quatre poses ne certifie ni la cadence ni le détail filmé."
+    },
+    {
+      "id": "cycle-flight-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-flight-left.png",
+      "bytes": 1654016,
+      "width": 1774,
+      "height": 887,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "59fd8644dd6a5757f8b2d106135a55d316c1ef54612b337707c567b476cc4763",
+      "gitBlobSha": "abfb0c7fe09161dc75fcc4cf10c968c856e7886d",
+      "label": "Mouche · gauche",
+      "kind": "cycle",
+      "creature": "fly",
+      "alpha128XYWH": [
+        71,
+        4,
+        1639,
+        849
+      ],
+      "frameAlpha128XYWH": [
+        [
+          107,
+          4,
+          674,
+          431
+        ],
+        [
+          912,
+          114,
+          798,
+          316
+        ],
+        [
+          71,
+          513,
+          705,
+          340
+        ],
+        [
+          950,
+          466,
+          718,
+          373
+        ]
+      ],
+      "frames": [
+        [
+          103,
+          0,
+          682,
+          439,
+          373,
+          221,
+          0.139
+        ],
+        [
+          908,
+          110,
+          806,
+          324,
+          1248,
+          221,
+          0.139
+        ],
+        [
+          67,
+          509,
+          713,
+          348,
+          368,
+          625,
+          0.139
+        ],
+        [
+          946,
+          462,
+          726,
+          381,
+          1240,
+          625,
+          0.139
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass13-fly-left"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Battement en vol des deux côtés pour les huit rencontres.",
+      "screenExact": false,
+      "animationFrames": 4,
+      "alphaBoundsMeasurement": "Alpha >= 128. XYWH. Chaque vue possède son ancrage dans le PNG original.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS13_20261213.json",
+      "useSurface": "world",
+      "renderer": "drawEarthCycleV13",
+      "sourceLimit": "Cycle adapté à partir du projet. Une étude dessinée de quatre poses ne certifie ni la cadence ni le détail filmé."
+    },
+    {
+      "id": "cycle-flight-right",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-flight-right.png",
+      "bytes": 1414948,
+      "width": 1774,
+      "height": 887,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "410abee42f4eb5bef07058456010f73f8be1123fa1bffffbc2859089d219da2e",
+      "gitBlobSha": "956fb4da786c0417fe3269871282b8c6c24c7c6d",
+      "label": "Mouche · droite",
+      "kind": "cycle",
+      "creature": "fly",
+      "alpha128XYWH": [
+        121,
+        7,
+        1631,
+        862
+      ],
+      "frameAlpha128XYWH": [
+        [
+          170,
+          7,
+          604,
+          425
+        ],
+        [
+          930,
+          80,
+          822,
+          352
+        ],
+        [
+          121,
+          505,
+          692,
+          364
+        ],
+        [
+          974,
+          496,
+          717,
+          364
+        ]
+      ],
+      "frames": [
+        [
+          166,
+          3,
+          612,
+          433,
+          472,
+          211,
+          0.139
+        ],
+        [
+          926,
+          76,
+          830,
+          360,
+          1340,
+          211,
+          0.139
+        ],
+        [
+          117,
+          501,
+          700,
+          372,
+          451,
+          642,
+          0.139
+        ],
+        [
+          970,
+          492,
+          725,
+          372,
+          1350,
+          642,
+          0.139
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass13-fly-hover"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Battement en vol des deux côtés pour les huit rencontres.",
+      "screenExact": false,
+      "animationFrames": 4,
+      "alphaBoundsMeasurement": "Alpha >= 128. XYWH. Chaque vue possède son ancrage dans le PNG original.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS13_20261213.json",
+      "useSurface": "world",
+      "renderer": "drawEarthCycleV13",
+      "sourceLimit": "Cycle adapté à partir du projet. Une étude dessinée de quatre poses ne certifie ni la cadence ni le détail filmé."
+    },
+    {
+      "id": "cycle-host-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-host-left.png",
+      "bytes": 1097870,
+      "width": 1103,
+      "height": 1426,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "b6b790ef7cd0c8bdca464ca6008d35cb9c0bbe2873d08729befd04813617a4e3",
+      "gitBlobSha": "f84647b9ce2a5a51409545e854682df3253d5e9b",
+      "label": "Hôte mobile · gauche",
+      "kind": "cycle",
+      "creature": "eye_host",
+      "alpha128XYWH": [
+        53,
+        17,
+        888,
+        1377
+      ],
+      "frameAlpha128XYWH": [
+        [
+          64,
+          17,
+          421,
+          662
+        ],
+        [
+          699,
+          17,
+          236,
+          661
+        ],
+        [
+          53,
+          730,
+          446,
+          663
+        ],
+        [
+          694,
+          731,
+          247,
+          663
+        ]
+      ],
+      "frames": [
+        [
+          60,
+          13,
+          429,
+          670,
+          285,
+          679,
+          0.183
+        ],
+        [
+          695,
+          13,
+          244,
+          669,
+          832,
+          678,
+          0.183
+        ],
+        [
+          49,
+          726,
+          454,
+          671,
+          286,
+          1393,
+          0.183
+        ],
+        [
+          690,
+          727,
+          255,
+          671,
+          849,
+          1394,
+          0.183
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass13-field-eye-host"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Marche orientée de l’hôte de EN-27. Le pas dépend de la distance parcourue.",
+      "screenExact": false,
+      "animationFrames": 4,
+      "alphaBoundsMeasurement": "Alpha >= 128. XYWH. Chaque vue possède son ancrage dans le PNG original.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS13_20261213.json",
+      "useSurface": "world",
+      "renderer": "drawEarthCycleV13",
+      "sourceLimit": "Cycle adapté à partir du projet. Une étude dessinée de quatre poses ne certifie ni la cadence ni le détail filmé."
+    },
+    {
+      "id": "cycle-host-right",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-host-right.png",
+      "bytes": 1266973,
+      "width": 1103,
+      "height": 1426,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "b38098577a5545acc29ac41e7620809f5c6e0abdc92f27656dc967cb9932c565",
+      "gitBlobSha": "6cb6f5a43ddfe6b8ed536f10fa10c801f5ec40ab",
+      "label": "Hôte mobile · droite",
+      "kind": "cycle",
+      "creature": "eye_host",
+      "alpha128XYWH": [
+        58,
+        14,
+        884,
+        1348
+      ],
+      "frameAlpha128XYWH": [
+        [
+          58,
+          16,
+          458,
+          661
+        ],
+        [
+          689,
+          14,
+          243,
+          665
+        ],
+        [
+          73,
+          712,
+          465,
+          649
+        ],
+        [
+          663,
+          705,
+          279,
+          657
+        ]
+      ],
+      "frames": [
+        [
+          54,
+          12,
+          466,
+          669,
+          275,
+          677,
+          0.183
+        ],
+        [
+          685,
+          10,
+          251,
+          673,
+          807,
+          679,
+          0.183
+        ],
+        [
+          69,
+          708,
+          473,
+          657,
+          275,
+          1361,
+          0.183
+        ],
+        [
+          659,
+          701,
+          287,
+          665,
+          801,
+          1362,
+          0.183
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass13-field-eye-host"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Marche orientée de l’hôte de EN-27. Le pas dépend de la distance parcourue.",
+      "screenExact": false,
+      "animationFrames": 4,
+      "alphaBoundsMeasurement": "Alpha >= 128. XYWH. Chaque vue possède son ancrage dans le PNG original.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS13_20261213.json",
+      "useSurface": "world",
+      "renderer": "drawEarthCycleV13",
+      "sourceLimit": "Cycle adapté à partir du projet. Une étude dessinée de quatre poses ne certifie ni la cadence ni le détail filmé."
+    },
+    {
+      "id": "cycle-observation",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-observation.png",
+      "bytes": 2086591,
+      "width": 1426,
+      "height": 1103,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "afb8b457487e383246a189051fa7e3265891d9ace3523ce9a28c9717a7f43277",
+      "gitBlobSha": "99f60a3acfb0eb6490c4d6cedbae21a658135f98",
+      "label": "Hôte ovin · clignement",
+      "kind": "cycle",
+      "creature": "eye_caged",
+      "alpha128XYWH": [
+        53,
+        17,
+        1344,
+        1046
+      ],
+      "frameAlpha128XYWH": [
+        [
+          53,
+          17,
+          627,
+          493
+        ],
+        [
+          767,
+          17,
+          629,
+          493
+        ],
+        [
+          54,
+          570,
+          632,
+          493
+        ],
+        [
+          767,
+          569,
+          630,
+          494
+        ]
+      ],
+      "frames": [
+        [
+          49,
+          13,
+          635,
+          501,
+          336,
+          510,
+          0.142
+        ],
+        [
+          763,
+          13,
+          637,
+          501,
+          1049,
+          510,
+          0.142
+        ],
+        [
+          50,
+          566,
+          640,
+          501,
+          336,
+          1063,
+          0.142
+        ],
+        [
+          763,
+          565,
+          638,
+          502,
+          1049,
+          1063,
+          0.142
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass13-field-eye-caged"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Clignement et regard de l’hôte ovin immobile de EN-16.",
+      "screenExact": false,
+      "animationFrames": 4,
+      "alphaBoundsMeasurement": "Alpha >= 128. XYWH. Chaque vue possède son ancrage dans le PNG original.",
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS13_20261213.json",
+      "useSurface": "world",
+      "renderer": "drawEarthCycleV13",
+      "sourceLimit": "Cycle adapté à partir du projet. Une étude dessinée de quatre poses ne certifie ni la cadence ni le détail filmé."
     }
   ],
   "references": [
@@ -5054,6 +5839,70 @@
       "path": "modules/alien-earth/v12/assets/raster-v12/orchid-open.png",
       "sha256": "0b6d3643e9756e339f896ebffbb773c024858c7c95e2a0bccafd056ec4d7fe9c",
       "sourceBaseCommit": "dc1c5bd65e9596fdfc84a2844027613a00bb96b9"
+    },
+    {
+      "id": "earth-pass13-facehugger-left",
+      "label": "Spécimen au repos · profil gauche",
+      "kind": "PNG fourni par le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/facehugger-left.png",
+      "sha256": "8f5407329c144c05606865af157d249fb9d114b79081610caf18f298b69f1a2a",
+      "sourceBaseCommit": "7ccd51b0d2272a255bdb2c9e5514a17f5617aff7"
+    },
+    {
+      "id": "earth-pass13-facehugger-rest",
+      "label": "Facehugger — repos après contact",
+      "kind": "PNG fourni par le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/facehugger-rest.png",
+      "sha256": "a30c7ecd5fb6e24a86f884d0dd4d59a86f40428d54842febc4ec7492f2682779",
+      "sourceBaseCommit": "7ccd51b0d2272a255bdb2c9e5514a17f5617aff7"
+    },
+    {
+      "id": "earth-pass13-field-eye-caged",
+      "label": "L’Œil · hôte ovin",
+      "kind": "PNG fourni par le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/field-eye-caged.png",
+      "sha256": "01f00e9f3f8a6007c3d685a0412326aad408d333dd9976400ed713862182181c",
+      "sourceBaseCommit": "7ccd51b0d2272a255bdb2c9e5514a17f5617aff7"
+    },
+    {
+      "id": "earth-pass13-field-eye-host",
+      "label": "L’Œil · hôte humanoïde",
+      "kind": "PNG fourni par le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/field-eye-host.png",
+      "sha256": "fd43b86d4eb9881bc744a302a665c46943c1806cf56c78fc9089b128a311e88c",
+      "sourceBaseCommit": "7ccd51b0d2272a255bdb2c9e5514a17f5617aff7"
+    },
+    {
+      "id": "earth-pass13-fly-hover",
+      "label": "D. brachychaeta — pose de vol",
+      "kind": "PNG fourni par le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/fly-hover.png",
+      "sha256": "38acf32a831c11f3d2f64a825cf4b5fa28aa19ef1cde8c2d7f4a0b4f57150903",
+      "sourceBaseCommit": "7ccd51b0d2272a255bdb2c9e5514a17f5617aff7"
+    },
+    {
+      "id": "earth-pass13-fly-left",
+      "label": "Mouche · profil gauche, ailes levées",
+      "kind": "PNG fourni par le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/fly-left.png",
+      "sha256": "9e0369874869aafe22263e66bc313a136cd58fcbea5e34d15a58b4c02d676e2d",
+      "sourceBaseCommit": "7ccd51b0d2272a255bdb2c9e5514a17f5617aff7"
+    },
+    {
+      "id": "earth-pass13-orchid-closed",
+      "label": "D. plumbicare — capsule fermée",
+      "kind": "PNG fourni par le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/orchid-closed.png",
+      "sha256": "38cf2105e5827c117f8745974d7f4c519d7a358ae6905331357901e31e52637a",
+      "sourceBaseCommit": "7ccd51b0d2272a255bdb2c9e5514a17f5617aff7"
+    },
+    {
+      "id": "earth-pass13-orchid-open",
+      "label": "D. plumbicare — corolle ouverte",
+      "kind": "PNG fourni par le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/orchid-open.png",
+      "sha256": "0b6d3643e9756e339f896ebffbb773c024858c7c95e2a0bccafd056ec4d7fe9c",
+      "sourceBaseCommit": "7ccd51b0d2272a255bdb2c9e5514a17f5617aff7"
     }
   ],
   "originalModule": {
@@ -5075,9 +5924,9 @@
     }
   ],
   "verification": {
-    "pngSignature": "116 checked",
-    "pngIHDRDimensions": "116 checked",
-    "pngFormat": "46 RGBA8 and 70 RGB8",
+    "pngSignature": "124 checked",
+    "pngIHDRDimensions": "124 checked",
+    "pngFormat": "54 RGBA8 and 70 RGB8",
     "sha256": "calculated from exact PNG bytes",
     "base8NodeModuleTests": 1240,
     "base8RealBrowserChecks": 13,
@@ -6315,6 +7164,12 @@
       "newOriginalPngs": 8,
       "terminalCount": 20,
       "organismGuidePlates": 8
+    },
+    "pass13_20261213": {
+      "report": "PASS13_20261213.json",
+      "newOriginalPngs": 8,
+      "newFrames": 32,
+      "animatedFamilies": 5
     }
   },
   "history": [
@@ -6405,10 +7260,17 @@
       "generatedBytesTotal": 226741116,
       "sourceBaseCommit": "dc1c5bd65e9596fdfc84a2844027613a00bb96b9",
       "earlierVerificationPreserved": true
+    },
+    {
+      "phase": "before-pass13-creature-cycles",
+      "completedImages": 116,
+      "generatedBytesTotal": 237717265,
+      "sourceBaseCommit": "7ccd51b0d2272a255bdb2c9e5514a17f5617aff7",
+      "earlierVerificationPreserved": true
     }
   ],
   "validatedCodeCommit": "6ac32413c6b0c00d3e4d9fe8a35561ac430804b0",
-  "finalBrowserValidationScope": "PASS12_20261213.json couvre les bornes de 20 archives, le codex et les poses ajoutées. Les animations et la conformité aux plans de tournage restent partielles.",
+  "finalBrowserValidationScope": "PASS13_20261213.json décrit les cinq familles animées sur les dessins du jeu. Les cycles ne sont pas mesurés sur des plans de la série.",
   "runtimeUnchangedSinceValidatedCommit": false,
-  "continuationBaseCommit": "dc1c5bd65e9596fdfc84a2844027613a00bb96b9"
+  "continuationBaseCommit": "7ccd51b0d2272a255bdb2c9e5514a17f5617aff7"
 }

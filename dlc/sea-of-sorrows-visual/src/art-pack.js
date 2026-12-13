@@ -5,7 +5,7 @@
 root.SoSArtPack = {
   "version": 1,
   "coordinateSpace": "source-image-pixels",
-  "spriteCount": 180,
+  "spriteCount": 193,
   "assets": {
     "characters": {
       "adams": {
@@ -3380,6 +3380,325 @@ root.SoSArtPack = {
         "terrainScope": [
           "workshop"
         ]
+      },
+      "home": {
+        "src": "sprites/terrain/home.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          36,
+          37,
+          1184,
+          1186
+        ],
+        "pivot": [
+          628.0,
+          630.0
+        ],
+        "worldHeight": 174,
+        "facing": "none",
+        "sceneScope": [
+          "s05"
+        ],
+        "terrainScope": [
+          "home"
+        ],
+        "label": "Dalles en vinyle"
+      },
+      "ship": {
+        "src": "sprites/terrain/ship.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          33,
+          31,
+          1187,
+          1194
+        ],
+        "pivot": [
+          626.5,
+          628.0
+        ],
+        "worldHeight": 174,
+        "facing": "none",
+        "sceneScope": [
+          "s07",
+          "s39"
+        ],
+        "terrainScope": [
+          "ship"
+        ],
+        "label": "Pont pressurisé"
+      },
+      "armory": {
+        "src": "sprites/terrain/armory.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          35,
+          35,
+          1185,
+          1191
+        ],
+        "pivot": [
+          627.5,
+          630.5
+        ],
+        "worldHeight": 174,
+        "facing": "none",
+        "sceneScope": [
+          "s09"
+        ],
+        "terrainScope": [
+          "armory"
+        ],
+        "label": "Plaques antidérapantes"
+      },
+      "derelict": {
+        "src": "sprites/terrain/derelict.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          23,
+          16,
+          1202,
+          1221
+        ],
+        "pivot": [
+          624.0,
+          626.5
+        ],
+        "worldHeight": 174,
+        "facing": "none",
+        "sceneScope": [
+          "s19"
+        ],
+        "terrainScope": [
+          "derelict"
+        ],
+        "label": "Dépôts calcaires"
+      },
+      "alien": {
+        "src": "sprites/terrain/alien.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          13,
+          16,
+          1226,
+          1232
+        ],
+        "pivot": [
+          626.0,
+          632.0
+        ],
+        "worldHeight": 174,
+        "facing": "none",
+        "sceneScope": [
+          "s20"
+        ],
+        "terrainScope": [
+          "alien"
+        ],
+        "label": "Céramique fracturée"
+      },
+      "ossuary": {
+        "src": "sprites/terrain/ossuary.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          24,
+          24,
+          1202,
+          1212
+        ],
+        "pivot": [
+          625.0,
+          630.0
+        ],
+        "worldHeight": 174,
+        "facing": "none",
+        "sceneScope": [
+          "s23"
+        ],
+        "terrainScope": [
+          "ossuary"
+        ],
+        "label": "Silt fossilifère"
+      },
+      "stairs": {
+        "src": "sprites/terrain/stairs.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          113,
+          120,
+          1023,
+          1025
+        ],
+        "pivot": [
+          624.5,
+          632.5
+        ],
+        "worldHeight": 174,
+        "facing": "none",
+        "sceneScope": [
+          "s31",
+          "s35"
+        ],
+        "terrainScope": [
+          "stairs"
+        ],
+        "label": "Tôle de palier"
+      },
+      "queen": {
+        "src": "sprites/terrain/queen.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          20,
+          18,
+          1212,
+          1222
+        ],
+        "pivot": [
+          626.0,
+          629.0
+        ],
+        "worldHeight": 174,
+        "facing": "none",
+        "sceneScope": [
+          "s33"
+        ],
+        "terrainScope": [
+          "queen"
+        ],
+        "label": "Éventail de résine"
+      },
+      "camp": {
+        "src": "sprites/terrain/camp.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          36,
+          31,
+          1188,
+          1201
+        ],
+        "pivot": [
+          630.0,
+          631.5
+        ],
+        "worldHeight": 174,
+        "facing": "none",
+        "sceneScope": [
+          "s12"
+        ],
+        "terrainScope": [
+          "camp"
+        ],
+        "label": "Plancher ensablé"
+      },
+      "ruins": {
+        "src": "sprites/terrain/ruins.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          159,
+          155,
+          937,
+          945
+        ],
+        "pivot": [
+          627.5,
+          627.5
+        ],
+        "worldHeight": 174,
+        "facing": "none",
+        "sceneScope": [
+          "s21",
+          "s22",
+          "s43"
+        ],
+        "terrainScope": [
+          "ruins"
+        ],
+        "label": "Blocs de basalte"
+      },
+      "bridge": {
+        "src": "sprites/terrain/bridge.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          30,
+          32,
+          1194,
+          1203
+        ],
+        "pivot": [
+          627.0,
+          633.5
+        ],
+        "worldHeight": 174,
+        "facing": "none",
+        "sceneScope": [
+          "s25"
+        ],
+        "terrainScope": [
+          "bridge"
+        ],
+        "label": "Grille de passerelle"
+      },
+      "lift": {
+        "src": "sprites/terrain/lift.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          25,
+          20,
+          1203,
+          1218
+        ],
+        "pivot": [
+          626.5,
+          629.0
+        ],
+        "worldHeight": 174,
+        "facing": "none",
+        "sceneScope": [
+          "s14",
+          "s15",
+          "s30"
+        ],
+        "terrainScope": [
+          "lift"
+        ],
+        "label": "Plaques de mine"
+      },
+      "hangar": {
+        "src": "sprites/terrain/hangar.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          24,
+          31,
+          1204,
+          1200
+        ],
+        "pivot": [
+          626.0,
+          631.0
+        ],
+        "worldHeight": 174,
+        "facing": "none",
+        "sceneScope": [
+          "s10",
+          "s37"
+        ],
+        "terrainScope": [
+          "hangar"
+        ],
+        "label": "Béton de piste"
       }
     },
     "backdrop": {

@@ -265,6 +265,14 @@
     if (prop.collidable || prop.footprint) return false;
     const position = this.project(prop.x, prop.z), scale = this.scale * (.8 + prop.z * .28);
     if (layout) {
+      // The original room projection remains authoritative for gameplay.
+      // Apply this offset only after confirming a real nonphysical map prop
+      // and a decoded image. A failed draw still uses the native position.
+      if (Object.hasOwn(sprites.decorativeMounts, prop.id)) {
+        const [dx, dy] = sprites.decorativeMounts[prop.id];
+        position.x += dx * this.scale;
+        position.y += dy * this.scale;
+      }
       const visibleWidth = entry.asset.height * entry.asset.bounds.w / entry.asset.bounds.h;
       // For the survey marks the native envelope also includes a light halo.
       // Scale the metal body to its fitting. The lamp and bloom remain live.

@@ -209,6 +209,56 @@ globalThis.ROP_SPRITE_MANIFEST = {"schema":1,"id":"river-of-pain-visual-v1","ass
       left, right, top, bottom, width: right - left, height: bottom - top,
       centerX: (left + right) / 2, mountHeight: -bottom
     })])));
+  // Presentation only, in model units. A few crowded wall fixtures need
+  // separate mounting points. Keys are exact room placement ids. Floor props
+  // only move sideways; collisions, interactive hardware and labels stay put.
+  const decorativeMounts = Object.freeze({
+    'pad-detail-3': Object.freeze([-120, 0]),
+    'concourse-set-3': Object.freeze([-24, 0]),
+    'concourse-detail-4': Object.freeze([48, 0]),
+    'ops-set-2': Object.freeze([56, 0]),
+    'ops-set-4': Object.freeze([-24, -128]),
+    'ops-detail-1': Object.freeze([0, -64]),
+    'briefing-detail-2': Object.freeze([0, -64]),
+    'briefing-detail-3': Object.freeze([-40, 0]),
+    'hab-detail-2': Object.freeze([-112, 0]),
+    'mess-detail-0': Object.freeze([104, 0]),
+    'recreation-set-0': Object.freeze([24, 0]),
+    'med-detail-2': Object.freeze([-48, 0]),
+    'med-v09-15': Object.freeze([0, -80]),
+    'isolation-detail-0': Object.freeze([144, 0]),
+    'science-set-3': Object.freeze([-96, 0]),
+    'science-detail-0': Object.freeze([56, 0]),
+    'science-detail-2': Object.freeze([-104, 0]),
+    'records-detail-2': Object.freeze([0, -64]),
+    'garage-detail-2': Object.freeze([48, 0]),
+    'garage-detail-3': Object.freeze([96, 0]),
+    'stores-detail-1': Object.freeze([40, 0]),
+    'power-set-3': Object.freeze([-72, 0]),
+    'power-set-4': Object.freeze([104, 0]),
+    'pump-detail-2': Object.freeze([40, 0]),
+    'service-detail-2': Object.freeze([0, -96]),
+    'service-detail-3': Object.freeze([0, -96]),
+    'road-detail-2': Object.freeze([-120, 0]),
+    'processor6-detail-1': Object.freeze([-80, 0]),
+    'approach-detail-2': Object.freeze([136, 0]),
+    'coolant-set-2': Object.freeze([-56, 0]),
+    'vent_med-detail-0': Object.freeze([0, -48]),
+    'vent_med-detail-2': Object.freeze([0, -48]),
+    'vent_med-detail-4': Object.freeze([112, 0]),
+    'vent_survey-detail-0': Object.freeze([8, -96]),
+    'vent_survey-detail-1': Object.freeze([-104, -96]),
+    'refuge-detail-3': Object.freeze([80, 0]),
+    'hangar-detail-0': Object.freeze([-96, 0]),
+    'shuttle-set-2': Object.freeze([72, 0]),
+    'shuttle-detail-0': Object.freeze([-80, 0]),
+    'wash-detail-0': Object.freeze([0, -128]),
+    'wash-detail-1': Object.freeze([-40, -32]),
+    'relay-detail-4': Object.freeze([72, 0]),
+    'clinic_store-detail-3': Object.freeze([32, 0]),
+    'biomed-set-5': Object.freeze([-144, 0]),
+    'drain-set-1': Object.freeze([-160, 0])
+  });
   const identifier = /^[a-z][a-z0-9_-]{0,95}$/;
   const fileName = /^assets\/[a-z0-9][a-z0-9_/-]*\.png$/;
   const finite = value => typeof value === 'number' && Number.isFinite(value);
@@ -362,7 +412,7 @@ globalThis.ROP_SPRITE_MANIFEST = {"schema":1,"id":"river-of-pain-visual-v1","ass
     const registry = {
       manifest,
       entries,
-      propLayouts,
+      propLayouts, decorativeMounts,
       settled: Promise.all(jobs).then(() => entries),
       subscribe(listener) { listeners.add(listener); return () => listeners.delete(listener); },
       select(query) {
@@ -413,7 +463,7 @@ globalThis.ROP_SPRITE_MANIFEST = {"schema":1,"id":"river-of-pain-visual-v1","ass
     };
     return registry;
   }
-  return { validateManifest, createRegistry, propLayouts };
+  return { validateManifest, createRegistry, propLayouts, decorativeMounts };
 });
 
 </script>
@@ -22566,6 +22616,14 @@ root.ROP_FIDELITY_UI=function({getSim,openDialog,closeDialog,events,esc}){
     if (prop.collidable || prop.footprint) return false;
     const position = this.project(prop.x, prop.z), scale = this.scale * (.8 + prop.z * .28);
     if (layout) {
+      // The original room projection remains authoritative for gameplay.
+      // Apply this offset only after confirming a real nonphysical map prop
+      // and a decoded image. A failed draw still uses the native position.
+      if (Object.hasOwn(sprites.decorativeMounts, prop.id)) {
+        const [dx, dy] = sprites.decorativeMounts[prop.id];
+        position.x += dx * this.scale;
+        position.y += dy * this.scale;
+      }
       const visibleWidth = entry.asset.height * entry.asset.bounds.w / entry.asset.bounds.h;
       // For the survey marks the native envelope also includes a light halo.
       // Scale the metal body to its fitting. The lamp and bloom remain live.

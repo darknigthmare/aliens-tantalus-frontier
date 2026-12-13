@@ -67,7 +67,23 @@ const REVIEWED_STORY_ART_PASS10 = [
 const REVIEWED_STORY_ART_PASS11 = [
   ...['watch-legs', 'liaison-legs', 'specialist-legs', 'technician-legs', 'liaison-upper', 'specialist-upper', 'technician-upper'].map(id => `/assets/story/ensembles-pass11/${id}.png`),
 ];
-const REVIEWED_RUNTIME_ART_V188 = [...ASPHODELE_RUNTIME_ART_V188, ...ACT5_RUNTIME_ART_V188, ...BIOLOGICAL_RUNTIME_ART_V188, ...PROLOGUE_RUNTIME_ART_V188, ...CARGO_ABYSS_RUNTIME_ART_V188, ...HADAL_RUNTIME_ART_V188, ...BROODSTORM_QUEEN_RUNTIME_ART_V188, ...QUEEN_MOTHER_RUNTIME_ART_V188, ...QUEEN_MOTHER_GUARD_RUNTIME_ART_V188, ...QUEEN_MOTHER_CHOIR_RUNTIME_ART_V188, ...REVIEWED_STORY_ART_PASS9, ...REVIEWED_STORY_ART_PASS10, ...REVIEWED_STORY_ART_PASS11];
+const REVIEWED_STORY_ART_PASS13 = [
+  '/assets/story/ensembles-pass13/packs.png',
+  '/assets/story/ensembles-pass13/steward-upper.png',
+  '/assets/story/ensembles-pass13/steward-legs.png',
+  '/assets/story/covenant-pass13/daniels-run.png',
+  '/assets/story/covenant-pass13/daniels-work-run.png',
+  '/assets/story/covenant-pass13/daniels-eva-run.png',
+  '/assets/story/covenant-pass13/david-young-run.png',
+  '/assets/story/covenant-pass13/david-walk.png',
+  '/assets/story/covenant-pass13/lope-walk.png',
+  '/assets/story/covenant-pass13/hallett-walk.png',
+  '/assets/story/covenant-pass13/ankor-walk.png',
+  '/assets/story/covenant-pass13/rosenthal-walk.png',
+  '/assets/story/covenant-pass13/ledward-walk.png',
+  '/assets/story/covenant-pass13/cole-walk.png'
+];
+const REVIEWED_RUNTIME_ART_V188 = [...ASPHODELE_RUNTIME_ART_V188, ...ACT5_RUNTIME_ART_V188, ...BIOLOGICAL_RUNTIME_ART_V188, ...PROLOGUE_RUNTIME_ART_V188, ...CARGO_ABYSS_RUNTIME_ART_V188, ...HADAL_RUNTIME_ART_V188, ...BROODSTORM_QUEEN_RUNTIME_ART_V188, ...QUEEN_MOTHER_RUNTIME_ART_V188, ...QUEEN_MOTHER_GUARD_RUNTIME_ART_V188, ...QUEEN_MOTHER_CHOIR_RUNTIME_ART_V188, ...REVIEWED_STORY_ART_PASS9, ...REVIEWED_STORY_ART_PASS10, ...REVIEWED_STORY_ART_PASS11, ...REVIEWED_STORY_ART_PASS13];
 const ORIGIN = 'https://tantalus.test';
 const req = (path, options) => new Request(new URL(path, ORIGIN), options);
 function response(path, { private: secret = false, status = 200, mime, vary } = {}) {
@@ -285,10 +301,10 @@ test('colony cards: invalid and newly private responses cannot leave a usable ca
     assert.equal((await h.dispatch('fetch', { request })).value.type, 'error');
   }
 });
-test('PASS9, PASS10 and PASS11 story art: build filter and source admission agree on exact files and reject adjacent candidates', () => {
+test('PASS9, PASS10, PASS11 and PASS13 story art: build filter and source admission agree on exact files and reject adjacent candidates', () => {
   const root = new URL('../', import.meta.url);
   const filter = createBuildAssetFilter(fileURLToPath(root));
-  for (const media of [...REVIEWED_STORY_ART_PASS9, ...REVIEWED_STORY_ART_PASS10, ...REVIEWED_STORY_ART_PASS11]) {
+  for (const media of [...REVIEWED_STORY_ART_PASS9, ...REVIEWED_STORY_ART_PASS10, ...REVIEWED_STORY_ART_PASS11, ...REVIEWED_STORY_ART_PASS13]) {
     const path = media.slice(1), folder = path.slice(0, path.lastIndexOf('/'));
     assert.equal(isPublicDistributionPathV86(folder, { directory: true, built: true }), true, folder);
     assert.equal(isPublicDistributionPathV86(folder), false, folder);
@@ -335,7 +351,7 @@ test('PASS10 to PASS12 music stays optional and replays only complete WebM respo
 });
 test('Reviewed scene art: Asphodele, Act V, biological evidence, prologue, Matriarch, MANTA, HADAL, Broodstorm, Queen Mother and adapted guards stay lazy through installation and survive a later network interruption', async () => {
   const h = host();
-  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-bibles-pass8-20261210-bibles-pass9-20261212-bibles-pass10-20261212-bibles-pass11-20261212-bibles-pass12-20261213');
+  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-bibles-pass8-20261210-bibles-pass9-20261212-bibles-pass10-20261212-bibles-pass11-20261212-bibles-pass12-20261213-bibles-pass13-20261213');
   await h.dispatch('install');
   const cache = await h.caches.open(h.api.CACHE);
   assert.equal(h.api.SHELL.filter(path => path === '/src/biological-art-v188.js').length, 1,
@@ -367,11 +383,11 @@ test('Reviewed scene art: Asphodele, Act V, biological evidence, prologue, Matri
   assert.equal(h.api.SHELL.filter(path => path === '/src/queen-mother-choir-art-v188.js').length, 1,
     'the original local Choir renderer is an explicit offline-shell dependency');
   assert.ok(await cache.match(req('/src/queen-mother-choir-art-v188.js')));
-  for (const path of ['/src/hive-world-organs-pass9.js', '/src/route-depot-art-pass9.js', '/src/mission-art-pass10.js', '/src/hive-world-nucleus-pass10.js', '/src/player-ensembles-pass11.js', '/src/route-depot-crossing-pass11.js', '/src/music-score-pass12.js']) {
+  for (const path of ['/src/hive-world-organs-pass9.js', '/src/route-depot-art-pass9.js', '/src/mission-art-pass10.js', '/src/hive-world-nucleus-pass10.js', '/src/player-ensembles-pass11.js', '/src/route-depot-crossing-pass11.js', '/src/music-score-pass12.js', '/src/fronts-pass13.js', '/src/fronts-ui-pass13.js', '/src/player-ensembles-pass13.js']) {
     assert.equal(h.api.SHELL.filter(entry => entry === path).length, 1, path);
     assert.ok(await cache.match(req(path)), path);
   }
-  for (const path of [...REVIEWED_STORY_ART_PASS9, ...REVIEWED_STORY_ART_PASS10, ...REVIEWED_STORY_ART_PASS11]) {
+  for (const path of [...REVIEWED_STORY_ART_PASS9, ...REVIEWED_STORY_ART_PASS10, ...REVIEWED_STORY_ART_PASS11, ...REVIEWED_STORY_ART_PASS13]) {
     assert.equal(isPublicDistributionPathV86(path.slice(1), { built: true }), true, path);
   }
   for (const path of REVIEWED_RUNTIME_ART_V188) {
@@ -474,6 +490,11 @@ test('Reviewed scene art: exact paths reject unreviewed neighbors, out-of-scope 
     ...REVIEWED_STORY_ART_PASS11.flatMap(artPath => [
       [artPath.replace(/\.png$/, '-extra.png'), {}], [artPath.replace('/story/', '/story/nested/'), {}],
       [artPath.replace('-pass11/', '-pass12/'), {}], [artPath.replace(/\.png$/, '.webp'), {}],
+      [artPath.replace('/story/', '/STORY/'), {}], [artPath.replace('/story/', '/%73tory/'), {}]
+    ]),
+    ...REVIEWED_STORY_ART_PASS13.flatMap(artPath => [
+      [artPath.replace(/\.png$/, '-extra.png'), {}], [artPath.replace('/story/', '/story/nested/'), {}],
+      [artPath.replace('-pass13/', '-pass14/'), {}], [artPath.replace(/\.png$/, '.webp'), {}],
       [artPath.replace('/story/', '/STORY/'), {}], [artPath.replace('/story/', '/%73tory/'), {}]
     ]),
     ...REVIEWED_RUNTIME_ART_V188.flatMap(artPath => [

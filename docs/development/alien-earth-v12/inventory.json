@@ -16,10 +16,13 @@
     "creatureProfiles": 8,
     "gameplayEquipmentEntries": 21,
     "visualEquipmentReferenceRows": 13,
-    "generatedImages": 116,
+    "generatedImages": 124,
     "completeRoomRasterBackgrounds": 70,
     "archivePortraits": 20,
-    "organismGuidePlates": 8
+    "organismGuidePlates": 8,
+    "creatureAnimationSheets": 8,
+    "creatureAnimationFrames": 32,
+    "animatedCreatureFamilies": 5
   },
   "chapters": [
     {
@@ -11020,7 +11023,12 @@
         "facehugger-left"
       ],
       "generationScope": "Récupération vers la gauche de cinq rencontres hors conduits.",
-      "guidePlate": "facehugger-rest"
+      "guidePlate": "facehugger-rest",
+      "animationSheets": [
+        "cycle-crawl-left",
+        "cycle-crawl-right"
+      ],
+      "animationScope": "Marche et bond des cinq rencontres principales et des trois conduits, des deux côtés."
     },
     {
       "id": "tick",
@@ -11048,7 +11056,12 @@
         "fly-left"
       ],
       "generationScope": "Vue gauche, ailes hautes, des huit rencontres admises. Le vol est une pose fixe.",
-      "guidePlate": "fly-hover"
+      "guidePlate": "fly-hover",
+      "animationSheets": [
+        "cycle-flight-left",
+        "cycle-flight-right"
+      ],
+      "animationScope": "Battement en vol des deux côtés pour les huit rencontres."
     },
     {
       "id": "eye_caged",
@@ -11061,7 +11074,11 @@
       "placements": 1,
       "generatedAsset": "field-eye-caged",
       "guidePlate": "field-eye-caged",
-      "generationScope": "Codex et observation immobile de l’hôte ovin EN-16."
+      "generationScope": "Codex et observation immobile de l’hôte ovin EN-16.",
+      "animationSheets": [
+        "cycle-observation"
+      ],
+      "animationScope": "Clignement et regard de l’hôte ovin immobile de EN-16."
     },
     {
       "id": "eye_host",
@@ -11074,7 +11091,12 @@
       "placements": 1,
       "generatedAsset": "field-eye-host",
       "guidePlate": "field-eye-host",
-      "generationScope": "Codex et récupération vers la gauche de l’hôte humanoïde EN-27. Silhouette abstraite du jeu."
+      "generationScope": "Codex et récupération vers la gauche de l’hôte humanoïde EN-27. Silhouette abstraite du jeu.",
+      "animationSheets": [
+        "cycle-host-left",
+        "cycle-host-right"
+      ],
+      "animationScope": "Marche orientée de l’hôte de EN-27. Le pas dépend de la distance parcourue."
     },
     {
       "id": "orchid",
@@ -11091,7 +11113,11 @@
         "orchid-open"
       ],
       "generationScope": "Début de l’ouverture des spécimens EN-26 et EN-45, entre les poses fermée et ouverte.",
-      "guidePlate": "orchid-open"
+      "guidePlate": "orchid-open",
+      "animationSheets": [
+        "cycle-bloom"
+      ],
+      "animationScope": "Ouverture et fermeture entre les poses fixes de EN-26 et EN-45."
     }
   ],
   "props": [
@@ -13600,6 +13626,70 @@
       "kind": "creature",
       "useSurface": "world",
       "scope": "Début de l’ouverture des spécimens EN-26 et EN-45, entre les poses fermée et ouverte."
+    },
+    {
+      "id": "cycle-bloom",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-bloom.png",
+      "kind": "cycle",
+      "useSurface": "world",
+      "scope": "Ouverture et fermeture entre les poses fixes de EN-26 et EN-45.",
+      "animationFrames": 4
+    },
+    {
+      "id": "cycle-crawl-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-crawl-left.png",
+      "kind": "cycle",
+      "useSurface": "world",
+      "scope": "Marche et bond des cinq rencontres principales et des trois conduits, des deux côtés.",
+      "animationFrames": 4
+    },
+    {
+      "id": "cycle-crawl-right",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-crawl-right.png",
+      "kind": "cycle",
+      "useSurface": "world",
+      "scope": "Marche et bond des cinq rencontres principales et des trois conduits, des deux côtés.",
+      "animationFrames": 4
+    },
+    {
+      "id": "cycle-flight-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-flight-left.png",
+      "kind": "cycle",
+      "useSurface": "world",
+      "scope": "Battement en vol des deux côtés pour les huit rencontres.",
+      "animationFrames": 4
+    },
+    {
+      "id": "cycle-flight-right",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-flight-right.png",
+      "kind": "cycle",
+      "useSurface": "world",
+      "scope": "Battement en vol des deux côtés pour les huit rencontres.",
+      "animationFrames": 4
+    },
+    {
+      "id": "cycle-host-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-host-left.png",
+      "kind": "cycle",
+      "useSurface": "world",
+      "scope": "Marche orientée de l’hôte de EN-27. Le pas dépend de la distance parcourue.",
+      "animationFrames": 4
+    },
+    {
+      "id": "cycle-host-right",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-host-right.png",
+      "kind": "cycle",
+      "useSurface": "world",
+      "scope": "Marche orientée de l’hôte de EN-27. Le pas dépend de la distance parcourue.",
+      "animationFrames": 4
+    },
+    {
+      "id": "cycle-observation",
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-observation.png",
+      "kind": "cycle",
+      "useSurface": "world",
+      "scope": "Clignement et regard de l’hôte ovin immobile de EN-16.",
+      "animationFrames": 4
     }
   ],
   "sourcesAsRecordedInV11": [
@@ -13969,11 +14059,11 @@
       "Architecture extérieure complète de New Siam/Neverland à l’échelle réelle et continuité 3D entre tous les intérieurs."
     ],
     "newCreaturePoseGaps": {
-      "facehugger": "Conduits, cycles complets de marche et de saut. Les deux profils de récupération sont intégrés hors conduits.",
-      "fly": "Cycles de battement et autres volumes. Deux poses distinctes selon le côté.",
-      "orchid": "Vues inverses, profondeur et cycle complet. Une pose intermédiaire est intégrée.",
-      "eye_caged": "Référence filmée et mouvements fins de l’hôte ovin. Étude immobile adaptée au dessin du jeu.",
-      "eye_host": "Référence filmée et marche de l’hôte. Étude de récupération adaptée au dessin du jeu."
+      "facehugger": "Cadence filmée et raccords en profondeur du bond. Les quatre poses de marche servent aussi durant le saut.",
+      "fly": "Profil gonflé et séquence de projection complète. Les deux battements sont adaptés.",
+      "orchid": "Vues arrière et latérales, détails et chronométrage des phases filmées.",
+      "eye_caged": "Respiration, variations de tête et conformité filmée de l’hôte ovin.",
+      "eye_host": "Changement d’hôte, transitions entre marche et arrêt et conformité filmée."
     },
     "roomsWithoutCompleteRasterBackground": [],
     "portraitsOnTerminalsWithoutAdditionalPhysicalActor": [
@@ -14279,5 +14369,39 @@
       "orchid": "orchid-open"
     },
     "scope": "Les 20 bornes affichent des portraits associés au thème du document. Aucun PNJ supplémentaire."
+  },
+  "pass13_20261213": {
+    "newOriginalPngs": 8,
+    "newAnimationFrames": 32,
+    "existingMechanicsChanged": false,
+    "schemaChanged": false,
+    "screenExact": false,
+    "sheets": {
+      "facehugger": [
+        "cycle-crawl-left",
+        "cycle-crawl-right"
+      ],
+      "fly": [
+        "cycle-flight-left",
+        "cycle-flight-right"
+      ],
+      "eye_host": [
+        "cycle-host-left",
+        "cycle-host-right"
+      ],
+      "eye_caged": [
+        "cycle-observation"
+      ],
+      "orchid": [
+        "cycle-bloom"
+      ]
+    },
+    "scope": {
+      "facehugger": "Marche et bond des cinq rencontres principales et des trois conduits, des deux côtés.",
+      "fly": "Battement en vol des deux côtés pour les huit rencontres.",
+      "eye_host": "Marche orientée de l’hôte de EN-27. Le pas dépend de la distance parcourue.",
+      "eye_caged": "Clignement et regard de l’hôte ovin immobile de EN-16.",
+      "orchid": "Ouverture et fermeture entre les poses fixes de EN-26 et EN-45."
+    }
   }
 }

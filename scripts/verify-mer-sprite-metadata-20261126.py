@@ -290,7 +290,62 @@ BACKDROP_PNGS = {
         "sha256": "4746537192e859318729cd9ad7a3944dd6c91c580c311fdb21f3c6e7e05e68f4"
     }
 }
-NEW_PNGS = {**BACKDROP_PNGS, **WALK_PNGS, **COMPLETION_PNGS, **STATE_PNGS, **CONTINUATION_PNGS, **INTERIOR_PNGS, **INDUSTRIAL_PNGS}
+PUBLISHED_0_10_10_ROWS_SHA256 = '6d6c1cb1b0ab368dfaf84719a0c90fee89d645781cfddbc63746859ebc17c2b4'
+NEW_FLOORS = {
+    "terrain/home": {
+        "sizeBytes": 2629044,
+        "sha256": "d57e0d5289ee2934fb8b9ac2c19c9cf5540eec9ba3044d73e10c5fdd430cfa4e"
+    },
+    "terrain/ship": {
+        "sizeBytes": 2419969,
+        "sha256": "df15ff5fe8eea2a4443bf6b394537530c7591005cc514f1f1f4eb507bda84d80"
+    },
+    "terrain/armory": {
+        "sizeBytes": 2676126,
+        "sha256": "020a646d5abb5f769ef43541780f368f60570a94022cbd1310d40945eb7e5cd7"
+    },
+    "terrain/derelict": {
+        "sizeBytes": 3402426,
+        "sha256": "4596879124d9b73928785e583647b6acd83fd738e8661e53002e023275230346"
+    },
+    "terrain/alien": {
+        "sizeBytes": 3219035,
+        "sha256": "c0b8df2fad6269c9f633bc4417c8c6d36995f635cbd2796fe9479b360bbbf635"
+    },
+    "terrain/ossuary": {
+        "sizeBytes": 3269295,
+        "sha256": "ab434e3297eb129f046e89cfb30a285f194c324eb8d49a746b36b02f95e4efe7"
+    },
+    "terrain/stairs": {
+        "sizeBytes": 2290362,
+        "sha256": "1ee95f7a1e0d5bcee35edc333ba3f35706bdc2faa31051a10f378b4891bb7ecf"
+    },
+    "terrain/queen": {
+        "sizeBytes": 2325079,
+        "sha256": "ad55699b0c1b26bd57780b40c75aecfdc3e018ade7352b333255556aeb9ee7cc"
+    },
+    "terrain/camp": {
+        "sizeBytes": 2875875,
+        "sha256": "26fe9912d0e11cbb2754b11358240206e1f8bbac31fefdf662c3a7669a2a325c"
+    },
+    "terrain/ruins": {
+        "sizeBytes": 1654689,
+        "sha256": "9b042c4a97a8da64c4b1d5fe455fe37f7c0a893b63c157215f05c62fe7db05af"
+    },
+    "terrain/bridge": {
+        "sizeBytes": 2436250,
+        "sha256": "9c57afbed99d4d7f2035c647605a0e949a665d69fd72a14b7a68fc23e60ddd6b"
+    },
+    "terrain/lift": {
+        "sizeBytes": 3007870,
+        "sha256": "1085d15a41b8a24bf6742279d5673b29f3a27f1b26167f659b0f655fe5026b60"
+    },
+    "terrain/hangar": {
+        "sizeBytes": 2901445,
+        "sha256": "9ac60152b77ea0fd8559bd37fe7e35621039fc06c78882e87a40ba2c8ea940cb"
+    }
+}
+NEW_PNGS = {**NEW_FLOORS, **BACKDROP_PNGS, **WALK_PNGS, **COMPLETION_PNGS, **STATE_PNGS, **CONTINUATION_PNGS, **INTERIOR_PNGS, **INDUSTRIAL_PNGS}
 PUBLISHED_0_10_4_ROWS_SHA256 = '2335f0c8d687753d567479510b5208180b1f1724aa22070a3649a825b7d66f43'
 PREVIOUS_ASSET_ROWS_SHA256 = 'b7458b3d7667db1e2acd819ca18a83267e637ab3351b31b4e3818a3bcd86be34'
 
@@ -311,8 +366,8 @@ def verify(repo):
     entries = {f'{category}/{ident}': entry for category, group in pack['assets'].items() for ident, entry in group.items()}
     rows = manifest['assets']
     require(pack['version'] == 1, 'Unexpected coordinate contract')
-    require(len(rows) == len(entries) == len(actual) == 180, 'Expected 180 individual PNG assets')
-    require(pack['spriteCount'] == manifest['counts']['pngFiles'] == 180, 'Declared PNG counts differ')
+    require(len(rows) == len(entries) == len(actual) == 193, 'Expected 193 individual PNG assets')
+    require(pack['spriteCount'] == manifest['counts']['pngFiles'] == 193, 'Declared PNG counts differ')
     require(len({r['id'] for r in rows}) == len(rows), 'Duplicate asset identifiers')
     require({r['metadata']['src'] for r in rows} == set(actual), 'PNG inventory is not exact')
     require(manifest['canonicalOneToOneCertified'] is False, 'Unsupported canon certification')
@@ -325,38 +380,43 @@ def verify(repo):
     require(sum(row['sizeBytes'] for row in historical) == HISTORICAL_BYTES, 'Historical PNG byte total changed')
     require(sha256(records).hexdigest() == HISTORICAL_DIGEST, 'Historical PNG hashes or identifiers changed')
     require(manifest['historicalIntegrity']['sha256'] == HISTORICAL_DIGEST, 'Historical digest declaration differs')
-    previous_rows = sorted([row for row in rows if row['id'] not in STATE_PNGS and row['id'] not in CONTINUATION_PNGS and row['id'] not in INTERIOR_PNGS and row['id'] not in INDUSTRIAL_PNGS and row['id'] not in BACKDROP_PNGS], key=lambda row: row['id'])
+    published_0_10_10_rows = [row for row in rows if row['id'] not in NEW_FLOORS]
+    require(len(published_0_10_10_rows) == 180, 'Published 0.10.10 inventory changed')
+    published_0_10_10_bytes = json.dumps(published_0_10_10_rows, ensure_ascii=False, separators=(',', ':')).encode()
+    require(sha256(published_0_10_10_bytes).hexdigest() == PUBLISHED_0_10_10_ROWS_SHA256, 'Published 0.10.10 asset metadata changed')
+    require(manifest['priorEdition0_10_10Integrity']['completeAssetRowsSha256'] == PUBLISHED_0_10_10_ROWS_SHA256, '0.10.10 preservation pin differs')
+    previous_rows = sorted([row for row in published_0_10_10_rows if row['id'] not in STATE_PNGS and row['id'] not in CONTINUATION_PNGS and row['id'] not in INTERIOR_PNGS and row['id'] not in INDUSTRIAL_PNGS and row['id'] not in BACKDROP_PNGS], key=lambda row: row['id'])
     require(len(previous_rows) == 126, 'Published 0.10.3 inventory changed')
     previous_bytes = json.dumps(previous_rows, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()
     require(sha256(previous_bytes).hexdigest() == PREVIOUS_ASSET_ROWS_SHA256, 'A published 0.10.3 asset row or metadata changed')
     require(manifest['priorEdition0_10_3Integrity']['assetRowsSha256'] == PREVIOUS_ASSET_ROWS_SHA256, '0.10.3 metadata preservation pin differs')
-    published_rows = sorted([row for row in rows if row['id'] not in CONTINUATION_PNGS and row['id'] not in INTERIOR_PNGS and row['id'] not in INDUSTRIAL_PNGS and row['id'] not in BACKDROP_PNGS], key=lambda row: row['id'])
+    published_rows = sorted([row for row in published_0_10_10_rows if row['id'] not in CONTINUATION_PNGS and row['id'] not in INTERIOR_PNGS and row['id'] not in INDUSTRIAL_PNGS and row['id'] not in BACKDROP_PNGS], key=lambda row: row['id'])
     require(len(published_rows) == 139, 'Published 0.10.4 inventory changed')
     published_bytes = json.dumps(published_rows, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()
     require(sha256(published_bytes).hexdigest() == PUBLISHED_0_10_4_ROWS_SHA256, 'A published 0.10.4 asset row or metadata changed')
     require(manifest['priorEdition0_10_4Integrity']['assetRowsSha256'] == PUBLISHED_0_10_4_ROWS_SHA256, '0.10.4 metadata preservation pin differs')
-    published_0_10_5_rows = [row for row in rows if row['id'] not in INTERIOR_PNGS and row['id'] not in INDUSTRIAL_PNGS and row['id'] not in BACKDROP_PNGS]
+    published_0_10_5_rows = [row for row in published_0_10_10_rows if row['id'] not in INTERIOR_PNGS and row['id'] not in INDUSTRIAL_PNGS and row['id'] not in BACKDROP_PNGS]
     require(len(published_0_10_5_rows) == 152, 'Published 0.10.5 inventory changed')
     published_0_10_5_bytes = json.dumps(published_0_10_5_rows, ensure_ascii=False, separators=(',', ':')).encode()
     require(sha256(published_0_10_5_bytes).hexdigest() == PUBLISHED_0_10_5_ROWS_SHA256, 'A published 0.10.5 asset row or metadata changed')
     require(manifest['priorEdition0_10_5Integrity']['completeAssetRowsSha256'] == PUBLISHED_0_10_5_ROWS_SHA256, '0.10.5 metadata preservation pin differs')
-    published_0_10_6_rows = [row for row in rows if row['id'] not in INDUSTRIAL_PNGS and row['id'] not in BACKDROP_PNGS]
+    published_0_10_6_rows = [row for row in published_0_10_10_rows if row['id'] not in INDUSTRIAL_PNGS and row['id'] not in BACKDROP_PNGS]
     require(len(published_0_10_6_rows) == 154, 'Published 0.10.6 inventory changed')
     published_0_10_6_bytes = json.dumps(published_0_10_6_rows, ensure_ascii=False, separators=(',', ':')).encode()
     require(sha256(published_0_10_6_bytes).hexdigest() == PUBLISHED_0_10_6_ROWS_SHA256, 'A published 0.10.6 asset row or metadata changed')
     require(manifest['priorEdition0_10_6Integrity']['completeAssetRowsSha256'] == PUBLISHED_0_10_6_ROWS_SHA256, '0.10.6 metadata preservation pin differs')
-    published_0_10_7_rows = [row for row in rows if row['id'] not in BACKDROP_PNGS]
+    published_0_10_7_rows = [row for row in published_0_10_10_rows if row['id'] not in BACKDROP_PNGS]
     require(len(published_0_10_7_rows) == 158, 'Published 0.10.7 inventory changed')
     published_0_10_7_bytes = json.dumps(published_0_10_7_rows, ensure_ascii=False, separators=(',', ':')).encode()
     require(sha256(published_0_10_7_bytes).hexdigest() == PUBLISHED_0_10_7_ROWS_SHA256, 'Published 0.10.7 asset metadata changed')
     require(manifest['priorEdition0_10_7Integrity']['completeAssetRowsSha256'] == PUBLISHED_0_10_7_ROWS_SHA256, '0.10.7 metadata preservation pin differs')
     campaign = json.loads((repo / 'dlc/sea-of-sorrows/data/campaign.json').read_text())
-    published_0_10_8_rows = [row for row in rows if row['id'] not in PANORAMA_PNGS]
+    published_0_10_8_rows = [row for row in published_0_10_10_rows if row['id'] not in PANORAMA_PNGS]
     require(len(published_0_10_8_rows) == 164, 'Published 0.10.8 inventory changed')
     published_0_10_8_bytes = json.dumps(published_0_10_8_rows, ensure_ascii=False, separators=(',', ':')).encode()
     require(sha256(published_0_10_8_bytes).hexdigest() == PUBLISHED_0_10_8_ROWS_SHA256, 'Published 0.10.8 asset metadata changed')
     require(manifest['priorEdition0_10_8Integrity']['completeAssetRowsSha256'] == PUBLISHED_0_10_8_ROWS_SHA256, '0.10.8 metadata preservation pin differs')
-    published_0_10_9_rows = [row for row in rows if row['id'] not in LAST_PANORAMA_PNGS]
+    published_0_10_9_rows = [row for row in published_0_10_10_rows if row['id'] not in LAST_PANORAMA_PNGS]
     require(len(published_0_10_9_rows) == 170, 'Published 0.10.9 inventory changed')
     published_0_10_9_bytes = json.dumps(published_0_10_9_rows, ensure_ascii=False, separators=(',', ':')).encode()
     require(sha256(published_0_10_9_bytes).hexdigest() == PUBLISHED_0_10_9_ROWS_SHA256, 'Published 0.10.9 asset metadata changed')
@@ -432,9 +492,16 @@ def verify(repo):
         if key in NEW_PNGS:
             require(provenance.get('kind') == 'imagegen-new-source' and provenance.get('generator') == 'image_gen',
                     f'{key}: new generation must not be classified as recovered artwork')
-            require(source_path == row['path'] and provenance.get('generatedOn') == ('2026-12-13' if key in LAST_PANORAMA_PNGS else '2026-12-12' if key in INDUSTRIAL_PNGS or key in BACKDROP_PNGS else '2026-12-10' if key in INTERIOR_PNGS else '2026-11-26'),
+            require(source_path == row['path'] and provenance.get('generatedOn') == ('2026-12-13' if key in LAST_PANORAMA_PNGS or key in NEW_FLOORS else '2026-12-12' if key in INDUSTRIAL_PNGS or key in BACKDROP_PNGS else '2026-12-10' if key in INTERIOR_PNGS else '2026-11-26'),
                     f'{key}: new source provenance differs')
-            if key in BACKDROP_PNGS:
+            if key in NEW_FLOORS:
+                require(provenance.get('promptId') == key and
+                        provenance.get('promptSource') == 'docs/mer-des-chagrins-20261126/GENERATION_0_10_11.json',
+                        f'{key}: floor provenance missing')
+                kind = key.split('/')[1]
+                require(entry['sceneScope'] == [r['id'] for r in campaign['rooms'] if r['kind'] == kind]
+                        and entry['terrainScope'] == [kind] and entry['worldHeight'] == 174, f'{key}: floor scope differs')
+            elif key in BACKDROP_PNGS:
                 require(provenance.get('promptId') == key and
                         provenance.get('promptSource') == ('docs/mer-des-chagrins-20261126/GENERATION_0_10_10.json' if key in LAST_PANORAMA_PNGS else
                                                            'docs/mer-des-chagrins-20261126/GENERATION_0_10_9.json' if key in PANORAMA_PNGS else
@@ -468,10 +535,10 @@ def verify(repo):
         require(source_path and (repo / source_path).is_file(), f'{key}: original source file missing')
         require((repo / source_path).read_bytes() == data, f'{key}: original PNG bytes were changed')
 
-    require(len(hashes) == 180, 'Duplicate PNG content assigned to different assets')
-    require(total == manifest['counts']['bytes'] == 352925513, 'Unexpected PNG byte total')
+    require(len(hashes) == 193, 'Duplicate PNG content assigned to different assets')
+    require(total == manifest['counts']['bytes'] == 388032978, 'Unexpected PNG byte total')
     require(manifest['counts']['recoveredOriginalPng'] == 110 and manifest['counts']['preservedNewPng'] == 9 and
-            manifest['counts']['newContinuationPng'] == 61 and manifest['counts']['newThisPassPng'] == 10, 'Recovery and new-generation counts are conflated')
+            manifest['counts']['newContinuationPng'] == 74 and manifest['counts']['newThisPassPng'] == 13, 'Recovery and new-generation counts are conflated')
     require(dict(sorted(Counter(key.split('/')[0] for key in entries).items())) == manifest['counts']['categories'], 'Category inventory differs')
     for key in ['characters/decker-ready', 'characters/decker-crouch-ready', 'characters/decker-dodge-ready', 'characters/manning-ready']:
         require('handAnchor' in entries[key], f'{key}: primary grip attachment missing')
@@ -573,7 +640,7 @@ def verify(repo):
             (frame['width'], frame['height']) == (panel['width'], panel['height']), 'Door panel/frame source canvases differ')
     return {'verifiedPngFiles': len(rows), 'verifiedBytes': total, 'uniquePngHashes': len(hashes),
             'historicalPngFilesUnchanged': HISTORICAL_COUNT, 'historicalInventorySha256': HISTORICAL_DIGEST,
-            'previousEditionPngAndMetadataUnchanged': 170, 'previousEditionAssetRowsSha256': PUBLISHED_0_10_9_ROWS_SHA256, 'newThisEditionPngFiles': len(LAST_PANORAMA_PNGS), 'newSourcePngFiles': len(NEW_PNGS), 'categories': manifest['counts']['categories'], 'browserGameplayCertified': False}
+            'previousEditionPngAndMetadataUnchanged': 180, 'previousEditionAssetRowsSha256': PUBLISHED_0_10_10_ROWS_SHA256, 'newThisEditionPngFiles': len(NEW_FLOORS), 'newSourcePngFiles': len(NEW_PNGS), 'categories': manifest['counts']['categories'], 'browserGameplayCertified': False}
 
 
 if __name__ == '__main__':

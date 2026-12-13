@@ -179,6 +179,10 @@ test('visual tooling and standalone metadata stay source-only and satisfy the sh
     ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html", "db5aa79fa20926b3d58285e5cc6379e98a196df3d64c29a07ff43b9d70f0626d"],
     ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json", "8083502f67facd5eb9bbda03dcba6ef739f4f19fcb9ad298c14fdfe58331ace1"],
   ]);
+  const pass13SourceOnlyMetadata = new Map([
+    ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html", "d1664e1e5b2745d2511f8bf076d0e04092fa75f8f97fb83abfc9a6643903988e"],
+    ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json", "e21fef62bb98a523ab1b265a5a85a749137d7461694afb53a4a9cece8edba8f1"],
+  ]);
   for (const path of [...manifest.visualSourceFiles,
     'docs/development/RIVER_OF_PAIN_SPRITE_INVENTORY.md',
     'docs/development/RIVER_OF_PAIN_SPRITE_REFERENCES.md',
@@ -191,7 +195,7 @@ test('visual tooling and standalone metadata stay source-only and satisfy the sh
     if (/\.(?:js|mjs|py|json|css|html|md|webmanifest)$/i.test(path)) {
       const bytes = await readFile(join(root, path));
       if (sourceOnlyMetadata.has(path)) {
-        assert.equal(createHash('sha256').update(bytes).digest('hex'), pass12SourceOnlyMetadata.get(path) || pass11SourceOnlyMetadata.get(path) || pass10SourceOnlyMetadata.get(path) || pass9SourceOnlyMetadata.get(path) || pass8SourceOnlyMetadata.get(path) || pass7SourceOnlyMetadata.get(path) || pass6SourceOnlyMetadata.get(path) || pass5SourceOnlyMetadata.get(path) || currentSourceOnlyMetadata.get(path) || sourceOnlyMetadata.get(path),
+        assert.equal(createHash('sha256').update(bytes).digest('hex'), pass13SourceOnlyMetadata.get(path) || pass12SourceOnlyMetadata.get(path) || pass11SourceOnlyMetadata.get(path) || pass10SourceOnlyMetadata.get(path) || pass9SourceOnlyMetadata.get(path) || pass8SourceOnlyMetadata.get(path) || pass7SourceOnlyMetadata.get(path) || pass6SourceOnlyMetadata.get(path) || pass5SourceOnlyMetadata.get(path) || currentSourceOnlyMetadata.get(path) || sourceOnlyMetadata.get(path),
           'Changed exact source-only provenance: ' + path);
         assert.equal(isPublicDistributionTextV86(bytes.toString('utf8')), false,
           'Generation UUIDs must remain rejected by the public-text scanner: ' + path);
@@ -289,4 +293,39 @@ test('painted backgrounds require approved study bytes, room, dimensions and run
   }
   assert.throws(() => riverOfPainPlaneRows([planes[1], ...planes.slice(1)]), /Duplicate background/);
   assert.throws(() => riverOfPainPlaneRows(planes.slice(1)), /Expected 47/);
+});
+
+test('costume studies document context only and V115 references keep their original subject and bytes', async () => {
+  const bible = JSON.parse(await readFile(join(root, visualRoot, 'bible/BIBLE_FLEUVE_DOULEUR.json')));
+  const records = new Map(bible.records.map(r => [r.id, r]));
+  const outfits = bible.production.assets.filter(a => a.kind === 'costume_study');
+  assert.equal(outfits.length, 14);
+  assert.equal(new Set(outfits.map(a => a.sha256)).size, outfits.length);
+  assert.equal(new Set(outfits.map(a => a.targets[0].recordId)).size, outfits.length);
+  for (const a of outfits) {
+    const r = records.get(a.targets[0].recordId);
+    assert.equal(r.category, 'personnages');
+    assert.deepEqual(a.targets, [{ recordId: r.id, role: 'context' }]);
+    assert.equal(r.productionStatus.generation, 'context_image_only');
+    assert.equal(r.status.integration, 'absent');
+    assert.equal(r.assetIds.length, 0);
+    assert.equal(a.validation.fidelity1to1, 'not_certified');
+    assert.equal(riverOfPainPathAdmission(a.file, { built: true }), false);
+    assert.equal(createHash('sha256').update(await readFile(join(root, a.file))).digest('hex'), a.sha256);
+  }
+  const references = new Map([
+    ['rop:personnages:burke', 'characters/burke-idle-right.png'],
+    ['rop:personnages:ripley', 'variants/ripley-gateway.png'],
+    ['rop:vehicules:p5000', 'vehicles/p5000-right.png']
+  ]);
+  for (const [id, file] of references) {
+    const r = records.get(id);
+    assert.equal(r.status.integration, 'absent');
+    const copy = r.productionAssets.find(a => a.generation.reusedOn && a.relation === 'subject');
+    assert.equal(copy.generation.projectSource.path, 'assets/dlc/aliens-1986/v115/' + file);
+    const original = await readFile(join(root, copy.generation.projectSource.path));
+    assert.equal(createHash('sha256').update(original).digest('hex'), copy.sha256);
+    assert.ok(original.equals(await readFile(join(root, copy.file))));
+    assert.equal(riverOfPainPathAdmission(copy.file, { built: true }), false);
+  }
 });

@@ -69,6 +69,76 @@
     'walter-injured-right': Object.freeze({ rooms: Object.freeze(['nave', 'returncryo']), actors: Object.freeze(['walter-nave', 'synthetic-return']), sourceRoot: ASSET_ROOT_V025, sourceFacing: 1, pairedKey: 'walter-injured-left', actorRooms: Object.freeze({ 'walter-nave': 'nave', 'synthetic-return': 'returncryo' }) }),
     'walter-injured-left': Object.freeze({ rooms: Object.freeze(['nave', 'returncryo']), actors: Object.freeze(['walter-nave', 'synthetic-return']), sourceRoot: ASSET_ROOT_V025, sourceFacing: -1, pairedKey: 'walter-injured-right', actorRooms: Object.freeze({ 'walter-nave': 'nave', 'synthetic-return': 'returncryo' }) })
   });
+  // A sheet is decoded atomically. Its rectangles share a scale and use the
+  // centre of the hips as lateral origin, even when a stride is asymmetric.
+  function motionSheet(id, width, height, bytes, sha256, fps, bodyHeight, boxes) {
+    const consumer = id === 'david-walk' ? 'npc' : id.endsWith('-run') ? 'player' : 'archive';
+    const frames = boxes.map(([l, t, r, b, x], i) => Object.freeze({
+      id: id + '-0' + (i + 1), alphaBounds: Object.freeze([l, t, r, b]),
+      anchor: Object.freeze([x, b]), sourceFacing: 1,
+      logicalHeight: (b - t) * bodyHeight / Math.max(...boxes.map(box => box[3] - box[1]))
+    }));
+    return Object.freeze({ id, width, height, bytes, sha256, fps, frames: Object.freeze(frames),
+      path: '/assets/story/covenant-pass13/' + id + '.png', consumer });
+  }
+  const MOTION_SHEETS = Object.freeze({
+    'ankor': motionSheet('ankor-walk', 1536, 1024, 1907048,
+      '019c626d3af706e41889158d85eaa23b571bf37b3b9800e7d6b62671c8504089', 8, 122, [
+      [46, 7, 370, 485, 182], [460, 10, 691, 489, 576], [882, 10, 1050, 492, 965], [1228, 10, 1447, 488, 1340],
+      [47, 520, 381, 999, 180], [461, 522, 666, 997, 574], [882, 522, 1048, 997, 968], [1197, 522, 1462, 998, 1336]
+    ]),
+    'cole': motionSheet('cole-walk', 1536, 1024, 1984966,
+      '883e3404f9e6bd44c713b0893118ca265e1fe2330c78b3e49327fed01dd0fbcb', 8, 122, [
+      [49, 9, 373, 485, 192], [474, 10, 688, 486, 595], [911, 10, 1041, 486, 978], [1247, 11, 1453, 489, 1359],
+      [49, 523, 383, 999, 191], [481, 523, 686, 996, 592], [888, 523, 1047, 997, 978], [1216, 523, 1511, 1000, 1347]
+    ]),
+    'daniels-eva': motionSheet('daniels-eva-run', 1536, 1024, 2126868,
+      '4bb907be364308c94391d2b7c530794c44c70d5452a94e58b3ee9c28311d2daa', 14, 139, [
+      [39, 5, 371, 490, 189], [502, 5, 700, 493, 580], [902, 5, 1053, 492, 959], [1210, 6, 1450, 490, 1345],
+      [24, 518, 399, 999, 193], [519, 518, 681, 1003, 576], [899, 517, 1051, 999, 959], [1188, 517, 1456, 993, 1340]
+    ]),
+    'daniels': motionSheet('daniels-run', 1536, 1024, 2114987,
+      '345e38371eff637d459ecdb90b4ca9949f213e606de68c42c916cddc023201ab', 14, 122, [
+      [19, 13, 391, 491, 201], [472, 14, 701, 490, 581], [866, 14, 1068, 490, 955], [1184, 13, 1456, 488, 1329],
+      [15, 526, 403, 1004, 186], [485, 527, 693, 1005, 569], [860, 527, 1076, 1005, 960], [1208, 527, 1459, 1003, 1327]
+    ]),
+    'daniels-work': motionSheet('daniels-work-run', 1536, 1024, 1994059,
+      '8bc4fb4e7f3dc1597f4337142af81fffc896569d44b2fa4cbc34e4c072cdefe3', 14, 122, [
+      [23, 9, 364, 492, 185], [466, 9, 672, 489, 574], [885, 9, 1035, 491, 947], [1193, 10, 1445, 488, 1340],
+      [11, 523, 379, 1007, 187], [492, 524, 674, 1004, 566], [864, 522, 1045, 1006, 956], [1191, 523, 1446, 1005, 1350]
+    ]),
+    'david': motionSheet('david-walk', 1536, 1024, 2096235,
+      '9ad90a43af33fe0655607250d961f78f3b9f4e8f3dd48ad74fd54ac14077b108', 8, 122, [
+      [31, 11, 355, 496, 177], [445, 11, 687, 496, 580], [860, 11, 1050, 497, 959], [1220, 11, 1449, 495, 1352],
+      [30, 525, 372, 1011, 196], [462, 525, 681, 1011, 586], [859, 525, 1061, 1012, 957], [1212, 525, 1504, 1007, 1341]
+    ]),
+    'david-young': motionSheet('david-young-run', 1536, 1024, 1834417,
+      '7bf0970485c0c8dae702cf3ba458af21555bea515532f668e345bfe6cbef99dd', 14, 122, [
+      [29, 13, 371, 476, 190], [486, 15, 676, 477, 571], [887, 13, 1049, 477, 958], [1203, 13, 1453, 477, 1357],
+      [19, 526, 376, 989, 186], [488, 527, 673, 990, 566], [872, 526, 1056, 989, 962], [1209, 526, 1457, 989, 1363]
+    ]),
+    'hallett': motionSheet('hallett-walk', 1536, 1024, 1999091,
+      '2affef17ea64f8c202eee3d65aa2d12aa36badcedf18b04281d61e4e36fa6c62', 8, 122, [
+      [32, 9, 372, 496, 174], [445, 9, 679, 497, 569], [869, 9, 1037, 497, 959], [1185, 9, 1453, 494, 1338],
+      [36, 522, 382, 1011, 174], [447, 522, 680, 1009, 566], [865, 522, 1040, 1008, 954], [1187, 522, 1452, 1007, 1321]
+    ]),
+    'ledward': motionSheet('ledward-walk', 1536, 1024, 1976859,
+      'd4e103a73ef19fa70aca7c3495eb7b176f8558fb4474bce35bf14fb5dc28ba0f', 8, 122, [
+      [51, 10, 389, 478, 196], [479, 9, 691, 479, 600], [893, 8, 1046, 479, 985], [1236, 9, 1519, 477, 1355],
+      [51, 522, 390, 991, 188], [492, 523, 665, 991, 593], [893, 523, 1064, 991, 984], [1217, 523, 1486, 990, 1358]
+    ]),
+    'lope': motionSheet('lope-walk', 1536, 1024, 2040901,
+      '67d4f6ded22a928da966875402f09f61077d489320bb36435d4e5416fb48f2c9', 8, 122, [
+      [58, 7, 389, 487, 199], [488, 7, 694, 489, 591], [892, 7, 1037, 490, 968], [1220, 7, 1484, 489, 1334],
+      [51, 518, 401, 1005, 193], [479, 519, 690, 1005, 588], [904, 518, 1056, 1002, 972], [1211, 519, 1455, 1003, 1324]
+    ]),
+    'rosenthal': motionSheet('rosenthal-walk', 1536, 1024, 2075566,
+      '2688251eb568439cbeefd8f06fc1810b2ee34ef3399fc0adca50541bc16c752c', 8, 122, [
+      [58, 9, 362, 493, 171], [462, 10, 688, 494, 561], [883, 10, 1052, 495, 964], [1259, 10, 1426, 495, 1358],
+      [58, 523, 371, 1006, 180], [462, 524, 661, 1006, 573], [885, 524, 1037, 1006, 962], [1239, 524, 1443, 1008, 1344]
+    ])
+  });
+  const DAVID_ROOMS = Object.freeze({ 'david-necropolis': 'necropolis', 'david-court': 'court' });
   const MANIFEST_URL = '/dlc/covenant/sprites-v011.json';
   const KINDS = new Set(['human', 'creature', 'weapon', 'prop', 'background']);
   const STATES = new Set(['idle', 'attack', 'walk', 'run', 'crawl', 'dead', 'armed']);
@@ -354,6 +424,21 @@
     return Object.freeze({ load, useManifest,
       entries: () => compiled.entries,
       entry: (kind, key, state = 'idle', room = null, time = 0, actorId = null) => compiled.resolve(kind, key, state, room, time, actorId),
+      motionSheet: (key, state, room, time, actorId = null) => {
+        if (status !== 'ready' || !Number.isFinite(time) || time < 0) return null;
+        const sheet = MOTION_SHEETS[key];
+        if (!sheet?.frames || sheet.consumer === 'archive') return null;
+        if (sheet.consumer === 'npc') {
+          if (state !== 'walk' || !room || DAVID_ROOMS[actorId] !== room ||
+              !compiled.resolve('human', key, 'idle', room)) return null;
+        } else if (state !== 'run' || actorId !== null || !compiled.cycle('human', key, 'walk', room)) {
+          return null;
+        }
+        const image = imageFor(sheet);
+        if (!image) return null;
+        const entry = sheet.frames[Math.floor(time * sheet.fps) % sheet.frames.length];
+        return { image, entry, cycle: sheet.id, consumer: sheet.consumer, sheet: true };
+      },
       sprite: (kind, key, state = 'idle', room = null, time = 0, actorId = null) => {
         const cycle = compiled.cycle(kind, key, state, room, actorId);
         // A partial load must never produce alternating PNG/procedural phases.
@@ -370,7 +455,7 @@
         images: [...images].map(([id, value]) => ({ id, status: value.status })) }) });
   }
   const api = Object.freeze({ ASSET_ROOT, ASSET_ROOT_V012, ASSET_ROOT_V013, ASSET_ROOT_V014, ASSET_ROOT_V015, ASSET_ROOT_V016, ASSET_ROOT_V017, WALK_ROOMS, NPC_WALK_SCOPES,
-    MANIFEST_URL, compileManifest, createRegistry });
+    MOTION_SHEETS, MANIFEST_URL, compileManifest, createRegistry });
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.CovenantSpriteRegistryV011 = api;

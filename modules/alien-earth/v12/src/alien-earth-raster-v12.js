@@ -1,3 +1,4 @@
+import { EARTH_CYCLE_SHEETS_V13, earthCyclePlacementV13, selectEarthCycleV13 } from './alien-earth-cycles-pass13.js';
 // Generated artwork supplements the existing Canvas renderer. Loading, absent
 // or rejected images leave the historical drawing in charge of the same object.
 // Source rectangles/pivots use original PNG pixels; the PNGs are never rewritten.
@@ -10,6 +11,7 @@ function earthPanoramaV12(room,chapter,kit,roomWidth,baseline,ductId=null){
     room,chapter,kit,roomWidth,ductId,kind:'room-background'});
 }
 export const EARTH_RASTER_ASSETS_V12=Object.freeze({
+  ...EARTH_CYCLE_SHEETS_V13,
   'facehugger-left':Object.freeze({id:'facehugger-left',path:'assets/raster-v12/facehugger-left.png',width:1983,height:793,bounds:Object.freeze([20,201,1945,523]),source:Object.freeze([12,193,1961,539]),pivot:Object.freeze([798,724]),kind:'creature',exact:false}),
   'fly-left':Object.freeze({id:'fly-left',path:'assets/raster-v12/fly-left.png',width:1774,height:887,bounds:Object.freeze([178,10,1460,871]),source:Object.freeze([170,2,1476,885]),pivot:Object.freeze([908.0,881]),kind:'creature',exact:false}),
   'orchid-opening':Object.freeze({id:'orchid-opening',path:'assets/raster-v12/orchid-opening.png',width:1024,height:1536,bounds:Object.freeze([153,10,703,1503]),source:Object.freeze([145,2,719,1519]),pivot:Object.freeze([580,1513]),kind:'creature',exact:false}),
@@ -221,8 +223,9 @@ export function resetEarthRasterV12(environment=null){
   earthRasterCacheV12.clear();earthRasterDrawsV12.clear();
 }
 
-export function getEarthRasterPlacementV12(id,{x=0,y=0,maxWidth=null,maxHeight=null,scale=1,facing=1}={}){
+export function getEarthRasterPlacementV12(id,{x=0,y=0,maxWidth=null,maxHeight=null,scale=1,facing=1,frame=null}={}){
   const asset=rasterAssetV12(id);if(!asset)return null;
+  if(asset.kind==='cycle')return earthCyclePlacementV13(asset,frame,x,y,scale);
   if(![x,y,scale].every(Number.isFinite)||scale<=0||![-1,1].includes(facing))return null;
   if(maxWidth!==null&&(!Number.isFinite(maxWidth)||maxWidth<=0)||maxHeight!==null&&(!Number.isFinite(maxHeight)||maxHeight<=0))return null;
   if(maxWidth===null&&maxHeight===null)return null;
@@ -347,7 +350,28 @@ export function selectEarthRasterCreatureV12(enemy){
   if(enemy.mode==='windup'&&enemy.timer>.66&&enemy.timer<=1.1)return 'orchid-opening';
   return ['windup','cooldown'].includes(enemy.mode)?'orchid-open':'orchid-closed';
 }
-export function drawEarthRasterCreatureV12(c,x,y,enemy,time,scale=1){
+function drawEarthCycleV13(c,x,y,enemy,motion,scale){
+  const pose=selectEarthCycleV13(enemy,motion);
+  if(!pose)return false;
+  const {id,frame}=pose;
+  let rise=pose.rise||0;
+  if(enemy.kind==='fly')rise=86-Math.sin(motion.seconds*5)*7;
+  if(enemy.kind==='orchid')rise=243-(enemy.mode==='cooldown'?68:0);
+  return drawEarthRasterImageV12(c,id,{x,y:y-rise*scale,scale,frame},'cycle:'+enemy.kind,ctx=>{
+    ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
+    if(enemy.kind==='orchid'){
+      ctx.strokeStyle='#4f7757';ctx.lineWidth=7;
+      ctx.beginPath();ctx.moveTo(0,-310);ctx.bezierCurveTo(20,-230,-20,-195,0,-135);ctx.stroke();
+    }else{
+      const radius=enemy.kind==='eye_caged'?38:enemy.kind==='fly'?20:26;
+      ctx.fillStyle='#0006';ctx.beginPath();ctx.ellipse(0,0,radius,5,0,0,Math.PI*2);ctx.fill();
+    }
+    ctx.restore();
+  });
+}
+
+export function drawEarthRasterCreatureV12(c,x,y,enemy,time,scale=1,motion=null){
+  if(motion&&drawEarthCycleV13(c,x,y,enemy,motion,scale))return true;
   const asset=selectEarthRasterCreatureV12(enemy);if(!asset)return false;
   // New originals keep their authored side. No mirrored opposite view is claimed.
   const facing=1;

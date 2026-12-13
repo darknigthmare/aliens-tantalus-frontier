@@ -4,6 +4,24 @@ Cette présentation dérive de la version récupérée `0.9.0-candidate.1`. Elle
 des sprites PNG individuels au jeu existant. Ce travail ne constitue pas une
 récupération de la version 0.10 autrefois restée locale.
 
+## PASS13 du 13 décembre 2026 — dégagement des décors
+
+Dans la salle de contrôle, les écrans, le tableau d’affichage et l’horloge disposent désormais de supports distincts. La [version visuelle](JOUER.html) ajuste le dessin de **45 accessoires dans 30 salles**. Seuls des éléments décoratifs se déplacent. Les légendes, voyants, portes, obstacles, interactions et coordonnées de sauvegarde conservent leur place. Si un PNG manque, le moteur utilise la position d’origine.
+
+Le test des sprites mesure le recouvrement des rectangles visibles des 378 accessoires décoratifs admissibles, dans la projection de référence de 760 unités de haut. Il compte les paires dont plus de 35 % du petit rectangle est couvert par le grand. Le total passe de 53 à 5. Les cas restants concernent le laboratoire, le tableau électrique, la buanderie, l’office et l’atelier. Les surfaces transparentes peuvent laisser voir le décor à travers ces rectangles.
+
+### Rejouer le parcours de contrôle
+
+Depuis la racine du dépôt avec Playwright et Chromium installés, exécuter
+
+```sh
+python scripts/verify-river-of-pain-sprites-browser.py --campaign-only --root . --output /tmp/fleuve-campagne
+```
+
+L’option `--executable` accepte le chemin d’un Chromium local. Le pilote de [parcours](../tests/traversal.cjs) commande la simulation du navigateur en mode hybride et difficulté histoire. Il déclenche les déplacements et les interactions sans importer de sauvegarde. La fenêtre du briefing suspend la boucle de saisie pendant que le pilote avance le jeu par pas de 50 millisecondes. Le rapport conserve les passages, les chapitres, les appels de rendu aux premières arrivées et la relecture de la sauvegarde finale.
+
+Les six parcours du modèle couvrent les deux modes et les trois difficultés. Chacun atteint les 47 salles et les 16 chapitres. Le test navigateur contrôle une combinaison et échantillonne le dessin. Un parcours intégral aux commandes et la fidélité artistique restent à vérifier séparément.
+
 ## PASS12 du 13 décembre 2026 — les 47 salles de la colonie
 
 Les 47 salles du [jeu visuel](JOUER.html) ont leur propre fond peint. Les 31 ajouts comprennent 29 peintures originales, l’infirmerie et la serre. L’[étude du seuil](bible/production/derelict-threshold-study-v1.png) distingue l’accès à l’épave de la [vue extérieure du vaisseau](bible/production/derelict-study-v1.png).

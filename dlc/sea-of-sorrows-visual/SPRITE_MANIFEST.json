@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "title": "La Mer des Chagrins — édition visuelle 0.10.10, cinquante lieux et leurs accès",
+  "title": "La Mer des Chagrins — édition visuelle 0.10.11, sols et itinéraires",
   "date": "2026-12-13",
   "scope": "Presentation metadata for the immutable Sea of Sorrows 0.10.0 simulation",
   "counts": {
-    "pngFiles": 180,
+    "pngFiles": 193,
     "recoveredOriginalPng": 110,
     "preservedNewPng": 9,
-    "bytes": 352925513,
+    "bytes": 388032978,
     "categories": {
       "characters": 36,
       "corpses": 1,
@@ -23,12 +23,12 @@
       "parasites": 2,
       "planets": 1,
       "stretchers": 2,
-      "terrain": 9,
+      "terrain": 22,
       "weapons": 4,
       "backdrop": 22
     },
-    "newContinuationPng": 61,
-    "newThisPassPng": 10
+    "newContinuationPng": 74,
+    "newThisPassPng": 13
   },
   "coordinateContract": {
     "unit": "source-image-pixels",
@@ -54,44 +54,35 @@
     "obstacleKinds": 6,
     "baseCampaignRooms": 50,
     "baseCampaignObstaclePlacements": 120,
-    "runtimeWorldMappings": 176,
+    "runtimeWorldMappings": 189,
     "interfaceOnlyAssets": 4,
-    "galleryAssets": 180,
+    "galleryAssets": 193,
     "decorSprites": 52,
-    "terrainKindsWithPngSurface": 9,
+    "terrainKindsWithPngSurface": 22,
     "planetSprites": 1,
     "backdropKinds": 22,
     "interiorRoomsWithPaintedBackdrop": 20,
     "additionalRoomsWithPaintedBackdrop": 30,
-    "roomsWithPaintedBackdrop": 50
+    "roomsWithPaintedBackdrop": 50,
+    "roomsWithPngFloor": 50
   },
   "canonicalOneToOneCertified": false,
   "completeAnimationCycles": false,
   "imageBytesModified": false,
   "sourceCodeReconstructed": true,
   "validation": {
-    "version": "0.10.10",
-    "stage": "scoped-source-Canvas-and-native-browser-verified",
-    "canonicalOneToOneCertified": false,
-    "fullNovelCompared": false,
+    "version": "0.10.11",
+    "stage": "scoped-source-and-native-browser-verified",
     "nodeVisualSuite": {
-      "tests": 160,
-      "passed": 160,
+      "tests": 162,
+      "passed": 162,
       "failed": 0
     },
-    "metadataFilesVerified": 180,
-    "nativeCanvas": {
-      "allSourcesDecoded": 180,
-      "actualKindsDrawn": 168,
-      "roomFixtures": 50,
-      "priorBackdropFixtures": 136,
-      "newBackdropFixtures": 64,
-      "interiorFloorFixtures": 80,
-      "totalRenderedCases": 550,
-      "browserJourney": false
-    },
-    "browserCampaign": "Chromium on real saves from the exploration driver. Continuous campaigns in the engine, separate imported states in Chromium. See the validation receipt for the scope of keyboard checks.",
-    "nativeBrowserReceipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_10.json"
+    "metadataFilesVerified": 193,
+    "nativeBrowserReceipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_11.json",
+    "browserCampaign": "Movement, waypoints and local guidance in 226 threshold save imports and the two resumed report operations.",
+    "canonicalOneToOneCertified": false,
+    "fullNovelCompared": false
   },
   "remainingWork": [
     "Prior refused adult, plasma and compact-flamethrower generation requests were not retried in this edition; native adult/plasma presentation and existing flame PNG remain.",
@@ -105,7 +96,7 @@
     "The orbital globe remains an interpretive s39 viewport layer, not a canonical map, coordinates or new playable planet.",
     "Stocked lockers depict generic packages. The mine cage, medical props and orbital globe retain the scoped limitations documented in edition 0.10.4.",
     "Support-hand anatomy, grip occlusion and continuous timing across poses still require dedicated art refinement.",
-    "180 images have a declared presentation use (176 world mappings, four interface illustrations). A continuous browser campaign and a complete visual comparison with the novel remain open."
+    "193 images have a declared presentation use (189 world mappings, four interface illustrations). Threshold movement in Chromium is sampled on imported saves. Continuous browser play and a novel-wide comparison remain open."
   ],
   "assets": [
     {
@@ -13261,6 +13252,1014 @@
         "gallery",
         "world-renderer"
       ]
+    },
+    {
+      "id": "terrain/home",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/home.png",
+      "sizeBytes": 2629044,
+      "sha256": "d57e0d5289ee2934fb8b9ac2c19c9cf5540eec9ba3044d73e10c5fdd430cfa4e",
+      "gitBlobSha": "04d76e250f8bc36f121446bd5c6870fac67bc081",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1253,
+        1254
+      ],
+      "visibleBoundsAlpha8": [
+        38,
+        39,
+        1218,
+        1221
+      ],
+      "transparentPixelCount": 123716,
+      "visiblePixelCountAlpha8": 1377654,
+      "pixelCount": 1572516,
+      "metadata": {
+        "src": "sprites/terrain/home.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          36,
+          37,
+          1184,
+          1186
+        ],
+        "pivot": [
+          628.0,
+          630.0
+        ],
+        "worldHeight": 174,
+        "facing": "none",
+        "sceneScope": [
+          "s05"
+        ],
+        "terrainScope": [
+          "home"
+        ],
+        "label": "Dalles en vinyle"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Material centre, clipped to the native ground band.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Ground band in s05. Independent Chromium movement observations from campaign saves, both presentation settings."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-13",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/terrain/home.png",
+        "gitBlobSha": "04d76e250f8bc36f121446bd5c6870fac67bc081",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_11.json",
+        "promptId": "terrain/home",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/render.js"
+        ]
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "terrain/ship",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/ship.png",
+      "sizeBytes": 2419969,
+      "sha256": "df15ff5fe8eea2a4443bf6b394537530c7591005cc514f1f1f4eb507bda84d80",
+      "gitBlobSha": "61f437470c1fa157d8469547b00a30b6c8a01ef1",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1253,
+        1254
+      ],
+      "visibleBoundsAlpha8": [
+        35,
+        33,
+        1218,
+        1223
+      ],
+      "transparentPixelCount": 104811,
+      "visiblePixelCountAlpha8": 1393994,
+      "pixelCount": 1572516,
+      "metadata": {
+        "src": "sprites/terrain/ship.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          33,
+          31,
+          1187,
+          1194
+        ],
+        "pivot": [
+          626.5,
+          628.0
+        ],
+        "worldHeight": 174,
+        "facing": "none",
+        "sceneScope": [
+          "s07",
+          "s39"
+        ],
+        "terrainScope": [
+          "ship"
+        ],
+        "label": "Pont pressurisé"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Material centre, clipped to the native ground band.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Ground band in s07, s39. Independent Chromium movement observations from campaign saves, both presentation settings."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-13",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/terrain/ship.png",
+        "gitBlobSha": "61f437470c1fa157d8469547b00a30b6c8a01ef1",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_11.json",
+        "promptId": "terrain/ship",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/render.js"
+        ]
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "terrain/armory",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/armory.png",
+      "sizeBytes": 2676126,
+      "sha256": "020a646d5abb5f769ef43541780f368f60570a94022cbd1310d40945eb7e5cd7",
+      "gitBlobSha": "cf4bce775e78d09b658dc2b43d24e210826c3e5c",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1253,
+        1254
+      ],
+      "visibleBoundsAlpha8": [
+        37,
+        37,
+        1218,
+        1224
+      ],
+      "transparentPixelCount": 126478,
+      "visiblePixelCountAlpha8": 1387637,
+      "pixelCount": 1572516,
+      "metadata": {
+        "src": "sprites/terrain/armory.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          35,
+          35,
+          1185,
+          1191
+        ],
+        "pivot": [
+          627.5,
+          630.5
+        ],
+        "worldHeight": 174,
+        "facing": "none",
+        "sceneScope": [
+          "s09"
+        ],
+        "terrainScope": [
+          "armory"
+        ],
+        "label": "Plaques antidérapantes"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Material centre, clipped to the native ground band.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Ground band in s09. Independent Chromium movement observations from campaign saves, both presentation settings."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-13",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/terrain/armory.png",
+        "gitBlobSha": "cf4bce775e78d09b658dc2b43d24e210826c3e5c",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_11.json",
+        "promptId": "terrain/armory",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/render.js"
+        ]
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "terrain/derelict",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/derelict.png",
+      "sizeBytes": 3402426,
+      "sha256": "4596879124d9b73928785e583647b6acd83fd738e8661e53002e023275230346",
+      "gitBlobSha": "75b4412e7de2b0d381e89d148ce02cc300290229",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "visibleBoundsAlpha8": [
+        25,
+        18,
+        1223,
+        1235
+      ],
+      "transparentPixelCount": 83570,
+      "visiblePixelCountAlpha8": 1358412,
+      "pixelCount": 1572516,
+      "metadata": {
+        "src": "sprites/terrain/derelict.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          23,
+          16,
+          1202,
+          1221
+        ],
+        "pivot": [
+          624.0,
+          626.5
+        ],
+        "worldHeight": 174,
+        "facing": "none",
+        "sceneScope": [
+          "s19"
+        ],
+        "terrainScope": [
+          "derelict"
+        ],
+        "label": "Dépôts calcaires"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Material centre, clipped to the native ground band.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Ground band in s19. Independent Chromium movement observations from campaign saves, both presentation settings."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-13",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/terrain/derelict.png",
+        "gitBlobSha": "75b4412e7de2b0d381e89d148ce02cc300290229",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_11.json",
+        "promptId": "terrain/derelict",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/render.js"
+        ]
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "terrain/alien",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/alien.png",
+      "sizeBytes": 3219035,
+      "sha256": "c0b8df2fad6269c9f633bc4417c8c6d36995f635cbd2796fe9479b360bbbf635",
+      "gitBlobSha": "da85ab6af0e1a9e13b75558c07501f98d146c3c1",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "visibleBoundsAlpha8": [
+        15,
+        18,
+        1237,
+        1246
+      ],
+      "transparentPixelCount": 21436,
+      "visiblePixelCountAlpha8": 1417865,
+      "pixelCount": 1572516,
+      "metadata": {
+        "src": "sprites/terrain/alien.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          13,
+          16,
+          1226,
+          1232
+        ],
+        "pivot": [
+          626.0,
+          632.0
+        ],
+        "worldHeight": 174,
+        "facing": "none",
+        "sceneScope": [
+          "s20"
+        ],
+        "terrainScope": [
+          "alien"
+        ],
+        "label": "Céramique fracturée"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Material centre, clipped to the native ground band.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Ground band in s20. Independent Chromium movement observations from campaign saves, both presentation settings."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-13",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/terrain/alien.png",
+        "gitBlobSha": "da85ab6af0e1a9e13b75558c07501f98d146c3c1",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_11.json",
+        "promptId": "terrain/alien",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/render.js"
+        ]
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "terrain/ossuary",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/ossuary.png",
+      "sizeBytes": 3269295,
+      "sha256": "ab434e3297eb129f046e89cfb30a285f194c324eb8d49a746b36b02f95e4efe7",
+      "gitBlobSha": "b7b567c3d3ce2afa5a09b1f94d8229eb13f1b107",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "visibleBoundsAlpha8": [
+        26,
+        26,
+        1224,
+        1234
+      ],
+      "transparentPixelCount": 15363,
+      "visiblePixelCountAlpha8": 1406063,
+      "pixelCount": 1572516,
+      "metadata": {
+        "src": "sprites/terrain/ossuary.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          24,
+          24,
+          1202,
+          1212
+        ],
+        "pivot": [
+          625.0,
+          630.0
+        ],
+        "worldHeight": 174,
+        "facing": "none",
+        "sceneScope": [
+          "s23"
+        ],
+        "terrainScope": [
+          "ossuary"
+        ],
+        "label": "Silt fossilifère"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Material centre, clipped to the native ground band.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Ground band in s23. Independent Chromium movement observations from campaign saves, both presentation settings."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-13",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/terrain/ossuary.png",
+        "gitBlobSha": "b7b567c3d3ce2afa5a09b1f94d8229eb13f1b107",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_11.json",
+        "promptId": "terrain/ossuary",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/render.js"
+        ]
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "terrain/stairs",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/stairs.png",
+      "sizeBytes": 2290362,
+      "sha256": "1ee95f7a1e0d5bcee35edc333ba3f35706bdc2faa31051a10f378b4891bb7ecf",
+      "gitBlobSha": "d6b20f98acd5adb23c8e20c73255cf7cd8035d92",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1253,
+        1254
+      ],
+      "visibleBoundsAlpha8": [
+        115,
+        122,
+        1134,
+        1143
+      ],
+      "transparentPixelCount": 486969,
+      "visiblePixelCountAlpha8": 1029522,
+      "pixelCount": 1572516,
+      "metadata": {
+        "src": "sprites/terrain/stairs.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          113,
+          120,
+          1023,
+          1025
+        ],
+        "pivot": [
+          624.5,
+          632.5
+        ],
+        "worldHeight": 174,
+        "facing": "none",
+        "sceneScope": [
+          "s31",
+          "s35"
+        ],
+        "terrainScope": [
+          "stairs"
+        ],
+        "label": "Tôle de palier"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Material centre, clipped to the native ground band.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Ground band in s31, s35. Independent Chromium movement observations from campaign saves, both presentation settings."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-13",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/terrain/stairs.png",
+        "gitBlobSha": "d6b20f98acd5adb23c8e20c73255cf7cd8035d92",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_11.json",
+        "promptId": "terrain/stairs",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/render.js"
+        ]
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "terrain/queen",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/queen.png",
+      "sizeBytes": 2325079,
+      "sha256": "ad55699b0c1b26bd57780b40c75aecfdc3e018ade7352b333255556aeb9ee7cc",
+      "gitBlobSha": "79f443d1407fc3dea328aeff05fd5619a70d62d7",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "visibleBoundsAlpha8": [
+        22,
+        20,
+        1230,
+        1238
+      ],
+      "transparentPixelCount": 79878,
+      "visiblePixelCountAlpha8": 1422247,
+      "pixelCount": 1572516,
+      "metadata": {
+        "src": "sprites/terrain/queen.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          20,
+          18,
+          1212,
+          1222
+        ],
+        "pivot": [
+          626.0,
+          629.0
+        ],
+        "worldHeight": 174,
+        "facing": "none",
+        "sceneScope": [
+          "s33"
+        ],
+        "terrainScope": [
+          "queen"
+        ],
+        "label": "Éventail de résine"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Material centre, clipped to the native ground band.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Ground band in s33. Independent Chromium movement observations from campaign saves, both presentation settings."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-13",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/terrain/queen.png",
+        "gitBlobSha": "79f443d1407fc3dea328aeff05fd5619a70d62d7",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_11.json",
+        "promptId": "terrain/queen",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/render.js"
+        ]
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "terrain/camp",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/camp.png",
+      "sizeBytes": 2875875,
+      "sha256": "26fe9912d0e11cbb2754b11358240206e1f8bbac31fefdf662c3a7669a2a325c",
+      "gitBlobSha": "f5ae92e2eb66b373d65d247ff423a1d902433dff",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1253,
+        1254
+      ],
+      "visibleBoundsAlpha8": [
+        38,
+        33,
+        1222,
+        1230
+      ],
+      "transparentPixelCount": 94974,
+      "visiblePixelCountAlpha8": 1388108,
+      "pixelCount": 1572516,
+      "metadata": {
+        "src": "sprites/terrain/camp.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          36,
+          31,
+          1188,
+          1201
+        ],
+        "pivot": [
+          630.0,
+          631.5
+        ],
+        "worldHeight": 174,
+        "facing": "none",
+        "sceneScope": [
+          "s12"
+        ],
+        "terrainScope": [
+          "camp"
+        ],
+        "label": "Plancher ensablé"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Material centre, clipped to the native ground band.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Ground band in s12. Independent Chromium movement observations from campaign saves, both presentation settings."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-13",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/terrain/camp.png",
+        "gitBlobSha": "f5ae92e2eb66b373d65d247ff423a1d902433dff",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_11.json",
+        "promptId": "terrain/camp",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/render.js"
+        ]
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "terrain/ruins",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/ruins.png",
+      "sizeBytes": 1654689,
+      "sha256": "9b042c4a97a8da64c4b1d5fe455fe37f7c0a893b63c157215f05c62fe7db05af",
+      "gitBlobSha": "ca7e8e1d95904ca104d8bf1db6a267f6c7a5cca9",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "visibleBoundsAlpha8": [
+        161,
+        157,
+        1094,
+        1098
+      ],
+      "transparentPixelCount": 863304,
+      "visiblePixelCountAlpha8": 670281,
+      "pixelCount": 1572516,
+      "metadata": {
+        "src": "sprites/terrain/ruins.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          159,
+          155,
+          937,
+          945
+        ],
+        "pivot": [
+          627.5,
+          627.5
+        ],
+        "worldHeight": 174,
+        "facing": "none",
+        "sceneScope": [
+          "s21",
+          "s22",
+          "s43"
+        ],
+        "terrainScope": [
+          "ruins"
+        ],
+        "label": "Blocs de basalte"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Material centre, clipped to the native ground band.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Ground band in s21, s22, s43. Independent Chromium movement observations from campaign saves, both presentation settings."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-13",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/terrain/ruins.png",
+        "gitBlobSha": "ca7e8e1d95904ca104d8bf1db6a267f6c7a5cca9",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_11.json",
+        "promptId": "terrain/ruins",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/render.js"
+        ]
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "terrain/bridge",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/bridge.png",
+      "sizeBytes": 2436250,
+      "sha256": "9c57afbed99d4d7f2035c647605a0e949a665d69fd72a14b7a68fc23e60ddd6b",
+      "gitBlobSha": "1ae531d3f01877cb6e475753774504e076b08ba3",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1241,
+        1254
+      ],
+      "visibleBoundsAlpha8": [
+        32,
+        34,
+        1222,
+        1233
+      ],
+      "transparentPixelCount": 91713,
+      "visiblePixelCountAlpha8": 1415789,
+      "pixelCount": 1572516,
+      "metadata": {
+        "src": "sprites/terrain/bridge.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          30,
+          32,
+          1194,
+          1203
+        ],
+        "pivot": [
+          627.0,
+          633.5
+        ],
+        "worldHeight": 174,
+        "facing": "none",
+        "sceneScope": [
+          "s25"
+        ],
+        "terrainScope": [
+          "bridge"
+        ],
+        "label": "Grille de passerelle"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Material centre, clipped to the native ground band.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Ground band in s25. Independent Chromium movement observations from campaign saves, both presentation settings."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-13",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/terrain/bridge.png",
+        "gitBlobSha": "1ae531d3f01877cb6e475753774504e076b08ba3",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_11.json",
+        "promptId": "terrain/bridge",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/render.js"
+        ]
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "terrain/lift",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/lift.png",
+      "sizeBytes": 3007870,
+      "sha256": "1085d15a41b8a24bf6742279d5673b29f3a27f1b26167f659b0f655fe5026b60",
+      "gitBlobSha": "7b783b71e2f9c55688112bc790e711dbcbfac9c7",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "visibleBoundsAlpha8": [
+        27,
+        22,
+        1226,
+        1236
+      ],
+      "transparentPixelCount": 63270,
+      "visiblePixelCountAlpha8": 1429347,
+      "pixelCount": 1572516,
+      "metadata": {
+        "src": "sprites/terrain/lift.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          25,
+          20,
+          1203,
+          1218
+        ],
+        "pivot": [
+          626.5,
+          629.0
+        ],
+        "worldHeight": 174,
+        "facing": "none",
+        "sceneScope": [
+          "s14",
+          "s15",
+          "s30"
+        ],
+        "terrainScope": [
+          "lift"
+        ],
+        "label": "Plaques de mine"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Material centre, clipped to the native ground band.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Ground band in s14, s15, s30. Independent Chromium movement observations from campaign saves, both presentation settings."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-13",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/terrain/lift.png",
+        "gitBlobSha": "7b783b71e2f9c55688112bc790e711dbcbfac9c7",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_11.json",
+        "promptId": "terrain/lift",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/render.js"
+        ]
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "terrain/hangar",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/hangar.png",
+      "sizeBytes": 2901445,
+      "sha256": "9ac60152b77ea0fd8559bd37fe7e35621039fc06c78882e87a40ba2c8ea940cb",
+      "gitBlobSha": "5b0c3a9cf8f8dff3bfb6c389ed5f3376e21c2f7b",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "visibleBoundsAlpha8": [
+        26,
+        33,
+        1226,
+        1229
+      ],
+      "transparentPixelCount": 75908,
+      "visiblePixelCountAlpha8": 1402326,
+      "pixelCount": 1572516,
+      "metadata": {
+        "src": "sprites/terrain/hangar.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          24,
+          31,
+          1204,
+          1200
+        ],
+        "pivot": [
+          626.0,
+          631.0
+        ],
+        "worldHeight": 174,
+        "facing": "none",
+        "sceneScope": [
+          "s10",
+          "s37"
+        ],
+        "terrainScope": [
+          "hangar"
+        ],
+        "label": "Béton de piste"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Material centre, clipped to the native ground band.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Ground band in s10, s37. Independent Chromium movement observations from campaign saves, both presentation settings."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-13",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/terrain/hangar.png",
+        "gitBlobSha": "5b0c3a9cf8f8dff3bfb6c389ed5f3376e21c2f7b",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_11.json",
+        "promptId": "terrain/hangar",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/render.js"
+        ]
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
     }
   ],
   "referenceSources": [
@@ -13452,5 +14451,34 @@
     },
     "browserCampaign": "Native keyboard journey to s03 and fourteen independent imports via the save UI. The full campaign was not played.",
     "nativeBrowserReceipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_9.json"
+  },
+  "priorEdition0_10_10Integrity": {
+    "uniquePng": 180,
+    "completeAssetRowsSha256": "6d6c1cb1b0ab368dfaf84719a0c90fee89d645781cfddbc63746859ebc17c2b4",
+    "sourceBytesAndCompleteMetadataPreserved": true
+  },
+  "priorEdition0_10_10Validation": {
+    "version": "0.10.10",
+    "stage": "scoped-source-Canvas-and-native-browser-verified",
+    "canonicalOneToOneCertified": false,
+    "fullNovelCompared": false,
+    "nodeVisualSuite": {
+      "tests": 160,
+      "passed": 160,
+      "failed": 0
+    },
+    "metadataFilesVerified": 180,
+    "nativeCanvas": {
+      "allSourcesDecoded": 180,
+      "actualKindsDrawn": 168,
+      "roomFixtures": 50,
+      "priorBackdropFixtures": 136,
+      "newBackdropFixtures": 64,
+      "interiorFloorFixtures": 80,
+      "totalRenderedCases": 550,
+      "browserJourney": false
+    },
+    "browserCampaign": "Chromium on real saves from the exploration driver. Continuous campaigns in the engine, separate imported states in Chromium. See the validation receipt for the scope of keyboard checks.",
+    "nativeBrowserReceipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_10.json"
   }
 }

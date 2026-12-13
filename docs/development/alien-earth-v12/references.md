@@ -1,5 +1,11 @@
 # Références visuelles — Alien: Earth V12
 
+## PASS13 — huit planches de mouvement
+
+Le point de départ de cette passe est le dépôt au commit `7ccd51b0d2272a255bdb2c9e5514a17f5617aff7`. Les deux poses au repos du Facehugger, les deux profils de la Mouche, les deux états de l’Orchidée et les deux hôtes de l’Œil viennent de ses PNG. Chaque planche a été produite à partir des références correspondantes avec ImageGen.
+
+Les huit planches retenues gardent leurs octets d’origine. Le [manifeste](manifest.json) conserve chaque empreinte, les boîtes alpha et les quatre rectangles de lecture. Le [registre](generation-ledger.json) reproduit les consignes de génération. De légers halos peuvent rester visibles, notamment sur les pattes. Les sources ne permettent pas de mesurer les cycles filmés.
+
 ## PASS12 — dessins de référence du projet
 
 Les huit images du 13 décembre 2026 utilisent le matériel du dépôt au commit `dc1c5bd65e9596fdfc84a2844027613a00bb96b9`. Les empreintes figurent dans [le manifeste](manifest.json) et les instructions de génération dans [le registre](generation-ledger.json).

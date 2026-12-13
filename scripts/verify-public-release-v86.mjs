@@ -79,6 +79,8 @@ import { publicRouteDepotArtPathAdmissionPass9, verifyPublicRouteDepotArtPass9 }
 import { publicMissionArtPathAdmissionPass10, verifyPublicMissionArtPass10 } from './public-mission-art-pass10.mjs';
 import { publicHiveWorldNucleusPathAdmissionPass10, verifyPublicHiveWorldNucleusPass10 } from './public-hive-world-nucleus-pass10.mjs';
 import { publicPlayerEnsemblesPathAdmissionPass11, verifyPublicPlayerEnsemblesPass11 } from './public-player-ensembles-pass11.mjs';
+import { publicPlayerEnsemblesPathAdmissionPass13, verifyPublicPlayerEnsemblesPass13 } from './public-player-ensembles-pass13.mjs';
+import { publicCovenantCyclesPathAdmissionPass13, verifyPublicCovenantCyclesPass13 } from './public-covenant-cycles-pass13.mjs';
 import { publicStoryDossierArtPathAdmissionV188, verifyPublicStoryDossierArtV188 } from './public-story-dossier-art-v188.mjs';
 import { publicStoryDossierArtPathAdmissionV189, verifyPublicStoryDossierArtV189 } from './public-story-dossier-art-v189.mjs';
 import { publicXenoSpritePathAdmissionV189, verifyXenoSpriteAdmissionsV189 } from './public-xeno-sprite-admissions-v189.mjs';
@@ -2120,12 +2122,28 @@ const BIBLES_SOURCE_ONLY_PASS12_20261213 = new Set([
   'scripts/qa-music-pass12.py',
 ]);
 
+const BIBLES_SOURCE_ONLY_PASS13_20261213 = new Set([
+  'docs/development/BIBLES_CONTINUATION_PASS13_20261213.json',
+  'docs/development/TANTALUS_SUIVI_BIBLES_PASS13_20261213.xlsx',
+  'docs/development/COVENANT_PASS13_20261213.json',
+  'docs/development/FRONTS_PASS13_20261213.json',
+  'scripts/verify-bibles-continuation-pass13-20261213.mjs',
+  'scripts/verify-mer-scenes-pass13-20261213.mjs',
+  'scripts/verify-fronts-pass13.mjs',
+  'scripts/verify-covenant-cycles-pass13.mjs',
+  'scripts/qa-fronts-pass13.py',
+  'scripts/qa-covenant-cycles-pass13.py',
+  'scripts/public-covenant-cycles-pass13.mjs',
+  'docs/development/PLAYER_ENSEMBLES_PASS13_20261213.json',
+]);
+
 export function isPublicDistributionPathV86(path, { directory = false, built = false } = {}) {
   if (built && typeof path === 'string' && (path === 'scripts' || path.startsWith('scripts/'))) return false;
   if (BIBLES_SOURCE_ONLY_PASS9_20261212.has(path)) return !built && !directory;
   if (BIBLES_SOURCE_ONLY_PASS10_20261212.has(path)) return !built && !directory;
   if (BIBLES_SOURCE_ONLY_PASS11_20261212.has(path)) return !built && !directory;
   if (BIBLES_SOURCE_ONLY_PASS12_20261213.has(path)) return !built && !directory;
+  if (BIBLES_SOURCE_ONLY_PASS13_20261213.has(path)) return !built && !directory;
   if (/^assets\/audio\/music(?:\/|$)/i.test(path)) return directory ? path === 'assets/audio/music' : AUDIO_FILES.has(path);
   const aliensFurnitureAdmissionV131 = publicAliensFurniturePathAdmissionV131(path, { directory, built });
   if (aliensFurnitureAdmissionV131 !== null) return aliensFurnitureAdmissionV131;
@@ -2294,8 +2312,13 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   if (hiveWorldNucleusPass10 !== null) return hiveWorldNucleusPass10;
   const playerEnsemblesPass11 = publicPlayerEnsemblesPathAdmissionPass11(path, { directory, built });
   if (playerEnsemblesPass11 !== null) return playerEnsemblesPass11;
+  const playerEnsemblesPass13 = publicPlayerEnsemblesPathAdmissionPass13(path, { directory, built });
+  if (playerEnsemblesPass13 !== null) return playerEnsemblesPass13;
+  const covenantCyclesPass13 = publicCovenantCyclesPathAdmissionPass13(path, { directory, built });
+  if (covenantCyclesPass13 !== null) return covenantCyclesPass13;
   if (/^src\/route-depot-crossing-pass11/i.test(path)) return !directory && path === 'src/route-depot-crossing-pass11.js';
   if (/^src\/music-score-pass12/i.test(path)) return !directory && path === 'src/music-score-pass12.js';
+  if (/^src\/fronts(?:-ui)?-pass13/i.test(path)) return !directory && (path === 'src/fronts-pass13.js' || path === 'src/fronts-ui-pass13.js');
   const voyageCanopyAdmissionV191 = publicVoyageCanopyPathAdmissionV191(path, { directory });
   if (voyageCanopyAdmissionV191 !== null) return voyageCanopyAdmissionV191;
   const voyageArtAdmissionV190 = publicVoyageArtPathAdmissionV190(path, { directory });
@@ -2421,6 +2444,11 @@ const BIBLES_SOURCE_METADATA_PASS12_20261213 = new Map([
   ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json', '8083502f67facd5eb9bbda03dcba6ef739f4f19fcb9ad298c14fdfe58331ace1'],
 ]);
 
+const BIBLES_SOURCE_METADATA_PASS13_20261213 = new Map([
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html', 'd1664e1e5b2745d2511f8bf076d0e04092fa75f8f97fb83abfc9a6643903988e'],
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json', 'e21fef62bb98a523ab1b265a5a85a749137d7461694afb53a4a9cece8edba8f1'],
+]);
+
 export async function verifyPublicReleaseV86(root = process.cwd(), { built = basename(resolve(root)) === 'dist' } = {}) {
   const validation = validateContent();
   assert.equal(validation.ok, true, `Gameplay registry invalid: ${validation.failures.join(', ')}`);
@@ -2482,7 +2510,7 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
         assert.equal(digest, AI_TOOLS_FILE_SHA256_V188.get(path), `Unreviewed AI tooling bytes: ${path}`);
         continue;
       }
-      const reviewedBibleMetadata = BIBLES_SOURCE_METADATA_PASS12_20261213.get(path) || BIBLES_SOURCE_METADATA_PASS11_20261212.get(path) || BIBLES_SOURCE_METADATA_PASS10_20261212.get(path) || BIBLES_SOURCE_METADATA_PASS9_20261212.get(path) || BIBLES_SOURCE_METADATA_PASS8_20261210.get(path) || BIBLES_SOURCE_METADATA_PASS7_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS6_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS5_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS4_20261203.get(path) || BIBLES_SOURCE_METADATA_20261202.get(path);
+      const reviewedBibleMetadata = BIBLES_SOURCE_METADATA_PASS13_20261213.get(path) || BIBLES_SOURCE_METADATA_PASS12_20261213.get(path) || BIBLES_SOURCE_METADATA_PASS11_20261212.get(path) || BIBLES_SOURCE_METADATA_PASS10_20261212.get(path) || BIBLES_SOURCE_METADATA_PASS9_20261212.get(path) || BIBLES_SOURCE_METADATA_PASS8_20261210.get(path) || BIBLES_SOURCE_METADATA_PASS7_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS6_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS5_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS4_20261203.get(path) || BIBLES_SOURCE_METADATA_20261202.get(path);
       if (!built && reviewedBibleMetadata) {
         const digest = createHash('sha256').update(await readFile(join(directory, entry.name))).digest('hex');
         assert.equal(digest, reviewedBibleMetadata, 'Changed bible generation provenance: ' + path);
@@ -2547,6 +2575,8 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
   await verifyPublicMissionArtPass10(root, { strict: true });
   await verifyPublicHiveWorldNucleusPass10(root, { strict: true });
   await verifyPublicPlayerEnsemblesPass11(root, { strict: true });
+  await verifyPublicPlayerEnsemblesPass13(root, { strict: true });
+  await verifyPublicCovenantCyclesPass13(root, { strict: true });
   await verifyPublicStoryDossierArtV188(root);
   await verifyPublicStoryDossierArtV189(root);
   await verifyCampaignArtAdmissionsV180(root);

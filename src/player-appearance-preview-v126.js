@@ -179,7 +179,7 @@ function drawPreviewLadderV128(ctx, ladder) {
  */
 export function createPlayerAppearancePreviewV126(canvas, {
   appearance, animation = 'idle', weaponDescriptor = null, facing = 1,
-  reducedMotion = false, onStatus = () => {}
+  reducedMotion = false, stillSeconds = null, onStatus = () => {}
 } = {}) {
   const ctx = canvas?.getContext?.('2d');
   if (!ctx) return { dispose() {}, ready: Promise.resolve(false), setFacing() {},
@@ -200,9 +200,12 @@ export function createPlayerAppearancePreviewV126(canvas, {
   let snapshot = { ready: false, reason: 'loading', animation: currentAnimation, facing: currentFacing };
   const width = canvas.width || 320, height = canvas.height || 360;
 
+  // Inspection in the archive may request one precise instant. Render it
+  // through the normal solver, but never schedule a frame for a still.
+  const still = Number.isFinite(stillSeconds) ? Math.max(0, stillSeconds) : null;
   function sampleAt(timestamp) {
     return samplePlayerAppearancePreviewV128({ appearance: selected, animation: currentAnimation,
-      timeSeconds: Math.max(0, (finite(timestamp, beganAt) - beganAt) / 1000),
+      timeSeconds: still ?? Math.max(0, (finite(timestamp, beganAt) - beganAt) / 1000),
       weaponDescriptor, facing: currentFacing, reducedMotion });
   }
 
@@ -370,7 +373,7 @@ export function createPlayerAppearancePreviewV126(canvas, {
       ready = true;
       const drawn = draw(beganAt);
       report();
-      if (drawn && !reducedMotion && typeof globalThis.requestAnimationFrame === 'function') {
+      if (drawn && still === null && !reducedMotion && typeof globalThis.requestAnimationFrame === 'function') {
         frame = globalThis.requestAnimationFrame(animate);
       }
       return drawn;

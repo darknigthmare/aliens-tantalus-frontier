@@ -13,7 +13,7 @@ const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const dlc = join(root, 'dlc/fleuve-de-la-douleur');
 const src = join(dlc, 'src/river-of-pain'), visual = join(dlc, 'visual-v1');
 const require = createRequire(import.meta.url);
-const { validateManifest, createRegistry, propLayouts } = require(join(visual, 'sprite-loader.js'));
+const { validateManifest, createRegistry, propLayouts, decorativeMounts } = require(join(visual, 'sprite-loader.js'));
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const empty = () => ({ schema: 1, id: 'river-of-pain-visual-v1', assets: [] });
 function asset(overrides = {}) {
@@ -872,6 +872,9 @@ test('each decorative image stays whole, proportional and inside its native body
       const { prop, room } = roomProps(fixture.context).find(row => row.prop.kind === kind && decorative(row.prop));
       for (const z of [.22, .7, .88]) {
         const body = { ...prop, z }, position = fixture.renderer.project(body.x, z);
+        const [dxMount, dyMount] = decorativeMounts[body.id] || [0, 0];
+        position.x += dxMount * fixture.renderer.scale;
+        position.y += dyMount * fixture.renderer.scale;
         fixture.calls.length = 0; fixture.renderer.prop(body, room, fixture.sim.s);
         const image = pngs(fixture.calls)[0];
         assert.ok(image, kind); assert.equal(image.args.length, 5, 'The complete PNG is drawn without an atlas crop.');
@@ -892,6 +895,82 @@ test('each decorative image stays whole, proportional and inside its native body
       }
     }
   }
+});
+
+test('decorative mounts separate crowded drawings without moving map data or blocking doors', async () => {
+  const manifest = JSON.parse(await readFile(join(visual, 'sprite-manifest.json')));
+  const images = manifest.assets.filter(a => a.category === 'prop' && Object.hasOwn(propLayouts, a.targetIds[0]));
+  const sizes = new Map(await Promise.all(images.map(async a => {
+    const png = await readFile(join(visual, a.file));
+    return [a.file, [png.readUInt32BE(16), png.readUInt32BE(20)]];
+  })));
+  class DecorativeImage extends FakeImage {
+    set src(value) {
+      [this.naturalWidth, this.naturalHeight] = sizes.get(value.split('/visual-v1/')[1]);
+      super.src = value;
+    }
+    get src() { return super.src; }
+  }
+  const fixture = await runtime(images, null, { ImageClass: DecorativeImage });
+  const seen = new Set(), rooms = new Set(), saved = JSON.stringify(fixture.sim.s);
+  const map = JSON.stringify(fixture.context.ROP_DATA.rooms);
+  const onWall = new Set(['screen', 'noticeboard', 'wall-clock', 'medical-cross', 'white-monitor',
+    'cable-tray', 'vent-cover', 'duct-junction', 'hanging-coat', 'hose-reel']);
+  const overlap = (a, b) => {
+    const width = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left));
+    const height = Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+    return width * height / Math.min(a.area, b.area);
+  };
+  let before = 0, after = 0;
+  fixture.renderer.scale = 1; fixture.renderer.h = 760; fixture.renderer.cam = 0;
+  for (const room of fixture.context.ROP_DATA.rooms) {
+    const boxes = [];
+    for (const prop of room.props) {
+      const mount = decorativeMounts[prop.id], layout = propLayouts[prop.kind];
+      if (mount) {
+        assert.ok(layout && decorative(prop), prop.id);
+        assert.ok(!seen.has(prop.id)); seen.add(prop.id); rooms.add(room.id);
+        assert.ok(mount.every(n => Number.isInteger(n) && Math.abs(n) <= 160));
+        assert.ok(mount[1] === 0 || (mount[1] < 0 && onWall.has(prop.kind)), prop.id);
+      }
+      if (!layout || !decorative(prop)) continue;
+      const asset = images.find(a => a.targetIds.includes(prop.kind));
+      assert.ok(asset, prop.kind);
+      const { bounds } = asset, scale = .8 + prop.z * .28;
+      const signal = prop.kind === 'radio-mast' ? 215 : prop.kind === 'survey-stake' ? 73 : layout.height;
+      const unit = scale * Math.min(signal / bounds.h, layout.width / bounds.w);
+      const width = bounds.w * unit, height = bounds.h * unit;
+      const pos = fixture.renderer.project(prop.x, prop.z);
+      const x = pos.x + layout.centerX * scale, y = pos.y + layout.bottom * scale;
+      const box = (u, v) => ({ left: u - width / 2, right: u + width / 2,
+        top: v - height, bottom: v, area: width * height });
+      const [dx, dy] = mount || [0, 0], old = box(x, y), current = box(x + dx, y + dy);
+      if (mount) {
+        const calls = fixture.calls;
+        calls.length = 0;
+        fixture.renderer.prop(prop, room, fixture.sim.s);
+        assert.equal(pngs(calls).length, 1, prop.id);
+        const [tx, ty] = calls.find(c => c.method === 'translate').args;
+        assert.ok(Math.abs(tx - x - dx) < 1e-6 && Math.abs(ty - y - dy) < 1e-6, prop.id);
+        assert.equal(words(calls).length, 0, 'No native caption may be displaced.');
+        assert.ok(current.left >= 64 && current.right <= room.width - 64);
+        for (const door of room.portals) {
+          const zone = { left: door.x - 76, right: door.x + 76, top: 230, bottom: 670, area: 152 * 440 };
+          assert.ok(overlap(current, zone) <= overlap(old, zone) + 1e-6, prop.id + ' encroaches on a door.');
+        }
+      }
+      for (const other of boxes) {
+        if (overlap(old, other.old) > .35) before++;
+        if (overlap(current, other.current) > .35) after++;
+      }
+      boxes.push({ old, current });
+    }
+  }
+  assert.deepEqual([...seen].sort(), Object.keys(decorativeMounts).sort());
+  assert.equal(rooms.size, 30);
+  assert.deepEqual([before, after], [53, 5], 'More than 35% of the smaller rectangle overlaps: ' + before + ' -> ' + after);
+  assert.equal(JSON.stringify(fixture.context.ROP_DATA.rooms), map);
+  assert.equal(JSON.stringify(fixture.sim.s), saved);
 });
 
 test('native captions retain their exact words, world position, size and colour above decorative PNGs', async () => {

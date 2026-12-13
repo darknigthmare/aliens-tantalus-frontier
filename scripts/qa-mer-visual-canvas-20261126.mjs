@@ -557,10 +557,17 @@ for (const kind of ['sand', 'silica']) for (const highContrast of [false, true])
 }
 {
   const g = fixtureGame('s05'), r = stage(g), reference = stage(g);
-  const result = await editionCase('terrain/out-of-scope', 'Sol domestique natif', g, r, () => r.floor(0), [], Object.keys(context.SoSArtPack.assets.terrain).map(kind => 'terrain/' + kind), { room: g.room.id }, false);
-  originalFloor.call(reference, 0);
-  assert.equal(result.pixelSha256, pixelsHash(reference.canvas), 'other terrain family retains exact native floor');
-  result.nativePixelsIdentical = true;
+  // Every room now has a texture. Reject an explicitly foreign room
+  // assignment, then restore the real scope before normal surface QA.
+  const material = context.SoSArtPack.assets.terrain.home, scope = material.sceneScope;
+  try {
+    material.sceneScope = ['s04'];
+    const result = await editionCase('terrain/out-of-scope', 'Sol domestique hors périmètre', g, r,
+      () => r.floor(0), [], Object.keys(context.SoSArtPack.assets.terrain).map(kind => 'terrain/' + kind), { room: g.room.id }, false);
+    originalFloor.call(reference, 0);
+    assert.equal(result.pixelSha256, pixelsHash(reference.canvas), 'foreign room assignment retains exact native floor');
+    result.nativePixelsIdentical = true;
+  } finally { material.sceneScope = scope; }
 }
 await flushDecodeFinalizers();
 
@@ -971,23 +978,26 @@ for (const roomId of ['s28', 's32']) for (const highContrast of [false, true]) {
 }
 {
   const g = fixtureGame('s33'), r = stage(g), reference = stage(g);
-  const result = await extensionCase('terrain/hive/queen-excluded', 'hive-terrain', 'Chambre royale native', g, r,
-    () => r.floor(0), [], ['terrain/hive'], { room: g.room.id, kind: g.room.kind }, false);
+  const result = await extensionCase('terrain/hive/queen-excluded', 'hive-terrain', 'Sol de la chambre royale', g, r,
+    () => r.floor(0), ['terrain/queen'], ['terrain/hive'], { room: g.room.id, kind: g.room.kind }, false);
   originalFloor.call(reference, 0);
-  assert.equal(result.pixelSha256, pixelsHash(reference.canvas), 'queen terrain is not silently included in the hive scope');
-  result.nativePixelsIdentical = true;
+  assert.notEqual(result.pixelSha256, pixelsHash(reference.canvas), 'queen room uses its own independent surface');
+  result.nativePixelsIdentical = false;
 }
 const statesPortalsCapture = contactSheet('states-portals', extensionCells, 4, 600, 465,
   'Édition 0.10.5 — états natifs, brèches, rampes et sols de ruche ; fixtures explicites');
 await flushDecodeFinalizers();
 
-// Current 0.10.7 scope: all twenty authored interior floors, in both
+// All fifty floors. The 0.10.7 contact sheet keeps just its twenty interiors, in both
 // existing presentation settings and contrast settings. These are isolated
 // renderer fixtures; room visits in a played campaign are not inferred.
 const interiorTerrainResults = [], interiorTerrainCells = [];
 const interiorRooms = context.SoSData.rooms.filter(room => ['medical', 'office', 'decon', 'power', 'relay', 'workshop'].includes(room.kind));
 assert.deepEqual(Array.from(interiorRooms, room => room.id), ['s03', 's04', 's06', 's08', 's13', 's16', 's17', 's18', 's24', 's34', 's38', 's40', 's41', 's42', 's45', 's46', 's47', 's48', 's49', 's50']);
-for (const room of interiorRooms) for (const presentation of ['HYBRID', 'CLASSIC']) for (const highContrast of [false, true]) {
+const surfaceRooms = context.SoSData.rooms;
+assert.equal(surfaceRooms.length, 50);
+assert.equal(new Set(surfaceRooms.map(room => room.kind)).size, 22);
+for (const room of surfaceRooms) for (const presentation of ['HYBRID', 'CLASSIC']) for (const highContrast of [false, true]) {
   const g = fixtureGame(room.id); g.state.presentation = presentation;
   const options = { width: 600, height: 380, unit: 1.1, focusX: Math.min(room.width / 2, 800) };
   const r = stage(g, options), reference = stage(g, options);
@@ -1005,7 +1015,7 @@ for (const room of interiorRooms) for (const presentation of ['HYBRID', 'CLASSIC
   const later = await observe(g, stable, id + '/later', () => stable.floor(99));
   assert.equal(later.pixelSha256, result.pixelSha256, id + ': floor pixels do not animate with the clock');
   result.clockIndependent = true; interiorTerrainResults.push(result);
-  interiorTerrainCells.push({ id, title: room.id + ' · ' + room.kind + ' · ' + presentation + (highContrast ? ' · contraste' : ''), canvas: r.canvas });
+  if (interiorRooms.includes(room)) interiorTerrainCells.push({ id, title: room.id + ' · ' + room.kind + ' · ' + presentation + (highContrast ? ' · contraste' : ''), canvas: r.canvas });
 }
 const interiorTerrainCapture = contactSheet('interior-terrain-0.10.7', interiorTerrainCells, 4, 600, 465,
   'Édition 0.10.7 — vingt pièces, deux présentations et deux niveaux de contraste');
@@ -1070,15 +1080,15 @@ const compatibilityAssetIds0_10_5 = [...armedGaitIds, 'devices/isolation-closed'
 previousEditionAssetIds.push(...compatibilityAssetIds0_10_5, 'terrain/medical', 'terrain/office');
 previousEditionAssetIds.push('terrain/decon', 'terrain/power', 'terrain/relay', 'terrain/workshop');
 previousEditionAssetIds.push(...['medical', 'office', 'decon', 'power', 'relay', 'workshop'].map(kind => 'backdrop/' + kind));
-previousEditionAssetIds.push(...panoramaKinds.filter(kind => !newKinds.includes(kind)).map(kind => 'backdrop/' + kind));
-const newAssetIds = newKinds.map(kind => 'backdrop/' + kind);
+previousEditionAssetIds.push(...panoramaKinds.map(kind => 'backdrop/' + kind));
+const newAssetIds = ['home', 'ship', 'armory', 'derelict', 'alien', 'ossuary', 'stairs', 'queen', 'camp', 'ruins', 'bridge', 'lift', 'hangar'].map(kind => 'terrain/' + kind);
 for (const id of previousEditionAssetIds) assert.ok(status.drawn[id] > 0, 'previous edition source remains observable: ' + id);
 for (const id of newAssetIds) assert.ok(status.drawn[id] > 0, 'new source actually reached drawImage: ' + id);
 const detailCounts = Object.fromEntries([...new Set(detailResults.map(r => r.kind))].map(kind => [kind, detailResults.filter(r => r.kind === kind).length]));
 const extensionCounts = Object.fromEntries([...new Set(extensionResults.map(r => r.group))].map(group => [group, extensionResults.filter(r => r.group === group).length]));
 const report = {
   schemaVersion: 5,
-  edition: '0.10.10',
+  edition: '0.10.11',
   engine: '@napi-rs/canvas', engineVersion: canvasVersion,
   browserJourney: false,
   explanation: 'Real Canvas pixels rendered from the original simulation and PNG adapter. Rooms, equipment, actor positions and diagnostic camera magnification are explicit fixtures. Six effects originate from native shoot/hurtEnemy actions. Device completion (apart from the explicit embark fixture), sensor deployment/shutdown/depletion/recovery and attachment destruction use the original native actions after stated setup. This is neither a keyboard journey nor a full campaign completion.',
@@ -1093,8 +1103,8 @@ const report = {
     ancillaryMetadataExcludedInMemory: 'caBX provenance chunks only; the installed Skia decoder rejects these chunks. All source files and all IDAT compressed pixel chunks are retained byte-for-byte.',
     imagesWithCaBX: [...inputChecks.values()].filter(a => a.omittedAncillaryCaBX > 0).length,
   },
-  counts: { declared: loaded.total, loaded: loaded.ready, rooms: roomResults.length, savedRoomCaptures: captureResults.length, poseAndWeaponCases: poseResults.length, locomotionCases: locomotionResults.length, walkingCases: locomotionResults.filter(r => r.mode === 'walking').length, restCases: locomotionResults.filter(r => r.mode === 'rest').length, reducedMotionCases: locomotionResults.filter(r => r.mode === 'reduced-motion').length, detailCases: detailResults.length, detailGroups: detailCounts, savedDiagnosticCaptures: 7, capturedDetailCases: detailCells.length, continuationCases: continuationResults.length, editionCases: editionResults.length, capturedEditionCases: editionCells.length, extensionCases: extensionResults.length, extensionGroups: extensionCounts, capturedExtensionCases: armedCells.length + extensionCells.length, interiorTerrainCases: interiorTerrainResults.length, backdropCases: backdropResults.length, newAssetKindsDrawn: newAssetIds.length, previousEditionSourceInventory: expectedPng - newAssetIds.length, pngKindsDrawn: Object.keys(status.drawn).length },
-  checks: { allImageDimensionsMatch: true, allImageSourcesUnchanged: true, immutableCampaignModulesUnchanged: true, simulationPrototypeUnchanged: true, targetingArchitectureAndEventAdmissionUnchanged: true, unmodifiedNativeMethods: Object.keys(unmodifiedMethods), allRoomStatesUnchangedByRendering: true, allFixtureSavesUnchangedByRendering: true, restAndReducedMotionPixelsStable: true, nativeDoorFallbackPixelsIdentical: true, sixEffectsUseNativeActionsAndState: true, armedGaitsRespectActorAndActionScope: true, completedDeviceNativeLabelsRetained: true, sensorStatesUseNativeActions: true, weakpointDestructionUsesNativeDamage: true, frontalPortalNativeWallsAndLabelsRetained: true, nativeApproachMarkersFollowPngSurfaces: true, hiveGroundLimitedToTwoExistingRooms: true, interiorGroundLimitedToTwentyExistingRooms: true, interiorGroundBothPresentationsAndContrasts: true, interiorGroundClockIndependent: true, backdropScopeAndParallax: true },
+  counts: { declared: loaded.total, loaded: loaded.ready, rooms: roomResults.length, savedRoomCaptures: captureResults.length, poseAndWeaponCases: poseResults.length, locomotionCases: locomotionResults.length, walkingCases: locomotionResults.filter(r => r.mode === 'walking').length, restCases: locomotionResults.filter(r => r.mode === 'rest').length, reducedMotionCases: locomotionResults.filter(r => r.mode === 'reduced-motion').length, detailCases: detailResults.length, detailGroups: detailCounts, savedDiagnosticCaptures: 7, capturedDetailCases: detailCells.length, continuationCases: continuationResults.length, editionCases: editionResults.length, capturedEditionCases: editionCells.length, extensionCases: extensionResults.length, extensionGroups: extensionCounts, capturedExtensionCases: armedCells.length + extensionCells.length, interiorTerrainCases: interiorTerrainResults.filter(r => interiorRooms.some(room => room.id === r.room)).length, surfaceCases: interiorTerrainResults.length, backdropCases: backdropResults.length, newAssetKindsDrawn: newAssetIds.length, previousEditionSourceInventory: expectedPng - newAssetIds.length, pngKindsDrawn: Object.keys(status.drawn).length },
+  checks: { allImageDimensionsMatch: true, allImageSourcesUnchanged: true, immutableCampaignModulesUnchanged: true, simulationPrototypeUnchanged: true, targetingArchitectureAndEventAdmissionUnchanged: true, unmodifiedNativeMethods: Object.keys(unmodifiedMethods), allRoomStatesUnchangedByRendering: true, allFixtureSavesUnchangedByRendering: true, restAndReducedMotionPixelsStable: true, nativeDoorFallbackPixelsIdentical: true, sixEffectsUseNativeActionsAndState: true, armedGaitsRespectActorAndActionScope: true, completedDeviceNativeLabelsRetained: true, sensorStatesUseNativeActions: true, weakpointDestructionUsesNativeDamage: true, frontalPortalNativeWallsAndLabelsRetained: true, nativeApproachMarkersFollowPngSurfaces: true, hiveGroundLimitedToTwoExistingRooms: true, floorCoverageAcrossFiftyRooms: true, interiorGroundBothPresentationsAndContrasts: true, interiorGroundClockIndependent: true, backdropScopeAndParallax: true },
   captures: captureResults, contactSheet: relative(repo, posesPath), diagnosticCaptures: { locomotion: locomotionCapture, details: detailsCapture, continuation: continuationCapture, edition: editionCapture, armedGaits: armedGaitsCapture, statesPortals: statesPortalsCapture, interiorTerrain: interiorTerrainCapture }, rooms: roomResults, poses: poseResults, locomotion: locomotionResults, details: detailResults, continuation: continuationResults, editionResults, extensionResults, interiorTerrainResults, backdropResults, newAssetIds, previousEditionAssetIds, status,
   images: [...inputChecks.values()],
 };

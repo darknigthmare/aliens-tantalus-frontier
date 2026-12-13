@@ -1,3 +1,4 @@
+import { getFieldEnsemblePass13, STEWARD_PRESET_PASS13 } from './player-ensembles-pass13.js';
 import { getEnsembleByArchivePass11 } from './player-ensembles-pass11.js';
 import { PLAYER_COSTUME_OUTFITS_V186 } from './player-costume-parts-v186.js';
 import { getDocumentedCostumeGarmentV187, getPlayerCostumeTorsoV187, getPlayerCostumeArmsV187 } from './player-costume-parts-v187.js';
@@ -42,10 +43,11 @@ const dossiers = {
     missing: 'Il manque une vue de profil du pantalon et des bottines du film, ainsi que le dos de la capuche.'
   },
   liaison: {
-    alias: 'AVP Galaxy',
-    fact: 'La fiche du studio situe le film. La chronologie d’AVP Galaxy distingue David à bord du Prometheus de sa tenue de Walter dans Alien Covenant.',
-    missing: 'Il manque des vues de la tenue de bord de 2012 montrant le col, les poignets, la taille et les chaussures.',
-    links: [['Fiche du studio', 'https://www.20thcenturystudios.com/movies/prometheus'],
+    alias: 'AVP Galaxy Intendance de bord Janty Yates',
+    fact: 'La costumière Janty Yates distingue la combinaison, la veste avec pantalon et la variante vert foncé. Elle décrit aussi le pantalon court et les tongs de David. La bible de Covenant distingue son déguisement en Walter.',
+    missing: 'Il manque des vues du même plan de 2012 reliant le col, les poignets, la taille et les chaussures à une seule variante.',
+    links: [['Entretien avec Janty Yates · Clothes on Film', 'https://clothesonfilm.net/2013/01/13/prometheus-exclusive-interview-with-costume-designer-janty-yates/'],
+      ['Fiche du studio', 'https://www.20thcenturystudios.com/movies/prometheus'],
       ['Chronologie de David · AVP Galaxy', 'https://www.avpgalaxy.net/characters/david/']]
   },
   specialist: {
@@ -73,23 +75,39 @@ function dossierDetails(ensemble) {
 }
 
 function preparedPieces(ensemble, slots) {
+  if (ensemble.archiveId === STEWARD_PRESET_PASS13.archiveId &&
+      ['torso', 'arms', 'legs'].every(slot => slots?.[slot] === STEWARD_PRESET_PASS13.slots[slot])) {
+    return STEWARD_PRESET_PASS13.name;
+  }
   const names = { torso: 'haut', arms: 'manches', legs: 'pantalon et chaussures' };
   const matches = Object.keys(names).filter(slot => slots?.[slot] === ensemble.slots[slot]);
   if (matches.length < 3) return matches.map(slot => names[slot]).join(' · ') || 'aucune pièce';
+  const field = getFieldEnsemblePass13(ensemble.archiveId);
+  if (field && slots.back === field.slots.back) return 'ensemble avec ' + field.pack.toLocaleLowerCase('fr');
   return ['helmet', 'mask', 'back'].some(slot => slots[slot]) ? 'ensemble avec accessoires' : 'ensemble complet';
 }
 
-function ensemblePanel(ensemble, player, coop, locked) {
+function ensemblePanel(ensemble, player, coop, locked, reducedMotion) {
+  const field = getFieldEnsemblePass13(ensemble.archiveId);
   const name = escapeHtml(ensemble.name);
   return `<aside class="costume-ensemble-pass12" aria-label="Ensemble du Tantalus · ${name}">
     <dl><dt class="eyebrow">ENSEMBLE DU TANTALUS</dt><dd><strong>${name}</strong></dd></dl>
     <div class="costume-archive-missing-v119" data-ensemble-pass11="${ensemble.id}"><span>Aperçu de l’ensemble disponible à l’Armurerie.</span></div>
     <div class="costume-ensemble-controls-pass12">
       <div class="costume-archives-filters-v119">
-        <label>Pose fixe<select data-ensemble-pose-pass12>${archivePoses.map(({ id, label }) => `<option value="${id}">${escapeHtml(label)}</option>`).join('')}</select></label>
+        <label>Geste<select data-ensemble-pose-pass12>${archivePoses.map(({ id, label }) => `<option value="${id}">${escapeHtml(label)}</option>`).join('')}</select></label>
         <label>Orientation<select data-ensemble-facing-pass12><option value="1">Droite</option><option value="-1">Gauche</option></select></label>
       </div>
-      <p>${escapeHtml(ensemble.scope)}</p>
+      <label class="ensemble-pack-pass13"><input type="checkbox" data-ensemble-field-pass13> Ajouter le paquetage · ${escapeHtml(field.pack)}</label>
+      ${ensemble.archiveId === STEWARD_PRESET_PASS13.archiveId ? `<label class="ensemble-pack-pass13"><input type="checkbox" data-ensemble-steward-pass13> Essayer Intendance de bord</label>
+        <p>Cette étude réunit plusieurs détails décrits par la costumière. Elle remplace la tenue de liaison et son paquetage.</p>` : ''}
+      <div class="ensemble-motion-pass13">
+        <label>Instant du geste <output>0,40 s</output>
+          <input type="range" min="0" max="3" step="0.05" value="0.4" data-ensemble-time-pass13>
+        </label>
+        <button type="button" class="button compact ghost" data-ensemble-play-pass13 aria-pressed="false"${reducedMotion?' disabled':''}>${reducedMotion?'POSE FIXE':'ANIMER'}</button>
+      </div>
+      <p>${escapeHtml(ensemble.key === 'liaison' ? 'Liaison de bord est une création du Tantalus. Intendance de bord reprend le col officier, la coupe courte et le vert foncé documentés.' : ensemble.scope)}</p>
       <dl aria-label="Pièces préparées à l’Armurerie">
         <div><dt>Préparé J1</dt><dd data-prepared-pass12="player">${preparedPieces(ensemble, player)}</dd></div>
         <div><dt>Préparé J2</dt><dd data-prepared-pass12="coop">${preparedPieces(ensemble, coop)}</dd></div>
@@ -115,9 +133,9 @@ export function buildCostumeArchivesModelV119({ save={}, COSTUMES=[], filters={}
         (filters.availability === 'ready') !== canEquipCostumeV119(entry.id, COSTUMES)) return false;
     return Object.entries(filterFields).every(([key,field]) => !filters[key] || filters[key] === 'all' || entry[field] === filters[key])
       && searchable([entry.name, entry.sourceWork, entry.sourceCharacter, entry.sourceFaction, entry.era, entry.type,
-        ensemble?.name, dossiers[ensemble?.key]?.alias].join(' ')).includes(query);
+        ensemble?.name, getFieldEnsemblePass13(entry.id)?.pack, dossiers[ensemble?.key]?.alias].join(' ')).includes(query);
   });
-  return { entries,facets,locked,selectedId:save.player?.costumeId || null,
+  return { entries,facets,locked,reducedMotion:Boolean(save.settings?.reducedMotion),selectedId:save.player?.costumeId || null,
     appearanceSlots:save.player?.appearanceV126?.slots || null,
     coopAppearanceSlots:save.player?.coopAppearanceV126?.slots || null,
     legacyCount:COSTUMES.filter(entry=>entry.collection!=='franchise').length,
@@ -148,7 +166,7 @@ function garmentDetail(garment) {
 /** An exact dedicated skin or the outfit's explicitly labelled reference
  * preview can illustrate its card. A preview is never a live costume sample;
  * no enemy, mannequin or another costume is substituted. */
-export function renderCostumeArchiveCardV119(entry,{ selectedId=null,appearanceSlots=null,coopAppearanceSlots=null,locked=false,COSTUMES=[],getSkin=getPlayerCostumeSkinV119 }={}) {
+export function renderCostumeArchiveCardV119(entry,{ selectedId=null,appearanceSlots=null,coopAppearanceSlots=null,locked=false,reducedMotion=false,COSTUMES=[],getSkin=getPlayerCostumeSkinV119 }={}) {
   const ready=canEquipCostumeV119(entry.id,COSTUMES);
   const outfit=getCostumeOutfitV165(entry.id);
   const garment=getDocumentedCostumeGarmentV187(entry.id);
@@ -177,21 +195,48 @@ export function renderCostumeArchiveCardV119(entry,{ selectedId=null,appearanceS
     <p class="costume-archive-reference-v119">${entry.referenceStatus==='documented-primary-reference'?'Référence documentaire disponible':'Référence visuelle à documenter'}${url?` · <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">CONSULTER LA SOURCE</a>`:''}</p>
     ${ensemble ? dossierDetails(ensemble) : ''}
     <footer>${ready?`<button type="button" class="button compact" data-costume-id="${escapeHtml(entry.id)}" ${selected||locked?'disabled':''}${locked?' title="Opération active : manifeste verrouillé"':''}>${selected?'PORTÉE':locked?'OPÉRATION ACTIVE':'APPLIQUER LA TENUE'}</button>`:appearancePreset?`<button type="button" class="button compact" data-costume-appearance-v129="${escapeHtml(appearancePreset.id)}" aria-label="Préparer ${escapeHtml(appearancePreset.name)} à l’Armurerie">PRÉPARER À L’ARMURERIE</button>`:garment?'<button type="button" class="button compact" disabled>UNIFORME INCOMPLET</button>':'<button type="button" class="button compact" disabled title="Aucun atlas joueur dédié disponible">NON ÉQUIPABLE · VISUEL ABSENT</button>'}${outfit?`<button type="button" class="button compact ghost" data-costume-appearance-v129="${escapeHtml(appearancePreset.id)}" aria-label="Personnaliser ${escapeHtml(appearancePreset.name)} à l’Armurerie">PERSONNALISER LES PIÈCES</button>`:''}</footer>
-    ${ensemble ? ensemblePanel(ensemble, appearanceSlots, coopAppearanceSlots, locked) : ''}
+    ${ensemble ? ensemblePanel(ensemble, appearanceSlots, coopAppearanceSlots, locked, reducedMotion) : ''}
   </article>`;
 }
 
-// Fixed, unarmed pose from the same renderer as the Armory. The existing
-// reference boards stay separate. A failed layer leaves the original text
-// in place. Drop source images immediately after producing a card.
+function selectedEnsemblePass13(base, panel) {
+  if (!panel) return base;
+  if (base.archiveId === STEWARD_PRESET_PASS13.archiveId && panel.querySelector?.('[data-ensemble-steward-pass13]')?.checked)
+    return STEWARD_PRESET_PASS13;
+  return panel.querySelector?.('[data-ensemble-field-pass13]')?.checked ? getFieldEnsemblePass13(base.archiveId) : base;
+}
+
+// A still releases its source images after drawing. Only an explicit play
+// request can keep a renderer alive, and only while its card is visible.
 export function observeCostumeCardsV119(root) {
   if (typeof globalThis.IntersectionObserver !== 'function') return () => {};
   const pending = new Map();
-  let disposed = false;
+  let active = null, disposed = false;
+  const pause = () => {
+    if (!active) return;
+    active.button.setAttribute('aria-pressed', 'false');
+    active.button.textContent = 'ANIMER';
+    if (active.canvas) observer.unobserve(active.canvas);
+    // A play request may be superseded before its images finish loading.
+    // Return that card to the ordinary still queue in this case.
+    if (!active.canvas && !disposed && root.contains(active.target)) {
+      observer.unobserve(active.target);
+      pending.get(active.target)?.dispose();
+      pending.delete(active.target);
+      observer.observe(active.target);
+    }
+    active.preview?.dispose();
+    active = null;
+  };
   const observer = new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {
       if (disposed || !root.contains(target)) continue;
+      if (target.tagName === 'CANVAS') {
+        if (!isIntersecting && target === active?.canvas) pause();
+        continue;
+      }
       if (!isIntersecting) {
+        if (target === active?.target) pause();
         pending.get(target)?.dispose();
         pending.delete(target);
         continue;
@@ -205,51 +250,64 @@ export function observeCostumeCardsV119(root) {
       if (pending.has(target)) continue;
       const archive = target.closest('[data-archive-costume]')?.dataset.archiveCostume;
       const ensembleId = target.dataset.ensemblePass11, id = target.dataset.costumePose;
-      const outfit = ensembleId ? getEnsembleByArchivePass11(archive) : getCostumeOutfitV165(id);
-      if (!outfit || (ensembleId ? outfit.id !== ensembleId : outfit.costumeId !== archive)) continue;
+      const base = ensembleId ? getEnsembleByArchivePass11(archive) : getCostumeOutfitV165(id);
+      if (!base || (ensembleId ? base.id !== ensembleId : base.costumeId !== archive)) continue;
+      const panel = ensembleId ? target.closest('aside') : null;
+      const outfit = selectedEnsemblePass13(base, panel);
       const canvas = root.ownerDocument.createElement('canvas');
       canvas.width = 600;
       canvas.height = 480;
       canvas.className = 'costume-archive-preview-v119';
       canvas.style.objectFit = 'contain';
       canvas.setAttribute('role', 'img');
-      const panel = ensembleId ? target.closest('aside') : null;
       const position = panel?.querySelector('[data-ensemble-pose-pass12]')?.value;
       const pose = archivePoses.find(mode => mode.id === position) || archivePoses[0];
       const facing = panel?.querySelector('[data-ensemble-facing-pass12]')?.value === '-1' ? -1 : 1;
+      const animate = active?.target === target;
+      const time = panel?.querySelector('[data-ensemble-time-pass13]');
+      const stillSeconds = animate || !time ? null : Number(time.value);
       if (ensembleId) {
         canvas.dataset.ensemblePass11 = ensembleId;
         canvas.dataset.ensembleDirectionPass12 = String(facing);
+        canvas.dataset.ensemblePresetPass13 = outfit.id;
+        if (time && !animate) canvas.dataset.ensembleSecondsPass13 = String(stillSeconds);
         canvas.setAttribute('aria-label', [outfit.name, pose.label, facing === 1 ? 'Droite' : 'Gauche'].join(' · '));
       } else {
         canvas.dataset.costumePose = id;
         canvas.setAttribute('aria-label', outfit.name);
       }
       const preview = createPlayerAppearancePreviewV126(canvas, {
-        appearance: { schema: 126, slots: outfit.slots }, animation: pose.id, facing, reducedMotion: true
+        appearance: { schema: 126, slots: outfit.slots }, animation: pose.id, facing, stillSeconds,
+        reducedMotion: !time
       });
       pending.set(target, preview);
       preview.ready.then(drawn => {
         if (disposed || pending.get(target) !== preview || !root.contains(target)) return;
         observer.unobserve(target);
-        if (!drawn) return;
+        if (!drawn || (animate && active?.target !== target)) return;
         const { effectiveSlots } = preview.getSnapshot();
-        if (Object.entries(outfit.slots).every(([slot, item]) => effectiveSlots?.[slot] === item))
-          target.replaceWith(canvas);
+        if (!Object.entries(outfit.slots).every(([slot, item]) => effectiveSlots?.[slot] === item)) return;
+        target.replaceWith(canvas);
+        if (animate) {
+          Object.assign(active, { canvas, preview });
+          observer.observe(canvas);
+        }
       }, () => observer.unobserve(target)).finally(() => {
         if (pending.get(target) === preview) pending.delete(target);
-        preview.dispose();
+        if (active?.preview !== preview) {
+          preview.dispose();
+          if (active?.target === target) pause();
+        }
       });
     }
   });
   for (const target of root.querySelectorAll('.costume-archive-missing-v119:is([data-costume-pose], [data-costume-detail], [data-ensemble-pass11])'))
     observer.observe(target);
-  // Discard the previous result even when its images are still loading.
-  // Each card keeps a single still frame and no animation loop.
-  const changePose = event => {
-    if (!event.target.matches('[data-ensemble-pose-pass12], [data-ensemble-facing-pass12]')) return;
-    const target = event.target.closest('aside')?.querySelector('[data-ensemble-pass11]');
+
+  const refresh = (panel, button = null) => {
+    const target = panel?.querySelector('[data-ensemble-pass11]');
     if (!target || !root.contains(target)) return;
+    if (target === active?.canvas || target === active?.target || button) pause();
     observer.unobserve(target);
     pending.get(target)?.dispose();
     pending.delete(target);
@@ -257,13 +315,41 @@ export function observeCostumeCardsV119(root) {
     placeholder.className = 'costume-archive-missing-v119';
     placeholder.dataset.ensemblePass11 = target.dataset.ensemblePass11;
     placeholder.textContent = 'Aperçu de l’ensemble disponible à l’Armurerie.';
+    if (button) {
+      active = { button, target: placeholder };
+      button.setAttribute('aria-pressed', 'true');
+      button.textContent = 'PAUSE';
+    }
     target.replaceWith(placeholder);
     observer.observe(placeholder);
   };
+  const changePose = event => {
+    if (!event.target.matches('[data-ensemble-pose-pass12], [data-ensemble-facing-pass12], [data-ensemble-field-pass13], [data-ensemble-time-pass13], [data-ensemble-steward-pass13]')) return;
+    const panel = event.target.closest('aside');
+    if (event.target.checked) {
+      for (const toggle of panel.querySelectorAll('[data-ensemble-field-pass13], [data-ensemble-steward-pass13]'))
+        if (toggle !== event.target) toggle.checked = false;
+    }
+    const time = panel.querySelector('[data-ensemble-time-pass13]');
+    if (event.target.matches('[data-ensemble-pose-pass12]')) {
+      time.value = (archivePoses.find(mode => mode.id === event.target.value) || archivePoses[0]).fixedTime;
+    }
+    panel.querySelector('output').textContent = Number(time.value).toFixed(2).replace('.', ',') + ' s';
+    refresh(panel);
+  };
+  const play = event => {
+    const button = event.target.closest('[data-ensemble-play-pass13]');
+    if (!button || button.disabled || !root.contains(button)) return;
+    if (active?.button === button && active.canvas) { pause(); return; }
+    refresh(button.closest('aside'), active?.button === button ? null : button);
+  };
   root.addEventListener?.('change', changePose);
+  root.addEventListener?.('click', play);
   return () => {
     disposed = true;
+    pause();
     root.removeEventListener?.('change', changePose);
+    root.removeEventListener?.('click', play);
     observer.disconnect();
     for (const preview of pending.values()) preview.dispose();
     pending.clear();
@@ -293,8 +379,9 @@ export class CostumeArchivesUiV119 {
       if (!presetId || !archive) return;
       if (getEnsembleByArchivePass11(archive)?.id === presetId) {
         if (this.operationLocked ?? this.save.strategy?.currentOperation) return;
-        if (coop) this.onOpenAppearance?.(presetId, 'coop');
-        else this.onOpenAppearance?.(presetId);
+        const target = selectedEnsemblePass13(getEnsembleByArchivePass11(archive), button.closest('aside')).id;
+        if (coop) this.onOpenAppearance?.(target, 'coop');
+        else this.onOpenAppearance?.(target);
       } else if (!coop && appearancePresetByCostumeV129[archive] === presetId) {
         this.onOpenAppearance?.(presetId);
       }

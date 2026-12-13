@@ -57,6 +57,50 @@
     'rock-breach': 'Brèche', stairwell: 'Escalier', 'crawl-opening': 'Conduit',
   };
   const faces = { left: 'à gauche', right: 'à droite', front: 'au premier plan', back: 'au fond' };
+  function previewRoute(game, picker, destinations) {
+    const preview = element('section', 'sos-journey');
+    preview.id = 'sos-journey';
+    preview.setAttribute('aria-live', 'polite');
+    function refresh() {
+      preview.replaceChildren();
+      const target = picker.value;
+      preview.hidden = !target;
+      if (!target) return;
+      const route = game.routeTo(target);
+      const heading = game.state.waypoint === target ? 'Trajet marqué' : 'Aperçu du trajet';
+      preview.append(element('h3', '', heading + ' · ' + destinations.get(target)));
+      if (!route) {
+        const direct = game.room.doors.find(d => d.to === target);
+        const reason = direct && game.doorStatus(direct).reason;
+        preview.append(element('p', 'sos-journey-alert', reason || 'Aucun itinéraire ouvert sur la carte actuelle.'));
+        return;
+      }
+      if (!route.length) {
+        preview.append(element('p', '', 'Vous êtes sur place.'));
+        return;
+      }
+      const barrier = game.routeBarrier(route);
+      const first = game.doorStatus(route[0]);
+      if (barrier || !first.open) preview.append(element('p', 'sos-journey-alert',
+        barrier ? 'Passage à dégager · ' + barrier.label : first.reason));
+      const steps = element('ol');
+      for (const door of route) {
+        const stop = element('li');
+        const label = destinations.get(door.to);
+        const location = accessNames[door.portal.type] + ' ' + faces[door.portal.mount];
+        stop.append(element('strong', '', label), element('span', '', location));
+        if (!root.SoSCore.ROOMS[door.to].doors.some(d => d.pair === door.pair)) {
+          stop.append(element('small', 'sos-journey-alert', 'Aller simple'));
+        }
+        steps.append(stop);
+      }
+      preview.append(steps, element('p', '', 'Le pointillé au sol suit le passage praticable jusqu’au prochain seuil. Vérifiez les dangers et le regroupement avant de franchir chaque accès.'));
+    }
+    picker.closest('.routePicker').after(preview);
+    picker.addEventListener('change', refresh);
+    refresh();
+  }
+
   // The map is paused and its native content is recreated after each action.
   // Reuse its redacted labels, selector and save handler. Never move the party.
   function showExits(game) {
@@ -70,6 +114,7 @@
     section.append(title);
     const list = element('div', 'sos-exit-list');
     const destinations = new Map(Array.from(picker.options, opt => [opt.value, opt.textContent]));
+    previewRoute(game, picker, destinations);
     for (const door of [...game.room.doors].sort((a, b) => a.x - b.x)) {
       const target = root.SoSCore.ROOMS[door.to];
       if (!target || !destinations.has(door.to)) continue;

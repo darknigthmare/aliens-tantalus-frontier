@@ -54,3 +54,9 @@
 
 /* V188 responsive sweep: the archive source link is a 44 px touch target on touch screens and phones. */
 @media (pointer: coarse), (max-width: 600px) { .costume-archive-reference-v119 a { display: inline-flex; align-items: center; min-height: 44px; } }
+
+.costume-ensemble-pass12 .ensemble-pack-pass13{display:flex;align-items:center;gap:10px;padding:9px 0;color:#c7decf;font-size:.82rem;line-height:1.5}
+.ensemble-pack-pass13 input{width:20px;height:20px;flex:none;accent-color:#b7d18d}
+.ensemble-motion-pass13{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.ensemble-motion-pass13 label{min-width:0;flex:1 1 144px;font-size:.8rem;color:#c4d6c8}
+.ensemble-motion-pass13 output{float:right;font-variant-numeric:tabular-nums}.ensemble-motion-pass13 input{display:block;width:100%;margin:0;min-height:36px;accent-color:#b7d18d}
+.ensemble-motion-pass13 button[aria-pressed=true]{color:#e7ffc5;border-color:#b7d18d}

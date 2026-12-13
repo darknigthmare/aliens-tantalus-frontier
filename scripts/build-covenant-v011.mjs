@@ -119,9 +119,14 @@ export async function covenantManifestV011(root) {
   return { manifest, compiled: compileManifest(manifest) };
 }
 
+function motionSheets() {
+  const { MOTION_SHEETS } = require('../modules/covenant/dlc/covenant/sprite-registry-v011.js');
+  return Object.values(MOTION_SHEETS);
+}
+
 export async function verifyCovenantAssetsV011(root) {
   const { compiled } = await covenantManifestV011(root);
-  for (const entry of compiled.entries) {
+  for (const entry of [...compiled.entries, ...motionSheets()]) {
     const data = await readFile(join(root, entry.path.slice(1)));
     assert.equal(data.length, entry.bytes, 'Changed Covenant sprite size: ' + entry.id);
     assert.equal(sha(data), entry.sha256, 'Changed Covenant sprite bytes: ' + entry.id);
@@ -174,9 +179,10 @@ export async function buildCovenantDlcV011(root, output) {
     await cp(join(root, COVENANT_PUBLIC_V011, name), join(output, COVENANT_PUBLIC_V011, name));
   }
   const { compiled } = await covenantManifestV011(root);
-  const folders = new Set(compiled.entries.map(entry => dirname(join(output, entry.path.slice(1)))));
+  const images = [...compiled.entries, ...motionSheets()];
+  const folders = new Set(images.map(entry => dirname(join(output, entry.path.slice(1)))));
   for (const folder of folders) await mkdir(folder, { recursive: true });
-  for (const entry of compiled.entries) await cp(join(root, entry.path.slice(1)), join(output, entry.path.slice(1)));
+  for (const entry of images) await cp(join(root, entry.path.slice(1)), join(output, entry.path.slice(1)));
   return verifyCovenantAssetsV011(output);
 }
 

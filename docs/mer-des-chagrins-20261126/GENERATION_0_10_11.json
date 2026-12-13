@@ -1,0 +1,267 @@
+{
+  "schema": 1,
+  "version": "0.10.11",
+  "date": "2026-12-13",
+  "parentCommit": "7ccd51b0d2272a255bdb2c9e5514a17f5617aff7",
+  "newOriginalPngs": 13,
+  "successfulImageCalls": 15,
+  "supersededCandidates": [
+    {
+      "id": "terrain/ruins",
+      "reason": "No fully transparent source pixels, replaced with a fresh original.",
+      "sha256": "b1961b1be2f4ab4b3e894d106b96fcafbeea182ee494e1efc3116e363dc8c3d5",
+      "prompt": "Original game texture decal. A single large square material patch of flat floor, isolated with soft feathered transparent edges. Full orthographic TOP-DOWN VIEW, directly overhead, no perspective, horizon, sky, room or walls. Broad shallow details and realistic low-contrast painterly surfaces, diffuse light only, no focal point. Flush flat detail only, no objects, people, plants, characters, symbols, brands, text, numbers or shadows. Smoothly dissolve to clear alpha along the perimeter. Fill most of a square canvas. Real PNG transparency around the material. Dark weathered pale-green carved basalt paving, large slightly irregular blocks worn smooth underfoot, thin mineral-filled cracks and moss-green staining. No inscriptions."
+    },
+    {
+      "id": "terrain/stairs",
+      "reason": "No fully transparent source pixels, replaced with a fresh original.",
+      "sha256": "925c9a29386762d2b9b5dca183c1572d56d2fdc06a21b2afaa6bae68cd6563e7",
+      "prompt": "Original game texture decal. A single large square material patch of flat floor, isolated with soft feathered transparent edges. Full orthographic TOP-DOWN VIEW, directly overhead, no perspective, horizon, sky, room or walls. Broad shallow details and realistic low-contrast painterly surfaces, diffuse light only, no focal point. Flush flat detail only, no objects, people, plants, characters, symbols, brands, text, numbers or shadows. Smoothly dissolve to clear alpha along the perimeter. Fill most of a square canvas. Real PNG transparency around the material. Worn blue slate steel stair landing, flat concrete and a narrow cream worn stripe following one side, perforated steel grip panels inset in the concrete."
+    }
+  ],
+  "refusedNewAssetIds": [],
+  "generator": "image_gen",
+  "transparentBackground": true,
+  "pixelEditing": false,
+  "canonicalOneToOneCertified": false,
+  "projectSources": [
+    {
+      "path": "dlc/sea-of-sorrows/src/render.js",
+      "sha256": "19ce8ed0e479f23de97cf891fe5a01cc18028c24c44e2851a9a285ae90dcac83"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/data/campaign.json",
+      "sha256": "9e6a975031967dc2a18709f24e6cc23523c2418c827c8af6ac09a63e6a0bddf0"
+    }
+  ],
+  "assets": [
+    {
+      "id": "terrain/home",
+      "label": "Dalles en vinyle",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/home.png",
+      "sha256": "d57e0d5289ee2934fb8b9ac2c19c9cf5540eec9ba3044d73e10c5fdd430cfa4e",
+      "sizeBytes": 2629044,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Family and native ground strip from campaign data.",
+      "adaptation": "Materials, finish, colour and wear belong to this game.",
+      "roomIds": [
+        "s05"
+      ],
+      "prompt": "Original game texture decal. A single large square material patch of flat floor, isolated with soft feathered transparent edges. Full orthographic TOP-DOWN VIEW, directly overhead, no perspective, horizon, sky, room or walls. Broad shallow details and realistic low-contrast painterly surfaces, diffuse light only, no focal point. Flush flat detail only, no objects, people, plants, characters, symbols, brands, text, numbers or shadows. Smoothly dissolve to clear alpha along the perimeter. Fill most of a square canvas. Real PNG transparency around the material. Domestic blue-grey vinyl floor in an old industrial apartment, wide square tiles with fine cream edges, worn seams and subtle repeated terrazzo flecks."
+    },
+    {
+      "id": "terrain/ship",
+      "label": "Pont pressurisé",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/ship.png",
+      "sha256": "df15ff5fe8eea2a4443bf6b394537530c7591005cc514f1f1f4eb507bda84d80",
+      "sizeBytes": 2419969,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Family and native ground strip from campaign data.",
+      "adaptation": "Materials, finish, colour and wear belong to this game.",
+      "roomIds": [
+        "s07",
+        "s39"
+      ],
+      "prompt": "Original game texture decal. A single large square material patch of flat floor, isolated with soft feathered transparent edges. Full orthographic TOP-DOWN VIEW, directly overhead, no perspective, horizon, sky, room or walls. Broad shallow details and realistic low-contrast painterly surfaces, diffuse light only, no focal point. Flush flat detail only, no objects, people, plants, characters, symbols, brands, text, numbers or shadows. Smoothly dissolve to clear alpha along the perimeter. Fill most of a square canvas. Real PNG transparency around the material. Sealed spacecraft walkway deck, flush dim teal metal plates with geometric intersecting thin joints, smooth inlaid channels and subtle tiny dimples."
+    },
+    {
+      "id": "terrain/armory",
+      "label": "Plaques antidérapantes",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/armory.png",
+      "sha256": "020a646d5abb5f769ef43541780f368f60570a94022cbd1310d40945eb7e5cd7",
+      "sizeBytes": 2676126,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Family and native ground strip from campaign data.",
+      "adaptation": "Materials, finish, colour and wear belong to this game.",
+      "roomIds": [
+        "s09"
+      ],
+      "prompt": "Original game texture decal. A single large square material patch of flat floor, isolated with soft feathered transparent edges. Full orthographic TOP-DOWN VIEW, directly overhead, no perspective, horizon, sky, room or walls. Broad shallow details and realistic low-contrast painterly surfaces, diffuse light only, no focal point. Flush flat detail only, no objects, people, plants, characters, symbols, brands, text, numbers or shadows. Smoothly dissolve to clear alpha along the perimeter. Fill most of a square canvas. Real PNG transparency around the material. Slate-grey metal depot floor, dry, matte, inset panels of fine anti-slip diamond tread with faded amber edging, narrow rubber seams."
+    },
+    {
+      "id": "terrain/derelict",
+      "label": "Dépôts calcaires",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/derelict.png",
+      "sha256": "4596879124d9b73928785e583647b6acd83fd738e8661e53002e023275230346",
+      "sizeBytes": 3402426,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Family and native ground strip from campaign data.",
+      "adaptation": "Materials, finish, colour and wear belong to this game.",
+      "roomIds": [
+        "s19"
+      ],
+      "prompt": "Original game texture decal. A single large square material patch of flat floor, isolated with soft feathered transparent edges. Full orthographic TOP-DOWN VIEW, directly overhead, no perspective, horizon, sky, room or walls. Broad shallow details and realistic low-contrast painterly surfaces, diffuse light only, no focal point. Flush flat detail only, no objects, people, plants, characters, symbols, brands, text, numbers or shadows. Smoothly dissolve to clear alpha along the perimeter. Fill most of a square canvas. Real PNG transparency around the material. A dusty bed of muted warm limestone sediment where a few worn bronze scales from an ancient buried hull show through, faded patina and subtle erosion."
+    },
+    {
+      "id": "terrain/alien",
+      "label": "Céramique fracturée",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/alien.png",
+      "sha256": "c0b8df2fad6269c9f633bc4417c8c6d36995f635cbd2796fe9479b360bbbf635",
+      "sizeBytes": 3219035,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Family and native ground strip from campaign data.",
+      "adaptation": "Materials, finish, colour and wear belong to this game.",
+      "roomIds": [
+        "s20"
+      ],
+      "prompt": "Original game texture decal. A single large square material patch of flat floor, isolated with soft feathered transparent edges. Full orthographic TOP-DOWN VIEW, directly overhead, no perspective, horizon, sky, room or walls. Broad shallow details and realistic low-contrast painterly surfaces, diffuse light only, no focal point. Flush flat detail only, no objects, people, plants, characters, symbols, brands, text, numbers or shadows. Smoothly dissolve to clear alpha along the perimeter. Fill most of a square canvas. Real PNG transparency around the material. Cracked ancient curved hull laid flat, immense fluted ceramic bronze ribs embedded into the floor with jade deposits and fractures. Thin curved veins across a dark bronze alloy skin."
+    },
+    {
+      "id": "terrain/ossuary",
+      "label": "Silt fossilifère",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/ossuary.png",
+      "sha256": "ab434e3297eb129f046e89cfb30a285f194c324eb8d49a746b36b02f95e4efe7",
+      "sizeBytes": 3269295,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Family and native ground strip from campaign data.",
+      "adaptation": "Materials, finish, colour and wear belong to this game.",
+      "roomIds": [
+        "s23"
+      ],
+      "prompt": "Original game texture decal. A single large square material patch of flat floor, isolated with soft feathered transparent edges. Full orthographic TOP-DOWN VIEW, directly overhead, no perspective, horizon, sky, room or walls. Broad shallow details and realistic low-contrast painterly surfaces, diffuse light only, no focal point. Flush flat detail only, no objects, people, plants, characters, symbols, brands, text, numbers or shadows. Smoothly dissolve to clear alpha along the perimeter. Fill most of a square canvas. Real PNG transparency around the material. Muted umber silt, sandstone-grey dust and miniature broken ivory fossil flecks embedded in fine alluvial layers, no body parts or bones."
+    },
+    {
+      "id": "terrain/stairs",
+      "label": "Tôle de palier",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/stairs.png",
+      "sha256": "1ee95f7a1e0d5bcee35edc333ba3f35706bdc2faa31051a10f378b4891bb7ecf",
+      "sizeBytes": 2290362,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Family and native ground strip from campaign data.",
+      "adaptation": "Materials, finish, colour and wear belong to this game.",
+      "roomIds": [
+        "s31",
+        "s35"
+      ],
+      "prompt": "Please generate an isolated square game floor decal with truly transparent padding all around it. There MUST be a fully transparent border at all four sides. One orthographic TOP-DOWN flat, roughly square isolated material swatch occupying the middle 80% of the square image. Soft feathered edges fading to completely transparent background. A blue-grey industrial stair landing surface only, weathered steel grip panels and a few narrow parallel grooves in metal, patches of dark mottled concrete. Flat, no actual steps, no objects or raised surfaces, no perspective. Painterly realistic low contrast, overhead lighting, no dramatic focal point. No people, writing, labels, symbols, logos, lettering. Transparent PNG with empty outer border."
+    },
+    {
+      "id": "terrain/queen",
+      "label": "Éventail de résine",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/queen.png",
+      "sha256": "ad55699b0c1b26bd57780b40c75aecfdc3e018ade7352b333255556aeb9ee7cc",
+      "sizeBytes": 2325079,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Family and native ground strip from campaign data.",
+      "adaptation": "Materials, finish, colour and wear belong to this game.",
+      "roomIds": [
+        "s33"
+      ],
+      "prompt": "Original game texture decal. A single large square material patch of flat floor, isolated with soft feathered transparent edges. Full orthographic TOP-DOWN VIEW, directly overhead, no perspective, horizon, sky, room or walls. Broad shallow details and realistic low-contrast painterly surfaces, diffuse light only, no focal point. Flush flat detail only, no objects, people, plants, characters, symbols, brands, text, numbers or shadows. Smoothly dissolve to clear alpha along the perimeter. Fill most of a square canvas. Real PNG transparency around the material. Dark glossy resin floor, wide soft fan-shaped strata of smoky honey amber and cool black lacquer. Shallow undulating natural grain resembling fossilized tree sap."
+    },
+    {
+      "id": "terrain/camp",
+      "label": "Plancher ensablé",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/camp.png",
+      "sha256": "26fe9912d0e11cbb2754b11358240206e1f8bbac31fefdf662c3a7669a2a325c",
+      "sizeBytes": 2875875,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Family and native ground strip from campaign data.",
+      "adaptation": "Materials, finish, colour and wear belong to this game.",
+      "roomIds": [
+        "s12"
+      ],
+      "prompt": "Original game texture decal. A single large square material patch of flat floor, isolated with soft feathered transparent edges. Full orthographic TOP-DOWN VIEW, directly overhead, no perspective, horizon, sky, room or walls. Broad shallow details and realistic low-contrast painterly surfaces, diffuse light only, no focal point. Flush flat detail only, no objects, people, plants, characters, symbols, brands, text, numbers or shadows. Smoothly dissolve to clear alpha along the perimeter. Fill most of a square canvas. Real PNG transparency around the material. Fine ochre windblown grit caught in gaps between faded olive floor panels, worn hardboard flat sheet flooring of a field shelter."
+    },
+    {
+      "id": "terrain/ruins",
+      "label": "Blocs de basalte",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/ruins.png",
+      "sha256": "9b042c4a97a8da64c4b1d5fe455fe37f7c0a893b63c157215f05c62fe7db05af",
+      "sizeBytes": 1654689,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Family and native ground strip from campaign data.",
+      "adaptation": "Materials, finish, colour and wear belong to this game.",
+      "roomIds": [
+        "s21",
+        "s22",
+        "s43"
+      ],
+      "prompt": "Generate one isolated cutout of a roughly circular swatch of weathered dark green worn basalt paving blocks, flat orthographic top-down view. Irregular dark grey natural stone slabs with hairline cracks and green lichen speckles. Softly feathered edge. Include a generous border of EMPTY FULLY TRANSPARENT SPACE all around it on all sides; the isolated round swatch MUST NOT extend beyond the middle 76% of the square canvas. This is a single flat floor texture decal, realistic low contrast painterly surface. Absolutely no objects, characters, shadows, letters, numbers, or symbols. No scenery, no room. Transparent background PNG."
+    },
+    {
+      "id": "terrain/bridge",
+      "label": "Grille de passerelle",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/bridge.png",
+      "sha256": "9c57afbed99d4d7f2035c647605a0e949a665d69fd72a14b7a68fc23e60ddd6b",
+      "sizeBytes": 2436250,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Family and native ground strip from campaign data.",
+      "adaptation": "Materials, finish, colour and wear belong to this game.",
+      "roomIds": [
+        "s25"
+      ],
+      "prompt": "Original game texture decal. A single large square material patch of flat floor, isolated with soft feathered transparent edges. Full orthographic TOP-DOWN VIEW, directly overhead, no perspective, horizon, sky, room or walls. Broad shallow details and realistic low-contrast painterly surfaces, diffuse light only, no focal point. Flush flat detail only, no objects, people, plants, characters, symbols, brands, text, numbers or shadows. Smoothly dissolve to clear alpha along the perimeter. Fill most of a square canvas. Real PNG transparency around the material. Blackened steel bridge decking, thin seams of brushed steel around inset closely spaced parallel muted-blue metal grilles with dark grey backing; no holes."
+    },
+    {
+      "id": "terrain/lift",
+      "label": "Plaques de mine",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/lift.png",
+      "sha256": "1085d15a41b8a24bf6742279d5673b29f3a27f1b26167f659b0f655fe5026b60",
+      "sizeBytes": 3007870,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Family and native ground strip from campaign data.",
+      "adaptation": "Materials, finish, colour and wear belong to this game.",
+      "roomIds": [
+        "s14",
+        "s15",
+        "s30"
+      ],
+      "prompt": "Original game texture decal. A single large square material patch of flat floor, isolated with soft feathered transparent edges. Full orthographic TOP-DOWN VIEW, directly overhead, no perspective, horizon, sky, room or walls. Broad shallow details and realistic low-contrast painterly surfaces, diffuse light only, no focal point. Flush flat detail only, no objects, people, plants, characters, symbols, brands, text, numbers or shadows. Smoothly dissolve to clear alpha along the perimeter. Fill most of a square canvas. Real PNG transparency around the material. Dark warm steel elevator landing floor, broad flat diamond tread plates, subtle grunge of mine dust in joints, worn narrow ochre stripe and small flush countersunk bolts."
+    },
+    {
+      "id": "terrain/hangar",
+      "label": "Béton de piste",
+      "path": "dlc/sea-of-sorrows-visual/sprites/terrain/hangar.png",
+      "sha256": "9ac60152b77ea0fd8559bd37fe7e35621039fc06c78882e87a40ba2c8ea940cb",
+      "sizeBytes": 2901445,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Family and native ground strip from campaign data.",
+      "adaptation": "Materials, finish, colour and wear belong to this game.",
+      "roomIds": [
+        "s10",
+        "s37"
+      ],
+      "prompt": "Original game texture decal. A single large square material patch of flat floor, isolated with soft feathered transparent edges. Full orthographic TOP-DOWN VIEW, directly overhead, no perspective, horizon, sky, room or walls. Broad shallow details and realistic low-contrast painterly surfaces, diffuse light only, no focal point. Flush flat detail only, no objects, people, plants, characters, symbols, brands, text, numbers or shadows. Smoothly dissolve to clear alpha along the perimeter. Fill most of a square canvas. Real PNG transparency around the material. Aviation hangar floor, large sealed weathered teal-grey concrete slabs crossed by narrow expansion cuts and one faded ochre runway stripe with worn tire scuffs."
+    }
+  ]
+}

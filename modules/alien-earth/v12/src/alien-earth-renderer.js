@@ -1,3 +1,4 @@
+import { earthCycleMotionV13 } from './alien-earth-cycles-pass13.js';
 import { drawEarthArchiveTerminalV12 } from './alien-earth-records-pass12.js';
 import { drawReferenceHumanV11, drawReferencePortalV11, drawReferenceBackdropV11 } from './alien-earth-reference-art-v11.js';
 import { drawEarthRoomPanoramaV12, drawEarthRasterCreatureV12, drawEarthRasterPropV12, isEarthRasterActionActiveV12 } from './alien-earth-raster-v12.js';
@@ -58,8 +59,8 @@ function drawXeno(c,x,y,e,t,scale){
  for(let j=0;j<6;j++)line(c,27+j*2,-120+bend,28+j*2,-114+bend,'#afbbb0',1.2);
  c.restore();
 }
-function drawCreature(c,x,y,e,t,scale){
- if(drawEarthRasterCreatureV12(c,x,y,e,t,scale))return;
+function drawCreature(c,x,y,e,t,scale,motion=null){
+ if(drawEarthRasterCreatureV12(c,x,y,e,t,scale,motion))return;
  if(e.kind.startsWith('xeno')){drawXeno(c,x,y,e,t,scale);return;}
  c.save();c.translate(x,y);c.scale(scale,scale);
  if(e.kind==='facehugger'){
@@ -97,7 +98,7 @@ export function drawEarthGuideFallbackV12(c,kind){
  drawCreature(c,x,y,{kind,mode:'patrol',facing:kind==='eye_host'?-1:1},0,scale);
 }
 export class EarthRenderer{
- constructor(canvas){this.canvas=canvas;this.c=canvas.getContext('2d',{alpha:false});canvas.width=1280;canvas.height=720;this.camera=0;this.lastRoom=null;this.time=0;this.reduced=false;this.flashlight=false;}
+ constructor(canvas){this.canvas=canvas;this.c=canvas.getContext('2d',{alpha:false});canvas.width=1280;canvas.height=720;this.camera=0;this.lastRoom=null;this.strides=new WeakMap();this.time=0;this.reduced=false;this.flashlight=false;}
  resetCamera(engine){this.camera=clamp(engine.player.x-400,0,engine.room.width-1280);}
  foot(z){return 411+z*1.08;}
  proceduralScenery(engine){
@@ -286,7 +287,7 @@ export class EarthRenderer{
  }
  draw(engine,dt=0){
   const c=this.c;this.time+=this.reduced?0:Math.min(dt,.05);
-  if(this.lastRoom!==engine.room.id){this.lastRoom=engine.room.id;this.resetCamera(engine);}
+  if(this.lastRoom!==engine.room.id){this.lastRoom=engine.room.id;this.strides=new WeakMap();this.resetCamera(engine);}
   const target=clamp(engine.player.x-490,0,engine.room.width-1280);this.camera+= (target-this.camera)*Math.min(1,dt*7.5||1);
   this.backdrop(engine);drawServiceWiringV4(this,engine);drawFloorV3(this,engine);const r=engine.room,p=engine.player,palette=PALETTES[r.kit];
   if(engine.state.presentation==='CLASSIC'&&r.mode!=='SIDE'){
@@ -308,7 +309,8 @@ export class EarthRenderer{
    const x=ar.x-this.camera,y=this.foot(ar.z);this.prop({x:ar.x-20,z:ar.z,w:40,d:10,h:56,type:'console'},engine);text(c,'▤',x,y-76,18,palette.accent,'center');
   }});}
   for(const e of engine.enemies)queue.push({z:e.z,draw:()=>{
-   drawCreature(c,e.x-this.camera,this.foot(e.z),e,this.time,.86+e.z*.00105);
+   const motion=this.reduced?null:earthCycleMotionV13(this.strides,e,engine.state.playSeconds);
+   drawCreature(c,e.x-this.camera,this.foot(e.z),e,this.time,.86+e.z*.00105,motion);
    if((engine.gear?.foamUntil[e.id]||0)>engine.state.playSeconds){c.fillStyle='#c9d7c088';c.beginPath();c.ellipse(e.x-this.camera,this.foot(e.z)-43,36,56,0,0,Math.PI*2);c.fill();text(c,'MOUSSE',e.x-this.camera,this.foot(e.z)-107,9,'#e0e6cb','center');}
    if(e.stun>0){c.strokeStyle='#92ccc5';c.lineWidth=2;c.beginPath();c.arc(e.x-this.camera,this.foot(e.z)-170,9,this.time*2,this.time*2+Math.PI*1.7);c.stroke();}
    if(e.kind==='eye_caged'){

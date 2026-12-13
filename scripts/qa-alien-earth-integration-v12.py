@@ -295,6 +295,28 @@ def main():
             return p.chromium.launch(executable_path=executable, headless=True, args=browser_args, ignore_default_args=ignored)
         browser = launch_browser()
         report["browser"] = browser.version
+        def wait_for_menu_audio(pg, stage):
+            # play() can resolve before Chromium has consumed its local Blob.
+            # The title releases that URL on navigation, so complete this transfer
+            # before using the real menu button. Every failure remains fatal.
+            pg.wait_for_function('''() => {
+              const a=globalThis.__ATF_AUDIO_V77__;
+              if(!a || a.disposed || a.scene!=='menu')return false;
+              if(a.musicStatus==='finished')return true;
+              return a.musicStatus==='playing' && [...a.musicVoices].some(({scene,stopping,audio})=>
+                scene==='menu' && !stopping && !audio.paused && !audio.error
+                && audio.readyState===HTMLMediaElement.HAVE_ENOUGH_DATA
+                && audio.networkState===HTMLMediaElement.NETWORK_IDLE
+                && Number.isFinite(audio.duration) && audio.currentTime>.25
+                && audio.buffered.length>0 && audio.buffered.end(audio.buffered.length-1)>=audio.duration-.05);
+            }''', timeout=45000)
+            assert not report['resourceErrors'], f'Failed resource before {stage}: {report["resourceErrors"][:2]}'
+            report.setdefault('menuAudioTransfers', []).append({
+                'stage': stage, 'tracks': pg.evaluate('''()=>[...globalThis.__ATF_AUDIO_V77__.musicVoices].map(({audio})=>({
+                    ready:audio.readyState,network:audio.networkState,time:audio.currentTime,duration:audio.duration,
+                    buffered:audio.buffered.length?audio.buffered.end(audio.buffered.length-1):0}))'''),
+                'status': pg.evaluate('globalThis.__ATF_AUDIO_V77__.musicStatus')})
+
         def new_context(with_earth=False, earth_override=None):
             storage = dict(fixture["native"])
             if with_earth:
@@ -329,6 +351,7 @@ def main():
                 page.locator('#title-dlc').click()
                 page.locator('#title-alien-earth').wait_for()
                 native_intact(page)
+                wait_for_menu_audio(page, 'first-launch')
                 page.locator('#title-alien-earth').click()
                 page.wait_for_url("**/dlc/alien-earth/v12/**", timeout=15000)
                 passed("host UI launches Earth")
@@ -502,6 +525,7 @@ def main():
                 assert read_storage(page, [EARTH_KEY])[EARTH_KEY] == fixture["earth"]
                 native_before = document_observation(page)
                 report["hostDocumentObservations"].append({"cycle": cycle, "stage": "native-before-earth", **native_before})
+                wait_for_menu_audio(page, f'roundtrip-{cycle}')
                 page.locator('#title-alien-earth').click()
                 page.wait_for_url("**/dlc/alien-earth/v12/**", timeout=15000)
                 page.locator('#shell[data-state="title"]').wait_for()

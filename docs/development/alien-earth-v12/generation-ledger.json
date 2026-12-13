@@ -2076,6 +2076,167 @@
       "height": 1536,
       "sourcePixelsModifiedAfterGeneration": false,
       "path": "modules/alien-earth/v12/assets/raster-v12/orchid-opening.png"
+    },
+    {
+      "id": "cycle-bloom",
+      "date": "2026-12-13",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "A professional 2 by 2 animation sprite sheet for a 2.5D game based exactly on this supplied original sprite. Transparent PNG. Exactly FOUR separate full poses, one centered in each of four equal quadrants, same scale and camera across all cells. Keep a clear transparent gutter between them. NOTHING touching cell boundaries. Maintain all anatomy, silhouettes, realistic texture detail, colors and lighting of the supplied art. One character repeated in four successive stages with anatomical changes, no duplicates. Each frame complete, entirely inside its quarter of the canvas including all tips. No cast shadow or backdrop. No visible grid, text, letters, arrows, frame borders or numbers. No other subject. Use true fully transparent cutouts. Zero glow or light effects outside the silhouettes. No graphic frame, no floor. Portrait sheet. Using these two references for the endpoints, draw four distinct progressive blooming stages of the same inverted bell-shaped plant suspended from a short top stem. From small green ribbed bud to much wider open bloom. Upper left tightly CLOSED green bud. Upper right bud beginning to split at the bottom showing a little pink. Lower left half unfurled, thorny undersurface emerging and pink petals splaying. Lower right completely OPEN wide pink and green star-shaped flower exactly like the second reference. The same thin curving scarlet tendril dangles in a loose hook below the flower in each phase, never cut off, clear gaps around each.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Ouverture et fermeture entre les poses fixes de EN-26 et EN-45.",
+      "refs": [
+        "earth-pass13-orchid-closed",
+        "earth-pass13-orchid-open"
+      ],
+      "referenceRole": "Images du jeu à la base de quatre phases successives. Voir references.md.",
+      "sha256": "eb54e9a3031224eea4e4b47195960a28c1893c9a0a4e8771f13108bc61830d78",
+      "bytes": 2329186,
+      "width": 1024,
+      "height": 1536,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-bloom.png"
+    },
+    {
+      "id": "cycle-crawl-left",
+      "date": "2026-12-13",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "A professional 2 by 2 animation sprite sheet for a 2.5D game based exactly on this supplied original sprite. Transparent PNG. Exactly FOUR separate full poses, one centered in each of four equal quadrants, same scale and camera across all cells. Keep a clear transparent gutter between them. NOTHING touching cell boundaries. Maintain all anatomy, silhouettes, realistic texture detail, colors and lighting of the supplied art. One character repeated in four successive stages with anatomical changes, no duplicates. Each frame complete, entirely inside its quarter of the canvas including all tips. No cast shadow or backdrop. No visible grid, text, letters, arrows, frame borders or numbers. No other subject. Wide landscape sheet. Same beige spider creature, sharp detailed side profile, all FOUR face LEFT, single segmented tail extending to the RIGHT. Keyframes of a scuttling gait, the near and far sets of long articulated fingers alternately pushing off the ground. 1 upper left leading digit extended forward, body low, tail tip down. 2 upper right front legs raised and flexed as body rises, tail lifted. 3 lower left opposite digits extended, front limb folding under body, tail flicked upwards. 4 lower right leading legs reaching forwards again, body descending, tail returning to the ground.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Marche et bond des cinq rencontres principales et des trois conduits, des deux côtés.",
+      "refs": [
+        "earth-pass13-facehugger-left"
+      ],
+      "referenceRole": "Images du jeu à la base de quatre phases successives. Voir references.md.",
+      "sha256": "1ada10bfcbe2e7e2cb97b178e9fb48e2629478063f40c1e7d40b13b97718e81c",
+      "bytes": 2342273,
+      "width": 1774,
+      "height": 887,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-crawl-left.png"
+    },
+    {
+      "id": "cycle-crawl-right",
+      "date": "2026-12-13",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "A professional 2 by 2 animation sprite sheet for a 2.5D game based exactly on this supplied original sprite. Transparent PNG. Exactly FOUR separate full poses, one centered in each of four equal quadrants, same scale and camera across all cells. Keep a clear transparent gutter between them. NOTHING touching cell boundaries. Maintain all anatomy, silhouettes, realistic texture detail, colors and lighting of the supplied art. One character repeated in four successive stages with anatomical changes, no duplicates. Each frame complete, entirely inside its quarter of the canvas including all tips. No cast shadow or backdrop. No visible grid, text, letters, arrows, frame borders or numbers. No other subject. Wide landscape sheet. Same beige spider creature, sharp detailed side profile, all FOUR face the RIGHT with their single segmented tail extending to the LEFT. Keyframes of a scuttling gait, the near and far sets of long articulated fingers alternating in pairs. 1 upper left leading digit extended forward, body low, tail down. 2 upper right leading legs raised and flexed as body rises, tail curves upward. 3 lower left opposite digits extended, front limb folding under body, tail flicked higher. 4 lower right leading legs reaching forward again, body descending, tail back to the ground. Keep every tip in its quadrant.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Marche et bond des cinq rencontres principales et des trois conduits, des deux côtés.",
+      "refs": [
+        "earth-pass13-facehugger-rest"
+      ],
+      "referenceRole": "Images du jeu à la base de quatre phases successives. Voir references.md.",
+      "sha256": "dd56890d069e177b582e2b2c1935abda82b4c70df7097a08fdaccc7a2c9fe83e",
+      "bytes": 1334052,
+      "width": 1774,
+      "height": 887,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-crawl-right.png"
+    },
+    {
+      "id": "cycle-flight-left",
+      "date": "2026-12-13",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Create a polished hand-painted sprite sheet on a fully TRANSPARENT canvas with alpha zero between the sprites, no shadow or backdrop. All 4 individual sprites entirely visible and separated, one in each equal quadrant, two columns by two rows. Wide horizontal 2-to-1 picture. Use the precise original dark arthropod shown here. It faces LEFT in every cell, with pale long proboscis pointing down and left, abdomen extending right and two broad leathery wings. Show four phases of one wingbeat, wings raised high, then horizontally extended, then swept down, then flexed up. Body positions, lighting, scale, colors and proportions should match one another. No text, numbers, frames, grid or visible background.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Battement en vol des deux côtés pour les huit rencontres.",
+      "refs": [
+        "earth-pass13-fly-left"
+      ],
+      "referenceRole": "Images du jeu à la base de quatre phases successives. Voir references.md.",
+      "sha256": "59fd8644dd6a5757f8b2d106135a55d316c1ef54612b337707c567b476cc4763",
+      "bytes": 1654016,
+      "width": 1774,
+      "height": 887,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-flight-left.png"
+    },
+    {
+      "id": "cycle-flight-right",
+      "date": "2026-12-13",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "A professional 2 by 2 animation sprite sheet for a 2.5D game based exactly on this supplied original sprite. Transparent PNG. Exactly FOUR separate full poses, one centered in each of four equal quadrants, same scale and camera across all cells. Keep a clear transparent gutter between them. NOTHING touching cell boundaries. Maintain all anatomy, silhouettes, realistic texture detail, colors and lighting of the supplied art. One character repeated in four successive stages with anatomical changes, no duplicates. Each frame complete, entirely inside its quarter of the canvas including all tips. No cast shadow or backdrop. No visible grid, text, letters, arrows, frame borders or numbers. No other subject. Landscape sheet. Same detailed dark arthropod with two broad leathery bat-like wings, its tiny head and long pale bending proboscis always facing RIGHT, segmented abdomen to the LEFT. Four consecutive phases of ONE wingbeat in flight. Upper left both wings raised high above thorax, upper right both wings stretched out level, lower left both wings swept DOWN, lower right both wings flex naturally into the upward return stroke. Same size and angle of body, only wings and feet moving. Keep every wingtip entirely in its quadrant.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Battement en vol des deux côtés pour les huit rencontres.",
+      "refs": [
+        "earth-pass13-fly-hover"
+      ],
+      "referenceRole": "Images du jeu à la base de quatre phases successives. Voir references.md.",
+      "sha256": "410abee42f4eb5bef07058456010f73f8be1123fa1bffffbc2859089d219da2e",
+      "bytes": 1414948,
+      "width": 1774,
+      "height": 887,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-flight-right.png"
+    },
+    {
+      "id": "cycle-host-left",
+      "date": "2026-12-13",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "A professional 2 by 2 animation sprite sheet for a 2.5D game based exactly on this supplied original sprite. Transparent PNG. Exactly FOUR separate full poses, one centered in each of four equal quadrants, same scale and camera across all cells. Keep a clear transparent gutter between them. NOTHING touching cell boundaries. Maintain all anatomy, silhouettes, realistic texture detail, colors and lighting of the supplied art. One character repeated in four successive stages with anatomical changes, no duplicates. Each frame complete, entirely inside its quarter of the canvas including all tips. No cast shadow or backdrop. No visible grid, text, letters, arrows, frame borders or numbers. No other subject. Use true fully transparent cutouts. Zero glow or light effects outside the silhouettes. No graphic frame, no floor. Portrait sheet. Same anonymous single amber-eyed humanoid in a blue zippered work jacket with orange stripe, straight trousers and black boots. Four clearly DIFFERENT consecutive left-facing walk-cycle poses, all moving to the LEFT. Full bodies in every quadrant. 1 upper left front heel contacting ground far to left, other foot far back. 2 upper right body above planted foot, trailing leg in passing position, knee bent. 3 lower left opposite foot forward in long stride, arm swing reversed. 4 lower right opposite knee raised and bent passing support leg. Keep clothes unchanged, amber eye looking to LEFT.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Marche orientée de l’hôte de EN-27. Le pas dépend de la distance parcourue.",
+      "refs": [
+        "earth-pass13-field-eye-host"
+      ],
+      "referenceRole": "Images du jeu à la base de quatre phases successives. Voir references.md.",
+      "sha256": "b6b790ef7cd0c8bdca464ca6008d35cb9c0bbe2873d08729befd04813617a4e3",
+      "bytes": 1097870,
+      "width": 1103,
+      "height": 1426,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-host-left.png"
+    },
+    {
+      "id": "cycle-host-right",
+      "date": "2026-12-13",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "undefinedPortrait sheet. Adapt the supplied character to the opposite side profile, show FOUR views walking towards the RIGHT. Same anonymous single amber-eyed humanoid in a blue zippered work jacket with orange stripe, straight trousers and black boots. Four clearly DIFFERENT consecutive right-facing walk-cycle poses. Full bodies. 1 upper left front heel contacting ground far to right, other foot far back. 2 upper right body above planted foot, trailing leg in passing position, knee bent. 3 lower left opposite foot forward in long stride, arm swing reversed. 4 lower right opposite knee raised and bent passing support leg. Keep clothes unchanged, amber eye looking RIGHT.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Marche orientée de l’hôte de EN-27. Le pas dépend de la distance parcourue.",
+      "refs": [
+        "earth-pass13-field-eye-host"
+      ],
+      "referenceRole": "Images du jeu à la base de quatre phases successives. Voir references.md.",
+      "sha256": "b38098577a5545acc29ac41e7620809f5c6e0abdc92f27656dc967cb9932c565",
+      "bytes": 1266973,
+      "width": 1103,
+      "height": 1426,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-host-right.png"
+    },
+    {
+      "id": "cycle-observation",
+      "date": "2026-12-13",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "A professional 2 by 2 animation sprite sheet for a 2.5D game based exactly on this supplied original sprite. Transparent PNG. Exactly FOUR separate full poses, one centered in each of four equal quadrants, same scale and camera across all cells. Keep a clear transparent gutter between them. NOTHING touching cell boundaries. Maintain all anatomy, silhouettes, realistic texture detail, colors and lighting of the supplied art. One character repeated in four successive stages with anatomical changes, no duplicates. Each frame complete, entirely inside its quarter of the canvas including all tips. No cast shadow or backdrop. No visible grid, text, letters, arrows, frame borders or numbers. No other subject. Use true fully transparent cutouts. Zero glow or light effects outside the silhouettes. No graphic frame, no floor. Landscape sheet. Same woolly four-legged animal with one large oval amber eye and vertical black pupil instead of face, facing RIGHT in all frames. Frames of one realistic watchful blink. Upper left amber eye wide open looking forward. Upper right amber eye half closed as upper and lower lids come together. Lower left eyelids fully CLOSED, no iris visible. Lower right eye opening again and glancing down, seen under half raised lid. Legs planted in identical positions in all frames.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Clignement et regard de l’hôte ovin immobile de EN-16.",
+      "refs": [
+        "earth-pass13-field-eye-caged"
+      ],
+      "referenceRole": "Images du jeu à la base de quatre phases successives. Voir references.md.",
+      "sha256": "afb8b457487e383246a189051fa7e3265891d9ace3523ce9a28c9717a7f43277",
+      "bytes": 2086591,
+      "width": 1426,
+      "height": 1103,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/cycle-observation.png"
     }
   ],
   "pass8CandidatePolicy": "Two earlier orchid outputs and seven stopped Daniels phase outputs stay outside production; no image duplication counted as a new original. Transparent-corner RGB on tool previews is not proof of opaque haze; real Canvas alpha is measured separately."

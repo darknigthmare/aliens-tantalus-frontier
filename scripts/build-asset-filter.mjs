@@ -39,6 +39,8 @@ import { publicRouteDepotArtPathAdmissionPass9 } from './public-route-depot-art-
 import { publicMissionArtPathAdmissionPass10 } from './public-mission-art-pass10.mjs';
 import { publicHiveWorldNucleusPathAdmissionPass10 } from './public-hive-world-nucleus-pass10.mjs';
 import { publicPlayerEnsemblesPathAdmissionPass11 } from './public-player-ensembles-pass11.mjs';
+import { publicPlayerEnsemblesPathAdmissionPass13 } from './public-player-ensembles-pass13.mjs';
+import { publicCovenantCyclesPathAdmissionPass13 } from './public-covenant-cycles-pass13.mjs';
 import { publicStoryDossierArtPathAdmissionV188 } from './public-story-dossier-art-v188.mjs';
 import { publicStoryDossierArtPathAdmissionV189 } from './public-story-dossier-art-v189.mjs';
 import { relative } from 'node:path';
@@ -402,8 +404,13 @@ export function createBuildAssetFilter(projectRoot, {
     if (hiveWorldNucleusPass10 !== null) return hiveWorldNucleusPass10;
     const playerEnsemblesPass11 = publicPlayerEnsemblesPathAdmissionPass11(sourcePath, { directory: sourcePath === 'assets/story/ensembles-pass11', built: true });
     if (playerEnsemblesPass11 !== null) return playerEnsemblesPass11;
+    const playerEnsemblesPass13 = publicPlayerEnsemblesPathAdmissionPass13(sourcePath, { directory: sourcePath === 'assets/story/ensembles-pass13', built: true });
+    if (playerEnsemblesPass13 !== null) return playerEnsemblesPass13;
+    const covenantCyclesPass13 = publicCovenantCyclesPathAdmissionPass13(sourcePath, { directory: sourcePath === 'assets/story/covenant-pass13', built: true });
+    if (covenantCyclesPass13 !== null) return covenantCyclesPass13;
     if (/^src\/route-depot-crossing-pass11/i.test(sourcePath)) return sourcePath === 'src/route-depot-crossing-pass11.js';
     if (/^src\/music-score-pass12/i.test(sourcePath)) return sourcePath === 'src/music-score-pass12.js';
+    if (/^src\/fronts(?:-ui)?-pass13/i.test(sourcePath)) return sourcePath === 'src/fronts-pass13.js' || sourcePath === 'src/fronts-ui-pass13.js';
     const voyageCanopyAdmissionV191 = publicVoyageCanopyPathAdmissionV191(sourcePath, { directory: sourcePath === 'assets/story/voyage-v191' });
     if (voyageCanopyAdmissionV191 !== null) return voyageCanopyAdmissionV191;
     const voyageArtAdmissionV190 = publicVoyageArtPathAdmissionV190(sourcePath, { directory: sourcePath === 'assets/story/voyage-v190' });

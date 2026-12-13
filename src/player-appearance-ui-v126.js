@@ -52,8 +52,9 @@ export function playerAppearancePanelHtmlV126(save, { owner = 'player', facing =
   const model = playerAppearanceUiModelV126(save, owner);
   const modes = getPlayerAppearancePreviewModesV128(weaponDescriptor);
   const selectedAnimation = normalizePlayerAppearancePreviewAnimationV128(animation, weaponDescriptor);
-  const originals = model.presets.filter(preset => preset.collection === 'tantalus-pass11');
-  const references = model.presets.filter(preset => preset.collection !== 'tantalus-pass11');
+  const isTantalus = preset => ['tantalus-pass11', 'tantalus-pass13'].includes(preset.collection);
+  const originals = model.presets.filter(isTantalus);
+  const references = model.presets.filter(preset => !isTantalus(preset));
   const presetButtons = presets => presets.map(preset => `<button type="button" class="button appearance-preset-v129 ${preset.selected ? '' : 'ghost'}" data-appearance-owner-v126="${model.owner}" data-appearance-preset-v129="${preset.id}" aria-pressed="${preset.selected}"${model.locked ? ' disabled' : ''}><strong>${escapeHtml(preset.name)}</strong><span>${escapeHtml(preset.description)}</span></button>`).join('');
   return `<div class="appearance-heading-v126"><div><span class="eyebrow">ÉQUIPEMENT PERSONNEL</span><h3>Tenue de terrain</h3></div><div class="appearance-owners-v126" role="group" aria-label="Opérateur à habiller">${['player', 'coop'].map(target => `<button type="button" class="button compact ${target === model.owner ? '' : 'ghost'}" data-appearance-owner-v126="${target}" aria-pressed="${target === model.owner}">${target === 'player' ? 'J1' : 'J2'}</button>`).join('')}</div></div>
     <p class="appearance-intro-v126">Composez séparément le casque, le visage, le haut, les bras, les jambes et le paquetage. Vos choix sont enregistrés automatiquement. Cette dotation d’apparence est incluse ; les protections, les munitions et les outils restent ceux de votre équipement.</p>

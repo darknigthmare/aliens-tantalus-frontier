@@ -1,3 +1,4 @@
+import { emptyFrontsPass13, normalizeFrontsPass13 } from './fronts-pass13.js';
 import { normalizeSeenWorldIdsV188 } from './insertion-cinematic-v188.js';
 import { createColonyV188, normalizeColonyV188 } from './colony-reconstruction-v188.js';
 import { createColonyMissionsV188, normalizeColonyMissionsV188 } from './colony-missions-v188.js';
@@ -401,6 +402,7 @@ export function createDefaultSave(profile = 1) {
     voyageV188: createVoyageV188(),
     stationV188: createStationV188(),
     sideCampaignsV188: createSideCampaignsV188(),
+    frontsPass13: emptyFrontsPass13(),
     crewQuestsV188: createCrewQuestsV188(),
     asphodeleHubV188: createAsphodeleHubV188(),
     alphaBravoDoctrine: createAlphaBravoDoctrineV69(),
@@ -2571,6 +2573,8 @@ export function migrateSave(input, profile = 1) {
   migrated.hub.loaderQualificationV132 = normalizeHubLoaderQualificationV132(hub.loaderQualificationV132, getHubTrainingOperatorIdV132(migrated));
   migrated.player.wardrobeV135 = normalizePlayerWardrobeV135(source.player?.wardrobeV135);
   migrated.hub.hubTrainingV132.serial = Math.max(migrated.hub.hubTrainingV132.serial, migrated.hub.loaderQualificationV132.serial);
+  // Rebuild the two journals only after the dossier and witness records are normalised.
+  migrated.frontsPass13 = normalizeFrontsPass13(migrated, source.frontsPass13);
   migrated.updatedAt = Date.now();
   const previousVersion = typeof source.release === 'string' ? source.release : typeof source.version === 'string' ? source.version : null;
   migrated.migratedFrom = previousVersion || `schema-${Number.isFinite(Number(source.schema)) ? source.schema : 'legacy'}`;

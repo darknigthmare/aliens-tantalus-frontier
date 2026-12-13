@@ -198,6 +198,55 @@ COMPOSITION = r"""({offset,limit}) => {
 }"""
 
 
+def campaign_journey(frame, report, check):
+    """Exercise the shipping simulation via the recovered campaign pilot."""
+    source = (REPO / ROUTE.lstrip("/") / "tests/traversal.cjs").read_text(encoding="utf-8")
+    report["pilotSHA256"] = hashlib.sha256(source.encode()).hexdigest()
+    pilot = source[source.index("function runCampaign("):source.index("if(require.main===module)")]
+    # Run the same movement and interaction logic as the six model journeys.
+    # Replace only its constructor and add a drawing observation after updates.
+    constructor = "const sim=new C.Simulation(C.createState(difficulty,mode))"
+    tick = "sim.update(.05,input);sim.drain();timing.ticks++;"
+    check("Recognized the original pilot constructor and update", pilot.count(constructor) == pilot.count(tick) == 1)
+    pilot = pilot.replace(constructor, "const sim=ROP_APP.simulation").replace(tick, tick + "observe(sim,timing.ticks);")
+    driver = """() => {
+      const C=ROP_CORE,D=ROP_DATA,renderer=ROP_APP.renderer;
+      const require=path=>window['ROP_'+path.split('/').at(-1).split('.')[0].toUpperCase()];
+      const visits=[],rooms=new Set(),chapters=new Set(),frames=[];
+      function observe(sim,tick) {
+        const s=sim.s;
+        if(visits.at(-1)?.room!==s.room) visits.push({room:s.room,tick,chapter:s.chapter+1});
+        if(!rooms.has(s.room)||!chapters.has(s.chapter)){
+          rooms.add(s.room);
+          chapters.add(s.chapter);
+          renderer.render(sim,.05);
+          frames.push({room:s.room,tick,chapter:s.chapter+1,x:s.player.x,z:s.player.z});
+        }
+      }
+      """ + pilot + """
+      const {state,...progress}=runCampaign('hybrid','story',true,true,true,true,true,true);
+      const restored=ROP_CORE.parseSave(ROP_APP.simulation.save());
+      return {visits,rooms:[...rooms],chaptersRendered:chapters.size,frames,progress,
+        savedStatus:restored.state?.status??restored.status,active:state===ROP_APP.simulation.s};
+    }"""
+    # Keep the opening briefing on screen. The deterministic pilot advances the
+    # simulation at 50 ms intervals without a concurrent animation-frame tick.
+    frame.wait_for_function("ROP_APP.started && ROP_APP.modal==='brief'")
+    check("Started a fresh hybrid story campaign", frame.evaluate("""() => {
+      const s=ROP_APP.simulation.s;
+      return s.chapter===0 && s.elapsed===0 && s.mode==='hybrid' && s.difficulty==='story';
+    }"""))
+    result = frame.evaluate(driver)
+    report["campaign"] = result
+    progress = result["progress"]
+    check("Completed the active game and parsed its final save",
+          result["active"] and progress["passed"] and progress["status"] == result["savedStatus"] == "complete")
+    check("Drew all 16 chapters and all 47 visited rooms", result["chaptersRendered"] == len(progress["chapters"]) == 16
+          and len(result["rooms"]) == progress["visited"] == 47)
+    check("Completed both escorts and both extra exploration stages",
+          progress["stats"]["escorts"] == len(progress["fidelity"]) == 2)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=REPO / "dist")
@@ -206,12 +255,14 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--dlc-only", action="store_true", help="Wrapper and DLC only; no host title/return claim.")
     mode.add_argument("--file-only", action="store_true", help="Open the derived HTML directly as file://; no wrapper or host claim.")
+    mode.add_argument("--campaign-only", action="store_true",
+                      help="Run the native 16-chapter simulation pilot in the derived browser game.")
     args = parser.parse_args()
     root, output = args.root.resolve(), args.output.resolve()
     if output == REPO or REPO in output.parents or output == root or root in output.parents:
         parser.error("Evidence must be written outside the checkout and served distribution.")
     output.mkdir(parents=True, exist_ok=True)
-    mode_name = "file" if args.file_only else "dlc-only" if args.dlc_only else "integration"
+    mode_name = "campaign" if args.campaign_only else "file" if args.file_only else "dlc-only" if args.dlc_only else "integration"
     report = {"status": "running", "mode": mode_name, "checks": [], "captures": [], "pageErrors": [],
         "httpErrors": [], "requestFailures": [], "assets": [],
         "method": "Native game controls and storage; separate labelled real-Canvas presentation fixture.",
@@ -221,6 +272,12 @@ def main():
             "Service workers are blocked in this isolated sprite journey; no offline precache claim.",
             "This journey starts a fresh browser profile. Existing populated-host save qualification is the separate qa-river-of-pain.py suite.",
             "PNG composition must be visually reviewed from the emitted images before declaring an artistic fidelity result."]}
+    if args.campaign_only:
+        report["method"] = "Native browser simulation with the recovered movement pilot and extra exploration enabled."
+        report["limitations"] = [
+            "Accelerated simulation in hybrid story mode. The pilot uses game actions, with no imported state.",
+            "The opening briefing freezes UI input. Rendering samples room and chapter arrivals.",
+            "Keyboard traversal, host navigation, offline mode and visual fidelity require separate qualification."]
     if args.dlc_only or args.file_only:
         report["limitations"].append("Host title, established Frontier save and return are outside this mode.")
     started = time.monotonic()
@@ -269,7 +326,7 @@ def main():
             context = browser.new_context(viewport={"width": 1440, "height": 1000},
                 locale="fr-FR", accept_downloads=True, service_workers="block")
             page = context.new_page()
-            page.set_default_timeout(20000)
+            page.set_default_timeout(120000 if args.campaign_only else 20000)
             page.on("pageerror", lambda error: report["pageErrors"].append(str(error)))
             page.on("response", lambda response: report["httpErrors"].append(
                 {"path": urlparse(response.url).path, "status": response.status})
@@ -277,7 +334,11 @@ def main():
             page.on("requestfailed", lambda request: report["requestFailures"].append(
                 {"path": urlparse(request.url).path, "failure": request.failure})
                 if request.failure != "net::ERR_ABORTED" and not request.url.endswith("/favicon.ico") else None)
-            if args.file_only:
+            if args.campaign_only:
+                page.goto(base + DERIVED, wait_until="domcontentloaded")
+                page.wait_for_function("Boolean(globalThis.ROP_APP && globalThis.ROP_SPRITES)")
+                frame = page
+            elif args.file_only:
                 page.goto(derived.as_uri(), wait_until="domcontentloaded")
                 frame = page
                 frame.wait_for_function("Boolean(globalThis.ROP_APP && globalThis.ROP_SPRITES)")
@@ -332,6 +393,18 @@ def main():
                         urlparse(asset["url"]).path == ROUTE + "visual-v1/" + asset["file"])
             frame.locator("#difficulty").select_option("story")
             frame.locator("#start").click()
+            if args.campaign_only:
+                campaign_journey(frame, report, check)
+                # The accelerated pilot can finish while the final backgrounds
+                # are in flight. Observe their real loads before closing the page.
+                frame.wait_for_function("""() => new Set(performance.getEntriesByType('resource')
+                  .filter(r => r.name.includes('/visual-v1/planes/') && r.decodedBodySize > 0)
+                  .map(r => r.name)).size === 47""")
+                check("Completed background requests for all 47 rooms", True)
+                check("No browser or network errors",
+                      not report["pageErrors"] and not report["httpErrors"] and not report["requestFailures"])
+                report["status"] = "passed"
+                return 0
             frame.get_by_role("button", name="PRENDRE LE CONTRÔLE", exact=True).click()
             frame.wait_for_function("ROP_APP.started && !ROP_APP.modal")
             if any(a["id"] == "brackett-crouch-pulse-right" for a in assets):

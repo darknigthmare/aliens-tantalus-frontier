@@ -787,10 +787,15 @@ test('PASS8 real room renderers draw only the declared existing encounter poses 
     const engine=new EarthEngine(state),enemy=engine.enemies.find(e=>e.id===id);
     // Declared initial render fixture only; the engine's active simulation is not advanced or forced by the renderer.
     enemy.mode=mode;const before=JSON.stringify({state:engine.state,enemies:engine.enemies,effects:engine.effects,projectiles:engine.projectiles});
-    const trace=canvasTrace();rendererFor(trace).draw(engine,0);
-    assert.equal(trace.images().filter(call=>call.args[0].id===asset).length,1,roomId+' / '+mode);
-    assert.equal(JSON.stringify({state:engine.state,enemies:engine.enemies,effects:engine.effects,projectiles:engine.projectiles}),before);
-    assert.equal(trace.depth(),0);
+    for(const reduced of [true,false]){
+      const trace=canvasTrace(),renderer=rendererFor(trace);renderer.reduced=reduced;
+      renderer.draw(engine,0);
+      const expected=!reduced&&asset==='fly-hover'?'cycle-flight-right':asset;
+      const creatures=trace.images().map(call=>call.args[0].id).filter(id=>['cycle','creature'].includes(ASSETS[id]?.kind));
+      assert.deepEqual(creatures,[expected],roomId+' / '+mode+' / reduced '+reduced);
+      assert.equal(JSON.stringify({state:engine.state,enemies:engine.enemies,effects:engine.effects,projectiles:engine.projectiles}),before);
+      assert.equal(trace.depth(),0);
+    }
   }
   assert.equal(JSON.stringify(EARTH_DATA.rooms),beforeData);
 });

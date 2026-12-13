@@ -7,6 +7,21 @@
 - [Notes éditoriales](EDITORIAL_NOTES.json) : compléments sourcés et distinctions de continuité.
 - [Registre des illustrations](PRODUCTION_ASSETS.json) : images de production réservées à la bible, avec fichiers, références, interprétations et provenance de génération.
 
+## PASS13 du 13 décembre 2026 — costumes et références
+
+La [bible](BIBLE_FLEUVE_DOULEUR.html) compte **254 fiches avec une image de leur sujet**, **14 avec une étude de tenue uniquement** et **11 sans illustration**, sur 279 fiches. Les onze dernières concernent l’armement ou son rangement. Le [registre de production](PRODUCTION_ASSETS.json) contient 90 images. Les 143 sprites du jeu restent inchangés.
+
+| Filtre | Résultat | Portée |
+| --- | ---: | --- |
+| Tenue sur mannequin | 14 fiches | Études originales de vêtements, sans portrait |
+| Référence Aliens 1986 V115 | 3 fiches | Images existantes du projet, contrôlées par empreinte |
+| Décor repositionné | 31 fiches | 45 positions de dessin ajustées dans 30 salles |
+| Sans image du sujet | 25 fiches | 14 portraits et les 11 fiches sans illustration |
+
+Les tenues originales occupent 37 978 943 octets. Les frères Finch se distinguent par [le ciré jaune d’Otto](production/costume-otto-finch-study-v1.png) et [la salopette de Curtis](production/costume-curtis-finch-study-v1.png). La [tenue de Tressa](production/costume-tressa-study-v1.png) et le [blouson de Moore](production/costume-moore-study-v1.png) distinguent la cabine de descente du poste de quart. Chaque étude précise les choix de couleur, de coupe et d’accessoires. La présence d’un mannequin anonyme conserve le statut de portrait manquant.
+
+La [tenue d’audience de Ripley](production/reference-ripley-v115.png), le [gilet de terrain de Burke](production/reference-burke-v115.png) et la [vue de l’engin de manutention vide](production/reference-p5000-v115.png) reprennent trois images du [registre V115](../../../../docs/development/aliens-1986-sprites-v115/manifest.json), soit 4 732 483 octets. Ces vues identifient les sujets. Les vêtements de l’hôpital et la présence du véhicule dans le roman restent à documenter. Les images n’ajoutent aucun acteur ou engin au parcours.
+
 ## PASS12 du 13 décembre 2026 — repères de lecture
 
 **251 fiches sur 279** ont désormais une image de leur sujet. La [galerie](../GALLERY.html) contient 143 sprites et le [registre](PRODUCTION_ASSETS.json) contient 73 études de production, soit 204 555 168 octets. Sur ces études, 47 sont également utilisées en jeu. Les copies de diffusion conservent les octets d’origine et restent hors du décompte des nouveaux dessins.

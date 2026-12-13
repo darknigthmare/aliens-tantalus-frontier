@@ -172,7 +172,7 @@ test('Mer · every keyboard crossing uses a real room, a drawn backdrop and an e
 });
 
 test('Mer · all 576 work identifiers survive and documentary claims point to the correct asset or room', () => {
-  const ledger = bible.currentWorkLedger;
+  const ledger = bible.editionHistory.find(row => row.version === '0.10.10').currentWorkLedger;
   const previous = bible.editionHistory.find(row => row.version === '0.10.9').currentWorkLedger;
   const ids = ledger.items.map(w => w.id);
   assert.equal(ids.length, 576);

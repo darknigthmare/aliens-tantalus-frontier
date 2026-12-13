@@ -1623,3 +1623,66 @@ test('painted s11 and s22 keep the horizon visible and ground both frontal openi
     assert.ok(paintDoor().length > 0, 'no stale framing after a fallback');
   }
 });
+
+
+test('the new surface families use the authored room scope, motion lock, contrast and native fallback', async () => {
+  const manifest = JSON.parse(read('dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json'));
+  const surfaces = manifest.assets.filter(a => a.id.startsWith('terrain/') && a.metadata.sceneScope);
+  assert.equal(surfaces.length, 13);
+  const assets = fixtureAssets();
+  assets.terrain = Object.fromEntries(surfaces.map(a => [a.id.split('/')[1], a.metadata]));
+  const f = boot({ assets });
+  await f.api.preload();
+  const rooms = new Set();
+  for (const source of surfaces) {
+    const { sceneScope, terrainScope, src } = source.metadata;
+    for (const room of sceneScope) {
+      assert.ok(!rooms.has(room));
+      rooms.add(room);
+      f.game.enter(room);
+      assert.deepEqual(terrainScope, [f.game.room.kind]);
+      for (const highContrast of [false, true]) {
+        Object.assign(f.renderer, { camera: 315, highContrast });
+        const run = time => {
+          f.calls.length = 0;
+          assertNoSimulationChange(f, () => f.renderer.floor(time));
+          return drawn(f);
+        };
+        const first = run(0);
+        assert.ok(first.length > 2 && first.every(d => d.src === src && d.alpha === (highContrast ? .2 : .32)));
+        assert.deepEqual(run(18), first, room + ' fixed to world coordinates');
+      }
+      source.metadata.sceneScope = [];
+      assertNativeParity(f, 'floor', [0]);
+      source.metadata.sceneScope = sceneScope;
+    }
+  }
+  assert.equal(rooms.size, 20);
+});
+
+test('a floor guide appears only for the chosen passable exit and never mutates gameplay', () => {
+  const f = boot();
+  const g = f.game, r = f.renderer;
+  const door = g.room.doors[0];
+  const markers = () => {
+    f.calls.length = 0;
+    assertNoSimulationChange(f, () => r.tacticalGround(0));
+    return f.calls.filter(call => call.op === 'ellipse' && ['#89eddb', '#ffcb75'].includes(call.fill));
+  };
+  assert.equal(markers().length, 0);
+  assert.ok(g.setWaypoint(door.to));
+  assert.ok(markers().length > 0);
+  assert.deepEqual(markers(), markers());
+  g.setWaypoint(null);
+  assert.equal(markers().length, 0);
+  const nativePath = g.pathTo;
+  g.pathTo = () => [];
+  g.setWaypoint(door.to);
+  assert.equal(markers().length, 0);
+  g.pathTo = nativePath;
+  g.setWaypoint(null);
+  assert.equal(markers().length, 0);
+  g.setWaypoint(door.to);
+  g.routeBarrier = () => ({ label: 'Closed fixture' });
+  assert.equal(markers().length, 0);
+});
