@@ -66,7 +66,7 @@ test('PASS14 preserves the complete PASS13 terminal, 48 successor tables, 25 inv
 test('PASS14 checks current bytes and exact inverses independently of Git, with no transfer of artistic approval', () => {
   assert.ok(Object.isFrozen(receipts));
   assert.equal(rows.length, 71);
-  assert.equal(sha(JSON.stringify(receipts)), '8d54449a54b7ffab9b4c6b95c6465135250ec7de0328571d32818fbb53f49216');
+  assert.equal(sha(JSON.stringify(receipts)), 'b4b0ae63f5c6ddc8b571557f4c64affa1a96515d22ba2e0ffc098de103c3a1d5');
   for (const path of [terminal, recovery, currentTest, report, workbook]) assert.ok(!Object.hasOwn(receipts, path), path);
   for (const [path, receipt] of rows) {
     assert.ok(Object.isFrozen(receipt));

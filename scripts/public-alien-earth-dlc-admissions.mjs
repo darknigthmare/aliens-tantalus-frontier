@@ -115,7 +115,7 @@ export const EARTH_RASTER_FILES_V12 = Object.freeze([
 ]);
 export const EARTH_RUNTIME_FILES_V12 = Object.freeze(['index.html', 'earth.css', ...EARTH_JS_FILES_V12, ...EARTH_RASTER_FILES_V12]);
 export const EARTH_CHANGED_ORIGINALS_V12 = Object.freeze([
-  'index.html', 'package.json', 'scripts/build.mjs', 'src/alien-earth-ui.js',
+  'index.html', 'earth.css', 'package.json', 'scripts/build.mjs', 'src/alien-earth-ui.js',
   'src/alien-earth-renderer.js', 'src/alien-earth-reference-art-v10.js', 'src/alien-earth-reference-art-v11.js',
 ]);
 export const EARTH_SOURCE_ONLY_V12 = Object.freeze([
@@ -216,6 +216,14 @@ export async function verifyEarthDlcV12(root, { built = false } = {}) {
     }
   }
   await walk(tree);
+  // PASS14 appends the motion plate styles to the recovered V11 stylesheet.
+  // Check the archived prefix and the entire derivative in both distributions.
+  const originalCss = reviewedEarthRecoveryV11().files.get(EARTH_MODULE_ROOT_V12 + '/earth.css');
+  const css = await readFile(join(root, tree, 'earth.css'));
+  assert.equal(sha(css.subarray(0, originalCss.bytes)), originalCss.sha256, 'Changed recovered Earth stylesheet');
+  assert.equal(css.length, 30976, 'Changed PASS14 Earth stylesheet size');
+  assert.equal(sha(css), '7bda7aa27732a5ca26c2abeae247ff242df5806f634e2ae042251f228025061d',
+    'Changed PASS14 Earth stylesheet');
   const expected = built ? EARTH_RUNTIME_FILES_V12.map(path => EARTH_RUNTIME_ROOT_V12 + '/' + path)
     : [...reviewedEarthRecoveryV11().files.keys(), ...EARTH_SOURCE_ONLY_V12.filter(path => path.startsWith(EARTH_MODULE_ROOT_V12 + '/')),
       ...EARTH_RASTER_FILES_V12.map(path => EARTH_MODULE_ROOT_V12 + '/' + path)];
