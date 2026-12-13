@@ -16,7 +16,7 @@ import { synthConeHitsV110 } from './synth-combat-v110.js';
 import { XENO_TRIALS_ARENA_V105, getXenoTrialsBodyBoundsV105, getXenoTrialsBodyGapV105,
   resolveXenoTrialsBodiesV105 } from './xeno-trials-geometry-v105.js';
 import { createXenoTrialsBrainV119, stepXenoTrialsBrainV119 } from './xeno-trials-ai-v119.js';
-import { chooseXenoTrialsHardTacticsV253 as chooseXenoTrialsHardTacticsV209 } from './xeno-trials-ai-v253.js';
+import { chooseXenoTrialsTacticsV254 } from './xeno-trials-ai-v254.js';
 import { normalizeXenoTrialsRulesV119 } from './xeno-trials-modes-v119.js';
 import { XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V231 } from './xeno-trials-character-routes-v231.js';
 import { XENO_TRIALS_HORDE_LIMITS_V180 as HORDE_LIMITS, getXenoTrialsHordeProtocolV180,
@@ -380,7 +380,7 @@ function aiInput(pair, dt, match = pair, canEngage = true) {
   const prior = pair.ai?.observation;
   const controls = stepXenoTrialsBrainV119(pair, dt, XENO_TRIALS_ATTACKS_V96, () => rng(match));
   if (!canEngage) return controls;
-  const tactics = chooseXenoTrialsHardTacticsV209(match, pair.fighters[1], pair.fighters[0], pair.ai,
+  const tactics = chooseXenoTrialsTacticsV254(match, pair.fighters[1], pair.fighters[0], pair.ai,
     XENO_TRIALS_ATTACKS_V96, controls, dt, pair.ai.decisions !== before, prior);
   return tactics === controls ? controls : input(tactics);
 }

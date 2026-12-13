@@ -70,7 +70,7 @@ function finish(match, options = {}) {
 }
 
 test('eighteen routes preserve fourteen objects and add four existing identities, not invented franchise locations', () => {
-  assert.equal(fighters.length, 202); assert.equal(stages.length, 131);
+  assert.equal(fighters.length, 202); assert.equal(stages.length, 132);
   assert.equal(XENO_TRIALS_CAMPAIGN_V119.length, 19);
   assert.equal(XENO_TRIALS_BRANCHES_V119.filter(entry => entry.id === branch).length, 1);
   assert.equal(routes.length, 18); assert.equal(routes.reduce((count, route) => count + route.chapters.length, 0), 72);

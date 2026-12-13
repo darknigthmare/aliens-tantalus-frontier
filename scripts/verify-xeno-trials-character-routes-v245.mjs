@@ -100,7 +100,7 @@ function saveRetry(initial, verdict) {
 }
 
 test('34 routes retain all 28 historical objects and add six exact existing models / 24 authored chapters', () => {
-  assert.equal(fighters.length, 202); assert.equal(stages.length, 131);
+  assert.equal(fighters.length, 202); assert.equal(stages.length, 132);
   assert.equal(XENO_TRIALS_CAMPAIGN_V119.length, 19);
   assert.equal(XENO_TRIALS_BRANCHES_V119.filter(entry => entry.id === branch).length, 1);
   assert.equal(routes.length, 34); assert.equal(routes.flatMap(route => route.chapters).length, 136);

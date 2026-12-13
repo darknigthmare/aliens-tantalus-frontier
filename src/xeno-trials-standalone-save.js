@@ -81,6 +81,8 @@ function retainsProgress(input, restored) {
   if (Object.hasOwn(input, 'recorderV253') && (!record(input.recorderV253)
     || Object.entries(input.recorderV253).some(([id, offset]) => !Object.hasOwn(restored.recorderV253 ?? {}, id)
       || restored.recorderV253[id] !== offset))) return false;
+  if (Object.hasOwn(input, 'shiftV254') && (!Array.isArray(input.shiftV254)
+    || new Set(input.shiftV254).size !== input.shiftV254.length || !retainsIds(input.shiftV254, restored.shiftV254))) return false;
   const modes = restored.modesV119;
   for (const [key, value] of Object.entries(input.modesV119)) {
     if (['campaignCleared', 'challengesCleared', 'hordeCleared', 'operationsCleared', 'dossiers', 'claimedContracts'].includes(key)

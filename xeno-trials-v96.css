@@ -553,6 +553,9 @@
 #xeno-trials-v96 [data-xt-advanced-start="projectile-defense"],
 #xeno-trials-v96 [data-xt-advanced-start="whiff-punish"],
 #xeno-trials-v96 [data-xt-advanced-start="guard-pressure"],
+#xeno-trials-v96 [data-xt-advanced-start="crossup-defense"],
+#xeno-trials-v96 [data-xt-advanced-selection="crossupFighter"],
+#xeno-trials-v96 [data-xt-advanced-selection="crossupPartner"],
 #xeno-trials-v96 [data-xt-advanced-selection="pressurePartner"],
 #xeno-trials-v96 [data-xt-advanced-selection="whiffPartner"],
 #xeno-trials-v96 [data-xt-advanced-selection="projectileDefenseDummy"],
@@ -644,4 +647,35 @@
   #xeno-trials-v96 .xt-recorder article header { gap: 7px; }
   #xeno-trials-v96 .xt-recorder h4 { font-size: 16px; }
   #xeno-trials-v96 .xt-rec-dial button[data-rec-action="seal"] { flex: 1 1 100%; }
+}
+
+/* Orsay freight terminal */
+#xeno-trials-v96 .xt-shift { border-color: #70543e; background: #111819; }
+#xeno-trials-v96 .xt-shift summary { background: linear-gradient(100deg,#35251e,#192629); }
+#xeno-trials-v96 .xt-shift-cover {
+  display: grid; align-items: end; padding: clamp(18px,3vw,38px);
+  background: linear-gradient(90deg,#071317 1%,#071317ef 23%,#061216a6 49%,transparent 76%),
+    url('/assets/openai/xeno-trials-v254/orsay-quai.png') right 50%/cover;
+}
+#xeno-trials-v96 .xt-shift-cover > div { max-width: min(48%,470px); }
+#xeno-trials-v96 .xt-shift-cover h3 { font: 750 clamp(25px,3vw,42px)/1.07 system-ui; margin: 9px 0 11px; letter-spacing: -.04em; color: #fff3e8; }
+#xeno-trials-v96 .xt-shift .xt-council-records { background: #314346; }
+#xeno-trials-v96 .xt-shift article { background: #0b1b20; padding: clamp(14px,1.5vw,22px); min-width: 0; }
+#xeno-trials-v96 .xt-shift article[data-won="true"] { background: #0a2625; }
+#xeno-trials-v96 .xt-shift article h4 { color: #ffebd2; font-size: 20px; letter-spacing: -.025em; }
+#xeno-trials-v96 .xt-shift-time { display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:space-between; padding-bottom:12px; border-bottom:1px dashed #3d5054; }
+#xeno-trials-v96 .xt-shift time { font: 600 20px monospace; color: #9adad7; }
+#xeno-trials-v96 .xt-shift [data-won="true"] span { color:#95edc1; }
+#xeno-trials-v96 .xt-shift-fight { display:grid; gap:12px; margin-top:auto; min-width:0; }
+#xeno-trials-v96 .xt-shift-fight strong { color: #d9ece8; }
+#xeno-trials-v96 .xt-shift-fight i { color:var(--xt-amber); font-style:normal; }
+#xeno-trials-v96 .xt-shift-fight label { display:grid; grid-template-columns:minmax(0,1fr); gap:5px; color:#b8ccca; font-size:12px; }
+#xeno-trials-v96 .xt-shift-fight select { min-width:0; width:100%; min-height:44px; padding:8px; font-size:13px; text-overflow:ellipsis; }
+#xeno-trials-v96 .xt-shift-fight small, #xeno-trials-v96 .xt-shift footer { color: #a2bdbc; font:12px/1.45 monospace; }
+#xeno-trials-v96 .xt-shift article .button { min-height:44px; width:100%; margin-top:auto; white-space:normal; }
+#xeno-trials-v96 .xt-shift article .xt-shift-fight + .button { margin-top:0; }
+#xeno-trials-v96 .xt-shift footer { padding:13px 20px; }
+@media(max-width:760px) {
+  #xeno-trials-v96 .xt-shift-cover { background:linear-gradient(0deg,#071317 0%,#071317e8 51%,transparent 89%),url('/assets/openai/xeno-trials-v254/orsay-quai.png') 58% 5%/cover; padding-top:100px; }
+  #xeno-trials-v96 .xt-shift-cover > div { max-width:100%; }
 }

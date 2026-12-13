@@ -51,7 +51,7 @@ test('Nérée contributes 32 distinct opponents and arenas for eight registered 
 });
 
 test('the 58 choices resolve to the right model, arena and opponent before and after a native reload', () => {
-  verifyRoutePicker(routes);
+  verifyRoutePicker(routes, { prefixOnly: true });
 });
 
 test('every FR/EN reading remains sealed until the earlier recording is recovered, including the ending', () => {

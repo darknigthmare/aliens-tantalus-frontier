@@ -25,7 +25,7 @@ test('the eight original adaptations are classified as simulations and keep thei
     assert.equal(stage.stageRevision, 194);
     assert.equal(stage.canonExact, false);
     const page = getXenoTrialsStagePageV192(catalog, { media: 'simulation', selectedId: stage.id, revealSelected: true });
-    assert.equal(page.total, 70);
+    assert.equal(page.total, 71);
     assert.ok(page.stages.includes(stage), stage.id);
     assert.deepEqual(getXenoTrialsStagePreviewCropV192(stage), stage.atlasV192.sourceRects[0], stage.id);
     const receipt = beginXenoTrialsV96(createXenoTrialsProgressV96(), { stageId: stage.id });

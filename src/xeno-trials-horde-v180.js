@@ -5,6 +5,7 @@ import { getArbiterHordeProtocolV191 } from './xeno-arbiter-protocols-v191.js';
 import { XENO_TRIALS_HORDE_MINIGAMES_V213, getXenoTrialsHordeMinigameV213 } from './xeno-trials-horde-minigames-v213.js';
 import { resolveXenoTrialsHordeRelayV252 } from './xeno-trials-horde-relay-v252.js';
 import { resolveXenoTrialsHordePurgeV253 } from './xeno-trials-horde-purge-v253.js';
+import { resolveXenoTrialsHordeFormationV254 } from './xeno-trials-horde-formation-v254.js';
 
 /** Original simulation tuning, not canonical biology or animation evidence.
  * The director shares the native fighter, attacks and CPU with ordinary duels.
@@ -83,6 +84,7 @@ export function advanceXenoTrialsHordeDirectorV180(match, spawn, notify = () => 
   for (const fighter of match.fighters.slice(1)) {
     if (fighter.hp > 0) living.push(fighter);
     else {
+      if (state.waveKills === 0) resolveXenoTrialsHordeFormationV254(match, notify);
       state.totalKills++; state.waveKills++;
       for (const [key, value] of Object.entries(fighter.stats)) state.opponentStats[key] = (state.opponentStats[key] || 0) + value;
     }

@@ -68,7 +68,7 @@ function finish(match, options = {}) {
 }
 
 test('fourteen routes preserve ten historical objects and add four exact existing identities with localized chapters', () => {
-  assert.equal(fighters.length, 202); assert.equal(stages.length, 131);
+  assert.equal(fighters.length, 202); assert.equal(stages.length, 132);
   assert.equal(XENO_TRIALS_CAMPAIGN_V119.length, 19);
   assert.equal(XENO_TRIALS_BRANCHES_V119.filter(entry => entry.id === branch).length, 1);
   assert.equal(routes.length, 14); assert.equal(routes.reduce((count, r) => count + r.chapters.length, 0), 56);

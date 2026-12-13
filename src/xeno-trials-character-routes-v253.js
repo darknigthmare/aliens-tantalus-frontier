@@ -1,3 +1,4 @@
+import { routeReading as clip, createRouteAuthor, indexRouteSeries } from './xeno-trials-character-route-series.js';
 import { XENO_TRIALS_CHARACTER_ROUTES_V252, XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V252,
   getXenoTrialsCharacterRouteViewV252, resolveXenoTrialsCharacterRouteChapterV252 } from './xeno-trials-character-routes-v252.js';
 
@@ -21,23 +22,8 @@ const signal = { ...hold, specialLockSeconds: 20 };
 const silent = { ...hold, noSpecial: true };
 const fragile = { ...rush, noSpecial: true, initialHp: 1 };
 
-function clip(opponentId, factionId, stageId, rules, [title, titleEn], [briefing, briefingEn], [event, eventEn]) {
-  return { opponentId, factionId, stageId, rules: Object.freeze(rules), title, titleEn, briefing, briefingEn, event, eventEn };
-}
-
-function tape({ id, fighterId, sourceWork, source, channel, label, prologue, epilogue }, clips) {
-  const program = { canonStatus: 'original-tantalus-simulation',
-    supervisor: 'MIRE / NÉRÉE / ' + channel[0], supervisorEn: 'MIRE / NEREID / ' + channel[1] };
-  const chapters = clips.map((entry, i) => {
-    const [act, actEn, difficulty, reward] = acts[i];
-    return Object.freeze({ ...program, ...entry, act, actEn, difficulty, reward,
-      id: `xt253-${id}-${i + 1}`, routeId: id, branch: XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V253,
-      forcedPlayerId: fighterId, dossierId: entry.opponentId, ...(i === clips.length - 1 ? { unlockId: fighterId } : {}) });
-  });
-  return Object.freeze({ ...program, id, fighterId, sourceWork, sourceUrls: Object.freeze([source]),
-    label: label[0], labelEn: label[1], prologue: prologue[0], prologueEn: prologue[1],
-    epilogue: epilogue[0], epilogueEn: epilogue[1], chapters: Object.freeze(chapters) });
-}
+const tape = createRouteAuthor({ revision: 253, branch: XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V253,
+  program: ['NÉRÉE', 'NEREID'], acts });
 
 const commando = tape({
   id: 'commando-dd', fighterId: 'import-game-dd-wy-commando', source: archiveV106,
@@ -302,40 +288,13 @@ export const XENO_TRIALS_CHARACTER_ROUTES_V253 = Object.freeze([
   ...XENO_TRIALS_CHARACTER_ROUTES_V252, ...XENO_TRIALS_NEW_CHARACTER_ROUTES_V253
 ]);
 
-const routes = new Map(XENO_TRIALS_NEW_CHARACTER_ROUTES_V253.map(route => [route.id, route]));
-const clips = new Map(XENO_TRIALS_NEW_CHARACTER_ROUTES_V253.flatMap(route =>
-  route.chapters.map((chapter, i) => [chapter.id, { route, i }])));
-
-function prefix(route, saved) {
-  if (!saved || typeof saved !== 'object' || Array.isArray(saved) || !Object.hasOwn(saved, route.id)) return 0;
-  const ids = saved[route.id];
-  if (!Array.isArray(ids)) return 0;
-  let count = 0;
-  while (count < route.chapters.length && Object.hasOwn(ids, count) && ids[count] === route.chapters[count].id) count++;
-  return count;
-}
-
-export function normalizeXenoTrialsCharacterRouteClearsV253(saved) {
-  const result = {};
-  for (const route of routes.values()) {
-    const length = prefix(route, saved);
-    if (length) result[route.id] = route.chapters.slice(0, length).map(chapter => chapter.id);
-  }
-  return result;
-}
-
-export function getXenoTrialsCharacterRouteViewV253(id, modes) {
-  const route = routes.get(id);
-  if (!route) return getXenoTrialsCharacterRouteViewV252(id, modes);
-  const count = prefix(route, modes?.characterRoutesClearedV253);
-  return { ...route, clearedCount: count, completed: count === route.chapters.length,
-    nextChapterId: route.chapters[count]?.id ?? null,
-    chapters: route.chapters.map((chapter, i) => ({ ...chapter, open: i <= count, cleared: i < count })) };
-}
-
-export function resolveXenoTrialsCharacterRouteChapterV253(id, modes) {
-  const item = clips.get(id);
-  if (!item) return resolveXenoTrialsCharacterRouteChapterV252(id, modes);
-  const count = prefix(item.route, modes?.characterRoutesClearedV253);
-  return item.i <= count ? { ...item.route.chapters[item.i], open: true, cleared: item.i < count } : null;
-}
+export const XENO_TRIALS_CHARACTER_ROUTE_SERIES_V253 = indexRouteSeries({
+  branch: XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V253, key: 'characterRoutesClearedV253',
+  additions: XENO_TRIALS_NEW_CHARACTER_ROUTES_V253, previousView: getXenoTrialsCharacterRouteViewV252,
+  previousChapter: resolveXenoTrialsCharacterRouteChapterV252
+});
+export const {
+  clears: normalizeXenoTrialsCharacterRouteClearsV253,
+  view: getXenoTrialsCharacterRouteViewV253,
+  chapter: resolveXenoTrialsCharacterRouteChapterV253
+} = XENO_TRIALS_CHARACTER_ROUTE_SERIES_V253;

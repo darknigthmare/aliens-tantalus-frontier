@@ -12,12 +12,14 @@ test('V222 reserves a distinct offline tile for each published roster variant an
     ...definition.variants.map(variant => `${definition.id}:${variant}`)]);
   const stage = XENO_TRIALS_STAGES_V96.filter(definition => definition.backdrop).map(definition => definition.id);
   for (const [kind, ids] of Object.entries({ fighter, stage })) {
-    assert.deepEqual(XENO_TRIALS_MENU_ATLASES_V222[kind].ids, ids);
+    const atlas = XENO_TRIALS_MENU_ATLASES_V222[kind];
+    assert.deepEqual(kind === 'stage' ? [...atlas.ids, 'xt254-orsay'] : atlas.ids, ids);
     const positions = ids.map(key => {
       const [id, variant] = key.split(':');
       const tile = getXenoTrialsMenuTileV222(kind, id, variant);
       assert.ok(tile.x >= 0 && tile.x < tile.columns && tile.y >= 0 && tile.y < tile.rows, key);
-      return tile.y * tile.columns + tile.x;
+      assert.equal(tile.path, key === 'xt254-orsay' ? XENO_TRIALS_STAGES_V96.at(-1).backdrop : atlas.path);
+      return [tile.path, tile.y * tile.columns + tile.x].join(':');
     });
     assert.equal(new Set(positions).size, ids.length);
   }

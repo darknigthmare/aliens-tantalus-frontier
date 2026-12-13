@@ -307,7 +307,10 @@ export const XENO_TRIALS_STAGES_V96 = Object.freeze([
   ...XENO_TRIALS_ORIGINAL_ARENAS_V193,
   ...XENO_TRIALS_ICONIC_STAGES_V194,
   ...XENO_TRIALS_REFERENCED_STAGES_V196,
-  ...XENO_TRIALS_PRIORITY_STAGES_V198
+  ...XENO_TRIALS_PRIORITY_STAGES_V198,
+  Object.freeze({ id: 'xt254-orsay', stageRevision: 254, label: 'Orsay / Quai de nuit', background: '#09151d', accent: '#ffc575', floor: '#17323b',
+    backdrop: '/assets/openai/xeno-trials-v254/orsay-quai.png', sourceWork: 'Tantalus Frontier / Orsay',
+    canonExact: false, original: true })
 ]);
 export const XENO_TRIALS_CONTROLS_V96 = Object.freeze({
   left: '← / Q / A', right: '→ / D', jump: '↑ / Z / W / Espace',

@@ -1272,9 +1272,21 @@ export const XENO_TRIALS_PORT_ASSET_ROOTS_V250 = Object.freeze([
   'assets/openai/xeno-trials-v250',
   'assets/openai/xeno-trials-v251',
   'assets/openai/xeno-trials-v252',
-  'assets/openai/xeno-trials-v253'
+  'assets/openai/xeno-trials-v253',
+  'assets/openai/xeno-trials-v254'
 ]);
 export const XENO_TRIALS_PORT_PUBLIC_ASSETS_V250 = new Set([
+  'assets/openai/xeno-trials-v254/orsay-quai.png',
+  'assets/openai/xeno-trials-v254/humanoid/blue-drone-light-guard-atlas-v254.png',
+  'assets/openai/xeno-trials-v254/humanoid/blue-queen-heavy-guard-atlas-v254.png',
+  'assets/openai/xeno-trials-v254/humanoid/synth-jerri-1-light-guard-atlas-v254.png',
+  'assets/openai/xeno-trials-v254/humanoid/synth-jerri-2-heavy-guard-atlas-v254.png',
+  'assets/openai/xeno-trials-v254/humanoid/alien-king-from-alien-extemrination-heavy-guard-atlas-v254.png',
+  'assets/openai/xeno-trials-v254/humanoid/green-alien-king-heavy-guard-atlas-v254.png',
+  'assets/openai/xeno-trials-v254/humanoid/xeno-kingrogue-heavy-guard-atlas-v254.png',
+  'assets/openai/xeno-trials-v254/humanoid/xeno-spacejokeygiant-heavy-guard-atlas-v254.png',
+  'assets/openai/xeno-trials-v254/humanoid/xeno-gorillaxeno-heavy-guard-atlas-v254.png',
+  'assets/openai/xeno-trials-v254/humanoid/blue-drone-walk-atlas-v254.png',
   'assets/openai/xeno-trials-v252/arbiter-council.png',
   'assets/openai/xeno-trials-v253/neree-recorder.png',
   'assets/openai/xeno-trials-v253/humanoid/engineer-behemotsuit-heavy-guard-atlas-v253.png',
@@ -1557,6 +1569,16 @@ export async function verifyXenoTrialsPortAssetsV250(root = process.cwd()) {
   return XENO_TRIALS_PORT_PUBLIC_ASSETS_V250.size;
 }
 const XENO_TRIALS_PORT_SOURCE_ONLY_V250 = new Set([
+  'docs/forge/xeno-trials/V254-GAMEPLAY.md',
+  'scripts/verify-xeno-trials-ai-v254.mjs',
+  'scripts/verify-xeno-trials-character-routes-v254.mjs',
+  'scripts/verify-xeno-trials-shift-v254.mjs',
+  'scripts/verify-xeno-trials-shift-ui-v254.mjs',
+  'scripts/verify-xeno-trials-orsay-v254.mjs',
+  'scripts/verify-xeno-trials-horde-formation-v254.mjs',
+  'scripts/verify-xeno-trials-crossup-defense-training-v254.mjs',
+  'scripts/verify-xeno-trials-painted-humanoid-v254.mjs',
+  'scripts/verify-xeno-trials-painted-atlas-v254.mjs',
   'docs/forge/xeno-trials/V252-GAMEPLAY.md',
   'docs/forge/xeno-trials/V253-GAMEPLAY.md',
   'scripts/verify-xeno-trials-ai-v253.mjs',

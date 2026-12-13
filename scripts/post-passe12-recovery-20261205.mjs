@@ -1004,3 +1004,116 @@ recovery.push([XENO_TRIALS_V253_SUCCESSORS_20261213, {
   }
 }]);
 // END POST-PASSE-12 RECOVERY XENO_TRIALS_V253_SUCCESSORS_20261213
+// BEGIN POST-PASSE-12 RECOVERY XENO_TRIALS_V254_SUCCESSORS_20261213
+import { XENO_TRIALS_V254_SUCCESSORS_20261213 } from './audit-dlc-avp-2004-20261125.mjs';
+recovery.push([XENO_TRIALS_V254_SUCCESSORS_20261213, {
+  "package.json": {
+    "0504c652a09f76dbc1152a7cc518c93336809964fd6f3416c588fcde71a4e4e7": [[0, 44082], [44558, 46190]]
+  },
+  "scripts/build-xeno-trials-v207.mjs": {
+    "f114f0b2a750b6bcf7eb6fa08bf56df4f2783d79bdc7635d7c216612e3409306": ["import { getXenoTrialsPaintedAssetsV253 } from '../src/xeno-trials-painted-atlas-v253.js';\n", [91, 2086], "export const XENO_TRIALS_BUILD_REVISION = 253;\n", [2133, 5161], "  const paintedMediaV253 = getXenoTrialsPaintedAssetsV253().map(path => required(path.slice(1)));\n", [5259, 5352], "  const assets = new Set([...bootstrapArt, ...audioAssets, ...poseAssets, ...researchAssets, ...researchMedia, ...menuMedia, ...transitMedia, ...paintedMediaV253]);\n", [5517, 8237], "  const shellPaths = [manifestPath, audioManifest, ...modules, ...css, ...bootstrapArt, ...starterArt, ...poseAssets, ...researchMedia, ...researchMenuMedia, ...menuMedia, ...transitMedia, ...paintedMediaV253]\n", [8447, 13820]]
+  },
+  "scripts/verify-audit-v143.mjs": {
+    "6bc3786b7a109b5cd768df331b04c82200cde0408e1857a3971ddadac9bfde36": [[0, 20062], "  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-xeno-trials-v253');\n", [20242, 48615]]
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "cab8c0f562a786bb11b764ed09464bf7c24b496d1670ab0a74068b1c30b0bca4": [[0, 71957], "  'assets/openai/xeno-trials-v253'\n", [72028, 72093], [73024, 94995], [95522, 149042]]
+  },
+  "scripts/verify-xeno-iconic-stages-v194.mjs": {
+    "1d03fa14119333922b9f158f82935f6d2d0813e435b088df102086185d8f30d7": [[0, 1722], "    assert.equal(page.total, 70);\n", [1756, 3410]]
+  },
+  "scripts/verify-xeno-original-arenas-v193.mjs": {
+    "b9baa83ecab145a41b7e946d19a684b31cefd00f03672b23bdfb03071b8f6ebc": [[0, 2262], "    assert.equal(page.total, 70);\n", [2296, 4514]]
+  },
+  "scripts/verify-xeno-priority-stages-v198.mjs": {
+    "9410f97a837195ab924038c86e91cdbfda0269dbe05407e78ce95908d3dab90c": [[0, 1522], "  assert.equal(catalog.length, 131);\n", [1559, 1637], "  assert.deepEqual(catalog.slice(126), stages);\n", [1770, 1852], "  assert.equal(getXenoTrialsStagePageV192(catalog, { media: 'simulation' }).total, 70);\n", [1940, 4992]]
+  },
+  "scripts/verify-xeno-referenced-film-stages-v196.mjs": {
+    "086dd632ffdbdf607f9d0d3a7a5b37481d95eb65a51bedf0cf6684e555ffe392": [[0, 1489], "  assert.equal(getXenoTrialsStagePageV192(catalog, { media: 'simulation' }).total, 70);\n", [1577, 3785]]
+  },
+  "scripts/verify-xeno-trials-artifact-v207.mjs": {
+    "0ecc6bac1fa280eb5e5cb8f5581b8c925176ecfe6f6a1ce292a6905204e8d145": [[0, 6397], "  const { XENO_TRIALS_PAINTED_FRAMES_V253, getXenoTrialsPaintedAssetsV253 } = await import('../src/xeno-trials-painted-atlas-v253.js');\n", [6533, 6575], "    base, frames: XENO_TRIALS_PAINTED_FRAMES_V253, assets: getXenoTrialsPaintedAssetsV253(),\n", [6668, 9306]]
+  },
+  "scripts/verify-xeno-trials-character-routes-v232.mjs": {
+    "b93d6c2ab00a04465ecdf5def2f05cfde304ead0d3d70f194e39291e51905616": [[0, 4081], "  assert.equal(stages.length, 131);\n", [4117, 19624]]
+  },
+  "scripts/verify-xeno-trials-character-routes-v233.mjs": {
+    "0efe773ad883e7ec74e23b79943610e3d7db7ec7b659de8e92a86da0da70bca0": [[0, 4287], "  assert.equal(stages.length, 131);\n", [4323, 21623]]
+  },
+  "scripts/verify-xeno-trials-character-routes-v234.mjs": {
+    "b159a0581b55e72a5f54ccf1f0a5df0fae30ccbd93fcbbd14e41cae3ce7670eb": [[0, 4304], "  assert.equal(stages.length, 131);\n", [4340, 23151]]
+  },
+  "scripts/verify-xeno-trials-character-routes-v235.mjs": {
+    "fb5d8195a9c7c2cdb7b84cf4995035d31372e78b3667f1d961fe33e0b8b7ba56": [[0, 4693], "  assert.equal(fighters.length, 202); assert.equal(stages.length, 131);\n", [4765, 22998]]
+  },
+  "scripts/verify-xeno-trials-character-routes-v236.mjs": {
+    "54821afccfde1b87a9944b7f7a6aa4bfdcb13b6d88e3f0f8ff78aa4121200aa6": [[0, 4804], "  assert.equal(fighters.length, 202); assert.equal(stages.length, 131);\n", [4876, 24530]]
+  },
+  "scripts/verify-xeno-trials-character-routes-v238.mjs": {
+    "b9826c0326f52a035061e24f63196f45de273c58afa3f65bcd8e4be62085f5c7": [[0, 3701], "  assert.equal(fighters.length, 202); assert.equal(stages.length, 131);\n", [3773, 18428]]
+  },
+  "scripts/verify-xeno-trials-character-routes-v244.mjs": {
+    "40a8b3832a28510bd90669b205bbcd715a211fb01dae14b545642161bf0b7e02": [[0, 5833], "  assert.equal(fighters.length, 202); assert.equal(stages.length, 131);\n", [5905, 23857]]
+  },
+  "scripts/verify-xeno-trials-character-routes-v245.mjs": {
+    "40e4e1885d7123188f2c5e4b64d47192acf24b55ae26be43d939ef66569b20fc": [[0, 6968], "  assert.equal(fighters.length, 202); assert.equal(stages.length, 131);\n", [7040, 26783]]
+  },
+  "scripts/verify-xeno-trials-character-routes-v253.mjs": {
+    "49015ad0b33500659d30f5b6be23c03098c7887f79674d9ee701497ae67b0831": [[0, 3643], "  verifyRoutePicker(routes);\n", [3694, 10024]]
+  },
+  "scripts/verify-xeno-trials-menu-media-v222.mjs": {
+    "acb833ba5b9c1c125e1be3e679bb0c4f770dec009b018c528cd23a5d7c44f4ee": [[0, 971], "    assert.deepEqual(XENO_TRIALS_MENU_ATLASES_V222[kind].ids, ids);\n", [1115, 1360], "      return tile.y * tile.columns + tile.x;\n", [1536, 2377]]
+  },
+  "scripts/xeno-trials-character-route-test-host.mjs": {
+    "66d7cda92a6b5086d1acb2302df2f31920b24bc234d20a130f274ea3c02b8f2c": [[0, 4407], "function tick(match) {\n", [4437, 9283]]
+  },
+  "src/xeno-trials-character-route-modes-v253.js": {
+    "2872955e9b76801bcec515861a57d9203d24588b6b108385fdba2d4765651156": [[0, 163], "import { XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V253 as branch, XENO_TRIALS_NEW_CHARACTER_ROUTES_V253,\n  normalizeXenoTrialsCharacterRouteClearsV253 as clears, resolveXenoTrialsCharacterRouteChapterV253 as chapter } from './xeno-trials-character-routes-v253.js';\n", [337, 338], "const tapeIds = new Set(XENO_TRIALS_NEW_CHARACTER_ROUTES_V253.flatMap(route => route.chapters.map(entry => entry.id)));\n\nfunction retainTapes(modes, saved) {\n  if (Object.keys(saved).length) modes.characterRoutesClearedV253 = saved;\n  return modes;\n}\n\nexport function normalizeXenoTrialsModesProgressV253(value) {\n  return retainTapes(normalizeXenoTrialsModesProgressV252(value), clears(value?.characterRoutesClearedV253));\n}\n\nexport function resolveXenoTrialsActivityV253(activity, modes) {\n  return activity?.branch === branch ? chapter(activity.id, modes) : resolveXenoTrialsActivityV252(activity, modes);\n}\n\nexport function settleXenoTrialsActivityV253(value, config, result) {\n  const saved = clears(value?.characterRoutesClearedV253);\n  const activity = config.activityV119;\n  if (activity?.branch !== branch || !tapeIds.has(activity.id)) {\n    const settled = settleXenoTrialsActivityV252(value, config, result);\n    retainTapes(settled.modes, saved);\n    return settled;\n  }\n  const modes = normalizeXenoTrialsModesProgressV252(value);\n  const entry = chapter(activity.id, { characterRoutesClearedV253: saved });\n  const won = entry !== null && result.winner === 'player';\n  const first = won && !entry.cleared;\n  if (first) (saved[entry.routeId] ??= []).push(entry.id);\n  if (won && !modes.dossiers.includes(entry.dossierId)) modes.dossiers.push(entry.dossierId);\n  return { modes: retainTapes(modes, saved), receipt: {\n    bonus: first ? entry.reward : 0, secondary: false, dossierId: won ? entry.dossierId : null,\n    unlockId: first ? entry.unlockId ?? null : null, continuing: false\n  } };\n}\n"]
+  },
+  "src/xeno-trials-character-route-ui-v231.js": {
+    "554446ce343a80b3c483852b17ee414a41e52d2e19d1600325096f2e6cfb785a": ["import { XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V253 as branch,\n  XENO_TRIALS_CHARACTER_ROUTES_V253 as XENO_TRIALS_CHARACTER_ROUTES_V236,\n  resolveXenoTrialsCharacterRouteChapterV253 as resolveXenoTrialsCharacterRouteChapterV236 } from './xeno-trials-character-routes-v253.js';\n", [275, 4630]]
+  },
+  "src/xeno-trials-character-routes-v253.js": {
+    "b113385f5edefa2362091fb0146b9e09dfb02f66b426fca5c263cd34599af148": [[117, 1362], "function clip(opponentId, factionId, stageId, rules, [title, titleEn], [briefing, briefingEn], [event, eventEn]) {\n  return { opponentId, factionId, stageId, rules: Object.freeze(rules), title, titleEn, briefing, briefingEn, event, eventEn };\n}\n\nfunction tape({ id, fighterId, sourceWork, source, channel, label, prologue, epilogue }, clips) {\n  const program = { canonStatus: 'original-tantalus-simulation',\n    supervisor: 'MIRE / NÉRÉE / ' + channel[0], supervisorEn: 'MIRE / NEREID / ' + channel[1] };\n  const chapters = clips.map((entry, i) => {\n    const [act, actEn, difficulty, reward] = acts[i];\n    return Object.freeze({ ...program, ...entry, act, actEn, difficulty, reward,\n      id: `xt253-${id}-${i + 1}`, routeId: id, branch: XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V253,\n      forcedPlayerId: fighterId, dossierId: entry.opponentId, ...(i === clips.length - 1 ? { unlockId: fighterId } : {}) });\n  });\n  return Object.freeze({ ...program, id, fighterId, sourceWork, sourceUrls: Object.freeze([source]),\n    label: label[0], labelEn: label[1], prologue: prologue[0], prologueEn: prologue[1],\n    epilogue: epilogue[0], epilogueEn: epilogue[1], chapters: Object.freeze(chapters) });\n}\n", [1503, 27310], "const routes = new Map(XENO_TRIALS_NEW_CHARACTER_ROUTES_V253.map(route => [route.id, route]));\nconst clips = new Map(XENO_TRIALS_NEW_CHARACTER_ROUTES_V253.flatMap(route =>\n  route.chapters.map((chapter, i) => [chapter.id, { route, i }])));\n\nfunction prefix(route, saved) {\n  if (!saved || typeof saved !== 'object' || Array.isArray(saved) || !Object.hasOwn(saved, route.id)) return 0;\n  const ids = saved[route.id];\n  if (!Array.isArray(ids)) return 0;\n  let count = 0;\n  while (count < route.chapters.length && Object.hasOwn(ids, count) && ids[count] === route.chapters[count].id) count++;\n  return count;\n}\n\nexport function normalizeXenoTrialsCharacterRouteClearsV253(saved) {\n  const result = {};\n  for (const route of routes.values()) {\n    const length = prefix(route, saved);\n    if (length) result[route.id] = route.chapters.slice(0, length).map(chapter => chapter.id);\n  }\n  return result;\n}\n\nexport function getXenoTrialsCharacterRouteViewV253(id, modes) {\n  const route = routes.get(id);\n  if (!route) return getXenoTrialsCharacterRouteViewV252(id, modes);\n  const count = prefix(route, modes?.characterRoutesClearedV253);\n  return { ...route, clearedCount: count, completed: count === route.chapters.length,\n    nextChapterId: route.chapters[count]?.id ?? null,\n    chapters: route.chapters.map((chapter, i) => ({ ...chapter, open: i <= count, cleared: i < count })) };\n}\n\nexport function resolveXenoTrialsCharacterRouteChapterV253(id, modes) {\n  const item = clips.get(id);\n  if (!item) return resolveXenoTrialsCharacterRouteChapterV252(id, modes);\n  const count = prefix(item.route, modes?.characterRoutesClearedV253);\n  return item.i <= count ? { ...item.route.chapters[item.i], open: true, cleared: item.i < count } : null;\n}\n"]
+  },
+  "src/xeno-trials-data-v96.js": {
+    "75afd4a57805704c9ee0f523c9bb19cbe37a7ac8e96fd52e8ca493e0ed5bb401": [[0, 32295], "  ...XENO_TRIALS_PRIORITY_STAGES_V198\n", [32628, 32868]]
+  },
+  "src/xeno-trials-engine-v96.js": {
+    "99a5547a6529798791ff044a99a6c7c4446b0950d41db76a7fbecc210d594c29": [[0, 1911], "import { chooseXenoTrialsHardTacticsV253 as chooseXenoTrialsHardTacticsV209 } from './xeno-trials-ai-v253.js';\n", [1983, 27635], "  const tactics = chooseXenoTrialsHardTacticsV209(match, pair.fighters[1], pair.fighters[0], pair.ai,\n", [27733, 92841]]
+  },
+  "src/xeno-trials-horde-ui-v180.js": {
+    "fd0361b70912af52dc4252b20cd170abd75e0c3eb395c43f60429991f21838db": [[0, 595], [722, 1542], [1823, 2865], "    orders: minigame ? `${minigame.orders} · ${relay} · ${purge}`\n", [2949, 5088], [5272, 5871], "    announcement: `${phase}. Vague ${waveNumber} sur ${waveCount}.${gate ? ` ${gate}.` : ''}${bossPhase ? ` ${bossPhase}.` : ''}${relayCue}${purgeCue}`,\n", [6039, 6185]]
+  },
+  "src/xeno-trials-horde-v180.js": {
+    "352a9ae5754dc04bb00b7120a0fcc806640a4cad18d19840ff4f0d7a6d69af68": [[0, 642], [735, 5703], [5788, 8185]]
+  },
+  "src/xeno-trials-menu-media-v222.js": {
+    "7ba940f46d8339ffc5dbd37883a0d5fae0668e76b56428c1f1d611b72d44d134": [[0, 84], [296, 560], [707, 1140], "export const XENO_TRIALS_MENU_ASSETS_V222 = Object.freeze(Object.values(XENO_TRIALS_MENU_ATLASES_V222).map(atlas => atlas.path));\n"]
+  },
+  "src/xeno-trials-presentation-art-v230.js": {
+    "4cebd05634407ff8460a04e72a6590660f13a2ffc1af450a191f6d98d0c68b3c": ["import { getXenoTrialsPaintedPresentationV253 as getXenoTrialsPaintedPresentationV240 } from './xeno-trials-painted-atlas-v253.js';\n", [132, 2052]]
+  },
+  "src/xeno-trials-progress-v96.js": {
+    "86b879053c2e323d509fbfad1291f58660facc3767d2ec0c86010f48e84041dd": [[76, 885], [1017, 2208], "import { normalizeXenoTrialsModesProgressV253 as normalizeXenoTrialsModesProgressV119,\n  resolveXenoTrialsActivityV253 as resolveXenoTrialsActivityV119,\n  settleXenoTrialsActivityV253 as settleXenoTrialsActivityV119 } from './xeno-trials-character-route-modes-v253.js';\n", [2478, 7328], [7434, 12281], "        || id === XENO_TRIALS_WHIFF_ID_V252 || id === XENO_TRIALS_PRESSURE_ID_V253\n", [12402, 34999], [35581, 39037]]
+  },
+  "src/xeno-trials-replay-v232.js": {
+    "dd2cd678009e090854e1051af4c4d73188951819a620131d2293fd833968c2b1": [[0, 1496], "export const XENO_TRIALS_REPLAY_SOURCE_HASH_V232 = '1913890c770fcc4dbc742aa9e99f7687e5cfaefd1ca0403deef32743fb76e8e1';\n", [1615, 32308]]
+  },
+  "src/xeno-trials-runtime-v96.js": {
+    "bbcf58b57f43fa19f74b99aefe7b70640ebd121472a39f6ceb1412f6e828fd5d": ["import { getXenoTrialsPaintedAssetsV253 as getXenoTrialsPaintedAssetsV240, getXenoTrialsPaintedEntriesV253 as getXenoTrialsPaintedEntriesV240, getXenoTrialsPaintedNativePoseV253 as getXenoTrialsPaintedNativePoseV240, getXenoTrialsPaintedEnvelopeV253 as getXenoTrialsPaintedEnvelopeV240, getXenoTrialsPaintedFighterEnvelopeV253 as getXenoTrialsPaintedFighterEnvelopeV240, drawXenoTrialsPaintedFrameV253 as drawXenoTrialsPaintedFrameV240 } from './xeno-trials-painted-atlas-v253.js';\n", [482, 1999], "import { createXenoTrialsAdvancedTrainingObserverV253 as createXenoTrialsAdvancedTrainingObserverV234 } from './xeno-trials-guard-pressure-training-v253.js';\n", [2158, 8249], [8469, 28493], [28517, 28834], [28893, 49822], "    if (!getXenoTrialsFranchiseStageSceneV192(stage.id) && !getXenoTrialsStageSceneV190(stage.id)?.replacesArena) {\n", [50156, 90027], "    if (!getXenoTrialsFranchiseStageSceneV192(stage.id) && !getXenoTrialsStageSceneV190(stage.id)?.replacesArena) drawXenoTrialsArenaOverlayV119(context, stage, cameraView, reduceMotion() ? 0 : match.tick,\n", [90307, 91263], [91354, 135276]]
+  },
+  "src/xeno-trials-standalone-save.js": {
+    "a073f19ef23b7f0abf389c2f60d00c7a31cabafb4360ce387fd2e5becdf0f09f": [[0, 4151], [4359, 7636]]
+  },
+  "src/xeno-trials-ui-v96.js": {
+    "184fd8d34dd45e7963206eacd52110fc871d8040a6d7181a630a8182648ebaef": [[0, 220], "  completeXenoTrialsPressureTrainingV253 } from './xeno-trials-progress-v96.js';\n", [340, 1788], "import { getXenoTrialsAdvancedTrainingConfigV253 as getXenoTrialsAdvancedTrainingConfigV234,\n  XENO_TRIALS_PRESSURE_ID_V253, XENO_TRIALS_PRESSURE_INTERRUPTED_V253 } from './xeno-trials-guard-pressure-training-v253.js';\nimport { renderXenoTrialsAdvancedTrainingBoardV253 as renderXenoTrialsAdvancedTrainingBoardV234,\n  readXenoTrialsAdvancedTrainingSelectionV253 as readXenoTrialsAdvancedTrainingSelectionV234 } from './xeno-trials-guard-pressure-training-ui-v253.js';\n", [2389, 2636], "import { XENO_TRIALS_CHARACTER_ROUTES_V253 as XENO_TRIALS_CHARACTER_ROUTES_V234, getXenoTrialsCharacterRouteViewV253 as getXenoTrialsCharacterRouteViewV234 } from './xeno-trials-character-routes-v253.js';\nimport { resolveXenoTrialsActivityV253 as resolveXenoTrialsActivityV119 } from './xeno-trials-character-route-modes-v253.js';\n", [2967, 3460], [3695, 31072], [31164, 73268], [73674, 94053], [94151, 94570], "    const council = this.el(this.recorderMatchV253 ? 'recorder' : 'council');\n", [94715, 94740], "    if (this.recorderMatchV253) {\n", [94783, 94973], "    const target = this.recorderMatchV253 && council.querySelector?.('[data-rec-slot=\"0\"]');\n", [95446, 95641], [96894, 100463], [100498, 106066], "    const transaction = id === 'model-mastery' ? completeXenoTrialsModelTrainingV240(this.getProgress(), completion)\n      : id === 'low-guard-punish' ? completeXenoTrialsLowDefenseTrainingV243(this.getProgress(), completion)\n        : id === 'assist-punish' ? completeXenoTrialsAssistPunishTrainingV246(this.getProgress(), completion)\n          : id === 'projectile-defense' ? completeXenoTrialsProjectileDefenseTrainingV247(this.getProgress(), completion)\n            : id === XENO_TRIALS_WHIFF_ID_V252 ? completeXenoTrialsWhiffTrainingV252(this.getProgress(), completion)\n              : id === XENO_TRIALS_PRESSURE_ID_V253 ? completeXenoTrialsPressureTrainingV253(this.getProgress(), completion)\n                : completeXenoTrialsAdvancedTrainingV234(this.getProgress(), id);\n", [106757, 132417], [132608, 176134], [176256, 178153], [178618, 180237], "        if (!['assist-punish', 'projectile-defense', XENO_TRIALS_WHIFF_ID_V252, XENO_TRIALS_PRESSURE_ID_V253].includes(advancedTrainingV234)) return allowed;\n", [180282, 180594], "          this.el('advanced-cue').textContent = advancedTrainingV234 === XENO_TRIALS_PRESSURE_ID_V253\n            ? XENO_TRIALS_PRESSURE_INTERRUPTED_V253 : advancedTrainingV234 === XENO_TRIALS_WHIFF_ID_V252\n              ? XENO_TRIALS_WHIFF_INTERRUPTED_V252 : advancedTrainingV234 === 'projectile-defense'\n                ? XENO_TRIALS_PROJECTILE_DEFENSE_INTERRUPTED_V247 : XENO_TRIALS_ASSIST_PUNISH_INTERRUPTED_V246;\n", [180658, 182739], [182963, 223736], "    const transaction = settleXenoTrialsV96(this.getProgress(), result);\n", [224702, 225453], [225711, 242577]]
+  },
+  "sw.js": {
+    "9dbb2a4228242b2d0e3e4a58ea6ee734dec97d4a01317fc20fa907d26a1d1eb9": [[0, 91], "const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-xeno-trials-v253';\n", [256, 286], [1769, 77319]]
+  },
+  "xeno-trials-v96.css": {
+    "6280a3ddad0e4ae753822c6a796192bc317b7d245e875e7ec4ea65d3aff5ddc9": [[0, 64686], [64875, 70982]]
+  }
+}]);
+// END POST-PASSE-12 RECOVERY XENO_TRIALS_V254_SUCCESSORS_20261213

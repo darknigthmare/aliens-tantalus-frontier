@@ -74,7 +74,7 @@ export function verifyRoutePicker(routes, { prefixOnly = false } = {}) {
 
 // Native engine against the CPU. Only the presentation countdown is omitted.
 // No result, AI action, health, meter, position or chapter clear is injected.
-function tick(match) {
+export function tick(match) {
   if (match.phase === 'round-over') {
     if (match.phaseTime <= 0) nextXenoTrialsRoundV96(match);
     stepXenoTrialsMatchV96(match, step, {}, null);

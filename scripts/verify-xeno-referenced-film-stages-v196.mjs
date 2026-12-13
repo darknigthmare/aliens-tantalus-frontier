@@ -22,7 +22,7 @@ test('all six film settings can be selected, previewed and restored from saved t
   assert.equal(historical.length, 126);
   assert.equal(new Set(historical.map(({ id }) => id)).size, historical.length);
   assert.deepEqual(historical.slice(120), stages);
-  assert.equal(getXenoTrialsStagePageV192(catalog, { media: 'simulation' }).total, 70);
+  assert.equal(getXenoTrialsStagePageV192(catalog, { media: 'simulation' }).total, 71);
   for (const stage of stages) {
     assert.equal(stage.media, 'film', stage.id);
     assert.equal(stage.stageRevision, 196, stage.id);

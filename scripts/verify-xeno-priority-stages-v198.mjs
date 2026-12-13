@@ -18,11 +18,12 @@ test('the other five V146 P1 arena settings are selectable and persist on their 
     ['xt198-sevastopol-synthetic-line', 'game'], ['xt198-covenant-maintenance-workshop', 'film'],
     ['xt198-arcade-containment-laboratory', 'game']
   ]);
-  assert.equal(catalog.length, 131);
+  assert.equal(catalog.length, 132);
   assert.equal(new Set(catalog.map(stage => stage.id)).size, catalog.length);
-  assert.deepEqual(catalog.slice(126), stages);
+  assert.deepEqual(catalog.slice(126, 131), stages);
+  assert.deepEqual(catalog.slice(131).map(stage => stage.id), ['xt254-orsay']);
   assert.equal(getXenoTrialsStagePageV192(catalog, { media: 'film' }).total, 24);
-  assert.equal(getXenoTrialsStagePageV192(catalog, { media: 'simulation' }).total, 70);
+  assert.equal(getXenoTrialsStagePageV192(catalog, { media: 'simulation' }).total, 71);
   assert.equal(getXenoTrialsStagePageV192(catalog, { media: 'game' }).total,
     catalog.slice(0, 126).filter(stage => stage.media === 'game').length + 2);
   for (const stage of stages) {

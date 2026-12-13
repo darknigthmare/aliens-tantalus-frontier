@@ -56,7 +56,7 @@ function finish(match, options = {}) {
 }
 
 test('twenty-two routes retain eighteen objects and add four exact existing identities with sixteen authored chapters', () => {
-  assert.equal(fighters.length, 202); assert.equal(stages.length, 131);
+  assert.equal(fighters.length, 202); assert.equal(stages.length, 132);
   assert.equal(XENO_TRIALS_CAMPAIGN_V119.length, 19);
   assert.equal(XENO_TRIALS_BRANCHES_V119.filter(entry => entry.id === branch).length, 1);
   assert.equal(routes.length, 22); assert.equal(routes.reduce((sum, route) => sum + route.chapters.length, 0), 88);

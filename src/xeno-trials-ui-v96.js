@@ -1,6 +1,6 @@
 import { completeXenoTrialsModelTrainingV240, completeXenoTrialsLowDefenseTrainingV243, completeXenoTrialsAssistPunishTrainingV246,
   completeXenoTrialsProjectileDefenseTrainingV247, completeXenoTrialsWhiffTrainingV252,
-  completeXenoTrialsPressureTrainingV253 } from './xeno-trials-progress-v96.js';
+  completeXenoTrialsPressureTrainingV253, completeXenoTrialsCrossupTrainingV254 } from './xeno-trials-progress-v96.js';
 import { buildXenoTrialsCoopConfigV236 as buildXenoTrialsCoopConfigV234, renderXenoTrialsCoopFormV236 as renderXenoTrialsCoopFormV234 } from './xeno-trials-coop-ui-v236.js';
 import { saveXenoTrialsCoopCheckpointV236, loadXenoTrialsCoopCheckpointV236,
   removeXenoTrialsCoopCheckpointV236 } from './xeno-trials-coop-checkpoint-v236.js';
@@ -13,18 +13,21 @@ import { renderXenoTrialsInvestigationsBoardV236 as renderXenoTrialsInvestigatio
 import { XENO_TRIALS_ASSIST_PUNISH_INTERRUPTED_V246 } from './xeno-trials-assist-punish-training-v246.js';
 import { XENO_TRIALS_PROJECTILE_DEFENSE_INTERRUPTED_V247 } from './xeno-trials-projectile-defense-training-v247.js';
 import { XENO_TRIALS_WHIFF_ID_V252, XENO_TRIALS_WHIFF_INTERRUPTED_V252 } from './xeno-trials-whiff-punish-training-v252.js';
-import { getXenoTrialsAdvancedTrainingConfigV253 as getXenoTrialsAdvancedTrainingConfigV234,
-  XENO_TRIALS_PRESSURE_ID_V253, XENO_TRIALS_PRESSURE_INTERRUPTED_V253 } from './xeno-trials-guard-pressure-training-v253.js';
-import { renderXenoTrialsAdvancedTrainingBoardV253 as renderXenoTrialsAdvancedTrainingBoardV234,
-  readXenoTrialsAdvancedTrainingSelectionV253 as readXenoTrialsAdvancedTrainingSelectionV234 } from './xeno-trials-guard-pressure-training-ui-v253.js';
+import { XENO_TRIALS_PRESSURE_ID_V253, XENO_TRIALS_PRESSURE_INTERRUPTED_V253 } from './xeno-trials-guard-pressure-training-v253.js';
+import { getXenoTrialsAdvancedTrainingConfigV254 as getXenoTrialsAdvancedTrainingConfigV234,
+  XENO_TRIALS_CROSSUP_ID_V254, XENO_TRIALS_CROSSUP_INTERRUPTED_V254 } from './xeno-trials-crossup-defense-training-v254.js';
+import { renderXenoTrialsAdvancedTrainingBoardV254 as renderXenoTrialsAdvancedTrainingBoardV234,
+  readXenoTrialsAdvancedTrainingSelectionV254 as readXenoTrialsAdvancedTrainingSelectionV234 } from './xeno-trials-crossup-defense-training-ui-v254.js';
 import { createXenoTrialsArchiveMapV234, loadXenoTrialsArchiveMapV234, saveXenoTrialsArchiveMapV234,
   selectXenoTrialsArchiveNodeV234, claimXenoTrialsArchiveFragmentV234, renderXenoTrialsArchiveMapV234 } from './xeno-trials-archive-map-v234.js';
-import { XENO_TRIALS_CHARACTER_ROUTES_V253 as XENO_TRIALS_CHARACTER_ROUTES_V234, getXenoTrialsCharacterRouteViewV253 as getXenoTrialsCharacterRouteViewV234 } from './xeno-trials-character-routes-v253.js';
-import { resolveXenoTrialsActivityV253 as resolveXenoTrialsActivityV119 } from './xeno-trials-character-route-modes-v253.js';
+import { XENO_TRIALS_CHARACTER_ROUTES_V254 as XENO_TRIALS_CHARACTER_ROUTES_V234, getXenoTrialsCharacterRouteViewV254 as getXenoTrialsCharacterRouteViewV234 } from './xeno-trials-character-routes-v254.js';
+import { resolveXenoTrialsActivityV254 as resolveXenoTrialsActivityV119 } from './xeno-trials-character-route-modes-v254.js';
 import { renderReplayArchiveV232 } from './xeno-trials-exhibition-ui-v232.js';
 import { getXenoTrialsCouncilLeadV252, getXenoTrialsCouncilMatchV252, renderXenoTrialsCouncilV252 } from './xeno-trials-council-v252.js';
 import { readXenoTrialsRecorderV253, sampleXenoTrialsRecorderV253, sealXenoTrialsRecorderV253 } from './xeno-trials-recorder-v253.js';
 import { renderXenoTrialsRecorderV253, renderXenoTrialsTunerV253, getXenoTrialsRecorderMatchV253 } from './xeno-trials-recorder-ui-v253.js';
+import { readXenoTrialsShiftV254, getXenoTrialsShiftMatchV254, settleXenoTrialsShiftV254 } from './xeno-trials-shift-v254.js';
+import { renderXenoTrialsShiftV254, syncXenoTrialsShiftReserveV254 } from './xeno-trials-shift-ui-v254.js';
 import { renderXenoTrialsExhibitionFormV239 as renderXenoTrialsExhibitionFormV233, buildExhibitionConfigV239 as buildExhibitionConfigV233, readXenoTrialsExhibitionSelectionV239 as readXenoTrialsExhibitionSelectionV233 } from './xeno-trials-exhibition-ui-v239.js';
 import { getXenoTrialsTouchZonesV233 } from './xeno-trials-exhibition-presentation-v233.js';
 import { getXenoTrialsRelationViewV237 } from './xeno-trials-relations-v237.js';
@@ -278,6 +281,7 @@ export class XenoTrialsUiV96 {
       </details>
       <details data-xt="council" class="xt-council" data-i18n-skip hidden></details>
       <details data-xt="recorder" class="xt-council xt-recorder" data-i18n-skip hidden></details>
+      <details data-xt="shift" class="xt-council xt-shift" data-i18n-skip hidden></details>
       <label data-xt="character-route-picker" hidden>PARCOURS DU SPÉCIMEN<select data-xt="character-route-select"></select></label>
       <section data-xt="character-route-story" class="xt-briefing-v119" hidden aria-label="Parcours du spécimen"></section>
       <div data-xt="activity-board" class="xt-activity-board-v119"></div></section>
@@ -649,6 +653,13 @@ export class XenoTrialsUiV96 {
       if (!button || button.disabled || !this.el('council').open) return;
       this.councilActionV252(button.dataset, event);
     });
+    this.el('shift').addEventListener('change', event => {
+      if (event.target.matches('[data-shift-reserve]')) syncXenoTrialsShiftReserveV254(event.target);
+    });
+    this.el('shift').addEventListener('click', event => {
+      const button = event.target.closest('[data-shift-action]');
+      if (button && !button.disabled && this.el('shift').open) void this.shiftActionV254(button, event);
+    });
     this.el('recorder').addEventListener('click', event => {
       const button = event.target.closest('[data-rec-action]');
       if (button && !button.disabled && this.el('recorder').open) void this.recorderActionV253(button, event);
@@ -959,6 +970,7 @@ export class XenoTrialsUiV96 {
   }
   routeReturnLabelV253() {
     const en = currentLanguageV185() === 'en';
+    if (this.recorderMatchV253?.shift) return en ? 'RETURN TO ORSAY' : 'RETOUR AU QUART DE NUIT';
     return this.recorderMatchV253 ? (en ? 'RETURN TO RECORDER' : 'RETOUR À LA BOÎTE NOIRE')
       : (en ? 'RETURN TO THE BOARD' : 'RETOUR AU CONSEIL');
   }
@@ -969,19 +981,46 @@ export class XenoTrialsUiV96 {
     this.selectionStep = 'activities';
     this.el('result').textContent = '';
     this.render();
-    const council = this.el(this.recorderMatchV253 ? 'recorder' : 'council');
+    const shift = this.recorderMatchV253?.shift;
+    const council = this.el(shift ? 'shift' : this.recorderMatchV253 ? 'recorder' : 'council');
     council.open = true;
-    if (this.recorderMatchV253) {
+    if (this.recorderMatchV253?.choices) {
       this.recorderMatchV253.choices.forEach((value, i) => {
         const field = council.querySelector?.(`[data-rec-slot="${i}"]`);
         if (field) field.value = value;
       });
     }
-    const target = this.recorderMatchV253 && council.querySelector?.('[data-rec-slot="0"]');
+    const target = shift ? council.querySelector('[data-shift-id="' + shift.id + '"] select')
+      : this.recorderMatchV253 && council.querySelector?.('[data-rec-slot="0"]');
+    for (const [id, value] of shift?.reserves ?? []) {
+      const field = council.querySelector('[data-shift-id="' + id + '"] select');
+      if (field && [...field.options].some(o => o.value === value)) {
+        field.value = value;
+        syncXenoTrialsShiftReserveV254(field);
+      }
+    }
     (target || council.querySelector?.('summary'))?.focus();
     (target || council).scrollIntoView?.({ block: target ? 'center' : 'start' });
     this.recorderMatchV253 = null;
     return true;
+  }
+  async shiftActionV254(button, event) {
+    if (!this.active || !this.canCommit() || this.branchV119 !== CHARACTER_ROUTES || this.selectionStep !== 'activities'
+      || this.isRunning() || this.unsavedResult || this.activityV119) return false;
+    const card = button.closest('[data-shift-id]');
+    if (!card || !this.el('shift').contains(card)) return false;
+    const profile = this.state(), board = readXenoTrialsShiftV254(profile);
+    const station = board.stations.find(s => s.id === card.dataset.shiftId);
+    if (!station || board.busy) return false;
+    if (button.dataset.shiftAction === 'follow' && station.lead) return this.followRouteV253(station.lead, profile);
+    if (button.dataset.shiftAction !== 'fight' || !station.released) return false;
+    const partner = card.querySelector('[data-shift-reserve]')?.value;
+    const config = getXenoTrialsShiftMatchV254(profile, station.id, partner);
+    const reserves = board.stations.filter(s => s.released).map(s => [s.id,
+      this.el('shift').querySelector('[data-shift-id="' + s.id + '"] select')?.value]);
+    return this.launchRouteExhibitionV253(config, event, { shift: {
+      id: station.id, partner, config, reserves, owner: this.getOwnerIdV233(), won: station.won
+    } });
   }
   async recorderActionV253(button, event) {
     const panel = this.el('recorder');
@@ -1041,6 +1080,7 @@ export class XenoTrialsUiV96 {
     this.programPageV186 = 0;
     this.el('council').open = false;
     this.el('recorder').open = false;
+    this.el('shift').open = false;
     this.renderActivitiesV119(profile);
     this.el('character-route-select').focus();
     this.el('character-route-picker').scrollIntoView?.({ block: 'start' });
@@ -1128,13 +1168,16 @@ export class XenoTrialsUiV96 {
     if (!id || !this.active || this.activeAdvancedOwnerV234 !== this.getOwnerIdV233()
       || snapshot?.state !== 'complete' || !this.canCommit() || this.runtime?.getAdvancedTrainingCompletionV234()?.id !== id) return false;
     const completion = this.runtime.getAdvancedTrainingCompletionV234();
-    const transaction = id === 'model-mastery' ? completeXenoTrialsModelTrainingV240(this.getProgress(), completion)
-      : id === 'low-guard-punish' ? completeXenoTrialsLowDefenseTrainingV243(this.getProgress(), completion)
-        : id === 'assist-punish' ? completeXenoTrialsAssistPunishTrainingV246(this.getProgress(), completion)
-          : id === 'projectile-defense' ? completeXenoTrialsProjectileDefenseTrainingV247(this.getProgress(), completion)
-            : id === XENO_TRIALS_WHIFF_ID_V252 ? completeXenoTrialsWhiffTrainingV252(this.getProgress(), completion)
-              : id === XENO_TRIALS_PRESSURE_ID_V253 ? completeXenoTrialsPressureTrainingV253(this.getProgress(), completion)
-                : completeXenoTrialsAdvancedTrainingV234(this.getProgress(), id);
+    const certify = new Map([
+      ['model-mastery', completeXenoTrialsModelTrainingV240],
+      ['low-guard-punish', completeXenoTrialsLowDefenseTrainingV243],
+      ['assist-punish', completeXenoTrialsAssistPunishTrainingV246],
+      ['projectile-defense', completeXenoTrialsProjectileDefenseTrainingV247],
+      [XENO_TRIALS_WHIFF_ID_V252, completeXenoTrialsWhiffTrainingV252],
+      [XENO_TRIALS_PRESSURE_ID_V253, completeXenoTrialsPressureTrainingV253],
+      [XENO_TRIALS_CROSSUP_ID_V254, completeXenoTrialsCrossupTrainingV254]
+    ]).get(id);
+    const transaction = certify ? certify(this.getProgress(), completion) : completeXenoTrialsAdvancedTrainingV234(this.getProgress(), id);
     return transaction.applied ? this.commit(transaction, { pauseOnFailure: false }) : transaction.reason === 'already-complete';
   }
   openArchivesV234() {
@@ -1440,6 +1483,10 @@ export class XenoTrialsUiV96 {
     recorder.hidden = !route;
     if (!route) recorder.open = false;
     recorder.innerHTML = route ? renderXenoTrialsRecorderV253(state, currentLanguageV185()) : '';
+    const shift = this.el('shift');
+    shift.hidden = !route;
+    if (!route) shift.open = false;
+    shift.innerHTML = route ? renderXenoTrialsShiftV254(state, currentLanguageV185()) : '';
     let routeCount = 0;
     this.el('character-route-select').innerHTML = XENO_TRIALS_CHARACTER_ROUTES_V234.map(entry => {
       const view = route && getXenoTrialsCharacterRouteViewV234(entry.id, state.modesV119);
@@ -1955,6 +2002,8 @@ export class XenoTrialsUiV96 {
     const repeatingFork = takeoverV237 && this.takeoverContextV237 === takeoverV237 && this.runtime?.getState().paused;
     if (!config || !this.active || !this.canCommit() || this.isRunning() && !replacingPausedReplay && !repeatingFork || this.unsavedResult) return false;
     const freeV232 = Boolean(config.exhibitionV232 || config.coopV234 || replayV232);
+    const shift = this.recorderMatchV253?.shift;
+    if (shift && shift.config !== config) this.recorderMatchV253 = null;
     if (freeV232 && (this.state().pending || practiceV207)) return false;
     if (config.coopV234 || practiceV207 === XENO_TRIALS_SANDBOX_ID_V208 || takeoverV237) {
       try { if (this.ensureTournamentOwnerV233?.() === false) return false; } catch { return false; }
@@ -1977,6 +2026,13 @@ export class XenoTrialsUiV96 {
     this.selectionStep = 'combat'; this.loading = true; this.render(); this.message(config.activityV119?.branch === 'horde' || config.hordeV180 ? 'MIRE / PRÉPARATION DU SECTEUR ET DES CONTACTS…' : 'MIRE / PRÉPARATION DES DEUX SPÉCIMENS…');
     try {
     const ticket = practiceV207 || freeV232 ? null : this.state().pending;
+    const interruptedCue = advancedTrainingV234 && new Map([
+      ['assist-punish', XENO_TRIALS_ASSIST_PUNISH_INTERRUPTED_V246],
+      ['projectile-defense', XENO_TRIALS_PROJECTILE_DEFENSE_INTERRUPTED_V247],
+      [XENO_TRIALS_WHIFF_ID_V252, XENO_TRIALS_WHIFF_INTERRUPTED_V252],
+      [XENO_TRIALS_PRESSURE_ID_V253, XENO_TRIALS_PRESSURE_INTERRUPTED_V253],
+      [XENO_TRIALS_CROSSUP_ID_V254, XENO_TRIALS_CROSSUP_INTERRUPTED_V254]
+    ]).get(advancedTrainingV234);
     const runtime = createXenoTrialsRuntimeV96({ replayV232, advancedTrainingV234, coopCheckpointV236, takeoverV237,
       labOwnerV238, labBankV238, getLabOwnerV238: () => this.getOwnerIdV233(),
       getLabSequenceIssueV238: () => this.labSequenceStorageIssueV238,
@@ -2000,14 +2056,11 @@ export class XenoTrialsUiV96 {
       canUseModelTrainingV240: () => {
         const allowed = this.active && this.canCommit() && this.generation === generation
           && this.activeAdvancedOwnerV234 === this.getOwnerIdV233() && this.selectionStep === 'combat';
-        if (!['assist-punish', 'projectile-defense', XENO_TRIALS_WHIFF_ID_V252, XENO_TRIALS_PRESSURE_ID_V253].includes(advancedTrainingV234)) return allowed;
+        if (!interruptedCue) return allowed;
         const current = allowed && !this.root.ownerDocument?.hidden && this.root.ownerDocument?.hasFocus?.() !== false;
         if (!current && this.active && this.generation === generation && this.selectionStep === 'combat') {
           // A stopped workshop has no RAF left to refresh its HUD on focus return.
-          this.el('advanced-cue').textContent = advancedTrainingV234 === XENO_TRIALS_PRESSURE_ID_V253
-            ? XENO_TRIALS_PRESSURE_INTERRUPTED_V253 : advancedTrainingV234 === XENO_TRIALS_WHIFF_ID_V252
-              ? XENO_TRIALS_WHIFF_INTERRUPTED_V252 : advancedTrainingV234 === 'projectile-defense'
-                ? XENO_TRIALS_PROJECTILE_DEFENSE_INTERRUPTED_V247 : XENO_TRIALS_ASSIST_PUNISH_INTERRUPTED_V246;
+          this.el('advanced-cue').textContent = interruptedCue;
           this.el('advanced-tip').textContent = 'Relâchez les commandes puis relancez l’atelier.';
           this.el('advanced-hud').setAttribute('data-state', 'stopped');
           this.el('advanced-actions').hidden = false; this.el('advanced-save').hidden = true;
@@ -2033,6 +2086,11 @@ export class XenoTrialsUiV96 {
         if (!this.active || generation !== this.generation) return;
         if (tournamentRunV233) { this.finishTournamentV233(tournamentRunV233, result); return; }
         if (freeV232) {
+          if (shift?.config === config && !shift.won && result.winner === 'player'
+            && shift.owner === this.getOwnerIdV233() && this.canCommit()) {
+            this.finish(result);
+            return;
+          }
           if (coopOwnerV236) this.clearFinishedCoopV236(coopOwnerV236, coopSavedReplayIdV236);
           this.el('result').textContent = config.coopV234 ? `${result.winner === 'player' ? 'CONFINEMENT RÉUSSI' : 'ÉQUIPE NEUTRALISÉE'} · ${result.coopV234?.players?.length || 2} opérateurs.` : `${({player:'ÉQUIPE 1 VICTORIEUSE',opponent:'ÉQUIPE 2 VICTORIEUSE',draw:'ÉGALITÉ'})[result.winner]} · Exhibition MIRE terminée.`;
           this.render();
@@ -2558,7 +2616,22 @@ export class XenoTrialsUiV96 {
     if (!result || !this.active || !this.canCommit() || this.unsavedResult && this.unsavedResult !== result) return false;
     const firstAttempt = !this.unsavedResult;
     this.cancelResultRetry();
-    const transaction = settleXenoTrialsV96(this.getProgress(), result);
+    const shift = this.recorderMatchV253?.shift;
+    if (shift && shift.owner !== this.getOwnerIdV233()) return false;
+    // A shift receipt can be issued only once. Retry a failed write using
+    // the original receipt, without rolling back unrelated profile fields.
+    const profile = this.getProgress();
+    let transaction;
+    if (!shift) transaction = settleXenoTrialsV96(profile, result);
+    else if (shift.receipt === result && this.unsavedResult === result) {
+      const board = readXenoTrialsShiftV254(profile);
+      if (board.busy || !board.stations.find(s => s.id === shift.id)?.released) return false;
+      const shiftV254 = board.stations.filter(s => s.won || s.id === shift.id).map(s => s.id);
+      transaction = { state: { ...profile, shiftV254 }, applied: true };
+    } else {
+      transaction = settleXenoTrialsShiftV254(profile, shift.id, shift.partner, shift.config, result);
+      if (transaction.applied) shift.receipt = result;
+    }
     if (!transaction.applied) { this.message('Résultat non applicable à ce duel. Aucun gain ajouté.'); return false; }
     this.unsavedResult = result;
     this.render(); // Lock conflicting actions even when the storage commit below throws.
@@ -2574,6 +2647,13 @@ export class XenoTrialsUiV96 {
       return false;
     }
     this.unsavedResult = null; this.el('retry-save').hidden = true;
+    if (shift) {
+      shift.won = true;
+      this.el('result').textContent = currentLanguageV185() === 'en'
+        ? 'VICTORY · Wages returned to the crew.' : 'VICTOIRE · Paie restituée au quart de nuit.';
+      this.render();
+      return true;
+    }
     const outcome = { player: 'VICTOIRE', opponent: 'DÉFAITE', draw: 'ÉGALITÉ' }[result.winner];
     this.el('result').textContent = `${outcome} · Résultat sauvegardé · +${transaction.receipt.credits} crédits de simulation · +${transaction.receipt.xp} XP${transaction.receipt.modeReward?.continuing ? ' · Série en cours : préparez le passage suivant.' : ''}${transaction.receipt.modeReward?.secondary ? ' · Objectif secondaire validé.' : ''}`;
     this.render();

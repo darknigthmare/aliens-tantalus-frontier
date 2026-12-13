@@ -65,7 +65,7 @@ function finish(match, options = {}) {
 
 test('four routes reuse the admitted roster and locations, with twelve original localized chapters', () => {
   assert.equal(fighters.length, 202);
-  assert.equal(stages.length, 131);
+  assert.equal(stages.length, 132);
   assert.equal(XENO_TRIALS_CAMPAIGN_V119.length, 19);
   assert.equal(XENO_TRIALS_BRANCHES_V119.filter(entry => entry.id === branch).length, 1);
   assert.deepEqual(routes.map(route => route.id), ['big-chap', 'neomorph', 'deacon', 'specimen-six']);
