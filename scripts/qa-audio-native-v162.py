@@ -424,6 +424,15 @@ with sync_playwright() as pw:
             page.evaluate('''async path => { const response = await fetch(path);
               if (!response.ok) throw Error(path);
               await response.arrayBuffer(); }''', path)
+        # The browser can finish fetch() before Playwright has copied the
+        # last response body into Python. Let the callbacks complete before
+        # taking the snapshot. Missing or duplicate transfers still fail.
+        deadline = time.monotonic() + 10
+        pending_paths = set(expected_paths)
+        while pending_paths and time.monotonic() < deadline:
+            pending_paths.difference_update(row['path'] for row in report['audioResponses'])
+            if pending_paths:
+                page.wait_for_timeout(25)
         received = {}
         for entry in report['audioResponses']:
             received.setdefault(entry['path'], []).append(entry)

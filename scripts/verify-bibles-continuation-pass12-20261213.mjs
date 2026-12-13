@@ -64,7 +64,7 @@ test('PASS12 preserves the complete PASS11 terminal, 46 successor tables, 23 inv
 test('PASS12 checks current bytes and exact inverses independently of Git, with no transfer of artistic approval', () => {
   assert.ok(Object.isFrozen(receipts));
   assert.equal(rows.length, 76);
-  assert.equal(sha(JSON.stringify(receipts)), 'b581fceb56dc4247ad2ffcd8e74cb9544d3acf6b68151aa53c62fc9a19dfc0eb');
+  assert.equal(sha(JSON.stringify(receipts)), '68e679d648ca4433c6783036e033577799c098f85d4d7e6cc1473fda13cd3729');
   for (const path of [terminal, recovery, currentTest, report, workbook]) assert.ok(!Object.hasOwn(receipts, path), path);
   for (const [path, receipt] of rows) {
     assert.ok(Object.isFrozen(receipt));

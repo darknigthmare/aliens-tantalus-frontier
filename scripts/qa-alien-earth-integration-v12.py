@@ -431,8 +431,15 @@ def main():
                 link = page.locator('[data-act="host"]')
                 assert link.count(), "Missing real host return button"
                 link.first.click()
-                page.wait_for_url(lambda url: "/dlc/alien-earth/" not in url, timeout=15000)
-                assert "/dlc/alien-earth/" not in page.url, "Host return link did not leave DLC"
+                # This context opened the DLC directly. Wait for navigation
+                # first and give the full host its own loading budget. A
+                # completed URL change alone is insufficient on a slow build.
+                page.wait_for_url(lambda url: "/dlc/alien-earth/" not in url, wait_until="commit", timeout=15000)
+                page.wait_for_function("""() => document.readyState === 'complete'
+                    && document.visibilityState === 'visible'""", timeout=60000)
+                assert page.url.startswith(host_url) and "/dlc/alien-earth/" not in page.url, "Host return link did not leave DLC"
+                page.locator('#intro-v188').wait_for(state='detached')
+                page.locator('#title-start:visible, #title-dlc:visible, #title-alien-earth:visible').first.click(trial=True)
                 native_intact(page)
                 passed("host return link works and preserves native profiles")
             assert report["pageErrors"] == [], f"Browser page errors: {report['pageErrors']}"
