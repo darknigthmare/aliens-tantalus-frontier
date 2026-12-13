@@ -1334,6 +1334,10 @@ import { REVIEW_DECISIONS_D_BASELINE_20261206, REVIEW_DECISIONS_D_SUCCESSORS_202
 // BEGIN POST-PASSE-12 IMPORT XENO_TRIALS_V251_SUCCESSORS_20261213
 import { XENO_TRIALS_V251_BASELINE_20261213, XENO_TRIALS_V251_SUCCESSORS_20261213, reviewedXenoTrialsV251_20261213 } from './audit-dlc-avp-2004-20261125.mjs';
 // END POST-PASSE-12 IMPORT XENO_TRIALS_V251_SUCCESSORS_20261213
+// BEGIN POST-PASSE-12 IMPORT XENO_TRIALS_V251_ROUTE_LAYOUT_SUCCESSORS_20261213
+import { XENO_TRIALS_V251_ROUTE_LAYOUT_BASELINE_20261213, XENO_TRIALS_V251_ROUTE_LAYOUT_SUCCESSORS_20261213,
+  reviewedXenoTrialsRouteLayoutV251_20261213 } from './audit-dlc-avp-2004-20261125.mjs';
+// END POST-PASSE-12 IMPORT XENO_TRIALS_V251_ROUTE_LAYOUT_SUCCESSORS_20261213
 function readCurrent(path) {
   const head = readLive(path);
   const bytes = Object.hasOwn(biblesPublishedRecovery, path) ? publishedBeforeBibles(path, head)
@@ -3588,3 +3592,28 @@ test('post-passe-12 tail link XENO_TRIALS_V251_SUCCESSORS_20261213 recovers the 
   assert.equal(verifyLatest().successors, verifiedPaths.length);
 });
 // END POST-PASSE-12 TEST XENO_TRIALS_V251_SUCCESSORS_20261213
+// BEGIN POST-PASSE-12 TEST XENO_TRIALS_V251_ROUTE_LAYOUT_SUCCESSORS_20261213
+test('post-passe-12 tail link XENO_TRIALS_V251_ROUTE_LAYOUT_SUCCESSORS_20261213 retains the V251 route layout predecessor', () => {
+  assert.equal(XENO_TRIALS_V251_ROUTE_LAYOUT_BASELINE_20261213, 'f87fc89bdb45945fa8b688f5d234a7dcf0ab91c5');
+  const declarations = readHead(audit).toString(), previousLink = '// END POST-PASSE-12 LINK XENO_TRIALS_V251_SUCCESSORS_20261213';
+  assert.equal(sha(declarations.slice(0, declarations.indexOf(previousLink) + previousLink.length)),
+    'bfff80d818dd7b846d2bb4566eaff4cc592803ee438db75960c3d40587915399', 'Historical host declarations through V251');
+  const inverse = readHead('scripts/post-passe12-recovery-20261205.mjs').toString();
+  assert.equal(sha(inverse.slice(0, inverse.indexOf('// BEGIN POST-PASSE-12 RECOVERY XENO_TRIALS_V251_ROUTE_LAYOUT_SUCCESSORS_20261213'))),
+    '56b8d322984c1d295dd4f926f6ef4be8344bfa02a5f14c36b71279940c6d941e', 'Historical inverse edits through V251');
+  const path = 'xeno-trials-v96.css', live = readHead(path);
+  assert.deepEqual(Object.keys(XENO_TRIALS_V251_ROUTE_LAYOUT_SUCCESSORS_20261213), [path]);
+  const { previousSha256, currentSha256 } = XENO_TRIALS_V251_ROUTE_LAYOUT_SUCCESSORS_20261213[path];
+  assert.equal(previousSha256, XENO_TRIALS_V250_PORT_SUCCESSORS_20261206[path].currentSha256);
+  assert.equal(reviewedXenoTrialsRouteLayoutV251_20261213(path, previousSha256), currentSha256);
+  assert.equal(sha(readBeforePostPasse12Links20261205(path, previousSha256)), previousSha256);
+  assert.equal(advancePostPasse12After20261205(path, previousSha256), sha(live));
+  for (const wrong of [currentSha256, '0'.repeat(64), undefined])
+    assert.throws(() => reviewedXenoTrialsRouteLayoutV251_20261213(path, wrong), /Broken Xeno Trials route layout/);
+  const edited = Buffer.from(live);
+  edited[edited.length - 1] ^= 1;
+  assert.throws(() => stripPostPasse12Links20261205(path, edited, previousSha256), /Unreviewed/);
+  assert.throws(() => verifyLatest(candidate => candidate === path ? edited : readHead(candidate)), /Unreviewed/);
+  assert.equal(verifyLatest().successors, verifiedPaths.length);
+});
+// END POST-PASSE-12 TEST XENO_TRIALS_V251_ROUTE_LAYOUT_SUCCESSORS_20261213
