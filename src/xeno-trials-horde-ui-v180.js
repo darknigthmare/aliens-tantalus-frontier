@@ -3,6 +3,7 @@ import { getXenoTrialsHordeBossViewV186 } from './xeno-trials-horde-bosses-v186.
 import { getXenoTrialsReinforcementV201 } from './xeno-trials-reinforcements-v201.js';
 import { getXenoTrialsHordeGateCueV213, getXenoTrialsHordeMinigameV213 } from './xeno-trials-horde-minigames-v213.js';
 import { getXenoTrialsHordeRelayV252, getXenoTrialsHordeRelayLabelV252 } from './xeno-trials-horde-relay-v252.js';
+import { getXenoTrialsHordePurgeV253, getXenoTrialsPurgeNoticeV253 } from './xeno-trials-horde-purge-v253.js';
 import { currentLanguageV185 } from './i18n-v185.js';
 
 /** Read-only terminal views. Counters come from the horde snapshot, never from
@@ -19,12 +20,15 @@ export function getXenoTrialsHordeBriefingV180(activity) {
   const relay = currentLanguageV185() === 'en'
     ? 'Guard on a lit pad as the next wave enters to refill stamina and reset your special cooldown.'
     : 'Maintenez la garde sur une dalle allumée à l’arrivée de la vague suivante pour récupérer toute votre endurance et réarmer votre spéciale.';
+  const purge = currentLanguageV185() === 'en'
+    ? 'On the final wave, leave the vents to avoid losing up to 12 stamina. Crouch on a valve to exhaust the troops.'
+    : 'À la vague finale, évitez les grilles de purge pour préserver jusqu’à 12 points d’endurance. Accroupissez-vous sur une vanne pour épuiser les troupes.';
   return Object.freeze({ waves, total, minimum, maximum, simultaneous,
     waveLabel: waves ? `${waves} VAGUES` : 'VAGUES MULTIPLES',
     populationLabel: total ? `${total} CONTACTS` : 'RENFORTS MULTIPLES',
     healthLabel: minimum && maximum ? `${minimum}–${maximum} PV` : 'FAIBLE RÉSISTANCE',
     pressureLabel: simultaneous ? `${simultaneous} CONTACTS SIMULTANÉS MAX.` : 'ATTAQUES SIMULTANÉES',
-    orders: minigame ? `${minigame.orders} · ${relay}`
+    orders: minigame ? `${minigame.orders} · ${relay} · ${purge}`
       : 'Éliminez tous les contacts de chaque vague. Les renforts entrent pendant le combat ; gardez une voie de repli et surveillez vos deux flancs.' });
 }
 
@@ -52,12 +56,14 @@ export function getXenoTrialsHordeViewV180(snapshot) {
   // Keep the live region stable while stepping on and off the pad.
   const relayCue = relay && relay.phase !== 'armed' && relay.phase !== 'open'
     ? ` · ${getXenoTrialsHordeRelayLabelV252(relay, currentLanguageV185())}` : '';
+  const purge = getXenoTrialsHordePurgeV253(snapshot);
+  const purgeCue = purge ? ` · ${getXenoTrialsPurgeNoticeV253(purge, currentLanguageV185())}` : '';
   return Object.freeze({ wave, waveCount, alive, remaining, kills, total, boss, bossPhase, reinforcement,
     totalRemaining: count(state.totalRemaining), concurrent: count(state.concurrent),
     maxConcurrent: count(state.maxConcurrent), phase,
     waveLabel: `VAGUE ${wave} / ${waveCount}`,
     // Live-region ownership stays at phase/wave granularity. Rapid kills and
     // arrivals update ordinary text, without flooding a screen reader.
-    announcement: `${phase}. Vague ${waveNumber} sur ${waveCount}.${gate ? ` ${gate}.` : ''}${bossPhase ? ` ${bossPhase}.` : ''}${relayCue}`,
+    announcement: `${phase}. Vague ${waveNumber} sur ${waveCount}.${gate ? ` ${gate}.` : ''}${bossPhase ? ` ${bossPhase}.` : ''}${relayCue}${purgeCue}`,
     status: `${phase} · Vague ${wave}/${waveCount} · ${alive} contacts actifs · ${remaining} renforts · ${kills}/${total} neutralisés` });
 }

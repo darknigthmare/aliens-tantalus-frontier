@@ -1514,3 +1514,25 @@ html.xt-fullscreen-v119 #xeno-trials-v96[data-xt-step="combat"] {
     --xt-bezel: clamp(16px, 2.7vw, 25px);
   }
 }
+
+/* Long edition names share their row with health only on a wide panel. */
+#xeno-trials-v96[data-xt-step="combat"] .xt-vitals > strong[data-xt-name-size="medium"] {
+  font-size: clamp(10px, 2cqw, 24px);
+}
+#xeno-trials-v96[data-xt-step="combat"] .xt-vitals > strong[data-xt-name-size="long"] {
+  font-size: clamp(10px, 1.69cqw, 22px);
+  letter-spacing: -.018em;
+}
+@container (max-width: 1020px) {
+  #xeno-trials-v96[data-xt-step="combat"] .xt-match-hud .xt-vitals > strong[data-xt-name-size] {
+    grid-column: 1 / -1;
+    font-size: clamp(10px, 2.35cqw, 22px);
+    line-height: 1.05;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    -webkit-line-clamp: 2;
+  }
+  #xeno-trials-v96[data-xt-step="combat"] .xt-match-hud .xt-vitals > [data-xt$="-hp-value"] { grid-row: 1; }
+  #xeno-trials-v96[data-xt-step="combat"] .xt-match-hud .xt-vitals-player > .xt-side { grid-column: 1; }
+  #xeno-trials-v96[data-xt-step="combat"] .xt-match-hud .xt-vitals-opponent > .xt-side { grid-column: 2; }
+}
