@@ -143,38 +143,40 @@ function meter(n,total) {
 
 export function renderCompletionV257(data) {
   const {modelCount:n,routes:r,stage:s,horde:h,previousHorde:p,painted:a,defense:ai,audio,vfx,bible} = data;
+  const from = 'V'+data.comparison, to = 'V'+data.revision, title = esc(data.name ?? 'Écho');
+  const hasGuide = s.atStart != null;
   const readout = (label,x,y,unit) => `<article><small>${esc(label)}</small><div><strong>${x}</strong> / ${y}</div>${meter(x,y)}<p>${esc(unit)}</p></article>`;
   const table = (cols,rows) => `<div class="scroll"><table><thead><tr>${cols.map(k=>'<th scope="col">'+esc(k)+'</th>').join('')}</tr></thead>
     <tbody>${rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`;
   const kpi = (title,...facts) => `<section><h3>${esc(title)}</h3>${facts.map(s=>'<p>'+esc(s)+'</p>').join('')}</section>`;
   return `<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
-<title>Écho · Avancement de Xeno Trials V257</title>
+<title>${title} · Avancement de Xeno Trials ${to}</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#ddebe7;background:#081211;font:16px/1.48 system-ui}main{max-width:1280px;margin:auto;padding:clamp(14px,4vw,48px)}header,nav,.tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px}header{justify-content:space-between;border-bottom:1px solid #39504b;padding-bottom:12px}small,header,summary,output{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;color:#e6be83}h1{font-size:clamp(40px,6vw,75px);line-height:1;letter-spacing:-.055em;margin:36px 0 16px}h1 b{color:#9edec5}h2{font-size:clamp(23px,3vw,31px);letter-spacing:-.035em;margin:36px 0 8px}h3{margin:0 0 8px;color:#dbeee7;font-size:19px}p{color:#aec3bd;margin:6px 0 12px;max-width:82ch}nav{margin:22px 0}a{color:#a6e1ca;padding:6px 0;margin-right:14px;text-underline-offset:5px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}section,article,details{background:#12211f;border:1px solid #2e4740;padding:18px;min-width:0}article{color:#9eb1ae}strong{font:600 40px/1.4 ui-monospace,monospace;color:#e7f6ee}article p,section p{font-size:14px;margin:8px 0 0}.meter{display:flex;gap:10px;align-items:center;min-width:120px;font:600 13px monospace;color:#a7ebd1;white-space:nowrap}
 progress{width:100%;height:8px;accent-color:#83dfb8;border:0;background:#2b463e}progress::-webkit-progress-bar{background:#2b463e}progress::-webkit-progress-value{background:#83dfb8}.scroll{overflow:auto;margin:14px 0}table{width:100%;text-align:left;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:10px 14px;border-bottom:1px solid #253c36}th{background:#1b312b;color:#a3d6c3}tr:nth-child(even){background:#0c1b18}tr:hover{background:#233930}td:first-child{font-weight:600}input,select{font:inherit;color:inherit;max-width:100%;padding:10px 12px;background:#142923;border:1px solid #507361}input{flex:1;min-width:min(180px,100%)}:focus-visible{outline:2px solid #ffe1a4;outline-offset:3px}output{margin-left:auto}details{padding:12px 16px;margin-bottom:5px}summary{cursor:pointer;text-transform:none;letter-spacing:.01em;font:600 15px/1.4 system-ui}summary span{color:#abddca;margin-right:12px}summary em{font:500 13px monospace;color:#dabd90;margin-left:12px}details p{margin:12px 0 3px}.tools{margin:16px 0}.list{max-height:62vh;overflow:auto}.list thead{position:sticky;top:0}.list td:nth-child(2){min-width:175px}footer{margin:28px 0 0;color:#96ada6;font:13px monospace}code{overflow-wrap:anywhere}.good{color:#a6ddc6}.gap{color:#f5c995}header,h1,summary,section{overflow-wrap:anywhere}
 .tools label{display:flex;gap:8px;align-items:center}.tools input[type=checkbox]{min-width:0;width:18px;flex:none;accent-color:#8ae6c0}p[data-change]{border-left:3px solid #82dbb2;padding-left:12px;color:#e4f7eb}
 </style><main>
-<header><span>ARBITER &nbsp; / &nbsp; Production</span><span>V256 → V257 &nbsp; / &nbsp; 14.12.2026</span></header>
-<h1>Xeno Trials <b>Écho</b></h1>
+<header><span>ARBITER &nbsp; / &nbsp; Production</span><span>${from} → ${to} &nbsp; / &nbsp; 14.12.2026</span></header>
+<h1>Xeno Trials <b>${title}</b></h1>
 <p>Couverture relevée dans les catalogues du jeu. Les pourcentages portent sur des objectifs différents et ne sont pas additionnés. La progression d’une sauvegarde reste indépendante.</p>
 <nav><a href="#families">Parcours</a><a href="#systems">Combat et son</a><a href="#models">Fiches par modèle</a><a href="#stages">Arènes</a><a href="#bible">Bible et extensions</a></nav>
 <div class="grid">
-${readout('Parcours individuels',r.total,n,'+'+(r.total-r.previous)+' depuis la V256 · '+r.missing+' à écrire')}
+${readout('Parcours individuels',r.total,n,'+'+(r.total-r.previous)+' depuis la '+from+' · '+r.missing+' à écrire')}
 ${readout('Avec dessin dédié',a.models,n,'Au moins une cellule dans le registre V240–V254')}
 ${readout('Les trois poses',a.completeSet,n,'Sélection, entrée et victoire dans ce même registre')}
-${readout('Arènes en parcours',s.inRoutes,s.total,'Lieux employés par au moins un chapitre individuel')}
+${readout('Arènes en parcours',s.inRoutes,s.total,hasGuide?'+'+s.newInRoutes+' depuis la '+from+' · '+s.atStart+' dès le départ':'Lieux employés par au moins un chapitre individuel')}
 </div>
 <h2 id="families">Parcours par famille</h2><p>${r.chapters} chapitres disponibles. Les ${r.newChapters} ajouts utilisent ${r.newStages} arènes et ${r.newOpponents} adversaires distincts.</p>
-${table(['Famille','Modèles','V256','V257','Gain','Restants','Couverture'], data.breakdown.map(t=>[t.label,t.total,t.previous,t.routes,'+'+(t.routes-t.previous),t.missing,meter(t.routes,t.total)]))}
+${table(['Famille','Modèles',from,to,'Gain','Restants','Couverture'], data.breakdown.map(t=>[t.label,t.total,t.previous,t.routes,'+'+(t.routes-t.previous),t.missing,meter(t.routes,t.total)]))}
 <h2 id="systems">Le combat en chiffres</h2>
 <div class="grid">
-${kpi('Horde',h.protocols+' protocoles et '+h.waves+' vagues, dont '+h.bosses+' protocoles à boss final.', '+'+(h.waves-p.waves)+' vagues et '+(h.contacts-p.contacts)+' adversaires. Jusqu’à '+h.peak+' simultanés. Hors missions Arbiter.')}
-${kpi('Défense CPU',ai.receivers+' défenseurs admissibles et '+ai.eligiblePairs+' couples attaquant–défenseur pour la nouvelle rupture au sol.', 'La portée, la difficulté, le moment et les ressources conditionnent chaque réponse.')}
-${kpi('Interface',data.hud.bilingualNames+' noms de HUD résolus en français et en anglais, sur '+n+'.','Le récepteur Écho regroupe quatre canaux. Chaque dossier peut progresser indépendamment.')}
+${kpi('Horde',h.protocols+' protocoles et '+h.waves+' vagues, dont '+h.bosses+' protocoles à boss final.', (h.waves===p.waves?h.contacts+' adversaires au total. ':'+'+(h.waves-p.waves)+' vagues et '+(h.contacts-p.contacts)+' adversaires. ')+'Jusqu’à '+h.peak+' simultanés. Hors missions Arbiter.')}
+${kpi('Défense CPU',ai.receivers+' défenseurs admissibles et '+ai.eligiblePairs+' couples attaquant–défenseur pour la rupture au sol.', 'La portée, la difficulté, le moment et les ressources conditionnent chaque réponse.')}
+${kpi('Interface',data.hud.bilingualNames+' noms de HUD résolus en français et en anglais, sur '+n+'.',hasGuide?'Manifeste regroupe douze dossiers et indique le prochain chapitre jouable par lieu.':'Le récepteur Écho regroupe quatre canaux. Chaque dossier peut progresser indépendamment.')}
 ${kpi('Sprites de combat',vfx.cells+' cellules d’impact, '+vfx.kinds.length+' familles et '+vfx.phases+' phases par effet.','Effets originaux animés, hors des dessins de personnages.')}
 ${kpi('Dessins par modèle',a.drawings+' dessins sur '+a.sheets+' planches V240–V254. '+a.byKind.select+' sélections, '+a.byKind.intro+' entrées, '+a.byKind.victory+' victoires.','Une pose dédiée ne garantit pas une séquence complète. Les autres registres et les animations articulées sont exclus de ce compteur.')}
-${kpi('Effets sonores',audio.accents.length+' signaux traités dont 14 nouveaux et deux révisés. '+audio.waveforms+' formes d’onde distinctes dans cette banque.',audio.styled+' modèles associés aux '+audio.styles+' styles de coups. Les timbres sont partagés.')}
+${kpi('Effets sonores',audio.accents.length+' signaux traités dont 14 ajoutés et deux révisés dans Écho. '+audio.waveforms+' formes d’onde distinctes dans cette banque.',audio.styled+' modèles associés aux '+audio.styles+' styles de coups. Les timbres sont partagés.')}
 ${kpi('Musique',audio.themes+' thèmes et '+audio.arrangements+' arrangements différents pour '+s.total+' arènes.','Le décompte compare les huit mesures à leur intensité maximale.')}
 ${kpi('Décors',s.profiled+' arènes dotées d’un profil de scène, de profondeur ou d’une séquence dédiée. '+s.additional+' renforcées dans Écho.','Plusieurs couches sur une même arène comptent une fois. La richesse visuelle varie selon le décor.')}
 </div>
@@ -184,15 +186,17 @@ ${kpi('Décors',s.profiled+' arènes dotées d’un profil de scène, de profond
 <div class="list">${table(['Modèle','Famille','Parcours','Dessins','Sélection','Entrée','Victoire'],data.cast.map(f=>[
   esc(f.label)+'<br><code>'+esc(f.id)+'</code>',families[f.family],f.route?f.previous?'Existant':'Nouveau parcours':'Sans parcours',f.drawings,
   ...series.map(k=>f.kinds.includes(k)?'<span class="good">Oui</span>':'<span class="gap">—</span>')]))}</div></div>
-<div data-catalog><h2 id="stages">Arènes</h2><p>Les identifiants V180 à V257 désignent les systèmes qui contribuent à la scène. La colonne des chapitres compte les emplois dans les parcours individuels.</p>
-<div class="tools"><input type="search" placeholder="Arène ou thème" aria-label="Rechercher une arène"><select aria-label="Système"><option value="">Tous les systèmes</option>${['V180','V190','V192','V254','V257'].map(id=>'<option>'+id+'</option>').join('')}</select><output></output></div>
-<div class="list">${table(['Arène','Systèmes','Thème','Chapitres'],data.arenas.map(row=>[esc(row.label),esc(row.sources.join(' / ')),esc(row.theme),row.chapters]))}</div></div>
+<div data-catalog><h2 id="stages">Arènes</h2><p>Les identifiants V180 à V257 désignent les systèmes qui contribuent à la scène. La colonne des chapitres compte les emplois dans les parcours individuels.${hasGuide?' Le guide propose le plus petit numéro de chapitre pour chaque lieu. Les '+s.atStart+' destinations du chapitre 1 sont accessibles dès le départ. Les titres peuvent dévoiler la suite des parcours.':''}</p>
+<div class="tools"><input type="search" placeholder="Arène ou thème" aria-label="Rechercher une arène"><select aria-label="Système"><option value="">Tous les systèmes</option>${['V180','V190','V192','V254','V257'].map(id=>'<option>'+id+'</option>').join('')}</select>${hasGuide?'<label><input type="checkbox" data-revised> Nouvelles en parcours</label>':''}<output></output></div>
+<div class="list">${table(['Arène','Systèmes','Thème','Chapitres',...(hasGuide?['Accès le plus tôt']:[])],data.arenas.map(row=>[
+  esc(row.label)+(row.newInRoutes?'<br><b data-change>Ajout '+to+'</b>':''),esc(row.sources.join(' / ')),esc(row.theme),row.chapters,
+  ...(hasGuide?[row.first?esc(row.first.fighter)+'<br>'+row.first.position+' · '+esc(row.first.title):'—']:[])]))}</div></div>
 <div data-catalog><h2 id="bible">Bible et deux extensions</h2>
-<p>État historique du registre V${bible.revision}. Les ${bible.requirements.length} exigences conservent leur statut de référence. Les compteurs ci-dessus montrent le contenu actuel. La V257 touche ${bible.touched} exigences. Ce nombre indique où le jeu a changé. Il ne mesure pas le nombre de chantiers terminés.</p>
-${table(['Priorité','Total','Évolutions V257','Non commencés','En cours','Quasi finis','Bloqués','Vérifiés'],bible.priorities.map(row=>[row.priority,row.total,row.touched,row.nonCommencé,row.enCours,row.quasiFini,row.bloqué,row.vérifié]))}
-<div class="tools"><input type="search" placeholder="Exigence ou section" aria-label="Rechercher une exigence"><select aria-label="Priorité"><option value="">Toutes les priorités</option>${bible.priorities.map(p=>'<option>'+p.priority+'</option>').join('')}</select><select aria-label="État historique"><option value="">Tous les états</option>${Object.values(flags).map(label=>'<option>'+label+'</option>').join('')}</select><label><input type="checkbox" data-revised> Avec évolution V257</label><output></output></div>
-${bible.requirements.map(r=>'<details><summary><span>'+r.priority+'</span>'+esc(r.title)+'<em>'+esc(r.label)+'</em></summary>'+(r.change?'<p data-change><b>V257</b> · '+esc(r.change)+'</p>':'')+'<p>'+esc(r.acceptance)+'</p><code>'+esc(r.id)+' · '+esc(r.sourceSections.join(' / '))+'</code></details>').join('')}</div>
-<footer>Source · <code>node scripts/xeno-trials-completion-v257.mjs --html</code></footer>
+<p>État historique du registre V${bible.revision}. Les ${bible.requirements.length} exigences conservent leur statut de référence. Les compteurs ci-dessus montrent le contenu actuel. La ${to} touche ${bible.touched} exigences. Ce nombre indique où le jeu a changé. Il ne mesure pas le nombre de chantiers terminés.</p>
+${table(['Priorité','Total','Évolutions '+to,'Non commencés','En cours','Quasi finis','Bloqués','Vérifiés'],bible.priorities.map(row=>[row.priority,row.total,row.touched,row.nonCommencé,row.enCours,row.quasiFini,row.bloqué,row.vérifié]))}
+<div class="tools"><input type="search" placeholder="Exigence ou section" aria-label="Rechercher une exigence"><select aria-label="Priorité"><option value="">Toutes les priorités</option>${bible.priorities.map(p=>'<option>'+p.priority+'</option>').join('')}</select><select aria-label="État historique"><option value="">Tous les états</option>${Object.values(flags).map(label=>'<option>'+label+'</option>').join('')}</select><label><input type="checkbox" data-revised> Avec évolution ${to}</label><output></output></div>
+${bible.requirements.map(r=>'<details><summary><span>'+r.priority+'</span>'+esc(r.title)+'<em>'+esc(r.label)+'</em></summary>'+(r.change?'<p data-change><b>'+to+'</b> · '+esc(r.change)+'</p>':'')+'<p>'+esc(r.acceptance)+'</p><code>'+esc(r.id)+' · '+esc(r.sourceSections.join(' / '))+'</code></details>').join('')}</div>
+<footer>Source · <code>node scripts/xeno-trials-completion-v${data.revision}.mjs --html</code></footer>
 </main>
 <script>
 const folded = value => value.toLocaleLowerCase('fr').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');

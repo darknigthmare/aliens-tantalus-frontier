@@ -21,13 +21,14 @@ import { renderXenoTrialsAdvancedTrainingBoardV255 as renderXenoTrialsAdvancedTr
   readXenoTrialsAdvancedTrainingSelectionV255 as readXenoTrialsAdvancedTrainingSelectionV234 } from './xeno-trials-defense-read-training-ui-v255.js';
 import { createXenoTrialsArchiveMapV234, loadXenoTrialsArchiveMapV234, saveXenoTrialsArchiveMapV234,
   selectXenoTrialsArchiveNodeV234, claimXenoTrialsArchiveFragmentV234, renderXenoTrialsArchiveMapV234 } from './xeno-trials-archive-map-v234.js';
-import { XENO_TRIALS_CHARACTER_ROUTES_V257 as XENO_TRIALS_CHARACTER_ROUTES_V234, getXenoTrialsCharacterRouteViewV257 as getXenoTrialsCharacterRouteViewV234 } from './xeno-trials-character-routes-v257.js';
-import { resolveXenoTrialsActivityV257 as resolveXenoTrialsActivityV119 } from './xeno-trials-character-route-modes-v257.js';
+import { XENO_TRIALS_CHARACTER_ROUTES_V258 as XENO_TRIALS_CHARACTER_ROUTES_V234, getXenoTrialsCharacterRouteViewV258 as getXenoTrialsCharacterRouteViewV234 } from './xeno-trials-character-routes-v258.js';
+import { resolveXenoTrialsActivityV258 as resolveXenoTrialsActivityV119 } from './xeno-trials-character-route-modes-v258.js';
 import { renderReplayArchiveV232 } from './xeno-trials-exhibition-ui-v232.js';
 import { getXenoTrialsCouncilLeadV252, getXenoTrialsCouncilMatchV252, renderXenoTrialsCouncilV252 } from './xeno-trials-council-v252.js';
 import { readXenoTrialsRecorderV253, sampleXenoTrialsRecorderV253, sealXenoTrialsRecorderV253 } from './xeno-trials-recorder-v253.js';
 import { renderXenoTrialsRecorderV253, renderXenoTrialsTunerV253, getXenoTrialsRecorderMatchV253 } from './xeno-trials-recorder-ui-v253.js';
 import { readXenoTrialsShiftV254, getXenoTrialsShiftMatchV254, settleXenoTrialsShiftV254 } from './xeno-trials-shift-v254.js';
+import { renderXenoTrialsManifestV258, followXenoTrialsManifestV258 } from './xeno-trials-manifest-ui-v258.js';
 import { renderXenoTrialsEchoV257, followXenoTrialsEchoV257 } from './xeno-trials-echo-ui-v257.js';
 import { renderXenoTrialsEvidenceV256, followXenoTrialsEvidenceV256 } from './xeno-trials-evidence-ui-v256.js';
 import { renderXenoTrialsShiftV254, syncXenoTrialsShiftReserveV254 } from './xeno-trials-shift-ui-v254.js';
@@ -286,6 +287,7 @@ export class XenoTrialsUiV96 {
           : specimen.kind === 'event' ? `<button type="button" class="button" data-xt-research-lab="${specimen.id}">OBJECTIF DE LABORATOIRE</button>`
             : '<small>MODÈLE À VALIDER</small>'}</article>`).join('')}</div>
       </details>
+      <details data-xt="manifest" class="xt-council xt-manifest" data-i18n-skip hidden></details>
       <details data-xt="echo" class="xt-council xt-echo" data-i18n-skip hidden></details>
       <details data-xt="council" class="xt-council" data-i18n-skip hidden></details>
       <details data-xt="recorder" class="xt-council xt-recorder" data-i18n-skip hidden></details>
@@ -667,6 +669,9 @@ export class XenoTrialsUiV96 {
       const button = event.target.closest('[data-xt-council-follow], [data-xt-council-play]');
       if (!button || button.disabled || !this.el('council').open) return;
       this.councilActionV252(button.dataset, event);
+    });
+    this.el('manifest').addEventListener('click', event => {
+      followXenoTrialsManifestV258(this, event.target.closest('[data-manifest-route],[data-manifest-site]'));
     });
     this.el('echo').addEventListener('click', event => {
       followXenoTrialsEchoV257(this, event.target.closest('[data-echo-route],[data-echo-key]'), currentLanguageV185());
@@ -1126,6 +1131,7 @@ export class XenoTrialsUiV96 {
   followRouteV253(id, profile) {
     this.characterRouteV232 = id;
     this.programPageV186 = 0;
+    if (this.el('manifest')?.open) this.el('manifest').open = false;
     if (this.el('echo')?.open) this.el('echo').open = false;
     this.el('council').open = false;
     this.el('recorder').open = false;
@@ -1545,13 +1551,20 @@ export class XenoTrialsUiV96 {
     shift.hidden = !route;
     if (!route) shift.open = false;
     shift.innerHTML = route ? renderXenoTrialsShiftV254(state, currentLanguageV185()) : '';
+    const routeViews = [];
     let routeCount = 0;
     this.el('character-route-select').innerHTML = XENO_TRIALS_CHARACTER_ROUTES_V234.map(entry => {
       const view = route && getXenoTrialsCharacterRouteViewV234(entry.id, state.modesV119);
+      if (view) routeViews.push(view);
       if (view?.completed) routeCount++;
       const mark = view ? ` · ${view.clearedCount}/${entry.chapters.length}` : '';
       return `<option value="${entry.id}">${escapeHtml(routeTextV231(entry, 'label', currentLanguageV185()))}${mark}</option>`;
     }).join('');
+    const manifest = this.el('manifest');
+    manifest.hidden = !route;
+    if (!route) manifest.open = false;
+    manifest.innerHTML = route ? renderXenoTrialsManifestV258(state, currentLanguageV185(), route.id, routeViews,
+      stage => stagePreviewImageV192(stage, '', this.usesLocalMenuMediaV222())) : '';
     this.el('character-route-select').value = this.characterRouteV232;
     const story = this.el('character-route-story');
     story.hidden = !route;

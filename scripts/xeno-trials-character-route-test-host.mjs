@@ -130,7 +130,7 @@ export function verifyNativeRoute(route, view, key, { replayFinale = false, ligh
     assert.equal(verdict?.winner, 'player', chapter.id);
     assert.equal(verdict.wins.player, 2);
     if (chapter.rules.noSpecial) assert.equal(verdict.playerStats.specials, 0);
-    assert.equal(settle(saved, { ...verdict, stageId: 'hive-vault' }).applied, false);
+    assert.equal(settle(saved, { ...verdict, stageId: verdict.stageId === 'hive-vault' ? 'reactor-ring' : 'hive-vault' }).applied, false);
     const paid = settle(saved, verdict);
     assert.ok(paid.applied);
     assert.equal(paid.receipt.modeReward.bonus, chapter.reward);

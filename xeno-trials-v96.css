@@ -798,3 +798,56 @@
   #xeno-trials-v96 .xt-echo-scope { width:min(100%,240px); box-sizing:border-box; margin:auto; }
   #xeno-trials-v96 .xt-echo-band h4 { min-height:0; }
 }
+
+/* ARBITER · Shuttle manifest and stamped destinations */
+#xeno-trials-v96 .xt-manifest { background:#0b171d; border-color:#4b6571; color:#c5d9db; }
+#xeno-trials-v96 .xt-manifest summary { background:linear-gradient(95deg,#17303e,#13222c); color:#ade2eb; }
+#xeno-trials-v96 .xt-manifest-lead,
+#xeno-trials-v96 .xt-manifest-sites {
+  display:grid; align-items:center; grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(145px,22%);
+  gap:16px; padding:18px 20px; background:#122731; overflow-wrap:anywhere;
+}
+#xeno-trials-v96 .xt-manifest-lead { grid-template-columns: minmax(0,24%) minmax(0,1fr) minmax(145px,22%); }
+#xeno-trials-v96 .xt-manifest-lead:not(:has(.xt-manifest-image)) { grid-template-columns:minmax(0,1fr) minmax(145px,22%); }
+#xeno-trials-v96 .xt-manifest-image { position:relative; border:1px solid #416574; overflow:hidden; aspect-ratio: 2.3; background:#061219; }
+#xeno-trials-v96 .xt-manifest-image > :is(img,svg,.xt-local-preview-v222) { display:block; width:100%; height:100%; object-fit:cover; }
+#xeno-trials-v96 .xt-manifest-image::after {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:repeating-linear-gradient(transparent 0 3px,#07161c45 3px 4px);
+  box-shadow:inset 0 0 18px #061219aa;
+}
+#xeno-trials-v96 .xt-manifest h3 { font:700 clamp(23px,2.1vw,34px)/1.15 system-ui; margin:5px 0 8px; color:#f5f0df; letter-spacing:-.025em; }
+#xeno-trials-v96 .xt-manifest-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:#344a55; border-block:1px solid #344a55; }
+#xeno-trials-v96 .xt-manifest-grid section { background:#09161c; padding:14px; min-width:0; overflow-wrap:anywhere; }
+#xeno-trials-v96 .xt-manifest-grid h4 { margin:0 0 12px; color:#d9ecf4; font:650 16px/1.35 system-ui; }
+#xeno-trials-v96 .xt-manifest-grid h4 span { margin-right:5px; }
+#xeno-trials-v96 .xt-manifest-grid p { margin-top:12px; color:#f1dcb1; }
+#xeno-trials-v96 .xt-manifest button {
+  margin:0; border:1px solid #587481; border-radius:2px; text-align:left; font:700 13px/1.3 system-ui;
+  background:#132831; color:#e2f3f5; overflow-wrap:anywhere; cursor:pointer;
+}
+#xeno-trials-v96 .xt-manifest-grid button {
+  margin-top:5px; display:grid; width:100%; grid-template-columns:minmax(0,1fr) auto;
+  gap:3px 7px; border-color:#294853;
+}
+#xeno-trials-v96 .xt-manifest-grid small { grid-column:1/-1; font:400 12px/1.4 system-ui; color:#abced9; }
+#xeno-trials-v96 .xt-manifest-grid button b { color:#91e4c2; font:600 12px/1.45 monospace; }
+#xeno-trials-v96 .xt-manifest-lead button { background:#f3c883; color:#182026; border-color:#f8d39b; }
+#xeno-trials-v96 .xt-manifest button:is([aria-current],:focus-visible,:hover:not(:disabled)) { color:#ffda9d; background:#362b1c; border-color:#dda85b; }
+#xeno-trials-v96 .xt-manifest button:disabled { opacity:.6; cursor:default; }
+#xeno-trials-v96 .xt-manifest-sites strong { display:block; font:650 19px/1.4 system-ui; color:#d4eff0; }
+#xeno-trials-v96 .xt-manifest-sites progress { display:block; width:100%; height:6px; margin:7px 0; accent-color:#8ae1c1; }
+#xeno-trials-v96 .xt-manifest-sites label { display:block; color:#cbe4ed; min-width:0; font:600 13px/1.45 system-ui; }
+#xeno-trials-v96 .xt-manifest-sites select { display:block; width:100%; min-width:0; min-height:44px; padding:8px; background:#08151c; color:#e3f2f4; margin-top:6px; border:1px solid #587481; font:500 14px/1.4 system-ui; }
+#xeno-trials-v96 .xt-manifest-sites select:focus-visible { outline:2px solid #ffcf85; outline-offset:2px; }
+@media(max-width:920px) {
+  #xeno-trials-v96 .xt-manifest-grid section { padding:10px; }
+  #xeno-trials-v96 .xt-manifest-lead, #xeno-trials-v96 .xt-manifest-sites { gap:10px; padding:14px; }
+  #xeno-trials-v96 .xt-manifest-sites { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  #xeno-trials-v96 .xt-manifest-sites > div { grid-column:1/-1; }
+}
+@media(max-width:720px) {
+  #xeno-trials-v96 :is(.xt-manifest-grid,.xt-manifest-lead,.xt-manifest-sites),
+  #xeno-trials-v96 .xt-manifest-lead:not(:has(.xt-manifest-image)) { grid-template-columns:minmax(0,1fr); }
+  #xeno-trials-v96 .xt-manifest-image { width:100%; max-height:140px; }
+}

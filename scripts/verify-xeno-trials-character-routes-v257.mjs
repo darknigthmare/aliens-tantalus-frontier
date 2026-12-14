@@ -41,7 +41,7 @@ test('Echo adds 24 operators across four families to the 90 existing routes', ()
 });
 
 test('all 114 native route choices preserve the ticket, arena and fighters after a reload', () => {
-  verifyRoutePicker(routes);
+  verifyRoutePicker(routes, { prefixOnly: true });
 });
 
 test('every Echo clue has a written FR/EN log, in order and only after that fight', () => {

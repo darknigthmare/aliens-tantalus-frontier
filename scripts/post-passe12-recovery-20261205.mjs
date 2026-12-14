@@ -1306,3 +1306,44 @@ recovery.push([XENO_TRIALS_V257_SUCCESSORS_20261214, {
   }
 }]);
 // END POST-PASSE-12 RECOVERY XENO_TRIALS_V257_SUCCESSORS_20261214
+// BEGIN POST-PASSE-12 RECOVERY XENO_TRIALS_V258_SUCCESSORS_20261214
+import { XENO_TRIALS_V258_SUCCESSORS_20261214 } from './audit-dlc-avp-2004-20261125.mjs';
+recovery.push([XENO_TRIALS_V258_SUCCESSORS_20261214, {
+  "package.json": {
+    "7aeb51dc7660f3a59ee576381f22dd617c43b8b28ee9025f61f6109b346ecc1b": [[0, 14385], "    \"test:trials\": \"node --test scripts/verify-xeno-trials-v145.mjs scripts/verify-xeno-trials-ai-v255.mjs scripts/verify-xeno-trials-character-routes-v255.mjs scripts/verify-xeno-trials-defense-read-training-v255.mjs scripts/verify-xeno-trials-horde-airflow-v255.mjs scripts/verify-xeno-trials-impact-fx-v255.mjs scripts/verify-xeno-trials-soundscape-v255.mjs scripts/verify-xeno-trials-ai-v256.mjs scripts/verify-xeno-trials-character-routes-v256.mjs scripts/verify-xeno-trials-evidence-v256.mjs scripts/verify-xeno-trials-footwork-v256.mjs scripts/verify-xeno-trials-horde-cadence-v256.mjs scripts/verify-xeno-trials-lab-pressure-v256.mjs scripts/verify-xeno-trials-score-v256.mjs scripts/verify-xeno-trials-accents-v257.mjs scripts/verify-xeno-trials-ai-v257.mjs scripts/verify-xeno-trials-character-routes-v257.mjs scripts/verify-xeno-trials-completion-v257.mjs scripts/verify-xeno-trials-echo-ui-v257.mjs scripts/verify-xeno-trials-horde-echo-v257.mjs scripts/verify-xeno-trials-impact-atlas-v257.mjs scripts/verify-xeno-trials-stage-echo-v257.mjs scripts/verify-xeno-trials-vitals-v257.mjs\",\n", [15632, 45259], [45446, 48700]]
+  },
+  "scripts/build-xeno-trials-v207.mjs": {
+    "fa19ade5b25728a4300d1cb208b85300b9bdfa95be68c83deab9455ebf594e97": [[0, 2086], "export const XENO_TRIALS_BUILD_REVISION = 257;\n", [2133, 13820]]
+  },
+  "scripts/verify-audit-v143.mjs": {
+    "4d69accf9b9fdfcc1c9fd625d32f9019c520d40f6aaf91ca5e664b732e057227": [[0, 20062], "  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-xeno-trials-v257');\n", [20242, 48615]]
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "2bb46c722aa2a72bdac30fa9181ceeeeaafc035e1c0244e37ba3ae6ecf8ff534": [[0, 94995], [95248, 150614]]
+  },
+  "scripts/verify-xeno-trials-character-routes-v257.mjs": {
+    "1400f368f78b1494b966308e9b6a8fdb5373f595e231b00dfd542be723ce6ad5": [[0, 3307], "  verifyRoutePicker(routes);\n", [3358, 12276]]
+  },
+  "scripts/xeno-trials-character-route-test-host.mjs": {
+    "121b7f63ee0fbabd3e9d4297bb4f784e4b6881a79cb8a058c0d0a35d62c72dd9": [[0, 7565], "    assert.equal(settle(saved, { ...verdict, stageId: 'hive-vault' }).applied, false);\n", [7704, 9413]]
+  },
+  "scripts/xeno-trials-completion-v257.mjs": {
+    "cff8642a64c3226acb74d2130c28ee77a8f8b57222eed295293072c391a63c2d": [[0, 11778], [11911, 12711], "<title>Écho · Avancement de Xeno Trials V257</title>\n", [12770, 15605], "<header><span>ARBITER &nbsp; / &nbsp; Production</span><span>V256 → V257 &nbsp; / &nbsp; 14.12.2026</span></header>\n<h1>Xeno Trials <b>Écho</b></h1>\n", [15764, 16166], "${readout('Parcours individuels',r.total,n,'+'+(r.total-r.previous)+' depuis la V256 · '+r.missing+' à écrire')}\n", [16286, 16486], "${readout('Arènes en parcours',s.inRoutes,s.total,'Lieux employés par au moins un chapitre individuel')}\n", [16675, 16874], "${table(['Famille','Modèles','V256','V257','Gain','Restants','Couverture'], data.breakdown.map(t=>[t.label,t.total,t.previous,t.routes,'+'+(t.routes-t.previous),t.missing,meter(t.routes,t.total)]))}\n", [17068, 17131], "${kpi('Horde',h.protocols+' protocoles et '+h.waves+' vagues, dont '+h.bosses+' protocoles à boss final.', '+'+(h.waves-p.waves)+' vagues et '+(h.contacts-p.contacts)+' adversaires. Jusqu’à '+h.peak+' simultanés. Hors missions Arbiter.')}\n${kpi('Défense CPU',ai.receivers+' défenseurs admissibles et '+ai.eligiblePairs+' couples attaquant–défenseur pour la nouvelle rupture au sol.', 'La portée, la difficulté, le moment et les ressources conditionnent chaque réponse.')}\n${kpi('Interface',data.hud.bilingualNames+' noms de HUD résolus en français et en anglais, sur '+n+'.','Le récepteur Écho regroupe quatre canaux. Chaque dossier peut progresser indépendamment.')}\n", [17963, 18477], "${kpi('Effets sonores',audio.accents.length+' signaux traités dont 14 nouveaux et deux révisés. '+audio.waveforms+' formes d’onde distinctes dans cette banque.',audio.styled+' modèles associés aux '+audio.styles+' styles de coups. Les timbres sont partagés.')}\n", [18757, 20355], "<div data-catalog><h2 id=\"stages\">Arènes</h2><p>Les identifiants V180 à V257 désignent les systèmes qui contribuent à la scène. La colonne des chapitres compte les emplois dans les parcours individuels.</p>\n<div class=\"tools\"><input type=\"search\" placeholder=\"Arène ou thème\" aria-label=\"Rechercher une arène\"><select aria-label=\"Système\"><option value=\"\">Tous les systèmes</option>${['V180','V190','V192','V254','V257'].map(id=>'<option>'+id+'</option>').join('')}</select><output></output></div>\n<div class=\"list\">${table(['Arène','Systèmes','Thème','Chapitres'],data.arenas.map(row=>[esc(row.label),esc(row.sources.join(' / ')),esc(row.theme),row.chapters]))}</div></div>\n", [21569, 21632], "<p>État historique du registre V${bible.revision}. Les ${bible.requirements.length} exigences conservent leur statut de référence. Les compteurs ci-dessus montrent le contenu actuel. La V257 touche ${bible.touched} exigences. Ce nombre indique où le jeu a changé. Il ne mesure pas le nombre de chantiers terminés.</p>\n${table(['Priorité','Total','Évolutions V257','Non commencés','En cours','Quasi finis','Bloqués','Vérifiés'],bible.priorities.map(row=>[row.priority,row.total,row.touched,row.nonCommencé,row.enCours,row.quasiFini,row.bloqué,row.vérifié]))}\n<div class=\"tools\"><input type=\"search\" placeholder=\"Exigence ou section\" aria-label=\"Rechercher une exigence\"><select aria-label=\"Priorité\"><option value=\"\">Toutes les priorités</option>${bible.priorities.map(p=>'<option>'+p.priority+'</option>').join('')}</select><select aria-label=\"État historique\"><option value=\"\">Tous les états</option>${Object.values(flags).map(label=>'<option>'+label+'</option>').join('')}</select><label><input type=\"checkbox\" data-revised> Avec évolution V257</label><output></output></div>\n${bible.requirements.map(r=>'<details><summary><span>'+r.priority+'</span>'+esc(r.title)+'<em>'+esc(r.label)+'</em></summary>'+(r.change?'<p data-change><b>V257</b> · '+esc(r.change)+'</p>':'')+'<p>'+esc(r.acceptance)+'</p><code>'+esc(r.id)+' · '+esc(r.sourceSections.join(' / '))+'</code></details>').join('')}</div>\n<footer>Source · <code>node scripts/xeno-trials-completion-v257.mjs --html</code></footer>\n", [23159, 24938]]
+  },
+  "src/xeno-trials-character-route-ui-v231.js": {
+    "71ac9461b829e7ba7e6ddf043324d079702e3b92f0691e9e8fb010291c6b2cc3": ["import { XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V257 as branch,\n  XENO_TRIALS_CHARACTER_ROUTES_V257 as XENO_TRIALS_CHARACTER_ROUTES_V236,\n  resolveXenoTrialsCharacterRouteChapterV257 as resolveXenoTrialsCharacterRouteChapterV236 } from './xeno-trials-character-routes-v257.js';\n", [275, 4787]]
+  },
+  "src/xeno-trials-progress-v96.js": {
+    "8d25cd157086132fe867b4f480ffcaaaa810247ff19595408d926220b458c659": [[0, 2346], "import { normalizeXenoTrialsModesProgressV257 as normalizeXenoTrialsModesProgressV119,\n  resolveXenoTrialsActivityV257 as resolveXenoTrialsActivityV119,\n  settleXenoTrialsActivityV257 as settleXenoTrialsActivityV119 } from './xeno-trials-character-route-modes-v257.js';\n", [2616, 39831]]
+  },
+  "src/xeno-trials-ui-v96.js": {
+    "3fa2083a7dce7d0a01754f620030d5cf9ef7772558e55b61f333c3406f21fb5d": [[0, 2808], "import { XENO_TRIALS_CHARACTER_ROUTES_V257 as XENO_TRIALS_CHARACTER_ROUTES_V234, getXenoTrialsCharacterRouteViewV257 as getXenoTrialsCharacterRouteViewV234 } from './xeno-trials-character-routes-v257.js';\nimport { resolveXenoTrialsActivityV257 as resolveXenoTrialsActivityV119 } from './xeno-trials-character-route-modes-v257.js';\n", [3139, 3759], [3871, 31653], [31751, 74889], [75068, 103969], [104038, 136848], [136875, 137090], [137129, 137399], [137710, 251209]]
+  },
+  "sw.js": {
+    "ff339860d14cde3b4d1a5547953828f5792f7d22a0eda06b2774df9363e0b1ff": [[0, 91], "const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-xeno-trials-v257';\n", [256, 286], [427, 78655]]
+  },
+  "xeno-trials-v96.css": {
+    "7c6cd0707e73e5b0fe80c6137142bd76471395729144382b864ef9cee86ea811": [[0, 81007]]
+  }
+}]);
+// END POST-PASSE-12 RECOVERY XENO_TRIALS_V258_SUCCESSORS_20261214
