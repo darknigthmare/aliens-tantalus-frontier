@@ -32,8 +32,10 @@
     "humanTerminalAnimatedCostumes": 20,
     "humanRelayCostumes": 26,
     "relayCharacters": 25,
-    "campaignFieldOutfits": 6,
-    "campaignWalkCostumes": 2
+    "campaignFieldOutfits": 26,
+    "campaignWalkCostumes": 22,
+    "campaignPhysicalOutfits": 25,
+    "campaignTransmissions": 1
   },
   "chapters": [
     {
@@ -10547,7 +10549,15 @@
             "morrow-relay"
           ]
         }
-      ]
+      ],
+      "campaignGuide": {
+        "room": "R20",
+        "archive": "AR-20",
+        "task": "AE-20",
+        "sheet": "morrow-relay",
+        "mode": "player",
+        "trigger": "Déplacer Morrow à pied dans le chapitre 5. Aucun double à la borne."
+      }
     },
     {
       "id": "kirsh",
@@ -10586,7 +10596,15 @@
             "kirsh-relay"
           ]
         }
-      ]
+      ],
+      "campaignGuide": {
+        "room": "R02",
+        "archive": "AR-02",
+        "task": "AE-02",
+        "sheet": "kirsh-relay",
+        "mode": "companion",
+        "trigger": "Lire AR-02 avant AE-02, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée."
+      }
     },
     {
       "id": "sylvia",
@@ -10719,7 +10737,15 @@
             "curly-neverland-relay"
           ]
         }
-      ]
+      ],
+      "campaignGuide": {
+        "room": "R09",
+        "archive": "AR-09",
+        "task": "AE-09",
+        "sheet": "curly-relay",
+        "mode": "companion",
+        "trigger": "Lire AR-09 avant AE-09, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée."
+      }
     },
     {
       "id": "boy",
@@ -10797,7 +10823,15 @@
             "nibs-relay"
           ]
         }
-      ]
+      ],
+      "campaignGuide": {
+        "room": "R10",
+        "archive": "AR-10",
+        "task": "AE-10",
+        "sheet": "nibs-relay",
+        "mode": "companion",
+        "trigger": "Lire AR-10 avant AE-10, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée."
+      }
     },
     {
       "id": "smee",
@@ -10838,7 +10872,15 @@
             "smee-relay"
           ]
         }
-      ]
+      ],
+      "campaignGuide": {
+        "room": "R11",
+        "archive": "AR-11",
+        "task": "AE-11",
+        "sheet": "smee-relay",
+        "mode": "companion",
+        "trigger": "Lire AR-11 avant AE-11, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée."
+      }
     },
     {
       "id": "slightly",
@@ -10879,7 +10921,15 @@
             "slightly-relay"
           ]
         }
-      ]
+      ],
+      "campaignGuide": {
+        "room": "R12",
+        "archive": "AR-12",
+        "task": "AE-12",
+        "sheet": "slightly-relay",
+        "mode": "companion",
+        "trigger": "Lire AR-12 avant AE-12, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée."
+      }
     },
     {
       "id": "tootles",
@@ -10920,7 +10970,15 @@
             "tootles-relay"
           ]
         }
-      ]
+      ],
+      "campaignGuide": {
+        "room": "R57",
+        "archive": "AR-57",
+        "task": "AE-57",
+        "sheet": "tootles-relay",
+        "mode": "companion",
+        "trigger": "Lire AR-57 avant AE-57, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée."
+      }
     },
     {
       "id": "siberian",
@@ -10961,7 +11019,15 @@
             "siberian-relay"
           ]
         }
-      ]
+      ],
+      "campaignGuide": {
+        "room": "R06",
+        "archive": "AR-06",
+        "task": "AE-06",
+        "sheet": "siberian-relay",
+        "mode": "companion",
+        "trigger": "Lire AR-06 avant AE-06, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée."
+      }
     },
     {
       "id": "rashidi",
@@ -11002,7 +11068,15 @@
             "rashidi-relay"
           ]
         }
-      ]
+      ],
+      "campaignGuide": {
+        "room": "R35",
+        "archive": "AR-35",
+        "task": "AE-35",
+        "sheet": "rashidi-relay",
+        "mode": "companion",
+        "trigger": "Lire AR-35 avant AE-35, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée."
+      }
     },
     {
       "id": "atom",
@@ -11043,7 +11117,15 @@
             "atom-relay"
           ]
         }
-      ]
+      ],
+      "campaignGuide": {
+        "room": "R68",
+        "archive": "AR-68",
+        "task": "AE-68",
+        "sheet": "atom-relay",
+        "mode": "companion",
+        "trigger": "Lire AR-68 avant AE-68, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée."
+      }
     },
     {
       "id": "yutani",
@@ -11083,7 +11165,15 @@
             "yutani-relay"
           ]
         }
-      ]
+      ],
+      "campaignGuide": {
+        "room": "R31",
+        "archive": "AR-31",
+        "task": "AE-31",
+        "sheet": "yutani-relay",
+        "mode": "transmission",
+        "trigger": "Lire AR-31 avant AE-31, ouvrir la liaison à distance, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée."
+      }
     },
     {
       "id": "zaveri",
@@ -11123,7 +11213,15 @@
             "zaveri-relay"
           ]
         }
-      ]
+      ],
+      "campaignGuide": {
+        "room": "R63",
+        "archive": "AR-63",
+        "task": "AE-63",
+        "sheet": "zaveri-relay",
+        "mode": "companion",
+        "trigger": "Lire AR-63 avant AE-63, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée."
+      }
     },
     {
       "id": "rahim",
@@ -11163,7 +11261,15 @@
             "rahim-relay"
           ]
         }
-      ]
+      ],
+      "campaignGuide": {
+        "room": "R59",
+        "archive": "AR-59",
+        "task": "AE-59",
+        "sheet": "rahim-relay",
+        "mode": "companion",
+        "trigger": "Lire AR-59 avant AE-59, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée."
+      }
     },
     {
       "id": "chibuzo",
@@ -11202,7 +11308,15 @@
             "chibuzo-relay"
           ]
         }
-      ]
+      ],
+      "campaignGuide": {
+        "room": "R60",
+        "archive": "AR-60",
+        "task": "AE-60",
+        "sheet": "chibuzo-relay",
+        "mode": "companion",
+        "trigger": "Lire AR-60 avant AE-60, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée."
+      }
     },
     {
       "id": "shmuel",
@@ -11241,7 +11355,15 @@
             "shmuel-relay"
           ]
         }
-      ]
+      ],
+      "campaignGuide": {
+        "room": "R64",
+        "archive": "AR-64",
+        "task": "AE-64",
+        "sheet": "shmuel-relay",
+        "mode": "companion",
+        "trigger": "Lire AR-64 avant AE-64, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée."
+      }
     },
     {
       "id": "malachite",
@@ -11280,7 +11402,15 @@
             "malachite-relay"
           ]
         }
-      ]
+      ],
+      "campaignGuide": {
+        "room": "R65",
+        "archive": "AR-65",
+        "task": "AE-65",
+        "sheet": "malachite-relay",
+        "mode": "companion",
+        "trigger": "Lire AR-65 avant AE-65, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée."
+      }
     },
     {
       "id": "clem",
@@ -11320,7 +11450,15 @@
             "clem-relay"
           ]
         }
-      ]
+      ],
+      "campaignGuide": {
+        "room": "R17",
+        "archive": "AR-17",
+        "task": "AE-17",
+        "sheet": "clem-relay",
+        "mode": "companion",
+        "trigger": "Lire AR-17 avant AE-17, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée."
+      }
     },
     {
       "id": "petrovich",
@@ -11359,7 +11497,15 @@
             "petrovich-relay"
           ]
         }
-      ]
+      ],
+      "campaignGuide": {
+        "room": "R19",
+        "archive": "AR-19",
+        "task": "AE-19",
+        "sheet": "petrovich-relay",
+        "mode": "companion",
+        "trigger": "Lire AR-19 avant AE-19, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée."
+      }
     },
     {
       "id": "teng",
@@ -11399,7 +11545,15 @@
             "teng-relay"
           ]
         }
-      ]
+      ],
+      "campaignGuide": {
+        "room": "R18",
+        "archive": "AR-18",
+        "task": "AE-18",
+        "sheet": "teng-relay",
+        "mode": "companion",
+        "trigger": "Lire AR-18 avant AE-18, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée."
+      }
     },
     {
       "id": "sullivan",
@@ -11438,7 +11592,15 @@
             "sullivan-relay"
           ]
         }
-      ]
+      ],
+      "campaignGuide": {
+        "room": "R61",
+        "archive": "AR-61",
+        "task": "AE-61",
+        "sheet": "sullivan-relay",
+        "mode": "companion",
+        "trigger": "Lire AR-61 avant AE-61, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée."
+      }
     }
   ],
   "playable": [
@@ -15456,7 +15618,7 @@
   "remaining": {
     "humansWithoutIndividualPNG": [],
     "creatureProfilesWithoutNewPNG": [],
-    "allCharacterAnimationSets": "Les 26 tenues ont un cycle et sont jouables dans les relais de terrain. Les vingt portraits de terminal recouvrent vingt de ces tenues. Les transitions, actions et autres situations de campagne restent incomplètes.",
+    "allCharacterAnimationSets": "En campagne, 25 tenues animées sont portées sur place et une apparaît par transmission. Les quatre tenues de dialogue de Dame Sylvia, Arthur, Boy et Curly à Neverland restent sans marche en campagne. Les transitions et les actions contextuelles restent partielles. Les 26 tenues sont jouables dans les relais.",
     "allSceneCostumeVariants": "incomplete",
     "gameWorldUseMissingForGeneratedCharacters": [],
     "roomMetricBlueprints": "not obtained",
@@ -15949,6 +16111,400 @@
       "room": "R11",
       "after": "AE-11",
       "sheet": "joe-relay"
+    }
+  },
+  "pass21_20261214": {
+    "campaignGuides": [
+      {
+        "costume": "kirsh",
+        "role": "kirsh",
+        "room": "R02",
+        "archive": "AR-02",
+        "task": "AE-02",
+        "sheet": "kirsh-relay",
+        "mode": "companion",
+        "name": "Kirsh",
+        "path": {
+          "start": 782,
+          "meeting": 570,
+          "arrival": 1334,
+          "z": 170
+        },
+        "trigger": "Lire AR-02 avant AE-02, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+        "capture": "kirsh-campaign.png"
+      },
+      {
+        "costume": "siberian",
+        "role": "siberian",
+        "room": "R06",
+        "archive": "AR-06",
+        "task": "AE-06",
+        "sheet": "siberian-relay",
+        "mode": "companion",
+        "name": "Siberian",
+        "path": {
+          "start": 746,
+          "meeting": 534,
+          "arrival": 1454,
+          "z": 170
+        },
+        "trigger": "Lire AR-06 avant AE-06, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+        "capture": "siberian-campaign.png"
+      },
+      {
+        "costume": "curly",
+        "role": "curly",
+        "room": "R09",
+        "archive": "AR-09",
+        "task": "AE-09",
+        "sheet": "curly-relay",
+        "mode": "companion",
+        "name": "Curly",
+        "path": {
+          "start": 746,
+          "meeting": 534,
+          "arrival": 1454,
+          "z": 170
+        },
+        "trigger": "Lire AR-09 avant AE-09, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+        "capture": "curly-campaign.png"
+      },
+      {
+        "costume": "nibs",
+        "role": "nibs",
+        "room": "R10",
+        "archive": "AR-10",
+        "task": "AE-10",
+        "sheet": "nibs-relay",
+        "mode": "companion",
+        "name": "Nibs",
+        "path": {
+          "start": 746,
+          "meeting": 534,
+          "arrival": 1214,
+          "z": 170
+        },
+        "trigger": "Lire AR-10 avant AE-10, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+        "capture": "nibs-campaign.png"
+      },
+      {
+        "costume": "smee",
+        "role": "smee",
+        "room": "R11",
+        "archive": "AR-11",
+        "task": "AE-11",
+        "sheet": "smee-relay",
+        "mode": "companion",
+        "name": "Smee",
+        "path": {
+          "start": 746,
+          "meeting": 534,
+          "arrival": 1334,
+          "z": 170
+        },
+        "trigger": "Lire AR-11 avant AE-11, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+        "capture": "smee-campaign.png"
+      },
+      {
+        "costume": "slightly",
+        "role": "slightly",
+        "room": "R12",
+        "archive": "AR-12",
+        "task": "AE-12",
+        "sheet": "slightly-relay",
+        "mode": "companion",
+        "name": "Slightly",
+        "path": {
+          "start": 746,
+          "meeting": 534,
+          "arrival": 1454,
+          "z": 170
+        },
+        "trigger": "Lire AR-12 avant AE-12, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+        "capture": "slightly-campaign.png"
+      },
+      {
+        "costume": "clem",
+        "role": "clem",
+        "room": "R17",
+        "archive": "AR-17",
+        "task": "AE-17",
+        "sheet": "clem-relay",
+        "mode": "companion",
+        "name": "Clem",
+        "path": {
+          "start": 746,
+          "meeting": 534,
+          "arrival": 1334,
+          "z": 170
+        },
+        "trigger": "Lire AR-17 avant AE-17, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+        "capture": "clem-campaign.png"
+      },
+      {
+        "costume": "teng",
+        "role": "teng",
+        "room": "R18",
+        "archive": "AR-18",
+        "task": "AE-18",
+        "sheet": "teng-relay",
+        "mode": "companion",
+        "name": "Teng",
+        "path": {
+          "start": 746,
+          "meeting": 534,
+          "arrival": 1454,
+          "z": 170
+        },
+        "trigger": "Lire AR-18 avant AE-18, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+        "capture": "teng-campaign.png"
+      },
+      {
+        "costume": "petrovich",
+        "role": "petrovich",
+        "room": "R19",
+        "archive": "AR-19",
+        "task": "AE-19",
+        "sheet": "petrovich-relay",
+        "mode": "companion",
+        "name": "Petrovich",
+        "path": {
+          "start": 746,
+          "meeting": 534,
+          "arrival": 1214,
+          "z": 170
+        },
+        "trigger": "Lire AR-19 avant AE-19, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+        "capture": "petrovich-campaign.png"
+      },
+      {
+        "costume": "morrow",
+        "role": "morrow",
+        "room": "R20",
+        "archive": "AR-20",
+        "task": "AE-20",
+        "sheet": "morrow-relay",
+        "mode": "player",
+        "name": "Morrow",
+        "trigger": "Déplacer Morrow à pied dans le chapitre 5. Aucun double à la borne.",
+        "capture": "morrow-campaign.png"
+      },
+      {
+        "costume": "yutani",
+        "role": "yutani",
+        "room": "R31",
+        "archive": "AR-31",
+        "task": "AE-31",
+        "sheet": "yutani-relay",
+        "mode": "transmission",
+        "name": "Yutani",
+        "path": {
+          "start": 746,
+          "meeting": 534,
+          "arrival": 1214,
+          "z": 170
+        },
+        "trigger": "Lire AR-31 avant AE-31, ouvrir la liaison à distance, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+        "capture": "yutani-campaign.png"
+      },
+      {
+        "costume": "rashidi",
+        "role": "rashidi",
+        "room": "R35",
+        "archive": "AR-35",
+        "task": "AE-35",
+        "sheet": "rashidi-relay",
+        "mode": "companion",
+        "name": "Rashidi",
+        "path": {
+          "start": 616,
+          "meeting": 404,
+          "arrival": 1041,
+          "z": 170
+        },
+        "trigger": "Lire AR-35 avant AE-35, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+        "capture": "rashidi-campaign.png"
+      },
+      {
+        "costume": "tootles",
+        "role": "tootles",
+        "room": "R57",
+        "archive": "AR-57",
+        "task": "AE-57",
+        "sheet": "tootles-relay",
+        "mode": "companion",
+        "name": "Tootles",
+        "path": {
+          "start": 1416,
+          "meeting": 1204,
+          "arrival": 1344,
+          "z": 170
+        },
+        "trigger": "Lire AR-57 avant AE-57, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+        "capture": "tootles-campaign.png"
+      },
+      {
+        "costume": "rahim",
+        "role": "rahim",
+        "room": "R59",
+        "archive": "AR-59",
+        "task": "AE-59",
+        "sheet": "rahim-relay",
+        "mode": "companion",
+        "name": "Rahim",
+        "path": {
+          "start": 1416,
+          "meeting": 1204,
+          "arrival": 1344,
+          "z": 170
+        },
+        "trigger": "Lire AR-59 avant AE-59, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+        "capture": "rahim-campaign.png"
+      },
+      {
+        "costume": "chibuzo",
+        "role": "chibuzo",
+        "room": "R60",
+        "archive": "AR-60",
+        "task": "AE-60",
+        "sheet": "chibuzo-relay",
+        "mode": "companion",
+        "name": "Chibuzo",
+        "path": {
+          "start": 1816,
+          "meeting": 1604,
+          "arrival": 1744,
+          "z": 170
+        },
+        "trigger": "Lire AR-60 avant AE-60, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+        "capture": "chibuzo-campaign.png"
+      },
+      {
+        "costume": "sullivan",
+        "role": "sullivan",
+        "room": "R61",
+        "archive": "AR-61",
+        "task": "AE-61",
+        "sheet": "sullivan-relay",
+        "mode": "companion",
+        "name": "Sullivan",
+        "path": {
+          "start": 1416,
+          "meeting": 1204,
+          "arrival": 1344,
+          "z": 170
+        },
+        "trigger": "Lire AR-61 avant AE-61, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+        "capture": "sullivan-campaign.png"
+      },
+      {
+        "costume": "zaveri",
+        "role": "zaveri",
+        "room": "R63",
+        "archive": "AR-63",
+        "task": "AE-63",
+        "sheet": "zaveri-relay",
+        "mode": "companion",
+        "name": "Dr. Zaveri",
+        "path": {
+          "start": 1696,
+          "meeting": 1484,
+          "arrival": 1674,
+          "z": 170
+        },
+        "trigger": "Lire AR-63 avant AE-63, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+        "capture": "zaveri-campaign.png"
+      },
+      {
+        "costume": "shmuel",
+        "role": "shmuel",
+        "room": "R64",
+        "archive": "AR-64",
+        "task": "AE-64",
+        "sheet": "shmuel-relay",
+        "mode": "companion",
+        "name": "Shmuel",
+        "path": {
+          "start": 1996,
+          "meeting": 1784,
+          "arrival": 1974,
+          "z": 170
+        },
+        "trigger": "Lire AR-64 avant AE-64, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+        "capture": "shmuel-campaign.png"
+      },
+      {
+        "costume": "malachite",
+        "role": "malachite",
+        "room": "R65",
+        "archive": "AR-65",
+        "task": "AE-65",
+        "sheet": "malachite-relay",
+        "mode": "companion",
+        "name": "Malachite",
+        "path": {
+          "start": 1796,
+          "meeting": 1584,
+          "arrival": 1774,
+          "z": 170
+        },
+        "trigger": "Lire AR-65 avant AE-65, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+        "capture": "malachite-campaign.png"
+      },
+      {
+        "costume": "atom",
+        "role": "atom",
+        "room": "R68",
+        "archive": "AR-68",
+        "task": "AE-68",
+        "sheet": "atom-relay",
+        "mode": "companion",
+        "name": "Atom Eins",
+        "path": {
+          "start": 1396,
+          "meeting": 1184,
+          "arrival": 1374,
+          "z": 170
+        },
+        "trigger": "Lire AR-68 avant AE-68, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+        "capture": "atom-campaign.png"
+      }
+    ],
+    "existing": [
+      "wendy",
+      "joe",
+      "arthur",
+      "sylvia",
+      "boy",
+      "curly-neverland"
+    ],
+    "before": {
+      "totalPngs": 197,
+      "pngBytes": 385519493,
+      "humanSheets": 59,
+      "humanPoses": 336,
+      "humanCostumes": 26,
+      "fieldOutfits": 26,
+      "campaignFieldOutfits": 6,
+      "animatedTerminalPortraits": 20,
+      "unanimatedCostumes": 0,
+      "campaignPhysicalOutfits": 6,
+      "campaignTransmissions": 0,
+      "campaignWalkCostumes": 2
+    },
+    "after": {
+      "totalPngs": 197,
+      "pngBytes": 385519493,
+      "humanSheets": 59,
+      "humanPoses": 336,
+      "humanCostumes": 26,
+      "fieldOutfits": 26,
+      "campaignFieldOutfits": 26,
+      "animatedTerminalPortraits": 20,
+      "unanimatedCostumes": 0,
+      "campaignPhysicalOutfits": 25,
+      "campaignTransmissions": 1,
+      "campaignWalkCostumes": 22
     }
   }
 }

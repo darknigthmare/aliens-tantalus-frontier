@@ -490,7 +490,7 @@ test('PASS10 to PASS12 music stays optional and replays only complete WebM respo
 });
 test('Reviewed scene art: Asphodele, Act V, biological evidence, prologue, Matriarch, MANTA, HADAL, Broodstorm, Queen Mother and adapted guards stay lazy through installation and survive a later network interruption', async () => {
   const h = host();
-  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-bibles-pass8-20261210-bibles-pass9-20261212-bibles-pass10-20261212-bibles-pass11-20261212-bibles-pass12-20261213-bibles-pass13-20261213-bibles-pass14-20261213-bibles-pass15-20261214-bibles-pass16-20261214-bibles-pass17-20261214-bibles-pass18-20261214-bibles-pass19-20261214-bibles-pass20-20261214');
+  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-bibles-pass8-20261210-bibles-pass9-20261212-bibles-pass10-20261212-bibles-pass11-20261212-bibles-pass12-20261213-bibles-pass13-20261213-bibles-pass14-20261213-bibles-pass15-20261214-bibles-pass16-20261214-bibles-pass17-20261214-bibles-pass18-20261214-bibles-pass19-20261214-bibles-pass20-20261214-bibles-pass21-20261214');
   await h.dispatch('install');
   const cache = await h.caches.open(h.api.CACHE);
   assert.equal(h.api.SHELL.filter(path => path === '/src/biological-art-v188.js').length, 1,

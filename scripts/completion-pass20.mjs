@@ -1,10 +1,13 @@
 /**
  * Compare the same 29 indicators over consecutive releases. An increase in
  * the number of figures, poses or optional modes cannot change a denominator.
- * npm run stats:bibles
- * npm run --silent stats:bibles -- --json
- * npm run --silent stats:bibles -- --html
+ * npm run stats:bibles:pass20
+ * npm run --silent stats:bibles:pass20 -- --json
+ * npm run --silent stats:bibles:pass20 -- --html
  */
+import { createHash } from 'node:crypto';
+import { reviewedPostPasse12Tail20261205 } from './audit-dlc-avp-2004-20261125.mjs';
+import { stripPostPasse12Links20261205 } from './post-passe12-recovery-20261205.mjs';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
@@ -18,7 +21,27 @@ const paths = {
   river: 'dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json',
   sea: 'docs/mer-des-chagrins-20261126/BIBLE_COMPLETION_20261126.json'
 };
-const read = path => JSON.parse(readFileSync(new URL('../'+path, import.meta.url), 'utf8'));
+// Live files may advance. Reconstruct the reviewed inputs before comparing PASS19 and PASS20.
+const originals = new Map([
+  [paths.previous, '240202835cfe44cdb86a1bed5dadc579ef7f87b0ded324fe6863200d8b54337e'],
+  [paths.earth, '37504888367e56a09226d0f58a2c4f89de642d85a3d05b4cb4dbe6efee44f162'],
+  [paths.outfits, '206c636990ef16d02a3e985283b51cd9c91e7901ac073d596dcfd81cb756239c'],
+  [paths.inventory, '375f9a0c68e06bc7361ee3196ae36be9bdff5d4aef80edcfad4a79cd2fd5583b'],
+  [paths.river, '2cf1eb9871fa5174c1c2abf3ac2627705f97260d569a56538685457ce5ef0430'],
+  [paths.sea, '05a66b0f75b0fd52515cb6cc0908faed09528419cc4d83b277647226d5290a18'],
+]);
+export function readPublishedPass20(path) {
+  const origin = originals.get(path);
+  if (!origin) throw new Error('Source PASS20 inconnue · '+path);
+  const live = readFileSync(new URL('../'+path, import.meta.url));
+  const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+  const tail = reviewedPostPasse12Tail20261205(path, origin);
+  if (sha(live) !== tail) throw new Error('Source non vérifiée · '+path);
+  const source = tail === origin ? live : stripPostPasse12Links20261205(path, live, origin);
+  if (sha(source) !== origin) throw new Error('Source PASS20 introuvable · '+path);
+  return JSON.parse(source.toString('utf8'));
+}
+const read = readPublishedPass20;
 const insist = (ok, why) => { if (!ok) throw new Error(why); };
 const key = row => row.domain+' / '+row.label;
 

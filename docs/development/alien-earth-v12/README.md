@@ -2,9 +2,17 @@
 
 Le module contient **197 PNG originaux**. Les 70 panoramas, 26 tenues de 25 rôles, huit accessoires, douze poses fixes, 18 planches de créatures, six de Wendy, huit des interlocuteurs, vingt de portraits de bornes, vingt-cinq de marche et quatre vues de l’atlas se chargent à la demande. Les 72 poses des huit profils de créatures sont consultables dans **Dossiers de Neverland → Organismes → Étude du mouvement**. Le portrait de Sullivan reste provisoire.
 
+**Accompagnement en campagne**
+
+Avant de remplir l’objectif d’une salle, lisez son archive avec **E**. Si le dossier propose **Demander un guide**, sélectionnez ce bouton. Vous pouvez aussi refermer le dossier puis appuyer sur **E** près de la borne. Descendez au premier plan avec **↓**. Dans la galerie R02, avancez d’abord vers la droite pour contourner les sièges. Rejoignez la personne annoncée, appuyez sur **E** pour la suivre et marchez vers la droite. Elle attend si vous restez en arrière. À l’arrivée, appuyez à nouveau sur **E** pour découvrir le repère et recevoir un conseil. L’objectif reste à accomplir. Les commandes tactiles permettent les mêmes actions.
+
+La campagne anime les 26 tenues des 25 rôles. **25 tenues sont portées sur place. La dernière est celle de Yutani, visible uniquement par transmission en R31.** Le bouton **Ouvrir la liaison à distance** fait apparaître sa projection bleutée. Elle ne rejoint jamais les survivants. Sur les 22 tenues avec marche, 21 sont physiques et une est projetée. Les quatre autres tenues ont des gestes de dialogue.
+
+Les 18 accompagnateurs et la projection sont des aides facultatives conçues pour le jeu. Le retour en arrière sur le Maginot conserve le point de vue de Morrow. Il bénéficie de sa propre marche à pied en C05. Aucun second Morrow ne sort de la borne AR-20. Les tâches, les choix narratifs et les récompenses demeurent inchangés. Les interventions ne valent pas preuve d’une apparition dans la série. Le [relevé PASS21](PASS21_20261214.json) indique les 20 salles de contrôle.
+
 **Relais de terrain** se trouve à l’écran titre. Sélectionnez un personnage, marchez jusqu’au code d’archive indiqué avec **←** ou **→** puis appuyez sur **E**. Le relevé désigne un récepteur, A ou B. Livrez-le avec **E** pour lire sa copie et ouvrir le parcours suivant. Les trois commandes existent aussi à l’écran tactile. La pause conserve la position et l’étape dans l’onglet. Changer de parcours remplace la course en cours et conserve les livraisons terminées.
 
-En campagne, après le secours **AE-11** au quai de chargement, Joe marche derrière Wendy. Sa propre position commande le pas et l’orientation. Wendy conserve ses courses et ses postures du chapitre 3. Dame Sylvia, Arthur, Curly et Boy conservent leurs gestes de dialogue. Cela donne six tenues animées en campagne, dont deux avec une marche en PNG. Le [relevé PASS20](PASS20_20261214.json) détaille les limites.
+En campagne, après le secours **AE-11** au quai de chargement, Joe marche derrière Wendy. Sa propre position commande le pas et l’orientation. Wendy conserve ses courses et ses postures du chapitre 3. Dame Sylvia, Arthur, Curly et Boy conservent leurs gestes de dialogue. Ces six tenues étaient déjà animées en campagne dans PASS20. Le [relevé PASS20](PASS20_20261214.json) détaille les limites.
 
 Sur les bornes des vingt archives illustrées, le portrait se tourne vers le point à examiner. **Lieux, silhouettes & références → Silhouettes → Exercice de signaux silencieux** permet d’apprendre les gestes à l’aide des flèches ou des boutons tactiles. L’onglet conserve le score et l’ordre des quarante cartes. Le [relevé PASS19](PASS19_20261214.json) distingue les vingt portraits des cinq tenues animées sur les personnages physiques.
 
@@ -35,7 +43,7 @@ Depuis le menu, ouvrir **Dossiers de Neverland → Atlas**. Depuis le jeu, ouvri
 | Orchidée | Monde et codex | Ouverture et fermeture selon la minuterie de EN-26 et EN-45. Trois poses fixes de secours. |
 | Hôtes de l’Œil | Monde et codex | Clignement du mouton et marche de l’hôte humanoïde dans les deux sens. |
 | Maginot et Neverland | Monde et codex | Cycles de marche des deux côtés pour chaque individu. Les images fixes montrent leur profil droit. |
-| Sullivan | Registre, borne et dossier | AR-61 dans l’interface MU/TH/UR. Tenue et visage adaptés de la silhouette native. |
+| Sullivan | Registre, borne, dossier et campagne | AR-61 dans l’interface MU/TH/UR. Guide en R61 avec silhouette provisoire. |
 | Joe / Hermit — MCS-X, attente | Monde et catalogue | Joe immobile, MCS-X, sans casque. Fusil inclus dans le PNG ; aucun doublon. Exclure déplacement, accroupissement, conduit bas, portage et costume de chapitre d’index 6. |
 | Zoo — cylindre de confinement | Monde | R18-0 et R18-4 uniquement, trois cylindres sur support continu ; conserver l’emprise physique. |
 | Zoo — console murale | Monde | R18-wall1 et R18-wall3 uniquement. Support mural original y210–267 ; pas de substitution de R18-1 au premier plan. |
@@ -44,10 +52,10 @@ Depuis le menu, ouvrir **Dossiers de Neverland → Atlas**. Depuis le jeu, ouvri
 | Dame Sylvia et Boy Kavalier | Monde, dialogue et dossiers | Accueil de Sylvia en R01 et explication de Boy en R31. |
 | Arthur — état sain | Monde, dialogue et dossiers | Attente et geste vers les lunettes en R04. La silhouette de l’hôte infecté reste distincte. |
 | Wendy — tenue de sauvetage | Monde et catalogue | Tenue grise au repos, à la marche, à la course et en position accroupie, les mains libres en C03. Le passage bas de R51 impose cette dernière posture. |
-| Kirsh — tenue grise | Catalogue et archives | Catalogue et sélecteur idle sain sans arme. Aucune tâche talk ne fait apparaître ce sprite comme PNJ dans la campagne actuelle. |
-| Curly — tenue de sauvetage | Catalogue et archives | Catalogue C03/index 2, idle mains libres. La tâche talk existante est en R21/C06 : ce costume C03 ne la remplace pas. |
-| Curly — tenue marine de Neverland | Monde, dialogue et dossiers | Salut en R21, tâche AE-21 du chapitre 6. La tenue de sauvetage apparaît sur le terminal de R09 et dans l’exercice. |
-| Nibs — tenue de sauvetage | Catalogue et archives | Catalogue C03/index 2, idle mains libres. Aucun PNJ talk ou survivant Nibs présent dans les données actuelles. |
+| Kirsh — tenue grise | Campagne, catalogue et archives | Guide facultatif en R02 vers la commande d’accès au jardin. |
+| Curly — tenue de sauvetage | Campagne, catalogue et archives | Guide facultative en R09 pendant les secours. |
+| Curly — tenue marine de Neverland | Monde, dialogue et dossiers | Salut en R21, tâche AE-21 du chapitre 6. La tenue de sauvetage est réservée à R09 et aux exercices. |
+| Nibs — tenue de sauvetage | Campagne, catalogue et archives | Guide facultative en R10 vers la liaison de service. |
 | Zoo — applique allumée à deux bandes | Aperçu de référence | Référence visuelle et aperçu de validation. Le sélecteur alimenté est prêt, mais R18 reste intrinsèquement hors tension. |
 | Zoo — applique éteinte à deux bandes | Monde | État réellement utilisé sur R18-wall0, R18-wall2 et R18-wall4, sans modifier alimentation ni collisions. |
 | Zoo — pipette et support | Monde | Décoration posée sur R18-island lorsque la table raster est dessinée ; aucun nouveau volume de collision. |
@@ -56,7 +64,7 @@ Vingt portraits paraissent aussi sur les bornes du terrain et dans les archives 
 
 ## Jouer et générer les fichiers
 
-Le builder produit `JOUER_ALIEN_EARTH_V12.html` en y embarquant le code, les styles et les ressources admises. Sa génération et son ouverture `file://` sont des contrôles distincts. La passe8 joue le fichier autonome exact via HTTP en FR/EN, sans sous-requête ; Chromium bloque son ouverture `file://` par politique administrateur avant JavaScript. Le paquet historique de PASS8 contenait 65 fichiers. La distribution Earth de PASS20 en compte 233, dont 34 modules JavaScript et 197 PNG. La sauvegarde utilise l’espace Earth ; le bouton de retour au Tantalus apparaît dans la version servie depuis l’hôte.
+Le builder produit `JOUER_ALIEN_EARTH_V12.html` en y embarquant le code, les styles et les ressources admises. Sa génération et son ouverture `file://` sont des contrôles distincts. La passe8 joue le fichier autonome exact via HTTP en FR/EN, sans sous-requête ; Chromium bloque son ouverture `file://` par politique administrateur avant JavaScript. Le paquet historique de PASS8 contenait 65 fichiers. La distribution Earth de PASS21 en compte 234, dont 35 modules JavaScript et 197 PNG. La sauvegarde utilise l’espace Earth ; le bouton de retour au Tantalus apparaît dans la version servie depuis l’hôte.
 
 Le ZIP `ALIEN_EARTH_V12_MODULE_PUBLIC.zip` est l’export du module public sous `dlc/alien-earth/v12/` ; son nombre de fichiers dépend de la révision construite. Cette édition utilise des modules JavaScript : servir le dossier extrait avec un serveur HTTP local, ou l’intégrer à la distribution native.
 

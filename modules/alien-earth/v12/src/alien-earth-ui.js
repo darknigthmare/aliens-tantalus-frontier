@@ -9,7 +9,8 @@ import { drawEarthSignalV19, getEarthRasterPreviewPoseV12, drawEarthRasterPlateV
 import { drawReferenceHumanV11, drawReferenceWeaponV11 } from './alien-earth-reference-art-v11.js';
 import { sectorReportV8, makeFieldReportV8 } from './alien-earth-investigations-v8.js';
 import { EARTH_DATA } from './alien-earth-data.js';
-import { EarthEngine, ROOM_BY_ID, SAVE_KEY, sanitizeSave, newState, clamp } from './alien-earth-core.js';
+import { EarthGuidedEngineV21 as EarthEngine, sanitizeGuidedSaveV21 as sanitizeSave, guideCaptionV21 } from './alien-earth-guides-pass21.js';
+import { ROOM_BY_ID, SAVE_KEY, newState, clamp } from './alien-earth-core.js';
 import { persistEarthProgress } from './alien-earth-storage-v2.js';
 import { EarthRenderer, drawEarthGuideFallbackV12 } from './alien-earth-renderer.js';
 
@@ -217,6 +218,12 @@ function options(){
  <div class="controls-grid">${[
  ['Références & fidélité','5'],['Changer de dotation','6'],['Mousse du KSG-AL','7'],['Marcher','Q/D ou A/D'],['Profondeur / plan','Z/S ou W/S'],['Interagir / maintenir','E'],['Repousser','F'],['Tirer (Joe / Morrow)','J'],['Recharger','R'],['Résonance de Wendy','V'],['Balise sonore','B'],['Kit de stabilisation','U'],['Relevé de terrain','N maintenu'],['Équipement & secours','I'],['Verrou de porte','X maintenu'],['Réparer le verrou','M maintenu'],['Porter / déposer','P maintenu'],['Écouter à la porte','G maintenu'],['Rassurer un compagnon','T maintenu'],['Regrouper / attendre','H / Y'],['Journal des indices','O'],['Confinement','E au plateau'],['Poser une sonde','1 maintenu'],['Récepteur des sondes','2'],['S’accroupir','C maintenu'],['Courir','Maj maintenu'],['Torche','L'],['Carte / dossiers','Tab / K'],['Pause / vue','Échap / F6']].map(([l,k])=>`<div><span>${l}</span><kbd>${k}</kbd></div>`).join('')}</div><p class="fine">Grilles : E maintenu deux secondes, puis E pour passer. Galeries : marche accroupie imposée, pas de tir ou de portage. Frein : E maintenu 2,5 secondes depuis chaque côté. Les flèches directionnelles fonctionnent aussi. En vue classique, changez de plan aux repères ↕. Il n’y a pas de saut, de conduite libre, de coop ni de manette configurée dans cette version.</p><div class="actions"><button class="primary" data-act="${origin==='briefing'?'briefing':'close'}">Revenir</button><button data-act="export">Exporter</button><button data-act="import">Importer</button></div>`);
 }
+function campaignGuideButtonV21(id){
+ if(!engine.canCallGuide?.(id))return '';
+ const g=engine.localGuide,en=displayLanguageV12==='en',remote=g.mode==='transmission';
+ const verb=remote?(en?'Open remote link':'Ouvrir la liaison à distance'):(en?'Request guidance':'Demander un guide');
+ return `<button data-act="campaignGuide" data-archive="${esc(id)}">${verb} · ${esc(g.name)}</button>`;
+}
 function archiveRecordV12(id){
  const record=getEarthFieldRecordV12(id);if(!record)return '';
  return `<aside style="display:flex;align-items:center;gap:16px;border-block:1px solid #416361;padding:8px 0">
@@ -420,7 +427,11 @@ function handleEvents(){
   else if(e.type==='cameraReport')showCameraReport(e.frame.camera);
   else if(e.type==='puzzle')puzzle(e.task);
   else if(e.type==='dialog')dialog(e.task);
-  else if(e.type==='archive'){returnTo='game';open('archive',header('Archive retrouvée',e.archive.title)+`<p class="lede">${esc(e.archive.text)}</p>${archiveRecordV12(e.archive.id)}<p class="fine">Note originale de l’adaptation, pas une citation de la série.</p><div class="actions"><button class="primary" data-act="close">Refermer le dossier</button></div>`);}
+  else if(e.type==='archive'){returnTo='game';open('archive',header('Archive retrouvée',e.archive.title)+`<p class="lede">${esc(e.archive.text)}</p>${archiveRecordV12(e.archive.id)}<p class="fine">Note originale de l’adaptation, pas une citation de la série.</p><div class="actions"><button class="primary" data-act="close">Refermer le dossier</button>${campaignGuideButtonV21(e.archive.id)}</div>`);}
+  else if(e.type==='guideNote'){
+   const g=e.guide;
+   notify((g.mode==='transmission'?'Transmission · ':'')+g.name+' — '+(displayLanguageV12==='en'?g.en:g.fr));
+  }
   else if(e.type==='goal'){notify(e.text+' — terminé.');sound('goal');}
   else if(e.type==='chapterEnd')chapterEnd(e.chapter);
   else if(e.type==='chapterStart')briefing();
@@ -452,6 +463,9 @@ function updateHud(){
  $('gearLabel').textContent='U '+engine.state.inventory.care+' · B '+engine.state.inventory.decoys+' · ⚙ '+engine.state.parts+' · ⌑ '+engine.state.inventory.capsules;
  $('situationLabel').textContent=engine.serviceAction?engine.serviceAction.label+' '+Math.floor(engine.serviceAction.time/engine.serviceAction.duration*100)+' %':engine.carrying?'PORTE : '+engine.survivorDef(engine.carrying.id).name:engine.scanProgress?'Relevé '+Math.round(engine.scanProgress.time/3*100)+' %':engine.actionV3?'VERROU '+Math.round(engine.actionV3.time*100)+' %':engine.listenWork&&!engine.listenWork.done?'ÉCOUTE…':engine.calmWork&&!engine.calmWork.done?'RASSURER…':engine.hidden?'DISSIMULÉ':engine.state.lightOn?'TORCHE ALLUMÉE':'';
  const nearest=engine.nearestInteraction(),door=engine.nearestDoor();$('interactionLabel').textContent=engine.serviceAction?'Maintenez '+({interact:'E',repair:'M',carry:'P',sensor:'1'}[engine.serviceAction.key])+' · '+engine.serviceAction.label:engine.carrying?'P · Déposer / E · Porte':door?.hatchKey?(engine.hatchOpen(door)?'E · Passer accroupi / G · Écouter':'E maintenu · Dévisser la grille'):door?'E · Porte / X · Verrou / M · Réparer / G · Écouter':nearest?'E · '+nearest.label:(engine.state.presentation==='CLASSIC'?'Q/D · passages ↕ · E interagir':'Q/D · Z/S · E interagir');
+ const caption=guideCaptionV21(engine,displayLanguageV12==='en');
+ if(caption)$('guideLabel').textContent=caption;
+ if(engine.guideAction)$('interactionLabel').textContent=caption;
 }
 function keyAction(code,repeat=false){
  if(modal){if(code==='Escape'&&!repeat)close();return;}
@@ -518,6 +532,10 @@ document.addEventListener('click',event=>{
  if(a==='relayStart'&&['relayIndex','relayReport'].includes(modal)){startRelay(b.dataset.costume);return;}
  if(a==='relayTitle'&&engine.relay){showTitle();return;}
  if(engine.relay&&!['resume','close','pause'].includes(a))return;
+ if(a==='campaignGuide'&&modal==='archive'){
+  if(engine.callGuide(b.dataset.archive)){resume();handleEvents();}
+  return;
+ }
  if(a==='signals'){showSignalsV19();return;}
  if(a==='signalAnswer'){respondToSignalV19(Number(b.dataset.side));return;}
  if(a==='signalRestart'&&modal==='signals'&&readEarthSignalV19(drillV19).complete){
@@ -760,7 +778,7 @@ function showArchiveIndex(){
 }
 function reviewOwnedArchive(id){
  const r=EARTH_DATA.rooms.find(r=>r.archive.id===id);if(!r||!engine.state.archives.includes(id)){notify('Ce document n’a pas été retrouvé.');return;}
- engine.cancelInteraction();returnTo='game';open('archive',header(r.chapter+' · '+r.title,r.archive.title)+`<p class="lede">${esc(r.archive.text)}</p>${archiveRecordV12(r.archive.id)}<p class="fine">Note originale de l’adaptation, retrouvée sur le terrain. Cette relecture ne produit aucun gain.</p><div class="actions"><button data-act="archiveIndex">Les autres documents</button><button data-act="investigations">Tableau d’enquêtes</button><button class="primary" data-act="resume">Revenir au terrain</button></div>`);
+ engine.cancelInteraction();returnTo='game';open('archive',header(r.chapter+' · '+r.title,r.archive.title)+`<p class="lede">${esc(r.archive.text)}</p>${archiveRecordV12(r.archive.id)}<p class="fine">Note originale de l’adaptation, retrouvée sur le terrain. Cette relecture ne produit aucun gain.</p><div class="actions">${campaignGuideButtonV21(r.archive.id)}<button data-act="archiveIndex">Les autres documents</button><button data-act="investigations">Tableau d’enquêtes</button><button class="primary" data-act="resume">Revenir au terrain</button></div>`);
 }
 function showFieldReport(chapterId=engine.chapter.id){
  if(!started)return;

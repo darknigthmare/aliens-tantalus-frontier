@@ -1,5 +1,23 @@
 # Reprise technique et validation — Alien: Earth V12
 
+## Continuation PASS21 — 14 décembre 2026
+
+Le paquet de 234 fichiers contient 35 scripts, une feuille de style, une page HTML et 197 PNG de 385 519 493 octets. Les planches proviennent de PASS20.
+
+La campagne anime les 26 tenues des 25 rôles. **25 tenues sont portées sur place. La dernière est celle de Yutani, visible uniquement par transmission en R31.** Le bouton **Ouvrir la liaison à distance** fait apparaître sa projection bleutée. Elle ne rejoint jamais les survivants. Sur les 22 tenues avec marche, 21 sont physiques et une est projetée. Les quatre autres tenues ont des gestes de dialogue.
+
+L’extension facultative `guidesV21` de la sauvegarde V11 retient par salle une phase et une abscisse. La phase indique l’approche, le rendez-vous, la marche, l’arrivée ou le repérage terminé. La reprise vérifie les bornes de la trajectoire, le sol libre, la visite et l’archive correspondante. L’absence de ce champ conserve le fonctionnement des parties précédentes. La reprise restaure le trajet en cours sans attribuer l’objectif. Les portes et les interactions natives conservent la priorité. En mode de mouvement réduit ou si la planche ne charge pas, le moteur utilise la silhouette fixe du même rôle.
+
+Dans deux terminaux, servir la source et lancer les contrôles.
+
+```sh
+python -m http.server 8721 --bind 127.0.0.1 --directory modules/alien-earth/v12
+python -B scripts/qa-earth-guides-pass21-20261214.py http://127.0.0.1:8721 /tmp/earth-guides all
+node --test --test-concurrency=1 modules/alien-earth/v12/tests/*.test.mjs
+```
+
+Le pilote initialise chaque salle près de sa borne avec les chapitres antérieurs accomplis. Il lit ensuite les archives, utilise les commandes réelles et vérifie les deux profils en mouvement. R11 et R31 utilisent une sauvegarde locale initialisée à la borne puis enregistrée par le jeu lui-même. Le [relevé PASS21](PASS21_20261214.json) détaille les rechargements et les limites. Le pilote de PASS20 relâche la touche de déplacement pendant la capture PNG pour éviter de dépasser le récepteur en R37 et reprend la marche si nécessaire.
+
 ## Continuation PASS20 — 14 décembre 2026
 
 Le paquet de 233 fichiers contient 34 scripts, une feuille de style, une page HTML et 197 PNG de 385 519 493 octets. Les 25 ajouts représentent 48 029 566 octets.

@@ -676,10 +676,49 @@
     const naturalWidth = png.entry.crop[2] * png.scale;
     if (!atWorld(this, png, q, w / naturalWidth, h / png.entry.worldHeight)) return fallback('prop', this, arguments);
   };
+  // The shuttle specimen keeps its simulation ID at every stage. Only the
+  // appearance (including the final resting pose) follows the adult artwork.
+  const morphology = kind => kind === 'captureAdult' ? 'adult' : kind;
+  const tracks = new WeakMap();
+  function creaturePhase(renderer, actor, kind) {
+    const game = renderer.game;
+    if (renderer.reduced || actor.mode === 'stunned' || actor.foam >= .95 ||
+        game.state.failed || !['adult', 'queen'].includes(kind)) {
+      tracks.delete(actor);
+      return 0;
+    }
+    if (kind === 'queen') {
+      // The queen is stationary. She braces and raises her head as she
+      // notices the group. The original timer determines her return to rest.
+      const action = actor.attack;
+      if (action?.duration > 0) {
+        const fraction = 1 - action.remaining / action.duration;
+        return fraction < .18 || fraction > .76 ? 1 : 2;
+      }
+      return actor.cooldown <= 0 && actor.alert > .05 && actor.mode === 'hunt' ? 1 : 0;
+    }
+    if (!actor.moving || actor.attack || !finite(actor.x) || !finite(actor.z)) {
+      tracks.delete(actor);
+      return 0;
+    }
+    // Distance drives the contacts. Repainting a paused room, a save import
+    // or a transfer to another room cannot advance an actor's previous stride.
+    const last = tracks.get(actor), room = game.room.id, time = game.state.stats.time;
+    const current = { room, time, x: actor.x, z: actor.z, stride: 0 };
+    if (last && room === last.room && time >= last.time && time - last.time < .45) {
+      const travel = time === last.time ? 0 : game.distance(actor, last);
+      if (travel < 76) current.stride = (last.stride + travel) % 52;
+    }
+    tracks.set(actor, current);
+    return current.stride >= 26 ? 1 : 0;
+  }
   R.alien = function (e, t) {
-    // captureAdult is a simulation role for the same adult morphology, not a
-    // separate species. Never mutate the kind or reuse a living pose for death.
-    const png = asset('creatures', e.kind === 'captureAdult' ? 'adult' : e.kind, e.facing || 1);
+    if (e.hp <= 0 || e.mode === 'captured' || e.mode === 'dead') return;
+    const kind = morphology(e.kind), facing = e.facing || 1;
+    const base = asset('creatures', kind, facing);
+    const phase = creaturePhase(this, e, kind);
+    const pose = base && phase && asset('creatures', kind + '-step-' + phase, facing);
+    const png = pose && pose.entry.phase === phase && pose.entry.morphology === kind ? pose : base;
     const q = this.pos(e.x, this.game.zFor(e)), s = this.unit * (.85 + this.game.zFor(e) * .33);
     let body = false;
     if (png) {
@@ -734,6 +773,60 @@
     const p = renderer.pos(door.x, g.zFor(door));
     renderer.ellipse(p.x, p.y, 26 * u, 8 * u, ink + '44');
   }
+  // Floor effects share the native simulation clock. Pausing or loading a
+  // save never advances the artwork or starts an independent event.
+  function floorEffect(renderer, base, frame, q, anchor, alpha) {
+    const draw = png => {
+      const point = png && localPoint(png, anchor);
+      if (!point) return false;
+      const u = renderer.unit;
+      return atWorld(renderer, png, { x: q.x - point.x * u, y: q.y - point.y * u });
+    };
+    const c = renderer.ctx;
+    c.save();
+    try {
+      c.globalAlpha *= alpha;
+      if (!draw(asset('effects', frame)) && frame !== base) draw(asset('effects', base));
+    } finally { c.restore(); }
+  }
+  function electricFloor(renderer, hazard, status) {
+    if (status.phase === 'stopped' || status.phase === 'safe') return;
+    // Start decoding during the warning. The arc still has exactly its native
+    // active window and its three authored contact points in world-art.js.
+    load('effects', 'spark');
+    if (!renderer.reduced) {
+      load('effects', 'spark-rise');
+      load('effects', 'spark-fade');
+    }
+    if (status.phase !== 'active' || !(status.remaining > 0)) return;
+    const g = renderer.game;
+    const q = renderer.pos(hazard.x, g.mode === 'SIDE' ? .55 : hazard.z);
+    const age = 1 - status.remaining / hazard.active;
+    for (let i = 0; i < 3; i++) {
+      const point = { x: q.x - 55 + 48 * i, y: q.y };
+      // The central filament heats first. The outer two cool first.
+      const lead = i === 1 ? .15 : .25;
+      const frame = renderer.reduced ? 'spark' :
+        age < lead ? 'spark-rise' : age < 1 - lead ? 'spark' : 'spark-fade';
+      const opacity = renderer.reduced ? .78 : Math.min(1, (1 - age) * 6);
+      floorEffect(renderer, 'spark', frame, point, 'impactAnchor', opacity);
+    }
+  }
+  function liquidFloor(renderer, pool) {
+    const g = renderer.game;
+    const q = renderer.pos(pool.x, g.zFor(pool));
+    // The seven-second lifetime is stored with each pool. Keep the full
+    // footprint on arrival and use the original sprite for reduced motion.
+    let frame = 'acid';
+    if (!renderer.reduced) {
+      load('effects', 'acid-rise');
+      load('effects', 'acid-fade');
+      if (pool.time < 1.6) frame = 'acid-fade';
+      else if (pool.time < 6.85 && pool.time > 5.65) frame = 'acid-rise';
+    }
+    const opacity = renderer.reduced ? 1 : Math.min(1, pool.time / .65);
+    floorEffect(renderer, 'acid', frame, q, 'groundAnchor', opacity);
+  }
   R.tacticalGround = function (t) {
     routeGuide(this);
     fallback('tacticalGround', this, arguments);
@@ -741,7 +834,9 @@
     // warning text and damage logic remain entirely owned by the campaign.
     const g = this.game, u = this.unit;
     for (const hazard of g.room.hazards || []) {
-      const { phase } = g.hazardStatus(hazard);
+      const status = g.hazardStatus(hazard);
+      if (hazard.kind === 'arc') electricFloor(this, hazard, status);
+      const { phase } = status;
       const panel = asset('equipment', 'hazard-' + phase);
       if (panel?.entry.phase !== phase || !panel.entry.sceneScope?.includes(g.room.id)) continue;
       const q = this.pos(hazard.x, g.mode === 'SIDE' ? .55 : hazard.z);
@@ -749,12 +844,7 @@
     }
     // This native stage runs before corpses and actors. The original draw()
     // still paints acid's bubbles, footprint and ACIDE warning over the PNG.
-    for (const a of this.game.rs.acid) if (a.time > 0) {
-      const png = asset('effects', 'acid'), ground = png && localPoint(png, 'groundAnchor');
-      if (!ground) continue;
-      const q = this.pos(a.x, this.game.zFor(a));
-      atWorld(this, png, { x: q.x - ground.x * this.unit, y: q.y - ground.y * this.unit });
-    }
+    for (const a of g.rs.acid) if (a.time > 0) liquidFloor(this, a);
   };
   function liftDoor(renderer, d) {
     const g = renderer.game, c = renderer.ctx, u = renderer.unit, p = d.portal || {}, m = p.mount || 'back';
@@ -1008,8 +1098,34 @@
     c.restore();
   };
   R.corpse = function (e) {
-    const png = asset('corpses', e.kind, e.facing || 1);
-    if (!png || !atWorld(this, png, this.pos(e.x, this.game.zFor(e)), this.unit)) return fallback('corpse', this, arguments);
+    // Legacy saves retain position and kind, but omit facing on remains.
+    // Recover it only from a matching dead actor at exactly this position.
+    const kind = morphology(e.kind);
+    const original = !e.facing && (kind === 'adult' || kind === 'queen') &&
+      this.game.rs.enemies.find(a => a.kind === e.kind && a.mode === 'dead' && a.hp === 0 &&
+        a.x === e.x && a.z === e.z);
+    const png = asset('corpses', kind, e.facing || original?.facing || 1);
+    if (!png) return fallback('corpse', this, arguments);
+    const z = this.game.zFor(e);
+    const scale = this.unit * (kind === 'adult' || kind === 'queen' ? .85 + z * .33 : 1);
+    // A grounded queen can cover the whole party even a fraction of a depth
+    // lane behind her. Fade only when her projected body crosses a party member.
+    if (kind === 'queen') {
+      const g = this.game, [left, , width] = png.entry.crop;
+      const half = width * png.scale * scale / 2;
+      const centre = e.x + (left + width / 2 - png.entry.pivot[0]) * png.flip * png.scale * scale;
+      const covered = actor => actor && g.zFor(actor) < z && Math.abs(actor.x - centre) < half + 18 * this.unit;
+      if (covered(g.p) || covered(g.state.companion)) {
+        const c = this.ctx;
+        c.save();
+        try {
+          c.globalAlpha *= .42;
+          if (atWorld(this, png, this.pos(e.x, z), scale)) return;
+        } finally { c.restore(); }
+        return fallback('corpse', this, arguments);
+      }
+    }
+    if (!atWorld(this, png, this.pos(e.x, z), scale)) return fallback('corpse', this, arguments);
   };
   R.egg = function (a, scale = 1) {
     const png = asset('organic', 'egg');

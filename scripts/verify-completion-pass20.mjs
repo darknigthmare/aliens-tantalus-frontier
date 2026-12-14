@@ -1,11 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
-import { compareRows, completion, earthDeployment, lines } from './completion-pass20.mjs';
+import { existsSync } from 'node:fs';
+import { compareRows, completion, earthDeployment, lines, readPublishedPass20 as read } from './completion-pass20.mjs';
 import { EARTH_RELAYS_V20 } from '../modules/alien-earth/v12/src/alien-earth-relays-pass20.js';
 import { dashboard } from './completion-pass19.mjs';
 
-const read = path=>JSON.parse(readFileSync(new URL('../'+path,import.meta.url),'utf8'));
+
 const baseline=read('docs/development/BIBLES_CONTINUATION_PASS19_20261214.json').completion;
 
 test('Un bilan interdit les cibles réduites, unités changées, ajouts, omissions et doublons',()=>{

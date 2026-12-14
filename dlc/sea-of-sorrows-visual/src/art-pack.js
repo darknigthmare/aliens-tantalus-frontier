@@ -5,7 +5,7 @@
 root.SoSArtPack = {
   "version": 1,
   "coordinateSpace": "source-image-pixels",
-  "spriteCount": 253,
+  "spriteCount": 263,
   "assets": {
     "characters": {
       "adams": {
@@ -1654,6 +1654,79 @@ root.SoSArtPack = {
         ],
         "worldHeight": 18,
         "facing": "none"
+      },
+      "adult": {
+        "src": "sprites/corpses/adult.png",
+        "width": 1903,
+        "height": 826,
+        "crop": [
+          30,
+          90,
+          1840,
+          673
+        ],
+        "pivot": [
+          1035,
+          761
+        ],
+        "worldHeight": 64,
+        "facing": "right",
+        "label": "Adulte · au sol",
+        "sceneScope": [
+          "s19",
+          "s20",
+          "s21",
+          "s22",
+          "s23",
+          "s24",
+          "s25",
+          "s26",
+          "s27",
+          "s28",
+          "s29",
+          "s30",
+          "s31",
+          "s32",
+          "s34",
+          "s35",
+          "s36",
+          "s37",
+          "s48"
+        ],
+        "morphology": "adult",
+        "phase": 0,
+        "pose": "resting",
+        "kindScope": [
+          "adult",
+          "captureAdult"
+        ]
+      },
+      "queen": {
+        "src": "sprites/corpses/queen.png",
+        "width": 1902,
+        "height": 827,
+        "crop": [
+          16,
+          231,
+          1862,
+          523
+        ],
+        "pivot": [
+          1010,
+          752
+        ],
+        "worldHeight": 170,
+        "facing": "right",
+        "label": "Reine · au sol",
+        "sceneScope": [
+          "s33"
+        ],
+        "morphology": "queen",
+        "phase": 0,
+        "pose": "resting",
+        "kindScope": [
+          "queen"
+        ]
       }
     },
     "creatures": {
@@ -1691,6 +1764,152 @@ root.SoSArtPack = {
         "worldHeight": 425,
         "facing": "right",
         "label": "Reine xénomorphe"
+      },
+      "adult": {
+        "src": "sprites/creatures/adult.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          62,
+          23,
+          1406,
+          981
+        ],
+        "pivot": [
+          1080,
+          1002
+        ],
+        "worldHeight": 145,
+        "facing": "right",
+        "label": "Adulte · veille",
+        "sceneScope": [
+          "s19",
+          "s20",
+          "s21",
+          "s22",
+          "s23",
+          "s24",
+          "s25",
+          "s26",
+          "s27",
+          "s28",
+          "s29",
+          "s30",
+          "s31",
+          "s32",
+          "s34",
+          "s35",
+          "s36",
+          "s37",
+          "s48"
+        ],
+        "morphology": "adult",
+        "phase": 0,
+        "pose": "idle",
+        "kindScope": [
+          "adult",
+          "captureAdult"
+        ]
+      },
+      "adult-step-1": {
+        "src": "sprites/creatures/adult-step-1.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          52,
+          21,
+          1461,
+          955
+        ],
+        "pivot": [
+          945,
+          974
+        ],
+        "worldHeight": 145,
+        "facing": "right",
+        "label": "Adulte · premier appui",
+        "sceneScope": [
+          "s19",
+          "s20",
+          "s21",
+          "s22",
+          "s23",
+          "s24",
+          "s25",
+          "s26",
+          "s27",
+          "s28",
+          "s29",
+          "s30",
+          "s31",
+          "s32",
+          "s34",
+          "s35",
+          "s36",
+          "s37",
+          "s48"
+        ],
+        "morphology": "adult",
+        "phase": 1,
+        "pose": "motion",
+        "kindScope": [
+          "adult",
+          "captureAdult"
+        ]
+      },
+      "queen-step-1": {
+        "src": "sprites/creatures/queen-step-1.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          16,
+          3,
+          1478,
+          1016
+        ],
+        "pivot": [
+          763,
+          1017
+        ],
+        "worldHeight": 425,
+        "facing": "right",
+        "label": "Reine · tension",
+        "sceneScope": [
+          "s33"
+        ],
+        "morphology": "queen",
+        "phase": 1,
+        "pose": "motion",
+        "kindScope": [
+          "queen"
+        ]
+      },
+      "queen-step-2": {
+        "src": "sprites/creatures/queen-step-2.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          18,
+          6,
+          1448,
+          1012
+        ],
+        "pivot": [
+          763,
+          1016
+        ],
+        "worldHeight": 425,
+        "facing": "right",
+        "label": "Reine · tête dressée",
+        "sceneScope": [
+          "s33"
+        ],
+        "morphology": "queen",
+        "phase": 2,
+        "pose": "motion",
+        "kindScope": [
+          "queen"
+        ]
       }
     },
     "decor": {
@@ -3740,6 +3959,156 @@ root.SoSArtPack = {
         "impactAnchor": [
           755,
           531
+        ]
+      },
+      "acid-rise": {
+        "src": "sprites/effects/acid-rise.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          350,
+          316,
+          1467,
+          359
+        ],
+        "pivot": [
+          1083,
+          500
+        ],
+        "worldHeight": 17,
+        "facing": "none",
+        "label": "Nappe acide · formation",
+        "sceneScope": [
+          "s19",
+          "s20",
+          "s21",
+          "s22",
+          "s23",
+          "s24",
+          "s25",
+          "s26",
+          "s27",
+          "s28",
+          "s29",
+          "s30",
+          "s31",
+          "s32",
+          "s33",
+          "s34",
+          "s35",
+          "s36",
+          "s37",
+          "s48",
+          "s50"
+        ],
+        "phase": "rise",
+        "stateSource": "effects/acid",
+        "groundAnchor": [
+          1083,
+          500
+        ]
+      },
+      "acid-fade": {
+        "src": "sprites/effects/acid-fade.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          135,
+          204,
+          1881,
+          345
+        ],
+        "pivot": [
+          1076,
+          376
+        ],
+        "worldHeight": 12,
+        "facing": "none",
+        "label": "Nappe acide · dissipation",
+        "sceneScope": [
+          "s19",
+          "s20",
+          "s21",
+          "s22",
+          "s23",
+          "s24",
+          "s25",
+          "s26",
+          "s27",
+          "s28",
+          "s29",
+          "s30",
+          "s31",
+          "s32",
+          "s33",
+          "s34",
+          "s35",
+          "s36",
+          "s37",
+          "s48",
+          "s50"
+        ],
+        "phase": "fade",
+        "stateSource": "effects/acid",
+        "groundAnchor": [
+          1076,
+          376
+        ]
+      },
+      "spark-rise": {
+        "src": "sprites/effects/spark-rise.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          539,
+          312,
+          433,
+          434
+        ],
+        "pivot": [
+          756,
+          529
+        ],
+        "worldHeight": 19,
+        "facing": "none",
+        "label": "Arc électrique · amorce",
+        "sceneScope": [
+          "s18",
+          "s31"
+        ],
+        "phase": "rise",
+        "stateSource": "effects/spark",
+        "impactAnchor": [
+          756,
+          529
+        ]
+      },
+      "spark-fade": {
+        "src": "sprites/effects/spark-fade.png",
+        "width": 1774,
+        "height": 887,
+        "crop": [
+          663,
+          267,
+          446,
+          441
+        ],
+        "pivot": [
+          880,
+          431
+        ],
+        "worldHeight": 31,
+        "facing": "none",
+        "label": "Arc électrique · extinction",
+        "sceneScope": [
+          "s18",
+          "s31"
+        ],
+        "phase": "fade",
+        "stateSource": "effects/spark",
+        "impactAnchor": [
+          880,
+          431
         ]
       }
     },

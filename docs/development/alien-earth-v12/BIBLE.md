@@ -1,6 +1,43 @@
 # Alien: Earth — bible de contenu et suivi V12
 
-## État courant — PASS20 du 14 décembre 2026
+## État courant — PASS21 du 14 décembre 2026
+
+### Suivre un guide en campagne
+
+Avant de remplir l’objectif d’une salle, lisez son archive avec **E**. Si le dossier propose **Demander un guide**, sélectionnez ce bouton. Vous pouvez aussi refermer le dossier puis appuyer sur **E** près de la borne. Descendez au premier plan avec **↓**. Dans la galerie R02, avancez d’abord vers la droite pour contourner les sièges. Rejoignez la personne annoncée, appuyez sur **E** pour la suivre et marchez vers la droite. Elle attend si vous restez en arrière. À l’arrivée, appuyez à nouveau sur **E** pour découvrir le repère et recevoir un conseil. L’objectif reste à accomplir. Les commandes tactiles permettent les mêmes actions.
+
+La campagne anime les 26 tenues des 25 rôles. **25 tenues sont portées sur place. La dernière est celle de Yutani, visible uniquement par transmission en R31.** Le bouton **Ouvrir la liaison à distance** fait apparaître sa projection bleutée. Elle ne rejoint jamais les survivants. Sur les 22 tenues avec marche, 21 sont physiques et une est projetée. Les quatre autres tenues ont des gestes de dialogue.
+
+Les 18 accompagnateurs et la projection sont des aides facultatives conçues pour le jeu. Le retour en arrière sur le Maginot conserve le point de vue de Morrow. Il bénéficie de sa propre marche à pied en C05. Aucun second Morrow ne sort de la borne AR-20. Les tâches, les choix narratifs et les récompenses demeurent inchangés. Les interventions ne valent pas preuve d’une apparition dans la série.
+
+| Salle | Personnage | Présence | Borne | Objectif local | Planches réutilisées |
+| --- | --- | --- | --- | --- | --- |
+| C01 · R02 · Galerie des hybrides | Kirsh | Guide | AR-02 | AE-02 · Rétablir l’accès au jardin | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/kirsh-relay.png) |
+| C02 · R06 · Brèche du Maginot | Siberian | Guide | AR-06 | AE-06 · Identifier un accès praticable | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/siberian-relay.png) |
+| C03 · R09 · Couloir des appartements | Curly | Guide | AR-09 | AE-09 · Suivre la trace des secours | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/curly-relay.png) |
+| C03 · R10 · Appartement traversant | Nibs | Guide | AR-10 | AE-10 · Ouvrir la liaison de service | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/nibs-relay.png) |
+| C03 · R11 · Quai de chargement · conteneur | Smee | Guide | AR-11 | AE-11 · Libérer Joe | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/smee-relay.png) |
+| C03 · R12 · Quai · zone de récupération | Slightly | Guide | AR-12 | AE-12 · Sécuriser le point d’embarquement | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/slightly-relay.png) |
+| C05 · R17 · Chambre cryogénique étendue | Clem | Guide | AR-17 | AE-17 · Réveiller les systèmes de secours | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/clem-relay.png) |
+| C05 · R18 · Le Zoo · échantillons du Maginot | Teng | Guide | AR-18 | AE-18 · Récupérer le manifeste de cargaison | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/teng-relay.png) |
+| C05 · R19 · Coursive d’ingénierie du Maginot | Petrovich | Guide | AR-19 | AE-19 · Dériver les commandes de secours | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/petrovich-relay.png) |
+| C05 · R20 · Chambre d’impact | Morrow | Joueur | AR-20 | AE-20 · Verrouiller la chambre d’impact | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/morrow-relay.png) |
+| C08 · R31 · Résidence de Kavalier | Yutani | Transmission à distance | AR-31 | AE-31 · Faire tomber les derniers verrous | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/yutani-relay.png) |
+| C02 · R35 · Poste de triage | Rashidi | Guide | AR-35 | AE-35 · Dégager Leïla | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/rashidi-relay.png) |
+| C01 · R57 · Dortoir des hybrides | Tootles | Guide | AR-57 | AE-57 · Lire le registre des lits | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/tootles-relay.png) |
+| C05 · R59 · Passerelle du Maginot | Rahim | Guide | AR-59 | AE-59 · Vérifier le journal de navigation | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/rahim-relay.png) |
+| C05 · R60 · Réfectoire du Maginot | Chibuzo | Guide | AR-60 | AE-60 · Examiner la table du bord | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/chibuzo-relay.png) |
+| C05 · R61 · Interface MU/TH/UR | Sullivan | Guide | AR-61 | AE-61 · Consulter la liaison du bord | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/sullivan-relay.png) |
+| C05 · R63 · Medbay One | Dr. Zaveri | Guide | AR-63 | AE-63 · Vérifier la quarantaine médicale | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/zaveri-relay.png) |
+| C05 · R64 · Salle des machines · Engineering Room | Shmuel | Guide | AR-64 | AE-64 · Tracer le transfert des fonctions | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/shmuel-relay.png) |
+| C05 · R65 · Chambre de confinement du Maginot | Malachite | Guide | AR-65 | AE-65 · Inspecter les chaînes de confinement | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/malachite-relay.png) |
+| C01 · R68 · Salle d’entretien (« Talking Room ») | Atom Eins | Guide | AR-68 | AE-68 · Consigner l’entretien | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/atom-relay.png) |
+
+Les affectations du tableau indiquent la salle de référence de chaque contrôle. Morrow peut aussi marcher dans les autres salles de son chapitre qui autorisent la marche debout. Les exercices de relais conservent leur progression dans l’onglet, à part de celle de la campagne.
+
+Le [relevé PASS21](PASS21_20261214.json) recense les huit poses observées par rôle. Les 197 PNG gardent leurs empreintes. La ressemblance des visages, les coutures et les contacts au sol restent à vérifier. La silhouette de Sullivan est provisoire.
+
+## Historique — PASS20 du 14 décembre 2026
 
 ### Relais de terrain
 
@@ -700,7 +737,7 @@ Les six matériaux ci-dessus ont un effet de bruit dans le jeu. Ils ne constitue
 ## 10. Manquants prioritaires et critères de clôture
 
 1. Vérifier une référence individuelle de Sullivan. Sa silhouette provisoire complète le registre des 25 rôles.
-2. Compléter les transitions et les actions en campagne. Les 26 tenues se déplacent dans les relais, mais seules Wendy et la version escortée de Joe disposent d’une marche en PNG en campagne. Les vingt portraits conservent leurs gestes. Documenter chaque nouvelle présence et son rôle avant de modifier le récit.
+2. Compléter les transitions et les actions en campagne. Dame Sylvia, Arthur, Curly en tenue de Neverland et Boy disposent de gestes de dialogue. Leur marche reste cantonnée aux relais. Comparer les 22 marches de campagne aux sources et vérifier les rencontres au fil d’une partie complète.
 3. Compléter les transitions et angles manquants des huit profils de créatures. Les 72 poses du lecteur manuel et leurs limites figurent dans `inventory.json`.
 4. Compléter les armes et accessoires des treize lignes de référence, puis les variantes des 49 types de props ; garder les outils inventés séparés de l’équipement attesté.
 5. Documenter véhicules, vaisseau, terrains et extérieurs avant génération ; ne pas remplacer les inconnues par un modèle générique présenté comme canon.

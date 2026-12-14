@@ -82,9 +82,12 @@ def play(page, routes, out):
         capture = costume + "-relay.png"
         page.keyboard.down(right)
         page.wait_for_function("poses.length===8")
-        page.screenshot(path=out / capture)
-        page.wait_for_function("e().inReach")
+        # A slow PNG capture used to carry the player past a middle receiver.
         page.keyboard.up(right)
+        page.screenshot(path=out / capture)
+        if not page.evaluate("e().inReach"):
+            move(page, right, "e().inReach")
+        assert page.evaluate("e().inReach")
         frames = page.evaluate("poses")
         assert sorted(a["frame"] for a in frames) == (list(range(8)) if len(r["sheets"]) == 1 else sorted(list(range(4))*2))
         assert all(len([a for a in frames if a["facing"] == side]) == 4 for side in (-1, 1))

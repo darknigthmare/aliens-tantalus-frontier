@@ -301,6 +301,24 @@ export function drawEarthRelayV20(c,costume,actor,x,y,scale,reduced=false,escort
   });
 }
 
+// Only the campaign engine supplies guide movement or Morrow's body step.
+// At rest (including reduced motion) retain the supplied still for this role.
+export function drawEarthCampaignV21(c,role,actor,x,y,scale,reduced=false){
+  const id=role+'-relay';
+  if(!Object.hasOwn(EARTH_RELAY_SHEETS_V20,id)||![-1,1].includes(actor?.facing)||
+     ![x,y,scale,actor.distance].every(Number.isFinite)||scale<=0||actor.distance<0)return false;
+  const usage=(role==='yutani'?'transmission:':'campaign:')+role;
+  const shadow=ctx=>{
+    ctx.fillStyle=role==='yutani'?'#68f8eb88':'#0007';
+    ctx.beginPath();ctx.ellipse(x,y+scale,29*scale,5*scale,0,0,Math.PI*2);ctx.fill();
+  };
+  if(actor.moving&&!reduced){
+    const frame=(actor.facing===1?4:0)+Math.floor(actor.distance/30)%4;
+    if(drawEarthRasterImageV12(c,id,{x,y,scale,frame},usage,shadow))return true;
+  }
+  return drawEarthRasterImageV12(c,role+'-idle',{x,y,maxHeight:122,scale,facing:actor.facing},usage+':idle',shadow);
+}
+
 // Signals are instructional portraits. No character pose is changed.
 export function drawEarthSignalV19(c,role,frame,x,y,height,surface){
   const id=role+'-signal';
@@ -328,8 +346,8 @@ export function selectEarthRasterHumanV12(role,pose={}){
   if(pose.raster===false||pose.moving||pose.acting||pose.crouching||pose.lowPassage||pose.carrying)return null;
   const weapon=pose.weapon??(role==='joe'?'mcsx':role==='morrow'?'wy-pistol':'none');
   if(role==='curly'&&pose.chapter===5&&pose.nativeRoomId==='R21'&&pose.nativeTaskId==='AE-21'&&weapon==='none'&&!pose.initial)return 'curly-neverland-idle';
-  // These uniforms have no authored campaign actor. An ordinary world pose
-  // never opts into a catalogue image or silently invents a new NPC presence.
+  // An ordinary world pose never opts into a catalogue image. Optional
+  // campaign guides have their own validated activation and drawing path.
   if(role==='sullivan')return pose.cataloguePreview===true&&pose.referenceCostume==='game-sullivan'&&weapon==='none'&&!pose.initial?'sullivan-idle':null;
   if(['smee','slightly','tootles'].includes(role))return pose.cataloguePreview===true&&pose.chapter===2&&weapon==='none'&&!pose.initial?role+'-idle':null;
   if(['siberian','rashidi','atom','yutani','zaveri','rahim','clem','teng','chibuzo','malachite','shmuel','petrovich'].includes(role))return pose.cataloguePreview===true&&pose.referenceCostume==='fx-'+role&&weapon==='none'&&!pose.initial?role+'-idle':null;

@@ -1,0 +1,401 @@
+{
+  "schema": 1,
+  "version": "0.10.19",
+  "date": "2026-12-14",
+  "parentCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+  "newOriginalPngs": 9,
+  "successfulImageCalls": 9,
+  "admittedPngs": 10,
+  "supersededCandidates": [],
+  "refusedNewAssetIds": [
+    "creatures/adult",
+    "creatures/adult-step-2"
+  ],
+  "reusedProjectAssetIds": [
+    "creatures/adult"
+  ],
+  "refusedRequests": [
+    {
+      "id": "creatures/adult",
+      "reason": "Generation declined. No image or pixels received.",
+      "request": "Using the supplied game sprite as the exact model sheet, paint a single new pose of this same fictional creature as a transparent RGBA game sprite.  Landscape 3:2 composition. The feet lie on a shared, invisible horizontal baseline, head near the top of the frame. Preserve the character’s size in frame and the bend in the spine. A poised watchful idle stance rather than a stride. Feet planted a short distance apart, knees lightly flexed. Lower its shoulders a little and angle its head slightly down. Two hands hanging loosely in front and behind the chest. The adult has just two arms and two legs, an elongated ridged dome, ivory teeth, three curved tubes rising behind its spine, a slim waist, articulated rib cage and one single long segmented tail that curls up on the left. Preserve the head design and the relative length of limbs. Match the supplied side-on camera, strict side profile facing the viewer’s RIGHT, and match all its anatomical details, proportions and surface pattern faithfully. Strong readable silhouette, delicate speckled reflections on the glossy near-black ridged shell, faint cool steel-blue highlights against deep charcoal shading in the same detailed hand-painted realistic game style. Clean sharply cut out alpha edges. Entire figure visible including every crest tip, foot, tail tip and finger with 4 percent of real empty transparent margin on every edge. One complete isolated sprite only. No writing, numbers, border, backdrop, floor, shadow, aura, glow or vignette. No other objects, humans, weapons, wounds, liquids or gore."
+    },
+    {
+      "id": "creatures/adult-step-2",
+      "reason": "Generation declined. No image or pixels received.",
+      "request": "Using the supplied game sprite as the exact model sheet, paint a single new pose of this same fictional creature as a transparent RGBA game sprite.  Landscape 3:2 composition. The feet lie on a shared, invisible horizontal baseline, head near the top of the frame. Preserve the character’s size in frame and the bend in the spine. New walking frame at the opposite contact of a stride. The large brightly lit NEAR leg extends far BACK to the LEFT, heel lifted, only the toes behind the hips touching the ground. The darker FAR leg advances well FORWARD to the RIGHT, foot bearing the weight, toes pointing right. The prominent brightly lit NEAR arm crosses in front of the torso and reaches FORWARD to the RIGHT with fingers below the head, while the darker FAR arm swings behind the hip to the LEFT. The tail sweeps in a low curve behind the stride. The adult has just two arms and two legs, an elongated ridged dome, ivory teeth, three curved tubes rising behind its spine, a slim waist, articulated rib cage and one single long segmented tail that curls up on the left. Preserve the head design and the relative length of limbs. Match the supplied side-on camera, strict side profile facing the viewer’s RIGHT, and match all its anatomical details, proportions and surface pattern faithfully. Strong readable silhouette, delicate speckled reflections on the glossy near-black ridged shell, faint cool steel-blue highlights against deep charcoal shading in the same detailed hand-painted realistic game style. Clean sharply cut out alpha edges. Entire figure visible including every crest tip, foot, tail tip and finger with 4 percent of real empty transparent margin on every edge. One complete isolated sprite only. No writing, numbers, border, backdrop, floor, shadow, aura, glow or vignette. No other objects, humans, weapons, wounds, liquids or gore."
+    }
+  ],
+  "generator": "image_gen",
+  "transparentBackground": true,
+  "pixelEditing": false,
+  "canonicalOneToOneCertified": false,
+  "projectSources": [
+    {
+      "path": "dlc/sea-of-sorrows/data/campaign.json",
+      "sha256": "9e6a975031967dc2a18709f24e6cc23523c2418c827c8af6ac09a63e6a0bddf0"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/src/core.js",
+      "sha256": "987dfd21417803619c2dfbe655f9daba090684d88a27ae3f406cf7988fb7001d"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/adult-idle-right.png",
+      "sha256": "c791a14045116531425d270c3edd61384b063d82a0bddf4e23195e9397ecb65f"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/queen.png",
+      "sha256": "0f882eff7928bcd130d09676e3117616656de7dc9c8e401c85b2ded8857f6251"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/adult-dead-right.png",
+      "sha256": "a856860b93e01d0b5fc862b7b592c99ab4c10515e3d2accad3c1dbb46b7ed0fb"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/effects/acid.png",
+      "sha256": "ffe8719cc542e03c494e62dd5552f4d5df3ecfd7655489b41cf539b5d118b1fe"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/effects/spark.png",
+      "sha256": "5e8d62e424bdacc69874b527deb46fd3dad482e59f047ad2b5dd6661b4d20300"
+    }
+  ],
+  "assets": [
+    {
+      "id": "creatures/adult",
+      "label": "Adulte · veille",
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/adult.png",
+      "sha256": "c791a14045116531425d270c3edd61384b063d82a0bddf4e23195e9397ecb65f",
+      "sizeBytes": 1801730,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Living adult at rest or with reduced motion. Room IDs are initial spawns. Presentation follows actors through native transfers. Same artwork for the simulation role captureAdult.",
+      "adaptation": "Supplied artwork reused byte-for-byte. The separate new pose request was refused and produced no image.",
+      "roomIds": [
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s30",
+        "s31",
+        "s32",
+        "s34",
+        "s35",
+        "s36",
+        "s37",
+        "s48"
+      ],
+      "prompt": null,
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/adult-idle-right.png",
+      "referenceImages": [
+        "dlc/fleuve-de-la-douleur/visual-v1/assets/adult-idle-right.png"
+      ],
+      "reused": true,
+      "provenance": "project-reuse",
+      "referenceSha256": "c791a14045116531425d270c3edd61384b063d82a0bddf4e23195e9397ecb65f"
+    },
+    {
+      "id": "creatures/adult-step-1",
+      "label": "Adulte · premier appui",
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/adult-step-1.png",
+      "sha256": "1445f5efa94179ad816faa928f3a579c010f7a607704d14477071945e16cfc46",
+      "sizeBytes": 1976017,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Moving contact of the adult, driven by distance. Room IDs are initial spawns. Presentation follows actors through native transfers. Same artwork for the simulation role captureAdult.",
+      "adaptation": "Original interpretation for this project. Appearance is not certified.",
+      "roomIds": [
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s30",
+        "s31",
+        "s32",
+        "s34",
+        "s35",
+        "s36",
+        "s37",
+        "s48"
+      ],
+      "prompt": "Using the supplied game sprite as the exact model sheet, paint a single new pose of this same fictional creature as a transparent RGBA game sprite.  Landscape 3:2 composition. The feet lie on a shared, invisible horizontal baseline, head near the top of the frame. Preserve the character’s size in frame and the bend in the spine. New walking frame at the instant of first contact. The NEAR leg, brightly lit and visible IN FRONT of the other leg, reaches far forward to the RIGHT and takes the weight on a flat foot with toes pointing right. The darker FAR leg trails well behind on the LEFT, heel raised, toes still touching the ground. The prominent NEAR arm swings BACK to the LEFT past the hip, hand pointing downward, while the darker FAR arm extends FORWARD towards the RIGHT. This strong diagonal arm and leg counter-swing needs to be clearly readable. The tail balances the stride with a slightly raised curve. The adult has just two arms and two legs, an elongated ridged dome, ivory teeth, three curved tubes rising behind its spine, a slim waist, articulated rib cage and one single long segmented tail that curls up on the left. Preserve the head design and the relative length of limbs. Match the supplied side-on camera, strict side profile facing the viewer’s RIGHT, and match all its anatomical details, proportions and surface pattern faithfully. Strong readable silhouette, delicate speckled reflections on the glossy near-black ridged shell, faint cool steel-blue highlights against deep charcoal shading in the same detailed hand-painted realistic game style. Clean sharply cut out alpha edges. Entire figure visible including every crest tip, foot, tail tip and finger with 4 percent of real empty transparent margin on every edge. One complete isolated sprite only. No writing, numbers, border, backdrop, floor, shadow, aura, glow or vignette. No other objects, humans, weapons, wounds, liquids or gore.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/adult-idle-right.png",
+      "referenceImages": [
+        "dlc/fleuve-de-la-douleur/visual-v1/assets/adult-idle-right.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "c791a14045116531425d270c3edd61384b063d82a0bddf4e23195e9397ecb65f"
+    },
+    {
+      "id": "creatures/queen-step-1",
+      "label": "Reine · tension",
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/queen-step-1.png",
+      "sha256": "ede2ee8373c54c2436b2287daf0ca3d9bc411796996c874ace90b26e7d643844",
+      "sizeBytes": 2243014,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Stationary queen, responding to her native alert state. Room IDs are initial spawns. Presentation follows actors through native transfers.",
+      "adaptation": "Original interpretation for this project. Appearance is not certified.",
+      "roomIds": [
+        "s33"
+      ],
+      "prompt": "Using the supplied game sprite as the exact model sheet, paint a single new pose of this same fictional creature as a transparent RGBA game sprite.  Landscape 3:2 composition. The feet lie on a shared, invisible horizontal baseline, head near the top of the frame. Preserve the character’s size in frame and the bend in the spine. Alert posture, first subtle weight shift in place. Both feet are planted in exactly the same positions as in the provided artwork, toes and heels resting on a common horizontal line. Do not show a walking stride or move the legs. Weight shifts very slightly onto the forward foot. The chest rises a little, the neck stretches one inch upwards, the head and crest start to level toward the right. The near long hand lifts modestly below the chest, the arm is slightly more flexed. Keep the other arm low. The fan crest must remain visible in full. Preserve this larger creature’s exact shape and high perforated blade-like fan crest, dorsal spines, two very long outer arms with large hands and two small vestigial arms, two strong digitigrade legs and the single segmented spine-lined tail curling up at the left. Carefully distinguish all four arms, especially the pair of small arms under its chest. Match the supplied side-on camera, strict side profile facing the viewer’s RIGHT, and match all its anatomical details, proportions and surface pattern faithfully. Strong readable silhouette, delicate speckled reflections on the glossy near-black ridged shell, faint cool steel-blue highlights against deep charcoal shading in the same detailed hand-painted realistic game style. Clean sharply cut out alpha edges. Entire figure visible including every crest tip, foot, tail tip and finger with 4 percent of real empty transparent margin on every edge. One complete isolated sprite only. No writing, numbers, border, backdrop, floor, shadow, aura, glow or vignette. No other objects, humans, weapons, wounds, liquids or gore.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/queen.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/creatures/queen.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "0f882eff7928bcd130d09676e3117616656de7dc9c8e401c85b2ded8857f6251"
+    },
+    {
+      "id": "creatures/queen-step-2",
+      "label": "Reine · tête dressée",
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/queen-step-2.png",
+      "sha256": "f2b2cf725e9a6152dad6d40fa0bf84b785761585e532d7675ad1c8a2f4df02bf",
+      "sizeBytes": 2171398,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Stationary queen, responding to her native alert state. Room IDs are initial spawns. Presentation follows actors through native transfers.",
+      "adaptation": "Original interpretation for this project. Appearance is not certified.",
+      "roomIds": [
+        "s33"
+      ],
+      "prompt": "Using the supplied game sprite as the exact model sheet, paint a single new pose of this same fictional creature as a transparent RGBA game sprite.  Landscape 3:2 composition. The feet lie on a shared, invisible horizontal baseline, head near the top of the frame. Preserve the character’s size in frame and the bend in the spine. Alert posture at full attention with both feet planted firmly in exactly the positions shown on the reference, knees still bent, toes and heels on a common horizontal line. Do not show a walking stride or move the legs. The chest straightens, the neck reaches upward, CHIN noticeably TILTED UP and looking to the upper right, so the front of the crest is clearly higher than its rear end. The jaw opens in alarm. The near long arm is flexed and raised, its hand level with the upper abdomen. Keep the far hand visibly lower. The entire fan crest must remain visible. Preserve this larger creature’s exact shape and high perforated blade-like fan crest, dorsal spines, two very long outer arms with large hands and two small vestigial arms, two strong digitigrade legs and the single segmented spine-lined tail curling up at the left. Carefully distinguish all four arms, especially the pair of small arms under its chest. Match the supplied side-on camera, strict side profile facing the viewer’s RIGHT, and match all its anatomical details, proportions and surface pattern faithfully. Strong readable silhouette, delicate speckled reflections on the glossy near-black ridged shell, faint cool steel-blue highlights against deep charcoal shading in the same detailed hand-painted realistic game style. Clean sharply cut out alpha edges. Entire figure visible including every crest tip, foot, tail tip and finger with 4 percent of real empty transparent margin on every edge. One complete isolated sprite only. No writing, numbers, border, backdrop, floor, shadow, aura, glow or vignette. No other objects, humans, weapons, wounds, liquids or gore.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/queen.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/creatures/queen.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "0f882eff7928bcd130d09676e3117616656de7dc9c8e401c85b2ded8857f6251"
+    },
+    {
+      "id": "corpses/adult",
+      "label": "Adulte · au sol",
+      "path": "dlc/sea-of-sorrows-visual/sprites/corpses/adult.png",
+      "sha256": "c2b3788b2015d88a4d69a337f9bec0c0631a3722e328244903cc49ba658112e2",
+      "sizeBytes": 1809146,
+      "width": 1903,
+      "height": 826,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Final state, separate from the living creature and the captive. Room IDs are initial spawns. Presentation follows actors through native transfers. Same artwork for the simulation role captureAdult.",
+      "adaptation": "Original interpretation for this project. Appearance is not certified.",
+      "roomIds": [
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s30",
+        "s31",
+        "s32",
+        "s34",
+        "s35",
+        "s36",
+        "s37",
+        "s48"
+      ],
+      "prompt": "Using the supplied game sprite as the exact model sheet, paint a single new pose of this same fictional creature as a transparent RGBA game sprite.  Very wide landscape composition, approximately 2.3 to 1. Final inert pose lying on the ground on its side, fully non-graphic and intact. Its weight settles on the side of the chest and folded legs, the head rests low at the right edge facing screen right, the ridged tail relaxes on the ground at left, curling in the foreground. The complete creature forms a low horizontal silhouette following one straight invisible ground plane. Show no visible movement. No standing or crouching posture. Follow the supplied prone pose closely, shifting the nearest forearm inward until the hand rests beside the jaw. The legs stay folded. The back tubes remain visible. Preserve the existing dome and proportions. Match the supplied side-on camera, strict side profile facing the viewer’s RIGHT, and match all its anatomical details, proportions and surface pattern faithfully. Strong readable silhouette, delicate speckled reflections on the glossy near-black ridged shell, faint cool steel-blue highlights against deep charcoal shading in the same detailed hand-painted realistic game style. Clean sharply cut out alpha edges. Entire figure visible including every crest tip, foot, tail tip and finger with 4 percent of real empty transparent margin on every edge. One complete isolated sprite only. No writing, numbers, border, backdrop, floor, shadow, aura, glow or vignette. No other objects, humans, weapons, wounds, liquids or gore.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/adult-dead-right.png",
+      "referenceImages": [
+        "dlc/fleuve-de-la-douleur/visual-v1/assets/adult-dead-right.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "a856860b93e01d0b5fc862b7b592c99ab4c10515e3d2accad3c1dbb46b7ed0fb"
+    },
+    {
+      "id": "corpses/queen",
+      "label": "Reine · au sol",
+      "path": "dlc/sea-of-sorrows-visual/sprites/corpses/queen.png",
+      "sha256": "0fcfc762b71a2df004f80612fd0fd0bd4958978e2f1361ff4f60df7c5b983a79",
+      "sizeBytes": 1429172,
+      "width": 1902,
+      "height": 827,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Final state, separate from the living creature and the captive. Room IDs are initial spawns. Presentation follows actors through native transfers.",
+      "adaptation": "Original interpretation for this project. Appearance is not certified.",
+      "roomIds": [
+        "s33"
+      ],
+      "prompt": "Using the supplied game sprite as the exact model sheet, paint a single new pose of this same fictional creature as a transparent RGBA game sprite.  Very wide landscape composition, approximately 2.3 to 1. Final inert pose lying on the ground on its side, fully non-graphic and intact. Its weight settles on the side of the chest and folded legs, the head rests low at the right edge facing screen right, the ridged tail relaxes on the ground at left, curling in the foreground. The complete creature forms a low horizontal silhouette following one straight invisible ground plane. Show no visible movement. No standing or crouching posture. Rest the whole elaborate crest at a low angle, clearly visible near the right, and let both long forearms and both tiny arms rest on the ground. No raised hands. Preserve this larger creature’s exact shape and high perforated blade-like fan crest, dorsal spines, two very long outer arms with large hands and two small vestigial arms, two strong digitigrade legs and the single segmented spine-lined tail curling up at the left. Carefully distinguish all four arms, especially the pair of small arms under its chest. Match the supplied side-on camera, strict side profile facing the viewer’s RIGHT, and match all its anatomical details, proportions and surface pattern faithfully. Strong readable silhouette, delicate speckled reflections on the glossy near-black ridged shell, faint cool steel-blue highlights against deep charcoal shading in the same detailed hand-painted realistic game style. Clean sharply cut out alpha edges. Entire figure visible including every crest tip, foot, tail tip and finger with 4 percent of real empty transparent margin on every edge. One complete isolated sprite only. No writing, numbers, border, backdrop, floor, shadow, aura, glow or vignette. No other objects, humans, weapons, wounds, liquids or gore.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/queen.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/creatures/queen.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "0f882eff7928bcd130d09676e3117616656de7dc9c8e401c85b2ded8857f6251"
+    },
+    {
+      "id": "effects/acid-rise",
+      "label": "Nappe acide · formation",
+      "path": "dlc/sea-of-sorrows-visual/sprites/effects/acid-rise.png",
+      "sha256": "835b1baedaa8c740105aee74eaded4e445d067e06bd6015cb8d4782625c375f1",
+      "sizeBytes": 641654,
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "New rise frame of the existing seven-second ground pool. Room IDs describe initial creature placements. A pool follows the actual disposal location.",
+      "adaptation": "Original interpretation for this project. Appearance is not certified.",
+      "roomIds": [
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s30",
+        "s31",
+        "s32",
+        "s33",
+        "s34",
+        "s35",
+        "s36",
+        "s37",
+        "s48",
+        "s50"
+      ],
+      "prompt": "Using my provided transparent 2D environmental game VFX asset as exact palette and rendering reference, create one new independently drawn, matching keyframe for the very same effect. An earlier frame in the evolution of this same olive green glossy pool on an invisible flat floor. The new pool is swelling at the middle with several clearly readable large translucent round bubbles, one small ring ripple, smooth viscous rippling edges and a tighter footprint. A thin amber rim and bright white reflections match the supplied reference. No splash particles outside the pool. Keep the puddle low, horizontal, extremely wide, in the lower centre of a landscape canvas, width 3.5 to 4 times its height. Grounded near-photographic painted sci-fi sprite. Transparent-background PNG cutout with actual RGBA transparency. The entire background must be transparent, no backdrop, no chart or other objects, no labels or lettering, no borders, no caption, no sheet, no frame. This is a single standalone animation image.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/effects/acid.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/effects/acid.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "ffe8719cc542e03c494e62dd5552f4d5df3ecfd7655489b41cf539b5d118b1fe"
+    },
+    {
+      "id": "effects/acid-fade",
+      "label": "Nappe acide · dissipation",
+      "path": "dlc/sea-of-sorrows-visual/sprites/effects/acid-fade.png",
+      "sha256": "9f0d9954ecca78ef7a754c9fd36f587702fcf17bf2ec14f58a3704b9fb4837a5",
+      "sizeBytes": 1998031,
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "New fade frame of the existing seven-second ground pool. Room IDs describe initial creature placements. A pool follows the actual disposal location.",
+      "adaptation": "Original interpretation for this project. Appearance is not certified.",
+      "roomIds": [
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s30",
+        "s31",
+        "s32",
+        "s33",
+        "s34",
+        "s35",
+        "s36",
+        "s37",
+        "s48",
+        "s50"
+      ],
+      "prompt": "Using my provided transparent 2D environmental game VFX asset as exact palette and rendering reference, create one new independently drawn, matching keyframe for the very same effect. A later frame of this exact glossy olive green liquid pool on an invisible floor. The pool is almost evaporated, a very thin irregular crescent of watery olive residue around a mainly dry transparent open centre. A few isolated droplets close to the rim, no foam or large bubbles left, dim yellow reflective edge, dark reflections. Make it visibly different from the full pool, a broken organic outline, not a solid blot. Wide horizontal silhouette four times as wide as high, centered in a landscape canvas. Grounded near-photographic painted sci-fi sprite. Transparent-background PNG cutout with actual RGBA transparency. The entire background must be transparent, no backdrop, no chart or other objects, no labels or lettering, no borders, no caption, no sheet, no frame. This is a single standalone animation image.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/effects/acid.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/effects/acid.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "ffe8719cc542e03c494e62dd5552f4d5df3ecfd7655489b41cf539b5d118b1fe"
+    },
+    {
+      "id": "effects/spark-rise",
+      "label": "Arc électrique · amorce",
+      "path": "dlc/sea-of-sorrows-visual/sprites/effects/spark-rise.png",
+      "sha256": "5609bb4c48e32618de4238d671839514b9735789292eff74809933882b22ab97",
+      "sizeBytes": 1057160,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "New rise frame of the industrial arc only, gated by the hazard state of the two affected rooms.",
+      "adaptation": "Original interpretation for this project. Appearance is not certified.",
+      "roomIds": [
+        "s18",
+        "s31"
+      ],
+      "prompt": "Using my provided transparent 2D environmental game VFX asset as exact palette and rendering reference, create one new independently drawn, matching keyframe for the very same effect. The first frame BEFORE the supplied image in an ambient flicker of stray electrical light from an industrial rail on the floor. A tiny, bright ivory point, three short fine golden forked threads close around it like branching static electricity and a dim local warm halo on transparent alpha. Far FEWER glowing lines than the reference. High contrast detail, center this single glint in the middle third of a transparent canvas. Invisible physical surroundings. Keep every ray inside the canvas with generous padding. Grounded near-photographic painted sci-fi sprite. Transparent-background PNG cutout with actual RGBA transparency. The entire background must be transparent, no backdrop, no chart or other objects, no labels or lettering, no borders, no caption, no sheet, no frame. This is a single standalone animation image.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/effects/spark.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/effects/spark.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "5e8d62e424bdacc69874b527deb46fd3dad482e59f047ad2b5dd6661b4d20300"
+    },
+    {
+      "id": "effects/spark-fade",
+      "label": "Arc électrique · extinction",
+      "path": "dlc/sea-of-sorrows-visual/sprites/effects/spark-fade.png",
+      "sha256": "12bc124800e7284abdd8770dc2ca663bcbbca345d1b31b94fd2af56e9b083ede",
+      "sizeBytes": 157389,
+      "width": 1774,
+      "height": 887,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "New fade frame of the industrial arc only, gated by the hazard state of the two affected rooms.",
+      "adaptation": "Original interpretation for this project. Appearance is not certified.",
+      "roomIds": [
+        "s18",
+        "s31"
+      ],
+      "prompt": "Using my provided transparent 2D environmental game VFX asset as exact palette and rendering reference, create one new independently drawn, matching keyframe for the very same effect. The last moment AFTER the supplied flicker of stray electrical light above a factory rail, on real alpha. The central white light has faded away. Only six tiny separate amber and pale yellow glowing flecks dispersed radially in the air, a couple of graceful fine slightly curved amber traces fading downward, fading dimensional glow near each mote only, transparent empty centre. All particles in the middle third of a wide landscape canvas. Invisible surroundings, no floor. Grounded near-photographic painted sci-fi sprite. Transparent-background PNG cutout with actual RGBA transparency. The entire background must be transparent, no backdrop, no chart or other objects, no labels or lettering, no borders, no caption, no sheet, no frame. This is a single standalone animation image.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/effects/spark.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/effects/spark.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "5e8d62e424bdacc69874b527deb46fd3dad482e59f047ad2b5dd6661b4d20300"
+    }
+  ]
+}

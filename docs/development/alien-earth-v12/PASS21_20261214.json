@@ -1,0 +1,1394 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-14",
+  "title": "Alien Earth V12 · Les accompagnateurs de campagne",
+  "baselineCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+  "totalPngs": 197,
+  "pngBytes": 385519493,
+  "humanSheets": 59,
+  "humanPoses": 336,
+  "humanCostumes": 26,
+  "fieldOutfits": 26,
+  "campaignFieldOutfits": 26,
+  "animatedTerminalPortraits": 20,
+  "unanimatedCostumes": 0,
+  "campaignPhysicalOutfits": 25,
+  "campaignTransmissions": 1,
+  "campaignWalkCostumes": 22,
+  "before": {
+    "totalPngs": 197,
+    "pngBytes": 385519493,
+    "humanSheets": 59,
+    "humanPoses": 336,
+    "humanCostumes": 26,
+    "fieldOutfits": 26,
+    "campaignFieldOutfits": 6,
+    "animatedTerminalPortraits": 20,
+    "unanimatedCostumes": 0,
+    "campaignPhysicalOutfits": 6,
+    "campaignTransmissions": 0,
+    "campaignWalkCostumes": 2
+  },
+  "after": {
+    "totalPngs": 197,
+    "pngBytes": 385519493,
+    "humanSheets": 59,
+    "humanPoses": 336,
+    "humanCostumes": 26,
+    "fieldOutfits": 26,
+    "campaignFieldOutfits": 26,
+    "animatedTerminalPortraits": 20,
+    "unanimatedCostumes": 0,
+    "campaignPhysicalOutfits": 25,
+    "campaignTransmissions": 1,
+    "campaignWalkCostumes": 22
+  },
+  "relays": [
+    {
+      "costume": "joe",
+      "role": "joe",
+      "room": "R11",
+      "archive": "AR-11",
+      "sheets": [
+        "joe-relay"
+      ],
+      "capture": "joe-relay.png",
+      "z": 184,
+      "spawn": 776,
+      "collectAt": 490,
+      "deliverAt": 1096,
+      "floor": 609.72,
+      "posesObserved": 8
+    },
+    {
+      "costume": "wendy",
+      "role": "wendy",
+      "room": "R37",
+      "archive": "AR-37",
+      "sheets": [
+        "wendy-walk-left",
+        "wendy-walk-right"
+      ],
+      "capture": "wendy-relay.png",
+      "z": 125,
+      "spawn": 646,
+      "collectAt": 360,
+      "deliverAt": 734,
+      "floor": 546,
+      "posesObserved": 8
+    },
+    {
+      "costume": "sylvia",
+      "role": "sylvia",
+      "room": "R01",
+      "archive": "AR-01",
+      "sheets": [
+        "sylvia-relay"
+      ],
+      "capture": "sylvia-relay.png",
+      "z": 184,
+      "spawn": 776,
+      "collectAt": 490,
+      "deliverAt": 1096,
+      "floor": 609.72,
+      "posesObserved": 8
+    },
+    {
+      "costume": "arthur",
+      "role": "arthur",
+      "room": "R04",
+      "archive": "AR-04",
+      "sheets": [
+        "arthur-relay"
+      ],
+      "capture": "arthur-relay.png",
+      "z": 184,
+      "spawn": 776,
+      "collectAt": 490,
+      "deliverAt": 1096,
+      "floor": 609.72,
+      "posesObserved": 8
+    },
+    {
+      "costume": "curly-neverland",
+      "role": "curly",
+      "room": "R21",
+      "archive": "AR-21",
+      "sheets": [
+        "curly-neverland-relay"
+      ],
+      "capture": "curly-neverland-relay.png",
+      "z": 184,
+      "spawn": 776,
+      "collectAt": 490,
+      "deliverAt": 864,
+      "floor": 609.72,
+      "posesObserved": 8
+    },
+    {
+      "costume": "boy",
+      "role": "boy",
+      "room": "R29",
+      "archive": "AR-29",
+      "sheets": [
+        "boy-relay"
+      ],
+      "capture": "boy-relay.png",
+      "z": 184,
+      "spawn": 776,
+      "collectAt": 490,
+      "deliverAt": 1096,
+      "floor": 609.72,
+      "posesObserved": 8
+    },
+    {
+      "costume": "kirsh",
+      "role": "kirsh",
+      "room": "R02",
+      "archive": "AR-02",
+      "sheets": [
+        "kirsh-relay"
+      ],
+      "capture": "kirsh-relay.png",
+      "z": 184,
+      "spawn": 776,
+      "collectAt": 490,
+      "deliverAt": 1096,
+      "floor": 609.72,
+      "posesObserved": 8
+    },
+    {
+      "costume": "siberian",
+      "role": "siberian",
+      "room": "R06",
+      "archive": "AR-06",
+      "sheets": [
+        "siberian-relay"
+      ],
+      "capture": "siberian-relay.png",
+      "z": 184,
+      "spawn": 776,
+      "collectAt": 490,
+      "deliverAt": 864,
+      "floor": 609.72,
+      "posesObserved": 8
+    },
+    {
+      "costume": "curly",
+      "role": "curly",
+      "room": "R09",
+      "archive": "AR-09",
+      "sheets": [
+        "curly-relay"
+      ],
+      "capture": "curly-relay.png",
+      "z": 184,
+      "spawn": 776,
+      "collectAt": 490,
+      "deliverAt": 1096,
+      "floor": 609.72,
+      "posesObserved": 8
+    },
+    {
+      "costume": "nibs",
+      "role": "nibs",
+      "room": "R10",
+      "archive": "AR-10",
+      "sheets": [
+        "nibs-relay"
+      ],
+      "capture": "nibs-relay.png",
+      "z": 184,
+      "spawn": 776,
+      "collectAt": 490,
+      "deliverAt": 1096,
+      "floor": 609.72,
+      "posesObserved": 8
+    },
+    {
+      "costume": "smee",
+      "role": "smee",
+      "room": "R11",
+      "archive": "AR-11",
+      "sheets": [
+        "smee-relay"
+      ],
+      "capture": "smee-relay.png",
+      "z": 184,
+      "spawn": 776,
+      "collectAt": 490,
+      "deliverAt": 864,
+      "floor": 609.72,
+      "posesObserved": 8
+    },
+    {
+      "costume": "slightly",
+      "role": "slightly",
+      "room": "R12",
+      "archive": "AR-12",
+      "sheets": [
+        "slightly-relay"
+      ],
+      "capture": "slightly-relay.png",
+      "z": 184,
+      "spawn": 776,
+      "collectAt": 490,
+      "deliverAt": 1096,
+      "floor": 609.72,
+      "posesObserved": 8
+    },
+    {
+      "costume": "clem",
+      "role": "clem",
+      "room": "R17",
+      "archive": "AR-17",
+      "sheets": [
+        "clem-relay"
+      ],
+      "capture": "clem-relay.png",
+      "z": 184,
+      "spawn": 776,
+      "collectAt": 490,
+      "deliverAt": 1096,
+      "floor": 609.72,
+      "posesObserved": 8
+    },
+    {
+      "costume": "teng",
+      "role": "teng",
+      "room": "R18",
+      "archive": "AR-18",
+      "sheets": [
+        "teng-relay"
+      ],
+      "capture": "teng-relay.png",
+      "z": 184,
+      "spawn": 776,
+      "collectAt": 490,
+      "deliverAt": 864,
+      "floor": 609.72,
+      "posesObserved": 8
+    },
+    {
+      "costume": "petrovich",
+      "role": "petrovich",
+      "room": "R19",
+      "archive": "AR-19",
+      "sheets": [
+        "petrovich-relay"
+      ],
+      "capture": "petrovich-relay.png",
+      "z": 184,
+      "spawn": 776,
+      "collectAt": 490,
+      "deliverAt": 1096,
+      "floor": 609.72,
+      "posesObserved": 8
+    },
+    {
+      "costume": "morrow",
+      "role": "morrow",
+      "room": "R20",
+      "archive": "AR-20",
+      "sheets": [
+        "morrow-relay"
+      ],
+      "capture": "morrow-relay.png",
+      "z": 184,
+      "spawn": 776,
+      "collectAt": 490,
+      "deliverAt": 1096,
+      "floor": 609.72,
+      "posesObserved": 8
+    },
+    {
+      "costume": "yutani",
+      "role": "yutani",
+      "room": "R31",
+      "archive": "AR-31",
+      "sheets": [
+        "yutani-relay"
+      ],
+      "capture": "yutani-relay.png",
+      "z": 184,
+      "spawn": 776,
+      "collectAt": 490,
+      "deliverAt": 864,
+      "floor": 609.72,
+      "posesObserved": 8
+    },
+    {
+      "costume": "rashidi",
+      "role": "rashidi",
+      "room": "R35",
+      "archive": "AR-35",
+      "sheets": [
+        "rashidi-relay"
+      ],
+      "capture": "rashidi-relay.png",
+      "z": 184,
+      "spawn": 646,
+      "collectAt": 360,
+      "deliverAt": 966,
+      "floor": 609.72,
+      "posesObserved": 8
+    },
+    {
+      "costume": "tootles",
+      "role": "tootles",
+      "room": "R57",
+      "archive": "AR-57",
+      "sheets": [
+        "tootles-relay"
+      ],
+      "capture": "tootles-relay.png",
+      "z": 184,
+      "spawn": 874,
+      "collectAt": 1160,
+      "deliverAt": 554,
+      "floor": 609.72,
+      "posesObserved": 8
+    },
+    {
+      "costume": "rahim",
+      "role": "rahim",
+      "room": "R59",
+      "archive": "AR-59",
+      "sheets": [
+        "rahim-relay"
+      ],
+      "capture": "rahim-relay.png",
+      "z": 184,
+      "spawn": 874,
+      "collectAt": 1160,
+      "deliverAt": 786,
+      "floor": 609.72,
+      "posesObserved": 8
+    },
+    {
+      "costume": "chibuzo",
+      "role": "chibuzo",
+      "room": "R60",
+      "archive": "AR-60",
+      "sheets": [
+        "chibuzo-relay"
+      ],
+      "capture": "chibuzo-relay.png",
+      "z": 184,
+      "spawn": 1274,
+      "collectAt": 1560,
+      "deliverAt": 954,
+      "floor": 609.72,
+      "posesObserved": 8
+    },
+    {
+      "costume": "sullivan",
+      "role": "sullivan",
+      "room": "R61",
+      "archive": "AR-61",
+      "sheets": [
+        "sullivan-relay"
+      ],
+      "capture": "sullivan-relay.png",
+      "z": 184,
+      "spawn": 874,
+      "collectAt": 1160,
+      "deliverAt": 554,
+      "floor": 609.72,
+      "posesObserved": 8
+    },
+    {
+      "costume": "zaveri",
+      "role": "zaveri",
+      "room": "R63",
+      "archive": "AR-63",
+      "sheets": [
+        "zaveri-relay"
+      ],
+      "capture": "zaveri-relay.png",
+      "z": 184,
+      "spawn": 1154,
+      "collectAt": 1440,
+      "deliverAt": 1066,
+      "floor": 609.72,
+      "posesObserved": 8
+    },
+    {
+      "costume": "shmuel",
+      "role": "shmuel",
+      "room": "R64",
+      "archive": "AR-64",
+      "sheets": [
+        "shmuel-relay"
+      ],
+      "capture": "shmuel-relay.png",
+      "z": 184,
+      "spawn": 1454,
+      "collectAt": 1740,
+      "deliverAt": 1134,
+      "floor": 609.72,
+      "posesObserved": 8
+    },
+    {
+      "costume": "malachite",
+      "role": "malachite",
+      "room": "R65",
+      "archive": "AR-65",
+      "sheets": [
+        "malachite-relay"
+      ],
+      "capture": "malachite-relay.png",
+      "z": 184,
+      "spawn": 1254,
+      "collectAt": 1540,
+      "deliverAt": 934,
+      "floor": 609.72,
+      "posesObserved": 8
+    },
+    {
+      "costume": "atom",
+      "role": "atom",
+      "room": "R68",
+      "archive": "AR-68",
+      "sheets": [
+        "atom-relay"
+      ],
+      "capture": "atom-relay.png",
+      "z": 184,
+      "spawn": 854,
+      "collectAt": 1140,
+      "deliverAt": 766,
+      "floor": 609.72,
+      "posesObserved": 8
+    }
+  ],
+  "guides": [
+    {
+      "costume": "kirsh",
+      "role": "kirsh",
+      "room": "R02",
+      "archive": "AR-02",
+      "task": "AE-02",
+      "sheet": "kirsh-relay",
+      "mode": "companion",
+      "name": "Kirsh",
+      "path": {
+        "start": 782,
+        "meeting": 570,
+        "arrival": 1334,
+        "z": 170
+      },
+      "trigger": "Lire AR-02 avant AE-02, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+      "capture": "kirsh-campaign.png",
+      "sheetSha256": "ee7bca4dc27bc0c605439314fe844f5134ebe55db9c84a258c6d92f1be85e2f2",
+      "sheetPath": "modules/alien-earth/v12/assets/raster-v12/kirsh-relay.png",
+      "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+      "usage": "campaign:kirsh",
+      "observedFrameOrder": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "saveReload": false
+    },
+    {
+      "costume": "siberian",
+      "role": "siberian",
+      "room": "R06",
+      "archive": "AR-06",
+      "task": "AE-06",
+      "sheet": "siberian-relay",
+      "mode": "companion",
+      "name": "Siberian",
+      "path": {
+        "start": 746,
+        "meeting": 534,
+        "arrival": 1454,
+        "z": 170
+      },
+      "trigger": "Lire AR-06 avant AE-06, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+      "capture": "siberian-campaign.png",
+      "sheetSha256": "12cfb71c92ea741240c35e4843983906a8e6fb8d5bf7c4769a4964724407ee3f",
+      "sheetPath": "modules/alien-earth/v12/assets/raster-v12/siberian-relay.png",
+      "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+      "usage": "campaign:siberian",
+      "observedFrameOrder": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "saveReload": false
+    },
+    {
+      "costume": "curly",
+      "role": "curly",
+      "room": "R09",
+      "archive": "AR-09",
+      "task": "AE-09",
+      "sheet": "curly-relay",
+      "mode": "companion",
+      "name": "Curly",
+      "path": {
+        "start": 746,
+        "meeting": 534,
+        "arrival": 1454,
+        "z": 170
+      },
+      "trigger": "Lire AR-09 avant AE-09, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+      "capture": "curly-campaign.png",
+      "sheetSha256": "f2784d5bf3a1ead686769a78fa2486c518dd26fb2c11ac0006603b11beff2742",
+      "sheetPath": "modules/alien-earth/v12/assets/raster-v12/curly-relay.png",
+      "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+      "usage": "campaign:curly",
+      "observedFrameOrder": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "saveReload": false
+    },
+    {
+      "costume": "nibs",
+      "role": "nibs",
+      "room": "R10",
+      "archive": "AR-10",
+      "task": "AE-10",
+      "sheet": "nibs-relay",
+      "mode": "companion",
+      "name": "Nibs",
+      "path": {
+        "start": 746,
+        "meeting": 534,
+        "arrival": 1214,
+        "z": 170
+      },
+      "trigger": "Lire AR-10 avant AE-10, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+      "capture": "nibs-campaign.png",
+      "sheetSha256": "987d96873e2c9db0f2bc96f2d08cfa3e0039aaa2d7924b50eeb063b80663f7cc",
+      "sheetPath": "modules/alien-earth/v12/assets/raster-v12/nibs-relay.png",
+      "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+      "usage": "campaign:nibs",
+      "observedFrameOrder": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "saveReload": false
+    },
+    {
+      "costume": "smee",
+      "role": "smee",
+      "room": "R11",
+      "archive": "AR-11",
+      "task": "AE-11",
+      "sheet": "smee-relay",
+      "mode": "companion",
+      "name": "Smee",
+      "path": {
+        "start": 746,
+        "meeting": 534,
+        "arrival": 1334,
+        "z": 170
+      },
+      "trigger": "Lire AR-11 avant AE-11, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+      "capture": "smee-campaign.png",
+      "sheetSha256": "124b32b2e19b48ed8ed11f93449dc2d42060db406cb098ae6de0cbd1eb471395",
+      "sheetPath": "modules/alien-earth/v12/assets/raster-v12/smee-relay.png",
+      "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+      "usage": "campaign:smee",
+      "observedFrameOrder": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "saveReload": true
+    },
+    {
+      "costume": "slightly",
+      "role": "slightly",
+      "room": "R12",
+      "archive": "AR-12",
+      "task": "AE-12",
+      "sheet": "slightly-relay",
+      "mode": "companion",
+      "name": "Slightly",
+      "path": {
+        "start": 746,
+        "meeting": 534,
+        "arrival": 1454,
+        "z": 170
+      },
+      "trigger": "Lire AR-12 avant AE-12, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+      "capture": "slightly-campaign.png",
+      "sheetSha256": "ca4764816d3082c3d8322b0eea6c24f003733b4bd7a9e491c19ae9cf5f1cbd53",
+      "sheetPath": "modules/alien-earth/v12/assets/raster-v12/slightly-relay.png",
+      "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+      "usage": "campaign:slightly",
+      "observedFrameOrder": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "saveReload": false
+    },
+    {
+      "costume": "clem",
+      "role": "clem",
+      "room": "R17",
+      "archive": "AR-17",
+      "task": "AE-17",
+      "sheet": "clem-relay",
+      "mode": "companion",
+      "name": "Clem",
+      "path": {
+        "start": 746,
+        "meeting": 534,
+        "arrival": 1334,
+        "z": 170
+      },
+      "trigger": "Lire AR-17 avant AE-17, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+      "capture": "clem-campaign.png",
+      "sheetSha256": "3badde8fbe7e06fc11ffa43191c39672f8c5a1c4e1b2cdd7b2ee3cc1f47dce97",
+      "sheetPath": "modules/alien-earth/v12/assets/raster-v12/clem-relay.png",
+      "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+      "usage": "campaign:clem",
+      "observedFrameOrder": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "saveReload": false
+    },
+    {
+      "costume": "teng",
+      "role": "teng",
+      "room": "R18",
+      "archive": "AR-18",
+      "task": "AE-18",
+      "sheet": "teng-relay",
+      "mode": "companion",
+      "name": "Teng",
+      "path": {
+        "start": 746,
+        "meeting": 534,
+        "arrival": 1454,
+        "z": 170
+      },
+      "trigger": "Lire AR-18 avant AE-18, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+      "capture": "teng-campaign.png",
+      "sheetSha256": "0f8833da63501ff36877239938a314a8b0f5789a664081db79784626d139773a",
+      "sheetPath": "modules/alien-earth/v12/assets/raster-v12/teng-relay.png",
+      "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+      "usage": "campaign:teng",
+      "observedFrameOrder": [
+        1,
+        2,
+        3,
+        0,
+        4,
+        5,
+        6,
+        7
+      ],
+      "saveReload": false
+    },
+    {
+      "costume": "petrovich",
+      "role": "petrovich",
+      "room": "R19",
+      "archive": "AR-19",
+      "task": "AE-19",
+      "sheet": "petrovich-relay",
+      "mode": "companion",
+      "name": "Petrovich",
+      "path": {
+        "start": 746,
+        "meeting": 534,
+        "arrival": 1214,
+        "z": 170
+      },
+      "trigger": "Lire AR-19 avant AE-19, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+      "capture": "petrovich-campaign.png",
+      "sheetSha256": "ba7eb93e671c9c47c95665ad8e10dcc7959ba0066524ebca552566f9c576f631",
+      "sheetPath": "modules/alien-earth/v12/assets/raster-v12/petrovich-relay.png",
+      "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+      "usage": "campaign:petrovich",
+      "observedFrameOrder": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "saveReload": false
+    },
+    {
+      "costume": "morrow",
+      "role": "morrow",
+      "room": "R20",
+      "archive": "AR-20",
+      "task": "AE-20",
+      "sheet": "morrow-relay",
+      "mode": "player",
+      "name": "Morrow",
+      "trigger": "Déplacer Morrow à pied dans le chapitre 5. Aucun double à la borne.",
+      "capture": "morrow-campaign.png",
+      "sheetSha256": "93ebacc57b49c99163c8fc0f1ad5edd8c216b1023d775efb2d8f6fcaba387910",
+      "sheetPath": "modules/alien-earth/v12/assets/raster-v12/morrow-relay.png",
+      "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+      "usage": "campaign:morrow",
+      "observedFrameOrder": [
+        4,
+        5,
+        6,
+        7,
+        0,
+        1,
+        2,
+        3
+      ],
+      "saveReload": false
+    },
+    {
+      "costume": "yutani",
+      "role": "yutani",
+      "room": "R31",
+      "archive": "AR-31",
+      "task": "AE-31",
+      "sheet": "yutani-relay",
+      "mode": "transmission",
+      "name": "Yutani",
+      "path": {
+        "start": 746,
+        "meeting": 534,
+        "arrival": 1214,
+        "z": 170
+      },
+      "trigger": "Lire AR-31 avant AE-31, ouvrir la liaison à distance, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+      "capture": "yutani-campaign.png",
+      "sheetSha256": "3a4ae66d8bd742efdfc77f2c9cad7689edf45116f0bca2713b0a85a312c5f1a6",
+      "sheetPath": "modules/alien-earth/v12/assets/raster-v12/yutani-relay.png",
+      "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+      "usage": "transmission:yutani",
+      "observedFrameOrder": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "saveReload": true
+    },
+    {
+      "costume": "rashidi",
+      "role": "rashidi",
+      "room": "R35",
+      "archive": "AR-35",
+      "task": "AE-35",
+      "sheet": "rashidi-relay",
+      "mode": "companion",
+      "name": "Rashidi",
+      "path": {
+        "start": 616,
+        "meeting": 404,
+        "arrival": 1041,
+        "z": 170
+      },
+      "trigger": "Lire AR-35 avant AE-35, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+      "capture": "rashidi-campaign.png",
+      "sheetSha256": "a3e5e185268df1ead483bedff9a8556d199aaa3da2039703619c32c6cd96ef47",
+      "sheetPath": "modules/alien-earth/v12/assets/raster-v12/rashidi-relay.png",
+      "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+      "usage": "campaign:rashidi",
+      "observedFrameOrder": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "saveReload": false
+    },
+    {
+      "costume": "tootles",
+      "role": "tootles",
+      "room": "R57",
+      "archive": "AR-57",
+      "task": "AE-57",
+      "sheet": "tootles-relay",
+      "mode": "companion",
+      "name": "Tootles",
+      "path": {
+        "start": 1416,
+        "meeting": 1204,
+        "arrival": 1344,
+        "z": 170
+      },
+      "trigger": "Lire AR-57 avant AE-57, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+      "capture": "tootles-campaign.png",
+      "sheetSha256": "9a53503667861be4b3db9775951fbd1a92f1886b4edce58441d00f4689f59c43",
+      "sheetPath": "modules/alien-earth/v12/assets/raster-v12/tootles-relay.png",
+      "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+      "usage": "campaign:tootles",
+      "observedFrameOrder": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "saveReload": false
+    },
+    {
+      "costume": "rahim",
+      "role": "rahim",
+      "room": "R59",
+      "archive": "AR-59",
+      "task": "AE-59",
+      "sheet": "rahim-relay",
+      "mode": "companion",
+      "name": "Rahim",
+      "path": {
+        "start": 1416,
+        "meeting": 1204,
+        "arrival": 1344,
+        "z": 170
+      },
+      "trigger": "Lire AR-59 avant AE-59, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+      "capture": "rahim-campaign.png",
+      "sheetSha256": "3679cff6723d380805c187ff8af08b326d813025aeede4a73914fb37468c47e3",
+      "sheetPath": "modules/alien-earth/v12/assets/raster-v12/rahim-relay.png",
+      "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+      "usage": "campaign:rahim",
+      "observedFrameOrder": [
+        1,
+        2,
+        3,
+        0,
+        4,
+        5,
+        6,
+        7
+      ],
+      "saveReload": false
+    },
+    {
+      "costume": "chibuzo",
+      "role": "chibuzo",
+      "room": "R60",
+      "archive": "AR-60",
+      "task": "AE-60",
+      "sheet": "chibuzo-relay",
+      "mode": "companion",
+      "name": "Chibuzo",
+      "path": {
+        "start": 1816,
+        "meeting": 1604,
+        "arrival": 1744,
+        "z": 170
+      },
+      "trigger": "Lire AR-60 avant AE-60, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+      "capture": "chibuzo-campaign.png",
+      "sheetSha256": "95a6e4b40036dbe70b44e33d8b58f198daae3ad355b02695dc777cc95ddc7855",
+      "sheetPath": "modules/alien-earth/v12/assets/raster-v12/chibuzo-relay.png",
+      "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+      "usage": "campaign:chibuzo",
+      "observedFrameOrder": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "saveReload": false
+    },
+    {
+      "costume": "sullivan",
+      "role": "sullivan",
+      "room": "R61",
+      "archive": "AR-61",
+      "task": "AE-61",
+      "sheet": "sullivan-relay",
+      "mode": "companion",
+      "name": "Sullivan",
+      "path": {
+        "start": 1416,
+        "meeting": 1204,
+        "arrival": 1344,
+        "z": 170
+      },
+      "trigger": "Lire AR-61 avant AE-61, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+      "capture": "sullivan-campaign.png",
+      "sheetSha256": "4e9ff7ca7f33d9d6377126b2b3c12a17d6c10a7ce991f35b51808b00d10ae00c",
+      "sheetPath": "modules/alien-earth/v12/assets/raster-v12/sullivan-relay.png",
+      "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+      "usage": "campaign:sullivan",
+      "observedFrameOrder": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "saveReload": false
+    },
+    {
+      "costume": "zaveri",
+      "role": "zaveri",
+      "room": "R63",
+      "archive": "AR-63",
+      "task": "AE-63",
+      "sheet": "zaveri-relay",
+      "mode": "companion",
+      "name": "Dr. Zaveri",
+      "path": {
+        "start": 1696,
+        "meeting": 1484,
+        "arrival": 1674,
+        "z": 170
+      },
+      "trigger": "Lire AR-63 avant AE-63, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+      "capture": "zaveri-campaign.png",
+      "sheetSha256": "999cf0909b12fe07a754f3b314e7569a39bb5f0e2d879a585f4dac11dcc7e3df",
+      "sheetPath": "modules/alien-earth/v12/assets/raster-v12/zaveri-relay.png",
+      "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+      "usage": "campaign:zaveri",
+      "observedFrameOrder": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "saveReload": false
+    },
+    {
+      "costume": "shmuel",
+      "role": "shmuel",
+      "room": "R64",
+      "archive": "AR-64",
+      "task": "AE-64",
+      "sheet": "shmuel-relay",
+      "mode": "companion",
+      "name": "Shmuel",
+      "path": {
+        "start": 1996,
+        "meeting": 1784,
+        "arrival": 1974,
+        "z": 170
+      },
+      "trigger": "Lire AR-64 avant AE-64, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+      "capture": "shmuel-campaign.png",
+      "sheetSha256": "aca3e5ed1d2ffcc9ab7429db5d89ad2db580e37aea8afc6be018a049b9639d5a",
+      "sheetPath": "modules/alien-earth/v12/assets/raster-v12/shmuel-relay.png",
+      "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+      "usage": "campaign:shmuel",
+      "observedFrameOrder": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "saveReload": false
+    },
+    {
+      "costume": "malachite",
+      "role": "malachite",
+      "room": "R65",
+      "archive": "AR-65",
+      "task": "AE-65",
+      "sheet": "malachite-relay",
+      "mode": "companion",
+      "name": "Malachite",
+      "path": {
+        "start": 1796,
+        "meeting": 1584,
+        "arrival": 1774,
+        "z": 170
+      },
+      "trigger": "Lire AR-65 avant AE-65, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+      "capture": "malachite-campaign.png",
+      "sheetSha256": "6492f26c984c78357ef328b3b7af5ac55fd89ea0c7d70d815c169f774169e7b2",
+      "sheetPath": "modules/alien-earth/v12/assets/raster-v12/malachite-relay.png",
+      "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+      "usage": "campaign:malachite",
+      "observedFrameOrder": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "saveReload": false
+    },
+    {
+      "costume": "atom",
+      "role": "atom",
+      "room": "R68",
+      "archive": "AR-68",
+      "task": "AE-68",
+      "sheet": "atom-relay",
+      "mode": "companion",
+      "name": "Atom Eins",
+      "path": {
+        "start": 1396,
+        "meeting": 1184,
+        "arrival": 1374,
+        "z": 170
+      },
+      "trigger": "Lire AR-68 avant AE-68, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+      "capture": "atom-campaign.png",
+      "sheetSha256": "8d62bd791c35e745a0d9d5b6880f0b9a0945f6a6000bf809743f7067bb148be1",
+      "sheetPath": "modules/alien-earth/v12/assets/raster-v12/atom-relay.png",
+      "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+      "usage": "campaign:atom",
+      "observedFrameOrder": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "saveReload": false
+    }
+  ],
+  "production": {
+    "totalPngs": 197,
+    "pngBytes": 385519493,
+    "newPngs": 0,
+    "newBytes": 0,
+    "javascriptModules": 35,
+    "runtimeFiles": 234,
+    "sourceFiles": 402,
+    "saveSchemaChanged": false,
+    "screenExactCertification": false,
+    "productionDeployment": false
+  },
+  "art": {
+    "method": "Réemploi en campagne des vingt planches PASS20. Chaque orientation reprend quatre poses dessinées. Les octets des images sont inchangés.",
+    "source": "PASS20_20261214.json",
+    "poses": 160,
+    "humanSheets": 59,
+    "humanPoses": 336,
+    "animatedHumanCostumes": 26,
+    "humanCostumes": 26
+  },
+  "integration": {
+    "field": "Après lecture de la borne, demander l’accompagnement sur place, rejoindre le premier plan, appuyer sur E puis suivre le guide. Une seconde interaction affiche son conseil et repère la tâche. Le joueur doit encore accomplir celle-ci.",
+    "existingFieldOutfits": [
+      "wendy",
+      "sylvia",
+      "arthur",
+      "curly-neverland",
+      "boy",
+      "joe"
+    ],
+    "companions": 18,
+    "player": "morrow",
+    "transmission": "yutani",
+    "physicalWalkingCostumes": 21,
+    "gestureOnlyCostumes": [
+      "sylvia",
+      "arthur",
+      "boy",
+      "curly-neverland"
+    ],
+    "counting": "Les 26 tenues animées en campagne comprennent 25 présences physiques et la seule projection de Yutani. La marche concerne 21 tenues physiques et la projection. Les portraits et les relais sont exclus de ces totaux de campagne.",
+    "save": "Extension facultative guidesV21 du profil V11. La reprise contrôle la phase, la position au sol, la visite et l’archive de la salle. Les relais conservent leur propre session.",
+    "files": [
+      {
+        "path": "modules/alien-earth/v12/src/alien-earth-guides-pass21.js",
+        "bytes": 11032,
+        "sha256": "f476ceb894f358a4c317a145fd8450e3910b5ec904307cb516012b0ad5dd12d6"
+      },
+      {
+        "path": "modules/alien-earth/v12/src/alien-earth-renderer.js",
+        "bytes": 36187,
+        "sha256": "43291213fda514304bae24bc68b7bc474e523b1e7788db09be110c65fba73738"
+      },
+      {
+        "path": "modules/alien-earth/v12/src/alien-earth-raster-v12.js",
+        "bytes": 50051,
+        "sha256": "2006132e82ee9c52eeebf409c4ba0d41d3a7a1e5319793e0d99703dfbb5eb340"
+      },
+      {
+        "path": "modules/alien-earth/v12/src/alien-earth-ui.js",
+        "bytes": 116106,
+        "sha256": "1142aca74cd3e2f40cf5398a6413d5601eef97ddc6b5c388904e77d05872b833"
+      },
+      {
+        "path": "modules/alien-earth/v12/tests/guides-pass21.test.mjs",
+        "bytes": 8034,
+        "sha256": "89757e9a2a73491dfccbefe781691fd7fcf8f0b44558edc07f1b251ece867438"
+      },
+      {
+        "path": "scripts/qa-earth-guides-pass21-20261214.py",
+        "bytes": 9831,
+        "sha256": "a39282b1eda4328244ed5e67b12008bd0d229beee17c7f7f896c8a52f90321b0"
+      },
+      {
+        "path": "scripts/qa-earth-relays-pass20-20261214.py",
+        "bytes": 9836,
+        "sha256": "533575da106da4a2a911c4c11aa5c94cc8bf57725acae42a9502859df20547b8"
+      },
+      {
+        "path": "scripts/public-alien-earth-dlc-admissions.mjs",
+        "bytes": 20192,
+        "sha256": "30b20f97fab52bccc2134c6e3238ae3a42bf103507c9666fb941951c4a106c46"
+      },
+      {
+        "path": "scripts/verify-alien-earth-integration-v12.mjs",
+        "bytes": 25053,
+        "sha256": "463150eaae282d3210e9147191514e53a33158735361c47ba6822e61c826760f"
+      }
+    ]
+  },
+  "verification": {
+    "moduleTests": {
+      "command": "node --test --test-concurrency=1 modules/alien-earth/v12/tests/*.test.mjs",
+      "passed": 1374,
+      "failed": 0,
+      "skipped": 0,
+      "previous": 1351,
+      "newTests": 23
+    },
+    "assetChecks": {
+      "pngSha256AndHeader": 197,
+      "rgba8": 125,
+      "rgb8": 72,
+      "distinct": 197,
+      "previousAssetsUnchanged": 197
+    },
+    "chromium": {
+      "version": "154.0.8037.57",
+      "script": "scripts/qa-earth-guides-pass21-20261214.py",
+      "scope": "Serveur HTTP local du module source. La préparation place le joueur à la borne de chaque salle avec les chapitres précédents accomplis. Lecture, déplacement, guidage et consultation du repère passent ensuite par les commandes du jeu. Morrow est le joueur en C05.",
+      "rooms": 20,
+      "profiles": 40,
+      "distinctFrames": 160,
+      "companions": 18,
+      "player": "morrow",
+      "transmission": "yutani",
+      "saveReload": [
+        "R11",
+        "R31"
+      ],
+      "saveScope": "Dans ces deux salles, démarrage avec une sauvegarde de préparation, passage par le titre en cours de marche et deux reprises du profil écrit par le jeu, en marche puis après repérage.",
+      "reducedMotion": true,
+      "errors": [],
+      "deliberateFailure": {
+        "asset": "smee-relay.png",
+        "fallback": "smee-idle.png",
+        "follow": true
+      },
+      "mobile": {
+        "width": 390,
+        "lang": "en",
+        "room": "R11",
+        "touch": true,
+        "follow": true,
+        "reduced": true,
+        "errors": []
+      },
+      "screenshots": [
+        {
+          "file": "atom-campaign.png",
+          "width": 1280,
+          "height": 840,
+          "sha256": "5ebf2ceb9c7f81a2c84e7433e79cd5d88c3492b521764122d5fae9560f80546a"
+        },
+        {
+          "file": "chibuzo-campaign.png",
+          "width": 1280,
+          "height": 840,
+          "sha256": "1b284756eee86055204c23f334d79fb75cc48d50cb5f920de65ac57b7a70d97d"
+        },
+        {
+          "file": "clem-campaign.png",
+          "width": 1280,
+          "height": 840,
+          "sha256": "901b4cf51a177289da61c4c6ecbf79465ddc6b7bfa2526d2e30968048dd246e0"
+        },
+        {
+          "file": "curly-campaign.png",
+          "width": 1280,
+          "height": 840,
+          "sha256": "a209389f3e0a19e38f82d6406baa5a7e64ba22da2bcc0c75fe0c98d03ae5e200"
+        },
+        {
+          "file": "kirsh-campaign.png",
+          "width": 1280,
+          "height": 840,
+          "sha256": "c0881ba37e6b5cc084a6a2915dfd64d70c5ea954107f621f709a66990bf5834d"
+        },
+        {
+          "file": "malachite-campaign.png",
+          "width": 1280,
+          "height": 840,
+          "sha256": "ab5db61d5de677d92ed18f57344a4b74850611dc7c51df4966b01f611feb04aa"
+        },
+        {
+          "file": "morrow-campaign.png",
+          "width": 1280,
+          "height": 840,
+          "sha256": "0b51745b99c1749194f1cad4a9f86cbbf4e0fc8cfdaecdd1aab3a003a39353bd"
+        },
+        {
+          "file": "nibs-campaign.png",
+          "width": 1280,
+          "height": 840,
+          "sha256": "19fe3c0ff08746bbde0fb3b86f360a69cf0e1cb8a039c8c2145bc1f6966992b6"
+        },
+        {
+          "file": "petrovich-campaign.png",
+          "width": 1280,
+          "height": 840,
+          "sha256": "9a8b4fd442e0eb303ee52de474bc21c01473a6fd352cd07cc76cb9514e0e4352"
+        },
+        {
+          "file": "rahim-campaign.png",
+          "width": 1280,
+          "height": 840,
+          "sha256": "38480062d546e702eeb4b0e5c8cca6fb9bd29eb357d01284ff068eff8d1ef988"
+        },
+        {
+          "file": "rashidi-campaign.png",
+          "width": 1280,
+          "height": 840,
+          "sha256": "8ac9d0ea3b21165ce455acdaebe0571a0ad285044b95c0c1a70b9d82b7fa8462"
+        },
+        {
+          "file": "shmuel-campaign.png",
+          "width": 1280,
+          "height": 840,
+          "sha256": "c6725e75cc7fdff5aefd1010a8900a57f9e1920d807d63d868fd7662796bec24"
+        },
+        {
+          "file": "siberian-campaign.png",
+          "width": 1280,
+          "height": 840,
+          "sha256": "ac4e2605165a890cd52164339564217333e1b49d675711bbe06b885572cb6e56"
+        },
+        {
+          "file": "slightly-campaign.png",
+          "width": 1280,
+          "height": 840,
+          "sha256": "618b56d52ea33b3e857febcae9f52dc05bc05cf3db7b09b9db6e2e38f249d8b0"
+        },
+        {
+          "file": "smee-campaign.png",
+          "width": 1280,
+          "height": 840,
+          "sha256": "4be9c3713b19223a28ddc78119e1f9b743509fed4cb8c60aff126464ae4495f3"
+        },
+        {
+          "file": "sullivan-campaign.png",
+          "width": 1280,
+          "height": 840,
+          "sha256": "39347bebd389bbeebd3f016018ff84d0d1f88485f4ee049bfbfe28e9ef619939"
+        },
+        {
+          "file": "teng-campaign.png",
+          "width": 1280,
+          "height": 840,
+          "sha256": "735b635d09fbf0108d52b45aaa7fa941e2e714c7b633c481c15cd5453f0e6d23"
+        },
+        {
+          "file": "tootles-campaign.png",
+          "width": 1280,
+          "height": 840,
+          "sha256": "a1d8be0d4eeded5dd2350a6d9c81c9a7b3b24dc6f0cbb676cb12c4b491b1e6cb"
+        },
+        {
+          "file": "touch-en.png",
+          "width": 390,
+          "height": 840,
+          "sha256": "5e8f753dbcd7053f16d4cc2b932e69fdd7ad9419e2d12994f53dabe36bb1161c"
+        },
+        {
+          "file": "yutani-campaign.png",
+          "width": 1280,
+          "height": 840,
+          "sha256": "b5e89f716be8c8e87061ccc55b313fefe1aefc03847acae4954b7ea58ef63f22"
+        },
+        {
+          "file": "zaveri-campaign.png",
+          "width": 1280,
+          "height": 840,
+          "sha256": "aa7e4fa5739d2c7a348646663f5b2a0cef96c89a09f89a8e5e84637637c56533"
+        }
+      ]
+    }
+  },
+  "remaining": [
+    "Les rencontres facultatives sont des adaptations de jeu. La présence de Yutani est uniquement projetée.",
+    "La silhouette de Sullivan, les visages, les inscriptions, les raccords de pas et les tenues restent à comparer aux sources. Aucune validation 1:1.",
+    "Ces contrôles ciblés ne couvrent pas une partie continue dans les 70 salles. Les gestes propres aux actions et la marche en campagne des quatre interlocuteurs de dialogue restent à compléter."
+  ]
+}

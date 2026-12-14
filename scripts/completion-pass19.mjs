@@ -158,6 +158,42 @@ export function dashboard(report) {
     .replaceAll('"','&quot;').replaceAll("'",'&#39;');
   const rows=report.rows, pct=n=>n.toFixed(1).replace('.',',')+' %';
   const domains=[...new Set(rows.map(r=>r.domain))];
+  const campaign = report.campaignDetails && report.campaignCoverage;
+  // Earlier releases keep their published HTML. The compact index is outside
+  // the 29 rows, so selecting it cannot change the denominator or the counters.
+  const progress = campaign ? `<aside aria-labelledby="focus">
+  <h2 id="focus">Les plus proches de 100 %</h2>
+  <p>Les pourcentages concernent chaque rubrique. Sélectionnez un intitulé pour retrouver le détail.</p>
+  <div class="priorities">${rows.filter(r=>r.remaining).sort((a,b)=>b.percent-a.percent).map(r=>
+    `<button data-scope="${esc(r.domain)}" data-label="${esc(r.label)}">
+    <small>${esc(r.domain)}</small><strong>${esc(r.label)}</strong>
+    <span>${pct(r.percent)} <small>Reste ${r.remaining}</small></span></button>`).join('')}</div>
+  <div class="campaign"><b>Earth · Campagne</b>
+  <strong>${campaign.before} → ${campaign.after} / ${campaign.total} · ${pct(campaign.percent)}</strong>
+  <p>${esc(campaign.scope)} ${report.campaignDetails.walk} tenues disposent d’un cycle de marche. Ce détail est compris dans la ligne « Animation sur le terrain ».</p></div></aside>` : '';
+  const styling = campaign ? `.priorities{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr))}
+  .priorities button{display:grid;text-align:left;align-content:space-between;border-color:#cbd7d1;gap:4px;padding:12px 16px}
+  .priorities button:hover{background:#e4f4ed;border-color:#16685c}.priorities small{color:#4b6361;font-size:13px}
+  .priorities span,.campaign strong{display:flex;align-items:center;justify-content:space-between;color:#096559;font-size:21px;font-weight:bold}
+  .campaign{margin:18px 0 25px;padding:14px 18px;border-left:4px solid #cc792b;background:#fff9f0}
+  .campaign strong{display:inline-block;margin-left:12px}.campaign p{margin:4px 0}
+  aside h2{margin-top:0}.filters{scroll-margin-top:18px}@media print{.priorities{grid-template-columns:repeat(3,1fr)}aside{break-inside:avoid}}` : '';
+  const shortcuts = campaign ? `
+for(const button of document.querySelectorAll('.priorities button'))button.onclick=()=>{
+  get('choice').value=button.dataset.scope;
+  get('filter').value=button.dataset.label;
+  for(const id of ['open','plus'])get(id).setAttribute('aria-pressed','false');
+  show();
+  const detail=document.querySelector('#results details:not([hidden])');
+  if(detail){detail.open=true;detail.querySelector('summary').focus({preventScroll:true})}
+  document.querySelector('.filters').scrollIntoView({block:'start'});
+};
+get('reset').onclick=()=>{
+  for(const id of ['choice','filter'])get(id).value='';
+  for(const id of ['open','plus'])get(id).setAttribute('aria-pressed','false');
+  for(const row of document.querySelectorAll('#results details'))row.open=false;
+  show();
+};` : '';
   const summaries=Object.entries(report.history.counts).map(([title,counts])=>{
     const entries=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
     const total=Object.values(counts).reduce((a,b)=>a+b,0);
@@ -193,15 +229,15 @@ dd{text-align:right}dt,dd{border-top:1px solid #e6ebe8;padding:6px 0;margin:0}
 summary:after{grid-column:3;grid-row:1}.name{grid-column:1/3}.filters{gap:7px}.filters select,.filters input{flex:1 1 100%}
 #archive summary{padding:14px;gap:6px}.now{font-size:17px}.count{font-size:16px}details>p{margin:0 14px 12px}}
 @media print{.filters{display:none}section{break-inside:auto}details{break-inside:avoid}header{background:white;color:#142e32}header p,header .small{color:#142e32}}
-</style></head><body>
+${styling}</style></head><body>
 <header><div class="box"><div class="small">Tantalus Frontier　 /　 ${esc(report.previous)} → ${esc(report.current)}</div>
 <h1>Avancement des bibles</h1>
 <p>Le trait orange indique le niveau précédent. La barre verte indique le niveau actuel. Ouvrez une ligne pour lire son périmètre et retrouver sa source.</p>
 <p>${esc(report.method)}</p></div></header>
-<main><div class="filters">
+<main>${progress}<div class="filters">
 <select id="choice" aria-label="Domaine"><option value="">Tous les domaines</option>${domains.map(d=>'<option>'+esc(d)+'</option>').join('')}</select>
 <input type="search" id="filter" placeholder="Rechercher un indicateur" aria-label="Rechercher un indicateur">
-<button id="open" aria-pressed="false">Reste à faire</button><button id="plus" aria-pressed="false">En progression</button></div>
+<button id="open" aria-pressed="false">Reste à faire</button><button id="plus" aria-pressed="false">En progression</button>${campaign ? '<button id="reset">Tout afficher</button>' : ''}</div>
 <output id="visible" aria-live="polite">${rows.length} indicateurs</output>
 <div id="results">${domains.map(domain=>`<section><h2>${esc(domain)}</h2>${rows.filter(r=>r.domain===domain).map(r=>
   `<details data-domain="${esc(domain)}" data-rest="${r.remaining}" data-delta="${r.delta}">
@@ -233,7 +269,7 @@ function show(){
 }
 for(const id of ['choice','filter'])get(id).oninput=show;
 for(const id of ['open','plus'])get(id).onclick=()=>{get(id).setAttribute('aria-pressed',String(!active(id)));show()};
-</script></body></html>`;
+${shortcuts}</script></body></html>`;
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

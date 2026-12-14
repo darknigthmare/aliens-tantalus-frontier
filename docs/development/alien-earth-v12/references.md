@@ -1,5 +1,34 @@
 # Références visuelles — Alien: Earth V12
 
+## PASS21 — Campagne et intervention à distance
+
+Les vingt planches de marche proviennent du dépôt à la révision `25b81eaf4da00b0fff03393de9a89b6f087933e2`. La sélection des images repose sur la tenue et la distance parcourue. Le moteur applique le voile de transmission à Yutani à l’affichage. Les fichiers et le registre de génération de PASS20 sont intacts.
+
+| Salle | Personnage | Présence | Borne | Objectif local | Planches réutilisées |
+| --- | --- | --- | --- | --- | --- |
+| C01 · R02 · Galerie des hybrides | Kirsh | Guide | AR-02 | AE-02 · Rétablir l’accès au jardin | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/kirsh-relay.png) |
+| C02 · R06 · Brèche du Maginot | Siberian | Guide | AR-06 | AE-06 · Identifier un accès praticable | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/siberian-relay.png) |
+| C03 · R09 · Couloir des appartements | Curly | Guide | AR-09 | AE-09 · Suivre la trace des secours | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/curly-relay.png) |
+| C03 · R10 · Appartement traversant | Nibs | Guide | AR-10 | AE-10 · Ouvrir la liaison de service | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/nibs-relay.png) |
+| C03 · R11 · Quai de chargement · conteneur | Smee | Guide | AR-11 | AE-11 · Libérer Joe | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/smee-relay.png) |
+| C03 · R12 · Quai · zone de récupération | Slightly | Guide | AR-12 | AE-12 · Sécuriser le point d’embarquement | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/slightly-relay.png) |
+| C05 · R17 · Chambre cryogénique étendue | Clem | Guide | AR-17 | AE-17 · Réveiller les systèmes de secours | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/clem-relay.png) |
+| C05 · R18 · Le Zoo · échantillons du Maginot | Teng | Guide | AR-18 | AE-18 · Récupérer le manifeste de cargaison | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/teng-relay.png) |
+| C05 · R19 · Coursive d’ingénierie du Maginot | Petrovich | Guide | AR-19 | AE-19 · Dériver les commandes de secours | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/petrovich-relay.png) |
+| C05 · R20 · Chambre d’impact | Morrow | Joueur | AR-20 | AE-20 · Verrouiller la chambre d’impact | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/morrow-relay.png) |
+| C08 · R31 · Résidence de Kavalier | Yutani | Transmission à distance | AR-31 | AE-31 · Faire tomber les derniers verrous | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/yutani-relay.png) |
+| C02 · R35 · Poste de triage | Rashidi | Guide | AR-35 | AE-35 · Dégager Leïla | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/rashidi-relay.png) |
+| C01 · R57 · Dortoir des hybrides | Tootles | Guide | AR-57 | AE-57 · Lire le registre des lits | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/tootles-relay.png) |
+| C05 · R59 · Passerelle du Maginot | Rahim | Guide | AR-59 | AE-59 · Vérifier le journal de navigation | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/rahim-relay.png) |
+| C05 · R60 · Réfectoire du Maginot | Chibuzo | Guide | AR-60 | AE-60 · Examiner la table du bord | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/chibuzo-relay.png) |
+| C05 · R61 · Interface MU/TH/UR | Sullivan | Guide | AR-61 | AE-61 · Consulter la liaison du bord | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/sullivan-relay.png) |
+| C05 · R63 · Medbay One | Dr. Zaveri | Guide | AR-63 | AE-63 · Vérifier la quarantaine médicale | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/zaveri-relay.png) |
+| C05 · R64 · Salle des machines · Engineering Room | Shmuel | Guide | AR-64 | AE-64 · Tracer le transfert des fonctions | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/shmuel-relay.png) |
+| C05 · R65 · Chambre de confinement du Maginot | Malachite | Guide | AR-65 | AE-65 · Inspecter les chaînes de confinement | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/malachite-relay.png) |
+| C01 · R68 · Salle d’entretien (« Talking Room ») | Atom Eins | Guide | AR-68 | AE-68 · Consigner l’entretien | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/atom-relay.png) |
+
+Le [relevé PASS21](PASS21_20261214.json) relie les empreintes aux prises en situation. Les affectations relèvent de l’adaptation jouable. La fidélité 1:1 reste à vérifier.
+
 ## PASS20 — Marche des relais
 
 ImageGen a adapté chaque silhouette du dépôt à la révision `6c18a54a4be4e7b45da5ffc3885c7b2ee399666d`. Les 25 PNG conservent leurs octets de génération. Les rectangles de lecture et les pivots de sol sont exprimés en pixels source. La première rangée comporte quatre pas vers la gauche, la seconde quatre vers la droite. Les deux planches de Wendy viennent de PASS17.

@@ -1,6 +1,6 @@
 # La Mer des Chagrins — bible de complétion des huit domaines
 
-**Édition visuelle 0.10.18 du 14 décembre 2026.** Lisez les rapports d’incident, suivez l’embarquement et reconstituez le vol dans les dossiers. [Consulter le bilan](#edition-01018).
+**Édition visuelle 0.10.19 du 14 décembre 2026.** Suivez les déplacements de l’adulte, les réactions de la reine et les effets au sol. [Consulter le bilan](#edition-01019).
 
 **Référence : édition visuelle 0.10.2, PR #58, commit `ff6d538b32f9eb8946f2d296df1b790bf479eef9`.** Ce complément recense les définitions et les images réellement présentes à ce checkpoint, puis détaille le travail restant pour personnages, lieux, armes, props, véhicules, vaisseaux, terrain et planètes. Le roman intégral n’a pas été confronté : le recensement de toutes ses omissions et la fidélité globale 1:1 restent ouverts.
 
@@ -23,6 +23,34 @@ La [version structurée](BIBLE_COMPLETION_20261126.json) conserve les placements
 | Fiches de production | 239 | 29 personnages/variantes, 50 lieux, 7 armes, 119 props, 5 véhicules, 5 vaisseaux, 22 terrains et 2 planètes. |
 
 Le manifeste de référence déclare 117 raccordements de monde et quatre images d’interface. Cela ne signifie pas 117 sprites observés dans chaque parcours : Silas, Muller, Dave et Pritchett ont un portrait mais aucun placement `room.cast` dans les 50 salles. Les mesures de rendu restent celles du reçu qui les a réellement observées.
+
+<a id="edition-01019"></a>
+
+## Édition 0.10.19 du 14 décembre 2026
+
+### Trois rôles, deux silhouettes
+
+| Rôle | Ce qui apparaît en jeu | Limites |
+| --- | --- | --- |
+| Adulte | La pose de repos et un appui alternent selon la distance parcourue. L’arrêt, la pause et les mouvements réduits interrompent la cadence. | Deux dessins pour la marche. Les gestes complets et la chute restent à réaliser. |
+| Spécimen de la navette | En s37, le même dessin suit le spécimen encore mobile ou immobilisé. Après une capture réussie, il reste vivant dans le caisson et disparaît du sol. | Le test de perte, distinct du parcours réussi, déclenche volontairement l’échec. |
+| Reine | En s33, la reine reste ancrée. Elle change d’appui, relève la tête et revient au repos en suivant le temps du moteur. | Les deux nouvelles poses décrivent une alerte. La reine ne parcourt pas la salle. |
+
+Les deux silhouettes ont une pose finale distincte. Celle de la reine devient translucide lorsqu’elle passe devant Decker ou Manning et les masque en profondeur. Dans la vue latérale, l’équipe apparaît devant la reine au sol. Le dessin vectoriel d’origine assure le repli en cas d’image manquante. La présentation conserve les positions, les collisions et les sauvegardes du moteur.
+
+### Effets de terrain
+
+La flaque évolue pendant les sept secondes déjà prévues par la simulation. Les arcs électriques des salles s18 et s31 passent par l’amorce, la pleine lumière et l’extinction. L’arrêt du circuit interrompt l’effet. Les mouvements réduits gardent une seule image par effet. Les caisses du premier plan peuvent masquer en partie le sol selon la position de la caméra.
+
+### Origine et vérifications
+
+La [fiche de production](GENERATION_0_10_19.json) distingue les **neuf PNG inédits** du [dessin de repos fourni par Fleuve de la douleur](../../dlc/fleuve-de-la-douleur/visual-v1/assets/adult-idle-right.png), repris à l’octet près. Deux demandes de génération ont été refusées, celle d’une nouvelle silhouette de repos et celle du second appui. Aucune image issue de ces refus n’est comptée. Les 253 fichiers précédents et leurs métadonnées sont préservés. Le module possède désormais **263 PNG distincts**.
+
+Le [relevé de validation](VALIDATION_0_10_19.json) sépare les deux campagnes continues de 50 salles et 33 objectifs dans le moteur des reprises ciblées de Chromium. Les 74 essais de créatures comprennent les 21 salles de départ des créatures dans les deux modes, six séquences animées, 14 états avec reprise, deux échecs provoqués et dix essais sur écrans étroits. Les appels au canevas couvrent les 40 créatures initiales par mode, y compris hors écran. Les cinq poses testées à 844 × 390 pixels tiennent dans le cadre. À 390 × 844 pixels, le cadrage du joueur coupe une partie de la créature dans quatre situations sur cinq. Ces essais utilisent des dimensions simulées.
+
+Six cycles d’effets, deux images volontairement indisponibles et quatre cadrages rapprochés complètent ce relevé. En s31, seul le temps des dangers a été avancé pendant l’observation des arcs. La comparaison intégrale du roman, la fidélité visuelle 1:1 et une partie continue dans le navigateur restent à vérifier.
+
+Le [registre de 576 travaux](BIBLE_COMPLETION_20261126.json) compte **520 résolus dans leur périmètre, 14 partiels et 42 ouverts**. Cinq travaux visuels et deux animations de terrain sont résolus. Les trois animations des créatures passent au statut partiel. Le profil composite du personnel sert exclusivement de repli. Aucun des treize placements humains existants ne l’utilise, son illustration reste donc conditionnelle.
 
 <a id="edition-01018"></a>
 

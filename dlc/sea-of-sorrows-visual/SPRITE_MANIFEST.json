@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "title": "La Mer des Chagrins — édition visuelle 0.10.18, chronologie de l’expédition et archives animées",
+  "title": "La Mer des Chagrins — édition visuelle 0.10.19, créatures et effets de terrain",
   "date": "2026-12-14",
   "scope": "Presentation metadata for the immutable Sea of Sorrows 0.10.0 simulation",
   "counts": {
-    "pngFiles": 253,
+    "pngFiles": 263,
     "recoveredOriginalPng": 110,
     "preservedNewPng": 9,
-    "bytes": 506000188,
+    "bytes": 521284899,
     "categories": {
       "characters": 62,
-      "corpses": 1,
-      "creatures": 2,
+      "corpses": 3,
+      "creatures": 6,
       "decor": 73,
       "devices": 6,
       "doors": 5,
-      "effects": 6,
+      "effects": 10,
       "equipment": 26,
       "objectives": 5,
       "obstacles": 6,
@@ -27,8 +27,10 @@
       "weapons": 4,
       "backdrop": 22
     },
-    "newContinuationPng": 134,
-    "newThisPassPng": 10
+    "newContinuationPng": 144,
+    "newThisPassPng": 10,
+    "reusedProjectPng": 1,
+    "generatedThisPassPng": 9
   },
   "coordinateContract": {
     "unit": "source-image-pixels",
@@ -54,9 +56,9 @@
     "obstacleKinds": 6,
     "baseCampaignRooms": 50,
     "baseCampaignObstaclePlacements": 120,
-    "runtimeWorldMappings": 226,
+    "runtimeWorldMappings": 236,
     "interfaceOnlyAssets": 27,
-    "galleryAssets": 253,
+    "galleryAssets": 263,
     "decorSprites": 73,
     "terrainKindsWithPngSurface": 22,
     "planetSprites": 2,
@@ -71,14 +73,14 @@
   "imageBytesModified": false,
   "sourceCodeReconstructed": true,
   "validation": {
-    "version": "0.10.18",
-    "stage": "scoped-incident-log-browser-verification",
-    "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_18.json",
+    "version": "0.10.19",
+    "stage": "scoped-creature-and-environment-browser-verification",
+    "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_19.json",
     "canonicalOneToOneCertified": false,
     "fullNovelCompared": false
   },
   "remainingWork": [
-    "Prior refused adult, plasma and compact-flamethrower generation requests were not retried in this edition; native adult/plasma presentation and existing flame PNG remain.",
+    "Historical refusals are retained in the original receipts. This edition uses a byte-for-byte adult reference from Fleuve de la douleur, with its provenance recorded separately. Refused images are not counted.",
     "Four unarmed Decker poses, two armed Decker contacts and four armed Manning poses are coarse presentation states, not complete anatomical walk, firing, reload or interaction cycles.",
     "Global 1:1 fidelity is not certified: complete novel comparison, exact faces, geography, ship exteriors and undocumented dimensions remain open in the bible.",
     "Completed console and isolation images follow optional-device flags only; the screen indicators do not certify a mechanically animated valve or a canonical industrial design.",
@@ -89,7 +91,7 @@
     "The s39 viewport depicts LV-178. The travel log shows Earth after the crossing to Chicago. Both views are interpretations.",
     "Stocked lockers depict generic packages. The mine cage, medical props and orbital globe retain the scoped limitations documented in edition 0.10.4.",
     "Support-hand anatomy, grip occlusion and continuous timing across poses still require dedicated art refinement.",
-    "253 PNGs (226 world mappings, 27 interface illustrations). Archive poses are interpretations. The full novel, continuous browser campaign and complete action cycles remain open."
+    "263 PNGs (236 world mappings, 27 interface illustrations). Complete creature animation, a continuous browser campaign and a full comparison with the novel remain open."
   ],
   "assets": [
     {
@@ -19421,6 +19423,969 @@
         "gallery",
         "codex"
       ]
+    },
+    {
+      "id": "creatures/adult",
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/adult.png",
+      "sizeBytes": 1801730,
+      "sha256": "c791a14045116531425d270c3edd61384b063d82a0bddf4e23195e9397ecb65f",
+      "gitBlobSha": "cda73a2d95b497592c75f2735fe37dc35a815af9",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        62,
+        19,
+        1474,
+        1009
+      ],
+      "visibleBoundsAlpha8": [
+        64,
+        25,
+        1466,
+        1002
+      ],
+      "transparentPixelCount": 1163014,
+      "visiblePixelCountAlpha8": 368696,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/creatures/adult.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          62,
+          23,
+          1406,
+          981
+        ],
+        "pivot": [
+          1080,
+          1002
+        ],
+        "worldHeight": 145,
+        "facing": "right",
+        "label": "Adulte · veille",
+        "sceneScope": [
+          "s19",
+          "s20",
+          "s21",
+          "s22",
+          "s23",
+          "s24",
+          "s25",
+          "s26",
+          "s27",
+          "s28",
+          "s29",
+          "s30",
+          "s31",
+          "s32",
+          "s34",
+          "s35",
+          "s36",
+          "s37",
+          "s48"
+        ],
+        "morphology": "adult",
+        "phase": 0,
+        "pose": "idle",
+        "kindScope": [
+          "adult",
+          "captureAdult"
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Centre of the ground footprint below the torso at the visible baseline. Full alpha crop retained, including tail.",
+        "manualSourcePixelAnchors": {
+          "pivot": [
+            1080,
+            1002
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Living adult at rest or with reduced motion. Room IDs are initial spawns. Presentation follows actors through native transfers. Same artwork for the simulation role captureAdult."
+      },
+      "provenance": {
+        "kind": "project-reuse",
+        "generator": null,
+        "sourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/adult-idle-right.png",
+        "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/adult-idle-right.png",
+        "gitBlobSha": "cda73a2d95b497592c75f2735fe37dc35a815af9",
+        "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+        "sourceSha256": "c791a14045116531425d270c3edd61384b063d82a0bddf4e23195e9397ecb65f"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "creatures/adult-step-1",
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/adult-step-1.png",
+      "sizeBytes": 1976017,
+      "sha256": "1445f5efa94179ad816faa928f3a579c010f7a607704d14477071945e16cfc46",
+      "gitBlobSha": "1a31d08099f4d11271e3a5dc49dc9ee7c9929aee",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        17,
+        1530,
+        992
+      ],
+      "visibleBoundsAlpha8": [
+        54,
+        23,
+        1511,
+        974
+      ],
+      "transparentPixelCount": 1137476,
+      "visiblePixelCountAlpha8": 394556,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/creatures/adult-step-1.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          52,
+          21,
+          1461,
+          955
+        ],
+        "pivot": [
+          945,
+          974
+        ],
+        "worldHeight": 145,
+        "facing": "right",
+        "label": "Adulte · premier appui",
+        "sceneScope": [
+          "s19",
+          "s20",
+          "s21",
+          "s22",
+          "s23",
+          "s24",
+          "s25",
+          "s26",
+          "s27",
+          "s28",
+          "s29",
+          "s30",
+          "s31",
+          "s32",
+          "s34",
+          "s35",
+          "s36",
+          "s37",
+          "s48"
+        ],
+        "morphology": "adult",
+        "phase": 1,
+        "pose": "motion",
+        "kindScope": [
+          "adult",
+          "captureAdult"
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Centre of the ground footprint below the torso at the visible baseline. Full alpha crop retained, including tail.",
+        "manualSourcePixelAnchors": {
+          "pivot": [
+            945,
+            974
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Moving contact of the adult, driven by distance. Room IDs are initial spawns. Presentation follows actors through native transfers. Same artwork for the simulation role captureAdult."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/adult-step-1.png",
+        "gitBlobSha": "1a31d08099f4d11271e3a5dc49dc9ee7c9929aee",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_19.json",
+        "promptId": "creatures/adult-step-1",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/fleuve-de-la-douleur/visual-v1/assets/adult-idle-right.png"
+        ],
+        "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/adult-idle-right.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "creatures/queen-step-1",
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/queen-step-1.png",
+      "sizeBytes": 2243014,
+      "sha256": "ede2ee8373c54c2436b2287daf0ca3d9bc411796996c874ace90b26e7d643844",
+      "gitBlobSha": "59c94b232edb7df76c0b0d750fc4cd9965a1c1fb",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1518,
+        1024
+      ],
+      "visibleBoundsAlpha8": [
+        18,
+        5,
+        1492,
+        1017
+      ],
+      "transparentPixelCount": 966513,
+      "visiblePixelCountAlpha8": 532964,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/creatures/queen-step-1.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          16,
+          3,
+          1478,
+          1016
+        ],
+        "pivot": [
+          763,
+          1017
+        ],
+        "worldHeight": 425,
+        "facing": "right",
+        "label": "Reine · tension",
+        "sceneScope": [
+          "s33"
+        ],
+        "morphology": "queen",
+        "phase": 1,
+        "pose": "motion",
+        "kindScope": [
+          "queen"
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Centre of the ground footprint below the torso at the visible baseline. Full alpha crop retained, including tail.",
+        "manualSourcePixelAnchors": {
+          "pivot": [
+            763,
+            1017
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Stationary queen, responding to her native alert state. Room IDs are initial spawns. Presentation follows actors through native transfers."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/queen-step-1.png",
+        "gitBlobSha": "59c94b232edb7df76c0b0d750fc4cd9965a1c1fb",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_19.json",
+        "promptId": "creatures/queen-step-1",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/creatures/queen.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/queen.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "creatures/queen-step-2",
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/queen-step-2.png",
+      "sizeBytes": 2171398,
+      "sha256": "f2b2cf725e9a6152dad6d40fa0bf84b785761585e532d7675ad1c8a2f4df02bf",
+      "gitBlobSha": "949e9cda9149a1804facc4e20e8a11cc5fb12e86",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1518,
+        1024
+      ],
+      "visibleBoundsAlpha8": [
+        20,
+        8,
+        1464,
+        1016
+      ],
+      "transparentPixelCount": 975046,
+      "visiblePixelCountAlpha8": 528360,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/creatures/queen-step-2.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          18,
+          6,
+          1448,
+          1012
+        ],
+        "pivot": [
+          763,
+          1016
+        ],
+        "worldHeight": 425,
+        "facing": "right",
+        "label": "Reine · tête dressée",
+        "sceneScope": [
+          "s33"
+        ],
+        "morphology": "queen",
+        "phase": 2,
+        "pose": "motion",
+        "kindScope": [
+          "queen"
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Centre of the ground footprint below the torso at the visible baseline. Full alpha crop retained, including tail.",
+        "manualSourcePixelAnchors": {
+          "pivot": [
+            763,
+            1016
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Stationary queen, responding to her native alert state. Room IDs are initial spawns. Presentation follows actors through native transfers."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/queen-step-2.png",
+        "gitBlobSha": "949e9cda9149a1804facc4e20e8a11cc5fb12e86",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_19.json",
+        "promptId": "creatures/queen-step-2",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/creatures/queen.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/queen.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "corpses/adult",
+      "path": "dlc/sea-of-sorrows-visual/sprites/corpses/adult.png",
+      "sizeBytes": 1809146,
+      "sha256": "c2b3788b2015d88a4d69a337f9bec0c0631a3722e328244903cc49ba658112e2",
+      "gitBlobSha": "eeeeb7f4802752fe8434c35ae25b2abc25781eed",
+      "width": 1903,
+      "height": 826,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        23,
+        1873,
+        826
+      ],
+      "visibleBoundsAlpha8": [
+        32,
+        92,
+        1868,
+        761
+      ],
+      "transparentPixelCount": 863749,
+      "visiblePixelCountAlpha8": 683986,
+      "pixelCount": 1571878,
+      "metadata": {
+        "src": "sprites/corpses/adult.png",
+        "width": 1903,
+        "height": 826,
+        "crop": [
+          30,
+          90,
+          1840,
+          673
+        ],
+        "pivot": [
+          1035,
+          761
+        ],
+        "worldHeight": 64,
+        "facing": "right",
+        "label": "Adulte · au sol",
+        "sceneScope": [
+          "s19",
+          "s20",
+          "s21",
+          "s22",
+          "s23",
+          "s24",
+          "s25",
+          "s26",
+          "s27",
+          "s28",
+          "s29",
+          "s30",
+          "s31",
+          "s32",
+          "s34",
+          "s35",
+          "s36",
+          "s37",
+          "s48"
+        ],
+        "morphology": "adult",
+        "phase": 0,
+        "pose": "resting",
+        "kindScope": [
+          "adult",
+          "captureAdult"
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Centre of the ground footprint below the torso at the visible baseline. Full alpha crop retained, including tail.",
+        "manualSourcePixelAnchors": {
+          "pivot": [
+            1035,
+            761
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Final state, separate from the living creature and the captive. Room IDs are initial spawns. Presentation follows actors through native transfers. Same artwork for the simulation role captureAdult."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/corpses/adult.png",
+        "gitBlobSha": "eeeeb7f4802752fe8434c35ae25b2abc25781eed",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_19.json",
+        "promptId": "corpses/adult",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/fleuve-de-la-douleur/visual-v1/assets/adult-dead-right.png"
+        ],
+        "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/adult-dead-right.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "corpses/queen",
+      "path": "dlc/sea-of-sorrows-visual/sprites/corpses/queen.png",
+      "sizeBytes": 1429172,
+      "sha256": "0fcfc762b71a2df004f80612fd0fd0bd4958978e2f1361ff4f60df7c5b983a79",
+      "gitBlobSha": "56902382d51fe74815d6a4003a5a7edda14ad92a",
+      "width": 1902,
+      "height": 827,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        19,
+        1892,
+        827
+      ],
+      "visibleBoundsAlpha8": [
+        18,
+        233,
+        1876,
+        752
+      ],
+      "transparentPixelCount": 992409,
+      "visiblePixelCountAlpha8": 519820,
+      "pixelCount": 1572954,
+      "metadata": {
+        "src": "sprites/corpses/queen.png",
+        "width": 1902,
+        "height": 827,
+        "crop": [
+          16,
+          231,
+          1862,
+          523
+        ],
+        "pivot": [
+          1010,
+          752
+        ],
+        "worldHeight": 170,
+        "facing": "right",
+        "label": "Reine · au sol",
+        "sceneScope": [
+          "s33"
+        ],
+        "morphology": "queen",
+        "phase": 0,
+        "pose": "resting",
+        "kindScope": [
+          "queen"
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Centre of the ground footprint below the torso at the visible baseline. Full alpha crop retained, including tail.",
+        "manualSourcePixelAnchors": {
+          "pivot": [
+            1010,
+            752
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Final state, separate from the living creature and the captive. Room IDs are initial spawns. Presentation follows actors through native transfers."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/corpses/queen.png",
+        "gitBlobSha": "56902382d51fe74815d6a4003a5a7edda14ad92a",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_19.json",
+        "promptId": "corpses/queen",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/creatures/queen.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/queen.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "effects/acid-rise",
+      "path": "dlc/sea-of-sorrows-visual/sprites/effects/acid-rise.png",
+      "sizeBytes": 641654,
+      "sha256": "835b1baedaa8c740105aee74eaded4e445d067e06bd6015cb8d4782625c375f1",
+      "gitBlobSha": "2fea9c11c7a989b5255f7b7216a8f06283391406",
+      "width": 2172,
+      "height": 724,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        2154,
+        724
+      ],
+      "visibleBoundsAlpha8": [
+        352,
+        318,
+        1815,
+        673
+      ],
+      "transparentPixelCount": 1189277,
+      "visiblePixelCountAlpha8": 347430,
+      "pixelCount": 1572528,
+      "metadata": {
+        "src": "sprites/effects/acid-rise.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          350,
+          316,
+          1467,
+          359
+        ],
+        "pivot": [
+          1083,
+          500
+        ],
+        "worldHeight": 17,
+        "facing": "none",
+        "label": "Nappe acide · formation",
+        "sceneScope": [
+          "s19",
+          "s20",
+          "s21",
+          "s22",
+          "s23",
+          "s24",
+          "s25",
+          "s26",
+          "s27",
+          "s28",
+          "s29",
+          "s30",
+          "s31",
+          "s32",
+          "s33",
+          "s34",
+          "s35",
+          "s36",
+          "s37",
+          "s48",
+          "s50"
+        ],
+        "phase": "rise",
+        "stateSource": "effects/acid",
+        "groundAnchor": [
+          1083,
+          500
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Inspected centre of the ground contact patch.",
+        "manualSourcePixelAnchors": {
+          "groundAnchor": [
+            1083,
+            500
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "New rise frame of the existing seven-second ground pool. Room IDs describe initial creature placements. A pool follows the actual disposal location."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/effects/acid-rise.png",
+        "gitBlobSha": "2fea9c11c7a989b5255f7b7216a8f06283391406",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_19.json",
+        "promptId": "effects/acid-rise",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/effects/acid.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/effects/acid.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "effects/acid-fade",
+      "path": "dlc/sea-of-sorrows-visual/sprites/effects/acid-fade.png",
+      "sizeBytes": 1998031,
+      "sha256": "9f0d9954ecca78ef7a754c9fd36f587702fcf17bf2ec14f58a3704b9fb4837a5",
+      "gitBlobSha": "baffd605a69f44f2f8b8fa42ef4e21ffaf4144e7",
+      "width": 2172,
+      "height": 724,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        2172,
+        724
+      ],
+      "visibleBoundsAlpha8": [
+        137,
+        206,
+        2014,
+        547
+      ],
+      "transparentPixelCount": 253948,
+      "visiblePixelCountAlpha8": 86165,
+      "pixelCount": 1572528,
+      "metadata": {
+        "src": "sprites/effects/acid-fade.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          135,
+          204,
+          1881,
+          345
+        ],
+        "pivot": [
+          1076,
+          376
+        ],
+        "worldHeight": 12,
+        "facing": "none",
+        "label": "Nappe acide · dissipation",
+        "sceneScope": [
+          "s19",
+          "s20",
+          "s21",
+          "s22",
+          "s23",
+          "s24",
+          "s25",
+          "s26",
+          "s27",
+          "s28",
+          "s29",
+          "s30",
+          "s31",
+          "s32",
+          "s33",
+          "s34",
+          "s35",
+          "s36",
+          "s37",
+          "s48",
+          "s50"
+        ],
+        "phase": "fade",
+        "stateSource": "effects/acid",
+        "groundAnchor": [
+          1076,
+          376
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Inspected centre of the ground contact patch.",
+        "manualSourcePixelAnchors": {
+          "groundAnchor": [
+            1076,
+            376
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "New fade frame of the existing seven-second ground pool. Room IDs describe initial creature placements. A pool follows the actual disposal location."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/effects/acid-fade.png",
+        "gitBlobSha": "baffd605a69f44f2f8b8fa42ef4e21ffaf4144e7",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_19.json",
+        "promptId": "effects/acid-fade",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/effects/acid.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/effects/acid.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "effects/spark-rise",
+      "path": "dlc/sea-of-sorrows-visual/sprites/effects/spark-rise.png",
+      "sizeBytes": 1057160,
+      "sha256": "5609bb4c48e32618de4238d671839514b9735789292eff74809933882b22ab97",
+      "gitBlobSha": "7c1cae6f956d0c75111c88727e996d7a385f03be",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1522,
+        1024
+      ],
+      "visibleBoundsAlpha8": [
+        541,
+        314,
+        970,
+        744
+      ],
+      "transparentPixelCount": 1334191,
+      "visiblePixelCountAlpha8": 137790,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/effects/spark-rise.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          539,
+          312,
+          433,
+          434
+        ],
+        "pivot": [
+          756,
+          529
+        ],
+        "worldHeight": 19,
+        "facing": "none",
+        "label": "Arc électrique · amorce",
+        "sceneScope": [
+          "s18",
+          "s31"
+        ],
+        "phase": "rise",
+        "stateSource": "effects/spark",
+        "impactAnchor": [
+          756,
+          529
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Inspected centre of the electrical discharge.",
+        "manualSourcePixelAnchors": {
+          "impactAnchor": [
+            756,
+            529
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "New rise frame of the industrial arc only, gated by the hazard state of the two affected rooms."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/effects/spark-rise.png",
+        "gitBlobSha": "7c1cae6f956d0c75111c88727e996d7a385f03be",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_19.json",
+        "promptId": "effects/spark-rise",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/effects/spark.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/effects/spark.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "effects/spark-fade",
+      "path": "dlc/sea-of-sorrows-visual/sprites/effects/spark-fade.png",
+      "sizeBytes": 157389,
+      "sha256": "12bc124800e7284abdd8770dc2ca663bcbbca345d1b31b94fd2af56e9b083ede",
+      "gitBlobSha": "841955c2350520f7238da566dfae5e3c1a4b898f",
+      "width": 1774,
+      "height": 887,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        90,
+        37,
+        1673,
+        853
+      ],
+      "visibleBoundsAlpha8": [
+        665,
+        269,
+        1107,
+        706
+      ],
+      "transparentPixelCount": 1519682,
+      "visiblePixelCountAlpha8": 17462,
+      "pixelCount": 1573538,
+      "metadata": {
+        "src": "sprites/effects/spark-fade.png",
+        "width": 1774,
+        "height": 887,
+        "crop": [
+          663,
+          267,
+          446,
+          441
+        ],
+        "pivot": [
+          880,
+          431
+        ],
+        "worldHeight": 31,
+        "facing": "none",
+        "label": "Arc électrique · extinction",
+        "sceneScope": [
+          "s18",
+          "s31"
+        ],
+        "phase": "fade",
+        "stateSource": "effects/spark",
+        "impactAnchor": [
+          880,
+          431
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Inspected centre of the electrical discharge.",
+        "manualSourcePixelAnchors": {
+          "impactAnchor": [
+            880,
+            431
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "New fade frame of the industrial arc only, gated by the hazard state of the two affected rooms."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/effects/spark-fade.png",
+        "gitBlobSha": "841955c2350520f7238da566dfae5e3c1a4b898f",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_19.json",
+        "promptId": "effects/spark-fade",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/effects/spark.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/effects/spark.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
     }
   ],
   "referenceSources": [
@@ -19746,6 +20711,18 @@
     "version": "0.10.17",
     "stage": "scoped-ship-plans-browser-verification",
     "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_17.json",
+    "canonicalOneToOneCertified": false,
+    "fullNovelCompared": false
+  },
+  "priorEdition0_10_18Integrity": {
+    "uniquePng": 253,
+    "completeAssetRowsSha256": "d9ed9a9b2c41bd6979d64f4cb14f9278805b9b4d11c2ef348bf6a06cf38e0d56",
+    "sourceBytesAndCompleteMetadataPreserved": true
+  },
+  "priorEdition0_10_18Validation": {
+    "version": "0.10.18",
+    "stage": "scoped-incident-log-browser-verification",
+    "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_18.json",
     "canonicalOneToOneCertified": false,
     "fullNovelCompared": false
   }

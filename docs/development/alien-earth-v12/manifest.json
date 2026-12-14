@@ -4,7 +4,7 @@
   "dlc": "Alien: Earth",
   "edition": "V12 — intégration et sprites",
   "date": "2026-12-14",
-  "status": "pass20-relays",
+  "status": "pass21-guides",
   "completedImages": 197,
   "generatedBytesTotal": 385519493,
   "originalGenerationBytesPreserved": true,
@@ -16336,6 +16336,14 @@
       "report": "PASS20_20261214.json",
       "newOriginalPngs": 25,
       "newPoses": 200
+    },
+    "pass21_20261214": {
+      "receipt": "PASS21_20261214.json",
+      "companions": 18,
+      "player": "morrow",
+      "transmission": "yutani",
+      "newPngs": 0,
+      "screenExact": false
     }
   },
   "history": [
@@ -16475,10 +16483,17 @@
       "generatedBytesTotal": 337489927,
       "sourceBaseCommit": "6c18a54a4be4e7b45da5ffc3885c7b2ee399666d",
       "earlierVerificationPreserved": true
+    },
+    {
+      "phase": "before-pass21-guides",
+      "completedImages": 197,
+      "generatedBytesTotal": 385519493,
+      "sourceBaseCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+      "earlierVerificationPreserved": true
     }
   ],
   "validatedCodeCommit": "6ac32413c6b0c00d3e4d9fe8a35561ac430804b0",
-  "finalBrowserValidationScope": "PASS20_20261214.json couvre les déplacements des 26 tenues dans les relais de terrain.",
+  "finalBrowserValidationScope": "PASS21_20261214.json · Présences de campagne isolées par salle, tests de reprise et de repli. Aucun nouveau PNG.",
   "runtimeUnchangedSinceValidatedCommit": false,
-  "continuationBaseCommit": "6c18a54a4be4e7b45da5ffc3885c7b2ee399666d"
+  "continuationBaseCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2"
 }
