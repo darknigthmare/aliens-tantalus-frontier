@@ -823,20 +823,43 @@ def main():
                             lambda route: route.abort("failed"))
             lake_page.goto(base + "/dlc/covenant/?qa=1", wait_until="load")
             lake_page.wait_for_function("!!window.__COVENANT_QA__")
-            lake_page.evaluate("""()=>{const q=__COVENANT_QA__;
-                q.go('landing',true);q.engine.state.weapon=false;q.resume();}""")
+            # The renderer also counts the title's necropolis panorama. Take
+            # the baseline in the same JS task as go(), before any landing frame.
+            prior_backgrounds = lake_page.evaluate("""()=>{const q=__COVENANT_QA__;
+                const count=q.renderer.spriteDrawsV011.background;
+                q.go('landing',true);q.engine.state.weapon=false;q.resume();return count;}""")
             lake_page.wait_for_function("CovenantSpritesV011.inspect().images.some(row=>row.id==='background-planet4-lake'&&row.status==='unavailable')")
             before_lake = observation(lake_page)
             lake_page.keyboard.down("ArrowRight")
             try:
-                lake_page.wait_for_timeout(300)
+                lake_page.wait_for_function("x=>__COVENANT_QA__.engine.state.player.x>x+10",
+                                            arg=before_lake["player"]["x"], timeout=5000)
             finally:
                 lake_page.keyboard.up("ArrowRight")
+            # A blank sky would also leave the PNG counter unchanged. Observe
+            # the inherited sky pass on a complete frame and restore its method.
+            native_sky = lake_page.evaluate("""()=>{
+              const q=__COVENANT_QA__,r=q.renderer;
+              let parent=Object.getPrototypeOf(CovenantSpriteRendererV011.prototype);
+              while(!Object.hasOwn(parent,'sky'))parent=Object.getPrototypeOf(parent);
+              const sky=parent.sky,before=JSON.stringify(q.snapshot());
+              let native=false;
+              parent.sky=function(...args){
+                if(this===r&&q.engine.room.id==='landing')native=true;
+                return sky.apply(this,args);
+              };
+              try{r.frame(0,{})}finally{parent.sky=sky}
+              return {native,pure:before===JSON.stringify(q.snapshot())};
+            }""")
             after_lake = observation(lake_page)
+            landing_backgrounds = after_lake["spriteDraws"]["background"] - prior_backgrounds
             check("An unavailable lake PNG retains the native landing background and real movement",
-                  after_lake["player"]["x"] > before_lake["player"]["x"] + 10
-                  and after_lake["spriteDraws"]["background"] == 0 and not lake_errors,
-                  {"expectedPNGFailure": True, "gameplayStateInjected": True, "pageErrors": lake_errors})
+                  before_lake["room"] == after_lake["room"] == "landing"
+                  and after_lake["player"]["x"] > before_lake["player"]["x"] + 10
+                  and landing_backgrounds == 0 and all(native_sky.values()) and not lake_errors,
+                  {"expectedPNGFailure": True, "gameplayStateInjected": True, "pageErrors": lake_errors,
+                   "priorBackgroundDraws": prior_backgrounds, "landingBackgroundDraws": landing_backgrounds,
+                   "nativeSky": native_sky, "playerX": [before_lake["player"]["x"], after_lake["player"]["x"]]})
             capture(lake_page, "fixture-missing-lake", "Prepared landing with only its lake PNG blocked; native sky fallback")
             lake_context.close()
 

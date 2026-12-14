@@ -11,6 +11,8 @@ const read = path => readFileSync(new URL('../' + path, import.meta.url));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const name = 'BIBLES_CONTINUATION_PASS23_SUCCESSORS_20261214';
 const receipts = audit[name];
+const nextName = 'BIBLES_PASS23_QA_SUCCESSORS_20261214';
+const latest = (path, digest) => audit.reviewedPostPasse12Tail20261205(path, digest);
 const previous = audit.BIBLES_CONTINUATION_PASS22_SUCCESSORS_20261214;
 const terminal = 'scripts/audit-dlc-avp-2004-20261125.mjs';
 const recovery = 'scripts/post-passe12-recovery-20261205.mjs';
@@ -20,8 +22,8 @@ const report = 'docs/development/BIBLES_CONTINUATION_PASS23_20261214.json';
 const workbook = 'docs/development/TANTALUS_SUIVI_BIBLES_PASS23_20261214.xlsx';
 const rows = Object.entries(receipts);
 
-function stripNewBlock(source, kind) {
-  const marker = tag => '// ' + tag + ' POST-PASSE-12 ' + kind + ' ' + name;
+function stripNewBlock(source, kind, link = name) {
+  const marker = tag => '// ' + tag + ' POST-PASSE-12 ' + kind + ' ' + link;
   const start = marker('BEGIN'), end = marker('END');
   assert.equal(source.split(start).length, 2, kind);
   assert.equal(source.split(end).length, 2, kind);
@@ -37,12 +39,17 @@ function stripNewBlock(source, kind) {
 test('PASS23 preserves the complete PASS22 terminal, 57 successor tables, 34 inverse blocks and fifteen prior tests', () => {
   assert.equal(audit.BIBLES_CONTINUATION_PASS23_BASELINE_20261214, '41a1f07184c3d79f42addbb9c81969a4e33b39ed');
   let prior = read(terminal).toString('utf8');
+  for (const kind of ['LINK', 'CHAIN CHECK', 'RUNTIME CHECK']) prior = stripNewBlock(prior, kind, nextName);
+  prior = prior.replace(', ' + nextName + '];', '];');
+  assert.equal(sha(prior), '786d5af938a6031572faee249f2c99b80293386e6e2750f9adbb527b668e708e');
   for (const kind of ['LINK', 'CHAIN CHECK', 'RUNTIME CHECK']) prior = stripNewBlock(prior, kind);
   assert.equal(sha(prior.replace(', ' + name + '];', '];')), '1e5e8a89bec36520febef34e40bdb0c5b487532710d729ece4776642c869d0e4');
-  const oldRecovery = stripNewBlock(read(recovery).toString('utf8'), 'RECOVERY');
+  const publishedRecovery = stripNewBlock(read(recovery).toString('utf8'), 'RECOVERY', nextName);
+  assert.equal(sha(publishedRecovery), 'e190ebf1d1cfcf483b3c7bca345aab7fb8da5df37a3dbbc6ad787065b61bfa66');
+  const oldRecovery = stripNewBlock(publishedRecovery, 'RECOVERY');
   assert.equal((oldRecovery.match(/^\/\/ BEGIN POST-PASSE-12 RECOVERY /gm) || []).length, 34);
   assert.equal(sha(oldRecovery), '347a580eb63ade6f5be000308f4523dd16ef9512d64842ef1df53d54fec1831a');
-  const oldTables = Object.keys(audit).filter(key => key !== name && typeof audit[key] === 'object');
+  const oldTables = Object.keys(audit).filter(key => key !== name && key !== nextName && typeof audit[key] === 'object');
   assert.equal(oldTables.filter(key => key.includes('SUCCESSORS_')).length, 57);
   assert.equal(sha(JSON.stringify(oldTables.map(key => [key, audit[key], Object.isFrozen(audit[key])]))),
     '5f7f1aaf005fa1f03aed4c9eebdae3c5ca800b627658af5f14f0a7fff0e1609d');
@@ -86,7 +93,9 @@ test('PASS23 checks current bytes and exact inverses independently of Git, with 
     assert.notEqual(previousSha256, currentSha256, path);
     if (Object.hasOwn(previous, path)) assert.equal(previousSha256, previous[path].currentSha256, path);
     const bytes = read(path);
-    assert.equal(sha(bytes), currentSha256, path);
+    assert.equal(sha(bytes), latest(path, currentSha256), path);
+    const published = Object.hasOwn(audit[nextName], path) ? inverse(path, bytes, currentSha256) : bytes;
+    assert.equal(sha(published), currentSha256, path);
     assert.equal(sha(inverse(path, bytes, previousSha256)), previousSha256, path);
     const forged = Buffer.concat([bytes, Buffer.from('\n')]);
     assert.throws(() => inverse(path, forged, previousSha256), /Unreviewed post-passe-12 bytes/);
@@ -117,7 +126,7 @@ test('PASS23 rejects forged, repeated and skipped predecessors but keeps immutab
     for (const digest of starts) {
       const input = Object.freeze({ [path]: digest }), output = runtime(input);
       assert.deepEqual(input, { [path]: digest });
-      assert.deepEqual(output, { [path]: currentSha256 }, path);
+      assert.deepEqual(output, { [path]: latest(path, currentSha256) }, path);
       assert.ok(Object.isFrozen(output));
       assert.deepEqual(runtime(output), output);
     }
@@ -343,4 +352,44 @@ test('PASS23 admits each new Sea PNG exactly once and preserves every earlier sp
     current.delete(path);
   }
   assert.equal(current.size, 0);
+});
+
+test('PASS23 QA changes preserve each original and reject altered or out-of-order source bytes', () => {
+  const followup = audit[nextName];
+  assert.equal(audit.BIBLES_PASS23_QA_BASELINE_20261214, 'cd885f0a1feaddb8f667b93984dd1eb5f64d9d53');
+  const expected = {
+    'scripts/i18n-tantalus-xeno-merge-v188.mjs': '52264f6c7caaed7c0f11ef7b6b2ad2fa5a954f0248fa4e46a879a9e73e579cef',
+    'scripts/qa-campaign-convoy-history-v162.py': '4c7733592f7a9b152d6584e9c01caa5a088216e1ba975139bddfd819edb3285c',
+    'scripts/qa-campaign-convoy-v161.py': '670ee9b2bc7befc7de22088f87857ca4d04a8e84fee364a8e38f98d20c5b8619',
+    'scripts/qa-covenant-v011.py': '19b8a26f913e807e09331f42470b73a4ce91de460fe7f4a19079c1ced09b998c',
+    'scripts/qa-fiorina-native-v114.mjs': '5bf5fb5c0dd04c72ef1e804f204a027fcfb25f2656a5d3ea973e338d06f58ead',
+    'scripts/verify-bibles-continuation-pass10-20261212.mjs': '755349775a18999f5a77436520147c14f85f6f596c67ea0d873941ee8694e4d9',
+    'scripts/verify-bibles-continuation-pass11-20261212.mjs': '751d2bf3d616d54232dfe7fc6ddeb626bd5519b5e7b29f9b74aa80742590b8ad',
+    'scripts/verify-bibles-continuation-pass12-20261213.mjs': '68fa2f957d8da160784f5f576f0eda7253b4baf3b5ecea524cf54991a29e929b',
+    'scripts/verify-bibles-continuation-pass13-20261213.mjs': 'b5f3a8220d0fc007ae34864fddeba5379165411edf5dd79077bd1f9d7f56215e',
+    'scripts/verify-bibles-continuation-pass14-20261213.mjs': '12ca5d8e5b9107bf3ee94eb5896a8c4eef40a2cffff519fbec701a16f1257d26',
+    'scripts/verify-bibles-continuation-pass15-20261214.mjs': '003d3d22e2724f816ecfec4c4745ace1e4c4162f779f82918871132571d3c62e',
+    'scripts/verify-bibles-continuation-pass16-20261214.mjs': '223254b00ab1e27da8f38e27c4d405e37a567fa6e19e3ff519c51780dee697ff',
+    'scripts/verify-bibles-continuation-pass17-20261214.mjs': '664ef7c9e586f161a187b2d0958102be7487ce717fe8c23c7cf0537113a4ed7a',
+    'scripts/verify-bibles-continuation-pass18-20261214.mjs': '53533c136905940f3ff95103edbfdd58613ad8ead7b90321bc79cd6677b8aa60',
+    'scripts/verify-bibles-continuation-pass19-20261214.mjs': '385c8e8c9f2301f9082045ff988e4e084302808629efdc86907d7e8f682e48be',
+    'scripts/verify-bibles-continuation-pass20-20261214.mjs': '06f1855ed679038510e18954a597f2be60fafd62f638429ff17f5ab4049716fa',
+    'scripts/verify-bibles-continuation-pass21-20261214.mjs': '71f120910ab03ce0fcdc8f9cadb39a3b83a12d1161c681ac12583139d60b4a70',
+    'scripts/verify-bibles-continuation-pass22-20261214.mjs': '09e11135066bf237bd5079a452c1e2f4619840c3ab425cd7df14ea0dd8633635',
+    'scripts/verify-bibles-continuation-pass23-20261214.mjs': 'f6786b76f495ee2e8ab75456b0e4aa90fa8de2e6e80ca6db7d44fda164d29e05',
+    'scripts/verify-bibles-continuation-pass8-20261210.mjs': '610a95527cb45458b0fbeb64d73bbc775d7a28ce8d9947dce10b586283de43da',
+    'scripts/verify-bibles-continuation-pass9-20261212.mjs': 'd3a22c9bbff43c3d5148e645fd76ceeb6d061c27b4066e79b3740db5c94f9981'
+  };
+  assert.deepEqual(Object.keys(followup), Object.keys(expected));
+  for (const [path, original] of Object.entries(expected)) {
+    const { previousSha256, currentSha256 } = followup[path];
+    assert.equal(previousSha256, original, path);
+    const step = audit.reviewedBiblesPass23QADigest20261214;
+    assert.equal(step(path, original), currentSha256, path);
+    assert.throws(() => step(path, currentSha256), /Broken PASS23 QA/);
+    const bytes = read(path);
+    assert.equal(sha(bytes), latest(path, currentSha256), path);
+    assert.equal(sha(inverse(path, bytes, original)), original, path);
+    assert.throws(() => inverse(path, Buffer.concat([bytes, Buffer.from('!')]), original), /Unreviewed post-passe-12 bytes/);
+  }
 });

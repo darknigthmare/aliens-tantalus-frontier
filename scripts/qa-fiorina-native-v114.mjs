@@ -180,9 +180,16 @@ try {
     check(`${cut}: briefing identifies Ripley and the partial adaptation`, brief.includes('RIPLEY') && brief.includes('adaptation reste partielle') && brief.includes('FUSÉES DE DIVERSION'), brief);
     await screenshot(page, `${cut}-briefing`, '#operation-plan');
     await page.locator('#operation-launch').click();
+    // V188 opens this one-time dialog synchronously on the default profile.
+    // A supplied fixture may already have heard Velez. Resumes never prompt.
+    const reminder = page.locator('dialog.content-scene-v188[open]').filter({
+      has: page.getByRole('heading', { name: 'Sergent Velez · avant le départ', exact: true })
+    });
+    const departureReminder = await reminder.isVisible();
+    if (departureReminder) await reminder.locator('[data-content-choice-v188="depart"]').click();
     await page.waitForFunction(() => { const engine = globalThis.__ATF_GAME__; return engine?.isAlien3ProductionV114?.() === true && engine.running && !engine.paused && engine.mission?.state === 'active' && !engine.enemyAtlasLoadingPausedV65 && !engine.userCasteLoadingV88; }, null, { timeout: 60000 });
     const started = await snapshot(page);
-    report.cuts[cut] = { started };
+    report.cuts[cut] = { departureReminder, started };
     check(`${cut}: native production engine launches the selected cut`, started.active && started.campaignId === campaignId && started.cut === cut, started);
     check(`${cut}: no squad or cooperative actor`, started.allies === 0 && !started.coop && started.globalCoop === true, { allies: started.allies, coop: started.coop, globalCoop: started.globalCoop });
     check(`${cut}: no vehicle or dropship overlay`, !started.vehicle && await page.locator('.cinematic-v188').count() === 0 && !(await page.locator('#mission-insertion-v62').isVisible()), { vehicle: started.vehicle });
