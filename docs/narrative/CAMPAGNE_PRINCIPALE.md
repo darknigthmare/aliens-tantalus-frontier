@@ -5913,3 +5913,16 @@ Le [classeur](../development/TANTALUS_SUIVI_BIBLES_PASS16_20261214.xlsx) conserv
 - **La Mer des Chagrins.** Les brancards d’Adams et d’Elway se déplacent, s’arrêtent et peuvent rejoindre leur point d’arrimage. Le changement de salle reste une coupe après regroupement. Neuf dangers industriels sont suivis sur la carte et en salle. Le [contrôle 0.10.14](../mer-des-chagrins-20261126/VALIDATION_0_10_14.json) recense 81 travaux ouverts, 15 partiels et 480 clôturés dans leur périmètre.
 
 Les contrôles portent sur le jeu et les sources du projet. La fidélité visuelle 1:1 des adaptations reste à valider.
+
+### 56.40 Les deux épaves de Nacre-7 et les paysages de Covenant du 2026-12-14 — [PARTIEL] PASS17
+
+Le [classeur](../development/TANTALUS_SUIVI_BIBLES_PASS17_20261214.xlsx) rapproche les 4 350 fiches des sept registres de production. Le [bilan](../development/BIBLES_CONTINUATION_PASS17_20261214.json) donne la provenance et les empreintes des 38 nouveaux PNG. Le relevé d’Aliens 1986 reste au niveau V132.
+
+- **Nacre-7.** À proximité des [deux épaves](../development/FRONTS_PASS17_20261214.json), le pilote envoie une sonde dans la timonerie du chalutier A ou la cale frigorifique du chalutier B. La sonde doit ramener chaque enregistrement au sas. Le pilote peut répartir les visites sur plusieurs plongées. Les deux archives et la balise rapportent jusqu’à six points de recherche au premier retour au ponton.
+- **Covenant.** Les [quinze panoramas](../development/COVENANT_PASS17_20261214.json) défilent avec la caméra. Dans les deux salles du vaisseau, seul le haut du décor change. L’option de réduction des effets suspend le défilement relatif et les gouttes, les braises ou les lueurs de quatre sites.
+- **Alien Earth.** Les [quatre planches de déplacement](../development/alien-earth-v12/PASS17_20261214.json) montrent la marche et la course dans les deux sens avec la tenue de secours C03. Les 25 autres tenues attendent encore leurs cycles dédiés.
+- **Tenues.** Le [contrôle du saut](../development/PLAYER_ENSEMBLES_PASS17_20261214.json) compare les appuis, les mains et les bottes pendant la montée, au sommet et à la retombée. Il couvre l’aperçu, le vestiaire et la mission. Quatre modèles historiques attendent toujours leurs planches.
+- **Fleuve de la douleur.** Anne et les deux tenues de Newt disposent de quatre phases de déplacement accroupi. La [bible du Fleuve](../../dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json) répertorie 178 sprites. Onze fiches sur 279 restent sans PNG dédié.
+- **La Mer des Chagrins.** Les manœuvres de la carte montrent sept mécanismes. Le [bilan 0.10.15](../mer-des-chagrins-20261126/VALIDATION_0_10_15.json) distingue les vérifications en jeu et les écoutes documentaires. Sur 576 travaux, 488 sont terminés dans leur périmètre, 15 sont partiels et 73 restent ouverts.
+
+Ces contrôles documentent le comportement du jeu et la conservation des sources. La fidélité visuelle 1:1 reste à examiner.

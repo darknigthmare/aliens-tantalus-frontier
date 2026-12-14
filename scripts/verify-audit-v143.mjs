@@ -133,7 +133,27 @@ const REVIEWED_CAMPAIGN_ART_PASS16 = [
   '/assets/story/aliens1986-pass16/reverse-damaged.png',
   '/assets/story/aliens1986-pass16/reverse-reinforced.png'
 ];
-const REVIEWED_RUNTIME_ART_V188 = [...ASPHODELE_RUNTIME_ART_V188, ...ACT5_RUNTIME_ART_V188, ...BIOLOGICAL_RUNTIME_ART_V188, ...PROLOGUE_RUNTIME_ART_V188, ...CARGO_ABYSS_RUNTIME_ART_V188, ...HADAL_RUNTIME_ART_V188, ...BROODSTORM_QUEEN_RUNTIME_ART_V188, ...QUEEN_MOTHER_RUNTIME_ART_V188, ...QUEEN_MOTHER_GUARD_RUNTIME_ART_V188, ...QUEEN_MOTHER_CHOIR_RUNTIME_ART_V188, ...REVIEWED_STORY_ART_PASS9, ...REVIEWED_STORY_ART_PASS10, ...REVIEWED_STORY_ART_PASS11, ...REVIEWED_STORY_ART_PASS13, ...REVIEWED_STORY_ART_PASS14, ...REVIEWED_STORY_ART_PASS15, ...REVIEWED_CAMPAIGN_ART_PASS16];
+const REVIEWED_CAMPAIGN_ART_PASS17 = [
+  '/assets/abyss/pass17/hold.png',
+  '/assets/abyss/pass17/trawler-east.png',
+  '/assets/abyss/pass17/wheelhouse.png',
+  '/assets/story/covenant-pass17/aqueduct.png',
+  '/assets/story/covenant-pass17/burning.png',
+  '/assets/story/covenant-pass17/forest.png',
+  '/assets/story/covenant-pass17/garden.png',
+  '/assets/story/covenant-pass17/juggernaut.png',
+  '/assets/story/covenant-pass17/lifter.png',
+  '/assets/story/covenant-pass17/necropolis.png',
+  '/assets/story/covenant-pass17/pilot.png',
+  '/assets/story/covenant-pass17/plaza.png',
+  '/assets/story/covenant-pass17/ravine.png',
+  '/assets/story/covenant-pass17/reeds.png',
+  '/assets/story/covenant-pass17/sporehollow.png',
+  '/assets/story/covenant-pass17/surveyblind.png',
+  '/assets/story/covenant-pass17/wheat.png',
+  '/assets/story/covenant-pass17/windfall.png'
+];
+const REVIEWED_RUNTIME_ART_V188 = [...ASPHODELE_RUNTIME_ART_V188, ...ACT5_RUNTIME_ART_V188, ...BIOLOGICAL_RUNTIME_ART_V188, ...PROLOGUE_RUNTIME_ART_V188, ...CARGO_ABYSS_RUNTIME_ART_V188, ...HADAL_RUNTIME_ART_V188, ...BROODSTORM_QUEEN_RUNTIME_ART_V188, ...QUEEN_MOTHER_RUNTIME_ART_V188, ...QUEEN_MOTHER_GUARD_RUNTIME_ART_V188, ...QUEEN_MOTHER_CHOIR_RUNTIME_ART_V188, ...REVIEWED_STORY_ART_PASS9, ...REVIEWED_STORY_ART_PASS10, ...REVIEWED_STORY_ART_PASS11, ...REVIEWED_STORY_ART_PASS13, ...REVIEWED_STORY_ART_PASS14, ...REVIEWED_STORY_ART_PASS15, ...REVIEWED_CAMPAIGN_ART_PASS16, ...REVIEWED_CAMPAIGN_ART_PASS17];
 const ORIGIN = 'https://tantalus.test';
 const req = (path, options) => new Request(new URL(path, ORIGIN), options);
 function response(path, { private: secret = false, status = 200, mime, vary } = {}) {
@@ -401,7 +421,7 @@ test('PASS10 to PASS12 music stays optional and replays only complete WebM respo
 });
 test('Reviewed scene art: Asphodele, Act V, biological evidence, prologue, Matriarch, MANTA, HADAL, Broodstorm, Queen Mother and adapted guards stay lazy through installation and survive a later network interruption', async () => {
   const h = host();
-  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-bibles-pass8-20261210-bibles-pass9-20261212-bibles-pass10-20261212-bibles-pass11-20261212-bibles-pass12-20261213-bibles-pass13-20261213-bibles-pass14-20261213-bibles-pass15-20261214-bibles-pass16-20261214');
+  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-bibles-pass8-20261210-bibles-pass9-20261212-bibles-pass10-20261212-bibles-pass11-20261212-bibles-pass12-20261213-bibles-pass13-20261213-bibles-pass14-20261213-bibles-pass15-20261214-bibles-pass16-20261214-bibles-pass17-20261214');
   await h.dispatch('install');
   const cache = await h.caches.open(h.api.CACHE);
   assert.equal(h.api.SHELL.filter(path => path === '/src/biological-art-v188.js').length, 1,
@@ -433,7 +453,7 @@ test('Reviewed scene art: Asphodele, Act V, biological evidence, prologue, Matri
   assert.equal(h.api.SHELL.filter(path => path === '/src/queen-mother-choir-art-v188.js').length, 1,
     'the original local Choir renderer is an explicit offline-shell dependency');
   assert.ok(await cache.match(req('/src/queen-mother-choir-art-v188.js')));
-  for (const path of ['/src/hive-world-organs-pass9.js', '/src/route-depot-art-pass9.js', '/src/mission-art-pass10.js', '/src/hive-world-nucleus-pass10.js', '/src/player-ensembles-pass11.js', '/src/route-depot-crossing-pass11.js', '/src/music-score-pass12.js', '/src/fronts-pass13.js', '/src/fronts-ui-pass13.js', '/src/player-ensembles-pass13.js', '/src/fronts-pass14.js', '/src/fronts-ui-pass14.js', '/src/player-ensembles-pass14.js', '/src/fronts-pass15.js', '/src/fronts-ui-pass15.js', '/src/nacre-pursuit-pass15.js', '/src/nacre-pursuit-ui-pass15.js', '/src/player-ensembles-pass15.js', '/src/nacre-depths-pass16.js', '/src/nacre-depths-ui-pass16.js']) {
+  for (const path of ['/src/hive-world-organs-pass9.js', '/src/route-depot-art-pass9.js', '/src/mission-art-pass10.js', '/src/hive-world-nucleus-pass10.js', '/src/player-ensembles-pass11.js', '/src/route-depot-crossing-pass11.js', '/src/music-score-pass12.js', '/src/fronts-pass13.js', '/src/fronts-ui-pass13.js', '/src/player-ensembles-pass13.js', '/src/fronts-pass14.js', '/src/fronts-ui-pass14.js', '/src/player-ensembles-pass14.js', '/src/fronts-pass15.js', '/src/fronts-ui-pass15.js', '/src/nacre-pursuit-pass15.js', '/src/nacre-pursuit-ui-pass15.js', '/src/player-ensembles-pass15.js', '/src/nacre-depths-pass16.js', '/src/nacre-depths-ui-pass16.js', '/src/nacre-wrecks-pass17.js', '/src/nacre-wrecks-ui-pass17.js']) {
     assert.equal(h.api.SHELL.filter(entry => entry === path).length, 1, path);
     assert.ok(await cache.match(req(path)), path);
   }
@@ -560,6 +580,11 @@ test('Reviewed scene art: exact paths reject unreviewed neighbors, out-of-scope 
     ...REVIEWED_CAMPAIGN_ART_PASS16.flatMap(artPath => [
       [artPath.replace(/\.png$/, '-extra.png'), {}], [artPath.replace(/\.png$/, '.webp'), {}],
       [artPath.replace('pass16/', 'pass16/nested/'), {}], [artPath.replace('pass16/', 'pass17/'), {}],
+      [artPath.replace('/assets/', '/ASSETS/'), {}], [artPath.replace('/assets/', '/%61ssets/'), {}]
+    ]),
+    ...REVIEWED_CAMPAIGN_ART_PASS17.flatMap(artPath => [
+      [artPath.replace(/\.png$/, '-extra.png'), {}], [artPath.replace(/\.png$/, '.webp'), {}],
+      [artPath.replace('pass17/', 'pass17/nested/'), {}], [artPath.replace('pass17/', 'pass18/'), {}],
       [artPath.replace('/assets/', '/ASSETS/'), {}], [artPath.replace('/assets/', '/%61ssets/'), {}]
     ]),
     ...REVIEWED_RUNTIME_ART_V188.flatMap(artPath => [

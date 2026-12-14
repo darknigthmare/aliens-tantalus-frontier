@@ -1,5 +1,11 @@
 # Références visuelles — Alien: Earth V12
 
+## PASS17 — Wendy en tenue de sauvetage
+
+Les quatre planches de marche et de course proviennent de la [pose fixe du dépôt](../../../modules/alien-earth/v12/assets/raster-v12/wendy-idle.png) à la révision `4a171aa42d14544370e9baa804eaf24bf2f4c680`. Chaque planche conserve les octets de sortie d’ImageGen. Le rendu sélectionne quatre cadres dans une image transparente de 1 024 × 1 536 pixels. Aucune symétrie ne sert à fabriquer le profil opposé.
+
+Le dessin de départ fixe le vêtement, la coiffure et la peluche. Les mouvements du tissu, les appuis, la position de la peluche et les profils du visage varient selon la pose. Les étapes du mouvement et la cadence sont adaptées au jeu. Le [journal](generation-ledger.json) conserve les consignes et le [manifeste](manifest.json) les empreintes et les repères des seize cadres.
+
 ## PASS15 — atlas terrestre et véhicules civils
 
 Les profils de la vedette et de l’ambulance sont des adaptations ImageGen des panoramas R28 et R35 du dépôt `01a642cd8296fdb555ad423077921cc8fed1d742`. La référence de la vedette ne montre pas la coque entière. La partie basse et certains détails du profil de l’ambulance restent interprétés.

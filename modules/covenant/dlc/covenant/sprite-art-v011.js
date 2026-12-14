@@ -90,7 +90,64 @@
         (left - origin[0]) * scale, (top - origin[1]) * scale,
         (right - left) * scale, (bottom - top) * scale);
     }
+    // The wreck backdrop is opaque in the base renderer. Its upper vault is
+    // painted after that layer, before any props, exits, crew or actors.
+    background() {
+      super.background();
+      if (this.engine.room.theme === 'juggernaut') this.drawLandscape(374);
+    }
+    temple(data, theme) {
+      if ((theme === 'garden' || theme === 'necropolis') && this.drawLandscape(514)) return;
+      return super.temple(data, theme);
+    }
+    drawLandscape(height) {
+      const { room, state } = this.engine;
+      const sprite = this.spriteRegistry?.landscape?.(room.id, room.theme);
+      if (!sprite) return false;
+      const { entry, image } = sprite, c = this.c;
+      const travel = Math.max(0, room.width - this.W);
+      const camera = Math.max(0, Math.min(this.camera, travel));
+      const parallax = this.reduceFX ? 0 : .11;
+      const scale = Math.max((this.W + travel * parallax) / entry.width, height / entry.height);
+      const w = entry.width * scale, h = entry.height * scale;
+      const x = (this.W - w) / 2 + (travel / 2 - camera) * parallax;
+      c.save();
+      try {
+        c.beginPath(); c.rect(0, 0, this.W, height); c.clip();
+        c.drawImage(image, x, (height - h) * (height === 374 ? .42 : .60), w, h);
+        const end = height === 374 ? '#132e2b' : '#1d322de6';
+        this.rect(0, 0, this.W, height, this.grad(0, 0, 0, height, [
+          [0, '#0a182435'], [.54, '#061b2112'], [.82, '#10202545'], [1, end]
+        ]));
+        if (!this.reduceFX) this.drawLandscapeAir(room.id, state.time, camera);
+      } finally { c.restore(); }
+      this.spriteDrawsV011.background++;
+      return true;
+    }
+    // Simulation time keeps the air still during a pause and restores it
+    // on import. These glints have no overlap with the hazard simulation.
+    drawLandscapeAir(room, time, camera) {
+      const embers = room === 'burning', drops = room === 'ravine' || room === 'aqueduct';
+      if (!embers && !drops && room !== 'reeds') return;
+      const period = this.W + 180;
+      for (let i = 0; i < 40; i++) {
+        const base = (period + (i * 237.13) % period - camera * .18) % period - 90;
+        const t = time * (.68 + (i % 7) * .08) + i * 2.27;
+        if (drops) {
+          const y = (t * 380) % 540;
+          this.line([[base, y], [base - 3, y + 18]], '#ccf3ff47', 1);
+        } else if (embers) {
+          const rise = (t * 58) % 320;
+          this.ellipse(base + rise * .21 + 10 * Math.sin(t), 468 - rise, 1.3, 2, '#ffc97fbb');
+        } else {
+          const x = base + 13 * Math.sin(t), y = 365 + 85 * Math.cos(t * .45 + i);
+          this.glow(x, y, 9, '#f7d46759', .48 + .4 * Math.sin(t * 1.6));
+          this.ellipse(x, y, 1.15, 1.15, '#ffe3a7c2');
+        }
+      }
+    }
     sky(data, night = false) {
+      if (this.engine.room.theme !== 'juggernaut' && this.drawLandscape(514)) return;
       const sprite = !night && this.engine.room.id === 'landing'
         && this.visual('background', 'landing');
       if (!sprite) return super.sky(data, night);

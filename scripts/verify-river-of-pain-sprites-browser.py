@@ -10,6 +10,7 @@ import base64
 import hashlib
 import importlib.metadata
 import json
+import math
 import os
 from pathlib import Path
 import tempfile
@@ -163,7 +164,7 @@ COMPOSITION = r"""({offset,limit}) => {
         if(resident)body.appearance=resident;
         const sneak=a.pose.startsWith('sneak');
         if(a.pose.startsWith('walk')||sneak){
-          body.walk=(Number(a.pose.slice(-1))-.5)*Math.PI/(sneak?1:2);
+          body.walk=(Number(a.pose.slice(-1))-.5)*Math.PI/2;
           renderer.reduced=false;
         }
         body.crouch=a.pose==='crouch'||sneak;body.stowed=a.pose==='stowed'||a.pose.startsWith('walk')
@@ -318,6 +319,89 @@ def campaign_journey(frame, report, check, output):
           progress["stats"]["escorts"] == len(progress["fidelity"]) == 2)
 
 
+def movement_journey(page, report, check, output):
+    """Move three imported protagonists using the game's own keys and drawing loop."""
+    report["movement"] = {}
+    for chapter, stem, phase in [(2, "anne", 0), (7, "newt", 1), (15, "newt-late", 3)]:
+        page.locator("#scene").focus()
+        page.keyboard.press("Escape")
+        page.wait_for_function("ROP_APP.modal==='pause'")
+        # The game validates, serializes, and later loads its own chapter start.
+        # Never assign the running simulation state from the test.
+        prepared = page.evaluate("""index => {
+          const s=ROP_CORE.createState('story','hybrid'),chapter=ROP_DATA.chapters[index];
+          const def=ROP_DATA.characters[chapter.character];
+          Object.assign(s,{chapter:index,character:chapter.character,room:chapter.start,
+            phase:chapter.phase,visited:[chapter.start]});
+          Object.assign(s.player,{ammo:def.clip,reserve:def.reserve,medkits:def.medkits,flares:def.flares});
+          return new ROP_CORE.Simulation(ROP_CORE.validateState(s)).save();
+        }""", chapter - 1)
+        fixture = output / (stem + "-start.json")
+        fixture.write_text(prepared, encoding="utf-8")
+        page.locator("#import-file").set_input_files(str(fixture))
+        page.get_by_role("button", name="CHARGER", exact=True).click()
+        page.get_by_role("button", name="REPRENDRE LE PARCOURS", exact=True).click()
+        page.wait_for_function("n=>!ROP_APP.modal&&ROP_APP.simulation.s.chapter===n", arg=chapter - 1)
+        ids = {pose: stem + "-" + pose + "-right" for pose in
+               ["idle", "crouch", "walk1", "walk2", "walk3", "walk4", "sneak1", "sneak2", "sneak3", "sneak4"]}
+        # Observe successful draws only. Wait until the complete canvas frame
+        # has been painted before recording the first occurrence of each pose.
+        page.evaluate("""ids => {
+          const draw=ROP_SPRITES.draw, images={}, allowed=new Set(Object.values(ids));
+          window.__movement={images,stop(){ROP_SPRITES.draw=draw;delete window.__movement;}};
+          ROP_SPRITES.draw=function(ctx,entry,placement) {
+            const ok=draw.apply(this,arguments), id=entry.asset.id;
+            if(ok&&ctx===ROP_APP.renderer.ctx&&allowed.has(id)&&!images[id]){
+              const s=ROP_APP.simulation.s;
+              const row=images[id]={x:s.player.x,z:s.player.z,phase:s.phase,
+                crouch:s.player.crouch,walk:s.player.walk,chapter:s.chapter+1,room:s.room};
+              queueMicrotask(()=>{row.png=document.getElementById('scene').toDataURL('image/png').split(',')[1]});
+            }
+            return ok;
+          };
+        }""", ids)
+
+        def wait_for_poses(names):
+            page.wait_for_function("ids=>ids.every(id=>__movement.images[id]?.png)",
+                                   arg=[ids[key] for key in names], timeout=30000)
+
+        def advance(prefix):
+            page.keyboard.down("KeyD")
+            try:
+                wait_for_poses([prefix + str(i) for i in range(1, 5)])
+            finally:
+                page.keyboard.up("KeyD")
+
+        try:
+            page.locator("#scene").focus()
+            wait_for_poses(["idle"])
+            page.keyboard.press("KeyC")
+            wait_for_poses(["crouch"])
+            advance("sneak")
+            page.keyboard.press("KeyC")
+            page.wait_for_function("!ROP_APP.simulation.s.player.crouch")
+            advance("walk")
+            poses = page.evaluate("() => __movement.images")
+        finally:
+            page.evaluate("() => __movement.stop()")
+
+        check("All ten poses appeared in chapter " + str(chapter), set(poses) == set(ids.values()))
+        for pose, key in ids.items():
+            row = poses[key]
+            low = pose.startswith("sneak") or pose == "crouch"
+            check("Correct chapter, wardrobe and stance for " + key,
+                  (row["chapter"], row["phase"], row["crouch"]) == (chapter, phase, low))
+            if pose.startswith(("sneak", "walk")):
+                check("Step follows native travel for " + key,
+                      row["x"] > poses[ids["idle"]]["x"] and
+                      (int(row["walk"] * 2 / math.pi) % 4) + 1 == int(pose[-1]))
+            data = base64.b64decode(row.pop("png"), validate=True)
+            row.update(file=key + ".png", sha256=hashlib.sha256(data).hexdigest())
+            (output / row["file"]).write_bytes(data)
+            report["captures"].append({"file": row["file"], "kind": "native-keyboard-canvas"})
+        report["movement"][stem] = {"fixture": fixture.name, "chapter": chapter, "poses": poses}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=REPO / "dist")
@@ -326,6 +410,8 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--dlc-only", action="store_true", help="Wrapper and DLC only; no host title/return claim.")
     mode.add_argument("--file-only", action="store_true", help="Open the derived HTML directly as file://; no wrapper or host claim.")
+    mode.add_argument("--movement-only", action="store_true",
+                      help="Exercise all low and upright steps in chapters 2, 7 and 15 via native imports.")
     mode.add_argument("--campaign-only", action="store_true",
                       help="Run the native 16-chapter simulation pilot in the derived browser game.")
     args = parser.parse_args()
@@ -333,7 +419,7 @@ def main():
     if output == REPO or REPO in output.parents or output == root or root in output.parents:
         parser.error("Evidence must be written outside the checkout and served distribution.")
     output.mkdir(parents=True, exist_ok=True)
-    mode_name = "campaign" if args.campaign_only else "file" if args.file_only else "dlc-only" if args.dlc_only else "integration"
+    mode_name = "movement" if args.movement_only else "campaign" if args.campaign_only else "file" if args.file_only else "dlc-only" if args.dlc_only else "integration"
     report = {"status": "running", "mode": mode_name, "checks": [], "captures": [], "pageErrors": [],
         "httpErrors": [], "requestFailures": [], "assets": [],
         "method": "Native game controls and storage; separate labelled real-Canvas presentation fixture.",
@@ -349,6 +435,11 @@ def main():
             "Accelerated simulation in hybrid story mode. The pilot uses game actions, with no imported state.",
             "The opening briefing freezes UI input. Rendering samples room and chapter arrivals.",
             "Keyboard traversal, host navigation, offline mode and visual fidelity require separate qualification."]
+    if args.movement_only:
+        report["method"] = "Validated chapter imports, real keyboard movement and decoded canvas samples."
+        report["limitations"] = [
+            "Separate native imports for chapters 2, 7 and 15. No continuous playthrough claimed.",
+            "Visual fidelity and offline navigation require separate qualification."]
     if args.dlc_only or args.file_only:
         report["limitations"].append("Host title, established Frontier save and return are outside this mode.")
     started = time.monotonic()
@@ -397,7 +488,7 @@ def main():
             context = browser.new_context(viewport={"width": 1440, "height": 1000},
                 locale="fr-FR", accept_downloads=True, service_workers="block")
             page = context.new_page()
-            page.set_default_timeout(120000 if args.campaign_only else 20000)
+            page.set_default_timeout(120000 if args.campaign_only or args.movement_only else 20000)
             page.on("pageerror", lambda error: report["pageErrors"].append(str(error)))
             page.on("response", lambda response: report["httpErrors"].append(
                 {"path": urlparse(response.url).path, "status": response.status})
@@ -405,7 +496,7 @@ def main():
             page.on("requestfailed", lambda request: report["requestFailures"].append(
                 {"path": urlparse(request.url).path, "failure": request.failure})
                 if request.failure != "net::ERR_ABORTED" and not request.url.endswith("/favicon.ico") else None)
-            if args.campaign_only:
+            if args.campaign_only or args.movement_only:
                 page.goto(base + DERIVED, wait_until="domcontentloaded")
                 page.wait_for_function("Boolean(globalThis.ROP_APP && globalThis.ROP_SPRITES)")
                 frame = page
@@ -480,6 +571,12 @@ def main():
                 return 0
             frame.get_by_role("button", name="PRENDRE LE CONTRÔLE", exact=True).click()
             frame.wait_for_function("ROP_APP.started && !ROP_APP.modal")
+            if args.movement_only:
+                movement_journey(page, report, check, output)
+                check("No browser or network errors",
+                      not report["pageErrors"] and not report["httpErrors"] and not report["requestFailures"])
+                report["status"] = "passed"
+                return 0
             if any(a["id"] == "brackett-crouch-pulse-right" for a in assets):
                 frame.evaluate(OBSERVE_PLAYER_POSE)
                 frame.locator("#scene").focus()

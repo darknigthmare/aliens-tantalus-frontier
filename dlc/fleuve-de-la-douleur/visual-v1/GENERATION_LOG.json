@@ -4,7 +4,7 @@
   "sourceCommit": "cd5a58a6fea3084dfbbbb5516be9d0f6972d2320",
   "originalStandaloneSha256": "91ae538879b939018cea5dc3ba2eb9e45faea7693fdd952efbe8531b33cdfced",
   "referenceRegister": "../../../docs/development/RIVER_OF_PAIN_SPRITE_REFERENCES.md",
-  "coverage": "170 PNG dans le registre du jeu. Les 160 images précédentes sont conservées. Les 10 nouveaux dessins couvrent la tenue tardive de Newt et les premiers appuis en marche accroupie dans ses deux tenues. Les poses non couvertes gardent leur rendu natif.",
+  "coverage": "178 PNG dans le registre du jeu. Les 170 images précédentes sont conservées. Les huit nouveaux dessins portent les trois marches accroupies à quatre poses chacune, pour Anne et les deux tenues de Newt. Les états non couverts gardent le rendu natif.",
   "assets": [
     {
       "id": "newt-idle-right",
@@ -5653,6 +5653,342 @@
           "reason": "Nouvelle passe pour mieux distinguer la position des bras."
         }
       ]
+    },
+    {
+      "id": "anne-sneak1-right",
+      "file": "assets/anne-sneak1-right.png",
+      "sha256": "60d35f3c926ba32b35228dbeb3f9f97046c8b446f3473894eee1ff5c6bb7afbc",
+      "bytes": 1579519,
+      "pixels": {
+        "width": 1254,
+        "height": 1254
+      },
+      "bounds": {
+        "x": 49,
+        "y": 94,
+        "w": 1161,
+        "h": 1087
+      },
+      "anchor": {
+        "x": 614.0,
+        "y": 1181
+      },
+      "height": 65.9347,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-14",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Edit the single supplied sprite for an existing adventure game. Transparent PNG on a square canvas. Create another pose of this EXACT fully clothed adult woman in faded brown work jacket, grey shirt, dark grey cargo trousers and brown work boots, her short curly auburn hair unchanged. Ensure her face, age, hairstyle, outfit, proportions and the detailed painterly lighting remain unchanged. One single motion frame of CAUTIOUS LOW CROUCH WALKING. Move her forward towards image RIGHT, in strict side profile with nose to the RIGHT. Her torso leans forward and both knees are bent very deeply under her, both knees held above the ground, head only two thirds standing height. The outside leg CLOSEST to camera takes a long step forward on right, knee deeply bent and foot planted flat, rear foot back at left with heel raised. The arm closest to camera swings back behind the body to the LEFT. The far arm reaches slightly forward for balance. Empty hands. One complete full body figure, hair to both soles, a small safety margin around the entire silhouette, no cropped toes, NO text, NO ground or cast shadow, no other people or objects, true transparent alpha.",
+      "referenceMethod": "Adaptation du sprite fourni au générateur. Ancrage au sol, abscisse pondérée sur le torse et les hanches.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/anne-crouch-right.png",
+      "referenceSourceSha256": "d28c680c31eff84678442158a25b73338b707b044bee86af4ab91e6049c56614",
+      "exact": false,
+      "visualReview": "Veste de travail et pantalon d’Anne. Marche accroupie, pose 1 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche."
+    },
+    {
+      "id": "anne-sneak2-right",
+      "file": "assets/anne-sneak2-right.png",
+      "sha256": "b9b657f633ba1fcf61e279ef03dcd6e4f139f9bcea282f9caff82832d228110a",
+      "bytes": 1536528,
+      "pixels": {
+        "width": 1254,
+        "height": 1254
+      },
+      "bounds": {
+        "x": 52,
+        "y": 50,
+        "w": 1150,
+        "h": 1180
+      },
+      "anchor": {
+        "x": 523.2,
+        "y": 1230
+      },
+      "height": 65.9347,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-14",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Edit the single supplied sprite for an existing adventure game. Transparent PNG on a square canvas. Create another pose of this EXACT fully clothed adult woman in faded brown work jacket, grey shirt, dark grey cargo trousers and brown work boots, her short curly auburn hair unchanged. Ensure her face, age, hairstyle, outfit, proportions and the detailed painterly lighting remain unchanged. One single motion frame of CAUTIOUS LOW CROUCH WALKING.  Face directly to the RIGHT in complete side profile. VERY IMPORTANT: BOTH of her arms are IN FRONT OF HER. Both elbows and both empty hands are far to the RIGHT. Her right sleeve, nearest to the camera, crosses her chest towards image RIGHT. She is holding her forearms in front of her chest with her palms open as if balancing herself. In a deep squat both boots are very close together beneath her, one foot just leaving the ground at the heel. Her upper body tilts forwards while her head is low and both knees bent but not touching ground. One single complete figure, both shoes and both hands fully in frame, isolated on clear transparent background, no text, no props or other people, no cast shadow.",
+      "referenceMethod": "Adaptation du sprite fourni au générateur. Ancrage au sol, abscisse pondérée sur le torse et les hanches.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/anne-crouch-right.png",
+      "referenceSourceSha256": "d28c680c31eff84678442158a25b73338b707b044bee86af4ab91e6049c56614",
+      "exact": false,
+      "visualReview": "Veste de travail et pantalon d’Anne. Marche accroupie, pose 2 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche.",
+      "history": [
+        {
+          "prompt": "Edit the single supplied sprite for an existing adventure game. Transparent PNG on a square canvas. Create another pose of this EXACT fully clothed adult woman in faded brown work jacket, grey shirt, dark grey cargo trousers and brown work boots, her short curly auburn hair unchanged. Ensure her face, age, hairstyle, outfit, proportions and the detailed painterly lighting remain unchanged. One single motion frame of CAUTIOUS LOW CROUCH WALKING. Move her forward towards image RIGHT, in strict side profile with nose to the RIGHT. Her torso leans forward and both knees are bent very deeply under her, both knees held above the ground, head only two thirds standing height. Both boots are gathered CLOSE TOGETHER immediately under her pelvis, a short passing step in a deep squat with one foot lifted just above the ground. Her nearest elbow rests above her knee, the hand lifted forward towards image RIGHT. Her farther hand drifts back. Empty hands. One complete full body figure, hair to both soles, a small safety margin around the entire silhouette, no cropped toes, NO text, NO ground or cast shadow, no other people or objects, true transparent alpha.",
+          "sha256": "f046fbeac8db5c9860e07411e3d0d074e8b0c3f3613626b23286ba71a91ad207",
+          "status": "superseded",
+          "reason": "Nouvelle passe pour mieux distinguer les phases de la marche."
+        }
+      ]
+    },
+    {
+      "id": "anne-sneak3-right",
+      "file": "assets/anne-sneak3-right.png",
+      "sha256": "14378597e8ad1bd1cef35708eb97742ab4690691136fbfc858dde6eadb151b69",
+      "bytes": 1366320,
+      "pixels": {
+        "width": 1254,
+        "height": 1254
+      },
+      "bounds": {
+        "x": 12,
+        "y": 111,
+        "w": 1232,
+        "h": 1058
+      },
+      "anchor": {
+        "x": 563.8,
+        "y": 1169
+      },
+      "height": 65.9347,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-14",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Edit the single supplied sprite for an existing adventure game. Transparent PNG on a square canvas. Create another pose of this EXACT fully clothed adult woman in faded brown work jacket, grey shirt, dark grey cargo trousers and brown work boots, her short curly auburn hair unchanged. Ensure her face, age, hairstyle, outfit, proportions and the detailed painterly lighting remain unchanged. One single motion frame of CAUTIOUS LOW CROUCH WALKING.  Face directly to the RIGHT in complete side profile. VERY IMPORTANT: BOTH of her arms are IN FRONT OF HER. Both elbows and both empty hands are far to the RIGHT. Her right sleeve, nearest to the camera, crosses her chest towards image RIGHT. She is reaching with her right arm straight forward, palm open ahead of her face as if to push an invisible door. Her other arm is bent on her thigh. In a low lunge with her front boot far forward and the back boot stretched out behind to the left, knees very bent, wide stride. Her upper body tilts forwards while her head is low and both knees bent but not touching ground. One single complete figure, both shoes and both hands fully in frame, isolated on clear transparent background, no text, no props or other people, no cast shadow.",
+      "referenceMethod": "Adaptation du sprite fourni au générateur. Ancrage au sol, abscisse pondérée sur le torse et les hanches.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/anne-crouch-right.png",
+      "referenceSourceSha256": "d28c680c31eff84678442158a25b73338b707b044bee86af4ab91e6049c56614",
+      "exact": false,
+      "visualReview": "Veste de travail et pantalon d’Anne. Marche accroupie, pose 3 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche.",
+      "history": [
+        {
+          "prompt": "Edit the single supplied sprite for an existing adventure game. Transparent PNG on a square canvas. Create another pose of this EXACT fully clothed adult woman in faded brown work jacket, grey shirt, dark grey cargo trousers and brown work boots, her short curly auburn hair unchanged. Ensure her face, age, hairstyle, outfit, proportions and the detailed painterly lighting remain unchanged. One single motion frame of CAUTIOUS LOW CROUCH WALKING. Move her forward towards image RIGHT, in strict side profile with nose to the RIGHT. Her torso leans forward and both knees are bent very deeply under her, both knees held above the ground, head only two thirds standing height. Reverse which arm and leg are in front. An OPEN STANCE, BOOTS WIDE APART. The NEAR leg visible closest to camera now trails back towards the LEFT, heel raised high, its toes touching the floor far behind her. The FAR leg is forward to the right with knee tucked up under chest and foot flat. Her nearest arm must reach FORWARD across her chest, stretched out to the RIGHT with an open hand in front of her face. Far arm swings back. Empty hands. One complete full body figure, hair to both soles, a small safety margin around the entire silhouette, no cropped toes, NO text, NO ground or cast shadow, no other people or objects, true transparent alpha.",
+          "sha256": "49d572e0a1b27b8d9d14ae0a49869ba0a5b6c702430891af5e865d64e95c9ad1",
+          "status": "superseded",
+          "reason": "Nouvelle passe pour mieux distinguer les phases de la marche."
+        }
+      ]
+    },
+    {
+      "id": "anne-sneak4-right",
+      "file": "assets/anne-sneak4-right.png",
+      "sha256": "b375f29d9719c8ee8358296d64ecfe7a71b53a659238b6eac7850ec0e53a6f99",
+      "bytes": 1479824,
+      "pixels": {
+        "width": 1254,
+        "height": 1254
+      },
+      "bounds": {
+        "x": 93,
+        "y": 49,
+        "w": 945,
+        "h": 1162
+      },
+      "anchor": {
+        "x": 568.4,
+        "y": 1211
+      },
+      "height": 65.9347,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-14",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Edit the single supplied sprite for an existing adventure game. Transparent PNG on a square canvas. Create another pose of this EXACT fully clothed adult woman in faded brown work jacket, grey shirt, dark grey cargo trousers and brown work boots, her short curly auburn hair unchanged. Ensure her face, age, hairstyle, outfit, proportions and the detailed painterly lighting remain unchanged. One single motion frame of CAUTIOUS LOW CROUCH WALKING. Move her forward towards image RIGHT, in strict side profile with nose to the RIGHT. Her torso leans forward and both knees are bent very deeply under her, both knees held above the ground, head only two thirds standing height. Her boots are CLOSE TOGETHER in a passing stride with NEAR KNEE lifted high under her chest, rear boot slightly off the ground. The nearest arm swings BACK behind her so the elbow sticks out to the LEFT behind her back, hand down beside her hip. Far hand resting above the knee. Empty hands. One complete full body figure, hair to both soles, a small safety margin around the entire silhouette, no cropped toes, NO text, NO ground or cast shadow, no other people or objects, true transparent alpha.",
+      "referenceMethod": "Adaptation du sprite fourni au générateur. Ancrage au sol, abscisse pondérée sur le torse et les hanches.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/anne-crouch-right.png",
+      "referenceSourceSha256": "d28c680c31eff84678442158a25b73338b707b044bee86af4ab91e6049c56614",
+      "exact": false,
+      "visualReview": "Veste de travail et pantalon d’Anne. Marche accroupie, pose 4 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche."
+    },
+    {
+      "id": "newt-sneak3-right",
+      "file": "assets/newt-sneak3-right.png",
+      "sha256": "9d1950fff3118e5c04a12e9e18022f72d9e4a2012723c5780d5e3282ab808168",
+      "bytes": 1379720,
+      "pixels": {
+        "width": 1254,
+        "height": 1254
+      },
+      "bounds": {
+        "x": 18,
+        "y": 130,
+        "w": 1220,
+        "h": 1003
+      },
+      "anchor": {
+        "x": 626.0,
+        "y": 1133
+      },
+      "height": 62.9943,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-14",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Edit the single supplied sprite for an existing adventure game. Transparent PNG on a square canvas. Create another pose of this EXACT fully clothed young girl with loose dirty blond hair, taupe wool sweater and full length gray-blue bib overalls, brown shoes, both overall straps still fastened over the sweater shoulders. Ensure her face, age, hairstyle, outfit, proportions and the detailed painterly lighting remain unchanged. One single motion frame of CAUTIOUS LOW CROUCH WALKING.  Face directly to the RIGHT in complete side profile. VERY IMPORTANT: BOTH arms are IN FRONT OF HER. The right sleeve, nearest to camera, crosses in front of her chest towards the RIGHT. The nearest arm reaches forward with her hand extended at shoulder height as if to touch an invisible door. The other arm is bent and the other hand rests lightly on her forward knee. Just two hands visible in total, one near the face and one on the forward knee. BOTH hands to the RIGHT. Her left leg is forward, her right leg extends far back to the left with the heel raised high off the ground. She takes a long step in a low crouch, leaning forward, knees very deeply bent but not touching the ground. Keep the whole figure, both shoes and both hands fully in frame, clean margin, isolated on clear transparent background, no text, no props or other people, no cast shadow.",
+      "referenceMethod": "Adaptation du sprite fourni au générateur. Ancrage au sol, abscisse pondérée sur le torse et les hanches.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-sneak1-right.png",
+      "referenceSourceSha256": "fdc5bc23a0a9044b85a24cd23b0ec4433b0dc1cf10a825700180915346c56928",
+      "exact": false,
+      "visualReview": "Tenue du début de colonie de Newt. Marche accroupie, pose 3 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche.",
+      "history": [
+        {
+          "prompt": "Edit the single supplied sprite for an existing adventure game. Transparent PNG on a square canvas. Create another pose of this EXACT fully clothed young girl with loose dirty blond hair, taupe wool sweater and full length gray-blue bib overalls, brown shoes, both overall straps still fastened over the sweater shoulders. Ensure her face, age, hairstyle, outfit, proportions and the detailed painterly lighting remain unchanged. One single motion frame of CAUTIOUS LOW CROUCH WALKING. Move her forward towards image RIGHT, in strict side profile with nose to the RIGHT. Her torso leans forward and both knees are bent very deeply under her, both knees held above the ground, head only two thirds standing height. Reverse which arm and leg are in front. An OPEN STANCE, BOOTS WIDE APART. The NEAR leg visible closest to camera now trails back towards the LEFT, heel raised high, its toes touching the floor far behind her. The FAR leg is forward to the right with knee tucked up under chest and foot flat. Her nearest arm must reach FORWARD across her chest, stretched out to the RIGHT with an open hand in front of her face. Far arm swings back. Empty hands. One complete full body figure, hair to both soles, a small safety margin around the entire silhouette, no cropped toes, NO text, NO ground or cast shadow, no other people or objects, true transparent alpha.",
+          "sha256": "406eeb347d01aa562e0aadd09d9b1eee1cbb37df1aa316fc49c664dfe34d14ee",
+          "status": "superseded",
+          "reason": "Le premier essai présentait un bras surnuméraire."
+        }
+      ]
+    },
+    {
+      "id": "newt-sneak4-right",
+      "file": "assets/newt-sneak4-right.png",
+      "sha256": "abff325884cb7fa5563686ff292713be215fdfd16dd7b35b44a5f88cd5208d8e",
+      "bytes": 1597337,
+      "pixels": {
+        "width": 1254,
+        "height": 1254
+      },
+      "bounds": {
+        "x": 148,
+        "y": 81,
+        "w": 920,
+        "h": 1118
+      },
+      "anchor": {
+        "x": 578.4,
+        "y": 1199
+      },
+      "height": 62.9943,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-14",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Edit the single supplied sprite for an existing adventure game. Transparent PNG on a square canvas. Create another pose of this EXACT fully clothed young girl with loose dirty blond hair, taupe wool sweater and full length gray-blue bib overalls, brown shoes, both overall straps still fastened over the sweater shoulders. Ensure her face, age, hairstyle, outfit, proportions and the detailed painterly lighting remain unchanged. One single motion frame of CAUTIOUS LOW CROUCH WALKING. Move her forward towards image RIGHT, in strict side profile with nose to the RIGHT. Her torso leans forward and both knees are bent very deeply under her, both knees held above the ground, head only two thirds standing height. Her boots are CLOSE TOGETHER in a passing stride with NEAR KNEE lifted high under her chest, rear boot slightly off the ground. The nearest arm swings BACK behind her so the elbow sticks out to the LEFT behind her back, hand down beside her hip. Far hand resting above the knee. Empty hands. One complete full body figure, hair to both soles, a small safety margin around the entire silhouette, no cropped toes, NO text, NO ground or cast shadow, no other people or objects, true transparent alpha.",
+      "referenceMethod": "Adaptation du sprite fourni au générateur. Ancrage au sol, abscisse pondérée sur le torse et les hanches.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-sneak2-right.png",
+      "referenceSourceSha256": "620058e8c2beb2d20cf69fac81e463bcfc27666888c677659405720282a29c7d",
+      "exact": false,
+      "visualReview": "Tenue du début de colonie de Newt. Marche accroupie, pose 4 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche."
+    },
+    {
+      "id": "newt-late-sneak3-right",
+      "file": "assets/newt-late-sneak3-right.png",
+      "sha256": "58f7af0857eaec74007b2bd26ee5779165458a66e7a6c2c1420f213a84eba653",
+      "bytes": 1498802,
+      "pixels": {
+        "width": 1254,
+        "height": 1254
+      },
+      "bounds": {
+        "x": 7,
+        "y": 104,
+        "w": 1234,
+        "h": 1072
+      },
+      "anchor": {
+        "x": 609.0,
+        "y": 1176
+      },
+      "height": 62.9943,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-14",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Edit the single supplied sprite for an existing adventure game. Transparent PNG on a square canvas. Create another pose of this EXACT fully clothed young girl with loose dirty blond hair, taupe wool sweater and full length gray-blue bib overalls, brown shoes, the loose near strap hanging down to her thigh from the top of her bib and the far strap fastened. Ensure her face, age, hairstyle, outfit, proportions and the detailed painterly lighting remain unchanged. One single motion frame of CAUTIOUS LOW CROUCH WALKING.  Face directly to the RIGHT in complete side profile. VERY IMPORTANT: BOTH arms are IN FRONT OF HER. The right sleeve, nearest to camera, crosses in front of her chest towards the RIGHT. The nearest arm reaches forward with her hand extended at shoulder height as if to touch an invisible door. The other arm is bent and the other hand rests lightly on her forward knee. Just two hands visible in total, one near the face and one on the forward knee. BOTH hands to the RIGHT. Her left leg is forward, her right leg extends far back to the left with the heel raised high off the ground. She takes a long step in a low crouch, leaning forward, knees very deeply bent but not touching the ground. Keep the whole figure, both shoes and both hands fully in frame, clean margin, isolated on clear transparent background, no text, no props or other people, no cast shadow.",
+      "referenceMethod": "Adaptation du sprite fourni au générateur. Ancrage au sol, abscisse pondérée sur le torse et les hanches.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-sneak1-right.png",
+      "referenceSourceSha256": "2577ca8f29e8a1b6b8403c1ae6f6bb6e3b77c758436aee3f03b7b5ebc343e1c3",
+      "exact": false,
+      "visualReview": "Tenue de la chute de Newt, bretelle flottante. Marche accroupie, pose 3 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche.",
+      "history": [
+        {
+          "prompt": "Edit the single supplied sprite for an existing adventure game. Transparent PNG on a square canvas. Create another pose of this EXACT fully clothed young girl with loose dirty blond hair, taupe wool sweater and full length gray-blue bib overalls, brown shoes, the loose near strap hanging down to her thigh from the top of her bib and the far strap fastened. Ensure her face, age, hairstyle, outfit, proportions and the detailed painterly lighting remain unchanged. One single motion frame of CAUTIOUS LOW CROUCH WALKING. Move her forward towards image RIGHT, in strict side profile with nose to the RIGHT. Her torso leans forward and both knees are bent very deeply under her, both knees held above the ground, head only two thirds standing height. Reverse which arm and leg are in front. An OPEN STANCE, BOOTS WIDE APART. The NEAR leg visible closest to camera now trails back towards the LEFT, heel raised high, its toes touching the floor far behind her. The FAR leg is forward to the right with knee tucked up under chest and foot flat. Her nearest arm must reach FORWARD across her chest, stretched out to the RIGHT with an open hand in front of her face. Far arm swings back. Empty hands. One complete full body figure, hair to both soles, a small safety margin around the entire silhouette, no cropped toes, NO text, NO ground or cast shadow, no other people or objects, true transparent alpha.",
+          "sha256": "b28c4523125dceef314b1bd0232a01f701314f24811928b1d6d2de2ee242dfa0",
+          "status": "superseded",
+          "reason": "Nouvelle passe pour mieux distinguer les phases de la marche."
+        }
+      ]
+    },
+    {
+      "id": "newt-late-sneak4-right",
+      "file": "assets/newt-late-sneak4-right.png",
+      "sha256": "0552a415157bbdba659c47f6c943b8a0a6cdcf773bb42012d2b9ae7ba4bd9068",
+      "bytes": 1610421,
+      "pixels": {
+        "width": 1254,
+        "height": 1254
+      },
+      "bounds": {
+        "x": 137,
+        "y": 105,
+        "w": 929,
+        "h": 1072
+      },
+      "anchor": {
+        "x": 598.4,
+        "y": 1177
+      },
+      "height": 62.9943,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-14",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Edit the single supplied sprite for an existing adventure game. Transparent PNG on a square canvas. Create another pose of this EXACT fully clothed young girl with loose dirty blond hair, taupe wool sweater and full length gray-blue bib overalls, brown shoes, the loose near strap hanging down to her thigh from the top of her bib and the far strap fastened. Ensure her face, age, hairstyle, outfit, proportions and the detailed painterly lighting remain unchanged. One single motion frame of CAUTIOUS LOW CROUCH WALKING. Move her forward towards image RIGHT, in strict side profile with nose to the RIGHT. Her torso leans forward and both knees are bent very deeply under her, both knees held above the ground, head only two thirds standing height. Her boots are CLOSE TOGETHER in a passing stride with NEAR KNEE lifted high under her chest, rear boot slightly off the ground. The nearest arm swings BACK behind her so the elbow sticks out to the LEFT behind her back, hand down beside her hip. Far hand resting above the knee. Empty hands. One complete full body figure, hair to both soles, a small safety margin around the entire silhouette, no cropped toes, NO text, NO ground or cast shadow, no other people or objects, true transparent alpha.",
+      "referenceMethod": "Adaptation du sprite fourni au générateur. Ancrage au sol, abscisse pondérée sur le torse et les hanches.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-sneak2-right.png",
+      "referenceSourceSha256": "4f30ef5bb8cc030006c2ec0fc9cbd5167390a17168d344e3186608c8676e83d4",
+      "exact": false,
+      "visualReview": "Tenue de la chute de Newt, bretelle flottante. Marche accroupie, pose 4 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche."
     }
   ],
   "notSelected": [
@@ -7951,6 +8287,23 @@
       "newOriginalPngs": 10,
       "newOriginalBytes": 19815585,
       "historicalManifestSha256": "926fff0d8f92b01eeba5ee08332df7ac571452803822a86fd36bd503102230a2",
+      "fidelity1to1": "not_certified"
+    },
+    {
+      "id": "pass17-20261214",
+      "assets": [
+        "anne-sneak1-right",
+        "anne-sneak2-right",
+        "anne-sneak3-right",
+        "anne-sneak4-right",
+        "newt-sneak3-right",
+        "newt-sneak4-right",
+        "newt-late-sneak3-right",
+        "newt-late-sneak4-right"
+      ],
+      "newOriginalPngs": 8,
+      "newOriginalBytes": 12048471,
+      "historicalManifestSha256": "2d47a46d48d454195f4c7d914b8cc0e5aeb86d760022e74d49613650d8f497a8",
       "fidelity1to1": "not_certified"
     }
   ],

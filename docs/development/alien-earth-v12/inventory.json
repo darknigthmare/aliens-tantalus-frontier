@@ -16,7 +16,7 @@
     "creatureProfiles": 8,
     "gameplayEquipmentEntries": 21,
     "visualEquipmentReferenceRows": 13,
-    "generatedImages": 138,
+    "generatedImages": 142,
     "completeRoomRasterBackgrounds": 70,
     "archivePortraits": 20,
     "organismGuidePlates": 8,
@@ -24,7 +24,10 @@
     "creatureAnimationFrames": 72,
     "animatedCreatureFamilies": 8,
     "vehicleExteriorSprites": 2,
-    "planetTextures": 2
+    "planetTextures": 2,
+    "humanAnimationSheets": 4,
+    "humanAnimationFrames": 16,
+    "humanAnimatedCostumes": 1
   },
   "chapters": [
     {
@@ -10433,7 +10436,21 @@
         "C06",
         "C08"
       ],
-      "screenExact": false
+      "screenExact": false,
+      "movementSheets": [
+        "wendy-walk-left",
+        "wendy-walk-right",
+        "wendy-run-left",
+        "wendy-run-right"
+      ],
+      "movementRooms": [
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R37",
+        "R38"
+      ]
     },
     {
       "id": "joe",
@@ -13823,6 +13840,70 @@
       "useSurface": "atlas",
       "scope": "Profil droit de la vedette côtière. Les parties cachées sous le quai sont reconstituées.",
       "room": "R28"
+    },
+    {
+      "id": "wendy-walk-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/wendy-walk-left.png",
+      "kind": "cycle",
+      "useSurface": "player-and-codex",
+      "scope": "Wendy en tenue de secours dans le chapitre 3. Marche vers la gauche en quatre poses.",
+      "rooms": [
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R37",
+        "R38"
+      ],
+      "animationFrames": 4
+    },
+    {
+      "id": "wendy-walk-right",
+      "path": "modules/alien-earth/v12/assets/raster-v12/wendy-walk-right.png",
+      "kind": "cycle",
+      "useSurface": "player-and-codex",
+      "scope": "Wendy en tenue de secours dans le chapitre 3. Marche vers la droite en quatre poses.",
+      "rooms": [
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R37",
+        "R38"
+      ],
+      "animationFrames": 4
+    },
+    {
+      "id": "wendy-run-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/wendy-run-left.png",
+      "kind": "cycle",
+      "useSurface": "player-and-codex",
+      "scope": "Wendy en tenue de secours dans le chapitre 3. Course vers la gauche en quatre poses.",
+      "rooms": [
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R37",
+        "R38"
+      ],
+      "animationFrames": 4
+    },
+    {
+      "id": "wendy-run-right",
+      "path": "modules/alien-earth/v12/assets/raster-v12/wendy-run-right.png",
+      "kind": "cycle",
+      "useSurface": "player-and-codex",
+      "scope": "Wendy en tenue de secours dans le chapitre 3. Course vers la droite en quatre poses.",
+      "rooms": [
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R37",
+        "R38"
+      ],
+      "animationFrames": 4
     }
   ],
   "sourcesAsRecordedInV11": [
@@ -14176,7 +14257,7 @@
   "remaining": {
     "humansWithoutIndividualPNG": [],
     "creatureProfilesWithoutNewPNG": [],
-    "allCharacterAnimationSets": "incomplete; one still per generated character",
+    "allCharacterAnimationSets": "Marche et course bilatérales disponibles pour la tenue de secours de Wendy. 25 autres tenues sans cycle PNG. Transitions, profils en profondeur et autres actions à compléter.",
     "allSceneCostumeVariants": "incomplete",
     "gameWorldUseMissingForGeneratedCharacters": [],
     "roomMetricBlueprints": "not obtained",
@@ -14585,6 +14666,23 @@
       "vehicle-ambulance": "R35",
       "vehicle-launch": "R28"
     },
+    "existingMechanicsChanged": false,
+    "schemaChanged": false,
+    "screenExact": false
+  },
+  "pass17_20261214": {
+    "newOriginalPngs": 4,
+    "poses": 16,
+    "character": "wendy",
+    "chapter": "C03",
+    "rooms": [
+      "R09",
+      "R10",
+      "R11",
+      "R12",
+      "R37",
+      "R38"
+    ],
     "existingMechanicsChanged": false,
     "schemaChanged": false,
     "screenExact": false

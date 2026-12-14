@@ -546,13 +546,52 @@
       } });
   }
 
+  // These paintings use the active room and its theme, independently of
+  // the immutable V011 manifest. Keep only the last two landscapes decoded.
+  function landscape(room, theme, width, height, bytes, sha256) {
+    return Object.freeze({ id: 'landscape-' + room, room, theme, width, height, bytes, sha256,
+      path: '/assets/story/covenant-pass17/' + room + '.png' });
+  }
+  const LANDSCAPES = Object.freeze({
+    wheat: landscape('wheat', 'planet', 1942, 809, 2813796,
+      '6176c0341f7182a134dc68ab20d0eca4eb38e07d4f50ff525bcea11ce0ef4fbd'),
+    ravine: landscape('ravine', 'planet', 1942, 809, 2826044,
+      '0e88ef05e76bc599f30720d333bc57745cf157a28a38aba336894e17a2927612'),
+    forest: landscape('forest', 'forest', 1942, 809, 2903595,
+      '1708a9cc2ee4de5a622210ba0526a96a42202ae3c11676ef2eea2ea8af952cd1'),
+    juggernaut: landscape('juggernaut', 'juggernaut', 1942, 809, 2792496,
+      'f2f782d36b75785c1fe113ff89dcaae6586d7d3e72a743e738d297323a4f6f22'),
+    pilot: landscape('pilot', 'juggernaut', 1942, 809, 2525841,
+      '66854fadc92845f4fce4e8901ce5dba7624b182eff01fe427142d29e3979c86a'),
+    burning: landscape('burning', 'burning', 1942, 809, 2141669,
+      'f0199ac039d353751ef6baac2e0e44d726db8f157fb5129f8ed04006a59d470f'),
+    reeds: landscape('reeds', 'night', 1942, 809, 2305224,
+      '17aa73c8e519e4c8b512b50aeecda6a7da65edae29a13b5a866665cebe8e9834'),
+    necropolis: landscape('necropolis', 'necropolis', 1942, 809, 2474746,
+      'e503835ee7c4850bb47644d1e71c2981b476aec6c61805f31a6b66f6906e9598'),
+    garden: landscape('garden', 'garden', 1942, 809, 2909716,
+      '220f6edc0ca99b434dde155d7e85405bec83000543abae92475e4680a439d388'),
+    plaza: landscape('plaza', 'necropolis', 1942, 809, 2501334,
+      '8d94d7ee0e9e2331ff8f1bc282b74c7ef439e1a7d38219b399b19b5fd861b59b'),
+    lifter: landscape('lifter', 'lifter', 1942, 809, 2305808,
+      '3250352359a0989c29589a54a2576c8dacfa566d5a4a93c666d8d83d8639f20a'),
+    aqueduct: landscape('aqueduct', 'planet', 1942, 809, 2669396,
+      '27c76f1cc80c670abfea5fad50708055bc203c1a1977a7cbf6df8f6cf50afdc9'),
+    windfall: landscape('windfall', 'planet', 1942, 809, 2938411,
+      '4af3f347400a3131cfaaced44b732b8be6dd0173f9ba375d28610613ba5a52e6'),
+    sporehollow: landscape('sporehollow', 'planet', 1942, 809, 2843541,
+      'bdfe2583df57969104f4f2787cd19b0069d3c45f5ad683b1435f06abede75ff2'),
+    surveyblind: landscape('surveyblind', 'planet', 1942, 809, 2645129,
+      '59774e13260db1643ed068c139c1fff8b03f20a99b306a00b44a21d9003425d8')
+  });
+
   function createRegistry({ ImageClass = root.Image, fetcher = root.fetch?.bind(root), manifest = null } = {}) {
     let compiled = compileManifest({ schemaVersion: 1, release: '0.11.0', assets: [] });
     let status = 'empty', error = null, pending = null;
-    const images = new Map();
+    const images = new Map(), recentSkies = new Set();
     function useManifest(raw) {
       const next = compileManifest(raw); // Rejection never partially replaces the admitted set.
-      compiled = next; images.clear(); status = 'ready'; error = null;
+      compiled = next; images.clear(); recentSkies.clear(); status = 'ready'; error = null;
       return compiled.entries.length;
     }
     if (manifest) useManifest(manifest);
@@ -588,6 +627,20 @@
     return Object.freeze({ load, useManifest,
       entries: () => compiled.entries,
       entry: (kind, key, state = 'idle', room = null, time = 0, actorId = null) => compiled.resolve(kind, key, state, room, time, actorId),
+      landscape: (room, theme) => {
+        if (status !== 'ready' || typeof room !== 'string' || !Object.hasOwn(LANDSCAPES, room)) return null;
+        const entry = LANDSCAPES[room];
+        if (theme !== entry.theme) return null;
+        if (!recentSkies.has(entry.id) && recentSkies.size >= 2) {
+          const oldest = recentSkies.values().next().value;
+          recentSkies.delete(oldest);
+          images.delete(oldest);
+        }
+        recentSkies.delete(entry.id);
+        recentSkies.add(entry.id);
+        const image = imageFor(entry);
+        return image ? { entry, image } : null;
+      },
       station: (room, prop, active) => {
         const site = STATIONS[prop?.id];
         if (status !== 'ready' || !site || site.room !== room || prop.solid !== false ||
@@ -641,7 +694,7 @@
         images: [...images].map(([id, value]) => ({ id, status: value.status })) }) });
   }
   const api = Object.freeze({ ASSET_ROOT, ASSET_ROOT_V012, ASSET_ROOT_V013, ASSET_ROOT_V014, ASSET_ROOT_V015, ASSET_ROOT_V016, ASSET_ROOT_V017, WALK_ROOMS, NPC_WALK_SCOPES,
-    STATIONS, STATION_ART, CREW_PORTRAITS, FAUNA_SHEETS, IRIS_PLATES, MOTION_SHEETS, MANIFEST_URL, compileManifest, createRegistry });
+    LANDSCAPES, STATIONS, STATION_ART, CREW_PORTRAITS, FAUNA_SHEETS, IRIS_PLATES, MOTION_SHEETS, MANIFEST_URL, compileManifest, createRegistry });
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else {
     root.CovenantSpriteRegistryV011 = api;

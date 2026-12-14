@@ -4777,6 +4777,230 @@
         "status": "supplied-sprite-adaptation",
         "note": "Tenue du début de colonie. Second appui en marche accroupie. La continuité du visage, des appuis et du tissu reste à comparer."
       }
+    },
+    {
+      "id": "anne-sneak1-right",
+      "file": "assets/anne-sneak1-right.png",
+      "category": "person",
+      "targetIds": [
+        "anne"
+      ],
+      "pose": "sneak1",
+      "facing": 1,
+      "height": 65.9347,
+      "bounds": {
+        "x": 49,
+        "y": 94,
+        "w": 1161,
+        "h": 1087
+      },
+      "anchor": {
+        "x": 614.0,
+        "y": 1181
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "60d35f3c926ba32b35228dbeb3f9f97046c8b446f3473894eee1ff5c6bb7afbc",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Veste de travail et pantalon d’Anne. Marche accroupie, pose 1 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche."
+      }
+    },
+    {
+      "id": "anne-sneak2-right",
+      "file": "assets/anne-sneak2-right.png",
+      "category": "person",
+      "targetIds": [
+        "anne"
+      ],
+      "pose": "sneak2",
+      "facing": 1,
+      "height": 65.9347,
+      "bounds": {
+        "x": 52,
+        "y": 50,
+        "w": 1150,
+        "h": 1180
+      },
+      "anchor": {
+        "x": 523.2,
+        "y": 1230
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "b9b657f633ba1fcf61e279ef03dcd6e4f139f9bcea282f9caff82832d228110a",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Veste de travail et pantalon d’Anne. Marche accroupie, pose 2 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche."
+      }
+    },
+    {
+      "id": "anne-sneak3-right",
+      "file": "assets/anne-sneak3-right.png",
+      "category": "person",
+      "targetIds": [
+        "anne"
+      ],
+      "pose": "sneak3",
+      "facing": 1,
+      "height": 65.9347,
+      "bounds": {
+        "x": 12,
+        "y": 111,
+        "w": 1232,
+        "h": 1058
+      },
+      "anchor": {
+        "x": 563.8,
+        "y": 1169
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "14378597e8ad1bd1cef35708eb97742ab4690691136fbfc858dde6eadb151b69",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Veste de travail et pantalon d’Anne. Marche accroupie, pose 3 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche."
+      }
+    },
+    {
+      "id": "anne-sneak4-right",
+      "file": "assets/anne-sneak4-right.png",
+      "category": "person",
+      "targetIds": [
+        "anne"
+      ],
+      "pose": "sneak4",
+      "facing": 1,
+      "height": 65.9347,
+      "bounds": {
+        "x": 93,
+        "y": 49,
+        "w": 945,
+        "h": 1162
+      },
+      "anchor": {
+        "x": 568.4,
+        "y": 1211
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "b375f29d9719c8ee8358296d64ecfe7a71b53a659238b6eac7850ec0e53a6f99",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Veste de travail et pantalon d’Anne. Marche accroupie, pose 4 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche."
+      }
+    },
+    {
+      "id": "newt-sneak3-right",
+      "file": "assets/newt-sneak3-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "sneak3",
+      "facing": 1,
+      "height": 62.9943,
+      "bounds": {
+        "x": 18,
+        "y": 130,
+        "w": 1220,
+        "h": 1003
+      },
+      "anchor": {
+        "x": 626.0,
+        "y": 1133
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "9d1950fff3118e5c04a12e9e18022f72d9e4a2012723c5780d5e3282ab808168",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue du début de colonie de Newt. Marche accroupie, pose 3 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche."
+      }
+    },
+    {
+      "id": "newt-sneak4-right",
+      "file": "assets/newt-sneak4-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "sneak4",
+      "facing": 1,
+      "height": 62.9943,
+      "bounds": {
+        "x": 148,
+        "y": 81,
+        "w": 920,
+        "h": 1118
+      },
+      "anchor": {
+        "x": 578.4,
+        "y": 1199
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "abff325884cb7fa5563686ff292713be215fdfd16dd7b35b44a5f88cd5208d8e",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue du début de colonie de Newt. Marche accroupie, pose 4 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche."
+      }
+    },
+    {
+      "id": "newt-late-sneak3-right",
+      "file": "assets/newt-late-sneak3-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "sneak3",
+      "facing": 1,
+      "height": 62.9943,
+      "bounds": {
+        "x": 7,
+        "y": 104,
+        "w": 1234,
+        "h": 1072
+      },
+      "anchor": {
+        "x": 609.0,
+        "y": 1176
+      },
+      "weapon": "none",
+      "state": "late",
+      "sha256": "58f7af0857eaec74007b2bd26ee5779165458a66e7a6c2c1420f213a84eba653",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue de la chute de Newt, bretelle flottante. Marche accroupie, pose 3 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche."
+      }
+    },
+    {
+      "id": "newt-late-sneak4-right",
+      "file": "assets/newt-late-sneak4-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "sneak4",
+      "facing": 1,
+      "height": 62.9943,
+      "bounds": {
+        "x": 137,
+        "y": 105,
+        "w": 929,
+        "h": 1072
+      },
+      "anchor": {
+        "x": 598.4,
+        "y": 1177
+      },
+      "weapon": "none",
+      "state": "late",
+      "sha256": "0552a415157bbdba659c47f6c943b8a0a6cdcf773bb42012d2b9ae7ba4bd9068",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue de la chute de Newt, bretelle flottante. Marche accroupie, pose 4 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche."
+      }
     }
   ]
 }

@@ -4,9 +4,9 @@
   "dlc": "Alien: Earth",
   "edition": "V12 — intégration et sprites",
   "date": "2026-12-14",
-  "status": "pass15-atlas",
-  "completedImages": 138,
-  "generatedBytesTotal": 277396130,
+  "status": "pass17-strides",
+  "completedImages": 142,
+  "generatedBytesTotal": 285311222,
   "originalGenerationBytesPreserved": true,
   "runtimeSourceIncluded": true,
   "productionDeployment": false,
@@ -6493,6 +6493,454 @@
       "useSurface": "atlas",
       "renderer": "drawEarthAtlasV15",
       "sourceLimit": "Étude inspirée du panorama du jeu. Face opposée et proportions exactes non documentées."
+    },
+    {
+      "id": "wendy-walk-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/wendy-walk-left.png",
+      "bytes": 1916286,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "63e0152f42c05e67c9147c86320c4ea6086d65296117cd48bacfa325f2215eda",
+      "gitBlobSha": "2c24f2ef58460796550f1e3cc5cbd774ecb1f40b",
+      "label": "Wendy · Marche vers la gauche",
+      "kind": "cycle",
+      "character": "wendy",
+      "costumeChapter": 2,
+      "rooms": [
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R37",
+        "R38"
+      ],
+      "alpha128XYWH": [
+        27,
+        29,
+        894,
+        1478
+      ],
+      "frameAlpha128XYWH": [
+        [
+          40,
+          30,
+          433,
+          700
+        ],
+        [
+          635,
+          29,
+          286,
+          703
+        ],
+        [
+          27,
+          797,
+          450,
+          710
+        ],
+        [
+          649,
+          798,
+          236,
+          706
+        ]
+      ],
+      "frames": [
+        [
+          36,
+          26,
+          441,
+          708,
+          255,
+          730,
+          0.168571
+        ],
+        [
+          631,
+          25,
+          294,
+          711,
+          756,
+          732,
+          0.173542
+        ],
+        [
+          23,
+          793,
+          458,
+          718,
+          256,
+          1507,
+          0.166197
+        ],
+        [
+          645,
+          794,
+          244,
+          714,
+          766,
+          1504,
+          0.172805
+        ]
+      ],
+      "lifts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "referenceKeys": [
+        "earth-pass17-wendy-idle"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Wendy en tenue de secours dans le chapitre 3. Marche vers la gauche en quatre poses.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS17_20261214.json",
+      "useSurface": "player-and-codex",
+      "renderer": "drawEarthRasterHumanV12",
+      "sourceLimit": "Interprétation des appuis, du visage, des accessoires et de la cadence à partir de la pose fixe du dépôt.",
+      "animationFrames": 4
+    },
+    {
+      "id": "wendy-walk-right",
+      "path": "modules/alien-earth/v12/assets/raster-v12/wendy-walk-right.png",
+      "bytes": 1955765,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "fc2e82774e247522bc835dcbf44cb78d627ed8fc135b7c6342e6a92cfabad32b",
+      "gitBlobSha": "94518763171be8f57014dfa7e4faab1e475ad4c6",
+      "label": "Wendy · Marche vers la droite",
+      "kind": "cycle",
+      "character": "wendy",
+      "costumeChapter": 2,
+      "rooms": [
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R37",
+        "R38"
+      ],
+      "alpha128XYWH": [
+        29,
+        16,
+        851,
+        1484
+      ],
+      "frameAlpha128XYWH": [
+        [
+          42,
+          16,
+          437,
+          714
+        ],
+        [
+          643,
+          16,
+          213,
+          714
+        ],
+        [
+          29,
+          785,
+          466,
+          715
+        ],
+        [
+          651,
+          786,
+          229,
+          714
+        ]
+      ],
+      "frames": [
+        [
+          38,
+          12,
+          445,
+          722,
+          257,
+          730,
+          0.165266
+        ],
+        [
+          639,
+          12,
+          221,
+          722,
+          763,
+          730,
+          0.170868
+        ],
+        [
+          25,
+          781,
+          474,
+          723,
+          258,
+          1500,
+          0.165035
+        ],
+        [
+          647,
+          782,
+          237,
+          722,
+          767,
+          1500,
+          0.170868
+        ]
+      ],
+      "lifts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "referenceKeys": [
+        "earth-pass17-wendy-idle"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Wendy en tenue de secours dans le chapitre 3. Marche vers la droite en quatre poses.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS17_20261214.json",
+      "useSurface": "player-and-codex",
+      "renderer": "drawEarthRasterHumanV12",
+      "sourceLimit": "Interprétation des appuis, du visage, des accessoires et de la cadence à partir de la pose fixe du dépôt.",
+      "animationFrames": 4
+    },
+    {
+      "id": "wendy-run-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/wendy-run-left.png",
+      "bytes": 2021996,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "3f52f3a4c98617afbc935978881c48d51d04cd4530a1ea93ae865b0325b0436f",
+      "gitBlobSha": "e68898e4cb2f795ea8b3c7cb8707008f76393e86",
+      "label": "Wendy · Course vers la gauche",
+      "kind": "cycle",
+      "character": "wendy",
+      "costumeChapter": 2,
+      "rooms": [
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R37",
+        "R38"
+      ],
+      "alpha128XYWH": [
+        3,
+        36,
+        971,
+        1452
+      ],
+      "frameAlpha128XYWH": [
+        [
+          12,
+          36,
+          587,
+          637
+        ],
+        [
+          620,
+          40,
+          344,
+          673
+        ],
+        [
+          3,
+          805,
+          593,
+          665
+        ],
+        [
+          641,
+          811,
+          333,
+          677
+        ]
+      ],
+      "frames": [
+        [
+          8,
+          32,
+          595,
+          645,
+          284,
+          673,
+          0.174254
+        ],
+        [
+          616,
+          36,
+          352,
+          681,
+          800,
+          713,
+          0.169391
+        ],
+        [
+          0,
+          801,
+          600,
+          673,
+          282,
+          1470,
+          0.168421
+        ],
+        [
+          637,
+          807,
+          341,
+          685,
+          802,
+          1488,
+          0.16839
+        ]
+      ],
+      "lifts": [
+        7,
+        0,
+        6,
+        0
+      ],
+      "referenceKeys": [
+        "earth-pass17-wendy-idle"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Wendy en tenue de secours dans le chapitre 3. Course vers la gauche en quatre poses.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS17_20261214.json",
+      "useSurface": "player-and-codex",
+      "renderer": "drawEarthRasterHumanV12",
+      "sourceLimit": "Interprétation des appuis, du visage, des accessoires et de la cadence à partir de la pose fixe du dépôt.",
+      "animationFrames": 4
+    },
+    {
+      "id": "wendy-run-right",
+      "path": "modules/alien-earth/v12/assets/raster-v12/wendy-run-right.png",
+      "bytes": 2021045,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "f913604bd80f02fb9da5b9a7e879ccd9150a3aab001e6efb6aaa2705aba3ae1a",
+      "gitBlobSha": "ef67c99bee009017c3c80fb8ec6620ef2d381bc6",
+      "label": "Wendy · Course vers la droite",
+      "kind": "cycle",
+      "character": "wendy",
+      "costumeChapter": 2,
+      "rooms": [
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R37",
+        "R38"
+      ],
+      "alpha128XYWH": [
+        9,
+        52,
+        936,
+        1463
+      ],
+      "frameAlpha128XYWH": [
+        [
+          9,
+          52,
+          486,
+          669
+        ],
+        [
+          622,
+          56,
+          304,
+          666
+        ],
+        [
+          18,
+          825,
+          546,
+          602
+        ],
+        [
+          644,
+          827,
+          301,
+          688
+        ]
+      ],
+      "frames": [
+        [
+          5,
+          48,
+          494,
+          677,
+          264,
+          721,
+          0.167414
+        ],
+        [
+          618,
+          52,
+          312,
+          674,
+          753,
+          722,
+          0.171171
+        ],
+        [
+          14,
+          821,
+          554,
+          610,
+          253,
+          1427,
+          0.177741
+        ],
+        [
+          640,
+          823,
+          309,
+          696,
+          785,
+          1515,
+          0.165698
+        ]
+      ],
+      "lifts": [
+        6,
+        0,
+        11,
+        0
+      ],
+      "referenceKeys": [
+        "earth-pass17-wendy-idle"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Wendy en tenue de secours dans le chapitre 3. Course vers la droite en quatre poses.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS17_20261214.json",
+      "useSurface": "player-and-codex",
+      "renderer": "drawEarthRasterHumanV12",
+      "sourceLimit": "Interprétation des appuis, du visage, des accessoires et de la cadence à partir de la pose fixe du dépôt.",
+      "animationFrames": 4
     }
   ],
   "references": [
@@ -7079,6 +7527,14 @@
       "path": "modules/alien-earth/v12/assets/raster-v12/room-r28.png",
       "sha256": "3fcaf6e5af973510c1b188e4c3a605e10cb141860ff06c24d155775d41e042df",
       "sourceBaseCommit": "01a642cd8296fdb555ad423077921cc8fed1d742"
+    },
+    {
+      "id": "earth-pass17-wendy-idle",
+      "label": "Wendy — tenue de sauvetage",
+      "kind": "Tenue de secours fournie par le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/wendy-idle.png",
+      "sha256": "7e0bb40b9b67f78f52ea79fe86ef1941a4e7ca8c78e468a47244d4393d4e4fe8",
+      "sourceBaseCommit": "4a171aa42d14544370e9baa804eaf24bf2f4c680"
     }
   ],
   "originalModule": {
@@ -7100,9 +7556,9 @@
     }
   ],
   "verification": {
-    "pngSignature": "138 checked",
-    "pngIHDRDimensions": "138 checked",
-    "pngFormat": "66 RGBA8 and 72 RGB8",
+    "pngSignature": "142 checked",
+    "pngIHDRDimensions": "142 checked",
+    "pngFormat": "70 RGBA8 and 72 RGB8",
     "sha256": "calculated from exact PNG bytes",
     "base8NodeModuleTests": 1240,
     "base8RealBrowserChecks": 13,
@@ -8358,6 +8814,11 @@
       "newOriginalPngs": 4,
       "planetTextures": 2,
       "vehicleExteriorSprites": 2
+    },
+    "pass17_20261214": {
+      "report": "PASS17_20261214.json",
+      "newOriginalPngs": 4,
+      "newPoses": 16
     }
   },
   "history": [
@@ -8469,10 +8930,17 @@
       "generatedBytesTotal": 267770124,
       "sourceBaseCommit": "01a642cd8296fdb555ad423077921cc8fed1d742",
       "earlierVerificationPreserved": true
+    },
+    {
+      "phase": "before-pass17-strides",
+      "completedImages": 138,
+      "generatedBytesTotal": 277396130,
+      "sourceBaseCommit": "4a171aa42d14544370e9baa804eaf24bf2f4c680",
+      "earlierVerificationPreserved": true
     }
   ],
   "validatedCodeCommit": "6ac32413c6b0c00d3e4d9fe8a35561ac430804b0",
-  "finalBrowserValidationScope": "PASS15_20261214.json décrit les quatre planches du nouvel atlas en français et en anglais.",
+  "finalBrowserValidationScope": "PASS17_20261214.json décrit les deux allures de Wendy dans les six salles du chapitre 3 hors conduit.",
   "runtimeUnchangedSinceValidatedCommit": false,
-  "continuationBaseCommit": "01a642cd8296fdb555ad423077921cc8fed1d742"
+  "continuationBaseCommit": "4a171aa42d14544370e9baa804eaf24bf2f4c680"
 }

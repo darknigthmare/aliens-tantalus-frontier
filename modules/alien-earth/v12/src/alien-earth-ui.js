@@ -1,3 +1,4 @@
+import { earthStrideStudiesV17 } from './alien-earth-strides-pass17.js';
 import { earthMotionStudiesV14 } from './alien-earth-cycles-pass14.js';
 import { getEarthFieldRecordV12, drawEarthRecordPortraitV12, EARTH_ORGANISM_PLATES_V12 } from './alien-earth-records-pass12.js';
 import { earthLanguageV12, installEarthVoiceV12, earthFieldReportV12 } from './alien-earth-english-v12.js';
@@ -148,11 +149,14 @@ function archiveRecordV12(id){
  <div><small>${esc(record.section)}</small><h3>${esc(record.name)}</h3>
  <p class="fine">Portrait associé au thème du document. La présence de cette personne sur place reste à vérifier.</p></div></aside>`;
 }
-function organismPlateV12(d){
- const en=displayLanguageV12==='en',studies=earthMotionStudiesV14(d.id,displayLanguageV12);
+function movementStudies(kind){
+ return kind==='wendy'?earthStrideStudiesV17(displayLanguageV12):earthMotionStudiesV14(kind,displayLanguageV12);
+}
+function movementPlate(d){
+ const en=displayLanguageV12==='en',studies=movementStudies(d.id);
  const options=studies.map(row=>`<option value="${row.id}">${esc(row.label)}</option>`).join('');
  return `<figure class="motion-plate">
- <canvas width="640" height="360" aria-hidden="true" data-organism="${d.id}" data-frame="0"></canvas>
+ <canvas width="640" height="360" aria-hidden="true" ${d.id==='wendy'?'data-stride':'data-organism'}="${d.id}" data-frame="0"></canvas>
  <figcaption>
  <label for="studySheet">${en?'Movement study':'Étude du mouvement'}</label>
  <select id="studySheet"><option value="">${en?'Still view':'Vue fixe'}</option>${options}</select>
@@ -163,7 +167,7 @@ function organismPlateV12(d){
  </div></figcaption></figure>`;
 }
 function stepEarthStudyV14(delta){
- const plate=$('panel').querySelector('canvas[data-organism]');
+ const plate=$('panel').querySelector('canvas[data-organism],canvas[data-stride]');
  if(modal!=='codex'||!plate||!$('studySheet').value)return;
  plate.dataset.frame=String((Number(plate.dataset.frame)+delta+4)%4);
  drawEarthRecordsV12();
@@ -176,10 +180,11 @@ function drawEarthRecordsV12(onlyAsset){
   const c=recordCanvas.getContext('2d');c.clearRect(0,0,224,300);
   drawEarthRecordPortraitV12(c,record,112,288,272);
  }
- const plate=$('panel').querySelector('canvas[data-organism]');
+ const plate=$('panel').querySelector('canvas[data-organism],canvas[data-stride]');
  if(!plate)return;
- const kind=plate.dataset.organism,id=EARTH_ORGANISM_PLATES_V12[kind];
- const study=earthMotionStudiesV14(kind,displayLanguageV12).find(row=>row.id===$('studySheet').value);
+ const kind=plate.dataset.stride||plate.dataset.organism;
+ const id=kind==='wendy'?'wendy-idle':EARTH_ORGANISM_PLATES_V12[kind];
+ const study=movementStudies(kind).find(row=>row.id===$('studySheet').value);
  if(!id||onlyAsset&&onlyAsset!==id&&onlyAsset!==study?.id)return;
  const c=plate.getContext('2d'),frame=Number(plate.dataset.frame),en=displayLanguageV12==='en';
  c.save();c.scale(2,2);c.fillStyle='#15292d';c.fillRect(0,0,320,180);
@@ -190,7 +195,10 @@ function drawEarthRecordsV12(onlyAsset){
    (en?'Loading…':'Chargement…'):(en?'Motion unavailable':'Mouvement indisponible');
   if($('studyStatus').textContent!==message)$('studyStatus').textContent=message;
  }
- if(status!=='ready'&&!drawEarthRasterPlateV12(c,id,160,166,292,152,'codex'))drawEarthGuideFallbackV12(c,kind);
+ if(status!=='ready'){
+  if(kind==='wendy')drawReferenceHumanV11(c,160,166,kind,{...getEarthRasterPreviewPoseV12(kind),scale:1.22});
+  else if(!drawEarthRasterPlateV12(c,id,160,166,292,152,'codex'))drawEarthGuideFallbackV12(c,kind);
+ }
  c.restore();
 }
 // The atlas is editorial. Opening it never visits or unlocks a room. The
@@ -248,9 +256,9 @@ function showCodex(tab=codexTab,index=codexIndex){
  const tabs=[['equipment','Équipement'],['organisms','Organismes'],['people','Personnes'],['places','Lieux'],['atlas','Atlas'],['rules','Protocoles'],['sources','Sources']];
  let list=[],detail='';
  if(tab==='equipment'){list=EARTH_DATA.equipment;index=clamp(index,0,list.length-1);const item=list[index];detail=`<span class="tag">${esc(item.key)}</span><h3>${esc(item.name)}</h3><p>${esc(item.description)}</p>`;}else if(tab==='organisms'){
-  list=EARTH_DATA.creatures;index=clamp(index,0,list.length-1);const d=list[index];detail=`<span class="tag">${esc(d.status)}</span><h3>${esc(d.name)}</h3><p class="field-status">${engine.state.research.includes(d.id)?'✓ Relevé de terrain conservé':'N maintenu sur le terrain · relevé non effectué'}</p>${organismPlateV12(d)}<h4>Repère narratif</h4><p>${esc(d.canon)}</p><h4>Comportement dans ce jeu</h4><p>${esc(d.behavior)}</p><h4>Réagir</h4><p>${esc(d.counter)}</p><p class="fine">Source de référence : ${esc(d.source)}. Les valeurs de vitesse, les attaques et leurs délais sont des choix de l’adaptation.</p>`;
+  list=EARTH_DATA.creatures;index=clamp(index,0,list.length-1);const d=list[index];detail=`<span class="tag">${esc(d.status)}</span><h3>${esc(d.name)}</h3><p class="field-status">${engine.state.research.includes(d.id)?'✓ Relevé de terrain conservé':'N maintenu sur le terrain · relevé non effectué'}</p>${movementPlate(d)}<h4>Repère narratif</h4><p>${esc(d.canon)}</p><h4>Comportement dans ce jeu</h4><p>${esc(d.behavior)}</p><h4>Réagir</h4><p>${esc(d.counter)}</p><p class="fine">Source de référence : ${esc(d.source)}. Les valeurs de vitesse, les attaques et leurs délais sont des choix de l’adaptation.</p>`;
  }else if(tab==='people'){
-  list=EARTH_DATA.characters;index=clamp(index,0,list.length-1);const d=list[index];detail=`<span class="tag">${esc(d.type)} · PERSONNAGE JOUABLE</span><h3>${esc(d.name)}</h3><h4>Identité</h4><p>${esc(d.canon)}</p><h4>Dans la campagne</h4><p>${esc(d.role)}</p><h4>Les autres personnages</h4><p>Kirsh, Dame Sylvia, Arthur, Boy Kavalier, Curly, Nibs et les autres hybrides apparaissent dans les dialogues et les événements du récit. Leurs actions intermédiaires sont condensées ; ils ne disposent pas chacun d’une campagne jouable autonome.</p>`;
+  list=EARTH_DATA.characters;index=clamp(index,0,list.length-1);const d=list[index];detail=`<span class="tag">${esc(d.type)} · PERSONNAGE JOUABLE</span><h3>${esc(d.name)}</h3>${d.id==='wendy'?movementPlate(d):''}<h4>Identité</h4><p>${esc(d.canon)}</p><h4>Dans la campagne</h4><p>${esc(d.role)}</p><h4>Les autres personnages</h4><p>Kirsh, Dame Sylvia, Arthur, Boy Kavalier, Curly, Nibs et les autres hybrides apparaissent dans les dialogues et les événements du récit. Leurs actions intermédiaires sont condensées ; ils ne disposent pas chacun d’une campagne jouable autonome.</p>`;
  }else if(tab==='places'){
   list=EARTH_DATA.rooms;index=clamp(index,0,list.length-1);const r=list[index];detail=`<span class="tag">${esc(r.level)}${r.optional?' · ANNEXE ORIGINALE':''}</span><h3>${esc(r.title)}</h3><p>${esc(r.landmark)}</p>${atlasLinkV15(r.id)}<h4>Action locale</h4><p>${esc(r.task.label)}</p><h4>Circulation</h4><p>${r.portals.map(d=>`${d.kind==='chapter'?'Transfert':'Porte'} : ${esc(d.label)}`).join('<br>')}</p><h4>Réseau local</h4><p>${esc(r.serviceContract||'')}<br>Appareils : ${r.interactables.filter(i=>['powercab','workbench','cameraConsole','scrap'].includes(i.kind)).map(i=>esc(i.label)).join(' · ')||'éclairage de service'}.</p><h4>Confinement</h4><p>${esc(r.containmentContract||'Aucun plateau dans cette pièce.')}</p><h4>Sondes portables</h4><p>${esc(r.sensorContract||'Pose sur sol libre, sans obstruer les commandes.')}</p><h4>Construction</h4><p>${r.props.length} éléments de décor placés. ${r.enemies.length?'Rencontre : '+esc(EARTH_DATA.creatures.find(e=>e.id===r.enemies[0].kind)?.name):'Aucune menace mobile imposée.'}</p><p class="fine">${esc(r.geometryStatus)}. Longueur de la scène : ${r.width} unités de jeu, et non des mètres attestés.</p>`;
  }else if(tab==='rules'){
@@ -447,7 +455,7 @@ document.addEventListener('click',event=>{
 document.addEventListener('change',event=>{
  if(event.target.dataset.proofSlot!==undefined){investigationAnswer[Number(event.target.dataset.proofSlot)]=event.target.value;const s=$('associationStatus');if(s)s.textContent='Association modifiée. Relisez les sources avant de préparer la conservation.';}
  if(event.target.id==='studySheet'&&modal==='codex'){
-  $('panel').querySelector('canvas[data-organism]').dataset.frame='0';drawEarthRecordsV12();
+  $('panel').querySelector('canvas[data-organism],canvas[data-stride]').dataset.frame='0';drawEarthRecordsV12();
  }
  if(event.target.id==='presentation'){engine.setPresentation(event.target.value);handleEvents();}
  if(event.target.id==='difficulty'){engine.state.difficulty=event.target.value;if(started)save();}

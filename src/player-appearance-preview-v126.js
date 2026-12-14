@@ -2,7 +2,8 @@ import { advancePlayerMotionStateV188, PLAYER_MOTION_V188 } from './player-motio
 import { normalizePlayerAppearanceV126 } from './player-appearance-v126.js';
 import { PLAYER_BODY_RIG_ASSETS_V125, resolvePlayerBodyRigV125 } from './player-body-rig-v125.js';
 import { resolvePlayerModularRigV126, drawPlayerModularRigV126 } from './player-modular-rig-v126.js';
-import { resolvePlayerLocomotionRigV129 } from './player-locomotion-rig-v129.js';
+import { advancePlayerPostureStateV188 } from './player-posture-v188.js';
+import { advancePlayerLocomotionStateV129, resolvePlayerLocomotionRigV129 } from './player-locomotion-rig-v129.js';
 import { PLAYER_COLONIAL_LEG_DEFINITIONS_V129 } from './player-colonial-art-v129.js';
 import { getPlayerColonialTorsoWithVariantsV141 } from './player-colonial-art-v141.js';
 import { getPlayerCostumeTorsoV165, PLAYER_COSTUME_LEG_DEFINITIONS_V165 } from './player-costume-parts-v165.js';
@@ -132,29 +133,90 @@ export const PLAYER_ARCHIVE_MOTIONS_PASS15 = Object.freeze([
 const archiveMotion = id => PLAYER_ARCHIVE_MOTIONS_PASS15.find(mode => mode.id === id);
 const previewMode = (id, descriptor) => archiveMotion(id)?.id || normalizePlayerAppearancePreviewAnimationV128(id, descriptor);
 
+// One seekable jump uses a fixed 120 Hz history per facing. A preceding
+// run gives the take-off its real support. Re-seed the stride at touchdown
+// so time in the air never advances the walking cycle. Only numeric states
+// are cached, independently of the selected costume and of the draw clock.
+const JUMP = Object.freeze({ impulse: 665, gravity: 1900, speed: 245, period: 1.5, rate: 120 });
+const flightTime = 2 * JUMP.impulse / JUMP.gravity;
+const approachTime = JUMP.period - flightTime;
+const jumpHistories = new Map();
+
+function jumpActor(base, phase, time = phase + approachTime) {
+  const vx = base.facing * JUMP.speed;
+  const inAir = phase >= 0 && phase < flightTime;
+  const distance = JUMP.speed * (inAir ? approachTime : phase < 0 ? approachTime + phase : phase - flightTime);
+  return { ...base, grounded: !inAir, vx, x: vx * time,
+    vy: inAir ? JUMP.gravity * phase - JUMP.impulse : 0,
+    y: inAir ? phase * (JUMP.gravity * phase / 2 - JUMP.impulse) : 0,
+    weaponRigMotionV125: { ...base.weaponRigMotionV125, distance, time } };
+}
+
+function observeJump(prior, actor, clock, touchdown = false) {
+  const locomotionState = advancePlayerLocomotionStateV129(touchdown ? null : prior?.locomotionState, actor, clock);
+  const motionState = advancePlayerMotionStateV188(prior?.motionState, actor, clock, { locomotionState });
+  return { locomotionState, motionState };
+}
+
+function jumpHistory(facing) {
+  if (jumpHistories.has(facing)) return jumpHistories.get(facing);
+  const base = samplePlayerAppearancePreviewV127({ animation: 'idle', facing }).actor;
+  const lift = Math.round(approachTime * JUMP.rate), land = Math.round(JUMP.period * JUMP.rate);
+  const frames = [];
+  let prior = null, postureState = null;
+  for (let tick = 0; tick < lift + land; tick++) {
+    const clock = tick / JUMP.rate, phase = (tick - lift) / JUMP.rate;
+    const actor = jumpActor(base, phase, clock);
+    prior = observeJump(prior, actor, clock, tick === land);
+    // Like the mission, observe the actual last pair of soles before
+    // each change of support. No need to rebuild an outfit between them.
+    if (tick === lift - 1 || tick === lift || tick === land - 1 || tick === land) {
+      const bodyRig = resolvePlayerBodyRigV125({ actor, surface: 'mission', timeSeconds: clock });
+      const rig = resolvePlayerLocomotionRigV129({ actor, bodyRig, ...prior });
+      // Carry the last supported shoulder location into the first airborne
+      // frame. A raw standing anchor would discard the final weight transfer.
+      postureState = advancePlayerPostureStateV188(postureState, actor, clock, {
+        bodyRig: tick === lift - 1 ? rig.bodyRig : bodyRig, legs: rig.legs });
+    }
+    if (tick >= lift) frames.push({ ...prior, postureState });
+  }
+  jumpHistories.set(facing, frames);
+  return frames;
+}
+
+function sampleJump(sample, time) {
+  const phase = Math.round(time % JUMP.period * 1e9) / 1e9 % JUMP.period;
+  const clock = phase + approachTime, frame = Math.floor(phase * JUMP.rate + 1e-7);
+  const previous = jumpHistory(sample.actor.facing)[frame];
+  const actor = jumpActor(sample.actor, phase, time);
+  const observed = clock - previous.motionState.time > 1e-9
+    ? observeJump(previous, jumpActor(sample.actor, phase, clock), clock) : previous;
+  // Translate the local observation back to the requested playhead.
+  const position = { x: actor.x, y: actor.y, time };
+  const shift = stamp => stamp == null ? null : time + (stamp - clock);
+  const posture = previous.postureState;
+  return { ...sample, actor, animation: 'jump', transit: false, timeSeconds: time,
+    locomotionState: { ...observed.locomotionState, ...position },
+    motionState: { ...observed.motionState, ...position, airborneAt: shift(observed.motionState.airborneAt) },
+    postureState: { ...posture, ...position, startedAt: shift(posture.startedAt), feetAt: shift(posture.feetAt) } };
+}
+
 // Nominal speeds, impulse and gravity from game-v51-runtime. The route
 // starts at cruising speed and tracks the actor horizontally. No commands,
 // collision queries or changes to mission state are issued by a preview.
 function sampleTravel(options, mode, time) {
   const sample = samplePlayerAppearancePreviewV127({ ...options, animation: 'idle', timeSeconds: time });
+  if (mode.id === 'jump') return sampleJump(sample, time);
   const low = mode.id === 'crouch-walk';
   const speed = low ? 105 : 245;
   const position = seconds => {
     const vx = sample.actor.facing * speed;
     const actor = { ...sample.actor, crouching: low, vx, x: vx * seconds,
       weaponRigMotionV125: { ...sample.actor.weaponRigMotionV125, distance: speed * seconds, time: seconds } };
-    if (mode.id === 'jump') {
-      const impulse = 665, gravity = 1900, elapsed = seconds % 1.5;
-      if (elapsed < 2 * impulse / gravity) {
-        actor.grounded = false;
-        actor.vy = gravity * elapsed - impulse;
-        actor.y = elapsed * (gravity * elapsed / 2 - impulse);
-      }
-    }
     return actor;
   };
   // Reconstruct a short pair of observations for the mission's secondary
-  // motion solver. This keeps the split stride in mid-air and arms counter
+  // motion solver. This keeps the empty arms counter
   // to the legs when seeking directly to an instant on a paused preview.
   const actor = position(time);
   const start = Math.max(0, time - PLAYER_MOTION_V188.airborne.blendIn);
@@ -260,6 +322,7 @@ export function createPlayerAppearancePreviewV126(canvas, {
       surface: 'mission', timeSeconds: sample.timeSeconds, reducedMotion };
     const decorateBodyRigV129 = bodyRig => resolvePlayerLocomotionRigV129({
       actor: sample.actor, bodyRig, appearance: selected, images, motionState: sample.motionState,
+      locomotionState: sample.locomotionState, postureState: sample.postureState,
       legDefinitions: CLOTHING_LEG_DEFINITIONS_V165 }).bodyRig;
     const transitCandidate = sample.transit ? resolvePlayerTransitRigV128({ ...options,
       ladder: sample.ladder, transitState: sample.transitState,

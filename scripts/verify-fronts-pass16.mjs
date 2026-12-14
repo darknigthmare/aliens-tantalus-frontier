@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { reviewedPostPasse12Tail20261205 } from './audit-dlc-avp-2004-20261125.mjs';
+import { stripPostPasse12Links20261205 } from './post-passe12-recovery-20261205.mjs';
 import { createDefaultSave, migrateSave, SaveSystem } from '../src/save.js';
 import { NACRE_WORLD_PASS16 as world, SITES_PASS16 as sites, FIELD_PASS16, REEFS_PASS16 as reefs,
   normalizeDepthsPass16 as normalized, emptyDepthsPass16 as empty, depthLockPass16 as blocked,
@@ -182,7 +184,10 @@ test('PASS16 the return transaction survives reload and a failed storage write p
 
 test('PASS16 the two scenes use the registered orbit, deep score and original illustrated assets', () => {
   const read = path => readFileSync(new URL('../' + path, import.meta.url));
-  const receipt = JSON.parse(read('docs/development/FRONTS_PASS16_20261214.json'));
+  const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+  const source = read('docs/development/FRONTS_PASS16_20261214.json');
+  assert.equal(digest(source), '177f0618b33cd21d98ec3a524dd8bd4c44d8711cb0f410eb03b66f928b1a8209');
+  const receipt = JSON.parse(source);
   assert.equal(receipt.world, world);
   assert.deepEqual(receipt.tracks['M-19'].sceneIds, ['nacre-depths', 'nacre-trawlers']);
   assert.deepEqual(receipt.scenes.map(s => [s.id,s.score,s.track]),
@@ -198,7 +203,12 @@ test('PASS16 the two scenes use the registered orbit, deep score and original il
     assert.equal(im.source,'assets/abyss/v188/manta-6-hull.png');
   }
   for (const [path, sha] of Object.entries(receipt.sha256)) {
-    // The shared save file can later be extended by another campaign.
-    if (path !== 'src/save.js') assert.equal(createHash('sha256').update(read(path)).digest('hex'),sha,path);
+    // A later campaign can extend a shared file. Verify its live bytes and
+    // reproduce the exact PASS16 bytes, including this test and the save file.
+    const bytes = read(path);
+    const current = reviewedPostPasse12Tail20261205(path, sha);
+    assert.equal(digest(bytes), current, path);
+    const original = current === sha ? bytes : stripPostPasse12Links20261205(path, bytes, sha);
+    assert.equal(digest(original), sha, path);
   }
 });

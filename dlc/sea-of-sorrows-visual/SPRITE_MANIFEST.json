@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "title": "La Mer des Chagrins — édition visuelle 0.10.14, brancards et dangers industriels",
+  "title": "La Mer des Chagrins — édition visuelle 0.10.15, manœuvres industrielles et balise audio",
   "date": "2026-12-14",
   "scope": "Presentation metadata for the immutable Sea of Sorrows 0.10.0 simulation",
   "counts": {
-    "pngFiles": 218,
+    "pngFiles": 226,
     "recoveredOriginalPng": 110,
     "preservedNewPng": 9,
-    "bytes": 436379815,
+    "bytes": 454673666,
     "categories": {
       "characters": 47,
       "corpses": 1,
       "creatures": 2,
-      "decor": 55,
+      "decor": 63,
       "devices": 6,
       "doors": 5,
       "effects": 6,
@@ -27,7 +27,7 @@
       "weapons": 4,
       "backdrop": 22
     },
-    "newContinuationPng": 99,
+    "newContinuationPng": 107,
     "newThisPassPng": 8
   },
   "coordinateContract": {
@@ -54,10 +54,10 @@
     "obstacleKinds": 6,
     "baseCampaignRooms": 50,
     "baseCampaignObstaclePlacements": 120,
-    "runtimeWorldMappings": 210,
-    "interfaceOnlyAssets": 8,
-    "galleryAssets": 218,
-    "decorSprites": 55,
+    "runtimeWorldMappings": 217,
+    "interfaceOnlyAssets": 9,
+    "galleryAssets": 226,
+    "decorSprites": 63,
     "terrainKindsWithPngSurface": 22,
     "planetSprites": 2,
     "backdropKinds": 22,
@@ -71,9 +71,9 @@
   "imageBytesModified": false,
   "sourceCodeReconstructed": true,
   "validation": {
-    "version": "0.10.14",
-    "stage": "scoped-escort-and-hazards-browser-verification",
-    "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_14.json",
+    "version": "0.10.15",
+    "stage": "scoped-machine-and-audio-note-browser-verification",
+    "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_15.json",
     "canonicalOneToOneCertified": false,
     "fullNovelCompared": false
   },
@@ -89,7 +89,7 @@
     "The s39 viewport depicts LV-178. The travel log shows Earth after the crossing to Chicago. Both views are interpretations.",
     "Stocked lockers depict generic packages. The mine cage, medical props and orbital globe retain the scoped limitations documented in edition 0.10.4.",
     "Support-hand anatomy, grip occlusion and continuous timing across poses still require dedicated art refinement.",
-    "218 PNGs (210 world mappings, eight interface illustrations). Chassis and hazard checks use native saves. Complete movement cycles, a continuous browser campaign and a full novel comparison remain open."
+    "226 PNGs (217 world mappings, nine interface illustrations). Machine motion uses native saved work. Survey flag offered only in an optional audio adaptation note. Complete movement cycles, a continuous browser campaign and a full novel comparison remain open."
   ],
   "assets": [
     {
@@ -16361,6 +16361,721 @@
         "world-renderer",
         "map"
       ]
+    },
+    {
+      "id": "decor/drill-rotor",
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/drill-rotor.png",
+      "sizeBytes": 2318690,
+      "sha256": "5ef8506ffc9933c6d19a1bb9bd6d1659c8759833d62c4e56ff980356bff93d5f",
+      "gitBlobSha": "e150a6d4c0855ff48907971f2d32740fdf0ba9f4",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        19,
+        1236,
+        1254
+      ],
+      "visibleBoundsAlpha8": [
+        52,
+        50,
+        1193,
+        1214
+      ],
+      "transparentPixelCount": 531842,
+      "visiblePixelCountAlpha8": 1026955,
+      "pixelCount": 1572516,
+      "metadata": {
+        "src": "sprites/decor/drill-rotor.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          50,
+          48,
+          1145,
+          1168
+        ],
+        "pivot": [
+          622.5,
+          632.0
+        ],
+        "worldHeight": 38.708389,
+        "facing": "none",
+        "label": "Volant du carottier",
+        "sceneScope": [
+          "s02"
+        ],
+        "hostCenter": [
+          861,
+          1065
+        ],
+        "hostSize": [
+          1024,
+          1536
+        ],
+        "axisRatio": 0.82,
+        "turns": 2,
+        "operations": {
+          "s02": "o01-01"
+        }
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Centre of padded visible bounds.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Map checked during browser QA. Canvas placements only for mechanical parts."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/drill-rotor.png",
+        "gitBlobSha": "e150a6d4c0855ff48907971f2d32740fdf0ba9f4",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_15.json",
+        "promptId": "decor/drill-rotor",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/decor/drill.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/drill.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "map",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "decor/reel-rotor",
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/reel-rotor.png",
+      "sizeBytes": 2366161,
+      "sha256": "3e8394c67d0c938d738c46a5de40074dacef22ed60c6fc39c5ece5bb82730915",
+      "gitBlobSha": "1c57eaff1bb13ed023670555d7194e575603e6f3",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1208,
+        1254
+      ],
+      "visibleBoundsAlpha8": [
+        50,
+        40,
+        1201,
+        1225
+      ],
+      "transparentPixelCount": 512500,
+      "visiblePixelCountAlpha8": 1048722,
+      "pixelCount": 1572516,
+      "metadata": {
+        "src": "sprites/decor/reel-rotor.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          48,
+          38,
+          1155,
+          1189
+        ],
+        "pivot": [
+          625.5,
+          632.5
+        ],
+        "worldHeight": 16.91358,
+        "facing": "none",
+        "label": "Moyeu du dévidoir",
+        "sceneScope": [
+          "s02"
+        ],
+        "hostCenter": [
+          493,
+          427
+        ],
+        "hostSize": [
+          1536,
+          1024
+        ],
+        "axisRatio": 0.9,
+        "turns": -3,
+        "operations": {
+          "s02": "o01-01"
+        }
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Centre of padded visible bounds.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Map checked during browser QA. Canvas placements only for mechanical parts."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/reel-rotor.png",
+        "gitBlobSha": "1c57eaff1bb13ed023670555d7194e575603e6f3",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_15.json",
+        "promptId": "decor/reel-rotor",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/decor/reel.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/reel.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "map",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "decor/hoist-drive-rotor",
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/hoist-drive-rotor.png",
+      "sizeBytes": 2504540,
+      "sha256": "1dde4d34d073a0c81c08f957ebb3882f7163c655538cd6c6bc72e9f6999602cd",
+      "gitBlobSha": "42595142b4b4641a41e584ae7ff22927eb499299",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1251,
+        1236
+      ],
+      "visibleBoundsAlpha8": [
+        44,
+        38,
+        1204,
+        1227
+      ],
+      "transparentPixelCount": 486899,
+      "visiblePixelCountAlpha8": 1070843,
+      "pixelCount": 1572516,
+      "metadata": {
+        "src": "sprites/decor/hoist-drive-rotor.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          42,
+          36,
+          1164,
+          1193
+        ],
+        "pivot": [
+          624.0,
+          632.5
+        ],
+        "worldHeight": 68.343313,
+        "facing": "none",
+        "label": "Transmission de la cage",
+        "sceneScope": [
+          "s14"
+        ],
+        "hostCenter": [
+          921,
+          676
+        ],
+        "hostSize": [
+          1536,
+          1024
+        ],
+        "axisRatio": 0.93,
+        "turns": 3,
+        "operations": {
+          "s14": "o05-03"
+        }
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Centre of padded visible bounds.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Map checked during browser QA. Canvas placements only for mechanical parts."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/hoist-drive-rotor.png",
+        "gitBlobSha": "42595142b4b4641a41e584ae7ff22927eb499299",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_15.json",
+        "promptId": "decor/hoist-drive-rotor",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/decor/hoist-drive.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/hoist-drive.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "map",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "decor/winch-rotor",
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/winch-rotor.png",
+      "sizeBytes": 2562755,
+      "sha256": "e3933196f251a3c60c4940bfe9375557c3db5155cce416a1a8e529dde521152b",
+      "gitBlobSha": "ee2ad6d434a2b33b684c8199a02152665ba7c282",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1246,
+        1236
+      ],
+      "visibleBoundsAlpha8": [
+        48,
+        34,
+        1203,
+        1227
+      ],
+      "transparentPixelCount": 500928,
+      "visiblePixelCountAlpha8": 1062699,
+      "pixelCount": 1572516,
+      "metadata": {
+        "src": "sprites/decor/winch-rotor.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          46,
+          32,
+          1159,
+          1197
+        ],
+        "pivot": [
+          625.5,
+          630.5
+        ],
+        "worldHeight": 113.548387,
+        "facing": "none",
+        "label": "Flasque du treuil",
+        "sceneScope": [
+          "s14",
+          "s35"
+        ],
+        "hostCenter": [
+          701,
+          620
+        ],
+        "hostSize": [
+          1536,
+          1024
+        ],
+        "axisRatio": 0.49,
+        "turns": -2,
+        "operations": {
+          "s14": "o05-03",
+          "s35": "o15-01"
+        }
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Centre of padded visible bounds.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Map checked during browser QA. Canvas placements only for mechanical parts."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/winch-rotor.png",
+        "gitBlobSha": "ee2ad6d434a2b33b684c8199a02152665ba7c282",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_15.json",
+        "promptId": "decor/winch-rotor",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/decor/winch.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/winch.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "map",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "decor/generator-rotor",
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/generator-rotor.png",
+      "sizeBytes": 2580747,
+      "sha256": "7bbc8c7e659178e58d5ada1591cf1c585088842bd0a76ccc8f96be41fda4fca4",
+      "gitBlobSha": "3a5d655352d4676bff37eda38310902c271b99b6",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        18,
+        1222,
+        1254
+      ],
+      "visibleBoundsAlpha8": [
+        32,
+        26,
+        1213,
+        1228
+      ],
+      "transparentPixelCount": 461672,
+      "visiblePixelCountAlpha8": 1100359,
+      "pixelCount": 1572516,
+      "metadata": {
+        "src": "sprites/decor/generator-rotor.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          30,
+          24,
+          1185,
+          1206
+        ],
+        "pivot": [
+          622.5,
+          627.0
+        ],
+        "worldHeight": 88.219488,
+        "facing": "none",
+        "label": "Volant de la génératrice",
+        "sceneScope": [
+          "s18",
+          "s42"
+        ],
+        "hostCenter": [
+          354,
+          651
+        ],
+        "hostSize": [
+          1536,
+          1024
+        ],
+        "axisRatio": 0.968,
+        "turns": 3,
+        "operations": {
+          "s18": "o06-02",
+          "s42": "device-pumps"
+        }
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Centre of padded visible bounds.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Map checked during browser QA. Canvas placements only for mechanical parts."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/generator-rotor.png",
+        "gitBlobSha": "3a5d655352d4676bff37eda38310902c271b99b6",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_15.json",
+        "promptId": "decor/generator-rotor",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/decor/generator.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/generator.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "map",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "decor/pump-rotor",
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/pump-rotor.png",
+      "sizeBytes": 2368526,
+      "sha256": "2311b49c5146ea4ddb177892b9a11df01d04a6f61b900ae9f516645115912886",
+      "gitBlobSha": "db45c14a6a17b282618deed81be6db4179921d4b",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        46,
+        1218,
+        1230
+      ],
+      "visibleBoundsAlpha8": [
+        51,
+        49,
+        1193,
+        1212
+      ],
+      "transparentPixelCount": 534304,
+      "visiblePixelCountAlpha8": 1029710,
+      "pixelCount": 1572516,
+      "metadata": {
+        "src": "sprites/decor/pump-rotor.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          49,
+          47,
+          1146,
+          1167
+        ],
+        "pivot": [
+          622.0,
+          630.5
+        ],
+        "worldHeight": 60.485686,
+        "facing": "none",
+        "label": "Roue de la pompe",
+        "sceneScope": [
+          "s18",
+          "s42"
+        ],
+        "hostCenter": [
+          576,
+          640
+        ],
+        "hostSize": [
+          1536,
+          1024
+        ],
+        "axisRatio": 0.957,
+        "turns": -2,
+        "operations": {
+          "s18": "o06-02",
+          "s42": "device-pumps"
+        }
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Centre of padded visible bounds.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Map checked during browser QA. Canvas placements only for mechanical parts."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/pump-rotor.png",
+        "gitBlobSha": "db45c14a6a17b282618deed81be6db4179921d4b",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_15.json",
+        "promptId": "decor/pump-rotor",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/decor/pump.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/pump.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "map",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "decor/valve-rotor",
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/valve-rotor.png",
+      "sizeBytes": 2352406,
+      "sha256": "75fdd1eb0a878dcd3d815c1760f4f0d036c9e03e686cdac1180305b83a4331c1",
+      "gitBlobSha": "d6a8b779c87bf37258b70372515fd792c7150ac3",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1208,
+        1254
+      ],
+      "visibleBoundsAlpha8": [
+        54,
+        50,
+        1186,
+        1200
+      ],
+      "transparentPixelCount": 557396,
+      "visiblePixelCountAlpha8": 1003036,
+      "pixelCount": 1572516,
+      "metadata": {
+        "src": "sprites/decor/valve-rotor.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          52,
+          48,
+          1136,
+          1154
+        ],
+        "pivot": [
+          620.0,
+          625.0
+        ],
+        "worldHeight": 116.488429,
+        "facing": "none",
+        "label": "Volant de purge",
+        "sceneScope": [
+          "s44"
+        ],
+        "hostCenter": [
+          936,
+          418
+        ],
+        "hostSize": [
+          1774,
+          887
+        ],
+        "axisRatio": 1,
+        "turns": 1,
+        "operations": {
+          "s44": "device-vent"
+        }
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Centre of padded visible bounds.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Map checked during browser QA. Canvas placements only for mechanical parts."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/valve-rotor.png",
+        "gitBlobSha": "d6a8b779c87bf37258b70372515fd792c7150ac3",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_15.json",
+        "promptId": "decor/valve-rotor",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/decor/valve.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/valve.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "map",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "decor/survey-flag",
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/survey-flag.png",
+      "sizeBytes": 1240026,
+      "sha256": "33897f23b84ffc78d479a79481172e4eb8a38496fca95a261b56594648d9318a",
+      "gitBlobSha": "438d9d8074c3a1da8e244ca2c933e7ccad600ef3",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        25,
+        26,
+        1002,
+        1518
+      ],
+      "visibleBoundsAlpha8": [
+        320,
+        29,
+        864,
+        1512
+      ],
+      "transparentPixelCount": 1415413,
+      "visiblePixelCountAlpha8": 147902,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/decor/survey-flag.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          318,
+          27,
+          548,
+          1487
+        ],
+        "pivot": [
+          592.0,
+          770.5
+        ],
+        "worldHeight": 90,
+        "facing": "none",
+        "label": "Fanion jaune · variante audio",
+        "sceneScope": [
+          "s01",
+          "s02"
+        ],
+        "continuity": "audio_dirk_maggs_optional",
+        "mapNoteOnly": true
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Centre of padded visible bounds.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Map checked during browser QA. Canvas placements only for mechanical parts."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/survey-flag.png",
+        "gitBlobSha": "438d9d8074c3a1da8e244ca2c933e7ccad600ef3",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_15.json",
+        "promptId": "decor/survey-flag",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/decor/survey.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/survey.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "map"
+      ]
     }
   ],
   "referenceSources": [
@@ -16638,6 +17353,18 @@
     "version": "0.10.13",
     "stage": "scoped-dialogue-and-guidance-browser-verification",
     "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_13.json",
+    "canonicalOneToOneCertified": false,
+    "fullNovelCompared": false
+  },
+  "priorEdition0_10_14Integrity": {
+    "uniquePng": 218,
+    "completeAssetRowsSha256": "5a7bc8c0d801d064d3d97adb8ea2d92b9d3bfc72ae240c2b69f13ac04605569b",
+    "sourceBytesAndCompleteMetadataPreserved": true
+  },
+  "priorEdition0_10_14Validation": {
+    "version": "0.10.14",
+    "stage": "scoped-escort-and-hazards-browser-verification",
+    "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_14.json",
     "canonicalOneToOneCertified": false,
     "fullNovelCompared": false
   }

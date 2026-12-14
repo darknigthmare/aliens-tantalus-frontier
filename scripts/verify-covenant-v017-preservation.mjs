@@ -80,6 +80,15 @@ function noCertification(value, where) {
 // V017 counts describe the preserved historical subset, not the current release.
 const { manifest: runtime, current } = await preservedCovenantRuntimeV017(root);
 const currentRuntimeIds = new Set(current.assets.map(row => row.id));
+// Four historical furnishings entered the separate station registry in PASS15.
+// Verify the exact set independently of both the catalogue and release filter.
+const activeFurniture = [
+  'prop-console-covenant-bridge', 'prop-console-lander-main',
+  'prop-holotable-covenant-bridge', 'prop-medbay-table'
+].map(id => sourceOnlyBase + '/' + id + '.png');
+const { STATION_ART } = require('../modules/covenant/dlc/covenant/sprite-registry-v011.js');
+assert.deepEqual(Object.values(STATION_ART).map(row => row.path.slice(1))
+  .filter(path => path.startsWith(sourceOnlyBase + '/')).sort(), activeFurniture);
 assert.equal(runtime.release, '0.17.0');
 assert.equal(runtime.assets.length, 81);
 assert.equal(runtime.cycles.length, 6);
@@ -146,7 +155,7 @@ for (const [path, pin] of historicalPins) {
     source.assets.map(row => row.id + '.png').sort(), 'Historical PNG set changed: ' + base);
   for (const row of source.assets) {
     if ([sourceOnlyBase, previousBase].includes(base)) assert.equal(row.runtimeAdmission, 'catalogue-only');
-    await verifyAsset(row, base, currentRuntimeIds.has(row.id));
+    await verifyAsset(row, base, currentRuntimeIds.has(row.id) || activeFurniture.includes(row.path));
   }
   historicalCounts.push(source.assets.length);
   assert.equal(admit(path, { built: false }), true);
@@ -155,7 +164,7 @@ for (const [path, pin] of historicalPins) {
 assert.deepEqual(historicalCounts, [49, 12, 24, 18, 22, 16]);
 assert.equal(allPaths.size, 141);
 assert.equal(admit(sourceOnlyBase, { directory: true, built: false }), true);
-assert.equal(admit(sourceOnlyBase, { directory: true, built: true }), true, 'V019 serves only the sixteen explicitly promoted walk PNGs');
+assert.equal(admit(sourceOnlyBase, { directory: true, built: true }), true, 'The V015 folder contains the reviewed promotions');
 
 const newManifestPath = newBase + '/manifest.json';
 const source = await readJson(newManifestPath);

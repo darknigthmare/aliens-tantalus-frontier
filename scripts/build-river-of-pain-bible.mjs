@@ -98,20 +98,25 @@ function buildBible(data,manifest,notes,options={}) {
   const walk=walkFor('normal'),lateWalk=walkFor('late');
   const late=lateWalk.length===4;
   const lateChapters=data.chapters.filter(c=>c.character===id&&c.phase>=3).map(c=>c.index+1);
-  const wardrobe=late?['idle','walk1','walk2','walk3','walk4','crouch','sneak1','sneak2'].map((pose,i)=>{
+  const wardrobe=late?['idle','walk1','walk2','walk3','walk4','crouch','sneak1','sneak2','sneak3','sneak4'].map((pose,i)=>{
    const find=state=>actorAssets.find(a=>a.pose===pose&&a.state===state)?.id;
-   return {pose,label:i===0?'Debout':i===5?'Accroupie':i>5?'Pas accroupi · '+(i-5)+' sur 2':'Marche · '+i+' sur 4',early:find('normal'),late:find('late')};
+   return {pose,label:i===0?'Debout':i===5?'Accroupie':i>5?'Pas accroupi · '+(i-5)+' sur 4':'Marche · '+i+' sur 4',early:find('normal'),late:find('late')};
   }).filter(row=>row.early&&row.late):[];
+  const crouchWalkCycles=['normal','late'].map(state=>({
+   wardrobe:state==='late'?'late':id==='newt'?'early':'normal',
+   frames:actorAssets.filter(a=>a.state===state&&/^sneak[1-4]$/.test(a.pose)).sort((a,b)=>a.pose.localeCompare(b.pose)).map(a=>a.id)
+  })).filter(c=>c.frames.length===4);
   const walking=walk.length===4,stairsOnly=id==='brackett'||id==='paris';
   const gait=walking?' Quatre phases de marche mains libres '+(stairsOnly
    ?'dans les escaliers pendant le transfert.'
-   :'sur le terrain et dans les escaliers.'+(late?' Au chapitre 7, Newt porte ses deux bretelles. Aux chapitres '+lateChapters.join(' et ')+', son pull et sa salopette sont couverts de poussière. La bretelle détachée du dessin natif est interprétée dans les huit poses. La touche C permet de se baisser. En avançant ainsi, Newt alterne deux appuis.':''))
+   :'sur le terrain et dans les escaliers.'+(late?' Au chapitre 7, Newt porte ses deux bretelles. Aux chapitres '+lateChapters.join(' et ')+', son pull et sa salopette sont couverts de poussière. La bretelle détachée du dessin natif est interprétée dans les dix poses.':''))
+   +(crouchWalkCycles.length?' La touche C permet de se baisser. Le pas accroupi comporte quatre poses et garde le rythme du déplacement.':'')
    +' Les pas suivent la progression du personnage. Toute image manquante rétablit la marche native.':'';
   make('personnages',id,a.name,{
    ...(walking?{walkCycle:{frames:walk.map(a=>a.id),stairsOnly,phaseLimit:id==='newt'?2:null,source:'visual-v1/actors-props-png.js'}}:{}),
+   ...(crouchWalkCycles.length?{crouchWalkCycles}:{}),
    ...(late?{lateWalkCycle:{frames:lateWalk.map(a=>a.id),stairsOnly,phaseStart:3,chapters:lateChapters,source:'visual-v1/actors-props-png.js'},
     wardrobeComparison:wardrobe,
-    crouchWalkCycles:['early','late'].map(key=>({wardrobe:key,frames:wardrobe.filter(pair=>pair.pose.startsWith('sneak')).map(pair=>pair[key])})),
     sourcePaths:[dlc+'/src/river-of-pain/data.js',dlc+'/src/river-of-pain/fidelity-visuals.js',visual+'/GENERATION_LOG.json']}:{}),
    description:n.description||p?.role||(original?'Colon original des interactions locales.':'Personnage nommé avec profil spécifique.'),
    provenance:original?'creation_originale_du_projet':'identite_roman_apparence_partiellement_interpretee',
@@ -124,7 +129,7 @@ function buildBible(data,manifest,notes,options={}) {
    placement:{anchor:'ligne_des_pieds',contacts,nativePalette:{skin:a.skin,hair:a.hair,top:a.color,pants:a.pants},wardrobe:a.wardrobe,hairstyle:a.hairstyle},
    assetIds:actorAssets.map(a=>a.id),
    missing:[...(n.missing||[]),walking
-    ?(late?'Course spécifique et transitions à produire. Ajouter les passages intermédiaires du pas accroupi.':'Course spécifique, transitions et marche accroupie à produire.')+' Vérifier l’alternance des appuis et la continuité du visage.'+(stairsOnly?' Les autres déplacements conservent le dessin natif.':'')
+    ?(crouchWalkCycles.length?'Course spécifique et transitions vers la position basse à produire.':'Course spécifique, transitions et marche accroupie à produire.')+' Vérifier l’alternance des appuis et la continuité du visage.'+(stairsOnly?' Les autres déplacements conservent le dessin natif.':'')
     :'Cycles de marche/course et transitions complets absents du registre PNG.',
     actorAssets.some(a=>a.pose==='crouch'&&a.weapon==='pulse')
      ?'Accroupissement avec M240, interaction, blessure, franchissement et actions d’arme applicables à produire puis raccorder ; les poses accroupies immobiles avec M41A ou mains vides possèdent leurs PNG propres.'
@@ -389,7 +394,7 @@ function buildBible(data,manifest,notes,options={}) {
   rooms:data.rooms.length,directedPortals:data.rooms.reduce((n,r)=>n+r.portals.length,0),
   undirectedLinks:new Set(data.rooms.flatMap(r=>r.portals.map(p=>[r.id,p.to].sort().join('|')))).size,
   propFamilies:propKinds.length,propPlacements:placements.length,phaseDressingFamilies:phaseKinds.length,phaseDressingPlacements:phasePlacements.length,confirmed1to1Records:0};
- const bible={schema:1,id:'river-of-pain-detailed-bible',revision:'2026-12-14.16',title:'Fleuve de la Douleur — bible de production détaillée',
+ const bible={schema:1,id:'river-of-pain-detailed-bible',revision:'2026-12-14.17',title:'Fleuve de la Douleur — bible de production détaillée',
   baseline:{branch:'codex/river-of-pain-props-v2',commit:'0adf04e16e38adbb325cf297727bb414dc8df646',recoveredVersion:data.manifest.version,...options.provenance},
   scope:'Profils humains et créatures natifs, lieux, props et placements, équipements, mobilité, matériaux et mondes du DLC récupéré, avec les manquants identifiés dans les sources consultées.',
   limitations:['Le roman intégral et tous les plans officiels n’ont pas été consultés ; exhaustivité canonique complète non certifiée.','PNG présent ne signifie pas animation complète, intégration dans tous les états ou fidélité 1:1.','Les dimensions du modèle sont des choix du projet sauf preuve indépendante.','La bible documente des contenus manquants sans les injecter au runtime.','Les anciens rapports v0.9 restent historiques.',options.validationMode==='file_sha256_and_png_dimensions_verified'?'Les PNG ont été relus par le générateur local : SHA-256, signature, taille et dimensions contrôlés. Cela ne certifie pas leur fidélité visuelle.':'Dans cette reconstruction distante, dimensions globales et tailles non relues sont null ; SHA-256 et ancrages proviennent du manifeste. Le générateur local peut les vérifier depuis les PNG.'],
@@ -401,7 +406,7 @@ function buildBible(data,manifest,notes,options={}) {
  const fmt=v=>typeof v==='object'?JSON.stringify(v):String(v??'Non documenté');
  const sourceLinks=ids=>ids.length?ids.map(id=>'['+id+']('+sources.find(s=>s.id===id).url+')').join(', '):'Données du projet ; référence externe précise non établie.';
  const md=['# '+bible.title,'','Révision '+bible.revision+' · Base récupérée '+data.manifest.version,'',bible.scope,'','## État de production','',
-  '**'+summary.records+' fiches**, **'+summary.pngFiles+' sprites en jeu**, **'+summary.walkCycles+' marches en quatre poses**, **'+summary.crouchWalkCycles+' marches accroupies en deux poses**, **'+summary.paintedRooms+' lieux avec fond peint**, **'+summary.productionPngFiles+' illustrations de production**, **'+summary.portraitSubjects+' portraits au menu sur '+summary.portraitStudies+' planches**, **'+summary.recordsWithoutDedicatedPng+' fiches sans image du sujet**, **'+summary.recordsWithoutAnyPng+' fiches sans aucune image**, **'+summary.rooms+' salles**, **'+summary.undirectedLinks+' connexions**, **'+summary.propFamilies+' familles de props**, **'+summary.propPlacements+' placements** et **'+summary.phaseDressingPlacements+' détails de phase**.','',
+  '**'+summary.records+' fiches**, **'+summary.pngFiles+' sprites en jeu**, **'+summary.walkCycles+' marches en quatre poses**, **'+summary.crouchWalkCycles+' marches accroupies en quatre poses**, **'+summary.paintedRooms+' lieux avec fond peint**, **'+summary.productionPngFiles+' illustrations de production**, **'+summary.portraitSubjects+' portraits au menu sur '+summary.portraitStudies+' planches**, **'+summary.recordsWithoutDedicatedPng+' fiches sans image du sujet**, **'+summary.recordsWithoutAnyPng+' fiches sans aucune image**, **'+summary.rooms+' salles**, **'+summary.undirectedLinks+' connexions**, **'+summary.propFamilies+' familles de props**, **'+summary.propPlacements+' placements** et **'+summary.phaseDressingPlacements+' détails de phase**.','',
   'Définition, génération, intégration et validations restent distinctes. Les fiches distinguent les sprites des copies d’études utilisées en arrière-plan dans la version visuelle. Aucun statut de fidélité 1:1 n’est certifié.','',
   '| Domaine | Fiches | Avec sprite en jeu | Avec illustration de production | Sujet illustré en production | Sans image du sujet | Sans aucune image |','| --- | ---: | ---: | ---: | ---: | ---: | ---: |',...categories.map(c=>{const p=summary.imageCoverageByCategory[c];return'| '+labels[c]+' | '+summary.byCategory[c]+' | '+p.runtime+' | '+p.production+' | '+p.productionSubject+' | '+p.withoutDedicated+' | '+p.withoutAny+' |';}),'',
   '## Continuité','',...notes.chronology.map(r=>'- **'+r.date+'** : '+r.description+' ('+r.sourceIds.join(', ')+').'),'',
@@ -446,11 +451,94 @@ function buildBible(data,manifest,notes,options={}) {
 .wardrobe-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin-top:12px;text-align:center}
 .wardrobe-pair a{display:grid;gap:6px;padding:8px;background:#24353b;min-width:0}
 .wardrobe-pair img{height:260px;max-width:100%;width:100%;object-fit:contain;object-position:center bottom}
-</style></head><body><header><div class="eyebrow">Aliens Tantalus Frontier / River of Pain</div><h1>Fleuve de la Douleur<br>Bible de production détaillée</h1><p class="intro">Personnages, lieux, armes, props, véhicules, vaisseaux, terrains et mondes. Chaque fiche relie contenu existant, références et éléments à produire.</p><div id="stats" class="stats"></div><p class="small">Révision ${escape(bible.revision)}. Les images présentes ne certifient pas une fidélité 1:1. Les dimensions du modèle sont des choix du projet. Les métadonnées non relues restent signalées comme inconnues.</p><p><a href="BIBLE_FLEUVE_DOULEUR.md">Version Markdown</a> · <a href="BIBLE_FLEUVE_DOULEUR.json">Données JSON</a> · <a href="../GALLERY.html">Galerie PNG</a></p></header><main><section><h2>Continuité et périmètre</h2><div id="timeline"></div><details class="details"><summary>Raccordements et exclusions</summary><div id="rules"></div></details></section><section><div class="controls"><label><span>Recherche dans les fiches</span><input id="search" type="search" placeholder="Nom, salle, manque…"></label><label><span>Domaine</span><select id="category"><option value="">Tous les domaines</option></select></label><label><span>État des images</span><select id="coverage"><option value="">Toutes les fiches</option><option value="missing">Sans sprite en jeu</option><option value="png">Avec sprite en jeu</option><option value="planes">Fond peint en jeu</option><option value="wardrobe">Comparer les tenues</option><option value="walk">Cycle de marche</option><option value="portraits">Portrait au menu</option><option value="costumes">Tenue sur mannequin</option><option value="reused">Référence Aliens 1986 V115</option><option value="mounts">Décor repositionné</option><option value="production">Avec illustration de production</option><option value="production-subject">Sujet illustré en production</option><option value="dedicated-missing">Sans image du sujet</option><option value="none">Sans aucune image</option><option value="absent">Absent du parcours</option></select></label></div><p id="count" class="count" aria-live="polite"></p><div id="records"></div><div class="page-controls"><button id="prev">Précédent</button><span id="page"></span><button id="next">Suivant</button></div></section><section><h2>Sources et limites d’usage</h2><div id="sources" class="sources"></div></section></main><footer class="small">Document de production. Les archives historiques et sauvegardes restent conservées. Une fiche manquante n’est pas déclarée jouable.</footer><script id="bible-data" type="application/json">${encoded}</script><script>
+.motion{background:#0e1b21;border:1px solid var(--line);border-radius:8px;padding:14px;margin:18px 0}
+.motion summary{cursor:pointer;font-weight:650;color:var(--accent)}
+.motion-body{display:grid;grid-template-columns:minmax(200px,315px) 1fr;align-items:center;gap:18px;margin-top:16px}
+.motion-stage{position:relative;aspect-ratio:1;width:100%;overflow:hidden;background:#24353b;border:1px solid #46616a;border-radius:6px}
+.motion-stage:before{position:absolute;content:'';top:91%;left:0;right:0;border-top:1px solid #93b7aa80}
+.motion-stage.mirrored{transform:scaleX(-1)}
+.motion-stage img{position:absolute;height:auto;max-width:none;border:none;background:none;padding:0}
+.motion-stage img[hidden]{display:none}
+.motion-controls{display:grid;gap:12px;min-width:0;justify-items:start}
+.motion-controls label,.motion-controls select{max-width:100%;min-width:0}
+.motion-controls select{display:block;margin-top:6px}
+.motion-buttons{display:flex;flex-wrap:wrap;gap:8px}
+.motion-buttons [aria-pressed=true]{background:var(--accent);color:#0e1b21}
+.motion-controls small{color:var(--muted)}
+@media(max-width:760px){.motion-body{grid-template-columns:minmax(0,1fr)}.motion-stage{max-width:300px;margin:auto}}
+</style></head><body><header><div class="eyebrow">Aliens Tantalus Frontier / River of Pain</div><h1>Fleuve de la Douleur<br>Bible de production détaillée</h1><p class="intro">Personnages, lieux, armes, props, véhicules, vaisseaux, terrains et mondes. Chaque fiche relie contenu existant, références et éléments à produire.</p><div id="stats" class="stats"></div><p class="small">Révision ${escape(bible.revision)}. Les images présentes ne certifient pas une fidélité 1:1. Les dimensions du modèle sont des choix du projet. Les métadonnées non relues restent signalées comme inconnues.</p><p><a href="BIBLE_FLEUVE_DOULEUR.md">Version Markdown</a> · <a href="BIBLE_FLEUVE_DOULEUR.json">Données JSON</a> · <a href="../GALLERY.html">Galerie PNG</a></p></header><main><section><h2>Continuité et périmètre</h2><div id="timeline"></div><details class="details"><summary>Raccordements et exclusions</summary><div id="rules"></div></details></section><section><div class="controls"><label><span>Recherche dans les fiches</span><input id="search" type="search" placeholder="Nom, salle, manque…"></label><label><span>Domaine</span><select id="category"><option value="">Tous les domaines</option></select></label><label><span>État des images</span><select id="coverage"><option value="">Toutes les fiches</option><option value="missing">Sans sprite en jeu</option><option value="png">Avec sprite en jeu</option><option value="planes">Fond peint en jeu</option><option value="sneak">Marche accroupie</option><option value="wardrobe">Comparer les tenues</option><option value="walk">Cycle de marche</option><option value="portraits">Portrait au menu</option><option value="costumes">Tenue sur mannequin</option><option value="reused">Référence Aliens 1986 V115</option><option value="mounts">Décor repositionné</option><option value="production">Avec illustration de production</option><option value="production-subject">Sujet illustré en production</option><option value="dedicated-missing">Sans image du sujet</option><option value="none">Sans aucune image</option><option value="absent">Absent du parcours</option></select></label></div><p id="count" class="count" aria-live="polite"></p><div id="records"></div><div class="page-controls"><button id="prev">Précédent</button><span id="page"></span><button id="next">Suivant</button></div></section><section><h2>Sources et limites d’usage</h2><div id="sources" class="sources"></div></section></main><footer class="small">Document de production. Les archives historiques et sauvegardes restent conservées. Une fiche manquante n’est pas déclarée jouable.</footer><script id="bible-data" type="application/json">${encoded}</script><script>
 const bible=JSON.parse(document.getElementById('bible-data').textContent);const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);const sourceById=Object.fromEntries(bible.sources.map(s=>[s.id,s]));const roomNames=Object.fromEntries(bible.records.filter(r=>r.category==='lieux').map(r=>[r.nativeId,r.name]));const search=document.getElementById('search'),cat=document.getElementById('category'),coverage=document.getElementById('coverage');let page=0;const pageSize=20;let filtered=[];
 document.getElementById('stats').innerHTML=[['Fiches',bible.summary.records],['Sprites en jeu',bible.summary.pngFiles],['Lieux avec fond peint',bible.summary.paintedRooms],['Illustrations de production',bible.summary.productionPngFiles],['Marches en quatre poses',bible.summary.walkCycles],['Marches accroupies',bible.summary.crouchWalkCycles],['Portraits au menu',bible.summary.portraitSubjects],['Tenues sur mannequin',bible.summary.costumeStudies],['Références V115',bible.summary.reusedStudies],['Salles',bible.summary.rooms],['Connexions',bible.summary.undirectedLinks],['Placements de props',bible.summary.propPlacements],['Fiches sans image du sujet',bible.summary.recordsWithoutDedicatedPng],['Fiches sans aucune image',bible.summary.recordsWithoutAnyPng]].map(([l,v])=>'<div class="stat"><strong>'+v+'</strong><span>'+esc(l)+'</span></div>').join('');Object.entries(bible.categories).forEach(([id,label])=>cat.add(new Option(label+' ('+bible.summary.byCategory[id]+')',id)));document.getElementById('timeline').innerHTML=bible.chronology.map(r=>'<p><strong>'+esc(r.date)+'</strong> — '+esc(r.description)+'</p>').join('');document.getElementById('rules').innerHTML='<ul>'+bible.spatialAudit.constraints.concat(bible.exclusions).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>';document.getElementById('sources').innerHTML=bible.sources.map(s=>'<article class="source"><strong>'+esc(s.id+' — '+s.title)+'</strong><p>'+esc(s.use)+'</p><a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.url)+'</a><p class="small">'+esc(s.type)+'</p></article>').join('');
 function referencesHtml(ids){return ids.map(id=>'<a href="'+esc(sourceById[id].url)+'" target="_blank" rel="noopener">'+esc(id)+'</a>').join(', ')||'Données du projet ; référence externe précise non établie.';}
 function productionHtml(r){const plane=r.runtimePlane?'<p><strong>Fond peint en jeu</strong> · <a href="../planes/'+esc(r.runtimePlane.room)+'.png">Voir le décor</a> · Le fond suit la caméra derrière les personnages et les accès.</p>':'';const portrait=r.menuPortrait?'<p><strong>Visages du récit</strong> · <a href="../portraits/'+esc(r.menuPortrait.key)+'.png">Voir la planche du menu</a> · Le portrait est consultable dans le menu du jeu.</p>':'';return plane+portrait+r.productionAssets.map(a=>'<section class="production" data-production-asset="'+esc(a.id)+'"><h4>Illustration de production — '+esc(a.title)+'</h4>'+(a.panelLocation?'<p><strong>Emplacement sur la planche</strong> · '+esc(a.panelLocation)+'.</p>':'')+'<div class="production-grid"><figure><a href="'+esc(a.viewerFile)+'"><img loading="lazy" decoding="async" src="'+esc(a.viewerFile)+'" width="'+a.pixels.width+'" height="'+a.pixels.height+'" alt="'+esc(a.title)+'"></a><figcaption>'+esc(a.id)+' · '+a.pixels.width+' × '+a.pixels.height+' · '+a.bytes+' octets<br>'+(a.kind==='costume_study'?'Tenue sur mannequin anonyme':a.generation.reusedOn?'Référence du projet Aliens 1986 V115':a.relation==='subject'?'Sujet principal de la fiche':'Contexte visuel associé')+'</figcaption></figure><div><p><strong>Sources.</strong> '+referencesHtml(a.sourceIds)+'</p><ul>'+a.sourceClaims.map(c=>'<li>'+esc(c.claim)+' ('+esc(c.sourceId)+')</li>').join('')+'</ul><p><strong>Interprétations.</strong></p><ul>'+a.interpretations.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul><p><strong>Chronologie.</strong> '+esc(a.chronology)+'</p><p class="small">Revue visuelle : '+esc(a.validation.visual)+' ; fidélité 1:1 : '+esc(a.validation.fidelity1to1)+'. Étude documentaire. Les copies utilisées en jeu sont signalées dans la fiche.</p>'+a.validation.notes.map(t=>'<p class="small">'+esc(t)+'</p>').join('')+'</div></div><details class="details"><summary>Fichier, échelle et provenance de génération</summary><pre>'+esc(JSON.stringify({sha256:a.sha256,pixels:a.pixels,bytes:a.bytes,scale:a.scale,generation:a.generation,validation:a.validation},null,2))+'</pre></details></section>').join('');}
+function motions(r){
+ const rows=[];
+ if(r.walkCycle)rows.push({title:r.walkCycle.stairsOnly?'Escaliers':'Marche',...r.walkCycle});
+ if(r.lateWalkCycle)rows.push({title:'Marche après la chute',...r.lateWalkCycle});
+ for(const c of r.crouchWalkCycles||[])rows.push({title:c.wardrobe==='late'?'Marche basse après la chute':'Marche basse',...c});
+ return rows;
+}
+function motionHtml(r){
+ const rows=motions(r);
+ if(!rows.length)return '';
+ const options=rows.map((c,i)=>'<option value="'+i+'">'+esc(c.title)+'</option>').join('');
+ return '<details class="motion" data-actor="'+esc(r.id)+'"><summary>Revoir le mouvement · '+rows.length+' séquence'+(rows.length>1?'s':'')+'</summary>'
+  +'<div class="motion-body"><div class="motion-stage"></div><div class="motion-controls">'
+  +'<label>Déplacement<select>'+options+'</select></label><div class="motion-buttons">'
+  +'<button type="button" data-cycle="play">Lire</button><button type="button" data-cycle="step">Pose suivante</button>'
+  +'<button type="button" data-cycle="mirror" aria-pressed="false">Miroir</button></div>'
+  +'<a class="motion-file"></a><small>Le trait indique le sol. La lecture avance à cadence fixe pour examiner les appuis. En jeu, la cadence dépend du déplacement.</small>'
+  +'</div></div></details>';
+}
+let stopPlayback=null;
+function bindMotion(section){
+ const record=bible.records.find(r=>r.id===section.dataset.actor);
+ const rows=motions(record),menu=section.querySelector('select'),stage=section.querySelector('.motion-stage');
+ const file=section.querySelector('.motion-file'),button=key=>section.querySelector('[data-cycle="'+key+'"]');
+ let timer=null,index=0,frames=[];
+ function stop(){
+  clearInterval(timer);timer=null;button('play').textContent='Lire';
+  if(stopPlayback===stop)stopPlayback=null;
+ }
+ function show(i){
+  index=i%frames.length;
+  for(const [n,img] of Array.from(stage.children).entries())img.hidden=n!==index;
+  file.textContent='Pose '+(index+1)+' sur '+frames.length+' · PNG';
+  file.href=stage.children[index].src;
+ }
+ function load(){
+  stop();
+  frames=rows[menu.selectedIndex].frames.map(id=>record.assets.find(a=>a.id===id));
+  const unit=a=>a.displayHeight/a.alphaBounds.h;
+  const span=Math.max(...frames.map(a=>Math.max(a.anchor.x-a.alphaBounds.x,
+   a.alphaBounds.x+a.alphaBounds.w-a.anchor.x)*unit(a)));
+  const scale=Math.min(82/Math.max(...frames.map(a=>a.displayHeight)),45/span);
+  stage.replaceChildren(...frames.map((a,n)=>{
+   const img=new Image(),percent=unit(a)*scale;
+   img.src='../'+a.file.split('/visual-v1/')[1];
+   img.alt=record.name+' · '+rows[menu.selectedIndex].title+' · '+(n+1);
+   if(a.pixels)img.style.width=(a.pixels.width*percent)+'%';
+   else img.onload=()=>{img.style.width=(img.naturalWidth*percent)+'%'};
+   img.style.left=(50-a.anchor.x*percent)+'%';
+   img.style.top=(91-a.anchor.y*percent)+'%';
+   return img;
+  }));
+  show(0);
+ }
+ section.ontoggle=()=>{if(!section.open)stop();else if(!frames.length)load()};
+ menu.onchange=load;
+ button('step').onclick=()=>{if(!frames.length)load();stop();show(index+1)};
+ button('mirror').onclick=()=>button('mirror').setAttribute('aria-pressed',String(stage.classList.toggle('mirrored')));
+ button('play').onclick=()=>{
+  if(!frames.length)load();
+  if(timer!==null){stop();return}
+  if(stopPlayback)stopPlayback();
+  stopPlayback=stop;
+  button('play').textContent='Pause';
+  timer=setInterval(()=>show(index+1),240);
+ };
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&stopPlayback)stopPlayback()});
 function wardrobeHtml(r){
  if(!r.wardrobeComparison?.length)return '';
  const options=r.wardrobeComparison.map((pair,i)=>'<option value="'+i+'">'+esc(pair.label)+'</option>').join('');
@@ -470,13 +558,13 @@ document.getElementById('records').addEventListener('change',event=>{
  const section=event.target.closest('.wardrobe');
  if(section)showWardrobe(section);
 });
-function recordHtml(r){const refs=referencesHtml(r.sourceIds);const images=r.assets.map(a=>'<figure><a href="../'+esc(a.file.split('/visual-v1/')[1])+'"><img loading="lazy" src="../'+esc(a.file.split('/visual-v1/')[1])+'" alt="'+esc(r.name+' — '+a.pose)+'"></a><figcaption>'+esc(a.id)+'<br>'+(a.pixels?a.pixels.width+' × '+a.pixels.height:'Dimensions globales non relues')+' ; '+esc(a.pose)+'<br>Ancre '+a.anchor.x+' / '+a.anchor.y+'</figcaption></figure>').join('');const attempts=r.generationAttempts?.length?'<div class="attempts"><p><strong>Tentatives sans nouvelle livraison</strong></p><ul>'+r.generationAttempts.map(a=>'<li>'+esc(a.date+' — '+a.note)+'</li>').join('')+'</ul></div>':'';return '<article class="card" id="'+esc(r.id)+'"><div class="record-header"><div><h3>'+esc(r.name)+'</h3><div class="id">'+esc(r.id)+'</div></div><span class="category">'+esc(bible.categories[r.category])+'</span></div><div class="status"><span>PNG runtime : '+esc(r.status.generation)+'</span><span>Production : '+esc(r.productionStatus.generation)+'</span><span>Intégration : '+esc(r.status.integration)+'</span><span>Visuel : '+esc(r.status.visualValidation)+'</span></div><div class="'+(images?'content-grid':'')+'"><div><p>'+esc(r.description)+'</p><p><strong>Apparence.</strong> '+esc(r.appearance)+'</p><p><strong>Jeu.</strong> '+esc(r.gameplay)+'</p><p><strong>Chronologie.</strong> '+esc(r.chronology)+'</p><p><strong>Localisation.</strong> '+esc(r.locations.map(id=>roomNames[id]||id).join(' ; ')||'Hors parcours ou scène à préciser.')+'</p><p class="references">Provenance : '+esc(r.provenance)+'<br>Sources : '+refs+'</p></div>'+(images?'<div class="images">'+images+'</div>':'')+'</div>'+wardrobeHtml(r)+productionHtml(r)+attempts+'<div class="missing"><h4>À compléter</h4><ul>'+r.missing.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div><details class="details"><summary>Dimensions, placements et connexions</summary><pre>'+esc(JSON.stringify({dimensions:r.dimensions,placement:r.placement},null,2))+'</pre></details><details class="details"><summary>Critères de validation et provenance des images</summary><ul>'+r.acceptance.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul><pre>'+esc(JSON.stringify({status:r.status,assets:r.assets,productionStatus:r.productionStatus,productionAssets:r.productionAssets,generationAttempts:r.generationAttempts},null,2))+'</pre></details></article>';}
-function coverageMatches(r){switch(coverage.value){case 'missing':return !r.assets.length;case 'png':return r.assets.length>0;case 'planes':return !!r.runtimePlane;case 'wardrobe':return !!r.wardrobeComparison?.length;case 'walk':return !!r.walkCycle;case 'portraits':return !!r.menuPortrait;case 'costumes':return r.productionAssets.some(a=>a.kind==='costume_study');case 'reused':return r.productionAssets.some(a=>a.generation.reusedOn);case 'mounts':return !!r.placement?.decorativeMounts;case 'production':return r.productionAssets.length>0;case 'production-subject':return r.productionAssets.some(a=>a.relation==='subject');case 'dedicated-missing':return !r.assets.length&&!r.productionAssets.some(a=>a.relation==='subject');case 'none':return !r.assets.length&&!r.productionAssets.length;case 'absent':return r.status.integration==='absent';default:return true;}}
-function render(reset){if(reset)page=0;const q=search.value.trim().toLocaleLowerCase('fr');
+function recordHtml(r){const refs=referencesHtml(r.sourceIds);const images=r.assets.map(a=>'<figure><a href="../'+esc(a.file.split('/visual-v1/')[1])+'"><img loading="lazy" src="../'+esc(a.file.split('/visual-v1/')[1])+'" alt="'+esc(r.name+' — '+a.pose)+'"></a><figcaption>'+esc(a.id)+'<br>'+(a.pixels?a.pixels.width+' × '+a.pixels.height:'Dimensions globales non relues')+' ; '+esc(a.pose)+'<br>Ancre '+a.anchor.x+' / '+a.anchor.y+'</figcaption></figure>').join('');const attempts=r.generationAttempts?.length?'<div class="attempts"><p><strong>Tentatives sans nouvelle livraison</strong></p><ul>'+r.generationAttempts.map(a=>'<li>'+esc(a.date+' — '+a.note)+'</li>').join('')+'</ul></div>':'';return '<article class="card" id="'+esc(r.id)+'"><div class="record-header"><div><h3>'+esc(r.name)+'</h3><div class="id">'+esc(r.id)+'</div></div><span class="category">'+esc(bible.categories[r.category])+'</span></div><div class="status"><span>PNG runtime : '+esc(r.status.generation)+'</span><span>Production : '+esc(r.productionStatus.generation)+'</span><span>Intégration : '+esc(r.status.integration)+'</span><span>Visuel : '+esc(r.status.visualValidation)+'</span></div><div class="'+(images?'content-grid':'')+'"><div><p>'+esc(r.description)+'</p><p><strong>Apparence.</strong> '+esc(r.appearance)+'</p><p><strong>Jeu.</strong> '+esc(r.gameplay)+'</p><p><strong>Chronologie.</strong> '+esc(r.chronology)+'</p><p><strong>Localisation.</strong> '+esc(r.locations.map(id=>roomNames[id]||id).join(' ; ')||'Hors parcours ou scène à préciser.')+'</p><p class="references">Provenance : '+esc(r.provenance)+'<br>Sources : '+refs+'</p></div>'+(images?'<div class="images">'+images+'</div>':'')+'</div>'+motionHtml(r)+wardrobeHtml(r)+productionHtml(r)+attempts+'<div class="missing"><h4>À compléter</h4><ul>'+r.missing.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div><details class="details"><summary>Dimensions, placements et connexions</summary><pre>'+esc(JSON.stringify({dimensions:r.dimensions,placement:r.placement},null,2))+'</pre></details><details class="details"><summary>Critères de validation et provenance des images</summary><ul>'+r.acceptance.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul><pre>'+esc(JSON.stringify({status:r.status,assets:r.assets,productionStatus:r.productionStatus,productionAssets:r.productionAssets,generationAttempts:r.generationAttempts},null,2))+'</pre></details></article>';}
+function coverageMatches(r){switch(coverage.value){case 'missing':return !r.assets.length;case 'png':return r.assets.length>0;case 'planes':return !!r.runtimePlane;case 'sneak':return !!r.crouchWalkCycles?.length;case 'wardrobe':return !!r.wardrobeComparison?.length;case 'walk':return !!r.walkCycle;case 'portraits':return !!r.menuPortrait;case 'costumes':return r.productionAssets.some(a=>a.kind==='costume_study');case 'reused':return r.productionAssets.some(a=>a.generation.reusedOn);case 'mounts':return !!r.placement?.decorativeMounts;case 'production':return r.productionAssets.length>0;case 'production-subject':return r.productionAssets.some(a=>a.relation==='subject');case 'dedicated-missing':return !r.assets.length&&!r.productionAssets.some(a=>a.relation==='subject');case 'none':return !r.assets.length&&!r.productionAssets.length;case 'absent':return r.status.integration==='absent';default:return true;}}
+function render(reset){if(stopPlayback)stopPlayback();if(reset)page=0;const q=search.value.trim().toLocaleLowerCase('fr');
  const exact=bible.records.find(r=>r.id===q||r.name.toLocaleLowerCase('fr')===q);
  filtered=bible.records.filter(r=>(!cat.value||r.category===cat.value)&&coverageMatches(r)
   &&(!q||(exact?r.id===exact.id:JSON.stringify(r).toLocaleLowerCase('fr').includes(q))));
- const pages=Math.max(1,Math.ceil(filtered.length/pageSize));page=Math.min(page,pages-1);document.getElementById('records').innerHTML=filtered.slice(page*pageSize,(page+1)*pageSize).map(recordHtml).join('')||'<p>Aucune fiche ne correspond à ces filtres.</p>';document.querySelectorAll('.wardrobe').forEach(showWardrobe);document.getElementById('count').textContent=filtered.length+' fiche(s) sur '+bible.summary.records;document.getElementById('page').textContent='Page '+(page+1)+' / '+pages;document.getElementById('prev').disabled=page===0;document.getElementById('next').disabled=page>=pages-1;}
+ const pages=Math.max(1,Math.ceil(filtered.length/pageSize));page=Math.min(page,pages-1);document.getElementById('records').innerHTML=filtered.slice(page*pageSize,(page+1)*pageSize).map(recordHtml).join('')||'<p>Aucune fiche ne correspond à ces filtres.</p>';document.querySelectorAll('.motion').forEach(bindMotion);document.querySelectorAll('.wardrobe').forEach(showWardrobe);document.getElementById('count').textContent=filtered.length+' fiche(s) sur '+bible.summary.records;document.getElementById('page').textContent='Page '+(page+1)+' / '+pages;document.getElementById('prev').disabled=page===0;document.getElementById('next').disabled=page>=pages-1;}
 search.addEventListener('input',()=>render(true));cat.addEventListener('change',()=>render(true));coverage.addEventListener('change',()=>render(true));document.getElementById('prev').onclick=()=>{page--;render(false)};document.getElementById('next').onclick=()=>{page++;render(false)};render(true);
 </script></body></html>`;
  return {bible,json:JSON.stringify(bible,null,2)+'\n',markdown:md.join('\n'),html};

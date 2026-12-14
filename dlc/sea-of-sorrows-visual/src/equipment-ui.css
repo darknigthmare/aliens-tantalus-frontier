@@ -99,3 +99,12 @@
 .sos-assembly [data-assembled=true]{color:#8fe0ba}
 @media(max-width:540px){.sos-hazard{align-items:start;flex-direction:column;gap:6px}.sos-hazard .sos-equipment-image{width:70px;height:48px}}
 .sos-hazard .sos-equipment-image img,.sos-chassis .sos-equipment-image img{height:100%;min-width:0;min-height:0}
+.sos-machine{display:flex;align-items:center;gap:18px;border-left:3px solid #e1b970;margin:12px 0;padding:12px;background:#122322}
+.sos-machine-images{display:flex;gap:8px;flex:none}
+.sos-machine-images>div{display:grid;width:94px;gap:4px;color:#cbdad6;font-size:.85em;text-align:center}
+.sos-machine .sos-equipment-image{width:90px;height:74px;flex:none}
+.sos-machine .sos-equipment-image img{height:100%;min-width:0;min-height:0;object-fit:contain}
+.sos-machine p,.sos-machine h4{margin:6px 0}
+.sos-machine button[aria-pressed=true]{border-color:#efc374;color:#efc374}
+.sos-survey summary{padding:10px 0;cursor:pointer;color:#e1b970}
+@media(max-width:610px){.sos-machine{flex-direction:column;align-items:start;gap:6px}.sos-machine-images{flex-wrap:wrap}}

@@ -2513,6 +2513,86 @@
       "height": 887,
       "sourcePixelsModifiedAfterGeneration": false,
       "path": "modules/alien-earth/v12/assets/raster-v12/vehicle-launch.png"
+    },
+    {
+      "id": "wendy-walk-left",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Adapt the supplied project's adult woman game sprite into a precise production side-scrolling game animation sprite sheet. ALL FOUR poses face and move to the LEFT edge of this image. True LEFT-facing 90 degree side profile in all four poses. Same illustrated dark short bob with fringe, face, grey hooded rescue jumpsuit with flap pockets, heavy black utility belt with little brown plush pony hanging from front-left of belt, grey boots. Both hands empty. Reproduce this supplied sprite's detailed lighting, colors, proportions and material textures. Exactly FOUR equal-height full-body sprites of her in a 2 by 2 arrangement on a clear transparent alpha background. Portrait format 2:3. One centered person per quadrant with a completely empty vertical column and horizontal row between them. Every head and boot fully visible from top to toe, equal physical scale throughout. No floor, shadows on ground, lines, labels or other elements. The four poses must differ clearly like a professional animator's keyframe breakdown. A natural upright walking cycle with straight back and relaxed opposing arm swing. Top left: near-side leg far forward, its heel meeting the ground, far-side leg extended behind. Top right: near-side leg vertical and planted flat as the other leg passes with its knee flexed and foot almost at the supporting ankle. Bottom left: far-side leg leading with a long step forward now, near-side leg extended behind and the near arm swung forward. Bottom right: far-side leg planted vertically; near knee bending, near foot passing in front of the planted leg. No running. Keep all four faces pointing to the LEFT edge.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Wendy en tenue de secours dans le chapitre 3. Marche vers la gauche en quatre poses.",
+      "refs": [
+        "earth-pass17-wendy-idle"
+      ],
+      "referenceRole": "Interprétation des appuis, du visage, des accessoires et de la cadence à partir de la pose fixe du dépôt.",
+      "sha256": "63e0152f42c05e67c9147c86320c4ea6086d65296117cd48bacfa325f2215eda",
+      "bytes": 1916286,
+      "width": 1024,
+      "height": 1536,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/wendy-walk-left.png"
+    },
+    {
+      "id": "wendy-walk-right",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Adapt the supplied project's adult woman game sprite into a precise production side-scrolling game animation sprite sheet. ALL FOUR poses face and move to the RIGHT edge of this image. True RIGHT-facing 90 degree side profile in all four poses. Same illustrated dark short bob with fringe, face, grey hooded rescue jumpsuit with flap pockets, heavy black utility belt with little brown plush pony hanging from front-left of belt, grey boots. Both hands empty. Reproduce this supplied sprite's detailed lighting, colors, proportions and material textures. Exactly FOUR equal-height full-body sprites of her in a 2 by 2 arrangement on a clear transparent alpha background. Portrait format 2:3. One centered person per quadrant with a completely empty vertical column and horizontal row between them. Every head and boot fully visible from top to toe, equal physical scale throughout. No floor, shadows on ground, lines, labels or other elements. The four poses must differ clearly like a professional animator's keyframe breakdown. A natural upright walking cycle with straight back and relaxed opposing arm swing. Top left: near-side leg far forward, its heel meeting the ground, far-side leg extended behind. Top right: near-side leg vertical and planted flat as the other leg passes with its knee flexed and foot almost at the supporting ankle. Bottom left: far-side leg leading with a long step forward now, near-side leg extended behind and the near arm swung forward. Bottom right: far-side leg planted vertically; near knee bending, near foot passing in front of the planted leg. No running. Keep all four faces pointing to the RIGHT edge.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Wendy en tenue de secours dans le chapitre 3. Marche vers la droite en quatre poses.",
+      "refs": [
+        "earth-pass17-wendy-idle"
+      ],
+      "referenceRole": "Interprétation des appuis, du visage, des accessoires et de la cadence à partir de la pose fixe du dépôt.",
+      "sha256": "fc2e82774e247522bc835dcbf44cb78d627ed8fc135b7c6342e6a92cfabad32b",
+      "bytes": 1955765,
+      "width": 1024,
+      "height": 1536,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/wendy-walk-right.png"
+    },
+    {
+      "id": "wendy-run-left",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Adapt the supplied project's adult woman game sprite into a precise production side-scrolling game animation sprite sheet. ALL FOUR poses face and move to the LEFT edge of this image. True LEFT-facing 90 degree side profile in all four poses. Same illustrated dark short bob with fringe, face, grey hooded rescue jumpsuit with flap pockets, heavy black utility belt with little brown plush pony hanging from front-left of belt, grey boots. Both hands empty. Reproduce this supplied sprite's detailed lighting, colors, proportions and material textures. Exactly FOUR equal-height full-body sprites of her in a 2 by 2 arrangement on a clear transparent alpha background. Portrait format 2:3. One centered person per quadrant with a completely empty vertical column and horizontal row between them. Every head and boot fully visible from top to toe, equal physical scale throughout. No floor, shadows on ground, lines, labels or other elements. The four poses must differ clearly like a professional animator's keyframe breakdown. Fast athletic sprint, body leaning forward, both elbows sharply bent at right angles with strong opposing arm swing. Top left: long airborne split stride, near knee high and lifted toward LEFT, rear foot kicked up behind. Top right: near foot under hips and planted, near knee bent compressing under weight, back foot very high under buttocks. Bottom left: opposite airborne split stride with far leg extended forward, near leg kicking back, near forearm forward. Bottom right: far foot planted, near knee passes underneath with heel high up behind, arms crossing torso. Clear air gaps and bent elbows. No walking. Keep all four faces pointing to the LEFT edge.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Wendy en tenue de secours dans le chapitre 3. Course vers la gauche en quatre poses.",
+      "refs": [
+        "earth-pass17-wendy-idle"
+      ],
+      "referenceRole": "Interprétation des appuis, du visage, des accessoires et de la cadence à partir de la pose fixe du dépôt.",
+      "sha256": "3f52f3a4c98617afbc935978881c48d51d04cd4530a1ea93ae865b0325b0436f",
+      "bytes": 2021996,
+      "width": 1024,
+      "height": 1536,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/wendy-run-left.png"
+    },
+    {
+      "id": "wendy-run-right",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Adapt the supplied project's adult woman game sprite into a precise production side-scrolling game animation sprite sheet. ALL FOUR poses face and move to the RIGHT edge of this image. True RIGHT-facing 90 degree side profile in all four poses. Same illustrated dark short bob with fringe, face, grey hooded rescue jumpsuit with flap pockets, heavy black utility belt with little brown plush pony hanging from front-left of belt, grey boots. Both hands empty. Reproduce this supplied sprite's detailed lighting, colors, proportions and material textures. Exactly FOUR equal-height full-body sprites of her in a 2 by 2 arrangement on a clear transparent alpha background. Portrait format 2:3. One centered person per quadrant with a completely empty vertical column and horizontal row between them. Every head and boot fully visible from top to toe, equal physical scale throughout. No floor, shadows on ground, lines, labels or other elements. The four poses must differ clearly like a professional animator's keyframe breakdown. Fast athletic sprint, body leaning forward, both elbows sharply bent at right angles with strong opposing arm swing. Top left: long airborne split stride, near knee high and lifted toward RIGHT, rear foot kicked up behind. Top right: near foot under hips and planted, near knee bent compressing under weight, back foot very high under buttocks. Bottom left: opposite airborne split stride with far leg extended forward, near leg kicking back, near forearm forward. Bottom right: far foot planted, near knee passes underneath with heel high up behind, arms crossing torso. Clear air gaps and bent elbows. No walking. Keep all four faces pointing to the RIGHT edge.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Wendy en tenue de secours dans le chapitre 3. Course vers la droite en quatre poses.",
+      "refs": [
+        "earth-pass17-wendy-idle"
+      ],
+      "referenceRole": "Interprétation des appuis, du visage, des accessoires et de la cadence à partir de la pose fixe du dépôt.",
+      "sha256": "f913604bd80f02fb9da5b9a7e879ccd9150a3aab001e6efb6aaa2705aba3ae1a",
+      "bytes": 2021045,
+      "width": 1024,
+      "height": 1536,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/wendy-run-right.png"
     }
   ],
   "pass8CandidatePolicy": "Two earlier orchid outputs and seven stopped Daniels phase outputs stay outside production; no image duplication counted as a new original. Transparent-corner RGB on tool previews is not proof of opaque haze; real Canvas alpha is measured separately."

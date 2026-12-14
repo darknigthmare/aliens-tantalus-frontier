@@ -5,7 +5,7 @@
 root.SoSArtPack = {
   "version": 1,
   "coordinateSpace": "source-image-pixels",
-  "spriteCount": 218,
+  "spriteCount": 226,
   "assets": {
     "characters": {
       "adams": {
@@ -2123,6 +2123,274 @@ root.SoSArtPack = {
           "s37",
           "s38"
         ]
+      },
+      "drill-rotor": {
+        "src": "sprites/decor/drill-rotor.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          50,
+          48,
+          1145,
+          1168
+        ],
+        "pivot": [
+          622.5,
+          632.0
+        ],
+        "worldHeight": 38.708389,
+        "facing": "none",
+        "label": "Volant du carottier",
+        "sceneScope": [
+          "s02"
+        ],
+        "hostCenter": [
+          861,
+          1065
+        ],
+        "hostSize": [
+          1024,
+          1536
+        ],
+        "axisRatio": 0.82,
+        "turns": 2,
+        "operations": {
+          "s02": "o01-01"
+        }
+      },
+      "reel-rotor": {
+        "src": "sprites/decor/reel-rotor.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          48,
+          38,
+          1155,
+          1189
+        ],
+        "pivot": [
+          625.5,
+          632.5
+        ],
+        "worldHeight": 16.91358,
+        "facing": "none",
+        "label": "Moyeu du dévidoir",
+        "sceneScope": [
+          "s02"
+        ],
+        "hostCenter": [
+          493,
+          427
+        ],
+        "hostSize": [
+          1536,
+          1024
+        ],
+        "axisRatio": 0.9,
+        "turns": -3,
+        "operations": {
+          "s02": "o01-01"
+        }
+      },
+      "hoist-drive-rotor": {
+        "src": "sprites/decor/hoist-drive-rotor.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          42,
+          36,
+          1164,
+          1193
+        ],
+        "pivot": [
+          624.0,
+          632.5
+        ],
+        "worldHeight": 68.343313,
+        "facing": "none",
+        "label": "Transmission de la cage",
+        "sceneScope": [
+          "s14"
+        ],
+        "hostCenter": [
+          921,
+          676
+        ],
+        "hostSize": [
+          1536,
+          1024
+        ],
+        "axisRatio": 0.93,
+        "turns": 3,
+        "operations": {
+          "s14": "o05-03"
+        }
+      },
+      "winch-rotor": {
+        "src": "sprites/decor/winch-rotor.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          46,
+          32,
+          1159,
+          1197
+        ],
+        "pivot": [
+          625.5,
+          630.5
+        ],
+        "worldHeight": 113.548387,
+        "facing": "none",
+        "label": "Flasque du treuil",
+        "sceneScope": [
+          "s14",
+          "s35"
+        ],
+        "hostCenter": [
+          701,
+          620
+        ],
+        "hostSize": [
+          1536,
+          1024
+        ],
+        "axisRatio": 0.49,
+        "turns": -2,
+        "operations": {
+          "s14": "o05-03",
+          "s35": "o15-01"
+        }
+      },
+      "generator-rotor": {
+        "src": "sprites/decor/generator-rotor.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          30,
+          24,
+          1185,
+          1206
+        ],
+        "pivot": [
+          622.5,
+          627.0
+        ],
+        "worldHeight": 88.219488,
+        "facing": "none",
+        "label": "Volant de la génératrice",
+        "sceneScope": [
+          "s18",
+          "s42"
+        ],
+        "hostCenter": [
+          354,
+          651
+        ],
+        "hostSize": [
+          1536,
+          1024
+        ],
+        "axisRatio": 0.968,
+        "turns": 3,
+        "operations": {
+          "s18": "o06-02",
+          "s42": "device-pumps"
+        }
+      },
+      "pump-rotor": {
+        "src": "sprites/decor/pump-rotor.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          49,
+          47,
+          1146,
+          1167
+        ],
+        "pivot": [
+          622.0,
+          630.5
+        ],
+        "worldHeight": 60.485686,
+        "facing": "none",
+        "label": "Roue de la pompe",
+        "sceneScope": [
+          "s18",
+          "s42"
+        ],
+        "hostCenter": [
+          576,
+          640
+        ],
+        "hostSize": [
+          1536,
+          1024
+        ],
+        "axisRatio": 0.957,
+        "turns": -2,
+        "operations": {
+          "s18": "o06-02",
+          "s42": "device-pumps"
+        }
+      },
+      "valve-rotor": {
+        "src": "sprites/decor/valve-rotor.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          52,
+          48,
+          1136,
+          1154
+        ],
+        "pivot": [
+          620.0,
+          625.0
+        ],
+        "worldHeight": 116.488429,
+        "facing": "none",
+        "label": "Volant de purge",
+        "sceneScope": [
+          "s44"
+        ],
+        "hostCenter": [
+          936,
+          418
+        ],
+        "hostSize": [
+          1774,
+          887
+        ],
+        "axisRatio": 1,
+        "turns": 1,
+        "operations": {
+          "s44": "device-vent"
+        }
+      },
+      "survey-flag": {
+        "src": "sprites/decor/survey-flag.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          318,
+          27,
+          548,
+          1487
+        ],
+        "pivot": [
+          592.0,
+          770.5
+        ],
+        "worldHeight": 90,
+        "facing": "none",
+        "label": "Fanion jaune · variante audio",
+        "sceneScope": [
+          "s01",
+          "s02"
+        ],
+        "continuity": "audio_dirk_maggs_optional",
+        "mapNoteOnly": true
       }
     },
     "devices": {

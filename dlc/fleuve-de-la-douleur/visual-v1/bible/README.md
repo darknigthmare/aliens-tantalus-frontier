@@ -7,6 +7,14 @@
 - [Notes éditoriales](EDITORIAL_NOTES.json) : compléments sourcés et distinctions de continuité.
 - [Registre des illustrations](PRODUCTION_ASSETS.json) : images de production réservées à la bible, avec fichiers, références, interprétations et provenance de génération.
 
+## PASS17 du 14 décembre 2026 — lecture des mouvements
+
+Dans le [lecteur](BIBLE_FLEUVE_DOULEUR.html), sélectionner **Marche accroupie**, puis ouvrir **Revoir le mouvement** sur la fiche d’Anne ou de Newt. Le menu permet de choisir une marche debout ou accroupie. La lecture se lance sur demande. **Pose suivante** arrête la lecture et avance d’un dessin. **Miroir** montre la présentation gauche du jeu. Le trait horizontal indique la hauteur des appuis. Chaque dessin s’ouvre aussi en PNG.
+
+Le lecteur rassemble **huit séquences de quatre poses** avec les deux marches d’escalier de Brackett et Paris. Pour Newt, **Comparer les tenues** comporte maintenant dix paires. La cadence de la démonstration est fixe. Le moteur, lui, tient compte du déplacement.
+
+Les huit images supplémentaires portent le total à **178 sprites**. Anne reprend sa [pose basse](../assets/anne-crouch-right.png). Les deux tenues de Newt utilisent leurs dessins de pas précédents. Le [journal](../GENERATION_LOG.json) donne les sources, mesures et variantes retenues. Le nombre de fiches représentant leur sujet reste de **268 sur 279**. Les traits, l’alternance des appuis et les détails asymétriques restent à comparer. Aucune correspondance 1:1 n’est certifiée.
+
 ## PASS16 du 14 décembre 2026 — comparer les tenues de Newt
 
 Dans le [lecteur](BIBLE_FLEUVE_DOULEUR.html), choisir **Comparer les tenues** pour afficher simultanément les versions du chapitre 7 et des chapitres 15 et 16. Le sélecteur propose huit postures. Un clic sur chaque silhouette ouvre le PNG original.

@@ -1,5 +1,21 @@
 # Reprise technique et validation — Alien: Earth V12
 
+## Continuation PASS17 — 14 décembre 2026
+
+Le dossier source contient 338 fichiers. Le paquet public en admet 174, dont 30 modules JavaScript, 142 PNG, le HTML et la feuille de style. Les quatre planches de Wendy ajoutent 7 915 092 octets aux images, pour un total de 285 311 222 octets.
+
+Le fichier `alien-earth-strides-pass17.js` suit la distance du joueur entre deux instants de simulation. Les deux profils ont des repères distincts pour le bassin et les pieds. Les phases aériennes de la course gardent l’ombre au sol. Le passage marche/course conserve la phase. Un changement de salle, un saut de position ou un arrêt réinitialise le suivi. Une pause fige la pose. Ces valeurs restent dans le moteur de rendu, hors sauvegarde.
+
+Le lecteur des dossiers réutilise les mêmes cadres et décalages. La réduction des mouvements désactive les nouvelles animations automatiques, sans bloquer le feuilletage manuel. Les autres tenues, les conduits et les actions de service conservent le rendu antérieur. Une planche manquante laisse la commande du personnage au joueur.
+
+Le [relevé PASS17](PASS17_20261214.json) précise les contrôles. Depuis la racine du dépôt, lancer le serveur puis exécuter le pilote dans un second terminal. Le premier argument peut aussi être l’URL du module dans la distribution. Pour la recette générale, utiliser `--expected-raster-count 142`.
+
+```sh
+python -m http.server 8772 --bind 127.0.0.1 --directory modules/alien-earth/v12
+python -B scripts/qa-earth-strides-pass17-20261214.py http://127.0.0.1:8772 /tmp/earth-strides
+node --test --test-concurrency=1 modules/alien-earth/v12/tests/*.test.mjs
+```
+
 ## Continuation PASS16 — 14 décembre 2026
 
 ### Transferts narratifs

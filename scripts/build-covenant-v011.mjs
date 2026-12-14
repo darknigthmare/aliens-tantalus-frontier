@@ -120,9 +120,9 @@ export async function covenantManifestV011(root) {
 }
 
 function supplementalArtwork() {
-  const { MOTION_SHEETS, FAUNA_SHEETS, IRIS_PLATES, STATION_ART, CREW_PORTRAITS } = require('../modules/covenant/dlc/covenant/sprite-registry-v011.js');
+  const { MOTION_SHEETS, FAUNA_SHEETS, IRIS_PLATES, STATION_ART, CREW_PORTRAITS, LANDSCAPES } = require('../modules/covenant/dlc/covenant/sprite-registry-v011.js');
   return [...Object.values(MOTION_SHEETS), ...Object.values(FAUNA_SHEETS), ...IRIS_PLATES,
-    ...Object.values(STATION_ART), ...Object.values(CREW_PORTRAITS)];
+    ...Object.values(STATION_ART), ...Object.values(CREW_PORTRAITS), ...Object.values(LANDSCAPES)];
 }
 
 export async function verifyCovenantAssetsV011(root) {

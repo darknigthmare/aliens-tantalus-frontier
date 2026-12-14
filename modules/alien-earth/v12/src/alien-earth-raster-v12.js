@@ -1,3 +1,4 @@
+import { EARTH_STRIDE_SHEETS_V17, selectEarthStrideV17 } from './alien-earth-strides-pass17.js';
 import { EARTH_CYCLE_SHEETS_V14, selectEarthCycleV14 } from './alien-earth-cycles-pass14.js';
 import { EARTH_CYCLE_SHEETS_V13, earthCyclePlacementV13, selectEarthCycleV13 } from './alien-earth-cycles-pass13.js';
 // Generated artwork supplements the existing Canvas renderer. Loading, absent
@@ -36,6 +37,7 @@ export const EARTH_RASTER_ASSETS_V12=Object.freeze({
   ...atlasV15,
   ...EARTH_CYCLE_SHEETS_V13,
   ...EARTH_CYCLE_SHEETS_V14,
+  ...EARTH_STRIDE_SHEETS_V17,
   'facehugger-left':Object.freeze({id:'facehugger-left',path:'assets/raster-v12/facehugger-left.png',width:1983,height:793,bounds:Object.freeze([20,201,1945,523]),source:Object.freeze([12,193,1961,539]),pivot:Object.freeze([798,724]),kind:'creature',exact:false}),
   'fly-left':Object.freeze({id:'fly-left',path:'assets/raster-v12/fly-left.png',width:1774,height:887,bounds:Object.freeze([178,10,1460,871]),source:Object.freeze([170,2,1476,885]),pivot:Object.freeze([908.0,881]),kind:'creature',exact:false}),
   'orchid-opening':Object.freeze({id:'orchid-opening',path:'assets/raster-v12/orchid-opening.png',width:1024,height:1536,bounds:Object.freeze([153,10,703,1503]),source:Object.freeze([145,2,719,1519]),pivot:Object.freeze([580,1513]),kind:'creature',exact:false}),
@@ -249,7 +251,7 @@ export function resetEarthRasterV12(environment=null){
 
 export function getEarthRasterPlacementV12(id,{x=0,y=0,maxWidth=null,maxHeight=null,scale=1,facing=1,frame=null}={}){
   const asset=rasterAssetV12(id);if(!asset)return null;
-  if(asset.kind==='cycle')return earthCyclePlacementV13(asset,frame,x,y,scale);
+  if(asset.kind==='cycle')return earthCyclePlacementV13(asset,frame,x,y-(asset.lifts?.[frame]||0)*scale,scale);
   if(![x,y,scale].every(Number.isFinite)||scale<=0||![-1,1].includes(facing))return null;
   if(maxWidth!==null&&(!Number.isFinite(maxWidth)||maxWidth<=0)||maxHeight!==null&&(!Number.isFinite(maxHeight)||maxHeight<=0))return null;
   if(maxWidth===null&&maxHeight===null)return null;
@@ -331,9 +333,11 @@ export function getEarthRasterPreviewPoseV12(role){
   return {chapter:2,weapon:'none',initial:false,moving:false,acting:false,crouching:false,lowPassage:false,carrying:false};
 }
 export function drawEarthRasterHumanV12(c,x,y,role,pose={}){
-  const asset=selectEarthRasterHumanV12(role,pose);if(!asset)return false;
+  const stride=selectEarthStrideV17(role,pose);
+  const asset=stride?.id||selectEarthRasterHumanV12(role,pose);if(!asset)return false;
   const scale=pose.scale??1;
-  return drawEarthRasterImageV12(c,asset,{x,y,maxHeight:122,scale,facing:pose.facing===-1?-1:1},'human:'+role,ctx=>{
+  const placement=stride?{x,y,scale,frame:stride.frame}:{x,y,maxHeight:122,scale,facing:pose.facing===-1?-1:1};
+  return drawEarthRasterImageV12(c,asset,placement,(stride?'stride:':'human:')+role,ctx=>{
     ctx.fillStyle='#0007';ctx.beginPath();ctx.ellipse(x,y+scale,25*scale,6*scale,0,0,Math.PI*2);ctx.fill();
   });
 }
@@ -553,9 +557,9 @@ export function drawEarthMotionPlateV14(c,id,frame){
   const state=requestEarthRasterV12(id).status;
   if(state!=='ready')return state;
   let left=0,right=0,top=0,bottom=0;
-  for(const [x,y,w,h,ax,ay,scale] of sheet.frames){
+  for(const [i,[x,y,w,h,ax,ay,scale]] of sheet.frames.entries()){
     left=Math.max(left,(ax-x)*scale);right=Math.max(right,(x+w-ax)*scale);
-    top=Math.max(top,(ay-y)*scale);bottom=Math.max(bottom,(y+h-ay)*scale);
+    top=Math.max(top,(ay-y)*scale+(sheet.lifts?.[i]||0));bottom=Math.max(bottom,(y+h-ay)*scale);
   }
   const scale=Math.min(292/(left+right),152/(top+bottom));
   const x=160+(left-right)*scale/2,y=90+(top-bottom)*scale/2;

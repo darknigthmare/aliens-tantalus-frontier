@@ -1295,7 +1295,7 @@
   "unrecovered": [
     "Version 0.10 locale mentionnée dans le suivi ; aucun fichier source ni paquet sauvegardé retrouvé."
   ],
-  "visualManifestSha256": "2d47a46d48d454195f4c7d914b8cc0e5aeb86d760022e74d49613650d8f497a8",
+  "visualManifestSha256": "02ea791ae3f294728bbaaba188c8af074034a658cd8fdd17f05b78a44fdc3655",
   "visualAssets": [
     {
       "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-idle-right.png",
@@ -1976,6 +1976,38 @@
     {
       "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-sneak2-right.png",
       "sha256": "620058e8c2beb2d20cf69fac81e463bcfc27666888c677659405720282a29c7d"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/anne-sneak1-right.png",
+      "sha256": "60d35f3c926ba32b35228dbeb3f9f97046c8b446f3473894eee1ff5c6bb7afbc"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/anne-sneak2-right.png",
+      "sha256": "b9b657f633ba1fcf61e279ef03dcd6e4f139f9bcea282f9caff82832d228110a"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/anne-sneak3-right.png",
+      "sha256": "14378597e8ad1bd1cef35708eb97742ab4690691136fbfc858dde6eadb151b69"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/anne-sneak4-right.png",
+      "sha256": "b375f29d9719c8ee8358296d64ecfe7a71b53a659238b6eac7850ec0e53a6f99"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-sneak3-right.png",
+      "sha256": "9d1950fff3118e5c04a12e9e18022f72d9e4a2012723c5780d5e3282ab808168"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-sneak4-right.png",
+      "sha256": "abff325884cb7fa5563686ff292713be215fdfd16dd7b35b44a5f88cd5208d8e"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-sneak3-right.png",
+      "sha256": "58f7af0857eaec74007b2bd26ee5779165458a66e7a6c2c1420f213a84eba653"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-sneak4-right.png",
+      "sha256": "0552a415157bbdba659c47f6c943b8a0a6cdcf773bb42012d2b9ae7ba4bd9068"
     }
   ],
   "visualPlanes": [

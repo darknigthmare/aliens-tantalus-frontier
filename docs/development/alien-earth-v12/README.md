@@ -1,6 +1,8 @@
 # Alien: Earth — intégration et sprites V12
 
-Le module contient **138 PNG originaux**. Les 70 panoramas, 26 tenues de 25 rôles, huit accessoires, douze poses fixes, 18 planches animées et quatre vues de l’atlas se chargent à la demande. Les 72 poses des huit profils de créatures sont consultables dans **Dossiers de Neverland → Organismes → Étude du mouvement**. Le portrait de Sullivan reste provisoire.
+Le module contient **142 PNG originaux**. Les 70 panoramas, 26 tenues de 25 rôles, huit accessoires, douze poses fixes, 18 planches de créatures, quatre de Wendy et quatre vues de l’atlas se chargent à la demande. Les 72 poses des huit profils de créatures sont consultables dans **Dossiers de Neverland → Organismes → Étude du mouvement**. Le portrait de Sullivan reste provisoire.
+
+En C03, diriger Wendy avec les flèches. Maintenir **Maj** ou la touche tactile **⇧** pour courir. Les deux sens de marche et de course sont consultables pose par pose dans **Dossiers de Neverland → Personnes → Wendy**. Le [relevé PASS17](PASS17_20261214.json) décrit les essais dans les six salles et la reprise tactile. Le [relevé PASS16](PASS16_20261214.json) porte sur les huit départs narratifs et les retours au menu principal.
 
 Le [relevé PASS15](PASS15_20261214.json) couvre les quatre vues de l’atlas, le guidage et les contrôles des profils avant le démarrage. Le [relevé PASS14](PASS14_20261213.json) porte sur dix nouvelles planches dans 32 salles et le feuilletage des huit fiches en français et en anglais. Le [relevé PASS13](PASS13_20261213.json) suit les mouvements des cinq familles et les treize situations testées dans le navigateur. Le [relevé PASS12](PASS12_20261213.json) couvre 20 bornes, la relecture, les huit fiches de spécimens et sept poses en jeu. Le [relevé PASS11](PASS11_20261212.json) documente les 62 nouveaux fonds et le contrôle des 70 salles. Le [relevé anglais](ENGLISH_PASS11_20261212.json) porte sur les traductions. Le [relevé PASS10](PASS10_20261212.json) décrit les huit premiers panoramas. La [bible](BIBLE.md) relie chaque salle à son original et précise les suites. Le [reçu PASS8](PASS8_20261210.json) reste la référence historique des quatre poses de créatures ajoutées à cette étape.
 
@@ -32,7 +34,7 @@ Depuis le menu, ouvrir **Dossiers de Neverland → Atlas**. Depuis le jeu, ouvri
 | Zoo — table de laboratoire | Monde | R18-island seulement, largeur 195, profondeur 52, hauteur 75. Le bas de la table n’est pas intégralement visible dans la référence. |
 | Zoo — meuble à vitrages dépolis | Monde | Décor mural R18, centré à x450 et posé à y300 ; hors panneau de nom, portes et volumes de collision. |
 | Arthur — état sain, attente | Monde et catalogue | Arthur sain immobile uniquement. Le portrait ne documente pas entièrement le pantalon et les chaussures. Exclure explicitement eye_host. |
-| Wendy — tenue de sauvetage | Monde et catalogue | C03/index 2 seulement, idle debout et mains libres ; joueur et aperçu. Les actions et le massicot gardent leur rendu animé. |
+| Wendy — tenue de sauvetage | Monde et catalogue | En C03, Wendy garde la tenue grise au repos, à la marche et à la course, les mains libres. Le portage, les conduits et les actions particulières gardent leur rendu habituel. |
 | Kirsh — tenue grise | Catalogue et archives | Catalogue et sélecteur idle sain sans arme. Aucune tâche talk ne fait apparaître ce sprite comme PNJ dans la campagne actuelle. |
 | Curly — tenue de sauvetage | Catalogue et archives | Catalogue C03/index 2, idle mains libres. La tâche talk existante est en R21/C06 : ce costume C03 ne la remplace pas. |
 | Curly — tenue marine de Neverland | Monde | R21/AE-21/C06 seulement ; tenue E04 adaptée à la scène originale du jeu. |
@@ -45,7 +47,7 @@ Vingt portraits paraissent aussi sur les bornes du terrain et dans les archives 
 
 ## Jouer et générer les fichiers
 
-Le builder produit `JOUER_ALIEN_EARTH_V12.html` en y embarquant le code, les styles et les ressources admises. Sa génération et son ouverture `file://` sont des contrôles distincts. La passe8 joue le fichier autonome exact via HTTP en FR/EN, sans sous-requête ; Chromium bloque son ouverture `file://` par politique administrateur avant JavaScript. Le paquet fermé contient 65 fichiers, 25 modules et 38 PNG. La sauvegarde utilise l’espace Earth ; le bouton de retour au Tantalus apparaît dans la version servie depuis l’hôte.
+Le builder produit `JOUER_ALIEN_EARTH_V12.html` en y embarquant le code, les styles et les ressources admises. Sa génération et son ouverture `file://` sont des contrôles distincts. La passe8 joue le fichier autonome exact via HTTP en FR/EN, sans sous-requête ; Chromium bloque son ouverture `file://` par politique administrateur avant JavaScript. Le paquet historique de PASS8 contenait 65 fichiers. La distribution Earth de PASS17 en compte 174, dont 30 modules JavaScript et 142 PNG. La sauvegarde utilise l’espace Earth ; le bouton de retour au Tantalus apparaît dans la version servie depuis l’hôte.
 
 Le ZIP `ALIEN_EARTH_V12_MODULE_PUBLIC.zip` est l’export du module public sous `dlc/alien-earth/v12/` ; son nombre de fichiers dépend de la révision construite. Cette édition utilise des modules JavaScript : servir le dossier extrait avec un serveur HTTP local, ou l’intégrer à la distribution native.
 
@@ -66,19 +68,19 @@ Le rapport conserve les essais locaux qui avaient planté, ainsi que les trois m
 
 - [BIBLE.md](BIBLE.md) : 25 personnages, 70 salles, 49 types de props, 8 profils de créatures, armes, outils, véhicules, terrains et manquants connus.
 - [inventory.json](inventory.json) : inventaire structuré détaillé, portails et sources V11 conservées avec leur date d’origine.
-- [manifest.json](manifest.json) : 29 chemins, empreintes, dimensions, références et périmètre de chaque ressource.
+- [manifest.json](manifest.json) réunit les 142 chemins, empreintes, dimensions, références et périmètre de chaque ressource.
 - [references.md](references.md) : provenance et limites des photographies, portraits et concepts.
 - [generation-ledger.json](generation-ledger.json) : prompts utilisés et deux corrections ciblées des nouveaux props.
 - [CONTINUATION.md](CONTINUATION.md) : reprise technique, historique de panne et vérifications.
 - [Rapport navigateur](qa/browser-report.json) et [rapport de tests](qa/test-report.json) : résultats, versions testées, historique des essais et limites.
 
-## Aperçus des sept nouvelles ressources
+## Aperçus de sept ressources historiques
 
 ### Wendy — tenue de sauvetage
 
 ![Wendy — tenue de sauvetage](../../../modules/alien-earth/v12/assets/raster-v12/wendy-idle.png)
 
-C03/index 2 seulement, idle debout et mains libres ; joueur et aperçu. Les actions et le massicot gardent leur rendu animé.
+En C03, Wendy garde la tenue grise au repos, à la marche et à la course, les mains libres. Le portage, les conduits et les actions particulières gardent leur rendu habituel.
 
 ### Kirsh — tenue grise
 

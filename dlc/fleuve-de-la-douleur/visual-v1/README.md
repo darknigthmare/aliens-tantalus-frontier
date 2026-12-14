@@ -4,6 +4,18 @@ Cette présentation dérive de la version récupérée `0.9.0-candidate.1`. Elle
 des sprites PNG individuels au jeu existant. Ce travail ne constitue pas une
 récupération de la version 0.10 autrefois restée locale.
 
+## PASS17 du 14 décembre 2026 — trois marches accroupies
+
+Dans le [jeu](JOUER.html), appuyer sur **C** pour se baisser puis sur **Q** ou **D**. Anne dispose maintenant de quatre dessins de marche basse. Les deux tenues de Newt passent chacune de deux à quatre poses. Le chapitre 2 permet d’essayer Anne, le chapitre 7 montre la première tenue de Newt et les chapitres 15 et 16 la seconde. Les deux silhouettes conservent une pose immobile distincte à l’arrêt.
+
+Les huit nouveaux PNG occupent **12 048 471 octets** et portent le [registre](sprite-manifest.json) à **178 sprites**. Les pas utilisent la distance du jeu. Une pose manquante désactive tout le cycle concerné, sans changer le mouvement debout ni l’autre tenue. Le mouvement réduit conserve le dessin natif. Le retournement gauche reste un miroir. La course dédiée, les transitions et le détail des appuis demandent encore du travail.
+
+Depuis la racine du dépôt, ce contrôle ouvre trois sauvegardes de départ validées par le jeu. Il utilise les touches C et D et enregistre trente images du canevas, avec la salle, le chapitre et la position de chaque pas. Le contrôle de la campagne intégrale reste distinct.
+
+```sh
+python scripts/verify-river-of-pain-sprites-browser.py --root . --movement-only --output /tmp/fleuve-mouvements
+```
+
 ## PASS16 du 14 décembre 2026 — les deux tenues de Newt
 
 Dans [le jeu](JOUER.html), Newt porte ses deux bretelles au chapitre 7. Aux chapitres 15 et 16, l’une se détache et la salopette est poussiéreuse. Cette différence suit la phase 3 définie dans le [rendu de la colonie](../src/river-of-pain/fidelity-visuals.js). Chaque tenue possède désormais huit poses à comparer dans la [bible](bible/BIBLE_FLEUVE_DOULEUR.html).

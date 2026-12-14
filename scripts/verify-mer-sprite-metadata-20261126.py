@@ -454,7 +454,42 @@ ESCORT_PNGS = {
         "sizeBytes": 2187703
     }
 }
-NEW_PNGS = {**ESCORT_PNGS, **DIALOGUE_PNGS, **PASSAGE_PNGS, **NEW_FLOORS, **BACKDROP_PNGS, **WALK_PNGS, **COMPLETION_PNGS, **STATE_PNGS, **CONTINUATION_PNGS, **INTERIOR_PNGS, **INDUSTRIAL_PNGS}
+PUBLISHED_0_10_14_ROWS_SHA256 = '5a7bc8c0d801d064d3d97adb8ea2d92b9d3bfc72ae240c2b69f13ac04605569b'
+MACHINE_PNGS = {
+    "decor/drill-rotor": {
+        "sha256": "5ef8506ffc9933c6d19a1bb9bd6d1659c8759833d62c4e56ff980356bff93d5f",
+        "sizeBytes": 2318690
+    },
+    "decor/reel-rotor": {
+        "sha256": "3e8394c67d0c938d738c46a5de40074dacef22ed60c6fc39c5ece5bb82730915",
+        "sizeBytes": 2366161
+    },
+    "decor/hoist-drive-rotor": {
+        "sha256": "1dde4d34d073a0c81c08f957ebb3882f7163c655538cd6c6bc72e9f6999602cd",
+        "sizeBytes": 2504540
+    },
+    "decor/winch-rotor": {
+        "sha256": "e3933196f251a3c60c4940bfe9375557c3db5155cce416a1a8e529dde521152b",
+        "sizeBytes": 2562755
+    },
+    "decor/generator-rotor": {
+        "sha256": "7bbc8c7e659178e58d5ada1591cf1c585088842bd0a76ccc8f96be41fda4fca4",
+        "sizeBytes": 2580747
+    },
+    "decor/pump-rotor": {
+        "sha256": "2311b49c5146ea4ddb177892b9a11df01d04a6f61b900ae9f516645115912886",
+        "sizeBytes": 2368526
+    },
+    "decor/valve-rotor": {
+        "sha256": "75fdd1eb0a878dcd3d815c1760f4f0d036c9e03e686cdac1180305b83a4331c1",
+        "sizeBytes": 2352406
+    },
+    "decor/survey-flag": {
+        "sha256": "33897f23b84ffc78d479a79481172e4eb8a38496fca95a261b56594648d9318a",
+        "sizeBytes": 1240026
+    }
+}
+NEW_PNGS = {**MACHINE_PNGS, **ESCORT_PNGS, **DIALOGUE_PNGS, **PASSAGE_PNGS, **NEW_FLOORS, **BACKDROP_PNGS, **WALK_PNGS, **COMPLETION_PNGS, **STATE_PNGS, **CONTINUATION_PNGS, **INTERIOR_PNGS, **INDUSTRIAL_PNGS}
 PUBLISHED_0_10_4_ROWS_SHA256 = '2335f0c8d687753d567479510b5208180b1f1724aa22070a3649a825b7d66f43'
 PREVIOUS_ASSET_ROWS_SHA256 = 'b7458b3d7667db1e2acd819ca18a83267e637ab3351b31b4e3818a3bcd86be34'
 
@@ -475,8 +510,8 @@ def verify(repo):
     entries = {f'{category}/{ident}': entry for category, group in pack['assets'].items() for ident, entry in group.items()}
     rows = manifest['assets']
     require(pack['version'] == 1, 'Unexpected coordinate contract')
-    require(len(rows) == len(entries) == len(actual) == 218, 'Expected 218 individual PNG assets')
-    require(pack['spriteCount'] == manifest['counts']['pngFiles'] == 218, 'Declared PNG counts differ')
+    require(len(rows) == len(entries) == len(actual) == 226, 'Expected 226 individual PNG assets')
+    require(pack['spriteCount'] == manifest['counts']['pngFiles'] == 226, 'Declared PNG counts differ')
     require(len({r['id'] for r in rows}) == len(rows), 'Duplicate asset identifiers')
     require({r['metadata']['src'] for r in rows} == set(actual), 'PNG inventory is not exact')
     require(manifest['canonicalOneToOneCertified'] is False, 'Unsupported canon certification')
@@ -489,7 +524,12 @@ def verify(repo):
     require(sum(row['sizeBytes'] for row in historical) == HISTORICAL_BYTES, 'Historical PNG byte total changed')
     require(sha256(records).hexdigest() == HISTORICAL_DIGEST, 'Historical PNG hashes or identifiers changed')
     require(manifest['historicalIntegrity']['sha256'] == HISTORICAL_DIGEST, 'Historical digest declaration differs')
-    published_0_10_13_rows = [row for row in rows if row['id'] not in ESCORT_PNGS]
+    published_0_10_14_rows = [row for row in rows if row['id'] not in MACHINE_PNGS]
+    require(len(published_0_10_14_rows) == 218, 'Published 0.10.14 inventory changed')
+    published_0_10_14_bytes = json.dumps(published_0_10_14_rows, ensure_ascii=False, separators=(',', ':')).encode()
+    require(sha256(published_0_10_14_bytes).hexdigest() == PUBLISHED_0_10_14_ROWS_SHA256, 'Published 0.10.14 asset metadata changed')
+    require(manifest['priorEdition0_10_14Integrity']['completeAssetRowsSha256'] == PUBLISHED_0_10_14_ROWS_SHA256, '0.10.14 preservation pin differs')
+    published_0_10_13_rows = [row for row in published_0_10_14_rows if row['id'] not in ESCORT_PNGS]
     require(len(published_0_10_13_rows) == 210, 'Published 0.10.13 inventory changed')
     published_0_10_13_bytes = json.dumps(published_0_10_13_rows, ensure_ascii=False, separators=(',', ':')).encode()
     require(sha256(published_0_10_13_bytes).hexdigest() == PUBLISHED_0_10_13_ROWS_SHA256, 'Published 0.10.13 asset metadata changed')
@@ -616,9 +656,25 @@ def verify(repo):
         if key in NEW_PNGS:
             require(provenance.get('kind') == 'imagegen-new-source' and provenance.get('generator') == 'image_gen',
                     f'{key}: new generation must not be classified as recovered artwork')
-            require(source_path == row['path'] and provenance.get('generatedOn') == ('2026-12-14' if key in ESCORT_PNGS or key in DIALOGUE_PNGS else '2026-12-13' if key in PASSAGE_PNGS or key in LAST_PANORAMA_PNGS or key in NEW_FLOORS else '2026-12-12' if key in INDUSTRIAL_PNGS or key in BACKDROP_PNGS else '2026-12-10' if key in INTERIOR_PNGS else '2026-11-26'),
+            require(source_path == row['path'] and provenance.get('generatedOn') == ('2026-12-14' if key in MACHINE_PNGS or key in ESCORT_PNGS or key in DIALOGUE_PNGS else '2026-12-13' if key in PASSAGE_PNGS or key in LAST_PANORAMA_PNGS or key in NEW_FLOORS else '2026-12-12' if key in INDUSTRIAL_PNGS or key in BACKDROP_PNGS else '2026-12-10' if key in INTERIOR_PNGS else '2026-11-26'),
                     f'{key}: new source provenance differs')
-            if key in ESCORT_PNGS:
+            if key in MACHINE_PNGS:
+                ref = 'decor/survey' if key.endswith('survey-flag') else key.removesuffix('-rotor')
+                require(provenance['promptId'] == key and
+                        provenance['promptSource'] == 'docs/mer-des-chagrins-20261126/GENERATION_0_10_15.json' and
+                        provenance['referenceSourcePath'] == f'dlc/sea-of-sorrows-visual/sprites/{ref}.png',
+                        f'{key}: missing source reference')
+                if key.endswith('survey-flag'):
+                    require(entry['mapNoteOnly'] and entry['sceneScope'] == ['s01', 's02'] and
+                            'world-renderer' not in row['runtimeSurfaces'], f'{key}: incorrect continuity')
+                else:
+                    host = entries[ref]
+                    x, y = entry['hostCenter']
+                    require(entry['hostSize'] == [host['width'], host['height']] and
+                            0 < x < host['width'] and 0 < y < host['height'] and
+                            0 < entry['axisRatio'] <= 1 and abs(entry['turns']) in (1, 2, 3) and
+                            list(entry['operations']) == entry['sceneScope'], f'{key}: invalid rotor mount')
+            elif key in ESCORT_PNGS:
                 hazard = key.startswith('equipment/')
                 ref = 'equipment/light-panel' if hazard else 'stretchers/adams'
                 require(provenance['promptId'] == key and
@@ -700,10 +756,10 @@ def verify(repo):
         require(source_path and (repo / source_path).is_file(), f'{key}: original source file missing')
         require((repo / source_path).read_bytes() == data, f'{key}: original PNG bytes were changed')
 
-    require(len(hashes) == 218, 'Duplicate PNG content assigned to different assets')
-    require(total == manifest['counts']['bytes'] == 436379815, 'Unexpected PNG byte total')
+    require(len(hashes) == 226, 'Duplicate PNG content assigned to different assets')
+    require(total == manifest['counts']['bytes'] == 454673666, 'Unexpected PNG byte total')
     require(manifest['counts']['recoveredOriginalPng'] == 110 and manifest['counts']['preservedNewPng'] == 9 and
-            manifest['counts']['newContinuationPng'] == 99 and manifest['counts']['newThisPassPng'] == 8, 'Recovery and new-generation counts are conflated')
+            manifest['counts']['newContinuationPng'] == 107 and manifest['counts']['newThisPassPng'] == 8, 'Recovery and new-generation counts are conflated')
     require(dict(sorted(Counter(key.split('/')[0] for key in entries).items())) == manifest['counts']['categories'], 'Category inventory differs')
     for key in ['characters/decker-ready', 'characters/decker-crouch-ready', 'characters/decker-dodge-ready', 'characters/manning-ready']:
         require('handAnchor' in entries[key], f'{key}: primary grip attachment missing')
@@ -805,7 +861,7 @@ def verify(repo):
             (frame['width'], frame['height']) == (panel['width'], panel['height']), 'Door panel/frame source canvases differ')
     return {'verifiedPngFiles': len(rows), 'verifiedBytes': total, 'uniquePngHashes': len(hashes),
             'historicalPngFilesUnchanged': HISTORICAL_COUNT, 'historicalInventorySha256': HISTORICAL_DIGEST,
-            'previousEditionPngAndMetadataUnchanged': 210, 'previousEditionAssetRowsSha256': PUBLISHED_0_10_13_ROWS_SHA256, 'newThisEditionPngFiles': len(ESCORT_PNGS), 'newSourcePngFiles': len(NEW_PNGS), 'categories': manifest['counts']['categories'], 'browserGameplayCertified': False}
+            'previousEditionPngAndMetadataUnchanged': 218, 'previousEditionAssetRowsSha256': PUBLISHED_0_10_14_ROWS_SHA256, 'newThisEditionPngFiles': len(MACHINE_PNGS), 'newSourcePngFiles': len(NEW_PNGS), 'categories': manifest['counts']['categories'], 'browserGameplayCertified': False}
 
 
 if __name__ == '__main__':

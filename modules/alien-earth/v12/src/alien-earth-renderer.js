@@ -1,3 +1,4 @@
+import { earthStrideMotionV17 } from './alien-earth-strides-pass17.js';
 import { earthCycleMotionV13 } from './alien-earth-cycles-pass13.js';
 import { drawEarthArchiveTerminalV12 } from './alien-earth-records-pass12.js';
 import { drawReferenceHumanV11, drawReferencePortalV11, drawReferenceBackdropV11 } from './alien-earth-reference-art-v11.js';
@@ -326,7 +327,7 @@ export class EarthRenderer{
   if(engine.state.escort)queue.push({z:engine.escortActor.z,draw:()=>drawHuman(c,engine.escortActor.x-this.camera,this.foot(engine.escortActor.z),'joe',{time:this.time,moving:engine.moving,crouching:!!r.duct,lowPassage:!!r.duct,scale:.86+engine.escortActor.z*.00105,facing:p.facing})});
   queue.push({z:p.z+.1,draw:()=>{
    c.save();if(engine.hidden)c.globalAlpha=.22;else if(engine.iframe>0&&engine.iframe<.9)c.globalAlpha=.7+Math.sin(this.time*33)*.2;
-   drawHuman(c,p.x-this.camera,this.foot(p.z),engine.character.id,{time:this.time,scale:.86+p.z*.00105,moving:engine.moving,acting:isEarthRasterActionActiveV12(engine),crouching:engine.crouching,lowPassage:!!r.duct,carrying:!!engine.carrying,facing:p.facing,chapter:engine.state.chapter,weapon:engine.weaponId,cutterIntact:engine.gear?.cutterIntact,initial:!engine.state.completed.includes('AE-01')});drawCarriedV4(this,engine);c.restore();
+   drawHuman(c,p.x-this.camera,this.foot(p.z),engine.character.id,{stride:earthStrideMotionV17(this.strides,engine,this.reduced),time:this.time,scale:.86+p.z*.00105,moving:engine.moving,acting:isEarthRasterActionActiveV12(engine),crouching:engine.crouching,lowPassage:!!r.duct,carrying:!!engine.carrying,facing:p.facing,chapter:engine.state.chapter,weapon:engine.weaponId,cutterIntact:engine.gear?.cutterIntact,initial:!engine.state.completed.includes('AE-01')});drawCarriedV4(this,engine);c.restore();
   }});
   for(const d of engine.localSensors())queue.push({z:d.z+.08,draw:()=>drawSensorV6(this,engine,d)});
   if(engine.localSecurity)queue.push({z:engine.localSecurity.sensor.z+.04,draw:()=>drawSecurityDeviceV9(this,engine)});

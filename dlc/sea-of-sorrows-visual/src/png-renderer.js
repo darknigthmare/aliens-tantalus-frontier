@@ -328,10 +328,65 @@
     this.effects = this.effects.filter(e => e.ttl > 0);
   };
 
+  // Work belongs to the original engine. Read the stored duration on each
+  // frame, including after a load. A released control holds its last angle.
+  function machineFor(game, kind) {
+    const key = kind + '-rotor', a = pack.decor?.[key];
+    const id = a?.operations?.[game.room.id];
+    if (!id) return null;
+    const objective = root.SoSCore.OBJECTIVES[id];
+    const raw = objective || game.room.devices.find(d => d.id === id);
+    if (!raw) return null;
+    const finished = !!(objective ? game.state.flags[raw.flag] : game.state.optional[id]);
+    if (objective && !finished && game.current?.id !== id) return null;
+    const target = { ...raw, action: objective ? 'objective' : 'device' };
+    const { duration } = game.operation(target);
+    const elapsed = Math.min(duration, game.rs.work[id] || 0);
+    return { key, target, duration, finished, elapsed, fraction: finished ? 1 : elapsed / duration };
+  }
+
+  function rotor(renderer, kind, host) {
+    const action = machineFor(renderer.game, kind);
+    if (!action) return;
+    const wheel = asset('decor', action.key);
+    if (!wheel) return;
+    const c = renderer.ctx, a = wheel.entry, original = host.entry;
+    if (a.hostSize[0] !== original.width || a.hostSize[1] !== original.height) return;
+    const [x, y] = a.hostCenter, k = host.scale;
+    c.save();
+    try {
+      // Preserve the immobile guards in front of the wheel. Coordinates
+      // refer to the host PNG, before the projected axis and rotation.
+      c.translate(-original.pivot[0] * k, -original.pivot[1] * k);
+      c.scale(k, k);
+      c.beginPath();
+      c.rect(0, 0, original.width, original.height);
+      if (kind === 'generator') {
+        c.rect(120, 640, 500, 18);
+        c.rect(120, 746, 500, 20);
+      } else if (kind === 'pump') {
+        c.moveTo(415, 666); c.lineTo(486, 666); c.lineTo(590, 776);
+        c.lineTo(590, 825); c.lineTo(415, 825); c.closePath();
+      } else if (kind === 'hoist-drive') {
+        c.rect(902, 704, 51, 111);
+      } else if (kind === 'winch') {
+        c.moveTo(740, 419); c.lineTo(830, 419); c.lineTo(830, 850);
+        c.lineTo(605, 850); c.lineTo(640, 600); c.lineTo(740, 600); c.closePath();
+      }
+      c.clip('evenodd');
+      c.translate(x, y);
+      c.scale(a.axisRatio / k, 1 / k);
+      if (!renderer.reduced && action.fraction < 1) c.rotate(action.fraction * a.turns * 2 * Math.PI);
+      c.scale(a.crop[3] / a.crop[2], 1);
+      paint(c, wheel);
+    } finally { c.restore(); }
+  }
+
   R.decor = function (kind, t) {
     const png = asset('decor', kind);
     if (!png || !paint(this.ctx, png)) return fallback('decor', this, arguments);
     const c = this.ctx;
+    rotor(this, kind, png);
     // The chart rests against the cot rail; cups sit on its instrument cabinet.
     // Source anchors are calibrated only for this existing, unmodified medical
     // drawing. Both remain scenery outside the playable strip in s03.
@@ -476,7 +531,7 @@
   const guides = new WeakMap();
   function routeGuide(renderer) {
     const g = renderer.game, target = g.state.waypoint;
-    const contact = root.SoSEquipmentArt?.selectedContact?.(g);
+    const contact = root.SoSEquipmentArt?.selectedContact?.(g) || root.SoSEquipmentArt?.selectedMachine?.(g);
     if (!contact && (!target || target === g.room.id)) { guides.delete(renderer); return; }
     const route = contact ? null : g.routeTo(target);
     const door = contact || route?.[0];
@@ -1002,7 +1057,7 @@
     };
   }
   root.SoSPngRenderer = Object.freeze({
-    version: 1, chassisState,
+    version: 1, chassisState, machineFor,
     // Loading is demand-driven during play. The gallery and QA may explicitly
     // preload every image; gameplay never waits on the network to start.
     preload(categories) {

@@ -1,6 +1,6 @@
 # La Mer des Chagrins — bible de complétion des huit domaines
 
-**Édition visuelle 0.10.14 du 14 décembre 2026.** Suivez l’état des brancards d’Adams et d’Elway, vérifiez leur regroupement à chaque accès et consultez les cycles des installations sur la carte. [Consulter le bilan](#edition-01014).
+**Édition visuelle 0.10.15 du 14 décembre 2026.** Retrouvez les postes de travail depuis la carte et suivez les mouvements du carottier, des treuils et du réseau de desserte. [Consulter le bilan](#edition-01015).
 
 **Référence : édition visuelle 0.10.2, PR #58, commit `ff6d538b32f9eb8946f2d296df1b790bf479eef9`.** Ce complément recense les définitions et les images réellement présentes à ce checkpoint, puis détaille le travail restant pour personnages, lieux, armes, props, véhicules, vaisseaux, terrain et planètes. Le roman intégral n’a pas été confronté : le recensement de toutes ses omissions et la fidélité globale 1:1 restent ouverts.
 
@@ -23,6 +23,35 @@ La [version structurée](BIBLE_COMPLETION_20261126.json) conserve les placements
 | Fiches de production | 239 | 29 personnages/variantes, 50 lieux, 7 armes, 119 props, 5 véhicules, 5 vaisseaux, 22 terrains et 2 planètes. |
 
 Le manifeste de référence déclare 117 raccordements de monde et quatre images d’interface. Cela ne signifie pas 117 sprites observés dans chaque parcours : Silas, Muller, Dave et Pritchett ont un portrait mais aucun placement `room.cast` dans les 50 salles. Les mesures de rendu restent celles du reçu qui les a réellement observées.
+
+<a id="edition-01015"></a>
+
+## Édition 0.10.15 du 14 décembre 2026
+
+### Retrouver un poste et terminer la manœuvre
+
+Sur la **Carte**, choisissez **Guider vers le poste**. Les points dorés mènent à la commande. Le repère de voyage est conservé. Vous pouvez annuler ce guidage, sélectionner un interlocuteur ou terminer le travail pour retrouver votre trajet. La fiche affiche le temps restant et le pourcentage déjà effectué.
+
+| Salle | Intervention | Mouvement visible pendant la commande |
+| --- | --- | --- |
+| s02 | Relever le carottier | Le volant tourne pendant que le dévidoir accompagne le câble. |
+| s14 | Mettre la cage en service | La transmission et le treuil se mettent en mouvement. Le trajet de la cabine reste une ellipse. |
+| s18 | Rétablir la desserte | La pompe et la génératrice suivent la durée du moteur. Elle passe de 4 à 2,5 secondes si le circuit secondaire a été relancé. |
+| s35 | Actionner le treuil | Le flasque tourne après regroupement des deux brancards. |
+| s42 | Relancer la desserte | Le poste secondaire entraîne la pompe et la génératrice. |
+| s44 | Fermer la purge | Le volant rouge effectue un tour. |
+
+Relâcher la commande fige la position de la roue. Une sauvegarde suivie d’une reprise conserve cette position. Le réglage de réduction des mouvements garde les roues fixes pendant le travail. Seuls les dispositifs associés à une intervention reçoivent ces animations. Le cadrage peut laisser une partie de la transmission hors champ, notamment la génératrice en s18 et la pompe en s42. Leurs deux images restent consultables sur la carte.
+
+### La balise de la version audio
+
+Dans les deux premières salles, ouvrez **Variante audio** sur la carte pour afficher le fanion. La [page imprimée 12 du script de Dirk Maggs](https://m.media-amazon.com/images/G/02/AudibleUK/en_GB/cruk/email/merch/2019/May_AudibleNewcomersCompetition/ALIEN.pdf#page=13) mentionne un repère jaune posé lors d’un relevé précédent à la lisière du sable noir. Le triangle de toile, les coutures, le piquet et leur taille sont des choix graphiques. La note reste repliée à l’ouverture et le fanion n’apparaît jamais dans le décor de la campagne du roman.
+
+### Étendue des vérifications
+
+Les [huit nouveaux PNG](GENERATION_0_10_15.json) portent le total à **226 images distinctes**. Les 218 précédentes gardent leurs octets et leurs métadonnées. Les [résultats du contrôle](VALIDATION_0_10_15.json) distinguent les deux parcours continus du moteur, chacun sur 50 salles et 33 objectifs, des reprises locales dans Chromium. Douze séquences y vérifient l’entrée, la rotation, la suspension, la réduction du mouvement, le rechargement, la reprise et l’arrêt. Quatre consultations du fanion, quatre contre-exemples dans des salles sans intervention et douze contrôles de carte à 390 et 2 560 pixels complètent ces mesures.
+
+Le [registre](BIBLE_COMPLETION_20261126.json) conserve les 576 identifiants et les décisions antérieures. **488 travaux sont résolus dans leur périmètre, 15 restent partiels et 73 ouverts.** Les pièces mobiles sont des interprétations des décors du jeu. La lecture intégrale du roman, la conformité visuelle 1:1 et un parcours continu dans le navigateur restent à vérifier.
 
 <a id="edition-01014"></a>
 

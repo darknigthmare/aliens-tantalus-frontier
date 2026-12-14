@@ -426,7 +426,12 @@ export function resolvePlayerLocomotionRigV129({ actor, bodyRig, appearance = ac
       let foot = footFromSole(air[side].sole, s, f, air[side].angle);
       // A pointed toe must not dip below the hitbox bottom either.
       const lowest = Math.max(foot.heel.y, foot.toe.y, foot.sole.y), limit = floor - PLAYER_MOTION_V188.airborne.deckMargin * s;
-      if (lowest > limit) foot = footFromSole(point(air[side].sole.x, air[side].sole.y - (lowest - limit)), s, f, air[side].angle);
+      // During the descent the leading boot reaches down in preparation
+      // for contact. The trail leg keeps its clearance. No ground contact
+      // is inferred from velocity and both feet stay inside the deck limit.
+      const approach = side === 'near' ? air.split * smoothHumanStepV136((finite(actor.vy) - 180) / 350) : 0;
+      const shift = (limit - lowest) * (lowest > limit ? 1 : approach);
+      if (shift) foot = footFromSole(point(air[side].sole.x, air[side].sole.y + shift), s, f, air[side].angle);
       requestedFeet[side].airV188 = { ...foot, airSplitV188: air.split };
     }
   }
@@ -526,7 +531,11 @@ export function resolvePlayerLocomotionRigV129({ actor, bodyRig, appearance = ac
     if (blendFrom) {
       const k = postureFeet.k, mixed = key => point(foot[key].x + (blendFrom[key].x - foot[key].x) * k,
         foot[key].y + (blendFrom[key].y - foot[key].y) * k);
-      let drawnFoot = { ...foot, ankle: mixed('ankle'), sole: mixed('sole'), heel: mixed('heel'), toe: mixed('toe') };
+      // Interpolating four points separately shortens the boot during a
+      // change of pitch. Interpolate the sole and direction as a rigid pair.
+      const heel = mixed('heel'), toe = mixed('toe');
+      const angle = Math.atan2(toe.y - heel.y, (toe.x - heel.x) * f);
+      let drawnFoot = footFromSole(mixed('sole'), s, f, angle);
       if (!grounded) {
         const lowest = Math.max(drawnFoot.heel.y, drawnFoot.toe.y, drawnFoot.sole.y), limit = floor - PLAYER_MOTION_V188.airborne.deckMargin * s;
         if (lowest > limit) drawnFoot = { ...drawnFoot, ...Object.fromEntries(['ankle', 'sole', 'heel', 'toe'].map(key =>
@@ -634,7 +643,8 @@ export function resolvePlayerLocomotionRigV129({ actor, bodyRig, appearance = ac
     modularLowerLayersV128: lower, locomotionV129: detail,
     ...(posture ? { postureV188: posture } : {}),
     ...(motion ? { motionV188: samplePlayerMotionV188(motion, { timeSeconds: bodyRig.timeSeconds, facing: f,
-      belt: motionPivot, legs, stride: state.stride, envelope: motionEnvelope, run: runBlend, grounded }) } : {}) });
+      belt: motionPivot, legs, stride: state.stride, envelope: motionEnvelope, run: runBlend, grounded,
+      supportBlend: postureFeet?.k ?? 0 }) } : {}) });
   const modular = resolvePlayerModularRigV126({ bodyRig: decorated, appearance, images });
   const requiredAssets = modular.requiredAssets || [];
   const missingAssets = requiredAssets.filter(asset => !playerBodyRigImageReadyV125(imageFrom(images, asset.imageKey), asset));

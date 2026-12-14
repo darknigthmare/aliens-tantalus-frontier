@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "river-of-pain-detailed-bible",
-  "revision": "2026-12-14.16",
+  "revision": "2026-12-14.17",
   "title": "Fleuve de la Douleur — bible de production détaillée",
   "baseline": {
     "branch": "codex/river-of-pain-props-v2",
@@ -10,7 +10,7 @@
     "rebuildMode": "local_png_bytes_verified",
     "currentSourceHashes": {
       "model": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
-      "manifest": "2d47a46d48d454195f4c7d914b8cc0e5aeb86d760022e74d49613650d8f497a8",
+      "manifest": "02ea791ae3f294728bbaaba188c8af074034a658cd8fdd17f05b78a44fdc3655",
       "notes": "11ec53b29cf8bdec71af9758a0f8ca64e88f6c00fcd8cd02872c02c9f692c2ca",
       "production": "840dc8b081b0c703d27bba49894ad9a7efe4916eafc21e34fb973038464fa9f0"
     }
@@ -83,11 +83,11 @@
     "planetes": "Planètes et satellites"
   },
   "summary": {
-    "crouchWalkCycles": 2,
-    "crouchWalkFrames": 4,
+    "crouchWalkCycles": 3,
+    "crouchWalkFrames": 12,
     "walkCycles": 5,
     "walkFrames": 20,
-    "lateWardrobeSprites": 8,
+    "lateWardrobeSprites": 10,
     "portraitStudies": 7,
     "portraitSubjects": 14,
     "costumeStudies": 14,
@@ -106,7 +106,7 @@
       "terrains": 31,
       "planetes": 2
     },
-    "pngFiles": 170,
+    "pngFiles": 178,
     "recordsWithPng": 139,
     "recordsWithoutPng": 140,
     "productionPngFiles": 97,
@@ -1086,7 +1086,7 @@
       ],
       "chronology": "Variante 2179. Un passage situé en 2173 ne valide pas automatiquement la tenue ou la scène de 2179.",
       "appearance": "cheveux bouclés attestés ; teinte et tenue interprétées Cheveux bouclés documentés ; équipement et tenue de campagne à préciser.",
-      "gameplay": "Jouable. Prospectrice · Hadley’s Hope. Arme de base : aucune. Quatre phases de marche mains libres sur le terrain et dans les escaliers. Les pas suivent la progression du personnage. Toute image manquante rétablit la marche native.",
+      "gameplay": "Jouable. Prospectrice · Hadley’s Hope. Arme de base : aucune. Quatre phases de marche mains libres sur le terrain et dans les escaliers. La touche C permet de se baisser. Le pas accroupi comporte quatre poses et garde le rythme du déplacement. Les pas suivent la progression du personnage. Toute image manquante rétablit la marche native.",
       "locations": [
         "jorden",
         "survey",
@@ -1115,10 +1115,14 @@
         "anne-walk2-right",
         "anne-walk3-right",
         "anne-walk4-right",
-        "anne-crouch-right"
+        "anne-crouch-right",
+        "anne-sneak1-right",
+        "anne-sneak2-right",
+        "anne-sneak3-right",
+        "anne-sneak4-right"
       ],
       "missing": [
-        "Course spécifique, transitions et marche accroupie à produire. Vérifier l’alternance des appuis et la continuité du visage.",
+        "Course spécifique et transitions vers la position basse à produire. Vérifier l’alternance des appuis et la continuité du visage.",
         "Accroupissement immobile disponible. Interaction, blessure et franchissement à produire.",
         "Comparer visage, costume, proportions et détails asymétriques aux références de la période."
       ],
@@ -1138,6 +1142,17 @@
         "phaseLimit": null,
         "source": "visual-v1/actors-props-png.js"
       },
+      "crouchWalkCycles": [
+        {
+          "wardrobe": "normal",
+          "frames": [
+            "anne-sneak1-right",
+            "anne-sneak2-right",
+            "anne-sneak3-right",
+            "anne-sneak4-right"
+          ]
+        }
+      ],
       "status": {
         "definition": "documented",
         "generation": "png_present",
@@ -1348,6 +1363,138 @@
             "source": "file_sha256_and_png_dimensions_verified",
             "visualComparison": "not_certified"
           }
+        },
+        {
+          "id": "anne-sneak1-right",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/anne-sneak1-right.png",
+          "sha256": "60d35f3c926ba32b35228dbeb3f9f97046c8b446f3473894eee1ff5c6bb7afbc",
+          "bytes": 1579519,
+          "pixels": {
+            "width": 1254,
+            "height": 1254
+          },
+          "alphaBounds": {
+            "x": 49,
+            "y": 94,
+            "w": 1161,
+            "h": 1087
+          },
+          "anchor": {
+            "x": 614,
+            "y": 1181
+          },
+          "displayHeight": 65.9347,
+          "pose": "sneak1",
+          "facing": 1,
+          "weapon": "none",
+          "state": "normal",
+          "fidelity": {
+            "status": "supplied-sprite-adaptation",
+            "note": "Veste de travail et pantalon d’Anne. Marche accroupie, pose 1 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        },
+        {
+          "id": "anne-sneak2-right",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/anne-sneak2-right.png",
+          "sha256": "b9b657f633ba1fcf61e279ef03dcd6e4f139f9bcea282f9caff82832d228110a",
+          "bytes": 1536528,
+          "pixels": {
+            "width": 1254,
+            "height": 1254
+          },
+          "alphaBounds": {
+            "x": 52,
+            "y": 50,
+            "w": 1150,
+            "h": 1180
+          },
+          "anchor": {
+            "x": 523.2,
+            "y": 1230
+          },
+          "displayHeight": 65.9347,
+          "pose": "sneak2",
+          "facing": 1,
+          "weapon": "none",
+          "state": "normal",
+          "fidelity": {
+            "status": "supplied-sprite-adaptation",
+            "note": "Veste de travail et pantalon d’Anne. Marche accroupie, pose 2 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        },
+        {
+          "id": "anne-sneak3-right",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/anne-sneak3-right.png",
+          "sha256": "14378597e8ad1bd1cef35708eb97742ab4690691136fbfc858dde6eadb151b69",
+          "bytes": 1366320,
+          "pixels": {
+            "width": 1254,
+            "height": 1254
+          },
+          "alphaBounds": {
+            "x": 12,
+            "y": 111,
+            "w": 1232,
+            "h": 1058
+          },
+          "anchor": {
+            "x": 563.8,
+            "y": 1169
+          },
+          "displayHeight": 65.9347,
+          "pose": "sneak3",
+          "facing": 1,
+          "weapon": "none",
+          "state": "normal",
+          "fidelity": {
+            "status": "supplied-sprite-adaptation",
+            "note": "Veste de travail et pantalon d’Anne. Marche accroupie, pose 3 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        },
+        {
+          "id": "anne-sneak4-right",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/anne-sneak4-right.png",
+          "sha256": "b375f29d9719c8ee8358296d64ecfe7a71b53a659238b6eac7850ec0e53a6f99",
+          "bytes": 1479824,
+          "pixels": {
+            "width": 1254,
+            "height": 1254
+          },
+          "alphaBounds": {
+            "x": 93,
+            "y": 49,
+            "w": 945,
+            "h": 1162
+          },
+          "anchor": {
+            "x": 568.4,
+            "y": 1211
+          },
+          "displayHeight": 65.9347,
+          "pose": "sneak4",
+          "facing": 1,
+          "weapon": "none",
+          "state": "normal",
+          "fidelity": {
+            "status": "supplied-sprite-adaptation",
+            "note": "Veste de travail et pantalon d’Anne. Marche accroupie, pose 4 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
         }
       ],
       "productionAssets": [],
@@ -1373,7 +1520,7 @@
       ],
       "chronology": "Six ans en juin 2179. Distinguer cette variante du nouveau-né de 2173.",
       "appearance": "silhouette inspirée du film/licence ; pas de casque de Hicks dans cette époque Tenue et salissures selon phase. Le casque de Hicks appartient à une scène ultérieure, exclue de cette variante.",
-      "gameplay": "Jouable. Habitat · conduits. Arme de base : aucune. Quatre phases de marche mains libres sur le terrain et dans les escaliers. Au chapitre 7, Newt porte ses deux bretelles. Aux chapitres 15 et 16, son pull et sa salopette sont couverts de poussière. La bretelle détachée du dessin natif est interprétée dans les huit poses. La touche C permet de se baisser. En avançant ainsi, Newt alterne deux appuis. Les pas suivent la progression du personnage. Toute image manquante rétablit la marche native.",
+      "gameplay": "Jouable. Habitat · conduits. Arme de base : aucune. Quatre phases de marche mains libres sur le terrain et dans les escaliers. Au chapitre 7, Newt porte ses deux bretelles. Aux chapitres 15 et 16, son pull et sa salopette sont couverts de poussière. La bretelle détachée du dessin natif est interprétée dans les dix poses. La touche C permet de se baisser. Le pas accroupi comporte quatre poses et garde le rythme du déplacement. Les pas suivent la progression du personnage. Toute image manquante rétablit la marche native.",
       "locations": [
         "survey",
         "jorden",
@@ -1412,10 +1559,14 @@
         "newt-late-sneak1-right",
         "newt-late-sneak2-right",
         "newt-sneak1-right",
-        "newt-sneak2-right"
+        "newt-sneak2-right",
+        "newt-sneak3-right",
+        "newt-sneak4-right",
+        "newt-late-sneak3-right",
+        "newt-late-sneak4-right"
       ],
       "missing": [
-        "Course spécifique et transitions à produire. Ajouter les passages intermédiaires du pas accroupi. Vérifier l’alternance des appuis et la continuité du visage.",
+        "Course spécifique et transitions vers la position basse à produire. Vérifier l’alternance des appuis et la continuité du visage.",
         "Interaction, blessure et franchissement à produire. Vérifier la forme et le côté de la bretelle flottante sur les poses tardives.",
         "Comparer visage, costume, proportions et détails asymétriques aux références de la période."
       ],
@@ -1435,6 +1586,26 @@
         "phaseLimit": 2,
         "source": "visual-v1/actors-props-png.js"
       },
+      "crouchWalkCycles": [
+        {
+          "wardrobe": "early",
+          "frames": [
+            "newt-sneak1-right",
+            "newt-sneak2-right",
+            "newt-sneak3-right",
+            "newt-sneak4-right"
+          ]
+        },
+        {
+          "wardrobe": "late",
+          "frames": [
+            "newt-late-sneak1-right",
+            "newt-late-sneak2-right",
+            "newt-late-sneak3-right",
+            "newt-late-sneak4-right"
+          ]
+        }
+      ],
       "lateWalkCycle": {
         "frames": [
           "newt-late-walk1-right",
@@ -1489,31 +1660,27 @@
         },
         {
           "pose": "sneak1",
-          "label": "Pas accroupi · 1 sur 2",
+          "label": "Pas accroupi · 1 sur 4",
           "early": "newt-sneak1-right",
           "late": "newt-late-sneak1-right"
         },
         {
           "pose": "sneak2",
-          "label": "Pas accroupi · 2 sur 2",
+          "label": "Pas accroupi · 2 sur 4",
           "early": "newt-sneak2-right",
           "late": "newt-late-sneak2-right"
-        }
-      ],
-      "crouchWalkCycles": [
-        {
-          "wardrobe": "early",
-          "frames": [
-            "newt-sneak1-right",
-            "newt-sneak2-right"
-          ]
         },
         {
-          "wardrobe": "late",
-          "frames": [
-            "newt-late-sneak1-right",
-            "newt-late-sneak2-right"
-          ]
+          "pose": "sneak3",
+          "label": "Pas accroupi · 3 sur 4",
+          "early": "newt-sneak3-right",
+          "late": "newt-late-sneak3-right"
+        },
+        {
+          "pose": "sneak4",
+          "label": "Pas accroupi · 4 sur 4",
+          "early": "newt-sneak4-right",
+          "late": "newt-late-sneak4-right"
         }
       ],
       "status": {
@@ -2051,6 +2218,138 @@
           "fidelity": {
             "status": "supplied-sprite-adaptation",
             "note": "Tenue du début de colonie. Second appui en marche accroupie. La continuité du visage, des appuis et du tissu reste à comparer."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        },
+        {
+          "id": "newt-sneak3-right",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-sneak3-right.png",
+          "sha256": "9d1950fff3118e5c04a12e9e18022f72d9e4a2012723c5780d5e3282ab808168",
+          "bytes": 1379720,
+          "pixels": {
+            "width": 1254,
+            "height": 1254
+          },
+          "alphaBounds": {
+            "x": 18,
+            "y": 130,
+            "w": 1220,
+            "h": 1003
+          },
+          "anchor": {
+            "x": 626,
+            "y": 1133
+          },
+          "displayHeight": 62.9943,
+          "pose": "sneak3",
+          "facing": 1,
+          "weapon": "none",
+          "state": "normal",
+          "fidelity": {
+            "status": "supplied-sprite-adaptation",
+            "note": "Tenue du début de colonie de Newt. Marche accroupie, pose 3 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        },
+        {
+          "id": "newt-sneak4-right",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-sneak4-right.png",
+          "sha256": "abff325884cb7fa5563686ff292713be215fdfd16dd7b35b44a5f88cd5208d8e",
+          "bytes": 1597337,
+          "pixels": {
+            "width": 1254,
+            "height": 1254
+          },
+          "alphaBounds": {
+            "x": 148,
+            "y": 81,
+            "w": 920,
+            "h": 1118
+          },
+          "anchor": {
+            "x": 578.4,
+            "y": 1199
+          },
+          "displayHeight": 62.9943,
+          "pose": "sneak4",
+          "facing": 1,
+          "weapon": "none",
+          "state": "normal",
+          "fidelity": {
+            "status": "supplied-sprite-adaptation",
+            "note": "Tenue du début de colonie de Newt. Marche accroupie, pose 4 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        },
+        {
+          "id": "newt-late-sneak3-right",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-sneak3-right.png",
+          "sha256": "58f7af0857eaec74007b2bd26ee5779165458a66e7a6c2c1420f213a84eba653",
+          "bytes": 1498802,
+          "pixels": {
+            "width": 1254,
+            "height": 1254
+          },
+          "alphaBounds": {
+            "x": 7,
+            "y": 104,
+            "w": 1234,
+            "h": 1072
+          },
+          "anchor": {
+            "x": 609,
+            "y": 1176
+          },
+          "displayHeight": 62.9943,
+          "pose": "sneak3",
+          "facing": 1,
+          "weapon": "none",
+          "state": "late",
+          "fidelity": {
+            "status": "supplied-sprite-adaptation",
+            "note": "Tenue de la chute de Newt, bretelle flottante. Marche accroupie, pose 3 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        },
+        {
+          "id": "newt-late-sneak4-right",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-sneak4-right.png",
+          "sha256": "0552a415157bbdba659c47f6c943b8a0a6cdcf773bb42012d2b9ae7ba4bd9068",
+          "bytes": 1610421,
+          "pixels": {
+            "width": 1254,
+            "height": 1254
+          },
+          "alphaBounds": {
+            "x": 137,
+            "y": 105,
+            "w": 929,
+            "h": 1072
+          },
+          "anchor": {
+            "x": 598.4,
+            "y": 1177
+          },
+          "displayHeight": 62.9943,
+          "pose": "sneak4",
+          "facing": 1,
+          "weapon": "none",
+          "state": "late",
+          "fidelity": {
+            "status": "supplied-sprite-adaptation",
+            "note": "Tenue de la chute de Newt, bretelle flottante. Marche accroupie, pose 4 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche."
           },
           "validation": {
             "source": "file_sha256_and_png_dimensions_verified",

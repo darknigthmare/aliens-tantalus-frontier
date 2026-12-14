@@ -1,6 +1,21 @@
 # Alien: Earth — bible de contenu et suivi V12
 
-## État courant — PASS16 du 14 décembre 2026
+## État courant — PASS17 du 14 décembre 2026
+
+En C03, la tenue de sauvetage de Wendy dispose de **16 poses en mouvement**. Les quatre planches adaptées de [sa pose au repos](../../../modules/alien-earth/v12/assets/raster-v12/wendy-idle.png) portent le total à **142 PNG**. Les deux profils de chaque allure sont dessinés séparément.
+
+| Allure | Gauche | Droite | Commande |
+| --- | --- | --- | --- |
+| Marche | [4 poses](../../../modules/alien-earth/v12/assets/raster-v12/wendy-walk-left.png) | [4 poses](../../../modules/alien-earth/v12/assets/raster-v12/wendy-walk-right.png) | Flèche de direction |
+| Course | [4 poses](../../../modules/alien-earth/v12/assets/raster-v12/wendy-run-left.png) | [4 poses](../../../modules/alien-earth/v12/assets/raster-v12/wendy-run-right.png) | Maintenir Maj ou ⇧ en se déplaçant |
+
+Le pas suit la distance parcourue dans le couloir des appartements (R09), l’appartement traversant (R10), les deux parties du quai (R11 et R12), la buanderie technique (R37) et le palier des secours (R38). Le vide des canalisations (R51) exige la posture basse. Les poses ordinaires restent en service pendant les actions, le portage et l’accroupissement.
+
+**Dossiers de Neverland → Personnes → Wendy → Étude du mouvement** donne accès aux quatre planches. Choisir une allure puis utiliser les deux flèches du lecteur pour examiner les appuis. Le réglage de réduction des mouvements conserve cette consultation manuelle. Les [contrôles Chromium](PASS17_20261214.json) couvrent les deux langues du lecteur et la reprise tactile au chapitre 3.
+
+La marche et la course couvrent **une tenue sur 26**. Les vues de face et de dos, le raccord des changements d’allure et le détail des silhouettes restent à contrôler. Les nouvelles poses sont des interprétations du dessin du jeu. La conformité 1:1 reste ouverte.
+
+## Historique — PASS16 du 14 décembre 2026
 
 Le menu **Les huit chapitres** reprend les nombres d’actions principales, d’actions facultatives et d’archives du bilan de terrain. La mention **Départ disponible** indique que les quatre objectifs du secteur sont remplis. La fiche passe à **Terminé** quand le départ a été enregistré. Les huit fiches restent consultatives.
 
@@ -242,7 +257,7 @@ La suite complète du module passe **1 273/1 273 tests**, dont les **57 tests ra
 
 Mise à jour du 3 décembre 2026. Cette bible décrit le module effectivement récupéré, les ressources produites et leurs usages réels. Les plans, dialogues et paramètres ludiques restent une adaptation ; aucune certification globale de fidélité 1:1 n’est attribuée.
 
-## État de cette révision
+## Historique du 3 décembre et registre des ressources
 
 La base V11 vérifiée est conservée sous `modules/alien-earth/v12` avec ses 180 fichiers historiques et un reçu de provenance. La version source reste 11.0.0 et le schéma de sauvegarde reste 11. La présentation V12 ajoute l’entrée depuis le Tantalus, le retour vers le titre hôte, le chargeur raster et **34 PNG individuels, dont 25 variantes humaines pour 24 rôles distincts**.
 
@@ -262,7 +277,7 @@ Les signatures PNG, dimensions, alpha et empreintes des 34 ressources sont contr
 | Zoo — table de laboratoire | Monde | R18-island seulement, largeur 195, profondeur 52, hauteur 75. Le bas de la table n’est pas intégralement visible dans la référence. |
 | Zoo — meuble à vitrages dépolis | Monde | Décor mural R18, centré à x450 et posé à y300 ; hors panneau de nom, portes et volumes de collision. |
 | Arthur — état sain, attente | Monde et catalogue | Arthur sain immobile uniquement. Le portrait ne documente pas entièrement le pantalon et les chaussures. Exclure explicitement eye_host. |
-| Wendy — tenue de sauvetage | Monde et catalogue | C03/index 2 seulement, idle debout et mains libres ; joueur et aperçu. Les actions et le massicot gardent leur rendu animé. |
+| Wendy — tenue de sauvetage | Monde et catalogue | En C03, Wendy garde la tenue grise au repos, à la marche et à la course, les mains libres. Le portage, les conduits et les actions particulières gardent leur rendu habituel. |
 | Kirsh — tenue grise | Catalogue | Catalogue et sélecteur idle sain sans arme. Aucune tâche talk ne fait apparaître ce sprite comme PNJ dans la campagne actuelle. |
 | Curly — tenue de sauvetage | Catalogue | Catalogue C03/index 2, idle mains libres. La tâche talk existante est en R21/C06 : ce costume C03 ne la remplace pas. |
 | Curly — tenue marine de Neverland | Monde | R21/AE-21/C06 seulement ; tenue E04 adaptée à la scène originale du jeu. |
@@ -299,7 +314,7 @@ Les sources visuelles sont décrites dans [references.md](references.md). Les ph
 
 | ID / nom | Apparence documentée dans V11 | PNG / usage | Présence jouable ou talk |
 | --- | --- | --- | --- |
-| wendy / Wendy | Bras nus, carré sombre à frange ; combinaison grise pendant le sauvetage. | wendy-idle | C01, C03, C04, C06, C08, R32 |
+| wendy / Wendy | Bras nus, carré sombre à frange ; combinaison grise pendant le sauvetage. | wendy-idle, wendy-walk et wendy-run en C03 | C01, C03, C04, C06, C08, R32 |
 | joe / Joe Hermit | Cheveux bruns ébouriffés, pas de casque permanent ; gilet clair de secours. | joe-mcsx-idle | C02, C07 |
 | morrow / Morrow | Peau brune, cheveux courts texturés, barbe ; veste de bord crème WY. | morrow-idle — catalogue mains libres | C05 — pistolet Canvas conservé |
 | kirsh / Kirsh | Cheveux platine courts, col roulé noir, tenue grise. | kirsh-idle — catalogue | Catalogue / autres fonctions ; aucune tâche talk identifiée |
@@ -323,11 +338,11 @@ Les sources visuelles sont décrites dans [references.md](references.md). Les ph
 | clem / Clem | Photo FX épisode 5 : cheveux sombres, chemise grège retroussée et gilet olive à poches. | clem-idle — catalogue | Aucune tâche ni acteur ajouté |
 | petrovich / Petrovich | Équipage du Maginot ; profil visuel provisoire. | petrovich-idle — catalogue | Catalogue / autres fonctions ; aucune tâche talk identifiée |
 | teng / Teng | Photo FX épisode 5 : crâne chauve, veste marine à col brun ; parties masquées adaptées. | teng-idle — catalogue | Aucune tâche ni acteur ajouté |
-| sullivan / Sullivan | Équipage du Maginot ; profil visuel provisoire. | Aucun PNG individuel | Catalogue / autres fonctions ; aucune tâche talk identifiée |
+| sullivan / Sullivan | Équipage du Maginot ; profil visuel provisoire. | sullivan-idle · silhouette provisoire | Catalogue et borne AR-61. Aucune tâche de dialogue identifiée |
 
-Les trois personnages jouables sont Wendy, Joe et Morrow. Les 25 PNG humains couvrent 24 rôles distincts : Curly dispose de deux tenues. **Sullivan seule reste sans PNG individuel attribué.**
+Les trois personnages jouables sont Wendy, Joe et Morrow. Les 26 tenues couvrent 25 rôles distincts. Curly dispose de deux tenues. La silhouette individuelle de Sullivan reste provisoire.
 
-Wendy grise est admise uniquement en C03/index 2, immobile, debout, sans arme ni action en cours. Le massicot, le portage, les conduits et l’accroupissement conservent les animations existantes. Le costume de sauvetage de Curly et celui de Nibs ont aussi une garde C03 ; leur fallback animé garde la palette grise dans ce chapitre pour éviter un changement de couleur entre attente et marche. Kirsh conserve un sélecteur idle sain sans arme, mais les tâches qui le nomment dessinent des dispositifs et ne le font pas apparaître comme PNJ talk.
+La tenue grise de Wendy couvre le repos et les deux allures en C03, les mains libres. Le massicot, le portage, les conduits et l’accroupissement conservent les animations existantes. Le costume de sauvetage de Curly et celui de Nibs ont aussi une garde C03 ; leur fallback animé garde la palette grise dans ce chapitre pour éviter un changement de couleur entre attente et marche. Kirsh conserve un sélecteur idle sain sans arme, mais les tâches qui le nomment dessinent des dispositifs et ne le font pas apparaître comme PNJ talk.
 
 Arthur sain reste distinct d’Arthur infecté (`eye_host`). Joe porte déjà son fusil dans sa pose PNG : un second dessin de MCS-X serait incorrect. Les tenues, vues opposées, interactions, attaques, blessures et animations faciales de chaque personnage restent à couvrir séparément.
 
@@ -575,7 +590,7 @@ Les six matériaux ci-dessus ont un effet de bruit dans le jeu. Ils ne constitue
 ## 10. Manquants prioritaires et critères de clôture
 
 1. Vérifier une référence individuelle de Sullivan. Sa silhouette provisoire complète le registre des 25 rôles.
-2. Compléter les animations des 26 variantes humaines. Pour les silhouettes réservées au catalogue, identifier une action et un costume réellement présents en jeu avant tout raccord supplémentaire.
+2. Compléter les actions de Wendy en tenue de sauvetage et les cycles des 25 autres tenues. Pour les silhouettes réservées au catalogue, identifier une action et un costume réellement présents en jeu avant tout raccord supplémentaire.
 3. Compléter les transitions et angles manquants des huit profils de créatures. Les 72 poses du lecteur manuel et leurs limites figurent dans `inventory.json`.
 4. Compléter les armes et accessoires des treize lignes de référence, puis les variantes des 49 types de props ; garder les outils inventés séparés de l’équipement attesté.
 5. Documenter véhicules, vaisseau, terrains et extérieurs avant génération ; ne pas remplacer les inconnues par un modèle générique présenté comme canon.
@@ -640,7 +655,7 @@ Les contrôles courants et limites figurent sous `verification.pass6_20261203`. 
 
 ## Sixième passe — Petrovich, quatrième original
 
-État courant : **33 PNG, dont 24 silhouettes humaines ; Sullivan seul reste sans PNG individuel**. Le gros plan de la [scène d’ouverture FX](https://www.fxnetworks.com/shows/alien-earth/video-extras/video/689cdaf346e0fb00018e39be) à **260,000 s** porte la bande de poitrine **PETROVITCH** lisible. Ce marquage établit l’identité sans déduction de visage ou d’âge ; le nom de rôle `petrovich` reste celui du catalogue existant. La chemise grège, les poches, la moustache et l’écusson sont documentés par ce plan partiel.
+Décompte de cette étape historique avec **33 PNG, dont 24 silhouettes humaines ; Sullivan seul reste sans PNG individuel**. Le gros plan de la [scène d’ouverture FX](https://www.fxnetworks.com/shows/alien-earth/video-extras/video/689cdaf346e0fb00018e39be) à **260,000 s** porte la bande de poitrine **PETROVITCH** lisible. Ce marquage établit l’identité sans déduction de visage ou d’âge ; le nom de rôle `petrovich` reste celui du catalogue existant. La chemise grège, les poches, la moustache et l’écusson sont documentés par ce plan partiel.
 
 Le sprite demeure un **aperçu de catalogue**, mains libres et tenue propre. Aucun nouveau corps, dialogue ou objectif n’est ajouté au monde. Pose debout, pantalon, chaussures, dos et vue opposée sont adaptés. Couleurs sous l’éclairage du plateau, visage, coupe masquée et glyphes des petits insignes ne sont pas certifiés. Le halo alpha léger de l’original est conservé sans retouche ; aucune fidélité 1:1 n’est revendiquée. Les règles, identifiants et sauvegardes existants sont conservés.
 
@@ -651,7 +666,7 @@ Validation courante : `verification.pass6Petrovich_20261203` dans le manifeste. 
 
 ## Septième passe — Curly dans sa tenue de Neverland
 
-Le catalogue de production contient **34 PNG, dont 25 silhouettes humaines pour 24 rôles distincts** : Curly dispose de deux tenues. Sullivan reste sans PNG individuellement attribué. Les 33 originaux précédents sont conservés sans retouche.
+Le catalogue de cette étape contenait **34 PNG, dont 25 silhouettes humaines pour 24 rôles distincts** : Curly dispose de deux tenues. Sullivan reste sans PNG individuellement attribué. Les 33 originaux précédents sont conservés sans retouche.
 
 Le nouveau tee-shirt et pantalon marine de Curly proviennent de la photographie de presse FX de l’épisode 4, explicitement légendée dans [l’entretien de la costumière](https://www.motionpictures.org/2025/09/costume-designer-suttirat-anne-larlarb-on-dressing-scorching-corporate-controlled-future-in-alien-earth/). La pose debout, les jambes, chaussures, vues opposées et détails masqués sont adaptés. L’emploi sur la scène existante R21/C06 est une adaptation de tenue, pas une certification du costume d’un plan E06.
 

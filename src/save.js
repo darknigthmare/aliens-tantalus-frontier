@@ -1,3 +1,4 @@
+import { emptyWrecksPass17, normalizeWrecksPass17 } from './nacre-wrecks-pass17.js';
 import { emptyDepthsPass16, normalizeDepthsPass16 } from './nacre-depths-pass16.js';
 import { emptyFrontsPass15, normalizeFrontsPass15 } from './fronts-pass15.js';
 import { emptyFrontsPass14, normalizeFrontsPass14 } from './fronts-pass14.js';
@@ -409,6 +410,7 @@ export function createDefaultSave(profile = 1) {
     frontsPass14: emptyFrontsPass14(),
     frontsPass15: emptyFrontsPass15(),
     nacreDepthsPass16: emptyDepthsPass16(),
+    nacreWrecksPass17: emptyWrecksPass17(),
     crewQuestsV188: createCrewQuestsV188(),
     asphodeleHubV188: createAsphodeleHubV188(),
     alphaBravoDoctrine: createAlphaBravoDoctrineV69(),
@@ -2585,6 +2587,7 @@ export function migrateSave(input, profile = 1) {
   // Receipts unlock four optional exhibits at Gateway, never a past council decision.
   migrated.frontsPass15 = normalizeFrontsPass15(migrated, source.frontsPass15);
   migrated.nacreDepthsPass16 = normalizeDepthsPass16(migrated, source.nacreDepthsPass16);
+  migrated.nacreWrecksPass17 = normalizeWrecksPass17(migrated, source.nacreWrecksPass17);
   migrated.frontsPass13 = normalizeFrontsPass13(migrated, source.frontsPass13);
   migrated.updatedAt = Date.now();
   const previousVersion = typeof source.release === 'string' ? source.release : typeof source.version === 'string' ? source.version : null;

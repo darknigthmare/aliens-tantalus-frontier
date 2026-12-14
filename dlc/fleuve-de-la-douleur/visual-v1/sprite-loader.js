@@ -21,7 +21,7 @@
 })(globalThis, function () {
   'use strict';
   const categories = {
-    person: new Set(['idle', 'crouch', 'stowed', 'walk1', 'walk2', 'walk3', 'walk4', 'sneak1', 'sneak2']),
+    person: new Set(['idle', 'crouch', 'stowed', 'walk1', 'walk2', 'walk3', 'walk4', 'sneak1', 'sneak2', 'sneak3', 'sneak4']),
     creature: new Set(['idle']),
     weapon: new Set(['inventory']),
     prop: new Set(['static']),
@@ -206,7 +206,7 @@
         'inventory weapon selector must be pulse or flame.');
       const sneak = asset.pose.startsWith('sneak');
       if (sneak || asset.pose.startsWith('walk')) {
-        const actors = sneak ? ['newt'] : ['anne', 'newt', 'brackett', 'paris'];
+        const actors = sneak ? ['anne', 'newt'] : ['anne', 'newt', 'brackett', 'paris'];
         requireValue(asset.targetIds.length === 1 && actors.includes(asset.targetIds[0])
           && asset.weapon === 'none' && asset.facing === 1, 'walk frames must be right-facing individual unarmed poses.');
         walkers.add([asset.targetIds[0], asset.state, sneak ? 'sneak' : 'walk'].join('|'));
@@ -237,8 +237,7 @@
     }
     for (const key of walkers) {
       const [id, state, gait] = key.split('|');
-      const count = gait === 'sneak' ? 2 : 4;
-      for (let n = 1; n <= count; n++) {
+      for (let n = 1; n <= 4; n++) {
         requireValue(coverage.has(['person', id, gait + n, 'none', state, 1].join('|')),
           'incomplete walk cycle: ' + key);
       }

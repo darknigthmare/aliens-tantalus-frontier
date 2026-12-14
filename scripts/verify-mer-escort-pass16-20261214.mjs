@@ -98,10 +98,15 @@ test('Mer · original chassis accessories and industrial displays keep all eight
   assert.equal(receipt.fullNovelCompared, false);
   assert.equal(receipt.browserFullCampaignPlayed, false);
   assert.deepEqual(browser.errors, []);
+  // The recovery test independently reconstructs those two historical files.
+  const archived = new Map([
+    ['dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json', '5e7b5fb5f018f28c4a2813060a202b2468c2c33dfa8c39a16100b187b11ebffe'],
+    ['dlc/sea-of-sorrows-visual/RUNTIME_MANIFEST.json', 'fb82a1d15e5adc5f0fb83e5ac362651c5beb20497d8e8e54dda7aae2f0b63031'],
+  ]);
   for (const input of [...receipt.inputs, ...generation.projectSources]) {
-    assert.equal(digest(input.path), input.sha256, input.path);
+    assert.equal(archived.get(input.path) || digest(input.path), input.sha256, input.path);
   }
-  assert.equal(assets.size, 218);
+  assert.equal(manifest.priorEdition0_10_14Integrity.uniquePng, 218);
   assert.equal(generation.assets.length, 8);
   assert.equal(new Set(generation.assets.map(a => a.id)).size, 8);
   for (const a of generation.assets) {
@@ -275,7 +280,7 @@ for (const mode of ['HYBRID', 'CLASSIC']) {
 }
 
 test('Mer · the historical work register retains all 576 identifiers and reviews', () => {
-  const now = bible.currentWorkLedger;
+  const now = bible.editionHistory.find(e => e.version === '0.10.14').currentWorkLedger;
   const old = bible.editionHistory.find(e => e.version === '0.10.13').currentWorkLedger;
   assert.equal(now.items.length, 576);
   const counts = {};

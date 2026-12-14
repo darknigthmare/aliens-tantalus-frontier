@@ -192,6 +192,86 @@
   };
   const zones = { steam: 'Vapeur', arc: 'Arc électrique', gas: 'Gaz' };
 
+  // A local target never replaces the saved travel waypoint.
+  const machines = new WeakMap();
+  function selectedMachine(game) {
+    const target = machines.get(game.state);
+    if (!target) return null;
+    const current = root.SoSPngRenderer.machineFor(game, target.kindId);
+    if (!current || current.finished || current.target.id !== target.id) {
+      machines.delete(game.state);
+      return null;
+    }
+    return target;
+  }
+
+  function machineCards(game, section) {
+    const flag = pack.decor?.['survey-flag'];
+    if (flag?.mapNoteOnly && flag.sceneScope.includes(game.room.id)) {
+      const note = element('details', 'sos-survey');
+      const summary = element('summary', '', 'Variante audio · voir le balisage du relevé');
+      note.append(summary);
+      note.addEventListener('toggle', () => {
+        if (!note.open || note.querySelector('article')) return;
+        const body = element('article', 'sos-machine');
+        illustrate(body, 'decor', 'survey-flag');
+        body.append(element('p', '', 'Dans la dramatique audio, le fanion jaune indique le relevé. Le tissu et le piquet sont une interprétation graphique. Ce repère reste hors du parcours du roman.'));
+        note.append(body);
+      });
+      section.append(note);
+    }
+    const group = [];
+    for (const { kind } of game.room.dressing) {
+      const work = root.SoSPngRenderer?.machineFor?.(game, kind);
+      if (work) group.push({ kind, ...work });
+    }
+    if (!group.length) return;
+    const { kind, target, duration, finished, elapsed, fraction } = group[0];
+    const card = element('article', 'sos-machine');
+    card.dataset.machine = target.id;
+    const imageList = element('div', 'sos-machine-images');
+    for (const { key } of group) {
+      const piece = element('div');
+      illustrate(piece, 'decor', key);
+      piece.append(element('span', '', pack.decor[key].label));
+      imageList.append(piece);
+    }
+    const details = element('div');
+    const seconds = n => (Math.ceil(n * 10 - 1e-7) / 10).toFixed(1).replace('.', ',') + ' s';
+    const status = finished ? 'Manœuvre terminée' : elapsed ? 'Progression conservée' : 'À effectuer';
+    details.append(element('h4', '', target.label), element('strong', '', status + ' · ' + Math.floor(fraction * 100) + ' %'));
+    if (!finished) {
+      const remaining = seconds(duration - elapsed);
+      details.append(element('p', '', game.workCondition(target) || 'Maintenez la commande d’interaction au poste pendant ' + remaining + '.'));
+      const button = element('button');
+      button.type = 'button';
+      const refresh = () => {
+        const active = selectedMachine(game)?.id === target.id;
+        button.textContent = active ? 'Annuler le guidage' : 'Guider vers le poste';
+        button.setAttribute('aria-pressed', String(active));
+      };
+      button.addEventListener('click', () => {
+        if (selectedMachine(game)) machines.delete(game.state);
+        else {
+          const active = section.querySelector('[data-contact][aria-pressed="true"]');
+          if (active) active.click();
+          machines.set(game.state, { ...target, kindId: kind });
+        }
+        refresh();
+      });
+      section.addEventListener('click', event => {
+        if (event.target.closest('[data-contact]')) {
+          machines.delete(game.state);
+          refresh();
+        }
+      });
+      refresh();
+      details.append(button);
+    }
+    card.append(imageList, details);
+    section.append(card);
+  }
+
   function hazardCards(game, section) {
     for (const h of game.room.hazards || []) {
       const { phase, remaining } = game.hazardStatus(h);
@@ -454,6 +534,7 @@
     const destinations = new Map(Array.from(picker.options, opt => [opt.value, opt.textContent]));
     previewRoute(game, picker, destinations);
     shortcuts(game, picker, destinations);
+    machineCards(game, section);
     hazardCards(game, section);
     showContacts(game, section);
     crossingLog(game, section);
@@ -558,5 +639,5 @@
     if (this.canvas?.id === 'scene') decorate(this.game);
     return result;
   };
-  root.SoSEquipmentArt = Object.freeze({ version: 1, describe, decorate, speaker, selectedContact });
+  root.SoSEquipmentArt = Object.freeze({ version: 1, describe, decorate, speaker, selectedContact, selectedMachine });
 })(globalThis);

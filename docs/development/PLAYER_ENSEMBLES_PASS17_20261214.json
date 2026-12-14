@@ -1,0 +1,110 @@
+{
+  "schema": "player-ensembles-pass17",
+  "date": "2026-12-14",
+  "base": "4a171aa42d14544370e9baa804eaf24bf2f4c680",
+  "approved1to1": 0,
+  "scope": "Saut en course des avatars modulaires en mission et au vestiaire. Les quatre adaptations du vestiaire conservent leurs planches et leur statut.",
+  "prior": [
+    "docs/development/PLAYER_ENSEMBLES_PASS16_20261214.json"
+  ],
+  "history": {
+    "complete": 27,
+    "incomplete": 4,
+    "newVisualFiles": 0,
+    "open": [
+      "Walter, profil de la tenue de bord et dos de la capuche. Les profils V025 représentent la variante blessée.",
+      "David, ensemble de vues de la même tenue de 2012. Les planches du personnage 8R ne le documentent pas.",
+      "Spécialiste, vues de la variante exacte avec ses protections.",
+      "Technicien, série cohérente de vues avant, arrière et de profil."
+    ]
+  },
+  "sources": {
+    "src/player-locomotion-rig-v129.js": "f7bcd966724c7e113651089767de12c7fd180807adf091f5108b239dec07dfc0",
+    "src/player-motion-v188.js": "f05c058f1ae6e6085aa60d98b1f0adaaa5061310378cf901d8412d169d4029ee",
+    "src/player-appearance-preview-v126.js": "789be2568ff3221b73a9d2f7fbf4b540a216a91b5f8f34e31db1d641e51d36db"
+  },
+  "changes": [
+    "Les bras libres accompagnent le pas aérien opposé et la descente. Le poignet avant se dégage de la veste.",
+    "La botte avant s’approche du sol pendant la descente. L’angle et la semelle guident le raccord, en conservant la distance entre talon et pointe.",
+    "L’aperçu conserve les appuis avant impulsion et réception à partir de deux historiques numériques, un par sens. Les tenues n’entrent pas dans ce cache.",
+    "La respiration et l’inertie du sac passent par le calcul de mouvement du jeu. Le temps dans les airs ne fait plus avancer la marche du vestiaire."
+  ],
+  "preview": {
+    "frames": 722,
+    "hz": 120,
+    "loopSeconds": 1.5,
+    "airSeconds": 0.7,
+    "protocol": "Deux cycles dans chaque sens à 245 px/s. Déplacements maximaux en pixels du monde entre deux observations, par rapport au centre de la base du personnage. Chaque paire de mains représente les écarts horizontaux du poignet proche et verticaux du poignet éloigné par rapport aux épaules, arrondis au centième pendant les 84 instants du premier saut.",
+    "before": {
+      "maxStep": {
+        "hip": 4.023,
+        "knee": 27.815,
+        "ankle": 36.905,
+        "sole": 36.563,
+        "shoulder": 6.976,
+        "elbow": 9.553,
+        "hand": 11.478
+      },
+      "handPairsPerDirection": [
+        1,
+        1
+      ]
+    },
+    "after": {
+      "maxStep": {
+        "hip": 3.98,
+        "knee": 7.196,
+        "ankle": 6.508,
+        "sole": 6.645,
+        "shoulder": 2.0,
+        "elbow": 2.217,
+        "hand": 2.711
+      },
+      "handPairsPerDirection": [
+        84,
+        84
+      ]
+    }
+  },
+  "simulation": {
+    "frames": 410,
+    "opposed": 118,
+    "supportChanges": 4,
+    "protocol": "Deux passages à 120 Hz avec les observateurs de mission. Sens opposés, avec et sans sac. Le pied avant reste à 0,5 px au-dessus du bas de la boîte du personnage en fin de chute. Aucun appui ne lui est attribué en vol."
+  },
+  "browser": {
+    "chromium": "154.0.8037.57",
+    "errors": 0,
+    "captures": 172,
+    "pairs": {
+      "unchangedRun": 8,
+      "changedJump": 64,
+      "wardrobe": 4,
+      "mission": 10
+    },
+    "actors": [
+      "J1 Secours en altitude avec sac",
+      "J2 Maintenance des relais sans sac"
+    ],
+    "method": "Par version, 72 aperçus sur quatre ensembles, quatre poses demandées dans la fiche de tenue et dix captures de la mission coopérative de la Forge pilotée au clavier. Les vérifications de mission suivent des phases comparables, pas des instants identiques.",
+    "examples": {
+      "before/rescue-left-jump-0.35.png": "07f46668dd6738473e4c8d2bf5b14289e99fc695a1ee748da7a4e886e2371a13",
+      "before/relay-right-jump-0.6.png": "7adb9d55d9e4942b394338b391b2142476abc64bfbc44077bc81b2089d953e3e",
+      "before/wardrobe-left-0.35.png": "b6317bba272f3230ac998cdb6c770f6d129c56fda3d77f1644bfdb9b5d5ec5cb",
+      "before/mission-right-apex.png": "d6c3e873469d92c4209b85ea8e0be2361e7807fbd89abada9a6794a4ea493253",
+      "after/rescue-left-jump-0.35.png": "6ab16fc653d7c03e556b8da35a3c2058a2271b1400f015ffb6d72b5407bd7062",
+      "after/relay-right-jump-0.6.png": "c92be7642dd219042f83a07637ba5820adb0485beec40463d3204c4193049262",
+      "after/wardrobe-left-0.35.png": "aa87b1d60de5f7845e6ffcde0d7e0a0ae781f89d2d08cd6c76a2ce20707a0b91",
+      "after/mission-right-apex.png": "9cf7055d454abf2f2b216befeb989bbdeede9ff7134ffca2586e7cdd39342e1a"
+    }
+  },
+  "limits": [
+    "Les articulations sont mesurées sur le modèle du jeu. La superposition de certaines pièces reste possible de profil.",
+    "Les essais au clavier concernent un terrain plat préparé dans la Forge. La pose du sommet est échantillonnée autour de la vitesse verticale nulle.",
+    "L’aperçu utilise une courbe balistique nominale. Il ne simule pas les collisions d’une salle."
+  ],
+  "checks": [
+    "node --test scripts/verify-player-ensembles-pass17.mjs",
+    "python scripts/qa-player-ensembles-pass17.py --output /tmp/qa-tenues-pass17"
+  ]
+}

@@ -1548,14 +1548,18 @@ test('a missing late phase never borrows an early image or disables the early cy
 
 test('low steps alternate by distance, remain independent of upright cycles and retain native fallback', async () => {
   const { early, late } = wardrobeAssets();
-  const low = ['normal', 'late'].flatMap(state => [1, 2].map(i => {
+  const low = ['normal', 'late'].flatMap(state => [1, 2, 3, 4].map(i => {
     const name = 'newt-' + state + '-sneak' + i;
     return asset({ id: name, file: 'assets/' + name + '.png', state, weapon: 'none',
       targetIds: ['newt'], pose: 'sneak' + i });
   }));
   const check = assets => validateManifest({ ...empty(), assets });
   assert.throws(() => check([...early, ...late, ...low.slice(1)]), /incomplete walk cycle/);
-  assert.throws(() => check(low.slice(0, 2).map(a => ({ ...a, targetIds: ['anne'] }))));
+  const anne = low.slice(0, 4).map(a => ({ ...a, targetIds: ['anne'] }));
+  check(anne);
+  assert.throws(() => check(anne.slice(0, 2)), /incomplete walk cycle/);
+  assert.throws(() => check(anne.map(a => ({ ...a, state: 'late' }))));
+  assert.throws(() => check(anne.map(a => ({ ...a, targetIds: ['joel'] }))));
   const { renderer, calls, context, sim } = await runtime([...early, ...late, ...low]);
   const registry = context.ROP_SPRITES;
   renderer.reduced = false;
@@ -1564,9 +1568,9 @@ test('low steps alternate by distance, remain independent of upright cycles and 
     sim.s.phase = phase;
     for (let n = 0; n < 4; n++) {
       calls.length = 0;
-      renderer.person(person({ crouch: true, walk: n * Math.PI + .2 }), 'newt', true);
+      renderer.person(person({ crouch: true, walk: n * Math.PI / 2 + .2 }), 'newt', true);
       const src = pngs(calls)[0].args[0].src;
-      assert.ok(src.endsWith('/newt-' + (phase === 3 ? 'late' : 'normal') + '-sneak' + (n % 2 + 1) + '.png'));
+      assert.ok(src.endsWith('/newt-' + (phase === 3 ? 'late' : 'normal') + '-sneak' + (n + 1) + '.png'));
     }
   }
   renderer.reduced = true;
@@ -1577,4 +1581,35 @@ test('low steps alternate by distance, remain independent of upright cycles and 
   assert.equal(registry.walking('newt', .2, 'late', true), null);
   assert.equal(registry.walking('newt', .2, 'late').asset.pose, 'walk1');
   assert.equal(registry.walking('newt', .2, 'normal', true).asset.pose, 'sneak1');
+});
+
+test('Anne can change height without restarting her gait, including turns, stops and failed decodes', async () => {
+  const low = walkingAssets('anne').map(a => ({ ...a, id: a.id.replace('walk', 'sneak'),
+    file: a.file.replace('walk', 'sneak'), pose: a.pose.replace('walk', 'sneak') }));
+  const rest = asset({ id: 'anne-crouch', targetIds: ['anne'], file: 'assets/anne-crouch.png',
+    pose: 'crouch', weapon: 'none' });
+  const { renderer, calls, sim, context } = await runtime([rest, ...walkingAssets('anne'), ...low]);
+  renderer.reduced = false;
+  sim.s.character = 'anne';
+  const before = JSON.stringify(sim.s);
+  function verify(walk, facing, crouch, pose) {
+    calls.length = 0;
+    renderer.person(person({ crouch, walk, facing }), 'anne', true);
+    const images = pngs(calls);
+    assert.equal(images.length, pose ? 1 : 0);
+    if (pose) assert.ok(images[0].args[0].src.endsWith('/anne-' + pose + '.png'), pose);
+  }
+  verify(0, 1, true, 'crouch');
+  for (let n = 0; n < 8; n++) {
+    const facing = n < 4 ? 1 : -1;
+    const walk = n * Math.PI / 2;
+    verify(walk + .1, facing, true, 'sneak' + (n % 4 + 1));
+    verify(walk + .2, facing, false, 'walk' + (n % 4 + 1));
+    verify(walk + .3, facing, true, 'sneak' + (n % 4 + 1));
+    verify(walk + .3, facing, true, 'crouch');
+  }
+  context.ROP_SPRITES.entries.find(e => e.asset.id === 'anne-sneak4').status = 'failed';
+  verify(Math.PI * 4 + .1, 1, true, null);
+  verify(Math.PI * 4 + .2, 1, false, 'walk1');
+  assert.equal(JSON.stringify(sim.s), before);
 });

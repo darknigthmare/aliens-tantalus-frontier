@@ -1,3 +1,5 @@
+import { atWreckPass17, landWrecksPass17, normalizeWrecksPass17 } from './nacre-wrecks-pass17.js';
+import { createProbePass17, ART_PASS17 } from './nacre-wrecks-ui-pass17.js';
 import { drawMantaArtV188, MANTA_ART_V188, preloadMantaArtV188 } from './manta-art-v188.js';
 import { FIELD_PASS16 as field, SITES_PASS16 as sites, REEFS_PASS16, CURRENTS_PASS16, canReturnPass16,
   depthLockPass16, depthPatchPass16, hasSitePass16, newRunPass16, normalizeDepthsPass16,
@@ -15,7 +17,7 @@ const markers = { dock: 'P', west: 'A', east: 'B', beacon: '◆', charge: '+' };
 const rand = n => Math.abs(Math.sin(n * 91.8) * 25321) % 1;
 function preload() {
   preloadMantaArtV188(images);
-  for (const [k, path] of Object.entries(ART_PASS16)) {
+  for (const [k, path] of Object.entries({ ...ART_PASS16, east: ART_PASS17.east })) {
     const old = images.get(k);
     if (old && (!old.complete || old.naturalWidth)) continue;
     const image = new Image();
@@ -95,16 +97,19 @@ function paint(canvas, run, target, calm) {
     }
     c.restore();
   }
-  if (loaded('trawler')) {
+  {
     for (const key of ['west', 'east']) {
+      const sprite = key === 'east' && loaded('east') ? 'east' : 'trawler';
+      if (!loaded(sprite)) continue;
       const { x, y } = sites[key];
       c.save(); c.translate(x, y + 83);
       c.rotate(key === 'west' ? -.11 : .15);
-      if (key === 'east') c.scale(-1, 1);
-      c.globalAlpha = .93; c.drawImage(images.get('trawler'), -168, -56, 336, 112);
+      if (key === 'east' && sprite === 'trawler') c.scale(-1, 1);
+      c.globalAlpha = .93; c.drawImage(images.get(sprite), -168, -56, 336, 112);
       c.restore();
     }
   }
+  if (loaded('east') && canvas.dataset.secondBoat !== 'ready') canvas.dataset.secondBoat = 'ready';
   for (const id of ['charge', 'beacon']) {
     const { x, y } = sites[id];
     box(x - 4, y + 26, 8, 168, '#243e48');
@@ -152,7 +157,7 @@ function paint(canvas, run, target, calm) {
     c.fillStyle = '#385963'; c.fill();
   }
   for (const [id, { x, y }] of Object.entries(sites)) {
-    if (hasSitePass16(run, id)) continue;
+    if (hasSitePass16(run, id) && !['west', 'east'].includes(id)) continue;
     text(markers[id], sx + x * unit, sy + y * unit, id === 'beacon' ? amber : lime, 17);
   }
   circle(sx + run.x * unit, sy + run.y * unit, 6, '#ffffff', 2);
@@ -224,13 +229,33 @@ function openDepths(options, trigger) {
     for (const event of ['pointerup','pointercancel','lostpointercapture']) control.addEventListener(event, e => fingers.delete(e.pointerId));
     pad.append(control);
   }
-  modal.append(top, gauges, canvas, goal, choices, pad, message, help);
+  const chart = make('section');
+  chart.append(gauges, canvas, goal, choices, pad, message, help);
+  modal.append(top, chart);
   const active = () => modal.open && canAct(timeline);
   const clear = () => { target = null; keys.clear(); fingers.clear(); };
+  const chartTitle = heading.textContent;
+  const probe = createProbePass17({
+    ...options, host: modal, active, revision: () => state.revision,
+    checkpoint: () => !!atWreckPass17(run) && persist(),
+    failure: error => { clear(); paused = true; message.textContent = error; pause.textContent = t('Reprendre', 'Resume'); },
+    enter: title => {
+      clear(); paused = true; chart.hidden = true; pause.hidden = true;
+      heading.textContent = title; modal.scrollTop = 0;
+    },
+    leave: text => {
+      chart.hidden = false; heading.textContent = chartTitle; pause.hidden = false;
+      pause.textContent = 'Pause'; paused = false; last = null; carry = 0; mode = '';
+      feedback = text; feedbackUntil = run.ticks + 220; modal.scrollTop = 0;
+      panel(); canvas.focus({ preventScroll: true });
+    }
+  });
   function persist(decision = 'save') {
     if (finished || decision === 'save' && !dirty) return true;
     if (!canAct(timeline) || stale) return false;
-    const patch = depthPatchPass16(getSave(), state.revision, run, decision);
+    const patch = ['save', 'retry'].includes(decision)
+      ? depthPatchPass16(getSave(), state.revision, run, decision)
+      : landWrecksPass17(getSave(), state.revision, probe.state().revision, run, decision);
     if (!patch || !commit(patch)) {
       stale = !patch;
       paused = true; clear();
@@ -260,6 +285,8 @@ function openDepths(options, trigger) {
   function land(decision) {
     if (!active() || !canReturnPass16(run)) return;
     const first = !state.report, extra = !state.trawlers && hasSitePass16(run, 'west') && hasSitePass16(run, 'east');
+    const records = probe.state();
+    const bonus = records.west && records.east && !records.delivered;
     if (!persist(decision)) return;
     clear(); paused = true; finished = true; modal.dataset.depthFinished = decision;
     pause.hidden = true; choices.replaceChildren(); pad.style.display = 'none'; help.style.display = 'none';
@@ -268,7 +295,9 @@ function openDepths(options, trigger) {
       ? t('La flottille reprend la passe. Carburant +3, stabilité +5 au maximum.', 'The fleet reopens the pass. Up to +3 fuel, +5 stability.')
       : t('Navarre reconstitue le relevé des profondeurs. Recherche +7 au maximum.', 'Navarre reconstructs the depth survey. Up to +7 research.')
       : t('Le ponton reçoit votre nouveau relevé.', 'The pier receives your latest survey.')) +
-      (extra ? t(' Les familles reçoivent les deux journaux. Prime de 140 crédits.', ' The families receive both logs. 140-credit bonus.') : '');
+      (extra ? t(' Les familles reçoivent les deux journaux. Prime de 140 crédits.', ' The families receive both logs. 140-credit bonus.') : '') +
+      (bonus ? t(' Navarre rapproche les deux boîtes noires. Recherche +6 au maximum.',
+        'Navarre matches both recorders. Up to +6 research.') : '');
   }
   function addChoice(id, label, go) {
     const item = button(label, go);
@@ -278,7 +307,8 @@ function openDepths(options, trigger) {
   function panel() {
     if (finished) return;
     const beacon = hasSitePass16(run, 'beacon'), count = Number(hasSitePass16(run, 'west')) + Number(hasSitePass16(run, 'east'));
-    const next = lostPass16(run) ? 'lost' : canReturnPass16(run) ? 'return' : 'pilot';
+    const wreck = atWreckPass17(run);
+    const next = lostPass16(run) ? 'lost' : canReturnPass16(run) ? 'return' : wreck || 'pilot';
     if (next !== mode) {
       mode = next; choices.replaceChildren();
       pause.hidden = mode === 'lost'; pad.style.display = mode === 'lost' ? 'none' : 'grid';
@@ -288,6 +318,10 @@ function openDepths(options, trigger) {
           run = state.run; paused = false; last = null; message.textContent = ''; feedbackUntil = 0;
           pause.textContent = 'Pause'; panel();
         });
+      } else if (wreck) {
+        const done = probe.state()[wreck];
+        addChoice('explore-' + wreck, (done ? t('Revisiter', 'Revisit') : t('Explorer', 'Explore')) +
+          ' · ' + sites[wreck].label[ix] + ' [E]', () => probe.launch());
       } else if (mode === 'return') {
         if (state.report) addChoice('return', t('Rendre le rapport', 'File survey'), () => land('return'));
         else {
@@ -303,12 +337,14 @@ function openDepths(options, trigger) {
     hull.style.color = run.hull < 35 ? '#ff9b80' : lime;
     goal.textContent = mode === 'lost' ? t('La mission est interrompue.', 'Mission interrupted.')
       : mode === 'return' ? t('Au ponton. Choisissez la destination du relevé.', 'At the pier. Choose where to send the survey.')
+      : wreck ? probe.state()[wreck] ? t('Boîte noire récupérée. Vous pouvez poursuivre la plongée.', 'Recorder recovered. Continue the dive.')
+        : t('Envoyez la sonde chercher la boîte noire.', 'Send the probe to retrieve the recorder.')
       : beacon ? t('Balise à bord. Revenez au ponton P.', 'Beacon aboard. Return to pier P.')
       : t('Récupérez la balise ◆ au fond de la fosse.', 'Recover the beacon ◆ at the bottom of the trench.');
     if (!paused) {
       const note = run.holding ? sites[run.holding].label[ix] + ' · ' + Math.floor(run.dwell * 2.5) + '%'
         : feedbackUntil > run.ticks ? feedback
-          : t('A et B · journaux des chalutiers. La borne + recharge et répare une fois.', 'A and B · trawler logs. The + buoy recharges and repairs once.');
+          : t('A et B · journaux et boîtes noires. La borne + recharge et répare une fois.', 'A and B · logs and recorders. The + buoy recharges and repairs once.');
       if (message.textContent !== note) message.textContent = note;
     }
   }
@@ -331,6 +367,7 @@ function openDepths(options, trigger) {
   }
   function frame(now) {
     if (!active()) return;
+    if (probe.state().active) { raf = requestAnimationFrame(frame); return; }
     const delta = last === null ? 0 : Math.max(0, Math.min(200, now - last));
     last = now;
     if (!paused) {
@@ -356,6 +393,8 @@ function openDepths(options, trigger) {
     event.stopPropagation();
     if (event.ctrlKey || event.altKey || event.metaKey) return;
     const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+    if (probe.key(event, key)) return;
+    if (key === 'e' && !event.repeat && atWreckPass17(run) && !finished) { probe.launch(); return; }
     if (key === 'p' && !event.repeat) { toggle(); return; }
     if (!Object.hasOwn(inputMap, key) || paused || finished) return;
     if (key === ' ' && event.target.closest('button') && !event.target.hasAttribute('data-depth-steer')) return;
@@ -378,18 +417,26 @@ function openDepths(options, trigger) {
   document.body.append(modal); modal.showModal(); canvas.focus({ preventScroll: true });
   music('deep'); preload();
   if (lostPass16(run)) paused = true;
-  panel(); raf = requestAnimationFrame(frame);
+  panel(); probe.resume(); raf = requestAnimationFrame(frame);
 }
 
 export function mountDepthsPass16(options) {
   const { getSave, panel, button, make, t, lang } = options;
   const s = normalizeDepthsPass16(getSave()), lock = depthLockPass16(getSave(), lang);
-  const action = s.run ? t('Reprendre', 'Resume') : s.report ? t('Replonger', 'Dive again') : t('Plonger', 'Dive');
+  const wrecks = normalizeWrecksPass17(getSave());
+  const action = wrecks.active ? t('Reprendre la sonde', 'Resume probe') : s.run ? t('Reprendre', 'Resume') : s.report ? t('Replonger', 'Dive again') : t('Plonger', 'Dive');
   const trigger = button(t('La fosse · Pilotage libre · ', 'The trench · Free dive · ') + action,
     () => openDepths(options, trigger));
   trigger.dataset.depthsOpen = ''; trigger.disabled = Boolean(lock);
   trigger.style.cssText += ';width:100%;margin-top:10px';
   panel.append(trigger);
+  if (!lock) {
+    const completed = Number(!!wrecks.west) + Number(!!wrecks.east);
+    panel.append(make('p', t('Boîtes noires ', 'Recorders ') + completed + '/2 · ' +
+      (wrecks.delivered ? t('Archives transmises à Navarre.', 'Archives sent to Navarre.')
+        : t('Explorez A et B puis rendez la balise au ponton pour gagner 6 de recherche.',
+          'Explore A and B and return the beacon to the pier to earn 6 research.'))));
+  }
   if (lock) panel.append(make('p', lock, 'color:#b1c6ba'));
   else if (s.report) panel.append(make('p', (s.report.choice === 'fleet' ? t('Relevé remis à la flottille.', 'Survey sent to the fleet.')
     : t('Relevé confié à Navarre.', 'Survey sent to Navarre.')) +
