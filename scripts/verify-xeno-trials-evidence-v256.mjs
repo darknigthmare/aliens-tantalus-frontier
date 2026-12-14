@@ -45,7 +45,7 @@ test('Cadence • sixteen words in either language, out-of-order wins, no contin
 test('Cadence • native route navigation with simulated focus never starts, overwrites or resumes a pending ticket', () => {
   const button = { dataset: { evidenceRoute: routes[3].id } };
   const panel = { open: true, contains: v => v === button };
-  const dom = { evidence: panel, council: {}, recorder: {}, shift: {},
+  const dom = { evidence: panel, echo: { open: true }, council: {}, recorder: {}, shift: {},
     'character-route-picker': {}, 'character-route-select': { focus() { this.focused = true; } } };
   const state = profile({});
   const ui = Object.assign(Object.create(XenoTrialsUiV96.prototype), {
@@ -66,6 +66,6 @@ test('Cadence • native route navigation with simulated focus never starts, ove
   button.dataset.evidenceRoute = routes[3].id;
   assert.ok(follow(ui, button));
   assert.equal(ui.characterRouteV232, routes[3].id);
-  assert.ok(!panel.open && dom['character-route-select'].focused);
+  assert.ok(!panel.open && !dom.echo.open && dom['character-route-select'].focused);
   assert.equal(follow(ui, button), false);
 });

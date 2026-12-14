@@ -1,3 +1,4 @@
+import { validXenoTrialsHordeEchoV257, forwardXenoTrialsHordeEchoV257 } from './xeno-trials-horde-echo-v257.js';
 import { validXenoTrialsHordeCadenceV256, forwardXenoTrialsHordeCadenceV256 } from './xeno-trials-horde-cadence-v256.js';
 import { getXenoTrialsFighterV96 } from './xeno-trials-data-v96.js';
 import { getXenoTrialsHordeProtocolV180, XENO_TRIALS_HORDE_LIMITS_V180 as LIMITS } from './xeno-trials-horde-v180.js';
@@ -201,7 +202,7 @@ function admitSnapshot(snapshot, ticket) {
   const horde = raw.hordeV180;
   if (!record(horde) || horde.schema !== 180 || horde.protocolId !== protocol.id
     || !integer(horde.wave, 1, protocol.waves.length) || !(operation ? ['active', 'intermission', 'complete'] : ['active', 'intermission']).includes(horde.phase)
-    || !validXenoTrialsHordeCadenceV256(raw) || horde.waveCount !== protocol.waves.length || horde.totalEnemies !== protocol.totalEnemies || horde.maxConcurrent !== LIMITS.maxConcurrent
+    || !validXenoTrialsHordeEchoV257(raw) || !validXenoTrialsHordeCadenceV256(raw) || horde.waveCount !== protocol.waves.length || horde.totalEnemies !== protocol.totalEnemies || horde.maxConcurrent !== LIMITS.maxConcurrent
     || !integer(horde.nextSpawnTick, 0, raw.tick + LIMITS.reinforcementTicks)
     || !integer(horde.nextWaveTick, 0, raw.tick + LIMITS.intermissionTicks)) return null;
   const wave = protocol.waves[horde.wave - 1], earlier = protocol.waves.slice(0, horde.wave - 1);
@@ -290,7 +291,7 @@ export function isXenoTrialsCheckpointForwardV186(previous, next) {
   if (Boolean(a.operationV188) !== Boolean(b.operationV188)
     || a.operationV188 && (!isXenoTrialsOperationForwardV188(a.operationV188, b.operationV188)
       || !isXenoTrialsStageHazardsForwardV188(a.stageHazardsV188, b.stageHazardsV188))) return false;
-  if (!forwardXenoTrialsHordeCadenceV256(a, b) || next.tick < previous.tick || b.hordeV180.wave < a.hordeV180.wave || b.hordeV180.totalKills < a.hordeV180.totalKills
+  if (!forwardXenoTrialsHordeEchoV257(a, b) || !forwardXenoTrialsHordeCadenceV256(a, b) || next.tick < previous.tick || b.hordeV180.wave < a.hordeV180.wave || b.hordeV180.totalKills < a.hordeV180.totalKills
     || b.hordeV180.serial < a.hordeV180.serial || b.fighters[0].hp > a.fighters[0].hp) return false;
   for (const key of statsKeys) if ((b.fighters[0].stats[key] || 0) < (a.fighters[0].stats[key] || 0)) return false;
   if (next.tick === previous.tick) {

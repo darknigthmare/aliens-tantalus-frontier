@@ -5,6 +5,8 @@ import { getArbiterHordeProtocolV191 } from './xeno-arbiter-protocols-v191.js';
 import { XENO_TRIALS_HORDE_MINIGAMES_V213, getXenoTrialsHordeMinigameV213 } from './xeno-trials-horde-minigames-v213.js';
 import { resolveXenoTrialsHordeRelayV252 } from './xeno-trials-horde-relay-v252.js';
 import { resolveXenoTrialsHordePurgeV253 } from './xeno-trials-horde-purge-v253.js';
+import { XENO_TRIALS_HORDE_ECHO_V257, getXenoTrialsHordeEchoProtocolV257, createXenoTrialsHordeEchoV257,
+  advanceXenoTrialsHordeEchoV257 } from './xeno-trials-horde-echo-v257.js';
 import { XENO_TRIALS_HORDE_CADENCE_V256, advanceXenoTrialsHordeCadenceV256 } from './xeno-trials-horde-cadence-v256.js';
 import { advanceXenoTrialsHordeAirflowV255 } from './xeno-trials-horde-airflow-v255.js';
 import { resolveXenoTrialsHordeFormationV254 } from './xeno-trials-horde-formation-v254.js';
@@ -60,8 +62,13 @@ export const XENO_TRIALS_HORDE_BOARD_V213 = Object.freeze([
   ...XENO_TRIALS_HORDE_CADENCE_V256, ...XENO_TRIALS_HORDE_MINIGAMES_V213, ...XENO_TRIALS_HORDE_PROTOCOLS_V186
 ]);
 
+export const XENO_TRIALS_HORDE_BOARD_V257 = Object.freeze([
+  ...XENO_TRIALS_HORDE_CADENCE_V256, ...XENO_TRIALS_HORDE_ECHO_V257,
+  ...XENO_TRIALS_HORDE_MINIGAMES_V213, ...XENO_TRIALS_HORDE_PROTOCOLS_V186
+]);
+
 export function getXenoTrialsHordeProtocolV180(id) {
-  return getXenoTrialsHordeMinigameV213(id)
+  return getXenoTrialsHordeMinigameV213(id) || getXenoTrialsHordeEchoProtocolV257(id)
     || XENO_TRIALS_HORDE_PROTOCOLS_V186.find(protocol => protocol.id === id) || getArbiterHordeProtocolV191(id);
 }
 
@@ -74,6 +81,7 @@ export function createXenoTrialsHordeStateV180(id) {
     alive: 0, remaining: protocol.waves[0].total, concurrent: protocol.waves[0].concurrent,
     maxConcurrent: XENO_TRIALS_HORDE_LIMITS_V180.maxConcurrent, serial: 0, nextSpawnTick: 0,
     nextWaveTick: 0, opponentStats: { hits: 0, damage: 0, blocks: 0, specials: 0 },
+    ...(protocol.echoV257 ? { echoV257: createXenoTrialsHordeEchoV257() } : {}),
     ...(protocol.beatsV256 ? { cadenceV256: { openedTick: 0, pairs: 0 } } : {}),
     ...(protocol.bossFinaleV186 ? { bossFinaleV186: { ...protocol.bossFinaleV186 } } : {}) };
 }
@@ -120,10 +128,12 @@ export function advanceXenoTrialsHordeDirectorV180(match, spawn, notify = () => 
   if (state.remaining === 0 && state.alive === 0) {
     state.wavesCleared++;
     if (state.wave >= state.waveCount) { state.phase = 'complete'; return true; }
+    if (protocol.echoV257) state.echoV257 = { ...createXenoTrialsHordeEchoV257(), locks: state.echoV257.locks };
     state.phase = 'intermission'; state.nextWaveTick = match.tick + XENO_TRIALS_HORDE_LIMITS_V180.intermissionTicks;
     if (protocol.bossFinaleV186?.wave === state.wave + 1)
       notify('horde-boss-incoming-v186', { ...protocol.bossFinaleV186, arrivalTick: state.nextWaveTick });
   }
+  if (protocol.echoV257) advanceXenoTrialsHordeEchoV257(match, notify);
   if (state.wave === state.waveCount) resolveXenoTrialsHordePurgeV253(match, notify);
   if (state.remaining === 0 && wave.ingressV213) advanceXenoTrialsHordeAirflowV255(match, notify);
   return false;

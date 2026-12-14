@@ -18,12 +18,13 @@ import { synthConeHitsV110 } from './synth-combat-v110.js';
 import { XENO_TRIALS_ARENA_V105, getXenoTrialsBodyBoundsV105, getXenoTrialsBodyGapV105,
   resolveXenoTrialsBodiesV105 } from './xeno-trials-geometry-v105.js';
 import { createXenoTrialsBrainV119, stepXenoTrialsBrainV119 } from './xeno-trials-ai-v119.js';
-import { chooseXenoTrialsTacticsV256 } from './xeno-trials-ai-v256.js';
+import { chooseXenoTrialsTacticsV257 } from './xeno-trials-ai-v257.js';
 import { normalizeXenoTrialsRulesV119 } from './xeno-trials-modes-v119.js';
 import { XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V231 } from './xeno-trials-character-routes-v231.js';
 import { XENO_TRIALS_HORDE_LIMITS_V180 as HORDE_LIMITS, getXenoTrialsHordeProtocolV180,
   createXenoTrialsHordeStateV180, advanceXenoTrialsHordeDirectorV180 } from './xeno-trials-horde-v180.js';
 import { getXenoTrialsHordeSlotV186, getXenoTrialsHordeBossViewV186 } from './xeno-trials-horde-bosses-v186.js';
+import { validXenoTrialsHordeEchoV257 } from './xeno-trials-horde-echo-v257.js';
 import { validXenoTrialsHordeCadenceV256 } from './xeno-trials-horde-cadence-v256.js';
 import { getXenoTrialsHordeGateV213 } from './xeno-trials-horde-minigames-v213.js';
 import { getXenoTrialsOperationV188, createXenoTrialsOperationStateV188,
@@ -383,7 +384,7 @@ function aiInput(pair, dt, match = pair, canEngage = true) {
   const prior = pair.ai?.observation;
   const controls = stepXenoTrialsBrainV119(pair, dt, XENO_TRIALS_ATTACKS_V96, () => rng(match));
   if (!canEngage) return controls;
-  const tactics = chooseXenoTrialsTacticsV256(match, pair.fighters[1], pair.fighters[0], pair.ai,
+  const tactics = chooseXenoTrialsTacticsV257(match, pair.fighters[1], pair.fighters[0], pair.ai,
     XENO_TRIALS_ATTACKS_V96, controls, dt, pair.ai.decisions !== before, prior);
   return tactics === controls ? controls : input(tactics);
 }
@@ -1302,7 +1303,8 @@ export function restoreXenoTrialsHordeMatchV180(snapshot) {
     || value.config.roundsToWin !== 1) return null;
   const wave = protocol.waves[state.wave - 1], enemies = value.fighters.slice(1);
   const preceding = protocol.waves.slice(0, state.wave - 1).reduce((total, entry) => total + entry.total, 0);
-  if (!validXenoTrialsHordeCadenceV256(value) || state.waveCount !== protocol.waves.length || state.totalEnemies !== protocol.totalEnemies
+  if (!validXenoTrialsHordeCadenceV256(value) || !validXenoTrialsHordeEchoV257(value)
+    || state.waveCount !== protocol.waves.length || state.totalEnemies !== protocol.totalEnemies
     || !Number.isInteger(state.waveSpawned) || state.waveSpawned < enemies.length || state.waveSpawned > wave.total
     || state.waveKills !== state.waveSpawned - enemies.length || state.totalKills !== preceding + state.waveKills
     || state.totalRemaining !== protocol.totalEnemies - state.totalKills || state.alive !== enemies.length

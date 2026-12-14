@@ -5,7 +5,7 @@ import { createXenoTrialsMatchV96 } from '../src/xeno-trials-engine-v96.js';
 import { createXenoTrialsProgressV96 } from '../src/xeno-trials-progress-v96.js';
 import { resolveXenoTrialsActivityV119 } from '../src/xeno-trials-modes-v119.js';
 import { XENO_TRIALS_HORDE_PROTOCOLS_V180 as protocols, XENO_TRIALS_HORDE_PROTOCOLS_V186 as historicBoard,
-  XENO_TRIALS_HORDE_BOARD_V213 as currentBoard } from '../src/xeno-trials-horde-v180.js';
+  XENO_TRIALS_HORDE_BOARD_V257 as currentBoard } from '../src/xeno-trials-horde-v180.js';
 import { getXenoTrialsHordeBriefingV180, getXenoTrialsHordeViewV180 } from '../src/xeno-trials-horde-ui-v180.js';
 
 // DOM doubles exercise the production UI methods. Snapshot fixtures below test

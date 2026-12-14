@@ -1,4 +1,5 @@
 import { getXenoTrialsImpactV255 } from './xeno-trials-impact-v255.js';
+import { drawXenoTrialsImpactSpriteV257 } from './xeno-trials-impact-atlas-v257.js';
 
 // Local canvas units around the resolved contact, never a screen overlay.
 // Only simulation ticks drive animation, including hit pauses and replay seeks.
@@ -140,6 +141,12 @@ function drawContact(ctx, event, contact, style, age, floor, zoom, reduced) {
       glow.addColorStop(0, style.core + 'd8'); glow.addColorStop(.32, style.edge + '77');
       glow.addColorStop(1, style.edge + '00');
       ctx.fillStyle = glow; ctx.fillRect(-36, -36, 72, 72);
+    }
+    // The atlas contains its own splinters, arcs and returning sparks.
+    // Keep the restrained stationary vector cue for reduced motion.
+    if (drawXenoTrialsImpactSpriteV257(ctx, event.type, contact, age)) {
+      ctx.restore();
+      return;
     }
     sparks(ctx, style, event.id, spread, age);
     ctx.globalAlpha = opacity * (1 - age);

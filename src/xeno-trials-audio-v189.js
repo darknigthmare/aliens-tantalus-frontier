@@ -1,3 +1,5 @@
+import { XENO_TRIALS_ACCENTS_V257, getXenoTrialsAccentCueV257, getXenoTrialsAccentSoundV257,
+  getXenoTrialsAccentWaveV257 } from './xeno-trials-accents-v257.js';
 import { getXenoTrialsFootworkV256 } from './xeno-trials-footwork-v256.js';
 import { getXenoTrialsFighterV96 } from './xeno-trials-data-v96.js';
 import { createXenoTrialsScoreV256, XENO_TRIALS_SCORE_MODES_V256 } from './xeno-trials-score-v256.js';
@@ -24,8 +26,7 @@ const recipes = Object.freeze({
   evade: { priority: 31, cooldown: 21, tones: [[230, .09, 'sine', .031, -130]] },
   land: { priority: 15, cooldown: 15, tones: [[107, .07, 'triangle', .055, -52]] },
   step: { priority: 11, cooldown: 23, tones: [[135, .046, 'triangle', .026, -72]] },
-  parry: { priority: 89, cooldown: 14, tones: [[925, .15, 'sine', .053, 81]] },
-  riposte: { priority: 88, cooldown: 28, tones: [[462, .17, 'triangle', .07, 480], [231, .17, 'sine', .062, -132]] },
+  ...XENO_TRIALS_ACCENTS_V257,
   clasp: { priority: 67, cooldown: 22, tones: [[201, .06, 'triangle', .065, -110]] },
   breakout: { priority: 86, cooldown: 26, tones: [[525, .14, 'triangle', .05, 225]] },
   tag: { priority: 68, cooldown: 18, tones: [[415, .15, 'sine', .05, 210], [623, .10, 'triangle', .034, 310]] },
@@ -65,7 +66,8 @@ function cueFor(event, snapshot) {
       : ['signature-2', 'signature-3'].includes(event.kind) ? 'special' : event.kind === 'super-riposte' ? 'riposte'
       : ['ground-grab-v212', 'low', 'advance', 'air-hit'].includes(event.kind) ? 'light'
       : event.kind === 'anti-air' ? 'heavy' : null;
-    case 'hit': return event.damage > 0 ? event.side === 'player' ? 'hurt' : 'hit' : null;
+    case 'hit': return getXenoTrialsAccentCueV257(event, snapshot)
+      ?? (event.damage > 0 ? event.side === 'player' ? 'hurt' : 'hit' : null);
     case 'block': return 'block';
     case 'parry-v208': return 'parry';
     case 'get-up-v211': case 'evade-v207': return 'evade';
@@ -89,7 +91,7 @@ function cueFor(event, snapshot) {
     case 'operation-objective-v188': case 'operation-delivery-v188': return 'objective';
     case 'match-end': return snapshot?.phase === 'match-over' && snapshot.result?.completed === true
       && snapshot.result.winner === event.winner ? event.winner === 'player' ? 'victory' : event.winner === 'draw' ? 'draw' : 'defeat' : null;
-    default: return null;
+    default: return getXenoTrialsAccentCueV257(event, snapshot);
   }
 }
 function identityFor(snapshot) {
@@ -106,7 +108,9 @@ export function createXenoTrialsAudioV189({ audioDirector = null, audioContext =
   let context = audioDirector?.context || audioContext || null, ownedContext = false, bus = null;
   let enabled = true, stopped = false, paused = false, active = false, focused = true, status = 'locked';
   let identity = null, primed = false, consumedSerial = 0, lastTick = 0, emittedCues = 0, suppressedCues = 0;
-  let generation = 0, pendingUnlock = null, cancelUnlock = null, windowTick = 0, windowCount = 0;
+  let generation = 0, pendingUnlock = null, cancelUnlock = null;
+  const starts = [];
+  let background = null, duckUntil = 0;
   const voices = new Set(), cooldowns = new Map(), counts = Object.fromEntries(Object.keys(recipes).map(key => [key, 0]));
 
   let renderedBuffers = 0, lastSpatial = null, lastRoom = null;
@@ -143,6 +147,25 @@ export function createXenoTrialsAudioV189({ audioDirector = null, audioContext =
     const value = settings(); refreshContext();
     return enabled && value.enabled && value.master > 0 && value.effects > 0 && context?.state === 'running';
   }
+  function disconnectBus() {
+    try { background?.disconnect(); } catch {}
+    try { bus?.disconnect(); } catch {}
+    bus = background = null;
+    duckUntil = 0;
+  }
+  // The alert and score buses remain independent. Ramp the ordinary effects
+  // already sounding as well as new sources, using the audio clock only.
+  function lowerBackground() {
+    const param = background?.gain, now = context.currentTime;
+    if (!param || duckUntil <= now) return;
+    try {
+      param.cancelScheduledValues?.(now);
+      param.setValueAtTime(param.value, now);
+      param.linearRampToValueAtTime(.39, now + .009);
+      param.setValueAtTime(.39, duckUntil);
+      param.linearRampToValueAtTime(1, duckUntil + .09);
+    } catch { param.value = 1; }
+  }
   function release(voice) {
     if (!voices.delete(voice)) return;
     voice.source.onended = null;
@@ -150,14 +173,13 @@ export function createXenoTrialsAudioV189({ audioDirector = null, audioContext =
     try { voice.source.disconnect(); } catch {}
     try { voice.pan?.disconnect(); voice.gain.disconnect(); } catch {}
     audioDirector?.effectVoices?.delete?.(voice.source);
-    if (!voices.size && bus) { try { bus.disconnect(); } catch {} bus = null; }
+    if (!voices.size) disconnectBus();
   }
   function silence(suspendOwned = true, keepMusic = false) {
     if (!keepMusic) score.silence();
     feet.clear();
     for (const voice of [...voices]) release(voice);
-    try { bus?.disconnect(); } catch {}
-    bus = null;
+    disconnectBus();
     if (suspendOwned && ownedContext && context?.state === 'running') {
       try { context.suspend?.()?.catch?.(() => {}); } catch {}
     }
@@ -176,17 +198,25 @@ export function createXenoTrialsAudioV189({ audioDirector = null, audioContext =
   function reap() {
     for (const voice of [...voices]) if (!voice.hum && voice.endsAt <= (context?.currentTime || 0)) release(voice);
   }
-  function play({ pcm, tone, pan = 0, rate = 1, volume = 1, room = null, priority = 0 }) {
+  function play({ pcm, tone, pan = 0, endPan = null, rate = 1, volume = 1, room = null, priority = 0 }) {
     const hum = room !== null;
     while (voices.size >= limits.maxVoices) {
       const victim = [...voices].reduce((best, voice) => !voice.hum && (!best || voice.priority < best.priority) ? voice : best, null);
       if (!victim || (!hum && victim.priority > priority)) return false;
       release(victim);
     }
-    const target = output(); if (!target) return false;
+    let target = output(); if (!target) return false;
     let source, gain, stereo;
     try {
       const now = context.currentTime;
+      if (priority < 80) {
+        if (!background) {
+          background = context.createGain();
+          background.connect(target);
+          lowerBackground();
+        }
+        target = background;
+      }
       let duration;
       gain = context.createGain();
       if (pcm) {
@@ -209,9 +239,13 @@ export function createXenoTrialsAudioV189({ audioDirector = null, audioContext =
         }
       }
       source.connect(gain);
-      if (pan && typeof context.createStereoPanner === 'function') {
+      if ((pan || endPan !== null) && typeof context.createStereoPanner === 'function') {
         stereo = context.createStereoPanner();
         stereo.pan.value = pan;
+        if (endPan !== null && stereo.pan.linearRampToValueAtTime) {
+          stereo.pan.setValueAtTime?.(pan, now);
+          stereo.pan.linearRampToValueAtTime(endPan, now + duration);
+        }
         gain.connect(stereo); stereo.connect(target);
       } else gain.connect(target);
       const voice = { source, gain, pan: stereo, hum, room, priority, endsAt: hum ? Infinity : now + duration };
@@ -227,14 +261,14 @@ export function createXenoTrialsAudioV189({ audioDirector = null, audioContext =
       if (failed) release(failed);
       else {
         try { source?.disconnect(); gain?.disconnect(); stereo?.disconnect(); } catch {}
-        if (!voices.size && bus) { try { bus.disconnect(); } catch {} bus = null; }
+        if (!voices.size) disconnectBus();
       }
       return false;
     }
   }
   function bufferFor(sound) {
     if (!context?.createBufferSource || !context.createBuffer) return null;
-    try { return getXenoTrialsWaveV255(context, sound); } catch { return null; }
+    try { return getXenoTrialsAccentWaveV257(context, sound) ?? getXenoTrialsWaveV255(context, sound); } catch { return null; }
   }
   function syncHum(snapshot, room) {
     const existing = [...voices].find(voice => voice.hum);
@@ -271,6 +305,12 @@ export function createXenoTrialsAudioV189({ audioDirector = null, audioContext =
   }
   function prime(snapshot) {
     const nextIdentity = identityFor(snapshot); if (!nextIdentity) return false;
+    // A direct resume on an earlier replay frame also primes the cursor.
+    // Future cooldowns and budget entries cannot follow it backwards.
+    if (primed && (identity !== nextIdentity || snapshot.tick < lastTick || snapshot.serial < consumedSerial)) {
+      silence(false); cooldowns.clear(); starts.length = 0;
+    }
+    while (starts.length && snapshot.tick - starts[0] >= limits.ticksPerSecond) starts.shift();
     identity = nextIdentity; consumedSerial = snapshot.serial; lastTick = snapshot.tick; primed = true;
     return true;
   }
@@ -328,7 +368,6 @@ export function createXenoTrialsAudioV189({ audioDirector = null, audioContext =
     const newMatch = !primed || identity !== nextIdentity || snapshot.tick < lastTick || snapshot.serial < consumedSerial;
     const pending = newMatch ? [] : (Array.isArray(snapshot.events) ? snapshot.events : []).filter(event => integer(event?.id)
       && event.id > consumedSerial && event.id <= snapshot.serial && integer(event.tick) && event.tick <= snapshot.tick);
-    if (newMatch) { silence(false); cooldowns.clear(); windowTick = snapshot.tick; windowCount = 0; }
     const previousTick = lastTick;
     prime(snapshot); // Muted, blurred and paused events are consumed, never queued.
     const stageId = options.stageId ?? snapshot.stageLinksV239?.currentStageId ?? snapshot.config.stageId;
@@ -344,7 +383,6 @@ export function createXenoTrialsAudioV189({ audioDirector = null, audioContext =
     const continued = !newMatch && status === 'running' && room === lastRoom;
     reap(); status = 'running'; syncHum(snapshot, room);
     lastRoom = room;
-    if (snapshot.tick - windowTick >= limits.ticksPerSecond) { windowTick = snapshot.tick; windowCount = 0; }
     const grouped = new Map();
     for (const event of pending) {
       const cue = cueFor(event, snapshot); if (!cue) continue;
@@ -365,6 +403,9 @@ export function createXenoTrialsAudioV189({ audioDirector = null, audioContext =
     }
     // If the second take-down arrives within one render frame, only announce success.
     if (grouped.has('pair')) grouped.delete('pairStart');
+    if (grouped.has('clashResolve') || grouped.has('clashTie')) {
+      grouped.delete('clashGround'); grouped.delete('clashAir');
+    }
     if (ambience && !tacticalMix && continued && room === 'rail' && !options.reducedMotion && snapshot.phase === 'active') {
       const rail = getXenoTrialsRailCueV255(previousTick, snapshot.tick);
       if (rail) grouped.set(rail.cue, rail);
@@ -372,20 +413,30 @@ export function createXenoTrialsAudioV189({ audioDirector = null, audioContext =
     let accepted = 0;
     for (const [cue, event] of [...grouped].sort((a, b) => recipes[b[0]].priority - recipes[a[0]].priority)) {
       const recipe = recipes[cue];
-      const budget = limits.maxCuesPerSecond - (recipe.priority === 100 ? 0 : recipe.priority >= 85 ? 1 : recipe.priority < 20 ? 5 : 2);
-      if (accepted >= limits.maxCuesPerObservation || windowCount >= budget
+      // Sliding one-second budget. Preserve a slot each for a defensive
+      // answer, an Echo/round alert, and the definitive match result.
+      const reserve = recipe.priority === 100 ? 0 : recipe.priority >= 95 ? 1 : recipe.priority >= 85 ? 2
+        : recipe.priority < 20 ? 5 : 3;
+      if (accepted >= limits.maxCuesPerObservation || starts.length >= limits.maxCuesPerSecond - reserve
         || snapshot.tick - (cooldowns.get(cue) ?? -Infinity) < recipe.cooldown) { suppressedCues++; continue; }
-      const sound = recipe.priority < 10 ? event : getXenoTrialsSoundV255(cue, event, snapshot, options.camera);
+      const sound = recipe.priority < 10 ? event : getXenoTrialsAccentSoundV257(
+        getXenoTrialsSoundV255(cue, event, snapshot, options.camera), event, snapshot);
       const floor = ['step', 'land', 'brake', 'jump'].includes(cue);
       if (floor && Number.isFinite(event.strength)) sound.volume = Math.min(1.12, .63 + .48 * event.strength);
-      const pcm = textured.has(cue) ? bufferFor(floor ? { ...sound, room } : sound) : null;
+      const pcm = textured.has(cue) || Object.hasOwn(XENO_TRIALS_ACCENTS_V257, cue)
+        ? bufferFor(floor ? { ...sound, room } : sound) : null;
       // Keep defensive tells at their calibrated level. Reduce competing
       // actions instead of boosting the shared bus or changing music volume.
       const volume = (sound.volume ?? 1) * (tacticalMix && recipe.priority < 80 ? .42 : 1);
       let heard = pcm && play({ ...sound, pcm, volume, priority: recipe.priority });
-      if (!heard) for (const tone of recipe.tones) heard = play({ tone, volume, pan: sound.pan, priority: recipe.priority }) || heard;
+      if (!heard) for (const tone of recipe.tones) heard = play({ tone, volume, pan: sound.pan,
+        endPan: sound.endPan, priority: recipe.priority }) || heard;
+      if (heard && recipe.priority >= 85) {
+        duckUntil = context.currentTime + .16;
+        lowerBackground();
+      }
       if (heard) lastSpatial = { cue, pan: sound.pan, family: sound.family ?? null, heavy: sound.heavy ?? false, style: sound.style ?? null };
-      if (heard) { accepted++; windowCount++; emittedCues++; counts[cue]++; cooldowns.set(cue, snapshot.tick); }
+      if (heard) { accepted++; starts.push(snapshot.tick); emittedCues++; counts[cue]++; cooldowns.set(cue, snapshot.tick); }
     }
     return accepted > 0;
   }
@@ -398,6 +449,7 @@ export function createXenoTrialsAudioV189({ audioDirector = null, audioContext =
     return { ...diag, diag: { ...diag }, status: stopped ? 'stopped' : status, contextState: context?.state || 'uncreated',
       usingSharedContext: Boolean(audioDirector || audioContext), lastTick, suppressedCues,
       scoreV256: { ...score.state(), mode: scoreMode },
+      accentsV257: { backgroundReduced: Boolean(background && duckUntil && duckUntil + .09 > context?.currentTime), recentCues: starts.length },
       resonanceV255: { tacticalMix, renderedBuffers, room: lastRoom, last: lastSpatial && { ...lastSpatial } }, counts: { ...counts }, timers: 0, animationFrames: 0 };
   }
   if (initialSnapshot) prime(initialSnapshot);

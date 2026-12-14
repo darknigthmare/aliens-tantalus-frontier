@@ -1,3 +1,5 @@
+import { readXenoTrialsStageEchoV257, drawXenoTrialsStageEchoV257 } from './xeno-trials-stage-echo-v257.js';
+import { warmXenoTrialsImpactAtlasV257 } from './xeno-trials-impact-atlas-v257.js';
 import { getXenoTrialsFootworkViewV256, drawXenoTrialsFootworkV256, drawXenoTrialsAirShadowV256 } from './xeno-trials-footwork-fx-v256.js';
 import { drawXenoTrialsImpactFxV255 } from './xeno-trials-impact-fx-v255.js';
 import { getXenoTrialsPaintedAssetsV254 as getXenoTrialsPaintedAssetsV240, getXenoTrialsPaintedEntriesV254 as getXenoTrialsPaintedEntriesV240, getXenoTrialsPaintedNativePoseV254 as getXenoTrialsPaintedNativePoseV240, getXenoTrialsPaintedEnvelopeV254 as getXenoTrialsPaintedEnvelopeV240, getXenoTrialsPaintedFighterEnvelopeV254 as getXenoTrialsPaintedFighterEnvelopeV240, drawXenoTrialsPaintedFrameV254 as drawXenoTrialsPaintedFrameV240 } from './xeno-trials-painted-atlas-v254.js';
@@ -76,6 +78,7 @@ import { drawXenoTrialsHordeBreachV251 } from './xeno-trials-horde-breach-v251.j
 import { drawXenoTrialsHordeRelayV252, getXenoTrialsHordeRelayV252 } from './xeno-trials-horde-relay-v252.js';
 import { drawXenoTrialsHordePurgeV253, getXenoTrialsHordePurgeV253 } from './xeno-trials-horde-purge-v253.js';
 import { drawXenoTrialsHordeFormationV254 } from './xeno-trials-horde-formation-v254.js';
+import { drawXenoTrialsHordeEchoV257 } from './xeno-trials-horde-echo-v257.js';
 import { drawXenoTrialsHordeCadenceV256 } from './xeno-trials-horde-cadence-v256.js';
 import { drawXenoTrialsHordeAirflowV255 } from './xeno-trials-horde-airflow-v255.js';
 import { readXenoTrialsOrsayV254, drawXenoTrialsOrsayRearV254, drawXenoTrialsOrsayFrontV254 } from './xeno-trials-orsay-v254.js';
@@ -398,6 +401,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     grappleViewV153: hordeProtocol ? null : getXenoTrialsGrappleViewV153(match),
     cameraV119: { zoom: cameraView.zoom, center: cameraView.center, pixelsPerMeter: cameraView.pixelsPerMeter },
     supersV148: match.fighters.map(fighter => ({ side: fighter.side, ...getXenoTrialsSuperReadinessV148({ ...match, presentation: presentationView() }, fighter, getXenoTrialsFighterV96(fighter.id)) })),
+    stageEchoV257: readXenoTrialsStageEchoV257(stage.id, cameraView, match.tick, reduceMotion()),
     stageAnimationV147: getXenoTrialsStageMotionV147(stage.id, match.tick, reduceMotion()),
     stageDepthV180: (() => {
       const view = getXenoTrialsStageDepthViewV180(stage.id, cameraView, match.tick, { reducedMotion: reduceMotion(), phase: match.phase, phaseTime: match.phaseTime });
@@ -560,6 +564,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     if (match.phase === 'match-over') return match.result.winner === 'player' ? 'Simulation terminée : victoire.' : match.result.winner === 'opponent' ? 'Simulation terminée : défaite.' : 'Simulation terminée : égalité.';
     return `Manche ${match.round}, ${Math.ceil(match.timeRemaining)} secondes. Santé ${Math.ceil(match.fighters[0].hp)} contre ${Math.ceil(match.fighters[1].hp)}.`;
   }
+  let previousPlayerHpV257, previousPartnerHpV257;
   function notify(force = false) {
     const player = match.fighters[0], presentationBlocks = presentationView().blocksSimulation;
     sound.observeState(match, { active: loaded && running && !stopped && !isPaused() && !presentationBlocks,
@@ -572,8 +577,13 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     const playerParryCue = parry.openingTicks > 0
       ? (getXenoTrialsRiposteReadinessV208(match, player, definition).ready ? 'riposte' : 'opening')
       : parry.active ? 'parry' : '';
-    if (stopped || !force && groundBreakState === lastGroundBreakState && groundRecoveryHint === lastGroundRecoveryHint
+    // Skip the usual 120 ms throttle on a visible health change. Crowd HP
+    // never drives HTML updates. The trace still follows the simulation clock.
+    const partnerHp = hordeProtocol && !coopV234 ? undefined : match.fighters[1]?.hp;
+    const lossChanged = options.htmlHud && (player.hp !== previousPlayerHpV257 || partnerHp !== previousPartnerHpV257);
+    if (stopped || !force && !lossChanged && groundBreakState === lastGroundBreakState && groundRecoveryHint === lastGroundRecoveryHint
       && playerSuperReady === lastPlayerSuperReady && playerParryCue === lastPlayerParryCue && notifyElapsed < .12) return;
+    previousPlayerHpV257 = player.hp; previousPartnerHpV257 = partnerHp;
     lastGroundBreakState = groundBreakState;
     lastGroundRecoveryHint = groundRecoveryHint;
     lastPlayerSuperReady = playerSuperReady;
@@ -613,6 +623,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     else if (!getXenoTrialsFranchiseStageSceneV192(stage.id) && !getXenoTrialsStageSceneV190(stage.id)?.replacesArena) {
       drawXenoTrialsArenaLayersV119(context, stage, images, cameraView, match.tick,
         { reducedMotion: reduceMotion(), phase: match.phase, phaseTime: match.phaseTime, roundWinner: match.roundWinner });
+      drawXenoTrialsStageEchoV257(context, readXenoTrialsStageEchoV257(stage.id, cameraView, match.tick, reduceMotion()));
       drawXenoTrialsStageMotionV147(context, stage, cameraView, match.tick, reduceMotion(), { ...match, presentation: presentationView() });
     }
     stageSceneRearV190 = drawXenoTrialsStageRearV190(context, stage, images, cameraView, match.tick,
@@ -1168,6 +1179,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
       drawXenoTrialsHordeFormationV254(context, match, cameraView, currentLanguageV185());
       drawXenoTrialsHordeAirflowV255(context, match, cameraView, currentLanguageV185(), reduceMotion());
       drawXenoTrialsHordeCadenceV256(context, match, currentLanguageV185(), reduceMotion());
+      drawXenoTrialsHordeEchoV257(context, match, cameraView, currentLanguageV185(), reduceMotion());
     }
     if (hordeProtocol && options.htmlHud !== true) {
       const player = match.fighters[0], def = getXenoTrialsFighterV96(player.id), horde = match.hordeV180;
@@ -1601,6 +1613,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     } else {
       const wasBlocking = presentationView().blocksSimulation, beforeRound = match.round, beforePhase = match.phase;
       const beforeHordePhase = match.hordeV180?.phase;
+      const beforeEcho = match.hordeV180?.echoV257 && match.serial;
       const cadence = match.hordeV180?.cadenceV256, beforePairs = cadence?.pairs, beforeOpening = cadence?.openedTick;
       const operation = match.operationV188;
       const completedBefore = operation ? countCompleted(operation.completed) : 0;
@@ -1670,6 +1683,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
       else checkpointNow(roundStarted ? 'round-start' : roundEnded ? 'round-end' : 'periodic');
       if (stopped) return;
       notifyElapsed += dt; render(); notify(match.phase === 'match-over' && !emittedResult
+        || beforeEcho !== undefined && match.serial > beforeEcho && match.events.some(e => e.id > beforeEcho && e.type === 'horde-echo-v257')
         || beforePairs !== cadence?.pairs || beforeOpening !== cadence?.openedTick
         || practiceV207?.hasCueChangeV213() || advancedTrainingV234?.hasCueChange?.());
       if (match.phase === 'match-over' && !outroPlaying()) { running = false; clearInputs(); }
@@ -1705,6 +1719,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     loading = (async () => {
       render(); notify(true);
       if (stopped) return false;
+      if (!reduceMotion()) warmXenoTrialsImpactAtlasV257(context);
       const preloadFighters = hordeProtocol ? [...(coopV234 ? match.fighters.slice(0, 2) : [match.fighters[0]]), ...hordeProtocol.opponentIds.map(id => ({ id }))] : teamFightersV232();
       const paths = [...new Set(preloadFighters.map(f => getXenoTrialsArtV96(f.id, f.variant).path))];
       const preloadStagesV239 = match.stageLinksV239 ? XENO_TRIALS_STAGE_LINKS_V239.stageIds

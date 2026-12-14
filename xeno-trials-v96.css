@@ -708,3 +708,93 @@
   #xeno-trials-v96 .xt-tape-v256 { grid-template-columns: minmax(0,1fr); padding: 12px; }
   #xeno-trials-v96 .xt-tracks-v256 { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
+
+/* Écho • combat telemetry shares the two native HUD rows. */
+#xeno-trials-v96[data-xt-step="combat"] .xt-match-hud .xt-vitals > .xt-loss-v257 {
+  grid-area: 3 / 1 / 4 / -1;
+  margin: 1px;
+  align-self: stretch;
+  z-index: 1;
+  min-width: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#07131270 calc(10% - 1px) 10%),
+    linear-gradient(90deg,transparent var(--lost-start),#fb8063 var(--lost-start),
+      #a84234 calc(var(--lost-start) + var(--lost-length)),transparent calc(var(--lost-start) + var(--lost-length)));
+}
+#xeno-trials-v96[data-xt-step="combat"] .xt-match-hud[data-trace="true"] .xt-vitals-opponent > :is(.xt-hp-meter,.xt-loss-v257,.xt-super-meter-v148,.xt-stamina-meter) {
+  transform: scaleX(-1);
+}
+#xeno-trials-v96[data-xt-step="combat"] .xt-match-hud .xt-vitals > .xt-rounds-v257 {
+  grid-area: 1 / 1 / 2 / -1;
+  pointer-events: none;
+  color: #ffe2a0;
+  font: 700 clamp(9px,1.06cqw,14px)/1 monospace;
+  text-align: right;
+  letter-spacing: .12em;
+  white-space: pre;
+}
+#xeno-trials-v96[data-xt-step="combat"] .xt-match-hud .xt-vitals-opponent > .xt-rounds-v257 { text-align: left; color: #b9e8ed; }
+#xeno-trials-v96[data-xt-step="combat"] .xt-match-hud .xt-vitals > .xt-rounds-v257[data-loss="true"] { color: #ffad93; }
+#xeno-trials-v96[data-xt-step="combat"] .xt-match-hud .xt-vitals > .xt-super-meter-v148[data-ready="true"] {
+  outline: 1px solid #fff5c9;
+  box-shadow: 0 0 7px #ffd06c60;
+}
+@container (max-width:1020px) {
+  #xeno-trials-v96[data-xt-step="combat"] .xt-match-hud .xt-vitals > .xt-rounds-v257 { display:none; }
+}
+
+/* Four channels of the recovered 03:17 transmission. */
+#xeno-trials-v96 .xt-echo { border-color: #426565; background:#0a1518; color:#d1e4e1; }
+#xeno-trials-v96 .xt-echo summary { background: linear-gradient(100deg,#13292c,#17383c); color:#a9e6d7; }
+#xeno-trials-v96 .xt-echo-console {
+  display:grid; grid-template-columns: minmax(190px,24%) minmax(0,1fr) minmax(130px,20%);
+  align-items:center; gap:clamp(12px,2vw,26px); padding:clamp(12px,2vw,24px);
+  background:linear-gradient(110deg,#101e22,#102224 80%,#142424);
+}
+#xeno-trials-v96 .xt-echo-console h3 { color: #e6f3e8; letter-spacing:-.03em; font:700 clamp(22px,2.6vw,34px)/1.15 system-ui; margin:6px 0; }
+#xeno-trials-v96 .xt-echo-console > button { margin:0; border-color:#d9b379; color:#ffe4ab; background:#332b1e; }
+#xeno-trials-v96 .xt-echo-console > div > span, #xeno-trials-v96 .xt-echo-band > div {
+  color:#9fd3ca; font:700 12px/1.5 monospace; text-transform:uppercase; letter-spacing:.08em;
+}
+#xeno-trials-v96 .xt-echo .xt-echo-status { color:#bbd3d1; }
+#xeno-trials-v96 .xt-echo .xt-echo-status[data-solved="true"] { color:#ffe4ab; }
+#xeno-trials-v96 .xt-echo-scope {
+  background-color:#071718;
+  background-image:linear-gradient(#7bb1aa19 1px,transparent 1px),linear-gradient(90deg,#7bb1aa19 1px,transparent 1px);
+  background-size:5% 12.5%; box-shadow:0 0 0 3px #080f10,inset 0 0 24px #000a; border:1px solid #325351; border-radius:8px; padding:4px;
+}
+#xeno-trials-v96 .xt-echo-scope svg { display:block; width:100%; }
+#xeno-trials-v96 .xt-echo-keys { display:flex; flex-wrap:wrap; gap:4px; margin-top:12px; }
+#xeno-trials-v96 .xt-echo-bands { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px; background:#2e4547; border-top:1px solid #2e4547; }
+#xeno-trials-v96 .xt-echo-band { background:#0a1518; padding:14px; overflow-wrap:anywhere; }
+#xeno-trials-v96 .xt-echo-band > div { display:flex; flex-wrap:wrap; gap:4px; justify-content:space-between; }
+#xeno-trials-v96 .xt-echo-band > div b { color:#91a3a5; }
+#xeno-trials-v96 .xt-echo-band[data-resolved="true"] > div b { color:#ffc272; }
+#xeno-trials-v96 .xt-echo-band h4 { color:#ecf6f1; font:650 17px/1.2 system-ui; min-height:2.4em; margin:6px 0 12px; }
+#xeno-trials-v96 .xt-echo-band p { margin-top:14px; color:#f7d4a2; }
+#xeno-trials-v96 .xt-echo-band button, #xeno-trials-v96 .xt-echo-keys button {
+  color:#d0e9e6; cursor:pointer; background:#132529; border:1px solid #2f4a4e;
+  font:600 13px/1.3 system-ui; padding:8px 10px; text-align:left;
+}
+#xeno-trials-v96 .xt-echo-band button {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center;
+  gap:5px 10px; margin-top:4px; width:100%;
+}
+#xeno-trials-v96 .xt-echo-band button b { font:600 12px monospace; color:#a6cecf; }
+#xeno-trials-v96 .xt-echo-band i { display:flex; grid-column:1/-1; gap:3px; }
+#xeno-trials-v96 .xt-echo-band i > * { height:2px; flex:1; background:#395050; }
+#xeno-trials-v96 .xt-echo-band i em { background:#8ce5c4; }
+#xeno-trials-v96 .xt-echo-band button[data-complete="true"] { border-color:#52927e; background:#162f29; }
+#xeno-trials-v96 .xt-echo button:disabled { opacity:.68; cursor:default; }
+#xeno-trials-v96 .xt-echo button:is([aria-current], :hover:not(:disabled), :focus-visible) { color:#ffdfa0; border-color:#dfac64; background:#332c1c; }
+@media (max-width:1060px) {
+  #xeno-trials-v96 .xt-echo-bands { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #xeno-trials-v96 .xt-echo-console { grid-template-columns: minmax(140px,30%) minmax(0,1fr); }
+  #xeno-trials-v96 .xt-echo-console > button { grid-column:1/-1; }
+}
+@media (max-width:640px) {
+  #xeno-trials-v96 :is(.xt-echo-console,.xt-echo-bands) { grid-template-columns:minmax(0,1fr); }
+  #xeno-trials-v96 .xt-echo-scope { width:min(100%,240px); box-sizing:border-box; margin:auto; }
+  #xeno-trials-v96 .xt-echo-band h4 { min-height:0; }
+}

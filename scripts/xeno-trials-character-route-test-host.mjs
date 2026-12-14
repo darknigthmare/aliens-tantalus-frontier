@@ -74,7 +74,7 @@ export function verifyRoutePicker(routes, { prefixOnly = false } = {}) {
 
 // Native engine against the CPU. Only the presentation countdown is omitted.
 // No result, AI action, health, meter, position or chapter clear is injected.
-export function tick(match) {
+export function tick(match, lightRange = 60) {
   if (match.phase === 'round-over') {
     if (match.phaseTime <= 0) nextXenoTrialsRoundV96(match);
     stepXenoTrialsMatchV96(match, step, {}, null);
@@ -89,7 +89,7 @@ export function tick(match) {
     parry: !!threat && gap < 120 && gesture.age >= spec.startup - .05 && gesture.age < spec.startup + .02,
     crouch: !!threat && gesture.kind === 'low',
     heavy: opening && gap < 80 && match.tick % 3 === 0,
-    light: !opening && !threat && player.stamina > 28 && gap <= 60 && match.tick % 3 === 0 };
+    light: !opening && !threat && player.stamina > 28 && gap <= lightRange && match.tick % 3 === 0 };
   stepXenoTrialsMatchV96(match, step, controls, null);
 }
 
@@ -107,7 +107,7 @@ function backupRoundTrip(state) {
   return restored.progress();
 }
 
-export function verifyNativeRoute(route, view, key, { replayFinale = false } = {}) {
+export function verifyNativeRoute(route, view, key, { replayFinale = false, lightRange = 60 } = {}) {
   let state = fresh();
   for (const [index, chapter] of route.chapters.entries()) {
     assert.equal(state.unlocked.includes(route.fighterId), false);
@@ -116,14 +116,14 @@ export function verifyNativeRoute(route, view, key, { replayFinale = false } = {
     assert.ok(started.applied, chapter.id);
     const match = createXenoTrialsMatchV96({ ...started.config, introSeconds: 0, holdRoundTransition: true });
     for (const fighter of match.fighters) assert.equal(fighter.hp, chapter.rules.initialHp ?? getXenoTrialsFighterV96(fighter.id).hp);
-    for (let i = 0; i < 60; i++) tick(match);
+    for (let i = 0; i < 60; i++) tick(match, lightRange);
     const parked = park(started.state, match);
     assert.ok(parked.applied, parked.reason);
     const saved = backupRoundTrip(parked.state), resumed = saved.pending.duelCheckpointV197.snapshot;
     assert.equal(resumed.tick, match.tick);
     assert.deepEqual(resumed.config.activityV119, activity(chapter));
     if (resumed.paused) setXenoTrialsPausedV96(resumed, false);
-    for (let i = 0; i < 120 * 240 && !resumed.result; i++) tick(resumed);
+    for (let i = 0; i < 120 * 240 && !resumed.result; i++) tick(resumed, lightRange);
     assert.ok(resumed.ai.decisions > 0);
     assert.equal(resumed.opponentInputSourceV163, 'cpu');
     const verdict = resumed.result;
@@ -154,7 +154,7 @@ export function verifyNativeRoute(route, view, key, { replayFinale = false } = {
     const replay = issue(state, route, 3);
     assert.ok(replay.applied);
     const match = createXenoTrialsMatchV96({ ...replay.config, introSeconds: 0, holdRoundTransition: true });
-    for (let i = 0; i < 120 * 240 && !match.result; i++) tick(match);
+    for (let i = 0; i < 120 * 240 && !match.result; i++) tick(match, lightRange);
     assert.equal(match.result?.winner, 'player');
     const repeat = settle(replay.state, match.result);
     assert.ok(repeat.applied);

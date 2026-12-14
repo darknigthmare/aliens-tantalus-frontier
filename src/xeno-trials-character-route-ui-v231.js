@@ -1,6 +1,6 @@
-import { XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V256 as branch,
-  XENO_TRIALS_CHARACTER_ROUTES_V256 as XENO_TRIALS_CHARACTER_ROUTES_V236,
-  resolveXenoTrialsCharacterRouteChapterV256 as resolveXenoTrialsCharacterRouteChapterV236 } from './xeno-trials-character-routes-v256.js';
+import { XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V257 as branch,
+  XENO_TRIALS_CHARACTER_ROUTES_V257 as XENO_TRIALS_CHARACTER_ROUTES_V236,
+  resolveXenoTrialsCharacterRouteChapterV257 as resolveXenoTrialsCharacterRouteChapterV236 } from './xeno-trials-character-routes-v257.js';
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g, character =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
@@ -45,7 +45,8 @@ export function renderXenoTrialsCharacterRouteStoryV231(view, language = 'fr', i
   const text = key => escape(routeTextV231(view, key, language));
   const route = XENO_TRIALS_CHARACTER_ROUTES_V236.find(entry => entry.id === view.id);
   const specimen = escape(route ? routeTextV231(route, 'label', language).split(' · ')[0] : english ? 'Specimen' : 'Spécimen');
-  const feminine = ['specimen-six', 'eloise', 'pathogen-queen', 'engineer-woman', 'blue-queen', 'antilope'].includes(view.id);
+  const feminine = ['specimen-six', 'eloise', 'pathogen-queen', 'engineer-woman', 'blue-queen', 'antilope',
+    'phantera-black', 'trex-queen', 'black-fin', 'renaissance'].includes(view.id);
   const logs = view.chapters.filter(chapter => chapter.cleared).map(chapter =>
     `<li><strong>${escape(routeTextV231(chapter, 'act', language))}</strong><p>${escape(routeTextV231(chapter, 'event', language))}</p></li>`).join('');
   return `<div class="xt-briefing-identity" data-xt-route-story="${view.id}">

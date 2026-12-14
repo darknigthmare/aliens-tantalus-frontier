@@ -6,6 +6,8 @@ import { getXenoTrialsHordeRelayV252, getXenoTrialsHordeRelayLabelV252 } from '.
 import { getXenoTrialsHordePurgeV253, getXenoTrialsPurgeNoticeV253 } from './xeno-trials-horde-purge-v253.js';
 import { getXenoTrialsHordeFormationV254, getXenoTrialsHordeFormationLabelV254 } from './xeno-trials-horde-formation-v254.js';
 import { getXenoTrialsHordeAirflowV255, getXenoTrialsHordeAirflowLabelV255 } from './xeno-trials-horde-airflow-v255.js';
+import { getXenoTrialsHordeEchoProtocolV257, getXenoTrialsHordeEchoV257,
+  getXenoTrialsHordeEchoLabelV257 } from './xeno-trials-horde-echo-v257.js';
 import { getXenoTrialsHordeCadenceV256, getXenoTrialsHordeCadenceLabelV256 } from './xeno-trials-horde-cadence-v256.js';
 import { currentLanguageV185 } from './i18n-v185.js';
 
@@ -37,8 +39,19 @@ export function getXenoTrialsHordeBriefingV180(activity) {
     populationLabel: total ? `${total} CONTACTS` : 'RENFORTS MULTIPLES',
     healthLabel: minimum && maximum ? `${minimum}–${maximum} PV` : 'FAIBLE RÉSISTANCE',
     pressureLabel: simultaneous ? `${simultaneous} CONTACTS SIMULTANÉS MAX.` : 'ATTAQUES SIMULTANÉES',
-    orders: minigame ? `${minigame.orders} · ${formation} · ${airflow} · ${relay} · ${purge}`
-      : 'Éliminez tous les contacts de chaque vague. Les renforts entrent pendant le combat ; gardez une voie de repli et surveillez vos deux flancs.' });
+    orders: getXenoTrialsHordeEchoProtocolV257(activity.id)?.orders ?? (minigame ? `${minigame.orders} · ${formation} · ${airflow} · ${relay} · ${purge}`
+      : 'Éliminez tous les contacts de chaque vague. Les renforts entrent pendant le combat ; gardez une voie de repli et surveillez vos deux flancs.') });
+}
+
+// An Echo wave can mix localized role names with the original French gate
+// telemetry. Compose the English announcement from the actual gate counts.
+const gateEnglish = counts => counts.left ? counts.right ? 'BOTH AIRLOCKS' : 'WEST AIRLOCK' : 'EAST AIRLOCK';
+function echoReinforcementEnglish(cue, waveCount) {
+  const incoming = cue.phase === 'incoming', gateLabel = gateEnglish(cue.gateContactsV213);
+  const label = [incoming ? 'REINFORCEMENTS INCOMING' : 'HOSTILE CONTACTS',
+    cue.kind === 'wave' && 'WAVE ' + cue.wave + ' / ' + waveCount, gateLabel,
+    incoming && Math.ceil(cue.remainingTicks / 12) / 10 + ' s'].filter(Boolean).join(' · ');
+  return Object.freeze({ ...cue, gateLabel, label });
 }
 
 export function getXenoTrialsHordeViewV180(snapshot) {
@@ -51,15 +64,20 @@ export function getXenoTrialsHordeViewV180(snapshot) {
   const boss = getXenoTrialsHordeBossViewV186(getXenoTrialsHordeProtocolV180(state.protocolId), state, snapshot.fighters);
   const bossPhase = boss ? { pending: 'FINALE · CONTACT MAJEUR', incoming: 'CONTACT MAJEUR EN APPROCHE',
     active: 'CONTACT MAJEUR ACTIF', defeated: 'CONTACT MAJEUR NEUTRALISÉ' }[boss.phase] : '';
-  const reinforcement = snapshot.paused ? null : getXenoTrialsReinforcementV201(snapshot);
+  const echo = getXenoTrialsHordeEchoProtocolV257(state.protocolId);
+  const en = echo && currentLanguageV185() === 'en';
+  const cue = snapshot.paused ? null : getXenoTrialsReinforcementV201(snapshot);
+  const reinforcement = en && cue ? echoReinforcementEnglish(cue, waveCount) : cue;
   const waveNumber = reinforcement?.kind === 'wave' ? reinforcement.wave : wave;
-  const currentWave = getXenoTrialsHordeMinigameV213(state.protocolId)?.waves[waveNumber - 1];
+  const currentWave = (echo || getXenoTrialsHordeMinigameV213(state.protocolId))?.waves[waveNumber - 1];
   const ingress = currentWave && getXenoTrialsHordeGateCueV213(currentWave, 0, currentWave.concurrent);
-  const score = currentWave?.gatesV256 ? ' · ' + (currentLanguageV185() === 'en' ? 'PAIRS ' : 'PAIRES ') + count(state.cadenceV256?.pairs) : '';
-  const phase = snapshot.paused ? 'PAUSE' : snapshot.phase === 'match-over'
-    ? (snapshot.result?.winner === 'player' ? 'SECTEUR SÉCURISÉ' : 'CONTACT PERDU') + score
-      : state.phase === 'intermission' ? 'VAGUE NEUTRALISÉE · RENFORTS EN APPROCHE'
-        : state.phase === 'complete' ? 'SECTEUR SÉCURISÉ' : ingress ? `${ingress.waveRole} · ${ingress.gateLabel}`
+  const score = echo ? ' · ' + (currentLanguageV185() === 'en' ? 'LOCKS ' : 'VERROUS ') + count(state.echoV257?.locks?.length)
+    : currentWave?.gatesV256 ? ' · ' + (currentLanguageV185() === 'en' ? 'PAIRS ' : 'PAIRES ') + count(state.cadenceV256?.pairs) : '';
+  const secured = en ? 'SECTOR SECURED' : 'SECTEUR SÉCURISÉ';
+  const phase = snapshot.paused ? (en ? 'PAUSED' : 'PAUSE') : snapshot.phase === 'match-over'
+    ? (snapshot.result?.winner === 'player' ? secured : en ? 'CONTACT LOST' : 'CONTACT PERDU') + score
+      : state.phase === 'intermission' ? en ? 'WAVE CLEARED · REINFORCEMENTS INCOMING' : 'VAGUE NEUTRALISÉE · RENFORTS EN APPROCHE'
+        : state.phase === 'complete' ? secured : ingress ? ingress.waveRole + ' · ' + (en ? gateEnglish(ingress.counts) : ingress.gateLabel)
           : alive > 0 ? 'CONTACTS HOSTILES' : 'RENFORTS EN APPROCHE';
   const gate = snapshot.paused ? '' : reinforcement?.kind === 'wave' && reinforcement.gateLabel || '';
   const relay = snapshot.paused ? null : getXenoTrialsHordeRelayV252(snapshot);
@@ -68,6 +86,8 @@ export function getXenoTrialsHordeViewV180(snapshot) {
     ? ` · ${getXenoTrialsHordeRelayLabelV252(relay, currentLanguageV185())}` : '';
   const formation = getXenoTrialsHordeFormationV254(snapshot);
   const formationCue = formation ? ` · ${getXenoTrialsHordeFormationLabelV254(formation, currentLanguageV185())}` : '';
+  const scan = getXenoTrialsHordeEchoV257(snapshot);
+  const scanCue = scan ? ' · ' + getXenoTrialsHordeEchoLabelV257(scan, currentLanguageV185()) : '';
   const cadence = getXenoTrialsHordeCadenceV256(snapshot);
   const cadenceCue = cadence ? ` · ${getXenoTrialsHordeCadenceLabelV256(cadence, currentLanguageV185())}` : '';
   const airflow = getXenoTrialsHordeAirflowV255(snapshot);
@@ -77,9 +97,11 @@ export function getXenoTrialsHordeViewV180(snapshot) {
   return Object.freeze({ wave, waveCount, alive, remaining, kills, total, boss, bossPhase, reinforcement,
     totalRemaining: count(state.totalRemaining), concurrent: count(state.concurrent),
     maxConcurrent: count(state.maxConcurrent), phase,
-    waveLabel: `VAGUE ${wave} / ${waveCount}`,
+    waveLabel: (en ? 'WAVE ' : 'VAGUE ') + wave + ' / ' + waveCount,
     // Live-region ownership stays at phase/wave granularity. Rapid kills and
     // arrivals update ordinary text, without flooding a screen reader.
-    announcement: `${phase}. Vague ${waveNumber} sur ${waveCount}.${gate ? ` ${gate}.` : ''}${bossPhase ? ` ${bossPhase}.` : ''}${cadenceCue}${formationCue}${airCue}${relayCue}${purgeCue}`,
-    status: `${phase} · Vague ${wave}/${waveCount} · ${alive} contacts actifs · ${remaining} renforts · ${kills}/${total} neutralisés` });
+    announcement: en ? phase + '. Wave ' + waveNumber + ' of ' + waveCount + '.' + (gate ? ' ' + gate + '.' : '') + scanCue
+      : `${phase}. Vague ${waveNumber} sur ${waveCount}.${gate ? ` ${gate}.` : ''}${bossPhase ? ` ${bossPhase}.` : ''}${scanCue}${cadenceCue}${formationCue}${airCue}${relayCue}${purgeCue}`,
+    status: en ? `${phase} · Wave ${wave}/${waveCount} · ${alive} active contacts · ${remaining} reinforcements · ${kills}/${total} neutralized`
+      : `${phase} · Vague ${wave}/${waveCount} · ${alive} contacts actifs · ${remaining} renforts · ${kills}/${total} neutralisés` });
 }

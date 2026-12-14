@@ -1238,3 +1238,71 @@ recovery.push([XENO_TRIALS_V256_SUCCESSORS_20261214, {
   }
 }]);
 // END POST-PASSE-12 RECOVERY XENO_TRIALS_V256_SUCCESSORS_20261214
+// BEGIN POST-PASSE-12 RECOVERY XENO_TRIALS_V257_SUCCESSORS_20261214
+import { XENO_TRIALS_V257_SUCCESSORS_20261214 } from './audit-dlc-avp-2004-20261125.mjs';
+recovery.push([XENO_TRIALS_V257_SUCCESSORS_20261214, {
+  "package.json": {
+    "cb667210333af98b8561d073993f660e35d15f8144011f33386ccddc192171de": [[0, 14385], "    \"test:trials\": \"node --test scripts/verify-xeno-trials-v145.mjs scripts/verify-xeno-trials-ai-v255.mjs scripts/verify-xeno-trials-character-routes-v255.mjs scripts/verify-xeno-trials-defense-read-training-v255.mjs scripts/verify-xeno-trials-horde-airflow-v255.mjs scripts/verify-xeno-trials-impact-fx-v255.mjs scripts/verify-xeno-trials-soundscape-v255.mjs scripts/verify-xeno-trials-ai-v256.mjs scripts/verify-xeno-trials-character-routes-v256.mjs scripts/verify-xeno-trials-evidence-v256.mjs scripts/verify-xeno-trials-footwork-v256.mjs scripts/verify-xeno-trials-horde-cadence-v256.mjs scripts/verify-xeno-trials-lab-pressure-v256.mjs scripts/verify-xeno-trials-score-v256.mjs\",\n", [15484, 45111], [45563, 48365]]
+  },
+  "scripts/build-xeno-trials-v207.mjs": {
+    "3274a1aa5699080bc7b4e3b083b327d45259b8cc3044f7565c1f9b92160653c4": [[0, 2086], "export const XENO_TRIALS_BUILD_REVISION = 256;\n", [2133, 13820]]
+  },
+  "scripts/verify-audit-v143.mjs": {
+    "5cc7abc5485f9e4f95e396cc461f158b595c7a9e5e7d81e64c0e0da844c40b84": [[0, 20062], "  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-xeno-trials-v256');\n", [20242, 48615]]
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "5a5fb6c83ef49a504ed734b7106ca002e594f4f6aca352497b0b77ea4e3a31fc": [[0, 94995], [95543, 150361]]
+  },
+  "scripts/verify-xeno-trials-character-routes-v256.mjs": {
+    "b5db4ed2fc3a8c13ba31587ce287e555c3ba5780ed67ec32cd2da73a36cecd60": [[0, 3281], "  verifyRoutePicker(routes);\n", [3332, 11682]]
+  },
+  "scripts/verify-xeno-trials-evidence-v256.mjs": {
+    "2918c1bfa49f3a27195c51bd594a233832f0254c95d9c13062cbcc95c5ae2e94": [[0, 2580], "  const dom = { evidence: panel, council: {}, recorder: {}, shift: {},\n", [2673, 3835], "  assert.ok(!panel.open && dom['character-route-select'].focused);\n", [3920, 3967]]
+  },
+  "scripts/verify-xeno-trials-horde-ui-v180.mjs": {
+    "ea34d0021184696e50a4682b037d1d709b7023a9ac1be457904fbc7179739386": [[0, 483], "  XENO_TRIALS_HORDE_BOARD_V213 as currentBoard } from '../src/xeno-trials-horde-v180.js';\n", [573, 8323]]
+  },
+  "scripts/xeno-trials-character-route-test-host.mjs": {
+    "bfde040bf1fb8135f30ce2dd9364a2a4b945085b65a9145f745f04670e6e38c5": [[0, 4407], "export function tick(match) {\n", [4454, 5359], "    light: !opening && !threat && player.stamina > 28 && gap <= 60 && match.tick % 3 === 0 };\n", [5461, 6066], "export function verifyNativeRoute(route, view, key, { replayFinale = false } = {}) {\n", [6168, 6734], "    for (let i = 0; i < 60; i++) tick(match);\n", [6792, 7165], "    for (let i = 0; i < 120 * 240 && !resumed.result; i++) tick(resumed);\n", [7251, 8842], "    for (let i = 0; i < 120 * 240 && !match.result; i++) tick(match);\n", [8924, 9361]]
+  },
+  "src/xeno-trials-audio-v189.js": {
+    "67a2688c76b5d4f88d5980153205fc2325bdece080b77506973370f064b674d2": [[163, 2229], "  parry: { priority: 89, cooldown: 14, tones: [[925, .15, 'sine', .053, 81]] },\n  riposte: { priority: 88, cooldown: 28, tones: [[462, .17, 'triangle', .07, 480], [231, .17, 'sine', .062, -132]] },\n", [2260, 5470], "    case 'hit': return event.damage > 0 ? event.side === 'player' ? 'hurt' : 'hit' : null;\n", [5616, 7270], "    default: return null;\n", [7335, 8358], "  let generation = 0, pendingUnlock = null, cancelUnlock = null, windowTick = 0, windowCount = 0;\n", [8484, 10603], [11350, 11668], "    if (!voices.size && bus) { try { bus.disconnect(); } catch {} bus = null; }\n", [11707, 11880], "    try { bus?.disconnect(); } catch {}\n    bus = null;\n", [11901, 12637], "  function play({ pcm, tone, pan = 0, rate = 1, volume = 1, room = null, priority = 0 }) {\n", [12743, 13058], "    const target = output(); if (!target) return false;\n", [13112, 13191], [13404, 14352], "      if (pan && typeof context.createStereoPanner === 'function') {\n", [14442, 14521], [14719, 15390], "        if (!voices.size && bus) { try { bus.disconnect(); } catch {} bus = null; }\n", [15433, 15577], "    try { return getXenoTrialsWaveV255(context, sound); } catch { return null; }\n", [15705, 17853], [18273, 21380], "    if (newMatch) { silence(false); cooldowns.clear(); windowTick = snapshot.tick; windowCount = 0; }\n", [21380, 22197], "    if (snapshot.tick - windowTick >= limits.ticksPerSecond) { windowTick = snapshot.tick; windowCount = 0; }\n", [22197, 23248], [23385, 23803], "      const budget = limits.maxCuesPerSecond - (recipe.priority === 100 ? 0 : recipe.priority >= 85 ? 1 : recipe.priority < 20 ? 5 : 2);\n      if (accepted >= limits.maxCuesPerObservation || windowCount >= budget\n", [24198, 24310], "      const sound = recipe.priority < 10 ? event : getXenoTrialsSoundV255(cue, event, snapshot, options.camera);\n", [24479, 24659], "      const pcm = textured.has(cue) ? bufferFor(floor ? { ...sound, room } : sound) : null;\n", [24807, 25136], "      if (!heard) for (const tone of recipe.tones) heard = play({ tone, volume, pan: sound.pan, priority: recipe.priority }) || heard;\n", [25427, 25570], "      if (heard) { accepted++; windowCount++; emittedCues++; counts[cue]++; cooldowns.set(cue, snapshot.tick); }\n", [25696, 26521], [26666, 27980]]
+  },
+  "src/xeno-trials-character-route-ui-v231.js": {
+    "f3c182d791fccb75992b3a4a44e7bfa79a1179f00f33320e4fd2bd6654edad66": ["import { XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V256 as branch,\n  XENO_TRIALS_CHARACTER_ROUTES_V256 as XENO_TRIALS_CHARACTER_ROUTES_V236,\n  resolveXenoTrialsCharacterRouteChapterV256 as resolveXenoTrialsCharacterRouteChapterV236 } from './xeno-trials-character-routes-v256.js';\n", [275, 2830], "  const feminine = ['specimen-six', 'eloise', 'pathogen-queen', 'engineer-woman', 'blue-queen', 'antilope'].includes(view.id);\n", [3021, 4787]]
+  },
+  "src/xeno-trials-engine-v96.js": {
+    "6f3adfef0092f238686e7fbda67c91751be1befb8afde1663249e00576aa654c": [[0, 2153], "import { chooseXenoTrialsTacticsV256 } from './xeno-trials-ai-v256.js';\n", [2225, 2708], [2789, 28045], "  const tactics = chooseXenoTrialsTacticsV256(match, pair.fighters[1], pair.fighters[0], pair.ai,\n", [28143, 89908], "  if (!validXenoTrialsHordeCadenceV256(value) || state.waveCount !== protocol.waves.length || state.totalEnemies !== protocol.totalEnemies\n", [90091, 93980]]
+  },
+  "src/xeno-trials-horde-checkpoint-v186.js": {
+    "9fe45e3b5ffeed02c59efc29f16d433b7b6ed7655195b5e6770de01e7ed12ced": [[113, 17331], "    || !validXenoTrialsHordeCadenceV256(raw) || horde.waveCount !== protocol.waves.length || horde.totalEnemies !== protocol.totalEnemies || horde.maxConcurrent !== LIMITS.maxConcurrent\n", [17555, 25425], "  if (!forwardXenoTrialsHordeCadenceV256(a, b) || next.tick < previous.tick || b.hordeV180.wave < a.hordeV180.wave || b.hordeV180.totalKills < a.hordeV180.totalKills\n", [25632, 27141]]
+  },
+  "src/xeno-trials-horde-ui-v180.js": {
+    "c2ad4097f28e91eeb1aad7ccf0a2865ca469946d828f0271b013a9f36c8e3ef3": [[0, 843], [993, 3606], "    orders: minigame ? `${minigame.orders} · ${formation} · ${airflow} · ${relay} · ${purge}`\n      : 'Éliminez tous les contacts de chaque vague. Les renforts entrent pendant le combat ; gardez une voie de repli et surveillez vos deux flancs.' });\n", [4631, 5396], "  const reinforcement = snapshot.paused ? null : getXenoTrialsReinforcementV201(snapshot);\n", [5683, 5764], "  const currentWave = getXenoTrialsHordeMinigameV213(state.protocolId)?.waves[waveNumber - 1];\n", [5869, 5973], "  const score = currentWave?.gatesV256 ? ' · ' + (currentLanguageV185() === 'en' ? 'PAIRS ' : 'PAIRES ') + count(state.cadenceV256?.pairs) : '';\n  const phase = snapshot.paused ? 'PAUSE' : snapshot.phase === 'match-over'\n    ? (snapshot.result?.winner === 'player' ? 'SECTEUR SÉCURISÉ' : 'CONTACT PERDU') + score\n      : state.phase === 'intermission' ? 'VAGUE NEUTRALISÉE · RENFORTS EN APPROCHE'\n        : state.phase === 'complete' ? 'SECTEUR SÉCURISÉ' : ingress ? `${ingress.waveRole} · ${ingress.gateLabel}`\n", [6775, 7442], [7596, 8338], "    waveLabel: `VAGUE ${wave} / ${waveCount}`,\n", [8407, 8557], "    announcement: `${phase}. Vague ${waveNumber} sur ${waveCount}.${gate ? ` ${gate}.` : ''}${bossPhase ? ` ${bossPhase}.` : ''}${cadenceCue}${formationCue}${airCue}${relayCue}${purgeCue}`,\n    status: `${phase} · Vague ${wave}/${waveCount} · ${alive} contacts actifs · ${remaining} renforts · ${kills}/${total} neutralisés` });\n", [9160, 9162]]
+  },
+  "src/xeno-trials-horde-v180.js": {
+    "a4150153fc4a5fc1ea90b4ee636608bfa4715e4e014d911341225ba657b31515": [[0, 642], [823, 4624], [4833, 4886], "  return getXenoTrialsHordeMinigameV213(id)\n", [4972, 5750], [5831, 8753], [8866, 9152], [9224, 9427]]
+  },
+  "src/xeno-trials-impact-fx-v255.js": {
+    "f22c475850349259183c99a99adfbdaf5d9bf27e6cd89e21f7f4c326b333fcec": [[0, 72], [157, 6837], [7092, 8824]]
+  },
+  "src/xeno-trials-progress-v96.js": {
+    "d8b000c264da1d1711b47b1227e648f00278c79d908276b4eb75c247183a7cc1": [[0, 2346], "import { normalizeXenoTrialsModesProgressV256 as normalizeXenoTrialsModesProgressV119,\n  resolveXenoTrialsActivityV256 as resolveXenoTrialsActivityV119,\n  settleXenoTrialsActivityV256 as settleXenoTrialsActivityV119 } from './xeno-trials-character-route-modes-v256.js';\n", [2616, 39831]]
+  },
+  "src/xeno-trials-replay-v232.js": {
+    "32e54c052f9e66544442140e34d6e47766d26a339030b6ada6095f6d8fb51bef": [[0, 1496], "export const XENO_TRIALS_REPLAY_SOURCE_HASH_V232 = '2d12ab3e5a70e747e1cd028b969da94e017538c9fb8bf14c2fb3cdcf38e8f39b';\n", [1615, 32308]]
+  },
+  "src/xeno-trials-runtime-v96.js": {
+    "929d939ec2aca00ec347ea7d7f02114e3d478594097137f9bdfbc4a853235804": [[193, 8833], [8913, 35196], [35294, 47601], [47652, 48593], "    if (stopped || !force && groundBreakState === lastGroundBreakState && groundRecoveryHint === lastGroundRecoveryHint\n", [49090, 49214], [49287, 52067], [52190, 94197], [94299, 122617], [122685, 127821], [127963, 129716], [129783, 139531]]
+  },
+  "src/xeno-trials-ui-v96.js": {
+    "22b0b71fd0c73d72549aae7b00241cf8c95e5deccbdc40d16ec2561f5aac55cd": [[0, 2808], "import { XENO_TRIALS_CHARACTER_ROUTES_V256 as XENO_TRIALS_CHARACTER_ROUTES_V234, getXenoTrialsCharacterRouteViewV256 as getXenoTrialsCharacterRouteViewV234 } from './xeno-trials-character-routes-v256.js';\nimport { resolveXenoTrialsActivityV256 as resolveXenoTrialsActivityV119 } from './xeno-trials-character-route-modes-v256.js';\n", [3139, 3759], [3859, 7506], [7581, 11019], "import { XENO_TRIALS_HORDE_BOARD_V213 as HORDE_PROTOCOLS } from './xeno-trials-horde-v180.js';\n", [11114, 31541], [31631, 41750], [41947, 50182], [50293, 74687], [74872, 80969], [81203, 103580], [103641, 135755], [135965, 188481], [188509, 220930], [220991, 223648], [223732, 250374]]
+  },
+  "sw.js": {
+    "9602810c1efa5b271334fff5c7fabf75f1f86d814023a0deaea686bb2acd86a4": [[0, 91], "const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-xeno-trials-v256';\n", [256, 286], [656, 78514]]
+  },
+  "xeno-trials-v96.css": {
+    "406698e2893602d4df4902d026cdf1e33d79de8612bb4b325dd1b0c347d57f30": [[0, 75541]]
+  }
+}]);
+// END POST-PASSE-12 RECOVERY XENO_TRIALS_V257_SUCCESSORS_20261214

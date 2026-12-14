@@ -21,13 +21,14 @@ import { renderXenoTrialsAdvancedTrainingBoardV255 as renderXenoTrialsAdvancedTr
   readXenoTrialsAdvancedTrainingSelectionV255 as readXenoTrialsAdvancedTrainingSelectionV234 } from './xeno-trials-defense-read-training-ui-v255.js';
 import { createXenoTrialsArchiveMapV234, loadXenoTrialsArchiveMapV234, saveXenoTrialsArchiveMapV234,
   selectXenoTrialsArchiveNodeV234, claimXenoTrialsArchiveFragmentV234, renderXenoTrialsArchiveMapV234 } from './xeno-trials-archive-map-v234.js';
-import { XENO_TRIALS_CHARACTER_ROUTES_V256 as XENO_TRIALS_CHARACTER_ROUTES_V234, getXenoTrialsCharacterRouteViewV256 as getXenoTrialsCharacterRouteViewV234 } from './xeno-trials-character-routes-v256.js';
-import { resolveXenoTrialsActivityV256 as resolveXenoTrialsActivityV119 } from './xeno-trials-character-route-modes-v256.js';
+import { XENO_TRIALS_CHARACTER_ROUTES_V257 as XENO_TRIALS_CHARACTER_ROUTES_V234, getXenoTrialsCharacterRouteViewV257 as getXenoTrialsCharacterRouteViewV234 } from './xeno-trials-character-routes-v257.js';
+import { resolveXenoTrialsActivityV257 as resolveXenoTrialsActivityV119 } from './xeno-trials-character-route-modes-v257.js';
 import { renderReplayArchiveV232 } from './xeno-trials-exhibition-ui-v232.js';
 import { getXenoTrialsCouncilLeadV252, getXenoTrialsCouncilMatchV252, renderXenoTrialsCouncilV252 } from './xeno-trials-council-v252.js';
 import { readXenoTrialsRecorderV253, sampleXenoTrialsRecorderV253, sealXenoTrialsRecorderV253 } from './xeno-trials-recorder-v253.js';
 import { renderXenoTrialsRecorderV253, renderXenoTrialsTunerV253, getXenoTrialsRecorderMatchV253 } from './xeno-trials-recorder-ui-v253.js';
 import { readXenoTrialsShiftV254, getXenoTrialsShiftMatchV254, settleXenoTrialsShiftV254 } from './xeno-trials-shift-v254.js';
+import { renderXenoTrialsEchoV257, followXenoTrialsEchoV257 } from './xeno-trials-echo-ui-v257.js';
 import { renderXenoTrialsEvidenceV256, followXenoTrialsEvidenceV256 } from './xeno-trials-evidence-ui-v256.js';
 import { renderXenoTrialsShiftV254, syncXenoTrialsShiftReserveV254 } from './xeno-trials-shift-ui-v254.js';
 import { renderXenoTrialsExhibitionFormV239 as renderXenoTrialsExhibitionFormV233, buildExhibitionConfigV239 as buildExhibitionConfigV233, readXenoTrialsExhibitionSelectionV239 as readXenoTrialsExhibitionSelectionV233 } from './xeno-trials-exhibition-ui-v239.js';
@@ -60,6 +61,7 @@ import { XENO_TRIALS_RESEARCH_V210, XENO_TRIALS_RESEARCH_FIGHTERS_V210, getXenoT
 import { createXenoTrialsSelectionMotionV230, getXenoTrialsSelectionVisualV230 } from './xeno-trials-selection-motion-v230.js';
 import { getXenoTrialsPresentationPlateV230 } from './xeno-trials-presentation-art-v230.js';
 import { currentLanguageV185 } from './i18n-v185.js';
+import { updateXenoTrialsVitalsV257 } from './xeno-trials-vitals-v257.js';
 import { getXenoTrialsHudNameV253, getXenoTrialsHudNameSizeV253 } from './xeno-trials-hud-names-v253.js';
 import { getXenoTrialsRigV154 } from './xeno-trials-rig-v154.js';
 import { getXenoTrialsSequenceV155 } from './xeno-trials-sequences-v155.js';
@@ -94,7 +96,7 @@ import { getXenoTrialsRuntimeAnimationCoverage } from './xeno-trials-animation-c
 import { getXenoTrialsRuntimeActionAtlases } from './xeno-trials-action-atlas-v199.js';
 import { getXenoTrialsRosterPageV179, getXenoTrialsRosterProfileV179, groupXenoTrialsRosterV227 } from './xeno-trials-roster-v179.js';
 import { getXenoTrialsSimulationPowerV227 } from './xeno-trials-power-v227.js';
-import { XENO_TRIALS_HORDE_BOARD_V213 as HORDE_PROTOCOLS } from './xeno-trials-horde-v180.js';
+import { XENO_TRIALS_HORDE_BOARD_V257 as HORDE_PROTOCOLS } from './xeno-trials-horde-v180.js';
 import { XENO_TRIALS_OPERATION_BOARD_V213 as OPERATIONS } from './xeno-trials-operations-v188.js';
 import { getXenoTrialsOperationBriefingV188, getXenoTrialsOperationHudV188 } from './xeno-trials-operation-presentation-v188.js';
 import { getXenoTrialsProgramPageV186 } from './xeno-trials-programs-v186.js';
@@ -284,6 +286,7 @@ export class XenoTrialsUiV96 {
           : specimen.kind === 'event' ? `<button type="button" class="button" data-xt-research-lab="${specimen.id}">OBJECTIF DE LABORATOIRE</button>`
             : '<small>MODÈLE À VALIDER</small>'}</article>`).join('')}</div>
       </details>
+      <details data-xt="echo" class="xt-council xt-echo" data-i18n-skip hidden></details>
       <details data-xt="council" class="xt-council" data-i18n-skip hidden></details>
       <details data-xt="recorder" class="xt-council xt-recorder" data-i18n-skip hidden></details>
       <details data-xt="shift" class="xt-council xt-shift" data-i18n-skip hidden></details>
@@ -355,6 +358,8 @@ export class XenoTrialsUiV96 {
       <div class="xt-match-hud" data-xt="combat-hud" role="group" aria-label="État du duel">
         ${['player', 'opponent'].map((side, i) => `<div class="xt-vitals xt-vitals-${side}" data-xt="${side}-vitals"><span class="xt-side">${i ? 'ADVERSAIRE' : 'VOUS'}</span><strong data-xt="${side}-name"></strong>
         <span class="xt-vital-value" data-xt="${side}-hp-value"></span><progress class="xt-hp-meter" data-xt="${side}-hp" max="1" value="1" aria-label="Santé ${i ? 'adversaire' : 'joueur'}"></progress>
+        <span data-xt="${side}-trace" aria-hidden="true" class="xt-loss-v257" hidden></span>
+        <span data-xt="${side}-rounds" class="xt-rounds-v257" aria-hidden="true" data-i18n-skip></span>
         <span class="xt-team-status-v232" data-xt="${side}-team" hidden></span><span class="xt-vital-value xt-stamina-value" data-xt="${side}-stamina-value"></span><progress class="xt-stamina-meter" data-xt="${side}-stamina" max="1" value="1" aria-label="Endurance ${i ? 'adversaire' : 'joueur'}"></progress>
         ${i ? '' : '<span class="xt-parry-status-v208" data-xt="parry-status" role="status" hidden></span>'}
         <span class="xt-vital-value xt-super-value-v148" data-xt="${side}-super-value" hidden></span><progress class="xt-super-meter-v148" data-xt="${side}-super" max="100" value="0" aria-label="Jauge de super ${i ? 'adversaire' : 'joueur'}" hidden></progress></div>`).join('')}
@@ -394,6 +399,7 @@ export class XenoTrialsUiV96 {
           <button type="button" class="button" data-xt="audio-toggle" aria-label="Sons de Trials" aria-pressed="true">COUPER LES SONS DE TRIALS</button>
           <button type="button" class="button" data-xt="audio-focus" aria-pressed="false"></button>
           <button type="button" class="button" data-xt="music-mode"></button>
+          <button type="button" class="button" data-xt="hud-loss" aria-pressed="true" data-i18n-skip></button>
           <button type="button" class="button" data-xt="retry-checkpoint-overlay" hidden>RÉESSAYER LA SAUVEGARDE DE REPRISE</button>
           <button type="button" class="button" data-xt="practice-restart" hidden>RECOMMENCER L’ATELIER</button>
           <button type="button" class="button danger-outline" data-xt="abandon-overlay">ABANDONNER · SANS GAIN</button>
@@ -662,6 +668,9 @@ export class XenoTrialsUiV96 {
       if (!button || button.disabled || !this.el('council').open) return;
       this.councilActionV252(button.dataset, event);
     });
+    this.el('echo').addEventListener('click', event => {
+      followXenoTrialsEchoV257(this, event.target.closest('[data-echo-route],[data-echo-key]'), currentLanguageV185());
+    });
     this.el('evidence').addEventListener('click', event => {
       followXenoTrialsEvidenceV256(this, event.target.closest('[data-evidence-route]'));
     });
@@ -755,6 +764,12 @@ export class XenoTrialsUiV96 {
       if (this.canEditLabV236()) this.runtime.stepLabFrameV236();
     };
     this.el('coop-save').onclick = () => this.runtime?.saveCoopCheckpointV236?.();
+    this.el('hud-loss').onclick = () => {
+      const view = this.runtime?.getState();
+      if (!view?.paused || this.unsavedResult) return;
+      this.showLossV257 = this.showLossV257 === false;
+      this.updateMatch(view);
+    };
     this.el('music-mode').onclick = () => {
       if (!this.runtime || this.unsavedResult || !this.audioEnabledV189) return;
       this.scoreModeV256 = this.scoreModeV256 === 'adaptive' ? 'calm' : this.scoreModeV256 === 'calm' ? 'off' : 'adaptive';
@@ -1111,6 +1126,7 @@ export class XenoTrialsUiV96 {
   followRouteV253(id, profile) {
     this.characterRouteV232 = id;
     this.programPageV186 = 0;
+    if (this.el('echo')?.open) this.el('echo').open = false;
     this.el('council').open = false;
     this.el('recorder').open = false;
     this.el('shift').open = false;
@@ -1517,6 +1533,10 @@ export class XenoTrialsUiV96 {
     recorder.hidden = !route;
     if (!route) recorder.open = false;
     recorder.innerHTML = route ? renderXenoTrialsRecorderV253(state, currentLanguageV185()) : '';
+    const echo = this.el('echo');
+    echo.hidden = !route;
+    if (!route) echo.open = false;
+    echo.innerHTML = route ? renderXenoTrialsEchoV257(state, currentLanguageV185(), this.characterRouteV232) : '';
     const evidence = this.el('evidence');
     evidence.hidden = !route;
     if (!route) evidence.open = false;
@@ -2151,6 +2171,7 @@ export class XenoTrialsUiV96 {
       },
       onExit: () => this.runtime?.pause(),
     });
+    this.vitalsV257 = null;
     this.runtime = runtime;
       if (this.audioDirector?.scene === 'menu' && this.audioDirector.setScene) {
         void this.audioDirector.setScene(null);
@@ -2579,6 +2600,7 @@ export class XenoTrialsUiV96 {
       const meter = this.el(`${side}-super`), label = this.el(`${side}-super-value`);
       meter.hidden = label.hidden = !state.supported;
       meter.max = state.maximum; meter.value = state.meter;
+      meter.setAttribute('data-ready', String(state.ready));
       meter.setAttribute('title', getXenoTrialsSuperStatusV148(state));
       label.textContent = `SUPER ${Math.floor(state.meter)} / ${state.maximum}${state.ready ? ' · PRÊT' : ''}`;
       if (!i) {
@@ -2618,6 +2640,7 @@ export class XenoTrialsUiV96 {
         button.setAttribute('aria-label', superHint);
       }
     }
+    updateXenoTrialsVitalsV257(this, snapshot, hudFighters, currentLanguageV185());
     this.el('clock').textContent = String(Math.ceil(snapshot.timeRemaining));
     this.el('clock').setAttribute('data-low', String(snapshot.timeRemaining <= 10));
     const drill = advanced || (practice && !practice.sandbox && !horde ? practice : null);
