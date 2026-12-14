@@ -1,3 +1,4 @@
+import { EARTH_SPEAKERS_V18 } from './alien-earth-gestures-pass18.js';
 import { EarthEngine, ROOM_BY_ID, advanceBody, blocked, clone, near, sanitizeSave, visible } from './alien-earth-core.js';
 import { EARTH_FIELD_RECORDS_V12 } from './alien-earth-records-pass12.js';
 
@@ -36,11 +37,45 @@ export const EARTH_GUIDES_V21=Object.freeze(directions.map(([room,role,fr,en])=>
 const byRoom=new Map(EARTH_GUIDES_V21.map(g=>[g.room,g]));
 const validPhases=new Set(['approach','meeting','lead','arrival','charted']);
 
+// A confirmed conversation releases the existing speaker for one walk. These
+// short, clear lanes stop before the adjacent doors and foreground cabinets.
+// Turn on the side away from the player, look back, then return to the mark.
+export const EARTH_SPEAKER_WALKS_V22=Object.freeze([
+  ['sylvia',210,210,108,.54],
+  ['arthur',180,150,128,.72],
+  ['curly',180,180,144,.42],
+  ['boy',210,240,120,.65]
+].map(([role,left,right,speed,look])=>{
+  const speaker=EARTH_SPEAKERS_V18[role],t=ROOM_BY_ID[speaker.room].task;
+  return Object.freeze({...speaker,role,sheet:speaker.costume+'-relay',x:t.x,z:t.z,left,right,speed,look});
+}));
+const walkByRoom=new Map(EARTH_SPEAKER_WALKS_V22.map(route=>[route.room,route]));
+
+function speakerPose(state){
+  const step=state.speakerWalkV22,route=walkByRoom.get(state.room);
+  if(!step||!route||step.task!==route.task||state.chapter!==route.chapter||
+     !state.completed.includes(route.task)||!Object.hasOwn(state.choices,route.task)||
+     ![-1,1].includes(step.facing)||!Number.isFinite(step.elapsed)||step.elapsed<0)return null;
+  const {facing,elapsed}=step,{x,z,left,right,speed,look,costume}=route;
+  const span=facing===1?right:left,turn=span/speed,back=turn+look;
+  if(elapsed>=back+turn)return null;
+  const distance=elapsed<turn?elapsed*speed:Math.max(0,elapsed-back)*speed;
+  return {costume,x:x+facing*(elapsed<turn?distance:span-distance),z,
+    facing:elapsed<turn?facing:-facing,moving:elapsed<turn||elapsed>=back,distance};
+}
+
 // This is an optional V11 field. Old V11 campaigns need no migration. Reject
 // corrupt positions instead of accepting an arbitrary actor, reward or room.
 function hydrate(state,raw){
   if(typeof raw==='string')raw=JSON.parse(raw);
-  if(raw?.schema!==11||!Object.hasOwn(raw,'guidesV21'))return state;
+  if(raw?.schema!==11)return state;
+  if(Object.hasOwn(raw,'speakerWalkV22')){
+    const row=raw.speakerWalkV22;
+    const actor=speakerPose({...state,speakerWalkV22:row});
+    if(!actor||blocked(ROOM_BY_ID[state.room],actor.x,actor.z))throw new Error('Marche de dialogue invalide.');
+    state.speakerWalkV22={task:row.task,facing:row.facing,elapsed:row.elapsed};
+  }
+  if(!Object.hasOwn(raw,'guidesV21'))return state;
   const rows=raw.guidesV21;
   const invalid=()=>{throw new Error('Progression des accompagnateurs invalide.');};
   if(!rows||typeof rows!=='object'||Array.isArray(rows))invalid();
@@ -63,12 +98,28 @@ export class EarthGuidedEngineV21 extends EarthEngine{
   constructor(raw=null){
     super(raw);
     if(raw)hydrate(this.state,raw);
-    if(this.state.guidesV21)this.checkpoint=this.snapshot();
+    if(this.state.guidesV21||this.state.speakerWalkV22)this.checkpoint=this.snapshot();
   }
   restartCheckpoint(){
     const keep=this.state.guidesV21&&clone(this.state.guidesV21);
+    const step=this.state.speakerWalkV22;
     super.restartCheckpoint();
     if(keep)this.state.guidesV21=keep;
+    if(step&&step.task===this.room.task.id)this.state.speakerWalkV22=step;
+  }
+  loadRoom(id){
+    super.loadRoom(id);
+    // Do not replay an old conversation on a later visit.
+    delete this.state.speakerWalkV22;
+  }
+  get speakerActor(){return speakerPose(this.state);}
+  resolveDialog(choice=0){
+    if(!super.resolveDialog(choice))return false;
+    const route=walkByRoom.get(this.state.room);
+    if(route&&route.task===this.room.task.id){
+      this.state.speakerWalkV22={task:route.task,facing:this.player.x<=route.x?1:-1,elapsed:0};
+    }
+    return true;
   }
   get localGuide(){
     const g=byRoom.get(this.state.room);
@@ -125,6 +176,15 @@ export class EarthGuidedEngineV21 extends EarthEngine{
     const before=this.state.playSeconds;
     super.update(dt,input);
     const elapsed=this.state.playSeconds-before,g=this.localGuide,s=this.guideStep;
+    const step=this.state.speakerWalkV22;
+    if(step&&elapsed>0&&!this.dead&&!this.pending){
+      step.elapsed+=elapsed;
+      const actor=this.speakerActor;
+      if(!actor||blocked(this.room,actor.x,actor.z)){
+        delete this.state.speakerWalkV22;
+        this.emit('save');
+      }
+    }
     if(!s||elapsed<=0||this.dead||this.pending||!['approach','lead'].includes(s.phase))return;
     const inbound=s.phase==='approach',destination=inbound?g.meet:g.end;
     // Wait if the player falls behind. Never jump through furniture or drag

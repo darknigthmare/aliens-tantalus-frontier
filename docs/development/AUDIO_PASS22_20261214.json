@@ -1,0 +1,203 @@
+{
+  "date": "2026-12-14",
+  "base": "780e8df9415522a14d7917710eb7aa5dcf9be6f0",
+  "id": "QA198-CI26-003",
+  "title": "Maksim — stabilité de la musique et du portrait",
+  "scope": "Douze assertions du scénario Maksim de la recette V164. Les autres personnages et les résultats historiques V198 ont un suivi distinct.",
+  "status": "Passage local sur la source candidate vérifié. Le statut du classeur historique est conservé.",
+  "cause": "Lors du retour vers le commandement, Chromium annule la lecture partielle du blob WebM du hub. La requête échoue même après la réussite des contrôles du portrait.",
+  "change": "AudioDirector.playScene fournit les deux arrangements WebM reconnus par leur empreinte au lecteur déjà utilisé pour le titre. Le changement de scène invalide une lecture asynchrone périmée. Le fondu garde au plus deux voix et la libération efface la source du lecteur.",
+  "tradeoff": "Une URL de données occupe temporairement environ un tiers de plus que les octets encodés. La banque ne conserve pas cette représentation. Les autres pistes et les navigateurs dépourvus de FileReader gardent le traitement antérieur.",
+  "files": [
+    {
+      "path": "src/audio.js",
+      "beforeSha256": "8a0f5316640a0ceb082e09343fb907ddad075f57c0daaedb31eeb34027bfebf2",
+      "sha256": "d05229a70848568eeb5210c4624fce206199cd32d5977c61741baddc4e369f70"
+    },
+    {
+      "path": "scripts/verify-audio-lifecycle-v162.mjs",
+      "beforeSha256": "9f430bfb09e7e237920c934363035c6d4140cb51cd6470f2e6b7ee9ae241eeac",
+      "sha256": "05bfdea7378a46289346cc38f40b58e9f11371bd2f438786be0a794ede753797"
+    },
+    {
+      "path": "scripts/qa-npc-matte-apertures-v164.py",
+      "beforeSha256": "628c438ad682ec5ee1c1576943e9bc68a8b8d5ff1b279b67718b04a3c333bfd9",
+      "sha256": "628c438ad682ec5ee1c1576943e9bc68a8b8d5ff1b279b67718b04a3c333bfd9"
+    },
+    {
+      "path": "src/audio-assets-v77.js",
+      "beforeSha256": "82b940fa6499c132d60a2987576013e3db0ed918f4ff015965a2c46d1cfa5358",
+      "sha256": "82b940fa6499c132d60a2987576013e3db0ed918f4ff015965a2c46d1cfa5358"
+    },
+    {
+      "path": "assets/audio/manifest.json",
+      "beforeSha256": "869cb25dcc4dc914f17a69364939da3a05b05c4220c92164c21fb5faa800df33",
+      "sha256": "869cb25dcc4dc914f17a69364939da3a05b05c4220c92164c21fb5faa800df33"
+    },
+    {
+      "path": "assets/audio/music/hub.webm",
+      "beforeSha256": "07457edb3d6ed5014651eea6fbf5a116121f8835419f2c93841b0b253e68bcd2",
+      "sha256": "07457edb3d6ed5014651eea6fbf5a116121f8835419f2c93841b0b253e68bcd2"
+    },
+    {
+      "path": "assets/audio/music/briefing.webm",
+      "beforeSha256": "c18d51aef6d8ea520f839441e0f04a52857b58327793aa1e3148d4fa6f167758",
+      "sha256": "c18d51aef6d8ea520f839441e0f04a52857b58327793aa1e3148d4fa6f167758"
+    }
+  ],
+  "total": 12,
+  "before": {
+    "passed": 11,
+    "attemptsWithMusic": 2,
+    "music": 0.45,
+    "pageErrors": 0,
+    "requestFailures": 1,
+    "httpErrors": 0,
+    "error": "net::ERR_ABORTED",
+    "withoutMusicPassed": 12
+  },
+  "after": {
+    "passed": 12,
+    "music": 0.45,
+    "pageErrors": 0,
+    "requestFailures": 0,
+    "httpErrors": 0,
+    "playbackFailures": 0
+  },
+  "checks": [
+    "Harness is the exact clean declared commit",
+    "maksim: one physical 44x92 body at the native floor",
+    "maksim: native walking reaches the matching physical annex service",
+    "maksim: E selects the requested speaker before inspecting its image",
+    "maksim: real E opens the matching NPC dialogue",
+    "maksim: dialogue retains the body, strategic time and resources",
+    "maksim: native avatar retains the exact speaker head and hides the source sheet",
+    "maksim: curated portrait mask is actually active",
+    "maksim: world draw and portrait share a validated bounded correction",
+    "The same served build completed every native dialogue",
+    "Harness and source bytes stayed unchanged during the complete observation",
+    "No page, request or HTTP error"
+  ],
+  "portrait": {
+    "crew": "crew-08-maksim-orlov",
+    "crop": {
+      "x": 95,
+      "y": 9,
+      "w": 80,
+      "h": 82
+    },
+    "canvas": [
+      384,
+      384
+    ],
+    "maskActive": true,
+    "sourceMismatches": 0
+  },
+  "transitions": {
+    "route": [
+      "hub",
+      "briefing",
+      "hub",
+      "briefing"
+    ],
+    "beforeCancellations": 2,
+    "afterCancellations": 0,
+    "verifiedSamples": [
+      {
+        "scene": "hub",
+        "bytes": 3496761,
+        "sha256": "07457edb3d6ed5014651eea6fbf5a116121f8835419f2c93841b0b253e68bcd2",
+        "volume": 0.45,
+        "loop": true,
+        "activeVoicesAfterFade": 1
+      },
+      {
+        "scene": "briefing",
+        "bytes": 2346467,
+        "sha256": "c18d51aef6d8ea520f839441e0f04a52857b58327793aa1e3148d4fa6f167758",
+        "volume": 0.45,
+        "loop": true,
+        "activeVoicesAfterFade": 1
+      },
+      {
+        "scene": "hub",
+        "bytes": 3496761,
+        "sha256": "07457edb3d6ed5014651eea6fbf5a116121f8835419f2c93841b0b253e68bcd2",
+        "volume": 0.45,
+        "loop": true,
+        "activeVoicesAfterFade": 1
+      },
+      {
+        "scene": "briefing",
+        "bytes": 2346467,
+        "sha256": "c18d51aef6d8ea520f839441e0f04a52857b58327793aa1e3148d4fa6f167758",
+        "volume": 0.45,
+        "loop": true,
+        "activeVoicesAfterFade": 1
+      }
+    ]
+  },
+  "evidence": {
+    "chromium": "154.0.8037.57",
+    "buildId": "143.0.0+780e8df94155",
+    "method": "Serveur local sur la distribution de référence avec la seule substitution de src/audio.js par le candidat. Le pilote V164 isolé est celui de la référence. Ses fichiers restent identiques avant et après.",
+    "scenario": "Importer la même sauvegarde de 5 h 30. Espacer les clics de démarrage, options et sortie du hub de 1,8 seconde. Lancer la commande de récupération puis suivre le déplacement, rejoindre le sas et demander à parler à Maksim avec E. Aucun filtrage des requêtes ni changement de volume.",
+    "playerSaveSha256": "2e6330dbcfea0b0ac667b4a4b006707cec51728fc8aa17c51073164af2a7973f",
+    "selectedPilotSha256": "50f1e8910d323a31c6ce614670f6aaa5c9b3a7ebc8131db7f31af150f358bdb8",
+    "inputFiles": 2339,
+    "beforeSha256": "6627f5655614fb375b58fa41731fd807de6a96fbb8ff3e183b35eb1250e0438f",
+    "afterSha256": "f46dbc8b19fd2121e423cda9537c40deb1171346511b242fd77916d4c2fe7e0a",
+    "captures": [
+      {
+        "file": "maksim-native-hub.png",
+        "kind": "native-canvas",
+        "sha256": "c6e8c0219fba451c92f667d431812a654cd956ea6a80a39c90a514238f12e978"
+      },
+      {
+        "file": "maksim-native-dialogue.png",
+        "kind": "native-dialogue",
+        "sha256": "1f3c86248e98ad7e1fa21eb0768a5dbf5681ff6bd1acc83964f6784419cee97f"
+      }
+    ],
+    "transitionChecks": [
+      {
+        "file": "before.json",
+        "sha256": "c27b6ce7e5ce78368e82799dfeaf81db1f9544b60bd39abea9d2dfe919672097"
+      },
+      {
+        "file": "preview.json",
+        "sha256": "797ce875250b27938d9c7ce3cf716ba9fef1ccfe19c7e0e707a7dbfc7ed53f36"
+      }
+    ]
+  },
+  "node": {
+    "command": "node --test --test-concurrency=2 scripts/verify-audio-cues-v188.mjs scripts/verify-audio-lifecycle-v162.mjs scripts/verify-audio-score-v132.mjs scripts/verify-bugfix-audio-settings-v188.mjs scripts/verify-music-pass10.mjs scripts/verify-music-pass11.mjs scripts/verify-music-pass12.mjs scripts/verify-xeno-trials-audio-v189.mjs",
+    "version": "v24.19.0",
+    "newTests": 4,
+    "lifecycleAgainstOldAudio": {
+      "tests": 10,
+      "pass": 7,
+      "fail": 3,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "lifecycle": {
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "includingLifecycle": {
+      "tests": 77,
+      "pass": 77,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  },
+  "limits": [
+    "Le parcours et les transitions sont observés dans Chromium local. Une mesure de lecture active ne remplace pas une écoute humaine.",
+    "Les assertions couvrent la recette choisie. Aucun taux de complétion de l’ensemble du son du jeu ni aucune certification artistique 1:1 ne sont déduits."
+  ]
+}

@@ -24,15 +24,19 @@ function sceneSourcesPass10(scene, own) {
   return arrangement ? [arrangement, ...own.filter(source => source !== arrangement)] : own;
 }
 
-// The title's full-length score is already verified and resident in the
-// asset bank. Chromium can leave a Blob range open while reporting IDLE and
-// a fully buffered track. Unloading it to enter a DLC then aborts that read.
-// Give the media element the complete bytes instead, just for this cue.
-function inlineMenuScore(blob, Reader) {
+// Chromium may leave a Blob range open even after a score is fully buffered.
+// Releasing the outgoing voice then cancels that range. Give these verified
+// game tracks to the media element in full, without caching a second copy.
+const INLINE_SCORES = Object.freeze({
+  menu: SCORE_PASS10.menu.arrangement,
+  hub: SCORE_PASS10.hub.arrangement,
+  briefing: 'c18d51aef6d8ea520f839441e0f04a52857b58327793aa1e3148d4fa6f167758'
+});
+function inlineScore(blob, Reader) {
   return new Promise((resolve, reject) => {
     const reader = new Reader();
     reader.onload = () => resolve(reader.result);
-    reader.onerror = reader.onabort = () => reject(reader.error || new Error('menu-audio-read'));
+    reader.onerror = reader.onabort = () => reject(reader.error || new Error('score-audio-read'));
     reader.readAsDataURL(blob);
   });
 }
@@ -309,8 +313,9 @@ export class AudioDirector {
         try {
           if (!this.AudioCtor || !this.urlApi?.createObjectURL) break;
           const blob = new Blob([file.data], { type: file.mime });
-          const inline = scene === 'menu' && source.sha256 === SCORE_PASS10.menu.arrangement && typeof this.FileReaderCtor === 'function';
-          const data = inline ? await inlineMenuScore(blob, this.FileReaderCtor) : null;
+          const inline = typeof this.FileReaderCtor === 'function' && source.mime === 'audio/webm'
+            && source.sha256 === INLINE_SCORES[scene];
+          const data = inline ? await inlineScore(blob, this.FileReaderCtor) : null;
           if (!current()) return false;
           const audio = new this.AudioCtor(), url = inline ? null : this.urlApi.createObjectURL(blob);
           voice = { audio, url, scene, weight: 0, timer: null, stopping: false };

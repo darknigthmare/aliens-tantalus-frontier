@@ -2,11 +2,15 @@
 
 Le module contient **197 PNG originaux**. Les 70 panoramas, 26 tenues de 25 rôles, huit accessoires, douze poses fixes, 18 planches de créatures, six de Wendy, huit des interlocuteurs, vingt de portraits de bornes, vingt-cinq de marche et quatre vues de l’atlas se chargent à la demande. Les 72 poses des huit profils de créatures sont consultables dans **Dossiers de Neverland → Organismes → Étude du mouvement**. Le portrait de Sullivan reste provisoire.
 
+**Après une conversation**
+
+Auprès de Dame Sylvia (R01), Arthur (R04), Curly à Neverland (R21) ou Boy Kavalier (R31), utilisez **E** ou la commande tactile et choisissez une réponse. La personne s’éloigne de vous, se retourne, marque une pause et revient à sa place. Vous pouvez circuler ou partir sans attendre. En mouvement réduit, elle reste au point de conversation. Le [relevé PASS22](PASS22_20261214.json) détaille les quatre trajets.
+
 **Accompagnement en campagne**
 
 Avant de remplir l’objectif d’une salle, lisez son archive avec **E**. Si le dossier propose **Demander un guide**, sélectionnez ce bouton. Vous pouvez aussi refermer le dossier puis appuyer sur **E** près de la borne. Descendez au premier plan avec **↓**. Dans la galerie R02, avancez d’abord vers la droite pour contourner les sièges. Rejoignez la personne annoncée, appuyez sur **E** pour la suivre et marchez vers la droite. Elle attend si vous restez en arrière. À l’arrivée, appuyez à nouveau sur **E** pour découvrir le repère et recevoir un conseil. L’objectif reste à accomplir. Les commandes tactiles permettent les mêmes actions.
 
-La campagne anime les 26 tenues des 25 rôles. **25 tenues sont portées sur place. La dernière est celle de Yutani, visible uniquement par transmission en R31.** Le bouton **Ouvrir la liaison à distance** fait apparaître sa projection bleutée. Elle ne rejoint jamais les survivants. Sur les 22 tenues avec marche, 21 sont physiques et une est projetée. Les quatre autres tenues ont des gestes de dialogue.
+La campagne anime les 26 tenues des 25 rôles. **25 tenues sont portées sur place. La dernière est celle de Yutani, visible uniquement par transmission en R31.** Le bouton **Ouvrir la liaison à distance** fait apparaître sa projection bleutée. Elle ne rejoint jamais les survivants. Les 26 tenues ont maintenant une marche en campagne.
 
 Les 18 accompagnateurs et la projection sont des aides facultatives conçues pour le jeu. Le retour en arrière sur le Maginot conserve le point de vue de Morrow. Il bénéficie de sa propre marche à pied en C05. Aucun second Morrow ne sort de la borne AR-20. Les tâches, les choix narratifs et les récompenses demeurent inchangés. Les interventions ne valent pas preuve d’une apparition dans la série. Le [relevé PASS21](PASS21_20261214.json) indique les 20 salles de contrôle.
 
@@ -64,7 +68,7 @@ Vingt portraits paraissent aussi sur les bornes du terrain et dans les archives 
 
 ## Jouer et générer les fichiers
 
-Le builder produit `JOUER_ALIEN_EARTH_V12.html` en y embarquant le code, les styles et les ressources admises. Sa génération et son ouverture `file://` sont des contrôles distincts. La passe8 joue le fichier autonome exact via HTTP en FR/EN, sans sous-requête ; Chromium bloque son ouverture `file://` par politique administrateur avant JavaScript. Le paquet historique de PASS8 contenait 65 fichiers. La distribution Earth de PASS21 en compte 234, dont 35 modules JavaScript et 197 PNG. La sauvegarde utilise l’espace Earth ; le bouton de retour au Tantalus apparaît dans la version servie depuis l’hôte.
+Le builder produit `JOUER_ALIEN_EARTH_V12.html` en y embarquant le code, les styles et les ressources admises. Sa génération et son ouverture `file://` sont des contrôles distincts. La passe8 joue le fichier autonome exact via HTTP en FR/EN, sans sous-requête ; Chromium bloque son ouverture `file://` par politique administrateur avant JavaScript. Le paquet historique de PASS8 contenait 65 fichiers. La distribution Earth de PASS22 en compte 234, dont 35 modules JavaScript et 197 PNG. La sauvegarde utilise l’espace Earth ; le bouton de retour au Tantalus apparaît dans la version servie depuis l’hôte.
 
 Le ZIP `ALIEN_EARTH_V12_MODULE_PUBLIC.zip` est l’export du module public sous `dlc/alien-earth/v12/` ; son nombre de fichiers dépend de la révision construite. Cette édition utilise des modules JavaScript : servir le dossier extrait avec un serveur HTTP local, ou l’intégrer à la distribution native.
 

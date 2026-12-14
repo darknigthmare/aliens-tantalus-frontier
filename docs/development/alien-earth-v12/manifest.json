@@ -4,7 +4,7 @@
   "dlc": "Alien: Earth",
   "edition": "V12 — intégration et sprites",
   "date": "2026-12-14",
-  "status": "pass21-guides",
+  "status": "pass22-speaker-walks",
   "completedImages": 197,
   "generatedBytesTotal": 385519493,
   "originalGenerationBytesPreserved": true,
@@ -16344,6 +16344,13 @@
       "transmission": "yutani",
       "newPngs": 0,
       "screenExact": false
+    },
+    "pass22_20261214": {
+      "receipt": "PASS22_20261214.json",
+      "walks": 4,
+      "poses": 32,
+      "newPngs": 0,
+      "screenExact": false
     }
   },
   "history": [
@@ -16490,10 +16497,17 @@
       "generatedBytesTotal": 385519493,
       "sourceBaseCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
       "earlierVerificationPreserved": true
+    },
+    {
+      "phase": "before-pass22-speaker-walks",
+      "completedImages": 197,
+      "generatedBytesTotal": 385519493,
+      "sourceBaseCommit": "780e8df9415522a14d7917710eb7aa5dcf9be6f0",
+      "earlierVerificationPreserved": true
     }
   ],
   "validatedCodeCommit": "6ac32413c6b0c00d3e4d9fe8a35561ac430804b0",
-  "finalBrowserValidationScope": "PASS21_20261214.json · Présences de campagne isolées par salle, tests de reprise et de repli. Aucun nouveau PNG.",
+  "finalBrowserValidationScope": "PASS22_20261214.json · Quatre dialogues, marche, sauvegarde et replis en campagne. Aucun nouveau PNG.",
   "runtimeUnchangedSinceValidatedCommit": false,
-  "continuationBaseCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2"
+  "continuationBaseCommit": "780e8df9415522a14d7917710eb7aa5dcf9be6f0"
 }

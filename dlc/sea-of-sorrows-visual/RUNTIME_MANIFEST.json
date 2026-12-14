@@ -1699,8 +1699,8 @@
     },
     {
       "path": "dlc/sea-of-sorrows-visual/src/png-renderer.js",
-      "sizeBytes": 76202,
-      "sha256": "10ec8666333fe5f30e1ed2fbce5ea62e5de3c98a2c0bede6690ca833aa72e1cb",
+      "sizeBytes": 78844,
+      "sha256": "b1daa16b0fbeb12bfdbaf30dcb67a4e2f0eafc276fe1cfafecd99f1d18ad5acf",
       "public": true
     }
   ]

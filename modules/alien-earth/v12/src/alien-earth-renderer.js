@@ -1,11 +1,11 @@
 import { earthMorrowStepV21 } from './alien-earth-guides-pass21.js';
 import { earthEscortStrideV20 } from './alien-earth-relays-pass20.js';
-import { earthCrouchMotionV18, earthGreetingV18 } from './alien-earth-gestures-pass18.js';
+import { earthCrouchMotionV18, earthGreetingV18, earthSpeakerV18 } from './alien-earth-gestures-pass18.js';
 import { earthStrideMotionV17 } from './alien-earth-strides-pass17.js';
 import { earthCycleMotionV13 } from './alien-earth-cycles-pass13.js';
 import { drawEarthArchiveTerminalV12 } from './alien-earth-records-pass12.js';
 import { drawReferenceHumanV11, drawReferencePortalV11, drawReferenceBackdropV11 } from './alien-earth-reference-art-v11.js';
-import { drawEarthCampaignV21, drawEarthRelayV20, drawEarthRoomPanoramaV12, drawEarthRasterCreatureV12, drawEarthRasterPropV12, isEarthRasterActionActiveV12 } from './alien-earth-raster-v12.js';
+import { earthSpeakerWalkReadyV22, drawEarthCampaignV21, drawEarthRelayV20, drawEarthRoomPanoramaV12, drawEarthRasterCreatureV12, drawEarthRasterPropV12, isEarthRasterActionActiveV12 } from './alien-earth-raster-v12.js';
 import { drawSecurityGroundV9, drawSecurityDeviceV9 } from './alien-earth-security-art-v9.js';
 import { drawDuctBackdropV7, drawDuctPropV7, drawDuctHatchV7 } from './alien-earth-ducts-art-v7.js';
 import { drawContainmentPadV5 } from './alien-earth-containment-art-v5.js';
@@ -275,12 +275,20 @@ export class EarthRenderer{
  task(engine){
   if(engine.room.duct)return;
   const c=this.c,r=engine.room,t=r.task,x=t.x-this.camera,y=this.foot(t.z),done=engine.state.completed.includes(t.id),active=near(engine.player,t),p=PALETTES[r.kit];
-  if(x<-130||x>1380)return;
+  let mark=x;
+  const speaker=this.reduced?null:engine.speakerActor;
+  if(!speaker&&(x<-130||x>1380))return;
   if(t.kind==='talk'&&t.speaker!=='Wendy'){
    const role=EARTH_DATA.speakerRoles[t.speaker]||'civil';
    const greeting=earthGreetingV18(this.performers,engine,role,this.reduced);
-   drawHuman(c,x,y,role,{scale:.94,time:this.time,facing:greeting?.facing??-1,gesture:greeting?.frame,
-    chapter:engine.state.chapter,nativeRoomId:r.id,nativeTaskId:t.id});
+   const actor=earthSpeakerV18(role,engine.state.chapter,r.id,t.id);
+   const ready=actor&&!this.reduced&&(greeting||engine.pending?.id===t.id||speaker)&&earthSpeakerWalkReadyV22(actor.costume);
+   if(ready&&speaker?.costume===actor.costume&&drawEarthCampaignV21(c,actor.costume,speaker,speaker.x-this.camera,y,.94)){
+    mark=speaker.x-this.camera;
+   }else{
+    drawHuman(c,x,y,role,{scale:.94,time:this.time,facing:greeting?.facing??-1,gesture:greeting?.frame,
+     chapter:engine.state.chapter,nativeRoomId:r.id,nativeTaskId:t.id});
+   }
   }else if(t.kind==='rescue'){
    this.prop({x:t.x-52,z:t.z,w:95,d:18,h:73,type:'console'},engine);
    if(t.reward?.survivor&&!engine.state.survivors[t.reward.survivor])drawHuman(c,x-55,y,'civil',{scale:.9,time:0,crouching:true});
@@ -290,7 +298,7 @@ export class EarthRenderer{
    const bob=this.reduced?0:Math.sin(this.time*2)*3;
    c.strokeStyle=p.accent;c.lineWidth=1.7;c.save();c.translate(x,y-149+bob);c.rotate(Math.PI/4);c.strokeRect(-5,-5,10,10);c.restore();
    if(active)text(c,'E',x,y-165,16,p.accent,'center');
-  }else{c.strokeStyle='#94c39b';c.lineWidth=2;line(c,x-5,y-139,x-1,y-135,'#94c39b',2);line(c,x-1,y-135,x+6,y-144,'#94c39b',2);}
+  }else{c.strokeStyle='#94c39b';c.lineWidth=2;line(c,mark-5,y-139,mark-1,y-135,'#94c39b',2);line(c,mark-1,y-135,mark+6,y-144,'#94c39b',2);}
  }
  drawCampaignGuide(engine,actor){
   const c=this.c,g=engine.localGuide,x=actor.x-this.camera,y=this.foot(actor.z),scale=.86+actor.z*.00105;

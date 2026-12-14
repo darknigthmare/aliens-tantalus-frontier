@@ -1,0 +1,4745 @@
+{
+  "schema": "tantalus-bibles-pass22-v1",
+  "date": "2026-12-14",
+  "baseCommit": "780e8df9415522a14d7917710eb7aa5dcf9be6f0",
+  "section": "56.45",
+  "status": "Partiel",
+  "countingPolicy": "Un original par contenu PNG ajouté depuis la révision initiale. Les 47 fonds et sept copies de portraits du Fleuve sont antérieurs. Le comptage exclut les captures, les fichiers musicaux et toutes les images des versions précédentes.",
+  "newOriginalPngCount": 0,
+  "newOriginalBytes": 0,
+  "newOriginalsByDomain": {},
+  "newOriginalsWithAlpha": 0,
+  "illustrationUses": {},
+  "riverBackgroundCopies": [
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/aerial.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/aerial-study-v1.png",
+      "newOriginal": false,
+      "sha256": "9ed4cef2080f1e737e4f1ea139d388542db1342b40ea5bec0b8d2b288f78d7d2",
+      "bytes": 2971914
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/airlock.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/airlock-study-v1.png",
+      "newOriginal": false,
+      "sha256": "85e4b1323c1ac6c4ef680ca1b45517a3784bf8a791acf96c73ef1f2299f79ff2",
+      "bytes": 2852622
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/approach.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/approach-study-v1.png",
+      "newOriginal": false,
+      "sha256": "d04dc1d8fdc1d6c93d2376b7fc11633ae5702e9793887efd7cc4c56793798fc5",
+      "bytes": 2898832
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/armory.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/armory-study-v1.png",
+      "newOriginal": false,
+      "sha256": "6469c08d2eaa32ec8d115387ad7725dc755004b11afe01669689a4cf2730a0fa",
+      "bytes": 2720414
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/biomed.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/biomed-study-v1.png",
+      "newOriginal": false,
+      "sha256": "344e65bc292ea9827e97831ea8e56e195cd552a2f5ce3d2eece9f0b64463921f",
+      "bytes": 2614078
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/briefing.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/briefing-study-v1.png",
+      "newOriginal": false,
+      "sha256": "7c32c6e5a6128a001aa801ab640f0a37e011dfcfd71a1d89f1971527a7e819b5",
+      "bytes": 2667649
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/clinic_store.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/clinic-store-study-v1.png",
+      "newOriginal": false,
+      "sha256": "2a02ddb43cf157aabe49a7d6c058fa3d838fb77705e1070421fdbf5a71ba9be2",
+      "bytes": 2714908
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/concourse.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/concourse-study-v1.png",
+      "newOriginal": false,
+      "sha256": "f39e8b88254df63fbd1456f5e6fa5904aadd8c14dc4b740ad136983069f2bb86",
+      "bytes": 2959599
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/coolant.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/coolant-study-v1.png",
+      "newOriginal": false,
+      "sha256": "654218bdb4ec718c67e8fe2e667a6acfa8421c5d2f825a7a56fc8d37fe2db76e",
+      "bytes": 2652129
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/derelict.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/derelict-threshold-study-v1.png",
+      "newOriginal": false,
+      "sha256": "cccf128d1bdd6b5ee9a1670c0d2a650cf6a58c698ce933c76e4ff3580c841396",
+      "bytes": 3005238
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/derelict_gallery.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/derelict-gallery-study-v1.png",
+      "newOriginal": false,
+      "sha256": "346467e3efad9688d15925640e2f97d0e5e9dd66621e5f1a27a929ed29067e3a",
+      "bytes": 2926280
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/drain.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/drain-study-v1.png",
+      "newOriginal": false,
+      "sha256": "db2949e195ca3fff49a06f06e8de78d56d726492dcda43ad046a610cb92df99e",
+      "bytes": 2928204
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/egg_vault.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/egg-vault-study-v1.png",
+      "newOriginal": false,
+      "sha256": "2c8f248883a3d5609e1c081a04535dafabbe4da0e33d3f365c43bbc0707832ac",
+      "bytes": 2624563
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/garage.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/garage-study-v1.png",
+      "newOriginal": false,
+      "sha256": "6a197c645df52c326a26fe7464749f32e221a2204d997aa714bf0dade70a1e4a",
+      "bytes": 2833942
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/greenhouse.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/greenhouse-study-v1.png",
+      "newOriginal": false,
+      "sha256": "4d7182df7f763562ba15cfb7256dad8cff14fb44c5894fc4f82c1f1a314df028",
+      "bytes": 2808599
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/hab.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/hab-study-v1.png",
+      "newOriginal": false,
+      "sha256": "2cfee25f62c18c306917c246ce8d8d625a65cd20df77179f77212f9584f70015",
+      "bytes": 2501885
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/hangar.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/hangar-study-v1.png",
+      "newOriginal": false,
+      "sha256": "900e85344981700e5cae9a2370e37dd20b3d5f8399751e5ad379ac32314c49c3",
+      "bytes": 2832678
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/hive.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/hive-study-v1.png",
+      "newOriginal": false,
+      "sha256": "05c8a6b29b24ef57df710767808516cd05b74cea85f864eeb055dc5d4594d518",
+      "bytes": 2638118
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/isolation.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/isolation-study-v1.png",
+      "newOriginal": false,
+      "sha256": "82e1c5fb4b6bc9f0337cf2d1a3d1963f8cef9c054cb04be2dd4f1e16cbb9b54e",
+      "bytes": 2543598
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/jorden.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/jorden-study-v1.png",
+      "newOriginal": false,
+      "sha256": "8ddb31b2be21a943b763789fbe0b369b35550d0ea17d7b57d3fe410e0b1d6727",
+      "bytes": 2897226
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/lift.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/lift-study-v1.png",
+      "newOriginal": false,
+      "sha256": "a0442cd518ec82eb82ed99326fae92d2dfe48b187a21f87a514cf21c1bce47f2",
+      "bytes": 2838347
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/med.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/medlab-study-v1.png",
+      "newOriginal": false,
+      "sha256": "a9f74c68033ae67012c89c1afca1ea309819ee037486a299292b5ffd47b16cf2",
+      "bytes": 2857582
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/mess.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/mess-study-v1.png",
+      "newOriginal": false,
+      "sha256": "d937ca15da4e5473bb4f147045d41745a8aef4851bdeeabe85c883a991f5eeea",
+      "bytes": 2534315
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/nest.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/nest-study-v1.png",
+      "newOriginal": false,
+      "sha256": "ac49abd8b345762fd2cd572b3b5db49f475ee1467bbfd11c03307ca013897911",
+      "bytes": 2625064
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/ops.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/ops-study-v1.png",
+      "newOriginal": false,
+      "sha256": "7716f20f3b44d28e72493cf3d83086f8e6904343599f367228af2e2fdb67247e",
+      "bytes": 2941210
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/pad.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/pad-study-v1.png",
+      "newOriginal": false,
+      "sha256": "f63464f00c66cdabac07f71ccd4050d4600e02a86a9804ec11196f923127f355",
+      "bytes": 2996457
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/pantry.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/pantry-study-v1.png",
+      "newOriginal": false,
+      "sha256": "7d1e8d3ef611cfbaeb149e4e9b7c87e9099b00711fa58f371a547fd5c3f5fdf9",
+      "bytes": 2761698
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/pilot_chamber.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/pilot-chamber-study-v1.png",
+      "newOriginal": false,
+      "sha256": "d69102d71e5849e08c4f10870e09e6316a24078ab2da7d27d5813afce479ea63",
+      "bytes": 2595531
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/plateau.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/plateau-study-v1.png",
+      "newOriginal": false,
+      "sha256": "ab22a24079d8dc63b90a9791cb0b2b7b9fdfa6e12945eb2434299c548757a11d",
+      "bytes": 2858674
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/power.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/power-study-v1.png",
+      "newOriginal": false,
+      "sha256": "78593fa9efba7bd1a5946a7ec852ea249dfc8163ed6a6744832e3a5342e849be",
+      "bytes": 2658935
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/processor6.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/processor6-study-v1.png",
+      "newOriginal": false,
+      "sha256": "aa25c351400f04d2821b4d68ee880faf2084958bb00b763f6641d961057f591a",
+      "bytes": 2659318
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/pump.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/pump-study-v1.png",
+      "newOriginal": false,
+      "sha256": "55856ce521a569c06a2f318af77f7703d00778c003f33b60b678aec10189aadf",
+      "bytes": 2844531
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/records.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/records-study-v1.png",
+      "newOriginal": false,
+      "sha256": "ec84e45f3bc5e53fa7fa0a6ee478ba0f8f55aa42718de879ac1f155c7f329278",
+      "bytes": 2691436
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/recreation.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/recreation-study-v1.png",
+      "newOriginal": false,
+      "sha256": "5f494e9254b66b890058c801b97cfeb2b8a91e7b5f7c6be8962e3017e9d99817",
+      "bytes": 2802992
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/refuge.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/refuge-study-v1.png",
+      "newOriginal": false,
+      "sha256": "5bc0cdf58828940944808138f8cc329df21fe62abcc12cbbcb8c4cbbe5b1a24c",
+      "bytes": 2522929
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/relay.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/relay-study-v1.png",
+      "newOriginal": false,
+      "sha256": "7a590291dfb0356e8e8bf4ef83f192f886e8e30aec9526714a38058d3ac193db",
+      "bytes": 2906930
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/road.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/road-study-v1.png",
+      "newOriginal": false,
+      "sha256": "45db4fe665bbfc318478d10a4386edb7fec2a880c3a3eed6296406eeadb76aaa",
+      "bytes": 3077474
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/science.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/science-study-v1.png",
+      "newOriginal": false,
+      "sha256": "434f9e2baa447fd1cd16995b28804702b07e10c78ba08e3be0aee7c0284a1c18",
+      "bytes": 2929155
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/service.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/service-study-v1.png",
+      "newOriginal": false,
+      "sha256": "3091403c084bd0d925f8a1bcb11c1cbdfba275aa359d42d7cfe1475a91bc3ebf",
+      "bytes": 2974359
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/shuttle.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/shuttle-study-v1.png",
+      "newOriginal": false,
+      "sha256": "b84ee4b45144aa91669d4b8bc29e829df54c4a62da06100d8e1070cd7ca9ba6d",
+      "bytes": 2804311
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/stores.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/stores-study-v1.png",
+      "newOriginal": false,
+      "sha256": "5e2c64e5ec4f94c4a0de472b0bd3104fd4887292448acaee0e9d471ebe8501a0",
+      "bytes": 2791572
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/survey.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/survey-study-v1.png",
+      "newOriginal": false,
+      "sha256": "7937bc23712c2e159d33ae04f2b2c9f01ecde9ff97683f5ec7235011df3ccbe8",
+      "bytes": 2927233
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/vent_hab.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/vent-hab-study-v1.png",
+      "newOriginal": false,
+      "sha256": "4e9ea422fbdd99bd7e969f7acc77dea81b86e497b80720f15a7a86fa25e9e5c1",
+      "bytes": 2728476
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/vent_med.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/vent-med-study-v1.png",
+      "newOriginal": false,
+      "sha256": "f287409807a24282a25e070d616aac78a01e9869eab0f52ee429886642495c90",
+      "bytes": 2436745
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/vent_survey.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/vent-survey-study-v1.png",
+      "newOriginal": false,
+      "sha256": "fc3096408caf7ceda7fedcd2324647ab7752b6931188571be64867867a32c3b2",
+      "bytes": 2837733
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/wash.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/wash-study-v1.png",
+      "newOriginal": false,
+      "sha256": "a99ce45f2e7c99a4794171bf02148f3ae765c96bb85320980abd7ce6398d26e0",
+      "bytes": 2854610
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/planes/workshop.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/workshop-study-v1.png",
+      "newOriginal": false,
+      "sha256": "ef3918e9c9fe598d7f0ad6275e993bfcc3df2f8b1fdffa6cc1bd31975661269c",
+      "bytes": 2666844
+    }
+  ],
+  "riverPortraitCopies": [
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/portraits/arrivees.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/portraits-arrivees-study-v1.png",
+      "sha256": "10bba8dc03221efb76ebc7afe07a939d42307f8d47b291248851c198262fbb40",
+      "bytes": 2830171
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/portraits/equipage.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/portraits-equipage-study-v1.png",
+      "sha256": "f5479392a236e93b0f00a858da755ccd22b1627d683e1eaa38a97d73aa88d512",
+      "bytes": 2779314
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/portraits/garnison.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/portraits-garnison-study-v1.png",
+      "sha256": "0b0489eff888fc7fb070e73f8b8a1b5c965f3c3252bb406d9e2b518f3070af6a",
+      "bytes": 2671114
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/portraits/prospection.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/portraits-prospection-study-v1.png",
+      "sha256": "12700328491ba5b83266c017fe8b6a65f7806892185529c5026036cedf9e6e39",
+      "bytes": 2621152
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/portraits/quart.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/portraits-quart-study-v1.png",
+      "sha256": "3dc24996b4f58d7fd53f8ba2456596332d5583bc8af0eaf36f81d1993aed2207",
+      "bytes": 2647040
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/portraits/recherche.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/portraits-recherche-study-v1.png",
+      "sha256": "b5a36c555f02cfcd2ce79e2cd826def4142b0869fe761c42896c786c81863e32",
+      "bytes": 2815011
+    },
+    {
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/portraits/recuperation.png",
+      "original": "dlc/fleuve-de-la-douleur/visual-v1/bible/production/portraits-recuperation-study-v1.png",
+      "sha256": "f9cde0ab3bbc6fd8cce406df33d28c34199cb83851876b86e3f399d21c566597",
+      "bytes": 2787483
+    }
+  ],
+  "approved1to1": 0,
+  "canonExact": false,
+  "postGenerationPixelEditing": false,
+  "artReview": "Les images et poses restent à comparer aux références. Les empreintes portent sur les fichiers et les contrôles de jeu décrivent le rendu dans le moteur.",
+  "scope": [
+    {
+      "domain": "40e anniversaire",
+      "id": "40th-anniversary",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "Écarts du dossier de reprise à vérifier dans la version actuelle.",
+      "source": "docs/narrative/dlc/40th-anniversary.md",
+      "sha256": "3d68de661b32f3d19a467bea65890f71d8e418edf9c98974ed6be860e19ef1ea"
+    },
+    {
+      "domain": "Nostromo",
+      "id": "alien-1979-nostromo",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "Écarts du dossier de reprise à vérifier dans la version actuelle.",
+      "source": "docs/narrative/dlc/alien-1979-nostromo.md",
+      "sha256": "dda64d18f3b4b35e94c3c14968c5339960164cdbc87cd1f854caf0ad65278151"
+    },
+    {
+      "domain": "Blackout",
+      "id": "alien-blackout",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "Écarts du dossier de reprise à vérifier dans la version actuelle.",
+      "source": "docs/development/ALIEN_BLACKOUT_ART_PASS8_20261210.json",
+      "sha256": "ac9b0354d1a0254068e2cfff096ffe38e944e99dda6bb692f3c8ee8c6f36c510"
+    },
+    {
+      "domain": "Covenant",
+      "id": "alien-covenant",
+      "kind": "Extension",
+      "status": "Partiel",
+      "action": "Les 19 points conservent leur guidage. Les commandes utilisent 12 pictogrammes vectoriels. Sur petit écran, les actions sont réparties sur deux rangées.",
+      "source": "docs/development/COVENANT_PASS20_20261214.json",
+      "sha256": "ebbecaeb16556ce845d6fe48485597983c2234d2634036cfc75fb5c7ab89829b"
+    },
+    {
+      "domain": "Alien Earth",
+      "id": "alien-earth",
+      "kind": "Extension",
+      "status": "Partiel",
+      "action": "70 panoramas et 197 PNG. La marche passe de 22 à 26 tenues sur 26 en campagne, dont 25 sur place et une transmission. Les 20 portraits des bornes sont comptés à part.",
+      "source": "docs/development/alien-earth-v12/PASS22_20261214.json",
+      "sha256": "bdc7ff58b49f96cdfbb371575ed19a1e5d5121cc5a86d04a560138b43a31ee94"
+    },
+    {
+      "domain": "Isolation",
+      "id": "alien-isolation",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "38 images admises et 13 candidates en réserve au dernier relevé.",
+      "source": "docs/development/alien-isolation-fidelity/README.md",
+      "sha256": "1dcf22811bd37e3a660ed2fc6885dac139cb0ddd01ef16450f6935975aea813d"
+    },
+    {
+      "domain": "Résurrection",
+      "id": "alien-resurrection",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "Écarts du dossier de reprise à vérifier dans la version actuelle.",
+      "source": "docs/narrative/dlc/alien-resurrection.md",
+      "sha256": "01e845de4b7b35afd7de11035f082bb3dcdc9031a8f64cc584f49ed73991ccdf"
+    },
+    {
+      "domain": "Romulus",
+      "id": "alien-romulus",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "Écarts du dossier de reprise à vérifier dans la version actuelle.",
+      "source": "docs/narrative/dlc/alien-romulus.md",
+      "sha256": "40ec93245c24e28f11f8e30b904ac0ef589579c77d8940c143f64e3d34038b23"
+    },
+    {
+      "domain": "Fiorina 161",
+      "id": "alien3-fiorina",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "Cinq corrections écartées. Les matières du manteau et du crâne demandent encore une reprise.",
+      "source": "docs/development/FIORINA_SPRITES_V118.json",
+      "sha256": "3de47a875f944b35275302e5409c1c397bcdfa1611ef176df92628f74047e6ad"
+    },
+    {
+      "domain": "Projet Lazare",
+      "id": "alien5-projet-lazare",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "Écarts du dossier de reprise à vérifier dans la version actuelle.",
+      "source": "docs/narrative/dlc/alien5-projet-lazare.md",
+      "sha256": "9b9595dbee3909d53dede68809d9e71d693d607c17508e62d9ede0e8319cbfda"
+    },
+    {
+      "domain": "Aliens 1986",
+      "id": "aliens-1986",
+      "kind": "Extension",
+      "status": "Partiel",
+      "action": "V132 • 40 faces de passage et 25 portes intérieures couvertes. Revoir la perspective et les mouvements des panneaux.",
+      "source": "docs/development/ALIENS1986_PASS16_20261214.json",
+      "sha256": "c075809d4c3e5e954c70237b89c3acba0c5fe1e4e493569d5e22ca3747417fe9"
+    },
+    {
+      "domain": "AVP 2004",
+      "id": "avp-2004",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "Écarts du dossier de reprise à vérifier dans la version actuelle.",
+      "source": "docs/narrative/dlc/avp-2004.md",
+      "sha256": "c5bad0ad27a9b9f5525303aa914739e63e9af1297472db54b46d54834771b74a"
+    },
+    {
+      "domain": "AVP Requiem",
+      "id": "avp-requiem",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "Écarts du dossier de reprise à vérifier dans la version actuelle.",
+      "source": "docs/narrative/dlc/avp-requiem.md",
+      "sha256": "c08190206579c62c55b11c48fc3acd29e58c1047a82d1da976e48d31886de991"
+    },
+    {
+      "domain": "Colonial Marines",
+      "id": "colonial-marines",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "Écarts du dossier de reprise à vérifier dans la version actuelle.",
+      "source": "docs/narrative/dlc/colonial-marines.md",
+      "sha256": "6b55e3927aeb10b437b45849e76728c4da88322d7c76844351a70b2645bd43bb"
+    },
+    {
+      "domain": "Hors des ombres",
+      "id": "out-of-the-shadows",
+      "kind": "Extension",
+      "status": "Partiel",
+      "action": "Quatre objets • 38 emplacements dans le Marion et sur le site minier.",
+      "source": "docs/development/HORS_DES_OMBRES_ART_PASS9_20261212.json",
+      "sha256": "2808170309556064685eb0b9169d3a6c8e6dcec59df9bfa0ad83c8e2a40e83e3"
+    },
+    {
+      "domain": "Prometheus",
+      "id": "prometheus",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "Écarts du dossier de reprise à vérifier dans la version actuelle.",
+      "source": "docs/narrative/dlc/prometheus.md",
+      "sha256": "fc8fa8df8a7cd7b592347cb23175897676e1ef807826cc21b1356c0853f65ab2"
+    },
+    {
+      "domain": "Fleuve de la douleur",
+      "id": "river-of-pain",
+      "kind": "Extension",
+      "status": "Partiel",
+      "action": "47 fonds en jeu. Guidage de 49 objectifs et de 18 étapes facultatives. Les retours en salle et les imports actualisent le repère et la posture. 11 fiches sans image dédiée sur 279, dont 11 sans aucune image.",
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json",
+      "sha256": "2cf1eb9871fa5174c1c2abf3ac2627705f97260d569a56538685457ce5ef0430"
+    },
+    {
+      "domain": "La Mer des Chagrins",
+      "id": "sea-of-sorrows",
+      "kind": "Extension",
+      "status": "Partiel",
+      "action": "50 lieux. Cadrage en portrait à 390 × 844 • 1 → 5 sur 5. Bilan de la bible • 42 travaux ouverts, 14 partiels et 520 clôturés pour la portée déclarée.",
+      "source": "docs/mer-des-chagrins-20261126/BIBLE_COMPLETION_20261126.json",
+      "sha256": "c784e066e59ac07804d3bebbcc172847e5ba5422129692e8d9633443a9503835"
+    },
+    {
+      "domain": "Tantalus",
+      "id": "tantalus-campaign",
+      "kind": "Transversal",
+      "status": "Partiel",
+      "action": "§56.45 • Les 56 scènes restent disponibles. Vérifications du dialogue de Maksim et de la transition musicale du hub • 11 → 12 sur 12.",
+      "source": "docs/narrative/CAMPAGNE_PRINCIPALE.md",
+      "sha256": "c1db3ee1817231095f89a8c81bca526c8755a5231bf3381542d7a9857f628e62"
+    },
+    {
+      "domain": "Tenues",
+      "id": "player-costumes",
+      "kind": "Transversal",
+      "status": "Partiel",
+      "action": "Le comparateur de tenues regroupe quatre dossiers. Quatre références historiques restent à compléter.",
+      "source": "docs/development/PLAYER_ENSEMBLES_PASS20_20261214.json",
+      "sha256": "206c636990ef16d02a3e985283b51cd9c91e7901ac073d596dcfd81cb756239c"
+    },
+    {
+      "domain": "Arsenal",
+      "id": "arsenal",
+      "kind": "Transversal",
+      "status": "À vérifier",
+      "action": "Les fichiers spécialisés figurent au relevé administratif.",
+      "source": "docs/development/ARSENAL_COMPLETION_V188.md",
+      "sha256": "b101ac8b07a6447eab1d4949047a9cd44ed87dd383d6f46af01e1f22f624eee5"
+    },
+    {
+      "domain": "Bestiaire",
+      "id": "main-enemies-and-bosses",
+      "kind": "Transversal",
+      "status": "Partiel",
+      "action": "TR-0 • trois phases, coque finale, gardes et renforts. Les cycles restent à dessiner.",
+      "source": "docs/narrative/CAMPAGNE_PRINCIPALE.md",
+      "sha256": "c1db3ee1817231095f89a8c81bca526c8755a5231bf3381542d7a9857f628e62"
+    },
+    {
+      "domain": "Xeno Trials",
+      "id": "xeno-trials",
+      "kind": "Transversal",
+      "status": "À vérifier",
+      "action": "66 exigences V250, dont quatre non commencées et cinq bloquées.",
+      "source": "docs/forge/xeno-trials/backlog-v250.json",
+      "sha256": "df6942ff618258cfb299d752dc881c62dfaa46499128bf275aef5ad18567b372"
+    }
+  ],
+  "receipts": [
+    {
+      "path": "docs/narrative/CAMPAGNE_PRINCIPALE.md",
+      "sha256": "c1db3ee1817231095f89a8c81bca526c8755a5231bf3381542d7a9857f628e62"
+    },
+    {
+      "path": "docs/development/COVENANT_PASS13_20261213.json",
+      "sha256": "ef0810181b83f6bcb5d5f09ca9b811e39f0c37215805b9eba95aefe600b66176"
+    },
+    {
+      "path": "docs/development/COVENANT_PASS14_20261213.json",
+      "sha256": "21422b4d0db52cc6eb8218be383861b2630f184de32abd7c0776cf160a2906cc"
+    },
+    {
+      "path": "docs/development/FRONTS_PASS13_20261213.json",
+      "sha256": "d63a35f3c118e5487ad1d80308bfdf7814c347561423ac9b47b6a2f85f83fa9a"
+    },
+    {
+      "path": "docs/development/FRONTS_PASS14_20261213.json",
+      "sha256": "d6f0e4bd0e2515a92a1740966509b81d2aeeb50dae733f67d7d266f97d66205b"
+    },
+    {
+      "path": "docs/development/FRONTS_PASS15_20261214.json",
+      "sha256": "4d9093d031ee1af3bb2983976cab2f989a470c8581db73266a06b6f162c26056"
+    },
+    {
+      "path": "docs/development/FRONTS_PASS16_20261214.json",
+      "sha256": "177f0618b33cd21d98ec3a524dd8bd4c44d8711cb0f410eb03b66f928b1a8209"
+    },
+    {
+      "path": "docs/development/FRONTS_PASS17_20261214.json",
+      "sha256": "c6d2f01f1865b4c44661aafa85b59bbf6bf8e10e0f5eb65a1cac9edb97ba76da"
+    },
+    {
+      "path": "docs/development/FRONTS_PASS18_20261214.json",
+      "sha256": "928a98a8372ee3a4eecedcbb7e32e9b8f3572b41ba22df5b662025d70de549cc"
+    },
+    {
+      "path": "docs/development/FRONTS_PASS19_20261214.json",
+      "sha256": "1ab8120b4d57977a046a151b25107aab7c40ae45a855b4c70ff711fcb4c565d7"
+    },
+    {
+      "path": "docs/development/COVENANT_PASS19_20261214.json",
+      "sha256": "8bb5b8aaa411e1b635c213f4f3898db7f4c571c5724821ef53c002bb2639eeff"
+    },
+    {
+      "path": "docs/development/COVENANT_PASS20_20261214.json",
+      "sha256": "ebbecaeb16556ce845d6fe48485597983c2234d2634036cfc75fb5c7ab89829b"
+    },
+    {
+      "path": "scripts/completion-pass19.mjs",
+      "sha256": "8d5cc2f1575630643a2d0c6e4b77944256d149d5a2fea6be5dc7a3f3c2a0953f"
+    },
+    {
+      "path": "scripts/completion-pass20.mjs",
+      "sha256": "dc92a45d9a415c2dfa6455bcd55719d7f28863aa7690684688a79643fc1ebb57"
+    },
+    {
+      "path": "scripts/verify-completion-pass20.mjs",
+      "sha256": "d8c3caa2205b2639de7313293f8e64514d2c4a90bbd86625616ad6e51ffbd6b4"
+    },
+    {
+      "path": "scripts/completion-pass21.mjs",
+      "sha256": "94efaf9cf8eda95e55245ed08595abb43903104192f3efe4a9f547abc77358f7"
+    },
+    {
+      "path": "scripts/verify-completion-pass21.mjs",
+      "sha256": "a4c500a56b6327bd981632cbc0d897c7127cf89fda942fce4bd7d8700eb18b3f"
+    },
+    {
+      "path": "modules/alien-earth/v12/src/alien-earth-guides-pass21.js",
+      "sha256": "ae6e754ab4afe52e03df18d266baeb8fa051c05c79fd61fa4208c34595cb90c7"
+    },
+    {
+      "path": "src/player-ensembles-pass20.js",
+      "sha256": "d3af7b1bf98d613615fe88530187c10b9daa012ac4792ed601b75d563dcf62bc"
+    },
+    {
+      "path": "docs/development/PLAYER_ENSEMBLES_PASS20_20261214.json",
+      "sha256": "206c636990ef16d02a3e985283b51cd9c91e7901ac073d596dcfd81cb756239c"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/JOUER.html",
+      "sha256": "6bf5678e7cfa5ac3ef3cd3dfb19670ea682fea86960d084c22094e828c417b90"
+    },
+    {
+      "path": "scripts/river-of-pain-manifest.json",
+      "sha256": "7b9cf9e22ea0e1a1ba66b4a9b530e82ef6ba87a66643afaacffad97f3fe7b08c"
+    },
+    {
+      "path": "docs/development/COVENANT_PASS18_20261214.json",
+      "sha256": "45e2c5b457b26f4fa5254a0ff5b465bd226214310fd4547a2e3ae0afaf386521"
+    },
+    {
+      "path": "docs/development/COVENANT_PASS17_20261214.json",
+      "sha256": "67c8bccf1911b04810bdfa9331e77770ab5cf9a649797510e48eb0b06f0d20e2"
+    },
+    {
+      "path": "docs/development/ALIENS1986_PASS16_20261214.json",
+      "sha256": "c075809d4c3e5e954c70237b89c3acba0c5fe1e4e493569d5e22ca3747417fe9"
+    },
+    {
+      "path": "docs/development/ALIENS1986_FRAMES_PASS16.json",
+      "sha256": "6b46e3683562143e1e145f99b379f618f2bb1eed4829054c8780b10c2d59b2ef"
+    },
+    {
+      "path": "docs/development/COVENANT_PASS15_20261214.json",
+      "sha256": "7136512498a2842e3f6e9050cb80881f3b4955fb12301f3a6762ee110a6d1e43"
+    },
+    {
+      "path": "docs/forge/xeno-trials/backlog-v250.json",
+      "sha256": "df6942ff618258cfb299d752dc881c62dfaa46499128bf275aef5ad18567b372"
+    },
+    {
+      "path": "docs/development/COVENANT_SURFACE_PASS12_20261213.json",
+      "sha256": "273462394601254ba2a93dfb2fe497e69ba80e6158090d3e54792e7941ec1de3"
+    },
+    {
+      "path": "scripts/verify-covenant-passages-pass12.mjs",
+      "sha256": "a850cde5abe906cfbe406e8640cc83f84dc33a5f8e9b09794c612e4728ae231c"
+    },
+    {
+      "path": "docs/development/PLAYER_ENSEMBLES_PASS19_20261214.json",
+      "sha256": "8d6e2d8ceb3ab758d0dd2537357b302d22317ee5c72d52e50eb5482dd5018587"
+    },
+    {
+      "path": "docs/development/MUSIC_PASS12_20261213.json",
+      "sha256": "374905e4c7600ba43322a1af63933c4f75179a74b5a997eb329da550cb573b42"
+    },
+    {
+      "path": "docs/development/alien-earth-v12/PASS22_20261214.json",
+      "sha256": "bdc7ff58b49f96cdfbb371575ed19a1e5d5121cc5a86d04a560138b43a31ee94"
+    },
+    {
+      "path": "docs/development/alien-earth-v12/inventory.json",
+      "sha256": "8b61532518a9f3958d629fd6905acf83f68180bf97a2b712d31f196cfa4a25bd"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json",
+      "sha256": "2cf1eb9871fa5174c1c2abf3ac2627705f97260d569a56538685457ce5ef0430"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/bible/PRODUCTION_ASSETS.json",
+      "sha256": "840dc8b081b0c703d27bba49894ad9a7efe4916eafc21e34fb973038464fa9f0"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/sprite-manifest.json",
+      "sha256": "6e87a9528fc54ffa3ab326ad570d0808839b015dae9e734cf084766505a6452b"
+    },
+    {
+      "path": "docs/mer-des-chagrins-20261126/GENERATION_0_10_19.json",
+      "sha256": "49c2fe45f28c465cd6f81f131a65ab475d4f7afcd2d76676ac095ca9941f3a2e"
+    },
+    {
+      "path": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_19.json",
+      "sha256": "a45aecd326edc0a6b436eff966313e91eded96681ec4d60c71eb3cf3b7758662"
+    },
+    {
+      "path": "docs/mer-des-chagrins-20261126/BIBLE_COMPLETION_20261126.json",
+      "sha256": "c784e066e59ac07804d3bebbcc172847e5ba5422129692e8d9633443a9503835"
+    },
+    {
+      "path": "docs/development/alien-earth-v12/PASS21_20261214.json",
+      "sha256": "a8dfb3822cf2d3abf566b8191e54661865a17a9d5fc55d074046b3bfac9ce815"
+    },
+    {
+      "path": "docs/mer-des-chagrins-20261126/PASS22_20261214.json",
+      "sha256": "0872a314cfac40a729fe02f8d37cc330324c08bcb354477395439fa63d0acb14"
+    },
+    {
+      "path": "docs/development/AUDIO_PASS22_20261214.json",
+      "sha256": "3f4c9c496550a5766564bce42ee7cbe5a3445518dc6a56d4fe5e82bb39a06d64"
+    },
+    {
+      "path": "scripts/completion-pass22.mjs",
+      "sha256": "e8da9f9df0aeabda2cbee32ae41ec29e86a07159d43a4ff2df09f31cd0b01226"
+    },
+    {
+      "path": "scripts/verify-completion-pass22.mjs",
+      "sha256": "ff72fb844fb672350b711d07b571cfab159aa196e3d132e541f9f0a82eb793b0"
+    },
+    {
+      "path": "modules/alien-earth/v12/src/alien-earth-renderer.js",
+      "sha256": "95325e4f10b2ac9609bcca3a6c3bb72a978a503c1f3c2ee84992f2489de80db0"
+    },
+    {
+      "path": "scripts/qa-earth-walks-pass22-20261214.py",
+      "sha256": "4edad5406de5de5a26ac5588621ee2c5114851097113ef13d6a6564dfc28c11d"
+    },
+    {
+      "path": "src/audio.js",
+      "sha256": "d05229a70848568eeb5210c4624fce206199cd32d5977c61741baddc4e369f70"
+    },
+    {
+      "path": "scripts/verify-audio-lifecycle-v162.mjs",
+      "sha256": "05bfdea7378a46289346cc38f40b58e9f11371bd2f438786be0a794ede753797"
+    },
+    {
+      "path": "scripts/qa-mer-portrait-pass22-20261214.py",
+      "sha256": "db23b88bb1d9e4dc4d1cb71ea63a0babeac8ffe130c6caad6fb45f6f7a92a2c1"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/src/png-renderer.js",
+      "sha256": "b1daa16b0fbeb12bfdbaf30dcb67a4e2f0eafc276fe1cfafecd99f1d18ad5acf"
+    }
+  ],
+  "workbook": {
+    "path": "docs/development/TANTALUS_SUIVI_BIBLES_PASS22_20261214.xlsx",
+    "tabs": 42,
+    "linkedTabs": 41,
+    "internalLinks": 89,
+    "formulas": 319,
+    "validatedLists": 32,
+    "filteredTables": 39,
+    "images": 4,
+    "sha256": "8dddc7b9bb18aab7169cad69e442914ea73c7f9890f0059578e4c28e75e3a70d",
+    "crc": "ok",
+    "validation": "Ouverture en lecture seule, caches et formules, navigation, états, filtres, décisions, empreintes et absence de références externes.",
+    "sourceRevision": "780e8df9415522a14d7917710eb7aa5dcf9be6f0",
+    "inputWorkbooks": 45,
+    "trackedInputs": 43,
+    "v198": {
+      "sha256": "be069649d81398b961d546d54c6dcc2d97ccb832d6e5d000ee36a1870d388b94",
+      "sheets": 44,
+      "equalToV197": 36,
+      "additional": 8,
+      "actions": 1905,
+      "priorities": {
+        "P1": 953,
+        "P2": 748,
+        "P0": 204
+      },
+      "checks": 77,
+      "reruns": 9,
+      "openReviews": {
+        "À EXÉCUTER": 68,
+        "À REJOUER": 9
+      },
+      "scope": "Registre historique séparé. Les 204 priorités P0 sont incluses dans les 1 905 tickets et les 9 incidents dans les 77 recettes. Les taux de la passe utilisent les mêmes 29 indicateurs."
+    },
+    "externalInput": {
+      "path": "TANTALUS-SUIVI-V179.xlsx",
+      "sha256": "6f8118ed4080aa4d2c3af93259ec5c8aa7494e7dea9329c2f19eafaada16ae1b",
+      "sheets": 12
+    },
+    "inputWorksheets": 993,
+    "selectedRecords": 4350,
+    "recordsByScope": {
+      "Archives Trials": 1104,
+      "Covenant": 604,
+      "Covenant · placements": 623,
+      "Covenant · seuils": 134,
+      "Recettes": 71,
+      "Tantalus": 1407,
+      "The Pit": 407
+    },
+    "statusByScope": {
+      "Archives Trials": {
+        "Bloqué": 982,
+        "En cours": 1,
+        "Partiel": 11,
+        "À produire": 110
+      },
+      "Covenant": {
+        "Bloqué": 2,
+        "Non commencé": 3,
+        "Partiel": 20,
+        "Refusé": 2,
+        "À documenter": 419,
+        "À produire": 5,
+        "À préciser": 3,
+        "À vérifier": 150
+      },
+      "Covenant · placements": {
+        "Bloqué": 1,
+        "Partiel": 21,
+        "À documenter": 492,
+        "À vérifier": 109
+      },
+      "Covenant · seuils": {
+        "À tester": 134
+      },
+      "Recettes": {
+        "À tester": 71
+      },
+      "Tantalus": {
+        "Différé": 3,
+        "En cours": 1,
+        "En quarantaine": 19,
+        "Non commencé": 280,
+        "Partiel": 318,
+        "Refusé": 4,
+        "Suspendu": 1,
+        "À documenter": 89,
+        "À produire": 2,
+        "À préciser": 31,
+        "À retrouver": 134,
+        "À tester": 288,
+        "À vérifier": 237
+      },
+      "The Pit": {
+        "Partiel": 13,
+        "À documenter": 12,
+        "À produire": 144,
+        "À vérifier": 238
+      }
+    },
+    "historicalTrialsGridRows": 7356,
+    "additionalReferences": 8068,
+    "sourceWorkbooksModified": 0,
+    "origin": "Les 43 classeurs du dépôt ont conservé leur empreinte. Les 12 onglets V179 proviennent du relevé externe antérieur. V198 reprend 36 onglets de V197 et en ajoute huit. Ses tickets et recettes sont séparés de la répartition historique. Les résultats de cette passe figurent dans les feuilles par domaine et les notes."
+  },
+  "changes": {
+    "aliens": {
+      "source": "docs/development/ALIENS1986_PASS16_20261214.json",
+      "revision": 132,
+      "originalsAdded": 0,
+      "retained": 183,
+      "total": 183,
+      "linkFaces": 40,
+      "internalDoors": 25,
+      "scope": [
+        "Vues statiques plaquées sur la géométrie de la salle. Les panneaux, les contacts et les sauvegardes restent régis par V114.",
+        "États préparés pour les vues Chromium. Les tests Node couvrent aussi une brèche native et la reprise de la sauvegarde. La campagne continue reste à valider.",
+        "Le mode inspection présente les montants intacts. La variante de brèche est réservée au mode opération.",
+        "La fidélité au film et les cycles complets restent à examiner."
+      ]
+    },
+    "covenant": {
+      "source": "docs/development/COVENANT_PASS20_20261214.json",
+      "prior": "docs/development/COVENANT_PASS19_20261214.json",
+      "controls": [
+        "fidelityBtn",
+        "leaveScene",
+        "mapBtn",
+        "codexBtn",
+        "pauseBtn",
+        "closePanel",
+        "jump",
+        "crouch",
+        "left",
+        "right",
+        "up",
+        "down"
+      ],
+      "newPanoramas": 0,
+      "coverage": [
+        {
+          "label": "Gameplay · guidage des relevés",
+          "unit": "points",
+          "before": 0,
+          "after": 19,
+          "total": 19,
+          "scope": "Guidage facultatif depuis le carnet dans 17 salles, dont les trois points de l’aqueduc."
+        },
+        {
+          "label": "HUD · état du relevé",
+          "unit": "états",
+          "before": 0,
+          "after": 4,
+          "total": 4,
+          "scope": "Direction, à portée, mesure avec durée restante et fin de lecture."
+        },
+        {
+          "label": "Menu · jauges du carnet",
+          "unit": "jauges",
+          "before": 0,
+          "after": 3,
+          "total": 3,
+          "scope": "Lieux visités, relevés et échanges. Les compteurs textuels de collecte existaient déjà."
+        },
+        {
+          "label": "VFX · lecture de terrain",
+          "unit": "effets",
+          "before": 0,
+          "after": 2,
+          "total": 2,
+          "scope": "Balayage à la mesure et onde de confirmation. Les deux sont désactivés en mode réduit."
+        },
+        {
+          "label": "SFX · lecture de terrain",
+          "unit": "signaux",
+          "before": 0,
+          "after": 5,
+          "total": 5,
+          "scope": "Proximité du point épinglé, début, moitié, interruption et validation. Mixeur et réglages du jeu."
+        }
+      ],
+      "totalIllustratedRooms": 57,
+      "linkedWorkbookRows": 114,
+      "rooms": [
+        "cryo",
+        "service",
+        "cabin",
+        "bridge",
+        "comms",
+        "medlander",
+        "court",
+        "workshop",
+        "gallery",
+        "crypt",
+        "shaw",
+        "catacomb",
+        "nave",
+        "infirmary",
+        "corridor",
+        "cargo",
+        "returncryo",
+        "embryos",
+        "coolantwalk",
+        "evaclocker",
+        "cistern",
+        "undercroft",
+        "stores",
+        "relay",
+        "coolantduct",
+        "filterduct",
+        "freightduct",
+        "sluiceworks",
+        "effigybasin",
+        "reliquary",
+        "funeralairlock",
+        "evaprep",
+        "sailaccess",
+        "landerhold",
+        "landercockpit",
+        "landermed",
+        "davidquarters",
+        "musicroom",
+        "washroom",
+        "colonistvault",
+        "whiteroom"
+      ],
+      "rendering": {
+        "cache": "Deux lieux partagés avec les quinze paysages de la passe 17. Le carnet charge la seule image sélectionnée.",
+        "parallax": 0.16,
+        "cold": 7,
+        "rain": 6,
+        "dust": 14,
+        "reduceFX": "Cadrage fixe et suspension des particules supplémentaires.",
+        "openings": [
+          "comms",
+          "cargo",
+          "sluiceworks"
+        ],
+        "journal": "Itinéraire photographique limité aux lieux visités dans le profil actif."
+      },
+      "scope": "Douze commandes de navigation, de fermeture et de déplacement utilisent des pictogrammes vectoriels intégrés à la page. Les actions de proximité se répartissent en deux rangées jusqu’à 520 px. Les sept commandes et leurs raccourcis conservent leurs cibles."
+    },
+    "costumes": {
+      "archives": 4,
+      "adaptations": 9,
+      "newAdaptations": 0,
+      "accessories": 4,
+      "newHeadpieces": 0,
+      "newPngs": 0,
+      "comparator": "src/player-ensembles-pass20.js",
+      "crew": 16,
+      "illustratedSlots": 64,
+      "totalSlots": 64,
+      "referenceModelsIncomplete": 4,
+      "source": "docs/development/PLAYER_ENSEMBLES_PASS19_20261214.json"
+    },
+    "music": [
+      {
+        "id": "M-01",
+        "path": "assets/audio/music/menu.webm",
+        "bytes": 3152806,
+        "sha256": "4162fe2aa05a7546afe34b76d843f25407cd78836480c9462372e1c743d29d7b",
+        "durationSeconds": 150,
+        "integratedLUFS": -26.0,
+        "loop": false,
+        "title": "Thème principal du Tantalus",
+        "bpm": 60,
+        "usage": "Menu principal, y compris le créneau partagé avec CIN-00. Une lecture par entrée dans la scène."
+      },
+      {
+        "id": "M-02",
+        "path": "assets/audio/music/hub.webm",
+        "bytes": 3496761,
+        "sha256": "07457edb3d6ed5014651eea6fbf5a116121f8835419f2c93841b0b253e68bcd2",
+        "durationSeconds": 180,
+        "integratedLUFS": -25.5,
+        "loop": true,
+        "title": "Tantalus, quart de nuit",
+        "bpm": 55,
+        "usage": "Hub. Lecture en boucle."
+      },
+      {
+        "id": "M-03",
+        "path": "assets/audio/music/alert.webm",
+        "bytes": 3086809,
+        "sha256": "6f618ef5d2f8c8a6aa1aa7bb4e19aae98b8782b96166c4dfc3b428a5de6a1a2b",
+        "durationSeconds": 150,
+        "integratedLUFS": -24.8,
+        "loop": true,
+        "title": "Tantalus, alerte à bord",
+        "bpm": 120,
+        "usage": "Crise active sur le vaisseau, interlude CIN-40 et scènes utilisant déjà le signal musical alert."
+      },
+      {
+        "id": "M-04",
+        "path": "assets/audio/music/travel.webm",
+        "bytes": 3745358,
+        "sha256": "2c2faf9aa6063447bd0ff153dd9c0c2c1f4917b395c9fdabcd3d9ee5fcc7c108",
+        "durationSeconds": 180,
+        "integratedLUFS": -26.0,
+        "loop": true,
+        "title": "Hypersommeil",
+        "bpm": null,
+        "usage": "Carte galactique."
+      },
+      {
+        "id": "M-05",
+        "path": "assets/audio/music/briefing.webm",
+        "bytes": 2346467,
+        "sha256": "c18d51aef6d8ea520f839441e0f04a52857b58327793aa1e3148d4fa6f167758",
+        "durationSeconds": 120,
+        "integratedLUFS": -25.4,
+        "loop": true,
+        "title": "Briefing",
+        "bpm": 80,
+        "usage": "Salle de briefing à bord, choix des missions et écran des opérations. Le thème de fin garde la priorité au commandement une fois la campagne terminée."
+      },
+      {
+        "id": "M-06",
+        "path": "assets/audio/music/mission.webm",
+        "bytes": 3041996,
+        "sha256": "f147ab166bd5ca41edf116ee76515512f3a10b76415f5e8b996b7d72a43c431a",
+        "durationSeconds": 180,
+        "integratedLUFS": -26.0,
+        "loop": true,
+        "bpm": 65,
+        "title": "Cocyte, la pluie sur les relais (exploration)",
+        "usage": "Actes I et II, exploration des relais QZ",
+        "placement": "Exploration par défaut, dont les relais QZ de Cocyte et le Bioforge.",
+        "adaptation": false,
+        "gap": null
+      },
+      {
+        "id": "M-07",
+        "path": "assets/audio/music/inquiry.webm",
+        "bytes": 3076802,
+        "sha256": "731d6d911f6012f0a678403ea55538389b31b5264eb19538d97f754732646b92",
+        "durationSeconds": 150,
+        "integratedLUFS": -25.8,
+        "loop": true,
+        "bpm": 70,
+        "title": "L'enquête (analyse des preuves)",
+        "usage": "Poste d'analyse, retours d'enquête, dossier QZ17",
+        "placement": "Dossier QZ17, poste d’analyse QZ-18, retours QZ17 et QZ-18, escorte à Gateway.",
+        "adaptation": false,
+        "gap": null,
+        "sceneIds": [
+          "special-archive-relay",
+          "cin-qz17-retour",
+          "cin-20",
+          "cin-20-rook",
+          "active-gateway-2"
+        ]
+      },
+      {
+        "id": "M-08",
+        "path": "assets/audio/music/contact.webm",
+        "bytes": 2785696,
+        "sha256": "cf1b0fb3068e222ec2520c8a8ba5b4063b4d9cb4fd4747c489c6a9d66efb88d7",
+        "durationSeconds": 150,
+        "integratedLUFS": -24.8,
+        "loop": true,
+        "bpm": 130,
+        "title": "Contact (combat contre la ruche)",
+        "usage": "Combats sur Cocyte, Acte IV",
+        "placement": "Cocon noir, sas C-12 et pics de tension ou rencontres majeures de Cocyte.",
+        "adaptation": false,
+        "gap": null
+      },
+      {
+        "id": "M-09",
+        "path": "assets/audio/music/convoy.webm",
+        "bytes": 3176631,
+        "sha256": "a3c21dabfd890fa6ef538200c859b7d4e757ee5626aa935f6e308d63b879c8db",
+        "durationSeconds": 150,
+        "integratedLUFS": -24.8,
+        "loop": true,
+        "bpm": 140,
+        "title": "Corridor de feu (course du M577)",
+        "usage": "Acte III, convoi blindé ; Acte V, course",
+        "placement": "Corridor de feu, dernier départ et première course de l’acte V.",
+        "adaptation": false,
+        "gap": null
+      },
+      {
+        "id": "M-10",
+        "path": "assets/audio/music/colony.webm",
+        "bytes": 3936501,
+        "sha256": "8be157a949f5590ef69927f572fed538b0886ab29257c79953e76460c6f1aaba",
+        "durationSeconds": 180,
+        "integratedLUFS": -25.6,
+        "loop": true,
+        "bpm": 75,
+        "title": "Port-Méridien, le jour (reconstruction)",
+        "usage": "Vue de gestion de la colonie, chantiers",
+        "placement": "Port-Méridien, panneau de reconstruction au Commandement et opérations de la colonie.",
+        "adaptation": false,
+        "gap": null
+      },
+      {
+        "id": "M-11",
+        "path": "assets/audio/music/siege.webm",
+        "bytes": 3797225,
+        "sha256": "c035f60abfac04f71e48053cd4a94ca6be9d7d6305a1ea87d6bd4746e58f7038",
+        "durationSeconds": 180,
+        "integratedLUFS": -24.9,
+        "loop": true,
+        "bpm": 110,
+        "title": "La nuit des murs (siège de la colonie)",
+        "usage": "Mission C5, défenses de nuit",
+        "placement": "C5, La nuit des murs, lors de la défense du port.",
+        "adaptation": false,
+        "gap": null
+      },
+      {
+        "id": "M-12",
+        "path": "assets/audio/music/asphodel.webm",
+        "bytes": 3396766,
+        "sha256": "e855edaafa31be222e6d2d27f89a0d1bbc98dab60d546ac42e182f7a4db68108",
+        "durationSeconds": 180,
+        "integratedLUFS": -26.4,
+        "loop": true,
+        "bpm": null,
+        "title": "Asphodèle, la station morte",
+        "usage": "Front station S1 à S3",
+        "placement": "Missions de la station, dont S1 à S3. Le dialogue avec CASSIUS prend la main en S2.",
+        "adaptation": false,
+        "gap": null
+      },
+      {
+        "id": "M-13",
+        "path": "assets/audio/music/cassius.webm",
+        "bytes": 2453970,
+        "sha256": "a70daa4f1e6906aff6fca41dc9bf52cb858739e411f03ee6b8b2b47e9cfb78a8",
+        "durationSeconds": 120,
+        "integratedLUFS": -25.7,
+        "loop": true,
+        "bpm": 90,
+        "title": "CASSIUS",
+        "usage": "Pont de contrôle, dialogue avec l'IA (S2)",
+        "placement": "Entretien de S2 et opération annexe de CASSIUS, avec retour à la station après le dialogue.",
+        "adaptation": false,
+        "gap": null
+      },
+      {
+        "id": "M-14",
+        "path": "assets/audio/music/orbital.webm",
+        "bytes": 3843061,
+        "sha256": "bab7f1279bf229f2aeb22cb33b98b12161b01e11bf8a2129267af1dbfeef0dbc",
+        "durationSeconds": 180,
+        "integratedLUFS": -25.5,
+        "loop": true,
+        "bpm": 70,
+        "title": "Asphodèle, le hub vivant",
+        "usage": "Hub Asphodèle après S4",
+        "placement": "Hub orbital d’Asphodèle et inspection de nuit.",
+        "adaptation": false,
+        "gap": null
+      },
+      {
+        "id": "M-15",
+        "path": "assets/audio/music/depot.webm",
+        "bytes": 3544450,
+        "sha256": "96b566e03e9969cba58daf9389fd06e7c208a8815c872d20b28cbde332b99190",
+        "durationSeconds": 180,
+        "integratedLUFS": -24.8,
+        "loop": false,
+        "bpm": 120,
+        "title": "Non viable (finale de la campagne)",
+        "usage": "Acte V, confrontation avec la compagnie et la Reine du dépôt",
+        "placement": "Acte V, confrontation avec la Reine du dépôt.",
+        "adaptation": false,
+        "gap": null
+      },
+      {
+        "id": "M-16",
+        "path": "assets/audio/music/relay.webm",
+        "bytes": 2883953,
+        "sha256": "fe6ffad7786167737cd82bfd51877f060fbad3f70a8c163594986c4378b2a977",
+        "durationSeconds": 150,
+        "integratedLUFS": -25.8,
+        "loop": false,
+        "bpm": 60,
+        "title": "Fin « Le relais parle »",
+        "usage": "Fin favorable",
+        "placement": "CIN-90-RELAY, avec poursuite de la musique au retour à la table.",
+        "adaptation": false,
+        "gap": null
+      },
+      {
+        "id": "M-17",
+        "path": "assets/audio/music/freight.webm",
+        "bytes": 2431585,
+        "sha256": "3186423925f4913bfe71cafac749eeea7ce5dd200c1c2b7948c651992c8ed3f5",
+        "durationSeconds": 120,
+        "integratedLUFS": -26.0,
+        "loop": false,
+        "bpm": 55,
+        "title": "Fin « Le fret d'abord »",
+        "usage": "Fin où la compagnie l'emporte",
+        "placement": "CIN-90-FREIGHT, avec poursuite de la musique au retour à la table.",
+        "adaptation": false,
+        "gap": null
+      },
+      {
+        "id": "M-18",
+        "path": "assets/audio/music/survivors.webm",
+        "bytes": 2166778,
+        "sha256": "912c2e986e40aac4b236031e5d09d58ebe05d14798552b50002efd17dd2a9e38",
+        "durationSeconds": 120,
+        "integratedLUFS": -26.0,
+        "loop": false,
+        "bpm": 60,
+        "title": "Fin « Les vivants, sans preuve »",
+        "usage": "Fin ambiguë",
+        "placement": "CIN-90-LIVING, avec poursuite de la musique au retour à la table.",
+        "adaptation": false,
+        "gap": null
+      },
+      {
+        "id": "M-19",
+        "path": "assets/audio/music/deep.webm",
+        "bytes": 3651267,
+        "sha256": "c989facc33bfe312720ac9263a52810ca520a10e7c83db879c161a56a9c6d7b2",
+        "durationSeconds": 180,
+        "integratedLUFS": -26.0,
+        "loop": true,
+        "bpm": 60,
+        "title": "La Saison des Reines — sous la surface",
+        "usage": "Nacre-7, plongée HADAL, récifs",
+        "placement": "Le thème de Nacre-7 accompagne la vidange, les deux treuils et le laboratoire. Le briefing reprend à la fermeture.",
+        "adaptation": false,
+        "gap": null,
+        "sceneIds": [
+          "nacre-depths",
+          "nacre-trawlers",
+          "nacre-wheelhouse",
+          "nacre-hold",
+          "nacre-lighthouse",
+          "nacre-channel",
+          "nacre-pier",
+          "nacre-pools",
+          "nacre-nets",
+          "nacre-laboratory"
+        ]
+      },
+      {
+        "id": "M-20",
+        "path": "assets/audio/music/queens.webm",
+        "bytes": 3894913,
+        "sha256": "61b29114e5cecf912cb04c6763603e7fbb77c4c76a19e71fe7e6ec5823934b63",
+        "durationSeconds": 180,
+        "integratedLUFS": -24.8,
+        "loop": true,
+        "bpm": 135,
+        "title": "La Saison des Reines — les Reines (boss)",
+        "usage": "Reine récifale, Reine volante, Reine-Mère",
+        "placement": "Portes 1 à 5. Poursuite du double écho dans le fossé de Nacre-7. Portes 11 à 15. Retour au câble dans une fenêtre de passage plus étroite. La première remontée donne au plus 4 de quarantaine à Nacre-7.",
+        "adaptation": false,
+        "gap": null,
+        "sceneIds": [
+          "nacre-pursuit",
+          "nacre-ascent"
+        ]
+      },
+      {
+        "id": "M-21",
+        "path": "assets/audio/music/synthetics.webm",
+        "bytes": 3935840,
+        "sha256": "d4718dc8212d9803909ab4178a1f101c527cfb2c10c70a4f6688c1f7b033eb38",
+        "durationSeconds": 180,
+        "integratedLUFS": -25.4,
+        "loop": true,
+        "bpm": 100,
+        "title": "Directive zéro — synthétiques",
+        "usage": "Sable Meridian, Kéos",
+        "placement": "Les cinq étapes des chantiers de Kéos, de l’arrimage au serveur de mises à jour.",
+        "adaptation": false,
+        "gap": null,
+        "sceneIds": [
+          "synth-2-1",
+          "synth-2-2",
+          "synth-2-3",
+          "synth-2-4",
+          "synth-2-5"
+        ]
+      },
+      {
+        "id": "M-22",
+        "path": "assets/audio/music/choir.webm",
+        "bytes": 3490994,
+        "sha256": "ad83a092e14f6a90a3ff85b7348bcfa4a48385986ddf90dcf4d31c7c3611d3e9",
+        "durationSeconds": 180,
+        "integratedLUFS": -25.5,
+        "loop": false,
+        "bpm": 90,
+        "title": "Directive zéro — le Chœur d'Éloïse (finale)",
+        "usage": "Murmure, pylônes, Chasseur de Mères",
+        "placement": "Murmure, du Premier-Né aux quatre conclusions du Chœur en passant par HUSH-6, les pylônes et le Chasseur de Mères.",
+        "adaptation": false,
+        "gap": null,
+        "sceneIds": [
+          "synth-3-1",
+          "synth-3-3",
+          "synth-3-4"
+        ]
+      },
+      {
+        "id": "M-23",
+        "path": "assets/audio/music/builders.webm",
+        "bytes": 3616230,
+        "sha256": "123848200eb607657c650bf4267c2a155df3e02a3173d65f135d7477e8db0164",
+        "durationSeconds": 180,
+        "integratedLUFS": -26.2,
+        "loop": true,
+        "bpm": null,
+        "title": "Les Bâtisseurs — l'épave et le temple",
+        "usage": "Dérive de Tyndare, Hiéron",
+        "placement": "Les cinq étapes de la dérive de Tyndare et les trois premières étapes du temple de Hiéron.",
+        "adaptation": false,
+        "gap": null,
+        "sceneIds": [
+          "builders-1-1",
+          "builders-1-2",
+          "builders-1-3",
+          "builders-1-4",
+          "builders-1-5",
+          "builders-3-1",
+          "builders-3-2",
+          "builders-3-3"
+        ]
+      },
+      {
+        "id": "M-24",
+        "path": "assets/audio/music/sleeper.webm",
+        "bytes": 3742469,
+        "sha256": "ea2a959c7d0adeb3ad5e08838f298cf0625a33cc16710df320b47cb1210c24b2",
+        "durationSeconds": 180,
+        "integratedLUFS": -24.8,
+        "loop": false,
+        "bpm": 110,
+        "title": "Les Bâtisseurs — le Dormeur (boss)",
+        "usage": "Combat contre l'Ingénieur",
+        "placement": "Hiéron, réveil du Dormeur et confrontation du Bâtisseur suivie de trois issues possibles.",
+        "adaptation": false,
+        "gap": null,
+        "sceneIds": [
+          "builders-3-4",
+          "builders-3-5"
+        ]
+      },
+      {
+        "id": "M-25",
+        "path": "assets/audio/music/fever.webm",
+        "bytes": 3436754,
+        "sha256": "39a6e78881f58cc6f3d81bcbfe29dbc08d514d7046e6d6f1546ca30e4cf0db48",
+        "durationSeconds": 180,
+        "integratedLUFS": -26.0,
+        "loop": true,
+        "bpm": 75,
+        "title": "Fièvre noire — contamination",
+        "usage": "Pallas Rift, vaisseau-hôpital *Clémence*",
+        "placement": "Les quatre étapes du vaisseau-hôpital Clémence, avec le sauvetage de Hana Szabo puis sa disponibilité à Gateway.",
+        "adaptation": false,
+        "gap": null,
+        "sceneIds": [
+          "fever-2-1",
+          "fever-2-2",
+          "fever-2-3",
+          "fever-2-4"
+        ]
+      },
+      {
+        "id": "M-26",
+        "path": "assets/audio/music/company.webm",
+        "bytes": 3834109,
+        "sha256": "dd9b9b3969488bbde727ce0759842bfd8455572899a41dc406e80e1560469949",
+        "durationSeconds": 180,
+        "integratedLUFS": -25.8,
+        "loop": true,
+        "bpm": 95,
+        "title": "Le banc d'essai — la compagnie",
+        "usage": "MIRE-9, *Bonne-Espérance*, Khepri Forge",
+        "placement": "Les quatre étapes du Bonne-Espérance. Détournement des deux mille dormeurs vers Asphodèle ou Port-Méridien.",
+        "adaptation": false,
+        "gap": null,
+        "sceneIds": [
+          "bench-2-1",
+          "bench-2-2",
+          "bench-2-3",
+          "bench-2-4"
+        ]
+      },
+      {
+        "id": "M-27",
+        "path": "assets/audio/music/titan.webm",
+        "bytes": 3494465,
+        "sha256": "2b669bc9bbc1bf4652c7d421f4bd3ae155d7545c151533cfcb6e3a356c04a9d2",
+        "durationSeconds": 180,
+        "integratedLUFS": -24.7,
+        "loop": false,
+        "bpm": 145,
+        "title": "Le banc d'essai — Talos contre le Titan",
+        "usage": "Duel final en exosquelette",
+        "placement": "Talos contre le Titan dès le premier avertissement du duel.",
+        "adaptation": false,
+        "gap": null
+      },
+      {
+        "id": "M-28",
+        "path": "assets/audio/music/archives.webm",
+        "bytes": 3770116,
+        "sha256": "7cb275f902a46583b6c9710ae813252f256f86cb994785e04051343d8d6fcf11",
+        "durationSeconds": 180,
+        "integratedLUFS": -25.9,
+        "loop": true,
+        "bpm": 70,
+        "title": "Archives MIRE — le modèle",
+        "usage": "Menu des archives, archives originales",
+        "placement": "Vue des archives MIRE.",
+        "adaptation": false,
+        "gap": null
+      },
+      {
+        "id": "M-29",
+        "path": "assets/audio/music/legacy.webm",
+        "bytes": 3290911,
+        "sha256": "af3f1785b0bc20272ffe35a84d504053dc456d50438dd7b85eadf2d37ebfa263",
+        "durationSeconds": 180,
+        "integratedLUFS": -26.0,
+        "loop": true,
+        "bpm": 60,
+        "title": "Ruines de l'héritage (missions sur les mondes connus)",
+        "usage": "Opérations Héritage (Acheron, Fiorina, Sevastopol…)",
+        "placement": "Sept missions Héritage dédiées, trois à Acheron, deux à Fiorina et deux à Sevastopol.",
+        "adaptation": false,
+        "gap": null,
+        "sceneIds": [
+          "legacy-acheron-1",
+          "legacy-acheron-2",
+          "legacy-acheron-3",
+          "legacy-fury-1",
+          "legacy-fury-2",
+          "legacy-sevastopol-1",
+          "legacy-sevastopol-2"
+        ]
+      },
+      {
+        "id": "M-30",
+        "path": "assets/audio/music/hearing.webm",
+        "bytes": 3009163,
+        "sha256": "8af181015dcae9ad66dc81deb8158c88793df13d50b1163800363faffe3a6514",
+        "durationSeconds": 150,
+        "integratedLUFS": -26.0,
+        "loop": false,
+        "bpm": 72,
+        "title": "L'audience (Gateway)",
+        "usage": "Audience de l'ICC, mission sans combat",
+        "placement": "Audience ICC à Gateway. L’audience antérieure du quai reste jouable avec son accompagnement.",
+        "adaptation": false,
+        "gap": null,
+        "sceneIds": [
+          "active-gateway-1"
+        ]
+      },
+      {
+        "id": "M-31",
+        "path": "assets/audio/music/reserve.webm",
+        "bytes": 3437649,
+        "sha256": "b3a9a7eb128b6554ce36b03f7e2c89bde5ff3a9a94b2a2c5c480d152a48f24f6",
+        "durationSeconds": 180,
+        "integratedLUFS": -25.9,
+        "loop": true,
+        "bpm": 85,
+        "title": "La réserve (mission liée à *Yautja : la Longue Chasse*)",
+        "usage": "Chaîne `avp-hunt` sur LV-742",
+        "placement": "Les trois étapes de la réserve sur LV-742 et les opérations du monde déjà sonorisées.",
+        "adaptation": false,
+        "gap": null,
+        "sceneIds": [
+          "avp-hunt-1",
+          "avp-hunt-2",
+          "avp-hunt-3"
+        ]
+      }
+    ],
+    "scoreCoverage": {
+      "retained": 31,
+      "added": 0,
+      "tracks": 31,
+      "totalSeconds": 5130,
+      "assignmentsChanged": [],
+      "assignmentsAcrossSevenPasses": [
+        "M-07",
+        "M-19",
+        "M-20",
+        "M-21",
+        "M-22",
+        "M-23",
+        "M-24",
+        "M-25",
+        "M-26",
+        "M-29",
+        "M-30",
+        "M-31"
+      ],
+      "adaptations": [],
+      "scope": "Les 31 enregistrements restent identiques. M-19 accompagne aussi les deux bassins et le laboratoire. Les usages historiques restent détaillés dans Scènes."
+    },
+    "campaign": {
+      "source": "docs/development/FRONTS_PASS19_20261214.json",
+      "previousSource": "docs/development/FRONTS_PASS18_20261214.json",
+      "newScenes": 0,
+      "newPngs": 0,
+      "retainedGates": 15,
+      "coverage": [
+        {
+          "label": "Gameplay",
+          "unit": "séquences jouables",
+          "before": 0,
+          "after": 3,
+          "total": 3,
+          "scope": "Vidange, hissage et classement des pages dans la nouvelle sortie."
+        },
+        {
+          "label": "HUD",
+          "unit": "tableaux de bord",
+          "before": 0,
+          "after": 3,
+          "total": 3,
+          "scope": "Niveaux et chauffe, houle et treuil, pages classées."
+        },
+        {
+          "label": "VFX",
+          "unit": "effets animés",
+          "before": 0,
+          "after": 4,
+          "total": 4,
+          "scope": "Ligne d’eau, écoulement, gouttes du filet et cercles au sol du laboratoire."
+        },
+        {
+          "label": "SFX",
+          "unit": "signaux sonores",
+          "before": 0,
+          "after": 12,
+          "total": 12,
+          "scope": "Douze WAV existants reliés aux bassins et au phare de Nacre-7. Aucun nouvel enregistrement."
+        }
+      ],
+      "scenes": [
+        {
+          "id": "special-archive-relay",
+          "title": "Poste d’analyse de QZ-18",
+          "track": "M-07",
+          "score": "inquiry",
+          "placement": "Le poste de confrontation prend la musique de l’enquête et rend la main à la fermeture. Les autres terminaux gardent l’ambiance en cours.",
+          "status": "jouable",
+          "gap": null
+        },
+        {
+          "id": "cin-qz17-retour",
+          "title": "Retour de QZ-17",
+          "track": "M-07",
+          "score": "inquiry",
+          "placement": "Compte rendu avec Inez.",
+          "status": "jouable",
+          "gap": null
+        },
+        {
+          "id": "cin-20",
+          "title": "Treize minutes",
+          "track": "M-07",
+          "score": "inquiry",
+          "placement": "Lecture de la transmission libérée.",
+          "status": "jouable",
+          "gap": null
+        },
+        {
+          "id": "cin-20-rook",
+          "title": "La signature",
+          "track": "M-07",
+          "score": "inquiry",
+          "placement": "Suite du compte rendu de QZ-18.",
+          "status": "jouable",
+          "gap": null
+        },
+        {
+          "id": "active-gateway-2",
+          "title": "Les quais civils",
+          "track": "M-07",
+          "score": "inquiry",
+          "placement": "Gateway. Escorte de Tomas Wren après les carnets du quai ou de Tobiah Rask après le sauvetage du canyon. La voie écrite reste possible sans témoin.",
+          "status": "jouable sur plan tactique",
+          "gap": "Les quais sont joués sur plan. Szabo dépend de la campagne Fièvre noire, encore absente."
+        },
+        {
+          "id": "active-gateway-1",
+          "title": "L’audience de l’ICC",
+          "track": "M-30",
+          "score": "hearing",
+          "placement": "Gateway. Trois objections, pièces QZ17 effectivement obtenues et réponses au conseil de la compagnie. Ajournement, conservation des registres ou enquête selon les débats et le dossier.",
+          "status": "jouable sur plan tactique",
+          "gap": "Audience jouée sur plan, sans portraits des juges. La décision du greffe ne débloque pas la conclusion ATARAX."
+        },
+        {
+          "id": "avp-hunt-1",
+          "title": "La réserve",
+          "track": "M-31",
+          "score": "reserve",
+          "placement": "LV-742. Lecture des marqueurs, récupération de trois géomètres et décision de retour. Une piste respectée évite la rencontre et donne une marée d’avance.",
+          "status": "jouable sur plan tactique",
+          "gap": "Sauvetage par ordres sur carte. Le gain d’une marée est une règle de cette adaptation."
+        },
+        {
+          "id": "avp-hunt-2",
+          "title": "Les trophées",
+          "track": "M-31",
+          "score": "reserve",
+          "placement": "LV-742. Laisser la galerie intacte ou prendre un fragment pour Inez et fuir avant que le sas se referme.",
+          "status": "jouable sur plan tactique",
+          "gap": "Poursuite par choix en temps décompté par ordre. Le fragment figure au bilan de la mission."
+        },
+        {
+          "id": "avp-hunt-3",
+          "title": "La saison",
+          "track": "M-31",
+          "score": "reserve",
+          "placement": "LV-742. Quatre groupes à évacuer. Le passage bref du Garde du Seuil réduit la pression. Le faire partir oblige à réorganiser les passages.",
+          "status": "jouable sur plan tactique",
+          "gap": "Le plan montre le passage détourné. L’apparence de l’ancien, les animations et le parcours latéral restent à produire."
+        },
+        {
+          "id": "queens-1-4-recifs",
+          "title": "La Reine des récifs",
+          "track": "M-20",
+          "score": "queens",
+          "status": "jouable sur plan tactique",
+          "placement": "Nacre-7 · Poursuite. Le MANTA-6 plonge dans le fossé. Repérez trois retours de la Reine entre les arêtes. Nid. Des remous repoussent le sous-marin vers la paroi. Relevez les trois sorties du nid. Remontée. La Reine coupe le faisceau. Passez les balises du câble de surface avant le retour du ressac. Navarre n’a qu’un canal libre. Que lui confiez-vous ?",
+          "gap": "Les trois phases se jouent sur une carte du fossé. La Reine est localisée par échos. Son animation de nage et le niveau de pilotage dédié manquent encore.",
+          "route": "reef",
+          "orders": 16,
+          "boards": 3
+        },
+        {
+          "id": "fever-2-1",
+          "title": "Arrimage",
+          "track": "M-25",
+          "score": "fever",
+          "status": "jouable sur plan tactique",
+          "placement": "Clémence · Douze jours de silence. Suivez les feux de garde pour arrimer la navette au flanc du vaisseau en rotation.",
+          "gap": "Cartographie des ponts au lieu de coursives latérales. La quarantaine d’Orphée et le recrutement médical restent à produire.",
+          "route": "clemence",
+          "orders": 4,
+          "boards": 1
+        },
+        {
+          "id": "fever-2-2",
+          "title": "Le service d’isolement",
+          "track": "M-25",
+          "score": "fever",
+          "status": "jouable sur plan tactique",
+          "placement": "Clémence · Cent lits défaits. Des pas derrière le verre. Verrouillez les deux portes du service en traversant les coursives.",
+          "gap": "Cartographie des ponts au lieu de coursives latérales. La quarantaine d’Orphée et le recrutement médical restent à produire.",
+          "route": "clemence",
+          "orders": 5,
+          "boards": 1
+        },
+        {
+          "id": "fever-2-3",
+          "title": "Dr Szabo",
+          "track": "M-25",
+          "score": "fever",
+          "status": "jouable sur plan tactique",
+          "placement": "Clémence · Trois coups viennent de la pharmacie. Récupérez le journal puis rejoignez Hana Szabo avant la fermeture du pont. « Une navette d’Orphée réclamait mes patients par leur numéro. » Szabo vous tend le registre.",
+          "gap": "Cartographie des ponts au lieu de coursives latérales. La quarantaine d’Orphée et le recrutement médical restent à produire.",
+          "route": "clemence",
+          "orders": 5,
+          "boards": 1
+        },
+        {
+          "id": "fever-2-4",
+          "title": "Le cœur du vaisseau",
+          "track": "M-25",
+          "score": "fever",
+          "status": "jouable sur plan tactique",
+          "placement": "Clémence · Rétablissez le support-vie et la propulsion. L’ombre de Pallas monte dans le hublot.",
+          "gap": "Cartographie des ponts au lieu de coursives latérales. La quarantaine d’Orphée et le recrutement médical restent à produire.",
+          "route": "clemence",
+          "orders": 5,
+          "boards": 1
+        },
+        {
+          "id": "synth-2-1",
+          "title": "Arrimage à Kéos",
+          "track": "M-21",
+          "score": "synthetics",
+          "status": "jouable sur plan tactique",
+          "placement": "Kéos · Murmure · « Les niveaux inférieurs sont fermés pour votre sécurité. » Un ancien modèle hors réseau propose de vous guider.",
+          "gap": "Le chantier et les passerelles se jouent par ordres. Aucun nouveau monde orbital ni avatar de maintenance en animation.",
+          "route": "directive",
+          "orders": 1,
+          "boards": 0
+        },
+        {
+          "id": "synth-2-2",
+          "title": "Les ouvriers",
+          "track": "M-21",
+          "score": "synthetics",
+          "status": "jouable sur plan tactique",
+          "placement": "Kéos · Murmure · Le personnel a été enfermé. Libérez les quartiers au-dessus des chaînes.",
+          "gap": "Le chantier et les passerelles se jouent par ordres. Aucun nouveau monde orbital ni avatar de maintenance en animation.",
+          "route": "directive",
+          "orders": 4,
+          "boards": 1
+        },
+        {
+          "id": "synth-2-3",
+          "title": "La chaîne de montage",
+          "track": "M-21",
+          "score": "synthetics",
+          "status": "jouable sur plan tactique",
+          "placement": "Kéos · Murmure · Les nouveaux modèles ouvrent les yeux ensemble. Coupez les trois sections avant le prochain cycle.",
+          "gap": "Le chantier et les passerelles se jouent par ordres. Aucun nouveau monde orbital ni avatar de maintenance en animation.",
+          "route": "directive",
+          "orders": 5,
+          "boards": 1
+        },
+        {
+          "id": "synth-2-4",
+          "title": "Marta Oyelaran",
+          "track": "M-21",
+          "score": "synthetics",
+          "status": "jouable sur plan tactique",
+          "placement": "Kéos · Murmure · Un outil frappe dans un conduit. Suivez les coups de Marta. Elle connaît le contrat entre Hyperdyne et le chantier.",
+          "gap": "Le chantier et les passerelles se jouent par ordres. Aucun nouveau monde orbital ni avatar de maintenance en animation.",
+          "route": "directive",
+          "orders": 4,
+          "boards": 1
+        },
+        {
+          "id": "synth-2-5",
+          "title": "Le serveur de mises à jour",
+          "track": "M-21",
+          "score": "synthetics",
+          "status": "jouable sur plan tactique",
+          "placement": "Kéos · Murmure · Le géant de maintenance déplace les passerelles. Inversez les relais pour remonter la directive jusqu’à Murmure.",
+          "gap": "Le chantier et les passerelles se jouent par ordres. Aucun nouveau monde orbital ni avatar de maintenance en animation.",
+          "route": "directive",
+          "orders": 5,
+          "boards": 1
+        },
+        {
+          "id": "synth-3-1",
+          "title": "Les arbres qui écoutent",
+          "track": "M-22",
+          "score": "choir",
+          "status": "jouable sur plan tactique",
+          "placement": "Kéos · Murmure · À Murmure, la forêt se tait. Le Premier-Né attend entre deux gardes. Lui répondre coûte 20 de charge et gagne sa loyauté.",
+          "gap": "Les seuils des quatre fins viennent du chapitre jouable. Les choix restent locaux. L’épisode de Jeri et le chapitre de Cocyte conservent leurs parcours d’origine.",
+          "route": "directive",
+          "orders": 1,
+          "boards": 0
+        },
+        {
+          "id": "synth-3-3",
+          "title": "HUSH-6",
+          "track": "M-22",
+          "score": "choir",
+          "status": "jouable sur plan tactique",
+          "placement": "Kéos · Murmure · L’enregistrement révèle la mise en service d’Éloïse. Sauver la mémoire coûte 18 de charge.",
+          "gap": "Les seuils des quatre fins viennent du chapitre jouable. Les choix restent locaux. L’épisode de Jeri et le chapitre de Cocyte conservent leurs parcours d’origine.",
+          "route": "directive",
+          "orders": 1,
+          "boards": 0
+        },
+        {
+          "id": "synth-3-4",
+          "title": "La reine sans couronne",
+          "track": "M-22",
+          "score": "choir",
+          "status": "jouable sur plan tactique",
+          "placement": "Kéos · Murmure · Mémoire. L’accord exige HUSH-6, le Premier-Né loyal et un Chœur de 45. Douleur. Rompre le Chœur exige deux ruptures et moins de 90 de douleur. Chœur. Pour la couronne, accordez les trois pylônes et gardez 20 de charge. Le Chasseur de Mères écrase les ponts. Détournez-le vers les trois résonateurs pour dégager la sortie. « Pourquoi m’avoir construite ? » La voix vient de tous les côtés. Choisissez la dernière directive.",
+          "gap": "Les seuils des quatre fins viennent du chapitre jouable. Les choix restent locaux. L’épisode de Jeri et le chapitre de Cocyte conservent leurs parcours d’origine.",
+          "route": "directive",
+          "orders": 10,
+          "boards": 1
+        },
+        {
+          "id": "builders-1-1",
+          "title": "Le camp de Grue",
+          "track": "M-23",
+          "score": "builders",
+          "status": "jouable sur plan tactique",
+          "placement": "Tyndare · Hiéron · Grue a perdu la moitié de son équipe. Traversez la dérive pour arrimer le Tantalus au camp Crucible.",
+          "gap": "Exploration sur plan. Pangaea reste le chapitre existant et ne s’intercale pas dans le parcours distant.",
+          "route": "builders",
+          "orders": 4,
+          "boards": 1
+        },
+        {
+          "id": "builders-1-2",
+          "title": "La brèche",
+          "track": "M-23",
+          "score": "builders",
+          "status": "jouable sur plan tactique",
+          "placement": "Tyndare · Hiéron · Dans la brèche, les semelles quittent le sol. Ramassez deux plaques des disparus de Grue.",
+          "gap": "Exploration sur plan. Pangaea reste le chapitre existant et ne s’intercale pas dans le parcours distant.",
+          "route": "builders",
+          "orders": 4,
+          "boards": 1
+        },
+        {
+          "id": "builders-1-3",
+          "title": "La baie aux ampoules",
+          "track": "M-23",
+          "score": "builders",
+          "status": "jouable sur plan tactique",
+          "placement": "Tyndare · Hiéron · Les rangées semblent sans fin. Traversez sans heurter les socles et rappelez les deux éclaireurs.",
+          "gap": "Exploration sur plan. Pangaea reste le chapitre existant et ne s’intercale pas dans le parcours distant.",
+          "route": "builders",
+          "orders": 5,
+          "boards": 1
+        },
+        {
+          "id": "builders-1-4",
+          "title": "Le siège du pilote",
+          "track": "M-23",
+          "score": "builders",
+          "status": "jouable sur plan tactique",
+          "placement": "Tyndare · Hiéron · Une carte immense s’allume au-dessus du siège vide. Alignez ses trois étoiles sur la route du temple.",
+          "gap": "Exploration sur plan. Pangaea reste le chapitre existant et ne s’intercale pas dans le parcours distant.",
+          "route": "builders",
+          "orders": 5,
+          "boards": 1
+        },
+        {
+          "id": "builders-1-5",
+          "title": "L’expédition Viret",
+          "track": "M-23",
+          "score": "builders",
+          "status": "jouable sur plan tactique",
+          "placement": "Tyndare · Hiéron · Viret exige un passage vers Hiéron. Le prendre à bord lui permet de dicter son rapport.",
+          "gap": "Exploration sur plan. Pangaea reste le chapitre existant et ne s’intercale pas dans le parcours distant.",
+          "route": "builders",
+          "orders": 1,
+          "boards": 0
+        },
+        {
+          "id": "builders-3-1",
+          "title": "Le dôme",
+          "track": "M-23",
+          "score": "builders",
+          "status": "jouable sur plan tactique",
+          "placement": "Tyndare · Hiéron · Sur Hiéron, le dôme surgit de la tempête. Repérez les deux bornes dans la neige.",
+          "gap": "Temple et charges du Dormeur sur plan. Les conséquences stratégiques du choix final et le combat latéral restent à produire.",
+          "route": "builders",
+          "orders": 4,
+          "boards": 1
+        },
+        {
+          "id": "builders-3-2",
+          "title": "La salle des fresques",
+          "track": "M-23",
+          "score": "builders",
+          "status": "jouable sur plan tactique",
+          "placement": "Tyndare · Hiéron · Le jardin, la forme et la cendre. Reconstituez les trois panneaux qui se répondent de part et d’autre du vide.",
+          "gap": "Temple et charges du Dormeur sur plan. Les conséquences stratégiques du choix final et le combat latéral restent à produire.",
+          "route": "builders",
+          "orders": 5,
+          "boards": 1
+        },
+        {
+          "id": "builders-3-3",
+          "title": "La chambre de semence",
+          "track": "M-23",
+          "score": "builders",
+          "status": "jouable sur plan tactique",
+          "placement": "Tyndare · Hiéron · La carte de Tyndare indique une route vers des colonies habitées. Mettez la chambre à l’arrêt avant le départ.",
+          "gap": "Temple et charges du Dormeur sur plan. Les conséquences stratégiques du choix final et le combat latéral restent à produire.",
+          "route": "builders",
+          "orders": 5,
+          "boards": 1
+        },
+        {
+          "id": "builders-3-4",
+          "title": "Le Dormeur",
+          "track": "M-24",
+          "score": "sleeper",
+          "status": "jouable sur plan tactique",
+          "placement": "Tyndare · Hiéron · Un signal de Viret réveille le Dormeur. Les piliers cèdent. Maintenez les deux voies de sortie ouvertes.",
+          "gap": "Temple et charges du Dormeur sur plan. Les conséquences stratégiques du choix final et le combat latéral restent à produire.",
+          "route": "builders",
+          "orders": 5,
+          "boards": 1
+        },
+        {
+          "id": "builders-3-5",
+          "title": "Le bâtisseur",
+          "track": "M-24",
+          "score": "sleeper",
+          "status": "jouable sur plan tactique",
+          "placement": "Tyndare · Hiéron · Le colosse revient à chaque pulsation. Dérobez-vous à ses charges et libérez les trois arches avant qu’il ne referme le dôme. Le Dormeur reste sous la dernière arche. La carte est entre vos mains.",
+          "gap": "Temple et charges du Dormeur sur plan. Les conséquences stratégiques du choix final et le combat latéral restent à produire.",
+          "route": "builders",
+          "orders": 6,
+          "boards": 1
+        },
+        {
+          "id": "bench-2-1",
+          "title": "Le vaisseau qui dort",
+          "track": "M-26",
+          "score": "company",
+          "status": "jouable sur plan tactique",
+          "placement": "Bonne-Espérance · Deux mille caissons en service. Aucun officier à la passerelle. Remontez les lignes du registre.",
+          "gap": "Le choix du port figure au bilan sans modifier les populations. Le bloc opératoire annexe reste à produire.",
+          "route": "transport",
+          "orders": 4,
+          "boards": 1
+        },
+        {
+          "id": "bench-2-2",
+          "title": "Les caissons verts",
+          "track": "M-26",
+          "score": "company",
+          "status": "jouable sur plan tactique",
+          "placement": "Bonne-Espérance · Un tiers du registre est vert. Inez découvre des passagers porteurs à leur insu. Signalez les trois baies.",
+          "gap": "Le choix du port figure au bilan sans modifier les populations. Le bloc opératoire annexe reste à produire.",
+          "route": "transport",
+          "orders": 5,
+          "boards": 1
+        },
+        {
+          "id": "bench-2-3",
+          "title": "L’équipage",
+          "track": "M-26",
+          "score": "company",
+          "status": "jouable sur plan tactique",
+          "placement": "Bonne-Espérance · L’équipage s’est barricadé sur les ponts techniques. Ouvrez deux voies vers la passerelle. Le commandant offre son journal de bord. Son contrat indiquait une soute vide.",
+          "gap": "Le choix du port figure au bilan sans modifier les populations. Le bloc opératoire annexe reste à produire.",
+          "route": "transport",
+          "orders": 6,
+          "boards": 1
+        },
+        {
+          "id": "bench-2-4",
+          "title": "Changer de cap",
+          "track": "M-26",
+          "score": "company",
+          "status": "jouable sur plan tactique",
+          "placement": "Bonne-Espérance · Le pilote automatique annonce Khepri Forge. Où envoyer les deux mille dormeurs ? Tenez la passerelle durant le calcul. Confirmez les trois corrections de cap avant la reprise automatique.",
+          "gap": "Le choix du port figure au bilan sans modifier les populations. Le bloc opératoire annexe reste à produire.",
+          "route": "transport",
+          "orders": 6,
+          "boards": 1
+        },
+        {
+          "id": "legacy-acheron-1",
+          "title": "Le cratère",
+          "track": "M-29",
+          "score": "legacy",
+          "status": "jouable sur plan tactique",
+          "placement": "Acheron · Trois récupérateurs de Crucible appellent sous les structures fondues. Relevez leurs balises avant la nuit.",
+          "gap": "La trace des balises reste dans le compte rendu de l’expédition. Le total des pièces QZ17 est inchangé.",
+          "route": "acheron",
+          "orders": 5,
+          "boards": 1
+        },
+        {
+          "id": "legacy-acheron-2",
+          "title": "Ce qui a survécu",
+          "track": "M-29",
+          "score": "legacy",
+          "status": "jouable sur plan tactique",
+          "placement": "Acheron · Des traces fraîches quittent le réseau de drainage. Suivez deux empreintes au-delà du bord du cratère.",
+          "gap": "La trace des balises reste dans le compte rendu de l’expédition. Le total des pièces QZ17 est inchangé.",
+          "route": "acheron",
+          "orders": 4,
+          "boards": 1
+        },
+        {
+          "id": "legacy-acheron-3",
+          "title": "Les balises de la compagnie",
+          "track": "M-29",
+          "score": "legacy",
+          "status": "jouable sur plan tactique",
+          "placement": "Acheron · Relevez les trois bornes qui encadrent l’épave. Elles émettent encore vers un dépôt de fret. Le dernier relevé porte le sigle QZ17. À qui confier son origine ?",
+          "gap": "La trace des balises reste dans le compte rendu de l’expédition. Le total des pièces QZ17 est inchangé.",
+          "route": "acheron",
+          "orders": 6,
+          "boards": 1
+        },
+        {
+          "id": "legacy-fury-1",
+          "title": "La fonderie froide",
+          "track": "M-29",
+          "score": "legacy",
+          "status": "jouable sur plan tactique",
+          "placement": "Fiorina 161 · Les récupérateurs ont entendu un bruit dans le refroidissement. Retrouvez-les dans les galeries du four.",
+          "gap": "Le sort des archives figure au bilan. La préquelle et la fonderie latérale dédiée restent à produire.",
+          "route": "fury",
+          "orders": 5,
+          "boards": 1
+        },
+        {
+          "id": "legacy-fury-2",
+          "title": "L’infirmerie",
+          "track": "M-29",
+          "score": "legacy",
+          "status": "jouable sur plan tactique",
+          "placement": "Fiorina 161 · La salle des dossiers est encore fermée. Rassemblez les trois feuillets épars de l’inventaire. Une délégation réclame les archives médicales. Le dernier registre porte des noms de détenus.",
+          "gap": "Le sort des archives figure au bilan. La préquelle et la fonderie latérale dédiée restent à produire.",
+          "route": "fury",
+          "orders": 6,
+          "boards": 1
+        },
+        {
+          "id": "legacy-sevastopol-1",
+          "title": "Le champ de débris",
+          "track": "M-29",
+          "score": "legacy",
+          "status": "jouable sur plan tactique",
+          "placement": "Sevastopol · En orbite basse de KG-348, trois impulsions trahissent un module Seegson encore alimenté. Accrochez sa trajectoire.",
+          "gap": "Le synthétique est présent au bilan sans ajout à l’effectif du vaisseau.",
+          "route": "sevastopol",
+          "orders": 5,
+          "boards": 1
+        },
+        {
+          "id": "legacy-sevastopol-2",
+          "title": "Les synthétiques de Seegson",
+          "track": "M-29",
+          "score": "legacy",
+          "status": "jouable sur plan tactique",
+          "placement": "Sevastopol · Une voix récite une consigne d’accueil. Suivez les échos du serveur pour retrouver le synthétique éveillé. « Tous les visiteurs sont priés de rejoindre le hall. » Il ne reste plus de hall.",
+          "gap": "Le synthétique est présent au bilan sans ajout à l’effectif du vaisseau.",
+          "route": "sevastopol",
+          "orders": 5,
+          "boards": 1
+        },
+        {
+          "id": "nacre-pursuit",
+          "title": "Poursuite",
+          "track": "M-20",
+          "score": "queens",
+          "status": "jouable en déplacement latéral",
+          "placement": "Portes 1 à 5. Poursuite du double écho dans le fossé de Nacre-7.",
+          "gap": "La Reine est signalée par ses échos. Son animation aquatique reste à produire."
+        },
+        {
+          "id": "nacre-nest",
+          "title": "Le nid",
+          "track": "M-19",
+          "score": "deep",
+          "status": "jouable en déplacement latéral",
+          "placement": "Portes 6 à 10. Courants inversés et changement de musique au passage du nid.",
+          "gap": "Traversée de précision entre les parois, sans exploration libre du nid."
+        },
+        {
+          "id": "nacre-ascent",
+          "title": "Remontée",
+          "track": "M-20",
+          "score": "queens",
+          "status": "jouable en déplacement latéral",
+          "placement": "Portes 11 à 15. Retour au câble dans une fenêtre de passage plus étroite. La première remontée donne au plus 4 de quarantaine à Nacre-7.",
+          "gap": "La coque fournie reste statique. Les éléments mobiles du sous-marin ne sont pas articulés."
+        },
+        {
+          "id": "nacre-depths",
+          "title": "La fosse",
+          "track": "M-19",
+          "score": "deep",
+          "status": "jouable en pilotage libre",
+          "placement": "Depuis le ponton de Sous-Récif, récupérer la balise au fond de la fosse et ramener le relevé.",
+          "gap": "Exploration libre de cette zone. Le nid, la poursuite et la remontée sur 15 portes restent accessibles séparément."
+        },
+        {
+          "id": "nacre-trawlers",
+          "title": "Les chalutiers",
+          "track": "M-19",
+          "score": "deep",
+          "status": "jouable en pilotage libre",
+          "placement": "Lire les deux journaux extérieurs. Envoyer la sonde dans la timonerie du A et la cale du B.",
+          "gap": "Chaque épave a sa silhouette et un compartiment visitable. Les autres ponts restent inaccessibles."
+        },
+        {
+          "id": "nacre-wheelhouse",
+          "title": "Chalutier A · Timonerie",
+          "score": "deep",
+          "track": "M-19",
+          "status": "jouable avec la sonde du MANTA-6",
+          "placement": "Depuis le sas de la timonerie, alimenter le tableau puis extraire les données de la boîte noire.",
+          "gap": "La visite se limite à la timonerie. La descente dans la coque reste à produire."
+        },
+        {
+          "id": "nacre-hold",
+          "title": "Chalutier B · Cale frigorifique",
+          "score": "deep",
+          "track": "M-19",
+          "status": "jouable avec la sonde du MANTA-6",
+          "placement": "Depuis la trappe supérieure, arrêter la pompe, dégager le loquet et récupérer le second enregistrement.",
+          "gap": "La cale est jouable. Le reste de ce chalutier reste hors champ."
+        },
+        {
+          "id": "nacre-lighthouse",
+          "title": "Le phare de Sous-Récif",
+          "score": "deep",
+          "track": "M-19",
+          "status": "jouable au clavier et au toucher",
+          "placement": "À la demande de Rook, rétablir les trois contacts puis orienter le faisceau sur chacun des trois canots.",
+          "gap": "La commande se joue au tableau. L’intérieur de la tour et le portrait de Rook restent à produire."
+        },
+        {
+          "id": "nacre-channel",
+          "title": "La passe de Sous-Récif",
+          "score": "deep",
+          "track": "M-19",
+          "status": "jouable au clavier et au toucher",
+          "placement": "Traverser trois chenaux de huit étapes. Tenir compte de la dérive, attendre la renverse et relever les bouées en évitant les récifs.",
+          "gap": "La traversée se joue par tours sur cinq lignes. Les récifs figurent sur une carte superposée à la mer."
+        },
+        {
+          "id": "nacre-pier",
+          "title": "Le ponton de Sous-Récif",
+          "score": "deep",
+          "track": "M-19",
+          "status": "jouable au clavier et au toucher",
+          "placement": "Régler l’allure pour amarrer chaque canot au ponton. Répartir la réserve après le troisième sauvetage.",
+          "gap": "Les rescapés restent à bord. La mise à terre et le trajet vers la salle des pompes restent à dessiner."
+        },
+        {
+          "id": "nacre-pools",
+          "title": "Les bassins de Sous-Récif",
+          "score": "deep",
+          "track": "M-19",
+          "status": "jouable au clavier et au toucher",
+          "placement": "Abaisser les deux bassins de 8 à 4 m. Après le sauvetage, vider les deux cuves et rejoindre le laboratoire.",
+          "gap": "Coupe animée des cuves. Les œufs au fond des bassins sont décrits par le récit."
+        },
+        {
+          "id": "nacre-nets",
+          "title": "Les filets d’élevage",
+          "score": "deep",
+          "track": "M-19",
+          "status": "jouable au clavier et au toucher",
+          "placement": "Compenser les mouvements de la houle et relever deux filets de cinq crans. Libérer les deux pêcheurs.",
+          "gap": "Un filet commun aux deux treuils. Les deux pêcheurs sont évoqués par le texte."
+        },
+        {
+          "id": "nacre-laboratory",
+          "title": "Les carnets de Navarre",
+          "score": "deep",
+          "track": "M-19",
+          "status": "jouable au clavier et au toucher",
+          "placement": "Classer trois pages du laboratoire inondé puis décider de la priorité de la relève. Le menu Aide conserve les pages du premier bilan.",
+          "gap": "Le tri des pages remplace le déplacement libre dans le laboratoire."
+        }
+      ],
+      "scope": "Après l’Acte V, accepter l’appel de Nacre-7 et réussir 1.1 « Le quai noyé ». En orbite de Nacre-7, ouvrir Commandement → Retour des expéditions → Sous-Récif · Les bassins.",
+      "limits": [
+        "La sortie au tour par tour reste distincte des missions et contrats de terrain V188. Elle suit les conditions de l’escorte des canots après 1.1.",
+        "Le filet est réutilisé dans les deux bassins. Le récit décrit les pêcheurs et les œufs. Aucun personnage supplémentaire et aucune certification de fidélité 1:1.",
+        "Le navigateur utilise un profil après « Le quai noyé » et un écran tactile émulé. Les contrôles audio portent sur le démarrage des sources, sans appréciation artistique du mixage."
+      ]
+    },
+    "earth": {
+      "rooms": 70,
+      "transfers": 24,
+      "objectivesTestedSeparately": 32,
+      "chapterExits": 8,
+      "newPngs": 0,
+      "totalPngs": 197,
+      "newTerminalViews": 0,
+      "newRelayViews": 0,
+      "relays": [
+        {
+          "costume": "joe",
+          "role": "joe",
+          "room": "R11",
+          "archive": "AR-11",
+          "sheets": [
+            "joe-relay"
+          ],
+          "capture": "joe-relay.png",
+          "z": 184,
+          "spawn": 776,
+          "collectAt": 490,
+          "deliverAt": 1096,
+          "floor": 609.72,
+          "posesObserved": 8
+        },
+        {
+          "costume": "wendy",
+          "role": "wendy",
+          "room": "R37",
+          "archive": "AR-37",
+          "sheets": [
+            "wendy-walk-left",
+            "wendy-walk-right"
+          ],
+          "capture": "wendy-relay.png",
+          "z": 125,
+          "spawn": 646,
+          "collectAt": 360,
+          "deliverAt": 734,
+          "floor": 546,
+          "posesObserved": 8
+        },
+        {
+          "costume": "sylvia",
+          "role": "sylvia",
+          "room": "R01",
+          "archive": "AR-01",
+          "sheets": [
+            "sylvia-relay"
+          ],
+          "capture": "sylvia-relay.png",
+          "z": 184,
+          "spawn": 776,
+          "collectAt": 490,
+          "deliverAt": 1096,
+          "floor": 609.72,
+          "posesObserved": 8
+        },
+        {
+          "costume": "arthur",
+          "role": "arthur",
+          "room": "R04",
+          "archive": "AR-04",
+          "sheets": [
+            "arthur-relay"
+          ],
+          "capture": "arthur-relay.png",
+          "z": 184,
+          "spawn": 776,
+          "collectAt": 490,
+          "deliverAt": 1096,
+          "floor": 609.72,
+          "posesObserved": 8
+        },
+        {
+          "costume": "curly-neverland",
+          "role": "curly",
+          "room": "R21",
+          "archive": "AR-21",
+          "sheets": [
+            "curly-neverland-relay"
+          ],
+          "capture": "curly-neverland-relay.png",
+          "z": 184,
+          "spawn": 776,
+          "collectAt": 490,
+          "deliverAt": 864,
+          "floor": 609.72,
+          "posesObserved": 8
+        },
+        {
+          "costume": "boy",
+          "role": "boy",
+          "room": "R29",
+          "archive": "AR-29",
+          "sheets": [
+            "boy-relay"
+          ],
+          "capture": "boy-relay.png",
+          "z": 184,
+          "spawn": 776,
+          "collectAt": 490,
+          "deliverAt": 1096,
+          "floor": 609.72,
+          "posesObserved": 8
+        },
+        {
+          "costume": "kirsh",
+          "role": "kirsh",
+          "room": "R02",
+          "archive": "AR-02",
+          "sheets": [
+            "kirsh-relay"
+          ],
+          "capture": "kirsh-relay.png",
+          "z": 184,
+          "spawn": 776,
+          "collectAt": 490,
+          "deliverAt": 1096,
+          "floor": 609.72,
+          "posesObserved": 8
+        },
+        {
+          "costume": "siberian",
+          "role": "siberian",
+          "room": "R06",
+          "archive": "AR-06",
+          "sheets": [
+            "siberian-relay"
+          ],
+          "capture": "siberian-relay.png",
+          "z": 184,
+          "spawn": 776,
+          "collectAt": 490,
+          "deliverAt": 864,
+          "floor": 609.72,
+          "posesObserved": 8
+        },
+        {
+          "costume": "curly",
+          "role": "curly",
+          "room": "R09",
+          "archive": "AR-09",
+          "sheets": [
+            "curly-relay"
+          ],
+          "capture": "curly-relay.png",
+          "z": 184,
+          "spawn": 776,
+          "collectAt": 490,
+          "deliverAt": 1096,
+          "floor": 609.72,
+          "posesObserved": 8
+        },
+        {
+          "costume": "nibs",
+          "role": "nibs",
+          "room": "R10",
+          "archive": "AR-10",
+          "sheets": [
+            "nibs-relay"
+          ],
+          "capture": "nibs-relay.png",
+          "z": 184,
+          "spawn": 776,
+          "collectAt": 490,
+          "deliverAt": 1096,
+          "floor": 609.72,
+          "posesObserved": 8
+        },
+        {
+          "costume": "smee",
+          "role": "smee",
+          "room": "R11",
+          "archive": "AR-11",
+          "sheets": [
+            "smee-relay"
+          ],
+          "capture": "smee-relay.png",
+          "z": 184,
+          "spawn": 776,
+          "collectAt": 490,
+          "deliverAt": 864,
+          "floor": 609.72,
+          "posesObserved": 8
+        },
+        {
+          "costume": "slightly",
+          "role": "slightly",
+          "room": "R12",
+          "archive": "AR-12",
+          "sheets": [
+            "slightly-relay"
+          ],
+          "capture": "slightly-relay.png",
+          "z": 184,
+          "spawn": 776,
+          "collectAt": 490,
+          "deliverAt": 1096,
+          "floor": 609.72,
+          "posesObserved": 8
+        },
+        {
+          "costume": "clem",
+          "role": "clem",
+          "room": "R17",
+          "archive": "AR-17",
+          "sheets": [
+            "clem-relay"
+          ],
+          "capture": "clem-relay.png",
+          "z": 184,
+          "spawn": 776,
+          "collectAt": 490,
+          "deliverAt": 1096,
+          "floor": 609.72,
+          "posesObserved": 8
+        },
+        {
+          "costume": "teng",
+          "role": "teng",
+          "room": "R18",
+          "archive": "AR-18",
+          "sheets": [
+            "teng-relay"
+          ],
+          "capture": "teng-relay.png",
+          "z": 184,
+          "spawn": 776,
+          "collectAt": 490,
+          "deliverAt": 864,
+          "floor": 609.72,
+          "posesObserved": 8
+        },
+        {
+          "costume": "petrovich",
+          "role": "petrovich",
+          "room": "R19",
+          "archive": "AR-19",
+          "sheets": [
+            "petrovich-relay"
+          ],
+          "capture": "petrovich-relay.png",
+          "z": 184,
+          "spawn": 776,
+          "collectAt": 490,
+          "deliverAt": 1096,
+          "floor": 609.72,
+          "posesObserved": 8
+        },
+        {
+          "costume": "morrow",
+          "role": "morrow",
+          "room": "R20",
+          "archive": "AR-20",
+          "sheets": [
+            "morrow-relay"
+          ],
+          "capture": "morrow-relay.png",
+          "z": 184,
+          "spawn": 776,
+          "collectAt": 490,
+          "deliverAt": 1096,
+          "floor": 609.72,
+          "posesObserved": 8
+        },
+        {
+          "costume": "yutani",
+          "role": "yutani",
+          "room": "R31",
+          "archive": "AR-31",
+          "sheets": [
+            "yutani-relay"
+          ],
+          "capture": "yutani-relay.png",
+          "z": 184,
+          "spawn": 776,
+          "collectAt": 490,
+          "deliverAt": 864,
+          "floor": 609.72,
+          "posesObserved": 8
+        },
+        {
+          "costume": "rashidi",
+          "role": "rashidi",
+          "room": "R35",
+          "archive": "AR-35",
+          "sheets": [
+            "rashidi-relay"
+          ],
+          "capture": "rashidi-relay.png",
+          "z": 184,
+          "spawn": 646,
+          "collectAt": 360,
+          "deliverAt": 966,
+          "floor": 609.72,
+          "posesObserved": 8
+        },
+        {
+          "costume": "tootles",
+          "role": "tootles",
+          "room": "R57",
+          "archive": "AR-57",
+          "sheets": [
+            "tootles-relay"
+          ],
+          "capture": "tootles-relay.png",
+          "z": 184,
+          "spawn": 874,
+          "collectAt": 1160,
+          "deliverAt": 554,
+          "floor": 609.72,
+          "posesObserved": 8
+        },
+        {
+          "costume": "rahim",
+          "role": "rahim",
+          "room": "R59",
+          "archive": "AR-59",
+          "sheets": [
+            "rahim-relay"
+          ],
+          "capture": "rahim-relay.png",
+          "z": 184,
+          "spawn": 874,
+          "collectAt": 1160,
+          "deliverAt": 786,
+          "floor": 609.72,
+          "posesObserved": 8
+        },
+        {
+          "costume": "chibuzo",
+          "role": "chibuzo",
+          "room": "R60",
+          "archive": "AR-60",
+          "sheets": [
+            "chibuzo-relay"
+          ],
+          "capture": "chibuzo-relay.png",
+          "z": 184,
+          "spawn": 1274,
+          "collectAt": 1560,
+          "deliverAt": 954,
+          "floor": 609.72,
+          "posesObserved": 8
+        },
+        {
+          "costume": "sullivan",
+          "role": "sullivan",
+          "room": "R61",
+          "archive": "AR-61",
+          "sheets": [
+            "sullivan-relay"
+          ],
+          "capture": "sullivan-relay.png",
+          "z": 184,
+          "spawn": 874,
+          "collectAt": 1160,
+          "deliverAt": 554,
+          "floor": 609.72,
+          "posesObserved": 8
+        },
+        {
+          "costume": "zaveri",
+          "role": "zaveri",
+          "room": "R63",
+          "archive": "AR-63",
+          "sheets": [
+            "zaveri-relay"
+          ],
+          "capture": "zaveri-relay.png",
+          "z": 184,
+          "spawn": 1154,
+          "collectAt": 1440,
+          "deliverAt": 1066,
+          "floor": 609.72,
+          "posesObserved": 8
+        },
+        {
+          "costume": "shmuel",
+          "role": "shmuel",
+          "room": "R64",
+          "archive": "AR-64",
+          "sheets": [
+            "shmuel-relay"
+          ],
+          "capture": "shmuel-relay.png",
+          "z": 184,
+          "spawn": 1454,
+          "collectAt": 1740,
+          "deliverAt": 1134,
+          "floor": 609.72,
+          "posesObserved": 8
+        },
+        {
+          "costume": "malachite",
+          "role": "malachite",
+          "room": "R65",
+          "archive": "AR-65",
+          "sheets": [
+            "malachite-relay"
+          ],
+          "capture": "malachite-relay.png",
+          "z": 184,
+          "spawn": 1254,
+          "collectAt": 1540,
+          "deliverAt": 934,
+          "floor": 609.72,
+          "posesObserved": 8
+        },
+        {
+          "costume": "atom",
+          "role": "atom",
+          "room": "R68",
+          "archive": "AR-68",
+          "sheets": [
+            "atom-relay"
+          ],
+          "capture": "atom-relay.png",
+          "z": 184,
+          "spawn": 854,
+          "collectAt": 1140,
+          "deliverAt": 766,
+          "floor": 609.72,
+          "posesObserved": 8
+        }
+      ],
+      "guides": [
+        {
+          "costume": "kirsh",
+          "role": "kirsh",
+          "room": "R02",
+          "archive": "AR-02",
+          "task": "AE-02",
+          "sheet": "kirsh-relay",
+          "mode": "companion",
+          "name": "Kirsh",
+          "path": {
+            "start": 782,
+            "meeting": 570,
+            "arrival": 1334,
+            "z": 170
+          },
+          "trigger": "Lire AR-02 avant AE-02, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+          "capture": "kirsh-campaign.png",
+          "sheetSha256": "ee7bca4dc27bc0c605439314fe844f5134ebe55db9c84a258c6d92f1be85e2f2",
+          "sheetPath": "modules/alien-earth/v12/assets/raster-v12/kirsh-relay.png",
+          "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+          "usage": "campaign:kirsh",
+          "observedFrameOrder": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "saveReload": false
+        },
+        {
+          "costume": "siberian",
+          "role": "siberian",
+          "room": "R06",
+          "archive": "AR-06",
+          "task": "AE-06",
+          "sheet": "siberian-relay",
+          "mode": "companion",
+          "name": "Siberian",
+          "path": {
+            "start": 746,
+            "meeting": 534,
+            "arrival": 1454,
+            "z": 170
+          },
+          "trigger": "Lire AR-06 avant AE-06, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+          "capture": "siberian-campaign.png",
+          "sheetSha256": "12cfb71c92ea741240c35e4843983906a8e6fb8d5bf7c4769a4964724407ee3f",
+          "sheetPath": "modules/alien-earth/v12/assets/raster-v12/siberian-relay.png",
+          "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+          "usage": "campaign:siberian",
+          "observedFrameOrder": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "saveReload": false
+        },
+        {
+          "costume": "curly",
+          "role": "curly",
+          "room": "R09",
+          "archive": "AR-09",
+          "task": "AE-09",
+          "sheet": "curly-relay",
+          "mode": "companion",
+          "name": "Curly",
+          "path": {
+            "start": 746,
+            "meeting": 534,
+            "arrival": 1454,
+            "z": 170
+          },
+          "trigger": "Lire AR-09 avant AE-09, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+          "capture": "curly-campaign.png",
+          "sheetSha256": "f2784d5bf3a1ead686769a78fa2486c518dd26fb2c11ac0006603b11beff2742",
+          "sheetPath": "modules/alien-earth/v12/assets/raster-v12/curly-relay.png",
+          "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+          "usage": "campaign:curly",
+          "observedFrameOrder": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "saveReload": false
+        },
+        {
+          "costume": "nibs",
+          "role": "nibs",
+          "room": "R10",
+          "archive": "AR-10",
+          "task": "AE-10",
+          "sheet": "nibs-relay",
+          "mode": "companion",
+          "name": "Nibs",
+          "path": {
+            "start": 746,
+            "meeting": 534,
+            "arrival": 1214,
+            "z": 170
+          },
+          "trigger": "Lire AR-10 avant AE-10, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+          "capture": "nibs-campaign.png",
+          "sheetSha256": "987d96873e2c9db0f2bc96f2d08cfa3e0039aaa2d7924b50eeb063b80663f7cc",
+          "sheetPath": "modules/alien-earth/v12/assets/raster-v12/nibs-relay.png",
+          "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+          "usage": "campaign:nibs",
+          "observedFrameOrder": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "saveReload": false
+        },
+        {
+          "costume": "smee",
+          "role": "smee",
+          "room": "R11",
+          "archive": "AR-11",
+          "task": "AE-11",
+          "sheet": "smee-relay",
+          "mode": "companion",
+          "name": "Smee",
+          "path": {
+            "start": 746,
+            "meeting": 534,
+            "arrival": 1334,
+            "z": 170
+          },
+          "trigger": "Lire AR-11 avant AE-11, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+          "capture": "smee-campaign.png",
+          "sheetSha256": "124b32b2e19b48ed8ed11f93449dc2d42060db406cb098ae6de0cbd1eb471395",
+          "sheetPath": "modules/alien-earth/v12/assets/raster-v12/smee-relay.png",
+          "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+          "usage": "campaign:smee",
+          "observedFrameOrder": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "saveReload": true
+        },
+        {
+          "costume": "slightly",
+          "role": "slightly",
+          "room": "R12",
+          "archive": "AR-12",
+          "task": "AE-12",
+          "sheet": "slightly-relay",
+          "mode": "companion",
+          "name": "Slightly",
+          "path": {
+            "start": 746,
+            "meeting": 534,
+            "arrival": 1454,
+            "z": 170
+          },
+          "trigger": "Lire AR-12 avant AE-12, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+          "capture": "slightly-campaign.png",
+          "sheetSha256": "ca4764816d3082c3d8322b0eea6c24f003733b4bd7a9e491c19ae9cf5f1cbd53",
+          "sheetPath": "modules/alien-earth/v12/assets/raster-v12/slightly-relay.png",
+          "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+          "usage": "campaign:slightly",
+          "observedFrameOrder": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "saveReload": false
+        },
+        {
+          "costume": "clem",
+          "role": "clem",
+          "room": "R17",
+          "archive": "AR-17",
+          "task": "AE-17",
+          "sheet": "clem-relay",
+          "mode": "companion",
+          "name": "Clem",
+          "path": {
+            "start": 746,
+            "meeting": 534,
+            "arrival": 1334,
+            "z": 170
+          },
+          "trigger": "Lire AR-17 avant AE-17, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+          "capture": "clem-campaign.png",
+          "sheetSha256": "3badde8fbe7e06fc11ffa43191c39672f8c5a1c4e1b2cdd7b2ee3cc1f47dce97",
+          "sheetPath": "modules/alien-earth/v12/assets/raster-v12/clem-relay.png",
+          "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+          "usage": "campaign:clem",
+          "observedFrameOrder": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "saveReload": false
+        },
+        {
+          "costume": "teng",
+          "role": "teng",
+          "room": "R18",
+          "archive": "AR-18",
+          "task": "AE-18",
+          "sheet": "teng-relay",
+          "mode": "companion",
+          "name": "Teng",
+          "path": {
+            "start": 746,
+            "meeting": 534,
+            "arrival": 1454,
+            "z": 170
+          },
+          "trigger": "Lire AR-18 avant AE-18, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+          "capture": "teng-campaign.png",
+          "sheetSha256": "0f8833da63501ff36877239938a314a8b0f5789a664081db79784626d139773a",
+          "sheetPath": "modules/alien-earth/v12/assets/raster-v12/teng-relay.png",
+          "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+          "usage": "campaign:teng",
+          "observedFrameOrder": [
+            1,
+            2,
+            3,
+            0,
+            4,
+            5,
+            6,
+            7
+          ],
+          "saveReload": false
+        },
+        {
+          "costume": "petrovich",
+          "role": "petrovich",
+          "room": "R19",
+          "archive": "AR-19",
+          "task": "AE-19",
+          "sheet": "petrovich-relay",
+          "mode": "companion",
+          "name": "Petrovich",
+          "path": {
+            "start": 746,
+            "meeting": 534,
+            "arrival": 1214,
+            "z": 170
+          },
+          "trigger": "Lire AR-19 avant AE-19, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+          "capture": "petrovich-campaign.png",
+          "sheetSha256": "ba7eb93e671c9c47c95665ad8e10dcc7959ba0066524ebca552566f9c576f631",
+          "sheetPath": "modules/alien-earth/v12/assets/raster-v12/petrovich-relay.png",
+          "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+          "usage": "campaign:petrovich",
+          "observedFrameOrder": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "saveReload": false
+        },
+        {
+          "costume": "morrow",
+          "role": "morrow",
+          "room": "R20",
+          "archive": "AR-20",
+          "task": "AE-20",
+          "sheet": "morrow-relay",
+          "mode": "player",
+          "name": "Morrow",
+          "trigger": "Déplacer Morrow à pied dans le chapitre 5. Aucun double à la borne.",
+          "capture": "morrow-campaign.png",
+          "sheetSha256": "93ebacc57b49c99163c8fc0f1ad5edd8c216b1023d775efb2d8f6fcaba387910",
+          "sheetPath": "modules/alien-earth/v12/assets/raster-v12/morrow-relay.png",
+          "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+          "usage": "campaign:morrow",
+          "observedFrameOrder": [
+            4,
+            5,
+            6,
+            7,
+            0,
+            1,
+            2,
+            3
+          ],
+          "saveReload": false
+        },
+        {
+          "costume": "yutani",
+          "role": "yutani",
+          "room": "R31",
+          "archive": "AR-31",
+          "task": "AE-31",
+          "sheet": "yutani-relay",
+          "mode": "transmission",
+          "name": "Yutani",
+          "path": {
+            "start": 746,
+            "meeting": 534,
+            "arrival": 1214,
+            "z": 170
+          },
+          "trigger": "Lire AR-31 avant AE-31, ouvrir la liaison à distance, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+          "capture": "yutani-campaign.png",
+          "sheetSha256": "3a4ae66d8bd742efdfc77f2c9cad7689edf45116f0bca2713b0a85a312c5f1a6",
+          "sheetPath": "modules/alien-earth/v12/assets/raster-v12/yutani-relay.png",
+          "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+          "usage": "transmission:yutani",
+          "observedFrameOrder": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "saveReload": true
+        },
+        {
+          "costume": "rashidi",
+          "role": "rashidi",
+          "room": "R35",
+          "archive": "AR-35",
+          "task": "AE-35",
+          "sheet": "rashidi-relay",
+          "mode": "companion",
+          "name": "Rashidi",
+          "path": {
+            "start": 616,
+            "meeting": 404,
+            "arrival": 1041,
+            "z": 170
+          },
+          "trigger": "Lire AR-35 avant AE-35, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+          "capture": "rashidi-campaign.png",
+          "sheetSha256": "a3e5e185268df1ead483bedff9a8556d199aaa3da2039703619c32c6cd96ef47",
+          "sheetPath": "modules/alien-earth/v12/assets/raster-v12/rashidi-relay.png",
+          "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+          "usage": "campaign:rashidi",
+          "observedFrameOrder": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "saveReload": false
+        },
+        {
+          "costume": "tootles",
+          "role": "tootles",
+          "room": "R57",
+          "archive": "AR-57",
+          "task": "AE-57",
+          "sheet": "tootles-relay",
+          "mode": "companion",
+          "name": "Tootles",
+          "path": {
+            "start": 1416,
+            "meeting": 1204,
+            "arrival": 1344,
+            "z": 170
+          },
+          "trigger": "Lire AR-57 avant AE-57, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+          "capture": "tootles-campaign.png",
+          "sheetSha256": "9a53503667861be4b3db9775951fbd1a92f1886b4edce58441d00f4689f59c43",
+          "sheetPath": "modules/alien-earth/v12/assets/raster-v12/tootles-relay.png",
+          "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+          "usage": "campaign:tootles",
+          "observedFrameOrder": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "saveReload": false
+        },
+        {
+          "costume": "rahim",
+          "role": "rahim",
+          "room": "R59",
+          "archive": "AR-59",
+          "task": "AE-59",
+          "sheet": "rahim-relay",
+          "mode": "companion",
+          "name": "Rahim",
+          "path": {
+            "start": 1416,
+            "meeting": 1204,
+            "arrival": 1344,
+            "z": 170
+          },
+          "trigger": "Lire AR-59 avant AE-59, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+          "capture": "rahim-campaign.png",
+          "sheetSha256": "3679cff6723d380805c187ff8af08b326d813025aeede4a73914fb37468c47e3",
+          "sheetPath": "modules/alien-earth/v12/assets/raster-v12/rahim-relay.png",
+          "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+          "usage": "campaign:rahim",
+          "observedFrameOrder": [
+            1,
+            2,
+            3,
+            0,
+            4,
+            5,
+            6,
+            7
+          ],
+          "saveReload": false
+        },
+        {
+          "costume": "chibuzo",
+          "role": "chibuzo",
+          "room": "R60",
+          "archive": "AR-60",
+          "task": "AE-60",
+          "sheet": "chibuzo-relay",
+          "mode": "companion",
+          "name": "Chibuzo",
+          "path": {
+            "start": 1816,
+            "meeting": 1604,
+            "arrival": 1744,
+            "z": 170
+          },
+          "trigger": "Lire AR-60 avant AE-60, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+          "capture": "chibuzo-campaign.png",
+          "sheetSha256": "95a6e4b40036dbe70b44e33d8b58f198daae3ad355b02695dc777cc95ddc7855",
+          "sheetPath": "modules/alien-earth/v12/assets/raster-v12/chibuzo-relay.png",
+          "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+          "usage": "campaign:chibuzo",
+          "observedFrameOrder": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "saveReload": false
+        },
+        {
+          "costume": "sullivan",
+          "role": "sullivan",
+          "room": "R61",
+          "archive": "AR-61",
+          "task": "AE-61",
+          "sheet": "sullivan-relay",
+          "mode": "companion",
+          "name": "Sullivan",
+          "path": {
+            "start": 1416,
+            "meeting": 1204,
+            "arrival": 1344,
+            "z": 170
+          },
+          "trigger": "Lire AR-61 avant AE-61, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+          "capture": "sullivan-campaign.png",
+          "sheetSha256": "4e9ff7ca7f33d9d6377126b2b3c12a17d6c10a7ce991f35b51808b00d10ae00c",
+          "sheetPath": "modules/alien-earth/v12/assets/raster-v12/sullivan-relay.png",
+          "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+          "usage": "campaign:sullivan",
+          "observedFrameOrder": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "saveReload": false
+        },
+        {
+          "costume": "zaveri",
+          "role": "zaveri",
+          "room": "R63",
+          "archive": "AR-63",
+          "task": "AE-63",
+          "sheet": "zaveri-relay",
+          "mode": "companion",
+          "name": "Dr. Zaveri",
+          "path": {
+            "start": 1696,
+            "meeting": 1484,
+            "arrival": 1674,
+            "z": 170
+          },
+          "trigger": "Lire AR-63 avant AE-63, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+          "capture": "zaveri-campaign.png",
+          "sheetSha256": "999cf0909b12fe07a754f3b314e7569a39bb5f0e2d879a585f4dac11dcc7e3df",
+          "sheetPath": "modules/alien-earth/v12/assets/raster-v12/zaveri-relay.png",
+          "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+          "usage": "campaign:zaveri",
+          "observedFrameOrder": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "saveReload": false
+        },
+        {
+          "costume": "shmuel",
+          "role": "shmuel",
+          "room": "R64",
+          "archive": "AR-64",
+          "task": "AE-64",
+          "sheet": "shmuel-relay",
+          "mode": "companion",
+          "name": "Shmuel",
+          "path": {
+            "start": 1996,
+            "meeting": 1784,
+            "arrival": 1974,
+            "z": 170
+          },
+          "trigger": "Lire AR-64 avant AE-64, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+          "capture": "shmuel-campaign.png",
+          "sheetSha256": "aca3e5ed1d2ffcc9ab7429db5d89ad2db580e37aea8afc6be018a049b9639d5a",
+          "sheetPath": "modules/alien-earth/v12/assets/raster-v12/shmuel-relay.png",
+          "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+          "usage": "campaign:shmuel",
+          "observedFrameOrder": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "saveReload": false
+        },
+        {
+          "costume": "malachite",
+          "role": "malachite",
+          "room": "R65",
+          "archive": "AR-65",
+          "task": "AE-65",
+          "sheet": "malachite-relay",
+          "mode": "companion",
+          "name": "Malachite",
+          "path": {
+            "start": 1796,
+            "meeting": 1584,
+            "arrival": 1774,
+            "z": 170
+          },
+          "trigger": "Lire AR-65 avant AE-65, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+          "capture": "malachite-campaign.png",
+          "sheetSha256": "6492f26c984c78357ef328b3b7af5ac55fd89ea0c7d70d815c169f774169e7b2",
+          "sheetPath": "modules/alien-earth/v12/assets/raster-v12/malachite-relay.png",
+          "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+          "usage": "campaign:malachite",
+          "observedFrameOrder": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "saveReload": false
+        },
+        {
+          "costume": "atom",
+          "role": "atom",
+          "room": "R68",
+          "archive": "AR-68",
+          "task": "AE-68",
+          "sheet": "atom-relay",
+          "mode": "companion",
+          "name": "Atom Eins",
+          "path": {
+            "start": 1396,
+            "meeting": 1184,
+            "arrival": 1374,
+            "z": 170
+          },
+          "trigger": "Lire AR-68 avant AE-68, demander un guide, rejoindre le premier plan et interagir deux fois avec E, au départ puis à l’arrivée.",
+          "capture": "atom-campaign.png",
+          "sheetSha256": "8d62bd791c35e745a0d9d5b6880f0b9a0945f6a6000bf809743f7067bb148be1",
+          "sheetPath": "modules/alien-earth/v12/assets/raster-v12/atom-relay.png",
+          "sourceCommit": "25b81eaf4da00b0fff03393de9a89b6f087933e2",
+          "usage": "campaign:atom",
+          "observedFrameOrder": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "saveReload": false
+        }
+      ],
+      "campaignPhysicalOutfits": 25,
+      "campaignTransmissions": 1,
+      "campaignWalkCostumes": 26,
+      "walks": [
+        {
+          "chapter": 0,
+          "room": "R01",
+          "task": "AE-01",
+          "costume": "sylvia",
+          "role": "sylvia",
+          "sheet": "sylvia-relay",
+          "x": 1320,
+          "z": 125,
+          "left": 210,
+          "right": 210,
+          "speed": 108,
+          "look": 0.54,
+          "name": "Dame Sylvia",
+          "sheetPath": "modules/alien-earth/v12/assets/raster-v12/sylvia-relay.png",
+          "sheetSha256": "3d9d5f571ccaa01f5b275a1971d65497329700a53724264a1ebad6d3288de71d",
+          "sourceCommit": "780e8df9415522a14d7917710eb7aa5dcf9be6f0",
+          "trigger": "Utiliser E près de Dame Sylvia et valider une des deux réponses de AE-01.",
+          "usage": "campaign:sylvia",
+          "observedFrameOrder": [
+            4,
+            5,
+            6,
+            7,
+            0,
+            1,
+            2,
+            3
+          ],
+          "posesObserved": 8,
+          "capture": "sylvia-walk.png",
+          "captureSha256": "ff120c3abeefd3f0ead48c9d19b04a45d8c2fe947d47261e6252edabdc3c33d6"
+        },
+        {
+          "chapter": 0,
+          "room": "R04",
+          "task": "AE-04",
+          "costume": "arthur",
+          "role": "arthur",
+          "sheet": "arthur-relay",
+          "x": 1320,
+          "z": 125,
+          "left": 180,
+          "right": 150,
+          "speed": 128,
+          "look": 0.72,
+          "name": "Arthur Sylvia",
+          "sheetPath": "modules/alien-earth/v12/assets/raster-v12/arthur-relay.png",
+          "sheetSha256": "fe0de20a4caac19b99d4beafb04837df76edb709e1c469033e49e7635eb8a5e5",
+          "sourceCommit": "780e8df9415522a14d7917710eb7aa5dcf9be6f0",
+          "trigger": "Utiliser E près de Arthur Sylvia et valider une des deux réponses de AE-04.",
+          "usage": "campaign:arthur",
+          "observedFrameOrder": [
+            4,
+            5,
+            6,
+            7,
+            0,
+            1,
+            2,
+            3
+          ],
+          "posesObserved": 8,
+          "capture": "arthur-walk.png",
+          "captureSha256": "81ce7e3544329e088705052f59f1ee7cf3a56cff69948a4957a571c7b62665f4"
+        },
+        {
+          "chapter": 5,
+          "room": "R21",
+          "task": "AE-21",
+          "costume": "curly-neverland",
+          "role": "curly",
+          "sheet": "curly-neverland-relay",
+          "x": 1560,
+          "z": 125,
+          "left": 180,
+          "right": 180,
+          "speed": 144,
+          "look": 0.42,
+          "name": "Curly",
+          "sheetPath": "modules/alien-earth/v12/assets/raster-v12/curly-neverland-relay.png",
+          "sheetSha256": "289789890c33a9ae871862cd1b04f5220837fd86a98313ad856872db6fd35fbf",
+          "sourceCommit": "780e8df9415522a14d7917710eb7aa5dcf9be6f0",
+          "trigger": "Utiliser E près de Curly et valider une des deux réponses de AE-21.",
+          "usage": "campaign:curly-neverland",
+          "observedFrameOrder": [
+            4,
+            5,
+            6,
+            7,
+            0,
+            1,
+            2,
+            3
+          ],
+          "posesObserved": 8,
+          "capture": "curly-neverland-walk.png",
+          "captureSha256": "4ea725d15cec1fe4d58fce6b1f3120f2cb4ca8361a4686a23583422d0517b4cc"
+        },
+        {
+          "chapter": 7,
+          "room": "R31",
+          "task": "AE-31",
+          "costume": "boy",
+          "role": "boy",
+          "sheet": "boy-relay",
+          "x": 1320,
+          "z": 200,
+          "left": 210,
+          "right": 240,
+          "speed": 120,
+          "look": 0.65,
+          "name": "Boy Kavalier",
+          "sheetPath": "modules/alien-earth/v12/assets/raster-v12/boy-relay.png",
+          "sheetSha256": "306c53210ffeda7755940a7aa2f49264077e01a6273414c7b891f09e5bf8ad15",
+          "sourceCommit": "780e8df9415522a14d7917710eb7aa5dcf9be6f0",
+          "trigger": "Utiliser E près de Boy Kavalier et valider une des deux réponses de AE-31.",
+          "usage": "campaign:boy",
+          "observedFrameOrder": [
+            4,
+            5,
+            6,
+            7,
+            0,
+            1,
+            2,
+            3
+          ],
+          "posesObserved": 8,
+          "capture": "boy-walk.png",
+          "captureSha256": "978f4689cdab0cf8b3020da9c658862c9cd088d23699f45feb7b5549f2b096df"
+        }
+      ],
+      "campaignSuitsAwaitingWalk": 0,
+      "campaignFieldOutfits": 26,
+      "fieldOutfits": 26,
+      "animatedTerminalPortraits": 20,
+      "crouchRooms": 7,
+      "dialogueUniforms": 4,
+      "otherSuitsAwaitingCycles": 0,
+      "campaignSuitsAwaitingCycles": 0,
+      "earthViews": 2,
+      "vehicles": 2,
+      "families": 8,
+      "historicalCycleViews": 72,
+      "encounters": 36,
+      "archives": 20,
+      "guidePlates": 8,
+      "remainingPoseSets": {
+        "facehugger": "Les quatre poses de bond sont adaptées au jeu. Les raccords en profondeur et la cadence filmée restent à vérifier.",
+        "fly": "Le gonflement est dessiné des deux côtés. Couleurs et détail de la projection restent à documenter.",
+        "orchid": "Vues arrière et latérales, détails et chronométrage des phases filmées.",
+        "eye_caged": "Respiration, variations de tête et conformité filmée de l’hôte ovin.",
+        "eye_host": "Changement d’hôte, transitions entre marche et arrêt et conformité filmée.",
+        "xeno_maginot": "Transitions entre la marche, la charge et la récupération. Angles de profondeur à documenter.",
+        "xeno_neverland": "Pose d’écoute, charge et transitions. Exactitude des teintes et des proportions à contrôler.",
+        "tick": "Respiration et séquences immobiles. Taille et phases de croissance à vérifier."
+      },
+      "englishRoomPairs": 420,
+      "source": "docs/development/alien-earth-v12/PASS22_20261214.json"
+    },
+    "river": {
+      "entries": 279,
+      "newPngs": 0,
+      "runCycles": 3,
+      "coverage": [
+        {
+          "label": "Guidage local des objectifs",
+          "unit": "objectifs",
+          "before": 0,
+          "after": 49,
+          "total": 49,
+          "scope": "Flèche et trajet au sol vers les objectifs des 16 chapitres dans les deux modes de déplacement."
+        },
+        {
+          "label": "Guidage des détours",
+          "unit": "étapes",
+          "before": 0,
+          "after": 18,
+          "total": 18,
+          "scope": "Trois étapes par détour suivi, pour les six détours et les personnages admissibles."
+        },
+        {
+          "label": "Retour aux repères",
+          "unit": "repères",
+          "before": 0,
+          "after": 12,
+          "total": 12,
+          "scope": "Nombre de repères de repli mémorisés pouvant servir de destination au guide par sauvegarde."
+        },
+        {
+          "label": "Commandes tactiles de terrain",
+          "unit": "actions",
+          "before": 0,
+          "after": 4,
+          "total": 4,
+          "scope": "Accès directs au jeu tactile pour courir, allumer la lampe, allumer les phares et poser un repère. Le frein existait déjà."
+        }
+      ],
+      "newtCostumes": 2,
+      "gameSprites": 190,
+      "paintedRooms": 47,
+      "costumeStudies": 14,
+      "reused": 3,
+      "withSubject": 268,
+      "withoutDedicated": 11,
+      "withoutImage": 11,
+      "portraitStudies": 7,
+      "portraitSubjects": 14,
+      "decorativeAdjustments": 50,
+      "roomsWithDecorativeAdjustments": 32,
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json"
+    },
+    "audio": {
+      "source": "docs/development/AUDIO_PASS22_20261214.json",
+      "before": 11,
+      "after": 12,
+      "total": 12,
+      "scope": "Parcours de Maksim avec musique active. Les états historiques V198 du 31 octobre sont inchangés."
+    },
+    "sea": {
+      "rooms": 50,
+      "newPngs": 0,
+      "reusedPngs": 0,
+      "portraitCoverage": {
+        "domain": "La Mer des Chagrins",
+        "label": "Cadrage en portrait",
+        "unit": "vues",
+        "before": 1,
+        "after": 5,
+        "total": 5,
+        "delta": 4,
+        "beforePercent": 20,
+        "percent": 100,
+        "deltaPoints": 80,
+        "remaining": 0,
+        "partial": 0,
+        "open": 0,
+        "scope": "Créature entièrement visible à 390 × 844 en mode hybride. À 844 × 390, 5 des cinq vues montrent aussi la créature en entier.",
+        "source": "docs/mer-des-chagrins-20261126/PASS22_20261214.json"
+      },
+      "animatedTrips": 2,
+      "sections": 5,
+      "ledger": 576,
+      "open": 42,
+      "partial": 14,
+      "closedWithinScope": 520,
+      "newClosures": 0,
+      "source": "docs/mer-des-chagrins-20261126/PASS22_20261214.json"
+    }
+  },
+  "openReviews": {
+    "trialsReview": [
+      {
+        "id": "XT-P0-PERFORMANCE",
+        "note": "Le moteur simule à 120 Hz. La cadence d’affichage reste à mesurer sur les appareils cibles avec des budgets définis.",
+        "proofs": [
+          "src/xeno-trials-engine-v96.js",
+          "docs/forge/xeno-trials/backlog-v250.json"
+        ]
+      },
+      {
+        "id": "XT-P1-LORE",
+        "note": "Les références V243 documentent des adaptations. La validation 1:1 des gestes exige encore les pages ou minutages des sources et une revue comparative.",
+        "proofs": [
+          "src/xeno-trials-referenced-research-v243.js",
+          "docs/forge/xeno-trials/xeno-trials-plan-v146.json",
+          "docs/forge/xeno-trials/backlog-v250.json"
+        ]
+      },
+      {
+        "id": "XT-P2-NETWORK",
+        "note": "Deux joueurs peuvent partager un appareil. Les matchs en ligne, la mise en relation et le rollback réseau restent absents.",
+        "proofs": [
+          "src/xeno-trials-local-input-v232.js",
+          "scripts/verify-xeno-trials-local-input-v232.mjs",
+          "docs/forge/xeno-trials/backlog-v250.json"
+        ]
+      },
+      {
+        "id": "XT-P2-RANKING",
+        "note": "Le profil conserve victoires, défaites et nuls en local. Aucun service ne certifie les comptes ni le classement compétitif.",
+        "proofs": [
+          "src/xeno-trials-progress-v96.js",
+          "docs/forge/xeno-trials/backlog-v250.json"
+        ]
+      },
+      {
+        "id": "XT-P2-AVATAR-RPG",
+        "note": "Les parcours V245 suivent des personnages existants. La création d’un avatar et sa progression RPG restent à définir pour Xeno Trials.",
+        "proofs": [
+          "src/xeno-trials-character-route-modes-v245.js",
+          "src/xeno-trials-character-routes-v245.js",
+          "docs/forge/xeno-trials/backlog-v250.json"
+        ]
+      },
+      {
+        "id": "XT-P3-DISCOVERY",
+        "note": "Les enquêtes V235 et V236 masquent l’identité dans leur tableau jusqu’aux indices requis ou au déblocage. Le relevé V238 ne généralise pas ce masquage à la sélection, aux voix, au codex et aux descriptions accessibles.",
+        "proofs": [
+          "src/xeno-trials-investigations-v235.js",
+          "src/xeno-trials-investigations-v236.js",
+          "src/xeno-trials-ui-v96.js",
+          "docs/forge/xeno-trials/V238-GAMEPLAY.md"
+        ]
+      },
+      {
+        "id": "XT-P3-SUBSCRIPTION-MODEL",
+        "note": "La progression ouvre les archives. L’offre d’abonnement, ses avantages, leur durée et les autorisations associées restent à définir.",
+        "proofs": [
+          "src/xeno-trials-archive-access-v207.js",
+          "docs/forge/xeno-trials/backlog-v250.json"
+        ]
+      },
+      {
+        "id": "XT-P3-SUBSCRIPTION-SERVICE",
+        "note": "Les droits de progression dépendent du profil local. Aucun fournisseur ne vérifie la liaison d’un compte, le niveau d’abonnement ou ses changements.",
+        "proofs": [
+          "src/xeno-trials-progress-v96.js",
+          "src/xeno-trials-archive-access-v207.js",
+          "docs/forge/xeno-trials/backlog-v250.json"
+        ]
+      },
+      {
+        "id": "XT-P3-EXPIRY",
+        "note": "Le cache V223 rend les médias disponibles hors ligne. Aucun mécanisme ne gère la fin d’un droit temporaire après le match tout en préservant les acquis permanents.",
+        "proofs": [
+          "src/xeno-trials-offline-v223.js",
+          "scripts/verify-xeno-trials-offline-v223.mjs",
+          "docs/forge/xeno-trials/backlog-v250.json"
+        ]
+      }
+    ],
+    "trialsV250": {
+      "En cours": 56,
+      "Bloqué": 5,
+      "Quasi fini": 1,
+      "Non commencé": 4
+    },
+    "earthV12RoomsWithoutFullBackdrop": 0,
+    "earthV12OtherChecks": 8,
+    "incompleteCostumes": [
+      "David 8",
+      "Walter",
+      "Specialist",
+      "Technicien de Dark Descent"
+    ],
+    "refusals": [
+      {
+        "id": "VILAIN:golic_straitjacket_restrained_v13",
+        "evidence": "V194 · Vilains 33, ligne 19 • docs/development/FIORINA_SPRITES_V115.json, lignes 342–354 et 1856–1865 • docs/development/PLAYER_ENSEMBLES_PASS18_20261214.json • archives/project-recovery-20261116/fiorina/ALIEN3_FIORINA_V114_ATLAS_CONTINUITE_SUR_V113.zip → qa-v114/captures/05_golic_confinement.png et qa-v114/browser.json",
+        "note": "La fiche V16 reprend le refus de V13/V14. Le registre de Fiorina contient une seule pose de Golic au repos en tenue ordinaire. Aucune reprise documentée de la camisole attachée. PASS18 • La pose au repos de Golic V115 est en tenue ordinaire. La tenue attachée reste sans référence correspondante. PASS20 • Le fichier 05_golic_confinement.png de Fiorina V114 illustre un lieu classé « inspection-only » avec deux silhouettes superposées. On ne peut pas en déduire la coupe de la camisole attachée.",
+        "action": "Garder la pose ordinaire au catalogue. Suivre séparément la camisole ouverte, déjà suspendue, et maintenir la version attachée hors production."
+      },
+      {
+        "id": "VILAIN:vickers_cryo",
+        "evidence": "V194 · Vilains 33, ligne 21 • src/player-costume-parts-v183.js, lignes 1841–1845 • docs/narrative/dlc/prometheus.md, ligne 40 • docs/development/PLAYER_ENSEMBLES_PASS18_20261214.json • archives/dlc-source-recovery-20261126/prometheus/IMAGE_CANDIDATES.json → assets/portraits/vickers.svg et assets/crew/vickers.svg",
+        "note": "Le refus est hérité de V13/V14. La tenue EVA V183 adapte un costume d’exposition au personnage du joueur. Aucune pose de Vickers en cryosommeil ni relance documentée dans ce périmètre. PASS18 • La tenue de sortie V183 du joueur ne fournit aucune pose de Vickers en cryosommeil. PASS20 • Les deux portraits de Vickers du DLC Prometheus V12, dessins SVG de 190 × 222 unités, ne montrent ni la tenue complète de cryosommeil ni sa pose.",
+        "action": "Conserver le refus. Réserver la référence EVA à la tenue du joueur et vérifier séparément toute pièce fournie pour le cryosommeil."
+      },
+      {
+        "id": "VILAIN:rook_damaged",
+        "evidence": "V194 · Vilains 33, ligne 22 • src/content-core-v50.js, ligne 569 • src/human-visual-contract-v133.js, lignes 33 et 49 • docs/development/PLAYER_ENSEMBLES_PASS18_20261214.json • archives/dlc-source-recovery-20261126/romulus/IMAGE_CANDIDATES.json → ALIEN_ROMULUS_CONVERGENCES_v0.20/captures/v19_actor_Rook.png • archives/dlc-source-recovery-20261126/romulus/documents/ALIEN_ROMULUS_CONVERGENCES_v0.20/docs/REGISTRE_CONCORDANCE_V19.json, lignes 2755–2761",
+        "note": "Le Rook des deux planches de déplacement et de mission est le membre humain de l’équipage de Tantalus. La première recherche parmi les planches de l’équipage ne recensait pas le synthétique. PASS18 • Le profil et la veste du groupe 02 adaptent les planches de marche du Rook humain de Tantalus. Le modèle de Romulus endommagé reste distinct. PASS20 • La recherche étendue aux archives découpées corrige le constat antérieur. La capture v19_actor_Rook.png du DLC Romulus v0.20 montre le torse couché avec deux bras et les câbles visibles. Sa légende indique une pose préparée dans l’atelier de rendu. Le registre V19 précise que le visage et les prothèses exacts ne sont pas reproduits. Cette pièce documente l’interprétation interne du synthétique, sans valider le modèle du film ni le candidat refusé.",
+        "action": "Distinguer les deux homonymes dans les recherches. Conserver le refus du torse endommagé et laisser les planches de l’équipage à leur usage actuel."
+      },
+      {
+        "id": "VILAIN:dark_descent_guardian_model",
+        "evidence": "V194 · Vilains 33, ligne 32 • src/enemy-import-admissions-v106.js, lignes 844–879 • docs/forge/xeno-trials/references-v159.json, ligne 1028 • src/xeno-trials-painted-humanoid-v247.js, lignes 20–63 • docs/development/PLAYER_ENSEMBLES_PASS18_20261214.json • assets/openai/sprites/static-game-v106/game-dd-guardian.png • src/xeno-trials-painted-humanoid-v247.js",
+        "note": "Le refus V16 ne livre aucun PNG. Le Guardian de V106 et ses poses de la Forge dérivent du concept de Raymond Sébastien. La référence à Tamás Kerti est documentaire. Aucune reprise du modèle refusé établie. PASS18 • Les poses tirées du concept de Raymond Sébastien ne documentent pas le modèle demandé de Tamás Kerti. PASS20 • Le contrôle de provenance rattache encore la silhouette V106 et ses variantes V247 au concept de Raymond Sébastien. Ces pièces ne justifient aucune attribution au modèle de Tamás Kerti.",
+        "action": "Conserver la provenance des poses existantes. Vérifier la source exacte du modèle demandé avant toute nouvelle adaptation."
+      },
+      {
+        "id": "CV-PROFILE:daniels",
+        "evidence": "docs/covenant/CONTINUATION_PASS8_20261210.json • docs/development/COVENANT_PASS13_20261213.json • docs/development/PLAYER_ENSEMBLES_PASS18_20261214.json • assets/story/covenant-pass13/daniels-work-run.png • assets/story/covenant-pass13/daniels-run.png",
+        "note": "Le refus de la phase 04 en PASS8 portait sur la tenue de travail. Les nouvelles planches de travail et d’expédition sont distinctes. Huit phases par tenue sont jouées en PASS13. PASS18 • Deux cycles distincts de huit phases joués en PASS13. La phase de travail 04 refusée en PASS8 reste écartée. PASS20 • Les empreintes des deux cycles fournis concordent avec le reçu PASS13. Les huit poses de chaque planche restent distinctes de la tentative de travail interrompue en PASS8.",
+        "action": "Conserver le refus historique et comparer les nouvelles courses à leurs références."
+      },
+      {
+        "id": "CV-PROFILE:lope",
+        "evidence": "docs/covenant/BIBLE_COVENANT_V025.json • docs/development/COVENANT_PASS13_20261213.json • docs/development/PLAYER_ENSEMBLES_PASS18_20261214.json • assets/story/covenant-pass13/lope-walk.png • modules/covenant/dlc/covenant/sprite-art-v011.js",
+        "note": "Les candidats interrompus de V025 ne sont pas repris. Une nouvelle planche de huit phases est consultable dans le dossier de bord de Lope en PASS13. PASS18 • Huit phases dans le dossier de bord PASS13. Les candidats interrompus en V025 restent écartés. PASS20 • La planche de huit poses du dossier de bord correspond à l’empreinte PASS13. Les candidats V025 interrompus restent séparés du cycle archivé.",
+        "action": "Vérifier le cycle mains libres dans le dossier. Le trajet en salle conserve le rendu natif."
+      }
+    ],
+    "scope": "Six refus historiques conservés. Quatre références historiques de tenues restent à vérifier."
+  },
+  "decisions": [
+    {
+      "id": "01",
+      "domain": "Alien Earth",
+      "label": "Les quatre marches s’enchaînent-elles clairement avec le dialogue ?",
+      "choices": [
+        "Dame Sylvia et Arthur",
+        "Curly et Boy",
+        "Les quatre"
+      ],
+      "action": "Rejoindre les salles indiquées et suivre le début puis la fin de chaque marche. Examiner le contact des pieds et le retour à la pose de dialogue.",
+      "evidence": "Terre • sujets, Images"
+    },
+    {
+      "id": "02",
+      "domain": "Alien Earth",
+      "label": "Le lieu d’intervention et la tenue de chaque personnage restent-ils compréhensibles ?",
+      "choices": [
+        "Curly à Neverland",
+        "Boy en R31",
+        "Les deux"
+      ],
+      "action": "Distinguer les deux tenues de Curly et vérifier que la présence de Boy en R31 ne se confond pas avec la projection de Yutani.",
+      "evidence": "Terre • sujets et §56.45"
+    },
+    {
+      "id": "03",
+      "domain": "La Mer des Chagrins",
+      "label": "En portrait, peut-on voir le personnage et la créature à la fois ?",
+      "choices": [
+        "Adulte",
+        "Reine",
+        "Les deux"
+      ],
+      "action": "Comparer les vues en portrait à 390 × 844, puis reprendre en paysage. Examiner le déplacement de la caméra avec les mouvements réduits.",
+      "evidence": "Captures et Mer"
+    },
+    {
+      "id": "04",
+      "domain": "Son du jeu",
+      "label": "Le changement de musique reste-t-il fluide en quittant le hub ?",
+      "choices": [
+        "Hub vers briefing",
+        "Retour au hub",
+        "Aller-retour"
+      ],
+      "action": "Écouter les deux pistes au volume habituel et vérifier la transition. Contrôler les changements rapides, puis le retour après une pause.",
+      "evidence": "V198 • recettes, CI26-003"
+    },
+    {
+      "id": "05",
+      "domain": "Suivi V198",
+      "label": "Quelle vérification doit être confirmée sur la version livrée ?",
+      "choices": [
+        "Maksim",
+        "Leila",
+        "Les neuf incidents"
+      ],
+      "action": "Conserver les états historiques. Filtrer les neuf recettes à rejouer et écrire le scénario, la version et les résultats dans les colonnes de revue.",
+      "evidence": "V198 • recettes et colonnes de suivi"
+    }
+  ],
+  "completion": {
+    "schema": "tantalus-completion-v1",
+    "previous": "PASS21",
+    "current": "PASS22",
+    "method": "21 indicateurs sur 29 à 100 %. Leurs périmètres se recoupent. Les trois contrôles de jeu ci-dessous sont suivis séparément. Les travaux partiels restent dans le solde.",
+    "summary": {
+      "previouslyComplete": 21,
+      "complete": 21,
+      "reached": [],
+      "progressed": 0,
+      "pending": 8
+    },
+    "baseline": "docs/development/BIBLES_CONTINUATION_PASS21_20261214.json",
+    "rows": [
+      {
+        "domain": "Nacre-7",
+        "label": "Gameplay",
+        "unit": "séquences jouables",
+        "before": 3,
+        "after": 3,
+        "total": 3,
+        "delta": 0,
+        "beforePercent": 100,
+        "percent": 100,
+        "deltaPoints": 0,
+        "remaining": 0,
+        "partial": 0,
+        "open": 0,
+        "scope": "Vidange, hissage et classement des pages dans la nouvelle sortie. Périmètre conservé depuis PASS19.",
+        "source": "docs/development/BIBLES_CONTINUATION_PASS20_20261214.json"
+      },
+      {
+        "domain": "Nacre-7",
+        "label": "HUD",
+        "unit": "tableaux de bord",
+        "before": 3,
+        "after": 3,
+        "total": 3,
+        "delta": 0,
+        "beforePercent": 100,
+        "percent": 100,
+        "deltaPoints": 0,
+        "remaining": 0,
+        "partial": 0,
+        "open": 0,
+        "scope": "Niveaux et chauffe, houle et treuil, pages classées. Périmètre conservé depuis PASS19.",
+        "source": "docs/development/BIBLES_CONTINUATION_PASS20_20261214.json"
+      },
+      {
+        "domain": "Nacre-7",
+        "label": "VFX",
+        "unit": "effets animés",
+        "before": 4,
+        "after": 4,
+        "total": 4,
+        "delta": 0,
+        "beforePercent": 100,
+        "percent": 100,
+        "deltaPoints": 0,
+        "remaining": 0,
+        "partial": 0,
+        "open": 0,
+        "scope": "Ligne d’eau, écoulement, gouttes du filet et cercles au sol du laboratoire. Périmètre conservé depuis PASS19.",
+        "source": "docs/development/BIBLES_CONTINUATION_PASS20_20261214.json"
+      },
+      {
+        "domain": "Nacre-7",
+        "label": "SFX",
+        "unit": "signaux sonores",
+        "before": 12,
+        "after": 12,
+        "total": 12,
+        "delta": 0,
+        "beforePercent": 100,
+        "percent": 100,
+        "deltaPoints": 0,
+        "remaining": 0,
+        "partial": 0,
+        "open": 0,
+        "scope": "Douze WAV existants reliés aux bassins et au phare de Nacre-7. Aucun nouvel enregistrement. Périmètre conservé depuis PASS19.",
+        "source": "docs/development/BIBLES_CONTINUATION_PASS20_20261214.json"
+      },
+      {
+        "domain": "Covenant",
+        "label": "Gameplay · guidage des relevés",
+        "unit": "points",
+        "before": 19,
+        "after": 19,
+        "total": 19,
+        "delta": 0,
+        "beforePercent": 100,
+        "percent": 100,
+        "deltaPoints": 0,
+        "remaining": 0,
+        "partial": 0,
+        "open": 0,
+        "scope": "Guidage facultatif depuis le carnet dans 17 salles, dont les trois points de l’aqueduc. Périmètre conservé depuis PASS19.",
+        "source": "docs/development/BIBLES_CONTINUATION_PASS20_20261214.json"
+      },
+      {
+        "domain": "Covenant",
+        "label": "HUD · état du relevé",
+        "unit": "états",
+        "before": 4,
+        "after": 4,
+        "total": 4,
+        "delta": 0,
+        "beforePercent": 100,
+        "percent": 100,
+        "deltaPoints": 0,
+        "remaining": 0,
+        "partial": 0,
+        "open": 0,
+        "scope": "Direction, à portée, mesure avec durée restante et fin de lecture. Périmètre conservé depuis PASS19.",
+        "source": "docs/development/BIBLES_CONTINUATION_PASS20_20261214.json"
+      },
+      {
+        "domain": "Covenant",
+        "label": "Menu · jauges du carnet",
+        "unit": "jauges",
+        "before": 3,
+        "after": 3,
+        "total": 3,
+        "delta": 0,
+        "beforePercent": 100,
+        "percent": 100,
+        "deltaPoints": 0,
+        "remaining": 0,
+        "partial": 0,
+        "open": 0,
+        "scope": "Lieux visités, relevés et échanges. Les compteurs textuels de collecte existaient déjà. Périmètre conservé depuis PASS19.",
+        "source": "docs/development/BIBLES_CONTINUATION_PASS20_20261214.json"
+      },
+      {
+        "domain": "Covenant",
+        "label": "VFX · lecture de terrain",
+        "unit": "effets",
+        "before": 2,
+        "after": 2,
+        "total": 2,
+        "delta": 0,
+        "beforePercent": 100,
+        "percent": 100,
+        "deltaPoints": 0,
+        "remaining": 0,
+        "partial": 0,
+        "open": 0,
+        "scope": "Balayage à la mesure et onde de confirmation. Les deux sont désactivés en mode réduit. Périmètre conservé depuis PASS19.",
+        "source": "docs/development/BIBLES_CONTINUATION_PASS20_20261214.json"
+      },
+      {
+        "domain": "Covenant",
+        "label": "SFX · lecture de terrain",
+        "unit": "signaux",
+        "before": 5,
+        "after": 5,
+        "total": 5,
+        "delta": 0,
+        "beforePercent": 100,
+        "percent": 100,
+        "deltaPoints": 0,
+        "remaining": 0,
+        "partial": 0,
+        "open": 0,
+        "scope": "Proximité du point épinglé, début, moitié, interruption et validation. Mixeur et réglages du jeu. Périmètre conservé depuis PASS19.",
+        "source": "docs/development/BIBLES_CONTINUATION_PASS20_20261214.json"
+      },
+      {
+        "domain": "Fleuve de la douleur",
+        "label": "Guidage local des objectifs",
+        "unit": "objectifs",
+        "before": 49,
+        "after": 49,
+        "total": 49,
+        "delta": 0,
+        "beforePercent": 100,
+        "percent": 100,
+        "deltaPoints": 0,
+        "remaining": 0,
+        "partial": 0,
+        "open": 0,
+        "scope": "Flèche et trajet au sol vers les objectifs des 16 chapitres dans les deux modes de déplacement. Périmètre conservé depuis PASS19.",
+        "source": "docs/development/BIBLES_CONTINUATION_PASS20_20261214.json"
+      },
+      {
+        "domain": "Fleuve de la douleur",
+        "label": "Guidage des détours",
+        "unit": "étapes",
+        "before": 18,
+        "after": 18,
+        "total": 18,
+        "delta": 0,
+        "beforePercent": 100,
+        "percent": 100,
+        "deltaPoints": 0,
+        "remaining": 0,
+        "partial": 0,
+        "open": 0,
+        "scope": "Trois étapes par détour suivi, pour les six détours et les personnages admissibles. Périmètre conservé depuis PASS19.",
+        "source": "docs/development/BIBLES_CONTINUATION_PASS20_20261214.json"
+      },
+      {
+        "domain": "Fleuve de la douleur",
+        "label": "Retour aux repères",
+        "unit": "repères",
+        "before": 12,
+        "after": 12,
+        "total": 12,
+        "delta": 0,
+        "beforePercent": 100,
+        "percent": 100,
+        "deltaPoints": 0,
+        "remaining": 0,
+        "partial": 0,
+        "open": 0,
+        "scope": "Nombre de repères de repli mémorisés pouvant servir de destination au guide par sauvegarde. Périmètre conservé depuis PASS19.",
+        "source": "docs/development/BIBLES_CONTINUATION_PASS20_20261214.json"
+      },
+      {
+        "domain": "Fleuve de la douleur",
+        "label": "Commandes tactiles de terrain",
+        "unit": "actions",
+        "before": 4,
+        "after": 4,
+        "total": 4,
+        "delta": 0,
+        "beforePercent": 100,
+        "percent": 100,
+        "deltaPoints": 0,
+        "remaining": 0,
+        "partial": 0,
+        "open": 0,
+        "scope": "Accès directs au jeu tactile pour courir, allumer la lampe, allumer les phares et poser un repère. Le frein existait déjà. Périmètre conservé depuis PASS19.",
+        "source": "docs/development/BIBLES_CONTINUATION_PASS20_20261214.json"
+      },
+      {
+        "domain": "Escouade",
+        "label": "Sprites · pièces articulées",
+        "unit": "pièces",
+        "before": 64,
+        "after": 64,
+        "total": 64,
+        "delta": 0,
+        "beforePercent": 100,
+        "percent": 100,
+        "deltaPoints": 0,
+        "remaining": 0,
+        "partial": 0,
+        "open": 0,
+        "scope": "Quatre emplacements Q-M5 par coéquipier, pour les 16 membres du groupe. Périmètre conservé depuis PASS19.",
+        "source": "docs/development/BIBLES_CONTINUATION_PASS20_20261214.json"
+      },
+      {
+        "domain": "Tenues",
+        "label": "Modèles historiques",
+        "unit": "modèles",
+        "before": 27,
+        "after": 27,
+        "total": 31,
+        "delta": 0,
+        "beforePercent": 87.1,
+        "percent": 87.1,
+        "deltaPoints": 0,
+        "remaining": 4,
+        "partial": 0,
+        "open": 4,
+        "scope": "Modèles historiques uniquement. Les variantes du comparateur restent séparées. À vérifier pour David 8, Walter, Specialist et le technicien de Dark Descent.",
+        "source": "docs/development/PLAYER_ENSEMBLES_PASS20_20261214.json"
+      },
+      {
+        "domain": "Alien Earth",
+        "label": "Tenues avec au moins un cycle PNG",
+        "unit": "tenues",
+        "before": 26,
+        "after": 26,
+        "total": 26,
+        "delta": 0,
+        "beforePercent": 100,
+        "percent": 100,
+        "deltaPoints": 0,
+        "remaining": 0,
+        "partial": 0,
+        "open": 0,
+        "scope": "Une tenue compte une fois, même avec plusieurs poses ou apparitions. Les portraits seuls comptent ici.",
+        "source": "docs/development/alien-earth-v12/PASS21_20261214.json"
+      },
+      {
+        "domain": "Alien Earth",
+        "label": "Animation sur le terrain",
+        "unit": "tenues",
+        "before": 26,
+        "after": 26,
+        "total": 26,
+        "delta": 0,
+        "beforePercent": 100,
+        "percent": 100,
+        "deltaPoints": 0,
+        "remaining": 0,
+        "partial": 0,
+        "open": 0,
+        "scope": "Un cycle par tenue en relais. La marche en campagne est détaillée dans les contrôles en jeu.",
+        "source": "docs/development/alien-earth-v12/PASS22_20261214.json"
+      },
+      {
+        "domain": "Alien Earth",
+        "label": "Portraits animés au terminal",
+        "unit": "portraits",
+        "before": 20,
+        "after": 20,
+        "total": 20,
+        "delta": 0,
+        "beforePercent": 100,
+        "percent": 100,
+        "deltaPoints": 0,
+        "remaining": 0,
+        "partial": 0,
+        "open": 0,
+        "scope": "Portraits avec gestes sur les vingt bornes. Les déplacements en salle ont leur propre compteur.",
+        "source": "docs/development/alien-earth-v12/PASS21_20261214.json"
+      },
+      {
+        "domain": "Fleuve de la douleur",
+        "label": "Fiches avec PNG dédié",
+        "unit": "fiches",
+        "before": 268,
+        "after": 268,
+        "total": 279,
+        "delta": 0,
+        "beforePercent": 96.1,
+        "percent": 96.1,
+        "deltaPoints": 0,
+        "remaining": 11,
+        "partial": 0,
+        "open": 11,
+        "scope": "Illustrations dédiées, toutes catégories de la bible du Fleuve confondues.",
+        "source": "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json"
+      },
+      {
+        "domain": "Covenant",
+        "label": "Décors des salles",
+        "unit": "lieux",
+        "before": 57,
+        "after": 57,
+        "total": 57,
+        "delta": 0,
+        "beforePercent": 100,
+        "percent": 100,
+        "deltaPoints": 0,
+        "remaining": 0,
+        "partial": 0,
+        "open": 0,
+        "scope": "Présence d’une illustration par lieu au dernier recensement. La fidélité reste à examiner. Périmètre conservé depuis PASS19.",
+        "source": "docs/development/BIBLES_CONTINUATION_PASS20_20261214.json"
+      },
+      {
+        "domain": "La Mer des Chagrins",
+        "label": "Ensemble du registre",
+        "unit": "travaux",
+        "before": 520,
+        "after": 520,
+        "total": 576,
+        "delta": 0,
+        "beforePercent": 90.3,
+        "percent": 90.3,
+        "deltaPoints": 0,
+        "remaining": 56,
+        "partial": 14,
+        "open": 42,
+        "scope": "Dans ce périmètre, 14 travaux partiels et 42 ouverts sur les deux éditions.",
+        "source": "docs/mer-des-chagrins-20261126/BIBLE_COMPLETION_20261126.json"
+      },
+      {
+        "domain": "La Mer des Chagrins",
+        "label": "Références",
+        "unit": "travaux",
+        "before": 181,
+        "after": 181,
+        "total": 204,
+        "delta": 0,
+        "beforePercent": 88.7,
+        "percent": 88.7,
+        "deltaPoints": 0,
+        "remaining": 23,
+        "partial": 6,
+        "open": 17,
+        "scope": "Dans ce périmètre, 6 travaux partiels et 17 ouverts sur les deux éditions.",
+        "source": "docs/mer-des-chagrins-20261126/BIBLE_COMPLETION_20261126.json"
+      },
+      {
+        "domain": "La Mer des Chagrins",
+        "label": "Animation",
+        "unit": "travaux",
+        "before": 33,
+        "after": 33,
+        "total": 50,
+        "delta": 0,
+        "beforePercent": 66,
+        "percent": 66,
+        "deltaPoints": 0,
+        "remaining": 17,
+        "partial": 5,
+        "open": 12,
+        "scope": "Dans ce périmètre, 5 travaux partiels et 12 ouverts sur les deux éditions.",
+        "source": "docs/mer-des-chagrins-20261126/BIBLE_COMPLETION_20261126.json"
+      },
+      {
+        "domain": "La Mer des Chagrins",
+        "label": "Visuels",
+        "unit": "travaux",
+        "before": 191,
+        "after": 191,
+        "total": 199,
+        "delta": 0,
+        "beforePercent": 96,
+        "percent": 96,
+        "deltaPoints": 0,
+        "remaining": 8,
+        "partial": 1,
+        "open": 7,
+        "scope": "Dans ce périmètre, 1 travaux partiels et 7 ouverts sur les deux éditions.",
+        "source": "docs/mer-des-chagrins-20261126/BIBLE_COMPLETION_20261126.json"
+      },
+      {
+        "domain": "La Mer des Chagrins",
+        "label": "Intégration",
+        "unit": "travaux",
+        "before": 10,
+        "after": 10,
+        "total": 15,
+        "delta": 0,
+        "beforePercent": 66.7,
+        "percent": 66.7,
+        "deltaPoints": 0,
+        "remaining": 5,
+        "partial": 1,
+        "open": 4,
+        "scope": "Dans ce périmètre, 1 travaux partiels et 4 ouverts sur les deux éditions.",
+        "source": "docs/mer-des-chagrins-20261126/BIBLE_COMPLETION_20261126.json"
+      },
+      {
+        "domain": "La Mer des Chagrins",
+        "label": "Conception",
+        "unit": "travaux",
+        "before": 12,
+        "after": 12,
+        "total": 12,
+        "delta": 0,
+        "beforePercent": 100,
+        "percent": 100,
+        "deltaPoints": 0,
+        "remaining": 0,
+        "partial": 0,
+        "open": 0,
+        "scope": "Dans ce périmètre, 0 travaux partiels et 0 ouverts sur les deux éditions.",
+        "source": "docs/mer-des-chagrins-20261126/BIBLE_COMPLETION_20261126.json"
+      },
+      {
+        "domain": "La Mer des Chagrins",
+        "label": "Récit",
+        "unit": "travaux",
+        "before": 2,
+        "after": 2,
+        "total": 5,
+        "delta": 0,
+        "beforePercent": 40,
+        "percent": 40,
+        "deltaPoints": 0,
+        "remaining": 3,
+        "partial": 1,
+        "open": 2,
+        "scope": "Dans ce périmètre, 1 travaux partiels et 2 ouverts sur les deux éditions.",
+        "source": "docs/mer-des-chagrins-20261126/BIBLE_COMPLETION_20261126.json"
+      },
+      {
+        "domain": "La Mer des Chagrins",
+        "label": "Continuité",
+        "unit": "travaux",
+        "before": 7,
+        "after": 7,
+        "total": 7,
+        "delta": 0,
+        "beforePercent": 100,
+        "percent": 100,
+        "deltaPoints": 0,
+        "remaining": 0,
+        "partial": 0,
+        "open": 0,
+        "scope": "Dans ce périmètre, 0 travaux partiels et 0 ouverts sur les deux éditions.",
+        "source": "docs/mer-des-chagrins-20261126/BIBLE_COMPLETION_20261126.json"
+      },
+      {
+        "domain": "La Mer des Chagrins",
+        "label": "Vérification",
+        "unit": "travaux",
+        "before": 84,
+        "after": 84,
+        "total": 84,
+        "delta": 0,
+        "beforePercent": 100,
+        "percent": 100,
+        "deltaPoints": 0,
+        "remaining": 0,
+        "partial": 0,
+        "open": 0,
+        "scope": "Dans ce périmètre, 0 travaux partiels et 0 ouverts sur les deux éditions.",
+        "source": "docs/mer-des-chagrins-20261126/BIBLE_COMPLETION_20261126.json"
+      }
+    ],
+    "campaignCoverage": {
+      "domain": "Alien Earth",
+      "label": "Campagne principale uniquement",
+      "unit": "tenues",
+      "before": 26,
+      "after": 26,
+      "total": 26,
+      "delta": 0,
+      "beforePercent": 100,
+      "percent": 100,
+      "deltaPoints": 0,
+      "remaining": 0,
+      "partial": 0,
+      "open": 0,
+      "scope": "25 tenues portées sur place et 1 en transmission animée en salle. Les portraits et les relais facultatifs sont exclus.",
+      "source": "docs/development/alien-earth-v12/PASS22_20261214.json"
+    },
+    "campaignDetails": {
+      "physical": 25,
+      "walk": 26,
+      "companion": 18,
+      "player": 1,
+      "transmission": 1
+    },
+    "seaTransitions": [],
+    "trials": {
+      "source": "docs/forge/xeno-trials/backlog-v250.json",
+      "total": 66,
+      "counts": {
+        "enCours": 56,
+        "bloqué": 5,
+        "quasiFini": 1,
+        "nonCommencé": 4
+      }
+    },
+    "history": {
+      "source": "docs/development/BIBLES_CONTINUATION_PASS21_20261214.json",
+      "records": 4350,
+      "counts": {
+        "Archives Trials": {
+          "Bloqué": 982,
+          "En cours": 1,
+          "Partiel": 11,
+          "À produire": 110
+        },
+        "Covenant": {
+          "Bloqué": 2,
+          "Non commencé": 3,
+          "Partiel": 20,
+          "Refusé": 2,
+          "À documenter": 419,
+          "À produire": 5,
+          "À préciser": 3,
+          "À vérifier": 150
+        },
+        "Covenant · placements": {
+          "Bloqué": 1,
+          "Partiel": 21,
+          "À documenter": 492,
+          "À vérifier": 109
+        },
+        "Covenant · seuils": {
+          "À tester": 134
+        },
+        "Recettes": {
+          "À tester": 71
+        },
+        "Tantalus": {
+          "Différé": 3,
+          "En cours": 1,
+          "En quarantaine": 19,
+          "Non commencé": 280,
+          "Partiel": 318,
+          "Refusé": 4,
+          "Suspendu": 1,
+          "À documenter": 89,
+          "À produire": 2,
+          "À préciser": 31,
+          "À retrouver": 134,
+          "À tester": 288,
+          "À vérifier": 237
+        },
+        "The Pit": {
+          "Partiel": 13,
+          "À documenter": 12,
+          "À produire": 144,
+          "À vérifier": 238
+        }
+      }
+    },
+    "inventory": {
+      "beforeCampaignScenes": 56,
+      "newCampaignScenes": 0,
+      "campaignScenes": 56,
+      "riverSprites": 190,
+      "tracks": 31,
+      "fieldRooms": 25,
+      "earthPngs": 197
+    },
+    "fidelity": "Les pourcentages portent sur les fonctions et les ressources. Aucune certification artistique 1:1.",
+    "campaignWalkCoverage": {
+      "domain": "Alien Earth",
+      "label": "Marche en campagne",
+      "unit": "tenues",
+      "before": 22,
+      "after": 26,
+      "total": 26,
+      "delta": 4,
+      "beforePercent": 84.6,
+      "percent": 100,
+      "deltaPoints": 15.4,
+      "remaining": 0,
+      "partial": 0,
+      "open": 0,
+      "scope": "Après les dialogues en R01, R04, R21 et R31. Les 26 tenues incluent les 25 présences physiques et la projection de Yutani.",
+      "source": "docs/development/alien-earth-v12/PASS22_20261214.json"
+    },
+    "portraitCoverage": {
+      "domain": "La Mer des Chagrins",
+      "label": "Cadrage en portrait",
+      "unit": "vues",
+      "before": 1,
+      "after": 5,
+      "total": 5,
+      "delta": 4,
+      "beforePercent": 20,
+      "percent": 100,
+      "deltaPoints": 80,
+      "remaining": 0,
+      "partial": 0,
+      "open": 0,
+      "scope": "Créature entièrement visible à 390 × 844 en mode hybride. À 844 × 390, 5 des cinq vues montrent aussi la créature en entier.",
+      "source": "docs/mer-des-chagrins-20261126/PASS22_20261214.json"
+    },
+    "audioCoverage": {
+      "domain": "Tantalus",
+      "label": "Parcours de Maksim",
+      "unit": "contrôles",
+      "before": 11,
+      "after": 12,
+      "total": 12,
+      "delta": 1,
+      "beforePercent": 91.7,
+      "percent": 100,
+      "deltaPoints": 8.3,
+      "remaining": 0,
+      "partial": 0,
+      "open": 0,
+      "scope": "Musique à 45 %. Le parcours vérifie la sortie du hub, le déplacement, le portrait et les requêtes du navigateur.",
+      "source": "docs/development/AUDIO_PASS22_20261214.json"
+    }
+  },
+  "sourceChecks": {
+    "captures": [
+      {
+        "file": "captures/sylvia.png",
+        "capture": "sylvia-walk.png",
+        "sha256": "ff120c3abeefd3f0ead48c9d19b04a45d8c2fe947d47261e6252edabdc3c33d6",
+        "width": 1366,
+        "height": 768,
+        "source": "docs/development/alien-earth-v12/PASS22_20261214.json",
+        "context": "R01 • Dame Sylvia"
+      },
+      {
+        "file": "captures/curly-neverland.png",
+        "capture": "curly-neverland-walk.png",
+        "sha256": "4ea725d15cec1fe4d58fce6b1f3120f2cb4ca8361a4686a23583422d0517b4cc",
+        "width": 1366,
+        "height": 768,
+        "source": "docs/development/alien-earth-v12/PASS22_20261214.json",
+        "context": "R21 • Curly"
+      },
+      {
+        "file": "captures/before.png",
+        "capture": "390-HYBRID-queen-alert.png",
+        "sha256": "a04cac7441150c1fcb5de36182e9ec1a99ecb44d0195afba64356dbd1e99f268",
+        "width": 390,
+        "height": 844,
+        "source": "docs/mer-des-chagrins-20261126/PASS22_20261214.json",
+        "context": "Avant • reine en alerte"
+      },
+      {
+        "file": "captures/after.png",
+        "capture": "390-HYBRID-queen-alert.png",
+        "sha256": "32af8b20a6e66b66c8e4dfbb47be842f53896418e61d42eb3a9d5cc3916c1e31",
+        "width": 390,
+        "height": 844,
+        "source": "docs/mer-des-chagrins-20261126/PASS22_20261214.json",
+        "context": "Après • reine en alerte"
+      }
+    ],
+    "previousV198Archive": {
+      "file": "Suivi-PASS21.zip",
+      "folder": "V198/",
+      "sha256": "4f2e8593c23554edc0944e7654dd352fe4b9066550bdb0d52eb53b2ee14c7311"
+    },
+    "previousV198Observations": [
+      {
+        "id": "QA198-CI24-001",
+        "method": "Moteur",
+        "observation": "Leila attend encore 5,52 s que Jun quitte le couloir. La réservation du seuil est levée. Le passage du joueur reste à tester.",
+        "file": "v198-doors/summary.json",
+        "sha256": "9d28f6b48fbfd79e15db0d511ae17daf8bfe0b10b2d559d7e459ff02aa0ac4fa"
+      },
+      {
+        "id": "QA198-CI24-002",
+        "method": "Moteur et pilote Python",
+        "observation": "Quatre essais aux cadences simulées de 30 et 60 images par seconde. Avec l’attente de la pause au sol, la prise conserve son identifiant jusqu’à la sortie.",
+        "file": "v198-sequence/log.json",
+        "sha256": "51e827db88eee9e01d3118845d30256011629c5285db9922d3caf1edaf98e6e1"
+      },
+      {
+        "id": "QA198-CI24-003",
+        "method": "Moteur",
+        "observation": "ECHO reste unique lors des 4 821 contrôles. Retour après reprise et libération du passage. Joueur simulé.",
+        "file": "v198-route/report.json",
+        "sha256": "e45f5a1e79f49ba4ec941be73e034bbefceaf112569c378a73c133a991c80b13"
+      },
+      {
+        "id": "QA198-CI24-004",
+        "method": "Moteur",
+        "observation": "1 893 contrôles à 60 Hz. Inez franchit la position 1 830 puis rejoint la cabine. Trajet initial reconstitué.",
+        "file": "v198-route/report.json",
+        "sha256": "e45f5a1e79f49ba4ec941be73e034bbefceaf112569c378a73c133a991c80b13"
+      },
+      {
+        "id": "QA198-CI25-001",
+        "method": "Moteur",
+        "observation": "Après reprise en cours de fermeture, le déplacement et le compteur restent cohérents. Un passage est compté une fois la porte fermée.",
+        "file": "v198-doors/summary.json",
+        "sha256": "9d28f6b48fbfd79e15db0d511ae17daf8bfe0b10b2d559d7e459ff02aa0ac4fa"
+      },
+      {
+        "id": "QA198-CI26-001",
+        "method": "Moteur",
+        "observation": "Idris effectue deux passages et deux arrivées. Le trajet se termine au point de départ.",
+        "file": "v198-doors/summary.json",
+        "sha256": "9d28f6b48fbfd79e15db0d511ae17daf8bfe0b10b2d559d7e459ff02aa0ac4fa"
+      },
+      {
+        "id": "QA198-CI26-002",
+        "method": "Chromium",
+        "observation": "16 contrôles sur partie importée. Les éléments du décor restent fixes en mode de mouvement réduit.",
+        "file": "CI26-002-01/report.json",
+        "sha256": "903187cb9f0b3469f36c7523d56af12cc55bdf451e0b31cd5be8556e9e7ffa6a"
+      },
+      {
+        "id": "QA198-CI26-003",
+        "method": "Chromium",
+        "observation": "Cadrage et masque vérifiés. Sur deux essais avec musique, le contrôle des requêtes échoue. Les 12 contrôles passent avec le volume musical à zéro.",
+        "file": "historical/media-diagnostic.json",
+        "sha256": "4eec62d8fd8c73f50ba1da5e7a53019e0a3aa0c527d1150713ca96d6a97c8f59"
+      },
+      {
+        "id": "QA198-CI26-004",
+        "method": "Moteur et pilote Python",
+        "observation": "Quatre essais à 30 et 60 images par seconde simulées. La résistance et la sortie correspondent à la même prise après reprise.",
+        "file": "v198-sequence/log.json",
+        "sha256": "51e827db88eee9e01d3118845d30256011629c5285db9922d3caf1edaf98e6e1"
+      }
+    ],
+    "additionalChecks": [
+      "docs/development/alien-earth-v12/PASS22_20261214.json",
+      "docs/mer-des-chagrins-20261126/PASS22_20261214.json",
+      "docs/development/AUDIO_PASS22_20261214.json"
+    ],
+    "covenant": {
+      "node": 3,
+      "previous": 23,
+      "layouts": 32,
+      "sizes": [
+        [
+          320,
+          640
+        ],
+        [
+          360,
+          760
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          480,
+          800
+        ],
+        [
+          481,
+          768
+        ],
+        [
+          520,
+          760
+        ],
+        [
+          521,
+          760
+        ],
+        [
+          568,
+          320
+        ],
+        [
+          650,
+          740
+        ],
+        [
+          651,
+          740
+        ],
+        [
+          680,
+          720
+        ],
+        [
+          681,
+          720
+        ],
+        [
+          800,
+          640
+        ],
+        [
+          801,
+          640
+        ],
+        [
+          844,
+          390
+        ],
+        [
+          1366,
+          768
+        ]
+      ],
+      "menus": 12,
+      "jumps": [
+        320,
+        844,
+        1366
+      ],
+      "browser": "154.0.8037.57",
+      "method": "Ouverture du souvenir et nouvelle partie depuis le menu, sans déplacement forcé. Contrôle des icônes, des zones cliquables, des libellés de proximité et du retour au sol."
+    },
+    "previousCampaignChecks": 83,
+    "scope": "Les reçus détaillent les contrôles, les préparations et les limites des essais en jeu."
+  },
+  "newOriginalPngs": [],
+  "reusedPngs": [],
+  "additionalArtUses": [
+    {
+      "domain": "Alien Earth",
+      "label": "R01 • Dame Sylvia",
+      "id": "sylvia-relay",
+      "source": "modules/alien-earth/v12/assets/raster-v12/sylvia-relay.png",
+      "evidence": "modules/alien-earth/v12/src/alien-earth-guides-pass21.js",
+      "width": 1536,
+      "height": 1024,
+      "alpha": "Oui",
+      "bytes": 1881795,
+      "sha256": "3d9d5f571ccaa01f5b275a1971d65497329700a53724264a1ebad6d3288de71d",
+      "status": "Marche en campagne",
+      "cert": "À valider",
+      "reference": "modules/alien-earth/v12/assets/raster-v12/sylvia-idle.png",
+      "original": "Non",
+      "room": "R01",
+      "costume": "sylvia",
+      "frames": 8
+    },
+    {
+      "domain": "Alien Earth",
+      "label": "R04 • Arthur Sylvia",
+      "id": "arthur-relay",
+      "source": "modules/alien-earth/v12/assets/raster-v12/arthur-relay.png",
+      "evidence": "modules/alien-earth/v12/src/alien-earth-guides-pass21.js",
+      "width": 1536,
+      "height": 1024,
+      "alpha": "Oui",
+      "bytes": 1917005,
+      "sha256": "fe0de20a4caac19b99d4beafb04837df76edb709e1c469033e49e7635eb8a5e5",
+      "status": "Marche en campagne",
+      "cert": "À valider",
+      "reference": "modules/alien-earth/v12/assets/raster-v12/arthur-idle.png",
+      "original": "Non",
+      "room": "R04",
+      "costume": "arthur",
+      "frames": 8
+    },
+    {
+      "domain": "Alien Earth",
+      "label": "R21 • Curly à Neverland",
+      "id": "curly-neverland-relay",
+      "source": "modules/alien-earth/v12/assets/raster-v12/curly-neverland-relay.png",
+      "evidence": "modules/alien-earth/v12/src/alien-earth-guides-pass21.js",
+      "width": 1536,
+      "height": 1024,
+      "alpha": "Oui",
+      "bytes": 1882256,
+      "sha256": "289789890c33a9ae871862cd1b04f5220837fd86a98313ad856872db6fd35fbf",
+      "status": "Marche en campagne",
+      "cert": "À valider",
+      "reference": "modules/alien-earth/v12/assets/raster-v12/curly-neverland-idle.png",
+      "original": "Non",
+      "room": "R21",
+      "costume": "curly-neverland",
+      "frames": 8
+    },
+    {
+      "domain": "Alien Earth",
+      "label": "R31 • Boy Kavalier",
+      "id": "boy-relay",
+      "source": "modules/alien-earth/v12/assets/raster-v12/boy-relay.png",
+      "evidence": "modules/alien-earth/v12/src/alien-earth-guides-pass21.js",
+      "width": 1536,
+      "height": 1024,
+      "alpha": "Oui",
+      "bytes": 2095411,
+      "sha256": "306c53210ffeda7755940a7aa2f49264077e01a6273414c7b891f09e5bf8ad15",
+      "status": "Marche en campagne",
+      "cert": "À valider",
+      "reference": "modules/alien-earth/v12/assets/raster-v12/boy-idle.png",
+      "original": "Non",
+      "room": "R31",
+      "costume": "boy",
+      "frames": 8
+    }
+  ]
+}

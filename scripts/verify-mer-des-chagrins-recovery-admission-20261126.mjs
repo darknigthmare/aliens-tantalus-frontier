@@ -4367,6 +4367,48 @@ const merVisualRuntimePass21 = Object.freeze({
   ]
 });
 
+const merVisualRuntimePass22 = Object.freeze({
+  "baseline": "780e8df9415522a14d7917710eb7aa5dcf9be6f0",
+  "previousRuntimeSha256": "d69f32eb9f008c2f0055da4e2288e8715904bcc792e78d145cb7d1a3d6ea07e7",
+  "currentRuntimeSha256": "ef18367fccfc5c8e1c6eaa1194cbfae8bd3542b0d5b37ddb47d206ecb59a8d32",
+  "previousRevision": "0.10.19",
+  "currentRevision": "0.10.19",
+  "previousFiles": 283,
+  "currentFiles": 283,
+  "changed": [
+    {
+      "path": "dlc/sea-of-sorrows-visual/src/png-renderer.js",
+      "previous": {
+        "path": "dlc/sea-of-sorrows-visual/src/png-renderer.js",
+        "sizeBytes": 76202,
+        "sha256": "10ec8666333fe5f30e1ed2fbce5ea62e5de3c98a2c0bede6690ca833aa72e1cb",
+        "public": true
+      },
+      "current": {
+        "path": "dlc/sea-of-sorrows-visual/src/png-renderer.js",
+        "sizeBytes": 78844,
+        "sha256": "b1daa16b0fbeb12bfdbaf30dcb67a4e2f0eafc276fe1cfafecd99f1d18ad5acf",
+        "public": true
+      },
+      "inverse": [
+        [
+          0,
+          31235
+        ],
+        [
+          33851,
+          33881
+        ],
+        [
+          33907,
+          78844
+        ]
+      ]
+    }
+  ],
+  "added": []
+});
+
 async function previousVisualEdition(runtimeBytes, receipt, kinds, restoredText, folder = 'terrain') {
   assert.equal(sha(runtimeBytes), receipt.currentRuntimeSha256);
   const runtime = JSON.parse(runtimeBytes);
@@ -4417,7 +4459,8 @@ test('the independent recovery pin preserves every source path and excludes all 
   // The immutable recovery archive and the successive visual editions have independent receipts.
   const runtime = await readFile(new URL('../dlc/sea-of-sorrows-visual/RUNTIME_MANIFEST.json', import.meta.url));
   const restoredText = new Map();
-  const pass20 = await previousVisualEdition(runtime, merVisualRuntimePass21,
+  const pass21 = await previousVisualEdition(runtime, merVisualRuntimePass22, [], restoredText);
+  const pass20 = await previousVisualEdition(pass21, merVisualRuntimePass21,
     ['corpses/adult', 'corpses/queen', 'creatures/adult-step-1', 'creatures/adult', 'creatures/queen-step-1', 'creatures/queen-step-2', 'effects/acid-fade', 'effects/acid-rise', 'effects/spark-fade', 'effects/spark-rise'], restoredText, '');
   const pass19 = await previousVisualEdition(pass20, merVisualRuntimePass20,
     ['characters/dave-archive-1', 'characters/dave-archive-2', 'characters/manning-archive-1', 'characters/manning-archive-2', 'characters/muller-archive-1', 'characters/muller-archive-2', 'characters/pritchett-archive-1', 'characters/pritchett-archive-2', 'characters/silas-archive-1', 'characters/silas-archive-2'], restoredText, '');
@@ -4444,7 +4487,7 @@ test('the independent recovery pin preserves every source path and excludes all 
   const pass8 = await previousVisualEdition(pass9, merVisualRuntimePass9,
     ['decon', 'power', 'relay', 'workshop'], restoredText);
   const pass7 = await previousVisualEdition(pass8, merVisualRuntimePass8, ['medical', 'office'], restoredText);
-  for (const [bytes, version, count] of [[runtime, '0.10.19', 283], [pass20, '0.10.18', 273], [pass19, '0.10.17', 263], [pass18, '0.10.16', 256], [pass17, '0.10.15', 246], [pass16, '0.10.14', 238], [pass15, '0.10.13', 230], [pass14, '0.10.12', 219], [pass13, '0.10.11', 213], [pass12, '0.10.10', 200], [pass11, '0.10.9', 190], [pass10, '0.10.8', 184], [pass9, '0.10.7', 178], [pass8, '0.10.6', 174], [pass7, '0.10.5', 172]]) {
+  for (const [bytes, version, count] of [[runtime, '0.10.19', 283], [pass21, '0.10.19', 283], [pass20, '0.10.18', 273], [pass19, '0.10.17', 263], [pass18, '0.10.16', 256], [pass17, '0.10.15', 246], [pass16, '0.10.14', 238], [pass15, '0.10.13', 230], [pass14, '0.10.12', 219], [pass13, '0.10.11', 213], [pass12, '0.10.10', 200], [pass11, '0.10.9', 190], [pass10, '0.10.8', 184], [pass9, '0.10.7', 178], [pass8, '0.10.6', 174], [pass7, '0.10.5', 172]]) {
     const { revision, files } = JSON.parse(bytes);
     assert.equal(revision, version);
     assert.equal(files.length, count);

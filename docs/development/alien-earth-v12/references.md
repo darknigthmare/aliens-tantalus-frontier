@@ -1,5 +1,18 @@
 # Références visuelles — Alien: Earth V12
 
+## PASS22 — Marche après une réponse
+
+La [fiche de contrôle](PASS22_20261214.json) donne les empreintes SHA-256 des quatre planches déjà présentes dans la révision `780e8df9415522a14d7917710eb7aa5dcf9be6f0`. Les personnages reprennent leur tenue de dialogue et les deux profils des planches de relais. Le jeu réutilise les découpes existantes et conserve les pixels des PNG.
+
+| Salle | Personnage | Planche du jeu |
+| --- | --- | --- |
+| R01 | Dame Sylvia | [sylvia-relay](../../../modules/alien-earth/v12/assets/raster-v12/sylvia-relay.png) |
+| R04 | Arthur Sylvia | [arthur-relay](../../../modules/alien-earth/v12/assets/raster-v12/arthur-relay.png) |
+| R21 | Curly | [curly-neverland-relay](../../../modules/alien-earth/v12/assets/raster-v12/curly-neverland-relay.png) |
+| R31 | Boy Kavalier | [boy-relay](../../../modules/alien-earth/v12/assets/raster-v12/boy-relay.png) |
+
+Les trajets et pauses sont des choix de mise en scène pour rendre lisible la fin des échanges. La correspondance des fichiers avec ceux du dépôt est vérifiable. Une comparaison visuelle plan par plan avec la série reste à effectuer.
+
 ## PASS21 — Campagne et intervention à distance
 
 Les vingt planches de marche proviennent du dépôt à la révision `25b81eaf4da00b0fff03393de9a89b6f087933e2`. La sélection des images repose sur la tenue et la distance parcourue. Le moteur applique le voile de transmission à Yutani à l’affichage. Les fichiers et le registre de génération de PASS20 sont intacts.

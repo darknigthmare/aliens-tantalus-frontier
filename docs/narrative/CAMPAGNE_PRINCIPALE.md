@@ -5974,3 +5974,13 @@ Le [suivi Excel](../development/TANTALUS_SUIVI_BIBLES_PASS21_20261214.xlsx) et l
 - **Suivi des sources.** Les 36 onglets repris de V197 par le classeur V198 ont les mêmes valeurs. Huit onglets supplémentaires précisent les actions, les recettes et leur contexte. Le suivi distingue les 1 905 tickets, dont 204 priorités P0, et les 77 recettes, dont neuf incidents à rejouer. Ils restent séparés des 4 350 fiches historiques des sept registres.
 
 Les neuf nouveaux PNG et l’image réemployée sont comptés séparément. Les quatre tenues historiques, les six refus antérieurs et la validation artistique 1:1 restent en revue. Deux demandes d’images de l’adulte ont été refusées pendant cette passe.
+
+### 56.45 Marche après les dialogues, cadrage mobile et musique du hub du 2026-12-14 — [PARTIEL] PASS22
+
+Le [suivi Excel](../development/TANTALUS_SUIVI_BIBLES_PASS22_20261214.xlsx) et le [bilan](../development/BIBLES_CONTINUATION_PASS22_20261214.json) gardent les 29 indicateurs de production. Vingt et un atteignent 100 %. Trois contrôles de jeu sont détaillés séparément.
+
+- Dans **Alien Earth**, terminer le dialogue de Dame Sylvia en R01, d’Arthur en R04, de Curly en tenue de Neverland en R21 ou de Boy Kavalier en R31. Chaque interlocuteur fait quelques pas, se tourne puis revient à sa place. [Les quatre parcours](../development/alien-earth-v12/PASS22_20261214.json) utilisent les planches du jeu. La marche en campagne passe de 22 à 26 tenues sur 26, dont la projection de Yutani. Les portraits du terminal et les relais facultatifs ont un suivi distinct.
+- Dans **La Mer des Chagrins**, [le contrôle du cadrage](../mer-des-chagrins-20261126/PASS22_20261214.json) compare les mêmes cinq sauvegardes en mode hybride à 390 × 844. Les cinq créatures tiennent entièrement dans le cadre, contre une auparavant. Les cinq vues restent entières en paysage à 844 × 390. Le registre de production reste à 520 travaux terminés sur 576.
+- Dans **Tantalus**, [le parcours de Maksim](../development/AUDIO_PASS22_20261214.json) avec la musique à 45 % valide les douze contrôles, contre onze auparavant. Le passage du hub au briefing conserve le fondu et évite l’annulation du chargement audio observée dans Chromium. Les statuts historiques du classeur V198 sont préservés.
+
+Le tableau filtrable est produit par `npm run --silent stats:bibles -- --html`. Les versions précédentes restent accessibles par `stats:bibles:pass19`, `stats:bibles:pass20` et `stats:bibles:pass21`. Ces essais ciblés ne certifient ni une partie continue des 70 salles d’Earth ni la fidélité artistique 1:1.

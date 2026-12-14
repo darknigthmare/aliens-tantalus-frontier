@@ -1,5 +1,30 @@
 # Reprise technique et validation — Alien: Earth V12
 
+## Continuation PASS22 — 14 décembre 2026
+
+Le [reçu des marches après dialogue](PASS22_20261214.json) relie chaque trajet à son objectif, sa planche, ses huit poses et sa capture. Les fichiers servis restent au nombre de 234, dont 35 modules JavaScript et les 197 PNG d’origine. L’admission source compte 403 fichiers dans le module.
+
+Dans `alien-earth-guides-pass21.js`, `EARTH_SPEAKER_WALKS_V22` reprend la distribution des dialogues de PASS18. Seule une réponse acceptée lance l’aller-retour. Le champ facultatif `speakerWalkV22` contient la tâche, le sens initial et le temps écoulé. Le chargement V11 recalcule le personnage et sa position depuis la salle et rejette un trajet hors contexte. Les sauvegardes antérieures fonctionnent sans migration.
+
+La planche se charge dès l’ouverture du dialogue. Pendant le trajet, `drawEarthCampaignV21` sélectionne le profil de marche selon la direction et la pose selon la distance parcourue. Le repos reste fixe si le mouvement est réduit ou la planche indisponible. Le personnage n’ajoute ni obstacle ni récompense. Le choix et la progression de la tâche restent acquis après la fin du trajet ou le départ de la salle.
+
+### Vérification reproductible
+
+Depuis la racine du dépôt, lancer la suite Node puis le serveur local.
+
+```sh
+node --test --test-concurrency=1 modules/alien-earth/v12/tests/*.test.mjs
+python -B -m http.server 8762 --bind 127.0.0.1 --directory modules/alien-earth/v12
+```
+
+Dans un autre terminal, avec Playwright et Chromium disponibles, lancer les contrôles ciblés.
+
+```sh
+python -B scripts/qa-earth-walks-pass22-20261214.py http://127.0.0.1:8762 /tmp/earth-walks
+```
+
+Les **1 388 tests Node**, dont 14 nouveaux, ont réussi. Chromium a observé 32 poses distinctes en campagne. Le mode QA place le joueur à proximité de chaque interlocuteur et prépare les chapitres antérieurs. Chaque dialogue est ensuite ouvert par la commande de jeu. La première réponse a été testée en français dans les quatre salles. En R21, la seconde réponse a été choisie en anglais sur écran tactile, avec pause puis reprise après rechargement. En R04, deux essais distincts ont vérifié le mouvement réduit et l’indisponibilité volontaire de la planche. Les captures et le journal `walks-all.json` restent dans le dossier de sortie. Ces essais locaux ne couvrent pas un parcours continu des 70 salles.
+
 ## Continuation PASS21 — 14 décembre 2026
 
 Le paquet de 234 fichiers contient 35 scripts, une feuille de style, une page HTML et 197 PNG de 385 519 493 octets. Les planches proviennent de PASS20.

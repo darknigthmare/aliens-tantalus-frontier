@@ -11,7 +11,7 @@ import { stripPostPasse12Links20261205 } from './post-passe12-recovery-20261205.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
-import { dashboard, metric, seaCoverage } from './completion-pass19.mjs';
+import { dashboard, metric, playChecks, seaCoverage } from './completion-pass19.mjs';
 
 const paths = {
   previous: 'docs/development/BIBLES_CONTINUATION_PASS19_20261214.json',
@@ -154,6 +154,9 @@ export function lines(report) {
   const saldo=(n,unit)=>n+' '+(n===1 ? singular[unit]||unit.replace(/s$/,'') : unit);
   const out=[report.previous+' → '+report.current,report.method,''];
   if (report.summary.reached.length) out.push('Nouveaux 100 %', ...report.summary.reached.map(d=>'  '+d), '');
+  for(const r of playChecks(report)) {
+    out.push(r.domain+' · '+r.label+'  '+r.before+'/'+r.total+' → '+r.after+'/'+r.total+'  '+pct(r.percent), '  '+r.scope,'');
+  }
   const c=report.campaignCoverage;
   out.push('Earth · '+c.label+'  '+c.before+'/'+c.total+' → '+c.after+'/'+c.total+'  '+pct(c.percent)+'  reste '+saldo(c.remaining,c.unit),'');
   for(const r of report.rows) {

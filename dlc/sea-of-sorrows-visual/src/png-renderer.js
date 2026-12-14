@@ -596,7 +596,65 @@
     'home', 'ship', 'armory', 'derelict', 'alien', 'ossuary', 'silica', 'hive', 'stairs', 'queen']);
   // Only the rear plane follows the slower native wall parallax. The existing
   // roof pipes, pillars, signs and entrances are drawn afterward at world speed.
+  const footprint = new Map();
+  for (const group of ['creatures', 'corpses']) {
+    for (const [id, a] of Object.entries(pack[group] || {})) {
+      if (!valid(a)) continue;
+      const [x, , w, h] = a.crop, pivot = a.pivot[0] - x;
+      const radius = Math.max(pivot, w - pivot) * a.worldHeight / h;
+      const key = group + '/' + id.replace(/-step-\d+$/, '');
+      footprint.set(key, Math.max(footprint.get(key) || 0, radius));
+    }
+  }
+  // The largest crop at the front of the room determines a common scale
+  // for the whole portrait stage, including the fallback vector bodies.
+  const widest = 2 * Math.max(0, ...footprint.values()) * (.85 + .33);
+  const nativeResize = R.resize;
+  R.resize = function () {
+    nativeResize.call(this);
+    if (this.W >= this.H) return;
+    const aspect = this.H / this.W;
+    this.W = Math.max(this.W, 800);
+    this.H = this.W * aspect;
+    if (widest) this.unit = Math.min(this.unit, (this.W - 24) / widest);
+  };
+
+  // Bound the camera between the native pan and the first world painting.
+  // Reserve the same footprint for both facings and all poses, even while
+  // textures are loading. The floor, pointer and actors share this camera.
+  function frameEncounter(r) {
+    if (!(r.W < r.H) || !r.game.p || !r.game.rs) return;
+    const g = r.game, player = g.p.x, width = r.W;
+    const margin = 96 * r.unit;
+    let left, right;
+    let nearest = Infinity;
+    function consider(actor, group) {
+      const distance = Math.abs(actor.x - player);
+      if (distance >= nearest || distance > width * .66) return;
+      const kind = morphology(actor.kind);
+      const radius = footprint.get(group + '/' + kind);
+      if (!radius) return;
+      // Ease the constraint out as a body moves beyond half a screen.
+      const depth = group === 'corpses' && kind === 'facehugger' ? 1 : .85 + g.zFor(actor) * .33;
+      const span = radius * r.unit * depth + 10 - Math.max(0, distance - width / 2) * 5;
+      if (span <= 0) return;
+      nearest = distance;
+      left = actor.x - span;
+      right = actor.x + span;
+    }
+    for (const e of g.rs.enemies || []) {
+      if (e.hp > 0 && e.mode !== 'captured' && e.mode !== 'dead') consider(e, 'creatures');
+    }
+    if (!finite(nearest)) for (const e of g.rs.corpses || []) consider(e, 'corpses');
+    if (!finite(nearest)) return;
+    const playerMin = player + margin - width, playerMax = player - margin;
+    const frame = Math.max(right - width, Math.min(left, r.camera));
+    const bounded = Math.max(playerMin, Math.min(playerMax, frame));
+    r.camera = Math.max(0, Math.min(g.room.width - width, bounded));
+  }
+
   R.backdrop = function (t) {
+    frameEncounter(this);
     const { id, kind } = this.game.room;
     this.paintedBackdrop = null;
     const panoramic = panoramas.has(kind);

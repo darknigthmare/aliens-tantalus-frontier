@@ -301,7 +301,14 @@ export function drawEarthRelayV20(c,costume,actor,x,y,scale,reduced=false,escort
   });
 }
 
-// Only the campaign engine supplies guide movement or Morrow's body step.
+// Preload just the local speaker on greeting. Never slide a fallback still
+// across the room if a sheet cannot load or has invalid dimensions.
+export function earthSpeakerWalkReadyV22(costume){
+  const id=costume+'-relay';
+  return Object.hasOwn(EARTH_RELAY_SHEETS_V20,id)&&!!readyEarthRasterV12(id);
+}
+
+// Guides, speaker walks and Morrow all use the same campaign floor anchor.
 // At rest (including reduced motion) retain the supplied still for this role.
 export function drawEarthCampaignV21(c,role,actor,x,y,scale,reduced=false){
   const id=role+'-relay';

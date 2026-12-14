@@ -1,6 +1,25 @@
 # Alien: Earth — bible de contenu et suivi V12
 
-## État courant — PASS21 du 14 décembre 2026
+## État courant — PASS22 du 14 décembre 2026
+
+La marche en campagne passe de **22/26 (84,62 %) à 26/26 (100 %)**. Le décompte inclut 25 tenues sur place et la projection de Yutani en R31. Il couvre une marche vers la gauche et une vers la droite pour chaque tenue. Les actions contextuelles, les transitions et la conformité visuelle à la série restent à vérifier.
+
+**Après une conversation**
+
+Auprès de Dame Sylvia (R01), Arthur (R04), Curly à Neverland (R21) ou Boy Kavalier (R31), utilisez **E** ou la commande tactile et choisissez une réponse. La personne s’éloigne de vous, se retourne, marque une pause et revient à sa place. Vous pouvez circuler ou partir sans attendre. En mouvement réduit, elle reste au point de conversation. Le [relevé PASS22](PASS22_20261214.json) détaille les quatre trajets.
+
+| Salle | Dialogue | Interlocuteur | Planche | Portée gauche / droite en unités du jeu | Pause |
+| --- | --- | --- | --- | ---: | ---: |
+| R01 | AE-01 | Dame Sylvia | `sylvia-relay` | 210 / 210 | 0,54 s |
+| R04 | AE-04 | Arthur Sylvia | `arthur-relay` | 180 / 150 | 0,72 s |
+| R21 | AE-21 | Curly | `curly-neverland-relay` | 180 / 180 | 0,42 s |
+| R31 | AE-31 | Boy Kavalier | `boy-relay` | 210 / 240 | 0,65 s |
+
+Le départ dépend du côté où se tient le joueur. Le mouvement suit le sol de la salle. Le repère de tâche terminée accompagne le personnage. Annuler la conversation laisse le personnage sur place. Une nouvelle visite ne rejoue ni l’échange ni son déplacement. En R21, Curly porte la tenue de Neverland. En R31, Boy Kavalier se déplace sur place et la liaison de Yutani reste une intervention distincte.
+
+Les quatre planches existaient dans les relais de PASS20. Le passage à la campagne réutilise 32 poses déjà dans les 336 poses humaines. Le total reste de 197 PNG.
+
+## Historique — PASS21 du 14 décembre 2026
 
 ### Suivre un guide en campagne
 

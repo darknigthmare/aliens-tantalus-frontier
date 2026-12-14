@@ -151,6 +151,12 @@ export function completion() {
     fidelity:'Les pourcentages portent sur les fonctions et les ressources. Aucune certification artistique 1:1.' };
 }
 
+// These play checks overlap with the fixed indicators and have their own
+// denominators. Older reports deliberately leave out the entire block.
+export function playChecks(report) {
+  return [report.campaignWalkCoverage, report.portraitCoverage, report.audioCoverage].filter(Boolean);
+}
+
 export function dashboard(report) {
   // Escape text in both text nodes and attribute values. No network requests,
   // embedded source images, or persistent data are needed to filter the report.
@@ -158,6 +164,14 @@ export function dashboard(report) {
     .replaceAll('"','&quot;').replaceAll("'",'&#39;');
   const rows=report.rows, pct=n=>n.toFixed(1).replace('.',',')+' %';
   const domains=[...new Set(rows.map(r=>r.domain))];
+  const checks = playChecks(report);
+  const review = checks.length ? `<section class="review" aria-labelledby="review-title">
+  <h2 id="review-title">Contrôles en jeu</h2>
+  <div>${checks.map(r=>`<details><summary><span class="small">${esc(r.domain)}</span>
+    <b>${esc(r.label)}</b><span class="now">${r.before} → ${r.after} / ${r.total}</span>
+    <span class="rate">${pct(r.percent)}</span></summary>
+    <p>${esc(r.scope)}</p><p><code>${esc(r.source)}</code></p></details>`).join('')}</div></section>` : '';
+  const finishedFilter = checks.length && !report.summary.progressed;
   const campaign = report.campaignDetails && report.campaignCoverage;
   // Earlier releases keep their published HTML. The compact index is outside
   // the 29 rows, so selecting it cannot change the denominator or the counters.
@@ -168,9 +182,21 @@ export function dashboard(report) {
     `<button data-scope="${esc(r.domain)}" data-label="${esc(r.label)}">
     <small>${esc(r.domain)}</small><strong>${esc(r.label)}</strong>
     <span>${pct(r.percent)} <small>Reste ${r.remaining}</small></span></button>`).join('')}</div>
-  <div class="campaign"><b>Earth · Campagne</b>
+  ${checks.length ? '' : `<div class="campaign"><b>Earth · Campagne</b>
   <strong>${campaign.before} → ${campaign.after} / ${campaign.total} · ${pct(campaign.percent)}</strong>
-  <p>${esc(campaign.scope)} ${report.campaignDetails.walk} tenues disposent d’un cycle de marche. Ce détail est compris dans la ligne « Animation sur le terrain ».</p></div></aside>` : '';
+  <p>${esc(campaign.scope)} ${report.campaignDetails.walk} tenues disposent d’un cycle de marche. Ce détail est compris dans la ligne « Animation sur le terrain ».</p></div>`}</aside>` : '';
+  const reviewStyle = checks.length ? `
+.review{margin-bottom:26px}.review h2{margin-top:0}
+.review>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));gap:12px;align-items:start}
+.review details{margin:0;border-top:4px solid #168576}
+.review summary{grid-template-columns:auto 1fr 18px;gap:7px 12px;padding:16px 18px}
+.review .small,.review summary b{grid-column:1/4;text-transform:none;letter-spacing:0}
+.review .small{color:#45645f;font-size:14px}
+.review summary b{font:650 17px system-ui}
+.review .now{grid-column:1;font-size:19px}
+.review .rate{justify-self:end;color:#096c63;font-weight:650}
+.review summary:after{grid-area:3/3}
+@media print{.review>div{grid-template-columns:1fr}.review details{break-inside:avoid}}` : '';
   const styling = campaign ? `.priorities{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr))}
   .priorities button{display:grid;text-align:left;align-content:space-between;border-color:#cbd7d1;gap:4px;padding:12px 16px}
   .priorities button:hover{background:#e4f4ed;border-color:#16685c}.priorities small{color:#4b6361;font-size:13px}
@@ -229,15 +255,15 @@ dd{text-align:right}dt,dd{border-top:1px solid #e6ebe8;padding:6px 0;margin:0}
 summary:after{grid-column:3;grid-row:1}.name{grid-column:1/3}.filters{gap:7px}.filters select,.filters input{flex:1 1 100%}
 #archive summary{padding:14px;gap:6px}.now{font-size:17px}.count{font-size:16px}details>p{margin:0 14px 12px}}
 @media print{.filters{display:none}section{break-inside:auto}details{break-inside:avoid}header{background:white;color:#142e32}header p,header .small{color:#142e32}}
-${styling}</style></head><body>
+${styling}${reviewStyle}</style></head><body>
 <header><div class="box"><div class="small">Tantalus Frontier　 /　 ${esc(report.previous)} → ${esc(report.current)}</div>
 <h1>Avancement des bibles</h1>
 <p>Le trait orange indique le niveau précédent. La barre verte indique le niveau actuel. Ouvrez une ligne pour lire son périmètre et retrouver sa source.</p>
 <p>${esc(report.method)}</p></div></header>
-<main>${progress}<div class="filters">
+<main>${review}${progress}<div class="filters">
 <select id="choice" aria-label="Domaine"><option value="">Tous les domaines</option>${domains.map(d=>'<option>'+esc(d)+'</option>').join('')}</select>
 <input type="search" id="filter" placeholder="Rechercher un indicateur" aria-label="Rechercher un indicateur">
-<button id="open" aria-pressed="false">Reste à faire</button><button id="plus" aria-pressed="false">En progression</button>${campaign ? '<button id="reset">Tout afficher</button>' : ''}</div>
+<button id="open" aria-pressed="false">Reste à faire</button><button id="plus" aria-pressed="false">${finishedFilter ? 'Terminés' : 'En progression'}</button>${campaign ? '<button id="reset">Tout afficher</button>' : ''}</div>
 <output id="visible" aria-live="polite">${rows.length} indicateurs</output>
 <div id="results">${domains.map(domain=>`<section><h2>${esc(domain)}</h2>${rows.filter(r=>r.domain===domain).map(r=>
   `<details data-domain="${esc(domain)}" data-rest="${r.remaining}" data-delta="${r.delta}">
@@ -259,7 +285,7 @@ function show(){
     let size=0;
     for(const d of s.querySelectorAll('details')){
       d.hidden=!!((get('choice').value&&get('choice').value!==d.dataset.domain)||
-        (active('open')&&+d.dataset.rest===0)||(active('plus')&&+d.dataset.delta<=0)||
+        (active('open')&&+d.dataset.rest===0)||(active('plus')&&${finishedFilter ? '+d.dataset.rest>0' : '+d.dataset.delta<=0'})||
         !norm(d.textContent).includes(norm(get('filter').value.trim())));
       if(!d.hidden)size++;
     }
@@ -268,7 +294,7 @@ function show(){
   get('visible').textContent=n+' indicateur'+(n>1?'s':'')+' sur ${rows.length}';
 }
 for(const id of ['choice','filter'])get(id).oninput=show;
-for(const id of ['open','plus'])get(id).onclick=()=>{get(id).setAttribute('aria-pressed',String(!active(id)));show()};
+for(const id of ['open','plus'])get(id).onclick=()=>{${finishedFilter ? "get(id==='open'?'plus':'open').setAttribute('aria-pressed','false');" : ''}get(id).setAttribute('aria-pressed',String(!active(id)));show()};
 ${shortcuts}</script></body></html>`;
 }
 
