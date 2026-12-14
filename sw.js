@@ -1,6 +1,15 @@
 // Static offline shell. The release builder verifies local imports and stamps this cache.
-const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-xeno-trials-v260';
+const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-xeno-trials-v261';
 const SHELL = Object.freeze([
+  '/src/xeno-trials-coop-v261.js',
+  '/src/xeno-trials-operators-v261.js',
+  '/src/xeno-trials-coop-ui-v261.js',
+  '/src/xeno-trials-painted-atlas-v261.js',
+  '/assets/openai/xeno-trials-v261/encore/burster-v261.png',
+  '/assets/openai/xeno-trials-v261/encore/chrysalis-v261.png',
+  '/assets/openai/xeno-trials-v261/encore/praetorian-v261.png',
+  '/assets/openai/xeno-trials-v261/encore/runner-v261.png',
+  '/assets/openai/xeno-trials-v261/encore/smasher-v261.png',
   '/src/xeno-trials-tournament-cpu-v260.js',
   '/src/xeno-trials-painted-atlas-v260.js',
   '/assets/openai/xeno-trials-v260/podium/apesuit-v260.png',

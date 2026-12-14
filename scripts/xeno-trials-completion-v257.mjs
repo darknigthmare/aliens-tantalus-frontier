@@ -34,7 +34,7 @@ function distinct(rows, key) {
   const ids = rows.map(r => r[key]);
   if (ids.some(id => !id) || count(ids) !== ids.length) throw Error('Empty or duplicate key ' + key);
 }
-function horde(list) {
+export function horde(list) {
   const waves = list.flatMap(p=>p.waves);
   return { protocols:list.length, waves:waves.length, contacts:list.reduce((n,p)=>n+p.totalEnemies,0),
     peak:Math.max(...waves.map(w=>w.concurrent)), bosses:list.filter(p=>p.bossFinaleV186).length };
@@ -145,6 +145,9 @@ export function renderCompletionV257(data) {
   const {modelCount:n,routes:r,stage:s,horde:h,previousHorde:p,painted:a,defense:ai,audio,vfx,bible} = data;
   const atlas = 'V'+a.firstRevision+'–V'+a.lastRevision;
   const cup = data.tournament;
+  const { coop, previousCoop, presentation:trios, previousPresentation:oldTrios } = data;
+  const poseNames = { select:'sélection', intro:'entrée', victory:'victoire' };
+  const names = kinds => kinds.map(kind=>poseNames[kind]).join(', ');
   const from = 'V'+data.comparison, to = 'V'+data.revision, title = esc(data.name ?? 'Écho');
   const hasGuide = s.atStart != null, openings = s.previousAtStart != null;
   const readout = (label,x,y,unit) => `<article><small>${esc(label)}</small><div><strong>${x}</strong> / ${y}</div>${meter(x,y)}<p>${esc(unit)}</p></article>`;
@@ -162,7 +165,28 @@ progress{width:100%;height:8px;accent-color:#83dfb8;border:0;background:#2b463e}
 <header><span>ARBITER &nbsp; / &nbsp; Production</span><span>${from} → ${to} &nbsp; / &nbsp; 14.12.2026</span></header>
 <h1>Xeno Trials <b>${title}</b></h1>
 <p>Couverture relevée dans les catalogues du jeu. Les pourcentages portent sur des objectifs différents et ne sont pas additionnés. La progression d’une sauvegarde reste indépendante.</p>
-<nav>${cup?'<a href="#podium">Tournoi et poses</a>':''}<a href="#families">Parcours</a><a href="#systems">Combat et son</a><a href="#models">Fiches par modèle</a><a href="#stages">Arènes</a><a href="#bible">Bible et extensions</a></nav>
+<nav>${coop?'<a href="#duo">Horde en duo</a>':''}${trios?'<a href="#poses">Trio de poses</a>':''}${cup?'<a href="#podium">Tournoi et poses</a>':''}<a href="#families">Parcours</a><a href="#systems">Combat et son</a><a href="#models">Fiches par modèle</a><a href="#stages">Arènes</a><a href="#bible">Bible et extensions</a></nav>
+${coop?`<h2 id="duo">Horde en duo</h2>
+<div class="grid">
+${readout('Protocoles jouables à deux',coop.protocols,h.protocols,from+' · '+previousCoop.protocols+' sur '+h.protocols+'. Hors missions Arbiter.')}
+${readout('Mini-jeux en duo',coop.minigames,data.minigameCount,from+' · '+previousCoop.minigames+' sur '+data.minigameCount+'. Cadence et Écho inclus.')}
+${readout('Vagues en duo',coop.waves,h.waves,from+' · '+previousCoop.waves+' vagues. Jusqu’à '+coop.peak+' adversaires simultanés.')}
+${readout('Finales avec boss',coop.bosses,h.bosses,from+' · '+previousCoop.bosses+' protocoles à boss jouables à deux.')}
+</div>
+<p>Le duo passe de ${previousCoop.contacts} à ${coop.contacts} adversaires répartis sur le même catalogue de horde libre. Les chiffres mesurent l’accès à deux, indépendamment des victoires enregistrées.</p>
+${table(['Ajouts en duo','Protocoles','Vagues','Adversaires','Finales avec boss'],
+  data.coopMinigames.map(row=>[esc(row.label),row.protocols,row.waves,row.contacts,row.bosses]))}`:''}
+${trios?`<h2 id="poses">Sélection, entrée et victoire</h2>
+<p>Le jeu recherche chaque pose dans le registre ${atlas} et dans les deux collections antérieures V230 et V231. Un trio commencé comprend au moins une pose dédiée. Ce décompte porte sur les dessins fixes.</p>
+<div class="grid">
+${readout('Trios déjà commencés',trios.completeSet,trios.started,from+' · '+oldTrios.completeSet+' trios complets sur '+oldTrios.started+' commencés.')}
+${readout('Toutes les variantes',trios.completeSet,trios.variants,(trios.variants-trios.completeSet)+' variantes restent à compléter sur les '+n+' modèles du jeu.')}
+${readout('Poses de présentation',trios.slots,trios.variants*3,from+' · '+oldTrios.slots+' dessins. Trois poses sont comptées par variante.')}
+${readout('Modèles avec un trio',trios.models,n,from+' · '+oldTrios.models+' modèles. Chaque modèle compte une fois, toutes collections confondues.')}
+</div>
+${table(['Modèle','Poses en '+from,'Ajouts en '+to],trios.additions.map(row=>[
+  esc(data.cast.find(f=>f.id===row.id)?.label ?? row.id),names(row.previous),names(row.added)]))}
+<h2>Parcours, arènes et dessins du registre ${atlas}</h2>`:''}
 <div class="grid">
 ${readout('Parcours individuels',r.total,n,'+'+(r.total-r.previous)+' depuis la '+from+' · '+(r.missing?r.missing+' à écrire':'chaque modèle a son parcours'))}
 ${readout('Avec dessin dédié',a.models,n,'Au moins une cellule dans le registre '+atlas)}
@@ -171,8 +195,8 @@ ${openings?readout('Arènes au premier chapitre',s.atStart,s.total,'+'+(s.atStar
 </div>
 ${cup?`<h2 id="podium">Tournoi à ${cup.entrants} et dessins de présentation</h2>
 <div class="grid">
-${readout('Duels au moteur',cup.native,cup.matches,from+' · '+cup.previousNative+' sur '+cup.matches+' sur le parcours du titre.')}
-${kpi('Parcours du titre',cup.titlePath+' duels de l’opérateur et '+cup.cpuOnTitlePath+' entre modèles. Après une élimination, les modèles terminent le tournoi.', 'Les tableaux créés avant '+to+' conservent leurs projections.')}
+${readout('Duels au moteur',cup.native,cup.matches,from+' · '+cup.previousNative+' sur '+cup.matches+(cup.previousNative===cup.matches?' rencontres du tableau.':' sur le parcours du titre.'))}
+${kpi('Parcours du titre',cup.titlePath+' duels de l’opérateur et '+cup.cpuOnTitlePath+' entre modèles. Après une élimination, les modèles terminent le tournoi.', 'Les tableaux créés avant '+(cup.nativeSince?'V'+cup.nativeSince:to)+' conservent leurs projections.')}
 ${kpi('Planches supplémentaires','+'+(a.drawings-data.previousPainted.drawings)+' dessins sur '+(a.sheets-data.previousPainted.sheets)+' planches. Les colonnes de poses comptent les modèles ayant les trois dessins.')}
 ${kpi('À compléter',(n-a.models)+' modèles sans dessin dans ce registre. '+(n-a.completeSet)+' sans trio complet, dont les '+(n-a.models)+' sans dessin.')}
 </div>

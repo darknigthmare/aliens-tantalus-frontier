@@ -1274,9 +1274,15 @@ export const XENO_TRIALS_PORT_ASSET_ROOTS_V250 = Object.freeze([
   'assets/openai/xeno-trials-v252',
   'assets/openai/xeno-trials-v253',
   'assets/openai/xeno-trials-v254',
-  'assets/openai/xeno-trials-v260'
+  'assets/openai/xeno-trials-v260',
+  'assets/openai/xeno-trials-v261'
 ]);
 export const XENO_TRIALS_PORT_PUBLIC_ASSETS_V250 = new Set([
+  'assets/openai/xeno-trials-v261/encore/burster-v261.png',
+  'assets/openai/xeno-trials-v261/encore/chrysalis-v261.png',
+  'assets/openai/xeno-trials-v261/encore/praetorian-v261.png',
+  'assets/openai/xeno-trials-v261/encore/runner-v261.png',
+  'assets/openai/xeno-trials-v261/encore/smasher-v261.png',
   'assets/openai/xeno-trials-v260/podium/apesuit-v260.png',
   'assets/openai/xeno-trials-v260/podium/hybrid-v260.png',
   'assets/openai/xeno-trials-v254/orsay-quai.png',
@@ -1572,6 +1578,13 @@ export async function verifyXenoTrialsPortAssetsV250(root = process.cwd()) {
   return XENO_TRIALS_PORT_PUBLIC_ASSETS_V250.size;
 }
 const XENO_TRIALS_PORT_SOURCE_ONLY_V250 = new Set([
+  'docs/forge/xeno-trials/V261-GAMEPLAY.md',
+  'scripts/xeno-trials-completion-v261.mjs',
+  'scripts/verify-xeno-trials-completion-v261.mjs',
+  'scripts/verify-xeno-trials-coop-ui-v261.mjs',
+  'scripts/verify-xeno-trials-coop-v261.mjs',
+  'scripts/verify-xeno-trials-encore-v261.mjs',
+  'scripts/verify-xeno-trials-objectives-v261.mjs',
   'docs/forge/xeno-trials/V260-GAMEPLAY.md',
   'scripts/xeno-trials-completion-v260.mjs',
   'scripts/verify-xeno-trials-completion-v260.mjs',

@@ -1,3 +1,4 @@
+import { getXenoTrialsOperatorV261 as operator, getXenoTrialsOperatorsV261 as operators } from './xeno-trials-operators-v261.js';
 import { getXenoTrialsFighterV96 } from './xeno-trials-data-v96.js';
 import { XENO_TRIALS_ARENA_V105 as arena } from './xeno-trials-geometry-v105.js';
 import { currentLanguageV185 } from './i18n-v185.js';
@@ -88,8 +89,12 @@ function field(match, protocol, age) {
 }
 
 function eligible(match) {
-  return match?.phase === 'active' && !match.paused && !match.result && !match.operationV188 && !match.coopV234
-    && match.timeRemaining > 0 && match.fighters?.[0]?.hp > 0 && match.hordeV180?.phase === 'active';
+  return match?.phase === 'active' && !match.paused && !match.result && !match.operationV188
+    && match.timeRemaining > 0 && operator(match)?.hp > 0 && match.hordeV180?.phase === 'active';
+}
+
+function charging(team, x, radius) {
+  return team.filter(actor => inside(actor, x, radius) && actor.stun <= 0 && !actor.movesetV207?.evade).length;
 }
 
 export function advanceXenoTrialsHordeEchoV257(match, notify) {
@@ -98,16 +103,21 @@ export function advanceXenoTrialsHordeEchoV257(match, notify) {
   if (!state || !protocol) return;
   const age = waveAge(match, protocol);
   if (age < 0 || age >= returnAge + feedback) return;
-  const player = match.fighters[0];
-  if (!age) state.anchor = clamp(Math.round(player.x / 100) * 100, -600, 1600);
+  const team = operators(match);
+  if (!age) {
+    const center = team.reduce((sum, actor) => sum + actor.x, 0) / team.length;
+    state.anchor = clamp(Math.round(center / 100) * 100, -600, 1600);
+  }
   const { x, side, target, radius } = field(match, protocol, age);
   const wave = h.wave;
   if (!age) notify('horde-echo-warning-v257', { wave, x, side, startTick: match.tick + warning, endTick: match.tick + returnAge });
   if (age < warning) return;
   if (age === warning) notify('horde-echo-open-v257', { wave, x, side });
-  if (age < returnAge && charge(state) < target && inside(player, x, radius) && player.stun <= 0 && !player.movesetV207?.evade) {
+  // Two grounded operators resist contest without accelerating the clock.
+  const count = charging(team, x, radius);
+  if (age < returnAge && charge(state) < target && count) {
     state.held++;
-    if (match.fighters.some(f => f.side === 'opponent' && inside(f, x, radius))) state.contested++;
+    if (count === 1 && match.fighters.some(f => f.side === 'opponent' && inside(f, x, radius))) state.contested++;
   }
   const locked = charge(state) >= target;
   // Only live hostile projectiles in the strip are intercepted. Resolved
@@ -119,11 +129,16 @@ export function advanceXenoTrialsHordeEchoV257(match, notify) {
     if (count) notify('horde-echo-intercept-v257', { wave, x, count });
   }
   if (age !== returnAge || state.locks.includes(wave)) return;
-  const outcome = locked ? 'locked' : inside(player, x, radius) ? 'drained' : 'evaded';
-  const stamina = locked ? Math.min(24, getXenoTrialsFighterV96(player.id).stamina - player.stamina)
-    : outcome === 'drained' ? -Math.min(player.stamina, 12) : 0;
+  const affected = locked ? team : team.filter(actor => inside(actor, x, radius));
+  const outcome = locked ? 'locked' : affected.length ? 'drained' : 'evaded';
+  let stamina = 0;
+  for (const actor of affected) {
+    const delta = locked ? Math.min(24, getXenoTrialsFighterV96(actor.id).stamina - actor.stamina)
+      : -Math.min(actor.stamina, 12);
+    actor.stamina += delta;
+    if (Math.abs(delta) > Math.abs(stamina)) stamina = delta;
+  }
   if (locked) state.locks.push(wave);
-  player.stamina += stamina;
   notify('horde-echo-v257', { wave, x, side, outcome, stamina, held: state.held });
 }
 
@@ -170,7 +185,9 @@ export function getXenoTrialsHordeEchoV257(match) {
   if (!protocol?.waves[h.wave - 1] || !Number.isFinite(state?.anchor) || !Array.isArray(state.locks)) return null;
   const age = waveAge(match, protocol);
   if (!Number.isSafeInteger(age) || age < 0 || age >= returnAge + feedback) return null;
-  const lane = field(match, protocol, age), player = match.fighters[0];
+  const lane = field(match, protocol, age), team = operators(match);
+  const player = team.find(a => inside(a, lane.x, lane.radius)) ?? team[0];
+  const linkedV261 = charging(team, lane.x, lane.radius) === 2;
   const remaining = (age < warning ? warning : returnAge) - age;
   const progress = Math.min(1, charge(state) / lane.target);
   const recent = type => match.events?.findLast(e => e.type === type && e.wave === h.wave
@@ -182,14 +199,16 @@ export function getXenoTrialsHordeEchoV257(match) {
     ? progress === 1 ? 'shield' : remaining <= 72 ? 'return' : 'scan'
     : state.locks.includes(h.wave) ? 'locked' : receipt?.outcome === 'drained' ? 'drained' : 'evaded';
   const occupied = inside(player, lane.x, lane.radius);
-  const contested = match.fighters.some(f => f.side === 'opponent' && inside(f, lane.x, lane.radius));
+  const contested = !linkedV261 && match.fighters.some(f => f.side === 'opponent' && inside(f, lane.x, lane.radius));
   const flash = progress === 1 && recent('horde-echo-intercept-v257');
   return { ...lane, phase, age, remaining: Math.max(0, remaining), progress, occupied, contested,
+    ...(match.coopV234 ? { linkedV261, pivots: team.map(actor => actor.x) } : {}),
     playerX: player.x, locks: state.locks.length, intercepted: Boolean(flash && match.tick - flash.tick < 30),
     stamina: Number.isFinite(receipt?.stamina) ? Math.floor(clamp(Math.abs(receipt.stamina), 0, 24)) : 0 };
 }
 
 export function getXenoTrialsHordeEchoLabelV257(view, language) {
+  if (view.phase === 'scan' && view.linkedV261) return language === 'en' ? 'DUO · FULL RATE' : 'DUO · PLEIN DÉBIT';
   const east = view.side === 'right';
   const labels = {
     warning: [east ? 'BALISE VERS L’EST' : 'BALISE VERS L’OUEST', east ? 'BEACON MOVING EAST' : 'BEACON MOVING WEST'],
@@ -248,9 +267,11 @@ export function drawXenoTrialsHordeEchoV257(ctx, match, camera, language, reduce
     ctx.stroke();
     ctx.fillStyle = amber; ctx.fillRect(clamp(end - 2, 16, 980), floor + 7, 4, 22);
   }
-  const pivot = clamp(project(v.playerX), 24, 976);
-  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(pivot, floor + 19);
-  ctx.lineTo(pivot - 8, floor + 7); ctx.lineTo(pivot + 8, floor + 7); ctx.closePath(); ctx.fill();
+  for (const x of v.pivots ?? [v.playerX]) {
+    const pivot = clamp(project(x), 24, 976);
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(pivot, floor + 19);
+    ctx.lineTo(pivot - 8, floor + 7); ctx.lineTo(pivot + 8, floor + 7); ctx.closePath(); ctx.fill();
+  }
   let label = getXenoTrialsHordeEchoLabelV257(v, language);
   if (v.phase === 'scan' && v.occupied && v.contested) label = en ? 'CONTESTED · HALF RATE' : 'BANDE CONTESTÉE · DÉBIT ½';
   if (v.phase === 'shield' && v.intercepted) label = en ? 'SHOT INTERCEPTED' : 'TIR INTERCEPTÉ';

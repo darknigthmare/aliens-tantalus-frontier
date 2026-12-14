@@ -56,7 +56,7 @@ import { initializeXenoTrialsClashV233, resetXenoTrialsClashV233, maybeBeginXeno
   stepXenoTrialsClashV233, gateXenoTrialsClashV233 } from './xeno-trials-clash-v233.js';
 import { initializeXenoTrialsCoopV234, stepXenoTrialsCoopV234,
   gateXenoTrialsCoopV234 } from './xeno-trials-coop-v234.js';
-import { normalizeXenoTrialsCoopV235 } from './xeno-trials-coop-v235.js';
+import { normalizeXenoTrialsCoopV261 } from './xeno-trials-coop-v261.js';
 import { initializeXenoTrialsDuoV236, stepXenoTrialsDuoV236, observeXenoTrialsDuoLaunchV236,
   afterXenoTrialsDuoV236, gateXenoTrialsDuoV236, releaseXenoTrialsDuoControlsV236,
   resetXenoTrialsDuoV236 } from './xeno-trials-duo-v236.js';
@@ -98,7 +98,7 @@ function makeFighter(side, id, variant) {
 
 /** Pure local match state. No clock, DOM, randomness source or save side effects. */
 export function createXenoTrialsMatchV96(config = {}) {
-  const coop = normalizeXenoTrialsCoopV235(config);
+  const coop = normalizeXenoTrialsCoopV261(config);
   const exhibition = normalizeXenoTrialsExhibitionV232(config);
   if (exhibition) {
     const profiles = normalizeXenoTrialsAssistProfilesV233(config.exhibitionV232);

@@ -1,3 +1,4 @@
+import { getXenoTrialsOperatorV261 as operator, getXenoTrialsOperatorsV261 as operators } from './xeno-trials-operators-v261.js';
 import { getXenoTrialsHordeMinigameV213 } from './xeno-trials-horde-minigames-v213.js';
 import { XENO_TRIALS_MOVE_CONTROLS_V207 } from './xeno-trials-moveset-v207.js';
 
@@ -12,7 +13,7 @@ const crouchControl = 1 << XENO_TRIALS_MOVE_CONTROLS_V207.indexOf('crouch');
 function dischargeTick(match) {
   const horde = match?.hordeV180;
   if (!horde || match.phase !== 'active' || horde.phase !== 'active' || match.result
-    || match.coopV234 || match.operationV188 || !(match.timeRemaining > 0) || !(match.fighters?.[0]?.hp > 0)
+    || match.operationV188 || !(match.timeRemaining > 0) || !(operator(match)?.hp > 0)
     || horde.wave !== horde.waveCount || !Number.isSafeInteger(horde.nextWaveTick) || horde.nextWaveTick <= 0
     || !getXenoTrialsHordeMinigameV213(horde.protocolId)) return null;
   return horde.nextWaveTick + dischargeAge;
@@ -33,20 +34,22 @@ function position(player) {
  * authorizes a drain. The current attack and any projectiles keep travelling. */
 export function resolveXenoTrialsHordePurgeV253(match, notify) {
   if (match.paused || match.tick !== dischargeTick(match)) return;
-  const [player, ...enemies] = match.fighters;
-  const state = position(player);
+  const team = operators(match);
+  const reversed = team.some(actor => position(actor) === 'reversing');
+  const exposed = team.filter(actor => position(actor) !== 'safe');
   let affected = 0, drain = 0;
-  if (state === 'reversing') {
-    for (const enemy of enemies) {
+  if (reversed) {
+    for (const enemy of match.fighters) {
       if (enemy.side !== 'opponent' || enemy.enemyRankV186 === 'boss' || enemy.hp <= 0) continue;
       enemy.stamina = 0;
       affected++;
     }
-  } else if (state !== 'safe') {
-    drain = Math.min(maximumDrain, Math.floor(player.stamina));
-    player.stamina -= drain;
+  } else for (const actor of exposed) {
+    const loss = Math.min(maximumDrain, Math.floor(actor.stamina));
+    actor.stamina -= loss;
+    drain = Math.max(drain, loss);
   }
-  notify(receiptType, { outcome: state === 'reversing' ? 'reversed' : state === 'safe' ? 'avoided' : 'drained',
+  notify(receiptType, { outcome: reversed ? 'reversed' : exposed.length ? 'drained' : 'avoided',
     drain, affected });
 }
 
@@ -55,7 +58,12 @@ export function getXenoTrialsHordePurgeV253(match) {
   if (tick === null || match.paused || match.presentation?.blocksSimulation) return null;
   const remaining = tick - match.tick;
   if (remaining > warningTicks || remaining <= -resultTicks) return null;
-  if (remaining > 0) return { phase: 'warning', remaining, pivot: match.fighters[0].x, position: position(match.fighters[0]) };
+  if (remaining > 0) {
+    const team = operators(match);
+    const actor = team.find(a => position(a) === 'reversing') ?? team.find(a => position(a) !== 'safe') ?? team[0];
+    return { phase: 'warning', remaining, pivot: actor.x, position: position(actor),
+      ...(match.coopV234 ? { slot: actor.controlSideV234 } : {}) };
+  }
   const receipt = match.events?.find(event => event.type === receiptType && event.tick === tick);
   if (!receipt || !['reversed', 'avoided', 'drained'].includes(receipt.outcome)
     || !Number.isInteger(receipt.drain) || receipt.drain < 0 || receipt.drain > maximumDrain
@@ -160,7 +168,8 @@ export function drawXenoTrialsHordePurgeV253(ctx, view, camera, language, reduce
     ctx.lineTo(projected.screenX + 9, floor + 27); ctx.closePath(); ctx.fill(); ctx.stroke();
     const tenths = Math.ceil(view.remaining / 12);
     const time = `${Math.floor(tenths / 10)}${en ? '.' : ','}${tenths % 10}`;
-    label = `PURGE  ${time} s   /   ${instructions[en ? 'en' : 'fr'][view.position]}`;
+    const slot = view.slot ? (en ? 'P' : 'J') + (view.slot === 'player' ? '1 · ' : '2 · ') : '';
+    label = `${slot}PURGE  ${time} s   /   ${instructions[en ? 'en' : 'fr'][view.position]}`;
   } else label = getXenoTrialsPurgeNoticeV253(view, language);
   const width = label.length * 12 + 44, left = (1000 - width) / 2;
   ctx.fillStyle = '#071319ef'; ctx.fillRect(left, 492, width, 37);

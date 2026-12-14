@@ -2,11 +2,12 @@ import { readXenoTrialsStageEchoV257, drawXenoTrialsStageEchoV257 } from './xeno
 import { warmXenoTrialsImpactAtlasV257 } from './xeno-trials-impact-atlas-v257.js';
 import { getXenoTrialsFootworkViewV256, drawXenoTrialsFootworkV256, drawXenoTrialsAirShadowV256 } from './xeno-trials-footwork-fx-v256.js';
 import { drawXenoTrialsImpactFxV255 } from './xeno-trials-impact-fx-v255.js';
-import { getXenoTrialsPaintedAssetsV260 as getXenoTrialsPaintedAssetsV240, getXenoTrialsPaintedEntriesV260 as getXenoTrialsPaintedEntriesV240, getXenoTrialsPaintedNativePoseV260 as getXenoTrialsPaintedNativePoseV240, getXenoTrialsPaintedEnvelopeV260 as getXenoTrialsPaintedEnvelopeV240, getXenoTrialsPaintedFighterEnvelopeV260 as getXenoTrialsPaintedFighterEnvelopeV240, drawXenoTrialsPaintedFrameV260 as drawXenoTrialsPaintedFrameV240 } from './xeno-trials-painted-atlas-v260.js';
+import { getXenoTrialsPaintedAssetsV261 as getXenoTrialsPaintedAssetsV240, getXenoTrialsPaintedEntriesV261 as getXenoTrialsPaintedEntriesV240, getXenoTrialsPaintedNativePoseV261 as getXenoTrialsPaintedNativePoseV240, getXenoTrialsPaintedEnvelopeV261 as getXenoTrialsPaintedEnvelopeV240, getXenoTrialsPaintedFighterEnvelopeV261 as getXenoTrialsPaintedFighterEnvelopeV240, drawXenoTrialsPaintedFrameV261 as drawXenoTrialsPaintedFrameV240 } from './xeno-trials-painted-atlas-v261.js';
 import { getXenoTrialsCurrentStageV239, getXenoTrialsStageLinksViewV239, XENO_TRIALS_STAGE_LINKS_V239 } from './xeno-trials-stage-links-v239.js';
 import { XENO_TRIALS_TRANSIT_ART_V239, drawXenoTrialsTransitArtV239 } from './xeno-trials-transit-art-v239.js';
 import { createXenoTrialsInputBufferV239 } from './xeno-trials-input-buffer-v239.js';
-import { getXenoTrialsCoopViewV235 as getXenoTrialsCoopViewV234 } from './xeno-trials-coop-v235.js';
+import { drawXenoTrialsCoopMarkersV261 } from './xeno-trials-coop-ui-v261.js';
+import { getXenoTrialsCoopViewV261 as getXenoTrialsCoopViewV234 } from './xeno-trials-coop-v261.js';
 import { getXenoTrialsCoopActorsV234 } from './xeno-trials-coop-v234.js';
 import { resumeXenoTrialsCoopCheckpointV236 } from './xeno-trials-coop-checkpoint-v236.js';
 import { getXenoTrialsDuoViewV236 } from './xeno-trials-duo-v236.js';
@@ -361,6 +362,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     ...(takeoverV237 ? { takeoverV237: { ...takeoverV237.provenance, rewardEligible: false } } : {}),
     ...(coopV234 ? { coopViewV234: getXenoTrialsCoopViewV234(match), localInputV234: localInputV232?.view() || null } : {}),
     ...(coopV234 && !replayPlayerV232 ? { coopCheckpointV236: { ...coopCheckpointStatusV236,
+      assetsV261: assetFailure ? 'failed' : loaded ? 'ready' : 'loading',
       canSave: canSaveCoopV236(), resumed: Boolean(coopRestoredV236), rewardEligible: false } } : {}),
     ...(advancedTrainingV234 ? { advancedTrainingV234: advancedTrainingV234.view() } : {}),
     audioV189: sound.getState(),
@@ -1172,6 +1174,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     stageSceneFrontV192 = drawXenoTrialsFranchiseStageFrontV192(context, stage, images, cameraView, match.tick,
       { reducedMotion: reduceMotion(), phase: match.phase, phaseTime: match.phaseTime });
     if (hordeProtocol && loaded && !assetFailure && !isPaused() && !presentationView().blocksSimulation) {
+      if (coopV234) drawXenoTrialsCoopMarkersV261(context, match, cameraView, currentLanguageV185());
       const relay = getXenoTrialsHordeRelayV252(match);
       if (relay) drawXenoTrialsHordeRelayV252(context, relay, cameraView, currentLanguageV185());
       const purge = getXenoTrialsHordePurgeV253(match);
@@ -1183,8 +1186,18 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     }
     if (hordeProtocol && options.htmlHud !== true) {
       const player = match.fighters[0], def = getXenoTrialsFighterV96(player.id), horde = match.hordeV180;
-      text(`OPÉRATEUR / ${getXenoTrialsHudNameV253(def, currentLanguageV185())}`, 30, 31, 17, '#d7e9ed', 'left', 350); bar(30, 44, 350, player.hp / def.hp, '#6bd4c5');
-      text(`PV ${Math.ceil(player.hp)} · VAGUE ${horde.wave}/${horde.waveCount}`, 30, 95, 14);
+      if (coopV234) {
+        const en = currentLanguageV185() === 'en';
+        for (const [index, actor] of match.fighters.slice(0, 2).entries()) {
+          const label = (en ? 'P' : 'J') + (index + 1) + ' · ' + getXenoTrialsHudNameV253(getXenoTrialsFighterV96(actor.id), currentLanguageV185());
+          text(label + (actor.hp > 0 ? ' / ' + Math.ceil(actor.hp) : ' / KO'), 30, 27 + 43 * index, 15, '#d7e9ed', 'left', 350);
+          bar(30, 34 + 43 * index, 350, actor.hp / actor.maxHpV234, index ? '#96d3ff' : '#6bd4c5');
+        }
+        text((en ? 'WAVE ' : 'VAGUE ') + horde.wave + '/' + horde.waveCount, 500, 40, 16, '#eee3bd', 'center');
+      } else {
+        text(`OPÉRATEUR / ${getXenoTrialsHudNameV253(def, currentLanguageV185())}`, 30, 31, 17, '#d7e9ed', 'left', 350); bar(30, 44, 350, player.hp / def.hp, '#6bd4c5');
+        text(`PV ${Math.ceil(player.hp)} · VAGUE ${horde.wave}/${horde.waveCount}`, 30, 95, 14);
+      }
       text(`CONTACTS ${horde.alive} · NEUTRALISÉS ${horde.totalKills}/${horde.totalEnemies}`, 970, 31, 15, '#edba74', 'right');
       text(`${Math.ceil(match.timeRemaining)} s`, 970, 61, 24, '#eee3bd', 'right');
       if (reinforcementV201 && !isPaused()) text(reinforcementV201.label, 500, 130, 15, '#f5c078', 'center', 580);

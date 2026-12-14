@@ -1,4 +1,4 @@
-import { normalizeXenoTrialsCoopV235 as normalizeXenoTrialsCoopV234, XENO_TRIALS_COOP_PROTOCOLS_V235 as XENO_TRIALS_COOP_PROTOCOLS_V234 } from './xeno-trials-coop-v235.js';
+import { normalizeXenoTrialsCoopV261 as normalizeXenoTrialsCoopV234, XENO_TRIALS_COOP_PROTOCOLS_V261 as XENO_TRIALS_COOP_PROTOCOLS_V234 } from './xeno-trials-coop-v261.js';
 import { validateXenoTrialsAssistProfilesV233 } from './xeno-trials-assist-profiles-v233.js';
 import { XENO_TRIALS_FIGHTERS_V96, XENO_TRIALS_STAGES_V96, XENO_TRIALS_FACTIONS_V96 } from './xeno-trials-data-v96.js';
 import { createXenoTrialsMatchV96, stepXenoTrialsMatchV96, nextXenoTrialsRoundV96,
@@ -18,7 +18,7 @@ export const XENO_TRIALS_REPLAY_LIMITS_V232 = Object.freeze({
 // SHA-256 of the sorted, transitive ES-module source closure of the native
 // engine. The verifier can refresh this line with --update-source-hash after a
 // deliberate engine change; older source identities are never played silently.
-export const XENO_TRIALS_REPLAY_SOURCE_HASH_V232 = '8a1489e79b80d9869e93fb08c205080be2cd8be2fa9d2305d6454d3b6a183752';
+export const XENO_TRIALS_REPLAY_SOURCE_HASH_V232 = '463cff02992f880bfa900e2f4810db8bbbbd28b69812b00c0f74f60822c3edc8';
 export const XENO_TRIALS_REPLAY_ACTIONS_V232 = Object.freeze([
   'left', 'right', 'jump', 'guard', 'light', 'heavy', 'special', 'super',
   'crouch', 'evade', 'antiAir', 'parry', 'signature2', 'signature3', 'tag', 'assist', 'interact',

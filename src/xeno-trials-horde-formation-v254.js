@@ -1,3 +1,4 @@
+import { getXenoTrialsOperatorV261 as operator } from './xeno-trials-operators-v261.js';
 import { getXenoTrialsHordeGateV213, getXenoTrialsHordeMinigameV213 } from './xeno-trials-horde-minigames-v213.js';
 import { getXenoTrialsHordeRelayV252 } from './xeno-trials-horde-relay-v252.js';
 import { getXenoTrialsBodyBoundsV105, getXenoTrialsGeometryV105 } from './xeno-trials-geometry-v105.js';
@@ -28,8 +29,8 @@ const receiptType = 'horde-formation-v254';
 function formation(match) {
   const horde = match?.hordeV180;
   if (!horde || match.paused || match.result || match.phase !== 'active' || horde.phase !== 'active'
-    || horde.wave >= horde.waveCount || match.coopV234 || match.operationV188
-    || !(match.timeRemaining > 0) || !(match.fighters?.[0]?.hp > 0)) return null;
+    || horde.wave >= horde.waveCount || match.operationV188
+    || !(match.timeRemaining > 0) || !(operator(match)?.hp > 0)) return null;
   const protocol = getXenoTrialsHordeMinigameV213(horde.protocolId);
   const wave = protocol?.waves[horde.wave - 1];
   const slot = leaders.get(protocol?.stageId)?.[horde.wave - 1];

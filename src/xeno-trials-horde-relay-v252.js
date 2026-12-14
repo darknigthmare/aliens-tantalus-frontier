@@ -1,3 +1,5 @@
+import { addXenoTrialsSuperMeterV148 } from './xeno-trials-supers-v148.js';
+import { getXenoTrialsOperatorV261 as operator, getXenoTrialsOperatorsV261 as operators } from './xeno-trials-operators-v261.js';
 import { getXenoTrialsHordeAirflowV255 } from './xeno-trials-horde-airflow-v255.js';
 import { getXenoTrialsFighterV96 } from './xeno-trials-data-v96.js';
 import { getXenoTrialsHordeMinigameV213 } from './xeno-trials-horde-minigames-v213.js';
@@ -10,9 +12,9 @@ const pulse = 'horde-relay-v252';
 
 export function getXenoTrialsHordeRelayV252(match) {
   const horde = match?.hordeV180;
-  if (!horde || match.phase !== 'active' || match.result || match.coopV234 || match.operationV188
+  if (!horde || match.phase !== 'active' || match.result || match.operationV188
     || match.presentation?.blocksSimulation || !getXenoTrialsHordeMinigameV213(horde.protocolId)) return null;
-  const player = match.fighters?.[0];
+  const player = operator(match);
   if (!player || player.hp <= 0 || match.timeRemaining <= 0) return null;
   const remaining = horde.nextWaveTick - match.tick;
   const incoming = horde.phase === 'intermission';
@@ -20,21 +22,26 @@ export function getXenoTrialsHordeRelayV252(match) {
   // The airflow prompt takes priority over a preview, never over an open pad.
   if (preview && getXenoTrialsHordeAirflowV255(match)) return null;
   if (horde.wave < horde.waveCount && (incoming || preview)) {
-    const pad = pads.find(x => Math.abs(x - player.x) <= halfWidth) ?? null;
-    // fighterStep records the held input after pause/release gating. At
-    // exhaustion the physical guard can flicker as stamina crosses 1. The
-    // socket still detects the held command, without granting a free block.
-    const armed = pad !== null && player.previousInput?.guard === true && player.y === 0
-      && !player.attack && !player.movesetV207?.evade && player.stun <= 0;
+    // Use the held command after pause gating, even when exhausted.
+    const contacts = operators(match).map(actor => {
+      const pad = pads.find(x => Math.abs(x - actor.x) <= halfWidth) ?? null;
+      const armed = pad !== null && actor.previousInput?.guard === true && actor.y === 0
+        && !(match.coopV234 && actor.rearmControls?.guard) && !actor.attack && !actor.movesetV207?.evade && actor.stun <= 0;
+      return { pad, armed, pivot: actor.x, slot: actor.controlSideV234 };
+    });
+    const { pad, pivot, armed } = contacts.find(c => c.armed) ?? contacts.find(c => c.pad !== null) ?? contacts[0];
+    const linkedV261 = new Set(contacts.filter(c => c.armed).map(c => c.pad)).size === 2;
     return { phase: !incoming ? 'preview' : armed ? 'armed' : 'open',
-      pad, pivot: player.x, wave: horde.wave + 1, remainingTicks: incoming ? remaining : null };
+      ...(match.coopV234 ? { contacts, linkedV261 } : {}), pad, pivot,
+      wave: horde.wave + 1, remainingTicks: incoming ? remaining : null };
   }
   if (horde.phase !== 'active' || horde.wave < 2 || remaining > 0 || remaining <= -120) return null;
   // This short-lived receipt only drives the readout. It grants nothing,
   // including after a checkpoint resume or a replay seek.
   const receipt = match.events?.find(event => event.type === pulse && event.tick === horde.nextWaveTick
     && event.wave === horde.wave && pads.includes(event.pad));
-  return { phase: receipt ? 'charged' : 'missed', pad: receipt?.pad ?? null, wave: horde.wave };
+  return { phase: receipt ? 'charged' : 'missed', pad: receipt?.pad ?? null, wave: horde.wave,
+    ...(match.coopV234 ? { linkedV261: receipt?.linkedV261 === true, slots: receipt?.slots } : {}) };
 }
 
 // The director calls once, on the transition out of intermission, after
@@ -42,10 +49,16 @@ export function getXenoTrialsHordeRelayV252(match) {
 export function resolveXenoTrialsHordeRelayV252(match, notify) {
   const relay = getXenoTrialsHordeRelayV252(match);
   if (match.paused || relay?.phase !== 'armed' || relay.remainingTicks !== 0) return;
-  const player = match.fighters[0];
-  player.stamina = getXenoTrialsFighterV96(player.id).stamina;
-  player.specialCooldown = 0;
-  notify(pulse, { wave: relay.wave, pad: relay.pad });
+  const slots = [];
+  for (const actor of operators(match)) {
+    if (relay.contacts && !relay.contacts.some(c => c.slot === actor.controlSideV234 && c.armed)) continue;
+    actor.stamina = getXenoTrialsFighterV96(actor.id).stamina;
+    actor.specialCooldown = 0;
+    if (relay.linkedV261) addXenoTrialsSuperMeterV148(actor, 12);
+    slots.push(actor.controlSideV234);
+  }
+  notify(pulse, { wave: relay.wave, pad: relay.pad,
+    ...(match.coopV234 ? { slots, linkedV261: relay.linkedV261 } : {}) });
 }
 
 const messages = {
@@ -66,6 +79,13 @@ const messages = {
 };
 
 export function getXenoTrialsHordeRelayLabelV252(view, language) {
+  const en = language === 'en';
+  if (view.linkedV261 && view.phase === 'charged') return en ? 'LINKED · BOTH RECHARGED · +12 SUPER' : 'LIAISON · DUO RECHARGÉ · +12 SUPER';
+  if (view.phase === 'charged' && view.slots?.length === 1)
+    return (en ? 'P' : 'J') + (view.slots[0] === 'player' ? 1 : 2) + (en ? ' · RECHARGED' : ' · RECHARGE RÉUSSIE');
+  if (view.contacts?.length === 2) return view.linkedV261
+    ? en ? 'LINKED · HOLD GUARD' : 'LIAISON · MAINTENEZ LA GARDE'
+    : en ? 'GUARD ON TWO SEPARATE PADS · +12 SUPER' : 'GARDE SUR DEUX DALLES DISTINCTES · +12 SUPER';
   return messages[language === 'en' ? 'en' : 'fr'][view.phase];
 }
 
@@ -82,10 +102,11 @@ export function drawXenoTrialsHordeRelayV252(ctx, view, camera, language) {
     for (const pad of pads) {
       const x = project(pad);
       if (x + half < 0 || x - half > 1000) continue;
-      const selected = pad === view.pad;
+      const selected = view.contacts ? view.contacts.some(c => c.pad === pad) : pad === view.pad;
+      const lit = !view.contacts || view.contacts.some(c => c.pad === pad && c.armed);
       ctx.fillStyle = '#061519';
       ctx.fillRect(x - half, floor, half * 2, 16);
-      ctx.fillStyle = selected ? light : '#c48e4b';
+      ctx.fillStyle = selected ? lit ? light : '#ffd184' : '#c48e4b';
       ctx.fillRect(x - half, floor, half * 2, selected ? 5 : 2);
       for (const end of [-1, 1]) ctx.fillRect(x + end * half, floor, -end * 3, 12);
       // Lit contacts flank the player marker. The marker always identifies
@@ -94,10 +115,17 @@ export function drawXenoTrialsHordeRelayV252(ctx, view, camera, language) {
         ctx.fillRect(x - half + half * i / 3 - 2, floor + 8, 4, 4);
       }
     }
-    const pivot = project(view.pivot);
-    ctx.fillStyle = '#f7fffc'; ctx.strokeStyle = '#061519'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(pivot, floor + 2); ctx.lineTo(pivot - 9, floor + 20);
-    ctx.lineTo(pivot + 9, floor + 20); ctx.closePath(); ctx.fill(); ctx.stroke();
+    for (const contact of view.contacts ?? [view]) {
+      const pivot = project(contact.pivot);
+      ctx.fillStyle = contact.slot === 'opponent' ? '#96d3ff' : '#f7fffc';
+      ctx.strokeStyle = '#061519'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(pivot, floor + 2); ctx.lineTo(pivot - 9, floor + 20);
+      ctx.lineTo(pivot + 9, floor + 20); ctx.closePath(); ctx.fill(); ctx.stroke();
+      if (contact.slot) {
+        ctx.font = 'bold 13px monospace'; ctx.textAlign = 'center'; ctx.fillStyle = '#061519';
+        ctx.fillText(contact.slot === 'player' ? '1' : '2', pivot, floor + 19);
+      }
+    }
   }
   ctx.font = 'bold 19px monospace'; ctx.textAlign = 'center';
   const label = getXenoTrialsHordeRelayLabelV252(view, language);

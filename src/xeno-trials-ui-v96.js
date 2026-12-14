@@ -1,7 +1,7 @@
 import { completeXenoTrialsModelTrainingV240, completeXenoTrialsLowDefenseTrainingV243, completeXenoTrialsAssistPunishTrainingV246,
   completeXenoTrialsProjectileDefenseTrainingV247, completeXenoTrialsWhiffTrainingV252,
   completeXenoTrialsPressureTrainingV253, completeXenoTrialsCrossupTrainingV254, completeXenoTrialsDefenseReadTrainingV255 } from './xeno-trials-progress-v96.js';
-import { buildXenoTrialsCoopConfigV236 as buildXenoTrialsCoopConfigV234, renderXenoTrialsCoopFormV236 as renderXenoTrialsCoopFormV234 } from './xeno-trials-coop-ui-v236.js';
+import { bindXenoTrialsCoopPreviewV261, buildXenoTrialsCoopConfigV261, renderXenoTrialsCoopFormV261 } from './xeno-trials-coop-ui-v261.js';
 import { saveXenoTrialsCoopCheckpointV236, loadXenoTrialsCoopCheckpointV236,
   removeXenoTrialsCoopCheckpointV236 } from './xeno-trials-coop-checkpoint-v236.js';
 import { loadXenoTrialsBindingsV234, saveXenoTrialsBindingsV234, resetXenoTrialsBindingsV234,
@@ -620,11 +620,12 @@ export class XenoTrialsUiV96 {
       const name = event.target.dataset.xtExhibition; this.renderExhibitionsV232();
       this.el('exhibition-panel').querySelector(`[data-xt-exhibition="${name}"]`)?.focus();
     });
+    bindXenoTrialsCoopPreviewV261(this.el('coop-panel'), menuTileV222, selection => { this.coopSelectionV234 = selection; });
     this.el('coop-panel').addEventListener('submit', event => {
       event.preventDefault();
       if (!this.active || !this.canCommit() || this.state().pending || this.isRunning() || this.selectionStep !== 'coop') return;
       this.coopSelectionV234 = Object.fromEntries([...event.target.querySelectorAll('[data-xt-coop]')].map(field => [field.dataset.xtCoop, field.value]));
-      const config = buildXenoTrialsCoopConfigV234(this.coopSelectionV234, this.state());
+      const config = buildXenoTrialsCoopConfigV261(this.coopSelectionV234, this.state());
       if (config) void this.launch(config, event);
     });
     this.el('advanced-panel').addEventListener('change', () => {
@@ -1177,7 +1178,7 @@ export class XenoTrialsUiV96 {
   }
   renderCoopV236() {
     const receipt = loadXenoTrialsCoopCheckpointV236(this.replayStorageV232(), this.getOwnerIdV233(), this.state());
-    this.el('coop-panel').innerHTML = `<div class="xt-activity-heading"><h2>HORDES COOPÉRATIVES</h2></div>` + renderXenoTrialsCoopFormV234(this.state(), this.coopSelectionV234, receipt);
+    this.el('coop-panel').innerHTML = renderXenoTrialsCoopFormV261(this.state(), this.coopSelectionV234, receipt, currentLanguageV185(), menuTileV222);
   }
   resumeCoopV236(event) {
     if (!this.active || !this.canCommit() || this.selectionStep !== 'coop' || this.state().pending || this.isRunning() || this.unsavedResult) return false;
@@ -1191,7 +1192,7 @@ export class XenoTrialsUiV96 {
     if (receipt.removed) this.renderCoopV236();
     else {
       const status = this.el('coop-panel').querySelector('[data-xt-coop-checkpoint-status]');
-      if (status) status.textContent = 'Reprise conservée : le stockage n’a pas accepté son effacement.';
+      if (status) status.textContent = currentLanguageV185() === 'en' ? 'Local storage could not delete the checkpoint.' : 'Le stockage local n’a pas pu effacer cette reprise.';
     }
     return receipt.removed;
   }
@@ -1199,7 +1200,9 @@ export class XenoTrialsUiV96 {
     if (!this.active || generation !== this.generation || !this.canCommit() || this.state().pending
       || ownerId !== this.getOwnerIdV233() || ownerId !== this.coopOwnerV236) return false;
     const receipt = saveXenoTrialsCoopCheckpointV236(this.replayStorageV232(), ownerId, this.state(), record);
-    this.el('coop-save-status').textContent = receipt.saved ? 'LIAISON CONSERVÉE · LES DEUX OPÉRATEURS PEUVENT REPRENDRE'
+    this.el('coop-save-status').textContent = currentLanguageV185() === 'en'
+      ? receipt.saved ? 'CHECKPOINT SAVED · BOTH PLAYERS CAN RESUME' : 'Checkpoint not saved. Try again before leaving the terminal.'
+      : receipt.saved ? 'LIAISON CONSERVÉE · LES DEUX OPÉRATEURS PEUVENT REPRENDRE'
       : 'Liaison non conservée. Réessayez avant de quitter le terminal.';
     return receipt.saved;
   }
@@ -1576,7 +1579,7 @@ export class XenoTrialsUiV96 {
       ? (currentLanguageV185() === 'en' ? 'SEALED · COMPLETE THE MIRE CAMPAIGN' : 'SCELLÉS · TERMINER LA CAMPAGNE MIRE')
       : 'SCELLÉS · TERMINER L’ENQUÊTE ARBITER';
     this.el('branches').innerHTML = TERMINAL_BRANCHES_V191.map((branch, index) => `<button type="button" data-xt-branch="${branch.id}" class="xt-branch-v119${branch.id === 'horde' ? ' xt-branch-horde' : ''}"><span class="xt-branch-code">MIRE / ${String(index + 1).padStart(2, '0')}<i aria-hidden="true">${branch.id === 'horde' ? 'CONFINEMENT' : 'ÉVALUATION'}</i></span><strong>${escapeHtml(branch.id === CHARACTER_ROUTES && currentLanguageV185() === 'en' ? 'CHARACTER ROUTES' : branch.label)}</strong><p>${escapeHtml(branch.id === CHARACTER_ROUTES && currentLanguageV185() === 'en' ? 'Follow a specimen through a series of MIRE duels and readings.' : branch.description)}</p>${branch.id === ARCHIVE_BRANCH_V191 ? `<p>${escapeHtml(archiveAccess.notice)}</p>` : ''}<span class="xt-branch-open">OUVRIR LE PROGRAMME <b aria-hidden="true">↗</b></span></button>`).join('');
-    this.el('branches').innerHTML += `<button type="button" data-xt-investigations class="xt-branch-v119"><span class="xt-branch-code">MIRE / RENSEIGNEMENT</span><strong>ENQUÊTES DE RECRUTEMENT</strong><p>Rassemblez des preuves, ouvrez les dossiers et autorisez les modèles étudiés.</p><span class="xt-branch-open">OUVRIR LES DOSSIERS ↗</span></button><button type="button" data-xt-coop-open class="xt-branch-v119"><span class="xt-branch-code">MIRE / COOPÉRATION</span><strong>DEUX OPÉRATEURS · HORDES</strong><p>Affrontez les vagues simultanément, avec deux commandes indépendantes.</p><span class="xt-branch-open">OUVRIR LE PROGRAMME ↗</span></button><button type="button" data-xt-advanced class="xt-branch-v119"><span class="xt-branch-code">MIRE / CERTIFICATION</span><strong>ATELIERS AVANCÉS</strong><p>Relais, soutien et impulsions : apprenez les nouveaux protocoles.</p><span class="xt-branch-open">OUVRIR LE PROGRAMME ↗</span></button><button type="button" data-xt-archives class="xt-branch-v119"><span class="xt-branch-code">MIRE / DÉCOUVERTE</span><strong>CARTE DES ARCHIVES</strong><p>Reliez les preuves de vos épreuves et conservez les fragments.</p><span class="xt-branch-open">OUVRIR LE PROGRAMME ↗</span></button><button type="button" data-xt-tournaments class="xt-branch-v119"><span class="xt-branch-code">MIRE / TOURNOI</span><strong>TABLEAU À HUIT</strong><p>Trois tours d’élimination entre modèles. Reprenez votre tableau sur ce terminal.</p><span class="xt-branch-open">OUVRIR LE PROGRAMME ↗</span></button><button type="button" data-xt-exhibitions class="xt-branch-v119"><span class="xt-branch-code">MIRE / EXHIBITION</span><strong>DUEL LOCAL · ÉQUIPES</strong><p>Deux opérateurs, relais et soutien de réserve. Conservez vos replays dans les archives du terminal.</p><span class="xt-branch-open">OUVRIR LE PROGRAMME ↗</span></button>`;
+    this.el('branches').innerHTML += `<button type="button" data-xt-investigations class="xt-branch-v119"><span class="xt-branch-code">MIRE / RENSEIGNEMENT</span><strong>ENQUÊTES DE RECRUTEMENT</strong><p>Rassemblez des preuves, ouvrez les dossiers et autorisez les modèles étudiés.</p><span class="xt-branch-open">OUVRIR LES DOSSIERS ↗</span></button><button type="button" data-xt-coop-open class="xt-branch-v119"><span class="xt-branch-code">MIRE / ${currentLanguageV185() === 'en' ? 'LOCAL CO-OP' : 'COOPÉRATION LOCALE'}</span><strong>${currentLanguageV185() === 'en' ? 'CO-OP HORDES' : 'HORDES COOPÉRATIVES'}</strong><p>${currentLanguageV185() === 'en' ? 'Team up for waves, boss finales and minigames.' : 'Affrontez à deux les vagues, les boss et les mini-jeux.'}</p><span class="xt-branch-open">${currentLanguageV185() === 'en' ? 'OPEN PROGRAM' : 'OUVRIR LE PROGRAMME'} ↗</span></button><button type="button" data-xt-advanced class="xt-branch-v119"><span class="xt-branch-code">MIRE / CERTIFICATION</span><strong>ATELIERS AVANCÉS</strong><p>Relais, soutien et impulsions : apprenez les nouveaux protocoles.</p><span class="xt-branch-open">OUVRIR LE PROGRAMME ↗</span></button><button type="button" data-xt-archives class="xt-branch-v119"><span class="xt-branch-code">MIRE / DÉCOUVERTE</span><strong>CARTE DES ARCHIVES</strong><p>Reliez les preuves de vos épreuves et conservez les fragments.</p><span class="xt-branch-open">OUVRIR LE PROGRAMME ↗</span></button><button type="button" data-xt-tournaments class="xt-branch-v119"><span class="xt-branch-code">MIRE / TOURNOI</span><strong>TABLEAU À HUIT</strong><p>Trois tours d’élimination entre modèles. Reprenez votre tableau sur ce terminal.</p><span class="xt-branch-open">OUVRIR LE PROGRAMME ↗</span></button><button type="button" data-xt-exhibitions class="xt-branch-v119"><span class="xt-branch-code">MIRE / EXHIBITION</span><strong>DUEL LOCAL · ÉQUIPES</strong><p>Deux opérateurs, relais et soutien de réserve. Conservez vos replays dans les archives du terminal.</p><span class="xt-branch-open">OUVRIR LE PROGRAMME ↗</span></button>`;
     this.el('branch-title').textContent = TERMINAL_BRANCHES_V191.find(branch => branch.id === this.branchV119)?.label || '';
     this.el('renew-contracts').hidden = this.branchV119 !== 'contracts';
     this.el('program-tools').hidden = this.branchV119 === 'practice';
@@ -2539,6 +2542,16 @@ export class XenoTrialsUiV96 {
     if (!horde || snapshot.phase === 'match-over')
       this.el('retry-checkpoint').hidden = this.el('retry-checkpoint-overlay').hidden = true;
     const coop = snapshot.coopViewV234;
+    const english = currentLanguageV185() === 'en';
+    const assets = snapshot.coopCheckpointV236?.assetsV261;
+    const waiting = assets === 'loading' || assets === 'failed';
+    const resumeButton = this.el('resume-overlay');
+    const newlyReady = resumeButton.disabled && !waiting;
+    resumeButton.disabled = waiting;
+    const resumeLabel = assets === 'failed' ? (english ? 'LOAD FAILED' : 'CHARGEMENT IMPOSSIBLE')
+      : waiting ? (english ? 'LOADING…' : 'CHARGEMENT…') : english ? 'RESUME' : 'REPRENDRE';
+    if (resumeButton.textContent !== resumeLabel) resumeButton.textContent = resumeLabel;
+    if (coop) this.el('coop-save').textContent = english ? 'SAVE CHECKPOINT' : 'CONSERVER LA LIAISON';
     this.el('coop-save').hidden = this.el('coop-save-status').hidden = !coop || Boolean(snapshot.replayV232);
     this.el('coop-save').disabled = !snapshot.paused || !snapshot.coopCheckpointV236?.canSave;
     const exhibition = snapshot.exhibitionViewV232 || (coop ? { controls: 'local', format: 'coop' } : null), replay = snapshot.replayV232;
@@ -2604,7 +2617,7 @@ export class XenoTrialsUiV96 {
       if (operation) this.el('operation-input-hint').textContent = `E / ${formatXenoTrialsPadControlV235(profile.player.actions.interact)} / INTERAGIR : maintenez au sol près de la cible. Quittez les zones annoncées avant leur activation.`;
     } else this.el('operation-input-hint').textContent = 'E / L3 / INTERAGIR : maintenez au sol près de la cible indiquée. Évitez les zones de danger annoncées avant leur activation.';
     this.el('exhibition-leave').hidden = !exhibition;
-    this.el('exhibition-leave').textContent = coop ? 'RETOUR AUX HORDES COOPÉRATIVES' : this.activeAdvancedV234 ? 'RETOUR AUX ATELIERS' : this.activeTournamentRunV233 ? (currentLanguageV185() === 'en' ? 'BACK TO BRACKET' : 'RETOUR AU TABLEAU') : 'RETOUR AUX EXHIBITIONS';
+    this.el('exhibition-leave').textContent = coop ? (english ? 'BACK TO CO-OP HORDES' : 'RETOUR AUX HORDES COOPÉRATIVES') : this.activeAdvancedV234 ? 'RETOUR AUX ATELIERS' : this.activeTournamentRunV233 ? (currentLanguageV185() === 'en' ? 'BACK TO BRACKET' : 'RETOUR AU TABLEAU') : 'RETOUR AUX EXHIBITIONS';
     if (this.inCouncilV252()) this.el('exhibition-leave').textContent = this.routeReturnLabelV253();
     this.el('replay-controls').hidden = !replay;
     this.el('replay-takeover').hidden = !replay || snapshot.config?.exhibitionV232?.mode !== 'duel';
@@ -2621,7 +2634,14 @@ export class XenoTrialsUiV96 {
     this.root.setAttribute('data-xt-mode', horde ? 'horde' : 'duel');
     this.el('combat-hud').setAttribute('data-horde', String(Boolean(horde)));
     this.el('combat-hud').setAttribute('data-coop', String(Boolean(coop)));
-    const sideLabel = this.el('opponent-vitals').querySelector?.('.xt-side'); if (sideLabel) sideLabel.textContent = coop ? 'PARTENAIRE' : 'ADVERSAIRE';
+    for (const [i, side] of ['player', 'opponent'].entries()) {
+      const sideLabel = this.el(`${side}-vitals`).querySelector?.('.xt-side');
+      if (!sideLabel) continue;
+      const down = coop && hudFighters[i].hp <= 0;
+      sideLabel.textContent = coop ? (english ? 'P' : 'J') + (i + 1) + (down ? ' · KO' : i
+        ? english ? ' · PARTNER' : ' · PARTENAIRE' : english ? ' · LEAD' : ' · PILOTE')
+        : i ? 'ADVERSAIRE' : 'VOUS';
+    }
     this.el('opponent-vitals').hidden = Boolean(horde) && !coop;
     this.el('horde-hud').hidden = !horde;
     this.el('boss-hud').hidden = !horde?.boss;
@@ -2780,8 +2800,8 @@ export class XenoTrialsUiV96 {
     skip.hidden = skip.disabled = !snapshot.canSkipSequenceV212;
     skip.textContent = team?.phase === 'offered' ? 'PASSER LA CONSIGNATION' : outroPlaying ? 'PASSER LA SÉQUENCE FINALE'
       : practice?.awaitingOutroV211 ? 'FERMER LA PRÉSENTATION FINALE' : 'PASSER LA PRÉSENTATION';
-    this.el('pause').disabled = Boolean(advanced && advanced.state !== 'active' || !replay && (practice && practice.state !== 'active' || snapshot.phase === 'match-over' && !outroPlaying || this.unsavedResult));
-    this.el('pause').textContent = snapshot.paused ? 'REPRENDRE' : 'PAUSE';
+    this.el('pause').disabled = waiting || Boolean(advanced && advanced.state !== 'active' || !replay && (practice && practice.state !== 'active' || snapshot.phase === 'match-over' && !outroPlaying || this.unsavedResult));
+    this.el('pause').textContent = snapshot.paused ? resumeLabel : 'PAUSE';
     // A timed exercise that expired on pause can only restart or leave.
     // Keep those actions reachable instead of opening an inert resume dialog.
     this.el('pause-overlay').hidden = !snapshot.paused || Boolean(advanced && advanced.state !== 'active')
@@ -2798,7 +2818,8 @@ export class XenoTrialsUiV96 {
     this.el('abandon-overlay').disabled = !canAbandon;
     // A newly visible modal must own keyboard focus. Background/visibility
     // pauses wait for the next explicit interaction instead of stealing focus.
-    if (!this.el('pause-overlay').hidden && !wasPaused && !this.root.ownerDocument?.hidden
+    if (!this.el('pause-overlay').hidden && !waiting && (!wasPaused || newlyReady && this.el('controls').hidden
+      && !this.el('pause-overlay').contains?.(this.root.ownerDocument?.activeElement)) && !this.root.ownerDocument?.hidden
       && this.root.ownerDocument?.hasFocus?.() !== false)
       this.el('resume-overlay').focus({ preventScroll: true });
     this.root.setAttribute('data-xt-paused', String(snapshot.paused));
@@ -3002,7 +3023,7 @@ export class XenoTrialsUiV96 {
     const preparationStep = this.selectionStep === 'target' ? 'fighters' : this.selectionStep;
     this.el('steps').innerHTML = [['fighters','01 · COMBATTANTS'],['arena','02 · ARÈNE'],['combat',horde ? horde?.operation ? '03 · OPÉRATION' : '03 · HORDE' : '03 · DUEL']].map(([id,label]) => `<span ${id === preparationStep ? 'aria-current="step"' : ''}>${label}</span>`).join('');
     this.el('new-duel').hidden = this.branchV119 === 'practice' || Boolean(this.activeAdvancedV234) || this.selectionStep !== 'combat' || running || Boolean(state.pending) || Boolean(this.unsavedResult);
-    this.el('new-duel').textContent = this.runtime?.getState().coopViewV234 ? 'RETOUR AUX HORDES COOPÉRATIVES' : this.activeAdvancedV234 ? 'RETOUR AUX ATELIERS' : this.activeTournamentRunV233 ? (currentLanguageV185() === 'en' ? 'BACK TO BRACKET' : 'RETOUR AU TABLEAU') : this.runtime?.getState().config.exhibitionV232 ? 'RETOUR AUX EXHIBITIONS' : state.modesV119.challengeRun ? 'POURSUIVRE LA SÉRIE' : this.activityV119 && this.branchV119 !== 'on-demand' ? 'RETOUR AUX ÉVALUATIONS' : 'PRÉPARER UN AUTRE DUEL';
+    this.el('new-duel').textContent = this.runtime?.getState().coopViewV234 ? (currentLanguageV185() === 'en' ? 'BACK TO CO-OP HORDES' : 'RETOUR AUX HORDES COOPÉRATIVES') : this.activeAdvancedV234 ? 'RETOUR AUX ATELIERS' : this.activeTournamentRunV233 ? (currentLanguageV185() === 'en' ? 'BACK TO BRACKET' : 'RETOUR AU TABLEAU') : this.runtime?.getState().config.exhibitionV232 ? 'RETOUR AUX EXHIBITIONS' : state.modesV119.challengeRun ? 'POURSUIVRE LA SÉRIE' : this.activityV119 && this.branchV119 !== 'on-demand' ? 'RETOUR AUX ÉVALUATIONS' : 'PRÉPARER UN AUTRE DUEL';
     this.el('restart').hidden = !state.pending || running;
     if (this.inCouncilV252()) this.el('new-duel').textContent = this.routeReturnLabelV253();
     this.el('abandon').hidden = !state.pending;

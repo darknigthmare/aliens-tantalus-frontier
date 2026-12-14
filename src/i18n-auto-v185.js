@@ -955,7 +955,11 @@ function patchCanvas(globalRef) {
   for (const name of ['fillText', 'strokeText', 'measureText']) {
     const original = prototype[name];
     if (typeof original !== 'function') continue;
-    prototype[name] = function translatedCanvasText(text, ...rest) { return original.call(this, autoTranslateV185(text), ...rest); };
+    prototype[name] = function translatedCanvasText(text, ...rest) {
+      // The named Trials challenge shares its French name with a campaign stat.
+      const title = text === 'CADENCE' && this.canvas?.dataset?.xt === 'canvas';
+      return original.call(this, title ? text : autoTranslateV185(text), ...rest);
+    };
   }
   Object.defineProperty(prototype, '__atfI18nV185', { value: true });
 }

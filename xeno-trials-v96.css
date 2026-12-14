@@ -981,3 +981,76 @@
   }
   .xt-podium-v260 section:nth-child(2) ol { background:linear-gradient(#647f77,#647f77) right center / 1px 50% no-repeat; }
 }
+
+/* V261 · Local co-op terminal */
+#xeno-trials-v96 [data-xt="coop-panel"] {
+  --xt-link:#9ed9ca; --xt-signal:#f2cd83; --xt-wire:#486463;
+  box-sizing:border-box; width:min(100%,1060px); padding:clamp(12px,2.1vw,25px);
+  color:#ecf2e9; background:linear-gradient(120deg,#14282e,#0b161c 65%); border-top:3px solid var(--xt-signal);
+}
+[data-xt="coop-panel"] :is(div,select,label,input,button,form,section,header) { min-width:0; box-sizing:border-box; }
+#xeno-trials-v96 [data-xt-coop-form] {
+  display:grid; gap:14px clamp(14px,2vw,24px); grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);
+}
+[data-xt-coop-form] > :is(header,.xt-coop-groups-v261,.xt-coop-picker-v261) { grid-column:1/-1; }
+[data-xt-coop-form] header { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; }
+#xeno-trials-v96 [data-xt-coop-form] h2 { margin:.16em 0 0; color:#faf5e5; font-size:clamp(1.3rem,2.3vw,2rem); line-height:1.12; }
+[data-xt-coop-form] :is(header,h3) small, [data-xt-coop-brief] dt {
+  display:block; text-transform:uppercase; letter-spacing:.08em; font:600 .74rem/1.35 ui-monospace,monospace; color:var(--xt-link);
+}
+.xt-coop-groups-v261,.xt-coop-picker-v261 { display:grid; gap:6px; grid-template-columns:repeat(5,minmax(0,1fr)); }
+.xt-coop-picker-v261 { grid-template-columns:44px minmax(0,1fr) 44px; }
+#xeno-trials-v96 [data-xt-coop-form] :is([data-xt-coop-step],[data-xt-coop-group]) {
+  display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:2px 10px; cursor:pointer;
+  background:#0b1a1f; color:#d9ece5; border:1px solid var(--xt-wire); min-height:44px; padding:6px;
+  font-weight:700; font-size:.92rem; line-height:1.2;
+}
+#xeno-trials-v96 [data-xt-coop-form] button[data-xt-coop-step] { color:var(--xt-signal); font-size:1.4rem; }
+#xeno-trials-v96 [data-xt-coop-form] [data-xt-coop-group][aria-pressed=true] { background:#f2cd83; color:#142023; border-color:#fff2c3; }
+#xeno-trials-v96 [data-xt-coop-group] b { font:600 .82rem ui-monospace,monospace; opacity:.85; }
+#xeno-trials-v96 [data-xt-coop-form] button:is(:focus-visible,:hover) { outline:2px solid var(--xt-link); outline-offset:2px; }
+#xeno-trials-v96 [data-xt-coop-form] :is(input,select) { width:100%; height:44px; font-size:.95rem; border-color:var(--xt-wire); text-overflow:ellipsis; }
+#xeno-trials-v96 [data-xt-coop-form] [data-xt-coop=protocolId] { color:#ffe0a3; font-weight:bold; text-align:center; }
+[data-xt-coop-brief] { border:1px solid var(--xt-wire); background:#081518; }
+.xt-coop-arena-v261 { height:clamp(135px,16vw,185px); position:relative; overflow:hidden; background:linear-gradient(135deg,#183336,#0f161b); }
+#xeno-trials-v96 .xt-coop-arena-v261 .xt-local-preview-v222 > b { width:max(100cqw, calc(100cqh * var(--xt-menu-ratio))); }
+#xeno-trials-v96 .xt-coop-arena-v261 h3 {
+  position:absolute; inset:auto 0 0; font-size:clamp(1.1rem,1.7vw,1.42rem); line-height:1.25; padding:40px 15px 12px;
+  margin:0; color:#fff7e5; background:linear-gradient(transparent,#020c10ee 75%);
+}
+[data-xt-coop-brief] dl { display:grid; grid-template-columns:repeat(3,1fr); margin:0; border-block:1px solid var(--xt-wire); background:#14292d; }
+[data-xt-coop-brief] dl > div { padding:9px 2px; text-align:center; }
+[data-xt-coop-brief] dl > div+div { border-left:1px solid var(--xt-wire); }
+[data-xt-coop-brief] dd { font:bold 1.35rem/1.35 ui-monospace,monospace; margin:0; color:#f8f3e6; }
+[data-xt-coop-brief] strong { display:block; color:var(--xt-signal); margin:12px 14px 0; font-size:.93rem; }
+#xeno-trials-v96 [data-xt="coop-panel"] p { margin:0; line-height:1.46; color:#d4e4de; font-size:.92rem; }
+#xeno-trials-v96 [data-xt-coop-brief] p { padding:12px 14px; }
+.xt-coop-crew-v261 { display:grid; gap:12px; align-content:start; }
+.xt-coop-crew-v261 > small { color:#bcd6cc; text-align:center; font-size:.84rem; }
+.xt-coop-crew-v261 > [data-xt-coop-status]:empty { display:none; }
+.xt-coop-operator-v261 { grid-template-columns:72px minmax(0,1fr); align-items:center; }
+[data-xt-coop-model] { display:block; width:100%; height:72px; grid-row:1/3; background:#030d10; border-left:2px solid var(--xt-link); }
+[data-xt-coop-model=partner] { border-color:var(--xt-signal); }
+[data-xt-coop-checkpoint] { display:flex; flex-wrap:wrap; align-items:center; gap:8px; border-top:1px solid var(--xt-wire); padding-top:14px; margin-top:16px; }
+[data-xt-coop-checkpoint] p { flex:1 1 300px; }
+@media (max-width:760px) {
+  #xeno-trials-v96 [data-xt-coop-form] { grid-template-columns:minmax(0,1fr); gap:10px; }
+  .xt-coop-groups-v261 { grid-template-columns:repeat(6,minmax(0,1fr)); }
+  [data-xt-coop-group] { grid-column:span 2; }
+  [data-xt-coop-group]:nth-child(n+4) { grid-column:span 3; }
+  #xeno-trials-v96 [data-xt-coop-form] [data-xt-coop-group] { padding:5px 1px; font-size:.84rem; gap:2px 5px; }
+  #xeno-trials-v96 [data-xt-coop-form] [data-xt-coop=protocolId] { font-size:.82rem; text-align:left; padding-inline:5px; }
+  [data-xt-coop-checkpoint] button { flex:1 1 180px; }
+}
+#xeno-trials-v96[data-xt-step="coop"] .xt-steps { display:none; }
+#xeno-trials-v96 .xt-coop-arena-v261 .xt-local-preview-v222 { filter:brightness(1.8); }
+#xeno-trials-v96 [data-xt-coop-model] .xt-local-preview-v222 { filter:brightness(1.45); }
+#xeno-trials-v96 [data-xt="coop-panel"] button.button { min-height:44px; font-size:.8rem; letter-spacing:.05em; }
+#xeno-trials-v96 [data-xt="coop-panel"] button.primary { font-weight:bold; font-size:.98rem; }
+.xt-coop-crew-v261 summary { cursor:pointer; color:var(--xt-link); font-size:.9rem; padding:8px 0; }
+.xt-coop-waves-v261 {
+  position:absolute; inset:10px 10px auto auto; display:grid; gap:3px; text-align:right;
+  font:.76rem/1.3 ui-monospace,monospace; color:var(--xt-link); background:#020d10d9;
+  border-right:2px solid var(--xt-link); padding:5px 8px;
+}
+.xt-coop-waves-v261 b { color:#fff8e6; font-size:.9rem; }

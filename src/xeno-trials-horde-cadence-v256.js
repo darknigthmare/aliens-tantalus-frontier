@@ -1,3 +1,4 @@
+import { getXenoTrialsOperatorV261 as operator, getXenoTrialsOperatorsV261 as operators } from './xeno-trials-operators-v261.js';
 import { getXenoTrialsFighterV96 } from './xeno-trials-data-v96.js';
 import { currentLanguageV185 } from './i18n-v185.js';
 
@@ -72,7 +73,7 @@ export function advanceXenoTrialsHordeCadenceV256(match, kills, notify) {
   const horde = match.hordeV180, state = horde.cadenceV256;
   const protocol = byId.get(horde.protocolId);
   if (!state || !protocol || horde.phase !== 'active' || match.phase !== 'active' || match.paused || match.result
-    || match.coopV234 || match.operationV188 || match.fighters[0].hp <= 0 || !(match.timeRemaining > 0)) return;
+    || match.operationV188 || !(operator(match)?.hp > 0) || !(match.timeRemaining > 0)) return;
   const beats = protocol.beatsV256, ticks = beats * beatTicks, wave = horde.wave;
   const elapsed = match.tick - state.openedTick;
   // A KO exactly on the final beat is still a success.
@@ -85,9 +86,13 @@ export function advanceXenoTrialsHordeCadenceV256(match, kills, notify) {
   state.openedTick = 0;
   const pairs = Math.floor(contacts / 2);
   if (pairs) {
-    const player = match.fighters[0], maximum = getXenoTrialsFighterV96(player.id).stamina;
-    const stamina = Math.min(maximum - player.stamina, pairs * perPair);
-    player.stamina += stamina;
+    // A pair belongs to the team, including a KO by each operator.
+    let stamina = 0;
+    for (const actor of operators(match)) {
+      const gain = Math.min(getXenoTrialsFighterV96(actor.id).stamina - actor.stamina, pairs * perPair);
+      actor.stamina += gain;
+      stamina = Math.max(stamina, gain);
+    }
     state.pairs += pairs;
     notify('horde-cadence-v256', { wave, beats, kills: pairs * 2, stamina });
   }
@@ -127,7 +132,7 @@ export function forwardXenoTrialsHordeCadenceV256(a, b) {
 export function getXenoTrialsHordeCadenceV256(match) {
   const horde = match?.hordeV180, state = horde?.cadenceV256, protocol = state && byId.get(horde.protocolId);
   if (!protocol || match.phase !== 'active' || match.paused || match.result || match.presentation?.blocksSimulation
-    || match.coopV234 || match.operationV188 || !(match.timeRemaining > 0) || !(match.fighters?.[0]?.hp > 0)) return null;
+    || match.operationV188 || !(match.timeRemaining > 0) || !(operator(match)?.hp > 0)) return null;
   const beats = protocol.beatsV256;
   const remaining = state.openedTick ? state.openedTick + beats * beatTicks - match.tick : 0;
   // Only short feedback uses the event ring. Losing it never clears a pair.

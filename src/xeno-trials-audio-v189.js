@@ -53,6 +53,8 @@ const recipes = Object.freeze({
   boss: { priority: 88, cooldown: 90, tones: [[103, .22, 'triangle', .065, 44], [226, .16, 'sine', .035, -46]] },
   warning: { priority: 85, cooldown: 60, tones: [[675, .10, 'sine', .035, -115]] },
   hazard: { priority: 76, cooldown: 18, tones: [[147, .10, 'sawtooth', .035, -93]] },
+  linkedPads: { priority: 94, cooldown: 30, tones: [[392, .22, 'sine', .04, 131], [587, .28, 'triangle', .024, 197]] },
+  partnerDown: { priority: 96, cooldown: 60, tones: [[332, .29, 'triangle', .04, -166], [166, .33, 'sine', .035, -83]] },
   objective: { priority: 90, cooldown: 20, tones: [[365, .11, 'sine', .045, 125], [705, .12, 'triangle', .025, -60]] },
   victory: { priority: 100, cooldown: 120, tones: [[294, .23, 'sine', .045, 115], [620, .19, 'triangle', .025, 73]] },
   defeat: { priority: 100, cooldown: 120, tones: [[178, .24, 'triangle', .055, -105]] },
@@ -78,7 +80,8 @@ function cueFor(event, snapshot) {
     case 'acid-contact-v152': return 'acid';
     case 'synth-detonation': case 'xeno-detonation': case 'burster-death-v151': return 'burst';
     case 'horde-formation-v254': return 'shatter';
-    case 'horde-relay-v252': return 'objective';
+    case 'horde-relay-v252': return snapshot.coopV234 && event.linkedV261 === true ? 'linkedPads' : 'objective';
+    case 'coop-player-ko-v234': return snapshot.coopV234 && !snapshot.result ? 'partnerDown' : null;
     case 'horde-purge-v253': return event.outcome === 'reversed' ? 'objective' : 'vent';
     case 'horde-cadence-start-v256': return 'pairStart';
     case 'horde-cadence-v256': return 'pair';

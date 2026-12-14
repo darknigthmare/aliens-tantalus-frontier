@@ -7,17 +7,23 @@ import { XENO_TRIALS_HORDE_PROTOCOLS_V180, XENO_TRIALS_HORDE_LIMITS_V180 as limi
 export const XENO_TRIALS_COOP_PROTOCOLS_V234 = XENO_TRIALS_HORDE_PROTOCOLS_V180;
 
 export function normalizeXenoTrialsCoopV234(config = {}) {
+  if (!XENO_TRIALS_COOP_PROTOCOLS_V234.some(entry => entry.id === config.coopV234?.protocolId)) return null;
+  return normalizeXenoTrialsCoopRosterV261(config);
+}
+
+// Shared admission checks. The caller resolves the protocol against its
+// own versioned catalog before normalizing the partner and exclusions.
+export function normalizeXenoTrialsCoopRosterV261(config) {
   const value = config.coopV234;
   if (!value || typeof value !== 'object' || config.activityV119 || config.operationV188 || config.exhibitionV232
     || config.practice || config.practiceV164 || config.practiceV207 || config.practiceV208 || config.practiceV232
     || config.practiceSandboxV208 || config.training || config.trainingV164
     || config.resumeSnapshot || config.resumeDuelSnapshot) return null;
-  const protocol = XENO_TRIALS_COOP_PROTOCOLS_V234.find(entry => entry.id === value.protocolId);
   const partner = getXenoTrialsFighterV96(value.partnerId);
-  if (!protocol || !partner || partner.id !== value.partnerId) return null;
+  if (!partner || partner.id !== value.partnerId) return null;
   const partnerVariant = value.partnerVariant ?? partner.variants[0] ?? null;
   if (partner.variants.length ? !partner.variants.includes(partnerVariant) : partnerVariant !== null) return null;
-  return { partnerId: partner.id, partnerVariant, protocolId: protocol.id };
+  return { partnerId: partner.id, partnerVariant, protocolId: value.protocolId };
 }
 
 /** Both input owners have the friendly combat side. The controller's historical
@@ -49,7 +55,7 @@ function advanceDirector(match, native) {
   const { player, partner, enemies } = getXenoTrialsCoopActorsV234(match);
   // V180 owns one survivor slot. Its temporary view excludes P2 so P2 cannot
   // count as an enemy, consume a wave slot, receive weak HP, or be retired.
-  const view = { ...match, fighters: [player, ...enemies] };
+  const view = { ...match, fighters: [player, ...enemies], directorPartnerV261: partner };
   const cleared = advanceXenoTrialsHordeDirectorV180(view, native.spawnEnemy, native.event);
   match.fighters = [player, partner, ...view.fighters.slice(1)];
   match.projectiles = view.projectiles;

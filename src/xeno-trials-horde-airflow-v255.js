@@ -1,3 +1,4 @@
+import { getXenoTrialsOperatorV261 as operator, getXenoTrialsOperatorsV261 as operators } from './xeno-trials-operators-v261.js';
 import { getXenoTrialsHordeGateV213, getXenoTrialsHordeMinigameV213 } from './xeno-trials-horde-minigames-v213.js';
 import { getXenoTrialsBodyBoundsV105, XENO_TRIALS_ARENA_V105 as arena } from './xeno-trials-geometry-v105.js';
 
@@ -12,7 +13,7 @@ function cycle(match) {
   const horde = match?.hordeV180;
   if (!horde || horde.phase !== 'active' || horde.remaining !== 0 || !horde.alive
     || match.paused || match.result || match.phase !== 'active' || !(match.timeRemaining > 0)
-    || match.coopV234 || match.operationV188 || !(match.fighters?.[0]?.hp > 0)
+    || match.operationV188 || !(operator(match)?.hp > 0)
     || !Number.isSafeInteger(horde.nextSpawnTick) || !Number.isSafeInteger(horde.nextWaveTick)) return null;
   const first = Math.max(horde.nextSpawnTick + 48, horde.nextWaveTick + (horde.wave === horde.waveCount ? 480 : 120));
   const activationTick = first + warningTicks, endTick = activationTick + activeTicks;
@@ -35,6 +36,14 @@ function control(player) {
 // Calculate from the inner body edge, not the tail or feet. No pulling
 // through the operator or out of the arena. Existing attacks, airborne
 // paths, evasions, knockdowns and boss footing take priority over the vent.
+function controller(match, gate) {
+  const team = operators(match);
+  // A shared fan has one direction per step. The nearer active guard on
+  // the boosted side gets priority, with stable slot order on a tie.
+  const steering = team.filter(actor => control(actor) !== 'neutral');
+  return steering.sort((a, b) => gate === 'right' ? b.x - a.x : a.x - b.x)[0] ?? team[0];
+}
+
 function displacement(player, body, enemy, gate, mode) {
   if (enemy.side !== 'opponent' || enemy.hp <= 0 || enemy.enemyRankV186 === 'boss' || enemy.y !== 0
     || enemy.attack || enemy.stun > 0 || enemy.movesetV207?.evade || enemy.groundRecoveryV211) return 0;
@@ -55,12 +64,19 @@ export function advanceXenoTrialsHordeAirflowV255(match, notify) {
   if (!timing) return;
   if (match.tick === timing.activationTick - warningTicks) notify('horde-airflow-warning-v255', timing);
   if (match.tick < timing.activationTick) return;
-  const player = match.fighters[0], mode = control(player);
+  const player = controller(match, timing.gate), mode = control(player);
   let affected = 0;
   if (mode !== 'neutral') {
     const body = getXenoTrialsBodyBoundsV105(player);
+    const partner = match.coopV234 && operators(match).find(a => a !== player && a.y === 0);
+    const barrier = partner && getXenoTrialsBodyBoundsV105(partner);
     for (const enemy of match.fighters) {
-      const delta = displacement(player, body, enemy, timing.gate, mode);
+      let delta = displacement(player, body, enemy, timing.gate, mode);
+      if (delta && barrier && (partner.x - enemy.x) * delta > 0) {
+        const bounds = getXenoTrialsBodyBoundsV105(enemy);
+        const room = delta > 0 ? barrier.left - bounds.right : bounds.left - barrier.right;
+        delta = Math.sign(delta) * Math.min(Math.abs(delta), Math.max(0, room));
+      }
       if (delta) { enemy.x += delta; affected++; }
     }
   }
@@ -71,10 +87,11 @@ export function getXenoTrialsHordeAirflowV255(match) {
   if (match?.presentation?.blocksSimulation) return null;
   const timing = cycle(match);
   if (!timing) return null;
-  const player = match.fighters[0], body = getXenoTrialsBodyBoundsV105(player);
+  const player = controller(match, timing.gate), body = getXenoTrialsBodyBoundsV105(player);
   const warning = match.tick < timing.activationTick;
   return { ...timing, phase: warning ? 'warning' : 'active', mode: control(player),
     remaining: (warning ? timing.activationTick : timing.endTick) - match.tick,
+    ...(match.coopV234 && control(player) !== 'neutral' ? { slot: player.controlSideV234 } : {}),
     left: body.left, right: body.right };
 }
 
@@ -130,7 +147,8 @@ export function drawXenoTrialsHordeAirflowV255(ctx, match, camera, language, red
   ctx.textAlign = 'center';
   ctx.fillStyle = pale;
   ctx.font = 'bold 17px monospace';
-  ctx.fillText(title + ' ' + time, 500, 504);
+  const slot = view.slot ? (en ? 'P' : 'J') + (view.slot === 'player' ? '1 · ' : '2 · ') : '';
+  ctx.fillText(slot + title + ' ' + time, 500, 504);
   ctx.font = 'bold 15px monospace';
   ctx.fillText((en ? 'BOOST · ' : 'DÉBIT + · ') + gate, 500, 524);
   ctx.font = 'bold 18px monospace';
