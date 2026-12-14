@@ -1,5 +1,24 @@
 # Reprise technique et validation — Alien: Earth V12
 
+## Continuation PASS20 — 14 décembre 2026
+
+Le paquet de 233 fichiers contient 34 scripts, une feuille de style, une page HTML et 197 PNG de 385 519 493 octets. Les 25 ajouts représentent 48 029 566 octets.
+
+Les 26 tenues des 25 rôles ont désormais un cycle de marche en salle. Les 20 portraits animés représentent des tenues déjà comptées dans ce total. Les relais sont des exercices indépendants. Ils ne modifient ni la progression ni les points de vue de la campagne. Ils ne prouvent aucune présence dans la série.
+
+Le moteur des relais charge la salle et son chapitre, puis déplace le personnage sur une ligne libre avec les collisions du jeu. Le poste de collecte reprend l’abscisse de l’archive. Sa profondeur est celle du couloir d’exercice. Le jeu retient les codes des tenues livrées et un seul parcours dans `sessionStorage` sous `earth.field-relays.20`. La reprise vérifie l’abscisse, le sens de marche et le chargement du relevé.
+
+Pour reproduire les contrôles, lancer le serveur et le pilote dans deux terminaux.
+
+```sh
+python -m http.server 8775 --bind 127.0.0.1 --directory modules/alien-earth/v12
+python -B scripts/qa-earth-relays-pass20-20261214.py http://127.0.0.1:8775 /tmp/earth-relays field
+python -B scripts/qa-earth-relays-pass20-20261214.py http://127.0.0.1:8775 /tmp/earth-relays other
+node --test --test-concurrency=1 modules/alien-earth/v12/tests/*.test.mjs
+```
+
+Le pilote utilise les touches et les commandes tactiles du module. Le mode d’inspection observe les positions et les images. Pour l’escorte en campagne seulement, il place le joueur au point de secours AE-11. Le [relevé PASS20](PASS20_20261214.json) documente la portée des essais.
+
 ## Continuation PASS19 — 14 décembre 2026
 
 Les vingt planches ajoutent 34 894 091 octets. Le module réunit 32 scripts, 172 PNG (337 489 927 octets), une feuille de style et une page HTML. Les 206 fichiers publics sont recensés dans les admissions Earth.

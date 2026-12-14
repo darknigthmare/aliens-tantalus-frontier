@@ -2246,6 +2246,21 @@ const BIBLES_SOURCE_ONLY_PASS19_20261214 = new Set([
   'scripts/verify-mer-voyages-pass19-20261214.mjs',
 ]);
 
+const BIBLES_SOURCE_ONLY_PASS20_20261214 = new Set([
+  'docs/development/BIBLES_CONTINUATION_PASS20_20261214.json',
+  'docs/development/TANTALUS_SUIVI_BIBLES_PASS20_20261214.xlsx',
+  'docs/development/COVENANT_PASS20_20261214.json',
+  'docs/development/PLAYER_ENSEMBLES_PASS20_20261214.json',
+  'scripts/verify-bibles-continuation-pass20-20261214.mjs',
+  'scripts/completion-pass20.mjs',
+  'scripts/verify-completion-pass20.mjs',
+  'scripts/verify-mer-archives-pass20-20261214.mjs',
+  'scripts/verify-covenant-controls-pass20.mjs',
+  'scripts/qa-covenant-controls-pass20.py',
+  'scripts/qa-player-ensembles-pass20.py',
+  'scripts/verify-player-ensembles-pass20.mjs',
+]);
+
 export function isPublicDistributionPathV86(path, { directory = false, built = false } = {}) {
   if (built && typeof path === 'string' && (path === 'scripts' || path.startsWith('scripts/'))) return false;
   if (BIBLES_SOURCE_ONLY_PASS9_20261212.has(path)) return !built && !directory;
@@ -2259,6 +2274,7 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   if (BIBLES_SOURCE_ONLY_PASS17_20261214.has(path)) return !built && !directory;
   if (BIBLES_SOURCE_ONLY_PASS18_20261214.has(path)) return !built && !directory;
   if (BIBLES_SOURCE_ONLY_PASS19_20261214.has(path)) return !built && !directory;
+  if (BIBLES_SOURCE_ONLY_PASS20_20261214.has(path)) return !built && !directory;
   if (/^assets\/audio\/music(?:\/|$)/i.test(path)) return directory ? path === 'assets/audio/music' : AUDIO_FILES.has(path);
   const aliensFurnitureAdmissionV131 = publicAliensFurniturePathAdmissionV131(path, { directory, built });
   if (aliensFurnitureAdmissionV131 !== null) return aliensFurnitureAdmissionV131;
@@ -2462,6 +2478,7 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   if (/^src\/nacre-lighthouse(?:-ui)?-pass18/i.test(path)) return !directory && (path === 'src/nacre-lighthouse-pass18.js' || path === 'src/nacre-lighthouse-ui-pass18.js');
   if (/^src\/nacre-pools(?:-ui)?-pass19/i.test(path)) return !directory && (path === 'src/nacre-pools-pass19.js' || path === 'src/nacre-pools-ui-pass19.js');
   if (/^src\/squad-crew-limbs-pass19/i.test(path)) return !directory && (path === 'src/squad-crew-limbs-pass19.js');
+  if (/^src\/player-ensembles-pass20/i.test(path)) return !directory && (path === 'src/player-ensembles-pass20.js');
   if (/^src\/squad-crew-profiles-pass18/i.test(path)) return !directory && (path === 'src/squad-crew-profiles-pass18.js');
   const voyageCanopyAdmissionV191 = publicVoyageCanopyPathAdmissionV191(path, { directory });
   if (voyageCanopyAdmissionV191 !== null) return voyageCanopyAdmissionV191;

@@ -138,6 +138,74 @@ export async function verifyCovenantAssetsV011(root) {
   return { sprites: compiled.entries.length, bytes: compiled.entries.reduce((n, row) => n + row.bytes, 0) };
 }
 
+// The recovered template uses font-dependent pictographs and assigns phone
+// shortcuts by child position. Its "leave memory" button is conditional.
+// Keep the original DOM targets and accessible names on the shipping page.
+function installCovenantControls(html) {
+  function icon(path) {
+    return '<svg class="helm-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false" '
+      + 'fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'
+      + '<path d="' + path + '"/></svg>';
+  }
+  function button(selector, path, label, keepText = false) {
+    const target = new RegExp('(<button ' + selector + '[^>]*>)([^<]*(?:<kbd>[^<]+</kbd>)?)</button>', 'g');
+    const matches = [...html.matchAll(target)];
+    assert.equal(matches.length, 1, 'Expected one control ' + selector);
+    const [[, tag, text]] = matches;
+    const titled = tag.includes(' title=') ? tag : tag.slice(0, -1) + ' title="' + label + '">';
+    const accessible = tag.includes(' aria-label=') ? titled : titled.slice(0, -1) + ' aria-label="' + label + '">';
+    const caption = keepText ? '<span class="helm-caption">' + text + '</span>' : '';
+    html = html.replace(target, () => accessible + icon(path) + caption + '</button>');
+  }
+  button('id="fidelityBtn"', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 16v-5h-2M12 7v.4', 'Références', true);
+  button('id="leaveScene"', 'M10 4H4v16h6M9 12h12m-5-5 5 5-5 5', 'Quitter le souvenir', true);
+  button('id="mapBtn"', 'm3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3ZM9 3v15m6-12v15', 'Carte', true);
+  button('id="codexBtn"', 'M3 19V5h7l2 3h9v11ZM3 11h18', 'Dossiers', true);
+  button('id="pauseBtn"', 'M7 5h2v14H7zM15 5h2v14h-2z', 'Pause et réglages');
+  button('id="closePanel"', 'M6 6l12 12M18 6 6 18', 'Fermer');
+  button('data-command="jump"', 'M12 17V3M6 9l6-6 6 6M4 20h16', 'Franchir');
+  button('data-hold="crouch"', 'M12 4v12M6 10l6 6 6-6M4 20h16', 'Se déplacer discrètement');
+  button('data-hold="left"', 'M15 5l-7 7 7 7', 'Gauche');
+  button('data-hold="right"', 'M9 5l7 7-7 7', 'Droite');
+  button('data-hold="up"', 'M5 15l7-7 7 7', 'Arrière-plan');
+  button('data-hold="down"', 'M5 9l7 7 7-7', 'Avant-plan');
+  const controls = `
+.helm-icon{display:block;margin:auto;pointer-events:none}
+.top nav .helm-icon{display:none}
+#pauseBtn .helm-icon{display:block}
+#pauseBtn{padding:6px 9px}
+.top nav button:focus-visible,#touch button:focus-visible{outline:2px solid var(--warm);outline-offset:1px}
+@media(max-width:800px){
+  #fieldBar{gap:5px}
+  #fieldBar .field-status{width:100%;flex-basis:100%;min-width:0}
+  #fieldBar .field-actions{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 1.45fr 1.2fr 1.15fr}
+  #fieldBar .field-actions button{min-width:0;padding:4px 2px;min-height:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:680px){
+  .field-actions kbd{display:none}
+}
+@media(max-width:520px){
+  #fieldBar .field-actions{grid-template-columns:repeat(12,minmax(0,1fr))}
+  #fieldBar .field-actions button{grid-column:span 3}
+  #fieldBar .field-actions button:nth-last-child(-n+3){grid-column:span 4}
+}
+@media(max-width:650px){
+  #top nav{gap:4px}
+  #top nav button{padding:0;width:clamp(30px,8.5vw,40px);height:34px}
+  #top nav button::after{content:none}
+  #top nav button .helm-icon{display:block}
+  #top nav .helm-caption{display:none}
+  #top .location>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+}
+@media(max-width:480px){
+  #touch{gap:5px;padding-inline:5px}
+  #touch>div{gap:3px}
+  #touch button{width:clamp(26px,calc((100vw - 38px)/9),43px)}
+}
+`;
+  return html.replace('</style>', () => controls + '</style>');
+}
+
 export async function buildCovenantHtmlV011(root) {
   const base = join(root, COVENANT_SOURCE_V011), { manifest } = await covenantManifestV011(root);
   let html = await readFile(join(base, 'index.html'), 'utf8');
@@ -145,6 +213,7 @@ export async function buildCovenantHtmlV011(root) {
   const style = await readFile(join(base, 'style.css'), 'utf8');
   assert.doesNotMatch(style, /<\/style/i);
   html = html.replace('<link rel="stylesheet" href="style.css">', () => '<style>' + style + '</style>');
+  html = installCovenantControls(html);
   const scripts = [...html.matchAll(/<script src="([a-z0-9-]+\.js)"><\/script>/g)].map(m => m[1]);
   assert.deepEqual(scripts, COVENANT_RUNTIME_FILES_V011.filter(name => name.endsWith('.js')));
   for (const file of scripts) {

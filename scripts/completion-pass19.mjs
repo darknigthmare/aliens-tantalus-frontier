@@ -1,11 +1,14 @@
 /**
  * Read-only production dashboard. Each rate is local to its own denominator.
  * A coverage figure is never a percentage of the complete game.
- * npm run stats:bibles
- * npm run --silent stats:bibles -- --json
- * npm run --silent stats:bibles -- --html
+ * npm run stats:bibles:pass19
+ * npm run --silent stats:bibles:pass19 -- --json
+ * npm run --silent stats:bibles:pass19 -- --html
  */
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { reviewedPostPasse12Tail20261205 } from './audit-dlc-avp-2004-20261125.mjs';
+import { stripPostPasse12Links20261205 } from './post-passe12-recovery-20261205.mjs';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 
@@ -20,7 +23,28 @@ const sources = {
   campaign: 'docs/development/FRONTS_PASS19_20261214.json',
   trials: 'docs/forge/xeno-trials/backlog-v250.json'
 };
-const read = path => JSON.parse(readFileSync(new URL('../'+path, import.meta.url),'utf8'));
+// Shared ledgers can advance. Reconstruct only this report's reviewed version.
+const publishedDigests = new Map([
+  [sources.old, 'dc77764abfce892df8c054a4f962dcc1a7b57b835a33087cc434fe74e7c280c5'],
+  [sources.crew, '8d6e2d8ceb3ab758d0dd2537357b302d22317ee5c72d52e50eb5482dd5018587'],
+  [sources.earth, 'c96304a611092bc569ff3e164fc95d549ad3d40cdcdfcb9020f48d5e9f7dc483'],
+  [sources.sea, '0a8e28c42032a3168b63cebecb97a027121cc6d6572404bc15925a8c91468890'],
+  [sources.river, '2cf1eb9871fa5174c1c2abf3ac2627705f97260d569a56538685457ce5ef0430'],
+  [sources.riverHud, '7b9cf9e22ea0e1a1ba66b4a9b530e82ef6ba87a66643afaacffad97f3fe7b08c'],
+  [sources.covenant, '8bb5b8aaa411e1b635c213f4f3898db7f4c571c5724821ef53c002bb2639eeff'],
+  [sources.campaign, '1ab8120b4d57977a046a151b25107aab7c40ae45a855b4c70ff711fcb4c565d7'],
+  [sources.trials, 'df6942ff618258cfb299d752dc881c62dfaa46499128bf275aef5ad18567b372'],
+]);
+function read(path) {
+  const original = publishedDigests.get(path);
+  const bytes = readFileSync(new URL('../'+path, import.meta.url));
+  const sha = data => createHash('sha256').update(data).digest('hex');
+  const current = reviewedPostPasse12Tail20261205(path, original);
+  if (sha(bytes) !== current) throw new Error('Source non vérifiée · '+path);
+  const published = original === current ? bytes : stripPostPasse12Links20261205(path, bytes, original);
+  if (sha(published) !== original) throw new Error('Source PASS19 introuvable · '+path);
+  return JSON.parse(published.toString('utf8'));
+}
 const rate = (n, total) => Math.round(1000 * n / total) / 10;
 const count = (list, key) => list.reduce((counts, row) => {
   counts[row[key]] = (counts[row[key]] || 0) + 1;
@@ -51,8 +75,10 @@ export function ledger(items) {
   return byId;
 }
 
-export function seaCoverage(sea) {
-  const before = ledger(sea.editionHistory.find(e => e.version === '0.10.16').currentWorkLedger.items);
+export function seaCoverage(sea, previousVersion = '0.10.16') {
+  const editions = sea.editionHistory.filter(e => e.version === previousVersion);
+  if (editions.length !== 1) throw new Error('Édition absente ou dupliquée · '+previousVersion);
+  const before = ledger(editions[0].currentWorkLedger.items);
   const now = ledger(sea.currentWorkLedger.items);
   const groups = new Map([['Ensemble du registre',[]]]);
   const labels = { reference:'Références', animation:'Animation', visual:'Visuels', integration:'Intégration',

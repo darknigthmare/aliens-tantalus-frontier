@@ -15,6 +15,8 @@ export const EARTH_JS_FILES_V12 = Object.freeze([
   'src/alien-earth-core.js', 'src/alien-earth-data.js', 'src/alien-earth-ducts-art-v7.js',
   'src/alien-earth-ducts-v7.js', 'src/alien-earth-fidelity-v10.js', 'src/alien-earth-fidelity-v11.js',
   'src/alien-earth-english-v12.js', 'src/alien-earth-investigations-v8.js', 'src/alien-earth-raster-v12.js',
+  'src/alien-earth-relay-art-pass20.js',
+  'src/alien-earth-relays-pass20.js',
   'src/alien-earth-signals-pass19.js',
   'src/alien-earth-gestures-pass18.js',
   'src/alien-earth-strides-pass17.js',
@@ -64,6 +66,31 @@ export const EARTH_RASTER_FILES_V12 = Object.freeze([
   'assets/raster-v12/shmuel-signal.png',
   'assets/raster-v12/malachite-signal.png',
   'assets/raster-v12/atom-signal.png',
+  'assets/raster-v12/kirsh-relay.png',
+  'assets/raster-v12/siberian-relay.png',
+  'assets/raster-v12/curly-relay.png',
+  'assets/raster-v12/nibs-relay.png',
+  'assets/raster-v12/smee-relay.png',
+  'assets/raster-v12/slightly-relay.png',
+  'assets/raster-v12/clem-relay.png',
+  'assets/raster-v12/teng-relay.png',
+  'assets/raster-v12/petrovich-relay.png',
+  'assets/raster-v12/morrow-relay.png',
+  'assets/raster-v12/yutani-relay.png',
+  'assets/raster-v12/rashidi-relay.png',
+  'assets/raster-v12/tootles-relay.png',
+  'assets/raster-v12/rahim-relay.png',
+  'assets/raster-v12/chibuzo-relay.png',
+  'assets/raster-v12/sullivan-relay.png',
+  'assets/raster-v12/zaveri-relay.png',
+  'assets/raster-v12/shmuel-relay.png',
+  'assets/raster-v12/malachite-relay.png',
+  'assets/raster-v12/atom-relay.png',
+  'assets/raster-v12/joe-relay.png',
+  'assets/raster-v12/arthur-relay.png',
+  'assets/raster-v12/sylvia-relay.png',
+  'assets/raster-v12/curly-neverland-relay.png',
+  'assets/raster-v12/boy-relay.png',
   'assets/raster-v12/wendy-crouch-left.png',
   'assets/raster-v12/wendy-crouch-right.png',
   'assets/raster-v12/sylvia-gesture-left.png',
@@ -163,6 +190,7 @@ export const EARTH_SOURCE_ONLY_V12 = Object.freeze([
   EARTH_RECOVERY_V11,
   'scripts/build-alien-earth-dlc.mjs', 'scripts/public-alien-earth-dlc-admissions.mjs',
   'scripts/verify-alien-earth-integration-v12.mjs', 'scripts/qa-alien-earth-integration-v12.py',
+  'scripts/qa-earth-relays-pass20-20261214.py',
   'scripts/qa-earth-signals-pass19-20261214.py',
   'scripts/qa-earth-gestures-pass18-20261214.py',
   'scripts/qa-earth-strides-pass17-20261214.py',
@@ -180,6 +208,7 @@ export const EARTH_SOURCE_ONLY_V12 = Object.freeze([
   'docs/development/alien-earth-v12/references.md', 'docs/development/alien-earth-v12/generation-ledger.json',
   'docs/development/alien-earth-v12/index.html', 'docs/development/alien-earth-v12/inventory.json',
   'docs/development/alien-earth-v12/PASS8_20261210.json', 'docs/development/alien-earth-v12/PASS10_20261212.json',
+  'docs/development/alien-earth-v12/PASS20_20261214.json',
   'docs/development/alien-earth-v12/PASS19_20261214.json',
   'docs/development/alien-earth-v12/PASS18_20261214.json',
   'docs/development/alien-earth-v12/PASS17_20261214.json',
@@ -197,8 +226,11 @@ export const EARTH_SOURCE_ONLY_V12 = Object.freeze([
   'docs/development/alien-earth-v12/qa/title-menu.png',
   EARTH_MODULE_ROOT_V12 + '/tests/lifecycle-v12.test.mjs',
   EARTH_MODULE_ROOT_V12 + '/tests/raster-v12.test.mjs',
+  EARTH_MODULE_ROOT_V12 + '/tests/relays-pass20.test.mjs',
   EARTH_MODULE_ROOT_V12 + '/tests/signals-pass19.test.mjs',
   EARTH_MODULE_ROOT_V12 + '/tests/gestures-pass18.test.mjs',
+  EARTH_MODULE_ROOT_V12 + '/src/alien-earth-relay-art-pass20.js',
+  EARTH_MODULE_ROOT_V12 + '/src/alien-earth-relays-pass20.js',
   EARTH_MODULE_ROOT_V12 + '/src/alien-earth-signals-pass19.js',
   EARTH_MODULE_ROOT_V12 + '/src/alien-earth-gestures-pass18.js',
   EARTH_MODULE_ROOT_V12 + '/tests/strides-pass17.test.mjs',
@@ -279,9 +311,11 @@ export async function verifyEarthDlcV12(root, { built = false } = {}) {
   const originalCss = reviewedEarthRecoveryV11().files.get(EARTH_MODULE_ROOT_V12 + '/earth.css');
   const css = await readFile(join(root, tree, 'earth.css'));
   assert.equal(sha(css.subarray(0, originalCss.bytes)), originalCss.sha256, 'Changed recovered Earth stylesheet');
-  assert.equal(css.length, 30976, 'Changed PASS14 Earth stylesheet size');
-  assert.equal(sha(css), '7bda7aa27732a5ca26c2abeae247ff242df5806f634e2ae042251f228025061d',
+  assert.equal(css.subarray(0, 30976).length, 30976, 'Changed PASS14 Earth stylesheet size');
+  assert.equal(sha(css.subarray(0, 30976)), '7bda7aa27732a5ca26c2abeae247ff242df5806f634e2ae042251f228025061d',
     'Changed PASS14 Earth stylesheet');
+  assert.equal(css.length, 32041, 'Changed PASS20 Earth stylesheet size');
+  assert.equal(sha(css), '73d49d612fd581d1622e8efe7973364ec9d13dc03bac7aad01ec1d08f276a7bc', 'Changed PASS20 Earth stylesheet');
   const expected = built ? EARTH_RUNTIME_FILES_V12.map(path => EARTH_RUNTIME_ROOT_V12 + '/' + path)
     : [...reviewedEarthRecoveryV11().files.keys(), ...EARTH_SOURCE_ONLY_V12.filter(path => path.startsWith(EARTH_MODULE_ROOT_V12 + '/')),
       ...EARTH_RASTER_FILES_V12.map(path => EARTH_MODULE_ROOT_V12 + '/' + path)];

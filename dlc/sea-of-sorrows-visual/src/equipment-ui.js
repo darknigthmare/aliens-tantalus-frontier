@@ -122,6 +122,8 @@
         illustrate(item, info[0], info[1]);
         item.append(element('h4', '', info[2]), element('p', '',
           room.name + (target.doors.some(d => d.pair === door.pair) ? ' ↔ ' : ' → ') + target.name));
+        if (door.pair === 'link-03') item.append(element('p', '', 'New Galveston → Terre · 47 jours de voyage annoncés à bord du Carlyle.'));
+        if (door.pair === 'link-10') item.append(element('p', '', 'New Galveston · LV-178. Trois villes habitées. Le chantier de la quatrième, au nord, a été interrompu.'));
         list.append(item);
       }
     }
@@ -156,35 +158,278 @@
     if (menu.childElementCount) picker.closest('.routePicker').before(menu);
   }
 
-  const reports = [
-    ['silas', 'Nigel Silas', 'Archéologie', 'Les recherches sur les vestiges précèdent l’expédition. Voir le dossier de Silas.', s => s.archives.includes('dossier-silas')],
-    ['muller', 'Muller', 'Équipe de la remontée', 'Mercenaire associé à la remontée. Le récit de son parcours reste incomplet.', s => s.flags.hosts_secured],
-    ['dave', 'Dave', 'Équipe de la remontée', 'Mercenaire associé à la remontée. Son dernier emplacement reste inconnu.', s => s.flags.hosts_secured],
-    ['pritchett', 'Pritchett', 'Pilotage de la navette', 'Le dossier mentionne la mort du pilote. Les circonstances restent à établir.', s => s.flags.live_capture],
-  ];
+  // Retrospective incident files. Each threshold discloses only what the
+  // current save has reached. These records never create a living room actor.
+  function reports(state) {
+    const { flags, rescue } = state;
+    const rows = [];
+    if (state.archives.includes('dossier-silas')) {
+      rows.push(['silas', 'Nigel Silas', 'Archéologie',
+        'Avant la descente, Silas étudie les vestiges de la cité enfouie pour la compagnie.',
+        flags.lift_lost && 'Revenu au poste avec des blessés, Silas alerte Cho. Il condamne le premier puits et meurt au poste. Le second ascenseur est déjà hors service quand le groupe de Manning y arrive.']);
+    }
+    if (flags.hosts_secured) {
+      rows.push(['muller', 'Muller', 'Équipe de la remontée',
+        'Muller fait partie de l’équipe chargée de ramener Adams et Elway.',
+        rescue.aboard && 'Avec Dave, Muller fait monter les deux porteurs à bord de la navette.',
+        flags.live_capture && 'Dans la soute, Muller et Dave repoussent l’intrus. Le rapport perd ensuite la trace de Muller.']);
+      rows.push(['dave', 'Dave', 'Équipe de la remontée',
+        'Dave accompagne la remontée des deux porteurs vers la surface.',
+        rescue.aboard && 'Sur l’aire d’atterrissage, Dave et Muller embarquent Adams et Elway.',
+        flags.live_capture && 'Dave et Muller repoussent l’adulte qui menace Decker. La suite du parcours de Dave reste inconnue.']);
+    }
+    if (flags.live_capture) {
+      rows.push(['pritchett', 'Pritchett', 'Pilotage de la navette',
+        'Le pilote ramène la navette sur l’aire ensablée sans attendre l’autorisation.',
+        'Un adulte entre avant la fermeture de la porte. Pritchett meurt dans l’allée de la navette.']);
+    }
+    if (flags.beacon_lit) {
+      rows.push(['manning', 'Manning', 'Chef de convoi',
+        'Manning donne la priorité aux deux brancards pour l’embarquement.',
+        rescue.aboard && 'Une fois les deux porteurs à bord, Manning veille sur la rampe.',
+        flags.live_capture && 'Après l’intervention de Muller et Dave, Manning immobilise le spécimen et ordonne sa mise en cage. Le caisson se ferme sur l’adulte vivant.',
+        flags.specimens_delivered && 'Manning fait maîtriser Decker. Rollins récupère le caisson et les deux porteurs en stase.']);
+    }
+    return rows;
+  }
+
+  // One archive gesture per role. Normalize the foot pivot and the height
+  // from source coordinates without changing the source image or world rig.
+  function archiveFigure(item, id) {
+    const stage = element('div', 'sos-archive-figure');
+    const controls = element('div', 'sos-archive-controls');
+    const play = element('button', '', 'Lire le geste');
+    const next = element('button', '', 'Image suivante');
+    const counter = element('small');
+    play.type = next.type = 'button';
+    controls.append(play, next, counter);
+    item.append(stage, controls);
+    const poses = [];
+    function loadPose(i) {
+      const key = i ? id + '-archive-' + i : id;
+      const art = pack.characters?.[key];
+      if (!art || (i && (!art.archiveOnly || art.archiveRole !== id || art.archivePhase !== i))) return null;
+      const pose = element('span', 'sos-archive-pose');
+      pose.hidden = true;
+      stage.append(pose);
+      illustrate(pose, 'characters', key);
+      const img = pose.querySelector('img');
+      if (!img) return null;
+      const [x, y] = art.pivot;
+      const h = art.crop[3];
+      img.style.height = (100 * art.height / h) + '%';
+      img.style.top = (100 - 100 * y / h) + '%';
+      img.style.left = '50%';
+      img.style.transform = 'translateX(' + (-100 * x / art.width) + '%)';
+      poses[i] = pose;
+      return img;
+    }
+    let timer, phase = 0, generation = 0;
+    function show(i) {
+      phase = i;
+      for (const [j, pose] of poses.entries()) if (pose) pose.hidden = i !== j;
+      stage.dataset.phase = String(i);
+      counter.textContent = (i + 1) + ' / 3';
+    }
+    const reduced = () => doc.body.classList.contains('reduced') ||
+      root.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const available = () => item.isConnected && !item.hidden && panel.classList.contains('open');
+    function stop() {
+      generation++;
+      root.clearTimeout(timer);
+      timer = null;
+      play.textContent = 'Lire le geste';
+      play.disabled = reduced();
+      show(0);
+    }
+    async function select(automatic) {
+      const begin = phase;
+      stop();
+      if (!available() || (automatic && reduced())) return;
+      const token = generation;
+      try {
+        await Promise.all([1, 2].map(i => (poses[i]?.querySelector('img') || loadPose(i)).decode()));
+      } catch {
+        if (token === generation) {
+          counter.textContent = 'Geste indisponible';
+          play.disabled = next.disabled = true;
+        }
+        return;
+      }
+      if (!available() || token !== generation) return;
+      if (!automatic) { show((begin + 1) % 3); return; }
+      play.textContent = 'Arrêter';
+      const sequence = [1, 2, 1, 0];
+      function advance() {
+        if (token !== generation) return;
+        if (!available() || reduced()) { stop(); return; }
+        const frame = sequence.shift();
+        if (!frame) { stop(); return; }
+        show(frame);
+        timer = root.setTimeout(advance, frame === 2 ? 880 : 480);
+      }
+      advance();
+    }
+    play.onclick = () => {
+      if (timer) stop();
+      else select(true);
+    };
+    next.onclick = () => select(false);
+    loadPose(0);
+    stop();
+  }
+
+  function incidentOrder(grid, delivered) {
+    const events = [
+      ['Embarquement', 'Muller et Dave font passer Adams et Elway à bord.'],
+      ['Perte du pilote', 'La porte se referme trop tard pour Pritchett.'],
+      ['Fermeture du caisson', 'Sur ordre de Manning, le spécimen est enfermé vivant.'],
+    ];
+    if (delivered) events.push(['Transfert', 'Rollins reprend la garde des trois spécimens.']);
+    const task = element('details', 'sos-incident');
+    const choices = element('div', 'sos-deck-actions');
+    const answer = element('ol');
+    const feedback = element('p');
+    const reset = element('button', '', 'Recommencer');
+    reset.type = 'button';
+    feedback.setAttribute('role', 'status');
+    task.append(element('summary', '', 'Reconstituer le vol · ' + events.length + ' étapes'),
+      element('p', '', 'Sélectionnez les événements du plus ancien au plus récent.'), choices, answer, feedback, reset);
+    grid.before(task);
+    const order = delivered ? [2, 0, 3, 1] : [1, 2, 0];
+    for (const index of order) {
+      const [label, detail] = events[index];
+      const button = element('button', '', label);
+      button.type = 'button';
+      button.onclick = () => {
+        if (index !== answer.childElementCount) {
+          feedback.textContent = 'Il manque une étape avant « ' + label + ' ». Relisez les témoignages.';
+          return;
+        }
+        button.disabled = true;
+        answer.append(element('li', '', detail));
+        feedback.textContent = answer.childElementCount === events.length ?
+          'Chronologie rétablie.' : 'Étape confirmée · ' + answer.childElementCount + ' / ' + events.length;
+      };
+      choices.append(button);
+    }
+    reset.onclick = () => {
+      answer.replaceChildren();
+      feedback.textContent = '';
+      for (const button of choices.children) button.disabled = false;
+      choices.firstElementChild.focus();
+    };
+  }
+
   function personnel(game) {
     const search = doc.getElementById('codexSearch');
     if (!search || !content.contains(search) || search.dataset.personnel) return;
     search.dataset.personnel = 'ready';
     const grid = element('div', 'sos-personnel');
-    for (const [id, name, role, note, unlocked] of reports) {
-      if (!unlocked(game.state)) continue;
+    for (const [id, name, role, ...notes] of reports(game.state)) {
       const item = element('article');
       item.dataset.profile = id;
-      illustrate(item, 'characters', id);
-      item.append(element('small', '', 'Archives · ' + role), element('h4', '', name), element('p', '', note));
+      item.append(element('small', '', 'Archives · ' + role), element('h4', '', name));
+      archiveFigure(item, id);
+      for (const note of notes) if (note) item.append(element('p', '', note));
       grid.append(item);
     }
     if (!grid.childElementCount) return;
+    const heading = element('p', 'sos-archive-heading', 'Rapports d’incident · Les gestes sont des reconstitutions.');
+    doc.getElementById('dossierList').before(heading, grid);
+    if (game.state.flags.live_capture) incidentOrder(grid, game.state.flags.specimens_delivered);
     const filter = () => {
-      for (const item of grid.children) item.hidden = !item.textContent.toLocaleLowerCase('fr').includes(search.value.trim().toLocaleLowerCase('fr'));
+      const term = search.value.trim().toLocaleLowerCase('fr');
+      for (const item of grid.children) item.hidden = !item.textContent.toLocaleLowerCase('fr').includes(term);
+      const visible = grid.querySelectorAll('article:not([hidden])');
+      grid.classList.toggle('sos-personnel-focus', visible.length === 1);
+      const any = visible.length > 0;
+      heading.hidden = !any;
+      const task = content.querySelector('.sos-incident');
+      if (task) task.hidden = !!term;
       const list = doc.getElementById('dossierList');
       const empty = list?.querySelector(':scope > p:only-child');
-      if (empty) empty.hidden = !!grid.querySelector('article:not([hidden])');
+      if (empty) empty.hidden = any;
     };
-    doc.getElementById('dossierList').before(grid);
     search.addEventListener('input', filter);
     filter();
+  }
+
+  function boardingReport(game, group) {
+    const state = game.state;
+    if (!state.flags.beacon_lit || !state.visited.includes('s37')) return;
+    const { rescue, flags, companion } = state;
+    const box = element('section', 'sos-boarding');
+    const count = rescue.actors.filter(a => a.status === 'aboard' && a.room === 's37').length;
+    box.dataset.arrived = String(count);
+    const heading = flags.specimens_delivered ? 'Transfert confirmé' : flags.live_capture ?
+      'Spécimen vivant à bord' : rescue.aboard ? 'Arrimage terminé' : 'Embarquement';
+    box.append(element('h3', '', heading + ' · ' + count + ' / 2 brancards arrimés'));
+    const report = reports(state).find(row => row[0] === 'manning');
+    box.append(element('p', '', report.filter(Boolean).at(-1)));
+    if (game.room.id === 's37' && !flags.live_capture && !state.failed && game.chapter.number < 17) {
+      const order = element('button');
+      order.type = 'button';
+      const refresh = () => {
+        order.textContent = companion.order === 'hold' ? 'Rappeler Manning' : 'Demander à Manning d’attendre';
+      };
+      order.onclick = () => {
+        if (game.state === state && box.isConnected && panel.classList.contains('open') && game.toggleCompanion()) refresh();
+      };
+      refresh();
+      box.append(order);
+    }
+    group.before(box);
+  }
+
+  const incidents = {
+    dig_seen: ['silas'],
+    lift_lost: ['silas'],
+    hosts_secured: ['muller', 'dave'],
+    beacon_lit: ['manning'],
+    live_capture: ['pritchett', 'muller', 'dave', 'manning'],
+    specimens_delivered: ['manning'],
+  };
+
+  // Only a matching completed objective may disclose its witnesses.
+  // Keep this insert separate from the native speaker and dialogue.
+  function incidentStory(game) {
+    if (!story) return;
+    const previous = story.querySelector('.sos-incident-story');
+    if (!story.classList.contains('open')) { previous?.remove(); return; }
+    const state = game.state;
+    const last = state.completed.at(-1);
+    const objective = game.room.interactables.find(o => o.id === last);
+    if (!objective || !incidents[objective.flag] || !state.flags[objective.flag] ||
+        doc.getElementById('storyKicker')?.textContent !== objective.label ||
+        doc.getElementById('storyText')?.textContent !== objective.reply) {
+      previous?.remove();
+      return;
+    }
+    if (previous?.dataset.objective === last) return;
+    previous?.remove();
+    const event = element('aside', 'sos-incident-story');
+    event.dataset.objective = last;
+    const list = element('div', 'sos-deck-actions');
+    const text = element('div');
+    text.setAttribute('role', 'status');
+    event.append(element('strong', '', 'Rapport d’incident · Dossiers'), list, text);
+    const records = reports(state);
+    for (const id of incidents[objective.flag]) {
+      const row = records.find(r => r[0] === id);
+      if (!row) continue;
+      const button = element('button', '', row[1]);
+      button.type = 'button';
+      button.dataset.witness = id;
+      button.onclick = () => {
+        text.textContent = row.filter(Boolean).at(-1);
+        for (const tab of list.children) tab.setAttribute('aria-pressed', String(button === tab));
+      };
+      list.append(button);
+    }
+    if (!list.childElementCount) return;
+    list.firstElementChild.click();
+    doc.getElementById('storyContinue').before(event);
   }
 
   const bands = {
@@ -463,6 +708,7 @@
     const rescue = game.state.rescue;
     if (!group || group.dataset.patients || !rescue.actors.length || !(rescue.active || rescue.aboard)) return;
     group.dataset.patients = 'ready';
+    boardingReport(game, group);
     const records = element('div', 'sos-transfer-patients');
     for (const patient of rescue.actors) {
       const id = patient.id, kind = id === 'adams' ? 'royal' : 'normal';
@@ -756,6 +1002,7 @@
 
   function decorate(game) {
     conversation(game);
+    incidentStory(game);
     if (!panel.classList.contains('open')) return;
     showExits(game);
     personnel(game);

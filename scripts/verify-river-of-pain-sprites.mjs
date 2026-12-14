@@ -1716,6 +1716,61 @@ test('only flight frames lift the entire sprite above the native ground anchor',
   }
 });
 
+test('the native import commits session UI changes only after loading and preserves new storage warnings', async () => {
+  const html = await readFile(join(visual, 'JOUER.html'), 'utf8');
+  const start = html.indexOf('function clearNotice()');
+  const end = html.indexOf('function stored()', start);
+  const importer = html.split('\n').find(line => line.startsWith("$('import-file').addEventListener('change'"));
+  assert.ok(start >= 0 && end > start && importer);
+  assert.equal(html.split('restoreSessionView();').length - 1, 5);
+  assert.ok(html.includes('restoreSessionView();started=true;if(!resume)replaceStored();'));
+  assert.ok(html.includes('sim.retry();restoreSessionView();closeDialog(true);'));
+  assert.ok(html.includes('sim.nextChapter();restoreSessionView();events();'));
+  assert.ok(html.includes('C.parseSave(text);sim.load(text);restoreSessionView();started=true;'));
+  const classes = new Set(['visible']);
+  const notice = { textContent: 'previous', classList: {
+    add: value => classes.add(value), remove: value => classes.delete(value)
+  } };
+  let change, buttons;
+  const noop = () => {};
+  const nodes = { notice, menu: {}, 'import-file': {
+    addEventListener(event, handler) { assert.equal(event, 'change'); change = handler; }
+  } };
+  const ui = {
+    $: id => nodes[id], root: { ROP_MOBILITY: { mounted: s => s.driver } },
+    C: { parseSave: text => JSON.parse(text) },
+    sim: { s: { player: { crouch: false } }, load(text) { this.s = JSON.parse(text); } },
+    noticeTimer: 3, crouchToggle: true, mapMode: 'local', mapLevel: '1',
+    mapFocus: 'pad', renderer: { room: 'pad' }, started: true, storageBroken: false,
+    openDialog(kind, title, body, actions) { assert.equal(kind, 'confirmImport'); buttons = actions; },
+    closeDialog: noop, playingUi: noop, renderHud: noop, save: noop, briefing: noop,
+    replaceStored() { ui.notify('fresh warning'); }
+  };
+  vm.runInNewContext(html.slice(start, end) + '\n' + importer, ui);
+  const choose = text => change({ target: { files: [{ size: text.length, text: async () => text }] } });
+  const payload = JSON.stringify({ status: 'playing', player: { crouch: false } });
+  await choose(payload);
+  buttons[0].run();
+  assert.deepEqual([notice.textContent, ui.noticeTimer, ui.mapFocus, ui.crouchToggle], ['previous', 3, 'pad', true]);
+  await choose('invalid');
+  assert.ok(notice.textContent.startsWith('Sauvegarde refusée') && classes.has('visible'));
+  assert.deepEqual([ui.mapMode, ui.mapLevel, ui.mapFocus, ui.renderer.room], ['local', '1', 'pad', 'pad']);
+  await choose(payload);
+  buttons[1].run();
+  assert.deepEqual([ui.mapMode, ui.mapLevel, ui.mapFocus, ui.renderer.room], ['colony', 'all', null, '']);
+  assert.equal(ui.crouchToggle, false);
+  assert.ok(classes.has('visible'));
+  assert.deepEqual([notice.textContent, ui.noticeTimer], ['fresh warning', 4.5]);
+  ui.replaceStored = noop;
+  for (const driver of [false, true]) {
+    await choose(JSON.stringify({ status: 'playing', driver, player: { crouch: true } }));
+    buttons[1].run();
+    assert.equal(ui.crouchToggle, !driver);
+    assert.equal(classes.has('visible'), false);
+    assert.deepEqual([notice.textContent, ui.noticeTimer], ['', 0]);
+  }
+});
+
 const fieldGuide = require(join(visual, 'exploration-hud.js'));
 const guideModel = require(join(src, 'core.js'));
 const guideData = require(join(src, 'data.js'));

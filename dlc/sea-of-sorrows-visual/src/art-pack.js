@@ -5,7 +5,7 @@
 root.SoSArtPack = {
   "version": 1,
   "coordinateSpace": "source-image-pixels",
-  "spriteCount": 243,
+  "spriteCount": 253,
   "assets": {
     "characters": {
       "adams": {
@@ -1375,6 +1375,266 @@ root.SoSArtPack = {
         ],
         "arrivalScope": "link-02-arrival",
         "posture": "rising"
+      },
+      "silas-archive-1": {
+        "src": "sprites/characters/silas-archive-1.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          184,
+          18,
+          539,
+          1503
+        ],
+        "pivot": [
+          523.5,
+          1519
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Nigel Silas · Carnet de fouille · 1/2",
+        "sceneScope": [
+          "s21",
+          "s30"
+        ],
+        "archiveRole": "silas",
+        "archivePhase": 1,
+        "archiveGate": "dossier-silas",
+        "archiveOnly": true
+      },
+      "silas-archive-2": {
+        "src": "sprites/characters/silas-archive-2.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          305,
+          16,
+          450,
+          1505
+        ],
+        "pivot": [
+          524.0,
+          1519
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Nigel Silas · Carnet de fouille · 2/2",
+        "sceneScope": [
+          "s21",
+          "s30"
+        ],
+        "archiveRole": "silas",
+        "archivePhase": 2,
+        "archiveGate": "dossier-silas",
+        "archiveOnly": true
+      },
+      "muller-archive-1": {
+        "src": "sprites/characters/muller-archive-1.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          274,
+          6,
+          477,
+          1526
+        ],
+        "pivot": [
+          509.0,
+          1530
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Muller · Écoute · 1/2",
+        "sceneScope": [
+          "s34",
+          "s37"
+        ],
+        "archiveRole": "muller",
+        "archivePhase": 1,
+        "archiveGate": "hosts_secured",
+        "archiveOnly": true
+      },
+      "muller-archive-2": {
+        "src": "sprites/characters/muller-archive-2.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          273,
+          11,
+          478,
+          1523
+        ],
+        "pivot": [
+          509.5,
+          1532
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Muller · Écoute · 2/2",
+        "sceneScope": [
+          "s34",
+          "s37"
+        ],
+        "archiveRole": "muller",
+        "archivePhase": 2,
+        "archiveGate": "hosts_secured",
+        "archiveOnly": true
+      },
+      "dave-archive-1": {
+        "src": "sprites/characters/dave-archive-1.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          275,
+          19,
+          502,
+          1504
+        ],
+        "pivot": [
+          523.5,
+          1521
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Dave · Contrôle de l’heure · 1/2",
+        "sceneScope": [
+          "s34",
+          "s37"
+        ],
+        "archiveRole": "dave",
+        "archivePhase": 1,
+        "archiveGate": "hosts_secured",
+        "archiveOnly": true
+      },
+      "dave-archive-2": {
+        "src": "sprites/characters/dave-archive-2.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          271,
+          16,
+          559,
+          1507
+        ],
+        "pivot": [
+          522.0,
+          1521
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Dave · Contrôle de l’heure · 2/2",
+        "sceneScope": [
+          "s34",
+          "s37"
+        ],
+        "archiveRole": "dave",
+        "archivePhase": 2,
+        "archiveGate": "hosts_secured",
+        "archiveOnly": true
+      },
+      "pritchett-archive-1": {
+        "src": "sprites/characters/pritchett-archive-1.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          207,
+          11,
+          527,
+          1519
+        ],
+        "pivot": [
+          512.0,
+          1528
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Pritchett · Calot de pilote · 1/2",
+        "sceneScope": [
+          "s37"
+        ],
+        "archiveRole": "pritchett",
+        "archivePhase": 1,
+        "archiveGate": "live_capture",
+        "archiveOnly": true
+      },
+      "pritchett-archive-2": {
+        "src": "sprites/characters/pritchett-archive-2.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          267,
+          5,
+          467,
+          1524
+        ],
+        "pivot": [
+          511.0,
+          1527
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Pritchett · Calot de pilote · 2/2",
+        "sceneScope": [
+          "s37"
+        ],
+        "archiveRole": "pritchett",
+        "archivePhase": 2,
+        "archiveGate": "live_capture",
+        "archiveOnly": true
+      },
+      "manning-archive-1": {
+        "src": "sprites/characters/manning-archive-1.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          172,
+          10,
+          603,
+          1520
+        ],
+        "pivot": [
+          500.0,
+          1528
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Manning · Signal du chef de convoi · 1/2",
+        "sceneScope": [
+          "s11",
+          "s37",
+          "s38"
+        ],
+        "archiveRole": "manning",
+        "archivePhase": 1,
+        "archiveGate": "beacon_lit",
+        "archiveOnly": true
+      },
+      "manning-archive-2": {
+        "src": "sprites/characters/manning-archive-2.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          228,
+          8,
+          541,
+          1523
+        ],
+        "pivot": [
+          499.5,
+          1529
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Manning · Signal du chef de convoi · 2/2",
+        "sceneScope": [
+          "s11",
+          "s37",
+          "s38"
+        ],
+        "archiveRole": "manning",
+        "archivePhase": 2,
+        "archiveGate": "beacon_lit",
+        "archiveOnly": true
       }
     },
     "corpses": {

@@ -1,6 +1,51 @@
 # Alien: Earth — bible de contenu et suivi V12
 
-## État courant — PASS19 du 14 décembre 2026
+## État courant — PASS20 du 14 décembre 2026
+
+### Relais de terrain
+
+**Relais de terrain** se trouve à l’écran titre. Sélectionnez un personnage, marchez jusqu’au code d’archive indiqué avec **←** ou **→** puis appuyez sur **E**. Le relevé désigne un récepteur, A ou B. Livrez-le avec **E** pour lire sa copie et ouvrir le parcours suivant. Les trois commandes existent aussi à l’écran tactile. La pause conserve la position et l’étape dans l’onglet. Changer de parcours remplace la course en cours et conserve les livraisons terminées.
+
+Les 26 tenues des 25 rôles ont désormais un cycle de marche en salle. Les 20 portraits animés représentent des tenues déjà comptées dans ce total. Les relais sont des exercices indépendants. Ils ne modifient ni la progression ni les points de vue de la campagne. Ils ne prouvent aucune présence dans la série.
+
+En campagne, après le secours **AE-11** au quai de chargement, Joe marche derrière Wendy. Sa propre position commande le pas et l’orientation. Wendy conserve ses courses et ses postures du chapitre 3. Dame Sylvia, Arthur, Curly et Boy conservent leurs gestes de dialogue. Cela donne six tenues animées en campagne, dont deux avec une marche en PNG.
+
+### Décompte et limites
+
+Le jeu contient **197 PNG**, dont 59 planches humaines réunissant 336 poses. Chaque nouvelle planche comporte deux profils de quatre poses, lus dans le sens dessiné. Les 25 nouvelles planches ajoutent 200 poses. Wendy réutilise ses deux planches de marche. L’illustration de Sullivan reste provisoire. Les raccords d’appui, d’insignes, de visage et de vêtements demandent une comparaison aux sources avant toute validation de fidélité 1:1.
+
+| Personnage | Salle | Archive | Source du jeu | Marche |
+| --- | --- | --- | --- | --- |
+| Joe Hermit | R11 | AR-11 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/joe-mcsx-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/joe-relay.png) |
+| Wendy | R37 | AR-37 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/wendy-idle.png) | [Gauche](../../../modules/alien-earth/v12/assets/raster-v12/wendy-walk-left.png) · [Droite](../../../modules/alien-earth/v12/assets/raster-v12/wendy-walk-right.png) |
+| Dame Sylvia | R01 | AR-01 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/sylvia-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/sylvia-relay.png) |
+| Arthur Sylvia | R04 | AR-04 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/arthur-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/arthur-relay.png) |
+| Curly · Neverland | R21 | AR-21 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/curly-neverland-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/curly-neverland-relay.png) |
+| Boy Kavalier | R29 | AR-29 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/boy-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/boy-relay.png) |
+| Kirsh | R02 | AR-02 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/kirsh-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/kirsh-relay.png) |
+| Siberian | R06 | AR-06 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/siberian-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/siberian-relay.png) |
+| Curly · Secours | R09 | AR-09 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/curly-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/curly-relay.png) |
+| Nibs | R10 | AR-10 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/nibs-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/nibs-relay.png) |
+| Smee | R11 | AR-11 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/smee-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/smee-relay.png) |
+| Slightly | R12 | AR-12 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/slightly-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/slightly-relay.png) |
+| Clem | R17 | AR-17 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/clem-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/clem-relay.png) |
+| Teng | R18 | AR-18 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/teng-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/teng-relay.png) |
+| Petrovich | R19 | AR-19 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/petrovich-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/petrovich-relay.png) |
+| Morrow | R20 | AR-20 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/morrow-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/morrow-relay.png) |
+| Yutani | R31 | AR-31 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/yutani-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/yutani-relay.png) |
+| Rashidi | R35 | AR-35 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/rashidi-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/rashidi-relay.png) |
+| Tootles | R57 | AR-57 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/tootles-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/tootles-relay.png) |
+| Rahim | R59 | AR-59 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/rahim-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/rahim-relay.png) |
+| Chibuzo | R60 | AR-60 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/chibuzo-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/chibuzo-relay.png) |
+| Sullivan | R61 | AR-61 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/sullivan-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/sullivan-relay.png) |
+| Dr. Zaveri | R63 | AR-63 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/zaveri-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/zaveri-relay.png) |
+| Shmuel | R64 | AR-64 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/shmuel-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/shmuel-relay.png) |
+| Malachite | R65 | AR-65 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/malachite-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/malachite-relay.png) |
+| Atom Eins | R68 | AR-68 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/atom-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/atom-relay.png) |
+
+Le [relevé PASS20](PASS20_20261214.json) distingue chaque profil, la salle utilisée et le contrôle du secours de Joe.
+
+## Historique — PASS19 du 14 décembre 2026
 
 ### Les portraits signalent la borne
 
@@ -655,7 +700,7 @@ Les six matériaux ci-dessus ont un effet de bruit dans le jeu. Ils ne constitue
 ## 10. Manquants prioritaires et critères de clôture
 
 1. Vérifier une référence individuelle de Sullivan. Sa silhouette provisoire complète le registre des 25 rôles.
-2. Compléter les transitions, déplacements et actions des cinq tenues animées sur le terrain. Les vingt portraits disposent de signes directionnels. Les mouvements des personnages physiques dans ces tenues et le premier cycle de Joe restent à documenter.
+2. Compléter les transitions et les actions en campagne. Les 26 tenues se déplacent dans les relais, mais seules Wendy et la version escortée de Joe disposent d’une marche en PNG en campagne. Les vingt portraits conservent leurs gestes. Documenter chaque nouvelle présence et son rôle avant de modifier le récit.
 3. Compléter les transitions et angles manquants des huit profils de créatures. Les 72 poses du lecteur manuel et leurs limites figurent dans `inventory.json`.
 4. Compléter les armes et accessoires des treize lignes de référence, puis les variantes des 49 types de props ; garder les outils inventés séparés de l’équipement attesté.
 5. Documenter véhicules, vaisseau, terrains et extérieurs avant génération ; ne pas remplacer les inconnues par un modèle générique présenté comme canon.

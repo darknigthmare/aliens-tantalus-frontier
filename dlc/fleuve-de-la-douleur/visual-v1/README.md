@@ -4,6 +4,18 @@ Cette présentation dérive de la version récupérée `0.9.0-candidate.1`. Elle
 des sprites PNG individuels au jeu existant. Ce travail ne constitue pas une
 récupération de la version 0.10 autrefois restée locale.
 
+## PASS20 du 14 décembre 2026 — reprendre la bonne partie
+
+Le [jeu](JOUER.html) efface le message du repère précédent au moment où le chargement réussit. Le personnage reprend la posture de sa sauvegarde. Le plan de la colonie se recentre sur son objectif et affiche de nouveau tous les niveaux. La caméra rejoint la nouvelle position, même si la salle ne change pas. Annuler un import laisse la partie intacte. Un fichier refusé garde son message d’erreur et un échec de sauvegarde après import reste signalé.
+
+Le contrôle du guide compare les états avant et après le passage du chapitre 1 au chapitre 7, puis l’entrée en cabine au chapitre 3. Il recharge ensuite la partie du chapitre 7 avec deux repères et la posture basse, pose un troisième repère et vérifie **Continuer** depuis le menu. Le clavier et le tactile émulé utilisent les commandes du jeu.
+
+La [bible](bible/BIBLE_FLEUVE_DOULEUR.html) conserve **268 fiches illustrées sur 279**. Les onze fiches sans image dédiée restent ouvertes. Cette correction de reprise ne modifie ni les illustrations, ni le format des sauvegardes, ni le jeu d’origine.
+
+```sh
+python scripts/verify-river-of-pain-sprites-browser.py --root . --guide-only --output /tmp/fleuve-reprise
+```
+
 ## PASS19 du 14 décembre 2026 — guide d’exploration
 
 Dans le [jeu](JOUER.html), appuyez sur **8** ou touchez **GUIDE** sous la mission. Le guide met le jeu en pause et affiche la suite des salles à traverser. **Échap** rend la main au personnage. Le bouton **Masquer le tracé** laisse la flèche et la distance à l’écran.

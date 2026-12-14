@@ -126,3 +126,30 @@
 .sos-decks h4,.sos-decks p{margin:8px 0}
 .sos-cutaway .sos-equipment-image,.sos-cutaway .sos-equipment-image img{width:100%;height:176px;min-width:0;min-height:0;object-fit:contain}
 @media(max-width:610px){.sos-deck-actions button{padding:6px}.sos-cutaway .sos-equipment-image,.sos-cutaway .sos-equipment-image img{height:130px}}
+.sos-archive-heading{margin:14px 0;color:#a9c9c3;font-size:14px}
+.sos-archive-figure{height:194px;margin:10px 0;position:relative;background:radial-gradient(ellipse,#294043,#0b1c21);border-bottom:1px solid #70887f;overflow:hidden}
+.sos-archive-pose{position:absolute;inset:5px 0}
+.sos-archive-pose .sos-equipment-image{display:block;width:100%;height:100%}
+.sos-archive-pose .sos-equipment-image img{position:absolute;width:auto;max-width:none;min-width:0;min-height:0}
+.sos-archive-controls{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0 10px}
+.sos-archive-controls button{padding:7px 9px;white-space:normal}
+.sos-personnel article p+p,.sos-boarding p,.sos-incident p{margin:8px 0}
+.sos-boarding,.sos-incident{padding:14px;margin:10px 0 14px;background:#102326;border-left:3px solid #ddb16b;line-height:1.5}
+.sos-boarding h3,.sos-incident summary{color:#efcd8c;font-size:16px;margin:0;overflow-wrap:anywhere}
+.sos-incident summary{cursor:pointer}
+.sos-boarding button{white-space:normal;max-width:100%}
+@media(max-width:610px){.sos-archive-figure{height:158px}.sos-archive-controls button{min-height:42px}.sos-incident ol{padding-left:20px}}
+.storyScreen section:has(.sos-incident-story){max-height:88vh;overflow:auto;padding:16px 20px;background:#101f23f5}
+.storyScreen section:has(.sos-incident-story) p{margin:8px 0 12px;font-size:18px}
+.sos-incident-story{border-top:1px solid #57726f;padding:10px 0 16px;color:#c3d6ce;line-height:1.45}
+.sos-incident-story strong{font-size:13px;color:#dfc98e}
+.sos-incident-story .sos-deck-actions button{min-width:0;padding:7px 12px}
+@media(max-width:610px){.storyScreen section:has(.sos-incident-story){padding:14px}.sos-incident-story{font-size:14px}.sos-incident-story .sos-deck-actions button{padding:8px}}
+@media(min-width:760px){
+ .sos-personnel-focus article:not([hidden]){display:grid;grid-template-columns:minmax(225px,31%) minmax(0,1fr);grid-auto-rows:min-content;column-gap:24px;align-content:center}
+ .sos-personnel-focus .sos-archive-figure{grid-column:1;grid-row:1/9;height:315px;margin:0}
+ .sos-personnel-focus article>:not(.sos-archive-figure){grid-column:2}
+ .sos-personnel-focus article h4{font-size:24px}
+ .sos-personnel-focus article p{font-size:15px;max-width:66ch}
+ .sos-personnel-focus .sos-archive-controls{margin:12px 0 18px}
+}

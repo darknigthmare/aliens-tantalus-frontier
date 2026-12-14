@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
   "root": "dlc/sea-of-sorrows-visual",
-  "revision": "0.10.17",
+  "revision": "0.10.18",
   "upstreamRuntime": "dlc/sea-of-sorrows",
   "originalRuntimeTree": "1024a04d3615e135a0a9de7cbff6819e107a2492",
   "files": [
     {
       "path": "dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json",
-      "sizeBytes": 576167,
-      "sha256": "d4f4445ca2f69d0424704f716bbfe465cd827b921eaeedf1fedbe93433b8163e",
+      "sizeBytes": 604154,
+      "sha256": "6a87f2107f1e5eecbd6745db7090471e933070bb928e293cd7b3040cd8876945",
       "public": false
     },
     {
       "path": "dlc/sea-of-sorrows-visual/galerie.html",
       "sizeBytes": 7923,
-      "sha256": "d4bc179cef5544662dd9b9bd4d8998bef37713f611e72cad52ada23c78d5586a",
+      "sha256": "612ca6665c582767b0de91f32cc8fbcb743a05a2906209a81760c9af8b4c4b92",
       "public": true
     },
     {
       "path": "dlc/sea-of-sorrows-visual/index.html",
       "sizeBytes": 7218,
-      "sha256": "7fc81526c89423fa235a521540609774a5fec2d405c3f1a6226bb7b32508116b",
+      "sha256": "74a29de37e4d2239040cd2eb17c1d5d111ef4ff58171cd0dbc0695b17cae2079",
       "public": true
     },
     {
@@ -300,6 +300,18 @@
       "public": true
     },
     {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/dave-archive-1.png",
+      "public": true,
+      "sizeBytes": 1735570,
+      "sha256": "40594ae48a1eb0bb1e6789efe759166beb737131c07c9eb4104e327d73a40512"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/dave-archive-2.png",
+      "public": true,
+      "sizeBytes": 1724272,
+      "sha256": "f1de0e03db3ba35fae0fe698ec30cb32d70360fb69ea80f8783ac7c940600693"
+    },
+    {
       "path": "dlc/sea-of-sorrows-visual/sprites/characters/dave.png",
       "sizeBytes": 1805884,
       "sha256": "99875e126bbdc0ce421b3548baffd8a22243b02b5df0de26a23698d98c36161e",
@@ -450,6 +462,18 @@
       "public": true
     },
     {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/manning-archive-1.png",
+      "public": true,
+      "sizeBytes": 1831102,
+      "sha256": "5f15224be35d9b777e06d31a95dff454fab70037c8ee288aaccb0b09c5308a8b"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/manning-archive-2.png",
+      "public": true,
+      "sizeBytes": 1789928,
+      "sha256": "9934b0e82776dcacc999dcc320e651aedcc560fc4db299fb4d703522091a953a"
+    },
+    {
       "path": "dlc/sea-of-sorrows-visual/sprites/characters/manning-ready.png",
       "sizeBytes": 1947258,
       "sha256": "786272996f5059f19b6661283986c7cd3ed812f67c884db4f031cfb9b3824995",
@@ -498,10 +522,34 @@
       "public": true
     },
     {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/muller-archive-1.png",
+      "public": true,
+      "sizeBytes": 1665353,
+      "sha256": "3333317d5aa9556e81b38750cf28336501aaed8796ae2cda24f0393889246049"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/muller-archive-2.png",
+      "public": true,
+      "sizeBytes": 1731058,
+      "sha256": "6ac34b45ca8c4539711d8fa33ff5516a998ae44c01c0d9f2268de6158c4fda06"
+    },
+    {
       "path": "dlc/sea-of-sorrows-visual/sprites/characters/muller.png",
       "sizeBytes": 1723505,
       "sha256": "bf832b75447f05790585c261562c52c394dc35871dd5de4365453e8f7f5be94a",
       "public": true
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/pritchett-archive-1.png",
+      "public": true,
+      "sizeBytes": 1708142,
+      "sha256": "ff8ba8e1003704e00be8f3fdca694c3bb24856e28c2f624be38d17900287c139"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/pritchett-archive-2.png",
+      "public": true,
+      "sizeBytes": 1659091,
+      "sha256": "3a41e6d5a720de8bd88e4f665cf615684c007eaa09a487942c166e062fe3e960"
     },
     {
       "path": "dlc/sea-of-sorrows-visual/sprites/characters/pritchett.png",
@@ -532,6 +580,18 @@
       "sizeBytes": 1446163,
       "sha256": "e8d9fcbaaf98338623cdd20aa22b02b5081662a705ea41a10f90d62247cbea86",
       "public": true
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/silas-archive-1.png",
+      "public": true,
+      "sizeBytes": 1690423,
+      "sha256": "5a67930a203c981ac5effc10a2c578d4db65d2506d7c6ca1c64ae9c64cc4a158"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/silas-archive-2.png",
+      "public": true,
+      "sizeBytes": 1635964,
+      "sha256": "a43632f105800111a2b8f2a1e907b17f56dc8e628e2fb243538a7c6ee821edff"
     },
     {
       "path": "dlc/sea-of-sorrows-visual/sprites/characters/silas.png",
@@ -1555,20 +1615,20 @@
     },
     {
       "path": "dlc/sea-of-sorrows-visual/src/art-pack.js",
-      "sizeBytes": 112455,
-      "sha256": "fc0a56165b6f97bcf434d9647520c9b3335e9d8651775060fc20e00270f4f1cb",
+      "sizeBytes": 118444,
+      "sha256": "f3c29413db6d9e5561218daaffaf0cc0c4f027c9ced5501abe53059a68846b2f",
       "public": true
     },
     {
       "path": "dlc/sea-of-sorrows-visual/src/equipment-ui.css",
-      "sizeBytes": 10314,
-      "sha256": "9ed1bff11918e4327113a57103fa1d3944671a083dfc7705cc81c276aa3e8a23",
+      "sizeBytes": 12628,
+      "sha256": "f5e12a8b91479e63409f2f3829aed313cb6f56da0c6b0afe499cabc5ee26a0ab",
       "public": true
     },
     {
       "path": "dlc/sea-of-sorrows-visual/src/equipment-ui.js",
-      "sizeBytes": 41490,
-      "sha256": "0fa82aea88d299d77b29c0b5534a7711185443d15cacd5ee1cd3d6f86a57b5b0",
+      "sizeBytes": 52577,
+      "sha256": "cddf6ce788a59ab204d4b58c2ed5676cd6d009df4218c7e2deaf3eab4d0780b4",
       "public": true
     },
     {

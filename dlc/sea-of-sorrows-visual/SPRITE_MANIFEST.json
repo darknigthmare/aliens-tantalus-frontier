@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "title": "La Mer des Chagrins — édition visuelle 0.10.17, plans de bord et trajets de la navette",
+  "title": "La Mer des Chagrins — édition visuelle 0.10.18, chronologie de l’expédition et archives animées",
   "date": "2026-12-14",
   "scope": "Presentation metadata for the immutable Sea of Sorrows 0.10.0 simulation",
   "counts": {
-    "pngFiles": 243,
+    "pngFiles": 253,
     "recoveredOriginalPng": 110,
     "preservedNewPng": 9,
-    "bytes": 488829285,
+    "bytes": 506000188,
     "categories": {
-      "characters": 52,
+      "characters": 62,
       "corpses": 1,
       "creatures": 2,
       "decor": 73,
@@ -27,8 +27,8 @@
       "weapons": 4,
       "backdrop": 22
     },
-    "newContinuationPng": 124,
-    "newThisPassPng": 7
+    "newContinuationPng": 134,
+    "newThisPassPng": 10
   },
   "coordinateContract": {
     "unit": "source-image-pixels",
@@ -49,14 +49,14 @@
   },
   "coverage": {
     "characterIdentities": 17,
-    "additionalCharacterPoses": 35,
+    "additionalCharacterPoses": 45,
     "decorKinds": 50,
     "obstacleKinds": 6,
     "baseCampaignRooms": 50,
     "baseCampaignObstaclePlacements": 120,
     "runtimeWorldMappings": 226,
-    "interfaceOnlyAssets": 17,
-    "galleryAssets": 243,
+    "interfaceOnlyAssets": 27,
+    "galleryAssets": 253,
     "decorSprites": 73,
     "terrainKindsWithPngSurface": 22,
     "planetSprites": 2,
@@ -71,9 +71,9 @@
   "imageBytesModified": false,
   "sourceCodeReconstructed": true,
   "validation": {
-    "version": "0.10.17",
-    "stage": "scoped-ship-plans-browser-verification",
-    "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_17.json",
+    "version": "0.10.18",
+    "stage": "scoped-incident-log-browser-verification",
+    "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_18.json",
     "canonicalOneToOneCertified": false,
     "fullNovelCompared": false
   },
@@ -89,7 +89,7 @@
     "The s39 viewport depicts LV-178. The travel log shows Earth after the crossing to Chicago. Both views are interpretations.",
     "Stocked lockers depict generic packages. The mine cage, medical props and orbital globe retain the scoped limitations documented in edition 0.10.4.",
     "Support-hand anatomy, grip occlusion and continuous timing across poses still require dedicated art refinement.",
-    "243 PNGs (226 world mappings, seventeen interface illustrations). Ship plans and flight timing are adaptations. The full novel, continuous browser campaign and complete action cycles remain open."
+    "253 PNGs (226 world mappings, 27 interface illustrations). Archive poses are interpretations. The full novel, continuous browser campaign and complete action cycles remain open."
   ],
   "assets": [
     {
@@ -18611,6 +18611,816 @@
         "gallery",
         "map"
       ]
+    },
+    {
+      "id": "characters/silas-archive-1",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/silas-archive-1.png",
+      "sizeBytes": 1690423,
+      "sha256": "5a67930a203c981ac5effc10a2c578d4db65d2506d7c6ca1c64ae9c64cc4a158",
+      "gitBlobSha": "e218e8b64537addfb0a1e71c8d5558d57a46a885",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        9,
+        1010,
+        1521
+      ],
+      "visibleBoundsAlpha8": [
+        186,
+        20,
+        721,
+        1519
+      ],
+      "transparentPixelCount": 1143454,
+      "visiblePixelCountAlpha8": 411934,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/characters/silas-archive-1.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          184,
+          18,
+          539,
+          1503
+        ],
+        "pivot": [
+          523.5,
+          1519
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Nigel Silas · Carnet de fouille · 1/2",
+        "sceneScope": [
+          "s21",
+          "s30"
+        ],
+        "archiveRole": "silas",
+        "archivePhase": 1,
+        "archiveGate": "dossier-silas",
+        "archiveOnly": true
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Midpoint of the bottom 4.5% of the visible figure at the boot line. The interface scales each full figure to a shared height at that pivot.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Reconstruction in the incident log after dossier-silas. Room IDs identify the source milestones, never a living cast placement. Gestures are illustrative."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/silas-archive-1.png",
+        "gitBlobSha": "e218e8b64537addfb0a1e71c8d5558d57a46a885",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_18.json",
+        "promptId": "characters/silas-archive-1",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/characters/silas.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/silas.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "codex"
+      ]
+    },
+    {
+      "id": "characters/silas-archive-2",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/silas-archive-2.png",
+      "sizeBytes": 1635964,
+      "sha256": "a43632f105800111a2b8f2a1e907b17f56dc8e628e2fb243538a7c6ee821edff",
+      "gitBlobSha": "1e120fca31b318ef86af02a3b04d6dd932c1df88",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        31,
+        17,
+        1010,
+        1522
+      ],
+      "visibleBoundsAlpha8": [
+        307,
+        18,
+        753,
+        1519
+      ],
+      "transparentPixelCount": 1158802,
+      "visiblePixelCountAlpha8": 399077,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/characters/silas-archive-2.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          305,
+          16,
+          450,
+          1505
+        ],
+        "pivot": [
+          524.0,
+          1519
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Nigel Silas · Carnet de fouille · 2/2",
+        "sceneScope": [
+          "s21",
+          "s30"
+        ],
+        "archiveRole": "silas",
+        "archivePhase": 2,
+        "archiveGate": "dossier-silas",
+        "archiveOnly": true
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Midpoint of the bottom 4.5% of the visible figure at the boot line. The interface scales each full figure to a shared height at that pivot.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Reconstruction in the incident log after dossier-silas. Room IDs identify the source milestones, never a living cast placement. Gestures are illustrative."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/silas-archive-2.png",
+        "gitBlobSha": "1e120fca31b318ef86af02a3b04d6dd932c1df88",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_18.json",
+        "promptId": "characters/silas-archive-2",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/characters/silas.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/silas.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "codex"
+      ]
+    },
+    {
+      "id": "characters/muller-archive-1",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/muller-archive-1.png",
+      "sizeBytes": 1665353,
+      "sha256": "3333317d5aa9556e81b38750cf28336501aaed8796ae2cda24f0393889246049",
+      "gitBlobSha": "b12008c90dc3fc633c596e248f8483d3e5eda5de",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        39,
+        0,
+        988,
+        1536
+      ],
+      "visibleBoundsAlpha8": [
+        276,
+        8,
+        749,
+        1530
+      ],
+      "transparentPixelCount": 1130724,
+      "visiblePixelCountAlpha8": 429139,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/characters/muller-archive-1.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          274,
+          6,
+          477,
+          1526
+        ],
+        "pivot": [
+          509.0,
+          1530
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Muller · Écoute · 1/2",
+        "sceneScope": [
+          "s34",
+          "s37"
+        ],
+        "archiveRole": "muller",
+        "archivePhase": 1,
+        "archiveGate": "hosts_secured",
+        "archiveOnly": true
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Midpoint of the bottom 4.5% of the visible figure at the boot line. The interface scales each full figure to a shared height at that pivot.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Reconstruction in the incident log after hosts_secured. Room IDs identify the source milestones, never a living cast placement. Gestures are illustrative."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/muller-archive-1.png",
+        "gitBlobSha": "b12008c90dc3fc633c596e248f8483d3e5eda5de",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_18.json",
+        "promptId": "characters/muller-archive-1",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/characters/muller.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/muller.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "codex"
+      ]
+    },
+    {
+      "id": "characters/muller-archive-2",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/muller-archive-2.png",
+      "sizeBytes": 1731058,
+      "sha256": "6ac34b45ca8c4539711d8fa33ff5516a998ae44c01c0d9f2268de6158c4fda06",
+      "gitBlobSha": "53f78f6ebacd9c3fc248f7fe1310695b7e4b1c35",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        10,
+        1004,
+        1536
+      ],
+      "visibleBoundsAlpha8": [
+        275,
+        13,
+        749,
+        1532
+      ],
+      "transparentPixelCount": 1112292,
+      "visiblePixelCountAlpha8": 441946,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/characters/muller-archive-2.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          273,
+          11,
+          478,
+          1523
+        ],
+        "pivot": [
+          509.5,
+          1532
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Muller · Écoute · 2/2",
+        "sceneScope": [
+          "s34",
+          "s37"
+        ],
+        "archiveRole": "muller",
+        "archivePhase": 2,
+        "archiveGate": "hosts_secured",
+        "archiveOnly": true
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Midpoint of the bottom 4.5% of the visible figure at the boot line. The interface scales each full figure to a shared height at that pivot.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Reconstruction in the incident log after hosts_secured. Room IDs identify the source milestones, never a living cast placement. Gestures are illustrative."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/muller-archive-2.png",
+        "gitBlobSha": "53f78f6ebacd9c3fc248f7fe1310695b7e4b1c35",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_18.json",
+        "promptId": "characters/muller-archive-2",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/characters/muller.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/muller.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "codex"
+      ]
+    },
+    {
+      "id": "characters/dave-archive-1",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/dave-archive-1.png",
+      "sizeBytes": 1735570,
+      "sha256": "40594ae48a1eb0bb1e6789efe759166beb737131c07c9eb4104e327d73a40512",
+      "gitBlobSha": "0302b0819b93c93c4ffb42c2f2ea99c045dffb5d",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        33,
+        19,
+        1004,
+        1523
+      ],
+      "visibleBoundsAlpha8": [
+        277,
+        21,
+        775,
+        1521
+      ],
+      "transparentPixelCount": 1092135,
+      "visiblePixelCountAlpha8": 466046,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/characters/dave-archive-1.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          275,
+          19,
+          502,
+          1504
+        ],
+        "pivot": [
+          523.5,
+          1521
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Dave · Contrôle de l’heure · 1/2",
+        "sceneScope": [
+          "s34",
+          "s37"
+        ],
+        "archiveRole": "dave",
+        "archivePhase": 1,
+        "archiveGate": "hosts_secured",
+        "archiveOnly": true
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Midpoint of the bottom 4.5% of the visible figure at the boot line. The interface scales each full figure to a shared height at that pivot.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Reconstruction in the incident log after hosts_secured. Room IDs identify the source milestones, never a living cast placement. Gestures are illustrative."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/dave-archive-1.png",
+        "gitBlobSha": "0302b0819b93c93c4ffb42c2f2ea99c045dffb5d",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_18.json",
+        "promptId": "characters/dave-archive-1",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/characters/dave.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/dave.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "codex"
+      ]
+    },
+    {
+      "id": "characters/dave-archive-2",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/dave-archive-2.png",
+      "sizeBytes": 1724272,
+      "sha256": "f1de0e03db3ba35fae0fe698ec30cb32d70360fb69ea80f8783ac7c940600693",
+      "gitBlobSha": "eaf4d25aa87f1a04913275b1a9c6497b920fc3cb",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        41,
+        15,
+        978,
+        1523
+      ],
+      "visibleBoundsAlpha8": [
+        273,
+        18,
+        828,
+        1521
+      ],
+      "transparentPixelCount": 1088622,
+      "visiblePixelCountAlpha8": 469760,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/characters/dave-archive-2.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          271,
+          16,
+          559,
+          1507
+        ],
+        "pivot": [
+          522.0,
+          1521
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Dave · Contrôle de l’heure · 2/2",
+        "sceneScope": [
+          "s34",
+          "s37"
+        ],
+        "archiveRole": "dave",
+        "archivePhase": 2,
+        "archiveGate": "hosts_secured",
+        "archiveOnly": true
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Midpoint of the bottom 4.5% of the visible figure at the boot line. The interface scales each full figure to a shared height at that pivot.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Reconstruction in the incident log after hosts_secured. Room IDs identify the source milestones, never a living cast placement. Gestures are illustrative."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/dave-archive-2.png",
+        "gitBlobSha": "eaf4d25aa87f1a04913275b1a9c6497b920fc3cb",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_18.json",
+        "promptId": "characters/dave-archive-2",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/characters/dave.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/dave.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "codex"
+      ]
+    },
+    {
+      "id": "characters/pritchett-archive-1",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/pritchett-archive-1.png",
+      "sizeBytes": 1708142,
+      "sha256": "ff8ba8e1003704e00be8f3fdca694c3bb24856e28c2f624be38d17900287c139",
+      "gitBlobSha": "b11f60093038ecce9a121377e2580880e7328b47",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        25,
+        11,
+        1010,
+        1536
+      ],
+      "visibleBoundsAlpha8": [
+        209,
+        13,
+        732,
+        1528
+      ],
+      "transparentPixelCount": 1130313,
+      "visiblePixelCountAlpha8": 426400,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/characters/pritchett-archive-1.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          207,
+          11,
+          527,
+          1519
+        ],
+        "pivot": [
+          512.0,
+          1528
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Pritchett · Calot de pilote · 1/2",
+        "sceneScope": [
+          "s37"
+        ],
+        "archiveRole": "pritchett",
+        "archivePhase": 1,
+        "archiveGate": "live_capture",
+        "archiveOnly": true
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Midpoint of the bottom 4.5% of the visible figure at the boot line. The interface scales each full figure to a shared height at that pivot.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Reconstruction in the incident log after live_capture. Room IDs identify the source milestones, never a living cast placement. Gestures are illustrative."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/pritchett-archive-1.png",
+        "gitBlobSha": "b11f60093038ecce9a121377e2580880e7328b47",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_18.json",
+        "promptId": "characters/pritchett-archive-1",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/characters/pritchett.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/pritchett.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "codex"
+      ]
+    },
+    {
+      "id": "characters/pritchett-archive-2",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/pritchett-archive-2.png",
+      "sizeBytes": 1659091,
+      "sha256": "3a41e6d5a720de8bd88e4f665cf615684c007eaa09a487942c166e062fe3e960",
+      "gitBlobSha": "cc9028d03ffb969695a01e489ecf578910778ee6",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        988,
+        1536
+      ],
+      "visibleBoundsAlpha8": [
+        269,
+        7,
+        732,
+        1527
+      ],
+      "transparentPixelCount": 1137366,
+      "visiblePixelCountAlpha8": 419257,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/characters/pritchett-archive-2.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          267,
+          5,
+          467,
+          1524
+        ],
+        "pivot": [
+          511.0,
+          1527
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Pritchett · Calot de pilote · 2/2",
+        "sceneScope": [
+          "s37"
+        ],
+        "archiveRole": "pritchett",
+        "archivePhase": 2,
+        "archiveGate": "live_capture",
+        "archiveOnly": true
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Midpoint of the bottom 4.5% of the visible figure at the boot line. The interface scales each full figure to a shared height at that pivot.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Reconstruction in the incident log after live_capture. Room IDs identify the source milestones, never a living cast placement. Gestures are illustrative."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/pritchett-archive-2.png",
+        "gitBlobSha": "cc9028d03ffb969695a01e489ecf578910778ee6",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_18.json",
+        "promptId": "characters/pritchett-archive-2",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/characters/pritchett.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/pritchett.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "codex"
+      ]
+    },
+    {
+      "id": "characters/manning-archive-1",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/manning-archive-1.png",
+      "sizeBytes": 1831102,
+      "sha256": "5f15224be35d9b777e06d31a95dff454fab70037c8ee288aaccb0b09c5308a8b",
+      "gitBlobSha": "2f12d4e921a07da550d79ee7f984255fbc82d091",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        57,
+        9,
+        1010,
+        1536
+      ],
+      "visibleBoundsAlpha8": [
+        174,
+        12,
+        773,
+        1528
+      ],
+      "transparentPixelCount": 1056187,
+      "visiblePixelCountAlpha8": 500748,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/characters/manning-archive-1.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          172,
+          10,
+          603,
+          1520
+        ],
+        "pivot": [
+          500.0,
+          1528
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Manning · Signal du chef de convoi · 1/2",
+        "sceneScope": [
+          "s11",
+          "s37",
+          "s38"
+        ],
+        "archiveRole": "manning",
+        "archivePhase": 1,
+        "archiveGate": "beacon_lit",
+        "archiveOnly": true
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Midpoint of the bottom 4.5% of the visible figure at the boot line. The interface scales each full figure to a shared height at that pivot.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Reconstruction in the incident log after beacon_lit. Room IDs identify the source milestones, never a living cast placement. Gestures are illustrative."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/manning-archive-1.png",
+        "gitBlobSha": "2f12d4e921a07da550d79ee7f984255fbc82d091",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_18.json",
+        "promptId": "characters/manning-archive-1",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/characters/manning.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/manning.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "codex"
+      ]
+    },
+    {
+      "id": "characters/manning-archive-2",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/manning-archive-2.png",
+      "sizeBytes": 1789928,
+      "sha256": "9934b0e82776dcacc999dcc320e651aedcc560fc4db299fb4d703522091a953a",
+      "gitBlobSha": "fbf703cbefc4b34a91e3aa11d1ebe7051b81ec4b",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        49,
+        0,
+        972,
+        1536
+      ],
+      "visibleBoundsAlpha8": [
+        230,
+        10,
+        767,
+        1529
+      ],
+      "transparentPixelCount": 1074855,
+      "visiblePixelCountAlpha8": 483636,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/characters/manning-archive-2.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          228,
+          8,
+          541,
+          1523
+        ],
+        "pivot": [
+          499.5,
+          1529
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Manning · Signal du chef de convoi · 2/2",
+        "sceneScope": [
+          "s11",
+          "s37",
+          "s38"
+        ],
+        "archiveRole": "manning",
+        "archivePhase": 2,
+        "archiveGate": "beacon_lit",
+        "archiveOnly": true
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Midpoint of the bottom 4.5% of the visible figure at the boot line. The interface scales each full figure to a shared height at that pivot.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Reconstruction in the incident log after beacon_lit. Room IDs identify the source milestones, never a living cast placement. Gestures are illustrative."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/manning-archive-2.png",
+        "gitBlobSha": "fbf703cbefc4b34a91e3aa11d1ebe7051b81ec4b",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_18.json",
+        "promptId": "characters/manning-archive-2",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/characters/manning.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/manning.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "codex"
+      ]
     }
   ],
   "referenceSources": [
@@ -18924,6 +19734,18 @@
     "version": "0.10.16",
     "stage": "scoped-field-gestures-browser-verification",
     "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_16.json",
+    "canonicalOneToOneCertified": false,
+    "fullNovelCompared": false
+  },
+  "priorEdition0_10_17Integrity": {
+    "uniquePng": 243,
+    "completeAssetRowsSha256": "8db7051c139190656df99f256c293658f4716f2945f34f3c136c0afb7d84337e",
+    "sourceBytesAndCompleteMetadataPreserved": true
+  },
+  "priorEdition0_10_17Validation": {
+    "version": "0.10.17",
+    "stage": "scoped-ship-plans-browser-verification",
+    "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_17.json",
     "canonicalOneToOneCertified": false,
     "fullNovelCompared": false
   }

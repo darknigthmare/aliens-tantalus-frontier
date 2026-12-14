@@ -16,7 +16,7 @@
     "creatureProfiles": 8,
     "gameplayEquipmentEntries": 21,
     "visualEquipmentReferenceRows": 13,
-    "generatedImages": 172,
+    "generatedImages": 197,
     "completeRoomRasterBackgrounds": 70,
     "archivePortraits": 20,
     "organismGuidePlates": 8,
@@ -25,11 +25,15 @@
     "animatedCreatureFamilies": 8,
     "vehicleExteriorSprites": 2,
     "planetTextures": 2,
-    "humanAnimationSheets": 34,
-    "humanAnimationFrames": 136,
-    "humanAnimatedCostumes": 25,
-    "humanPhysicalAnimatedCostumes": 5,
-    "humanTerminalAnimatedCostumes": 20
+    "humanAnimationSheets": 59,
+    "humanAnimationFrames": 336,
+    "humanAnimatedCostumes": 26,
+    "humanPhysicalAnimatedCostumes": 26,
+    "humanTerminalAnimatedCostumes": 20,
+    "humanRelayCostumes": 26,
+    "relayCharacters": 25,
+    "campaignFieldOutfits": 6,
+    "campaignWalkCostumes": 2
   },
   "chapters": [
     {
@@ -10455,6 +10459,18 @@
         "R37",
         "R38",
         "R51"
+      ],
+      "relays": [
+        {
+          "costume": "wendy",
+          "role": "wendy",
+          "room": "R37",
+          "archive": "AR-37",
+          "sheets": [
+            "wendy-walk-left",
+            "wendy-walk-right"
+          ]
+        }
       ]
     },
     {
@@ -10475,7 +10491,21 @@
         "C02",
         "C07"
       ],
-      "screenExact": false
+      "screenExact": false,
+      "movementSheets": [
+        "joe-relay"
+      ],
+      "relays": [
+        {
+          "costume": "joe",
+          "role": "joe",
+          "room": "R11",
+          "archive": "AR-11",
+          "sheets": [
+            "joe-relay"
+          ]
+        }
+      ]
     },
     {
       "id": "morrow",
@@ -10498,14 +10528,26 @@
       "generatedAssetScope": "Catalogue/aperçu mains libres seulement; aucune apparition campagne avec ce PNG, car le pistolet WY reste imposé.",
       "archivePortrait": "AR-20",
       "movementSheets": [
-        "morrow-signal"
+        "morrow-signal",
+        "morrow-relay"
       ],
       "terminalSignal": {
         "room": "R20",
         "archive": "AR-20",
         "sheet": "morrow-signal",
         "physicalActorAdded": false
-      }
+      },
+      "relays": [
+        {
+          "costume": "morrow",
+          "role": "morrow",
+          "room": "R20",
+          "archive": "AR-20",
+          "sheets": [
+            "morrow-relay"
+          ]
+        }
+      ]
     },
     {
       "id": "kirsh",
@@ -10525,14 +10567,26 @@
       "screenExact": false,
       "archivePortrait": "AR-02",
       "movementSheets": [
-        "kirsh-signal"
+        "kirsh-signal",
+        "kirsh-relay"
       ],
       "terminalSignal": {
         "room": "R02",
         "archive": "AR-02",
         "sheet": "kirsh-signal",
         "physicalActorAdded": false
-      }
+      },
+      "relays": [
+        {
+          "costume": "kirsh",
+          "role": "kirsh",
+          "room": "R02",
+          "archive": "AR-02",
+          "sheets": [
+            "kirsh-relay"
+          ]
+        }
+      ]
     },
     {
       "id": "sylvia",
@@ -10555,10 +10609,22 @@
       "generatedAssetScope": "C01/index0, dialogue natif R01 et aperçu, attente mains libres seulement.",
       "movementSheets": [
         "sylvia-gesture-left",
-        "sylvia-gesture-right"
+        "sylvia-gesture-right",
+        "sylvia-relay"
       ],
       "movementRooms": [
         "R01"
+      ],
+      "relays": [
+        {
+          "costume": "sylvia",
+          "role": "sylvia",
+          "room": "R01",
+          "archive": "AR-01",
+          "sheets": [
+            "sylvia-relay"
+          ]
+        }
       ]
     },
     {
@@ -10581,10 +10647,22 @@
       "screenExact": false,
       "movementSheets": [
         "arthur-gesture-left",
-        "arthur-gesture-right"
+        "arthur-gesture-right",
+        "arthur-relay"
       ],
       "movementRooms": [
         "R04"
+      ],
+      "relays": [
+        {
+          "costume": "arthur",
+          "role": "arthur",
+          "room": "R04",
+          "archive": "AR-04",
+          "sheets": [
+            "arthur-relay"
+          ]
+        }
       ]
     },
     {
@@ -10609,7 +10687,9 @@
       "movementSheets": [
         "curly-neverland-gesture-left",
         "curly-neverland-gesture-right",
-        "curly-signal"
+        "curly-signal",
+        "curly-relay",
+        "curly-neverland-relay"
       ],
       "movementRooms": [
         "R21"
@@ -10619,7 +10699,27 @@
         "archive": "AR-09",
         "sheet": "curly-signal",
         "physicalActorAdded": false
-      }
+      },
+      "relays": [
+        {
+          "costume": "curly",
+          "role": "curly",
+          "room": "R09",
+          "archive": "AR-09",
+          "sheets": [
+            "curly-relay"
+          ]
+        },
+        {
+          "costume": "curly-neverland",
+          "role": "curly",
+          "room": "R21",
+          "archive": "AR-21",
+          "sheets": [
+            "curly-neverland-relay"
+          ]
+        }
+      ]
     },
     {
       "id": "boy",
@@ -10642,10 +10742,22 @@
       "generatedAssetScope": "C08/index7, dialogue natif R31 et aperçu, attente mains libres seulement.",
       "movementSheets": [
         "boy-gesture-left",
-        "boy-gesture-right"
+        "boy-gesture-right",
+        "boy-relay"
       ],
       "movementRooms": [
         "R31"
+      ],
+      "relays": [
+        {
+          "costume": "boy",
+          "role": "boy",
+          "room": "R29",
+          "archive": "AR-29",
+          "sheets": [
+            "boy-relay"
+          ]
+        }
       ]
     },
     {
@@ -10666,14 +10778,26 @@
       "screenExact": false,
       "archivePortrait": "AR-10",
       "movementSheets": [
-        "nibs-signal"
+        "nibs-signal",
+        "nibs-relay"
       ],
       "terminalSignal": {
         "room": "R10",
         "archive": "AR-10",
         "sheet": "nibs-signal",
         "physicalActorAdded": false
-      }
+      },
+      "relays": [
+        {
+          "costume": "nibs",
+          "role": "nibs",
+          "room": "R10",
+          "archive": "AR-10",
+          "sheets": [
+            "nibs-relay"
+          ]
+        }
+      ]
     },
     {
       "id": "smee",
@@ -10695,14 +10819,26 @@
       "observedAppearance20261202": "Portrait FX: cheveux courts texturés, moustache et barbe courte. Costume de groupe D23; poches et bottes partiellement occultées.",
       "archivePortrait": "AR-11",
       "movementSheets": [
-        "smee-signal"
+        "smee-signal",
+        "smee-relay"
       ],
       "terminalSignal": {
         "room": "R11",
         "archive": "AR-11",
         "sheet": "smee-signal",
         "physicalActorAdded": false
-      }
+      },
+      "relays": [
+        {
+          "costume": "smee",
+          "role": "smee",
+          "room": "R11",
+          "archive": "AR-11",
+          "sheets": [
+            "smee-relay"
+          ]
+        }
+      ]
     },
     {
       "id": "slightly",
@@ -10724,14 +10860,26 @@
       "observedAppearance20261202": "Portrait FX: cheveux noirs avec raie latérale, sourcils épais, barbe légère. Costume de groupe D23.",
       "archivePortrait": "AR-12",
       "movementSheets": [
-        "slightly-signal"
+        "slightly-signal",
+        "slightly-relay"
       ],
       "terminalSignal": {
         "room": "R12",
         "archive": "AR-12",
         "sheet": "slightly-signal",
         "physicalActorAdded": false
-      }
+      },
+      "relays": [
+        {
+          "costume": "slightly",
+          "role": "slightly",
+          "room": "R12",
+          "archive": "AR-12",
+          "sheets": [
+            "slightly-relay"
+          ]
+        }
+      ]
     },
     {
       "id": "tootles",
@@ -10753,14 +10901,26 @@
       "observedAppearance20261202": "Portrait FX: visage allongé, boucles sombres hautes. Costume de groupe D23.",
       "archivePortrait": "AR-57",
       "movementSheets": [
-        "tootles-signal"
+        "tootles-signal",
+        "tootles-relay"
       ],
       "terminalSignal": {
         "room": "R57",
         "archive": "AR-57",
         "sheet": "tootles-signal",
         "physicalActorAdded": false
-      }
+      },
+      "relays": [
+        {
+          "costume": "tootles",
+          "role": "tootles",
+          "room": "R57",
+          "archive": "AR-57",
+          "sheets": [
+            "tootles-relay"
+          ]
+        }
+      ]
     },
     {
       "id": "siberian",
@@ -10782,14 +10942,26 @@
       "observedAppearance20261202FXPortraits": "Portrait FX: tresses bordeaux/magenta et casque de communication, veste de secours à sangles visibles. Les jambes ne sont pas documentées.",
       "archivePortrait": "AR-06",
       "movementSheets": [
-        "siberian-signal"
+        "siberian-signal",
+        "siberian-relay"
       ],
       "terminalSignal": {
         "room": "R06",
         "archive": "AR-06",
         "sheet": "siberian-signal",
         "physicalActorAdded": false
-      }
+      },
+      "relays": [
+        {
+          "costume": "siberian",
+          "role": "siberian",
+          "room": "R06",
+          "archive": "AR-06",
+          "sheets": [
+            "siberian-relay"
+          ]
+        }
+      ]
     },
     {
       "id": "rashidi",
@@ -10811,14 +10983,26 @@
       "observedAppearance20261202FXPortraits": "Portrait FX: cheveux sombres ondulés, barbe courte, petite boucle argentée et chaîne fine, débardeur gris; bas de tenue adapté.",
       "archivePortrait": "AR-35",
       "movementSheets": [
-        "rashidi-signal"
+        "rashidi-signal",
+        "rashidi-relay"
       ],
       "terminalSignal": {
         "room": "R35",
         "archive": "AR-35",
         "sheet": "rashidi-signal",
         "physicalActorAdded": false
-      }
+      },
+      "relays": [
+        {
+          "costume": "rashidi",
+          "role": "rashidi",
+          "room": "R35",
+          "archive": "AR-35",
+          "sheets": [
+            "rashidi-relay"
+          ]
+        }
+      ]
     },
     {
       "id": "atom",
@@ -10840,14 +11024,26 @@
       "observedAppearance20261202FXPortraits": "Portrait FX: crâne chauve, visage rasé, costume marine, chemise blanche et cravate sombre; bas de tenue adapté.",
       "archivePortrait": "AR-68",
       "movementSheets": [
-        "atom-signal"
+        "atom-signal",
+        "atom-relay"
       ],
       "terminalSignal": {
         "room": "R68",
         "archive": "AR-68",
         "sheet": "atom-signal",
         "physicalActorAdded": false
-      }
+      },
+      "relays": [
+        {
+          "costume": "atom",
+          "role": "atom",
+          "room": "R68",
+          "archive": "AR-68",
+          "sheets": [
+            "atom-relay"
+          ]
+        }
+      ]
     },
     {
       "id": "yutani",
@@ -10868,14 +11064,26 @@
       "observedAppearance20261203FX": "Portrait FX : coiffure sculptée, fines boucles dorées, vêtement sombre texturé et large col blanc croisé.",
       "archivePortrait": "AR-31",
       "movementSheets": [
-        "yutani-signal"
+        "yutani-signal",
+        "yutani-relay"
       ],
       "terminalSignal": {
         "room": "R31",
         "archive": "AR-31",
         "sheet": "yutani-signal",
         "physicalActorAdded": false
-      }
+      },
+      "relays": [
+        {
+          "costume": "yutani",
+          "role": "yutani",
+          "room": "R31",
+          "archive": "AR-31",
+          "sheets": [
+            "yutani-relay"
+          ]
+        }
+      ]
     },
     {
       "id": "zaveri",
@@ -10896,14 +11104,26 @@
       "observedAppearance20261203FX": "Photo FX épisode 5 : carré sombre, débardeur côtelé écru et ceinture noire ; pose sans outil adaptée.",
       "archivePortrait": "AR-63",
       "movementSheets": [
-        "zaveri-signal"
+        "zaveri-signal",
+        "zaveri-relay"
       ],
       "terminalSignal": {
         "room": "R63",
         "archive": "AR-63",
         "sheet": "zaveri-signal",
         "physicalActorAdded": false
-      }
+      },
+      "relays": [
+        {
+          "costume": "zaveri",
+          "role": "zaveri",
+          "room": "R63",
+          "archive": "AR-63",
+          "sheets": [
+            "zaveri-relay"
+          ]
+        }
+      ]
     },
     {
       "id": "rahim",
@@ -10924,14 +11144,26 @@
       "observedAppearance20261203FX": "Photo FX épisode 5 : cheveux ondulés, barbe fournie, chemise olive à poches et tricot ajouré ; insignes simplifiés.",
       "archivePortrait": "AR-59",
       "movementSheets": [
-        "rahim-signal"
+        "rahim-signal",
+        "rahim-relay"
       ],
       "terminalSignal": {
         "room": "R59",
         "archive": "AR-59",
         "sheet": "rahim-signal",
         "physicalActorAdded": false
-      }
+      },
+      "relays": [
+        {
+          "costume": "rahim",
+          "role": "rahim",
+          "room": "R59",
+          "archive": "AR-59",
+          "sheets": [
+            "rahim-relay"
+          ]
+        }
+      ]
     },
     {
       "id": "chibuzo",
@@ -10951,14 +11183,26 @@
       "screenExact": false,
       "archivePortrait": "AR-60",
       "movementSheets": [
-        "chibuzo-signal"
+        "chibuzo-signal",
+        "chibuzo-relay"
       ],
       "terminalSignal": {
         "room": "R60",
         "archive": "AR-60",
         "sheet": "chibuzo-signal",
         "physicalActorAdded": false
-      }
+      },
+      "relays": [
+        {
+          "costume": "chibuzo",
+          "role": "chibuzo",
+          "room": "R60",
+          "archive": "AR-60",
+          "sheets": [
+            "chibuzo-relay"
+          ]
+        }
+      ]
     },
     {
       "id": "shmuel",
@@ -10978,14 +11222,26 @@
       "screenExact": false,
       "archivePortrait": "AR-64",
       "movementSheets": [
-        "shmuel-signal"
+        "shmuel-signal",
+        "shmuel-relay"
       ],
       "terminalSignal": {
         "room": "R64",
         "archive": "AR-64",
         "sheet": "shmuel-signal",
         "physicalActorAdded": false
-      }
+      },
+      "relays": [
+        {
+          "costume": "shmuel",
+          "role": "shmuel",
+          "room": "R64",
+          "archive": "AR-64",
+          "sheets": [
+            "shmuel-relay"
+          ]
+        }
+      ]
     },
     {
       "id": "malachite",
@@ -11005,14 +11261,26 @@
       "screenExact": false,
       "archivePortrait": "AR-65",
       "movementSheets": [
-        "malachite-signal"
+        "malachite-signal",
+        "malachite-relay"
       ],
       "terminalSignal": {
         "room": "R65",
         "archive": "AR-65",
         "sheet": "malachite-signal",
         "physicalActorAdded": false
-      }
+      },
+      "relays": [
+        {
+          "costume": "malachite",
+          "role": "malachite",
+          "room": "R65",
+          "archive": "AR-65",
+          "sheets": [
+            "malachite-relay"
+          ]
+        }
+      ]
     },
     {
       "id": "clem",
@@ -11033,14 +11301,26 @@
       "observedAppearancePass5FX": "Photo FX épisode5 : cheveux sombres séparés, chemise grège à manches retroussées et gilet olive à poches ; écussons simplifiés.",
       "archivePortrait": "AR-17",
       "movementSheets": [
-        "clem-signal"
+        "clem-signal",
+        "clem-relay"
       ],
       "terminalSignal": {
         "room": "R17",
         "archive": "AR-17",
         "sheet": "clem-signal",
         "physicalActorAdded": false
-      }
+      },
+      "relays": [
+        {
+          "costume": "clem",
+          "role": "clem",
+          "room": "R17",
+          "archive": "AR-17",
+          "sheets": [
+            "clem-relay"
+          ]
+        }
+      ]
     },
     {
       "id": "petrovich",
@@ -11060,14 +11340,26 @@
       "screenExact": false,
       "archivePortrait": "AR-19",
       "movementSheets": [
-        "petrovich-signal"
+        "petrovich-signal",
+        "petrovich-relay"
       ],
       "terminalSignal": {
         "room": "R19",
         "archive": "AR-19",
         "sheet": "petrovich-signal",
         "physicalActorAdded": false
-      }
+      },
+      "relays": [
+        {
+          "costume": "petrovich",
+          "role": "petrovich",
+          "room": "R19",
+          "archive": "AR-19",
+          "sheets": [
+            "petrovich-relay"
+          ]
+        }
+      ]
     },
     {
       "id": "teng",
@@ -11088,14 +11380,26 @@
       "observedAppearancePass5FX": "Photo FX épisode5 : crâne chauve, veste marine à col brun et sous-col clair ; coupe frontale et poches adaptées.",
       "archivePortrait": "AR-18",
       "movementSheets": [
-        "teng-signal"
+        "teng-signal",
+        "teng-relay"
       ],
       "terminalSignal": {
         "room": "R18",
         "archive": "AR-18",
         "sheet": "teng-signal",
         "physicalActorAdded": false
-      }
+      },
+      "relays": [
+        {
+          "costume": "teng",
+          "role": "teng",
+          "room": "R18",
+          "archive": "AR-18",
+          "sheets": [
+            "teng-relay"
+          ]
+        }
+      ]
     },
     {
       "id": "sullivan",
@@ -11115,14 +11419,26 @@
       "screenExact": false,
       "archivePortrait": "AR-61",
       "movementSheets": [
-        "sullivan-signal"
+        "sullivan-signal",
+        "sullivan-relay"
       ],
       "terminalSignal": {
         "room": "R61",
         "archive": "AR-61",
         "sheet": "sullivan-signal",
         "physicalActorAdded": false
-      }
+      },
+      "relays": [
+        {
+          "costume": "sullivan",
+          "role": "sullivan",
+          "room": "R61",
+          "archive": "AR-61",
+          "sheets": [
+            "sullivan-relay"
+          ]
+        }
+      ]
     }
   ],
   "playable": [
@@ -14487,6 +14803,306 @@
       ],
       "archive": "AR-68",
       "animationFrames": 4
+    },
+    {
+      "id": "kirsh-relay",
+      "path": "modules/alien-earth/v12/assets/raster-v12/kirsh-relay.png",
+      "kind": "cycle",
+      "useSurface": "field-relay",
+      "scope": "Relais de terrain, collecte et livraison du relevé AR-02 en R02. Quatre poses pour chacun des deux profils.",
+      "rooms": [
+        "R02"
+      ],
+      "archive": "AR-02",
+      "animationFrames": 8
+    },
+    {
+      "id": "siberian-relay",
+      "path": "modules/alien-earth/v12/assets/raster-v12/siberian-relay.png",
+      "kind": "cycle",
+      "useSurface": "field-relay",
+      "scope": "Relais de terrain, collecte et livraison du relevé AR-06 en R06. Quatre poses pour chacun des deux profils.",
+      "rooms": [
+        "R06"
+      ],
+      "archive": "AR-06",
+      "animationFrames": 8
+    },
+    {
+      "id": "curly-relay",
+      "path": "modules/alien-earth/v12/assets/raster-v12/curly-relay.png",
+      "kind": "cycle",
+      "useSurface": "field-relay",
+      "scope": "Relais de terrain, collecte et livraison du relevé AR-09 en R09. Quatre poses pour chacun des deux profils.",
+      "rooms": [
+        "R09"
+      ],
+      "archive": "AR-09",
+      "animationFrames": 8
+    },
+    {
+      "id": "nibs-relay",
+      "path": "modules/alien-earth/v12/assets/raster-v12/nibs-relay.png",
+      "kind": "cycle",
+      "useSurface": "field-relay",
+      "scope": "Relais de terrain, collecte et livraison du relevé AR-10 en R10. Quatre poses pour chacun des deux profils.",
+      "rooms": [
+        "R10"
+      ],
+      "archive": "AR-10",
+      "animationFrames": 8
+    },
+    {
+      "id": "smee-relay",
+      "path": "modules/alien-earth/v12/assets/raster-v12/smee-relay.png",
+      "kind": "cycle",
+      "useSurface": "field-relay",
+      "scope": "Relais de terrain, collecte et livraison du relevé AR-11 en R11. Quatre poses pour chacun des deux profils.",
+      "rooms": [
+        "R11"
+      ],
+      "archive": "AR-11",
+      "animationFrames": 8
+    },
+    {
+      "id": "slightly-relay",
+      "path": "modules/alien-earth/v12/assets/raster-v12/slightly-relay.png",
+      "kind": "cycle",
+      "useSurface": "field-relay",
+      "scope": "Relais de terrain, collecte et livraison du relevé AR-12 en R12. Quatre poses pour chacun des deux profils.",
+      "rooms": [
+        "R12"
+      ],
+      "archive": "AR-12",
+      "animationFrames": 8
+    },
+    {
+      "id": "clem-relay",
+      "path": "modules/alien-earth/v12/assets/raster-v12/clem-relay.png",
+      "kind": "cycle",
+      "useSurface": "field-relay",
+      "scope": "Relais de terrain, collecte et livraison du relevé AR-17 en R17. Quatre poses pour chacun des deux profils.",
+      "rooms": [
+        "R17"
+      ],
+      "archive": "AR-17",
+      "animationFrames": 8
+    },
+    {
+      "id": "teng-relay",
+      "path": "modules/alien-earth/v12/assets/raster-v12/teng-relay.png",
+      "kind": "cycle",
+      "useSurface": "field-relay",
+      "scope": "Relais de terrain, collecte et livraison du relevé AR-18 en R18. Quatre poses pour chacun des deux profils.",
+      "rooms": [
+        "R18"
+      ],
+      "archive": "AR-18",
+      "animationFrames": 8
+    },
+    {
+      "id": "petrovich-relay",
+      "path": "modules/alien-earth/v12/assets/raster-v12/petrovich-relay.png",
+      "kind": "cycle",
+      "useSurface": "field-relay",
+      "scope": "Relais de terrain, collecte et livraison du relevé AR-19 en R19. Quatre poses pour chacun des deux profils.",
+      "rooms": [
+        "R19"
+      ],
+      "archive": "AR-19",
+      "animationFrames": 8
+    },
+    {
+      "id": "morrow-relay",
+      "path": "modules/alien-earth/v12/assets/raster-v12/morrow-relay.png",
+      "kind": "cycle",
+      "useSurface": "field-relay",
+      "scope": "Relais de terrain, collecte et livraison du relevé AR-20 en R20. Quatre poses pour chacun des deux profils.",
+      "rooms": [
+        "R20"
+      ],
+      "archive": "AR-20",
+      "animationFrames": 8
+    },
+    {
+      "id": "yutani-relay",
+      "path": "modules/alien-earth/v12/assets/raster-v12/yutani-relay.png",
+      "kind": "cycle",
+      "useSurface": "field-relay",
+      "scope": "Relais de terrain, collecte et livraison du relevé AR-31 en R31. Quatre poses pour chacun des deux profils.",
+      "rooms": [
+        "R31"
+      ],
+      "archive": "AR-31",
+      "animationFrames": 8
+    },
+    {
+      "id": "rashidi-relay",
+      "path": "modules/alien-earth/v12/assets/raster-v12/rashidi-relay.png",
+      "kind": "cycle",
+      "useSurface": "field-relay",
+      "scope": "Relais de terrain, collecte et livraison du relevé AR-35 en R35. Quatre poses pour chacun des deux profils.",
+      "rooms": [
+        "R35"
+      ],
+      "archive": "AR-35",
+      "animationFrames": 8
+    },
+    {
+      "id": "tootles-relay",
+      "path": "modules/alien-earth/v12/assets/raster-v12/tootles-relay.png",
+      "kind": "cycle",
+      "useSurface": "field-relay",
+      "scope": "Relais de terrain, collecte et livraison du relevé AR-57 en R57. Quatre poses pour chacun des deux profils.",
+      "rooms": [
+        "R57"
+      ],
+      "archive": "AR-57",
+      "animationFrames": 8
+    },
+    {
+      "id": "rahim-relay",
+      "path": "modules/alien-earth/v12/assets/raster-v12/rahim-relay.png",
+      "kind": "cycle",
+      "useSurface": "field-relay",
+      "scope": "Relais de terrain, collecte et livraison du relevé AR-59 en R59. Quatre poses pour chacun des deux profils.",
+      "rooms": [
+        "R59"
+      ],
+      "archive": "AR-59",
+      "animationFrames": 8
+    },
+    {
+      "id": "chibuzo-relay",
+      "path": "modules/alien-earth/v12/assets/raster-v12/chibuzo-relay.png",
+      "kind": "cycle",
+      "useSurface": "field-relay",
+      "scope": "Relais de terrain, collecte et livraison du relevé AR-60 en R60. Quatre poses pour chacun des deux profils.",
+      "rooms": [
+        "R60"
+      ],
+      "archive": "AR-60",
+      "animationFrames": 8
+    },
+    {
+      "id": "sullivan-relay",
+      "path": "modules/alien-earth/v12/assets/raster-v12/sullivan-relay.png",
+      "kind": "cycle",
+      "useSurface": "field-relay",
+      "scope": "Relais de terrain, collecte et livraison du relevé AR-61 en R61. Quatre poses pour chacun des deux profils.",
+      "rooms": [
+        "R61"
+      ],
+      "archive": "AR-61",
+      "animationFrames": 8
+    },
+    {
+      "id": "zaveri-relay",
+      "path": "modules/alien-earth/v12/assets/raster-v12/zaveri-relay.png",
+      "kind": "cycle",
+      "useSurface": "field-relay",
+      "scope": "Relais de terrain, collecte et livraison du relevé AR-63 en R63. Quatre poses pour chacun des deux profils.",
+      "rooms": [
+        "R63"
+      ],
+      "archive": "AR-63",
+      "animationFrames": 8
+    },
+    {
+      "id": "shmuel-relay",
+      "path": "modules/alien-earth/v12/assets/raster-v12/shmuel-relay.png",
+      "kind": "cycle",
+      "useSurface": "field-relay",
+      "scope": "Relais de terrain, collecte et livraison du relevé AR-64 en R64. Quatre poses pour chacun des deux profils.",
+      "rooms": [
+        "R64"
+      ],
+      "archive": "AR-64",
+      "animationFrames": 8
+    },
+    {
+      "id": "malachite-relay",
+      "path": "modules/alien-earth/v12/assets/raster-v12/malachite-relay.png",
+      "kind": "cycle",
+      "useSurface": "field-relay",
+      "scope": "Relais de terrain, collecte et livraison du relevé AR-65 en R65. Quatre poses pour chacun des deux profils.",
+      "rooms": [
+        "R65"
+      ],
+      "archive": "AR-65",
+      "animationFrames": 8
+    },
+    {
+      "id": "atom-relay",
+      "path": "modules/alien-earth/v12/assets/raster-v12/atom-relay.png",
+      "kind": "cycle",
+      "useSurface": "field-relay",
+      "scope": "Relais de terrain, collecte et livraison du relevé AR-68 en R68. Quatre poses pour chacun des deux profils.",
+      "rooms": [
+        "R68"
+      ],
+      "archive": "AR-68",
+      "animationFrames": 8
+    },
+    {
+      "id": "joe-relay",
+      "path": "modules/alien-earth/v12/assets/raster-v12/joe-relay.png",
+      "kind": "cycle",
+      "useSurface": "field-relay-and-escort",
+      "scope": "Relais de terrain, collecte et livraison du relevé AR-11 en R11. Quatre poses pour chacun des deux profils. Après le secours AE-11, Joe marche également en escorte en campagne.",
+      "rooms": [
+        "R11"
+      ],
+      "archive": "AR-11",
+      "animationFrames": 8
+    },
+    {
+      "id": "arthur-relay",
+      "path": "modules/alien-earth/v12/assets/raster-v12/arthur-relay.png",
+      "kind": "cycle",
+      "useSurface": "field-relay",
+      "scope": "Relais de terrain, collecte et livraison du relevé AR-04 en R04. Quatre poses pour chacun des deux profils.",
+      "rooms": [
+        "R04"
+      ],
+      "archive": "AR-04",
+      "animationFrames": 8
+    },
+    {
+      "id": "sylvia-relay",
+      "path": "modules/alien-earth/v12/assets/raster-v12/sylvia-relay.png",
+      "kind": "cycle",
+      "useSurface": "field-relay",
+      "scope": "Relais de terrain, collecte et livraison du relevé AR-01 en R01. Quatre poses pour chacun des deux profils.",
+      "rooms": [
+        "R01"
+      ],
+      "archive": "AR-01",
+      "animationFrames": 8
+    },
+    {
+      "id": "curly-neverland-relay",
+      "path": "modules/alien-earth/v12/assets/raster-v12/curly-neverland-relay.png",
+      "kind": "cycle",
+      "useSurface": "field-relay",
+      "scope": "Relais de terrain, collecte et livraison du relevé AR-21 en R21. Quatre poses pour chacun des deux profils.",
+      "rooms": [
+        "R21"
+      ],
+      "archive": "AR-21",
+      "animationFrames": 8
+    },
+    {
+      "id": "boy-relay",
+      "path": "modules/alien-earth/v12/assets/raster-v12/boy-relay.png",
+      "kind": "cycle",
+      "useSurface": "field-relay",
+      "scope": "Relais de terrain, collecte et livraison du relevé AR-29 en R29. Quatre poses pour chacun des deux profils.",
+      "rooms": [
+        "R29"
+      ],
+      "archive": "AR-29",
+      "animationFrames": 8
     }
   ],
   "sourcesAsRecordedInV11": [
@@ -14840,7 +15456,7 @@
   "remaining": {
     "humansWithoutIndividualPNG": [],
     "creatureProfilesWithoutNewPNG": [],
-    "allCharacterAnimationSets": "Une tenue sans planche de mouvement. Cinq tenues animées sur les personnages physiques et vingt dans les portraits des terminaux. Gestes de transition et autres actions à produire.",
+    "allCharacterAnimationSets": "Les 26 tenues ont un cycle et sont jouables dans les relais de terrain. Les vingt portraits de terminal recouvrent vingt de ces tenues. Les transitions, actions et autres situations de campagne restent incomplètes.",
     "allSceneCostumeVariants": "incomplete",
     "gameWorldUseMissingForGeneratedCharacters": [],
     "roomMetricBlueprints": "not obtained",
@@ -15320,5 +15936,19 @@
     "physicalActorAdded": false,
     "schemaChanged": false,
     "screenExact": false
+  },
+  "pass20_20261214": {
+    "newOriginalPngs": 25,
+    "poses": 200,
+    "relays": 26,
+    "campaignPovUnchanged": true,
+    "schemaChanged": false,
+    "screenExact": false,
+    "escort": {
+      "costume": "joe",
+      "room": "R11",
+      "after": "AE-11",
+      "sheet": "joe-relay"
+    }
   }
 }

@@ -1,9 +1,10 @@
+import { earthEscortStrideV20 } from './alien-earth-relays-pass20.js';
 import { earthCrouchMotionV18, earthGreetingV18 } from './alien-earth-gestures-pass18.js';
 import { earthStrideMotionV17 } from './alien-earth-strides-pass17.js';
 import { earthCycleMotionV13 } from './alien-earth-cycles-pass13.js';
 import { drawEarthArchiveTerminalV12 } from './alien-earth-records-pass12.js';
 import { drawReferenceHumanV11, drawReferencePortalV11, drawReferenceBackdropV11 } from './alien-earth-reference-art-v11.js';
-import { drawEarthRoomPanoramaV12, drawEarthRasterCreatureV12, drawEarthRasterPropV12, isEarthRasterActionActiveV12 } from './alien-earth-raster-v12.js';
+import { drawEarthRelayV20, drawEarthRoomPanoramaV12, drawEarthRasterCreatureV12, drawEarthRasterPropV12, isEarthRasterActionActiveV12 } from './alien-earth-raster-v12.js';
 import { drawSecurityGroundV9, drawSecurityDeviceV9 } from './alien-earth-security-art-v9.js';
 import { drawDuctBackdropV7, drawDuctPropV7, drawDuctHatchV7 } from './alien-earth-ducts-art-v7.js';
 import { drawContainmentPadV5 } from './alien-earth-containment-art-v5.js';
@@ -290,9 +291,38 @@ export class EarthRenderer{
    if(active)text(c,'E',x,y-165,16,p.accent,'center');
   }else{c.strokeStyle='#94c39b';c.lineWidth=2;line(c,x-5,y-139,x-1,y-135,'#94c39b',2);line(c,x-1,y-135,x+6,y-144,'#94c39b',2);}
  }
+ drawRelay(engine){
+  const c=this.c,r=engine.relay,p=engine.player,cam=this.camera;
+  const floor=this.foot(p.z),scale=.86+p.z*.00105;
+  // The front lane stays visible even in rooms with tall foreground cabinets.
+  for(const o of engine.room.props.filter(o=>o.render!==false&&o.z<=p.z).sort((a,b)=>a.z-b.z))this.prop(o,engine);
+  for(const mark of r.marks){
+   const x=mark.x-cam,active=engine.target===mark;
+   const ink=active?'#ffe199':'#93bdb9';
+   ellipse(c,x,floor,52,11,active?'#f6de8055':'#b4e1e51e');
+   line(c,x-42,floor+6,x+42,floor+6,ink,3);
+   line(c,x,floor-179,x,floor-35,active?'#ffe19985':'#93bdb959',2);
+   c.fillStyle='#0b1d22ec';rr(c,x-63,floor-213,126,39,5);c.fill();
+   text(c,(active&&engine.inReach?'E · ':'')+mark.code,x,floor-186,22,ink,'center');
+  }
+  const actor={distance:engine.distance,moving:engine.moving,facing:p.facing};
+  if(!drawEarthRelayV20(c,r.costume,actor,p.x-cam,floor,scale,this.reduced)){
+   drawHuman(c,p.x-cam,floor,r.role,{scale,time:this.time,raster:false,facing:p.facing,moving:engine.moving&&!this.reduced});
+  }
+  const target=engine.target;
+  c.fillStyle='#0b1d22e8';rr(c,28,28,1224,68,7);c.fill();
+  text(c,r.name.toUpperCase(),54,72,28,'#e9f2d9');
+  text(c,r.archive+'   →   '+(engine.loaded?target.code:'?'),640,72,28,'#ffe199','center');
+  text(c,engine.inReach?'[ E ]':target.x<p.x?'←  '+target.code:target.code+'  →',1224,72,28,'#ffe199','right');
+ }
  draw(engine,dt=0){
   const c=this.c;this.time+=this.reduced?0:Math.min(dt,.05);
   if(this.lastRoom!==engine.room.id){this.lastRoom=engine.room.id;this.strides=new WeakMap();this.performers=new WeakMap();this.resetCamera(engine);}
+  if(engine.relay){
+   const [a,,b]=engine.relay.marks;
+   this.camera=clamp((a.x+b.x)/2-640,0,engine.room.width-1280);
+   this.backdrop(engine);drawFloorV3(this,engine);this.drawRelay(engine);return;
+  }
   const target=clamp(engine.player.x-490,0,engine.room.width-1280);this.camera+= (target-this.camera)*Math.min(1,dt*7.5||1);
   this.backdrop(engine);drawServiceWiringV4(this,engine);drawFloorV3(this,engine);const r=engine.room,p=engine.player,palette=PALETTES[r.kit];
   if(engine.state.presentation==='CLASSIC'&&r.mode!=='SIDE'){
@@ -328,7 +358,13 @@ export class EarthRenderer{
    if(f.stress>20&&f.status!=='down'){c.fillStyle='#132526';c.fillRect(f.x-this.camera-26,this.foot(f.z)-126,52,3);c.fillStyle=f.stress>=75?'#e4a17b':'#cabc8e';c.fillRect(f.x-this.camera-26,this.foot(f.z)-126,52*f.stress/100,3);}
    if(f.status==='down')text(c,'U KIT / P PORTER',f.x-this.camera,this.foot(f.z)-151,9,'#e6ba8d','center');
   }});
-  if(engine.state.escort)queue.push({z:engine.escortActor.z,draw:()=>drawHuman(c,engine.escortActor.x-this.camera,this.foot(engine.escortActor.z),'joe',{time:this.time,moving:engine.moving,crouching:!!r.duct,lowPassage:!!r.duct,scale:.86+engine.escortActor.z*.00105,facing:p.facing})});
+  if(engine.state.escort)queue.push({z:engine.escortActor.z,draw:()=>{
+   const a=engine.escortActor,x=a.x-this.camera,y=this.foot(a.z),scale=.86+a.z*.00105;
+   const stride=earthEscortStrideV20(this.strides,engine);
+   if(!stride||!drawEarthRelayV20(c,'joe',stride,x,y,scale,this.reduced,true)){
+    drawHuman(c,x,y,'joe',{time:this.time,moving:engine.moving,crouching:!!r.duct,lowPassage:!!r.duct,scale,facing:p.facing});
+   }
+  }});
   queue.push({z:p.z+.1,draw:()=>{
    c.save();if(engine.hidden)c.globalAlpha=.22;else if(engine.iframe>0&&engine.iframe<.9)c.globalAlpha=.7+Math.sin(this.time*33)*.2;
    drawHuman(c,p.x-this.camera,this.foot(p.z),engine.character.id,{

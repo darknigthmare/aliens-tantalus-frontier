@@ -1,3 +1,4 @@
+import { EARTH_RELAY_SHEETS_V20 } from './alien-earth-relay-art-pass20.js';
 import { EARTH_SIGNAL_SHEETS_V19 } from './alien-earth-signals-pass19.js';
 import { EARTH_GESTURE_SHEETS_V18, selectEarthGestureV18 } from './alien-earth-gestures-pass18.js';
 import { EARTH_STRIDE_SHEETS_V17, selectEarthStrideV17 } from './alien-earth-strides-pass17.js';
@@ -40,6 +41,7 @@ export const EARTH_RASTER_ASSETS_V12=Object.freeze({
   ...EARTH_CYCLE_SHEETS_V13,
   ...EARTH_CYCLE_SHEETS_V14,
   ...EARTH_STRIDE_SHEETS_V17,
+  ...EARTH_RELAY_SHEETS_V20,
   ...EARTH_SIGNAL_SHEETS_V19,
   ...EARTH_GESTURE_SHEETS_V18,
   'facehugger-left':Object.freeze({id:'facehugger-left',path:'assets/raster-v12/facehugger-left.png',width:1983,height:793,bounds:Object.freeze([20,201,1945,523]),source:Object.freeze([12,193,1961,539]),pivot:Object.freeze([798,724]),kind:'creature',exact:false}),
@@ -284,6 +286,19 @@ export function selectEarthRasterWeaponV12(id){return id==='mcsx'?'mcsx':null;}
 export function drawEarthRasterWeaponV12(c,x,y,id){
   const asset=selectEarthRasterWeaponV12(id);if(!asset)return false;
   return drawEarthRasterImageV12(c,asset,{x,y,maxWidth:79,maxHeight:40},'weapon:'+id);
+}
+
+// One quartet per drawn profile. Advance by ground distance, never wall time.
+export function drawEarthRelayV20(c,costume,actor,x,y,scale,reduced=false,escort=false){
+  const wendy=costume==='wendy',right=actor?.facing===1;
+  const id=wendy?'wendy-walk-'+(right?'right':'left'):costume+'-relay';
+  if((!wendy&&!Object.hasOwn(EARTH_RELAY_SHEETS_V20,id))||![-1,1].includes(actor?.facing)||
+     ![x,y,scale,actor.distance].every(Number.isFinite)||scale<=0||actor.distance<0)return false;
+  const phase=actor.moving&&!reduced?Math.floor(actor.distance/30)%4:3;
+  const frame=phase+(!wendy&&right?4:0);
+  return drawEarthRasterImageV12(c,id,{x,y,scale,frame},(escort?'escort:':'relay:')+costume,ctx=>{
+    ctx.fillStyle='#0007';ctx.beginPath();ctx.ellipse(x,y+scale,29*scale,5*scale,0,0,Math.PI*2);ctx.fill();
+  });
 }
 
 // Signals are instructional portraits. No character pose is changed.

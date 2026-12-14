@@ -1,6 +1,10 @@
 # Alien: Earth — intégration et sprites V12
 
-Le module contient **172 PNG originaux**. Les 70 panoramas, 26 tenues de 25 rôles, huit accessoires, douze poses fixes, 18 planches de créatures, six de Wendy, huit des interlocuteurs, vingt de portraits de bornes et quatre vues de l’atlas se chargent à la demande. Les 72 poses des huit profils de créatures sont consultables dans **Dossiers de Neverland → Organismes → Étude du mouvement**. Le portrait de Sullivan reste provisoire.
+Le module contient **197 PNG originaux**. Les 70 panoramas, 26 tenues de 25 rôles, huit accessoires, douze poses fixes, 18 planches de créatures, six de Wendy, huit des interlocuteurs, vingt de portraits de bornes, vingt-cinq de marche et quatre vues de l’atlas se chargent à la demande. Les 72 poses des huit profils de créatures sont consultables dans **Dossiers de Neverland → Organismes → Étude du mouvement**. Le portrait de Sullivan reste provisoire.
+
+**Relais de terrain** se trouve à l’écran titre. Sélectionnez un personnage, marchez jusqu’au code d’archive indiqué avec **←** ou **→** puis appuyez sur **E**. Le relevé désigne un récepteur, A ou B. Livrez-le avec **E** pour lire sa copie et ouvrir le parcours suivant. Les trois commandes existent aussi à l’écran tactile. La pause conserve la position et l’étape dans l’onglet. Changer de parcours remplace la course en cours et conserve les livraisons terminées.
+
+En campagne, après le secours **AE-11** au quai de chargement, Joe marche derrière Wendy. Sa propre position commande le pas et l’orientation. Wendy conserve ses courses et ses postures du chapitre 3. Dame Sylvia, Arthur, Curly et Boy conservent leurs gestes de dialogue. Cela donne six tenues animées en campagne, dont deux avec une marche en PNG. Le [relevé PASS20](PASS20_20261214.json) détaille les limites.
 
 Sur les bornes des vingt archives illustrées, le portrait se tourne vers le point à examiner. **Lieux, silhouettes & références → Silhouettes → Exercice de signaux silencieux** permet d’apprendre les gestes à l’aide des flèches ou des boutons tactiles. L’onglet conserve le score et l’ordre des quarante cartes. Le [relevé PASS19](PASS19_20261214.json) distingue les vingt portraits des cinq tenues animées sur les personnages physiques.
 
@@ -52,7 +56,7 @@ Vingt portraits paraissent aussi sur les bornes du terrain et dans les archives 
 
 ## Jouer et générer les fichiers
 
-Le builder produit `JOUER_ALIEN_EARTH_V12.html` en y embarquant le code, les styles et les ressources admises. Sa génération et son ouverture `file://` sont des contrôles distincts. La passe8 joue le fichier autonome exact via HTTP en FR/EN, sans sous-requête ; Chromium bloque son ouverture `file://` par politique administrateur avant JavaScript. Le paquet historique de PASS8 contenait 65 fichiers. La distribution Earth de PASS19 en compte 206, dont 32 modules JavaScript et 172 PNG. La sauvegarde utilise l’espace Earth ; le bouton de retour au Tantalus apparaît dans la version servie depuis l’hôte.
+Le builder produit `JOUER_ALIEN_EARTH_V12.html` en y embarquant le code, les styles et les ressources admises. Sa génération et son ouverture `file://` sont des contrôles distincts. La passe8 joue le fichier autonome exact via HTTP en FR/EN, sans sous-requête ; Chromium bloque son ouverture `file://` par politique administrateur avant JavaScript. Le paquet historique de PASS8 contenait 65 fichiers. La distribution Earth de PASS20 en compte 233, dont 34 modules JavaScript et 197 PNG. La sauvegarde utilise l’espace Earth ; le bouton de retour au Tantalus apparaît dans la version servie depuis l’hôte.
 
 Le ZIP `ALIEN_EARTH_V12_MODULE_PUBLIC.zip` est l’export du module public sous `dlc/alien-earth/v12/` ; son nombre de fichiers dépend de la révision construite. Cette édition utilise des modules JavaScript : servir le dossier extrait avec un serveur HTTP local, ou l’intégrer à la distribution native.
 
@@ -73,7 +77,7 @@ Le rapport conserve les essais locaux qui avaient planté, ainsi que les trois m
 
 - [BIBLE.md](BIBLE.md) : 25 personnages, 70 salles, 49 types de props, 8 profils de créatures, armes, outils, véhicules, terrains et manquants connus.
 - [inventory.json](inventory.json) : inventaire structuré détaillé, portails et sources V11 conservées avec leur date d’origine.
-- [manifest.json](manifest.json) réunit les 172 chemins, empreintes, dimensions, références et périmètre de chaque ressource.
+- [manifest.json](manifest.json) réunit les 197 chemins, empreintes, dimensions, références et périmètre de chaque ressource.
 - [references.md](references.md) : provenance et limites des photographies, portraits et concepts.
 - [generation-ledger.json](generation-ledger.json) : prompts utilisés et deux corrections ciblées des nouveaux props.
 - [CONTINUATION.md](CONTINUATION.md) : reprise technique, historique de panne et vérifications.

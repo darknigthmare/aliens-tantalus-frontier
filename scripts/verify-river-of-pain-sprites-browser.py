@@ -471,9 +471,43 @@ def guide_journey(page, report, check, screenshot, output):
     page.keyboard.press("Escape")
     page.wait_for_function("document.activeElement.id==='scene'&&!ROP_APP.modal")
     check("Escape restores scene focus", True)
-    # The chapter import is produced and parsed by the shipping game.
+    # A prior route, posture or notification must not leak into a new session.
+    def snapshot():
+        return page.evaluate("""() => {
+          const s=ROP_APP.simulation.s,n=document.querySelector('#notice');
+          return {chapter:s.chapter+1,room:s.room,crouch:s.player.crouch,
+            markers:s.systems.markers.length,notice:n.textContent,visible:n.classList.contains('visible')};
+        }""")
+
+    def pause_and_import(file):
+        page.keyboard.press("Escape")
+        page.wait_for_function("ROP_APP.modal==='pause'")
+        page.locator("#import-file").set_input_files(str(file))
+        page.get_by_role("button", name="CHARGER", exact=True).click()
+        page.wait_for_function("ROP_APP.modal==='brief'")
+
+    def resume():
+        # An inherited crouch toggle only affects the loaded state on the
+        # next simulation step, after the briefing has left the screen.
+        elapsed = page.evaluate("ROP_APP.simulation.s.elapsed")
+        page.get_by_role("button", name="REPRENDRE LE PARCOURS", exact=True).click()
+        page.wait_for_function("t=>!ROP_APP.modal && ROP_APP.simulation.s.elapsed>t", arg=elapsed)
+
+    changes = report["guide"]["sessionChanges"] = {}
+    page.locator("#map-button").click()
+    page.locator("#map-destination").select_option("pad")
+    page.locator("#map-level").select_option("1")
+    page.locator('[data-map-mode="local"]').click()
     page.keyboard.press("Escape")
-    page.wait_for_function("ROP_APP.modal==='pause'")
+    page.keyboard.press("KeyC")
+    page.wait_for_function("ROP_APP.simulation.s.player.crouch")
+    page.keyboard.press("KeyM")
+    page.wait_for_function("document.querySelector('#notice').textContent==='Repère de repli posé.'")
+    changes["before"] = snapshot()
+    check("First chapter has its own marker and posture", changes["before"]["markers"] == 1
+          and changes["before"]["crouch"] and changes["before"]["visible"])
+    screenshot("guide-avant-import.png")
+    # All valid fixtures are produced and parsed by the shipping game.
     data = page.evaluate("""() => {
       const state=ROP_CORE.createState('story','hybrid'),c=ROP_DATA.chapters[6],def=ROP_DATA.characters[c.character];
       Object.assign(state,{chapter:6,character:c.character,room:c.start,phase:c.phase,visited:[c.start]});
@@ -482,11 +516,44 @@ def guide_journey(page, report, check, screenshot, output):
     }""")
     fixture = output / "guide-start.json"
     fixture.write_text(data, encoding="utf-8")
+    page.keyboard.press("Escape")
+    page.wait_for_function("ROP_APP.modal==='pause'")
     page.locator("#import-file").set_input_files(str(fixture))
-    page.get_by_role("button", name="CHARGER", exact=True).click()
-    page.get_by_role("button", name="REPRENDRE LE PARCOURS", exact=True).click()
+    page.get_by_role("button", name="ANNULER", exact=True).click()
+    changes["cancelled"] = snapshot()
+    check("Cancelling import preserves the current marker, message and posture",
+          all(changes["cancelled"][k] == changes["before"][k] for k in ("chapter","room","markers","notice","crouch")))
+    page.keyboard.press("Escape")
+    page.wait_for_function("ROP_APP.modal==='pause'")
+    page.locator("#import-file").set_input_files({"name":"invalid.json", "mimeType":"application/json", "buffer":b"{}"})
+    page.wait_for_function("document.querySelector('#notice').textContent.startsWith('Sauvegarde refusée')")
+    changes["rejected"] = snapshot()
+    check("Invalid import leaves a useful warning and keeps the previous save active",
+          changes["rejected"]["visible"] and changes["rejected"]["chapter"] == 1
+          and changes["rejected"]["markers"] == 1 and changes["rejected"]["crouch"])
+    page.keyboard.press("Escape")
+    page.keyboard.press("KeyM")
+    page.wait_for_function("ROP_APP.simulation.s.systems.markers.length===2")
+    pause_and_import(fixture)
+    changes["confirmed"] = snapshot()
+    resume()
     page.wait_for_function("!ROP_APP.modal&&document.querySelector('#rop-compass').dataset.target==='jorden>vent_hab'")
+    changes["resumed"] = snapshot()
     check("Guide switches to the child route after validated import", "32,1 m" in hint.inner_text())
+    page.locator("#map-button").click()
+    changes["map"] = page.evaluate("""() => ({
+      target:document.querySelector('#map-destination').value,goal:ROP_APP.simulation.objective.room,
+      level:document.querySelector('#map-level').value,mode:document.querySelector('[data-map-mode][aria-pressed=true]').dataset.mapMode
+    })""")
+    page.keyboard.press("Escape")
+    check("Successful import clears the old live region immediately and after resuming",
+          all(changes[step]["notice"] == "" and not changes[step]["visible"] for step in ("confirmed","resumed")))
+    check("Previous marker and crouch toggle do not override an imported standing player",
+          changes["resumed"]["chapter"] == 7 and not changes["resumed"]["crouch"]
+          and changes["resumed"]["markers"] == 0)
+    check("New session starts on its own objective with the full colony map",
+          changes["map"]["mode"] == "colony" and changes["map"]["level"] == "all"
+          and changes["map"]["target"] == changes["map"]["goal"])
     screenshot("guide-terrain.png")
     hint.click()
     page.locator("#rop-field-line").click()
@@ -516,8 +583,9 @@ def guide_journey(page, report, check, screenshot, output):
         check("Field buttons visible and reachable at " + str(width), layout["inside"] and layout["hit"])
     page.set_viewport_size({"width": 390, "height": 844})
     page.locator("#rop-lamp").tap()
-    page.wait_for_function("ROP_APP.simulation.s.systems.flashlight")
-    check("Touch light uses the native battery", page.evaluate("ROP_APP.simulation.s.systems.battery<100"))
+    # The toggle is immediate. Battery drain starts on the next simulation tick.
+    page.wait_for_function("ROP_APP.simulation.s.systems.flashlight && ROP_APP.simulation.s.systems.battery<100")
+    check("Touch light uses the native battery", page.locator("#rop-lamp").get_attribute("aria-pressed") == "true")
     page.locator("#rop-marker").tap()
     page.wait_for_function("ROP_APP.simulation.s.systems.markers.length===1")
     hint.tap()
@@ -570,10 +638,15 @@ def guide_journey(page, report, check, screenshot, output):
        !('fieldGuide' in restored)&&ROP_FIELD_GUIDE.reading(sim,ROP_CORE,null).goal.id===step.id;
     }"""))
     screenshot("guide-detour.png")
-
-
-    page.keyboard.press("Escape")
-    page.wait_for_function("ROP_APP.modal==='pause'")
+    page.keyboard.press("KeyC")
+    page.wait_for_function("ROP_APP.simulation.s.player.crouch")
+    page.locator("#rop-marker").tap()
+    page.wait_for_function("ROP_APP.simulation.s.systems.markers.length===2")
+    crouched = output / "guide-crouched.json"
+    crouched.write_text(page.evaluate("ROP_APP.simulation.save()"), encoding="utf-8")
+    changes["beforeCabin"] = snapshot()
+    check("A fresh notice is displayed for the second marker",
+          changes["beforeCabin"]["visible"] and changes["beforeCabin"]["notice"] == "Repère de repli posé.")
     data = page.evaluate("""() => {
       const state=ROP_CORE.createState('story','hybrid'), v=state.mobility.rover;
       Object.assign(state,{chapter:2,phase:ROP_DATA.chapters[2].phase,room:v.room,visited:[v.room]});
@@ -584,10 +657,12 @@ def guide_journey(page, report, check, screenshot, output):
     }""")
     fixture = output / "guide-cabine.json"
     fixture.write_text(data, encoding="utf-8")
-    page.locator("#import-file").set_input_files(str(fixture))
-    page.get_by_role("button", name="CHARGER", exact=True).click()
-    page.get_by_role("button", name="REPRENDRE LE PARCOURS", exact=True).click()
+    pause_and_import(fixture)
+    resume()
     page.wait_for_function("!ROP_APP.modal&&document.querySelector('#rop-sprint').textContent==='GUIDE'")
+    changes["cabin"] = snapshot()
+    check("Cabin has no notification or marker from the previous chapter",
+          not changes["cabin"]["visible"] and not changes["cabin"]["notice"] and changes["cabin"]["markers"] == 0)
     check("Driver controls replace walking controls", page.locator("#rop-marker").is_disabled()
           and page.locator("#rop-lamp").inner_text() == "PHARES" and page.locator("#rop-route").is_hidden())
     page.locator("#rop-lamp").tap()
@@ -613,6 +688,35 @@ def guide_journey(page, report, check, screenshot, output):
         check("Cabin brake stops the vehicle with drive still held", speed > 60)
     finally:
         touch("touchEnd", [])
+
+    pause_and_import(crouched)
+    resume()
+    page.wait_for_function("document.querySelector('#rop-compass').dataset.kind==='detour'")
+    changes["restoredCrouch"] = snapshot()
+    check("A saved low posture, tracked route and markers survive replacement",
+          changes["restoredCrouch"]["crouch"] and changes["restoredCrouch"]["markers"] == 2
+          and not changes["restoredCrouch"]["notice"])
+    screenshot("guide-reprise.png")
+    page.keyboard.press("KeyM")
+    page.wait_for_function("ROP_APP.simulation.s.systems.markers.length===3")
+    page.keyboard.press("Escape")
+    page.get_by_role("button", name="MENU PRINCIPAL", exact=True).click()
+    page.locator("#continue").click()
+    resume()
+    changes["continued"] = snapshot()
+    check("Continue restores the current progress without the previous live announcement",
+          not changes["continued"]["notice"] and changes["continued"]["crouch"]
+          and changes["continued"]["markers"] == 3)
+    page.keyboard.press("Escape")
+    page.get_by_role("button", name="MENU PRINCIPAL", exact=True).click()
+    page.locator("#start").click()
+    page.get_by_role("button", name="COMMENCER", exact=True).click()
+    page.get_by_role("button", name="PRENDRE LE CONTRÔLE", exact=True).click()
+    page.wait_for_function("!ROP_APP.modal && ROP_APP.simulation.s.elapsed>0")
+    changes["restarted"] = snapshot()
+    check("A new game clears the continued save's posture and markers",
+          changes["restarted"]["chapter"] == 1 and changes["restarted"]["markers"] == 0
+          and not changes["restarted"]["crouch"] and not changes["restarted"]["notice"])
 
 
 def main():

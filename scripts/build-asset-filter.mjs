@@ -449,6 +449,7 @@ export function createBuildAssetFilter(projectRoot, {
     if (/^src\/nacre-lighthouse(?:-ui)?-pass18/i.test(sourcePath)) return sourcePath === 'src/nacre-lighthouse-pass18.js' || sourcePath === 'src/nacre-lighthouse-ui-pass18.js';
     if (/^src\/nacre-pools(?:-ui)?-pass19/i.test(sourcePath)) return sourcePath === 'src/nacre-pools-pass19.js' || sourcePath === 'src/nacre-pools-ui-pass19.js';
     if (/^src\/squad-crew-limbs-pass19/i.test(sourcePath)) return sourcePath === 'src/squad-crew-limbs-pass19.js';
+    if (/^src\/player-ensembles-pass20/i.test(sourcePath)) return sourcePath === 'src/player-ensembles-pass20.js';
     if (/^src\/squad-crew-profiles-pass18/i.test(sourcePath)) return sourcePath === 'src/squad-crew-profiles-pass18.js';
     const voyageCanopyAdmissionV191 = publicVoyageCanopyPathAdmissionV191(sourcePath, { directory: sourcePath === 'assets/story/voyage-v191' });
     if (voyageCanopyAdmissionV191 !== null) return voyageCanopyAdmissionV191;

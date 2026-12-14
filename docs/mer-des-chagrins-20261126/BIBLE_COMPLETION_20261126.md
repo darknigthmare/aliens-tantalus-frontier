@@ -1,6 +1,6 @@
 # La Mer des Chagrins — bible de complétion des huit domaines
 
-**Édition visuelle 0.10.17 du 14 décembre 2026.** Ouvrez les plans de bord sur la carte, retrouvez le trajet d’une salle visitée et suivez le vol de la navette. [Consulter le bilan](#edition-01017).
+**Édition visuelle 0.10.18 du 14 décembre 2026.** Lisez les rapports d’incident, suivez l’embarquement et reconstituez le vol dans les dossiers. [Consulter le bilan](#edition-01018).
 
 **Référence : édition visuelle 0.10.2, PR #58, commit `ff6d538b32f9eb8946f2d296df1b790bf479eef9`.** Ce complément recense les définitions et les images réellement présentes à ce checkpoint, puis détaille le travail restant pour personnages, lieux, armes, props, véhicules, vaisseaux, terrain et planètes. Le roman intégral n’a pas été confronté : le recensement de toutes ses omissions et la fidélité globale 1:1 restent ouverts.
 
@@ -23,6 +23,35 @@ La [version structurée](BIBLE_COMPLETION_20261126.json) conserve les placements
 | Fiches de production | 239 | 29 personnages/variantes, 50 lieux, 7 armes, 119 props, 5 véhicules, 5 vaisseaux, 22 terrains et 2 planètes. |
 
 Le manifeste de référence déclare 117 raccordements de monde et quatre images d’interface. Cela ne signifie pas 117 sprites observés dans chaque parcours : Silas, Muller, Dave et Pritchett ont un portrait mais aucun placement `room.cast` dans les 50 salles. Les mesures de rendu restent celles du reçu qui les a réellement observées.
+
+<a id="edition-01018"></a>
+
+## Édition 0.10.18 du 14 décembre 2026
+
+### Reconstituer le vol
+
+Après la découverte du chantier, les comptes rendus s’ajoutent aux **Dossiers** (J) au fil de l’expédition. Six objectifs présentent les témoignages dans le dialogue de fin. Sélectionnez un nom pour lire sa contribution. Les dossiers permettent aussi de rechercher un mot, de **Lire le geste** ou de passer à l’**Image suivante**. La lecture manuelle reste disponible en mode de mouvement réduit.
+
+| Personne | Premier rapport | Informations qui se débloquent ensuite |
+| --- | --- | --- |
+| Nigel Silas | Fouilles en s21 | En s30, le compte rendu distingue la condamnation du premier puits par Silas et le second ascenseur déjà hors service. |
+| Muller et Dave | Prise en charge en s34 | Chaque rapport suit l’embarquement des deux porteurs puis l’intervention dans la soute. Le devenir ultérieur de chacun reste inconnu. |
+| Manning | Balise en s11 | Sa fiche suit la rampe en s37, l’ordre de mise en cage puis le transfert à Rollins en s38. |
+| Pritchett | Après la capture en s37 | Le rapport revient sur le posé et la mort du pilote dans l’allée de la navette. |
+
+En s37, ouvrez les **Ordres d’escorte** depuis la pause ou l’équipement. Le panneau compte les brancards arrimés. Avant la capture, demandez à Manning d’attendre ou rappelez-le. Sa consigne est conservée dans la sauvegarde. Les témoignages et gestes des dossiers sont des reconstitutions. Ils n’ajoutent aucun figurant aux salles.
+
+Une fois le spécimen capturé, ouvrez les **Dossiers** sans filtre et choisissez **Reconstituer le vol**. Remettez les trois événements en ordre. La quatrième étape apparaît après la remise à Rollins. Vous pouvez recommencer après une erreur. La partie mémorise les étapes accessibles et laisse les essais dans le panneau.
+
+### Sources et contrôles
+
+Le [résumé du roman](https://www.avpcentral.com/alien-sea-of-sorrows#evacuation-and-the-live-capture) et la [notice de Decker](https://www.avpcentral.com/alan-decker#queen-chamber-and-evacuation) permettent d’attribuer les interventions. Ces deux textes proviennent de la même rédaction. **Le récit de s37 reste partiel** en attendant une comparaison avec le passage du roman. La mention de Markowitz et Herschel auprès de Decker accidenté reste secondaire. Aucun portrait ni placement ne leur est attribué.
+
+La carte rappelle les 47 jours de voyage annoncés à la fin du [chapitre 4](https://www.joblo.com/exclusive-book-preview-of-alien-sea-of-sorrows-178/) et les trois villes mentionnées dans la [notice de LV-178](https://www.avpcentral.com/lv-178#terraforming-and-new-galveston). Les distances, les coordonnées et la géographie complète restent à vérifier.
+
+Les [dix nouvelles poses](GENERATION_0_10_18.json) portent le total à **253 PNG distincts**. Les 243 précédents conservent leurs octets et leurs métadonnées. Le [relevé des contrôles](VALIDATION_0_10_18.json) documente les sources, 25 captures et 50 essais dans Chromium. Ils couvrent 14 actions avant et après reprise, quatre changements de consigne avec rappel, quatre reconstitutions du vol, huit cartes et vingt lectures de gestes dont dix manuelles à 320 et 390 pixels. Les campagnes continues de 50 salles et 33 objectifs ont été jouées dans le moteur en HYBRID et CLASSIC. Chromium a repris des sauvegardes de ces parcours.
+
+Dans le [registre des 576 travaux](BIBLE_COMPLETION_20261126.json), **513 sont résolus dans leur périmètre, 12 restent partiels et 51 ouverts**. Les cinq intégrations et quatre gestes de dossiers répondent aux critères de leurs fiches. Les deux soignants et les deux fiches géographiques passent au statut partiel. L’animation complète du compagnon, les apparences exactes et la comparaison 1:1 avec le roman restent ouvertes.
 
 <a id="edition-01017"></a>
 

@@ -75,6 +75,31 @@ export function assembleVisualHtml({ original, renderSource, fidelityUiSource, m
     renderer, openDialog, closeDialog, events, map, detours, journal,
     residents:()=>lifeUI.contacts(), thresholds, rover:()=>roverUI.panel()
   });\n` + mount);
+  // Reset only once the model has accepted a replacement state. Doing this
+  // in renderHud() would also swallow a new save error from replaceStored().
+  const notice = 'function notify(text){';
+  html = once(html, notice, `function clearNotice(){
+    noticeTimer = 0;
+    const node = $('notice');
+    node.classList.remove('visible');
+    node.textContent = '';
+  }
+  function restoreSessionView(){
+    clearNotice();
+    crouchToggle = !!sim.s.player.crouch && !root.ROP_MOBILITY.mounted(sim.s);
+    mapMode = 'colony';
+    mapLevel = 'all';
+    mapFocus = null;
+    renderer.room = '';
+  }\n` + notice);
+  const start = 'started=true;if(!resume)replaceStored();';
+  html = once(html, start, 'restoreSessionView();' + start);
+  for (const accepted of [
+    'const apply=()=>{sim.load(text);', 'load(text){C.parseSave(text);sim.load(text);',
+    'sim.retry();', 'sim.nextChapter();'
+  ]) html = once(html, accepted, accepted + 'restoreSessionView();');
+  const menu = 'function toMenu(){';
+  html = once(html, menu, menu + 'clearNotice();');
   const clear = 'function clearInput(){keys.clear();held.clear();';
   html = once(html, clear, clear + 'fieldGuide.release();');
   html = once(html, "sprint:isDown('ShiftLeft','ShiftRight'),brake:keys.has('Space')",

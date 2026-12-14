@@ -1,3 +1,4 @@
+import { EARTH_RELAYS_V20, EARTH_RELAY_KEY_V20, EarthRelayEngineV20, readEarthRelayV20 } from './alien-earth-relays-pass20.js';
 import { EARTH_SIGNAL_KEY_V19, startEarthSignalsV19, readEarthSignalV19, answerEarthSignalV19, earthSignalFrameV19 } from './alien-earth-signals-pass19.js';
 import { EARTH_SPEAKERS_V18, earthGestureStudiesV18, earthSpeakerV18, earthGestureFrameV18 } from './alien-earth-gestures-pass18.js';
 import { earthStrideStudiesV17 } from './alien-earth-strides-pass17.js';
@@ -26,6 +27,7 @@ renderer.reduced=reduced;
 try{const raw=localStorage.getItem(SAVE_KEY);lastStoredRaw=raw;if(raw){try{saved=sanitizeSave(raw);}catch(e){saveError=e.message;protectSave=true;}}}catch{saveError='Le stockage local est inaccessible. Utilisez l’export de sauvegarde.';protectSave=true;}
 function notify(text){$('toast').textContent=text;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),4400);}
 function save(){
+ if(engine.relay){storeRelay();return true;}
  if(!started||protectSave||engine.dead)return false;
  try{
   const state=engine.snapshot(),bytes=persistEarthProgress(localStorage,state,lastStoredRaw);lastStoredRaw=bytes;saved=state;$('saveLabel').textContent='ENREGISTRÉ';return true;}
@@ -73,13 +75,83 @@ function open(type,html,style=''){
 function resume(){$('hud').inert=false;$('touch').inert=false;modal=null;keys.clear();$('overlay').hidden=true;$('shell').dataset.state='playing';$('game').focus({preventScroll:true});last=performance.now();}
 function close(){
  if(modal==='title')return;
+ if(modal==='relayReport'){showRelayIndex();return;}
  if(modal==='fieldReport'&&engine.pending?.type==='chapter'){chapterEnd(engine.chapter);return;}
  if(['dialog','puzzle','service','containment','sensors','investigation','security'].includes(modal))engine.cancelInteraction();
  if(modal==='chapterEnd'||modal==='dead'||modal==='finished')return;
  if(!started||returnTo==='title'){showTitle();returnTo=started?'game':'title';}else if(engine.state.finished)finished();else resume();
 }
+// Relays deliberately never borrow the campaign save slot or its clock.
+const relayEN=displayLanguageV12==='en';
+const relayTitle=relayEN?'Field relays':'Relais de terrain';
+let suspendedCampaign=null,relayLog=readEarthRelayV20(null),relayVolatile=false;
+try{relayLog=readEarthRelayV20(JSON.parse(sessionStorage.getItem(EARTH_RELAY_KEY_V20)));}catch{relayVolatile=true;}
+function storeRelay(){
+ relayLog=engine.relayProgress();
+ try{sessionStorage.setItem(EARTH_RELAY_KEY_V20,JSON.stringify(relayLog));relayVolatile=false;}catch{relayVolatile=true;}
+}
+function leaveRelay(){
+ if(!suspendedCampaign)return;
+ storeRelay();
+ ({engine,started,returnTo}=suspendedCampaign);
+ $('saveLabel').textContent=suspendedCampaign.saveLabel;
+ suspendedCampaign=null;
+ delete $('shell').dataset.relay;
+ renderer.lastRoom=null;updateHud();
+}
+function showRelayIndex(){
+ leaveRelay();returnTo='title';
+ const pending=relayLog.current?.costume;
+ const cards=EARTH_RELAYS_V20.map(r=>{
+  const done=relayLog.done.includes(r.costume);
+  const outfit=r.costume==='curly-neverland'?' · Neverland':r.costume==='curly'?(relayEN?' · Rescue':' · Secours'):'';
+  return `<button data-act="relayStart" data-costume="${r.costume}"><small>${pending===r.costume?'▶ ':done?'✓ ':''}${r.room} · ${esc(r.name+outfit)}</small>${esc(ROOM_BY_ID[r.room].title)}</button>`;
+ }).join('');
+ const note=relayEN?'Choose a courier. Move with ← → and press E at the archive, then at the indicated receiver. Deliveries reveal a copy of the field report. Only the current run and completed routes are saved in this tab. Campaign progress is separate.':
+  'Choisissez votre personnage. Marchez avec ← → et appuyez sur E devant l’archive puis devant le récepteur indiqué. Chaque livraison révèle une copie du relevé. Cet onglet garde le parcours en cours et les relais terminés. La campagne reste indépendante.';
+ open('relayIndex',header(relayLog.done.length+' / '+EARTH_RELAYS_V20.length,relayTitle)+
+  `<p>${note}</p>${relayVolatile?`<p class="alert">${relayEN?'Tab storage unavailable.':'Le stockage de cet onglet est indisponible.'}</p>`:''}
+   <div class="relay-index">${cards}</div>`,'wide');
+}
+function startRelay(costume){
+ if(!EARTH_RELAYS_V20.some(r=>r.costume===costume))return;
+ if(!suspendedCampaign)suspendedCampaign={engine,started,returnTo,saveLabel:$('saveLabel').textContent};
+ engine=new EarthRelayEngineV20(costume,relayLog);
+ started=true;returnTo='game';renderer.lastRoom=null;
+ $('shell').dataset.relay=costume;
+ $('toast').classList.remove('show');
+ storeRelay();updateHud();resume();
+}
+function relayHud(){
+ const r=engine.relay,t=engine.target;
+ $('chapterLabel').textContent=relayTitle+' · '+r.room;
+ $('roomLabel').textContent=engine.room.title;
+ $('saveLabel').textContent=relayLog.done.length+' / '+EARTH_RELAYS_V20.length;
+ $('objectiveLabel').textContent=r.name+' · '+(engine.loaded?(relayEN?'Deliver to ':'Livrer à '):(relayEN?'Collect ':'Collecter '))+t.code;
+ $('interactionLabel').textContent=engine.inReach?'[ E ]':(t.x<engine.player.x?'←':'→');
+ $('guideLabel').textContent=engine.inReach?(relayEN?'Press E to confirm':'Appuyez sur E pour valider'):'';
+}
+function relayMenu(done){
+ const r=engine.relay;
+ storeRelay();
+ const next=EARTH_RELAYS_V20.slice(r.index+1).concat(EARTH_RELAYS_V20.slice(0,r.index)).find(item=>!relayLog.done.includes(item.costume));
+ const read=done?`<p class="lede">${esc(engine.room.archive.title)}</p><p>${esc(engine.room.archive.text)}</p>`:
+  `<p>${relayEN?'Walk to the marked station with ← → and press E.':'Marchez avec ← → jusqu’au repère et appuyez sur E.'}</p>`;
+ const buttons=done?(next?`<button class="primary" data-act="relayStart" data-costume="${next.costume}">${relayEN?'Next':'Suite'} · ${esc(next.name)}</button>`:
+  `<strong>${relayEN?'All reports delivered':'Tous les relevés ont été livrés'}</strong>`):`<button class="primary" data-act="resume">${relayEN?'Resume':'Reprendre'}</button>`;
+ open(done?'relayReport':'relayPause',header(r.name+' · '+r.archive,done?(relayEN?'Report delivered':'Relevé transmis'):relayTitle)+read+
+  `<div class="actions">${buttons}<button data-act="relays">${relayTitle} · ${relayLog.done.length}/${EARTH_RELAYS_V20.length}</button><button data-act="relayTitle">${relayEN?'Main menu':'Menu principal'}</button></div>`);
+}
+function relayAction(){
+ const event=engine.interact();
+ if(event==='delivered'){storeRelay();relayHud();sound('click');relayMenu(true);}
+ else if(event==='collected'){storeRelay();relayHud();sound('click');$('toast').classList.remove('show');}
+ else notify((relayEN?'Go to ':'Rejoignez ')+engine.target.code);
+}
+
 function showTitle(){
- returnTo='title';open('title',`<div class="eyebrow">TANTALUS FRONTIER · CAMPAGNE ADDITIONNELLE</div><h1 class="brand" id="modalHeading">ALIEN</h1><div class="earth">EARTH</div><h2>Les enfants de Neverland</h2><p>Un nouveau corps. Une île qui se croit à l’abri.<br>Et quelque chose qui n’aurait jamais dû arriver jusqu’ici.</p>${saveError?`<div class="alert">${esc(saveError)} Vos anciennes données ne seront pas remplacées sans votre accord.</div>`:''}<div class="buttons">${saved?'<button class="primary" data-act="continue">Continuer la campagne</button>':'<button class="primary" data-act="new">Commencer</button>'}<button data-act="chapters">Les huit chapitres</button><button data-act="codex">Dossiers de Neverland</button><button data-act="fidelity">Lieux, silhouettes & références</button><button data-act="options">Options & commandes</button>${saved?'<button data-act="new">Nouvelle campagne</button>':'<button data-act="import">Importer une sauvegarde</button>'}${hostReturnUrlV12?'<button data-act="host">Retour au Tantalus</button>':''}<button data-act="earthLanguage" lang="${displayLanguageV12==='en'?'fr':'en'}">${displayLanguageV12==='en'?'Français':'English'}</button></div><p class="fine">Adaptation non officielle de la saison 1 · contient des révélations.<br>Dialogues et plans originaux. Version 12.0.0 · Les enfants de Neverland.<br>Clavier et commandes tactiles.</p>`,'title');
+ leaveRelay();
+ returnTo='title';open('title',`<div class="eyebrow">TANTALUS FRONTIER · CAMPAGNE ADDITIONNELLE</div><h1 class="brand" id="modalHeading">ALIEN</h1><div class="earth">EARTH</div><h2>Les enfants de Neverland</h2><p>Un nouveau corps. Une île qui se croit à l’abri.<br>Et quelque chose qui n’aurait jamais dû arriver jusqu’ici.</p>${saveError?`<div class="alert">${esc(saveError)} Vos anciennes données ne seront pas remplacées sans votre accord.</div>`:''}<div class="buttons">${saved?'<button class="primary" data-act="continue">Continuer la campagne</button>':'<button class="primary" data-act="new">Commencer</button>'}<button data-act="relays">${relayTitle}</button><button data-act="chapters">Les huit chapitres</button><button data-act="codex">Dossiers de Neverland</button><button data-act="fidelity">Lieux, silhouettes & références</button><button data-act="options">Options & commandes</button>${saved?'<button data-act="new">Nouvelle campagne</button>':'<button data-act="import">Importer une sauvegarde</button>'}${hostReturnUrlV12?'<button data-act="host">Retour au Tantalus</button>':''}<button data-act="earthLanguage" lang="${displayLanguageV12==='en'?'fr':'en'}">${displayLanguageV12==='en'?'Français':'English'}</button></div><p class="fine">Adaptation non officielle de la saison 1 · contient des révélations.<br>Dialogues et plans originaux. Version 12.0.0 · Les enfants de Neverland.<br>Clavier et commandes tactiles.</p>`,'title');
 }
 function briefing(){returnTo='game';const c=engine.chapter;open('briefing',`<span class="chapter-number">${String(engine.state.chapter+1).padStart(2,'0')}</span>${header(c.subtitle,c.title,false)}<p class="lede">${esc(c.context)}</p><div class="tag">${esc(engine.character.name)} · ${esc(engine.character.type)}</div><p>${esc(engine.character.role)}</p><div class="actions"><button class="primary" data-act="start">Entrer dans le chapitre</button><button data-act="help">Lire les commandes</button></div><p class="source-note">Le récit conserve les grands événements de la saison 1. Les trajets, les tâches intermédiaires et les dialogues sont adaptés pour le jeu.</p>`,'briefing');}
 function newGame(){
@@ -89,6 +161,7 @@ function newGame(){
 function beginNew(){const prefs={presentation:engine.state.presentation,difficulty:engine.state.difficulty};engine=new EarthEngine();Object.assign(engine.state,prefs);started=true;protectSave=false;saveError='';try{lastStoredRaw=localStorage.getItem(SAVE_KEY);}catch{}saved=null;renderer.lastRoom=null;save();briefing();}
 function continueGame(){if(!saved){notify('Aucune sauvegarde valide n’est disponible.');return;}try{engine=new EarthEngine(saved);started=true;renderer.lastRoom=null;returnTo='game';if(engine.state.finished)finished();else resume();}catch(e){notify(e.message);}}
 function showPause(){
+ if(engine.relay){relayMenu(engine.arrived);return;}
  if(!started){showTitle();return;}returnTo='game';engine.cancelInteraction();open('pause',header(engine.chapter.subtitle,'Faire une pause')+`<p>${esc(engine.room.title)} · ${engine.character.name}</p><div class="actions"><button class="primary" data-act="resume">Reprendre</button><button data-act="map">Carte du secteur</button><button data-act="codex">Dossiers</button><button data-act="bag">Équipement & secours</button><button data-act="fidelity">Références & dotations · 5</button><button data-act="switchGear">Changer de dotation · 6</button><button data-act="objectives">Objectifs du secteur</button><button data-act="investigations">Enquêtes · 3</button><button data-act="fieldReport">Bilan de terrain</button><button data-act="journal">Journal de terrain</button><button data-act="options">Options</button><button data-act="export">Exporter la sauvegarde</button><button data-act="import">Importer</button><button data-act="title">Menu principal</button>${hostReturnUrlV12?'<button data-act="host">Retour au Tantalus</button>':''}</div><p class="fine" style="margin-top:25px">Le jeu est arrêté tant que ce menu reste ouvert. La progression du DLC est indépendante de celle du jeu hôte.</p>`);
 }
 function sectorSvg(){
@@ -368,6 +441,7 @@ function exportSave(){
  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ALIEN_EARTH_SAUVEGARDE.json';document.body.append(a);try{a.click();}finally{a.remove();}setTimeout(()=>URL.revokeObjectURL(url),5000);notify('Sauvegarde exportée.');
 }
 function updateHud(){
+ if(engine.relay){relayHud();return;}
  $('chapterLabel').textContent=String(engine.state.chapter+1).padStart(2,'0')+' / '+engine.chapter.subtitle;
  $('roomLabel').textContent=engine.room.title;$('povLabel').textContent=engine.character.name;
  $('healthBar').style.width=(engine.player.hp/engine.character.health*100)+'%';$('energyBar').style.width=engine.player.energy+'%';
@@ -382,6 +456,7 @@ function updateHud(){
 function keyAction(code,repeat=false){
  if(modal){if(code==='Escape'&&!repeat)close();return;}
  if(code==='Escape'){showPause();return;}
+ if(engine.relay){if(code==='KeyE'&&!repeat)relayAction();return;}
  if(code==='Tab'){returnTo='game';showMap();return;}
  if(code==='Digit2'&&!repeat){showSensors();return;}
  if(code==='Digit1'&&!repeat)engine.startSensorDeploy();
@@ -439,6 +514,10 @@ document.addEventListener('click',event=>{
  }
  if(a==='host'){returnHostV12();return;}
  if(a==='hostForce'){returnHostV12(true);return;}
+ if(a==='relays'&&['title','relayPause','relayReport'].includes(modal)){showRelayIndex();return;}
+ if(a==='relayStart'&&['relayIndex','relayReport'].includes(modal)){startRelay(b.dataset.costume);return;}
+ if(a==='relayTitle'&&engine.relay){showTitle();return;}
+ if(engine.relay&&!['resume','close','pause'].includes(a))return;
  if(a==='signals'){showSignalsV19();return;}
  if(a==='signalAnswer'){respondToSignalV19(Number(b.dataset.side));return;}
  if(a==='signalRestart'&&modal==='signals'&&readEarthSignalV19(drillV19).complete){
@@ -529,7 +608,9 @@ function frame(now){
  if(!modal&&started){
   const k=(...codes)=>codes.some(c=>keys.has(c));
   engine.update(dt,{x:(k('KeyD','ArrowRight')?1:0)-(k('KeyA','KeyQ','ArrowLeft')?1:0),z:(k('KeyS','ArrowDown')?1:0)-(k('KeyW','KeyZ','ArrowUp')?1:0),crouch:k('KeyC'),sprint:k('ShiftLeft','ShiftRight'),interact:k('KeyE'),scan:k('KeyN'),seal:k('KeyX'),listen:k('KeyG'),calm:k('KeyT'),repair:k('KeyM'),carry:k('KeyP'),sensor:k('Digit1')});
-  if(k('KeyJ'))engine.fire();handleEvents();saveClock+=dt;if(saveClock>25){saveClock=0;save();}
+  if(!engine.relay){
+   if(k('KeyJ'))engine.fire();handleEvents();saveClock+=dt;if(saveClock>25){saveClock=0;save();}
+  }
  }
  renderer.draw(engine,dt);
  if(modal==='dialog')paintSpeakerV18(now);

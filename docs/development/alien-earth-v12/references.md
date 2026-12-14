@@ -1,5 +1,40 @@
 # Références visuelles — Alien: Earth V12
 
+## PASS20 — Marche des relais
+
+ImageGen a adapté chaque silhouette du dépôt à la révision `6c18a54a4be4e7b45da5ffc3885c7b2ee399666d`. Les 25 PNG conservent leurs octets de génération. Les rectangles de lecture et les pivots de sol sont exprimés en pixels source. La première rangée comporte quatre pas vers la gauche, la seconde quatre vers la droite. Les deux planches de Wendy viennent de PASS17.
+
+| Personnage | Salle | Archive | Source du jeu | Marche |
+| --- | --- | --- | --- | --- |
+| Joe Hermit | R11 | AR-11 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/joe-mcsx-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/joe-relay.png) |
+| Wendy | R37 | AR-37 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/wendy-idle.png) | [Gauche](../../../modules/alien-earth/v12/assets/raster-v12/wendy-walk-left.png) · [Droite](../../../modules/alien-earth/v12/assets/raster-v12/wendy-walk-right.png) |
+| Dame Sylvia | R01 | AR-01 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/sylvia-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/sylvia-relay.png) |
+| Arthur Sylvia | R04 | AR-04 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/arthur-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/arthur-relay.png) |
+| Curly · Neverland | R21 | AR-21 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/curly-neverland-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/curly-neverland-relay.png) |
+| Boy Kavalier | R29 | AR-29 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/boy-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/boy-relay.png) |
+| Kirsh | R02 | AR-02 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/kirsh-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/kirsh-relay.png) |
+| Siberian | R06 | AR-06 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/siberian-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/siberian-relay.png) |
+| Curly · Secours | R09 | AR-09 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/curly-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/curly-relay.png) |
+| Nibs | R10 | AR-10 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/nibs-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/nibs-relay.png) |
+| Smee | R11 | AR-11 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/smee-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/smee-relay.png) |
+| Slightly | R12 | AR-12 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/slightly-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/slightly-relay.png) |
+| Clem | R17 | AR-17 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/clem-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/clem-relay.png) |
+| Teng | R18 | AR-18 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/teng-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/teng-relay.png) |
+| Petrovich | R19 | AR-19 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/petrovich-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/petrovich-relay.png) |
+| Morrow | R20 | AR-20 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/morrow-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/morrow-relay.png) |
+| Yutani | R31 | AR-31 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/yutani-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/yutani-relay.png) |
+| Rashidi | R35 | AR-35 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/rashidi-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/rashidi-relay.png) |
+| Tootles | R57 | AR-57 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/tootles-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/tootles-relay.png) |
+| Rahim | R59 | AR-59 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/rahim-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/rahim-relay.png) |
+| Chibuzo | R60 | AR-60 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/chibuzo-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/chibuzo-relay.png) |
+| Sullivan | R61 | AR-61 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/sullivan-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/sullivan-relay.png) |
+| Dr. Zaveri | R63 | AR-63 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/zaveri-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/zaveri-relay.png) |
+| Shmuel | R64 | AR-64 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/shmuel-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/shmuel-relay.png) |
+| Malachite | R65 | AR-65 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/malachite-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/malachite-relay.png) |
+| Atom Eins | R68 | AR-68 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/atom-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/atom-relay.png) |
+
+Les requêtes complètes figurent dans le [registre de génération](generation-ledger.json). Les empreintes des sources, planches et captures figurent dans le [relevé PASS20](PASS20_20261214.json). La fidélité 1:1 reste à contrôler.
+
 ## PASS19 — Gestes des portraits de borne
 
 Chaque planche est une adaptation ImageGen de la tenue déjà fournie dans la révision `f2938f2ec61bc28d3ebfdc778c9f9daf1301f228`. Les deux orientations sont dessinées dans le même PNG. Le jeu lit les rectangles source et positionne les pieds sur une ligne commune. Les fichiers originaux conservent leurs octets RGBA. La main visible, les asymétries du costume, les inscriptions et les traits vus de profil restent des interprétations. La source de Sullivan conserve sa portée provisoire.

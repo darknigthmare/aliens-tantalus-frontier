@@ -54,3 +54,17 @@
 #studyControls:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px}
 #studyControls button{font:24px/1 monospace;padding:8px 14px}
 #studyStatus{font:13px monospace;text-align:center;color:#d4e0cd}
+
+/* The relay lane uses only horizontal travel, interaction and pause. */
+#shell[data-relay] .vitals,#shell[data-relay] .situation,
+#shell[data-relay] .hud-nav button:not([data-act="pause"]),
+#shell[data-relay] .touch button:not([data-hold="ArrowLeft"]):not([data-hold="ArrowRight"]):not([data-hold="KeyE"]){display:none}
+#shell[data-relay] .touch button{min-width:48px;min-height:46px;font-size:18px}
+.relay-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(208px,100%),1fr));gap:8px;margin-top:12px}
+.relay-index button{text-align:left;padding:12px}
+.relay-index small{display:block;color:var(--gold);margin-bottom:5px}
+.relay-index button:hover small,.relay-index button:focus-visible small{color:inherit}
+
+/* Keep the accessible name even on devices without a pause glyph. */
+.hud .hud-nav button[data-act="pause"]{font-size:0;min-width:36px;min-height:34px}
+.hud .hud-nav button[data-act="pause"]::before{content:"";display:inline-block;width:10px;height:13px;border-inline:3px solid currentColor;box-sizing:border-box;vertical-align:middle}

@@ -1,3 +1,4 @@
+import { compareEnsemblesPass20 } from './player-ensembles-pass20.js';
 import { getEnsembleByArchivePass15 } from './player-ensembles-pass15.js';
 import { getEnsembleByArchivePass14 } from './player-ensembles-pass14.js';
 import { getFieldEnsemblePass13, STEWARD_PRESET_PASS13 } from './player-ensembles-pass13.js';
@@ -129,6 +130,7 @@ function ensemblePanel(ensemble, player, coop, locked, reducedMotion) {
         </label>
         <button type="button" class="button compact ghost" data-ensemble-play-pass13 aria-pressed="false"${reducedMotion?' disabled':''}>${reducedMotion?'POSE FIXE':'ANIMER'}</button>
       </div>
+      <button type="button" class="button compact ghost" data-compare-pass20 aria-haspopup="dialog">COMPARER LES TENUES</button>
       <p>${escapeHtml(ensemble.key === 'liaison' ? 'Liaison de bord est une création du Tantalus. Intendance de bord reprend le col officier, la coupe courte et le vert foncé documentés.' : ensemble.scope)}</p>
       <dl aria-label="Pièces préparées à l’Armurerie">
         <div><dt>Préparé J1</dt><dd data-prepared-pass12="player">${preparedPieces(ensemble, player)}</dd></div>
@@ -378,7 +380,40 @@ export function observeCostumeCardsV119(root) {
     panel.querySelector('output').textContent = Number(time.value).toFixed(2).replace('.', ',') + ' s';
     refresh(panel);
   };
+  let closeComparison;
   const play = event => {
+    const compare = event.target.closest('[data-compare-pass20]');
+    if (compare && root.contains(compare)) {
+      const panel = compare.closest('aside');
+      const base = getEnsembleByArchivePass11(compare.closest('[data-archive-costume]')?.dataset.archiveCostume);
+      if (!base || !panel) return;
+      closeComparison?.();
+      pause();
+      const pose = panel.querySelector('[data-ensemble-pose-pass12]');
+      const facing = panel.querySelector('[data-ensemble-facing-pass12]');
+      const time = panel.querySelector('[data-ensemble-time-pass13]');
+      closeComparison = compareEnsemblesPass20({
+        root, current: selectedEnsemblePass13(base, panel), poses: archivePoses,
+        poseId: pose.value, facing: facing.value, seconds: time.value, missing: dossiers[base.key].missing,
+        onPick(choice, mode, direction, instant) {
+          if (disposed || !root.contains(panel)) return;
+          pose.value = mode;
+          facing.value = direction;
+          time.value = instant;
+          const steward = panel.querySelector('[data-ensemble-steward-pass13]');
+          if (steward) steward.checked = Boolean(choice.steward);
+          panel.querySelector('[data-ensemble-head-pass15]').checked = Boolean(choice.head);
+          panel.querySelector('[data-ensemble-alternate-pass14]').checked = Boolean(choice.alternate);
+          const field = panel.querySelector('[data-ensemble-field-pass13]');
+          field.checked = Boolean(choice.field);
+          changePose({ target: field });
+          // On narrow cards the preview can be well above the trigger. Bring
+          // the still back into view before waiting on IntersectionObserver.
+          panel.querySelector('[data-ensemble-pass11]')?.scrollIntoView({ block: 'center' });
+        }
+      });
+      return;
+    }
     const button = event.target.closest('[data-ensemble-play-pass13]');
     if (!button || button.disabled || !root.contains(button)) return;
     if (active?.button === button && active.canvas) { pause(); return; }
@@ -388,6 +423,7 @@ export function observeCostumeCardsV119(root) {
   root.addEventListener?.('click', play);
   return () => {
     disposed = true;
+    closeComparison?.();
     pause();
     root.removeEventListener?.('change', changePose);
     root.removeEventListener?.('click', play);
