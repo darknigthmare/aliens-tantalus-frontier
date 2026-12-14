@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "title": "La Mer des Chagrins — édition visuelle 0.10.20, effets transitoires",
+  "title": "La Mer des Chagrins — édition visuelle 0.10.21, réserves et variante audio",
   "date": "2026-12-14",
   "scope": "Presentation metadata for the immutable Sea of Sorrows 0.10.0 simulation",
   "counts": {
-    "pngFiles": 272,
+    "pngFiles": 274,
     "recoveredOriginalPng": 110,
     "preservedNewPng": 9,
-    "bytes": 526363864,
+    "bytes": 530650061,
     "categories": {
       "characters": 63,
       "corpses": 3,
       "creatures": 6,
-      "decor": 73,
+      "decor": 74,
       "devices": 6,
       "doors": 5,
       "effects": 18,
-      "equipment": 26,
+      "equipment": 27,
       "objectives": 5,
       "obstacles": 6,
       "organic": 1,
@@ -27,10 +27,10 @@
       "weapons": 4,
       "backdrop": 22
     },
-    "newContinuationPng": 153,
-    "newThisPassPng": 9,
+    "newContinuationPng": 155,
+    "newThisPassPng": 2,
     "reusedProjectPng": 0,
-    "generatedThisPassPng": 9
+    "generatedThisPassPng": 2
   },
   "coordinateContract": {
     "unit": "source-image-pixels",
@@ -56,10 +56,10 @@
     "obstacleKinds": 6,
     "baseCampaignRooms": 50,
     "baseCampaignObstaclePlacements": 120,
-    "runtimeWorldMappings": 245,
-    "interfaceOnlyAssets": 27,
-    "galleryAssets": 272,
-    "decorSprites": 73,
+    "runtimeWorldMappings": 246,
+    "interfaceOnlyAssets": 28,
+    "galleryAssets": 274,
+    "decorSprites": 74,
     "terrainKindsWithPngSurface": 22,
     "planetSprites": 2,
     "backdropKinds": 22,
@@ -75,9 +75,9 @@
   "imageBytesModified": false,
   "sourceCodeReconstructed": true,
   "validation": {
-    "version": "0.10.20",
-    "stage": "scoped-transient-effects-browser-verification",
-    "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_20.json",
+    "version": "0.10.21",
+    "stage": "scoped-stock-map-and-effect-review",
+    "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_21.json",
     "canonicalOneToOneCertified": false,
     "fullNovelCompared": false
   },
@@ -93,7 +93,7 @@
     "The s39 viewport depicts LV-178. The travel log shows Earth after the crossing to Chicago. Both views are interpretations.",
     "Stocked lockers depict generic packages. The mine cage, medical props and orbital globe retain the scoped limitations documented in edition 0.10.4.",
     "Support-hand anatomy, grip occlusion and continuous timing across poses still require dedicated art refinement.",
-    "272 PNGs (245 world mappings, 27 interface illustrations). Complete creature animation, a continuous browser campaign and a full comparison with the novel remain open."
+    "274 PNGs (246 world mappings, 28 interface illustrations). Complete creature animation, a manual campaign and a full comparison with the novel remain open."
   ],
   "assets": [
     {
@@ -21144,6 +21144,172 @@
         "gallery",
         "world-renderer"
       ]
+    },
+    {
+      "id": "equipment/armory-rack-stocked",
+      "path": "dlc/sea-of-sorrows-visual/sprites/equipment/armory-rack-stocked.png",
+      "sizeBytes": 2063401,
+      "sha256": "4deee77c26a313bfacad7222d968b3c5eccd9733f7718261fe5bbfa85e6a98f4",
+      "gitBlobSha": "192ff87c16c6f3306669d1e8b887ea75d8618b63",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        17,
+        1226,
+        1254
+      ],
+      "visibleBoundsAlpha8": [
+        30,
+        26,
+        1224,
+        1202
+      ],
+      "transparentPixelCount": 592365,
+      "visiblePixelCountAlpha8": 925187,
+      "pixelCount": 1572516,
+      "metadata": {
+        "src": "sprites/equipment/armory-rack-stocked.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          28,
+          24,
+          1198,
+          1180
+        ],
+        "pivot": [
+          627.0,
+          1202
+        ],
+        "worldHeight": 146,
+        "facing": "none",
+        "label": "Étagère de réserve · deux mallettes",
+        "sceneScope": [
+          "s09",
+          "s17"
+        ],
+        "stateSource": "equipment/armory-rack"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Milieu de la base du meuble, au dernier rang visible.",
+        "manualSourcePixelAnchors": {
+          "pivot": [
+            627.0,
+            1202
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Le meuble présente deux mallettes avant le retrait du stock en s09 et s17. L’image du meuble vide reste disponible après collecte."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/equipment/armory-rack-stocked.png",
+        "gitBlobSha": "192ff87c16c6f3306669d1e8b887ea75d8618b63",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_21.json",
+        "promptId": "equipment/armory-rack-stocked",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/equipment/armory-rack.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/equipment/armory-rack.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "decor/audio-tranquillizer",
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/audio-tranquillizer.png",
+      "sizeBytes": 2222796,
+      "sha256": "73a36f7cbc823685cac8084a7f6ac71e524aeb7ec2764b051801f3292ec137c5",
+      "gitBlobSha": "0d1489fe478059a2c57449b9d94b28e261ca7e2b",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1474,
+        1024
+      ],
+      "visibleBoundsAlpha8": [
+        97,
+        151,
+        1396,
+        872
+      ],
+      "transparentPixelCount": 867511,
+      "visiblePixelCountAlpha8": 690590,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/decor/audio-tranquillizer.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          95,
+          149,
+          1303,
+          725
+        ],
+        "pivot": [
+          746.5,
+          511.5
+        ],
+        "worldHeight": 90,
+        "facing": "none",
+        "label": "Étui médical · variante audio",
+        "sceneScope": [
+          "s05"
+        ],
+        "continuity": "audio_dirk_maggs_optional",
+        "mapNoteOnly": true
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Centre du recadrage de la fiche audio.",
+        "manualSourcePixelAnchors": {
+          "pivot": [
+            746.5,
+            511.5
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Étui médical fermé sur la fiche facultative de la carte en s05. L’extrait audio signale une sédation sans décrire de dispositif. Aucun ajout à la scène du roman."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/audio-tranquillizer.png",
+        "gitBlobSha": "0d1489fe478059a2c57449b9d94b28e261ca7e2b",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_21.json",
+        "promptId": "decor/audio-tranquillizer",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/equipment/medkit.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/equipment/medkit.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "map"
+      ]
     }
   ],
   "referenceSources": [
@@ -21493,6 +21659,18 @@
     "version": "0.10.19",
     "stage": "scoped-creature-and-environment-browser-verification",
     "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_19.json",
+    "canonicalOneToOneCertified": false,
+    "fullNovelCompared": false
+  },
+  "priorEdition0_10_20Integrity": {
+    "uniquePng": 272,
+    "completeAssetRowsSha256": "534cf611ea7a042f7087b5748e60a4807dc48c6154a2ad953b486cdc307baa47",
+    "sourceBytesAndCompleteMetadataPreserved": true
+  },
+  "priorEdition0_10_20Validation": {
+    "version": "0.10.20",
+    "stage": "scoped-transient-effects-browser-verification",
+    "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_20.json",
     "canonicalOneToOneCertified": false,
     "fullNovelCompared": false
   }

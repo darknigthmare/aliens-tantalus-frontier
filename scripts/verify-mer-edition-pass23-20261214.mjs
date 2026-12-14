@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
+import { readReviewedBytes, readReviewedSource } from './completion-pass20.mjs';
 import { merVisualPathAdmission20261126 as admit, reviewedMerVisual20261126 } from './mer-des-chagrins-visual-admission-20261126.mjs';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url));
@@ -15,10 +16,15 @@ const source = 'docs/mer-des-chagrins-20261126/';
 const root = 'dlc/sea-of-sorrows-visual/';
 const doc = name => JSON.parse(read(source + name + '.json'));
 const bible = doc('BIBLE_COMPLETION_20261126');
-const { currentEdition: edition, currentWorkLedger: ledger, editionHistory: [previous, ...history] } = bible;
+const [published, previous, ...history] = bible.editionHistory;
+const { currentEdition: edition, currentWorkLedger: ledger } = published;
 const receipt = doc('VALIDATION_0_10_20');
 const generated = doc('GENERATION_0_10_20');
-const manifest = JSON.parse(read(root + 'SPRITE_MANIFEST.json'));
+// Read the exact inputs of the archived run while keeping the public PNG
+// checks on the live distribution. Every inverse step validates both digests.
+const publishedFile = path => readReviewedSource(path, receipt.inputs.find(input => input.path === path).sha256);
+const manifest = publishedFile(root + 'SPRITE_MANIFEST.json');
+const runtime = publishedFile(root + 'RUNTIME_MANIFEST.json');
 const entries = new Map(bible.entries.map(e => [e.id, e]));
 const admitted = new Map(manifest.assets.map(a => [a.id, a]));
 const version = '0.10.20';
@@ -71,14 +77,16 @@ test('La Mer • les 263 fiches graphiques et les 576 travaux antérieurs resten
 });
 
 test('La Mer • neuf images distinctes enrichissent le jeu, les justificatifs restent privés', () => {
-  const { files, manifest: runtime } = reviewedMerVisual20261126();
+  const { files } = reviewedMerVisual20261126();
   const context = {};
-  vm.runInNewContext(read(root + 'src/art-pack.js').toString('utf8'), context);
+  const artPack = runtime.files.find(f => f.path === root + 'src/art-pack.js');
+  vm.runInNewContext(readReviewedBytes(artPack.path, artPack.sha256).toString('utf8'), context);
   const pack = JSON.parse(JSON.stringify(context.SoSArtPack));
   assert.equal(runtime.revision, version);
   assert.equal(admitted.size, 272);
   assert.equal(pack.spriteCount, admitted.size);
-  assert.deepEqual(bible.currentEditionAssetIndex, manifest.assets.slice(263));
+  assert.deepEqual(published.currentEditionAssetIndex, manifest.assets.slice(263));
+  assert.deepEqual(JSON.parse(read(root + 'SPRITE_MANIFEST.json')).assets.slice(0, 272), manifest.assets);
   assert.equal(edition.previousCompleteAssetRowsSha256, receipt.metadata.previousEditionAssetRowsSha256);
   assert.equal(receipt.metadata.previousEditionPngAndMetadataUnchanged, 263);
   assert.equal(receipt.metadata.verifiedPngFiles, admitted.size);
@@ -101,7 +109,7 @@ test('La Mer • neuf images distinctes enrichissent le jeu, les justificatifs r
   assert.deepEqual(generated.assets.map(a => a.id).sort(), [...additions.values()].flat().sort());
   assert.deepEqual(edition.assetIds, generated.assets.map(a => a.id));
   assert.deepEqual(edition.bindings.map(binding => binding.assetId), edition.assetIds);
-  for (const input of [...receipt.inputs, ...generated.projectSources]) assert.equal(sha(read(input.path)), input.sha256, input.path);
+  for (const input of [...receipt.inputs, ...generated.projectSources]) assert.equal(sha(readReviewedBytes(input.path, input.sha256)), input.sha256, input.path);
   for (const row of generated.assets) {
     const entry = admitted.get(row.id);
     const [category, key] = row.id.split('/');
@@ -157,7 +165,7 @@ test('La Mer • les profils disposent de 17 illustrations et les six effets de 
 
 test('La Mer • chaque commande visible passe le contrôle de cadrage sur onze écrans', () => {
   const { hud } = receipt;
-  assert.equal(sha(read(hud.path)), hud.sha256);
+  assert.equal(sha(readReviewedBytes(hud.path, hud.sha256)), hud.sha256);
   assert.equal(hud.beforeSha256, 'f5e12a8b91479e63409f2f3829aed313cb6f56da0c6b0afe499cabc5ee26a0ab');
   assert.equal(hud.rows.length, 11);
   assert.equal(new Set(hud.rows.map(r => [r.width, r.height].join('x'))).size, 11);

@@ -471,10 +471,27 @@
     const original = asset('effects', base);
     return !!original && draw(original);
   }
+  const riseEnd = .65, fadeStart = .36;
   function flashFrame(renderer, base, event) {
     if (renderer.reduced) return base;
     const remaining = event.ttl / event.max;
-    return remaining > .65 ? base + '-rise' : remaining > .36 ? base : base + '-fade';
+    return remaining > riseEnd ? base + '-rise' : remaining > fadeStart ? base : base + '-fade';
+  }
+  // The presentation queue owns a copy of the event. At the 50 ms frame
+  // cap a step can cross an entire phase. Sample the missed interval at
+  // its midpoint once, including on an uneven cadence. Do not stretch a
+  // static fallback, a paused frame or an explicit large time jump.
+  function flashTime(renderer, id, event, dt) {
+    const { ttl, max } = event, next = ttl - dt;
+    if (!id || renderer.reduced || dt <= 0 || dt > .05) return next;
+    const rise = max * riseEnd, fade = max * fadeStart;
+    let sample;
+    if (ttl === max && next <= rise) sample = (max + rise) / 2;
+    else if (ttl > rise && next <= fade) sample = (rise + fade) / 2;
+    else if (ttl > fade && next <= 0) sample = fade / 2;
+    else return next;
+    return [id, id + '-rise', id + '-fade'].every(key => states.get('effects/' + key)?.status === 'ready')
+      ? sample : next;
   }
 
   const nativeDraw = R.draw;
@@ -496,7 +513,9 @@
   };
   R.drawEffects = function (dt) {
     for (const e of this.effects) {
-      e.ttl -= dt;
+      const id = e.type !== 'shot' ? null :
+        e.weapon === 'flame' ? 'flame' : ['pistol', 'pulse', 'ally'].includes(e.weapon) ? 'muzzle' : null;
+      e.ttl = flashTime(this, id, e, dt);
       if (e.ttl <= 0) continue;
       const c = this.ctx; c.save(); c.globalAlpha = e.ttl / e.max;
       if (e.type === 'shot') {
@@ -506,7 +525,6 @@
         const attached = muzzle?.weapon === e.weapon;
         const x = a.x + (attached ? muzzle.x : 25), y = a.y + (attached ? muzzle.y : -61 * this.unit);
         const color = e.weapon === 'flame' ? '#f7c268' : e.weapon === 'foam' ? '#c9d4b0' : '#e8dcb2';
-        const id = e.weapon === 'flame' ? 'flame' : ['pistol', 'pulse', 'ally'].includes(e.weapon) ? 'muzzle' : null;
         // Flame follows the accepted shot's exact endpoint. The foam PNG is a
         // settled mass, so it belongs to an enemy's real foam state below.
         const target = { x: b.x, y: b.y - 62 * this.unit };
@@ -1303,14 +1321,29 @@
     if (near(this, l, 230)) this.text(state.opened ? empty ? 'VIDE · DÉPÔT POSSIBLE' : 'OUVERT · RÉSERVES' : 'SCELLÉ', q.x, q.y - (labelHeight + 22) * u, 10 * u, color, 'center');
   };
   R.armoryRack = function (a) {
-    // This source depicts an empty support. Until the real allocation is
-    // claimed, keep the native rack with both available weapon silhouettes.
-    if (!this.game.state.armory.claimed) return fallback('armoryRack', this, arguments);
-    const png = asset('equipment', 'armory-rack');
+    // Both rooms reflect the same saved allocation. Never substitute the
+    // opposite state while a sprite is loading or when its source is missing.
+    const claimed = this.game.state.armory.claimed;
+    const stocked = pack.equipment?.['armory-rack-stocked'];
+    if (!claimed && (stocked?.stateSource !== 'equipment/armory-rack' ||
+        !Array.isArray(stocked.sceneScope) || !stocked.sceneScope.includes(this.game.room.id))) {
+      return fallback('armoryRack', this, arguments);
+    }
+    const png = asset('equipment', claimed ? 'armory-rack' : 'armory-rack-stocked');
     if (!png) return fallback('armoryRack', this, arguments);
-    const q = this.pos(a.x, a.bodyZ), at = this.pos(a.x, this.game.zFor(a));
+    // In the workshop the right exit caption crosses the wall at x=1662.
+    // Keep both silhouettes left of it and the plaque above the work light.
+    // The floor marker stays on the campaign's actual interaction point.
+    const workshop = this.game.room.id === 's17';
+    const q = this.pos(workshop ? a.x - 40 - 88 * this.unit : a.x, a.bodyZ);
+    const at = this.pos(a.x, this.game.zFor(a));
     if (!atWorld(this, png, q)) return fallback('armoryRack', this, arguments);
-    this.text(this.game.state.armory.claimed ? 'ALLOCATION RETIRÉE' : 'DOTATION · IMPULSIONS / PLASMA', q.x, q.y - 159 * this.unit, 10 * this.unit, '#d9c295', 'center');
+    // Keep the plaque legible in the shallow play area of landscape phones.
+    const pixel = this.H * Math.min(root.devicePixelRatio || 1, 2) / this.canvas.height;
+    const size = Math.max(13 * this.unit, 11 * pixel), y = q.y - (workshop ? 186 : 159) * this.unit;
+    const color = claimed ? '#c2d1cd' : '#f3d9a1';
+    this.rect(q.x - 6 * size, y - 1.1 * size, 12 * size, 1.45 * size, '#102322ef', color);
+    this.text(claimed ? 'ALLOCATION RETIRÉE' : 'DOTATION SCELLÉE', q.x, y, size, color, 'center');
     this.line(q.x, q.y, at.x, at.y, '#acb99555', 1.5); this.ellipse(at.x, at.y, 24, 5, '#c3a86f55');
   };
   R.sensor = function (b, t) {

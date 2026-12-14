@@ -1,6 +1,6 @@
 # La Mer des Chagrins — bible de complétion des huit domaines
 
-**Édition visuelle 0.10.20 du 14 décembre 2026.** Les six effets de terrain ont maintenant trois phases. Le personnel apparaît derrière la vitre de réception. [Voir les changements et les contrôles](#edition-01020).
+**Édition visuelle 0.10.21 du 14 décembre 2026.** Les deux états du meuble et la fiche audio portent les illustrations des objets MER-PROP à 90 sur 90. [Voir les sept relevés et les contrôles](#edition-01021).
 
 **Référence : édition visuelle 0.10.2, PR #58, commit `ff6d538b32f9eb8946f2d296df1b790bf479eef9`.** Ce complément recense les définitions et les images réellement présentes à ce checkpoint, puis détaille le travail restant pour personnages, lieux, armes, props, véhicules, vaisseaux, terrain et planètes. Le roman intégral n’a pas été confronté : le recensement de toutes ses omissions et la fidélité globale 1:1 restent ouverts.
 
@@ -23,6 +23,44 @@ La [version structurée](BIBLE_COMPLETION_20261126.json) conserve les placements
 | Fiches de production | 239 | 29 personnages/variantes, 50 lieux, 7 armes, 119 props, 5 véhicules, 5 vaisseaux, 22 terrains et 2 planètes. |
 
 Le manifeste de référence déclare 117 raccordements de monde et quatre images d’interface. Cela ne signifie pas 117 sprites observés dans chaque parcours : Silas, Muller, Dave et Pritchett ont un portrait mais aucun placement `room.cast` dans les 50 salles. Les mesures de rendu restent celles du reçu qui les a réellement observées.
+
+<a id="edition-01021"></a>
+
+## Édition 0.10.21 du 14 décembre 2026
+
+### Le meuble et le plan de l’appartement
+
+Dans les salles s09 et s17, deux mallettes opaques reposent sur le meuble avant la collecte. Une fois la réserve retirée, les quatre appuis restent apparents. Les deux états conservent la même hauteur de référence et le même point de contact au sol. Dans Chromium, les cinq formats d’écran, les deux modes et les deux réglages de mouvement donnent 80 observations. Le contrôle comprend quatre approches au clavier ou au toucher et deux essais du rendu de secours.
+
+Dans l’appartement de Decker en s05, la carte propose une fiche facultative de la dramatique audio. La [scène 3 du script de Dirk Maggs](https://m.media-amazon.com/images/G/02/AudibleUK/en_GB/cruk/email/merch/2019/May_AudibleNewcomersCompetition/ALIEN.pdf#page=4), au folio 3, décrit un sifflement suivi de la perte de connaissance de Decker. Le boîtier clair, la courbe turquoise et la bande ocre sont une interprétation graphique. Le PNG se charge à l’ouverture de la fiche. Il reste absent du décor et de l’inventaire de la campagne principale. Le contrôle de la carte concerne six salles et les deux présentations.
+
+### Sept relevés graphiques et vingt états consultables
+
+Le [relevé de validation](VALIDATION_0_10_21.json) relie chaque trait observé à une image, son empreinte, ses dimensions, ses pixels visibles, son pivot et son contrôle en jeu. Les références décrivent les dessins de la collection. Les formes, les matières et les couleurs n’établissent aucune correspondance officielle avec un film ou avec le roman.
+
+| Module | Traits observés sur les PNG | Salles de contrôle |
+| --- | --- | --- |
+| Acide | Bulles olive, flaque étendue puis contour discontinu | s48 |
+| Flamme | Pointe claire, volutes orange puis filet sinueux | s33 |
+| Mousse | Bulles ivoire, dôme puis anneau creux | s37 |
+| Impact | Point blanc, étoile puis fragments séparés | s43 |
+| Lueur ambrée | Pointe étroite, trois langues puis filets séparés | s48 |
+| Étincelles | Lueur diffuse, traits dorés puis points isolés | s18 et s31 |
+| Meuble | Deux mallettes sur les supports puis cadre vide | s09 et s17 |
+
+Dans la galerie, on peut sélectionner chaque phase des six effets et chaque état du meuble. Quatre formats d’écran ont couvert les vingt sélections, soit 80 contrôles. Les PNG restent téléchargeables séparément.
+
+### Commandes en paysage
+
+Dans les fenêtres basses en paysage, les commandes et la barre d’état disposent de leur propre espace. La zone de jeu occupe la hauteur restante après l’affichage de l’objectif. Sur quatorze formats tactiles de 480 × 320 à 1 024 × 440, les treize boutons sont accessibles en salle s17. Les 182 vérifications portent sur leur visibilité et la zone de contact au centre de chaque bouton.
+
+### Cadence et registre
+
+À 20 images par seconde, la flamme et la lueur ambrée perdaient leur début. À 24, leur phase centrale pouvait disparaître. Le contrôle à pas simulé porte sur trois effets, neuf cadences et deux présentations. Les trois phases sont observées dans **54 cas sur 54**, contre 46 auparavant. Le test vérifie l’ordre des images. Il ne chiffre pas les performances d’un appareil.
+
+Le [registre](BIBLE_COMPLETION_20261126.json) atteint **534 travaux résolus sur 576** dans le périmètre défini, soit **92,71 %**. Il reste 14 travaux partiels et 28 ouverts. Les identifiants commençant par `MER-PROP-` couvrent désormais **207 travaux résolus sur 207**, dont 90 visuels et 84 références. Les autres catégories gardent leurs propres critères. Les [deux nouveaux PNG](GENERATION_0_10_21.json) s’ajoutent aux 272 fichiers préservés pour un total de **274 PNG distincts**.
+
+Les deux traversées automatisées du moteur en Exploration valident 50 salles et 33 objectifs chacune sans reprise sur la partie active. Les contrôles ciblés du navigateur utilisent des sauvegardes et des fenêtres simulées. La comparaison complète du roman, la fidélité visuelle 1:1 et une traversée manuelle restent à vérifier.
 
 <a id="edition-01020"></a>
 

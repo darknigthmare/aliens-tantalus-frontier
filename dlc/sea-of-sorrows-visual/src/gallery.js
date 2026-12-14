@@ -15,6 +15,7 @@
     'bulkhead-panel': 'Panneau de cloison', 'decker-ready': 'Decker · prêt',
     'decker-crouch': 'Decker · accroupi', 'decker-crouch-ready': 'Decker · accroupi, prêt',
     'decker-dodge': 'Decker · esquive', 'decker-dodge-ready': 'Decker · esquive, prêt',
+    'armory-rack': 'Étagère de réserve · vide',
     'manning-ready': 'Manning · prêt',
     'decker-walk-a': 'Decker · marche, contact A', 'decker-walk-b': 'Decker · marche, contact B',
     filter: 'Masque respiratoire', medkit: 'Trousse de terrain', radio: 'Radio de liaison',
@@ -33,6 +34,62 @@
   const count = $('count');
   const grid = $('grid');
   const dialog = $('detail');
+  // Compare only complete families present in the filtered public pack. Cards,
+  // search results and downloads continue to refer to individual source PNGs.
+  const states = $('states');
+  const byKey = new Map(entries.map(item => [item.group + '/' + item.id, item]));
+  function showState(item) {
+    $('detail-title').textContent = item.title;
+    $('detail-image').src = item.entry.src;
+    $('detail-image').alt = item.title;
+    $('detail-meta').textContent = (labels[item.group] || item.group) + ' · ' + item.entry.width + ' × ' + item.entry.height + ' px';
+    $('detail-download').href = item.entry.src;
+    $('detail-download').download = item.group + '-' + item.id + '.png';
+  }
+  function compareStates(item) {
+    showState(item);
+    if (!states) return;
+    states.hidden = true;
+    states.replaceChildren();
+    let ids, captions;
+    if (item.group === 'effects') {
+      const base = item.id.replace(/-(rise|fade)$/, '');
+      ids = [base + '-rise', base, base + '-fade'];
+      captions = ['Début', 'Maximum', 'Fin'];
+    } else if (item.group === 'equipment' && ['armory-rack-stocked', 'armory-rack'].includes(item.id)) {
+      ids = ['armory-rack-stocked', 'armory-rack'];
+      captions = ['Mallettes', 'Vide'];
+    } else return;
+    const series = ids.map(id => byKey.get(item.group + '/' + id));
+    if (!series.every(Boolean)) return;
+    let selected = series.indexOf(item);
+    const buttons = series.map((member, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = captions[index];
+      button.setAttribute('aria-pressed', String(index === selected));
+      button.addEventListener('click', () => {
+        buttons[selected].setAttribute('aria-pressed', 'false');
+        selected = index;
+        button.setAttribute('aria-pressed', 'true');
+        showState(member);
+      });
+      return button;
+    });
+    states.append(...buttons);
+    states.hidden = false;
+  }
+  dialog.addEventListener('keydown', event => {
+    if (!states || states.hidden || event.altKey || event.ctrlKey || event.metaKey) return;
+    const direction = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+    if (!direction) return;
+    event.preventDefault();
+    const buttons = Array.from(states.children);
+    const index = buttons.findIndex(btn => btn.getAttribute('aria-pressed') === 'true');
+    const next = buttons[(index + direction + buttons.length) % buttons.length];
+    next.click();
+    next.focus();
+  });
   const cards = entries.map(item => {
     const card = document.createElement('article');
     card.className = 'card';
@@ -52,12 +109,7 @@
     preview.append(img);
     preview.addEventListener('click', () => {
       opener = preview;
-      $('detail-title').textContent = item.title;
-      $('detail-image').src = item.entry.src;
-      $('detail-image').alt = item.title;
-      $('detail-meta').textContent = (labels[item.group] || item.group) + ' · ' + item.entry.width + ' × ' + item.entry.height + ' px';
-      $('detail-download').href = item.entry.src;
-      $('detail-download').download = item.group + '-' + item.id + '.png';
+      compareStates(item);
       dialog.showModal();
     });
     const caption = document.createElement('div');

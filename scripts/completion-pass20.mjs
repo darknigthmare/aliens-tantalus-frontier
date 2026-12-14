@@ -37,13 +37,17 @@ export function readPublishedPass20(path) {
 }
 
 export function readReviewedSource(path, origin) {
+  return JSON.parse(readReviewedBytes(path, origin).toString('utf8'));
+}
+
+export function readReviewedBytes(path, origin) {
   const live = readFileSync(new URL('../'+path, import.meta.url));
   const sha = bytes => createHash('sha256').update(bytes).digest('hex');
   const tail = reviewedPostPasse12Tail20261205(path, origin);
   if (sha(live) !== tail) throw new Error('Source non vérifiée · '+path);
   const source = tail === origin ? live : stripPostPasse12Links20261205(path, live, origin);
   if (sha(source) !== origin) throw new Error('Source publiée introuvable · '+path);
-  return JSON.parse(source.toString('utf8'));
+  return source;
 }
 const read = readPublishedPass20;
 const insist = (ok, why) => { if (!ok) throw new Error(why); };

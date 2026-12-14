@@ -5996,3 +5996,13 @@ Les [contrôles en jeu](../mer-des-chagrins-20261126/VALIDATION_0_10_20.json) co
 Le [suivi Excel](../development/TANTALUS_SUIVI_BIBLES_PASS23_20261214.xlsx) et le [bilan](../development/BIBLES_CONTINUATION_PASS23_20261214.json) conservent 29 indicateurs, dont 21 terminés. Les cinq clôtures portent le registre de la Mer à 525 sur 576, dont 192 sur 199 pour les visuels et 37 sur 50 pour les animations. Les 14 travaux partiels et 37 ouverts restent à terminer. Les [neuf illustrations originales](../mer-des-chagrins-20261126/GENERATION_0_10_20.json) sont des adaptations du projet. Leur fidélité artistique 1:1 reste à valider.
 
 Pour afficher les chiffres, utiliser `npm run --silent stats:bibles -- --html`. La comparaison précédente reste disponible via `npm run --silent stats:bibles:pass22 -- --html`.
+
+### 56.47 La Mer des Chagrins, accessoires et lecture des effets du 2026-12-14 — [PARTIEL] PASS24
+
+En S09 et en S17, deux mallettes indiquent que le meuble est encore garni. Une fois le lot retiré, les étagères apparaissent vides. En S05, le lecteur peut consulter la fiche audio facultative et y voir un étui médical. Sa forme est une proposition graphique, car le passage décrit le son. La [fiche des deux nouveaux PNG](../mer-des-chagrins-20261126/GENERATION_0_10_21.json) précise leurs limites documentaires. La fidélité artistique 1:1 reste à valider.
+
+La galerie permet de comparer les deux états du meuble et les trois phases de chacun des six effets avec les boutons ou les flèches du clavier. À 20 et 24 images par seconde, les éclats brefs conservent leurs trois phases. Les [essais Chromium](../mer-des-chagrins-20261126/VALIDATION_0_10_21.json) couvrent trois effets, neuf cadences simulées et deux modes de jeu. Les 54 cas passent, contre 46 auparavant. En paysage tactile, les 13 boutons de S17 restent visibles et accessibles sur les 14 formats testés, de 480 à 1 024 pixels de large.
+
+Les 207 tâches des entrées `MER-PROP-` sont closes, contre 198 auparavant. Deux visuels portent ce sous-ensemble à 90 sur 90 et sept références le portent à 84 sur 84. Dans le registre complet de la Mer, 534 travaux sur 576 sont clos, dont 194 visuels sur 199 et 188 références sur 204. Il reste 14 travaux partiels et 28 ouverts.
+
+Le [suivi Excel](../development/TANTALUS_SUIVI_BIBLES_PASS24_20261214.xlsx) et le [bilan](../development/BIBLES_CONTINUATION_PASS24_20261214.json) conservent 29 indicateurs, dont 21 terminés. Pour consulter les tableaux comparatifs, utiliser `npm run --silent stats:bibles -- --html` ou `npm run --silent stats:bibles:pass23 -- --html` pour la passe précédente.

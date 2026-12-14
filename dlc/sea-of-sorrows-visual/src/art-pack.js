@@ -5,7 +5,7 @@
 root.SoSArtPack = {
   "version": 1,
   "coordinateSpace": "source-image-pixels",
-  "spriteCount": 272,
+  "spriteCount": 274,
   "assets": {
     "characters": {
       "adams": {
@@ -3406,6 +3406,29 @@ root.SoSArtPack = {
         ],
         "continuity": "audio_dirk_maggs_optional",
         "mapNoteOnly": true
+      },
+      "audio-tranquillizer": {
+        "src": "sprites/decor/audio-tranquillizer.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          95,
+          149,
+          1303,
+          725
+        ],
+        "pivot": [
+          746.5,
+          511.5
+        ],
+        "worldHeight": 90,
+        "facing": "none",
+        "label": "Étui médical · variante audio",
+        "sceneScope": [
+          "s05"
+        ],
+        "continuity": "audio_dirk_maggs_optional",
+        "mapNoteOnly": true
       }
     },
     "devices": {
@@ -4882,6 +4905,29 @@ root.SoSArtPack = {
           "s44"
         ],
         "phase": "stopped"
+      },
+      "armory-rack-stocked": {
+        "src": "sprites/equipment/armory-rack-stocked.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          28,
+          24,
+          1198,
+          1180
+        ],
+        "pivot": [
+          627.0,
+          1202
+        ],
+        "worldHeight": 146,
+        "facing": "none",
+        "label": "Étagère de réserve · deux mallettes",
+        "sceneScope": [
+          "s09",
+          "s17"
+        ],
+        "stateSource": "equipment/armory-rack"
       }
     },
     "objectives": {

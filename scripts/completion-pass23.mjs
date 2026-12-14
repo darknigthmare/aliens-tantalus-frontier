@@ -5,15 +5,23 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { dashboard, ledger, metric, seaCoverage } from './completion-pass19.mjs';
-import { compareRows, lines } from './completion-pass20.mjs';
+import { compareRows, lines, readReviewedBytes } from './completion-pass20.mjs';
 
 const root = 'docs/mer-des-chagrins-20261126/';
 const previous = 'docs/development/BIBLES_CONTINUATION_PASS22_20261214.json';
 const bible = root + 'BIBLE_COMPLETION_20261126.json';
 const receipt = root + 'VALIDATION_0_10_20.json';
 const manifest = 'dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json';
-const bytes = path => readFileSync(new URL('../' + path, import.meta.url));
+// The previous inventory and HUD tests use the published 0.10.20 files.
+const published = new Map([
+  [bible, '49aa6610da70075f2d644cc6276a84a2b5c6a961ad35e8fa940c99ca849bbe7c'],
+  [manifest, 'a7b75453a03cb0256d92cd6a8e09ef58997f927e366c58e0e601819e887acd07'],
+  ['dlc/sea-of-sorrows-visual/src/equipment-ui.css', '38bd9b782f1fa58138a36180ae5a38846adb10719427f5e2fcce39d1ad604a79']
+]);
+const bytes = path => published.has(path) ? readReviewedBytes(path, published.get(path))
+  : readFileSync(new URL('../' + path, import.meta.url));
 const read = path => JSON.parse(bytes(path).toString('utf8'));
+export const publishedSea = () => ({ sea:read(bible), pack:read(manifest) });
 const check = (ok, reason) => { if (!ok) throw new Error(reason); };
 const domain = 'La Mer des Chagrins';
 const closed = 'resolved-for-declared-scope';

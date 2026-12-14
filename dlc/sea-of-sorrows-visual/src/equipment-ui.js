@@ -603,18 +603,21 @@
   function audioNotes(game, section) {
     for (const [key, title, story] of [
       ['crawler', 'Véhicule de relevé', 'Le véhicule s’arrête. Les portes s’ouvrent et deux personnes en descendent. Les chenilles et les deux sièges visibles sont une interprétation graphique.'],
+      ['tranquillizer', 'Sédation de Decker', 'Dans l’appartement, on entend un bref sifflement. Decker perd connaissance. Le scénario sonore ne décrit pas l’objet. L’étui médical fermé est une interprétation graphique.'],
       ['hood', 'Cagoule', 'Une cagoule masque la vue de Decker pendant le transfert. La toile sombre et ses coutures sont un choix graphique.'],
       ['chair', 'Fauteuil de l’infirmerie', 'Decker est assis et maintenu par des sangles. La forme du siège et la couleur du revêtement sont propres à cette illustration.'],
     ]) {
       const id = 'audio-' + key, entry = pack.decor?.[id];
-      if (!entry?.mapNoteOnly || !entry.sceneScope.includes(game.room.id)) continue;
+      if (entry?.mapNoteOnly !== true || entry.continuity !== 'audio_dirk_maggs_optional'
+          || !Array.isArray(entry.sceneScope) || !entry.sceneScope.includes(game.room.id)) continue;
+      if (key === 'tranquillizer' && (game.room.id !== 's05' || entry.sceneScope.length !== 1)) continue;
       const note = element('details', 'sos-survey sos-audio-note');
       note.dataset.audio = key;
       note.append(element('summary', '', 'Variante audio · ' + title));
       note.addEventListener('toggle', () => {
         if (!note.open || note.querySelector('article')) return;
         const body = element('article', 'sos-machine');
-        illustrate(body, 'decor', id);
+        if (entry.src === 'sprites/decor/' + id + '.png') illustrate(body, 'decor', id);
         body.append(element('p', '', story + ' Source distincte du roman · adaptation audio de Dirk Maggs.'));
         note.append(body);
       });

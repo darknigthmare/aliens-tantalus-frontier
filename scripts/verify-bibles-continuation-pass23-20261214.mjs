@@ -11,7 +11,7 @@ const read = path => readFileSync(new URL('../' + path, import.meta.url));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const name = 'BIBLES_CONTINUATION_PASS23_SUCCESSORS_20261214';
 const receipts = audit[name];
-const nextName = 'BIBLES_PASS23_QA_SUCCESSORS_20261214';
+const laterNames = ['BIBLES_CONTINUATION_PASS24_SUCCESSORS_20261214', 'BIBLES_PASS23_QA_SUCCESSORS_20261214'];
 const latest = (path, digest) => audit.reviewedPostPasse12Tail20261205(path, digest);
 const previous = audit.BIBLES_CONTINUATION_PASS22_SUCCESSORS_20261214;
 const terminal = 'scripts/audit-dlc-avp-2004-20261125.mjs';
@@ -39,17 +39,19 @@ function stripNewBlock(source, kind, link = name) {
 test('PASS23 preserves the complete PASS22 terminal, 57 successor tables, 34 inverse blocks and fifteen prior tests', () => {
   assert.equal(audit.BIBLES_CONTINUATION_PASS23_BASELINE_20261214, '41a1f07184c3d79f42addbb9c81969a4e33b39ed');
   let prior = read(terminal).toString('utf8');
-  for (const kind of ['LINK', 'CHAIN CHECK', 'RUNTIME CHECK']) prior = stripNewBlock(prior, kind, nextName);
-  prior = prior.replace(', ' + nextName + '];', '];');
+  for (const link of laterNames) {
+    for (const kind of ['LINK', 'CHAIN CHECK', 'RUNTIME CHECK']) prior = stripNewBlock(prior, kind, link);
+    prior = prior.replace(', ' + link + '];', '];');
+  }
   assert.equal(sha(prior), '786d5af938a6031572faee249f2c99b80293386e6e2750f9adbb527b668e708e');
   for (const kind of ['LINK', 'CHAIN CHECK', 'RUNTIME CHECK']) prior = stripNewBlock(prior, kind);
   assert.equal(sha(prior.replace(', ' + name + '];', '];')), '1e5e8a89bec36520febef34e40bdb0c5b487532710d729ece4776642c869d0e4');
-  const publishedRecovery = stripNewBlock(read(recovery).toString('utf8'), 'RECOVERY', nextName);
+  const publishedRecovery = laterNames.reduce((text, link) => stripNewBlock(text, 'RECOVERY', link), read(recovery).toString('utf8'));
   assert.equal(sha(publishedRecovery), 'e190ebf1d1cfcf483b3c7bca345aab7fb8da5df37a3dbbc6ad787065b61bfa66');
   const oldRecovery = stripNewBlock(publishedRecovery, 'RECOVERY');
   assert.equal((oldRecovery.match(/^\/\/ BEGIN POST-PASSE-12 RECOVERY /gm) || []).length, 34);
   assert.equal(sha(oldRecovery), '347a580eb63ade6f5be000308f4523dd16ef9512d64842ef1df53d54fec1831a');
-  const oldTables = Object.keys(audit).filter(key => key !== name && key !== nextName && typeof audit[key] === 'object');
+  const oldTables = Object.keys(audit).filter(key => key !== name && !laterNames.includes(key) && typeof audit[key] === 'object');
   assert.equal(oldTables.filter(key => key.includes('SUCCESSORS_')).length, 57);
   assert.equal(sha(JSON.stringify(oldTables.map(key => [key, audit[key], Object.isFrozen(audit[key])]))),
     '5f7f1aaf005fa1f03aed4c9eebdae3c5ca800b627658af5f14f0a7fff0e1609d');
@@ -94,7 +96,7 @@ test('PASS23 checks current bytes and exact inverses independently of Git, with 
     if (Object.hasOwn(previous, path)) assert.equal(previousSha256, previous[path].currentSha256, path);
     const bytes = read(path);
     assert.equal(sha(bytes), latest(path, currentSha256), path);
-    const published = Object.hasOwn(audit[nextName], path) ? inverse(path, bytes, currentSha256) : bytes;
+    const published = laterNames.some(link => Object.hasOwn(audit[link], path)) ? inverse(path, bytes, currentSha256) : bytes;
     assert.equal(sha(published), currentSha256, path);
     assert.equal(sha(inverse(path, bytes, previousSha256)), previousSha256, path);
     const forged = Buffer.concat([bytes, Buffer.from('\n')]);
@@ -173,7 +175,11 @@ test('PASS23 includes historical dashboards, crew, campaign walks, music and DLC
   const scripts = JSON.parse(read('package.json')).scripts;
   const command = scripts['test:bibles:continuation:20261214:pass23'];
   assert.ok(command.startsWith('node --test '));
-  assert.equal(scripts['stats:bibles'], 'node scripts/completion-pass23.mjs');
+  const packagePath = 'package.json';
+  const published = inverse(packagePath, read(packagePath), receipts[packagePath].currentSha256);
+  assert.equal(sha(published), receipts[packagePath].currentSha256);
+  assert.equal(JSON.parse(published).scripts['stats:bibles'], 'node scripts/completion-pass23.mjs');
+  assert.equal(scripts['stats:bibles:pass23'], 'node scripts/completion-pass23.mjs');
   assert.equal(scripts['stats:bibles:pass19'], 'node scripts/completion-pass19.mjs');
   assert.equal(scripts['stats:bibles:pass20'], 'node scripts/completion-pass20.mjs');
   assert.equal(scripts['stats:bibles:pass21'], 'node scripts/completion-pass21.mjs');
@@ -300,7 +306,7 @@ test('PASS23 checks the earlier work ledger against the exact published bytes', 
   assert.equal(receipts[path].previousSha256, original);
   const bytes = read(path);
   const earlier = JSON.parse(inverse(path, bytes, original));
-  const current = JSON.parse(bytes);
+  const current = JSON.parse(inverse(path, bytes, receipts[path].currentSha256));
   const [archive, ...history] = current.editionHistory;
   assert.equal(archive.version, '0.10.19');
   assert.equal(archive.publishedCommit, audit.BIBLES_CONTINUATION_PASS23_BASELINE_20261214);
@@ -317,7 +323,7 @@ test('PASS23 admits each new Sea PNG exactly once and preserves every earlier sp
   const published = 'ee6a51b29f33a890e41214745a5e3c653297efdf67d72e9f581d5a1ba4ed1e88';
   const bytes = read(spritePath);
   const old = JSON.parse(inverse(spritePath, bytes, published)).assets;
-  const catalog = JSON.parse(bytes).assets;
+  const catalog = JSON.parse(inverse(spritePath, bytes, receipts[spritePath].currentSha256)).assets;
   const generation = JSON.parse(read('docs/mer-des-chagrins-20261126/GENERATION_0_10_20.json'));
   assert.equal(generation.parentCommit, audit.BIBLES_CONTINUATION_PASS23_BASELINE_20261214);
   assert.equal(generation.canonicalOneToOneCertified, false);
@@ -355,7 +361,7 @@ test('PASS23 admits each new Sea PNG exactly once and preserves every earlier sp
 });
 
 test('PASS23 QA changes preserve each original and reject altered or out-of-order source bytes', () => {
-  const followup = audit[nextName];
+  const followup = audit.BIBLES_PASS23_QA_SUCCESSORS_20261214;
   assert.equal(audit.BIBLES_PASS23_QA_BASELINE_20261214, 'cd885f0a1feaddb8f667b93984dd1eb5f64d9d53');
   const expected = {
     'scripts/i18n-tantalus-xeno-merge-v188.mjs': '52264f6c7caaed7c0f11ef7b6b2ad2fa5a954f0248fa4e46a879a9e73e579cef',

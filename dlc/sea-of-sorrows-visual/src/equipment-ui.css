@@ -107,6 +107,7 @@
 .sos-machine p,.sos-machine h4{margin:6px 0}
 .sos-machine button[aria-pressed=true]{border-color:#efc374;color:#efc374}
 .sos-survey summary{padding:10px 0;cursor:pointer;color:#e1b970}
+.sos-audio-note .sos-equipment-image[data-state="unavailable"]{display:none}
 @media(max-width:610px){.sos-machine{flex-direction:column;align-items:start;gap:6px}.sos-machine-images{flex-wrap:wrap}}
 .sos-field .sos-equipment-image{height:148px;width:98px}
 .sos-field-choices{display:flex;gap:6px;flex-wrap:wrap}
@@ -168,4 +169,35 @@
  #hud #pauseBtn::before{content:"";display:inline-block;width:4px;height:12px;border-inline:3px solid currentColor}
  #touchControls{padding-inline:4px;gap:4px}
  #touchControls button{flex:1 0 auto;min-width:25px;padding-inline:2px}
+}
+
+/* Short landscape windows: reserve the two control strips and the save
+   status first. The canvas takes the space actually left by the objective. */
+@media(orientation:landscape) and (max-height:460px){
+ #viewport{min-height:0}
+ #hud{height:54px;padding:3px 8px;gap:5px}
+ #hud .location>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #hud .location span{margin-bottom:2px;letter-spacing:.5px}
+ #hud .location strong{display:block;max-width:none;font-size:13px}
+ #hud .location #lightingStatus:not([hidden]){margin-top:1px;letter-spacing:.4px}
+ #hud .navbuttons{gap:4px}
+ #hud .navbuttons button{height:30px;padding:0 5px;font-size:11px}
+ #hud #pauseBtn{min-width:30px;font-size:0}
+ #hud #pauseBtn::before{content:"";display:inline-block;width:4px;height:12px;border-inline:3px solid currentColor}
+ #mission{min-height:0;padding:5px 12px}
+ #mission small{margin-bottom:2px}
+ #convoyStatus{flex-wrap:wrap;gap:6px;margin-bottom:3px}
+ #prompt,#operationProgress{margin-top:3px}
+ #signalRail{min-height:24px;padding:3px 12px}
+ #touchControls{padding-block:3px}
+}
+@media(orientation:landscape) and (max-height:460px) and (max-width:800px){
+ #hud .location{min-width:120px}
+ #hud .gauges{gap:7px}
+ #hud .gauges>div{grid-template-columns:auto 36px;gap:4px}
+ #hud .gauges meter{width:36px}
+}
+@media(orientation:landscape) and (max-height:460px) and (min-width:480px) and (pointer:coarse){
+ #touchControls{display:flex;justify-content:center;gap:5px;flex:none;background:#142017}
+ #touchControls button{font-size:11px;min-width:36px;padding:9px 10px}
 }

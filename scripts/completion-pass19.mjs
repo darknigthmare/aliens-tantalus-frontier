@@ -154,6 +154,7 @@ export function completion() {
 // These play checks overlap with the fixed indicators and have their own
 // denominators. Older reports deliberately leave out the entire block.
 export function playChecks(report) {
+  if (report.propVisualCoverage) return [report.propVisualCoverage, report.propReferenceCoverage, report.cadenceCoverage];
   if (report.effectsCoverage && report.humanCoverage) return [report.humanCoverage, report.effectsCoverage, report.hudCoverage].filter(Boolean);
   return [report.campaignWalkCoverage, report.portraitCoverage, report.audioCoverage].filter(Boolean);
 }
@@ -167,7 +168,7 @@ export function dashboard(report) {
   const domains=[...new Set(rows.map(r=>r.domain))];
   const checks = playChecks(report);
   const review = checks.length ? `<section class="review" aria-labelledby="review-title">
-  <h2 id="review-title">Contrôles en jeu</h2>
+  <h2 id="review-title">${report.propVisualCoverage ? 'Détail des accessoires et des effets' : 'Contrôles en jeu'}</h2>
   <div>${checks.map(r=>`<details><summary><span class="small">${esc(r.domain)}</span>
     <b>${esc(r.label)}</b><span class="now">${r.before} → ${r.after} / ${r.total}</span>
     <span class="rate">${pct(r.percent)}</span></summary>

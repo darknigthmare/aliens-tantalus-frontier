@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "version": "0.10.21",
+  "date": "2026-12-14",
+  "parentCommit": "305503edb82039d5a943f4e13918205e30092c62",
+  "newOriginalPngs": 2,
+  "successfulImageCalls": 2,
+  "admittedPngs": 2,
+  "supersededCandidates": [],
+  "refusedNewAssetIds": [],
+  "reusedProjectAssetIds": [],
+  "refusedRequests": [],
+  "generator": "image_gen",
+  "transparentBackground": true,
+  "pixelEditing": false,
+  "canonicalOneToOneCertified": false,
+  "projectSources": [
+    {
+      "path": "dlc/sea-of-sorrows/data/campaign.json",
+      "sha256": "9e6a975031967dc2a18709f24e6cc23523c2418c827c8af6ac09a63e6a0bddf0"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/src/core.js",
+      "sha256": "987dfd21417803619c2dfbe655f9daba090684d88a27ae3f406cf7988fb7001d"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/equipment/armory-rack.png",
+      "sha256": "b0f4f5d7cc10e1c0d221e41e13f77654a137c25a2a39f0772f25b81b0202106a"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/equipment/medkit.png",
+      "sha256": "1d9f947ea9474df00034ff368669ac492c6a203416f1eda5455e68d7065c0b3c"
+    }
+  ],
+  "assets": [
+    {
+      "id": "equipment/armory-rack-stocked",
+      "label": "Étagère de réserve · deux mallettes",
+      "path": "dlc/sea-of-sorrows-visual/sprites/equipment/armory-rack-stocked.png",
+      "sha256": "4deee77c26a313bfacad7222d968b3c5eccd9733f7718261fe5bbfa85e6a98f4",
+      "sizeBytes": 2063401,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Le meuble présente deux mallettes avant le retrait du stock en s09 et s17. L’image du meuble vide reste disponible après collecte.",
+      "adaptation": "Dessin interprété pour le jeu. Apparence canonique non certifiée.",
+      "roomIds": [
+        "s09",
+        "s17"
+      ],
+      "prompt": "Edit this supplied transparent PNG for the same game's inventory scenery. Keep this exact same industrial freestanding metal storage rack, same olive metal and black pads, same frame slots, camera and slight perspective, same aspect ratio and scale, same two feet and outline as the reference. Fill the empty spaces on it with exactly TWO opaque sealed rectangular industrial parcels. One wide case across the TOP row of two support pads and one wide case across the BOTTOM row, each neatly resting on the two pads like one shelf. The two closed shipping cases are pale desaturated warm beige worn polymer, shallow and low horizontal, recessed graphite handles and subtle chipped burnt-orange painted bands, dark rubber edges. Keep the two parcels clearly visible even when the sprite is scaled down small. Show none of the contents; only sealed luggage on this ordinary warehouse shelf, no other equipment. Preserve metallic surface detail, scratches, lighting and shading of the supplied game sprite. Fully isolated as a single whole prop on a real transparent background. No floor, shadow on the ground, lettering, branding, text or people. Keep entire rack in frame from foot to top with small clear transparent margin all around. Square format.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/equipment/armory-rack.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/equipment/armory-rack.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "b0f4f5d7cc10e1c0d221e41e13f77654a137c25a2a39f0772f25b81b0202106a"
+    },
+    {
+      "id": "decor/audio-tranquillizer",
+      "label": "Étui médical · variante audio",
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/audio-tranquillizer.png",
+      "sha256": "73a36f7cbc823685cac8084a7f6ac71e524aeb7ec2764b051801f3292ec137c5",
+      "sizeBytes": 2222796,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Étui médical fermé sur la fiche facultative de la carte en s05. L’extrait audio signale une sédation sans décrire de dispositif. Aucun ajout à la scène du roman.",
+      "adaptation": "Dessin interprété pour le jeu. Apparence canonique non certifiée.",
+      "roomIds": [
+        "s05"
+      ],
+      "prompt": "One cutout illustration of a fictional small sealed medical device inside its compact closed protective carry case. This is a new image from the same world as this project's medkit. Match the reference's hand-crafted worn hard-surface finish, studio lighting and gently elevated three-quarter inventory view, but a very different distinct object. A chunky, small palm-sized oblong ivory enamel clamshell instrument pod with softly rounded corners, petrol blue protective padded border, a worn oxidized steel side clasp, a short loop of the same woven olive canvas as reference, one dark recessed glass inset in the lid displaying a single softly glowing abstract turquoise pulse curve. One subtle amber painted stripe. Closed housing. Absolutely no visible contents or other accessories, no syringe, needle or tools. Clean and immediately readable silhouette at 180px width, muted palette, detailed realistic game asset, modest wear around the edges. Single full object centered and isolated on true transparent background, no cast shadow outside it, no floor, no shadow halo, no lettering, no logos or cross, no hand, no people, no cropping. Landscape 3:2 frame, slight transparent margin around all four edges.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/equipment/medkit.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/equipment/medkit.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "1d9f947ea9474df00034ff368669ac492c6a203416f1eda5455e68d7065c0b3c"
+    }
+  ]
+}
