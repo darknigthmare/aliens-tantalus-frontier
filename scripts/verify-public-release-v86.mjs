@@ -2246,6 +2246,17 @@ const BIBLES_SOURCE_ONLY_PASS19_20261214 = new Set([
   'scripts/verify-mer-voyages-pass19-20261214.mjs',
 ]);
 
+const BIBLES_SOURCE_ONLY_PASS23_20261214 = new Set([
+  'docs/development/BIBLES_CONTINUATION_PASS23_20261214.json',
+  'docs/development/TANTALUS_SUIVI_BIBLES_PASS23_20261214.xlsx',
+  'scripts/verify-bibles-continuation-pass23-20261214.mjs',
+  'scripts/completion-pass23.mjs',
+  'scripts/verify-completion-pass23.mjs',
+  'scripts/verify-mer-effects-pass23-20261214.mjs',
+  'scripts/verify-mer-edition-pass23-20261214.mjs',
+  'scripts/verify-mer-personnel-pass23-20261214.mjs',
+]);
+
 const BIBLES_SOURCE_ONLY_PASS22_20261214 = new Set([
   'docs/development/BIBLES_CONTINUATION_PASS22_20261214.json',
   'docs/development/TANTALUS_SUIVI_BIBLES_PASS22_20261214.xlsx',
@@ -2294,6 +2305,7 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   if (BIBLES_SOURCE_ONLY_PASS18_20261214.has(path)) return !built && !directory;
   if (BIBLES_SOURCE_ONLY_PASS19_20261214.has(path)) return !built && !directory;
   if (BIBLES_SOURCE_ONLY_PASS20_20261214.has(path)) return !built && !directory;
+  if (BIBLES_SOURCE_ONLY_PASS23_20261214.has(path)) return !built && !directory;
   if (BIBLES_SOURCE_ONLY_PASS22_20261214.has(path)) return !built && !directory;
   if (BIBLES_SOURCE_ONLY_PASS21_20261214.has(path)) return !built && !directory;
   if (/^assets\/audio\/music(?:\/|$)/i.test(path)) return directory ? path === 'assets/audio/music' : AUDIO_FILES.has(path);

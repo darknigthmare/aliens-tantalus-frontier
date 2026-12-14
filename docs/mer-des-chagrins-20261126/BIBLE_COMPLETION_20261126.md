@@ -1,6 +1,6 @@
 # La Mer des Chagrins — bible de complétion des huit domaines
 
-**Édition visuelle 0.10.19 du 14 décembre 2026.** Suivez les déplacements de l’adulte, les réactions de la reine et les effets au sol. [Consulter le bilan](#edition-01019).
+**Édition visuelle 0.10.20 du 14 décembre 2026.** Les six effets de terrain ont maintenant trois phases. Le personnel apparaît derrière la vitre de réception. [Voir les changements et les contrôles](#edition-01020).
 
 **Référence : édition visuelle 0.10.2, PR #58, commit `ff6d538b32f9eb8946f2d296df1b790bf479eef9`.** Ce complément recense les définitions et les images réellement présentes à ce checkpoint, puis détaille le travail restant pour personnages, lieux, armes, props, véhicules, vaisseaux, terrain et planètes. Le roman intégral n’a pas été confronté : le recensement de toutes ses omissions et la fidélité globale 1:1 restent ouverts.
 
@@ -23,6 +23,39 @@ La [version structurée](BIBLE_COMPLETION_20261126.json) conserve les placements
 | Fiches de production | 239 | 29 personnages/variantes, 50 lieux, 7 armes, 119 props, 5 véhicules, 5 vaisseaux, 22 terrains et 2 planètes. |
 
 Le manifeste de référence déclare 117 raccordements de monde et quatre images d’interface. Cela ne signifie pas 117 sprites observés dans chaque parcours : Silas, Muller, Dave et Pritchett ont un portrait mais aucun placement `room.cast` dans les 50 salles. Les mesures de rendu restent celles du reçu qui les a réellement observées.
+
+<a id="edition-01020"></a>
+
+## Édition 0.10.20 du 14 décembre 2026
+
+### La réception en salle s38
+
+La vitre sépare le personnel de la cargaison. À l’arrivée et pendant le transfert, le guichet reste vide. Quand l’objectif o17-01 est validé, une employée apparaît derrière la vitre. Sa présence est liée à cette livraison dans la salle s38. Le profil composite « Personnel » garde son identité originale et n’ajoute ni dialogue ni acteur à la distribution de la campagne.
+
+Les **17 profils humains distincts** ont chacun un dessin dédié, contre 16 auparavant. La tenue médicale de Decker ne crée pas une identité supplémentaire. Le nombre de placements statiques humains reste de treize. Les 48 relevés couvrent quatre états de la salle, trois formats d’écran, les deux modes de présentation et les deux réglages de mouvement. Le transfert a également été rejoué dans les deux modes avec une reprise de sauvegarde. Une image volontairement bloquée laisse la vitre visible.
+
+### Six effets en trois phases
+
+Les huit nouveaux dessins complètent quatre images existantes. L’acide et l’arc électrique avaient déjà trois phases dans la version 0.10.19. Le décompte atteint donc **6 effets sur 6**, contre 2 auparavant.
+
+| Effet | Salle de contrôle | Déroulement |
+| --- | --- | --- |
+| Flamme | s33 | La flamme s’allonge puis se dissipe en filets. |
+| Mousse | s37 | La mousse monte, s’étale et retombe en anneau. |
+| Impact | s43 | Le point lumineux grossit puis se disperse en fragments. |
+| Lueur ambrée | s48 | Un éclat bref apparaît, culmine puis se disperse. |
+
+Les essais de Chromium reprennent des sauvegardes et des événements du moteur en modes HYBRID et CLASSIC. Dans chaque cas, ils suivent l’apparition, le maximum, la dissipation et la disparition. Les huit cycles ont fourni 24 captures. Le réglage de mouvement réduit conserve l’image centrale pendant l’effet. Quatre essais ont bloqué la première image pour vérifier le repli. La mousse reste liée au temps simulé. Le brancard peut encore la masquer en partie.
+
+### Commandes sur petit écran
+
+Sur les écrans étroits, le lieu et la navigation occupent deux lignes. La pause prend la forme de deux barres. En salle s38, 127 contrôles de boutons sur 127 réussissent sur onze formats d’écran, contre 118 avant la correction. Chaque mesure vérifie les bords, l’espace du libellé et le pointage au centre. Les mêmes boutons reviennent sur plusieurs formats. La taille du canevas de jeu reste inchangée pour chaque paire.
+
+### Registre et limites
+
+Le [registre de 576 travaux](BIBLE_COMPLETION_20261126.json) compte **525 travaux résolus dans leur périmètre, 14 partiels et 37 ouverts**. La nouvelle figuration porte le volet visuel à 192 sur 199. Les quatre effets portent l’animation à 37 sur 50. La [fiche de production](GENERATION_0_10_20.json) identifie les **neuf nouveaux PNG** et leurs références. Les 263 images précédentes et leurs métadonnées sont préservées, pour un total de **272 PNG distincts**.
+
+Le [relevé de validation](VALIDATION_0_10_20.json) sépare les deux traversées continues du moteur de 50 salles et 33 objectifs des parcours ciblés du navigateur. Les fenêtres des appareils sont simulées dans Chromium. Une comparaison complète du roman, la fidélité visuelle 1:1 et une partie continue dans le navigateur restent à vérifier.
 
 <a id="edition-01019"></a>
 

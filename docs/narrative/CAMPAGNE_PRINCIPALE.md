@@ -5984,3 +5984,15 @@ Le [suivi Excel](../development/TANTALUS_SUIVI_BIBLES_PASS22_20261214.xlsx) et l
 - Dans **Tantalus**, [le parcours de Maksim](../development/AUDIO_PASS22_20261214.json) avec la musique à 45 % valide les douze contrôles, contre onze auparavant. Le passage du hub au briefing conserve le fondu et évite l’annulation du chargement audio observée dans Chromium. Les statuts historiques du classeur V198 sont préservés.
 
 Le tableau filtrable est produit par `npm run --silent stats:bibles -- --html`. Les versions précédentes restent accessibles par `stats:bibles:pass19`, `stats:bibles:pass20` et `stats:bibles:pass21`. Ces essais ciblés ne certifient ni une partie continue des 70 salles d’Earth ni la fidélité artistique 1:1.
+
+### 56.46 La Mer des Chagrins, réception en S38 et effets de terrain du 2026-12-14 — [PARTIEL] PASS23
+
+Dans la salle S38, une employée apparaît derrière la vitre de réception une fois le transfert terminé. Le personnel mentionné dans la description de la salle a désormais une présence visible. Cette figure de décor ne modifie ni les dialogues ni la liste des compagnons. Les 17 profils humains distincts ont chacun une illustration dédiée, contre 16 auparavant.
+
+La mousse se forme puis retombe en anneau. La flamme s’étire et s’éteint en filets. L’éclat se disperse en fragments et la lueur ambrée se dissipe. Ces quatre cycles rejoignent l’acide et les étincelles. Les six effets du registre ont désormais chacun trois phases. Le mode de réduction des mouvements conserve le visuel central.
+
+Les [contrôles en jeu](../mer-des-chagrins-20261126/VALIDATION_0_10_20.json) comprennent aussi la navigation et les commandes tactiles en S38. Le HUD tient sur deux lignes sur les petits écrans. Les 127 mesures de boutons sur onze formats sont conformes, contre 118 avant cette passe.
+
+Le [suivi Excel](../development/TANTALUS_SUIVI_BIBLES_PASS23_20261214.xlsx) et le [bilan](../development/BIBLES_CONTINUATION_PASS23_20261214.json) conservent 29 indicateurs, dont 21 terminés. Les cinq clôtures portent le registre de la Mer à 525 sur 576, dont 192 sur 199 pour les visuels et 37 sur 50 pour les animations. Les 14 travaux partiels et 37 ouverts restent à terminer. Les [neuf illustrations originales](../mer-des-chagrins-20261126/GENERATION_0_10_20.json) sont des adaptations du projet. Leur fidélité artistique 1:1 reste à valider.
+
+Pour afficher les chiffres, utiliser `npm run --silent stats:bibles -- --html`. La comparaison précédente reste disponible via `npm run --silent stats:bibles:pass22 -- --html`.

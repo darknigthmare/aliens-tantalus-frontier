@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { dashboard, metric, seaCoverage } from './completion-pass19.mjs';
-import { compareRows, earthDeployment, lines } from './completion-pass20.mjs';
+import { compareRows, earthDeployment, lines, readReviewedSource } from './completion-pass20.mjs';
 
 const paths = {
   previous: 'docs/development/BIBLES_CONTINUATION_PASS20_20261214.json',
@@ -59,7 +59,9 @@ export function completion() {
   const previous = read(paths.previous), prev = previous.completion;
   const inventory = read(paths.inventory), earth = read(paths.earth);
   const game = campaignDetails(earth, inventory, previous);
-  const sea = seaCoverage(read(paths.sea), '0.10.18');
+  // PASS21 and PASS22 both refer to the reviewed edition 0.10.19.
+  const sea = seaCoverage(readReviewedSource(paths.sea,
+    'c784e066e59ac07804d3bebbcc172847e5ba5422129692e8d9633443a9503835'), '0.10.18');
   const river = read(paths.river), wardrobe = read(paths.outfits).history;
   const measurements = new Map(sea.rows.map(r => [key(r),r]));
   check(wardrobe.complete + wardrobe.incomplete === wardrobe.total, 'Total de tenues incohérent');

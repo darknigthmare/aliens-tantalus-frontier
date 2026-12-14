@@ -154,6 +154,7 @@ export function completion() {
 // These play checks overlap with the fixed indicators and have their own
 // denominators. Older reports deliberately leave out the entire block.
 export function playChecks(report) {
+  if (report.effectsCoverage && report.humanCoverage) return [report.humanCoverage, report.effectsCoverage, report.hudCoverage].filter(Boolean);
   return [report.campaignWalkCoverage, report.portraitCoverage, report.audioCoverage].filter(Boolean);
 }
 
@@ -172,6 +173,8 @@ export function dashboard(report) {
     <span class="rate">${pct(r.percent)}</span></summary>
     <p>${esc(r.scope)}</p><p><code>${esc(r.source)}</code></p></details>`).join('')}</div></section>` : '';
   const finishedFilter = checks.length && !report.summary.progressed;
+  const showAllFilters = checks.length && report.summary.progressed;
+  const filters = showAllFilters ? "['open','plus','done']" : "['open','plus']";
   const campaign = report.campaignDetails && report.campaignCoverage;
   // Earlier releases keep their published HTML. The compact index is outside
   // the 29 rows, so selecting it cannot change the denominator or the counters.
@@ -208,7 +211,7 @@ export function dashboard(report) {
 for(const button of document.querySelectorAll('.priorities button'))button.onclick=()=>{
   get('choice').value=button.dataset.scope;
   get('filter').value=button.dataset.label;
-  for(const id of ['open','plus'])get(id).setAttribute('aria-pressed','false');
+  for(const id of ${filters})get(id).setAttribute('aria-pressed','false');
   show();
   const detail=document.querySelector('#results details:not([hidden])');
   if(detail){detail.open=true;detail.querySelector('summary').focus({preventScroll:true})}
@@ -216,7 +219,7 @@ for(const button of document.querySelectorAll('.priorities button'))button.oncli
 };
 get('reset').onclick=()=>{
   for(const id of ['choice','filter'])get(id).value='';
-  for(const id of ['open','plus'])get(id).setAttribute('aria-pressed','false');
+  for(const id of ${filters})get(id).setAttribute('aria-pressed','false');
   for(const row of document.querySelectorAll('#results details'))row.open=false;
   show();
 };` : '';
@@ -263,7 +266,7 @@ ${styling}${reviewStyle}</style></head><body>
 <main>${review}${progress}<div class="filters">
 <select id="choice" aria-label="Domaine"><option value="">Tous les domaines</option>${domains.map(d=>'<option>'+esc(d)+'</option>').join('')}</select>
 <input type="search" id="filter" placeholder="Rechercher un indicateur" aria-label="Rechercher un indicateur">
-<button id="open" aria-pressed="false">Reste à faire</button><button id="plus" aria-pressed="false">${finishedFilter ? 'Terminés' : 'En progression'}</button>${campaign ? '<button id="reset">Tout afficher</button>' : ''}</div>
+<button id="open" aria-pressed="false">Reste à faire</button><button id="plus" aria-pressed="false">${finishedFilter ? 'Terminés' : 'En progression'}</button>${showAllFilters ? '<button id="done" aria-pressed="false">Terminés</button>' : ''}${campaign ? '<button id="reset">Tout afficher</button>' : ''}</div>
 <output id="visible" aria-live="polite">${rows.length} indicateurs</output>
 <div id="results">${domains.map(domain=>`<section><h2>${esc(domain)}</h2>${rows.filter(r=>r.domain===domain).map(r=>
   `<details data-domain="${esc(domain)}" data-rest="${r.remaining}" data-delta="${r.delta}">
@@ -285,7 +288,7 @@ function show(){
     let size=0;
     for(const d of s.querySelectorAll('details')){
       d.hidden=!!((get('choice').value&&get('choice').value!==d.dataset.domain)||
-        (active('open')&&+d.dataset.rest===0)||(active('plus')&&${finishedFilter ? '+d.dataset.rest>0' : '+d.dataset.delta<=0'})||
+        (active('open')&&+d.dataset.rest===0)||(active('plus')&&${finishedFilter ? '+d.dataset.rest>0' : '+d.dataset.delta<=0'})||${showAllFilters ? "(active('done')&&+d.dataset.rest>0)||" : ''}
         !norm(d.textContent).includes(norm(get('filter').value.trim())));
       if(!d.hidden)size++;
     }
@@ -294,7 +297,7 @@ function show(){
   get('visible').textContent=n+' indicateur'+(n>1?'s':'')+' sur ${rows.length}';
 }
 for(const id of ['choice','filter'])get(id).oninput=show;
-for(const id of ['open','plus'])get(id).onclick=()=>{${finishedFilter ? "get(id==='open'?'plus':'open').setAttribute('aria-pressed','false');" : ''}get(id).setAttribute('aria-pressed',String(!active(id)));show()};
+for(const id of ${filters})get(id).onclick=()=>{${showAllFilters ? "for(const other of "+filters+")if(other!==id)get(other).setAttribute('aria-pressed','false');" : finishedFilter ? "get(id==='open'?'plus':'open').setAttribute('aria-pressed','false');" : ''}get(id).setAttribute('aria-pressed',String(!active(id)));show()};
 ${shortcuts}</script></body></html>`;
 }
 

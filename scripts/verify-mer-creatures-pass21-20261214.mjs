@@ -6,12 +6,14 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import test from 'node:test';
 import vm from 'node:vm';
+import { stripPostPasse12Links20261205 as inverse } from './post-passe12-recovery-20261205.mjs';
 
 const require = createRequire(import.meta.url);
 const { Game } = require('../dlc/sea-of-sorrows/src/core.js');
 const { traverse } = require('../dlc/sea-of-sorrows/qa/tactical.cjs');
 const bytes = path => readFileSync(new URL('../' + path, import.meta.url));
-const digest = path => createHash('sha256').update(bytes(path)).digest('hex');
+const sha = data => createHash('sha256').update(data).digest('hex');
+const digest = path => sha(bytes(path));
 const docs = name => JSON.parse(bytes('docs/mer-des-chagrins-20261126/' + name + '.json'));
 const bible = docs('BIBLE_COMPLETION_20261126');
 const receipt = docs('VALIDATION_0_10_19');
@@ -26,15 +28,19 @@ const project = 'dlc/sea-of-sorrows-visual/';
 const rooms = JSON.parse(bytes('dlc/sea-of-sorrows/data/campaign.json')).rooms;
 const form = kind => kind === 'captureAdult' ? 'adult' : kind;
 test('Mer · nine new PNGs, one byte-preserved reuse and two distinct declined requests', () => {
-  // PASS22 only changes the presentation adapter. The recovery check
-  // reproduces the full PASS21 manifest and renderer from the shipped bytes.
-  const archived = new Map([
-    ['dlc/sea-of-sorrows-visual/RUNTIME_MANIFEST.json', 'd69f32eb9f008c2f0055da4e2288e8715904bcc792e78d145cb7d1a3d6ea07e7'],
-  ]);
-  for (const row of [...receipt.inputs, ...generation.projectSources]) {
-    assert.equal(archived.get(row.path) || digest(row.path), row.sha256, row.path);
+  // Recover the two PASS21 manifests from the reviewed successor chain.
+  // Keep the live assets, renderer and campaign in the behavioural tests.
+  for (const { path, sha256 } of [...receipt.inputs, ...generation.projectSources]) {
+    const current = bytes(path);
+    const published = sha(current) === sha256 ? current : inverse(path, current, sha256);
+    assert.equal(sha(published), sha256, path);
+    if (path === project + 'SPRITE_MANIFEST.json') {
+      const prior = JSON.parse(published).assets;
+      assert.equal(prior.length, 263);
+      for (const row of prior) assert.equal(assets.get(row.id).sha256, row.sha256, row.id);
+    }
   }
-  assert.equal(assets.size, 263);
+  assert.equal(assets.size, manifest.assets.length);
   assert.equal(generation.assets.length, 10);
   assert.equal(generation.successfulImageCalls, 9);
   assert.deepEqual(generation.refusedNewAssetIds, ['creatures/adult', 'creatures/adult-step-2']);
@@ -324,7 +330,7 @@ test('Mer · six cycles Chromium, ancrages et repli des effets au sol', () => {
 });
 
 test('Mer · the historical work register retains all 576 identifiers and reviews', () => {
-  const now = bible.currentWorkLedger;
+  const now = bible.editionHistory.find(e => e.version === '0.10.19').currentWorkLedger;
   const old = bible.editionHistory.find(e => e.version === '0.10.18').currentWorkLedger;
   assert.equal(now.items.length, 576);
   const counts = {};

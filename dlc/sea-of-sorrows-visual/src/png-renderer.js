@@ -286,6 +286,8 @@
     });
   }
   R.human = function (a, t, role) {
+    // The composite behind the S38 window never replaces a cast portrait.
+    if (role === 'worker') return fallback('human', this, arguments);
     const g = this.game, c = this.ctx;
     const portrait = this.canvas.classList?.contains('castPortrait') === true;
     if (!portrait && (a === g.p || a === g.state.companion)) {
@@ -451,10 +453,42 @@
     c.restore();
   }
 
+  // The short effects can expire before an image decodes. Start loading
+  // when the relevant room or inventory becomes available, never on a card.
+  function primeEffect(renderer, id) {
+    load('effects', id);
+    if (!renderer.reduced) {
+      load('effects', id + '-rise');
+      load('effects', id + '-fade');
+    }
+  }
+  function drawEffect(base, frame, draw) {
+    if (frame !== base) {
+      const png = asset('effects', frame);
+      if (png && png.entry.stateSource === 'effects/' + base &&
+          frame === base + '-' + png.entry.phase && draw(png)) return true;
+    }
+    const original = asset('effects', base);
+    return !!original && draw(original);
+  }
+  function flashFrame(renderer, base, event) {
+    if (renderer.reduced) return base;
+    const remaining = event.ttl / event.max;
+    return remaining > .65 ? base + '-rise' : remaining > .36 ? base : base + '-fade';
+  }
+
   const nativeDraw = R.draw;
   R.draw = function (time, dt) {
     this._pngMuzzles = Object.create(null);
     observeField(this);
+    if (this.canvas?.id === 'scene' && this.game.state?.flags?.equipped) {
+      if (this.game.room.enemySpawns?.length) {
+        primeEffect(this, 'impact');
+        primeEffect(this, 'muzzle');
+      }
+      if (this.game.state.inventory?.flame) primeEffect(this, 'flame');
+      if (this.game.state.inventory?.foam) primeEffect(this, 'foam');
+    }
     const result = nativeDraw.call(this, time, dt);
     showLiftTravel(this);
     showShuttle(this);
@@ -473,21 +507,25 @@
         const x = a.x + (attached ? muzzle.x : 25), y = a.y + (attached ? muzzle.y : -61 * this.unit);
         const color = e.weapon === 'flame' ? '#f7c268' : e.weapon === 'foam' ? '#c9d4b0' : '#e8dcb2';
         const id = e.weapon === 'flame' ? 'flame' : ['pistol', 'pulse', 'ally'].includes(e.weapon) ? 'muzzle' : null;
-        const png = id && asset('effects', id);
         // Flame follows the accepted shot's exact endpoint. The foam PNG is a
         // settled mass, so it belongs to an enemy's real foam state below.
         const target = { x: b.x, y: b.y - 62 * this.unit };
-        if (!(id === 'flame' && png && emission(this, png, { x, y }, target, true))) {
+        const drawn = id === 'flame' && drawEffect(id, flashFrame(this, id, e),
+          image => emission(this, image, { x, y }, target, true));
+        if (!drawn) {
           this.line(x, y, target.x, target.y, color, e.weapon === 'flame' ? 13 : e.weapon === 'foam' ? 9 : 1.7);
-          if (!(id === 'muzzle' && png && emission(this, png, { x, y }, target))) {
+          const flash = id === 'muzzle' && drawEffect(id, flashFrame(this, id, e),
+            image => emission(this, image, { x, y }, target));
+          if (!flash) {
             this.ellipse(attached ? x : a.x + 29, y, 13, 6, color);
           }
         }
       } else {
         const a = this.pos(e.x, this.game.mode === 'SIDE' ? .55 : e.z);
         const id = e.type === 'hit' ? 'impact' : e.type === 'spark' ? 'spark' : null;
-        const png = id && asset('effects', id), impact = png && localPoint(png, 'impactAnchor');
-        if (!impact || !atWorld(this, png, { x: a.x - impact.x * this.unit, y: a.y - (60 + impact.y) * this.unit })) {
+        const frame = id === 'impact' ? flashFrame(this, id, e) : id;
+        const contact = { x: a.x, y: a.y - 60 * this.unit };
+        if (!id || !anchoredEffect(this, id, frame, contact, 'impactAnchor')) {
           for (let j = 0; j < 7; j++) {
             const angle = j * .89, radius = (1 - e.ttl / e.max) * 60;
             this.line(a.x, a.y - 60 * this.unit, a.x + Math.cos(angle) * radius, a.y - 60 * this.unit + Math.sin(angle) * radius, '#c2cf82', 2);
@@ -653,6 +691,47 @@
     r.camera = Math.max(0, Math.min(g.room.width - width, bounded));
   }
 
+  // Room 38 already describes personnel behind glass. Reuse the ship window
+  // as a sealed observation bay, on the back wall between the two patients.
+  // Its attendant is scenery, not a speaker or a new campaign actor.
+  function receptionWindow(r) {
+    // Older packs retain the original wall. Request the figure only on delivery.
+    const entry = pack.characters?.worker;
+    if (!valid(entry) || !entry.sceneScope?.includes('s38') || !entry.actionScope?.includes('o17-01')) return;
+    const { game: g, ctx: c, unit: u } = r;
+    const frame = asset('decor', 'viewport');
+    const worker = g.state.flags.specimens_delivered && asset('characters', 'worker');
+    if (!frame || frame.entry.width !== 1536 || frame.entry.height !== 1024) return;
+    const x = 858 - r.camera, y = r.H * .56;
+    if (x + 120 * u < 0 || x - 120 * u > r.W) return;
+    c.save();
+    try {
+      c.translate(x, y); c.scale(u, u);
+      if (!atWorld(r, frame, { x: 0, y: 0 }, .56)) return;
+      // The glass aperture is calibrated against the frame, leaving the
+      // border and seals visible. All coordinates below are local to the aperture.
+      const k = .56 * frame.scale;
+      c.translate((737 - frame.entry.pivot[0]) * k, (497 - frame.entry.pivot[1]) * k);
+      c.beginPath();
+      c.moveTo(-76, -44); c.lineTo(76, -44); c.lineTo(89, -32);
+      c.lineTo(89, 32); c.lineTo(76, 44); c.lineTo(-76, 44);
+      c.lineTo(-89, 32); c.lineTo(-89, -32); c.closePath(); c.clip();
+      const pane = c.createLinearGradient(0, -44, 0, 44);
+      pane.addColorStop(0, '#173840'); pane.addColorStop(.34, '#70958e');
+      pane.addColorStop(.92, '#385454'); pane.addColorStop(.93, '#132729');
+      c.fillStyle = pane; c.fillRect(-90, -44, 180, 88);
+      for (let i = -72; i <= 72; i += 36) r.line(i, -43, i, 38, '#0f303952', 1);
+      r.rect(-60, -39, 120, 3, '#d3fdf2'); r.rect(-89, 14, 178, 4, '#243d42');
+      if (worker) atWorld(r, worker, { x: -3, y: 39 }, .68);
+      r.rect(22, 7, 45, 28, '#152c31'); r.rect(25, 10, 39, 13, '#60958d');
+      r.rect(30, 13, 22, 2, '#c6f3dd'); r.rect(30, 18, 14, 2, '#90bdac');
+      r.rect(13, 32, 75, 4, '#0a252b'); r.rect(13, 32, 75, 1, '#719394');
+      r.line(-48, -44, -80, 44, '#bbf6ed22', 14);
+      r.line(-33, -44, -65, 44, '#bbf6ed22', 4);
+      r.line(70, -44, 38, 44, '#bbf6ed17', 32);
+    } finally { c.restore(); }
+  }
+
   R.backdrop = function (t) {
     frameEncounter(this);
     const { id, kind } = this.game.room;
@@ -698,6 +777,7 @@
         }
       }
     } finally { c.restore(); }
+    if (ok && id === 's38') receptionWindow(this);
     if (ok) this.paintedBackdrop = id;
     else fallback('backdrop', this, arguments);
   };
@@ -770,6 +850,18 @@
     tracks.set(actor, current);
     return current.stride >= 26 ? 1 : 0;
   }
+  // A fresh deposit expands only on the affected actor. Its short onset
+  // is cosmetic. Imported saves keep the actual amount and never replay it.
+  const deposits = new WeakMap();
+  function foamFrame(renderer, actor) {
+    const time = renderer.game.state.stats.time, last = deposits.get(actor);
+    const fresh = actor.foam > (last?.amount || 0) && renderer.effects?.some(
+      f => f.type === 'shot' && f.weapon === 'foam' && f.ttl === f.max);
+    const until = fresh ? time + .34 : last && time >= last.time ? last.until : -1;
+    deposits.set(actor, { time, amount: actor.foam, until });
+    if (renderer.reduced) return 'foam';
+    return time < until ? 'foam-rise' : actor.foam < .18 ? 'foam-fade' : 'foam';
+  }
   R.alien = function (e, t) {
     if (e.hp <= 0 || e.mode === 'captured' || e.mode === 'dead') return;
     const kind = morphology(e.kind), facing = e.facing || 1;
@@ -786,13 +878,12 @@
     if (!body) fallback('alien', this, arguments);
     if (e.foam > .1) {
       const c = this.ctx; c.save(); c.globalAlpha *= root.SoSCore.clamp(e.foam, .2, .85);
-      const foam = asset('effects', 'foam'), ground = foam && localPoint(foam, 'groundAnchor');
-      const drawn = ground && atWorld(this, foam, { x: q.x - ground.x * s, y: q.y - ground.y * s }, s);
+      const drawn = anchoredEffect(this, 'foam', foamFrame(this, e), q, 'groundAnchor', s);
       // The vector alien already includes its restraint. Only a PNG body
       // needs this native fallback when the foam texture is unavailable.
       if (!drawn && body) this.ellipse(q.x, q.y - 13 * s, 30 * s, 13 * s, '#c6cba3');
       c.restore();
-    }
+    } else deposits.delete(e);
   };
   // Keep the local guide behind the party and all hazard warnings. Use
   // only the game pathfinder, with no straight-line fallback through walls.
@@ -831,20 +922,20 @@
     const p = renderer.pos(door.x, g.zFor(door));
     renderer.ellipse(p.x, p.y, 26 * u, 8 * u, ink + '44');
   }
+  function anchoredEffect(renderer, base, frame, q, anchor, size = renderer.unit) {
+    return drawEffect(base, frame, png => {
+      const point = localPoint(png, anchor);
+      return !!point && atWorld(renderer, png, { x: q.x - point.x * size, y: q.y - point.y * size }, size);
+    });
+  }
   // Floor effects share the native simulation clock. Pausing or loading a
   // save never advances the artwork or starts an independent event.
   function floorEffect(renderer, base, frame, q, anchor, alpha) {
-    const draw = png => {
-      const point = png && localPoint(png, anchor);
-      if (!point) return false;
-      const u = renderer.unit;
-      return atWorld(renderer, png, { x: q.x - point.x * u, y: q.y - point.y * u });
-    };
     const c = renderer.ctx;
     c.save();
     try {
       c.globalAlpha *= alpha;
-      if (!draw(asset('effects', frame)) && frame !== base) draw(asset('effects', base));
+      anchoredEffect(renderer, base, frame, q, anchor);
     } finally { c.restore(); }
   }
   function electricFloor(renderer, hazard, status) {

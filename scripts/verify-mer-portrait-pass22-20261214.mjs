@@ -6,9 +6,10 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
+import { stripPostPasse12Links20261205 as inverse } from './post-passe12-recovery-20261205.mjs';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url));
-const digest = path => createHash('sha256').update(read(path)).digest('hex');
+const sha = data => createHash('sha256').update(data).digest('hex');
 const docs = name => JSON.parse(read('docs/mer-des-chagrins-20261126/' + name + '.json'));
 const dlc = 'dlc/sea-of-sorrows-visual/';
 const receipt = docs('PASS22_20261214');
@@ -18,12 +19,23 @@ const saves = ['adult-dead', 'adult-moving', 'queen-alert', 'queen-dead', 'stunn
 
 test('La Mer • les mesures conservent les ressources et les cinq scènes de la passe 21', () => {
   assert.equal(receipt.inputs.length, 9);
-  for (const {path, sha256} of receipt.inputs) assert.equal(digest(path), sha256, path);
-  const manifest = JSON.parse(read(dlc + 'RUNTIME_MANIFEST.json'));
+  // The recorded camera measurements use the PASS22 renderer. Recover its
+  // inputs exactly while the canvas scenarios below exercise today's adapter.
+  const inputs = new Map();
+  for (const {path, sha256} of receipt.inputs) {
+    const current = read(path);
+    const published = sha(current) === sha256 ? current : inverse(path, current, sha256);
+    assert.equal(sha(published), sha256, path);
+    inputs.set(path, published);
+  }
+  assert.equal(inputs.size, receipt.inputs.length);
+  const manifest = JSON.parse(inputs.get(dlc + 'RUNTIME_MANIFEST.json'));
   const adapter = dlc + 'src/png-renderer.js';
   assert.equal(manifest.revision, receipt.edition);
   assert.equal(manifest.files.find(f => f.path === adapter).sha256, after.rendererSha256);
-  assert.equal(digest(adapter), after.rendererSha256);
+  assert.equal(sha(inputs.get(adapter)), after.rendererSha256);
+  const current = JSON.parse(read(dlc + 'RUNTIME_MANIFEST.json'));
+  assert.equal(sha(read(adapter)), current.files.find(file => file.path === adapter).sha256);
   assert.equal(before.rendererSha256, '10ec8666333fe5f30e1ed2fbce5ea62e5de3c98a2c0bede6690ca833aa72e1cb');
   assert.equal(receipt.newPNGs, 0);
   assert.equal(receipt.canonicalOneToOneCertified, false);

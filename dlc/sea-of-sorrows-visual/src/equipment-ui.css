@@ -153,3 +153,19 @@
  .sos-personnel-focus article p{font-size:15px;max-width:66ch}
  .sos-personnel-focus .sos-archive-controls{margin:12px 0 18px}
 }
+
+/* Keep both control strips within the scene width without shrinking the canvas. */
+@media(max-width:420px){
+ #hud{display:grid;grid-template-rows:17px 30px;grid-template-columns:minmax(0,1fr);padding:3px 5px 4px;gap:2px}
+ #hud .location{display:flex;align-items:center;gap:7px}
+ #hud .location>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #hud .location span{margin-bottom:0;letter-spacing:.4px}
+ #hud .location strong{max-width:none;flex-shrink:.5}
+ #hud .location #lightingStatus:not([hidden]){margin:0 0 0 auto;flex-shrink:.5}
+ #hud .navbuttons{gap:4px}
+ #hud .navbuttons button{flex:1 0 auto;min-width:30px;height:30px;padding:0 3px;font-size:11px}
+ #hud #pauseBtn{flex-grow:0;font-size:0}
+ #hud #pauseBtn::before{content:"";display:inline-block;width:4px;height:12px;border-inline:3px solid currentColor}
+ #touchControls{padding-inline:4px;gap:4px}
+ #touchControls button{flex:1 0 auto;min-width:25px;padding-inline:2px}
+}

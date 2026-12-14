@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "title": "La Mer des Chagrins — édition visuelle 0.10.19, créatures et effets de terrain",
+  "title": "La Mer des Chagrins — édition visuelle 0.10.20, effets transitoires",
   "date": "2026-12-14",
   "scope": "Presentation metadata for the immutable Sea of Sorrows 0.10.0 simulation",
   "counts": {
-    "pngFiles": 263,
+    "pngFiles": 272,
     "recoveredOriginalPng": 110,
     "preservedNewPng": 9,
-    "bytes": 521284899,
+    "bytes": 526363864,
     "categories": {
-      "characters": 62,
+      "characters": 63,
       "corpses": 3,
       "creatures": 6,
       "decor": 73,
       "devices": 6,
       "doors": 5,
-      "effects": 10,
+      "effects": 18,
       "equipment": 26,
       "objectives": 5,
       "obstacles": 6,
@@ -27,9 +27,9 @@
       "weapons": 4,
       "backdrop": 22
     },
-    "newContinuationPng": 144,
-    "newThisPassPng": 10,
-    "reusedProjectPng": 1,
+    "newContinuationPng": 153,
+    "newThisPassPng": 9,
+    "reusedProjectPng": 0,
     "generatedThisPassPng": 9
   },
   "coordinateContract": {
@@ -51,14 +51,14 @@
   },
   "coverage": {
     "characterIdentities": 17,
-    "additionalCharacterPoses": 45,
+    "additionalCharacterPoses": 46,
     "decorKinds": 50,
     "obstacleKinds": 6,
     "baseCampaignRooms": 50,
     "baseCampaignObstaclePlacements": 120,
-    "runtimeWorldMappings": 236,
+    "runtimeWorldMappings": 245,
     "interfaceOnlyAssets": 27,
-    "galleryAssets": 263,
+    "galleryAssets": 272,
     "decorSprites": 73,
     "terrainKindsWithPngSurface": 22,
     "planetSprites": 2,
@@ -66,21 +66,23 @@
     "interiorRoomsWithPaintedBackdrop": 20,
     "additionalRoomsWithPaintedBackdrop": 30,
     "roomsWithPaintedBackdrop": 50,
-    "roomsWithPngFloor": 50
+    "roomsWithPngFloor": 50,
+    "illustratedHumanProfiles": 17,
+    "threeFrameEffects": 6
   },
   "canonicalOneToOneCertified": false,
   "completeAnimationCycles": false,
   "imageBytesModified": false,
   "sourceCodeReconstructed": true,
   "validation": {
-    "version": "0.10.19",
-    "stage": "scoped-creature-and-environment-browser-verification",
-    "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_19.json",
+    "version": "0.10.20",
+    "stage": "scoped-transient-effects-browser-verification",
+    "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_20.json",
     "canonicalOneToOneCertified": false,
     "fullNovelCompared": false
   },
   "remainingWork": [
-    "Historical refusals are retained in the original receipts. This edition uses a byte-for-byte adult reference from Fleuve de la douleur, with its provenance recorded separately. Refused images are not counted.",
+    "Historical refusals remain recorded in their original receipts. The prior adult pose from Fleuve de la douleur retains its separate reuse provenance.",
     "Four unarmed Decker poses, two armed Decker contacts and four armed Manning poses are coarse presentation states, not complete anatomical walk, firing, reload or interaction cycles.",
     "Global 1:1 fidelity is not certified: complete novel comparison, exact faces, geography, ship exteriors and undocumented dimensions remain open in the bible.",
     "Completed console and isolation images follow optional-device flags only; the screen indicators do not certify a mechanically animated valve or a canonical industrial design.",
@@ -91,7 +93,7 @@
     "The s39 viewport depicts LV-178. The travel log shows Earth after the crossing to Chicago. Both views are interpretations.",
     "Stocked lockers depict generic packages. The mine cage, medical props and orbital globe retain the scoped limitations documented in edition 0.10.4.",
     "Support-hand anatomy, grip occlusion and continuous timing across poses still require dedicated art refinement.",
-    "263 PNGs (236 world mappings, 27 interface illustrations). Complete creature animation, a continuous browser campaign and a full comparison with the novel remain open."
+    "272 PNGs (245 world mappings, 27 interface illustrations). Complete creature animation, a continuous browser campaign and a full comparison with the novel remain open."
   ],
   "assets": [
     {
@@ -20386,6 +20388,762 @@
         "gallery",
         "world-renderer"
       ]
+    },
+    {
+      "id": "effects/foam-rise",
+      "path": "dlc/sea-of-sorrows-visual/sprites/effects/foam-rise.png",
+      "sizeBytes": 391512,
+      "sha256": "0b3fd0331d6e806a218a0385499ac25c5398f2909290750477b36eb629481f10",
+      "gitBlobSha": "4bf1941ce072e6b2854f4032d6ad5dec84bb0622",
+      "width": 1774,
+      "height": 887,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        39,
+        30,
+        1752,
+        863
+      ],
+      "visibleBoundsAlpha8": [
+        439,
+        330,
+        1321,
+        588
+      ],
+      "transparentPixelCount": 1410767,
+      "visiblePixelCountAlpha8": 157223,
+      "pixelCount": 1573538,
+      "metadata": {
+        "src": "sprites/effects/foam-rise.png",
+        "width": 1774,
+        "height": 887,
+        "crop": [
+          437,
+          328,
+          886,
+          262
+        ],
+        "pivot": [
+          880.0,
+          588
+        ],
+        "worldHeight": 19,
+        "facing": "none",
+        "label": "Mousse · expansion",
+        "phase": "rise",
+        "stateSource": "effects/foam",
+        "groundAnchor": [
+          880.0,
+          588
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Contact de la mousse avec le sol.",
+        "manualSourcePixelAnchors": {
+          "groundAnchor": [
+            880.0,
+            588
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Image de début de l’effet temporaire. Affichage lié à la durée de l’événement natif, sans restriction à une salle."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/effects/foam-rise.png",
+        "gitBlobSha": "4bf1941ce072e6b2854f4032d6ad5dec84bb0622",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_20.json",
+        "promptId": "effects/foam-rise",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/effects/foam.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/effects/foam.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "effects/foam-fade",
+      "path": "dlc/sea-of-sorrows-visual/sprites/effects/foam-fade.png",
+      "sizeBytes": 813405,
+      "sha256": "27bf14c5c94049e3864b1377ba10cd5c113b565a81ffd7672cd93d32da69df3c",
+      "gitBlobSha": "12db68c08fcb62dd72686c5403f9c43204764c62",
+      "width": 1774,
+      "height": 887,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        57,
+        9,
+        1728,
+        869
+      ],
+      "visibleBoundsAlpha8": [
+        70,
+        338,
+        1703,
+        672
+      ],
+      "transparentPixelCount": 1223771,
+      "visiblePixelCountAlpha8": 308200,
+      "pixelCount": 1573538,
+      "metadata": {
+        "src": "sprites/effects/foam-fade.png",
+        "width": 1774,
+        "height": 887,
+        "crop": [
+          68,
+          336,
+          1637,
+          338
+        ],
+        "pivot": [
+          886.5,
+          672
+        ],
+        "worldHeight": 15,
+        "facing": "none",
+        "label": "Mousse · effondrement",
+        "phase": "fade",
+        "stateSource": "effects/foam",
+        "groundAnchor": [
+          886.5,
+          672
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Contact de la mousse avec le sol.",
+        "manualSourcePixelAnchors": {
+          "groundAnchor": [
+            886.5,
+            672
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Image de fin de l’effet temporaire. Affichage lié à la durée de l’événement natif, sans restriction à une salle."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/effects/foam-fade.png",
+        "gitBlobSha": "12db68c08fcb62dd72686c5403f9c43204764c62",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_20.json",
+        "promptId": "effects/foam-fade",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/effects/foam.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/effects/foam.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "effects/flame-rise",
+      "path": "dlc/sea-of-sorrows-visual/sprites/effects/flame-rise.png",
+      "sizeBytes": 171219,
+      "sha256": "ba39e1541334738ff0eb5d1152178d40fd08dabf1c495f4bffd0350ae26cea77",
+      "gitBlobSha": "29cb53baaef9b9b3027500e44b89273363e6c492",
+      "width": 2172,
+      "height": 724,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        488,
+        54,
+        1925,
+        668
+      ],
+      "visibleBoundsAlpha8": [
+        504,
+        287,
+        1211,
+        465
+      ],
+      "transparentPixelCount": 1511260,
+      "visiblePixelCountAlpha8": 56855,
+      "pixelCount": 1572528,
+      "metadata": {
+        "src": "sprites/effects/flame-rise.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          502,
+          285,
+          711,
+          182
+        ],
+        "pivot": [
+          504,
+          398
+        ],
+        "worldHeight": 23,
+        "facing": "right",
+        "label": "Flamme · apparition",
+        "phase": "rise",
+        "stateSource": "effects/flame",
+        "emissionAnchor": [
+          504,
+          398
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Origine de la traînée, côté gauche du dessin.",
+        "manualSourcePixelAnchors": {
+          "emissionAnchor": [
+            504,
+            398
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Image de début de l’effet temporaire. Affichage lié à la durée de l’événement natif, sans restriction à une salle."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/effects/flame-rise.png",
+        "gitBlobSha": "29cb53baaef9b9b3027500e44b89273363e6c492",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_20.json",
+        "promptId": "effects/flame-rise",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/effects/flame.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/effects/flame.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "effects/flame-fade",
+      "path": "dlc/sea-of-sorrows-visual/sprites/effects/flame-fade.png",
+      "sizeBytes": 222719,
+      "sha256": "a82ba41e9009e83d2378d73ed7ea41fd0d5738572689bf611129794f81dfecfa",
+      "gitBlobSha": "fc7bca1f70f81e49e63ea775c8d0ca48937aca80",
+      "width": 2172,
+      "height": 724,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        53,
+        83,
+        2059,
+        693
+      ],
+      "visibleBoundsAlpha8": [
+        206,
+        265,
+        1958,
+        455
+      ],
+      "transparentPixelCount": 1497151,
+      "visiblePixelCountAlpha8": 49698,
+      "pixelCount": 1572528,
+      "metadata": {
+        "src": "sprites/effects/flame-fade.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          204,
+          263,
+          1756,
+          194
+        ],
+        "pivot": [
+          206,
+          399
+        ],
+        "worldHeight": 14,
+        "facing": "right",
+        "label": "Flamme · extinction",
+        "phase": "fade",
+        "stateSource": "effects/flame",
+        "emissionAnchor": [
+          206,
+          399
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Origine de la traînée, côté gauche du dessin.",
+        "manualSourcePixelAnchors": {
+          "emissionAnchor": [
+            206,
+            399
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Image de fin de l’effet temporaire. Affichage lié à la durée de l’événement natif, sans restriction à une salle."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/effects/flame-fade.png",
+        "gitBlobSha": "fc7bca1f70f81e49e63ea775c8d0ca48937aca80",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_20.json",
+        "promptId": "effects/flame-fade",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/effects/flame.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/effects/flame.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "effects/impact-rise",
+      "path": "dlc/sea-of-sorrows-visual/sprites/effects/impact-rise.png",
+      "sizeBytes": 714191,
+      "sha256": "faaadcac9ba1654bae2803eff6ed40e71a7d4b1027f2ee4d875ad3dfcb8d48d3",
+      "gitBlobSha": "094313944c7fa5f560cd4c885c8aaab36f0b1605",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        47,
+        17,
+        1506,
+        988
+      ],
+      "visibleBoundsAlpha8": [
+        626,
+        365,
+        900,
+        646
+      ],
+      "transparentPixelCount": 1493122,
+      "visiblePixelCountAlpha8": 56746,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/effects/impact-rise.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          624,
+          363,
+          278,
+          285
+        ],
+        "pivot": [
+          763,
+          508
+        ],
+        "worldHeight": 19,
+        "facing": "none",
+        "label": "Impact · éclat",
+        "phase": "rise",
+        "stateSource": "effects/impact",
+        "impactAnchor": [
+          763,
+          508
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Centre du foyer lumineux.",
+        "manualSourcePixelAnchors": {
+          "impactAnchor": [
+            763,
+            508
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Image de début de l’effet temporaire. Affichage lié à la durée de l’événement natif, sans restriction à une salle."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/effects/impact-rise.png",
+        "gitBlobSha": "094313944c7fa5f560cd4c885c8aaab36f0b1605",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_20.json",
+        "promptId": "effects/impact-rise",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/effects/impact.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/effects/impact.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "effects/impact-fade",
+      "path": "dlc/sea-of-sorrows-visual/sprites/effects/impact-fade.png",
+      "sizeBytes": 782587,
+      "sha256": "05b31eb15c00f3e036e8d10cf92c51c24830458f83ec3901d570422b3b114d68",
+      "gitBlobSha": "22ee1103a015da00751ca055578233b4ec41d3d9",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        39,
+        22,
+        1216,
+        880
+      ],
+      "visibleBoundsAlpha8": [
+        390,
+        216,
+        1152,
+        739
+      ],
+      "transparentPixelCount": 1558189,
+      "visiblePixelCountAlpha8": 6842,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/effects/impact-fade.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          388,
+          214,
+          766,
+          527
+        ],
+        "pivot": [
+          762,
+          519
+        ],
+        "worldHeight": 43,
+        "facing": "none",
+        "label": "Impact · dispersion",
+        "phase": "fade",
+        "stateSource": "effects/impact",
+        "impactAnchor": [
+          762,
+          519
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Centre du foyer lumineux.",
+        "manualSourcePixelAnchors": {
+          "impactAnchor": [
+            762,
+            519
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Image de fin de l’effet temporaire. Affichage lié à la durée de l’événement natif, sans restriction à une salle."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/effects/impact-fade.png",
+        "gitBlobSha": "22ee1103a015da00751ca055578233b4ec41d3d9",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_20.json",
+        "promptId": "effects/impact-fade",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/effects/impact.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/effects/impact.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "effects/muzzle-rise",
+      "path": "dlc/sea-of-sorrows-visual/sprites/effects/muzzle-rise.png",
+      "sizeBytes": 92245,
+      "sha256": "a1ac91f6158dc75865783ee18b794a62e738f8297d710a9e920ecbc04ba3abc0",
+      "gitBlobSha": "9ed46a7bbeb4f2d6ce0016cd4955ea91cee9fcef",
+      "width": 2172,
+      "height": 724,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        851,
+        300,
+        1281,
+        506
+      ],
+      "visibleBoundsAlpha8": [
+        853,
+        303,
+        1239,
+        406
+      ],
+      "transparentPixelCount": 1553606,
+      "visiblePixelCountAlpha8": 17019,
+      "pixelCount": 1572528,
+      "metadata": {
+        "src": "sprites/effects/muzzle-rise.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          851,
+          301,
+          390,
+          107
+        ],
+        "pivot": [
+          853,
+          362
+        ],
+        "worldHeight": 11,
+        "facing": "right",
+        "label": "Lueur ambrée · apparition",
+        "phase": "rise",
+        "stateSource": "effects/muzzle",
+        "emissionAnchor": [
+          853,
+          362
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Point de départ de la lueur ambrée.",
+        "manualSourcePixelAnchors": {
+          "emissionAnchor": [
+            853,
+            362
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Image de début de l’effet temporaire. Affichage lié à la durée de l’événement natif, sans restriction à une salle."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/effects/muzzle-rise.png",
+        "gitBlobSha": "9ed46a7bbeb4f2d6ce0016cd4955ea91cee9fcef",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_20.json",
+        "promptId": "effects/muzzle-rise",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/effects/muzzle.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/effects/muzzle.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "effects/muzzle-fade",
+      "path": "dlc/sea-of-sorrows-visual/sprites/effects/muzzle-fade.png",
+      "sizeBytes": 188718,
+      "sha256": "26b43f59480b0b37da777e1b7ba003ab142a15aec2298eb3f86a6182bc61851d",
+      "gitBlobSha": "a6660858de4aaf67f64df4a840eac146940b77e7",
+      "width": 2172,
+      "height": 724,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1655,
+        684
+      ],
+      "visibleBoundsAlpha8": [
+        840,
+        242,
+        1646,
+        503
+      ],
+      "transparentPixelCount": 1508665,
+      "visiblePixelCountAlpha8": 49476,
+      "pixelCount": 1572528,
+      "metadata": {
+        "src": "sprites/effects/muzzle-fade.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          838,
+          240,
+          810,
+          265
+        ],
+        "pivot": [
+          840,
+          372
+        ],
+        "worldHeight": 15,
+        "facing": "right",
+        "label": "Lueur ambrée · dispersion",
+        "phase": "fade",
+        "stateSource": "effects/muzzle",
+        "emissionAnchor": [
+          840,
+          372
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Point de départ de la lueur ambrée.",
+        "manualSourcePixelAnchors": {
+          "emissionAnchor": [
+            840,
+            372
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Image de fin de l’effet temporaire. Affichage lié à la durée de l’événement natif, sans restriction à une salle."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/effects/muzzle-fade.png",
+        "gitBlobSha": "a6660858de4aaf67f64df4a840eac146940b77e7",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_20.json",
+        "promptId": "effects/muzzle-fade",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/effects/muzzle.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/effects/muzzle.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "characters/worker",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/worker.png",
+      "sizeBytes": 1702369,
+      "sha256": "6ede7ce167833e57b0567fd17b6724c6e01c966a74f533aa106e82f19d76cc2e",
+      "gitBlobSha": "839ab6c66b1fee9991640bd79f5a0a74c2012d62",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        13,
+        1000,
+        1536
+      ],
+      "visibleBoundsAlpha8": [
+        281,
+        15,
+        717,
+        1525
+      ],
+      "transparentPixelCount": 1131512,
+      "visiblePixelCountAlpha8": 420916,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/characters/worker.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          279,
+          13,
+          440,
+          1514
+        ],
+        "pivot": [
+          498,
+          1525
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Personnel · réception cryogénique (figuration originale)",
+        "sceneScope": [
+          "s38"
+        ],
+        "actionScope": [
+          "o17-01"
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Milieu des appuis au sol.",
+        "manualSourcePixelAnchors": {
+          "pivot": [
+            498,
+            1525
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Figuration collective à la réception de la cargaison en s38. Présence de décor dans la zone vitrée, sans ajout au nombre des acteurs de campagne."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/worker.png",
+        "gitBlobSha": "839ab6c66b1fee9991640bd79f5a0a74c2012d62",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_20.json",
+        "promptId": "characters/worker",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/characters/badejo.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/badejo.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
     }
   ],
   "referenceSources": [
@@ -20723,6 +21481,18 @@
     "version": "0.10.18",
     "stage": "scoped-incident-log-browser-verification",
     "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_18.json",
+    "canonicalOneToOneCertified": false,
+    "fullNovelCompared": false
+  },
+  "priorEdition0_10_19Integrity": {
+    "uniquePng": 263,
+    "completeAssetRowsSha256": "d3c063fd83acdd23e6233bd4ec36835efced7765b022ef92e3b5e88864e9b326",
+    "sourceBytesAndCompleteMetadataPreserved": true
+  },
+  "priorEdition0_10_19Validation": {
+    "version": "0.10.19",
+    "stage": "scoped-creature-and-environment-browser-verification",
+    "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_19.json",
     "canonicalOneToOneCertified": false,
     "fullNovelCompared": false
   }

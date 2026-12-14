@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 
 export const MER_VISUAL_ROOT_20261126 = 'dlc/sea-of-sorrows-visual';
 export const MER_VISUAL_MANIFEST_20261126 = MER_VISUAL_ROOT_20261126 + '/RUNTIME_MANIFEST.json';
-export const MER_VISUAL_MANIFEST_SHA256_20261126 = 'ef18367fccfc5c8e1c6eaa1194cbfae8bd3542b0d5b37ddb47d206ecb59a8d32';
+export const MER_VISUAL_MANIFEST_SHA256_20261126 = 'd7bed2311cf8a27fd0041b5a8fbafb7015ec560e846be078369c1cc4541ba5b2';
 export const MER_VISUAL_SOURCE_FILES_20261126 = Object.freeze([
   'scripts/mer-des-chagrins-visual-admission-20261126.mjs',
   'scripts/verify-mer-des-chagrins-visual-admission-20261126.mjs',
@@ -17,6 +17,8 @@ export const MER_VISUAL_SOURCE_FILES_20261126 = Object.freeze([
   'scripts/verify-mer-equipment-ui-20261126.mjs',
   'scripts/qa-mer-visual-canvas-20261126.mjs',
   'scripts/qa-mer-portrait-pass22-20261214.py',
+  'scripts/qa-mer-effects-pass23-20261214.py',
+  'scripts/qa-mer-personnel-pass23-20261214.py',
   'docs/mer-des-chagrins-20261126/PASS22_20261214.json',
   'docs/mer-des-chagrins-20261126/INTEGRATION.md',
   'docs/mer-des-chagrins-20261126/VALIDATION.json',
@@ -57,6 +59,8 @@ export const MER_VISUAL_SOURCE_FILES_20261126 = Object.freeze([
   'docs/mer-des-chagrins-20261126/VALIDATION_0_10_18.json',
   'docs/mer-des-chagrins-20261126/GENERATION_0_10_19.json',
   'docs/mer-des-chagrins-20261126/VALIDATION_0_10_19.json',
+  'docs/mer-des-chagrins-20261126/GENERATION_0_10_20.json',
+  'docs/mer-des-chagrins-20261126/VALIDATION_0_10_20.json',
   ...['s01', 's14', 's26', 's33', 's34', 's50', 'locomotion', 'details'].map(id => 'docs/mer-des-chagrins-20261126/canvas/' + id + '.png'),
   ...['s01', 's03', 's14', 's26', 's33', 's34', 's50', 'locomotion', 'details', 'medical-queen', 'poses-weapons'].map(id => 'docs/mer-des-chagrins-20261126/canvas-0.10.3/' + id + '.png'),
   ...['s01', 's03', 's14', 's26', 's33', 's34', 's39', 's50', 'locomotion', 'details', 'medical-queen', 'poses-weapons', 'states-and-world'].map(id => 'docs/mer-des-chagrins-20261126/canvas-0.10.4/' + id + '.png'),

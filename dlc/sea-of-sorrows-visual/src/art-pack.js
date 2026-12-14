@@ -5,7 +5,7 @@
 root.SoSArtPack = {
   "version": 1,
   "coordinateSpace": "source-image-pixels",
-  "spriteCount": 263,
+  "spriteCount": 272,
   "assets": {
     "characters": {
       "adams": {
@@ -1635,6 +1635,30 @@ root.SoSArtPack = {
         "archivePhase": 2,
         "archiveGate": "beacon_lit",
         "archiveOnly": true
+      },
+      "worker": {
+        "src": "sprites/characters/worker.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          279,
+          13,
+          440,
+          1514
+        ],
+        "pivot": [
+          498,
+          1525
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Personnel · réception cryogénique (figuration originale)",
+        "sceneScope": [
+          "s38"
+        ],
+        "actionScope": [
+          "o17-01"
+        ]
       }
     },
     "corpses": {
@@ -4109,6 +4133,198 @@ root.SoSArtPack = {
         "impactAnchor": [
           880,
           431
+        ]
+      },
+      "foam-rise": {
+        "src": "sprites/effects/foam-rise.png",
+        "width": 1774,
+        "height": 887,
+        "crop": [
+          437,
+          328,
+          886,
+          262
+        ],
+        "pivot": [
+          880.0,
+          588
+        ],
+        "worldHeight": 19,
+        "facing": "none",
+        "label": "Mousse · expansion",
+        "phase": "rise",
+        "stateSource": "effects/foam",
+        "groundAnchor": [
+          880.0,
+          588
+        ]
+      },
+      "foam-fade": {
+        "src": "sprites/effects/foam-fade.png",
+        "width": 1774,
+        "height": 887,
+        "crop": [
+          68,
+          336,
+          1637,
+          338
+        ],
+        "pivot": [
+          886.5,
+          672
+        ],
+        "worldHeight": 15,
+        "facing": "none",
+        "label": "Mousse · effondrement",
+        "phase": "fade",
+        "stateSource": "effects/foam",
+        "groundAnchor": [
+          886.5,
+          672
+        ]
+      },
+      "flame-rise": {
+        "src": "sprites/effects/flame-rise.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          502,
+          285,
+          711,
+          182
+        ],
+        "pivot": [
+          504,
+          398
+        ],
+        "worldHeight": 23,
+        "facing": "right",
+        "label": "Flamme · apparition",
+        "phase": "rise",
+        "stateSource": "effects/flame",
+        "emissionAnchor": [
+          504,
+          398
+        ]
+      },
+      "flame-fade": {
+        "src": "sprites/effects/flame-fade.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          204,
+          263,
+          1756,
+          194
+        ],
+        "pivot": [
+          206,
+          399
+        ],
+        "worldHeight": 14,
+        "facing": "right",
+        "label": "Flamme · extinction",
+        "phase": "fade",
+        "stateSource": "effects/flame",
+        "emissionAnchor": [
+          206,
+          399
+        ]
+      },
+      "impact-rise": {
+        "src": "sprites/effects/impact-rise.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          624,
+          363,
+          278,
+          285
+        ],
+        "pivot": [
+          763,
+          508
+        ],
+        "worldHeight": 19,
+        "facing": "none",
+        "label": "Impact · éclat",
+        "phase": "rise",
+        "stateSource": "effects/impact",
+        "impactAnchor": [
+          763,
+          508
+        ]
+      },
+      "impact-fade": {
+        "src": "sprites/effects/impact-fade.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          388,
+          214,
+          766,
+          527
+        ],
+        "pivot": [
+          762,
+          519
+        ],
+        "worldHeight": 43,
+        "facing": "none",
+        "label": "Impact · dispersion",
+        "phase": "fade",
+        "stateSource": "effects/impact",
+        "impactAnchor": [
+          762,
+          519
+        ]
+      },
+      "muzzle-rise": {
+        "src": "sprites/effects/muzzle-rise.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          851,
+          301,
+          390,
+          107
+        ],
+        "pivot": [
+          853,
+          362
+        ],
+        "worldHeight": 11,
+        "facing": "right",
+        "label": "Lueur ambrée · apparition",
+        "phase": "rise",
+        "stateSource": "effects/muzzle",
+        "emissionAnchor": [
+          853,
+          362
+        ]
+      },
+      "muzzle-fade": {
+        "src": "sprites/effects/muzzle-fade.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          838,
+          240,
+          810,
+          265
+        ],
+        "pivot": [
+          840,
+          372
+        ],
+        "worldHeight": 15,
+        "facing": "right",
+        "label": "Lueur ambrée · dispersion",
+        "phase": "fade",
+        "stateSource": "effects/muzzle",
+        "emissionAnchor": [
+          840,
+          372
         ]
       }
     },

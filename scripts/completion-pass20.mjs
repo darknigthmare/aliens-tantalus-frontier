@@ -33,12 +33,16 @@ const originals = new Map([
 export function readPublishedPass20(path) {
   const origin = originals.get(path);
   if (!origin) throw new Error('Source PASS20 inconnue · '+path);
+  return readReviewedSource(path, origin);
+}
+
+export function readReviewedSource(path, origin) {
   const live = readFileSync(new URL('../'+path, import.meta.url));
   const sha = bytes => createHash('sha256').update(bytes).digest('hex');
   const tail = reviewedPostPasse12Tail20261205(path, origin);
   if (sha(live) !== tail) throw new Error('Source non vérifiée · '+path);
   const source = tail === origin ? live : stripPostPasse12Links20261205(path, live, origin);
-  if (sha(source) !== origin) throw new Error('Source PASS20 introuvable · '+path);
+  if (sha(source) !== origin) throw new Error('Source publiée introuvable · '+path);
   return JSON.parse(source.toString('utf8'));
 }
 const read = readPublishedPass20;
