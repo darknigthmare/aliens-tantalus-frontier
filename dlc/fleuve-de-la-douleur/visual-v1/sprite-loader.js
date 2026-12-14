@@ -21,7 +21,8 @@
 })(globalThis, function () {
   'use strict';
   const categories = {
-    person: new Set(['idle', 'crouch', 'stowed', 'walk1', 'walk2', 'walk3', 'walk4', 'sneak1', 'sneak2', 'sneak3', 'sneak4']),
+    person: new Set(['idle', 'crouch', 'stowed', 'walk1', 'walk2', 'walk3', 'walk4', 'sneak1', 'sneak2', 'sneak3', 'sneak4',
+      'run1', 'run2', 'run3', 'run4']),
     creature: new Set(['idle']),
     weapon: new Set(['inventory']),
     prop: new Set(['static']),
@@ -184,6 +185,10 @@
         ? asset.facing === 1 || asset.facing === -1 : asset.facing === 0,
       'facing must be 1/-1 for actors, 0 for objects and inventory.');
       requireValue(finite(asset.height) && asset.height > 0 && asset.height <= 2048, 'invalid display height.');
+      if (Object.hasOwn(asset, 'groundClearance'))
+        requireValue(['run1', 'run3'].includes(asset.pose) && finite(asset.groundClearance)
+          && asset.groundClearance > 0 && asset.groundClearance <= asset.height * .25,
+        'ground clearance is reserved for the two airborne sprint poses.');
       const b = asset.bounds, a = asset.anchor;
       requireValue(record(b) && ['x', 'y', 'w', 'h'].every(key => Number.isInteger(b[key]))
         && b.x >= 0 && b.y >= 0 && b.w > 0 && b.h > 0, 'invalid alpha bounds.');
@@ -204,12 +209,12 @@
         'inventory items must target a native life item or equipment control.');
       requireValue(asset.category !== 'weapon' || ['pulse', 'flame'].includes(asset.weapon),
         'inventory weapon selector must be pulse or flame.');
-      const sneak = asset.pose.startsWith('sneak');
-      if (sneak || asset.pose.startsWith('walk')) {
-        const actors = sneak ? ['anne', 'newt'] : ['anne', 'newt', 'brackett', 'paris'];
+      const gait = asset.pose.slice(0, -1);
+      if (['sneak', 'walk', 'run'].includes(gait)) {
+        const actors = gait === 'walk' ? ['anne', 'newt', 'brackett', 'paris'] : ['anne', 'newt'];
         requireValue(asset.targetIds.length === 1 && actors.includes(asset.targetIds[0])
           && asset.weapon === 'none' && asset.facing === 1, 'walk frames must be right-facing individual unarmed poses.');
-        walkers.add([asset.targetIds[0], asset.state, sneak ? 'sneak' : 'walk'].join('|'));
+        walkers.add([asset.targetIds[0], asset.state, gait].join('|'));
       }
       if (Object.hasOwn(asset, 'accessory'))
         requireValue(asset.category === 'person' && asset.pose === 'idle' && asset.weapon === 'none'
@@ -328,7 +333,7 @@
     const cycles = new Map();
     for (const entry of entries) {
       const { pose, targetIds } = entry.asset;
-      if (!pose.startsWith('walk') && !pose.startsWith('sneak')) continue;
+      if (!['sneak', 'walk', 'run'].includes(pose.slice(0, -1))) continue;
       const key = [targetIds[0], entry.asset.state, pose.slice(0, -1)].join('|');
       if (!cycles.has(key)) cycles.set(key, []);
       cycles.get(key)[Number(pose.slice(-1)) - 1] = entry;
@@ -339,8 +344,8 @@
       propLayouts, decorativeMounts,
       settled: Promise.all(jobs).then(() => entries),
       subscribe(listener) { listeners.add(listener); return () => listeners.delete(listener); },
-      walking(id, phase, state = 'normal', crouch = false) {
-        const frames = cycles.get([id, state, crouch ? 'sneak' : 'walk'].join('|'));
+      walking(id, phase, state = 'normal', crouch = false, sprint = false) {
+        const frames = cycles.get([id, state, crouch ? 'sneak' : sprint ? 'run' : 'walk'].join('|'));
         if (!frames || !Number.isFinite(phase) || phase < 0 || frames.some(e => e.status !== 'ready')) return null;
         // The simulation integrates walk in radians as distance / 18.
         return frames[Math.floor(phase * frames.length / (2 * Math.PI)) % frames.length];
@@ -359,15 +364,28 @@
       moving(renderer, key, body) {
         let states = observations.get(renderer);
         if (!states) { states = new Map(); observations.set(renderer, states); }
-        const room = renderer.fidelitySim && renderer.fidelitySim.s && renderer.fidelitySim.s.room;
-        const sample = { x: body.x, z: body.z, walk: body.walk || 0, room };
+        const state = renderer.fidelitySim?.s;
+        const sample = { x: body.x, z: body.z, walk: body.walk || 0, stamina: body.stamina,
+          room: state?.room, chapter: state?.chapter, elapsed: state?.elapsed };
         const previous = states.get(key);
-        const changed = previous && previous.room === room
+        const local = previous && previous.room === sample.room && previous.chapter === sample.chapter;
+        const changed = local
           ? Math.abs(sample.x - previous.x) > 0.0001 || Math.abs(sample.z - previous.z) > 0.000001
             || Math.abs(sample.walk - previous.walk) > 0.0001
           : Math.abs(sample.walk) > 0.0001;
+        // core.js advances walk by speed * dt / 18 only on a successful
+        // step. Check both pace and stamina, so walking after a sprint,
+        // merely holding Shift at a wall, and spending stamina while
+        // walking do not masquerade as running. No input hooks or save data.
+        const baseSpeed = state?.character === 'newt' ? 200 : 250;
+        sample.sprinting = Boolean(local && !body.crouch && sample.elapsed > previous.elapsed
+          && sample.stamina < previous.stamina && (sample.x !== previous.x || sample.z !== previous.z)
+          && (sample.walk - previous.walk) * 18 > baseSpeed * 1.2 * (sample.elapsed - previous.elapsed));
         states.set(key, sample);
         return Boolean(changed);
+      },
+      sprinting(renderer, key) {
+        return observations.get(renderer)?.get(key)?.sprinting === true;
       },
       draw(context, entry, placement) {
         if (!entry || entry.status !== 'ready') return false;
@@ -376,7 +394,9 @@
         const mirrored = asset.facing && placement.facing && asset.facing !== placement.facing ? -1 : 1;
         context.save();
         try {
-          context.translate(placement.x, placement.y);
+          // Lift the entire airborne pose. The shadow and the simulation's
+          // contact point stay on the ground throughout the stride.
+          context.translate(placement.x, placement.y - (asset.groundClearance || 0) * placement.scale);
           context.scale(placement.scale * mirrored, placement.scale);
           // Draw the complete PNG. Bounds are alpha bounds for scale calibration,
           // never a spritesheet source rectangle.

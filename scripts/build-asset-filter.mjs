@@ -42,11 +42,13 @@ import { publicPlayerEnsemblesPathAdmissionPass11 } from './public-player-ensemb
 import { publicPlayerEnsemblesPathAdmissionPass13 } from './public-player-ensembles-pass13.mjs';
 import { publicPlayerEnsemblesPathAdmissionPass14 } from './public-player-ensembles-pass14.mjs';
 import { publicPlayerEnsemblesPathAdmissionPass15 } from './public-player-ensembles-pass15.mjs';
+import { publicPlayerEnsemblesPathAdmissionPass18 } from './public-player-ensembles-pass18.mjs';
 import { publicCovenantCyclesPathAdmissionPass13 } from './public-covenant-cycles-pass13.mjs';
 import { publicCovenantFaunaPathAdmissionPass14 } from './public-covenant-fauna-pass14.mjs';
 import { publicCovenantCrewPathAdmissionPass15 } from './public-covenant-crew-pass15.mjs';
 import { publicCampaignArtPathAdmissionPass16, CAMPAIGN_ART_FOLDERS_PASS16 } from './public-campaign-art-pass16.mjs';
 import { publicCampaignArtPathAdmissionPass17, CAMPAIGN_ART_FOLDERS_PASS17 } from './public-campaign-art-pass17.mjs';
+import { publicCampaignArtPathAdmissionPass18, CAMPAIGN_ART_FOLDERS_PASS18 } from './public-campaign-art-pass18.mjs';
 import { publicStoryDossierArtPathAdmissionV188 } from './public-story-dossier-art-v188.mjs';
 import { publicStoryDossierArtPathAdmissionV189 } from './public-story-dossier-art-v189.mjs';
 import { relative } from 'node:path';
@@ -415,7 +417,9 @@ export function createBuildAssetFilter(projectRoot, {
     const playerEnsemblesPass14 = publicPlayerEnsemblesPathAdmissionPass14(sourcePath, { directory: sourcePath === 'assets/story/ensembles-pass14', built: true });
     if (playerEnsemblesPass14 !== null) return playerEnsemblesPass14;
     const playerEnsemblesPass15 = publicPlayerEnsemblesPathAdmissionPass15(sourcePath, { directory: sourcePath === 'assets/story/ensembles-pass15', built: true });
+    const playerEnsemblesPass18 = publicPlayerEnsemblesPathAdmissionPass18(sourcePath, { directory: sourcePath === 'assets/story/ensembles-pass18', built: true });
     if (playerEnsemblesPass15 !== null) return playerEnsemblesPass15;
+    if (playerEnsemblesPass18 !== null) return playerEnsemblesPass18;
     const covenantCyclesPass13 = publicCovenantCyclesPathAdmissionPass13(sourcePath, { directory: sourcePath === 'assets/story/covenant-pass13', built: true });
     if (covenantCyclesPass13 !== null) return covenantCyclesPass13;
     const covenantFaunaPass14 = publicCovenantFaunaPathAdmissionPass14(sourcePath, { directory: sourcePath === 'assets/story/covenant-pass14', built: true });
@@ -426,6 +430,8 @@ export function createBuildAssetFilter(projectRoot, {
     if (campaignArtPass16 !== null) return campaignArtPass16;
     const campaignArtPass17 = publicCampaignArtPathAdmissionPass17(sourcePath, { directory: CAMPAIGN_ART_FOLDERS_PASS17.includes(sourcePath) });
     if (campaignArtPass17 !== null) return campaignArtPass17;
+    const campaignArtPass18 = publicCampaignArtPathAdmissionPass18(sourcePath, { directory: CAMPAIGN_ART_FOLDERS_PASS18.includes(sourcePath) });
+    if (campaignArtPass18 !== null) return campaignArtPass18;
     if (/^src\/route-depot-crossing-pass11/i.test(sourcePath)) return sourcePath === 'src/route-depot-crossing-pass11.js';
     if (/^src\/music-score-pass12/i.test(sourcePath)) return sourcePath === 'src/music-score-pass12.js';
     if (/^src\/fronts(?:-ui)?-pass13/i.test(sourcePath)) return sourcePath === 'src/fronts-pass13.js' || sourcePath === 'src/fronts-ui-pass13.js';
@@ -434,6 +440,8 @@ export function createBuildAssetFilter(projectRoot, {
     if (/^src\/nacre-pursuit(?:-ui)?-pass15/i.test(sourcePath)) return sourcePath === 'src/nacre-pursuit-pass15.js' || sourcePath === 'src/nacre-pursuit-ui-pass15.js';
     if (/^src\/nacre-depths(?:-ui)?-pass16/i.test(sourcePath)) return sourcePath === 'src/nacre-depths-pass16.js' || sourcePath === 'src/nacre-depths-ui-pass16.js';
     if (/^src\/nacre-wrecks(?:-ui)?-pass17/i.test(sourcePath)) return sourcePath === 'src/nacre-wrecks-pass17.js' || sourcePath === 'src/nacre-wrecks-ui-pass17.js';
+    if (/^src\/nacre-lighthouse(?:-ui)?-pass18/i.test(sourcePath)) return sourcePath === 'src/nacre-lighthouse-pass18.js' || sourcePath === 'src/nacre-lighthouse-ui-pass18.js';
+    if (/^src\/squad-crew-profiles-pass18/i.test(sourcePath)) return sourcePath === 'src/squad-crew-profiles-pass18.js';
     const voyageCanopyAdmissionV191 = publicVoyageCanopyPathAdmissionV191(sourcePath, { directory: sourcePath === 'assets/story/voyage-v191' });
     if (voyageCanopyAdmissionV191 !== null) return voyageCanopyAdmissionV191;
     const voyageArtAdmissionV190 = publicVoyageArtPathAdmissionV190(sourcePath, { directory: sourcePath === 'assets/story/voyage-v190' });

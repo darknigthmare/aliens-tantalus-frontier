@@ -1,6 +1,6 @@
 /* Presentation-only additions to the original equipment screen. Native
  * buttons, inventory, input, persistence and the campaign shell stay owners
- * of all actions. This module only reads their current state. */
+ * of all actions. Explicit user actions delegate to native controls and commands. */
 (function (root) {
   'use strict';
   if (!root.SoSRenderer || !root.SoSArtPack || root.SoSEquipmentArt) return;
@@ -272,6 +272,111 @@
     section.append(card);
   }
 
+  const fieldChoices = new WeakMap();
+  function fieldPanel(game, kit, filter) {
+    const grid = kit.closest('.loadoutGrid');
+    if (!grid || !game.state.flags.equipped || content.querySelector('.sos-field')) return;
+    const panel = element('section', 'sos-machine sos-field');
+    const portrait = element('div', 'sos-field-pose');
+    const controls = element('div');
+    const title = element('h4', '', 'Gestes de terrain');
+    const choices = element('div', 'sos-field-choices');
+    const summary = element('p');
+    summary.setAttribute('aria-live', 'polite');
+    const confirm = element('button', 'sos-field-confirm');
+    controls.append(title, choices, summary, confirm);
+    panel.append(portrait, controls);
+    const state = game.state, p = game.p;
+    const number = n => n.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+    function select(item) {
+      if (game.state !== state) return;
+      fieldChoices.set(state, item);
+      for (const button of choices.children) button.setAttribute('aria-pressed', String(button.dataset.field === item));
+      portrait.replaceChildren();
+      illustrate(portrait, 'characters', 'decker-' + item);
+      const kitSelected = item === 'medkit';
+      const native = kitSelected ? kit : filter;
+      if (item === 'tracker') {
+        const available = !!state.inventory.tracker;
+        summary.textContent = available ? (p.trackerOn ? 'Lecture active · passer en veille' : 'En veille · reprendre la lecture') : 'Détecteur non disponible.';
+        confirm.textContent = p.trackerOn ? 'Éteindre le détecteur' : 'Allumer le détecteur';
+        confirm.disabled = !available || state.failed;
+      } else {
+        const value = kitSelected ? p.hp : p.filter;
+        const stock = kitSelected ? p.medkits : p.filters;
+        const after = kitSelected ? Math.min(100, value + 45) : 100;
+        confirm.disabled = native.disabled || state.failed;
+        confirm.textContent = kitSelected ? 'Utiliser une trousse' : 'Remplacer la cartouche';
+        summary.textContent = (kitSelected ? 'Santé ' : 'Filtration ') + number(value) +
+          (confirm.disabled ? ' · ' + (stock ? (kitSelected ? 'Santé complète' : 'Filtre neuf') : 'Réserve vide') :
+            ' → ' + number(after) + ' · Réserve ' + stock + ' → ' + (stock - 1));
+      }
+      confirm.onclick = () => {
+        if (confirm.disabled || !panel.isConnected || game.state !== state) return;
+        if (item === 'tracker') {
+          game.toggleTracker();
+          select(item);
+        } else native.click();
+        decorate(game);
+        content.querySelector('.sos-field [aria-pressed=true]')?.focus({ preventScroll: true });
+      };
+    }
+    for (const [key, label] of [['medkit', 'Soins'], ['filter', 'Masque'], ['tracker', 'Détecteur']]) {
+      const button = element('button', '', label);
+      button.dataset.field = key;
+      button.onclick = () => select(key);
+      choices.append(button);
+    }
+    select(fieldChoices.get(state) || (!kit.disabled ? 'medkit' : !filter.disabled ? 'filter' : state.inventory.tracker ? 'tracker' : 'medkit'));
+    grid.before(panel);
+  }
+
+  function compareBreaths(patient, kind, record) {
+    if (pack.parasites?.[kind + '-inhale']?.hostPatient !== patient.id) return;
+    const box = element('details', 'sos-breath');
+    const summary = element('summary', '', 'Comparer les deux phases');
+    box.append(summary);
+    box.addEventListener('toggle', () => {
+      if (!box.open || box.querySelector('button')) return;
+      const preview = element('div');
+      const button = element('button');
+      const caption = element('small');
+      caption.setAttribute('aria-live', 'polite');
+      function show(inhaling) {
+        preview.replaceChildren();
+        illustrate(preview, 'parasites', kind + (inhaling ? '-inhale' : ''));
+        caption.textContent = patient.name + ' · ' + (inhaling ? 'Inspiration' : 'Repos');
+        button.textContent = inhaling ? 'Voir le repos' : 'Voir l’inspiration';
+        button.onclick = () => show(!inhaling);
+      }
+      show(false);
+      box.append(preview, caption, button);
+    });
+    record.append(box);
+  }
+
+  function audioNotes(game, section) {
+    for (const [key, title, story] of [
+      ['crawler', 'Véhicule de relevé', 'Le véhicule s’arrête. Les portes s’ouvrent et deux personnes en descendent. Les chenilles et les deux sièges visibles sont une interprétation graphique.'],
+      ['hood', 'Cagoule', 'Une cagoule masque la vue de Decker pendant le transfert. La toile sombre et ses coutures sont un choix graphique.'],
+      ['chair', 'Fauteuil de l’infirmerie', 'Decker est assis et maintenu par des sangles. La forme du siège et la couleur du revêtement sont propres à cette illustration.'],
+    ]) {
+      const id = 'audio-' + key, entry = pack.decor?.[id];
+      if (!entry?.mapNoteOnly || !entry.sceneScope.includes(game.room.id)) continue;
+      const note = element('details', 'sos-survey sos-audio-note');
+      note.dataset.audio = key;
+      note.append(element('summary', '', 'Variante audio · ' + title));
+      note.addEventListener('toggle', () => {
+        if (!note.open || note.querySelector('article')) return;
+        const body = element('article', 'sos-machine');
+        illustrate(body, 'decor', id);
+        body.append(element('p', '', story + ' Source distincte du roman · adaptation audio de Dirk Maggs.'));
+        note.append(body);
+      });
+      section.append(note);
+    }
+  }
+
   function hazardCards(game, section) {
     for (const h of game.room.hazards || []) {
       const { phase, remaining } = game.hazardStatus(h);
@@ -384,6 +489,7 @@
       stack.append(layer);
       record.append(title, portrait, stack, element('small', '', 'Parasite toujours attaché · ' + (kind === 'royal' ? 'forme royale' : 'forme commune')));
       care(game, patient, record);
+      compareBreaths(patient, kind, record);
       records.append(record);
     }
     group.after(records);
@@ -535,6 +641,7 @@
     previewRoute(game, picker, destinations);
     shortcuts(game, picker, destinations);
     machineCards(game, section);
+    audioNotes(game, section);
     hazardCards(game, section);
     showContacts(game, section);
     crossingLog(game, section);
@@ -583,6 +690,7 @@
     if (!values) return;
     const kit = doc.getElementById('useKit'), filter = doc.getElementById('useFilter');
     if (kit && filter && content.contains(kit) && content.contains(filter)) {
+      fieldPanel(game, kit, filter);
       illustrate(kit.closest('.loadout')?.querySelector('.itemGlyph'), 'equipment', 'medkit', true);
       const respirator = filter.closest('.loadout');
       illustrate(respirator?.querySelector('.itemGlyph'), 'equipment', 'filter', true);

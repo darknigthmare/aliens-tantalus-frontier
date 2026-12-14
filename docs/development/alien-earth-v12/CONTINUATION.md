@@ -1,5 +1,22 @@
 # Reprise technique et validation — Alien: Earth V12
 
+## Continuation PASS18 — 14 décembre 2026
+
+Le paquet public contient 185 fichiers, dont 31 modules JavaScript et 152 PNG. Les dix planches ajoutent 17 284 614 octets. Les images occupent au total 302 595 836 octets. La révision de sauvegarde reste la même.
+
+`alien-earth-gestures-pass18.js` recense les quatre conversations avec un interlocuteur physique. La tâche doit correspondre au chapitre, au rôle, à la salle et à l’interaction la plus proche. Le rendu suit le côté d’approche du joueur. Le temps de simulation règle le geste dans la salle. Le portrait du dialogue suit une horloge visuelle pendant que le terrain est en pause. Le réglage de réduction des mouvements conserve les poses fixes. Si une planche échoue, le portrait fixe reste disponible et le choix de réponse reste actif.
+
+Pour Wendy, le moteur impose déjà la marche basse en R51. La position et le temps de simulation permettent d’écarter les changements de salle et les sauts de position. Le pas tient compte de la profondeur et progresse sur quatre poses par tranche de 72 unités de jeu. Les suivis de pose restent dans le moteur de rendu. La commande tactile **C** active la même action que le clavier.
+
+Le [relevé PASS18](PASS18_20261214.json) documente les essais sur le module source. Depuis la racine du dépôt, lancer le serveur dans un terminal séparé. Les deux pilotes acceptent aussi une URL pointant vers le module distribué. Pour la recette hôte, utiliser `--expected-raster-count 152`.
+
+```sh
+python -m http.server 8773 --bind 127.0.0.1 --directory modules/alien-earth/v12
+python -B scripts/qa-earth-gestures-pass18-20261214.py http://127.0.0.1:8773 /tmp/earth-gestures
+python -B scripts/qa-earth-strides-pass17-20261214.py http://127.0.0.1:8773 /tmp/earth-strides
+node --test --test-concurrency=1 modules/alien-earth/v12/tests/*.test.mjs
+```
+
 ## Continuation PASS17 — 14 décembre 2026
 
 Le dossier source contient 338 fichiers. Le paquet public en admet 174, dont 30 modules JavaScript, 142 PNG, le HTML et la feuille de style. Les quatre planches de Wendy ajoutent 7 915 092 octets aux images, pour un total de 285 311 222 octets.

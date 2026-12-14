@@ -177,7 +177,7 @@ def verify(url, out):
             field = page.locator("#studySheet")
             assert page.locator("[data-stride]").get_attribute("data-stride") == "wendy"
             options = field.locator("option").evaluate_all("opts=>opts.slice(1).map(o=>[o.value,o.text])")
-            assert [o[0] for o in options] == SHEETS
+            assert [o[0] for o in options] == SHEETS + ["wendy-crouch-left", "wendy-crouch-right"]
             assert options[0][1] == ("Walk left" if lang == "en" else "Marche vers la gauche")
             for sheet, label in options:
                 field.select_option(sheet)

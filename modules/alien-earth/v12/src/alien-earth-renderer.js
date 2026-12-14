@@ -1,3 +1,4 @@
+import { earthCrouchMotionV18, earthGreetingV18 } from './alien-earth-gestures-pass18.js';
 import { earthStrideMotionV17 } from './alien-earth-strides-pass17.js';
 import { earthCycleMotionV13 } from './alien-earth-cycles-pass13.js';
 import { drawEarthArchiveTerminalV12 } from './alien-earth-records-pass12.js';
@@ -99,7 +100,7 @@ export function drawEarthGuideFallbackV12(c,kind){
  drawCreature(c,x,y,{kind,mode:'patrol',facing:kind==='eye_host'?-1:1},0,scale);
 }
 export class EarthRenderer{
- constructor(canvas){this.canvas=canvas;this.c=canvas.getContext('2d',{alpha:false});canvas.width=1280;canvas.height=720;this.camera=0;this.lastRoom=null;this.strides=new WeakMap();this.time=0;this.reduced=false;this.flashlight=false;}
+ constructor(canvas){this.canvas=canvas;this.c=canvas.getContext('2d',{alpha:false});canvas.width=1280;canvas.height=720;this.camera=0;this.lastRoom=null;this.strides=new WeakMap();this.performers=new WeakMap();this.time=0;this.reduced=false;this.flashlight=false;}
  resetCamera(engine){this.camera=clamp(engine.player.x-400,0,engine.room.width-1280);}
  foot(z){return 411+z*1.08;}
  proceduralScenery(engine){
@@ -274,7 +275,10 @@ export class EarthRenderer{
   const c=this.c,r=engine.room,t=r.task,x=t.x-this.camera,y=this.foot(t.z),done=engine.state.completed.includes(t.id),active=near(engine.player,t),p=PALETTES[r.kit];
   if(x<-130||x>1380)return;
   if(t.kind==='talk'&&t.speaker!=='Wendy'){
-   const role=EARTH_DATA.speakerRoles[t.speaker]||'civil';drawHuman(c,x,y,role,{scale:.94,time:this.time,facing:-1,chapter:engine.state.chapter,nativeRoomId:r.id,nativeTaskId:t.id});
+   const role=EARTH_DATA.speakerRoles[t.speaker]||'civil';
+   const greeting=earthGreetingV18(this.performers,engine,role,this.reduced);
+   drawHuman(c,x,y,role,{scale:.94,time:this.time,facing:greeting?.facing??-1,gesture:greeting?.frame,
+    chapter:engine.state.chapter,nativeRoomId:r.id,nativeTaskId:t.id});
   }else if(t.kind==='rescue'){
    this.prop({x:t.x-52,z:t.z,w:95,d:18,h:73,type:'console'},engine);
    if(t.reward?.survivor&&!engine.state.survivors[t.reward.survivor])drawHuman(c,x-55,y,'civil',{scale:.9,time:0,crouching:true});
@@ -288,7 +292,7 @@ export class EarthRenderer{
  }
  draw(engine,dt=0){
   const c=this.c;this.time+=this.reduced?0:Math.min(dt,.05);
-  if(this.lastRoom!==engine.room.id){this.lastRoom=engine.room.id;this.strides=new WeakMap();this.resetCamera(engine);}
+  if(this.lastRoom!==engine.room.id){this.lastRoom=engine.room.id;this.strides=new WeakMap();this.performers=new WeakMap();this.resetCamera(engine);}
   const target=clamp(engine.player.x-490,0,engine.room.width-1280);this.camera+= (target-this.camera)*Math.min(1,dt*7.5||1);
   this.backdrop(engine);drawServiceWiringV4(this,engine);drawFloorV3(this,engine);const r=engine.room,p=engine.player,palette=PALETTES[r.kit];
   if(engine.state.presentation==='CLASSIC'&&r.mode!=='SIDE'){
@@ -327,7 +331,10 @@ export class EarthRenderer{
   if(engine.state.escort)queue.push({z:engine.escortActor.z,draw:()=>drawHuman(c,engine.escortActor.x-this.camera,this.foot(engine.escortActor.z),'joe',{time:this.time,moving:engine.moving,crouching:!!r.duct,lowPassage:!!r.duct,scale:.86+engine.escortActor.z*.00105,facing:p.facing})});
   queue.push({z:p.z+.1,draw:()=>{
    c.save();if(engine.hidden)c.globalAlpha=.22;else if(engine.iframe>0&&engine.iframe<.9)c.globalAlpha=.7+Math.sin(this.time*33)*.2;
-   drawHuman(c,p.x-this.camera,this.foot(p.z),engine.character.id,{stride:earthStrideMotionV17(this.strides,engine,this.reduced),time:this.time,scale:.86+p.z*.00105,moving:engine.moving,acting:isEarthRasterActionActiveV12(engine),crouching:engine.crouching,lowPassage:!!r.duct,carrying:!!engine.carrying,facing:p.facing,chapter:engine.state.chapter,weapon:engine.weaponId,cutterIntact:engine.gear?.cutterIntact,initial:!engine.state.completed.includes('AE-01')});drawCarriedV4(this,engine);c.restore();
+   drawHuman(c,p.x-this.camera,this.foot(p.z),engine.character.id,{
+    stride:earthStrideMotionV17(this.strides,engine,this.reduced),
+    lowStep:earthCrouchMotionV18(this.performers,engine,this.reduced),
+    time:this.time,scale:.86+p.z*.00105,moving:engine.moving,acting:isEarthRasterActionActiveV12(engine),crouching:engine.crouching,lowPassage:!!r.duct,carrying:!!engine.carrying,facing:p.facing,chapter:engine.state.chapter,weapon:engine.weaponId,cutterIntact:engine.gear?.cutterIntact,initial:!engine.state.completed.includes('AE-01')});drawCarriedV4(this,engine);c.restore();
   }});
   for(const d of engine.localSensors())queue.push({z:d.z+.08,draw:()=>drawSensorV6(this,engine,d)});
   if(engine.localSecurity)queue.push({z:engine.localSecurity.sensor.z+.04,draw:()=>drawSecurityDeviceV9(this,engine)});

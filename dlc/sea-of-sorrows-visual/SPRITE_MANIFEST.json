@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "title": "La Mer des Chagrins — édition visuelle 0.10.15, manœuvres industrielles et balise audio",
+  "title": "La Mer des Chagrins — édition visuelle 0.10.16, gestes de terrain et transport sanitaire",
   "date": "2026-12-14",
   "scope": "Presentation metadata for the immutable Sea of Sorrows 0.10.0 simulation",
   "counts": {
-    "pngFiles": 226,
+    "pngFiles": 236,
     "recoveredOriginalPng": 110,
     "preservedNewPng": 9,
-    "bytes": 454673666,
+    "bytes": 474694300,
     "categories": {
-      "characters": 47,
+      "characters": 52,
       "corpses": 1,
       "creatures": 2,
-      "decor": 63,
+      "decor": 66,
       "devices": 6,
       "doors": 5,
       "effects": 6,
@@ -20,15 +20,15 @@
       "objectives": 5,
       "obstacles": 6,
       "organic": 1,
-      "parasites": 2,
+      "parasites": 4,
       "planets": 2,
       "stretchers": 6,
       "terrain": 22,
       "weapons": 4,
       "backdrop": 22
     },
-    "newContinuationPng": 107,
-    "newThisPassPng": 8
+    "newContinuationPng": 117,
+    "newThisPassPng": 10
   },
   "coordinateContract": {
     "unit": "source-image-pixels",
@@ -49,15 +49,15 @@
   },
   "coverage": {
     "characterIdentities": 17,
-    "additionalCharacterPoses": 30,
+    "additionalCharacterPoses": 35,
     "decorKinds": 50,
     "obstacleKinds": 6,
     "baseCampaignRooms": 50,
     "baseCampaignObstaclePlacements": 120,
-    "runtimeWorldMappings": 217,
-    "interfaceOnlyAssets": 9,
-    "galleryAssets": 226,
-    "decorSprites": 63,
+    "runtimeWorldMappings": 224,
+    "interfaceOnlyAssets": 12,
+    "galleryAssets": 236,
+    "decorSprites": 66,
     "terrainKindsWithPngSurface": 22,
     "planetSprites": 2,
     "backdropKinds": 22,
@@ -71,9 +71,9 @@
   "imageBytesModified": false,
   "sourceCodeReconstructed": true,
   "validation": {
-    "version": "0.10.15",
-    "stage": "scoped-machine-and-audio-note-browser-verification",
-    "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_15.json",
+    "version": "0.10.16",
+    "stage": "scoped-field-gestures-browser-verification",
+    "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_16.json",
     "canonicalOneToOneCertified": false,
     "fullNovelCompared": false
   },
@@ -89,7 +89,7 @@
     "The s39 viewport depicts LV-178. The travel log shows Earth after the crossing to Chicago. Both views are interpretations.",
     "Stocked lockers depict generic packages. The mine cage, medical props and orbital globe retain the scoped limitations documented in edition 0.10.4.",
     "Support-hand anatomy, grip occlusion and continuous timing across poses still require dedicated art refinement.",
-    "226 PNGs (217 world mappings, nine interface illustrations). Machine motion uses native saved work. Survey flag offered only in an optional audio adaptation note. Complete movement cycles, a continuous browser campaign and a full novel comparison remain open."
+    "236 PNGs (224 world mappings, twelve interface illustrations). Field gestures, the medical arrival and breathing are visual adaptations. The full novel, continuous browser campaign and complete action cycles remain open."
   ],
   "assets": [
     {
@@ -17076,6 +17076,984 @@
         "gallery",
         "map"
       ]
+    },
+    {
+      "id": "characters/decker-medkit",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker-medkit.png",
+      "sizeBytes": 1733605,
+      "sha256": "0a711ffab0ddf5ad18994791b27e7537daee713ee056fdcfc408fff29aafc9e6",
+      "gitBlobSha": "63d880a62ead8a0b41180b91c86406915dffb4c3",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        33,
+        7,
+        1016,
+        1524
+      ],
+      "visibleBoundsAlpha8": [
+        277,
+        13,
+        742,
+        1522
+      ],
+      "transparentPixelCount": 1126585,
+      "visiblePixelCountAlpha8": 427767,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/characters/decker-medkit.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          275,
+          11,
+          469,
+          1513
+        ],
+        "pivot": [
+          478,
+          1522
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Decker · Utiliser la trousse",
+        "sceneScope": [
+          "s09",
+          "s10",
+          "s11",
+          "s12",
+          "s13",
+          "s14",
+          "s15",
+          "s16",
+          "s17",
+          "s18",
+          "s19",
+          "s20",
+          "s21",
+          "s22",
+          "s23",
+          "s24",
+          "s25",
+          "s26",
+          "s27",
+          "s28",
+          "s29",
+          "s30",
+          "s31",
+          "s32",
+          "s33",
+          "s34",
+          "s35",
+          "s36",
+          "s37",
+          "s38",
+          "s39",
+          "s40",
+          "s41",
+          "s42",
+          "s43",
+          "s44",
+          "s45",
+          "s46",
+          "s47",
+          "s48",
+          "s49",
+          "s50"
+        ],
+        "weaponHidden": true,
+        "lampAnchor": [
+          568,
+          324
+        ],
+        "roleScope": [
+          "decker"
+        ],
+        "fieldItem": "medkit",
+        "heldProp": "equipment/medkit"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Ground line between both soles. Lamp aligned on the jacket.",
+        "manualSourcePixelAnchors": {
+          "lampAnchor": [
+            568,
+            324
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Accepted use of medkit. Figure holds the field item."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker-medkit.png",
+        "gitBlobSha": "63d880a62ead8a0b41180b91c86406915dffb4c3",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_16.json",
+        "promptId": "characters/decker-medkit",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/characters/decker.png",
+          "dlc/sea-of-sorrows-visual/sprites/equipment/medkit.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer",
+        "inventory"
+      ]
+    },
+    {
+      "id": "characters/decker-filter",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker-filter.png",
+      "sizeBytes": 1701523,
+      "sha256": "acd0d0e0db8bf142fad8018bc4e7f654e3f4ee1b44cca7c4ae37d52defa82858",
+      "gitBlobSha": "bebde1cd1ac4b2aef655251341731d43738c992d",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        17,
+        1010,
+        1536
+      ],
+      "visibleBoundsAlpha8": [
+        283,
+        19,
+        739,
+        1522
+      ],
+      "transparentPixelCount": 1128894,
+      "visiblePixelCountAlpha8": 428198,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/characters/decker-filter.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          281,
+          17,
+          460,
+          1507
+        ],
+        "pivot": [
+          478,
+          1522
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Decker · Ajuster le masque",
+        "sceneScope": [
+          "s09",
+          "s10",
+          "s11",
+          "s12",
+          "s13",
+          "s14",
+          "s15",
+          "s16",
+          "s17",
+          "s18",
+          "s19",
+          "s20",
+          "s21",
+          "s22",
+          "s23",
+          "s24",
+          "s25",
+          "s26",
+          "s27",
+          "s28",
+          "s29",
+          "s30",
+          "s31",
+          "s32",
+          "s33",
+          "s34",
+          "s35",
+          "s36",
+          "s37",
+          "s38",
+          "s39",
+          "s40",
+          "s41",
+          "s42",
+          "s43",
+          "s44",
+          "s45",
+          "s46",
+          "s47",
+          "s48",
+          "s49",
+          "s50"
+        ],
+        "weaponHidden": true,
+        "lampAnchor": [
+          587,
+          340
+        ],
+        "roleScope": [
+          "decker"
+        ],
+        "fieldItem": "filter",
+        "heldProp": "equipment/filter"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Ground line between both soles. Lamp aligned on the jacket.",
+        "manualSourcePixelAnchors": {
+          "lampAnchor": [
+            587,
+            340
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Accepted use of filter. Figure holds the field item."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker-filter.png",
+        "gitBlobSha": "bebde1cd1ac4b2aef655251341731d43738c992d",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_16.json",
+        "promptId": "characters/decker-filter",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/characters/decker.png",
+          "dlc/sea-of-sorrows-visual/sprites/equipment/filter.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer",
+        "inventory"
+      ]
+    },
+    {
+      "id": "characters/decker-tracker",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker-tracker.png",
+      "sizeBytes": 1756578,
+      "sha256": "1ea3d172f4fce9409ea464d80dae3e2e519cb572eaccc96e6a683e47d753a0fb",
+      "gitBlobSha": "a9821d9f702bc352cbab9f95fae2f81e885699d4",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        18,
+        1006,
+        1536
+      ],
+      "visibleBoundsAlpha8": [
+        272,
+        19,
+        843,
+        1523
+      ],
+      "transparentPixelCount": 1105194,
+      "visiblePixelCountAlpha8": 450820,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/characters/decker-tracker.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          270,
+          17,
+          575,
+          1508
+        ],
+        "pivot": [
+          480,
+          1523
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Decker · Lire le détecteur",
+        "sceneScope": [
+          "s09",
+          "s10",
+          "s11",
+          "s12",
+          "s13",
+          "s14",
+          "s15",
+          "s16",
+          "s17",
+          "s18",
+          "s19",
+          "s20",
+          "s21",
+          "s22",
+          "s23",
+          "s24",
+          "s25",
+          "s26",
+          "s27",
+          "s28",
+          "s29",
+          "s30",
+          "s31",
+          "s32",
+          "s33",
+          "s34",
+          "s35",
+          "s36",
+          "s37",
+          "s38",
+          "s39",
+          "s40",
+          "s41",
+          "s42",
+          "s43",
+          "s44",
+          "s45",
+          "s46",
+          "s47",
+          "s48",
+          "s49",
+          "s50"
+        ],
+        "weaponHidden": true,
+        "lampAnchor": [
+          567,
+          320
+        ],
+        "roleScope": [
+          "decker"
+        ],
+        "fieldItem": "tracker",
+        "heldProp": "equipment/tracker"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Ground line between both soles. Lamp aligned on the jacket.",
+        "manualSourcePixelAnchors": {
+          "lampAnchor": [
+            567,
+            320
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Accepted use of tracker. Figure holds the field item."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker-tracker.png",
+        "gitBlobSha": "a9821d9f702bc352cbab9f95fae2f81e885699d4",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_16.json",
+        "promptId": "characters/decker-tracker",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/characters/decker.png",
+          "dlc/sea-of-sorrows-visual/sprites/equipment/tracker.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer",
+        "inventory"
+      ]
+    },
+    {
+      "id": "characters/decker-medical-seated",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker-medical-seated.png",
+      "sizeBytes": 1995430,
+      "sha256": "4fcdf7774e50d2628927af1c78138a48a9684684e3f18294616b719739e68294",
+      "gitBlobSha": "a5ff8466c8c113390933ee3fdc07da3c305edb02",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        33,
+        14,
+        1000,
+        1536
+      ],
+      "visibleBoundsAlpha8": [
+        98,
+        17,
+        930,
+        1529
+      ],
+      "transparentPixelCount": 863814,
+      "visiblePixelCountAlpha8": 675192,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/characters/decker-medical-seated.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          96,
+          15,
+          836,
+          1516
+        ],
+        "pivot": [
+          624,
+          1529
+        ],
+        "worldHeight": 82,
+        "facing": "right",
+        "label": "Decker · Assis dans l’infirmerie",
+        "sceneScope": [
+          "s03"
+        ],
+        "unarmedOnly": true,
+        "roleScope": [
+          "decker"
+        ],
+        "arrivalScope": "link-02-arrival",
+        "posture": "seated"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Ground line between the patient’s slippers.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Medical arrival in s03. Stool and movement are a visual interpretation."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker-medical-seated.png",
+        "gitBlobSha": "a5ff8466c8c113390933ee3fdc07da3c305edb02",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_16.json",
+        "promptId": "characters/decker-medical-seated",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/characters/decker-medical-gown.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker-medical-gown.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "characters/decker-medical-rising",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker-medical-rising.png",
+      "sizeBytes": 1725156,
+      "sha256": "5023e964cc308767d967557e503966b0e939cfe1a893403e20b5c2fa7667136e",
+      "gitBlobSha": "0564dbf5d888f404f2c14220a59d97ebd5b40a4e",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        19,
+        1004,
+        1532
+      ],
+      "visibleBoundsAlpha8": [
+        191,
+        42,
+        739,
+        1516
+      ],
+      "transparentPixelCount": 1079213,
+      "visiblePixelCountAlpha8": 473944,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/characters/decker-medical-rising.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          189,
+          40,
+          552,
+          1478
+        ],
+        "pivot": [
+          430,
+          1516
+        ],
+        "worldHeight": 94,
+        "facing": "right",
+        "label": "Decker · Lever du patient",
+        "sceneScope": [
+          "s03"
+        ],
+        "unarmedOnly": true,
+        "roleScope": [
+          "decker"
+        ],
+        "arrivalScope": "link-02-arrival",
+        "posture": "rising"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Ground line between the patient’s slippers.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Medical arrival in s03. Stool and movement are a visual interpretation."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker-medical-rising.png",
+        "gitBlobSha": "0564dbf5d888f404f2c14220a59d97ebd5b40a4e",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_16.json",
+        "promptId": "characters/decker-medical-rising",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/characters/decker-medical-gown.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker-medical-gown.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "parasites/normal-inhale",
+      "path": "dlc/sea-of-sorrows-visual/sprites/parasites/normal-inhale.png",
+      "sizeBytes": 1917901,
+      "sha256": "173f7cb694eabadf8dc5c438aec469cdf940eee0e0aafc25e9c9b8e872f1a2c4",
+      "gitBlobSha": "afe25be43b9eb4fae650979fb9442669c90b9c1a",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        9,
+        1518,
+        1024
+      ],
+      "visibleBoundsAlpha8": [
+        137,
+        73,
+        1427,
+        948
+      ],
+      "transparentPixelCount": 1144236,
+      "visiblePixelCountAlpha8": 388729,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/parasites/normal-inhale.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          135,
+          71,
+          1294,
+          879
+        ],
+        "pivot": [
+          601,
+          426
+        ],
+        "worldHeight": 25,
+        "facing": "none",
+        "label": "Respiration · Elway",
+        "sceneScope": [
+          "s11",
+          "s34",
+          "s35",
+          "s36",
+          "s37",
+          "s45",
+          "s46",
+          "s49",
+          "s50"
+        ],
+        "attachmentSurface": "ventral-body-center",
+        "hostPatient": "elway",
+        "respiratoryPhase": "inhale"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Ventral surface aligned to the face anchor of the original stretcher.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Visual breathing phase during active transport. The 1.27 ratio belongs to the game."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/parasites/normal-inhale.png",
+        "gitBlobSha": "afe25be43b9eb4fae650979fb9442669c90b9c1a",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_16.json",
+        "promptId": "parasites/normal-inhale",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/parasites/normal.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/parasites/normal.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer",
+        "escort"
+      ]
+    },
+    {
+      "id": "parasites/royal-inhale",
+      "path": "dlc/sea-of-sorrows-visual/sprites/parasites/royal-inhale.png",
+      "sizeBytes": 2072097,
+      "sha256": "de7e1ce1784a3995f33f5122c0b611f04b0f035b48ec035aeb6939cbbc1be8a4",
+      "gitBlobSha": "8e9b756f5e03aa41e4ae96c640af016ea0ca3b04",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        8,
+        1526,
+        1004
+      ],
+      "visibleBoundsAlpha8": [
+        110,
+        55,
+        1444,
+        966
+      ],
+      "transparentPixelCount": 1053639,
+      "visiblePixelCountAlpha8": 464294,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/parasites/royal-inhale.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          108,
+          53,
+          1338,
+          915
+        ],
+        "pivot": [
+          593,
+          405
+        ],
+        "worldHeight": 31.75,
+        "facing": "none",
+        "label": "Respiration · Adams",
+        "sceneScope": [
+          "s11",
+          "s34",
+          "s35",
+          "s36",
+          "s37",
+          "s45",
+          "s46",
+          "s49",
+          "s50"
+        ],
+        "attachmentSurface": "ventral-body-center",
+        "hostPatient": "adams",
+        "respiratoryPhase": "inhale"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Ventral surface aligned to the face anchor of the original stretcher.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Visual breathing phase during active transport. The 1.27 ratio belongs to the game."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/parasites/royal-inhale.png",
+        "gitBlobSha": "8e9b756f5e03aa41e4ae96c640af016ea0ca3b04",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_16.json",
+        "promptId": "parasites/royal-inhale",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/parasites/royal.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/parasites/royal.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer",
+        "escort"
+      ]
+    },
+    {
+      "id": "decor/audio-crawler",
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/audio-crawler.png",
+      "sizeBytes": 2575639,
+      "sha256": "ec3440ded752366b2ff3d3572d508ee96fe5746e86792b7b46c0a0729ece9bba",
+      "gitBlobSha": "29aabca4d0333837dcb6d33f68510705be0bc86a",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        27,
+        1506,
+        1024
+      ],
+      "visibleBoundsAlpha8": [
+        34,
+        78,
+        1499,
+        934
+      ],
+      "transparentPixelCount": 593877,
+      "visiblePixelCountAlpha8": 961383,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/decor/audio-crawler.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          32,
+          76,
+          1469,
+          860
+        ],
+        "pivot": [
+          766.5,
+          506.0
+        ],
+        "worldHeight": 90,
+        "facing": "none",
+        "label": "Véhicule de relevé · variante audio",
+        "sceneScope": [
+          "s01",
+          "s02"
+        ],
+        "continuity": "audio_dirk_maggs_optional",
+        "mapNoteOnly": true
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Centre of padded visible bounds. Only shown in user-opened notes and the gallery.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "AUDIO-SAMPLE in the project bible. Optional audio note with no placement in the novel campaign."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/audio-crawler.png",
+        "gitBlobSha": "29aabca4d0333837dcb6d33f68510705be0bc86a",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_16.json",
+        "promptId": "decor/audio-crawler",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/decor/survey.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/survey.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "map"
+      ]
+    },
+    {
+      "id": "decor/audio-chair",
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/audio-chair.png",
+      "sizeBytes": 2002902,
+      "sha256": "b0f22f46788376857ddafe3f43852d356b9b919f5eb664a8398b84160a9ebf12",
+      "gitBlobSha": "8a46df686f3976b9cfadac944ff6ffb6fe6de9dc",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        63,
+        37,
+        1006,
+        1536
+      ],
+      "visibleBoundsAlpha8": [
+        98,
+        103,
+        947,
+        1466
+      ],
+      "transparentPixelCount": 944658,
+      "visiblePixelCountAlpha8": 607742,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/decor/audio-chair.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          96,
+          101,
+          853,
+          1367
+        ],
+        "pivot": [
+          522.5,
+          784.5
+        ],
+        "worldHeight": 90,
+        "facing": "none",
+        "label": "Fauteuil de l’infirmerie · variante audio",
+        "sceneScope": [
+          "s08"
+        ],
+        "continuity": "audio_dirk_maggs_optional",
+        "mapNoteOnly": true
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Centre of padded visible bounds. Only shown in user-opened notes and the gallery.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "AUDIO-SAMPLE in the project bible. Optional audio note with no placement in the novel campaign."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/audio-chair.png",
+        "gitBlobSha": "8a46df686f3976b9cfadac944ff6ffb6fe6de9dc",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_16.json",
+        "promptId": "decor/audio-chair",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/decor/medical.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/medical.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "map"
+      ]
+    },
+    {
+      "id": "decor/audio-hood",
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/audio-hood.png",
+      "sizeBytes": 2539803,
+      "sha256": "cbcc03f5745ead719548a25508364e42ae6f23fa57cbf0ac4b63934e338a451f",
+      "gitBlobSha": "04a37a2138d9e9ae0286aee55f6350ce69c68898",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        59,
+        0,
+        1480,
+        1024
+      ],
+      "visibleBoundsAlpha8": [
+        63,
+        11,
+        1443,
+        1014
+      ],
+      "transparentPixelCount": 634571,
+      "visiblePixelCountAlpha8": 926947,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/decor/audio-hood.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          61,
+          9,
+          1384,
+          1007
+        ],
+        "pivot": [
+          753.0,
+          512.5
+        ],
+        "worldHeight": 90,
+        "facing": "none",
+        "label": "Cagoule de toile · variante audio",
+        "sceneScope": [
+          "s05",
+          "s07"
+        ],
+        "continuity": "audio_dirk_maggs_optional",
+        "mapNoteOnly": true
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels. PNG bytes unchanged.",
+        "pivotMethod": "Centre of padded visible bounds. Only shown in user-opened notes and the gallery.",
+        "manualSourcePixelAnchors": {},
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "AUDIO-SAMPLE in the project bible. Optional audio note with no placement in the novel campaign."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-14",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/audio-hood.png",
+        "gitBlobSha": "04a37a2138d9e9ae0286aee55f6350ce69c68898",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_16.json",
+        "promptId": "decor/audio-hood",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/equipment/medkit.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/equipment/medkit.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "map"
+      ]
     }
   ],
   "referenceSources": [
@@ -17365,6 +18343,18 @@
     "version": "0.10.14",
     "stage": "scoped-escort-and-hazards-browser-verification",
     "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_14.json",
+    "canonicalOneToOneCertified": false,
+    "fullNovelCompared": false
+  },
+  "priorEdition0_10_15Integrity": {
+    "uniquePng": 226,
+    "completeAssetRowsSha256": "be00ac54fe1f7b03001088e2499c8f010c1cf3f611581ed81b4059b790857667",
+    "sourceBytesAndCompleteMetadataPreserved": true
+  },
+  "priorEdition0_10_15Validation": {
+    "version": "0.10.15",
+    "stage": "scoped-machine-and-audio-note-browser-verification",
+    "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_15.json",
     "canonicalOneToOneCertified": false,
     "fullNovelCompared": false
   }

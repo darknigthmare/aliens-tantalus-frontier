@@ -313,7 +313,7 @@ test('Options: additive saved setting (default ON, older saves ON, only false tu
 import { existsSync } from 'node:fs';
 import { SQUAD_CREW_LIKENESS_V188, SQUAD_CREW_ART_SLOTS_V188, SQUAD_CREW_SLOT_CONTRACT_V188 } from '../src/squad-crew-likeness-v188.js';
 
-test('Q-M5: each named crew member has its own likeness behind four named slots awaiting the final art', () => {
+test('Q-M5: each named crew member has a profile and jacket alongside the two remaining slots', () => {
   assert.equal(Object.keys(SQUAD_CREW_LIKENESS_V188).length, CREW.length);
   const signatures = new Set();
   for (const member of CREW) {
@@ -321,7 +321,7 @@ test('Q-M5: each named crew member has its own likeness behind four named slots 
     assert.ok(look, member.id);
     assert.deepEqual({ ...look.slots }, { head: `crew.${slug}.head.v188`, torso: `crew.${slug}.torso.v188`,
       arms: `crew.${slug}.arms.v188`, legs: `crew.${slug}.legs.v188` });
-    assert.equal(look.slotStatus, 'placeholder-canvas-primitives');
+    assert.equal(look.slotStatus, 'profile-and-jacket-pass18');
     for (const path of [look.source.atlas, look.source.missionAtlas]) assert.ok(existsSync(resolve(repository, `.${path}`)), path);
     for (const key of ['skin', 'hair', 'jacket', 'trousers', 'boots']) assert.match(look[key], /^#[0-9a-f]{6}$/, `${member.id} ${key}`);
     // Synthetic tells exactly for the three synthetics of the crew table.
@@ -333,8 +333,18 @@ test('Q-M5: each named crew member has its own likeness behind four named slots 
   assert.equal(signatures.size, CREW.length, 'no two characters share the same head and torso signature');
   assert.equal(SQUAD_CREW_ART_SLOTS_V188.length, CREW.length * 4);
   assert.equal(new Set(SQUAD_CREW_ART_SLOTS_V188.map(slot => slot.id)).size, SQUAD_CREW_ART_SLOTS_V188.length);
-  assert.ok(SQUAD_CREW_ART_SLOTS_V188.every(slot => slot.status === 'awaiting-final-art' && slot.imageKey === null && slot.path === null
-    && SQUAD_CREW_SLOT_CONTRACT_V188[slot.part]?.anchors.length >= 2));
+  for (const slot of SQUAD_CREW_ART_SLOTS_V188) {
+    assert.ok(SQUAD_CREW_SLOT_CONTRACT_V188[slot.part]?.anchors.length >= 2);
+    if (slot.part === 'head' || slot.part === 'torso') {
+      assert.equal(slot.status, 'adapted-art-pass18');
+      assert.match(slot.imageKey, /^squad-pass18:(crew|jackets)-0[1-4]$/);
+      assert.ok(existsSync(resolve(repository, '.' + slot.path)));
+    } else {
+      assert.equal(slot.status, 'awaiting-final-art');
+      assert.equal(slot.imageKey, null);
+      assert.equal(slot.path, null);
+    }
+  }
 });
 
 test('Q-M5: named mates are deterministic, and reduced motion keeps their likeness without secondary motion', async () => {

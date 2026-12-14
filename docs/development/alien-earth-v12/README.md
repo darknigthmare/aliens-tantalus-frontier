@@ -1,6 +1,8 @@
 # Alien: Earth — intégration et sprites V12
 
-Le module contient **142 PNG originaux**. Les 70 panoramas, 26 tenues de 25 rôles, huit accessoires, douze poses fixes, 18 planches de créatures, quatre de Wendy et quatre vues de l’atlas se chargent à la demande. Les 72 poses des huit profils de créatures sont consultables dans **Dossiers de Neverland → Organismes → Étude du mouvement**. Le portrait de Sullivan reste provisoire.
+Le module contient **152 PNG originaux**. Les 70 panoramas, 26 tenues de 25 rôles, huit accessoires, douze poses fixes, 18 planches de créatures, six de Wendy, huit des interlocuteurs et quatre vues de l’atlas se chargent à la demande. Les 72 poses des huit profils de créatures sont consultables dans **Dossiers de Neverland → Organismes → Étude du mouvement**. Le portrait de Sullivan reste provisoire.
+
+Maintenir **C** au clavier ou sur écran tactile pour déplacer Wendy en position basse au chapitre 3. Le conduit R51 impose cette posture. Approcher de Dame Sylvia, Arthur, Curly ou Boy pour les voir réagir. **E** ouvre leur dialogue. **Dossiers de Neverland → Personnes** permet aussi de détailler les 40 nouvelles poses, même si la réduction des mouvements est activée. Le [relevé PASS18](PASS18_20261214.json) précise les commandes vérifiées et les limites.
 
 En C03, diriger Wendy avec les flèches. Maintenir **Maj** ou la touche tactile **⇧** pour courir. Les deux sens de marche et de course sont consultables pose par pose dans **Dossiers de Neverland → Personnes → Wendy**. Le [relevé PASS17](PASS17_20261214.json) décrit les essais dans les six salles et la reprise tactile. Le [relevé PASS16](PASS16_20261214.json) porte sur les huit départs narratifs et les retours au menu principal.
 
@@ -33,11 +35,12 @@ Depuis le menu, ouvrir **Dossiers de Neverland → Atlas**. Depuis le jeu, ouvri
 | Zoo — console murale | Monde | R18-wall1 et R18-wall3 uniquement. Support mural original y210–267 ; pas de substitution de R18-1 au premier plan. |
 | Zoo — table de laboratoire | Monde | R18-island seulement, largeur 195, profondeur 52, hauteur 75. Le bas de la table n’est pas intégralement visible dans la référence. |
 | Zoo — meuble à vitrages dépolis | Monde | Décor mural R18, centré à x450 et posé à y300 ; hors panneau de nom, portes et volumes de collision. |
-| Arthur — état sain, attente | Monde et catalogue | Arthur sain immobile uniquement. Le portrait ne documente pas entièrement le pantalon et les chaussures. Exclure explicitement eye_host. |
-| Wendy — tenue de sauvetage | Monde et catalogue | En C03, Wendy garde la tenue grise au repos, à la marche et à la course, les mains libres. Le portage, les conduits et les actions particulières gardent leur rendu habituel. |
+| Dame Sylvia et Boy Kavalier | Monde, dialogue et dossiers | Accueil de Sylvia en R01 et explication de Boy en R31. |
+| Arthur — état sain | Monde, dialogue et dossiers | Attente et geste vers les lunettes en R04. La silhouette de l’hôte infecté reste distincte. |
+| Wendy — tenue de sauvetage | Monde et catalogue | Tenue grise au repos, à la marche, à la course et en position accroupie, les mains libres en C03. Le passage bas de R51 impose cette dernière posture. |
 | Kirsh — tenue grise | Catalogue et archives | Catalogue et sélecteur idle sain sans arme. Aucune tâche talk ne fait apparaître ce sprite comme PNJ dans la campagne actuelle. |
 | Curly — tenue de sauvetage | Catalogue et archives | Catalogue C03/index 2, idle mains libres. La tâche talk existante est en R21/C06 : ce costume C03 ne la remplace pas. |
-| Curly — tenue marine de Neverland | Monde | R21/AE-21/C06 seulement ; tenue E04 adaptée à la scène originale du jeu. |
+| Curly — tenue marine de Neverland | Monde, dialogue et dossiers | Salut en R21, tâche AE-21 du chapitre 6. La tenue de sauvetage reste au catalogue. |
 | Nibs — tenue de sauvetage | Catalogue et archives | Catalogue C03/index 2, idle mains libres. Aucun PNJ talk ou survivant Nibs présent dans les données actuelles. |
 | Zoo — applique allumée à deux bandes | Aperçu de référence | Référence visuelle et aperçu de validation. Le sélecteur alimenté est prêt, mais R18 reste intrinsèquement hors tension. |
 | Zoo — applique éteinte à deux bandes | Monde | État réellement utilisé sur R18-wall0, R18-wall2 et R18-wall4, sans modifier alimentation ni collisions. |
@@ -47,7 +50,7 @@ Vingt portraits paraissent aussi sur les bornes du terrain et dans les archives 
 
 ## Jouer et générer les fichiers
 
-Le builder produit `JOUER_ALIEN_EARTH_V12.html` en y embarquant le code, les styles et les ressources admises. Sa génération et son ouverture `file://` sont des contrôles distincts. La passe8 joue le fichier autonome exact via HTTP en FR/EN, sans sous-requête ; Chromium bloque son ouverture `file://` par politique administrateur avant JavaScript. Le paquet historique de PASS8 contenait 65 fichiers. La distribution Earth de PASS17 en compte 174, dont 30 modules JavaScript et 142 PNG. La sauvegarde utilise l’espace Earth ; le bouton de retour au Tantalus apparaît dans la version servie depuis l’hôte.
+Le builder produit `JOUER_ALIEN_EARTH_V12.html` en y embarquant le code, les styles et les ressources admises. Sa génération et son ouverture `file://` sont des contrôles distincts. La passe8 joue le fichier autonome exact via HTTP en FR/EN, sans sous-requête ; Chromium bloque son ouverture `file://` par politique administrateur avant JavaScript. Le paquet historique de PASS8 contenait 65 fichiers. La distribution Earth de PASS18 en compte 185, dont 31 modules JavaScript et 152 PNG. La sauvegarde utilise l’espace Earth ; le bouton de retour au Tantalus apparaît dans la version servie depuis l’hôte.
 
 Le ZIP `ALIEN_EARTH_V12_MODULE_PUBLIC.zip` est l’export du module public sous `dlc/alien-earth/v12/` ; son nombre de fichiers dépend de la révision construite. Cette édition utilise des modules JavaScript : servir le dossier extrait avec un serveur HTTP local, ou l’intégrer à la distribution native.
 
@@ -68,7 +71,7 @@ Le rapport conserve les essais locaux qui avaient planté, ainsi que les trois m
 
 - [BIBLE.md](BIBLE.md) : 25 personnages, 70 salles, 49 types de props, 8 profils de créatures, armes, outils, véhicules, terrains et manquants connus.
 - [inventory.json](inventory.json) : inventaire structuré détaillé, portails et sources V11 conservées avec leur date d’origine.
-- [manifest.json](manifest.json) réunit les 142 chemins, empreintes, dimensions, références et périmètre de chaque ressource.
+- [manifest.json](manifest.json) réunit les 152 chemins, empreintes, dimensions, références et périmètre de chaque ressource.
 - [references.md](references.md) : provenance et limites des photographies, portraits et concepts.
 - [generation-ledger.json](generation-ledger.json) : prompts utilisés et deux corrections ciblées des nouveaux props.
 - [CONTINUATION.md](CONTINUATION.md) : reprise technique, historique de panne et vérifications.
@@ -80,7 +83,7 @@ Le rapport conserve les essais locaux qui avaient planté, ainsi que les trois m
 
 ![Wendy — tenue de sauvetage](../../../modules/alien-earth/v12/assets/raster-v12/wendy-idle.png)
 
-En C03, Wendy garde la tenue grise au repos, à la marche et à la course, les mains libres. Le portage, les conduits et les actions particulières gardent leur rendu habituel.
+Tenue grise au repos, à la marche, à la course et en position accroupie, les mains libres en C03. Le passage bas de R51 impose cette dernière posture.
 
 ### Kirsh — tenue grise
 

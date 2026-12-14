@@ -1,3 +1,4 @@
+import { EARTH_GESTURE_SHEETS_V18, selectEarthGestureV18 } from './alien-earth-gestures-pass18.js';
 import { EARTH_STRIDE_SHEETS_V17, selectEarthStrideV17 } from './alien-earth-strides-pass17.js';
 import { EARTH_CYCLE_SHEETS_V14, selectEarthCycleV14 } from './alien-earth-cycles-pass14.js';
 import { EARTH_CYCLE_SHEETS_V13, earthCyclePlacementV13, selectEarthCycleV13 } from './alien-earth-cycles-pass13.js';
@@ -38,6 +39,7 @@ export const EARTH_RASTER_ASSETS_V12=Object.freeze({
   ...EARTH_CYCLE_SHEETS_V13,
   ...EARTH_CYCLE_SHEETS_V14,
   ...EARTH_STRIDE_SHEETS_V17,
+  ...EARTH_GESTURE_SHEETS_V18,
   'facehugger-left':Object.freeze({id:'facehugger-left',path:'assets/raster-v12/facehugger-left.png',width:1983,height:793,bounds:Object.freeze([20,201,1945,523]),source:Object.freeze([12,193,1961,539]),pivot:Object.freeze([798,724]),kind:'creature',exact:false}),
   'fly-left':Object.freeze({id:'fly-left',path:'assets/raster-v12/fly-left.png',width:1774,height:887,bounds:Object.freeze([178,10,1460,871]),source:Object.freeze([170,2,1476,885]),pivot:Object.freeze([908.0,881]),kind:'creature',exact:false}),
   'orchid-opening':Object.freeze({id:'orchid-opening',path:'assets/raster-v12/orchid-opening.png',width:1024,height:1536,bounds:Object.freeze([153,10,703,1503]),source:Object.freeze([145,2,719,1519]),pivot:Object.freeze([580,1513]),kind:'creature',exact:false}),
@@ -333,13 +335,16 @@ export function getEarthRasterPreviewPoseV12(role){
   return {chapter:2,weapon:'none',initial:false,moving:false,acting:false,crouching:false,lowPassage:false,carrying:false};
 }
 export function drawEarthRasterHumanV12(c,x,y,role,pose={}){
-  const stride=selectEarthStrideV17(role,pose);
-  const asset=stride?.id||selectEarthRasterHumanV12(role,pose);if(!asset)return false;
+  const motion=selectEarthGestureV18(role,pose)||selectEarthStrideV17(role,pose);
   const scale=pose.scale??1;
-  const placement=stride?{x,y,scale,frame:stride.frame}:{x,y,maxHeight:122,scale,facing:pose.facing===-1?-1:1};
-  return drawEarthRasterImageV12(c,asset,placement,(stride?'stride:':'human:')+role,ctx=>{
+  const shadow=ctx=>{
     ctx.fillStyle='#0007';ctx.beginPath();ctx.ellipse(x,y+scale,25*scale,6*scale,0,0,Math.PI*2);ctx.fill();
-  });
+  };
+  if(motion&&drawEarthRasterImageV12(c,motion.id,{x,y,scale,frame:motion.frame},motion.usage||'stride:'+role,shadow))return true;
+  // Keep the still while a speaker's sheet loads. A low or moving player
+  // must retain the native animated fallback until the right pose is ready.
+  const asset=selectEarthRasterHumanV12(role,pose);if(!asset)return false;
+  return drawEarthRasterImageV12(c,asset,{x,y,maxHeight:122,scale,facing:pose.facing===-1?-1:1},'human:'+role,shadow);
 }
 
 // Only authored encounters can use a single, stationary view. Source

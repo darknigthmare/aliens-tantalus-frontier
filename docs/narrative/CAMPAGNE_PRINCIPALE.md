@@ -5926,3 +5926,16 @@ Le [classeur](../development/TANTALUS_SUIVI_BIBLES_PASS17_20261214.xlsx) rapproc
 - **La Mer des Chagrins.** Les manœuvres de la carte montrent sept mécanismes. Le [bilan 0.10.15](../mer-des-chagrins-20261126/VALIDATION_0_10_15.json) distingue les vérifications en jeu et les écoutes documentaires. Sur 576 travaux, 488 sont terminés dans leur périmètre, 15 sont partiels et 73 restent ouverts.
 
 Ces contrôles documentent le comportement du jeu et la conservation des sources. La fidélité visuelle 1:1 reste à examiner.
+
+### 56.41 Le retour des canots de Sous-Récif et le carnet de Covenant du 2026-12-14 — [PARTIEL] PASS18
+
+Le [classeur de suivi](../development/TANTALUS_SUIVI_BIBLES_PASS18_20261214.xlsx) conserve les états des 4 350 fiches d’origine. Le [bilan](../development/BIBLES_CONTINUATION_PASS18_20261214.json) relie les 85 nouveaux dessins à leurs références et aux fichiers du jeu.
+
+- **Nacre-7.** Après l’acte V et « Le quai noyé », rejoindre l’orbite de Nacre-7. Dans *Commandement*, ouvrir *Retour des expéditions* puis [Le phare de Sous-Récif](../development/FRONTS_PASS18_20261214.json). Rétablir les trois contacts et orienter le faisceau. Pour chaque canot, lire le courant, traverser le chenal et ralentir avant le ponton. Un relevé de bouée rapporte un point de recherche. Au premier sauvetage complet, choisir entre six points de stabilité et quatre unités de carburant, dans la limite des réserves.
+- **Covenant.** Les [41 nouveaux décors](../development/COVENANT_PASS18_20261214.json) complètent la berge et les quinze paysages. Dans le carnet, l’itinéraire photographique donne accès aux vues des lieux visités. Le cadrage et les effets d’air suivent les réglages du joueur. La baie, le signal des communications et le niveau de l’eau restent animés séparément.
+- **Alien Earth.** Les [dix planches de mouvement](../development/alien-earth-v12/PASS18_20261214.json) apportent 40 poses. Wendy se déplace accroupie en tenue C03. Quatre interlocuteurs disposent de gestes pendant les dialogues, dans les deux orientations. Sur 26 tenues, 21 attendent des mouvements dédiés.
+- **Escouade.** Huit planches fournissent les [profils et les vestes de seize coéquipiers](../development/PLAYER_ENSEMBLES_PASS18_20261214.json). Elles couvrent 32 des 64 emplacements Q-M5. Les quatre modèles historiques de tenues restent à compléter.
+- **Fleuve de la douleur.** Maintenir Maj en se déplaçant pour courir. Les quatre phases de course sont propres à Anne et à chacune des deux tenues de Newt. La [bible du Fleuve](../../dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json) répertorie 190 sprites en jeu. Onze fiches sur 279 n’ont toujours pas de PNG dédié.
+- **La Mer des Chagrins.** Les soins, le filtre et la lecture du capteur ont chacun un geste et une confirmation. Une coupe animée suit la cage dans les deux sens. Trois documents sonores complètent les archives. Le [contrôle 0.10.16](../mer-des-chagrins-20261126/VALIDATION_0_10_16.json) recense 498 travaux terminés dans leur périmètre, 15 partiels et 63 ouverts.
+
+La ressemblance visuelle de chaque adaptation avec sa référence reste à examiner. Les empreintes garantissent uniquement l’identité des fichiers contrôlés.

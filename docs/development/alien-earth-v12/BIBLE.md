@@ -1,6 +1,30 @@
 # Alien: Earth — bible de contenu et suivi V12
 
-## État courant — PASS17 du 14 décembre 2026
+## État courant — PASS18 du 14 décembre 2026
+
+Dix nouvelles planches ajoutent **40 poses**. Le jeu contient désormais **152 PNG**, dont 14 planches de mouvement humain et 18 de créatures. Cinq tenues sur 26 disposent d’au moins une animation en images.
+
+| Tenue et pose source | Scène | Profil gauche | Profil droit |
+| --- | --- | --- | --- |
+| [Wendy](../../../modules/alien-earth/v12/assets/raster-v12/wendy-idle.png) | Pas accroupi en C03, dont R51 | [4 poses](../../../modules/alien-earth/v12/assets/raster-v12/wendy-crouch-left.png) | [4 poses](../../../modules/alien-earth/v12/assets/raster-v12/wendy-crouch-right.png) |
+| [Dame Sylvia](../../../modules/alien-earth/v12/assets/raster-v12/sylvia-idle.png) | Accueil en R01 · AE-01 | [4 poses](../../../modules/alien-earth/v12/assets/raster-v12/sylvia-gesture-left.png) | [4 poses](../../../modules/alien-earth/v12/assets/raster-v12/sylvia-gesture-right.png) |
+| [Arthur](../../../modules/alien-earth/v12/assets/raster-v12/arthur-idle.png) | Lunettes en R04 · AE-04 | [4 poses](../../../modules/alien-earth/v12/assets/raster-v12/arthur-gesture-left.png) | [4 poses](../../../modules/alien-earth/v12/assets/raster-v12/arthur-gesture-right.png) |
+| [Curly](../../../modules/alien-earth/v12/assets/raster-v12/curly-neverland-idle.png) | Salut en R21 · AE-21 | [4 poses](../../../modules/alien-earth/v12/assets/raster-v12/curly-neverland-gesture-left.png) | [4 poses](../../../modules/alien-earth/v12/assets/raster-v12/curly-neverland-gesture-right.png) |
+| [Boy Kavalier](../../../modules/alien-earth/v12/assets/raster-v12/boy-idle.png) | Explication en R31 · AE-31 | [4 poses](../../../modules/alien-earth/v12/assets/raster-v12/boy-gesture-left.png) | [4 poses](../../../modules/alien-earth/v12/assets/raster-v12/boy-gesture-right.png) |
+
+### Se déplacer en position basse
+
+Maintenir **C** au clavier ou sur l’écran tactile en dirigeant Wendy. Le pas suit la distance parcourue. À l’arrêt, Wendy reste accroupie tant que la touche est enfoncée. Les six salles de surface du troisième chapitre utilisent les mêmes profils que le vide des canalisations (R51), où le plafond impose la marche basse. Les autres tenues et le portage conservent leurs poses habituelles.
+
+### Rencontrer un personnage
+
+En entrant à portée de conversation, le joueur voit son interlocuteur se tourner de son côté et faire un geste. Appuyer sur **E** ouvre le dialogue. La simulation s’arrête pendant la lecture et le personnage accompagne ses paroles d’un geste. La réponse reste inscrite au journal. Le monologue final de Wendy en R32 conserve une seule silhouette.
+
+**Dossiers de Neverland → Personnes** donne accès aux trois personnages jouables et aux quatre interlocuteurs. Les fiches de Wendy, Dame Sylvia, Arthur, Curly et Boy proposent une étude du mouvement. Choisir une direction et utiliser les flèches pour examiner chaque pose. La réduction des mouvements immobilise les gestes automatiques et les pas accroupis. Le lecteur manuel reste disponible.
+
+Les [contrôles en jeu](PASS18_20261214.json) distinguent les approches depuis la gauche et la droite, les deux réponses, les traversées et les reprises tactiles. Les poses reposent sur les vêtements dessinés pour le jeu. Les mouvements des mains, les appuis et les raccords de profil restent des interprétations. Aucune conformité 1:1 n’est certifiée.
+
+## Historique — PASS17 du 14 décembre 2026
 
 En C03, la tenue de sauvetage de Wendy dispose de **16 poses en mouvement**. Les quatre planches adaptées de [sa pose au repos](../../../modules/alien-earth/v12/assets/raster-v12/wendy-idle.png) portent le total à **142 PNG**. Les deux profils de chaque allure sont dessinés séparément.
 
@@ -276,17 +300,17 @@ Les signatures PNG, dimensions, alpha et empreintes des 34 ressources sont contr
 | Zoo — console murale | Monde | R18-wall1 et R18-wall3 uniquement. Support mural original y210–267 ; pas de substitution de R18-1 au premier plan. |
 | Zoo — table de laboratoire | Monde | R18-island seulement, largeur 195, profondeur 52, hauteur 75. Le bas de la table n’est pas intégralement visible dans la référence. |
 | Zoo — meuble à vitrages dépolis | Monde | Décor mural R18, centré à x450 et posé à y300 ; hors panneau de nom, portes et volumes de collision. |
-| Arthur — état sain, attente | Monde et catalogue | Arthur sain immobile uniquement. Le portrait ne documente pas entièrement le pantalon et les chaussures. Exclure explicitement eye_host. |
-| Wendy — tenue de sauvetage | Monde et catalogue | En C03, Wendy garde la tenue grise au repos, à la marche et à la course, les mains libres. Le portage, les conduits et les actions particulières gardent leur rendu habituel. |
+| Arthur — état sain | Monde, dialogue et dossiers | Attente et geste vers les lunettes en R04. La silhouette de l’hôte infecté reste distincte. |
+| Wendy — tenue de sauvetage | Monde et catalogue | Tenue grise au repos, à la marche, à la course et en position accroupie, les mains libres en C03. Le passage bas de R51 impose cette dernière posture. |
 | Kirsh — tenue grise | Catalogue | Catalogue et sélecteur idle sain sans arme. Aucune tâche talk ne fait apparaître ce sprite comme PNJ dans la campagne actuelle. |
 | Curly — tenue de sauvetage | Catalogue | Catalogue C03/index 2, idle mains libres. La tâche talk existante est en R21/C06 : ce costume C03 ne la remplace pas. |
-| Curly — tenue marine de Neverland | Monde | R21/AE-21/C06 seulement ; tenue E04 adaptée à la scène originale du jeu. |
+| Curly — tenue marine de Neverland | Monde, dialogue et dossiers | Salut en R21, tâche AE-21 du chapitre 6. La tenue de sauvetage reste au catalogue. |
 | Nibs — tenue de sauvetage | Catalogue | Catalogue C03/index 2, idle mains libres. Aucun PNJ talk ou survivant Nibs présent dans les données actuelles. |
 | Zoo — applique allumée à deux bandes | Aperçu de référence | Référence visuelle et aperçu de validation. Le sélecteur alimenté est prêt, mais R18 reste intrinsèquement hors tension. |
 | Zoo — applique éteinte à deux bandes | Monde | État réellement utilisé sur R18-wall0, R18-wall2 et R18-wall4, sans modifier alimentation ni collisions. |
 | Zoo — pipette et support | Monde | Décoration posée sur R18-island lorsque la table raster est dessinée ; aucun nouveau volume de collision. |
-| Dame Sylvia — attente | Monde et catalogue | Dialogue natif R01/C01, idle debout mains libres seulement. Bas de tenue adapté depuis un portrait. |
-| Boy Kavalier — ensemble brodé | Monde et catalogue | Dialogue natif R31/C08, idle mains libres ; costume crème brodé et pieds nus documentés, pose debout adaptée. |
+| Dame Sylvia — attente | Monde et catalogue | Rencontre en R01, avec geste d’accueil puis dialogue. |
+| Boy Kavalier — ensemble brodé | Monde et catalogue | Rencontre en R31, avec geste des deux mains puis dialogue. |
 | Morrow — tenue de bord | Catalogue | Aperçu C05 mains libres seulement ; le pistolet imposé en campagne conserve le rendu animé. Bas de tenue adapté depuis un portrait. |
 | Smee — tenue de sauvetage grise | Catalogue | Aperçu explicitement marqué, idle mains libres ; aucune tâche talk ni présence PNJ ajoutée. |
 | Slightly — tenue de sauvetage grise | Catalogue | Aperçu explicitement marqué, idle mains libres ; aucune tâche talk ni présence PNJ ajoutée. |
@@ -314,14 +338,14 @@ Les sources visuelles sont décrites dans [references.md](references.md). Les ph
 
 | ID / nom | Apparence documentée dans V11 | PNG / usage | Présence jouable ou talk |
 | --- | --- | --- | --- |
-| wendy / Wendy | Bras nus, carré sombre à frange ; combinaison grise pendant le sauvetage. | wendy-idle, wendy-walk et wendy-run en C03 | C01, C03, C04, C06, C08, R32 |
+| wendy / Wendy | Bras nus, carré sombre à frange ; combinaison grise pendant le sauvetage. | wendy-idle, wendy-walk, wendy-run et wendy-crouch en C03 | C01, C03, C04, C06, C08, R32 |
 | joe / Joe Hermit | Cheveux bruns ébouriffés, pas de casque permanent ; gilet clair de secours. | joe-mcsx-idle | C02, C07 |
 | morrow / Morrow | Peau brune, cheveux courts texturés, barbe ; veste de bord crème WY. | morrow-idle — catalogue mains libres | C05 — pistolet Canvas conservé |
 | kirsh / Kirsh | Cheveux platine courts, col roulé noir, tenue grise. | kirsh-idle — catalogue | Catalogue / autres fonctions ; aucune tâche talk identifiée |
-| sylvia / Dame Sylvia | Chevelure courte bouclée asymétrique, veste ivoire et col imprimé. | sylvia-idle | R01/C01, idle |
-| arthur / Arthur Sylvia | Lunettes fines, barbe, veste bleue à liseré orangé. | arthur-idle | R04 |
-| curly / Curly | Tresses sombres, frange séparée ; deux costumes distincts. | curly-idle — catalogue C03 ; curly-neverland-idle — monde R21/AE-21/C06 | R21, idle seulement |
-| boy / Boy Kavalier | Cheveux bouclés, robe de chambre crème à motifs verts ; pieds nus. | boy-idle | R31/C08, idle |
+| sylvia / Dame Sylvia | Chevelure courte bouclée asymétrique, veste ivoire et col imprimé. | sylvia-idle et sylvia-gesture | R01/C01, attente et dialogue |
+| arthur / Arthur Sylvia | Lunettes fines, barbe, veste bleue à liseré orangé. | arthur-idle et arthur-gesture | R04, attente et dialogue |
+| curly / Curly | Tresses sombres, frange séparée ; deux costumes distincts. | curly-idle au catalogue, curly-neverland-idle et curly-neverland-gesture en C06 | R21, attente et dialogue |
+| boy / Boy Kavalier | Cheveux bouclés, robe de chambre crème à motifs verts ; pieds nus. | boy-idle et boy-gesture | R31/C08, attente et dialogue |
 | nibs / Nibs | Cheveux roux et palette brune distincte. | nibs-idle — catalogue | Catalogue / autres fonctions ; aucune tâche talk identifiée |
 | smee / Smee | Portrait FX : cheveux courts texturés, moustache et barbe courte ; combinaison grise du groupe officiel D23. | smee-idle — catalogue | Aucune tâche talk ni nouveau PNJ |
 | slightly / Slightly | Portrait FX : cheveux noirs avec raie latérale ; combinaison grise à manches longues du groupe D23. | slightly-idle — catalogue | Aucune tâche talk ni nouveau PNJ |
@@ -342,7 +366,7 @@ Les sources visuelles sont décrites dans [references.md](references.md). Les ph
 
 Les trois personnages jouables sont Wendy, Joe et Morrow. Les 26 tenues couvrent 25 rôles distincts. Curly dispose de deux tenues. La silhouette individuelle de Sullivan reste provisoire.
 
-La tenue grise de Wendy couvre le repos et les deux allures en C03, les mains libres. Le massicot, le portage, les conduits et l’accroupissement conservent les animations existantes. Le costume de sauvetage de Curly et celui de Nibs ont aussi une garde C03 ; leur fallback animé garde la palette grise dans ce chapitre pour éviter un changement de couleur entre attente et marche. Kirsh conserve un sélecteur idle sain sans arme, mais les tâches qui le nomment dessinent des dispositifs et ne le font pas apparaître comme PNJ talk.
+La tenue grise de Wendy couvre le repos, la marche, la course et le déplacement accroupi en C03, les mains libres. Le portage et les actions spécifiques conservent les animations existantes. Le costume de sauvetage de Curly et celui de Nibs ont aussi une garde C03 ; leur fallback animé garde la palette grise dans ce chapitre pour éviter un changement de couleur entre attente et marche. Kirsh conserve un sélecteur idle sain sans arme, mais les tâches qui le nomment dessinent des dispositifs et ne le font pas apparaître comme PNJ talk.
 
 Arthur sain reste distinct d’Arthur infecté (`eye_host`). Joe porte déjà son fusil dans sa pose PNG : un second dessin de MCS-X serait incorrect. Les tenues, vues opposées, interactions, attaques, blessures et animations faciales de chaque personnage restent à couvrir séparément.
 
@@ -590,7 +614,7 @@ Les six matériaux ci-dessus ont un effet de bruit dans le jeu. Ils ne constitue
 ## 10. Manquants prioritaires et critères de clôture
 
 1. Vérifier une référence individuelle de Sullivan. Sa silhouette provisoire complète le registre des 25 rôles.
-2. Compléter les actions de Wendy en tenue de sauvetage et les cycles des 25 autres tenues. Pour les silhouettes réservées au catalogue, identifier une action et un costume réellement présents en jeu avant tout raccord supplémentaire.
+2. Compléter les transitions, déplacements et actions des cinq tenues animées. Les 21 autres tenues attendent leurs premiers cycles PNG. Pour les silhouettes réservées au catalogue, identifier une action et un costume réellement présents en jeu avant tout raccord supplémentaire.
 3. Compléter les transitions et angles manquants des huit profils de créatures. Les 72 poses du lecteur manuel et leurs limites figurent dans `inventory.json`.
 4. Compléter les armes et accessoires des treize lignes de référence, puis les variantes des 49 types de props ; garder les outils inventés séparés de l’équipement attesté.
 5. Documenter véhicules, vaisseau, terrains et extérieurs avant génération ; ne pas remplacer les inconnues par un modèle générique présenté comme canon.

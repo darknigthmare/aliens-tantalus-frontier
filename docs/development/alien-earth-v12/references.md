@@ -1,5 +1,19 @@
 # Références visuelles — Alien: Earth V12
 
+## PASS18 — Marche basse et gestes des quatre interlocuteurs
+
+Les dessins de départ proviennent de la révision `9f72a6bfc655f2bec3d70d606c4a020e79d8817f`. Chaque paire de planches reprend une silhouette distincte. Les profils gauche et droit sont des adaptations séparées d’ImageGen. Chaque PNG conserve les octets d’origine. La sélection des cadres, de la ligne du sol et des pivots intervient pendant le rendu.
+
+| Tenue et pose source | Scène | Profil gauche | Profil droit |
+| --- | --- | --- | --- |
+| [Wendy](../../../modules/alien-earth/v12/assets/raster-v12/wendy-idle.png) | Pas accroupi en C03, dont R51 | [4 poses](../../../modules/alien-earth/v12/assets/raster-v12/wendy-crouch-left.png) | [4 poses](../../../modules/alien-earth/v12/assets/raster-v12/wendy-crouch-right.png) |
+| [Dame Sylvia](../../../modules/alien-earth/v12/assets/raster-v12/sylvia-idle.png) | Accueil en R01 · AE-01 | [4 poses](../../../modules/alien-earth/v12/assets/raster-v12/sylvia-gesture-left.png) | [4 poses](../../../modules/alien-earth/v12/assets/raster-v12/sylvia-gesture-right.png) |
+| [Arthur](../../../modules/alien-earth/v12/assets/raster-v12/arthur-idle.png) | Lunettes en R04 · AE-04 | [4 poses](../../../modules/alien-earth/v12/assets/raster-v12/arthur-gesture-left.png) | [4 poses](../../../modules/alien-earth/v12/assets/raster-v12/arthur-gesture-right.png) |
+| [Curly](../../../modules/alien-earth/v12/assets/raster-v12/curly-neverland-idle.png) | Salut en R21 · AE-21 | [4 poses](../../../modules/alien-earth/v12/assets/raster-v12/curly-neverland-gesture-left.png) | [4 poses](../../../modules/alien-earth/v12/assets/raster-v12/curly-neverland-gesture-right.png) |
+| [Boy Kavalier](../../../modules/alien-earth/v12/assets/raster-v12/boy-idle.png) | Explication en R31 · AE-31 | [4 poses](../../../modules/alien-earth/v12/assets/raster-v12/boy-gesture-left.png) | [4 poses](../../../modules/alien-earth/v12/assets/raster-v12/boy-gesture-right.png) |
+
+Les deux profils de Wendy comportent des poses d’appui proches l’une de l’autre. Les gestes peuvent changer de main entre deux poses, notamment pour Sylvia, Arthur et Curly. Le visage, les mains, les chaussures et les accessoires varient aussi selon la direction. Le jeu reprend la tenue marine de Curly pour sa seule conversation de Neverland. La silhouette de sauvetage reste distincte. Les repères et empreintes sont dans le [manifeste](manifest.json), les consignes exactes dans le [journal de génération](generation-ledger.json).
+
 ## PASS17 — Wendy en tenue de sauvetage
 
 Les quatre planches de marche et de course proviennent de la [pose fixe du dépôt](../../../modules/alien-earth/v12/assets/raster-v12/wendy-idle.png) à la révision `4a171aa42d14544370e9baa804eaf24bf2f4c680`. Chaque planche conserve les octets de sortie d’ImageGen. Le rendu sélectionne quatre cadres dans une image transparente de 1 024 × 1 536 pixels. Aucune symétrie ne sert à fabriquer le profil opposé.

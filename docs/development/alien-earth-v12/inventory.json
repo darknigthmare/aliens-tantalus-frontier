@@ -16,7 +16,7 @@
     "creatureProfiles": 8,
     "gameplayEquipmentEntries": 21,
     "visualEquipmentReferenceRows": 13,
-    "generatedImages": 142,
+    "generatedImages": 152,
     "completeRoomRasterBackgrounds": 70,
     "archivePortraits": 20,
     "organismGuidePlates": 8,
@@ -25,9 +25,9 @@
     "animatedCreatureFamilies": 8,
     "vehicleExteriorSprites": 2,
     "planetTextures": 2,
-    "humanAnimationSheets": 4,
-    "humanAnimationFrames": 16,
-    "humanAnimatedCostumes": 1
+    "humanAnimationSheets": 14,
+    "humanAnimationFrames": 56,
+    "humanAnimatedCostumes": 5
   },
   "chapters": [
     {
@@ -10441,7 +10441,9 @@
         "wendy-walk-left",
         "wendy-walk-right",
         "wendy-run-left",
-        "wendy-run-right"
+        "wendy-run-right",
+        "wendy-crouch-left",
+        "wendy-crouch-right"
       ],
       "movementRooms": [
         "R09",
@@ -10449,7 +10451,8 @@
         "R11",
         "R12",
         "R37",
-        "R38"
+        "R38",
+        "R51"
       ]
     },
     {
@@ -10529,7 +10532,14 @@
       ],
       "playableChapters": [],
       "screenExact": false,
-      "generatedAssetScope": "C01/index0, dialogue natif R01 et aperçu, attente mains libres seulement."
+      "generatedAssetScope": "C01/index0, dialogue natif R01 et aperçu, attente mains libres seulement.",
+      "movementSheets": [
+        "sylvia-gesture-left",
+        "sylvia-gesture-right"
+      ],
+      "movementRooms": [
+        "R01"
+      ]
     },
     {
       "id": "arthur",
@@ -10548,7 +10558,14 @@
         "R04"
       ],
       "playableChapters": [],
-      "screenExact": false
+      "screenExact": false,
+      "movementSheets": [
+        "arthur-gesture-left",
+        "arthur-gesture-right"
+      ],
+      "movementRooms": [
+        "R04"
+      ]
     },
     {
       "id": "curly",
@@ -10568,7 +10585,14 @@
       ],
       "playableChapters": [],
       "screenExact": false,
-      "archivePortrait": "AR-09"
+      "archivePortrait": "AR-09",
+      "movementSheets": [
+        "curly-neverland-gesture-left",
+        "curly-neverland-gesture-right"
+      ],
+      "movementRooms": [
+        "R21"
+      ]
     },
     {
       "id": "boy",
@@ -10588,7 +10612,14 @@
       ],
       "playableChapters": [],
       "screenExact": false,
-      "generatedAssetScope": "C08/index7, dialogue natif R31 et aperçu, attente mains libres seulement."
+      "generatedAssetScope": "C08/index7, dialogue natif R31 et aperçu, attente mains libres seulement.",
+      "movementSheets": [
+        "boy-gesture-left",
+        "boy-gesture-right"
+      ],
+      "movementRooms": [
+        "R31"
+      ]
     },
     {
       "id": "nibs",
@@ -13904,6 +13935,138 @@
         "R38"
       ],
       "animationFrames": 4
+    },
+    {
+      "id": "wendy-crouch-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/wendy-crouch-left.png",
+      "kind": "cycle",
+      "useSurface": "player-and-codex",
+      "scope": "Wendy · Déplacement accroupi à gauche en quatre poses. Sur le terrain et en conduit au chapitre 3.",
+      "rooms": [
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R37",
+        "R38",
+        "R51"
+      ],
+      "task": null,
+      "animationFrames": 4
+    },
+    {
+      "id": "wendy-crouch-right",
+      "path": "modules/alien-earth/v12/assets/raster-v12/wendy-crouch-right.png",
+      "kind": "cycle",
+      "useSurface": "player-and-codex",
+      "scope": "Wendy · Déplacement accroupi à droite en quatre poses. Sur le terrain et en conduit au chapitre 3.",
+      "rooms": [
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R37",
+        "R38",
+        "R51"
+      ],
+      "task": null,
+      "animationFrames": 4
+    },
+    {
+      "id": "sylvia-gesture-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/sylvia-gesture-left.png",
+      "kind": "cycle",
+      "useSurface": "actor-dialogue-and-codex",
+      "scope": "Dame Sylvia · Geste d’accueil à gauche en quatre poses. Approche et dialogue de la tâche AE-01.",
+      "rooms": [
+        "R01"
+      ],
+      "task": "AE-01",
+      "animationFrames": 4
+    },
+    {
+      "id": "sylvia-gesture-right",
+      "path": "modules/alien-earth/v12/assets/raster-v12/sylvia-gesture-right.png",
+      "kind": "cycle",
+      "useSurface": "actor-dialogue-and-codex",
+      "scope": "Dame Sylvia · Geste d’accueil à droite en quatre poses. Approche et dialogue de la tâche AE-01.",
+      "rooms": [
+        "R01"
+      ],
+      "task": "AE-01",
+      "animationFrames": 4
+    },
+    {
+      "id": "arthur-gesture-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/arthur-gesture-left.png",
+      "kind": "cycle",
+      "useSurface": "actor-dialogue-and-codex",
+      "scope": "Arthur · Geste vers les lunettes à gauche en quatre poses. Approche et dialogue de la tâche AE-04.",
+      "rooms": [
+        "R04"
+      ],
+      "task": "AE-04",
+      "animationFrames": 4
+    },
+    {
+      "id": "arthur-gesture-right",
+      "path": "modules/alien-earth/v12/assets/raster-v12/arthur-gesture-right.png",
+      "kind": "cycle",
+      "useSurface": "actor-dialogue-and-codex",
+      "scope": "Arthur · Geste vers les lunettes à droite en quatre poses. Approche et dialogue de la tâche AE-04.",
+      "rooms": [
+        "R04"
+      ],
+      "task": "AE-04",
+      "animationFrames": 4
+    },
+    {
+      "id": "curly-neverland-gesture-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/curly-neverland-gesture-left.png",
+      "kind": "cycle",
+      "useSurface": "actor-dialogue-and-codex",
+      "scope": "Curly · Salut à gauche en quatre poses. Approche et dialogue de la tâche AE-21.",
+      "rooms": [
+        "R21"
+      ],
+      "task": "AE-21",
+      "animationFrames": 4
+    },
+    {
+      "id": "curly-neverland-gesture-right",
+      "path": "modules/alien-earth/v12/assets/raster-v12/curly-neverland-gesture-right.png",
+      "kind": "cycle",
+      "useSurface": "actor-dialogue-and-codex",
+      "scope": "Curly · Salut à droite en quatre poses. Approche et dialogue de la tâche AE-21.",
+      "rooms": [
+        "R21"
+      ],
+      "task": "AE-21",
+      "animationFrames": 4
+    },
+    {
+      "id": "boy-gesture-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/boy-gesture-left.png",
+      "kind": "cycle",
+      "useSurface": "actor-dialogue-and-codex",
+      "scope": "Boy Kavalier · Geste d’explication à gauche en quatre poses. Approche et dialogue de la tâche AE-31.",
+      "rooms": [
+        "R31"
+      ],
+      "task": "AE-31",
+      "animationFrames": 4
+    },
+    {
+      "id": "boy-gesture-right",
+      "path": "modules/alien-earth/v12/assets/raster-v12/boy-gesture-right.png",
+      "kind": "cycle",
+      "useSurface": "actor-dialogue-and-codex",
+      "scope": "Boy Kavalier · Geste d’explication à droite en quatre poses. Approche et dialogue de la tâche AE-31.",
+      "rooms": [
+        "R31"
+      ],
+      "task": "AE-31",
+      "animationFrames": 4
     }
   ],
   "sourcesAsRecordedInV11": [
@@ -14257,7 +14420,7 @@
   "remaining": {
     "humansWithoutIndividualPNG": [],
     "creatureProfilesWithoutNewPNG": [],
-    "allCharacterAnimationSets": "Marche et course bilatérales disponibles pour la tenue de secours de Wendy. 25 autres tenues sans cycle PNG. Transitions, profils en profondeur et autres actions à compléter.",
+    "allCharacterAnimationSets": "Cinq tenues disposent de planches animées. Il reste 21 tenues sans cycle PNG ainsi que les transitions, actions complémentaires et profils de profondeur.",
     "allSceneCostumeVariants": "incomplete",
     "gameWorldUseMissingForGeneratedCharacters": [],
     "roomMetricBlueprints": "not obtained",
@@ -14684,6 +14847,28 @@
       "R38"
     ],
     "existingMechanicsChanged": false,
+    "schemaChanged": false,
+    "screenExact": false
+  },
+  "pass18_20261214": {
+    "newOriginalPngs": 10,
+    "poses": 40,
+    "crouchRooms": [
+      "R09",
+      "R10",
+      "R11",
+      "R12",
+      "R37",
+      "R38",
+      "R51"
+    ],
+    "speakers": {
+      "sylvia": "AE-01",
+      "arthur": "AE-04",
+      "curly-neverland": "AE-21",
+      "boy": "AE-31"
+    },
+    "touchCrouch": true,
     "schemaChanged": false,
     "screenExact": false
   }

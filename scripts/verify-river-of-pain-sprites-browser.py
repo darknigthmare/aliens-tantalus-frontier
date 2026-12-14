@@ -163,8 +163,16 @@ COMPOSITION = r"""({offset,limit}) => {
         const resident=ROP_DATA.life.residents.find(def=>def.id===id);
         if(resident)body.appearance=resident;
         const sneak=a.pose.startsWith('sneak');
-        if(a.pose.startsWith('walk')||sneak){
+        const run=a.pose.startsWith('run');
+        if(a.pose.startsWith('walk')||sneak||run){
           body.walk=(Number(a.pose.slice(-1))-.5)*Math.PI/2;
+          if(run){
+            const dt=.025,speed=(id==='newt'?200:250)*1.45;
+            renderer.fidelitySim.s.elapsed=0;
+            registry.moving(renderer,'player:'+id,{x:-speed*dt,z:body.z,stamina:100,walk:body.walk-speed*dt/18});
+            body.stamina=100-dt*21;
+            renderer.fidelitySim.s.elapsed=dt;
+          }
           renderer.reduced=false;
         }
         body.crouch=a.pose==='crouch'||sneak;body.stowed=a.pose==='stowed'||a.pose.startsWith('walk')
@@ -248,28 +256,36 @@ def campaign_journey(frame, report, check, output):
     constructor = "const sim=new C.Simulation(C.createState(difficulty,mode))"
     tick = "sim.update(.05,input);sim.drain();timing.ticks++;"
     check("Recognized the original pilot constructor and update", pilot.count(constructor) == pilot.count(tick) == 1)
-    pilot = pilot.replace(constructor, "const sim=ROP_APP.simulation").replace(tick, tick + "observe(sim,timing.ticks);")
+    pilot = pilot.replace(constructor, "const sim=ROP_APP.simulation").replace(tick, tick + "observe(sim,timing.ticks,input);")
     driver = """() => {
       const C=ROP_CORE,D=ROP_DATA,renderer=ROP_APP.renderer;
       const require=path=>window['ROP_'+path.split('/').at(-1).split('.')[0].toUpperCase()];
       const visits=[],rooms=new Set(),chapters=new Set(),frames=[];
-      const walks={}, drawn=new Set(), nativeDraw=ROP_SPRITES.draw;
+      const walks={}, runs={}, crouched={}, drawn=new Set(), nativeDraw=ROP_SPRITES.draw;
+      // The recovered pilot crouches as Newt only. Anne's low steps have
+      // their own keyboard test. Never steer the pilot to force a capture.
+      const expectedRuns=ROP_SPRITES.entries.filter(e=>e.asset.pose.startsWith('run')).map(e=>e.asset.id);
+      const expectedLow=ROP_SPRITES.entries.filter(e=>e.asset.pose.startsWith('sneak')&&
+        e.asset.targetIds[0]==='newt').map(e=>e.asset.id);
       const wanted=ROP_SPRITES.entries.filter(e=>e.asset.pose.startsWith('walk')).map(e=>e.asset.id);
       ROP_SPRITES.draw=function(ctx,entry,placement){
         const ok=nativeDraw.call(this,ctx,entry,placement);
-        if(ok && ctx===renderer.ctx && entry.asset.pose.startsWith('walk'))drawn.add(entry.asset.id);
+        if(ok && ctx===renderer.ctx && /^(walk|run|sneak)[1-4]$/.test(entry.asset.pose))drawn.add(entry.asset.id);
         return ok;
       };
-      function observe(sim,tick) {
+      function observe(sim,tick,input) {
         const s=sim.s;
         if(visits.at(-1)?.room!==s.room) visits.push({room:s.room,tick,chapter:s.chapter+1});
         const passage=s.passages.transit;
         const stairs=passage?.stage==='travel'&&passage.type==='stairs';
-        const eligible=stairs||(!passage&&!s.player.crouch&&['anne','newt'].includes(s.character));
+        const eligible=stairs||(!passage&&['anne','newt'].includes(s.character)&&(input.x||input.z));
+        const gait=stairs?'walk':s.player.crouch?'sneak':input.sprint?'run':'walk';
+        const targets=gait==='walk'?walks:gait==='run'?runs:crouched;
+        const requested=gait==='walk'?wanted:gait==='run'?expectedRuns:expectedLow;
         const phase=stairs?Math.min(1,passage.timer/passage.duration)*26:s.player.walk;
         const late=s.character==='newt'&&s.phase>=3;
-        const expected=s.character+(late?'-late':'')+'-walk'+(1+Math.floor(phase*2/Math.PI)%4)+'-right';
-        const sample=eligible&&wanted.includes(expected)&&!walks[expected];
+        const expected=s.character+(late?'-late':'')+'-'+gait+(1+Math.floor(phase*2/Math.PI)%4)+'-right';
+        const sample=eligible&&requested.includes(expected)&&!targets[expected];
         if(sample||!rooms.has(s.room)||!chapters.has(s.chapter)){
           drawn.clear();
           rooms.add(s.room);
@@ -277,7 +293,7 @@ def campaign_journey(frame, report, check, output):
           renderer.render(sim,.05);
           frames.push({room:s.room,tick,chapter:s.chapter+1,x:s.player.x,z:s.player.z});
           if(sample && drawn.has(expected)){
-            walks[expected]={room:s.room,tick,chapter:s.chapter+1,phase,stairs,wardrobe:late?'late':'normal',
+            targets[expected]={room:s.room,tick,chapter:s.chapter+1,phase,stairs,stamina:s.player.stamina,facing:s.player.facing,wardrobe:late?'late':'normal',
               png:document.getElementById('scene').toDataURL('image/png').split(',')[1]};
           }
         }
@@ -288,7 +304,7 @@ def campaign_journey(frame, report, check, output):
       finally { ROP_SPRITES.draw=nativeDraw; }
       const {state,...progress}=result;
       const restored=ROP_CORE.parseSave(ROP_APP.simulation.save());
-      return {visits,rooms:[...rooms],chaptersRendered:chapters.size,frames,progress,walks,wanted,
+      return {visits,rooms:[...rooms],chaptersRendered:chapters.size,frames,progress,walks,wanted,runs,expectedRuns,crouched,expectedLow,
         savedStatus:restored.state?.status??restored.status,active:state===ROP_APP.simulation.s};
     }"""
     # Keep the opening briefing on screen. The deterministic pilot advances the
@@ -300,8 +316,9 @@ def campaign_journey(frame, report, check, output):
     }"""))
     result = frame.evaluate(driver)
     report["campaign"] = result
-    for key, row in result["walks"].items():
-        if key not in result["wanted"] or not key.isascii() or not key.replace("-", "").isalnum():
+    allowed = set(result["wanted"] + result["expectedRuns"] + result["expectedLow"])
+    for key, row in {**result["walks"], **result["runs"], **result["crouched"]}.items():
+        if key not in allowed or not key.isascii() or not key.replace("-", "").isalnum():
             raise AssertionError("Unexpected captured asset name")
         data = base64.b64decode(row.pop("png"), validate=True)
         row["file"] = key + ".png"
@@ -310,6 +327,10 @@ def campaign_journey(frame, report, check, output):
         report["captures"].append({"file": row["file"], "kind": "native-campaign-canvas"})
     check("All admitted walk phases appeared during native traversal",
           len(result["wanted"]) > 0 and set(result["walks"]) == set(result["wanted"]))
+    check("All running phases appeared during native traversal",
+          len(result["expectedRuns"]) == 12 and set(result["runs"]) == set(result["expectedRuns"]))
+    check("Newt used both complete low cycles during native traversal",
+          len(result["expectedLow"]) == 8 and set(result["crouched"]) == set(result["expectedLow"]))
     progress = result["progress"]
     check("Completed the active game and parsed its final save",
           result["active"] and progress["passed"] and progress["status"] == result["savedStatus"] == "complete")
@@ -343,17 +364,21 @@ def movement_journey(page, report, check, output):
         page.get_by_role("button", name="REPRENDRE LE PARCOURS", exact=True).click()
         page.wait_for_function("n=>!ROP_APP.modal&&ROP_APP.simulation.s.chapter===n", arg=chapter - 1)
         ids = {pose: stem + "-" + pose + "-right" for pose in
-               ["idle", "crouch", "walk1", "walk2", "walk3", "walk4", "sneak1", "sneak2", "sneak3", "sneak4"]}
+               ["idle", "crouch", "walk1", "walk2", "walk3", "walk4", "sneak1", "sneak2", "sneak3", "sneak4",
+                "run1", "run2", "run3", "run4"]}
         # Observe successful draws only. Wait until the complete canvas frame
         # has been painted before recording the first occurrence of each pose.
         page.evaluate("""ids => {
-          const draw=ROP_SPRITES.draw, images={}, allowed=new Set(Object.values(ids));
-          window.__movement={images,stop(){ROP_SPRITES.draw=draw;delete window.__movement;}};
+          const draw=ROP_SPRITES.draw, images={}, mirrors={}, allowed=new Set(Object.values(ids));
+          window.__movement={images,mirrors,stop(){ROP_SPRITES.draw=draw;delete window.__movement;}};
           ROP_SPRITES.draw=function(ctx,entry,placement) {
             const ok=draw.apply(this,arguments), id=entry.asset.id;
-            if(ok&&ctx===ROP_APP.renderer.ctx&&allowed.has(id)&&!images[id]){
+            const target=placement.facing===-1?mirrors:images;
+            if(ok&&ctx===ROP_APP.renderer.ctx&&allowed.has(id)&&!target[id]&&
+                (target===images||entry.asset.pose.startsWith('run'))){
               const s=ROP_APP.simulation.s;
-              const row=images[id]={x:s.player.x,z:s.player.z,phase:s.phase,
+              const row=target[id]={x:s.player.x,z:s.player.z,phase:s.phase,facing:s.player.facing,
+                stamina:s.player.stamina,elapsed:s.elapsed,
                 crouch:s.player.crouch,walk:s.player.walk,chapter:s.chapter+1,room:s.room};
               queueMicrotask(()=>{row.png=document.getElementById('scene').toDataURL('image/png').split(',')[1]});
             }
@@ -381,25 +406,50 @@ def movement_journey(page, report, check, output):
             page.keyboard.press("KeyC")
             page.wait_for_function("!ROP_APP.simulation.s.player.crouch")
             advance("walk")
-            poses = page.evaluate("() => __movement.images")
+            # Return along the ground we just crossed before sprinting
+            # forward again. The source is the same PNG in both directions.
+            page.keyboard.down("ShiftLeft")
+            try:
+                page.keyboard.down("ArrowLeft")
+                try:
+                    page.wait_for_function("keys=>keys.every(id=>__movement.mirrors[id]?.png)",
+                                           arg=[ids["run" + str(i)] for i in range(1, 5)], timeout=30000)
+                finally:
+                    page.keyboard.up("ArrowLeft")
+                advance("run")
+            finally:
+                page.keyboard.up("ShiftLeft")
+            poses, mirrors = page.evaluate("() => [__movement.images,__movement.mirrors]")
         finally:
             page.evaluate("() => __movement.stop()")
 
-        check("All ten poses appeared in chapter " + str(chapter), set(poses) == set(ids.values()))
+        check("All fourteen poses appeared in chapter " + str(chapter), set(poses) == set(ids.values()))
         for pose, key in ids.items():
             row = poses[key]
             low = pose.startswith("sneak") or pose == "crouch"
             check("Correct chapter, wardrobe and stance for " + key,
                   (row["chapter"], row["phase"], row["crouch"]) == (chapter, phase, low))
-            if pose.startswith(("sneak", "walk")):
+            if pose.startswith(("sneak", "walk", "run")):
                 check("Step follows native travel for " + key,
-                      row["x"] > poses[ids["idle"]]["x"] and
+                      row["facing"] == 1 and (pose.startswith("run") or row["x"] > poses[ids["idle"]]["x"]) and
                       (int(row["walk"] * 2 / math.pi) % 4) + 1 == int(pose[-1]))
             data = base64.b64decode(row.pop("png"), validate=True)
             row.update(file=key + ".png", sha256=hashlib.sha256(data).hexdigest())
             (output / row["file"]).write_bytes(data)
             report["captures"].append({"file": row["file"], "kind": "native-keyboard-canvas"})
-        report["movement"][stem] = {"fixture": fixture.name, "chapter": chapter, "poses": poses}
+        check("Four sprint phases to the left in chapter " + str(chapter),
+              set(mirrors) == {ids["run" + str(i)] for i in range(1, 5)})
+        for key, row in mirrors.items():
+            check("Left and right sprints consume stamina in the same outfit for " + key,
+                  row["chapter"] == chapter and row["phase"] == phase and row["facing"] == -1 and
+                  not row["crouch"] and (int(row["walk"] * 2 / math.pi) % 4) + 1 == int(key.removesuffix('-right')[-1]) and
+                  row["elapsed"] < poses[key]["elapsed"] and row["stamina"] < poses[ids["idle"]]["stamina"]
+                  and poses[key]["stamina"] < poses[ids["idle"]]["stamina"])
+            data = base64.b64decode(row.pop("png"), validate=True)
+            row.update(file=key.removesuffix("-right") + "-left.png", sha256=hashlib.sha256(data).hexdigest())
+            (output / row["file"]).write_bytes(data)
+            report["captures"].append({"file": row["file"], "kind": "native-keyboard-canvas"})
+        report["movement"][stem] = {"fixture": fixture.name, "chapter": chapter, "poses": poses, "mirrors": mirrors}
 
 
 def main():
@@ -411,7 +461,7 @@ def main():
     mode.add_argument("--dlc-only", action="store_true", help="Wrapper and DLC only; no host title/return claim.")
     mode.add_argument("--file-only", action="store_true", help="Open the derived HTML directly as file://; no wrapper or host claim.")
     mode.add_argument("--movement-only", action="store_true",
-                      help="Exercise all low and upright steps in chapters 2, 7 and 15 via native imports.")
+                      help="Exercise low steps, walking and bidirectional sprints in chapters 2, 7 and 15 via native imports.")
     mode.add_argument("--campaign-only", action="store_true",
                       help="Run the native 16-chapter simulation pilot in the derived browser game.")
     args = parser.parse_args()

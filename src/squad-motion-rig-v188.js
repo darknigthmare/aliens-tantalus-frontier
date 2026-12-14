@@ -315,7 +315,7 @@ export function withSquadMotionRigV188(Base) {
           legs: rig.bodyRig.locomotionV129?.legs || null, contacts: rig.bodyRig.locomotionV129?.contacts || null,
           reachError: Math.max(finite(render.arms?.near?.reachError), finite(render.arms?.far?.reachError)),
           posture: rig.bodyRig.postureV188 || null, time: finite(this.animationTime),
-          likeness: painter ? { crewId: painter.crewId, slots: { ...painter.slots } } : null,
+          likeness: painter ? { crewId: painter.crewId, slots: { ...painter.slots }, images: painter.images } : null,
           ...(painter?.headSightV188 ? { headSightV188: painter.headSightV188 } : {}) };
       }
       // Health bar and telemetry, exactly as the old path draws them.

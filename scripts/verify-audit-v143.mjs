@@ -153,7 +153,63 @@ const REVIEWED_CAMPAIGN_ART_PASS17 = [
   '/assets/story/covenant-pass17/wheat.png',
   '/assets/story/covenant-pass17/windfall.png'
 ];
-const REVIEWED_RUNTIME_ART_V188 = [...ASPHODELE_RUNTIME_ART_V188, ...ACT5_RUNTIME_ART_V188, ...BIOLOGICAL_RUNTIME_ART_V188, ...PROLOGUE_RUNTIME_ART_V188, ...CARGO_ABYSS_RUNTIME_ART_V188, ...HADAL_RUNTIME_ART_V188, ...BROODSTORM_QUEEN_RUNTIME_ART_V188, ...QUEEN_MOTHER_RUNTIME_ART_V188, ...QUEEN_MOTHER_GUARD_RUNTIME_ART_V188, ...QUEEN_MOTHER_CHOIR_RUNTIME_ART_V188, ...REVIEWED_STORY_ART_PASS9, ...REVIEWED_STORY_ART_PASS10, ...REVIEWED_STORY_ART_PASS11, ...REVIEWED_STORY_ART_PASS13, ...REVIEWED_STORY_ART_PASS14, ...REVIEWED_STORY_ART_PASS15, ...REVIEWED_CAMPAIGN_ART_PASS16, ...REVIEWED_CAMPAIGN_ART_PASS17];
+const REVIEWED_CAMPAIGN_ART_PASS18 = [
+  '/assets/abyss/pass18/channel.png',
+  '/assets/abyss/pass18/lifeboat.png',
+  '/assets/abyss/pass18/lighthouse.png',
+  '/assets/abyss/pass18/pier.png',
+  '/assets/story/covenant-pass18/bridge.png',
+  '/assets/story/covenant-pass18/cabin.png',
+  '/assets/story/covenant-pass18/cargo.png',
+  '/assets/story/covenant-pass18/catacomb.png',
+  '/assets/story/covenant-pass18/cistern.png',
+  '/assets/story/covenant-pass18/colonistvault.png',
+  '/assets/story/covenant-pass18/comms.png',
+  '/assets/story/covenant-pass18/coolantduct.png',
+  '/assets/story/covenant-pass18/coolantwalk.png',
+  '/assets/story/covenant-pass18/corridor.png',
+  '/assets/story/covenant-pass18/court.png',
+  '/assets/story/covenant-pass18/cryo.png',
+  '/assets/story/covenant-pass18/crypt.png',
+  '/assets/story/covenant-pass18/davidquarters.png',
+  '/assets/story/covenant-pass18/effigybasin.png',
+  '/assets/story/covenant-pass18/embryos.png',
+  '/assets/story/covenant-pass18/evaclocker.png',
+  '/assets/story/covenant-pass18/evaprep.png',
+  '/assets/story/covenant-pass18/filterduct.png',
+  '/assets/story/covenant-pass18/freightduct.png',
+  '/assets/story/covenant-pass18/funeralairlock.png',
+  '/assets/story/covenant-pass18/gallery.png',
+  '/assets/story/covenant-pass18/infirmary.png',
+  '/assets/story/covenant-pass18/landercockpit.png',
+  '/assets/story/covenant-pass18/landerhold.png',
+  '/assets/story/covenant-pass18/landermed.png',
+  '/assets/story/covenant-pass18/medlander.png',
+  '/assets/story/covenant-pass18/musicroom.png',
+  '/assets/story/covenant-pass18/nave.png',
+  '/assets/story/covenant-pass18/relay.png',
+  '/assets/story/covenant-pass18/reliquary.png',
+  '/assets/story/covenant-pass18/returncryo.png',
+  '/assets/story/covenant-pass18/sailaccess.png',
+  '/assets/story/covenant-pass18/service.png',
+  '/assets/story/covenant-pass18/shaw.png',
+  '/assets/story/covenant-pass18/sluiceworks.png',
+  '/assets/story/covenant-pass18/stores.png',
+  '/assets/story/covenant-pass18/undercroft.png',
+  '/assets/story/covenant-pass18/washroom.png',
+  '/assets/story/covenant-pass18/whiteroom.png',
+  '/assets/story/covenant-pass18/workshop.png',
+  '/assets/story/ensembles-pass18/crew-01.png',
+  '/assets/story/ensembles-pass18/crew-02.png',
+  '/assets/story/ensembles-pass18/crew-03.png',
+  '/assets/story/ensembles-pass18/crew-04.png',
+  '/assets/story/ensembles-pass18/jackets-01.png',
+  '/assets/story/ensembles-pass18/jackets-02.png',
+  '/assets/story/ensembles-pass18/jackets-03.png',
+  '/assets/story/ensembles-pass18/jackets-04.png'
+];
+const REVIEWED_RUNTIME_ART_THROUGH_PASS17 = [...ASPHODELE_RUNTIME_ART_V188, ...ACT5_RUNTIME_ART_V188, ...BIOLOGICAL_RUNTIME_ART_V188, ...PROLOGUE_RUNTIME_ART_V188, ...CARGO_ABYSS_RUNTIME_ART_V188, ...HADAL_RUNTIME_ART_V188, ...BROODSTORM_QUEEN_RUNTIME_ART_V188, ...QUEEN_MOTHER_RUNTIME_ART_V188, ...QUEEN_MOTHER_GUARD_RUNTIME_ART_V188, ...QUEEN_MOTHER_CHOIR_RUNTIME_ART_V188, ...REVIEWED_STORY_ART_PASS9, ...REVIEWED_STORY_ART_PASS10, ...REVIEWED_STORY_ART_PASS11, ...REVIEWED_STORY_ART_PASS13, ...REVIEWED_STORY_ART_PASS14, ...REVIEWED_STORY_ART_PASS15, ...REVIEWED_CAMPAIGN_ART_PASS16, ...REVIEWED_CAMPAIGN_ART_PASS17];
+const REVIEWED_RUNTIME_ART_V188 = [...REVIEWED_RUNTIME_ART_THROUGH_PASS17, ...REVIEWED_CAMPAIGN_ART_PASS18];
 const ORIGIN = 'https://tantalus.test';
 const req = (path, options) => new Request(new URL(path, ORIGIN), options);
 function response(path, { private: secret = false, status = 200, mime, vary } = {}) {
@@ -421,7 +477,7 @@ test('PASS10 to PASS12 music stays optional and replays only complete WebM respo
 });
 test('Reviewed scene art: Asphodele, Act V, biological evidence, prologue, Matriarch, MANTA, HADAL, Broodstorm, Queen Mother and adapted guards stay lazy through installation and survive a later network interruption', async () => {
   const h = host();
-  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-bibles-pass8-20261210-bibles-pass9-20261212-bibles-pass10-20261212-bibles-pass11-20261212-bibles-pass12-20261213-bibles-pass13-20261213-bibles-pass14-20261213-bibles-pass15-20261214-bibles-pass16-20261214-bibles-pass17-20261214');
+  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-bibles-pass8-20261210-bibles-pass9-20261212-bibles-pass10-20261212-bibles-pass11-20261212-bibles-pass12-20261213-bibles-pass13-20261213-bibles-pass14-20261213-bibles-pass15-20261214-bibles-pass16-20261214-bibles-pass17-20261214-bibles-pass18-20261214');
   await h.dispatch('install');
   const cache = await h.caches.open(h.api.CACHE);
   assert.equal(h.api.SHELL.filter(path => path === '/src/biological-art-v188.js').length, 1,
@@ -453,7 +509,7 @@ test('Reviewed scene art: Asphodele, Act V, biological evidence, prologue, Matri
   assert.equal(h.api.SHELL.filter(path => path === '/src/queen-mother-choir-art-v188.js').length, 1,
     'the original local Choir renderer is an explicit offline-shell dependency');
   assert.ok(await cache.match(req('/src/queen-mother-choir-art-v188.js')));
-  for (const path of ['/src/hive-world-organs-pass9.js', '/src/route-depot-art-pass9.js', '/src/mission-art-pass10.js', '/src/hive-world-nucleus-pass10.js', '/src/player-ensembles-pass11.js', '/src/route-depot-crossing-pass11.js', '/src/music-score-pass12.js', '/src/fronts-pass13.js', '/src/fronts-ui-pass13.js', '/src/player-ensembles-pass13.js', '/src/fronts-pass14.js', '/src/fronts-ui-pass14.js', '/src/player-ensembles-pass14.js', '/src/fronts-pass15.js', '/src/fronts-ui-pass15.js', '/src/nacre-pursuit-pass15.js', '/src/nacre-pursuit-ui-pass15.js', '/src/player-ensembles-pass15.js', '/src/nacre-depths-pass16.js', '/src/nacre-depths-ui-pass16.js', '/src/nacre-wrecks-pass17.js', '/src/nacre-wrecks-ui-pass17.js']) {
+  for (const path of ['/src/hive-world-organs-pass9.js', '/src/route-depot-art-pass9.js', '/src/mission-art-pass10.js', '/src/hive-world-nucleus-pass10.js', '/src/player-ensembles-pass11.js', '/src/route-depot-crossing-pass11.js', '/src/music-score-pass12.js', '/src/fronts-pass13.js', '/src/fronts-ui-pass13.js', '/src/player-ensembles-pass13.js', '/src/fronts-pass14.js', '/src/fronts-ui-pass14.js', '/src/player-ensembles-pass14.js', '/src/fronts-pass15.js', '/src/fronts-ui-pass15.js', '/src/nacre-pursuit-pass15.js', '/src/nacre-pursuit-ui-pass15.js', '/src/player-ensembles-pass15.js', '/src/nacre-depths-pass16.js', '/src/nacre-depths-ui-pass16.js', '/src/nacre-wrecks-pass17.js', '/src/nacre-wrecks-ui-pass17.js', '/src/nacre-lighthouse-pass18.js', '/src/nacre-lighthouse-ui-pass18.js', '/src/squad-crew-profiles-pass18.js']) {
     assert.equal(h.api.SHELL.filter(entry => entry === path).length, 1, path);
     assert.ok(await cache.match(req(path)), path);
   }
@@ -475,14 +531,37 @@ test('Reviewed scene art: Asphodele, Act V, biological evidence, prologue, Matri
   for (const path of REVIEWED_RUNTIME_ART_V188) assert.equal((await h.dispatch('fetch', { request: req(path) })).value.type, 'error');
   assert.equal((await cache.keys()).length, h.api.SHELL.length);
   h.network(async request => new Response(`art:${new URL(request.url).pathname}`, { headers: { 'content-type': 'image/png' } }));
-  for (const path of REVIEWED_RUNTIME_ART_V188) {
+  for (const path of REVIEWED_RUNTIME_ART_THROUGH_PASS17) {
     const fetched = await h.dispatch('fetch', { request: req(path) });
     assert.equal(fetched.intercepted, true);
     assert.equal(await fetched.value.text(), `art:${path}`);
   }
-  assert.equal((await cache.keys()).length, h.api.SHELL.length + REVIEWED_RUNTIME_ART_V188.length);
+  assert.equal((await cache.keys()).length, h.api.SHELL.length + REVIEWED_RUNTIME_ART_THROUGH_PASS17.length);
   h.network(async () => { throw new Error('offline after first view'); });
-  for (const path of REVIEWED_RUNTIME_ART_V188) assert.equal(await (await h.dispatch('fetch', { request: req(path) })).value.text(), `art:${path}`);
+  for (const path of REVIEWED_RUNTIME_ART_THROUGH_PASS17) assert.equal(await (await h.dispatch('fetch', { request: req(path) })).value.text(), `art:${path}`);
+  // A player can visit more scenes than the 256 optional cache slots.
+  // Verify each new image on arrival, then revisit the oldest and newest scenes.
+  const limit = 256;
+  assert.equal(new Set(REVIEWED_RUNTIME_ART_V188).size, REVIEWED_RUNTIME_ART_V188.length);
+  h.network(async request => new Response(`art:${new URL(request.url).pathname}`, { headers: { 'content-type': 'image/png' } }));
+  for (const path of REVIEWED_CAMPAIGN_ART_PASS18) {
+    const fetched = await h.dispatch('fetch', { request: req(path) });
+    assert.equal(fetched.intercepted, true, path);
+    assert.equal(await fetched.value.text(), `art:${path}`, path);
+    assert.equal(await (await cache.match(req(path))).text(), `art:${path}`, path);
+  }
+  const kept = REVIEWED_RUNTIME_ART_V188.slice(-limit);
+  const removed = REVIEWED_RUNTIME_ART_V188.slice(0, REVIEWED_RUNTIME_ART_V188.length - kept.length);
+  assert.equal((await cache.keys()).length, h.api.SHELL.length + kept.length);
+  h.network(async () => { throw new Error('offline after cache rotation'); });
+  for (const path of removed) {
+    assert.equal(await cache.match(req(path)), undefined, path);
+    assert.equal((await h.dispatch('fetch', { request: req(path) })).value.type, 'error', path);
+  }
+  for (const path of kept) {
+    assert.equal(await (await h.dispatch('fetch', { request: req(path) })).value.text(), `art:${path}`, path);
+  }
+  for (const path of h.api.SHELL) assert.ok(await cache.match(req(path)), path);
 });
 test('Reviewed scene art: exact paths reject unreviewed neighbors, out-of-scope hub art and private requests', async () => {
   const h = host(), path = '/assets/content/v188/cassius-core.png';
@@ -585,6 +664,11 @@ test('Reviewed scene art: exact paths reject unreviewed neighbors, out-of-scope 
     ...REVIEWED_CAMPAIGN_ART_PASS17.flatMap(artPath => [
       [artPath.replace(/\.png$/, '-extra.png'), {}], [artPath.replace(/\.png$/, '.webp'), {}],
       [artPath.replace('pass17/', 'pass17/nested/'), {}], [artPath.replace('pass17/', 'pass18/'), {}],
+      [artPath.replace('/assets/', '/ASSETS/'), {}], [artPath.replace('/assets/', '/%61ssets/'), {}]
+    ]),
+    ...REVIEWED_CAMPAIGN_ART_PASS18.flatMap(artPath => [
+      [artPath.replace(/\.png$/, '-extra.png'), {}], [artPath.replace(/\.png$/, '.webp'), {}],
+      [artPath.replace('pass18/', 'pass18/nested/'), {}], [artPath.replace('pass18/', 'pass19/'), {}],
       [artPath.replace('/assets/', '/ASSETS/'), {}], [artPath.replace('/assets/', '/%61ssets/'), {}]
     ]),
     ...REVIEWED_RUNTIME_ART_V188.flatMap(artPath => [

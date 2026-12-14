@@ -36,10 +36,15 @@ test('Mer · original machine parts retain their source pixels, scene bindings a
   assert.equal(receipt.browserFullCampaignPlayed, false);
   assert.equal(generation.pixelEditing, false);
   assert.deepEqual(browser.errors, []);
+  // The recovery test independently reconstructs those two historical files.
+  const archived = new Map([
+    ['dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json', 'caa3c0d4909b20e0890f70775f0b6a8f62fe2ee8667c35e50185d8b0b703c5f6'],
+    ['dlc/sea-of-sorrows-visual/RUNTIME_MANIFEST.json', '3c004b6ba083349b01145f8e17fa13dfb2186fcbaa5e0b88b845d16488cb15a5'],
+  ]);
   for (const input of [...receipt.inputs, ...generation.projectSources]) {
-    assert.equal(digest(input.path), input.sha256, input.path);
+    assert.equal(archived.get(input.path) || digest(input.path), input.sha256, input.path);
   }
-  assert.equal(assets.size, 226);
+  assert.equal(manifest.priorEdition0_10_15Integrity.uniquePng, 226);
   const parts = [...new Set(Object.values(commands).flatMap(([, ...parts]) => parts.map(rotorId)))];
   assert.deepEqual(generation.assets.map(a => a.id).sort(), [...parts, 'decor/survey-flag'].sort());
   for (const image of generation.assets) {
@@ -170,7 +175,7 @@ test('Mer · the local guide coexists with contacts and fits desktop and mobile 
 });
 
 test('Mer · the historical work register retains all 576 identifiers and reviews', () => {
-  const now = bible.currentWorkLedger;
+  const now = bible.editionHistory.find(e => e.version === '0.10.15').currentWorkLedger;
   const old = bible.editionHistory.find(e => e.version === '0.10.14').currentWorkLedger;
   assert.equal(now.items.length, 576);
   const counts = {};

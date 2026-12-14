@@ -94,8 +94,14 @@
     // painted after that layer, before any props, exits, crew or actors.
     background() {
       try {
+        // A fractional canvas scale can leave a translucent seam where
+        // two adjacent fills meet. Back that joint even in fallback mode.
+        if (root.CovenantSpriteRegistryV011?.INTERIORS?.[this.engine.room.id]) {
+          this.rect(0, 340, this.W, 223, '#162c31');
+        }
         super.background();
         if (this.engine.room.theme === 'juggernaut') this.drawLandscape(374);
+        else this.drawInterior();
       } finally {
         this.paintedTreeline = false;
       }
@@ -108,6 +114,80 @@
     temple(data, theme) {
       if ((theme === 'garden' || theme === 'necropolis') && this.drawLandscape(555)) return;
       return super.temple(data, theme);
+    }
+    // The native background owns the playable floor. The machinery in
+    // crawlspaces stops above its controls, and the sail deck has a rail.
+    drawInterior() {
+      const { room, state } = this.engine, id = room.id;
+      const sprite = this.spriteRegistry?.interior?.(id, room.theme, room.visual?.architecture);
+      if (!sprite) return false;
+      const { image, entry } = sprite, c = this.c;
+      const height = room.crawl ? 360 : id === 'sailaccess' ? 488 : id === 'whiteroom' ? 490
+        : room.archaeology ? (room.view === 'side' ? 549 : 525)
+        : ['funeralairlock','evaprep','landerhold','landercockpit','landermed','washroom','colonistvault'].includes(id)
+          ? 505 : 514;
+      const travel = Math.max(0, room.width - this.W);
+      const camera = Math.min(travel, Math.max(0, this.camera));
+      const ratio = this.reduceFX ? 0 : .16;
+      const scale = Math.max((this.W + travel * ratio) / entry.width, height / entry.height);
+      const w = scale * entry.width, h = scale * entry.height;
+      const x = (this.W - w) * .5 + (travel * .5 - camera) * ratio;
+      const light = id === 'whiteroom';
+      c.save();
+      try {
+        c.beginPath(); c.rect(0, 0, this.W, height); c.clip();
+        // Keep the existing animated aperture and radio traces, including
+        // their original camera anchors, over the static back wall.
+        if (id === 'cargo' || id === 'comms' || id === 'sluiceworks') {
+          c.beginPath(); c.rect(0, 0, this.W, height);
+          if (id === 'cargo') {
+            const sx = 2220 - this.camera * .52;
+            c.moveTo(sx - 161, 514);
+            for (const [dx, y] of [[-161,111],[-96,36],[300,36],[367,107],[367,514]]) c.lineTo(sx + dx, y);
+            c.closePath();
+          } else if (id === 'sluiceworks') {
+            c.rect(0, 362, this.W, 29);
+          } else c.rect(1290 - this.camera * .52 - 310, 138, 480, 198);
+          c.clip('evenodd');
+        }
+        c.drawImage(image, x, (height - h) * .51, w, h);
+        this.rect(0, 0, this.W, height, this.grad(0, 0, 0, height, [
+          [0, '#0818271e'], [.52, '#061b2106'], [.83, light ? '#e4ebea29' : '#06151f2c'],
+          [1, light ? '#d8d9d3' : room.crawl ? '#091b24' : '#172927cf']
+        ]));
+        if (!this.reduceFX) this.interiorAir(id, state.time, camera, height);
+      } finally { c.restore(); }
+      this.spriteDrawsV011.background++;
+      return true;
+    }
+    // Deterministic movement, based only on simulation time. No render
+    // timer or changes to the expedition profile, including in the journal.
+    interiorAir(id, time, camera, height) {
+      const cold = ['cryo','returncryo','embryos','colonistvault','service','coolantwalk','coolantduct'].includes(id);
+      const rain = ['medlander','landercockpit','washroom','cistern','sluiceworks','effigybasin'].includes(id);
+      const dust = ['court','nave','workshop','gallery','crypt','shaw','catacomb','undercroft',
+        'reliquary','davidquarters','musicroom','filterduct','stores','cargo'].includes(id);
+      if (!cold && !rain && !dust) return;
+      const span = this.W + 200;
+      if (cold) {
+        for (let i = 0; i < 11; i++) {
+          const x = (i * 279.3 + time * (6 + i % 4) - camera * .21 + span) % span - 100;
+          const y = height - 48 + 18 * Math.sin(i + time * .48);
+          this.glow(x, y, 99 + (i % 4) * 17, '#c3ecff22', .60 + .23 * Math.sin(time * .81 + i));
+        }
+        return;
+      }
+      for (let i = 0; i < 44; i++) {
+        const phase = i * 2.73 + time * (.6 + (i % 4) * .09);
+        const x = (i * 481.07 - camera * .23 + span) % span - 100;
+        if (rain) {
+          const y = (phase * 412) % (height + 50) - 25;
+          this.line([[x, y], [x - (id === 'medlander' ? 5 : 0), y + 15]], '#caedf846', 1);
+        } else {
+          const y = (i * 83.1 + time * (2 + i % 5)) % height;
+          this.ellipse(x + Math.sin(phase) * 10, y, 1.2, 1.2, '#fce5b951');
+        }
+      }
     }
     drawLandscape(height) {
       const { room, state } = this.engine;
@@ -373,12 +453,74 @@
     };
     image.src = art.path;
   }
+  // Use only the existing visited list. An imported profile and a chapter
+  // replay therefore reveal the same locations as the in-game map.
+  function landscapeJournal(body, engine) {
+    if (body.querySelector('.route-album')) return;
+    const records = root.CovenantSpriteRegistryV011;
+    const roomArt = id => records.INTERIORS[id] || records.LANDSCAPES[id] ||
+      (id === 'landing' && root.CovenantSpritesV011.entry('background', 'landing', 'idle', 'landing'));
+    const rooms = engine.data.rooms.filter(room => engine.state.visited.includes(room.id) && roomArt(room.id));
+    if (!rooms.length) return;
+    const d = body.ownerDocument, album = d.createElement('section');
+    album.className = 'route-album journal-group';
+    album.innerHTML = '<h3>Itinéraire photographique</h3><div class="route-tools"><button type="button" aria-label="Vue précédente">‹</button><select aria-label="Lieu visité"></select><button type="button" aria-label="Vue suivante">›</button></div><figure></figure><p class="notice" aria-live="polite"></p>';
+    const [prev,next] = album.querySelectorAll('button'), menu = album.querySelector('select');
+    const frame = album.querySelector('figure'), note = album.querySelector('p');
+    for (const room of rooms) {
+      const option = d.createElement('option');
+      option.value = room.id;
+      option.textContent = room.name;
+      menu.append(option);
+    }
+    function display(i) {
+      const index = (i + rooms.length) % rooms.length, room = rooms[index];
+      const art = roomArt(room.id);
+      menu.selectedIndex = index;
+      const img = d.createElement('img');
+      img.alt = room.name;
+      img.decoding = 'async';
+      img.width = art.width; img.height = art.height;
+      const caption = 'Chapitre ' + room.chapter + ' · ' + (index + 1) + ' / ' + rooms.length;
+      note.textContent = caption;
+      const fail = () => {
+        if (frame.firstChild !== img) return;
+        frame.replaceChildren();
+        note.textContent = caption + ' · Vue indisponible';
+      };
+      img.onerror = fail;
+      img.onload = () => {
+        if (img.naturalWidth !== art.width || img.naturalHeight !== art.height) fail();
+      };
+      frame.replaceChildren(img);
+      img.src = art.path;
+    }
+    prev.disabled = next.disabled = rooms.length === 1;
+    prev.onclick = () => display(menu.selectedIndex - 1);
+    next.onclick = () => display(menu.selectedIndex + 1);
+    menu.onchange = () => display(menu.selectedIndex);
+    body.append(album);
+    display(Math.max(0, rooms.findIndex(room => room.id === engine.room.id)));
+  }
   function installExpeditionRecords(engine) {
     const document = root.document, panel = document?.getElementById?.('panel');
     const body = document?.getElementById?.('panelBody');
     if (!panel || !body || !root.MutationObserver) return;
     const style = document.createElement('style');
     style.textContent = `
+.route-album.journal-group{min-width:0;grid-template-columns:minmax(250px,1fr) minmax(0,1.78fr);
+ grid-template-rows:1fr auto 1fr;gap:12px 20px;border-top:1px solid var(--line);padding-top:18px;margin-top:15px}
+.route-album h3{margin:0;align-self:end}
+.route-album .notice{margin:0;align-self:start;letter-spacing:.08em}
+.route-tools{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px}
+.route-tools select{background:#10221c;color:var(--ink);border:1px solid var(--line);padding:5px;width:100%;min-width:0;font:inherit}
+.route-tools button{padding:4px;font-size:21px;min-height:44px}
+.route-album figure{grid-column:2;grid-row:1/4;align-self:center;margin:0}
+@media(max-width:700px){
+ .route-album.journal-group{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
+ .route-album figure{grid-column:auto;grid-row:auto}
+}
+.route-album img{display:block;width:100%;height:auto;border:1px solid var(--line)}
 .expedition-record{display:flex;align-items:center;flex-wrap:wrap;gap:12px;border:1px solid var(--line);background:linear-gradient(115deg,#244037,#0a1915);padding:8px}
 .expedition-record canvas{width:min(162px,45%);height:auto;background:repeating-linear-gradient(0deg,#91aa980e 0 1px,transparent 1px 20px)}
 .expedition-record small{letter-spacing:.14em;color:var(--warm);font-size:10px}
@@ -408,6 +550,10 @@
     // the frame counter must never start another image request.
     new root.MutationObserver(changes => {
       if (!changes.some(change => change.target === body || change.target.id === 'codexRead')) return;
+      if (panel.open && body.querySelector('.journal-group:not(.route-album)')) {
+        landscapeJournal(body, engine);
+        return;
+      }
       const speaker = body.querySelector('.dialogue-scene .speaker-plate');
       if (panel.open && speaker && engine.conversation) {
         const id = engine.conversation;

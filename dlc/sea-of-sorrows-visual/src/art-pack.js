@@ -5,7 +5,7 @@
 root.SoSArtPack = {
   "version": 1,
   "coordinateSpace": "source-image-pixels",
-  "spriteCount": 226,
+  "spriteCount": 236,
   "assets": {
     "characters": {
       "adams": {
@@ -1105,6 +1105,276 @@ root.SoSArtPack = {
           "s39"
         ],
         "speaker": "cherbourg"
+      },
+      "decker-medkit": {
+        "src": "sprites/characters/decker-medkit.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          275,
+          11,
+          469,
+          1513
+        ],
+        "pivot": [
+          478,
+          1522
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Decker · Utiliser la trousse",
+        "sceneScope": [
+          "s09",
+          "s10",
+          "s11",
+          "s12",
+          "s13",
+          "s14",
+          "s15",
+          "s16",
+          "s17",
+          "s18",
+          "s19",
+          "s20",
+          "s21",
+          "s22",
+          "s23",
+          "s24",
+          "s25",
+          "s26",
+          "s27",
+          "s28",
+          "s29",
+          "s30",
+          "s31",
+          "s32",
+          "s33",
+          "s34",
+          "s35",
+          "s36",
+          "s37",
+          "s38",
+          "s39",
+          "s40",
+          "s41",
+          "s42",
+          "s43",
+          "s44",
+          "s45",
+          "s46",
+          "s47",
+          "s48",
+          "s49",
+          "s50"
+        ],
+        "weaponHidden": true,
+        "lampAnchor": [
+          568,
+          324
+        ],
+        "roleScope": [
+          "decker"
+        ],
+        "fieldItem": "medkit",
+        "heldProp": "equipment/medkit"
+      },
+      "decker-filter": {
+        "src": "sprites/characters/decker-filter.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          281,
+          17,
+          460,
+          1507
+        ],
+        "pivot": [
+          478,
+          1522
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Decker · Ajuster le masque",
+        "sceneScope": [
+          "s09",
+          "s10",
+          "s11",
+          "s12",
+          "s13",
+          "s14",
+          "s15",
+          "s16",
+          "s17",
+          "s18",
+          "s19",
+          "s20",
+          "s21",
+          "s22",
+          "s23",
+          "s24",
+          "s25",
+          "s26",
+          "s27",
+          "s28",
+          "s29",
+          "s30",
+          "s31",
+          "s32",
+          "s33",
+          "s34",
+          "s35",
+          "s36",
+          "s37",
+          "s38",
+          "s39",
+          "s40",
+          "s41",
+          "s42",
+          "s43",
+          "s44",
+          "s45",
+          "s46",
+          "s47",
+          "s48",
+          "s49",
+          "s50"
+        ],
+        "weaponHidden": true,
+        "lampAnchor": [
+          587,
+          340
+        ],
+        "roleScope": [
+          "decker"
+        ],
+        "fieldItem": "filter",
+        "heldProp": "equipment/filter"
+      },
+      "decker-tracker": {
+        "src": "sprites/characters/decker-tracker.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          270,
+          17,
+          575,
+          1508
+        ],
+        "pivot": [
+          480,
+          1523
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Decker · Lire le détecteur",
+        "sceneScope": [
+          "s09",
+          "s10",
+          "s11",
+          "s12",
+          "s13",
+          "s14",
+          "s15",
+          "s16",
+          "s17",
+          "s18",
+          "s19",
+          "s20",
+          "s21",
+          "s22",
+          "s23",
+          "s24",
+          "s25",
+          "s26",
+          "s27",
+          "s28",
+          "s29",
+          "s30",
+          "s31",
+          "s32",
+          "s33",
+          "s34",
+          "s35",
+          "s36",
+          "s37",
+          "s38",
+          "s39",
+          "s40",
+          "s41",
+          "s42",
+          "s43",
+          "s44",
+          "s45",
+          "s46",
+          "s47",
+          "s48",
+          "s49",
+          "s50"
+        ],
+        "weaponHidden": true,
+        "lampAnchor": [
+          567,
+          320
+        ],
+        "roleScope": [
+          "decker"
+        ],
+        "fieldItem": "tracker",
+        "heldProp": "equipment/tracker"
+      },
+      "decker-medical-seated": {
+        "src": "sprites/characters/decker-medical-seated.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          96,
+          15,
+          836,
+          1516
+        ],
+        "pivot": [
+          624,
+          1529
+        ],
+        "worldHeight": 82,
+        "facing": "right",
+        "label": "Decker · Assis dans l’infirmerie",
+        "sceneScope": [
+          "s03"
+        ],
+        "unarmedOnly": true,
+        "roleScope": [
+          "decker"
+        ],
+        "arrivalScope": "link-02-arrival",
+        "posture": "seated"
+      },
+      "decker-medical-rising": {
+        "src": "sprites/characters/decker-medical-rising.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          189,
+          40,
+          552,
+          1478
+        ],
+        "pivot": [
+          430,
+          1516
+        ],
+        "worldHeight": 94,
+        "facing": "right",
+        "label": "Decker · Lever du patient",
+        "sceneScope": [
+          "s03"
+        ],
+        "unarmedOnly": true,
+        "roleScope": [
+          "decker"
+        ],
+        "arrivalScope": "link-02-arrival",
+        "posture": "rising"
       }
     },
     "corpses": {
@@ -2388,6 +2658,77 @@ root.SoSArtPack = {
         "sceneScope": [
           "s01",
           "s02"
+        ],
+        "continuity": "audio_dirk_maggs_optional",
+        "mapNoteOnly": true
+      },
+      "audio-crawler": {
+        "src": "sprites/decor/audio-crawler.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          32,
+          76,
+          1469,
+          860
+        ],
+        "pivot": [
+          766.5,
+          506.0
+        ],
+        "worldHeight": 90,
+        "facing": "none",
+        "label": "Véhicule de relevé · variante audio",
+        "sceneScope": [
+          "s01",
+          "s02"
+        ],
+        "continuity": "audio_dirk_maggs_optional",
+        "mapNoteOnly": true
+      },
+      "audio-chair": {
+        "src": "sprites/decor/audio-chair.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          96,
+          101,
+          853,
+          1367
+        ],
+        "pivot": [
+          522.5,
+          784.5
+        ],
+        "worldHeight": 90,
+        "facing": "none",
+        "label": "Fauteuil de l’infirmerie · variante audio",
+        "sceneScope": [
+          "s08"
+        ],
+        "continuity": "audio_dirk_maggs_optional",
+        "mapNoteOnly": true
+      },
+      "audio-hood": {
+        "src": "sprites/decor/audio-hood.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          61,
+          9,
+          1384,
+          1007
+        ],
+        "pivot": [
+          753.0,
+          512.5
+        ],
+        "worldHeight": 90,
+        "facing": "none",
+        "label": "Cagoule de toile · variante audio",
+        "sceneScope": [
+          "s05",
+          "s07"
         ],
         "continuity": "audio_dirk_maggs_optional",
         "mapNoteOnly": true
@@ -3777,6 +4118,70 @@ root.SoSArtPack = {
         "worldHeight": 31.75,
         "facing": "none",
         "attachmentSurface": "ventral-body-center"
+      },
+      "normal-inhale": {
+        "src": "sprites/parasites/normal-inhale.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          135,
+          71,
+          1294,
+          879
+        ],
+        "pivot": [
+          601,
+          426
+        ],
+        "worldHeight": 25,
+        "facing": "none",
+        "label": "Respiration · Elway",
+        "sceneScope": [
+          "s11",
+          "s34",
+          "s35",
+          "s36",
+          "s37",
+          "s45",
+          "s46",
+          "s49",
+          "s50"
+        ],
+        "attachmentSurface": "ventral-body-center",
+        "hostPatient": "elway",
+        "respiratoryPhase": "inhale"
+      },
+      "royal-inhale": {
+        "src": "sprites/parasites/royal-inhale.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          108,
+          53,
+          1338,
+          915
+        ],
+        "pivot": [
+          593,
+          405
+        ],
+        "worldHeight": 31.75,
+        "facing": "none",
+        "label": "Respiration · Adams",
+        "sceneScope": [
+          "s11",
+          "s34",
+          "s35",
+          "s36",
+          "s37",
+          "s45",
+          "s46",
+          "s49",
+          "s50"
+        ],
+        "attachmentSurface": "ventral-body-center",
+        "hostPatient": "adams",
+        "respiratoryPhase": "inhale"
       }
     },
     "stretchers": {

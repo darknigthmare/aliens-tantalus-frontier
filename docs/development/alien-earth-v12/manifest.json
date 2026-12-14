@@ -4,9 +4,9 @@
   "dlc": "Alien: Earth",
   "edition": "V12 — intégration et sprites",
   "date": "2026-12-14",
-  "status": "pass17-strides",
-  "completedImages": 142,
-  "generatedBytesTotal": 285311222,
+  "status": "pass18-gestures",
+  "completedImages": 152,
+  "generatedBytesTotal": 302595836,
   "originalGenerationBytesPreserved": true,
   "runtimeSourceIncluded": true,
   "productionDeployment": false,
@@ -6941,6 +6941,1038 @@
       "renderer": "drawEarthRasterHumanV12",
       "sourceLimit": "Interprétation des appuis, du visage, des accessoires et de la cadence à partir de la pose fixe du dépôt.",
       "animationFrames": 4
+    },
+    {
+      "id": "wendy-crouch-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/wendy-crouch-left.png",
+      "bytes": 1417233,
+      "width": 1254,
+      "height": 1254,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "20098ac01f7aae8bce320855540b52359b88ac72542c2baee9cf98d34f125c19",
+      "gitBlobSha": "c9a38fd42ef7dafaf7f38c4b6cc0bf9426fd9f41",
+      "label": "Wendy · Déplacement accroupi à gauche",
+      "kind": "cycle",
+      "character": "wendy",
+      "costumeChapter": 2,
+      "rooms": [
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R37",
+        "R38",
+        "R51"
+      ],
+      "task": null,
+      "alpha128XYWH": [
+        21,
+        68,
+        1136,
+        1148
+      ],
+      "frameAlpha128XYWH": [
+        [
+          30,
+          68,
+          565,
+          526
+        ],
+        [
+          702,
+          74,
+          455,
+          518
+        ],
+        [
+          21,
+          702,
+          571,
+          514
+        ],
+        [
+          711,
+          702,
+          445,
+          514
+        ]
+      ],
+      "animationFrames": 4,
+      "frames": [
+        [
+          26,
+          64,
+          573,
+          534,
+          341,
+          594,
+          0.161597
+        ],
+        [
+          698,
+          70,
+          463,
+          526,
+          963,
+          592,
+          0.169884
+        ],
+        [
+          17,
+          698,
+          579,
+          522,
+          334,
+          1216,
+          0.16537
+        ],
+        [
+          707,
+          698,
+          453,
+          522,
+          962,
+          1216,
+          0.171206
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass18-wendy-idle"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Wendy · Déplacement accroupi à gauche en quatre poses. Sur le terrain et en conduit au chapitre 3.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS18_20261214.json",
+      "useSurface": "player-and-codex",
+      "renderer": "drawEarthRasterHumanV12",
+      "sourceLimit": "Appuis, mouvement et détails de la tenue interprétés à partir de la silhouette du jeu."
+    },
+    {
+      "id": "wendy-crouch-right",
+      "path": "modules/alien-earth/v12/assets/raster-v12/wendy-crouch-right.png",
+      "bytes": 1366084,
+      "width": 1254,
+      "height": 1254,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "3e588454ad6264327468d0130ed1d34ac4c5f10d9710d17f97df0af3838de68b",
+      "gitBlobSha": "934a7497be14b8669c5a2464997f6e874812c8b0",
+      "label": "Wendy · Déplacement accroupi à droite",
+      "kind": "cycle",
+      "character": "wendy",
+      "costumeChapter": 2,
+      "rooms": [
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R37",
+        "R38",
+        "R51"
+      ],
+      "task": null,
+      "alpha128XYWH": [
+        41,
+        59,
+        1163,
+        1152
+      ],
+      "frameAlpha128XYWH": [
+        [
+          41,
+          59,
+          554,
+          523
+        ],
+        [
+          760,
+          60,
+          406,
+          521
+        ],
+        [
+          50,
+          688,
+          549,
+          523
+        ],
+        [
+          760,
+          688,
+          444,
+          521
+        ]
+      ],
+      "animationFrames": 4,
+      "frames": [
+        [
+          37,
+          55,
+          562,
+          531,
+          315,
+          582,
+          0.162524
+        ],
+        [
+          756,
+          56,
+          414,
+          529,
+          941,
+          581,
+          0.168906
+        ],
+        [
+          46,
+          684,
+          557,
+          531,
+          319,
+          1211,
+          0.162524
+        ],
+        [
+          756,
+          684,
+          452,
+          529,
+          941,
+          1209,
+          0.168906
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass18-wendy-idle"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Wendy · Déplacement accroupi à droite en quatre poses. Sur le terrain et en conduit au chapitre 3.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS18_20261214.json",
+      "useSurface": "player-and-codex",
+      "renderer": "drawEarthRasterHumanV12",
+      "sourceLimit": "Appuis, mouvement et détails de la tenue interprétés à partir de la silhouette du jeu."
+    },
+    {
+      "id": "sylvia-gesture-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/sylvia-gesture-left.png",
+      "bytes": 1830464,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "26672dc273d6bb4e26cf876d5af8e919183831cf645a143bc28f9d727dd650e8",
+      "gitBlobSha": "ab5ee87b3fb8b19745879cdef4dbd3a7461096f5",
+      "label": "Dame Sylvia · Geste d’accueil à gauche",
+      "kind": "cycle",
+      "character": "sylvia",
+      "costumeChapter": 0,
+      "rooms": [
+        "R01"
+      ],
+      "task": "AE-01",
+      "alpha128XYWH": [
+        72,
+        11,
+        785,
+        1517
+      ],
+      "frameAlpha128XYWH": [
+        [
+          181,
+          11,
+          196,
+          748
+        ],
+        [
+          647,
+          11,
+          197,
+          748
+        ],
+        [
+          72,
+          777,
+          307,
+          751
+        ],
+        [
+          654,
+          777,
+          203,
+          751
+        ]
+      ],
+      "animationFrames": 4,
+      "frames": [
+        [
+          177,
+          7,
+          204,
+          756,
+          274,
+          759,
+          0.163102
+        ],
+        [
+          643,
+          7,
+          205,
+          756,
+          744,
+          759,
+          0.163102
+        ],
+        [
+          68,
+          773,
+          315,
+          759,
+          276,
+          1528,
+          0.16245
+        ],
+        [
+          650,
+          773,
+          211,
+          759,
+          746,
+          1528,
+          0.16245
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass18-sylvia-idle"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Dame Sylvia · Geste d’accueil à gauche en quatre poses. Approche et dialogue de la tâche AE-01.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS18_20261214.json",
+      "useSurface": "actor-dialogue-and-codex",
+      "renderer": "drawEarthRasterHumanV12",
+      "sourceLimit": "Appuis, mouvement et détails de la tenue interprétés à partir de la silhouette du jeu."
+    },
+    {
+      "id": "sylvia-gesture-right",
+      "path": "modules/alien-earth/v12/assets/raster-v12/sylvia-gesture-right.png",
+      "bytes": 1771259,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "9e91f64fcc3922741a46eecd1b51e268b2a1d72ada21a752873f9c1632aa9913",
+      "gitBlobSha": "35f24beaa7952883544b2cb2735452b0f654ce1d",
+      "label": "Dame Sylvia · Geste d’accueil à droite",
+      "kind": "cycle",
+      "character": "sylvia",
+      "costumeChapter": 0,
+      "rooms": [
+        "R01"
+      ],
+      "task": "AE-01",
+      "alpha128XYWH": [
+        165,
+        16,
+        678,
+        1484
+      ],
+      "frameAlpha128XYWH": [
+        [
+          166,
+          16,
+          183,
+          716
+        ],
+        [
+          664,
+          16,
+          179,
+          716
+        ],
+        [
+          165,
+          786,
+          286,
+          714
+        ],
+        [
+          640,
+          790,
+          201,
+          710
+        ]
+      ],
+      "animationFrames": 4,
+      "frames": [
+        [
+          162,
+          12,
+          191,
+          724,
+          250,
+          732,
+          0.170391
+        ],
+        [
+          660,
+          12,
+          187,
+          724,
+          745,
+          732,
+          0.170391
+        ],
+        [
+          161,
+          782,
+          294,
+          722,
+          250,
+          1500,
+          0.170868
+        ],
+        [
+          636,
+          786,
+          209,
+          718,
+          744,
+          1500,
+          0.171831
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass18-sylvia-idle"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Dame Sylvia · Geste d’accueil à droite en quatre poses. Approche et dialogue de la tâche AE-01.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS18_20261214.json",
+      "useSurface": "actor-dialogue-and-codex",
+      "renderer": "drawEarthRasterHumanV12",
+      "sourceLimit": "Appuis, mouvement et détails de la tenue interprétés à partir de la silhouette du jeu."
+    },
+    {
+      "id": "arthur-gesture-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/arthur-gesture-left.png",
+      "bytes": 1793755,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "ab5e7a9723f9cacf3cbc864a30081a3e2656991fc8ced6f4e0f58326a73ae983",
+      "gitBlobSha": "5ee407fefb7a1b029763dc6f3455d05208d9afdd",
+      "label": "Arthur · Geste vers les lunettes à gauche",
+      "kind": "cycle",
+      "character": "arthur",
+      "costumeChapter": 0,
+      "rooms": [
+        "R04"
+      ],
+      "task": "AE-04",
+      "alpha128XYWH": [
+        141,
+        12,
+        710,
+        1506
+      ],
+      "frameAlpha128XYWH": [
+        [
+          175,
+          12,
+          200,
+          738
+        ],
+        [
+          636,
+          12,
+          209,
+          738
+        ],
+        [
+          141,
+          782,
+          247,
+          736
+        ],
+        [
+          587,
+          782,
+          264,
+          736
+        ]
+      ],
+      "animationFrames": 4,
+      "frames": [
+        [
+          171,
+          8,
+          208,
+          746,
+          278,
+          750,
+          0.165312
+        ],
+        [
+          632,
+          8,
+          217,
+          746,
+          748,
+          750,
+          0.165312
+        ],
+        [
+          137,
+          778,
+          255,
+          744,
+          283,
+          1518,
+          0.165761
+        ],
+        [
+          583,
+          778,
+          272,
+          744,
+          749,
+          1518,
+          0.165761
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass18-arthur-idle"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Arthur · Geste vers les lunettes à gauche en quatre poses. Approche et dialogue de la tâche AE-04.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS18_20261214.json",
+      "useSurface": "actor-dialogue-and-codex",
+      "renderer": "drawEarthRasterHumanV12",
+      "sourceLimit": "Appuis, mouvement et détails de la tenue interprétés à partir de la silhouette du jeu."
+    },
+    {
+      "id": "arthur-gesture-right",
+      "path": "modules/alien-earth/v12/assets/raster-v12/arthur-gesture-right.png",
+      "bytes": 1744434,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "7e2602ef7a85e7c122416f9f3785fa48d6ae4c563185171bef200d24eeb44944",
+      "gitBlobSha": "9f3969026bfda4b1b439a0ceb391ebe13267c8b8",
+      "label": "Arthur · Geste vers les lunettes à droite",
+      "kind": "cycle",
+      "character": "arthur",
+      "costumeChapter": 0,
+      "rooms": [
+        "R04"
+      ],
+      "task": "AE-04",
+      "alpha128XYWH": [
+        144,
+        12,
+        705,
+        1480
+      ],
+      "frameAlpha128XYWH": [
+        [
+          145,
+          12,
+          189,
+          712
+        ],
+        [
+          656,
+          12,
+          193,
+          712
+        ],
+        [
+          144,
+          781,
+          225,
+          711
+        ],
+        [
+          654,
+          781,
+          194,
+          711
+        ]
+      ],
+      "animationFrames": 4,
+      "frames": [
+        [
+          141,
+          8,
+          197,
+          720,
+          235,
+          724,
+          0.171348
+        ],
+        [
+          652,
+          8,
+          201,
+          720,
+          748,
+          724,
+          0.171348
+        ],
+        [
+          140,
+          777,
+          233,
+          719,
+          239,
+          1492,
+          0.171589
+        ],
+        [
+          650,
+          777,
+          202,
+          719,
+          747,
+          1492,
+          0.171589
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass18-arthur-idle"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Arthur · Geste vers les lunettes à droite en quatre poses. Approche et dialogue de la tâche AE-04.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS18_20261214.json",
+      "useSurface": "actor-dialogue-and-codex",
+      "renderer": "drawEarthRasterHumanV12",
+      "sourceLimit": "Appuis, mouvement et détails de la tenue interprétés à partir de la silhouette du jeu."
+    },
+    {
+      "id": "curly-neverland-gesture-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/curly-neverland-gesture-left.png",
+      "bytes": 1720559,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "28104a2182047399e20e993aa8e2cdf01f0d5c16c6ebe74f69b19a5303fe1fc3",
+      "gitBlobSha": "50e63b684410cc935e505283bfe00e9be14c128b",
+      "label": "Curly · Salut à gauche",
+      "kind": "cycle",
+      "character": "curly",
+      "costumeChapter": 5,
+      "rooms": [
+        "R21"
+      ],
+      "task": "AE-21",
+      "alpha128XYWH": [
+        140,
+        16,
+        706,
+        1503
+      ],
+      "frameAlpha128XYWH": [
+        [
+          172,
+          16,
+          197,
+          735
+        ],
+        [
+          637,
+          16,
+          201,
+          735
+        ],
+        [
+          140,
+          784,
+          235,
+          735
+        ],
+        [
+          613,
+          784,
+          233,
+          735
+        ]
+      ],
+      "animationFrames": 4,
+      "frames": [
+        [
+          168,
+          12,
+          205,
+          743,
+          274,
+          751,
+          0.165986
+        ],
+        [
+          633,
+          12,
+          209,
+          743,
+          739,
+          751,
+          0.165986
+        ],
+        [
+          136,
+          780,
+          243,
+          743,
+          278,
+          1519,
+          0.165986
+        ],
+        [
+          609,
+          780,
+          241,
+          743,
+          749,
+          1519,
+          0.165986
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass18-curly-neverland-idle"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Curly · Salut à gauche en quatre poses. Approche et dialogue de la tâche AE-21.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS18_20261214.json",
+      "useSurface": "actor-dialogue-and-codex",
+      "renderer": "drawEarthRasterHumanV12",
+      "sourceLimit": "Appuis, mouvement et détails de la tenue interprétés à partir de la silhouette du jeu."
+    },
+    {
+      "id": "curly-neverland-gesture-right",
+      "path": "modules/alien-earth/v12/assets/raster-v12/curly-neverland-gesture-right.png",
+      "bytes": 1741454,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "3653960e86a3bd771de3676925488f666f04c4b7060c46c550738b357a4e51ad",
+      "gitBlobSha": "d2d3ec9983acbf95ab13e83b4a494b35718e5ce5",
+      "label": "Curly · Salut à droite",
+      "kind": "cycle",
+      "character": "curly",
+      "costumeChapter": 5,
+      "rooms": [
+        "R21"
+      ],
+      "task": "AE-21",
+      "alpha128XYWH": [
+        171,
+        16,
+        682,
+        1496
+      ],
+      "frameAlpha128XYWH": [
+        [
+          171,
+          16,
+          203,
+          728
+        ],
+        [
+          629,
+          16,
+          202,
+          728
+        ],
+        [
+          171,
+          784,
+          219,
+          728
+        ],
+        [
+          644,
+          786,
+          209,
+          726
+        ]
+      ],
+      "animationFrames": 4,
+      "frames": [
+        [
+          167,
+          12,
+          211,
+          736,
+          276,
+          744,
+          0.167582
+        ],
+        [
+          625,
+          12,
+          210,
+          736,
+          734,
+          744,
+          0.167582
+        ],
+        [
+          167,
+          780,
+          227,
+          736,
+          276,
+          1512,
+          0.167582
+        ],
+        [
+          640,
+          782,
+          217,
+          734,
+          754,
+          1512,
+          0.168044
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass18-curly-neverland-idle"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Curly · Salut à droite en quatre poses. Approche et dialogue de la tâche AE-21.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS18_20261214.json",
+      "useSurface": "actor-dialogue-and-codex",
+      "renderer": "drawEarthRasterHumanV12",
+      "sourceLimit": "Appuis, mouvement et détails de la tenue interprétés à partir de la silhouette du jeu."
+    },
+    {
+      "id": "boy-gesture-left",
+      "path": "modules/alien-earth/v12/assets/raster-v12/boy-gesture-left.png",
+      "bytes": 1932036,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "8e812753ae96beb7946e6bffaafb23e8b07c65026a483cb1213c53b23a427c3b",
+      "gitBlobSha": "28a299adcd721c7cc39f0384911440ee453f26e2",
+      "label": "Boy Kavalier · Geste d’explication à gauche",
+      "kind": "cycle",
+      "character": "boy",
+      "costumeChapter": 7,
+      "rooms": [
+        "R31"
+      ],
+      "task": "AE-31",
+      "alpha128XYWH": [
+        80,
+        22,
+        811,
+        1487
+      ],
+      "frameAlpha128XYWH": [
+        [
+          175,
+          22,
+          200,
+          719
+        ],
+        [
+          642,
+          22,
+          249,
+          719
+        ],
+        [
+          80,
+          789,
+          301,
+          720
+        ],
+        [
+          687,
+          791,
+          182,
+          718
+        ]
+      ],
+      "animationFrames": 4,
+      "frames": [
+        [
+          171,
+          18,
+          208,
+          727,
+          282,
+          741,
+          0.16968
+        ],
+        [
+          638,
+          18,
+          257,
+          727,
+          790,
+          741,
+          0.16968
+        ],
+        [
+          76,
+          785,
+          309,
+          728,
+          282,
+          1509,
+          0.169444
+        ],
+        [
+          683,
+          787,
+          190,
+          726,
+          790,
+          1509,
+          0.169916
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass18-boy-idle"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Boy Kavalier · Geste d’explication à gauche en quatre poses. Approche et dialogue de la tâche AE-31.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS18_20261214.json",
+      "useSurface": "actor-dialogue-and-codex",
+      "renderer": "drawEarthRasterHumanV12",
+      "sourceLimit": "Appuis, mouvement et détails de la tenue interprétés à partir de la silhouette du jeu."
+    },
+    {
+      "id": "boy-gesture-right",
+      "path": "modules/alien-earth/v12/assets/raster-v12/boy-gesture-right.png",
+      "bytes": 1967336,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "019b092899fc49e4cd85f56b5e4043a78de2fdd7691f582f2ccf146950b5300d",
+      "gitBlobSha": "799e920f35f26da5c824962808b44c45f328e983",
+      "label": "Boy Kavalier · Geste d’explication à droite",
+      "kind": "cycle",
+      "character": "boy",
+      "costumeChapter": 7,
+      "rooms": [
+        "R31"
+      ],
+      "task": "AE-31",
+      "alpha128XYWH": [
+        159,
+        16,
+        726,
+        1499
+      ],
+      "frameAlpha128XYWH": [
+        [
+          174,
+          16,
+          189,
+          731
+        ],
+        [
+          643,
+          16,
+          242,
+          731
+        ],
+        [
+          159,
+          784,
+          320,
+          731
+        ],
+        [
+          657,
+          785,
+          184,
+          730
+        ]
+      ],
+      "animationFrames": 4,
+      "frames": [
+        [
+          170,
+          12,
+          197,
+          739,
+          265,
+          747,
+          0.166895
+        ],
+        [
+          639,
+          12,
+          250,
+          739,
+          746,
+          747,
+          0.166895
+        ],
+        [
+          155,
+          780,
+          328,
+          739,
+          266,
+          1515,
+          0.166895
+        ],
+        [
+          653,
+          781,
+          192,
+          738,
+          746,
+          1515,
+          0.167123
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass18-boy-idle"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Boy Kavalier · Geste d’explication à droite en quatre poses. Approche et dialogue de la tâche AE-31.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS18_20261214.json",
+      "useSurface": "actor-dialogue-and-codex",
+      "renderer": "drawEarthRasterHumanV12",
+      "sourceLimit": "Appuis, mouvement et détails de la tenue interprétés à partir de la silhouette du jeu."
     }
   ],
   "references": [
@@ -7535,6 +8567,46 @@
       "path": "modules/alien-earth/v12/assets/raster-v12/wendy-idle.png",
       "sha256": "7e0bb40b9b67f78f52ea79fe86ef1941a4e7ca8c78e468a47244d4393d4e4fe8",
       "sourceBaseCommit": "4a171aa42d14544370e9baa804eaf24bf2f4c680"
+    },
+    {
+      "id": "earth-pass18-wendy-idle",
+      "label": "Wendy — tenue de sauvetage",
+      "kind": "Illustration fournie dans le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/wendy-idle.png",
+      "sha256": "7e0bb40b9b67f78f52ea79fe86ef1941a4e7ca8c78e468a47244d4393d4e4fe8",
+      "sourceBaseCommit": "9f72a6bfc655f2bec3d70d606c4a020e79d8817f"
+    },
+    {
+      "id": "earth-pass18-sylvia-idle",
+      "label": "Dame Sylvia — attente",
+      "kind": "Illustration fournie dans le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/sylvia-idle.png",
+      "sha256": "d452af24d87d6747a07a1ebac8f436b8d4c1ac7bb67f2b9260b1fd2d03450c2e",
+      "sourceBaseCommit": "9f72a6bfc655f2bec3d70d606c4a020e79d8817f"
+    },
+    {
+      "id": "earth-pass18-arthur-idle",
+      "label": "Arthur — état sain, attente",
+      "kind": "Illustration fournie dans le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/arthur-idle.png",
+      "sha256": "b90f77357ede505b4421de752e3fccf2417eb7f84d3f33cdbae04c1523147bbc",
+      "sourceBaseCommit": "9f72a6bfc655f2bec3d70d606c4a020e79d8817f"
+    },
+    {
+      "id": "earth-pass18-curly-neverland-idle",
+      "label": "Curly — tenue marine de Neverland",
+      "kind": "Illustration fournie dans le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/curly-neverland-idle.png",
+      "sha256": "3801b9940c7bcd73febfd9f8b1ab842db940bc9b75a750b6eae68c5792580af4",
+      "sourceBaseCommit": "9f72a6bfc655f2bec3d70d606c4a020e79d8817f"
+    },
+    {
+      "id": "earth-pass18-boy-idle",
+      "label": "Boy Kavalier — ensemble brodé, pieds nus",
+      "kind": "Illustration fournie dans le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/boy-idle.png",
+      "sha256": "49a16a4e1cb05aed5eaee78dfe0628e2a438c307ef26b9ebd9106fbdc0c969a5",
+      "sourceBaseCommit": "9f72a6bfc655f2bec3d70d606c4a020e79d8817f"
     }
   ],
   "originalModule": {
@@ -7556,9 +8628,9 @@
     }
   ],
   "verification": {
-    "pngSignature": "142 checked",
-    "pngIHDRDimensions": "142 checked",
-    "pngFormat": "70 RGBA8 and 72 RGB8",
+    "pngSignature": "152 checked",
+    "pngIHDRDimensions": "152 checked",
+    "pngFormat": "80 RGBA8 and 72 RGB8",
     "sha256": "calculated from exact PNG bytes",
     "base8NodeModuleTests": 1240,
     "base8RealBrowserChecks": 13,
@@ -8819,6 +9891,11 @@
       "report": "PASS17_20261214.json",
       "newOriginalPngs": 4,
       "newPoses": 16
+    },
+    "pass18_20261214": {
+      "report": "PASS18_20261214.json",
+      "newOriginalPngs": 10,
+      "newPoses": 40
     }
   },
   "history": [
@@ -8937,10 +10014,17 @@
       "generatedBytesTotal": 277396130,
       "sourceBaseCommit": "4a171aa42d14544370e9baa804eaf24bf2f4c680",
       "earlierVerificationPreserved": true
+    },
+    {
+      "phase": "before-pass18-gestures",
+      "completedImages": 142,
+      "generatedBytesTotal": 285311222,
+      "sourceBaseCommit": "9f72a6bfc655f2bec3d70d606c4a020e79d8817f",
+      "earlierVerificationPreserved": true
     }
   ],
   "validatedCodeCommit": "6ac32413c6b0c00d3e4d9fe8a35561ac430804b0",
-  "finalBrowserValidationScope": "PASS17_20261214.json décrit les deux allures de Wendy dans les six salles du chapitre 3 hors conduit.",
+  "finalBrowserValidationScope": "PASS18_20261214.json couvre la marche basse de Wendy, les quatre interlocuteurs et la consultation des gestes.",
   "runtimeUnchangedSinceValidatedCommit": false,
-  "continuationBaseCommit": "4a171aa42d14544370e9baa804eaf24bf2f4c680"
+  "continuationBaseCommit": "9f72a6bfc655f2bec3d70d606c4a020e79d8817f"
 }

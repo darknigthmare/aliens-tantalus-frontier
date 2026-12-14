@@ -4,7 +4,7 @@
   "sourceCommit": "cd5a58a6fea3084dfbbbb5516be9d0f6972d2320",
   "originalStandaloneSha256": "91ae538879b939018cea5dc3ba2eb9e45faea7693fdd952efbe8531b33cdfced",
   "referenceRegister": "../../../docs/development/RIVER_OF_PAIN_SPRITE_REFERENCES.md",
-  "coverage": "178 PNG dans le registre du jeu. Les 170 images précédentes sont conservées. Les huit nouveaux dessins portent les trois marches accroupies à quatre poses chacune, pour Anne et les deux tenues de Newt. Les états non couverts gardent le rendu natif.",
+  "coverage": "190 PNG dans le registre du jeu. Les 178 images précédentes sont conservées. Douze dessins composent la course d’Anne et des deux tenues de Newt, à raison de quatre poses par tenue. Les états non couverts gardent le rendu natif.",
   "assets": [
     {
       "id": "newt-idle-right",
@@ -5989,6 +5989,498 @@
       "referenceSourceSha256": "4f30ef5bb8cc030006c2ec0fc9cbd5167390a17168d344e3186608c8676e83d4",
       "exact": false,
       "visualReview": "Tenue de la chute de Newt, bretelle flottante. Marche accroupie, pose 4 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche."
+    },
+    {
+      "id": "anne-run1-right",
+      "file": "assets/anne-run1-right.png",
+      "sha256": "a77aabca09fd9e721361441fc1b4c5b87d8edb87d99bf78d009f766754de46dd",
+      "bytes": 1765068,
+      "pixels": {
+        "width": 1536,
+        "height": 1024
+      },
+      "bounds": {
+        "x": 69,
+        "y": 13,
+        "w": 1311,
+        "h": 937
+      },
+      "anchor": {
+        "x": 779.2,
+        "y": 950
+      },
+      "height": 72.8234,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-14",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Edit the single supplied adventure game character sprite into a fast RUNNING animation frame. One isolated full-length figure ONLY. Transparent alpha PNG. Keep the EXACT same fully clothed adult woman, short curly auburn hair, faded brown work jacket, grey shirt, charcoal cargo trousers and worn brown work boots. Keep the same face, age, anatomy, body proportions and outfit, lighting and finely painted realistic style. Strict side profile facing to picture RIGHT, nose right. Show unmistakeable sprinting in motion with chest leaning forward, both elbows BENT and natural empty hands, hair flowing gently backwards. Long airborne stride, NEAR thigh thrust forward pointed to image RIGHT, front shin coming forward and back leg extended behind toward LEFT with heel raised well up. The camera-facing NEAR ARM must reach BACK behind her, elbow jutting to the left and wrist near hip, and the far arm swings FORWARD on the right with its hand high at chest level. Make a clearly different sprinting pose from the walk provided. Retain every garment, TWO legs, TWO arms, one figure. Show all of her inside the canvas, including hair and BOTH shoes, with a small transparent margin on all sides. No ground, no cast shadow, no lettering, no other objects or people.",
+      "referenceMethod": "Adaptation du sprite fourni au générateur. Ancrage au sol, abscisse pondérée sur le torse et les hanches.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/anne-walk1-right.png",
+      "referenceSourceSha256": "4323a7f811df4c9de39394fa89232780bde9d108eaa750d5c8f89d93a357e658",
+      "exact": false,
+      "visualReview": "Veste de travail et pantalon d’Anne. Course, pose 1 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Suspension au-dessus du sol.",
+      "groundClearance": 16.7297
+    },
+    {
+      "id": "anne-run2-right",
+      "file": "assets/anne-run2-right.png",
+      "sha256": "4312e9ef363dea3a9bcbc53bab6750dad33a136961e8f5da950a512c20bfe5ce",
+      "bytes": 1943598,
+      "pixels": {
+        "width": 1024,
+        "height": 1536
+      },
+      "bounds": {
+        "x": 39,
+        "y": 46,
+        "w": 859,
+        "h": 1429
+      },
+      "anchor": {
+        "x": 427.0,
+        "y": 1475
+      },
+      "height": 89.5531,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-14",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Edit the single supplied adventure game character sprite into a fast RUNNING animation frame. One isolated full-length figure ONLY. Transparent alpha PNG. Keep the EXACT same fully clothed adult woman, short curly auburn hair, faded brown work jacket, grey shirt, charcoal cargo trousers and worn brown work boots. Keep the same face, age, anatomy, body proportions and outfit, lighting and finely painted realistic style. Strict side profile facing to picture RIGHT, nose right. Show unmistakeable sprinting in motion with chest leaning forward, both elbows BENT and natural empty hands, hair flowing gently backwards. Single foot contact on the ground. Her NEAR leg is supporting all her weight, a single planted foot directly under her centre of mass, knee softly bent. The trailing foot has kicked up high close to her seat behind her. Both elbows bent, pumping close into her sides, camera-facing forearm pointing down and forward towards the right at waist level. Make a clearly different sprinting pose from the walk provided. Retain every garment, TWO legs, TWO arms, one figure. Show all of her inside the canvas, including hair and BOTH shoes, with a small transparent margin on all sides. No ground, no cast shadow, no lettering, no other objects or people.",
+      "referenceMethod": "Adaptation du sprite fourni au générateur. Ancrage au sol, abscisse pondérée sur le torse et les hanches.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/anne-walk2-right.png",
+      "referenceSourceSha256": "a78fee1cc692f0fe4f4c1ce8e002e387ab3567ee6088a861b1454d2216f7cbd7",
+      "exact": false,
+      "visualReview": "Veste de travail et pantalon d’Anne. Course, pose 2 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Contact au sol.",
+      "groundClearance": 0.0
+    },
+    {
+      "id": "anne-run3-right",
+      "file": "assets/anne-run3-right.png",
+      "sha256": "0c1400a5f79ced5a1a421a82802d348979818e5d9e19d5d47870d1a0f3018745",
+      "bytes": 1747635,
+      "pixels": {
+        "width": 1024,
+        "height": 1536
+      },
+      "bounds": {
+        "x": 8,
+        "y": 16,
+        "w": 1014,
+        "h": 1177
+      },
+      "anchor": {
+        "x": 492.9,
+        "y": 1193
+      },
+      "height": 79.7121,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-14",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Subtle edit to the provided full-body side-view walking sprite. Keep EXACTLY which arm and leg are in front in the provided image. STRICTLY PRESERVE THE NEAR ARM STRETCHING FORWARD TO THE RIGHT as seen in the reference. Her near sleeve starts at her shoulder, covers the front of her ribs, and her near fist reaches forward in front of her chest to the RIGHT. Raise this near fist a little higher. Keep the far hand low behind her and mostly hidden. Keep her arm arrangement unchanged. Accelerate only the stride. Have this same fully clothed character bound forward in a running stride, rear foot lifted off the ground behind her with the knee bent, leading knee lifted high and foot reaching forward to the RIGHT. Keep the figure upright with a slightly forward lean. Preserve the same brown work jacket and charcoal trousers, hairstyle, face, age, anatomy, realistic illustration style and proportions as the supplied image. Strict right-facing profile. ONE full figure only with every shoe, toe, hair visible inside the image, on transparent alpha with no floor and no shadows. No other objects, no text.",
+      "referenceMethod": "Adaptation du sprite fourni au générateur. Ancrage au sol, abscisse pondérée sur le torse et les hanches.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/anne-walk3-right.png",
+      "referenceSourceSha256": "24e08e1f00ac6b903e2458692195bd2259e5e183b901c4ffccf209eec9f875b5",
+      "exact": false,
+      "visualReview": "Veste de travail et pantalon d’Anne. Course, pose 3 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Suspension au-dessus du sol.",
+      "groundClearance": 11.3171,
+      "history": [
+        {
+          "prompt": "Edit the single supplied adventure game character sprite into a fast RUNNING animation frame. One isolated full-length figure ONLY. Transparent alpha PNG. Keep the EXACT same fully clothed adult woman, short curly auburn hair, faded brown work jacket, grey shirt, charcoal cargo trousers and worn brown work boots. Keep the same face, age, anatomy, body proportions and outfit, lighting and finely painted realistic style. Strict side profile facing to picture RIGHT, nose right. Show unmistakeable sprinting in motion with chest leaning forward, both elbows BENT and natural empty hands, hair flowing gently backwards. Long airborne stride with the far-side thigh stretched forward almost horizontal and the NEAR LEG stretching back behind to image LEFT with toes pointing down. The CAMERA-FACING arm must reach FORWARD across her torso, elbow bent and hand at shoulder height to the RIGHT, very prominent against the chest, and only the far arm reaches back to LEFT. Make a clearly different sprinting pose from the walk provided. Retain every garment, TWO legs, TWO arms, one figure. Show all of her inside the canvas, including hair and BOTH shoes, with a small transparent margin on all sides. No ground, no cast shadow, no lettering, no other objects or people.",
+          "sha256": "2fee5a1d4d69d380d19f9dbc7b211a8d54d6e8e853c9449f68ee15f5c6198696",
+          "status": "superseded",
+          "reason": "Le bras proche restait à l’arrière comme à la première foulée. La version retenue reprend le mouvement du bras de la référence."
+        }
+      ]
+    },
+    {
+      "id": "anne-run4-right",
+      "file": "assets/anne-run4-right.png",
+      "sha256": "090f954c0717ef7ab88d3d4cd72499549542d2f8ba2cf1f6db703a02f59e5ec8",
+      "bytes": 1898118,
+      "pixels": {
+        "width": 1024,
+        "height": 1536
+      },
+      "bounds": {
+        "x": 159,
+        "y": 22,
+        "w": 739,
+        "h": 1482
+      },
+      "anchor": {
+        "x": 482.8,
+        "y": 1504
+      },
+      "height": 91.5213,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-14",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Edit the single supplied adventure game character sprite into a fast RUNNING animation frame. One isolated full-length figure ONLY. Transparent alpha PNG. Keep the EXACT same fully clothed adult woman, short curly auburn hair, faded brown work jacket, grey shirt, charcoal cargo trousers and worn brown work boots. Keep the same face, age, anatomy, body proportions and outfit, lighting and finely painted realistic style. Strict side profile facing to picture RIGHT, nose right. Show unmistakeable sprinting in motion with chest leaning forward, both elbows BENT and natural empty hands, hair flowing gently backwards. Single foot contact. Her FAR foot bears the weight directly under the hips. Near leg passes across the far leg, knee advancing slightly forwards to the right, heel tucked high up just under the seat. The near elbow comes forward, forearm bent by her chest, other elbow behind her waist. Legs close together horizontally. Make a clearly different sprinting pose from the walk provided. Retain every garment, TWO legs, TWO arms, one figure. Show all of her inside the canvas, including hair and BOTH shoes, with a small transparent margin on all sides. No ground, no cast shadow, no lettering, no other objects or people.",
+      "referenceMethod": "Adaptation du sprite fourni au générateur. Ancrage au sol, abscisse pondérée sur le torse et les hanches.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/anne-walk4-right.png",
+      "referenceSourceSha256": "4c94e2d305ac0bd510240b11160dc5a54555609f17a3e53bf7b185cf92af054a",
+      "exact": false,
+      "visualReview": "Veste de travail et pantalon d’Anne. Course, pose 4 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Contact au sol.",
+      "groundClearance": 0.0
+    },
+    {
+      "id": "newt-run1-right",
+      "file": "assets/newt-run1-right.png",
+      "sha256": "91cf1336e5a828830ce498641036103869646d4b558e434bbbf233a1f2959a69",
+      "bytes": 1933003,
+      "pixels": {
+        "width": 1536,
+        "height": 1024
+      },
+      "bounds": {
+        "x": 78,
+        "y": 10,
+        "w": 1320,
+        "h": 984
+      },
+      "anchor": {
+        "x": 807.5,
+        "y": 994
+      },
+      "height": 56.4546,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-14",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Edit the single supplied adventure game character sprite into a fast RUNNING animation frame. One isolated full-length figure ONLY. Transparent alpha PNG. Keep the EXACT same fully clothed girl, long loose wavy dark blonde hair, brown crewneck pullover, grey denim bib overalls BOTH straps worn over shoulders, dusty brown shoes. Keep the same face, age, anatomy, body proportions and outfit, lighting and finely painted realistic style. Strict side profile facing to picture RIGHT, nose right. Show unmistakeable sprinting in motion with chest leaning forward, both elbows BENT and natural empty hands, hair flowing gently backwards. Long airborne stride, NEAR thigh thrust forward pointed to image RIGHT, front shin coming forward and back leg extended behind toward LEFT with heel raised well up. The camera-facing NEAR ARM must reach BACK behind her, elbow jutting to the left and wrist near hip, and the far arm swings FORWARD on the right with its hand high at chest level. Make a clearly different sprinting pose from the walk provided. Retain every garment, TWO legs, TWO arms, one figure. Show all of her inside the canvas, including hair and BOTH shoes, with a small transparent margin on all sides. No ground, no cast shadow, no lettering, no other objects or people.",
+      "referenceMethod": "Adaptation du sprite fourni au générateur. Ancrage au sol, abscisse pondérée sur le torse et les hanches.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-walk1-right.png",
+      "referenceSourceSha256": "f7c8870bf11b3585c4adb1f3269ee86f1e7369a18a179953ea95b6b5ae7e7c90",
+      "exact": false,
+      "visualReview": "Tenue du début de colonie de Newt. Course, pose 1 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Suspension au-dessus du sol.",
+      "groundClearance": 12.9693
+    },
+    {
+      "id": "newt-run2-right",
+      "file": "assets/newt-run2-right.png",
+      "sha256": "f70918cb2150150af60d487e2888427bb6b637b35ba8980d563ddb180666bf14",
+      "bytes": 2091936,
+      "pixels": {
+        "width": 1024,
+        "height": 1536
+      },
+      "bounds": {
+        "x": 31,
+        "y": 47,
+        "w": 870,
+        "h": 1420
+      },
+      "anchor": {
+        "x": 467.9,
+        "y": 1467
+      },
+      "height": 69.4239,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-14",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Edit the single supplied adventure game character sprite into a fast RUNNING animation frame. One isolated full-length figure ONLY. Transparent alpha PNG. Keep the EXACT same fully clothed girl, long loose wavy dark blonde hair, brown crewneck pullover, grey denim bib overalls BOTH straps worn over shoulders, dusty brown shoes. Keep the same face, age, anatomy, body proportions and outfit, lighting and finely painted realistic style. Strict side profile facing to picture RIGHT, nose right. Show unmistakeable sprinting in motion with chest leaning forward, both elbows BENT and natural empty hands, hair flowing gently backwards. Single foot contact on the ground. Her NEAR leg is supporting all her weight, a single planted foot directly under her centre of mass, knee softly bent. The trailing foot has kicked up high close to her seat behind her. Both elbows bent, pumping close into her sides, camera-facing forearm pointing down and forward towards the right at waist level. Make a clearly different sprinting pose from the walk provided. Retain every garment, TWO legs, TWO arms, one figure. Show all of her inside the canvas, including hair and BOTH shoes, with a small transparent margin on all sides. No ground, no cast shadow, no lettering, no other objects or people.",
+      "referenceMethod": "Adaptation du sprite fourni au générateur. Ancrage au sol, abscisse pondérée sur le torse et les hanches.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-walk2-right.png",
+      "referenceSourceSha256": "1ecc82bc4d9011cf055f7823b4339547c935fe2a331a86be9f0f02879c1dd98d",
+      "exact": false,
+      "visualReview": "Tenue du début de colonie de Newt. Course, pose 2 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Contact au sol.",
+      "groundClearance": 0.0
+    },
+    {
+      "id": "newt-run3-right",
+      "file": "assets/newt-run3-right.png",
+      "sha256": "ee3d45b40b8034b35ae2cbd35fe4ab95b62d59c4ca733494932c850364d54b8f",
+      "bytes": 2117406,
+      "pixels": {
+        "width": 1024,
+        "height": 1536
+      },
+      "bounds": {
+        "x": 21,
+        "y": 22,
+        "w": 978,
+        "h": 1207
+      },
+      "anchor": {
+        "x": 477.0,
+        "y": 1229
+      },
+      "height": 61.7949,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-14",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Subtle edit to the provided full-body side-view walking sprite. Keep EXACTLY which arm and leg are in front in the provided image. STRICTLY PRESERVE THE NEAR ARM STRETCHING FORWARD TO THE RIGHT as seen in the reference. Her near sleeve starts at her shoulder, covers the front of her ribs, and her near fist reaches forward in front of her chest to the RIGHT. Raise this near fist a little higher. Keep the far hand low behind her and mostly hidden. Keep her arm arrangement unchanged. Accelerate only the stride. Have this same fully clothed character bound forward in a running stride, rear foot lifted off the ground behind her with the knee bent, leading knee lifted high and foot reaching forward to the RIGHT. Keep the figure upright with a slightly forward lean. Preserve the same grey bib overalls with BOTH straps worn, hairstyle, face, age, anatomy, realistic illustration style and proportions as the supplied image. Strict right-facing profile. ONE full figure only with every shoe, toe, hair visible inside the image, on transparent alpha with no floor and no shadows. No other objects, no text.",
+      "referenceMethod": "Adaptation du sprite fourni au générateur. Ancrage au sol, abscisse pondérée sur le torse et les hanches.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-walk3-right.png",
+      "referenceSourceSha256": "89cbffbcc1051c9053e8b6bea48016694d5229cb051028fc1132d4009b07b0c8",
+      "exact": false,
+      "visualReview": "Tenue du début de colonie de Newt. Course, pose 3 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Suspension au-dessus du sol.",
+      "groundClearance": 8.7734,
+      "history": [
+        {
+          "prompt": "Edit the single supplied adventure game character sprite into a fast RUNNING animation frame. One isolated full-length figure ONLY. Transparent alpha PNG. Keep the EXACT same fully clothed girl, long loose wavy dark blonde hair, brown crewneck pullover, grey denim bib overalls BOTH straps worn over shoulders, dusty brown shoes. Keep the same face, age, anatomy, body proportions and outfit, lighting and finely painted realistic style. Strict side profile facing to picture RIGHT, nose right. Show unmistakeable sprinting in motion with chest leaning forward, both elbows BENT and natural empty hands, hair flowing gently backwards. Long airborne stride with the far-side thigh stretched forward almost horizontal and the NEAR LEG stretching back behind to image LEFT with toes pointing down. The CAMERA-FACING arm must reach FORWARD across her torso, elbow bent and hand at shoulder height to the RIGHT, very prominent against the chest, and only the far arm reaches back to LEFT. Make a clearly different sprinting pose from the walk provided. Retain every garment, TWO legs, TWO arms, one figure. Show all of her inside the canvas, including hair and BOTH shoes, with a small transparent margin on all sides. No ground, no cast shadow, no lettering, no other objects or people.",
+          "sha256": "809e9dfe5314cecaecf12c25416d4c0a652a44d870764ea1ee27ff3d6fb5f247",
+          "status": "superseded",
+          "reason": "Le bras proche restait à l’arrière comme à la première foulée. La version retenue reprend le mouvement du bras de la référence."
+        }
+      ]
+    },
+    {
+      "id": "newt-run4-right",
+      "file": "assets/newt-run4-right.png",
+      "sha256": "c4ce6c3c820784306bac8083c797c253b6098411b28858fa5c7714dcc4ab0b29",
+      "bytes": 2081135,
+      "pixels": {
+        "width": 1024,
+        "height": 1536
+      },
+      "bounds": {
+        "x": 169,
+        "y": 33,
+        "w": 711,
+        "h": 1472
+      },
+      "anchor": {
+        "x": 461.4,
+        "y": 1505
+      },
+      "height": 70.9497,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-14",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Edit the single supplied adventure game character sprite into a fast RUNNING animation frame. One isolated full-length figure ONLY. Transparent alpha PNG. Keep the EXACT same fully clothed girl, long loose wavy dark blonde hair, brown crewneck pullover, grey denim bib overalls BOTH straps worn over shoulders, dusty brown shoes. Keep the same face, age, anatomy, body proportions and outfit, lighting and finely painted realistic style. Strict side profile facing to picture RIGHT, nose right. Show unmistakeable sprinting in motion with chest leaning forward, both elbows BENT and natural empty hands, hair flowing gently backwards. Single foot contact. Her FAR foot bears the weight directly under the hips. Near leg passes across the far leg, knee advancing slightly forwards to the right, heel tucked high up just under the seat. The near elbow comes forward, forearm bent by her chest, other elbow behind her waist. Legs close together horizontally. Make a clearly different sprinting pose from the walk provided. Retain every garment, TWO legs, TWO arms, one figure. Show all of her inside the canvas, including hair and BOTH shoes, with a small transparent margin on all sides. No ground, no cast shadow, no lettering, no other objects or people.",
+      "referenceMethod": "Adaptation du sprite fourni au générateur. Ancrage au sol, abscisse pondérée sur le torse et les hanches.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-walk4-right.png",
+      "referenceSourceSha256": "e69d4618aac5f573ede92b30d6be8c44431a8dc2b89d11bfdc6b69dff3ef8664",
+      "exact": false,
+      "visualReview": "Tenue du début de colonie de Newt. Course, pose 4 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Contact au sol.",
+      "groundClearance": 0.0
+    },
+    {
+      "id": "newt-late-run1-right",
+      "file": "assets/newt-late-run1-right.png",
+      "sha256": "0c396d1046b88973a7d31c2e338ed9c2515c5248dda44f2ff8f05ae5ef4be835",
+      "bytes": 1907249,
+      "pixels": {
+        "width": 1536,
+        "height": 1024
+      },
+      "bounds": {
+        "x": 102,
+        "y": 11,
+        "w": 1279,
+        "h": 994
+      },
+      "anchor": {
+        "x": 805.8,
+        "y": 1005
+      },
+      "height": 56.4546,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-14",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Edit the single supplied adventure game character sprite into a fast RUNNING animation frame. One isolated full-length figure ONLY. Transparent alpha PNG. Keep the EXACT same fully clothed girl, long loose wavy dark blonde hair, brown crewneck pullover, dusty grey denim bib overalls with the camera-facing shoulder strap visibly DETACHED hanging down from bib along her side to the waist like in the source, dusty brown shoes. Keep the same face, age, anatomy, body proportions and outfit, lighting and finely painted realistic style. Strict side profile facing to picture RIGHT, nose right. Show unmistakeable sprinting in motion with chest leaning forward, both elbows BENT and natural empty hands, hair flowing gently backwards. Long airborne stride, NEAR thigh thrust forward pointed to image RIGHT, front shin coming forward and back leg extended behind toward LEFT with heel raised well up. The camera-facing NEAR ARM must reach BACK behind her, elbow jutting to the left and wrist near hip, and the far arm swings FORWARD on the right with its hand high at chest level. Make a clearly different sprinting pose from the walk provided. Retain every garment, TWO legs, TWO arms, one figure. Show all of her inside the canvas, including hair and BOTH shoes, with a small transparent margin on all sides. No ground, no cast shadow, no lettering, no other objects or people.",
+      "referenceMethod": "Adaptation du sprite fourni au générateur. Ancrage au sol, abscisse pondérée sur le torse et les hanches.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-walk1-right.png",
+      "referenceSourceSha256": "653b361026bafaeab47b04567178fd156309e77674f3c340b1802111c7bc0049",
+      "exact": false,
+      "visualReview": "Tenue de la chute de Newt, bretelle flottante. Course, pose 1 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Suspension au-dessus du sol.",
+      "groundClearance": 12.9693
+    },
+    {
+      "id": "newt-late-run2-right",
+      "file": "assets/newt-late-run2-right.png",
+      "sha256": "f247ca11fa98608adca550fa53760aa5a9215965b3d01359b281dd7480811dfe",
+      "bytes": 2032359,
+      "pixels": {
+        "width": 1024,
+        "height": 1536
+      },
+      "bounds": {
+        "x": 37,
+        "y": 50,
+        "w": 883,
+        "h": 1416
+      },
+      "anchor": {
+        "x": 461.5,
+        "y": 1466
+      },
+      "height": 69.4239,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-14",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Edit the single supplied adventure game character sprite into a fast RUNNING animation frame. One isolated full-length figure ONLY. Transparent alpha PNG. Keep the EXACT same fully clothed girl, long loose wavy dark blonde hair, brown crewneck pullover, dusty grey denim bib overalls with the camera-facing shoulder strap visibly DETACHED hanging down from bib along her side to the waist like in the source, dusty brown shoes. Keep the same face, age, anatomy, body proportions and outfit, lighting and finely painted realistic style. Strict side profile facing to picture RIGHT, nose right. Show unmistakeable sprinting in motion with chest leaning forward, both elbows BENT and natural empty hands, hair flowing gently backwards. Single foot contact on the ground. Her NEAR leg is supporting all her weight, a single planted foot directly under her centre of mass, knee softly bent. The trailing foot has kicked up high close to her seat behind her. Both elbows bent, pumping close into her sides, camera-facing forearm pointing down and forward towards the right at waist level. Make a clearly different sprinting pose from the walk provided. Retain every garment, TWO legs, TWO arms, one figure. Show all of her inside the canvas, including hair and BOTH shoes, with a small transparent margin on all sides. No ground, no cast shadow, no lettering, no other objects or people.",
+      "referenceMethod": "Adaptation du sprite fourni au générateur. Ancrage au sol, abscisse pondérée sur le torse et les hanches.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-walk2-right.png",
+      "referenceSourceSha256": "15a4a7801997a1304c8540724f0f5eadb44092a66df20c2103122819e047d1da",
+      "exact": false,
+      "visualReview": "Tenue de la chute de Newt, bretelle flottante. Course, pose 2 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Contact au sol.",
+      "groundClearance": 0.0
+    },
+    {
+      "id": "newt-late-run3-right",
+      "file": "assets/newt-late-run3-right.png",
+      "sha256": "8339625ea3e335da94a892c3b05a19613dc08ebd1ae8945e636419888689b9c5",
+      "bytes": 2007000,
+      "pixels": {
+        "width": 1024,
+        "height": 1536
+      },
+      "bounds": {
+        "x": 13,
+        "y": 26,
+        "w": 1007,
+        "h": 1172
+      },
+      "anchor": {
+        "x": 475.2,
+        "y": 1198
+      },
+      "height": 61.7949,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-14",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Subtle edit to the provided full-body side-view walking sprite. Keep EXACTLY which arm and leg are in front in the provided image. STRICTLY PRESERVE THE NEAR ARM STRETCHING FORWARD TO THE RIGHT as seen in the reference. Her near sleeve starts at her shoulder, covers the front of her ribs, and her near fist reaches forward in front of her chest to the RIGHT. Raise this near fist a little higher. Keep the far hand low behind her and mostly hidden. Keep her arm arrangement unchanged. Accelerate only the stride. Have this same fully clothed character bound forward in a running stride, rear foot lifted off the ground behind her with the knee bent, leading knee lifted high and foot reaching forward to the RIGHT. Keep the figure upright with a slightly forward lean. Preserve the same grey bib overalls, closest shoulder strap loose and hanging along the side, hairstyle, face, age, anatomy, realistic illustration style and proportions as the supplied image. Strict right-facing profile. ONE full figure only with every shoe, toe, hair visible inside the image, on transparent alpha with no floor and no shadows. No other objects, no text.",
+      "referenceMethod": "Adaptation du sprite fourni au générateur. Ancrage au sol, abscisse pondérée sur le torse et les hanches.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-walk3-right.png",
+      "referenceSourceSha256": "dfe628281e99c3844afdb28bb30705ba2727e913d66f404c3a7017538cfe1ff8",
+      "exact": false,
+      "visualReview": "Tenue de la chute de Newt, bretelle flottante. Course, pose 3 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Suspension au-dessus du sol.",
+      "groundClearance": 8.7734,
+      "history": [
+        {
+          "prompt": "Edit the single supplied adventure game character sprite into a fast RUNNING animation frame. One isolated full-length figure ONLY. Transparent alpha PNG. Keep the EXACT same fully clothed girl, long loose wavy dark blonde hair, brown crewneck pullover, dusty grey denim bib overalls with the camera-facing shoulder strap visibly DETACHED hanging down from bib along her side to the waist like in the source, dusty brown shoes. Keep the same face, age, anatomy, body proportions and outfit, lighting and finely painted realistic style. Strict side profile facing to picture RIGHT, nose right. Show unmistakeable sprinting in motion with chest leaning forward, both elbows BENT and natural empty hands, hair flowing gently backwards. Long airborne stride with the far-side thigh stretched forward almost horizontal and the NEAR LEG stretching back behind to image LEFT with toes pointing down. The CAMERA-FACING arm must reach FORWARD across her torso, elbow bent and hand at shoulder height to the RIGHT, very prominent against the chest, and only the far arm reaches back to LEFT. Make a clearly different sprinting pose from the walk provided. Retain every garment, TWO legs, TWO arms, one figure. Show all of her inside the canvas, including hair and BOTH shoes, with a small transparent margin on all sides. No ground, no cast shadow, no lettering, no other objects or people.",
+          "sha256": "54bf4aae3e1abf4f9f3d3328e51f45eec50aa6e9550e52f18dfd3eac849ef640",
+          "status": "superseded",
+          "reason": "Le bras proche restait à l’arrière comme à la première foulée. La version retenue reprend le mouvement du bras de la référence."
+        }
+      ]
+    },
+    {
+      "id": "newt-late-run4-right",
+      "file": "assets/newt-late-run4-right.png",
+      "sha256": "12522c287a899fe476fecc84fb9951f4a12402ba5555e99cdd20d18f2df3ac55",
+      "bytes": 2047594,
+      "pixels": {
+        "width": 1024,
+        "height": 1536
+      },
+      "bounds": {
+        "x": 160,
+        "y": 35,
+        "w": 753,
+        "h": 1475
+      },
+      "anchor": {
+        "x": 470.5,
+        "y": 1510
+      },
+      "height": 70.9497,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-14",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Edit the single supplied adventure game character sprite into a fast RUNNING animation frame. One isolated full-length figure ONLY. Transparent alpha PNG. Keep the EXACT same fully clothed girl, long loose wavy dark blonde hair, brown crewneck pullover, dusty grey denim bib overalls with the camera-facing shoulder strap visibly DETACHED hanging down from bib along her side to the waist like in the source, dusty brown shoes. Keep the same face, age, anatomy, body proportions and outfit, lighting and finely painted realistic style. Strict side profile facing to picture RIGHT, nose right. Show unmistakeable sprinting in motion with chest leaning forward, both elbows BENT and natural empty hands, hair flowing gently backwards. Single foot contact. Her FAR foot bears the weight directly under the hips. Near leg passes across the far leg, knee advancing slightly forwards to the right, heel tucked high up just under the seat. The near elbow comes forward, forearm bent by her chest, other elbow behind her waist. Legs close together horizontally. Make a clearly different sprinting pose from the walk provided. Retain every garment, TWO legs, TWO arms, one figure. Show all of her inside the canvas, including hair and BOTH shoes, with a small transparent margin on all sides. No ground, no cast shadow, no lettering, no other objects or people.",
+      "referenceMethod": "Adaptation du sprite fourni au générateur. Ancrage au sol, abscisse pondérée sur le torse et les hanches.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-walk4-right.png",
+      "referenceSourceSha256": "85436c7b4c4a5dfa21006a686a5cd48c9e822e5104000ec242ab82b71d22b100",
+      "exact": false,
+      "visualReview": "Tenue de la chute de Newt, bretelle flottante. Course, pose 4 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Contact au sol.",
+      "groundClearance": 0.0
     }
   ],
   "notSelected": [
@@ -8304,6 +8796,27 @@
       "newOriginalPngs": 8,
       "newOriginalBytes": 12048471,
       "historicalManifestSha256": "2d47a46d48d454195f4c7d914b8cc0e5aeb86d760022e74d49613650d8f497a8",
+      "fidelity1to1": "not_certified"
+    },
+    {
+      "id": "pass18-20261214",
+      "assets": [
+        "anne-run1-right",
+        "anne-run2-right",
+        "anne-run3-right",
+        "anne-run4-right",
+        "newt-run1-right",
+        "newt-run2-right",
+        "newt-run3-right",
+        "newt-run4-right",
+        "newt-late-run1-right",
+        "newt-late-run2-right",
+        "newt-late-run3-right",
+        "newt-late-run4-right"
+      ],
+      "newOriginalPngs": 12,
+      "newOriginalBytes": 23572101,
+      "historicalManifestSha256": "02ea791ae3f294728bbaaba188c8af074034a658cd8fdd17f05b78a44fdc3655",
       "fidelity1to1": "not_certified"
     }
   ],

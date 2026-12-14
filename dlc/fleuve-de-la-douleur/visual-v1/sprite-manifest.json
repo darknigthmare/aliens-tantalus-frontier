@@ -5001,6 +5001,348 @@
         "status": "supplied-sprite-adaptation",
         "note": "Tenue de la chute de Newt, bretelle flottante. Marche accroupie, pose 4 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche."
       }
+    },
+    {
+      "id": "anne-run1-right",
+      "file": "assets/anne-run1-right.png",
+      "category": "person",
+      "targetIds": [
+        "anne"
+      ],
+      "pose": "run1",
+      "facing": 1,
+      "height": 72.8234,
+      "bounds": {
+        "x": 69,
+        "y": 13,
+        "w": 1311,
+        "h": 937
+      },
+      "anchor": {
+        "x": 779.2,
+        "y": 950
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "a77aabca09fd9e721361441fc1b4c5b87d8edb87d99bf78d009f766754de46dd",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Veste de travail et pantalon d’Anne. Course, pose 1 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Suspension au-dessus du sol."
+      },
+      "groundClearance": 16.7297
+    },
+    {
+      "id": "anne-run2-right",
+      "file": "assets/anne-run2-right.png",
+      "category": "person",
+      "targetIds": [
+        "anne"
+      ],
+      "pose": "run2",
+      "facing": 1,
+      "height": 89.5531,
+      "bounds": {
+        "x": 39,
+        "y": 46,
+        "w": 859,
+        "h": 1429
+      },
+      "anchor": {
+        "x": 427.0,
+        "y": 1475
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "4312e9ef363dea3a9bcbc53bab6750dad33a136961e8f5da950a512c20bfe5ce",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Veste de travail et pantalon d’Anne. Course, pose 2 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Contact au sol."
+      }
+    },
+    {
+      "id": "anne-run3-right",
+      "file": "assets/anne-run3-right.png",
+      "category": "person",
+      "targetIds": [
+        "anne"
+      ],
+      "pose": "run3",
+      "facing": 1,
+      "height": 79.7121,
+      "bounds": {
+        "x": 8,
+        "y": 16,
+        "w": 1014,
+        "h": 1177
+      },
+      "anchor": {
+        "x": 492.9,
+        "y": 1193
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "0c1400a5f79ced5a1a421a82802d348979818e5d9e19d5d47870d1a0f3018745",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Veste de travail et pantalon d’Anne. Course, pose 3 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Suspension au-dessus du sol."
+      },
+      "groundClearance": 11.3171
+    },
+    {
+      "id": "anne-run4-right",
+      "file": "assets/anne-run4-right.png",
+      "category": "person",
+      "targetIds": [
+        "anne"
+      ],
+      "pose": "run4",
+      "facing": 1,
+      "height": 91.5213,
+      "bounds": {
+        "x": 159,
+        "y": 22,
+        "w": 739,
+        "h": 1482
+      },
+      "anchor": {
+        "x": 482.8,
+        "y": 1504
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "090f954c0717ef7ab88d3d4cd72499549542d2f8ba2cf1f6db703a02f59e5ec8",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Veste de travail et pantalon d’Anne. Course, pose 4 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Contact au sol."
+      }
+    },
+    {
+      "id": "newt-run1-right",
+      "file": "assets/newt-run1-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "run1",
+      "facing": 1,
+      "height": 56.4546,
+      "bounds": {
+        "x": 78,
+        "y": 10,
+        "w": 1320,
+        "h": 984
+      },
+      "anchor": {
+        "x": 807.5,
+        "y": 994
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "91cf1336e5a828830ce498641036103869646d4b558e434bbbf233a1f2959a69",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue du début de colonie de Newt. Course, pose 1 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Suspension au-dessus du sol."
+      },
+      "groundClearance": 12.9693
+    },
+    {
+      "id": "newt-run2-right",
+      "file": "assets/newt-run2-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "run2",
+      "facing": 1,
+      "height": 69.4239,
+      "bounds": {
+        "x": 31,
+        "y": 47,
+        "w": 870,
+        "h": 1420
+      },
+      "anchor": {
+        "x": 467.9,
+        "y": 1467
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "f70918cb2150150af60d487e2888427bb6b637b35ba8980d563ddb180666bf14",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue du début de colonie de Newt. Course, pose 2 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Contact au sol."
+      }
+    },
+    {
+      "id": "newt-run3-right",
+      "file": "assets/newt-run3-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "run3",
+      "facing": 1,
+      "height": 61.7949,
+      "bounds": {
+        "x": 21,
+        "y": 22,
+        "w": 978,
+        "h": 1207
+      },
+      "anchor": {
+        "x": 477.0,
+        "y": 1229
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "ee3d45b40b8034b35ae2cbd35fe4ab95b62d59c4ca733494932c850364d54b8f",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue du début de colonie de Newt. Course, pose 3 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Suspension au-dessus du sol."
+      },
+      "groundClearance": 8.7734
+    },
+    {
+      "id": "newt-run4-right",
+      "file": "assets/newt-run4-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "run4",
+      "facing": 1,
+      "height": 70.9497,
+      "bounds": {
+        "x": 169,
+        "y": 33,
+        "w": 711,
+        "h": 1472
+      },
+      "anchor": {
+        "x": 461.4,
+        "y": 1505
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "c4ce6c3c820784306bac8083c797c253b6098411b28858fa5c7714dcc4ab0b29",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue du début de colonie de Newt. Course, pose 4 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Contact au sol."
+      }
+    },
+    {
+      "id": "newt-late-run1-right",
+      "file": "assets/newt-late-run1-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "run1",
+      "facing": 1,
+      "height": 56.4546,
+      "bounds": {
+        "x": 102,
+        "y": 11,
+        "w": 1279,
+        "h": 994
+      },
+      "anchor": {
+        "x": 805.8,
+        "y": 1005
+      },
+      "weapon": "none",
+      "state": "late",
+      "sha256": "0c396d1046b88973a7d31c2e338ed9c2515c5248dda44f2ff8f05ae5ef4be835",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue de la chute de Newt, bretelle flottante. Course, pose 1 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Suspension au-dessus du sol."
+      },
+      "groundClearance": 12.9693
+    },
+    {
+      "id": "newt-late-run2-right",
+      "file": "assets/newt-late-run2-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "run2",
+      "facing": 1,
+      "height": 69.4239,
+      "bounds": {
+        "x": 37,
+        "y": 50,
+        "w": 883,
+        "h": 1416
+      },
+      "anchor": {
+        "x": 461.5,
+        "y": 1466
+      },
+      "weapon": "none",
+      "state": "late",
+      "sha256": "f247ca11fa98608adca550fa53760aa5a9215965b3d01359b281dd7480811dfe",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue de la chute de Newt, bretelle flottante. Course, pose 2 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Contact au sol."
+      }
+    },
+    {
+      "id": "newt-late-run3-right",
+      "file": "assets/newt-late-run3-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "run3",
+      "facing": 1,
+      "height": 61.7949,
+      "bounds": {
+        "x": 13,
+        "y": 26,
+        "w": 1007,
+        "h": 1172
+      },
+      "anchor": {
+        "x": 475.2,
+        "y": 1198
+      },
+      "weapon": "none",
+      "state": "late",
+      "sha256": "8339625ea3e335da94a892c3b05a19613dc08ebd1ae8945e636419888689b9c5",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue de la chute de Newt, bretelle flottante. Course, pose 3 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Suspension au-dessus du sol."
+      },
+      "groundClearance": 8.7734
+    },
+    {
+      "id": "newt-late-run4-right",
+      "file": "assets/newt-late-run4-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "run4",
+      "facing": 1,
+      "height": 70.9497,
+      "bounds": {
+        "x": 160,
+        "y": 35,
+        "w": 753,
+        "h": 1475
+      },
+      "anchor": {
+        "x": 470.5,
+        "y": 1510
+      },
+      "weapon": "none",
+      "state": "late",
+      "sha256": "12522c287a899fe476fecc84fb9951f4a12402ba5555e99cdd20d18f2df3ac55",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue de la chute de Newt, bretelle flottante. Course, pose 4 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Contact au sol."
+      }
     }
   ]
 }

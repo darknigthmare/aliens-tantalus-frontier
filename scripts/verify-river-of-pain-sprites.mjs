@@ -1613,3 +1613,102 @@ test('Anne can change height without restarting her gait, including turns, stops
   verify(Math.PI * 4 + .2, 1, false, 'walk1');
   assert.equal(JSON.stringify(sim.s), before);
 });
+
+function runningAssets(id, state = 'normal') {
+  return walkingAssets(id).map(a => {
+    const pose = a.pose.replace('walk', 'run');
+    const name = id + (state === 'late' ? '-late-' : '-') + pose;
+    return { ...a, id: name, file: 'assets/' + name + '.png', pose, state };
+  });
+}
+
+test('sprint cycles must be complete for each outfit and isolated from other gaits', async () => {
+  const check = assets => validateManifest({ ...empty(), assets });
+  const anne = runningAssets('anne'), early = runningAssets('newt'), late = runningAssets('newt', 'late');
+  check([...anne, ...early, ...late]);
+  for (const invalid of [runningAssets('anne', 'late'), runningAssets('joel'), runningAssets('brackett'),
+    [...anne.slice(0, -1), ...walkingAssets('anne')], [...early.slice(1), ...late], [...early, ...late.slice(1)]]) {
+    assert.throws(() => check(invalid));
+  }
+  const { context } = await runtime([...anne, ...early, ...late, ...walkingAssets('newt')]);
+  const registry = context.ROP_SPRITES;
+  registry.entries.find(e => e.asset.id === 'newt-late-run4').status = 'failed';
+  assert.equal(registry.walking('newt', .25, 'late', false, true), null);
+  assert.equal(registry.walking('newt', .25, 'normal', false, true).asset.pose, 'run1');
+  assert.equal(registry.walking('newt', .25, 'normal').asset.pose, 'walk1');
+  assert.equal(registry.walking('newt', .25, 'normal', true, true), null);
+});
+
+test('actual sprint pace, stamina, room, posture and direction govern the painted run', async () => {
+  for (const [id, phase, speed] of [['anne', 0, 250], ['newt', 1, 200], ['newt', 3, 200]]) {
+    const { early, late } = wardrobeAssets();
+    const moving = id === 'anne' ? walkingAssets(id) : [...early, ...late];
+    const outfits = id === 'anne' ? runningAssets(id) : [...runningAssets(id), ...runningAssets(id, 'late')];
+    const { renderer, calls, sim, context } = await runtime([...moving, ...outfits]);
+    renderer.reduced = false;
+    Object.assign(sim.s, { character: id, phase, elapsed: 0, chapter: 1, room: 'hab' });
+    let x = 320, walk = 0, stamina = 100;
+    function step(factor, loss, facing = 1, extra = {}) {
+      const distance = speed * factor * .05;
+      walk += distance / 18; x += facing * distance; stamina -= loss; sim.s.elapsed += .05;
+      const body = person({ x, facing, walk, stamina, ...extra });
+      const snapshot = JSON.stringify([sim.s, body]);
+      calls.length = 0;
+      renderer.person(body, id, true);
+      assert.equal(JSON.stringify([sim.s, body]), snapshot);
+      const images = pngs(calls);
+      if (!images.length) return null;
+      assert.equal(Math.sign(calls.find(c => c.method === 'scale').args[0]), facing);
+      const stem = id + (phase === 3 ? '-late-' : '-');
+      const file = images[0].args[0].src.split('/').at(-1);
+      assert.ok(file.startsWith(stem), file);
+      return file.slice(stem.length, -4);
+    }
+    const frame = () => 1 + Math.floor(walk * 2 / Math.PI) % 4;
+    assert.equal(step(1, 0), 'walk' + frame());
+    for (const dir of [1, -1]) {
+      const seen = new Set();
+      for (let n = 0; n < 12; n++) {
+        const pose = step(1.45, 1.05, dir);
+        assert.equal(pose, 'run' + frame());
+        seen.add(pose);
+      }
+      assert.equal(seen.size, 4);
+    }
+    assert.equal(step(1, 7), 'walk' + frame());
+    assert.equal(step(1.45, 0), 'walk' + frame());
+    sim.s.room = 'pad';
+    assert.equal(step(1.45, 1.05), 'walk' + frame());
+    sim.s.chapter++;
+    assert.equal(step(1.45, 1.05), 'walk' + frame());
+    assert.equal(step(1.45, 1.05, 1, { crouch: true }), null);
+    renderer.reduced = true;
+    assert.equal(step(1.45, 1.05), null);
+    renderer.reduced = false;
+    assert.equal(step(0, 1.05), id === 'anne' ? null : 'idle');
+    context.ROP_SPRITES.entries.find(e => e.asset.pose === 'run4' &&
+      e.asset.state === (phase === 3 ? 'late' : 'normal')).status = 'failed';
+    assert.equal(step(1.45, 1.05), null);
+    assert.equal(step(1, -.75), 'walk' + frame());
+  }
+});
+
+test('only flight frames lift the entire sprite above the native ground anchor', async () => {
+  const poses = runningAssets('anne');
+  poses[0].groundClearance = 4;
+  poses[2].groundClearance = 5;
+  const check = assets => validateManifest({ ...empty(), assets });
+  check(poses);
+  for (const invalid of [0, -1, NaN, Infinity, poses[0].height * .4, '4']) {
+    assert.throws(() => check([{ ...poses[0], groundClearance: invalid }, ...poses.slice(1)]));
+  }
+  assert.throws(() => check([poses[0], { ...poses[1], groundClearance: 4 }, ...poses.slice(2)]));
+  const { renderer, calls, context } = await runtime(poses);
+  const sprites = context.ROP_SPRITES;
+  for (const [i, entry] of sprites.entries.entries()) for (const facing of [1, -1]) {
+    calls.length = 0;
+    assert.ok(sprites.draw(renderer.ctx, entry, { x: 120, y: 240, facing, scale: 1.5 }));
+    const translate = calls.find(c => c.method === 'translate');
+    assert.deepEqual(translate.args, [120, 240 - [4, 0, 5, 0][i] * 1.5]);
+  }
+});

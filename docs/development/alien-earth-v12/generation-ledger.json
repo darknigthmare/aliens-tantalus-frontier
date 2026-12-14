@@ -2593,6 +2593,206 @@
       "height": 1536,
       "sourcePixelsModifiedAfterGeneration": false,
       "path": "modules/alien-earth/v12/assets/raster-v12/wendy-run-right.png"
+    },
+    {
+      "id": "wendy-crouch-left",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Adapt the supplied project game sprite into one production-ready transparent animation sprite sheet. Exactly FOUR equal-scale full body illustrated poses in a clean TWO BY TWO grid. ALL FOUR poses face toward the LEFT edge of this image. True 90 degree side profile in every pose, moving LEFT. Square canvas. Match this source's precise stylized painted realism, light, facial features, clothing, colors and proportions. Adult woman with short dark bob, grey hooded rescue coverall, black utility belt with small plush pony dangling, grey utility boots. Four distinct phases of a stealthy low crouch walking cycle under a low ceiling. Both knees BENT DEEPLY in ALL poses. Head at chest height of normal standing self throughout. Torso leaned forward low over the bent legs. Top left: in a crouch with the near leg forward, far arm forward, toe of trailing foot down, both knees bent. Top right: weight transfers to near leg, back knee passing close to front heel, bent arms shift. Bottom left: now the far knee and far foot lead and the near arm leads, still a low duck walk. Bottom right: weight transfers onto far leg, bent near knee swings through, heels close, arms shifting. Stay low and balanced with hands clear of knees. Hands empty throughout. ONE complete person per quadrant including every head, hand and foot. Leave a clearly transparent margin around EACH figure including the center cross of negative space. No props, no extra people, no lettering, no grid lines, no floor, no shadows or background. Clean RGBA transparent background. Again ALL noses and toes face the LEFT edge. ",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Wendy · Déplacement accroupi à gauche en quatre poses. Sur le terrain et en conduit au chapitre 3.",
+      "refs": [
+        "earth-pass18-wendy-idle"
+      ],
+      "referenceRole": "Appuis, mouvement et détails de la tenue interprétés à partir de la silhouette du jeu.",
+      "sha256": "20098ac01f7aae8bce320855540b52359b88ac72542c2baee9cf98d34f125c19",
+      "bytes": 1417233,
+      "width": 1254,
+      "height": 1254,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/wendy-crouch-left.png"
+    },
+    {
+      "id": "wendy-crouch-right",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Adapt the supplied project game sprite into one production-ready transparent animation sprite sheet. Exactly FOUR equal-scale full body illustrated poses in a clean TWO BY TWO grid. ALL FOUR poses face toward the RIGHT edge of this image. True 90 degree side profile in every pose, moving RIGHT. Square canvas. Match this source's precise stylized painted realism, light, facial features, clothing, colors and proportions. Adult woman with short dark bob, grey hooded rescue coverall, black utility belt with small plush pony dangling, grey utility boots. Four distinct phases of a stealthy low crouch walking cycle under a low ceiling. Both knees BENT DEEPLY in ALL poses. Head at chest height of normal standing self throughout. Torso leaned forward low over the bent legs. Top left: in a crouch with the near leg forward, far arm forward, toe of trailing foot down, both knees bent. Top right: weight transfers to near leg, back knee passing close to front heel, bent arms shift. Bottom left: now the far knee and far foot lead and the near arm leads, still a low duck walk. Bottom right: weight transfers onto far leg, bent near knee swings through, heels close, arms shifting. Stay low and balanced with hands clear of knees. Hands empty throughout. ONE complete person per quadrant including every head, hand and foot. Leave a clearly transparent margin around EACH figure including the center cross of negative space. No props, no extra people, no lettering, no grid lines, no floor, no shadows or background. Clean RGBA transparent background. Again ALL noses and toes face the RIGHT edge. ",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Wendy · Déplacement accroupi à droite en quatre poses. Sur le terrain et en conduit au chapitre 3.",
+      "refs": [
+        "earth-pass18-wendy-idle"
+      ],
+      "referenceRole": "Appuis, mouvement et détails de la tenue interprétés à partir de la silhouette du jeu.",
+      "sha256": "3e588454ad6264327468d0130ed1d34ac4c5f10d9710d17f97df0af3838de68b",
+      "bytes": 1366084,
+      "width": 1254,
+      "height": 1254,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/wendy-crouch-right.png"
+    },
+    {
+      "id": "sylvia-gesture-left",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Adapt the supplied project game sprite into one production-ready transparent animation sprite sheet. Exactly FOUR equal-scale full body illustrated poses in a clean TWO BY TWO grid. ALL FOUR poses face toward the LEFT edge of this image. Three-quarter profile toward the LEFT in every cell, looking toward the same unseen listener. Portrait 2:3 format. Upper body conversational animation only. Both feet stay planted in identical positions and lower body remains still in each cell. Match this source's precise stylized painted realism, light, facial features, clothing, colors and proportions. Mature woman, short curled brown hair, small circular gold earrings, cream jacket open over dark printed blouse, grey trousers, black shoes. Top left: still listening with arms comfortably at sides. Top right: takes a breath and brings one hand to her chest. Bottom left: offers the same open hand reassuringly to the listener in front of her, palm upward, speaking. Bottom right: lowers her relaxed hand midway towards her belt and nods slightly. Hands empty throughout. ONE complete person per quadrant including every head, hand and foot. Leave a clearly transparent margin around EACH figure including the center cross of negative space. No props, no extra people, no lettering, no grid lines, no floor, no shadows or background. Clean RGBA transparent background. Again ALL noses and toes face the LEFT edge. ",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Dame Sylvia · Geste d’accueil à gauche en quatre poses. Approche et dialogue de la tâche AE-01.",
+      "refs": [
+        "earth-pass18-sylvia-idle"
+      ],
+      "referenceRole": "Appuis, mouvement et détails de la tenue interprétés à partir de la silhouette du jeu.",
+      "sha256": "26672dc273d6bb4e26cf876d5af8e919183831cf645a143bc28f9d727dd650e8",
+      "bytes": 1830464,
+      "width": 1024,
+      "height": 1536,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/sylvia-gesture-left.png"
+    },
+    {
+      "id": "sylvia-gesture-right",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Adapt the supplied project game sprite into one production-ready transparent animation sprite sheet. Exactly FOUR equal-scale full body illustrated poses in a clean TWO BY TWO grid. ALL FOUR poses face toward the RIGHT edge of this image. Three-quarter profile toward the RIGHT in every cell, looking toward the same unseen listener. Portrait 2:3 format. Upper body conversational animation only. Both feet stay planted in identical positions and lower body remains still in each cell. Match this source's precise stylized painted realism, light, facial features, clothing, colors and proportions. Mature woman, short curled brown hair, small circular gold earrings, cream jacket open over dark printed blouse, grey trousers, black shoes. Top left: still listening with arms comfortably at sides. Top right: takes a breath and brings one hand to her chest. Bottom left: offers the same open hand reassuringly to the listener in front of her, palm upward, speaking. Bottom right: lowers her relaxed hand midway towards her belt and nods slightly. Hands empty throughout. ONE complete person per quadrant including every head, hand and foot. Leave a clearly transparent margin around EACH figure including the center cross of negative space. No props, no extra people, no lettering, no grid lines, no floor, no shadows or background. Clean RGBA transparent background. Again ALL noses and toes face the RIGHT edge. ",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Dame Sylvia · Geste d’accueil à droite en quatre poses. Approche et dialogue de la tâche AE-01.",
+      "refs": [
+        "earth-pass18-sylvia-idle"
+      ],
+      "referenceRole": "Appuis, mouvement et détails de la tenue interprétés à partir de la silhouette du jeu.",
+      "sha256": "9e91f64fcc3922741a46eecd1b51e268b2a1d72ada21a752873f9c1632aa9913",
+      "bytes": 1771259,
+      "width": 1024,
+      "height": 1536,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/sylvia-gesture-right.png"
+    },
+    {
+      "id": "arthur-gesture-left",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Adapt the supplied project game sprite into one production-ready transparent animation sprite sheet. Exactly FOUR equal-scale full body illustrated poses in a clean TWO BY TWO grid. ALL FOUR poses face toward the LEFT edge of this image. Three-quarter profile toward the LEFT in every cell, looking toward the same unseen listener. Portrait 2:3 format. Upper body conversational animation only. Both feet stay planted in identical positions and lower body remains still in each cell. Match this source's precise stylized painted realism, light, facial features, clothing, colors and proportions. Adult man with side swept blond hair, beard, large thin metal glasses, slate-blue long work coat with thin orange trim over a navy print shirt, charcoal trousers and black leather shoes. Top left: both hands relaxed at sides, listening carefully. Top right: lifts near-side hand, elbow bending, fingers level with his chest. Bottom left: touches glasses at the temple with that hand while speaking. Bottom right: lowers hand with a small explanatory gesture at waist level, fingers relaxed. Hands empty throughout. ONE complete person per quadrant including every head, hand and foot. Leave a clearly transparent margin around EACH figure including the center cross of negative space. No props, no extra people, no lettering, no grid lines, no floor, no shadows or background. Clean RGBA transparent background. Again ALL noses and toes face the LEFT edge. ",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Arthur · Geste vers les lunettes à gauche en quatre poses. Approche et dialogue de la tâche AE-04.",
+      "refs": [
+        "earth-pass18-arthur-idle"
+      ],
+      "referenceRole": "Appuis, mouvement et détails de la tenue interprétés à partir de la silhouette du jeu.",
+      "sha256": "ab5e7a9723f9cacf3cbc864a30081a3e2656991fc8ced6f4e0f58326a73ae983",
+      "bytes": 1793755,
+      "width": 1024,
+      "height": 1536,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/arthur-gesture-left.png"
+    },
+    {
+      "id": "arthur-gesture-right",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Adapt the supplied project game sprite into one production-ready transparent animation sprite sheet. Exactly FOUR equal-scale full body illustrated poses in a clean TWO BY TWO grid. ALL FOUR poses face toward the RIGHT edge of this image. Three-quarter profile toward the RIGHT in every cell, looking toward the same unseen listener. Portrait 2:3 format. Upper body conversational animation only. Both feet stay planted in identical positions and lower body remains still in each cell. Match this source's precise stylized painted realism, light, facial features, clothing, colors and proportions. Adult man with side swept blond hair, beard, large thin metal glasses, slate-blue long work coat with thin orange trim over a navy print shirt, charcoal trousers and black leather shoes. Top left: both hands relaxed at sides, listening carefully. Top right: lifts near-side hand, elbow bending, fingers level with his chest. Bottom left: touches glasses at the temple with that hand while speaking. Bottom right: lowers hand with a small explanatory gesture at waist level, fingers relaxed. Hands empty throughout. ONE complete person per quadrant including every head, hand and foot. Leave a clearly transparent margin around EACH figure including the center cross of negative space. No props, no extra people, no lettering, no grid lines, no floor, no shadows or background. Clean RGBA transparent background. Again ALL noses and toes face the RIGHT edge. ",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Arthur · Geste vers les lunettes à droite en quatre poses. Approche et dialogue de la tâche AE-04.",
+      "refs": [
+        "earth-pass18-arthur-idle"
+      ],
+      "referenceRole": "Appuis, mouvement et détails de la tenue interprétés à partir de la silhouette du jeu.",
+      "sha256": "7e2602ef7a85e7c122416f9f3785fa48d6ae4c563185171bef200d24eeb44944",
+      "bytes": 1744434,
+      "width": 1024,
+      "height": 1536,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/arthur-gesture-right.png"
+    },
+    {
+      "id": "curly-neverland-gesture-left",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Adapt the supplied project game sprite into one production-ready transparent animation sprite sheet. Exactly FOUR equal-scale full body illustrated poses in a clean TWO BY TWO grid. ALL FOUR poses face toward the LEFT edge of this image. Three-quarter profile toward the LEFT in every cell, looking toward the same unseen listener. Portrait 2:3 format. Upper body conversational animation only. Both feet stay planted in identical positions and lower body remains still in each cell. Match this source's precise stylized painted realism, light, facial features, clothing, colors and proportions. Adult woman with two long dark braids, navy blue tucked-in short-sleeved T-shirt, navy cargo trousers with black utility belt, dark work boots. Top left: both arms at sides, calm and focused. Top right: lifts near-side forearm to chest level. Bottom left: raises open near-side hand in a discreet greeting, speaking to listener, palm turned out at shoulder level. Bottom right: lowers relaxed hand halfway to waist, head tilts slightly. Hands empty throughout. ONE complete person per quadrant including every head, hand and foot. Leave a clearly transparent margin around EACH figure including the center cross of negative space. No props, no extra people, no lettering, no grid lines, no floor, no shadows or background. Clean RGBA transparent background. Again ALL noses and toes face the LEFT edge. ",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Curly · Salut à gauche en quatre poses. Approche et dialogue de la tâche AE-21.",
+      "refs": [
+        "earth-pass18-curly-neverland-idle"
+      ],
+      "referenceRole": "Appuis, mouvement et détails de la tenue interprétés à partir de la silhouette du jeu.",
+      "sha256": "28104a2182047399e20e993aa8e2cdf01f0d5c16c6ebe74f69b19a5303fe1fc3",
+      "bytes": 1720559,
+      "width": 1024,
+      "height": 1536,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/curly-neverland-gesture-left.png"
+    },
+    {
+      "id": "curly-neverland-gesture-right",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Adapt the supplied project game sprite into one production-ready transparent animation sprite sheet. Exactly FOUR equal-scale full body illustrated poses in a clean TWO BY TWO grid. ALL FOUR poses face toward the RIGHT edge of this image. Three-quarter profile toward the RIGHT in every cell, looking toward the same unseen listener. Portrait 2:3 format. Upper body conversational animation only. Both feet stay planted in identical positions and lower body remains still in each cell. Match this source's precise stylized painted realism, light, facial features, clothing, colors and proportions. Adult woman with two long dark braids, navy blue tucked-in short-sleeved T-shirt, navy cargo trousers with black utility belt, dark work boots. Top left: both arms at sides, calm and focused. Top right: lifts near-side forearm to chest level. Bottom left: raises open near-side hand in a discreet greeting, speaking to listener, palm turned out at shoulder level. Bottom right: lowers relaxed hand halfway to waist, head tilts slightly. Hands empty throughout. ONE complete person per quadrant including every head, hand and foot. Leave a clearly transparent margin around EACH figure including the center cross of negative space. No props, no extra people, no lettering, no grid lines, no floor, no shadows or background. Clean RGBA transparent background. Again ALL noses and toes face the RIGHT edge. ",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Curly · Salut à droite en quatre poses. Approche et dialogue de la tâche AE-21.",
+      "refs": [
+        "earth-pass18-curly-neverland-idle"
+      ],
+      "referenceRole": "Appuis, mouvement et détails de la tenue interprétés à partir de la silhouette du jeu.",
+      "sha256": "3653960e86a3bd771de3676925488f666f04c4b7060c46c550738b357a4e51ad",
+      "bytes": 1741454,
+      "width": 1024,
+      "height": 1536,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/curly-neverland-gesture-right.png"
+    },
+    {
+      "id": "boy-gesture-left",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Adapt the supplied project game sprite into one production-ready transparent animation sprite sheet. Exactly FOUR equal-scale full body illustrated poses in a clean TWO BY TWO grid. ALL FOUR poses face toward the LEFT edge of this image. Three-quarter profile toward the LEFT in every cell, looking toward the same unseen listener. Portrait 2:3 format. Upper body conversational animation only. Both feet stay planted in identical positions and lower body remains still in each cell. Match this source's precise stylized painted realism, light, facial features, clothing, colors and proportions. Adult man with short dark curly hair, cream textured suit with broad dark grey horizontal stepped stripes on jacket sleeves, chest and trousers, open collar white shirt, bare feet exactly as provided. Top left: small closed smile with arms by his sides. Top right: raises both hands as if beginning an explanation. Bottom left: speaking with both palms open towards his listener in an expansive but restrained gesture. Bottom right: follows through into a low hand clasp in front of his belt. Hands empty throughout. ONE complete person per quadrant including every head, hand and foot. Leave a clearly transparent margin around EACH figure including the center cross of negative space. No props, no extra people, no lettering, no grid lines, no floor, no shadows or background. Clean RGBA transparent background. Again ALL noses and toes face the LEFT edge. ",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Boy Kavalier · Geste d’explication à gauche en quatre poses. Approche et dialogue de la tâche AE-31.",
+      "refs": [
+        "earth-pass18-boy-idle"
+      ],
+      "referenceRole": "Appuis, mouvement et détails de la tenue interprétés à partir de la silhouette du jeu.",
+      "sha256": "8e812753ae96beb7946e6bffaafb23e8b07c65026a483cb1213c53b23a427c3b",
+      "bytes": 1932036,
+      "width": 1024,
+      "height": 1536,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/boy-gesture-left.png"
+    },
+    {
+      "id": "boy-gesture-right",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Adapt the supplied project game sprite into one production-ready transparent animation sprite sheet. Exactly FOUR equal-scale full body illustrated poses in a clean TWO BY TWO grid. ALL FOUR poses face toward the RIGHT edge of this image. Three-quarter profile toward the RIGHT in every cell, looking toward the same unseen listener. Portrait 2:3 format. Upper body conversational animation only. Both feet stay planted in identical positions and lower body remains still in each cell. Match this source's precise stylized painted realism, light, facial features, clothing, colors and proportions. Adult man with short dark curly hair, cream textured suit with broad dark grey horizontal stepped stripes on jacket sleeves, chest and trousers, open collar white shirt, bare feet exactly as provided. Top left: small closed smile with arms by his sides. Top right: raises both hands as if beginning an explanation. Bottom left: speaking with both palms open towards his listener in an expansive but restrained gesture. Bottom right: follows through into a low hand clasp in front of his belt. Hands empty throughout. ONE complete person per quadrant including every head, hand and foot. Leave a clearly transparent margin around EACH figure including the center cross of negative space. No props, no extra people, no lettering, no grid lines, no floor, no shadows or background. Clean RGBA transparent background. Again ALL noses and toes face the RIGHT edge. ",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Boy Kavalier · Geste d’explication à droite en quatre poses. Approche et dialogue de la tâche AE-31.",
+      "refs": [
+        "earth-pass18-boy-idle"
+      ],
+      "referenceRole": "Appuis, mouvement et détails de la tenue interprétés à partir de la silhouette du jeu.",
+      "sha256": "019b092899fc49e4cd85f56b5e4043a78de2fdd7691f582f2ccf146950b5300d",
+      "bytes": 1967336,
+      "width": 1024,
+      "height": 1536,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/boy-gesture-right.png"
     }
   ],
   "pass8CandidatePolicy": "Two earlier orchid outputs and seven stopped Daniels phase outputs stay outside production; no image duplication counted as a new original. Transparent-corner RGB on tool previews is not proof of opaque haze; real Canvas alpha is measured separately."

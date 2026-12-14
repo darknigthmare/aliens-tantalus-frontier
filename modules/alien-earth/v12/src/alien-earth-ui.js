@@ -1,3 +1,4 @@
+import { EARTH_SPEAKERS_V18, earthGestureStudiesV18, earthSpeakerV18, earthGestureFrameV18 } from './alien-earth-gestures-pass18.js';
 import { earthStrideStudiesV17 } from './alien-earth-strides-pass17.js';
 import { earthMotionStudiesV14 } from './alien-earth-cycles-pass14.js';
 import { getEarthFieldRecordV12, drawEarthRecordPortraitV12, EARTH_ORGANISM_PLATES_V12 } from './alien-earth-records-pass12.js';
@@ -150,13 +151,15 @@ function archiveRecordV12(id){
  <p class="fine">Portrait associé au thème du document. La présence de cette personne sur place reste à vérifier.</p></div></aside>`;
 }
 function movementStudies(kind){
- return kind==='wendy'?earthStrideStudiesV17(displayLanguageV12):earthMotionStudiesV14(kind,displayLanguageV12);
+ const gestures=earthGestureStudiesV18(kind,displayLanguageV12);
+ if(kind==='wendy')return [...earthStrideStudiesV17(displayLanguageV12),...gestures];
+ return gestures.length?gestures:earthMotionStudiesV14(kind,displayLanguageV12);
 }
 function movementPlate(d){
  const en=displayLanguageV12==='en',studies=movementStudies(d.id);
  const options=studies.map(row=>`<option value="${row.id}">${esc(row.label)}</option>`).join('');
  return `<figure class="motion-plate">
- <canvas width="640" height="360" aria-hidden="true" ${d.id==='wendy'?'data-stride':'data-organism'}="${d.id}" data-frame="0"></canvas>
+ <canvas width="640" height="360" aria-hidden="true" ${d.id==='wendy'||Object.hasOwn(EARTH_SPEAKERS_V18,d.id)?'data-stride':'data-organism'}="${d.id}" data-frame="0"></canvas>
  <figcaption>
  <label for="studySheet">${en?'Movement study':'Étude du mouvement'}</label>
  <select id="studySheet"><option value="">${en?'Still view':'Vue fixe'}</option>${options}</select>
@@ -183,7 +186,8 @@ function drawEarthRecordsV12(onlyAsset){
  const plate=$('panel').querySelector('canvas[data-organism],canvas[data-stride]');
  if(!plate)return;
  const kind=plate.dataset.stride||plate.dataset.organism;
- const id=kind==='wendy'?'wendy-idle':EARTH_ORGANISM_PLATES_V12[kind];
+ const speaker=EARTH_SPEAKERS_V18[kind];
+ const id=kind==='wendy'?'wendy-idle':speaker?speaker.costume+'-idle':EARTH_ORGANISM_PLATES_V12[kind];
  const study=movementStudies(kind).find(row=>row.id===$('studySheet').value);
  if(!id||onlyAsset&&onlyAsset!==id&&onlyAsset!==study?.id)return;
  const c=plate.getContext('2d'),frame=Number(plate.dataset.frame),en=displayLanguageV12==='en';
@@ -197,6 +201,8 @@ function drawEarthRecordsV12(onlyAsset){
  }
  if(status!=='ready'){
   if(kind==='wendy')drawReferenceHumanV11(c,160,166,kind,{...getEarthRasterPreviewPoseV12(kind),scale:1.22});
+  else if(speaker)drawReferenceHumanV11(c,160,166,kind,{chapter:speaker.chapter,nativeRoomId:speaker.room,
+   nativeTaskId:speaker.task,scale:1.22,facing:1});
   else if(!drawEarthRasterPlateV12(c,id,160,166,292,152,'codex'))drawEarthGuideFallbackV12(c,kind);
  }
  c.restore();
@@ -258,7 +264,15 @@ function showCodex(tab=codexTab,index=codexIndex){
  if(tab==='equipment'){list=EARTH_DATA.equipment;index=clamp(index,0,list.length-1);const item=list[index];detail=`<span class="tag">${esc(item.key)}</span><h3>${esc(item.name)}</h3><p>${esc(item.description)}</p>`;}else if(tab==='organisms'){
   list=EARTH_DATA.creatures;index=clamp(index,0,list.length-1);const d=list[index];detail=`<span class="tag">${esc(d.status)}</span><h3>${esc(d.name)}</h3><p class="field-status">${engine.state.research.includes(d.id)?'✓ Relevé de terrain conservé':'N maintenu sur le terrain · relevé non effectué'}</p>${movementPlate(d)}<h4>Repère narratif</h4><p>${esc(d.canon)}</p><h4>Comportement dans ce jeu</h4><p>${esc(d.behavior)}</p><h4>Réagir</h4><p>${esc(d.counter)}</p><p class="fine">Source de référence : ${esc(d.source)}. Les valeurs de vitesse, les attaques et leurs délais sont des choix de l’adaptation.</p>`;
  }else if(tab==='people'){
-  list=EARTH_DATA.characters;index=clamp(index,0,list.length-1);const d=list[index];detail=`<span class="tag">${esc(d.type)} · PERSONNAGE JOUABLE</span><h3>${esc(d.name)}</h3>${d.id==='wendy'?movementPlate(d):''}<h4>Identité</h4><p>${esc(d.canon)}</p><h4>Dans la campagne</h4><p>${esc(d.role)}</p><h4>Les autres personnages</h4><p>Kirsh, Dame Sylvia, Arthur, Boy Kavalier, Curly, Nibs et les autres hybrides apparaissent dans les dialogues et les événements du récit. Leurs actions intermédiaires sont condensées ; ils ne disposent pas chacun d’une campagne jouable autonome.</p>`;
+  list=[...EARTH_DATA.characters,...EARTH_DATA.referenceCast.filter(c=>Object.hasOwn(EARTH_SPEAKERS_V18,c.id))];
+  index=clamp(index,0,list.length-1);
+  const d=list[index],speaker=EARTH_SPEAKERS_V18[d.id];
+  if(speaker){
+   const room=ROOM_BY_ID[speaker.room],en=displayLanguageV12==='en';
+   detail=`<span class="tag">${en?'Conversation':'Dialogue'} · ${speaker.room}</span>
+   <h3>${esc(d.name)}</h3>${movementPlate(d)}
+   <h4>${en?'Meeting place':'Lieu de rencontre'}</h4><p>${esc(room.title)}</p>`;
+  }else detail=`<span class="tag">${esc(d.type)} · PERSONNAGE JOUABLE</span><h3>${esc(d.name)}</h3>${d.id==='wendy'?movementPlate(d):''}<h4>Identité</h4><p>${esc(d.canon)}</p><h4>Dans la campagne</h4><p>${esc(d.role)}</p><h4>Les autres personnages</h4><p>Kirsh, Dame Sylvia, Arthur, Boy Kavalier, Curly, Nibs et les autres hybrides apparaissent dans les dialogues et les événements du récit. Leurs actions intermédiaires sont condensées ; ils ne disposent pas chacun d’une campagne jouable autonome.</p>`;
  }else if(tab==='places'){
   list=EARTH_DATA.rooms;index=clamp(index,0,list.length-1);const r=list[index];detail=`<span class="tag">${esc(r.level)}${r.optional?' · ANNEXE ORIGINALE':''}</span><h3>${esc(r.title)}</h3><p>${esc(r.landmark)}</p>${atlasLinkV15(r.id)}<h4>Action locale</h4><p>${esc(r.task.label)}</p><h4>Circulation</h4><p>${r.portals.map(d=>`${d.kind==='chapter'?'Transfert':'Porte'} : ${esc(d.label)}`).join('<br>')}</p><h4>Réseau local</h4><p>${esc(r.serviceContract||'')}<br>Appareils : ${r.interactables.filter(i=>['powercab','workbench','cameraConsole','scrap'].includes(i.kind)).map(i=>esc(i.label)).join(' · ')||'éclairage de service'}.</p><h4>Confinement</h4><p>${esc(r.containmentContract||'Aucun plateau dans cette pièce.')}</p><h4>Sondes portables</h4><p>${esc(r.sensorContract||'Pose sur sol libre, sans obstruer les commandes.')}</p><h4>Construction</h4><p>${r.props.length} éléments de décor placés. ${r.enemies.length?'Rencontre : '+esc(EARTH_DATA.creatures.find(e=>e.id===r.enemies[0].kind)?.name):'Aucune menace mobile imposée.'}</p><p class="fine">${esc(r.geometryStatus)}. Longueur de la scène : ${r.width} unités de jeu, et non des mètres attestés.</p>`;
  }else if(tab==='rules'){
@@ -277,6 +291,33 @@ function puzzle(task){
  }
  returnTo='game';open('puzzle',header(task.speaker,task.label)+`<p>${esc(task.dialogue)}</p>`+html);
 }
+function speakerPanelV18(task){
+ const role=EARTH_DATA.speakerRoles[task.speaker],room=engine.room;
+ const line=`<p class="dialogue-line">${esc(task.dialogue)}</p>`;
+ if(!earthSpeakerV18(role,engine.state.chapter,room.id,task.id))return line;
+ const facing=engine.player.x>task.x?1:-1;
+ return `<div style="display:flex;align-items:center;gap:14px">
+  <canvas id="earthSpeaker" data-role="${role}" data-facing="${facing}" width="280" height="360" aria-hidden="true"
+   style="flex:none;width:clamp(76px,24%,150px);height:auto;order:${facing<0?1:0}"></canvas>
+  ${line}</div>`;
+}
+
+// The dialogue pauses simulation. Advance only the portrait during reading,
+// and redraw on load even when the frame has not changed.
+function paintSpeakerV18(now,refresh=false){
+ const canvas=$('earthSpeaker');
+ if(!canvas)return;
+ const {role,facing}=canvas.dataset,actor=EARTH_SPEAKERS_V18[role];
+ if(!actor||engine.pending?.id!==actor.task)return;
+ if(!canvas.dataset.start)canvas.dataset.start=String(now);
+ const frame=reduced?0:earthGestureFrameV18((now-Number(canvas.dataset.start))/1000);
+ if(!refresh&&canvas.dataset.frame===String(frame))return;
+ canvas.dataset.frame=String(frame);
+ const c=canvas.getContext('2d');c.clearRect(0,0,280,360);
+ drawReferenceHumanV11(c,140,330,role,{chapter:actor.chapter,nativeRoomId:actor.room,
+  nativeTaskId:actor.task,facing:Number(facing),scale:2.4,inDialogue:true,gesture:reduced?undefined:frame});
+}
+
 function dialog(task){
  const choices={
  'AE-01':['Je peux marcher. Je veux essayer.','Mon nom… C’est bien Wendy, maintenant ?'],
@@ -285,7 +326,7 @@ function dialog(task){
  'AE-31':['Tu vas leur répondre. Sous nos conditions.','Alors ils attendront. Ouvre les derniers accès.'],
  'AE-32':['Rassembler les hybrides près de la terrasse.','Observer les lumières au large avant d’avancer.']
  }[task.id]||['Continuons.','Restons prudents.'];
- returnTo='game';open('dialog',header(task.speaker,task.label)+`<p class="dialogue-line">${esc(task.dialogue)}</p><div class="dialog-choices"><button class="primary" data-act="dialogChoice" data-choice="0">${esc(choices[0])}</button><button data-act="dialogChoice" data-choice="1">${esc(choices[1])}</button></div><p class="fine" style="margin:20px 0 0">Votre réponse est conservée dans le journal. Elle ne réécrit pas les événements établis de la saison.</p>`);}
+ returnTo='game';open('dialog',header(task.speaker,task.label)+speakerPanelV18(task)+`<div class="dialog-choices"><button class="primary" data-act="dialogChoice" data-choice="0">${esc(choices[0])}</button><button data-act="dialogChoice" data-choice="1">${esc(choices[1])}</button></div><p class="fine" style="margin:20px 0 0">Votre réponse est conservée dans le journal. Elle ne réécrit pas les événements établis de la saison.</p>`);}
 function chapterEnd(chapter){returnTo='game';open('chapterEnd',header(chapter.subtitle,'Ce qui vient après',false)+`<p class="lede">${esc(chapter.ending)}</p>${sectorProgressV16(sectorReportV8(engine.state,chapter.id))}<p class="fine">${Object.values(engine.state.survivors).filter(f=>ROOM_BY_ID[f.room].chapter===chapter.id&&!['rescued','left'].includes(f.status)).length?'Des personnes retrouvées attendent encore leur évacuation. Ce transfert quitte définitivement le secteur.':'Vous pouvez encore explorer les passages secondaires avant de partir.'}</p><div class="actions"><button data-act="fieldReport">Voir le bilan avant départ</button><button data-act="staySector">Rester dans le secteur</button><button class="primary" data-act="nextChapter">${engine.state.chapter===7?'Achever la campagne':'Continuer le récit'}</button></div>${sensorDepartureWarning()}<p class="fine" style="margin-top:22px">${esc(chapter.transfer)} · transfert narratif explicite, distinct d’une porte intérieure.</p>`);}
 function finished(){
  const main=EARTH_DATA.chapters.reduce((sum,c)=>sum+c.goals.length,0);
@@ -479,7 +520,9 @@ function frame(now){
   engine.update(dt,{x:(k('KeyD','ArrowRight')?1:0)-(k('KeyA','KeyQ','ArrowLeft')?1:0),z:(k('KeyS','ArrowDown')?1:0)-(k('KeyW','KeyZ','ArrowUp')?1:0),crouch:k('KeyC'),sprint:k('ShiftLeft','ShiftRight'),interact:k('KeyE'),scan:k('KeyN'),seal:k('KeyX'),listen:k('KeyG'),calm:k('KeyT'),repair:k('KeyM'),carry:k('KeyP'),sensor:k('Digit1')});
   if(k('KeyJ'))engine.fire();handleEvents();saveClock+=dt;if(saveClock>25){saveClock=0;save();}
  }
- renderer.draw(engine,dt);hudClock+=dt;if(hudClock>.15){updateHud();hudClock=0;}
+ renderer.draw(engine,dt);
+ if(modal==='dialog')paintSpeakerV18(now);
+ hudClock+=dt;if(hudClock>.15){updateHud();hudClock=0;}
  requestAnimationFrame(frame);
 }
 // The inspection harness is opt-in, absent from normal game menus. It is not a gameplay shortcut.
@@ -677,6 +720,7 @@ function drawFidelityCanvasesV12(){
 document.addEventListener('earth-raster-ready-v12',event=>{
  if(modal==='fidelity')drawFidelityCanvasesV12();
  if(modal==='atlas')paintEarthAtlasV15(event.detail?.id);
+ if(modal==='dialog')paintSpeakerV18(performance.now(),true);
  if((modal==='archive'||modal==='codex')&&event.detail?.id)drawEarthRecordsV12(event.detail.id);
 });
 

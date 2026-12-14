@@ -1,6 +1,6 @@
 # La Mer des Chagrins — bible de complétion des huit domaines
 
-**Édition visuelle 0.10.15 du 14 décembre 2026.** Retrouvez les postes de travail depuis la carte et suivez les mouvements du carottier, des treuils et du réseau de desserte. [Consulter le bilan](#edition-01015).
+**Édition visuelle 0.10.16 du 14 décembre 2026.** Vérifiez le gain avant d’utiliser une réserve, comparez les deux phases respiratoires des passagers et suivez le trajet de la cage. [Consulter le bilan](#edition-01016).
 
 **Référence : édition visuelle 0.10.2, PR #58, commit `ff6d538b32f9eb8946f2d296df1b790bf479eef9`.** Ce complément recense les définitions et les images réellement présentes à ce checkpoint, puis détaille le travail restant pour personnages, lieux, armes, props, véhicules, vaisseaux, terrain et planètes. Le roman intégral n’a pas été confronté : le recensement de toutes ses omissions et la fidélité globale 1:1 restent ouverts.
 
@@ -23,6 +23,34 @@ La [version structurée](BIBLE_COMPLETION_20261126.json) conserve les placements
 | Fiches de production | 239 | 29 personnages/variantes, 50 lieux, 7 armes, 119 props, 5 véhicules, 5 vaisseaux, 22 terrains et 2 planètes. |
 
 Le manifeste de référence déclare 117 raccordements de monde et quatre images d’interface. Cela ne signifie pas 117 sprites observés dans chaque parcours : Silas, Muller, Dave et Pritchett ont un portrait mais aucun placement `room.cast` dans les 50 salles. Les mesures de rendu restent celles du reçu qui les a réellement observées.
+
+<a id="edition-01016"></a>
+
+## Édition 0.10.16 du 14 décembre 2026
+
+### Prévoir un soin et suivre ses effets
+
+Dans **Équipement**, ouvrez **Soins**, **Masque** ou **Détecteur**. L’aperçu indique l’état actuel, le gain et les réserves restantes avant confirmation. Le détecteur affiche son état et peut être mis en veille ou rallumé. La sélection seule conserve les réserves. Les boutons deviennent indisponibles si l’action est inutile, si le stock est vide ou si le détecteur est absent.
+
+À l’arrêt, le geste de Decker accompagne une commande acceptée pendant 0,95 seconde de jeu. La pause conserve la pose. Une reprise de sauvegarde conserve les conséquences du geste sans le rejouer. Le mouvement réduit garde la posture habituelle.
+
+### Repères pour retrouver chaque animation
+
+| Emplacement | Ce qui change | Limite |
+| --- | --- | --- |
+| Transport sanitaire, s03 | Après l’évacuation, Decker se lève du tabouret. Une sauvegarde pendant le lever reprend à la même étape. | La scène laisse le déplacement immédiat. Le tabouret et le rythme sont des choix de mise en scène. |
+| Puits de mine, s14 et s15 | Une coupe animée montre le départ, les suspentes, la course et l’arrivée de la cage dans les deux sens. | La simulation conserve son transfert immédiat. La durée du schéma et la profondeur représentée sont indicatives. |
+| Convoi, neuf salles | La respiration alterne entre repos et inspiration sur le visage d’Elway et celui d’Adams. Ouvrez **Ordres d’escorte** puis **Comparer les deux phases** pour les agrandir. | L’animation s’arrête à l’arrimage. Le rythme et le rapport de taille de 1,27 viennent du jeu. |
+
+### Trois illustrations de la version audio
+
+Les notes **Variante audio** de la carte restent repliées. Le [script de Dirk Maggs](https://m.media-amazon.com/images/G/02/AudibleUK/en_GB/cruk/email/merch/2019/May_AudibleNewcomersCompetition/ALIEN.pdf) situe la cagoule et les sangles du fauteuil aux pages imprimées 3 et 4, l’arrêt du véhicule et l’ouverture des portes à la page 11. Les illustrations se consultent en s05 et s07 pour la cagoule, en s08 pour le fauteuil, en s01 et s02 pour le véhicule. Leurs formes, matériaux et proportions sont interprétés. La campagne du roman conserve ses lieux et ses objectifs.
+
+### Vérifications et limites
+
+Les [dix nouveaux PNG](GENERATION_0_10_16.json) portent le total à **236 images distinctes**. Les 226 précédentes conservent leurs octets et leurs métadonnées. Le [relevé des contrôles](VALIDATION_0_10_16.json) distingue les deux parcours du moteur sur 50 salles et 33 objectifs des séquences locales dans Chromium. Il couvre notamment 18 essais de convoi sur 13 instants chacun, les deux sens de la cage, les réserves, les commandes indisponibles, la reprise et les affichages à 390 et 1 440 pixels.
+
+Le [registre](BIBLE_COMPLETION_20261126.json) conserve les 576 travaux et leur historique. **498 sont résolus dans leur périmètre, 15 restent partiels et 63 ouverts.** La lecture intégrale du roman, les cycles complets de tous les personnages, la conformité visuelle 1:1 et un parcours continu dans le navigateur restent à vérifier.
 
 <a id="edition-01015"></a>
 

@@ -142,6 +142,69 @@
   const near = (r, a, n) => r.game.distance(a, r.game.p) < n;
   const profileFor = role => root.SoSData.fidelity.characters[role] || root.SoSData.fidelity.characters.worker;
 
+  // Use only accepted changes in the simulation. A pickup is not a gesture,
+  // and loading an older save must never re-play a transient action.
+  const fieldUse = new WeakMap();
+  function observeField(renderer) {
+    const g = renderer.game, s = g?.state;
+    if (!s?.stats || !g.p || !g.room) return;
+    if (g.room.id === 's02' && s.flags.accident) {
+      load('characters', 'decker-medical-seated');
+      load('characters', 'decker-medical-rising');
+    }
+    if (!s.flags.equipped) return;
+    const before = fieldUse.get(s);
+    const { time, medkitsUsed, filtersUsed } = s.stats;
+    const { trackerOn, moving, crouch, dodgeTime } = g.p;
+    const tracker = !!s.inventory.tracker;
+    const room = g.room.id;
+    if (!before) {
+      load('characters', 'decker-medkit');
+      load('characters', 'decker-filter');
+    }
+    if (tracker && !before?.tracker) load('characters', 'decker-tracker');
+    let pose = null, until = 0;
+    if (before?.room === room && time >= before.time && !s.failed && !s.finished &&
+        !moving && !crouch && !dodgeTime && !g.activeWork && !renderer.reduced) {
+      const item = medkitsUsed > before.medkitsUsed ? 'medkit' : filtersUsed > before.filtersUsed ? 'filter' :
+        tracker && before.tracker && before.trackerOn !== trackerOn ? 'tracker' : null;
+      if (item) {
+        pose = 'decker-' + item;
+        until = time + .95;
+      } else if (before.until > time) {
+        pose = before.pose;
+        until = before.until;
+      }
+    }
+    fieldUse.set(s, { time, medkitsUsed, filtersUsed, tracker, trackerOn, room, pose, until });
+  }
+
+  // The room timer belongs to the save. An interrupted arrival can resume,
+  // but an ordinary visit to the doctor cannot restart it.
+  function arrivalPose(renderer) {
+    const g = renderer.game;
+    if (renderer.reduced || g.activeWork || g.p.moving || g.state.flags.report_sent ||
+        g.current?.id !== 'o02-01' || g.state.failed) return null;
+    const at = g.room.arrivalAnchors?.find(a => a.id === 'link-02-arrival');
+    if (!at || g.p.x !== at.x || g.p.z !== at.z) return null;
+    const t = g.rs.localTime;
+    if (!finite(t) || t < 0 || t >= 1.35) return null;
+    const key = t < .8 ? 'decker-medical-seated' : 'decker-medical-rising';
+    return pack.characters[key]?.arrivalScope === at.id ? key : null;
+  }
+
+  function breathingFrame(renderer, actor, kind) {
+    const g = renderer.game, s = g.state;
+    if (!s.rescue?.active || s.rescue.aboard || renderer.reduced || s.failed ||
+        actor.status !== 'following' || actor.room !== g.room.id || !s.rescue.actors.includes(actor)) return null;
+    const key = kind + '-inhale', alternate = pack.parasites[key];
+    if (alternate?.hostPatient !== actor.id || alternate.worldHeight !== pack.parasites[kind]?.worldHeight ||
+        !alternate.sceneScope.includes(g.room.id)) return null;
+    const phase = (s.stats.time + (kind === 'royal' ? .65 : 0)) % 2.8;
+    const frame = asset('parasites', key);
+    return phase < 1.05 ? frame : null;
+  }
+
   function bodyAsset(renderer, actor, role, portrait, time) {
     const g = renderer.game, actualPlayer = actor === g.p && role === 'decker';
     const armed = !portrait && (role === 'manning' || actualPlayer && g.state.inventory.pistol);
@@ -177,10 +240,14 @@
     const talking = !portrait && actor.id === role && root.SoSEquipmentArt?.speaker?.(g) === actor;
     const speech = talking ? (medicalPose || role) + '-dialogue' : null;
     const pose = speech && pack.characters?.[speech];
+    const arrival = !posture && medicalPose === 'decker-medical-gown' && arrivalPose(renderer);
+    const field = !posture && !portrait && !medicalPose && actualPlayer && !renderer.focus && fieldUse.get(g.state)?.pose;
     const candidates = portrait ? [role] : [...new Set([
       ...(pose && pose.speaker === role && pose.sceneScope?.includes(g.room.id) &&
         pose.facing === 'right' && pose.worldHeight === 110 ? [speech] : []),
       ...(report ? ['decker-medical-report'] : []),
+      ...(arrival ? [arrival] : []),
+      ...(field && pack.characters[field]?.sceneScope.includes(g.room.id) ? [field] : []),
       ...(medicalPose ? [medicalPose] : []),
       ...(focus ? ['decker-focus'] : []),
       ...(walking ? [walk[phase], 'decker-walk-' + (phase >= 2 ? 'b' : 'a')] : []),
@@ -284,10 +351,61 @@
       q.x, q.y - 126 * this.unit, 11, '#d4dcce', 'center');
   };
 
+  // A brief diagram replays an observed mine crossing. The landing itself
+  // stays instantaneous in the simulation. A save opened at either station
+  // cannot trigger the replay. Suspension, speed and scale are illustrative.
+  const shafts = new WeakMap();
+  function showLiftTravel(renderer) {
+    const g = renderer.game, state = g?.state;
+    if (!state?.stats || !g.room || renderer.canvas?.id !== 'scene') return;
+    const room = g.room.id, clock = state.stats.time;
+    const previous = shafts.get(renderer);
+    const same = previous?.state === state && previous.clock <= clock;
+    let departure = same ? previous.departure : null;
+    if (!same || previous.room !== room) {
+      const landing = same && g.room.doors.find(d => d.to === previous.room && d.pair === 'link-14' &&
+        d.kind === 'lift' && d.portal?.type === 'lift-cage');
+      departure = landing && state.flags.lift_ready && g.distance(g.p, landing) < 160 ? clock : null;
+    }
+    if (renderer.reduced || state.failed || departure !== null && clock - departure >= 2.1) departure = null;
+    shafts.set(renderer, { state, room, clock, departure });
+    if (departure === null) return;
+    const cage = asset('doors', 'lift-cage');
+    if (!cage || !box(cage.entry, 'apertureBounds')) return;
+    const elapsed = clock - departure;
+    const t = Math.min(1, Math.max(0, (elapsed - .22) / 1.38));
+    const progress = t * t * (3 - 2 * t);
+    const down = room === 's15';
+    const y = 120 + (down ? progress : 1 - progress) * 116;
+    const c = renderer.ctx;
+    const scale = Math.min(1.15, renderer.W / 530, renderer.H / 530);
+    c.save();
+    c.translate((renderer.W - 286 * scale) / 2, 14);
+    c.scale(scale, scale);
+    if (elapsed > 1.85) c.globalAlpha = Math.max(0, (2.1 - elapsed) / .25);
+    renderer.rect(0, 0, 286, 260, '#07191ef5', '#728981');
+    renderer.text('CAGE  /  ' + (down ? 'DESCENTE' : 'REMONTÉE'), 143, 24, 15, '#ead19f', 'center');
+    renderer.line(10, 37, 276, 37, '#355350', 1);
+    for (const x of [17, 110]) renderer.line(x, 45, x, 246, '#798f8b', 2);
+    for (const x of [55, 72]) renderer.line(x, 44, x, y - 59, '#c4c7a8', 2);
+    for (const [i, name] of ['Tête de puits', 'Recette'].entries()) {
+      const stop = 120 + 116 * i, aligned = Math.abs(y - stop) < 1;
+      const color = aligned ? '#b9edca' : '#a9b9b5';
+      renderer.line(12, stop, 116, stop, color, 2);
+      renderer.text(name, 129, stop - 17, 16, color);
+      if (aligned) renderer.text(t < .5 ? 'DÉPART' : 'ARRIVÉE', 129, stop + 2, 11, '#efca90');
+    }
+    atWorld(renderer, cage, { x: 63.5, y }, .37);
+    c.restore();
+  }
+
   const nativeDraw = R.draw;
   R.draw = function (time, dt) {
     this._pngMuzzles = Object.create(null);
-    return nativeDraw.call(this, time, dt);
+    observeField(this);
+    const result = nativeDraw.call(this, time, dt);
+    showLiftTravel(this);
+    return result;
   };
   R.drawEffects = function (dt) {
     for (const e of this.effects) {
@@ -1013,7 +1131,8 @@
 
   R.stretcher = function (a, t) {
     const png = asset('stretchers', a.id);
-    const parasite = asset('parasites', a.id === 'adams' ? 'royal' : 'normal');
+    const kind = a.id === 'adams' ? 'royal' : 'normal';
+    const parasite = breathingFrame(this, a, kind) || asset('parasites', kind);
     const face = png && localPoint(png, 'faceAnchor');
     // The parasite must remain visible; a stretcher lacking a verified head
     // attachment cannot silently remove the original contamination rendering.

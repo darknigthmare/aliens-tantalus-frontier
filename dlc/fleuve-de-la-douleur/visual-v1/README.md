@@ -4,6 +4,21 @@ Cette présentation dérive de la version récupérée `0.9.0-candidate.1`. Elle
 des sprites PNG individuels au jeu existant. Ce travail ne constitue pas une
 récupération de la version 0.10 autrefois restée locale.
 
+## PASS18 du 14 décembre 2026 — courir sur le terrain
+
+Dans le [jeu](JOUER.html), maintenir **Maj** avec **Q** ou **D** en position debout. Anne peut courir au chapitre 2. Le chapitre 7 permet de suivre Newt en tenue de début de colonie. Sa deuxième tenue apparaît aux chapitres 15 et 16. Relâcher Maj pour repasser à la marche. La touche **C** conserve la marche basse.
+
+Les **douze nouveaux PNG** occupent **23 572 101 octets** et portent le [registre](sprite-manifest.json) à **190 sprites**. Chaque course comporte deux appuis et deux phases de suspension. Le dessin se soulève tandis que l’ombre reste au sol. Le moteur observe la vitesse du pas et la baisse d’endurance entre deux rendus de la même salle et du même chapitre. Il peut afficher un pas de marche avant de reconnaître une accélération. Le calcul conserve les règles de déplacement et de sauvegarde existantes.
+
+Une phase absente ou encore en chargement rétablit la course native pour la tenue concernée. Les escaliers gardent le cycle de marche. Le mode de mouvement réduit conserve le déplacement natif. Le profil gauche est un miroir. Les transitions, les variations du buste, l’alternance des appuis et les détails de la bretelle demandent encore une relecture.
+
+Le contrôle au clavier importe trois débuts de chapitre validés par le jeu, puis utilise C, les touches de déplacement et Maj. Il vérifie quatorze poses par tenue et les quatre foulées en miroir. Le parcours continu emploie le pilote de la campagne et relève les mouvements effectivement dessinés. Ce pilote se baisse uniquement pour Newt.
+
+```sh
+python scripts/verify-river-of-pain-sprites-browser.py --root . --movement-only --output /tmp/fleuve-clavier
+python scripts/verify-river-of-pain-sprites-browser.py --root . --campaign-only --output /tmp/fleuve-parcours
+```
+
 ## PASS17 du 14 décembre 2026 — trois marches accroupies
 
 Dans le [jeu](JOUER.html), appuyer sur **C** pour se baisser puis sur **Q** ou **D**. Anne dispose maintenant de quatre dessins de marche basse. Les deux tenues de Newt passent chacune de deux à quatre poses. Le chapitre 2 permet d’essayer Anne, le chapitre 7 montre la première tenue de Newt et les chapitres 15 et 16 la seconde. Les deux silhouettes conservent une pose immobile distincte à l’arrêt.

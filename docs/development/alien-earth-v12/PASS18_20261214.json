@@ -1,0 +1,707 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-14",
+  "title": "Alien Earth V12 · Déplacement accroupi et gestes de dialogue",
+  "baselineCommit": "9f72a6bfc655f2bec3d70d606c4a020e79d8817f",
+  "production": {
+    "totalPngs": 152,
+    "pngBytes": 302595836,
+    "newPngs": 10,
+    "newBytes": 17284614,
+    "javascriptModules": 31,
+    "runtimeFiles": 185,
+    "sourceFiles": 350,
+    "saveSchemaChanged": false,
+    "screenExactCertification": false,
+    "productionDeployment": false
+  },
+  "newSheets": [
+    {
+      "id": "wendy-crouch-left",
+      "label": "Wendy · Déplacement accroupi à gauche",
+      "frames": 4,
+      "path": "modules/alien-earth/v12/assets/raster-v12/wendy-crouch-left.png",
+      "bytes": 1417233,
+      "sha256": "20098ac01f7aae8bce320855540b52359b88ac72542c2baee9cf98d34f125c19",
+      "sources": [
+        {
+          "id": "wendy-idle",
+          "path": "modules/alien-earth/v12/assets/raster-v12/wendy-idle.png",
+          "sha256": "7e0bb40b9b67f78f52ea79fe86ef1941a4e7ca8c78e468a47244d4393d4e4fe8"
+        }
+      ],
+      "promptSha256": "806ea5fb225d71fed5c77d715f8bbba849ebdff99e664e799d4ab83aac2bd5ab",
+      "usage": [
+        "crouch:wendy",
+        "codex:motion"
+      ],
+      "capture": "wendy-crouch-left.png"
+    },
+    {
+      "id": "wendy-crouch-right",
+      "label": "Wendy · Déplacement accroupi à droite",
+      "frames": 4,
+      "path": "modules/alien-earth/v12/assets/raster-v12/wendy-crouch-right.png",
+      "bytes": 1366084,
+      "sha256": "3e588454ad6264327468d0130ed1d34ac4c5f10d9710d17f97df0af3838de68b",
+      "sources": [
+        {
+          "id": "wendy-idle",
+          "path": "modules/alien-earth/v12/assets/raster-v12/wendy-idle.png",
+          "sha256": "7e0bb40b9b67f78f52ea79fe86ef1941a4e7ca8c78e468a47244d4393d4e4fe8"
+        }
+      ],
+      "promptSha256": "525b4e0c9b92d7a9862ef6ee1bc6d83cc3ae4c74609ef499d9d3cc9396f5f313",
+      "usage": [
+        "crouch:wendy",
+        "codex:motion"
+      ],
+      "capture": "wendy-crouch-right.png"
+    },
+    {
+      "id": "sylvia-gesture-left",
+      "label": "Dame Sylvia · Geste d’accueil à gauche",
+      "frames": 4,
+      "path": "modules/alien-earth/v12/assets/raster-v12/sylvia-gesture-left.png",
+      "bytes": 1830464,
+      "sha256": "26672dc273d6bb4e26cf876d5af8e919183831cf645a143bc28f9d727dd650e8",
+      "sources": [
+        {
+          "id": "sylvia-idle",
+          "path": "modules/alien-earth/v12/assets/raster-v12/sylvia-idle.png",
+          "sha256": "d452af24d87d6747a07a1ebac8f436b8d4c1ac7bb67f2b9260b1fd2d03450c2e"
+        }
+      ],
+      "promptSha256": "d0008b4e08ec546aa3723178e9dc93e3074ac755339814ba408657904472533f",
+      "usage": [
+        "gesture:sylvia",
+        "dialog:sylvia",
+        "codex:motion"
+      ],
+      "capture": "sylvia-gesture-left.png"
+    },
+    {
+      "id": "sylvia-gesture-right",
+      "label": "Dame Sylvia · Geste d’accueil à droite",
+      "frames": 4,
+      "path": "modules/alien-earth/v12/assets/raster-v12/sylvia-gesture-right.png",
+      "bytes": 1771259,
+      "sha256": "9e91f64fcc3922741a46eecd1b51e268b2a1d72ada21a752873f9c1632aa9913",
+      "sources": [
+        {
+          "id": "sylvia-idle",
+          "path": "modules/alien-earth/v12/assets/raster-v12/sylvia-idle.png",
+          "sha256": "d452af24d87d6747a07a1ebac8f436b8d4c1ac7bb67f2b9260b1fd2d03450c2e"
+        }
+      ],
+      "promptSha256": "cf4a0675d377cfd45d17684f767d4564ebafcf95e0e70f7050e87a4a8cd2b4c5",
+      "usage": [
+        "gesture:sylvia",
+        "dialog:sylvia",
+        "codex:motion"
+      ],
+      "capture": "sylvia-gesture-right.png"
+    },
+    {
+      "id": "arthur-gesture-left",
+      "label": "Arthur · Geste vers les lunettes à gauche",
+      "frames": 4,
+      "path": "modules/alien-earth/v12/assets/raster-v12/arthur-gesture-left.png",
+      "bytes": 1793755,
+      "sha256": "ab5e7a9723f9cacf3cbc864a30081a3e2656991fc8ced6f4e0f58326a73ae983",
+      "sources": [
+        {
+          "id": "arthur-idle",
+          "path": "modules/alien-earth/v12/assets/raster-v12/arthur-idle.png",
+          "sha256": "b90f77357ede505b4421de752e3fccf2417eb7f84d3f33cdbae04c1523147bbc"
+        }
+      ],
+      "promptSha256": "30681d33f4304cd8cdd7ec4a0129937ac0140919486d12cdfec94b7aa0a01804",
+      "usage": [
+        "gesture:arthur",
+        "dialog:arthur",
+        "codex:motion"
+      ],
+      "capture": "arthur-gesture-left.png"
+    },
+    {
+      "id": "arthur-gesture-right",
+      "label": "Arthur · Geste vers les lunettes à droite",
+      "frames": 4,
+      "path": "modules/alien-earth/v12/assets/raster-v12/arthur-gesture-right.png",
+      "bytes": 1744434,
+      "sha256": "7e2602ef7a85e7c122416f9f3785fa48d6ae4c563185171bef200d24eeb44944",
+      "sources": [
+        {
+          "id": "arthur-idle",
+          "path": "modules/alien-earth/v12/assets/raster-v12/arthur-idle.png",
+          "sha256": "b90f77357ede505b4421de752e3fccf2417eb7f84d3f33cdbae04c1523147bbc"
+        }
+      ],
+      "promptSha256": "0ece0f75f656cc2085d504ff2107041fc8f530bed71fbbed0684945215184452",
+      "usage": [
+        "gesture:arthur",
+        "dialog:arthur",
+        "codex:motion"
+      ],
+      "capture": "arthur-gesture-right.png"
+    },
+    {
+      "id": "curly-neverland-gesture-left",
+      "label": "Curly · Salut à gauche",
+      "frames": 4,
+      "path": "modules/alien-earth/v12/assets/raster-v12/curly-neverland-gesture-left.png",
+      "bytes": 1720559,
+      "sha256": "28104a2182047399e20e993aa8e2cdf01f0d5c16c6ebe74f69b19a5303fe1fc3",
+      "sources": [
+        {
+          "id": "curly-neverland-idle",
+          "path": "modules/alien-earth/v12/assets/raster-v12/curly-neverland-idle.png",
+          "sha256": "3801b9940c7bcd73febfd9f8b1ab842db940bc9b75a750b6eae68c5792580af4"
+        }
+      ],
+      "promptSha256": "81f09cfd0ba8faefdf80cb6907ae3ca44e24cba0b8f37bc2b91400d5f98db92e",
+      "usage": [
+        "gesture:curly",
+        "dialog:curly",
+        "codex:motion"
+      ],
+      "capture": "curly-neverland-gesture-left.png"
+    },
+    {
+      "id": "curly-neverland-gesture-right",
+      "label": "Curly · Salut à droite",
+      "frames": 4,
+      "path": "modules/alien-earth/v12/assets/raster-v12/curly-neverland-gesture-right.png",
+      "bytes": 1741454,
+      "sha256": "3653960e86a3bd771de3676925488f666f04c4b7060c46c550738b357a4e51ad",
+      "sources": [
+        {
+          "id": "curly-neverland-idle",
+          "path": "modules/alien-earth/v12/assets/raster-v12/curly-neverland-idle.png",
+          "sha256": "3801b9940c7bcd73febfd9f8b1ab842db940bc9b75a750b6eae68c5792580af4"
+        }
+      ],
+      "promptSha256": "2da6f4275af9e26d343b764dfcd047ada90e745a269737024394639e353a674f",
+      "usage": [
+        "gesture:curly",
+        "dialog:curly",
+        "codex:motion"
+      ],
+      "capture": "curly-neverland-gesture-right.png"
+    },
+    {
+      "id": "boy-gesture-left",
+      "label": "Boy Kavalier · Geste d’explication à gauche",
+      "frames": 4,
+      "path": "modules/alien-earth/v12/assets/raster-v12/boy-gesture-left.png",
+      "bytes": 1932036,
+      "sha256": "8e812753ae96beb7946e6bffaafb23e8b07c65026a483cb1213c53b23a427c3b",
+      "sources": [
+        {
+          "id": "boy-idle",
+          "path": "modules/alien-earth/v12/assets/raster-v12/boy-idle.png",
+          "sha256": "49a16a4e1cb05aed5eaee78dfe0628e2a438c307ef26b9ebd9106fbdc0c969a5"
+        }
+      ],
+      "promptSha256": "ba12105270bb928066a441a8fcf5120e355efb3fa2d0813dada39e846b95151f",
+      "usage": [
+        "gesture:boy",
+        "dialog:boy",
+        "codex:motion"
+      ],
+      "capture": "boy-gesture-left.png"
+    },
+    {
+      "id": "boy-gesture-right",
+      "label": "Boy Kavalier · Geste d’explication à droite",
+      "frames": 4,
+      "path": "modules/alien-earth/v12/assets/raster-v12/boy-gesture-right.png",
+      "bytes": 1967336,
+      "sha256": "019b092899fc49e4cd85f56b5e4043a78de2fdd7691f582f2ccf146950b5300d",
+      "sources": [
+        {
+          "id": "boy-idle",
+          "path": "modules/alien-earth/v12/assets/raster-v12/boy-idle.png",
+          "sha256": "49a16a4e1cb05aed5eaee78dfe0628e2a438c307ef26b9ebd9106fbdc0c969a5"
+        }
+      ],
+      "promptSha256": "f552e1fc264b3e21d4a43c35b0699a68da18371c0b9bb24cfbb24ba908721f60",
+      "usage": [
+        "gesture:boy",
+        "dialog:boy",
+        "codex:motion"
+      ],
+      "capture": "boy-gesture-right.png"
+    }
+  ],
+  "art": {
+    "method": "Dix planches ImageGen issues de cinq silhouettes présentes dans le dépôt de référence. Les fichiers RGBA générés sont conservés à l’identique. Chaque profil possède son propre dessin.",
+    "promptSource": "generation-ledger.json, champ prompt de l’entrée portant le même identifiant. Empreinte calculée en UTF-8.",
+    "poses": 40,
+    "humanSheets": 14,
+    "humanPoses": 56,
+    "animatedHumanCostumes": 5,
+    "humanCostumes": 26,
+    "creatureSheetsUnchanged": 18,
+    "creaturePosesUnchanged": 72
+  },
+  "integration": {
+    "crouchRooms": [
+      "R09",
+      "R10",
+      "R11",
+      "R12",
+      "R37",
+      "R38",
+      "R51"
+    ],
+    "guide": "Dossiers de Neverland → Personnes → Étude du mouvement",
+    "movement": "C ou commande tactile C avec une direction. La distance parcourue règle les pas de Wendy, même dans le conduit R51 où la position basse est imposée.",
+    "speakers": "Sylvia, Arthur, Curly et Boy Kavalier se tournent vers le joueur à l’approche. Leur geste accompagne aussi les réponses, pendant la suspension de la simulation.",
+    "files": [
+      {
+        "path": "modules/alien-earth/v12/index.html",
+        "bytes": 65437,
+        "sha256": "920ae221f5eee32a08c7f7f6de073257e872b5832ebad52a410e451bd6b2c034"
+      },
+      {
+        "path": "modules/alien-earth/v12/src/alien-earth-renderer.js",
+        "bytes": 32400,
+        "sha256": "48cd485c59770fa14b5615768403832433aeca180057329f05b6d56236b72fb1"
+      },
+      {
+        "path": "modules/alien-earth/v12/src/alien-earth-raster-v12.js",
+        "bytes": 47482,
+        "sha256": "051610648a2259748301d7935ecf0483b16408e80725c50ee035a0ebb95c923e"
+      },
+      {
+        "path": "modules/alien-earth/v12/src/alien-earth-gestures-pass18.js",
+        "bytes": 7357,
+        "sha256": "9550907d379600a7482329df4ba8e28cff392e8ca8e046e64983fced9aae64d0"
+      },
+      {
+        "path": "modules/alien-earth/v12/src/alien-earth-ui.js",
+        "bytes": 104718,
+        "sha256": "d763f5be23d71ed5ac281290aa7cb2048bbafdc46932ce927b3b49a3ec71b1fc"
+      },
+      {
+        "path": "modules/alien-earth/v12/tests/gestures-pass18.test.mjs",
+        "bytes": 8956,
+        "sha256": "94c68a0bb28a23d2776010ae7df021c7ec267400b9cce234650309e7217b1e45"
+      },
+      {
+        "path": "scripts/qa-earth-gestures-pass18-20261214.py",
+        "bytes": 12979,
+        "sha256": "0197f801ec58d0bd5c56ce4e2ffd947ce99c39c3b4a08474408994caaab6ef91"
+      },
+      {
+        "path": "scripts/qa-earth-strides-pass17-20261214.py",
+        "bytes": 11498,
+        "sha256": "e4ff38abb8bce8ce010eea256ed2a000ebea70195fac290500b3bdd4d0b39513"
+      }
+    ]
+  },
+  "verification": {
+    "moduleTests": {
+      "command": "node --test --test-concurrency=1 modules/alien-earth/v12/tests/*.test.mjs",
+      "passed": 1314,
+      "failed": 0,
+      "skipped": 0
+    },
+    "assetChecks": {
+      "pngSha256AndHeader": 152,
+      "rgba8": 80,
+      "rgb8": 72,
+      "distinct": 152,
+      "sourceSpritesCheckedAtBaseline": 5,
+      "identicalToGeneratedOutput": 10
+    },
+    "chromium": {
+      "version": "154.0.8037.57",
+      "script": "scripts/qa-earth-gestures-pass18-20261214.py",
+      "scope": "Module source en HTTP local avec points de départ déclarés pour le clavier, puis gestes tactiles depuis une sauvegarde initiale sans interface QA. Les mesures suivent les rectangles source du rendu en jeu.",
+      "crouch": [
+        {
+          "room": "R09",
+          "sheet": "wendy-crouch-left",
+          "forced": false,
+          "frames": [
+            1,
+            2,
+            3,
+            0
+          ]
+        },
+        {
+          "room": "R10",
+          "sheet": "wendy-crouch-right",
+          "forced": false,
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R11",
+          "sheet": "wendy-crouch-left",
+          "forced": false,
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R12",
+          "sheet": "wendy-crouch-right",
+          "forced": false,
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R37",
+          "sheet": "wendy-crouch-left",
+          "forced": false,
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R38",
+          "sheet": "wendy-crouch-right",
+          "forced": false,
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R51",
+          "sheet": "wendy-crouch-left",
+          "forced": true,
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "meetings": [
+        {
+          "room": "R01",
+          "sheet": "sylvia-gesture-left",
+          "task": "AE-01",
+          "choice": 0,
+          "field": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "dialogue": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "simulationPaused": true
+        },
+        {
+          "room": "R01",
+          "sheet": "sylvia-gesture-right",
+          "task": "AE-01",
+          "choice": 1,
+          "field": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "dialogue": [
+            0,
+            2,
+            3,
+            1
+          ],
+          "simulationPaused": true
+        },
+        {
+          "room": "R04",
+          "sheet": "arthur-gesture-left",
+          "task": "AE-04",
+          "choice": 0,
+          "field": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "dialogue": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "simulationPaused": true
+        },
+        {
+          "room": "R04",
+          "sheet": "arthur-gesture-right",
+          "task": "AE-04",
+          "choice": 1,
+          "field": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "dialogue": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "simulationPaused": true
+        },
+        {
+          "room": "R21",
+          "sheet": "curly-neverland-gesture-left",
+          "task": "AE-21",
+          "choice": 0,
+          "field": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "dialogue": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "simulationPaused": true
+        },
+        {
+          "room": "R21",
+          "sheet": "curly-neverland-gesture-right",
+          "task": "AE-21",
+          "choice": 1,
+          "field": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "dialogue": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "simulationPaused": true
+        },
+        {
+          "room": "R31",
+          "sheet": "boy-gesture-left",
+          "task": "AE-31",
+          "choice": 0,
+          "field": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "dialogue": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "simulationPaused": true
+        },
+        {
+          "room": "R31",
+          "sheet": "boy-gesture-right",
+          "task": "AE-31",
+          "choice": 1,
+          "field": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "dialogue": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "simulationPaused": true
+        }
+      ],
+      "distinctFrames": 40,
+      "errors": [],
+      "reducedMotion": true,
+      "monologueNoDouble": "R32",
+      "deliberateFailure": {
+        "asset": "arthur-gesture-left.png",
+        "fallback": "arthur-idle",
+        "choiceSavedInState": 0
+      },
+      "manualGuide": {
+        "widths": {
+          "fr": 1280,
+          "en": 390
+        },
+        "newSheetsPerLanguage": 10,
+        "framesObservedPerSheet": [
+          3,
+          0,
+          1,
+          2,
+          3
+        ],
+        "checkedBounds": [
+          320,
+          180
+        ]
+      },
+      "touch": {
+        "width": 390,
+        "lang": "en",
+        "qaHook": false,
+        "crouchRoom": "R09",
+        "action": "KeyC+ArrowRight",
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "returnedToIdle": true,
+        "untouchedSaveAfterCrouch": true,
+        "dialogTask": "AE-21",
+        "choiceAfterReload": 1
+      },
+      "regression": {
+        "script": "scripts/qa-earth-strides-pass17-20261214.py",
+        "uprightTraversalRooms": 6,
+        "guideChecks": 12,
+        "touchRun": true,
+        "errors": []
+      },
+      "screenshots": [
+        {
+          "file": "arthur-gesture-left.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "949be36fa1342907183232228d4ba39a29481963b8e8bf0cf8d8fb1239e8b7b4"
+        },
+        {
+          "file": "arthur-gesture-right.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "323ec1ec659a0d45b56bd2a0e14741f28c3ee1474190dac773afd57b5a8abcdc"
+        },
+        {
+          "file": "boy-gesture-left.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "1513fbf8441a33b7b81f1b9e009be68a48109273662046be13fd4b45101e7938"
+        },
+        {
+          "file": "boy-gesture-right.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "3e7b7eaf6011fe835b2c08d609719461239e8b96e345a1fd0aab5e8cf4e0d799"
+        },
+        {
+          "file": "curly-neverland-gesture-left.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "59d002852e41cc0ecb0d63f7c2ac78834512d263ac1f7197bac14d94eda6b502"
+        },
+        {
+          "file": "curly-neverland-gesture-right.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "8178923343290035d99dedc5e8411a5534b676baa6fe992ad82f243990e57666"
+        },
+        {
+          "file": "dialog-en.png",
+          "width": 390,
+          "height": 800,
+          "sha256": "88858a5fb1a8f987516c3721155acc7c25adbed6a8b4a7f284b5fdb3027e76d5"
+        },
+        {
+          "file": "guide-en.png",
+          "width": 390,
+          "height": 800,
+          "sha256": "73102881ea6209b6dfc77ed2e993d8c8beb41824850242e6c1f8a02284c83a27"
+        },
+        {
+          "file": "guide-fr.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "11e2c13ee54f19d28b0cabc3e83e9217b9128690d62adeeb2afa1dce516334a6"
+        },
+        {
+          "file": "sylvia-gesture-left.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "38720a623d4a420032dc0a40b8a52584745b62e3ab66738f1d60eb353fc449b4"
+        },
+        {
+          "file": "sylvia-gesture-right.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "030aa021efd8b07e2fc9b2331e925d006b340fea5f6e2fa72d70800ca94c83f2"
+        },
+        {
+          "file": "touch-en.png",
+          "width": 390,
+          "height": 800,
+          "sha256": "8bb87110f7c405d3358168c9658e7cf32f545558cfb4d85975a082cadf28cdaa"
+        },
+        {
+          "file": "wendy-crouch-left-R51.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "32b67b8f5c19009d2f93f2c1baa9e67e63e3a09764e9b4fe001050d1883cf43f"
+        },
+        {
+          "file": "wendy-crouch-left.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "8a499223a79ee024ba6475f4c9b5994831c6579c4fc12e73377cf850e9211453"
+        },
+        {
+          "file": "wendy-crouch-right.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "2a95b9c5f7a5167d68a35002edc49dd62fa47de6ce0bdf1dc266a914e892819e"
+        }
+      ]
+    }
+  },
+  "remaining": [
+    "Il reste 21 tenues sans cycle PNG. Les quatre nouveaux interlocuteurs disposent de gestes de conversation, sans couverture de toutes leurs actions.",
+    "L’alternance des appuis, la main utilisée, les détails de tenue et le rythme sont interprétés. La fidélité 1:1 et les transitions de profondeur restent à contrôler.",
+    "Le pilote vérifie les salles et interactions déclarées. Une traversée continue de la campagne reste à réaliser."
+  ]
+}

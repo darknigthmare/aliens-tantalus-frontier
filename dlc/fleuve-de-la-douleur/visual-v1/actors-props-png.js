@@ -166,7 +166,8 @@
     // A low step uses the same distance clock as an upright one. Standing
     // back up never resets that clock. Stationary crouch remains a still.
     const entryForMotion = moving && !this.reduced && player && !body.appearance
-      && weapon === 'none' && body.walk > 0 && sprites.walking(identity, body.walk, wardrobe, Boolean(body.crouch));
+      && weapon === 'none' && body.walk > 0
+      && sprites.walking(identity, body.walk, wardrobe, Boolean(body.crouch), sprites.sprinting(this, key));
     if (moving && !entryForMotion) return originalPerson.call(this, body, id, player, multiplier);
     let entry = entryForMotion || sprites.select({ category: 'person', targetId: identity,
       pose, weapon, state: wardrobe, facing });

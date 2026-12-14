@@ -7,6 +7,14 @@
 - [Notes éditoriales](EDITORIAL_NOTES.json) : compléments sourcés et distinctions de continuité.
 - [Registre des illustrations](PRODUCTION_ASSETS.json) : images de production réservées à la bible, avec fichiers, références, interprétations et provenance de génération.
 
+## PASS18 du 14 décembre 2026 — les trois courses
+
+Dans la [bible](BIBLE_FLEUVE_DOULEUR.html), choisir le filtre **Course** puis ouvrir **Revoir le mouvement** sur la fiche d’Anne ou de Newt. La liste s’ouvre sur la première course. Pour Newt, **Course après la chute** montre la deuxième tenue. **Pose suivante** permet de distinguer la suspension des poses 1 et 3 du contact au sol des poses 2 et 4. Le lecteur applique la hauteur et le décalage vertical du jeu. Sa cadence reste fixe.
+
+Dans **Comparer les tenues**, les quatre paires de course s’ajoutent aux dix postures déjà disponibles. Les champs `runCycles` et `groundClearance` du [JSON](BIBLE_FLEUVE_DOULEUR.json) décrivent respectivement les séquences par tenue et la hauteur des pieds au-dessus du sol pendant la suspension.
+
+Les **douze sprites** proviennent des douze poses de marche fournies dans le projet. Le [journal](../GENERATION_LOG.json) consigne les références, empreintes et choix entre versions. Le jeu réunit **190 sprites** et le lecteur montre **onze séquences de quatre poses**. Les fiches représentant leur sujet restent au nombre de **268 sur 279**. Les foulées sont des interprétations. L’inclinaison du buste, les bras, les plis et le côté de la bretelle en miroir restent à comparer. Aucune fidélité 1:1 n’est certifiée.
+
 ## PASS17 du 14 décembre 2026 — lecture des mouvements
 
 Dans le [lecteur](BIBLE_FLEUVE_DOULEUR.html), sélectionner **Marche accroupie**, puis ouvrir **Revoir le mouvement** sur la fiche d’Anne ou de Newt. Le menu permet de choisir une marche debout ou accroupie. La lecture se lance sur demande. **Pose suivante** arrête la lecture et avance d’un dessin. **Miroir** montre la présentation gauche du jeu. Le trait horizontal indique la hauteur des appuis. Chaque dessin s’ouvre aussi en PNG.
