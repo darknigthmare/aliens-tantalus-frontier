@@ -1185,6 +1185,7 @@
     "dlc/fleuve-de-la-douleur/visual-v1/sprite-loader.js",
     "dlc/fleuve-de-la-douleur/visual-v1/creature-png.js",
     "dlc/fleuve-de-la-douleur/visual-v1/actors-props-png.js",
+    "dlc/fleuve-de-la-douleur/visual-v1/exploration-hud.js",
     "dlc/fleuve-de-la-douleur/visual-v1/sprite-manifest.json",
     "dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json",
     "dlc/fleuve-de-la-douleur/visual-v1/README.md",
@@ -2466,6 +2467,40 @@
       "sha256": "f5479392a236e93b0f00a858da755ccd22b1627d683e1eaa38a97d73aa88d512",
       "width": 1774,
       "height": 887
+    }
+  ],
+  "coveragePass19": [
+    {
+      "label": "Guidage local des objectifs",
+      "unit": "objectifs",
+      "before": 0,
+      "after": 49,
+      "total": 49,
+      "scope": "Flèche et trajet au sol vers les objectifs des 16 chapitres dans les deux modes de déplacement."
+    },
+    {
+      "label": "Guidage des détours",
+      "unit": "étapes",
+      "before": 0,
+      "after": 18,
+      "total": 18,
+      "scope": "Trois étapes par détour suivi, pour les six détours et les personnages admissibles."
+    },
+    {
+      "label": "Retour aux repères",
+      "unit": "repères",
+      "before": 0,
+      "after": 12,
+      "total": 12,
+      "scope": "Nombre de repères de repli mémorisés pouvant servir de destination au guide par sauvegarde."
+    },
+    {
+      "label": "Commandes tactiles de terrain",
+      "unit": "actions",
+      "before": 0,
+      "after": 4,
+      "total": 4,
+      "scope": "Accès directs au jeu tactile pour courir, allumer la lampe, allumer les phares et poser un repère. Le frein existait déjà."
     }
   ]
 }

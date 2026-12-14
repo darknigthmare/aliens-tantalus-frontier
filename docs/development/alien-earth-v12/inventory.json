@@ -16,7 +16,7 @@
     "creatureProfiles": 8,
     "gameplayEquipmentEntries": 21,
     "visualEquipmentReferenceRows": 13,
-    "generatedImages": 152,
+    "generatedImages": 172,
     "completeRoomRasterBackgrounds": 70,
     "archivePortraits": 20,
     "organismGuidePlates": 8,
@@ -25,9 +25,11 @@
     "animatedCreatureFamilies": 8,
     "vehicleExteriorSprites": 2,
     "planetTextures": 2,
-    "humanAnimationSheets": 14,
-    "humanAnimationFrames": 56,
-    "humanAnimatedCostumes": 5
+    "humanAnimationSheets": 34,
+    "humanAnimationFrames": 136,
+    "humanAnimatedCostumes": 25,
+    "humanPhysicalAnimatedCostumes": 5,
+    "humanTerminalAnimatedCostumes": 20
   },
   "chapters": [
     {
@@ -10494,7 +10496,16 @@
       ],
       "screenExact": false,
       "generatedAssetScope": "Catalogue/aperçu mains libres seulement; aucune apparition campagne avec ce PNG, car le pistolet WY reste imposé.",
-      "archivePortrait": "AR-20"
+      "archivePortrait": "AR-20",
+      "movementSheets": [
+        "morrow-signal"
+      ],
+      "terminalSignal": {
+        "room": "R20",
+        "archive": "AR-20",
+        "sheet": "morrow-signal",
+        "physicalActorAdded": false
+      }
     },
     {
       "id": "kirsh",
@@ -10512,7 +10523,16 @@
       "talkRooms": [],
       "playableChapters": [],
       "screenExact": false,
-      "archivePortrait": "AR-02"
+      "archivePortrait": "AR-02",
+      "movementSheets": [
+        "kirsh-signal"
+      ],
+      "terminalSignal": {
+        "room": "R02",
+        "archive": "AR-02",
+        "sheet": "kirsh-signal",
+        "physicalActorAdded": false
+      }
     },
     {
       "id": "sylvia",
@@ -10588,11 +10608,18 @@
       "archivePortrait": "AR-09",
       "movementSheets": [
         "curly-neverland-gesture-left",
-        "curly-neverland-gesture-right"
+        "curly-neverland-gesture-right",
+        "curly-signal"
       ],
       "movementRooms": [
         "R21"
-      ]
+      ],
+      "terminalSignal": {
+        "room": "R09",
+        "archive": "AR-09",
+        "sheet": "curly-signal",
+        "physicalActorAdded": false
+      }
     },
     {
       "id": "boy",
@@ -10637,7 +10664,16 @@
       "talkRooms": [],
       "playableChapters": [],
       "screenExact": false,
-      "archivePortrait": "AR-10"
+      "archivePortrait": "AR-10",
+      "movementSheets": [
+        "nibs-signal"
+      ],
+      "terminalSignal": {
+        "room": "R10",
+        "archive": "AR-10",
+        "sheet": "nibs-signal",
+        "physicalActorAdded": false
+      }
     },
     {
       "id": "smee",
@@ -10657,7 +10693,16 @@
       "screenExact": false,
       "generatedAssetScope": "Catalogue natif seulement, aperçu explicite de la tenue grise du groupe officiel; aucun PNJ talk ni personnage joueur ajouté.",
       "observedAppearance20261202": "Portrait FX: cheveux courts texturés, moustache et barbe courte. Costume de groupe D23; poches et bottes partiellement occultées.",
-      "archivePortrait": "AR-11"
+      "archivePortrait": "AR-11",
+      "movementSheets": [
+        "smee-signal"
+      ],
+      "terminalSignal": {
+        "room": "R11",
+        "archive": "AR-11",
+        "sheet": "smee-signal",
+        "physicalActorAdded": false
+      }
     },
     {
       "id": "slightly",
@@ -10677,7 +10722,16 @@
       "screenExact": false,
       "generatedAssetScope": "Catalogue natif seulement, aperçu explicite de la tenue grise du groupe officiel; aucun PNJ talk ni personnage joueur ajouté.",
       "observedAppearance20261202": "Portrait FX: cheveux noirs avec raie latérale, sourcils épais, barbe légère. Costume de groupe D23.",
-      "archivePortrait": "AR-12"
+      "archivePortrait": "AR-12",
+      "movementSheets": [
+        "slightly-signal"
+      ],
+      "terminalSignal": {
+        "room": "R12",
+        "archive": "AR-12",
+        "sheet": "slightly-signal",
+        "physicalActorAdded": false
+      }
     },
     {
       "id": "tootles",
@@ -10697,7 +10751,16 @@
       "screenExact": false,
       "generatedAssetScope": "Catalogue natif seulement, aperçu explicite de la tenue grise du groupe officiel; aucun PNJ talk ni personnage joueur ajouté.",
       "observedAppearance20261202": "Portrait FX: visage allongé, boucles sombres hautes. Costume de groupe D23.",
-      "archivePortrait": "AR-57"
+      "archivePortrait": "AR-57",
+      "movementSheets": [
+        "tootles-signal"
+      ],
+      "terminalSignal": {
+        "room": "R57",
+        "archive": "AR-57",
+        "sheet": "tootles-signal",
+        "physicalActorAdded": false
+      }
     },
     {
       "id": "siberian",
@@ -10717,7 +10780,16 @@
       "screenExact": false,
       "generatedAssetScope": "Catalogue natif seulement, aperçu adapté du portrait FX; aucune présence PNJ ni rôle jouable ajouté.",
       "observedAppearance20261202FXPortraits": "Portrait FX: tresses bordeaux/magenta et casque de communication, veste de secours à sangles visibles. Les jambes ne sont pas documentées.",
-      "archivePortrait": "AR-06"
+      "archivePortrait": "AR-06",
+      "movementSheets": [
+        "siberian-signal"
+      ],
+      "terminalSignal": {
+        "room": "R06",
+        "archive": "AR-06",
+        "sheet": "siberian-signal",
+        "physicalActorAdded": false
+      }
     },
     {
       "id": "rashidi",
@@ -10737,7 +10809,16 @@
       "screenExact": false,
       "generatedAssetScope": "Catalogue natif seulement, aperçu adapté du portrait FX; aucune présence PNJ ni rôle jouable ajouté.",
       "observedAppearance20261202FXPortraits": "Portrait FX: cheveux sombres ondulés, barbe courte, petite boucle argentée et chaîne fine, débardeur gris; bas de tenue adapté.",
-      "archivePortrait": "AR-35"
+      "archivePortrait": "AR-35",
+      "movementSheets": [
+        "rashidi-signal"
+      ],
+      "terminalSignal": {
+        "room": "R35",
+        "archive": "AR-35",
+        "sheet": "rashidi-signal",
+        "physicalActorAdded": false
+      }
     },
     {
       "id": "atom",
@@ -10757,7 +10838,16 @@
       "screenExact": false,
       "generatedAssetScope": "Catalogue natif seulement, aperçu adapté du portrait FX; aucune présence PNJ ni rôle jouable ajouté.",
       "observedAppearance20261202FXPortraits": "Portrait FX: crâne chauve, visage rasé, costume marine, chemise blanche et cravate sombre; bas de tenue adapté.",
-      "archivePortrait": "AR-68"
+      "archivePortrait": "AR-68",
+      "movementSheets": [
+        "atom-signal"
+      ],
+      "terminalSignal": {
+        "room": "R68",
+        "archive": "AR-68",
+        "sheet": "atom-signal",
+        "physicalActorAdded": false
+      }
     },
     {
       "id": "yutani",
@@ -10776,7 +10866,16 @@
       "playableChapters": [],
       "screenExact": false,
       "observedAppearance20261203FX": "Portrait FX : coiffure sculptée, fines boucles dorées, vêtement sombre texturé et large col blanc croisé.",
-      "archivePortrait": "AR-31"
+      "archivePortrait": "AR-31",
+      "movementSheets": [
+        "yutani-signal"
+      ],
+      "terminalSignal": {
+        "room": "R31",
+        "archive": "AR-31",
+        "sheet": "yutani-signal",
+        "physicalActorAdded": false
+      }
     },
     {
       "id": "zaveri",
@@ -10795,7 +10894,16 @@
       "playableChapters": [],
       "screenExact": false,
       "observedAppearance20261203FX": "Photo FX épisode 5 : carré sombre, débardeur côtelé écru et ceinture noire ; pose sans outil adaptée.",
-      "archivePortrait": "AR-63"
+      "archivePortrait": "AR-63",
+      "movementSheets": [
+        "zaveri-signal"
+      ],
+      "terminalSignal": {
+        "room": "R63",
+        "archive": "AR-63",
+        "sheet": "zaveri-signal",
+        "physicalActorAdded": false
+      }
     },
     {
       "id": "rahim",
@@ -10814,7 +10922,16 @@
       "playableChapters": [],
       "screenExact": false,
       "observedAppearance20261203FX": "Photo FX épisode 5 : cheveux ondulés, barbe fournie, chemise olive à poches et tricot ajouré ; insignes simplifiés.",
-      "archivePortrait": "AR-59"
+      "archivePortrait": "AR-59",
+      "movementSheets": [
+        "rahim-signal"
+      ],
+      "terminalSignal": {
+        "room": "R59",
+        "archive": "AR-59",
+        "sheet": "rahim-signal",
+        "physicalActorAdded": false
+      }
     },
     {
       "id": "chibuzo",
@@ -10832,7 +10949,16 @@
       "talkRooms": [],
       "playableChapters": [],
       "screenExact": false,
-      "archivePortrait": "AR-60"
+      "archivePortrait": "AR-60",
+      "movementSheets": [
+        "chibuzo-signal"
+      ],
+      "terminalSignal": {
+        "room": "R60",
+        "archive": "AR-60",
+        "sheet": "chibuzo-signal",
+        "physicalActorAdded": false
+      }
     },
     {
       "id": "shmuel",
@@ -10850,7 +10976,16 @@
       "talkRooms": [],
       "playableChapters": [],
       "screenExact": false,
-      "archivePortrait": "AR-64"
+      "archivePortrait": "AR-64",
+      "movementSheets": [
+        "shmuel-signal"
+      ],
+      "terminalSignal": {
+        "room": "R64",
+        "archive": "AR-64",
+        "sheet": "shmuel-signal",
+        "physicalActorAdded": false
+      }
     },
     {
       "id": "malachite",
@@ -10868,7 +11003,16 @@
       "talkRooms": [],
       "playableChapters": [],
       "screenExact": false,
-      "archivePortrait": "AR-65"
+      "archivePortrait": "AR-65",
+      "movementSheets": [
+        "malachite-signal"
+      ],
+      "terminalSignal": {
+        "room": "R65",
+        "archive": "AR-65",
+        "sheet": "malachite-signal",
+        "physicalActorAdded": false
+      }
     },
     {
       "id": "clem",
@@ -10887,7 +11031,16 @@
       "playableChapters": [],
       "screenExact": false,
       "observedAppearancePass5FX": "Photo FX épisode5 : cheveux sombres séparés, chemise grège à manches retroussées et gilet olive à poches ; écussons simplifiés.",
-      "archivePortrait": "AR-17"
+      "archivePortrait": "AR-17",
+      "movementSheets": [
+        "clem-signal"
+      ],
+      "terminalSignal": {
+        "room": "R17",
+        "archive": "AR-17",
+        "sheet": "clem-signal",
+        "physicalActorAdded": false
+      }
     },
     {
       "id": "petrovich",
@@ -10905,7 +11058,16 @@
       "talkRooms": [],
       "playableChapters": [],
       "screenExact": false,
-      "archivePortrait": "AR-19"
+      "archivePortrait": "AR-19",
+      "movementSheets": [
+        "petrovich-signal"
+      ],
+      "terminalSignal": {
+        "room": "R19",
+        "archive": "AR-19",
+        "sheet": "petrovich-signal",
+        "physicalActorAdded": false
+      }
     },
     {
       "id": "teng",
@@ -10924,7 +11086,16 @@
       "playableChapters": [],
       "screenExact": false,
       "observedAppearancePass5FX": "Photo FX épisode5 : crâne chauve, veste marine à col brun et sous-col clair ; coupe frontale et poches adaptées.",
-      "archivePortrait": "AR-18"
+      "archivePortrait": "AR-18",
+      "movementSheets": [
+        "teng-signal"
+      ],
+      "terminalSignal": {
+        "room": "R18",
+        "archive": "AR-18",
+        "sheet": "teng-signal",
+        "physicalActorAdded": false
+      }
     },
     {
       "id": "sullivan",
@@ -10942,7 +11113,16 @@
       "talkRooms": [],
       "playableChapters": [],
       "screenExact": false,
-      "archivePortrait": "AR-61"
+      "archivePortrait": "AR-61",
+      "movementSheets": [
+        "sullivan-signal"
+      ],
+      "terminalSignal": {
+        "room": "R61",
+        "archive": "AR-61",
+        "sheet": "sullivan-signal",
+        "physicalActorAdded": false
+      }
     }
   ],
   "playable": [
@@ -14067,6 +14247,246 @@
       ],
       "task": "AE-31",
       "animationFrames": 4
+    },
+    {
+      "id": "kirsh-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/kirsh-signal.png",
+      "kind": "cycle",
+      "useSurface": "archive-terminal-and-drill",
+      "scope": "Portrait du terminal AR-02 en R02 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "rooms": [
+        "R02"
+      ],
+      "archive": "AR-02",
+      "animationFrames": 4
+    },
+    {
+      "id": "siberian-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/siberian-signal.png",
+      "kind": "cycle",
+      "useSurface": "archive-terminal-and-drill",
+      "scope": "Portrait du terminal AR-06 en R06 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "rooms": [
+        "R06"
+      ],
+      "archive": "AR-06",
+      "animationFrames": 4
+    },
+    {
+      "id": "curly-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/curly-signal.png",
+      "kind": "cycle",
+      "useSurface": "archive-terminal-and-drill",
+      "scope": "Portrait du terminal AR-09 en R09 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "rooms": [
+        "R09"
+      ],
+      "archive": "AR-09",
+      "animationFrames": 4
+    },
+    {
+      "id": "nibs-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/nibs-signal.png",
+      "kind": "cycle",
+      "useSurface": "archive-terminal-and-drill",
+      "scope": "Portrait du terminal AR-10 en R10 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "rooms": [
+        "R10"
+      ],
+      "archive": "AR-10",
+      "animationFrames": 4
+    },
+    {
+      "id": "smee-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/smee-signal.png",
+      "kind": "cycle",
+      "useSurface": "archive-terminal-and-drill",
+      "scope": "Portrait du terminal AR-11 en R11 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "rooms": [
+        "R11"
+      ],
+      "archive": "AR-11",
+      "animationFrames": 4
+    },
+    {
+      "id": "slightly-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/slightly-signal.png",
+      "kind": "cycle",
+      "useSurface": "archive-terminal-and-drill",
+      "scope": "Portrait du terminal AR-12 en R12 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "rooms": [
+        "R12"
+      ],
+      "archive": "AR-12",
+      "animationFrames": 4
+    },
+    {
+      "id": "clem-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/clem-signal.png",
+      "kind": "cycle",
+      "useSurface": "archive-terminal-and-drill",
+      "scope": "Portrait du terminal AR-17 en R17 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "rooms": [
+        "R17"
+      ],
+      "archive": "AR-17",
+      "animationFrames": 4
+    },
+    {
+      "id": "teng-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/teng-signal.png",
+      "kind": "cycle",
+      "useSurface": "archive-terminal-and-drill",
+      "scope": "Portrait du terminal AR-18 en R18 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "rooms": [
+        "R18"
+      ],
+      "archive": "AR-18",
+      "animationFrames": 4
+    },
+    {
+      "id": "petrovich-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/petrovich-signal.png",
+      "kind": "cycle",
+      "useSurface": "archive-terminal-and-drill",
+      "scope": "Portrait du terminal AR-19 en R19 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "rooms": [
+        "R19"
+      ],
+      "archive": "AR-19",
+      "animationFrames": 4
+    },
+    {
+      "id": "morrow-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/morrow-signal.png",
+      "kind": "cycle",
+      "useSurface": "archive-terminal-and-drill",
+      "scope": "Portrait du terminal AR-20 en R20 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "rooms": [
+        "R20"
+      ],
+      "archive": "AR-20",
+      "animationFrames": 4
+    },
+    {
+      "id": "yutani-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/yutani-signal.png",
+      "kind": "cycle",
+      "useSurface": "archive-terminal-and-drill",
+      "scope": "Portrait du terminal AR-31 en R31 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "rooms": [
+        "R31"
+      ],
+      "archive": "AR-31",
+      "animationFrames": 4
+    },
+    {
+      "id": "rashidi-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/rashidi-signal.png",
+      "kind": "cycle",
+      "useSurface": "archive-terminal-and-drill",
+      "scope": "Portrait du terminal AR-35 en R35 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "rooms": [
+        "R35"
+      ],
+      "archive": "AR-35",
+      "animationFrames": 4
+    },
+    {
+      "id": "tootles-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/tootles-signal.png",
+      "kind": "cycle",
+      "useSurface": "archive-terminal-and-drill",
+      "scope": "Portrait du terminal AR-57 en R57 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "rooms": [
+        "R57"
+      ],
+      "archive": "AR-57",
+      "animationFrames": 4
+    },
+    {
+      "id": "rahim-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/rahim-signal.png",
+      "kind": "cycle",
+      "useSurface": "archive-terminal-and-drill",
+      "scope": "Portrait du terminal AR-59 en R59 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "rooms": [
+        "R59"
+      ],
+      "archive": "AR-59",
+      "animationFrames": 4
+    },
+    {
+      "id": "chibuzo-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/chibuzo-signal.png",
+      "kind": "cycle",
+      "useSurface": "archive-terminal-and-drill",
+      "scope": "Portrait du terminal AR-60 en R60 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "rooms": [
+        "R60"
+      ],
+      "archive": "AR-60",
+      "animationFrames": 4
+    },
+    {
+      "id": "sullivan-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/sullivan-signal.png",
+      "kind": "cycle",
+      "useSurface": "archive-terminal-and-drill",
+      "scope": "Portrait du terminal AR-61 en R61 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "rooms": [
+        "R61"
+      ],
+      "archive": "AR-61",
+      "animationFrames": 4
+    },
+    {
+      "id": "zaveri-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/zaveri-signal.png",
+      "kind": "cycle",
+      "useSurface": "archive-terminal-and-drill",
+      "scope": "Portrait du terminal AR-63 en R63 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "rooms": [
+        "R63"
+      ],
+      "archive": "AR-63",
+      "animationFrames": 4
+    },
+    {
+      "id": "shmuel-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/shmuel-signal.png",
+      "kind": "cycle",
+      "useSurface": "archive-terminal-and-drill",
+      "scope": "Portrait du terminal AR-64 en R64 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "rooms": [
+        "R64"
+      ],
+      "archive": "AR-64",
+      "animationFrames": 4
+    },
+    {
+      "id": "malachite-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/malachite-signal.png",
+      "kind": "cycle",
+      "useSurface": "archive-terminal-and-drill",
+      "scope": "Portrait du terminal AR-65 en R65 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "rooms": [
+        "R65"
+      ],
+      "archive": "AR-65",
+      "animationFrames": 4
+    },
+    {
+      "id": "atom-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/atom-signal.png",
+      "kind": "cycle",
+      "useSurface": "archive-terminal-and-drill",
+      "scope": "Portrait du terminal AR-68 en R68 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "rooms": [
+        "R68"
+      ],
+      "archive": "AR-68",
+      "animationFrames": 4
     }
   ],
   "sourcesAsRecordedInV11": [
@@ -14420,7 +14840,7 @@
   "remaining": {
     "humansWithoutIndividualPNG": [],
     "creatureProfilesWithoutNewPNG": [],
-    "allCharacterAnimationSets": "Cinq tenues disposent de planches animées. Il reste 21 tenues sans cycle PNG ainsi que les transitions, actions complémentaires et profils de profondeur.",
+    "allCharacterAnimationSets": "Une tenue sans planche de mouvement. Cinq tenues animées sur les personnages physiques et vingt dans les portraits des terminaux. Gestes de transition et autres actions à produire.",
     "allSceneCostumeVariants": "incomplete",
     "gameWorldUseMissingForGeneratedCharacters": [],
     "roomMetricBlueprints": "not obtained",
@@ -14869,6 +15289,35 @@
       "boy": "AE-31"
     },
     "touchCrouch": true,
+    "schemaChanged": false,
+    "screenExact": false
+  },
+  "pass19_20261214": {
+    "newOriginalPngs": 20,
+    "poses": 80,
+    "signalRooms": [
+      "R02",
+      "R06",
+      "R09",
+      "R10",
+      "R11",
+      "R12",
+      "R17",
+      "R18",
+      "R19",
+      "R20",
+      "R31",
+      "R35",
+      "R57",
+      "R59",
+      "R60",
+      "R61",
+      "R63",
+      "R64",
+      "R65",
+      "R68"
+    ],
+    "physicalActorAdded": false,
     "schemaChanged": false,
     "screenExact": false
   }

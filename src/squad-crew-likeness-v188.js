@@ -1,7 +1,8 @@
 /** Named squad mates on the modular rig (V188, owner decision Q-M5 of
  * 2026-11-28): a head, torso, arms and legs in each character's own likeness,
  * attached to the solved rig geometry. PASS18 supplies the heads and jackets.
- * Arms, legs and the fallback for unavailable sheets use Canvas primitives.
+ * PASS19 supplies the sleeves, hands, trousers and boots. Canvas primitives
+ * remain available per family while a sheet loads or is missing.
  *
  * Source of each likeness: the character's own project atlases
  * (assets/openai/sprites/normalized/npcs/<slug>-locomotion-sheet.png and
@@ -17,6 +18,8 @@
 import { M56_HEAD_SIGHT_SLOT_V188, smartgunHeadSightGeometryV188, drawSmartgunHeadSightV188 } from './held-grip-styles-v188.js';
 import { drawHumanAtlasV133 } from './human-visual-contract-v133.js';
 import { SQUAD_CREW_PROFILES_PASS18, drawSquadProfileHeadPass18, drawSquadProfileTorsoPass18 } from './squad-crew-profiles-pass18.js';
+
+import { SQUAD_CREW_LIMBS_PASS19, drawSquadSleevePass19, drawSquadTrousersPass19, squadSleevesReadyPass19 } from './squad-crew-limbs-pass19.js';
 
 const finite = (value, fallback = 0) => Number.isFinite(value) ? value : fallback;
 const freeze = value => {
@@ -94,16 +97,17 @@ export const SQUAD_CREW_LIKENESS_V188 = freeze(Object.fromEntries(LOOKS.map(([cr
   source: { atlas: `/assets/openai/sprites/normalized/npcs/${slug}-locomotion-sheet.png`,
     missionAtlas: `/assets/openai/sprites/normalized/npcs/${slug}-mission-sheet.png`, bible: 'docs/narrative/CAMPAGNE_PRINCIPALE.md' },
   fidelity: 'project-atlas-adaptation',
-  // Preserve all four public slot IDs, including the two remaining placeholders.
+  // Preserve the four public IDs even when the rig falls back to Canvas.
   slots: { head: `crew.${slug}.head.v188`, torso: `crew.${slug}.torso.v188`, arms: `crew.${slug}.arms.v188`, legs: `crew.${slug}.legs.v188` },
-  slotStatus: 'profile-and-jacket-pass18'
+  slotStatus: 'four-adapted-slots-pass19'
 }])));
 
 export const SQUAD_CREW_ART_SLOTS_V188 = freeze(Object.values(SQUAD_CREW_LIKENESS_V188).flatMap(entry =>
   Object.entries(entry.slots).map(([part, id]) => {
-    const sheet = SQUAD_CREW_PROFILES_PASS18[entry.slug][part]?.sheet;
+    const prior = SQUAD_CREW_PROFILES_PASS18[entry.slug][part]?.sheet;
+    const sheet = prior || SQUAD_CREW_LIMBS_PASS19[entry.slug][part].sheet;
     return { id, crewId: entry.crewId, part, imageKey: sheet?.imageKey ?? null, path: sheet?.path ?? null,
-      status: sheet ? 'adapted-art-pass18' : 'awaiting-final-art', contract: `SQUAD_CREW_SLOT_CONTRACT_V188.${part}` };
+      status: prior ? 'adapted-art-pass18' : 'adapted-art-pass19', contract: `SQUAD_CREW_SLOT_CONTRACT_V188.${part}` };
   })));
 
 export function squadCrewLikenessV188(member) {
@@ -314,7 +318,11 @@ function drawSleeveCap(ctx, look, g) {
 }
 
 // —— Arms (slot crew.<slug>.arms.v188) ——
-export function drawSquadCrewArmV188(ctx, look, a) {
+export function drawSquadCrewArmV188(ctx, look, a, used = null) {
+  if (drawSquadSleevePass19(ctx, look.slug, a)) {
+    if (used) used.arms = SQUAD_CREW_LIMBS_PASS19[look.slug].arms.sheet.imageKey;
+    return true;
+  }
   const far = a.side === 'far', cloth = shade(look.jacket, far ? -.26 : -.08);
   if (a.kind === 'hand') {
     const hand = look.gloves ? shade(look.gloves, far ? -.15 : 0) : shade(look.skin, far ? -.15 : 0);
@@ -335,7 +343,12 @@ export function drawSquadCrewArmV188(ctx, look, a) {
 }
 
 // —— Legs (slot crew.<slug>.legs.v188) ——
-export function drawSquadCrewLegsV188(ctx, look, { legs, scale = .5 }) {
+export function drawSquadCrewLegsV188(ctx, look, geometry, used = null) {
+  if (drawSquadTrousersPass19(ctx, look.slug, geometry)) {
+    if (used) used.legs = SQUAD_CREW_LIMBS_PASS19[look.slug].legs.sheet.imageKey;
+    return true;
+  }
+  const { legs, scale = .5 } = geometry;
   const k = finite(scale, .5) / .5;
   for (const side of ['far', 'near']) {
     const leg = legs?.[side];
@@ -373,8 +386,9 @@ export function squadCrewIdentityPainterV188(look, { headSight = false, headSigh
       return drawn;
     },
     drawTorso: (ctx, geometry) => drawSquadCrewTorsoV188(ctx, look, geometry, images),
-    drawArm: (ctx, arm) => drawSquadCrewArmV188(ctx, look, arm),
-    drawLegs: (ctx, legs) => drawSquadCrewLegsV188(ctx, look, legs) };
+    sleeveInFront: () => squadSleevesReadyPass19(look.slug),
+    drawArm: (ctx, arm) => drawSquadCrewArmV188(ctx, look, arm, images),
+    drawLegs: (ctx, legs) => drawSquadCrewLegsV188(ctx, look, legs, images) };
 }
 
 /**

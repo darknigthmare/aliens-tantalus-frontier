@@ -18,7 +18,9 @@ test('PASS18 squad heads and jackets use 8 pinned RGBA sheets, 32 distinct slice
   assert.equal(new Set(sheets.map(s => s.sha256)).size,8);
   assert.equal(people.length,16);
   assert.deepEqual(people.map(p => p.slug),Object.keys(profiles));
-  assert.equal(SQUAD_CREW_ART_SLOTS_V188.filter(s => s.status==='awaiting-final-art').length,32);
+  assert.equal(SQUAD_CREW_ART_SLOTS_V188.filter(s => s.status==='adapted-art-pass18').length,32);
+  assert.equal(SQUAD_CREW_ART_SLOTS_V188.filter(s => s.status==='adapted-art-pass19').length,32);
+  assert.equal(SQUAD_CREW_ART_SLOTS_V188.filter(s => s.status==='awaiting-final-art').length,0);
   for (const sheet of sheets) {
     const path = sheet.path.slice(1);
     assert.equal(admit(path,{built:true}), true);

@@ -1,0 +1,862 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-14",
+  "title": "Alien Earth V12 · Les portraits indiquent la borne",
+  "baselineCommit": "f2938f2ec61bc28d3ebfdc778c9f9daf1301f228",
+  "fieldOutfits": 5,
+  "animatedTerminalPortraits": 20,
+  "before": {
+    "totalPngs": 152,
+    "pngBytes": 302595836,
+    "humanSheets": 14,
+    "humanPoses": 56,
+    "humanCostumes": 26,
+    "fieldOutfits": 5,
+    "animatedTerminalPortraits": 0,
+    "unanimatedCostumes": 21
+  },
+  "after": {
+    "totalPngs": 172,
+    "pngBytes": 337489927,
+    "humanSheets": 34,
+    "humanPoses": 136,
+    "humanCostumes": 26,
+    "fieldOutfits": 5,
+    "animatedTerminalPortraits": 20,
+    "unanimatedCostumes": 1
+  },
+  "production": {
+    "totalPngs": 172,
+    "pngBytes": 337489927,
+    "newPngs": 20,
+    "newBytes": 34894091,
+    "javascriptModules": 32,
+    "runtimeFiles": 206,
+    "sourceFiles": 372,
+    "saveSchemaChanged": false,
+    "screenExactCertification": false,
+    "productionDeployment": false
+  },
+  "newSheets": [
+    {
+      "id": "kirsh-signal",
+      "label": "Kirsh · Signal gauche et droite · R02",
+      "frames": 4,
+      "room": "R02",
+      "archive": "AR-02",
+      "observedFrameOrder": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "path": "modules/alien-earth/v12/assets/raster-v12/kirsh-signal.png",
+      "bytes": 1716499,
+      "sha256": "55c21fb62ab9901a7302a597bde3e7d29761cafcd0927b3674e86d13b5347fb3",
+      "sources": [
+        {
+          "id": "kirsh-idle",
+          "path": "modules/alien-earth/v12/assets/raster-v12/kirsh-idle.png",
+          "sha256": "5e6104a737c4e9e33d79576605b2bafc75de35f5f811b57124d10bac6fabba79"
+        }
+      ],
+      "promptSha256": "1f0f8fd287dacea3bff7531329c78522913f593f89bd7a8192152ecbb628fdc2",
+      "usage": [
+        "terminal-signal:kirsh",
+        "drill-signal:kirsh"
+      ],
+      "capture": "kirsh-signal.png"
+    },
+    {
+      "id": "siberian-signal",
+      "label": "Siberian · Signal gauche et droite · R06",
+      "frames": 4,
+      "room": "R06",
+      "archive": "AR-06",
+      "observedFrameOrder": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "path": "modules/alien-earth/v12/assets/raster-v12/siberian-signal.png",
+      "bytes": 1877181,
+      "sha256": "1049defa1149bce8f92fc20de782429c1e43e9591cc2b409d9255a60f78545de",
+      "sources": [
+        {
+          "id": "siberian-idle",
+          "path": "modules/alien-earth/v12/assets/raster-v12/siberian-idle.png",
+          "sha256": "ededb5224cb3a64ecb6ec99916e29c91a14389e827f6dab99927117051e3b590"
+        }
+      ],
+      "promptSha256": "1f0f8fd287dacea3bff7531329c78522913f593f89bd7a8192152ecbb628fdc2",
+      "usage": [
+        "terminal-signal:siberian",
+        "drill-signal:siberian"
+      ],
+      "capture": "siberian-signal.png"
+    },
+    {
+      "id": "curly-signal",
+      "label": "Curly · Signal gauche et droite · R09",
+      "frames": 4,
+      "room": "R09",
+      "archive": "AR-09",
+      "observedFrameOrder": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "path": "modules/alien-earth/v12/assets/raster-v12/curly-signal.png",
+      "bytes": 1752673,
+      "sha256": "3b502573193b0791286c9eff4211f8993c7d789243ec8fb6065017e4bd9c4803",
+      "sources": [
+        {
+          "id": "curly-idle",
+          "path": "modules/alien-earth/v12/assets/raster-v12/curly-idle.png",
+          "sha256": "6a70201431f6de776e85fe0a37e55e6fb41f17ff6716dc10d65208e686290e9e"
+        }
+      ],
+      "promptSha256": "1f0f8fd287dacea3bff7531329c78522913f593f89bd7a8192152ecbb628fdc2",
+      "usage": [
+        "terminal-signal:curly",
+        "drill-signal:curly"
+      ],
+      "capture": "curly-signal.png"
+    },
+    {
+      "id": "nibs-signal",
+      "label": "Nibs · Signal gauche et droite · R10",
+      "frames": 4,
+      "room": "R10",
+      "archive": "AR-10",
+      "observedFrameOrder": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "path": "modules/alien-earth/v12/assets/raster-v12/nibs-signal.png",
+      "bytes": 1770526,
+      "sha256": "f3817cda9b655c596d88bf91cf02ec48796968e08c13419600fe33c7e91b84f0",
+      "sources": [
+        {
+          "id": "nibs-idle",
+          "path": "modules/alien-earth/v12/assets/raster-v12/nibs-idle.png",
+          "sha256": "e3047e1fb95f2ff5fc21173b990be09c897625e64b9c21131a19f28671c6cbb1"
+        }
+      ],
+      "promptSha256": "1f0f8fd287dacea3bff7531329c78522913f593f89bd7a8192152ecbb628fdc2",
+      "usage": [
+        "terminal-signal:nibs",
+        "drill-signal:nibs"
+      ],
+      "capture": "nibs-signal.png"
+    },
+    {
+      "id": "smee-signal",
+      "label": "Smee · Signal gauche et droite · R11",
+      "frames": 4,
+      "room": "R11",
+      "archive": "AR-11",
+      "observedFrameOrder": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "path": "modules/alien-earth/v12/assets/raster-v12/smee-signal.png",
+      "bytes": 1758755,
+      "sha256": "1f73e182bc1b4decbfd296a7683b9f67d2e574ef4f3cd9d0d221d26df1adf1a9",
+      "sources": [
+        {
+          "id": "smee-idle",
+          "path": "modules/alien-earth/v12/assets/raster-v12/smee-idle.png",
+          "sha256": "d2fee08cac8c921b6b8a1c297859de974f68c69cc48320599cac0f7819f89922"
+        }
+      ],
+      "promptSha256": "1f0f8fd287dacea3bff7531329c78522913f593f89bd7a8192152ecbb628fdc2",
+      "usage": [
+        "terminal-signal:smee",
+        "drill-signal:smee"
+      ],
+      "capture": "smee-signal.png"
+    },
+    {
+      "id": "slightly-signal",
+      "label": "Slightly · Signal gauche et droite · R12",
+      "frames": 4,
+      "room": "R12",
+      "archive": "AR-12",
+      "observedFrameOrder": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "path": "modules/alien-earth/v12/assets/raster-v12/slightly-signal.png",
+      "bytes": 1757867,
+      "sha256": "d4ee7069df9cb61330ea60c54af2de2d5650eed8783bd35b6fe42bd9618448fa",
+      "sources": [
+        {
+          "id": "slightly-idle",
+          "path": "modules/alien-earth/v12/assets/raster-v12/slightly-idle.png",
+          "sha256": "014d27796578ed5ca12da4f6bc29e311b28aba1cef1f6b1062a8ddb5a1ad85b0"
+        }
+      ],
+      "promptSha256": "1f0f8fd287dacea3bff7531329c78522913f593f89bd7a8192152ecbb628fdc2",
+      "usage": [
+        "terminal-signal:slightly",
+        "drill-signal:slightly"
+      ],
+      "capture": "slightly-signal.png"
+    },
+    {
+      "id": "clem-signal",
+      "label": "Clem · Signal gauche et droite · R17",
+      "frames": 4,
+      "room": "R17",
+      "archive": "AR-17",
+      "observedFrameOrder": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "path": "modules/alien-earth/v12/assets/raster-v12/clem-signal.png",
+      "bytes": 1778572,
+      "sha256": "4c258b1bacb67d343864b50fa9364d01ec3c20b248249ba81d1abc840e956665",
+      "sources": [
+        {
+          "id": "clem-idle",
+          "path": "modules/alien-earth/v12/assets/raster-v12/clem-idle.png",
+          "sha256": "ec2b32f29fa605bd3725f3f4acc285d7820c9b503a0a0475c911b8c414ceadd6"
+        }
+      ],
+      "promptSha256": "1f0f8fd287dacea3bff7531329c78522913f593f89bd7a8192152ecbb628fdc2",
+      "usage": [
+        "terminal-signal:clem",
+        "drill-signal:clem"
+      ],
+      "capture": "clem-signal.png"
+    },
+    {
+      "id": "teng-signal",
+      "label": "Teng · Signal gauche et droite · R18",
+      "frames": 4,
+      "room": "R18",
+      "archive": "AR-18",
+      "observedFrameOrder": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "path": "modules/alien-earth/v12/assets/raster-v12/teng-signal.png",
+      "bytes": 1661580,
+      "sha256": "c4e9e5c421f72260513761db5c11cb80db8b6e5e46fd9648ef58f43ce7b05b04",
+      "sources": [
+        {
+          "id": "teng-idle",
+          "path": "modules/alien-earth/v12/assets/raster-v12/teng-idle.png",
+          "sha256": "388e2ef0222e863adc3532f49699987366417855b30b35bc590674986be29203"
+        }
+      ],
+      "promptSha256": "1f0f8fd287dacea3bff7531329c78522913f593f89bd7a8192152ecbb628fdc2",
+      "usage": [
+        "terminal-signal:teng",
+        "drill-signal:teng"
+      ],
+      "capture": "teng-signal.png"
+    },
+    {
+      "id": "petrovich-signal",
+      "label": "Petrovich · Signal gauche et droite · R19",
+      "frames": 4,
+      "room": "R19",
+      "archive": "AR-19",
+      "observedFrameOrder": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "path": "modules/alien-earth/v12/assets/raster-v12/petrovich-signal.png",
+      "bytes": 1861270,
+      "sha256": "f1fb8b03f1899daeae4fcf257d94dce8529b5053884521b2d702f524376e3350",
+      "sources": [
+        {
+          "id": "petrovich-idle",
+          "path": "modules/alien-earth/v12/assets/raster-v12/petrovich-idle.png",
+          "sha256": "5efa2057d774c84507888906fe5d23bc760afadabddcc1cefbffb476fadc09a4"
+        }
+      ],
+      "promptSha256": "1f0f8fd287dacea3bff7531329c78522913f593f89bd7a8192152ecbb628fdc2",
+      "usage": [
+        "terminal-signal:petrovich",
+        "drill-signal:petrovich"
+      ],
+      "capture": "petrovich-signal.png"
+    },
+    {
+      "id": "morrow-signal",
+      "label": "Morrow · Signal gauche et droite · R20",
+      "frames": 4,
+      "room": "R20",
+      "archive": "AR-20",
+      "observedFrameOrder": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "path": "modules/alien-earth/v12/assets/raster-v12/morrow-signal.png",
+      "bytes": 1778137,
+      "sha256": "eab1d04e7b5321ba81e0f80aef717198c0451b921e0939237a686b0161da02a0",
+      "sources": [
+        {
+          "id": "morrow-idle",
+          "path": "modules/alien-earth/v12/assets/raster-v12/morrow-idle.png",
+          "sha256": "35ea3363c3f14dfeb2a18d2d7b79f2bf3c374e7688ff130472eeaa9f0ae007bc"
+        }
+      ],
+      "promptSha256": "1f0f8fd287dacea3bff7531329c78522913f593f89bd7a8192152ecbb628fdc2",
+      "usage": [
+        "terminal-signal:morrow",
+        "drill-signal:morrow"
+      ],
+      "capture": "morrow-signal.png"
+    },
+    {
+      "id": "yutani-signal",
+      "label": "Yutani · Signal gauche et droite · R31",
+      "frames": 4,
+      "room": "R31",
+      "archive": "AR-31",
+      "observedFrameOrder": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "path": "modules/alien-earth/v12/assets/raster-v12/yutani-signal.png",
+      "bytes": 1543043,
+      "sha256": "c9ebce906222dde70c3e43da8f1dab1270cadfdd0f75a8a21d4eb6a88745732d",
+      "sources": [
+        {
+          "id": "yutani-idle",
+          "path": "modules/alien-earth/v12/assets/raster-v12/yutani-idle.png",
+          "sha256": "81b43c0e88379da4038ffc4400407175e483c8c8f9dfe64b8f1be523d68a1abd"
+        }
+      ],
+      "promptSha256": "1f0f8fd287dacea3bff7531329c78522913f593f89bd7a8192152ecbb628fdc2",
+      "usage": [
+        "terminal-signal:yutani",
+        "drill-signal:yutani"
+      ],
+      "capture": "yutani-signal.png"
+    },
+    {
+      "id": "rashidi-signal",
+      "label": "Rashidi · Signal gauche et droite · R35",
+      "frames": 4,
+      "room": "R35",
+      "archive": "AR-35",
+      "observedFrameOrder": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "path": "modules/alien-earth/v12/assets/raster-v12/rashidi-signal.png",
+      "bytes": 1705673,
+      "sha256": "4d8a109d8d567c1209a928ee674cba0cdbf683e30b11a95cb8cc8901fcd63be9",
+      "sources": [
+        {
+          "id": "rashidi-idle",
+          "path": "modules/alien-earth/v12/assets/raster-v12/rashidi-idle.png",
+          "sha256": "740fded0df7889ccdc5188a3ccd9a2821efcbad5d42a75864fc9f00436f181fb"
+        }
+      ],
+      "promptSha256": "1f0f8fd287dacea3bff7531329c78522913f593f89bd7a8192152ecbb628fdc2",
+      "usage": [
+        "terminal-signal:rashidi",
+        "drill-signal:rashidi"
+      ],
+      "capture": "rashidi-signal.png"
+    },
+    {
+      "id": "tootles-signal",
+      "label": "Tootles · Signal gauche et droite · R57",
+      "frames": 4,
+      "room": "R57",
+      "archive": "AR-57",
+      "observedFrameOrder": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "path": "modules/alien-earth/v12/assets/raster-v12/tootles-signal.png",
+      "bytes": 1725010,
+      "sha256": "a5e5c4dcd65bf46b62b676b117bded46d7dd009b006767558a0a61dd01365f69",
+      "sources": [
+        {
+          "id": "tootles-idle",
+          "path": "modules/alien-earth/v12/assets/raster-v12/tootles-idle.png",
+          "sha256": "81e4ba7e5e01445aadbe02ef219df22890a5992f09b34049df801bd4a5871f64"
+        }
+      ],
+      "promptSha256": "1f0f8fd287dacea3bff7531329c78522913f593f89bd7a8192152ecbb628fdc2",
+      "usage": [
+        "terminal-signal:tootles",
+        "drill-signal:tootles"
+      ],
+      "capture": "tootles-signal.png"
+    },
+    {
+      "id": "rahim-signal",
+      "label": "Rahim · Signal gauche et droite · R59",
+      "frames": 4,
+      "room": "R59",
+      "archive": "AR-59",
+      "observedFrameOrder": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "path": "modules/alien-earth/v12/assets/raster-v12/rahim-signal.png",
+      "bytes": 1834438,
+      "sha256": "5d670253df630a9068c0f1eb07c6972136c8c089369f445be355a6b2398945a2",
+      "sources": [
+        {
+          "id": "rahim-idle",
+          "path": "modules/alien-earth/v12/assets/raster-v12/rahim-idle.png",
+          "sha256": "64f1255e5751438bce8faefdd73db3e5b273d01b9093aec922b6d0e5303c1ced"
+        }
+      ],
+      "promptSha256": "1f0f8fd287dacea3bff7531329c78522913f593f89bd7a8192152ecbb628fdc2",
+      "usage": [
+        "terminal-signal:rahim",
+        "drill-signal:rahim"
+      ],
+      "capture": "rahim-signal.png"
+    },
+    {
+      "id": "chibuzo-signal",
+      "label": "Chibuzo · Signal gauche et droite · R60",
+      "frames": 4,
+      "room": "R60",
+      "archive": "AR-60",
+      "observedFrameOrder": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "path": "modules/alien-earth/v12/assets/raster-v12/chibuzo-signal.png",
+      "bytes": 1757315,
+      "sha256": "fc14e1bcd7edd71ebe9a2baf8d41a9bbf774813b1d3f66409b3a13c8bd9740f6",
+      "sources": [
+        {
+          "id": "chibuzo-idle",
+          "path": "modules/alien-earth/v12/assets/raster-v12/chibuzo-idle.png",
+          "sha256": "22e39e311a8c4f9bf15416d529ec0aa11887871e4f5b00e8c44ad12c8930fe47"
+        }
+      ],
+      "promptSha256": "1f0f8fd287dacea3bff7531329c78522913f593f89bd7a8192152ecbb628fdc2",
+      "usage": [
+        "terminal-signal:chibuzo",
+        "drill-signal:chibuzo"
+      ],
+      "capture": "chibuzo-signal.png"
+    },
+    {
+      "id": "sullivan-signal",
+      "label": "Sullivan · Signal gauche et droite · R61",
+      "frames": 4,
+      "room": "R61",
+      "archive": "AR-61",
+      "observedFrameOrder": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "path": "modules/alien-earth/v12/assets/raster-v12/sullivan-signal.png",
+      "bytes": 1705489,
+      "sha256": "4337cc70ec66aead1d5e1b1c08399367af31c8cda6b401e2bc50d20689f60383",
+      "sources": [
+        {
+          "id": "sullivan-idle",
+          "path": "modules/alien-earth/v12/assets/raster-v12/sullivan-idle.png",
+          "sha256": "3086842476288b615328ef06071d94b1f51f28a0eb8b7041dee79446c14066a3"
+        }
+      ],
+      "promptSha256": "1f0f8fd287dacea3bff7531329c78522913f593f89bd7a8192152ecbb628fdc2",
+      "usage": [
+        "terminal-signal:sullivan",
+        "drill-signal:sullivan"
+      ],
+      "capture": "sullivan-signal.png"
+    },
+    {
+      "id": "zaveri-signal",
+      "label": "Dr. Zaveri · Signal gauche et droite · R63",
+      "frames": 4,
+      "room": "R63",
+      "archive": "AR-63",
+      "observedFrameOrder": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "path": "modules/alien-earth/v12/assets/raster-v12/zaveri-signal.png",
+      "bytes": 1750937,
+      "sha256": "dacdbf0eaa359b765f4dfe5d130835bdcbad98462f1f8b6f0d326704a8dcbfaf",
+      "sources": [
+        {
+          "id": "zaveri-idle",
+          "path": "modules/alien-earth/v12/assets/raster-v12/zaveri-idle.png",
+          "sha256": "5724bd90e1287b3b122f3cc0b1fbd873e553d3c3a9cab60b9c4fc24118002536"
+        }
+      ],
+      "promptSha256": "1f0f8fd287dacea3bff7531329c78522913f593f89bd7a8192152ecbb628fdc2",
+      "usage": [
+        "terminal-signal:zaveri",
+        "drill-signal:zaveri"
+      ],
+      "capture": "zaveri-signal.png"
+    },
+    {
+      "id": "shmuel-signal",
+      "label": "Shmuel · Signal gauche et droite · R64",
+      "frames": 4,
+      "room": "R64",
+      "archive": "AR-64",
+      "observedFrameOrder": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "path": "modules/alien-earth/v12/assets/raster-v12/shmuel-signal.png",
+      "bytes": 1747171,
+      "sha256": "52f39a8a81ce138c372c8c2a2de65deb5a3d6d820cedee24caf10c376e34b244",
+      "sources": [
+        {
+          "id": "shmuel-idle",
+          "path": "modules/alien-earth/v12/assets/raster-v12/shmuel-idle.png",
+          "sha256": "63abaa9e5091c844e3f9964f0aa5abbeaa390a68cbb0da222fa21450c5f81cb6"
+        }
+      ],
+      "promptSha256": "1f0f8fd287dacea3bff7531329c78522913f593f89bd7a8192152ecbb628fdc2",
+      "usage": [
+        "terminal-signal:shmuel",
+        "drill-signal:shmuel"
+      ],
+      "capture": "shmuel-signal.png"
+    },
+    {
+      "id": "malachite-signal",
+      "label": "Malachite · Signal gauche et droite · R65",
+      "frames": 4,
+      "room": "R65",
+      "archive": "AR-65",
+      "observedFrameOrder": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "path": "modules/alien-earth/v12/assets/raster-v12/malachite-signal.png",
+      "bytes": 1790330,
+      "sha256": "532ee63522b3229248741e89142df67dc0f3094ac5e7895d1641540d268b848e",
+      "sources": [
+        {
+          "id": "malachite-idle",
+          "path": "modules/alien-earth/v12/assets/raster-v12/malachite-idle.png",
+          "sha256": "e8eead391ce1962ee694d4ef06ca2165b640ac471c861baca3badc3a496795ce"
+        }
+      ],
+      "promptSha256": "1f0f8fd287dacea3bff7531329c78522913f593f89bd7a8192152ecbb628fdc2",
+      "usage": [
+        "terminal-signal:malachite",
+        "drill-signal:malachite"
+      ],
+      "capture": "malachite-signal.png"
+    },
+    {
+      "id": "atom-signal",
+      "label": "Atom Eins · Signal gauche et droite · R68",
+      "frames": 4,
+      "room": "R68",
+      "archive": "AR-68",
+      "observedFrameOrder": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "path": "modules/alien-earth/v12/assets/raster-v12/atom-signal.png",
+      "bytes": 1621625,
+      "sha256": "e04f57ba4a2de72826cf646f6ff9ddfb59e60be70ef75ec722342b9811a9c129",
+      "sources": [
+        {
+          "id": "atom-idle",
+          "path": "modules/alien-earth/v12/assets/raster-v12/atom-idle.png",
+          "sha256": "094d8c6bde2b12cf0f57ff925c439dc9b0083bfe35bf8239dea319a5317d4de8"
+        }
+      ],
+      "promptSha256": "1f0f8fd287dacea3bff7531329c78522913f593f89bd7a8192152ecbb628fdc2",
+      "usage": [
+        "terminal-signal:atom",
+        "drill-signal:atom"
+      ],
+      "capture": "atom-signal.png"
+    }
+  ],
+  "art": {
+    "method": "Vingt planches ImageGen issues de vingt silhouettes du dépôt. Chaque PNG RGBA conserve ses octets d’origine et les deux profils dessinés.",
+    "promptSource": "generation-ledger.json, champ prompt de chaque identifiant, empreinte en UTF-8.",
+    "poses": 80,
+    "humanSheets": 34,
+    "humanPoses": 136,
+    "animatedHumanCostumes": 25,
+    "humanCostumes": 26,
+    "creatureSheetsUnchanged": 18,
+    "creaturePosesUnchanged": 72
+  },
+  "integration": {
+    "field": "Les associations de EARTH_FIELD_RECORDS_V12 rattachent les silhouettes aux bornes actives du monde. Le portrait pointe vers le terminal tant que son archive reste disponible. La collecte affiche la fiche de lecture fixe. Aucun acteur ajouté à une salle.",
+    "guide": "Lieux, silhouettes & références → Silhouettes → Exercice de signaux silencieux",
+    "session": "earth.signal-drill.19 dans sessionStorage. Ordre et réponses restent dans le même onglet. Le score est recalculé.",
+    "files": [
+      {
+        "path": "modules/alien-earth/v12/src/alien-earth-records-pass12.js",
+        "bytes": 3852,
+        "sha256": "fcdaa74fa672e1b5568ee59eaf5a4f983630271e898f4ae426980b518fcb0da7"
+      },
+      {
+        "path": "modules/alien-earth/v12/src/alien-earth-renderer.js",
+        "bytes": 32413,
+        "sha256": "a892573948a031ad8eec5b8c22711b7f9ce7c336a6f0bccf535a14a6e6ef4688"
+      },
+      {
+        "path": "modules/alien-earth/v12/src/alien-earth-raster-v12.js",
+        "bytes": 48161,
+        "sha256": "3d1c9a1a8d43538e00e75dd955e35cb49b82b9d0dea136a13a1e1a3d9dac23ef"
+      },
+      {
+        "path": "modules/alien-earth/v12/src/alien-earth-signals-pass19.js",
+        "bytes": 7038,
+        "sha256": "6ba478f230e708d22ea8cfdde3077f096771b30b3c4f5cdd1b244f215252b99e"
+      },
+      {
+        "path": "modules/alien-earth/v12/src/alien-earth-ui.js",
+        "bytes": 109590,
+        "sha256": "79fa123576f0518f9246f3a2489234d21e678744fe3f2585e8079ae52fad6b9f"
+      },
+      {
+        "path": "modules/alien-earth/v12/tests/signals-pass19.test.mjs",
+        "bytes": 6120,
+        "sha256": "cf5e680292d6e304c91b77d89e9edc6aa960d6e26e618e8fa50dcd00b332e780"
+      },
+      {
+        "path": "modules/alien-earth/v12/tests/raster-v12.test.mjs",
+        "bytes": 63840,
+        "sha256": "12737d8bcf9de3f69e8a76de6925ca11277e5a5a1eb9d03fecf865232dd8cbb5"
+      },
+      {
+        "path": "scripts/qa-earth-signals-pass19-20261214.py",
+        "bytes": 7845,
+        "sha256": "d2db01fbddb3817ffb675fe02618d4e57d9151d42dc8e88f626098a46a64cbb5"
+      }
+    ]
+  },
+  "verification": {
+    "moduleTests": {
+      "command": "node --test --test-concurrency=1 modules/alien-earth/v12/tests/*.test.mjs",
+      "passed": 1321,
+      "failed": 0,
+      "skipped": 0
+    },
+    "assetChecks": {
+      "pngSha256AndHeader": 172,
+      "rgba8": 100,
+      "rgb8": 72,
+      "distinct": 172,
+      "sourceSpritesCheckedAtBaseline": 20,
+      "identicalToGeneratedOutput": 20,
+      "previousAssetsUnchanged": 152
+    },
+    "chromium": {
+      "version": "154.0.8037.57",
+      "script": "scripts/qa-earth-signals-pass19-20261214.py",
+      "scope": "Module source servi en HTTP local. Le pilote charge chaque salle et place le joueur à 32 unités de chaque côté de la borne. Le temps de simulation avance normalement pendant la mesure des poses. Une pause permet la capture. La touche E collecte le document.",
+      "terminals": 20,
+      "archiveReads": 20,
+      "approaches": 40,
+      "distinctFrames": 80,
+      "errors": [],
+      "reducedMotion": true,
+      "deliberateFailure": {
+        "asset": "kirsh-signal.png",
+        "fallback": "kirsh-idle",
+        "archiveRead": true,
+        "drillFallback": "flèche"
+      },
+      "drill": {
+        "width": 390,
+        "lang": "en",
+        "qaHook": false,
+        "scope": "Exercice tactile et clavier en mode mouvements réduits. Deux passages, dont le dernier après ajustement du libellé du score.",
+        "cards": 40,
+        "touchAnswers": 20,
+        "keyAnswers": 20,
+        "score": 39,
+        "deliberateMistakes": 1,
+        "reloadedAfter": 2,
+        "replay": true,
+        "errors": []
+      },
+      "screenshots": [
+        {
+          "file": "kirsh-signal.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "286a0281bee55a0d0d57192f29b0d4477acbfa678b37de8a45fd73375f6d063d"
+        },
+        {
+          "file": "siberian-signal.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "d1f03f8079401f5212b1ffe3b394f96d6c173d6854aee1c23bc1737f2c4ef391"
+        },
+        {
+          "file": "curly-signal.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "931434ce6a7f233e1e12510c9921aa69f9155feee5173c881bc460fcf210a9a0"
+        },
+        {
+          "file": "nibs-signal.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "ae17d6d5d04e82c7477460c216832b440c2ea7b99f58ea6243e8adb59798109a"
+        },
+        {
+          "file": "smee-signal.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "fefb365280fc8761be3bdea9cc5cc7fe79d4385e6a6dbeb3810c0a574f8fd1fc"
+        },
+        {
+          "file": "slightly-signal.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "47550ad79228e3788c3bd89ce3c844f39233e3f13902ab2ad7f1b5c25d090da5"
+        },
+        {
+          "file": "clem-signal.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "e08d93b6db88d5c95273fda6efbd2d9c719c1b794472277798c6ef9dc7e19224"
+        },
+        {
+          "file": "teng-signal.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "9407929a0f2e95c4b38fa72236e408f85aa1f95f39e619f61353a28b82f64bef"
+        },
+        {
+          "file": "petrovich-signal.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "3fb1c482139d37a25f95a6f92eb3afbbb79abf0f8e670a74a5c5f7bb69490f36"
+        },
+        {
+          "file": "morrow-signal.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "4bbf494c2f73010b2b66b5f470982726491f69c1feb925f8273dfa83f7c460d9"
+        },
+        {
+          "file": "yutani-signal.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "f8f48ae29be1ce15288e8adee3a31789bd23bc1030bee0597cfb047223d81401"
+        },
+        {
+          "file": "rashidi-signal.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "ea0d297391bebf08b91e6d05f47832daa01c6bf7ddb4f27a27cd50f713ac6724"
+        },
+        {
+          "file": "tootles-signal.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "b40329f7979c5548e13d966fd4de467ba64a98743f1df589d9d65f88d7482d41"
+        },
+        {
+          "file": "rahim-signal.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "16305709c86ade75c2e018af3df02a9e8a30a5380cb660c00db0f0431028eafa"
+        },
+        {
+          "file": "chibuzo-signal.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "5a5d27b03f059c83f049b557fdd5547c11a6208a265d2b9582a2a2dcff541ffa"
+        },
+        {
+          "file": "sullivan-signal.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "8fcdf6adb32a9ed1cc57953492969042d41cd313b8e8574181209c4a324d8ae5"
+        },
+        {
+          "file": "zaveri-signal.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "2ec4781299fb60ca633444ed5dea6f0b07e91b93d25bafba650d4f4902f9b300"
+        },
+        {
+          "file": "shmuel-signal.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "6f9e3005af9d3e6b7d041b2299e7d605d3099a67db182a1a04c5a327be1ca0a9"
+        },
+        {
+          "file": "malachite-signal.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "a7cf1e9582749ea7e73edc7aea2e3685f7fe9b2c8d57818309d6b99e577a2eca"
+        },
+        {
+          "file": "atom-signal.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "497d4af6d03faf7b7fa957f8f3281b9fddaf576d0ddd1efee0fa7d0e5b70016c"
+        },
+        {
+          "file": "touch-en.png",
+          "width": 390,
+          "height": 800,
+          "sha256": "02c515982e524f86dba2c8015e5718c0997910d4900a22ac9f490ed624b0e8cf"
+        }
+      ]
+    }
+  },
+  "remaining": [
+    "La tenue de Joe reste sans cycle PNG. Une seule tenue dispose d’un pas jouable en images.",
+    "Les vingt portraits animés indiquent une borne. Ils n’établissent aucune présence physique du personnage dans la pièce.",
+    "Gestes intermédiaires, rythme, visages, raccords des tenues et inscriptions restent interprétés. La fidélité 1:1 reste ouverte.",
+    "Les contrôles portent sur les vingt salles déclarées et l’exercice. La campagne continue reste à parcourir."
+  ]
+}

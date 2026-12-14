@@ -1,9 +1,10 @@
+import { EARTH_SIGNAL_KEY_V19, startEarthSignalsV19, readEarthSignalV19, answerEarthSignalV19, earthSignalFrameV19 } from './alien-earth-signals-pass19.js';
 import { EARTH_SPEAKERS_V18, earthGestureStudiesV18, earthSpeakerV18, earthGestureFrameV18 } from './alien-earth-gestures-pass18.js';
 import { earthStrideStudiesV17 } from './alien-earth-strides-pass17.js';
 import { earthMotionStudiesV14 } from './alien-earth-cycles-pass14.js';
 import { getEarthFieldRecordV12, drawEarthRecordPortraitV12, EARTH_ORGANISM_PLATES_V12 } from './alien-earth-records-pass12.js';
 import { earthLanguageV12, installEarthVoiceV12, earthFieldReportV12 } from './alien-earth-english-v12.js';
-import { getEarthRasterPreviewPoseV12, drawEarthRasterPlateV12, drawEarthMotionPlateV14, EARTH_ATLAS_IDS_V15, earthAtlasRoomV15, drawEarthAtlasV15 } from './alien-earth-raster-v12.js';
+import { drawEarthSignalV19, getEarthRasterPreviewPoseV12, drawEarthRasterPlateV12, drawEarthMotionPlateV14, EARTH_ATLAS_IDS_V15, earthAtlasRoomV15, drawEarthAtlasV15 } from './alien-earth-raster-v12.js';
 import { drawReferenceHumanV11, drawReferenceWeaponV11 } from './alien-earth-reference-art-v11.js';
 import { sectorReportV8, makeFieldReportV8 } from './alien-earth-investigations-v8.js';
 import { EARTH_DATA } from './alien-earth-data.js';
@@ -412,6 +413,9 @@ function keyAction(code,repeat=false){
 document.addEventListener('keydown',event=>{
  if(modal){
   if(event.code==='Escape'){event.preventDefault();close();}
+  if(modal==='signals'&&['ArrowLeft','ArrowRight'].includes(event.code)){
+   event.preventDefault();if(!event.repeat)respondToSignalV19(event.code==='ArrowRight'?1:-1);return;
+  }
   if(event.code==='Tab'){
    const focusables=[...$('panel').querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled])')];const first=focusables[0],end=focusables.at(-1);
    if(event.shiftKey&&document.activeElement===first){event.preventDefault();end?.focus();}else if(!event.shiftKey&&document.activeElement===end){event.preventDefault();first?.focus();}
@@ -435,6 +439,13 @@ document.addEventListener('click',event=>{
  }
  if(a==='host'){returnHostV12();return;}
  if(a==='hostForce'){returnHostV12(true);return;}
+ if(a==='signals'){showSignalsV19();return;}
+ if(a==='signalAnswer'){respondToSignalV19(Number(b.dataset.side));return;}
+ if(a==='signalRestart'&&modal==='signals'&&readEarthSignalV19(drillV19).complete){
+  drillV19=startEarthSignalsV19();
+  try{sessionStorage.setItem(EARTH_SIGNAL_KEY_V19,JSON.stringify(drillV19));}catch{}
+  showSignalsV19();return;
+ }
  if(a==='fidelity'){showFidelity(b.dataset.tab||'places');return;}
  if(a==='switchGear'){close();engine.cycleWeapon();handleEvents();return;}
  if(a==='foam'){close();engine.fireFoam();handleEvents();return;}
@@ -522,6 +533,7 @@ function frame(now){
  }
  renderer.draw(engine,dt);
  if(modal==='dialog')paintSpeakerV18(now);
+ if(modal==='signals')paintSignalsV19(now);
  hudClock+=dt;if(hudClock>.15){updateHud();hudClock=0;}
  requestAnimationFrame(frame);
 }
@@ -700,12 +712,79 @@ function showSecurity(id=null,local=false){
  open('security',header(authorized?'COMMANDE LOCALE · ACTION EXPOSÉE':'REGISTRE DE TERRAIN · 4','Les yeux du complexe')+`<p class="lede">Deux secondes sous le regard du capteur peuvent déclencher six secondes d’alarme. Le son attire les créatures déjà présentes ; aucune n’apparaît à cause du dispositif.</p><div class="security-grid">${cards}</div><div class="security-notice"><h3>Le départ Surveillance est partagé</h3><p>Travail : caméras et sentinelles hors tension. Observation ou Discrétion : les deux sont alimentées. Les portes, turbines et objectifs restent indépendants.</p><p>F au pied : aveugler pendant six secondes avec le coût normal du dégagement. Trois impacts d’arme détruisent le détecteur. Seule une commande locale permet de le consigner sans tirer.</p></div>${events.length?`<h3>Derniers événements</h3><div class="security-history">${events.slice(0,12).map(e=>`<p><time>${Math.floor(e.time/60)}:${String(Math.floor(e.time%60)).padStart(2,'0')}</time> ${e.id} · ${labels[e.kind]} · ${esc(ROOM_BY_ID[e.room].title)}</p>`).join('')}</div>`:''}<p class="fine">Équipements originaux de cette adaptation. Ce registre ne commande rien à distance. Les pièces hors écran ne sont pas simulées ; le menu suspend l’horloge.</p><div class="actions"><button class="primary" data-act="close">Revenir</button></div>`,'security-panel');
 }
 
+// A short recognition drill using the same sheets as the archive displays.
+// The tab can resume a drill. No score is persisted in a campaign profile.
+let drillV19=null,signalStartV19=0;
+function showSignalsV19(feedback=''){
+ const en=displayLanguageV12==='en';
+ if(!drillV19){
+  let prior=null;
+  try{prior=JSON.parse(sessionStorage.getItem(EARTH_SIGNAL_KEY_V19));}catch{}
+  drillV19=startEarthSignalsV19(prior);
+ }
+ const state=readEarthSignalV19(drillV19);
+ const role=state.sheet?.replace(/-signal$/,'');
+ const person=EARTH_DATA.referenceCast.find(p=>p.id===role);
+ const name=person?.name;
+ const bar='<progress style="width:100%" value="'+state.done+'" max="'+state.size+'"></progress>';
+ const result='<p role="status" id="signalResult">'+(feedback?esc(feedback)+' · ':'')+(en?'Score':'Réussites')+' '+state.score+' / '+state.done+'</p>';
+ const again=en?'Play again':'Rejouer';
+ const buttons=state.complete?`<button data-act="signalRestart" class="primary">${again}</button>`:
+  `<button data-act="signalAnswer" data-side="-1" disabled>← ${en?'Left':'Gauche'}</button>
+   <button data-act="signalAnswer" data-side="1" disabled>${en?'Right':'Droite'} →</button>`;
+ const exercise=state.complete?'':`
+  <p>${en?'Follow the pointing hand. Use the arrow keys or tap a direction.':'Suivez la main. Utilisez les flèches ou touchez une direction.'}</p>
+  <canvas id="signalView" width="520" height="400" role="img" aria-label="${esc(name)}" style="display:block;width:min(100%,370px);height:auto;margin:auto;background:#102a2f"></canvas>
+  <p id="signalCaption" style="text-align:center">${esc(name)}</p>`;
+ open('signals',header((en?'Silent signals':'Signaux silencieux')+' · '+state.done+' / '+state.size,
+  state.complete?(en?'Drill complete':'Exercice terminé'):(en?'Which way?':'De quel côté ?'))+
+  bar+exercise+`<div class="actions" style="justify-content:center">${buttons}</div>`+
+  result+`<div class="actions"><button data-act="fidelity" data-tab="cast">${en?'Back to portraits':'Retour aux silhouettes'}</button></div>`);
+ signalStartV19=performance.now();paintSignalsV19(signalStartV19);
+}
+
+function paintSignalsV19(now){
+ const canvas=$('signalView');
+ if(!canvas||modal!=='signals')return;
+ const state=readEarthSignalV19(drillV19);
+ const frame=earthSignalFrameV19(state.side,Math.max(0,now-signalStartV19)/1000,reduced);
+ if(canvas.dataset.frame===String(frame))return;
+ const c=canvas.getContext('2d');
+ c.clearRect(0,0,520,400);
+ const role=state.sheet.slice(0,-7);
+ const status=drawEarthSignalV19(c,role,frame,260,374,345,'drill');
+ if(status==='loading')return;
+ const en=displayLanguageV12==='en';
+ const side=state.side===1?(en?'right':'droite'):(en?'left':'gauche');
+ if(status!=='ready'){
+  // Preserve a readable question if either portrait texture is unavailable.
+  c.fillStyle='#dece94';c.font='150px sans-serif';c.textAlign='center';
+  c.fillText(state.side===1?'→':'←',260,232);
+  $('signalCaption').textContent=en?'Portrait unavailable · follow the arrow':'Portrait indisponible · suivez la flèche';
+ }
+ canvas.dataset.frame=String(frame);
+ canvas.dataset.source=status==='ready'?'sheet':'arrow';
+ canvas.setAttribute('aria-label',$('signalCaption').textContent+' · '+side);
+ if(frame%2||status!=='ready'){
+  for(const button of $('panel').querySelectorAll('[data-act="signalAnswer"]'))button.disabled=false;
+ }
+}
+function respondToSignalV19(side){
+ if(modal!=='signals'||!$('signalView')||!$('panel').querySelector('[data-act="signalAnswer"]:enabled'))return;
+ const correct=answerEarthSignalV19(drillV19,side);if(correct===null)return;
+ const en=displayLanguageV12==='en';
+ let feedback=correct?(en?'Correct':'Bien vu'):side===1?(en?'It was left':'C’était à gauche'):(en?'It was right':'C’était à droite');
+ try{sessionStorage.setItem(EARTH_SIGNAL_KEY_V19,JSON.stringify(drillV19));}
+ catch{feedback+=en?' · This page only':' · Cette page uniquement';}
+ showSignalsV19(feedback);
+}
+
 /** Source registry: not a completion badge. Photographic identities are represented by stylized game silhouettes. */
 function showFidelity(tab='places'){
  const data=EARTH_DATA.fidelity;
  const tabs=[['places','Lieux & raccords'],['cast','Silhouettes'],['gear','Armes & équipements'],['limits','Ce qui manque']];
  let body='';
- if(tab==='cast')body=`<div class="reference-cast">${EARTH_DATA.referenceCast.map(p=>`<article><canvas width="230" height="230" data-portrait="${p.id}" aria-label="Silhouette stylisée de ${esc(p.name)}"></canvas><h3>${esc(p.name)}</h3><p>${esc(getEarthRasterPreviewPoseV12(p.id)?.referenceNote||p.note)}</p><small>${esc(p.status)}${getEarthRasterPreviewPoseV12(p.id)?'<br>'+esc(getEarthRasterPreviewPoseV12(p.id).referenceLabel||'Tenue de sauvetage · aperçu'):''}</small></article>`).join('')}</div><p>Vingt-cinq silhouettes de référence, pas vingt-cinq personnages jouables ni vingt-cinq PNJ ajoutés à la campagne. Les visages restent stylisés ; plusieurs variantes de tenue manquent.</p>`;
+ if(tab==='cast')body=`<div class="actions"><button class="primary" data-act="signals">${displayLanguageV12==='en'?'Practise silent signals':'Exercice de signaux silencieux'}</button></div><div class="reference-cast">${EARTH_DATA.referenceCast.map(p=>`<article><canvas width="230" height="230" data-portrait="${p.id}" aria-label="Silhouette stylisée de ${esc(p.name)}"></canvas><h3>${esc(p.name)}</h3><p>${esc(getEarthRasterPreviewPoseV12(p.id)?.referenceNote||p.note)}</p><small>${esc(p.status)}${getEarthRasterPreviewPoseV12(p.id)?'<br>'+esc(getEarthRasterPreviewPoseV12(p.id).referenceLabel||'Tenue de sauvetage · aperçu'):''}</small></article>`).join('')}</div><p>Vingt-cinq silhouettes de référence, pas vingt-cinq personnages jouables ni vingt-cinq PNJ ajoutés à la campagne. Les visages restent stylisés ; plusieurs variantes de tenue manquent.</p>`;
  else if(tab==='gear')body=`<div class="reference-gear-active"><b>Dotation actuelle : ${esc(engine.weaponCaption)}</b><div class="actions"><button data-act="switchGear">6 · Changer de dotation acquise</button><button data-act="foam">7 · Mousse sur cible immobilisée</button></div><p>Joe : MCS-X / Maxim 9 avec 6. KSG-AL : prise facultative à l’armurerie du Maginot. Massicot : observation dans la salle commune, puis lame au chapitre de sauvetage. Les effets et quantités sont des règles originales.</p></div><div class="reference-equipment">${data.equipment.map(p=>`<article><h3>${esc(p.name)}</h3><b>${esc(p.status)}</b><p>${esc(p.note)}</p>${['mcsx','maxim9','wy-pistol','ksg-al','kriss'].includes(p.id)?`<canvas width="350" height="85" data-weapon="${p.id}" aria-label="Silhouette de l’équipement"></canvas>`:''}</article>`).join('')}</div>`;
  else if(tab==='limits')body=`<div class="reference-warning"><h3>Objectif : se rapprocher du 1:1. Statut actuel : adaptation partielle.</h3><p>${esc(data.locationScope)} ${esc(data.layout)}</p></div>${data.missing.map(t=>`<p class="reference-missing">À compléter — ${esc(t)}</p>`).join('')}<h3>Sources consultées</h3>${data.sources.map(s=>`<article class="reference-source"><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a><p>${esc(s.scope)}</p></article>`).join('')}`;
  else body=`<p>${esc(data.layout)} Les lieux référencés ne rendent pas leurs plans officiels. Les annexes imaginées sont identifiées.</p><div class="reference-places">${EARTH_DATA.chapters.map(c=>`<section><h3>${esc(c.subtitle)}</h3>${EARTH_DATA.rooms.filter(r=>r.chapter===c.id).map(r=>`<article><b>${esc(r.title)}</b><small>${esc(r.fidelity.status)}</small><p>${r.portals.filter(d=>d.kind==='door').map(d=>`↔ ${esc(ROOM_BY_ID[d.to].title)} <em>(${esc(d.anchor.kind)})</em>`).join('<br>')}</p><button data-act="track" data-room="${r.id}" ${!started||c.id!==engine.chapter.id?'disabled':''}>Suivre dans le secteur</button></article>`).join('')}</section>`).join('')}</div>`;

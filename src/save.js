@@ -1,3 +1,4 @@
+import { emptyPoolsPass19, normalizePoolsPass19 } from './nacre-pools-pass19.js';
 import { emptyWatchPass18, normalizeWatchPass18 } from './nacre-lighthouse-pass18.js';
 import { emptyWrecksPass17, normalizeWrecksPass17 } from './nacre-wrecks-pass17.js';
 import { emptyDepthsPass16, normalizeDepthsPass16 } from './nacre-depths-pass16.js';
@@ -413,6 +414,7 @@ export function createDefaultSave(profile = 1) {
     nacreDepthsPass16: emptyDepthsPass16(),
     nacreWrecksPass17: emptyWrecksPass17(),
     nacreWatchPass18: emptyWatchPass18(),
+    nacrePoolsPass19: emptyPoolsPass19(),
     crewQuestsV188: createCrewQuestsV188(),
     asphodeleHubV188: createAsphodeleHubV188(),
     alphaBravoDoctrine: createAlphaBravoDoctrineV69(),
@@ -2591,6 +2593,7 @@ export function migrateSave(input, profile = 1) {
   migrated.nacreDepthsPass16 = normalizeDepthsPass16(migrated, source.nacreDepthsPass16);
   migrated.nacreWrecksPass17 = normalizeWrecksPass17(migrated, source.nacreWrecksPass17);
   migrated.nacreWatchPass18 = normalizeWatchPass18(source.nacreWatchPass18);
+  migrated.nacrePoolsPass19 = normalizePoolsPass19(source.nacrePoolsPass19);
   migrated.frontsPass13 = normalizeFrontsPass13(migrated, source.frontsPass13);
   migrated.updatedAt = Date.now();
   const previousVersion = typeof source.release === 'string' ? source.release : typeof source.version === 'string' ? source.version : null;

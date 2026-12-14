@@ -1,6 +1,47 @@
 # Alien: Earth — bible de contenu et suivi V12
 
-## État courant — PASS18 du 14 décembre 2026
+## État courant — PASS19 du 14 décembre 2026
+
+### Les portraits signalent la borne
+
+En approchant d’une borne d’archives non consultée, regardez la main du portrait. La silhouette désigne le terminal pour distinguer sa position de celle du joueur. Passez de l’autre côté pour voir le second profil, puis appuyez sur **E** pour recueillir le document. Le portrait fixe reste visible à la relecture. Avec la réduction des mouvements, il remplace aussi l’animation de la borne.
+
+### Exercice de signaux silencieux
+
+Ouvrez **Lieux, silhouettes & références → Silhouettes → Exercice de signaux silencieux**. Suivez le doigt en appuyant sur la flèche correspondante ou sur la touche tactile gauche ou droite. Les quarante cartes défilent dans un ordre aléatoire. Vous voyez la correction et le score après chaque réponse. Le même onglet conserve votre place au rechargement. Le score reste indépendant de la sauvegarde de campagne.
+
+### Périmètre des dessins
+
+Le jeu contient **172 PNG**. Aux 14 planches des personnages physiques s’ajoutent **20 planches de portraits**. Chaque tenue dispose de deux poses par profil, au repos puis bras levé. Ce lot ajoute 80 poses. Avec les 56 poses précédentes, les 34 planches humaines en réunissent 136.
+
+Cinq tenues ont des mouvements sur les personnages physiques et vingt autres dans les portraits. Sur les 26 tenues du registre, seule celle de Joe reste sans animation PNG. Le décompte des 25 tenues illustrées en mouvement ne vaut pas une couverture de toutes leurs actions. Les vingt bornes reprennent les associations déjà présentes dans [le registre des archives](../../../modules/alien-earth/v12/src/alien-earth-records-pass12.js). Ces liens indiquent un rapprochement éditorial avec le texte. Ils ne prouvent ni la présence physique de la personne ni son rôle d’auteur du document.
+
+| Salle | Archive | Modèle du jeu | Planche originale |
+| --- | --- | --- | --- |
+| R02 | AR-02 | [Kirsh](../../../modules/alien-earth/v12/assets/raster-v12/kirsh-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/kirsh-signal.png) |
+| R06 | AR-06 | [Siberian](../../../modules/alien-earth/v12/assets/raster-v12/siberian-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/siberian-signal.png) |
+| R09 | AR-09 | [Curly](../../../modules/alien-earth/v12/assets/raster-v12/curly-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/curly-signal.png) |
+| R10 | AR-10 | [Nibs](../../../modules/alien-earth/v12/assets/raster-v12/nibs-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/nibs-signal.png) |
+| R11 | AR-11 | [Smee](../../../modules/alien-earth/v12/assets/raster-v12/smee-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/smee-signal.png) |
+| R12 | AR-12 | [Slightly](../../../modules/alien-earth/v12/assets/raster-v12/slightly-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/slightly-signal.png) |
+| R17 | AR-17 | [Clem](../../../modules/alien-earth/v12/assets/raster-v12/clem-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/clem-signal.png) |
+| R18 | AR-18 | [Teng](../../../modules/alien-earth/v12/assets/raster-v12/teng-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/teng-signal.png) |
+| R19 | AR-19 | [Petrovich](../../../modules/alien-earth/v12/assets/raster-v12/petrovich-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/petrovich-signal.png) |
+| R20 | AR-20 | [Morrow](../../../modules/alien-earth/v12/assets/raster-v12/morrow-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/morrow-signal.png) |
+| R31 | AR-31 | [Yutani](../../../modules/alien-earth/v12/assets/raster-v12/yutani-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/yutani-signal.png) |
+| R35 | AR-35 | [Rashidi](../../../modules/alien-earth/v12/assets/raster-v12/rashidi-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/rashidi-signal.png) |
+| R57 | AR-57 | [Tootles](../../../modules/alien-earth/v12/assets/raster-v12/tootles-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/tootles-signal.png) |
+| R59 | AR-59 | [Rahim](../../../modules/alien-earth/v12/assets/raster-v12/rahim-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/rahim-signal.png) |
+| R60 | AR-60 | [Chibuzo](../../../modules/alien-earth/v12/assets/raster-v12/chibuzo-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/chibuzo-signal.png) |
+| R61 | AR-61 | [Sullivan](../../../modules/alien-earth/v12/assets/raster-v12/sullivan-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/sullivan-signal.png) |
+| R63 | AR-63 | [Dr. Zaveri](../../../modules/alien-earth/v12/assets/raster-v12/zaveri-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/zaveri-signal.png) |
+| R64 | AR-64 | [Shmuel](../../../modules/alien-earth/v12/assets/raster-v12/shmuel-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/shmuel-signal.png) |
+| R65 | AR-65 | [Malachite](../../../modules/alien-earth/v12/assets/raster-v12/malachite-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/malachite-signal.png) |
+| R68 | AR-68 | [Atom Eins](../../../modules/alien-earth/v12/assets/raster-v12/atom-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/atom-signal.png) |
+
+Le [relevé PASS19](PASS19_20261214.json) détaille les contrôles des deux côtés, l’acquisition de chaque archive, la reprise et les cas de planche absente. Les proportions, insignes, gestes et raccords de profil restent interprétés. La fidélité 1:1 n’est pas certifiée.
+
+## Historique — PASS18 du 14 décembre 2026
 
 Dix nouvelles planches ajoutent **40 poses**. Le jeu contient désormais **152 PNG**, dont 14 planches de mouvement humain et 18 de créatures. Cinq tenues sur 26 disposent d’au moins une animation en images.
 
@@ -304,7 +345,7 @@ Les signatures PNG, dimensions, alpha et empreintes des 34 ressources sont contr
 | Wendy — tenue de sauvetage | Monde et catalogue | Tenue grise au repos, à la marche, à la course et en position accroupie, les mains libres en C03. Le passage bas de R51 impose cette dernière posture. |
 | Kirsh — tenue grise | Catalogue | Catalogue et sélecteur idle sain sans arme. Aucune tâche talk ne fait apparaître ce sprite comme PNJ dans la campagne actuelle. |
 | Curly — tenue de sauvetage | Catalogue | Catalogue C03/index 2, idle mains libres. La tâche talk existante est en R21/C06 : ce costume C03 ne la remplace pas. |
-| Curly — tenue marine de Neverland | Monde, dialogue et dossiers | Salut en R21, tâche AE-21 du chapitre 6. La tenue de sauvetage reste au catalogue. |
+| Curly — tenue marine de Neverland | Monde, dialogue et dossiers | Salut en R21, tâche AE-21 du chapitre 6. La tenue de sauvetage apparaît sur le terminal de R09 et dans l’exercice. |
 | Nibs — tenue de sauvetage | Catalogue | Catalogue C03/index 2, idle mains libres. Aucun PNJ talk ou survivant Nibs présent dans les données actuelles. |
 | Zoo — applique allumée à deux bandes | Aperçu de référence | Référence visuelle et aperçu de validation. Le sélecteur alimenté est prêt, mais R18 reste intrinsèquement hors tension. |
 | Zoo — applique éteinte à deux bandes | Monde | État réellement utilisé sur R18-wall0, R18-wall2 et R18-wall4, sans modifier alimentation ni collisions. |
@@ -614,7 +655,7 @@ Les six matériaux ci-dessus ont un effet de bruit dans le jeu. Ils ne constitue
 ## 10. Manquants prioritaires et critères de clôture
 
 1. Vérifier une référence individuelle de Sullivan. Sa silhouette provisoire complète le registre des 25 rôles.
-2. Compléter les transitions, déplacements et actions des cinq tenues animées. Les 21 autres tenues attendent leurs premiers cycles PNG. Pour les silhouettes réservées au catalogue, identifier une action et un costume réellement présents en jeu avant tout raccord supplémentaire.
+2. Compléter les transitions, déplacements et actions des cinq tenues animées sur le terrain. Les vingt portraits disposent de signes directionnels. Les mouvements des personnages physiques dans ces tenues et le premier cycle de Joe restent à documenter.
 3. Compléter les transitions et angles manquants des huit profils de créatures. Les 72 poses du lecteur manuel et leurs limites figurent dans `inventory.json`.
 4. Compléter les armes et accessoires des treize lignes de référence, puis les variantes des 49 types de props ; garder les outils inventés séparés de l’équipement attesté.
 5. Documenter véhicules, vaisseau, terrains et extérieurs avant génération ; ne pas remplacer les inconnues par un modèle générique présenté comme canon.

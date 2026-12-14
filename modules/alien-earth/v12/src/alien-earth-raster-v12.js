@@ -1,3 +1,4 @@
+import { EARTH_SIGNAL_SHEETS_V19 } from './alien-earth-signals-pass19.js';
 import { EARTH_GESTURE_SHEETS_V18, selectEarthGestureV18 } from './alien-earth-gestures-pass18.js';
 import { EARTH_STRIDE_SHEETS_V17, selectEarthStrideV17 } from './alien-earth-strides-pass17.js';
 import { EARTH_CYCLE_SHEETS_V14, selectEarthCycleV14 } from './alien-earth-cycles-pass14.js';
@@ -39,6 +40,7 @@ export const EARTH_RASTER_ASSETS_V12=Object.freeze({
   ...EARTH_CYCLE_SHEETS_V13,
   ...EARTH_CYCLE_SHEETS_V14,
   ...EARTH_STRIDE_SHEETS_V17,
+  ...EARTH_SIGNAL_SHEETS_V19,
   ...EARTH_GESTURE_SHEETS_V18,
   'facehugger-left':Object.freeze({id:'facehugger-left',path:'assets/raster-v12/facehugger-left.png',width:1983,height:793,bounds:Object.freeze([20,201,1945,523]),source:Object.freeze([12,193,1961,539]),pivot:Object.freeze([798,724]),kind:'creature',exact:false}),
   'fly-left':Object.freeze({id:'fly-left',path:'assets/raster-v12/fly-left.png',width:1774,height:887,bounds:Object.freeze([178,10,1460,871]),source:Object.freeze([170,2,1476,885]),pivot:Object.freeze([908.0,881]),kind:'creature',exact:false}),
@@ -282,6 +284,17 @@ export function selectEarthRasterWeaponV12(id){return id==='mcsx'?'mcsx':null;}
 export function drawEarthRasterWeaponV12(c,x,y,id){
   const asset=selectEarthRasterWeaponV12(id);if(!asset)return false;
   return drawEarthRasterImageV12(c,asset,{x,y,maxWidth:79,maxHeight:40},'weapon:'+id);
+}
+
+// Signals are instructional portraits. No character pose is changed.
+export function drawEarthSignalV19(c,role,frame,x,y,height,surface){
+  const id=role+'-signal';
+  if(!Object.hasOwn(EARTH_SIGNAL_SHEETS_V19,id)||!['terminal','drill'].includes(surface)||
+     !Number.isInteger(frame)||frame<0||frame>3||!Number.isFinite(height)||height<=0)return 'error';
+  const state=requestEarthRasterV12(id).status;
+  if(state!=='ready')return state;
+  const usage=surface+'-signal:'+role;
+  return drawEarthRasterImageV12(c,id,{x,y,frame,scale:height/122},usage)?'ready':'error';
 }
 
 // Field guide and archive images have their own presentation. A plate never

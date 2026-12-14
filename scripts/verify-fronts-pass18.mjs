@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { reviewedPostPasse12Tail20261205 } from './audit-dlc-avp-2004-20261125.mjs';
+import { stripPostPasse12Links20261205 } from './post-passe12-recovery-20261205.mjs';
 import { createDefaultSave, migrateSave, SaveSystem } from '../src/save.js';
 import { queensLockReasonV188, QUEENS_NACRE_WORLD_ID_V188 as world, receiveQueensCallV188,
   acceptQueensCallV188, applyQueensOperationResultV188 } from '../src/side-campaign-queens-v188.js';
@@ -189,8 +191,11 @@ test('PASS18 old slots, quota failure in the pass and at the pier, retry and pro
 
 test('PASS18 original art, source hashes and three playable scenes share the released M-19 assignment', () => {
   const read = path => readFileSync(new URL('../'+path,import.meta.url));
-  const receipt = JSON.parse(read('docs/development/FRONTS_PASS18_20261214.json'));
-  const hash = path => createHash('sha256').update(read(path)).digest('hex');
+  const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+  const hash = path => digest(read(path));
+  const source = read('docs/development/FRONTS_PASS18_20261214.json');
+  assert.equal(digest(source), '928a98a8372ee3a4eecedcbb7e32e9b8f3572b41ba22df5b662025d70de549cc');
+  const receipt = JSON.parse(source);
   assert.equal(receipt.world,world);
   assert.deepEqual(receipt.tracks['M-19'].sceneIds,['nacre-lighthouse','nacre-channel','nacre-pier']);
   assert.deepEqual(receipt.scenes.map(s=>[s.id,s.score,s.track]),
@@ -201,7 +206,14 @@ test('PASS18 original art, source hashes and three playable scenes share the rel
   assert.equal(receipt.browser.status,'passed');
   assert.deepEqual(receipt.browser.errors,[]);
   assert.deepEqual(receipt.browser.httpErrors,[]);
-  for (const [path,value] of Object.entries(receipt.sha256)) assert.equal(hash(path),value,path);
+  // Keep the released receipt immutable even when shared save and UI files evolve.
+  for (const [path, original] of Object.entries(receipt.sha256)) {
+    const bytes = read(path);
+    const current = reviewedPostPasse12Tail20261205(path, original);
+    assert.equal(digest(bytes), current, path);
+    const recovered = current === original ? bytes : stripPostPasse12Links20261205(path, bytes, original);
+    assert.equal(digest(recovered), original, path);
+  }
   for (const im of receipt.images) {
     const png=read(im.path);
     assert.equal(png.toString('hex',0,8),'89504e470d0a1a0a');

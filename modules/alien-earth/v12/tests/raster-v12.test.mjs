@@ -523,7 +523,7 @@ test('Zaveri remains the R63 field console speaker and the three catalogue refer
   state.completed=EARTH_DATA.chapters.slice(0,4).flatMap(chapter=>chapter.goals);state.player.x=1400;state.player.z=125;
   const engine=new EarthEngine(state),trace=canvasTrace(),renderer=rendererFor(trace),props=[];
   const original=renderer.prop.bind(renderer);renderer.prop=(prop,host)=>{props.push(prop);return original(prop,host);};
-  const before=JSON.stringify(engine.state);renderer.draw(engine,0);
+  const before=JSON.stringify(engine.state);renderer.reduced=true;renderer.draw(engine,0);
   assert.equal(engine.room.task.kind,'field');assert.equal(engine.room.task.speaker,'Zaveri');
   assert.ok(props.some(prop=>prop.type==='console'&&prop.x===engine.room.task.x-48&&prop.w===96&&prop.h===85));
   // The uncollected archive is nearby. Its monitor may use one portrait,
@@ -531,10 +531,16 @@ test('Zaveri remains the R63 field console speaker and the three catalogue refer
   const portraits=()=>trace.images().map(call=>call.args[0].id).filter(id=>['yutani-idle','zaveri-idle','rahim-idle'].includes(id));
   assert.deepEqual(portraits(),['zaveri-idle']);
   assert.equal(diagnostic('zaveri-idle').lastDraw.usage,'terminal:zaveri-idle');
+  const signals=()=>trace.images().map(call=>call.args[0].id).filter(id=>id.endsWith('-signal'));
+  assert.deepEqual(signals(),[]);
+  renderer.reduced=false;renderer.draw(engine,0);
+  assert.deepEqual(signals(),['zaveri-signal']);
+  assert.equal(diagnostic('zaveri-signal').lastDraw.usage,'terminal-signal:zaveri');
   assert.equal(JSON.stringify(engine.state),before);
   assert.equal(engine.interact().id,'AR-63');
   renderer.draw(engine,0);
   assert.deepEqual(portraits(),['zaveri-idle']);
+  assert.deepEqual(signals(),['zaveri-signal']);
   for(const role of ['yutani','zaveri','rahim'])
     assert.equal(EARTH_DATA.rooms.filter(room=>room.task?.kind==='talk'&&EARTH_DATA.speakerRoles[room.task.speaker]===role).length,0);
   assert.equal(trace.depth(),0);

@@ -2793,6 +2793,406 @@
       "height": 1536,
       "sourcePixelsModifiedAfterGeneration": false,
       "path": "modules/alien-earth/v12/assets/raster-v12/boy-gesture-right.png"
+    },
+    {
+      "id": "kirsh-signal",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Turn this supplied project sprite into a transparent illustrated game sprite sheet for a silent directional signal. The same adult in ALL FOUR poses, exactly matching this source: facial features, hairstyle, clothing, fit, body type, shoes and palette. PAINTED game realism. Exactly FOUR full body drawings in a clean 2x2 grid on a tall 2:3 transparent canvas. First ROW: BOTH drawings face LEFT in profile, nose and feet pointing to the LEFT edge. Bottom ROW: BOTH drawings face RIGHT in profile, nose and feet pointing to the RIGHT edge. Each row shows a rest pose on the left and a directional gesture on the right. Upper LEFT quadrant: standing facing LEFT with both arms down. Upper RIGHT quadrant: standing facing LEFT with one arm raised and extended straight pointing LEFT with index finger. Lower LEFT quadrant: standing facing RIGHT with both arms down. Lower RIGHT quadrant: standing facing RIGHT with one arm raised and extended straight pointing RIGHT with index finger. The pointing gesture is emphatic and unambiguous. Other hand relaxed. Feet firmly planted at the same level, same upright posture and scale throughout. Each figure fits fully INSIDE its quadrant with margin, including fingertips and shoes. A transparent gap across the center in both directions. NO props, lettering, floor, shadows, lines, lighting halo or background. Clear RGBA. No overlap.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Portrait du terminal AR-02 en R02 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "refs": [
+        "earth-pass19-kirsh-idle"
+      ],
+      "referenceRole": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique.",
+      "sha256": "55c21fb62ab9901a7302a597bde3e7d29761cafcd0927b3674e86d13b5347fb3",
+      "bytes": 1716499,
+      "width": 1024,
+      "height": 1536,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/kirsh-signal.png"
+    },
+    {
+      "id": "siberian-signal",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Turn this supplied project sprite into a transparent illustrated game sprite sheet for a silent directional signal. The same adult in ALL FOUR poses, exactly matching this source: facial features, hairstyle, clothing, fit, body type, shoes and palette. PAINTED game realism. Exactly FOUR full body drawings in a clean 2x2 grid on a tall 2:3 transparent canvas. First ROW: BOTH drawings face LEFT in profile, nose and feet pointing to the LEFT edge. Bottom ROW: BOTH drawings face RIGHT in profile, nose and feet pointing to the RIGHT edge. Each row shows a rest pose on the left and a directional gesture on the right. Upper LEFT quadrant: standing facing LEFT with both arms down. Upper RIGHT quadrant: standing facing LEFT with one arm raised and extended straight pointing LEFT with index finger. Lower LEFT quadrant: standing facing RIGHT with both arms down. Lower RIGHT quadrant: standing facing RIGHT with one arm raised and extended straight pointing RIGHT with index finger. The pointing gesture is emphatic and unambiguous. Other hand relaxed. Feet firmly planted at the same level, same upright posture and scale throughout. Each figure fits fully INSIDE its quadrant with margin, including fingertips and shoes. A transparent gap across the center in both directions. NO props, lettering, floor, shadows, lines, lighting halo or background. Clear RGBA. No overlap.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Portrait du terminal AR-06 en R06 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "refs": [
+        "earth-pass19-siberian-idle"
+      ],
+      "referenceRole": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique.",
+      "sha256": "1049defa1149bce8f92fc20de782429c1e43e9591cc2b409d9255a60f78545de",
+      "bytes": 1877181,
+      "width": 1024,
+      "height": 1536,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/siberian-signal.png"
+    },
+    {
+      "id": "curly-signal",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Turn this supplied project sprite into a transparent illustrated game sprite sheet for a silent directional signal. The same adult in ALL FOUR poses, exactly matching this source: facial features, hairstyle, clothing, fit, body type, shoes and palette. PAINTED game realism. Exactly FOUR full body drawings in a clean 2x2 grid on a tall 2:3 transparent canvas. First ROW: BOTH drawings face LEFT in profile, nose and feet pointing to the LEFT edge. Bottom ROW: BOTH drawings face RIGHT in profile, nose and feet pointing to the RIGHT edge. Each row shows a rest pose on the left and a directional gesture on the right. Upper LEFT quadrant: standing facing LEFT with both arms down. Upper RIGHT quadrant: standing facing LEFT with one arm raised and extended straight pointing LEFT with index finger. Lower LEFT quadrant: standing facing RIGHT with both arms down. Lower RIGHT quadrant: standing facing RIGHT with one arm raised and extended straight pointing RIGHT with index finger. The pointing gesture is emphatic and unambiguous. Other hand relaxed. Feet firmly planted at the same level, same upright posture and scale throughout. Each figure fits fully INSIDE its quadrant with margin, including fingertips and shoes. A transparent gap across the center in both directions. NO props, lettering, floor, shadows, lines, lighting halo or background. Clear RGBA. No overlap.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Portrait du terminal AR-09 en R09 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "refs": [
+        "earth-pass19-curly-idle"
+      ],
+      "referenceRole": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique.",
+      "sha256": "3b502573193b0791286c9eff4211f8993c7d789243ec8fb6065017e4bd9c4803",
+      "bytes": 1752673,
+      "width": 1024,
+      "height": 1536,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/curly-signal.png"
+    },
+    {
+      "id": "nibs-signal",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Turn this supplied project sprite into a transparent illustrated game sprite sheet for a silent directional signal. The same adult in ALL FOUR poses, exactly matching this source: facial features, hairstyle, clothing, fit, body type, shoes and palette. PAINTED game realism. Exactly FOUR full body drawings in a clean 2x2 grid on a tall 2:3 transparent canvas. First ROW: BOTH drawings face LEFT in profile, nose and feet pointing to the LEFT edge. Bottom ROW: BOTH drawings face RIGHT in profile, nose and feet pointing to the RIGHT edge. Each row shows a rest pose on the left and a directional gesture on the right. Upper LEFT quadrant: standing facing LEFT with both arms down. Upper RIGHT quadrant: standing facing LEFT with one arm raised and extended straight pointing LEFT with index finger. Lower LEFT quadrant: standing facing RIGHT with both arms down. Lower RIGHT quadrant: standing facing RIGHT with one arm raised and extended straight pointing RIGHT with index finger. The pointing gesture is emphatic and unambiguous. Other hand relaxed. Feet firmly planted at the same level, same upright posture and scale throughout. Each figure fits fully INSIDE its quadrant with margin, including fingertips and shoes. A transparent gap across the center in both directions. NO props, lettering, floor, shadows, lines, lighting halo or background. Clear RGBA. No overlap.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Portrait du terminal AR-10 en R10 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "refs": [
+        "earth-pass19-nibs-idle"
+      ],
+      "referenceRole": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique.",
+      "sha256": "f3817cda9b655c596d88bf91cf02ec48796968e08c13419600fe33c7e91b84f0",
+      "bytes": 1770526,
+      "width": 1024,
+      "height": 1536,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/nibs-signal.png"
+    },
+    {
+      "id": "smee-signal",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Turn this supplied project sprite into a transparent illustrated game sprite sheet for a silent directional signal. The same adult in ALL FOUR poses, exactly matching this source: facial features, hairstyle, clothing, fit, body type, shoes and palette. PAINTED game realism. Exactly FOUR full body drawings in a clean 2x2 grid on a tall 2:3 transparent canvas. First ROW: BOTH drawings face LEFT in profile, nose and feet pointing to the LEFT edge. Bottom ROW: BOTH drawings face RIGHT in profile, nose and feet pointing to the RIGHT edge. Each row shows a rest pose on the left and a directional gesture on the right. Upper LEFT quadrant: standing facing LEFT with both arms down. Upper RIGHT quadrant: standing facing LEFT with one arm raised and extended straight pointing LEFT with index finger. Lower LEFT quadrant: standing facing RIGHT with both arms down. Lower RIGHT quadrant: standing facing RIGHT with one arm raised and extended straight pointing RIGHT with index finger. The pointing gesture is emphatic and unambiguous. Other hand relaxed. Feet firmly planted at the same level, same upright posture and scale throughout. Each figure fits fully INSIDE its quadrant with margin, including fingertips and shoes. A transparent gap across the center in both directions. NO props, lettering, floor, shadows, lines, lighting halo or background. Clear RGBA. No overlap.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Portrait du terminal AR-11 en R11 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "refs": [
+        "earth-pass19-smee-idle"
+      ],
+      "referenceRole": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique.",
+      "sha256": "1f73e182bc1b4decbfd296a7683b9f67d2e574ef4f3cd9d0d221d26df1adf1a9",
+      "bytes": 1758755,
+      "width": 1024,
+      "height": 1536,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/smee-signal.png"
+    },
+    {
+      "id": "slightly-signal",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Turn this supplied project sprite into a transparent illustrated game sprite sheet for a silent directional signal. The same adult in ALL FOUR poses, exactly matching this source: facial features, hairstyle, clothing, fit, body type, shoes and palette. PAINTED game realism. Exactly FOUR full body drawings in a clean 2x2 grid on a tall 2:3 transparent canvas. First ROW: BOTH drawings face LEFT in profile, nose and feet pointing to the LEFT edge. Bottom ROW: BOTH drawings face RIGHT in profile, nose and feet pointing to the RIGHT edge. Each row shows a rest pose on the left and a directional gesture on the right. Upper LEFT quadrant: standing facing LEFT with both arms down. Upper RIGHT quadrant: standing facing LEFT with one arm raised and extended straight pointing LEFT with index finger. Lower LEFT quadrant: standing facing RIGHT with both arms down. Lower RIGHT quadrant: standing facing RIGHT with one arm raised and extended straight pointing RIGHT with index finger. The pointing gesture is emphatic and unambiguous. Other hand relaxed. Feet firmly planted at the same level, same upright posture and scale throughout. Each figure fits fully INSIDE its quadrant with margin, including fingertips and shoes. A transparent gap across the center in both directions. NO props, lettering, floor, shadows, lines, lighting halo or background. Clear RGBA. No overlap.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Portrait du terminal AR-12 en R12 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "refs": [
+        "earth-pass19-slightly-idle"
+      ],
+      "referenceRole": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique.",
+      "sha256": "d4ee7069df9cb61330ea60c54af2de2d5650eed8783bd35b6fe42bd9618448fa",
+      "bytes": 1757867,
+      "width": 1024,
+      "height": 1536,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/slightly-signal.png"
+    },
+    {
+      "id": "clem-signal",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Turn this supplied project sprite into a transparent illustrated game sprite sheet for a silent directional signal. The same adult in ALL FOUR poses, exactly matching this source: facial features, hairstyle, clothing, fit, body type, shoes and palette. PAINTED game realism. Exactly FOUR full body drawings in a clean 2x2 grid on a tall 2:3 transparent canvas. First ROW: BOTH drawings face LEFT in profile, nose and feet pointing to the LEFT edge. Bottom ROW: BOTH drawings face RIGHT in profile, nose and feet pointing to the RIGHT edge. Each row shows a rest pose on the left and a directional gesture on the right. Upper LEFT quadrant: standing facing LEFT with both arms down. Upper RIGHT quadrant: standing facing LEFT with one arm raised and extended straight pointing LEFT with index finger. Lower LEFT quadrant: standing facing RIGHT with both arms down. Lower RIGHT quadrant: standing facing RIGHT with one arm raised and extended straight pointing RIGHT with index finger. The pointing gesture is emphatic and unambiguous. Other hand relaxed. Feet firmly planted at the same level, same upright posture and scale throughout. Each figure fits fully INSIDE its quadrant with margin, including fingertips and shoes. A transparent gap across the center in both directions. NO props, lettering, floor, shadows, lines, lighting halo or background. Clear RGBA. No overlap.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Portrait du terminal AR-17 en R17 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "refs": [
+        "earth-pass19-clem-idle"
+      ],
+      "referenceRole": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique.",
+      "sha256": "4c258b1bacb67d343864b50fa9364d01ec3c20b248249ba81d1abc840e956665",
+      "bytes": 1778572,
+      "width": 1024,
+      "height": 1536,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/clem-signal.png"
+    },
+    {
+      "id": "teng-signal",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Turn this supplied project sprite into a transparent illustrated game sprite sheet for a silent directional signal. The same adult in ALL FOUR poses, exactly matching this source: facial features, hairstyle, clothing, fit, body type, shoes and palette. PAINTED game realism. Exactly FOUR full body drawings in a clean 2x2 grid on a tall 2:3 transparent canvas. First ROW: BOTH drawings face LEFT in profile, nose and feet pointing to the LEFT edge. Bottom ROW: BOTH drawings face RIGHT in profile, nose and feet pointing to the RIGHT edge. Each row shows a rest pose on the left and a directional gesture on the right. Upper LEFT quadrant: standing facing LEFT with both arms down. Upper RIGHT quadrant: standing facing LEFT with one arm raised and extended straight pointing LEFT with index finger. Lower LEFT quadrant: standing facing RIGHT with both arms down. Lower RIGHT quadrant: standing facing RIGHT with one arm raised and extended straight pointing RIGHT with index finger. The pointing gesture is emphatic and unambiguous. Other hand relaxed. Feet firmly planted at the same level, same upright posture and scale throughout. Each figure fits fully INSIDE its quadrant with margin, including fingertips and shoes. A transparent gap across the center in both directions. NO props, lettering, floor, shadows, lines, lighting halo or background. Clear RGBA. No overlap.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Portrait du terminal AR-18 en R18 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "refs": [
+        "earth-pass19-teng-idle"
+      ],
+      "referenceRole": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique.",
+      "sha256": "c4e9e5c421f72260513761db5c11cb80db8b6e5e46fd9648ef58f43ce7b05b04",
+      "bytes": 1661580,
+      "width": 1024,
+      "height": 1536,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/teng-signal.png"
+    },
+    {
+      "id": "petrovich-signal",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Turn this supplied project sprite into a transparent illustrated game sprite sheet for a silent directional signal. The same adult in ALL FOUR poses, exactly matching this source: facial features, hairstyle, clothing, fit, body type, shoes and palette. PAINTED game realism. Exactly FOUR full body drawings in a clean 2x2 grid on a tall 2:3 transparent canvas. First ROW: BOTH drawings face LEFT in profile, nose and feet pointing to the LEFT edge. Bottom ROW: BOTH drawings face RIGHT in profile, nose and feet pointing to the RIGHT edge. Each row shows a rest pose on the left and a directional gesture on the right. Upper LEFT quadrant: standing facing LEFT with both arms down. Upper RIGHT quadrant: standing facing LEFT with one arm raised and extended straight pointing LEFT with index finger. Lower LEFT quadrant: standing facing RIGHT with both arms down. Lower RIGHT quadrant: standing facing RIGHT with one arm raised and extended straight pointing RIGHT with index finger. The pointing gesture is emphatic and unambiguous. Other hand relaxed. Feet firmly planted at the same level, same upright posture and scale throughout. Each figure fits fully INSIDE its quadrant with margin, including fingertips and shoes. A transparent gap across the center in both directions. NO props, lettering, floor, shadows, lines, lighting halo or background. Clear RGBA. No overlap.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Portrait du terminal AR-19 en R19 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "refs": [
+        "earth-pass19-petrovich-idle"
+      ],
+      "referenceRole": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique.",
+      "sha256": "f1fb8b03f1899daeae4fcf257d94dce8529b5053884521b2d702f524376e3350",
+      "bytes": 1861270,
+      "width": 1024,
+      "height": 1536,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/petrovich-signal.png"
+    },
+    {
+      "id": "morrow-signal",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Turn this supplied project sprite into a transparent illustrated game sprite sheet for a silent directional signal. The same adult in ALL FOUR poses, exactly matching this source: facial features, hairstyle, clothing, fit, body type, shoes and palette. PAINTED game realism. Exactly FOUR full body drawings in a clean 2x2 grid on a tall 2:3 transparent canvas. First ROW: BOTH drawings face LEFT in profile, nose and feet pointing to the LEFT edge. Bottom ROW: BOTH drawings face RIGHT in profile, nose and feet pointing to the RIGHT edge. Each row shows a rest pose on the left and a directional gesture on the right. Upper LEFT quadrant: standing facing LEFT with both arms down. Upper RIGHT quadrant: standing facing LEFT with one arm raised and extended straight pointing LEFT with index finger. Lower LEFT quadrant: standing facing RIGHT with both arms down. Lower RIGHT quadrant: standing facing RIGHT with one arm raised and extended straight pointing RIGHT with index finger. The pointing gesture is emphatic and unambiguous. Other hand relaxed. Feet firmly planted at the same level, same upright posture and scale throughout. Each figure fits fully INSIDE its quadrant with margin, including fingertips and shoes. A transparent gap across the center in both directions. NO props, lettering, floor, shadows, lines, lighting halo or background. Clear RGBA. No overlap.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Portrait du terminal AR-20 en R20 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "refs": [
+        "earth-pass19-morrow-idle"
+      ],
+      "referenceRole": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique.",
+      "sha256": "eab1d04e7b5321ba81e0f80aef717198c0451b921e0939237a686b0161da02a0",
+      "bytes": 1778137,
+      "width": 1024,
+      "height": 1536,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/morrow-signal.png"
+    },
+    {
+      "id": "yutani-signal",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Turn this supplied project sprite into a transparent illustrated game sprite sheet for a silent directional signal. The same adult in ALL FOUR poses, exactly matching this source: facial features, hairstyle, clothing, fit, body type, shoes and palette. PAINTED game realism. Exactly FOUR full body drawings in a clean 2x2 grid on a tall 2:3 transparent canvas. First ROW: BOTH drawings face LEFT in profile, nose and feet pointing to the LEFT edge. Bottom ROW: BOTH drawings face RIGHT in profile, nose and feet pointing to the RIGHT edge. Each row shows a rest pose on the left and a directional gesture on the right. Upper LEFT quadrant: standing facing LEFT with both arms down. Upper RIGHT quadrant: standing facing LEFT with one arm raised and extended straight pointing LEFT with index finger. Lower LEFT quadrant: standing facing RIGHT with both arms down. Lower RIGHT quadrant: standing facing RIGHT with one arm raised and extended straight pointing RIGHT with index finger. The pointing gesture is emphatic and unambiguous. Other hand relaxed. Feet firmly planted at the same level, same upright posture and scale throughout. Each figure fits fully INSIDE its quadrant with margin, including fingertips and shoes. A transparent gap across the center in both directions. NO props, lettering, floor, shadows, lines, lighting halo or background. Clear RGBA. No overlap.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Portrait du terminal AR-31 en R31 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "refs": [
+        "earth-pass19-yutani-idle"
+      ],
+      "referenceRole": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique.",
+      "sha256": "c9ebce906222dde70c3e43da8f1dab1270cadfdd0f75a8a21d4eb6a88745732d",
+      "bytes": 1543043,
+      "width": 1024,
+      "height": 1536,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/yutani-signal.png"
+    },
+    {
+      "id": "rashidi-signal",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Turn this supplied project sprite into a transparent illustrated game sprite sheet for a silent directional signal. The same adult in ALL FOUR poses, exactly matching this source: facial features, hairstyle, clothing, fit, body type, shoes and palette. PAINTED game realism. Exactly FOUR full body drawings in a clean 2x2 grid on a tall 2:3 transparent canvas. First ROW: BOTH drawings face LEFT in profile, nose and feet pointing to the LEFT edge. Bottom ROW: BOTH drawings face RIGHT in profile, nose and feet pointing to the RIGHT edge. Each row shows a rest pose on the left and a directional gesture on the right. Upper LEFT quadrant: standing facing LEFT with both arms down. Upper RIGHT quadrant: standing facing LEFT with one arm raised and extended straight pointing LEFT with index finger. Lower LEFT quadrant: standing facing RIGHT with both arms down. Lower RIGHT quadrant: standing facing RIGHT with one arm raised and extended straight pointing RIGHT with index finger. The pointing gesture is emphatic and unambiguous. Other hand relaxed. Feet firmly planted at the same level, same upright posture and scale throughout. Each figure fits fully INSIDE its quadrant with margin, including fingertips and shoes. A transparent gap across the center in both directions. NO props, lettering, floor, shadows, lines, lighting halo or background. Clear RGBA. No overlap.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Portrait du terminal AR-35 en R35 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "refs": [
+        "earth-pass19-rashidi-idle"
+      ],
+      "referenceRole": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique.",
+      "sha256": "4d8a109d8d567c1209a928ee674cba0cdbf683e30b11a95cb8cc8901fcd63be9",
+      "bytes": 1705673,
+      "width": 1024,
+      "height": 1536,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/rashidi-signal.png"
+    },
+    {
+      "id": "tootles-signal",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Turn this supplied project sprite into a transparent illustrated game sprite sheet for a silent directional signal. The same adult in ALL FOUR poses, exactly matching this source: facial features, hairstyle, clothing, fit, body type, shoes and palette. PAINTED game realism. Exactly FOUR full body drawings in a clean 2x2 grid on a tall 2:3 transparent canvas. First ROW: BOTH drawings face LEFT in profile, nose and feet pointing to the LEFT edge. Bottom ROW: BOTH drawings face RIGHT in profile, nose and feet pointing to the RIGHT edge. Each row shows a rest pose on the left and a directional gesture on the right. Upper LEFT quadrant: standing facing LEFT with both arms down. Upper RIGHT quadrant: standing facing LEFT with one arm raised and extended straight pointing LEFT with index finger. Lower LEFT quadrant: standing facing RIGHT with both arms down. Lower RIGHT quadrant: standing facing RIGHT with one arm raised and extended straight pointing RIGHT with index finger. The pointing gesture is emphatic and unambiguous. Other hand relaxed. Feet firmly planted at the same level, same upright posture and scale throughout. Each figure fits fully INSIDE its quadrant with margin, including fingertips and shoes. A transparent gap across the center in both directions. NO props, lettering, floor, shadows, lines, lighting halo or background. Clear RGBA. No overlap.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Portrait du terminal AR-57 en R57 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "refs": [
+        "earth-pass19-tootles-idle"
+      ],
+      "referenceRole": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique.",
+      "sha256": "a5e5c4dcd65bf46b62b676b117bded46d7dd009b006767558a0a61dd01365f69",
+      "bytes": 1725010,
+      "width": 1024,
+      "height": 1536,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/tootles-signal.png"
+    },
+    {
+      "id": "rahim-signal",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Turn this supplied project sprite into a transparent illustrated game sprite sheet for a silent directional signal. The same adult in ALL FOUR poses, exactly matching this source: facial features, hairstyle, clothing, fit, body type, shoes and palette. PAINTED game realism. Exactly FOUR full body drawings in a clean 2x2 grid on a tall 2:3 transparent canvas. First ROW: BOTH drawings face LEFT in profile, nose and feet pointing to the LEFT edge. Bottom ROW: BOTH drawings face RIGHT in profile, nose and feet pointing to the RIGHT edge. Each row shows a rest pose on the left and a directional gesture on the right. Upper LEFT quadrant: standing facing LEFT with both arms down. Upper RIGHT quadrant: standing facing LEFT with one arm raised and extended straight pointing LEFT with index finger. Lower LEFT quadrant: standing facing RIGHT with both arms down. Lower RIGHT quadrant: standing facing RIGHT with one arm raised and extended straight pointing RIGHT with index finger. The pointing gesture is emphatic and unambiguous. Other hand relaxed. Feet firmly planted at the same level, same upright posture and scale throughout. Each figure fits fully INSIDE its quadrant with margin, including fingertips and shoes. A transparent gap across the center in both directions. NO props, lettering, floor, shadows, lines, lighting halo or background. Clear RGBA. No overlap.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Portrait du terminal AR-59 en R59 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "refs": [
+        "earth-pass19-rahim-idle"
+      ],
+      "referenceRole": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique.",
+      "sha256": "5d670253df630a9068c0f1eb07c6972136c8c089369f445be355a6b2398945a2",
+      "bytes": 1834438,
+      "width": 1024,
+      "height": 1536,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/rahim-signal.png"
+    },
+    {
+      "id": "chibuzo-signal",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Turn this supplied project sprite into a transparent illustrated game sprite sheet for a silent directional signal. The same adult in ALL FOUR poses, exactly matching this source: facial features, hairstyle, clothing, fit, body type, shoes and palette. PAINTED game realism. Exactly FOUR full body drawings in a clean 2x2 grid on a tall 2:3 transparent canvas. First ROW: BOTH drawings face LEFT in profile, nose and feet pointing to the LEFT edge. Bottom ROW: BOTH drawings face RIGHT in profile, nose and feet pointing to the RIGHT edge. Each row shows a rest pose on the left and a directional gesture on the right. Upper LEFT quadrant: standing facing LEFT with both arms down. Upper RIGHT quadrant: standing facing LEFT with one arm raised and extended straight pointing LEFT with index finger. Lower LEFT quadrant: standing facing RIGHT with both arms down. Lower RIGHT quadrant: standing facing RIGHT with one arm raised and extended straight pointing RIGHT with index finger. The pointing gesture is emphatic and unambiguous. Other hand relaxed. Feet firmly planted at the same level, same upright posture and scale throughout. Each figure fits fully INSIDE its quadrant with margin, including fingertips and shoes. A transparent gap across the center in both directions. NO props, lettering, floor, shadows, lines, lighting halo or background. Clear RGBA. No overlap.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Portrait du terminal AR-60 en R60 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "refs": [
+        "earth-pass19-chibuzo-idle"
+      ],
+      "referenceRole": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique.",
+      "sha256": "fc14e1bcd7edd71ebe9a2baf8d41a9bbf774813b1d3f66409b3a13c8bd9740f6",
+      "bytes": 1757315,
+      "width": 1024,
+      "height": 1536,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/chibuzo-signal.png"
+    },
+    {
+      "id": "sullivan-signal",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Turn this supplied project sprite into a transparent illustrated game sprite sheet for a silent directional signal. The same adult in ALL FOUR poses, exactly matching this source: facial features, hairstyle, clothing, fit, body type, shoes and palette. PAINTED game realism. Exactly FOUR full body drawings in a clean 2x2 grid on a tall 2:3 transparent canvas. First ROW: BOTH drawings face LEFT in profile, nose and feet pointing to the LEFT edge. Bottom ROW: BOTH drawings face RIGHT in profile, nose and feet pointing to the RIGHT edge. Each row shows a rest pose on the left and a directional gesture on the right. Upper LEFT quadrant: standing facing LEFT with both arms down. Upper RIGHT quadrant: standing facing LEFT with one arm raised and extended straight pointing LEFT with index finger. Lower LEFT quadrant: standing facing RIGHT with both arms down. Lower RIGHT quadrant: standing facing RIGHT with one arm raised and extended straight pointing RIGHT with index finger. The pointing gesture is emphatic and unambiguous. Other hand relaxed. Feet firmly planted at the same level, same upright posture and scale throughout. Each figure fits fully INSIDE its quadrant with margin, including fingertips and shoes. A transparent gap across the center in both directions. NO props, lettering, floor, shadows, lines, lighting halo or background. Clear RGBA. No overlap.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Portrait du terminal AR-61 en R61 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "refs": [
+        "earth-pass19-sullivan-idle"
+      ],
+      "referenceRole": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique.",
+      "sha256": "4337cc70ec66aead1d5e1b1c08399367af31c8cda6b401e2bc50d20689f60383",
+      "bytes": 1705489,
+      "width": 1024,
+      "height": 1536,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/sullivan-signal.png"
+    },
+    {
+      "id": "zaveri-signal",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Turn this supplied project sprite into a transparent illustrated game sprite sheet for a silent directional signal. The same adult in ALL FOUR poses, exactly matching this source: facial features, hairstyle, clothing, fit, body type, shoes and palette. PAINTED game realism. Exactly FOUR full body drawings in a clean 2x2 grid on a tall 2:3 transparent canvas. First ROW: BOTH drawings face LEFT in profile, nose and feet pointing to the LEFT edge. Bottom ROW: BOTH drawings face RIGHT in profile, nose and feet pointing to the RIGHT edge. Each row shows a rest pose on the left and a directional gesture on the right. Upper LEFT quadrant: standing facing LEFT with both arms down. Upper RIGHT quadrant: standing facing LEFT with one arm raised and extended straight pointing LEFT with index finger. Lower LEFT quadrant: standing facing RIGHT with both arms down. Lower RIGHT quadrant: standing facing RIGHT with one arm raised and extended straight pointing RIGHT with index finger. The pointing gesture is emphatic and unambiguous. Other hand relaxed. Feet firmly planted at the same level, same upright posture and scale throughout. Each figure fits fully INSIDE its quadrant with margin, including fingertips and shoes. A transparent gap across the center in both directions. NO props, lettering, floor, shadows, lines, lighting halo or background. Clear RGBA. No overlap.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Portrait du terminal AR-63 en R63 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "refs": [
+        "earth-pass19-zaveri-idle"
+      ],
+      "referenceRole": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique.",
+      "sha256": "dacdbf0eaa359b765f4dfe5d130835bdcbad98462f1f8b6f0d326704a8dcbfaf",
+      "bytes": 1750937,
+      "width": 1024,
+      "height": 1536,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/zaveri-signal.png"
+    },
+    {
+      "id": "shmuel-signal",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Turn this supplied project sprite into a transparent illustrated game sprite sheet for a silent directional signal. The same adult in ALL FOUR poses, exactly matching this source: facial features, hairstyle, clothing, fit, body type, shoes and palette. PAINTED game realism. Exactly FOUR full body drawings in a clean 2x2 grid on a tall 2:3 transparent canvas. First ROW: BOTH drawings face LEFT in profile, nose and feet pointing to the LEFT edge. Bottom ROW: BOTH drawings face RIGHT in profile, nose and feet pointing to the RIGHT edge. Each row shows a rest pose on the left and a directional gesture on the right. Upper LEFT quadrant: standing facing LEFT with both arms down. Upper RIGHT quadrant: standing facing LEFT with one arm raised and extended straight pointing LEFT with index finger. Lower LEFT quadrant: standing facing RIGHT with both arms down. Lower RIGHT quadrant: standing facing RIGHT with one arm raised and extended straight pointing RIGHT with index finger. The pointing gesture is emphatic and unambiguous. Other hand relaxed. Feet firmly planted at the same level, same upright posture and scale throughout. Each figure fits fully INSIDE its quadrant with margin, including fingertips and shoes. A transparent gap across the center in both directions. NO props, lettering, floor, shadows, lines, lighting halo or background. Clear RGBA. No overlap.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Portrait du terminal AR-64 en R64 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "refs": [
+        "earth-pass19-shmuel-idle"
+      ],
+      "referenceRole": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique.",
+      "sha256": "52f39a8a81ce138c372c8c2a2de65deb5a3d6d820cedee24caf10c376e34b244",
+      "bytes": 1747171,
+      "width": 1024,
+      "height": 1536,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/shmuel-signal.png"
+    },
+    {
+      "id": "malachite-signal",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Turn this supplied project sprite into a transparent illustrated game sprite sheet for a silent directional signal. The same adult in ALL FOUR poses, exactly matching this source: facial features, hairstyle, clothing, fit, body type, shoes and palette. PAINTED game realism. Exactly FOUR full body drawings in a clean 2x2 grid on a tall 2:3 transparent canvas. First ROW: BOTH drawings face LEFT in profile, nose and feet pointing to the LEFT edge. Bottom ROW: BOTH drawings face RIGHT in profile, nose and feet pointing to the RIGHT edge. Each row shows a rest pose on the left and a directional gesture on the right. Upper LEFT quadrant: standing facing LEFT with both arms down. Upper RIGHT quadrant: standing facing LEFT with one arm raised and extended straight pointing LEFT with index finger. Lower LEFT quadrant: standing facing RIGHT with both arms down. Lower RIGHT quadrant: standing facing RIGHT with one arm raised and extended straight pointing RIGHT with index finger. The pointing gesture is emphatic and unambiguous. Other hand relaxed. Feet firmly planted at the same level, same upright posture and scale throughout. Each figure fits fully INSIDE its quadrant with margin, including fingertips and shoes. A transparent gap across the center in both directions. NO props, lettering, floor, shadows, lines, lighting halo or background. Clear RGBA. No overlap.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Portrait du terminal AR-65 en R65 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "refs": [
+        "earth-pass19-malachite-idle"
+      ],
+      "referenceRole": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique.",
+      "sha256": "532ee63522b3229248741e89142df67dc0f3094ac5e7895d1641540d268b848e",
+      "bytes": 1790330,
+      "width": 1024,
+      "height": 1536,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/malachite-signal.png"
+    },
+    {
+      "id": "atom-signal",
+      "date": "2026-12-14",
+      "tool": "image_gen.imagegen",
+      "status": "generated-raw-original-admitted-scoped",
+      "prompt": "Turn this supplied project sprite into a transparent illustrated game sprite sheet for a silent directional signal. The same adult in ALL FOUR poses, exactly matching this source: facial features, hairstyle, clothing, fit, body type, shoes and palette. PAINTED game realism. Exactly FOUR full body drawings in a clean 2x2 grid on a tall 2:3 transparent canvas. First ROW: BOTH drawings face LEFT in profile, nose and feet pointing to the LEFT edge. Bottom ROW: BOTH drawings face RIGHT in profile, nose and feet pointing to the RIGHT edge. Each row shows a rest pose on the left and a directional gesture on the right. Upper LEFT quadrant: standing facing LEFT with both arms down. Upper RIGHT quadrant: standing facing LEFT with one arm raised and extended straight pointing LEFT with index finger. Lower LEFT quadrant: standing facing RIGHT with both arms down. Lower RIGHT quadrant: standing facing RIGHT with one arm raised and extended straight pointing RIGHT with index finger. The pointing gesture is emphatic and unambiguous. Other hand relaxed. Feet firmly planted at the same level, same upright posture and scale throughout. Each figure fits fully INSIDE its quadrant with margin, including fingertips and shoes. A transparent gap across the center in both directions. NO props, lettering, floor, shadows, lines, lighting halo or background. Clear RGBA. No overlap.",
+      "transparentBackground": true,
+      "promptRecordState": "exact",
+      "promptSummary": "Portrait du terminal AR-68 en R68 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "refs": [
+        "earth-pass19-atom-idle"
+      ],
+      "referenceRole": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique.",
+      "sha256": "e04f57ba4a2de72826cf646f6ff9ddfb59e60be70ef75ec722342b9811a9c129",
+      "bytes": 1621625,
+      "width": 1024,
+      "height": 1536,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "path": "modules/alien-earth/v12/assets/raster-v12/atom-signal.png"
     }
   ],
   "pass8CandidatePolicy": "Two earlier orchid outputs and seven stopped Daniels phase outputs stay outside production; no image duplication counted as a new original. Transparent-corner RGB on tool previews is not proof of opaque haze; real Canvas alpha is measured separately."

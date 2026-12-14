@@ -434,7 +434,8 @@ export function drawPlayerModularRigV126(ctx,options={}) {
   const back=resolved.layers.find(l=>l.id==='back');if(back)draw(back);
   // The heavy jackets have an opaque lining inside the arm opening.
   // Place the sleeve over that lining and behind the front accessories.
-  const frontSleeve = !identity && resolved.layers.some(l => l.id === 'torso' && l.sleeveInFront);
+  const frontSleeve = identity ? Boolean(identity.sleeveInFront?.())
+    : resolved.layers.some(l => l.id === 'torso' && l.sleeveInFront);
   drawArm('far','upper');drawArm('far','fore');
   if (!frontSleeve) drawArm('near','upper');
   let identityLegs=false;
@@ -454,6 +455,7 @@ export function drawPlayerModularRigV126(ctx,options={}) {
       for(const [id,slot,paint] of [['torso','torso',identity.drawTorso],['head','head',identity.drawHead]]) {
         ctx.save();paint(ctx,geometry);ctx.restore();
         layers.push({id,slot,itemId:identity.slots?.[slot]||null,imageKey:null,part:geometry.family,identityV188:true});
+        if (frontSleeve && id === 'torso') drawArm('near','upper');
       }
       continue;
     }

@@ -1,3 +1,4 @@
+import { SFX_PASS19, normalizePoolsPass19 } from './nacre-pools-pass19.js';
 import { CALLS_PASS18, CROSSINGS_PASS18, LENSES_PASS18, driftPass18, normalizeWatchPass18, previewWatchPass18,
   replayWatchPass18, watchLockPass18, watchStepPass18 } from './nacre-lighthouse-pass18.js';
 
@@ -341,6 +342,11 @@ function openWatch(options, trigger) {
     const result = watchStepPass18(getSave(),watch.revision,op);
     if (!result.patch) { error.textContent = messages[result.error] || ''; return; }
     if (!commit(result.patch)) { error.textContent = messages.storage; return; }
+    if (!normalizePoolsPass19(getSave().nacrePoolsPass19).quiet) {
+      const cue = op === "R" ? "undo" : run.phase === "file" ? "filed" : run.phase === "lens" ? "bell" :
+        run.phase === "signal" ? "contact" : run.phase === "channel" ? "pump" : op === "E" ? "landed" : "throttle";
+      options.sfx?.(SFX_PASS19[cue]);
+    }
     watch = result.patch.nacreWatchPass18;
     previous = run; changed = performance.now();
     finished = run.phase === 'file' && op !== 'R';

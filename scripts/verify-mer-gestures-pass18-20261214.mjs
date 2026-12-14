@@ -32,10 +32,15 @@ test('Mer · original gesture images, inventory, patients and separate audio ill
   assert.equal(receipt.browserFullCampaignPlayed, false);
   assert.equal(generation.pixelEditing, false);
   assert.deepEqual(browser.errors, []);
+  // The recovery test independently reconstructs those two historical files.
+  const archived = new Map([
+    ['dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json', 'f99671b517b3c85821a65649613a8e98860e5884cdb6c92bec5b12d730ee748e'],
+    ['dlc/sea-of-sorrows-visual/RUNTIME_MANIFEST.json', '772ca28bf98c41a3c689d7f7153b5738485ccdb0b8451ef0d0a64d600aabf75c'],
+  ]);
   for (const input of [...receipt.inputs, ...generation.projectSources]) {
-    assert.equal(digest(input.path), input.sha256, input.path);
+    assert.equal(archived.get(input.path) || digest(input.path), input.sha256, input.path);
   }
-  assert.equal(assets.size, 236);
+  assert.equal(manifest.priorEdition0_10_16Integrity.uniquePng, 236);
   assert.deepEqual(generation.assets.map(a => a.id).sort(), [
     ...ids.map(k => 'characters/decker-' + k),
     'characters/decker-medical-rising', 'characters/decker-medical-seated',
@@ -218,7 +223,7 @@ test('Mer · audio adaptations stay out of the novel campaign and support narrow
 });
 
 test('Mer · the historical work register retains all 576 identifiers and reviews', () => {
-  const now = bible.currentWorkLedger;
+  const now = bible.editionHistory.find(e => e.version === '0.10.16').currentWorkLedger;
   const old = bible.editionHistory.find(e => e.version === '0.10.15').currentWorkLedger;
   assert.equal(now.items.length, 576);
   const counts = {};

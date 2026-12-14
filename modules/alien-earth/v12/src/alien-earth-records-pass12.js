@@ -1,5 +1,6 @@
 import { EARTH_DATA } from './alien-earth-data.js';
-import { drawEarthRasterPlateV12 } from './alien-earth-raster-v12.js';
+import { earthSignalFrameV19 } from './alien-earth-signals-pass19.js';
+import { drawEarthSignalV19, drawEarthRasterPlateV12 } from './alien-earth-raster-v12.js';
 import { drawReferenceHumanV11 } from './alien-earth-reference-art-v11.js';
 
 // An editorial cross-reference in a terminal is neither a speaker assignment
@@ -49,7 +50,7 @@ export function drawEarthRecordPortraitV12(c,record,x,y,height,terminal=false){
 
 // A world-space display is shown only while the player can actually collect
 // the archive. Offset the image from the player and keep it above the ground.
-export function drawEarthArchiveTerminalV12(c,engine,camera,foot){
+export function drawEarthArchiveTerminalV12(c,engine,camera,foot,reduced=false){
   const ar=engine.room.archive,record=getEarthFieldRecordV12(ar.id);
   if(!record||record.room!==engine.room.id||engine.state.archives.includes(ar.id)
     ||engine.nearestInteraction()?.id!==ar.id)return false;
@@ -61,7 +62,12 @@ export function drawEarthArchiveTerminalV12(c,engine,camera,foot){
     c.strokeStyle='#81cbb4';c.fillStyle='#081d20ed';c.lineWidth=1.5;
     c.beginPath();c.moveTo(anchor,foot-91);c.lineTo(x,y);c.stroke();
     c.fillRect(x-67,y-152,134,152);c.strokeRect(x-67,y-152,134,152);
-    drawEarthRecordPortraitV12(c,record,x,y-29,115,true);
+    // Point back to the active archive. The screen may switch sides near
+    // the edge of the room. It never covers the player's interaction point.
+    const frame=earthSignalFrameV19(-side,engine.state.playSeconds);
+    if(reduced||frame===null||drawEarthSignalV19(c,record.role,frame,x,y-29,115,'terminal')!=='ready'){
+      drawEarthRecordPortraitV12(c,record,x,y-29,115,true);
+    }
     c.fillStyle='#daf4d9';c.textAlign='center';c.font='bold 14px monospace';
     c.fillText(record.name,x,y-9,122);
   }finally{c.restore();}

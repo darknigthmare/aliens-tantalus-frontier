@@ -452,6 +452,169 @@ def movement_journey(page, report, check, output):
         report["movement"][stem] = {"fixture": fixture.name, "chapter": chapter, "poses": poses, "mirrors": mirrors}
 
 
+def guide_journey(page, report, check, screenshot, output):
+    """Read the live path, follow a marker and operate the touch controls."""
+    page.set_default_timeout(30000)
+    page.wait_for_function("document.querySelector('#rop-compass').dataset.target==='welcome'")
+    hint = page.locator("#rop-compass")
+    report["guide"] = {"widths": []}
+    check("First objective shows local distance and direction", "8,2 m" in hint.inner_text()
+          and hint.get_attribute("data-ready") == "false")
+    check("Walkable route projects onto the game floor",
+          page.locator("#rop-route path").get_attribute("d").startswith("M"))
+    page.keyboard.press("Digit8")
+    page.wait_for_function("ROP_APP.modal==='field'")
+    before = page.evaluate("ROP_APP.simulation.s.elapsed")
+    page.keyboard.press("Tab")
+    check("Guide uses native pause and keyboard focus", page.evaluate(
+        "t=>ROP_APP.simulation.s.elapsed===t&&document.querySelector('#dialog').contains(document.activeElement)", before))
+    page.keyboard.press("Escape")
+    page.wait_for_function("document.activeElement.id==='scene'&&!ROP_APP.modal")
+    check("Escape restores scene focus", True)
+    # The chapter import is produced and parsed by the shipping game.
+    page.keyboard.press("Escape")
+    page.wait_for_function("ROP_APP.modal==='pause'")
+    data = page.evaluate("""() => {
+      const state=ROP_CORE.createState('story','hybrid'),c=ROP_DATA.chapters[6],def=ROP_DATA.characters[c.character];
+      Object.assign(state,{chapter:6,character:c.character,room:c.start,phase:c.phase,visited:[c.start]});
+      Object.assign(state.player,{ammo:def.clip,reserve:def.reserve,medkits:def.medkits,flares:def.flares});
+      return new ROP_CORE.Simulation(ROP_CORE.validateState(state)).save();
+    }""")
+    fixture = output / "guide-start.json"
+    fixture.write_text(data, encoding="utf-8")
+    page.locator("#import-file").set_input_files(str(fixture))
+    page.get_by_role("button", name="CHARGER", exact=True).click()
+    page.get_by_role("button", name="REPRENDRE LE PARCOURS", exact=True).click()
+    page.wait_for_function("!ROP_APP.modal&&document.querySelector('#rop-compass').dataset.target==='jorden>vent_hab'")
+    check("Guide switches to the child route after validated import", "32,1 m" in hint.inner_text())
+    screenshot("guide-terrain.png")
+    hint.click()
+    page.locator("#rop-field-line").click()
+    check("Hide path while keeping instructions", page.locator("#rop-route").is_hidden() and hint.is_visible())
+    hint.click()
+    page.locator("#rop-field-line").click()
+    page.locator("#rop-route").wait_for(state="visible")
+    hint.click()
+    page.locator("#rop-field-posture").click()
+    page.wait_for_function("ROP_APP.simulation.s.player.crouch")
+    page.keyboard.press("KeyC")
+    page.wait_for_function("!ROP_APP.simulation.s.player.crouch")
+    check("Guide and keyboard share the same crouch toggle", True)
+    for width, height in [(320, 700), (390, 844), (844, 390), (1280, 800)]:
+        page.set_viewport_size({"width": width, "height": height})
+        page.wait_for_function("Math.abs(ROP_APP.renderer.w-innerWidth)<=1")
+        layout = page.evaluate("""() => {
+          const ids=['rop-compass','rop-sprint','rop-marker','rop-lamp','touch-interact','map-button','pause-button'];
+          const boxes=ids.map(id=>document.getElementById(id).getBoundingClientRect());
+          return {width:innerWidth,height:innerHeight,inside:boxes.every(b=>b.width>0&&b.height>0&&b.left>=0&&
+            b.top>=0&&b.right<=innerWidth+1&&b.bottom<=innerHeight+1),
+            hit:ids.every((id,i)=>{const b=boxes[i];return document.elementFromPoint(b.left+b.width/2,b.top+b.height/2)
+              ?.closest('button')?.id===id}),touchWidth:document.getElementById('touch').scrollWidth};
+        }""")
+        report["guide"]["widths"].append(layout)
+        screenshot("guide-" + str(width) + ".png")
+        check("Field buttons visible and reachable at " + str(width), layout["inside"] and layout["hit"])
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.locator("#rop-lamp").tap()
+    page.wait_for_function("ROP_APP.simulation.s.systems.flashlight")
+    check("Touch light uses the native battery", page.evaluate("ROP_APP.simulation.s.systems.battery<100"))
+    page.locator("#rop-marker").tap()
+    page.wait_for_function("ROP_APP.simulation.s.systems.markers.length===1")
+    hint.tap()
+    page.locator("#rop-field-points").wait_for()
+    screenshot("guide-menu.png")
+    page.locator("#rop-field-follow").tap()
+    page.wait_for_function("document.querySelector('#rop-compass').dataset.kind==='marker'")
+    check("Guide reads native marker", "Repère atteint" in hint.inner_text())
+    def touch_point(css, index):
+        box = page.locator(css).bounding_box()
+        return {"x": box["x"] + box["width"]/2, "y": box["y"] + box["height"]/2, "id": index}
+    cdp = page.context.new_cdp_session(page)
+    def touch(kind, points):
+        cdp.send("Input.dispatchTouchEvent", {"type": kind, "touchPoints": points})
+    sprint = touch_point("#rop-sprint", 1)
+    walk = touch_point('#touch [data-held="right"]', 2)
+    try:
+        touch("touchStart", [sprint])
+        touch("touchStart", [sprint, walk])
+        page.wait_for_function("ROP_APP.simulation.s.player.x>445&&ROP_APP.simulation.s.player.stamina<100")
+    finally:
+        touch("touchEnd", [])
+    page.wait_for_function("document.querySelector('#rop-sprint').getAttribute('aria-pressed')==='false'")
+    page.wait_for_function("document.querySelector('#rop-compass b').textContent==='←'")
+    report["guide"]["sprint"] = page.evaluate("""()=>{const s=ROP_APP.simulation.s;
+      return {x:s.player.x, stamina:s.player.stamina, marker:s.systems.markers[0],room:s.room}}""")
+    check("Two fingers move and sprint while the marker now points left", True)
+    screenshot("guide-retour.png")
+    touch("touchStart", [sprint])
+    touch("touchCancel", [])
+    page.wait_for_function("document.querySelector('#rop-sprint').getAttribute('aria-pressed')==='false'")
+    check("Touch cancellation releases sprint", True)
+    hint.tap()
+    page.locator("#rop-field-mission").tap()
+    page.wait_for_function("document.querySelector('#rop-compass').dataset.kind==='mission'")
+    check("Player can return to the mission", "Conduits" in hint.inner_text())
+    hint.tap()
+    page.locator("#rop-field-detours").tap()
+    page.wait_for_function("ROP_APP.modal==='detours'")
+    check("Guide opens the native detours dialog", page.locator("[data-track-job]").count() > 0)
+    page.locator('[data-track-job="nest"]:enabled').click()
+    page.keyboard.press("Escape")
+    hint.tap()
+    page.locator("#rop-field-detour").tap()
+    page.wait_for_function("document.querySelector('#rop-compass').dataset.kind==='detour'")
+    check("Tracked job guides to the current step", page.evaluate("""()=>{
+      const sim=ROP_APP.simulation,step=sim.tracked.step;
+      const restored=ROP_CORE.parseSave(sim.save()).state;
+      return restored.systems.markers.length===1&&restored.exploration.trackedJob===sim.tracked.job.id&&
+       !('fieldGuide' in restored)&&ROP_FIELD_GUIDE.reading(sim,ROP_CORE,null).goal.id===step.id;
+    }"""))
+    screenshot("guide-detour.png")
+
+
+    page.keyboard.press("Escape")
+    page.wait_for_function("ROP_APP.modal==='pause'")
+    data = page.evaluate("""() => {
+      const state=ROP_CORE.createState('story','hybrid'), v=state.mobility.rover;
+      Object.assign(state,{chapter:2,phase:ROP_DATA.chapters[2].phase,room:v.room,visited:[v.room]});
+      state.collected.push('tractor');
+      v.driver=state.character;
+      Object.assign(state.player,{x:v.x,z:v.z});
+      return new ROP_CORE.Simulation(ROP_CORE.validateState(state)).save();
+    }""")
+    fixture = output / "guide-cabine.json"
+    fixture.write_text(data, encoding="utf-8")
+    page.locator("#import-file").set_input_files(str(fixture))
+    page.get_by_role("button", name="CHARGER", exact=True).click()
+    page.get_by_role("button", name="REPRENDRE LE PARCOURS", exact=True).click()
+    page.wait_for_function("!ROP_APP.modal&&document.querySelector('#rop-sprint').textContent==='GUIDE'")
+    check("Driver controls replace walking controls", page.locator("#rop-marker").is_disabled()
+          and page.locator("#rop-lamp").inner_text() == "PHARES" and page.locator("#rop-route").is_hidden())
+    page.locator("#rop-lamp").tap()
+    page.wait_for_function("ROP_APP.simulation.s.mobility.rover.lights")
+    check("Touch lights control the tractor", True)
+    page.locator("#rop-sprint").tap()
+    page.wait_for_function("ROP_APP.modal==='field'")
+    check("Cabin guide distinguishes driving from the walking route",
+          "Guidage à pied uniquement" in page.locator("#rop-field").inner_text())
+    page.keyboard.press("Escape")
+    page.wait_for_function("!ROP_APP.modal")
+    check("One native brake control remains", page.get_by_role("button", name="FREIN", exact=True).count() == 1)
+    brake = touch_point('#touch [data-held="crouch"]', 1)
+    drive = touch_point('#touch [data-held="right"]', 2)
+    try:
+        touch("touchStart", [drive])
+        page.wait_for_function("ROP_APP.simulation.s.mobility.rover.speed>60")
+        speed = page.evaluate("ROP_APP.simulation.s.mobility.rover.speed")
+        touch("touchStart", [drive, brake])
+        page.wait_for_function("ROP_APP.simulation.s.mobility.rover.speed===0")
+        report["guide"]["braking"] = {"speedBefore": speed, "speedAfter": 0}
+        screenshot("guide-frein.png")
+        check("Cabin brake stops the vehicle with drive still held", speed > 60)
+    finally:
+        touch("touchEnd", [])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=REPO / "dist")
@@ -460,6 +623,8 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--dlc-only", action="store_true", help="Wrapper and DLC only; no host title/return claim.")
     mode.add_argument("--file-only", action="store_true", help="Open the derived HTML directly as file://; no wrapper or host claim.")
+    mode.add_argument("--guide-only", action="store_true",
+                      help="Check directions, saved markers and touch controls in a fresh browser.")
     mode.add_argument("--movement-only", action="store_true",
                       help="Exercise low steps, walking and bidirectional sprints in chapters 2, 7 and 15 via native imports.")
     mode.add_argument("--campaign-only", action="store_true",
@@ -469,7 +634,7 @@ def main():
     if output == REPO or REPO in output.parents or output == root or root in output.parents:
         parser.error("Evidence must be written outside the checkout and served distribution.")
     output.mkdir(parents=True, exist_ok=True)
-    mode_name = "movement" if args.movement_only else "campaign" if args.campaign_only else "file" if args.file_only else "dlc-only" if args.dlc_only else "integration"
+    mode_name = "guide" if args.guide_only else "movement" if args.movement_only else "campaign" if args.campaign_only else "file" if args.file_only else "dlc-only" if args.dlc_only else "integration"
     report = {"status": "running", "mode": mode_name, "checks": [], "captures": [], "pageErrors": [],
         "httpErrors": [], "requestFailures": [], "assets": [],
         "method": "Native game controls and storage; separate labelled real-Canvas presentation fixture.",
@@ -485,6 +650,9 @@ def main():
             "Accelerated simulation in hybrid story mode. The pilot uses game actions, with no imported state.",
             "The opening briefing freezes UI input. Rendering samples room and chapter arrivals.",
             "Keyboard traversal, host navigation, offline mode and visual fidelity require separate qualification."]
+    if args.guide_only:
+        report["method"] = "Real keyboard and emulated touchscreen in chapters 1, 3 and 7 with validated imports."
+        report["limitations"] = ["One Chromium profile with touch emulation. No physical mobile device or full playthrough."]
     if args.movement_only:
         report["method"] = "Validated chapter imports, real keyboard movement and decoded canvas samples."
         report["limitations"] = [
@@ -535,10 +703,10 @@ def main():
             browser = pw.chromium.launch(**launch)
             browser_started = True
             report["browserVersion"] = browser.version
-            context = browser.new_context(viewport={"width": 1440, "height": 1000},
+            context = browser.new_context(has_touch=args.guide_only, viewport={"width": 1440, "height": 1000},
                 locale="fr-FR", accept_downloads=True, service_workers="block")
             page = context.new_page()
-            page.set_default_timeout(120000 if args.campaign_only or args.movement_only else 20000)
+            page.set_default_timeout(120000 if args.campaign_only or args.movement_only or args.guide_only else 20000)
             page.on("pageerror", lambda error: report["pageErrors"].append(str(error)))
             page.on("response", lambda response: report["httpErrors"].append(
                 {"path": urlparse(response.url).path, "status": response.status})
@@ -546,7 +714,7 @@ def main():
             page.on("requestfailed", lambda request: report["requestFailures"].append(
                 {"path": urlparse(request.url).path, "failure": request.failure})
                 if request.failure != "net::ERR_ABORTED" and not request.url.endswith("/favicon.ico") else None)
-            if args.campaign_only or args.movement_only:
+            if args.campaign_only or args.movement_only or args.guide_only:
                 page.goto(base + DERIVED, wait_until="domcontentloaded")
                 page.wait_for_function("Boolean(globalThis.ROP_APP && globalThis.ROP_SPRITES)")
                 frame = page
@@ -621,8 +789,11 @@ def main():
                 return 0
             frame.get_by_role("button", name="PRENDRE LE CONTRÔLE", exact=True).click()
             frame.wait_for_function("ROP_APP.started && !ROP_APP.modal")
-            if args.movement_only:
-                movement_journey(page, report, check, output)
+            if args.movement_only or args.guide_only:
+                if args.guide_only:
+                    guide_journey(page, report, check, screenshot, output)
+                else:
+                    movement_journey(page, report, check, output)
                 check("No browser or network errors",
                       not report["pageErrors"] and not report["httpErrors"] and not report["requestFailures"])
                 report["status"] = "passed"

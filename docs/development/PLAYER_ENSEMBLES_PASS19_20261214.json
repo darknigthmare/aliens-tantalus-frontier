@@ -1,0 +1,451 @@
+{
+  "schema": "player-ensembles-pass19",
+  "date": "2026-12-14",
+  "base": "f2938f2ec61bc28d3ebfdc778c9f9daf1301f228",
+  "approved1to1": 0,
+  "scope": "En mission, activer « Coéquipiers : mouvement articulé réaliste ». Les quatre familles de dessin des seize membres nommés de l’escouade suivent désormais leur squelette.",
+  "prior": [
+    "docs/development/PLAYER_ENSEMBLES_PASS18_20261214.json",
+    "docs/development/COSTUMES_V187.json",
+    "docs/development/PLAYER_MOTION_V188.md"
+  ],
+  "history": {
+    "complete": 27,
+    "incomplete": 4,
+    "newVisualFiles": 0,
+    "open": [
+      "Walter. La vue de trois quarts V011 montre le boutonnage, le pantalon et les bottes. Il manque le profil intact et le dos de la capuche du haut V187. Les vues V025 concernent la version blessée.",
+      "David 8. La tenue de terrain et le couvre-chef de la photographie Covenant ne documentent pas les poignets, le col, le pantalon et les chaussures du même ensemble de 2012. La chambre de David est un décor. David-8R appartient à l’équipage de Tantalus.",
+      "Spécialiste. Le plastron APE V186 et la tenue Lancer V187 ne donnent pas les protections et les bottes de la variante demandée dans les mêmes couleurs.",
+      "Technicien de Dark Descent. Les pièces génériques du marine V186 et la veste de Jun Park ne fournissent pas une même vue avant, profil et dos de la tenue avec son paquetage."
+    ],
+    "compared": [
+      "assets/openai/sprites/alien-covenant-v011/walter.png",
+      "assets/openai/sprites/player/costume-parts-v187/walter-board-upper/upper.png",
+      "assets/user/pack-v100/wy-covenant-david.jpg",
+      "assets/story/covenant-pass18/davidquarters.png",
+      "assets/openai/sprites/player/costume-parts-v186/fireteam-ape-mk3/upper.png",
+      "assets/openai/sprites/player/costume-parts-v186/dark-descent-marine/upper.png"
+    ]
+  },
+  "refusals": [
+    {
+      "id": "VILAIN:golic_straitjacket_restrained_v13",
+      "evidence": "V194 · Vilains 33, ligne 19 • docs/development/FIORINA_SPRITES_V115.json, lignes 342–354 et 1856–1865",
+      "comparison": "La pose au repos de Golic V115 est en tenue ordinaire. La tenue attachée reste sans référence correspondante."
+    },
+    {
+      "id": "VILAIN:vickers_cryo",
+      "evidence": "V194 · Vilains 33, ligne 21 • src/player-costume-parts-v183.js, lignes 1841–1845 • docs/narrative/dlc/prometheus.md, ligne 40",
+      "comparison": "La tenue de sortie V183 du joueur ne fournit aucune pose de Vickers en cryosommeil."
+    },
+    {
+      "id": "VILAIN:rook_damaged",
+      "evidence": "V194 · Vilains 33, ligne 22 • src/content-core-v50.js, ligne 569 • src/human-visual-contract-v133.js, lignes 33 et 49",
+      "comparison": "Le profil et la veste du groupe 02 adaptent les planches de marche du Rook humain de Tantalus. Le modèle de Romulus endommagé reste distinct."
+    },
+    {
+      "id": "VILAIN:dark_descent_guardian_model",
+      "evidence": "V194 · Vilains 33, ligne 32 • src/enemy-import-admissions-v106.js, lignes 844–879 • docs/forge/xeno-trials/references-v159.json, ligne 1028 • src/xeno-trials-painted-humanoid-v247.js, lignes 20–63",
+      "comparison": "Les poses tirées du concept de Raymond Sébastien ne documentent pas le modèle demandé de Tamás Kerti."
+    },
+    {
+      "id": "CV-PROFILE:daniels",
+      "evidence": "docs/covenant/CONTINUATION_PASS8_20261210.json • docs/development/COVENANT_PASS13_20261213.json",
+      "comparison": "Deux cycles distincts de huit phases joués en PASS13. La phase de travail 04 refusée en PASS8 reste écartée."
+    },
+    {
+      "id": "CV-PROFILE:lope",
+      "evidence": "docs/covenant/BIBLE_COVENANT_V025.json • docs/development/COVENANT_PASS13_20261213.json",
+      "comparison": "Huit phases dans le dossier de bord PASS13. Les candidats interrompus en V025 restent écartés."
+    }
+  ],
+  "sources": {
+    "src/squad-crew-limbs-pass19.js": "1d659b6b3714871d11d460768f88fedec422f2fc12ffb58fd957563bfaf875f6",
+    "src/squad-crew-likeness-v188.js": "9011d6494a79f4266db6d32c7fefed3da94c24727aa48e36526351e8e37e4f75",
+    "src/player-modular-rig-v126.js": "681e0f09522a439678500a86e7f967d32aa2ec35d92aa3dbbc7a1fd815f8eb20",
+    "scripts/qa-player-ensembles-pass19.py": "ee15f495889e9639b93b8f974684ae99f31ae9f4705f149c5e6dd9d636372b76",
+    "scripts/verify-player-ensembles-pass19.mjs": "00f3384d729e19f54fd7d55c227603701d555ab428b64daf9caf3fdcca419f45",
+    "scripts/verify-squad-motion-rig-v188.mjs": "b240961c91c28dc9b105e8604155f88a9a28bd1f4ba0c60cb75982db426310ee",
+    "scripts/public-player-ensembles-pass19.mjs": "6aaf3fc9f7234f51c524fff8ac29b1daf62ccf394cf5e8041d96c6426b23c03d",
+    "scripts/qa-player-ensembles-pass18.py": "f5aa4472d9642da7a78a893d6d4d5048e5e90ed207b1386b259b011ea0e85806",
+    "scripts/verify-player-ensembles-pass18.mjs": "4cb9ce9fb06060cdf41d24358f0a96bae2f56a400bced184e76642047cb176b5"
+  },
+  "squad": {
+    "id": "Q-M5",
+    "members": 16,
+    "slots": 64,
+    "adapted": 64,
+    "awaitingFinalArt": 0,
+    "added": 32,
+    "partial": 0,
+    "remaining": 0,
+    "completedMembers": 16,
+    "before": {
+      "slots": 64,
+      "adapted": 32,
+      "awaitingFinalArt": 32,
+      "partial": 16,
+      "completedMembers": 0
+    },
+    "after": {
+      "slots": 64,
+      "adapted": 64,
+      "awaitingFinalArt": 0,
+      "partial": 0,
+      "completedMembers": 16
+    },
+    "scope": "Le compteur des emplacements mesure la présence d’un dessin adapté en mission. Le nombre de tenues partielles correspond aux membres ayant entre une et trois familles de dessin sur quatre.",
+    "newVisualFiles": 8,
+    "bytes": 8205953,
+    "preservedVisualFiles": 8,
+    "parts": 112,
+    "layers": {
+      "head": 16,
+      "torso": 16,
+      "arms": 16,
+      "legs": 16
+    },
+    "method": "Huit PNG transparents produits par ImageGen à partir des seize planches de marche déjà utilisées pour les profils. Les fichiers sont intégrés sans retouche. La rangée n correspond au membre n des références de la planche. Les quatre groupes conservent le même ordre.",
+    "columns": {
+      "arms": [
+        "haut de manche",
+        "avant-bras et poignet",
+        "main fermée",
+        "main détendue"
+      ],
+      "legs": [
+        "cuisse et poche",
+        "bas de pantalon",
+        "botte"
+      ]
+    },
+    "anchors": "Les manches et les mains se raccordent aux épaules, coudes et poignets. Les jambes suivent hanches, genoux et chevilles. Les bottes sont orientées à partir des deux points de contact de la semelle et de la cheville. La manche proche passe devant la veste et sous la tête.",
+    "fallback": "Le moteur demande seulement les planches des coéquipiers affichés. Il conserve le dessin Canvas pour chaque famille dont la planche est absente, incomplète ou de dimensions inattendues. Désactiver le mouvement articulé conserve les animations historiques."
+  },
+  "assets": [
+    {
+      "path": "assets/story/ensembles-pass19/arms-01.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "f9430181e2fa8201a12e72a837e0e9208d6f0b6552e7939066bf35539bec5c85",
+      "bytes": 1061474,
+      "slot": "arms",
+      "members": [
+        {
+          "slug": "mara-vega",
+          "source": "assets/openai/sprites/normalized/npcs/mara-vega-locomotion-sheet.png",
+          "sha256": "b74106a299e1d48fc7acb160940a54285faf405f7e60bd6293203db5f6d4ac35"
+        },
+        {
+          "slug": "tamsin-velez",
+          "source": "assets/openai/sprites/normalized/npcs/tamsin-velez-locomotion-sheet.png",
+          "sha256": "2c08ef078352f74fe00d48fa7843f138cdd4675a9c58988425d4ffaf974843d5"
+        },
+        {
+          "slug": "idris-kwan",
+          "source": "assets/openai/sprites/normalized/npcs/idris-kwan-locomotion-sheet.png",
+          "sha256": "e0f5aaf78ccb7bb92c8855781f6b163d35a8cc40116e56b78cd8792a8222f262"
+        },
+        {
+          "slug": "noor-okafor",
+          "source": "assets/openai/sprites/normalized/npcs/noor-okafor-locomotion-sheet.png",
+          "sha256": "11f5614267795a99e972f1f684aad5f50dea4fcfaa7b471063d64be3e8722bc2"
+        }
+      ]
+    },
+    {
+      "path": "assets/story/ensembles-pass19/arms-02.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "5b1f6da4e116a4e3805a40ef18826c1bb62bd0b64901d1739d3908fecbdad0a8",
+      "bytes": 973993,
+      "slot": "arms",
+      "members": [
+        {
+          "slug": "bishop-9",
+          "source": "assets/openai/sprites/normalized/npcs/bishop-9-locomotion-sheet.png",
+          "sha256": "93596390e88ac4ce9d31c781adf3030f134b3ed5e01a2997f9e42e83f6358daf"
+        },
+        {
+          "slug": "rook",
+          "source": "assets/openai/sprites/normalized/npcs/rook-locomotion-sheet.png",
+          "sha256": "96fa8b879c3ecf3ceae35d4457ffbb47b8c970391cb8f3706c93a4db270d7331"
+        },
+        {
+          "slug": "sanaa-doyle",
+          "source": "assets/openai/sprites/normalized/npcs/sanaa-doyle-locomotion-sheet.png",
+          "sha256": "8ead349e09a9d4beac48eb0677d46106d2b07fbc679684d4462e02e8126272b6"
+        },
+        {
+          "slug": "maksim-orlov",
+          "source": "assets/openai/sprites/normalized/npcs/maksim-orlov-locomotion-sheet.png",
+          "sha256": "cfde33f66024ff7962c6ab250e6962fec4ef9e157af2f20d748adf6c385c6f94"
+        }
+      ]
+    },
+    {
+      "path": "assets/story/ensembles-pass19/arms-03.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "63433f8f669438eb0d527c714a9b40766a3688f7a780d1099f3de6590ce483ed",
+      "bytes": 938282,
+      "slot": "arms",
+      "members": [
+        {
+          "slug": "inez-harlow",
+          "source": "assets/openai/sprites/normalized/npcs/inez-harlow-locomotion-sheet.png",
+          "sha256": "dd0e93df51e4240ac0a91e2cee6d2b824688afaee88f12a0e86c7ea7e1ed0a92"
+        },
+        {
+          "slug": "david-8r",
+          "source": "assets/openai/sprites/normalized/npcs/david-8r-locomotion-sheet.png",
+          "sha256": "e70554f1edc05bfbb8f00d765b96b168a855b90cfe5d3b4a88f50102874ca61a"
+        },
+        {
+          "slug": "jun-park",
+          "source": "assets/openai/sprites/normalized/npcs/jun-park-locomotion-sheet.png",
+          "sha256": "7aeb16f431722f4eb32939502b9bf311a655f358e3f6450ce19b9e1eb5606ffd"
+        },
+        {
+          "slug": "asha-mbaye",
+          "source": "assets/openai/sprites/normalized/npcs/asha-mbaye-locomotion-sheet.png",
+          "sha256": "a9cfe2c6df338f0a3c1f743cb936914460c0126b560687785c156b12ce1614c7"
+        }
+      ]
+    },
+    {
+      "path": "assets/story/ensembles-pass19/arms-04.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "7334bf84b2978c5109bba6aed631770d0e6fe6896cc448410d40f867b6892437",
+      "bytes": 1128281,
+      "slot": "arms",
+      "members": [
+        {
+          "slug": "pablo-reyes",
+          "source": "assets/openai/sprites/normalized/npcs/pablo-reyes-locomotion-sheet.png",
+          "sha256": "7750c044024c6bd5117e4fb32e1122d03e3a6f9cc0fc5a468afa00b7d0e47eb6"
+        },
+        {
+          "slug": "echo-a",
+          "source": "assets/openai/sprites/normalized/npcs/echo-a-locomotion-sheet.png",
+          "sha256": "443fc02bc106b05d5bf593478834c2d1ef8413910cb00053e0eafa429502a5c2"
+        },
+        {
+          "slug": "leila-s-rensen",
+          "source": "assets/openai/sprites/normalized/npcs/leila-s-rensen-locomotion-sheet.png",
+          "sha256": "1704b354c43e5c3231a5fd8b624736fa4c14df8bf016b29fd9e067fd39e8e62b"
+        },
+        {
+          "slug": "cal-mercer",
+          "source": "assets/openai/sprites/normalized/npcs/cal-mercer-locomotion-sheet.png",
+          "sha256": "c6731fed56e4285981cccab648fd46c4312790214b41039fe2e8ee5d4d082cdf"
+        }
+      ]
+    },
+    {
+      "path": "assets/story/ensembles-pass19/legs-01.png",
+      "width": 1086,
+      "height": 1448,
+      "sha256": "2f456a16e750f446c82f8cd624f65c9de03f4d93f5ce51c5af3f060db3947bdf",
+      "bytes": 966629,
+      "slot": "legs",
+      "members": [
+        {
+          "slug": "mara-vega",
+          "source": "assets/openai/sprites/normalized/npcs/mara-vega-locomotion-sheet.png",
+          "sha256": "b74106a299e1d48fc7acb160940a54285faf405f7e60bd6293203db5f6d4ac35"
+        },
+        {
+          "slug": "tamsin-velez",
+          "source": "assets/openai/sprites/normalized/npcs/tamsin-velez-locomotion-sheet.png",
+          "sha256": "2c08ef078352f74fe00d48fa7843f138cdd4675a9c58988425d4ffaf974843d5"
+        },
+        {
+          "slug": "idris-kwan",
+          "source": "assets/openai/sprites/normalized/npcs/idris-kwan-locomotion-sheet.png",
+          "sha256": "e0f5aaf78ccb7bb92c8855781f6b163d35a8cc40116e56b78cd8792a8222f262"
+        },
+        {
+          "slug": "noor-okafor",
+          "source": "assets/openai/sprites/normalized/npcs/noor-okafor-locomotion-sheet.png",
+          "sha256": "11f5614267795a99e972f1f684aad5f50dea4fcfaa7b471063d64be3e8722bc2"
+        }
+      ]
+    },
+    {
+      "path": "assets/story/ensembles-pass19/legs-02.png",
+      "width": 1086,
+      "height": 1448,
+      "sha256": "3eff6a9ef0ec77f9cec5eada4501d3edc87d9d5ebc7e7ab8b8a407362e75a3f9",
+      "bytes": 1012564,
+      "slot": "legs",
+      "members": [
+        {
+          "slug": "bishop-9",
+          "source": "assets/openai/sprites/normalized/npcs/bishop-9-locomotion-sheet.png",
+          "sha256": "93596390e88ac4ce9d31c781adf3030f134b3ed5e01a2997f9e42e83f6358daf"
+        },
+        {
+          "slug": "rook",
+          "source": "assets/openai/sprites/normalized/npcs/rook-locomotion-sheet.png",
+          "sha256": "96fa8b879c3ecf3ceae35d4457ffbb47b8c970391cb8f3706c93a4db270d7331"
+        },
+        {
+          "slug": "sanaa-doyle",
+          "source": "assets/openai/sprites/normalized/npcs/sanaa-doyle-locomotion-sheet.png",
+          "sha256": "8ead349e09a9d4beac48eb0677d46106d2b07fbc679684d4462e02e8126272b6"
+        },
+        {
+          "slug": "maksim-orlov",
+          "source": "assets/openai/sprites/normalized/npcs/maksim-orlov-locomotion-sheet.png",
+          "sha256": "cfde33f66024ff7962c6ab250e6962fec4ef9e157af2f20d748adf6c385c6f94"
+        }
+      ]
+    },
+    {
+      "path": "assets/story/ensembles-pass19/legs-03.png",
+      "width": 1086,
+      "height": 1448,
+      "sha256": "6ab6263fa0e950048adde29ec8fa549cd8ca309f92714174553c9d2dbff14ada",
+      "bytes": 985321,
+      "slot": "legs",
+      "members": [
+        {
+          "slug": "inez-harlow",
+          "source": "assets/openai/sprites/normalized/npcs/inez-harlow-locomotion-sheet.png",
+          "sha256": "dd0e93df51e4240ac0a91e2cee6d2b824688afaee88f12a0e86c7ea7e1ed0a92"
+        },
+        {
+          "slug": "david-8r",
+          "source": "assets/openai/sprites/normalized/npcs/david-8r-locomotion-sheet.png",
+          "sha256": "e70554f1edc05bfbb8f00d765b96b168a855b90cfe5d3b4a88f50102874ca61a"
+        },
+        {
+          "slug": "jun-park",
+          "source": "assets/openai/sprites/normalized/npcs/jun-park-locomotion-sheet.png",
+          "sha256": "7aeb16f431722f4eb32939502b9bf311a655f358e3f6450ce19b9e1eb5606ffd"
+        },
+        {
+          "slug": "asha-mbaye",
+          "source": "assets/openai/sprites/normalized/npcs/asha-mbaye-locomotion-sheet.png",
+          "sha256": "a9cfe2c6df338f0a3c1f743cb936914460c0126b560687785c156b12ce1614c7"
+        }
+      ]
+    },
+    {
+      "path": "assets/story/ensembles-pass19/legs-04.png",
+      "width": 1086,
+      "height": 1448,
+      "sha256": "9c98f1aa5e949375f7337d1c651abea2879ece44ce7b2c0ac485b7055687a9d1",
+      "bytes": 1139409,
+      "slot": "legs",
+      "members": [
+        {
+          "slug": "pablo-reyes",
+          "source": "assets/openai/sprites/normalized/npcs/pablo-reyes-locomotion-sheet.png",
+          "sha256": "7750c044024c6bd5117e4fb32e1122d03e3a6f9cc0fc5a468afa00b7d0e47eb6"
+        },
+        {
+          "slug": "echo-a",
+          "source": "assets/openai/sprites/normalized/npcs/echo-a-locomotion-sheet.png",
+          "sha256": "443fc02bc106b05d5bf593478834c2d1ef8413910cb00053e0eafa429502a5c2"
+        },
+        {
+          "slug": "leila-s-rensen",
+          "source": "assets/openai/sprites/normalized/npcs/leila-s-rensen-locomotion-sheet.png",
+          "sha256": "1704b354c43e5c3231a5fd8b624736fa4c14df8bf016b29fd9e067fd39e8e62b"
+        },
+        {
+          "slug": "cal-mercer",
+          "source": "assets/openai/sprites/normalized/npcs/cal-mercer-locomotion-sheet.png",
+          "sha256": "c6731fed56e4285981cccab648fd46c4312790214b41039fe2e8ee5d4d082cdf"
+        }
+      ]
+    }
+  ],
+  "simulation": {
+    "movingPoses": 1920,
+    "parts": 23040,
+    "maxAnchorErrorPixels": 1.4210854715202004e-14,
+    "legacyMemberFrames": 504,
+    "method": "Soixante poses synthétiques par personne et par sens. Mesures sur les transformations des douze pièces affichées, y compris pendant le roulis des semelles. Le contrôle V188 suit séparément les déplacements d’une escouade au clavier simulé."
+  },
+  "browser": {
+    "chromium": "154.0.8037.57",
+    "errors": 0,
+    "sheetsLoaded": 8,
+    "captures": 40,
+    "membersInMission": 128,
+    "neutralPoses": 128,
+    "neutralParts": 1536,
+    "gaits": {
+      "idle": 32,
+      "walk": 32,
+      "run": 32,
+      "crouch-move": 32
+    },
+    "options": {
+      "before": 4,
+      "off": 0,
+      "disabled": true,
+      "on": 4,
+      "reduced": 4,
+      "noSecondary": true
+    },
+    "method": "Chromium, lanceur local. Quatre groupes de quatre coéquipiers dans une mission préparée sans ennemis. Repos, marche à 90 px/s, course à 210 px/s et marche accroupie à 44 px/s. Les observateurs du jeu reçoivent 24 pas à 60 Hz dans chaque sens. L’essai confirme les quatre familles en mission. Un dessin séparé du même squelette agrandi à mains libres contrôle chaque pièce et sa planche. Le réglage du mouvement articulé est désactivé et réactivé depuis la case des options. Le mode de mouvement réduit est imposé au moteur.",
+    "examples": {
+      "group-01-right-idle.png": "0779b2354283786c5996c219e52d7887787f11fcceb1385b5ec7cc08306fd0a6",
+      "group-01-right-walk.png": "fd28c68d445892db1239bddc0d8360e77f8a08e0031b99f4b3bfaeba0bc71eaa",
+      "group-01-right-walk-mission.png": "7645a9a9f9dfc52060a9014b141a9465fe355a5d355cb65a2741e0d8d7b25264",
+      "group-01-right-run.png": "12e03d92ef616db015bd8bc78a5ff4aa1aceaf5601647fa3a2771f40d53e773b",
+      "group-01-right-crouch.png": "2200f8858afefa5fcbfd1606483aa2f9645295ec7d934fbdb24f966dc461ff62",
+      "group-01-left-idle.png": "a11fb789b7e5bf9bfae90199bae00c06387dbd6f87ad1158590bafc3815803f1",
+      "group-01-left-walk.png": "0005683ef6c15feae88508c553dac58755fe454b6856cacd4efadd5145eec966",
+      "group-01-left-walk-mission.png": "ba1a39c093e93e6cf33770b9accc5f5f523962e2ad9975d96366c8d4dec7070b",
+      "group-01-left-run.png": "e030ef318848ff71f20d4591c38a6d3654b6d8b0bbd67223b0c0f26ff69a86e4",
+      "group-01-left-crouch.png": "bc9c8cf807ae83630858984c528f12772dd8b78c22a6890fe19929858ebdef5b",
+      "group-02-right-idle.png": "40e64b099540f921efbfb192a0fc2dca8e8c58cecc6f1cef9b5921895bcfd46b",
+      "group-02-right-walk.png": "3d59d92ed2f5fb9ba1f51f232cd1c423b3bfe3aecb68dee0a8e6b0ac29bbcc05",
+      "group-02-right-walk-mission.png": "1c960f2e28396fdd4e3e938bced235ddfa8f118a056fde13a9463e68145f197b",
+      "group-02-right-run.png": "9c9d81293212efd471d051c29e12b40475a030372f41cb4cb0b7a3ccdfb8b9d1",
+      "group-02-right-crouch.png": "371217e73a9a72186b59f047efee11cb77a5ce52c10518159b4940e936a6f41a",
+      "group-02-left-idle.png": "66c8b0f4b50225dee4fa7c4478c3766b3366e940098df60fb8b84549be2c65fe",
+      "group-02-left-walk.png": "df0b3e97d98040668be698a298af79a630e521c0972b313ea3f07e2d28365787",
+      "group-02-left-walk-mission.png": "6990679e7c8c2e681e46f9ca70b7a47721ab784d51f50b70990882d77a8c916e",
+      "group-02-left-run.png": "c5b2adbaa1e20ef49f97ce98e441057a90198cb6a7874beb6400d86ecd228213",
+      "group-02-left-crouch.png": "b7d0658b702dc89e1779d9e4807dcb0ae9540abae9f5a516398275e009242d56",
+      "group-03-right-idle.png": "b1e669d958ae7e834ac4a74674aea846c59a8652a958fd99b6cf07ba3ab83153",
+      "group-03-right-walk.png": "cb395b79060a57b3d9438e003232ae95bea7e958845db76c0758cecb11cf3d7e",
+      "group-03-right-walk-mission.png": "0649426299b9f86f7ca86c8354c851dbb6b43c1930aeec608aa6de971fa3fd87",
+      "group-03-right-run.png": "8fd90a6713ed7a570568c1ce91be9d21d7a93410c5c7324db0bd8b1dfa0b3825",
+      "group-03-right-crouch.png": "c170e6f37dc3bd26f9e1f61176e5f0c48cb4a2307236e39477bda11de167d3c3",
+      "group-03-left-idle.png": "5abb8d15f5e7befe4769fd65bf7e0869e68afc10e3cd3bb25b82fab2ddef85e9",
+      "group-03-left-walk.png": "a45b3040e7400e630128178abc0a7c6f5964dc45a48404451c0a53d39d90629d",
+      "group-03-left-walk-mission.png": "827cc7302a2672347b93700c87d49baedacaf156c89d3fadd5cb69bee0ca8a06",
+      "group-03-left-run.png": "5199ec297258a1df1c56c4eee15c88a3a386cad543578dd20a3e14e6ab32dd84",
+      "group-03-left-crouch.png": "f4bf4626d1735f5ea7e4dc4dc93af972cfd0eb2c489540ec6c6b4ae3deffa013",
+      "group-04-right-idle.png": "f10965d01f68ca48be078fea608c7a4ea3f524f24e489807cc755f1a26b1891c",
+      "group-04-right-walk.png": "cde324cd58bf63fe05e0194489ce68c2711a7c857dbe8b6624cfe4b758d778e4",
+      "group-04-right-walk-mission.png": "e399eb4a9165771179c108f2967c9fecf4700c9f76231222d6c6f9408f9b210c",
+      "group-04-right-run.png": "1ac321dfe21d34170e85bdae4779297bc136ee096c4a4ef576e786999f1c4523",
+      "group-04-right-crouch.png": "1865b136ff68c3301e6f81526ef028fca6a2329425018a122cb95f45b85d549c",
+      "group-04-left-idle.png": "a3f53a7dc9bf489544c9b33bd461bf0fda23026ea49897fc7dcc7647dda4fb7a",
+      "group-04-left-walk.png": "33eb6b7759145d66e5906023da4fb4ff9e8dc0185c764dbd6ffd880359972295",
+      "group-04-left-walk-mission.png": "21274a67c717a053d3ba452f9011a89fc2aee46684eb1dabe77baea4538a13eb",
+      "group-04-left-run.png": "f1e83159a8a3e41a91c7395c2ee413b59f39ce53a2ce8d8b1d9acca226e26e93",
+      "group-04-left-crouch.png": "c7172047b6bd393ba2ae65de7217f604a8a3a593dec773225167bbe77c1d1723"
+    }
+  },
+  "limits": [
+    "Les mêmes pièces des membres servent aux plans proche et éloigné. Le profil opposé est réfléchi. Poches, coudes et genouillères peuvent se recouvrir sur les poses repliées.",
+    "Les essais Chromium utilisent un trajet préparé. La navigation autonome est hors de ce contrôle.",
+    "Le dessin adapté aux membres de l’escouade ne clôture aucun des quatre dossiers du vestiaire historique. Les six refus conservent leur statut. Aucune équivalence visuelle 1:1 certifiée."
+  ],
+  "checks": [
+    "node --test scripts/verify-player-ensembles-pass18.mjs scripts/verify-player-ensembles-pass19.mjs",
+    "node --test --test-name-pattern='Q-M5|named mates|named crew member|one named|switch defaults ON' scripts/verify-squad-motion-rig-v188.mjs",
+    "python scripts/qa-player-ensembles-pass19.py --output /tmp/qa-tenues-pass19"
+  ]
+}

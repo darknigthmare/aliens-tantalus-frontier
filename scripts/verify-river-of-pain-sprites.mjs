@@ -1282,7 +1282,7 @@ test('derived build preserves the original bytes and inserts adapters before nat
     await cp(join(dlc, 'JOUER.html'), join(fixtureDlc, 'JOUER.html'));
     for (const file of ['render.js', 'fidelity-ui.js'])
       await cp(join(src, file), join(fixtureDlc, 'src/river-of-pain', file));
-    for (const file of ['sprite-loader.js', 'creature-png.js', 'actors-props-png.js'])
+    for (const file of ['sprite-loader.js', 'creature-png.js', 'actors-props-png.js', 'exploration-hud.js'])
       await cp(join(visual, file), join(fixtureVisual, file));
     await writeFile(join(fixtureVisual, 'sprite-manifest.json'), JSON.stringify(empty()));
     const recomposed = await renderRiverOfPainVisuals({ root: directory });
@@ -1298,6 +1298,9 @@ test('derived build preserves the original bytes and inserts adapters before nat
     const defense = html.indexOf('const base=P.creature;');
     const late = html.indexOf('data-rop-visual="actors-props-png"');
     const startup = html.indexOf("const renderer=new root.ROP_Renderer($('scene'))");
+    const guide = html.indexOf('data-rop-visual="exploration-hud"');
+    assert.ok(guide > late && guide < startup);
+    assert.ok(html.includes('fieldGuide.sprint()') && html.includes('fieldGuide.render(c ?? null)'));
     assert.ok(early > html.indexOf('root.ROP_Renderer=Renderer;') && early < defense);
     assert.ok(late > html.indexOf('root.ROP_FIDELITY_UI=function') && late < startup);
     assert.equal((html.match(/<script src=/g) || []).length, 0, 'Derived scripts remain inline.');
@@ -1711,4 +1714,111 @@ test('only flight frames lift the entire sprite above the native ground anchor',
     const translate = calls.find(c => c.method === 'translate');
     assert.deepEqual(translate.args, [120, 240 - [4, 0, 5, 0][i] * 1.5]);
   }
+});
+
+const fieldGuide = require(join(visual, 'exploration-hud.js'));
+const guideModel = require(join(src, 'core.js'));
+const guideData = require(join(src, 'data.js'));
+
+test('the guide resolves every objective and tracked job step on both playable floors without mutating state', () => {
+  const goals = new Set(), steps = new Set();
+  function check(sim, id, kind) {
+    // The native HUD initializes resident positions during its first query.
+    const current = sim.candidates()[0] ?? null;
+    const previous = JSON.stringify(sim.s);
+    const info = fieldGuide.reading(sim, guideModel, null, current);
+    assert.equal(info.goal.kind, kind);
+    assert.equal(info.target.id, id);
+    assert.ok(info.ready || info.path.length > 0, id);
+    assert.ok(Number.isFinite(info.distance), id);
+    if (sim.s.mode === 'classic') assert.ok(info.path.every(p => p.z === .7));
+    assert.equal(JSON.stringify(sim.s), previous);
+  }
+  for (const mode of ['hybrid', 'classic']) {
+    for (const chapter of guideData.chapters) {
+      for (const [index, objective] of chapter.objectives.entries()) {
+        const state = guideModel.createState('story', mode);
+        Object.assign(state, { room: objective.room, character: chapter.character, phase: chapter.phase,
+          chapter: chapter.index, objective: index, visited: [objective.room] });
+        check(new guideModel.Simulation(state), objective.id, 'mission');
+        goals.add(objective.id);
+      }
+    }
+    for (const job of guideData.jobs) {
+      for (const [n, step] of job.steps.entries()) {
+        const state = guideModel.createState('story', mode);
+        const chapter = guideData.chapters[job.childOnly ? 6 : 1];
+        Object.assign(state, { room: step.room, chapter: chapter.index, phase: chapter.phase,
+          character: chapter.character, visited: [step.room] });
+        state.exploration.jobs[job.id] = n;
+        const sim = new guideModel.Simulation(state);
+        assert.equal(sim.trackJob(job.id), true);
+        check(sim, step.id, 'detour');
+        steps.add(step.id);
+      }
+    }
+  }
+  const metrics = require('./river-of-pain-manifest.json').coveragePass19;
+  assert.deepEqual(metrics.map(r => r.after), [goals.size, steps.size, 12, 4]);
+  assert.deepEqual(metrics.map(r => r.total), [49, 18, 12, 4]);
+  assert.ok(metrics.every(r => r.before === 0));
+});
+
+test('only the first interaction can light the arrival ring and the active room determines the exit', () => {
+  const sim = new guideModel.Simulation(guideModel.createState('story', 'hybrid'));
+  const read = () => fieldGuide.reading(sim, guideModel);
+  assert.equal(read().symbol, '→');
+  assert.ok(read().distance > 330);
+  Object.assign(sim.s.player, { x: 667, z: .81 });
+  assert.equal(read().ready, true);
+  assert.equal(read().symbol, 'E');
+  const candidates = sim.candidates.bind(sim);
+  sim.candidates = () => [{ type: 'object', ref: { id: 'other' } }, ...candidates()];
+  assert.equal(read().ready, false);
+  sim.candidates = candidates;
+  sim.s.objective++;
+  assert.equal(read().route.at(-1), sim.objective.room);
+  assert.equal(read().target.to, read().route[1]);
+  sim.s.passages.transit = { stage: 'travel' };
+  assert.equal(read(), null);
+  sim.s.passages.transit = null;
+  sim.s.systems.hiding = 'cover';
+  assert.equal(read(), null);
+  sim.s.status = 'complete';
+  sim.s.systems.hiding = null;
+  assert.equal(read(), null);
+});
+
+test('all twelve stored markers can be selected, and stale references cannot survive replacement or import', () => {
+  const sim = new guideModel.Simulation(guideModel.createState('story', 'hybrid'));
+  const pins = sim.s.systems.markers;
+  for (let n = 0; n < 12; ++n) {
+    sim.s.player.x += 5;
+    assert.equal(sim.dropMarker(), true);
+  }
+  assert.equal(pins.length, 12);
+  const oldest = pins[0];
+  for (const pin of pins) {
+    const cue = fieldGuide.reading(sim, guideModel, pin);
+    assert.equal(cue.target, pin);
+    assert.equal(cue.goal.kind, 'marker');
+  }
+  assert.equal(fieldGuide.reading(sim, guideModel, pins.at(-1)).symbol, '✓');
+  assert.equal(sim.dropMarker(), true);
+  assert.equal(fieldGuide.destination(sim, oldest).kind, 'mission');
+  const restored = new guideModel.Simulation(guideModel.parseSave(sim.save()).state);
+  assert.equal(restored.s.systems.markers.length, 12);
+  assert.equal(fieldGuide.destination(restored, pins[1]).kind, 'mission');
+});
+
+test('an unavailable detour, a blocked local route and an active escort produce safe guidance', () => {
+  const sim = new guideModel.Simulation(guideModel.createState('story', 'hybrid'));
+  assert.ok(sim.trackJob(guideData.jobs.find(j => j.childOnly).id));
+  assert.equal(fieldGuide.destination(sim).kind, 'mission');
+  const blocked = fieldGuide.reading(sim, { ...guideModel, localPath: () => [] });
+  assert.equal(blocked.point, undefined);
+  assert.equal(blocked.ready, false);
+  sim.s.escort = { goal: 'ops', name: 'Essai', x: 300, z: .7, room: sim.s.room };
+  assert.equal(fieldGuide.destination(sim).kind, 'escort');
+  assert.equal(fieldGuide.reading(sim, guideModel).route.at(-1), 'ops');
 });

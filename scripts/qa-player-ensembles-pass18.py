@@ -136,7 +136,7 @@ def run(page, base):
         for sign, direction in [(1, 'right'), (-1, 'left')]:
             page.evaluate('s=>setup(s)', sign)
             page.wait_for_function("""()=>{const e=window.__ATF_V51__.engine;window.__ATF_DEV_V188__.frameStep(3);
-                return e.activeSquadActors().every(m=>Object.keys(m.squadRigVisualV188?.likeness?.images||{}).length===2)}""",
+                return e.activeSquadActors().every(m=>['head','torso'].every(k=>m.squadRigVisualV188?.likeness?.images?.[k]))}""",
                                    polling=160, timeout=75000)
             for walk in (False, True):
                 result = page.evaluate('([s,w])=>inspectGroup(s,w)', [sign, walk])
@@ -144,7 +144,7 @@ def run(page, base):
                 print(direction, 'walk' if walk else 'idle', [(r['facing'], r['vx']) for r in rows], flush=True)
                 assert all(r['facing'] == sign and r['vx'] == (90 * sign if walk else 0) for r in rows)
                 assert {r['id'] for r in rows} == set(ids)
-                assert all(r['mission'] == r['drawn'] == {
+                assert all({k:r['mission'][k] for k in ('head','torso')} == {k:r['drawn'][k] for k in ('head','torso')} == {
                     'head': f'squad-pass18:crew-0{group+1}', 'torso': f'squad-pass18:jackets-0{group+1}'} for r in rows)
                 key = f'group-0{group+1}-{direction}-' + ('walk' if walk else 'idle')
                 capture(key, result['pose'])

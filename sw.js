@@ -1,5 +1,5 @@
 // Static offline shell. The release builder verifies local imports and stamps this cache.
-const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-bibles-pass8-20261210-bibles-pass9-20261212-bibles-pass10-20261212-bibles-pass11-20261212-bibles-pass12-20261213-bibles-pass13-20261213-bibles-pass14-20261213-bibles-pass15-20261214-bibles-pass16-20261214-bibles-pass17-20261214-bibles-pass18-20261214';
+const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-bibles-pass8-20261210-bibles-pass9-20261212-bibles-pass10-20261212-bibles-pass11-20261212-bibles-pass12-20261213-bibles-pass13-20261213-bibles-pass14-20261213-bibles-pass15-20261214-bibles-pass16-20261214-bibles-pass17-20261214-bibles-pass18-20261214-bibles-pass19-20261214';
 const SHELL = Object.freeze([
   '/assets/openai/xeno-trials-v250/humanoid/drive-engineer-chair-suit-low-evade-atlas-v250.png',
   '/assets/openai/xeno-trials-v250/humanoid/engineer-armorsuit-heavy-guard-atlas-v250.png',
@@ -496,6 +496,9 @@ const SHELL = Object.freeze([
   '/src/nacre-lighthouse-pass18.js',
   '/src/nacre-lighthouse-ui-pass18.js',
   '/src/squad-crew-profiles-pass18.js',
+  '/src/nacre-pools-pass19.js',
+  '/src/nacre-pools-ui-pass19.js',
+  '/src/squad-crew-limbs-pass19.js',
   '/src/story-dossier-illustrations-v188.js',
   '/src/story-dossier-illustrations-v189.js',
   '/src/player-costume-atlases-v165.js',
@@ -1690,6 +1693,19 @@ const CAMPAIGN_ART_PATHS_PASS18_20261214 = new Set([
   '/assets/story/ensembles-pass18/jackets-03.png',
   '/assets/story/ensembles-pass18/jackets-04.png'
 ]);
+const CAMPAIGN_ART_PATHS_PASS19_20261214 = new Set([
+  '/assets/abyss/pass19/basins.png',
+  '/assets/abyss/pass19/laboratory.png',
+  '/assets/abyss/pass19/net.png',
+  '/assets/story/ensembles-pass19/arms-01.png',
+  '/assets/story/ensembles-pass19/arms-02.png',
+  '/assets/story/ensembles-pass19/arms-03.png',
+  '/assets/story/ensembles-pass19/arms-04.png',
+  '/assets/story/ensembles-pass19/legs-01.png',
+  '/assets/story/ensembles-pass19/legs-02.png',
+  '/assets/story/ensembles-pass19/legs-03.png',
+  '/assets/story/ensembles-pass19/legs-04.png'
+]);
 const MAX_RUNTIME_ENTRIES_V143 = 256;
 const MAX_ENEMY_ATLAS_BATCH_V65 = 12;
 const PRIVATE_HEADERS_V143 = ['authorization', 'proxy-authorization', 'apikey', 'x-api-key', 'x-auth-token'];
@@ -1728,6 +1744,7 @@ function cacheableRequestV143(request) {
     if (CAMPAIGN_ART_PATHS_PASS16_20261214.has(path)) return true;
     if (CAMPAIGN_ART_PATHS_PASS17_20261214.has(path)) return true;
     if (CAMPAIGN_ART_PATHS_PASS18_20261214.has(path)) return true;
+    if (CAMPAIGN_ART_PATHS_PASS19_20261214.has(path)) return true;
     // No API, account, save, unknown document or third-party endpoint can enter
     // Cache Storage, even when it returns HTTP 200 or an image-like extension.
     return /^\/assets\/(?:openai|user|equipment)\/[a-z0-9/_.-]+\.(?:png|webp|jpg|jpeg)$/i.test(path)

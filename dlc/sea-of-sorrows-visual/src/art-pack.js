@@ -5,7 +5,7 @@
 root.SoSArtPack = {
   "version": 1,
   "coordinateSpace": "source-image-pixels",
-  "spriteCount": 236,
+  "spriteCount": 243,
   "assets": {
     "characters": {
       "adams": {
@@ -2729,6 +2729,177 @@ root.SoSArtPack = {
         "sceneScope": [
           "s05",
           "s07"
+        ],
+        "continuity": "audio_dirk_maggs_optional",
+        "mapNoteOnly": true
+      },
+      "carlyle-section": {
+        "src": "sprites/decor/carlyle-section.png",
+        "width": 1921,
+        "height": 819,
+        "crop": [
+          37,
+          18,
+          1855,
+          787
+        ],
+        "pivot": [
+          964.5,
+          411.5
+        ],
+        "worldHeight": 90,
+        "facing": "none",
+        "label": "Carlyle · baie médicale",
+        "sceneScope": [
+          "s03"
+        ],
+        "deckPlanFor": "carlyle"
+      },
+      "contractual-section": {
+        "src": "sprites/decor/contractual-section.png",
+        "width": 1774,
+        "height": 887,
+        "crop": [
+          16,
+          125,
+          1745,
+          607
+        ],
+        "pivot": [
+          888.5,
+          428.5
+        ],
+        "worldHeight": 90,
+        "facing": "none",
+        "label": "Transport contractuel · coursive",
+        "sceneScope": [
+          "s07",
+          "s08",
+          "s09",
+          "s10",
+          "s38",
+          "s39",
+          "s40"
+        ],
+        "deckPlanFor": "contractual"
+      },
+      "shuttle-section": {
+        "src": "sprites/decor/shuttle-section.png",
+        "width": 1774,
+        "height": 887,
+        "crop": [
+          11,
+          61,
+          1754,
+          748
+        ],
+        "pivot": [
+          888.0,
+          435.0
+        ],
+        "worldHeight": 90,
+        "facing": "none",
+        "label": "Navette · soute et rampe",
+        "sceneScope": [
+          "s10",
+          "s11",
+          "s37"
+        ],
+        "deckPlanFor": "dropship"
+      },
+      "shuttle-flight": {
+        "src": "sprites/decor/shuttle-flight.png",
+        "width": 1774,
+        "height": 887,
+        "crop": [
+          17,
+          76,
+          1744,
+          628
+        ],
+        "pivot": [
+          889.0,
+          702
+        ],
+        "worldHeight": 90,
+        "facing": "right",
+        "label": "Navette · vol orbital",
+        "sceneScope": [
+          "s10",
+          "s11",
+          "s37",
+          "s38"
+        ],
+        "flightPhase": "flight"
+      },
+      "shuttle-descent": {
+        "src": "sprites/decor/shuttle-descent.png",
+        "width": 1774,
+        "height": 887,
+        "crop": [
+          13,
+          62,
+          1749,
+          825
+        ],
+        "pivot": [
+          887.5,
+          887
+        ],
+        "worldHeight": 90,
+        "facing": "right",
+        "label": "Navette · train sorti",
+        "sceneScope": [
+          "s10",
+          "s11",
+          "s37",
+          "s38"
+        ],
+        "flightPhase": "descent"
+      },
+      "hull-section": {
+        "src": "sprites/decor/hull-section.png",
+        "width": 1774,
+        "height": 887,
+        "crop": [
+          0,
+          0,
+          1774,
+          887
+        ],
+        "pivot": [
+          887.0,
+          443.5
+        ],
+        "worldHeight": 90,
+        "facing": "none",
+        "label": "Coque enfouie · brèche",
+        "sceneScope": [
+          "s19",
+          "s20"
+        ],
+        "deckPlanFor": "carene"
+      },
+      "audio-kiangya": {
+        "src": "sprites/decor/audio-kiangya.png",
+        "width": 2172,
+        "height": 724,
+        "crop": [
+          19,
+          17,
+          2135,
+          678
+        ],
+        "pivot": [
+          1086.5,
+          356.0
+        ],
+        "worldHeight": 90,
+        "facing": "none",
+        "label": "Kiangya · variante audio",
+        "sceneScope": [
+          "s07",
+          "s08"
         ],
         "continuity": "audio_dirk_maggs_optional",
         "mapNoteOnly": true

@@ -4,9 +4,9 @@
   "dlc": "Alien: Earth",
   "edition": "V12 — intégration et sprites",
   "date": "2026-12-14",
-  "status": "pass18-gestures",
-  "completedImages": 152,
-  "generatedBytesTotal": 302595836,
+  "status": "pass19-signals",
+  "completedImages": 172,
+  "generatedBytesTotal": 337489927,
   "originalGenerationBytesPreserved": true,
   "runtimeSourceIncluded": true,
   "productionDeployment": false,
@@ -7973,6 +7973,2026 @@
       "useSurface": "actor-dialogue-and-codex",
       "renderer": "drawEarthRasterHumanV12",
       "sourceLimit": "Appuis, mouvement et détails de la tenue interprétés à partir de la silhouette du jeu."
+    },
+    {
+      "id": "kirsh-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/kirsh-signal.png",
+      "bytes": 1716499,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "55c21fb62ab9901a7302a597bde3e7d29761cafcd0927b3674e86d13b5347fb3",
+      "gitBlobSha": "7e6af5255fcd502bae03f966e65bafcb35d88fca",
+      "label": "Kirsh · Signal gauche et droite · R02",
+      "kind": "cycle",
+      "character": "kirsh",
+      "rooms": [
+        "R02"
+      ],
+      "archive": "AR-02",
+      "alpha128XYWH": [
+        165,
+        11,
+        824,
+        1503
+      ],
+      "frameAlpha128XYWH": [
+        [
+          165,
+          11,
+          170,
+          736
+        ],
+        [
+          498,
+          12,
+          360,
+          735
+        ],
+        [
+          173,
+          778,
+          165,
+          736
+        ],
+        [
+          633,
+          778,
+          356,
+          735
+        ]
+      ],
+      "animationFrames": 4,
+      "frames": [
+        [
+          161,
+          7,
+          178,
+          744,
+          254,
+          747,
+          0.165761
+        ],
+        [
+          494,
+          8,
+          368,
+          743,
+          782,
+          747,
+          0.165986
+        ],
+        [
+          169,
+          774,
+          173,
+          744,
+          250,
+          1514,
+          0.165761
+        ],
+        [
+          629,
+          774,
+          364,
+          743,
+          707,
+          1513,
+          0.165986
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass19-kirsh-idle"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Portrait du terminal AR-02 en R02 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS19_20261214.json",
+      "useSurface": "archive-terminal-and-drill",
+      "renderer": "drawEarthSignalV19",
+      "sourceLimit": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique."
+    },
+    {
+      "id": "siberian-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/siberian-signal.png",
+      "bytes": 1877181,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "1049defa1149bce8f92fc20de782429c1e43e9591cc2b409d9255a60f78545de",
+      "gitBlobSha": "442b28717f5765256fca07460cc60129ad7e706b",
+      "label": "Siberian · Signal gauche et droite · R06",
+      "kind": "cycle",
+      "character": "siberian",
+      "rooms": [
+        "R06"
+      ],
+      "archive": "AR-06",
+      "alpha128XYWH": [
+        145,
+        19,
+        851,
+        1503
+      ],
+      "frameAlpha128XYWH": [
+        [
+          162,
+          19,
+          217,
+          737
+        ],
+        [
+          470,
+          20,
+          412,
+          736
+        ],
+        [
+          145,
+          785,
+          211,
+          737
+        ],
+        [
+          598,
+          786,
+          398,
+          736
+        ]
+      ],
+      "animationFrames": 4,
+      "frames": [
+        [
+          158,
+          15,
+          225,
+          745,
+          266,
+          756,
+          0.165536
+        ],
+        [
+          466,
+          16,
+          420,
+          744,
+          778,
+          756,
+          0.165761
+        ],
+        [
+          141,
+          781,
+          219,
+          745,
+          247,
+          1522,
+          0.165536
+        ],
+        [
+          594,
+          782,
+          406,
+          744,
+          698,
+          1522,
+          0.165761
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass19-siberian-idle"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Portrait du terminal AR-06 en R06 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS19_20261214.json",
+      "useSurface": "archive-terminal-and-drill",
+      "renderer": "drawEarthSignalV19",
+      "sourceLimit": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique."
+    },
+    {
+      "id": "curly-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/curly-signal.png",
+      "bytes": 1752673,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "3b502573193b0791286c9eff4211f8993c7d789243ec8fb6065017e4bd9c4803",
+      "gitBlobSha": "9234a0a05bd5c2b479c7e90344c29240dbff212f",
+      "label": "Curly · Signal gauche et droite · R09",
+      "kind": "cycle",
+      "character": "curly",
+      "rooms": [
+        "R09"
+      ],
+      "archive": "AR-09",
+      "alpha128XYWH": [
+        173,
+        17,
+        821,
+        1506
+      ],
+      "frameAlpha128XYWH": [
+        [
+          176,
+          17,
+          166,
+          737
+        ],
+        [
+          475,
+          17,
+          396,
+          737
+        ],
+        [
+          173,
+          784,
+          171,
+          739
+        ],
+        [
+          600,
+          785,
+          394,
+          738
+        ]
+      ],
+      "animationFrames": 4,
+      "frames": [
+        [
+          172,
+          13,
+          174,
+          745,
+          262,
+          754,
+          0.165536
+        ],
+        [
+          471,
+          13,
+          404,
+          745,
+          784,
+          754,
+          0.165536
+        ],
+        [
+          169,
+          780,
+          179,
+          747,
+          252,
+          1523,
+          0.165088
+        ],
+        [
+          596,
+          781,
+          402,
+          746,
+          692,
+          1523,
+          0.165312
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass19-curly-idle"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Portrait du terminal AR-09 en R09 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS19_20261214.json",
+      "useSurface": "archive-terminal-and-drill",
+      "renderer": "drawEarthSignalV19",
+      "sourceLimit": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique."
+    },
+    {
+      "id": "nibs-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/nibs-signal.png",
+      "bytes": 1770526,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "f3817cda9b655c596d88bf91cf02ec48796968e08c13419600fe33c7e91b84f0",
+      "gitBlobSha": "7d9f8e023620a1c67bc03c88ec97450cfd7fe63c",
+      "label": "Nibs · Signal gauche et droite · R10",
+      "kind": "cycle",
+      "character": "nibs",
+      "rooms": [
+        "R10"
+      ],
+      "archive": "AR-10",
+      "alpha128XYWH": [
+        160,
+        15,
+        815,
+        1506
+      ],
+      "frameAlpha128XYWH": [
+        [
+          160,
+          15,
+          176,
+          735
+        ],
+        [
+          499,
+          16,
+          353,
+          734
+        ],
+        [
+          180,
+          785,
+          171,
+          736
+        ],
+        [
+          630,
+          784,
+          345,
+          737
+        ]
+      ],
+      "animationFrames": 4,
+      "frames": [
+        [
+          156,
+          11,
+          184,
+          743,
+          254,
+          750,
+          0.165986
+        ],
+        [
+          495,
+          12,
+          361,
+          742,
+          766,
+          750,
+          0.166213
+        ],
+        [
+          176,
+          781,
+          179,
+          744,
+          258,
+          1521,
+          0.165761
+        ],
+        [
+          626,
+          780,
+          353,
+          745,
+          716,
+          1521,
+          0.165536
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass19-nibs-idle"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Portrait du terminal AR-10 en R10 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS19_20261214.json",
+      "useSurface": "archive-terminal-and-drill",
+      "renderer": "drawEarthSignalV19",
+      "sourceLimit": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique."
+    },
+    {
+      "id": "smee-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/smee-signal.png",
+      "bytes": 1758755,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "1f73e182bc1b4decbfd296a7683b9f67d2e574ef4f3cd9d0d221d26df1adf1a9",
+      "gitBlobSha": "dc4a4f2bfaddf637712227f9ad405b6249828ba4",
+      "label": "Smee · Signal gauche et droite · R11",
+      "kind": "cycle",
+      "character": "smee",
+      "rooms": [
+        "R11"
+      ],
+      "archive": "AR-11",
+      "alpha128XYWH": [
+        174,
+        19,
+        816,
+        1496
+      ],
+      "frameAlpha128XYWH": [
+        [
+          174,
+          19,
+          173,
+          724
+        ],
+        [
+          452,
+          19,
+          391,
+          725
+        ],
+        [
+          177,
+          785,
+          181,
+          728
+        ],
+        [
+          594,
+          785,
+          396,
+          730
+        ]
+      ],
+      "animationFrames": 4,
+      "frames": [
+        [
+          170,
+          15,
+          181,
+          732,
+          266,
+          743,
+          0.168508
+        ],
+        [
+          448,
+          15,
+          399,
+          733,
+          756,
+          744,
+          0.168276
+        ],
+        [
+          173,
+          781,
+          189,
+          736,
+          258,
+          1513,
+          0.167582
+        ],
+        [
+          590,
+          781,
+          404,
+          738,
+          681,
+          1515,
+          0.167123
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass19-smee-idle"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Portrait du terminal AR-11 en R11 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS19_20261214.json",
+      "useSurface": "archive-terminal-and-drill",
+      "renderer": "drawEarthSignalV19",
+      "sourceLimit": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique."
+    },
+    {
+      "id": "slightly-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/slightly-signal.png",
+      "bytes": 1757867,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "d4ee7069df9cb61330ea60c54af2de2d5650eed8783bd35b6fe42bd9618448fa",
+      "gitBlobSha": "92e719087182698a73060b1ee8fd25ffa583e650",
+      "label": "Slightly · Signal gauche et droite · R12",
+      "kind": "cycle",
+      "character": "slightly",
+      "rooms": [
+        "R12"
+      ],
+      "archive": "AR-12",
+      "alpha128XYWH": [
+        163,
+        18,
+        833,
+        1500
+      ],
+      "frameAlpha128XYWH": [
+        [
+          163,
+          18,
+          168,
+          731
+        ],
+        [
+          487,
+          18,
+          363,
+          730
+        ],
+        [
+          180,
+          782,
+          172,
+          736
+        ],
+        [
+          628,
+          782,
+          368,
+          735
+        ]
+      ],
+      "animationFrames": 4,
+      "frames": [
+        [
+          159,
+          14,
+          176,
+          739,
+          256,
+          749,
+          0.166895
+        ],
+        [
+          483,
+          14,
+          371,
+          738,
+          762,
+          748,
+          0.167123
+        ],
+        [
+          176,
+          778,
+          180,
+          744,
+          258,
+          1518,
+          0.165761
+        ],
+        [
+          624,
+          778,
+          376,
+          743,
+          721,
+          1517,
+          0.165986
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass19-slightly-idle"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Portrait du terminal AR-12 en R12 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS19_20261214.json",
+      "useSurface": "archive-terminal-and-drill",
+      "renderer": "drawEarthSignalV19",
+      "sourceLimit": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique."
+    },
+    {
+      "id": "clem-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/clem-signal.png",
+      "bytes": 1778572,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "4c258b1bacb67d343864b50fa9364d01ec3c20b248249ba81d1abc840e956665",
+      "gitBlobSha": "700b28960ab2dad179c17377c6bfe2e5fd47ba7e",
+      "label": "Clem · Signal gauche et droite · R17",
+      "kind": "cycle",
+      "character": "clem",
+      "rooms": [
+        "R17"
+      ],
+      "archive": "AR-17",
+      "alpha128XYWH": [
+        195,
+        16,
+        778,
+        1503
+      ],
+      "frameAlpha128XYWH": [
+        [
+          200,
+          16,
+          163,
+          736
+        ],
+        [
+          459,
+          17,
+          376,
+          735
+        ],
+        [
+          195,
+          785,
+          155,
+          734
+        ],
+        [
+          598,
+          785,
+          375,
+          734
+        ]
+      ],
+      "animationFrames": 4,
+      "frames": [
+        [
+          196,
+          12,
+          171,
+          744,
+          284,
+          752,
+          0.165761
+        ],
+        [
+          455,
+          13,
+          384,
+          743,
+          756,
+          752,
+          0.165986
+        ],
+        [
+          191,
+          781,
+          163,
+          742,
+          263,
+          1519,
+          0.166213
+        ],
+        [
+          594,
+          781,
+          383,
+          742,
+          676,
+          1519,
+          0.166213
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass19-clem-idle"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Portrait du terminal AR-17 en R17 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS19_20261214.json",
+      "useSurface": "archive-terminal-and-drill",
+      "renderer": "drawEarthSignalV19",
+      "sourceLimit": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique."
+    },
+    {
+      "id": "teng-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/teng-signal.png",
+      "bytes": 1661580,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "c4e9e5c421f72260513761db5c11cb80db8b6e5e46fd9648ef58f43ce7b05b04",
+      "gitBlobSha": "252d31f6b566d070355c75b994f4fd97641b6b0c",
+      "label": "Teng · Signal gauche et droite · R18",
+      "kind": "cycle",
+      "character": "teng",
+      "rooms": [
+        "R18"
+      ],
+      "archive": "AR-18",
+      "alpha128XYWH": [
+        158,
+        16,
+        838,
+        1496
+      ],
+      "frameAlpha128XYWH": [
+        [
+          158,
+          16,
+          186,
+          729
+        ],
+        [
+          492,
+          16,
+          371,
+          729
+        ],
+        [
+          158,
+          784,
+          195,
+          728
+        ],
+        [
+          622,
+          784,
+          374,
+          728
+        ]
+      ],
+      "animationFrames": 4,
+      "frames": [
+        [
+          154,
+          12,
+          194,
+          737,
+          256,
+          745,
+          0.167353
+        ],
+        [
+          488,
+          12,
+          379,
+          737,
+          774,
+          745,
+          0.167353
+        ],
+        [
+          154,
+          780,
+          203,
+          736,
+          249,
+          1512,
+          0.167582
+        ],
+        [
+          618,
+          780,
+          382,
+          736,
+          714,
+          1512,
+          0.167582
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass19-teng-idle"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Portrait du terminal AR-18 en R18 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS19_20261214.json",
+      "useSurface": "archive-terminal-and-drill",
+      "renderer": "drawEarthSignalV19",
+      "sourceLimit": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique."
+    },
+    {
+      "id": "petrovich-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/petrovich-signal.png",
+      "bytes": 1861270,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "f1fb8b03f1899daeae4fcf257d94dce8529b5053884521b2d702f524376e3350",
+      "gitBlobSha": "7bc01b62279764d383e4b9e0c9c2e8c47df63b41",
+      "label": "Petrovich · Signal gauche et droite · R19",
+      "kind": "cycle",
+      "character": "petrovich",
+      "rooms": [
+        "R19"
+      ],
+      "archive": "AR-19",
+      "alpha128XYWH": [
+        153,
+        10,
+        854,
+        1512
+      ],
+      "frameAlpha128XYWH": [
+        [
+          153,
+          10,
+          191,
+          736
+        ],
+        [
+          462,
+          10,
+          411,
+          735
+        ],
+        [
+          159,
+          781,
+          192,
+          741
+        ],
+        [
+          606,
+          782,
+          401,
+          740
+        ]
+      ],
+      "animationFrames": 4,
+      "frames": [
+        [
+          149,
+          6,
+          199,
+          744,
+          252,
+          746,
+          0.165761
+        ],
+        [
+          458,
+          6,
+          419,
+          743,
+          781,
+          745,
+          0.165986
+        ],
+        [
+          155,
+          777,
+          200,
+          749,
+          246,
+          1522,
+          0.164642
+        ],
+        [
+          602,
+          778,
+          409,
+          748,
+          704,
+          1522,
+          0.164865
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass19-petrovich-idle"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Portrait du terminal AR-19 en R19 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS19_20261214.json",
+      "useSurface": "archive-terminal-and-drill",
+      "renderer": "drawEarthSignalV19",
+      "sourceLimit": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique."
+    },
+    {
+      "id": "morrow-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/morrow-signal.png",
+      "bytes": 1778137,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "eab1d04e7b5321ba81e0f80aef717198c0451b921e0939237a686b0161da02a0",
+      "gitBlobSha": "2516f726e16a820817b44656882ca7a2057b1c49",
+      "label": "Morrow · Signal gauche et droite · R20",
+      "kind": "cycle",
+      "character": "morrow",
+      "rooms": [
+        "R20"
+      ],
+      "archive": "AR-20",
+      "alpha128XYWH": [
+        155,
+        22,
+        818,
+        1495
+      ],
+      "frameAlpha128XYWH": [
+        [
+          174,
+          22,
+          179,
+          725
+        ],
+        [
+          499,
+          22,
+          369,
+          725
+        ],
+        [
+          155,
+          790,
+          185,
+          726
+        ],
+        [
+          600,
+          790,
+          373,
+          727
+        ]
+      ],
+      "animationFrames": 4,
+      "frames": [
+        [
+          170,
+          18,
+          187,
+          733,
+          265,
+          747,
+          0.168276
+        ],
+        [
+          495,
+          18,
+          377,
+          733,
+          784,
+          747,
+          0.168276
+        ],
+        [
+          151,
+          786,
+          193,
+          734,
+          243,
+          1516,
+          0.168044
+        ],
+        [
+          596,
+          786,
+          381,
+          735,
+          690,
+          1517,
+          0.167813
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass19-morrow-idle"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Portrait du terminal AR-20 en R20 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS19_20261214.json",
+      "useSurface": "archive-terminal-and-drill",
+      "renderer": "drawEarthSignalV19",
+      "sourceLimit": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique."
+    },
+    {
+      "id": "yutani-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/yutani-signal.png",
+      "bytes": 1543043,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "c9ebce906222dde70c3e43da8f1dab1270cadfdd0f75a8a21d4eb6a88745732d",
+      "gitBlobSha": "33c89690719375a92c3e0910b90a727c6722b060",
+      "label": "Yutani · Signal gauche et droite · R31",
+      "kind": "cycle",
+      "character": "yutani",
+      "rooms": [
+        "R31"
+      ],
+      "archive": "AR-31",
+      "alpha128XYWH": [
+        180,
+        15,
+        771,
+        1503
+      ],
+      "frameAlpha128XYWH": [
+        [
+          190,
+          15,
+          142,
+          734
+        ],
+        [
+          494,
+          16,
+          319,
+          733
+        ],
+        [
+          180,
+          783,
+          141,
+          735
+        ],
+        [
+          628,
+          782,
+          323,
+          736
+        ]
+      ],
+      "animationFrames": 4,
+      "frames": [
+        [
+          186,
+          11,
+          150,
+          742,
+          264,
+          749,
+          0.166213
+        ],
+        [
+          490,
+          12,
+          327,
+          741,
+          744,
+          749,
+          0.166439
+        ],
+        [
+          176,
+          779,
+          149,
+          743,
+          247,
+          1518,
+          0.165986
+        ],
+        [
+          624,
+          778,
+          331,
+          744,
+          698,
+          1518,
+          0.165761
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass19-yutani-idle"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Portrait du terminal AR-31 en R31 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS19_20261214.json",
+      "useSurface": "archive-terminal-and-drill",
+      "renderer": "drawEarthSignalV19",
+      "sourceLimit": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique."
+    },
+    {
+      "id": "rashidi-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/rashidi-signal.png",
+      "bytes": 1705673,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "4d8a109d8d567c1209a928ee674cba0cdbf683e30b11a95cb8cc8901fcd63be9",
+      "gitBlobSha": "ecd033d83550bfa9c824b5b173306d73431b8ece",
+      "label": "Rashidi · Signal gauche et droite · R35",
+      "kind": "cycle",
+      "character": "rashidi",
+      "rooms": [
+        "R35"
+      ],
+      "archive": "AR-35",
+      "alpha128XYWH": [
+        166,
+        9,
+        796,
+        1511
+      ],
+      "frameAlpha128XYWH": [
+        [
+          170,
+          9,
+          176,
+          743
+        ],
+        [
+          479,
+          9,
+          380,
+          743
+        ],
+        [
+          166,
+          777,
+          178,
+          743
+        ],
+        [
+          581,
+          777,
+          381,
+          743
+        ]
+      ],
+      "animationFrames": 4,
+      "frames": [
+        [
+          166,
+          5,
+          184,
+          751,
+          266,
+          752,
+          0.164199
+        ],
+        [
+          475,
+          5,
+          388,
+          751,
+          778,
+          752,
+          0.164199
+        ],
+        [
+          162,
+          773,
+          186,
+          751,
+          247,
+          1520,
+          0.164199
+        ],
+        [
+          577,
+          773,
+          389,
+          751,
+          662,
+          1520,
+          0.164199
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass19-rashidi-idle"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Portrait du terminal AR-35 en R35 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS19_20261214.json",
+      "useSurface": "archive-terminal-and-drill",
+      "renderer": "drawEarthSignalV19",
+      "sourceLimit": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique."
+    },
+    {
+      "id": "tootles-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/tootles-signal.png",
+      "bytes": 1725010,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "a5e5c4dcd65bf46b62b676b117bded46d7dd009b006767558a0a61dd01365f69",
+      "gitBlobSha": "8bccbc053c144d3865ecfca3cadac4924af35300",
+      "label": "Tootles · Signal gauche et droite · R57",
+      "kind": "cycle",
+      "character": "tootles",
+      "rooms": [
+        "R57"
+      ],
+      "archive": "AR-57",
+      "alpha128XYWH": [
+        170,
+        19,
+        802,
+        1499
+      ],
+      "frameAlpha128XYWH": [
+        [
+          170,
+          19,
+          167,
+          729
+        ],
+        [
+          502,
+          19,
+          360,
+          729
+        ],
+        [
+          171,
+          787,
+          174,
+          730
+        ],
+        [
+          610,
+          787,
+          362,
+          731
+        ]
+      ],
+      "animationFrames": 4,
+      "frames": [
+        [
+          166,
+          15,
+          175,
+          737,
+          264,
+          748,
+          0.167353
+        ],
+        [
+          498,
+          15,
+          368,
+          737,
+          776,
+          748,
+          0.167353
+        ],
+        [
+          167,
+          783,
+          182,
+          738,
+          248,
+          1517,
+          0.167123
+        ],
+        [
+          606,
+          783,
+          370,
+          739,
+          697,
+          1518,
+          0.166895
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass19-tootles-idle"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Portrait du terminal AR-57 en R57 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS19_20261214.json",
+      "useSurface": "archive-terminal-and-drill",
+      "renderer": "drawEarthSignalV19",
+      "sourceLimit": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique."
+    },
+    {
+      "id": "rahim-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/rahim-signal.png",
+      "bytes": 1834438,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "5d670253df630a9068c0f1eb07c6972136c8c089369f445be355a6b2398945a2",
+      "gitBlobSha": "79b0aa8cc9beec9ed3f28349ec2a90ab44f79797",
+      "label": "Rahim · Signal gauche et droite · R59",
+      "kind": "cycle",
+      "character": "rahim",
+      "rooms": [
+        "R59"
+      ],
+      "archive": "AR-59",
+      "alpha128XYWH": [
+        166,
+        17,
+        843,
+        1504
+      ],
+      "frameAlpha128XYWH": [
+        [
+          168,
+          17,
+          182,
+          734
+        ],
+        [
+          480,
+          17,
+          383,
+          733
+        ],
+        [
+          166,
+          785,
+          182,
+          736
+        ],
+        [
+          625,
+          785,
+          384,
+          736
+        ]
+      ],
+      "animationFrames": 4,
+      "frames": [
+        [
+          164,
+          13,
+          190,
+          742,
+          258,
+          751,
+          0.166213
+        ],
+        [
+          476,
+          13,
+          391,
+          741,
+          771,
+          750,
+          0.166439
+        ],
+        [
+          162,
+          781,
+          190,
+          744,
+          254,
+          1521,
+          0.165761
+        ],
+        [
+          621,
+          781,
+          392,
+          744,
+          714,
+          1521,
+          0.165761
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass19-rahim-idle"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Portrait du terminal AR-59 en R59 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS19_20261214.json",
+      "useSurface": "archive-terminal-and-drill",
+      "renderer": "drawEarthSignalV19",
+      "sourceLimit": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique."
+    },
+    {
+      "id": "chibuzo-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/chibuzo-signal.png",
+      "bytes": 1757315,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "fc14e1bcd7edd71ebe9a2baf8d41a9bbf774813b1d3f66409b3a13c8bd9740f6",
+      "gitBlobSha": "c123f68f26648a3b353c524a66818c0e32447baf",
+      "label": "Chibuzo · Signal gauche et droite · R60",
+      "kind": "cycle",
+      "character": "chibuzo",
+      "rooms": [
+        "R60"
+      ],
+      "archive": "AR-60",
+      "alpha128XYWH": [
+        159,
+        15,
+        837,
+        1506
+      ],
+      "frameAlpha128XYWH": [
+        [
+          159,
+          15,
+          170,
+          738
+        ],
+        [
+          479,
+          15,
+          379,
+          738
+        ],
+        [
+          177,
+          781,
+          177,
+          740
+        ],
+        [
+          621,
+          781,
+          375,
+          740
+        ]
+      ],
+      "animationFrames": 4,
+      "frames": [
+        [
+          155,
+          11,
+          178,
+          746,
+          256,
+          753,
+          0.165312
+        ],
+        [
+          475,
+          11,
+          387,
+          746,
+          782,
+          753,
+          0.165312
+        ],
+        [
+          173,
+          777,
+          185,
+          748,
+          252,
+          1521,
+          0.164865
+        ],
+        [
+          617,
+          777,
+          383,
+          748,
+          696,
+          1521,
+          0.164865
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass19-chibuzo-idle"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Portrait du terminal AR-60 en R60 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS19_20261214.json",
+      "useSurface": "archive-terminal-and-drill",
+      "renderer": "drawEarthSignalV19",
+      "sourceLimit": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique."
+    },
+    {
+      "id": "sullivan-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/sullivan-signal.png",
+      "bytes": 1705489,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "4337cc70ec66aead1d5e1b1c08399367af31c8cda6b401e2bc50d20689f60383",
+      "gitBlobSha": "0f1feff197343b9f683d00b0a252a81f084966c5",
+      "label": "Sullivan · Signal gauche et droite · R61",
+      "kind": "cycle",
+      "character": "sullivan",
+      "rooms": [
+        "R61"
+      ],
+      "archive": "AR-61",
+      "alpha128XYWH": [
+        155,
+        20,
+        828,
+        1492
+      ],
+      "frameAlpha128XYWH": [
+        [
+          160,
+          20,
+          165,
+          723
+        ],
+        [
+          457,
+          20,
+          389,
+          723
+        ],
+        [
+          155,
+          788,
+          168,
+          724
+        ],
+        [
+          600,
+          788,
+          383,
+          724
+        ]
+      ],
+      "animationFrames": 4,
+      "frames": [
+        [
+          156,
+          16,
+          173,
+          731,
+          249,
+          743,
+          0.168741
+        ],
+        [
+          453,
+          16,
+          397,
+          731,
+          761,
+          743,
+          0.168741
+        ],
+        [
+          151,
+          784,
+          176,
+          732,
+          234,
+          1512,
+          0.168508
+        ],
+        [
+          596,
+          784,
+          391,
+          732,
+          682,
+          1512,
+          0.168508
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass19-sullivan-idle"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Portrait du terminal AR-61 en R61 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS19_20261214.json",
+      "useSurface": "archive-terminal-and-drill",
+      "renderer": "drawEarthSignalV19",
+      "sourceLimit": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique."
+    },
+    {
+      "id": "zaveri-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/zaveri-signal.png",
+      "bytes": 1750937,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "dacdbf0eaa359b765f4dfe5d130835bdcbad98462f1f8b6f0d326704a8dcbfaf",
+      "gitBlobSha": "685c886f58c7851385d4e7a1488f4983a42cfc86",
+      "label": "Dr. Zaveri · Signal gauche et droite · R63",
+      "kind": "cycle",
+      "character": "zaveri",
+      "rooms": [
+        "R63"
+      ],
+      "archive": "AR-63",
+      "alpha128XYWH": [
+        159,
+        16,
+        838,
+        1504
+      ],
+      "frameAlpha128XYWH": [
+        [
+          159,
+          16,
+          153,
+          734
+        ],
+        [
+          473,
+          17,
+          373,
+          734
+        ],
+        [
+          188,
+          784,
+          155,
+          736
+        ],
+        [
+          632,
+          784,
+          365,
+          736
+        ]
+      ],
+      "animationFrames": 4,
+      "frames": [
+        [
+          155,
+          12,
+          161,
+          742,
+          242,
+          750,
+          0.166213
+        ],
+        [
+          469,
+          13,
+          381,
+          742,
+          763,
+          751,
+          0.166213
+        ],
+        [
+          184,
+          780,
+          163,
+          744,
+          256,
+          1520,
+          0.165761
+        ],
+        [
+          628,
+          780,
+          373,
+          744,
+          710,
+          1520,
+          0.165761
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass19-zaveri-idle"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Portrait du terminal AR-63 en R63 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS19_20261214.json",
+      "useSurface": "archive-terminal-and-drill",
+      "renderer": "drawEarthSignalV19",
+      "sourceLimit": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique."
+    },
+    {
+      "id": "shmuel-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/shmuel-signal.png",
+      "bytes": 1747171,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "52f39a8a81ce138c372c8c2a2de65deb5a3d6d820cedee24caf10c376e34b244",
+      "gitBlobSha": "c2b6acc5c733f1f0aee66fed532feee81b8c43c7",
+      "label": "Shmuel · Signal gauche et droite · R64",
+      "kind": "cycle",
+      "character": "shmuel",
+      "rooms": [
+        "R64"
+      ],
+      "archive": "AR-64",
+      "alpha128XYWH": [
+        151,
+        12,
+        828,
+        1496
+      ],
+      "frameAlpha128XYWH": [
+        [
+          151,
+          12,
+          188,
+          728
+        ],
+        [
+          482,
+          12,
+          379,
+          729
+        ],
+        [
+          151,
+          774,
+          184,
+          734
+        ],
+        [
+          608,
+          775,
+          371,
+          731
+        ]
+      ],
+      "animationFrames": 4,
+      "frames": [
+        [
+          147,
+          8,
+          196,
+          736,
+          243,
+          740,
+          0.167582
+        ],
+        [
+          478,
+          8,
+          387,
+          737,
+          764,
+          741,
+          0.167353
+        ],
+        [
+          147,
+          770,
+          192,
+          742,
+          242,
+          1508,
+          0.166213
+        ],
+        [
+          604,
+          771,
+          379,
+          739,
+          696,
+          1506,
+          0.166895
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass19-shmuel-idle"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Portrait du terminal AR-64 en R64 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS19_20261214.json",
+      "useSurface": "archive-terminal-and-drill",
+      "renderer": "drawEarthSignalV19",
+      "sourceLimit": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique."
+    },
+    {
+      "id": "malachite-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/malachite-signal.png",
+      "bytes": 1790330,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "532ee63522b3229248741e89142df67dc0f3094ac5e7895d1641540d268b848e",
+      "gitBlobSha": "7dd5385553c8de85bbaaa8e3ebf1635222e1afd5",
+      "label": "Malachite · Signal gauche et droite · R65",
+      "kind": "cycle",
+      "character": "malachite",
+      "rooms": [
+        "R65"
+      ],
+      "archive": "AR-65",
+      "alpha128XYWH": [
+        161,
+        15,
+        788,
+        1504
+      ],
+      "frameAlpha128XYWH": [
+        [
+          161,
+          15,
+          183,
+          724
+        ],
+        [
+          467,
+          16,
+          395,
+          723
+        ],
+        [
+          165,
+          781,
+          180,
+          738
+        ],
+        [
+          557,
+          783,
+          392,
+          736
+        ]
+      ],
+      "animationFrames": 4,
+      "frames": [
+        [
+          157,
+          11,
+          191,
+          732,
+          256,
+          739,
+          0.168508
+        ],
+        [
+          463,
+          12,
+          403,
+          731,
+          766,
+          739,
+          0.168741
+        ],
+        [
+          161,
+          777,
+          188,
+          746,
+          245,
+          1519,
+          0.165312
+        ],
+        [
+          553,
+          779,
+          400,
+          744,
+          642,
+          1519,
+          0.165761
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass19-malachite-idle"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Portrait du terminal AR-65 en R65 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS19_20261214.json",
+      "useSurface": "archive-terminal-and-drill",
+      "renderer": "drawEarthSignalV19",
+      "sourceLimit": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique."
+    },
+    {
+      "id": "atom-signal",
+      "path": "modules/alien-earth/v12/assets/raster-v12/atom-signal.png",
+      "bytes": 1621625,
+      "width": 1024,
+      "height": 1536,
+      "pngBitDepth": 8,
+      "pngColorType": 6,
+      "sha256": "e04f57ba4a2de72826cf646f6ff9ddfb59e60be70ef75ec722342b9811a9c129",
+      "gitBlobSha": "07e590f38829407bd1ec7d85c2fdc17ebfc57cfc",
+      "label": "Atom Eins · Signal gauche et droite · R68",
+      "kind": "cycle",
+      "character": "atom",
+      "rooms": [
+        "R68"
+      ],
+      "archive": "AR-68",
+      "alpha128XYWH": [
+        150,
+        12,
+        834,
+        1510
+      ],
+      "frameAlpha128XYWH": [
+        [
+          150,
+          12,
+          176,
+          740
+        ],
+        [
+          448,
+          12,
+          410,
+          739
+        ],
+        [
+          157,
+          778,
+          177,
+          742
+        ],
+        [
+          566,
+          780,
+          418,
+          742
+        ]
+      ],
+      "animationFrames": 4,
+      "frames": [
+        [
+          146,
+          8,
+          184,
+          748,
+          246,
+          752,
+          0.164865
+        ],
+        [
+          444,
+          8,
+          418,
+          747,
+          772,
+          751,
+          0.165088
+        ],
+        [
+          153,
+          774,
+          185,
+          750,
+          236,
+          1520,
+          0.16442
+        ],
+        [
+          562,
+          776,
+          426,
+          750,
+          656,
+          1522,
+          0.16442
+        ]
+      ],
+      "referenceKeys": [
+        "earth-pass19-atom-idle"
+      ],
+      "sourceClass": "project-supplied-sprite",
+      "scope": "Portrait du terminal AR-68 en R68 et exercice de lecture des gestes. Deux poses pour chacun des deux profils.",
+      "screenExact": false,
+      "sourcePixelsModifiedAfterGeneration": false,
+      "runtimeHookState": "implemented-in-this-checkout",
+      "visualValidation": "PASS19_20261214.json",
+      "useSurface": "archive-terminal-and-drill",
+      "renderer": "drawEarthSignalV19",
+      "sourceLimit": "Signes originaux d’après une silhouette du jeu. La personne représentée n’est pas ajoutée comme acteur physique."
     }
   ],
   "references": [
@@ -8607,6 +10627,166 @@
       "path": "modules/alien-earth/v12/assets/raster-v12/boy-idle.png",
       "sha256": "49a16a4e1cb05aed5eaee78dfe0628e2a438c307ef26b9ebd9106fbdc0c969a5",
       "sourceBaseCommit": "9f72a6bfc655f2bec3d70d606c4a020e79d8817f"
+    },
+    {
+      "id": "earth-pass19-kirsh-idle",
+      "label": "Kirsh — tenue grise",
+      "kind": "Illustration fournie dans le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/kirsh-idle.png",
+      "sha256": "5e6104a737c4e9e33d79576605b2bafc75de35f5f811b57124d10bac6fabba79",
+      "sourceBaseCommit": "f2938f2ec61bc28d3ebfdc778c9f9daf1301f228"
+    },
+    {
+      "id": "earth-pass19-siberian-idle",
+      "label": "Siberian — tresses et casque de communication",
+      "kind": "Illustration fournie dans le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/siberian-idle.png",
+      "sha256": "ededb5224cb3a64ecb6ec99916e29c91a14389e827f6dab99927117051e3b590",
+      "sourceBaseCommit": "f2938f2ec61bc28d3ebfdc778c9f9daf1301f228"
+    },
+    {
+      "id": "earth-pass19-curly-idle",
+      "label": "Curly — tenue de sauvetage",
+      "kind": "Illustration fournie dans le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/curly-idle.png",
+      "sha256": "6a70201431f6de776e85fe0a37e55e6fb41f17ff6716dc10d65208e686290e9e",
+      "sourceBaseCommit": "f2938f2ec61bc28d3ebfdc778c9f9daf1301f228"
+    },
+    {
+      "id": "earth-pass19-nibs-idle",
+      "label": "Nibs — tenue de sauvetage",
+      "kind": "Illustration fournie dans le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/nibs-idle.png",
+      "sha256": "e3047e1fb95f2ff5fc21173b990be09c897625e64b9c21131a19f28671c6cbb1",
+      "sourceBaseCommit": "f2938f2ec61bc28d3ebfdc778c9f9daf1301f228"
+    },
+    {
+      "id": "earth-pass19-smee-idle",
+      "label": "Smee — tenue grise, attente",
+      "kind": "Illustration fournie dans le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/smee-idle.png",
+      "sha256": "d2fee08cac8c921b6b8a1c297859de974f68c69cc48320599cac0f7819f89922",
+      "sourceBaseCommit": "f2938f2ec61bc28d3ebfdc778c9f9daf1301f228"
+    },
+    {
+      "id": "earth-pass19-slightly-idle",
+      "label": "Slightly — tenue grise, attente",
+      "kind": "Illustration fournie dans le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/slightly-idle.png",
+      "sha256": "014d27796578ed5ca12da4f6bc29e311b28aba1cef1f6b1062a8ddb5a1ad85b0",
+      "sourceBaseCommit": "f2938f2ec61bc28d3ebfdc778c9f9daf1301f228"
+    },
+    {
+      "id": "earth-pass19-clem-idle",
+      "label": "Clem — gilet olive du Maginot",
+      "kind": "Illustration fournie dans le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/clem-idle.png",
+      "sha256": "ec2b32f29fa605bd3725f3f4acc285d7820c9b503a0a0475c911b8c414ceadd6",
+      "sourceBaseCommit": "f2938f2ec61bc28d3ebfdc778c9f9daf1301f228"
+    },
+    {
+      "id": "earth-pass19-teng-idle",
+      "label": "Teng — veste marine à col brun",
+      "kind": "Illustration fournie dans le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/teng-idle.png",
+      "sha256": "388e2ef0222e863adc3532f49699987366417855b30b35bc590674986be29203",
+      "sourceBaseCommit": "f2938f2ec61bc28d3ebfdc778c9f9daf1301f228"
+    },
+    {
+      "id": "earth-pass19-petrovich-idle",
+      "label": "Petrovich — tenue du Maginot",
+      "kind": "Illustration fournie dans le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/petrovich-idle.png",
+      "sha256": "5efa2057d774c84507888906fe5d23bc760afadabddcc1cefbffb476fadc09a4",
+      "sourceBaseCommit": "f2938f2ec61bc28d3ebfdc778c9f9daf1301f228"
+    },
+    {
+      "id": "earth-pass19-morrow-idle",
+      "label": "Morrow — tenue de bord, mains libres",
+      "kind": "Illustration fournie dans le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/morrow-idle.png",
+      "sha256": "35ea3363c3f14dfeb2a18d2d7b79f2bf3c374e7688ff130472eeaa9f0ae007bc",
+      "sourceBaseCommit": "f2938f2ec61bc28d3ebfdc778c9f9daf1301f228"
+    },
+    {
+      "id": "earth-pass19-yutani-idle",
+      "label": "Yutani — portrait FX adapté",
+      "kind": "Illustration fournie dans le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/yutani-idle.png",
+      "sha256": "81b43c0e88379da4038ffc4400407175e483c8c8f9dfe64b8f1be523d68a1abd",
+      "sourceBaseCommit": "f2938f2ec61bc28d3ebfdc778c9f9daf1301f228"
+    },
+    {
+      "id": "earth-pass19-rashidi-idle",
+      "label": "Rashidi — débardeur gris",
+      "kind": "Illustration fournie dans le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/rashidi-idle.png",
+      "sha256": "740fded0df7889ccdc5188a3ccd9a2821efcbad5d42a75864fc9f00436f181fb",
+      "sourceBaseCommit": "f2938f2ec61bc28d3ebfdc778c9f9daf1301f228"
+    },
+    {
+      "id": "earth-pass19-tootles-idle",
+      "label": "Tootles — tenue grise, attente",
+      "kind": "Illustration fournie dans le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/tootles-idle.png",
+      "sha256": "81e4ba7e5e01445aadbe02ef219df22890a5992f09b34049df801bd4a5871f64",
+      "sourceBaseCommit": "f2938f2ec61bc28d3ebfdc778c9f9daf1301f228"
+    },
+    {
+      "id": "earth-pass19-rahim-idle",
+      "label": "Rahim — chemise olive",
+      "kind": "Illustration fournie dans le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/rahim-idle.png",
+      "sha256": "64f1255e5751438bce8faefdd73db3e5b273d01b9093aec922b6d0e5303c1ced",
+      "sourceBaseCommit": "f2938f2ec61bc28d3ebfdc778c9f9daf1301f228"
+    },
+    {
+      "id": "earth-pass19-chibuzo-idle",
+      "label": "Chibuzo — tenue du Maginot",
+      "kind": "Illustration fournie dans le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/chibuzo-idle.png",
+      "sha256": "22e39e311a8c4f9bf15416d529ec0aa11887871e4f5b00e8c44ad12c8930fe47",
+      "sourceBaseCommit": "f2938f2ec61bc28d3ebfdc778c9f9daf1301f228"
+    },
+    {
+      "id": "earth-pass19-sullivan-idle",
+      "label": "Sullivan · tenue MGT",
+      "kind": "Illustration fournie dans le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/sullivan-idle.png",
+      "sha256": "3086842476288b615328ef06071d94b1f51f28a0eb8b7041dee79446c14066a3",
+      "sourceBaseCommit": "f2938f2ec61bc28d3ebfdc778c9f9daf1301f228"
+    },
+    {
+      "id": "earth-pass19-zaveri-idle",
+      "label": "Dr. Zaveri — débardeur écru, sans outil",
+      "kind": "Illustration fournie dans le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/zaveri-idle.png",
+      "sha256": "5724bd90e1287b3b122f3cc0b1fbd873e553d3c3a9cab60b9c4fc24118002536",
+      "sourceBaseCommit": "f2938f2ec61bc28d3ebfdc778c9f9daf1301f228"
+    },
+    {
+      "id": "earth-pass19-shmuel-idle",
+      "label": "Shmuel — tenue du Maginot",
+      "kind": "Illustration fournie dans le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/shmuel-idle.png",
+      "sha256": "63abaa9e5091c844e3f9964f0aa5abbeaa390a68cbb0da222fa21450c5f81cb6",
+      "sourceBaseCommit": "f2938f2ec61bc28d3ebfdc778c9f9daf1301f228"
+    },
+    {
+      "id": "earth-pass19-malachite-idle",
+      "label": "Malachite — tenue du Maginot",
+      "kind": "Illustration fournie dans le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/malachite-idle.png",
+      "sha256": "e8eead391ce1962ee694d4ef06ca2165b640ac471c861baca3badc3a496795ce",
+      "sourceBaseCommit": "f2938f2ec61bc28d3ebfdc778c9f9daf1301f228"
+    },
+    {
+      "id": "earth-pass19-atom-idle",
+      "label": "Atom Eins — costume marine",
+      "kind": "Illustration fournie dans le dépôt",
+      "path": "modules/alien-earth/v12/assets/raster-v12/atom-idle.png",
+      "sha256": "094d8c6bde2b12cf0f57ff925c439dc9b0083bfe35bf8239dea319a5317d4de8",
+      "sourceBaseCommit": "f2938f2ec61bc28d3ebfdc778c9f9daf1301f228"
     }
   ],
   "originalModule": {
@@ -8628,9 +10808,9 @@
     }
   ],
   "verification": {
-    "pngSignature": "152 checked",
-    "pngIHDRDimensions": "152 checked",
-    "pngFormat": "80 RGBA8 and 72 RGB8",
+    "pngSignature": "172 checked",
+    "pngIHDRDimensions": "172 checked",
+    "pngFormat": "100 RGBA8 and 72 RGB8",
     "sha256": "calculated from exact PNG bytes",
     "base8NodeModuleTests": 1240,
     "base8RealBrowserChecks": 13,
@@ -9896,6 +12076,11 @@
       "report": "PASS18_20261214.json",
       "newOriginalPngs": 10,
       "newPoses": 40
+    },
+    "pass19_20261214": {
+      "report": "PASS19_20261214.json",
+      "newOriginalPngs": 20,
+      "newPoses": 80
     }
   },
   "history": [
@@ -10021,10 +12206,17 @@
       "generatedBytesTotal": 285311222,
       "sourceBaseCommit": "9f72a6bfc655f2bec3d70d606c4a020e79d8817f",
       "earlierVerificationPreserved": true
+    },
+    {
+      "phase": "before-pass19-signals",
+      "completedImages": 152,
+      "generatedBytesTotal": 302595836,
+      "sourceBaseCommit": "f2938f2ec61bc28d3ebfdc778c9f9daf1301f228",
+      "earlierVerificationPreserved": true
     }
   ],
   "validatedCodeCommit": "6ac32413c6b0c00d3e4d9fe8a35561ac430804b0",
-  "finalBrowserValidationScope": "PASS18_20261214.json couvre la marche basse de Wendy, les quatre interlocuteurs et la consultation des gestes.",
+  "finalBrowserValidationScope": "PASS19_20261214.json couvre les gestes des portraits dans vingt salles et l’exercice de lecture des signes.",
   "runtimeUnchangedSinceValidatedCommit": false,
-  "continuationBaseCommit": "9f72a6bfc655f2bec3d70d606c4a020e79d8817f"
+  "continuationBaseCommit": "f2938f2ec61bc28d3ebfdc778c9f9daf1301f228"
 }

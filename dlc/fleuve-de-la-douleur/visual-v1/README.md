@@ -4,6 +4,25 @@ Cette présentation dérive de la version récupérée `0.9.0-candidate.1`. Elle
 des sprites PNG individuels au jeu existant. Ce travail ne constitue pas une
 récupération de la version 0.10 autrefois restée locale.
 
+## PASS19 du 14 décembre 2026 — guide d’exploration
+
+Dans le [jeu](JOUER.html), appuyez sur **8** ou touchez **GUIDE** sous la mission. Le guide met le jeu en pause et affiche la suite des salles à traverser. **Échap** rend la main au personnage. Le bouton **Masquer le tracé** laisse la flèche et la distance à l’écran.
+
+Sur le terrain, la flèche donne le premier virage. Le tracé en pointillé contourne les obstacles du chemin local. La distance affichée s’arrête au prochain passage ou à la destination si elle se trouve dans la salle. Elle suit l’échelle du jeu de 42 unités par mètre. Le cercle devient vert lorsque la bonne interaction passe en tête de liste. Si le chemin est indisponible, le guide invite à consulter le plan. Il s’efface pendant les traversées, à couvert et en cabine.
+
+- Dans **Détours**, choisissez une tâche puis reprenez le jeu. Si vous aviez sélectionné **Mission**, ouvrez le guide et choisissez **Détour suivi**. Une escorte ou un détour inaccessible au personnage donne la priorité à la mission.
+- Posez un repère avec **M** ou **REPÈRE**. Dans le guide, choisissez le point de retour puis **Guider vers ce repère**. La sauvegarde conserve les douze derniers repères. Le choix du point de retour s’efface au chargement.
+- Sur écran tactile, maintenez **COURIR** avec une direction. En cabine, ce bouton devient **GUIDE** et **LAMPE** devient **PHARES**. La commande **BAS** devient **FREIN** comme auparavant. Les raccourcis clavier restent disponibles.
+
+La [couverture du guide](../../../scripts/river-of-pain-manifest.json) dénombre les destinations vérifiées en modes profondeur et latéral. Les contrôles couvrent les 49 objectifs des 16 chapitres, les 18 étapes des six détours et les 12 emplacements de repères. Les quatre actions tactiles comptent les libellés dédiés à la course, à la lampe, aux phares et au repère. Le guide réutilise les 190 sprites et les calculs du moteur sans ajouter d’image ni de champ de sauvegarde.
+
+Le contrôle Chromium utilise le clavier et une émulation tactile à quatre largeurs. Il commence au chapitre 1 puis importe deux sauvegardes validées par le jeu pour vérifier les chapitres 7 et 3. Il ne mesure pas les performances sur téléphone physique.
+
+```sh
+node --test scripts/verify-river-of-pain-sprites.mjs
+python scripts/verify-river-of-pain-sprites-browser.py --root . --guide-only --output /tmp/fleuve-guide
+```
+
 ## PASS18 du 14 décembre 2026 — courir sur le terrain
 
 Dans le [jeu](JOUER.html), maintenir **Maj** avec **Q** ou **D** en position debout. Anne peut courir au chapitre 2. Le chapitre 7 permet de suivre Newt en tenue de début de colonie. Sa deuxième tenue apparaît aux chapitres 15 et 16. Relâcher Maj pour repasser à la marche. La touche **C** conserve la marche basse.

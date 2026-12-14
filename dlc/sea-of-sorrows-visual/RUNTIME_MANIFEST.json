@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
   "root": "dlc/sea-of-sorrows-visual",
-  "revision": "0.10.16",
+  "revision": "0.10.17",
   "upstreamRuntime": "dlc/sea-of-sorrows",
   "originalRuntimeTree": "1024a04d3615e135a0a9de7cbff6819e107a2492",
   "files": [
     {
       "path": "dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json",
-      "sizeBytes": 558395,
-      "sha256": "f99671b517b3c85821a65649613a8e98860e5884cdb6c92bec5b12d730ee748e",
+      "sizeBytes": 576167,
+      "sha256": "d4f4445ca2f69d0424704f716bbfe465cd827b921eaeedf1fedbe93433b8163e",
       "public": false
     },
     {
       "path": "dlc/sea-of-sorrows-visual/galerie.html",
       "sizeBytes": 7923,
-      "sha256": "8921bdc4c382edd98ad8786b55ca5da1d87432b000829100ead748a266a6eb21",
+      "sha256": "d4bc179cef5544662dd9b9bd4d8998bef37713f611e72cad52ada23c78d5586a",
       "public": true
     },
     {
       "path": "dlc/sea-of-sorrows-visual/index.html",
       "sizeBytes": 7218,
-      "sha256": "e6cf64bb4ced5226fb1ad98a20c28b5f2993d1133ca827d5cf4acec0f64a627c",
+      "sha256": "7fc81526c89423fa235a521540609774a5fec2d405c3f1a6226bb7b32508116b",
       "public": true
     },
     {
@@ -594,6 +594,12 @@
       "sha256": "cbcc03f5745ead719548a25508364e42ae6f23fa57cbf0ac4b63934e338a451f"
     },
     {
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/audio-kiangya.png",
+      "public": true,
+      "sizeBytes": 2301464,
+      "sha256": "76e36850f68838eb392a9cc2eb8f6d223a3bea4037be609ff10afa70d3d5e2bc"
+    },
+    {
       "path": "dlc/sea-of-sorrows-visual/sprites/decor/battery.png",
       "sizeBytes": 2570228,
       "sha256": "403feaa4cfc3d8a4282397ff1301f0c4a5ddaf9a79b9086358e64741dc350787",
@@ -642,6 +648,12 @@
       "public": true
     },
     {
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/carlyle-section.png",
+      "public": true,
+      "sizeBytes": 2326575,
+      "sha256": "38116a13d4c44bb2338b4ab4a34f773f28e9dbbe6f096a7527a599b972cbf84c"
+    },
+    {
       "path": "dlc/sea-of-sorrows-visual/sprites/decor/carlyle.png",
       "public": true,
       "sizeBytes": 1705994,
@@ -658,6 +670,12 @@
       "sizeBytes": 2821558,
       "sha256": "88e8e6692212e29915668f526b5b770ba671a8850268866577593044afb09b9f",
       "public": true
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/contractual-section.png",
+      "public": true,
+      "sizeBytes": 1518709,
+      "sha256": "67abcfc14cd3405ff99af62134f98d3362865ba1b18245abb12be5ecca111aa0"
     },
     {
       "path": "dlc/sea-of-sorrows-visual/sprites/decor/contractual.png",
@@ -742,6 +760,12 @@
       "sizeBytes": 2304188,
       "sha256": "5bf03a94941b94757cfb6d4c7bc6cbf7d0eec9a07d670d48538ba61586622c2d",
       "public": true
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/hull-section.png",
+      "public": true,
+      "sizeBytes": 2525277,
+      "sha256": "5d66ad532f4a50ebf53a76431cb5474b096ca83e984d030eeaaf95ec32d63d68"
     },
     {
       "path": "dlc/sea-of-sorrows-visual/sprites/decor/landing.png",
@@ -856,6 +880,24 @@
       "sizeBytes": 2638307,
       "sha256": "e14df58149375e05000c5fe1f3ea49c45bc09b5ce220d17ac0be17ef96e16e97",
       "public": true
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/shuttle-descent.png",
+      "public": true,
+      "sizeBytes": 1845255,
+      "sha256": "36bd4ac2e382282bb13bd15de219c6d93275c47f118798dbd0e33f1ab434523d"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/shuttle-flight.png",
+      "public": true,
+      "sizeBytes": 1717842,
+      "sha256": "bd3af9295bd7ecddc8643fd1cca635501e666f958f57fbd7f4bc154867086265"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/shuttle-section.png",
+      "public": true,
+      "sizeBytes": 1899863,
+      "sha256": "8bde6880c7bd63bafc2876de110dc407bc97fe3e38bbac28518cabf97558355a"
     },
     {
       "path": "dlc/sea-of-sorrows-visual/sprites/decor/silica.png",
@@ -1513,20 +1555,20 @@
     },
     {
       "path": "dlc/sea-of-sorrows-visual/src/art-pack.js",
-      "sizeBytes": 108870,
-      "sha256": "6cfb9051b0dd3e4713f4ec15ce2b72fa7cfacd2efac038205912c34474c03987",
+      "sizeBytes": 112455,
+      "sha256": "fc0a56165b6f97bcf434d9647520c9b3335e9d8651775060fc20e00270f4f1cb",
       "public": true
     },
     {
       "path": "dlc/sea-of-sorrows-visual/src/equipment-ui.css",
-      "sizeBytes": 9567,
-      "sha256": "0ffc834c5331cbb8f524574b54a898a1e39b25728d342e6ed861aec2bb4eaaaf",
+      "sizeBytes": 10314,
+      "sha256": "9ed1bff11918e4327113a57103fa1d3944671a083dfc7705cc81c276aa3e8a23",
       "public": true
     },
     {
       "path": "dlc/sea-of-sorrows-visual/src/equipment-ui.js",
-      "sizeBytes": 37510,
-      "sha256": "74298d4dbb6889b72293b58c6d49886de9bf19192bb9438725cb3882c758579c",
+      "sizeBytes": 41490,
+      "sha256": "0fa82aea88d299d77b29c0b5534a7711185443d15cacd5ee1cd3d6f86a57b5b0",
       "public": true
     },
     {
@@ -1537,8 +1579,8 @@
     },
     {
       "path": "dlc/sea-of-sorrows-visual/src/png-renderer.js",
-      "sizeBytes": 67886,
-      "sha256": "069cbe7b02b3f31cde86830eba9296a753df0fe0878e7d01544275285771d584",
+      "sizeBytes": 70598,
+      "sha256": "3c3205d2ef1f1b4b42c2654df349a516e0e5cdf841b98eeb8cddf4c59d03cd1c",
       "public": true
     }
   ]

@@ -149,6 +149,13 @@ export async function buildCovenantHtmlV011(root) {
   assert.deepEqual(scripts, COVENANT_RUNTIME_FILES_V011.filter(name => name.endsWith('.js')));
   for (const file of scripts) {
     let code = await readFile(join(base, file), 'utf8');
+    if (file === 'app.js') {
+      // The recovered closure owns both the active mixer and the journal.
+      // Wire those instances once, leaving the archival source untouched.
+      const anchor = 'const sound=new Sound();';
+      assert.equal(code.split(anchor).length, 2, 'Expected a single Covenant mixer');
+      code = code.replace(anchor, anchor + '\nR.connectSurveyConsole(sound,settings,closePanel);');
+    }
     if (file === 'sprite-registry-v011.js') {
       code = 'globalThis.CovenantSpriteManifestV011=' + JSON.stringify(manifest).replaceAll('<', '\\u003c') + ';\n' + code;
     }

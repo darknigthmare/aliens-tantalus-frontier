@@ -1,0 +1,3296 @@
+{
+  "schema": 1,
+  "version": "0.10.17",
+  "date": "2026-12-14",
+  "parentCommit": "f2938f2ec61bc28d3ebfdc778c9f9daf1301f228",
+  "generationRecord": "GENERATION_0_10_17.json",
+  "originalCampaignChanged": false,
+  "canonicalOneToOneCertified": false,
+  "fullNovelCompared": false,
+  "browserFullCampaignPlayed": false,
+  "visualChecks": 163,
+  "metadata": {
+    "verifiedPngFiles": 243,
+    "verifiedBytes": 488829285,
+    "uniquePngHashes": 243,
+    "historicalPngFilesUnchanged": 119,
+    "historicalInventorySha256": "5aaa154ce42483758ffc2693dd117938f3c50fd4f3b50d01c17c3c99d746ee7e",
+    "previousEditionPngAndMetadataUnchanged": 236,
+    "previousEditionAssetRowsSha256": "aab77f99b1df80268beda6b90125febf9df9112e96f6fca5a5dfd07766ecc4d2",
+    "newThisEditionPngFiles": 7,
+    "newSourcePngFiles": 124,
+    "categories": {
+      "characters": 52,
+      "corpses": 1,
+      "creatures": 2,
+      "decor": 73,
+      "devices": 6,
+      "doors": 5,
+      "effects": 6,
+      "equipment": 26,
+      "objectives": 5,
+      "obstacles": 6,
+      "organic": 1,
+      "parasites": 4,
+      "planets": 2,
+      "stretchers": 6,
+      "terrain": 22,
+      "weapons": 4,
+      "backdrop": 22
+    },
+    "browserGameplayCertified": false
+  },
+  "inputs": [
+    {
+      "path": "dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json",
+      "sha256": "d4f4445ca2f69d0424704f716bbfe465cd827b921eaeedf1fedbe93433b8163e"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/RUNTIME_MANIFEST.json",
+      "sha256": "9afb8f1d264aeabf524a8dcb7768e4ba312f4c0c442b84b077a5c91b79f0e530"
+    },
+    {
+      "path": "docs/mer-des-chagrins-20261126/GENERATION_0_10_17.json",
+      "sha256": "e0cb91f8d8c4d50db152c679a5aae105460a73d3cd981f03d4b32d763c1039b5"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/data/campaign.json",
+      "sha256": "9e6a975031967dc2a18709f24e6cc23523c2418c827c8af6ac09a63e6a0bddf0"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/data/fidelity.json",
+      "sha256": "d96799d500c58e5cad44cb9042aacc569fe7b998569f738f97bb6f9e58b28359"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/src/core.js",
+      "sha256": "987dfd21417803619c2dfbe655f9daba090684d88a27ae3f406cf7988fb7001d"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/qa/tactical.cjs",
+      "sha256": "f5f6a7f59a2d202cbdf244b5c239d66d8b3399ea87eb72f0cb67dc04e820d618"
+    }
+  ],
+  "workLedger": {
+    "itemCount": 576,
+    "counts": {
+      "resolved-for-declared-scope": 504,
+      "partially-implemented": 12,
+      "open": 60
+    },
+    "priorResolved": 498,
+    "changedToResolved": 6
+  },
+  "engineJourneys": [
+    {
+      "storageTour": true,
+      "presentation": "HYBRID",
+      "difficulty": "exploration",
+      "passed": true,
+      "objectives": 33,
+      "rooms": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s06",
+        "s05",
+        "s07",
+        "s08",
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s41",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s42",
+        "s47",
+        "s48",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s43",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s44",
+        "s30",
+        "s31",
+        "s32",
+        "s33",
+        "s34",
+        "s35",
+        "s45",
+        "s49",
+        "s50",
+        "s36",
+        "s46",
+        "s37",
+        "s38",
+        "s39",
+        "s40"
+      ],
+      "ticks": 20201,
+      "simulationSeconds": 1010.0499999996291
+    },
+    {
+      "storageTour": true,
+      "presentation": "CLASSIC",
+      "difficulty": "exploration",
+      "passed": true,
+      "objectives": 33,
+      "rooms": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s06",
+        "s05",
+        "s07",
+        "s08",
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s41",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s42",
+        "s47",
+        "s48",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s43",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s44",
+        "s30",
+        "s31",
+        "s32",
+        "s33",
+        "s34",
+        "s35",
+        "s45",
+        "s49",
+        "s50",
+        "s36",
+        "s46",
+        "s37",
+        "s38",
+        "s39",
+        "s40"
+      ],
+      "ticks": 20467,
+      "simulationSeconds": 1023.349999999617
+    }
+  ],
+  "browser": {
+    "engine": "Chromium",
+    "version": "154.0.8037.57",
+    "source": "Local HTTP, dlc/sea-of-sorrows-visual/?qa",
+    "viewport": [
+      1220,
+      780
+    ],
+    "errors": [],
+    "method": "Reprises locales d’exploration. Lecture des appels drawImage et des matrices du canevas, comparaison de la sauvegarde avant et après chaque rendu. Contrôle des accès, de l’ouverture des plans et de la prévisualisation d’itinéraire. Chaque franchissement est rejoué en mode mouvement réduit. Les deux campagnes complètes sont celles du moteur. La note audio est séparée de la campagne du roman.",
+    "plans": [
+      {
+        "mode": "HYBRID",
+        "save": "s03",
+        "room": "s03",
+        "key": "carlyle-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section"
+        ],
+        "section": {
+          "asset": "decor/carlyle-section",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/carlyle",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s03",
+            "enabled": false
+          }
+        ],
+        "selected": null,
+        "status": "Carlyle · Évacuation sanitaire"
+      },
+      {
+        "mode": "HYBRID",
+        "save": "s07",
+        "room": "s07",
+        "key": "contractual-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "audio-kiangya"
+        ],
+        "section": {
+          "asset": "decor/contractual-section",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/contractual",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s07",
+            "enabled": false
+          }
+        ],
+        "selected": null,
+        "status": "Transport sous contrat · Coursive sous garde"
+      },
+      {
+        "mode": "HYBRID",
+        "save": "s08",
+        "room": "s08",
+        "key": "contractual-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "audio-kiangya"
+        ],
+        "section": {
+          "asset": "decor/contractual-section",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/contractual",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s07",
+            "enabled": true
+          },
+          {
+            "id": "s08",
+            "enabled": false
+          }
+        ],
+        "selected": "s07",
+        "status": "Transport sous contrat · Coursive sous garde"
+      },
+      {
+        "mode": "HYBRID",
+        "save": "s09",
+        "room": "s09",
+        "key": "contractual-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section"
+        ],
+        "section": {
+          "asset": "decor/contractual-section",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/contractual",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s07",
+            "enabled": true
+          },
+          {
+            "id": "s08",
+            "enabled": true
+          },
+          {
+            "id": "s09",
+            "enabled": false
+          }
+        ],
+        "selected": "s07",
+        "status": "Transport sous contrat · Contrat accepté"
+      },
+      {
+        "mode": "HYBRID",
+        "save": "s10",
+        "room": "s10",
+        "key": "contractual-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "shuttle-section"
+        ],
+        "section": {
+          "asset": "decor/contractual-section",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/contractual",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s07",
+            "enabled": true
+          },
+          {
+            "id": "s08",
+            "enabled": true
+          },
+          {
+            "id": "s09",
+            "enabled": true
+          },
+          {
+            "id": "s10",
+            "enabled": false
+          }
+        ],
+        "selected": "s07",
+        "status": "Transport sous contrat · Contrat accepté"
+      },
+      {
+        "mode": "HYBRID",
+        "save": "s38",
+        "room": "s38",
+        "key": "contractual-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "shuttle-section",
+          "hull-section"
+        ],
+        "section": {
+          "asset": "decor/contractual-section",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/contractual",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s07",
+            "enabled": false
+          },
+          {
+            "id": "s08",
+            "enabled": false
+          },
+          {
+            "id": "s09",
+            "enabled": false
+          },
+          {
+            "id": "s10",
+            "enabled": false
+          },
+          {
+            "id": "s38",
+            "enabled": false
+          }
+        ],
+        "selected": null,
+        "status": "Transport sous contrat · Retour à bord"
+      },
+      {
+        "mode": "HYBRID",
+        "save": "s39",
+        "room": "s39",
+        "key": "contractual-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "shuttle-section",
+          "hull-section"
+        ],
+        "section": {
+          "asset": "decor/contractual-section",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/contractual",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s07",
+            "enabled": false
+          },
+          {
+            "id": "s08",
+            "enabled": false
+          },
+          {
+            "id": "s09",
+            "enabled": false
+          },
+          {
+            "id": "s10",
+            "enabled": false
+          },
+          {
+            "id": "s38",
+            "enabled": true
+          },
+          {
+            "id": "s39",
+            "enabled": false
+          }
+        ],
+        "selected": "s38",
+        "status": "Transport sous contrat · Retour à bord"
+      },
+      {
+        "mode": "HYBRID",
+        "save": "s40",
+        "room": "s40",
+        "key": "contractual-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "shuttle-section",
+          "hull-section"
+        ],
+        "section": {
+          "asset": "decor/contractual-section",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/contractual",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s07",
+            "enabled": false
+          },
+          {
+            "id": "s08",
+            "enabled": false
+          },
+          {
+            "id": "s09",
+            "enabled": false
+          },
+          {
+            "id": "s10",
+            "enabled": false
+          },
+          {
+            "id": "s38",
+            "enabled": true
+          },
+          {
+            "id": "s39",
+            "enabled": true
+          },
+          {
+            "id": "s40",
+            "enabled": false
+          }
+        ],
+        "selected": "s38",
+        "status": "Transport sous contrat · Retour à bord"
+      },
+      {
+        "mode": "HYBRID",
+        "save": "s10",
+        "room": "s10",
+        "key": "shuttle-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "shuttle-section"
+        ],
+        "section": {
+          "asset": "decor/shuttle-section",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/dropship",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s10",
+            "enabled": false
+          }
+        ],
+        "selected": null,
+        "status": "Navette · En baie"
+      },
+      {
+        "mode": "HYBRID",
+        "save": "s11",
+        "room": "s11",
+        "key": "shuttle-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "shuttle-section"
+        ],
+        "section": {
+          "asset": "decor/shuttle-section",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/dropship",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s10",
+            "enabled": false
+          },
+          {
+            "id": "s11",
+            "enabled": false
+          }
+        ],
+        "selected": null,
+        "status": "Navette · Au sol"
+      },
+      {
+        "mode": "HYBRID",
+        "save": "s37",
+        "room": "s37",
+        "key": "shuttle-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "shuttle-section",
+          "hull-section"
+        ],
+        "section": {
+          "asset": "decor/shuttle-section",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/dropship",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s10",
+            "enabled": false
+          },
+          {
+            "id": "s11",
+            "enabled": true
+          },
+          {
+            "id": "s37",
+            "enabled": false
+          }
+        ],
+        "selected": "s11",
+        "status": "Navette · Balise allumée"
+      },
+      {
+        "mode": "HYBRID",
+        "save": "beacon",
+        "room": "s11",
+        "key": "shuttle-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "shuttle-section",
+          "hull-section"
+        ],
+        "section": {
+          "asset": "decor/shuttle-section",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/dropship",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s10",
+            "enabled": false
+          },
+          {
+            "id": "s11",
+            "enabled": false
+          }
+        ],
+        "selected": null,
+        "status": "Navette · Balise allumée"
+      },
+      {
+        "mode": "HYBRID",
+        "save": "aboard",
+        "room": "s37",
+        "key": "shuttle-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "shuttle-section",
+          "hull-section"
+        ],
+        "section": {
+          "asset": "decor/shuttle-section",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/dropship",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s10",
+            "enabled": false
+          },
+          {
+            "id": "s11",
+            "enabled": true
+          },
+          {
+            "id": "s37",
+            "enabled": false
+          }
+        ],
+        "selected": "s11",
+        "status": "Navette · Convoi embarqué"
+      },
+      {
+        "mode": "HYBRID",
+        "save": "s19",
+        "room": "s19",
+        "key": "hull-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "shuttle-section",
+          "hull-section"
+        ],
+        "section": {
+          "asset": "decor/hull-section",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/carene",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s19",
+            "enabled": false
+          }
+        ],
+        "selected": null,
+        "status": "Carène enfouie · Coque repérée"
+      },
+      {
+        "mode": "HYBRID",
+        "save": "s20",
+        "room": "s20",
+        "key": "hull-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "shuttle-section",
+          "hull-section"
+        ],
+        "section": {
+          "asset": "decor/hull-section",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/carene",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s19",
+            "enabled": true
+          },
+          {
+            "id": "s20",
+            "enabled": false
+          }
+        ],
+        "selected": "s19",
+        "status": "Carène enfouie · Brèche franchie"
+      },
+      {
+        "mode": "HYBRID",
+        "save": "s07",
+        "room": "s07",
+        "key": "audio-kiangya",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "audio-kiangya"
+        ],
+        "section": {
+          "asset": "decor/audio-kiangya",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "outside": null,
+        "options": [],
+        "selected": null,
+        "status": "Variante audio · Kiangya · Hors campagne · aucun itinéraire"
+      },
+      {
+        "mode": "HYBRID",
+        "save": "s08",
+        "room": "s08",
+        "key": "audio-kiangya",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "audio-kiangya"
+        ],
+        "section": {
+          "asset": "decor/audio-kiangya",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "outside": null,
+        "options": [],
+        "selected": null,
+        "status": "Variante audio · Kiangya · Hors campagne · aucun itinéraire"
+      },
+      {
+        "mode": "HYBRID",
+        "save": "s01",
+        "room": "s01",
+        "hidden": true
+      },
+      {
+        "mode": "CLASSIC",
+        "save": "s03",
+        "room": "s03",
+        "key": "carlyle-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section"
+        ],
+        "section": {
+          "asset": "decor/carlyle-section",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/carlyle",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s03",
+            "enabled": false
+          }
+        ],
+        "selected": null,
+        "status": "Carlyle · Évacuation sanitaire"
+      },
+      {
+        "mode": "CLASSIC",
+        "save": "s07",
+        "room": "s07",
+        "key": "contractual-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "audio-kiangya"
+        ],
+        "section": {
+          "asset": "decor/contractual-section",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/contractual",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s07",
+            "enabled": false
+          }
+        ],
+        "selected": null,
+        "status": "Transport sous contrat · Coursive sous garde"
+      },
+      {
+        "mode": "CLASSIC",
+        "save": "s08",
+        "room": "s08",
+        "key": "contractual-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "audio-kiangya"
+        ],
+        "section": {
+          "asset": "decor/contractual-section",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/contractual",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s07",
+            "enabled": true
+          },
+          {
+            "id": "s08",
+            "enabled": false
+          }
+        ],
+        "selected": "s07",
+        "status": "Transport sous contrat · Coursive sous garde"
+      },
+      {
+        "mode": "CLASSIC",
+        "save": "s09",
+        "room": "s09",
+        "key": "contractual-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section"
+        ],
+        "section": {
+          "asset": "decor/contractual-section",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/contractual",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s07",
+            "enabled": true
+          },
+          {
+            "id": "s08",
+            "enabled": true
+          },
+          {
+            "id": "s09",
+            "enabled": false
+          }
+        ],
+        "selected": "s07",
+        "status": "Transport sous contrat · Contrat accepté"
+      },
+      {
+        "mode": "CLASSIC",
+        "save": "s10",
+        "room": "s10",
+        "key": "contractual-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "shuttle-section"
+        ],
+        "section": {
+          "asset": "decor/contractual-section",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/contractual",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s07",
+            "enabled": true
+          },
+          {
+            "id": "s08",
+            "enabled": true
+          },
+          {
+            "id": "s09",
+            "enabled": true
+          },
+          {
+            "id": "s10",
+            "enabled": false
+          }
+        ],
+        "selected": "s07",
+        "status": "Transport sous contrat · Contrat accepté"
+      },
+      {
+        "mode": "CLASSIC",
+        "save": "s38",
+        "room": "s38",
+        "key": "contractual-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "shuttle-section",
+          "hull-section"
+        ],
+        "section": {
+          "asset": "decor/contractual-section",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/contractual",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s07",
+            "enabled": false
+          },
+          {
+            "id": "s08",
+            "enabled": false
+          },
+          {
+            "id": "s09",
+            "enabled": false
+          },
+          {
+            "id": "s10",
+            "enabled": false
+          },
+          {
+            "id": "s38",
+            "enabled": false
+          }
+        ],
+        "selected": null,
+        "status": "Transport sous contrat · Retour à bord"
+      },
+      {
+        "mode": "CLASSIC",
+        "save": "s39",
+        "room": "s39",
+        "key": "contractual-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "shuttle-section",
+          "hull-section"
+        ],
+        "section": {
+          "asset": "decor/contractual-section",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/contractual",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s07",
+            "enabled": false
+          },
+          {
+            "id": "s08",
+            "enabled": false
+          },
+          {
+            "id": "s09",
+            "enabled": false
+          },
+          {
+            "id": "s10",
+            "enabled": false
+          },
+          {
+            "id": "s38",
+            "enabled": true
+          },
+          {
+            "id": "s39",
+            "enabled": false
+          }
+        ],
+        "selected": "s38",
+        "status": "Transport sous contrat · Retour à bord"
+      },
+      {
+        "mode": "CLASSIC",
+        "save": "s40",
+        "room": "s40",
+        "key": "contractual-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "shuttle-section",
+          "hull-section"
+        ],
+        "section": {
+          "asset": "decor/contractual-section",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/contractual",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s07",
+            "enabled": false
+          },
+          {
+            "id": "s08",
+            "enabled": false
+          },
+          {
+            "id": "s09",
+            "enabled": false
+          },
+          {
+            "id": "s10",
+            "enabled": false
+          },
+          {
+            "id": "s38",
+            "enabled": true
+          },
+          {
+            "id": "s39",
+            "enabled": true
+          },
+          {
+            "id": "s40",
+            "enabled": false
+          }
+        ],
+        "selected": "s38",
+        "status": "Transport sous contrat · Retour à bord"
+      },
+      {
+        "mode": "CLASSIC",
+        "save": "s10",
+        "room": "s10",
+        "key": "shuttle-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "shuttle-section"
+        ],
+        "section": {
+          "asset": "decor/shuttle-section",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/dropship",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s10",
+            "enabled": false
+          }
+        ],
+        "selected": null,
+        "status": "Navette · En baie"
+      },
+      {
+        "mode": "CLASSIC",
+        "save": "s11",
+        "room": "s11",
+        "key": "shuttle-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "shuttle-section"
+        ],
+        "section": {
+          "asset": "decor/shuttle-section",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/dropship",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s10",
+            "enabled": false
+          },
+          {
+            "id": "s11",
+            "enabled": false
+          }
+        ],
+        "selected": null,
+        "status": "Navette · Au sol"
+      },
+      {
+        "mode": "CLASSIC",
+        "save": "s37",
+        "room": "s37",
+        "key": "shuttle-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "shuttle-section",
+          "hull-section"
+        ],
+        "section": {
+          "asset": "decor/shuttle-section",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/dropship",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s10",
+            "enabled": false
+          },
+          {
+            "id": "s11",
+            "enabled": true
+          },
+          {
+            "id": "s37",
+            "enabled": false
+          }
+        ],
+        "selected": "s11",
+        "status": "Navette · Balise allumée"
+      },
+      {
+        "mode": "CLASSIC",
+        "save": "beacon",
+        "room": "s11",
+        "key": "shuttle-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "shuttle-section",
+          "hull-section"
+        ],
+        "section": {
+          "asset": "decor/shuttle-section",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/dropship",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s10",
+            "enabled": false
+          },
+          {
+            "id": "s11",
+            "enabled": false
+          }
+        ],
+        "selected": null,
+        "status": "Navette · Balise allumée"
+      },
+      {
+        "mode": "CLASSIC",
+        "save": "aboard",
+        "room": "s37",
+        "key": "shuttle-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "shuttle-section",
+          "hull-section"
+        ],
+        "section": {
+          "asset": "decor/shuttle-section",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/dropship",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s10",
+            "enabled": false
+          },
+          {
+            "id": "s11",
+            "enabled": true
+          },
+          {
+            "id": "s37",
+            "enabled": false
+          }
+        ],
+        "selected": "s11",
+        "status": "Navette · Convoi embarqué"
+      },
+      {
+        "mode": "CLASSIC",
+        "save": "s19",
+        "room": "s19",
+        "key": "hull-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "shuttle-section",
+          "hull-section"
+        ],
+        "section": {
+          "asset": "decor/hull-section",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/carene",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s19",
+            "enabled": false
+          }
+        ],
+        "selected": null,
+        "status": "Carène enfouie · Coque repérée"
+      },
+      {
+        "mode": "CLASSIC",
+        "save": "s20",
+        "room": "s20",
+        "key": "hull-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "shuttle-section",
+          "hull-section"
+        ],
+        "section": {
+          "asset": "decor/hull-section",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/carene",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s19",
+            "enabled": true
+          },
+          {
+            "id": "s20",
+            "enabled": false
+          }
+        ],
+        "selected": "s19",
+        "status": "Carène enfouie · Brèche franchie"
+      },
+      {
+        "mode": "CLASSIC",
+        "save": "s07",
+        "room": "s07",
+        "key": "audio-kiangya",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "audio-kiangya"
+        ],
+        "section": {
+          "asset": "decor/audio-kiangya",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "outside": null,
+        "options": [],
+        "selected": null,
+        "status": "Variante audio · Kiangya · Hors campagne · aucun itinéraire"
+      },
+      {
+        "mode": "CLASSIC",
+        "save": "s08",
+        "room": "s08",
+        "key": "audio-kiangya",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "audio-kiangya"
+        ],
+        "section": {
+          "asset": "decor/audio-kiangya",
+          "width": 1066,
+          "height": 176,
+          "inside": true
+        },
+        "outside": null,
+        "options": [],
+        "selected": null,
+        "status": "Variante audio · Kiangya · Hors campagne · aucun itinéraire"
+      },
+      {
+        "mode": "CLASSIC",
+        "save": "s01",
+        "room": "s01",
+        "hidden": true
+      }
+    ],
+    "crossings": [
+      {
+        "mode": "HYBRID",
+        "key": "link-10-a",
+        "before": {
+          "room": "s10",
+          "clock": 10.800000000000018,
+          "craft": [
+            {
+              "name": "dropship",
+              "x": -217.31249660253525,
+              "y": 353.624983408803,
+              "height": 169.04999435299737,
+              "inside": false
+            }
+          ]
+        },
+        "series": [
+          {
+            "room": "s11",
+            "clock": 0,
+            "craft": [
+              {
+                "name": "shuttle-flight",
+                "x": 536.3424901422859,
+                "y": 89.48212389457846,
+                "height": 35.048852224853796,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "room": "s11",
+            "clock": 0.9500000000000003,
+            "craft": [
+              {
+                "name": "shuttle-flight",
+                "x": 559.9363287246167,
+                "y": 99.9400848399091,
+                "height": 38.48768871123169,
+                "inside": true
+              }
+            ]
+          }
+        ],
+        "paused": {
+          "room": "s11",
+          "clock": 0.9500000000000003,
+          "craft": [
+            {
+              "name": "shuttle-flight",
+              "x": 559.9363287246167,
+              "y": 99.9400848399091,
+              "height": 38.48768871123169,
+              "inside": true
+            }
+          ]
+        },
+        "valid": true,
+        "middle": {
+          "room": "s11",
+          "clock": 1.7500000000000009,
+          "craft": [
+            {
+              "name": "shuttle-descent",
+              "x": 597.0799166558868,
+              "y": 124.24825085082969,
+              "height": 57.50816959294959,
+              "inside": true
+            }
+          ]
+        },
+        "late": {
+          "room": "s11",
+          "clock": 2.549999999999999,
+          "craft": [
+            {
+              "name": "dropship",
+              "x": 609.9999874636532,
+              "y": 149.07617829075508,
+              "height": 53.81801635590124,
+              "inside": true
+            }
+          ]
+        },
+        "end": {
+          "room": "s11",
+          "clock": 3.349999999999996,
+          "craft": []
+        },
+        "reloaded": {
+          "room": "s11",
+          "clock": 2.549999999999999,
+          "craft": []
+        },
+        "reduced": {
+          "room": "s11",
+          "clock": 0.49999999999999994,
+          "craft": []
+        }
+      },
+      {
+        "mode": "HYBRID",
+        "key": "link-43-a",
+        "before": {
+          "room": "s37",
+          "clock": 58.6999999999988,
+          "craft": [
+            {
+              "name": "dropship",
+              "x": 597.7999906539917,
+              "y": 353.624983408803,
+              "height": 132.01999937127846,
+              "inside": true
+            }
+          ]
+        },
+        "series": [
+          {
+            "room": "s38",
+            "clock": 0,
+            "craft": [
+              {
+                "name": "dropship",
+                "x": 609.9999874636532,
+                "y": 149.07617829075508,
+                "height": 53.81801635590124,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "room": "s38",
+            "clock": 0.9500000000000003,
+            "craft": [
+              {
+                "name": "shuttle-descent",
+                "x": 613.5791910249742,
+                "y": 136.07712504681984,
+                "height": 59.29157766475989,
+                "inside": true
+              }
+            ]
+          }
+        ],
+        "paused": {
+          "room": "s38",
+          "clock": 0.9500000000000003,
+          "craft": [
+            {
+              "name": "shuttle-descent",
+              "x": 613.5791910249742,
+              "y": 136.07712504681984,
+              "height": 59.29157766475989,
+              "inside": true
+            }
+          ]
+        },
+        "valid": true,
+        "middle": {
+          "room": "s38",
+          "clock": 1.7500000000000009,
+          "craft": [
+            {
+              "name": "shuttle-descent",
+              "x": 645.6013172217533,
+              "y": 107.7667920185471,
+              "height": 53.17774196483988,
+              "inside": true
+            }
+          ]
+        },
+        "late": {
+          "room": "s38",
+          "clock": 2.549999999999999,
+          "craft": [
+            {
+              "name": "shuttle-flight",
+              "x": 678.8650050341483,
+              "y": 91.45234297251889,
+              "height": 35.747366106645735,
+              "inside": true
+            }
+          ]
+        },
+        "end": {
+          "room": "s38",
+          "clock": 3.349999999999996,
+          "craft": []
+        },
+        "reloaded": {
+          "room": "s38",
+          "clock": 2.549999999999999,
+          "craft": []
+        },
+        "reduced": {
+          "room": "s38",
+          "clock": 0.49999999999999994,
+          "craft": []
+        }
+      },
+      {
+        "mode": "HYBRID",
+        "key": "link-42-a",
+        "before": {
+          "room": "s11",
+          "clock": 32.600000000000286,
+          "craft": []
+        },
+        "series": [
+          {
+            "room": "s37",
+            "clock": 0,
+            "craft": [
+              {
+                "name": "dropship",
+                "x": 597.7999906539917,
+                "y": 353.624983408803,
+                "height": 132.01999937127846,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "room": "s37",
+            "clock": 0.9500000000000003,
+            "craft": [
+              {
+                "name": "dropship",
+                "x": 597.7999906539917,
+                "y": 353.624983408803,
+                "height": 132.01999937127846,
+                "inside": true
+              }
+            ]
+          }
+        ],
+        "paused": {
+          "room": "s37",
+          "clock": 0.9500000000000003,
+          "craft": [
+            {
+              "name": "dropship",
+              "x": 597.7999906539917,
+              "y": 353.624983408803,
+              "height": 132.01999937127846,
+              "inside": true
+            }
+          ]
+        },
+        "valid": true,
+        "middle": {
+          "room": "s37",
+          "clock": 1.7500000000000009,
+          "craft": [
+            {
+              "name": "dropship",
+              "x": 597.7999906539917,
+              "y": 353.624983408803,
+              "height": 132.01999937127846,
+              "inside": true
+            }
+          ]
+        },
+        "late": {
+          "room": "s37",
+          "clock": 2.549999999999999,
+          "craft": [
+            {
+              "name": "dropship",
+              "x": 597.7999906539917,
+              "y": 353.624983408803,
+              "height": 132.01999937127846,
+              "inside": true
+            }
+          ]
+        },
+        "end": {
+          "room": "s37",
+          "clock": 3.349999999999996,
+          "craft": [
+            {
+              "name": "dropship",
+              "x": 597.7999906539917,
+              "y": 353.624983408803,
+              "height": 132.01999937127846,
+              "inside": true
+            }
+          ]
+        },
+        "reloaded": {
+          "room": "s37",
+          "clock": 2.549999999999999,
+          "craft": [
+            {
+              "name": "dropship",
+              "x": 597.7999906539917,
+              "y": 353.624983408803,
+              "height": 132.01999937127846,
+              "inside": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s37",
+          "clock": 0.49999999999999994,
+          "craft": [
+            {
+              "name": "dropship",
+              "x": 597.7999906539917,
+              "y": 353.624983408803,
+              "height": 132.01999937127846,
+              "inside": true
+            }
+          ]
+        }
+      },
+      {
+        "mode": "HYBRID",
+        "key": "link-42-b",
+        "before": {
+          "room": "s37",
+          "clock": 0.6,
+          "craft": [
+            {
+              "name": "dropship",
+              "x": 597.7999906539917,
+              "y": 353.624983408803,
+              "height": 132.01999937127846,
+              "inside": true
+            }
+          ]
+        },
+        "series": [
+          {
+            "room": "s11",
+            "clock": 32.70000000000028,
+            "craft": []
+          },
+          {
+            "room": "s11",
+            "clock": 33.650000000000226,
+            "craft": []
+          }
+        ],
+        "paused": {
+          "room": "s11",
+          "clock": 33.650000000000226,
+          "craft": []
+        },
+        "valid": true,
+        "middle": {
+          "room": "s11",
+          "clock": 34.45000000000018,
+          "craft": []
+        },
+        "late": {
+          "room": "s11",
+          "clock": 35.250000000000135,
+          "craft": []
+        },
+        "end": {
+          "room": "s11",
+          "clock": 36.05000000000009,
+          "craft": []
+        },
+        "reloaded": {
+          "room": "s11",
+          "clock": 35.250000000000135,
+          "craft": []
+        },
+        "reduced": {
+          "room": "s11",
+          "clock": 33.20000000000025,
+          "craft": []
+        }
+      },
+      {
+        "mode": "HYBRID",
+        "key": "link-02-a",
+        "before": {
+          "room": "s02",
+          "clock": 12.650000000000045,
+          "craft": []
+        },
+        "series": [
+          {
+            "room": "s03",
+            "clock": 0,
+            "craft": []
+          },
+          {
+            "room": "s03",
+            "clock": 0.9500000000000003,
+            "craft": []
+          }
+        ],
+        "paused": {
+          "room": "s03",
+          "clock": 0.9500000000000003,
+          "craft": []
+        },
+        "valid": true,
+        "middle": {
+          "room": "s03",
+          "clock": 1.7500000000000009,
+          "craft": []
+        },
+        "late": {
+          "room": "s03",
+          "clock": 2.549999999999999,
+          "craft": []
+        },
+        "end": {
+          "room": "s03",
+          "clock": 3.349999999999996,
+          "craft": []
+        },
+        "reloaded": {
+          "room": "s03",
+          "clock": 2.549999999999999,
+          "craft": []
+        },
+        "reduced": {
+          "room": "s03",
+          "clock": 0.49999999999999994,
+          "craft": []
+        }
+      },
+      {
+        "mode": "HYBRID",
+        "key": "link-03-a",
+        "before": {
+          "room": "s03",
+          "clock": 8.449999999999985,
+          "craft": []
+        },
+        "series": [
+          {
+            "room": "s04",
+            "clock": 0,
+            "craft": []
+          },
+          {
+            "room": "s04",
+            "clock": 0.9500000000000003,
+            "craft": []
+          }
+        ],
+        "paused": {
+          "room": "s04",
+          "clock": 0.9500000000000003,
+          "craft": []
+        },
+        "valid": true,
+        "middle": {
+          "room": "s04",
+          "clock": 1.7500000000000009,
+          "craft": []
+        },
+        "late": {
+          "room": "s04",
+          "clock": 2.549999999999999,
+          "craft": []
+        },
+        "end": {
+          "room": "s04",
+          "clock": 3.349999999999996,
+          "craft": []
+        },
+        "reloaded": {
+          "room": "s04",
+          "clock": 2.549999999999999,
+          "craft": []
+        },
+        "reduced": {
+          "room": "s04",
+          "clock": 0.49999999999999994,
+          "craft": []
+        }
+      },
+      {
+        "mode": "HYBRID",
+        "key": "link-06-a",
+        "before": {
+          "room": "s05",
+          "clock": 7.89999999999998,
+          "craft": []
+        },
+        "series": [
+          {
+            "room": "s07",
+            "clock": 0,
+            "craft": []
+          },
+          {
+            "room": "s07",
+            "clock": 0.9500000000000003,
+            "craft": []
+          }
+        ],
+        "paused": {
+          "room": "s07",
+          "clock": 0.9500000000000003,
+          "craft": []
+        },
+        "valid": true,
+        "middle": {
+          "room": "s07",
+          "clock": 1.7500000000000009,
+          "craft": []
+        },
+        "late": {
+          "room": "s07",
+          "clock": 2.549999999999999,
+          "craft": []
+        },
+        "end": {
+          "room": "s07",
+          "clock": 3.349999999999996,
+          "craft": []
+        },
+        "reloaded": {
+          "room": "s07",
+          "clock": 2.549999999999999,
+          "craft": []
+        },
+        "reduced": {
+          "room": "s07",
+          "clock": 0.49999999999999994,
+          "craft": []
+        }
+      },
+      {
+        "mode": "HYBRID",
+        "key": "link-07-a",
+        "before": {
+          "room": "s07",
+          "clock": 7.149999999999983,
+          "craft": []
+        },
+        "series": [
+          {
+            "room": "s08",
+            "clock": 0,
+            "craft": []
+          },
+          {
+            "room": "s08",
+            "clock": 0.9500000000000003,
+            "craft": []
+          }
+        ],
+        "paused": {
+          "room": "s08",
+          "clock": 0.9500000000000003,
+          "craft": []
+        },
+        "valid": true,
+        "middle": {
+          "room": "s08",
+          "clock": 1.7500000000000009,
+          "craft": []
+        },
+        "late": {
+          "room": "s08",
+          "clock": 2.549999999999999,
+          "craft": []
+        },
+        "end": {
+          "room": "s08",
+          "clock": 3.349999999999996,
+          "craft": []
+        },
+        "reloaded": {
+          "room": "s08",
+          "clock": 2.549999999999999,
+          "craft": []
+        },
+        "reduced": {
+          "room": "s08",
+          "clock": 0.49999999999999994,
+          "craft": []
+        }
+      },
+      {
+        "mode": "HYBRID",
+        "key": "link-20-a",
+        "before": {
+          "room": "s19",
+          "clock": 19.650000000000144,
+          "craft": []
+        },
+        "series": [
+          {
+            "room": "s20",
+            "clock": 0,
+            "craft": []
+          },
+          {
+            "room": "s20",
+            "clock": 0.9500000000000003,
+            "craft": []
+          }
+        ],
+        "paused": {
+          "room": "s20",
+          "clock": 0.9500000000000003,
+          "craft": []
+        },
+        "valid": true,
+        "middle": {
+          "room": "s20",
+          "clock": 1.7500000000000009,
+          "craft": []
+        },
+        "late": {
+          "room": "s20",
+          "clock": 2.549999999999999,
+          "craft": []
+        },
+        "end": {
+          "room": "s20",
+          "clock": 3.349999999999996,
+          "craft": []
+        },
+        "reloaded": {
+          "room": "s20",
+          "clock": 2.549999999999999,
+          "craft": []
+        },
+        "reduced": {
+          "room": "s20",
+          "clock": 0.49999999999999994,
+          "craft": []
+        }
+      },
+      {
+        "mode": "HYBRID",
+        "key": "link-20-b",
+        "before": {
+          "room": "s20",
+          "clock": 18.300000000000125,
+          "craft": []
+        },
+        "series": [
+          {
+            "room": "s19",
+            "clock": 19.850000000000147,
+            "craft": []
+          },
+          {
+            "room": "s19",
+            "clock": 20.80000000000016,
+            "craft": []
+          }
+        ],
+        "paused": {
+          "room": "s19",
+          "clock": 20.80000000000016,
+          "craft": []
+        },
+        "valid": true,
+        "middle": {
+          "room": "s19",
+          "clock": 21.600000000000172,
+          "craft": []
+        },
+        "late": {
+          "room": "s19",
+          "clock": 22.400000000000183,
+          "craft": []
+        },
+        "end": {
+          "room": "s19",
+          "clock": 23.200000000000195,
+          "craft": []
+        },
+        "reloaded": {
+          "room": "s19",
+          "clock": 22.400000000000183,
+          "craft": []
+        },
+        "reduced": {
+          "room": "s19",
+          "clock": 20.350000000000154,
+          "craft": []
+        }
+      },
+      {
+        "mode": "CLASSIC",
+        "key": "link-10-a",
+        "before": {
+          "room": "s10",
+          "clock": 10.800000000000018,
+          "craft": [
+            {
+              "name": "dropship",
+              "x": -217.31249660253525,
+              "y": 353.624983408803,
+              "height": 169.04999435299737,
+              "inside": false
+            }
+          ]
+        },
+        "series": [
+          {
+            "room": "s11",
+            "clock": 0,
+            "craft": [
+              {
+                "name": "shuttle-flight",
+                "x": 536.3424901422859,
+                "y": 89.48212389457846,
+                "height": 35.048852224853796,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "room": "s11",
+            "clock": 0.9500000000000003,
+            "craft": [
+              {
+                "name": "shuttle-flight",
+                "x": 559.9363287246167,
+                "y": 99.9400848399091,
+                "height": 38.48768871123169,
+                "inside": true
+              }
+            ]
+          }
+        ],
+        "paused": {
+          "room": "s11",
+          "clock": 0.9500000000000003,
+          "craft": [
+            {
+              "name": "shuttle-flight",
+              "x": 559.9363287246167,
+              "y": 99.9400848399091,
+              "height": 38.48768871123169,
+              "inside": true
+            }
+          ]
+        },
+        "valid": true,
+        "middle": {
+          "room": "s11",
+          "clock": 1.7500000000000009,
+          "craft": [
+            {
+              "name": "shuttle-descent",
+              "x": 597.0799166558868,
+              "y": 124.24825085082969,
+              "height": 57.50816959294959,
+              "inside": true
+            }
+          ]
+        },
+        "late": {
+          "room": "s11",
+          "clock": 2.549999999999999,
+          "craft": [
+            {
+              "name": "dropship",
+              "x": 609.9999874636532,
+              "y": 149.07617829075508,
+              "height": 53.81801635590124,
+              "inside": true
+            }
+          ]
+        },
+        "end": {
+          "room": "s11",
+          "clock": 3.349999999999996,
+          "craft": []
+        },
+        "reloaded": {
+          "room": "s11",
+          "clock": 2.549999999999999,
+          "craft": []
+        },
+        "reduced": {
+          "room": "s11",
+          "clock": 0.49999999999999994,
+          "craft": []
+        }
+      },
+      {
+        "mode": "CLASSIC",
+        "key": "link-43-a",
+        "before": {
+          "room": "s37",
+          "clock": 60.09999999999872,
+          "craft": [
+            {
+              "name": "dropship",
+              "x": 597.7999906539917,
+              "y": 353.624983408803,
+              "height": 132.01999937127846,
+              "inside": true
+            }
+          ]
+        },
+        "series": [
+          {
+            "room": "s38",
+            "clock": 0,
+            "craft": [
+              {
+                "name": "dropship",
+                "x": 609.9999874636532,
+                "y": 149.07617829075508,
+                "height": 53.81801635590124,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "room": "s38",
+            "clock": 0.9500000000000003,
+            "craft": [
+              {
+                "name": "shuttle-descent",
+                "x": 613.5791910249742,
+                "y": 136.07712504681984,
+                "height": 59.29157766475989,
+                "inside": true
+              }
+            ]
+          }
+        ],
+        "paused": {
+          "room": "s38",
+          "clock": 0.9500000000000003,
+          "craft": [
+            {
+              "name": "shuttle-descent",
+              "x": 613.5791910249742,
+              "y": 136.07712504681984,
+              "height": 59.29157766475989,
+              "inside": true
+            }
+          ]
+        },
+        "valid": true,
+        "middle": {
+          "room": "s38",
+          "clock": 1.7500000000000009,
+          "craft": [
+            {
+              "name": "shuttle-descent",
+              "x": 645.6013172217533,
+              "y": 107.7667920185471,
+              "height": 53.17774196483988,
+              "inside": true
+            }
+          ]
+        },
+        "late": {
+          "room": "s38",
+          "clock": 2.549999999999999,
+          "craft": [
+            {
+              "name": "shuttle-flight",
+              "x": 678.8650050341483,
+              "y": 91.45234297251889,
+              "height": 35.747366106645735,
+              "inside": true
+            }
+          ]
+        },
+        "end": {
+          "room": "s38",
+          "clock": 3.349999999999996,
+          "craft": []
+        },
+        "reloaded": {
+          "room": "s38",
+          "clock": 2.549999999999999,
+          "craft": []
+        },
+        "reduced": {
+          "room": "s38",
+          "clock": 0.49999999999999994,
+          "craft": []
+        }
+      },
+      {
+        "mode": "CLASSIC",
+        "key": "link-42-a",
+        "before": {
+          "room": "s11",
+          "clock": 31.90000000000032,
+          "craft": []
+        },
+        "series": [
+          {
+            "room": "s37",
+            "clock": 0,
+            "craft": [
+              {
+                "name": "dropship",
+                "x": 597.7999906539917,
+                "y": 353.624983408803,
+                "height": 132.01999937127846,
+                "inside": true
+              }
+            ]
+          },
+          {
+            "room": "s37",
+            "clock": 0.9500000000000003,
+            "craft": [
+              {
+                "name": "dropship",
+                "x": 597.7999906539917,
+                "y": 353.624983408803,
+                "height": 132.01999937127846,
+                "inside": true
+              }
+            ]
+          }
+        ],
+        "paused": {
+          "room": "s37",
+          "clock": 0.9500000000000003,
+          "craft": [
+            {
+              "name": "dropship",
+              "x": 597.7999906539917,
+              "y": 353.624983408803,
+              "height": 132.01999937127846,
+              "inside": true
+            }
+          ]
+        },
+        "valid": true,
+        "middle": {
+          "room": "s37",
+          "clock": 1.7500000000000009,
+          "craft": [
+            {
+              "name": "dropship",
+              "x": 597.7999906539917,
+              "y": 353.624983408803,
+              "height": 132.01999937127846,
+              "inside": true
+            }
+          ]
+        },
+        "late": {
+          "room": "s37",
+          "clock": 2.549999999999999,
+          "craft": [
+            {
+              "name": "dropship",
+              "x": 597.7999906539917,
+              "y": 353.624983408803,
+              "height": 132.01999937127846,
+              "inside": true
+            }
+          ]
+        },
+        "end": {
+          "room": "s37",
+          "clock": 3.349999999999996,
+          "craft": [
+            {
+              "name": "dropship",
+              "x": 597.7999906539917,
+              "y": 353.624983408803,
+              "height": 132.01999937127846,
+              "inside": true
+            }
+          ]
+        },
+        "reloaded": {
+          "room": "s37",
+          "clock": 2.549999999999999,
+          "craft": [
+            {
+              "name": "dropship",
+              "x": 597.7999906539917,
+              "y": 353.624983408803,
+              "height": 132.01999937127846,
+              "inside": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s37",
+          "clock": 0.49999999999999994,
+          "craft": [
+            {
+              "name": "dropship",
+              "x": 597.7999906539917,
+              "y": 353.624983408803,
+              "height": 132.01999937127846,
+              "inside": true
+            }
+          ]
+        }
+      },
+      {
+        "mode": "CLASSIC",
+        "key": "link-42-b",
+        "before": {
+          "room": "s37",
+          "clock": 24.050000000000207,
+          "craft": [
+            {
+              "name": "dropship",
+              "x": 597.7999906539917,
+              "y": 353.624983408803,
+              "height": 132.01999937127846,
+              "inside": true
+            }
+          ]
+        },
+        "series": [
+          {
+            "room": "s11",
+            "clock": 31.750000000000316,
+            "craft": []
+          },
+          {
+            "room": "s11",
+            "clock": 32.70000000000028,
+            "craft": []
+          }
+        ],
+        "paused": {
+          "room": "s11",
+          "clock": 32.70000000000028,
+          "craft": []
+        },
+        "valid": true,
+        "middle": {
+          "room": "s11",
+          "clock": 33.500000000000234,
+          "craft": []
+        },
+        "late": {
+          "room": "s11",
+          "clock": 34.30000000000019,
+          "craft": []
+        },
+        "end": {
+          "room": "s11",
+          "clock": 35.10000000000014,
+          "craft": []
+        },
+        "reloaded": {
+          "room": "s11",
+          "clock": 34.30000000000019,
+          "craft": []
+        },
+        "reduced": {
+          "room": "s11",
+          "clock": 32.250000000000306,
+          "craft": []
+        }
+      },
+      {
+        "mode": "CLASSIC",
+        "key": "link-02-a",
+        "before": {
+          "room": "s02",
+          "clock": 12.650000000000045,
+          "craft": []
+        },
+        "series": [
+          {
+            "room": "s03",
+            "clock": 0,
+            "craft": []
+          },
+          {
+            "room": "s03",
+            "clock": 0.9500000000000003,
+            "craft": []
+          }
+        ],
+        "paused": {
+          "room": "s03",
+          "clock": 0.9500000000000003,
+          "craft": []
+        },
+        "valid": true,
+        "middle": {
+          "room": "s03",
+          "clock": 1.7500000000000009,
+          "craft": []
+        },
+        "late": {
+          "room": "s03",
+          "clock": 2.549999999999999,
+          "craft": []
+        },
+        "end": {
+          "room": "s03",
+          "clock": 3.349999999999996,
+          "craft": []
+        },
+        "reloaded": {
+          "room": "s03",
+          "clock": 2.549999999999999,
+          "craft": []
+        },
+        "reduced": {
+          "room": "s03",
+          "clock": 0.49999999999999994,
+          "craft": []
+        }
+      },
+      {
+        "mode": "CLASSIC",
+        "key": "link-03-a",
+        "before": {
+          "room": "s03",
+          "clock": 8.449999999999985,
+          "craft": []
+        },
+        "series": [
+          {
+            "room": "s04",
+            "clock": 0,
+            "craft": []
+          },
+          {
+            "room": "s04",
+            "clock": 0.9500000000000003,
+            "craft": []
+          }
+        ],
+        "paused": {
+          "room": "s04",
+          "clock": 0.9500000000000003,
+          "craft": []
+        },
+        "valid": true,
+        "middle": {
+          "room": "s04",
+          "clock": 1.7500000000000009,
+          "craft": []
+        },
+        "late": {
+          "room": "s04",
+          "clock": 2.549999999999999,
+          "craft": []
+        },
+        "end": {
+          "room": "s04",
+          "clock": 3.349999999999996,
+          "craft": []
+        },
+        "reloaded": {
+          "room": "s04",
+          "clock": 2.549999999999999,
+          "craft": []
+        },
+        "reduced": {
+          "room": "s04",
+          "clock": 0.49999999999999994,
+          "craft": []
+        }
+      },
+      {
+        "mode": "CLASSIC",
+        "key": "link-06-a",
+        "before": {
+          "room": "s05",
+          "clock": 7.89999999999998,
+          "craft": []
+        },
+        "series": [
+          {
+            "room": "s07",
+            "clock": 0,
+            "craft": []
+          },
+          {
+            "room": "s07",
+            "clock": 0.9500000000000003,
+            "craft": []
+          }
+        ],
+        "paused": {
+          "room": "s07",
+          "clock": 0.9500000000000003,
+          "craft": []
+        },
+        "valid": true,
+        "middle": {
+          "room": "s07",
+          "clock": 1.7500000000000009,
+          "craft": []
+        },
+        "late": {
+          "room": "s07",
+          "clock": 2.549999999999999,
+          "craft": []
+        },
+        "end": {
+          "room": "s07",
+          "clock": 3.349999999999996,
+          "craft": []
+        },
+        "reloaded": {
+          "room": "s07",
+          "clock": 2.549999999999999,
+          "craft": []
+        },
+        "reduced": {
+          "room": "s07",
+          "clock": 0.49999999999999994,
+          "craft": []
+        }
+      },
+      {
+        "mode": "CLASSIC",
+        "key": "link-07-a",
+        "before": {
+          "room": "s07",
+          "clock": 7.149999999999983,
+          "craft": []
+        },
+        "series": [
+          {
+            "room": "s08",
+            "clock": 0,
+            "craft": []
+          },
+          {
+            "room": "s08",
+            "clock": 0.9500000000000003,
+            "craft": []
+          }
+        ],
+        "paused": {
+          "room": "s08",
+          "clock": 0.9500000000000003,
+          "craft": []
+        },
+        "valid": true,
+        "middle": {
+          "room": "s08",
+          "clock": 1.7500000000000009,
+          "craft": []
+        },
+        "late": {
+          "room": "s08",
+          "clock": 2.549999999999999,
+          "craft": []
+        },
+        "end": {
+          "room": "s08",
+          "clock": 3.349999999999996,
+          "craft": []
+        },
+        "reloaded": {
+          "room": "s08",
+          "clock": 2.549999999999999,
+          "craft": []
+        },
+        "reduced": {
+          "room": "s08",
+          "clock": 0.49999999999999994,
+          "craft": []
+        }
+      },
+      {
+        "mode": "CLASSIC",
+        "key": "link-20-a",
+        "before": {
+          "room": "s19",
+          "clock": 24.650000000000215,
+          "craft": []
+        },
+        "series": [
+          {
+            "room": "s20",
+            "clock": 0,
+            "craft": []
+          },
+          {
+            "room": "s20",
+            "clock": 0.9500000000000003,
+            "craft": []
+          }
+        ],
+        "paused": {
+          "room": "s20",
+          "clock": 0.9500000000000003,
+          "craft": []
+        },
+        "valid": true,
+        "middle": {
+          "room": "s20",
+          "clock": 1.7500000000000009,
+          "craft": []
+        },
+        "late": {
+          "room": "s20",
+          "clock": 2.549999999999999,
+          "craft": []
+        },
+        "end": {
+          "room": "s20",
+          "clock": 3.349999999999996,
+          "craft": []
+        },
+        "reloaded": {
+          "room": "s20",
+          "clock": 2.549999999999999,
+          "craft": []
+        },
+        "reduced": {
+          "room": "s20",
+          "clock": 0.49999999999999994,
+          "craft": []
+        }
+      },
+      {
+        "mode": "CLASSIC",
+        "key": "link-20-b",
+        "before": {
+          "room": "s20",
+          "clock": 23.350000000000197,
+          "craft": []
+        },
+        "series": [
+          {
+            "room": "s19",
+            "clock": 24.850000000000218,
+            "craft": []
+          },
+          {
+            "room": "s19",
+            "clock": 25.80000000000023,
+            "craft": []
+          }
+        ],
+        "paused": {
+          "room": "s19",
+          "clock": 25.80000000000023,
+          "craft": []
+        },
+        "valid": true,
+        "middle": {
+          "room": "s19",
+          "clock": 26.600000000000243,
+          "craft": []
+        },
+        "late": {
+          "room": "s19",
+          "clock": 27.400000000000254,
+          "craft": []
+        },
+        "end": {
+          "room": "s19",
+          "clock": 28.200000000000266,
+          "craft": []
+        },
+        "reloaded": {
+          "room": "s19",
+          "clock": 27.400000000000254,
+          "craft": []
+        },
+        "reduced": {
+          "room": "s19",
+          "clock": 25.350000000000225,
+          "craft": []
+        }
+      }
+    ],
+    "responsive": [
+      {
+        "width": 390,
+        "height": 844,
+        "room": "s03",
+        "key": "carlyle-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section"
+        ],
+        "section": {
+          "asset": "decor/carlyle-section",
+          "width": 312.390625,
+          "height": 130,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/carlyle",
+          "width": 312.390625,
+          "height": 130,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s03",
+            "enabled": false
+          }
+        ],
+        "selected": null,
+        "status": "Carlyle · Évacuation sanitaire"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "room": "s40",
+        "key": "contractual-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "shuttle-section",
+          "hull-section"
+        ],
+        "section": {
+          "asset": "decor/contractual-section",
+          "width": 312.390625,
+          "height": 130,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/contractual",
+          "width": 312.390625,
+          "height": 130,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s07",
+            "enabled": false
+          },
+          {
+            "id": "s08",
+            "enabled": false
+          },
+          {
+            "id": "s09",
+            "enabled": false
+          },
+          {
+            "id": "s10",
+            "enabled": false
+          },
+          {
+            "id": "s38",
+            "enabled": true
+          },
+          {
+            "id": "s39",
+            "enabled": true
+          },
+          {
+            "id": "s40",
+            "enabled": false
+          }
+        ],
+        "selected": "s38",
+        "status": "Transport sous contrat · Retour à bord"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "room": "s37",
+        "key": "shuttle-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "shuttle-section",
+          "hull-section"
+        ],
+        "section": {
+          "asset": "decor/shuttle-section",
+          "width": 312.390625,
+          "height": 130,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/dropship",
+          "width": 312.390625,
+          "height": 130,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s10",
+            "enabled": false
+          },
+          {
+            "id": "s11",
+            "enabled": true
+          },
+          {
+            "id": "s37",
+            "enabled": false
+          }
+        ],
+        "selected": "s11",
+        "status": "Navette · Convoi embarqué"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "room": "s20",
+        "key": "hull-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "shuttle-section",
+          "hull-section"
+        ],
+        "section": {
+          "asset": "decor/hull-section",
+          "width": 312.390625,
+          "height": 130,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/carene",
+          "width": 312.390625,
+          "height": 130,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s19",
+            "enabled": true
+          },
+          {
+            "id": "s20",
+            "enabled": false
+          }
+        ],
+        "selected": "s19",
+        "status": "Carène enfouie · Brèche franchie"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "room": "s08",
+        "key": "audio-kiangya",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "audio-kiangya"
+        ],
+        "section": {
+          "asset": "decor/audio-kiangya",
+          "width": 312.390625,
+          "height": 130,
+          "inside": true
+        },
+        "outside": null,
+        "options": [],
+        "selected": null,
+        "status": "Variante audio · Kiangya · Hors campagne · aucun itinéraire"
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "room": "s03",
+        "key": "carlyle-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section"
+        ],
+        "section": {
+          "asset": "decor/carlyle-section",
+          "width": 614,
+          "height": 176,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/carlyle",
+          "width": 614,
+          "height": 176,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s03",
+            "enabled": false
+          }
+        ],
+        "selected": null,
+        "status": "Carlyle · Évacuation sanitaire"
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "room": "s40",
+        "key": "contractual-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "shuttle-section",
+          "hull-section"
+        ],
+        "section": {
+          "asset": "decor/contractual-section",
+          "width": 614,
+          "height": 176,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/contractual",
+          "width": 614,
+          "height": 176,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s07",
+            "enabled": false
+          },
+          {
+            "id": "s08",
+            "enabled": false
+          },
+          {
+            "id": "s09",
+            "enabled": false
+          },
+          {
+            "id": "s10",
+            "enabled": false
+          },
+          {
+            "id": "s38",
+            "enabled": true
+          },
+          {
+            "id": "s39",
+            "enabled": true
+          },
+          {
+            "id": "s40",
+            "enabled": false
+          }
+        ],
+        "selected": "s38",
+        "status": "Transport sous contrat · Retour à bord"
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "room": "s37",
+        "key": "shuttle-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "shuttle-section",
+          "hull-section"
+        ],
+        "section": {
+          "asset": "decor/shuttle-section",
+          "width": 614,
+          "height": 176,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/dropship",
+          "width": 614,
+          "height": 176,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s10",
+            "enabled": false
+          },
+          {
+            "id": "s11",
+            "enabled": true
+          },
+          {
+            "id": "s37",
+            "enabled": false
+          }
+        ],
+        "selected": "s11",
+        "status": "Navette · Convoi embarqué"
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "room": "s20",
+        "key": "hull-section",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "shuttle-section",
+          "hull-section"
+        ],
+        "section": {
+          "asset": "decor/hull-section",
+          "width": 614,
+          "height": 176,
+          "inside": true
+        },
+        "outside": {
+          "asset": "decor/carene",
+          "width": 614,
+          "height": 176,
+          "inside": true
+        },
+        "options": [
+          {
+            "id": "s19",
+            "enabled": true
+          },
+          {
+            "id": "s20",
+            "enabled": false
+          }
+        ],
+        "selected": "s19",
+        "status": "Carène enfouie · Brèche franchie"
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "room": "s08",
+        "key": "audio-kiangya",
+        "lazy": true,
+        "nav": [
+          "carlyle-section",
+          "contractual-section",
+          "audio-kiangya"
+        ],
+        "section": {
+          "asset": "decor/audio-kiangya",
+          "width": 614,
+          "height": 176,
+          "inside": true
+        },
+        "outside": null,
+        "options": [],
+        "selected": null,
+        "status": "Variante audio · Kiangya · Hors campagne · aucun itinéraire"
+      }
+    ],
+    "captures": {
+      "flight.png": "86e361ae9ab47d2731353cc66760801acc16bbd28ed861ae8fa808047f380884",
+      "descent.png": "48076468eeb64d6943a4bdb001e824dab9376ef62132ab6fc7404b4869775877",
+      "carlyle-section.png": "419c7092d77e0c83bb8847879c0f746eb67bdfdab5d7c1501961618fcb0a1d3a",
+      "contractual-section.png": "3a295ff3789160a7d1b5f46941124118449d222034f087ca5d1da3bd61bf0e61",
+      "shuttle-section.png": "157f36af82a6f5ec0f6ca4ee5e0bf5356267981cd98e1c3db3426acb6a4946bd",
+      "hull-section.png": "83910c0a2da615ddc3996b9f3cfaeca9270a43dec4206a77b61831906f33eca0",
+      "audio-kiangya.png": "8fd06cde6daf213f0b129582113fb3810378d28a45a7653fbf2acf9f68028397",
+      "mobile-carlyle-section.png": "ec7407688c6372d8126659aa4bfee34812b1e7b3d184165290ab98604c4e265d",
+      "mobile-contractual-section.png": "b72faaa248d5567d102125737a49507cb6e907f09528bd4eb9e9f21b0ab14307",
+      "mobile-shuttle-section.png": "69a443deba9aeb832154649cbd7be8eb6d73b8aa2771294819a7e6f0077d5fbb",
+      "mobile-hull-section.png": "7397eb352d27081c0e5ff15e4d8792fb80e8c10a06852014a50ca2fa83003fb2",
+      "mobile-audio-kiangya.png": "63c8fdbd710afd32d779d05f73f8215e1415294b278937a887e0af930c297b48"
+    }
+  },
+  "audioReview": [
+    {
+      "sourceId": "AUDIO-SAMPLE",
+      "url": "https://m.media-amazon.com/images/G/02/AudibleUK/en_GB/cruk/email/merch/2019/May_AudibleNewcomersCompetition/ALIEN.pdf",
+      "sha256": "3d252bbf72131b4b6e8ab5c934a7d0318467fb43a7baa8e2dc8f8dfd50441845",
+      "printedPages": [
+        3,
+        4
+      ],
+      "continuity": "audio_dirk_maggs_optional",
+      "fact": "Le couloir du Kiangya mène à la baie médicale.",
+      "interpretation": "Couleur de coque, accès central et localisation de la cabine."
+    }
+  ]
+}

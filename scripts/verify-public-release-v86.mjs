@@ -82,6 +82,7 @@ import { publicPlayerEnsemblesPathAdmissionPass11, verifyPublicPlayerEnsemblesPa
 import { publicPlayerEnsemblesPathAdmissionPass13, verifyPublicPlayerEnsemblesPass13 } from './public-player-ensembles-pass13.mjs';
 import { publicPlayerEnsemblesPathAdmissionPass14, verifyPublicPlayerEnsemblesPass14 } from './public-player-ensembles-pass14.mjs';
 import { publicPlayerEnsemblesPathAdmissionPass15, verifyPublicPlayerEnsemblesPass15 } from './public-player-ensembles-pass15.mjs';
+import { publicPlayerEnsemblesPathAdmissionPass19, verifyPublicPlayerEnsemblesPass19 } from './public-player-ensembles-pass19.mjs';
 import { publicPlayerEnsemblesPathAdmissionPass18, verifyPublicPlayerEnsemblesPass18 } from './public-player-ensembles-pass18.mjs';
 import { publicCovenantCyclesPathAdmissionPass13, verifyPublicCovenantCyclesPass13 } from './public-covenant-cycles-pass13.mjs';
 import { publicCovenantFaunaPathAdmissionPass14, verifyPublicCovenantFaunaPass14 } from './public-covenant-fauna-pass14.mjs';
@@ -89,6 +90,7 @@ import { publicCovenantCrewPathAdmissionPass15, verifyPublicCovenantCrewPass15 }
 import { publicCampaignArtPathAdmissionPass16, verifyPublicCampaignArtPass16 } from './public-campaign-art-pass16.mjs';
 import { publicCampaignArtPathAdmissionPass17, verifyPublicCampaignArtPass17 } from './public-campaign-art-pass17.mjs';
 import { publicCampaignArtPathAdmissionPass18, verifyPublicCampaignArtPass18 } from './public-campaign-art-pass18.mjs';
+import { publicCampaignArtPathAdmissionPass19, verifyPublicCampaignArtPass19 } from './public-campaign-art-pass19.mjs';
 import { publicStoryDossierArtPathAdmissionV188, verifyPublicStoryDossierArtV188 } from './public-story-dossier-art-v188.mjs';
 import { publicStoryDossierArtPathAdmissionV189, verifyPublicStoryDossierArtV189 } from './public-story-dossier-art-v189.mjs';
 import { publicXenoSpritePathAdmissionV189, verifyXenoSpriteAdmissionsV189 } from './public-xeno-sprite-admissions-v189.mjs';
@@ -2224,6 +2226,26 @@ const BIBLES_SOURCE_ONLY_PASS18_20261214 = new Set([
   'scripts/qa-player-ensembles-pass18.py',
 ]);
 
+const BIBLES_SOURCE_ONLY_PASS19_20261214 = new Set([
+  'docs/development/BIBLES_CONTINUATION_PASS19_20261214.json',
+  'docs/development/TANTALUS_SUIVI_BIBLES_PASS19_20261214.xlsx',
+  'docs/development/PLAYER_ENSEMBLES_PASS19_20261214.json',
+  'docs/development/COVENANT_PASS19_20261214.json',
+  'docs/development/FRONTS_PASS19_20261214.json',
+  'scripts/verify-bibles-continuation-pass19-20261214.mjs',
+  'scripts/public-campaign-art-pass19.mjs',
+  'scripts/completion-pass19.mjs',
+  'scripts/verify-completion-pass19.mjs',
+  'scripts/public-player-ensembles-pass19.mjs',
+  'scripts/verify-player-ensembles-pass19.mjs',
+  'scripts/qa-player-ensembles-pass19.py',
+  'scripts/verify-covenant-instruments-pass19.mjs',
+  'scripts/qa-covenant-instruments-pass19.py',
+  'scripts/verify-fronts-pass19.mjs',
+  'scripts/qa-fronts-pass19.py',
+  'scripts/verify-mer-voyages-pass19-20261214.mjs',
+]);
+
 export function isPublicDistributionPathV86(path, { directory = false, built = false } = {}) {
   if (built && typeof path === 'string' && (path === 'scripts' || path.startsWith('scripts/'))) return false;
   if (BIBLES_SOURCE_ONLY_PASS9_20261212.has(path)) return !built && !directory;
@@ -2236,6 +2258,7 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   if (BIBLES_SOURCE_ONLY_PASS16_20261214.has(path)) return !built && !directory;
   if (BIBLES_SOURCE_ONLY_PASS17_20261214.has(path)) return !built && !directory;
   if (BIBLES_SOURCE_ONLY_PASS18_20261214.has(path)) return !built && !directory;
+  if (BIBLES_SOURCE_ONLY_PASS19_20261214.has(path)) return !built && !directory;
   if (/^assets\/audio\/music(?:\/|$)/i.test(path)) return directory ? path === 'assets/audio/music' : AUDIO_FILES.has(path);
   const aliensFurnitureAdmissionV131 = publicAliensFurniturePathAdmissionV131(path, { directory, built });
   if (aliensFurnitureAdmissionV131 !== null) return aliensFurnitureAdmissionV131;
@@ -2409,8 +2432,10 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   const playerEnsemblesPass14 = publicPlayerEnsemblesPathAdmissionPass14(path, { directory, built });
   if (playerEnsemblesPass14 !== null) return playerEnsemblesPass14;
   const playerEnsemblesPass15 = publicPlayerEnsemblesPathAdmissionPass15(path, { directory, built });
+  const playerEnsemblesPass19 = publicPlayerEnsemblesPathAdmissionPass19(path, { directory, built });
   const playerEnsemblesPass18 = publicPlayerEnsemblesPathAdmissionPass18(path, { directory, built });
   if (playerEnsemblesPass15 !== null) return playerEnsemblesPass15;
+  if (playerEnsemblesPass19 !== null) return playerEnsemblesPass19;
   if (playerEnsemblesPass18 !== null) return playerEnsemblesPass18;
   const covenantCyclesPass13 = publicCovenantCyclesPathAdmissionPass13(path, { directory, built });
   if (covenantCyclesPass13 !== null) return covenantCyclesPass13;
@@ -2424,6 +2449,8 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   if (campaignArtPass17 !== null) return campaignArtPass17;
   const campaignArtPass18 = publicCampaignArtPathAdmissionPass18(path, { directory });
   if (campaignArtPass18 !== null) return campaignArtPass18;
+  const campaignArtPass19 = publicCampaignArtPathAdmissionPass19(path, { directory });
+  if (campaignArtPass19 !== null) return campaignArtPass19;
   if (/^src\/route-depot-crossing-pass11/i.test(path)) return !directory && path === 'src/route-depot-crossing-pass11.js';
   if (/^src\/music-score-pass12/i.test(path)) return !directory && path === 'src/music-score-pass12.js';
   if (/^src\/fronts(?:-ui)?-pass13/i.test(path)) return !directory && (path === 'src/fronts-pass13.js' || path === 'src/fronts-ui-pass13.js');
@@ -2433,6 +2460,8 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   if (/^src\/nacre-depths(?:-ui)?-pass16/i.test(path)) return !directory && (path === 'src/nacre-depths-pass16.js' || path === 'src/nacre-depths-ui-pass16.js');
   if (/^src\/nacre-wrecks(?:-ui)?-pass17/i.test(path)) return !directory && (path === 'src/nacre-wrecks-pass17.js' || path === 'src/nacre-wrecks-ui-pass17.js');
   if (/^src\/nacre-lighthouse(?:-ui)?-pass18/i.test(path)) return !directory && (path === 'src/nacre-lighthouse-pass18.js' || path === 'src/nacre-lighthouse-ui-pass18.js');
+  if (/^src\/nacre-pools(?:-ui)?-pass19/i.test(path)) return !directory && (path === 'src/nacre-pools-pass19.js' || path === 'src/nacre-pools-ui-pass19.js');
+  if (/^src\/squad-crew-limbs-pass19/i.test(path)) return !directory && (path === 'src/squad-crew-limbs-pass19.js');
   if (/^src\/squad-crew-profiles-pass18/i.test(path)) return !directory && (path === 'src/squad-crew-profiles-pass18.js');
   const voyageCanopyAdmissionV191 = publicVoyageCanopyPathAdmissionV191(path, { directory });
   if (voyageCanopyAdmissionV191 !== null) return voyageCanopyAdmissionV191;
@@ -2722,6 +2751,7 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
   await verifyPublicPlayerEnsemblesPass13(root, { strict: true });
   await verifyPublicPlayerEnsemblesPass14(root, { strict: true });
   await verifyPublicPlayerEnsemblesPass15(root, { strict: true });
+  await verifyPublicPlayerEnsemblesPass19(root, { strict: true });
   await verifyPublicPlayerEnsemblesPass18(root, { strict: true });
   await verifyPublicCovenantCyclesPass13(root, { strict: true });
   await verifyPublicCovenantFaunaPass14(root, { strict: true });
@@ -2729,6 +2759,7 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
   await verifyPublicCampaignArtPass16(root, { strict: true });
   await verifyPublicCampaignArtPass17(root, { strict: true });
   await verifyPublicCampaignArtPass18(root, { strict: true });
+  await verifyPublicCampaignArtPass19(root, { strict: true });
   await verifyPublicStoryDossierArtV188(root);
   await verifyPublicStoryDossierArtV189(root);
   await verifyCampaignArtAdmissionsV180(root);

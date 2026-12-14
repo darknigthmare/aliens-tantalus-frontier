@@ -399,12 +399,65 @@
     c.restore();
   }
 
+  // The simulation changes rooms immediately. Draw the approach or departure
+  // only after observing the matching transition on this live game state.
+  const flights = new WeakMap();
+  function showShuttle(renderer) {
+    const g = renderer.game, state = g?.state;
+    if (!state?.stats || !g.room || renderer.canvas?.id !== 'scene') return;
+    const room = g.room.id, clock = state.stats.time;
+    const prev = flights.get(renderer);
+    const same = prev?.state === state && prev.clock <= clock;
+    let start = same ? prev.start : null;
+    if (!same || prev.room !== room) {
+      const inbound = same && prev.room === 's10' && room === 's11';
+      const outbound = same && prev.room === 's37' && room === 's38' && state.flags.live_capture;
+      start = inbound || outbound ? clock : null;
+      if (!renderer.reduced && (room === 's10' || room === 's37')) {
+        for (const id of ['dropship', 'shuttle-flight', 'shuttle-descent']) load('decor', id);
+      }
+    }
+    if (renderer.reduced || state.failed || start !== null && clock - start >= 3.2) start = null;
+    flights.set(renderer, { room, state, clock, start });
+    if (start === null) return;
+
+    const elapsed = clock - start, inbound = room === 's11';
+    const t = Math.min(1, Math.max(0, (elapsed - (inbound ? .1 : .65)) / 2.25));
+    const progress = t * t * (3 - 2 * t);
+    const altitude = inbound ? 1 - progress : progress;
+    const phase = altitude === 0 ? 'dropship' : altitude < .53 ? 'shuttle-descent' : 'shuttle-flight';
+    const craft = asset('decor', phase);
+    if (!craft) return;
+    const c = renderer.ctx, scale = Math.min(1.15, renderer.W / 430, renderer.H / 465);
+    c.save();
+    c.translate((renderer.W - 330 * scale) / 2, 14);
+    c.scale(scale, scale);
+    if (elapsed > 2.95) c.globalAlpha = (3.2 - elapsed) / .25;
+    renderer.rect(0, 0, 330, 178, '#07191ef5', '#728981');
+    renderer.text(inbound ? 'APPROCHE' : 'DÉPART', 14, 21, 14, '#f3cb8e');
+    renderer.text(altitude === 0 ? 'Accès à la soute' : altitude < .53 ? 'Train sorti' : 'En vol',
+      315, 21, 14, '#c5e6d6', 'right');
+    renderer.line(12, 36, 318, 36, '#355350', 1);
+    renderer.line(12, 158, 318, 158, '#c6ad7a', 2);
+    const width = 145 - 34 * altitude;
+    const [left, top, w, h] = craft.entry.crop;
+    const x = 165 + (inbound ? -84 : 84) * altitude;
+    const y = 158 - 68 * Math.sqrt(altitude);
+    const size = width / (w * craft.scale);
+    // Match the centreline and ground contact even when the ramp is lowered.
+    const [px, py] = craft.entry.pivot;
+    atWorld(renderer, craft, { x: x + (px - left - w / 2) * width / w,
+      y: y + (py - top - h) * width / w }, size);
+    c.restore();
+  }
+
   const nativeDraw = R.draw;
   R.draw = function (time, dt) {
     this._pngMuzzles = Object.create(null);
     observeField(this);
     const result = nativeDraw.call(this, time, dt);
     showLiftTravel(this);
+    showShuttle(this);
     return result;
   };
   R.drawEffects = function (dt) {

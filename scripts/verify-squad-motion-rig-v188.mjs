@@ -234,6 +234,14 @@ for (const [label, crew] of [['recruits', null], ['named crew (Q-M5)', NAMED_CRE
     // Every articulated named mate carries its own likeness and named slots; no atlas, bare head or Echo9 torso is painted.
     const likeness = on.flatMap(frame => frame.members.map(member => member.visual?.likeness).filter(Boolean));
     assert.equal(likeness.length, rigFrames);
+    for (const frame of on) {
+      const named = frame.members.filter(member => member.visual?.likeness).length;
+      for (const family of ['arms', 'legs']) {
+        const pieces = frame.draws.filter(([source]) => source?.includes('/ensembles-pass19/' + family + '-'));
+        assert.equal(pieces.length, 6 * named, family + ': both sides must draw all three moving segments');
+      }
+    }
+    assert.ok(off.every(frame => frame.draws.every(([source]) => !source?.includes('/ensembles-pass19/'))));
     assert.ok(likeness.every(entry => /^crew-\d\d-/.test(entry.crewId) && entry.slots.head === `crew.${entry.crewId.replace(/^crew-\d\d-/, '')}.head.v188`));
     // The V126 field pack of Noor, Rook and Sanaa comes from the head/back sheet (the only V126 piece a likeness keeps).
     assert.ok(on.every(frame => frame.draws.every(([source]) => !/\/npcs\/|rig-v12[56]|colonial|costume/.test(String(source || '').replace(/^.*echo9-head-back-parts-v126\.png$/, '')))), 'ON paints the likeness, not the atlas or the Echo9 pieces');
@@ -313,7 +321,7 @@ test('Options: additive saved setting (default ON, older saves ON, only false tu
 import { existsSync } from 'node:fs';
 import { SQUAD_CREW_LIKENESS_V188, SQUAD_CREW_ART_SLOTS_V188, SQUAD_CREW_SLOT_CONTRACT_V188 } from '../src/squad-crew-likeness-v188.js';
 
-test('Q-M5: each named crew member has a profile and jacket alongside the two remaining slots', () => {
+test('Q-M5: each named crew member has four adapted slots with their original IDs', () => {
   assert.equal(Object.keys(SQUAD_CREW_LIKENESS_V188).length, CREW.length);
   const signatures = new Set();
   for (const member of CREW) {
@@ -321,7 +329,7 @@ test('Q-M5: each named crew member has a profile and jacket alongside the two re
     assert.ok(look, member.id);
     assert.deepEqual({ ...look.slots }, { head: `crew.${slug}.head.v188`, torso: `crew.${slug}.torso.v188`,
       arms: `crew.${slug}.arms.v188`, legs: `crew.${slug}.legs.v188` });
-    assert.equal(look.slotStatus, 'profile-and-jacket-pass18');
+    assert.equal(look.slotStatus, 'four-adapted-slots-pass19');
     for (const path of [look.source.atlas, look.source.missionAtlas]) assert.ok(existsSync(resolve(repository, `.${path}`)), path);
     for (const key of ['skin', 'hair', 'jacket', 'trousers', 'boots']) assert.match(look[key], /^#[0-9a-f]{6}$/, `${member.id} ${key}`);
     // Synthetic tells exactly for the three synthetics of the crew table.
@@ -340,9 +348,9 @@ test('Q-M5: each named crew member has a profile and jacket alongside the two re
       assert.match(slot.imageKey, /^squad-pass18:(crew|jackets)-0[1-4]$/);
       assert.ok(existsSync(resolve(repository, '.' + slot.path)));
     } else {
-      assert.equal(slot.status, 'awaiting-final-art');
-      assert.equal(slot.imageKey, null);
-      assert.equal(slot.path, null);
+      assert.equal(slot.status, 'adapted-art-pass19');
+      assert.match(slot.imageKey, /^squad-pass19:(arms|legs)-0[1-4]$/);
+      assert.ok(existsSync(resolve(repository, '.' + slot.path)));
     }
   }
 });

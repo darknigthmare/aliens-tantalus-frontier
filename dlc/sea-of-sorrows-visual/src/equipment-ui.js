@@ -581,6 +581,80 @@
     story.querySelector('section').prepend(image);
   }
 
+  // Expose only visited decks. Selecting a room previews the native route.
+  // Confirmation is left to the map's own handler.
+  function deckPlans(game, section, picker, destinations) {
+    const { visited, flags, rescue } = game.state;
+    const known = id => visited.includes(id);
+    const plans = [
+      ['carlyle-section', 'Carlyle', 'Le sas à droite dessert la baie médicale.',
+        flags.report_sent ? 'Rapport transmis' : 'Évacuation sanitaire'],
+      ['contractual-section', 'Transport sous contrat', 'La baie ambrée, à gauche, donne sur la coursive.',
+        known('s38') ? 'Retour à bord' : flags.contract ? 'Contrat accepté' : 'Coursive sous garde'],
+      ['shuttle-section', 'Navette', 'La rampe centrale rejoint la soute derrière le poste de pilotage.',
+        flags.live_capture ? 'Retour en orbite' : rescue?.aboard ? 'Convoi embarqué' :
+          flags.beacon_lit ? 'Balise allumée' : known('s11') ? 'Au sol' : 'En baie'],
+      ['hull-section', 'Carène enfouie', 'La coupe suit la déchirure de la coque jusqu’au conduit éclairé.',
+        known('s20') ? 'Brèche franchie' : 'Coque repérée'],
+      ['audio-kiangya', 'Variante audio · Kiangya', 'Dans cette adaptation audio, le transport porte le nom de Kiangya. Sur cette coupe imaginée, le sas central rejoint la cabine de droite.',
+        'Hors campagne · aucun itinéraire'],
+    ].filter(([id]) => {
+      const art = pack.decor?.[id];
+      return art?.mapNoteOnly ? art.sceneScope.includes(game.room.id) : art?.sceneScope.some(known);
+    });
+    if (!plans.length) return;
+    const panel = element('details', 'sos-decks');
+    const heading = element('summary', '', 'Plans de bord · coupes et accès');
+    const actions = element('div', 'sos-deck-actions');
+    const page = element('article');
+    page.setAttribute('aria-live', 'polite');
+    panel.append(heading, actions, page);
+    section.append(panel);
+
+    function action(host, label, fn) {
+      const button = element('button', '', label);
+      button.type = 'button';
+      button.addEventListener('click', fn);
+      host.append(button);
+      return button;
+    }
+    function select([key, name, description, status]) {
+      const art = pack.decor[key];
+      for (const tab of actions.children) tab.setAttribute('aria-pressed', String(tab.dataset.plan === key));
+      const figure = element('div', 'sos-cutaway');
+      const bar = element('div', 'sos-deck-actions');
+      page.replaceChildren(element('h4', '', name + ' · ' + status), figure,
+        element('p', '', description + ' Vue interprétée, hors échelle.'), bar);
+      illustrate(figure, 'decor', key);
+      if (art.mapNoteOnly) return;
+      let sectionVisible = true;
+      const toggle = action(bar, 'Voir l’extérieur', () => {
+        sectionVisible = !sectionVisible;
+        figure.replaceChildren();
+        illustrate(figure, 'decor', sectionVisible ? key : art.deckPlanFor);
+        toggle.textContent = sectionVisible ? 'Voir l’extérieur' : 'Voir la coupe';
+      });
+      for (const id of art.sceneScope.filter(known)) {
+        if (!destinations.has(id)) continue;
+        const here = id === game.room.id;
+        const route = !here && game.routeTo(id);
+        const prefix = here ? 'Ici' : route ? 'Trajet' : 'Sans liaison';
+        const button = action(bar, prefix + ' · ' + destinations.get(id), () => {
+          picker.value = id;
+          picker.dispatchEvent(new root.Event('change', { bubbles: true }));
+          picker.focus();
+        });
+        button.dataset.destination = id;
+        button.disabled = !route;
+      }
+    }
+    panel.addEventListener('toggle', () => {
+      if (!panel.open || actions.childElementCount) return;
+      for (const plan of plans) action(actions, plan[1], () => select(plan)).dataset.plan = plan[0];
+      select(plans.find(([id]) => pack.decor[id].sceneScope.includes(game.room.id)) || plans[0]);
+    });
+  }
+
   function previewRoute(game, picker, destinations) {
     const preview = element('section', 'sos-journey');
     preview.id = 'sos-journey';
@@ -640,6 +714,7 @@
     const destinations = new Map(Array.from(picker.options, opt => [opt.value, opt.textContent]));
     previewRoute(game, picker, destinations);
     shortcuts(game, picker, destinations);
+    deckPlans(game, section, picker, destinations);
     machineCards(game, section);
     audioNotes(game, section);
     hazardCards(game, section);

@@ -1,5 +1,23 @@
 # Reprise technique et validation — Alien: Earth V12
 
+## Continuation PASS19 — 14 décembre 2026
+
+Les vingt planches ajoutent 34 894 091 octets. Le module réunit 32 scripts, 172 PNG (337 489 927 octets), une feuille de style et une page HTML. Les 206 fichiers publics sont recensés dans les admissions Earth.
+
+Chaque entrée de `EARTH_FIELD_RECORDS_V12` associe une borne à une tenue. Lorsque la borne devient l’interaction la plus proche, le portrait pointe vers son emplacement. La position de la carte à l’écran fixe le profil. Le temps de simulation règle les deux phases et le geste se fige pendant la pause. Le portrait initial reste disponible si le PNG manque ou si les mouvements réduits sont activés.
+
+L’exercice charge les mêmes planches. Les réponses et l’ordre des quarante cartes sont conservés dans la session de l’onglet sous `earth.signal-drill.19`. Le score est recalculé à la reprise. Le mode à mouvements réduits présente directement la pose bras levé. Une flèche prend le relais en cas de panne d’image. Le format des profils de campagne reste inchangé.
+
+Lancer le serveur puis le pilote dans deux terminaux. Le pilote utilise des départs déclarés pour les vingt salles et ouvre une page tactile normale pour l’exercice en anglais. Pour la recette hôte, indiquer `--expected-raster-count 172`.
+
+```sh
+python -m http.server 8775 --bind 127.0.0.1 --directory modules/alien-earth/v12
+python -B scripts/qa-earth-signals-pass19-20261214.py http://127.0.0.1:8775 /tmp/earth-signals
+node --test --test-concurrency=1 modules/alien-earth/v12/tests/*.test.mjs
+```
+
+Le [relevé PASS19](PASS19_20261214.json) répertorie les sorties. Les instructions des passes précédentes documentent leur état historique.
+
 ## Continuation PASS18 — 14 décembre 2026
 
 Le paquet public contient 185 fichiers, dont 31 modules JavaScript et 152 PNG. Les dix planches ajoutent 17 284 614 octets. Les images occupent au total 302 595 836 octets. La révision de sauvegarde reste la même.

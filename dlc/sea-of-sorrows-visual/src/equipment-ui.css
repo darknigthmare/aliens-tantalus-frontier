@@ -118,3 +118,11 @@
 .sos-breath button{display:block;margin:6px auto}
 .sos-audio-note .sos-equipment-image{width:min(240px,100%);height:164px}
 @media(max-width:610px){.sos-field{flex-direction:row;flex-wrap:wrap}.sos-field .sos-equipment-image{height:106px;width:74px}.sos-field-choices button{padding:6px}}
+.sos-decks{margin:14px 0;padding:12px;background:#0a1b20;border:1px solid #476666;border-radius:6px}
+.sos-decks summary{cursor:pointer;color:#f2d6a1;font-weight:700}
+.sos-deck-actions{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.sos-deck-actions button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.sos-deck-actions button[aria-pressed=true]{border-color:#efc374;color:#efc374;background:#332c20}
+.sos-decks h4,.sos-decks p{margin:8px 0}
+.sos-cutaway .sos-equipment-image,.sos-cutaway .sos-equipment-image img{width:100%;height:176px;min-width:0;min-height:0;object-fit:contain}
+@media(max-width:610px){.sos-deck-actions button{padding:6px}.sos-cutaway .sos-equipment-image,.sos-cutaway .sos-equipment-image img{height:130px}}

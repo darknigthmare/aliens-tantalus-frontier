@@ -1739,6 +1739,7 @@ function renderCommand() {
       catch (error) { toast(error.message); return false; }
     },
     music: scene => audio.setMusicMoodV188(scene),
+    sfx: id => audio.cue(id),
     restore: () => { if (['hearing', 'inquiry', 'reserve'].includes(audio.scene)) audio.restoreMoodV188(viewAudioSceneV188('command')); }
   };
   const showReturns = () => mountFrontsPass15({

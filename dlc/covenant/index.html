@@ -3039,10 +3039,216 @@ globalThis.CovenantSpriteManifestV011={"schemaVersion":1,"release":"0.26.0","sou
     beretta: [0, -12, 34, 18], inox: [0, -12, 34, 18], eaa: [0, -12, 34, 18],
     ar15: [-11, -16, 81, 21], shotgun: [-14, -9, 79, 18]
   };
+  // The research console only observes the expedition. A pin is a local
+  // navigation choice. It is cleared on exit, replay or loading a new save.
+  class SurveyConsole {
+    constructor(renderer, sound, settings, closePanel) {
+      this.renderer = renderer;
+      this.sound = sound;
+      this.settings = settings;
+      this.closePanel = closePanel;
+      this.reset();
+    }
+    reset() {
+      const { room, state } = this.renderer.engine;
+      this.session = state;
+      this.room = room.id;
+      this.pin = null;
+      this.reading = null;
+      this.echo = null;
+      this.near = false;
+      this.half = false;
+    }
+    sync() {
+      const engine = this.renderer.engine;
+      if (this.session !== engine.state || this.room !== engine.room.id) this.reset();
+      return engine;
+    }
+    // Use the existing master, its volume ramp and its pause gate. The
+    // console never creates an audio context or starts a repeating sound.
+    chime(kind) {
+      const { sound, settings, renderer } = this;
+      if (!settings.audio || settings.volume <= 0 || renderer.engine.paused || renderer.engine.dead) return;
+      if (!sound.context) sound.init();
+      const ctx = sound.context;
+      if (!ctx || !sound.master || ctx.state === 'closed') return;
+      const score = {
+        near: [660], start: [392, 523], half: [784], stop: [415, 311], done: [523, 659, 784]
+      }[kind];
+      if (!score) return;
+      const now = ctx.currentTime;
+      for (const [i, hz] of score.entries()) {
+        const t = now + i * .078;
+        const note = ctx.createOscillator(), gain = ctx.createGain();
+        note.type = 'sine';
+        note.frequency.value = hz;
+        gain.gain.setValueAtTime(0, t);
+        gain.gain.linearRampToValueAtTime(.11, t + .008);
+        gain.gain.exponentialRampToValueAtTime(.0001, t + .15);
+        note.connect(gain);
+        gain.connect(sound.master);
+        note.onended = () => { note.disconnect(); gain.disconnect(); };
+        note.start(t);
+        note.stop(t + .16);
+      }
+    }
+    event({ type, id }) {
+      if (type !== 'survey' && type !== 'sampling') return;
+      const engine = this.sync(), site = engine.surveyDefs.get(id);
+      if (!site || site.room !== this.room) return;
+      const state = engine.state;
+      if (type === 'sampling' && engine.scanning === id && this.reading !== id) {
+        this.reading = id;
+        this.half = state.surveyProgress[id] >= .5;
+        this.echo = null;
+        this.chime('start');
+      } else if (type === 'survey' && state.surveys.includes(id) && this.echo?.id !== id) {
+        this.reading = null;
+        this.echo = { id, time: state.time };
+        if (this.pin === id) this.pin = null;
+        this.near = false;
+        this.chime('done');
+      }
+    }
+    observe() {
+      const engine = this.sync(), state = engine.state;
+      if (engine.dead || state.hidden || engine.networkSession) {
+        this.reading = this.echo = null;
+        return null;
+      }
+      if (this.reading && !engine.scanning && !engine.paused) {
+        this.chime('stop');
+        this.reading = null;
+      }
+      if (this.echo && state.time - this.echo.time >= 1.5) this.echo = null;
+      const id = engine.scanning || this.echo?.id || this.pin;
+      const target = id && engine.surveyDefs.get(id);
+      if (!target || target.room !== engine.room.id) return null;
+      const value = state.surveyProgress[id] || 0;
+      if (engine.scanning === id) {
+        if (!this.half && value >= .5 && !engine.paused) {
+          this.chime('half');
+          this.half = true;
+        }
+        const left = Math.ceil((1 - value) * target.duration * 10) / 10;
+        return { target, mode: 'scan', value, text: 'Temps restant  ' + left.toFixed(1).replace('.', ',') + ' s' };
+      }
+      if (this.echo?.id === id) return { target, mode: 'done', value: 1,
+        text: 'Archivé  ' + state.surveys.length + ' / ' + engine.surveyDefs.size };
+      if (state.surveys.includes(id)) { this.pin = null; return null; }
+      const dx = target.x - state.player.x, dz = target.z - state.player.z;
+      const near = engine.nearestSurvey()?.id === id;
+      if (near && !this.near && !engine.paused) this.chime('near');
+      if (!engine.paused) this.near = near;
+      const label = Math.abs(dx) > target.radius * .5 ? (dx > 0 ? 'À droite' : 'À gauche')
+        : Math.abs(dz) > .06 ? (dz > 0 ? 'Vers le bas' : 'Vers le haut') : 'Accès à dégager';
+      return { target, mode: near ? 'ready' : 'go', value,
+        text: near ? (value > 0 ? 'Reprendre  ·  N' : 'Relever  ·  N') : label };
+    }
+    draw() {
+      const cue = this.observe();
+      if (!cue) return;
+      const { target, mode, value, text } = cue;
+      const r = this.renderer, c = r.c, p = r.project(target.x, target.z);
+      const scale = Math.min(2.8, Math.max(1, 1 / r.scale), r.W / 244);
+      const x = Math.max(108 * scale, Math.min(r.W - 108 * scale, p.x));
+      const colour = mode === 'go' ? '#f0c57d' : '#a8efd8';
+      c.save();
+      try {
+        if (mode === 'scan' && !r.reduceFX) {
+          const y = p.y - 194 + value * 158;
+          c.fillStyle = r.grad(0, y - 40, 0, y, [[0, '#97ffdd00'], [1, '#97ffdd40']]);
+          c.fillRect(p.x - 53, y - 40, 106, 40);
+          r.line([[p.x - 53, y], [p.x + 53, y]], colour, 2);
+        }
+        if (mode === 'done' && !r.reduceFX) {
+          const age = r.engine.state.time - this.echo.time;
+          c.globalAlpha = Math.max(0, 1 - age / 1.5);
+          c.beginPath();
+          c.arc(p.x, p.y - 115, 22 + 90 * age, 0, 2 * Math.PI);
+          c.strokeStyle = colour; c.lineWidth = 3; c.stroke();
+          c.globalAlpha = 1;
+        }
+        c.translate(x, 12); c.scale(scale, scale);
+        c.fillStyle = '#081b1df2'; c.fillRect(-98, 0, 196, 45);
+        c.fillStyle = colour; c.font = 'bold 15px sans-serif'; c.textAlign = 'center';
+        c.fillText(text, 0, 24, 180);
+        c.fillStyle = '#395657'; c.fillRect(-86, 34, 172, 4);
+        c.fillStyle = colour; c.fillRect(-86, 34, 172 * value, 4);
+      } finally { c.restore(); }
+    }
+    menu(body) {
+      if (body.querySelector('.survey-console')) return;
+      const e = this.sync(), s = e.state, d = body.ownerDocument;
+      const box = d.createElement('section');
+      box.className = 'survey-console';
+      const summary = d.createElement('div');
+      summary.className = 'survey-progress';
+      for (const [label, count, max] of [
+        ['Lieux visités', s.visited.length, e.data.rooms.length],
+        ['Relevés', s.surveys.length, e.surveyDefs.size],
+        ['Échanges', s.contacts.length, e.topicIds.size]
+      ]) {
+        const item = d.createElement('label'), bar = d.createElement('progress');
+        bar.max = max; bar.value = count;
+        item.append(label + ' · ' + count + ' / ' + max, bar);
+        summary.append(item);
+      }
+      box.append(summary);
+      const sites = e.room.surveys || [];
+      if (sites.length) {
+        const heading = d.createElement('h3');
+        heading.textContent = 'Relevés sur place';
+        box.append(heading);
+        for (const [index, site] of sites.entries()) {
+          const done = s.surveys.includes(site.id), pinned = this.pin === site.id;
+          const row = d.createElement('div');
+          row.className = 'survey-site';
+          const label = d.createElement('span'), bar = d.createElement('progress');
+          const pct = done ? 100 : Math.floor(100 * (s.surveyProgress[site.id] || 0));
+          label.textContent = done ? site.label : 'Point ' + (index + 1) + ' · ' + pct + ' %';
+          bar.setAttribute('aria-label', label.textContent);
+          bar.max = 100; bar.value = pct;
+          row.append(label, bar);
+          if (done) {
+            const stamp = d.createElement('span');
+            stamp.textContent = 'Archivé';
+            row.append(stamp);
+          } else {
+            const pin = d.createElement('button');
+            pin.type = 'button';
+            pin.textContent = pinned ? 'Retirer le repère' : 'Me guider';
+            pin.setAttribute('aria-label', pin.textContent + ' · point ' + (index + 1));
+            pin.onclick = () => {
+              if (s !== e.state || e.room.id !== this.room || !row.isConnected) return;
+              this.pin = pinned ? null : site.id;
+              this.near = false; this.echo = null;
+              this.closePanel();
+            };
+            row.append(pin);
+          }
+          box.append(row);
+        }
+      }
+      body.insertBefore(box, body.querySelector('.journal-group'));
+    }
+  }
+
   class CovenantSpriteRenderer extends Parent {
+    connectSurveyConsole(sound, settings, closePanel) {
+      this.surveyConsole = new SurveyConsole(this, sound, settings, closePanel);
+    }
+    addEvent(event) {
+      super.addEvent(event);
+      this.surveyConsole?.event(event);
+    }
+    frame(dt, input) {
+      super.frame(dt, input);
+      this.surveyConsole?.draw();
+    }
     constructor(canvas, engine) {
       super(canvas, engine);
-      installExpeditionRecords(engine);
+      installExpeditionRecords(engine, this);
       this.faunaObservers = new WeakMap();
       this.spriteRegistry = root.CovenantSpritesV011;
       this.spriteDrawsV011 = { human: 0, creature: 0, weapon: 0, prop: 0, background: 0 };
@@ -3509,12 +3715,29 @@ globalThis.CovenantSpriteManifestV011={"schemaVersion":1,"release":"0.26.0","sou
     body.append(album);
     display(Math.max(0, rooms.findIndex(room => room.id === engine.room.id)));
   }
-  function installExpeditionRecords(engine) {
+  function installExpeditionRecords(engine, renderer) {
     const document = root.document, panel = document?.getElementById?.('panel');
     const body = document?.getElementById?.('panelBody');
     if (!panel || !body || !root.MutationObserver) return;
     const style = document.createElement('style');
     style.textContent = `
+.survey-console{border-block:1px solid var(--line);padding:16px 0;margin:14px 0 18px}
+.survey-progress,.survey-site{display:grid;align-items:center;gap:10px 18px}
+.survey-progress{grid-template-columns:repeat(3,minmax(0,1fr))}
+.survey-console progress{width:100%;height:7px;accent-color:#93c6b4;display:block;margin:7px 0}
+.survey-console progress{appearance:none;border:0;border-radius:5px;overflow:hidden;background:#294139}
+.survey-console progress::-webkit-progress-bar{background:#294139}
+.survey-console progress::-webkit-progress-value{background:#93c6b4}
+.survey-console progress::-moz-progress-bar{background:#93c6b4}
+.survey-progress label{font-size:13px;color:var(--ink);letter-spacing:.02em}
+.survey-site{grid-template-columns:minmax(130px,1fr) minmax(100px,2fr) 155px;margin:5px 0}
+.survey-site button{min-height:44px;padding:6px 9px}
+.survey-site span{font-size:14px;color:var(--ink)}
+.survey-console h3{margin:16px 0 8px}
+@media(max-width:620px){
+ .survey-progress,.survey-site{grid-template-columns:minmax(0,1fr);gap:2px}
+ .survey-site{padding:9px 0}
+}
 .route-album.journal-group{min-width:0;grid-template-columns:minmax(250px,1fr) minmax(0,1.78fr);
  grid-template-rows:1fr auto 1fr;gap:12px 20px;border-top:1px solid var(--line);padding-top:18px;margin-top:15px}
 .route-album h3{margin:0;align-self:end}
@@ -3558,6 +3781,7 @@ globalThis.CovenantSpriteManifestV011={"schemaVersion":1,"release":"0.26.0","sou
     new root.MutationObserver(changes => {
       if (!changes.some(change => change.target === body || change.target.id === 'codexRead')) return;
       if (panel.open && body.querySelector('.journal-group:not(.route-album)')) {
+        renderer.surveyConsole?.menu(body);
         landscapeJournal(body, engine);
         return;
       }
@@ -3688,6 +3912,7 @@ class Sound{
  tone(type){if(!settings.audio)return;this.init();if(!this.context)return;this.context.resume().catch(()=>{});const ctx=this.context,o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;const f=type==='shot'?95:type==='step'?53:type==='hurt'?75:type==='reload'?270:type==='door'?64:type==='pursuit'?42:type==='work'?165:520;o.type=type==='shot'?'sawtooth':'sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f*.35),t+.12);g.gain.setValueAtTime(type==='shot'?.7:.13,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g);g.connect(this.master);o.start(t);o.stop(t+.2);}
 }
 const sound=new Sound();
+R.connectSurveyConsole(sound,settings,closePanel);
 try{const pref=JSON.parse(localStorage.getItem(D.saveKey+'.settings')||'null');if(pref){for(const k of ['audio','reduceFX','contrast','hazardContrast'])if(typeof pref[k]==='boolean')settings[k]=pref[k];if(Number.isFinite(pref.volume))settings.volume=Math.max(0,Math.min(1,pref.volume));}}catch{}
 function saveSettings(){try{localStorage.setItem(D.saveKey+'.settings',JSON.stringify(settings));}catch{}}
 function loadStored(){

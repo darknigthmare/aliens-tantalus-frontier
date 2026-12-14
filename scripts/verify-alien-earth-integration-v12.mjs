@@ -306,7 +306,7 @@ test('archive inventory is independently pinned and every source member is prese
 test('public derivative rejects missing files, changed bytes and added source reports', async t => {
   const output = await temporary(t), result = await buildAlienEarthDlc(root, output);
   const checked = await verifyEarthDlcV12(output, { built: true });
-  assert.equal(checked.files, result.files); assert.equal(result.modules, 31);
+  assert.equal(checked.files, result.files); assert.equal(result.modules, 32);
   assert.ok(EARTH_RUNTIME_FILES_V12.includes('src/alien-earth-english-v12.js'));
   assert.equal(result.saveNamespace, 'atf.dlc.alien-earth.s1.profile-1');
   for (const file of EARTH_RUNTIME_FILES_V12) {

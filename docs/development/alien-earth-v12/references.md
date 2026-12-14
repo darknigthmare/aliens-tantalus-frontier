@@ -1,5 +1,34 @@
 # Références visuelles — Alien: Earth V12
 
+## PASS19 — Gestes des portraits de borne
+
+Chaque planche est une adaptation ImageGen de la tenue déjà fournie dans la révision `f2938f2ec61bc28d3ebfdc778c9f9daf1301f228`. Les deux orientations sont dessinées dans le même PNG. Le jeu lit les rectangles source et positionne les pieds sur une ligne commune. Les fichiers originaux conservent leurs octets RGBA. La main visible, les asymétries du costume, les inscriptions et les traits vus de profil restent des interprétations. La source de Sullivan conserve sa portée provisoire.
+
+| Salle | Archive | Modèle du jeu | Planche originale |
+| --- | --- | --- | --- |
+| R02 | AR-02 | [Kirsh](../../../modules/alien-earth/v12/assets/raster-v12/kirsh-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/kirsh-signal.png) |
+| R06 | AR-06 | [Siberian](../../../modules/alien-earth/v12/assets/raster-v12/siberian-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/siberian-signal.png) |
+| R09 | AR-09 | [Curly](../../../modules/alien-earth/v12/assets/raster-v12/curly-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/curly-signal.png) |
+| R10 | AR-10 | [Nibs](../../../modules/alien-earth/v12/assets/raster-v12/nibs-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/nibs-signal.png) |
+| R11 | AR-11 | [Smee](../../../modules/alien-earth/v12/assets/raster-v12/smee-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/smee-signal.png) |
+| R12 | AR-12 | [Slightly](../../../modules/alien-earth/v12/assets/raster-v12/slightly-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/slightly-signal.png) |
+| R17 | AR-17 | [Clem](../../../modules/alien-earth/v12/assets/raster-v12/clem-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/clem-signal.png) |
+| R18 | AR-18 | [Teng](../../../modules/alien-earth/v12/assets/raster-v12/teng-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/teng-signal.png) |
+| R19 | AR-19 | [Petrovich](../../../modules/alien-earth/v12/assets/raster-v12/petrovich-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/petrovich-signal.png) |
+| R20 | AR-20 | [Morrow](../../../modules/alien-earth/v12/assets/raster-v12/morrow-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/morrow-signal.png) |
+| R31 | AR-31 | [Yutani](../../../modules/alien-earth/v12/assets/raster-v12/yutani-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/yutani-signal.png) |
+| R35 | AR-35 | [Rashidi](../../../modules/alien-earth/v12/assets/raster-v12/rashidi-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/rashidi-signal.png) |
+| R57 | AR-57 | [Tootles](../../../modules/alien-earth/v12/assets/raster-v12/tootles-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/tootles-signal.png) |
+| R59 | AR-59 | [Rahim](../../../modules/alien-earth/v12/assets/raster-v12/rahim-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/rahim-signal.png) |
+| R60 | AR-60 | [Chibuzo](../../../modules/alien-earth/v12/assets/raster-v12/chibuzo-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/chibuzo-signal.png) |
+| R61 | AR-61 | [Sullivan](../../../modules/alien-earth/v12/assets/raster-v12/sullivan-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/sullivan-signal.png) |
+| R63 | AR-63 | [Dr. Zaveri](../../../modules/alien-earth/v12/assets/raster-v12/zaveri-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/zaveri-signal.png) |
+| R64 | AR-64 | [Shmuel](../../../modules/alien-earth/v12/assets/raster-v12/shmuel-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/shmuel-signal.png) |
+| R65 | AR-65 | [Malachite](../../../modules/alien-earth/v12/assets/raster-v12/malachite-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/malachite-signal.png) |
+| R68 | AR-68 | [Atom Eins](../../../modules/alien-earth/v12/assets/raster-v12/atom-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/atom-signal.png) |
+
+Le [registre de génération](generation-ledger.json) contient les requêtes exactes. Le [relevé PASS19](PASS19_20261214.json) associe les sources à leurs empreintes et aux prises en jeu.
+
 ## PASS18 — Marche basse et gestes des quatre interlocuteurs
 
 Les dessins de départ proviennent de la révision `9f72a6bfc655f2bec3d70d606c4a020e79d8817f`. Chaque paire de planches reprend une silhouette distincte. Les profils gauche et droit sont des adaptations séparées d’ImageGen. Chaque PNG conserve les octets d’origine. La sélection des cadres, de la ligne du sol et des pivots intervient pendant le rendu.

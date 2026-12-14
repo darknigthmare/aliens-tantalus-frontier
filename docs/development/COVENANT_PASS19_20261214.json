@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-14",
+  "base": "f2938f2ec61bc28d3ebfdc778c9f9daf1301f228",
+  "newPngs": 0,
+  "scope": "Le carnet de terrain guide le joueur jusqu’au point choisi dans sa salle. Les 19 relevés existaient déjà. La passe ajoute le guidage, la durée restante et les retours de lecture. Les objectifs et les sauvegardes de la campagne restent compatibles.",
+  "limits": "Le repère est local et disparaît en sortie de salle ou au chargement. Les indices non découverts restent masqués. Aucun trajet automatisé, aucune validation artistique supplémentaire.",
+  "coverage": [
+    {
+      "label": "Gameplay · guidage des relevés",
+      "unit": "points",
+      "before": 0,
+      "after": 19,
+      "total": 19,
+      "scope": "Guidage facultatif depuis le carnet dans 17 salles, dont les trois points de l’aqueduc."
+    },
+    {
+      "label": "HUD · état du relevé",
+      "unit": "états",
+      "before": 0,
+      "after": 4,
+      "total": 4,
+      "scope": "Direction, à portée, mesure avec durée restante et fin de lecture."
+    },
+    {
+      "label": "Menu · jauges du carnet",
+      "unit": "jauges",
+      "before": 0,
+      "after": 3,
+      "total": 3,
+      "scope": "Lieux visités, relevés et échanges. Les compteurs textuels de collecte existaient déjà."
+    },
+    {
+      "label": "VFX · lecture de terrain",
+      "unit": "effets",
+      "before": 0,
+      "after": 2,
+      "total": 2,
+      "scope": "Balayage à la mesure et onde de confirmation. Les deux sont désactivés en mode réduit."
+    },
+    {
+      "label": "SFX · lecture de terrain",
+      "unit": "signaux",
+      "before": 0,
+      "after": 5,
+      "total": 5,
+      "scope": "Proximité du point épinglé, début, moitié, interruption et validation. Mixeur et réglages du jeu."
+    }
+  ],
+  "checks": {
+    "node": 23,
+    "scenarios": "Contact préparé à chaque point, lecture, interruption, reprise et contrôle des retours. Vérifications de la pause, des préférences et des changements de salle.",
+    "browser": "Partie neuve dans la chambre d’hypersommeil. Déplacement au clavier, interruption, reprise, sauvegarde et rechargement. Activation au toucher en 844 × 390 et effets réduits, puis salle préparée pour la sélection du troisième point de l’aqueduc. Les observateurs QA consignent les événements et fréquences, sans évaluation acoustique."
+  },
+  "files": {
+    "modules/covenant/dlc/covenant/sprite-art-v011.js": "7fbb4a5a4c9bfab8f09d833998628b21505499a4d5695b26d1fac0ab2b08c52f",
+    "scripts/build-covenant-v011.mjs": "5025e69c6b0bc3d00a2053095e9635374bded0fd50cff80ece9934eb1450f843",
+    "dlc/covenant/index.html": "ffde247dfcd97a69d7c4875eb60e8e28b98617c46d121f7a718f3915735e4b89",
+    "scripts/verify-covenant-instruments-pass19.mjs": "a7d73615afec3316052e328dc84ded7ea6109dae55cd708ba8951fdbcdda9c0e",
+    "scripts/qa-covenant-instruments-pass19.py": "208e9bf10c075d0afb5f0e0db6df6c833d72837d02229af9678338e80913bc2f"
+  }
+}

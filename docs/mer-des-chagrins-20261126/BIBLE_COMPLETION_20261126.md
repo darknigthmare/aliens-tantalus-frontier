@@ -1,6 +1,6 @@
 # La Mer des Chagrins — bible de complétion des huit domaines
 
-**Édition visuelle 0.10.16 du 14 décembre 2026.** Vérifiez le gain avant d’utiliser une réserve, comparez les deux phases respiratoires des passagers et suivez le trajet de la cage. [Consulter le bilan](#edition-01016).
+**Édition visuelle 0.10.17 du 14 décembre 2026.** Ouvrez les plans de bord sur la carte, retrouvez le trajet d’une salle visitée et suivez le vol de la navette. [Consulter le bilan](#edition-01017).
 
 **Référence : édition visuelle 0.10.2, PR #58, commit `ff6d538b32f9eb8946f2d296df1b790bf479eef9`.** Ce complément recense les définitions et les images réellement présentes à ce checkpoint, puis détaille le travail restant pour personnages, lieux, armes, props, véhicules, vaisseaux, terrain et planètes. Le roman intégral n’a pas été confronté : le recensement de toutes ses omissions et la fidélité globale 1:1 restent ouverts.
 
@@ -23,6 +23,31 @@ La [version structurée](BIBLE_COMPLETION_20261126.json) conserve les placements
 | Fiches de production | 239 | 29 personnages/variantes, 50 lieux, 7 armes, 119 props, 5 véhicules, 5 vaisseaux, 22 terrains et 2 planètes. |
 
 Le manifeste de référence déclare 117 raccordements de monde et quatre images d’interface. Cela ne signifie pas 117 sprites observés dans chaque parcours : Silas, Muller, Dave et Pritchett ont un portrait mais aucun placement `room.cast` dans les 50 salles. Les mesures de rendu restent celles du reçu qui les a réellement observées.
+
+<a id="edition-01017"></a>
+
+## Édition 0.10.17 du 14 décembre 2026
+
+### Retrouver un passage
+
+Sur la carte de l’expédition, ouvrez **Plans de bord** dans la rubrique **Accès**. Choisissez un bâtiment déjà visité. La commande **Voir l’extérieur** permet de comparer la coupe à la silhouette. Pour préparer un retour, choisissez un bouton **Trajet**, vérifiez les passages proposés puis utilisez **Marquer le chemin**. Les salles inaccessibles restent indiquées sans destination active.
+
+| Plan | Accès représenté | Lieux du jeu |
+| --- | --- | --- |
+| Carlyle | Sas annulaire à droite, couloir et baie médicale | Transport sanitaire en s03 |
+| Transport sous contrat | Baie ambrée à gauche et coursive | Embarquement de s07 à s10 et retour de s38 à s40 |
+| Navette | Rampe centrale et soute derrière la cabine | Baie en s10, aire en s11 et soute en s37 |
+| Carène enfouie | Ouverture dans la paroi à droite | Coque en s19 et brèche en s20 |
+
+La fiche **Variante audio · Kiangya** s’ouvre séparément en s07 et s08. Les pages imprimées 3 et 4 du [script audio](https://m.media-amazon.com/images/G/02/AudibleUK/en_GB/cruk/email/merch/2019/May_AudibleNewcomersCompetition/ALIEN.pdf) relient la coursive à la baie médicale. L’illustration représente ce passage sur une seule coupe. Elle n’ajoute ni salle ni itinéraire et ne renomme aucun vaisseau de la campagne.
+
+### Deux trajets en navette
+
+Lors des transferts de s10 vers s11 et de s37 vers s38, un encart anime le vol, la sortie du train et le posé dans le sens du trajet. Il suit le temps de la partie et s’efface après 3,2 secondes. La reprise d’une sauvegarde et le réglage de mouvement réduit évitent la répétition de l’animation. Le franchissement reste immédiat dans le moteur.
+
+Les [sept nouvelles images](GENERATION_0_10_17.json) portent le total à **243 PNG distincts**. Les 236 précédents conservent leurs octets et leurs métadonnées. Le [relevé des contrôles](VALIDATION_0_10_17.json) couvre 20 franchissements rejoués avec mouvements réduits, 36 consultations de carte et 10 vérifications à 390 et 768 pixels. Les deux parcours continus de 50 salles et 33 objectifs ont eu lieu dans le moteur. Les essais dans Chromium utilisent des sauvegardes de ces parcours.
+
+Le [registre](BIBLE_COMPLETION_20261126.json) conserve les 576 travaux. Trois travaux partiels et trois ouverts ont été résolus. **504 sont résolus dans leur périmètre, 12 restent partiels et 60 ouverts.** Les proportions, les agencements et les trajectoires sont des interprétations graphiques. La comparaison intégrale du roman, la fidélité 1:1 et une partie continue dans le navigateur restent à vérifier.
 
 <a id="edition-01016"></a>
 
