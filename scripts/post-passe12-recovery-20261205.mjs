@@ -1347,3 +1347,47 @@ recovery.push([XENO_TRIALS_V258_SUCCESSORS_20261214, {
   }
 }]);
 // END POST-PASSE-12 RECOVERY XENO_TRIALS_V258_SUCCESSORS_20261214
+// BEGIN POST-PASSE-12 RECOVERY XENO_TRIALS_V259_SUCCESSORS_20261214
+import { XENO_TRIALS_V259_SUCCESSORS_20261214 } from './audit-dlc-avp-2004-20261125.mjs';
+recovery.push([XENO_TRIALS_V259_SUCCESSORS_20261214, {
+  "package.json": {
+    "4033fca5a15e2ed44bd4f3115c371e00b650ee3b195cee3a6ffba351ff5c98d9": [[0, 14385], "    \"test:trials\": \"node --test scripts/verify-xeno-trials-v145.mjs scripts/verify-xeno-trials-ai-v255.mjs scripts/verify-xeno-trials-character-routes-v255.mjs scripts/verify-xeno-trials-defense-read-training-v255.mjs scripts/verify-xeno-trials-horde-airflow-v255.mjs scripts/verify-xeno-trials-impact-fx-v255.mjs scripts/verify-xeno-trials-soundscape-v255.mjs scripts/verify-xeno-trials-ai-v256.mjs scripts/verify-xeno-trials-character-routes-v256.mjs scripts/verify-xeno-trials-evidence-v256.mjs scripts/verify-xeno-trials-footwork-v256.mjs scripts/verify-xeno-trials-horde-cadence-v256.mjs scripts/verify-xeno-trials-lab-pressure-v256.mjs scripts/verify-xeno-trials-score-v256.mjs scripts/verify-xeno-trials-accents-v257.mjs scripts/verify-xeno-trials-ai-v257.mjs scripts/verify-xeno-trials-character-routes-v257.mjs scripts/verify-xeno-trials-completion-v257.mjs scripts/verify-xeno-trials-echo-ui-v257.mjs scripts/verify-xeno-trials-horde-echo-v257.mjs scripts/verify-xeno-trials-impact-atlas-v257.mjs scripts/verify-xeno-trials-stage-echo-v257.mjs scripts/verify-xeno-trials-vitals-v257.mjs scripts/verify-xeno-trials-character-routes-v258.mjs scripts/verify-xeno-trials-completion-v258.mjs scripts/verify-xeno-trials-manifest-ui-v258.mjs\",\n", [15777, 45404], [45588, 49029]]
+  },
+  "scripts/build-xeno-trials-v207.mjs": {
+    "839fd9d29432c55298d7a89cf4b4430e6704d196de72a99b8620f70e41ef06dc": [[0, 2086], "export const XENO_TRIALS_BUILD_REVISION = 258;\n", [2133, 13820]]
+  },
+  "scripts/verify-audit-v143.mjs": {
+    "39e1a65163842f55cc96f568d6a5058c545cca252ae16a28097e375bfba7c02a": [[0, 20062], "  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-xeno-trials-v258');\n", [20242, 48615]]
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "58a6699c29634b139ece77638fc4ddfa693eb424eceabe767a2ea98602a17e16": [[0, 94995], [95245, 150864]]
+  },
+  "scripts/verify-xeno-trials-character-routes-v258.mjs": {
+    "676edab079363c76e3cd5f3259b2bfe3cc394c6893c57b939bf1a7232905bf37": [[0, 7873], "  verifyRoutePicker(routes);\n", [7923, 17418]]
+  },
+  "scripts/xeno-trials-completion-v257.mjs": {
+    "17f5e96a35f7c55baa6e695af1dae04832d90c4c49dfdc3d18c63b90873db366": [[0, 11873], "  const hasGuide = s.atStart != null;\n", [11949, 16204], "${readout('Parcours individuels',r.total,n,'+'+(r.total-r.previous)+' depuis la '+from+' · '+r.missing+' à écrire')}\n", [16368, 16568], "${readout('Arènes en parcours',s.inRoutes,s.total,hasGuide?'+'+s.newInRoutes+' depuis la '+from+' · '+s.atStart+' dès le départ':'Lieux employés par au moins un chapitre individuel')}\n", [16899, 17891], "${kpi('Interface',data.hud.bilingualNames+' noms de HUD résolus en français et en anglais, sur '+n+'.',hasGuide?'Manifeste regroupe douze dossiers et indique le prochain chapitre jouable par lieu.':'Le récepteur Écho regroupe quatre canaux. Chaque dossier peut progresser indépendamment.')}\n", [18275, 21097], "<div class=\"tools\"><input type=\"search\" placeholder=\"Arène ou thème\" aria-label=\"Rechercher une arène\"><select aria-label=\"Système\"><option value=\"\">Tous les systèmes</option>${['V180','V190','V192','V254','V257'].map(id=>'<option>'+id+'</option>').join('')}</select>${hasGuide?'<label><input type=\"checkbox\" data-revised> Nouvelles en parcours</label>':''}<output></output></div>\n", [21526, 21660], "  esc(row.label)+(row.newInRoutes?'<br><b data-change>Ajout '+to+'</b>':''),esc(row.sources.join(' / ')),esc(row.theme),row.chapters,\n", [21812, 25311]]
+  },
+  "scripts/xeno-trials-completion-v258.mjs": {
+    "7bcfc9aff85e7ff0ecd7ab1944cc3b1a85743723ffe030e2e2674951f21f6d79": [[0, 590], "export function completionV258() {\n  const base = completionV257();\n", [669, 2326], "  const changes = {\n", [3390, 4315], "  };\n  const requirements = base.bible.requirements.map(r=>({ ...r, change:changes[r.id] ?? null }));\n  const priorities = base.bible.priorities.map(p=>({ ...p,\n    touched:requirements.filter(r=>r.priority===p.priority && r.change).length }));\n  const touched = requirements.filter(r=>r.change).length;\n  if (touched !== Object.keys(changes).length) throw Error('Unknown requirement');\n  return { ...base, revision:258, comparison:base.revision, name:'Manifeste', cast, breakdown, stage, arenas,\n    routes:{ previous:base.routes.total, total:routes.length, chapters:ids.size, newChapters:fresh.length,\n      newStages:count(fresh.map(c=>c.stageId)), newOpponents:count(fresh.map(c=>c.opponentId)),\n      missing:cast.length-routes.length, coverage:percent(routes.length,cast.length), previousCoverage:base.routes.coverage },\n    previousHorde:base.horde, bible:{ ...base.bible, requirements, priorities, touched } };\n", [4322, 4621]]
+  },
+  "src/xeno-trials-character-route-ui-v231.js": {
+    "a4fcde6fb6465c0366320f08f6c0034733c3a2acd1ed9fbc93a57bf87abfde15": ["import { XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V258 as branch,\n  XENO_TRIALS_CHARACTER_ROUTES_V258 as XENO_TRIALS_CHARACTER_ROUTES_V236,\n  resolveXenoTrialsCharacterRouteChapterV258 as resolveXenoTrialsCharacterRouteChapterV236 } from './xeno-trials-character-routes-v258.js';\n", [275, 4787]]
+  },
+  "src/xeno-trials-manifest-ui-v258.js": {
+    "b09fb1ccc5abad293d35c0784496a95ac1073335afbc3e7a00acb5d2e50539d1": [[0, 5242], "      <p>${en ? 'One stamp per arena. Win chapters to open more destinations.' : 'Un visa par arène. Gagnez des chapitres pour ouvrir de nouvelles destinations.'}</p></div>\n", [5417, 5731], "export function followXenoTrialsManifestV258(ui, button) {\n", [5800, 6473], "  const entry = readXenoTrialsManifestV258(profile).available.find(row => row.stage.id === id);\n", [6590, 7021]]
+  },
+  "src/xeno-trials-progress-v96.js": {
+    "ac7ed4ce6876151bc63176ceb3b704c5844517dde0f7344e43bedfb762bad419": [[0, 2346], "import { normalizeXenoTrialsModesProgressV258 as normalizeXenoTrialsModesProgressV119,\n  resolveXenoTrialsActivityV258 as resolveXenoTrialsActivityV119,\n  settleXenoTrialsActivityV258 as settleXenoTrialsActivityV119 } from './xeno-trials-character-route-modes-v258.js';\n", [2616, 39831]]
+  },
+  "src/xeno-trials-ui-v96.js": {
+    "5045db28c5587cbafed6e18f88591dd33b34cecb9a14f71c4eec0930972481ff": [[0, 2808], "import { XENO_TRIALS_CHARACTER_ROUTES_V258 as XENO_TRIALS_CHARACTER_ROUTES_V234, getXenoTrialsCharacterRouteViewV258 as getXenoTrialsCharacterRouteViewV234 } from './xeno-trials-character-routes-v258.js';\nimport { resolveXenoTrialsActivityV258 as resolveXenoTrialsActivityV119 } from './xeno-trials-character-route-modes-v258.js';\n", [3139, 3759], [3889, 31783], [31875, 75119], [75175, 75236], "      followXenoTrialsManifestV258(this, event.target.closest('[data-manifest-route],[data-manifest-site]'));\n", [75375, 104276], [104339, 137769], [137994, 251804]]
+  },
+  "sw.js": {
+    "57b5d166b7df9ca9c326f10c81c7247b28119ebc57d8e55b4c38441e9365c721": [[0, 91], "const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-xeno-trials-v258';\n", [256, 286], [576, 78945]]
+  },
+  "xeno-trials-v96.css": {
+    "dfcf9cbfa36af91a8e16b2219ff2e0e90a6393dd74218a876d6ec0cf416b6659": [[0, 85166]]
+  }
+}]);
+// END POST-PASSE-12 RECOVERY XENO_TRIALS_V259_SUCCESSORS_20261214

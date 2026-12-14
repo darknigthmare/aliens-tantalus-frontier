@@ -9,8 +9,7 @@ import { XENO_TRIALS_CHARACTER_ROUTES_V258 as routes,
 const count = entries => new Set(entries).size;
 const percent = (n,total) => Math.round(1000*n/total)/10;
 
-export function completionV258() {
-  const base = completionV257();
+export function compareRoutes(base, routes, added, revision, name, describe) {
   const byFighter = new Map(routes.map(r=>[r.fighterId,r]));
   const cast = base.cast.map(row=>{
     const file = byFighter.get(row.id);
@@ -40,7 +39,21 @@ export function completionV258() {
   const stage = { ...base.stage, previous:base.stage.inRoutes, inRoutes:arenas.filter(a=>a.chapters).length,
     newInRoutes:arenas.filter(a=>a.newInRoutes).length, atStart:arenas.filter(a=>a.first?.position===1).length };
   const fresh = added.flatMap(file=>file.chapters);
-  const changes = {
+  const changes = describe(stage,fresh);
+  const requirements = base.bible.requirements.map(r=>({ ...r, change:changes[r.id] ?? null }));
+  const priorities = base.bible.priorities.map(p=>({ ...p,
+    touched:requirements.filter(r=>r.priority===p.priority && r.change).length }));
+  const touched = requirements.filter(r=>r.change).length;
+  if (touched !== Object.keys(changes).length) throw Error('Unknown requirement');
+  return { ...base, revision, comparison:base.revision, name, cast, breakdown, stage, arenas,
+    routes:{ previous:base.routes.total, total:routes.length, chapters:ids.size, newChapters:fresh.length,
+      newStages:count(fresh.map(c=>c.stageId)), newOpponents:count(fresh.map(c=>c.opponentId)),
+      missing:cast.length-routes.length, coverage:percent(routes.length,cast.length), previousCoverage:base.routes.coverage },
+    previousHorde:base.horde, bible:{ ...base.bible, requirements, priorities, touched } };
+}
+
+export function completionV258() {
+  return compareRoutes(completionV257(),routes,added,258,'Manifeste',(stage,fresh)=>({
     'XT-P0-SAVE':'Les victoires déjà enregistrées alimentent le journal de navette et les visas, y compris après une reprise.',
     'XT-P0-UI':'Le menu Manifeste propose le dossier le plus avancé et permet de trouver un chapitre accessible par lieu.',
     'XT-P1-LORE':'Après Écho, huit signatures contradictoires relient la passerelle, le quai et la navette.',
@@ -48,17 +61,7 @@ export function completionV258() {
     'XT-P1-ARENAS':stage.newInRoutes+' lieux existants accueillent leur premier chapitre. Les '+stage.total+' arènes figurent dans les parcours.',
     'XT-P3-EXPLORATION':'Un visa par arène remportée. Chaque groupe de quatre dossiers terminés livre une conclusion.',
     'XT-P3-CATALOGUE':'La fiche de chaque lieu indique le chapitre le plus tôt accessible et distingue les nouveaux lieux en parcours.'
-  };
-  const requirements = base.bible.requirements.map(r=>({ ...r, change:changes[r.id] ?? null }));
-  const priorities = base.bible.priorities.map(p=>({ ...p,
-    touched:requirements.filter(r=>r.priority===p.priority && r.change).length }));
-  const touched = requirements.filter(r=>r.change).length;
-  if (touched !== Object.keys(changes).length) throw Error('Unknown requirement');
-  return { ...base, revision:258, comparison:base.revision, name:'Manifeste', cast, breakdown, stage, arenas,
-    routes:{ previous:base.routes.total, total:routes.length, chapters:ids.size, newChapters:fresh.length,
-      newStages:count(fresh.map(c=>c.stageId)), newOpponents:count(fresh.map(c=>c.opponentId)),
-      missing:cast.length-routes.length, coverage:percent(routes.length,cast.length), previousCoverage:base.routes.coverage },
-    previousHorde:base.horde, bible:{ ...base.bible, requirements, priorities, touched } };
+  }));
 }
 
 export const renderCompletionV258 = renderCompletionV257;

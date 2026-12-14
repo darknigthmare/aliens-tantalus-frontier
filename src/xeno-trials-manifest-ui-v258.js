@@ -73,14 +73,14 @@ export function renderXenoTrialsManifestV258(profile, language, current, views, 
       <div><span>${en ? 'All character routes' : 'Tous les parcours individuels'}</span>
       <strong>${board.visited} / ${board.totalSites} ${en ? 'arenas won' : 'arènes remportées'}</strong>
       <progress max="${board.totalSites}" value="${board.visited}" aria-label="${en ? 'Arenas won' : 'Arènes remportées'}"></progress>
-      <p>${en ? 'One stamp per arena. Win chapters to open more destinations.' : 'Un visa par arène. Gagnez des chapitres pour ouvrir de nouvelles destinations.'}</p></div>
+      <p>${en ? 'One stamp per arena. Find a chapter at any available destination.' : 'Un visa par arène. Choisissez une destination pour retrouver son chapitre.'}</p></div>
       <label>${en ? 'Available destinations' : 'Destinations accessibles'} · ${board.available.length}
         <select data-manifest-picker${disabled}>${options}</select></label>
       <button type="button" data-manifest-site${disabled}>${en ? 'Find chapter' : 'Trouver le chapitre'} →</button>
     </div>`;
 }
 
-export function followXenoTrialsManifestV258(ui, button) {
+export function followXenoTrialsManifestV258(ui, button, getViews) {
   const panel = ui.el('manifest');
   if (!button || !panel?.open || button.disabled || !panel.contains(button) || !ui.active || !ui.canCommit()
     || ui.selectionStep !== 'activities' || ui.branchV119 !== 'character-routes' || ui.activityV119
@@ -92,7 +92,7 @@ export function followXenoTrialsManifestV258(ui, button) {
   }
   if (!Object.hasOwn(button.dataset, 'manifestSite')) return false;
   const id = panel.querySelector('[data-manifest-picker]')?.value;
-  const entry = readXenoTrialsManifestV258(profile).available.find(row => row.stage.id === id);
+  const entry = readXenoTrialsManifestV258(profile, getViews?.(profile)).available.find(row => row.stage.id === id);
   if (!entry || !ui.followRouteV253(entry.route.id, profile)) return false;
   // Guide focus only. The normal chapter action still performs every check
   // and the player can read the dossier before committing to the fight.

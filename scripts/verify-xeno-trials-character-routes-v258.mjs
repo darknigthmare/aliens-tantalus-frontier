@@ -130,7 +130,7 @@ test('504 real tickets cover all 132 active arenas, 41 synthetics and 13 Enginee
 });
 
 test('the character menu and pending selection route all 126 files to their authored first match', () => {
-  verifyRoutePicker(routes);
+  verifyRoutePicker(routes, { prefixOnly:true });
 });
 
 test('both languages keep later chapters sealed and reveal each log only after validation', () => {

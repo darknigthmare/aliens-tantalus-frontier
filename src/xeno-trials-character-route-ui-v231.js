@@ -1,6 +1,6 @@
-import { XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V258 as branch,
-  XENO_TRIALS_CHARACTER_ROUTES_V258 as XENO_TRIALS_CHARACTER_ROUTES_V236,
-  resolveXenoTrialsCharacterRouteChapterV258 as resolveXenoTrialsCharacterRouteChapterV236 } from './xeno-trials-character-routes-v258.js';
+import { XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V259 as branch,
+  XENO_TRIALS_CHARACTER_ROUTES_V259 as XENO_TRIALS_CHARACTER_ROUTES_V236,
+  resolveXenoTrialsCharacterRouteChapterV259 as resolveXenoTrialsCharacterRouteChapterV236 } from './xeno-trials-character-routes-v259.js';
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g, character =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);

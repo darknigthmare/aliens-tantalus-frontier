@@ -144,7 +144,7 @@ function meter(n,total) {
 export function renderCompletionV257(data) {
   const {modelCount:n,routes:r,stage:s,horde:h,previousHorde:p,painted:a,defense:ai,audio,vfx,bible} = data;
   const from = 'V'+data.comparison, to = 'V'+data.revision, title = esc(data.name ?? 'Écho');
-  const hasGuide = s.atStart != null;
+  const hasGuide = s.atStart != null, openings = s.previousAtStart != null;
   const readout = (label,x,y,unit) => `<article><small>${esc(label)}</small><div><strong>${x}</strong> / ${y}</div>${meter(x,y)}<p>${esc(unit)}</p></article>`;
   const table = (cols,rows) => `<div class="scroll"><table><thead><tr>${cols.map(k=>'<th scope="col">'+esc(k)+'</th>').join('')}</tr></thead>
     <tbody>${rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`;
@@ -162,10 +162,10 @@ progress{width:100%;height:8px;accent-color:#83dfb8;border:0;background:#2b463e}
 <p>Couverture relevée dans les catalogues du jeu. Les pourcentages portent sur des objectifs différents et ne sont pas additionnés. La progression d’une sauvegarde reste indépendante.</p>
 <nav><a href="#families">Parcours</a><a href="#systems">Combat et son</a><a href="#models">Fiches par modèle</a><a href="#stages">Arènes</a><a href="#bible">Bible et extensions</a></nav>
 <div class="grid">
-${readout('Parcours individuels',r.total,n,'+'+(r.total-r.previous)+' depuis la '+from+' · '+r.missing+' à écrire')}
+${readout('Parcours individuels',r.total,n,'+'+(r.total-r.previous)+' depuis la '+from+' · '+(r.missing?r.missing+' à écrire':'chaque modèle a son parcours'))}
 ${readout('Avec dessin dédié',a.models,n,'Au moins une cellule dans le registre V240–V254')}
 ${readout('Les trois poses',a.completeSet,n,'Sélection, entrée et victoire dans ce même registre')}
-${readout('Arènes en parcours',s.inRoutes,s.total,hasGuide?'+'+s.newInRoutes+' depuis la '+from+' · '+s.atStart+' dès le départ':'Lieux employés par au moins un chapitre individuel')}
+${openings?readout('Arènes au premier chapitre',s.atStart,s.total,'+'+(s.atStart-s.previousAtStart)+' depuis la '+from+' · un visa par lieu'):readout('Arènes en parcours',s.inRoutes,s.total,hasGuide?'+'+s.newInRoutes+' depuis la '+from+' · '+s.atStart+' dès le départ':'Lieux employés par au moins un chapitre individuel')}
 </div>
 <h2 id="families">Parcours par famille</h2><p>${r.chapters} chapitres disponibles. Les ${r.newChapters} ajouts utilisent ${r.newStages} arènes et ${r.newOpponents} adversaires distincts.</p>
 ${table(['Famille','Modèles',from,to,'Gain','Restants','Couverture'], data.breakdown.map(t=>[t.label,t.total,t.previous,t.routes,'+'+(t.routes-t.previous),t.missing,meter(t.routes,t.total)]))}
@@ -173,7 +173,7 @@ ${table(['Famille','Modèles',from,to,'Gain','Restants','Couverture'], data.brea
 <div class="grid">
 ${kpi('Horde',h.protocols+' protocoles et '+h.waves+' vagues, dont '+h.bosses+' protocoles à boss final.', (h.waves===p.waves?h.contacts+' adversaires au total. ':'+'+(h.waves-p.waves)+' vagues et '+(h.contacts-p.contacts)+' adversaires. ')+'Jusqu’à '+h.peak+' simultanés. Hors missions Arbiter.')}
 ${kpi('Défense CPU',ai.receivers+' défenseurs admissibles et '+ai.eligiblePairs+' couples attaquant–défenseur pour la rupture au sol.', 'La portée, la difficulté, le moment et les ressources conditionnent chaque réponse.')}
-${kpi('Interface',data.hud.bilingualNames+' noms de HUD résolus en français et en anglais, sur '+n+'.',hasGuide?'Manifeste regroupe douze dossiers et indique le prochain chapitre jouable par lieu.':'Le récepteur Écho regroupe quatre canaux. Chaque dossier peut progresser indépendamment.')}
+${kpi('Interface',data.hud.bilingualNames+' noms de HUD résolus en français et en anglais, sur '+n+'.',openings?'Relais recherche les chapitres ouverts et conduit au prochain visa manquant.':hasGuide?'Manifeste regroupe douze dossiers et indique le prochain chapitre jouable par lieu.':'Le récepteur Écho regroupe quatre canaux. Chaque dossier peut progresser indépendamment.')}
 ${kpi('Sprites de combat',vfx.cells+' cellules d’impact, '+vfx.kinds.length+' familles et '+vfx.phases+' phases par effet.','Effets originaux animés, hors des dessins de personnages.')}
 ${kpi('Dessins par modèle',a.drawings+' dessins sur '+a.sheets+' planches V240–V254. '+a.byKind.select+' sélections, '+a.byKind.intro+' entrées, '+a.byKind.victory+' victoires.','Une pose dédiée ne garantit pas une séquence complète. Les autres registres et les animations articulées sont exclus de ce compteur.')}
 ${kpi('Effets sonores',audio.accents.length+' signaux traités dont 14 ajoutés et deux révisés dans Écho. '+audio.waveforms+' formes d’onde distinctes dans cette banque.',audio.styled+' modèles associés aux '+audio.styles+' styles de coups. Les timbres sont partagés.')}
@@ -187,9 +187,9 @@ ${kpi('Décors',s.profiled+' arènes dotées d’un profil de scène, de profond
   esc(f.label)+'<br><code>'+esc(f.id)+'</code>',families[f.family],f.route?f.previous?'Existant':'Nouveau parcours':'Sans parcours',f.drawings,
   ...series.map(k=>f.kinds.includes(k)?'<span class="good">Oui</span>':'<span class="gap">—</span>')]))}</div></div>
 <div data-catalog><h2 id="stages">Arènes</h2><p>Les identifiants V180 à V257 désignent les systèmes qui contribuent à la scène. La colonne des chapitres compte les emplois dans les parcours individuels.${hasGuide?' Le guide propose le plus petit numéro de chapitre pour chaque lieu. Les '+s.atStart+' destinations du chapitre 1 sont accessibles dès le départ. Les titres peuvent dévoiler la suite des parcours.':''}</p>
-<div class="tools"><input type="search" placeholder="Arène ou thème" aria-label="Rechercher une arène"><select aria-label="Système"><option value="">Tous les systèmes</option>${['V180','V190','V192','V254','V257'].map(id=>'<option>'+id+'</option>').join('')}</select>${hasGuide?'<label><input type="checkbox" data-revised> Nouvelles en parcours</label>':''}<output></output></div>
+<div class="tools"><input type="search" placeholder="Arène ou thème" aria-label="Rechercher une arène"><select aria-label="Système"><option value="">Tous les systèmes</option>${['V180','V190','V192','V254','V257'].map(id=>'<option>'+id+'</option>').join('')}</select>${hasGuide?'<label><input type="checkbox" data-revised> '+(openings?'Nouvelles au chapitre 1':'Nouvelles en parcours')+'</label>':''}<output></output></div>
 <div class="list">${table(['Arène','Systèmes','Thème','Chapitres',...(hasGuide?['Accès le plus tôt']:[])],data.arenas.map(row=>[
-  esc(row.label)+(row.newInRoutes?'<br><b data-change>Ajout '+to+'</b>':''),esc(row.sources.join(' / ')),esc(row.theme),row.chapters,
+  esc(row.label)+(row.newInRoutes || row.newAtStart?'<br><b data-change>Ajout '+to+'</b>':''),esc(row.sources.join(' / ')),esc(row.theme),row.chapters,
   ...(hasGuide?[row.first?esc(row.first.fighter)+'<br>'+row.first.position+' · '+esc(row.first.title):'—']:[])]))}</div></div>
 <div data-catalog><h2 id="bible">Bible et deux extensions</h2>
 <p>État historique du registre V${bible.revision}. Les ${bible.requirements.length} exigences conservent leur statut de référence. Les compteurs ci-dessus montrent le contenu actuel. La ${to} touche ${bible.touched} exigences. Ce nombre indique où le jeu a changé. Il ne mesure pas le nombre de chantiers terminés.</p>

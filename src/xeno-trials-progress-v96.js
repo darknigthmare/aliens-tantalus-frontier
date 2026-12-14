@@ -19,9 +19,9 @@ import { getXenoTrialsPracticeV207, normalizeXenoTrialsPracticeV207 } from './xe
 import { XENO_TRIALS_FIGHTERS_V96, XENO_TRIALS_FACTIONS_V96, XENO_TRIALS_STAGES_V96 } from './xeno-trials-data-v96.js';
 import { normalizeXenoTrialsRecorderV253 } from './xeno-trials-recorder-v253.js';
 import { createXenoTrialsModesProgressV119, normalizeXenoTrialsRulesV119 } from './xeno-trials-modes-v119.js';
-import { normalizeXenoTrialsModesProgressV258 as normalizeXenoTrialsModesProgressV119,
-  resolveXenoTrialsActivityV258 as resolveXenoTrialsActivityV119,
-  settleXenoTrialsActivityV258 as settleXenoTrialsActivityV119 } from './xeno-trials-character-route-modes-v258.js';
+import { normalizeXenoTrialsModesProgressV259 as normalizeXenoTrialsModesProgressV119,
+  resolveXenoTrialsActivityV259 as resolveXenoTrialsActivityV119,
+  settleXenoTrialsActivityV259 as settleXenoTrialsActivityV119 } from './xeno-trials-character-route-modes-v259.js';
 import { XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V231 } from './xeno-trials-character-routes-v231.js';
 import { getXenoTrialsHordeProtocolV180 } from './xeno-trials-horde-v180.js';
 import { createXenoTrialsHordeCheckpointV186, normalizeXenoTrialsHordeCheckpointV186,
