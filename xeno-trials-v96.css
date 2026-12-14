@@ -913,3 +913,71 @@
 }
 #xeno-trials-v96 .xt-relay [data-relay-archive] { padding:16px 20px; margin:12px; border:1px solid #cca75d; background:linear-gradient(115deg,#30291b,#162529); }
 #xeno-trials-v96 .xt-relay [data-relay-archive] strong { display:block; margin:4px 0 6px; font:700 20px/1.3 system-ui; color:#ffe1a0; }
+
+/* MIRE — the bracket is a score sheet. Keep the score column and the two
+   rows aligned even with long model names or an expanded report. */
+#xeno-trials-v96 [data-xt="tournament-panel"] { width:100%; min-width:0; box-sizing:border-box; }
+.xt-tournament-new { margin-top:1.2rem; }
+.xt-tournament-new > summary { padding:1rem; background:#253431; letter-spacing:.1em; text-transform:uppercase; font-weight:700; }
+.xt-tournament-new summary, .xt-podium-v260 summary { color:#dfc482; cursor:pointer; }
+.xt-tournament-new summary:focus-visible, .xt-podium-v260 summary:focus-visible { outline:2px solid #e2c47d; outline-offset:3px; }
+.xt-tournament-setup-v233 { margin-top:1rem; }
+.xt-tournament-setup-v233 :is(label,select,fieldset) { min-width:0; box-sizing:border-box; }
+.xt-podium-v260 { margin-top:1rem; padding-top:0; color:#ecead7; }
+.xt-podium-strip {
+  display:grid; grid-template-columns:minmax(75px,15%) 1fr auto; gap:1rem; align-items:center;
+  background:repeating-linear-gradient(0deg,#fff0 0 2px,#ffffff03 2px 3px),linear-gradient(105deg,#274841,#0f2023 70%);
+  border-left:4px solid #8cb49d; padding:.6rem clamp(10px,2vw,24px) .6rem 0; margin-bottom:1rem;
+}
+.xt-podium-strip[data-xt-champion] { border-color:#edc165; background:linear-gradient(105deg,#594c30,#212a26 55%,#141f22); }
+.xt-podium-strip > div { min-width:0; overflow-wrap:anywhere; }
+.xt-podium-strip h3 { font-size:clamp(1.15rem,2.5vw,2rem); margin:.3rem 0; }
+.xt-podium-strip > div > span, .xt-pair-cap { font:600 .72rem/1.4 ui-monospace,monospace; color:#b3cfc2; text-transform:uppercase; letter-spacing:.07em; }
+.xt-podium-strip[data-xt-champion] > div > span { color:#f2d392; }
+.xt-podium-meter { display:grid; gap:5px; text-align:right; }
+.xt-podium-meter progress { width:100%; max-width:175px; height:.5rem; accent-color:#e2c47d; justify-self:end; }
+.xt-podium-figure { width:100%; height:116px; display:block; }
+.xt-podium-load { color:#cde6db; padding:.7em; border:1px dashed #7b998f; }
+.xt-podium-v260 .xt-tournament-bracket-v233 { gap:clamp(10px,2vw,24px); }
+.xt-podium-v260 .xt-tournament-bracket-v233 section { justify-content:start; }
+.xt-podium-v260 .xt-tournament-bracket-v233 h4 { text-transform:uppercase; margin:0; }
+.xt-podium-arena { height:78px; position:relative; overflow:hidden; background:#111e22; }
+.xt-podium-arena > span:last-child { position:absolute; inset:auto 0 0; padding:20px 10px 6px; background:linear-gradient(transparent,#000e); color:#faf8da; font-size:.78rem; font-weight:600; }
+#xeno-trials-v96 .xt-podium-arena .xt-local-preview-v222 > b { width:max(100cqw, calc(100cqh * var(--xt-menu-ratio))); }
+.xt-podium-v260 ol { margin:0; flex:1; align-content:space-around; }
+.xt-podium-v260 .xt-tournament-bracket-v233 li { min-height:0; padding:10px 12px; }
+.xt-pair-cap, .xt-pair-line { display:flex; justify-content:space-between; gap:.5rem; align-items:center; }
+.xt-pair-cap { margin-bottom:6px; }
+.xt-pair-cap span:last-child { text-align:right; }
+.xt-pair-line { padding:.3rem 0; border-top:1px solid #cde6db22; color:#c1cfc9; }
+.xt-pair-line small, .xt-pair-line[data-qualified=true] { color:#ffdf94; }
+.xt-pair-line b { font:700 1rem ui-monospace,monospace; white-space:nowrap; }
+.xt-pair-line b span { font-size:.7rem; }
+.xt-podium-v260 summary { padding:6px 0 2px; font-size:.8rem; }
+.xt-podium-v260 > p { font-size:.84rem; line-height:1.55; color:#afc2be; }
+@media(max-width:760px) {
+  .xt-podium-v260 .xt-tournament-bracket-v233 { grid-template-columns:1fr; gap:20px; }
+  .xt-podium-v260 ol { gap:8px; }
+  .xt-podium-strip { grid-template-columns:28% 1fr; gap:8px; }
+  .xt-podium-figure { height:94px; }
+  .xt-podium-meter { grid-column:1/-1; grid-template-columns:auto 1fr auto; padding-left:12px; align-items:center; text-align:left; font-size:.78rem; }
+  .xt-podium-meter progress { min-width:30px; max-width:none; }
+  .xt-tournament-setup-v233 .xt-exhibition-settings-v232, .xt-tournament-setup-v233 fieldset { grid-template-columns:minmax(0,1fr); }
+  .xt-podium-v260 .button { max-width:100%; white-space:normal; }
+}
+@media(min-width:761px) {
+  .xt-podium-v260 .xt-tournament-bracket-v233 ol { grid-auto-rows:1fr; gap:0; align-items:center; }
+  .xt-podium-v260 ol > li { position:relative; margin:7px 0; }
+  .xt-podium-v260 ol > li::after, .xt-podium-v260 ol > li::before {
+    position:absolute; top:50%; width:calc(clamp(5px,1vw,12px) + 1px); content:""; border-top:1px solid #647f77;
+  }
+  .xt-podium-v260 ol > li::before { right:100%; }
+  .xt-podium-v260 ol > li::after { left:100%; }
+  .xt-podium-v260 section:first-child li::before, .xt-podium-v260 section:last-child li::after { display:none; }
+  .xt-podium-v260 section:not(:last-child) ol {
+    background:linear-gradient(#647f77,#647f77) right 0 top 16.67% / 1px 25% no-repeat,
+      linear-gradient(#647f77,#647f77) right 0 bottom 16.67% / 1px 25% no-repeat;
+    padding-right:clamp(5px,1vw,12px); margin-right:clamp(-12px,-1vw,-5px);
+  }
+  .xt-podium-v260 section:nth-child(2) ol { background:linear-gradient(#647f77,#647f77) right center / 1px 50% no-repeat; }
+}

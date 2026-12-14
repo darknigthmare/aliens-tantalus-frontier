@@ -2,7 +2,7 @@ import { readXenoTrialsStageEchoV257, drawXenoTrialsStageEchoV257 } from './xeno
 import { warmXenoTrialsImpactAtlasV257 } from './xeno-trials-impact-atlas-v257.js';
 import { getXenoTrialsFootworkViewV256, drawXenoTrialsFootworkV256, drawXenoTrialsAirShadowV256 } from './xeno-trials-footwork-fx-v256.js';
 import { drawXenoTrialsImpactFxV255 } from './xeno-trials-impact-fx-v255.js';
-import { getXenoTrialsPaintedAssetsV254 as getXenoTrialsPaintedAssetsV240, getXenoTrialsPaintedEntriesV254 as getXenoTrialsPaintedEntriesV240, getXenoTrialsPaintedNativePoseV254 as getXenoTrialsPaintedNativePoseV240, getXenoTrialsPaintedEnvelopeV254 as getXenoTrialsPaintedEnvelopeV240, getXenoTrialsPaintedFighterEnvelopeV254 as getXenoTrialsPaintedFighterEnvelopeV240, drawXenoTrialsPaintedFrameV254 as drawXenoTrialsPaintedFrameV240 } from './xeno-trials-painted-atlas-v254.js';
+import { getXenoTrialsPaintedAssetsV260 as getXenoTrialsPaintedAssetsV240, getXenoTrialsPaintedEntriesV260 as getXenoTrialsPaintedEntriesV240, getXenoTrialsPaintedNativePoseV260 as getXenoTrialsPaintedNativePoseV240, getXenoTrialsPaintedEnvelopeV260 as getXenoTrialsPaintedEnvelopeV240, getXenoTrialsPaintedFighterEnvelopeV260 as getXenoTrialsPaintedFighterEnvelopeV240, drawXenoTrialsPaintedFrameV260 as drawXenoTrialsPaintedFrameV240 } from './xeno-trials-painted-atlas-v260.js';
 import { getXenoTrialsCurrentStageV239, getXenoTrialsStageLinksViewV239, XENO_TRIALS_STAGE_LINKS_V239 } from './xeno-trials-stage-links-v239.js';
 import { XENO_TRIALS_TRANSIT_ART_V239, drawXenoTrialsTransitArtV239 } from './xeno-trials-transit-art-v239.js';
 import { createXenoTrialsInputBufferV239 } from './xeno-trials-input-buffer-v239.js';
@@ -289,8 +289,8 @@ export function createXenoTrialsRuntimeV96(options = {}) {
   const displayScale = getXenoTrialsDisplayScaleV110(teamFightersV232());
   const introPlateV230 = fighter => !restored && !practiceV207 && !hordeProtocol && !match.operationV188
     ? getXenoTrialsPresentationPlateV230('intro', fighter.id, fighter.variant) : null;
-  const victoryPlateV231 = fighter => !practiceV207 && !hordeProtocol && !match.operationV188
-    ? getXenoTrialsPresentationPlateV230('victory', fighter.id, fighter.variant) : null;
+  const victoryPlateV231 = (fighter, progress = 0) => !practiceV207 && !hordeProtocol && !match.operationV188
+    ? getXenoTrialsPresentationPlateV230('victory', fighter.id, fighter.variant, progress) : null;
   const camera = createXenoTrialsCameraV119(match.fighters, { width: 1000, height: 560 }, {
     envelope: fighter => {
       const floorLock = finisherViewV207?.lock;
@@ -644,7 +644,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     const authoredPresentation = !practiceV207 && !exitView && !landingView
       && getXenoTrialsPresentationViewV230(match, fighter, { presentation: presentationState, outro: outroV155 }, reducedMotion);
     const entry = authoredPresentation?.kind === 'intro' ? introPlateV230(fighter) : null;
-    const victory = authoredPresentation?.kind === 'win-final' ? victoryPlateV231(fighter) : null;
+    const victory = authoredPresentation?.kind === 'win-final' ? victoryPlateV231(fighter, authoredPresentation.progress) : null;
     const victoryImage = victory && images.get(victory.path);
     const entryImage = entry && images.get(entry.path);
     const canShowEntry = entryImage && entryImage.complete !== false && entryImage.naturalWidth === entry.sourceWidth
@@ -699,7 +699,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     }
     drawXenoTrialsPresentationMarksV230(context, authoredPresentation, drawX, ground, body.width, drawFacing);
     if (victory && drawXenoTrialsPresentationPlateV230(context, victoryImage,
-      getXenoTrialsPresentationPlateLayoutV230(victory, fighter, metrics, 'victory'), fighter.x, ground)) {
+      getXenoTrialsPresentationPlateLayoutV230(victory, fighter, metrics, victory.kind), fighter.x, ground)) {
       recordPresentation('painted-victory', victory.path);
       return;
     }

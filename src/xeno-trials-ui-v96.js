@@ -42,7 +42,7 @@ import { renderXenoTrialsArchiveSurveyV238, createXenoTrialsArchiveSurveyRuntime
 import { updateXenoTrialsLabPressureV256, getXenoTrialsLabPressureHudV256 } from './xeno-trials-lab-pressure-ui-v256.js';
 import { loadXenoTrialsLabSequenceBankV238, saveXenoTrialsLabSequenceBankV238,
   clearBlockedXenoTrialsLabSequenceArchiveV238 } from './xeno-trials-lab-sequences-v238.js';
-import { createXenoTrialsTournamentSessionV233, beginXenoTrialsTournamentBoutV233, settleXenoTrialsTournamentBoutV233,
+import { advanceXenoTrialsTournamentV260, createXenoTrialsTournamentSessionV233, beginXenoTrialsTournamentBoutV233, settleXenoTrialsTournamentBoutV233,
   listXenoTrialsTournamentSessionsV233, loadXenoTrialsTournamentSessionV233, saveXenoTrialsTournamentSessionV233,
   deleteXenoTrialsTournamentSessionV233, abandonXenoTrialsTournamentSessionV233,
   renderXenoTrialsTournamentSetupV233, renderXenoTrialsTournamentV233 } from './xeno-trials-tournament-v233.js';
@@ -582,6 +582,7 @@ export class XenoTrialsUiV96 {
       const evidence = event.target.closest('[data-xt-archive-evidence]');
       if (evidence) { this.chooseBranchV119(evidence.dataset.xtArchiveEvidence.split('::')[0]); return; }
       if (event.target.closest('[data-xt-tournaments]')) { this.openTournamentsV233(); return; }
+      if (event.target.closest('[data-xt-cpu-resume]')) { this.renderTournamentsV233(); return; }
       if (event.target.closest('[data-xt-tournament-retry]')) { this.retryTournamentSaveV233(); return; }
       if (event.target.closest('[data-xt-tournament-home]')) { this.showHomeV119(); return; }
       const tournamentStart = event.target.closest('[data-xt-tournament-start]');
@@ -659,7 +660,7 @@ export class XenoTrialsUiV96 {
         [field.dataset.xtTournament, field.type === 'checkbox' ? field.checked : field.value]));
       if (!this.createTournamentV233(fields)) {
         const status = event.target.querySelector('[data-xt-tournament-status]');
-        if (status) status.textContent = 'Tableau non créé : vérifiez la sélection et le stockage local.';
+        if (status) status.textContent = currentLanguageV185() === 'en' ? 'Check your selection, free bracket slots and local storage.' : 'Vérifiez la sélection, les places de tournoi disponibles et le stockage local.';
       }
     });
     this.el('tournament-retry').onclick = () => this.retryTournamentSaveV233();
@@ -923,12 +924,12 @@ export class XenoTrialsUiV96 {
     try { if (this.ensureTournamentOwnerV233?.() === false) return false; } catch { return false; }
     if (!this.canCommit()) return false;
     const [playerId, variant] = String(fields.player || '').split('::');
-    const session = createXenoTrialsTournamentSessionV233({ playerId, playerVariant: variant || null,
+    const session = createXenoTrialsTournamentSessionV233({ nativeBracket: true, playerId, playerVariant: variant || null,
       stageIds: [fields.stage0, fields.stage1, fields.stage2].filter(Boolean), seed: Number(fields.seed),
       roundsToWin: Number(fields.roundsToWin), roundSeconds: Number(fields.roundSeconds),
       difficulty: fields.difficulty, record: fields.record }, this.state(), this.tournamentOwnerV233());
     if (!session || !this.saveTournamentV233(session)) return false;
-    this.renderTournamentsV233(); return true;
+    this.renderTournamentsV233(); this.el('tournament-panel').querySelector?.('.xt-podium-v260')?.scrollIntoView?.({ block: 'start' }); return true;
   }
   renderBindingsV234() {
     this.el('bindings-editor').innerHTML = renderXenoTrialsBindingsEditorV234(this.bindingsV234, this.bindingCaptureV234);
@@ -1336,14 +1337,64 @@ export class XenoTrialsUiV96 {
     if (this.selectionStep === 'tournament') this.renderTournamentsV233();
     this.message('Tableau sauvegardé.'); return true;
   }
+  tournamentDisplayV260() {
+    return { ...this.tournamentOwnerV233(), language: currentLanguageV185(),
+      scenery: arena => stagePreviewImageV192(arena, '', true),
+      portrait: (entry, champion, sessionId) => {
+        const plate = getXenoTrialsPresentationPlateV230(champion ? 'victory' : 'select', entry.id, entry.variant);
+        if (plate) {
+          const crop = plate.sourceRect || [0, 0, plate.sourceWidth, plate.sourceHeight];
+          return `<svg class="xt-podium-figure" viewBox="${crop.join(' ')}" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+            <defs><clipPath id="xt-crop-${sessionId}"><rect x="${crop[0]}" y="${crop[1]}" width="${crop[2]}" height="${crop[3]}"/></clipPath></defs>
+            <image href="${escapeHtml(plate.path)}" width="${plate.sourceWidth}" height="${plate.sourceHeight}" clip-path="url(#xt-crop-${sessionId})"/></svg>`;
+        }
+        return `<span class="xt-podium-figure">${menuTileV222('fighter', entry.id, entry.variant) || getXenoTrialsRecruitPreviewV230(entry.id) || ''}</span>`;
+      } };
+  }
   renderTournamentsV233() {
-    const profile = this.state(), options = this.tournamentOwnerV233();
+    this.tournamentCpuV260?.abort();
+    const profile = this.state(), options = this.tournamentDisplayV260(), en = options.language === 'en';
     const sessions = listXenoTrialsTournamentSessionsV233(this.replayStorageV232(), profile, options);
-    this.el('tournament-panel').innerHTML = `<div class="xt-activity-heading"><button type="button" class="button" data-xt-tournament-home>← PROGRAMME</button><h2>TOURNOIS MIRE</h2></div>`
-      + (this.unsavedTournamentV233 ? '<p role="status">Un résultat attend sa sauvegarde. Réessayez avant de modifier le tableau.</p><button type="button" class="button primary" data-xt-tournament-retry>RÉESSAYER LA SAUVEGARDE DU TABLEAU</button>' : '')
-      + renderXenoTrialsTournamentSetupV233(profile)
-      + sessions.map(session => renderXenoTrialsTournamentV233(session, profile, options)).join('');
-    if (this.unsavedTournamentV233) for (const control of this.el('tournament-panel').querySelectorAll('input, select, [data-xt-tournament-create], [data-xt-tournament-start], [data-xt-tournament-abandon], [data-xt-tournament-delete]')) control.disabled = true;
+    const panel = this.el('tournament-panel');
+    panel.innerHTML = `<div class="xt-activity-heading"><button type="button" class="button" data-xt-tournament-home>← ${en ? 'PROGRAMS' : 'PROGRAMME'}</button><h2>${en ? 'MIRE TOURNAMENTS' : 'TOURNOIS MIRE'}</h2></div>`
+      + (this.unsavedTournamentV233 ? `<p role="status">${en ? 'Save your result before modifying this bracket.' : 'Un résultat attend sa sauvegarde. Réessayez avant de modifier le tableau.'}</p><button type="button" class="button primary" data-xt-tournament-retry>${en ? 'Retry saving' : 'Réessayer la sauvegarde du tableau'}</button>` : '')
+      + sessions.map(session => renderXenoTrialsTournamentV233(session, profile, options)).join('')
+      + `<details class="xt-tournament-new"${sessions.length ? '' : ' open'}><summary>${en ? 'New tournament' : 'Nouveau tournoi'}</summary>${renderXenoTrialsTournamentSetupV233(profile, options)}</details>`;
+    if (this.unsavedTournamentV233) {
+      for (const control of panel.querySelectorAll('input, select, [data-xt-tournament-create], [data-xt-tournament-start], [data-xt-tournament-abandon], [data-xt-tournament-delete]')) control.disabled = true;
+    } else if (sessions.some(session => session.version === 260)) {
+      this.tournamentCpuV260 = new AbortController();
+      void this.resolveTournamentCpuV260(sessions, profile, options, this.tournamentCpuV260.signal);
+    }
+  }
+  async resolveTournamentCpuV260(sessions, profile, options, signal) {
+    const storage = this.replayStorageV232(), panel = this.el('tournament-panel');
+    const current = () => !signal.aborted && this.active && this.selectionStep === 'tournament'
+      && this.canCommit() && options.ownerId === this.getOwnerIdV233() && !this.state().pending;
+    for (const session of sessions) {
+      if (!current()) return;
+      const card = panel.querySelector?.(`[data-xt-tournament-id="${session.id}"]`);
+      const progress = card?.querySelector?.('[data-xt-cpu-status]');
+      if (!progress) continue;
+      let previous = session;
+      try {
+        const resolved = await advanceXenoTrialsTournamentV260(session, profile, { ...options, signal, onCheckpoint: next => {
+          // A different tab may have abandoned or deleted this bracket since
+          // the previous frame. Never recreate it from a background task.
+          if (!current() || JSON.stringify(loadXenoTrialsTournamentSessionV233(storage, session.id, profile, options)) !== JSON.stringify(previous)
+            || !this.saveTournamentV233(next)) throw new Error('Tournament checkpoint unavailable');
+          previous = next;
+          const count = next.results.length + next.cpuResults.length;
+          progress.textContent = (options.language === 'en' ? 'Matches in progress' : 'Duels en cours') + ' · ' + count + ' / 7';
+          card.querySelector('progress').value = count;
+        } });
+        if (current() && resolved) card.outerHTML = renderXenoTrialsTournamentV233(resolved, profile, options);
+      } catch {
+        if (!current()) return;
+        progress.textContent = options.language === 'en' ? 'Matches paused. Check the bracket and local storage.' : 'Duels suspendus. Vérifiez le tableau et le stockage local.';
+        card.querySelector('[data-xt-cpu-resume]').hidden = false;
+      }
+    }
   }
   changeTournamentV233(id, action) {
     if (!this.active || !this.canCommit() || this.isRunning() || this.state().pending || this.unsavedTournamentV233) return false;
@@ -1372,10 +1423,12 @@ export class XenoTrialsUiV96 {
     const saved = this.saveTournamentV233(change.session);
     this.unsavedTournamentV233 = saved ? null : { session: change.session, ownerId: context.ownerId };
     this.el('tournament-retry').hidden = saved;
-    this.el('result').textContent = result.winner === 'draw' ? 'MATCH NUL · Rejouez ce tour.'
-      : result.winner === 'opponent' ? 'ÉLIMINATION · Tableau terminé.'
-        : change.session.status === 'won' ? 'TOURNOI REMPORTÉ · Tableau terminé.' : 'VICTOIRE · Tour suivant ouvert.';
-    if (!saved) this.el('result').append(' · Sauvegarde à réessayer.');
+    const en = currentLanguageV185() === 'en';
+    this.el('result').textContent = result.winner === 'draw' ? (en ? 'DRAW · Replay this round.' : 'MATCH NUL · Rejouez ce tour.')
+      : result.winner === 'opponent' ? (en ? 'ELIMINATED · Return to the bracket.' : 'ÉLIMINATION · Retrouvez le classement au tableau.')
+        : change.session.status === 'won' ? (en ? 'TOURNAMENT WON' : 'TOURNOI REMPORTÉ · Tableau terminé.')
+          : (en ? 'VICTORY · Next round open.' : 'VICTOIRE · Tour suivant ouvert.');
+    if (!saved) this.el('result').append(en ? ' · Retry saving.' : ' · Sauvegarde à réessayer.');
     this.render(); return true;
   }
   replayStorageV232() {
@@ -1906,6 +1959,7 @@ export class XenoTrialsUiV96 {
     this.resultRetryTimer = null;
   }
   closeRuntime() {
+    this.tournamentCpuV260?.abort(); this.tournamentCpuV260 = null;
     this.archiveWalkRuntimeV237?.stop(); this.archiveWalkRuntimeV237 = null;
     this.selectionMotionV230?.stop();
     this.labRuntimeV209?.stop(); this.labRuntimeV209 = null;
@@ -2550,7 +2604,7 @@ export class XenoTrialsUiV96 {
       if (operation) this.el('operation-input-hint').textContent = `E / ${formatXenoTrialsPadControlV235(profile.player.actions.interact)} / INTERAGIR : maintenez au sol près de la cible. Quittez les zones annoncées avant leur activation.`;
     } else this.el('operation-input-hint').textContent = 'E / L3 / INTERAGIR : maintenez au sol près de la cible indiquée. Évitez les zones de danger annoncées avant leur activation.';
     this.el('exhibition-leave').hidden = !exhibition;
-    this.el('exhibition-leave').textContent = coop ? 'RETOUR AUX HORDES COOPÉRATIVES' : this.activeAdvancedV234 ? 'RETOUR AUX ATELIERS' : this.activeTournamentRunV233 ? 'RETOUR AU TABLEAU' : 'RETOUR AUX EXHIBITIONS';
+    this.el('exhibition-leave').textContent = coop ? 'RETOUR AUX HORDES COOPÉRATIVES' : this.activeAdvancedV234 ? 'RETOUR AUX ATELIERS' : this.activeTournamentRunV233 ? (currentLanguageV185() === 'en' ? 'BACK TO BRACKET' : 'RETOUR AU TABLEAU') : 'RETOUR AUX EXHIBITIONS';
     if (this.inCouncilV252()) this.el('exhibition-leave').textContent = this.routeReturnLabelV253();
     this.el('replay-controls').hidden = !replay;
     this.el('replay-takeover').hidden = !replay || snapshot.config?.exhibitionV232?.mode !== 'duel';
@@ -2948,7 +3002,7 @@ export class XenoTrialsUiV96 {
     const preparationStep = this.selectionStep === 'target' ? 'fighters' : this.selectionStep;
     this.el('steps').innerHTML = [['fighters','01 · COMBATTANTS'],['arena','02 · ARÈNE'],['combat',horde ? horde?.operation ? '03 · OPÉRATION' : '03 · HORDE' : '03 · DUEL']].map(([id,label]) => `<span ${id === preparationStep ? 'aria-current="step"' : ''}>${label}</span>`).join('');
     this.el('new-duel').hidden = this.branchV119 === 'practice' || Boolean(this.activeAdvancedV234) || this.selectionStep !== 'combat' || running || Boolean(state.pending) || Boolean(this.unsavedResult);
-    this.el('new-duel').textContent = this.runtime?.getState().coopViewV234 ? 'RETOUR AUX HORDES COOPÉRATIVES' : this.activeAdvancedV234 ? 'RETOUR AUX ATELIERS' : this.activeTournamentRunV233 ? 'RETOUR AU TABLEAU' : this.runtime?.getState().config.exhibitionV232 ? 'RETOUR AUX EXHIBITIONS' : state.modesV119.challengeRun ? 'POURSUIVRE LA SÉRIE' : this.activityV119 && this.branchV119 !== 'on-demand' ? 'RETOUR AUX ÉVALUATIONS' : 'PRÉPARER UN AUTRE DUEL';
+    this.el('new-duel').textContent = this.runtime?.getState().coopViewV234 ? 'RETOUR AUX HORDES COOPÉRATIVES' : this.activeAdvancedV234 ? 'RETOUR AUX ATELIERS' : this.activeTournamentRunV233 ? (currentLanguageV185() === 'en' ? 'BACK TO BRACKET' : 'RETOUR AU TABLEAU') : this.runtime?.getState().config.exhibitionV232 ? 'RETOUR AUX EXHIBITIONS' : state.modesV119.challengeRun ? 'POURSUIVRE LA SÉRIE' : this.activityV119 && this.branchV119 !== 'on-demand' ? 'RETOUR AUX ÉVALUATIONS' : 'PRÉPARER UN AUTRE DUEL';
     this.el('restart').hidden = !state.pending || running;
     if (this.inCouncilV252()) this.el('new-duel').textContent = this.routeReturnLabelV253();
     this.el('abandon').hidden = !state.pending;

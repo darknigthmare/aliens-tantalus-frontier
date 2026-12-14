@@ -143,6 +143,8 @@ function meter(n,total) {
 
 export function renderCompletionV257(data) {
   const {modelCount:n,routes:r,stage:s,horde:h,previousHorde:p,painted:a,defense:ai,audio,vfx,bible} = data;
+  const atlas = 'V'+a.firstRevision+'–V'+a.lastRevision;
+  const cup = data.tournament;
   const from = 'V'+data.comparison, to = 'V'+data.revision, title = esc(data.name ?? 'Écho');
   const hasGuide = s.atStart != null, openings = s.previousAtStart != null;
   const readout = (label,x,y,unit) => `<article><small>${esc(label)}</small><div><strong>${x}</strong> / ${y}</div>${meter(x,y)}<p>${esc(unit)}</p></article>`;
@@ -160,14 +162,23 @@ progress{width:100%;height:8px;accent-color:#83dfb8;border:0;background:#2b463e}
 <header><span>ARBITER &nbsp; / &nbsp; Production</span><span>${from} → ${to} &nbsp; / &nbsp; 14.12.2026</span></header>
 <h1>Xeno Trials <b>${title}</b></h1>
 <p>Couverture relevée dans les catalogues du jeu. Les pourcentages portent sur des objectifs différents et ne sont pas additionnés. La progression d’une sauvegarde reste indépendante.</p>
-<nav><a href="#families">Parcours</a><a href="#systems">Combat et son</a><a href="#models">Fiches par modèle</a><a href="#stages">Arènes</a><a href="#bible">Bible et extensions</a></nav>
+<nav>${cup?'<a href="#podium">Tournoi et poses</a>':''}<a href="#families">Parcours</a><a href="#systems">Combat et son</a><a href="#models">Fiches par modèle</a><a href="#stages">Arènes</a><a href="#bible">Bible et extensions</a></nav>
 <div class="grid">
 ${readout('Parcours individuels',r.total,n,'+'+(r.total-r.previous)+' depuis la '+from+' · '+(r.missing?r.missing+' à écrire':'chaque modèle a son parcours'))}
-${readout('Avec dessin dédié',a.models,n,'Au moins une cellule dans le registre V240–V254')}
+${readout('Avec dessin dédié',a.models,n,'Au moins une cellule dans le registre '+atlas)}
 ${readout('Les trois poses',a.completeSet,n,'Sélection, entrée et victoire dans ce même registre')}
 ${openings?readout('Arènes au premier chapitre',s.atStart,s.total,'+'+(s.atStart-s.previousAtStart)+' depuis la '+from+' · un visa par lieu'):readout('Arènes en parcours',s.inRoutes,s.total,hasGuide?'+'+s.newInRoutes+' depuis la '+from+' · '+s.atStart+' dès le départ':'Lieux employés par au moins un chapitre individuel')}
 </div>
-<h2 id="families">Parcours par famille</h2><p>${r.chapters} chapitres disponibles. Les ${r.newChapters} ajouts utilisent ${r.newStages} arènes et ${r.newOpponents} adversaires distincts.</p>
+${cup?`<h2 id="podium">Tournoi à ${cup.entrants} et dessins de présentation</h2>
+<div class="grid">
+${readout('Duels au moteur',cup.native,cup.matches,from+' · '+cup.previousNative+' sur '+cup.matches+' sur le parcours du titre.')}
+${kpi('Parcours du titre',cup.titlePath+' duels de l’opérateur et '+cup.cpuOnTitlePath+' entre modèles. Après une élimination, les modèles terminent le tournoi.', 'Les tableaux créés avant '+to+' conservent leurs projections.')}
+${kpi('Planches supplémentaires','+'+(a.drawings-data.previousPainted.drawings)+' dessins sur '+(a.sheets-data.previousPainted.sheets)+' planches. Les colonnes de poses comptent les modèles ayant les trois dessins.')}
+${kpi('À compléter',(n-a.models)+' modèles sans dessin dans ce registre. '+(n-a.completeSet)+' sans trio complet, dont les '+(n-a.models)+' sans dessin.')}
+</div>
+${table(['Famille','Modèles','Avec dessin '+from,'Avec dessin '+to,'Poses '+from,'Poses '+to,'Couverture des trois poses'],
+data.breakdown.map(g=>[g.label,g.total,g.previousPainted,g.painted,g.previousSet,g.completeSet,meter(g.completeSet,g.total)]))}`:''}
+<h2 id="families">Parcours par famille</h2><p>${r.chapters} chapitres disponibles. ${r.newChapters?'Les '+r.newChapters+' ajouts utilisent '+r.newStages+' arènes et '+r.newOpponents+' adversaires distincts.':'Aucun chapitre ajouté depuis la '+from+'.'}</p>
 ${table(['Famille','Modèles',from,to,'Gain','Restants','Couverture'], data.breakdown.map(t=>[t.label,t.total,t.previous,t.routes,'+'+(t.routes-t.previous),t.missing,meter(t.routes,t.total)]))}
 <h2 id="systems">Le combat en chiffres</h2>
 <div class="grid">
@@ -175,13 +186,13 @@ ${kpi('Horde',h.protocols+' protocoles et '+h.waves+' vagues, dont '+h.bosses+' 
 ${kpi('Défense CPU',ai.receivers+' défenseurs admissibles et '+ai.eligiblePairs+' couples attaquant–défenseur pour la rupture au sol.', 'La portée, la difficulté, le moment et les ressources conditionnent chaque réponse.')}
 ${kpi('Interface',data.hud.bilingualNames+' noms de HUD résolus en français et en anglais, sur '+n+'.',openings?'Relais recherche les chapitres ouverts et conduit au prochain visa manquant.':hasGuide?'Manifeste regroupe douze dossiers et indique le prochain chapitre jouable par lieu.':'Le récepteur Écho regroupe quatre canaux. Chaque dossier peut progresser indépendamment.')}
 ${kpi('Sprites de combat',vfx.cells+' cellules d’impact, '+vfx.kinds.length+' familles et '+vfx.phases+' phases par effet.','Effets originaux animés, hors des dessins de personnages.')}
-${kpi('Dessins par modèle',a.drawings+' dessins sur '+a.sheets+' planches V240–V254. '+a.byKind.select+' sélections, '+a.byKind.intro+' entrées, '+a.byKind.victory+' victoires.','Une pose dédiée ne garantit pas une séquence complète. Les autres registres et les animations articulées sont exclus de ce compteur.')}
+${kpi('Dessins par modèle',a.drawings+' dessins sur '+a.sheets+' planches '+atlas+'. '+a.byKind.select+' sélections, '+a.byKind.intro+' entrées, '+a.byKind.victory+' victoires.','Une pose dédiée ne garantit pas une séquence complète. Les autres registres et les animations articulées sont exclus de ce compteur.')}
 ${kpi('Effets sonores',audio.accents.length+' signaux traités dont 14 ajoutés et deux révisés dans Écho. '+audio.waveforms+' formes d’onde distinctes dans cette banque.',audio.styled+' modèles associés aux '+audio.styles+' styles de coups. Les timbres sont partagés.')}
 ${kpi('Musique',audio.themes+' thèmes et '+audio.arrangements+' arrangements différents pour '+s.total+' arènes.','Le décompte compare les huit mesures à leur intensité maximale.')}
 ${kpi('Décors',s.profiled+' arènes dotées d’un profil de scène, de profondeur ou d’une séquence dédiée. '+s.additional+' renforcées dans Écho.','Plusieurs couches sur une même arène comptent une fois. La richesse visuelle varie selon le décor.')}
 </div>
 <div data-catalog><h2 id="models">Fiches des ${n} modèles</h2>
-<p>Les colonnes de poses indiquent la présence d’au moins un dessin dans le registre V240–V254. Une case vide dans ce registre n’implique pas l’absence d’animation en jeu.</p>
+<p>Les colonnes de poses indiquent la présence d’au moins un dessin dans le registre ${atlas}. Une case vide dans ce registre n’implique pas l’absence d’animation en jeu.</p>
 <div class="tools"><input type="search" placeholder="Nom ou identifiant" aria-label="Rechercher un modèle"><select aria-label="Famille"><option value="">Toutes les familles</option>${data.breakdown.map(g=>'<option>'+g.label+'</option>').join('')}</select><select aria-label="Couverture"><option value="">Tous les modèles</option><option>Sans parcours</option><option>Nouveau parcours</option><option>Sans dessin dédié</option><option>Trois poses incomplètes</option></select><output></output></div>
 <div class="list">${table(['Modèle','Famille','Parcours','Dessins','Sélection','Entrée','Victoire'],data.cast.map(f=>[
   esc(f.label)+'<br><code>'+esc(f.id)+'</code>',families[f.family],f.route?f.previous?'Existant':'Nouveau parcours':'Sans parcours',f.drawings,
