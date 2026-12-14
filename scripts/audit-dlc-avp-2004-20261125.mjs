@@ -5150,7 +5150,7 @@ export function verifyBiblesContinuationPass16_20261214(readSource = readReposit
 // Exact successors of PASS16 @ 4a171aa4. No prior execution or artistic approval transfers.
 export const BIBLES_CONTINUATION_PASS17_BASELINE_20261214 = '4a171aa42d14544370e9baa804eaf24bf2f4c680';
 export const BIBLES_CONTINUATION_PASS17_SUCCESSORS_20261214 = Object.freeze({
-  "dlc/covenant/index.html": Object.freeze({"previousSha256":"f7d92680f51c15b600b597122f3286fb045367a82631e181deb248adeda87c49","currentSha256":"38285e5d2563687ba11cbacbcd0625eb56d4250f95732fb02ff9456d1ef4dc61"}),
+  "dlc/covenant/index.html": Object.freeze({"previousSha256":"f7d92680f51c15b600b597122f3286fb045367a82631e181deb248adeda87c49","currentSha256":"b3a8a2816a9033487d07410925052d30a49ae025e02423d23596cd2d42ef843b"}),
   "dlc/fleuve-de-la-douleur/visual-v1/GALLERY.html": Object.freeze({"previousSha256":"ac100b2c240f93335fdae2af74460ad7c8098d613a914ec0393ae6930b231433","currentSha256":"a6b6bfbf9f5972c44f6ccafa5606738b4f18df40ae5f86573dc81cf3fc27f758"}),
   "dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json": Object.freeze({"previousSha256":"ad581dc253fd855f3fb5fd637350666904fcde5eb572d379b70ef307f4fb2d29","currentSha256":"a30d0ff0251c7c3f9e3832156dfe05e55d9646796aae4d11bb645080cb1c4566"}),
   "dlc/fleuve-de-la-douleur/visual-v1/JOUER.html": Object.freeze({"previousSha256":"f2c90518307e6e280d84d7c888ad7bdb34ca7c69244134ca87f94a166778abe5","currentSha256":"cc7cb0ff45819dca3881dd145cbec8282e687ea5b10dcaf0901b0b86ded23ebb"}),
@@ -5184,7 +5184,7 @@ export const BIBLES_CONTINUATION_PASS17_SUCCESSORS_20261214 = Object.freeze({
   "modules/alien-earth/v12/src/alien-earth-raster-v12.js": Object.freeze({"previousSha256":"f0a620181e27e440b520263fb9789b4c30e2c336f40727871600e6e6024c2a74","currentSha256":"f936c98b18cc8e559093cb4710ee82561b79935da3983eec40debfede978818f"}),
   "modules/alien-earth/v12/src/alien-earth-renderer.js": Object.freeze({"previousSha256":"72fce73b5d140dd2aa192e710e38fef7be66b48dc8db562dc69c5b4d3d765645","currentSha256":"c49b4a7d7b610bf6c0e5df57192db512041c34d354711c11a95175699f7a8f8d"}),
   "modules/alien-earth/v12/src/alien-earth-ui.js": Object.freeze({"previousSha256":"11260a6ec66d8e51a3cd3e6b87661bcd4bf4617be48cfa45c1d2fa556815b5d5","currentSha256":"34457e93741e69453fb3c0cc7420af2c6c66e7780a6e068c65148647a5b38d87"}),
-  "modules/covenant/dlc/covenant/sprite-art-v011.js": Object.freeze({"previousSha256":"abfeaa8730b747b0c370343b479dd2539c40fe503957c80a18d56d44dc31d5c3","currentSha256":"7173e4972f08490b9486275740f095d8a632054397a4b8857216f3ae6fc56857"}),
+  "modules/covenant/dlc/covenant/sprite-art-v011.js": Object.freeze({"previousSha256":"abfeaa8730b747b0c370343b479dd2539c40fe503957c80a18d56d44dc31d5c3","currentSha256":"8c7cda6d7b7d11e7ef3c67723f9a88cf9f10fcb6e03ff63eae3244523b529b12"}),
   "modules/covenant/dlc/covenant/sprite-registry-v011.js": Object.freeze({"previousSha256":"55d970bbee362240cc5b290d9c4ce5c3c6d6773e17ecb338a2235bdd8cd60c27","currentSha256":"3c0d647c4e6e69631d66fd12a055d06476919ec20eb3a4785f805e5819f1174d"}),
   "package.json": Object.freeze({"previousSha256":"256ca71c29ac115e5e3eb284b149e0ae8581cb5f5f3d6ec2b494227d95f275bd","currentSha256":"f2baf046914d264d2364c2d28e585766fe8ba036d5359d1c8aea0bec6d5d4a4e"}),
   "scripts/build-asset-filter.mjs": Object.freeze({"previousSha256":"0961b4ba9779a4506a36f328aa280aa1844e09a1dda968f9683cddce0f8f2327","currentSha256":"44c590b761e1028f9680f25cfebefe58f2f046dfb0f91154d8a04c4ec6090103"}),

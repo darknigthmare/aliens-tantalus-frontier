@@ -90,7 +90,7 @@ test('Le cadrage couvre les deux bords sans étirement, et la réduction des eff
   const noop = () => {};
   for (const room of rooms.filter(r => ids.includes(r.id))) {
     const entry = LANDSCAPES[room.id];
-    const height = room.theme === 'juggernaut' ? 374 : 514;
+    const height = room.theme === 'juggernaut' ? 374 : 555;
     for (const W of [390, 1280, 3840]) {
       const render = (camera, reduceFX) => {
         let image, air = 0, depth = 0;
@@ -112,4 +112,35 @@ test('Le cadrage couvre les deux bords sans étirement, et la réduction des eff
       assert.ok(Math.abs(shift - Math.max(0, room.width - W) * .11) < 1e-6);
     }
   }
+});
+
+test('La peinture remplace le bois lointain, jamais un arbre du terrain ou le décor de secours', () => {
+  const calls = [];
+  const context = { CovenantRenderer: class {
+    sky() { calls.push('fallback'); }
+    tree(key) { calls.push(key); }
+    background() {
+      this.sky({});
+      this.tree('canopy');
+      if (this.interrupted) throw new Error('draw interrupted');
+    }
+  } };
+  runInNewContext(readFileSync(file(base + 'sprite-art-v011.js'), 'utf8'), context);
+  const render = Object.create(context.CovenantRenderer.prototype);
+  for (const [id, loaded, expected] of [
+    ['wheat', true, ['prop']],
+    ['forest', false, ['fallback', 'canopy', 'prop']],
+    ['windfall', true, ['canopy', 'prop']]
+  ]) {
+    render.engine = { room: rooms.find(r => r.id === id) };
+    render.drawLandscape = height => { assert.equal(height, 555); return loaded; };
+    render.background();
+    render.tree('prop');
+    assert.deepEqual(calls.splice(0), expected);
+  }
+  render.engine.room = rooms.find(r => r.id === 'ravine');
+  render.interrupted = true;
+  assert.throws(() => render.background(), /draw interrupted/);
+  render.tree('prop');
+  assert.deepEqual(calls, ['prop']);
 });

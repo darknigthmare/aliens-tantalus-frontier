@@ -7,7 +7,7 @@
       "juggernaut",
       "pilot"
     ],
-    "otherHeight": 514,
+    "otherHeight": 555,
     "parallax": 0.11,
     "cacheSize": 2,
     "air": {
@@ -23,22 +23,25 @@
       ]
     },
     "reducedMotion": "Cadrage fixe et particules suspendues.",
-    "fallback": "Le rendu historique reste disponible pendant le chargement et en cas d’erreur."
+    "fallback": "Le rendu historique reste disponible pendant le chargement et en cas d’erreur.",
+    "treeLayer": "Le bois lointain générique disparaît quand le panorama est chargé. Les arbres de terrain et la lisière de la zone atmosphérique restent en place."
   },
   "checks": {
     "sites": 15,
     "observations": 60,
     "captures": 36,
-    "scope": "États de salle préparés dans Chromium sur ordinateur et mobile, avec et sans les nouveaux PNG. Ces contrôles ne constituent pas une traversée intégrale."
+    "scope": "États de salle préparés dans Chromium sur ordinateur et mobile, avec et sans les nouveaux PNG. Ces contrôles ne constituent pas une traversée intégrale.",
+    "seamChecks": 60,
+    "seamMethod": "Vérifier la même bande de sol après deux remplissages de couleurs opposées, avec et sans les panoramas."
   },
   "files": {
     "modules/covenant/dlc/covenant/sprite-registry-v011.js": "3c0d647c4e6e69631d66fd12a055d06476919ec20eb3a4785f805e5819f1174d",
-    "modules/covenant/dlc/covenant/sprite-art-v011.js": "7173e4972f08490b9486275740f095d8a632054397a4b8857216f3ae6fc56857",
+    "modules/covenant/dlc/covenant/sprite-art-v011.js": "8c7cda6d7b7d11e7ef3c67723f9a88cf9f10fcb6e03ff63eae3244523b529b12",
     "scripts/build-covenant-v011.mjs": "fd390f97cd5476cd4522488b89cac09389e108ea5052a149bb5bb13319d9c022",
-    "dlc/covenant/index.html": "38285e5d2563687ba11cbacbcd0625eb56d4250f95732fb02ff9456d1ef4dc61",
+    "dlc/covenant/index.html": "b3a8a2816a9033487d07410925052d30a49ae025e02423d23596cd2d42ef843b",
     "dlc/covenant/sprites-v011.json": "4c2631ef0478c947e1affdada47df23b726d467fcc1c8923dd755a9378914109",
-    "scripts/verify-covenant-landscapes-pass17.mjs": "433c97e27bd5a6820901a1f48bb38f84a450de8cc24ac6ec9f317e784e56b60b",
-    "scripts/qa-covenant-landscapes-pass17.py": "72bec9b42f504c8112c7a280d5d23b843ca9a9ff05315028744f6b7cc35f15b6",
+    "scripts/verify-covenant-landscapes-pass17.mjs": "7ebb9f58a284d149b45a4b9836216a875b425ee94342861dd9c7db8640d05383",
+    "scripts/qa-covenant-landscapes-pass17.py": "a836886f39131989c113700cb8ae049fb424ec0f76cf4dcca94b6998dd44d311",
     "scripts/verify-covenant-v017-preservation.mjs": "94f051c8199938179db3534bf01f7917ef65dbc3a8654972bed5c22107b827a7"
   },
   "assets": [

@@ -435,7 +435,7 @@
       "status": "Partiel",
       "action": "Quinze paysages, dont deux limités au haut du décor. Particules sur quatre sites et cadrage fixe avec effets réduits.",
       "source": "docs/development/COVENANT_PASS17_20261214.json",
-      "sha256": "e72be525f4356351cf049a3bd49891d03fcf9914a073f2e132eb0ce336f712f2"
+      "sha256": "67c8bccf1911b04810bdfa9331e77770ab5cf9a649797510e48eb0b06f0d20e2"
     },
     {
       "domain": "Alien Earth",
@@ -644,7 +644,7 @@
     },
     {
       "path": "docs/development/COVENANT_PASS17_20261214.json",
-      "sha256": "e72be525f4356351cf049a3bd49891d03fcf9914a073f2e132eb0ce336f712f2"
+      "sha256": "67c8bccf1911b04810bdfa9331e77770ab5cf9a649797510e48eb0b06f0d20e2"
     },
     {
       "path": "docs/development/ALIENS1986_PASS16_20261214.json",
@@ -720,7 +720,7 @@
     "validatedLists": 30,
     "filteredTables": 36,
     "images": 4,
-    "sha256": "e36184d35e8c896977ea9574fb6fe61452e513a9b62ef4ca22c865aa440e99aa",
+    "sha256": "3f466b62eaf5d475748ee4f61741b63d684e0a66a7710c7f52bfffcfd10f1bce",
     "crc": "ok",
     "validation": "Ouverture en lecture seule, caches et formules, navigation, états, filtres, décisions, empreintes et absence de références externes.",
     "sourceRevision": "4a171aa42d14544370e9baa804eaf24bf2f4c680",
@@ -840,7 +840,7 @@
           "juggernaut",
           "pilot"
         ],
-        "otherHeight": 514,
+        "otherHeight": 555,
         "parallax": 0.11,
         "cacheSize": 2,
         "air": {
@@ -856,7 +856,8 @@
           ]
         },
         "reducedMotion": "Cadrage fixe et particules suspendues.",
-        "fallback": "Le rendu historique reste disponible pendant le chargement et en cas d’erreur."
+        "fallback": "Le rendu historique reste disponible pendant le chargement et en cas d’erreur.",
+        "treeLayer": "Le bois lointain générique disparaît quand le panorama est chargé. Les arbres de terrain et la lisière de la zone atmosphérique restent en place."
       },
       "scope": "Quinze panoramas originaux adaptés des paysages V014 fournis. Les autres salles conservent leurs fonds. La ressemblance exacte avec le film reste à examiner."
     },

@@ -3001,11 +3001,20 @@ globalThis.CovenantSpriteManifestV011={"schemaVersion":1,"release":"0.26.0","sou
     // The wreck backdrop is opaque in the base renderer. Its upper vault is
     // painted after that layer, before any props, exits, crew or actors.
     background() {
-      super.background();
-      if (this.engine.room.theme === 'juggernaut') this.drawLandscape(374);
+      try {
+        super.background();
+        if (this.engine.room.theme === 'juggernaut') this.drawLandscape(374);
+      } finally {
+        this.paintedTreeline = false;
+      }
+    }
+    tree(...args) {
+      // The panoramic treeline replaces only the generic distant stand.
+      // Individual trees in the playable plane still draw after background().
+      if (!this.paintedTreeline) return super.tree(...args);
     }
     temple(data, theme) {
-      if ((theme === 'garden' || theme === 'necropolis') && this.drawLandscape(514)) return;
+      if ((theme === 'garden' || theme === 'necropolis') && this.drawLandscape(555)) return;
       return super.temple(data, theme);
     }
     drawLandscape(height) {
@@ -3055,7 +3064,13 @@ globalThis.CovenantSpriteManifestV011={"schemaVersion":1,"release":"0.26.0","sou
       }
     }
     sky(data, night = false) {
-      if (this.engine.room.theme !== 'juggernaut' && this.drawLandscape(514)) return;
+      // Match the original sky's lower edge. Some floors begin below 514,
+      // especially the raised walkway and the side view in the shelter.
+      const room = this.engine.room;
+      if (room.theme !== 'juggernaut' && this.drawLandscape(555)) {
+        this.paintedTreeline = !room.atmosphere;
+        return;
+      }
       const sprite = !night && this.engine.room.id === 'landing'
         && this.visual('background', 'landing');
       if (!sprite) return super.sky(data, night);

@@ -58,6 +58,21 @@ def check(page, room, mode, blocked):
         return draw.call(this,image,...args);
       };
       const original=r.camera, reduced=r.reduceFX, max=Math.max(0,e.room.width-r.W);
+      // Two contrasting previous frames must give the same floor seam. The
+      // aqueduct starts its ground at 525, and the side refuge at 547.
+      const seam = color => {
+        const c=r.c;
+        c.save();
+        try {
+          c.fillStyle=color; c.fillRect(0,500,r.W,60);
+          r.background();
+          const y=Math.floor(510*r.scale);
+          return c.getImageData(2,y,r.canvas.width-4,Math.ceil(42*r.scale)).data;
+        } finally { c.restore(); }
+      };
+      const first=seam('#ff00ff'), second=seam('#00ff00');
+      const seamStable=first.every((v,i)=>v===second[i]);
+      calls.length=0;
       try{
         r.reduceFX=false;
         for(const value of [0,max]){r.camera=value;r.background();}
@@ -65,10 +80,10 @@ def check(page, room, mode, blocked):
         for(const value of [0,max]){r.camera=value;r.background();}
       } finally{r.c.drawImage=draw;r.camera=original;r.reduceFX=reduced;}
       q.freeze();
-      return {id, calls, max, width:r.W, status:active.find(a=>a.id==='landscape-'+id)?.status,
+      return {id, seamStable, calls, max, width:r.W, status:active.find(a=>a.id==='landscape-'+id)?.status,
         cache:active.length, stable:before===JSON.stringify(q.snapshot())};
     }''', room)
-    assert result['stable'] and 1 <= result['cache'] <= 2, result
+    assert result['seamStable'] and result['stable'] and 1 <= result['cache'] <= 2, result
     calls = result['calls']
     if blocked:
         assert not calls and result['status'] == 'unavailable', result
@@ -76,7 +91,7 @@ def check(page, room, mode, blocked):
         assert result['status'] == 'ready' and len(calls) == 4, result
         for name, x, y, w, h in calls:
             assert name == room+'.png' and x <= .001 and y <= .001 and x+w >= result['width']-.001, result
-            assert y+h >= (374 if room in ('pilot','juggernaut') else 514)-.001, result
+            assert y+h >= (374 if room in ('pilot','juggernaut') else 555)-.001, result
         assert calls[2] == calls[3] and abs(calls[0][1]-calls[1][1]-.11*result['max']) < .001, result
     if not blocked or room in ('pilot','forest','plaza'):
         page.wait_for_timeout(240)
