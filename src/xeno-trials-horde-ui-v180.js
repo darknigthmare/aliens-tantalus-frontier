@@ -6,6 +6,7 @@ import { getXenoTrialsHordeRelayV252, getXenoTrialsHordeRelayLabelV252 } from '.
 import { getXenoTrialsHordePurgeV253, getXenoTrialsPurgeNoticeV253 } from './xeno-trials-horde-purge-v253.js';
 import { getXenoTrialsHordeFormationV254, getXenoTrialsHordeFormationLabelV254 } from './xeno-trials-horde-formation-v254.js';
 import { getXenoTrialsHordeAirflowV255, getXenoTrialsHordeAirflowLabelV255 } from './xeno-trials-horde-airflow-v255.js';
+import { getXenoTrialsHordeCadenceV256, getXenoTrialsHordeCadenceLabelV256 } from './xeno-trials-horde-cadence-v256.js';
 import { currentLanguageV185 } from './i18n-v185.js';
 
 /** Read-only terminal views. Counters come from the horde snapshot, never from
@@ -54,8 +55,9 @@ export function getXenoTrialsHordeViewV180(snapshot) {
   const waveNumber = reinforcement?.kind === 'wave' ? reinforcement.wave : wave;
   const currentWave = getXenoTrialsHordeMinigameV213(state.protocolId)?.waves[waveNumber - 1];
   const ingress = currentWave && getXenoTrialsHordeGateCueV213(currentWave, 0, currentWave.concurrent);
+  const score = currentWave?.gatesV256 ? ' · ' + (currentLanguageV185() === 'en' ? 'PAIRS ' : 'PAIRES ') + count(state.cadenceV256?.pairs) : '';
   const phase = snapshot.paused ? 'PAUSE' : snapshot.phase === 'match-over'
-    ? snapshot.result?.winner === 'player' ? 'SECTEUR SÉCURISÉ' : 'CONTACT PERDU'
+    ? (snapshot.result?.winner === 'player' ? 'SECTEUR SÉCURISÉ' : 'CONTACT PERDU') + score
       : state.phase === 'intermission' ? 'VAGUE NEUTRALISÉE · RENFORTS EN APPROCHE'
         : state.phase === 'complete' ? 'SECTEUR SÉCURISÉ' : ingress ? `${ingress.waveRole} · ${ingress.gateLabel}`
           : alive > 0 ? 'CONTACTS HOSTILES' : 'RENFORTS EN APPROCHE';
@@ -66,6 +68,8 @@ export function getXenoTrialsHordeViewV180(snapshot) {
     ? ` · ${getXenoTrialsHordeRelayLabelV252(relay, currentLanguageV185())}` : '';
   const formation = getXenoTrialsHordeFormationV254(snapshot);
   const formationCue = formation ? ` · ${getXenoTrialsHordeFormationLabelV254(formation, currentLanguageV185())}` : '';
+  const cadence = getXenoTrialsHordeCadenceV256(snapshot);
+  const cadenceCue = cadence ? ` · ${getXenoTrialsHordeCadenceLabelV256(cadence, currentLanguageV185())}` : '';
   const airflow = getXenoTrialsHordeAirflowV255(snapshot);
   const airCue = airflow ? ` · ${getXenoTrialsHordeAirflowLabelV255(airflow, currentLanguageV185())}` : '';
   const purge = getXenoTrialsHordePurgeV253(snapshot);
@@ -76,6 +80,6 @@ export function getXenoTrialsHordeViewV180(snapshot) {
     waveLabel: `VAGUE ${wave} / ${waveCount}`,
     // Live-region ownership stays at phase/wave granularity. Rapid kills and
     // arrivals update ordinary text, without flooding a screen reader.
-    announcement: `${phase}. Vague ${waveNumber} sur ${waveCount}.${gate ? ` ${gate}.` : ''}${bossPhase ? ` ${bossPhase}.` : ''}${formationCue}${airCue}${relayCue}${purgeCue}`,
+    announcement: `${phase}. Vague ${waveNumber} sur ${waveCount}.${gate ? ` ${gate}.` : ''}${bossPhase ? ` ${bossPhase}.` : ''}${cadenceCue}${formationCue}${airCue}${relayCue}${purgeCue}`,
     status: `${phase} · Vague ${wave}/${waveCount} · ${alive} contacts actifs · ${remaining} renforts · ${kills}/${total} neutralisés` });
 }

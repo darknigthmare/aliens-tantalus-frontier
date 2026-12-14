@@ -679,3 +679,32 @@
   #xeno-trials-v96 .xt-shift-cover { background:linear-gradient(0deg,#071317 0%,#071317e8 51%,transparent 89%),url('/assets/openai/xeno-trials-v254/orsay-quai.png') 58% 5%/cover; padding-top:100px; }
   #xeno-trials-v96 .xt-shift-cover > div { max-width:100%; }
 }
+
+/* Cadence / −36. The recorder fits around the transcript at larger type scales. */
+#xeno-trials-v96 .xt-tape-v256 {
+  display: grid;
+  grid-template-columns: minmax(220px, 30%) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px 26px;
+  padding: 18px;
+  background: repeating-linear-gradient(0deg, #18251d55 0 1px, transparent 1px 4px), linear-gradient(110deg, #182821, #0a1410);
+}
+#xeno-trials-v96 .xt-tape-v256 svg { display: block; width: min(100%, 360px); margin: auto; }
+#xeno-trials-v96 .xt-tape-v256 h3 { margin: 4px 0 8px; color: var(--xt-crt); font-size: 20px; }
+#xeno-trials-v96 .xt-tape-v256 blockquote { margin: 12px 0 0; color: var(--xt-crt); line-height: 1.5; font-family: monospace; overflow-wrap: anywhere; }
+#xeno-trials-v96 .xt-tape-v256 button { margin: 10px 0 0; }
+#xeno-trials-v96 .xt-tracks-v256 { display: grid; gap: 4px; grid-template-columns: repeat(8,minmax(0,1fr)); padding: 10px; }
+#xeno-trials-v96 .xt-tracks-v256 button {
+  display: grid; grid-template-rows: auto 1fr auto; gap: 4px; min-height: 94px; margin: 0; padding: 8px;
+  text-align: left; cursor: pointer; background: #15211b; border: 1px solid #49564a; border-radius: 2px;
+  color: #e2e8d8; font: 600 calc(12px * var(--atf-text-scale-v188,1))/1.3 monospace; overflow-wrap: anywhere;
+}
+#xeno-trials-v96 .xt-tracks-v256 :is(i,small) { font: inherit; color: #a6bba9; }
+#xeno-trials-v96 .xt-tracks-v256 [data-earned="true"] { background: #1b3529; border-color: #519374; }
+#xeno-trials-v96 .xt-tracks-v256 [data-earned="true"] :is(small,i) { color: var(--xt-crt); }
+#xeno-trials-v96 .xt-tracks-v256 [aria-current], #xeno-trials-v96 .xt-tracks-v256 button:hover { background: #342e1d; border-color: var(--xt-amber); }
+@media (max-width: 1180px) { #xeno-trials-v96 .xt-tracks-v256 { grid-template-columns: repeat(4,minmax(0,1fr)); } }
+@media (max-width: 700px) {
+  #xeno-trials-v96 .xt-tape-v256 { grid-template-columns: minmax(0,1fr); padding: 12px; }
+  #xeno-trials-v96 .xt-tracks-v256 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}

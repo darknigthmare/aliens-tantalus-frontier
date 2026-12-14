@@ -18,7 +18,7 @@ export const XENO_TRIALS_REPLAY_LIMITS_V232 = Object.freeze({
 // SHA-256 of the sorted, transitive ES-module source closure of the native
 // engine. The verifier can refresh this line with --update-source-hash after a
 // deliberate engine change; older source identities are never played silently.
-export const XENO_TRIALS_REPLAY_SOURCE_HASH_V232 = '71631f00e5b015464a6734fb87c01594891e48b3b8c39674a3973b6464d5d1a6';
+export const XENO_TRIALS_REPLAY_SOURCE_HASH_V232 = '2d12ab3e5a70e747e1cd028b969da94e017538c9fb8bf14c2fb3cdcf38e8f39b';
 export const XENO_TRIALS_REPLAY_ACTIONS_V232 = Object.freeze([
   'left', 'right', 'jump', 'guard', 'light', 'heavy', 'special', 'super',
   'crouch', 'evade', 'antiAir', 'parry', 'signature2', 'signature3', 'tag', 'assist', 'interact',

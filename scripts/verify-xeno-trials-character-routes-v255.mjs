@@ -41,7 +41,7 @@ test('Resonance preserves all 66 older routes and adds eight distinct operators 
 });
 
 test('all 74 native route choices preserve the ticket, arena and fighters after a reload', () => {
-  verifyRoutePicker(routes);
+  verifyRoutePicker(routes, { prefixOnly: true });
 });
 
 test('every audio clue has a written FR/EN log, in order and only after that fight', () => {

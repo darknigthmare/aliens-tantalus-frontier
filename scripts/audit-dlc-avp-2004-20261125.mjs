@@ -4790,6 +4790,102 @@ export function reviewedXenoTrialsV255_20261214(path, endpoint) {
 }
 // END POST-PASSE-12 LINK XENO_TRIALS_V255_SUCCESSORS_20261214
 
+// BEGIN POST-PASSE-12 LINK XENO_TRIALS_V256_SUCCESSORS_20261214
+// Changes after the published V255 release. Older receipt chains are preserved.
+export const XENO_TRIALS_V256_BASELINE_20261214 = '0ac1a6f430e445fc1a73988b7c3f0b5ea34923e3';
+export const XENO_TRIALS_V256_SUCCESSORS_20261214 = Object.freeze({
+  'package.json': Object.freeze({
+    previousSha256: '8039dc84bf3ae95f4296a1a7ad97fc6d9b50a52a14e57b61039cc11e2b9a1004',
+    currentSha256: 'cb667210333af98b8561d073993f660e35d15f8144011f33386ccddc192171de'
+  }),
+  'scripts/build-xeno-trials-v207.mjs': Object.freeze({
+    previousSha256: 'c5982d81f67ca996719d261d7c2819024b5fa35025d98d64b4eb6e60c4f9ecf4',
+    currentSha256: '3274a1aa5699080bc7b4e3b083b327d45259b8cc3044f7565c1f9b92160653c4'
+  }),
+  'scripts/verify-audit-v143.mjs': Object.freeze({
+    previousSha256: '94763c4ca38762d26cd69459290583676000f51cadcd91f098b3632464701a2a',
+    currentSha256: '5cc7abc5485f9e4f95e396cc461f158b595c7a9e5e7d81e64c0e0da844c40b84'
+  }),
+  'scripts/verify-public-release-v86.mjs': Object.freeze({
+    previousSha256: '01288e77d184dc8d125f908550cf4991dc1abec235348ea7b8f4b992e7d043c3',
+    currentSha256: '5a5fb6c83ef49a504ed734b7106ca002e594f4f6aca352497b0b77ea4e3a31fc'
+  }),
+  'scripts/verify-xeno-trials-character-routes-v255.mjs': Object.freeze({
+    previousSha256: 'f3f3a92a3eadf6ba8f2f2c6fb865699eef7b8f50537e8ed500f0bdc2be9cd3aa',
+    currentSha256: '4457e685a1e8dded276324daa1fd855b7d3514d1f4fee4484b687828f26eae51'
+  }),
+  'scripts/verify-xeno-trials-horde-minigames-v213.mjs': Object.freeze({
+    previousSha256: '2511d53516df81bffb801a49c477236f447cf6bf5ed27aa76ce7c3d615a834c6',
+    currentSha256: '80ab0cacf033e5e225a6d66721f01158f4c5f0ad0de0677ec8f5015d155cd1f4'
+  }),
+  'src/xeno-trials-audio-v189.js': Object.freeze({
+    previousSha256: '924656ecef174a1fc9a9a0492f450194d577297bc4030dd4dad132fc46e94f8a',
+    currentSha256: '67a2688c76b5d4f88d5980153205fc2325bdece080b77506973370f064b674d2'
+  }),
+  'src/xeno-trials-character-route-ui-v231.js': Object.freeze({
+    previousSha256: '252fa414e2b32d022af3fecb1de018540f42e6e9d5f1b3c7caa6c51ca9bc16a3',
+    currentSha256: 'f3c182d791fccb75992b3a4a44e7bfa79a1179f00f33320e4fd2bd6654edad66'
+  }),
+  'src/xeno-trials-engine-v96.js': Object.freeze({
+    previousSha256: '90c13933afd8d62cef4eedb0cfbc19bde8e2bf44c42ff09ba30aa263bca6b9ab',
+    currentSha256: '6f3adfef0092f238686e7fbda67c91751be1befb8afde1663249e00576aa654c'
+  }),
+  'src/xeno-trials-horde-checkpoint-v186.js': Object.freeze({
+    previousSha256: 'e0801c903c011bc405bb25f0bcb5444d48ea4d295d9350f381ede4a43e7f15b1',
+    currentSha256: '9fe45e3b5ffeed02c59efc29f16d433b7b6ed7655195b5e6770de01e7ed12ced'
+  }),
+  'src/xeno-trials-horde-formation-v254.js': Object.freeze({
+    previousSha256: 'e6fea3c59be8fcc639e3ba56d8442564b6fb17e5acab76f4823d8498b373f297',
+    currentSha256: '45324652cbcc38127daa170902f8896c22d66ae09fa71f01b6e926fcbb4ddd2e'
+  }),
+  'src/xeno-trials-horde-minigames-v213.js': Object.freeze({
+    previousSha256: 'd801a4dd17074d136bdce8b0a6ca7d33c2ca04657e42c971722061cd32d7ce0e',
+    currentSha256: 'd115e0a879288721797b63bed7ef144706707e202d1ee8c5268d5ee711f642af'
+  }),
+  'src/xeno-trials-horde-ui-v180.js': Object.freeze({
+    previousSha256: '3cda42c9b8593f4dfbcb5e973dcb7f8dc611503a0bfe295ba87464c642e75fd9',
+    currentSha256: 'c2ad4097f28e91eeb1aad7ccf0a2865ca469946d828f0271b013a9f36c8e3ef3'
+  }),
+  'src/xeno-trials-horde-v180.js': Object.freeze({
+    previousSha256: '685fa7198c4d0cfa694dd8f48fc0711afe9887a927af46d829f44d4be342a541',
+    currentSha256: 'a4150153fc4a5fc1ea90b4ee636608bfa4715e4e014d911341225ba657b31515'
+  }),
+  'src/xeno-trials-progress-v96.js': Object.freeze({
+    previousSha256: '7e7d9b0caa14e00f33b6e38b557d4896af3b3c512d59b6a62fb3f25524154680',
+    currentSha256: 'd8b000c264da1d1711b47b1227e648f00278c79d908276b4eb75c247183a7cc1'
+  }),
+  'src/xeno-trials-replay-v232.js': Object.freeze({
+    previousSha256: 'baca6724a6d8e93945f9c5ce6b9c50fffa4bc1cbcbfd54e80dff24e5f9b976c9',
+    currentSha256: '32e54c052f9e66544442140e34d6e47766d26a339030b6ada6095f6d8fb51bef'
+  }),
+  'src/xeno-trials-runtime-v96.js': Object.freeze({
+    previousSha256: '02cf9b21692151353341f67f79c329423dc6fea76fcc8d8f920a66a51c0ab3f4',
+    currentSha256: '929d939ec2aca00ec347ea7d7f02114e3d478594097137f9bdfbc4a853235804'
+  }),
+  'src/xeno-trials-soundscape-v255.js': Object.freeze({
+    previousSha256: '9c221abd0499041859b18303d367b1f3e0633aefa57cfa43bf5bb4a62066b3ff',
+    currentSha256: '6b87431641add42e1d294f11cd64481e04b9184afd5f08c42a16e3d1fe06d50d'
+  }),
+  'src/xeno-trials-ui-v96.js': Object.freeze({
+    previousSha256: '2946a38baeee6a18f9657e4f2dc0271864bbc00d1a7fa45297eb7774b7c6b006',
+    currentSha256: '22b0b71fd0c73d72549aae7b00241cf8c95e5deccbdc40d16ec2561f5aac55cd'
+  }),
+  'sw.js': Object.freeze({
+    previousSha256: '4edeeb2152a397c09756358945e635182e456e1ab147e8a9cb0da1c2a23e5193',
+    currentSha256: '9602810c1efa5b271334fff5c7fabf75f1f86d814023a0deaea686bb2acd86a4'
+  }),
+  'xeno-trials-v96.css': Object.freeze({
+    previousSha256: '710a0d03cdfddc8afa7f45f28e10406eadc06860b9016ddc321338ba4ce675e1',
+    currentSha256: '406698e2893602d4df4902d026cdf1e33d79de8612bb4b325dd1b0c347d57f30'
+  })
+});
+export function reviewedXenoTrialsV256_20261214(path, endpoint) {
+  return advancePostPasse12Link20261205(path, endpoint, XENO_TRIALS_V256_SUCCESSORS_20261214,
+    'Broken Xeno Trials V256 source chain: ');
+}
+// END POST-PASSE-12 LINK XENO_TRIALS_V256_SUCCESSORS_20261214
+
+
 
 
 
@@ -4830,7 +4926,7 @@ export function reviewedAfterTantalusPasse12_20261205(path, endpoint) {
 // BEGIN POST-PASSE-12 TAIL 20261205
 // Generated by regen-postlink.py. The shared tail after every post-passe-12
 // branch: exact joins and later reviewed links, oldest first.
-const postPasse12TailLinks20261205 = () => [BIBLES_TANTALUS_JOIN_SUCCESSORS_20261205, CHATGPT_ARCHIVE_ADMISSION_SUCCESSORS_20261205, TANTALUS_ATELIER_ARCHIVE_SUCCESSORS_20261205, ALIEN_ISOLATION_DLC_SUCCESSORS_20261205, HORS_DES_OMBRES_DLC_SUCCESSORS_20261205, MER_DES_CHAGRINS_DLC_SUCCESSORS_20261205_SUCCESSORS_20261205, AVP_REFERENCE_V002_SUCCESSORS_20261205_SUCCESSORS_20261205, FIORINA_SPRITES_V117_SUCCESSORS_20261205_SUCCESSORS_20261205, DLC_SOURCE_ARCHIVES_SUCCESSORS_20261205_SUCCESSORS_20261205, ADDED_CINEMATICS_SUCCESSORS_20261205_SUCCESSORS_20261205, TANTALUS_OWNER_DECISIONS_SUCCESSORS_20261205_SUCCESSORS_20261205, REVIEW_REINES_MIRE_SUCCESSORS_20261205_SUCCESSORS_20261205, REVIEW_PROLOGUE_ACTE2_SUCCESSORS_20261205_SUCCESSORS_20261205, REVIEW_INTERLUDE_FIN_SUCCESSORS_20261205_SUCCESSORS_20261205, REVIEW_DECISIONS_A_SUCCESSORS_20261206, REVIEW_DECISIONS_B_SUCCESSORS_20261206, REVIEW_DECISIONS_C_SUCCESSORS_20261206, XENO_TRIALS_V250_PORT_SUCCESSORS_20261206, REVIEW_DECISIONS_D_SUCCESSORS_20261206, XENO_TRIALS_V251_SUCCESSORS_20261213, XENO_TRIALS_V251_ROUTE_LAYOUT_SUCCESSORS_20261213, XENO_TRIALS_V252_SUCCESSORS_20261213, XENO_TRIALS_V253_SUCCESSORS_20261213, XENO_TRIALS_V254_SUCCESSORS_20261213, XENO_TRIALS_V255_SUCCESSORS_20261214];
+const postPasse12TailLinks20261205 = () => [BIBLES_TANTALUS_JOIN_SUCCESSORS_20261205, CHATGPT_ARCHIVE_ADMISSION_SUCCESSORS_20261205, TANTALUS_ATELIER_ARCHIVE_SUCCESSORS_20261205, ALIEN_ISOLATION_DLC_SUCCESSORS_20261205, HORS_DES_OMBRES_DLC_SUCCESSORS_20261205, MER_DES_CHAGRINS_DLC_SUCCESSORS_20261205_SUCCESSORS_20261205, AVP_REFERENCE_V002_SUCCESSORS_20261205_SUCCESSORS_20261205, FIORINA_SPRITES_V117_SUCCESSORS_20261205_SUCCESSORS_20261205, DLC_SOURCE_ARCHIVES_SUCCESSORS_20261205_SUCCESSORS_20261205, ADDED_CINEMATICS_SUCCESSORS_20261205_SUCCESSORS_20261205, TANTALUS_OWNER_DECISIONS_SUCCESSORS_20261205_SUCCESSORS_20261205, REVIEW_REINES_MIRE_SUCCESSORS_20261205_SUCCESSORS_20261205, REVIEW_PROLOGUE_ACTE2_SUCCESSORS_20261205_SUCCESSORS_20261205, REVIEW_INTERLUDE_FIN_SUCCESSORS_20261205_SUCCESSORS_20261205, REVIEW_DECISIONS_A_SUCCESSORS_20261206, REVIEW_DECISIONS_B_SUCCESSORS_20261206, REVIEW_DECISIONS_C_SUCCESSORS_20261206, XENO_TRIALS_V250_PORT_SUCCESSORS_20261206, REVIEW_DECISIONS_D_SUCCESSORS_20261206, XENO_TRIALS_V251_SUCCESSORS_20261213, XENO_TRIALS_V251_ROUTE_LAYOUT_SUCCESSORS_20261213, XENO_TRIALS_V252_SUCCESSORS_20261213, XENO_TRIALS_V253_SUCCESSORS_20261213, XENO_TRIALS_V254_SUCCESSORS_20261213, XENO_TRIALS_V255_SUCCESSORS_20261214, XENO_TRIALS_V256_SUCCESSORS_20261214];
 function advancePostPasse12Link20261205(path, endpoint, receipts, message) {
   if (!Object.hasOwn(receipts, path)) return endpoint;
   const receipt = receipts[path];
@@ -5627,6 +5723,17 @@ export function verifyAvpHostSources20261125(readSource = readRepository) {
       'Unreviewed Xeno Trials V255 source bytes: ' + path);
   }
   // END POST-PASSE-12 CHAIN CHECK XENO_TRIALS_V255_SUCCESSORS_20261214
+  // BEGIN POST-PASSE-12 CHAIN CHECK XENO_TRIALS_V256_SUCCESSORS_20261214
+  assert.ok(Object.isFrozen(XENO_TRIALS_V256_SUCCESSORS_20261214));
+  for (const [path, receipt] of Object.entries(XENO_TRIALS_V256_SUCCESSORS_20261214)) {
+    assert.ok(Object.isFrozen(receipt));
+    assert.match(receipt.previousSha256, /^[a-f0-9]{64}$/, path);
+    assert.match(receipt.currentSha256, /^[a-f0-9]{64}$/, path);
+    assert.notEqual(receipt.previousSha256, receipt.currentSha256, path);
+    assert.equal(sha(readSource(path)), reviewedPostPasse12Tail20261205(path, receipt.currentSha256),
+      'Unreviewed Xeno Trials V256 source bytes: ' + path);
+  }
+  // END POST-PASSE-12 CHAIN CHECK XENO_TRIALS_V256_SUCCESSORS_20261214
   return Object.freeze({ baselineCommit: AVP_HOST_BASELINE_20261125, successors: paths.length,
     joinedSuccessors: Object.keys(AVP_FIORINA_JOIN_SUCCESSORS_20261125).length,
     qualitySuccessors: Object.keys(AVP_FIORINA_QA_SUCCESSORS_20261125).length,

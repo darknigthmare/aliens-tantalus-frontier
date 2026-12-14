@@ -1350,6 +1350,9 @@ import { XENO_TRIALS_V254_BASELINE_20261213, XENO_TRIALS_V254_SUCCESSORS_2026121
 // BEGIN POST-PASSE-12 IMPORT XENO_TRIALS_V255_SUCCESSORS_20261214
 import { XENO_TRIALS_V255_BASELINE_20261214, XENO_TRIALS_V255_SUCCESSORS_20261214, reviewedXenoTrialsV255_20261214 } from './audit-dlc-avp-2004-20261125.mjs';
 // END POST-PASSE-12 IMPORT XENO_TRIALS_V255_SUCCESSORS_20261214
+// BEGIN POST-PASSE-12 IMPORT XENO_TRIALS_V256_SUCCESSORS_20261214
+import { XENO_TRIALS_V256_BASELINE_20261214, XENO_TRIALS_V256_SUCCESSORS_20261214, reviewedXenoTrialsV256_20261214 } from './audit-dlc-avp-2004-20261125.mjs';
+// END POST-PASSE-12 IMPORT XENO_TRIALS_V256_SUCCESSORS_20261214
 function readCurrent(path) {
   const head = readLive(path);
   const bytes = Object.hasOwn(biblesPublishedRecovery, path) ? publishedBeforeBibles(path, head)
@@ -3840,3 +3843,55 @@ test('post-passe-12 tail link XENO_TRIALS_V255_SUCCESSORS_20261214 recovers the 
   assert.equal(verifyLatest().successors, verifiedPaths.length);
 });
 // END POST-PASSE-12 TEST XENO_TRIALS_V255_SUCCESSORS_20261214
+// BEGIN POST-PASSE-12 TEST XENO_TRIALS_V256_SUCCESSORS_20261214
+test('post-passe-12 tail link XENO_TRIALS_V256_SUCCESSORS_20261214 recovers the exact V255 bytes and rejects unreviewed edits', () => {
+  assert.equal(XENO_TRIALS_V256_BASELINE_20261214, '0ac1a6f430e445fc1a73988b7c3f0b5ea34923e3');
+  const previousLink = '// END POST-PASSE-12 LINK XENO_TRIALS_V255_SUCCESSORS_20261214';
+  const declarations = readHead(audit).toString();
+  assert.equal(sha(declarations.slice(0, declarations.indexOf(previousLink) + previousLink.length)),
+    '49e0240c117d177b1269edb2a4ba477dbf5eff7b2cbc0907811d766f078817f3', 'Historical host declarations through the V255 release');
+  const inverse = readHead('scripts/post-passe12-recovery-20261205.mjs').toString();
+  assert.equal(sha(inverse.slice(0, inverse.indexOf('// BEGIN POST-PASSE-12 RECOVERY XENO_TRIALS_V256_SUCCESSORS_20261214'))),
+    '2bfa23718b632e3fc9beda0092f6717248a7f1a56fc795c19264a0d32ab63721', 'Historical inverse edits through the V255 release');
+  assert.deepEqual(Object.keys(XENO_TRIALS_V256_SUCCESSORS_20261214), [
+    'package.json',
+    'scripts/build-xeno-trials-v207.mjs',
+    'scripts/verify-audit-v143.mjs',
+    'scripts/verify-public-release-v86.mjs',
+    'scripts/verify-xeno-trials-character-routes-v255.mjs',
+    'scripts/verify-xeno-trials-horde-minigames-v213.mjs',
+    'src/xeno-trials-audio-v189.js',
+    'src/xeno-trials-character-route-ui-v231.js',
+    'src/xeno-trials-engine-v96.js',
+    'src/xeno-trials-horde-checkpoint-v186.js',
+    'src/xeno-trials-horde-formation-v254.js',
+    'src/xeno-trials-horde-minigames-v213.js',
+    'src/xeno-trials-horde-ui-v180.js',
+    'src/xeno-trials-horde-v180.js',
+    'src/xeno-trials-progress-v96.js',
+    'src/xeno-trials-replay-v232.js',
+    'src/xeno-trials-runtime-v96.js',
+    'src/xeno-trials-soundscape-v255.js',
+    'src/xeno-trials-ui-v96.js',
+    'sw.js',
+    'xeno-trials-v96.css'
+  ]);
+  for (const [path, receipt] of Object.entries(XENO_TRIALS_V256_SUCCESSORS_20261214)) {
+    const { previousSha256, currentSha256 } = receipt;
+    const live = readHead(path);
+    assert.equal(reviewedXenoTrialsV256_20261214(path, previousSha256), currentSha256, path);
+    for (const digest of [currentSha256, '0'.repeat(64), undefined])
+      assert.throws(() => reviewedXenoTrialsV256_20261214(path, digest), /Broken Xeno Trials V256 source chain/, path);
+    assert.equal(sha(readBeforePostPasse12Links20261205(path, previousSha256)), previousSha256, path);
+    assert.equal(advancePostPasse12After20261205(path, previousSha256), sha(live), path);
+    for (const digest of [previousSha256, currentSha256])
+      assert.deepEqual(runtimeViewLatest({ [path]: digest }), { [path]: sha(live) }, path);
+    const altered = Buffer.from(live);
+    altered[Math.floor(altered.length / 2)] ^= 1;
+    for (const invalid of [altered, live.subarray(1), Buffer.concat([live, Buffer.from(' ')])])
+      assert.throws(() => stripPostPasse12Links20261205(path, invalid, previousSha256), /Unreviewed/, path);
+    assert.throws(() => verifyLatest(candidate => candidate === path ? altered : readHead(candidate)), /Unreviewed/, path);
+  }
+  assert.equal(verifyLatest().successors, verifiedPaths.length);
+});
+// END POST-PASSE-12 TEST XENO_TRIALS_V256_SUCCESSORS_20261214

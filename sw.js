@@ -1,6 +1,16 @@
 // Static offline shell. The release builder verifies local imports and stamps this cache.
-const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-xeno-trials-v255';
+const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-xeno-trials-v256';
 const SHELL = Object.freeze([
+  '/src/xeno-trials-ai-v256.js',
+  '/src/xeno-trials-character-route-modes-v256.js',
+  '/src/xeno-trials-character-routes-v256.js',
+  '/src/xeno-trials-evidence-ui-v256.js',
+  '/src/xeno-trials-footwork-fx-v256.js',
+  '/src/xeno-trials-footwork-v256.js',
+  '/src/xeno-trials-horde-cadence-v256.js',
+  '/src/xeno-trials-lab-pressure-ui-v256.js',
+  '/src/xeno-trials-lab-pressure-v256.js',
+  '/src/xeno-trials-score-v256.js',
   '/src/xeno-trials-ai-v255.js',
   '/src/xeno-trials-character-route-modes-v255.js',
   '/src/xeno-trials-character-routes-v255.js',

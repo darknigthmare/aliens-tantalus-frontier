@@ -2,6 +2,7 @@
  * the transient, body and tail. Stereo position is applied at playback, never
  * baked into a sample. There are no network fetches or simulation RNG calls. */
 import { getXenoTrialsFighterV96, XENO_TRIALS_STAGES_V96 } from './xeno-trials-data-v96.js';
+import { getXenoTrialsAttackStyleV147 } from './xeno-trials-signatures-v147.js';
 import { getXenoTrialsImpactV255 } from './xeno-trials-impact-v255.js';
 
 const rate = 24000, tau = 2 * Math.PI;
@@ -53,6 +54,14 @@ export function getXenoTrialsSoundV255(cue, event, match, camera = {}) {
   const size = clamp(1 + (118 - (definition?.height || 118)) / 700, .84, 1.12);
   const variance = ((event.id || match.tick) % 5 - 2) * .017;
   const rate = (definition ? size : 1) * (1 + variance);
+  if (definition && (cue === 'special' || cue === 'super')) {
+    const style = getXenoTrialsAttackStyleV147(definition, kind);
+    // Heavier bodies have a slower fundamental. A longer limb gives the
+    // sweep more low end. Alternates follow the selected move, not slot 1.
+    const tuning = clamp(1 + (66 - definition.width) / 760 + (225 - definition.speed) / 1520
+      + (1 - definition.reach) * .09, .81, 1.17);
+    return { cue, pan, family, heavy, rate: rate * tuning, style };
+  }
   return { cue, pan, family, heavy, rate };
 }
 
@@ -70,8 +79,31 @@ export function getXenoTrialsRailCueV255(previous, tick) {
     volume: .42 + .58 * Math.sin(Math.PI * axle / 9) };
 }
 
-function synthesize(context, cue, family, heavy, room) {
-  const seconds = cue === 'room' ? 2 : cue === 'steam' ? .92 : cue === 'axle' ? .63
+// Each row shapes a wind-up only. A collision, miss or interruption is
+// resolved by the engine and no future impact is included in this sound.
+// Peak time, pitch bend, body, air, resonance and pulse count.
+const gestures = {
+  tail:           [.53,  .74, .40, .81, .26, 1],
+  'tail-sweep':   [.67, -.41, .45, .91, .17, 2],
+  pounce:         [.26,  .54, .64, .59, .13, 1],
+  leap:           [.42,  .89, .49, .68, .22, 1],
+  ram:            [.32, -.37, .93, .41, .09, 1],
+  acid:           [.18, -.33, .10, .96, .08, 2],
+  'acid-cluster': [.23, -.21, .16, .92, .13, 4],
+  'aimed-acid':   [.31,  .34, .14, .74, .29, 2],
+  slash:          [.21, -.46, .24, .95, .22, 1],
+  pulse:          [.13, -.26, .23, .41, .79, 3],
+  detonation:     [.81,  .93, .57, .53, .49, 5],
+  flame:          [.33,  .16, .15, .97, .08, 1],
+  shield:         [.17, -.14, .49, .22, .77, 1],
+  baton:          [.41,  .34, .32, .48, .63, 2],
+  dash:           [.12, -.37, .36, .87, .07, 1],
+  physical:       [.25, -.09, .61, .59, .08, 1],
+  'ground-wave':  [.45, -.39, .91, .25, .14, 3]
+};
+
+function synthesize(context, cue, family, heavy, room, style) {
+  const seconds = cue === 'super' ? .375 : cue === 'room' ? 2 : cue === 'steam' ? .92 : cue === 'axle' ? .63
     : cue === 'step' ? .115 : cue === 'light' ? .132 : cue === 'special' ? .308
     : ['pull', 'push', 'vent', 'acid', 'breakout', 'shatter', 'parry', 'burst'].includes(cue) ? .4
     : cue === 'hit' || cue === 'hurt' ? heavy ? .31 : .2 : .24;
@@ -119,6 +151,32 @@ function synthesize(context, cue, family, heavy, room) {
           + .18 * rasp * Math.exp(-32 * Math.abs(t - .049)) * (1 + sin(t * 76));
         break;
       }
+      case 'super': case 'special': {
+        const [peak, bend, chest, air, ringing, count] = gestures[style] || gestures.physical;
+        const arc = u < peak ? u / peak : ((1 - u) / (1 - peak)) ** 2;
+        const train = count === 1 ? 1 : .59 - .41 * sin(count * u + .25);
+        const throat = sin(body * (t + bend * t * u) + .11 * sin(body * t * .41));
+        const ring = sin(partial * t * (1 + .12 * bend * u));
+        const rush = (style === 'flame' ? white : rasp) + low * 1.45;
+        sample = (.097 * chest * throat + .14 * air * rush + .087 * ringing * ring) * arc * train;
+        if (cue === 'super') sample += .081 * sin(u * .5) * (sin(t * (body * .6 + u * 45))
+          + .44 * sin(t * (body * 1.51 - u * 30)));
+        break;
+      }
+      case 'pairStart': case 'pair': {
+        const success = cue === 'pair', tail = Math.max(0, t - .073);
+        sample = .11 * sin(t * (success ? 523 : 659)) * Math.exp(-21 * t)
+          + .13 * sin(tail * (success ? 784 : 523)) * Math.exp(-18 * tail);
+        break;
+      }
+      case 'jump': case 'brake': {
+        const takeoff = cue === 'jump', weight = room === 'wind' ? .28 : room === 'hive' ? .53 : 1;
+        const hiss = takeoff ? rasp * Math.exp(-18 * t) : (high - low * .5) * (1 - u) ** 3;
+        const tone = takeoff ? body * (t + t * u) : (beat + resonance) * (t - .48 * t * u);
+        sample = .112 * hiss + .049 * sin(tone) * Math.exp(-24 * t) * weight
+          + (takeoff ? .063 * drum(t, body) : .048 * low * sin(23 * t)) * Math.exp(-31 * t);
+        break;
+      }
       case 'step': {
         const surface = room === 'wind' ? .35 : room === 'hive' ? .58 : 1;
         sample = (.064 * drum(t, body) + .08 * low) * Math.exp(-34 * t)
@@ -146,7 +204,6 @@ function synthesize(context, cue, family, heavy, room) {
         const strength = cue === 'steam' ? .049 : cue === 'light' ? .085 : .144;
         sample = contour * strength * (air ? white - low : rasp + 1.52 * low
           + .44 * sin(body * (t + (suck ? .53 : -.35) * t * u)));
-        if (cue === 'special') sample += .058 * contour * sin(body * t * (1 + u * .84));
         if (cue === 'heavy') sample += .063 * contour * drum(t, body);
         break;
       }
@@ -158,12 +215,12 @@ function synthesize(context, cue, family, heavy, room) {
 
 // Buffer sources are single-use. Cache only the waveform, bounded even if a
 // long horde session visits every material. The context owns the cache lifetime.
-export function getXenoTrialsWaveV255(context, { cue, family = 'human', heavy = false, room = 'deck' }) {
+export function getXenoTrialsWaveV255(context, { cue, family = 'human', heavy = false, room = 'deck', style = 'physical' }) {
   let bank = caches.get(context);
   if (!bank) { bank = new Map(); caches.set(context, bank); }
-  const key = cue + '/' + family + '/' + Number(heavy) + '/' + room;
+  const key = cue + '/' + family + '/' + Number(heavy) + '/' + room + '/' + style;
   if (!bank.has(key)) {
-    const buffer = synthesize(context, cue, family, heavy, room);
+    const buffer = synthesize(context, cue, family, heavy, room, style);
     if (bank.size >= 48) bank.delete(bank.keys().next().value);
     bank.set(key, buffer);
   }

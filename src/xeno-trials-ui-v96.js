@@ -21,13 +21,14 @@ import { renderXenoTrialsAdvancedTrainingBoardV255 as renderXenoTrialsAdvancedTr
   readXenoTrialsAdvancedTrainingSelectionV255 as readXenoTrialsAdvancedTrainingSelectionV234 } from './xeno-trials-defense-read-training-ui-v255.js';
 import { createXenoTrialsArchiveMapV234, loadXenoTrialsArchiveMapV234, saveXenoTrialsArchiveMapV234,
   selectXenoTrialsArchiveNodeV234, claimXenoTrialsArchiveFragmentV234, renderXenoTrialsArchiveMapV234 } from './xeno-trials-archive-map-v234.js';
-import { XENO_TRIALS_CHARACTER_ROUTES_V255 as XENO_TRIALS_CHARACTER_ROUTES_V234, getXenoTrialsCharacterRouteViewV255 as getXenoTrialsCharacterRouteViewV234 } from './xeno-trials-character-routes-v255.js';
-import { resolveXenoTrialsActivityV255 as resolveXenoTrialsActivityV119 } from './xeno-trials-character-route-modes-v255.js';
+import { XENO_TRIALS_CHARACTER_ROUTES_V256 as XENO_TRIALS_CHARACTER_ROUTES_V234, getXenoTrialsCharacterRouteViewV256 as getXenoTrialsCharacterRouteViewV234 } from './xeno-trials-character-routes-v256.js';
+import { resolveXenoTrialsActivityV256 as resolveXenoTrialsActivityV119 } from './xeno-trials-character-route-modes-v256.js';
 import { renderReplayArchiveV232 } from './xeno-trials-exhibition-ui-v232.js';
 import { getXenoTrialsCouncilLeadV252, getXenoTrialsCouncilMatchV252, renderXenoTrialsCouncilV252 } from './xeno-trials-council-v252.js';
 import { readXenoTrialsRecorderV253, sampleXenoTrialsRecorderV253, sealXenoTrialsRecorderV253 } from './xeno-trials-recorder-v253.js';
 import { renderXenoTrialsRecorderV253, renderXenoTrialsTunerV253, getXenoTrialsRecorderMatchV253 } from './xeno-trials-recorder-ui-v253.js';
 import { readXenoTrialsShiftV254, getXenoTrialsShiftMatchV254, settleXenoTrialsShiftV254 } from './xeno-trials-shift-v254.js';
+import { renderXenoTrialsEvidenceV256, followXenoTrialsEvidenceV256 } from './xeno-trials-evidence-ui-v256.js';
 import { renderXenoTrialsShiftV254, syncXenoTrialsShiftReserveV254 } from './xeno-trials-shift-ui-v254.js';
 import { renderXenoTrialsExhibitionFormV239 as renderXenoTrialsExhibitionFormV233, buildExhibitionConfigV239 as buildExhibitionConfigV233, readXenoTrialsExhibitionSelectionV239 as readXenoTrialsExhibitionSelectionV233 } from './xeno-trials-exhibition-ui-v239.js';
 import { getXenoTrialsTouchZonesV233 } from './xeno-trials-exhibition-presentation-v233.js';
@@ -35,6 +36,7 @@ import { getXenoTrialsRelationViewV237 } from './xeno-trials-relations-v237.js';
 import { renderXenoTrialsRelationV237 } from './xeno-trials-relations-ui-v237.js';
 import { renderXenoTrialsArchiveWalkV237, createXenoTrialsArchiveWalkRuntimeV237 } from './xeno-trials-archive-walk-ui-v237.js';
 import { renderXenoTrialsArchiveSurveyV238, createXenoTrialsArchiveSurveyRuntimeV238 } from './xeno-trials-archive-survey-ui-v238.js';
+import { updateXenoTrialsLabPressureV256, getXenoTrialsLabPressureHudV256 } from './xeno-trials-lab-pressure-ui-v256.js';
 import { loadXenoTrialsLabSequenceBankV238, saveXenoTrialsLabSequenceBankV238,
   clearBlockedXenoTrialsLabSequenceArchiveV238 } from './xeno-trials-lab-sequences-v238.js';
 import { createXenoTrialsTournamentSessionV233, beginXenoTrialsTournamentBoutV233, settleXenoTrialsTournamentBoutV233,
@@ -222,6 +224,7 @@ export class XenoTrialsUiV96 {
     this.offlineLibraryMutationV224 = null;
     this.audioEnabledV189 = true;
     this.tacticalMixV255 = false;
+    this.scoreModeV256 = 'adaptive';
     this.runtime = null; this.generation = 0; this.selected = 'warrior'; this.active = false;
     this.resultRetryTimer = null;
     this.selectionStep = 'home'; this.branchV119 = null; this.activityV119 = null;
@@ -284,6 +287,7 @@ export class XenoTrialsUiV96 {
       <details data-xt="council" class="xt-council" data-i18n-skip hidden></details>
       <details data-xt="recorder" class="xt-council xt-recorder" data-i18n-skip hidden></details>
       <details data-xt="shift" class="xt-council xt-shift" data-i18n-skip hidden></details>
+      <details data-xt="evidence" class="xt-council" data-i18n-skip hidden></details>
       <label data-xt="character-route-picker" hidden>PARCOURS DU SPÉCIMEN<select data-xt="character-route-select"></select></label>
       <section data-xt="character-route-story" class="xt-briefing-v119" hidden aria-label="Parcours du spécimen"></section>
       <div data-xt="activity-board" class="xt-activity-board-v119"></div></section>
@@ -389,6 +393,7 @@ export class XenoTrialsUiV96 {
           <button type="button" class="button" data-xt="lab-open" aria-controls="xt-lab-v236" hidden>RÉGLAGES DU LABORATOIRE</button><button type="button" class="button" data-xt="coop-save" hidden>CONSERVER LA LIAISON</button><p data-xt="coop-save-status" role="status" hidden></p>
           <button type="button" class="button" data-xt="audio-toggle" aria-label="Sons de Trials" aria-pressed="true">COUPER LES SONS DE TRIALS</button>
           <button type="button" class="button" data-xt="audio-focus" aria-pressed="false"></button>
+          <button type="button" class="button" data-xt="music-mode"></button>
           <button type="button" class="button" data-xt="retry-checkpoint-overlay" hidden>RÉESSAYER LA SAUVEGARDE DE REPRISE</button>
           <button type="button" class="button" data-xt="practice-restart" hidden>RECOMMENCER L’ATELIER</button>
           <button type="button" class="button danger-outline" data-xt="abandon-overlay">ABANDONNER · SANS GAIN</button>
@@ -429,6 +434,7 @@ export class XenoTrialsUiV96 {
           <p>Selon le spécimen, maintenez Garde en reculant pour bloquer. Si votre garde cède, relâchez-la et pressez-la de nouveau au signal de redressement.</p>
         </section>
         <section data-xt="lab-controls" id="xt-lab-v236" class="xt-command-list" hidden><div class="xt-command-heading"><h2 id="xt-lab-title-v236">LABORATOIRE MIRE</h2><button type="button" class="button" data-xt="lab-back">← RETOUR À LA PAUSE</button></div><p>Observez le mouvement, la portée et les ouvertures. Ces réglages appartiennent au banc libre.</p><label>Vitesse de simulation<select data-xt="lab-speed"><option value="1">Normale · 100 %</option><option value="0.5">Ralenti · 50 %</option><option value="0.25">Ralenti · 25 %</option></select></label><label><input type="checkbox" data-xt="lab-diagnostics"> ANALYSE DES CONTACTS</label><p data-xt="lab-diagnostics-help" hidden>Bleu : corps · Vert : zone vulnérable · Orange : portée de frappe. Les zones représentent les volumes de simulation MIRE ; les contacts non représentés sont signalés.</p><button type="button" class="button" data-xt="lab-step">AVANCER D’UNE IMAGE</button><p data-xt="lab-status" role="status" aria-live="polite"></p><p data-xt="lab-frame-data" hidden></p>
+          <section data-xt="lab-pressure" class="xt-lab-sequences-v238" hidden data-i18n-skip></section>
           <section data-xt="lab-sequences" class="xt-lab-sequences-v238" hidden aria-label="Cellules de mouvements">
             <h3>CELLULES DE MOUVEMENTS</h3><p>Enregistrez vos commandes, puis faites-les reproduire par le mannequin. Les cellules restent dans la mémoire locale du terminal.</p>
             <label>Cellule<select data-xt="lab-sequence-slot"><option value="0">Cellule 1</option><option value="1">Cellule 2</option><option value="2">Cellule 3</option></select></label>
@@ -656,6 +662,9 @@ export class XenoTrialsUiV96 {
       if (!button || button.disabled || !this.el('council').open) return;
       this.councilActionV252(button.dataset, event);
     });
+    this.el('evidence').addEventListener('click', event => {
+      followXenoTrialsEvidenceV256(this, event.target.closest('[data-evidence-route]'));
+    });
     this.el('shift').addEventListener('change', event => {
       if (event.target.matches('[data-shift-reserve]')) syncXenoTrialsShiftReserveV254(event.target);
     });
@@ -723,6 +732,15 @@ export class XenoTrialsUiV96 {
     this.el('lab-speed').onchange = event => {
       if (this.canEditLabV236()) this.runtime.setLabSpeedV236(Number(event.target.value));
     };
+    this.el('lab-pressure').onchange = () => {
+      if (!this.canEditLabV236()) return;
+      const mode = this.el('lab-pressure-mode').value, delay = Number(this.el('lab-pressure-delay').value);
+      if (!this.runtime.setLabPressureV256(mode, delay))
+        updateXenoTrialsLabPressureV256(this.el, this.runtime.getState(), currentLanguageV185());
+    };
+    this.el('lab-pressure').onclick = event => {
+      if (event.target === this.el('lab-pressure-reset') && this.canEditLabV236()) this.runtime.clearLabPressureV256();
+    };
     this.el('lab-diagnostics').onchange = event => {
       if (this.canEditLabV236()) this.runtime.setLabDiagnosticsV237(event.target.checked);
     };
@@ -737,6 +755,12 @@ export class XenoTrialsUiV96 {
       if (this.canEditLabV236()) this.runtime.stepLabFrameV236();
     };
     this.el('coop-save').onclick = () => this.runtime?.saveCoopCheckpointV236?.();
+    this.el('music-mode').onclick = () => {
+      if (!this.runtime || this.unsavedResult || !this.audioEnabledV189) return;
+      this.scoreModeV256 = this.scoreModeV256 === 'adaptive' ? 'calm' : this.scoreModeV256 === 'calm' ? 'off' : 'adaptive';
+      this.runtime.setScoreModeV256?.(this.scoreModeV256);
+      this.updateMatch(this.runtime.getState());
+    };
     this.el('audio-focus').onclick = () => {
       if (!this.runtime || this.unsavedResult || !this.audioEnabledV189) return;
       this.tacticalMixV255 = !this.tacticalMixV255;
@@ -1493,6 +1517,10 @@ export class XenoTrialsUiV96 {
     recorder.hidden = !route;
     if (!route) recorder.open = false;
     recorder.innerHTML = route ? renderXenoTrialsRecorderV253(state, currentLanguageV185()) : '';
+    const evidence = this.el('evidence');
+    evidence.hidden = !route;
+    if (!route) evidence.open = false;
+    evidence.innerHTML = route ? renderXenoTrialsEvidenceV256(state, currentLanguageV185(), this.characterRouteV232) : '';
     const shift = this.el('shift');
     shift.hidden = !route;
     if (!route) shift.open = false;
@@ -1844,6 +1872,12 @@ export class XenoTrialsUiV96 {
     this.practiceAnnouncementV207 = this.practiceContactV209 = this.practiceRecordingStatusV209 = null;
     this.cancelResultRetry();
     this.runtime?.stop();
+    // Only restore the menu if no other view has taken over its audio scene.
+    if (this.menuAudioV256 !== undefined && this.audioDirector?.scene === null
+      && this.audioDirector?.sceneGeneration === this.menuAudioV256 && !this.audioDirector.disposed) {
+      void this.audioDirector.setScene('menu');
+    }
+    this.menuAudioV256 = undefined;
     this.activeReplayV237 = null; this.takeoverContextV237 = null; this.relationSignatureV237 = null;
     this.labSequenceOwnerV238 = null; this.labSequenceStorageIssueV238 = null;
     this.el('relation-callout').hidden = true;
@@ -1906,7 +1940,7 @@ export class XenoTrialsUiV96 {
     this.el('lab-sequence-record').disabled = !paused || busy;
     this.el('lab-sequence-stop').disabled = !paused || view.state !== 'recording';
     this.el('lab-sequence-commit').disabled = !paused || view.state !== 'ready';
-    this.el('lab-sequence-play').disabled = !paused || ['recording', 'ready'].includes(view.state)
+    this.el('lab-sequence-play').disabled = !paused || Boolean(snapshot.labPressureV256?.enabled) || ['recording', 'ready'].includes(view.state)
       || !view.slots.some(row => row.available) || this.el('lab-sequence-mode').value === 'slot' && !slot?.available;
     this.el('lab-sequence-stop-play').disabled = !paused || view.state !== 'playing';
     this.el('lab-sequence-clear').disabled = !paused || busy || !slot?.available;
@@ -2093,7 +2127,7 @@ export class XenoTrialsUiV96 {
           : 'Archive non conservée : stockage local indisponible.');
       }, practiceV207, practiceSandboxV208, practiceRecordingV209, canvas: this.el('canvas'), config,
       touchZonesV217: true, statusElement: null, htmlHud: true,
-      audioDirector: this.audioDirector, audioEnabled: this.audioEnabledV189, tacticalMixV255: this.tacticalMixV255,
+      audioDirector: this.audioDirector, audioEnabled: this.audioEnabledV189, tacticalMixV255: this.tacticalMixV255, scoreModeV256: this.scoreModeV256,
       reducedMotion: this.getReducedMotion(),
       canActivateFinisher: () => this.active && generation === this.generation && this.canCommit()
         && !this.unsavedResult && !this.getProgress()?.pending,
@@ -2118,6 +2152,10 @@ export class XenoTrialsUiV96 {
       onExit: () => this.runtime?.pause(),
     });
     this.runtime = runtime;
+      if (this.audioDirector?.scene === 'menu' && this.audioDirector.setScene) {
+        void this.audioDirector.setScene(null);
+        this.menuAudioV256 = this.audioDirector.sceneGeneration;
+      }
       void runtime.unlockAudio?.(gesture);
       const ready = await runtime.start();
       if (generation !== this.generation || !this.active || !this.canCommit() || takeoverV237 && takeoverV237.ownerId !== this.getOwnerIdV233()) {
@@ -2224,11 +2262,13 @@ export class XenoTrialsUiV96 {
       this.el('practice-record-status').textContent = status;
     }
   }
-  updatePracticeV207(practice) {
+  updatePracticeV207(practice, pressure) {
     const hud = this.el('practice-hud');
     hud.hidden = !practice;
     if (!practice) return;
-    const announcement = [practice.id, practice.index, practice.state, practice.cue, practice.retryCue].join('/');
+    const reading = practice.sandbox && getXenoTrialsLabPressureHudV256(pressure, currentLanguageV185());
+    const announcement = [practice.id, practice.index, practice.state, practice.cue, practice.retryCue,
+      reading?.title, reading?.tip, reading?.cue].join('/');
     if (announcement === this.practiceAnnouncementV207) return;
     this.practiceAnnouncementV207 = announcement;
     hud.dataset.state = practice.state;
@@ -2236,10 +2276,11 @@ export class XenoTrialsUiV96 {
     progress.hidden = Boolean(practice.sandbox);
     progress.max = Math.max(1, practice.objectives.length);
     progress.value = practice.index;
-    this.el('practice-title').textContent = practice.title;
-    this.el('practice-tip').textContent = practice.briefing;
+    this.el('practice-title').textContent = reading?.title || practice.title;
+    this.el('practice-tip').textContent = reading?.tip || practice.briefing;
     const target = this.el('practice-target');
-    if (practice.sandbox) {
+    if (reading && practice.state === 'active') target.textContent = reading.cue;
+    else if (practice.sandbox) {
       target.textContent = { player: 'BANC LIBRE · VICTOIRE', opponent: 'BANC LIBRE · DÉFAITE', draw: 'BANC LIBRE · ÉGALITÉ' }[practice.result] ?? '';
     } else if (practice.state === 'complete') target.textContent = 'ATELIER VALIDÉ';
     else if (practice.state === 'retry') {
@@ -2311,7 +2352,11 @@ export class XenoTrialsUiV96 {
     }).join(' · ');
     this.el('lab-step').disabled = !lab?.canStepFrame;
     if (lab) this.el('lab-status').textContent = `Vitesse ${Math.round(lab.speed * 100)} % · ${lab.frameSteps} image${lab.frameSteps === 1 ? '' : 's'} avancée${lab.frameSteps === 1 ? '' : 's'} en pause.`;
-    this.updatePracticeV207(practice);
+    if (lab) {
+      this.el('lab-open').textContent = currentLanguageV185() === 'en' ? 'LAB SETTINGS' : 'RÉGLAGES DU LABORATOIRE';
+      updateXenoTrialsLabPressureV256(this.el, snapshot, currentLanguageV185());
+    }
+    this.updatePracticeV207(practice, snapshot.labPressureV256);
     this.updateLabSequencesV238(snapshot);
     this.updatePracticeTelemetryV209(practice, snapshot.paused);
     const audio = snapshot.audioV189;
@@ -2321,6 +2366,14 @@ export class XenoTrialsUiV96 {
     const focus = this.el('audio-focus'), en = currentLanguageV185() === 'en';
     const tactical = audio?.resonanceV255?.tacticalMix ?? this.tacticalMixV255;
     focus.disabled = this.el('audio-toggle').disabled || audio?.enabled === false;
+    const music = this.el('music-mode');
+    const mode = audio?.scoreV256?.mode || this.scoreModeV256 || 'adaptive';
+    const song = audio?.scoreV256?.title?.[en ? 1 : 0];
+    music.disabled = focus.disabled;
+    const label = en ? { adaptive: 'MUSIC · ADAPTIVE', calm: 'MUSIC · CALM', off: 'MUSIC · OFF' }
+      : { adaptive: 'MUSIQUE · ADAPTATIVE', calm: 'MUSIQUE · CALME', off: 'MUSIQUE · COUPÉE' };
+    music.textContent = label[mode];
+    music.title = song && mode !== 'off' ? song : '';
     focus.setAttribute('aria-pressed', String(tactical));
     focus.setAttribute('aria-label', en ? 'Prioritize combat alerts' : 'Donner la priorité aux alertes de combat');
     focus.textContent = en ? tactical ? 'AUDIO · ALERT PRIORITY' : 'AUDIO · FULL MIX'
@@ -2334,10 +2387,13 @@ export class XenoTrialsUiV96 {
     }
     if ((snapshot.resumedV186 || snapshot.resumedV197) && snapshot.paused
       && snapshot.checkpointV186?.saved !== false && this.lastResumedTickV186 !== snapshot.tick) {
-      this.el('checkpoint-status').textContent = snapshot.resumedV197 ? 'Duel restauré. Reprenez avec P, Start ou le bouton Reprendre.'
-        : snapshot.operationV188 ? 'Reprise de l’opération conservée. Reprenez avec P, Start ou le bouton Reprendre.'
-          : 'Reprise de la vague conservée. Reprenez avec P, Start ou le bouton Reprendre.';
+      this.el('checkpoint-status').textContent = snapshot.resumedV197 ? (en ? 'Duel restored.' : 'Duel restauré.')
+        : snapshot.operationV188 ? (en ? 'Operation restored.' : 'Opération restaurée.')
+          : (en ? 'Wave restored.' : 'Vague restaurée.');
       this.lastResumedTickV186 = snapshot.tick;
+    } else if (!snapshot.paused && this.lastResumedTickV186 != null) {
+      if (snapshot.checkpointV186?.saved !== false) this.el('checkpoint-status').textContent = '';
+      this.lastResumedTickV186 = null;
     }
     const wasPaused = this.root.getAttribute('data-xt-paused') === 'true';
     const horde = getXenoTrialsHordeViewV180(snapshot);

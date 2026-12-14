@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { XENO_TRIALS_HORDE_CADENCE_V256 as cadence } from '../src/xeno-trials-horde-cadence-v256.js';
 import { XENO_TRIALS_HORDE_MINIGAMES_V213 as protocols, getXenoTrialsHordeGateV213 } from '../src/xeno-trials-horde-minigames-v213.js';
 import { XENO_TRIALS_HORDE_BOARD_V213, XENO_TRIALS_HORDE_PROTOCOLS_V186, getXenoTrialsHordeProtocolV180 } from '../src/xeno-trials-horde-v180.js';
 import { ARBITER_HORDE_PROTOCOLS_V191 } from '../src/xeno-arbiter-protocols-v191.js';
@@ -52,8 +53,7 @@ function moveAndAttack(match, cadence) {
 
 test('the horde board includes all eleven authored programs and every historical protocol still resolves by its own ID', () => {
   assert.deepEqual(protocols.map(protocol => protocol.id), Object.keys(authoredEntrances));
-  assert.deepEqual(XENO_TRIALS_HORDE_BOARD_V213.slice(0, protocols.length), protocols);
-  assert.deepEqual(XENO_TRIALS_HORDE_BOARD_V213.slice(protocols.length), XENO_TRIALS_HORDE_PROTOCOLS_V186);
+  assert.deepEqual(XENO_TRIALS_HORDE_BOARD_V213, [...cadence, ...protocols, ...XENO_TRIALS_HORDE_PROTOCOLS_V186]);
   const historic = [...XENO_TRIALS_HORDE_PROTOCOLS_V186, ...ARBITER_HORDE_PROTOCOLS_V191];
   assert.equal(new Set(historic.map(protocol => protocol.id)).size, 100);
   for (const protocol of historic) {

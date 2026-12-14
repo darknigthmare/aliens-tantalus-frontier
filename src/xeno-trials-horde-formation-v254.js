@@ -110,7 +110,7 @@ export function drawXenoTrialsHordeFormationV254(ctx, match, camera, language) {
   const dark = '#07151c';
   ctx.save();
   const screenX = x => Math.max(22, Math.min(978, camera.translateX + x * camera.zoom));
-  const screenY = top => Math.max(164, camera.floor - (top + 10) * camera.zoom - 3);
+  const screenY = top => Math.max(match.hordeV180?.cadenceV256 ? 214 : 164, camera.floor - (top + 10) * camera.zoom - 3);
   if (marked) {
     const x = screenX(view.x), y = screenY(view.top);
     ctx.lineWidth = 2; ctx.strokeStyle = dark; ctx.fillStyle = tint;

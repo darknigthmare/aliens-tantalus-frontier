@@ -1,3 +1,5 @@
+import { XENO_TRIALS_HORDE_CADENCE_V256 } from './xeno-trials-horde-cadence-v256.js';
+
 const layouts = [
   {
     id: 'xth213-airlock-relay', title: 'BASCULE DES SAS', stageId: 'containment-deck',
@@ -141,12 +143,20 @@ export const XENO_TRIALS_HORDE_MINIGAMES_V213 = Object.freeze(layouts.map(({ wav
     canonExact: false, canonStatus: 'original-tantalus-simulation' });
 }));
 
-const byId = new Map(XENO_TRIALS_HORDE_MINIGAMES_V213.map(protocol => [protocol.id, protocol]));
+const byId = new Map([...XENO_TRIALS_HORDE_MINIGAMES_V213, ...XENO_TRIALS_HORDE_CADENCE_V256].map(protocol => [protocol.id, protocol]));
 export const getXenoTrialsHordeMinigameV213 = id => byId.get(id) || null;
 
 const sides = Object.freeze({ left: 'SAS OUEST', right: 'SAS EST' });
 export function getXenoTrialsHordeGateV213(wave, slotIndex) {
   if (!wave?.ingressV213 || !Number.isInteger(slotIndex) || slotIndex < 0 || slotIndex >= wave.total) return null;
+  if (wave.gatesV256) {
+    // Number this contact within the actual lane. Four berths per side
+    // keep the opening eight bodies on distinct pivots.
+    const gate = wave.gatesV256[slotIndex];
+    const laneSlot = wave.gatesV256.slice(0, slotIndex).split(gate).length - 1;
+    const offset = 220 + laneSlot % 4 * 96;
+    return gate === 'L' ? { side: 'left', x: -offset } : { side: 'right', x: 1000 + offset };
+  }
   const split = wave.ingressV213 === 'split';
   const side = split ? slotIndex % 2 === 0 ? 'left' : 'right' : wave.ingressV213;
   const laneSlot = split ? Math.floor(slotIndex / 2) : slotIndex;

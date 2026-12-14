@@ -1569,6 +1569,14 @@ export async function verifyXenoTrialsPortAssetsV250(root = process.cwd()) {
   return XENO_TRIALS_PORT_PUBLIC_ASSETS_V250.size;
 }
 const XENO_TRIALS_PORT_SOURCE_ONLY_V250 = new Set([
+  'docs/forge/xeno-trials/V256-GAMEPLAY.md',
+  'scripts/verify-xeno-trials-ai-v256.mjs',
+  'scripts/verify-xeno-trials-character-routes-v256.mjs',
+  'scripts/verify-xeno-trials-evidence-v256.mjs',
+  'scripts/verify-xeno-trials-footwork-v256.mjs',
+  'scripts/verify-xeno-trials-horde-cadence-v256.mjs',
+  'scripts/verify-xeno-trials-lab-pressure-v256.mjs',
+  'scripts/verify-xeno-trials-score-v256.mjs',
   'docs/forge/xeno-trials/V255-GAMEPLAY.md',
   'scripts/verify-xeno-trials-ai-v255.mjs',
   'scripts/verify-xeno-trials-character-routes-v255.mjs',
