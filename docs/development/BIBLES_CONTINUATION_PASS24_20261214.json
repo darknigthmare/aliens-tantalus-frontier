@@ -873,7 +873,7 @@
     },
     {
       "path": "scripts/completion-pass24.mjs",
-      "sha256": "34b09ba886f7b3f60a84c8ebdd9c85de3ca9658410c374bd93d1138427756e0a"
+      "sha256": "3a3894f2ab414d74d82982a5b8c85e75019678b90b789583beccf6b09d5073ef"
     },
     {
       "path": "scripts/verify-completion-pass24.mjs",
@@ -4266,7 +4266,7 @@
     "schema": "tantalus-completion-v1",
     "previous": "PASS23",
     "current": "PASS24",
-    "method": "21 indicateurs sur 29 à 100 %. Dans la Mer, 9 travaux terminés font progresser 3 lignes qui se recoupent. Les trois mesures ci-dessous sont suivis séparément. Les travaux partiels restent à terminer.",
+    "method": "21 indicateurs sur 29 à 100 %. Dans la Mer, 9 travaux terminés font progresser 3 lignes qui se recoupent. Les trois mesures ci-dessous sont suivies séparément. Les travaux partiels restent à terminer.",
     "summary": {
       "previouslyComplete": 21,
       "complete": 21,

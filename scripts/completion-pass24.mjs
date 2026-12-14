@@ -131,7 +131,7 @@ export function completion() {
   };
   const method = summary.complete+' indicateurs sur '+rows.length+' à 100 %. Dans la Mer, '+
     sea.transitions.length+' travaux terminés font progresser '+summary.progressed+' lignes qui se recoupent. '+
-    'Les trois mesures ci-dessous sont suivis séparément. Les travaux partiels restent à terminer.';
+    'Les trois mesures ci-dessous sont suivies séparément. Les travaux partiels restent à terminer.';
   const stable = row => metric(row.domain,{...row, before:row.after},row.source);
   return {...prior, previous:prior.current, current:'PASS24', method, summary, baseline:previous, rows,
     seaTransitions:sea.transitions, history:{...prior.history,source:previous},

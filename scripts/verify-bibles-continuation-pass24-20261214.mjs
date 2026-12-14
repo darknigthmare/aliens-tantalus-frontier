@@ -251,7 +251,7 @@ test('PASS24 pins new source files separately from successors of existing files'
     'dlc/sea-of-sorrows-visual/sprites/equipment/armory-rack-stocked.png': '4deee77c26a313bfacad7222d968b3c5eccd9733f7718261fe5bbfa85e6a98f4',
     'docs/mer-des-chagrins-20261126/GENERATION_0_10_21.json': 'f5efa0a3e2ce985fd9c0149f422fef9cd9d7283eb436e8ddd5a1e45374d2212a',
     'docs/mer-des-chagrins-20261126/VALIDATION_0_10_21.json': 'ff96057beeff2738745ed93b136d7a641d5dfc202b59acc48d3ac859a0a9888b',
-    'scripts/completion-pass24.mjs': '34b09ba886f7b3f60a84c8ebdd9c85de3ca9658410c374bd93d1138427756e0a',
+    'scripts/completion-pass24.mjs': '3a3894f2ab414d74d82982a5b8c85e75019678b90b789583beccf6b09d5073ef',
     'scripts/qa-mer-audio-note-pass24.py': 'fc47e8829f80211c31bbd6852f8c7aa7499554cadd2e78e56ab5460ce20a0959',
     'scripts/qa-mer-cadence-pass24.py': '71477de8b38605fb2988f9137281e878f8fa191b9bc3a15123265efdc4e99c33',
     'scripts/qa-mer-gallery-pass24.py': '8e9fc18b242a544081ab4d42824e4036ad5ee7d1420cd3ac0348d1f902c3477e',
