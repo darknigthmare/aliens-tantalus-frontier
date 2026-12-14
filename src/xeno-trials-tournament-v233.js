@@ -1,7 +1,7 @@
 import { XENO_TRIALS_FIGHTERS_V96 as FIGHTERS, XENO_TRIALS_STAGES_V96 as STAGES } from './xeno-trials-data-v96.js';
-import { hashXenoTrialsReplayStateV232 as digest } from './xeno-trials-replay-v232.js';
+import { hashXenoTrialsReplayStateV232 as digest, createXenoTrialsReplayPlayerV232, normalizeXenoTrialsReplayV232 } from './xeno-trials-replay-v232.js';
 import { getXenoTrialsHudNameV253 } from './xeno-trials-hud-names-v253.js';
-import { simulateXenoTrialsTournamentCpuV260 } from './xeno-trials-tournament-cpu-v260.js';
+import { simulateXenoTrialsTournamentCpuV260, captureXenoTrialsTournamentCpuV262, suspendXenoTrialsTournamentV262 } from './xeno-trials-tournament-cpu-v260.js';
 import { getXenoTrialsSimulationPowerV227 } from './xeno-trials-power-v227.js';
 
 /** Local MIRE bracket. This archive owns neither a campaign ticket nor rewards.
@@ -226,6 +226,36 @@ export function getXenoTrialsTournamentBracketV233(value, profile, options) {
   const session = normalizeXenoTrialsTournamentSessionV233(value, profile, options);
   return session ? bracket(session) : [];
 }
+// A seeded duel between two models can be reconstructed on demand. A human
+// performance must come from the original recording of that precise attempt.
+export async function getXenoTrialsTournamentReplayV262(value, nodeId, profile, options = {}) {
+  const { signal, replays = [], yieldFrame = () => new Promise(resolve => setTimeout(resolve, 0)) } = options;
+  signal?.throwIfAborted();
+  const session = normalizeXenoTrialsTournamentSessionV233(value, profile, options);
+  if (!session || session.version !== 260) return null;
+  const node = bracket(session).find(entry => entry.id === nodeId);
+  if (!node?.result) return null;
+  const cpu = node.kind === 'cpu';
+  const record = cpu ? await captureXenoTrialsTournamentCpuV262(boutConfig(session, node, 0), options)
+    : session.record && Array.isArray(replays) && normalizeXenoTrialsReplayV232(
+      replays.find(row => row?.complete && row.config?.matchId === node.result.matchId));
+  if (!record?.complete) return null;
+  const player = createXenoTrialsReplayPlayerV232(record);
+  if (!player) return null;
+  // Do not display a changed simulation or a substitute recording. Include
+  // both teams' full statistics and rule set, even for a CPU tie-break.
+  while (!player.getView().ended) {
+    signal?.throwIfAborted();
+    if (!player.step(256)) return null;
+    if (!player.getView().ended) await suspendXenoTrialsTournamentV262(yieldFrame, signal);
+  }
+  signal?.throwIfAborted();
+  const { replayV232, rewardEligible, version, ...result } = player.getVerdict();
+  if (version !== 232 || replayV232 !== true || rewardEligible !== false) return null;
+  if (cpu) result.exhibitionV232.controls = 'cpu';
+  return same({ ...result, version: 96 }, node.result) ? record : null;
+}
+
 export function getNextXenoTrialsTournamentBoutConfigV233(value, profile, options) {
   const session = normalizeXenoTrialsTournamentSessionV233(value, profile, options);
   if (!session || session.status !== 'active' || session.attempt >= LIMITS.attempts || nextCpu(session)) return null;
@@ -366,6 +396,10 @@ function renderNativeBracket(session, options) {
     const status = result ? `${kind === 'cpu' ? 'CPU' : t('Opérateur', 'Operator')} · ${reason}`
       : kind === 'cpu-pending' ? t('Calcul du duel', 'Resolving match')
         : kind === 'ready' && session.status === 'active' ? t('Votre prochain duel', 'Your next match') : t('En attente', 'Pending');
+    const watch = result && (kind === 'cpu' || session.record && options.recorded?.has(result.matchId));
+    const action = watch ? `<button class="button xt-watch-v262" type="button" data-xt-tournament-watch="${node.id}" ${waiting ? 'disabled' : ''}
+      aria-label="${t('Revoir', 'Watch')} ${node.id.toUpperCase()} · ${display(entrants[0])} / ${display(entrants[1])}">▶ ${t('Revoir le duel', 'Watch match')}</button>`
+      : result && kind === 'played' ? `<small>${session.record ? t('Archive indisponible', 'Replay unavailable') : t('Duel non enregistré', 'Match not recorded')}</small>` : '';
     return `<li data-xt-tournament-node="${node.id}" data-kind="${kind}">
       <div class="xt-pair-cap"><span>${node.id.toUpperCase()}</span><span>${status}</span></div>
       ${entrants.map((entry, side) => `<div class="xt-pair-line" data-qualified="${!!entry && winner === entry}">
@@ -375,7 +409,7 @@ function renderNativeBracket(session, options) {
         <p>${t('Touches', 'Hits')} · ${result.playerStats.hits} / ${result.opponentStats.hits}<br>
         ${t('Dégâts', 'Damage')} · ${Math.round(result.playerStats.damage)} / ${Math.round(result.opponentStats.damage)}<br>
         ${t('Parades', 'Blocks')} · ${result.playerStats.blocks} / ${result.opponentStats.blocks}<br>
-        ${t('Réf.', 'Seed')} ${result.seed}</p></details>` : ''}</li>`;
+        ${t('Réf.', 'Seed')} ${result.seed}</p>${action}</details>` : ''}</li>`;
   }
   const player = session.entries[0], leader = final.winner || player;
   const runnerUp = final.winner && final.entrants.find(entry => entry !== final.winner);
@@ -391,6 +425,10 @@ function renderNativeBracket(session, options) {
       <button hidden type="button" class="button" data-xt-cpu-resume>${t('Reprendre le calcul', 'Resume matches')}</button>` : ''}
     ${session.status === 'active' ? `<div class="xt-actions"><button type="button" class="button primary" data-xt-tournament-start="${session.id}" ${waiting ? 'disabled' : ''}>
       ${session.attempt > session.results.length ? t('Recommencer le duel', 'Restart match') : t('Combattre', 'Fight')} · ${headers[session.results.length]}</button></div>` : ''}
+    <div class="xt-review-v262" data-xt-tournament-review hidden>
+      <span role="status" aria-live="polite"></span>
+      <button type="button" class="button" data-xt-review-cancel>${t('Annuler', 'Cancel')}</button>
+    </div>
     <div class="xt-tournament-bracket-v233">${headers.map((header, round) => {
       const arena = stage(round);
       return `<section aria-label="${header}"><h4>${header}</h4><div class="xt-podium-arena">${options.scenery?.(arena) || ''}<span>${html(en ? arena.labelEn || arena.label : arena.label)}</span></div>

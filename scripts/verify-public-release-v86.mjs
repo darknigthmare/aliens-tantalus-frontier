@@ -1275,9 +1275,25 @@ export const XENO_TRIALS_PORT_ASSET_ROOTS_V250 = Object.freeze([
   'assets/openai/xeno-trials-v253',
   'assets/openai/xeno-trials-v254',
   'assets/openai/xeno-trials-v260',
-  'assets/openai/xeno-trials-v261'
+  'assets/openai/xeno-trials-v261',
+  'assets/openai/xeno-trials-v262'
 ]);
 export const XENO_TRIALS_PORT_PUBLIC_ASSETS_V250 = new Set([
+  'assets/openai/xeno-trials-v262/signal/blight-v262.png',
+  'assets/openai/xeno-trials-v262/signal/commando-v262.png',
+  'assets/openai/xeno-trials-v262/signal/guardians-2-v262.png',
+  'assets/openai/xeno-trials-v262/signal/guardians-v262.png',
+  'assets/openai/xeno-trials-v262/signal/hunters-v262.png',
+  'assets/openai/xeno-trials-v262/signal/newborn-v262.png',
+  'assets/openai/xeno-trials-v262/signal/reflex-v262.png',
+  'assets/openai/xeno-trials-v262/signal/riposte-2-v262.png',
+  'assets/openai/xeno-trials-v262/signal/riposte-v262.png',
+  'assets/openai/xeno-trials-v262/signal/synth-v262.png',
+  'assets/openai/xeno-trials-v262/signal/vector-2-v262.png',
+  'assets/openai/xeno-trials-v262/signal/vector-3-v262.png',
+  'assets/openai/xeno-trials-v262/signal/vector-v262.png',
+  'assets/openai/xeno-trials-v262/signal/veterans-2-v262.png',
+  'assets/openai/xeno-trials-v262/signal/veterans-v262.png',
   'assets/openai/xeno-trials-v261/encore/burster-v261.png',
   'assets/openai/xeno-trials-v261/encore/chrysalis-v261.png',
   'assets/openai/xeno-trials-v261/encore/praetorian-v261.png',
@@ -1578,6 +1594,11 @@ export async function verifyXenoTrialsPortAssetsV250(root = process.cwd()) {
   return XENO_TRIALS_PORT_PUBLIC_ASSETS_V250.size;
 }
 const XENO_TRIALS_PORT_SOURCE_ONLY_V250 = new Set([
+  'docs/forge/xeno-trials/V262-GAMEPLAY.md',
+  'scripts/xeno-trials-completion-v262.mjs',
+  'scripts/verify-xeno-trials-completion-v262.mjs',
+  'scripts/verify-xeno-trials-review-v262.mjs',
+  'scripts/verify-xeno-trials-signal-v262.mjs',
   'docs/forge/xeno-trials/V261-GAMEPLAY.md',
   'scripts/xeno-trials-completion-v261.mjs',
   'scripts/verify-xeno-trials-completion-v261.mjs',

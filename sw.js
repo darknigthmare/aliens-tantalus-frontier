@@ -1,9 +1,25 @@
 // Static offline shell. The release builder verifies local imports and stamps this cache.
-const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-xeno-trials-v261';
+const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-xeno-trials-v262';
 const SHELL = Object.freeze([
   '/src/xeno-trials-coop-v261.js',
   '/src/xeno-trials-operators-v261.js',
   '/src/xeno-trials-coop-ui-v261.js',
+  '/src/xeno-trials-painted-atlas-v262.js',
+  '/assets/openai/xeno-trials-v262/signal/blight-v262.png',
+  '/assets/openai/xeno-trials-v262/signal/commando-v262.png',
+  '/assets/openai/xeno-trials-v262/signal/guardians-2-v262.png',
+  '/assets/openai/xeno-trials-v262/signal/guardians-v262.png',
+  '/assets/openai/xeno-trials-v262/signal/hunters-v262.png',
+  '/assets/openai/xeno-trials-v262/signal/newborn-v262.png',
+  '/assets/openai/xeno-trials-v262/signal/reflex-v262.png',
+  '/assets/openai/xeno-trials-v262/signal/riposte-2-v262.png',
+  '/assets/openai/xeno-trials-v262/signal/riposte-v262.png',
+  '/assets/openai/xeno-trials-v262/signal/synth-v262.png',
+  '/assets/openai/xeno-trials-v262/signal/vector-2-v262.png',
+  '/assets/openai/xeno-trials-v262/signal/vector-3-v262.png',
+  '/assets/openai/xeno-trials-v262/signal/vector-v262.png',
+  '/assets/openai/xeno-trials-v262/signal/veterans-2-v262.png',
+  '/assets/openai/xeno-trials-v262/signal/veterans-v262.png',
   '/src/xeno-trials-painted-atlas-v261.js',
   '/assets/openai/xeno-trials-v261/encore/burster-v261.png',
   '/assets/openai/xeno-trials-v261/encore/chrysalis-v261.png',

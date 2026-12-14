@@ -370,7 +370,11 @@ export function restoreXenoTrialsReplayPositionV237(value, target) {
  * getState returns detached data, and every exposed verdict has version 232 so
  * it cannot be mistaken for a live V96 progression receipt.
  */
+// A playback preference never enters the recording, tick stream or digest.
+export const XENO_TRIALS_REPLAY_RATES_V262 = Object.freeze([.25, .5, 1, 2, 4]);
+
 export function createXenoTrialsReplayPlayerV232(value) {
+  let rate = 1;
   const replay = normalizeXenoTrialsReplayV232(value); if (!replay) return null;
   let match, position, runIndex, runOffset, checkIndex, timeBudget = 0, paused = true, issue = null;
   const reset = () => { match = createXenoTrialsMatchV96(replay.config); position = 0; runIndex = 0; runOffset = 0; checkIndex = 0; timeBudget = 0; issue = null; };
@@ -422,9 +426,15 @@ export function createXenoTrialsReplayPlayerV232(value) {
       for (let i = 0; i < count && !paused; i++) if (!advanceOne()) return false;
       return !issue;
     },
+    getRate() { return rate; },
+    setRate(value) {
+      if (issue || !XENO_TRIALS_REPLAY_RATES_V262.includes(value)) return false;
+      rate = value;
+      return true;
+    },
     advanceTime(dtSeconds) {
       if (paused || issue || !Number.isFinite(dtSeconds) || dtSeconds < 0) return false;
-      timeBudget += Math.min(dtSeconds, .25);
+      timeBudget += Math.min(dtSeconds, .25) * rate;
       while (!paused && position < replay.operations) {
         const row = replay.runs[runIndex];
         if (typeof row[0] === 'number') {

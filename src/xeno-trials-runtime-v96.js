@@ -2,7 +2,7 @@ import { readXenoTrialsStageEchoV257, drawXenoTrialsStageEchoV257 } from './xeno
 import { warmXenoTrialsImpactAtlasV257 } from './xeno-trials-impact-atlas-v257.js';
 import { getXenoTrialsFootworkViewV256, drawXenoTrialsFootworkV256, drawXenoTrialsAirShadowV256 } from './xeno-trials-footwork-fx-v256.js';
 import { drawXenoTrialsImpactFxV255 } from './xeno-trials-impact-fx-v255.js';
-import { getXenoTrialsPaintedAssetsV261 as getXenoTrialsPaintedAssetsV240, getXenoTrialsPaintedEntriesV261 as getXenoTrialsPaintedEntriesV240, getXenoTrialsPaintedNativePoseV261 as getXenoTrialsPaintedNativePoseV240, getXenoTrialsPaintedEnvelopeV261 as getXenoTrialsPaintedEnvelopeV240, getXenoTrialsPaintedFighterEnvelopeV261 as getXenoTrialsPaintedFighterEnvelopeV240, drawXenoTrialsPaintedFrameV261 as drawXenoTrialsPaintedFrameV240 } from './xeno-trials-painted-atlas-v261.js';
+import { getXenoTrialsPaintedAssetsV262 as getXenoTrialsPaintedAssetsV240, getXenoTrialsPaintedEntriesV262 as getXenoTrialsPaintedEntriesV240, getXenoTrialsPaintedNativePoseV262 as getXenoTrialsPaintedNativePoseV240, getXenoTrialsPaintedEnvelopeV262 as getXenoTrialsPaintedEnvelopeV240, getXenoTrialsPaintedFighterEnvelopeV262 as getXenoTrialsPaintedFighterEnvelopeV240, drawXenoTrialsPaintedFrameV262 as drawXenoTrialsPaintedFrameV240 } from './xeno-trials-painted-atlas-v262.js';
 import { getXenoTrialsCurrentStageV239, getXenoTrialsStageLinksViewV239, XENO_TRIALS_STAGE_LINKS_V239 } from './xeno-trials-stage-links-v239.js';
 import { XENO_TRIALS_TRANSIT_ART_V239, drawXenoTrialsTransitArtV239 } from './xeno-trials-transit-art-v239.js';
 import { createXenoTrialsInputBufferV239 } from './xeno-trials-input-buffer-v239.js';
@@ -349,7 +349,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     ...(exhibitionV232 ? { exhibitionViewV232: { format: exhibitionV232.mode, controls: exhibitionV232.controls,
       tag: getXenoTrialsTagViewV232(match), assists: getXenoTrialsAssistViewV232(match),
       local: localInputV232?.view() || null } } : {}),
-    ...(replayPlayerV232 ? { replayV232: replayPlayerV232.getView(), paused: replayPlayerV232.getView().paused } : {}),
+    ...(replayPlayerV232 ? { replayV232: { ...replayPlayerV232.getView(), rate: replayPlayerV232.getRate() }, paused: replayPlayerV232.getView().paused } : {}),
     ...(practiceV207 ? { practiceV207: practiceV207.view() } : {}),
     ...(labV236 ? { labV236: { speed: labV236.speed, frameSteps: labV236.frameSteps,
       diagnostics: labV236.diagnostics,
@@ -1860,6 +1860,17 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     getPracticeRecordingV209() { return stopped ? null : practiceV207?.recordingV209?.pending() || null; },
     acknowledgePracticeRecordingV209() { if (!stopped) practiceV207?.recordingV209?.acknowledge(); },
     getReplayV232() { return replayReceiptV232; },
+    setReplayRateV262(rate) {
+      if (stopped || !replayPlayerV232?.setRate(rate)) return false;
+      notify(true);
+      return true;
+    },
+    stepReplayV262() {
+      const cursor = replayPlayerV232?.getView();
+      if (stopped || !loaded || !cursor?.paused || cursor.ended || cursor.issue || !replayPlayerV232.step()) return false;
+      refreshReplayMatchV232(); previousTime = null; frameDelta = 0;
+      render(); notify(true); return true;
+    },
     seekReplayV232(position) {
       if (stopped || !replayPlayerV232 || !replayPlayerV232.seek(position)) return false;
       refreshReplayMatchV232(); previousTime = null; frameDelta = 0;

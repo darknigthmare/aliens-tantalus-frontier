@@ -1,3 +1,4 @@
+import { createXenoTrialsReplayRecorderV232 } from './xeno-trials-replay-v232.js';
 import { createXenoTrialsMatchV96, stepXenoTrialsMatchV96, nextXenoTrialsRoundV96,
   XENO_TRIALS_STEP_V96 as step } from './xeno-trials-engine-v96.js';
 import { createXenoTrialsBrainV119, stepXenoTrialsBrainV119 } from './xeno-trials-ai-v119.js';
@@ -10,7 +11,7 @@ const sliceMs = 5, maxStepsPerSlice = 256;
 const yieldTask = () => globalThis.scheduler?.yield
   ? globalThis.scheduler.yield() : new Promise(resolve => setTimeout(resolve, 0));
 
-async function suspend(yieldFrame, signal) {
+export async function suspendXenoTrialsTournamentV262(yieldFrame, signal) {
   if (!signal) return yieldFrame();
   // Even a suspended animation frame must not hold a cancelled session open.
   let cancel;
@@ -80,10 +81,25 @@ function createBout(config) {
 
 /** Two independent CPU controllers, one fixed-step V96 exhibition. No player
  * profile, receipt, record or tie-break lives here. Only V96 produces a result. */
-export async function simulateXenoTrialsTournamentCpuV260(config, { signal, yieldFrame = yieldTask } = {}) {
+export async function simulateXenoTrialsTournamentCpuV260(config, options = {}) {
+  return simulate(config, options, false);
+}
+
+// Capture both controllers as explicit inputs to a local exhibition. The
+// usual CPU replay format intentionally accepts only one input stream.
+// Reconstruction never changes the original match, profile or archive.
+export async function captureXenoTrialsTournamentCpuV262(config, options = {}) {
+  return simulate(config, options, true);
+}
+
+async function simulate(config, { signal, yieldFrame = yieldTask }, capture) {
   signal?.throwIfAborted();
   if (typeof yieldFrame !== 'function') throw new TypeError('Expected a tournament scheduler');
-  const match = createBout(config);
+  const native = createBout(config);
+  const match = capture ? createXenoTrialsMatchV96({ ...config,
+    exhibitionV232: { ...config.exhibitionV232, controls: 'local' } }) : native;
+  const recorder = capture ? createXenoTrialsReplayRecorderV232(match) : null;
+  if (capture && !recorder) return null;
   const streams = match.fighters.map(f => controllerRandom(match.config.seed, f.id));
   const bind = () => streams.map((random, slot) => controller(match, slot, random));
   let [left, right] = bind();
@@ -98,16 +114,20 @@ export async function simulateXenoTrialsTournamentCpuV260(config, { signal, yiel
     while (ticks < end) {
       if (match.phase === 'round-over' && match.phaseTime <= 0) {
         if (!nextXenoTrialsRoundV96(match)) throw new Error('Tournament round transition failed');
+        if (recorder && !recorder.recordRoundTransition(match)) return null;
         [left, right] = bind();
       }
       // Both decisions see the same pre-step state, never the rival's commands.
-      if (match.phase === 'active') stepXenoTrialsMatchV96(match, step, left(), right());
-      else stepXenoTrialsMatchV96(match, step, {}, {});
+      const first = match.phase === 'active' ? left() : {};
+      const second = match.phase === 'active' ? right() : {};
+      if (recorder && !recorder.beforeStep(match, step, first, second)) return null;
+      stepXenoTrialsMatchV96(match, step, first, second);
+      if (recorder && !recorder.afterStep(match)) return null;
       ticks++;
-      if (match.result) return match.result;
+      if (match.result) return recorder ? recorder.finish(match) : match.result;
       if (ticks % 4 === 0 && performance.now() >= deadline) break;
     }
-    await suspend(yieldFrame, signal);
+    await suspendXenoTrialsTournamentV262(yieldFrame, signal);
     signal?.throwIfAborted();
   }
   throw new Error('Tournament exceeded its native round limit');
