@@ -1,6 +1,6 @@
 import { completeXenoTrialsModelTrainingV240, completeXenoTrialsLowDefenseTrainingV243, completeXenoTrialsAssistPunishTrainingV246,
   completeXenoTrialsProjectileDefenseTrainingV247, completeXenoTrialsWhiffTrainingV252,
-  completeXenoTrialsPressureTrainingV253, completeXenoTrialsCrossupTrainingV254 } from './xeno-trials-progress-v96.js';
+  completeXenoTrialsPressureTrainingV253, completeXenoTrialsCrossupTrainingV254, completeXenoTrialsDefenseReadTrainingV255 } from './xeno-trials-progress-v96.js';
 import { buildXenoTrialsCoopConfigV236 as buildXenoTrialsCoopConfigV234, renderXenoTrialsCoopFormV236 as renderXenoTrialsCoopFormV234 } from './xeno-trials-coop-ui-v236.js';
 import { saveXenoTrialsCoopCheckpointV236, loadXenoTrialsCoopCheckpointV236,
   removeXenoTrialsCoopCheckpointV236 } from './xeno-trials-coop-checkpoint-v236.js';
@@ -14,14 +14,15 @@ import { XENO_TRIALS_ASSIST_PUNISH_INTERRUPTED_V246 } from './xeno-trials-assist
 import { XENO_TRIALS_PROJECTILE_DEFENSE_INTERRUPTED_V247 } from './xeno-trials-projectile-defense-training-v247.js';
 import { XENO_TRIALS_WHIFF_ID_V252, XENO_TRIALS_WHIFF_INTERRUPTED_V252 } from './xeno-trials-whiff-punish-training-v252.js';
 import { XENO_TRIALS_PRESSURE_ID_V253, XENO_TRIALS_PRESSURE_INTERRUPTED_V253 } from './xeno-trials-guard-pressure-training-v253.js';
-import { getXenoTrialsAdvancedTrainingConfigV254 as getXenoTrialsAdvancedTrainingConfigV234,
-  XENO_TRIALS_CROSSUP_ID_V254, XENO_TRIALS_CROSSUP_INTERRUPTED_V254 } from './xeno-trials-crossup-defense-training-v254.js';
-import { renderXenoTrialsAdvancedTrainingBoardV254 as renderXenoTrialsAdvancedTrainingBoardV234,
-  readXenoTrialsAdvancedTrainingSelectionV254 as readXenoTrialsAdvancedTrainingSelectionV234 } from './xeno-trials-crossup-defense-training-ui-v254.js';
+import { XENO_TRIALS_CROSSUP_ID_V254, XENO_TRIALS_CROSSUP_INTERRUPTED_V254 } from './xeno-trials-crossup-defense-training-v254.js';
+import { getXenoTrialsAdvancedTrainingConfigV255 as getXenoTrialsAdvancedTrainingConfigV234,
+  XENO_TRIALS_DEFENSE_READ_ID_V255, getXenoTrialsDefenseReadLessonV255 } from './xeno-trials-defense-read-training-v255.js';
+import { renderXenoTrialsAdvancedTrainingBoardV255 as renderXenoTrialsAdvancedTrainingBoardV234,
+  readXenoTrialsAdvancedTrainingSelectionV255 as readXenoTrialsAdvancedTrainingSelectionV234 } from './xeno-trials-defense-read-training-ui-v255.js';
 import { createXenoTrialsArchiveMapV234, loadXenoTrialsArchiveMapV234, saveXenoTrialsArchiveMapV234,
   selectXenoTrialsArchiveNodeV234, claimXenoTrialsArchiveFragmentV234, renderXenoTrialsArchiveMapV234 } from './xeno-trials-archive-map-v234.js';
-import { XENO_TRIALS_CHARACTER_ROUTES_V254 as XENO_TRIALS_CHARACTER_ROUTES_V234, getXenoTrialsCharacterRouteViewV254 as getXenoTrialsCharacterRouteViewV234 } from './xeno-trials-character-routes-v254.js';
-import { resolveXenoTrialsActivityV254 as resolveXenoTrialsActivityV119 } from './xeno-trials-character-route-modes-v254.js';
+import { XENO_TRIALS_CHARACTER_ROUTES_V255 as XENO_TRIALS_CHARACTER_ROUTES_V234, getXenoTrialsCharacterRouteViewV255 as getXenoTrialsCharacterRouteViewV234 } from './xeno-trials-character-routes-v255.js';
+import { resolveXenoTrialsActivityV255 as resolveXenoTrialsActivityV119 } from './xeno-trials-character-route-modes-v255.js';
 import { renderReplayArchiveV232 } from './xeno-trials-exhibition-ui-v232.js';
 import { getXenoTrialsCouncilLeadV252, getXenoTrialsCouncilMatchV252, renderXenoTrialsCouncilV252 } from './xeno-trials-council-v252.js';
 import { readXenoTrialsRecorderV253, sampleXenoTrialsRecorderV253, sealXenoTrialsRecorderV253 } from './xeno-trials-recorder-v253.js';
@@ -220,6 +221,7 @@ export class XenoTrialsUiV96 {
     this.offlinePreparationsV224 = new Map();
     this.offlineLibraryMutationV224 = null;
     this.audioEnabledV189 = true;
+    this.tacticalMixV255 = false;
     this.runtime = null; this.generation = 0; this.selected = 'warrior'; this.active = false;
     this.resultRetryTimer = null;
     this.selectionStep = 'home'; this.branchV119 = null; this.activityV119 = null;
@@ -386,6 +388,7 @@ export class XenoTrialsUiV96 {
           <div data-xt="replay-controls" class="xt-replay-controls-v232" hidden><p>ARCHIVE MIRE · LECTURE</p><label>Position<input data-xt="replay-position" type="range" min="0" max="1" value="0" step="1"></label><button type="button" class="button" data-xt="replay-restart">REPRENDRE DEPUIS LE DÉBUT</button><button type="button" class="button" data-xt="replay-takeover" hidden>REPRENDRE LE CONTRÔLE AU LABORATOIRE</button><p data-xt="replay-takeover-status" role="status"></p></div><button type="button" class="button" data-xt="exhibition-leave" hidden>RETOUR AUX EXHIBITIONS</button><button type="button" class="button" data-xt="pause-commands" aria-controls="xeno-trials-commands-v217">COMMANDES</button>
           <button type="button" class="button" data-xt="lab-open" aria-controls="xt-lab-v236" hidden>RÉGLAGES DU LABORATOIRE</button><button type="button" class="button" data-xt="coop-save" hidden>CONSERVER LA LIAISON</button><p data-xt="coop-save-status" role="status" hidden></p>
           <button type="button" class="button" data-xt="audio-toggle" aria-label="Sons de Trials" aria-pressed="true">COUPER LES SONS DE TRIALS</button>
+          <button type="button" class="button" data-xt="audio-focus" aria-pressed="false"></button>
           <button type="button" class="button" data-xt="retry-checkpoint-overlay" hidden>RÉESSAYER LA SAUVEGARDE DE REPRISE</button>
           <button type="button" class="button" data-xt="practice-restart" hidden>RECOMMENCER L’ATELIER</button>
           <button type="button" class="button danger-outline" data-xt="abandon-overlay">ABANDONNER · SANS GAIN</button>
@@ -734,6 +737,12 @@ export class XenoTrialsUiV96 {
       if (this.canEditLabV236()) this.runtime.stepLabFrameV236();
     };
     this.el('coop-save').onclick = () => this.runtime?.saveCoopCheckpointV236?.();
+    this.el('audio-focus').onclick = () => {
+      if (!this.runtime || this.unsavedResult || !this.audioEnabledV189) return;
+      this.tacticalMixV255 = !this.tacticalMixV255;
+      this.runtime.setTacticalMixV255?.(this.tacticalMixV255);
+      this.updateMatch(this.runtime.getState());
+    };
     this.el('audio-toggle').onclick = event => {
       if (!this.runtime || this.unsavedResult) return;
       this.audioEnabledV189 = !this.audioEnabledV189;
@@ -1175,7 +1184,8 @@ export class XenoTrialsUiV96 {
       ['projectile-defense', completeXenoTrialsProjectileDefenseTrainingV247],
       [XENO_TRIALS_WHIFF_ID_V252, completeXenoTrialsWhiffTrainingV252],
       [XENO_TRIALS_PRESSURE_ID_V253, completeXenoTrialsPressureTrainingV253],
-      [XENO_TRIALS_CROSSUP_ID_V254, completeXenoTrialsCrossupTrainingV254]
+      [XENO_TRIALS_CROSSUP_ID_V254, completeXenoTrialsCrossupTrainingV254],
+      [XENO_TRIALS_DEFENSE_READ_ID_V255, completeXenoTrialsDefenseReadTrainingV255]
     ]).get(id);
     const transaction = certify ? certify(this.getProgress(), completion) : completeXenoTrialsAdvancedTrainingV234(this.getProgress(), id);
     return transaction.applied ? this.commit(transaction, { pauseOnFailure: false }) : transaction.reason === 'already-complete';
@@ -2026,12 +2036,20 @@ export class XenoTrialsUiV96 {
     this.selectionStep = 'combat'; this.loading = true; this.render(); this.message(config.activityV119?.branch === 'horde' || config.hordeV180 ? 'MIRE / PRÉPARATION DU SECTEUR ET DES CONTACTS…' : 'MIRE / PRÉPARATION DES DEUX SPÉCIMENS…');
     try {
     const ticket = practiceV207 || freeV232 ? null : this.state().pending;
+    if (advancedTrainingV234) {
+      const en = currentLanguageV185() === 'en';
+      this.el('advanced-save').textContent = en ? 'SAVE CERTIFICATION' : 'CONSERVER LA CERTIFICATION';
+      this.el('advanced-repeat').textContent = en ? 'REPLAY DRILL' : 'REJOUER L’ATELIER';
+      this.el('advanced-leave').textContent = en ? 'BACK TO DRILLS' : 'RETOUR AUX ATELIERS';
+      this.el('advanced-progress').setAttribute('aria-label', en ? 'Drill objectives' : 'Objectifs de l’atelier');
+    }
     const interruptedCue = advancedTrainingV234 && new Map([
       ['assist-punish', XENO_TRIALS_ASSIST_PUNISH_INTERRUPTED_V246],
       ['projectile-defense', XENO_TRIALS_PROJECTILE_DEFENSE_INTERRUPTED_V247],
       [XENO_TRIALS_WHIFF_ID_V252, XENO_TRIALS_WHIFF_INTERRUPTED_V252],
       [XENO_TRIALS_PRESSURE_ID_V253, XENO_TRIALS_PRESSURE_INTERRUPTED_V253],
-      [XENO_TRIALS_CROSSUP_ID_V254, XENO_TRIALS_CROSSUP_INTERRUPTED_V254]
+      [XENO_TRIALS_CROSSUP_ID_V254, XENO_TRIALS_CROSSUP_INTERRUPTED_V254],
+      [XENO_TRIALS_DEFENSE_READ_ID_V255, getXenoTrialsDefenseReadLessonV255(currentLanguageV185()).interrupted]
     ]).get(advancedTrainingV234);
     const runtime = createXenoTrialsRuntimeV96({ replayV232, advancedTrainingV234, coopCheckpointV236, takeoverV237,
       labOwnerV238, labBankV238, getLabOwnerV238: () => this.getOwnerIdV233(),
@@ -2061,7 +2079,7 @@ export class XenoTrialsUiV96 {
         if (!current && this.active && this.generation === generation && this.selectionStep === 'combat') {
           // A stopped workshop has no RAF left to refresh its HUD on focus return.
           this.el('advanced-cue').textContent = interruptedCue;
-          this.el('advanced-tip').textContent = 'Relâchez les commandes puis relancez l’atelier.';
+          this.el('advanced-tip').textContent = currentLanguageV185() === 'en' ? 'Release all controls and restart the drill.' : 'Relâchez les commandes puis relancez l’atelier.';
           this.el('advanced-hud').setAttribute('data-state', 'stopped');
           this.el('advanced-actions').hidden = false; this.el('advanced-save').hidden = true;
         }
@@ -2075,7 +2093,8 @@ export class XenoTrialsUiV96 {
           : 'Archive non conservée : stockage local indisponible.');
       }, practiceV207, practiceSandboxV208, practiceRecordingV209, canvas: this.el('canvas'), config,
       touchZonesV217: true, statusElement: null, htmlHud: true,
-      audioDirector: this.audioDirector, audioEnabled: this.audioEnabledV189, reducedMotion: this.getReducedMotion(),
+      audioDirector: this.audioDirector, audioEnabled: this.audioEnabledV189, tacticalMixV255: this.tacticalMixV255,
+      reducedMotion: this.getReducedMotion(),
       canActivateFinisher: () => this.active && generation === this.generation && this.canCommit()
         && !this.unsavedResult && !this.getProgress()?.pending,
       resumeSnapshot: ticket?.checkpointV186?.snapshot,
@@ -2261,10 +2280,14 @@ export class XenoTrialsUiV96 {
       this.el('advanced-hud').setAttribute('data-state', advanced.state);
       this.el('advanced-title').textContent = advanced.title;
       this.el('advanced-progress').max = advanced.objectives.length; this.el('advanced-progress').value = advanced.index;
+      const en = currentLanguageV185() === 'en';
       this.el('advanced-tip').textContent = advanced.state === 'active' ? advanced.objectives[advanced.index] || advanced.briefing
-        : advanced.state === 'complete' ? 'Les objectifs de cet atelier sont validés.' : 'Relâchez les commandes puis relancez l’atelier.';
+        : advanced.state === 'complete' ? (en ? 'All drill objectives cleared.' : 'Les objectifs de cet atelier sont validés.')
+          : (en ? 'Release all controls and restart the drill.' : 'Relâchez les commandes puis relancez l’atelier.');
       const advancedSaved = advanced.state === 'complete' && this.persistAdvancedV234(advanced);
-      this.el('advanced-cue').textContent = advanced.state === 'complete' ? (advancedSaved ? 'CERTIFICATION CONSERVÉE' : 'CERTIFICATION RÉUSSIE · SAUVEGARDE À RÉESSAYER') : advanced.retryCue || advanced.cue || '';
+      this.el('advanced-cue').textContent = advanced.state !== 'complete' ? advanced.retryCue || advanced.cue || ''
+        : advancedSaved ? (en ? 'CERTIFICATION SAVED' : 'CERTIFICATION CONSERVÉE')
+          : (en ? 'DRILL CLEARED · RETRY SAVE' : 'CERTIFICATION RÉUSSIE · SAUVEGARDE À RÉESSAYER');
       this.el('advanced-save').hidden = advanced.state !== 'complete' || advancedSaved;
       this.el('advanced-actions').hidden = advanced.state === 'active';
     }
@@ -2295,6 +2318,15 @@ export class XenoTrialsUiV96 {
     this.el('audio-toggle').disabled = !audio?.supported || Boolean(this.unsavedResult);
     this.el('audio-toggle').setAttribute('aria-pressed', String(audio?.enabled ?? this.audioEnabledV189));
     this.el('audio-toggle').textContent = audio?.enabled === false ? 'ACTIVER LES SONS DE TRIALS' : 'COUPER LES SONS DE TRIALS';
+    const focus = this.el('audio-focus'), en = currentLanguageV185() === 'en';
+    const tactical = audio?.resonanceV255?.tacticalMix ?? this.tacticalMixV255;
+    focus.disabled = this.el('audio-toggle').disabled || audio?.enabled === false;
+    focus.setAttribute('aria-pressed', String(tactical));
+    focus.setAttribute('aria-label', en ? 'Prioritize combat alerts' : 'Donner la priorité aux alertes de combat');
+    focus.textContent = en ? tactical ? 'AUDIO · ALERT PRIORITY' : 'AUDIO · FULL MIX'
+      : tactical ? 'ÉCOUTE · PRIORITÉ AUX ALERTES' : 'ÉCOUTE · MIXAGE COMPLET';
+    focus.title = en ? 'Mute arena ambience and lower routine hits to hear parries and warnings.'
+      : 'Couper l’ambiance et atténuer les coups pour mieux entendre les parades et les alertes.';
     const deviceHint = snapshot.gamepadV186?.connected ? snapshot.gamepadV186.needsNeutral
       ? 'MANETTE CONNECTÉE · Relâchez les commandes pour reprendre.' : 'MANETTE CONNECTÉE' : 'CLAVIER / TACTILE';
     if (deviceHint !== this.lastGamepadHintV186) {
@@ -2532,12 +2564,18 @@ export class XenoTrialsUiV96 {
     }
     this.el('clock').textContent = String(Math.ceil(snapshot.timeRemaining));
     this.el('clock').setAttribute('data-low', String(snapshot.timeRemaining <= 10));
-    this.el('round').textContent = practice && !practice.sandbox && !horde ? `ATELIER · ${snapshot.round}` : operation ? 'OPÉRATION' : horde ? horde.waveLabel : `MANCHE ${snapshot.round}`;
-    this.el('score').textContent = practice && !practice.sandbox && !horde ? `${practice.index} / ${practice.objectives.length}` : operation ? `${operation.progress.done} / ${operation.progress.total}` : horde ? `${horde.kills} / ${horde.total}` : `${snapshot.wins.player} — ${snapshot.wins.opponent}`;
-    this.el('score').setAttribute('aria-label', practice && !practice.sandbox && !horde || operation ? 'Objectifs validés' : horde ? 'Contacts neutralisés sur la population totale' : 'Manches gagnées : joueur — adversaire');
+    const drill = advanced || (practice && !practice.sandbox && !horde ? practice : null);
+    const englishDrill = advanced && currentLanguageV185() === 'en';
+    this.el('round').textContent = advanced ? (englishDrill ? 'DRILL' : 'ATELIER') : drill ? `ATELIER · ${snapshot.round}`
+      : operation ? 'OPÉRATION' : horde ? horde.waveLabel : `MANCHE ${snapshot.round}`;
+    this.el('score').textContent = drill ? `${drill.index} / ${drill.objectives.length}`
+      : operation ? `${operation.progress.done} / ${operation.progress.total}` : horde ? `${horde.kills} / ${horde.total}` : `${snapshot.wins.player} — ${snapshot.wins.opponent}`;
+    this.el('score').setAttribute('aria-label', drill || operation ? (englishDrill ? 'Objectives cleared' : 'Objectifs validés')
+      : horde ? 'Contacts neutralisés sur la population totale' : 'Manches gagnées : joueur — adversaire');
     const phase = snapshot.paused ? 'PAUSE' : snapshot.presentation?.blocksSimulation ? snapshot.presentation.countdown ? `DÉPART DANS ${snapshot.presentation.countdown}` : 'PRÉSENTATION DES SPÉCIMENS' : { intro: 'PRÉPARATION', active: 'COMBAT', 'round-over': 'FIN DE MANCHE', 'match-over': 'ÉVALUATION TERMINÉE' }[snapshot.phase];
     const grapple = snapshot.grappleViewV153;
-    const text = practice ? `${practice.title}${snapshot.paused ? ' · PAUSE' : ''}` : operation ? `${operation.phase} · ${operation.instruction}` : horde ? `${horde.phase} · ${horde.waveLabel}` : `${grapple?.target === 'player' ? 'SAISIE · MAINTENIR S / GARDE POUR SE DÉGAGER · ' : ''}${phase} · Manche ${snapshot.round} · ${snapshot.wins.player} — ${snapshot.wins.opponent} · ${Math.ceil(snapshot.timeRemaining)} s`;
+    const text = advanced ? `${advanced.title} · ${advanced.index} / ${advanced.objectives.length}${snapshot.paused ? ' · PAUSE' : ''}`
+      : practice ? `${practice.title}${snapshot.paused ? ' · PAUSE' : ''}` : operation ? `${operation.phase} · ${operation.instruction}` : horde ? `${horde.phase} · ${horde.waveLabel}` : `${grapple?.target === 'player' ? 'SAISIE · MAINTENIR S / GARDE POUR SE DÉGAGER · ' : ''}${phase} · Manche ${snapshot.round} · ${snapshot.wins.player} — ${snapshot.wins.opponent} · ${Math.ceil(snapshot.timeRemaining)} s`;
     if (this.lastStatus !== text && !this.unsavedResult) { this.message(text); this.lastStatus = text; }
     this.el('next').hidden = Boolean(replay || horde) || snapshot.phase !== 'round-over';
     const outroPlaying = isOutroPlaying(snapshot);

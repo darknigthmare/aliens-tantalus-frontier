@@ -5,6 +5,7 @@ import { XENO_TRIALS_ASSIST_PUNISH_ID_V246, validXenoTrialsAssistPunishCompletio
 import { XENO_TRIALS_PROJECTILE_DEFENSE_ID_V247, validXenoTrialsProjectileDefenseCompletionV247 } from './xeno-trials-projectile-defense-training-v247.js';
 import { XENO_TRIALS_WHIFF_ID_V252, validXenoTrialsWhiffCompletionV252 } from './xeno-trials-whiff-punish-training-v252.js';
 import { XENO_TRIALS_PRESSURE_ID_V253, validXenoTrialsPressureCompletionV253 } from './xeno-trials-guard-pressure-training-v253.js';
+import { XENO_TRIALS_DEFENSE_READ_ID_V255, validXenoTrialsDefenseReadCompletionV255 } from './xeno-trials-defense-read-training-v255.js';
 import { XENO_TRIALS_CROSSUP_ID_V254, validXenoTrialsCrossupCompletionV254 } from './xeno-trials-crossup-defense-training-v254.js';
 import { XENO_TRIALS_ADVANCED_TRAINING_V235 as XENO_TRIALS_ADVANCED_TRAINING_V234 } from './xeno-trials-advanced-training-v235.js';
 import { normalizeXenoTrialsInvestigationsProgressV235, collectXenoTrialsInvestigationClueStateV235,
@@ -18,9 +19,9 @@ import { getXenoTrialsPracticeV207, normalizeXenoTrialsPracticeV207 } from './xe
 import { XENO_TRIALS_FIGHTERS_V96, XENO_TRIALS_FACTIONS_V96, XENO_TRIALS_STAGES_V96 } from './xeno-trials-data-v96.js';
 import { normalizeXenoTrialsRecorderV253 } from './xeno-trials-recorder-v253.js';
 import { createXenoTrialsModesProgressV119, normalizeXenoTrialsRulesV119 } from './xeno-trials-modes-v119.js';
-import { normalizeXenoTrialsModesProgressV254 as normalizeXenoTrialsModesProgressV119,
-  resolveXenoTrialsActivityV254 as resolveXenoTrialsActivityV119,
-  settleXenoTrialsActivityV254 as settleXenoTrialsActivityV119 } from './xeno-trials-character-route-modes-v254.js';
+import { normalizeXenoTrialsModesProgressV255 as normalizeXenoTrialsModesProgressV119,
+  resolveXenoTrialsActivityV255 as resolveXenoTrialsActivityV119,
+  settleXenoTrialsActivityV255 as settleXenoTrialsActivityV119 } from './xeno-trials-character-route-modes-v255.js';
 import { XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V231 } from './xeno-trials-character-routes-v231.js';
 import { getXenoTrialsHordeProtocolV180 } from './xeno-trials-horde-v180.js';
 import { createXenoTrialsHordeCheckpointV186, normalizeXenoTrialsHordeCheckpointV186,
@@ -143,6 +144,7 @@ export function normalizeXenoTrialsProgressV96(value) {
   if (Array.isArray(value.advancedTrainingClearedV234)) base.advancedTrainingClearedV234 = [...new Set(value.advancedTrainingClearedV234)]
       .filter(id => id === XENO_TRIALS_LOW_DEFENSE_ID_V243 || id === XENO_TRIALS_ASSIST_PUNISH_ID_V246 || id === XENO_TRIALS_PROJECTILE_DEFENSE_ID_V247
         || id === XENO_TRIALS_WHIFF_ID_V252 || id === XENO_TRIALS_PRESSURE_ID_V253 || id === XENO_TRIALS_CROSSUP_ID_V254
+        || id === XENO_TRIALS_DEFENSE_READ_ID_V255
         || XENO_TRIALS_ADVANCED_TRAINING_V234.some(entry => entry.id === id));
   if (value.investigationsV235 !== undefined)
     base.investigationsV235 = normalizeXenoTrialsInvestigationsProgressV235(value.investigationsV235, base);
@@ -486,6 +488,16 @@ export function completeXenoTrialsCrossupTrainingV254(value, receipt) {
   if (state.advancedTrainingClearedV234?.includes(XENO_TRIALS_CROSSUP_ID_V254))
     return { applied: false, state, reason: 'already-complete' };
   state.advancedTrainingClearedV234 = [...(state.advancedTrainingClearedV234 || []), XENO_TRIALS_CROSSUP_ID_V254];
+  return { applied: true, state };
+}
+
+export function completeXenoTrialsDefenseReadTrainingV255(value, receipt) {
+  const state = normalizeXenoTrialsProgressV96(value);
+  if (state.pending || !validXenoTrialsDefenseReadCompletionV255(receipt, state))
+    return { applied: false, state, reason: 'defense-read-workshop-unavailable' };
+  if (state.advancedTrainingClearedV234?.includes(XENO_TRIALS_DEFENSE_READ_ID_V255))
+    return { applied: false, state, reason: 'already-complete' };
+  state.advancedTrainingClearedV234 = [...(state.advancedTrainingClearedV234 || []), XENO_TRIALS_DEFENSE_READ_ID_V255];
   return { applied: true, state };
 }
 

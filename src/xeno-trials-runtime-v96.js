@@ -1,3 +1,4 @@
+import { drawXenoTrialsImpactFxV255 } from './xeno-trials-impact-fx-v255.js';
 import { getXenoTrialsPaintedAssetsV254 as getXenoTrialsPaintedAssetsV240, getXenoTrialsPaintedEntriesV254 as getXenoTrialsPaintedEntriesV240, getXenoTrialsPaintedNativePoseV254 as getXenoTrialsPaintedNativePoseV240, getXenoTrialsPaintedEnvelopeV254 as getXenoTrialsPaintedEnvelopeV240, getXenoTrialsPaintedFighterEnvelopeV254 as getXenoTrialsPaintedFighterEnvelopeV240, drawXenoTrialsPaintedFrameV254 as drawXenoTrialsPaintedFrameV240 } from './xeno-trials-painted-atlas-v254.js';
 import { getXenoTrialsCurrentStageV239, getXenoTrialsStageLinksViewV239, XENO_TRIALS_STAGE_LINKS_V239 } from './xeno-trials-stage-links-v239.js';
 import { XENO_TRIALS_TRANSIT_ART_V239, drawXenoTrialsTransitArtV239 } from './xeno-trials-transit-art-v239.js';
@@ -14,7 +15,7 @@ import { createXenoTrialsTeamFinisherV238, confirmXenoTrialsTeamFinisherV238, ad
   getXenoTrialsTeamFinisherViewV238, drawXenoTrialsTeamFinisherLinksV238 } from './xeno-trials-team-finisher-v238.js';
 import { getXenoTrialsPlayerKeysV234, validateXenoTrialsBindingsV234 } from './xeno-trials-bindings-v234.js';
 import { validateXenoTrialsPadBindingsV235 } from './xeno-trials-pad-bindings-v235.js';
-import { createXenoTrialsAdvancedTrainingObserverV254 as createXenoTrialsAdvancedTrainingObserverV234 } from './xeno-trials-crossup-defense-training-v254.js';
+import { createXenoTrialsAdvancedTrainingObserverV255 as createXenoTrialsAdvancedTrainingObserverV234 } from './xeno-trials-defense-read-training-v255.js';
 import { getXenoTrialsClashViewV233 } from './xeno-trials-clash-v233.js';
 import { drawXenoTrialsClashV233, getXenoTrialsTouchZonesV233 } from './xeno-trials-exhibition-presentation-v233.js';
 import { createXenoTrialsLocalInputV232 } from './xeno-trials-local-input-v232.js';
@@ -73,6 +74,7 @@ import { drawXenoTrialsHordeBreachV251 } from './xeno-trials-horde-breach-v251.j
 import { drawXenoTrialsHordeRelayV252, getXenoTrialsHordeRelayV252 } from './xeno-trials-horde-relay-v252.js';
 import { drawXenoTrialsHordePurgeV253, getXenoTrialsHordePurgeV253 } from './xeno-trials-horde-purge-v253.js';
 import { drawXenoTrialsHordeFormationV254 } from './xeno-trials-horde-formation-v254.js';
+import { drawXenoTrialsHordeAirflowV255 } from './xeno-trials-horde-airflow-v255.js';
 import { readXenoTrialsOrsayV254, drawXenoTrialsOrsayRearV254, drawXenoTrialsOrsayFrontV254 } from './xeno-trials-orsay-v254.js';
 import { getXenoTrialsStageAssetsV180, getXenoTrialsStageDepthViewV180 } from './xeno-trials-stage-depth-v180.js';
 import { getXenoTrialsStageSceneV190, getXenoTrialsStageAssetsV190 } from './xeno-trials-stage-scenes-v190.js';
@@ -183,7 +185,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
   if (options.advancedTrainingV234 && (replayPlayerV232 || coopV234 || options.practiceV207 || restored))
     throw new Error('Atelier incompatible avec cette session.');
   const advancedTrainingV234 = options.advancedTrainingV234
-    ? createXenoTrialsAdvancedTrainingObserverV234(options.advancedTrainingV234, match, { coach: options.advancedCoachV234 !== false, isCurrentOwner: () => options.canUseModelTrainingV240?.() !== false }) : null;
+    ? createXenoTrialsAdvancedTrainingObserverV234(options.advancedTrainingV234, match, { language: currentLanguageV185(), coach: options.advancedCoachV234 !== false, isCurrentOwner: () => options.canUseModelTrainingV240?.() !== false }) : null;
   if (options.advancedTrainingV234 && !advancedTrainingV234) throw new Error('Atelier indisponible.');
   let bindingsOverrideV234;
   const readBindingsV234 = () => bindingsOverrideV234 !== undefined ? bindingsOverrideV234
@@ -268,7 +270,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
   const gamepad = createXenoTrialsGamepadV186({ getPadBindingsV235: readPadBindingsV235 });
   const sound = createXenoTrialsAudioV189({ audioDirector: options.audioDirector,
     AudioContextCtor: options.AudioContextCtor || host?.AudioContext || host?.webkitAudioContext,
-    getSettings: options.getAudioSettings, initialSnapshot: match });
+    getSettings: options.getAudioSettings, initialSnapshot: match, tacticalMix: options.tacticalMixV255 === true });
   sound.setEnabled(options.audioEnabled !== false);
   const readGamepads = options.getGamepads || host?.navigator?.getGamepads?.bind(host.navigator);
   let gamepadInput = {}, gamepadView = null, gamepadRaf = null, lastCheckpointTick = match.tick;
@@ -555,7 +557,8 @@ export function createXenoTrialsRuntimeV96(options = {}) {
   }
   function notify(force = false) {
     const player = match.fighters[0], presentationBlocks = presentationView().blocksSimulation;
-    sound.observeState(match, { active: loaded && running && !stopped && !isPaused() && !presentationBlocks, focused: windowAvailable() });
+    sound.observeState(match, { active: loaded && running && !stopped && !isPaused() && !presentationBlocks,
+      focused: windowAvailable(), camera: cameraView, stageId: stage.id, reducedMotion: reduceMotion() });
     const groundBreakState = getXenoTrialsGroundBreakViewV213(match)?.state ?? null;
     const groundRecoveryHint = getXenoTrialsGroundRecoveryHintV218(match, player);
     const definition = getXenoTrialsFighterV96(player.id);
@@ -1130,6 +1133,9 @@ export function createXenoTrialsRuntimeV96(options = {}) {
       context.fillStyle = projectile.style === 'acid' ? '#c1f078' : '#a7dafa';
       context.beginPath(); context.ellipse(projectile.x, 450 - projectile.y, projectile.signatureIdV147 ? 7 : 13, 7, 0, 0, Math.PI * 2); context.fill();
     }
+    if (!presentationView().blocksSimulation && !exitV157)
+      drawXenoTrialsImpactFxV255(context, match, { floor: XENO_TRIALS_ARENA_V96.floor,
+        zoom: cameraView.zoom, reducedMotion: reduceMotion() });
     drawXenoTrialsOperationV188(context, match, XENO_TRIALS_ARENA_V96, { plane: 'front' });
     drawXenoTrialsStageHazardsV188(context, match, XENO_TRIALS_ARENA_V96, { plane: 'front', reducedMotion: reduceMotion() });
     if (labV236?.diagnostics) drawXenoTrialsLabDiagnosticsV237(context, getXenoTrialsLabDiagnosticsV237(match), { floor: XENO_TRIALS_ARENA_V96.floor });
@@ -1147,6 +1153,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
       const purge = getXenoTrialsHordePurgeV253(match);
       if (purge) drawXenoTrialsHordePurgeV253(context, purge, cameraView, currentLanguageV185(), reduceMotion());
       drawXenoTrialsHordeFormationV254(context, match, cameraView, currentLanguageV185());
+      drawXenoTrialsHordeAirflowV255(context, match, cameraView, currentLanguageV185(), reduceMotion());
     }
     if (hordeProtocol && options.htmlHud !== true) {
       const player = match.fighters[0], def = getXenoTrialsFighterV96(player.id), horde = match.hordeV180;
@@ -1766,6 +1773,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     getLabSpeedV236() { return labV236?.speed ?? null; }, setLabSpeedV236, stepLabFrameV236,
     unlockAudio(event) { return !stopped ? sound.unlock(event) : Promise.resolve(false); },
     setAudioEnabled(value) { if (!stopped) { sound.setEnabled(value); notify(true); } },
+    setTacticalMixV255(value) { if (!stopped && sound.setTacticalMix(value)) notify(true); },
     exit() { if (exited || stopped) return; exited = true; stop(); options.onExit?.(); },
     setInput(action, pressed) {
       if (replayPlayerV232 || !ACTIONS.has(action)) return;

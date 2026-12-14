@@ -5,6 +5,7 @@ import { getXenoTrialsHordeGateCueV213, getXenoTrialsHordeMinigameV213 } from '.
 import { getXenoTrialsHordeRelayV252, getXenoTrialsHordeRelayLabelV252 } from './xeno-trials-horde-relay-v252.js';
 import { getXenoTrialsHordePurgeV253, getXenoTrialsPurgeNoticeV253 } from './xeno-trials-horde-purge-v253.js';
 import { getXenoTrialsHordeFormationV254, getXenoTrialsHordeFormationLabelV254 } from './xeno-trials-horde-formation-v254.js';
+import { getXenoTrialsHordeAirflowV255, getXenoTrialsHordeAirflowLabelV255 } from './xeno-trials-horde-airflow-v255.js';
 import { currentLanguageV185 } from './i18n-v185.js';
 
 /** Read-only terminal views. Counters come from the horde snapshot, never from
@@ -21,6 +22,9 @@ export function getXenoTrialsHordeBriefingV180(activity) {
   const formation = currentLanguageV185() === 'en'
     ? 'Before the final wave, defeat the marked leader first to briefly stun the rest of the detachment.'
     : 'Avant la vague finale, éliminez le meneur marqué en premier pour étourdir brièvement le reste du détachement.';
+  const airflow = currentLanguageV185() === 'en'
+    ? 'After the last reinforcement, high guard pushes nearby troops away. Low guard draws them in. The airflow is stronger on the marked side.'
+    : 'Après le dernier renfort, la garde haute repousse les troupes proches et la garde basse les attire. Le souffle est plus fort du côté indiqué.';
   const relay = currentLanguageV185() === 'en'
     ? 'Guard on a lit pad as the next wave enters to refill stamina and reset your special cooldown.'
     : 'Maintenez la garde sur une dalle allumée à l’arrivée de la vague suivante pour récupérer toute votre endurance et réarmer votre spéciale.';
@@ -32,7 +36,7 @@ export function getXenoTrialsHordeBriefingV180(activity) {
     populationLabel: total ? `${total} CONTACTS` : 'RENFORTS MULTIPLES',
     healthLabel: minimum && maximum ? `${minimum}–${maximum} PV` : 'FAIBLE RÉSISTANCE',
     pressureLabel: simultaneous ? `${simultaneous} CONTACTS SIMULTANÉS MAX.` : 'ATTAQUES SIMULTANÉES',
-    orders: minigame ? `${minigame.orders} · ${formation} · ${relay} · ${purge}`
+    orders: minigame ? `${minigame.orders} · ${formation} · ${airflow} · ${relay} · ${purge}`
       : 'Éliminez tous les contacts de chaque vague. Les renforts entrent pendant le combat ; gardez une voie de repli et surveillez vos deux flancs.' });
 }
 
@@ -62,6 +66,8 @@ export function getXenoTrialsHordeViewV180(snapshot) {
     ? ` · ${getXenoTrialsHordeRelayLabelV252(relay, currentLanguageV185())}` : '';
   const formation = getXenoTrialsHordeFormationV254(snapshot);
   const formationCue = formation ? ` · ${getXenoTrialsHordeFormationLabelV254(formation, currentLanguageV185())}` : '';
+  const airflow = getXenoTrialsHordeAirflowV255(snapshot);
+  const airCue = airflow ? ` · ${getXenoTrialsHordeAirflowLabelV255(airflow, currentLanguageV185())}` : '';
   const purge = getXenoTrialsHordePurgeV253(snapshot);
   const purgeCue = purge ? ` · ${getXenoTrialsPurgeNoticeV253(purge, currentLanguageV185())}` : '';
   return Object.freeze({ wave, waveCount, alive, remaining, kills, total, boss, bossPhase, reinforcement,
@@ -70,6 +76,6 @@ export function getXenoTrialsHordeViewV180(snapshot) {
     waveLabel: `VAGUE ${wave} / ${waveCount}`,
     // Live-region ownership stays at phase/wave granularity. Rapid kills and
     // arrivals update ordinary text, without flooding a screen reader.
-    announcement: `${phase}. Vague ${waveNumber} sur ${waveCount}.${gate ? ` ${gate}.` : ''}${bossPhase ? ` ${bossPhase}.` : ''}${formationCue}${relayCue}${purgeCue}`,
+    announcement: `${phase}. Vague ${waveNumber} sur ${waveCount}.${gate ? ` ${gate}.` : ''}${bossPhase ? ` ${bossPhase}.` : ''}${formationCue}${airCue}${relayCue}${purgeCue}`,
     status: `${phase} · Vague ${wave}/${waveCount} · ${alive} contacts actifs · ${remaining} renforts · ${kills}/${total} neutralisés` });
 }

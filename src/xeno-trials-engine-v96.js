@@ -2,6 +2,7 @@ import { XENO_TRIALS_GRAPPLE_V153, hasXenoTrialsGrappleV153, isXenoTrialsGrapple
   readXenoTrialsGroundReleaseCommandV218 } from './xeno-trials-grapple-v153.js';
 import { getXenoTrialsGroundGrabV212, XENO_TRIALS_GROUND_GRAB_KIND_V212 } from './xeno-trials-grapple-v212.js';
 import { beginXenoTrialsGroundBreakV213 } from './xeno-trials-grapple-v213.js';
+import { describeXenoTrialsImpactV255, rememberXenoTrialsImpactV255, copyXenoTrialsImpactsV255 } from './xeno-trials-impact-v255.js';
 import { depositXenoTrialsAcidV152, stepXenoTrialsAcidV152, clearXenoTrialsAcidV152 } from './xeno-trials-acid-pools-v152.js';
 import { getXenoTrialsCasteV151, collectXenoTrialsDeathBurstsV151 } from './xeno-trials-castes-v151.js';
 import { getXenoTrialsSuperV148, getXenoTrialsSuperMeterV148, getXenoTrialsSuperReadinessV148, awardXenoTrialsContactMeterV148 } from './xeno-trials-supers-v148.js';
@@ -16,7 +17,7 @@ import { synthConeHitsV110 } from './synth-combat-v110.js';
 import { XENO_TRIALS_ARENA_V105, getXenoTrialsBodyBoundsV105, getXenoTrialsBodyGapV105,
   resolveXenoTrialsBodiesV105 } from './xeno-trials-geometry-v105.js';
 import { createXenoTrialsBrainV119, stepXenoTrialsBrainV119 } from './xeno-trials-ai-v119.js';
-import { chooseXenoTrialsTacticsV254 } from './xeno-trials-ai-v254.js';
+import { chooseXenoTrialsTacticsV255 } from './xeno-trials-ai-v255.js';
 import { normalizeXenoTrialsRulesV119 } from './xeno-trials-modes-v119.js';
 import { XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V231 } from './xeno-trials-character-routes-v231.js';
 import { XENO_TRIALS_HORDE_LIMITS_V180 as HORDE_LIMITS, getXenoTrialsHordeProtocolV180,
@@ -380,7 +381,7 @@ function aiInput(pair, dt, match = pair, canEngage = true) {
   const prior = pair.ai?.observation;
   const controls = stepXenoTrialsBrainV119(pair, dt, XENO_TRIALS_ATTACKS_V96, () => rng(match));
   if (!canEngage) return controls;
-  const tactics = chooseXenoTrialsTacticsV254(match, pair.fighters[1], pair.fighters[0], pair.ai,
+  const tactics = chooseXenoTrialsTacticsV255(match, pair.fighters[1], pair.fighters[0], pair.ai,
     XENO_TRIALS_ATTACKS_V96, controls, dt, pair.ai.decisions !== before, prior);
   return tactics === controls ? controls : input(tactics);
 }
@@ -728,6 +729,7 @@ function applyImpact(match, impact) {
     to.contactReadyTickV180 = match.tick + HORDE_LIMITS.playerContactCooldownTicks;
   }
   if (to.hp <= 0) return; // Resolved overkill cannot count as another hit or earn meter.
+  const contactV255 = describeXenoTrialsImpactV255(match, impact);
   const parry = resolveXenoTrialsParryV208(match, impact);
   if (parry) {
     if (from.assistV232) {
@@ -735,6 +737,7 @@ function applyImpact(match, impact) {
       event(match, 'parry-v208', { ...parry, attackerInstanceV232: from.instanceIdV232,
         attackerAssistInstanceV232: from.assistV232.instanceId, targetInstanceV232: to.instanceIdV232 });
     } else event(match, 'parry-v208', parry);
+    rememberXenoTrialsImpactV255(match.events.at(-1), contactV255);
     return;
   }
   const frontal = to.facing === -direction;
@@ -784,6 +787,7 @@ function applyImpact(match, impact) {
     ...(match.tagV232 ? { targetInstanceV232: to.instanceIdV232, attackerInstanceV232: from.instanceIdV232,
       ...(from.assistV232 ? { attackerAssistInstanceV232: from.assistV232.instanceId } : {}),
       ...(to.assistV232 ? { targetAssistInstanceV232: to.assistV232.instanceId } : {}) } : {}) });
+  rememberXenoTrialsImpactV255(match.events.at(-1), contactV255);
   if (match.tagV232 && damage > 0) notifyXenoTrialsTagImpactV232(match, to, exhibitionNativeV232(match));
   if (floorRecoveryV212) startXenoTrialsGroundRecoveryV211(match, to);
 }
@@ -882,7 +886,8 @@ function stepHordeProjectilesV180(match, dt, impacts) {
       if (contact !== null && contact <= ground && (!first || contact < first.fraction)) first = { target, fraction: contact };
     }
     if (travel > 0 && first) {
-      impacts.push({ from: owner, to: first.target, spec: projectile.spec, power: projectile.power, direction: projectile.direction });
+      impacts.push({ from: owner, to: first.target, spec: projectile.spec, power: projectile.power, direction: projectile.direction,
+        projectileV255: { style: projectile.style, y: previous.y + (projectile.y - previous.y) * first.fraction } });
       projectile.life = 0;
       if (projectile.style === 'ground-wave') for (const other of match.projectiles)
         if (other.groupIdV147 === projectile.groupIdV147) other.life = 0;
@@ -1181,7 +1186,8 @@ function fixedStep(match, playerControls, opponentControls, dt) {
     // Signature trajectories cannot continue below the collision floor.
     const groundContact = projectile.y < 0 && previous.y >= 0 ? previous.y / (previous.y - projectile.y) : Infinity;
     if (travel > 0 && contact !== null && contact <= groundContact) {
-      impacts.push({ from: owner, to: target, spec: projectile.spec, power: projectile.power, direction: projectile.direction }); projectile.life = 0;
+      impacts.push({ from: owner, to: target, spec: projectile.spec, power: projectile.power, direction: projectile.direction,
+        projectileV255: { style: projectile.style, y: previous.y + (projectile.y - previous.y) * contact } }); projectile.life = 0;
       if (projectile.style === 'ground-wave') for (const other of match.projectiles)
         if (other.groupIdV147 === projectile.groupIdV147) other.life = 0;
     }
@@ -1260,7 +1266,9 @@ export function stepXenoTrialsMatchV96(match, dt, playerInput = {}, opponentInpu
 }
 export function getXenoTrialsSnapshotV96(match) {
   if (!match) return null;
-  return JSON.parse(JSON.stringify(match));
+  const snapshot = JSON.parse(JSON.stringify(match));
+  copyXenoTrialsImpactsV255(match.events, snapshot.events);
+  return snapshot;
 }
 
 /** Resume only a coherent, bounded nonterminal horde snapshot. Returning a

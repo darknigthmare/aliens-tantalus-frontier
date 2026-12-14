@@ -1,3 +1,4 @@
+import { getXenoTrialsHordeAirflowV255 } from './xeno-trials-horde-airflow-v255.js';
 import { getXenoTrialsFighterV96 } from './xeno-trials-data-v96.js';
 import { getXenoTrialsHordeMinigameV213 } from './xeno-trials-horde-minigames-v213.js';
 
@@ -16,6 +17,8 @@ export function getXenoTrialsHordeRelayV252(match) {
   const remaining = horde.nextWaveTick - match.tick;
   const incoming = horde.phase === 'intermission';
   const preview = horde.phase === 'active' && horde.remaining === 0 && horde.alive <= 2;
+  // The airflow prompt takes priority over a preview, never over an open pad.
+  if (preview && getXenoTrialsHordeAirflowV255(match)) return null;
   if (horde.wave < horde.waveCount && (incoming || preview)) {
     const pad = pads.find(x => Math.abs(x - player.x) <= halfWidth) ?? null;
     // fighterStep records the held input after pause/release gating. At

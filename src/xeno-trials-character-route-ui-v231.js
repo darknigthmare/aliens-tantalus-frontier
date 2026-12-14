@@ -1,6 +1,6 @@
-import { XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V254 as branch,
-  XENO_TRIALS_CHARACTER_ROUTES_V254 as XENO_TRIALS_CHARACTER_ROUTES_V236,
-  resolveXenoTrialsCharacterRouteChapterV254 as resolveXenoTrialsCharacterRouteChapterV236 } from './xeno-trials-character-routes-v254.js';
+import { XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V255 as branch,
+  XENO_TRIALS_CHARACTER_ROUTES_V255 as XENO_TRIALS_CHARACTER_ROUTES_V236,
+  resolveXenoTrialsCharacterRouteChapterV255 as resolveXenoTrialsCharacterRouteChapterV236 } from './xeno-trials-character-routes-v255.js';
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g, character =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
@@ -45,14 +45,15 @@ export function renderXenoTrialsCharacterRouteStoryV231(view, language = 'fr', i
   const text = key => escape(routeTextV231(view, key, language));
   const route = XENO_TRIALS_CHARACTER_ROUTES_V236.find(entry => entry.id === view.id);
   const specimen = escape(route ? routeTextV231(route, 'label', language).split(' · ')[0] : english ? 'Specimen' : 'Spécimen');
+  const feminine = ['specimen-six', 'eloise', 'pathogen-queen', 'engineer-woman'].includes(view.id);
   const logs = view.chapters.filter(chapter => chapter.cleared).map(chapter =>
     `<li><strong>${escape(routeTextV231(chapter, 'act', language))}</strong><p>${escape(routeTextV231(chapter, 'event', language))}</p></li>`).join('');
   return `<div class="xt-briefing-identity" data-xt-route-story="${view.id}">
     <p class="eyebrow">MIRE / ${english ? 'SPECIMEN ROUTE' : 'PARCOURS DU SPÉCIMEN'}</p>
     <h2>${text('label')}</h2>${image}
     <p>${view.completed ? english ? `Permanent MIRE authorization. ${specimen} is available in the roster.` : `Autorisation permanente MIRE. ${specimen} est disponible dans le registre.`
-      : view.startsUnlocked ? english ? `${specimen} is already authorized. Validate this dossier while retaining its existing roster access.` : `${specimen} est déjà autorisé. Validez ce dossier en conservant son accès au registre.`
-        : english ? `${specimen} is assigned to these trials on loan. Complete the route to retain its authorization.` : `${specimen} est prêt${['specimen-six', 'eloise', 'pathogen-queen'].includes(view.id) ? 'ée' : 'é'} pour ces épreuves. Terminez le parcours pour conserver son autorisation.`}</p>
+      : view.startsUnlocked ? english ? `${specimen} is already authorized. Validate this dossier while retaining its existing roster access.` : `${specimen} est déjà autorisé${feminine ? 'e' : ''}. Validez ce dossier en conservant son accès au registre.`
+        : english ? `${specimen} is assigned to these trials on loan. Complete the route to retain its authorization.` : `${specimen} est prêté${feminine ? 'e' : ''} pour ces épreuves. Terminez le parcours pour conserver son autorisation.`}</p>
     <strong>${view.clearedCount} / ${view.chapters.length} ${english ? 'READINGS VALIDATED' : 'RELEVÉS VALIDÉS'}</strong>
   </div><div class="xt-briefing-orders">
     <h3>${view.completed ? english ? 'Epilogue' : 'Épilogue' : english ? 'Prologue' : 'Prologue'}</h3>

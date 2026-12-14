@@ -5,6 +5,7 @@ import { getArbiterHordeProtocolV191 } from './xeno-arbiter-protocols-v191.js';
 import { XENO_TRIALS_HORDE_MINIGAMES_V213, getXenoTrialsHordeMinigameV213 } from './xeno-trials-horde-minigames-v213.js';
 import { resolveXenoTrialsHordeRelayV252 } from './xeno-trials-horde-relay-v252.js';
 import { resolveXenoTrialsHordePurgeV253 } from './xeno-trials-horde-purge-v253.js';
+import { advanceXenoTrialsHordeAirflowV255 } from './xeno-trials-horde-airflow-v255.js';
 import { resolveXenoTrialsHordeFormationV254 } from './xeno-trials-horde-formation-v254.js';
 
 /** Original simulation tuning, not canonical biology or animation evidence.
@@ -121,5 +122,6 @@ export function advanceXenoTrialsHordeDirectorV180(match, spawn, notify = () => 
       notify('horde-boss-incoming-v186', { ...protocol.bossFinaleV186, arrivalTick: state.nextWaveTick });
   }
   if (state.wave === state.waveCount) resolveXenoTrialsHordePurgeV253(match, notify);
+  if (state.remaining === 0 && wave.ingressV213) advanceXenoTrialsHordeAirflowV255(match, notify);
   return false;
 }
