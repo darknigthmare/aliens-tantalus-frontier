@@ -702,7 +702,18 @@ PASS24_PNGS = {
         "sizeBytes": 2222796
     }
 }
-NEW_PNGS = {**PASS24_PNGS, **PASS23_PNGS, **PASS21_PNGS, **ARCHIVE_PNGS, **VOYAGE_PNGS, **GESTURE_PNGS, **MACHINE_PNGS, **ESCORT_PNGS, **DIALOGUE_PNGS, **PASSAGE_PNGS, **NEW_FLOORS, **BACKDROP_PNGS, **WALK_PNGS, **COMPLETION_PNGS, **STATE_PNGS, **CONTINUATION_PNGS, **INTERIOR_PNGS, **INDUSTRIAL_PNGS}
+PUBLISHED_0_10_21_ROWS_SHA256 = 'a893c4a8a2cbbec215d240a26cfbcfc29b160a877b85dc8c75ec14fc5054eac8'
+PASS26_PNGS = {
+    "decor/excavator-lower": {
+        "sha256": "166ef3a5297c370efdbc2a953685551842ac9632edafcdff8a8aeed013a27765",
+        "sizeBytes": 2203495
+    },
+    "decor/excavator-curl": {
+        "sha256": "01c117fe808b1be91f0d64bc532c19bbad2f89f50cfe5cd12259f2866144b6ad",
+        "sizeBytes": 2294535
+    }
+}
+NEW_PNGS = {**PASS26_PNGS, **PASS24_PNGS, **PASS23_PNGS, **PASS21_PNGS, **ARCHIVE_PNGS, **VOYAGE_PNGS, **GESTURE_PNGS, **MACHINE_PNGS, **ESCORT_PNGS, **DIALOGUE_PNGS, **PASSAGE_PNGS, **NEW_FLOORS, **BACKDROP_PNGS, **WALK_PNGS, **COMPLETION_PNGS, **STATE_PNGS, **CONTINUATION_PNGS, **INTERIOR_PNGS, **INDUSTRIAL_PNGS}
 PUBLISHED_0_10_4_ROWS_SHA256 = '2335f0c8d687753d567479510b5208180b1f1724aa22070a3649a825b7d66f43'
 PREVIOUS_ASSET_ROWS_SHA256 = 'b7458b3d7667db1e2acd819ca18a83267e637ab3351b31b4e3818a3bcd86be34'
 
@@ -723,8 +734,8 @@ def verify(repo):
     entries = {f'{category}/{ident}': entry for category, group in pack['assets'].items() for ident, entry in group.items()}
     rows = manifest['assets']
     require(pack['version'] == 1, 'Unexpected coordinate contract')
-    require(len(rows) == len(entries) == len(actual) == 274, 'Expected 274 individual PNG assets')
-    require(pack['spriteCount'] == manifest['counts']['pngFiles'] == 274, 'Declared PNG counts differ')
+    require(len(rows) == len(entries) == len(actual) == 276, 'Expected 276 individual PNG assets')
+    require(pack['spriteCount'] == manifest['counts']['pngFiles'] == 276, 'Declared PNG counts differ')
     require(len({r['id'] for r in rows}) == len(rows), 'Duplicate asset identifiers')
     require({r['metadata']['src'] for r in rows} == set(actual), 'PNG inventory is not exact')
     require(manifest['canonicalOneToOneCertified'] is False, 'Unsupported canon certification')
@@ -737,7 +748,12 @@ def verify(repo):
     require(sum(row['sizeBytes'] for row in historical) == HISTORICAL_BYTES, 'Historical PNG byte total changed')
     require(sha256(records).hexdigest() == HISTORICAL_DIGEST, 'Historical PNG hashes or identifiers changed')
     require(manifest['historicalIntegrity']['sha256'] == HISTORICAL_DIGEST, 'Historical digest declaration differs')
-    published_0_10_20_rows = [row for row in rows if row['id'] not in PASS24_PNGS]
+    published_0_10_21_rows = rows[:274]
+    require([row['id'] for row in rows[274:]] == list(PASS26_PNGS), 'Appended excavator poses differ')
+    published_0_10_21_bytes = json.dumps(published_0_10_21_rows, ensure_ascii=False, separators=(',', ':')).encode()
+    require(sha256(published_0_10_21_bytes).hexdigest() == PUBLISHED_0_10_21_ROWS_SHA256, 'Published 0.10.21 asset metadata changed')
+    require(manifest['priorEdition0_10_21Integrity']['completeAssetRowsSha256'] == PUBLISHED_0_10_21_ROWS_SHA256, '0.10.21 preservation pin differs')
+    published_0_10_20_rows = [row for row in published_0_10_21_rows if row['id'] not in PASS24_PNGS]
     require(len(published_0_10_20_rows) == 272, 'Published 0.10.20 inventory changed')
     published_0_10_20_bytes = json.dumps(published_0_10_20_rows, ensure_ascii=False, separators=(',', ':')).encode()
     require(sha256(published_0_10_20_bytes).hexdigest() == PUBLISHED_0_10_20_ROWS_SHA256, 'Published 0.10.20 asset metadata changed')
@@ -903,9 +919,25 @@ def verify(repo):
         elif key in NEW_PNGS:
             require(provenance.get('kind') == 'imagegen-new-source' and provenance.get('generator') == 'image_gen',
                     f'{key}: new generation must not be classified as recovered artwork')
-            require(source_path == row['path'] and provenance.get('generatedOn') == ('2026-12-14' if key in PASS24_PNGS or key in PASS23_PNGS or key in PASS21_PNGS or key in ARCHIVE_PNGS or key in VOYAGE_PNGS or key in GESTURE_PNGS or key in MACHINE_PNGS or key in ESCORT_PNGS or key in DIALOGUE_PNGS else '2026-12-13' if key in PASSAGE_PNGS or key in LAST_PANORAMA_PNGS or key in NEW_FLOORS else '2026-12-12' if key in INDUSTRIAL_PNGS or key in BACKDROP_PNGS else '2026-12-10' if key in INTERIOR_PNGS else '2026-11-26'),
+            require(source_path == row['path'] and provenance.get('generatedOn') == ('2026-12-15' if key in PASS26_PNGS else
+                    '2026-12-14' if key in PASS24_PNGS or key in PASS23_PNGS or key in PASS21_PNGS or key in ARCHIVE_PNGS or key in VOYAGE_PNGS or key in GESTURE_PNGS or key in MACHINE_PNGS or key in ESCORT_PNGS or key in DIALOGUE_PNGS else '2026-12-13' if key in PASSAGE_PNGS or key in LAST_PANORAMA_PNGS or key in NEW_FLOORS else '2026-12-12' if key in INDUSTRIAL_PNGS or key in BACKDROP_PNGS else '2026-12-10' if key in INTERIOR_PNGS else '2026-11-26'),
                     f'{key}: new source provenance differs')
-            if key in PASS24_PNGS:
+            if key in PASS26_PNGS:
+                base_pose = entries['decor/excavator']
+                require(provenance['promptId'] == key and
+                        provenance['promptSource'] == 'docs/mer-des-chagrins-20261126/GENERATION_0_10_22.json' and
+                        provenance['referenceSourcePath'] == 'dlc/sea-of-sorrows-visual/' + base_pose['src'],
+                        f'{key}: wrong excavator source')
+                require(row['runtimeSurfaces'] == ['gallery', 'world-renderer'] and entry['stateSource'] == 'decor/excavator'
+                        and entry['operationId'] == 'o07-02' and entry['sceneScope'] == ['s21'],
+                        f'{key}: excavator escaped the survey')
+                # The bucket moves beyond the track baseline. Match the chassis in
+                # world coordinates, independently of the changing alpha bounds.
+                require(entry['pivot'] == base_pose['pivot'] and entry['trackAnchor'] == [110, 866]
+                        and entry['trackEndAnchor'] == [857, 894] and entry['facing'] == base_pose['facing']
+                        and math.isclose(entry['worldHeight'] / h, base_pose['worldHeight'] / base_pose['crop'][3], rel_tol=1e-10),
+                        f'{key}: excavator track position or scale changed')
+            elif key in PASS24_PNGS:
                 require(provenance['promptId'] == key and
                         provenance['promptSource'] == 'docs/mer-des-chagrins-20261126/GENERATION_0_10_21.json' and
                         (repo / provenance['referenceSourcePath']).is_file(), f'{key}: missing original reference')
@@ -1094,11 +1126,11 @@ def verify(repo):
         require(source_path and (repo / source_path).is_file(), f'{key}: original source file missing')
         require((repo / source_path).read_bytes() == data, f'{key}: original PNG bytes were changed')
 
-    require(len(hashes) == 274, 'Duplicate PNG content assigned to different assets')
-    require(total == manifest['counts']['bytes'] == 530650061, 'Unexpected PNG byte total')
+    require(len(hashes) == 276, 'Duplicate PNG content assigned to different assets')
+    require(total == manifest['counts']['bytes'] == 535148091, 'Unexpected PNG byte total')
     require(manifest['counts']['recoveredOriginalPng'] == 110 and manifest['counts']['preservedNewPng'] == 9 and
-            manifest['counts']['newContinuationPng'] == 155 and manifest['counts']['newThisPassPng'] == 2, 'Recovery and new-generation counts are conflated')
-    require(manifest['counts']['generatedThisPassPng'] == len(PASS24_PNGS) and
+            manifest['counts']['newContinuationPng'] == 157 and manifest['counts']['newThisPassPng'] == 2, 'Recovery and new-generation counts are conflated')
+    require(manifest['counts']['generatedThisPassPng'] == len(PASS26_PNGS) and
             manifest['counts']['reusedProjectPng'] == 0, 'Generated and reused counts differ')
     require(dict(sorted(Counter(key.split('/')[0] for key in entries).items())) == manifest['counts']['categories'], 'Category inventory differs')
     for key in ['characters/decker-ready', 'characters/decker-crouch-ready', 'characters/decker-dodge-ready', 'characters/manning-ready']:
@@ -1208,9 +1240,9 @@ def verify(repo):
             (frame['width'], frame['height']) == (panel['width'], panel['height']), 'Door panel/frame source canvases differ')
     return {'verifiedPngFiles': len(rows), 'verifiedBytes': total, 'uniquePngHashes': len(hashes),
             'historicalPngFilesUnchanged': HISTORICAL_COUNT, 'historicalInventorySha256': HISTORICAL_DIGEST,
-            'previousEditionPngAndMetadataUnchanged': 272, 'previousEditionAssetRowsSha256': PUBLISHED_0_10_20_ROWS_SHA256,
-            'newThisEditionPngFiles': len(PASS24_PNGS), 'reusedThisEdition': 0,
-            'generatedThisEdition': len(PASS24_PNGS), 'newSourcePngFiles': len(NEW_PNGS) - len(PASS21_PROJECT_SOURCES), 'categories': manifest['counts']['categories'], 'browserGameplayCertified': False}
+            'previousEditionPngAndMetadataUnchanged': 274, 'previousEditionAssetRowsSha256': PUBLISHED_0_10_21_ROWS_SHA256,
+            'newThisEditionPngFiles': len(PASS26_PNGS), 'reusedThisEdition': 0,
+            'generatedThisEdition': len(PASS26_PNGS), 'newSourcePngFiles': len(NEW_PNGS) - len(PASS21_PROJECT_SOURCES), 'categories': manifest['counts']['categories'], 'browserGameplayCertified': False}
 
 
 if __name__ == '__main__':

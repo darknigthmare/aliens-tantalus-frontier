@@ -609,7 +609,51 @@
     } finally { c.restore(); }
   }
 
+  // The survey marker is uncovered as the crew works. Read the campaign's
+  // saved work, so stopping, pausing or reloading holds the bucket in place.
+  function excavatorPhase(game) {
+    const target = game.current;
+    if (game.room.id !== 's21' || target?.id !== 'o07-02' || game.state.flags[target.flag]) return 'idle';
+    const duration = game.operation({ ...target, action: 'objective' })?.duration;
+    const seconds = game.rs.work[target.id];
+    if (!(duration > 0) || !finite(seconds)) return 'idle';
+    const progress = seconds / duration;
+    if (progress < 1 / 6 || progress >= 5 / 6) return 'idle';
+    return progress < .5 ? 'lower' : 'curl';
+  }
+
+  function trenchPose(renderer) {
+    if (renderer.reduced) return null;
+    // Request both PNGs on approach. A partial set keeps the parked machine.
+    const lower = asset('decor', 'excavator-lower'), curl = asset('decor', 'excavator-curl');
+    if (![lower, curl].every(png => png?.entry.stateSource === 'decor/excavator' &&
+        png.entry.operationId === 'o07-02' && png.entry.sceneScope?.includes('s21'))) return null;
+    const phase = excavatorPhase(renderer.game);
+    return phase === 'lower' ? lower : phase === 'curl' ? curl : null;
+  }
+
+  function drawTrenchExcavator(renderer, t) {
+    const c = renderer.ctx, base = asset('decor', 'excavator'), pose = trenchPose(renderer);
+    // The camera reserves 40% of the view behind the player. Use the extra
+    // room on wide screens to clear the crew labels above the survey case.
+    const margin = Math.min(245, Math.max(0, (renderer.W - 1100) / 2));
+    const station = renderer.game.room.dressing?.find(a => a.kind === 'survey');
+    c.save();
+    try {
+      if (margin && station?.scale) c.translate(-margin / (renderer.unit * station.scale), 0);
+      if (base && ((pose && paint(c, pose)) || paint(c, base))) return;
+      return fallback('decor', renderer, ['excavator', t]);
+    } finally { c.restore(); }
+  }
+
   R.decor = function (kind, t) {
+    // Exchange the two non-colliding background machines only in the trench.
+    // The survey rig marks the approach (614). The working bucket must be
+    // visible at the survey station (1690), beside the objective (1715).
+    if (this.game.room.id === 's21') {
+      if (kind === 'excavator') kind = 'survey';
+      else if (kind === 'survey') return drawTrenchExcavator(this, t);
+    }
     const png = asset('decor', kind);
     if (!png || !paint(this.ctx, png)) return fallback('decor', this, arguments);
     const c = this.ctx;
@@ -1527,7 +1571,7 @@
     };
   }
   root.SoSPngRenderer = Object.freeze({
-    version: 1, chassisState, machineFor,
+    version: 1, chassisState, machineFor, excavatorPhase,
     // Loading is demand-driven during play. The gallery and QA may explicitly
     // preload every image; gameplay never waits on the network to start.
     preload(categories) {

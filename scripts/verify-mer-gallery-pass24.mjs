@@ -3,11 +3,16 @@ import test from 'node:test';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
+import { readReviewedBytes } from './completion-pass20.mjs';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const root = 'dlc/sea-of-sorrows-visual/';
+// PASS24 checks the exact edition observed in Chromium, including after a
+// successor extends the pack. PASS26 exercises the current gallery separately.
+const {gallery} = JSON.parse(read('docs/mer-des-chagrins-20261126/VALIDATION_0_10_21.json'));
+const published = file => readReviewedBytes(root + file, gallery.files[file]).toString('utf8');
 const context = {};
-vm.runInNewContext(read(root+'src/art-pack.js'), context);
+vm.runInNewContext(published('src/art-pack.js'), context);
 const assets = context.SoSArtPack.assets;
 const families = ['acid','flame','foam','impact','muzzle','spark'].map(
   key => ['-rise','','-fade'].map(suffix=>'effects/'+key+suffix));
@@ -35,7 +40,7 @@ function boot(pack = assets) {
   const d = Object.fromEntries(['count','grid','detail','detail-title','detail-image','detail-meta',
     'detail-download','filters','search','empty','close','states'].map(id=>[id,new Element()]));
   const document = { getElementById:id=>d[id], createElement:()=>new Element(), querySelectorAll:()=>[] };
-  vm.runInNewContext(read(root+'src/gallery.js'),{document, SoSArtPack:{assets:pack}});
+  vm.runInNewContext(published('src/gallery.js'),{document, SoSArtPack:{assets:pack}});
   return d;
 }
 function selected(d, id) {
@@ -108,7 +113,6 @@ test('Un fichier hors du dossier autorisé désactive la comparaison de la famil
 });
 
 test('Les quatre formats Chromium couvrent les 20 états avec les fichiers publiés',()=>{
-  const {gallery} = JSON.parse(read('docs/mer-des-chagrins-20261126/VALIDATION_0_10_21.json'));
   assert.deepEqual(gallery.errors,[]);
   assert.deepEqual(gallery.views.map(v=>[v.width,v.height,v.touch]),
     [[1366,768,false],[390,844,true],[320,568,true],[844,390,true]]);
@@ -118,6 +122,6 @@ test('Les quatre formats Chromium couvrent les 20 états avec les fichiers publi
   }
   assert.equal(new Set(Object.values(gallery.captures)).size,4);
   for (const file of ['src/gallery.js','galerie.html','src/art-pack.js']) {
-    assert.equal(gallery.files[file],createHash('sha256').update(read(root+file)).digest('hex'));
+    assert.equal(gallery.files[file],createHash('sha256').update(published(file)).digest('hex'));
   }
 });

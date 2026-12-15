@@ -16,7 +16,7 @@ const source = 'docs/mer-des-chagrins-20261126/';
 const root = 'dlc/sea-of-sorrows-visual/';
 const doc = name => JSON.parse(read(source + name + '.json'));
 const bible = doc('BIBLE_COMPLETION_20261126');
-const [published, previous, ...history] = bible.editionHistory;
+const [published, previous, ...history] = bible.editionHistory.slice(1);
 const { currentEdition: edition, currentWorkLedger: ledger } = published;
 const receipt = doc('VALIDATION_0_10_20');
 const generated = doc('GENERATION_0_10_20');

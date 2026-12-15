@@ -154,6 +154,7 @@ export function completion() {
 // These play checks overlap with the fixed indicators and have their own
 // denominators. Older reports deliberately leave out the entire block.
 export function playChecks(report) {
+  if (report.galleryCoverage) return [report.galleryCoverage, report.feedbackCoverage, report.rescueCoverage];
   if (report.propCoverage) return [report.propCoverage, report.placementCoverage, report.scrubCoverage];
   if (report.propVisualCoverage) return [report.propVisualCoverage, report.propReferenceCoverage, report.cadenceCoverage];
   if (report.effectsCoverage && report.humanCoverage) return [report.humanCoverage, report.effectsCoverage, report.hudCoverage].filter(Boolean);
@@ -169,14 +170,14 @@ export function dashboard(report) {
   const domains=[...new Set(rows.map(r=>r.domain))];
   const checks = playChecks(report);
   const review = checks.length ? `<section class="review" aria-labelledby="review-title">
-  <h2 id="review-title">${report.propCoverage ? 'Décors du Fleuve et comparateur de tenues' : report.propVisualCoverage ? 'Détail des accessoires et des effets' : 'Contrôles en jeu'}</h2>
+  <h2 id="review-title">${report.galleryCoverage ? 'La Mer des Chagrins · Galerie, chantier et secours' : report.propCoverage ? 'Décors du Fleuve et comparateur de tenues' : report.propVisualCoverage ? 'Détail des accessoires et des effets' : 'Contrôles en jeu'}</h2>
   <div>${checks.map(r=>`<details><summary><span class="small">${esc(r.domain)}</span>
     <b>${esc(r.label)}</b><span class="now">${r.before} → ${r.after} / ${r.total}</span>
     <span class="rate">${pct(r.percent)}</span></summary>
     <p>${esc(r.scope)}</p><p><code>${esc(r.source)}</code></p></details>`).join('')}</div></section>` : '';
   // The historical reports have no series and retain their original markup.
   const historyStyle = report.historySeries ? `
-.trend{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:18px 20px;padding:0;list-style:none}
+.trend{display:grid;grid-template-columns:repeat(${report.historySeries.length},1fr);gap:4px;margin:18px 20px;padding:0;list-style:none}
 .trend li{display:grid;background:#f1f5f3;color:#375955;padding:8px 3px;text-align:center;font-size:13px}
 .trend b{font-size:16px}.trend .last{background:#124843;color:white}.trend small{font-size:12px}
 @media(max-width:650px){.trend{grid-template-columns:repeat(4,1fr);margin:14px;gap:3px}.trend b{font-size:14px}}` : '';

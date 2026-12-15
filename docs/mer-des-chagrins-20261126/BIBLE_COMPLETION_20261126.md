@@ -1,6 +1,6 @@
 # La Mer des Chagrins — bible de complétion des huit domaines
 
-**Édition visuelle 0.10.21 du 14 décembre 2026.** Les deux états du meuble et la fiche audio portent les illustrations des objets MER-PROP à 90 sur 90. [Voir les sept relevés et les contrôles](#edition-01021).
+**Édition visuelle 0.10.22 du 15 décembre 2026.** Le [registre de fouille et de secours](#edition-01022) passe à 537 travaux résolus sur 576. La galerie permet de lire 25 séries et de parcourir leurs 60 images.
 
 **Référence : édition visuelle 0.10.2, PR #58, commit `ff6d538b32f9eb8946f2d296df1b790bf479eef9`.** Ce complément recense les définitions et les images réellement présentes à ce checkpoint, puis détaille le travail restant pour personnages, lieux, armes, props, véhicules, vaisseaux, terrain et planètes. Le roman intégral n’a pas été confronté : le recensement de toutes ses omissions et la fidélité globale 1:1 restent ouverts.
 
@@ -23,6 +23,43 @@ La [version structurée](BIBLE_COMPLETION_20261126.json) conserve les placements
 | Fiches de production | 239 | 29 personnages/variantes, 50 lieux, 7 armes, 119 props, 5 véhicules, 5 vaisseaux, 22 terrains et 2 planètes. |
 
 Le manifeste de référence déclare 117 raccordements de monde et quatre images d’interface. Cela ne signifie pas 117 sprites observés dans chaque parcours : Silas, Muller, Dave et Pritchett ont un portrait mais aucun placement `room.cast` dans les 50 salles. Les mesures de rendu restent celles du reçu qui les a réellement observées.
+
+<a id="edition-01022"></a>
+
+## Édition 0.10.22 du 15 décembre 2026
+
+### Le balisage de la tranchée
+
+En s21, la sonde marque l’entrée de la tranchée. L’excavateur reste près du balisage. Pendant les trois secondes du relevé `o07-02`, le bras descend et le godet se replie. La machine retrouve sa pose de repos avant la fin de l’opération. Une interruption conserve l’avancement du relevé. La reprise retrouve la pose correspondante, y compris après une sauvegarde.
+
+| Phase | Image de l’excavateur | Indication sonore et légende |
+| --- | --- | --- |
+| Mise en marche | `decor/excavator` | Pompe en marche |
+| Descente | `decor/excavator-lower` | Descente du bras |
+| Repli | `decor/excavator-curl` | Repli du godet |
+| Retour | `decor/excavator` | Retour du bras |
+
+Les [deux nouvelles poses](GENERATION_0_10_22.json) reprennent la cabine et la chenille de la machine d’origine. Le pivot commun et les deux axes de roue maintiennent le châssis en place malgré la différence de hauteur du bras. Les dents du godet atteignent le bord inférieur de la pose de descente. En mouvement réduit ou si une des deux images manque, l’excavateur garde sa pose de repos. Les trois autres salles conservent leur décor. La machine reste fixe et le relevé garde ses règles d’origine.
+
+### Deux secouristes identifiés au chapitre 3
+
+L’[extrait de l’édition Heyne](https://www.bic-media.com/books/content/shortened/9783641162610.epub) confirme les rôles de **Markowitz** et **Herschel** pendant l’accident du carottier, repris en s02. Markowitz apporte la trousse et soigne la blessure à la cuisse. Herschel rassure Decker et dégage le vêtement autour de la plaie. Les deux fiches de référence sont résolues pour cette intervention. Le devenir des deux secouristes et leur apparence restent à établir. Le rôle composite du jeu et la médecin du Carlyle restent distincts.
+
+Les [six relevés documentaires](VALIDATION_0_10_22.json#/civilReferences/reviews) séparent l’extrait, le sommaire anglais et la géographie contemporaine. Les trains du chapitre 1 desservent les villes de LV-178. Le trajet de la Commission à l’appartement sur Terre attend encore son passage. Les 47 jours du voyage ne donnent aucune distance. Les deux fiches géographiques restent partielles, tout comme la comparaison détaillée de la capture en s37.
+
+### Bilan des vérifications
+
+| Périmètre | Avant | Après |
+| --- | ---: | ---: |
+| Travaux MER-VEH | 6/8 | 7/8 |
+| Travaux MER-PERS | 62/74 | 64/74 |
+| Séries avec lecture animée dans la galerie | 0/25 | 25/25 |
+| Signaux sonores avec légende pendant le relevé | 0/4 | 4/4 |
+| PNG distincts | 274 | 276 |
+
+Le [registre](BIBLE_COMPLETION_20261126.json) compte **537 travaux résolus sur 576 (93,23 %)**, **12 partiels** et **27 ouverts**. Les deux soignants et le geste de fouille apportent les trois résolutions. Les commandes de la galerie et les retours sonores font l’objet de mesures séparées.
+
+Le [reçu de validation](VALIDATION_0_10_22.json) consigne 20 parcours de fouille sous Chromium, couvrant deux modes de présentation, deux orientations et cinq formats, avec un essai distinct de pause et de reprise. La galerie a joué les 25 séries sur quatre formats. Les deux parcours continus du moteur ont franchi 50 salles et 33 objectifs chacun. Une traversée intégrale sous navigateur et la comparaison du roman entier restent à faire.
 
 <a id="edition-01021"></a>
 

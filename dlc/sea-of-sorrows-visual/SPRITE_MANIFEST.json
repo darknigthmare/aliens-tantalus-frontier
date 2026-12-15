@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "title": "La Mer des Chagrins — édition visuelle 0.10.21, réserves et variante audio",
-  "date": "2026-12-14",
+  "title": "La Mer des Chagrins — édition visuelle 0.10.22, fouilles et galerie animée",
+  "date": "2026-12-15",
   "scope": "Presentation metadata for the immutable Sea of Sorrows 0.10.0 simulation",
   "counts": {
-    "pngFiles": 274,
+    "pngFiles": 276,
     "recoveredOriginalPng": 110,
     "preservedNewPng": 9,
-    "bytes": 530650061,
+    "bytes": 535148091,
     "categories": {
       "characters": 63,
       "corpses": 3,
       "creatures": 6,
-      "decor": 74,
+      "decor": 76,
       "devices": 6,
       "doors": 5,
       "effects": 18,
@@ -27,7 +27,7 @@
       "weapons": 4,
       "backdrop": 22
     },
-    "newContinuationPng": 155,
+    "newContinuationPng": 157,
     "newThisPassPng": 2,
     "reusedProjectPng": 0,
     "generatedThisPassPng": 2
@@ -56,10 +56,10 @@
     "obstacleKinds": 6,
     "baseCampaignRooms": 50,
     "baseCampaignObstaclePlacements": 120,
-    "runtimeWorldMappings": 246,
+    "runtimeWorldMappings": 248,
     "interfaceOnlyAssets": 28,
-    "galleryAssets": 274,
-    "decorSprites": 74,
+    "galleryAssets": 276,
+    "decorSprites": 76,
     "terrainKindsWithPngSurface": 22,
     "planetSprites": 2,
     "backdropKinds": 22,
@@ -75,9 +75,9 @@
   "imageBytesModified": false,
   "sourceCodeReconstructed": true,
   "validation": {
-    "version": "0.10.21",
-    "stage": "scoped-stock-map-and-effect-review",
-    "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_21.json",
+    "version": "0.10.22",
+    "stage": "scoped-excavator-gallery-and-feedback",
+    "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_22.json",
     "canonicalOneToOneCertified": false,
     "fullNovelCompared": false
   },
@@ -93,7 +93,8 @@
     "The s39 viewport depicts LV-178. The travel log shows Earth after the crossing to Chicago. Both views are interpretations.",
     "Stocked lockers depict generic packages. The mine cage, medical props and orbital globe retain the scoped limitations documented in edition 0.10.4.",
     "Support-hand anatomy, grip occlusion and continuous timing across poses still require dedicated art refinement.",
-    "274 PNGs (246 world mappings, 28 interface illustrations). Complete creature animation, a manual campaign and a full comparison with the novel remain open."
+    "276 PNGs (248 world mappings, 28 interface illustrations). Complete creature animation, a manual campaign and a full comparison with the novel remain open.",
+    "Two excavator poses accompany one survey in s21. No driving simulation or general mechanical cycle. The lowered bucket touches the bottom edge of its source image."
   ],
   "assets": [
     {
@@ -21310,6 +21311,204 @@
         "gallery",
         "map"
       ]
+    },
+    {
+      "id": "decor/excavator-lower",
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/excavator-lower.png",
+      "sizeBytes": 2203495,
+      "sha256": "166ef3a5297c370efdbc2a953685551842ac9632edafcdff8a8aeed013a27765",
+      "gitBlobSha": "0bdd796456ea1121b7ab9d97f9c23e64cd801e16",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        9,
+        1522,
+        1024
+      ],
+      "visibleBoundsAlpha8": [
+        16,
+        266,
+        1491,
+        1024
+      ],
+      "transparentPixelCount": 773554,
+      "visiblePixelCountAlpha8": 747373,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/decor/excavator-lower.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          14,
+          264,
+          1479,
+          760
+        ],
+        "pivot": [
+          762,
+          1006
+        ],
+        "worldHeight": 174.451097804,
+        "facing": "none",
+        "label": "Excavateur · descente du bras",
+        "sceneScope": [
+          "s21"
+        ],
+        "stateSource": "decor/excavator",
+        "operationId": "o07-02",
+        "trackAnchor": [
+          110,
+          866
+        ],
+        "trackEndAnchor": [
+          857,
+          894
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels within the source canvas. PNG bytes unchanged.",
+        "pivotMethod": "Pivot de la pose au repos conservé. L’échelle repose sur les deux axes de roue de la chenille avant.",
+        "manualSourcePixelAnchors": {
+          "pivot": [
+            762,
+            1006
+          ],
+          "trackAnchor": [
+            110,
+            866
+          ],
+          "trackEndAnchor": [
+            857,
+            894
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Tranchée de fouille en s21, pendant l’objectif o07-02. Le bras descend et le godet atteint la limite inférieure de l’image. Ce mouvement accompagne le relevé. La machine reste immobile et ne se pilote pas."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-15",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/excavator-lower.png",
+        "gitBlobSha": "0bdd796456ea1121b7ab9d97f9c23e64cd801e16",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_22.json",
+        "promptId": "decor/excavator-lower",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/decor/excavator.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/excavator.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "decor/excavator-curl",
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/excavator-curl.png",
+      "sizeBytes": 2294535,
+      "sha256": "01c117fe808b1be91f0d64bc532c19bbad2f89f50cfe5cd12259f2866144b6ad",
+      "gitBlobSha": "cd2385d195f24bd8d387334a65add0ea71ad7b57",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        11,
+        0,
+        1520,
+        1009
+      ],
+      "visibleBoundsAlpha8": [
+        15,
+        7,
+        1376,
+        1007
+      ],
+      "transparentPixelCount": 814339,
+      "visiblePixelCountAlpha8": 727715,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/decor/excavator-curl.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          13,
+          5,
+          1365,
+          1004
+        ],
+        "pivot": [
+          762,
+          1006
+        ],
+        "worldHeight": 230.459081836,
+        "facing": "none",
+        "label": "Excavateur · godet replié",
+        "sceneScope": [
+          "s21"
+        ],
+        "stateSource": "decor/excavator",
+        "operationId": "o07-02",
+        "trackAnchor": [
+          110,
+          866
+        ],
+        "trackEndAnchor": [
+          857,
+          894
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels within the source canvas. PNG bytes unchanged.",
+        "pivotMethod": "Pivot de la pose au repos conservé. L’échelle repose sur les deux axes de roue de la chenille avant.",
+        "manualSourcePixelAnchors": {
+          "pivot": [
+            762,
+            1006
+          ],
+          "trackAnchor": [
+            110,
+            866
+          ],
+          "trackEndAnchor": [
+            857,
+            894
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Tranchée de fouille en s21, pendant l’objectif o07-02. Le bras se relève et le godet se replie vers la cabine. Ce mouvement accompagne le relevé. La machine reste immobile et ne se pilote pas."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-15",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/excavator-curl.png",
+        "gitBlobSha": "cd2385d195f24bd8d387334a65add0ea71ad7b57",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_22.json",
+        "promptId": "decor/excavator-curl",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/decor/excavator.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/excavator.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
     }
   ],
   "referenceSources": [
@@ -21671,6 +21870,18 @@
     "version": "0.10.20",
     "stage": "scoped-transient-effects-browser-verification",
     "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_20.json",
+    "canonicalOneToOneCertified": false,
+    "fullNovelCompared": false
+  },
+  "priorEdition0_10_21Integrity": {
+    "uniquePng": 274,
+    "completeAssetRowsSha256": "a893c4a8a2cbbec215d240a26cfbcfc29b160a877b85dc8c75ec14fc5054eac8",
+    "sourceBytesAndCompleteMetadataPreserved": true
+  },
+  "priorEdition0_10_21Validation": {
+    "version": "0.10.21",
+    "stage": "scoped-stock-map-and-effect-review",
+    "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_21.json",
     "canonicalOneToOneCertified": false,
     "fullNovelCompared": false
   }

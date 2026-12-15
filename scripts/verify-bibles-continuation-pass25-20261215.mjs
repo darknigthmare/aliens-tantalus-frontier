@@ -11,6 +11,8 @@ const read = path => readFileSync(new URL('../' + path, import.meta.url));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const name = 'BIBLES_CONTINUATION_PASS25_SUCCESSORS_20261215';
 const receipts = audit[name];
+const laterNames = ['BIBLES_CONTINUATION_PASS26_SUCCESSORS_20261215'];
+const latest = (path, digest) => audit.reviewedPostPasse12Tail20261205(path, digest);
 const previous = audit.BIBLES_CONTINUATION_PASS24_SUCCESSORS_20261214;
 const terminal = 'scripts/audit-dlc-avp-2004-20261125.mjs';
 const recovery = 'scripts/post-passe12-recovery-20261205.mjs';
@@ -20,8 +22,8 @@ const report = 'docs/development/BIBLES_CONTINUATION_PASS25_20261215.json';
 const workbook = 'docs/development/TANTALUS_SUIVI_BIBLES_PASS25_20261215.xlsx';
 const rows = Object.entries(receipts);
 
-function stripNewBlock(source, kind) {
-  const marker = tag => '// ' + tag + ' POST-PASSE-12 ' + kind + ' ' + name;
+function stripNewBlock(source, kind, link = name) {
+  const marker = tag => '// ' + tag + ' POST-PASSE-12 ' + kind + ' ' + link;
   const start = marker('BEGIN'), end = marker('END');
   assert.equal(source.split(start).length, 2, kind);
   assert.equal(source.split(end).length, 2, kind);
@@ -37,12 +39,19 @@ function stripNewBlock(source, kind) {
 test('PASS25 preserves the published PASS24 sources, 60 successor tables, 37 inverse blocks and seventeen prior tests', () => {
   assert.equal(audit.BIBLES_CONTINUATION_PASS25_BASELINE_20261215, '6bf49e217a431994c44e5ae1771ba79a31555b0c');
   let prior = read(terminal).toString('utf8');
+  for (const link of laterNames) {
+    for (const kind of ['LINK', 'CHAIN CHECK', 'RUNTIME CHECK']) prior = stripNewBlock(prior, kind, link);
+    prior = prior.replace(', ' + link + '];', '];');
+  }
+  assert.equal(sha(prior), '6ccf61b61415355b4df083e63c09cb797291de42b951184f8eb2c60c48616879');
   for (const kind of ['LINK', 'CHAIN CHECK', 'RUNTIME CHECK']) prior = stripNewBlock(prior, kind);
   assert.equal(sha(prior.replace(', ' + name + '];', '];')), '78b790e2c17b120756099ef80d95e2d75190254fd510d6e6c6f8b5c914e2424a');
-  const oldRecovery = stripNewBlock(read(recovery).toString('utf8'), 'RECOVERY');
+  const publishedRecovery = laterNames.reduce((text, link) => stripNewBlock(text, 'RECOVERY', link), read(recovery).toString('utf8'));
+  assert.equal(sha(publishedRecovery), 'a92e82c6f58816d7aa4f2f6b284fb7a34fe8ad628348cdf844ccd55864c367bf');
+  const oldRecovery = stripNewBlock(publishedRecovery, 'RECOVERY');
   assert.equal((oldRecovery.match(/^\/\/ BEGIN POST-PASSE-12 RECOVERY /gm) || []).length, 37);
   assert.equal(sha(oldRecovery), '17a234bfa991660ceade556d416345e38e0ce68822ca6323e5b64697abf54b4b');
-  const oldTables = Object.keys(audit).filter(key => key !== name && typeof audit[key] === 'object');
+  const oldTables = Object.keys(audit).filter(key => key !== name && !laterNames.includes(key) && typeof audit[key] === 'object');
   assert.equal(oldTables.filter(key => key.includes('SUCCESSORS_')).length, 60);
   assert.equal(sha(JSON.stringify(oldTables.map(key => [key, audit[key], Object.isFrozen(audit[key])]))),
     '2b99d735318313c696ad6d129ebfe1e7a367b555572624f2a5e5708f09ee469c');
@@ -90,7 +99,9 @@ test('PASS25 checks current bytes and exact inverses independently of Git, with 
     const endpoint = previous[path];
     if (endpoint) assert.equal(previousSha256, endpoint.currentSha256, path);
     const bytes = read(path);
-    assert.equal(sha(bytes), currentSha256, path);
+    assert.equal(sha(bytes), latest(path, currentSha256), path);
+    const published = laterNames.some(link => Object.hasOwn(audit[link], path)) ? inverse(path, bytes, currentSha256) : bytes;
+    assert.equal(sha(published), currentSha256, path);
     assert.equal(sha(inverse(path, bytes, previousSha256)), previousSha256, path);
     const forged = Buffer.concat([bytes, Buffer.from('\n')]);
     assert.throws(() => inverse(path, forged, previousSha256), /Unreviewed post-passe-12 bytes/);
@@ -121,7 +132,7 @@ test('PASS25 rejects forged, repeated and skipped predecessors but keeps immutab
     for (const digest of starts) {
       const input = Object.freeze({ [path]: digest }), output = runtime(input);
       assert.deepEqual(input, { [path]: digest });
-      assert.deepEqual(output, { [path]: currentSha256 }, path);
+      assert.deepEqual(output, { [path]: latest(path, currentSha256) }, path);
       assert.ok(Object.isFrozen(output));
       assert.deepEqual(runtime(output), output);
     }
@@ -167,7 +178,11 @@ test('PASS25 includes historical dashboards, crew, campaign walks, music and DLC
   const scripts = JSON.parse(read('package.json')).scripts;
   const command = scripts['test:bibles:continuation:20261215:pass25'];
   assert.ok(command.startsWith('node --test '));
-  assert.equal(scripts['stats:bibles'], 'node scripts/completion-pass25.mjs');
+  const packagePath = 'package.json';
+  const published = inverse(packagePath, read(packagePath), receipts[packagePath].currentSha256);
+  assert.equal(sha(published), receipts[packagePath].currentSha256);
+  assert.equal(JSON.parse(published).scripts['stats:bibles'], 'node scripts/completion-pass25.mjs');
+  assert.equal(scripts['stats:bibles:pass25'], 'node scripts/completion-pass25.mjs');
   assert.equal(scripts['stats:bibles:pass24'], 'node scripts/completion-pass24.mjs');
   assert.equal(scripts['stats:bibles:pass19'], 'node scripts/completion-pass19.mjs');
   assert.equal(scripts['stats:bibles:pass20'], 'node scripts/completion-pass20.mjs');

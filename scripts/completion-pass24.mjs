@@ -5,14 +5,22 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { dashboard, ledger, metric, seaCoverage } from './completion-pass19.mjs';
-import { compareRows, lines } from './completion-pass20.mjs';
+import { compareRows, lines, readReviewedBytes } from './completion-pass20.mjs';
 
 const root = 'docs/mer-des-chagrins-20261126/';
 const previous = 'docs/development/BIBLES_CONTINUATION_PASS23_20261214.json';
 const bible = root + 'BIBLE_COMPLETION_20261126.json';
 const receipt = root + 'VALIDATION_0_10_21.json';
 const game = 'dlc/sea-of-sorrows-visual/';
-const bytes = path => readFileSync(new URL('../' + path, import.meta.url));
+// Only the 0.10.21 inputs belong in the PASS24 comparison.
+const published = new Map([
+  [bible, '80b564d8e673ea4ca21689e18e47159530ccebbc7d442d1d83fb6b40435f2cf2'],
+  [game+'SPRITE_MANIFEST.json', '4b3639b74cedfeef7dbd16419865023e54fb510443bfd0fee19cfff34f648d55'],
+  [game+'src/png-renderer.js', '62bdf3814a985cd27980e7c23eb88e0da5c8d997960b3b06ed73584940179d51']
+]);
+export const publishedSea = () => ({sea:read(bible),pack:read(game+'SPRITE_MANIFEST.json')});
+const bytes = path => published.has(path) ? readReviewedBytes(path,published.get(path))
+  : readFileSync(new URL('../' + path, import.meta.url));
 const sha = path => createHash('sha256').update(bytes(path)).digest('hex');
 const read = path => JSON.parse(bytes(path).toString('utf8'));
 const check = (ok, reason) => { if (!ok) throw new Error(reason); };

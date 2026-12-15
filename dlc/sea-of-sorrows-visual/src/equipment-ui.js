@@ -873,7 +873,12 @@
       const figure = element('div', 'sos-cutaway');
       const bar = element('div', 'sos-deck-actions');
       page.replaceChildren(element('h4', '', name + ' · ' + status), figure,
-        element('p', '', description + ' Vue interprétée, hors échelle.'), bar);
+        element('p', '', description + ' Vue interprétée, hors échelle.'));
+      if (key === 'carlyle-section' && flags.accident && known('s03')) {
+        page.append(element('p', 'sos-medical-handover',
+          'Après l’accident, Markowitz et Herschel ont soigné Decker sur le chantier. La médecin de bord a pris le relais.'));
+      }
+      page.append(bar);
       illustrate(figure, 'decor', key);
       if (art.mapNoteOnly) return;
       let sectionVisible = true;

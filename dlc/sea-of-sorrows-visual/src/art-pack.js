@@ -5,7 +5,7 @@
 root.SoSArtPack = {
   "version": 1,
   "coordinateSpace": "source-image-pixels",
-  "spriteCount": 274,
+  "spriteCount": 276,
   "assets": {
     "characters": {
       "adams": {
@@ -3429,6 +3429,68 @@ root.SoSArtPack = {
         ],
         "continuity": "audio_dirk_maggs_optional",
         "mapNoteOnly": true
+      },
+      "excavator-lower": {
+        "src": "sprites/decor/excavator-lower.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          14,
+          264,
+          1479,
+          760
+        ],
+        "pivot": [
+          762,
+          1006
+        ],
+        "worldHeight": 174.451097804,
+        "facing": "none",
+        "label": "Excavateur · descente du bras",
+        "sceneScope": [
+          "s21"
+        ],
+        "stateSource": "decor/excavator",
+        "operationId": "o07-02",
+        "trackAnchor": [
+          110,
+          866
+        ],
+        "trackEndAnchor": [
+          857,
+          894
+        ]
+      },
+      "excavator-curl": {
+        "src": "sprites/decor/excavator-curl.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          13,
+          5,
+          1365,
+          1004
+        ],
+        "pivot": [
+          762,
+          1006
+        ],
+        "worldHeight": 230.459081836,
+        "facing": "none",
+        "label": "Excavateur · godet replié",
+        "sceneScope": [
+          "s21"
+        ],
+        "stateSource": "decor/excavator",
+        "operationId": "o07-02",
+        "trackAnchor": [
+          110,
+          866
+        ],
+        "trackEndAnchor": [
+          857,
+          894
+        ]
       }
     },
     "devices": {

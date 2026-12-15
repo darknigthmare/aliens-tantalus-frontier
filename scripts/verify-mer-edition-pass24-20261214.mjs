@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
+import { readReviewedBytes, readReviewedSource } from './completion-pass20.mjs';
 import { merVisualPathAdmission20261126 as admit, reviewedMerVisual20261126 } from './mer-des-chagrins-visual-admission-20261126.mjs';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url));
@@ -15,10 +16,15 @@ const source = 'docs/mer-des-chagrins-20261126/';
 const root = 'dlc/sea-of-sorrows-visual/';
 const doc = name => JSON.parse(read(source + name + '.json'));
 const bible = doc('BIBLE_COMPLETION_20261126');
-const { currentEdition: edition, currentWorkLedger: ledger, editionHistory: [previous, ...history] } = bible;
+const [published, previous, ...history] = bible.editionHistory;
+const { currentEdition: edition, currentWorkLedger: ledger } = published;
 const receipt = doc('VALIDATION_0_10_21');
 const generated = doc('GENERATION_0_10_21');
-const manifest = JSON.parse(read(root + 'SPRITE_MANIFEST.json'));
+// Replay exactly the reviewed manifests and pack. Live PNG paths, bytes
+// and public admission remain under test independently of that replay.
+const publishedFile = path => readReviewedSource(path, receipt.inputs.find(input => input.path === path).sha256);
+const manifest = publishedFile(root + 'SPRITE_MANIFEST.json');
+const runtime = publishedFile(root + 'RUNTIME_MANIFEST.json');
 const entries = new Map(bible.entries.map(e => [e.id, e]));
 const admitted = new Map(manifest.assets.map(a => [a.id, a]));
 const version = '0.10.21';
@@ -78,14 +84,16 @@ test('La Mer • neuf changements justifiés, archivage complet des 576 travaux 
 });
 
 test('La Mer • le meuble et la fiche audio utilisent deux nouveaux PNG distincts', () => {
-  const { files, manifest: runtime } = reviewedMerVisual20261126();
+  const { files } = reviewedMerVisual20261126();
   const context = {};
-  vm.runInNewContext(read(root + 'src/art-pack.js').toString('utf8'), context);
+  const artPack = runtime.files.find(f => f.path === root + 'src/art-pack.js');
+  vm.runInNewContext(readReviewedBytes(artPack.path, artPack.sha256).toString('utf8'), context);
   const pack = JSON.parse(JSON.stringify(context.SoSArtPack));
   assert.equal(runtime.revision, version);
   assert.equal(admitted.size, 274);
   assert.equal(pack.spriteCount, admitted.size);
-  assert.deepEqual(bible.currentEditionAssetIndex, manifest.assets.slice(272));
+  assert.deepEqual(published.currentEditionAssetIndex, manifest.assets.slice(272));
+  assert.deepEqual(JSON.parse(read(root + 'SPRITE_MANIFEST.json')).assets.slice(0, 274), manifest.assets);
   assert.equal(edition.previousCompleteAssetRowsSha256, receipt.metadata.previousEditionAssetRowsSha256);
   assert.equal(receipt.metadata.previousEditionPngAndMetadataUnchanged, 272);
   assert.equal(receipt.metadata.verifiedPngFiles, admitted.size);
@@ -108,7 +116,7 @@ test('La Mer • le meuble et la fiche audio utilisent deux nouveaux PNG distinc
   assert.deepEqual(generated.assets.map(a => a.id).sort(), [...visuals.values()].flat().sort());
   assert.deepEqual(edition.assetIds, generated.assets.map(a => a.id));
   assert.deepEqual(edition.bindings.map(binding => binding.assetId), edition.assetIds);
-  for (const input of [...receipt.inputs, ...generated.projectSources]) assert.equal(sha(read(input.path)), input.sha256, input.path);
+  for (const input of [...receipt.inputs, ...generated.projectSources]) assert.equal(sha(readReviewedBytes(input.path, input.sha256)), input.sha256, input.path);
   for (const row of generated.assets) {
     const entry = admitted.get(row.id);
     const [category, key] = row.id.split('/');
@@ -156,9 +164,9 @@ test('La Mer • le registre MER-PROP couvre ses 207 travaux, avec 90 visuels et
   assert.deepEqual(receipt.audio.scope, admitted.get(audio).metadata.sceneScope);
   assert.equal(admitted.get(audio).metadata.mapNoteOnly, true);
   assert.equal(admitted.get(audio).metadata.continuity, 'audio_dirk_maggs_optional');
-  assert.equal(bible.currentSourceReview.fullNovelCompared, false);
-  assert.equal(bible.currentSourceReview.newCanonicalAppearanceFactsClaimed, false);
-  assert.deepEqual(bible.currentSourceReview.primarySourcesReopened, [receipt.audio.sourceReview]);
+  assert.equal(published.currentSourceReview.fullNovelCompared, false);
+  assert.equal(published.currentSourceReview.newCanonicalAppearanceFactsClaimed, false);
+  assert.deepEqual(published.currentSourceReview.primarySourcesReopened, [receipt.audio.sourceReview]);
   assert.deepEqual(admitted.get(rack).metadata.sceneScope, entries.get('MER-PROP-equipment-armory-rack').runtime.roomIds);
   assert.equal(admitted.get(rack).metadata.stateSource, 'equipment/armory-rack');
   assert.deepEqual([manifest.coverage.runtimeWorldMappings, manifest.coverage.interfaceOnlyAssets], [246, 28]);

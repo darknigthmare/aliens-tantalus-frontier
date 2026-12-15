@@ -3,12 +3,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dashboard, playChecks } from './completion-pass19.mjs';
 import { lines } from './completion-pass20.mjs';
-import { completion, measureCadence, measureSea } from './completion-pass24.mjs';
+import { completion, measureCadence, measureSea, publishedSea } from './completion-pass24.mjs';
 
 const read = path => JSON.parse(readFileSync(new URL('../'+path,import.meta.url),'utf8'));
 const prior = read('docs/development/BIBLES_CONTINUATION_PASS23_20261214.json').completion;
-const sea = read('docs/mer-des-chagrins-20261126/BIBLE_COMPLETION_20261126.json');
-const pack = read('dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json');
+const { sea, pack } = publishedSea();
 const review = read('docs/mer-des-chagrins-20261126/VALIDATION_0_10_21.json');
 const data = completion();
 
