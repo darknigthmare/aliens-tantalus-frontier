@@ -76,7 +76,7 @@ test('PASS25 preserves the published PASS24 sources, 60 successor tables, 37 inv
 test('PASS25 checks current bytes and exact inverses independently of Git, with no transfer of artistic approval', () => {
   assert.ok(Object.isFrozen(receipts));
   assert.equal(rows.length, 51);
-  assert.equal(sha(JSON.stringify(receipts)), '85817cce1dac81fe04edbff2da81b4d0ade43cdf2a683729227f3789396065d5');
+  assert.equal(sha(JSON.stringify(receipts)), 'da70285b9660eba0a89abc869598b6e175423c63a7d95181364e31c4bb57de06');
   for (const path of [terminal, recovery, currentTest, report, workbook]) assert.ok(!Object.hasOwn(receipts, path), path);
   for (const [path, receipt] of rows) {
     assert.ok(Object.isFrozen(receipt));

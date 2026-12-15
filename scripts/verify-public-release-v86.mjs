@@ -2701,6 +2701,12 @@ const BIBLES_SOURCE_METADATA_PASS18_20261214 = new Map([
   ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json', '2cf1eb9871fa5174c1c2abf3ac2627705f97260d569a56538685457ce5ef0430'],
 ]);
 
+const BIBLES_SOURCE_METADATA_PASS25_20261215 = new Map([
+  ['dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json', '1c15c6edf92946d17db6dad030b2691d4f0327d84133b1c149a1734645eb9198'],
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html', '8f0d60a31aa293bd4d2e08f31170f38b7b3919cc8fe6bf63d31c17fe96c316f9'],
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json', 'fc611a53c3637310e9c9031ef4231f1df71eea52d6cb2181e6dbfef72f61631f'],
+]);
+
 export async function verifyPublicReleaseV86(root = process.cwd(), { built = basename(resolve(root)) === 'dist' } = {}) {
   const validation = validateContent();
   assert.equal(validation.ok, true, `Gameplay registry invalid: ${validation.failures.join(', ')}`);
@@ -2762,7 +2768,7 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
         assert.equal(digest, AI_TOOLS_FILE_SHA256_V188.get(path), `Unreviewed AI tooling bytes: ${path}`);
         continue;
       }
-      const reviewedBibleMetadata = BIBLES_SOURCE_METADATA_PASS18_20261214.get(path) || BIBLES_SOURCE_METADATA_PASS17_20261214.get(path) || BIBLES_SOURCE_METADATA_PASS16_20261214.get(path) || BIBLES_SOURCE_METADATA_PASS15_20261214.get(path) || BIBLES_SOURCE_METADATA_PASS14_20261213.get(path) || BIBLES_SOURCE_METADATA_PASS13_20261213.get(path) || BIBLES_SOURCE_METADATA_PASS12_20261213.get(path) || BIBLES_SOURCE_METADATA_PASS11_20261212.get(path) || BIBLES_SOURCE_METADATA_PASS10_20261212.get(path) || BIBLES_SOURCE_METADATA_PASS9_20261212.get(path) || BIBLES_SOURCE_METADATA_PASS8_20261210.get(path) || BIBLES_SOURCE_METADATA_PASS7_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS6_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS5_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS4_20261203.get(path) || BIBLES_SOURCE_METADATA_20261202.get(path);
+      const reviewedBibleMetadata = BIBLES_SOURCE_METADATA_PASS25_20261215.get(path) || BIBLES_SOURCE_METADATA_PASS18_20261214.get(path) || BIBLES_SOURCE_METADATA_PASS17_20261214.get(path) || BIBLES_SOURCE_METADATA_PASS16_20261214.get(path) || BIBLES_SOURCE_METADATA_PASS15_20261214.get(path) || BIBLES_SOURCE_METADATA_PASS14_20261213.get(path) || BIBLES_SOURCE_METADATA_PASS13_20261213.get(path) || BIBLES_SOURCE_METADATA_PASS12_20261213.get(path) || BIBLES_SOURCE_METADATA_PASS11_20261212.get(path) || BIBLES_SOURCE_METADATA_PASS10_20261212.get(path) || BIBLES_SOURCE_METADATA_PASS9_20261212.get(path) || BIBLES_SOURCE_METADATA_PASS8_20261210.get(path) || BIBLES_SOURCE_METADATA_PASS7_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS6_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS5_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS4_20261203.get(path) || BIBLES_SOURCE_METADATA_20261202.get(path);
       if (!built && reviewedBibleMetadata) {
         const digest = createHash('sha256').update(await readFile(join(directory, entry.name))).digest('hex');
         assert.equal(digest, reviewedBibleMetadata, 'Changed bible generation provenance: ' + path);
