@@ -6026,3 +6026,13 @@ Le chapitre 3 de l’[extrait publié par Heyne](https://www.penguin.de/buecher/
 La [galerie](../../dlc/sea-of-sorrows-visual/galerie.html) permet de lire 25 séries, de suspendre la boucle et de parcourir les 60 images une à une. L’excavatrice utilise deux nouveaux dessins et la pose de repos existante. La Mer passe de 534 à 537 travaux clos sur 576. Les deux références et le cycle de chantier sont compris dans ces 537 travaux.
 
 Le [suivi Excel](../development/TANTALUS_SUIVI_BIBLES_PASS26_20261215.xlsx) et le [bilan](../development/BIBLES_CONTINUATION_PASS26_20261215.json) comparent 29 indicateurs depuis PASS19. La feuille Restes contient 39 travaux de la Mer, huit fiches du Fleuve et quatre tenues historiques. Le tableau actuel se génère avec `npm run --silent stats:bibles -- --html`. Pour revoir la passe précédente, utilisez `npm run --silent stats:bibles:pass25 -- --html`.
+
+### 56.50 Les rencontres de La Mer des Chagrins du 2026-12-15 — [PARTIEL] PASS27
+
+Dans les deux modes de jeu, la posture des créatures annonce désormais leur élan. Les adultes partagent leur démarche. L’adulte de capture reste vivant à l’issue de la capture. La petite créature alterne ses appuis et la reine se déploie sur place. Les onze nouveaux dessins prolongent les références du projet. Leur fidélité artistique exacte reste à examiner.
+
+La [galerie](../../dlc/sea-of-sorrows-visual/galerie.html) propose 36 séquences. Les onze nouvelles permettent de comparer 46 étapes à partir de 20 dessins. Le bouton Pause du jeu reste accessible sur les tablettes étroites.
+
+La [recette 0.10.23](../mer-des-chagrins-20261126/VALIDATION_0_10_23.json) compare huit sauvegardes à neuf cadences simulées. À 30 images par seconde, le contrôle dessine la scène entière. Aux autres cadences, il suit le dessin du seul acteur observé. Les 72 sauvegardes finales correspondent à celles obtenues avec le rendu précédent.
+
+Le [classeur](../development/TANTALUS_SUIVI_BIBLES_PASS27_20261215.xlsx) et le [tableau de suivi](../development/BIBLES_CONTINUATION_PASS27_20261215.json) distinguent les quatre animations terminées des contrôles de lecture. Le registre de la Mer atteint 541 travaux terminés sur 576, dont 42 animations sur 50.

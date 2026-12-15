@@ -66,10 +66,76 @@
   register('decor', ['excavator', 'excavator-lower', 'excavator-curl'], ['Repos', 'Descente', 'Godet'], 550);
   register('equipment', ['armory-rack-stocked', 'armory-rack'], ['Mallettes', 'Vide'], 0);
 
+  // Each morphology uses one scale and one origin, even when the source
+  // canvases differ in size. This is the same pivot and crop-height ratio
+  // as the world renderer, with enough room for every original PNG.
+  const sequencePicker = $('sequence');
+  const reference = $('reference');
+  const frame = $('frame');
+  const compare = $('compare');
+  function aligned(entry) {
+    const {width, height, crop, pivot, worldHeight, facing} = entry;
+    return [width, height, worldHeight].every(n => Number.isFinite(n) && n > 0) &&
+      ['right', 'none'].includes(facing) && Array.isArray(crop) && crop.length === 4 &&
+      crop.every(Number.isFinite) && crop[0] >= 0 && crop[1] >= 0 && crop[2] > 0 && crop[3] > 0 &&
+      crop[0] + crop[2] <= width && crop[1] + crop[3] <= height && Array.isArray(pivot) &&
+      pivot.length === 2 && pivot.every(Number.isFinite) && pivot[0] >= 0 && pivot[0] <= width &&
+      pivot[1] >= 0 && pivot[1] <= height;
+  }
+  function registration(items) {
+    const bounds = items.map(({entry}) => {
+      const scale = entry.worldHeight / entry.crop[3];
+      const [x, y] = entry.pivot;
+      return [x, entry.width - x, y, entry.height - y].map(n => n * scale);
+    });
+    const [left, right, top, bottom] = [0, 1, 2, 3].map(i => Math.max(...bounds.map(box => box[i])));
+    return {left, top, width:left + right, height:top + bottom};
+  }
+  function place(image, item, box) {
+    const {width, height, pivot, crop, worldHeight} = item.entry;
+    const scale = worldHeight / crop[3];
+    image.style.left = 100 * (box.left - pivot[0] * scale) / box.width + '%';
+    image.style.top = 100 * (box.top - pivot[1] * scale) / box.height + '%';
+    image.style.width = 100 * width * scale / box.width + '%';
+    image.style.height = 100 * height * scale / box.height + '%';
+  }
+  function registerCreature(kind) {
+    const queen = kind === 'queen';
+    const base = 'creatures/' + kind;
+    const ready = base + (queen ? '-step-1' : '-ready');
+    const prep = queen ? [base, ready, base + '-step-2'] : [base, ready];
+    const choices = [];
+    function add(action, label, keys, captions, interval) {
+      const frames = keys.map(key => byKey.get(key));
+      if (!frames.every(item => item && aligned(item.entry))) return;
+      choices.push({id:kind + '/' + action, label, frames, captions, interval, once:action !== 'move'});
+    }
+    if (!queen) add('move', 'Déplacement', [base, base + '-step-1', base, base + '-step-2'],
+      ['Veille', 'Appui 1', 'Passage', 'Appui 2'], 280);
+    add('reach', 'Préparation', [...prep, base + '-reach', ...prep.reverse()],
+      queen ? ['Veille', 'Tension', 'Levée', 'Élan', 'Retour', 'Détente', 'Veille'] :
+        ['Veille', 'Tension', 'Élan', 'Retour', 'Veille'], 360);
+    add('fold', 'Repli', [base, ready, base + '-fold', base],
+      ['Veille', 'Tension', 'Repli', 'Repos'], 400);
+    add('fall', 'Chute', [base, base + '-fold', 'corpses/' + kind],
+      ['Veille', 'Repli', 'Au sol'], 600);
+    if (!choices.length) return;
+    const box = registration([...new Set(choices.flatMap(choice => choice.frames))]);
+    for (const choice of choices) {
+      choice.box = box;
+      choice.choices = choices;
+      // Shared poses open in the first matching sequence. The picker keeps
+      // related sequences reachable from any drawing, including remains.
+      for (const item of choice.frames) if (!series.has(item)) series.set(item, choice);
+    }
+  }
+  for (const kind of ['adult', 'facehugger', 'queen']) registerCreature(kind);
+
   let current = null;
   let timer = null;
   function showState(item) {
     $('detail-title').textContent = item.title;
+    if (current?.box) place($('detail-image'), item, current.box);
     $('detail-image').src = item.entry.src;
     $('detail-image').alt = item.title;
     $('detail-meta').textContent = (labels[item.group] || item.group) + ' · ' + item.entry.width + ' × ' + item.entry.height + ' px';
@@ -80,7 +146,8 @@
     if (!current?.interval) return;
     play.disabled = !current.ready || reduced.matches;
     play.textContent = reduced.matches ? 'Pas à pas' : current.failed ? 'Indisponible' :
-      !current.ready ? 'Chargement…' : timer === null ? 'Lire' : 'Pause';
+      !current.ready ? 'Chargement…' : timer !== null ? 'Pause' :
+      current.once && current.index === current.frames.length - 1 ? 'Rejouer' : 'Lire';
     play.title = reduced.matches ? 'Animations réduites dans les réglages du système' :
       current.failed ? 'Une image de la série est indisponible' : 'Lecture ou pause (K)';
   }
@@ -93,14 +160,18 @@
   function select(index, manual = true) {
     if (manual) pause();
     current.buttons[current.index].setAttribute('aria-pressed', 'false');
-    current.index = (index + current.frames.length) % current.frames.length;
+    current.index = current.once ? Math.max(0, Math.min(index, current.frames.length - 1)) :
+      (index + current.frames.length) % current.frames.length;
     current.buttons[current.index].setAttribute('aria-pressed', 'true');
     showState(current.frames[current.index]);
     if (current.interval) $('position').textContent = (current.index + 1) + ' / ' + current.frames.length;
+    if (current.once && current.index === current.frames.length - 1) pause();
+    else if (manual) updatePlay();
   }
   function togglePlayback() {
     if (timer !== null) return pause();
     if (!current?.interval || play.disabled || !dialog.open || document.hidden) return;
+    if (current.once && current.index === current.frames.length - 1) select(0);
     $('detail-title').setAttribute('aria-live', 'off');
     timer = root.setInterval(() => select(current.index + 1, false), current.interval);
     updatePlay();
@@ -122,6 +193,10 @@
     }
     if (current === sequence) updatePlay();
   }
+  function overlay(enabled) {
+    reference.hidden = !enabled;
+    compare.setAttribute('aria-pressed', String(enabled));
+  }
   function reset() {
     pause();
     current = null;
@@ -130,28 +205,64 @@
       states.replaceChildren();
     }
     if (player) player.hidden = true;
+    if (sequencePicker) {
+      $('motions').hidden = true;
+      sequencePicker.replaceChildren();
+      overlay(false);
+      reference.removeAttribute('src');
+      frame.removeAttribute('style');
+      $('detail-image').removeAttribute('style');
+    }
   }
-  function compareStates(item) {
-    reset();
-    showState(item);
-    const sequence = series.get(item);
-    if (!states || !sequence) return;
-    current = { ...sequence, index: sequence.frames.indexOf(item) };
-    current.buttons = current.captions.map((caption, index) => {
+  function startSequence(sequence, index) {
+    pause();
+    current = { ...sequence, index };
+    current.buttons = current.captions.map((caption, i) => {
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = caption;
+      if (sequence.choices) {
+        button.dataset.step = String(i + 1);
+        button.setAttribute('aria-label', (i + 1) + ' · ' + caption);
+      }
       button.setAttribute('aria-pressed', 'false');
-      button.addEventListener('click', () => select(index));
+      button.addEventListener('click', () => select(i));
       return button;
     });
-    states.append(...current.buttons);
+    states.replaceChildren(...current.buttons);
     states.hidden = false;
-    select(current.index);
+    select(index);
     if (current.interval) {
       player.hidden = false;
       prepare(current);
     }
+  }
+  function compareStates(item) {
+    reset();
+    const sequence = series.get(item);
+    if (!states || !sequence) return showState(item);
+    if (sequence.choices) {
+      for (const choice of sequence.choices) {
+        const option = document.createElement('option');
+        option.value = choice.id;
+        option.textContent = choice.label;
+        sequencePicker.append(option);
+      }
+      sequencePicker.value = sequence.id;
+      $('motions').hidden = false;
+      const { box, frames } = sequence;
+      frame.style.setProperty('--ratio', String(box.width / box.height));
+      reference.src = frames[0].entry.src;
+      place(reference, frames[0], box);
+    }
+    startSequence(sequence, sequence.frames.indexOf(item));
+  }
+  if (sequencePicker) {
+    sequencePicker.addEventListener('change', () => {
+      const choice = current?.choices?.find(choice => choice.id === sequencePicker.value);
+      if (choice) startSequence(choice, 0);
+    });
+    compare.addEventListener('click', () => overlay(reference.hidden));
   }
   if (player) {
     play.addEventListener('click', togglePlayback);
@@ -163,7 +274,7 @@
     root.addEventListener('pagehide', pause);
   }
   dialog.addEventListener('keydown', event => {
-    if (!current || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (!current || (sequencePicker && event.target === sequencePicker) || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (current.interval && event.key.toLowerCase() === 'k') {
       event.preventDefault();
       if (!event.repeat) togglePlayback();
@@ -197,7 +308,9 @@
     if (animated) {
       const badge = document.createElement('span');
       badge.className = 'badge';
-      badge.textContent = '▶ ' + series.get(item).frames.length + ' images';
+      const sequence = series.get(item);
+      badge.textContent = sequence.choices ? '▶ ' + sequence.choices.length + ' séquences' :
+        '▶ ' + sequence.frames.length + ' images';
       preview.append(badge);
       preview.setAttribute('aria-label', 'Agrandir la série · ' + item.title);
     }

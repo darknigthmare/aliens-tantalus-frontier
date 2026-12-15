@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
   "root": "dlc/sea-of-sorrows-visual",
-  "revision": "0.10.22",
+  "revision": "0.10.23",
   "upstreamRuntime": "dlc/sea-of-sorrows",
   "originalRuntimeTree": "1024a04d3615e135a0a9de7cbff6819e107a2492",
   "files": [
     {
       "path": "dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json",
-      "sizeBytes": 669384,
-      "sha256": "99bae3ff0746ee83b367d6722e39d0d2d93637501585fd2e93531968f14801db",
+      "sizeBytes": 702332,
+      "sha256": "60a54b9cc4de34195207a1f56d8a90f435cfae3fcab4ac2a2f79c07f68c475ee",
       "public": false
     },
     {
       "path": "dlc/sea-of-sorrows-visual/galerie.html",
-      "sizeBytes": 11291,
-      "sha256": "847e8bd81d377979b12159591d9220fff99f0480d5ffa72f99b53e07715560b8",
+      "sizeBytes": 13207,
+      "sha256": "6caa0db981c62a007483fd7041dc9ff118c18cb89c2f8bd5fbce812f88444b6b",
       "public": true
     },
     {
       "path": "dlc/sea-of-sorrows-visual/index.html",
       "sizeBytes": 7262,
-      "sha256": "da803a6020dc98ea44d26a783087fbded7ee0aad72c8fb21676ffafb0a6bd431",
+      "sha256": "448589c5d8b297d47ca204c20145738794ed2ddaebea483f6e1a4819d5ca9b4c",
       "public": true
     },
     {
@@ -624,10 +624,34 @@
       "sha256": "0fcfc762b71a2df004f80612fd0fd0bd4958978e2f1361ff4f60df7c5b983a79"
     },
     {
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/adult-fold.png",
+      "public": true,
+      "sizeBytes": 1664755,
+      "sha256": "259aa603f50c69b76d2cb76cbda6ee9d4026689c84ff7bb9a45e18ea8249bf07"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/adult-reach.png",
+      "public": true,
+      "sizeBytes": 1573349,
+      "sha256": "88d6b8c469bbbd6fcc08083d5ee42e7dd0864af3d66726957abbddf2d33cb6e8"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/adult-ready.png",
+      "public": true,
+      "sizeBytes": 1870600,
+      "sha256": "62d8f2a15830b762a3871fbc1e9b442c578e9d4bfa1ce1bad931d09c2641af88"
+    },
+    {
       "path": "dlc/sea-of-sorrows-visual/sprites/creatures/adult-step-1.png",
       "public": true,
       "sizeBytes": 1976017,
       "sha256": "1445f5efa94179ad816faa928f3a579c010f7a607704d14477071945e16cfc46"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/adult-step-2.png",
+      "public": true,
+      "sizeBytes": 1877062,
+      "sha256": "1a20ac405a670299902673c29947b0ae4a6e23e80d275d919c32d969b670b278"
     },
     {
       "path": "dlc/sea-of-sorrows-visual/sprites/creatures/adult.png",
@@ -636,10 +660,52 @@
       "sha256": "c791a14045116531425d270c3edd61384b063d82a0bddf4e23195e9397ecb65f"
     },
     {
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger-fold.png",
+      "public": true,
+      "sizeBytes": 1505297,
+      "sha256": "76e1f80b9150e2288ca6fb535dafa76c098b48a58675ab811ff928758fc7b40e"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger-reach.png",
+      "public": true,
+      "sizeBytes": 1581753,
+      "sha256": "5f044e0f6ede6c6393c81ddfd26aa786b663eb28108373eeda79f31e7390ee19"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger-ready.png",
+      "public": true,
+      "sizeBytes": 1909705,
+      "sha256": "4da61d77ea32e7e39de11f794d81ce065ee817d2e343c220411bec8bb6323dc5"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger-step-1.png",
+      "public": true,
+      "sizeBytes": 1821909,
+      "sha256": "7f0329545b46a6b45be2b0c64e3f29ab58093c3e98e2c70a7c0c8de8eea95cba"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger-step-2.png",
+      "public": true,
+      "sizeBytes": 1664483,
+      "sha256": "1d1723773eb80e496bebc0f642a883d9ae3b1b336bd9c53570d2e6fb35b194c6"
+    },
+    {
       "path": "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger.png",
       "sizeBytes": 1790221,
       "sha256": "8e7d0cca0e4c78ae9baaff939a8c8a540571f476b93fe11ed5b9e6d04bb2b2a9",
       "public": true
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/queen-fold.png",
+      "public": true,
+      "sizeBytes": 1774222,
+      "sha256": "7ed0990002e42d72172cd41618de16fa58c38929ddc205ae85e18da5e7968900"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/queen-reach.png",
+      "public": true,
+      "sizeBytes": 2005793,
+      "sha256": "63a6be37bc28004e531ec7768ce9fd252b9356609214a27d6343ac59f5df321e"
     },
     {
       "path": "dlc/sea-of-sorrows-visual/sprites/creatures/queen-step-1.png",
@@ -1753,14 +1819,14 @@
     },
     {
       "path": "dlc/sea-of-sorrows-visual/src/art-pack.js",
-      "sizeBytes": 132530,
-      "sha256": "abf3e76247c3550b0f011a1da95277b2a97337b7a473ffe9aa20f921f6449a2a",
+      "sizeBytes": 140670,
+      "sha256": "9caa0d633244e5f12cad411973a5b7acb753e940aaa242eb62920a78f5a4c35d",
       "public": true
     },
     {
       "path": "dlc/sea-of-sorrows-visual/src/equipment-ui.css",
-      "sizeBytes": 15213,
-      "sha256": "4f21f46d62fb23138ef10925d238fba02926e7638e97e607f7da4aebe45cc12e",
+      "sizeBytes": 15400,
+      "sha256": "476991af2b853c9a617c08d51c47a26f9e81cac287b684b5fd364f33b690b980",
       "public": true
     },
     {
@@ -1771,14 +1837,14 @@
     },
     {
       "path": "dlc/sea-of-sorrows-visual/src/gallery.js",
-      "sizeBytes": 12696,
-      "sha256": "d7783977367646d0b7938e376b6d7f0bcfd2e689e89e706a7be4b7dbbea2959b",
+      "sizeBytes": 18249,
+      "sha256": "e27250f5edcb1c18a51936b0245da71b892b3b3204b42862e0e99cc091f11852",
       "public": true
     },
     {
       "path": "dlc/sea-of-sorrows-visual/src/png-renderer.js",
-      "sizeBytes": 87727,
-      "sha256": "3bdc80d5ce47341765d6dd03f1e2b14cabde7702da558ffe7ddcb8a9582d2593",
+      "sizeBytes": 90464,
+      "sha256": "21b19caa1db1296eb0354b042a437c5289e1fcc1533796b73c4088d1dfa7c46f",
       "public": true
     },
     {

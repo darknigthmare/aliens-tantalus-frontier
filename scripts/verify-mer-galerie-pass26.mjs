@@ -6,10 +6,13 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { setImmediate as settle } from 'node:timers/promises';
 import vm from 'node:vm';
+import { readReviewedBytes } from './completion-pass20.mjs';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
-const source = file => read('dlc/sea-of-sorrows-visual/' + file);
 const validation = version => JSON.parse(read('docs/mer-des-chagrins-20261126/VALIDATION_0_10_' + version + '.json'));
+// Keep the exact 0.10.22 edition tied to its original Chromium receipt.
+const {galleryPlayer} = validation(22);
+const source = file => readReviewedBytes('dlc/sea-of-sorrows-visual/' + file, galleryPlayer.files[file]).toString('utf8');
 const context = {};
 vm.runInNewContext(source('src/art-pack.js'), context);
 const {assets, spriteCount} = context.SoSArtPack;

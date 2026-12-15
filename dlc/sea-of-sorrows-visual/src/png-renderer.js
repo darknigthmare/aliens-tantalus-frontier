@@ -697,26 +697,44 @@
   // Only the rear plane follows the slower native wall parallax. The existing
   // roof pipes, pillars, signs and entrances are drawn afterward at world speed.
   const footprint = new Map();
+  let restingRadius = 0;
   for (const group of ['creatures', 'corpses']) {
     for (const [id, a] of Object.entries(pack[group] || {})) {
       if (!valid(a)) continue;
       const [x, , w, h] = a.crop, pivot = a.pivot[0] - x;
       const radius = Math.max(pivot, w - pivot) * a.worldHeight / h;
-      const key = group + '/' + id.replace(/-step-\d+$/, '');
+      const form = id.replace(/-(?:step-\d+|ready|reach|fold)$/, '');
+      if (id === form) restingRadius = Math.max(restingRadius, radius);
+      const key = group + '/' + form;
       footprint.set(key, Math.max(footprint.get(key) || 0, radius));
+      // A collapse is drawn by the remains pass before the final ground pose.
+      if (group === 'creatures' && id.endsWith('-fold')) {
+        const corpse = 'corpses/' + form;
+        footprint.set(corpse, Math.max(footprint.get(corpse) || 0, radius));
+      }
     }
   }
-  // The largest crop at the front of the room determines a common scale
-  // for the whole portrait stage, including the fallback vector bodies.
+  // Keep the full cast on one scale for every phase of an encounter. Only
+  // the queen's chamber needs the reserve for her outstretched silhouette.
+  const portraitUnits = new WeakMap();
   const widest = 2 * Math.max(0, ...footprint.values()) * (.85 + .33);
+  function fitPortrait(renderer) {
+    const unit = portraitUnits.get(renderer);
+    if (unit) renderer.unit = renderer.game.room.id === 's33'
+      ? Math.min(unit, (renderer.W - 24) / widest) : unit;
+  }
   const nativeResize = R.resize;
   R.resize = function () {
     nativeResize.call(this);
+    portraitUnits.delete(this);
     if (this.W >= this.H) return;
     const aspect = this.H / this.W;
     this.W = Math.max(this.W, 800);
     this.H = this.W * aspect;
-    if (widest) this.unit = Math.min(this.unit, (this.W - 24) / widest);
+    if (restingRadius) {
+      portraitUnits.set(this, Math.min(this.unit, (this.W - 24) / (2 * restingRadius * 1.18)));
+      fitPortrait(this);
+    }
   };
 
   // Bound the camera between the native pan and the first world painting.
@@ -724,6 +742,7 @@
   // textures are loading. The floor, pointer and actors share this camera.
   function frameEncounter(r) {
     if (!(r.W < r.H) || !r.game.p || !r.game.rs) return;
+    fitPortrait(r);
     const g = r.game, player = g.p.x, width = r.W;
     const margin = 96 * r.unit;
     let left, right;
@@ -734,9 +753,11 @@
       const kind = morphology(actor.kind);
       const radius = footprint.get(group + '/' + kind);
       if (!radius) return;
-      // Ease the constraint out as a body moves beyond half a screen.
+      // Reserve the whole pose while both participants fit. Release the
+      // margin proportionally near the outer limit, even for small bodies.
       const depth = group === 'corpses' && kind === 'facehugger' ? 1 : .85 + g.zFor(actor) * .33;
-      const span = radius * r.unit * depth + 10 - Math.max(0, distance - width / 2) * 5;
+      const weight = Math.min(1, (width * .66 - distance) / (width * .08));
+      const span = (radius * r.unit * depth + 10) * weight;
       if (span <= 0) return;
       nearest = distance;
       left = actor.x - span;
@@ -880,37 +901,62 @@
   // appearance (including the final resting pose) follows the adult artwork.
   const morphology = kind => kind === 'captureAdult' ? 'adult' : kind;
   const tracks = new WeakMap();
+  function previousTrack(renderer, actor) {
+    const last = tracks.get(actor), game = renderer.game;
+    if (!last || last.renderer !== renderer || last.state !== game.state ||
+        last.room !== game.room.id || last.mode !== game.mode) return null;
+    const dt = game.state.stats.time - last.time;
+    return dt >= 0 && dt < .45 ? last : null;
+  }
+  function creaturePose(kind, facing, phase) {
+    if (!phase) return null;
+    const suffix = typeof phase === 'number' ? 'step-' + phase : phase;
+    const pose = asset('creatures', kind + '-' + suffix, facing);
+    return pose?.entry.phase === phase && pose.entry.morphology === kind ? pose : null;
+  }
   function creaturePhase(renderer, actor, kind) {
-    const game = renderer.game;
-    if (renderer.reduced || actor.mode === 'stunned' || actor.foam >= .95 ||
-        game.state.failed || !['adult', 'queen'].includes(kind)) {
+    const game = renderer.game, time = game.state.stats.time;
+    if (renderer.reduced || game.state.failed || !['adult', 'queen', 'facehugger'].includes(kind)) {
       tracks.delete(actor);
       return 0;
     }
-    if (kind === 'queen') {
-      // The queen is stationary. She braces and raises her head as she
-      // notices the group. The original timer determines her return to rest.
-      const action = actor.attack;
-      if (action?.duration > 0) {
-        const fraction = 1 - action.remaining / action.duration;
-        return fraction < .18 || fraction > .76 ? 1 : 2;
-      }
-      return actor.cooldown <= 0 && actor.alert > .05 && actor.mode === 'hunt' ? 1 : 0;
+    const last = previousTrack(renderer, actor), queen = kind === 'queen';
+    const action = actor.attack, stopped = actor.mode === 'stunned' || actor.foam >= .95;
+    const hunt = actor.mode === 'hunt' && actor.alert > .05;
+    const now = { renderer, state: game.state, room: game.room.id, mode: game.mode, time,
+      x: actor.x, z: actor.z, stride: 0, action: !!action, stopped, hunt,
+      alerted: last?.alerted ?? -Infinity, recovering: last?.recovering ?? -Infinity };
+    tracks.set(actor, now);
+    // Request the whole set on first sight. A short contact may otherwise
+    // finish before its individual PNG has decoded.
+    if (!last) {
+      for (const suffix of ['step-1', 'step-2', 'reach', 'fold']) load('creatures', kind + '-' + suffix);
+      if (!queen) load('creatures', kind + '-ready');
+      load('corpses', kind);
     }
-    if (!actor.moving || actor.attack || !finite(actor.x) || !finite(actor.z)) {
-      tracks.delete(actor);
-      return 0;
+    if (stopped) return 'fold';
+    if (action?.duration > 0) {
+      const progress = 1 - action.remaining / action.duration;
+      if (progress >= .75) return 'reach';
+      return queen ? (progress < .18 ? 1 : 2) : 'ready';
     }
-    // Distance drives the contacts. Repainting a paused room, a save import
-    // or a transfer to another room cannot advance an actor's previous stride.
-    const last = tracks.get(actor), room = game.room.id, time = game.state.stats.time;
-    const current = { room, time, x: actor.x, z: actor.z, stride: 0 };
-    if (last && room === last.room && time >= last.time && time - last.time < .45) {
+    // Only a completed wind-up starts recovery. Releasing a restraint or
+    // loading a save without the previous actor must not replay that contact.
+    if (last?.action && actor.cooldown > 0 && !last.stopped) now.recovering = time;
+    const recovery = time - now.recovering;
+    if (recovery < .22) return queen ? (recovery < .1 ? 2 : 1) : 'ready';
+    if (recovery < .32 || last?.stopped) return 0;
+    if (queen) return actor.cooldown <= 0 && hunt ? 1 : 0;
+    if (hunt && last && !last.hunt && actor.cooldown <= 0) now.alerted = time;
+    if (hunt && time - now.alerted < .18) return 'ready';
+    if (!actor.moving || !finite(actor.x) || !finite(actor.z)) return 0;
+    // Four contacts per stride, measured in distance, never display frames.
+    const span = kind === 'facehugger' ? 14 : 26;
+    if (last) {
       const travel = time === last.time ? 0 : game.distance(actor, last);
-      if (travel < 76) current.stride = (last.stride + travel) % 52;
+      if (travel < 76) now.stride = (last.stride + travel) % (span * 4);
     }
-    tracks.set(actor, current);
-    return current.stride >= 26 ? 1 : 0;
+    return [0, 1, 0, 2][Math.floor(now.stride / span)];
   }
   // A fresh deposit expands only on the affected actor. Its short onset
   // is cosmetic. Imported saves keep the actual amount and never replay it.
@@ -929,13 +975,12 @@
     const kind = morphology(e.kind), facing = e.facing || 1;
     const base = asset('creatures', kind, facing);
     const phase = creaturePhase(this, e, kind);
-    const pose = base && phase && asset('creatures', kind + '-step-' + phase, facing);
-    const png = pose && pose.entry.phase === phase && pose.entry.morphology === kind ? pose : base;
+    const pose = base && creaturePose(kind, facing, phase);
     const q = this.pos(e.x, this.game.zFor(e)), s = this.unit * (.85 + this.game.zFor(e) * .33);
     let body = false;
-    if (png) {
+    if (base) {
       this.shadow(q, (e.kind === 'queen' ? 85 : e.kind === 'facehugger' ? 30 : 45) * this.unit);
-      body = atWorld(this, png, q, s);
+      body = (pose && atWorld(this, pose, q, s)) || atWorld(this, base, q, s);
     }
     if (!body) fallback('alien', this, arguments);
     if (e.foam > .1) {
@@ -1312,31 +1357,39 @@
     // Legacy saves retain position and kind, but omit facing on remains.
     // Recover it only from a matching dead actor at exactly this position.
     const kind = morphology(e.kind);
-    const original = !e.facing && (kind === 'adult' || kind === 'queen') &&
-      this.game.rs.enemies.find(a => a.kind === e.kind && a.mode === 'dead' && a.hp === 0 &&
-        a.x === e.x && a.z === e.z);
-    const png = asset('corpses', kind, e.facing || original?.facing || 1);
-    if (!png) return fallback('corpse', this, arguments);
-    const z = this.game.zFor(e);
-    const scale = this.unit * (kind === 'adult' || kind === 'queen' ? .85 + z * .33 : 1);
-    // A grounded queen can cover the whole party even a fraction of a depth
-    // lane behind her. Fade only when her projected body crosses a party member.
-    if (kind === 'queen') {
-      const g = this.game, [left, , width] = png.entry.crop;
-      const half = width * png.scale * scale / 2;
-      const centre = e.x + (left + width / 2 - png.entry.pivot[0]) * png.flip * png.scale * scale;
-      const covered = actor => actor && g.zFor(actor) < z && Math.abs(actor.x - centre) < half + 18 * this.unit;
-      if (covered(g.p) || covered(g.state.companion)) {
-        const c = this.ctx;
-        c.save();
-        try {
-          c.globalAlpha *= .42;
-          if (atWorld(this, png, this.pos(e.x, z), scale)) return;
-        } finally { c.restore(); }
-        return fallback('corpse', this, arguments);
+    const original = this.game.rs.enemies.find(a => a.kind === e.kind && a.mode === 'dead' &&
+      a.hp === 0 && a.x === e.x && a.z === e.z);
+    const facing = e.facing || original?.facing || 1;
+    const base = asset('corpses', kind, facing);
+    if (!base) return fallback('corpse', this, arguments);
+    // A corpse in a restored profile has no preceding live observation.
+    // An uninterrupted transition briefly shows the last loss of support.
+    const last = original && previousTrack(this, original);
+    const fold = !this.reduced && last && this.game.state.stats.time - last.time < .28 &&
+      creaturePose(kind, facing, 'fold');
+    const z = this.game.zFor(e), q = this.pos(e.x, z);
+    const depth = this.unit * (.85 + z * .33);
+    const paintBody = png => {
+      const scale = png === base && kind === 'facehugger' ? this.unit : depth;
+      // A grounded queen can cover the party. Preserve the native cues
+      // behind her body throughout both stages of the descent.
+      if (kind === 'queen') {
+        const g = this.game, [left, , width] = png.entry.crop;
+        const half = width * png.scale * scale / 2;
+        const centre = e.x + (left + width / 2 - png.entry.pivot[0]) * png.flip * png.scale * scale;
+        const covered = actor => actor && g.zFor(actor) < z && Math.abs(actor.x - centre) < half + 18 * this.unit;
+        if (covered(g.p) || covered(g.state.companion)) {
+          const c = this.ctx;
+          c.save();
+          try {
+            c.globalAlpha *= .42;
+            return atWorld(this, png, q, scale);
+          } finally { c.restore(); }
+        }
       }
-    }
-    if (!atWorld(this, png, this.pos(e.x, z), scale)) return fallback('corpse', this, arguments);
+      return atWorld(this, png, q, scale);
+    };
+    if (!(fold && paintBody(fold)) && !paintBody(base)) return fallback('corpse', this, arguments);
   };
   R.egg = function (a, scale = 1) {
     const png = asset('organic', 'egg');

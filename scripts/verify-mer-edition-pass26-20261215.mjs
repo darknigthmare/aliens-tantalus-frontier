@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
+import { readReviewedBytes, readReviewedSource } from './completion-pass20.mjs';
 import { merVisualPathAdmission20261126 as admit, reviewedMerVisual20261126 } from './mer-des-chagrins-visual-admission-20261126.mjs';
 
 const root = 'dlc/sea-of-sorrows-visual/';
@@ -16,11 +17,17 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const fingerprint = data => sha(JSON.stringify(data));
 const version = '0.10.22';
 const parentCommit = '0d37f37fe72997dc2fb9bad21cce218146956715';
-const bible = json(docs + 'BIBLE_COMPLETION_20261126.json');
+// Reconstruct the complete reviewed entries, including the state of their
+// production histories before the following edition added new artwork.
+const bible = readReviewedSource(docs + 'BIBLE_COMPLETION_20261126.json',
+  'ec43c9ffb8c88df381728f679d0bcbabe47cc508f5d369372618bfa52437fdad');
 const { currentEdition: edition, currentWorkLedger: ledger, editionHistory: [previous, ...history] } = bible;
 const receipt = json(docs + 'VALIDATION_0_10_22.json');
 const generated = json(docs + 'GENERATION_0_10_22.json');
-const manifest = json(root + 'SPRITE_MANIFEST.json');
+const publishedFile = path => readReviewedSource(path, receipt.inputs.find(input => input.path === path).sha256);
+const manifest = publishedFile(root + 'SPRITE_MANIFEST.json');
+const runtime = publishedFile(root + 'RUNTIME_MANIFEST.json');
+const publishedBytes = path => readReviewedBytes(path, runtime.files.find(row => row.path === path).sha256);
 const { chantier, siteFeedback, galleryPlayer, civilReferences } = receipt;
 const poses = ['decor/excavator-lower', 'decor/excavator-curl'];
 const workId = 'MER-VEH-excavator-W02';
@@ -93,10 +100,11 @@ test('La Mer • trois résolutions et deux compléments de preuve parmi 576 tra
 });
 
 test('La Mer • le manifeste conserve 274 images et admet les deux poses de la fouille', () => {
-  const { files, manifest: runtime } = reviewedMerVisual20261126();
+  const { files } = reviewedMerVisual20261126();
   assert.equal(runtime.revision, version);
   assert.equal(runtime.files.length, 297);
   assert.equal(manifest.assets.length, 276);
+  assert.deepEqual(json(root + 'SPRITE_MANIFEST.json').assets.slice(0, 276), manifest.assets);
   assert.equal(fingerprint(manifest.assets.slice(0, 274)), '4c13093d19278169b86d0931b5118c2e3e646c55cdd7626ec9e924afaf2b38ec');
   assert.deepEqual(bible.currentEditionAssetIndex, manifest.assets.slice(274));
   assert.equal(edition.previousCompleteAssetRowsSha256, manifest.priorEdition0_10_21Integrity.completeAssetRowsSha256);
@@ -111,7 +119,7 @@ test('La Mer • le manifeste conserve 274 images et admet les deux poses de la 
   assert.equal(manifest.assets.filter(a => a.runtimeSurfaces.includes('world-renderer')).length, 248);
   assert.equal(manifest.coverage.interfaceOnlyAssets, 28);
   const context = {};
-  vm.runInNewContext(read(root + 'src/art-pack.js').toString('utf8'), context);
+  vm.runInNewContext(publishedBytes(root + 'src/art-pack.js').toString('utf8'), context);
   const pack = JSON.parse(JSON.stringify(context.SoSArtPack));
   assert.equal(pack.spriteCount, 276);
   assert.deepEqual(edition.assetIds, poses);
@@ -154,7 +162,7 @@ test('La Mer • les sources et les contrôles restent privés, les fichiers jou
   assert.equal(edition.completeAnimationCyclesCertified, false);
   assert.equal(receipt.generationRecord, edition.generationRecord);
   assert.equal(manifest.validation.receipt, docs + edition.validationRecord);
-  for (const input of [...receipt.inputs, ...generated.projectSources]) assert.equal(sha(read(input.path)), input.sha256, input.path);
+  for (const input of [...receipt.inputs, ...generated.projectSources]) assert.equal(sha(readReviewedBytes(input.path, input.sha256)), input.sha256, input.path);
   const inputPaths = new Set(receipt.inputs.map(input => input.path));
   for (const name of ['chantier', 'galerie', 'feedback']) assert.ok(inputPaths.has('scripts/qa-mer-' + name + '-pass26.py'));
   for (const path of [docs + edition.validationRecord, docs + edition.generationRecord, ...[...inputPaths].filter(p => p.startsWith('scripts/'))]) {
@@ -164,6 +172,7 @@ test('La Mer • les sources et les contrôles restent privés, les fichiers jou
   const { files } = reviewedMerVisual20261126();
   for (const name of ['index.html', 'galerie.html', 'src/art-pack.js', 'src/equipment-ui.js', 'src/png-renderer.js', 'src/gallery.js', 'src/site-feedback.js']) {
     assert.ok(admit(root + name, { built: true }));
+    assert.equal(sha(publishedBytes(root + name)), runtime.files.find(row => row.path === root + name).sha256, name);
     assert.equal(sha(read(root + name)), files.get(root + name).sha256, name);
   }
 });

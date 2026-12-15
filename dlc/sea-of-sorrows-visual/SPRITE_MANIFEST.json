@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "title": "La Mer des Chagrins — édition visuelle 0.10.22, fouilles et galerie animée",
+  "title": "La Mer des Chagrins — édition visuelle 0.10.23, mouvements des créatures",
   "date": "2026-12-15",
   "scope": "Presentation metadata for the immutable Sea of Sorrows 0.10.0 simulation",
   "counts": {
-    "pngFiles": 276,
+    "pngFiles": 287,
     "recoveredOriginalPng": 110,
     "preservedNewPng": 9,
-    "bytes": 535148091,
+    "bytes": 554397019,
     "categories": {
       "characters": 63,
       "corpses": 3,
-      "creatures": 6,
+      "creatures": 17,
       "decor": 76,
       "devices": 6,
       "doors": 5,
@@ -27,10 +27,10 @@
       "weapons": 4,
       "backdrop": 22
     },
-    "newContinuationPng": 157,
-    "newThisPassPng": 2,
+    "newContinuationPng": 168,
+    "newThisPassPng": 11,
     "reusedProjectPng": 0,
-    "generatedThisPassPng": 2
+    "generatedThisPassPng": 11
   },
   "coordinateContract": {
     "unit": "source-image-pixels",
@@ -56,9 +56,9 @@
     "obstacleKinds": 6,
     "baseCampaignRooms": 50,
     "baseCampaignObstaclePlacements": 120,
-    "runtimeWorldMappings": 248,
+    "runtimeWorldMappings": 259,
     "interfaceOnlyAssets": 28,
-    "galleryAssets": 276,
+    "galleryAssets": 287,
     "decorSprites": 76,
     "terrainKindsWithPngSurface": 22,
     "planetSprites": 2,
@@ -75,9 +75,9 @@
   "imageBytesModified": false,
   "sourceCodeReconstructed": true,
   "validation": {
-    "version": "0.10.22",
-    "stage": "scoped-excavator-gallery-and-feedback",
-    "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_22.json",
+    "version": "0.10.23",
+    "stage": "scoped-creature-movement-and-reactions",
+    "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_23.json",
     "canonicalOneToOneCertified": false,
     "fullNovelCompared": false
   },
@@ -93,7 +93,7 @@
     "The s39 viewport depicts LV-178. The travel log shows Earth after the crossing to Chicago. Both views are interpretations.",
     "Stocked lockers depict generic packages. The mine cage, medical props and orbital globe retain the scoped limitations documented in edition 0.10.4.",
     "Support-hand anatomy, grip occlusion and continuous timing across poses still require dedicated art refinement.",
-    "276 PNGs (248 world mappings, 28 interface illustrations). Complete creature animation, a manual campaign and a full comparison with the novel remain open.",
+    "287 PNGs (259 world mappings, 28 interface illustrations). The creature poses cover discrete game states. Anatomical interpolation, a manual campaign and a full comparison with the novel remain open.",
     "Two excavator poses accompany one survey in s21. No driving simulation or general mechanical cycle. The lowered bucket touches the bottom edge of its source image."
   ],
   "assets": [
@@ -21509,6 +21509,1055 @@
         "gallery",
         "world-renderer"
       ]
+    },
+    {
+      "id": "creatures/adult-step-2",
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/adult-step-2.png",
+      "sizeBytes": 1877062,
+      "sha256": "1a20ac405a670299902673c29947b0ae4a6e23e80d275d919c32d969b670b278",
+      "gitBlobSha": "45b0829524ad4977b86de1f9264976c0bb656842",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        14,
+        1519,
+        1024
+      ],
+      "visibleBoundsAlpha8": [
+        36,
+        22,
+        1517,
+        955
+      ],
+      "transparentPixelCount": 1148931,
+      "visiblePixelCountAlpha8": 378446,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/creatures/adult-step-2.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          34,
+          20,
+          1485,
+          937
+        ],
+        "pivot": [
+          945,
+          955
+        ],
+        "worldHeight": 145,
+        "facing": "right",
+        "label": "Adulte · second appui",
+        "sceneScope": [
+          "s19",
+          "s20",
+          "s21",
+          "s22",
+          "s23",
+          "s24",
+          "s25",
+          "s26",
+          "s27",
+          "s28",
+          "s29",
+          "s30",
+          "s31",
+          "s32",
+          "s34",
+          "s35",
+          "s36",
+          "s37",
+          "s48"
+        ],
+        "morphology": "adult",
+        "phase": 2,
+        "pose": "motion",
+        "kindScope": [
+          "adult",
+          "captureAdult"
+        ],
+        "stateSource": "creatures/adult"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels within the source canvas. PNG bytes unchanged.",
+        "pivotMethod": "Axe du corps projeté sur la ligne basse de la silhouette. Hauteur ajustée à la posture.",
+        "manualSourcePixelAnchors": {
+          "pivot": [
+            945,
+            955
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "L’adulte et le sujet de capture utilisent la même morphologie. Leurs identités de simulation restent distinctes. Le bras proche passe devant le thorax et le pied arrière quitte le sol."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-15",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/adult-step-2.png",
+        "gitBlobSha": "45b0829524ad4977b86de1f9264976c0bb656842",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_23.json",
+        "promptId": "creatures/adult-step-2",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/creatures/adult-step-1.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/adult-step-1.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "creatures/adult-ready",
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/adult-ready.png",
+      "sizeBytes": 1870600,
+      "sha256": "62d8f2a15830b762a3871fbc1e9b442c578e9d4bfa1ce1bad931d09c2641af88",
+      "gitBlobSha": "b5f2543614a51d15d9c5673eb5117b4a805c3921",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        1522,
+        1024
+      ],
+      "visibleBoundsAlpha8": [
+        63,
+        7,
+        1445,
+        1004
+      ],
+      "transparentPixelCount": 1128407,
+      "visiblePixelCountAlpha8": 373887,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/creatures/adult-ready.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          61,
+          5,
+          1386,
+          1001
+        ],
+        "pivot": [
+          1049,
+          1004
+        ],
+        "worldHeight": 145,
+        "facing": "right",
+        "label": "Adulte · alerte",
+        "sceneScope": [
+          "s19",
+          "s20",
+          "s21",
+          "s22",
+          "s23",
+          "s24",
+          "s25",
+          "s26",
+          "s27",
+          "s28",
+          "s29",
+          "s30",
+          "s31",
+          "s32",
+          "s34",
+          "s35",
+          "s36",
+          "s37",
+          "s48"
+        ],
+        "morphology": "adult",
+        "phase": "ready",
+        "pose": "ready",
+        "kindScope": [
+          "adult",
+          "captureAdult"
+        ],
+        "stateSource": "creatures/adult"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels within the source canvas. PNG bytes unchanged.",
+        "pivotMethod": "Axe du corps projeté sur la ligne basse de la silhouette. Hauteur ajustée à la posture.",
+        "manualSourcePixelAnchors": {
+          "pivot": [
+            1049,
+            1004
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "L’adulte et le sujet de capture utilisent la même morphologie. Leurs identités de simulation restent distinctes. Le buste se redresse et les deux mains remontent."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-15",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/adult-ready.png",
+        "gitBlobSha": "b5f2543614a51d15d9c5673eb5117b4a805c3921",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_23.json",
+        "promptId": "creatures/adult-ready",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/creatures/adult.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/adult.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "creatures/adult-reach",
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/adult-reach.png",
+      "sizeBytes": 1573349,
+      "sha256": "88d6b8c469bbbd6fcc08083d5ee42e7dd0864af3d66726957abbddf2d33cb6e8",
+      "gitBlobSha": "cb116fa1ce1af35644d9ebbaf0990849519af16b",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        19,
+        1526,
+        1014
+      ],
+      "visibleBoundsAlpha8": [
+        14,
+        386,
+        1523,
+        1012
+      ],
+      "transparentPixelCount": 1236097,
+      "visiblePixelCountAlpha8": 294646,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/creatures/adult-reach.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          12,
+          384,
+          1513,
+          630
+        ],
+        "pivot": [
+          746,
+          1012
+        ],
+        "worldHeight": 106,
+        "facing": "right",
+        "label": "Adulte · extension",
+        "sceneScope": [
+          "s19",
+          "s20",
+          "s21",
+          "s22",
+          "s23",
+          "s24",
+          "s25",
+          "s26",
+          "s27",
+          "s28",
+          "s29",
+          "s30",
+          "s31",
+          "s32",
+          "s34",
+          "s35",
+          "s36",
+          "s37",
+          "s48"
+        ],
+        "morphology": "adult",
+        "phase": "reach",
+        "pose": "reach",
+        "kindScope": [
+          "adult",
+          "captureAdult"
+        ],
+        "stateSource": "creatures/adult"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels within the source canvas. PNG bytes unchanged.",
+        "pivotMethod": "Axe du corps projeté sur la ligne basse de la silhouette. Hauteur ajustée à la posture.",
+        "manualSourcePixelAnchors": {
+          "pivot": [
+            746,
+            1012
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "L’adulte et le sujet de capture utilisent la même morphologie. Leurs identités de simulation restent distinctes. Les deux bras se tendent vers l’avant et le corps descend sur les appuis écartés."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-15",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/adult-reach.png",
+        "gitBlobSha": "cb116fa1ce1af35644d9ebbaf0990849519af16b",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_23.json",
+        "promptId": "creatures/adult-reach",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/creatures/adult.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/adult.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "creatures/adult-fold",
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/adult-fold.png",
+      "sizeBytes": 1664755,
+      "sha256": "259aa603f50c69b76d2cb76cbda6ee9d4026689c84ff7bb9a45e18ea8249bf07",
+      "gitBlobSha": "ada501f77e3bfe3a312980b2fe6014671676841b",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        19,
+        1524,
+        1024
+      ],
+      "visibleBoundsAlpha8": [
+        61,
+        209,
+        1474,
+        951
+      ],
+      "transparentPixelCount": 1178627,
+      "visiblePixelCountAlpha8": 359719,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/creatures/adult-fold.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          59,
+          207,
+          1417,
+          746
+        ],
+        "pivot": [
+          970,
+          951
+        ],
+        "worldHeight": 111,
+        "facing": "right",
+        "label": "Adulte · repli",
+        "sceneScope": [
+          "s19",
+          "s20",
+          "s21",
+          "s22",
+          "s23",
+          "s24",
+          "s25",
+          "s26",
+          "s27",
+          "s28",
+          "s29",
+          "s30",
+          "s31",
+          "s32",
+          "s34",
+          "s35",
+          "s36",
+          "s37",
+          "s48"
+        ],
+        "morphology": "adult",
+        "phase": "fold",
+        "pose": "fold",
+        "kindScope": [
+          "adult",
+          "captureAdult"
+        ],
+        "stateSource": "creatures/adult"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels within the source canvas. PNG bytes unchanged.",
+        "pivotMethod": "Axe du corps projeté sur la ligne basse de la silhouette. Hauteur ajustée à la posture.",
+        "manualSourcePixelAnchors": {
+          "pivot": [
+            970,
+            951
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "L’adulte et le sujet de capture utilisent la même morphologie. Leurs identités de simulation restent distinctes. Un genou et une main prennent appui au sol."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-15",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/adult-fold.png",
+        "gitBlobSha": "ada501f77e3bfe3a312980b2fe6014671676841b",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_23.json",
+        "promptId": "creatures/adult-fold",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/creatures/adult.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/adult.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "creatures/facehugger-step-1",
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger-step-1.png",
+      "sizeBytes": 1821909,
+      "sha256": "7f0329545b46a6b45be2b0c64e3f29ab58093c3e98e2c70a7c0c8de8eea95cba",
+      "gitBlobSha": "3411bea040238650e9e8eaa2856286556108b4a4",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        9,
+        1522,
+        1024
+      ],
+      "visibleBoundsAlpha8": [
+        89,
+        42,
+        1500,
+        904
+      ],
+      "transparentPixelCount": 1216660,
+      "visiblePixelCountAlpha8": 305248,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/creatures/facehugger-step-1.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          87,
+          40,
+          1415,
+          866
+        ],
+        "pivot": [
+          754,
+          904
+        ],
+        "worldHeight": 34,
+        "facing": "right",
+        "label": "Facehugger libre · premier appui",
+        "sceneScope": [
+          "s32",
+          "s50"
+        ],
+        "morphology": "facehugger",
+        "phase": 1,
+        "pose": "motion",
+        "kindScope": [
+          "facehugger"
+        ],
+        "stateSource": "creatures/facehugger"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels within the source canvas. PNG bytes unchanged.",
+        "pivotMethod": "Axe du corps projeté sur la ligne basse de la silhouette. Hauteur ajustée à la posture.",
+        "manualSourcePixelAnchors": {
+          "pivot": [
+            754,
+            904
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "La forme libre apparaît en s32 et s50. Les parasites attachés ont leurs propres poses. Les pattes du premier plan avancent sous le corps, la queue forme une boucle haute."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-15",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger-step-1.png",
+        "gitBlobSha": "3411bea040238650e9e8eaa2856286556108b4a4",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_23.json",
+        "promptId": "creatures/facehugger-step-1",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "creatures/facehugger-step-2",
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger-step-2.png",
+      "sizeBytes": 1664483,
+      "sha256": "1d1723773eb80e496bebc0f642a883d9ae3b1b336bd9c53570d2e6fb35b194c6",
+      "gitBlobSha": "ae982dab46c0134a59e3ec002daec6511fd57099",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        35,
+        1524,
+        997
+      ],
+      "visibleBoundsAlpha8": [
+        14,
+        129,
+        1512,
+        897
+      ],
+      "transparentPixelCount": 1268612,
+      "visiblePixelCountAlpha8": 273658,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/creatures/facehugger-step-2.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          12,
+          127,
+          1502,
+          772
+        ],
+        "pivot": [
+          754,
+          897
+        ],
+        "worldHeight": 30,
+        "facing": "right",
+        "label": "Facehugger libre · second appui",
+        "sceneScope": [
+          "s32",
+          "s50"
+        ],
+        "morphology": "facehugger",
+        "phase": 2,
+        "pose": "motion",
+        "kindScope": [
+          "facehugger"
+        ],
+        "stateSource": "creatures/facehugger"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels within the source canvas. PNG bytes unchanged.",
+        "pivotMethod": "Axe du corps projeté sur la ligne basse de la silhouette. Hauteur ajustée à la posture.",
+        "manualSourcePixelAnchors": {
+          "pivot": [
+            754,
+            897
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "La forme libre apparaît en s32 et s50. Les parasites attachés ont leurs propres poses. La patte avant s’étire et la queue redescend au niveau du corps."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-15",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger-step-2.png",
+        "gitBlobSha": "ae982dab46c0134a59e3ec002daec6511fd57099",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_23.json",
+        "promptId": "creatures/facehugger-step-2",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "creatures/facehugger-ready",
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger-ready.png",
+      "sizeBytes": 1909705,
+      "sha256": "4da61d77ea32e7e39de11f794d81ce065ee817d2e343c220411bec8bb6323dc5",
+      "gitBlobSha": "d36b2a0129da950ad127e0eb35cc3ed887841a8a",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        17,
+        1530,
+        1024
+      ],
+      "visibleBoundsAlpha8": [
+        44,
+        294,
+        1484,
+        824
+      ],
+      "transparentPixelCount": 1067231,
+      "visiblePixelCountAlpha8": 463282,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/creatures/facehugger-ready.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          42,
+          292,
+          1444,
+          534
+        ],
+        "pivot": [
+          754,
+          824
+        ],
+        "worldHeight": 18,
+        "facing": "right",
+        "label": "Facehugger libre · alerte",
+        "sceneScope": [
+          "s32",
+          "s50"
+        ],
+        "morphology": "facehugger",
+        "phase": "ready",
+        "pose": "ready",
+        "kindScope": [
+          "facehugger"
+        ],
+        "stateSource": "creatures/facehugger"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels within the source canvas. PNG bytes unchanged.",
+        "pivotMethod": "Axe du corps projeté sur la ligne basse de la silhouette. Hauteur ajustée à la posture.",
+        "manualSourcePixelAnchors": {
+          "pivot": [
+            754,
+            824
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "La forme libre apparaît en s32 et s50. Les parasites attachés ont leurs propres poses. Les pattes se resserrent autour du corps et la queue s’enroule."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-15",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger-ready.png",
+        "gitBlobSha": "d36b2a0129da950ad127e0eb35cc3ed887841a8a",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_23.json",
+        "promptId": "creatures/facehugger-ready",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "creatures/facehugger-reach",
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger-reach.png",
+      "sizeBytes": 1581753,
+      "sha256": "5f044e0f6ede6c6393c81ddfd26aa786b663eb28108373eeda79f31e7390ee19",
+      "gitBlobSha": "ce7b9684d65c5b53504f41e7451b7586ac29a307",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        8,
+        1522,
+        1024
+      ],
+      "visibleBoundsAlpha8": [
+        26,
+        64,
+        1507,
+        789
+      ],
+      "transparentPixelCount": 1258636,
+      "visiblePixelCountAlpha8": 246126,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/creatures/facehugger-reach.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          24,
+          62,
+          1485,
+          729
+        ],
+        "pivot": [
+          766,
+          927
+        ],
+        "worldHeight": 30,
+        "facing": "right",
+        "label": "Facehugger libre · extension",
+        "sceneScope": [
+          "s32",
+          "s50"
+        ],
+        "morphology": "facehugger",
+        "phase": "reach",
+        "pose": "reach",
+        "kindScope": [
+          "facehugger"
+        ],
+        "stateSource": "creatures/facehugger"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels within the source canvas. PNG bytes unchanged.",
+        "pivotMethod": "La pose en extension garde le pivot vertical de repos à 927 px pour dégager les pattes du sol.",
+        "manualSourcePixelAnchors": {
+          "pivot": [
+            766,
+            927
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "La forme libre apparaît en s32 et s50. Les parasites attachés ont leurs propres poses. Les pattes avant se déploient pendant que la queue se tend."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-15",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger-reach.png",
+        "gitBlobSha": "ce7b9684d65c5b53504f41e7451b7586ac29a307",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_23.json",
+        "promptId": "creatures/facehugger-reach",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "creatures/facehugger-fold",
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger-fold.png",
+      "sizeBytes": 1505297,
+      "sha256": "76e1f80b9150e2288ca6fb535dafa76c098b48a58675ab811ff928758fc7b40e",
+      "gitBlobSha": "fec590c20428c5d6c7e8b95bbba255880fe2be32",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        21,
+        1530,
+        1008
+      ],
+      "visibleBoundsAlpha8": [
+        65,
+        303,
+        1431,
+        723
+      ],
+      "transparentPixelCount": 1268193,
+      "visiblePixelCountAlpha8": 287475,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/creatures/facehugger-fold.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          63,
+          301,
+          1370,
+          424
+        ],
+        "pivot": [
+          830,
+          723
+        ],
+        "worldHeight": 16,
+        "facing": "right",
+        "label": "Facehugger libre · repli",
+        "sceneScope": [
+          "s32",
+          "s50"
+        ],
+        "morphology": "facehugger",
+        "phase": "fold",
+        "pose": "fold",
+        "kindScope": [
+          "facehugger"
+        ],
+        "stateSource": "creatures/facehugger"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels within the source canvas. PNG bytes unchanged.",
+        "pivotMethod": "Axe du corps projeté sur la ligne basse de la silhouette. Hauteur ajustée à la posture.",
+        "manualSourcePixelAnchors": {
+          "pivot": [
+            830,
+            723
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "La forme libre apparaît en s32 et s50. Les parasites attachés ont leurs propres poses. Les pattes se replient sous le corps posé au sol."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-15",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger-fold.png",
+        "gitBlobSha": "fec590c20428c5d6c7e8b95bbba255880fe2be32",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_23.json",
+        "promptId": "creatures/facehugger-fold",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "creatures/queen-reach",
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/queen-reach.png",
+      "sizeBytes": 2005793,
+      "sha256": "63a6be37bc28004e531ec7768ce9fd252b9356609214a27d6343ac59f5df321e",
+      "gitBlobSha": "7075a9e9c1fc777f483e6436a106efa90f50b8a7",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        12,
+        25,
+        1536,
+        1024
+      ],
+      "visibleBoundsAlpha8": [
+        17,
+        109,
+        1530,
+        949
+      ],
+      "transparentPixelCount": 1102564,
+      "visiblePixelCountAlpha8": 415334,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/creatures/queen-reach.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          15,
+          107,
+          1517,
+          844
+        ],
+        "pivot": [
+          593,
+          949
+        ],
+        "worldHeight": 425,
+        "facing": "right",
+        "label": "Reine · extension",
+        "sceneScope": [
+          "s33"
+        ],
+        "morphology": "queen",
+        "phase": "reach",
+        "pose": "reach",
+        "kindScope": [
+          "queen"
+        ],
+        "stateSource": "creatures/queen"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels within the source canvas. PNG bytes unchanged.",
+        "pivotMethod": "Axe du corps projeté sur la ligne basse de la silhouette. Hauteur ajustée à la posture.",
+        "manualSourcePixelAnchors": {
+          "pivot": [
+            593,
+            949
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "La reine reste à son emplacement en s33. Le torse s’avance et les deux grands bras se déploient. Les pieds gardent le même écart à l’écran."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-15",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/queen-reach.png",
+        "gitBlobSha": "7075a9e9c1fc777f483e6436a106efa90f50b8a7",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_23.json",
+        "promptId": "creatures/queen-reach",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/creatures/queen.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/queen.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "creatures/queen-fold",
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/queen-fold.png",
+      "sizeBytes": 1774222,
+      "sha256": "7ed0990002e42d72172cd41618de16fa58c38929ddc205ae85e18da5e7968900",
+      "gitBlobSha": "edcfcdb884debbc215fb9bb005f1addbba640aca",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        17,
+        19,
+        1512,
+        1024
+      ],
+      "visibleBoundsAlpha8": [
+        20,
+        208,
+        1498,
+        901
+      ],
+      "transparentPixelCount": 1119482,
+      "visiblePixelCountAlpha8": 420310,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/creatures/queen-fold.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          18,
+          206,
+          1482,
+          697
+        ],
+        "pivot": [
+          800,
+          901
+        ],
+        "worldHeight": 295,
+        "facing": "right",
+        "label": "Reine · repli",
+        "sceneScope": [
+          "s33"
+        ],
+        "morphology": "queen",
+        "phase": "fold",
+        "pose": "fold",
+        "kindScope": [
+          "queen"
+        ],
+        "stateSource": "creatures/queen"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels within the source canvas. PNG bytes unchanged.",
+        "pivotMethod": "Axe du corps projeté sur la ligne basse de la silhouette. Hauteur ajustée à la posture.",
+        "manualSourcePixelAnchors": {
+          "pivot": [
+            800,
+            901
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "La reine reste à son emplacement en s33. La tête s’abaisse sur les appuis antérieurs et les pattes fléchissent."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-15",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/queen-fold.png",
+        "gitBlobSha": "edcfcdb884debbc215fb9bb005f1addbba640aca",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_23.json",
+        "promptId": "creatures/queen-fold",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/creatures/queen.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/queen.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
     }
   ],
   "referenceSources": [
@@ -21882,6 +22931,18 @@
     "version": "0.10.21",
     "stage": "scoped-stock-map-and-effect-review",
     "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_21.json",
+    "canonicalOneToOneCertified": false,
+    "fullNovelCompared": false
+  },
+  "priorEdition0_10_22Integrity": {
+    "uniquePng": 276,
+    "completeAssetRowsSha256": "604ad9d696ed33520e2f70eb6884889974eb10d4dfea07bf3ac53eadf82bb33f",
+    "sourceBytesAndCompleteMetadataPreserved": true
+  },
+  "priorEdition0_10_22Validation": {
+    "version": "0.10.22",
+    "stage": "scoped-excavator-gallery-and-feedback",
+    "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_22.json",
     "canonicalOneToOneCertified": false,
     "fullNovelCompared": false
   }

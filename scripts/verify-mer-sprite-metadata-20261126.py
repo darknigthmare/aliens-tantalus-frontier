@@ -713,7 +713,54 @@ PASS26_PNGS = {
         "sizeBytes": 2294535
     }
 }
-NEW_PNGS = {**PASS26_PNGS, **PASS24_PNGS, **PASS23_PNGS, **PASS21_PNGS, **ARCHIVE_PNGS, **VOYAGE_PNGS, **GESTURE_PNGS, **MACHINE_PNGS, **ESCORT_PNGS, **DIALOGUE_PNGS, **PASSAGE_PNGS, **NEW_FLOORS, **BACKDROP_PNGS, **WALK_PNGS, **COMPLETION_PNGS, **STATE_PNGS, **CONTINUATION_PNGS, **INTERIOR_PNGS, **INDUSTRIAL_PNGS}
+PUBLISHED_0_10_22_ROWS_SHA256 = '604ad9d696ed33520e2f70eb6884889974eb10d4dfea07bf3ac53eadf82bb33f'
+PASS27_PNGS = {
+    "creatures/adult-step-2": {
+        "sha256": "1a20ac405a670299902673c29947b0ae4a6e23e80d275d919c32d969b670b278",
+        "sizeBytes": 1877062
+    },
+    "creatures/adult-ready": {
+        "sha256": "62d8f2a15830b762a3871fbc1e9b442c578e9d4bfa1ce1bad931d09c2641af88",
+        "sizeBytes": 1870600
+    },
+    "creatures/adult-reach": {
+        "sha256": "88d6b8c469bbbd6fcc08083d5ee42e7dd0864af3d66726957abbddf2d33cb6e8",
+        "sizeBytes": 1573349
+    },
+    "creatures/adult-fold": {
+        "sha256": "259aa603f50c69b76d2cb76cbda6ee9d4026689c84ff7bb9a45e18ea8249bf07",
+        "sizeBytes": 1664755
+    },
+    "creatures/facehugger-step-1": {
+        "sha256": "7f0329545b46a6b45be2b0c64e3f29ab58093c3e98e2c70a7c0c8de8eea95cba",
+        "sizeBytes": 1821909
+    },
+    "creatures/facehugger-step-2": {
+        "sha256": "1d1723773eb80e496bebc0f642a883d9ae3b1b336bd9c53570d2e6fb35b194c6",
+        "sizeBytes": 1664483
+    },
+    "creatures/facehugger-ready": {
+        "sha256": "4da61d77ea32e7e39de11f794d81ce065ee817d2e343c220411bec8bb6323dc5",
+        "sizeBytes": 1909705
+    },
+    "creatures/facehugger-reach": {
+        "sha256": "5f044e0f6ede6c6393c81ddfd26aa786b663eb28108373eeda79f31e7390ee19",
+        "sizeBytes": 1581753
+    },
+    "creatures/facehugger-fold": {
+        "sha256": "76e1f80b9150e2288ca6fb535dafa76c098b48a58675ab811ff928758fc7b40e",
+        "sizeBytes": 1505297
+    },
+    "creatures/queen-reach": {
+        "sha256": "63a6be37bc28004e531ec7768ce9fd252b9356609214a27d6343ac59f5df321e",
+        "sizeBytes": 2005793
+    },
+    "creatures/queen-fold": {
+        "sha256": "7ed0990002e42d72172cd41618de16fa58c38929ddc205ae85e18da5e7968900",
+        "sizeBytes": 1774222
+    }
+}
+NEW_PNGS = {**PASS27_PNGS, **PASS26_PNGS, **PASS24_PNGS, **PASS23_PNGS, **PASS21_PNGS, **ARCHIVE_PNGS, **VOYAGE_PNGS, **GESTURE_PNGS, **MACHINE_PNGS, **ESCORT_PNGS, **DIALOGUE_PNGS, **PASSAGE_PNGS, **NEW_FLOORS, **BACKDROP_PNGS, **WALK_PNGS, **COMPLETION_PNGS, **STATE_PNGS, **CONTINUATION_PNGS, **INTERIOR_PNGS, **INDUSTRIAL_PNGS}
 PUBLISHED_0_10_4_ROWS_SHA256 = '2335f0c8d687753d567479510b5208180b1f1724aa22070a3649a825b7d66f43'
 PREVIOUS_ASSET_ROWS_SHA256 = 'b7458b3d7667db1e2acd819ca18a83267e637ab3351b31b4e3818a3bcd86be34'
 
@@ -734,8 +781,8 @@ def verify(repo):
     entries = {f'{category}/{ident}': entry for category, group in pack['assets'].items() for ident, entry in group.items()}
     rows = manifest['assets']
     require(pack['version'] == 1, 'Unexpected coordinate contract')
-    require(len(rows) == len(entries) == len(actual) == 276, 'Expected 276 individual PNG assets')
-    require(pack['spriteCount'] == manifest['counts']['pngFiles'] == 276, 'Declared PNG counts differ')
+    require(len(rows) == len(entries) == len(actual) == 287, 'Expected 287 individual PNG assets')
+    require(pack['spriteCount'] == manifest['counts']['pngFiles'] == 287, 'Declared PNG counts differ')
     require(len({r['id'] for r in rows}) == len(rows), 'Duplicate asset identifiers')
     require({r['metadata']['src'] for r in rows} == set(actual), 'PNG inventory is not exact')
     require(manifest['canonicalOneToOneCertified'] is False, 'Unsupported canon certification')
@@ -748,8 +795,13 @@ def verify(repo):
     require(sum(row['sizeBytes'] for row in historical) == HISTORICAL_BYTES, 'Historical PNG byte total changed')
     require(sha256(records).hexdigest() == HISTORICAL_DIGEST, 'Historical PNG hashes or identifiers changed')
     require(manifest['historicalIntegrity']['sha256'] == HISTORICAL_DIGEST, 'Historical digest declaration differs')
-    published_0_10_21_rows = rows[:274]
-    require([row['id'] for row in rows[274:]] == list(PASS26_PNGS), 'Appended excavator poses differ')
+    published_0_10_22_rows = rows[:276]
+    require([row['id'] for row in rows[276:]] == list(PASS27_PNGS), 'Appended creature poses differ')
+    published_0_10_22_bytes = json.dumps(published_0_10_22_rows, ensure_ascii=False, separators=(',', ':')).encode()
+    require(sha256(published_0_10_22_bytes).hexdigest() == PUBLISHED_0_10_22_ROWS_SHA256, 'Published 0.10.22 asset metadata changed')
+    require(manifest['priorEdition0_10_22Integrity']['completeAssetRowsSha256'] == PUBLISHED_0_10_22_ROWS_SHA256, '0.10.22 preservation pin differs')
+    published_0_10_21_rows = published_0_10_22_rows[:274]
+    require([row['id'] for row in published_0_10_22_rows[274:]] == list(PASS26_PNGS), 'Appended excavator poses differ')
     published_0_10_21_bytes = json.dumps(published_0_10_21_rows, ensure_ascii=False, separators=(',', ':')).encode()
     require(sha256(published_0_10_21_bytes).hexdigest() == PUBLISHED_0_10_21_ROWS_SHA256, 'Published 0.10.21 asset metadata changed')
     require(manifest['priorEdition0_10_21Integrity']['completeAssetRowsSha256'] == PUBLISHED_0_10_21_ROWS_SHA256, '0.10.21 preservation pin differs')
@@ -919,10 +971,28 @@ def verify(repo):
         elif key in NEW_PNGS:
             require(provenance.get('kind') == 'imagegen-new-source' and provenance.get('generator') == 'image_gen',
                     f'{key}: new generation must not be classified as recovered artwork')
-            require(source_path == row['path'] and provenance.get('generatedOn') == ('2026-12-15' if key in PASS26_PNGS else
+            require(source_path == row['path'] and provenance.get('generatedOn') == ('2026-12-15' if key in PASS27_PNGS or key in PASS26_PNGS else
                     '2026-12-14' if key in PASS24_PNGS or key in PASS23_PNGS or key in PASS21_PNGS or key in ARCHIVE_PNGS or key in VOYAGE_PNGS or key in GESTURE_PNGS or key in MACHINE_PNGS or key in ESCORT_PNGS or key in DIALOGUE_PNGS else '2026-12-13' if key in PASSAGE_PNGS or key in LAST_PANORAMA_PNGS or key in NEW_FLOORS else '2026-12-12' if key in INDUSTRIAL_PNGS or key in BACKDROP_PNGS else '2026-12-10' if key in INTERIOR_PNGS else '2026-11-26'),
                     f'{key}: new source provenance differs')
-            if key in PASS26_PNGS:
+            if key in PASS27_PNGS:
+                source, movement = key.split('-', 1)
+                reference = 'creatures/adult-step-1' if key == 'creatures/adult-step-2' else source
+                require(provenance['promptId'] == key and
+                        provenance['promptSource'] == 'docs/mer-des-chagrins-20261126/GENERATION_0_10_23.json' and
+                        provenance['referenceSourcePath'] == 'dlc/sea-of-sorrows-visual/' + entries[reference]['src'],
+                        f'{key}: wrong creature reference')
+                walking = movement.startswith('step-')
+                require(row['runtimeSurfaces'] == ['gallery', 'world-renderer'] and entry['stateSource'] == source
+                        and entry['morphology'] == source.split('/')[1] and entry['facing'] == entries[source]['facing']
+                        and entry['phase'] == (int(movement[-1]) if walking else movement)
+                        and entry['pose'] == ('motion' if walking else movement),
+                        f'{key}: creature pose or direction differs')
+                # The airborne cel keeps its resting baseline below its visible
+                # silhouette. Every ground pose lands on the lower alpha bound.
+                baseline = entries[source]['pivot'][1] if key == 'creatures/facehugger-reach' else bounds[3]
+                require(entry['pivot'][1] == baseline and bounds[0] < entry['pivot'][0] < bounds[2],
+                        f'{key}: misplaced ground anchor')
+            elif key in PASS26_PNGS:
                 base_pose = entries['decor/excavator']
                 require(provenance['promptId'] == key and
                         provenance['promptSource'] == 'docs/mer-des-chagrins-20261126/GENERATION_0_10_22.json' and
@@ -1126,11 +1196,11 @@ def verify(repo):
         require(source_path and (repo / source_path).is_file(), f'{key}: original source file missing')
         require((repo / source_path).read_bytes() == data, f'{key}: original PNG bytes were changed')
 
-    require(len(hashes) == 276, 'Duplicate PNG content assigned to different assets')
-    require(total == manifest['counts']['bytes'] == 535148091, 'Unexpected PNG byte total')
+    require(len(hashes) == 287, 'Duplicate PNG content assigned to different assets')
+    require(total == manifest['counts']['bytes'] == 554397019, 'Unexpected PNG byte total')
     require(manifest['counts']['recoveredOriginalPng'] == 110 and manifest['counts']['preservedNewPng'] == 9 and
-            manifest['counts']['newContinuationPng'] == 157 and manifest['counts']['newThisPassPng'] == 2, 'Recovery and new-generation counts are conflated')
-    require(manifest['counts']['generatedThisPassPng'] == len(PASS26_PNGS) and
+            manifest['counts']['newContinuationPng'] == 168 and manifest['counts']['newThisPassPng'] == 11, 'Recovery and new-generation counts are conflated')
+    require(manifest['counts']['generatedThisPassPng'] == len(PASS27_PNGS) and
             manifest['counts']['reusedProjectPng'] == 0, 'Generated and reused counts differ')
     require(dict(sorted(Counter(key.split('/')[0] for key in entries).items())) == manifest['counts']['categories'], 'Category inventory differs')
     for key in ['characters/decker-ready', 'characters/decker-crouch-ready', 'characters/decker-dodge-ready', 'characters/manning-ready']:
@@ -1240,9 +1310,9 @@ def verify(repo):
             (frame['width'], frame['height']) == (panel['width'], panel['height']), 'Door panel/frame source canvases differ')
     return {'verifiedPngFiles': len(rows), 'verifiedBytes': total, 'uniquePngHashes': len(hashes),
             'historicalPngFilesUnchanged': HISTORICAL_COUNT, 'historicalInventorySha256': HISTORICAL_DIGEST,
-            'previousEditionPngAndMetadataUnchanged': 274, 'previousEditionAssetRowsSha256': PUBLISHED_0_10_21_ROWS_SHA256,
-            'newThisEditionPngFiles': len(PASS26_PNGS), 'reusedThisEdition': 0,
-            'generatedThisEdition': len(PASS26_PNGS), 'newSourcePngFiles': len(NEW_PNGS) - len(PASS21_PROJECT_SOURCES), 'categories': manifest['counts']['categories'], 'browserGameplayCertified': False}
+            'previousEditionPngAndMetadataUnchanged': 276, 'previousEditionAssetRowsSha256': PUBLISHED_0_10_22_ROWS_SHA256,
+            'newThisEditionPngFiles': len(PASS27_PNGS), 'reusedThisEdition': 0,
+            'generatedThisEdition': len(PASS27_PNGS), 'newSourcePngFiles': len(NEW_PNGS) - len(PASS21_PROJECT_SOURCES), 'categories': manifest['counts']['categories'], 'browserGameplayCertified': False}
 
 
 if __name__ == '__main__':

@@ -1,0 +1,386 @@
+{
+  "schema": 1,
+  "version": "0.10.23",
+  "date": "2026-12-15",
+  "parentCommit": "f00403fbb2a1fa42fbca68bd60bc02da033062d9",
+  "newOriginalPngs": 11,
+  "successfulImageCalls": 11,
+  "admittedPngs": 11,
+  "supersededCandidates": [],
+  "refusedNewAssetIds": [],
+  "reusedProjectAssetIds": [],
+  "refusedRequests": [],
+  "generator": "image_gen",
+  "transparentBackground": true,
+  "pixelEditing": false,
+  "canonicalOneToOneCertified": false,
+  "projectSources": [
+    {
+      "path": "dlc/sea-of-sorrows/data/campaign.json",
+      "sha256": "9e6a975031967dc2a18709f24e6cc23523c2418c827c8af6ac09a63e6a0bddf0"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/src/core.js",
+      "sha256": "987dfd21417803619c2dfbe655f9daba090684d88a27ae3f406cf7988fb7001d"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/adult-step-1.png",
+      "sha256": "1445f5efa94179ad816faa928f3a579c010f7a607704d14477071945e16cfc46"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/adult.png",
+      "sha256": "c791a14045116531425d270c3edd61384b063d82a0bddf4e23195e9397ecb65f"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger.png",
+      "sha256": "8e7d0cca0e4c78ae9baaff939a8c8a540571f476b93fe11ed5b9e6d04bb2b2a9"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/queen.png",
+      "sha256": "0f882eff7928bcd130d09676e3117616656de7dc9c8e401c85b2ded8857f6251"
+    }
+  ],
+  "assets": [
+    {
+      "id": "creatures/adult-step-2",
+      "label": "Adulte · second appui",
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/adult-step-2.png",
+      "sha256": "1a20ac405a670299902673c29947b0ae4a6e23e80d275d919c32d969b670b278",
+      "sizeBytes": 1877062,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "L’adulte et le sujet de capture utilisent la même morphologie. Leurs identités de simulation restent distinctes.",
+      "adaptation": "Le bras proche passe devant le thorax et le pied arrière quitte le sol. Le dessin du mouvement est une interprétation de la silhouette fournie par le projet.",
+      "roomIds": [
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s30",
+        "s31",
+        "s32",
+        "s34",
+        "s35",
+        "s36",
+        "s37",
+        "s48"
+      ],
+      "prompt": "Edit this supplied game asset to draw ONE additional animation cel of this same model. Full body isolated PNG, clear alpha around silhouette, transparent background, single 1536 x 1024 landscape canvas. Preserve the exact model, proportions, detailing and coloration from the supplied sprite. Same side view facing RIGHT, same lighting, camera, scale and texture. Draw the OPPOSITE contact of the running gait. Swing the NEAR arm strongly forward to the right, near elbow bent, hand at chest height reaching far right, and near leg trailing back to the left, back toes lifted. The FAR leg is planted out in front to the right, the far arm goes back on the far side of the ribs. Keep the hips and shoulder slightly higher, the head facing right and the tail curving lower to the left. This should read as a distinct reverse stride, without mirroring the character. Retain the ribbed long domed head, the back tubes, exactly two arms, two legs and one long segmented tail. Match the subtly pixelated outlines, glossy charcoal and warm ivory rim lights of the original game art. Clean animation cel. Keep at least 15px margin around all extremities. No text, no ground, no shadow, no halo, no other objects, no additional creatures or people.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/adult-step-1.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/creatures/adult-step-1.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "1445f5efa94179ad816faa928f3a579c010f7a607704d14477071945e16cfc46"
+    },
+    {
+      "id": "creatures/adult-ready",
+      "label": "Adulte · alerte",
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/adult-ready.png",
+      "sha256": "62d8f2a15830b762a3871fbc1e9b442c578e9d4bfa1ce1bad931d09c2641af88",
+      "sizeBytes": 1870600,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "L’adulte et le sujet de capture utilisent la même morphologie. Leurs identités de simulation restent distinctes.",
+      "adaptation": "Le buste se redresse et les deux mains remontent. Le dessin du mouvement est une interprétation de la silhouette fournie par le projet.",
+      "roomIds": [
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s30",
+        "s31",
+        "s32",
+        "s34",
+        "s35",
+        "s36",
+        "s37",
+        "s48"
+      ],
+      "prompt": "Edit this supplied game asset to draw ONE additional animation cel of this same model. Full body isolated PNG, clear alpha around silhouette, transparent background, single 1536 x 1024 landscape canvas. Preserve the exact model, proportions, detailing and coloration from the supplied sprite. Same side view facing RIGHT, same lighting, camera, scale and texture. Anticipation pose. Feet planted, knees slightly more bent, tail tip curls UP far to the left. Pull upper body and shoulders upright and back, chin lifted to the upper right, both elbows bent so the two long hands are held distinctly up at chest height in front of it, palms open, fingers apart. Strong readable silhouette. Retain the ribbed long domed head, the back tubes, exactly two arms, two legs and one long segmented tail. Match the subtly pixelated outlines, glossy charcoal and warm ivory rim lights of the original game art. Clean animation cel. Keep at least 15px margin around all extremities. No text, no ground, no shadow, no halo, no other objects, no additional creatures or people.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/adult.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/creatures/adult.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "c791a14045116531425d270c3edd61384b063d82a0bddf4e23195e9397ecb65f"
+    },
+    {
+      "id": "creatures/adult-reach",
+      "label": "Adulte · extension",
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/adult-reach.png",
+      "sha256": "88d6b8c469bbbd6fcc08083d5ee42e7dd0864af3d66726957abbddf2d33cb6e8",
+      "sizeBytes": 1573349,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "L’adulte et le sujet de capture utilisent la même morphologie. Leurs identités de simulation restent distinctes.",
+      "adaptation": "Les deux bras se tendent vers l’avant et le corps descend sur les appuis écartés. Le dessin du mouvement est une interprétation de la silhouette fournie par le projet.",
+      "roomIds": [
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s30",
+        "s31",
+        "s32",
+        "s34",
+        "s35",
+        "s36",
+        "s37",
+        "s48"
+      ],
+      "prompt": "Edit this supplied game asset to draw ONE additional animation cel of this same model. Full body isolated PNG, clear alpha around silhouette, transparent background, single 1536 x 1024 landscape canvas. Preserve the exact model, proportions, detailing and coloration from the supplied sprite. Same side view facing RIGHT, same lighting, camera, scale and texture. Extension pose, torso tilted forward almost horizontal to the right in a long dynamic counterbalanced runner’s reach, front knee deeply bent supporting the weight, trailing leg stretches back, exactly TWO long arms extending strongly in front toward the right at shoulder height with spread fingers. Bring its head down over its front knee, just behind its outstretched hands, keep tail extended backward left, curling slightly. Leave transparent space above it, keep the feet on the ground at the bottom. Retain the ribbed long domed head, the back tubes, exactly two arms, two legs and one long segmented tail. Match the subtly pixelated outlines, glossy charcoal and warm ivory rim lights of the original game art. Clean animation cel. Keep at least 15px margin around all extremities. No text, no ground, no shadow, no halo, no other objects, no additional creatures or people.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/adult.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/creatures/adult.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "c791a14045116531425d270c3edd61384b063d82a0bddf4e23195e9397ecb65f"
+    },
+    {
+      "id": "creatures/adult-fold",
+      "label": "Adulte · repli",
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/adult-fold.png",
+      "sha256": "259aa603f50c69b76d2cb76cbda6ee9d4026689c84ff7bb9a45e18ea8249bf07",
+      "sizeBytes": 1664755,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "L’adulte et le sujet de capture utilisent la même morphologie. Leurs identités de simulation restent distinctes.",
+      "adaptation": "Un genou et une main prennent appui au sol. Le dessin du mouvement est une interprétation de la silhouette fournie par le projet.",
+      "roomIds": [
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s30",
+        "s31",
+        "s32",
+        "s34",
+        "s35",
+        "s36",
+        "s37",
+        "s48"
+      ],
+      "prompt": "Edit this supplied game asset to draw ONE additional animation cel of this same model. Full body isolated PNG, clear alpha around silhouette, transparent background, single 1536 x 1024 landscape canvas. Preserve the exact model, proportions, detailing and coloration from the supplied sprite. Same side view facing RIGHT, same lighting, camera, scale and texture. Very LOW folded kneeling pose, torso bows over legs, forward knee and foot planted, other knee touching ground, two elbows bent, one palm bracing lightly on ground in front of the toes. Large domed head dipped forward and down to knee height facing right. Long tail pooling behind and curving back left. A clear intermediate pose, partly upright and balancing, not lying flat. Same size of head and body, clear space above. Retain the ribbed long domed head, the back tubes, exactly two arms, two legs and one long segmented tail. Match the subtly pixelated outlines, glossy charcoal and warm ivory rim lights of the original game art. Clean animation cel. Keep at least 15px margin around all extremities. No text, no ground, no shadow, no halo, no other objects, no additional creatures or people.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/adult.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/creatures/adult.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "c791a14045116531425d270c3edd61384b063d82a0bddf4e23195e9397ecb65f"
+    },
+    {
+      "id": "creatures/facehugger-step-1",
+      "label": "Facehugger libre · premier appui",
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger-step-1.png",
+      "sha256": "7f0329545b46a6b45be2b0c64e3f29ab58093c3e98e2c70a7c0c8de8eea95cba",
+      "sizeBytes": 1821909,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "La forme libre apparaît en s32 et s50. Les parasites attachés ont leurs propres poses.",
+      "adaptation": "Les pattes du premier plan avancent sous le corps, la queue forme une boucle haute. Le dessin du mouvement est une interprétation de la silhouette fournie par le projet.",
+      "roomIds": [
+        "s32",
+        "s50"
+      ],
+      "prompt": "Edit this supplied game asset to draw ONE additional animation cel of this same model. Full body isolated PNG, clear alpha around silhouette, transparent background, single 1536 x 1024 landscape canvas. Preserve the exact model, proportions, detailing and coloration from the supplied sprite. Same side view facing RIGHT, same lighting, camera, scale and texture. Show the first distinct contact step of its scuttling gait to the right. Nearest rear leg sweeps backward diagonally left to support it, foremost leg bends upwards off ground, and opposite pair reach forward to right. Curl the tail high in a generous arch above and to the left of the body. Keep body centered at same position. Exactly eight bony jointed walking legs in four bilateral pairs, the two muted peach side lobes, one segmented tail, warm ivory highlights as in reference. Clean animation cel. Keep at least 15px margin around all extremities. No text, no ground, no shadow, no halo, no other objects, no additional creatures or people.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "8e7d0cca0e4c78ae9baaff939a8c8a540571f476b93fe11ed5b9e6d04bb2b2a9"
+    },
+    {
+      "id": "creatures/facehugger-step-2",
+      "label": "Facehugger libre · second appui",
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger-step-2.png",
+      "sha256": "1d1723773eb80e496bebc0f642a883d9ae3b1b336bd9c53570d2e6fb35b194c6",
+      "sizeBytes": 1664483,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "La forme libre apparaît en s32 et s50. Les parasites attachés ont leurs propres poses.",
+      "adaptation": "La patte avant s’étire et la queue redescend au niveau du corps. Le dessin du mouvement est une interprétation de la silhouette fournie par le projet.",
+      "roomIds": [
+        "s32",
+        "s50"
+      ],
+      "prompt": "Edit this supplied game asset to draw ONE additional animation cel of this same model. Full body isolated PNG, clear alpha around silhouette, transparent background, single 1536 x 1024 landscape canvas. Preserve the exact model, proportions, detailing and coloration from the supplied sprite. Same side view facing RIGHT, same lighting, camera, scale and texture. Show the second, opposite step of its quick scuttling gait to the right. The nearest front leg stretches down and forward, widely planted, nearest rear leg is tucked up under it and other alternating legs curl slightly upward. Tail snakes very LOW to the left with a pronounced S curve and lifted fingertip. Keep body centered in the same position. Exactly eight bony jointed walking legs in four bilateral pairs, the two muted peach side lobes, one segmented tail, warm ivory highlights as in reference. Clean animation cel. Keep at least 15px margin around all extremities. No text, no ground, no shadow, no halo, no other objects, no additional creatures or people.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "8e7d0cca0e4c78ae9baaff939a8c8a540571f476b93fe11ed5b9e6d04bb2b2a9"
+    },
+    {
+      "id": "creatures/facehugger-ready",
+      "label": "Facehugger libre · alerte",
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger-ready.png",
+      "sha256": "4da61d77ea32e7e39de11f794d81ce065ee817d2e343c220411bec8bb6323dc5",
+      "sizeBytes": 1909705,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "La forme libre apparaît en s32 et s50. Les parasites attachés ont leurs propres poses.",
+      "adaptation": "Les pattes se resserrent autour du corps et la queue s’enroule. Le dessin du mouvement est une interprétation de la silhouette fournie par le projet.",
+      "roomIds": [
+        "s32",
+        "s50"
+      ],
+      "prompt": "Edit this supplied game asset to draw ONE additional animation cel of this same model. Full body isolated PNG, clear alpha around silhouette, transparent background, single 1536 x 1024 landscape canvas. Preserve the exact model, proportions, detailing and coloration from the supplied sprite. Same side view facing RIGHT, same lighting, camera, scale and texture. Compress its body into a compact springy crouch. Raise its jointed knees high in steep arches, rest its body low on the ground, draw its feet inward nearer to the body. Coil its long tail in one tight, vertical spiral on the left, the tip inside the circle. Omit any ground surface. Exactly eight bony jointed walking legs in four bilateral pairs, the two muted peach side lobes, one segmented tail, warm ivory highlights as in reference. Clean animation cel. Keep at least 15px margin around all extremities. No text, no ground, no shadow, no halo, no other objects, no additional creatures or people.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "8e7d0cca0e4c78ae9baaff939a8c8a540571f476b93fe11ed5b9e6d04bb2b2a9"
+    },
+    {
+      "id": "creatures/facehugger-reach",
+      "label": "Facehugger libre · extension",
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger-reach.png",
+      "sha256": "5f044e0f6ede6c6393c81ddfd26aa786b663eb28108373eeda79f31e7390ee19",
+      "sizeBytes": 1581753,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "La forme libre apparaît en s32 et s50. Les parasites attachés ont leurs propres poses.",
+      "adaptation": "Les pattes avant se déploient pendant que la queue se tend. Le dessin du mouvement est une interprétation de la silhouette fournie par le projet.",
+      "roomIds": [
+        "s32",
+        "s50"
+      ],
+      "prompt": "Edit this supplied game asset to draw ONE additional animation cel of this same model. Full body isolated PNG, clear alpha around silhouette, transparent background, single 1536 x 1024 landscape canvas. Preserve the exact model, proportions, detailing and coloration from the supplied sprite. Same side view facing RIGHT, same lighting, camera, scale and texture. An aerial extension, seen in the same three quarter profile. The central body is tilted up to the right and its eight articulated legs fan open dramatically, raised and extended forward to the right with fingertips outstretched. Tail streams behind it to the left, nearly straight with a subtle wave. This must read as a clear leap. No other subjects, just the airborne sprite. Exactly eight bony jointed walking legs in four bilateral pairs, the two muted peach side lobes, one segmented tail, warm ivory highlights as in reference. Clean animation cel. Keep at least 15px margin around all extremities. No text, no ground, no shadow, no halo, no other objects, no additional creatures or people.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "8e7d0cca0e4c78ae9baaff939a8c8a540571f476b93fe11ed5b9e6d04bb2b2a9"
+    },
+    {
+      "id": "creatures/facehugger-fold",
+      "label": "Facehugger libre · repli",
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger-fold.png",
+      "sha256": "76e1f80b9150e2288ca6fb535dafa76c098b48a58675ab811ff928758fc7b40e",
+      "sizeBytes": 1505297,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "La forme libre apparaît en s32 et s50. Les parasites attachés ont leurs propres poses.",
+      "adaptation": "Les pattes se replient sous le corps posé au sol. Le dessin du mouvement est une interprétation de la silhouette fournie par le projet.",
+      "roomIds": [
+        "s32",
+        "s50"
+      ],
+      "prompt": "Edit this supplied game asset to draw ONE additional animation cel of this same model. Full body isolated PNG, clear alpha around silhouette, transparent background, single 1536 x 1024 landscape canvas. Preserve the exact model, proportions, detailing and coloration from the supplied sprite. Same side view facing RIGHT, same lighting, camera, scale and texture. A clearly distinct low, recoiling, almost motionless pose. Fold all eight articulated legs loosely inward underneath its body, joints bent and close to its sides, fingertips tucked under it. Lower its body near the ground, its long tail trailing limply in a shallow lateral curve on the ground to the left. Maintain the same angle on the upper surface. Exactly eight bony jointed walking legs in four bilateral pairs, the two muted peach side lobes, one segmented tail, warm ivory highlights as in reference. Clean animation cel. Keep at least 15px margin around all extremities. No text, no ground, no shadow, no halo, no other objects, no additional creatures or people.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/creatures/facehugger.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "8e7d0cca0e4c78ae9baaff939a8c8a540571f476b93fe11ed5b9e6d04bb2b2a9"
+    },
+    {
+      "id": "creatures/queen-reach",
+      "label": "Reine · extension",
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/queen-reach.png",
+      "sha256": "63a6be37bc28004e531ec7768ce9fd252b9356609214a27d6343ac59f5df321e",
+      "sizeBytes": 2005793,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "La reine reste à son emplacement en s33.",
+      "adaptation": "Le torse s’avance et les deux grands bras se déploient. Les pieds gardent le même écart à l’écran. Le dessin du mouvement est une interprétation de la silhouette fournie par le projet.",
+      "roomIds": [
+        "s33"
+      ],
+      "prompt": "Edit this supplied game asset to draw ONE additional animation cel of this same model. Full body isolated PNG, clear alpha around silhouette, transparent background, single 1536 x 1024 landscape canvas. Preserve the exact model, proportions, detailing and coloration from the supplied sprite. Same side view facing RIGHT, same lighting, camera, scale and texture. Extension pose. Feet planted with the original exact stance, knees flexed, torso and crest lean down strongly to the right. Stretch BOTH primary arms forward, one reaching far out horizontally to the right with distinct spread fingers, other reaching diagonally down to the right, arms extend beyond the snout. The two smaller arms tucked under the torso. Same long arched tail curved toward the left. Move the stance left a little as necessary so all fingertips are in view. Retain the large perforated crest, exactly two large arms, two smaller arms, two legs, long segmented tail and cold blue-black metallic reflections. Clean animation cel. Keep at least 15px margin around all extremities. No text, no ground, no shadow, no halo, no other objects, no additional creatures or people.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/queen.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/creatures/queen.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "0f882eff7928bcd130d09676e3117616656de7dc9c8e401c85b2ded8857f6251"
+    },
+    {
+      "id": "creatures/queen-fold",
+      "label": "Reine · repli",
+      "path": "dlc/sea-of-sorrows-visual/sprites/creatures/queen-fold.png",
+      "sha256": "7ed0990002e42d72172cd41618de16fa58c38929ddc205ae85e18da5e7968900",
+      "sizeBytes": 1774222,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "La reine reste à son emplacement en s33.",
+      "adaptation": "La tête s’abaisse sur les appuis antérieurs et les pattes fléchissent. Le dessin du mouvement est une interprétation de la silhouette fournie par le projet.",
+      "roomIds": [
+        "s33"
+      ],
+      "prompt": "Edit this supplied game asset to draw ONE additional animation cel of this same model. Full body isolated PNG, clear alpha around silhouette, transparent background, single 1536 x 1024 landscape canvas. Preserve the exact model, proportions, detailing and coloration from the supplied sprite. Same side view facing RIGHT, same lighting, camera, scale and texture. Show an obvious deep bow into a very low kneeling crouch, feet still near the same two points on the ground, haunches dropped, ONE hind knee on ground. Its head and crest dip low to the right below its shoulders. Fold both main arms inward with elbows bent and hands braced against the floor either side of its lowered head. Two smaller arms tucked under ribs. Long tail lies low on ground with a slight upward arc at the very tip to the left. Intermediate pose, holding itself up off the ground. Retain the large perforated crest, exactly two large arms, two smaller arms, two legs, long segmented tail and cold blue-black metallic reflections. Clean animation cel. Keep at least 15px margin around all extremities. No text, no ground, no shadow, no halo, no other objects, no additional creatures or people.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/creatures/queen.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/creatures/queen.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "0f882eff7928bcd130d09676e3117616656de7dc9c8e401c85b2ded8857f6251"
+    }
+  ]
+}

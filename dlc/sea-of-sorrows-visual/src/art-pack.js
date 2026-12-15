@@ -5,7 +5,7 @@
 root.SoSArtPack = {
   "version": 1,
   "coordinateSpace": "source-image-pixels",
-  "spriteCount": 276,
+  "spriteCount": 287,
   "assets": {
     "characters": {
       "adams": {
@@ -1934,6 +1934,395 @@ root.SoSArtPack = {
         "kindScope": [
           "queen"
         ]
+      },
+      "adult-step-2": {
+        "src": "sprites/creatures/adult-step-2.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          34,
+          20,
+          1485,
+          937
+        ],
+        "pivot": [
+          945,
+          955
+        ],
+        "worldHeight": 145,
+        "facing": "right",
+        "label": "Adulte · second appui",
+        "sceneScope": [
+          "s19",
+          "s20",
+          "s21",
+          "s22",
+          "s23",
+          "s24",
+          "s25",
+          "s26",
+          "s27",
+          "s28",
+          "s29",
+          "s30",
+          "s31",
+          "s32",
+          "s34",
+          "s35",
+          "s36",
+          "s37",
+          "s48"
+        ],
+        "morphology": "adult",
+        "phase": 2,
+        "pose": "motion",
+        "kindScope": [
+          "adult",
+          "captureAdult"
+        ],
+        "stateSource": "creatures/adult"
+      },
+      "adult-ready": {
+        "src": "sprites/creatures/adult-ready.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          61,
+          5,
+          1386,
+          1001
+        ],
+        "pivot": [
+          1049,
+          1004
+        ],
+        "worldHeight": 145,
+        "facing": "right",
+        "label": "Adulte · alerte",
+        "sceneScope": [
+          "s19",
+          "s20",
+          "s21",
+          "s22",
+          "s23",
+          "s24",
+          "s25",
+          "s26",
+          "s27",
+          "s28",
+          "s29",
+          "s30",
+          "s31",
+          "s32",
+          "s34",
+          "s35",
+          "s36",
+          "s37",
+          "s48"
+        ],
+        "morphology": "adult",
+        "phase": "ready",
+        "pose": "ready",
+        "kindScope": [
+          "adult",
+          "captureAdult"
+        ],
+        "stateSource": "creatures/adult"
+      },
+      "adult-reach": {
+        "src": "sprites/creatures/adult-reach.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          12,
+          384,
+          1513,
+          630
+        ],
+        "pivot": [
+          746,
+          1012
+        ],
+        "worldHeight": 106,
+        "facing": "right",
+        "label": "Adulte · extension",
+        "sceneScope": [
+          "s19",
+          "s20",
+          "s21",
+          "s22",
+          "s23",
+          "s24",
+          "s25",
+          "s26",
+          "s27",
+          "s28",
+          "s29",
+          "s30",
+          "s31",
+          "s32",
+          "s34",
+          "s35",
+          "s36",
+          "s37",
+          "s48"
+        ],
+        "morphology": "adult",
+        "phase": "reach",
+        "pose": "reach",
+        "kindScope": [
+          "adult",
+          "captureAdult"
+        ],
+        "stateSource": "creatures/adult"
+      },
+      "adult-fold": {
+        "src": "sprites/creatures/adult-fold.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          59,
+          207,
+          1417,
+          746
+        ],
+        "pivot": [
+          970,
+          951
+        ],
+        "worldHeight": 111,
+        "facing": "right",
+        "label": "Adulte · repli",
+        "sceneScope": [
+          "s19",
+          "s20",
+          "s21",
+          "s22",
+          "s23",
+          "s24",
+          "s25",
+          "s26",
+          "s27",
+          "s28",
+          "s29",
+          "s30",
+          "s31",
+          "s32",
+          "s34",
+          "s35",
+          "s36",
+          "s37",
+          "s48"
+        ],
+        "morphology": "adult",
+        "phase": "fold",
+        "pose": "fold",
+        "kindScope": [
+          "adult",
+          "captureAdult"
+        ],
+        "stateSource": "creatures/adult"
+      },
+      "facehugger-step-1": {
+        "src": "sprites/creatures/facehugger-step-1.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          87,
+          40,
+          1415,
+          866
+        ],
+        "pivot": [
+          754,
+          904
+        ],
+        "worldHeight": 34,
+        "facing": "right",
+        "label": "Facehugger libre · premier appui",
+        "sceneScope": [
+          "s32",
+          "s50"
+        ],
+        "morphology": "facehugger",
+        "phase": 1,
+        "pose": "motion",
+        "kindScope": [
+          "facehugger"
+        ],
+        "stateSource": "creatures/facehugger"
+      },
+      "facehugger-step-2": {
+        "src": "sprites/creatures/facehugger-step-2.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          12,
+          127,
+          1502,
+          772
+        ],
+        "pivot": [
+          754,
+          897
+        ],
+        "worldHeight": 30,
+        "facing": "right",
+        "label": "Facehugger libre · second appui",
+        "sceneScope": [
+          "s32",
+          "s50"
+        ],
+        "morphology": "facehugger",
+        "phase": 2,
+        "pose": "motion",
+        "kindScope": [
+          "facehugger"
+        ],
+        "stateSource": "creatures/facehugger"
+      },
+      "facehugger-ready": {
+        "src": "sprites/creatures/facehugger-ready.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          42,
+          292,
+          1444,
+          534
+        ],
+        "pivot": [
+          754,
+          824
+        ],
+        "worldHeight": 18,
+        "facing": "right",
+        "label": "Facehugger libre · alerte",
+        "sceneScope": [
+          "s32",
+          "s50"
+        ],
+        "morphology": "facehugger",
+        "phase": "ready",
+        "pose": "ready",
+        "kindScope": [
+          "facehugger"
+        ],
+        "stateSource": "creatures/facehugger"
+      },
+      "facehugger-reach": {
+        "src": "sprites/creatures/facehugger-reach.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          24,
+          62,
+          1485,
+          729
+        ],
+        "pivot": [
+          766,
+          927
+        ],
+        "worldHeight": 30,
+        "facing": "right",
+        "label": "Facehugger libre · extension",
+        "sceneScope": [
+          "s32",
+          "s50"
+        ],
+        "morphology": "facehugger",
+        "phase": "reach",
+        "pose": "reach",
+        "kindScope": [
+          "facehugger"
+        ],
+        "stateSource": "creatures/facehugger"
+      },
+      "facehugger-fold": {
+        "src": "sprites/creatures/facehugger-fold.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          63,
+          301,
+          1370,
+          424
+        ],
+        "pivot": [
+          830,
+          723
+        ],
+        "worldHeight": 16,
+        "facing": "right",
+        "label": "Facehugger libre · repli",
+        "sceneScope": [
+          "s32",
+          "s50"
+        ],
+        "morphology": "facehugger",
+        "phase": "fold",
+        "pose": "fold",
+        "kindScope": [
+          "facehugger"
+        ],
+        "stateSource": "creatures/facehugger"
+      },
+      "queen-reach": {
+        "src": "sprites/creatures/queen-reach.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          15,
+          107,
+          1517,
+          844
+        ],
+        "pivot": [
+          593,
+          949
+        ],
+        "worldHeight": 425,
+        "facing": "right",
+        "label": "Reine · extension",
+        "sceneScope": [
+          "s33"
+        ],
+        "morphology": "queen",
+        "phase": "reach",
+        "pose": "reach",
+        "kindScope": [
+          "queen"
+        ],
+        "stateSource": "creatures/queen"
+      },
+      "queen-fold": {
+        "src": "sprites/creatures/queen-fold.png",
+        "width": 1536,
+        "height": 1024,
+        "crop": [
+          18,
+          206,
+          1482,
+          697
+        ],
+        "pivot": [
+          800,
+          901
+        ],
+        "worldHeight": 295,
+        "facing": "right",
+        "label": "Reine · repli",
+        "sceneScope": [
+          "s33"
+        ],
+        "morphology": "queen",
+        "phase": "fold",
+        "pose": "fold",
+        "kindScope": [
+          "queen"
+        ],
+        "stateSource": "creatures/queen"
       }
     },
     "decor": {

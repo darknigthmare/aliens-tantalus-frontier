@@ -107,7 +107,7 @@ async def verify_frame(page, key, index, size):
       const modal = document.querySelector('#detail'), img = document.querySelector('#detail-image');
       await img.decode();
       const link = document.querySelector('#detail-download');
-      const bounds = [...modal.querySelectorAll('button,img,a,#position')].map(b => b.getBoundingClientRect());
+      const bounds = [...modal.querySelectorAll('#states button, #player button, #close, #detail-image, #detail-download, #position')].map(b => b.getBoundingClientRect());
       return {src:img.getAttribute('src'), href:link.getAttribute('href'), name:link.download,
         title:img.alt === document.querySelector('#detail-title').textContent,
         size:document.querySelector('#detail-meta').textContent.includes(img.naturalWidth+' × '+img.naturalHeight),
@@ -136,7 +136,9 @@ async def run(browser, url, output, report, width, height):
 
     await press(page.locator('[data-category=series]'))
     visible = await page.locator('.card:not([hidden])').evaluate_all('cards=>cards.map(c=>c.dataset.asset)')
-    assert sorted(visible) == sorted(sum(SERIES, [])), (width, visible)
+    # PASS27 adds a separately verified player for creatures and remains.
+    original = [key for key in visible if not key.startswith(('creatures/', 'corpses/'))]
+    assert sorted(original) == sorted(sum(SERIES, [])), (width, visible)
     for family in SERIES:
         first = family[0]
         await search.fill(first.split('/')[1])

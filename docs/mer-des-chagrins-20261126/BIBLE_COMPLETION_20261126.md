@@ -1,6 +1,6 @@
 # La Mer des Chagrins — bible de complétion des huit domaines
 
-**Édition visuelle 0.10.22 du 15 décembre 2026.** Le [registre de fouille et de secours](#edition-01022) passe à 537 travaux résolus sur 576. La galerie permet de lire 25 séries et de parcourir leurs 60 images.
+**Édition visuelle 0.10.23 du 15 décembre 2026.** Le [suivi des mouvements des créatures](#edition-01023) porte le registre à 541 travaux résolus sur 576. Onze nouvelles poses enrichissent le jeu et la galerie.
 
 **Référence : édition visuelle 0.10.2, PR #58, commit `ff6d538b32f9eb8946f2d296df1b790bf479eef9`.** Ce complément recense les définitions et les images réellement présentes à ce checkpoint, puis détaille le travail restant pour personnages, lieux, armes, props, véhicules, vaisseaux, terrain et planètes. Le roman intégral n’a pas été confronté : le recensement de toutes ses omissions et la fidélité globale 1:1 restent ouverts.
 
@@ -23,6 +23,40 @@ La [version structurée](BIBLE_COMPLETION_20261126.json) conserve les placements
 | Fiches de production | 239 | 29 personnages/variantes, 50 lieux, 7 armes, 119 props, 5 véhicules, 5 vaisseaux, 22 terrains et 2 planètes. |
 
 Le manifeste de référence déclare 117 raccordements de monde et quatre images d’interface. Cela ne signifie pas 117 sprites observés dans chaque parcours : Silas, Muller, Dave et Pritchett ont un portrait mais aucun placement `room.cast` dans les 50 salles. Les mesures de rendu restent celles du reçu qui les a réellement observées.
+
+<a id="edition-01023"></a>
+
+## Édition 0.10.23 du 15 décembre 2026
+
+### Trois silhouettes pour quatre rôles
+
+La [galerie](../../dlc/sea-of-sorrows-visual/galerie.html) permet de lire les mouvements, de les arrêter et de parcourir chaque séquence image par image. Les onze séquences des créatures utilisent vingt PNG distincts. Les neuf dessins déjà publiés gardent leurs octets et leurs coordonnées. Les [onze nouvelles poses](GENERATION_0_10_23.json) reprennent quatre références du projet.
+
+| Rôle | Nouveaux dessins | Mouvement observé |
+| --- | ---: | --- |
+| Adulte | 4 | Second appui, redressement, extension des bras, repli puis pose au sol en s29. |
+| Adulte de capture | 0 supplémentaire | Les mêmes images servent en s37. La silhouette repliée marque l’immobilisation. Le sujet reste vivant après le transfert en caisson. |
+| Facehugger libre | 5 | Deux appuis, pattes regroupées puis déployées, repli au sol en s50. Les parasites attachés gardent leur animation propre. |
+| Reine | 2 | La tête se lève, les bras se déploient, puis le buste s’abaisse. La reine reste sur place en s33. |
+
+L’appui au sol suit le bas de chaque silhouette. Pendant le saut, le pivot garde la ligne de repos du Facehugger et laisse les pattes en l’air. L’orientation suit le personnage du moteur. Les hauteurs de dessin tiennent compte de la posture. Les variations de perspective et les détails anatomiques restent des interprétations.
+
+### Essais et limites
+
+Les [observations sous Chromium](VALIDATION_0_10_23.json) couvrent 24 approches et huit vues issues de deux traversées du moteur. Sur les 32 vues, **1 215 observations** ont permis de contrôler les limites des silhouettes et 34 pauses. L’adulte ordinaire, la reine et le Facehugger passent par une chute et une pose au sol. La reprise d’une sauvegarde conserve l’issue enregistrée. Les essais de blocage de trois fichiers vérifient séparément le retour aux poses de base des quatre rôles.
+
+Le sujet de s37 s’immobilise puis repart au cours du parcours. Pour les quatre rôles, les contrôles de reprise partent aussi de copies de sauvegardes préparées au seuil d’immobilisation. Les comparaisons de cadence suivent chaque geste à neuf fréquences dans les deux présentations. Le moteur parcourt 50 salles et 33 objectifs par présentation. Le navigateur cible le rendu des rencontres. La traversée manuelle intégrale reste à faire.
+
+| Indicateur | Avant | Après |
+| --- | ---: | ---: |
+| Fiches d’animation des quatre rôles | 0/4 | 4/4 |
+| Travaux d’animation de la bible | 38/50 | 42/50 |
+| Travaux MER-PERS | 64/74 | 68/74 |
+| Gestes avec préparation, extension et retour aux neuf cadences | 0/72 | 72/72 |
+| Séquences des créatures lisibles dans la galerie | 0/11 | 11/11 |
+| PNG distincts | 276 | 287 |
+
+Le [registre](BIBLE_COMPLETION_20261126.json) compte **541 travaux résolus sur 576 (93,92 %)**, **9 partiels** et **26 ouverts**. Les trois indicateurs de la bible recouvrent les mêmes quatre résolutions. Les essais de cadence et les séquences de la galerie se comptent séparément. La comparaison intégrale avec le roman reste ouverte.
 
 <a id="edition-01022"></a>
 

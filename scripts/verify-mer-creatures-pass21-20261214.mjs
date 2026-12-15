@@ -37,6 +37,8 @@ test('Mer · nine new PNGs, one byte-preserved reuse and two distinct declined r
     if (path === project + 'SPRITE_MANIFEST.json') {
       const prior = JSON.parse(published).assets;
       assert.equal(prior.length, 263);
+      // The missing contact was a refusal in this specific publication.
+      assert.ok(!prior.some(row => row.id === 'creatures/adult-step-2'));
       for (const row of prior) assert.equal(assets.get(row.id).sha256, row.sha256, row.id);
     }
   }
@@ -45,7 +47,6 @@ test('Mer · nine new PNGs, one byte-preserved reuse and two distinct declined r
   assert.equal(generation.successfulImageCalls, 9);
   assert.deepEqual(generation.refusedNewAssetIds, ['creatures/adult', 'creatures/adult-step-2']);
   assert.deepEqual(generation.reusedProjectAssetIds, ['creatures/adult']);
-  assert.ok(!assets.has('creatures/adult-step-2'));
   assert.ok(!assets.has('creatures/captureAdult') && !assets.has('corpses/captureAdult'));
   for (const row of generation.assets) {
     const asset = assets.get(row.id);

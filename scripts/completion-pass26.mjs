@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { dashboard, metric, seaCoverage } from './completion-pass19.mjs';
-import { compareRows, lines } from './completion-pass20.mjs';
+import { compareRows, lines, readReviewedBytes } from './completion-pass20.mjs';
 import { timeline } from './completion-pass25.mjs';
 
 const seaDomain = 'La Mer des Chagrins';
@@ -14,7 +14,15 @@ const directory = 'docs/mer-des-chagrins-20261126/';
 const source = directory+'BIBLE_COMPLETION_20261126.json';
 const receipt = directory+'VALIDATION_0_10_22.json';
 const archive = n => 'docs/development/BIBLES_CONTINUATION_PASS'+n+'_'+(n<25?'20261214':'20261215')+'.json';
-const bytes = path => readFileSync(new URL('../'+path,import.meta.url));
+// Reconstruct the files used for the 0.10.22 measurements.
+const manifest = 'dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json';
+const published = new Map([
+  [source,'ec43c9ffb8c88df381728f679d0bcbabe47cc508f5d369372618bfa52437fdad'],
+  [manifest,'99bae3ff0746ee83b367d6722e39d0d2d93637501585fd2e93531968f14801db']
+]);
+export const publishedSea = () => ({sea:read(source),pack:read(manifest)});
+const bytes = path => published.has(path) ? readReviewedBytes(path,published.get(path))
+  : readFileSync(new URL('../'+path,import.meta.url));
 const read = path => JSON.parse(bytes(path));
 const check = (ok, reason) => { if (!ok) throw new Error(reason); };
 const closed = 'resolved-for-declared-scope';
@@ -99,7 +107,7 @@ export function measureSea(sea, pack, review, prior) {
 
 export function completion() {
   const baseline = archive(25), prior = read(baseline).completion;
-  const pack = read('dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json');
+  const pack = read(manifest);
   const measured = measureSea(read(source),pack,read(receipt),prior);
   const {rows} = measured;
   const historySeries = timeline([...Array.from({length:6},(_,i)=>read(archive(19+i)).completion),
