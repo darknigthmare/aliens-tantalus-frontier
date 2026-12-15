@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "title": "La Mer des Chagrins — édition visuelle 0.10.24, découverte du couvain et gestes de terrain",
+  "title": "La Mer des Chagrins — édition visuelle 0.10.25, franchissement des seuils et guidage",
   "date": "2026-12-15",
   "scope": "Presentation metadata for the immutable Sea of Sorrows 0.10.0 simulation",
   "counts": {
-    "pngFiles": 296,
+    "pngFiles": 299,
     "recoveredOriginalPng": 110,
     "preservedNewPng": 9,
-    "bytes": 569730133,
+    "bytes": 575185051,
     "categories": {
-      "characters": 69,
+      "characters": 72,
       "corpses": 3,
       "creatures": 17,
       "decor": 76,
@@ -27,10 +27,10 @@
       "weapons": 4,
       "backdrop": 22
     },
-    "newContinuationPng": 177,
-    "newThisPassPng": 9,
+    "newContinuationPng": 180,
+    "newThisPassPng": 3,
     "reusedProjectPng": 0,
-    "generatedThisPassPng": 9
+    "generatedThisPassPng": 3
   },
   "coordinateContract": {
     "unit": "source-image-pixels",
@@ -51,14 +51,14 @@
   },
   "coverage": {
     "characterIdentities": 17,
-    "additionalCharacterPoses": 52,
+    "additionalCharacterPoses": 55,
     "decorKinds": 50,
     "obstacleKinds": 6,
     "baseCampaignRooms": 50,
     "baseCampaignObstaclePlacements": 120,
-    "runtimeWorldMappings": 268,
+    "runtimeWorldMappings": 271,
     "interfaceOnlyAssets": 28,
-    "galleryAssets": 296,
+    "galleryAssets": 299,
     "decorSprites": 76,
     "terrainKindsWithPngSurface": 22,
     "planetSprites": 2,
@@ -75,15 +75,15 @@
   "imageBytesModified": false,
   "sourceCodeReconstructed": true,
   "validation": {
-    "version": "0.10.24",
-    "stage": "scoped-brood-and-field-actions",
-    "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_24.json",
+    "version": "0.10.25",
+    "stage": "scoped-civil-crossing-and-door-guidance",
+    "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_25.json",
     "canonicalOneToOneCertified": false,
     "fullNovelCompared": false
   },
   "remainingWork": [
     "Historical refusals remain recorded in their original receipts. The prior adult pose from Fleuve de la douleur retains its separate reuse provenance.",
-    "The six new exploration poses complement earlier presentation states for Decker. Further actions, transitions and continuity across the campaign remain open.",
+    "Three new crossing poses complement earlier exploration states for Decker. Further actions and continuity across the campaign remain open.",
     "Global 1:1 fidelity is not certified: complete novel comparison, exact faces, geography, ship exteriors and undocumented dimensions remain open in the bible.",
     "Completed console and isolation images follow optional-device flags only; the screen indicators do not certify a mechanically animated valve or a canonical industrial design.",
     "The off sensor remains deployed; folding, packing and damage poses are not implemented. Destroyed tethers remain an adaptation of native boss attachments.",
@@ -93,7 +93,7 @@
     "The s39 viewport depicts LV-178. The travel log shows Earth after the crossing to Chicago. Both views are interpretations.",
     "Stocked lockers depict generic packages. The mine cage, medical props and orbital globe retain the scoped limitations documented in edition 0.10.4.",
     "Support-hand anatomy, grip occlusion and continuous timing across poses still require dedicated art refinement.",
-    "296 PNGs (268 world mappings, 28 interface illustrations). The egg opening is local to s32. The running and interaction poses cover early exploration. Anatomical interpolation, a manual campaign and a full comparison with the novel remain open.",
+    "299 PNGs (271 world mappings, 28 interface illustrations). The crossing sequence covers twelve directed arrivals in early exploration. Anatomical interpolation, a manual campaign and a full comparison with the novel remain open.",
     "Two excavator poses accompany one survey in s21. No driving simulation or general mechanical cycle. The lowered bucket touches the bottom edge of its source image."
   ],
   "assets": [
@@ -23433,6 +23433,333 @@
         "gallery",
         "world-renderer"
       ]
+    },
+    {
+      "id": "characters/decker-cross-lift",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker-cross-lift.png",
+      "sizeBytes": 1848828,
+      "sha256": "d32a74a8afa1ab8133551739f74869530a93563bd821fb35bf7c7f366f29431e",
+      "gitBlobSha": "3c370304a5243b9d3febaf7b16839a2e23c4162e",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        24,
+        1021,
+        1512
+      ],
+      "visibleBoundsAlpha8": [
+        57,
+        26,
+        944,
+        1507
+      ],
+      "transparentPixelCount": 1094536,
+      "visiblePixelCountAlpha8": 457409,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/characters/decker-cross-lift.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          55,
+          24,
+          891,
+          1485
+        ],
+        "pivot": [
+          426,
+          1507
+        ],
+        "worldHeight": 109,
+        "facing": "right",
+        "label": "Decker · jambe levée",
+        "stateSource": "characters/decker",
+        "pose": "cross",
+        "phase": "lift",
+        "unarmedOnly": true,
+        "lampAnchor": [
+          535,
+          342
+        ],
+        "sceneScope": [
+          "s01",
+          "s02",
+          "s04",
+          "s05",
+          "s06",
+          "s07",
+          "s08",
+          "s09"
+        ],
+        "portalScope": [
+          "link-01",
+          "link-03",
+          "link-04",
+          "link-05",
+          "link-06",
+          "link-07",
+          "link-08"
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels within the source canvas. PNG bytes unchanged.",
+        "pivotMethod": "Projection du bassin sur la ligne d’appui des chaussures. La hauteur suit l’inclinaison du torse.",
+        "manualSourcePixelAnchors": {
+          "pivot": [
+            426,
+            1507
+          ],
+          "lampAnchor": [
+            535,
+            342
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Avant équipement, douze arrivées par sept liaisons conduisent dans huit salles du début de campagne. Decker lève le pied pour passer le seuil."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-15",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker-cross-lift.png",
+        "gitBlobSha": "3c370304a5243b9d3febaf7b16839a2e23c4162e",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_25.json",
+        "promptId": "characters/decker-cross-lift",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/characters/decker-walk-a.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker-walk-a.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "characters/decker-cross-stride",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker-cross-stride.png",
+      "sizeBytes": 1692747,
+      "sha256": "8e208f2fb7da74bcf8a8a50de4c30c89c61f2c19dd4f5d0f6e1759a991d097c1",
+      "gitBlobSha": "0156c24dcf4ce9a850a65e55b87653a6cfbf8193",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        25,
+        1010,
+        1518
+      ],
+      "visibleBoundsAlpha8": [
+        18,
+        116,
+        1007,
+        1471
+      ],
+      "transparentPixelCount": 1158392,
+      "visiblePixelCountAlpha8": 392383,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/characters/decker-cross-stride.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          16,
+          114,
+          993,
+          1359
+        ],
+        "pivot": [
+          456,
+          1471
+        ],
+        "worldHeight": 105,
+        "facing": "right",
+        "label": "Decker · enjambée",
+        "stateSource": "characters/decker",
+        "pose": "cross",
+        "phase": "stride",
+        "unarmedOnly": true,
+        "lampAnchor": [
+          598,
+          412
+        ],
+        "sceneScope": [
+          "s01",
+          "s02",
+          "s04",
+          "s05",
+          "s06",
+          "s07",
+          "s08",
+          "s09"
+        ],
+        "portalScope": [
+          "link-01",
+          "link-03",
+          "link-04",
+          "link-05",
+          "link-06",
+          "link-07",
+          "link-08"
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels within the source canvas. PNG bytes unchanged.",
+        "pivotMethod": "Projection du bassin sur la ligne d’appui des chaussures. La hauteur suit l’inclinaison du torse.",
+        "manualSourcePixelAnchors": {
+          "pivot": [
+            456,
+            1471
+          ],
+          "lampAnchor": [
+            598,
+            412
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Avant équipement, douze arrivées par sept liaisons conduisent dans huit salles du début de campagne. Decker franchit le seuil et étend la jambe vers l’avant."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-15",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker-cross-stride.png",
+        "gitBlobSha": "0156c24dcf4ce9a850a65e55b87653a6cfbf8193",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_25.json",
+        "promptId": "characters/decker-cross-stride",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/characters/decker-walk-a.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker-walk-a.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "characters/decker-cross-land",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker-cross-land.png",
+      "sizeBytes": 1913343,
+      "sha256": "680de59e2041299469a0ed117b36747762d7ee5f401a1ab52be987d1a55990bf",
+      "gitBlobSha": "d73708467ca5c620797d58f8d4b9281c48515bb5",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        23,
+        1008,
+        1502
+      ],
+      "visibleBoundsAlpha8": [
+        96,
+        59,
+        800,
+        1491
+      ],
+      "transparentPixelCount": 1050111,
+      "visiblePixelCountAlpha8": 502862,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/characters/decker-cross-land.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          94,
+          57,
+          708,
+          1436
+        ],
+        "pivot": [
+          467,
+          1491
+        ],
+        "worldHeight": 102,
+        "facing": "right",
+        "label": "Decker · réception",
+        "stateSource": "characters/decker",
+        "pose": "cross",
+        "phase": "land",
+        "unarmedOnly": true,
+        "lampAnchor": [
+          614,
+          412
+        ],
+        "sceneScope": [
+          "s01",
+          "s02",
+          "s04",
+          "s05",
+          "s06",
+          "s07",
+          "s08",
+          "s09"
+        ],
+        "portalScope": [
+          "link-01",
+          "link-03",
+          "link-04",
+          "link-05",
+          "link-06",
+          "link-07",
+          "link-08"
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels within the source canvas. PNG bytes unchanged.",
+        "pivotMethod": "Projection du bassin sur la ligne d’appui des chaussures. La hauteur suit l’inclinaison du torse.",
+        "manualSourcePixelAnchors": {
+          "pivot": [
+            467,
+            1491
+          ],
+          "lampAnchor": [
+            614,
+            412
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Avant équipement, douze arrivées par sept liaisons conduisent dans huit salles du début de campagne. Le pied avant touche le sol et le buste s’abaisse."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-15",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker-cross-land.png",
+        "gitBlobSha": "d73708467ca5c620797d58f8d4b9281c48515bb5",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_25.json",
+        "promptId": "characters/decker-cross-land",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/characters/decker-walk-a.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker-walk-a.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
     }
   ],
   "referenceSources": [
@@ -23830,6 +24157,18 @@
     "version": "0.10.23",
     "stage": "scoped-creature-movement-and-reactions",
     "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_23.json",
+    "canonicalOneToOneCertified": false,
+    "fullNovelCompared": false
+  },
+  "priorEdition0_10_24Integrity": {
+    "uniquePng": 296,
+    "completeAssetRowsSha256": "d23f55f4c1ebf97bc44ebb112a59253bea800762efd76e92130b336e879af7c9",
+    "sourceBytesAndCompleteMetadataPreserved": true
+  },
+  "priorEdition0_10_24Validation": {
+    "version": "0.10.24",
+    "stage": "scoped-brood-and-field-actions",
+    "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_24.json",
     "canonicalOneToOneCertified": false,
     "fullNovelCompared": false
   }

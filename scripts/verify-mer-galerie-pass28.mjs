@@ -6,10 +6,13 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { setImmediate as settle } from 'node:timers/promises';
 import vm from 'node:vm';
+import { readReviewedBytes } from './completion-pass20.mjs';
 
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
-const source = name => read('dlc/sea-of-sorrows-visual/' + name);
 const receipt = n => JSON.parse(read('docs/mer-des-chagrins-20261126/VALIDATION_0_10_' + n + '.json'));
+// Run the PASS28 tests on the exact collection released in 0.10.24.
+const published = receipt(24).galleryActions.files;
+const source = name => readReviewedBytes('dlc/sea-of-sorrows-visual/' + name, published[name]).toString('utf8');
 const pack = {};
 vm.runInNewContext(source('src/art-pack.js'), pack);
 const {assets} = pack.SoSArtPack;

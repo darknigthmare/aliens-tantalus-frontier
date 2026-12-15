@@ -6046,3 +6046,13 @@ Dans la chambre des œufs, maintenez la commande d’interaction pour repérer l
 Les [39 séries de la galerie](../../dlc/sea-of-sorrows-visual/galerie.html) incluent la course, l’interaction et l’ouverture de l’œuf. La [recette 0.10.24](../mer-des-chagrins-20261126/VALIDATION_0_10_24.json) retrace les contrôles de ces actions. La fidélité artistique exacte reste à examiner.
 
 Le [classeur](../development/TANTALUS_SUIVI_BIBLES_PASS28_20261215.xlsx) et le [bilan](../development/BIBLES_CONTINUATION_PASS28_20261215.json) conservent les 29 indicateurs sur dix passes. La Mer atteint 542 travaux terminés sur 576, dont 43 animations sur 50. Les neuf dessins ajoutés et les essais de lecture sont comptés séparément.
+
+### 56.52 Les seuils de la Mer des Chagrins du 2026-12-15 — [PARTIEL] PASS29
+
+Avant la remise de son équipement, Decker lève le pied, franchit le seuil puis reprend appui. Une commande de déplacement conserve la priorité. L’arrivée à l’infirmerie garde son propre lever. Les [trois nouveaux dessins](../mer-des-chagrins-20261126/GENERATION_0_10_25.json) portent à 299 le nombre de PNG de l’édition visuelle. La [galerie](../../dlc/sea-of-sorrows-visual/galerie.html) propose 40 séries à vitesse normale, à mi-vitesse ou au quart de la vitesse.
+
+Dans **Carte → Salle actuelle**, choisissez un accès pour afficher le chemin jusqu’au seuil. Une cloison fermée interrompt le tracé. Si la sortie dépend d’une étape de la mission ou du regroupement de l’équipe, le plan indique la condition à remplir. L’aperçu conserve le repère précédent jusqu’à confirmation.
+
+La [vérification 0.10.25](../mer-des-chagrins-20261126/VALIDATION_0_10_25.json) couvre les 113 sélections de la carte dans chacune des deux présentations. Les essais de franchissement portent sur douze arrivées civiles par présentation. Les contrôles utilisent des sauvegardes obtenues en exploration et des écrans simulés.
+
+Le [classeur](../development/TANTALUS_SUIVI_BIBLES_PASS29_20261215.xlsx) et le [bilan](../development/BIBLES_CONTINUATION_PASS29_20261215.json) suivent 29 indicateurs sur onze passes. La Mer conserve 542 travaux terminés sur 576. Les gestes de Decker et cinq dossiers enrichis par la relecture documentaire restent partiels. La fidélité artistique exacte reste à vérifier.

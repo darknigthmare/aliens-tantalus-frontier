@@ -953,6 +953,116 @@
     refresh();
   }
 
+  // Only the room plan uses world coordinates. A preview is owned by this
+  // paused panel, never by the save or the companion's orders on the floor.
+  function localPassages(game, picker, destinations, submit) {
+    const plan = content.querySelector('.roomPlan');
+    if (!plan) return;
+    const wrap = plan.closest('.mapWrap');
+    // Door names sit above their markers. Leave the opposite side free
+    // for the player tag when both markers are close to the same threshold.
+    const player = plan.querySelector(':scope > text:last-child');
+    if (player?.textContent === 'DECKER') player.setAttribute('y', 80 + game.zFor(game.p)*480 + 60);
+    // A centred name on the first or last few units of the plan is clipped
+    // by the SVG viewport. Anchor those names towards the inside of the room.
+    for (const text of plan.querySelectorAll(':scope > circle[r="20"] + text')) {
+      const x = Number(text.getAttribute('x'));
+      if (x < game.room.width / 4) text.setAttribute('text-anchor', 'start');
+      if (x > game.room.width * .75) text.setAttribute('text-anchor', 'end');
+      text.setAttribute('y', Number(text.previousElementSibling.getAttribute('cy')) - 52);
+    }
+    const group = element('section', 'sos-local');
+    group.setAttribute('aria-label', 'Trajets dans cette salle');
+    const controls = element('div', 'sos-local-choices');
+    const detail = element('div', 'sos-local-detail');
+    detail.setAttribute('role', 'status');
+    detail.setAttribute('aria-atomic', 'true');
+    const action = element('button', 'sos-local-action');
+    action.type = 'button';
+    const choices = new Map();
+    const layer = doc.createElementNS(plan.namespaceURI, 'g');
+    layer.setAttribute('pointer-events', 'none');
+    layer.setAttribute('aria-hidden', 'true');
+    plan.append(layer);
+    wrap.after(group);
+    group.append(controls, detail, action);
+    const y = point => 80 + game.zFor(point) * 480;
+    function draw(tag, attrs) {
+      const node = doc.createElementNS(plan.namespaceURI, tag);
+      for (const [k,v] of Object.entries(attrs)) node.setAttribute(k, v);
+      layer.append(node);
+    }
+
+    function preview(door) {
+      const label = destinations.get(door.to);
+      const access = game.doorStatus(door);
+      const barrier = game.routeBarrier([door]);
+      const points = barrier ? [] : game.pathTo(game.p, door);
+      const status = barrier ? 'blocked' : !points.length ? 'unreachable' : access.open ? 'open' : 'locked';
+      group.dataset.status = status;
+      group.dataset.exit = door.id;
+      for (const [candidate,button] of choices) button.setAttribute('aria-pressed', String(candidate === door));
+      layer.replaceChildren();
+      const color = status === 'open' ? '#88ecd8' : '#ffc381';
+      // A conditional exit may still be approached. Never draw a straight
+      // shortcut through a closed partition if the pathfinder cannot get there.
+      if (points.length) {
+        const path = [game.p,...points].map(p => p.x + ',' + y(p)).join(' ');
+        draw('polyline', {points:path, fill:'none', stroke:color, 'stroke-width':3,
+          'stroke-dasharray':'7 5', 'stroke-linecap':'round', 'vector-effect':'non-scaling-stroke'});
+      }
+      draw('circle', {cx:door.x, cy:y(door), r:36, fill:'none', stroke:color,
+        'stroke-width':3, 'vector-effect':'non-scaling-stroke'});
+      const notes = [];
+      if (barrier) notes.push('Passage bloqué · ' + barrier.label);
+      else if (!points.length) notes.push('Aucun chemin praticable jusqu’au seuil.');
+      else if (access.open) notes.push('Accès ouvert');
+      if (!access.open) notes.push(access.reason);
+      const target = root.SoSCore.ROOMS[door.to];
+      if (!target.doors.some(d => d.pair === door.pair)) notes.push('Aller simple');
+      detail.replaceChildren(element('strong', '', label), element('span', '', notes.join(' · ')));
+      const marked = game.state.waypoint === door.to;
+      action.textContent = marked ? 'Effacer le repère' : 'Marquer ce passage';
+      action.disabled = !marked && status !== 'open';
+      action.onclick = () => {
+        if (marked) doc.getElementById('clearRoute').click();
+        else {
+          picker.value = door.to;
+          if (picker.value === door.to) submit.click();
+        }
+        // The native handler replaces the panel. Keep keyboard focus on
+        // the same exit and allow an immediate undo, even after clearing.
+        if (!group.isConnected) {
+          showExits(game);
+          const exits = content.querySelectorAll('[data-local-exit]');
+          const replacement = [...exits].find(b => b.dataset.localExit === door.id);
+          replacement?.click();
+          // The native panel first queues focus on its close button.
+          const undo = content.querySelector('.sos-local-action');
+          root.setTimeout(() => {
+            if (undo?.isConnected && panel.classList.contains('open')) undo.focus();
+          }, 0);
+        }
+      };
+      // Reveal the chosen threshold on narrow, horizontally scrolling plans.
+      const bounds = plan.getBoundingClientRect();
+      wrap.scrollLeft = door.x / game.room.width * bounds.width - wrap.clientWidth / 2;
+    }
+    const doors = [...game.room.doors].filter(d => destinations.has(d.to)).sort((a,b) => a.x - b.x);
+    if (!doors.length) { group.remove(); layer.remove(); return; }
+    for (const door of doors) {
+      const button = element('button', '', accessNames[door.portal.type] + ' ' + faces[door.portal.mount]);
+      button.type = 'button';
+      button.dataset.localExit = door.id;
+      button.setAttribute('aria-label', button.textContent + ' · ' + destinations.get(door.to));
+      button.addEventListener('click', () => preview(door));
+      choices.set(door, button);
+      controls.append(button);
+    }
+    const next = game.routeTo()?.[0];
+    preview(doors.find(d => d.to === game.state.waypoint) || doors.find(d => d.id === next?.id) || doors[0]);
+  }
+
   // The map is paused and its native content is recreated after each action.
   // Reuse its redacted labels, selector and save handler. Never move the party.
   function showExits(game) {
@@ -966,6 +1076,7 @@
     section.append(title);
     const list = element('div', 'sos-exit-list');
     const destinations = new Map(Array.from(picker.options, opt => [opt.value, opt.textContent]));
+    localPassages(game, picker, destinations, submit);
     previewRoute(game, picker, destinations);
     shortcuts(game, picker, destinations);
     deckPlans(game, section, picker, destinations);

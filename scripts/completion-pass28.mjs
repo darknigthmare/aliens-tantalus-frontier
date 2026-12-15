@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { dashboard, metric, seaCoverage } from './completion-pass19.mjs';
-import { compareRows, lines } from './completion-pass20.mjs';
+import { compareRows, lines, readReviewedBytes } from './completion-pass20.mjs';
 import { timeline } from './completion-pass25.mjs';
 
 const seaDomain = 'La Mer des Chagrins';
@@ -15,7 +15,14 @@ const source = directory+'BIBLE_COMPLETION_20261126.json';
 const receipt = directory+'VALIDATION_0_10_24.json';
 const archive = n => 'docs/development/BIBLES_CONTINUATION_PASS'+n+'_'+(n<25?'20261214':'20261215')+'.json';
 const manifest = 'dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json';
-const bytes = path => readFileSync(new URL('../'+path,import.meta.url));
+// Reconstruct the two catalogues used for the published 0.10.24 results.
+const published = new Map([
+  [source,'4e95ee0864069dee4fd696b09f14b0e51672ff20e82cb8164e19a5ff120d0302'],
+  [manifest,'bc3d582246617c0e919c16b7141b67c9e74af75b34428db7d748dbdf5d552a9b']
+]);
+export const publishedSea = () => ({sea:read(source),pack:read(manifest)});
+const bytes = path => published.has(path) ? readReviewedBytes(path,published.get(path))
+  : readFileSync(new URL('../'+path,import.meta.url));
 const read = path => JSON.parse(bytes(path));
 const check = (ok, reason) => { if (!ok) throw new Error(reason); };
 const modes = ['HYBRID','CLASSIC'];

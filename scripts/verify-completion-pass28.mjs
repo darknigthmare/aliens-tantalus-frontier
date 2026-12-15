@@ -3,13 +3,12 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { dashboard, playChecks } from './completion-pass19.mjs';
 import { lines } from './completion-pass20.mjs';
-import { completion, gallery, decker, feedback, measureSea } from './completion-pass28.mjs';
+import { completion, gallery, decker, feedback, measureSea, publishedSea } from './completion-pass28.mjs';
 
 const read = p => JSON.parse(readFileSync(new URL('../'+p,import.meta.url)));
 const root = 'docs/mer-des-chagrins-20261126/';
 const review = read(root+'VALIDATION_0_10_24.json');
-const sea = read(root+'BIBLE_COMPLETION_20261126.json');
-const pack = read('dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json');
+const {sea, pack} = publishedSea();
 const prior = read('docs/development/BIBLES_CONTINUATION_PASS27_20261215.json').completion;
 const data = completion();
 

@@ -137,7 +137,7 @@ async def run(browser, url, output, data, width, height):
     await press(page.locator('[data-category=series]'))
     cards = await page.locator('.card:not([hidden])').evaluate_all('nodes=>nodes.map(c=>c.dataset.asset)')
     original = [k for k in cards if k != 'characters/decker' and not k.startswith((
-        'organic/egg', 'characters/decker-run-', 'characters/decker-interact-'))]
+        'organic/egg', 'characters/decker-run-', 'characters/decker-interact-', 'characters/decker-cross-'))]
     assert len(original) == 60 + len(FRAMES)
     assert sorted(k for k in cards if k.startswith(('creatures/', 'corpses/'))) == sorted(FRAMES)
     for kind in ('adult', 'facehugger', 'queen'):

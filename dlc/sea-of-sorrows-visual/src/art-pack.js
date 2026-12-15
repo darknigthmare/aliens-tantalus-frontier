@@ -5,7 +5,7 @@
 root.SoSArtPack = {
   "version": 1,
   "coordinateSpace": "source-image-pixels",
-  "spriteCount": 296,
+  "spriteCount": 299,
   "assets": {
     "characters": {
       "adams": {
@@ -1886,6 +1886,141 @@ root.SoSArtPack = {
         "interactionAnchor": [
           842,
           525
+        ]
+      },
+      "decker-cross-lift": {
+        "src": "sprites/characters/decker-cross-lift.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          55,
+          24,
+          891,
+          1485
+        ],
+        "pivot": [
+          426,
+          1507
+        ],
+        "worldHeight": 109,
+        "facing": "right",
+        "label": "Decker · jambe levée",
+        "stateSource": "characters/decker",
+        "pose": "cross",
+        "phase": "lift",
+        "unarmedOnly": true,
+        "lampAnchor": [
+          535,
+          342
+        ],
+        "sceneScope": [
+          "s01",
+          "s02",
+          "s04",
+          "s05",
+          "s06",
+          "s07",
+          "s08",
+          "s09"
+        ],
+        "portalScope": [
+          "link-01",
+          "link-03",
+          "link-04",
+          "link-05",
+          "link-06",
+          "link-07",
+          "link-08"
+        ]
+      },
+      "decker-cross-stride": {
+        "src": "sprites/characters/decker-cross-stride.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          16,
+          114,
+          993,
+          1359
+        ],
+        "pivot": [
+          456,
+          1471
+        ],
+        "worldHeight": 105,
+        "facing": "right",
+        "label": "Decker · enjambée",
+        "stateSource": "characters/decker",
+        "pose": "cross",
+        "phase": "stride",
+        "unarmedOnly": true,
+        "lampAnchor": [
+          598,
+          412
+        ],
+        "sceneScope": [
+          "s01",
+          "s02",
+          "s04",
+          "s05",
+          "s06",
+          "s07",
+          "s08",
+          "s09"
+        ],
+        "portalScope": [
+          "link-01",
+          "link-03",
+          "link-04",
+          "link-05",
+          "link-06",
+          "link-07",
+          "link-08"
+        ]
+      },
+      "decker-cross-land": {
+        "src": "sprites/characters/decker-cross-land.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          94,
+          57,
+          708,
+          1436
+        ],
+        "pivot": [
+          467,
+          1491
+        ],
+        "worldHeight": 102,
+        "facing": "right",
+        "label": "Decker · réception",
+        "stateSource": "characters/decker",
+        "pose": "cross",
+        "phase": "land",
+        "unarmedOnly": true,
+        "lampAnchor": [
+          614,
+          412
+        ],
+        "sceneScope": [
+          "s01",
+          "s02",
+          "s04",
+          "s05",
+          "s06",
+          "s07",
+          "s08",
+          "s09"
+        ],
+        "portalScope": [
+          "link-01",
+          "link-03",
+          "link-04",
+          "link-05",
+          "link-06",
+          "link-07",
+          "link-08"
         ]
       }
     },

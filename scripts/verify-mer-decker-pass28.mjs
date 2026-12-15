@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { runInNewContext } from 'node:vm';
+import { readReviewedBytes } from './completion-pass20.mjs';
 import simulation from '../dlc/sea-of-sorrows/src/core.js';
 import pilot from '../dlc/sea-of-sorrows/qa/tactical.cjs';
 
@@ -25,7 +26,10 @@ test('Mer · les six dessins civils conservent leurs ancrages et leur périmètr
   const report = receipt();
   assert.equal(report.baseline,'e276bc6abd28a598b2f005a534ed986200bf7e91');
   for (const name of ['png-renderer.js','art-pack.js']) {
-    assert.equal(report.afterFiles[visual+name],sha(read(visual+name)));
+    for (const files of [report.beforeFiles, report.afterFiles]) {
+      const path = visual + name;
+      assert.equal(sha(readReviewedBytes(path, files[path])), files[path]);
+    }
     assert.notEqual(report.beforeFiles[visual+name],report.afterFiles[visual+name]);
   }
   assert.deepEqual(report.errors,[]);

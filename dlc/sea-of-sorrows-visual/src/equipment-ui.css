@@ -207,3 +207,14 @@
  #touchControls{display:flex;justify-content:center;gap:5px;flex:none;background:#142017}
  #touchControls button{font-size:11px;min-width:36px;padding:9px 10px}
 }
+
+.sos-local{margin:8px 0 12px;padding:12px;border:1px solid #39615f;background:#102527;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.sos-local-choices{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.sos-local button{min-height:44px;font-size:14px;padding:8px 12px;white-space:normal}
+.sos-local-choices button[aria-pressed=true]{color:#102529;background:#a2e3cf;border-color:#a2e3cf;font-weight:700}
+.sos-local button:focus-visible{outline:2px solid #ffcf82;outline-offset:2px}
+.sos-local-detail{display:grid;gap:4px;line-height:1.45;overflow-wrap:anywhere;font-size:14px;color:#b9ebd9}
+.sos-local-detail strong{font-size:15px;color:#edf3e6}
+.sos-local:not([data-status=open]) .sos-local-detail span{color:#ffcb92}
+.sos-local-action:disabled{opacity:1;color:#acc0bd;background:#243938;border-color:#47615f;cursor:default}
+@media(max-width:680px){.sos-local{grid-template-columns:1fr}.sos-local-choices button{flex:1 1 124px}}

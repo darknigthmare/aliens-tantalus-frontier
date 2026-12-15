@@ -1,6 +1,6 @@
 # La Mer des Chagrins — bible de complétion des huit domaines
 
-**Édition visuelle 0.10.24 du 15 décembre 2026.** [L’ouverture du couvain et les gestes d’exploration](#edition-01024) portent le registre à 542 travaux résolus sur 576. Neuf nouveaux dessins sont visibles dans le jeu et la galerie.
+**Édition visuelle 0.10.25 du 15 décembre 2026.** Le [plan local et les arrivées de Decker](#edition-01025) complètent l’exploration. Six fiches partielles progressent. Le registre reste à 542 travaux résolus sur 576.
 
 **Référence : édition visuelle 0.10.2, PR #58, commit `ff6d538b32f9eb8946f2d296df1b790bf479eef9`.** Ce complément recense les définitions et les images réellement présentes à ce checkpoint, puis détaille le travail restant pour personnages, lieux, armes, props, véhicules, vaisseaux, terrain et planètes. Le roman intégral n’a pas été confronté : le recensement de toutes ses omissions et la fidélité globale 1:1 restent ouverts.
 
@@ -23,6 +23,45 @@ La [version structurée](BIBLE_COMPLETION_20261126.json) conserve les placements
 | Fiches de production | 239 | 29 personnages/variantes, 50 lieux, 7 armes, 119 props, 5 véhicules, 5 vaisseaux, 22 terrains et 2 planètes. |
 
 Le manifeste de référence déclare 117 raccordements de monde et quatre images d’interface. Cela ne signifie pas 117 sprites observés dans chaque parcours : Silas, Muller, Dave et Pritchett ont un portrait mais aucun placement `room.cast` dans les 50 salles. Les mesures de rendu restent celles du reçu qui les a réellement observées.
+
+<a id="edition-01025"></a>
+
+## Édition 0.10.25 du 15 décembre 2026
+
+### Choisir une sortie sur le plan
+
+Dans le plan de la salle, sélectionner une sortie pour situer le passage, consulter ses conditions et repérer les allers simples. Le trajet suit les points calculés par le moteur. Si la voie est coupée, l’interface signale l’obstacle. Pour une sortie accessible, **Marquer ce passage** fixe la destination. **Effacer le repère** annule ce choix. Consulter une autre sortie laisse le repère en place.
+
+Les 113 passages orientés des 50 salles sont consultables dans les deux présentations. Les essais vérifient l’emplacement et l’état de chaque sortie sur des sauvegardes d’exploration. Une direction compte une fois, même si la liaison permet un retour. Le dessin d’un trajet jusqu’au seuil n’implique pas que la porte soit déverrouillée.
+
+### Decker en mouvement
+
+À l’arrivée, Decker lève le pied, enjambe le seuil et prend appui. Le geste dure 0,45 seconde. La marche reprend dès que le joueur se déplace. Une pause suspend le geste. Charger une partie évite de rejouer l’arrivée. Le mouvement réduit et une image manquante laissent la pose de repos disponible. L’arrivée médicale en s03 conserve son propre dessin.
+
+Les [trois nouveaux PNG](GENERATION_0_10_25.json) s’appuient sur le même dessin de marche. Ils couvrent douze arrivées sur sept liaisons avant équipement. La [galerie](../../dlc/sea-of-sorrows-visual/galerie.html) permet de comparer l’appui et la réception à vitesse normale, à mi-vitesse et au quart de la vitesse. Les 296 images déjà publiées et leurs métadonnées restent intactes.
+
+### Six relectures documentaires
+
+Le [relevé documentaire](VALIDATION_0_10_25.json#/supplementaryReferences) consigne les sources et dix-huit repères vérifiables. Il distingue le roman, l’adaptation audio et les notices secondaires.
+
+- Le [prologue fourni par Titan Books](https://www.avpgalaxy.net/literature/aliens-novels/alien-sea-sorrows-preview/) décrit une prise au visage dans une vision de Decker. Les notices évoquent les deux patients. Le rapport de taille de 1,27 reste un réglage graphique du jeu.
+- Sur LV-178, les repères de 15 et 100 miles vers Rutledge correspondent à des contextes différents. Les positions de départ restent incertaines. Les distances du script audio relèvent de cette adaptation.
+- Sur Terre, les sources distinguent Chicago de New Cabrini. Le mode de transport entre la Commission et l’appartement reste inconnu. Le tram demeure une interprétation du jeu.
+- Les notices sur Manning et Rollins précisent le transport des patients et le transfert du spécimen vivant. La scène de s37 reste condensée en attendant la comparaison directe avec la fin du roman.
+
+### Mesures et limites
+
+| Indicateur | Avant | Après |
+| --- | ---: | ---: |
+| Passages sélectionnables avec guidage local | 0/113 | 113/113 |
+| Arrivées civiles avec les trois poses, deux présentations comprises | 0/24 | 24/24 |
+| Franchissement lisible en galerie | 0/1 | 1/1 |
+| PNG distincts | 296 | 299 |
+| Travaux d’animation résolus | 43/50 | 43/50 |
+
+Les [305 contrôles sous Chromium](VALIDATION_0_10_25.json) comprennent 226 sélections de sortie, quatre essais des commandes du plan, 71 essais d’arrivée et quatre lectures en galerie. Les essais d’arrivée regroupent les 24 passages comparés à l’édition précédente, 40 vues du premier seuil, quatre interruptions, deux arrivées médicales et un défaut de chargement simulé. Séparément, le moteur parcourt les 50 salles et les 33 objectifs dans les deux présentations.
+
+Le [registre](BIBLE_COMPLETION_20261126.json) conserve **542 travaux résolus sur 576 (94,10 %)**, **9 partiels** et **25 ouverts**. La fiche de Decker et cinq fiches documentaires progressent à statut constant. La relecture du tram ne fournit aucune preuve du véhicule décrit. Une traversée manuelle intégrale et la comparaison complète avec le roman restent à faire.
 
 <a id="edition-01024"></a>
 

@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
   "root": "dlc/sea-of-sorrows-visual",
-  "revision": "0.10.24",
+  "revision": "0.10.25",
   "upstreamRuntime": "dlc/sea-of-sorrows",
   "originalRuntimeTree": "1024a04d3615e135a0a9de7cbff6819e107a2492",
   "files": [
     {
       "path": "dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json",
-      "sizeBytes": 729811,
-      "sha256": "bc3d582246617c0e919c16b7141b67c9e74af75b34428db7d748dbdf5d552a9b",
+      "sizeBytes": 739982,
+      "sha256": "e90035f6c1bdd1251b1c613efa35f02442f049fa641d63f2dc05ea3e5e823c83",
       "public": false
     },
     {
       "path": "dlc/sea-of-sorrows-visual/galerie.html",
-      "sizeBytes": 13584,
-      "sha256": "187fbd95bc8a833fc3c34f76cafda55259dd088579b0ae530c0738028f6f6ecf",
+      "sizeBytes": 14493,
+      "sha256": "19d3797de0788ffbe430adce87702ab975245c03e68ec0d9446846d15933e942",
       "public": true
     },
     {
       "path": "dlc/sea-of-sorrows-visual/index.html",
       "sizeBytes": 7307,
-      "sha256": "5a0908e2bc78850f48412e0ac782f9bb527b10a912cef806f5bd0ae79fb90a55",
+      "sha256": "d4a74d5cec45a32fcdc0b1e2c3914a5d4a0387427d6ab4bbeeadfa72418b0509",
       "public": true
     },
     {
@@ -316,6 +316,24 @@
       "sizeBytes": 1805884,
       "sha256": "99875e126bbdc0ce421b3548baffd8a22243b02b5df0de26a23698d98c36161e",
       "public": true
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker-cross-land.png",
+      "public": true,
+      "sizeBytes": 1913343,
+      "sha256": "680de59e2041299469a0ed117b36747762d7ee5f401a1ab52be987d1a55990bf"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker-cross-lift.png",
+      "public": true,
+      "sizeBytes": 1848828,
+      "sha256": "d32a74a8afa1ab8133551739f74869530a93563bd821fb35bf7c7f366f29431e"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker-cross-stride.png",
+      "public": true,
+      "sizeBytes": 1692747,
+      "sha256": "8e208f2fb7da74bcf8a8a50de4c30c89c61f2c19dd4f5d0f6e1759a991d097c1"
     },
     {
       "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker-crouch-ready.png",
@@ -1873,8 +1891,8 @@
     },
     {
       "path": "dlc/sea-of-sorrows-visual/src/art-pack.js",
-      "sizeBytes": 146944,
-      "sha256": "085eaade7794d88acf3b58ca79a379d6ce4a6eb8064dbf4f429de8c23c9dc7ea",
+      "sizeBytes": 149727,
+      "sha256": "6bd0d7e66f8f92031e4feda524380e43062cf6934455fb4bb47322234669db81",
       "public": true
     },
     {
@@ -1885,26 +1903,26 @@
     },
     {
       "path": "dlc/sea-of-sorrows-visual/src/equipment-ui.css",
-      "sizeBytes": 15400,
-      "sha256": "476991af2b853c9a617c08d51c47a26f9e81cac287b684b5fd364f33b690b980",
+      "sizeBytes": 16361,
+      "sha256": "e3ff2b75a94ad140dc7a15483030520bf7607338cefab825c9f6873b371ab8b3",
       "public": true
     },
     {
       "path": "dlc/sea-of-sorrows-visual/src/equipment-ui.js",
-      "sizeBytes": 53364,
-      "sha256": "62602f5240b3809889fef7a5aeebbd7df96abda9e9e51121d90c0659fc2a41d6",
+      "sizeBytes": 59369,
+      "sha256": "0f24fb642b07edbf10778890d95d513924d7d2e2b5a6eb33332a84c77fed0ea4",
       "public": true
     },
     {
       "path": "dlc/sea-of-sorrows-visual/src/gallery.js",
-      "sizeBytes": 22246,
-      "sha256": "3e94a68fb0e9de399b36113a58b3f54abde6ee391b1df9e0854217b46112f70c",
+      "sizeBytes": 24545,
+      "sha256": "86e165147c759bd8a2330225c057d3d2aad253b1d97127b04689061796cdc418",
       "public": true
     },
     {
       "path": "dlc/sea-of-sorrows-visual/src/png-renderer.js",
-      "sizeBytes": 94931,
-      "sha256": "90c843340bb550c2845be0082b572fa2b915e4d911b6087296ceaa40c2ee9224",
+      "sizeBytes": 97480,
+      "sha256": "98342ba49834ea6c3625deba473d23b4fe9f5822abf5e31695fb4dbdbc12c1db",
       "public": true
     },
     {

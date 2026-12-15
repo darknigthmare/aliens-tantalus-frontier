@@ -39,6 +39,7 @@
   const states = $('states');
   const player = $('player');
   const play = $('play');
+  const rate = $('rate');
   const reduced = root.matchMedia?.('(prefers-reduced-motion: reduce)');
   const byKey = new Map(entries.map(item => [item.group + '/' + item.id, item]));
   const series = new Map();
@@ -142,6 +143,9 @@
     add('interact', 'Interaction', ['characters/decker', 'characters/decker-interact-lift',
       'characters/decker-interact-reach', 'characters/decker-interact-lift', 'characters/decker'],
       ['Repos', 'Lever', 'Contact', 'Retour', 'Repos'], 350);
+    add('cross', 'Franchissement', ['characters/decker', 'characters/decker-cross-lift',
+      'characters/decker-cross-stride', 'characters/decker-cross-land', 'characters/decker'],
+      ['Repos', 'Levée', 'Passage', 'Réception', 'Repos'], 150);
   });
   registerMotions('egg', 'organic/egg', add => {
     // The observation in S32 reaches its final pose at two seconds.
@@ -204,6 +208,26 @@
 
   let current = null;
   let timer = null;
+  let speed = 1, frameStart, frameDuration;
+  let swipe = null;
+  const now = () => root.performance?.now() ?? Date.now();
+  function setSpeed(value) {
+    speed = value;
+    rate.textContent = speed === 1 ? '1×' : speed === .5 ? '½×' : '¼×';
+    rate.dataset.slow = String(speed !== 1);
+    const label = speed === 1 ? 'Vitesse normale' : speed === .5 ? 'Demi-vitesse' : 'Quart de vitesse';
+    rate.title = label + ' · Changer la vitesse (V)';
+    rate.setAttribute('aria-label', rate.title);
+    if (timer === null) return;
+    // Preserve progress within the current frame, including a short opening
+    // frame. Changing speed neither advances the drawing nor repeats a sound.
+    const progress = Math.max(0, Math.min(1, (now() - frameStart) / frameDuration));
+    root.clearTimeout(timer);
+    schedule(progress);
+  }
+  function cycleSpeed() {
+    if (current?.interval && !rate.disabled) setSpeed(speed === .25 ? 1 : speed / 2);
+  }
   function showState(item) {
     $('detail-title').textContent = item.title;
     if (current?.box) place($('detail-image'), item, current.box);
@@ -218,7 +242,7 @@
   }
   function updatePlay() {
     if (!current?.interval) return;
-    play.disabled = !current.ready || reduced.matches;
+    rate.disabled = play.disabled = !current.ready || reduced.matches;
     play.textContent = reduced.matches ? 'Pas à pas' : current.failed ? 'Indisponible' :
       !current.ready ? 'Chargement…' : timer !== null ? 'Pause' :
       current.once && current.index === current.frames.length - 1 ? 'Rejouer' : 'Lire';
@@ -244,12 +268,14 @@
     else if (manual) updatePlay();
     playCue();
   }
-  function schedule() {
-    const delay = current.index === 0 && current.firstInterval ? current.firstInterval : current.interval;
+  function schedule(progress = 0) {
+    const interval = current.index === 0 && current.firstInterval ? current.firstInterval : current.interval;
+    frameDuration = interval / speed;
+    frameStart = now() - frameDuration * progress;
     timer = root.setTimeout(() => {
       select(current.index + 1, false);
       if (timer !== null) schedule();
-    }, delay);
+    }, frameDuration * (1 - progress));
   }
   function togglePlayback() {
     if (timer !== null) return pause();
@@ -285,7 +311,8 @@
   }
   function reset() {
     pause();
-    current = null;
+    current = swipe = null;
+    if (rate) setSpeed(1);
     if (states) {
       states.hidden = true;
       states.replaceChildren();
@@ -305,6 +332,7 @@
   }
   function startSequence(sequence, index) {
     pause();
+    swipe = null;
     current = { ...sequence, index };
     current.buttons = current.captions.map((caption, i) => {
       const button = document.createElement('button');
@@ -362,6 +390,19 @@
   }
   if (player) {
     play.addEventListener('click', togglePlayback);
+    rate.addEventListener('click', cycleSpeed);
+    frame.addEventListener('pointerdown', event => {
+      swipe = current?.interval && event.isPrimary && event.pointerType === 'touch'
+        ? { id:event.pointerId, x:event.clientX, y:event.clientY } : null;
+    });
+    frame.addEventListener('pointercancel', () => { swipe = null; });
+    frame.addEventListener('pointerup', event => {
+      const start = swipe;
+      swipe = null;
+      if (!start || start.id !== event.pointerId || !current?.interval) return;
+      const dx = event.clientX - start.x, dy = event.clientY - start.y;
+      if (Math.abs(dx) >= Math.max(40, 2 * Math.abs(dy))) select(current.index + (dx < 0 ? 1 : -1));
+    });
     $('previous').addEventListener('click', () => select(current.index - 1));
     $('next').addEventListener('click', () => select(current.index + 1));
     $('detail-download').addEventListener('click', pause);
@@ -371,9 +412,13 @@
   }
   dialog.addEventListener('keydown', event => {
     if (!current || (sequencePicker && event.target === sequencePicker) || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    if (current.interval && event.key.toLowerCase() === 'k') {
+    const key = event.key.toLowerCase();
+    if (current.interval && (key === 'k' || key === 'v' || (key === 'c' && current.box))) {
       event.preventDefault();
-      if (!event.repeat) togglePlayback();
+      if (event.repeat) return;
+      if (key === 'k') togglePlayback();
+      else if (key === 'v') cycleSpeed();
+      else overlay(reference.hidden);
       return;
     }
     const positions = { ArrowLeft: current.index - 1, ArrowRight: current.index + 1,

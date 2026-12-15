@@ -98,7 +98,8 @@ async def run(browser, url, output, report, width, height):
             await button.click()
 
     await press(page.locator('[data-category=series]'))
-    await expect(page.locator('.card:not([hidden])')).to_have_count(91)
+    # The new crossing drawings and picker entry have their own PASS29 suite.
+    await expect(page.locator('.card:not([hidden]):not([data-asset^="characters/decker-cross-"])')).to_have_count(91)
     await search.fill('oeuf')
     await expect(page.locator('.card:not([hidden])')).to_have_count(4)
     for key, frames in SEQUENCES.items():
@@ -113,7 +114,8 @@ async def run(browser, url, output, report, width, height):
             await press(listen)
         else:
             await expect(listen).to_be_hidden()
-            assert await picker.evaluate('s=>[...s.options].map(o=>o.value)') == ['decker/run','decker/interact']
+            choices = await picker.evaluate('s=>[...s.options].map(o=>o.value)')
+            assert [k for k in choices if k != 'decker/cross'] == ['decker/run','decker/interact']
         assert await picker.input_value() == key
         await press(page.locator('#compare'))
         if touch:

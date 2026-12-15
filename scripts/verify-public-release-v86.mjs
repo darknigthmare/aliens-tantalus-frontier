@@ -2246,6 +2246,21 @@ const BIBLES_SOURCE_ONLY_PASS19_20261214 = new Set([
   'scripts/verify-mer-voyages-pass19-20261214.mjs',
 ]);
 
+const BIBLES_SOURCE_ONLY_PASS29_20261215 = new Set([
+  'docs/development/BIBLES_CONTINUATION_PASS29_20261215.json',
+  'docs/development/TANTALUS_SUIVI_BIBLES_PASS29_20261215.xlsx',
+  'scripts/verify-bibles-continuation-pass29-20261215.mjs',
+  'scripts/completion-pass29.mjs',
+  'scripts/qa-mer-cross-pass29.py',
+  'scripts/qa-mer-galerie-pass29.py',
+  'scripts/qa-mer-doors-pass29.py',
+  'scripts/verify-completion-pass29.mjs',
+  'scripts/verify-mer-edition-pass29-20261215.mjs',
+  'scripts/verify-mer-cross-pass29.mjs',
+  'scripts/verify-mer-galerie-pass29.mjs',
+  'scripts/verify-mer-doors-pass29.mjs',
+]);
+
 const BIBLES_SOURCE_ONLY_PASS28_20261215 = new Set([
   'docs/development/BIBLES_CONTINUATION_PASS28_20261215.json',
   'docs/development/TANTALUS_SUIVI_BIBLES_PASS28_20261215.xlsx',
@@ -2385,6 +2400,7 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   if (BIBLES_SOURCE_ONLY_PASS26_20261215.has(path)) return !built && !directory;
   if (BIBLES_SOURCE_ONLY_PASS27_20261215.has(path)) return !built && !directory;
   if (BIBLES_SOURCE_ONLY_PASS28_20261215.has(path)) return !built && !directory;
+  if (BIBLES_SOURCE_ONLY_PASS29_20261215.has(path)) return !built && !directory;
   if (BIBLES_SOURCE_ONLY_PASS24_20261214.has(path)) return !built && !directory;
   if (BIBLES_SOURCE_ONLY_PASS23_20261214.has(path)) return !built && !directory;
   if (BIBLES_SOURCE_ONLY_PASS22_20261214.has(path)) return !built && !directory;

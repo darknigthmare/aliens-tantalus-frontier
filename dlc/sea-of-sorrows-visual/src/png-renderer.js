@@ -193,6 +193,53 @@
     return pack.characters[key]?.arrivalScope === at.id ? key : null;
   }
 
+  // The room event is also emitted after a save import. Only continuity of
+  // this actor, a new door count and the paired landing prove a live arrival.
+  const arrivals = new WeakMap();
+  const steps = ['lift', 'stride', 'land'];
+  function observeArrival(renderer) {
+    const g = renderer.game, s = g.state, p = g.p, room = g.room;
+    const { time, doors } = s?.stats || {};
+    if (!p || !room || !finite(time) || !Number.isSafeInteger(doors) || s.failed || s.finished ||
+        s.flags.equipped || s.inventory.pistol || renderer.reduced) {
+      arrivals.delete(renderer);
+      return;
+    }
+    const last = arrivals.get(renderer);
+    const continuous = last?.state === s && last.actor === p && time >= last.time;
+    if (!continuous) for (const phase of steps) load('characters', 'decker-cross-' + phase);
+    const seen = { state:s, actor:p, room, time, doors };
+    arrivals.set(renderer, seen);
+    if (!continuous || room.id === 's03' || p.moving || p.crouch || p.dodgeTime ||
+        g.activeWork || renderer.focus) return;
+
+    let start;
+    if (room === last.room && doors === last.doors) {
+      start = last.start;
+    } else if (doors === last.doors + 1 && time - last.time <= .1) {
+      const exit = last.room.doors?.find(d => d.to === room.id);
+      if (!exit) return;
+      const back = room.doors.find(d => d.pair === exit.pair && d.to === last.room.id);
+      const at = back ? g.portalLanding(back) : room.arrivalAnchors?.find(a => a.pair === exit.pair);
+      if (!at || p.x !== at.x || p.z !== g.zFor(at)) return;
+      // Stay at rest for the whole arrival if a frame is not ready. A
+      // delayed load must not start a partial gesture after the crossing.
+      if (!steps.every(phase => {
+        const entry = asset('characters', 'decker-cross-' + phase)?.entry;
+        return entry?.pose === 'cross' && entry.phase === phase && entry.stateSource === 'characters/decker' &&
+          entry.unarmedOnly === true && entry.facing === 'right' &&
+          entry.sceneScope?.includes(room.id) && entry.portalScope?.includes(exit.pair);
+      })) return;
+      start = last.time;
+    }
+    if (!finite(start)) return;
+    const phase = steps[Math.floor((time - start + 1e-9) / .15)];
+    if (phase) {
+      seen.start = start;
+      seen.pose = 'decker-cross-' + phase;
+    }
+  }
+
   function breathingFrame(renderer, actor, kind) {
     const g = renderer.game, s = g.state;
     if (!s.rescue?.active || s.rescue.aboard || renderer.reduced || s.failed ||
@@ -281,7 +328,12 @@
     const field = !posture && !portrait && !medicalPose && actualPlayer && !renderer.focus && fieldUse.get(g.state)?.pose;
     let civil = null;
     if (actualPlayer && !portrait) {
-      if (!armed && !posture && !medicalPose) civil = civilianPose(renderer, walking);
+      if (!armed && !posture && !medicalPose) {
+        civil = civilianPose(renderer, walking);
+        const arrivalStep = arrivals.get(renderer);
+        if (arrivalStep?.state === g.state && !actor.moving && !g.activeWork && !renderer.reduced)
+          civil ||= arrivalStep.pose;
+      }
       else strides.delete(renderer);
     }
     const candidates = portrait ? [role] : [...new Set([
@@ -540,6 +592,7 @@
   const nativeDraw = R.draw;
   R.draw = function (time, dt) {
     this._pngMuzzles = Object.create(null);
+    observeArrival(this);
     observeField(this);
     if (this.canvas?.id === 'scene' && this.game.state?.flags?.equipped) {
       if (this.game.room.enemySpawns?.length) {
