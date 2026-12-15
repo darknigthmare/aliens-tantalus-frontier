@@ -73,7 +73,7 @@ function checkSupports(f, alpha, bottom) {
 // Run the same full texture, source, projection and native-clock assertions for
 // each revision, without changing the fixtures of previously published layers.
 export function checkStrikeAtlas({
-  revision, frameCount, fighterCount, trioCount, groups, guards, variantOf,
+  revision, frameCount, fighterCount, trioCount, guardCount = 80, groups, guards, variantOf,
   prior, priorAssets, priorEntries, priorPose, all, frames, paths, entries, pose, bounds, envelope, draw
 }) {
   const assets = [...new Set(frames.map(f => f.path))];
@@ -245,7 +245,7 @@ export function checkStrikeAtlas({
     assert.equal(pose(fighter, { ...art, path: '/foreign.png' }, options), null, frame.id);
   }
 
-  for (const facing of [-1, 1]) test('80 guards and ' + trioCount + ' complete trios resolve on native attack clocks facing ' + facing, () => {
+  for (const facing of [-1, 1]) test(guardCount + ' guards and ' + trioCount + ' complete trios resolve on native attack clocks facing ' + facing, () => {
     let guardsSeen = 0, triosSeen = 0;
     const seen = new Set();
     for (const { id, variants } of roster) for (const variant of variants.length ? variants : [null]) {
@@ -295,9 +295,9 @@ export function checkStrikeAtlas({
         triosSeen++;
       }
     }
-    assert.equal(guardsSeen, 80);
+    assert.equal(guardsSeen, guardCount);
     assert.equal(triosSeen, trioCount);
-    assert.equal(seen.size, 80 + 3 * trioCount);
+    assert.equal(seen.size, guardCount + 3 * trioCount);
     assert.ok(frames.every(f => seen.has(f)));
   });
 

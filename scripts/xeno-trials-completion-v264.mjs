@@ -104,6 +104,10 @@ export async function completionV264() {
       'XT-P2-REPLAYS':'Les attaques sont aussi consultables depuis la pause d’une relecture.'
     }
   });
+  return completeMotionReport(report);
+}
+
+export function completeMotionReport(report) {
   report.motion = { timelines:checkTimelines(report),families:families(report),pressure:measurePressure() };
   return report;
 }

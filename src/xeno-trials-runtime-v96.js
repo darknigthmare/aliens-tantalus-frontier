@@ -3,7 +3,7 @@ import { readXenoTrialsStageEchoV257, drawXenoTrialsStageEchoV257 } from './xeno
 import { warmXenoTrialsImpactAtlasV257 } from './xeno-trials-impact-atlas-v257.js';
 import { getXenoTrialsFootworkViewV256, drawXenoTrialsFootworkV256, drawXenoTrialsAirShadowV256 } from './xeno-trials-footwork-fx-v256.js';
 import { drawXenoTrialsImpactFxV255 } from './xeno-trials-impact-fx-v255.js';
-import { getXenoTrialsPaintedAssetsV264 as getXenoTrialsPaintedAssetsV240, getXenoTrialsPaintedEntriesV264 as getXenoTrialsPaintedEntriesV240, getXenoTrialsPaintedNativePoseV264 as getXenoTrialsPaintedNativePoseV240, getXenoTrialsPaintedEnvelopeV264 as getXenoTrialsPaintedEnvelopeV240, getXenoTrialsPaintedFighterEnvelopeV264 as getXenoTrialsPaintedFighterEnvelopeV240, drawXenoTrialsPaintedFrameV264 as drawXenoTrialsPaintedFrameV240 } from './xeno-trials-painted-atlas-v264.js';
+import { getXenoTrialsPaintedAssetsV265 as getXenoTrialsPaintedAssetsV240, getXenoTrialsPaintedEntriesV265 as getXenoTrialsPaintedEntriesV240, getXenoTrialsPaintedNativePoseV265 as getXenoTrialsPaintedNativePoseV240, getXenoTrialsPaintedEnvelopeV265 as getXenoTrialsPaintedEnvelopeV240, getXenoTrialsPaintedFighterEnvelopeV265 as getXenoTrialsPaintedFighterEnvelopeV240, drawXenoTrialsPaintedFrameV265 as drawXenoTrialsPaintedFrameV240 } from './xeno-trials-painted-atlas-v265.js';
 import { getXenoTrialsCurrentStageV239, getXenoTrialsStageLinksViewV239, XENO_TRIALS_STAGE_LINKS_V239 } from './xeno-trials-stage-links-v239.js';
 import { XENO_TRIALS_TRANSIT_ART_V239, drawXenoTrialsTransitArtV239 } from './xeno-trials-transit-art-v239.js';
 import { createXenoTrialsInputBufferV239 } from './xeno-trials-input-buffer-v239.js';

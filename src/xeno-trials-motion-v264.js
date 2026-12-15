@@ -3,22 +3,22 @@ import { XENO_TRIALS_ATTACKS_V96 } from './xeno-trials-combat-contract-v186.js';
 import { getXenoTrialsAttackV147 } from './xeno-trials-signatures-v147.js';
 import { getXenoTrialsRenderMetricsV110 } from './xeno-trials-scale-v110.js';
 import { prepareXenoTrialsLegacyKeyV264 } from './xeno-trials-poses-v209.js';
-import { getXenoTrialsPaintedNativePoseV264, getXenoTrialsPaintedEnvelopeV264,
-  drawXenoTrialsPaintedFrameV264 } from './xeno-trials-painted-atlas-v264.js';
+import { getXenoTrialsPaintedNativePoseV265, getXenoTrialsPaintedEnvelopeV265,
+  drawXenoTrialsPaintedFrameV265 } from './xeno-trials-painted-atlas-v265.js';
 
 const actions = ['light', 'heavy', 'low', 'anti-air'];
 
 // Use the exact same samples, stance height and pivots as the arena. Do not
 // step, copy or reset a match to look at a technique.
 function prepareKey(actor, art, metrics, images, spec) {
-  const frame = getXenoTrialsPaintedNativePoseV264(actor, art, { spec });
+  const frame = getXenoTrialsPaintedNativePoseV265(actor, art, { spec });
   const image = frame && images.get(frame.path);
   const { visibleHeight } = metrics, { facing } = actor;
   if (image && image.complete !== false && image.naturalWidth === frame.sourceWidth
     && image.naturalHeight === frame.sourceHeight) {
     return {
-      box: getXenoTrialsPaintedEnvelopeV264(frame, visibleHeight, facing),
-      paint: ctx => drawXenoTrialsPaintedFrameV264(ctx, image, frame, { x: 0, ground: 0, visibleHeight, facing })
+      box: getXenoTrialsPaintedEnvelopeV265(frame, visibleHeight, facing),
+      paint: ctx => drawXenoTrialsPaintedFrameV265(ctx, image, frame, { x: 0, ground: 0, visibleHeight, facing })
     };
   }
   return prepareXenoTrialsLegacyKeyV264(actor, art, images, {

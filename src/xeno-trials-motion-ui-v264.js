@@ -1,3 +1,4 @@
+import { compareXenoTrialsMotionsV265 } from './xeno-trials-motion-compare-v265.js';
 import { getXenoTrialsHudNameV253 } from './xeno-trials-hud-names-v253.js';
 
 // This inspector lives only while Commands is open. It has its own clock. It
@@ -28,14 +29,29 @@ export function mountXenoTrialsMotionV264(el, runtime, language) {
         <select data-xt="motion-actor" aria-label="${t('Combattant','Fighter')}"></select>
         <select data-xt="motion-kind" aria-label="${t('Coup','Strike')}"></select>
       </div>
-      <div class="xt-motion-view">
-        <canvas data-xt="motion-canvas" width="720" height="312" aria-hidden="true"></canvas>
-        <span data-xt="motion-source"></span>
-        <span data-xt="motion-cost"></span>
+      <div class="xt-motion-views">
+        ${['motion','other'].map(id => `
+          <div class="xt-motion-view" data-xt="${id}-view" ${id === 'other' ? 'hidden' : ''}>
+            <canvas data-xt="${id}-canvas" width="720" height="312" aria-hidden="true"></canvas>
+            <span class="xt-source" data-xt="${id}-source"></span>
+            <span class="xt-cost" data-xt="${id}-cost"></span>
+            <span data-xt="${id}-state" class="xt-motion-state" hidden></span>
+          </div>`).join('')}
+      </div>
+      <div class="xt-motion-choices" data-xt="other-choices" hidden>
+        <span data-xt="other-name"></span>
+        <select data-xt="other-kind" aria-label="${t('Coup adverse','Opposing strike')}"></select>
+      </div>
+      <div data-xt="motion-gap" role="status" hidden>
+        <span>${t('Actif en premier','Active first')}<b data-xt="motion-startup"></b></span>
+        <span>${t('Prêt en premier','Ready first')}<b data-xt="motion-ready"></b></span>
       </div>
       <div class="xt-motion-phases">${phases.map((label, i) =>
         `<button type="button" data-xt="motion-phase-${i}">${label}<b></b></button>`).join('')}</div>
-      <div class="xt-motion-track"><i></i><i></i><i></i></div>
+      <div class="xt-motion-tracks" aria-hidden="true">
+        <div class="xt-motion-track"><i></i><i></i><i></i></div>
+        <div class="xt-motion-track" data-xt="other-track" hidden><i></i><i></i><i></i></div>
+      </div>
       <input type="range" min="0" step="1" data-xt="motion-time" aria-label="${t('Temps du coup','Strike time')}">
       <div class="xt-motion-transport">
         <button type="button" data-xt="motion-play"></button>
@@ -44,12 +60,21 @@ export function mountXenoTrialsMotionV264(el, runtime, language) {
         </select>
         <span data-xt="motion-clock"></span>
       </div>
+      <div class="xt-motion-switches">
+        <button type="button" data-xt="motion-compare" aria-pressed="false">${t('Comparer','Compare')}</button>
+        <button type="button" data-xt="motion-loop" aria-pressed="false">${t('En boucle','Loop')}</button>
+      </div>
       <button type="button" data-xt="motion-counter" hidden></button>
       <span data-xt="motion-message" role="status"></span>`;
     const actor = el('motion-actor'), action = el('motion-kind'), play = el('motion-play');
     const slider = el('motion-time'), rate = el('motion-rate'), counter = el('motion-counter');
     const buttons = phases.map((_, i) => el('motion-phase-' + i));
-    const track = body.querySelector('.xt-motion-track');
+    const track = body.querySelector('.xt-motion-track'), secondTrack = el('other-track');
+    const tracks = track.parentElement;
+    function scaleTrack(node, clip) {
+      node.style.gridTemplateColumns = clip.times.map(n => n + 'fr').join(' ');
+      node.style.width = 100 * clip.duration / length() + '%';
+    }
     const canvas = el('motion-canvas'), ctx = canvas.getContext('2d');
     const source = el('motion-source'), clock = el('motion-clock'), message = el('motion-message');
     actors.forEach((row, i) => {
@@ -57,35 +82,76 @@ export function mountXenoTrialsMotionV264(el, runtime, language) {
       if (name) actor.add(new host.Option((i + 1) + ' · ' + name, String(i)));
     });
     kinds.forEach((kind, i) => action.add(new host.Option(names[i], kind)));
-    let motion, position, shown, last;
+    const compare = el('motion-compare'), repeat = el('motion-loop'), otherKind = el('other-kind');
+    const otherCtx = el('other-canvas').getContext('2d');
+    const gap = el('motion-gap'), firstState = el('motion-state'), otherState = el('other-state');
+    const ready = t('Prêt', 'Ready');
+    kinds.forEach((kind, i) => otherKind.add(new host.Option(names[i], kind)));
+    let motion, position, shown, last, other, pair, otherShown;
+    let comparing = false, looping = false;
+    const length = () => pair?.duration ?? motion.duration;
+    function lead(delta) {
+      if (!delta) return t('égalité', 'tie');
+      const winner = delta < 0 ? Number(actor.value) + 1 : 2 - Number(actor.value);
+      return (en ? 'P' : 'J') + winner + ' · ' + Math.abs(delta) + ' ms';
+    }
+    function setupPair() {
+      compare.disabled = actor.options.length !== 2 || !motion;
+      const index = 1 - Number(actor.value);
+      other = comparing && !compare.disabled ? runtime.inspectMotionV264(index, otherKind.value) : null;
+      pair = compareXenoTrialsMotionsV265(motion, other);
+      otherShown = null;
+      compare.setAttribute('aria-pressed', String(!!pair));
+      body.classList.toggle('xt-comparing', !!pair);
+      canvas.width = el('other-canvas').width = pair ? 360 : 720;
+      for (const elmt of [el('other-view'), el('other-choices'), gap, firstState, otherState, secondTrack]) elmt.hidden = !pair;
+      if (!pair) return;
+      el('other-name').textContent = actor.options[index].textContent;
+      el('other-cost').textContent = t('Endurance ', 'Stamina ') + other.cost;
+      scaleTrack(secondTrack, other);
+      el('motion-startup').textContent = lead(pair.startupDelta);
+      el('motion-ready').textContent = lead(pair.readyDelta);
+    }
+    function showSource(label, drawn, model) {
+      label.textContent = !drawn ? t('Image indisponible', 'Image unavailable')
+        : model.illustrated ? '' : t('Pose de référence', 'Reference pose');
+    }
     function stop() {
       if (animation !== null) host.cancelAnimationFrame(animation);
       animation = last = null;
       play.textContent = t('Lire', 'Play');
     }
     function seek(ms) {
-      position = Math.min(ms, motion.duration);
+      position = Math.min(ms, length());
       // At the end of the timeline leave the last recovery frame on screen.
-      const sample = Math.min(position, motion.duration - 1);
-      const phase = motion.phaseAt(sample);
+      const points = pair?.at(position);
+      const sample = points ? points[0].sample : Math.min(position, motion.duration - 1);
+      const phase = points ? points[0].phase : motion.phaseAt(sample);
+      const label = phase < 0 ? ready : phases[phase];
+      if (points && points[1].phase !== otherShown) {
+        const point = points[1];
+        otherShown = point.phase;
+        otherState.textContent = (2 - Number(actor.value)) + ' · ' + (point.ready ? ready : phases[point.phase]);
+        showSource(el('other-source'), other.draw(otherCtx, point.sample), other);
+      }
       const elapsed = Math.floor(position);
       slider.value = String(elapsed);
-      clock.textContent = elapsed + ' / ' + motion.duration + ' ms';
-      slider.setAttribute('aria-valuetext', phases[phase] + ' · ' + elapsed + ' ms');
+      tracks.style.setProperty('--xt-time', 100 * position / length() + '%');
+      clock.textContent = elapsed + ' / ' + length() + ' ms';
+      slider.setAttribute('aria-valuetext', label + (pair ? ' / ' + otherState.textContent : '') + ' · ' + elapsed + ' ms');
       if (shown === phase) return;
       shown = phase;
       buttons.forEach((btn, i) => btn.setAttribute('aria-pressed', String(phase === i)));
-      const rendered = motion.draw(ctx, sample);
-      source.textContent = !rendered ? t('Image indisponible', 'Image unavailable')
-        : motion.illustrated ? '' : t('Pose de référence', 'Reference pose');
+      firstState.textContent = (Number(actor.value)+1) + ' · ' + label;
+      showSource(source, motion.draw(ctx, sample), motion);
     }
     function step(now) {
       if (animation === null) return;
       if (!section.open || section.ownerDocument.hidden) { stop(); return; }
       const next = position + (last === null ? 0 : now - last) * Number(rate.value);
       last = now;
-      seek(next);
-      if (next >= motion.duration) stop();
+      seek(looping ? next % length() : next);
+      if (!looping && next >= length()) stop();
       else animation = host.requestAnimationFrame(step);
     }
     function load() {
@@ -93,6 +159,7 @@ export function mountXenoTrialsMotionV264(el, runtime, language) {
       shown = null;
       message.textContent = '';
       motion = runtime.inspectMotionV264(Number(actor.value), action.value);
+      setupPair();
       counter.hidden = !lab || actor.value !== '1' || !motion;
       counter.disabled = snapshot.labSequencesV238?.state === 'playing' || !snapshot.labV236?.canSetSpeed;
       counter.textContent = t('Choisir comme riposte', 'Set as dummy counter');
@@ -103,22 +170,27 @@ export function mountXenoTrialsMotionV264(el, runtime, language) {
         source.textContent = t('Indisponible', 'Unavailable');
         clock.textContent = '';
       }
-      for (const input of [...buttons, slider, play, rate]) input.disabled = !motion;
+      for (const input of [...buttons, slider, play, rate, repeat]) input.disabled = !motion;
       buttons.forEach((btn, i) => {
         btn.querySelector('b').textContent = motion ? motion.times[i] + ' ms' : '—';
         btn.onclick = () => { stop(); seek(motion.times.slice(0, i).reduce((a,b) => a + b, 0)); };
       });
-      track.hidden = !motion;
+      tracks.hidden = !motion;
       if (!motion) return;
-      track.style.gridTemplateColumns = motion.times.map(n => n + 'fr').join(' ');
-      slider.max = String(motion.duration);
+      scaleTrack(track, motion);
+      slider.max = String(length());
       seek(0);
     }
-    actor.onchange = action.onchange = load;
+    actor.onchange = action.onchange = otherKind.onchange = load;
+    compare.onclick = () => { comparing = !pair; load(); };
+    repeat.onclick = () => {
+      looping = !looping;
+      repeat.setAttribute('aria-pressed', String(looping));
+    };
     slider.oninput = () => { stop(); seek(Number(slider.value)); };
     play.onclick = () => {
       if (animation !== null) { stop(); return; }
-      if (position >= motion.duration) seek(0);
+      if (position >= length()) seek(0);
       play.textContent = 'Pause';
       animation = host.requestAnimationFrame(step);
     };
