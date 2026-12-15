@@ -1374,6 +1374,9 @@ import { XENO_TRIALS_V262_BASELINE_20261214, XENO_TRIALS_V262_SUCCESSORS_2026121
 // BEGIN POST-PASSE-12 IMPORT XENO_TRIALS_V263_SUCCESSORS_20261215
 import { XENO_TRIALS_V263_BASELINE_20261215, XENO_TRIALS_V263_SUCCESSORS_20261215, reviewedXenoTrialsV263_20261215 } from './audit-dlc-avp-2004-20261125.mjs';
 // END POST-PASSE-12 IMPORT XENO_TRIALS_V263_SUCCESSORS_20261215
+// BEGIN POST-PASSE-12 IMPORT XENO_TRIALS_V264_SUCCESSORS_20261215
+import { XENO_TRIALS_V264_BASELINE_20261215, XENO_TRIALS_V264_SUCCESSORS_20261215, reviewedXenoTrialsV264_20261215 } from './audit-dlc-avp-2004-20261125.mjs';
+// END POST-PASSE-12 IMPORT XENO_TRIALS_V264_SUCCESSORS_20261215
 function readCurrent(path) {
   const head = readLive(path);
   const bytes = Object.hasOwn(biblesPublishedRecovery, path) ? publishedBeforeBibles(path, head)
@@ -4237,3 +4240,49 @@ test('post-passe-12 tail link XENO_TRIALS_V263_SUCCESSORS_20261215 recovers the 
   assert.equal(verifyLatest().successors, verifiedPaths.length);
 });
 // END POST-PASSE-12 TEST XENO_TRIALS_V263_SUCCESSORS_20261215
+// BEGIN POST-PASSE-12 TEST XENO_TRIALS_V264_SUCCESSORS_20261215
+test('post-passe-12 tail link XENO_TRIALS_V264_SUCCESSORS_20261215 recovers the exact V263 bytes and rejects unreviewed edits', () => {
+  assert.equal(XENO_TRIALS_V264_BASELINE_20261215, '10baa3ae9f0e2b87bf82e1bd9d16d64d62c45bab');
+  const previousLink = '// END POST-PASSE-12 LINK XENO_TRIALS_V263_SUCCESSORS_20261215';
+  const declarations = readHead(audit).toString();
+  assert.equal(sha(declarations.slice(0, declarations.indexOf(previousLink) + previousLink.length)),
+    '1235885069daf038c269c90606efc5fb78663ef5041a86c1554ea5a0031a7e66', 'Historical host declarations through the V263 release');
+  const inverse = readHead('scripts/post-passe12-recovery-20261205.mjs').toString();
+  assert.equal(sha(inverse.slice(0, inverse.indexOf('// BEGIN POST-PASSE-12 RECOVERY XENO_TRIALS_V264_SUCCESSORS_20261215'))),
+    '2c4787ba5b0a92a37c8ec5603d34f0f4c1917374c2e8a74f2ff0a06d1ba19414', 'Historical inverse edits through the V263 release');
+  assert.deepEqual(Object.keys(XENO_TRIALS_V264_SUCCESSORS_20261215), [
+    'package.json',
+    'scripts/build-xeno-trials-v207.mjs',
+    'scripts/verify-audit-v143.mjs',
+    'scripts/verify-public-release-v86.mjs',
+    'scripts/verify-xeno-trials-artifact-v207.mjs',
+    'scripts/verify-xeno-trials-strike-v263.mjs',
+    'scripts/xeno-trials-completion-v263.mjs',
+    'src/xeno-trials-lab-pressure-ui-v256.js',
+    'src/xeno-trials-lab-pressure-v256.js',
+    'src/xeno-trials-poses-v209.js',
+    'src/xeno-trials-runtime-v96.js',
+    'src/xeno-trials-strike-v263.js',
+    'src/xeno-trials-ui-v96.js',
+    'sw.js',
+    'xeno-trials-v96.css'
+  ]);
+  for (const [path, receipt] of Object.entries(XENO_TRIALS_V264_SUCCESSORS_20261215)) {
+    const { previousSha256, currentSha256 } = receipt;
+    const live = readHead(path);
+    assert.equal(reviewedXenoTrialsV264_20261215(path, previousSha256), currentSha256, path);
+    for (const digest of [currentSha256, '0'.repeat(64), undefined])
+      assert.throws(() => reviewedXenoTrialsV264_20261215(path, digest), /Broken Xeno Trials V264 source chain/, path);
+    assert.equal(sha(readBeforePostPasse12Links20261205(path, previousSha256)), previousSha256, path);
+    assert.equal(advancePostPasse12After20261205(path, previousSha256), sha(live), path);
+    for (const digest of [previousSha256, currentSha256])
+      assert.deepEqual(runtimeViewLatest({ [path]: digest }), { [path]: sha(live) }, path);
+    const altered = Buffer.from(live);
+    altered[Math.floor(altered.length / 2)] ^= 1;
+    for (const invalid of [altered, live.subarray(1), Buffer.concat([live, Buffer.from(' ')])])
+      assert.throws(() => stripPostPasse12Links20261205(path, invalid, previousSha256), /Unreviewed/, path);
+    assert.throws(() => verifyLatest(candidate => candidate === path ? altered : readHead(candidate)), /Unreviewed/, path);
+  }
+  assert.equal(verifyLatest().successors, verifiedPaths.length);
+});
+// END POST-PASSE-12 TEST XENO_TRIALS_V264_SUCCESSORS_20261215

@@ -1,8 +1,9 @@
+import { prepareXenoTrialsMotionV264 } from './xeno-trials-motion-v264.js';
 import { readXenoTrialsStageEchoV257, drawXenoTrialsStageEchoV257 } from './xeno-trials-stage-echo-v257.js';
 import { warmXenoTrialsImpactAtlasV257 } from './xeno-trials-impact-atlas-v257.js';
 import { getXenoTrialsFootworkViewV256, drawXenoTrialsFootworkV256, drawXenoTrialsAirShadowV256 } from './xeno-trials-footwork-fx-v256.js';
 import { drawXenoTrialsImpactFxV255 } from './xeno-trials-impact-fx-v255.js';
-import { getXenoTrialsPaintedAssetsV263 as getXenoTrialsPaintedAssetsV240, getXenoTrialsPaintedEntriesV263 as getXenoTrialsPaintedEntriesV240, getXenoTrialsPaintedNativePoseV263 as getXenoTrialsPaintedNativePoseV240, getXenoTrialsPaintedEnvelopeV263 as getXenoTrialsPaintedEnvelopeV240, getXenoTrialsPaintedFighterEnvelopeV263 as getXenoTrialsPaintedFighterEnvelopeV240, drawXenoTrialsPaintedFrameV263 as drawXenoTrialsPaintedFrameV240 } from './xeno-trials-painted-atlas-v263.js';
+import { getXenoTrialsPaintedAssetsV264 as getXenoTrialsPaintedAssetsV240, getXenoTrialsPaintedEntriesV264 as getXenoTrialsPaintedEntriesV240, getXenoTrialsPaintedNativePoseV264 as getXenoTrialsPaintedNativePoseV240, getXenoTrialsPaintedEnvelopeV264 as getXenoTrialsPaintedEnvelopeV240, getXenoTrialsPaintedFighterEnvelopeV264 as getXenoTrialsPaintedFighterEnvelopeV240, drawXenoTrialsPaintedFrameV264 as drawXenoTrialsPaintedFrameV240 } from './xeno-trials-painted-atlas-v264.js';
 import { getXenoTrialsCurrentStageV239, getXenoTrialsStageLinksViewV239, XENO_TRIALS_STAGE_LINKS_V239 } from './xeno-trials-stage-links-v239.js';
 import { XENO_TRIALS_TRANSIT_ART_V239, drawXenoTrialsTransitArtV239 } from './xeno-trials-transit-art-v239.js';
 import { createXenoTrialsInputBufferV239 } from './xeno-trials-input-buffer-v239.js';
@@ -1851,6 +1852,10 @@ export function createXenoTrialsRuntimeV96(options = {}) {
       clearInputs(); bindingsOverrideV234 = profile; localInputV232?.release('bindings-change'); return true;
     },
     getState() { return snapshot(); },
+    inspectMotionV264(slot, action) {
+      if (stopped || !loaded || !isPaused() || (slot !== 0 && slot !== 1)) return null;
+      return prepareXenoTrialsMotionV264(match.fighters[slot], action, images);
+    },
     // Frontend queues have their own read-only diagnostic port. Rejected menu
     // events may change admission without changing the combat snapshot.
     getInputStateV239() { return inputBufferV239.view(); },

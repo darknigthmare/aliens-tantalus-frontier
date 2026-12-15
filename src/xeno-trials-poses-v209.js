@@ -547,6 +547,10 @@ export function drawXenoTrialsPoseV209(ctx, fighter, art, images, options) {
 // Delay compositing until the native atlas has had a chance to draw. Grid's
 // older light keys remain available if the more recent texture failed to load.
 export function prepareXenoTrialsPoseV263(fighter, art, images, options) {
+  return prepareXenoTrialsLegacyKeyV264(fighter, art, images, options)?.paint ?? null;
+}
+
+export function prepareXenoTrialsLegacyKeyV264(fighter, art, images, options) {
   const { groundedHeight, x, ground, spec, reducedMotion } = options;
   const attack = fighter.attack;
   if (fighter.y !== 0 || fighter.stun > 0 || reducedMotion
@@ -566,7 +570,7 @@ export function prepareXenoTrialsPoseV263(fighter, art, images, options) {
   const [left, top, right, bottom] = frame.bounds;
   const w = right - left, h = bottom - top;
   const facing = attack.facing;
-  return ctx => {
+  const paint = ctx => {
     ctx.save();
     try {
       ctx.translate(x, ground);
@@ -579,4 +583,8 @@ export function prepareXenoTrialsPoseV263(fighter, art, images, options) {
       phase: frame.phase, path: frame.path, attackId: attack.id, attackAge: attack.age, ground, sourceRect: [left, top, w, h],
     } };
   };
+  const edges = [left, right].map(value => (value - frame.rootX) * scale * facing);
+  const pivot = frame.rootY ?? bottom;
+  return { paint, box: { left: Math.min(...edges), right: Math.max(...edges),
+    top: (pivot - top) * scale, bottom: (bottom - pivot) * scale } };
 }

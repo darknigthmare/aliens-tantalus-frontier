@@ -1,8 +1,10 @@
-import { XENO_TRIALS_LAB_PRESSURE_V256 as limits } from './xeno-trials-lab-pressure-v256.js';
+import { XENO_TRIALS_LAB_PRESSURE_V256 as limits, isXenoTrialsPressureCounterV264 } from './xeno-trials-lab-pressure-v256.js';
 
 const modes = {
   off: ['Désactivé', 'Off'], stand: ['Garde debout', 'Standing guard'],
-  crouch: ['Garde basse', 'Crouching guard'], light: ['Riposte légère', 'Light counter']
+  crouch: ['Garde basse', 'Crouching guard'], light: ['Riposte légère', 'Light counter'],
+  heavy: ['Riposte lourde', 'Heavy counter'], low: ['Riposte basse', 'Low counter'],
+  'anti-air': ['Riposte anti-air', 'Anti-air counter']
 };
 const verdicts = {
   blocked: ['Suite bloquée', 'Follow-up blocked'], broken: ['Garde brisée', 'Guard broken'],
@@ -24,7 +26,7 @@ function selectedAttempt(view) {
 
 function verdict(row, en) {
   if (row.outcome) return verdicts[row.outcome][Number(en)];
-  if (row.responseTick) return row.mode === 'light' ? (en ? 'Countering' : 'Riposte en cours') : (en ? 'Guard up' : 'Garde active');
+  if (row.responseTick) return isXenoTrialsPressureCounterV264(row.mode) ? (en ? 'Countering' : 'Riposte en cours') : (en ? 'Guard up' : 'Garde active');
   if (row.openingTick) return en ? 'Delay active' : 'Réaction différée';
   return en ? 'Stunned' : 'Étourdi';
 }
@@ -93,8 +95,14 @@ export function updateXenoTrialsLabPressureV256(el, snapshot, language) {
   el('lab-pressure-reset').disabled = !editable || !(view.current || view.history.length);
   el('lab-pressure-help').textContent = playing
     ? en ? 'Stop cell playback to enable the test.' : 'Arrêtez la lecture de la cellule pour activer le test.'
-    : en ? 'Replaces the usual dummy until switched off. Land a grounded hit. After recovery and the selected delay, the dummy counters or guards for one second.'
-      : 'Remplace le comportement du banc jusqu’à désactivation. Touchez la cible au sol. Après sa reprise et le délai choisi, elle riposte ou garde pendant une seconde.';
+    : view.mode === 'anti-air'
+      ? en ? 'Land a grounded hit, then jump. The counter can only hit an airborne target.'
+        : 'Touchez la cible au sol, puis sautez. La riposte ne touche qu’un adversaire en l’air.'
+      : view.mode === 'low'
+        ? en ? 'Land a grounded hit, then crouch and guard. A standing guard leaves you exposed.'
+          : 'Touchez la cible au sol, puis gardez en position basse. Une garde debout laisse passer la riposte.'
+        : en ? 'Land a grounded hit. After recovery and the selected delay, the dummy counters once or guards for one second.'
+          : 'Touchez la cible au sol. Après sa reprise et le délai choisi, elle riposte une fois ou garde pendant une seconde.';
   const latest = selectedAttempt(view);
   el('lab-pressure-status').textContent = latest ? describeXenoTrialsPressureAttemptV256(latest, language)
     : view.enabled ? en ? 'Ready for the first hit.' : 'En attente du premier coup.' : '';

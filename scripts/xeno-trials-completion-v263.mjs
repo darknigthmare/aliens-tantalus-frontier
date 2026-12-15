@@ -151,7 +151,7 @@ function active(rows) {
     byAction:Object.fromEntries(kinds.map(k=>[k,entries.filter(r=>r.actions.includes(k)).length])),entries };
 }
 
-function measureAtlas(report,base) {
+function measureAtlas(report,base,frames,added) {
   // The three presentation keys still refer to the previous collections.
   // Count atlas drawings once per crop, including older low-hit contacts.
   report.previousCombat = { ...base.combat };
@@ -206,16 +206,25 @@ function measureAtlas(report,base) {
 }
 
 export async function completionV263() {
-  const base = completionV262();
-  const report = compareRoutes(base,routes,[],263,'Strike',()=>({
-    'XT-P0-UI':'La pause de la relecture propose des repères pour revoir un échange.',
-    'XT-P1-MOVESETS':'Les commandes affichent les trois durées en millisecondes et le coût des quatre attaques de base.',
-    'XT-P1-ASSETS':added.length+' dessins sur '+distinct(added.map(f=>f.path))+' planches rejoignent le registre de combat.',
-    'XT-P2-TOURNAMENT':'Le parcours du titre est vérifié avec reprise du tableau et contrôle du profil propriétaire.',
-    'XT-P2-REPLAYS':'La lecture des archives permet de rejoindre un temps fort ou une position précise.'
-  }));
-  measureAtlas(report,base);
+  return buildStrikeReportV263(completionV262(),{
+    revision:263,name:'Strike',frames,added,coverage,timings,
+    changes:{
+      'XT-P0-UI':'La pause de la relecture propose des repères pour revoir un échange.',
+      'XT-P1-MOVESETS':'Les commandes affichent les trois durées en millisecondes et le coût des quatre attaques de base.',
+      'XT-P1-ASSETS':added.length+' dessins sur '+distinct(added.map(f=>f.path))+' planches rejoignent le registre de combat.',
+      'XT-P2-TOURNAMENT':'Le parcours du titre est vérifié avec reprise du tableau et contrôle du profil propriétaire.',
+      'XT-P2-REPLAYS':'La lecture des archives permet de rejoindre un temps fort ou une position précise.'
+    }
+  });
+}
+
+// The caller supplies the atlas and resolver pair for this revision. A later
+// report can reuse the tournament played in this same in-memory run.
+export async function buildStrikeReportV263(base,{revision,name,frames,added,coverage,timings,changes}) {
+  const report = compareRoutes(base,routes,[],revision,name,()=>changes);
+  measureAtlas(report,base,frames,added);
   const before = report.previousStrike = active(coverage(true));
+  if (base.strike) assert.deepEqual(before.entries,base.strike.entries);
   const current = report.strike = active(coverage());
   current.changes = [];
   for (const [index,row] of current.entries.entries()) {
@@ -238,7 +247,7 @@ export async function completionV263() {
     a.kind===k && a.times.length===3 && a.times.every(t=>Number.isSafeInteger(t) && t>0)
     && Number.isFinite(a.cost) && a.cost>=0))).map(row=>row.id));
   report.timing.variants = variants.filter(v=>complete.has(v.id)).length;
-  report.acceptance = await acceptance();
+  report.acceptance = base.acceptance ?? await acceptance();
   return report;
 }
 
@@ -251,34 +260,38 @@ function metric(title,count,total,note) {
 }
 
 function summary(report) {
-  const {strike:c,previousStrike:p,combat:a,previousCombat:b,modelCount:n,timing} = report;
+  const {strike:c,previousStrike:p,combat:a,previousCombat:b,modelCount:n,timing,revision,comparison} = report;
+  const prior = 'V'+comparison+' · ';
+  const groups = [3,2,1,0].filter(n=>c.completedByPrevious[n]);
   return `<h2 id="strike">Quatre attaques de base par variante</h2>
 <p>Le moteur peut afficher une préparation, un contact et une récupération pour chacune des attaques comptées. Ce bilan réunit les poses historiques depuis la V209 et le registre récent. Une attaque présente dans les deux collections ne compte qu’une fois.</p>
 <div class="grid">
-${metric('Quatre attaques illustrées',c.full,c.variants,'V262 · '+p.full+' sur '+p.variants)}
-${metric('Attaques illustrées',c.trios,c.target,'V262 · '+p.trios+' sur '+p.target)}
-${metric('Variantes avec une attaque ou plus',c.started,c.variants,'V262 · '+p.started+' sur '+p.variants)}
+${metric('Quatre attaques illustrées',c.full,c.variants,prior+p.full+' sur '+p.variants)}
+${metric('Attaques illustrées',c.trios,c.target,prior+p.trios+' sur '+p.target)}
+${metric('Variantes avec une attaque ou plus',c.started,c.variants,prior+p.started+' sur '+p.variants)}
 ${metric('Fiches de durées et de coûts',timing.variants,c.variants,'Dans la pause, ouvrez Commandes.')}
 </div>
-<h3>Les variantes les plus avancées en V262</h3><div class="grid">
-${[3,2].map(n=>metric('Avec '+n+' attaques sur 4',c.completedByPrevious[n],p.counts[n],'Séries passées de '+n+' à 4 attaques illustrées.')).join('')}
-${metric('Quatre coups parmi les séries commencées',c.full,c.started,'V262 · '+p.full+' sur '+p.started)}
+<h3>Les variantes les plus avancées en V${comparison}</h3><div class="grid">
+${groups.map(n=>metric('Avec '+n+(n>1?' attaques':' attaque')+' sur 4',c.completedByPrevious[n],p.counts[n],'Séries passées de '+n+' à 4 attaques illustrées.')).join('')}
+${metric('Quatre coups parmi les séries commencées',c.full,c.started,prior+p.full+' sur '+p.started)}
 </div>
 <p>Sur les ${c.variants} variantes, ${c.counts[0]} attendent leur première série et ${c.started-c.full} en ont une partie. Il reste ${c.remaining} attaques à illustrer. Les coups spéciaux et les mouvements en l’air sont hors de ce décompte.</p>
-<div class="scroll"><table><thead><tr><th>Attaque</th><th>V262</th><th>V263</th><th>À illustrer</th></tr></thead><tbody>
+<div class="scroll"><table><thead><tr><th>Attaque</th><th>V${comparison}</th><th>V${revision}</th><th>À illustrer</th></tr></thead><tbody>
 ${kinds.map(k=>`<tr><td>${attacks[k]}</td><td>${p.byAction[k]}</td><td>${c.byAction[k]}</td><td>${c.variants-c.byAction[k]}</td></tr>`).join('')}
 </tbody></table></div>
 ${c.next ? `<h3>Prochain lot possible</h3>
-<p>Les ${c.next.variants} variantes avec ${c.next.illustrated} attaque${c.next.illustrated>1?'s':''} sur 4 sont les plus proches d’une série complète.
+<p>${c.next.illustrated
+  ? `Les ${c.next.variants} variantes avec ${c.next.illustrated} attaque${c.next.illustrated>1?'s':''} sur 4 sont les plus proches d’une série complète.`
+  : `Il reste ${c.next.variants} variantes sans série illustrée.`}
 Pour les terminer, il reste ${c.next.trios} trios à illustrer. Dans le <a href="#moves">tableau des attaques</a>, choisissez « ${c.next.illustrated} / 4 ».</p>
 <p>${kinds.map(k=>attacks[k]+' · '+c.next.byAction[k]).join(' &nbsp; / &nbsp; ')}</p>` : ''}
-<h3>Registre V240–V263</h3>
-<p>Les ${a.additions.length} modèles enrichis reçoivent ${a.slots-b.slots} poses d’attaque et ${a.guards-b.guards} gardes. Le registre contient ${report.painted.drawings} dessins pour ${a.models} modèles sur ${n}. Les compteurs suivants portent sur ce seul registre.</p>
+<h3>Registre V240–V${revision}</h3>
+<p>Les ${a.additions.length} modèles enrichis reçoivent ${a.slots-b.slots} poses d’attaque${a.guards>b.guards?' et '+(a.guards-b.guards)+' gardes':''}. Le registre contient ${report.painted.drawings} dessins pour ${a.models} modèles sur ${n}. Les compteurs suivants portent sur ce seul registre.</p>
 <div class="grid">
-${metric('Garde et attaque · modèles illustrés',a.both,a.models,'V262 · '+b.both+' sur '+b.models)}
-${metric('Garde et attaque · tous les modèles',a.both,n,'V262 · '+b.both+' sur '+n)}
-${metric('Trios commencés',a.complete,a.started,'V262 · '+b.complete+' sur '+b.started)}
-${metric('Phases de ces attaques',a.slots,a.started*3,'V262 · '+b.slots+' sur '+b.started*3)}
+${metric('Garde et attaque · modèles illustrés',a.both,a.models,prior+b.both+' sur '+b.models)}
+${metric('Garde et attaque · tous les modèles',a.both,n,prior+b.both+' sur '+n)}
+${metric('Trios commencés',a.complete,a.started,prior+b.complete+' sur '+b.started)}
+${metric('Phases de ces attaques',a.slots,a.started*3,prior+b.slots+' sur '+b.started*3)}
 </div>`;
 }
 
@@ -295,7 +308,7 @@ function catalogue(report) {
     const cells = kinds.map(k=>{
       const data = costs.get(row.id).find(entry=>entry.kind===k);
       const status = !row.actions.includes(k) ? '<span class="gap">À illustrer</span>'
-        : previous.actions.includes(k) ? 'Illustrée' : '<b class="good" data-change>Ajout V263</b>';
+        : previous.actions.includes(k) ? 'Illustrée' : `<b class="good" data-change>Ajout V${report.revision}</b>`;
       return `<td>${status}<br><code>${data.times.join(' / ')}</code><br>Coût ${data.cost}</td>`;
     });
     return `<tr><td>${esc(model.label+variant)}${add?.guard?'<br><b class="good" data-change>Nouvelle garde</b>':''}<br><code>${esc(row.id)}</code></td>
@@ -306,16 +319,16 @@ function catalogue(report) {
 <div class="tools"><input type="search" aria-label="Rechercher une variante" placeholder="Nom, couleur ou identifiant">
 <select aria-label="Famille de la variante"><option value="">Toutes les familles</option>${[...groups.values()].map(name=>'<option>'+esc(name)+'</option>').join('')}</select>
 <select aria-label="Attaques illustrées"><option value="">Toutes les séries</option>${strike.counts.map((_,i)=>'<option>'+i+' / 4</option>').join('')}</select>
-<label><input type="checkbox" data-revised>Ajouts V263</label><output></output></div>
+<label><input type="checkbox" data-revised>Ajouts V${report.revision}</label><output></output></div>
 <div class="list scroll"><table><thead><tr><th>Variante</th><th>Famille</th><th>Trios</th>${kinds.map(k=>'<th>'+attacks[k]+'</th>').join('')}</tr></thead>
 <tbody>${rows.join('')}</tbody></table></div></div>`;
 }
 
-function currentChecks({acceptance:a,bible}){
+function currentChecks({acceptance:a,bible,revision}){
   const ratesText = a.rates.map(rate=>rate.toLocaleString('fr-FR')+'×').join(' · ');
   const cards = a.verified.map(v=>{
     const r = bible.requirements.find(row=>row.id===v.id);
-    return `<section><small>${esc(v.id)} · Vérifié en V263</small><h3>${esc(r.title)}</h3>
+    return `<section><small>${esc(v.id)} · Vérifié en V${revision}</small><h3>${esc(r.title)}</h3>
 <p>${esc(v.evidence)}</p><details><summary>Critère de la bible</summary><p>${esc(r.acceptance)}</p></details></section>`;
   });
   return `<h2 id="checks">Tournoi et relecture · vérifications actuelles</h2>
@@ -328,12 +341,12 @@ function currentChecks({acceptance:a,bible}){
 </table></div></details>`;
 }
 
-export function renderCompletionV263(report) {
+export function renderCompletionV263(report,extra='') {
   return renderCompletionV261(report)
     .replace('14.12.2026','15.12.2026')
     .replace('<nav>','<nav><a href="#strike">Séries complètes</a><a href="#moves">Attaques</a><a href="#checks">Contrôles P2</a>')
-    .replace('</nav>',()=>'</nav>'+summary(report)+catalogue(report)+currentChecks(report))
-    .replace('<tbody></tbody>', '<tbody><tr><td colspan="3">Aucune pose de présentation ajoutée en V263.</td></tr></tbody>')
+    .replace('</nav>',()=>'</nav>'+summary(report)+extra+catalogue(report)+currentChecks(report))
+    .replace('<tbody></tbody>', `<tbody><tr><td colspan="3">Aucune pose de présentation ajoutée en V${report.revision}.</td></tr></tbody>`)
     .replace('Ajouts en duo','Mini-jeux en duo depuis la V261')
     .replace('Le duo passe de '+report.previousCoop.contacts+' à ', 'Le duo conserve ');
 }

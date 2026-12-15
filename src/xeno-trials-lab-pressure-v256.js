@@ -1,7 +1,14 @@
 import { XENO_TRIALS_STEP_V96 as STEP } from './xeno-trials-engine-v96.js';
 
+// Single input pulses, subject to all native movement, stamina and targeting rules.
+const counters = new Map([
+  ['light', { light: true }], ['heavy', { heavy: true }],
+  ['low', { crouch: true, light: true }], ['anti-air', { antiAir: true }]
+]);
+export const isXenoTrialsPressureCounterV264 = mode => counters.has(mode);
+
 export const XENO_TRIALS_LAB_PRESSURE_V256 = Object.freeze({
-  modes: Object.freeze(['off', 'stand', 'crouch', 'light']),
+  modes: Object.freeze(['off', 'stand', 'crouch', ...counters.keys()]),
   delays: Object.freeze([0, 6, 12, 24, 36]), history: 5, holdTicks: 120
 });
 const limits = XENO_TRIALS_LAB_PRESSURE_V256;
@@ -37,15 +44,15 @@ export function createXenoTrialsLabPressureV256(match) {
     if (match.paused || match.phase !== 'active' || match.result) return {};
     const [player, dummy] = match.fighters;
     if (trial && (trial.round !== match.round || trial.lastTick !== match.tick)) trial = null;
-    // fighterStep decrements stun before it reads guard or launches a light.
+    // fighterStep decrements stun before it reads guard or launches a counter.
     // Count the contact tick itself when a defence can start on that tick.
     const free = Boolean(trial && !match.grappleV153 && dummy.y === 0 && dummy.stun <= STEP
       && !dummy.attack && !dummy.movesetV207?.evade && !dummy.parryV208?.started);
-    const respond = free && trial.freeTicks >= delayTicks && (mode !== 'light' || !trial.responseTick);
+    const respond = free && trial.freeTicks >= delayTicks && (!counters.has(mode) || !trial.responseTick);
     step = { tick: match.tick, round: match.round, serial: match.serial, free, respond,
       playerHits: player.stats.hits, dummyHits: dummy.stats.hits, grappling: Boolean(match.grappleV153) };
     if (!respond) return {};
-    return mode === 'light' ? { light: true } : { guard: true, crouch: mode === 'crouch' };
+    return counters.has(mode) ? { ...counters.get(mode) } : { guard: true, crouch: mode === 'crouch' };
   }
   function afterStep() {
     const prior = step;
@@ -67,17 +74,17 @@ export function createXenoTrialsLabPressureV256(match) {
     }
     if (trial) {
       trial.lastTick = match.tick;
-      if (prior.free && !(mode === 'light' && trial.responseTick)) {
+      if (prior.free && !(counters.has(mode) && trial.responseTick)) {
         trial.freeTicks++;
         trial.openingTick ??= match.tick;
       }
       if (prior.respond && !trial.responseTick) {
-        const launched = rows.some(row => row.type === 'attack' && row.side === 'opponent' && row.kind === 'light');
-        if (mode === 'light' ? launched : dummy.guard || dealt.some(row => row.type === 'block'))
+        const launched = rows.some(row => row.type === 'attack' && row.side === 'opponent' && row.kind === mode);
+        if (counters.has(mode) ? launched : dummy.guard || dealt.some(row => row.type === 'block'))
           trial.responseTick = match.tick;
         else if (!dealt.length) { finish('unavailable'); return; }
       }
-      if (mode === 'light' && trial.responseTick) {
+      if (counters.has(mode) && trial.responseTick) {
         if (rows.some(row => row.type === 'parry-v208' && row.side === 'player')) { finish('parried'); return; }
         if (received.length) {
           finish(received[0].type === 'block' ? 'counter-block' : 'counter-hit', received[0].damage);
@@ -92,7 +99,7 @@ export function createXenoTrialsLabPressureV256(match) {
         // The first actionable tick breaks the streak even when the selected
         // reaction was deliberately late or the player struck under high guard.
         const result = dealt[0].type === 'block' ? 'blocked' : dealt[0].type === 'guard-break' ? 'broken'
-          : trial.freeTicks <= delayTicks ? 'delayed' : mode === 'light' ? 'interrupted' : 'through';
+          : trial.freeTicks <= delayTicks ? 'delayed' : counters.has(mode) ? 'interrupted' : 'through';
         finish(result, damage);
         return;
       }

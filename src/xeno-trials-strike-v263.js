@@ -11,7 +11,10 @@ const phases = ['windup', 'contact', 'recovery'];
 // Count unique playable phases, not textures. Legacy sheets cover a few
 // models absent from the atlas and two of Grid's keys have both sources.
 export function getXenoTrialsStrikeCoverageV263(previous = false) {
-  const entries = previous ? getXenoTrialsPaintedEntriesV262 : getXenoTrialsPaintedEntriesV263;
+  return measureXenoTrialsStrikeCoverage(previous ? getXenoTrialsPaintedEntriesV262 : getXenoTrialsPaintedEntriesV263);
+}
+
+export function measureXenoTrialsStrikeCoverage(entries) {
   return XENO_TRIALS_FIGHTERS_V96.flatMap(({ id, variants }) =>
     (variants.length ? variants : [null]).map(variant => {
       const fighter = { id, variant }, art = getXenoTrialsArtV96(id, variant);

@@ -1,4 +1,5 @@
-import { getXenoTrialsStrikeDataV263 } from './xeno-trials-strike-v263.js';
+import { mountXenoTrialsMotionV264 } from './xeno-trials-motion-ui-v264.js';
+import { getXenoTrialsStrikeDataV263 } from './xeno-trials-strike-v264.js';
 import { highlightLabelV263, highlightDetailV263 } from './xeno-trials-highlights-v263.js';
 import { completeXenoTrialsModelTrainingV240, completeXenoTrialsLowDefenseTrainingV243, completeXenoTrialsAssistPunishTrainingV246,
   completeXenoTrialsProjectileDefenseTrainingV247, completeXenoTrialsWhiffTrainingV252,
@@ -438,6 +439,10 @@ export class XenoTrialsUiV96 {
           <details class="xt-strikes-v263" data-xt="strikes" data-i18n-skip>
             <summary data-xt="strikes-title"></summary>
             <div data-xt="strikes-data"></div>
+          </details>
+          <details class="xt-strikes-v263 xt-motion-v264" data-xt="motion" data-i18n-skip>
+            <summary data-xt="motion-title"></summary>
+            <div data-xt="motion-body"></div>
           </details>
           <div id="xeno-trials-help-v96" class="xt-command-columns">
             <section aria-label="Clavier">
@@ -2171,6 +2176,8 @@ export class XenoTrialsUiV96 {
     this.lastResumedTickV186 = null; this.lastGamepadHintV186 = null;
   }
   setPauseCommands(show) {
+    this.disposeMotionV264?.();
+    this.disposeMotionV264 = show ? mountXenoTrialsMotionV264(this.el, this.runtime, currentLanguageV185()) : null;
     if (!show) this.bindingCaptureV234 = null;
     this.renderBindingsV234();
     this.renderPadBindingsV235();
