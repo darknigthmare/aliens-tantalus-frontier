@@ -109,18 +109,23 @@ function stage() {
   const rect = {width:390, height:599, left:8, top:15};
   const canvas = {getBoundingClientRect:() => rect, getContext:() => ({})};
   const game = {
-    p:{x:1400, z:.55}, rs:{enemies:[], corpses:[]}, state:{},
+    p:{x:1400, z:.55}, rs:{enemies:[], corpses:[]}, state:{stats:{time:0}},
     room:{id:'s33', width:3040, kind:'test'}, zFor:actor => actor.z,
   };
   const r = new context.SoSRenderer(canvas, game);
   return {r, rect, game, fallback, assets:context.SoSArtPack.assets};
 }
 
+function bodyRadius(sprite, unit, depth) {
+  const [x, , w, h] = sprite.crop, pivot = sprite.pivot[0] - x;
+  return Math.max(pivot, w - pivot) * sprite.worldHeight / h * unit * depth;
+}
+
 test('La Mer • même cadrage pour le repli natif, tous les pas et les deux orientations', () => {
   const {r, rect, game, fallback, assets} = stage();
   for (const group of ['creatures', 'corpses']) {
     for (const [name, sprite] of Object.entries(assets[group])) {
-      const kind = name.replace(/-step-\d+$/, '');
+      const kind = sprite.morphology || name;
       for (const sign of [-1, 1]) {
         const actor = {kind, hp:1, mode:'hunt', x:game.p.x + sign * 240, z:.85, facing:sign};
         game.rs.enemies = group === 'creatures' ? [actor] : [];
@@ -131,9 +136,8 @@ test('La Mer • même cadrage pour le repli natif, tous les pas et les deux ori
         const method = group === 'creatures' ? 'alien' : 'corpse';
         r[method](actor, 0);
         assert.deepEqual(fallback.splice(0), [['backdrop', r.camera], [method, r.camera]]);
-        const [x, , w, h] = sprite.crop, pivot = sprite.pivot[0] - x;
         const depth = group === 'corpses' && kind === 'facehugger' ? 1 : .85 + .33 * actor.z;
-        const radius = Math.max(pivot, w - pivot) * sprite.worldHeight / h * r.unit * depth;
+        const radius = bodyRadius(sprite, r.unit, depth);
         const center = actor.x - r.camera;
         assert.ok(center >= radius && center + radius <= r.W, group + '/' + name);
         const p = r.pos(game.p.x, game.p.z);
@@ -146,7 +150,7 @@ test('La Mer • même cadrage pour le repli natif, tous les pas et les deux ori
 });
 
 test('La Mer • caméra bornée, priorité au vivant et retour à la projection paysage', () => {
-  const {r, game, rect} = stage();
+  const {r, game, rect, assets} = stage();
   const actor = {kind:'captureAdult', x:1100, z:.45, hp:1, mode:'stunned'};
   const initial = game.p.x - r.W * .4;
   game.rs.enemies = [actor];
@@ -156,7 +160,20 @@ test('La Mer • caméra bornée, priorité au vivant et retour à la projection
   game.rs.corpses = [{kind:'queen', x:1600, z:.5}];
   assert.equal(camera(), alive);
   actor.mode = 'captured';
-  assert.ok(camera() > initial);
+  // The wider reach in s33 changes the common scale. A nearby body can
+  // fit without a pan. Move the same body towards the edge to force one.
+  const remains = game.rs.corpses[0], sprite = assets.corpses.queen;
+  const radius = bodyRadius(sprite, r.unit, .85 + .33 * remains.z);
+  const atRest = camera();
+  assert.equal(atRest, initial);
+  assert.ok(remains.x - radius >= atRest && remains.x + radius <= atRest + r.W);
+  remains.x = initial + r.W - radius + 24;
+  assert.ok(remains.x > 1600 && remains.x + radius > initial + r.W);
+  actor.mode = 'stunned';
+  assert.equal(camera(), alive);
+  actor.mode = 'captured';
+  const panned = camera();
+  assert.ok(panned > initial && remains.x + radius <= panned + r.W);
   game.rs.corpses = [];
   assert.equal(camera(), initial);
   actor.mode = 'hunt';
