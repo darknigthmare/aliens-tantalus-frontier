@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { dashboard, metric, seaCoverage } from './completion-pass19.mjs';
-import { compareRows, lines } from './completion-pass20.mjs';
+import { compareRows, lines, readReviewedBytes } from './completion-pass20.mjs';
 import { timeline } from './completion-pass25.mjs';
 
 const seaDomain = 'La Mer des Chagrins';
@@ -14,7 +14,15 @@ const directory = 'docs/mer-des-chagrins-20261126/';
 const source = directory+'BIBLE_COMPLETION_20261126.json';
 const receipt = directory+'VALIDATION_0_10_23.json';
 const archive = n => 'docs/development/BIBLES_CONTINUATION_PASS'+n+'_'+(n<25?'20261214':'20261215')+'.json';
-const bytes = path => readFileSync(new URL('../'+path,import.meta.url));
+// Reconstruct the two catalogues used for the published 0.10.23 results.
+const manifest = 'dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json';
+const published = new Map([
+  [source,'038d44d52022f9701cec4c383b88dbbcb9ea50ddc81e3da817d8cf4dc883915e'],
+  [manifest,'60a54b9cc4de34195207a1f56d8a90f435cfae3fcab4ac2a2f79c07f68c475ee']
+]);
+export const publishedSea = () => ({sea:read(source),pack:read(manifest)});
+const bytes = path => published.has(path) ? readReviewedBytes(path,published.get(path))
+  : readFileSync(new URL('../'+path,import.meta.url));
 const read = path => JSON.parse(bytes(path));
 const check = (ok, reason) => { if (!ok) throw new Error(reason); };
 const actors = new Map([['adult','W02'],['captureAdult','W02'],['queen','W02'],['facehugger','W01']]);
@@ -94,7 +102,7 @@ export function measureSea(sea, pack, review, prior) {
 }
 export function completion() {
   const baseline = archive(26), prior = read(baseline).completion;
-  const pack = read('dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json');
+  const pack = read(manifest);
   const measured = measureSea(read(source),pack,read(receipt),prior);
   const {rows} = measured;
   const historySeries = timeline([...Array.from({length:7},(_,i)=>read(archive(19+i)).completion),

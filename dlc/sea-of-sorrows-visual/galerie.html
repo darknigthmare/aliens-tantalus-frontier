@@ -58,15 +58,20 @@ dialog:has(.player:not([hidden])) .modal-head{min-height:74px}
   #states button[data-step]{min-width:44px;padding:4px 9px;font-size:13px}
   #detail:has(#motions:not([hidden])) .stage{min-height:60px}
 }
+#cue{color:var(--ink);font-size:13px}
+#listen:disabled{opacity:.75;cursor:default}
+@media(max-width:380px){#motions:has(#listen:not([hidden])) button{font-size:12px;padding:4px}}
+@media(max-height:460px){#cue{font-size:11px;text-align:center}}
 </style></head><body data-backdrop="grid">
 <header><a class="brand" href="../">ALIEN</a><a href="./">RETOUR AU JEU ↗</a></header>
-<main><section class="hero"><p class="eyebrow">La Mer des Chagrins · Collection visuelle 0.10.23</p><h1>Visages, machines<br>& organismes.</h1><p>Les sprites de l’expédition, à examiner et à télécharger individuellement. Les silhouettes sont détourées et les panoramas montrent les parois et plafonds des salles. Filtrez les séries animées pour explorer les créatures, les gestes, les effets et l’excavateur. Pour les créatures, choisissez une séquence et superposez la pose de veille pour comparer les appuis. Dans l’aperçu, utilisez les flèches pour avancer image par image ou la touche K pour lancer et suspendre la lecture. Avec les animations réduites, le défilement reste manuel.</p><p>Les détails attestés guident les dessins. Les visages, les costumes et le matériel non décrits précisément dans les références restent des interprétations du projet.</p><div class="actions"><a class="action primary" href="./">Entrer dans l’expédition</a><a class="action" href="../sea-of-sorrows/">Ouvrir la version originale</a></div></section>
+<main><section class="hero"><p class="eyebrow">La Mer des Chagrins · Collection visuelle 0.10.24</p><h1>Visages, machines<br>& organismes.</h1><p>Les sprites de l’expédition, à examiner et à télécharger individuellement. Les silhouettes sont détourées et les panoramas montrent les parois et plafonds des salles. Filtrez les séries animées pour comparer les appuis de Decker ou des créatures. Ouvrez une fiche de l’œuf pour suivre son ouverture et écouter les sons de chaque étape. Dans l’aperçu, utilisez les flèches pour avancer image par image ou la touche K pour lancer et suspendre la lecture. Avec les animations réduites, le défilement reste manuel.</p><p>Les détails attestés guident les dessins. Les visages, les costumes et le matériel non décrits précisément dans les références restent des interprétations du projet.</p><div class="actions"><a class="action primary" href="./">Entrer dans l’expédition</a><a class="action" href="../sea-of-sorrows/">Ouvrir la version originale</a></div></section>
 <section aria-label="Parcourir les sprites"><div class="toolbar"><label class="search">Rechercher<input id="search" type="search" placeholder="Decker, capteur, sas…" autocomplete="off"></label><span class="count" id="count" role="status" aria-live="polite">Chargement…</span><div class="background" aria-label="Fond d’aperçu"><span>Fond</span><button type="button" data-backdrop="grid" aria-pressed="true">Damier</button><button type="button" data-backdrop="light" aria-pressed="false">Clair</button><button type="button" data-backdrop="black" aria-pressed="false">Sombre</button></div></div><nav class="filters" id="filters" aria-label="Catégories"></nav><div class="grid" id="grid"></div><p class="empty" id="empty" hidden>Aucun sprite ne correspond à cette recherche.</p><noscript>Activez JavaScript pour parcourir les sprites de cette galerie.</noscript></section></main>
 <footer><p>Adaptation non officielle du roman de James A. Moore. Ces illustrations ont été créées pour le jeu. La fidélité 1:1 reste à valider. Chaque état conserve son PNG original.</p><p>Les dimensions indiquées sont celles du PNG original. Certains états conservent le dessin natif du jeu. Les variantes médicales sont propres au Carlyle ; la reine et le lance-flammes complètent les dessins disponibles. Les détails non décrits dans les sources restent des adaptations.</p></footer>
 <dialog id="detail" aria-labelledby="detail-title">
   <div class="modal-head"><h2 id="detail-title" aria-live="polite"></h2><button class="close" type="button" id="close" aria-label="Fermer l’aperçu">Fermer ×</button></div>
   <div id="motions" hidden>
-    <select id="sequence" aria-label="Séquence de la créature"></select>
+    <select id="sequence" aria-label="Choisir une séquence"></select>
+    <button type="button" id="listen" aria-pressed="false" hidden>Son de l’œuf</button>
     <button type="button" id="compare" aria-pressed="false">Superposer la veille</button>
   </div>
   <div class="stage"><div id="frame"><img id="reference" alt="" hidden><img id="detail-image" alt=""></div></div>
@@ -77,6 +82,6 @@ dialog:has(.player:not([hidden])) .modal-head{min-height:74px}
     <span id="position"></span>
   </div>
   <div class="states" id="states" role="group" aria-label="États du dessin" hidden></div>
-  <div class="modal-foot"><span id="detail-meta"></span><a id="detail-download" download>Télécharger le PNG</a></div>
+  <div class="modal-foot"><span id="detail-meta"></span><span id="cue" hidden></span><a id="detail-download" download>Télécharger le PNG</a></div>
 </dialog>
-<script src="src/art-pack.js"></script><script src="src/gallery.js"></script></body></html>
+<script src="src/art-pack.js"></script><script src="src/brood-feedback.js"></script><script src="src/gallery.js"></script></body></html>

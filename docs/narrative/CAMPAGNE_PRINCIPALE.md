@@ -6036,3 +6036,13 @@ La [galerie](../../dlc/sea-of-sorrows-visual/galerie.html) propose 36 séquences
 La [recette 0.10.23](../mer-des-chagrins-20261126/VALIDATION_0_10_23.json) compare huit sauvegardes à neuf cadences simulées. À 30 images par seconde, le contrôle dessine la scène entière. Aux autres cadences, il suit le dessin du seul acteur observé. Les 72 sauvegardes finales correspondent à celles obtenues avec le rendu précédent.
 
 Le [classeur](../development/TANTALUS_SUIVI_BIBLES_PASS27_20261215.xlsx) et le [tableau de suivi](../development/BIBLES_CONTINUATION_PASS27_20261215.json) distinguent les quatre animations terminées des contrôles de lecture. Le registre de la Mer atteint 541 travaux terminés sur 576, dont 42 animations sur 50.
+
+### 56.51 Les gestes de Decker et la chambre des œufs du 2026-12-15 — [PARTIEL] PASS28
+
+Avant la remise de son équipement, Decker allonge sa foulée lorsqu’il court. Il lève la main, la tend puis la ramène au repos pendant le relevé du carottier, le dépôt des conclusions, les examens et la récupération de son équipement. Ces six nouveaux dessins complètent la tenue civile. La fiche de ses animations reste partielle.
+
+Dans la chambre des œufs, maintenez la commande d’interaction pour repérer le passage. Un œuf proche du repère se tend, s’entrouvre puis reste ouvert. Le mouvement suit les 2,5 secondes du relevé. Quatre signaux et leurs légendes accompagnent les étapes. Avec les mouvements réduits, la coquille passe directement à sa pose finale à la validation. Cette adaptation visuelle conserve les rencontres et les objectifs de la campagne.
+
+Les [39 séries de la galerie](../../dlc/sea-of-sorrows-visual/galerie.html) incluent la course, l’interaction et l’ouverture de l’œuf. La [recette 0.10.24](../mer-des-chagrins-20261126/VALIDATION_0_10_24.json) retrace les contrôles de ces actions. La fidélité artistique exacte reste à examiner.
+
+Le [classeur](../development/TANTALUS_SUIVI_BIBLES_PASS28_20261215.xlsx) et le [bilan](../development/BIBLES_CONTINUATION_PASS28_20261215.json) conservent les 29 indicateurs sur dix passes. La Mer atteint 542 travaux terminés sur 576, dont 43 animations sur 50. Les neuf dessins ajoutés et les essais de lecture sont comptés séparément.

@@ -1,6 +1,6 @@
 # La Mer des Chagrins — bible de complétion des huit domaines
 
-**Édition visuelle 0.10.23 du 15 décembre 2026.** Le [suivi des mouvements des créatures](#edition-01023) porte le registre à 541 travaux résolus sur 576. Onze nouvelles poses enrichissent le jeu et la galerie.
+**Édition visuelle 0.10.24 du 15 décembre 2026.** [L’ouverture du couvain et les gestes d’exploration](#edition-01024) portent le registre à 542 travaux résolus sur 576. Neuf nouveaux dessins sont visibles dans le jeu et la galerie.
 
 **Référence : édition visuelle 0.10.2, PR #58, commit `ff6d538b32f9eb8946f2d296df1b790bf479eef9`.** Ce complément recense les définitions et les images réellement présentes à ce checkpoint, puis détaille le travail restant pour personnages, lieux, armes, props, véhicules, vaisseaux, terrain et planètes. Le roman intégral n’a pas été confronté : le recensement de toutes ses omissions et la fidélité globale 1:1 restent ouverts.
 
@@ -23,6 +23,48 @@ La [version structurée](BIBLE_COMPLETION_20261126.json) conserve les placements
 | Fiches de production | 239 | 29 personnages/variantes, 50 lieux, 7 armes, 119 props, 5 véhicules, 5 vaisseaux, 22 terrains et 2 planètes. |
 
 Le manifeste de référence déclare 117 raccordements de monde et quatre images d’interface. Cela ne signifie pas 117 sprites observés dans chaque parcours : Silas, Muller, Dave et Pritchett ont un portrait mais aucun placement `room.cast` dans les 50 salles. Les mesures de rendu restent celles du reçu qui les a réellement observées.
+
+<a id="edition-01024"></a>
+
+## Édition 0.10.24 du 15 décembre 2026
+
+### La traversée du couvain
+
+En s32, maintenir la commande de repérage près du passage entre les œufs déclenche un mouvement sur une seule coque, à droite du repère. Les quatre phases suivent les 2,5 secondes de l’objectif `o12-02`.
+
+| Progression | Dessin | Sous-titre sonore |
+| --- | --- | --- |
+| Début | Œuf fermé, déjà présent dans le projet | Pulsation sourde |
+| 20 % | La coiffe se tend | La membrane se tend |
+| 50 % | Les bords se séparent | L’œuf s’entrouvre |
+| 80 % | Les lobes se déploient | Souffle humide |
+
+Un écho accompagne l’ouverture sur le canal d’ambiance. Relâcher la commande suspend le mouvement. La reprise retrouve la même progression, y compris après sauvegarde. Une fois le repérage validé, le drapeau `brood_seen` maintient la coque ouverte. Le réglage de réduction des mouvements limite le changement au passage de la coque fermée à la coque ouverte en fin d’opération.
+
+La fiche `MER-PERS-egg-W02` se termine pour cette ouverture environnementale. Les autres œufs et la salle suivante conservent leur état. Aucune nouvelle créature n’apparaît. Le dessin de la membrane et l’interprétation sonore relèvent de l’adaptation du jeu.
+
+### Les gestes de Decker
+
+Quatre poses donnent à Decker une foulée de course avant équipement dans les salles s01, s02 et s04 à s09. Le test en s02 suit les deux directions jusqu’au retour au repos. Pour la seconde foulée, le premier dessin reprenait l’appui de la première. L’image conservée s’appuie sur le dessin de marche opposé.
+
+Deux autres poses montrent la main qui se lève, l’index tendu puis le retrait du bras. Ce geste suit la progression des interventions en s02, s04, s06 et s09. La fiche `MER-PERS-decker-W02` reste partielle, notamment pour les franchissements. Les proportions et les détails anatomiques peuvent varier entre deux dessins.
+
+### Mesures
+
+La [galerie](../../dlc/sea-of-sorrows-visual/galerie.html) permet d’arrêter les trois séquences, d’examiner les onze images distinctes et d’écouter les sons du couvain sur demande. Les [neuf nouveaux PNG](GENERATION_0_10_24.json) reprennent quatre références du projet. Les 287 images antérieures et leurs métadonnées sont conservées.
+
+Les [54 contrôles sous Chromium](VALIDATION_0_10_24.json) se répartissent entre 27 essais du couvain, dix essais de Decker, douze lectures en galerie et cinq signaux sonores. Les vingt vues du couvain couvrent cinq formats, deux présentations et les deux réglages du mouvement. Les essais comprennent aussi deux interruptions, quatre contrôles du périmètre et une simulation d’image indisponible. En parallèle, le moteur parcourt les 50 salles et les 33 objectifs dans chaque présentation.
+
+| Indicateur | Avant | Après |
+| --- | ---: | ---: |
+| Travaux d’animation | 42/50 | 43/50 |
+| Travaux MER-PERS | 68/74 | 69/74 |
+| Gestes d’exploration de Decker testés dans les deux présentations | 0/10 | 10/10 |
+| Phases du couvain avec son et sous-titre | 0/4 | 4/4 |
+| Séquences ajoutées à la galerie | 0/3 | 3/3 |
+| PNG distincts | 287 | 296 |
+
+Le [registre](BIBLE_COMPLETION_20261126.json) compte **542 travaux résolus sur 576 (94,10 %)**, **9 partiels** et **25 ouverts**. L’animation de l’œuf figure dans deux indicateurs et compte une seule fois au total. Une traversée manuelle intégrale et la comparaison avec le texte complet du roman restent à faire.
 
 <a id="edition-01023"></a>
 

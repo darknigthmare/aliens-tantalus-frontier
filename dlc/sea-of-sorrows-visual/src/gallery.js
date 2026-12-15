@@ -8,7 +8,7 @@
     terrain: 'Terrains', planets: 'Planètes', backdrop: 'Horizons et parois',
   };
   const names = {
-    foam: 'Mousse', cryo: 'Capsule de stase', valve: 'Vanne', crate: 'Caisse',
+    egg: 'Œuf · fermé', foam: 'Mousse', cryo: 'Capsule de stase', valve: 'Vanne', crate: 'Caisse',
     rack: 'Râtelier', pipe: 'Canalisation', rib: 'Nervure', resin: 'Résine',
     'silica-rubble': 'Débris de silice', facehugger: 'Facehugger', sensor: 'Capteur',
     normal: 'Parasite standard', royal: 'Parasite royal', 'bulkhead-frame': 'Cadre de cloison',
@@ -24,7 +24,7 @@
     acid: 'Nappe d’acide', flame: 'Flamme', impact: 'Impact', muzzle: 'Éclair de bouche', spark: 'Étincelles',
   };
   const $ = id => document.getElementById(id);
-  const normalize = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const normalize = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replaceAll('œ', 'oe');
   const title = (id, entry) => entry.label || names[id] || id.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/-/g, ' ').replace(/^./, x => x.toUpperCase());
   const entries = Object.entries(root.SoSArtPack?.assets || {}).flatMap(([group, values]) =>
     Object.entries(values).map(([id, entry]) => ({ group, id, entry, title: title(id, entry) }))
@@ -99,37 +99,108 @@
     image.style.width = 100 * width * scale / box.width + '%';
     image.style.height = 100 * height * scale / box.height + '%';
   }
-  function registerCreature(kind) {
+  // A resting pose can serve as a visual reference without becoming a step
+  // in the cycle. This keeps Decker's four running contacts evenly spaced.
+  function registerMotions(kind, base, describe) {
+    const rest = byKey.get(base);
+    if (!rest || !aligned(rest.entry)) return;
+    const choices = [];
+    function add(action, label, keys, captions, interval, options = {}) {
+      const frames = keys.map(key => byKey.get(key));
+      if (!frames.every(item => item && aligned(item.entry))) return;
+      choices.push({id:kind + '/' + action, label, frames, captions, interval, once:true, rest, ...options});
+    }
+    describe(add);
+    if (!choices.length) return;
+    const box = registration([...new Set([rest, ...choices.flatMap(choice => choice.frames)])]);
+    for (const choice of choices) {
+      choice.box = box;
+      choice.choices = choices;
+      for (const item of choice.frames) if (!series.has(item)) series.set(item, choice);
+    }
+  }
+  for (const kind of ['adult', 'facehugger', 'queen']) {
     const queen = kind === 'queen';
     const base = 'creatures/' + kind;
     const ready = base + (queen ? '-step-1' : '-ready');
     const prep = queen ? [base, ready, base + '-step-2'] : [base, ready];
-    const choices = [];
-    function add(action, label, keys, captions, interval) {
-      const frames = keys.map(key => byKey.get(key));
-      if (!frames.every(item => item && aligned(item.entry))) return;
-      choices.push({id:kind + '/' + action, label, frames, captions, interval, once:action !== 'move'});
+    registerMotions(kind, base, add => {
+      if (!queen) add('move', 'Déplacement', [base, base + '-step-1', base, base + '-step-2'],
+        ['Veille', 'Appui 1', 'Passage', 'Appui 2'], 280, {once:false});
+      add('reach', 'Préparation', [...prep, base + '-reach', ...prep.reverse()],
+        queen ? ['Veille', 'Tension', 'Levée', 'Élan', 'Retour', 'Détente', 'Veille'] :
+          ['Veille', 'Tension', 'Élan', 'Retour', 'Veille'], 360);
+      add('fold', 'Repli', [base, ready, base + '-fold', base],
+        ['Veille', 'Tension', 'Repli', 'Repos'], 400);
+      add('fall', 'Chute', [base, base + '-fold', 'corpses/' + kind],
+        ['Veille', 'Repli', 'Au sol'], 600);
+    });
+  }
+  registerMotions('decker', 'characters/decker', add => {
+    add('run', 'Course', ['a', 'pass-a', 'b', 'pass-b'].map(key => 'characters/decker-run-' + key),
+      ['Appui A', 'Pas A', 'Appui B', 'Pas B'], 100, {once:false});
+    add('interact', 'Interaction', ['characters/decker', 'characters/decker-interact-lift',
+      'characters/decker-interact-reach', 'characters/decker-interact-lift', 'characters/decker'],
+      ['Repos', 'Lever', 'Contact', 'Retour', 'Repos'], 350);
+  });
+  registerMotions('egg', 'organic/egg', add => {
+    // The observation in S32 reaches its final pose at two seconds.
+    add('open', 'Ouverture', ['organic/egg', 'organic/egg-tense', 'organic/egg-opening', 'organic/egg-open'],
+      ['Fermé', 'Tension', 'Ouverture', 'Ouvert'], 750,
+      {firstInterval:500, cues:['closed', 'tense', 'opening', 'open']});
+  });
+
+  const listen = $('listen');
+  const audio = root.SoSBroodFeedback;
+  const voices = new Set();
+  let context;
+  function silence() {
+    for (const voice of voices) {
+      voice.onended = null;
+      voice.stop();
+      voice.disconnect();
     }
-    if (!queen) add('move', 'Déplacement', [base, base + '-step-1', base, base + '-step-2'],
-      ['Veille', 'Appui 1', 'Passage', 'Appui 2'], 280);
-    add('reach', 'Préparation', [...prep, base + '-reach', ...prep.reverse()],
-      queen ? ['Veille', 'Tension', 'Levée', 'Élan', 'Retour', 'Détente', 'Veille'] :
-        ['Veille', 'Tension', 'Élan', 'Retour', 'Veille'], 360);
-    add('fold', 'Repli', [base, ready, base + '-fold', base],
-      ['Veille', 'Tension', 'Repli', 'Repos'], 400);
-    add('fall', 'Chute', [base, base + '-fold', 'corpses/' + kind],
-      ['Veille', 'Repli', 'Au sol'], 600);
-    if (!choices.length) return;
-    const box = registration([...new Set(choices.flatMap(choice => choice.frames))]);
-    for (const choice of choices) {
-      choice.box = box;
-      choice.choices = choices;
-      // Shared poses open in the first matching sequence. The picker keeps
-      // related sequences reachable from any drawing, including remains.
-      for (const item of choice.frames) if (!series.has(item)) series.set(item, choice);
+    voices.clear();
+  }
+  function disableAudio() {
+    silence();
+    listen.setAttribute('aria-pressed', 'false');
+    listen.disabled = true;
+    listen.textContent = 'Son indisponible';
+  }
+  function playCue() {
+    if (!current?.cues || document.hidden || listen.getAttribute('aria-pressed') !== 'true') return;
+    silence();
+    const phase = current.cues[current.index];
+    try {
+      context ||= new root.AudioContext();
+      if (context.state === 'suspended') context.resume().catch(disableAudio);
+      const layers = phase === 'opening' ? ['opening', 'echo'] : [phase];
+      const nodes = layers.map(cue => {
+        const samples = audio.samples(cue, context.sampleRate);
+        const buffer = context.createBuffer(1, samples.length, context.sampleRate);
+        buffer.copyToChannel(samples, 0);
+        const node = context.createBufferSource();
+        node.buffer = buffer;
+        node.connect(context.destination);
+        node.onended = () => { voices.delete(node); node.disconnect(); };
+        return node;
+      });
+      const start = context.currentTime;
+      for (const node of nodes) {
+        node.start(start);
+        voices.add(node);
+      }
+    } catch {
+      disableAudio();
     }
   }
-  for (const kind of ['adult', 'facehugger', 'queen']) registerCreature(kind);
+  listen?.addEventListener('click', () => {
+    const enabled = listen.getAttribute('aria-pressed') !== 'true';
+    listen.setAttribute('aria-pressed', String(enabled));
+    if (enabled) playCue();
+    else silence();
+  });
 
   let current = null;
   let timer = null;
@@ -138,6 +209,9 @@
     if (current?.box) place($('detail-image'), item, current.box);
     $('detail-image').src = item.entry.src;
     $('detail-image').alt = item.title;
+    if (current?.cues) {
+      $('cue').textContent = audio?.captions?.[current.cues[current.index]] || current.captions[current.index];
+    }
     $('detail-meta').textContent = (labels[item.group] || item.group) + ' · ' + item.entry.width + ' × ' + item.entry.height + ' px';
     $('detail-download').href = item.entry.src;
     $('detail-download').download = item.group + '-' + item.id + '.png';
@@ -152,7 +226,8 @@
       current.failed ? 'Une image de la série est indisponible' : 'Lecture ou pause (K)';
   }
   function pause() {
-    if (timer !== null) root.clearInterval(timer);
+    silence();
+    if (timer !== null) root.clearTimeout(timer);
     timer = null;
     $('detail-title').setAttribute('aria-live', 'polite');
     updatePlay();
@@ -167,20 +242,31 @@
     if (current.interval) $('position').textContent = (current.index + 1) + ' / ' + current.frames.length;
     if (current.once && current.index === current.frames.length - 1) pause();
     else if (manual) updatePlay();
+    playCue();
+  }
+  function schedule() {
+    const delay = current.index === 0 && current.firstInterval ? current.firstInterval : current.interval;
+    timer = root.setTimeout(() => {
+      select(current.index + 1, false);
+      if (timer !== null) schedule();
+    }, delay);
   }
   function togglePlayback() {
     if (timer !== null) return pause();
     if (!current?.interval || play.disabled || !dialog.open || document.hidden) return;
     if (current.once && current.index === current.frames.length - 1) select(0);
+    else playCue();
     $('detail-title').setAttribute('aria-live', 'off');
-    timer = root.setInterval(() => select(current.index + 1, false), current.interval);
+    schedule();
     updatePlay();
   }
   async function prepare(sequence) {
     // Keep decoded frames for this dialog only. Closing, then opening even
     // the same card creates a new session and invalidates pending callbacks.
     try {
-      sequence.images = await Promise.all(sequence.frames.map(async ({entry}) => {
+      const drawings = new Set(sequence.frames);
+      if (sequence.rest) drawings.add(sequence.rest);
+      sequence.images = await Promise.all([...drawings].map(async ({entry}) => {
         const image = new Image();
         image.src = entry.src;
         await image.decode();
@@ -208,6 +294,9 @@
     if (sequencePicker) {
       $('motions').hidden = true;
       sequencePicker.replaceChildren();
+      listen.hidden = true;
+      listen.setAttribute('aria-pressed', 'false');
+      $('cue').hidden = true;
       overlay(false);
       reference.removeAttribute('src');
       frame.removeAttribute('style');
@@ -250,10 +339,17 @@
       }
       sequencePicker.value = sequence.id;
       $('motions').hidden = false;
-      const { box, frames } = sequence;
+      const { box, rest } = sequence;
+      sequencePicker.hidden = Boolean(sequence.cues);
+      $('cue').hidden = !sequence.cues;
+      listen.hidden = !sequence.cues;
+      listen.disabled = !audio || !root.AudioContext;
+      listen.textContent = listen.disabled ? 'Son indisponible' : 'Son de l’œuf';
+      compare.textContent = sequence.cues ? 'Superposer l’œuf fermé' :
+        rest.id === 'decker' ? 'Superposer le repos' : 'Superposer la veille';
       frame.style.setProperty('--ratio', String(box.width / box.height));
-      reference.src = frames[0].entry.src;
-      place(reference, frames[0], box);
+      reference.src = rest.entry.src;
+      place(reference, rest, box);
     }
     startSequence(sequence, sequence.frames.indexOf(item));
   }
@@ -309,7 +405,8 @@
       const badge = document.createElement('span');
       badge.className = 'badge';
       const sequence = series.get(item);
-      badge.textContent = sequence.choices ? '▶ ' + sequence.choices.length + ' séquences' :
+      badge.textContent = sequence.choices?.length === 1 ? '▶ ' + sequence.label :
+        sequence.choices ? '▶ ' + sequence.choices.length + ' séquences' :
         '▶ ' + sequence.frames.length + ' images';
       preview.append(badge);
       preview.setAttribute('aria-label', 'Agrandir la série · ' + item.title);
@@ -332,7 +429,9 @@
     caption.append(heading, meta, download);
     card.append(preview, caption);
     grid.append(card);
-    return { ...item, card, animated, search: normalize(item.title + ' ' + item.id + ' ' + item.group + ' ' + labels[item.group]) };
+    const sequence = series.get(item);
+    const action = sequence?.cues ? 'œuf ouverture' : sequence?.label || '';
+    return { ...item, card, animated, search: normalize([item.title, item.id, item.group, labels[item.group], action].join(' ')) };
   });
   const filterButtons = [];
   function applyFilter() {

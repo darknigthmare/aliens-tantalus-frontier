@@ -96,7 +96,7 @@ MEASURE = """async ([key,base]) => {
   }
   const [x,y,k] = anchor(image,key), [rx,ry,rk] = anchor(reference,base);
   const link = el('detail-download'), modal = el('detail');
-  const elements = [...modal.querySelectorAll('button,select,img,a,#position')].map(b=>b.getBoundingClientRect());
+  const elements = [...modal.querySelectorAll('button:not([hidden]),select:not([hidden]),img,a,#position,#cue:not([hidden])')].map(b=>b.getBoundingClientRect());
   return {error:Math.max(Math.abs(x-rx),Math.abs(y-ry),Math.abs(k-rk)*500),
     identity:image.alt === el('detail-title').textContent && link.getAttribute('href')===image.getAttribute('src')
       && link.download === key.replace('/','-')+'.png' &&
@@ -136,7 +136,9 @@ async def run(browser, url, output, data, width, height):
 
     await press(page.locator('[data-category=series]'))
     cards = await page.locator('.card:not([hidden])').evaluate_all('nodes=>nodes.map(c=>c.dataset.asset)')
-    assert len(cards) == 60 + len(FRAMES)
+    original = [k for k in cards if k != 'characters/decker' and not k.startswith((
+        'organic/egg', 'characters/decker-run-', 'characters/decker-interact-'))]
+    assert len(original) == 60 + len(FRAMES)
     assert sorted(k for k in cards if k.startswith(('creatures/', 'corpses/'))) == sorted(FRAMES)
     for kind in ('adult', 'facehugger', 'queen'):
         await search.fill(kind)

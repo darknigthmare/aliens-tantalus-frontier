@@ -6,10 +6,13 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { setImmediate as settle } from 'node:timers/promises';
 import vm from 'node:vm';
+import { readReviewedBytes } from './completion-pass20.mjs';
 
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
-const source = name => read('dlc/sea-of-sorrows-visual/' + name);
 const receipt = n => JSON.parse(read('docs/mer-des-chagrins-20261126/VALIDATION_0_10_' + n + '.json'));
+// The 0.10.23 reader and its asset pack are bound to the PASS27 receipt.
+const published = receipt(23).galleryCreatures.files;
+const source = name => readReviewedBytes('dlc/sea-of-sorrows-visual/' + name, published[name]).toString('utf8');
 const pack = {};
 vm.runInNewContext(source('src/art-pack.js'), pack);
 const {assets} = pack.SoSArtPack;

@@ -136,8 +136,9 @@ async def run(browser, url, output, report, width, height):
 
     await press(page.locator('[data-category=series]'))
     visible = await page.locator('.card:not([hidden])').evaluate_all('cards=>cards.map(c=>c.dataset.asset)')
-    # PASS27 adds a separately verified player for creatures and remains.
-    original = [key for key in visible if not key.startswith(('creatures/', 'corpses/'))]
+    # Later editions verify the creature and action selectors separately.
+    original = [key for key in visible if key != 'characters/decker' and not key.startswith((
+        'creatures/', 'corpses/', 'organic/egg', 'characters/decker-run-', 'characters/decker-interact-'))]
     assert sorted(original) == sorted(sum(SERIES, [])), (width, visible)
     for family in SERIES:
         first = family[0]

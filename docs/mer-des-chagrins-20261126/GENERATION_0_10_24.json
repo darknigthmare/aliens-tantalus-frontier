@@ -1,0 +1,305 @@
+{
+  "schema": 1,
+  "version": "0.10.24",
+  "date": "2026-12-15",
+  "parentCommit": "e276bc6abd28a598b2f005a534ed986200bf7e91",
+  "newOriginalPngs": 9,
+  "successfulImageCalls": 10,
+  "admittedPngs": 9,
+  "supersededCandidates": [
+    {
+      "id": "characters/decker-run-b",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker-walk-a.png",
+      "prompt": "Edit the supplied game sprite to make ONE new animation cel of this exact adult man, full body from hair to the soles of both boots. Transparent RGBA, portrait canvas 1024 x 1536, preserve realistic proportions, his identity, hair, facial structure, clean profile looking right, jacket with pockets, dark trousers, dark boots, right hip brown satchel with same diagonal strap, lighting and rendering technique. He is now RUNNING toward screen RIGHT on flat ground. Athletic forward lean 15 degrees at the hips, elbows bent to right angles, relaxed closed fingers, natural fabric compression, realistic locomotion, same near-side camera as the original. The satchel on his visible RIGHT hip rests near the pelvis. Farther LEFT leg moves forward to land in front of him, LEFT boot coming down ahead. His right leg (the near leg) is bent back behind and the right heel kicked up toward the back of his thigh. The near right elbow bends with his right hand reaching chest height in front on screen right, far left arm swinging back in counterpoint. Emphasize the opposite running stride. Single isolated cutout on true transparency including between limbs. No extra object, no prop, nothing in the hands, no console, no text, no ground, no halo, no backdrop. Full figure entirely within the frame with a clear margin at hair, hands and both boots. No contact shadow.",
+      "sha256": "3e577823b623dfe3e765ff0564ab9048e81db8e681e045844f2bc6b58a3339fd",
+      "sizeBytes": 1851733,
+      "reason": "Le premier essai reprenait l’appui de la foulée A. Une seconde génération utilise la marche B comme référence.",
+      "admitted": false
+    }
+  ],
+  "refusedNewAssetIds": [],
+  "reusedProjectAssetIds": [],
+  "refusedRequests": [],
+  "generator": "image_gen",
+  "transparentBackground": true,
+  "pixelEditing": false,
+  "canonicalOneToOneCertified": false,
+  "projectSources": [
+    {
+      "path": "dlc/sea-of-sorrows/data/campaign.json",
+      "sha256": "9e6a975031967dc2a18709f24e6cc23523c2418c827c8af6ac09a63e6a0bddf0"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/src/core.js",
+      "sha256": "987dfd21417803619c2dfbe655f9daba090684d88a27ae3f406cf7988fb7001d"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/organic/egg.png",
+      "sha256": "ec912802480b5de57c138fbf57e41696be9c3151d736fca75ceaf2a3dfc4262e"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker-walk-a.png",
+      "sha256": "5346662681f590e25e53dbd75da3360c345284254942cea9f717c5095317987d"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker-walk-b.png",
+      "sha256": "d5a1922de8ec49f2609a02c654ec0204df45b29c26d8107da813217d4d84625e"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker.png",
+      "sha256": "2122dd795b37a0f8ef0b6f441861eb0d03f960986a37b3996285bc3937d5563c"
+    }
+  ],
+  "assets": [
+    {
+      "id": "organic/egg-tense",
+      "label": "Œuf · tension",
+      "path": "dlc/sea-of-sorrows-visual/sprites/organic/egg-tense.png",
+      "sha256": "731d64cb7e11eebc479380989239a6b5dde4647e85dd9b2bb9feecbc972a083d",
+      "sizeBytes": 1456277,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "L’objectif o12-02 de la salle s32 dure 2,5 secondes et fixe le drapeau brood_seen.",
+      "adaptation": "Les lèvres de la coiffe se contractent. La silhouette reprend une image du projet. Les détails de la pose relèvent de l’adaptation du jeu.",
+      "roomIds": [
+        "s32"
+      ],
+      "prompt": "Edit the supplied game sprite to create just ONE new animation cel. Keep the entire lower two thirds, base, curled roots, ribbed front, dark olive-brown color, fine wet surface texture, lighting and viewing angle as close to the provided sprite as possible. Square 1:1 transparent RGBA canvas. The broad oval bottom is fixed and rests in the same position. The top has exactly four thick dark leathery lobes. Draw the very start of opening, with the four tips raised slightly and pulling apart at the center, leaving a small but clearly legible narrow cross shaped dark slit at the crown. Still tall, almost closed. No creature inside, no other object, no ground, no shadow below the model, no text, no glow, no particles, no scenery. Single full model, comfortable clear margins all around, every root tip in frame.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/organic/egg.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/organic/egg.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "ec912802480b5de57c138fbf57e41696be9c3151d736fca75ceaf2a3dfc4262e"
+    },
+    {
+      "id": "organic/egg-opening",
+      "label": "Œuf · ouverture",
+      "path": "dlc/sea-of-sorrows-visual/sprites/organic/egg-opening.png",
+      "sha256": "d735cd03c6f25c803d835c3b415b8b9bc5e9525e7b364c0e1afd18fb0206bcee",
+      "sizeBytes": 1589908,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "L’objectif o12-02 de la salle s32 dure 2,5 secondes et fixe le drapeau brood_seen.",
+      "adaptation": "Les bords de la coiffe s’écartent et la cavité apparaît. La silhouette reprend une image du projet. Les détails de la pose relèvent de l’adaptation du jeu.",
+      "roomIds": [
+        "s32"
+      ],
+      "prompt": "Edit the supplied game sprite to create just ONE new animation cel. Keep the entire lower two thirds, base, curled roots, ribbed front, dark olive-brown color, fine wet surface texture, lighting and viewing angle as close to the provided sprite as possible. Square 1:1 transparent RGBA canvas. The broad oval bottom is fixed and rests in the same position. The top has exactly four thick dark leathery lobes. Draw halfway through opening. The four thick lobes have lifted up, flexed, and separated outwards like the four leaves of a crown, halfway folded outward over the sides. The opening is now a clearly visible dark oval between them. No creature inside, no other object, no ground, no shadow below the model, no text, no glow, no particles, no scenery. Single full model, comfortable clear margins all around, every root tip in frame.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/organic/egg.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/organic/egg.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "ec912802480b5de57c138fbf57e41696be9c3151d736fca75ceaf2a3dfc4262e"
+    },
+    {
+      "id": "organic/egg-open",
+      "label": "Œuf · ouvert",
+      "path": "dlc/sea-of-sorrows-visual/sprites/organic/egg-open.png",
+      "sha256": "2a073b4b76f5a63ba1a77c532defacdc7de46dcbd61e4d21c3d2d883f526ba96",
+      "sizeBytes": 1721399,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "L’objectif o12-02 de la salle s32 dure 2,5 secondes et fixe le drapeau brood_seen.",
+      "adaptation": "Les lobes déployés libèrent toute la partie supérieure. La silhouette reprend une image du projet. Les détails de la pose relèvent de l’adaptation du jeu.",
+      "roomIds": [
+        "s32"
+      ],
+      "prompt": "Edit the supplied game sprite to create just ONE new animation cel. Keep the entire lower two thirds, base, curled roots, ribbed front, dark olive-brown color, fine wet surface texture, lighting and viewing angle as close to the provided sprite as possible. Square 1:1 transparent RGBA canvas. The broad oval bottom is fixed and rests in the same position. The top has exactly four thick dark leathery lobes. Draw the final open state. All four thick tips have uncurl​ed and rolled fully outwards and down over the sides. A lower, wider silhouette on top, a large central dark empty hollow surrounded by the folded lobes. The opening must be unambiguous in silhouette at small size. No creature inside, no other object, no ground, no shadow below the model, no text, no glow, no particles, no scenery. Single full model, comfortable clear margins all around, every root tip in frame.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/organic/egg.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/organic/egg.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "ec912802480b5de57c138fbf57e41696be9c3151d736fca75ceaf2a3dfc4262e"
+    },
+    {
+      "id": "characters/decker-run-a",
+      "label": "Decker · foulée A",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker-run-a.png",
+      "sha256": "518ee12fbdc68ae36a5b23b2ca164b6e8a2f4d7622b185fbdc351ee82eae0285",
+      "sizeBytes": 1880196,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Dans huit salles du début de campagne, la course de Decker alterne quatre poses avant équipement.",
+      "adaptation": "Decker se penche en avant, la jambe du premier plan étendue devant lui. La silhouette reprend une image du projet. Les détails de la pose relèvent de l’adaptation du jeu.",
+      "roomIds": [
+        "s01",
+        "s02",
+        "s04",
+        "s05",
+        "s06",
+        "s07",
+        "s08",
+        "s09"
+      ],
+      "prompt": "Edit the supplied game sprite to make ONE new animation cel of this exact adult man, full body from hair to the soles of both boots. Transparent RGBA, portrait canvas 1024 x 1536, preserve realistic proportions, his identity, hair, facial structure, clean profile looking right, jacket with pockets, dark trousers, dark boots, right hip brown satchel with same diagonal strap, lighting and rendering technique. He is now RUNNING toward screen RIGHT on flat ground. Athletic forward lean 15 degrees at the hips, elbows bent to right angles, relaxed closed fingers, natural fabric compression, realistic locomotion, same near-side camera as the original. The satchel on his visible RIGHT hip rests near the pelvis. Right leg (closest to camera) moves forward to land in front, left foot kicks up behind at calf height. Swing his visible right elbow BACK to the left of the satchel and the farther left arm forward. Emphasize the right boot landing with thigh leading and knee bent. Single isolated cutout on true transparency including between limbs. No extra object, no prop, nothing in the hands, no console, no text, no ground, no halo, no backdrop. Full figure entirely within the frame with a clear margin at hair, hands and both boots. No contact shadow.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker-walk-a.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/characters/decker-walk-a.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "5346662681f590e25e53dbd75da3360c345284254942cea9f717c5095317987d"
+    },
+    {
+      "id": "characters/decker-run-pass-a",
+      "label": "Decker · passage A",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker-run-pass-a.png",
+      "sha256": "4b8ac0cd84cd836216591a1974f4b97492205c4fb983b9e2c56ce46add55447d",
+      "sizeBytes": 1818428,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Dans huit salles du début de campagne, la course de Decker alterne quatre poses avant équipement.",
+      "adaptation": "Le coude du premier plan remonte et le pied arrière se lève. La silhouette reprend une image du projet. Les détails de la pose relèvent de l’adaptation du jeu.",
+      "roomIds": [
+        "s01",
+        "s02",
+        "s04",
+        "s05",
+        "s06",
+        "s07",
+        "s08",
+        "s09"
+      ],
+      "prompt": "Edit the supplied game sprite to make ONE new animation cel of this exact adult man, full body from hair to the soles of both boots. Transparent RGBA, portrait canvas 1024 x 1536, preserve realistic proportions, his identity, hair, facial structure, clean profile looking right, jacket with pockets, dark trousers, dark boots, right hip brown satchel with same diagonal strap, lighting and rendering technique. He is now RUNNING toward screen RIGHT on flat ground. Athletic forward lean 15 degrees at the hips, elbows bent to right angles, relaxed closed fingers, natural fabric compression, realistic locomotion, same near-side camera as the original. The satchel on his visible RIGHT hip rests near the pelvis. Right leg on the near side in planted mid-stance, the right boot directly BELOW the hip, knee flexed with weight and shin nearly vertical. Left foot lifted to the rear with the heel kicked up close to the back of the knee as it passes below his body. The visible right elbow passes forward just in front of his satchel. Single isolated cutout on true transparency including between limbs. No extra object, no prop, nothing in the hands, no console, no text, no ground, no halo, no backdrop. Full figure entirely within the frame with a clear margin at hair, hands and both boots. No contact shadow.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker-walk-a.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/characters/decker-walk-a.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "5346662681f590e25e53dbd75da3360c345284254942cea9f717c5095317987d"
+    },
+    {
+      "id": "characters/decker-run-b",
+      "label": "Decker · foulée B",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker-run-b.png",
+      "sha256": "47728715db2a5f7904b45458ce6522c21a4748ae4c3e82087141d6b00caafb87",
+      "sizeBytes": 1738110,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Dans huit salles du début de campagne, la course de Decker alterne quatre poses avant équipement.",
+      "adaptation": "Le bras du premier plan passe en avant. La silhouette reprend une image du projet. Les détails de la pose relèvent de l’adaptation du jeu.",
+      "roomIds": [
+        "s01",
+        "s02",
+        "s04",
+        "s05",
+        "s06",
+        "s07",
+        "s08",
+        "s09"
+      ],
+      "prompt": "Edit this provided full-length game sprite. KEEP the EXACT limb order of this image (his visible arm swings in FRONT of his body towards the RIGHT across his shirt, his visible leg with the thigh pocket trails BEHIND towards the LEFT). Keep the bag at his visible hip. Turn his walk into an athletic RUN with just four specific changes. 1. Bend the visible arm forward across his chest to a right angle, so the FOREGROUND HAND is high in front at chest level to screen right and far elbow is back to the left. 2. Bend the knee of the visible trailing cargo pocket leg bringing the back boot UP off the ground to calf height, the leftmost boot is floating. 3. Far leg continues forward with the far boot touching down heel first ahead at screen right. 4. Lean the torso forward 15 degrees for a sprint. Keep the same dark hair, face, stubble, age, body build, outfit and color, painterly realistic game art. One full figure facing RIGHT isolated on true transparent background, including the space between limbs, well inside a 1024 x 1536 portrait canvas with 45 pixels clear on all sides. No text, no props, no ground, no shadows or glow, no blur.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker-walk-b.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/characters/decker-walk-b.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "d5a1922de8ec49f2609a02c654ec0204df45b29c26d8107da813217d4d84625e"
+    },
+    {
+      "id": "characters/decker-run-pass-b",
+      "label": "Decker · passage B",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker-run-pass-b.png",
+      "sha256": "6971405f0309cd7fb62a66733ed4f500667126b4ea79c5a3fdd479f08939c637",
+      "sizeBytes": 1878143,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Dans huit salles du début de campagne, la course de Decker alterne quatre poses avant équipement.",
+      "adaptation": "Le genou du premier plan se relève et la sacoche bascule. La silhouette reprend une image du projet. Les détails de la pose relèvent de l’adaptation du jeu.",
+      "roomIds": [
+        "s01",
+        "s02",
+        "s04",
+        "s05",
+        "s06",
+        "s07",
+        "s08",
+        "s09"
+      ],
+      "prompt": "Edit the supplied game sprite to make ONE new animation cel of this exact adult man, full body from hair to the soles of both boots. Transparent RGBA, portrait canvas 1024 x 1536, preserve realistic proportions, his identity, hair, facial structure, clean profile looking right, jacket with pockets, dark trousers, dark boots, right hip brown satchel with same diagonal strap, lighting and rendering technique. He is now RUNNING toward screen RIGHT on flat ground. Athletic forward lean 15 degrees at the hips, elbows bent to right angles, relaxed closed fingers, natural fabric compression, realistic locomotion, same near-side camera as the original. The satchel on his visible RIGHT hip rests near the pelvis. Left leg on the far side is in planted mid-stance, his left boot directly UNDER his hip and shin nearly vertical, bent knee carrying weight. Near right knee bending and moving up in front carrying his right heel high just behind the left knee during recovery. The near arm is bent sharply with the elbow going back, hand low in front of satchel. Single isolated cutout on true transparency including between limbs. No extra object, no prop, nothing in the hands, no console, no text, no ground, no halo, no backdrop. Full figure entirely within the frame with a clear margin at hair, hands and both boots. No contact shadow.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker-walk-a.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/characters/decker-walk-a.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "5346662681f590e25e53dbd75da3360c345284254942cea9f717c5095317987d"
+    },
+    {
+      "id": "characters/decker-interact-lift",
+      "label": "Decker · main levée",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker-interact-lift.png",
+      "sha256": "40ff7b208499e8226b98af8cdf55817f363fc57e99d9cd718d003b61967a1ebd",
+      "sizeBytes": 1620197,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Decker interagit avec les objectifs o01-01, o03-01, o03-02 et o04-02 dans quatre salles du début de campagne.",
+      "adaptation": "Decker lève l’avant-bras, la main ouverte à hauteur du ventre. La silhouette reprend une image du projet. Les détails de la pose relèvent de l’adaptation du jeu.",
+      "roomIds": [
+        "s02",
+        "s04",
+        "s06",
+        "s09"
+      ],
+      "prompt": "Edit the supplied game sprite to make ONE new animation cel of this exact adult man, full body from hair to the soles of both boots. Transparent RGBA, portrait canvas 1024 x 1536, preserve realistic proportions, his identity, hair, facial structure, clean profile looking right, jacket with pockets, dark trousers, dark boots, right hip brown satchel with same diagonal strap, lighting and rendering technique. His feet and hips remain fixed, standing upright as in the source, same ground level. A first motion as he gets ready to work at an unseen wall console at waist height. His gaze inclines slightly down to the right. Lift the visible near forearm loosely in front of the torso, with his hand open, fingers gently curved at belt height, elbow close to ribs. Other hand still at the side. Single isolated cutout on true transparency including between limbs. No extra object, no prop, nothing in the hands, no console, no text, no ground, no halo, no backdrop. Full figure entirely within the frame with a clear margin at hair, hands and both boots. No contact shadow.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/characters/decker.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "2122dd795b37a0f8ef0b6f441861eb0d03f960986a37b3996285bc3937d5563c"
+    },
+    {
+      "id": "characters/decker-interact-reach",
+      "label": "Decker · index tendu",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker-interact-reach.png",
+      "sha256": "933b304e5cddcd4b0edddec2c2deafd19083aea76361a6d98b5a15486989a5fd",
+      "sizeBytes": 1630456,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Decker interagit avec les objectifs o01-01, o03-01, o03-02 et o04-02 dans quatre salles du début de campagne.",
+      "adaptation": "Decker se penche et tend l’index vers l’avant. La silhouette reprend une image du projet. Les détails de la pose relèvent de l’adaptation du jeu.",
+      "roomIds": [
+        "s02",
+        "s04",
+        "s06",
+        "s09"
+      ],
+      "prompt": "Edit the supplied game sprite to make ONE new animation cel of this exact adult man, full body from hair to the soles of both boots. Transparent RGBA, portrait canvas 1024 x 1536, preserve realistic proportions, his identity, hair, facial structure, clean profile looking right, jacket with pockets, dark trousers, dark boots, right hip brown satchel with same diagonal strap, lighting and rendering technique. His feet and hips remain fixed, standing upright as in the source, same ground level. Show him working a button on an unseen console. Keep both feet planted, torso leaning slightly from waist. Visible right arm reaches out forward to the RIGHT at lower chest height, with the index finger extended to press a control. Other hand at his side. Gaze follows his fingers downward. Single isolated cutout on true transparency including between limbs. No extra object, no prop, nothing in the hands, no console, no text, no ground, no halo, no backdrop. Full figure entirely within the frame with a clear margin at hair, hands and both boots. No contact shadow.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/characters/decker.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "2122dd795b37a0f8ef0b6f441861eb0d03f960986a37b3996285bc3937d5563c"
+    }
+  ]
+}

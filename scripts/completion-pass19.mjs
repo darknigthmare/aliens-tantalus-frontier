@@ -154,6 +154,7 @@ export function completion() {
 // These play checks overlap with the fixed indicators and have their own
 // denominators. Older reports deliberately leave out the entire block.
 export function playChecks(report) {
+  if (report.deckerCoverage) return [report.deckerCoverage, report.galleryActionsCoverage, report.broodFeedbackCoverage];
   if (report.creatureCoverage) return [report.creatureCoverage, report.galleryCreaturesCoverage, report.motionCoverage];
   if (report.galleryCoverage) return [report.galleryCoverage, report.feedbackCoverage, report.rescueCoverage];
   if (report.propCoverage) return [report.propCoverage, report.placementCoverage, report.scrubCoverage];
@@ -171,7 +172,7 @@ export function dashboard(report) {
   const domains=[...new Set(rows.map(r=>r.domain))];
   const checks = playChecks(report);
   const review = checks.length ? `<section class="review" aria-labelledby="review-title">
-  <h2 id="review-title">${report.creatureCoverage ? 'La Mer des Chagrins · Animations des créatures' : report.galleryCoverage ? 'La Mer des Chagrins · Galerie, chantier et secours' : report.propCoverage ? 'Décors du Fleuve et comparateur de tenues' : report.propVisualCoverage ? 'Détail des accessoires et des effets' : 'Contrôles en jeu'}</h2>
+  <h2 id="review-title">${report.deckerCoverage ? 'La Mer des Chagrins · Exploration et chambre des œufs' : report.creatureCoverage ? 'La Mer des Chagrins · Animations des créatures' : report.galleryCoverage ? 'La Mer des Chagrins · Galerie, chantier et secours' : report.propCoverage ? 'Décors du Fleuve et comparateur de tenues' : report.propVisualCoverage ? 'Détail des accessoires et des effets' : 'Contrôles en jeu'}</h2>
   <div>${checks.map(r=>`<details><summary><span class="small">${esc(r.domain)}</span>
     <b>${esc(r.label)}</b><span class="now">${r.before} → ${r.after} / ${r.total}</span>
     <span class="rate">${pct(r.percent)}</span></summary>

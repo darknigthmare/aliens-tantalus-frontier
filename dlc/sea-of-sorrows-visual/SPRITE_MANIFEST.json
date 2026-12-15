@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "title": "La Mer des Chagrins — édition visuelle 0.10.23, mouvements des créatures",
+  "title": "La Mer des Chagrins — édition visuelle 0.10.24, découverte du couvain et gestes de terrain",
   "date": "2026-12-15",
   "scope": "Presentation metadata for the immutable Sea of Sorrows 0.10.0 simulation",
   "counts": {
-    "pngFiles": 287,
+    "pngFiles": 296,
     "recoveredOriginalPng": 110,
     "preservedNewPng": 9,
-    "bytes": 554397019,
+    "bytes": 569730133,
     "categories": {
-      "characters": 63,
+      "characters": 69,
       "corpses": 3,
       "creatures": 17,
       "decor": 76,
@@ -19,7 +19,7 @@
       "equipment": 27,
       "objectives": 5,
       "obstacles": 6,
-      "organic": 1,
+      "organic": 4,
       "parasites": 4,
       "planets": 2,
       "stretchers": 6,
@@ -27,10 +27,10 @@
       "weapons": 4,
       "backdrop": 22
     },
-    "newContinuationPng": 168,
-    "newThisPassPng": 11,
+    "newContinuationPng": 177,
+    "newThisPassPng": 9,
     "reusedProjectPng": 0,
-    "generatedThisPassPng": 11
+    "generatedThisPassPng": 9
   },
   "coordinateContract": {
     "unit": "source-image-pixels",
@@ -51,14 +51,14 @@
   },
   "coverage": {
     "characterIdentities": 17,
-    "additionalCharacterPoses": 46,
+    "additionalCharacterPoses": 52,
     "decorKinds": 50,
     "obstacleKinds": 6,
     "baseCampaignRooms": 50,
     "baseCampaignObstaclePlacements": 120,
-    "runtimeWorldMappings": 259,
+    "runtimeWorldMappings": 268,
     "interfaceOnlyAssets": 28,
-    "galleryAssets": 287,
+    "galleryAssets": 296,
     "decorSprites": 76,
     "terrainKindsWithPngSurface": 22,
     "planetSprites": 2,
@@ -75,15 +75,15 @@
   "imageBytesModified": false,
   "sourceCodeReconstructed": true,
   "validation": {
-    "version": "0.10.23",
-    "stage": "scoped-creature-movement-and-reactions",
-    "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_23.json",
+    "version": "0.10.24",
+    "stage": "scoped-brood-and-field-actions",
+    "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_24.json",
     "canonicalOneToOneCertified": false,
     "fullNovelCompared": false
   },
   "remainingWork": [
     "Historical refusals remain recorded in their original receipts. The prior adult pose from Fleuve de la douleur retains its separate reuse provenance.",
-    "Four unarmed Decker poses, two armed Decker contacts and four armed Manning poses are coarse presentation states, not complete anatomical walk, firing, reload or interaction cycles.",
+    "The six new exploration poses complement earlier presentation states for Decker. Further actions, transitions and continuity across the campaign remain open.",
     "Global 1:1 fidelity is not certified: complete novel comparison, exact faces, geography, ship exteriors and undocumented dimensions remain open in the bible.",
     "Completed console and isolation images follow optional-device flags only; the screen indicators do not certify a mechanically animated valve or a canonical industrial design.",
     "The off sensor remains deployed; folding, packing and damage poses are not implemented. Destroyed tethers remain an adaptation of native boss attachments.",
@@ -93,7 +93,7 @@
     "The s39 viewport depicts LV-178. The travel log shows Earth after the crossing to Chicago. Both views are interpretations.",
     "Stocked lockers depict generic packages. The mine cage, medical props and orbital globe retain the scoped limitations documented in edition 0.10.4.",
     "Support-hand anatomy, grip occlusion and continuous timing across poses still require dedicated art refinement.",
-    "287 PNGs (259 world mappings, 28 interface illustrations). The creature poses cover discrete game states. Anatomical interpolation, a manual campaign and a full comparison with the novel remain open.",
+    "296 PNGs (268 world mappings, 28 interface illustrations). The egg opening is local to s32. The running and interaction poses cover early exploration. Anatomical interpolation, a manual campaign and a full comparison with the novel remain open.",
     "Two excavator poses accompany one survey in s21. No driving simulation or general mechanical cycle. The lowered bucket touches the bottom edge of its source image."
   ],
   "assets": [
@@ -22558,6 +22558,881 @@
         "gallery",
         "world-renderer"
       ]
+    },
+    {
+      "id": "organic/egg-tense",
+      "path": "dlc/sea-of-sorrows-visual/sprites/organic/egg-tense.png",
+      "sizeBytes": 1456277,
+      "sha256": "731d64cb7e11eebc479380989239a6b5dde4647e85dd9b2bb9feecbc972a083d",
+      "gitBlobSha": "5eda30d6981d09c10dffbb43f4988ae03c0be339",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        21,
+        1236,
+        1254
+      ],
+      "visibleBoundsAlpha8": [
+        236,
+        67,
+        1033,
+        1170
+      ],
+      "transparentPixelCount": 896021,
+      "visiblePixelCountAlpha8": 666958,
+      "pixelCount": 1572516,
+      "metadata": {
+        "src": "sprites/organic/egg-tense.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          234,
+          65,
+          801,
+          1107
+        ],
+        "pivot": [
+          634,
+          1170
+        ],
+        "worldHeight": 62,
+        "facing": "none",
+        "label": "Œuf · tension",
+        "stateSource": "organic/egg",
+        "pose": "brood",
+        "phase": "tense",
+        "sceneScope": [
+          "s32"
+        ],
+        "operationId": "o12-02"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels within the source canvas. PNG bytes unchanged.",
+        "pivotMethod": "Centre du socle sur le bord inférieur visible. Hauteur réglée selon la largeur du socle au bas de la coque.",
+        "manualSourcePixelAnchors": {
+          "pivot": [
+            634,
+            1170
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "L’objectif o12-02 de la salle s32 dure 2,5 secondes et fixe le drapeau brood_seen. Les lèvres de la coiffe se contractent."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-15",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/organic/egg-tense.png",
+        "gitBlobSha": "5eda30d6981d09c10dffbb43f4988ae03c0be339",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_24.json",
+        "promptId": "organic/egg-tense",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/organic/egg.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/organic/egg.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "organic/egg-opening",
+      "path": "dlc/sea-of-sorrows-visual/sprites/organic/egg-opening.png",
+      "sizeBytes": 1589908,
+      "sha256": "d735cd03c6f25c803d835c3b415b8b9bc5e9525e7b364c0e1afd18fb0206bcee",
+      "gitBlobSha": "28adc0559239966dab0f5584cb611e9a3875ead4",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        17,
+        1253,
+        1254
+      ],
+      "visibleBoundsAlpha8": [
+        167,
+        73,
+        1086,
+        1179
+      ],
+      "transparentPixelCount": 830546,
+      "visiblePixelCountAlpha8": 727693,
+      "pixelCount": 1572516,
+      "metadata": {
+        "src": "sprites/organic/egg-opening.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          165,
+          71,
+          923,
+          1110
+        ],
+        "pivot": [
+          629,
+          1179
+        ],
+        "worldHeight": 62,
+        "facing": "none",
+        "label": "Œuf · ouverture",
+        "stateSource": "organic/egg",
+        "pose": "brood",
+        "phase": "opening",
+        "sceneScope": [
+          "s32"
+        ],
+        "operationId": "o12-02"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels within the source canvas. PNG bytes unchanged.",
+        "pivotMethod": "Centre du socle sur le bord inférieur visible. Hauteur réglée selon la largeur du socle au bas de la coque.",
+        "manualSourcePixelAnchors": {
+          "pivot": [
+            629,
+            1179
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "L’objectif o12-02 de la salle s32 dure 2,5 secondes et fixe le drapeau brood_seen. Les bords de la coiffe s’écartent et la cavité apparaît."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-15",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/organic/egg-opening.png",
+        "gitBlobSha": "28adc0559239966dab0f5584cb611e9a3875ead4",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_24.json",
+        "promptId": "organic/egg-opening",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/organic/egg.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/organic/egg.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "organic/egg-open",
+      "path": "dlc/sea-of-sorrows-visual/sprites/organic/egg-open.png",
+      "sizeBytes": 1721399,
+      "sha256": "2a073b4b76f5a63ba1a77c532defacdc7de46dcbd61e4d21c3d2d883f526ba96",
+      "gitBlobSha": "b1fc90cbdea9f89e9af91d29bd7fe3da3e3030a9",
+      "width": 1254,
+      "height": 1254,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        38,
+        1240,
+        1236
+      ],
+      "visibleBoundsAlpha8": [
+        155,
+        83,
+        1095,
+        1176
+      ],
+      "transparentPixelCount": 751386,
+      "visiblePixelCountAlpha8": 808070,
+      "pixelCount": 1572516,
+      "metadata": {
+        "src": "sprites/organic/egg-open.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          153,
+          81,
+          944,
+          1097
+        ],
+        "pivot": [
+          622,
+          1176
+        ],
+        "worldHeight": 60,
+        "facing": "none",
+        "label": "Œuf · ouvert",
+        "stateSource": "organic/egg",
+        "pose": "brood",
+        "phase": "open",
+        "sceneScope": [
+          "s32"
+        ],
+        "operationId": "o12-02"
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels within the source canvas. PNG bytes unchanged.",
+        "pivotMethod": "Centre du socle sur le bord inférieur visible. Hauteur réglée selon la largeur du socle au bas de la coque.",
+        "manualSourcePixelAnchors": {
+          "pivot": [
+            622,
+            1176
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "L’objectif o12-02 de la salle s32 dure 2,5 secondes et fixe le drapeau brood_seen. Les lobes déployés libèrent toute la partie supérieure."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-15",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/organic/egg-open.png",
+        "gitBlobSha": "b1fc90cbdea9f89e9af91d29bd7fe3da3e3030a9",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_24.json",
+        "promptId": "organic/egg-open",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/organic/egg.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/organic/egg.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "characters/decker-run-a",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker-run-a.png",
+      "sizeBytes": 1880196,
+      "sha256": "518ee12fbdc68ae36a5b23b2ca164b6e8a2f4d7622b185fbdc351ee82eae0285",
+      "gitBlobSha": "7eb0aba9234dd8937fe388215f414cd838781a8b",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        21,
+        1010,
+        1512
+      ],
+      "visibleBoundsAlpha8": [
+        24,
+        107,
+        962,
+        1453
+      ],
+      "transparentPixelCount": 1066471,
+      "visiblePixelCountAlpha8": 485102,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/characters/decker-run-a.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          22,
+          105,
+          942,
+          1350
+        ],
+        "pivot": [
+          496,
+          1453
+        ],
+        "worldHeight": 98,
+        "facing": "right",
+        "label": "Decker · foulée A",
+        "stateSource": "characters/decker",
+        "unarmedOnly": true,
+        "lampAnchor": [
+          683,
+          411
+        ],
+        "pose": "run",
+        "phase": 0,
+        "sceneScope": [
+          "s01",
+          "s02",
+          "s04",
+          "s05",
+          "s06",
+          "s07",
+          "s08",
+          "s09"
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels within the source canvas. PNG bytes unchanged.",
+        "pivotMethod": "Centre du bassin projeté sur la ligne de sol. La hauteur tient compte de l’inclinaison du torse et des jambes fléchies.",
+        "manualSourcePixelAnchors": {
+          "pivot": [
+            496,
+            1453
+          ],
+          "lampAnchor": [
+            683,
+            411
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Dans huit salles du début de campagne, la course de Decker alterne quatre poses avant équipement. Decker se penche en avant, la jambe du premier plan étendue devant lui."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-15",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker-run-a.png",
+        "gitBlobSha": "7eb0aba9234dd8937fe388215f414cd838781a8b",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_24.json",
+        "promptId": "characters/decker-run-a",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/characters/decker-walk-a.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker-walk-a.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "characters/decker-run-pass-a",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker-run-pass-a.png",
+      "sizeBytes": 1818428,
+      "sha256": "4b8ac0cd84cd836216591a1974f4b97492205c4fb983b9e2c56ce46add55447d",
+      "gitBlobSha": "db20e7fbdd307c12941517f03a9a439c074f09a3",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        41,
+        33,
+        994,
+        1512
+      ],
+      "visibleBoundsAlpha8": [
+        54,
+        41,
+        822,
+        1503
+      ],
+      "transparentPixelCount": 1108839,
+      "visiblePixelCountAlpha8": 447020,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/characters/decker-run-pass-a.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          52,
+          39,
+          772,
+          1466
+        ],
+        "pivot": [
+          492,
+          1503
+        ],
+        "worldHeight": 104,
+        "facing": "right",
+        "label": "Decker · passage A",
+        "stateSource": "characters/decker",
+        "unarmedOnly": true,
+        "lampAnchor": [
+          682,
+          353
+        ],
+        "pose": "run",
+        "phase": 1,
+        "sceneScope": [
+          "s01",
+          "s02",
+          "s04",
+          "s05",
+          "s06",
+          "s07",
+          "s08",
+          "s09"
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels within the source canvas. PNG bytes unchanged.",
+        "pivotMethod": "Centre du bassin projeté sur la ligne de sol. La hauteur tient compte de l’inclinaison du torse et des jambes fléchies.",
+        "manualSourcePixelAnchors": {
+          "pivot": [
+            492,
+            1503
+          ],
+          "lampAnchor": [
+            682,
+            353
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Dans huit salles du début de campagne, la course de Decker alterne quatre poses avant équipement. Le coude du premier plan remonte et le pied arrière se lève."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-15",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker-run-pass-a.png",
+        "gitBlobSha": "db20e7fbdd307c12941517f03a9a439c074f09a3",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_24.json",
+        "promptId": "characters/decker-run-pass-a",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/characters/decker-walk-a.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker-walk-a.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "characters/decker-run-b",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker-run-b.png",
+      "sizeBytes": 1738110,
+      "sha256": "47728715db2a5f7904b45458ce6522c21a4748ae4c3e82087141d6b00caafb87",
+      "gitBlobSha": "0501f6006236612420bbde44c5779e293a682f40",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        50,
+        990,
+        1518
+      ],
+      "visibleBoundsAlpha8": [
+        24,
+        134,
+        981,
+        1421
+      ],
+      "transparentPixelCount": 1164041,
+      "visiblePixelCountAlpha8": 394216,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/characters/decker-run-b.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          22,
+          132,
+          961,
+          1291
+        ],
+        "pivot": [
+          473,
+          1421
+        ],
+        "worldHeight": 98,
+        "facing": "right",
+        "label": "Decker · foulée B",
+        "stateSource": "characters/decker",
+        "unarmedOnly": true,
+        "lampAnchor": [
+          639,
+          435
+        ],
+        "pose": "run",
+        "phase": 2,
+        "sceneScope": [
+          "s01",
+          "s02",
+          "s04",
+          "s05",
+          "s06",
+          "s07",
+          "s08",
+          "s09"
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels within the source canvas. PNG bytes unchanged.",
+        "pivotMethod": "Centre du bassin projeté sur la ligne de sol. La hauteur tient compte de l’inclinaison du torse et des jambes fléchies.",
+        "manualSourcePixelAnchors": {
+          "pivot": [
+            473,
+            1421
+          ],
+          "lampAnchor": [
+            639,
+            435
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Dans huit salles du début de campagne, la course de Decker alterne quatre poses avant équipement. Le bras du premier plan passe en avant."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-15",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker-run-b.png",
+        "gitBlobSha": "0501f6006236612420bbde44c5779e293a682f40",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_24.json",
+        "promptId": "characters/decker-run-b",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/characters/decker-walk-b.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker-walk-b.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "characters/decker-run-pass-b",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker-run-pass-b.png",
+      "sizeBytes": 1878143,
+      "sha256": "6971405f0309cd7fb62a66733ed4f500667126b4ea79c5a3fdd479f08939c637",
+      "gitBlobSha": "0f9bcb98f40a7a45e3ab037163f4a8ecc2f6b829",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        17,
+        1023,
+        1536
+      ],
+      "visibleBoundsAlpha8": [
+        187,
+        33,
+        917,
+        1513
+      ],
+      "transparentPixelCount": 1071925,
+      "visiblePixelCountAlpha8": 481573,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/characters/decker-run-pass-b.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          185,
+          31,
+          734,
+          1484
+        ],
+        "pivot": [
+          456,
+          1513
+        ],
+        "worldHeight": 105,
+        "facing": "right",
+        "label": "Decker · passage B",
+        "stateSource": "characters/decker",
+        "unarmedOnly": true,
+        "lampAnchor": [
+          647,
+          355
+        ],
+        "pose": "run",
+        "phase": 3,
+        "sceneScope": [
+          "s01",
+          "s02",
+          "s04",
+          "s05",
+          "s06",
+          "s07",
+          "s08",
+          "s09"
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels within the source canvas. PNG bytes unchanged.",
+        "pivotMethod": "Centre du bassin projeté sur la ligne de sol. La hauteur tient compte de l’inclinaison du torse et des jambes fléchies.",
+        "manualSourcePixelAnchors": {
+          "pivot": [
+            456,
+            1513
+          ],
+          "lampAnchor": [
+            647,
+            355
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Dans huit salles du début de campagne, la course de Decker alterne quatre poses avant équipement. Le genou du premier plan se relève et la sacoche bascule."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-15",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker-run-pass-b.png",
+        "gitBlobSha": "0f9bcb98f40a7a45e3ab037163f4a8ecc2f6b829",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_24.json",
+        "promptId": "characters/decker-run-pass-b",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/characters/decker-walk-a.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker-walk-a.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "characters/decker-interact-lift",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker-interact-lift.png",
+      "sizeBytes": 1620197,
+      "sha256": "40ff7b208499e8226b98af8cdf55817f363fc57e99d9cd718d003b61967a1ebd",
+      "gitBlobSha": "995f053ff054d9342de208a79951c7e4046c2158",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        17,
+        998,
+        1523
+      ],
+      "visibleBoundsAlpha8": [
+        281,
+        20,
+        696,
+        1521
+      ],
+      "transparentPixelCount": 1152453,
+      "visiblePixelCountAlpha8": 405071,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/characters/decker-interact-lift.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          279,
+          18,
+          419,
+          1505
+        ],
+        "pivot": [
+          495,
+          1521
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Decker · main levée",
+        "stateSource": "characters/decker",
+        "unarmedOnly": true,
+        "lampAnchor": [
+          565,
+          324
+        ],
+        "pose": "interact",
+        "phase": "lift",
+        "sceneScope": [
+          "s02",
+          "s04",
+          "s06",
+          "s09"
+        ],
+        "actionScope": [
+          "o01-01",
+          "o03-01",
+          "o03-02",
+          "o04-02"
+        ],
+        "interactionAnchor": [
+          684,
+          563
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels within the source canvas. PNG bytes unchanged.",
+        "pivotMethod": "Centre du bassin projeté sur la ligne de sol. La hauteur tient compte de l’inclinaison du torse et des jambes fléchies.",
+        "manualSourcePixelAnchors": {
+          "pivot": [
+            495,
+            1521
+          ],
+          "lampAnchor": [
+            565,
+            324
+          ],
+          "interactionAnchor": [
+            684,
+            563
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Decker interagit avec les objectifs o01-01, o03-01, o03-02 et o04-02 dans quatre salles du début de campagne. Decker lève l’avant-bras, la main ouverte à hauteur du ventre."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-15",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker-interact-lift.png",
+        "gitBlobSha": "995f053ff054d9342de208a79951c7e4046c2158",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_24.json",
+        "promptId": "characters/decker-interact-lift",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/characters/decker.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
+    },
+    {
+      "id": "characters/decker-interact-reach",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker-interact-reach.png",
+      "sizeBytes": 1630456,
+      "sha256": "933b304e5cddcd4b0edddec2c2deafd19083aea76361a6d98b5a15486989a5fd",
+      "gitBlobSha": "f591c3141b84436a9055a1fa96817468e0c8546d",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "mode": "RGBA",
+      "alphaBounds": [
+        71,
+        23,
+        1015,
+        1523
+      ],
+      "visibleBoundsAlpha8": [
+        263,
+        26,
+        849,
+        1522
+      ],
+      "transparentPixelCount": 1153580,
+      "visiblePixelCountAlpha8": 404466,
+      "pixelCount": 1572864,
+      "metadata": {
+        "src": "sprites/characters/decker-interact-reach.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          261,
+          24,
+          590,
+          1500
+        ],
+        "pivot": [
+          480,
+          1522
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Decker · index tendu",
+        "stateSource": "characters/decker",
+        "unarmedOnly": true,
+        "lampAnchor": [
+          573,
+          327
+        ],
+        "pose": "interact",
+        "phase": "reach",
+        "sceneScope": [
+          "s02",
+          "s04",
+          "s06",
+          "s09"
+        ],
+        "actionScope": [
+          "o01-01",
+          "o03-01",
+          "o03-02",
+          "o04-02"
+        ],
+        "interactionAnchor": [
+          842,
+          525
+        ]
+      },
+      "calibration": {
+        "cropMethod": "Alpha >= 8 bounds plus two source pixels within the source canvas. PNG bytes unchanged.",
+        "pivotMethod": "Centre du bassin projeté sur la ligne de sol. La hauteur tient compte de l’inclinaison du torse et des jambes fléchies.",
+        "manualSourcePixelAnchors": {
+          "pivot": [
+            480,
+            1522
+          ],
+          "lampAnchor": [
+            573,
+            327
+          ],
+          "interactionAnchor": [
+            842,
+            525
+          ]
+        },
+        "facingInspected": true,
+        "renderedPlacementVerified": true,
+        "renderedPlacementScope": "Decker interagit avec les objectifs o01-01, o03-01, o03-02 et o04-02 dans quatre salles du début de campagne. Decker se penche et tend l’index vers l’avant."
+      },
+      "provenance": {
+        "kind": "imagegen-new-source",
+        "generator": "image_gen",
+        "generatedOn": "2026-12-15",
+        "sourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker-interact-reach.png",
+        "gitBlobSha": "f591c3141b84436a9055a1fa96817468e0c8546d",
+        "promptSource": "docs/mer-des-chagrins-20261126/GENERATION_0_10_24.json",
+        "promptId": "characters/decker-interact-reach",
+        "projectReferencePaths": [
+          "dlc/sea-of-sorrows/data/campaign.json",
+          "dlc/sea-of-sorrows/src/core.js",
+          "dlc/sea-of-sorrows-visual/sprites/characters/decker.png"
+        ],
+        "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker.png"
+      },
+      "canonicalOneToOneCertified": false,
+      "completeAnimationCycle": false,
+      "runtimeSurfaces": [
+        "gallery",
+        "world-renderer"
+      ]
     }
   ],
   "referenceSources": [
@@ -22943,6 +23818,18 @@
     "version": "0.10.22",
     "stage": "scoped-excavator-gallery-and-feedback",
     "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_22.json",
+    "canonicalOneToOneCertified": false,
+    "fullNovelCompared": false
+  },
+  "priorEdition0_10_23Integrity": {
+    "uniquePng": 287,
+    "completeAssetRowsSha256": "cc481609d8a7bb6340685fb850424e7e15f0007376b6eabf07c84c9736a39176",
+    "sourceBytesAndCompleteMetadataPreserved": true
+  },
+  "priorEdition0_10_23Validation": {
+    "version": "0.10.23",
+    "stage": "scoped-creature-movement-and-reactions",
+    "receipt": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_23.json",
     "canonicalOneToOneCertified": false,
     "fullNovelCompared": false
   }

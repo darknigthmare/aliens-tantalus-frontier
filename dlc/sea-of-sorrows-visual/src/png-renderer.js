@@ -205,6 +205,43 @@
     return phase < 1.05 ? frame : null;
   }
 
+  // Running drains stamina only on accepted movement. Observe its change
+  // on the simulation clock so pauses, touch input and slow analogue motion
+  // have the same semantics, without adding a field to the save.
+  const strides = new WeakMap();
+  const runningPoses = ['decker-run-a', 'decker-run-pass-a', 'decker-run-b', 'decker-run-pass-b'];
+  const workingPoses = ['decker-interact-lift', 'decker-interact-reach'];
+  function civilianPose(renderer, walking) {
+    const g = renderer.game, p = g.p, state = g.state;
+    const time = state.stats?.time, room = g.room.id;
+    if (renderer.reduced || state.failed || state.finished || !finite(time)) {
+      strides.delete(renderer);
+      return null;
+    }
+    const last = strides.get(renderer);
+    const same = last?.state === state && last.room === room && last.mode === g.mode &&
+      last.actor === p && time >= last.time && time - last.time <= .25;
+    if (!same) {
+      for (const id of [...runningPoses, ...workingPoses]) load('characters', id);
+    }
+    const running = walking && !g.activeWork && same &&
+      (time === last.time ? last.running : p.stamina < last.stamina);
+    const start = running && last.running && p.facing === last.facing ? last.start : time;
+    strides.set(renderer, {state, room, time, actor:p, mode:g.mode, stamina:p.stamina, facing:p.facing, running, start});
+    let id;
+    if (running) {
+      id = runningPoses[Math.floor((time - start) * 10 + 1e-7) % runningPoses.length];
+    } else {
+      const job = g.activeWork;
+      if (p.moving || !job || job.id !== g.current?.id || !finite(job.progress) ||
+          job.progress < .08 || job.progress >= .94) return null;
+      id = workingPoses[job.progress >= .28 && job.progress < .74 ? 1 : 0];
+      if (!pack.characters?.[id]?.actionScope?.includes(job.id)) return null;
+    }
+    const entry = pack.characters?.[id];
+    return entry?.unarmedOnly === true && entry.sceneScope?.includes(room) ? id : null;
+  }
+
   function bodyAsset(renderer, actor, role, portrait, time) {
     const g = renderer.game, actualPlayer = actor === g.p && role === 'decker';
     const armed = !portrait && (role === 'manning' || actualPlayer && g.state.inventory.pistol);
@@ -242,6 +279,11 @@
     const pose = speech && pack.characters?.[speech];
     const arrival = !posture && medicalPose === 'decker-medical-gown' && arrivalPose(renderer);
     const field = !posture && !portrait && !medicalPose && actualPlayer && !renderer.focus && fieldUse.get(g.state)?.pose;
+    let civil = null;
+    if (actualPlayer && !portrait) {
+      if (!armed && !posture && !medicalPose) civil = civilianPose(renderer, walking);
+      else strides.delete(renderer);
+    }
     const candidates = portrait ? [role] : [...new Set([
       ...(pose && pose.speaker === role && pose.sceneScope?.includes(g.room.id) &&
         pose.facing === 'right' && pose.worldHeight === 110 ? [speech] : []),
@@ -250,6 +292,7 @@
       ...(field && pack.characters[field]?.sceneScope.includes(g.room.id) ? [field] : []),
       ...(medicalPose ? [medicalPose] : []),
       ...(focus ? ['decker-focus'] : []),
+      ...(civil ? [civil] : []),
       ...(walking ? [walk[phase], 'decker-walk-' + (phase >= 2 ? 'b' : 'a')] : []),
       ...(armedWalk ? [armedWalk] : []),
       ...(armed ? [role + posture + '-ready'] : []), role + posture,
@@ -1084,6 +1127,14 @@
     floorEffect(renderer, 'acid', frame, q, 'groundAnchor', opacity);
   }
   R.tacticalGround = function (t) {
+    // The campaign's world-art pass replaces the old repeated egg rows.
+    // Place one non-interactive egg on the rear lip of the passage, clear
+    // of the survey marker. Its draw order stays behind the route and cast.
+    const room = this.game.room;
+    if (room.id === 's32') {
+      const site = room.interactables?.find(o => o.id === 'o12-02' && o.type === 'brood');
+      if (site) this.egg({ x: site.x + 156, z: .2, operationId: site.id }, 1.25);
+    }
     routeGuide(this);
     fallback('tacticalGround', this, arguments);
     // Match the native cycle from the room clock. Its footprint, effects,
@@ -1391,9 +1442,47 @@
     };
     if (!(fold && paintBody(fold)) && !paintBody(base)) return fallback('corpse', this, arguments);
   };
+  // The survey, its persisted elapsed time and its completion flag all belong
+  // to the original campaign. A release or reload cannot restart the opening.
+  function broodPhase(game) {
+    if (game.room.id !== 's32') return 'closed';
+    if (game.state.flags.brood_seen) return 'open';
+    const site = game.current;
+    if (site?.id !== 'o12-02') return 'closed';
+    const duration = game.operation({ ...site, action: 'objective' })?.duration;
+    const elapsed = game.rs.work[site.id];
+    if (!(duration > 0) || !finite(elapsed)) return 'closed';
+    const fraction = elapsed / duration + 1e-9;
+    return fraction < .2 ? 'closed' : fraction < .5 ? 'tense' : fraction < .8 ? 'opening' : 'open';
+  }
+
+  function broodPose(renderer) {
+    const game = renderer.game;
+    const frame = phase => {
+      const pose = asset('organic', 'egg-' + phase);
+      const entry = pose?.entry;
+      return entry?.stateSource === 'organic/egg' && entry.phase === phase &&
+        entry.operationId === 'o12-02' && entry.sceneScope?.includes('s32') ? pose : null;
+    };
+    // Preload the final state even in reduced motion. There the single
+    // change happens on completion, with no intermediate movement.
+    const open = frame('open');
+    if (game.state.flags.brood_seen) return open;
+    if (renderer.reduced) return null;
+    const tense = frame('tense'), opening = frame('opening');
+    if (!open || !tense || !opening) return null;
+    const phase = broodPhase(game);
+    return phase === 'tense' ? tense : phase === 'opening' ? opening : phase === 'open' ? open : null;
+  }
+
   R.egg = function (a, scale = 1) {
-    const png = asset('organic', 'egg');
-    if (!png || !atWorld(this, png, this.pos(a.x, a.z), this.unit * scale)) return fallback('egg', this, arguments);
+    const base = asset('organic', 'egg'), q = this.pos(a.x, a.z), size = this.unit * scale;
+    if (a.operationId === 'o12-02' && this.game.room.id === 's32') {
+      this.shadow(q, 20 * size);
+      const pose = broodPose(this);
+      if (pose && atWorld(this, pose, q, size)) return;
+    }
+    if (!base || !atWorld(this, base, q, size)) return fallback('egg', this, arguments);
   };
   R.archive = function (a) {
     const png = asset('equipment', 'archive');
@@ -1624,7 +1713,7 @@
     };
   }
   root.SoSPngRenderer = Object.freeze({
-    version: 1, chassisState, machineFor, excavatorPhase,
+    version: 1, chassisState, machineFor, excavatorPhase, broodPhase,
     // Loading is demand-driven during play. The gallery and QA may explicitly
     // preload every image; gameplay never waits on the network to start.
     preload(categories) {

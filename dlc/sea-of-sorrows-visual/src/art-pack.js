@@ -5,7 +5,7 @@
 root.SoSArtPack = {
   "version": 1,
   "coordinateSpace": "source-image-pixels",
-  "spriteCount": 287,
+  "spriteCount": 296,
   "assets": {
     "characters": {
       "adams": {
@@ -1658,6 +1658,234 @@ root.SoSArtPack = {
         ],
         "actionScope": [
           "o17-01"
+        ]
+      },
+      "decker-run-a": {
+        "src": "sprites/characters/decker-run-a.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          22,
+          105,
+          942,
+          1350
+        ],
+        "pivot": [
+          496,
+          1453
+        ],
+        "worldHeight": 98,
+        "facing": "right",
+        "label": "Decker · foulée A",
+        "stateSource": "characters/decker",
+        "unarmedOnly": true,
+        "lampAnchor": [
+          683,
+          411
+        ],
+        "pose": "run",
+        "phase": 0,
+        "sceneScope": [
+          "s01",
+          "s02",
+          "s04",
+          "s05",
+          "s06",
+          "s07",
+          "s08",
+          "s09"
+        ]
+      },
+      "decker-run-pass-a": {
+        "src": "sprites/characters/decker-run-pass-a.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          52,
+          39,
+          772,
+          1466
+        ],
+        "pivot": [
+          492,
+          1503
+        ],
+        "worldHeight": 104,
+        "facing": "right",
+        "label": "Decker · passage A",
+        "stateSource": "characters/decker",
+        "unarmedOnly": true,
+        "lampAnchor": [
+          682,
+          353
+        ],
+        "pose": "run",
+        "phase": 1,
+        "sceneScope": [
+          "s01",
+          "s02",
+          "s04",
+          "s05",
+          "s06",
+          "s07",
+          "s08",
+          "s09"
+        ]
+      },
+      "decker-run-b": {
+        "src": "sprites/characters/decker-run-b.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          22,
+          132,
+          961,
+          1291
+        ],
+        "pivot": [
+          473,
+          1421
+        ],
+        "worldHeight": 98,
+        "facing": "right",
+        "label": "Decker · foulée B",
+        "stateSource": "characters/decker",
+        "unarmedOnly": true,
+        "lampAnchor": [
+          639,
+          435
+        ],
+        "pose": "run",
+        "phase": 2,
+        "sceneScope": [
+          "s01",
+          "s02",
+          "s04",
+          "s05",
+          "s06",
+          "s07",
+          "s08",
+          "s09"
+        ]
+      },
+      "decker-run-pass-b": {
+        "src": "sprites/characters/decker-run-pass-b.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          185,
+          31,
+          734,
+          1484
+        ],
+        "pivot": [
+          456,
+          1513
+        ],
+        "worldHeight": 105,
+        "facing": "right",
+        "label": "Decker · passage B",
+        "stateSource": "characters/decker",
+        "unarmedOnly": true,
+        "lampAnchor": [
+          647,
+          355
+        ],
+        "pose": "run",
+        "phase": 3,
+        "sceneScope": [
+          "s01",
+          "s02",
+          "s04",
+          "s05",
+          "s06",
+          "s07",
+          "s08",
+          "s09"
+        ]
+      },
+      "decker-interact-lift": {
+        "src": "sprites/characters/decker-interact-lift.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          279,
+          18,
+          419,
+          1505
+        ],
+        "pivot": [
+          495,
+          1521
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Decker · main levée",
+        "stateSource": "characters/decker",
+        "unarmedOnly": true,
+        "lampAnchor": [
+          565,
+          324
+        ],
+        "pose": "interact",
+        "phase": "lift",
+        "sceneScope": [
+          "s02",
+          "s04",
+          "s06",
+          "s09"
+        ],
+        "actionScope": [
+          "o01-01",
+          "o03-01",
+          "o03-02",
+          "o04-02"
+        ],
+        "interactionAnchor": [
+          684,
+          563
+        ]
+      },
+      "decker-interact-reach": {
+        "src": "sprites/characters/decker-interact-reach.png",
+        "width": 1024,
+        "height": 1536,
+        "crop": [
+          261,
+          24,
+          590,
+          1500
+        ],
+        "pivot": [
+          480,
+          1522
+        ],
+        "worldHeight": 110,
+        "facing": "right",
+        "label": "Decker · index tendu",
+        "stateSource": "characters/decker",
+        "unarmedOnly": true,
+        "lampAnchor": [
+          573,
+          327
+        ],
+        "pose": "interact",
+        "phase": "reach",
+        "sceneScope": [
+          "s02",
+          "s04",
+          "s06",
+          "s09"
+        ],
+        "actionScope": [
+          "o01-01",
+          "o03-01",
+          "o03-02",
+          "o04-02"
+        ],
+        "interactionAnchor": [
+          842,
+          525
         ]
       }
     },
@@ -5593,6 +5821,81 @@ root.SoSArtPack = {
         ],
         "worldHeight": 62,
         "facing": "none"
+      },
+      "egg-tense": {
+        "src": "sprites/organic/egg-tense.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          234,
+          65,
+          801,
+          1107
+        ],
+        "pivot": [
+          634,
+          1170
+        ],
+        "worldHeight": 62,
+        "facing": "none",
+        "label": "Œuf · tension",
+        "stateSource": "organic/egg",
+        "pose": "brood",
+        "phase": "tense",
+        "sceneScope": [
+          "s32"
+        ],
+        "operationId": "o12-02"
+      },
+      "egg-opening": {
+        "src": "sprites/organic/egg-opening.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          165,
+          71,
+          923,
+          1110
+        ],
+        "pivot": [
+          629,
+          1179
+        ],
+        "worldHeight": 62,
+        "facing": "none",
+        "label": "Œuf · ouverture",
+        "stateSource": "organic/egg",
+        "pose": "brood",
+        "phase": "opening",
+        "sceneScope": [
+          "s32"
+        ],
+        "operationId": "o12-02"
+      },
+      "egg-open": {
+        "src": "sprites/organic/egg-open.png",
+        "width": 1254,
+        "height": 1254,
+        "crop": [
+          153,
+          81,
+          944,
+          1097
+        ],
+        "pivot": [
+          622,
+          1176
+        ],
+        "worldHeight": 60,
+        "facing": "none",
+        "label": "Œuf · ouvert",
+        "stateSource": "organic/egg",
+        "pose": "brood",
+        "phase": "open",
+        "sceneScope": [
+          "s32"
+        ],
+        "operationId": "o12-02"
       }
     },
     "parasites": {

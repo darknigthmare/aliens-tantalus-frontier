@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { readReviewedBytes } from './completion-pass20.mjs';
 import { encounters } from './mer-encounters-pass27.cjs';
 import simulation from '../dlc/sea-of-sorrows/src/core.js';
 
@@ -16,7 +17,11 @@ test('Les mesures de cadence portent sur les deux éditions du rendu',()=>{
     'dlc/sea-of-sorrows-visual/src/art-pack.js':'abf3e76247c3550b0f011a1da95277b2a97337b7a473ffe9aa20f921f6449a2a',
     'dlc/sea-of-sorrows-visual/src/png-renderer.js':'3bdc80d5ce47341765d6dd03f1e2b14cabde7702da558ffe7ddcb8a9582d2593'
   });
-  for (const path of Object.keys(motion.beforeFiles)) assert.equal(sha(read(path)),motion.afterFiles[path]);
+  for (const files of [motion.beforeFiles, motion.afterFiles]) {
+    for (const path of Object.keys(motion.beforeFiles)) {
+      assert.equal(sha(readReviewedBytes(path, files[path])), files[path]);
+    }
+  }
   assert.deepEqual(motion.errors,[]);
   assert.deepEqual(motion.rates,rates);
   assert.deepEqual(motion.coverage,{before:0,after:72,total:72});
