@@ -1,3 +1,5 @@
+import { getXenoTrialsStrikeDataV263 } from './xeno-trials-strike-v263.js';
+import { highlightLabelV263, highlightDetailV263 } from './xeno-trials-highlights-v263.js';
 import { completeXenoTrialsModelTrainingV240, completeXenoTrialsLowDefenseTrainingV243, completeXenoTrialsAssistPunishTrainingV246,
   completeXenoTrialsProjectileDefenseTrainingV247, completeXenoTrialsWhiffTrainingV252,
   completeXenoTrialsPressureTrainingV253, completeXenoTrialsCrossupTrainingV254, completeXenoTrialsDefenseReadTrainingV255 } from './xeno-trials-progress-v96.js';
@@ -46,7 +48,7 @@ import { getXenoTrialsTournamentReplayV262, advanceXenoTrialsTournamentV260, cre
   listXenoTrialsTournamentSessionsV233, loadXenoTrialsTournamentSessionV233, saveXenoTrialsTournamentSessionV233,
   deleteXenoTrialsTournamentSessionV233, abandonXenoTrialsTournamentSessionV233,
   renderXenoTrialsTournamentSetupV233, renderXenoTrialsTournamentV233 } from './xeno-trials-tournament-v233.js';
-import { XENO_TRIALS_REPLAY_RATES_V262, listXenoTrialsReplaysV232, appendXenoTrialsReplayV232, removeXenoTrialsReplayV232,
+import { prepareXenoTrialsReviewV263, XENO_TRIALS_REPLAY_RATES_V262, listXenoTrialsReplaysV232, appendXenoTrialsReplayV232, removeXenoTrialsReplayV232,
   getXenoTrialsReplayArchiveStatusV237, clearXenoTrialsReplayArchiveV237 } from './xeno-trials-replay-v232.js';
 import { XENO_TRIALS_CHARACTER_ROUTES_BRANCH_V231 as CHARACTER_ROUTES, getXenoTrialsCharacterRouteViewV231 } from './xeno-trials-character-routes-v231.js';
 import { canUseXenoTrialsCharacterRouteFighterV231 as canUseRouteFighter, renderXenoTrialsCharacterRouteStoryV231, routeTextV231, displayXenoTrialsRouteEntryV231, routeRuleTextV231 } from './xeno-trials-character-route-ui-v231.js';
@@ -403,9 +405,21 @@ export class XenoTrialsUiV96 {
               <label><span data-xt="replay-rate-title"></span>
                 <select data-xt="replay-rate">${XENO_TRIALS_REPLAY_RATES_V262.map(rate => `<option value="${rate}">${rate}×</option>`).join('')}</select>
               </label>
+              <button type="button" class="button" data-xt="replay-back-step" data-i18n-skip></button>
               <button type="button" class="button" data-xt="replay-step"></button>
               <output data-xt="replay-percent" aria-live="off"></output>
             </div>
+            <section class="xt-highlights-v263" data-i18n-skip>
+              <button type="button" class="button" data-xt="replay-analyze"></button>
+              <div data-xt="replay-chapters" hidden>
+                <label><span data-xt="replay-chapter-title"></span><select data-xt="replay-chapter"></select></label>
+                <output data-xt="replay-damage"></output>
+                <div><button type="button" class="button" data-xt="replay-jump"></button>
+                  <button type="button" class="button" data-xt="replay-exchange"></button></div>
+              </div>
+              <div data-xt="replay-job" hidden><span data-xt="replay-progress" role="status"></span>
+                <button type="button" class="button" data-xt="replay-cancel"></button></div>
+            </section>
             <label>Position<input data-xt="replay-position" type="range" min="0" max="1" value="0" step="1"></label><button type="button" class="button" data-xt="replay-restart" data-i18n-skip>REPRENDRE DEPUIS LE DÉBUT</button><button type="button" class="button" data-xt="replay-takeover" hidden>REPRENDRE LE CONTRÔLE AU LABORATOIRE</button><p data-xt="replay-takeover-status" role="status"></p></div><button type="button" class="button" data-xt="exhibition-leave" hidden>RETOUR AUX EXHIBITIONS</button><button type="button" class="button" data-xt="pause-commands" aria-controls="xeno-trials-commands-v217">COMMANDES</button>
           <button type="button" class="button" data-xt="lab-open" aria-controls="xt-lab-v236" hidden>RÉGLAGES DU LABORATOIRE</button><button type="button" class="button" data-xt="coop-save" hidden>CONSERVER LA LIAISON</button><p data-xt="coop-save-status" role="status" hidden></p>
           <button type="button" class="button" data-xt="audio-toggle" aria-label="Sons de Trials" aria-pressed="true">COUPER LES SONS DE TRIALS</button>
@@ -421,6 +435,10 @@ export class XenoTrialsUiV96 {
             <h2 id="xeno-trials-commands-title-v217">COMMANDES</h2>
             <button type="button" class="button" data-xt="commands-back">← RETOUR À LA PAUSE</button>
           </div>
+          <details class="xt-strikes-v263" data-xt="strikes" data-i18n-skip>
+            <summary data-xt="strikes-title"></summary>
+            <div data-xt="strikes-data"></div>
+          </details>
           <div id="xeno-trials-help-v96" class="xt-command-columns">
             <section aria-label="Clavier">
               <h3 data-xt="keyboard-title">Clavier</h3>
@@ -709,6 +727,11 @@ export class XenoTrialsUiV96 {
     this.el('exhibition-leave').onclick = () => this.returnFreeV234();
     this.el('replay-rate').onchange = e => this.runtime?.setReplayRateV262(Number(e.target.value));
     this.el('replay-step').onclick = () => this.runtime?.stepReplayV262();
+    this.el('replay-back-step').onclick = () => this.reviewActionV263('back');
+    this.el('replay-analyze').onclick = () => this.reviewActionV263('analyze');
+    this.el('replay-jump').onclick = () => this.reviewActionV263('jump');
+    this.el('replay-exchange').onclick = () => this.reviewActionV263('exchange');
+    this.el('replay-cancel').onclick = () => this.reviewJobV263?.abort();
     this.el('replay-position').addEventListener('change', event => this.runtime?.seekReplayV232(Number(event.target.value)));
     this.el('replay-restart').onclick = () => { this.runtime?.seekReplayV232(0); this.runtime?.resume(); };
     this.el('return').onclick = () => { this.close(); this.onReturn(); };
@@ -1451,10 +1474,11 @@ export class XenoTrialsUiV96 {
     status.textContent = en ? 'Verifying the recorded match…' : 'Vérification du duel en cours…';
     button.disabled = true;
     cancel.focus();
-    let record;
+    let record, highlights;
     try {
       record = await getXenoTrialsTournamentReplayV262(session, nodeId, this.state(), {
-        ownerId, signal: control.signal, replays: listXenoTrialsReplaysV232(storage)
+        ownerId, signal: control.signal, replays: listXenoTrialsReplaysV232(storage),
+        onHighlightsV263: value => { highlights = value; }
       });
     } catch { record = null; }
     finally {
@@ -1472,7 +1496,7 @@ export class XenoTrialsUiV96 {
       button.focus(); return false;
     }
     progress.hidden = true;
-    return this.launch(record.config, event, null, undefined, undefined, record, null, null, null, null, { id, nodeId });
+    return this.launch(record.config, event, null, undefined, undefined, record, null, null, null, null, { id, nodeId, highlights });
   }
   async startTournamentV233(id, event) {
     if (!this.active || !this.canCommit() || this.isRunning() || this.state().pending || this.unsavedResult || this.unsavedTournamentV233) return false;
@@ -1500,6 +1524,91 @@ export class XenoTrialsUiV96 {
   }
   replayStorageV232() {
     try { return this.root.ownerDocument?.defaultView?.localStorage || null; } catch { return null; }
+  }
+  renderReviewV263(replay, english) {
+    const source = this.activeReplayV237;
+    if (!source) return;
+    const busy = Boolean(this.reviewJobV263);
+    const index = source.highlights?.id === replay.id ? source.highlights : null;
+    const select = this.el('replay-chapter');
+    if (index && (source.displayed !== index || source.english !== english)) {
+      select.innerHTML = index.moments.map((m,i) => '<option value="' + i + '">'
+        + escapeHtml(highlightLabelV263(m, english)) + '</option>').join('');
+      select.value = String(Math.max(0, index.moments.findLastIndex(m => m.position <= replay.position)));
+      const damage = this.el('replay-damage');
+      select.onchange = () => {
+        damage.textContent = highlightDetailV263(index.moments[select.selectedIndex], english);
+      };
+      select.onchange();
+      source.displayed = index;
+      source.english = english;
+    }
+    this.el('replay-back-step').textContent = english ? 'Step back' : 'Pas précédent';
+    this.el('replay-back-step').disabled = busy || !replay.position || Boolean(replay.issue);
+    this.el('replay-analyze').hidden = Boolean(index);
+    this.el('replay-analyze').textContent = english ? 'Find highlights' : 'Repérer les temps forts';
+    this.el('replay-chapters').hidden = !index;
+    this.el('replay-chapter-title').textContent = english ? 'Highlights' : 'Temps forts';
+    this.el('replay-jump').textContent = english ? 'Freeze here' : 'Arrêt sur image';
+    this.el('replay-exchange').textContent = english ? 'Watch exchange' : 'Revoir l’échange';
+    this.el('replay-cancel').textContent = english ? 'Cancel' : 'Annuler';
+    this.el('replay-job').hidden = !busy && !source.failed;
+    this.el('replay-cancel').hidden = !busy;
+    if (source.failed) this.el('replay-progress').textContent = english
+      ? 'Cannot verify this sequence.' : 'Impossible de vérifier cette séquence.';
+    for (const key of ['analyze','chapter','jump','exchange','position','restart','rate'])
+      this.el('replay-' + key).disabled = busy || Boolean(replay.issue);
+  }
+  async reviewActionV263(action) {
+    const runtime = this.runtime, source = this.activeReplayV237;
+    const cursor = runtime?.getState().replayV232;
+    if (!source || !cursor?.paused || cursor.issue || this.reviewJobV263 || source.record.id !== cursor.id
+      || !this.active || !this.canCommit() || source.ownerId !== this.getOwnerIdV233()) return false;
+    const english = currentLanguageV185() === 'en';
+    const mark = source.highlights?.moments[Number(this.el('replay-chapter').value)];
+    const clip = action === 'exchange';
+    if (action === 'back' && !cursor.position || !['analyze','back'].includes(action) && !mark) return false;
+    const control = this.reviewJobV263 = new AbortController();
+    const current = () => this.active && this.runtime === runtime && this.activeReplayV237 === source
+      && this.canCommit() && source.ownerId === this.getOwnerIdV233();
+    source.failed = false;
+    this.el('replay-progress').textContent = english ? 'Verifying…' : 'Vérification…';
+    this.renderReviewV263(cursor, english);
+    this.el('replay-step').disabled = true;
+    this.el('replay-cancel').focus({preventScroll:true});
+    const job = { signal: control.signal, onProgress: (done, total) => {
+      if (!current()) { control.abort(); return; }
+      this.el('replay-progress').textContent = (english ? 'Verifying · ' : 'Vérification · ') + Math.floor(done*100/total) + ' %';
+    }};
+    try {
+      if (action === 'analyze') {
+        const index = await prepareXenoTrialsReviewV263(source.record, job);
+        if (!current() || control.signal.aborted) return false;
+        if (index?.id !== cursor.id) { source.failed = true; return false; }
+        source.highlights = index;
+      } else {
+        const position = action === 'back' ? cursor.position - 1 : clip ? mark.from : mark.position;
+        const ok = await runtime.cueReplayV263(position, clip ? mark.to : null, job);
+        if (!ok && current() && !control.signal.aborted) source.failed = true;
+        return ok;
+      }
+      return true;
+    } catch {
+      if (current() && !control.signal.aborted) source.failed = true;
+      return false;
+    } finally {
+      if (this.reviewJobV263 === control) this.reviewJobV263 = null;
+      if (this.runtime === runtime && this.activeReplayV237 === source) {
+        const view = runtime.getState().replayV232;
+        if (view?.paused) {
+          this.renderReviewV263(view, english);
+          this.el('replay-step').disabled = Boolean(view.ended || view.issue);
+          const target = action === 'back' ? (view.position ? 'back-step' : 'step') : source.highlights ? 'chapter' : 'analyze';
+          if (this.root.ownerDocument?.hasFocus?.() !== false && this.el('controls').hidden)
+            this.el('replay-' + target).focus({preventScroll:true});
+        }
+      }
+    }
   }
   canTakeoverReplayV237(snapshot = this.runtime?.getState()) {
     const source = this.activeReplayV237, config = snapshot?.config;
@@ -2026,6 +2135,7 @@ export class XenoTrialsUiV96 {
     this.resultRetryTimer = null;
   }
   closeRuntime() {
+    this.reviewJobV263?.abort(); this.reviewJobV263 = null;
     this.tournamentReviewV262?.abort(); this.tournamentReviewV262 = null;
     this.tournamentCpuV260?.abort(); this.tournamentCpuV260 = null;
     this.archiveWalkRuntimeV237?.stop(); this.archiveWalkRuntimeV237 = null;
@@ -2066,6 +2176,25 @@ export class XenoTrialsUiV96 {
     this.renderPadBindingsV235();
     this.el('pause-main').hidden = show;
     this.el('controls').hidden = !show;
+    if (show) {
+      const english = currentLanguageV185() === 'en';
+      const actors = this.runtime?.getState()?.fighters?.slice(0,2) ?? [];
+      const labels = english ? ['Light', 'Heavy', 'Low', 'Anti-air'] : ['Légère', 'Lourde', 'Basse', 'Anti-air'];
+      const heads = english ? ['Strike', 'Startup', 'Active', 'Recovery', 'Cost'] : ['Coup', 'Début', 'Actif', 'Retour', 'Coût'];
+      this.el('strikes-title').textContent = english ? 'Strike timing and stamina' : 'Durées et endurance des coups';
+      this.el('strikes-data').innerHTML = '<p>' + (english
+        ? 'Startup, active time and recovery in milliseconds. Cost in stamina points.'
+        : 'Préparation, durée active et récupération en millisecondes. Coût en points d’endurance.') + '</p>'
+        + actors.map((f,i) => {
+          const data = getXenoTrialsStrikeDataV263(f.id);
+          if (!data.length) return '';
+          const name = getXenoTrialsHudNameV253(f.id, currentLanguageV185());
+          return '<table><caption>' + (i+1) + ' · ' + escapeHtml(name) + '</caption><thead><tr>'
+            + heads.map(h => '<th scope="col">' + h + '</th>').join('') + '</tr></thead><tbody>'
+            + data.map(({times,cost},j) => '<tr><th scope="row">' + labels[j] + '</th>'
+              + [...times,cost].map(n=>'<td>'+n+'</td>').join('') + '</tr>').join('') + '</tbody></table>';
+        }).join('');
+    }
     this.el('lab-controls').hidden = true;
     const overlay = this.el('pause-overlay');
     overlay.setAttribute('aria-labelledby', show ? 'xeno-trials-commands-title-v217' : 'xeno-trials-pause-title-v119');
@@ -2217,7 +2346,7 @@ export class XenoTrialsUiV96 {
       if (!this.canCommit()) return false;
     }
     this.closeRuntime(); const generation = this.generation; this.activeTournamentRunV233 = tournamentRunV233; this.activeAdvancedV234 = advancedTrainingV234;
-    this.activeReplayV237 = replayV232 ? { record: replayV232, ownerId: this.getOwnerIdV233(), review } : null;
+    this.activeReplayV237 = replayV232 ? { record: replayV232, ownerId: this.getOwnerIdV233(), review, highlights: review?.highlights } : null;
     this.takeoverContextV237 = takeoverV237;
     if (takeoverV237) this.branchV119 = 'practice';
     const coopOwnerV236 = config.coopV234 && !replayV232 ? this.getOwnerIdV233() : null;
@@ -2702,7 +2831,9 @@ export class XenoTrialsUiV96 {
       this.el('replay-rate-title').textContent = english ? 'Speed' : 'Vitesse';
       this.el('replay-rate').value = String(replay.rate ?? 1);
       this.el('replay-step').textContent = english ? 'Next step' : 'Pas suivant';
-      this.el('replay-step').disabled = Boolean(replay.issue || replay.ended || !snapshot.paused);
+      if (snapshot.paused) this.renderReviewV263(replay, english);
+      else this.reviewJobV263?.abort();
+      this.el('replay-step').disabled = Boolean(this.reviewJobV263 || replay.issue || replay.ended || !snapshot.paused);
       this.el('replay-percent').textContent = Math.floor(100 * replay.position / replay.operations) + ' %';
       this.el('replay-position').max = String(replay.operations);
       this.el('replay-position').value = String(replay.position);

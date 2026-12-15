@@ -1,3 +1,4 @@
+import { createXenoTrialsHighlightIndexV263 } from './xeno-trials-highlights-v263.js';
 import { normalizeXenoTrialsCoopV261 as normalizeXenoTrialsCoopV234, XENO_TRIALS_COOP_PROTOCOLS_V261 as XENO_TRIALS_COOP_PROTOCOLS_V234 } from './xeno-trials-coop-v261.js';
 import { validateXenoTrialsAssistProfilesV233 } from './xeno-trials-assist-profiles-v233.js';
 import { XENO_TRIALS_FIGHTERS_V96, XENO_TRIALS_STAGES_V96, XENO_TRIALS_FACTIONS_V96 } from './xeno-trials-data-v96.js';
@@ -373,11 +374,15 @@ export function restoreXenoTrialsReplayPositionV237(value, target) {
 // A playback preference never enters the recording, tick stream or digest.
 export const XENO_TRIALS_REPLAY_RATES_V262 = Object.freeze([.25, .5, 1, 2, 4]);
 
-export function createXenoTrialsReplayPlayerV232(value) {
+export function createXenoTrialsReplayPlayerV232(value, { index = false } = {}) {
   let rate = 1;
   const replay = normalizeXenoTrialsReplayV232(value); if (!replay) return null;
+  let highlights, stopAt = replay.operations;
   let match, position, runIndex, runOffset, checkIndex, timeBudget = 0, paused = true, issue = null;
-  const reset = () => { match = createXenoTrialsMatchV96(replay.config); position = 0; runIndex = 0; runOffset = 0; checkIndex = 0; timeBudget = 0; issue = null; };
+  const reset = () => {
+    highlights = index ? createXenoTrialsHighlightIndexV263(replay) : null;
+    stopAt = replay.operations;
+    match = createXenoTrialsMatchV96(replay.config); position = 0; runIndex = 0; runOffset = 0; checkIndex = 0; timeBudget = 0; issue = null; };
   reset();
   function advanceOne() {
     if (issue || position >= replay.operations) return false;
@@ -402,6 +407,8 @@ export function createXenoTrialsReplayPlayerV232(value) {
       paused = true;
       if (match.tick !== replay.ticks || (match.phase === 'match-over' && match.result?.completed === true) !== replay.complete) issue = 'verdict-divergence';
     }
+    if (!issue) highlights?.observe(match, position);
+    if (position === stopAt) { paused = true; stopAt = replay.operations; timeBudget = 0; }
     return !issue;
   }
   const marker = () => ({ version: 232, id: replay.id, readOnly: true, rewardEligible: false,
@@ -411,7 +418,13 @@ export function createXenoTrialsReplayPlayerV232(value) {
     return match.result ? { ...copy(match.result), version: 232, replayV232: true, rewardEligible: false } : null;
   }
   return Object.freeze({
-    play() { if (issue || position === replay.operations) return false; timeBudget = 0; paused = false; return true; },
+    getHighlightsV263() {
+      return !issue && position === replay.operations && highlights ? highlights.finish() : null;
+    },
+    play(end = replay.operations) {
+      if (issue || !integer(end, position + 1, replay.operations)) return false;
+      stopAt = end; timeBudget = 0; paused = false; return true;
+    },
     pause() { paused = true; timeBudget = 0; return true; },
     restart() { reset(); paused = true; return true; },
     step(count = 1) {
@@ -458,6 +471,39 @@ export function createXenoTrialsReplayPlayerV232(value) {
     getVerdict: verdict,
     getDigest() { return hashXenoTrialsReplayStateV232(match); },
   });
+}
+
+// Build a detached player in small batches. Closing the overlay or changing
+// profiles can abandon the job without partially moving the visible cursor.
+export async function prepareXenoTrialsReviewV263(value, { position, signal, onProgress,
+  yieldFrame = () => new Promise(resolve => setTimeout(resolve, 0)) } = {}) {
+  signal?.throwIfAborted();
+  const index = position === undefined;
+  const player = createXenoTrialsReplayPlayerV232(value, { index });
+  if (!player) return null;
+  const size = player.getView().operations, target = index ? size : position;
+  if (!integer(target, 0, size)) return null;
+  let cancel;
+  const cancelled = signal && new Promise(resolve => {
+    cancel = resolve;
+    signal.addEventListener('abort', cancel, { once: true });
+  });
+  try {
+    while (player.getView().position < target) {
+      if (!player.step(Math.min(96, target - player.getView().position))) return null;
+      const done = player.getView().position;
+      onProgress?.(done, target);
+      signal?.throwIfAborted();
+      if (done < target) {
+        if (signal) await Promise.race([yieldFrame(), cancelled]);
+        else await yieldFrame();
+        signal?.throwIfAborted();
+      }
+    }
+    return index ? player.getHighlightsV263() : player;
+  } finally {
+    if (signal) signal.removeEventListener('abort', cancel);
+  }
 }
 
 export function verifyXenoTrialsReplayV232(value) {

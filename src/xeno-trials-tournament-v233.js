@@ -240,7 +240,7 @@ export async function getXenoTrialsTournamentReplayV262(value, nodeId, profile, 
     : session.record && Array.isArray(replays) && normalizeXenoTrialsReplayV232(
       replays.find(row => row?.complete && row.config?.matchId === node.result.matchId));
   if (!record?.complete) return null;
-  const player = createXenoTrialsReplayPlayerV232(record);
+  const player = createXenoTrialsReplayPlayerV232(record, { index: Boolean(options.onHighlightsV263) });
   if (!player) return null;
   // Do not display a changed simulation or a substitute recording. Include
   // both teams' full statistics and rule set, even for a CPU tie-break.
@@ -253,7 +253,9 @@ export async function getXenoTrialsTournamentReplayV262(value, nodeId, profile, 
   const { replayV232, rewardEligible, version, ...result } = player.getVerdict();
   if (version !== 232 || replayV232 !== true || rewardEligible !== false) return null;
   if (cpu) result.exhibitionV232.controls = 'cpu';
-  return same({ ...result, version: 96 }, node.result) ? record : null;
+  if (!same({ ...result, version: 96 }, node.result)) return null;
+  options.onHighlightsV263?.(player.getHighlightsV263());
+  return record;
 }
 
 export function getNextXenoTrialsTournamentBoutConfigV233(value, profile, options) {

@@ -533,7 +533,20 @@ export function getXenoTrialsPoseAssetsV209(fighter, art) {
   return Object.freeze([...legacyPaths, ...authoredPaths]);
 }
 
+// The grey Arachnoid predates the grounded action registry. Expose its
+// measured frames through the same admission gate used by the renderer.
+export function getXenoTrialsLegacyStrikeV263(fighter, art, kind) {
+  const authored = getXenoTrialsGroundedPaintedActionsV223(fighter, art).find(action => action.action === kind);
+  return authored?.frames ?? (kind === 'heavy' && supported(fighter, art) ? heavyFrames : null);
+}
+
 export function drawXenoTrialsPoseV209(ctx, fighter, art, images, options) {
+  return prepareXenoTrialsPoseV263(fighter, art, images, options)?.(ctx) ?? null;
+}
+
+// Delay compositing until the native atlas has had a chance to draw. Grid's
+// older light keys remain available if the more recent texture failed to load.
+export function prepareXenoTrialsPoseV263(fighter, art, images, options) {
   const { groundedHeight, x, ground, spec, reducedMotion } = options;
   const attack = fighter.attack;
   if (fighter.y !== 0 || fighter.stun > 0 || reducedMotion
@@ -552,15 +565,18 @@ export function drawXenoTrialsPoseV209(ctx, fighter, art, images, options) {
   const scale = groundedHeight / (authored ? art.sourceHeight : 834) * (authored?.density ?? 1);
   const [left, top, right, bottom] = frame.bounds;
   const w = right - left, h = bottom - top;
-  ctx.save();
-  try {
-    ctx.translate(x, ground);
-    ctx.scale(attack.facing, 1);
-    ctx.drawImage(image, left, top, w, h, (left - frame.rootX) * scale,
-      (top - (frame.rootY ?? bottom)) * scale, w * scale, h * scale);
-  } finally { ctx.restore(); }
-  const animation = authored?.animation ?? 'three-painted-heavy-poses';
-  return { drawn: true, animation, poseV209: {
-    phase: frame.phase, path: frame.path, attackId: attack.id, attackAge: attack.age, ground, sourceRect: [left, top, w, h],
-  } };
+  const facing = attack.facing;
+  return ctx => {
+    ctx.save();
+    try {
+      ctx.translate(x, ground);
+      ctx.scale(facing, 1);
+      ctx.drawImage(image, left, top, w, h, (left - frame.rootX) * scale,
+        (top - (frame.rootY ?? bottom)) * scale, w * scale, h * scale);
+    } finally { ctx.restore(); }
+    const animation = authored?.animation ?? 'three-painted-heavy-poses';
+    return { drawn: true, animation, poseV209: {
+      phase: frame.phase, path: frame.path, attackId: attack.id, attackAge: attack.age, ground, sourceRect: [left, top, w, h],
+    } };
+  };
 }

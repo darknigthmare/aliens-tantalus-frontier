@@ -90,9 +90,9 @@ export async function verifyXenoTrialsArtifactV207(root) {
   const offlinePaths = new Set(context.checked.SHELL);
   const mainContext = vm.createContext({ self: { addEventListener() {}, location: { origin } }, URL });
   vm.runInContext(mainWorker + ';globalThis.checkedShell=SHELL;', mainContext);
-  const { XENO_TRIALS_PAINTED_FRAMES_V262, getXenoTrialsPaintedAssetsV262 } = await import('../src/xeno-trials-painted-atlas-v262.js');
+  const { XENO_TRIALS_PAINTED_FRAMES_V263, getXenoTrialsPaintedAssetsV263 } = await import('../src/xeno-trials-painted-atlas-v263.js');
   await verifyPaintedTrialsPrecacheV252({
-    base, frames: XENO_TRIALS_PAINTED_FRAMES_V262, assets: getXenoTrialsPaintedAssetsV262(),
+    base, frames: XENO_TRIALS_PAINTED_FRAMES_V263, assets: getXenoTrialsPaintedAssetsV263(),
     mainShell: new Set(mainContext.checkedShell), trialsShell: offlinePaths, fingerprints,
   });
   for (const atlas of Object.values(XENO_TRIALS_MENU_ATLASES_V222)) {

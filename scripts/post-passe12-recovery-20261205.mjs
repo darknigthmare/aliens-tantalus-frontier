@@ -1544,3 +1544,44 @@ recovery.push([XENO_TRIALS_V262_SUCCESSORS_20261214, {
   }
 }]);
 // END POST-PASSE-12 RECOVERY XENO_TRIALS_V262_SUCCESSORS_20261214
+// BEGIN POST-PASSE-12 RECOVERY XENO_TRIALS_V263_SUCCESSORS_20261215
+import { XENO_TRIALS_V263_SUCCESSORS_20261215 } from './audit-dlc-avp-2004-20261125.mjs';
+recovery.push([XENO_TRIALS_V263_SUCCESSORS_20261215, {
+  "package.json": {
+    "3b55f12545ca1c7e7d1624710da32077c5181e932c4506835b041828181bb5ca": [[0, 14385], "    \"test:trials\": \"node --test scripts/verify-xeno-trials-v145.mjs scripts/verify-xeno-trials-ai-v255.mjs scripts/verify-xeno-trials-character-routes-v255.mjs scripts/verify-xeno-trials-defense-read-training-v255.mjs scripts/verify-xeno-trials-horde-airflow-v255.mjs scripts/verify-xeno-trials-impact-fx-v255.mjs scripts/verify-xeno-trials-soundscape-v255.mjs scripts/verify-xeno-trials-ai-v256.mjs scripts/verify-xeno-trials-character-routes-v256.mjs scripts/verify-xeno-trials-evidence-v256.mjs scripts/verify-xeno-trials-footwork-v256.mjs scripts/verify-xeno-trials-horde-cadence-v256.mjs scripts/verify-xeno-trials-lab-pressure-v256.mjs scripts/verify-xeno-trials-score-v256.mjs scripts/verify-xeno-trials-accents-v257.mjs scripts/verify-xeno-trials-ai-v257.mjs scripts/verify-xeno-trials-character-routes-v257.mjs scripts/verify-xeno-trials-completion-v257.mjs scripts/verify-xeno-trials-echo-ui-v257.mjs scripts/verify-xeno-trials-horde-echo-v257.mjs scripts/verify-xeno-trials-impact-atlas-v257.mjs scripts/verify-xeno-trials-stage-echo-v257.mjs scripts/verify-xeno-trials-vitals-v257.mjs scripts/verify-xeno-trials-character-routes-v258.mjs scripts/verify-xeno-trials-completion-v258.mjs scripts/verify-xeno-trials-manifest-ui-v258.mjs scripts/verify-xeno-trials-character-routes-v259.mjs scripts/verify-xeno-trials-completion-v259.mjs scripts/verify-xeno-trials-relay-ui-v259.mjs scripts/verify-xeno-trials-completion-v260.mjs scripts/verify-xeno-trials-podium-v260.mjs scripts/verify-xeno-trials-tournament-cpu-v260.mjs scripts/verify-xeno-trials-tournament-v260.mjs scripts/verify-xeno-trials-completion-v261.mjs scripts/verify-xeno-trials-coop-ui-v261.mjs scripts/verify-xeno-trials-coop-v261.mjs scripts/verify-xeno-trials-encore-v261.mjs scripts/verify-xeno-trials-objectives-v261.mjs scripts/verify-xeno-trials-completion-v262.mjs scripts/verify-xeno-trials-review-v262.mjs scripts/verify-xeno-trials-signal-v262.mjs\",\n", [16501, 46128], [46348, 50633]]
+  },
+  "scripts/build-xeno-trials-v207.mjs": {
+    "6687a1f695a8f647d0b66b8f8b0a9dc0fb85b5532bcf962e0ddb8b7aac8fa689": ["import { getXenoTrialsPaintedAssetsV262 } from '../src/xeno-trials-painted-atlas-v262.js';\n", [91, 2086], "export const XENO_TRIALS_BUILD_REVISION = 262;\n", [2133, 5161], "  const paintedMediaV262 = getXenoTrialsPaintedAssetsV262().map(path => required(path.slice(1)));\n", [5259, 5352], "  const assets = new Set([...bootstrapArt, ...audioAssets, ...poseAssets, ...researchAssets, ...researchMedia, ...menuMedia, ...transitMedia, ...paintedMediaV262]);\n", [5517, 8237], "  const shellPaths = [manifestPath, audioManifest, ...modules, ...css, ...bootstrapArt, ...starterArt, ...poseAssets, ...researchMedia, ...researchMenuMedia, ...menuMedia, ...transitMedia, ...paintedMediaV262]\n", [8447, 13820]]
+  },
+  "scripts/verify-audit-v143.mjs": {
+    "7b26eda2e19d5cce26e284effcff773927ffb8578a30b10e4a97ee7c86be2d71": [[0, 20062], "  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-xeno-trials-v262');\n", [20242, 48615]]
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "e6c9b3243cd538e9ef57c2ad547a0076d672bb9d0df21395730b0cd8e1036b18": [[0, 72101], "  'assets/openai/xeno-trials-v262'\n", [72172, 72237], [74242, 98477], [98768, 155510]]
+  },
+  "scripts/verify-xeno-trials-artifact-v207.mjs": {
+    "994ea3bdf664c91c9592d9a6c4325111dba38b7e7aefe4d80e273cf85426cc81": [[0, 6397], "  const { XENO_TRIALS_PAINTED_FRAMES_V262, getXenoTrialsPaintedAssetsV262 } = await import('../src/xeno-trials-painted-atlas-v262.js');\n", [6533, 6575], "    base, frames: XENO_TRIALS_PAINTED_FRAMES_V262, assets: getXenoTrialsPaintedAssetsV262(),\n", [6668, 9306]]
+  },
+  "src/xeno-trials-poses-v209.js": {
+    "d6a237c672cf971fd90ed9baed76c4ecf0195be7f36ec983c5796f6c088566f3": [[0, 37622], [38048, 38125], [38442, 39789], "  ctx.save();\n  try {\n    ctx.translate(x, ground);\n    ctx.scale(attack.facing, 1);\n    ctx.drawImage(image, left, top, w, h, (left - frame.rootX) * scale,\n      (top - (frame.rootY ?? bottom)) * scale, w * scale, h * scale);\n  } finally { ctx.restore(); }\n  const animation = authored?.animation ?? 'three-painted-heavy-poses';\n  return { drawn: true, animation, poseV209: {\n    phase: frame.phase, path: frame.path, attackId: attack.id, attackAge: attack.age, ground, sourceRect: [left, top, w, h],\n  } };\n", [40368, 40370]]
+  },
+  "src/xeno-trials-replay-v232.js": {
+    "84d7f0258d6ac1194b1cbf578d6b65addb1af80260b040b9e1ad93402ad5e61e": [[87, 23498], "export function createXenoTrialsReplayPlayerV232(value) {\n", [23580, 23677], [23723, 23824], "  const reset = () => { match = createXenoTrialsMatchV96(replay.config); position = 0; runIndex = 0; runOffset = 0; checkIndex = 0; timeBudget = 0; issue = null; };\n", [24101, 25303], [25449, 25901], "    play() { if (issue || position === replay.operations) return false; timeBudget = 0; paused = false; return true; },\n", [26221, 28090], [29428, 34621]]
+  },
+  "src/xeno-trials-runtime-v96.js": {
+    "488df7de8d19ebf7a9c1852d98c77908ab6a890df0210dc73b0a7d240706da92": [[0, 411], "import { getXenoTrialsPaintedAssetsV262 as getXenoTrialsPaintedAssetsV240, getXenoTrialsPaintedEntriesV262 as getXenoTrialsPaintedEntriesV240, getXenoTrialsPaintedNativePoseV262 as getXenoTrialsPaintedNativePoseV240, getXenoTrialsPaintedEnvelopeV262 as getXenoTrialsPaintedEnvelopeV240, getXenoTrialsPaintedFighterEnvelopeV262 as getXenoTrialsPaintedFighterEnvelopeV240, drawXenoTrialsPaintedFrameV262 as drawXenoTrialsPaintedFrameV240 } from './xeno-trials-painted-atlas-v262.js';\n", [893, 3185], "import { createXenoTrialsReplayRecorderV232, createXenoTrialsReplayPlayerV232 } from './xeno-trials-replay-v232.js';\n", [3331, 10337], "import { drawXenoTrialsPoseV209, getXenoTrialsPoseAssetsV209 } from './xeno-trials-poses-v209.js';\n", [10439, 17740], "  const replayPlayerV232 = options.replayV232 ? createXenoTrialsReplayPlayerV232(options.replayV232) : null;\n", [17847, 65482], "    const newPose = !spritesBlocked && drawXenoTrialsPoseV209(context, fighter, art, images,\n", [65572, 65646], "    const ordinarySpritesBlocked = spritesBlocked || Boolean(newPose);\n", [65720, 68046], [68101, 140354], [141433, 142189]]
+  },
+  "src/xeno-trials-tournament-v233.js": {
+    "605b5a9559a93984509d6888803fd728ca6d9562cfb798bbc51bb5440781e0e0": [[0, 17101], "  const player = createXenoTrialsReplayPlayerV232(record);\n", [17206, 17833], "  return same({ ...result, version: 96 }, node.result) ? record : null;\n", [17975, 37596]]
+  },
+  "src/xeno-trials-ui-v96.js": {
+    "164cbcdf1903d264ba7988029ab5a7fac9042e2035176b40a6cfcacbaed9ba28": [[168, 6029], "import { XENO_TRIALS_REPLAY_RATES_V262, listXenoTrialsReplaysV232, appendXenoTrialsReplayV232, removeXenoTrialsReplayV232,\n", [6181, 49969], [50072, 50247], [51051, 53121], [53322, 79092], [79481, 128764], "    let record;\n", [128792, 128890], "        ownerId, signal: control.signal, replays: listXenoTrialsReplaysV232(storage)\n", [129035, 129652], "    return this.launch(record.config, event, null, undefined, undefined, record, null, null, null, null, { id, nodeId });\n", [129786, 131920], [136820, 184555], [184615, 187144], [188544, 199185], "    this.activeReplayV237 = replayV232 ? { record: replayV232, ownerId: this.getOwnerIdV233(), review } : null;\n", [199329, 236500], "      this.el('replay-step').disabled = Boolean(replay.issue || replay.ended || !snapshot.paused);\n", [236728, 271606]]
+  },
+  "sw.js": {
+    "f5a5f41ad859a249ae5399bc43a08f6564ccdf1c2eb1287b76ee9398ac1317bd": [[0, 91], "const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-xeno-trials-v262';\n", [256, 399], [2559, 82750]]
+  },
+  "xeno-trials-v96.css": {
+    "906438a2323198317a5059dfd45d0c99e43aed64dcad37c78d8a0de818be9814": [[0, 102397]]
+  }
+}]);
+// END POST-PASSE-12 RECOVERY XENO_TRIALS_V263_SUCCESSORS_20261215

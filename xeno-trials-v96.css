@@ -1066,3 +1066,22 @@
 .xt-replay-controls-v232 [data-xt=replay-caption]{color:#a7e4c4;letter-spacing:.1em;font:700 14px monospace;margin:0}
 .xt-replay-controls-v232 [data-xt=replay-takeover-status]:empty{display:none}
 .xt-replay-controls-v232 [data-xt=replay-position]{margin-inline:0}
+
+/* MIRE · Analyse de combat */
+.xt-highlights-v263,.xt-strikes-v263{min-width:0;border:1px solid #496764;background:#0d1e20;color:#d7e6df;text-align:left;padding:10px;letter-spacing:normal}
+.xt-highlights-v263 label,.xt-highlights-v263 select{display:block;font:14px/1.4 ui-monospace,monospace}
+.xt-highlights-v263 label span{color:#a7e4c4}
+.xt-highlights-v263 select{box-sizing:border-box;width:100%;min-width:0;max-width:100%;border:1px solid #659b91;background:#091618;color:#ffdc95;padding:7px 4px;margin:6px 0}
+.xt-highlights-v263 [data-xt=replay-chapters]>div,.xt-highlights-v263 [data-xt=replay-job]:not([hidden]){display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.xt-highlights-v263 output:not(:empty){display:block;color:#ffdc95;font:14px/1.4 ui-monospace,monospace;margin-bottom:6px}
+.xt-highlights-v263 button{flex:1 1 130px}
+.xt-highlights-v263 [data-xt=replay-job]:not([hidden]){margin-top:8px;font:13px/1.4 monospace}
+.xt-strikes-v263 summary{cursor:pointer;font:700 15px/1.4 ui-monospace,monospace;padding:7px;color:#a7e4c4}
+.xt-strikes-v263 table{width:100%;border-collapse:collapse;font:clamp(11px,2.7vw,14px)/1.6 ui-monospace,monospace;text-align:right}
+.xt-strikes-v263 caption{color:#ffdc95;font-weight:700;text-align:left;margin-top:8px}
+.xt-strikes-v263 :is(td,th){border-bottom:1px solid #36504e;padding:4px 2px}
+.xt-strikes-v263 tr>:first-child{text-align:left}
+.xt-strikes-v263 tbody td:nth-child(3){background:#163830;color:#c9ffdc;font-weight:bold}
+.xt-strikes-v263 p{margin:6px 0;font-size:14px;line-height:1.4}
+.xt-replay-controls-v232{grid-template-columns:minmax(0,1fr);min-width:0}
+@media(max-width:500px){.xt-strikes-v263,.xt-highlights-v263{padding:6px}.xt-review-controls-v262 button{flex:1 1 110px}.xt-highlights-v263 select{font-size:12px}}

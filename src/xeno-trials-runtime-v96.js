@@ -2,7 +2,7 @@ import { readXenoTrialsStageEchoV257, drawXenoTrialsStageEchoV257 } from './xeno
 import { warmXenoTrialsImpactAtlasV257 } from './xeno-trials-impact-atlas-v257.js';
 import { getXenoTrialsFootworkViewV256, drawXenoTrialsFootworkV256, drawXenoTrialsAirShadowV256 } from './xeno-trials-footwork-fx-v256.js';
 import { drawXenoTrialsImpactFxV255 } from './xeno-trials-impact-fx-v255.js';
-import { getXenoTrialsPaintedAssetsV262 as getXenoTrialsPaintedAssetsV240, getXenoTrialsPaintedEntriesV262 as getXenoTrialsPaintedEntriesV240, getXenoTrialsPaintedNativePoseV262 as getXenoTrialsPaintedNativePoseV240, getXenoTrialsPaintedEnvelopeV262 as getXenoTrialsPaintedEnvelopeV240, getXenoTrialsPaintedFighterEnvelopeV262 as getXenoTrialsPaintedFighterEnvelopeV240, drawXenoTrialsPaintedFrameV262 as drawXenoTrialsPaintedFrameV240 } from './xeno-trials-painted-atlas-v262.js';
+import { getXenoTrialsPaintedAssetsV263 as getXenoTrialsPaintedAssetsV240, getXenoTrialsPaintedEntriesV263 as getXenoTrialsPaintedEntriesV240, getXenoTrialsPaintedNativePoseV263 as getXenoTrialsPaintedNativePoseV240, getXenoTrialsPaintedEnvelopeV263 as getXenoTrialsPaintedEnvelopeV240, getXenoTrialsPaintedFighterEnvelopeV263 as getXenoTrialsPaintedFighterEnvelopeV240, drawXenoTrialsPaintedFrameV263 as drawXenoTrialsPaintedFrameV240 } from './xeno-trials-painted-atlas-v263.js';
 import { getXenoTrialsCurrentStageV239, getXenoTrialsStageLinksViewV239, XENO_TRIALS_STAGE_LINKS_V239 } from './xeno-trials-stage-links-v239.js';
 import { XENO_TRIALS_TRANSIT_ART_V239, drawXenoTrialsTransitArtV239 } from './xeno-trials-transit-art-v239.js';
 import { createXenoTrialsInputBufferV239 } from './xeno-trials-input-buffer-v239.js';
@@ -26,7 +26,7 @@ import { drawXenoTrialsClashV233, getXenoTrialsTouchZonesV233 } from './xeno-tri
 import { createXenoTrialsLocalInputV232 } from './xeno-trials-local-input-v232.js';
 import { getXenoTrialsTagViewV232 } from './xeno-trials-tag-v232.js';
 import { getXenoTrialsAssistViewV232, getXenoTrialsAssistActorsV232 } from './xeno-trials-assists-v232.js';
-import { createXenoTrialsReplayRecorderV232, createXenoTrialsReplayPlayerV232 } from './xeno-trials-replay-v232.js';
+import { createXenoTrialsReplayRecorderV232, createXenoTrialsReplayPlayerV232, prepareXenoTrialsReviewV263 } from './xeno-trials-replay-v232.js';
 import { createXenoTrialsPracticeV207 } from './xeno-trials-practice-v207.js';
 import { canXenoTrialsGuardRetreatV213, getXenoTrialsEvadeSpecV213, getXenoTrialsLowScaleV207,
   getXenoTrialsStrikeBandV207, XENO_TRIALS_LOW_RETREAT_V213 } from './xeno-trials-moveset-v207.js';
@@ -92,7 +92,7 @@ import { createXenoTrialsStageEventsV211, drawXenoTrialsStageEventsV211 } from '
 import { createXenoTrialsSwarmMotionV180, drawXenoTrialsSwarmSpriteV180 } from './xeno-trials-swarm-sprites-v180.js';
 import { createXenoTrialsGamepadV186 } from './xeno-trials-gamepad-v186.js';
 import { getXenoTrialsParryViewV208 } from './xeno-trials-defense-v208.js';
-import { drawXenoTrialsPoseV209, getXenoTrialsPoseAssetsV209 } from './xeno-trials-poses-v209.js';
+import { prepareXenoTrialsPoseV263, getXenoTrialsPoseAssetsV209 } from './xeno-trials-poses-v209.js';
 import { getXenoTrialsResearchPoseV210 } from './xeno-trials-research-v210.js';
 import { getXenoTrialsAlternateSignatureV208 } from './xeno-trials-signature-kit-v208.js';
 import { XENO_TRIALS_RIPOSTE_KIND_V208, getXenoTrialsRiposteV208, getXenoTrialsRiposteReadinessV208 } from './xeno-trials-ripostes-v208.js';
@@ -177,7 +177,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     !== JSON.stringify(createXenoTrialsMatchV96(options.config).config))) throw new Error('Liaison coopérative non vérifiable.');
   const restored = takeoverV237?.match || coopRestoredV236?.match || duelCheckpoint?.snapshot || (hordeCheckpoint && restoreXenoTrialsHordeMatchV180(hordeCheckpoint.snapshot));
   if (hordeCheckpoint && !restored) throw new Error('Point de reprise invalide.');
-  const replayPlayerV232 = options.replayV232 ? createXenoTrialsReplayPlayerV232(options.replayV232) : null;
+  let replayPlayerV232 = options.replayV232 ? createXenoTrialsReplayPlayerV232(options.replayV232) : null;
   if (options.replayV232 && !replayPlayerV232) throw new Error('Archive MIRE incompatible.');
   let replaySceneDirtyV232 = false;
   const match = replayPlayerV232?.getState() || restored || createXenoTrialsMatchV96({ ...options.config, introSeconds: 0, holdRoundTransition: true });
@@ -802,9 +802,9 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     const spritesBlocked = Boolean(atlasDrawn || exitView || sequenceCue || pilotPose || presentationPose || captureViewV163
       || presentationState.blocksSimulation || authoredCue && authoredCue.clip !== 'recovery');
     const spec = fighter.attack && getXenoTrialsAttackV147(definition, fighter.attack.kind, XENO_TRIALS_ATTACKS_V96[fighter.attack.kind]);
-    const newPose = !spritesBlocked && drawXenoTrialsPoseV209(context, fighter, art, images,
+    const drawLegacy = !spritesBlocked && prepareXenoTrialsPoseV263(fighter, art, images,
       { x: drawX, ground, groundedHeight: height, spec, reducedMotion });
-    const ordinarySpritesBlocked = spritesBlocked || Boolean(newPose);
+    const ordinarySpritesBlocked = spritesBlocked || Boolean(drawLegacy);
     const reactionBlocked = ordinarySpritesBlocked || Boolean(authoredCue);
     const paintedBreakV240 = fighter.guardBrokenV147 && fighter.stun > 0
       && getXenoTrialsPaintedNativePoseV240(fighter, art, { cue: { state: 'guard-break' }, phase: match.phase, reducedMotion });
@@ -834,6 +834,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
       context.restore(); if (lowPose) context.restore();
       rigDrawsV154.set(drawKey, paintedDrawV240); return;
     }
+    const newPose = drawLegacy && drawLegacy(context);
     const spriteOptions = { tick: match.tick, cue: reactionCue, moving: moving || defensiveWalk, guardedRetreat,
       reverseStep: defensiveWalk, distance: swarmView?.distance || 0,
       timeSeconds, spec, metrics: { width, height, pivotX, bottom, sourceFacing },
@@ -1869,6 +1870,26 @@ export function createXenoTrialsRuntimeV96(options = {}) {
       const cursor = replayPlayerV232?.getView();
       if (stopped || !loaded || !cursor?.paused || cursor.ended || cursor.issue || !replayPlayerV232.step()) return false;
       refreshReplayMatchV232(); previousTime = null; frameDelta = 0;
+      render(); notify(true); return true;
+    },
+    async cueReplayV263(position, end, job = {}) {
+      const source = replayPlayerV232, current = source?.getView();
+      if (stopped || !loaded || !current?.paused || current.issue || !Number.isInteger(position)) return false;
+      const next = await prepareXenoTrialsReviewV263(options.replayV232, { ...job, position });
+      if (stopped || !next || job.signal?.aborted || source !== replayPlayerV232
+        || next.getView().id !== current.id || !source.getView().paused
+        || source.getView().position !== current.position) return false;
+      next.setRate(source.getRate());
+      if (end != null && (!windowAvailable() || !next.play(end))) return false;
+      replayPlayerV232 = next;
+      if (raf !== null) cancelFrame(raf);
+      raf = null; previousTime = null; frameDelta = 0;
+      refreshReplayMatchV232(); camera.reset(); reactions.clear(); rigDrawsV154.clear();
+      if (end != null) {
+        running = true;
+        canvas.focus?.({ preventScroll: true });
+        raf = requestFrame(frame);
+      }
       render(); notify(true); return true;
     },
     seekReplayV232(position) {
