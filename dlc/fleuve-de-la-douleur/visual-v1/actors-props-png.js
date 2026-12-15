@@ -122,6 +122,7 @@
     return 'HAB ' + (seed % 50 + 1);
   }
   const propCaptions = Object.freeze({
+    'weapon-rack': ['DOTATION / 6', 0, -146, 9, '#d2d8b6'],
     'natal-unit': ['UNITÉ OBSTÉTRICALE', 0, -123, 9, '#d4dfc8'],
     'fire-cabinet': ['FIRE', 0, -112, 8, '#c0cbaa'],
     locker: ['STOCK', 0, -98, 9, '#c3c4a2'],

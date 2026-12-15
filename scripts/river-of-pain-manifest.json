@@ -1296,7 +1296,7 @@
   "unrecovered": [
     "Version 0.10 locale mentionnée dans le suivi ; aucun fichier source ni paquet sauvegardé retrouvé."
   ],
-  "visualManifestSha256": "6e87a9528fc54ffa3ab326ad570d0808839b015dae9e734cf084766505a6452b",
+  "visualManifestSha256": "d18e13b98b14cbff73aca9a8bfdc34c6acd97b4ff3280d29dbbb10f833726e90",
   "visualAssets": [
     {
       "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-idle-right.png",
@@ -2057,6 +2057,18 @@
     {
       "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-run4-right.png",
       "sha256": "12522c287a899fe476fecc84fb9951f4a12402ba5555e99cdd20d18f2df3ac55"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-briefing-case.png",
+      "sha256": "43514e32524cc380b15b1d2020b2cc38adc5b0d44cc469592dc4dc000f275071"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-briefing-shelf.png",
+      "sha256": "28fc411ec020f74183178fd9bc6a56c4e738fb8648bef47c61705b9e364f0bc2"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-storage-cabinet.png",
+      "sha256": "55998982e5282713be96404c7a37654e83ffb4636e2ea80acd469913b71901c8"
     }
   ],
   "visualPlanes": [

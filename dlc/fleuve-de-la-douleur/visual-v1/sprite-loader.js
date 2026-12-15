@@ -95,7 +95,10 @@
     seat: [-64, 61, -69, 0],
     planter: [-110, 115, -84.30515485383202, 19],
     sign: [-85, 85, -170, -130],
-    panel: [-40, 50, -78, 0]
+    panel: [-40, 50, -78, 0],
+    'rifle-case': [-53, 53, -139, -78],
+    'rifle-rack': [-58, 58, -134, -11],
+    'weapon-rack': [-65, 65, -139, 0]
   };
   const propLayouts = Object.freeze(Object.fromEntries(Object.entries(propEnvelopeRows)
     .map(([kind, [left, right, top, bottom]]) => [kind, Object.freeze({
@@ -103,8 +106,9 @@
       centerX: (left + right) / 2, mountHeight: -bottom
     })])));
   // Presentation only, in model units. A few crowded wall fixtures need
-  // separate mounting points. Keys are exact room placement ids. Floor props
-  // only move sideways; only printed labels follow their painted housing.
+  // separate mounting points. Keys are exact room placement ids. The sole
+  // downward correction returns the briefing case to its declared floor
+  // mount. The native fallback draws it at the height of a wall panel.
   const decorativeMounts = Object.freeze({
     'pad-detail-3': Object.freeze([-120, 0]),
     'concourse-set-3': Object.freeze([-24, 0]),
@@ -112,6 +116,8 @@
     'ops-set-2': Object.freeze([56, 0]),
     'ops-set-4': Object.freeze([-24, -128]),
     'ops-detail-1': Object.freeze([0, -64]),
+    'briefing-set-1': Object.freeze([-68, 0]),
+    'briefing-detail-1': Object.freeze([150, 78]),
     'briefing-detail-2': Object.freeze([0, -64]),
     'briefing-detail-3': Object.freeze([-40, 0]),
     'hab-detail-2': Object.freeze([-112, 0]),

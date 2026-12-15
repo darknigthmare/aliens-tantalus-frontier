@@ -154,6 +154,7 @@ export function completion() {
 // These play checks overlap with the fixed indicators and have their own
 // denominators. Older reports deliberately leave out the entire block.
 export function playChecks(report) {
+  if (report.propCoverage) return [report.propCoverage, report.placementCoverage, report.scrubCoverage];
   if (report.propVisualCoverage) return [report.propVisualCoverage, report.propReferenceCoverage, report.cadenceCoverage];
   if (report.effectsCoverage && report.humanCoverage) return [report.humanCoverage, report.effectsCoverage, report.hudCoverage].filter(Boolean);
   return [report.campaignWalkCoverage, report.portraitCoverage, report.audioCoverage].filter(Boolean);
@@ -168,11 +169,25 @@ export function dashboard(report) {
   const domains=[...new Set(rows.map(r=>r.domain))];
   const checks = playChecks(report);
   const review = checks.length ? `<section class="review" aria-labelledby="review-title">
-  <h2 id="review-title">${report.propVisualCoverage ? 'Détail des accessoires et des effets' : 'Contrôles en jeu'}</h2>
+  <h2 id="review-title">${report.propCoverage ? 'Décors du Fleuve et comparateur de tenues' : report.propVisualCoverage ? 'Détail des accessoires et des effets' : 'Contrôles en jeu'}</h2>
   <div>${checks.map(r=>`<details><summary><span class="small">${esc(r.domain)}</span>
     <b>${esc(r.label)}</b><span class="now">${r.before} → ${r.after} / ${r.total}</span>
     <span class="rate">${pct(r.percent)}</span></summary>
     <p>${esc(r.scope)}</p><p><code>${esc(r.source)}</code></p></details>`).join('')}</div></section>` : '';
+  // The historical reports have no series and retain their original markup.
+  const historyStyle = report.historySeries ? `
+.trend{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:18px 20px;padding:0;list-style:none}
+.trend li{display:grid;background:#f1f5f3;color:#375955;padding:8px 3px;text-align:center;font-size:13px}
+.trend b{font-size:16px}.trend .last{background:#124843;color:white}.trend small{font-size:12px}
+@media(max-width:650px){.trend{grid-template-columns:repeat(4,1fr);margin:14px;gap:3px}.trend b{font-size:14px}}` : '';
+  function trend(row) {
+    if (!report.historySeries) return '';
+    const i = rows.indexOf(row);
+    return `<ol class="trend" aria-label="Évolution de ${esc(row.label)}">${report.historySeries.map(({current,counts},index)=>{
+      const n = counts[i];
+      return `<li${index===report.historySeries.length-1?' class="last"':''}><small>${esc(current)}</small><b>${esc(n)}/${esc(row.total)}</b><span>${pct(rate(n,row.total))}</span></li>`;
+    }).join('')}</ol>`;
+  }
   const finishedFilter = checks.length && !report.summary.progressed;
   const showAllFilters = checks.length && report.summary.progressed;
   const filters = showAllFilters ? "['open','plus','done']" : "['open','plus']";
@@ -259,7 +274,7 @@ dd{text-align:right}dt,dd{border-top:1px solid #e6ebe8;padding:6px 0;margin:0}
 summary:after{grid-column:3;grid-row:1}.name{grid-column:1/3}.filters{gap:7px}.filters select,.filters input{flex:1 1 100%}
 #archive summary{padding:14px;gap:6px}.now{font-size:17px}.count{font-size:16px}details>p{margin:0 14px 12px}}
 @media print{.filters{display:none}section{break-inside:auto}details{break-inside:avoid}header{background:white;color:#142e32}header p,header .small{color:#142e32}}
-${styling}${reviewStyle}</style></head><body>
+${styling}${reviewStyle}${historyStyle}</style></head><body>
 <header><div class="box"><div class="small">Tantalus Frontier　 /　 ${esc(report.previous)} → ${esc(report.current)}</div>
 <h1>Avancement des bibles</h1>
 <p>Le trait orange indique le niveau précédent. La barre verte indique le niveau actuel. Ouvrez une ligne pour lire son périmètre et retrouver sa source.</p>
@@ -276,7 +291,7 @@ ${styling}${reviewStyle}</style></head><body>
   <span class="now">${pct(r.percent)}<span class="bar"><i style="width:${r.percent}%"></i><u style="left:${r.beforePercent}%"></u></span></span>
   <span class="remain">${r.remaining}<small>restant${r.remaining>1?'s':''}</small></span></summary>
   <p>${esc(r.scope)}</p><p>${pct(r.beforePercent)} → ${pct(r.percent)} · ${r.open} ouvert${r.open>1?'s':''} · ${r.partial} partiel${r.partial>1?'s':''}</p>
-  <p><code>${esc(r.source)}</code></p></details>`).join('')}</section>`).join('')}</div>
+  ${trend(r)}<p><code>${esc(r.source)}</code></p></details>`).join('')}</section>`).join('')}</div>
 <div id="archive"><h2>Registres Excel d’origine</h2><p>${report.history.records} fiches historiques. Les statuts recopiés peuvent précéder les correctifs du jeu.</p>
 ${summaries.join('')}</div><footer>${esc(report.fidelity)}</footer></main>
 <script>

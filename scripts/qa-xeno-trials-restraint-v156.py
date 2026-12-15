@@ -53,21 +53,51 @@ with sync_playwright() as pw:
   for index,t in enumerate([] if args.fixtures_only else targets):
    ready=page.evaluate('''async id=>{
     const {createXenoTrialsRuntimeV96}=await import('/src/xeno-trials-runtime-v96.js');window.nativeReceipts={};
-    window.rigRuntime=createXenoTrialsRuntimeV96({canvas:document.querySelector('#arena'),loadImage:async path=>{if(path.includes('/trials-v163/'))throw Error('Declared legacy fallback: V163 atlas deliberately unavailable');const image=new Image();image.src=path;await image.decode();return image;},config:{playerId:id,opponentId:'prowler',difficulty:'hard',roundSeconds:120,seed:153},onState:s=>{
-     const v=s.rigViewsV154.find(r=>r.side==='player');
-     if(v?.restraintPoseV156&&['restraint','struggle','release'].includes(v.clip)&&!nativeReceipts[v.clip])nativeReceipts[v.clip]={state:s,png:document.querySelector('#arena').toDataURL('image/png')};
-    }});document.querySelector('#stop').onclick=()=>rigRuntime.stop();return await rigRuntime.start();
+    window.rigRuntime=createXenoTrialsRuntimeV96({canvas:document.querySelector('#arena'),loadImage:async path=>{if(path.includes('/trials-v163/'))throw Error('Declared legacy fallback: V163 atlas deliberately unavailable');const image=new Image();image.src=path;await image.decode();return image;},config:{playerId:id,opponentId:'prowler',difficulty:'hard',roundSeconds:120,seed:153}});
+    // The HUD callback is throttled. Read every native frame to retain
+    // short poses even when the runner misses a notification.
+    let raf;
+    function observe(){
+     const s=rigRuntime.getState(),v=s.rigViewsV154.find(r=>r.side==='player');
+     if(!s.paused&&v?.restraintPoseV156){
+      const hold=s.grappleV153;
+      const record=()=>({state:s,png:document.querySelector('#arena').toDataURL('image/png')});
+      if(v.clip==='restraint'&&hold&&s.tick-hold.bornTick>=36&&v.restraintPoseV156.gain===1&&!nativeReceipts.hold){
+       nativeReceipts.hold=record();
+       rigRuntime.pause();
+      }
+      if(v.clip==='struggle'&&hold&&hold.id===nativeReceipts.hold?.state.grappleV153.id&&!nativeReceipts.struggle)
+       nativeReceipts.struggle=record();
+      if(v.clip==='release'&&!nativeReceipts.release&&!hold&&s.fighters[0].stats.grappleEscapesV153===1&&s.events.some(e=>
+       e.type==='grapple-end-v153'&&e.grappleId===nativeReceipts.hold?.state.grappleV153.id&&e.reason==='escaped'&&e.side==='player'))
+       nativeReceipts.release=record();
+     }
+     if(!nativeReceipts.release&&!s.result)raf=requestAnimationFrame(observe);
+    }
+    document.querySelector('#stop').onclick=()=>{cancelAnimationFrame(raf);rigRuntime.stop();};
+    const ready=await rigRuntime.start();
+    if(ready)raf=requestAnimationFrame(observe);
+    return ready;
    }''',t['id'])
    check(t['id']+': unmodified native controller starts',ready)
    page.wait_for_function('()=>!rigRuntime.getState().presentation.blocksSimulation',polling='raf');page.locator('#arena').focus()
-   page.wait_for_function("()=>{const s=rigRuntime.getState();return s.grappleV153 && s.tick-s.grappleV153.bornTick>=36 && s.rigViewsV154.some(r=>r.side==='player'&&r.restraintPoseV156?.gain===1)}",timeout=60000,polling='raf')
-   frame=page.evaluate("()=>({state:rigRuntime.getState(),png:document.querySelector('#arena').toDataURL('image/png')})");capture(t['id']+'-native-hold.png',frame,'Actual native CPU grapple; match HP/position/timers unchanged by QA')
+   frame=page.wait_for_function('()=>nativeReceipts.hold',timeout=60000,polling='raf').json_value()
+   capture(t['id']+'-native-hold.png',frame,'Actual native CPU grapple, public pause after the rendered frame')
+   assert frame['state']['tick']-frame['state']['grappleV153']['bornTick']>=36
    view=next(r for r in frame['state']['rigViewsV154'] if r['side']=='player');check(t['id']+': naturally obtained restraint reaches the reviewed supported lowering',view['restraintPoseV156']['sourceLowering']==t['lowering'] and view['restraintPoseV156']['fullFloorPin'] is False)
-   page.keyboard.press('KeyP');frozen=page.evaluate('()=>rigRuntime.getState()');page.wait_for_timeout(200)
-   check(t['id']+': pause freezes joints, match and contacts',page.evaluate('()=>rigRuntime.getState()')==frozen)
+   frozen=page.evaluate('()=>rigRuntime.getState()');page.wait_for_timeout(200)
+   check(t['id']+': pause freezes joints, match and contacts',frozen['paused'] and frozen['tick']==frame['state']['tick'] and page.evaluate('()=>rigRuntime.getState()')==frozen)
    if index==0:
-    page.emulate_media(reduced_motion='reduce');page.keyboard.press('KeyP');page.wait_for_function("()=>rigRuntime.getState().grappleV153&&!rigRuntime.getState().rigViewsV154.some(v=>v.restraintPoseV156)",polling='raf')
-    page.keyboard.press('KeyP');reduced=page.evaluate("()=>({state:rigRuntime.getState(),png:document.querySelector('#arena').toDataURL('image/png')})");capture('native-reduced-motion.png',reduced,'Actual paused hold after reduced-motion preference: source-pose fallback')
+    page.emulate_media(reduced_motion='reduce')
+    reduced=page.evaluate('''()=>{
+     const before=rigRuntime.getState();
+     if(!before.paused||!matchMedia('(prefers-reduced-motion: reduce)').matches
+       ||!rigRuntime.resume()||!rigRuntime.pause())throw Error('Native reduced-motion redraw failed');
+     const state=rigRuntime.getState();
+     if(!state.paused||state.tick!==before.tick||state.grappleV153?.id!==before.grappleV153.id)
+       throw Error('Hold changed during reduced-motion redraw');
+     return {state,png:document.querySelector('#arena').toDataURL('image/png')};
+    }''');capture('native-reduced-motion.png',reduced,'Actual paused hold after reduced-motion preference: source-pose fallback')
     check('Reduced motion removes the procedural lowering without releasing or altering the hold',bool(reduced['state'].get('grappleV153')) and not any(r.get('restraintPoseV156') for r in reduced['state']['rigViewsV154']))
     page.emulate_media(reduced_motion='no-preference')
    page.keyboard.press('KeyP');page.keyboard.down('KeyS')

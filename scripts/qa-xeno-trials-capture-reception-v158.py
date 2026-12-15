@@ -22,7 +22,7 @@ report = {'status': 'running', 'checks': [], 'captures': [], 'pageErrors': [], '
                      'No full prone body, floor pin, new painted frame, or substitute identity.',
                      'Isolated controller host bypasses menus/unlocks/rewards; not human gameplay QA.',
                      'V163 atlas decode is deliberately rejected locally: this is the supported historical fallback, not the new full pin validation.',
-                     'The public pause API freezes the first real reception receipt; no scheduler or engine field is rewritten.']}
+                     'The public pause API freezes the first real reception and the settled hold; no scheduler or engine field is rewritten.']}
 def check(label, ok, evidence=None):
     assert ok, label
     report['checks'].append({'label': label, 'evidence': evidence})
@@ -99,11 +99,24 @@ with sync_playwright() as pw:
                 capture(t['fighterId'] + '-comparison-' + str(facing) + '.png', fixture, 'Explicit render fixture: same native image, camera and source hashes; four base-V156/reception-V158 comparisons. Not a claimed gameplay contact.')
         for index, t in enumerate([] if a.fixtures_only else targets):
             started = page.evaluate('''async id=>{
-              const {createXenoTrialsRuntimeV96}=await import('/src/xeno-trials-runtime-v96.js');window.receipts={};window.results=[];window.frozeFirst=false;
-              window.r=createXenoTrialsRuntimeV96({canvas:document.querySelector('#arena'),loadImage:async path=>{if(path.includes('/trials-v163/'))throw Error('Declared legacy fallback: V163 atlas deliberately unavailable');const image=new Image();image.src=path;await image.decode();return image;},config:{playerId:id,opponentId:'prowler',seed:1,difficulty:'hard',roundSeconds:120},onState:s=>{
-                const v=s.rigViewsV154.find(v=>v.side==='player');
-                if(v?.captureReceptionV158&&!receipts.reception){receipts.reception=frame();if(!frozeFirst){frozeFirst=true;r.pause();}}
+              const {createXenoTrialsRuntimeV96}=await import('/src/xeno-trials-runtime-v96.js');window.receipts={};window.results=[];
+              window.r=createXenoTrialsRuntimeV96({canvas:document.querySelector('#arena'),loadImage:async path=>{if(path.includes('/trials-v163/'))throw Error('Declared legacy fallback: V163 atlas deliberately unavailable');const image=new Image();image.src=path;await image.decode();return image;},config:{playerId:id,opponentId:'prowler',seed:1,difficulty:'hard',roundSeconds:120},onResult:result=>results.push(structuredClone(result))});
+              // onState is a throttled HUD notification. Observe each presented
+              // canvas directly during the 0.36 s reception, including renders
+              // between notifications. No frame or simulation clock is replaced.
+              let raf;
+              function observe(){
+                const s=r.getState(),v=s.rigViewsV154.find(v=>v.side==='player');
+                if(!s.paused&&s.grappleV153&&v?.captureReceptionV158&&!receipts.reception){
+                  receipts.reception=frame();
+                  r.pause();
+                }
                 const observedHold=receipts.reception?.state.grappleV153;
+                if(!s.paused&&observedHold&&s.grappleV153?.id===observedHold.id
+                  &&s.tick-observedHold.bornTick>=48&&!receipts.settled){
+                  receipts.settled=frame();
+                  r.pause();
+                }
                 const releaseEnd=[...(s.events||[])].reverse().find(e=>e.type==='grapple-end-v153'&&[e.side,e.attacker].includes('player'));
                 if(v?.clip==='release'&&!receipts.release&&observedHold?.target==='player'
                   &&Number.isSafeInteger(observedHold.id)&&Number.isSafeInteger(observedHold.bornTick)
@@ -112,8 +125,12 @@ with sync_playwright() as pw:
                   &&s.fighters[0].side==='player'&&s.fighters[0].id===id&&s.fighters[0].stats.grappleEscapesV153===1&&!s.grappleV153){
                   receipts.release={...frame(),guardEscapeV153:{holdId:observedHold.id,bornTick:observedHold.bornTick,fighterId:id,event:{...releaseEnd}}};
                 }
-              },onResult:result=>results.push(structuredClone(result))});
-              document.querySelector('#stop').onclick=()=>r.stop();return await r.start();
+                if(!receipts.release&&!s.result)raf=requestAnimationFrame(observe);
+              }
+              document.querySelector('#stop').onclick=()=>{cancelAnimationFrame(raf);r.stop();};
+              const ready=await r.start();
+              if(ready)raf=requestAnimationFrame(observe);
+              return ready;
             }''', t['fighterId'])
             check(t['fighterId'] + ': real CPU controller starts with ordinary health and source images', started)
             first = page.wait_for_function('()=>receipts.reception', polling='raf', timeout=60000).json_value()
@@ -140,10 +157,13 @@ with sync_playwright() as pw:
                 page.emulate_media(reduced_motion='no-preference')
             page.locator('#arena').focus()
             page.keyboard.press('KeyP')
-            page.wait_for_function('()=>{const s=r.getState();return s.grappleV153&&s.tick-s.grappleV153.bornTick>=48}', polling='raf')
-            settled = page.evaluate('()=>frame()')
+            settled = page.wait_for_function('()=>receipts.settled', polling='raf').json_value()
+            assert page.evaluate('()=>r.getState().paused')
+            assert settled['state']['grappleV153']['id'] == state['grappleV153']['id']
+            assert settled['state']['tick'] - state['grappleV153']['bornTick'] >= 48
             check(t['fighterId'] + ': finite reception joins the existing supported hold without a lingering clip', not any(v.get('captureReceptionV158') for v in settled['state']['rigViewsV154']) and any(v.get('restraintPoseV156') for v in settled['state']['rigViewsV154']))
             capture(t['fighterId'] + '-native-settled-hold.png', settled, 'Native contact beyond the finite reception; unchanged V156 hold.')
+            page.keyboard.press('KeyP')
             page.keyboard.down('KeyS')
             page.wait_for_function('()=>Boolean(receipts.release)&&r.getState().fighters[0].stats.grappleEscapesV153===1', polling='raf')
             page.keyboard.up('KeyS')

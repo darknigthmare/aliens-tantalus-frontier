@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "river-of-pain-detailed-bible",
-  "revision": "2026-12-14.18",
+  "revision": "2026-12-15.25",
   "title": "Fleuve de la Douleur — bible de production détaillée",
   "baseline": {
     "branch": "codex/river-of-pain-props-v2",
@@ -10,7 +10,7 @@
     "rebuildMode": "local_png_bytes_verified",
     "currentSourceHashes": {
       "model": "e03175aa1db2a83aa10fbb4e3574f84a13815c3b6a9d2498aa6e5566e9b8fde8",
-      "manifest": "6e87a9528fc54ffa3ab326ad570d0808839b015dae9e734cf084766505a6452b",
+      "manifest": "d18e13b98b14cbff73aca9a8bfdc34c6acd97b4ff3280d29dbbb10f833726e90",
       "notes": "11ec53b29cf8bdec71af9758a0f8ca64e88f6c00fcd8cd02872c02c9f692c2ca",
       "production": "840dc8b081b0c703d27bba49894ad9a7efe4916eafc21e34fb973038464fa9f0"
     }
@@ -94,7 +94,7 @@
     "portraitSubjects": 14,
     "costumeStudies": 14,
     "reusedStudies": 3,
-    "decorativeAdjustments": 50,
+    "decorativeAdjustments": 52,
     "roomsWithDecorativeAdjustments": 32,
     "records": 279,
     "paintedRooms": 47,
@@ -108,17 +108,17 @@
       "terrains": 31,
       "planetes": 2
     },
-    "pngFiles": 190,
-    "recordsWithPng": 139,
-    "recordsWithoutPng": 140,
+    "pngFiles": 193,
+    "recordsWithPng": 142,
+    "recordsWithoutPng": 137,
     "productionPngFiles": 97,
     "recordsWithProductionPng": 129,
     "recordsWithPrimaryProductionPng": 129,
     "recordsWithProductionContextOnly": 0,
-    "recordsWithAnyPng": 268,
-    "recordsWithoutAnyPng": 11,
-    "recordsWithDedicatedPng": 268,
-    "recordsWithoutDedicatedPng": 11,
+    "recordsWithAnyPng": 271,
+    "recordsWithoutAnyPng": 8,
+    "recordsWithDedicatedPng": 271,
+    "recordsWithoutDedicatedPng": 8,
     "imageCoverageByCategory": {
       "personnages": {
         "runtime": 28,
@@ -142,11 +142,11 @@
         "withoutDedicated": 8
       },
       "props": {
-        "runtime": 92,
+        "runtime": 95,
         "production": 17,
         "productionSubject": 17,
-        "withoutAny": 3,
-        "withoutDedicated": 3
+        "withoutAny": 0,
+        "withoutDedicated": 0
       },
       "vehicules": {
         "runtime": 1,
@@ -35024,13 +35024,22 @@
         "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js"
       ],
       "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
-      "appearance": "Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.",
-      "gameplay": "Décor sans collision pour ses instances de base. ",
+      "appearance": "Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Coffret de transport fermé à coins sombres et poignée ocre. Le dessin reprend la palette industrielle du projet. La forme et les couleurs sont interprétées.",
+      "gameplay": "Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.",
       "locations": [
         "briefing"
       ],
       "dimensions": {
-        "nativeEnvelope": null,
+        "nativeEnvelope": {
+          "left": -53,
+          "right": 53,
+          "top": -139,
+          "bottom": -78,
+          "width": 106,
+          "height": 61,
+          "centerX": 0,
+          "mountHeight": 78
+        },
         "physicalFootprints": [],
         "units": "coordonnees_logiques ; z = profondeur_normalisee"
       },
@@ -35050,14 +35059,26 @@
           }
         ],
         "phaseInstances": [],
-        "allowedDecorativeIds": [],
+        "allowedDecorativeIds": [
+          "briefing-detail-1"
+        ],
         "mounts": [
           "floor"
+        ],
+        "decorativeMounts": [
+          {
+            "id": "briefing-detail-1",
+            "room": "briefing",
+            "dx": 150,
+            "dy": 78,
+            "units": "unités de dessin avant mise à l’échelle"
+          }
         ]
       },
-      "assetIds": [],
+      "assetIds": [
+        "prop-briefing-case"
+      ],
       "missing": [
-        "PNG runtime individuel absent.",
         "Comparer échelle et montage en contexte ; référence filmique exacte non certifiée."
       ],
       "acceptance": [
@@ -35067,9 +35088,9 @@
       ],
       "status": {
         "definition": "documented",
-        "generation": "no_png",
-        "integration": "native_procedural",
-        "automaticValidation": "data_inventory_only",
+        "generation": "png_present",
+        "integration": "png_decoratif_selectif",
+        "automaticValidation": "file_sha256_and_png_dimensions_verified",
         "visualValidation": "not_certified",
         "fidelity1to1": "not_certified"
       },
@@ -35077,7 +35098,41 @@
       "nativeId": "prop-rifle-case",
       "category": "props",
       "name": "Coffret de fusil",
-      "assets": [],
+      "assets": [
+        {
+          "id": "prop-briefing-case",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-briefing-case.png",
+          "sha256": "43514e32524cc380b15b1d2020b2cc38adc5b0d44cc469592dc4dc000f275071",
+          "bytes": 2070400,
+          "pixels": {
+            "width": 1654,
+            "height": 951
+          },
+          "alphaBounds": {
+            "x": 53,
+            "y": 160,
+            "w": 1546,
+            "h": 669
+          },
+          "anchor": {
+            "x": 826,
+            "y": 829
+          },
+          "displayHeight": 61,
+          "pose": "static",
+          "facing": 0,
+          "weapon": "none",
+          "state": "normal",
+          "fidelity": {
+            "status": "native-renderer-project-adaptation",
+            "note": "Coffret de transport fermé à coins sombres et poignée ocre. Le dessin reprend la palette industrielle du projet. La forme et les couleurs sont interprétées."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        }
+      ],
       "productionAssets": [],
       "productionAssetIds": [],
       "productionStatus": {
@@ -35094,13 +35149,22 @@
         "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js"
       ],
       "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
-      "appearance": "Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.",
-      "gameplay": "Décor sans collision pour ses instances de base. ",
+      "appearance": "Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Étagère vide à quatre tablettes et trois ouvertures transparentes. Le dessin reprend la palette industrielle du projet. La forme et les couleurs sont interprétées.",
+      "gameplay": "Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.",
       "locations": [
         "briefing"
       ],
       "dimensions": {
-        "nativeEnvelope": null,
+        "nativeEnvelope": {
+          "left": -58,
+          "right": 58,
+          "top": -134,
+          "bottom": -11,
+          "width": 116,
+          "height": 123,
+          "centerX": 0,
+          "mountHeight": 11
+        },
         "physicalFootprints": [],
         "units": "coordonnees_logiques ; z = profondeur_normalisee"
       },
@@ -35119,14 +35183,26 @@
           }
         ],
         "phaseInstances": [],
-        "allowedDecorativeIds": [],
+        "allowedDecorativeIds": [
+          "briefing-set-1"
+        ],
         "mounts": [
           "renderer"
+        ],
+        "decorativeMounts": [
+          {
+            "id": "briefing-set-1",
+            "room": "briefing",
+            "dx": -68,
+            "dy": 0,
+            "units": "unités de dessin avant mise à l’échelle"
+          }
         ]
       },
-      "assetIds": [],
+      "assetIds": [
+        "prop-briefing-shelf"
+      ],
       "missing": [
-        "PNG runtime individuel absent.",
         "Comparer échelle et montage en contexte ; référence filmique exacte non certifiée."
       ],
       "acceptance": [
@@ -35136,9 +35212,9 @@
       ],
       "status": {
         "definition": "documented",
-        "generation": "no_png",
-        "integration": "native_procedural",
-        "automaticValidation": "data_inventory_only",
+        "generation": "png_present",
+        "integration": "png_decoratif_selectif",
+        "automaticValidation": "file_sha256_and_png_dimensions_verified",
         "visualValidation": "not_certified",
         "fidelity1to1": "not_certified"
       },
@@ -35146,7 +35222,41 @@
       "nativeId": "prop-rifle-rack",
       "category": "props",
       "name": "Râtelier à fusils",
-      "assets": [],
+      "assets": [
+        {
+          "id": "prop-briefing-shelf",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-briefing-shelf.png",
+          "sha256": "28fc411ec020f74183178fd9bc6a56c4e738fb8648bef47c61705b9e364f0bc2",
+          "bytes": 1152720,
+          "pixels": {
+            "width": 1305,
+            "height": 1205
+          },
+          "alphaBounds": {
+            "x": 128,
+            "y": 87,
+            "w": 1049,
+            "h": 1035
+          },
+          "anchor": {
+            "x": 652.5,
+            "y": 1122
+          },
+          "displayHeight": 123,
+          "pose": "static",
+          "facing": 0,
+          "weapon": "none",
+          "state": "normal",
+          "fidelity": {
+            "status": "native-renderer-project-adaptation",
+            "note": "Étagère vide à quatre tablettes et trois ouvertures transparentes. Le dessin reprend la palette industrielle du projet. La forme et les couleurs sont interprétées."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        }
+      ],
       "productionAssets": [],
       "productionAssetIds": [],
       "productionStatus": {
@@ -40797,13 +40907,22 @@
         "dlc/fleuve-de-la-douleur/src/river-of-pain/data.js"
       ],
       "chronology": "Campagne coloniale 2179 ; dialogues et parcours adaptés.",
-      "appearance": "Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.",
+      "appearance": "Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Casier de rangement à portes fermées. Le dessin reprend la palette industrielle du projet. La forme et les couleurs sont interprétées.",
       "gameplay": "Décor sans collision pour ses instances de base. ",
       "locations": [
         "armory"
       ],
       "dimensions": {
-        "nativeEnvelope": null,
+        "nativeEnvelope": {
+          "left": -65,
+          "right": 65,
+          "top": -139,
+          "bottom": 0,
+          "width": 130,
+          "height": 139,
+          "centerX": 0,
+          "mountHeight": 0
+        },
         "physicalFootprints": [],
         "units": "coordonnees_logiques ; z = profondeur_normalisee"
       },
@@ -40852,14 +40971,20 @@
           }
         ],
         "phaseInstances": [],
-        "allowedDecorativeIds": [],
+        "allowedDecorativeIds": [
+          "armory-v09-0",
+          "armory-v09-2",
+          "armory-v09-5",
+          "armory-v09-7"
+        ],
         "mounts": [
           "renderer"
         ]
       },
-      "assetIds": [],
+      "assetIds": [
+        "prop-storage-cabinet"
+      ],
       "missing": [
-        "PNG runtime individuel absent.",
         "Comparer échelle et montage en contexte ; référence filmique exacte non certifiée."
       ],
       "acceptance": [
@@ -40869,9 +40994,9 @@
       ],
       "status": {
         "definition": "documented",
-        "generation": "no_png",
-        "integration": "native_procedural",
-        "automaticValidation": "data_inventory_only",
+        "generation": "png_present",
+        "integration": "png_decoratif_selectif",
+        "automaticValidation": "file_sha256_and_png_dimensions_verified",
         "visualValidation": "not_certified",
         "fidelity1to1": "not_certified"
       },
@@ -40879,7 +41004,41 @@
       "nativeId": "prop-weapon-rack",
       "category": "props",
       "name": "Râtelier d’armurerie",
-      "assets": [],
+      "assets": [
+        {
+          "id": "prop-storage-cabinet",
+          "file": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-storage-cabinet.png",
+          "sha256": "55998982e5282713be96404c7a37654e83ffb4636e2ea80acd469913b71901c8",
+          "bytes": 2122608,
+          "pixels": {
+            "width": 1219,
+            "height": 1290
+          },
+          "alphaBounds": {
+            "x": 80,
+            "y": 54,
+            "w": 1059,
+            "h": 1201
+          },
+          "anchor": {
+            "x": 609.5,
+            "y": 1255
+          },
+          "displayHeight": 139,
+          "pose": "static",
+          "facing": 0,
+          "weapon": "none",
+          "state": "normal",
+          "fidelity": {
+            "status": "native-renderer-project-adaptation",
+            "note": "Casier de rangement à portes fermées. Le dessin reprend la palette industrielle du projet. La forme et les couleurs sont interprétées."
+          },
+          "validation": {
+            "source": "file_sha256_and_png_dimensions_verified",
+            "visualComparison": "not_certified"
+          }
+        }
+      ],
       "productionAssets": [],
       "productionAssetIds": [],
       "productionStatus": {

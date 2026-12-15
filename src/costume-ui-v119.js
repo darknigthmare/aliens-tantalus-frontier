@@ -394,6 +394,7 @@ export function observeCostumeCardsV119(root) {
       const time = panel.querySelector('[data-ensemble-time-pass13]');
       closeComparison = compareEnsemblesPass20({
         root, current: selectedEnsemblePass13(base, panel), poses: archivePoses,
+        reducedMotion: panel.querySelector('[data-ensemble-play-pass13]').disabled,
         poseId: pose.value, facing: facing.value, seconds: time.value, missing: dossiers[base.key].missing,
         onPick(choice, mode, direction, instant) {
           if (disposed || !root.contains(panel)) return;

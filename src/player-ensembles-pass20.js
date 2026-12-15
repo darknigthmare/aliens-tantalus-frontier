@@ -27,7 +27,7 @@ const pieces = { helmet: 'coiffe', mask: 'masque', torso: 'haut', arms: 'manches
 export const changedPiecesPass20 = (first, second) => Object.keys(pieces)
   .filter(slot => first.slots[slot] !== second.slots[slot]).map(slot => pieces[slot]);
 
-export function compareEnsemblesPass20({ root, current, poses, poseId, facing, seconds, missing, onPick }) {
+export function compareEnsemblesPass20({ root, current, poses, poseId, facing, seconds, missing, onPick, reducedMotion = false }) {
   const choices = ensembleChoicesPass20(current.archiveId);
   const doc = root.ownerDocument;
   const dialog = doc.createElement('dialog');
@@ -48,7 +48,10 @@ export function compareEnsemblesPass20({ root, current, poses, poseId, facing, s
     <div class="costume-archives-filters-v119" data-settings>
       <label>Geste<select data-pose></select></label>
       <label>Orientation<select data-facing><option value="1">Droite</option><option value="-1">Gauche</option></select></label>
-      <label>Instant du geste <output></output><input type="range" min="0" max="3" step="0.05"></label>
+      <div class="ensemble-motion-pass13">
+        <label>Instant du geste <output aria-live="off"></output><input type="range" min="0" max="3" step="0.05"></label>
+        <button class="button compact ghost" type="button" data-pair-play aria-pressed="false" disabled></button>
+      </div>
     </div>
     <p>Retenir une tenue la place dans l’aperçu. Préparez-la ensuite pour J1 ou J2 à l’Armurerie.</p>`;
   const find = selector => dialog.querySelector(selector);
@@ -68,21 +71,41 @@ export function compareEnsemblesPass20({ root, current, poses, poseId, facing, s
       button: side.querySelector('button') };
   });
 
-  // Publish a pair atomically. A quick change, close, or archive filter can
-  // cancel a load before either side is ready. Stills retain no image cache.
-  let pending = [], disposed = false;
+  // Only this dialog holds the two previews between samples. The archive
+  // cards continue to release their images as soon as a still is ready.
+  const play = find('[data-pair-play]');
+  const view = doc.defaultView;
+  let pending = [], disposed = false, frame = null, seek = null;
+  const pause = () => {
+    if (frame !== null) view.cancelAnimationFrame(frame);
+    frame = null;
+    play.setAttribute('aria-pressed', 'false');
+    play.textContent = reducedMotion ? 'POSE FIXE' : 'ANIMER';
+  };
   const cancel = () => {
+    pause();
+    seek = null;
+    play.disabled = true;
     for (const preview of pending) preview.dispose();
     pending = [];
   };
   const close = () => {
     if (disposed) return;
     disposed = true;
+    doc.removeEventListener('visibilitychange', pause);
     cancel();
     dialog.close();
     dialog.remove();
   };
   const showTime = () => { find('output').textContent = Number(time.value).toFixed(2).replace('.', ',') + ' s'; };
+  const unavailable = () => {
+    cancel();
+    for (const side of sides) {
+      side.frame.replaceChildren();
+      side.button.disabled = true;
+    }
+    status.textContent = 'Comparaison indisponible. Essayez une autre tenue ou un autre geste.';
+  };
   const render = async () => {
     cancel();
     showTime();
@@ -127,22 +150,59 @@ export function compareEnsemblesPass20({ root, current, poses, poseId, facing, s
         side.button.disabled = false;
         side.button.onclick = () => {
           close();
-          onPick(pair[index], mode.id, sign, instant);
+          onPick(pair[index], mode.id, sign, Number(time.value));
         };
       }
       const changes = changedPiecesPass20(pair[0].preset, pair[1].preset);
       status.textContent = changes.length ? 'Pièces différentes · ' + changes.join(' · ') : 'Tenues identiques';
+      play.disabled = reducedMotion;
+      let shown = instant;
+      seek = () => {
+        const next = Number(time.value);
+        if (next === shown) return;
+        try {
+          if (!batch.every(preview => preview.seekStill(next))) return unavailable();
+          for (const canvas of canvases) canvas.dataset.instant = time.value;
+          shown = next;
+        } catch {
+          unavailable();
+        }
+      };
+      seek(); // The user may already have moved the slider during loading.
     } catch {
-      if (pending === batch) status.textContent = 'Comparaison indisponible. Essayez une autre tenue ou un autre geste.';
-    } finally {
-      if (pending === batch) cancel();
+      if (pending === batch) unavailable();
     }
   };
-  time.addEventListener('input', showTime);
+  const scrub = () => {
+    pause();
+    showTime();
+    seek?.();
+  };
+  time.addEventListener('input', scrub);
   dialog.addEventListener('change', event => {
+    if (event.target === time) return scrub();
     if (event.target === pose) time.value = poses[pose.selectedIndex].fixedTime;
     render();
   });
+  play.addEventListener('click', () => {
+    if (reducedMotion || !seek || !dialog.open) return;
+    if (frame !== null) return pause();
+    play.textContent = 'PAUSE';
+    play.setAttribute('aria-pressed', 'true');
+    const initial = Number(time.value), start = view.performance.now();
+    const tick = stamp => {
+      if (!dialog.open || !dialog.isConnected || !seek) return close();
+      // Use the same 50 ms ticks as the slider. Seeking, pausing and picking
+      // a look all refer to exactly the displayed frame, even on a slow device.
+      const elapsed = Math.max(0, stamp - start) / 1000;
+      time.value = (initial + elapsed) % Number(time.max);
+      showTime();
+      seek();
+      if (seek) frame = view.requestAnimationFrame(tick);
+    };
+    frame = view.requestAnimationFrame(tick);
+  });
+  doc.addEventListener('visibilitychange', pause);
   find('[data-dismiss]').addEventListener('click', close);
   dialog.addEventListener('close', close, { once: true });
   root.append(dialog);

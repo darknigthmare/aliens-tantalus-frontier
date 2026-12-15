@@ -759,7 +759,7 @@ test('only static noncollidable props change; physical cover, portal and object 
 
 test('decorative prop contracts match real native body bounds, including wall mounts and wheel bottoms', async () => {
   const fixture = await runtime(), candidates = roomProps(fixture.context);
-  assert.equal(Object.keys(propLayouts).length, 91);
+  assert.equal(Object.keys(propLayouts).length, 94);
   for (const [kind, layout] of Object.entries(propLayouts)) {
     const candidate = candidates.find(row => row.prop.kind === kind && decorative(row.prop));
     assert.ok(candidate, kind + ' exists as decorative content in the frozen map.');
@@ -785,7 +785,7 @@ test('decorative prop contracts match real native body bounds, including wall mo
   }
 });
 
-test('all 378 admitted map instances use PNGs and all 59 physical instances retain their exact native rendering', async () => {
+test('all 384 admitted map instances use PNGs and all 59 physical instances retain their exact native rendering', async () => {
   const native = await runtime(), covered = await runtime(Object.keys(propLayouts).map(kind => propAsset(kind)));
   const beforeMap = JSON.stringify(covered.context.ROP_DATA.rooms), beforeState = JSON.stringify(covered.sim.s);
   let admitted = 0, physical = 0;
@@ -803,7 +803,7 @@ test('all 378 admitted map instances use PNGs and all 59 physical instances reta
       assert.equal(JSON.stringify(covered.calls), JSON.stringify(native.calls), prop.id + ': complete native body.');
     }
   }
-  assert.equal(admitted, 378); assert.equal(physical, 59);
+  assert.equal(admitted, 384); assert.equal(physical, 59);
   assert.equal(JSON.stringify(covered.context.ROP_DATA.rooms), beforeMap, 'Positions, routes and footprints stay native.');
   assert.equal(JSON.stringify(covered.sim.s), beforeState, 'Rendering does not mutate simulation or saves.');
 });
@@ -921,7 +921,8 @@ test('decorative mounts separate crowded drawings without moving map data or blo
     const height = Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
     return width * height / Math.min(a.area, b.area);
   };
-  let before = 0, after = 0;
+  const storage = new Set(['prop-briefing-case', 'prop-briefing-shelf', 'prop-storage-cabinet']);
+  let before = 0, after = 0, newPairs = 0;
   fixture.renderer.scale = 1; fixture.renderer.h = 760; fixture.renderer.cam = 0;
   for (const room of fixture.context.ROP_DATA.rooms) {
     const boxes = [];
@@ -931,7 +932,15 @@ test('decorative mounts separate crowded drawings without moving map data or blo
         assert.ok(layout && decorative(prop), prop.id);
         assert.ok(!seen.has(prop.id)); seen.add(prop.id); rooms.add(room.id);
         assert.ok(mount.every(n => Number.isInteger(n) && Math.abs(n) <= 160));
-        assert.ok(mount[1] === 0 || (mount[1] < 0 && onWall.has(prop.kind)), prop.id);
+        if (prop.id === 'briefing-detail-1') {
+          // This container stands on the floor. Its old generic wall panel
+          // had a lower edge 78 units above the baseline.
+          assert.equal(prop.mount, 'floor');
+          assert.equal(layout.bottom, -78);
+          assert.equal(mount[1], -layout.bottom);
+        } else {
+          assert.ok(mount[1] === 0 || (mount[1] < 0 && onWall.has(prop.kind)), prop.id);
+        }
       }
       if (!layout || !decorative(prop)) continue;
       const asset = images.find(a => a.targetIds.includes(prop.kind));
@@ -962,15 +971,19 @@ test('decorative mounts separate crowded drawings without moving map data or blo
         }
       }
       for (const other of boxes) {
-        if (overlap(old, other.old) > .35) before++;
+        if (overlap(old, other.old) > .35) {
+          if (storage.has(asset.id) || storage.has(other.id)) newPairs++;
+          else before++;
+        }
         if (overlap(current, other.current) > .35) after++;
       }
-      boxes.push({ old, current });
+      boxes.push({ old, current, id:asset.id });
     }
   }
   assert.deepEqual([...seen].sort(), Object.keys(decorativeMounts).sort());
   assert.equal(rooms.size, 32);
-  assert.equal(seen.size, 50);
+  assert.equal(seen.size, 52);
+  assert.equal(newPairs, 1, 'The new storage drawings add one pair to separate.');
   assert.deepEqual([before, after], [53, 0], 'More than 35% of the smaller rectangle overlaps: ' + before + ' -> ' + after);
   assert.equal(JSON.stringify(fixture.context.ROP_DATA.rooms), map);
   assert.equal(JSON.stringify(fixture.sim.s), saved);
@@ -1019,7 +1032,7 @@ test('native captions retain their exact words, position relative to each housin
       assert.equal(imagePaint.globalAlpha, originalPaint.globalAlpha);
     }
   }
-  assert.deepEqual([...labels].sort(), ['!', 'FIRE', 'FOOD', 'FUEL', 'HAB 11', 'HAB 13', 'HAB 15', 'HADLEY’S HOPE', 'HOME', 'SERVICE', 'STOCK', 'UNITÉ OBSTÉTRICALE', 'W-Y']);
+  assert.deepEqual([...labels].sort(), ['!', 'DOTATION / 6', 'FIRE', 'FOOD', 'FUEL', 'HAB 11', 'HAB 13', 'HAB 15', 'HADLEY’S HOPE', 'HOME', 'SERVICE', 'STOCK', 'UNITÉ OBSTÉTRICALE', 'W-Y']);
   const doors = roomProps(covered.context).filter(row => row.prop.kind === 'hab-door' && decorative(row.prop));
   assert.equal(doors.length, 3);
   for (const { room, prop } of doors) {

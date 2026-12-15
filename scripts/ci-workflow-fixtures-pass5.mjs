@@ -92,7 +92,21 @@ export function ciWorkflowBeforeR8_20261210(path, bytes) {
   assert.equal(sha(previous),row.previousSha256,'R8 CI fixture must recover exact ca7 bytes: '+path);
   return previous;
 }
-export function publishedCiWorkflowPass5(path, bytes) {
-  return publishedCiWorkflowBeforeR8Pass5(path,ciWorkflowBeforeR8_20261210(path,bytes));
-}
 // END STRICT CI WORKFLOW R8 20261210
+
+// The title matrix now runs independently. The previous two parallel jobs
+// and their coverage verifier retain their exact command lines and deadline.
+export function ciWorkflowBeforeTitleSplitPass25(path, bytes) {
+  if (path !== '.github/workflows/non-forge-regression-v163.yml') return bytes;
+  assert.ok(Buffer.isBuffer(bytes), 'Workflow fixture must receive real bytes: ' + path);
+  assert.equal(sha(bytes), 'beec8c34e764b92c82155bed02044713d2f367d13bb407a78248548b76854973', 'Unreviewed current CI workflow fixture: ' + path);
+  const previous = Buffer.from(bytes.toString('utf8')
+    .replace('        include:\n          - workstream: title-compositions\n', '')
+    .replace('              ;;\n            title-compositions)\n', ''));
+  assert.equal(sha(previous), CI_WORKFLOW_FIXTURES_PASS5[path].currentSha256, 'Broken title split predecessor: ' + path);
+  return previous;
+}
+export function publishedCiWorkflowPass5(path, bytes) {
+  const beforeSplit = ciWorkflowBeforeTitleSplitPass25(path, bytes);
+  return publishedCiWorkflowBeforeR8Pass5(path, ciWorkflowBeforeR8_20261210(path, beforeSplit));
+}

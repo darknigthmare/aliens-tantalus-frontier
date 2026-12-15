@@ -5343,6 +5343,90 @@
         "status": "supplied-sprite-adaptation",
         "note": "Tenue de la chute de Newt, bretelle flottante. Course, pose 4 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Contact au sol."
       }
+    },
+    {
+      "id": "prop-briefing-case",
+      "file": "assets/prop-briefing-case.png",
+      "category": "prop",
+      "targetIds": [
+        "rifle-case"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 61,
+      "bounds": {
+        "x": 53,
+        "y": 160,
+        "w": 1546,
+        "h": 669
+      },
+      "anchor": {
+        "x": 826,
+        "y": 829
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "43514e32524cc380b15b1d2020b2cc38adc5b0d44cc469592dc4dc000f275071",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Coffret de transport fermé à coins sombres et poignée ocre. Le dessin reprend la palette industrielle du projet. La forme et les couleurs sont interprétées."
+      }
+    },
+    {
+      "id": "prop-briefing-shelf",
+      "file": "assets/prop-briefing-shelf.png",
+      "category": "prop",
+      "targetIds": [
+        "rifle-rack"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 123,
+      "bounds": {
+        "x": 128,
+        "y": 87,
+        "w": 1049,
+        "h": 1035
+      },
+      "anchor": {
+        "x": 652.5,
+        "y": 1122
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "28fc411ec020f74183178fd9bc6a56c4e738fb8648bef47c61705b9e364f0bc2",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Étagère vide à quatre tablettes et trois ouvertures transparentes. Le dessin reprend la palette industrielle du projet. La forme et les couleurs sont interprétées."
+      }
+    },
+    {
+      "id": "prop-storage-cabinet",
+      "file": "assets/prop-storage-cabinet.png",
+      "category": "prop",
+      "targetIds": [
+        "weapon-rack"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 139,
+      "bounds": {
+        "x": 80,
+        "y": 54,
+        "w": 1059,
+        "h": 1201
+      },
+      "anchor": {
+        "x": 609.5,
+        "y": 1255
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "55998982e5282713be96404c7a37654e83ffb4636e2ea80acd469913b71901c8",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Casier de rangement à portes fermées. Le dessin reprend la palette industrielle du projet. La forme et les couleurs sont interprétées."
+      }
     }
   ]
 }

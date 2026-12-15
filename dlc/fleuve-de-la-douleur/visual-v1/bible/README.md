@@ -7,6 +7,14 @@
 - [Notes éditoriales](EDITORIAL_NOTES.json) : compléments sourcés et distinctions de continuité.
 - [Registre des illustrations](PRODUCTION_ASSETS.json) : images de production réservées à la bible, avec fichiers, références, interprétations et provenance de génération.
 
+## PASS25 du 15 décembre 2026 — trois rangements, six emplacements
+
+Dans la [bible](BIBLE_FLEUVE_DOULEUR.html), choisir **Mobilier de rangement · PASS25** sous **État des images**. Le lien de chaque vignette ouvre le dessin original. **Emplacements du dessin** indique pour chaque exemplaire la salle, le repère et les coordonnées du jeu. Ce volet existe aussi pour les autres décors disposant d’un placement illustré.
+
+Dans la salle de briefing, le [coffret fermé](../assets/prop-briefing-case.png) repose au sol devant l’[étagère vide](../assets/prop-briefing-shelf.png). Quatre [casiers fermés](../assets/prop-storage-cabinet.png) complètent le mobilier. Les PNG reprennent la palette de la [caisse existante](../assets/prop-crate.png). Les détails de fabrication sont des interprétations visuelles pour le jeu.
+
+**112 fiches de mobilier et d’accessoires sur 112** possèdent une image de leur sujet. Le registre distingue les 95 fiches illustrées dans le jeu et les 17 fiches illustrées uniquement dans la bible. Les trois dessins portent le total à **193 sprites en jeu** et à **271 fiches sur 279** illustrées tous domaines confondus. Les huit autres fiches restent ouvertes. Le [journal des générations](../GENERATION_LOG.json) conserve les tentatives antérieures et les empreintes des originaux. La fidélité artistique 1:1 reste à vérifier.
+
 ## PASS18 du 14 décembre 2026 — les trois courses
 
 Dans la [bible](BIBLE_FLEUVE_DOULEUR.html), choisir le filtre **Course** puis ouvrir **Revoir le mouvement** sur la fiche d’Anne ou de Newt. La liste s’ouvre sur la première course. Pour Newt, **Course après la chute** montre la deuxième tenue. **Pose suivante** permet de distinguer la suspension des poses 1 et 3 du contact au sol des poses 2 et 4. Le lecteur applique la hauteur et le décalage vertical du jeu. Sa cadence reste fixe.

@@ -1,12 +1,12 @@
 # Fleuve de la Douleur — bible de production détaillée
 
-Révision 2026-12-14.18 · Base récupérée 0.9.0-candidate.1
+Révision 2026-12-15.25 · Base récupérée 0.9.0-candidate.1
 
 Profils humains et créatures natifs, lieux, props et placements, équipements, mobilité, matériaux et mondes du DLC récupéré, avec les manquants identifiés dans les sources consultées.
 
 ## État de production
 
-**279 fiches**, **190 sprites en jeu**, **5 marches en quatre poses**, **3 marches accroupies en quatre poses**, **3 courses en quatre poses**, **47 lieux avec fond peint**, **97 illustrations de production**, **14 portraits au menu sur 7 planches**, **11 fiches sans image du sujet**, **11 fiches sans aucune image**, **47 salles**, **64 connexions**, **113 familles de props**, **547 placements** et **118 détails de phase**.
+**279 fiches**, **193 sprites en jeu**, **5 marches en quatre poses**, **3 marches accroupies en quatre poses**, **3 courses en quatre poses**, **47 lieux avec fond peint**, **97 illustrations de production**, **14 portraits au menu sur 7 planches**, **8 fiches sans image du sujet**, **8 fiches sans aucune image**, **47 salles**, **64 connexions**, **113 familles de props**, **547 placements** et **118 détails de phase**.
 
 Définition, génération, intégration et validations restent distinctes. Les fiches distinguent les sprites des copies d’études utilisées en arrière-plan dans la version visuelle. Aucun statut de fidélité 1:1 n’est certifié.
 
@@ -15,7 +15,7 @@ Définition, génération, intégration et validations restent distinctes. Les f
 | Personnages et créatures | 45 | 28 | 17 | 17 | 0 | 0 |
 | Lieux | 52 | 0 | 52 | 52 | 0 | 0 |
 | Armes et équipements | 27 | 15 | 4 | 4 | 8 | 8 |
-| Props et mobilier | 112 | 92 | 17 | 17 | 3 | 3 |
+| Props et mobilier | 112 | 95 | 17 | 17 | 0 | 0 |
 | Véhicules | 5 | 1 | 4 | 4 | 0 | 0 |
 | Vaisseaux | 5 | 1 | 4 | 4 | 0 | 0 |
 | Terrains et matériaux | 31 | 2 | 29 | 29 | 0 | 0 |
@@ -10451,25 +10451,28 @@ Conteneur dédié, contenu à référencer. 1 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Coffret de transport fermé à coins sombres et poignée ocre. Le dessin reprend la palette industrielle du projet. La forme et les couleurs sont interprétées.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Poste de la garnison
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-53,"right":53,"top":-139,"bottom":-78,"width":106,"height":61,"centerX":0,"mountHeight":78},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
 
-**PNG runtime :** Aucun sprite individuel référencé.
+- briefing-detail-1 · briefing · x 150 · y 78
+
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
+
+**PNG runtime :** [prop-briefing-case](../assets/prop-briefing-case.png) — 1654 × 951, pose static, ancre 826/829
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -10492,25 +10495,28 @@ Support qui ne crée pas une dotation supplémentaire. 1 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Étagère vide à quatre tablettes et trois ouvertures transparentes. Le dessin reprend la palette industrielle du projet. La forme et les couleurs sont interprétées.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Poste de la garnison
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-58,"right":58,"top":-134,"bottom":-11,"width":116,"height":123,"centerX":0,"mountHeight":11},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
 
-**PNG runtime :** Aucun sprite individuel référencé.
+- briefing-set-1 · briefing · x -68 · y 0
+
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
+
+**PNG runtime :** [prop-briefing-shelf](../assets/prop-briefing-shelf.png) — 1305 × 1205, pose static, ancre 652.5/1122
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -11832,7 +11838,7 @@ Support lié aux règles d’équipement. 4 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Casier de rangement à portes fermées. Le dessin reprend la palette industrielle du projet. La forme et les couleurs sont interprétées.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -11840,17 +11846,16 @@ Support lié aux règles d’équipement. 4 placement(s) de base.
 
 **Localisation :** Armurerie de la garnison
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-65,"right":65,"top":-139,"bottom":0,"width":130,"height":139,"centerX":0,"mountHeight":0},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun sprite individuel référencé.
+**PNG runtime :** [prop-storage-cabinet](../assets/prop-storage-cabinet.png) — 1219 × 1290, pose static, ancre 609.5/1255
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**

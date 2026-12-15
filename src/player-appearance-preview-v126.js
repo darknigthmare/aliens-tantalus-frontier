@@ -290,7 +290,7 @@ export function createPlayerAppearancePreviewV126(canvas, {
   reducedMotion = false, stillSeconds = null, onStatus = () => {}
 } = {}) {
   const ctx = canvas?.getContext?.('2d');
-  if (!ctx) return { dispose() {}, ready: Promise.resolve(false), setFacing() {},
+  if (!ctx) return { dispose() {}, ready: Promise.resolve(false), setFacing() {}, seekStill() { return false; },
     setAnimation() { return 'idle'; }, getSnapshot() { return { ready: false, reason: 'canvas-unavailable' }; } };
   const selected = normalizePlayerAppearanceV126(appearance);
   const profile = resolveHeldWeaponProfileV125(weaponDescriptor);
@@ -310,7 +310,7 @@ export function createPlayerAppearancePreviewV126(canvas, {
 
   // Inspection in the archive may request one precise instant. Render it
   // through the normal solver, but never schedule a frame for a still.
-  const still = Number.isFinite(stillSeconds) ? Math.max(0, stillSeconds) : null;
+  let still = Number.isFinite(stillSeconds) ? Math.max(0, stillSeconds) : null;
   function sampleAt(timestamp) {
     return samplePlayerAppearancePreviewV128({ appearance: selected, animation: currentAnimation,
       timeSeconds: still ?? Math.max(0, (finite(timestamp, beganAt) - beganAt) / 1000),
@@ -495,6 +495,14 @@ export function createPlayerAppearancePreviewV126(canvas, {
   const loaded = loadSelection();
 
   return { ready: loaded,
+    // A shared playhead can drive several loaded stills without restarting
+    // image loads or creating a second animation clock in the preview.
+    seekStill(seconds) {
+      if (!ready || disposed || still === null || reducedMotion ||
+          !Number.isFinite(seconds) || seconds < 0) return false;
+      still = seconds;
+      return draw();
+    },
     setAnimation(value) {
       if (disposed) return currentAnimation;
       const normalized = previewMode(value, weaponDescriptor);

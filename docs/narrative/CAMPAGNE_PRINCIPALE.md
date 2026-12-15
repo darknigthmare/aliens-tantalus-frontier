@@ -6006,3 +6006,13 @@ La galerie permet de comparer les deux états du meuble et les trois phases de c
 Les 207 tâches des entrées `MER-PROP-` sont closes, contre 198 auparavant. Deux visuels portent ce sous-ensemble à 90 sur 90 et sept références le portent à 84 sur 84. Dans le registre complet de la Mer, 534 travaux sur 576 sont clos, dont 194 visuels sur 199 et 188 références sur 204. Il reste 14 travaux partiels et 28 ouverts.
 
 Le [suivi Excel](../development/TANTALUS_SUIVI_BIBLES_PASS24_20261214.xlsx) et le [bilan](../development/BIBLES_CONTINUATION_PASS24_20261214.json) conservent 29 indicateurs, dont 21 terminés. Pour consulter les tableaux comparatifs, utiliser `npm run --silent stats:bibles -- --html` ou `npm run --silent stats:bibles:pass23 -- --html` pour la passe précédente.
+
+### 56.48 Le Fleuve de la douleur et les tenues du Tantalus du 2026-12-15 — [PARTIEL] PASS25
+
+Dans le poste de la garnison, le coffret reste fermé et l’étagère est vide. Le même casier de rangement habille quatre emplacements de la réserve. Les trois dessins reprennent les tons gris-vert et ocre du décor. Ils n’ajoutent aucune collision et conservent les indications du jeu. Le filtre « Mobilier de rangement » de la [bible du Fleuve](../../dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html) permet d’examiner chaque fiche et ses emplacements.
+
+Les [six emplacements](../development/RIVER_PROPS_PASS25_20261215.json) correspondent à trois fiches. Les 112 fiches d’accessoires ont désormais une illustration dédiée, contre 109 auparavant. Le jeu en montre 95 et la bible illustre les 17 autres. Toutes catégories confondues, le Fleuve passe de 268 à 271 fiches illustrées sur 279. Les huit restantes demeurent ouvertes. La fidélité artistique 1:1 reste à valider.
+
+Dans les archives du Tantalus, le curseur du comparateur déplace les deux personnages au même instant du geste. On peut lancer la lecture, la suspendre et retenir une tenue à l’instant affiché. Le [contrôle des deux aperçus](../development/PLAYER_ENSEMBLES_PASS25_20261215.json) couvre 25 variantes, chacune tournée vers la droite puis la gauche. Les quatre modèles historiques restent à documenter. Leurs variantes jouables ne changent pas le total de 27 sur 31.
+
+Le [classeur](../development/TANTALUS_SUIVI_BIBLES_PASS25_20261215.xlsx) et le [bilan](../development/BIBLES_CONTINUATION_PASS25_20261215.json) retracent les 29 indicateurs des passes 19 à 25, dont 21 à 100 % sur cette passe. La feuille Restes regroupe 54 fiches, dont 42 de la Mer, huit du Fleuve et quatre des tenues. Le tableau interactif se génère avec `npm run --silent stats:bibles -- --html`. Le précédent reste accessible via `npm run --silent stats:bibles:pass24 -- --html`.

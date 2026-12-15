@@ -18,6 +18,8 @@ jobs:
       fail-fast: false
       matrix:
         workstream: [campaign, crew-lifts, crew-leases, weapons-title, trials, player-v165, ship-v165, costumes-v165, rigs-v165, workposts-v165, cal-v165, david-v165, inez-v165, maksim-v165, jun-v165]
+        include:
+          - workstream: title-compositions
     env:
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
@@ -151,6 +153,8 @@ jobs:
               wait "$reloads_a_pid" || { status=1; annotate_failure scripts/qa-reload-branches-v163.py "$RUNNER_TEMP/atf-gameplay-v163/reloads-a/report.json"; }
               wait "$reloads_b_pid" || { status=1; annotate_failure scripts/qa-reload-branches-v163.py "$RUNNER_TEMP/atf-gameplay-v163/reloads-b/report.json"; }
               python -B scripts/verify-reload-ci-coverage-pass5.py --reports "$RUNNER_TEMP/atf-gameplay-v163/reloads-a/report.json" "$RUNNER_TEMP/atf-gameplay-v163/reloads-b/report.json" --source "$source_head" --output "$RUNNER_TEMP/atf-gameplay-v163/reload-coverage.json" 2>&1 | tee "$RUNNER_TEMP/atf-gameplay-v163/reload-coverage.log" || { status=1; annotate_failure scripts/verify-reload-ci-coverage-pass5.py "$RUNNER_TEMP/atf-gameplay-v163/reload-coverage.json"; }
+              ;;
+            title-compositions)
               python scripts/qa-title-compositions-v163.py --base "$ATF_BASE_URL" --stage after --output "$RUNNER_TEMP/atf-gameplay-v163/title" 2>&1 | tee "$RUNNER_TEMP/atf-gameplay-v163/title.log" || { status=1; annotate_failure scripts/qa-title-compositions-v163.py "$RUNNER_TEMP/atf-gameplay-v163/title/report.json"; }
               ;;
             trials)

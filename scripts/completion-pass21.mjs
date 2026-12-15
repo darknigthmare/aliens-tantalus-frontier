@@ -62,7 +62,9 @@ export function completion() {
   // PASS21 and PASS22 both refer to the reviewed edition 0.10.19.
   const sea = seaCoverage(readReviewedSource(paths.sea,
     'c784e066e59ac07804d3bebbcc172847e5ba5422129692e8d9633443a9503835'), '0.10.18');
-  const river = read(paths.river), wardrobe = read(paths.outfits).history;
+  const river = readReviewedSource(paths.river,
+    '2cf1eb9871fa5174c1c2abf3ac2627705f97260d569a56538685457ce5ef0430');
+  const wardrobe = read(paths.outfits).history;
   const measurements = new Map(sea.rows.map(r => [key(r),r]));
   check(wardrobe.complete + wardrobe.incomplete === wardrobe.total, 'Total de tenues incohérent');
   const campaign = metric('Alien Earth', {

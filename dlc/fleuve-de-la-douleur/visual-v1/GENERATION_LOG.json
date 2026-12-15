@@ -4,7 +4,7 @@
   "sourceCommit": "cd5a58a6fea3084dfbbbb5516be9d0f6972d2320",
   "originalStandaloneSha256": "91ae538879b939018cea5dc3ba2eb9e45faea7693fdd952efbe8531b33cdfced",
   "referenceRegister": "../../../docs/development/RIVER_OF_PAIN_SPRITE_REFERENCES.md",
-  "coverage": "190 PNG dans le registre du jeu. Les 178 images précédentes sont conservées. Douze dessins composent la course d’Anne et des deux tenues de Newt, à raison de quatre poses par tenue. Les états non couverts gardent le rendu natif.",
+  "coverage": "193 PNG dans le registre du jeu. Les 190 images précédentes sont conservées. Le coffret fermé et l’étagère vide de la salle de briefing ainsi que quatre casiers partagent trois images de décor originales. Le contenu des rangements reste invisible.",
   "assets": [
     {
       "id": "newt-idle-right",
@@ -6481,6 +6481,138 @@
       "exact": false,
       "visualReview": "Tenue de la chute de Newt, bretelle flottante. Course, pose 4 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Contact au sol.",
       "groundClearance": 0.0
+    },
+    {
+      "id": "prop-briefing-case",
+      "file": "assets/prop-briefing-case.png",
+      "sha256": "43514e32524cc380b15b1d2020b2cc38adc5b0d44cc469592dc4dc000f275071",
+      "bytes": 2070400,
+      "pixels": {
+        "width": 1654,
+        "height": 951
+      },
+      "bounds": {
+        "x": 53,
+        "y": 160,
+        "w": 1546,
+        "h": 669
+      },
+      "anchor": {
+        "x": 826,
+        "y": 829
+      },
+      "height": 61,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-15",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Create a new original high resolution 2D side-scrolling game scenery sprite, a single isolated object as a clean transparent PNG with alpha. Use the uploaded picture only as reference for painterly industrial materials, palette and orthographic perspective. Replace the object with the following different design. A single compact closed industrial luggage case for carrying paperwork, its visible silhouette in landscape format 1.74 times as wide as its height. Broad amber ochre central handle folded down against front between two chunky silver clasps. Charcoal ribbed rubber protective corners and a pale sage-grey worn metal shell with a thin ochre side stripe. Low plinth feet level with each other. All sides tightly closed. Muted retro-futuristic civilian mining colony aesthetic. Crisp edges, rubbed light metal highlights on bevels, fine painterly enamel texture, legible bold shapes for display at 115 pixels. Direct front elevation with just a sliver of the right side and a slight view of the top face. Parallel straight lines, level horizontal baseline, no isometric rotation. Center the entire single object in frame with transparent margin all around. No ground, no cast shadow, no glow, no letters, numbers, writing, labels, insignia, other objects, people, logos or background.",
+      "referenceMethod": "Gabarit du décor natif contrôlé par instrumentation Canvas. Le dessin de référence guide le choix du matériau et de la palette.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-crate.png",
+      "referenceSourceSha256": "aaea4483eb13436bd789ebe2b85369461c1d6304431d31cf4c5beaa482e0d74d",
+      "referenceEnvelope": {
+        "left": -53,
+        "right": 53,
+        "top": -139,
+        "bottom": -78
+      },
+      "exact": false,
+      "visualReview": "Coffret de transport fermé à coins sombres et poignée ocre."
+    },
+    {
+      "id": "prop-briefing-shelf",
+      "file": "assets/prop-briefing-shelf.png",
+      "sha256": "28fc411ec020f74183178fd9bc6a56c4e738fb8648bef47c61705b9e364f0bc2",
+      "bytes": 1152720,
+      "pixels": {
+        "width": 1305,
+        "height": 1205
+      },
+      "bounds": {
+        "x": 128,
+        "y": 87,
+        "w": 1049,
+        "h": 1035
+      },
+      "anchor": {
+        "x": 652.5,
+        "y": 1122
+      },
+      "height": 123,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-15",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Create a new original high resolution 2D side-scrolling game scenery sprite, a single isolated object as a clean transparent PNG with alpha. Use the uploaded picture only as reference for painterly industrial materials, palette and orthographic perspective. Replace the object with the following different design. One freestanding, completely empty open industrial shelving unit. The visible silhouette is almost square, width 94 percent of height. Four thick enameled sage grey support posts, four broad shallow shelves including top and bottom, worn gold ochre protective edges and two small corner gussets. Three clear open bays. The background shows through between the tiers. Transparent voids between shelves. No back wall, no contents. Top and bottom horizontal. Sturdy flat feet. Muted retro-futuristic civilian mining colony aesthetic. Crisp edges, rubbed light metal highlights on bevels, fine painterly enamel texture, legible bold shapes for display at 115 pixels. Direct front elevation with just a sliver of the right side and a slight view of the top face. Parallel straight lines, level horizontal baseline, no isometric rotation. Center the entire single object in frame with transparent margin all around. No ground, no cast shadow, no glow, no letters, numbers, writing, labels, insignia, other objects, people, logos or background.",
+      "referenceMethod": "Gabarit du décor natif contrôlé par instrumentation Canvas. Le dessin de référence guide le choix du matériau et de la palette.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-crate.png",
+      "referenceSourceSha256": "aaea4483eb13436bd789ebe2b85369461c1d6304431d31cf4c5beaa482e0d74d",
+      "referenceEnvelope": {
+        "left": -58,
+        "right": 58,
+        "top": -134,
+        "bottom": -11
+      },
+      "exact": false,
+      "visualReview": "Étagère vide à quatre tablettes et trois ouvertures transparentes."
+    },
+    {
+      "id": "prop-storage-cabinet",
+      "file": "assets/prop-storage-cabinet.png",
+      "sha256": "55998982e5282713be96404c7a37654e83ffb4636e2ea80acd469913b71901c8",
+      "bytes": 2122608,
+      "pixels": {
+        "width": 1219,
+        "height": 1290
+      },
+      "bounds": {
+        "x": 80,
+        "y": 54,
+        "w": 1059,
+        "h": 1201
+      },
+      "anchor": {
+        "x": 609.5,
+        "y": 1255
+      },
+      "height": 139,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBoundsThresholdInclusive": 128,
+      "nativeBytesPreserved": true,
+      "tool": "image_gen",
+      "createdOn": "2026-12-15",
+      "transparentBackgroundRequested": true,
+      "oneSubjectPerPng": true,
+      "pixelEditing": "none",
+      "prompt": "Create a new original high resolution 2D side-scrolling game scenery sprite, a single isolated object as a clean transparent PNG with alpha. Use the uploaded picture only as reference for painterly industrial materials, palette and orthographic perspective. Replace the object with the following different design. One closed industrial double door storage cabinet with five short dark ventilation slits high on each door and two recessed brass handles in the centre. Broad, almost square silhouette, width 94 percent of its height. Distinct shallow sloping upper cornice cap with a wide faded warm ochre header stripe, desaturated green-grey solid enamel doors, gunmetal corner trim, low charcoal plinth. Entire cabinet fully closed, opaque. No contents visible. Muted retro-futuristic civilian mining colony aesthetic. Crisp edges, rubbed light metal highlights on bevels, fine painterly enamel texture, legible bold shapes for display at 115 pixels. Direct front elevation with just a sliver of the right side and a slight view of the top face. Parallel straight lines, level horizontal baseline, no isometric rotation. Center the entire single object in frame with transparent margin all around. No ground, no cast shadow, no glow, no letters, numbers, writing, labels, insignia, other objects, people, logos or background.",
+      "referenceMethod": "Gabarit du décor natif contrôlé par instrumentation Canvas. Le dessin de référence guide le choix du matériau et de la palette.",
+      "referenceSourcePath": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-crate.png",
+      "referenceSourceSha256": "aaea4483eb13436bd789ebe2b85369461c1d6304431d31cf4c5beaa482e0d74d",
+      "referenceEnvelope": {
+        "left": -65,
+        "right": 65,
+        "top": -139,
+        "bottom": 0
+      },
+      "exact": false,
+      "visualReview": "Casier de rangement à portes fermées."
     }
   ],
   "notSelected": [
@@ -8818,6 +8950,19 @@
       "newOriginalBytes": 23572101,
       "historicalManifestSha256": "02ea791ae3f294728bbaaba188c8af074034a658cd8fdd17f05b78a44fdc3655",
       "fidelity1to1": "not_certified"
+    },
+    {
+      "id": "pass25-20261215",
+      "assets": [
+        "prop-briefing-case",
+        "prop-briefing-shelf",
+        "prop-storage-cabinet"
+      ],
+      "newOriginalPngs": 3,
+      "newOriginalBytes": 5345728,
+      "historicalManifestSha256": "6e87a9528fc54ffa3ab326ad570d0808839b015dae9e734cf084766505a6452b",
+      "fidelity1to1": "not_certified",
+      "parentCommit": "6bf49e217a431994c44e5ae1771ba79a31555b0c"
     }
   ],
   "generationAttempts": [
