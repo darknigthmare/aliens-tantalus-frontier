@@ -1,0 +1,177 @@
+{
+  "schema": 195,
+  "lot": "three-original-small-Tantalus-furnishings",
+  "state": "produced-integrated-by-runtime-wrapper;source-and-native-contact-tests-pass;browser-evidence-separate",
+  "exact": false,
+  "canonExact": false,
+  "scope": {
+    "pieces": 3,
+    "assets": 1,
+    "nativeRoles": [
+      "crew-bedside-table",
+      "private-reading-table",
+      "personal-stories"
+    ]
+  },
+  "authorship": "Original project designs made to the Tantalus furniture contracts. No named canonical Alien/Alien Isolation prop identity is asserted.",
+  "materialReferences": [
+    {
+      "page": "https://tunde_glover.artstation.com/projects/obooow",
+      "observed": "Inspected environment17 Marshal HQ image informs aged offwhite metal, charcoal inset faces and practical period fittings only. It does not supply these small furniture shapes."
+    },
+    {
+      "projectSource": "assets/openai/hub/fidelity-v195/stations-command.png",
+      "observed": "The admitted project station reconstruction supplies consistent material finish. It is not a primary canonical small-furniture reference."
+    }
+  ],
+  "generation": {
+    "initialPrompt": "Create exactly THREE small ORIGINAL Tantalus ship furniture pieces in one transparent production sprite atlas, a single horizontal row with generous empty transparent gutters. This is original project furniture designed to measured proportions, NOT a claim to copy a named canonical Alien prop. Use the supplied actual Alien Isolation environment ONLY as a material/period style guide (aged cream metal, charcoal inset faces, practical 1970s utilitarian fittings). No copied room architecture. All3 are EXACT FRONT ORTHOGRAPHIC elevations, no perspective convergence, no visible receding side or large top plane. Each has a perfectly horizontal usable upper edge and a common opaque physical height. LEFT a narrow bedside end table/nightstand, original cream metal slab top, one small shallow closed drawer with a simple recessed handle, open recessed leg space/lower shelf and short sturdy gray feet. Its total width is about1.17times its floor-to-top height, a compact nearly-square low unit; do not make a tall locker or an office desk. CENTER a wider low reading/coffee table, original simple cream steel thin slab top with dark edge, two angular short steel supports, low connecting stretcher and small feet, no drawer or backboard. Its width is about1.78times its floor-to-top height. RIGHT a low BACKLESS stool, original flat horizontal dark thin padded seat on a cream/gray metal edge, four short straight metal legs with crossbraces, viewed exactly front-on. Its width is about1.05times its floor-to-seat height. It is a real low stool, not a cut-off chair, no backrest/armrest/console. The three top/seat surfaces are at the same height over their feet; all feet on a shared invisible horizontal baseline. Their relative widths are approximately26:39:23 and height22; keep those proportions even if substantial blank margins remain. Clear empty worktops with absolutely no books, cups, lamps, tools or baked decorations because the game adds those independently. No raised rim or any physical part above the flat useful top. Realistically restrained aged metal/vinyl texture, small believable hardware only, neutral even material lighting, no glow, no cast shadow plane. True transparent alpha background around the complete silhouettes and between legs, not an opaque gray/black backdrop. Do not include labels, logos, text, frame or gridlines. Each complete object, all feet, and ample blank padding belong inside its own separate rectangular cell.",
+    "correctionPrompt": "Correct the physical proportions of these exact THREE original furniture sprites, keeping all materials and designs and the nightstand on the left unchanged. Only two geometry corrections: MIDDLE table keep the same tabletop WIDTH, but LENGTHEN its legs/downward structure so its floor-to-tabletop HEIGHT becomes about35percent greater than it currently is. It must become a moderately narrow low table with a width-to-height ratio about1.72:1, not the current long bench/coffee table ratio about2.3:1. Keep the tabletop perfectly horizontal and do not widen it. RIGHT stool: reduce its WIDTH about10percent relative to its unchanged floor-to-seat height, make the backless stool width-to-height ratio about1.07:1. Preserve all complete legs, bracing, feet and thin flat seat. LEFT nightstand remains unchanged in proportions around1.17:1. These are three INDEPENDENT sprites, so the center may be taller in image pixels; the game will scale them separately. Use a taller landscape canvas if needed to fit the taller middle table, do not compress or cut any parts. Keep the same strict FRONT ORTHOGRAPHIC elevations, no perspective, no receding side or large top plane. Genuine transparent alpha background and wide full-height transparent gutters separating complete rectangular bounding regions of the3pieces, complete feet and at least20transparent pixels margin to canvas edges. All top/seat surfaces empty. No extra objects, text/logos, numbers, labels, cast shadows or backdrop. This is measured original Tantalus furniture, not a canonical franchise prop.",
+    "policy": "All generated originals preserved. The first middle table was too wide relative to its leg height; a generation edit lengthened the supports and narrowed the stool. Final PNG copied intact with no pixel editing."
+  },
+  "nativeContract": {
+    "rawBoxHeight": 32,
+    "rawY": 592,
+    "nativeFootY": 624,
+    "nativeUsefulSurfaceY": 602,
+    "opaqueUsefulHeight": 22,
+    "headroomAboveUsefulTop": 10,
+    "widths": [
+      28,
+      42,
+      25.358490566037734
+    ],
+    "usefulWidth": "native width minus6; left edge native x plus3",
+    "unchanged": "Native room/object IDs, positions, supports, reservations, interactions, save data and book/mug contact points."
+  },
+  "projection": {
+    "physicalSprite": "Strict frontal elevation. The complete nightstand, wide low reading table and true backless stool remain isotropic. Source rectangles add horizontal transparent gutter to achieve the exact native box width; physical pixels are not stretched or cut.",
+    "foot": "Actual alpha>=192 bounding bottom supplies each source foot. The upper useful edge is an actual continuous opaque row supporting the complete original usable width.",
+    "drawing": "The actual picture occupies approximately22.5px of the original32px reserved box. Ten pixels of logical empty headroom are preserved. A native-box clip removes harmless below-foot alpha fringe; it does not cut opaque feet.",
+    "sourceCoordinates": "Fractional horizontal source padding is intentional Canvas2D sampling metadata. It adds empty gutter, keeps uniform scale and preserves original PNG bytes.",
+    "rejection": "Unknown role, wrong room, wrong width/height, oblique projection, incompatible foot or unavailable/wrong-sized PNG returns null before painting."
+  },
+  "integration": {
+    "helper": "src/hub-decor-small-furniture-v195.js",
+    "getter": "getHubDecorSmallFurnitureCellV195",
+    "model": "getHubDecorSmallFurniturePlacementV195",
+    "painter": "drawHubDecorSmallFurnitureV195",
+    "host": "Active runtime wrapper before generic furniture/equipment fallbacks; no legacy hosts modified by this lot.",
+    "bookAndMug": "Original workstation detail planner still uses the identical x+3, y602, width-6 surface. The actual generated top contains the same complete support."
+  },
+  "verification": {
+    "command": "node --test --test-isolation=none --test-reporter=spec scripts/verify-hub-decor-small-furniture-v195.mjs",
+    "date": "2026-12-10",
+    "result": "5 tests passed.",
+    "checks": [
+      "Pinned original RGBA bytes/dimensions/SHA",
+      "Actual alpha192 feet and every usable upper-edge source pixel",
+      "All3 real native getHubRoomLifePlan fixtures match exact widths/624feet/602tops",
+      "No32px-tall opaque body or non-uniform source stretch",
+      "Native book/mug detail contacts remain602",
+      "Geometry/projection/room/readiness rejection before paint",
+      "Canvas clipping, read-only data, world translation and exception restoration"
+    ],
+    "limit": "These are source/pure native model checks. Actual in-engine receipts and screenshots remain separately verified."
+  },
+  "limits": [
+    "Original Tantalus designs, exact:false and canonExact:false.",
+    "Material resemblance is not a claim to have reproduced a specific franchise bedside table or stool.",
+    "The pixel contact contract is verified against the actual PNG; canonical dimensions were not supplied."
+  ],
+  "assets": [
+    {
+      "id": "small-furniture",
+      "path": "/assets/openai/hub/fidelity-v195/small-furniture.png",
+      "width": 2172,
+      "height": 724,
+      "bytes": 1005635,
+      "sha256": "8afc0bf0f1fc5ab8320745557403ae6027d70589856a8f074b9f032eb859d336",
+      "exact": false,
+      "canonExact": false
+    }
+  ],
+  "cells": {
+    "crew-bedside-table": {
+      "id": "crew-bedside-table",
+      "roomId": "crew-quarters",
+      "role": "crew-bedside-table",
+      "width": 28,
+      "rawHeight": 32,
+      "physicalHeight": 22,
+      "source": {
+        "x": 55.45454545454544,
+        "y": 194,
+        "w": 481.0909090909091,
+        "h": 387
+      },
+      "footSourceY": 384,
+      "globalFootPixelY": 578,
+      "globalSurfacePixelY": 200,
+      "surface": {
+        "x": 51.54545454545455,
+        "y": 6,
+        "w": 378,
+        "h": 1
+      },
+      "projection": "strict-side-elevation",
+      "exact": false,
+      "canonExact": false,
+      "sourceStatus": "original-Tantalus-small-furniture;material-reference-only"
+    },
+    "private-reading-table": {
+      "id": "private-reading-table",
+      "roomId": "personal-refuge",
+      "role": "private-reading-table",
+      "width": 42,
+      "rawHeight": 32,
+      "physicalHeight": 22,
+      "source": {
+        "x": 597.2727272727273,
+        "y": 82,
+        "w": 977.4545454545455,
+        "h": 526
+      },
+      "footSourceY": 521,
+      "globalFootPixelY": 603,
+      "globalSurfacePixelY": 91,
+      "surface": {
+        "x": 69.81818181818181,
+        "y": 9,
+        "w": 837.8181818181819,
+        "h": 1
+      },
+      "projection": "strict-side-elevation",
+      "exact": false,
+      "canonExact": false,
+      "sourceStatus": "original-Tantalus-small-furniture;material-reference-only"
+    },
+    "personal-stories": {
+      "id": "personal-stories",
+      "roomId": "personal-refuge",
+      "role": "personal-stories",
+      "width": 25.358490566037734,
+      "rawHeight": 32,
+      "physicalHeight": 22,
+      "source": {
+        "x": 1660.7238421955403,
+        "y": 197,
+        "w": 434.55231560891934,
+        "h": 384
+      },
+      "footSourceY": 381,
+      "globalFootPixelY": 578,
+      "globalSurfacePixelY": 201,
+      "surface": {
+        "x": 51.40909090909091,
+        "y": 4,
+        "w": 331.73413379073753,
+        "h": 1
+      },
+      "projection": "strict-side-elevation",
+      "exact": false,
+      "canonExact": false,
+      "sourceStatus": "original-Tantalus-small-furniture;material-reference-only"
+    }
+  }
+}

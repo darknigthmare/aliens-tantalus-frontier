@@ -1,3 +1,4 @@
+import { placeTantalusClosedCapsuleV195 } from './tantalus-interior-layout-v195.js';
 // V188 — coherence pass on the prologue rooms of the Tantalus (bible §4 P-1, P-2,
 // CIN-02, departure; §56.11 / §56.12). Primitive placeholders only (no generated
 // image), drawn over the existing rooms; nothing here moves a door, a ladder, a
@@ -5,8 +6,8 @@
 //
 // - Cryo bay: four hypersleep capsules numbered 01–04 as in CIN-01; the room's
 //   existing capsule is capsule 03 (Echo-9's), drawn open; a cryostasis station
-//   at its head, where the woken marine stands. Capsules 01, 02 and 04 stand on
-//   the near floor, below the walk rail (the cryo bay stays a 2D room).
+//   at its head, where the woken marine stands. Closed capsules use
+//   native rear supports via V195: 01/02 on floor624 and04 on cryo-high376.
 // - Briefing: the operations table projects the holographic map of CIN-02;
 //   Velez briefs the relief at the table, and before CIN-02 Vega, Harlow and
 //   Velez wait at it.
@@ -14,7 +15,7 @@
 //   tie-downs, the fuel line from its wall valve, the UD-4L boarding box.
 // Scale: 1 m ≈ 51 px (marine 1.80 m = 92 px). Values marked [PROPOSÉ] in the report.
 import { HUB_DECKS } from './hub-game.js';
-import { getHubDropshipHangarPlacementV139 } from './hub-dropship-hangar-art-v139.js';
+import { getHubDecorVehiclePlacementV195 } from './hub-decor-vehicles-v195.js';
 
 export const PX_PER_METRE_V188 = 51;
 const FLOOR_Y = 624;
@@ -28,7 +29,7 @@ export const PROLOGUE_CRYO_V188 = Object.freeze({
   roomId: 'cryo-bay', deck: 0,
   // Echo-9's capsule is the room's own capsule (bible §4 P-1: CAPSULE 03).
   echoCapsule: 3,
-  // The other three, on the near floor (feet at FLOOR_Y + depth), numbered west to east around 03.
+  // Historical V188 records. The shared V195 factory mounts their live views on native rear supports.
   frontCapsules: Object.freeze([
     Object.freeze({ number: 1, x: 3990, depth: 70 }),
     Object.freeze({ number: 2, x: 4250, depth: 70 }),
@@ -71,7 +72,7 @@ export function cryoCapsulesV188() {
     x: entry.x, y: FLOOR_Y + entry.depth - h, w, h, feetY: FLOOR_Y + entry.depth }));
   const echo = room?.propRenderBounds ? { number: PROLOGUE_CRYO_V188.echoCapsule, row: 'rail', open: true,
     x: room.propRenderBounds.x, y: room.propRenderBounds.y, w: room.propRenderBounds.w, h: room.propRenderBounds.h, feetY: FLOOR_Y } : null;
-  return [...front, echo].filter(Boolean).sort((a, b) => a.number - b.number);
+  return [...front, echo].filter(Boolean).map(capsule => placeTantalusClosedCapsuleV195(capsule)).sort((a, b) => a.number - b.number);
 }
 
 export const capsuleLabelV188 = (capsule, language = 'fr') =>
@@ -123,10 +124,11 @@ const drawCapsule =(ctx, capsule, time, reducedMotion, language) => {
 };
 
 /** Capsule 03 as it is after the wake: canopy raised, empty bed, label and station. */
-const drawEchoCapsuleOverlay = (ctx, capsule, wakePhase, time, reducedMotion, language) => {
+const drawEchoCapsuleOverlay = (ctx, capsule, wakePhase, time, reducedMotion, language, { canopyInSprite = false } = {}) => {
   const { x, y, w, h } = capsule;
   // Measured on the unchanged bitmap: the canopy spans 17.6–74.4 % of the width, 5.6–53 % of the height.
   const gx = x + w * .176, gw = w * .568, gy = y + h * .056, gh = h * .474;
+  if (!canopyInSprite) {
   ctx.save();
   const bed = ctx.createLinearGradient?.(0, gy, 0, gy + gh);
   if (bed) { bed.addColorStop(0, '#0d1a1f'); bed.addColorStop(1, '#22343a'); ctx.fillStyle = bed; } else ctx.fillStyle = '#16262b';
@@ -137,13 +139,16 @@ const drawEchoCapsuleOverlay = (ctx, capsule, wakePhase, time, reducedMotion, la
   ctx.translate(gx + gw, gy + gh); ctx.rotate(.78);
   ctx.fillStyle = 'rgba(170,220,238,.18)'; ctx.strokeStyle = 'rgba(200,235,245,.55)'; ctx.lineWidth = 1.5;
   ctx.beginPath(); ctx.ellipse(-gw / 2, 0, gw / 2, gh * .95, 0, Math.PI, 0); ctx.fill(); ctx.stroke();
-  ctx.restore(); ctx.save();
-  if (!reducedMotion) { // the last of the cold, drifting off the bed
+  ctx.restore();
+  }
+  ctx.save();
+  if (!reducedMotion && !canopyInSprite) { // the last of the cold, drifting off the bed
     ctx.fillStyle = 'rgba(200,235,245,.05)';
     for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.ellipse(gx + gw * (.2 + i * .2), gy + gh - 10 - ((time * 6 + i * 9) % 18), 16, 6, 0, 0, Math.PI * 2); ctx.fill(); }
   }
-  ctx.fillStyle = '#0a1316'; ctx.fillRect(x + 34, y + h - 26, 118, 12);
-  ctx.fillStyle = '#e9d07a'; ctx.font = '700 9px monospace'; ctx.textAlign = 'left'; ctx.fillText(capsuleLabelV188(capsule, language), x + 38, y + h - 17);
+  const labelX = x + (canopyInSprite ? 6 : 34), labelY = y + h - (canopyInSprite ? 16 : 26), labelWidth = canopyInSprite ? Math.min(118, w - 12) : 118;
+  ctx.fillStyle = '#0a1316'; ctx.fillRect(labelX, labelY, labelWidth, 12);
+  ctx.fillStyle = '#e9d07a'; ctx.font = '700 9px monospace'; ctx.textAlign = 'left'; ctx.fillText(capsuleLabelV188(capsule, language), labelX + 4, labelY + 9, labelWidth - 8);
   // Cryostasis station at the head of the capsule.
   const s = PROLOGUE_CRYO_V188.station, top = FLOOR_Y - s.h;
   ctx.fillStyle = '#1f2c30'; ctx.fillRect(s.x + 6, top + 16, s.w - 12, s.h - 16); // pedestal
@@ -176,7 +181,7 @@ const drawHologram = (ctx, table, time, reducedMotion, showCocyte, language) => 
 
 function drawHangarMarkings(ctx, time, language) {
   const marks = PROLOGUE_HANGAR_MARKINGS_V188, room = roomById(marks.roomId);
-  const placement = getHubDropshipHangarPlacementV139(room);
+  const placement = getHubDecorVehiclePlacementV195(room);
   const skidY = FLOOR_Y + marks.udDepth;
   ctx.save();
   // Tie-downs: a ring in the deck at each end of both skids, chained to the skid.
@@ -274,7 +279,8 @@ export function withHubPrologueRoomsV188(Base) {
       const time = this.animationTime || 0, language = lang();
       if (room?.id === PROLOGUE_CRYO_V188.roomId && this.state.deck === PROLOGUE_CRYO_V188.deck) {
         const echo = cryoCapsulesV188().find(capsule => capsule.open);
-        if (echo) drawEchoCapsuleOverlay(ctx, echo, this.onboardingV84?.phase === 'wake', time, this.reducedMotion, language);
+        if (echo) drawEchoCapsuleOverlay(ctx, echo, this.onboardingV84?.phase === 'wake', time, this.reducedMotion, language,
+          { canopyInSprite: room.propPlacementV139?.cellId === 'torrens-open-cryobed-side-v194' });
       }
       if (room?.id === 'briefing' && this.state.deck === 0 && room.propRenderBounds) {
         const save = this.npcRoutineContextV62?.save, world = save?.galaxy?.shipWorldIdV116 ?? save?.worldId;
@@ -285,10 +291,13 @@ export function withHubPrologueRoomsV188(Base) {
     }
     drawWorld(ctx) {
       const result = super.drawWorld(ctx);
-      // The near-floor capsules stand below the walk rail: they never cover an actor standing on it.
+      // Normally painted behind actors by the V195 rear pass, including while its PNG is pending.
       if (ctx && this.prologueSceneryAllowedV188() && this.state.deck === PROLOGUE_CRYO_V188.deck) {
         const time = this.animationTime || 0, language = lang();
-        for (const capsule of cryoCapsulesV188()) if (capsule.row === 'front') drawCapsule(ctx, capsule, time, this.reducedMotion, language);
+        for (const capsule of cryoCapsulesV188()) if (capsule.row === 'front') {
+          if (this.hubDecorCryoBackPaintedV194?.has(capsule.number)) continue;
+          if (!this.paintHubDecorCryoCapsuleV194?.(ctx, capsule, language)) drawCapsule(ctx, capsule, time, this.reducedMotion, language);
+        }
       }
       return result;
     }
@@ -299,3 +308,6 @@ export function withHubPrologueRoomsV188(Base) {
     }
   };
 }
+
+// The pending-image fallback shares the same rear-plane phase as its V195 placement.
+export { drawCapsule as drawClosedCapsuleV188 };

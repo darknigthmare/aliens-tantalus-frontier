@@ -1,3 +1,4 @@
+import { reviseTantalusBatchEntriesV196 } from './tantalus-level-layout-v196.js';
 import { HUB_COMMAND_DETAILS_V168 } from './hub-batch-command-v168.js';
 import { HUB_HABITAT_DETAILS_V168 } from './hub-batch-habitat-v168.js';
 import { HUB_INDUSTRIAL_DETAILS_V168 } from './hub-batch-industrial-v168.js';
@@ -33,7 +34,8 @@ const kinds = new Set(HUB_BATCH_DETAIL_KINDS_V168);
 
 /** Explicit room-local installations. No gap search, seeded scatter, floor
  * collider or new interaction is allowed to manufacture an admitted prop. */
-export function getHubRoomBatchDetailPlanV168(room, composition, { entries = HUB_ROOM_BATCH_DETAILS_V168 } = {}) {
+export function getHubRoomBatchDetailPlanV168(room, composition, options = {}) {
+  const entries=options.entries===undefined?reviseTantalusBatchEntriesV196(room,HUB_ROOM_BATCH_DETAILS_V168):options.entries;
   const spatial = composition?.spatial;
   if (!room?.id || !valid(spatial?.bounds)) return null;
   const reservations = [...spatial.reservations, ...composition.items,
@@ -103,15 +105,38 @@ function equipmentLabel(c,b,kind) {
   c.fillStyle='#182e31';c.font='4px monospace';c.textAlign='center';c.textBaseline='middle';
   c.fillText(equipmentLabels[kind],x+width/2,y+2.5,width-4);
 }
-function mounts(c,b) {
+function mounts(c,b,skin=null) {
   // Every loose silhouette is visibly supported by two short wall brackets.
   for (const x of [b.x+5,b.x+b.w-8]) {
-    c.fillStyle='#182d30';c.fillRect(x,b.y-2,3,b.h+4);
+    if(!skin?.('mount',{x,y:b.y-2,w:3,h:b.h+4})) {c.fillStyle='#182d30';c.fillRect(x,b.y-2,3,b.h+4);}
     c.fillStyle='#8a968c';c.fillRect(x+1,b.y-1,1,2);c.fillRect(x+1,b.y+b.h-1,1,2);
   }
 }
-function drawInstallation(c,item,images) {
+const nativePanel=panel,nativeLine=line;
+const physicalLineKinds=new Set(['camera-dome','utensil-rail','coat-hooks','weapons-cleaning',
+  'pipe-manifold','valve-box','pressure-gauges','hydraulic-accumulator','coolant-loop','oxygen-locker']);
+function drawInstallation(c,item,images,equipmentPainter=null,rasterParts=[]) {
   const {bounds:b,kind:k}=item;const {x,y,w,h}=b;
+  const skin=(part,bounds,extra={})=>{
+    const receipt=equipmentPainter?.(c,{family:'batch',kind:k,itemId:item.id,part,bounds,
+      projectionDxPerY:item.projectionDxPerY,...extra});
+    if(receipt)rasterParts.push(receipt);
+    return receipt;
+  };
+  const panel=(ctx,xx,yy,ww,hh,color='#3e5354')=>{
+    if(!skin('panel',{x:xx,y:yy,w:ww,h:hh}))return nativePanel(ctx,xx,yy,ww,hh,color);
+    // Keep the native narrow shadow and construction edges; the entire
+    // formerly flat body between them is now the referenced raster face.
+    ctx.fillStyle='#09181c';ctx.fillRect(xx-1,yy+1,1,hh);ctx.fillRect(xx+ww,yy+1,1,hh);ctx.fillRect(xx-1,yy+hh,ww+2,2);
+    ctx.fillStyle='#8b9990';ctx.fillRect(xx+1,yy+1,ww-2,1);
+    ctx.fillStyle='#203437';ctx.fillRect(xx+1,yy+hh-3,ww-2,2);
+  };
+  const line=(ctx,points,color='#71837d',width=1)=>{
+    const isRail=points.length===2&&points[0][1]===points[1][1]
+      &&(points[0][1]===y+7||points[0][1]===y+h-4);
+    if((physicalLineKinds.has(k)||isRail)&&skin('linear-metal',null,{points,thickness:width}))return;
+    return nativeLine(ctx,points,color,width);
+  };
   if (atlasKinds[k]) {
     const [atlas,id]=atlasKinds[k],cell=atlas.cells[id],image=images.get(atlas.asset);
     if (!image?.complete || image.naturalWidth!==atlas.width || image.naturalHeight!==atlas.height) return false;
@@ -119,7 +144,7 @@ function drawInstallation(c,item,images) {
     mounts(c,b);c.drawImage(resolveSpriteDrawableV134(image),s.x,s.y,s.w,s.h,x+(w-ww)/2,y+(h-hh)/2,ww,hh);
     equipmentLabel(c,b,k);return true;
   }
-  mounts(c,b);
+  mounts(c,b,skin);
   if (k==='camera-dome') {
     line(c,[[x+8,y+5],[x+8,y+h*.45],[x+w*.54,y+h*.45]],'#5c7373',4);
     panel(c,x+w*.35,y+h*.25,w*.48,h*.38);c.fillStyle='#061216';c.beginPath();c.arc(x+w*.59,y+h*.49,h*.18,0,Math.PI);c.fill();
@@ -156,7 +181,7 @@ function drawInstallation(c,item,images) {
       panel(c,x,y,w,h,'#2b4246');const count=k==='pressure-gauges'?3:2;
       for(let i=0;i<count;i++){const xx=x+w*(i+1)/(count+1);line(c,[[xx,y+h-4],[xx,y+6]],'#8b9383',4);
         if(k==='pressure-gauges')dial(c,xx,y+h*.42,Math.min(h*.24,w*.105),i*.3);
-        else{c.strokeStyle=k==='coolant-loop'?'#809b98':'#a59a78';c.lineWidth=2;c.beginPath();c.arc(xx,y+h*.52,7,0,Math.PI*2);c.stroke();line(c,[[xx-7,y+h*.52],[xx+7,y+h*.52]],c.strokeStyle,2);}}
+        else if(!skin('valve',{x:xx-8,y:y+h*.52-8,w:16,h:16})){c.strokeStyle=k==='coolant-loop'?'#809b98':'#a59a78';c.lineWidth=2;c.beginPath();c.arc(xx,y+h*.52,7,0,Math.PI*2);c.stroke();line(c,[[xx-7,y+h*.52],[xx+7,y+h*.52]],c.strokeStyle,2);}}
       line(c,[[x+5,y+h-6],[x+w-5,y+h-6]],'#627978',4);
     }
   } else if (['map-case','cargo-manifest','hazard-monitor','lab-sample-rack'].includes(k)) {
@@ -196,14 +221,14 @@ function drawInstallation(c,item,images) {
   return true;
 }
 
-export function drawHubRoomBatchDetailsV168(ctx, plan, {images=new Map()}={}) {
+export function drawHubRoomBatchDetailsV168(ctx, plan, {images=new Map(),equipmentPainter=null}={}) {
   if (!ctx || !plan) return null;
   const report={schema:168,roomId:plan.roomId,admitted:plan.items.length,painted:[],pending:[],
     omitted:plan.omitted.map(item=>({...item})),projection:plan.projection,
-    projectionDxPerY:plan.projectionDxPerY,collidable:false,interactive:false};
+    projectionDxPerY:plan.projectionDxPerY,collidable:false,interactive:false,rasterParts:[]};
   for(const item of plan.items){
     ctx.save();ctx.beginPath();const b=item.clearanceBounds;ctx.rect(b.x,b.y,b.w,b.h);ctx.clip();
-    if(drawInstallation(ctx,item,images))report.painted.push({id:item.id,kind:item.kind,role:item.purpose,
+    if(drawInstallation(ctx,item,images,equipmentPainter,report.rasterParts))report.painted.push({id:item.id,kind:item.kind,role:item.purpose,
       source:item.asset||null,sourceRect:item.source?{...item.source}:null,
       bounds:{...item.bounds},support:item.support,sector:item.sector});
     else report.pending.push(item.id);

@@ -1,0 +1,86 @@
+{
+  "schema": 196,
+  "authorship": "original-Tantalus-structural-assemblies;published-material-reference-only",
+  "exact": false,
+  "canonExact": false,
+  "asset": {
+    "path": "assets/openai/hub/fidelity-v196/structure-strips.png",
+    "width": 2172,
+    "height": 724,
+    "bytes": 2658797,
+    "sha256": "94cd8958bee41969a3ecd03b38305ad06f4f68c8f0560d2823d06736c1232182",
+    "origin": "Unmodified generated RGBA original",
+    "prompt": "Create a production-ready RGBA game texture atlas for a 2D side elevation spacecraft cutaway, original USS Tantalus engineering design. THREE independent very wide horizontal strip modules in three evenly spaced rows, on a transparent background. Every strip viewed perfectly straight-on orthographic frontal elevation: no visible upper surface, no perspective, no vanishing point, no diagonal camera. Each full strip about 1400 pixels wide and 180 pixels tall, centered, with generous empty transparent gutters. Row1: pale grey green industrial hull armour plate, plain broad solid rectangular flat steel panels separated by fine vertical welded joins, small recessed edge bolts, subtle worn painted metal, no glowing outlines. Row2: exposed structural cross-section: a rectangular steel boxed beam with four deep recessed rectangular equipment channels, small evenly spaced reinforcing ribs and bundled restrained copper/grey cable conduits; complete rectangular silhouette and dark solid cavities behind the conduits, physically assembled construction rather than decorative grating. Row3: inner ship structural ceiling/capping beam: warm charcoal grey narrow metal frame with recessed closed utility panels, four shallow access covers and small bolts, subtle cream scuffed edging. Same restrained production material language as Tunde Glover's published Alien Isolation engineering kit (the pale angular metal frames, exposed service piping and dark recessed engineering strips), but ORIGINAL Tantalus assemblies, no claim of exact franchise prop. Detailed clean photoreal hand-painted game sprite textures, neutral even light, no drop shadow outside the parts, no strong highlights, no baked environment, no room, no floor, no ship silhouette, no hatch, no door or person. No logos, brands, words, letters, numbers or symbols. Output one wide atlas with three clearly separated complete strips; preserve each strip full edges. True transparency outside modules, not a checkerboard or black background."
+  },
+  "primaryMaterialReference": {
+    "author": "Tunde Glover",
+    "project": "Alien Isolation engineering kit scrapbook",
+    "url": "https://tunde_glover.artstation.com/projects/n0qqPo",
+    "image": "https://cdnb.artstation.com/p/assets/images/images/069/831/117/large/tunde-glover-ai-scrapbook-002-large.jpg?1701118159",
+    "inspected": "pale angular boxed steel members, exposed service pipes, deep dark channels and restrained panel seams"
+  },
+  "cells": [
+    {
+      "id": "armor",
+      "source": {
+        "x": 32,
+        "y": 50,
+        "w": 2108,
+        "h": 172
+      },
+      "minimumAlpha": 250,
+      "moduleHeight": 24
+    },
+    {
+      "id": "services",
+      "source": {
+        "x": 42,
+        "y": 298,
+        "w": 2090,
+        "h": 176
+      },
+      "minimumAlpha": 251,
+      "moduleHeight": 32
+    },
+    {
+      "id": "capping",
+      "source": {
+        "x": 42,
+        "y": 557,
+        "w": 2088,
+        "h": 134
+      },
+      "minimumAlpha": 250,
+      "moduleHeight": 42
+    }
+  ],
+  "integration": {
+    "hull": "Exact native V193 nested rings; every strip rotates with an orthonormal edge basis and retains isotropic source scale. Native annulus and cut-face polygon clips exclude playable interior and exterior space.",
+    "ceiling": "Native ceilingY-54..ceilingY-12, before panel seams, nameplates, fixtures and actors.",
+    "cableTrays": "Complete recessed tray in the existing38px envelope, replacing isolated sampled rods. Union subtraction keeps all native portal, sign and human clearance holes.",
+    "geometry": "No collider, graph or saved pose changes from materials."
+  },
+  "limits": [
+    "Original project assemblies informed by inspected production materials, not exact franchise props.",
+    "Visible cropped material samples exclude the generator's outer matte fringe; the original PNG is unchanged.",
+    "No added traversable doorway is implied by recessed service panels."
+  ],
+  "validation": {
+    "node": "Structure and runtime V196 suites passed, including the real native hull/frame consumers, alpha samples, orthonormal tiling, annular clipping and Canvas restoration.",
+    "rendering": "Final frames mode passed41 fixtures across35 spaces, including both hull ends. Material draw receipts are checked separately from final visibility; the fore hull and hangar captures were inspected.",
+    "nativeHumanCutout": {
+      "segment": "final-routes",
+      "opaqueNativeActorPixels": 1389,
+      "unreservedPixels": 0,
+      "trayEnvelopeY": [
+        132,
+        170
+      ]
+    },
+    "coverage": [
+      "coverage.md",
+      "coverage.json"
+    ],
+    "scope": "The gallery uses declared native rendering fixtures. Played traversal and the opaque actor/tray check are separate native route evidence, not proof of walking every gallery fixture."
+  }
+}

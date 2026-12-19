@@ -8,7 +8,7 @@ import { ONBOARDING_SPAWN_V84 } from '../src/hub-onboarding-v84.js';
 import { ECHO8_LOCKER_V188 } from '../src/hub-echo8-locker-v188.js';
 import { HUB_DESTINATION_CONNECTIONS_V138, HUB_DESTINATION_LABELS_V138 } from '../src/hub-destination-signage-v138.js';
 import { HUB_DEPTH_ROOMS_V188, depthFootprintsV188, blockedByFootprintV188, depthInteractionAllowedV188, canLeaveDepthRoomV188 } from '../src/hub-depth-rooms-v188.js';
-import { getHubDropshipHangarPlacementV139 } from '../src/hub-dropship-hangar-art-v139.js';
+import { getHubDecorVehiclePlacementV195 } from '../src/hub-decor-vehicles-v195.js';
 import { SHIP_PORT_TERMINAL_V87 } from '../src/ship-port-room-v87.js';
 import { HUB_ANNEX_BY_ID_V71 } from '../src/tantalus-hub-expansion-v71.js';
 import { PROVING_GROUND_TARGETS_V81, PROVING_GROUND_FIRING_PAD_V81, validateProvingGroundLayoutV81 } from '../src/tantalus-proving-ground-v81.js';
@@ -37,7 +37,10 @@ test('cryo bay: four hypersleep capsules numbered 01–04, capsule 03 is the ope
   assert.deepEqual(capsules.map(capsule => capsule.number), [1, 2, 3, 4]);
   assert.deepEqual(capsules.filter(capsule => capsule.open).map(capsule => capsule.number), [PROLOGUE_CRYO_V188.echoCapsule]);
   assert.equal(PROLOGUE_CRYO_V188.echoCapsule, 3);
-  for (let i = 1; i < capsules.length; i++) assert.ok(capsules[i].x > capsules[i - 1].x, 'numbered west to east');
+  const floorBank=capsules.filter(capsule=>capsule.feetY===FLOOR_Y);
+  for(let i=1;i<floorBank.length;i++)assert.ok(floorBank[i].x>floorBank[i-1].x,'floor bank numbered west to east');
+  const fourth=capsules.find(capsule=>capsule.number===4);
+  assert.equal(fourth.feetY,376);assert.equal(fourth.supportId,'cryo-high');
   const echo = capsules.find(capsule => capsule.number === 3);
   assert.deepEqual({ x: echo.x, w: echo.w }, { x: cryo.propRenderBounds.x, w: cryo.propRenderBounds.w }, 'capsule 03 is the room’s own capsule');
   assert.ok(cryo.propPlacementV139.interiorBounds.w >= MARINE.h, 'its bed holds a lying marine');
@@ -46,11 +49,12 @@ test('cryo bay: four hypersleep capsules numbered 01–04, capsule 03 is the ope
   for (const capsule of capsules.filter(entry => entry.row === 'front')) {
     assert.deepEqual({ w: capsule.w, h: capsule.h }, HYPERSLEEP_CAPSULE_SIZE_V188);
     assert.ok(Math.abs(m(capsule.w) - 2.3) < .05 && Math.abs(m(capsule.h) - 1.1) < .05, '2.3 × 1.1 m');
-    assert.ok(capsule.y > FLOOR_Y + 8, 'below the walk rail: never covers an actor standing on it');
-    assert.ok(capsule.feetY <= 704, 'inside the floor band of the frame');
+    const supportY=capsule.number===4?376:FLOOR_Y;
+    assert.equal(capsule.y+capsule.h,supportY,'closed bed meets its actual native support');
+    assert.equal(capsule.interiorLayoutVersion,195);
     assert.ok(capsule.x >= cryo.xStart && capsule.x + capsule.w <= cryo.xEnd, `capsule ${capsule.number} inside the bay`);
   }
-  const front = capsules.filter(entry => entry.row === 'front');
+  const front = capsules.filter(entry => entry.row === 'front'&&entry.feetY===FLOOR_Y);
   for (let i = 1; i < front.length; i++) assert.ok(front[i].x >= front[i - 1].x + front[i - 1].w + 51, 'a metre between neighbouring capsules');
 });
 
@@ -110,8 +114,37 @@ test('hangar: floor objects keep their ids and the scale of a working hangar', (
   }
   const cart = props['cart-east'];
   assert.ok(m(cart.w) >= 1.2 && m(cart.w) <= 1.8 && m(cart.h) <= 1, 'a fuel / ordnance cart, about 1.5 × 0.8 m');
-  const placement = getHubDropshipHangarPlacementV139(rooms['dropship-hangar']);
+  const placement = getHubDecorVehiclePlacementV195(rooms['dropship-hangar']);
   assert.ok(Math.abs(placement.renderBounds.w - 720) < 1, 'the UD-4L drawing stays 720 px (≈ 14 m)');
+});
+
+test('hangar: native floor rendering anchors six tie-down chains to the three active skids at depth30', () => {
+  class FloorBase { drawDepthFloorV116() { this.floorCalls = (this.floorCalls || 0) + 1; return 'native-floor'; } }
+  const Hub = withHubPrologueRoomsV188(FloorBase), hub = new Hub();
+  Object.assign(hub, { state: { deck: 3 }, animationTime: 9, reducedMotion: true });
+  const rings = [], chains = [], paths = []; let depth = 0, dash = [];
+  const ctx = new Proxy({
+    save() { depth++; }, restore() { assert.ok(depth > 0); depth--; },
+    beginPath() { paths.push([]); },
+    setLineDash(value) { dash = [...value]; },
+    moveTo(x, y) { paths.at(-1).push([x, y]); }, lineTo(x, y) { paths.at(-1).push([x, y]); },
+    ellipse(...args) { if (ctx.strokeStyle === '#7d8a86') rings.push(args); },
+    stroke() { if (ctx.strokeStyle === '#c9a54a' && dash[0] === 3 && dash[1] === 2) chains.push(paths.at(-1).map(point => [...point])); }
+  }, { get: (target, key) => key in target ? target[key] : () => {} });
+  const placement = getHubDecorVehiclePlacementV195(rooms['dropship-hangar']), before = structuredClone(placement);
+  assert.equal(placement.landingSupports.length, 3);
+  for (const skid of placement.landingSupports) assert.equal(skid.y + PROLOGUE_HANGAR_MARKINGS_V188.udDepth, 654);
+  assert.equal(hub.drawDepthFloorV116(ctx), 'native-floor'); assert.equal(hub.floorCalls, 1);
+  const expected = placement.landingSupports.flatMap(skid => [
+    [[skid.x0 - 12, 661], [skid.x0 + 8, 651]],
+    [[skid.x1 + 12, 661], [skid.x1 - 8, 651]]
+  ]);
+  assert.deepEqual(chains, expected, 'Every chain reaches an actual active skid, including the outboard forward skid.');
+  assert.deepEqual(rings.map(args => args.slice(0, 4)), expected.map(([ring]) => [ring[0], 662, 5, 2.5]));
+  assert.equal(depth, 0); assert.deepEqual(placement, before);
+  hub.editorPlaytest = true; rings.length = 0; chains.length = 0;
+  assert.equal(hub.drawDepthFloorV116(ctx), 'native-floor'); assert.equal(hub.floorCalls, 2);
+  assert.deepEqual(rings, []); assert.deepEqual(chains, []); assert.equal(depth, 0);
 });
 
 test('hangar: the rail band stays clear and floor lanes are at least a metre wide', () => {

@@ -44,13 +44,14 @@ export function getHubClinicalBayPlanV139(room,composition) {
     sourceStatus:'derived-from-actual-bed-and-authored-clinical-furnishings',collidable:false,interactive:false};
 }
 
-export function drawHubClinicalBayV139(ctx,plan) {
+export function drawHubClinicalBayV139(ctx,plan,{fittingHousingPainter=null}={}) {
   if(!ctx||!plan)return null;
   ctx.save();
   for(const part of plan.parts){
     const {x,y,w,h}=part.bounds;
     if(part.kind==='wall-lining'){
       ctx.fillStyle='#344a4d';ctx.fillRect(x,y,w,h);
+      fittingHousingPainter?.(ctx,{kind:'clinical-lining',bounds:{x,y,w,h},role:'storage',sourceRole:part.id});
       ctx.fillStyle='#5f7671';ctx.fillRect(x,y,w,2);ctx.fillRect(x,y,2,h);ctx.fillRect(x+w-2,y,2,h);
       ctx.fillStyle='#405958';for(const sx of [x+w/3,x+w*2/3])ctx.fillRect(sx,y+3,1,h-3);
       ctx.fillStyle='#759087';for(const bx of [x+5,x+w-6])for(const by of [y+6,y+h-12])ctx.fillRect(bx,by,1,2);

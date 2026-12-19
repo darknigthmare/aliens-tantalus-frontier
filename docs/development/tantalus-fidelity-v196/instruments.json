@@ -1,0 +1,141 @@
+{
+  "schema": 196,
+  "baseline": "dae4e5604b732023501450946195a97d1d3ee3fc",
+  "scope": "Eleven actually admitted V134 dressing instruments in ten spaces: five single clocks and six triple chronometer banks. Their native face palette/static hand glyphs remain host-rendered.",
+  "exact": false,
+  "canonExact": false,
+  "authorship": "Original Tantalus instrument housings. A published production view guides material finish only; neither complete housing is attributed to a canonical Alien prop.",
+  "audit": {
+    "consumer": "drawHubRoomDressingV134, through its shared decorPainter callback",
+    "confirmedGap": "The original clock/chronometer cases were flat Canvas rectangles with circles and static hand glyphs. They were active consumers, not catalogue-only candidates.",
+    "singleClockNativeSize": {"w":28,"h":28},
+    "tripleNativeSizes": [
+      {"room":"bridge","role":"navigation-reference","w":103.68,"h":36},
+      {"room":"combat-information","role":"tactical-reference","w":125.28,"h":36},
+      {"room":"sensor-array","role":"array-calibration","w":131.04,"h":36},
+      {"room":"cctv","role":"recording-storage","w":135.36,"h":36},
+      {"room":"cctv","role":"security-records","w":123.84,"h":36},
+      {"room":"flight-control-cockpit","role":"flight-navigation-time-reference","w":110,"h":42}
+    ],
+    "excluded": {
+      "handset": "Zero handset entries survive the real35-room composition; no unused handset sprite is generated.",
+      "personalRefugeClock": "The declared refuge clock is not admitted by the current reserved composition and is not counted among the11 consumers.",
+      "batchClockBanks": "V168 clock-bank primitives use another host/face convention and remain explicitly outside this small lot.",
+      "medicalClock": "No extra medical clock is invented or counted where the current dressing plans do not admit one."
+    }
+  },
+  "references": [
+    {
+      "id": "native-chronometer-blockout-v195",
+      "sourceKind": "baseline-native-runtime-render-crop",
+      "dimensions": [140,90],
+      "sha256": "df36615ff8bb2996d3b31a1af5ce0479a6ed0670398a6ad5cb68eda8be41ba40",
+      "observed": "Three light native circular faces on the existing plain wall-mounted instrument case. Used to preserve local function and general arrangement; not franchise evidence.",
+      "visuallyInspected": true,
+      "redistributedAsAsset": false
+    },
+    {
+      "id": "tunde-glover-marshal-hq-materials",
+      "title": "Tunde Glover, Alien Isolation environment view, Marshal HQ",
+      "page": "https://tunde_glover.artstation.com/projects/obooow",
+      "image": "https://cdna.artstation.com/p/assets/images/images/069/672/112/large/tunde-glover-ai-game-018.jpg?1700696056",
+      "sha256": "c1ce3f98eb07fa855ea2908dde388cfa55c9ef39b31ff39fedea958b2ce7b3fd",
+      "dimensions": [1920,1080],
+      "observed": "Restrained worn cream metal, graphite equipment recesses, small physical fittings. The new clock case geometry remains an original Tantalus design.",
+      "visuallyInspected": true,
+      "redistributed": false
+    }
+  ],
+  "assets": [
+    {
+      "id": "instrument-housings",
+      "path": "assets/openai/hub/fidelity-v196/instrument-housings.png",
+      "width": 2172,
+      "height": 724,
+      "bytes": 1603516,
+      "sha256": "ac547a8ddf34e7b1f2bb4c440d7e49190743205e01f8afc6c0571b3c4ca60025",
+      "generator": "image_gen.imagegen",
+      "transparentBackgroundRequested": true,
+      "originalPixelsPreserved": true,
+      "originalSha256EqualsSourceAsset": true,
+      "exact": false,
+      "canonExact": false,
+      "referencedImageIds": ["native-chronometer-blockout-v195","tunde-glover-marshal-hq-materials"],
+      "sourceRevision": {
+        "firstCandidateSha256": "083ab46f75ee4108ce0e9f81d4096982d05aa2679b564388e047110eae917511",
+        "firstCandidateDisposition": "Not admitted: tall triple housing around2.5:1 left excessive gaps in wide native sockets.",
+        "correction": "Reconstructed a lower triple case and smaller, farther-spaced dial assemblies in imagegen. The resulting full case is about3.08:1; runtime keeps one uniform scale and all case fixings. No pixel compression or nonuniform stretch."
+      },
+      "prompts": {
+        "initial": "Create one small production GAME SPRITE ATLAS with exactly TWO independent wall-mounted instrument HOUSINGS on genuine transparent RGBA, side by side with a generous clear gutter. They are ORIGINAL TANTALUS project designs replacing the simple in-game blockout in reference1; do not attribute them to a canonical film prop. Reference2 supplies only the practical aged cream metal, dark graphite recesses and restrained small fittings material language. STRICT FRONT ORTHOGRAPHIC ELEVATION: no receding side or top face, no perspective convergence, no oblique/isometric depth, all upright edges parallel. LEFT OBJECT: a complete compact SQUARE bolted metal wall-clock housing with slightly clipped/chamfered corners, cream-gray painted cover, a dark fine rubber seam around the complete outer case, four small countersunk corner screws, and ONE large ROUND recessed instrument bezel centered in the housing. The bezel encloses one completely EMPTY smooth pale gray-green circular FACE, no hands or tick marks; it must remain a true circle with a clearly visible metal rim. Leave a modest amount of case around it so a circular native game dial can overlay only the actual face. RIGHT OBJECT: a complete long horizontal rectangular THREE-DIAL chronometer-bank housing, approximately3.5times as wide as high, coherent same cream-gray paint, dark metal rim and real fine material wear as the left object, clipped corners, small corner fixings and a shallow lower seam. Exactly THREE equally sized TRUE CIRCULAR recessed metal bezels evenly spaced across one straight row, matching the left object's bezel construction. All3 circular inner FACE areas are completely empty smooth pale gray-green, no hands, no tick marks. Dial centers horizontally aligned around halfway down the case, each circle diameter about65percent of case height. Small blank rectangular metal caption plates may sit below the dials but no writing on them. Complete objects and their full outer fixings stay inside separate silhouettes with empty alpha margins; no frame cropping. Believable physical metal and molded housings, small dull brass fasteners, fine worn edges, subtle neutral even light. No letters, numbers, labels, text, logos, screens, electronics UI, needles, glyphs, painted shadows outside the housings, wall, room, people, watermark or extra object. Do not bake the native clock face drawings into the source; the runtime will supply those faces and hands.",
+        "proportionCorrection": "Edit this ORIGINAL TANTALUS two-object instrument housing atlas to correct ONLY the PHYSICAL PROPORTIONS, reconstructing the objects naturally rather than stretching the image. Preserve the aged cream gray metal, charcoal seams, four corner screws, exact front orthographic view, round metal bezel construction, smooth EMPTY pale gray green faces and true transparent background. Keep the same two separated objects, left single clock and right triple bank; no extra objects, glyphs, needles or writing. LEFT single clock housing must now have EQUAL OUTER WIDTH AND HEIGHT, truly square with clipped corners. Reduce excess vertical body border naturally and keep its centered dial a true circular bezel and circular empty inner face. Its complete outline and corner screws stay intact. RIGHT chronometer bank must have OUTER WIDTH exactly about3.45 TIMES its OUTER HEIGHT. Its present1:2.5shape is too tall; keep roughly the current bank width, lower total case height by about27percent, and resize each of the three entire round bezel/face assemblies ISOTROPICALLY smaller to fit the lower case, then space them farther apart horizontally. All three dial inner faces MUST remain TRUE CIRCLES, not horizontally stretched or vertically flattened ellipses. Each dial inner circle diameter about62percent of the new bank height; centers on the same horizontal row, around44percent of case height down from its top. Keep the3small blank caption plates beneath them, all inside the case. The outer case must remain complete with thin neutral worn metal seams and corner screws, no cut-off bezel or screw. At native game scale this entire lower-profile bank will fit in a103-to135px wide by36px tall socket. Empty circular faces stay smooth and unmarked for native game overlays. No face numerals, hands, tick marks, labels, logos, wall or floor, perspective, visible receding side/top faces, gradients outside objects, external shadows or extra ornamentation. Generous transparent margins and gutter separate the two complete silhouettes."
+      }
+    }
+  ],
+  "sourceCells": {
+    "single-wall-clock-housing": {
+      "source": {"x":60,"y":117,"w":487,"h":496},
+      "opaque16Bounds": {"x":62,"y":120,"w":483,"h":490},
+      "dialSources": [{"cx":241,"cy":247,"r":148}]
+    },
+    "triple-chronometer-housing": {
+      "source": {"x":707,"y":145,"w":1406,"h":457},
+      "opaque16Bounds": {"x":709,"y":147,"w":1402,"h":453},
+      "dialSources": [{"cx":280,"cy":203,"r":110},{"cx":697,"cy":203,"r":110},{"cx":1116,"cy":203,"r":110}]
+    }
+  },
+  "nativeContract": {
+    "rooms": {
+      "bridge": ["navigation-reference"],
+      "briefing": ["meeting-wall"],
+      "combat-information": ["tactical-reference"],
+      "crew-quarters": ["personal-effects"],
+      "mess": ["mess-equipment"],
+      "sensor-array": ["array-calibration"],
+      "mire-archives": ["archive-services"],
+      "cctv": ["recording-storage","security-records"],
+      "animal-care": ["animal-care-services"],
+      "flight-control-cockpit": ["flight-navigation-time-reference"]
+    },
+    "fit": "Complete source crop fits isotropically, centered in the existing native reservation. The110x42 cockpit socket receives a110x35.75 complete case; no outer fixings or dials are cropped.",
+    "faceMapping": "True circular overlays are inscribed inside the measured pale source faces. Every sampled circumference point has alpha>=252 and the expected green face color, safely inside the metal rim.",
+    "faceCallback": "A host callback paintFace(ctx,{cx,cy,r,index,kind,roomId,role}) is mandatory and runs after housing inside the measured circle clip. It reuses the original native circle palette and static hand glyph. No dynamic clock state is invented.",
+    "shapeLimit": "The generated metal rim has minor hand-authored shape variation of about4percent; no exact canonical circle/production mesh claim is made. The native overlay remains a mathematical circle within it.",
+    "preserved": ["all11 role identities","native world centers","rear-wall projection","source housing proportions","reserved native rectangles","static native glyph semantics","collision and interaction policy","saved fields"],
+    "physicalGeometryChanged": false
+  },
+  "api": {
+    "module": "src/hub-decor-instruments-v196.js",
+    "assetsExport": "HUB_DECOR_INSTRUMENT_ASSETS_V196",
+    "placementGetter": "getHubDecorInstrumentPlacementV196(entry,{roomId})",
+    "painter": "drawHubDecorInstrumentV196(ctx,images,entry,{roomId,paintFace})",
+    "fallback": "Missing native face callback, unloaded/wrong-size image, undeclared role/kind, handset, V168 clock-bank or oblique projection returns null before drawing."
+  },
+  "verification": {
+    "script": "scripts/verify-hub-decor-instruments-v196.mjs",
+    "passed": 5,
+    "checks": ["PNG pin and no clipped alpha16 source pixels","all four inscribed source circles checked at360angles","11actual objects in10real compositions; five single and six triple","complete isotropic fits including cockpit110x42","housing draw before mandatory clipped native face callback","missing/foreign/future consumer fallback and exception-safe Canvas restoration"],
+    "browserStatus": "integrated-native-callback-and-final-gallery-observed",
+    "coverageReferences": ["coverage.json","coverage.md"],
+    "browserQA": {
+      "galleryCapturesPassed": 41,
+      "spacesRendered": 35,
+      "routeChecksPassed": 9,
+      "actionChecksPassed": 5,
+      "sourceAndAssetPinsUnchangedAcrossEachSegment": true,
+      "nativeCallback": "The runtime passes the extracted drawHubDressingClockFaceV196 function. A separate readonly comparison with the inline V134 glyph at dae4e560 matched all Canvas property changes and commands for30finite cx/cy/r inputs.",
+      "drawCountProof": "Actual housing drawImage counts equal the instrument receipt counts in all41frozen gallery frames. The native ellipse/hand callback runs after each housing and within its measured face clips.",
+      "independentVisualReview": ["bridge: complete triple case, three native faces and hands","crew-quarters: complete single case and native glyph","animal-care: complete single case and native glyph","flight-control-cockpit: complete110pxwide triple case inside the110x42socket, with all three dials visible","CCTV west observation: both complete triple cases, all six faces and hands, intact fixings and unchanged proportions"],
+      "cctvCameraReview": "The standard station-centered CCTV frame cuts the west banks at its camera viewport. The additional cctv-west-observation-fixture places the initial actor at nativeX120 to observe them: both full cases and all six native glyphs are visible, without source clipping or stretch.",
+      "additionalCctvObservation": {
+        "status": "passed",
+        "captures": 1,
+        "fixtureVariant": "cctv-west-observation-fixture",
+        "initialActorX": 120,
+        "method": "A declared readonly rendering fixture with a distinct external harness. This is an extra observation, separately identified from the41-frame primary gallery and from keyboard route/action proofs.",
+        "repositoryProductAndPilotPinsUnchanged": true
+      }
+    },
+    "claimLimit": "The11admissions are proven by actual native draw receipts. Whole-object CCTV visibility is additionally observed with the explicitly declared west rendering fixture; it is not inferred from an offscreen draw. Static native markers are retained, without a new clock simulation or canonical1:1 certification."
+  }
+}

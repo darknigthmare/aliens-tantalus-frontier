@@ -19,6 +19,7 @@ import { HUB_ENVIRONMENT_ATLAS_V134 } from '../src/hub-environment-atlas-v134.js
 import { HUB_FURNITURE_ATLAS_V139 } from '../src/hub-furniture-atlas-v139.js';
 import { HUB_SURFACE_DETAILS_ATLAS_V139 } from '../src/hub-surface-details-atlas-v139.js';
 import { reviseHubAnnexFurnishingsV139 } from '../src/hub-furnishing-annex-revisions-v139.js';
+import { TANTALUS_INTERIOR_LAYOUT_V195 } from '../src/tantalus-interior-layout-v195.js';
 
 const rooms=[...HUB_DECKS.flatMap(deck=>deck.rooms),...HUB_ANNEXES_V87,...HUB_SHIP_SPACES_V137];
 const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
@@ -143,7 +144,14 @@ test('all 35 production plans retain their equipment while clearing the 18 actua
   let count=0,authored=0,details=0,hatches=0;
   for(const room of rooms){
     const options=optionsFor(room),plan=getHubRoomLifePlanV136(room,options);
-    const witness=census.rooms.find(entry=>entry.roomId===room.id),roles=plan.items.map(item=>item.role);
+    const witness=census.rooms.find(entry=>entry.roomId===room.id);
+    const bonus=room.id==='dropship-hangar'?plan.items.filter(item=>item.role==='flight-safety'):[];
+    if(room.id==='dropship-hangar'){
+      assert.equal(bonus.length,1);assert.equal(bonus[0].kind,'lamp');assert.equal(bonus[0].support,'rear-wall');
+      for(const [key,value]of Object.entries({x:450.8,y:191,w:70.4,h:12}))near(bonus[0][key],value);
+      assert.equal(plan.items.length,5,'Only the released left lamp augments the reviewed four hangar items.');
+    }
+    const roles=plan.items.filter(item=>!bonus.includes(item)).map(item=>item.role);
     assert.ok(witness,room.id);assert.equal(roles.length,witness.currentCount);
     assert.equal(signature(roles),witness.currentRolesSha256,room.id+' current equipment roles match the explicit successor');
     const previousRoles=room.id==='cryo-bay'?roles.filter(role=>role!=='stasis-supplies'):roles;
@@ -164,8 +172,11 @@ test('all 35 production plans retain their equipment while clearing the 18 actua
   }
   // Releasing the former west workshop ladder admits one retained native
   // maintenance chest. V182 similarly releases the existing cryo supply trolley.
-  // Every other admitted role is compared with the immutable baseline above.
-  assert.deepEqual({count,authored,details,hatches},{count:305,authored:161,details:37,hatches:18});
+  // The V196 plaque move also releases one exact native left hangar lamp.
+  // Removing only that item above preserves every immutable V182 role hash;
+  // the runtime census below includes the lamp and no other addition.
+  assert.equal(count-1,census.currentTotal);
+  assert.deepEqual({count,authored,details,hatches},{count:306,authored:161,details:37,hatches:18});
   const workshop = rooms.find(room=>room.id==='workshop');
   const workshopPlan = getHubRoomLifePlanV136(workshop,optionsFor(workshop));
   for(const role of ['maintenance-bench','shop-service-chest','shop-fire-safety','workshop-hand-tool-board','workshop-small-fittings-shelf'])
@@ -173,7 +184,9 @@ test('all 35 production plans retain their equipment while clearing the 18 actua
   const cryo=rooms.find(room=>room.id==='cryo-bay');
   const restoredTrolley=getHubRoomLifePlanV136(cryo,optionsFor(cryo)).items.find(item=>item.role==='stasis-supplies');
   assert.ok(restoredTrolley);assert.equal(restoredTrolley.cell,'medical-trolley');
-  assert.equal(restoredTrolley.support,'rear-floor');near(restoredTrolley.x-cryo.xStart,167);assert.equal(restoredTrolley.w,48);
+  assert.equal(restoredTrolley.support,'rear-floor');
+  near(restoredTrolley.x-cryo.xStart,TANTALUS_INTERIOR_LAYOUT_V195['cryo-bay'].furnishings['stasis-supplies'].x-cryo.xStart);
+  assert.equal(restoredTrolley.w,48);
   const oldSlots=getHubRoomLifePlanV136(cryo,{...optionsFor(cryo),legacySupplyOverrides:{
     'capsule-supplies':{y:300},'stasis-service-kit':{y:300}
   }});

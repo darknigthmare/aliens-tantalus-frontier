@@ -1,3 +1,4 @@
+import { reserveTantalusLevelWorkBayV196 } from './tantalus-level-layout-v196.js';
 import { getHubSpatialPlanV136, hubSpatialPlacementClearV136 } from './hub-spatial-design-v136.js';
 import { getHubRoomParallaxPlanV134, getHubRearEquipmentLayoutV134 } from './hub-room-parallax-v134.js';
 import { HUB_ENVIRONMENT_ATLAS_V134 } from './hub-environment-atlas-v134.js';
@@ -238,7 +239,7 @@ export function enrichHubRoomCompositionV137(room, basePlan=null, options={}) {
   const definition=originalDefinition&&reviseHubAnnexFurnishingsV139(room,
     {...originalDefinition,...HUB_FURNISHING_CRITICAL_OVERRIDES_V138[room?.id],...options.furnishingDefinition});
   if(!definition)return basePlan;
-  const spatial=getHubSpatialPlanV136(room,{...options,platforms:[]});
+  const spatial=reserveTantalusLevelWorkBayV196(room,getHubSpatialPlanV136(room,{...options,platforms:[]}));
   if(!spatial)return basePlan;
   const equipmentReservations=getHubRearEquipmentReservationsV137(room,options);
   const identityReservations=getHubRoomIdentityReservationsV137(room,options);

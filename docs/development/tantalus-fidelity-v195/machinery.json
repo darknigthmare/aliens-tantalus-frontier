@@ -1,0 +1,663 @@
+{
+  "schema": 195,
+  "lot": "tantalus-complete-machinery-and-rear-assemblies",
+  "state": "produced-native-plans-and-component-validation-in-progress",
+  "exact": false,
+  "canonExact": false,
+  "policy": "Source-specific complete objects replace previously retained perspective sprites. Tantalus functions, compact proportions, interior reconstruction and arrangement are adaptations, never a measured canonical object claim.",
+  "assets": [
+    {
+      "id": "machinery-industrial",
+      "path": "assets/openai/hub/fidelity-v195/machinery-industrial.png",
+      "width": 2172,
+      "height": 724,
+      "sha256": "4ba9c38f1b4b4dfb99dfd0ada1ab8658aa219e9db7fafbc1be24bbbd78c2b27e",
+      "exact": false,
+      "originalBytesUnchanged": true,
+      "pixelEditing": false
+    },
+    {
+      "id": "machinery-habitat",
+      "path": "assets/openai/hub/fidelity-v195/machinery-habitat.png",
+      "width": 2172,
+      "height": 724,
+      "sha256": "e6519a039619db863fc109b71a7224b25b7d16a02016e91051f9b0705e6dc89b",
+      "exact": false,
+      "originalBytesUnchanged": true,
+      "pixelEditing": false
+    },
+    {
+      "id": "machinery-utility",
+      "path": "assets/openai/hub/fidelity-v195/machinery-utility.png",
+      "width": 2172,
+      "height": 724,
+      "sha256": "7ebef603974e3d528bbe92e7d1fe7067abb655494f2e4998bf3fb564946b8e11",
+      "exact": false,
+      "originalBytesUnchanged": true,
+      "pixelEditing": false
+    },
+    {
+      "id": "machinery-utility-oblique",
+      "path": "assets/openai/hub/fidelity-v195/machinery-utility-oblique.png",
+      "width": 2172,
+      "height": 724,
+      "sha256": "1cf5c0bdadefc09fb02720fc0dd2609b1657dd771028cbd1372239d3d880a09c",
+      "exact": false,
+      "originalBytesUnchanged": true,
+      "pixelEditing": false
+    },
+    {
+      "id": "torrens-walls",
+      "path": "assets/openai/hub/fidelity-v194/torrens-walls.png",
+      "width": 1774,
+      "height": 887,
+      "sha256": "7b323e897b9889a93e5cc0be700725d8bdbfadf4f625556d78b4c4b09d66f07d",
+      "exact": false,
+      "originalBytesUnchanged": true,
+      "pixelEditing": false
+    },
+    {
+      "id": "sevastopol-services",
+      "path": "assets/openai/hub/fidelity-v194/sevastopol-services.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "ead8b90f16de85d39e60cbb6de1bbaa6605f77ed3ce8271f6b68ff41b6795af3",
+      "exact": false,
+      "originalBytesUnchanged": true,
+      "pixelEditing": false
+    }
+  ],
+  "originals": {
+    "machinery-industrial": {
+      "preserved": "Unchanged selected generation original retained outside repository",
+      "functionalAsset": "machinery-industrial.png"
+    },
+    "machinery-habitat": {
+      "preserved": "Unchanged selected generation original retained outside repository",
+      "functionalAsset": "machinery-habitat.png"
+    },
+    "machinery-utility": {
+      "preserved": "Unchanged selected generation original retained outside repository",
+      "functionalAsset": "machinery-utility.png"
+    },
+    "machinery-utility-oblique": {
+      "preserved": "Unchanged selected generation original retained outside repository",
+      "functionalAsset": "machinery-utility-oblique.png"
+    }
+  },
+  "rejectedCandidates": [
+    {
+      "reason": "Tall towers/booth did not fit the real native aspect ratios; replaced before integration by compact source-specific reconstructions.",
+      "sha256": "ec31b95f73ce5a0a927827a6c24bbefacea4b30c752434f66d04bf14232b6b6c"
+    },
+    {
+      "reason": "Quarantine interior clearance too low at native source scale; edited to reduce the header/plinth and preserve a truly empty standing chamber.",
+      "sha256": "adae69b024d4e1f3a5a307e54999fd93b3c480e1580bb0f7a70615e788277e5c"
+    }
+  ],
+  "cells": {
+    "reactor": {
+      "assetId": "machinery-industrial",
+      "source": {
+        "x": 28,
+        "y": 176,
+        "w": 433,
+        "h": 491
+      },
+      "footSourceY": 489,
+      "reference": "brad-wright-lobby-tower-engineering",
+      "projection": "strict-frontal-elevation",
+      "exact": false,
+      "canonExact": false,
+      "adaptation": "compact-tantalus-power-service-column;not-a-canonical-reactor-model"
+    },
+    "scrubber": {
+      "assetId": "machinery-industrial",
+      "source": {
+        "x": 501,
+        "y": 196,
+        "w": 689,
+        "h": 471
+      },
+      "footSourceY": 468,
+      "reference": "brad-wright-lobby-tower-habitation",
+      "projection": "strict-frontal-elevation",
+      "exact": false,
+      "canonExact": false,
+      "adaptation": "compact-three-core-air-treatment-machine"
+    },
+    "booth": {
+      "assetId": "machinery-industrial",
+      "source": {
+        "x": 1222,
+        "y": 192,
+        "w": 946,
+        "h": 476
+      },
+      "footSourceY": 474,
+      "reference": "tunde-glover-actual-game-gemini-kiosk",
+      "projection": "strict-frontal-elevation",
+      "exact": false,
+      "canonExact": false,
+      "adaptation": "unbranded-frontal-operations-booth;native-catwalk-is-separate"
+    },
+    "bunk": {
+      "assetId": "machinery-habitat",
+      "source": {
+        "x": 32,
+        "y": 76,
+        "w": 705,
+        "h": 570
+      },
+      "footSourceY": 568,
+      "reference": "liam-tart-personal-scifi-bunk-room",
+      "projection": "strict-frontal-elevation",
+      "exact": false,
+      "canonExact": false,
+      "interiors": [
+        {
+          "x": 136,
+          "y": 108,
+          "w": 480,
+          "h": 145
+        },
+        {
+          "x": 136,
+          "y": 331,
+          "w": 480,
+          "h": 145
+        }
+      ],
+      "adaptation": "two-berth-tantalus-arrangement;personal-reference-not-shipped-alien-prop"
+    },
+    "quarantine": {
+      "assetId": "machinery-habitat",
+      "source": {
+        "x": 768,
+        "y": 82,
+        "w": 507,
+        "h": 565
+      },
+      "footSourceY": 563,
+      "reference": "brad-wright-hospital-paintover-02",
+      "projection": "strict-frontal-elevation",
+      "exact": false,
+      "canonExact": false,
+      "interiors": [
+        {
+          "x": 104,
+          "y": 93,
+          "w": 348,
+          "h": 419
+        }
+      ],
+      "silhouette": [
+        [
+          72,
+          0
+        ],
+        [
+          432,
+          0
+        ],
+        [
+          507,
+          76
+        ],
+        [
+          507,
+          530
+        ],
+        [
+          486,
+          565
+        ],
+        [
+          18,
+          565
+        ],
+        [
+          0,
+          530
+        ],
+        [
+          0,
+          76
+        ]
+      ],
+      "adaptation": "empty-isolation-unit-from-clinical-surround-design;function-and-hidden-interior-reconstructed"
+    },
+    "counter": {
+      "assetId": "machinery-habitat",
+      "source": {
+        "x": 1315,
+        "y": 313,
+        "w": 841,
+        "h": 333
+      },
+      "footSourceY": 331,
+      "reference": "tunde-glover-actual-game-marshal-hq-desk",
+      "projection": "strict-frontal-elevation",
+      "exact": false,
+      "canonExact": false,
+      "surface": {
+        "x": 4,
+        "y": 94,
+        "w": 833,
+        "h": 3
+      },
+      "occupied": true,
+      "silhouette": [
+        [
+          197,
+          0
+        ],
+        [
+          634,
+          0
+        ],
+        [
+          671,
+          18
+        ],
+        [
+          744,
+          18
+        ],
+        [
+          787,
+          89
+        ],
+        [
+          841,
+          94
+        ],
+        [
+          841,
+          333
+        ],
+        [
+          0,
+          333
+        ],
+        [
+          0,
+          94
+        ],
+        [
+          54,
+          89
+        ],
+        [
+          96,
+          22
+        ],
+        [
+          163,
+          22
+        ]
+      ],
+      "adaptation": "frontal-tantalus-armory-counter;marshal-desk-role-adapted"
+    },
+    "cylinder": {
+      "assetId": "machinery-utility",
+      "source": {
+        "x": 238,
+        "y": 10,
+        "w": 206,
+        "h": 699
+      },
+      "footSourceY": 697,
+      "reference": "tunde-engineering-hardware-and-asc-nostromo-services",
+      "projection": "strict-frontal-elevation",
+      "exact": false,
+      "canonExact": false
+    },
+    "cable-spool": {
+      "assetId": "machinery-utility",
+      "source": {
+        "x": 652,
+        "y": 79,
+        "w": 573,
+        "h": 630
+      },
+      "footSourceY": 628,
+      "reference": "tunde-engineering-hardware-and-asc-nostromo-services",
+      "projection": "strict-frontal-elevation",
+      "exact": false,
+      "canonExact": false
+    },
+    "hose-reel": {
+      "assetId": "machinery-utility",
+      "source": {
+        "x": 1428,
+        "y": 98,
+        "w": 548,
+        "h": 537
+      },
+      "footSourceY": 535,
+      "reference": "tunde-engineering-hardware-and-asc-nostromo-services",
+      "projection": "strict-frontal-elevation",
+      "exact": false,
+      "canonExact": false
+    },
+    "cylinder-oblique": {
+      "assetId": "machinery-utility-oblique",
+      "source": {
+        "x": 208,
+        "y": 8,
+        "w": 225,
+        "h": 705
+      },
+      "footSourceY": 703,
+      "reference": "tunde-engineering-hardware-and-asc-nostromo-services",
+      "projection": "parallel-oblique",
+      "exact": false,
+      "canonExact": false,
+      "projectionDxPerY": 1.5833333333333333
+    },
+    "cable-spool-oblique": {
+      "assetId": "machinery-utility-oblique",
+      "source": {
+        "x": 625,
+        "y": 62,
+        "w": 597,
+        "h": 650
+      },
+      "footSourceY": 648,
+      "reference": "tunde-engineering-hardware-and-asc-nostromo-services",
+      "projection": "parallel-oblique",
+      "exact": false,
+      "canonExact": false,
+      "projectionDxPerY": 1.5833333333333333
+    },
+    "hose-reel-oblique": {
+      "assetId": "machinery-utility-oblique",
+      "source": {
+        "x": 1408,
+        "y": 83,
+        "w": 576,
+        "h": 554
+      },
+      "footSourceY": 552,
+      "reference": "tunde-engineering-hardware-and-asc-nostromo-services",
+      "projection": "parallel-oblique",
+      "exact": false,
+      "canonExact": false,
+      "projectionDxPerY": 1.5833333333333333
+    },
+    "torrens-triple-console": {
+      "assetId": "torrens-walls",
+      "source": {
+        "x": 255,
+        "y": 370,
+        "w": 409,
+        "h": 231
+      },
+      "footSourceY": 231,
+      "reference": "liam-tart-torrens-cryowalls-01",
+      "projection": "strict-frontal-elevation",
+      "exact": false,
+      "canonExact": false
+    },
+    "torrens-top-crt": {
+      "assetId": "torrens-walls",
+      "source": {
+        "x": 393,
+        "y": 58,
+        "w": 136,
+        "h": 88
+      },
+      "footSourceY": 88,
+      "reference": "liam-tart-torrens-cryowalls-01",
+      "projection": "strict-frontal-elevation",
+      "exact": false,
+      "canonExact": false
+    },
+    "torrens-cabinet": {
+      "assetId": "torrens-walls",
+      "source": {
+        "x": 393,
+        "y": 609,
+        "w": 134,
+        "h": 109
+      },
+      "footSourceY": 109,
+      "reference": "liam-tart-torrens-cryowalls-01",
+      "projection": "strict-frontal-elevation",
+      "exact": false,
+      "canonExact": false
+    },
+    "torrens-four-lobe": {
+      "assetId": "torrens-walls",
+      "source": {
+        "x": 891,
+        "y": 58,
+        "w": 859,
+        "h": 768
+      },
+      "footSourceY": 768,
+      "reference": "liam-tart-torrens-cryowalls-02",
+      "projection": "strict-frontal-elevation",
+      "exact": false,
+      "canonExact": false,
+      "silhouette": [
+        [
+          360,
+          0
+        ],
+        [
+          490,
+          0
+        ],
+        [
+          490,
+          28
+        ],
+        [
+          720,
+          28
+        ],
+        [
+          795,
+          65
+        ],
+        [
+          855,
+          150
+        ],
+        [
+          859,
+          650
+        ],
+        [
+          810,
+          740
+        ],
+        [
+          740,
+          768
+        ],
+        [
+          95,
+          768
+        ],
+        [
+          30,
+          730
+        ],
+        [
+          0,
+          650
+        ],
+        [
+          0,
+          150
+        ],
+        [
+          60,
+          60
+        ],
+        [
+          125,
+          28
+        ],
+        [
+          360,
+          28
+        ]
+      ]
+    },
+    "sevastopol-service-bay": {
+      "assetId": "sevastopol-services",
+      "source": {
+        "x": 115,
+        "y": 243,
+        "w": 1026,
+        "h": 844
+      },
+      "footSourceY": 844,
+      "reference": "tunde-glover-scrapbook-02-top-middle",
+      "projection": "strict-frontal-elevation",
+      "exact": false,
+      "canonExact": false
+    },
+    "support-cap": {
+      "assetId": "machinery-industrial",
+      "source": {
+        "x": 1344,
+        "y": 194,
+        "w": 682,
+        "h": 13
+      },
+      "footSourceY": 13,
+      "reference": "project-support-from-actual-booth-canopy",
+      "projection": "strict-frontal-elevation",
+      "exact": false,
+      "canonExact": false
+    }
+  },
+  "rearFamilies": {
+    "command": [
+      "torrens-triple-console",
+      "torrens-top-crt"
+    ],
+    "industrial": [
+      "sevastopol-service-bay",
+      "sevastopol-service-bay"
+    ],
+    "habitat": [
+      "torrens-cabinet",
+      "torrens-cabinet"
+    ],
+    "clinical": [
+      "torrens-four-lobe",
+      "torrens-four-lobe"
+    ]
+  },
+  "sourceReferences": [
+    {
+      "id": "brad-wright-lobby-tower",
+      "page": "https://www.artstation.com/artwork/0qgPV",
+      "image": "https://cdna.artstation.com/p/assets/images/images/007/511/938/large/brx-wright-lobby-tower-variants.jpg?1506634119",
+      "authority": "Production concept by Alien Isolation environment concept artist Brad Wright; not proof of an identical shipped reactor/scrubber asset.",
+      "used": "Engineering rightmost red-edge connection rack and Habitation third three-lobe ribbed filter variants",
+      "adaptation": "Compact standalone Tantalus power-service and air-treatment machines; giant overhead supports omitted, proportions/function adapted."
+    },
+    {
+      "id": "brad-wright-hospital",
+      "page": "https://www.artstation.com/artwork/0qgPV",
+      "image": "https://cdnb.artstation.com/p/assets/images/images/007/511/941/large/brx-wright-hospital-paintover-02.jpg?1506634131",
+      "authority": "Published production hospital concept, not a photographed isolation pod.",
+      "used": "Cream clipped surround, red vertical stripe, dark glazing/header, clinical vents/controls",
+      "adaptation": "Empty quarantine chamber, unseen interior and clearance reconstructed for the existing native function."
+    },
+    {
+      "id": "liam-tart-personal-bunk",
+      "page": "https://www.artstation.com/artwork/kl9LA",
+      "image": "https://cdna.artstation.com/p/assets/images/images/000/613/382/large/liam-tart-scifibunk-marketplace-03.jpg?1443928958",
+      "authority": "Liam Tart original personal UE4 Sci-Fi Bunk Room. The artist describes learning UE4; this is explicitly NOT a shipped Alien Isolation/canonical franchise prop.",
+      "used": "Rounded bolted sleeping alcove, curtain, mattress/pillow, warm overhead grille/light",
+      "adaptation": "Two stacked berths and under-bed drawers arranged for Tantalus; outside window removed and no cryogenic identity claimed."
+    },
+    {
+      "id": "tunde-gemini-kiosk",
+      "page": "https://tunde_glover.artstation.com/projects/obooow",
+      "image": "https://cdna.artstation.com/p/assets/images/images/069/672/084/large/tunde-glover-ai-game-008.jpg?1700696016",
+      "authority": "Actual game shot published by production environment artist Tunde Glover.",
+      "used": "Cream curved counter, glazing posts, canopy lamp, small internal console",
+      "adaptation": "Frontal wider/lower operations booth with no GEMINI logo, stairs, duplicate catwalk or baked person. Same native operations contact retained."
+    },
+    {
+      "id": "tunde-marshal-hq-desk",
+      "page": "https://tunde_glover.artstation.com/projects/obooow",
+      "image": "https://cdna.artstation.com/p/assets/images/images/069/672/112/large/tunde-glover-ai-game-018.jpg?1700696056",
+      "authority": "Actual game Marshal HQ shot, asset dressing by Tunde Glover.",
+      "used": "Integrated service counter with upper readouts and lower dark cabinet fronts",
+      "adaptation": "Frontal armory counter; role/proportions adapted, no claim of canonical weapons counter identity."
+    },
+    {
+      "id": "tunde-engineering-hardware",
+      "page": "https://tunde_glover.artstation.com/projects/n0qqPo",
+      "image": "https://cdnb.artstation.com/p/assets/images/images/069/831/117/large/tunde-glover-ai-scrapbook-002-large.jpg?1701118159",
+      "authority": "Published production engineering kit.",
+      "used": "Pipe clamps, flexible hose, dull brass couplings and worn metal finish",
+      "adaptation": "Complete cylinder/cable-spool/hose-reel arrangements are new project utility designs. The source does NOT establish those three complete object identities."
+    },
+    {
+      "id": "asc-nostromo-services",
+      "page": "https://theasc.com/article/behind-the-scenes-of-alien/",
+      "image": "https://theasc.com/wp-content/uploads/2026/04/Alien-Corridor-1.jpg",
+      "authority": "ASC published actual Alien corridor/set photograph.",
+      "used": "Dense practical metal services and rubber hose finish",
+      "adaptation": "No pipe dimensions or exact named prop inferred."
+    },
+    {
+      "id": "liam-tart-torrens-production",
+      "page": "https://pogop.artstation.com/projects/Ze1zN",
+      "authority": "Actual published textured Torrens production cryowall models, reused from admitted V194 PNG original.",
+      "used": "Complete triple-CRT console, separate top CRT, closed lower cabinet and four-lobe central-monitor module",
+      "adaptation": "Passive rear equipment arrays use only complete identifiable source objects inside existing admitted bays; no full scene/chair collage."
+    }
+  ],
+  "technical": {
+    "sourceSelection": "Alpha>=192 rectangles measured individually; useful capacity and contact lines manually measured on visible physical features, never assumed grid cells.",
+    "silhouetteClips": "Quarantine, counter and complete Torrens four-lobe module use explicit physical-outline polygons to exclude generated matte outside the object. Original pixels remain untouched. Quarantine top cloud is outside the chosen physical silhouette.",
+    "projection": "Uniform sprite scale only. Separate oblique utility originals for maintenance-spine; no skew of a frontal prop into a fabricated isometric view. Oblique hidden faces are reconstructed, not measurements.",
+    "supportPolicy": "Original opaque feet and original one-way-top X/Y/W preserved. A real narrow source-metal cap is painted at each unchanged collider top to explain the support visibly; it adds no collider.",
+    "capacityPolicy": "Native lying-adult110px and standing-adult104px must fit actual new interiors. Counter worktop Y and enough useful width preserved; unavailable/incompatible artwork returns null before painting.",
+    "boothPolicy": "No collider or saved depth. Its real opaque foot is mounted on existing catwalk316 instead of old opaque bottom290.32. Existing operations action and generous E socket are not moved.",
+    "rearPolicy": "Only getHubRearEquipmentLayoutV134 admitted entries are consumed, preserving target/socket/drift envelope and native omission. Nine placements in baseline6480506e; no invented rear object on forbidden wall."
+  },
+  "prompts": {
+    "industrial": "Create a production game sprite sheet with exactly THREE separate complete machinery objects, arranged left to right with generous transparent gaps. Genuine transparent RGBA outside each object. Strict FRONTAL ORTHOGRAPHIC ELEVATION for all three: all horizontal lines parallel, no visible top planes, no receding side faces, no vanishing points, no floor, no shadow plane. Painted realistic game art in neutral desaturated off-white polymer, dark gunmetal and subdued amber, matching Alien Isolation production kits. Readable at 100–260 pixels wide. This is a declared adaptation of visible production concepts for a Tantalus side-view game, not a claim that the objects are exact canonical reactor models.\nLEFT: a compact vertical ship power-service column derived specifically from the RIGHTMOST ENGINEERING tower variant in reference1 (Brad Wright's Alien Isolation lobby tower concept sheet). Preserve its distinct central tall dark recessed connection rack, red oxide perimeter trim, two lower chamfered side service lobes, short cable bundles at shoulders and segmented armored pedestal. Reconstruct the visible motif as one self-contained compact upright machine, about 0.85 width to 1 height. Do not copy the giant flying overhead support arms, hanging cut cables, or environmental room architecture. Flat front; no oval top cap. No labels or numbers.\nCENTER: a wider air-treatment service assembly derived specifically from the THIRD HABITATION tower variant in reference1: preserve the prominent cream vertical ribbed central filter core and TWO smaller ribbed side filter lobes with angular peripheral gunmetal casing. Turn that visible filtering assembly into a self-contained floor-mounted compact machine, about 1.3 width to 1 height, with a continuous stable low base, visible intake/exhaust coupling stubs and restrained brass clamps. Its three ribbed cores must remain distinct and plausible; no CRT replacing a filter, no blank box. Native role is a Tantalus scrubber adaptation; do not pretend canonical dimensions.\nRIGHT: a compact glass-front control booth reconstructed from the ROUND GEMINI RECEPTION KIOSK in reference2 (Tunde Glover's actual-game shot). Preserve the cream rounded lower counter/plinth, two slender front glazing posts, transparent/dark glass upper panels, thin rectangular canopy light, and small visible console inside. Present its exact FRONT elevation so the counter is horizontally straight/symmetric without a visible top plane; total width roughly twice height. NO stairs, platform, railing, surrounding walls, people, floor, or detached props. No GEMINI lettering or other text on its lower panel: leave a real unlettered inset light-box panel for the game to label. The upper glass must show only its own compact console, not a second room or exterior scene. Base/pedestal visibly touches one horizontal foot line.\nUse reference3 only for fine service-pipe/clamp/material consistency, never as a replacement for the three source-specific shapes. Each object fully isolated and uncropped, enough border to preserve its whole base and highest canopy. No captions, grid lines, watermarks, logos, invented writing or environmental collage. Keep the three identities distinct and physically frontal.",
+    "industrialCorrection": "Edit ONLY the three object silhouettes in the supplied sprite sheet to fit the following front-elevation game sockets, preserving their source-specific details and finish. Keep exactly three objects left to right with transparent alpha. Do not retain the current overly tall proportions. This is a deliberate compact Tantalus adaptation, not nonuniform runtime stretching.\nLEFT power-service machine: compact broad upright body with WIDTH 0.87 times HEIGHT. Shorten/remove excess upper scaffolding stages; let the side chamfered red-edged service lobes rise to just below the top so most of the full silhouette is substantial machinery. Preserve the central dark vertical connection rack, dark red edge trim, metal lobe panels, shoulder cable bundles and low armored pedestal. Entire new machine approximately340px wide by390px high in its own local frame, no protruding overhead beams, no tall thin tower.\nCENTER scrubber: WIDTH1.31 times HEIGHT. Shorten the central ribbed filter so its top is just slightly above the TWO side ribbed lobes; widen side filter lobes naturally and bring them up. Preserve central and two side ribbed cream filters as three distinct elements, U-shaped pipe runs at sides, gunmetal casing and flat continuous machine base. Entire new machine approximately520px wide by397px high, no tall antenna, no extra third side lobe.\nRIGHT glass control booth: WIDTH TWO times HEIGHT. Make the glass window, canopy and cream curved counter body substantially WIDER and LOWER while keeping upright glass posts and the same small console inside. Lower counter/plinth only aboutone-third of full height; upper glass two-thirds. Wide thin horizontal canopy light, flat stable bottom. Entire new booth approximately800px wide by400px high. Reconstruct in frontal elevation, no visible top surfaces, no perspective side walls, no floor/platform/railings/stairs, no letters or logos, no external wall visible behind the object. Upper glass stays a dark tinted EMPTY glazed kiosk with only its own console.\nAll complete silhouettes uncropped and cleanly separated with generous transparent gutters, coherent diffuse neutral lighting and weathered polymer/metal. The new aspect ratios take priority over the old image silhouette; preserve the recognizable hardware design within these deliberate compact proportions. No borders, text, watermarks or cast shadows.",
+    "habitat": "Create a production side-view game sprite sheet with exactly THREE distinct complete objects, left to right, each isolated with real transparent RGBA margins. STRICT FRONTAL ORTHOGRAPHIC ELEVATIONS: no visible top surfaces, no perspective side walls, no receding footprint, no drop shadow plane, no floor or room scenery. Coherent neutral off-white polymer and worn dark gunmetal realistic painted art matching the provided references, readable at 160–220 pixels wide. These are explicit Tantalus adaptations of visible source designs; do not invent canon names or measurements.\nLEFT: one DOUBLE CREW BUNK module. Use the actual framed sleeping alcove, curtain, mattress/pillow, bolted rounded bronze-gray perimeter and small overhead grille/light visible in reference1 (Liam Tart's personal Sci-Fi Bunk Room). Make TWO stacked individual open sleeping alcoves in one compact freestanding front-facing module, an explicit Tantalus layout adaptation. Both mattresses are horizontal side elevations long enough for an adult; distinct pillows at the same end, gathered short curtain edges, shallow under-bed stowage, no glass lid, no cryogenic machinery, no screens or exterior window behind the bed. The closed perimeter frame has a stable continuous low foot. Rough overall width 1.35 times height. No apparent third bed, no ladder floating across the whole module, no branding. Do not claim this personal-project reference is a shipped Alien prop.\nCENTER: one upright clinical isolation/decontamination chamber for the existing quarantine bay. Its visible design is derived specifically from reference2 (Brad Wright's Alien Isolation hospital concept): cream clipped-corner medical surround, narrow dark glazed upper band, red vertical perimeter stripe, left small physical diagnostic/control strip, lower dark vent grid and reinforced plinth. Reconstruct this language as a compact human-scale sealed clear-front containment unit with a visibly EMPTY upright chamber, clear/tinted glass and a flat interior standing deck. Near-square overall width to height. No specimen, person, blood, bed, door opening, corridor scene, external medical symbol or readable text. This is a project-function adaptation of the referenced clinical wall/door design, not an asserted canonical isolation unit. Keep its useful clear interior at least about half overall width and about two-thirds overall height; the interior must remain visibly unobstructed.\nRIGHT: a broad armory service counter reconstructed from the physical service desk visible in reference3 (Tunde Glover actual-game Marshal HQ). Preserve its cream beveled metal body, dark lower cabinet fronts, integrated small recessed control/data panels and slim flat worktop/front lip. Translate the desk to front elevation: no visible receding tabletop, no side faces, no chair or person. A short low back control housing can rise behind the worktop, but the useful counter edge must form one straight horizontal line, around 60 percent of the full object's height from its top. Strong cabinet/base below it; no gun rack or loose weapons, no generic blank plate. Total width about 1.65 times full height. Keep a clean continuous foot line and enough empty worktop capacity to support the native game contract. No text/logos/readable screen content. All three full silhouettes uncropped, consistent diffuse lighting, no glow that could hide alpha edges, no labels or borders.",
+    "habitatCorrection": "Edit ONLY the CENTER clinical chamber in this sprite sheet; keep the left double bunk and right counter design and their arrangement. Transparent RGBA background, strict frontal orthographic elevation, no pixel stretching. The center unit must fit a standing human in its clear interior while keeping its current total near-square footprint. Increase the glazed clear interior height to at least70 percent of total unit height. Specifically reduce the tall black header band to a thin dark strip and reduce the tall lower vent plinth to a short low vent, letting the actual clear glass chamber extend upward and downward. Preserve the cream clipped-corner housing, narrow red vertical perimeter stripe, left diagnostic button strip, clear EMPTY chamber, small internal upper lamp and actual flat standing floor. A standing person's head/feet space must genuinely be empty, no blocked lower cavity. The useful clear height from inner ceiling to actual standing floor should be aboutthree-quarters of outer unit height. Do not make the entire center unit taller, keep full outer base aligned with the two neighbors. Source identity remains the clinical clipped surround and red stripe; source function is an explicitly adapted Tantalus isolation chamber. No bed, no person, no anatomy, no new writing, no floor outside object. Remove colored/white fringe outside all physical silhouettes; real transparency with clean preserved object edges. Do not alter the other two objects' construction or add extra objects.",
+    "utility": "Create a small production sprite sheet with exactly THREE independent industrial service props, left to right, on genuine transparent RGBA. Strict FRONT orthographic elevation; no visible top surfaces, no perspective receding side or floor, no shadow plane. Coherent Alien Isolation/Nostromo workshop finish, desaturated gray steel, black rubber, small dull brass couplings. These are explicit Tantalus utility adaptations made from the visible pipe, flexible hose and clamp language of references1 and2, not named canonical franchise props. Avoid invented electronics, glowing sci-fi cores, labels or logos.\nLEFT: a tall narrow upright pressure cylinder, a real round tank seen in front elevation with gently curved shoulders but NO elliptical top surface, small top valve with brass fitting, two reinforced dark horizontal clamp bands, one narrow longitudinal service gauge, stable small flat shoe/base. Width about .45 times height. No wheeled trolley, no external bracket extending outside silhouette.\nCENTER: a floor cable spool in strict round front elevation, two dark steel rim rings with restrained bolts, thick coiled black cable visible within the annulus, solid hub and short low two-foot support cradle touching the same foot line. No oblique ellipse or wide visible top, no dangling power cord beyond the mounting footprint. About equal width and height.\nRIGHT: a wall-mounted hose reel in circular front elevation, sturdy square clipped-corner bracket behind it, black flexible hose coiled neatly around a metal hub, small brass hose connector docked at the lower right, visible four mounting bolts. Equal width and height; no floor stand. The source pipe hardware and clamp materials should be recognizable, the complete prop arrangement is an honest project adaptation. Each full physical object uncropped, clean alpha outside, generous transparent gaps. No title, watermark, grid, writing, people or scene.",
+    "utilityOblique": "Create a SECOND CAMERA VARIANT of these same three utility props, same order, finish and design identity, as a parallel-oblique industrial side-view game projection. Do not redesign any prop. Transparent RGBA background, no scene, no floor, no shadow plane. All verticals stay vertical and all corresponding edges parallel; absolutely no vanishing points.\nThe true FRONT FACE of each prop is the same vertical face as in this reference, displaced slightly DOWN and RIGHT from its rear face. Show only a narrow LEFT return and narrow TOP return: the object extrudes back toward UPPER LEFT. The projection of depth is consistently dx19,dy12 toward down-right (or -19,-12 for its rearward return). The visible depth return should be restrained, about5 percent of object height, not a deep isometric viewpoint. Do not show a RIGHT return; do not tilt the whole sprite or shear its front face.\nLEFT identical pressure cylinder with the same valve, brass coupling, two dark clamp bands, narrow service gauge and foot. Its very small elliptical top shoulder follows that same parallel oblique depth; vertical tank stays upright, no large receding top disk. CENTER identical round cable reel, unchanged circular FRONT flange, narrow left/up dark rear flange and thin parallel mounting return, same low stable support feet. RIGHT identical square-backed hose reel with unchanged circular FRONT coil/hub, the same bottom-right brass connector, small parallel left/top bracket thickness only. All three complete uncropped silhouettes at one stable bottom datum, generous transparent gaps. Realistic worn desaturated gray steel, black rubber, dull brass, no writing or glowing details. This is a declared camera/hidden-face reconstruction of project adaptations, not a measured canonical asset."
+  },
+  "consumers": {
+    "main": "hub-game.js drawInteractionProp: propPlacementV139",
+    "secondary": "hub-room-dressing-v134.js bitmap bunk plus cylinder/cable-spool/hose-reel",
+    "booth": "hub-room-life-v136.js drawModularHangar back renderStack; actual actor imported as DROPSHIP_HANGAR_ART_V55.controlBooth (id dropship-hangar-control-booth)",
+    "rear": "hub-room-parallax-v134.js native admitted equipmentPanels loop before border/mounting feet"
+  },
+  "validation": {
+    "state": "six native-plan tests passed; Chromium component16 real-asset comparison inspected; parent native runtime QA pending",
+    "test": "scripts/verify-hub-decor-machinery-v195.mjs",
+    "nativeBaseline": "6480506ec7ad",
+    "limitation": "Concept-derived/project-specific objects and real scale adaptations must not be summarized as all35 rooms canon-exact.",
+    "nodeCommand": "node --test --test-isolation=none --test-reporter=spec scripts/verify-hub-decor-machinery-v195.mjs",
+    "nodeResult": "6/6 passed",
+    "component": {
+      "script": "/tmp/qa-hub-decor-machinery-v195.cjs",
+      "screenshot": "/tmp/tantalus-machinery-v195-components.png",
+      "scope": "Real Chromium Canvas with actual PNGs and the original6480506e native contracts; five main, booth, six utility camera variants and four rear families. Component rendering does not establish a gameplay traversal.",
+      "result": "16/16 received raster paint; feet624 and native support-cap X/Y/W aligned; booth mounted at316; no source nonuniform stretch."
+    },
+    "secondaryBunk": "With complete traversal reservations the optional catalogue bunk is omitted, not relocated or manufactured. Its retained catalogue source contract is separately tested when admitted.",
+    "evacuationBank": "No admissible primary reference identified for a bank of escape craft in the reviewed source set. Cryobeds and unidentified Tunde wall pods are not relabelled as evacuation pods; no new escape route or canonical bank invented.",
+    "boothRegression": "An initial isolated component fixture mistakenly used the PNG filename as an actor ID; it did not test the runtime guard. Corrected helper and test import the actual native controlBooth object, locate its real hangar316 catwalk and verify the machinery-industrial drawImage without a kind override. Parent full native capture must prove this real branch before completion."
+  }
+}

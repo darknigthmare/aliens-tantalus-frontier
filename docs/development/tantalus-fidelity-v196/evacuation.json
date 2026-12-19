@@ -1,0 +1,165 @@
+{
+  "schema": 196,
+  "baseline": "dae4e560",
+  "scope": "escape-pods passive rear-equipment berths only",
+  "identity": "Original Tantalus single-seat survival craft with detachable pressure shell, shallow bolted cradle, oxygen reserve and cold-gas nozzles.",
+  "exact": false,
+  "canonExact": false,
+  "sourceStatus": "Original project design. Not a reconstruction of the multi-person Alien 3 EEV, not a renamed Torrens cryobed, and not a playable doorway.",
+  "reviewedReferences": [
+    {
+      "url": "https://tunde_glover.artstation.com/projects/n0qqPo",
+      "author": "Tunde Glover",
+      "object": "Alien Isolation engineering wall modules, chamfered pressure surrounds, pipework and bolted industrial materials; scrapbook board 02.",
+      "use": "Material and construction-language research only. This published work does not establish a bank of evacuation craft. The selected final capsule seed was generated from text, without copying a source photograph."
+    },
+    {
+      "url": "https://tunde_glover.artstation.com/projects/obooow",
+      "author": "Tunde Glover",
+      "object": "Actual-game environment 11: a closed iris in a chamfered engineering housing.",
+      "use": "Confirms the distinction between an architectural hatch and detachable survival equipment; no iris or game doorway is reclassified as a capsule."
+    },
+    {
+      "url": "https://catalog.afi.com/Film/59175-ALIEN-3",
+      "object": "Film catalogue, also cited by the repository's Fiorina reference set.",
+      "use": "Narrative context only. Neither this catalogue nor the reviewed recorder shot establishes the hidden dimensions or docking layout of a Tantalus survival craft."
+    }
+  ],
+  "unknowns": [
+    "No primary or licensed source in the reviewed repository reference set establishes the appearance of a Tantalus evacuation-craft bank. This original design does not resolve franchise canon.",
+    "The rear hull, propulsion engineering, pressure integrity, actual physical dimensions and release mechanism are not documented or simulated.",
+    "The closed craft's interior is hidden. Its capacity is an inference from the paired original open design, not additional visible evidence.",
+    "The open craft is a static equipment illustration. The native evacuation command does not animate this cover or create a walkable aperture."
+  ],
+  "assets": [
+    {
+      "id": "evacuation-open",
+      "path": "assets/openai/hub/fidelity-v196/evacuation-open.png",
+      "dimensions": [1611, 976],
+      "bytes": 2457335,
+      "sha256": "c05eadf4345498adf6f9772d67a2953a0521ee41fce83f0fda4eb8463a3e4f31",
+      "sourceCrop": {"x": 36, "y": 49, "w": 1541, "h": 890},
+      "alpha16Bounds": [36, 49, 1577, 940],
+      "alpha192Bounds": [37, 50, 1576, 939],
+      "opaqueFootSourceY": 890,
+      "clearInteriorSource": {"x": 194, "y": 281, "w": 1152, "h": 390},
+      "clearanceMeasurement": "Inspected rectangle above the thin mattress, between both chamfered end walls, without a ceiling light, internal pipe or vertical cushion occupying it.",
+      "pixelEdits": false,
+      "processing": "Original ImageGen output copied byte for byte. Renderer crops the measured subject and excludes the final soft-alpha fringe row; no programmed pixel cleanup, alpha removal, resampling or atlas repacking."
+    },
+    {
+      "id": "evacuation-closed",
+      "path": "assets/openai/hub/fidelity-v196/evacuation-closed.png",
+      "dimensions": [1611, 976],
+      "bytes": 2717284,
+      "sha256": "c01454c3a6078935ccac75dd3cb0fe60da231306d03c30f9ad9aacc17cc53941",
+      "sourceCrop": {"x": 34, "y": 45, "w": 1548, "h": 894},
+      "alpha16Bounds": [34, 45, 1582, 941],
+      "alpha192Bounds": [35, 46, 1581, 939],
+      "opaqueFootSourceY": 894,
+      "clearInteriorSource": null,
+      "wallConsoleBeamSource": {"x": 540, "y": 919, "w": 490, "h": 18},
+      "wallConsoleStrapSource": {"x": 220, "y": 300, "w": 40, "h": 580},
+      "pixelEdits": false,
+      "processing": "Original ImageGen output copied byte for byte. Native crop excludes soft-alpha fringe rows. The console and wall straps use isotropic crops from this same original, without editing pixels."
+    }
+  ],
+  "generation": {
+    "tool": "image_gen.imagegen",
+    "transparentBackground": true,
+    "seedInputImages": [],
+    "seedSha256": "91197d6a4b5f56209c10fc9c4b6ae487053ae00c4575e7d8841e675965e6a6e6",
+    "seedPrompt": "Generate exactly ONE ORIGINAL TANTALUS single-person evacuation spacecraft sprite, EMPTY OPEN SIDE, on a PORTRAIT canvas approximately1024 pixels WIDE by1536 pixels HIGH. Do not use a very wide landscape canvas. The craft itself is horizontal and occupies only the center of the portrait canvas, with generous fully transparent space above and below. The sprite exterior width:height should be1.65:1. It must be SHORT AND TALL, not a thin narrow tube. Human cavity: clear continuous inside WIDTH equals82percent of the FULL external sprite width; clear HEIGHT ABOVE mattress top equals28percent of FULL external sprite width. For example full object width1000, height600, clear cabin fromx90tox910 andy100toy380, mattress top at380. This physically generous empty space is mandatory for a bulky armored adult lying supine, not a cramped short coffin.\nMake a believable 1980s industrial emergency rescue pod in a bolted shallow cradle, strict orthographic SIDE ELEVATION without any perspective. A thick chamfered pressure tube with no separate nose or tail; thin end bulkheads, one continuous open padded human chamber, left head cushion and small right foot pad, two slim loose dark safety harnesses. Chamber open toward camera as a technical game depiction; side hatch cover removed and not shown. Off-white slightly dirty painted shell, muted orange rescue stripes, graphite dark heat-shield belly, small cold-gas nozzle group below right end, small oxygen tank beneath long mattress. Two strong short triangular cradleclamps and shallow bolted feet support object on one horizontal ground line. Bolts, latches, metal seams, hoses and small practical details, realistic photo-painted videogameasset rendering. This is an original compact SINGLE-PERSON Tantalus survival craft, NOT any named canonical Alien EEV and NOT a cryosleep bed or hospital unit. No logos or text. Whole exterior, entire cradle and every foot safely within canvas. TRUE TRANSPARENT RGBA background zeroalpha, no floor, no castshadow outsideobject, no scene, no people, no grid, no border, no extra prop. One isolated complete sprite, neutral diffuse lighting.",
+    "thinMattressInputSha256": "91197d6a4b5f56209c10fc9c4b6ae487053ae00c4575e7d8841e675965e6a6e6",
+    "thinMattressOutputSha256": "4a0c84580eb1af30aa1989c4643de4015009e7e8fab6694127b69edf3e1ba34f",
+    "thinMattressPrompt": "Edit this exact original rescue capsule, preserve whole outer shell, clamps, oxygen tank, thrusters, grounded cradlefeet and orthographic view. Correct ONLY the EMPTY HUMAN CHAMBER so an armored adult fits: move the MATTRESS TOP DOWN ALMOST TO THE LOWER HATCH RIM. Replace the thick raised sofa cushion with a very THIN flat dark mattress at the BOTTOM of the opening, around the same horizontal line as the lower inner rim. Remove BOTH big upright side pillows and replace them with only one small THIN flat headrest at the extreme left, flush with the lowered thin mattress. The full empty chamber width must run from near left inner rim to near right inner rim, uninterrupted. The clear VERTICAL SPACE ABOVE THE MATTRESS must be almost the ENTIRE height of the chamfered front opening, not just its upper half. Two loose safety straps lie flat on the lowered thin mattress, NOT hanging across the clear interior. No vertical pillow blocking horizontal adult length. This is an EMPTY survival capsule, not a padded sofa. Preserve object exterior dimensions and generous transparent margins. Realistic painted detail, strict side elevation, no perspective, no floor, no outside shadow, no text, no people, no second object. TRUE transparent RGBA background.",
+    "openInputSha256": "4a0c84580eb1af30aa1989c4643de4015009e7e8fab6694127b69edf3e1ba34f",
+    "openPrompt": "Edit this exact original survival craft sprite to make the main HUMAN COMPARTMENT substantially TALLER. Increase the vertical HEIGHT of the large open human chamber by50percent: EXTEND ITS BOTTOM DOWNWARD, moving the thin mattress and lower hatch lip much lower, while shortening the low belly tank band and pedestal height to make room. Do not shrink the image or flatten it. The empty compartment should dominate almost the whole tall body. Remove the fluorescent light and all internal hanging pipes/boxes from inside the cavity; put technical fittings outside on top of the shell. The full cavity should be a clean empty dark warmgray padded space, continuous fromxjustinsideleftwall toxjustinsiderightwall. Target a simple uninterrupted RECTANGULAR clear space whose width is at least75percent of FULL craft width and height is at least25percent of FULL craft width, ABOVE the very thin mattress. Do not count mattress thickness as clear height. The clear rectangle must fit between the end walls, not under a pipe or light or pillow. Thin mattress at bottom and two slim loose straps lying flat; no large pillow. Preserve the original ivory orange aerospace shell, perimeter hatch rim, coldgas nozzles belowright, small oxygen tank directlyunderfloor, two shallowboltedcradlefeet and mainfootbeam. Outer craft now has shorter pedestal but taller accommodation. Strict orthographic side view, keep fullsprite complete within transparent margin, realistic detailed neutral-light gameasset. TRUE transparent RGBA background, no floor, no outside shadow, no people, no letters, no text or logos. One complete object only.",
+    "closedInputAsset": "assets/openai/hub/fidelity-v196/evacuation-open.png",
+    "closedPrompt": "Make the CLOSED version of this EXACT original Tantalus rescue capsule. Preserve exterior silhouette, outer dimensions, top liftingeyes and allpipes, oxygen tank, thruster nozzles, cradlefeet and complete bottombeam, the exact same camera and identical proportions. Change ONLY the large open side chamber into a closed protective pressurehatch: pale weathered ivory metal matching the outside shell, muted orange side strips, a SMALL round dark amber inspection porthole at upper left, three mechanicallatches low on the hatch, small simple vent on right. Hatch should read as the fitted armored side cover of this compact detachable emergency spacecraft, not a building doorway. No new doorframe, no new pedestal, no stairs, no person, no markings, no text, no logos. Strict orthographic side elevation, realistic painted gameasset detail, same original design, full object intact with generous transparent margins all around. TRUE transparent RGBA background, no floor, no outside shadow, no extra objects or variants. Exactly ONE closed rescue capsule.",
+    "rejectedPreviews": "Earlier two-row atlases and raised-mattress previews remain outside the repository. They failed actual adult cabin width or height checks and are not runtime sources.",
+    "actualOutputPolicy": "The model did not follow every requested canvas ratio. Runtime uses actual decoded dimensions and measured source geometry, never prompt dimensions or an assumed grid.",
+    "alphaPolicy": "The unchanged original can contain alpha1 noise at a canvas corner. The measured subject crops exclude those corners; no claim of a pixel-cleaned original is made."
+  },
+  "placements": [
+    {
+      "id": "escape-pods-survival-berth-floor-v196",
+      "socket": {"x": 904, "y": 532, "w": 150, "h": 92},
+      "renderBounds": {"x": 904, "y": 537.3679428942245, "w": 150, "h": 86.63205710577547},
+      "supportY": 624,
+      "support": "native rear-floor contact; two alpha192 source cradle contacts",
+      "clearInterior": {"w": 112.13497728747566, "h": 37.962362102530825},
+      "minimumInterior": {"w": 110, "h": 30},
+      "state": "static empty-open equipment illustration"
+    },
+    {
+      "id": "escape-pods-survival-berth-wall-v196",
+      "socket": {"x": 288, "y": 494, "w": 148, "h": 96},
+      "renderBounds": {"x": 288, "y": 500.52713178294573, "w": 148, "h": 85.47286821705426},
+      "supportY": 586,
+      "support": "passive rear-wall console with two raster straps and a steel beam ending at589.9673469387755; no legs extend to the floor",
+      "visibleInterior": null,
+      "pairedDesignCapacity": {"w": 110.63984425697599, "h": 37.45440292657434},
+      "state": "static sealed equipment illustration"
+    }
+  ],
+  "nativeReservations": {
+    "reviewedCount": 57,
+    "minimumMargin": 3,
+    "preserved": ["return paired face and E envelope", "station E envelope", "catwalk and guardrails", "ladder and climb clearance", "native cargo", "structural pipes", "workbench", "service EVA01", "all admitted batch and enrichment fittings"],
+    "leftCargoTop": 594,
+    "wallConsoleBottom": 589.9673469387755,
+    "rejectedUpperSocket": {"x": 904, "y": 350, "w": 150, "h": 70},
+    "rejection": "The upper proposal overlaps the real EVA01 service clearance at1020,392,120,62. It is not used."
+  },
+  "integration": {
+    "module": "src/hub-evacuation-bay-v196.js",
+    "assetExport": "HUB_EVACUATION_ASSETS_V196",
+    "reservationsExport": "getHubEvacuationReservationsV196",
+    "planExport": "getHubEvacuationBayV196",
+    "rendererExport": "drawHubEvacuationBayV196",
+    "ordering": "After rear wall and floor materials, before native furniture, traversal, interaction prompts and actors.",
+    "reservationRole": "evacuation-bay-v196",
+    "fallback": "Pending, wrong-size or unresolved images issue no draw calls for the affected berth; native scene and commands remain available.",
+    "conflictPolicy": "Omit a berth when a real reservation changes; never relocate it onto a new deck. Ignore only its own explicitly named passive reservation role.",
+    "nativeCommand": "service:escape-pods",
+    "nativeUpgradeId": "pod-annex-readiness",
+    "newColliders": [],
+    "newInteractions": [],
+    "newGraphEdges": [],
+    "newSavedState": null
+  },
+  "validation": {
+    "command": "node scripts/verify-hub-evacuation-bay-v196.mjs",
+    "result": "4 tests passed locally",
+    "coverage": ["actual unchanged PNG hashes, alpha and source foot rows", "actual35 spaces with one eligible annex", "real native room composition and service/furniture reservations", "adult cabin width and height, isotropic drawing and both support heights", "new conflict omission, self-reservation and wrong-world refusal", "missing/incorrect images, resolver fallback and balanced Canvas state"],
+    "browser": {
+      "script": "scripts/qa-tantalus-interior-v196.mjs",
+      "galleryReport": "/workspace/tantalus-v196-evidence/final-frames/report.json",
+      "galleryStatus": "passed",
+      "galleryViews": 41,
+      "gallerySpaces": 35,
+      "revisionObserved": "dae4e5604b732023501450946195a97d1d3ee3fc",
+      "revisionContext": "Frozen V196 working-tree source and raster pins were identical before and after the run; the observed Git revision names the V195 base, not a committed V196 release.",
+      "method": "Declared native h.start rendering fixtures, actual composed game renderer and passthrough Canvas.drawImage observation. The runtime, source PNGs, coordinates and draw commands were not replaced.",
+      "escapePodViews": ["annex-escape-pods-station", "annex-escape-pods-west-detail", "annex-escape-pods-bank"],
+      "bankImage": "/workspace/tantalus-v196-evidence/final-frames/captures/annex-escape-pods-bank.png",
+      "bankReceipt": "/workspace/tantalus-v196-evidence/final-frames/receipts/annex-escape-pods-bank.json",
+      "bankDrawCalls": "/workspace/tantalus-v196-evidence/final-frames/draw-images/annex-escape-pods-bank.json",
+      "bankPose": {"playerX": 640, "playerY": 532, "playerW": 44, "playerH": 92, "cameraX": 0},
+      "verified": [
+        "Both actual PNG body crops were drawn at their declared isotropic targets, with feet at624 and586; both bodies intersected the bank review viewport with positive alpha.",
+        "The actual open cabin retains112.13497728747566 by37.962362102530825 pixels of clear accommodation; the hidden closed interior remains an explicitly labelled paired-design inference.",
+        "The two wall straps and console beam used the declared raster crops; the console ends at589.9673469387755, leaving4.0326530612245 pixels above the retained native case at594.",
+        "Both body calls preceded the actual player and NPC draw calls. Two modules were painted, with no pending images or omitted berth.",
+        "The native receipt has no collision segments, interactions, graph edges or saved state; the existing service:escape-pods command remains the only evacuation control."
+      ],
+      "independentVisualReview": "The actual station and bank captures were inspected after integration. Both craft are visible at a plausible scale beside the92px Marine. The sealed wall craft sits on its console above the retained case; the open craft meets the native floor. The return portal, EVA01, climbing corridor, catwalk and readiness bench remain readable and unobscured. No additional rendering correction was requested.",
+      "routesReport": "/workspace/tantalus-v196-evidence/final-routes/report.json",
+      "routesStatus": "passed",
+      "routesCount": 9,
+      "routesScope": "Separate representative native traversal and booth-access checks for V196; these nine checks do not perform an evacuation launch."
+    },
+    "limits": "Node checks use explicit Canvas and Image doubles; the41-view browser gallery supplies separate native composition evidence. These capsules remain passive scenery. No evacuation launch, cover animation, physical docking release or new playable capsule interior was tested or added; franchise-exact identity and engineering dimensions are not claimed."
+  }
+}

@@ -12,6 +12,7 @@ import { HUB_ANNEX_STATION_ATLAS_V139 as atlas, getHubAnnexStationCellV139 } fro
 import { getHubAnnexFixturePlanV138 } from '../src/hub-annex-fixtures-v138.js';
 import { getHubSpatialPlanV136 } from '../src/hub-spatial-design-v136.js';
 import { getHubRoomProjectionV139 } from '../src/hub-room-projection-v139.js';
+import { HUB_DECOR_STATION_ASSETS_V195, getHubDecorStationCellV195 } from '../src/hub-decor-stations-v195.js';
 
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} differs from ${b}`);
 const reviewed=HUB_ANNEXES_V137.filter(room=>HUB_ANNEX_STATION_IDS_V139.includes(room.id));
@@ -29,7 +30,7 @@ function assertNativeAssetCache(source){
     const subject={annexImagesV71:new Map([[source.id,group]]),annexModularImagesV72:new Map(),
       annexArtSourcesV139:new Map([[source.id,new Map(roles.map(role=>[role,source.art[role]]))]])};
     const loaded=HubGame.prototype.ensureAnnexAssetsV71.call(subject,source.id),prop=loaded.get('prop');
-    assert.equal(loaded,group);assert.notEqual(prop,oldProp);assert.equal(prop.src,atlas.asset);assert.equal(loaded.get('far'),originalFar);
+    assert.equal(loaded,group);assert.notEqual(prop,oldProp);assert.equal(prop.src,getHubDecorStationCellV195(source.id)?.asset||atlas.asset);assert.equal(loaded.get('far'),originalFar);
     assert.equal(HubGame.prototype.ensureAnnexAssetsV71.call(subject,source.id).get('prop'),prop);
   }finally{if(previous===undefined)delete globalThis.Image;else globalThis.Image=previous;}
 }
@@ -38,6 +39,11 @@ test('ten admitted frontal native stations use real opaque192 feet and preserve 
   assert.equal(atlas.admitted,true);assert.equal(reviewed.length,10);assert.equal(Object.keys(atlas.cells).length,10);
   const png=auditWeaponPngV120(fileURLToPath(new URL(`..${atlas.asset}`,import.meta.url)));
   assert.equal(png.sha256,atlas.sha256);assert.equal(png.width,atlas.width);assert.equal(png.height,atlas.height);
+  const currentImages=new Map(HUB_DECOR_STATION_ASSETS_V195.map(asset=>{
+    const image=auditWeaponPngV120(fileURLToPath(new URL(`..${asset.path}`,import.meta.url)));
+    assert.equal(image.sha256,asset.sha256);assert.equal(image.width,asset.width);assert.equal(image.height,asset.height);
+    assert.equal(image.pixelEdits,false);return[asset.path,image];
+  }));
   assert.ok(png.transparentPixels>png.width*png.height*.25);let replaced=0;
   const cells=Object.values(atlas.cells),paintedCounts=cells.map(()=>0);
   for(let y=0;y<png.height;y++)for(let x=0;x<png.width;x++){
@@ -50,15 +56,16 @@ test('ten admitted frontal native stations use real opaque192 feet and preserve 
     const original=structuredClone(source),runtime=getHubAnnexRuntimeGeometryV139(source);
     if(HUB_ANNEX_STATION_IDS_V139.includes(source.id)){
       replaced++;assert.notEqual(runtime,source);assert.equal(Object.isFrozen(runtime),true);
-      const cell=getHubAnnexStationCellV139(source.id),p=runtime.propPlacementV139,s=cell.source;
+      const cell=getHubDecorStationCellV195(source.id)||getHubAnnexStationCellV139(source.id),p=runtime.propPlacementV139,s=cell.source;
+      const currentPng=currentImages.get(cell.asset)||png;
       assert.equal(getHubRoomProjectionV139(source).mode,'2d');assert.equal(cell.projection,'strict-side-elevation');
-      assert.equal(runtime.art.prop,atlas.asset);assert.equal(runtime.station.id,source.station.id);
+      assert.equal(runtime.art.prop,cell.asset||atlas.asset);assert.equal(runtime.station.id,source.station.id);
       assert.equal(runtime.station.action,source.station.action);assert.equal(runtime.station.upgradeId,source.station.upgradeId);
       near(p.renderBounds.w/s.w,p.renderBounds.h/s.h);near(p.renderBounds.y+cell.footSourceY*p.scale,624);
       assert.ok(p.renderBounds.w<=source.station.bounds.w+1e-8&&p.renderBounds.h<=source.station.bounds.h+1e-8);
       const foot=s.y+cell.footSourceY;
-      assert.ok(Array.from({length:s.w},(_,x)=>png.pixelAlpha(s.x+x,foot-1)).some(alpha=>alpha>=192),source.id);
-      for(let y=foot;y<s.y+s.h;y++)for(let x=s.x;x<s.x+s.w;x++)assert.ok(png.pixelAlpha(x,y)<192,source.id+' has hard pixels below its declared foot');
+      assert.ok(Array.from({length:s.w},(_,x)=>currentPng.pixelAlpha(s.x+x,foot-1)).some(alpha=>alpha>=192),source.id);
+      for(let y=foot;y<s.y+s.h;y++)for(let x=s.x;x<s.x+s.w;x++)assert.ok(currentPng.pixelAlpha(x,y)<192,source.id+' has hard pixels below its declared foot');
       assert.equal(runtime.annexRuntimeGeometryV139.registryPreserved,true);assert.equal(runtime.annexRuntimeGeometryV139.artReplaced,true);
       assert.equal(runtime.annexRuntimeGeometryV139.physicalStationRelocated,true);
       if(source.id==='morgue'){
@@ -123,21 +130,22 @@ test('unbound, malformed, unknown and opaque future records are not repainted or
 test('production getter, prompt, bitmap sampling, reserved image and physical support all consume the same runtime station view',()=>{
   for(const source of reviewed){
     const subject=nativeSubject(source),room=subject.currentAnnexV71(),b=room.station.bounds,p=room.propPlacementV139;
+    const descriptor=HUB_DECOR_STATION_ASSETS_V195.find(asset=>asset.path===p.asset)||atlas;
     assert.equal(room,getHubAnnexRuntimeGeometryV139(source));subject.player={x:b.x+b.w/2-22,y:532,w:44,h:92};
     const interaction=HubGame.prototype.nearestAnnexStationV71.call(subject);
     assert.equal(interaction.id,source.station.id);assert.deepEqual(interaction.bounds,b);
     const samples=[];subject.drawCroppedBitmapV72=(_ctx,_image,crop,target)=>samples.push({crop,target});subject.nearestAnnexStationV71=()=>null;
-    HubGame.prototype.drawAnnexPropLayerV71.call(subject,{},room,{complete:true,naturalWidth:atlas.width,naturalHeight:atlas.height});
+    HubGame.prototype.drawAnnexPropLayerV71.call(subject,{},room,{complete:true,naturalWidth:descriptor.width,naturalHeight:descriptor.height});
     assert.deepEqual(samples,[{crop:room.art.alphaBounds.prop,target:b}]);
     for(const key of ['x','y','w','h'])near(subject.annexNativePlacementRenderedV139.target[key],p.renderBounds[key]);
-    assert.equal(subject.annexNativePlacementRenderedV139.asset,atlas.asset);
+    assert.equal(subject.annexNativePlacementRenderedV139.asset,p.asset);
     assert.deepEqual(subject.annexNativePlacementRenderedV139.placement,p);
     assertNativeAssetCache(source);
     if(source.id==='proving-ground'){
       subject.ensureProvingGroundAssetsV81=()=>assert.fail('The admitted runtime atlas must bypass the old range-console source');
-      ProvingHubGame.prototype.drawAnnexPropLayerV71.call(subject,{},room,{complete:true,naturalWidth:atlas.width,naturalHeight:atlas.height});
+      ProvingHubGame.prototype.drawAnnexPropLayerV71.call(subject,{},room,{complete:true,naturalWidth:descriptor.width,naturalHeight:descriptor.height});
       assert.deepEqual(samples.at(-1),{crop:room.art.alphaBounds.prop,target:b});
-      assert.equal(subject.provingGroundConsoleRenderedV136.asset,atlas.asset);
+      assert.equal(subject.provingGroundConsoleRenderedV136.asset,p.asset);
       assert.deepEqual(subject.provingGroundConsoleRenderedV136.sourceOpaqueBounds,room.art.alphaBounds.prop);
       assert.equal(subject.provingGroundConsoleRenderedV136.footAlphaThreshold,192);
       for(const key of ['x','y','w','h'])near(subject.provingGroundConsoleRenderedV136.bounds[key],p.renderBounds[key]);

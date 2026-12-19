@@ -96,67 +96,81 @@ export function getHubRoomServiceMotionV165(time = 0, { reducedMotion = false } 
     pilotOpacity: reducedMotion ? .58 : .58 + Math.sin(t * .65) * .035, reducedMotion: !!reducedMotion };
 }
 
-function plate(ctx, b) {
-  ctx.fillStyle = '#17292b'; ctx.fillRect(b.x, b.y, b.w, b.h);
+function plate(ctx, b, skin = null) {
+  if (!skin?.('mount', b)) { ctx.fillStyle = '#17292b'; ctx.fillRect(b.x, b.y, b.w, b.h); }
   ctx.fillStyle = '#71817a'; ctx.fillRect(b.x, b.y, b.w, 1); ctx.fillRect(b.x, b.y, 1, b.h);
   ctx.fillStyle = '#0a181b'; ctx.fillRect(b.x, b.y + b.h - 1, b.w, 1); ctx.fillRect(b.x + b.w - 1, b.y, 1, b.h);
   for (const x of [b.x + 1, b.x + b.w - 3]) for (const y of [b.y + 3, b.y + b.h - 5]) {
     ctx.fillStyle = '#829087'; ctx.fillRect(x, y, 2, 2); ctx.fillStyle = '#263a38'; ctx.fillRect(x, y, 1, 1);
   }
 }
-function cabinet(ctx, x, y, w, h, tone = '#4b625d') {
-  ctx.fillStyle = '#0b1b1e'; ctx.fillRect(x, y, w, h);
-  ctx.fillStyle = tone; ctx.fillRect(x + 1, y + 1, w - 2, h - 2);
+function cabinet(ctx, x, y, w, h, tone = '#4b625d', skin = null) {
+  if (!skin?.('cabinet', { x, y, w, h })) {
+    ctx.fillStyle = '#0b1b1e'; ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = tone; ctx.fillRect(x + 1, y + 1, w - 2, h - 2);
+  }
   ctx.fillStyle = '#8c9b8b'; ctx.fillRect(x + 2, y + 2, w - 4, 1);
   ctx.fillStyle = '#203b3c'; ctx.fillRect(x + w - 6, y + h * .4, 2, Math.max(3, h * .2));
   ctx.fillStyle = '#1b3334'; for (const yy of [y + 5, y + h - 7]) ctx.fillRect(x + 3, yy, 2, 3);
 }
-function grille(ctx, x, y, w, h) {
-  cabinet(ctx, x, y, w, h, '#405953');
+function grille(ctx, x, y, w, h, skin = null) {
+  cabinet(ctx, x, y, w, h, '#405953', skin);
   ctx.fillStyle = '#172e30'; for (let yy = y + 5; yy < y + h - 4; yy += 4) ctx.fillRect(x + 5, yy, w - 10, 2);
 }
-function pipe(ctx, x, y, h, tone) {
-  ctx.fillStyle = '#13292c'; ctx.fillRect(x, y, 7, h);
-  ctx.fillStyle = tone; ctx.fillRect(x + 1, y, 5, h);
-  ctx.fillStyle = '#8b9c8d'; ctx.fillRect(x + 2, y, 1, h);
-  for (const yy of [y + 2, y + h - 6]) { ctx.fillStyle = '#2c4846'; ctx.fillRect(x - 2, yy, 11, 4); }
+function pipe(ctx, x, y, h, tone, skin = null) {
+  if (!skin?.('pipe', { x, y, w: 7, h })) {
+    ctx.fillStyle = '#13292c'; ctx.fillRect(x, y, 7, h);
+    ctx.fillStyle = tone; ctx.fillRect(x + 1, y, 5, h);
+    ctx.fillStyle = '#8b9c8d'; ctx.fillRect(x + 2, y, 1, h);
+  }
+  for (const yy of [y + 2, y + h - 6]) if (!skin?.('mount', { x: x - 2, y: yy, w: 11, h: 4 })) {
+    ctx.fillStyle = '#2c4846'; ctx.fillRect(x - 2, yy, 11, 4);
+  }
 }
-function valve(ctx, x, y, color) {
+function valve(ctx, x, y, color, skin = null) {
+  if (skin?.('valve', { x: x - 5, y: y - 5, w: 10, h: 10 })) return;
   ctx.fillStyle = '#10292b'; ctx.fillRect(x - 5, y - 5, 10, 10);
   ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.beginPath();ctx.arc(x, y, 4, 0, Math.PI * 2);ctx.stroke();
   ctx.fillStyle = color;ctx.fillRect(x - 4, y - 1, 8, 2);ctx.fillRect(x - 1, y - 4, 2, 8);
 }
 
-export function drawHubRoomServiceDetailsV165(ctx, plan, { time = 0, reducedMotion = false } = {}) {
+export function drawHubRoomServiceDetailsV165(ctx, plan, { time = 0, reducedMotion = false, equipmentPainter = null } = {}) {
   if (!ctx || !plan) return null;
   const motion = getHubRoomServiceMotionV165(time, { reducedMotion });
+  const rasterParts = [];
   ctx.save();
   for (const item of plan.items) {
     const { x, y, w, h } = item.bounds;
     // All painted pixels are confined to the admitted mounting footprint.
     ctx.save();ctx.beginPath();ctx.rect(item.mountBounds.x, item.mountBounds.y, item.mountBounds.w, item.mountBounds.h);ctx.clip();
-    plate(ctx, item.mountBounds);
-    ctx.fillStyle = '#2b4543';ctx.fillRect(x, y, w, h);
+    const skin = (part, bounds) => {
+      const receipt = equipmentPainter?.(ctx, { family: 'service', kind: item.kind, itemId: item.id,
+        part, bounds, projectionDxPerY: item.projectionDxPerY });
+      if (receipt) rasterParts.push(receipt);
+      return receipt;
+    };
+    plate(ctx, item.mountBounds, skin);
+    if (!skin('panel', item.bounds)) { ctx.fillStyle = '#2b4543';ctx.fillRect(x, y, w, h); }
     if (item.kind === 'pipe' || item.kind === 'hygiene') {
-      pipe(ctx, x + 9, y + 3, h - 12, '#627e78');pipe(ctx, x + 29, y + 3, h - 12, '#596d63');
-      valve(ctx, x + 12, y + h * .45, '#92b4a7');valve(ctx, x + 32, y + h * .64, '#b0a17a');
-      cabinet(ctx, x + 48, y + 4, w - 53, h - 13, item.kind === 'hygiene' ? '#7b8980' : '#4c6761');
+      pipe(ctx, x + 9, y + 3, h - 12, '#627e78', skin);pipe(ctx, x + 29, y + 3, h - 12, '#596d63', skin);
+      valve(ctx, x + 12, y + h * .45, '#92b4a7', skin);valve(ctx, x + 32, y + h * .64, '#b0a17a', skin);
+      cabinet(ctx, x + 48, y + 4, w - 53, h - 13, item.kind === 'hygiene' ? '#7b8980' : '#4c6761', skin);
       ctx.fillStyle = '#223d3b';ctx.fillRect(x + 55, y + 10, w - 68, 3);
     } else if (item.kind === 'air') {
       const cx = x + 22, cy = y + (h - 7) / 2;
-      cabinet(ctx, x + 4, y + 3, 37, h - 12);
+      cabinet(ctx, x + 4, y + 3, 37, h - 12, '#4b625d', skin);
       ctx.fillStyle = '#102a2d';ctx.beginPath();ctx.arc(cx, cy, 12, 0, Math.PI * 2);ctx.fill();
       ctx.save();ctx.translate(cx, cy);ctx.rotate(motion.fanAngle);ctx.fillStyle = '#647c71';
       for (let blade = 0; blade < 4; blade++) { ctx.rotate(Math.PI / 2);ctx.fillRect(1, -2, 9, 4); }
       ctx.restore();ctx.fillStyle = '#a7b3a0';ctx.fillRect(cx - 2, cy - 2, 4, 4);
-      grille(ctx, x + 48, y + 3, w - 53, h - 12);
+      grille(ctx, x + 48, y + 3, w - 53, h - 12, skin);
     } else if (item.kind === 'habitat') {
-      grille(ctx, x + 4, y + 3, w * .52, h - 12);
-      cabinet(ctx, x + w * .62, y + 5, w * .3, h - 16, '#5a6e60');
+      grille(ctx, x + 4, y + 3, w * .52, h - 12, skin);
+      cabinet(ctx, x + w * .62, y + 5, w * .3, h - 16, '#5a6e60', skin);
       ctx.fillStyle = '#193334';for (let yy = y + 10; yy < y + h - 14; yy += 4) ctx.fillRect(x + w * .67, yy, w * .16, 1);
     } else {
-      cabinet(ctx, x + 4, y + 3, w * .5, h - 12, item.kind === 'electrical' ? '#5b6a54' : '#48635f');
-      cabinet(ctx, x + w * .6, y + 3, w * .33, h - 12);
+      cabinet(ctx, x + 4, y + 3, w * .5, h - 12, item.kind === 'electrical' ? '#5b6a54' : '#48635f', skin);
+      cabinet(ctx, x + w * .6, y + 3, w * .33, h - 12, '#4b625d', skin);
       ctx.fillStyle = '#16302f';for (let yy = y + 9; yy < y + h - 12; yy += 5) ctx.fillRect(x + 10, yy, w * .28, 2);
       ctx.globalAlpha = motion.pilotOpacity;ctx.fillStyle = '#adc59d';ctx.fillRect(x + w * .69, y + 9, 3, 3);ctx.globalAlpha = 1;
     }
@@ -165,5 +179,5 @@ export function drawHubRoomServiceDetailsV165(ctx, plan, { time = 0, reducedMoti
     ctx.restore();
   }
   ctx.restore();
-  return { ...plan, motion, paintedIds: plan.items.map(item => item.id) };
+  return { ...plan, motion, paintedIds: plan.items.map(item => item.id), rasterParts };
 }

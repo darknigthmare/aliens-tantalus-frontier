@@ -1,0 +1,59 @@
+{
+  "schema": 194,
+  "lot": "tantalus-reference-wall-materials",
+  "state": "produced-integrated-render-qa-in-progress",
+  "exact": false,
+  "canonExact": false,
+  "policy": "Generated originals reconstruct inspected visible franchise designs in a frontal elevation. Tantalus room arrangement, scale and repeated bay placement are project adaptations; canonical dimensions and hidden faces are unverified.",
+  "assets": [
+    {
+      "id": "torrens-walls",
+      "path": "assets/openai/hub/fidelity-v194/torrens-walls.png",
+      "width": 1774,
+      "height": 887,
+      "sha256": "7b323e897b9889a93e5cc0be700725d8bdbfadf4f625556d78b4c4b09d66f07d",
+      "referencePage": "https://pogop.artstation.com/projects/Ze1zN",
+      "referenceImages": [
+        "https://cdnb.artstation.com/p/assets/images/images/000/613/363/large/liam-tart-alien-cryowalls-01.jpg?1428568631",
+        "https://cdna.artstation.com/p/assets/images/images/000/613/364/large/liam-tart-alien-cryowalls-02.jpg?1428568634"
+      ],
+      "source": "Liam Tart production artist: actual textured Torrens cryowall models, inspected left textured half; wireframe duplicates excluded.",
+      "preservedDesign": "Rounded concentric conduit perimeter, three-CRT console and keyboard/cabinet variant, four-lobe panel and center CRT variant, upper CRT on each.",
+      "reconstruction": "Perspective removed for side-view elevation. Ribs and controls approximated by image generation; no exact model, texture or measurements claim.",
+      "sourcePrompt": "Create a production sprite sheet with exactly TWO complete independent wall modules, side by side, on genuine transparent alpha. Use the actual textured LEFT physical models in the two supplied Alien: Isolation Torrens wall reference images as authoritative. Ignore both wireframe duplicate models on the right halves. This is a faithful reconstruction of the visible object designs, not free variations. LEFT SPRITE reproduces reference1's full workstation wall: perimeter rounded chamfered off-white conduits, upper small CRT, three recessed CRT faces across the middle (large center, smaller sides), the keyboard tray and its lower cabinet, side switches and small controls, padded molded surrounds. RIGHT SPRITE reproduces reference2's wall: same chamfered perimeter and parallel conduit ribs, the four nested small molded polygon panels around one small central black CRT/control, and the small top CRT. Preserve their distinct layout, counts and proportions. Do not remove any monitor or replace details with blank central expanses. No invented screens or symbols.\nCamera for BOTH: exact straight-on frontal orthographic elevation; no visible top surface, no side faces, no vanishing points. Reconstruct the camera angle only, keep the visible model identity. Neutral diffuse off-white polymer with restrained wear and light gray shadow grooves, realistic painted game art, readable reduced to about 350px high. Neither sprite contains a floor or room scenery.\nLandscape image about 2:1, two equally scaled nearly-square modules with generous transparent gutter and all edges present, including top screens. No title, grid, border, letters, labels, wireframe, artists' credits, watermarks or studio backing. Any tiny screen text should stay blank dark CRT glass; do not generate fake writing. Opaque real object, clean silhouette, no outside glow/colored fringe or cast shadow. Preserve the reference's cream material and rib geometry rather than redesigning them."
+    },
+    {
+      "id": "sevastopol-services",
+      "path": "assets/openai/hub/fidelity-v194/sevastopol-services.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "ead8b90f16de85d39e60cbb6de1bbaa6605f77ed3ce8271f6b68ff41b6795af3",
+      "referencePages": [
+        "https://tunde_glover.artstation.com/projects/n0qqPo",
+        "https://tunde_glover.artstation.com/projects/obooow"
+      ],
+      "source": "Tunde Glover actual game asset scrapbook, second board top-middle wall bay, and actual environment screenshot ai-game-015 left wall.",
+      "preservedDesign": "Two chamfered access panels, upper three horizontal pipes, central service spine, lower flexible cables, bottom horizontal service pipes, upper/lower cladding strips.",
+      "reconstruction": "Front view and module aspect adapted. Runtime crop excludes irregular colored edge matte outside rectangular material face. No new door or hatch inferred.",
+      "sourcePrompt": "Create one production-ready orthographic FRONTAL WALL MODULE sprite for a side-view Alien Isolation game, faithfully reconstructing the TOP MIDDLE SMALL WALL BAY in reference 1 (Tunde Glover's actual shipped asset scrapbook), with the physical finish and conduit detail visible on the LEFT WALL in reference 2. Isolate that wall bay only. NOT the large open portal on the right, NOT the spacecraft, NOT the hexagonal ceiling, NOT a doorway. Preserve its visible identity: weathered dull offwhite upper and lower cladding strips, three parallel horizontal metal pipes directly under the upper strip, two pale chamfered rectangular access panels side by side in the central area with their dark corner clamps and narrow central service spine, small peripheral valves/vertical lines and dark flexible cables along lower edge, several horizontal pipes directly above the bottom strip. Copy the reference topology closely; do not turn it into a large generic blank plate. Translate 3-quarter view into perfectly frontal orthographic elevation; no visible receding side or floor, all horizontal lines parallel. Clean neutral studio illumination matching a realistic game texture; grime subtle, no golden glow. Module fills a square image with a small fully transparent margin; no detached shadow, no smoke, no scenery, no lettering or watermarks, no extra objects. Pixel edges clean, absolutely no white matte fringe. Preserve all fittings inside crop, clear alpha outside physical silhouette. This is a reconstruction of visible geometry; do not invent canon dimensions or unseen faces."
+    }
+  ],
+  "technical": {
+    "projection": "uniform isotropic source sampling with world-fixed repetition, maximum scale 1",
+    "alpha": "Original PNG RGBA bytes copied unchanged. Solid backing prevents transparent pixels exposing old walls.",
+    "runtime": "hub-room-parallax-v134 calls native-stage wallPainter; pending/wrong-sized images retain original shell. Door mount uses matching donor material. Observation/training/refuge envelopes retain their source-specific architecture.",
+    "retainedSpecialSpaces": [
+      "bridge",
+      "dropship-hangar",
+      "flight-control-cockpit",
+      "proving-ground",
+      "personal-refuge"
+    ],
+    "moduleHeight": 190,
+    "scaleBasis": "Project 190px architecture module relative to native 92px Marine, repeated vertically across two-level 380px wall; CRT and pipe sizes reviewed at native rendering scale. This ratio is an adaptation, not a measured franchise dimension."
+  },
+  "rejectedCandidates": [
+    "Blank Torrens panel seed omitted the source console and was rejected before admission.",
+    "First industrial plate had no documented isolated-object match and was rejected before admission."
+  ]
+}

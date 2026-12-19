@@ -1,3 +1,4 @@
+import { canUseHubHangarBoothV196 } from './hub-hangar-access-v196.js';
 import { resolveSpriteDrawableV134 } from './sprite-alpha-policy-v134.js';
 import { HUB_DOOR_PROFILES, HUB_ROOM_PROFILES, getHubDoorBounds } from './hub-profiles-v53.js';
 import {
@@ -279,10 +280,11 @@ export function buildHubObstacleGeometryV87(deckIndex) {
   if (vehicleBay) {
     const actor = resolveHubVehicleArtV58(vehicleBay.id).vehicle;
     const placement = getHubVehiclePlacementV136(vehicleBay, actor);
-    const bounds = placement?.collisionBounds || actor.collisionBounds;
-    geometry.push(hubRearPropColliderV133({
+    const segments = placement?.schema === 195 ? placement.collisionSegments : [placement?.collisionBounds || actor.collisionBounds];
+    for (const bounds of segments) geometry.push(hubRearPropColliderV133({
       x: placement ? bounds.x : vehicleBay.xStart + bounds.x, y: bounds.y, w: bounds.w, h: bounds.h,
-      roomId: vehicleBay.id, role: 'vehicle-hull', actorId: actor.id, collisionOnly: true
+      ...(placement?.schema === 195 ? {id:bounds.id} : {}),
+      roomId: vehicleBay.id, role: bounds.role || 'vehicle-hull', actorId: actor.id, collisionOnly: true
     }));
   }
   return geometry;
@@ -612,7 +614,9 @@ export class HubGame {
     if (room.id === DROPSHIP_HANGAR_ART_V55.roomId) {
       for (const actor of [DROPSHIP_HANGAR_ART_V55.controlBooth, DROPSHIP_HANGAR_ART_V55.dropship]) {
         const bounds = actor.interactionBounds;
-        const worldBounds = getHubVehiclePlacementV136(room, actor)?.interactionBounds
+        const placement=getHubVehiclePlacementV136(room,actor);
+        if(placement?.access==='native-upper-catwalk'&&!canUseHubHangarBoothV196(room,actor,this.player))continue;
+        const worldBounds = placement?.interactionBounds
           || { x: room.xStart + bounds.x, y: bounds.y, w: bounds.w, h: bounds.h };
         if (!overlap(this.player, worldBounds)) continue;
         return {
@@ -1159,7 +1163,8 @@ export class HubGame {
       ctx.fillStyle = glow;
       ctx.fillRect(bounds.x - 24, bounds.y - 24, bounds.w + 48, bounds.h + 48);
     }
-    if (assetReady(image)) {
+    const decor = this.paintHubDecorFurnishingV194?.(ctx, room.propPlacementV139, { roomId: room.id });
+    if (!decor && assetReady(image)) {
       const height = bounds.h;
       const width = bounds.w;
       if (room.propSourceBounds) {
@@ -1170,7 +1175,8 @@ export class HubGame {
     if (room.propPlacementV139) {
       this.hubPropPlacementsRenderedV139 ||= new Map();
       this.hubPropPlacementsRenderedV139.set(room.id, {
-        ...structuredClone(room.propPlacementV139), painted: assetReady(image),
+        ...structuredClone(room.propPlacementV139), painted: Boolean(decor || assetReady(image)),
+        ...(decor ? { decorV194: decor } : {}),
         omittedReason: assetReady(image) ? null : 'native-prop-image-not-ready',
         image: { asset: room.prop, width: image?.naturalWidth || 0, height: image?.naturalHeight || 0 },
         source: { ...room.propPlacementV139.source }, target: { ...bounds }, frameTime: this.animationTime
@@ -1202,7 +1208,7 @@ export class HubGame {
   drawDoor(ctx, door, phase = 'front') {
     const presentationMode = getHubRoomPresentationV119(door.roomId || this.currentRoom()).presentationMode;
     if (!door.lift && drawHubBulkheadDepthV134(ctx, door, { phase,
-      presentationMode,
+      materialPainter:this.paintHubDecorMetalV195?.bind(this),presentationMode,
       playerCenterX: this.player ? this.player.x + this.player.w / 2 : null })) {
       this.bulkheadDrawnV134 ||= new Map();
       const previous = this.bulkheadDrawnV134.get(door.id), phases = phase === 'back' ? [] : previous?.drawnPhases || [];

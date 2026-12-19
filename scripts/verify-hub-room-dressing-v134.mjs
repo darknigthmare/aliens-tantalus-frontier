@@ -115,7 +115,7 @@ test('room identification is a small mounted nameplate rather than a giant diagn
   assert.equal(report.bounds.y,148);assert.ok(report.bounds.y+report.bounds.h<370);subject.balanced();
 });
 
-test('the refuge plaque occupies the clear bay beside both actual observation frames while 34 other plaques retain their exact bounds', () => {
+test('the refuge plaque retains its observation bay, the hangar plate fits the upper structural band and33 other plaques retain exact bounds', () => {
   const currentRooms = [...HUB_DECKS.flatMap(deck => deck.rooms), ...HUB_ANNEXES_V137];
   assert.equal(currentRooms.length,35);
   for(const room of currentRooms){
@@ -131,6 +131,9 @@ test('the refuge plaque occupies the clear bay beside both actual observation fr
       for(const frame of portholes)assert.ok(!intersects(bounds,frame),'The native observation frame covers the room plaque');
       assert.equal(Math.min(...portholes.map(frame=>frame.x))-bounds.x-bounds.w,40);
       assert.ok(resolveHubRoomDressingV134(room).reserved.some(row=>row.x===bounds.x-4&&row.y===bounds.y-4&&row.w===bounds.w+8&&row.h===bounds.h+8));
+    }else if(room.id==='dropship-hangar'){
+      assert.deepEqual(bounds,{x:510,y:132,w:260,h:40});
+      assert.ok(bounds.y>=132&&bounds.y+bounds.h<=174,'The whole plate rests on the existing overhead structural band.');
     }else{
       const width=room.profile?.worldWidth||room.world?.width||1280;
       assert.deepEqual(bounds,{x:(room.xStart||0)+width/2-130,y:190,w:260,h:40},room.id);

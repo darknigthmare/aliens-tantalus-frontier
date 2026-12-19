@@ -268,6 +268,11 @@ export function withHubNpcAnnexLeasesV163(Base) {
     hubDoorPairV142(space, endpointId = null) {
       const pair = super.hubDoorPairV142(space, endpointId), d = HUB_NPC_ANNEX_LEASE_DEFINITIONS_V163.find(d => d.annexRoomId === space?.id);
       if (!pair || !d) return pair;
+      // A physical service room can have several paired doors. The lease
+      // owns only its authored parent endpoint; other entrances retain their
+      // own standing deck and local socket (not the primary route's face).
+      if (pair.connection && (pair.connection.parentRoomId !== d.parentRoomId
+        || pair.connection.parentDeck !== HUB_DECKS[d.deck]?.id)) return pair;
       const route = getNpcAnnexLeaseRouteV163(d.id, d.originRoomIds[0]);
       return { ...pair, parent: { ...pair.parent, ...route.faces.parent }, local: { ...pair.local, ...route.faces.local } };
     }

@@ -1,0 +1,79 @@
+{
+  "schema": 196,
+  "scope": "Native hangar control-cabin access at its actual operating deck",
+  "runtime": "src/hub-hangar-access-v196.js",
+  "baseline": "dae4e5604b732023501450946195a97d1d3ee3fc",
+  "actorId": "dropship-hangar-control-booth",
+  "action": "navigate:operations",
+  "observedProblem": {
+    "oldInteractionBounds": {
+      "x": 930,
+      "y": 282,
+      "w": 286,
+      "h": 342
+    },
+    "visibleCabinFootY": 316,
+    "floorFeetY": 624,
+    "finding": "The existing E rectangle reached the floor624 although no floor console represented that command. The cabin sprite is supported by the upper catwalk316."
+  },
+  "admittedChange": {
+    "supportId": "hangar-observation",
+    "supportY": 316,
+    "horizontalApproach": "Native x930 and width286 are preserved; room origin translates once",
+    "verticalApproach": "Measured V195 cabin target expanded12px above and16px below its foot; no independent scale change",
+    "readiness": "Player must be grounded, not climbing, and have feet within2px of316. A jump underneath the cabin does not grant access.",
+    "owner": "HubGame.nearestInteraction consumes getHubVehiclePlacementV136 and canUseHubHangarBoothV196; native depth, NPC priority and application navigation remain authoritative."
+  },
+  "retained": [
+    "Actor ID and action",
+    "Real observation catwalk and both native ladders",
+    "Aircraft boarding action and old aircraft E envelope",
+    "All vehicle supports, floor, door and graph IDs",
+    "Save schema52 and stored positions"
+  ],
+  "validation": {
+    "unit": "scripts/verify-hub-hangar-access-v196.mjs",
+    "positive": [
+      "standing on316",
+      "crouching on316",
+      "world-origin translation"
+    ],
+    "negative": [
+      "floor624",
+      "lower deck440",
+      "jump below cabin",
+      "climbing endpoint",
+      "foreign or incomplete record"
+    ],
+    "browser": {
+      "status": "passed",
+      "segment": "final-routes",
+      "method": "Declared floor fixture followed by real W/D to observation deck316 and native E, then native cancel/return. No teleport after the declared start.",
+      "floor": {
+        "feetY": 624,
+        "grounded": true,
+        "nativeNearest": "arrival-airlock-parent-door",
+        "boothAdmitted": false
+      },
+      "jump": {
+        "feetY": 277.7,
+        "grounded": false,
+        "nativeNearest": null,
+        "boothAdmitted": false
+      },
+      "positive": {
+        "feetY": 316,
+        "grounded": true,
+        "boothAdmitted": true,
+        "action": "navigate:operations",
+        "nativeCancelReturned": true
+      },
+      "coverage": [
+        "coverage.md",
+        "coverage.json"
+      ],
+      "limits": "The floor and airborne route are concrete browser observations. Independent unit cases isolate the remaining gate predicates; no global campaign traversal is implied."
+    }
+  },
+  "artStatus": "No new booth image; the existing V195 complete cabin and its support316 are retained."
+}

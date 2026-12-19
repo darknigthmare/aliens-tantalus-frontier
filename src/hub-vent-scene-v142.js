@@ -96,7 +96,7 @@ function drawArrow(ctx, x, y, directionName, color) {
   ctx.moveTo(x + dx * 6, y + dy * 6); ctx.lineTo(x + dx * 2 + dy * 4, y + dy * 2 - dx * 4);
   ctx.moveTo(x + dx * 6, y + dy * 6); ctx.lineTo(x + dx * 2 - dy * 4, y + dy * 2 + dx * 4); ctx.stroke();
 }
-export function drawHubVentSceneV142(ctx, image, scene, width, height) {
+export function drawHubVentSceneV142(ctx, image, scene, width, height, { materialPainter = null } = {}) {
   if (!scene) return;
   ctx.save();
   ctx.fillStyle = '#050909'; ctx.fillRect(0, 0, width, height);
@@ -111,7 +111,8 @@ export function drawHubVentSceneV142(ctx, image, scene, width, height) {
     for (const node of scene.nodes) ctx.fillRect(node.center.x - half, node.center.y - half, half * 2, half * 2);
   }
   for (const edge of scene.edges) {
-    const r = corridorRect(edge, 65); pattern(ctx, image, HUB_VENT_TEXTURE_CROPS_V142.wall, r, .82);
+    const r = corridorRect(edge, 65);
+    if (!materialPainter?.(ctx, { role: 'wall', bounds: r, opacity: .82 })) pattern(ctx, image, HUB_VENT_TEXTURE_CROPS_V142.wall, r, .82);
     ctx.strokeStyle = '#53634e'; ctx.lineWidth = 3;
     if (edge.axis === 'horizontal') {
       const left = Math.min(edge.a.x, edge.b.x) + 66, right = Math.max(edge.a.x, edge.b.x) - 66;
@@ -131,7 +132,8 @@ export function drawHubVentSceneV142(ctx, image, scene, width, height) {
   for (const node of scene.nodes) {
     const { x, y } = node.center, half = 66, directions = new Set(node.branches.map(branch => branch.direction));
     ctx.fillStyle = '#15201a'; ctx.fillRect(x - half, y - half, half * 2, half * 2);
-    pattern(ctx, image, node.signature % 2 ? HUB_VENT_TEXTURE_CROPS_V142.wall : HUB_VENT_TEXTURE_CROPS_V142.service, { x: x - half, y: y - half, w: half * 2, h: half * 2 }, .73);
+    const role = node.signature % 2 ? 'wall' : 'service', textureBounds = { x: x - half, y: y - half, w: half * 2, h: half * 2 };
+    if (!materialPainter?.(ctx, { role, bounds: textureBounds, opacity: .73 })) pattern(ctx, image, HUB_VENT_TEXTURE_CROPS_V142[role], textureBounds, .73);
     // Solid end caps exist precisely where there is no navigable branch.
     ctx.fillStyle = '#40513f';
     if (!directions.has('left')) ctx.fillRect(x - half - 1, y - half, 9, half * 2);

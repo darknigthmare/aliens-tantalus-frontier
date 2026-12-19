@@ -1,0 +1,142 @@
+{
+  "schema": 194,
+  "lot": "tantalus-reference-passages",
+  "state": "produced-and-pure-renderer-tested-native-host-qa-pending",
+  "generator": "image_gen.imagegen",
+  "scope": "Tantalus shared hatch and paired-door presentation; no new passage or collision geometry.",
+  "referencePolicy": "Reference reconstructions are generated originals. Source artwork is inspected for appearance only and is not copied into the shipped atlas. No third-party model or texture license is asserted.",
+  "assets": [
+    {
+      "id": "maintenance-iris",
+      "path": "assets/openai/hub/fidelity-v194/maintenance-hatches.png",
+      "bytes": 1857255,
+      "sha256": "2616c489f8282672d4b5a94202641cacdf420b51320ef0e7dc3cd55cf3152113",
+      "width": 1466,
+      "height": 1073,
+      "mode": "RGBA",
+      "sourceReference": "https://cdnb.artstation.com/p/assets/images/images/069/672/093/large/tunde-glover-ai-game-011.jpg?1700696029",
+      "referencePage": "https://tunde_glover.artstation.com/projects/obooow",
+      "sourceClassification": "First-party environment artist portfolio, actual Alien: Isolation gameplay capture with HUD and artist credit.",
+      "sourceReferenceVisuallyInspected": true,
+      "generator": "image_gen.imagegen",
+      "transparentBackgroundRequested": true,
+      "sourcePixelsCopiedUnchanged": true,
+      "programmaticPixelEdits": 0,
+      "alphaZeroPixels": 718619,
+      "alpha1to127Pixels": 43480,
+      "alphaAtLeast240Pixels": 805395,
+      "exact": false,
+      "canonExact": false,
+      "canonicalModelNameVerified": false,
+      "canonicalDimensionsVerified": false,
+      "motionVerifiedFromReference": false,
+      "nativeGameQa": "pending host integration",
+      "closedSourceRect": {
+        "x": 52,
+        "y": 159,
+        "w": 658,
+        "h": 720
+      },
+      "openSourceRect": {
+        "x": 756,
+        "y": 159,
+        "w": 658,
+        "h": 720
+      },
+      "measuredOpenAlphaRegion": {
+        "x": 906,
+        "y": 373,
+        "w": 347,
+        "h": 361
+      },
+      "openState": "Reconstructed empty-frame state; supplied source shows closed iris only.",
+      "apertureAspect": 0.961218836565097,
+      "apertureAspectLimit": "Approximately 4% taller than wide in generated source. Uniform scaling preserves these source proportions; no runtime stretch to 132x58. This is not a mathematically exact circle claim.",
+      "pivot": "Aperture bottom-center anchored to native socket bottom-center. Hardware below native support is occluded.",
+      "sourcePrompt": "Production sprite atlas for a side-view Canvas 2D game: TWO views of the SAME circular industrial IRIS SERVICE HATCH, side by side, on true transparency. Use the actual game capture as reference for ONLY the hatch at the FAR END of the corridor. Ignore corridor, first-person view, mist and dramatic lighting. Reconstruct in strict ORTHOGRAPHIC FRONT ELEVATION, zero perspective, circular aperture never elliptical. LEFT: closed overlapping curved metal iris blades spiraling into the center inside a dark square housing with cut-off corners; pale scuffed gray metal inner surround, heavy dark olive-brown outer flange, sparse bolts and small industrial fittings, muted realistic worn retro-industrial detail. RIGHT: identical housing and circular rim with iris entirely retracted, fully EMPTY TRANSPARENT circular hole. The open state is a practical game reconstruction, not another design. Both cells have identical exterior shape, dimensions, center, materials and registration. Clear 60px transparent gutter and 40px border around atlas. Each hatch about 600x600px, wide atlas aspect. No scenery, floor, shadow plane, fog, bright glow, UI, text, labels, watermark, characters or extra hatches. Lighting neutral and evenly readable. Keep all details inside asset alpha. Exterior transparent and right circular opening transparent, not black paint."
+    },
+    {
+      "id": "technical-inboard-door",
+      "path": "assets/openai/hub/fidelity-v194/inboard-doors.png",
+      "bytes": 1700223,
+      "sha256": "55163bc42abddde3565cca4340ab971ebd2856f1980e79aa50185df15f61786a",
+      "width": 1415,
+      "height": 1111,
+      "mode": "RGBA",
+      "sourceReference": "https://cdnb.artstation.com/p/assets/images/images/069/672/069/large/tunde-glover-ai-game-003.jpg?1700695994",
+      "referencePage": "https://tunde_glover.artstation.com/projects/obooow",
+      "sourceClassification": "First-party environment artist portfolio, actual Alien: Isolation gameplay capture with HUD and artist credit.",
+      "sourceReferenceVisuallyInspected": true,
+      "generator": "image_gen.imagegen",
+      "transparentBackgroundRequested": true,
+      "sourcePixelsCopiedUnchanged": true,
+      "programmaticPixelEdits": 0,
+      "alphaZeroPixels": 691635,
+      "alpha1to127Pixels": 35087,
+      "alphaAtLeast240Pixels": 838199,
+      "exact": false,
+      "canonExact": false,
+      "canonicalModelNameVerified": false,
+      "canonicalDimensionsVerified": false,
+      "motionVerifiedFromReference": false,
+      "nativeGameQa": "pending host integration",
+      "closedSourceRect": {
+        "x": 57,
+        "y": 62,
+        "w": 621,
+        "h": 1001
+      },
+      "openSourceRect": {
+        "x": 738,
+        "y": 62,
+        "w": 620,
+        "h": 1001
+      },
+      "measuredOpenAlphaRegion": {
+        "x": 784,
+        "y": 178,
+        "w": 522,
+        "h": 830
+      },
+      "openState": "Empty-frame reconstruction, not documented by supplied closed-door screenshot.",
+      "leafMotion": "Single lateral sliding leaf consumes the existing native progress. This animation is a project adaptation, not verified original-game motion.",
+      "nativeGeometry": "V142 target, opening, socket, timing, physical support and admission stay unchanged. Four raster border bands and center-cropped uniformly scaled leaf adapt the image to that aperture.",
+      "sourcePrompt": "Production sprite atlas for a Canvas 2D side-view ship game: TWO matching views of the SAME pale gray narrow industrial inboard door from the PROVIDED ACTUAL GAME CAPTURE, isolated onto true transparency. Reconstruct front-on, strict ORTHOGRAPHIC FRONT ELEVATION, zero perspective and no architectural scene. LEFT cell: fully closed door with thin surrounding jamb. Preserve polygonal top window (hexagonal with flat horizontal top and bottom), curved rectangular metal perimeter, recessed angular reinforcing stampings, central small display/keypad below window, worn off-white cool gray surface and minimal red/amber indicator modules. Do not copy readable text; display can be dark glass. RIGHT cell: exact same outer frame, jamb, threshold and header in precisely same dimensions, with entire inner leaf absent so human-sized opening is TRANSPARENT. Right view is an empty-frame reconstruction for animation. One door per cell, equal height and matching registration. Door outer height about820px width520px, clear60px gutter and40px transparent border around atlas. Modest metal thickness. Single intact left leaf with window/keypad, no center split seam. Front facing physical surface with no slant. Muted utilitarian space-industrial material; even neutral lighting. No walls, corridor, floor, ceiling, mist, weapon, person, background shadows, labels, UI, logos, text, watermarks or extra props. Transparent outer background and truly transparent empty opening in right cell."
+    }
+  ],
+  "unselectedIterations": [
+    {
+      "kind": "circular-aperture-revision",
+      "sha256": "4455d2f843b7bc9d8a64fc8706303b983a96af0903bc5a186408eecd1c646172",
+      "reason": "Second generation did not improve measured aperture aspect (341x356); original generation retained.",
+      "programmaticPixelEdits": 0
+    }
+  ],
+  "invariants": [
+    "Keep image generation originals outside repository intact.",
+    "Never infer source cells from nominal atlas grid.",
+    "Never stretch circular hatch hardware to the wide physical socket.",
+    "Never alter native passage admission, collision, support or arrival to fit a picture."
+  ],
+  "sourceCoverageLimits": [
+    "The supplied gameplay stills establish visible closed surfaces only.",
+    "Rear faces, real-world measurements, original-game opening animation and empty-frame geometry remain unverified.",
+    "The orthographic reconstruction and its registration are adaptations for the side-view Tantalus engine."
+  ],
+  "technicalValidation": {
+    "nodeCommand": "node --test --test-isolation=none --test-reporter=spec scripts/verify-hub-decor-passages-v194.mjs",
+    "nodeTestsPassed": 3,
+    "canvasComponent": {
+      "browser": "Chromium via Playwright, native Canvas 2D",
+      "nativeScaleAndDoubleScaleInspected": true,
+      "openHatchPreservesUnderlyingPixel": true,
+      "openDoorPreservesUnderlyingPixel": true,
+      "closedSurfacesPaintPixels": true,
+      "uniformHatchScale": true,
+      "nativeSupportOccludesLowerHousing": true,
+      "scope": "Component harness on diagnostic magenta and dark room-colored backgrounds, not a gameplay playthrough."
+    },
+    "nativeHostIntegration": "pending root hook and native route validation",
+    "artisticApproval": "not claimed"
+  }
+}

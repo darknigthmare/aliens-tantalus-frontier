@@ -1,0 +1,64 @@
+{
+  "schema": 195,
+  "exact": false,
+  "scope": "Ten native envelopes including five formerly retained special shells; native elevators and transverse bulkhead material faces",
+  "asset": {
+    "path": "assets/openai/hub/fidelity-v195/habitat-lining.png",
+    "width": 1774,
+    "height": 887,
+    "bytes": 2404559,
+    "sha256": "6bd006c438b01a59451b5b461dd47774a220e74ff4922b5d57f482f82d461ca5",
+    "origin": "Unmodified RGBA imagegen output; solid backing under nearly opaque samples",
+    "prompt": "Production game sprite atlas, exactly TWO complete rectangular WALL LINING MODULES placed side by side with a transparent gutter, each a perfectly frontal orthographic elevation. Faithfully reconstruct the visible wall kits in these actual Alien Isolation artist references, not a whole corridor: LEFT module from reference2 sidewall: warm muted brown molded upper cladding, narrow inset amber ceiling-strip lamp, THREE broad horizontal padded bolsters below it, lower muted-brown smooth plinth split into wide horizontal bands; squared metal edge mounts. RIGHT module from reference1 LEFT SIDE wall: warm ivory chamfered access-panel cladding above, a single broad horizontal pale quilted/padded inset in the middle, a dark narrow divider, a closed smooth lower metal panel with the small louvered details visible in the reference. These are passive closed wall linings, not benches, no seat, no floor, no doorway, no alcove, no fake opening. Copy only those visible material/structural features and their proportions; remove the source's receding perspective so all long horizontal seams stay horizontal and parallel, and vertical edges vertical. Two distinct modules with the SAME technical image scale and neutral studio lighting, realistic worn practical retro-futurist ship hardware, gentle wear, no excessive corrosion, no black outlines, no theatrical bloom, no shadows on background. The light strips may be softly luminous, not blown out. Flat frontal cutouts, every component entirely contained. Atlas roughly2:1 landscape. True alpha outside modules and between them, no white matte fringe, no captions, no markings or readable text, no humans, HUD, weapons, bodies, extra objects, chairs, controls or windows. Designed to repeat architecturally above the actor floor in a side-view spaceship."
+  },
+  "sources": [
+    {
+      "author": "Tunde Glover",
+      "url": "https://www.artstation.com/artwork/obooow",
+      "image": "https://cdnb.artstation.com/p/assets/images/images/069/672/065/large/tunde-glover-ai-game-001.jpg?1700695987",
+      "caption": "One of the kit-sets I made re-used for the Torrens ship."
+    },
+    {
+      "author": "Tunde Glover",
+      "url": "https://www.artstation.com/artwork/obooow",
+      "image": "https://cdna.artstation.com/p/assets/images/images/069/672/116/large/tunde-glover-ai-game-019.jpg?1700696062"
+    }
+  ],
+  "cells": [
+    {
+      "id": "torrens-padded-brown",
+      "source": {
+        "x": 32,
+        "y": 46,
+        "w": 832,
+        "h": 800
+      },
+      "minimumAlpha": 245
+    },
+    {
+      "id": "torrens-padded-ivory",
+      "source": {
+        "x": 913,
+        "y": 46,
+        "w": 830,
+        "h": 800
+      },
+      "minimumAlpha": 247
+    }
+  ],
+  "projection": {
+    "wallModuleHeight": 190,
+    "isotropic": true,
+    "partialTiles": "crop in source coordinates",
+    "apertures": "Native glass and refuge portholes are subtracted from emitted paint rectangles as well as canvas clipping"
+  },
+  "reuse": {
+    "transverseMetal": "Unmarked central service plate sample from admitted V194 floor-kit; never squeeze an entire door silhouette into the 16px transverse profile",
+    "elevator": "Rear lining inside native aperture before native rails, controls and animated leaves",
+    "protected": "No new collision, door, route, save field or altered opening duration"
+  },
+  "limitations": [
+    "Donor production designs and reconstructed front elevations; canonical 1:1 dimensions are not established.",
+    "Tantalus is a project-specific room assembly."
+  ]
+}

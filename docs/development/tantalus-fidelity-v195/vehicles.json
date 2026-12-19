@@ -1,0 +1,825 @@
+{
+  "schema": 195,
+  "lot": "tantalus-existing-vehicle-art-admission",
+  "state": "integrated-native-factory-and-normal-depth-painters;node-verified;browser-qa-pending",
+  "exact": false,
+  "canonExact": false,
+  "policy": "Reuse two existing unchanged source-specific vehicle PNGs with corrected alpha contacts. This is a new hub consumer admission, not a rewrite of V115/ActV historical evidence and not a canon-exact certification.",
+  "assets": [
+    {
+      "id": "ud4l-landed-right",
+      "path": "assets/dlc/aliens-1986/v115/vehicles/ud4l-landed-right.png",
+      "width": 1920,
+      "height": 819,
+      "sha256": "ae4ad902554e91c3991ee6fd14ca577a31093222d82a2fb43db602b058b44b94",
+      "exact": false,
+      "canonExact": false,
+      "sourceBytesPreserved": true,
+      "newGeneration": false,
+      "pixelEditing": false
+    },
+    {
+      "id": "m577-side-corrected",
+      "path": "assets/act5/v188/m577-side-corrected.png",
+      "width": 2172,
+      "height": 724,
+      "sha256": "55d8bc21f48c11e21cff3d7eeeff9395896e1e1ca4efd03fd44d98232b47553e",
+      "exact": false,
+      "canonExact": false,
+      "sourceBytesPreserved": true,
+      "newGeneration": false,
+      "pixelEditing": false
+    }
+  ],
+  "provenance": [
+    {
+      "id": "ud4l-landed-right",
+      "historicalNotice": "docs/development/aliens-1986-sprites-v115/manifest.json",
+      "historicalRuntimeIntegrated": false,
+      "historicalFilmFidelityValidated": false,
+      "historicalNoticeUnchanged": true,
+      "references": [
+        {
+          "title": "HCG/Sideshow — réplique UD4 Cheyenne",
+          "url": "https://www.sideshow.com/collectibles/aliens-ud-4-cheyenne-dropship-hollywood-collectibles-group-911817",
+          "kind": "licensed-model"
+        },
+        {
+          "title": "HCG — profil droit, train sorti, photo de revendeur",
+          "url": "https://hobbyfigures.co.uk/cdn/shop/files/Alien-Replica-UD-4-Cheyenne-Dropship-61cm-12_1400x.jpg?v=1740791405",
+          "kind": "licensed-replica-photo"
+        },
+        {
+          "title": "Dropship dans le hangar du Sulaco",
+          "url": "https://www.avpcentral.com/images/aliens-dropship/dropship-in-sulaco-hangar.webp",
+          "kind": "film-still-rehosted"
+        },
+        {
+          "title": "Dropship et APC — accès sous la partie avant",
+          "url": "https://www.avpcentral.com/images/aliens-dropship/apc-and-dropship.webp",
+          "kind": "film-still-rehosted"
+        }
+      ],
+      "originalPrompt": "Transform the reference ALIENS (1986) Cheyenne dropship into One isolated, fully visible matte realistically painted 2D game sprite with actual transparent alpha background, generous clear margins and neutral diffuse lighting. No environment, ground shadow, display stand, collage, caption or separate props. Exact SAME RIGHT-FACING SIDE PROFILE and coherent silhouette as the reference: olive-brown military fuselage, low angular nose and multi-pane cockpit at right, central broad cargo body with small white 01 marking, long tapering twin-tail assembly to left, boxy elevated weapons pod and side nacelle, vents and exhausts. Landing gear deployed with two articulated forward SKIDS and one broad rear skid, all on same level. Use actual rectangular skid feet, no wheels. Cargo ramp CLOSED in this parked side-profile variant. Entire ship from tail to nose and skids visible with generous margin. Exclude the black museum display pedestal and pole entirely; leave pure transparent alpha below and around ship. Matte detailed painted game art, not photographic product display.",
+      "limits": [
+        "Licensed replica informs silhouette, not certified original miniature dimensions",
+        "Closed ramp; no new boarding/landing route inferred",
+        "Film-exactness remains unverified despite improved Cheyenne morphology"
+      ]
+    },
+    {
+      "id": "m577-side-corrected",
+      "historicalNotice": "docs/development/ACT5_ART_PROVENANCE_20261117.json",
+      "historicalNoticeUnchanged": true,
+      "references": [
+        {
+          "title": "Propstore photo-matched filming miniature, lot6",
+          "url": "https://propstore.com/product/aliens-1986/lot-6-light-up-remote-controlled-photo-matched-1-12th-scale-apc-model-miniature-and-collection-of-production-materials/",
+          "kind": "production-miniature"
+        }
+      ],
+      "originalPrompt": "Use case: precise-object-edit. Asset type: single transparent side-profile game vehicle. Correct the M577 APC sprite in image 1 to closely match the actual ALIENS 1986 filming-miniature morphology shown in images 2,3,4. Image 1 is the editable project style/framing reference, images 2-4 are the authoritative vehicle geometry references. Keep clean game-sprite presentation and right-facing orthographic side elevation, entire vehicle visible with transparent padding, no ground or cast shadow. Correct the hull to the exceptionally long, low angular wedge of the reference, exactly TWO road wheels visible on this flank, flat armored wheel covers and knobbly dark tires. Put the large side access door centrally BETWEEN the wheels, with chamfered top corners; remove the erroneous door ahead of the front wheel and the central ventilation clutter. Correct the small roof turret toward the rear: low angular casing, TWO parallel cannon barrels pointing right, mounted above the back of the long hull. At the far right nose keep the separate squat cylindrical twin weapon mounting in its lowered nose recess; avoid a giant single cannon or modern tank silhouette. The nose includes the sloped recessed cockpit glazing seen in image 3. Muted weathered olive/brown metal as the miniature, subtle cool edge light, neutral readable illumination. No extra armor, no invented antennas, no soldiers, no flames or muzzle flashes, no text. Wide image about 3:1, source facing right, wheel contact line level, all edges and attachments complete. True transparent RGBA background.",
+      "limits": [
+        "Exactly two visible flank tyres, central side door and separate roof/nose weapon mounts",
+        "Existing source wheels differ5pixels in hard-alpha contact height; preserved without deformation",
+        "Restored miniature details and unmeasured scale do not establish1:1 exactness"
+      ]
+    }
+  ],
+  "definitions": {
+    "dropship-hangar-ud4l": {
+      "actorId": "dropship-hangar-ud4l",
+      "roomId": "dropship-hangar",
+      "assetId": "ud4l-landed-right",
+      "source": {
+        "x": 19,
+        "y": 99,
+        "w": 1885,
+        "h": 647
+      },
+      "footSourceY": 646,
+      "parkingX": 150,
+      "width": 720,
+      "projection": "strict-side-elevation",
+      "sourceStatus": "existing-generated-licensed-replica-and-film-still-derived-sprite;film-exactness-unverified",
+      "supports": [
+        {
+          "id": "ud4l-hull-aft",
+          "role": "dropship-hull",
+          "source": {
+            "x": 411,
+            "y": 203,
+            "w": 500,
+            "h": 220
+          }
+        },
+        {
+          "id": "ud4l-hull-forward",
+          "role": "dropship-hull",
+          "source": {
+            "x": 1341,
+            "y": 251,
+            "w": 220,
+            "h": 225
+          }
+        },
+        {
+          "id": "ud4l-gear-aft",
+          "role": "dropship-gear",
+          "source": {
+            "x": 481,
+            "y": 621,
+            "w": 330,
+            "h": 25
+          }
+        },
+        {
+          "id": "ud4l-gear-forward",
+          "role": "dropship-gear",
+          "source": {
+            "x": 1321,
+            "y": 621,
+            "w": 150,
+            "h": 25
+          }
+        },
+        {
+          "id": "ud4l-gear-forward-outboard",
+          "role": "dropship-gear",
+          "source": {
+            "x": 1536,
+            "y": 621,
+            "w": 175,
+            "h": 25
+          }
+        }
+      ],
+      "landingSupports": [
+        {
+          "id": "aft-skid",
+          "x0": 461,
+          "x1": 831,
+          "footSourceY": 646,
+          "lastRowOpaquePixels": 34
+        },
+        {
+          "id": "forward-skid-inboard",
+          "x0": 1306,
+          "x1": 1496,
+          "footSourceY": 646,
+          "lastRowOpaquePixels": 20
+        },
+        {
+          "id": "forward-skid-outboard",
+          "x0": 1521,
+          "x1": 1741,
+          "footSourceY": 646,
+          "lastRowOpaquePixels": 47
+        }
+      ]
+    },
+    "vehicle-bay-m577-apc": {
+      "actorId": "vehicle-bay-m577-apc",
+      "roomId": "vehicle-bay",
+      "assetId": "m577-side-corrected",
+      "source": {
+        "x": 19,
+        "y": 18,
+        "w": 2124,
+        "h": 706
+      },
+      "footSourceY": 705,
+      "parkingX": 450,
+      "width": 360,
+      "projection": "strict-side-elevation",
+      "sourceStatus": "existing-generated-filming-miniature-derived-two-wheel-side-sprite;film-exactness-unverified",
+      "supports": [
+        {
+          "id": "m577-hull-main",
+          "role": "vehicle-hull",
+          "source": {
+            "x": 141,
+            "y": 212,
+            "w": 1360,
+            "h": 360
+          }
+        },
+        {
+          "id": "m577-roof-turret",
+          "role": "vehicle-turret",
+          "source": {
+            "x": 251,
+            "y": 27,
+            "w": 100,
+            "h": 115
+          }
+        },
+        {
+          "id": "m577-nose-hull",
+          "role": "vehicle-hull",
+          "source": {
+            "x": 1581,
+            "y": 282,
+            "w": 280,
+            "h": 300
+          }
+        }
+      ],
+      "landingSupports": [
+        {
+          "id": "aft-wheel",
+          "x0": 41,
+          "x1": 491,
+          "footSourceY": 700,
+          "lastRowOpaquePixels": 20
+        },
+        {
+          "id": "forward-wheel",
+          "x0": 1221,
+          "x1": 1661,
+          "footSourceY": 705,
+          "lastRowOpaquePixels": 21
+        }
+      ]
+    }
+  },
+  "placement": {
+    "floorY": 624,
+    "widths": {
+      "ud4l": 720,
+      "m577": 360
+    },
+    "parkingX": {
+      "ud4l": 150,
+      "m577": 450
+    },
+    "scalePolicy": "One uniform scale from native hub parking width; whole source height follows morphology. Hub widths are existing layout values, not certified franchise dimensions. Existing mission449px M577 scale remains separately owned.",
+    "footPolicy": "UD4L all three alpha192 skid bottoms end at global745, crop-relative646. M577 front tyre ends at global723, crop-relative705; rear at718/700, a0.847457627px gap at hub width360. No nonuniform stretch or hidden pixel edits.",
+    "hullPolicy": "All five UD4L and three APC one-way support top rows independently checked against actual alpha192 pixels. Gaps between forward skids remain gaps; no old jet strips or union bounding box substituted for the individual supports.",
+    "interactionPolicy": "The previous complete E sockets are retained exactly, alongside native actor/vehicle IDs and actions.",
+    "depthPolicy": {
+      "footprint": {
+        "id": "dropship-hangar-ud4l",
+        "x0": 300,
+        "x1": 780,
+        "z0": -40,
+        "z1": -20
+      },
+      "z": -30,
+      "transform": "Native depth y-offset is applied once to the same placement/source; no actor scaling or depth save changes."
+    }
+  },
+  "numericAdmissions": {
+    "schema": 195,
+    "baseline": "6480506ec7ad",
+    "method": "UD4L before is the unchanged historical getHubDropshipHangarPlacementV139; APC before reconstructs the exact baseline V136 mapping from the unchanged V58 original actor. After uses new V195 helper. No baseline is generated from the updated shared factory.",
+    "vehicles": [
+      {
+        "actorId": "dropship-hangar-ud4l",
+        "roomId": "dropship-hangar",
+        "roomXStart": 0,
+        "action": "navigate:operations",
+        "vehicleId": "vehicle-009-ud-4l-cheyenne-dropship",
+        "before": {
+          "schema": 139,
+          "actorId": "dropship-hangar-ud4l",
+          "asset": "/assets/openai/hub/props/v139/dropship-hangar-side.png",
+          "admitted": true,
+          "source": {
+            "x": 48,
+            "y": 83,
+            "w": 2076,
+            "h": 558
+          },
+          "sourceRenderBounds": {
+            "x": 0,
+            "y": 0,
+            "w": 2076,
+            "h": 558
+          },
+          "renderBounds": {
+            "x": 150,
+            "y": 431.1676300578035,
+            "w": 720,
+            "h": 193.52601156069363
+          },
+          "projection": "strict-side-elevation",
+          "artProjection": "strict-side-elevation",
+          "view": "strict-side",
+          "scaleX": 0.3468208092485549,
+          "scaleY": 0.3468208092485549,
+          "scale": 0.3468208092485549,
+          "supportY": 624,
+          "opaqueFoot": {
+            "y": 624,
+            "sourceY": 556
+          },
+          "landingSupports": [
+            {
+              "id": "aft-skid",
+              "x0": 337.2832369942197,
+              "x1": 457.97687861271675,
+              "footSourceY": 556,
+              "lastRowOpaquePixels": 69,
+              "y": 624
+            },
+            {
+              "id": "forward-skid",
+              "x0": 626.5317919075144,
+              "x1": 781.907514450867,
+              "footSourceY": 556,
+              "lastRowOpaquePixels": 58,
+              "y": 624
+            }
+          ],
+          "collisionBounds": {
+            "x": 336.242774566474,
+            "y": 485.6184971098266,
+            "w": 435.2601156069364,
+            "h": 138.3815028901734,
+            "physicalPlane": "rear",
+            "collisionMode": "one-way-top"
+          },
+          "collisionSegments": [
+            {
+              "id": "ud4l-hull-aft",
+              "role": "dropship-hull",
+              "x": 336.242774566474,
+              "y": 485.6184971098266,
+              "w": 222.65895953757226,
+              "h": 117.91907514450867,
+              "actorId": "dropship-hangar-ud4l",
+              "physicalPlane": "rear",
+              "collisionMode": "one-way-top"
+            },
+            {
+              "id": "ud4l-hull-forward",
+              "role": "dropship-hull",
+              "x": 596.3583815028901,
+              "y": 506.42774566473986,
+              "w": 173.41040462427745,
+              "h": 93.64161849710983,
+              "actorId": "dropship-hangar-ud4l",
+              "physicalPlane": "rear",
+              "collisionMode": "one-way-top"
+            },
+            {
+              "id": "ud4l-gear-aft",
+              "role": "dropship-gear",
+              "x": 341.4450867052023,
+              "y": 613.942196531792,
+              "w": 104.04624277456647,
+              "h": 10.057803468208093,
+              "actorId": "dropship-hangar-ud4l",
+              "physicalPlane": "rear",
+              "collisionMode": "one-way-top"
+            },
+            {
+              "id": "ud4l-gear-forward",
+              "role": "dropship-gear",
+              "x": 632.0809248554913,
+              "y": 613.942196531792,
+              "w": 139.42196531791907,
+              "h": 10.057803468208093,
+              "actorId": "dropship-hangar-ud4l",
+              "physicalPlane": "rear",
+              "collisionMode": "one-way-top"
+            }
+          ],
+          "interactionBounds": {
+            "x": 118,
+            "y": 407.1676300578035,
+            "w": 784,
+            "h": 216.83236994219652
+          },
+          "physicalPlane": "rear",
+          "collisionMode": "one-way-top"
+        },
+        "after": {
+          "schema": 195,
+          "actorId": "dropship-hangar-ud4l",
+          "vehicleId": "vehicle-009-ud-4l-cheyenne-dropship",
+          "roomId": "dropship-hangar",
+          "action": "navigate:operations",
+          "asset": "/assets/dlc/aliens-1986/v115/vehicles/ud4l-landed-right.png",
+          "source": {
+            "x": 19,
+            "y": 99,
+            "w": 1885,
+            "h": 647
+          },
+          "sourceRenderBounds": {
+            "x": 0,
+            "y": 0,
+            "w": 1885,
+            "h": 647
+          },
+          "renderBounds": {
+            "x": 150,
+            "y": 377.2519893899205,
+            "w": 720,
+            "h": 247.12997347480103
+          },
+          "scale": 0.3819628647214854,
+          "scaleX": 0.3819628647214854,
+          "scaleY": 0.3819628647214854,
+          "supportY": 624,
+          "opaqueFoot": {
+            "y": 624,
+            "sourceY": 646
+          },
+          "landingSupports": [
+            {
+              "id": "aft-skid",
+              "x0": 326.0848806366048,
+              "x1": 467.41114058355436,
+              "footSourceY": 646,
+              "lastRowOpaquePixels": 34,
+              "sourceX0": 461,
+              "sourceX1": 831,
+              "y": 624
+            },
+            {
+              "id": "forward-skid-inboard",
+              "x0": 648.8435013262599,
+              "x1": 721.4164456233422,
+              "footSourceY": 646,
+              "lastRowOpaquePixels": 20,
+              "sourceX0": 1306,
+              "sourceX1": 1496,
+              "y": 624
+            },
+            {
+              "id": "forward-skid-outboard",
+              "x0": 730.9655172413793,
+              "x1": 814.9973474801061,
+              "footSourceY": 646,
+              "lastRowOpaquePixels": 47,
+              "sourceX0": 1521,
+              "sourceX1": 1741,
+              "y": 624
+            }
+          ],
+          "collisionSegments": [
+            {
+              "id": "ud4l-hull-aft",
+              "role": "dropship-hull",
+              "x": 306.9867374005305,
+              "y": 454.79045092838203,
+              "w": 190.9814323607427,
+              "h": 84.03183023872678,
+              "source": {
+                "x": 411,
+                "y": 203,
+                "w": 500,
+                "h": 220
+              },
+              "actorId": "dropship-hangar-ud4l",
+              "physicalPlane": "rear",
+              "collisionMode": "one-way-top"
+            },
+            {
+              "id": "ud4l-hull-forward",
+              "role": "dropship-hull",
+              "x": 662.2122015915119,
+              "y": 473.1246684350133,
+              "w": 84.03183023872678,
+              "h": 85.94164456233422,
+              "source": {
+                "x": 1341,
+                "y": 251,
+                "w": 220,
+                "h": 225
+              },
+              "actorId": "dropship-hangar-ud4l",
+              "physicalPlane": "rear",
+              "collisionMode": "one-way-top"
+            },
+            {
+              "id": "ud4l-gear-aft",
+              "role": "dropship-gear",
+              "x": 333.7241379310345,
+              "y": 614.450928381963,
+              "w": 126.04774535809018,
+              "h": 9.549071618037134,
+              "source": {
+                "x": 481,
+                "y": 621,
+                "w": 330,
+                "h": 25
+              },
+              "actorId": "dropship-hangar-ud4l",
+              "physicalPlane": "rear",
+              "collisionMode": "one-way-top"
+            },
+            {
+              "id": "ud4l-gear-forward",
+              "role": "dropship-gear",
+              "x": 654.5729442970821,
+              "y": 614.450928381963,
+              "w": 57.29442970822281,
+              "h": 9.549071618037134,
+              "source": {
+                "x": 1321,
+                "y": 621,
+                "w": 150,
+                "h": 25
+              },
+              "actorId": "dropship-hangar-ud4l",
+              "physicalPlane": "rear",
+              "collisionMode": "one-way-top"
+            },
+            {
+              "id": "ud4l-gear-forward-outboard",
+              "role": "dropship-gear",
+              "x": 736.6949602122015,
+              "y": 614.450928381963,
+              "w": 66.84350132625994,
+              "h": 9.549071618037134,
+              "source": {
+                "x": 1536,
+                "y": 621,
+                "w": 175,
+                "h": 25
+              },
+              "actorId": "dropship-hangar-ud4l",
+              "physicalPlane": "rear",
+              "collisionMode": "one-way-top"
+            }
+          ],
+          "collisionBounds": {
+            "x": 306.9867374005305,
+            "y": 454.79045092838203,
+            "w": 496.55172413793093,
+            "h": 169.20954907161808,
+            "physicalPlane": "rear",
+            "collisionMode": "one-way-top"
+          },
+          "interactionBounds": {
+            "x": 118,
+            "y": 407.1676300578035,
+            "w": 784,
+            "h": 216.83236994219652
+          },
+          "depthFootprint": {
+            "id": "dropship-hangar-ud4l",
+            "x0": 300,
+            "x1": 780,
+            "z0": -40,
+            "z1": -20
+          },
+          "depthZ": -30,
+          "projection": "strict-side-elevation",
+          "artProjection": "strict-side-elevation",
+          "view": "strict-side",
+          "physicalPlane": "rear",
+          "collisionMode": "one-way-top",
+          "admitted": true,
+          "exact": false,
+          "canonExact": false,
+          "sourceStatus": "existing-generated-licensed-replica-and-film-still-derived-sprite;film-exactness-unverified",
+          "geometryAdmission": "new-alpha-inset-hull-and-gear-strips;native-parking-actions-sockets-and-depth-footprint-retained"
+        },
+        "retained": [
+          "actorId",
+          "vehicleId",
+          "action",
+          "parking-X-and-width",
+          "floor624",
+          "interactionBounds",
+          "depth-footprint-and-Z"
+        ],
+        "changed": [
+          "asset",
+          "source-crop",
+          "isotropic-raster-height",
+          "one-way-source-strips",
+          "collisionBounds"
+        ],
+        "newRoute": false,
+        "baselineRaster": null
+      },
+      {
+        "actorId": "vehicle-bay-m577-apc",
+        "roomId": "vehicle-bay",
+        "roomXStart": 3840,
+        "action": "navigate:vehicles",
+        "vehicleId": "vehicle-001-m577-armored-personnel-carrier",
+        "before": {
+          "schema": 136,
+          "actorId": "vehicle-bay-m577-apc",
+          "renderBounds": {
+            "x": 4290,
+            "y": 440.8695652173913,
+            "w": 360,
+            "h": 183.1304347826087
+          },
+          "collisionBounds": {
+            "x": 4333.826086956522,
+            "y": 566.0869565217391,
+            "w": 272.34782608695656,
+            "h": 57.913043478260875
+          },
+          "collisionSegments": [],
+          "interactionBounds": {
+            "x": 4258,
+            "y": 416.8695652173913,
+            "w": 424,
+            "h": 207.1304347826087
+          },
+          "sourceRenderBounds": {
+            "x": 4070,
+            "y": 390,
+            "w": 460,
+            "h": 234
+          },
+          "scaleX": 0.782608695652174,
+          "scaleY": 0.7826086956521738,
+          "physicalPlane": "rear",
+          "collisionMode": "one-way-top"
+        },
+        "after": {
+          "schema": 195,
+          "actorId": "vehicle-bay-m577-apc",
+          "vehicleId": "vehicle-001-m577-armored-personnel-carrier",
+          "roomId": "vehicle-bay",
+          "action": "navigate:vehicles",
+          "asset": "/assets/act5/v188/m577-side-corrected.png",
+          "source": {
+            "x": 19,
+            "y": 18,
+            "w": 2124,
+            "h": 706
+          },
+          "sourceRenderBounds": {
+            "x": 0,
+            "y": 0,
+            "w": 2124,
+            "h": 706
+          },
+          "renderBounds": {
+            "x": 4290,
+            "y": 504.50847457627117,
+            "w": 360,
+            "h": 119.66101694915254
+          },
+          "scale": 0.1694915254237288,
+          "scaleX": 0.1694915254237288,
+          "scaleY": 0.1694915254237288,
+          "supportY": 624,
+          "opaqueFoot": {
+            "y": 624,
+            "sourceY": 705
+          },
+          "landingSupports": [
+            {
+              "id": "aft-wheel",
+              "x0": 4296.949152542373,
+              "x1": 4373.220338983051,
+              "footSourceY": 700,
+              "lastRowOpaquePixels": 20,
+              "sourceX0": 41,
+              "sourceX1": 491,
+              "y": 623.1525423728813
+            },
+            {
+              "id": "forward-wheel",
+              "x0": 4496.949152542373,
+              "x1": 4571.525423728814,
+              "footSourceY": 705,
+              "lastRowOpaquePixels": 21,
+              "sourceX0": 1221,
+              "sourceX1": 1661,
+              "y": 624
+            }
+          ],
+          "collisionSegments": [
+            {
+              "id": "m577-hull-main",
+              "role": "vehicle-hull",
+              "x": 4313.8983050847455,
+              "y": 540.4406779661017,
+              "w": 230.50847457627117,
+              "h": 61.01694915254237,
+              "source": {
+                "x": 141,
+                "y": 212,
+                "w": 1360,
+                "h": 360
+              },
+              "actorId": "vehicle-bay-m577-apc",
+              "physicalPlane": "rear",
+              "collisionMode": "one-way-top"
+            },
+            {
+              "id": "m577-roof-turret",
+              "role": "vehicle-turret",
+              "x": 4332.542372881356,
+              "y": 509.08474576271186,
+              "w": 16.94915254237288,
+              "h": 19.491525423728813,
+              "source": {
+                "x": 251,
+                "y": 27,
+                "w": 100,
+                "h": 115
+              },
+              "actorId": "vehicle-bay-m577-apc",
+              "physicalPlane": "rear",
+              "collisionMode": "one-way-top"
+            },
+            {
+              "id": "m577-nose-hull",
+              "role": "vehicle-hull",
+              "x": 4557.966101694915,
+              "y": 552.3050847457627,
+              "w": 47.45762711864407,
+              "h": 50.847457627118644,
+              "source": {
+                "x": 1581,
+                "y": 282,
+                "w": 280,
+                "h": 300
+              },
+              "actorId": "vehicle-bay-m577-apc",
+              "physicalPlane": "rear",
+              "collisionMode": "one-way-top"
+            }
+          ],
+          "collisionBounds": {
+            "x": 4313.8983050847455,
+            "y": 509.08474576271186,
+            "w": 291.5254237288136,
+            "h": 94.06779661016941,
+            "physicalPlane": "rear",
+            "collisionMode": "one-way-top"
+          },
+          "interactionBounds": {
+            "x": 4258,
+            "y": 416.8695652173913,
+            "w": 424,
+            "h": 207.1304347826087
+          },
+          "depthFootprint": null,
+          "depthZ": 0,
+          "projection": "strict-side-elevation",
+          "artProjection": "strict-side-elevation",
+          "view": "strict-side",
+          "physicalPlane": "rear",
+          "collisionMode": "one-way-top",
+          "admitted": true,
+          "exact": false,
+          "canonExact": false,
+          "sourceStatus": "existing-generated-filming-miniature-derived-two-wheel-side-sprite;film-exactness-unverified",
+          "geometryAdmission": "new-alpha-inset-hull-and-gear-strips;native-parking-actions-sockets-and-depth-footprint-retained"
+        },
+        "retained": [
+          "actorId",
+          "vehicleId",
+          "action",
+          "parking-X-and-width",
+          "floor624",
+          "interactionBounds",
+          "depth-footprint-and-Z"
+        ],
+        "changed": [
+          "asset",
+          "source-crop",
+          "isotropic-raster-height",
+          "one-way-source-strips",
+          "collisionBounds"
+        ],
+        "newRoute": false,
+        "baselineRaster": {
+          "asset": "/assets/openai/sprites/normalized/vehicles/m577-apc-action-sheet.png",
+          "source": {
+            "x": 24,
+            "y": 106,
+            "w": 207,
+            "h": 134
+          }
+        }
+      }
+    ]
+  },
+  "consumers": {
+    "sharedPhysics": "src/hub-prop-placements-v136.js getHubVehiclePlacementV136 -> getHubDecorVehiclePlacementV195; src/hub-game.js buildHubObstacleGeometryV87 flattens five/three real segments",
+    "apc": "src/hub-room-life-v136.js drawVehicleBayActorV58 uses placement.asset/source, no legacy sheet offset",
+    "ud4l": "src/hub-room-life-v136.js drawModularHangar fallback + src/hub-depth-runtime-v188.js drawDepthOccluderV188 share placement/source",
+    "tieDowns": "src/hub-prologue-rooms-v188.js drawHangarMarkings consumes the new landingSupports",
+    "existingActVConsumers": "ActV and biological cinematics retain their original source/crops; the new helper is only admitted for Tantalus hangar/vehicle-bay"
+  },
+  "validation": {
+    "command": "node --test --test-isolation=none --test-reporter=spec scripts/verify-hub-decor-vehicles-v195.mjs",
+    "result": "6/6 passed",
+    "checked": [
+      "Real PNG SHA/dimensions/alpha-decoded support strips",
+      "Three skid and two tyre contact lines, honest residual tyre discrepancy",
+      "Actor IDs/actions, translation once, old E sockets and unchanged depth footprint",
+      "The actual shared obstacle factory emits8 source-aligned strips",
+      "Actual drawVehicleBayActorV58/drawModularHangar and drawDepthOccluderV188 paint the admitted new PNG/crop",
+      "Pending/wrong source or obsolete/stretched placement has no partial draw"
+    ],
+    "browserStatus": "Parent native game gallery/traversals pending; Node consumer checks do not replace browser interaction evidence."
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "schema": 194,
+  "scope": "Rear-wall service assemblies V165 and batch installations V168 material skins",
+  "exact": false,
+  "canonExact": false,
+  "newGeneratedImages": 0,
+  "runtimeModule": "src/hub-decor-equipment-v194.js",
+  "validationModule": "scripts/verify-hub-decor-equipment-v194.mjs",
+  "nativeHosts": [
+    "src/hub-room-service-details-v165.js",
+    "src/hub-room-batch-details-v168.js"
+  ],
+  "sourceProvenance": [
+    "docs/development/tantalus-fidelity-v194/walls.json",
+    "docs/development/tantalus-fidelity-v194/furnishings.json"
+  ],
+  "sourceReferences": [
+    {
+      "asset": "sevastopol-services",
+      "pages": [
+        "https://tunde_glover.artstation.com/projects/n0qqPo",
+        "https://tunde_glover.artstation.com/projects/obooow"
+      ],
+      "observedFeature": "Closed access-panel steel face, upper straight metal pipe, closed cladding strip and small physical service coupling from the referenced actual game asset board.",
+      "sourcePromptOwner": "walls.json asset sevastopol-services",
+      "visualInspectionPerformed": true
+    },
+    {
+      "asset": "furnishings-service",
+      "page": "https://tunde_glover.artstation.com/projects/obooow",
+      "observedFeature": "Plain frontal control-desk drawer metal face from Marshal HQ equipment; only the material is reused, not a medical or cryobed object silhouette.",
+      "sourcePromptOwner": "furnishings.json asset furnishings-service",
+      "visualInspectionPerformed": true
+    }
+  ],
+  "assets": [
+    {
+      "id": "sevastopol-services",
+      "path": "assets/openai/hub/fidelity-v194/sevastopol-services.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "ead8b90f16de85d39e60cbb6de1bbaa6605f77ed3ce8271f6b68ff41b6795af3",
+      "originalPixelsPreserved": true,
+      "crops": {
+        "panel": {
+          "x": 290,
+          "y": 510,
+          "w": 268,
+          "h": 162,
+          "measuredAlphaRange": [
+            251,
+            254
+          ]
+        },
+        "mount": {
+          "x": 400,
+          "y": 80,
+          "w": 500,
+          "h": 110,
+          "measuredAlphaRange": [
+            251,
+            254
+          ]
+        },
+        "pipe-and-linear-metal": {
+          "x": 200,
+          "y": 252,
+          "w": 800,
+          "h": 46,
+          "measuredAlphaRange": [
+            252,
+            254
+          ]
+        },
+        "valve": {
+          "x": 1061,
+          "y": 578,
+          "w": 34,
+          "h": 29,
+          "measuredAlphaRange": [
+            252,
+            253
+          ]
+        }
+      }
+    },
+    {
+      "id": "furnishings-service",
+      "path": "assets/openai/hub/fidelity-v194/furnishings-service.png",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "sha256": "d1c0b28976ccc7f379f1745b4e34cd50609fce79396307a723b735acb3c33239",
+      "originalPixelsPreserved": true,
+      "crops": {
+        "cabinet": {
+          "x": 80,
+          "y": 520,
+          "w": 170,
+          "h": 45,
+          "measuredAlphaRange": [
+            253,
+            254
+          ]
+        }
+      }
+    }
+  ],
+  "actualAdmittedCoverage": {
+    "spaces": 35,
+    "mainRooms": 16,
+    "annexes": 19,
+    "service": {
+      "assemblies": 31,
+      "activeKinds": [
+        "air",
+        "electrical",
+        "habitat",
+        "hygiene",
+        "pipe",
+        "signal"
+      ],
+      "intentionalOmissions": [
+        "bridge",
+        "dropship-hangar",
+        "personal-refuge",
+        "flight-control-cockpit"
+      ],
+      "targetDimensions": [
+        "96x42",
+        "96x46",
+        "104x46"
+      ]
+    },
+    "batch": {
+      "installations": 100,
+      "declaredKinds": 38,
+      "activeKinds": 36,
+      "primitiveBodiesReceivingMaterials": 87,
+      "existingAtlasSilhouettesRetained": 13,
+      "currentlyUnplacedKinds": [
+        "laundry-bins",
+        "pipe-manifold"
+      ],
+      "retainedAtlasKinds": [
+        "sterile-cabinet",
+        "personal-shelf",
+        "tool-board",
+        "data-cabinet",
+        "service-conduits",
+        "emergency-cabinet"
+      ],
+      "allDeclaredPrimitiveKinds": [
+        "clock-bank",
+        "comms-rack",
+        "patch-bay",
+        "reel-recorder",
+        "map-case",
+        "camera-dome",
+        "medical-stock",
+        "hygiene-dispenser",
+        "lab-sample-rack",
+        "hazard-monitor",
+        "ration-shelf",
+        "utensil-rail",
+        "linen-cabinet",
+        "laundry-bins",
+        "coat-hooks",
+        "animal-supply",
+        "muster-kit",
+        "parts-bins",
+        "battery-charger",
+        "electrical-isolator",
+        "ammo-shelf",
+        "weapons-cleaning",
+        "cargo-manifest",
+        "air-filter",
+        "pipe-manifold",
+        "valve-box",
+        "pressure-gauges",
+        "hydraulic-accumulator",
+        "coolant-loop",
+        "sensor-calibration",
+        "flight-kit",
+        "oxygen-locker"
+      ],
+      "actualTargetWidths": [
+        48,
+        112
+      ],
+      "actualTargetHeights": [
+        28,
+        72
+      ],
+      "maximumTargetBottom": 510
+    }
+  },
+  "nativeContractsPreserved": {
+    "scope": "Only named physical material parts are passed to the optional painter inside the existing per-item loop. No global Canvas interception.",
+    "silhouette": "Each body and bracket retains its native bounds; orthogonal metal runs retain original points, thickness, butt caps and miter junctions. Native outer item clips remain authoritative.",
+    "projection": "All installations are flush to the rear wall. Maintenance-spine retains dx/dy metadata 19/12 without a second transform on the frontal rear face. No new oblique return or hidden face is invented.",
+    "support": "No floor pivot or shadow is introduced for wall-mounted equipment; mount/clearance geometry and y<=510 batch band stay native.",
+    "sampling": "Isotropic repetition with last-tile cropping; small valve fitting is isotropically centered and clipped to the native fitting footprint. Original PNG bytes unchanged.",
+    "readiness": "Unknown family/kind/part, invalid geometry and unavailable or wrong-size images return null without painting. The complete original part then remains native fallback.",
+    "persistence": "No identifier, saved field, route, actor, collision or interaction is changed."
+  },
+  "retainedNativeSemantics": {
+    "serviceMotion": "Reduced-motion-aware fan rotation and pilot light opacity remain in V165; no baked replacement fan or lamp.",
+    "serviceCodes": "Native item.code plates remain at exactly the same coordinates.",
+    "batchInformation": "Native dial hands, hazard symbols, readout markings, sample caps, switches and identification labels stay above the new metal. These are authored static semantics, not falsely claimed as live instrument telemetry.",
+    "structuralDetails": "Narrow construction edges, grilles, handles, hinges and fasteners retain their native overlays.",
+    "atlasIdentity": "Six existing atlas kinds retain their complete native silhouettes, aspect, labels, pending-image behavior and support brackets."
+  },
+  "status": {
+    "sourceFrozen": true,
+    "automatedChecks": "19 tests passed: 5 new equipment tests plus 10 native V165 tests and 4 native V168 tests.",
+    "automatedEvidence": "All 31 service assemblies and 87 primitive batch installations receive raster; actual native clips, isotropic sampling, motion/codes/labels, empty-image exact fallback and unsupported input behavior verified.",
+    "visualCheck": "Standalone actual-plan gallery, followed by parent-owned full native app QA.",
+    "hiddenFaceOrCanonicalDimensionsKnown": false,
+    "franchiseFidelity1to1Certified": false,
+    "limitations": "This family replaces flat materials on the existing project silhouettes, not every complete equipment design. The thirteen legacy atlas silhouettes and narrow native semantic/structural overlays remain explicitly retained."
+  }
+}

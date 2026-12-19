@@ -108,7 +108,7 @@ function drawDestinationLabelV139(ctx, door, geometry, playerCenterX) {
 /** A door seen in profile occupies the same sixteen pixels as its physical
  * leaf. All edges are axis-aligned; no false rear-wall rectangle, diagonal
  * threshold or oblique return is introduced into an orthographic room. */
-function drawOrthographicBulkheadV139(ctx, door, geometry, phase, playerCenterX) {
+function drawOrthographicBulkheadV139(ctx, door, geometry, phase, playerCenterX, materialPainter) {
   const { collisionBounds: crossSection, rear, near, height, leafHeight } = geometry;
   const left = crossSection.x, width = crossSection.w;
   if (phase === 'back' || phase === 'all') {
@@ -119,12 +119,14 @@ function drawOrthographicBulkheadV139(ctx, door, geometry, phase, playerCenterX)
     ctx.fillStyle = '#526a6c'; ctx.fillRect(left + 2, geometry.lintelTop + 3, 2, Math.max(0, rear.topY - geometry.lintelTop - 18));
     ctx.fillStyle = '#253c3f';
     const jamb = geometry.rearJambBounds; ctx.fillRect(jamb.x, jamb.y, jamb.w, jamb.h);
+    materialPainter?.(ctx,{bounds:jamb,role:'transverse-jamb'});
     ctx.fillStyle = '#68817f'; ctx.fillRect(jamb.x, rear.topY, 1, height);
     ctx.fillStyle = '#6e7050'; ctx.fillRect(left, geometry.floorY, width, 2);
   }
   if (phase === 'front' || phase === 'all') {
     if (leafHeight > .1) {
       ctx.fillStyle = '#344a4c'; ctx.fillRect(left, rear.topY, width, leafHeight);
+      materialPainter?.(ctx,{bounds:{x:left,y:rear.topY,w:width,h:leafHeight},role:'transverse-leaf'});
       ctx.fillStyle = '#718782'; ctx.fillRect(left + 1, rear.topY, 1, leafHeight);
       ctx.fillStyle = '#1b3235';
       for (let y = 20; y + 2 < leafHeight; y += 24) ctx.fillRect(left + 3, rear.topY + y, width - 6, 2);
@@ -132,6 +134,7 @@ function drawOrthographicBulkheadV139(ctx, door, geometry, phase, playerCenterX)
     }
     const jamb = geometry.nearReturnBounds;
     ctx.fillStyle = '#182d31'; ctx.fillRect(jamb.x, jamb.y, jamb.w, jamb.h);
+    materialPainter?.(ctx,{bounds:jamb,role:'transverse-jamb'});
     ctx.fillStyle = '#657c79'; ctx.fillRect(jamb.x, jamb.y, 1, jamb.h);
     ctx.fillStyle = '#354e51'; ctx.fillRect(left, near.topY - 12, width, 12);
     ctx.fillStyle = geometry.progress >= .82 ? signalColorV188('bulkhead-open') : signalColorV188(door.locked ? 'bulkhead-locked' : 'bulkhead-closed');
@@ -143,13 +146,13 @@ function drawOrthographicBulkheadV139(ctx, door, geometry, phase, playerCenterX)
 /** The rear jamb, ceiling section and threshold are drawn before personnel.
  * Only the narrow near return and the closed leaf can occlude an actor. */
 export function drawHubBulkheadDepthV134(ctx, door, { phase = 'front', playerCenterX = null, floorY = 624, ceilingY = 132,
-  presentationMode = '2.5d' } = {}) {
+  presentationMode = '2.5d', materialPainter = null } = {}) {
   const geometry = hubBulkheadDepthGeometryV134(door, { floorY, ceilingY, presentationMode });
   if (!ctx || !geometry || !['back', 'front', 'all'].includes(phase)) return false;
   const { rear, near, height, collisionBounds, leafHeight, progress } = geometry;
   ctx.save(); ctx.lineWidth = 1;
   if (geometry.presentationMode === '2d') {
-    drawOrthographicBulkheadV139(ctx, door, geometry, phase, playerCenterX);
+    drawOrthographicBulkheadV139(ctx, door, geometry, phase, playerCenterX, materialPainter);
     ctx.restore(); return true;
   }
   if (phase === 'back' || phase === 'all') {
@@ -159,6 +162,7 @@ export function drawHubBulkheadDepthV134(ctx, door, { phase = 'front', playerCen
     ctx.fillRect(rear.x - 13, geometry.ceilingY + 46, 5, Math.max(0, geometry.lintelTop - geometry.ceilingY - 46));
     ctx.fillRect(near.x + 5, geometry.ceilingY + 46, 5, Math.max(0, geometry.lintelTop + 36 - geometry.ceilingY - 46));
     polygon(ctx, geometry.slabPolygon, '#1e3033', '#526a6c');
+    materialPainter?.(ctx,{polygon:geometry.slabPolygon,role:'transverse-lintel'});
     edge(ctx, [[rear.x - 9, geometry.lintelTop + 8], [near.x + 7, geometry.lintelTop + 44],
       [near.x + 7, near.topY - 20], [rear.x - 9, rear.topY - 20]], '#3b5357', 3);
     for (let y = geometry.lintelTop + 20; y < rear.topY - 24; y += 22) {
@@ -180,6 +184,7 @@ export function drawHubBulkheadDepthV134(ctx, door, { phase = 'front', playerCen
     if (leafHeight > .1) {
       ctx.save(); polygon(ctx, geometry.opening); ctx.clip();
       polygon(ctx, geometry.leafPolygon, '#344a4c', '#718782');
+      materialPainter?.(ctx,{polygon:geometry.leafPolygon,role:'transverse-leaf'});
       for (let y = 20; y < leafHeight; y += 24) edge(ctx, [[rear.x + 3, rear.topY + y],
         [near.x - 2, near.topY + y]], '#1b3235', 3);
       edge(ctx, [[rear.x, rear.topY + leafHeight - 3], [near.x, near.topY + leafHeight - 3]], '#aa9e65', 5);
@@ -188,6 +193,7 @@ export function drawHubBulkheadDepthV134(ctx, door, { phase = 'front', playerCen
     // Foreground steel is just the near jamb's actual thickness. The open
     // passage contains no black rectangle and no bitmap alpha fringe.
     ctx.fillStyle = '#182d31'; ctx.fillRect(near.x, near.topY - 12, geometry.foregroundWidth, height + 24);
+    materialPainter?.(ctx,{bounds:geometry.nearReturnBounds,role:'transverse-jamb'});
     ctx.fillStyle = '#657c79'; ctx.fillRect(near.x, near.topY - 8, 3, height + 20);
     ctx.fillStyle = '#3a5355'; ctx.fillRect(near.x + 9, near.topY - 12, 5, height + 24);
     polygon(ctx, geometry.headerPolygon, '#354e51', '#6d8682');

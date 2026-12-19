@@ -14,33 +14,50 @@ import { auditWeaponPngV120 } from './audit-weapon-png-v120.mjs';
 import { HUB_ANNEXES_V137 } from '../src/hub-annex-registry-v137.js';
 import { drawHubFurnishingMountsV137 } from '../src/hub-room-furnishing-v137.js';
 import { getHubFurnishingPlacementBoundsV139 } from '../src/hub-furnishing-contact-v139.js';
+import { HUB_DECOR_STATION_ASSETS_V195, getHubDecorStationCellV195 } from '../src/hub-decor-stations-v195.js';
 
 const rooms = HUB_DECKS.flatMap(deck => deck.rooms);
 const near = (a, b) => assert.ok(Math.abs(a-b) < 1e-8, `${a} differs from ${b}`);
 const overlap = (a,b) => a.x < b.x+b.w && a.x+a.w > b.x && a.y < b.y+b.h && a.y+a.h > b.y;
 const ids = Object.keys(HUB_CONSOLE_STATIONS_V142);
+const sensorCell = getHubDecorStationCellV195('sensor-array');
+const sensorAsset = HUB_DECOR_STATION_ASSETS_V195.find(asset => asset.path === sensorCell.asset);
+const assertOpaqueFoot = (png, cell, id) => {
+  const foot = cell.source.y + cell.footSourceY;
+  assert.ok(Array.from({length:cell.source.w}, (_,x) => png.pixelAlpha(cell.source.x+x, foot-1)).some(alpha => alpha >= 192), id);
+  for (let y=foot; y<cell.source.y+cell.source.h; y++) for (let x=cell.source.x; x<cell.source.x+cell.source.w; x++)
+    assert.ok(png.pixelAlpha(x,y) < 192, `${id}: opaque pixels below the physical foot`);
+};
 const optionsFor = room => {
   const deck = HUB_DECKS.findIndex(deck => deck.rooms.includes(room));
   const geometry = buildHubTraversalGeometryV87(deck);
   return { ...geometry, doors: buildHubDoorNetworkV58(HUB_DECKS, HUB_WORLD, deck) };
 };
 
-test('the four main-deck consoles use unchanged admitted frontal crops with real hard feet', () => {
+test('three main consoles retain their admitted frontal crops and sensor explicitly admits its V195 signal console', () => {
   assert.deepEqual(ids.sort(), ['bridge','combat-information','science-lab','sensor-array']);
   const png = auditWeaponPngV120(fileURLToPath(new URL(`..${HUB_ANNEX_STATION_ATLAS_V139.asset}`, import.meta.url)));
   assert.equal(png.sha256, HUB_ANNEX_STATION_ATLAS_V139.sha256);
   assert.equal(png.pixelEdits, false);
   assert.ok(HUB_MODULAR_PROP_FILES.includes(HUB_ANNEX_STATION_ATLAS_V139.asset), 'The native main-deck image cache must preload the frontal station atlas.');
+  const sensorPng = auditWeaponPngV120(fileURLToPath(new URL(`..${sensorAsset.path}`, import.meta.url)));
+  assert.equal(sensorPng.sha256,sensorAsset.sha256); assert.equal(sensorPng.width,sensorAsset.width); assert.equal(sensorPng.height,sensorAsset.height);
+  assert.equal(sensorPng.pixelEdits,false); assert.equal(sensorAsset.exact,false); assert.equal(sensorCell.exact,false);
   for (const id of ids) {
-    const cell = getHubConsoleStationCellV142(id), room = rooms.find(room => room.id === id), p = room.propPlacementV139;
+    const historical = getHubConsoleStationCellV142(id), room = rooms.find(room => room.id === id), p = room.propPlacementV139;
+    assert.equal(historical.sourceCellId,HUB_CONSOLE_STATIONS_V142[id].cellId);
+    assertOpaqueFoot(png,historical,`${id}: historical V142 crop`);
+    const cell = id === 'sensor-array' ? sensorCell : historical, currentPng = id === 'sensor-array' ? sensorPng : png;
     assert.equal(cell.projection, 'strict-side-elevation');
     assert.equal(p.artProjection, 'strict-side-elevation'); assert.equal(p.view, 'strict-side');
-    assert.equal(p.asset, HUB_ANNEX_STATION_ATLAS_V139.asset); assert.deepEqual(p.source, cell.source);
-    assert.equal(p.sourceCellIdV142, HUB_CONSOLE_STATIONS_V142[id].cellId);
-    const foot = cell.source.y + cell.footSourceY;
-    assert.ok(Array.from({length:cell.source.w}, (_,x) => png.pixelAlpha(cell.source.x+x, foot-1)).some(alpha => alpha >= 192), id);
-    for (let y=foot; y<cell.source.y+cell.source.h; y++) for (let x=cell.source.x; x<cell.source.x+cell.source.w; x++)
-      assert.ok(png.pixelAlpha(x,y) < 192, `${id}: opaque pixels below the physical foot`);
+    assert.equal(p.asset,cell.asset); assert.deepEqual(p.source,cell.source); assert.equal(p.cellId,cell.id);
+    if (id !== 'sensor-array') assert.equal(p.sourceCellIdV142,HUB_CONSOLE_STATIONS_V142[id].cellId);
+    else {
+      assert.equal(cell.role,'signal-analysis-three-CRT-console');
+      const cap=cell.collisionTopSource;
+      for(let x=cap.x;x<cap.x+cap.w;x++) assert.ok(currentPng.pixelAlpha(cell.source.x+x,cell.source.y+cap.y)>=192,`${id}: invisible worktop pixel ${x}`);
+    }
+    assertOpaqueFoot(currentPng,cell,id);
     near(p.renderBounds.y + cell.footSourceY*p.sizing.scale, 624);
   }
 });
@@ -50,7 +67,7 @@ test('visible floor contact, 40px operating strip, physical top and access come 
     const room = rooms.find(room => room.id === id), p = room.propPlacementV139;
     near(p.renderBounds.w/p.source.w, p.renderBounds.h/p.source.h);
     near(p.opaqueFoot.y,624); near(p.footprint.supportY,624); near(p.tableHeight,40);
-    assert.equal(p.stationSupportV142, 'opaque-foot-on-native-floor');
+    assert.equal(p.stationSupportV142,id === 'sensor-array' ? 'opaque-foot-and-native40px-worktop' : 'opaque-foot-on-native-floor');
     assert.deepEqual(room.propRenderBounds,p.renderBounds);
     assert.deepEqual(getHubInteractionPropBoundsV136(room),p.renderBounds);
     assert.deepEqual(getHubStationInteractionBoundsV136(room),p.interactionBounds);
@@ -59,12 +76,18 @@ test('visible floor contact, 40px operating strip, physical top and access come 
       near(collider.y,p.usefulSurface.supportY); near(collider.y+collider.h,624);
       assert.equal(collider.physicalPlane,'rear'); assert.equal(collider.collisionMode,'one-way-top');
     }
+    if(id === 'sensor-array') {
+      const previous = getHubNativePropPlacementV139({id,xStart:room.xStart,asset:room.prop,sourceSize:{width:239,height:157},artCell:getHubConsoleStationCellV142(id)});
+      assert.deepEqual(p.interactionBounds,previous.interactionBounds,'The V195 source must preserve the exact native E envelope.');
+      near(p.usefulSurface.supportY,584); near(p.colliders[0].w,p.usefulSurface.bounds.w);
+    }
   }
 });
 
 test('native rendering samples the complete frontal cabinet at the exact physical target', () => {
-  const image = {complete:true,naturalWidth:HUB_ANNEX_STATION_ATLAS_V139.width,naturalHeight:HUB_ANNEX_STATION_ATLAS_V139.height};
   for (const id of ids) {
+    const descriptor=id === 'sensor-array' ? sensorAsset : HUB_ANNEX_STATION_ATLAS_V139;
+    const image = {complete:true,naturalWidth:descriptor.width,naturalHeight:descriptor.height};
     const room = rooms.find(room => room.id === id), p = room.propPlacementV139, calls=[];
     const ctx = new Proxy({drawImage(...args){calls.push(args);},fillRect(){}}, {get:(target,key) => key in target ? target[key] : ()=>{}});
     HubGame.prototype.drawInteractionProp.call({propImages:new Map([[p.asset,image]]),nearestInteraction:()=>null,animationTime:0},ctx,room);

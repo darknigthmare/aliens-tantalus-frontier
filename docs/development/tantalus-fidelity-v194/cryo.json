@@ -1,0 +1,219 @@
+{
+  "schema": 194,
+  "lot": "open-Echo03-Torrens-cryobed",
+  "state": "produced-integrated-pure-model-tests; targeted native wake and render QA tracked separately",
+  "exact": false,
+  "canonExact": false,
+  "problem": "The three closed Torrens-derived cryobeds were low ivory forms while the open Echo03 still used a much larger blue pod. Its old physical top was the top of a canopy rather than a mattress.",
+  "references": [
+    {
+      "artist": "Liam Tart",
+      "page": "https://pogop.artstation.com/projects/Ze1zN",
+      "image": "https://cdnb.artstation.com/p/assets/images/images/000/613/361/large/liam-tart-alien-cryobeds-01.jpg?1428568625",
+      "observed": "Published textured radial cryobed assembly has low ivory chamfered shells, quilted padding and raised canopy petals. The separate wireframe half was excluded.",
+      "unverified": "A single long-side elevation, exact opening angle, hinge motion and canonical dimensions are not supplied."
+    },
+    {
+      "artist": "Liam Tart",
+      "page": "https://pogop.artstation.com/projects/Ze1zN",
+      "image": "https://cdna.artstation.com/p/assets/images/images/000/613/362/large/liam-tart-alien-cryobeds-02.jpg?1428568628",
+      "observed": "Close-up of the actual padded open interior, curved raised headrest and ivory shell. Used for the open body's visible materials and silhouette.",
+      "unverified": "Front-orthographic mattress coordinates, foot height and hidden underside are reconstructed."
+    },
+    {
+      "source": "assets/openai/hub/fidelity-v194/furnishings-cryo.png",
+      "observed": "The admitted closed-bed sprite fixes the family material and existing strict side projection. This reference is itself a generated adaptation, not another primary franchise source."
+    }
+  ],
+  "asset": {
+    "id": "furnishings-cryo-open",
+    "path": "assets/openai/hub/fidelity-v194/furnishings-cryo-open.png",
+    "width": 2172,
+    "height": 724,
+    "bytes": 829641,
+    "sha256": "10231dd3c5f3474fdb7a231cd394f5a38181e14ae76768890c2cd01e024878b8",
+    "exact": false
+  },
+  "generation": {
+    "initialPrompt": "Create one compact transparent production sprite kit for ONE Alien Isolation Torrens cryobed, using the actual production models in references1 and2 and matching the existing closed-bed sprite family in reference3. Exactly TWO SEPARATE complete components, with a large clean transparent gap, arranged vertically on a wide landscape canvas: UPPER ROW one single fully raised clear curved canopy shell and its small original hinge at the RIGHT end, orthographic side elevation (the same long canopy petal visible standing raised in reference1), lifted about70degrees so it is nearly upright at the right/head end, curved transparent glass with thin gray rim and restrained pale reflections, fully included with alpha transparency through real glass, no bed below this row. LOWER ROW the full cryobed BODY only in exact strict long SIDE elevation, foot/toe end at LEFT, headrest at RIGHT, identical ivory chamfered molded shell, lower dark base rail, vents, access cover, and low curving silhouette as reference3, but WITHOUT the closed canopy over it, so it is visibly open. Use the actual padded quilted interior and curved padded raised head from reference2. The LOWER BODY is about4 times wider than its total height, low horizontal bed silhouette. Preserve a clear long horizontal padded mattress/seat edge inside the open center, so the useful adult lying length is readable; do not make a giant blue capsule or an upright medical bed. Do not cut through the shell or make an anatomical cross-section. The upper canopy is a separate isolated reusable component so it can hinge in the game without stretching the body. Both components use the same camera and material scale, exact frontal long side elevation: no visible receding end face, no perspective convergence, no visible floor or room, not isometric, no radial assembly or neighboring beds. Neutral material lighting, restrained offwhite metal and charcoal gray padding matching reference3. No numbers, no text, no labels/logos, no people, no cast shadow plane, no opaque background; genuine transparent alpha around each independent complete component and through the canopy glass. The reference mesh is shown at other angles, so reconstruct the camera conservatively rather than inventing new hardware.",
+    "repackPrompt": "Repack these exact TWO existing cryobed components onto a transparent wide landscape atlas without redesigning either. Keep the LOWER open bed BODY unchanged with its complete base and feet, matching the same ivory shell and charcoal padding and exact strict side elevation. Move the entire separate RAISED GLASS CANOPY to the EMPTY LEFT area, so it sits isolated to the LEFT OF THE BED, not above it: canopy bounding box in leftmost20percent of image, bed body in rightmost75percent. There must be a clear full-height transparent vertical gutter between the entire canopy and the entire bed body. Their independent rectangular bounding boxes MUST NOT overlap, no piece of either object inside the other's rectangle. Both complete silhouettes fully included, at least20transparent pixels margin on every canvas edge, preserve enough pixels in each component to read details. Keep canopy tilted upright just like current shape with hinge low at its right end. Keep the bed's original side proportions, do not stretch objects, no new parts, no shadow plane, no text/logos, true transparent alpha around both independent complete parts and through the glass. This is only an atlas layout correction of the supplied sprite art, not a new design.",
+    "workflow": "Originals preserved. Initial generation had overlapping component rectangles; a generation edit moved the complete canopy to a separate left column. Final generated PNG copied intact; no pixel editing.",
+    "unadmitted": "The first overlapping atlas is not a runtime asset."
+  },
+  "components": {
+    "body": {
+      "source": {
+        "x": 544,
+        "y": 307,
+        "w": 1584,
+        "h": 337
+      },
+      "alpha192BoundsWithinSource": [
+        3,
+        3,
+        1581,
+        334
+      ],
+      "footSourceY": 334,
+      "mattressSource": {
+        "x": 102,
+        "y": 168,
+        "w": 1380,
+        "h": 4,
+        "kind": "mattress"
+      },
+      "interiorSource": {
+        "x": 102,
+        "y": 75,
+        "w": 1380,
+        "h": 140,
+        "kind": "visible-padded-interior"
+      },
+      "admission": "Opaque foot comes from actual alpha192 pixels. Mattress/visible-padding rectangles are explicit authoring anchors on the reconstructed image. A separate logical37.46px open-air clearance above the mattress holds an adult lying body; it is not misrepresented as cushion pixels enclosed by the26.86px opaque shell.",
+      "openClearanceHeight": 37.46376811594203,
+      "visualCenterOffsetX": -2,
+      "retainNativeAccess": true
+    },
+    "hood": {
+      "source": {
+        "x": 56,
+        "y": 135,
+        "w": 339,
+        "h": 501
+      },
+      "alpha192BoundsWithinSource": [
+        3,
+        3,
+        336,
+        498
+      ],
+      "hinge": {
+        "x": 162,
+        "y": 477
+      },
+      "tip": {
+        "x": 307,
+        "y": 14
+      },
+      "bodyHinge": {
+        "x": 1556,
+        "y": 103
+      },
+      "mirrored": true,
+      "opacity": 0.42,
+      "coverageOfMattress": 0.95,
+      "admission": "Separate complete nonphysical component, isotropically scaled by hinge-to-tip length to cover95percent of the native110px adult clearance. Raised head-hinge pose is a conservative reconstruction. Runtime opacity makes the generated glass translucent; its original alpha remains intact."
+    }
+  },
+  "integration": {
+    "nativeFactory": "src/hub-prop-placements-v136.js#getHubNativePropPlacementV139",
+    "artCell": "getHubDecorOpenCryoCellV194",
+    "renderer": "drawHubDecorOpenCryoV194(ctx, images, placement, {phase: all|body|hood})",
+    "purePlan": "getHubDecorOpenCryoPresentationV194",
+    "expectedDeltaExport": "HUB_DECOR_CRYO_BLUEPRINT_V194",
+    "scope": "Only the single native cryo-bay interaction prop. The three closed decorative capsules and the medical treatment bed keep their distinct existing paths.",
+    "failure": "Missing/wrong-size PNG or an old/mismatched support plan returns null before painting. Host must keep native art fallback. Source geometry and renderer state are not mutated."
+  },
+  "physicalAdmission": {
+    "policy": "One explicit geometry correction from the former canopy-top platform to a real padded mattress top. This change is not reported as unchanged geometry.",
+    "preserved": {
+      "footY": 624,
+      "adultLyingClearance": 110,
+      "IDs": [
+        "cryo-bay",
+        "capsule03"
+      ],
+      "nativeSystems": [
+        "wake station",
+        "onboarding E actions",
+        "save schema52"
+      ],
+      "interactionBounds": {
+        "x": 4583.920289855072,
+        "y": 503.52173913043475,
+        "w": 272.15942028985506,
+        "h": 152.47826086956525
+      },
+      "nativeAccessCenterX": 4720
+    },
+    "before": {
+      "renderBounds": {
+        "x": 4631.920289855072,
+        "y": 535.5217391304348,
+        "w": 176.15942028985506,
+        "h": 88.47826086956522
+      },
+      "oneWayTop": {
+        "x": 4631.920289855072,
+        "y": 535.5217391304348,
+        "w": 176.15942028985506,
+        "h": 88.47826086956525
+      },
+      "usefulSurface": null
+    },
+    "after": {
+      "renderBounds": {
+        "x": 4654.869565217391,
+        "y": 597.3768115942029,
+        "w": 126.26086956521738,
+        "h": 26.862318840579707
+      },
+      "oneWayTop": {
+        "x": 4663,
+        "y": 610.768115942029,
+        "w": 110,
+        "h": 13.231884057971001
+      },
+      "mattress": {
+        "x": 4663,
+        "y": 610.768115942029,
+        "w": 110,
+        "h": 0.3188405797101449
+      },
+      "lyingClearance": {
+        "x": 4663,
+        "y": 573.304347826087,
+        "w": 110,
+        "h": 37.46376811594203,
+        "role": "Logical unsealed open air above the padded mattress, distinct from opaque art."
+      }
+    },
+    "hood": "Transparent presentation only, no collider. It never inherits the obsolete canopy platform.",
+    "visualPlacement": {
+      "centerX": 4718,
+      "offsetFromAccessCenterX": -2,
+      "reason": "The unchanged wake spawn at4560 and44px marine width stays50.87px from the bed, within the native1m/51px contract; the native wake station remains between them."
+    },
+    "resumes": "Old saved positions retain their coordinates. A player previously resting on the obsolete raised canopy top is allowed to fall under native gravity to the new lower mattress or floor. This settling is intended; no new platform is kept at the former canopy position."
+  },
+  "verification": {
+    "command": "node --test --test-isolation=none --test-reporter=spec scripts/verify-hub-decor-cryo-v194.mjs",
+    "date": "2026-12-10",
+    "result": "6 tests passed.",
+    "coverage": [
+      "Pinned original PNG and actual RGBA/alpha192 bed foot",
+      "Rectangular component separation and complete silhouettes",
+      "Native factory override fits110px lying clearance and floor624",
+      "Physical collider sits on the admitted mattress, old canopy-top geometry rejected",
+      "Independently isotropic translucent hood remains attached to its body hinge",
+      "Missing/wrong-size/mismatched support fallback and exception-balanced canvas",
+      "World-origin translation and placement immutability"
+    ],
+    "limit": "These are source/pure native model tests. A playable E wake and final screenshots remain separate browser proofs.",
+    "followup": "After logical open-air clearance and a2px visual offset were admitted, the unchanged native prop and prologue tests pass together with the6 new cryo tests. Root common validation records the full26-test command/result and native browser wake separately."
+  },
+  "fidelityLimits": [
+    "This is a frontal reconstruction of visible published game assets, not an extracted exact model or texture.",
+    "Mattress placement and sizes are authored from the Tantalus actor/clearance contract; exact canonical physical dimensions remain unverified.",
+    "The raised glass pose and hinge movement are inferred from the visible open petals, not certified shipped animation.",
+    "Correcting this one prop does not establish a1:1 claim for unrelated rooms, furniture or vehicles."
+  ],
+  "visualReview": {
+    "date": "2026-12-10",
+    "capture": "main-cryo-bay-rail.png",
+    "stage": "Targeted final cryo gallery after the open-model and native-mattress admission; full final gallery and native input proofs are recorded separately.",
+    "observed": "Echo03 now shares the low ivory/chamfered/padded family of01/02/04. Its translucent raised hood is attached at the head end, its opaque foot sits on624, and the previous large blue pod is gone. The native open label stays readable. No visible ladder, exit door or actor obstruction introduced in this view.",
+    "presentationLimit": "The readable yellow open-state label overlays much of the low body flank; a material comparison should inspect the source and upper silhouette as well as this view.",
+    "proofLimit": "A screenshot demonstrates appearance, not successful wake, landing or save/resume. Those are separate native browser checks."
+  }
+}
