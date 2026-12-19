@@ -19,10 +19,11 @@ export const COVENANT_ASSETS_V022 = 'assets/openai/sprites/alien-covenant-v022';
 export const COVENANT_ASSETS_V023 = 'assets/openai/sprites/alien-covenant-v023';
 export const COVENANT_ASSETS_V024 = 'assets/openai/sprites/alien-covenant-v024';
 export const COVENANT_ASSETS_V025 = 'assets/openai/sprites/alien-covenant-v025';
-export const COVENANT_ASSET_ROOTS = Object.freeze([COVENANT_ASSETS_V011, COVENANT_ASSETS_V012, COVENANT_ASSETS_V013, COVENANT_ASSETS_V014, COVENANT_ASSETS_V015, COVENANT_ASSETS_V016, COVENANT_ASSETS_V017, COVENANT_ASSETS_V021, COVENANT_ASSETS_V022, COVENANT_ASSETS_V023, COVENANT_ASSETS_V024, COVENANT_ASSETS_V025]);
+export const COVENANT_ASSETS_V026 = 'assets/openai/sprites/alien-covenant-v026';
+export const COVENANT_ASSET_ROOTS = Object.freeze([COVENANT_ASSETS_V011, COVENANT_ASSETS_V012, COVENANT_ASSETS_V013, COVENANT_ASSETS_V014, COVENANT_ASSETS_V015, COVENANT_ASSETS_V016, COVENANT_ASSETS_V017, COVENANT_ASSETS_V021, COVENANT_ASSETS_V022, COVENANT_ASSETS_V023, COVENANT_ASSETS_V024, COVENANT_ASSETS_V025, COVENANT_ASSETS_V026]);
 // Historical export names remain stable. V019 promotes sixteen walk frames;
 // V020 admits two seat originals at four native decorative occurrences.
-// Other V015 furniture remains source-only.
+// PASS15 admits four V015 station sprites and preserves their catalogue metadata.
 export const COVENANT_SOURCE_ONLY_ASSETS_V015 = 'assets/openai/sprites/alien-covenant-v015';
 export const COVENANT_SOURCE_ONLY_PROVENANCE_V015 = COVENANT_SOURCE_ONLY_ASSETS_V015 + '/manifest.json';
 export const COVENANT_MANIFEST_V011 = COVENANT_PUBLIC_V011 + '/sprites-v011.json';
@@ -47,6 +48,8 @@ const REVIEWED_COVENANT_PROVENANCE_SHA256_V014 = '1fd31f3a6473e95fddb9e3e4dfc41a
 export const COVENANT_PROVENANCE_V016 = COVENANT_ASSETS_V016 + '/manifest.json';
 export const COVENANT_PROVENANCE_V017 = COVENANT_ASSETS_V017 + '/manifest.json';
 const REVIEWED_COVENANT_SOURCE_METADATA = new Map([
+  ['docs/covenant/BIBLE_COVENANT_V026.json', 'c48c36f5d8e19cfdff7218ee4e3e2138b040eccd2b9770860aeb4c1ecd32b2d2'],
+  [COVENANT_ASSETS_V026 + '/manifest.json', '4465dc47659860a3f638390372896a90756416cc2e12167d7344e5f491970895'],
   ['docs/covenant/BIBLE_COVENANT_V025.json', '0b435340283dd990de6034609b7a425f22985aaf904cec3e38397304ebd5ecee'],
   ['assets/openai/sprites/alien-covenant-v025/manifest.json', '6c7ec512d285fc25d2c6eba30a07b852e877622e988b55c6f181e72821c8255f'],
   ['docs/covenant/BIBLE_COVENANT_V024.json', 'dde542db5d79ba6df2c38a1d242d680e8c8a778fc92f2c146c7c7c8f1bfa9099'],
@@ -83,7 +86,7 @@ const REVIEWED_COVENANT_SOURCE_METADATA = new Map([
   [COVENANT_PROVENANCE_V012, REVIEWED_COVENANT_PROVENANCE_SHA256_V012],
   [COVENANT_PROVENANCE_V013, REVIEWED_COVENANT_PROVENANCE_SHA256_V013],
   [COVENANT_PROVENANCE_V014, REVIEWED_COVENANT_PROVENANCE_SHA256_V014],
-  // Exact source-only preservation; this does not admit V015 into the runtime.
+  // Preserve the historical metadata independently of the exact PNG admissions.
   [COVENANT_SOURCE_ONLY_PROVENANCE_V015, '0b6679217b73a5c07c43e7384ada3a31f080bbb33d618f61c74331a46c9ddb62'],
   ['docs/covenant/BIBLE_COVENANT_V015.json', '1fa0e0a235148347252eb6d94f80086705bf614f75de6cfc7d3f6ecd3a2a47a1'],
   ['docs/covenant/BIBLE_COVENANT_V015.md', '15dedfd844560f2084a95ecdcd2293ee4cfa6cb17ca87450e61e8cb17732e938'],
@@ -116,9 +119,15 @@ export async function covenantManifestV011(root) {
   return { manifest, compiled: compileManifest(manifest) };
 }
 
+function supplementalArtwork() {
+  const { MOTION_SHEETS, FAUNA_SHEETS, IRIS_PLATES, STATION_ART, CREW_PORTRAITS, LANDSCAPES, INTERIORS } = require('../modules/covenant/dlc/covenant/sprite-registry-v011.js');
+  return [...Object.values(MOTION_SHEETS), ...Object.values(FAUNA_SHEETS), ...IRIS_PLATES,
+    ...Object.values(STATION_ART), ...Object.values(CREW_PORTRAITS), ...Object.values(LANDSCAPES), ...Object.values(INTERIORS)];
+}
+
 export async function verifyCovenantAssetsV011(root) {
   const { compiled } = await covenantManifestV011(root);
-  for (const entry of compiled.entries) {
+  for (const entry of [...compiled.entries, ...supplementalArtwork()]) {
     const data = await readFile(join(root, entry.path.slice(1)));
     assert.equal(data.length, entry.bytes, 'Changed Covenant sprite size: ' + entry.id);
     assert.equal(sha(data), entry.sha256, 'Changed Covenant sprite bytes: ' + entry.id);
@@ -129,6 +138,74 @@ export async function verifyCovenantAssetsV011(root) {
   return { sprites: compiled.entries.length, bytes: compiled.entries.reduce((n, row) => n + row.bytes, 0) };
 }
 
+// The recovered template uses font-dependent pictographs and assigns phone
+// shortcuts by child position. Its "leave memory" button is conditional.
+// Keep the original DOM targets and accessible names on the shipping page.
+function installCovenantControls(html) {
+  function icon(path) {
+    return '<svg class="helm-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false" '
+      + 'fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'
+      + '<path d="' + path + '"/></svg>';
+  }
+  function button(selector, path, label, keepText = false) {
+    const target = new RegExp('(<button ' + selector + '[^>]*>)([^<]*(?:<kbd>[^<]+</kbd>)?)</button>', 'g');
+    const matches = [...html.matchAll(target)];
+    assert.equal(matches.length, 1, 'Expected one control ' + selector);
+    const [[, tag, text]] = matches;
+    const titled = tag.includes(' title=') ? tag : tag.slice(0, -1) + ' title="' + label + '">';
+    const accessible = tag.includes(' aria-label=') ? titled : titled.slice(0, -1) + ' aria-label="' + label + '">';
+    const caption = keepText ? '<span class="helm-caption">' + text + '</span>' : '';
+    html = html.replace(target, () => accessible + icon(path) + caption + '</button>');
+  }
+  button('id="fidelityBtn"', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 16v-5h-2M12 7v.4', 'Références', true);
+  button('id="leaveScene"', 'M10 4H4v16h6M9 12h12m-5-5 5 5-5 5', 'Quitter le souvenir', true);
+  button('id="mapBtn"', 'm3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3ZM9 3v15m6-12v15', 'Carte', true);
+  button('id="codexBtn"', 'M3 19V5h7l2 3h9v11ZM3 11h18', 'Dossiers', true);
+  button('id="pauseBtn"', 'M7 5h2v14H7zM15 5h2v14h-2z', 'Pause et réglages');
+  button('id="closePanel"', 'M6 6l12 12M18 6 6 18', 'Fermer');
+  button('data-command="jump"', 'M12 17V3M6 9l6-6 6 6M4 20h16', 'Franchir');
+  button('data-hold="crouch"', 'M12 4v12M6 10l6 6 6-6M4 20h16', 'Se déplacer discrètement');
+  button('data-hold="left"', 'M15 5l-7 7 7 7', 'Gauche');
+  button('data-hold="right"', 'M9 5l7 7-7 7', 'Droite');
+  button('data-hold="up"', 'M5 15l7-7 7 7', 'Arrière-plan');
+  button('data-hold="down"', 'M5 9l7 7 7-7', 'Avant-plan');
+  const controls = `
+.helm-icon{display:block;margin:auto;pointer-events:none}
+.top nav .helm-icon{display:none}
+#pauseBtn .helm-icon{display:block}
+#pauseBtn{padding:6px 9px}
+.top nav button:focus-visible,#touch button:focus-visible{outline:2px solid var(--warm);outline-offset:1px}
+@media(max-width:800px){
+  #fieldBar{gap:5px}
+  #fieldBar .field-status{width:100%;flex-basis:100%;min-width:0}
+  #fieldBar .field-actions{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 1.45fr 1.2fr 1.15fr}
+  #fieldBar .field-actions button{min-width:0;padding:4px 2px;min-height:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:680px){
+  .field-actions kbd{display:none}
+}
+@media(max-width:520px){
+  #fieldBar .field-actions{grid-template-columns:repeat(12,minmax(0,1fr))}
+  #fieldBar .field-actions button{grid-column:span 3}
+  #fieldBar .field-actions button:nth-last-child(-n+3){grid-column:span 4}
+}
+@media(max-width:650px){
+  #top nav{gap:4px}
+  #top nav button{padding:0;width:clamp(30px,8.5vw,40px);height:34px}
+  #top nav button::after{content:none}
+  #top nav button .helm-icon{display:block}
+  #top nav .helm-caption{display:none}
+  #top .location>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+}
+@media(max-width:480px){
+  #touch{gap:5px;padding-inline:5px}
+  #touch>div{gap:3px}
+  #touch button{width:clamp(26px,calc((100vw - 38px)/9),43px)}
+}
+`;
+  return html.replace('</style>', () => controls + '</style>');
+}
+
 export async function buildCovenantHtmlV011(root) {
   const base = join(root, COVENANT_SOURCE_V011), { manifest } = await covenantManifestV011(root);
   let html = await readFile(join(base, 'index.html'), 'utf8');
@@ -136,10 +213,18 @@ export async function buildCovenantHtmlV011(root) {
   const style = await readFile(join(base, 'style.css'), 'utf8');
   assert.doesNotMatch(style, /<\/style/i);
   html = html.replace('<link rel="stylesheet" href="style.css">', () => '<style>' + style + '</style>');
+  html = installCovenantControls(html);
   const scripts = [...html.matchAll(/<script src="([a-z0-9-]+\.js)"><\/script>/g)].map(m => m[1]);
   assert.deepEqual(scripts, COVENANT_RUNTIME_FILES_V011.filter(name => name.endsWith('.js')));
   for (const file of scripts) {
     let code = await readFile(join(base, file), 'utf8');
+    if (file === 'app.js') {
+      // The recovered closure owns both the active mixer and the journal.
+      // Wire those instances once, leaving the archival source untouched.
+      const anchor = 'const sound=new Sound();';
+      assert.equal(code.split(anchor).length, 2, 'Expected a single Covenant mixer');
+      code = code.replace(anchor, anchor + '\nR.connectSurveyConsole(sound,settings,closePanel);');
+    }
     if (file === 'sprite-registry-v011.js') {
       code = 'globalThis.CovenantSpriteManifestV011=' + JSON.stringify(manifest).replaceAll('<', '\\u003c') + ';\n' + code;
     }
@@ -171,9 +256,10 @@ export async function buildCovenantDlcV011(root, output) {
     await cp(join(root, COVENANT_PUBLIC_V011, name), join(output, COVENANT_PUBLIC_V011, name));
   }
   const { compiled } = await covenantManifestV011(root);
-  const folders = new Set(compiled.entries.map(entry => dirname(join(output, entry.path.slice(1)))));
+  const images = [...compiled.entries, ...supplementalArtwork()];
+  const folders = new Set(images.map(entry => dirname(join(output, entry.path.slice(1)))));
   for (const folder of folders) await mkdir(folder, { recursive: true });
-  for (const entry of compiled.entries) await cp(join(root, entry.path.slice(1)), join(output, entry.path.slice(1)));
+  for (const entry of images) await cp(join(root, entry.path.slice(1)), join(output, entry.path.slice(1)));
   return verifyCovenantAssetsV011(output);
 }
 

@@ -1,0 +1,5398 @@
+{
+  "schema": 1,
+  "date": "2026-12-14",
+  "baseCommit": "780e8df9415522a14d7917710eb7aa5dcf9be6f0",
+  "edition": "0.10.19",
+  "title": "La Mer des Chagrins • Cadrage des rencontres en portrait",
+  "scope": "Cinq états issus de chacune des deux traversées complètes du pilote Node, rechargés en campagne dans Chromium. Les captures correspondent aux états HYBRID. Les deux modes sont mesurés dans le canevas.",
+  "method": "Chaque mesure utilise les quatre bords du rectangle PNG projeté, après application du miroir éventuel. Une marge négative indique un dépassement. Le pivot, le pointeur, le joueur et la sauvegarde sont vérifiés à chaque rendu, y compris après reprise et mouvement réduit.",
+  "limits": [
+    "Un objet au bord d’une salle ou plusieurs silhouettes éloignées peuvent rester partiellement hors cadre. La caméra privilégie le joueur puis le personnage vivant le plus proche.",
+    "Le cadrage mesure des rectangles projetés. Une autre silhouette ou un décor peut encore recouvrir des pixels.",
+    "La largeur et l’échelle de la scène varient en portrait. Les actions, salles, PNG, sauvegardes et règles de simulation sont inchangés.",
+    "Aucun cycle supplémentaire ni validation artistique 1:1. Les 576 travaux conservent leurs états."
+  ],
+  "originalCampaignChanged": false,
+  "canonicalOneToOneCertified": false,
+  "newPNGs": 0,
+  "before": {
+    "rendererSha256": "10ec8666333fe5f30e1ed2fbce5ea62e5de3c98a2c0bede6690ca833aa72e1cb",
+    "mobile": [
+      {
+        "width": 390,
+        "height": 844,
+        "mode": "HYBRID",
+        "save": "adult-dead",
+        "saveSha256": "76b852b8c4fe34230f3ba25996e34ca8bd04afabe6c98cbea1372c17fdfc8f14",
+        "frame": {
+          "room": "s48",
+          "width": 390,
+          "height": 599,
+          "player": [
+            156,
+            458.834
+          ],
+          "camera": 858.773,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                300.864,
+                409.551,
+                -46.006,
+                140.019
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s48",
+          "width": 390,
+          "height": 599,
+          "player": [
+            156,
+            458.834
+          ],
+          "camera": 858.773,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                300.864,
+                409.551,
+                -46.006,
+                140.019
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "mode": "HYBRID",
+        "save": "adult-moving",
+        "saveSha256": "765350f113eb29d515e91f0d56e227fcd0eb843fecb53c0a7eb368304e7495e9",
+        "frame": {
+          "room": "s21",
+          "width": 390,
+          "height": 599,
+          "player": [
+            156,
+            480.502
+          ],
+          "camera": 1560.77,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                -77.088,
+                317.256,
+                316.401,
+                176.607
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s21",
+          "width": 390,
+          "height": 599,
+          "player": [
+            156,
+            480.502
+          ],
+          "camera": 1560.77,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                -77.088,
+                317.256,
+                316.401,
+                176.607
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "mode": "HYBRID",
+        "save": "queen-alert",
+        "saveSha256": "ac53dd5705fe969732c7211a540cc050ad97bd8c55958ad7a0a08167e1116536",
+        "frame": {
+          "room": "s33",
+          "width": 390,
+          "height": 599,
+          "player": [
+            156,
+            464.746
+          ],
+          "camera": 1452.971,
+          "draws": [
+            {
+              "key": "creatures/queen-step-1",
+              "edges": [
+                30.54,
+                113.863,
+                -87.49,
+                177.897
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 390,
+          "height": 599,
+          "player": [
+            156,
+            464.746
+          ],
+          "camera": 1452.971,
+          "draws": [
+            {
+              "key": "creatures/queen",
+              "edges": [
+                22.749,
+                113.861,
+                -86.825,
+                177.899
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "mode": "HYBRID",
+        "save": "queen-dead",
+        "saveSha256": "f263690b06ec92417c587a65da52d8e864daf50578b780569ae88af61fa46f16",
+        "frame": {
+          "room": "s33",
+          "width": 390,
+          "height": 599,
+          "player": [
+            156,
+            420.407
+          ],
+          "camera": 1808.103,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                -145.755,
+                298.072,
+                98.217,
+                178.032
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 390,
+          "height": 599,
+          "player": [
+            156,
+            420.407
+          ],
+          "camera": 1808.103,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                -145.755,
+                298.072,
+                98.217,
+                178.032
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "mode": "HYBRID",
+        "save": "stunned",
+        "saveSha256": "a0616d4d91c5be9b62dfd75a2978647ecbe66460c5a251cc7d18980767997e52",
+        "frame": {
+          "room": "s37",
+          "width": 390,
+          "height": 588,
+          "player": [
+            156,
+            451.366
+          ],
+          "camera": 1257.931,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                39.633,
+                326.887,
+                197.358,
+                154.355
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s37",
+          "width": 390,
+          "height": 588,
+          "player": [
+            156,
+            451.366
+          ],
+          "camera": 1257.931,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                39.633,
+                326.887,
+                197.358,
+                154.355
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "mode": "CLASSIC",
+        "save": "adult-dead",
+        "saveSha256": "7c57083ff5eae44cbe6d1d763a9b363496ba364c3bc7d0cd82bb82c83bb336cc",
+        "frame": {
+          "room": "s48",
+          "width": 390,
+          "height": 599,
+          "player": [
+            156,
+            458.834
+          ],
+          "camera": 858.773,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                300.864,
+                409.551,
+                -46.006,
+                140.019
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s48",
+          "width": 390,
+          "height": 599,
+          "player": [
+            156,
+            458.834
+          ],
+          "camera": 858.773,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                300.864,
+                409.551,
+                -46.006,
+                140.019
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "mode": "CLASSIC",
+        "save": "adult-moving",
+        "saveSha256": "97da395aec5f35cf50d8111b9685636bb7128f56daaeb801bfcd6a32f9df3e59",
+        "frame": {
+          "room": "s21",
+          "width": 390,
+          "height": 581,
+          "player": [
+            156,
+            445.046
+          ],
+          "camera": 1462.897,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                -29.345,
+                336.644,
+                263.663,
+                135.733
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s21",
+          "width": 390,
+          "height": 581,
+          "player": [
+            156,
+            445.046
+          ],
+          "camera": 1462.897,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                -29.345,
+                336.644,
+                263.663,
+                135.733
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "mode": "CLASSIC",
+        "save": "queen-alert",
+        "saveSha256": "b96dcb81fd2730a8f4c3bd5c5b7a53f0d0689cc91a7838e3aa54e57cb2c72f20",
+        "frame": {
+          "room": "s33",
+          "width": 390,
+          "height": 599,
+          "player": [
+            156,
+            458.834
+          ],
+          "camera": 1422.523,
+          "draws": [
+            {
+              "key": "creatures/queen-step-1",
+              "edges": [
+                32.01,
+                131.237,
+                -119.512,
+                139.52
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 390,
+          "height": 599,
+          "player": [
+            156,
+            458.834
+          ],
+          "camera": 1422.523,
+          "draws": [
+            {
+              "key": "creatures/queen",
+              "edges": [
+                23.686,
+                131.236,
+                -118.802,
+                139.522
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "mode": "CLASSIC",
+        "save": "queen-dead",
+        "saveSha256": "56c78b64b333eabdfa044fd48d7eaabcbb758f046ccda71b60777cd11846329e",
+        "frame": {
+          "room": "s33",
+          "width": 390,
+          "height": 599,
+          "player": [
+            156,
+            458.834
+          ],
+          "camera": 1615.223,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                -54.665,
+                328.039,
+                -22.782,
+                139.664
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 390,
+          "height": 599,
+          "player": [
+            156,
+            458.834
+          ],
+          "camera": 1615.223,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                -54.665,
+                328.039,
+                -22.782,
+                139.664
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "mode": "CLASSIC",
+        "save": "stunned",
+        "saveSha256": "d681d6d60dc885c0b23cea37af01dadb98c81cee363556b5ceb8565cad7a288a",
+        "frame": {
+          "room": "s37",
+          "width": 390,
+          "height": 588,
+          "player": [
+            156,
+            450.408
+          ],
+          "camera": 1141.913,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                74.645,
+                340.7,
+                157.797,
+                137.368
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s37",
+          "width": 390,
+          "height": 588,
+          "player": [
+            156,
+            450.408
+          ],
+          "camera": 1141.913,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                74.645,
+                340.7,
+                157.797,
+                137.368
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "mode": "HYBRID",
+        "save": "adult-dead",
+        "saveSha256": "76b852b8c4fe34230f3ba25996e34ca8bd04afabe6c98cbea1372c17fdfc8f14",
+        "frame": {
+          "room": "s48",
+          "width": 844,
+          "height": 200,
+          "player": [
+            337.6,
+            153.2
+          ],
+          "camera": 505.25,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                516.861,
+                136.745,
+                282.016,
+                46.751
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s48",
+          "width": 844,
+          "height": 200,
+          "player": [
+            337.6,
+            153.2
+          ],
+          "camera": 505.25,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                516.861,
+                136.745,
+                282.016,
+                46.751
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "mode": "HYBRID",
+        "save": "adult-moving",
+        "saveSha256": "765350f113eb29d515e91f0d56e227fcd0eb843fecb53c0a7eb368304e7495e9",
+        "frame": {
+          "room": "s21",
+          "width": 844,
+          "height": 200,
+          "player": [
+            468.023,
+            160.435
+          ],
+          "camera": 960,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                311.491,
+                105.929,
+                482.196,
+                58.967
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s21",
+          "width": 844,
+          "height": 200,
+          "player": [
+            468.023,
+            160.435
+          ],
+          "camera": 960,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                311.491,
+                105.929,
+                482.196,
+                58.967
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "mode": "HYBRID",
+        "save": "queen-alert",
+        "saveSha256": "ac53dd5705fe969732c7211a540cc050ad97bd8c55958ad7a0a08167e1116536",
+        "frame": {
+          "room": "s33",
+          "width": 844,
+          "height": 200,
+          "player": [
+            337.6,
+            155.174
+          ],
+          "camera": 1099.448,
+          "draws": [
+            {
+              "key": "creatures/queen-step-1",
+              "edges": [
+                356.395,
+                38.018,
+                338.373,
+                59.398
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 844,
+          "height": 200,
+          "player": [
+            337.6,
+            155.174
+          ],
+          "camera": 1099.448,
+          "draws": [
+            {
+              "key": "creatures/queen",
+              "edges": [
+                353.794,
+                38.017,
+                338.595,
+                59.399
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "mode": "HYBRID",
+        "save": "queen-dead",
+        "saveSha256": "f263690b06ec92417c587a65da52d8e864daf50578b780569ae88af61fa46f16",
+        "frame": {
+          "room": "s33",
+          "width": 844,
+          "height": 200,
+          "player": [
+            345.291,
+            140.37
+          ],
+          "camera": 1440,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                182.461,
+                99.523,
+                515.45,
+                59.443
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 844,
+          "height": 200,
+          "player": [
+            345.291,
+            140.37
+          ],
+          "camera": 1440,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                182.461,
+                99.523,
+                515.45,
+                59.443
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "mode": "HYBRID",
+        "save": "stunned",
+        "saveSha256": "a0616d4d91c5be9b62dfd75a2978647ecbe66460c5a251cc7d18980767997e52",
+        "frame": {
+          "room": "s37",
+          "width": 844,
+          "height": 200,
+          "player": [
+            395.502,
+            153.526
+          ],
+          "camera": 800,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                352.312,
+                111.186,
+                439.644,
+                52.502
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s37",
+          "width": 844,
+          "height": 200,
+          "player": [
+            395.502,
+            153.526
+          ],
+          "camera": 800,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                352.312,
+                111.186,
+                439.644,
+                52.502
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "mode": "CLASSIC",
+        "save": "adult-dead",
+        "saveSha256": "7c57083ff5eae44cbe6d1d763a9b363496ba364c3bc7d0cd82bb82c83bb336cc",
+        "frame": {
+          "room": "s48",
+          "width": 844,
+          "height": 200,
+          "player": [
+            337.6,
+            153.2
+          ],
+          "camera": 505.25,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                516.861,
+                136.745,
+                282.016,
+                46.751
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s48",
+          "width": 844,
+          "height": 200,
+          "player": [
+            337.6,
+            153.2
+          ],
+          "camera": 505.25,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                516.861,
+                136.745,
+                282.016,
+                46.751
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "mode": "CLASSIC",
+        "save": "adult-moving",
+        "saveSha256": "97da395aec5f35cf50d8111b9685636bb7128f56daaeb801bfcd6a32f9df3e59",
+        "frame": {
+          "room": "s21",
+          "width": 844,
+          "height": 200,
+          "player": [
+            421.077,
+            153.2
+          ],
+          "camera": 960,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                309.743,
+                115.884,
+                480.665,
+                46.724
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s21",
+          "width": 844,
+          "height": 200,
+          "player": [
+            421.077,
+            153.2
+          ],
+          "camera": 960,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                309.743,
+                115.884,
+                480.665,
+                46.724
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "mode": "CLASSIC",
+        "save": "queen-alert",
+        "saveSha256": "b96dcb81fd2730a8f4c3bd5c5b7a53f0d0689cc91a7838e3aa54e57cb2c72f20",
+        "frame": {
+          "room": "s33",
+          "width": 844,
+          "height": 200,
+          "player": [
+            337.6,
+            153.2
+          ],
+          "camera": 1069,
+          "draws": [
+            {
+              "key": "creatures/queen-step-1",
+              "edges": [
+                367.411,
+                43.819,
+                317.155,
+                46.584
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 844,
+          "height": 200,
+          "player": [
+            337.6,
+            153.2
+          ],
+          "camera": 1069,
+          "draws": [
+            {
+              "key": "creatures/queen",
+              "edges": [
+                364.632,
+                43.818,
+                317.393,
+                46.585
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "mode": "CLASSIC",
+        "save": "queen-dead",
+        "saveSha256": "56c78b64b333eabdfa044fd48d7eaabcbb758f046ccda71b60777cd11846329e",
+        "frame": {
+          "room": "s33",
+          "width": 844,
+          "height": 200,
+          "player": [
+            337.6,
+            153.2
+          ],
+          "camera": 1261.7,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                271.858,
+                109.529,
+                416.066,
+                46.632
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 844,
+          "height": 200,
+          "player": [
+            337.6,
+            153.2
+          ],
+          "camera": 1261.7,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                271.858,
+                109.529,
+                416.066,
+                46.632
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "mode": "CLASSIC",
+        "save": "stunned",
+        "saveSha256": "d681d6d60dc885c0b23cea37af01dadb98c81cee363556b5ceb8565cad7a288a",
+        "frame": {
+          "room": "s37",
+          "width": 844,
+          "height": 200,
+          "player": [
+            337.6,
+            153.2
+          ],
+          "camera": 793.75,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                331.09,
+                115.884,
+                459.319,
+                46.724
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s37",
+          "width": 844,
+          "height": 200,
+          "player": [
+            337.6,
+            153.2
+          ],
+          "camera": 793.75,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                331.09,
+                115.884,
+                459.319,
+                46.724
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      }
+    ],
+    "additional": [
+      {
+        "width": 768,
+        "height": 1024,
+        "mode": "HYBRID",
+        "save": "adult-dead",
+        "saveSha256": "76b852b8c4fe34230f3ba25996e34ca8bd04afabe6c98cbea1372c17fdfc8f14",
+        "frame": {
+          "room": "s48",
+          "width": 768,
+          "height": 819,
+          "player": [
+            307.2,
+            627.354
+          ],
+          "camera": 732.649,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                505.27,
+                559.971,
+                77.954,
+                191.445
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s48",
+          "width": 768,
+          "height": 819,
+          "player": [
+            307.2,
+            627.354
+          ],
+          "camera": 732.649,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                505.27,
+                559.971,
+                77.954,
+                191.445
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "mode": "HYBRID",
+        "save": "adult-moving",
+        "saveSha256": "765350f113eb29d515e91f0d56e227fcd0eb843fecb53c0a7eb368304e7495e9",
+        "frame": {
+          "room": "s21",
+          "width": 768,
+          "height": 819,
+          "player": [
+            307.2,
+            656.98
+          ],
+          "camera": 1434.647,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                -11.496,
+                433.778,
+                573.466,
+                241.47
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s21",
+          "width": 768,
+          "height": 819,
+          "player": [
+            307.2,
+            656.98
+          ],
+          "camera": 1434.647,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                -11.496,
+                433.778,
+                573.466,
+                241.47
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        }
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "mode": "HYBRID",
+        "save": "queen-alert",
+        "saveSha256": "ac53dd5705fe969732c7211a540cc050ad97bd8c55958ad7a0a08167e1116536",
+        "frame": {
+          "room": "s33",
+          "width": 768,
+          "height": 819,
+          "player": [
+            307.2,
+            635.437
+          ],
+          "camera": 1326.848,
+          "draws": [
+            {
+              "key": "creatures/queen-step-1",
+              "edges": [
+                135.661,
+                155.682,
+                21.234,
+                243.235
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 768,
+          "height": 819,
+          "player": [
+            307.2,
+            635.437
+          ],
+          "camera": 1326.848,
+          "draws": [
+            {
+              "key": "creatures/queen",
+              "edges": [
+                125.008,
+                155.68,
+                22.143,
+                243.237
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "mode": "HYBRID",
+        "save": "queen-dead",
+        "saveSha256": "f263690b06ec92417c587a65da52d8e864daf50578b780569ae88af61fa46f16",
+        "frame": {
+          "room": "s33",
+          "width": 768,
+          "height": 819,
+          "player": [
+            307.2,
+            574.814
+          ],
+          "camera": 1681.98,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                -105.383,
+                407.547,
+                275.146,
+                243.419
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 768,
+          "height": 819,
+          "player": [
+            307.2,
+            574.814
+          ],
+          "camera": 1681.98,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                -105.383,
+                407.547,
+                275.146,
+                243.419
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        }
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "mode": "HYBRID",
+        "save": "stunned",
+        "saveSha256": "a0616d4d91c5be9b62dfd75a2978647ecbe66460c5a251cc7d18980767997e52",
+        "frame": {
+          "room": "s37",
+          "width": 768,
+          "height": 812,
+          "player": [
+            307.2,
+            622.932
+          ],
+          "camera": 1133.353,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                146.602,
+                451.415,
+                410.23,
+                213.157
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s37",
+          "width": 768,
+          "height": 812,
+          "player": [
+            307.2,
+            622.932
+          ],
+          "camera": 1133.353,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                146.602,
+                451.415,
+                410.23,
+                213.157
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "mode": "CLASSIC",
+        "save": "adult-dead",
+        "saveSha256": "7c57083ff5eae44cbe6d1d763a9b363496ba364c3bc7d0cd82bb82c83bb336cc",
+        "frame": {
+          "room": "s48",
+          "width": 768,
+          "height": 819,
+          "player": [
+            307.2,
+            627.354
+          ],
+          "camera": 732.649,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                505.27,
+                559.971,
+                77.954,
+                191.445
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s48",
+          "width": 768,
+          "height": 819,
+          "player": [
+            307.2,
+            627.354
+          ],
+          "camera": 732.649,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                505.27,
+                559.971,
+                77.954,
+                191.445
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "mode": "CLASSIC",
+        "save": "adult-moving",
+        "saveSha256": "97da395aec5f35cf50d8111b9685636bb7128f56daaeb801bfcd6a32f9df3e59",
+        "frame": {
+          "room": "s21",
+          "width": 768,
+          "height": 806,
+          "player": [
+            307.2,
+            617.013
+          ],
+          "camera": 1338.734,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                50.237,
+                467.014,
+                501.925,
+                188.297
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s21",
+          "width": 768,
+          "height": 806,
+          "player": [
+            307.2,
+            617.013
+          ],
+          "camera": 1338.734,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                50.237,
+                467.014,
+                501.925,
+                188.297
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "mode": "CLASSIC",
+        "save": "queen-alert",
+        "saveSha256": "b96dcb81fd2730a8f4c3bd5c5b7a53f0d0689cc91a7838e3aa54e57cb2c72f20",
+        "frame": {
+          "room": "s33",
+          "width": 768,
+          "height": 819,
+          "player": [
+            307.2,
+            627.354
+          ],
+          "camera": 1296.399,
+          "draws": [
+            {
+              "key": "creatures/queen-step-1",
+              "edges": [
+                137.671,
+                179.438,
+                -22.55,
+                190.763
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 768,
+          "height": 819,
+          "player": [
+            307.2,
+            627.354
+          ],
+          "camera": 1296.399,
+          "draws": [
+            {
+              "key": "creatures/queen",
+              "edges": [
+                126.289,
+                179.436,
+                -21.578,
+                190.765
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        }
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "mode": "CLASSIC",
+        "save": "queen-dead",
+        "saveSha256": "56c78b64b333eabdfa044fd48d7eaabcbb758f046ccda71b60777cd11846329e",
+        "frame": {
+          "room": "s33",
+          "width": 768,
+          "height": 819,
+          "player": [
+            307.2,
+            627.354
+          ],
+          "camera": 1489.099,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                19.162,
+                448.521,
+                109.707,
+                190.96
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 768,
+          "height": 819,
+          "player": [
+            307.2,
+            627.354
+          ],
+          "camera": 1489.099,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                19.162,
+                448.521,
+                109.707,
+                190.96
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "mode": "CLASSIC",
+        "save": "stunned",
+        "saveSha256": "d681d6d60dc885c0b23cea37af01dadb98c81cee363556b5ceb8565cad7a288a",
+        "frame": {
+          "room": "s37",
+          "width": 768,
+          "height": 812,
+          "player": [
+            307.2,
+            621.609
+          ],
+          "camera": 1017.336,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                194.922,
+                470.49,
+                355.632,
+                189.699
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s37",
+          "width": 768,
+          "height": 812,
+          "player": [
+            307.2,
+            621.609
+          ],
+          "camera": 1017.336,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                194.922,
+                470.49,
+                355.632,
+                189.699
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 320,
+        "height": 700,
+        "mode": "HYBRID",
+        "save": "adult-dead",
+        "saveSha256": "76b852b8c4fe34230f3ba25996e34ca8bd04afabe6c98cbea1372c17fdfc8f14",
+        "frame": {
+          "room": "s48",
+          "width": 320,
+          "height": 455,
+          "player": [
+            128,
+            348.53
+          ],
+          "camera": 835.799,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                238.039,
+                311.095,
+                -20.692,
+                106.358
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s48",
+          "width": 320,
+          "height": 455,
+          "player": [
+            128,
+            348.53
+          ],
+          "camera": 835.799,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                238.039,
+                311.095,
+                -20.692,
+                106.358
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        }
+      },
+      {
+        "width": 320,
+        "height": 700,
+        "mode": "HYBRID",
+        "save": "adult-moving",
+        "saveSha256": "765350f113eb29d515e91f0d56e227fcd0eb843fecb53c0a7eb368304e7495e9",
+        "frame": {
+          "room": "s21",
+          "width": 320,
+          "height": 455,
+          "player": [
+            128,
+            364.989
+          ],
+          "camera": 1537.797,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                -49.053,
+                240.988,
+                254.592,
+                134.15
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s21",
+          "width": 320,
+          "height": 455,
+          "player": [
+            128,
+            364.989
+          ],
+          "camera": 1537.797,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                -49.053,
+                240.988,
+                254.592,
+                134.15
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        }
+      },
+      {
+        "width": 320,
+        "height": 700,
+        "mode": "HYBRID",
+        "save": "queen-alert",
+        "saveSha256": "ac53dd5705fe969732c7211a540cc050ad97bd8c55958ad7a0a08167e1116536",
+        "frame": {
+          "room": "s33",
+          "width": 320,
+          "height": 455,
+          "player": [
+            128,
+            353.021
+          ],
+          "camera": 1429.998,
+          "draws": [
+            {
+              "key": "creatures/queen-step-1",
+              "edges": [
+                32.701,
+                86.49,
+                -52.204,
+                135.131
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 320,
+          "height": 455,
+          "player": [
+            128,
+            353.021
+          ],
+          "camera": 1429.998,
+          "draws": [
+            {
+              "key": "creatures/queen",
+              "edges": [
+                26.782,
+                86.489,
+                -51.698,
+                135.132
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        }
+      },
+      {
+        "width": 320,
+        "height": 700,
+        "mode": "HYBRID",
+        "save": "queen-dead",
+        "saveSha256": "f263690b06ec92417c587a65da52d8e864daf50578b780569ae88af61fa46f16",
+        "frame": {
+          "room": "s33",
+          "width": 320,
+          "height": 455,
+          "player": [
+            128,
+            319.341
+          ],
+          "camera": 1785.13,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                -101.213,
+                226.415,
+                88.859,
+                135.233
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 320,
+          "height": 455,
+          "player": [
+            128,
+            319.341
+          ],
+          "camera": 1785.13,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                -101.213,
+                226.415,
+                88.859,
+                135.233
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        }
+      },
+      {
+        "width": 320,
+        "height": 700,
+        "mode": "HYBRID",
+        "save": "stunned",
+        "saveSha256": "a0616d4d91c5be9b62dfd75a2978647ecbe66460c5a251cc7d18980767997e52",
+        "frame": {
+          "room": "s37",
+          "width": 320,
+          "height": 444,
+          "player": [
+            128,
+            340.828
+          ],
+          "camera": 1232.65,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                40.131,
+                246.833,
+                164.331,
+                116.554
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s37",
+          "width": 320,
+          "height": 444,
+          "player": [
+            128,
+            340.828
+          ],
+          "camera": 1232.65,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                40.131,
+                246.833,
+                164.331,
+                116.554
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 320,
+        "height": 700,
+        "mode": "CLASSIC",
+        "save": "adult-dead",
+        "saveSha256": "7c57083ff5eae44cbe6d1d763a9b363496ba364c3bc7d0cd82bb82c83bb336cc",
+        "frame": {
+          "room": "s48",
+          "width": 320,
+          "height": 455,
+          "player": [
+            128,
+            348.53
+          ],
+          "camera": 835.799,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                238.039,
+                311.095,
+                -20.692,
+                106.358
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s48",
+          "width": 320,
+          "height": 455,
+          "player": [
+            128,
+            348.53
+          ],
+          "camera": 835.799,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                238.039,
+                311.095,
+                -20.692,
+                106.358
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        }
+      },
+      {
+        "width": 320,
+        "height": 700,
+        "mode": "CLASSIC",
+        "save": "adult-moving",
+        "saveSha256": "97da395aec5f35cf50d8111b9685636bb7128f56daaeb801bfcd6a32f9df3e59",
+        "frame": {
+          "room": "s21",
+          "width": 320,
+          "height": 425,
+          "player": [
+            128,
+            325.55
+          ],
+          "camera": 1426.956,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                -7.58,
+                246.254,
+                213.698,
+                99.288
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s21",
+          "width": 320,
+          "height": 425,
+          "player": [
+            128,
+            325.55
+          ],
+          "camera": 1426.956,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                -7.58,
+                246.254,
+                213.698,
+                99.288
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        }
+      },
+      {
+        "width": 320,
+        "height": 700,
+        "mode": "CLASSIC",
+        "save": "queen-alert",
+        "saveSha256": "b96dcb81fd2730a8f4c3bd5c5b7a53f0d0689cc91a7838e3aa54e57cb2c72f20",
+        "frame": {
+          "room": "s33",
+          "width": 320,
+          "height": 455,
+          "player": [
+            128,
+            348.53
+          ],
+          "camera": 1399.549,
+          "draws": [
+            {
+              "key": "creatures/queen-step-1",
+              "edges": [
+                33.817,
+                99.688,
+                -76.528,
+                105.979
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 320,
+          "height": 455,
+          "player": [
+            128,
+            348.53
+          ],
+          "camera": 1399.549,
+          "draws": [
+            {
+              "key": "creatures/queen",
+              "edges": [
+                27.494,
+                99.686,
+                -75.988,
+                105.981
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        }
+      },
+      {
+        "width": 320,
+        "height": 700,
+        "mode": "CLASSIC",
+        "save": "queen-dead",
+        "saveSha256": "56c78b64b333eabdfa044fd48d7eaabcbb758f046ccda71b60777cd11846329e",
+        "frame": {
+          "room": "s33",
+          "width": 320,
+          "height": 455,
+          "player": [
+            128,
+            348.53
+          ],
+          "camera": 1592.249,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                -32.021,
+                249.178,
+                -3.052,
+                106.089
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 320,
+          "height": 455,
+          "player": [
+            128,
+            348.53
+          ],
+          "camera": 1592.249,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                -32.021,
+                249.178,
+                -3.052,
+                106.089
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        }
+      },
+      {
+        "width": 320,
+        "height": 700,
+        "mode": "CLASSIC",
+        "save": "stunned",
+        "saveSha256": "d681d6d60dc885c0b23cea37af01dadb98c81cee363556b5ceb8565cad7a288a",
+        "frame": {
+          "room": "s37",
+          "width": 320,
+          "height": 444,
+          "player": [
+            128,
+            340.104
+          ],
+          "camera": 1116.633,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                66.569,
+                257.263,
+                134.459,
+                103.727
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s37",
+          "width": 320,
+          "height": 444,
+          "player": [
+            128,
+            340.104
+          ],
+          "camera": 1116.633,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                66.569,
+                257.263,
+                134.459,
+                103.727
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "mode": "HYBRID",
+        "save": "adult-dead",
+        "saveSha256": "76b852b8c4fe34230f3ba25996e34ca8bd04afabe6c98cbea1372c17fdfc8f14",
+        "frame": {
+          "room": "s48",
+          "width": 430,
+          "height": 687,
+          "player": [
+            172,
+            526.242
+          ],
+          "camera": 869.85,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                338.147,
+                469.719,
+                -63.142,
+                160.59
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s48",
+          "width": 430,
+          "height": 687,
+          "player": [
+            172,
+            526.242
+          ],
+          "camera": 869.85,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                338.147,
+                469.719,
+                -63.142,
+                160.59
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        }
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "mode": "HYBRID",
+        "save": "adult-moving",
+        "saveSha256": "765350f113eb29d515e91f0d56e227fcd0eb843fecb53c0a7eb368304e7495e9",
+        "frame": {
+          "room": "s21",
+          "width": 430,
+          "height": 687,
+          "player": [
+            172,
+            551.093
+          ],
+          "camera": 1571.848,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                -95.331,
+                363.865,
+                352.507,
+                202.552
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s21",
+          "width": 430,
+          "height": 687,
+          "player": [
+            172,
+            551.093
+          ],
+          "camera": 1571.848,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                -95.331,
+                363.865,
+                352.507,
+                202.552
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        }
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "mode": "HYBRID",
+        "save": "queen-alert",
+        "saveSha256": "ac53dd5705fe969732c7211a540cc050ad97bd8c55958ad7a0a08167e1116536",
+        "frame": {
+          "room": "s33",
+          "width": 430,
+          "height": 687,
+          "player": [
+            172,
+            533.022
+          ],
+          "camera": 1464.048,
+          "draws": [
+            {
+              "key": "creatures/queen-step-1",
+              "edges": [
+                28.109,
+                130.59,
+                -110.721,
+                204.032
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 430,
+          "height": 687,
+          "player": [
+            172,
+            533.022
+          ],
+          "camera": 1464.048,
+          "draws": [
+            {
+              "key": "creatures/queen",
+              "edges": [
+                19.173,
+                130.588,
+                -109.958,
+                204.034
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        }
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "mode": "HYBRID",
+        "save": "queen-dead",
+        "saveSha256": "f263690b06ec92417c587a65da52d8e864daf50578b780569ae88af61fa46f16",
+        "frame": {
+          "room": "s33",
+          "width": 430,
+          "height": 687,
+          "player": [
+            172,
+            482.17
+          ],
+          "camera": 1819.18,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                -174.086,
+                341.862,
+                102.269,
+                204.187
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 430,
+          "height": 687,
+          "player": [
+            172,
+            482.17
+          ],
+          "camera": 1819.18,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                -174.086,
+                341.862,
+                102.269,
+                204.187
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        }
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "mode": "HYBRID",
+        "save": "stunned",
+        "saveSha256": "a0616d4d91c5be9b62dfd75a2978647ecbe66460c5a251cc7d18980767997e52",
+        "frame": {
+          "room": "s37",
+          "width": 430,
+          "height": 687,
+          "player": [
+            172,
+            527.362
+          ],
+          "camera": 1274.367,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                36.041,
+                381.924,
+                215.188,
+                180.344
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s37",
+          "width": 430,
+          "height": 687,
+          "player": [
+            172,
+            527.362
+          ],
+          "camera": 1274.367,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                36.041,
+                381.924,
+                215.188,
+                180.344
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "mode": "CLASSIC",
+        "save": "adult-dead",
+        "saveSha256": "7c57083ff5eae44cbe6d1d763a9b363496ba364c3bc7d0cd82bb82c83bb336cc",
+        "frame": {
+          "room": "s48",
+          "width": 430,
+          "height": 687,
+          "player": [
+            172,
+            526.242
+          ],
+          "camera": 869.85,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                338.147,
+                469.719,
+                -63.142,
+                160.59
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s48",
+          "width": 430,
+          "height": 687,
+          "player": [
+            172,
+            526.242
+          ],
+          "camera": 869.85,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                338.147,
+                469.719,
+                -63.142,
+                160.59
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        }
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "mode": "CLASSIC",
+        "save": "adult-moving",
+        "saveSha256": "97da395aec5f35cf50d8111b9685636bb7128f56daaeb801bfcd6a32f9df3e59",
+        "frame": {
+          "room": "s21",
+          "width": 430,
+          "height": 682,
+          "player": [
+            172,
+            522.029
+          ],
+          "camera": 1480.627,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                -45.406,
+                395.166,
+                292.794,
+                159.328
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s21",
+          "width": 430,
+          "height": 682,
+          "player": [
+            172,
+            522.029
+          ],
+          "camera": 1480.627,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                -45.406,
+                395.166,
+                292.794,
+                159.328
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        }
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "mode": "CLASSIC",
+        "save": "queen-alert",
+        "saveSha256": "b96dcb81fd2730a8f4c3bd5c5b7a53f0d0689cc91a7838e3aa54e57cb2c72f20",
+        "frame": {
+          "room": "s33",
+          "width": 430,
+          "height": 687,
+          "player": [
+            172,
+            526.242
+          ],
+          "camera": 1433.6,
+          "draws": [
+            {
+              "key": "creatures/queen-step-1",
+              "edges": [
+                29.794,
+                150.518,
+                -147.447,
+                160.017
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 430,
+          "height": 687,
+          "player": [
+            172,
+            526.242
+          ],
+          "camera": 1433.6,
+          "draws": [
+            {
+              "key": "creatures/queen",
+              "edges": [
+                20.247,
+                150.516,
+                -146.632,
+                160.019
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        }
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "mode": "CLASSIC",
+        "save": "queen-dead",
+        "saveSha256": "56c78b64b333eabdfa044fd48d7eaabcbb758f046ccda71b60777cd11846329e",
+        "frame": {
+          "room": "s33",
+          "width": 430,
+          "height": 687,
+          "player": [
+            172,
+            526.242
+          ],
+          "camera": 1626.3,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                -69.615,
+                376.232,
+                -36.506,
+                160.182
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 430,
+          "height": 687,
+          "player": [
+            172,
+            526.242
+          ],
+          "camera": 1626.3,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                -69.615,
+                376.232,
+                -36.506,
+                160.182
+              ],
+              "error": 0,
+              "full": false
+            }
+          ]
+        }
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "mode": "CLASSIC",
+        "save": "stunned",
+        "saveSha256": "d681d6d60dc885c0b23cea37af01dadb98c81cee363556b5ceb8565cad7a288a",
+        "frame": {
+          "room": "s37",
+          "width": 430,
+          "height": 687,
+          "player": [
+            172,
+            526.242
+          ],
+          "camera": 1158.35,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                76.947,
+                398.063,
+                168.967,
+                160.496
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s37",
+          "width": 430,
+          "height": 687,
+          "player": [
+            172,
+            526.242
+          ],
+          "camera": 1158.35,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                76.947,
+                398.063,
+                168.967,
+                160.496
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      }
+    ],
+    "captures": {
+      "390-HYBRID-adult-dead.png": "a0050d9a6651ed8208f05024b273ede5b37c117378da8a7b26958a6885972be8",
+      "390-HYBRID-adult-moving.png": "622660a346b50f451444fe17055e3d83b5d7db61b8e690f014d07372c3d9901a",
+      "390-HYBRID-queen-alert.png": "a04cac7441150c1fcb5de36182e9ec1a99ecb44d0195afba64356dbd1e99f268",
+      "390-HYBRID-queen-dead.png": "edfb6af4f93af62752883f928df0a51605b6c5c68afff6055f99ae547177b576",
+      "390-HYBRID-stunned.png": "21f8275103dacecdc6114fa98d6d805ba418ae23101a8ec33246d505309207d2",
+      "844-HYBRID-adult-dead.png": "7f34d93d4a57c650e326940953d3990829d60ddd4f6edb1dfe59b87ca1a02b06",
+      "844-HYBRID-adult-moving.png": "3300a7d59c28cb65f4d9c6ec8308dcff8147326f5e0b2753b2d14cf468c81dfe",
+      "844-HYBRID-queen-alert.png": "2a956c1eb9a58d487db511fd95ae5b8020aa67dca0eb4282c2dd530e30e8b397",
+      "844-HYBRID-queen-dead.png": "59d98960a11a3b0acf7a2061281f888438d993b55a56d71fb15815278873e65f",
+      "844-HYBRID-stunned.png": "badcf2de11bbf9be41d4508057e1339574c9dd621ed32eafa7194dbb8d242963"
+    },
+    "errors": [],
+    "chromium": "154.0.8037.57"
+  },
+  "after": {
+    "rendererSha256": "b1daa16b0fbeb12bfdbaf30dcb67a4e2f0eafc276fe1cfafecd99f1d18ad5acf",
+    "mobile": [
+      {
+        "width": 390,
+        "height": 844,
+        "mode": "HYBRID",
+        "save": "adult-dead",
+        "saveSha256": "76b852b8c4fe34230f3ba25996e34ca8bd04afabe6c98cbea1372c17fdfc8f14",
+        "frame": {
+          "room": "s48",
+          "width": 390,
+          "height": 599,
+          "player": [
+            151.624,
+            458.834
+          ],
+          "camera": 834.227,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                295.58,
+                426.179,
+                4.875,
+                140.069
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s48",
+          "width": 390,
+          "height": 599,
+          "player": [
+            151.624,
+            458.834
+          ],
+          "camera": 834.227,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                295.58,
+                426.179,
+                4.875,
+                140.069
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "mode": "HYBRID",
+        "save": "adult-moving",
+        "saveSha256": "765350f113eb29d515e91f0d56e227fcd0eb843fecb53c0a7eb368304e7495e9",
+        "frame": {
+          "room": "s21",
+          "width": 390,
+          "height": 599,
+          "player": [
+            188.163,
+            480.502
+          ],
+          "camera": 1461.272,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                4.875,
+                352.657,
+                285.28,
+                176.679
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s21",
+          "width": 390,
+          "height": 599,
+          "player": [
+            188.163,
+            480.502
+          ],
+          "camera": 1461.272,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                4.875,
+                352.657,
+                285.28,
+                176.679
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "mode": "HYBRID",
+        "save": "queen-alert",
+        "saveSha256": "ac53dd5705fe969732c7211a540cc050ad97bd8c55958ad7a0a08167e1116536",
+        "frame": {
+          "room": "s33",
+          "width": 390,
+          "height": 599,
+          "player": [
+            147.909,
+            464.746
+          ],
+          "camera": 1436.046,
+          "draws": [
+            {
+              "key": "creatures/queen-step-1",
+              "edges": [
+                87.018,
+                217.32,
+                6.832,
+                178.101
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 390,
+          "height": 599,
+          "player": [
+            147.909,
+            464.746
+          ],
+          "camera": 1436.046,
+          "draws": [
+            {
+              "key": "creatures/queen",
+              "edges": [
+                81.855,
+                217.319,
+                7.272,
+                178.102
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "mode": "HYBRID",
+        "save": "queen-dead",
+        "saveSha256": "f263690b06ec92417c587a65da52d8e864daf50578b780569ae88af61fa46f16",
+        "frame": {
+          "room": "s33",
+          "width": 390,
+          "height": 599,
+          "player": [
+            247.187,
+            420.407
+          ],
+          "camera": 1587.531,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                24.493,
+                339.378,
+                75.592,
+                178.191
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 390,
+          "height": 599,
+          "player": [
+            247.187,
+            420.407
+          ],
+          "camera": 1587.531,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                24.493,
+                339.378,
+                75.592,
+                178.191
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "mode": "HYBRID",
+        "save": "stunned",
+        "saveSha256": "a0616d4d91c5be9b62dfd75a2978647ecbe66460c5a251cc7d18980767997e52",
+        "frame": {
+          "room": "s37",
+          "width": 390,
+          "height": 588,
+          "player": [
+            156,
+            451.366
+          ],
+          "camera": 1229.767,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                76.13,
+                361.512,
+                210.589,
+                154.426
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s37",
+          "width": 390,
+          "height": 588,
+          "player": [
+            156,
+            451.366
+          ],
+          "camera": 1229.767,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                76.13,
+                361.512,
+                210.589,
+                154.426
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "mode": "CLASSIC",
+        "save": "adult-dead",
+        "saveSha256": "7c57083ff5eae44cbe6d1d763a9b363496ba364c3bc7d0cd82bb82c83bb336cc",
+        "frame": {
+          "room": "s48",
+          "width": 390,
+          "height": 599,
+          "player": [
+            151.624,
+            458.834
+          ],
+          "camera": 834.227,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                295.58,
+                426.179,
+                4.875,
+                140.069
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s48",
+          "width": 390,
+          "height": 599,
+          "player": [
+            151.624,
+            458.834
+          ],
+          "camera": 834.227,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                295.58,
+                426.179,
+                4.875,
+                140.069
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "mode": "CLASSIC",
+        "save": "adult-moving",
+        "saveSha256": "97da395aec5f35cf50d8111b9685636bb7128f56daaeb801bfcd6a32f9df3e59",
+        "frame": {
+          "room": "s21",
+          "width": 390,
+          "height": 581,
+          "player": [
+            156,
+            445.046
+          ],
+          "camera": 1438.25,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                11.966,
+                370.993,
+                271.682,
+                135.803
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s21",
+          "width": 390,
+          "height": 581,
+          "player": [
+            156,
+            445.046
+          ],
+          "camera": 1438.25,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                11.966,
+                370.993,
+                271.682,
+                135.803
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "mode": "CLASSIC",
+        "save": "queen-alert",
+        "saveSha256": "b96dcb81fd2730a8f4c3bd5c5b7a53f0d0689cc91a7838e3aa54e57cb2c72f20",
+        "frame": {
+          "room": "s33",
+          "width": 390,
+          "height": 599,
+          "player": [
+            122.699,
+            458.834
+          ],
+          "camera": 1457.309,
+          "draws": [
+            {
+              "key": "creatures/queen-step-1",
+              "edges": [
+                66.64,
+                241.767,
+                6.965,
+                139.738
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 390,
+          "height": 599,
+          "player": [
+            122.699,
+            458.834
+          ],
+          "camera": 1457.309,
+          "draws": [
+            {
+              "key": "creatures/queen",
+              "edges": [
+                61.124,
+                241.766,
+                7.436,
+                139.739
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "mode": "CLASSIC",
+        "save": "queen-dead",
+        "saveSha256": "56c78b64b333eabdfa044fd48d7eaabcbb758f046ccda71b60777cd11846329e",
+        "frame": {
+          "room": "s33",
+          "width": 390,
+          "height": 599,
+          "player": [
+            163.737,
+            458.834
+          ],
+          "camera": 1565.829,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                25.834,
+                372.169,
+                54.433,
+                139.833
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 390,
+          "height": 599,
+          "player": [
+            163.737,
+            458.834
+          ],
+          "camera": 1565.829,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                25.834,
+                372.169,
+                54.433,
+                139.833
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "mode": "CLASSIC",
+        "save": "stunned",
+        "saveSha256": "d681d6d60dc885c0b23cea37af01dadb98c81cee363556b5ceb8565cad7a288a",
+        "frame": {
+          "room": "s37",
+          "width": 390,
+          "height": 588,
+          "player": [
+            156,
+            450.408
+          ],
+          "camera": 1113.75,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                108.84,
+                376.355,
+                174.808,
+                137.441
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s37",
+          "width": 390,
+          "height": 588,
+          "player": [
+            156,
+            450.408
+          ],
+          "camera": 1113.75,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                108.84,
+                376.355,
+                174.808,
+                137.441
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "mode": "HYBRID",
+        "save": "adult-dead",
+        "saveSha256": "76b852b8c4fe34230f3ba25996e34ca8bd04afabe6c98cbea1372c17fdfc8f14",
+        "frame": {
+          "room": "s48",
+          "width": 844,
+          "height": 200,
+          "player": [
+            337.6,
+            153.2
+          ],
+          "camera": 505.25,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                516.861,
+                136.745,
+                282.016,
+                46.751
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s48",
+          "width": 844,
+          "height": 200,
+          "player": [
+            337.6,
+            153.2
+          ],
+          "camera": 505.25,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                516.861,
+                136.745,
+                282.016,
+                46.751
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "mode": "HYBRID",
+        "save": "adult-moving",
+        "saveSha256": "765350f113eb29d515e91f0d56e227fcd0eb843fecb53c0a7eb368304e7495e9",
+        "frame": {
+          "room": "s21",
+          "width": 844,
+          "height": 200,
+          "player": [
+            468.023,
+            160.435
+          ],
+          "camera": 960,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                311.491,
+                105.929,
+                482.196,
+                58.967
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s21",
+          "width": 844,
+          "height": 200,
+          "player": [
+            468.023,
+            160.435
+          ],
+          "camera": 960,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                311.491,
+                105.929,
+                482.196,
+                58.967
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "mode": "HYBRID",
+        "save": "queen-alert",
+        "saveSha256": "ac53dd5705fe969732c7211a540cc050ad97bd8c55958ad7a0a08167e1116536",
+        "frame": {
+          "room": "s33",
+          "width": 844,
+          "height": 200,
+          "player": [
+            337.6,
+            155.174
+          ],
+          "camera": 1099.448,
+          "draws": [
+            {
+              "key": "creatures/queen-step-1",
+              "edges": [
+                356.395,
+                38.018,
+                338.373,
+                59.398
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 844,
+          "height": 200,
+          "player": [
+            337.6,
+            155.174
+          ],
+          "camera": 1099.448,
+          "draws": [
+            {
+              "key": "creatures/queen",
+              "edges": [
+                353.794,
+                38.017,
+                338.595,
+                59.399
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "mode": "HYBRID",
+        "save": "queen-dead",
+        "saveSha256": "f263690b06ec92417c587a65da52d8e864daf50578b780569ae88af61fa46f16",
+        "frame": {
+          "room": "s33",
+          "width": 844,
+          "height": 200,
+          "player": [
+            345.291,
+            140.37
+          ],
+          "camera": 1440,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                182.461,
+                99.523,
+                515.45,
+                59.443
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 844,
+          "height": 200,
+          "player": [
+            345.291,
+            140.37
+          ],
+          "camera": 1440,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                182.461,
+                99.523,
+                515.45,
+                59.443
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "mode": "HYBRID",
+        "save": "stunned",
+        "saveSha256": "a0616d4d91c5be9b62dfd75a2978647ecbe66460c5a251cc7d18980767997e52",
+        "frame": {
+          "room": "s37",
+          "width": 844,
+          "height": 200,
+          "player": [
+            395.502,
+            153.526
+          ],
+          "camera": 800,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                352.312,
+                111.186,
+                439.644,
+                52.502
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s37",
+          "width": 844,
+          "height": 200,
+          "player": [
+            395.502,
+            153.526
+          ],
+          "camera": 800,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                352.312,
+                111.186,
+                439.644,
+                52.502
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "mode": "CLASSIC",
+        "save": "adult-dead",
+        "saveSha256": "7c57083ff5eae44cbe6d1d763a9b363496ba364c3bc7d0cd82bb82c83bb336cc",
+        "frame": {
+          "room": "s48",
+          "width": 844,
+          "height": 200,
+          "player": [
+            337.6,
+            153.2
+          ],
+          "camera": 505.25,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                516.861,
+                136.745,
+                282.016,
+                46.751
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s48",
+          "width": 844,
+          "height": 200,
+          "player": [
+            337.6,
+            153.2
+          ],
+          "camera": 505.25,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                516.861,
+                136.745,
+                282.016,
+                46.751
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "mode": "CLASSIC",
+        "save": "adult-moving",
+        "saveSha256": "97da395aec5f35cf50d8111b9685636bb7128f56daaeb801bfcd6a32f9df3e59",
+        "frame": {
+          "room": "s21",
+          "width": 844,
+          "height": 200,
+          "player": [
+            421.077,
+            153.2
+          ],
+          "camera": 960,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                309.743,
+                115.884,
+                480.665,
+                46.724
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s21",
+          "width": 844,
+          "height": 200,
+          "player": [
+            421.077,
+            153.2
+          ],
+          "camera": 960,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                309.743,
+                115.884,
+                480.665,
+                46.724
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "mode": "CLASSIC",
+        "save": "queen-alert",
+        "saveSha256": "b96dcb81fd2730a8f4c3bd5c5b7a53f0d0689cc91a7838e3aa54e57cb2c72f20",
+        "frame": {
+          "room": "s33",
+          "width": 844,
+          "height": 200,
+          "player": [
+            337.6,
+            153.2
+          ],
+          "camera": 1069,
+          "draws": [
+            {
+              "key": "creatures/queen-step-1",
+              "edges": [
+                367.411,
+                43.819,
+                317.155,
+                46.584
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 844,
+          "height": 200,
+          "player": [
+            337.6,
+            153.2
+          ],
+          "camera": 1069,
+          "draws": [
+            {
+              "key": "creatures/queen",
+              "edges": [
+                364.632,
+                43.818,
+                317.393,
+                46.585
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "mode": "CLASSIC",
+        "save": "queen-dead",
+        "saveSha256": "56c78b64b333eabdfa044fd48d7eaabcbb758f046ccda71b60777cd11846329e",
+        "frame": {
+          "room": "s33",
+          "width": 844,
+          "height": 200,
+          "player": [
+            337.6,
+            153.2
+          ],
+          "camera": 1261.7,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                271.858,
+                109.529,
+                416.066,
+                46.632
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 844,
+          "height": 200,
+          "player": [
+            337.6,
+            153.2
+          ],
+          "camera": 1261.7,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                271.858,
+                109.529,
+                416.066,
+                46.632
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "mode": "CLASSIC",
+        "save": "stunned",
+        "saveSha256": "d681d6d60dc885c0b23cea37af01dadb98c81cee363556b5ceb8565cad7a288a",
+        "frame": {
+          "room": "s37",
+          "width": 844,
+          "height": 200,
+          "player": [
+            337.6,
+            153.2
+          ],
+          "camera": 793.75,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                331.09,
+                115.884,
+                459.319,
+                46.724
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s37",
+          "width": 844,
+          "height": 200,
+          "player": [
+            337.6,
+            153.2
+          ],
+          "camera": 793.75,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                331.09,
+                115.884,
+                459.319,
+                46.724
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      }
+    ],
+    "additional": [
+      {
+        "width": 768,
+        "height": 1024,
+        "mode": "HYBRID",
+        "save": "adult-dead",
+        "saveSha256": "76b852b8c4fe34230f3ba25996e34ca8bd04afabe6c98cbea1372c17fdfc8f14",
+        "frame": {
+          "room": "s48",
+          "width": 768,
+          "height": 819,
+          "player": [
+            307.2,
+            627.354
+          ],
+          "camera": 732.649,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                508.545,
+                562.603,
+                81.896,
+                191.453
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s48",
+          "width": 768,
+          "height": 819,
+          "player": [
+            307.2,
+            627.354
+          ],
+          "camera": 732.649,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                508.545,
+                562.603,
+                81.896,
+                191.453
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "mode": "HYBRID",
+        "save": "adult-moving",
+        "saveSha256": "765350f113eb29d515e91f0d56e227fcd0eb843fecb53c0a7eb368304e7495e9",
+        "frame": {
+          "room": "s21",
+          "width": 768,
+          "height": 819,
+          "player": [
+            320.315,
+            656.98
+          ],
+          "camera": 1417.033,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                7.445,
+                439.381,
+                562.572,
+                241.482
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s21",
+          "width": 768,
+          "height": 819,
+          "player": [
+            320.315,
+            656.98
+          ],
+          "camera": 1417.033,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                7.445,
+                439.381,
+                562.572,
+                241.482
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "mode": "HYBRID",
+        "save": "queen-alert",
+        "saveSha256": "ac53dd5705fe969732c7211a540cc050ad97bd8c55958ad7a0a08167e1116536",
+        "frame": {
+          "room": "s33",
+          "width": 768,
+          "height": 819,
+          "player": [
+            307.2,
+            635.437
+          ],
+          "camera": 1326.848,
+          "draws": [
+            {
+              "key": "creatures/queen-step-1",
+              "edges": [
+                147.466,
+                172.057,
+                33.297,
+                243.267
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 768,
+          "height": 819,
+          "player": [
+            307.2,
+            635.437
+          ],
+          "camera": 1326.848,
+          "draws": [
+            {
+              "key": "creatures/queen",
+              "edges": [
+                137.229,
+                172.055,
+                34.171,
+                243.27
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "mode": "HYBRID",
+        "save": "queen-dead",
+        "saveSha256": "f263690b06ec92417c587a65da52d8e864daf50578b780569ae88af61fa46f16",
+        "frame": {
+          "room": "s33",
+          "width": 768,
+          "height": 819,
+          "player": [
+            448.038,
+            574.814
+          ],
+          "camera": 1492.821,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                46.347,
+                414.085,
+                146.782,
+                243.445
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 768,
+          "height": 819,
+          "player": [
+            448.038,
+            574.814
+          ],
+          "camera": 1492.821,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                46.347,
+                414.085,
+                146.782,
+                243.445
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "mode": "HYBRID",
+        "save": "stunned",
+        "saveSha256": "a0616d4d91c5be9b62dfd75a2978647ecbe66460c5a251cc7d18980767997e52",
+        "frame": {
+          "room": "s37",
+          "width": 768,
+          "height": 812,
+          "player": [
+            307.2,
+            622.932
+          ],
+          "camera": 1133.353,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                151.183,
+                455.823,
+                411.976,
+                213.166
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s37",
+          "width": 768,
+          "height": 812,
+          "player": [
+            307.2,
+            622.932
+          ],
+          "camera": 1133.353,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                151.183,
+                455.823,
+                411.976,
+                213.166
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "mode": "CLASSIC",
+        "save": "adult-dead",
+        "saveSha256": "7c57083ff5eae44cbe6d1d763a9b363496ba364c3bc7d0cd82bb82c83bb336cc",
+        "frame": {
+          "room": "s48",
+          "width": 768,
+          "height": 819,
+          "player": [
+            307.2,
+            627.354
+          ],
+          "camera": 732.649,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                508.545,
+                562.603,
+                81.896,
+                191.453
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s48",
+          "width": 768,
+          "height": 819,
+          "player": [
+            307.2,
+            627.354
+          ],
+          "camera": 732.649,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                508.545,
+                562.603,
+                81.896,
+                191.453
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "mode": "CLASSIC",
+        "save": "adult-moving",
+        "saveSha256": "97da395aec5f35cf50d8111b9685636bb7128f56daaeb801bfcd6a32f9df3e59",
+        "frame": {
+          "room": "s21",
+          "width": 768,
+          "height": 806,
+          "player": [
+            307.2,
+            617.013
+          ],
+          "camera": 1338.734,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                53.764,
+                470.408,
+                503.269,
+                188.304
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s21",
+          "width": 768,
+          "height": 806,
+          "player": [
+            307.2,
+            617.013
+          ],
+          "camera": 1338.734,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                53.764,
+                470.408,
+                503.269,
+                188.304
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "mode": "CLASSIC",
+        "save": "queen-alert",
+        "saveSha256": "b96dcb81fd2730a8f4c3bd5c5b7a53f0d0689cc91a7838e3aa54e57cb2c72f20",
+        "frame": {
+          "room": "s33",
+          "width": 768,
+          "height": 819,
+          "player": [
+            285.947,
+            627.354
+          ],
+          "camera": 1324.944,
+          "draws": [
+            {
+              "key": "creatures/queen-step-1",
+              "edges": [
+                129.03,
+                196.933,
+                11.591,
+                190.797
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 768,
+          "height": 819,
+          "player": [
+            285.947,
+            627.354
+          ],
+          "camera": 1324.944,
+          "draws": [
+            {
+              "key": "creatures/queen",
+              "edges": [
+                118.093,
+                196.93,
+                12.524,
+                190.8
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "mode": "CLASSIC",
+        "save": "queen-dead",
+        "saveSha256": "56c78b64b333eabdfa044fd48d7eaabcbb758f046ccda71b60777cd11846329e",
+        "frame": {
+          "room": "s33",
+          "width": 768,
+          "height": 819,
+          "player": [
+            325.407,
+            627.354
+          ],
+          "camera": 1464.645,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                49.006,
+                455.506,
+                104.826,
+                190.986
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 768,
+          "height": 819,
+          "player": [
+            325.407,
+            627.354
+          ],
+          "camera": 1464.645,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                49.006,
+                455.506,
+                104.826,
+                190.986
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "mode": "CLASSIC",
+        "save": "stunned",
+        "saveSha256": "d681d6d60dc885c0b23cea37af01dadb98c81cee363556b5ceb8565cad7a288a",
+        "frame": {
+          "room": "s37",
+          "width": 768,
+          "height": 812,
+          "player": [
+            307.2,
+            621.609
+          ],
+          "camera": 1017.336,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                199.639,
+                475.03,
+                357.43,
+                189.708
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s37",
+          "width": 768,
+          "height": 812,
+          "player": [
+            307.2,
+            621.609
+          ],
+          "camera": 1017.336,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                199.639,
+                475.03,
+                357.43,
+                189.708
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 320,
+        "height": 700,
+        "mode": "HYBRID",
+        "save": "adult-dead",
+        "saveSha256": "76b852b8c4fe34230f3ba25996e34ca8bd04afabe6c98cbea1372c17fdfc8f14",
+        "frame": {
+          "room": "s48",
+          "width": 320,
+          "height": 455,
+          "player": [
+            124.409,
+            348.53
+          ],
+          "camera": 834.227,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                242.527,
+                321.736,
+                4,
+                106.39
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s48",
+          "width": 320,
+          "height": 455,
+          "player": [
+            124.409,
+            348.53
+          ],
+          "camera": 834.227,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                242.527,
+                321.736,
+                4,
+                106.39
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 320,
+        "height": 700,
+        "mode": "HYBRID",
+        "save": "adult-moving",
+        "saveSha256": "765350f113eb29d515e91f0d56e227fcd0eb843fecb53c0a7eb368304e7495e9",
+        "frame": {
+          "room": "s21",
+          "width": 320,
+          "height": 455,
+          "player": [
+            154.39,
+            364.989
+          ],
+          "camera": 1461.272,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                4,
+                263.643,
+                234.076,
+                134.196
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s21",
+          "width": 320,
+          "height": 455,
+          "player": [
+            154.39,
+            364.989
+          ],
+          "camera": 1461.272,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                4,
+                263.643,
+                234.076,
+                134.196
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 320,
+        "height": 700,
+        "mode": "HYBRID",
+        "save": "queen-alert",
+        "saveSha256": "ac53dd5705fe969732c7211a540cc050ad97bd8c55958ad7a0a08167e1116536",
+        "frame": {
+          "room": "s33",
+          "width": 320,
+          "height": 455,
+          "player": [
+            121.361,
+            353.021
+          ],
+          "camera": 1436.046,
+          "draws": [
+            {
+              "key": "creatures/queen-step-1",
+              "edges": [
+                71.399,
+                152.7,
+                5.606,
+                135.261
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 320,
+          "height": 455,
+          "player": [
+            121.361,
+            353.021
+          ],
+          "camera": 1436.046,
+          "draws": [
+            {
+              "key": "creatures/queen",
+              "edges": [
+                67.163,
+                152.699,
+                5.967,
+                135.262
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 320,
+        "height": 700,
+        "mode": "HYBRID",
+        "save": "queen-dead",
+        "saveSha256": "f263690b06ec92417c587a65da52d8e864daf50578b780569ae88af61fa46f16",
+        "frame": {
+          "room": "s33",
+          "width": 320,
+          "height": 455,
+          "player": [
+            202.82,
+            319.341
+          ],
+          "camera": 1587.531,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                20.097,
+                252.85,
+                62.024,
+                135.334
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 320,
+          "height": 455,
+          "player": [
+            202.82,
+            319.341
+          ],
+          "camera": 1587.531,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                20.097,
+                252.85,
+                62.024,
+                135.334
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 320,
+        "height": 700,
+        "mode": "HYBRID",
+        "save": "stunned",
+        "saveSha256": "a0616d4d91c5be9b62dfd75a2978647ecbe66460c5a251cc7d18980767997e52",
+        "frame": {
+          "room": "s37",
+          "width": 320,
+          "height": 444,
+          "player": [
+            128,
+            340.828
+          ],
+          "camera": 1229.767,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                62.465,
+                268.275,
+                172.791,
+                116.598
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s37",
+          "width": 320,
+          "height": 444,
+          "player": [
+            128,
+            340.828
+          ],
+          "camera": 1229.767,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                62.465,
+                268.275,
+                172.791,
+                116.598
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 320,
+        "height": 700,
+        "mode": "CLASSIC",
+        "save": "adult-dead",
+        "saveSha256": "7c57083ff5eae44cbe6d1d763a9b363496ba364c3bc7d0cd82bb82c83bb336cc",
+        "frame": {
+          "room": "s48",
+          "width": 320,
+          "height": 455,
+          "player": [
+            124.409,
+            348.53
+          ],
+          "camera": 834.227,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                242.527,
+                321.736,
+                4,
+                106.39
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s48",
+          "width": 320,
+          "height": 455,
+          "player": [
+            124.409,
+            348.53
+          ],
+          "camera": 834.227,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                242.527,
+                321.736,
+                4,
+                106.39
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 320,
+        "height": 700,
+        "mode": "CLASSIC",
+        "save": "adult-moving",
+        "saveSha256": "97da395aec5f35cf50d8111b9685636bb7128f56daaeb801bfcd6a32f9df3e59",
+        "frame": {
+          "room": "s21",
+          "width": 320,
+          "height": 425,
+          "player": [
+            128,
+            325.55
+          ],
+          "camera": 1426.956,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                11.627,
+                264.725,
+                221.019,
+                99.326
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s21",
+          "width": 320,
+          "height": 425,
+          "player": [
+            128,
+            325.55
+          ],
+          "camera": 1426.956,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                11.627,
+                264.725,
+                221.019,
+                99.326
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 320,
+        "height": 700,
+        "mode": "CLASSIC",
+        "save": "queen-alert",
+        "saveSha256": "b96dcb81fd2730a8f4c3bd5c5b7a53f0d0689cc91a7838e3aa54e57cb2c72f20",
+        "frame": {
+          "room": "s33",
+          "width": 320,
+          "height": 455,
+          "player": [
+            100.676,
+            348.53
+          ],
+          "camera": 1457.309,
+          "draws": [
+            {
+              "key": "creatures/queen-step-1",
+              "edges": [
+                54.679,
+                170.424,
+                5.715,
+                106.119
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 320,
+          "height": 455,
+          "player": [
+            100.676,
+            348.53
+          ],
+          "camera": 1457.309,
+          "draws": [
+            {
+              "key": "creatures/queen",
+              "edges": [
+                50.153,
+                170.423,
+                6.102,
+                106.12
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 320,
+        "height": 700,
+        "mode": "CLASSIC",
+        "save": "queen-dead",
+        "saveSha256": "56c78b64b333eabdfa044fd48d7eaabcbb758f046ccda71b60777cd11846329e",
+        "frame": {
+          "room": "s33",
+          "width": 320,
+          "height": 455,
+          "player": [
+            134.348,
+            348.53
+          ],
+          "camera": 1565.829,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                21.197,
+                277.42,
+                44.663,
+                106.197
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 320,
+          "height": 455,
+          "player": [
+            134.348,
+            348.53
+          ],
+          "camera": 1565.829,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                21.197,
+                277.42,
+                44.663,
+                106.197
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 320,
+        "height": 700,
+        "mode": "CLASSIC",
+        "save": "stunned",
+        "saveSha256": "d681d6d60dc885c0b23cea37af01dadb98c81cee363556b5ceb8565cad7a288a",
+        "frame": {
+          "room": "s37",
+          "width": 320,
+          "height": 444,
+          "player": [
+            128,
+            340.104
+          ],
+          "camera": 1113.75,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                89.305,
+                279.343,
+                143.432,
+                103.772
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s37",
+          "width": 320,
+          "height": 444,
+          "player": [
+            128,
+            340.104
+          ],
+          "camera": 1113.75,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                89.305,
+                279.343,
+                143.432,
+                103.772
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "mode": "HYBRID",
+        "save": "adult-dead",
+        "saveSha256": "76b852b8c4fe34230f3ba25996e34ca8bd04afabe6c98cbea1372c17fdfc8f14",
+        "frame": {
+          "room": "s48",
+          "width": 430,
+          "height": 687,
+          "player": [
+            167.175,
+            526.242
+          ],
+          "camera": 834.227,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                325.896,
+                490.238,
+                5.375,
+                160.651
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s48",
+          "width": 430,
+          "height": 687,
+          "player": [
+            167.175,
+            526.242
+          ],
+          "camera": 834.227,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                325.896,
+                490.238,
+                5.375,
+                160.651
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "mode": "HYBRID",
+        "save": "adult-moving",
+        "saveSha256": "765350f113eb29d515e91f0d56e227fcd0eb843fecb53c0a7eb368304e7495e9",
+        "frame": {
+          "room": "s21",
+          "width": 430,
+          "height": 687,
+          "player": [
+            207.462,
+            551.093
+          ],
+          "camera": 1461.272,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                5.375,
+                407.549,
+                314.539,
+                202.641
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s21",
+          "width": 430,
+          "height": 687,
+          "player": [
+            207.462,
+            551.093
+          ],
+          "camera": 1461.272,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                5.375,
+                407.549,
+                314.539,
+                202.641
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "mode": "HYBRID",
+        "save": "queen-alert",
+        "saveSha256": "ac53dd5705fe969732c7211a540cc050ad97bd8c55958ad7a0a08167e1116536",
+        "frame": {
+          "room": "s33",
+          "width": 430,
+          "height": 687,
+          "player": [
+            163.079,
+            533.022
+          ],
+          "camera": 1436.046,
+          "draws": [
+            {
+              "key": "creatures/queen-step-1",
+              "edges": [
+                95.943,
+                258.258,
+                7.532,
+                204.284
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 430,
+          "height": 687,
+          "player": [
+            163.079,
+            533.022
+          ],
+          "camera": 1436.046,
+          "draws": [
+            {
+              "key": "creatures/queen",
+              "edges": [
+                90.25,
+                258.256,
+                8.018,
+                204.285
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "mode": "HYBRID",
+        "save": "queen-dead",
+        "saveSha256": "f263690b06ec92417c587a65da52d8e864daf50578b780569ae88af61fa46f16",
+        "frame": {
+          "room": "s33",
+          "width": 430,
+          "height": 687,
+          "player": [
+            272.539,
+            482.17
+          ],
+          "camera": 1587.531,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                27.005,
+                392.834,
+                83.345,
+                204.383
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 430,
+          "height": 687,
+          "player": [
+            272.539,
+            482.17
+          ],
+          "camera": 1587.531,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                27.005,
+                392.834,
+                83.345,
+                204.383
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "mode": "HYBRID",
+        "save": "stunned",
+        "saveSha256": "a0616d4d91c5be9b62dfd75a2978647ecbe66460c5a251cc7d18980767997e52",
+        "frame": {
+          "room": "s37",
+          "width": 430,
+          "height": 687,
+          "player": [
+            172,
+            527.362
+          ],
+          "camera": 1229.767,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                83.938,
+                427.111,
+                232.188,
+                180.436
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s37",
+          "width": 430,
+          "height": 687,
+          "player": [
+            172,
+            527.362
+          ],
+          "camera": 1229.767,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                83.938,
+                427.111,
+                232.188,
+                180.436
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "mode": "CLASSIC",
+        "save": "adult-dead",
+        "saveSha256": "7c57083ff5eae44cbe6d1d763a9b363496ba364c3bc7d0cd82bb82c83bb336cc",
+        "frame": {
+          "room": "s48",
+          "width": 430,
+          "height": 687,
+          "player": [
+            167.175,
+            526.242
+          ],
+          "camera": 834.227,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                325.896,
+                490.238,
+                5.375,
+                160.651
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s48",
+          "width": 430,
+          "height": 687,
+          "player": [
+            167.175,
+            526.242
+          ],
+          "camera": 834.227,
+          "draws": [
+            {
+              "key": "corpses/adult",
+              "edges": [
+                325.896,
+                490.238,
+                5.375,
+                160.651
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "mode": "CLASSIC",
+        "save": "adult-moving",
+        "saveSha256": "97da395aec5f35cf50d8111b9685636bb7128f56daaeb801bfcd6a32f9df3e59",
+        "frame": {
+          "room": "s21",
+          "width": 430,
+          "height": 682,
+          "player": [
+            172,
+            522.029
+          ],
+          "camera": 1438.25,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                13.193,
+                440.704,
+                299.547,
+                159.421
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s21",
+          "width": 430,
+          "height": 682,
+          "player": [
+            172,
+            522.029
+          ],
+          "camera": 1438.25,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                13.193,
+                440.704,
+                299.547,
+                159.421
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "mode": "CLASSIC",
+        "save": "queen-alert",
+        "saveSha256": "b96dcb81fd2730a8f4c3bd5c5b7a53f0d0689cc91a7838e3aa54e57cb2c72f20",
+        "frame": {
+          "room": "s33",
+          "width": 430,
+          "height": 687,
+          "player": [
+            135.284,
+            526.242
+          ],
+          "camera": 1457.309,
+          "draws": [
+            {
+              "key": "creatures/queen-step-1",
+              "edges": [
+                73.474,
+                286.912,
+                7.68,
+                160.286
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 430,
+          "height": 687,
+          "player": [
+            135.284,
+            526.242
+          ],
+          "camera": 1457.309,
+          "draws": [
+            {
+              "key": "creatures/queen",
+              "edges": [
+                67.393,
+                286.911,
+                8.199,
+                160.287
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "mode": "CLASSIC",
+        "save": "queen-dead",
+        "saveSha256": "56c78b64b333eabdfa044fd48d7eaabcbb758f046ccda71b60777cd11846329e",
+        "frame": {
+          "room": "s33",
+          "width": 430,
+          "height": 687,
+          "player": [
+            180.531,
+            526.242
+          ],
+          "camera": 1565.829,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                28.484,
+                430.688,
+                60.016,
+                160.391
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s33",
+          "width": 430,
+          "height": 687,
+          "player": [
+            180.531,
+            526.242
+          ],
+          "camera": 1565.829,
+          "draws": [
+            {
+              "key": "corpses/queen",
+              "edges": [
+                28.484,
+                430.688,
+                60.016,
+                160.391
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "mode": "CLASSIC",
+        "save": "stunned",
+        "saveSha256": "d681d6d60dc885c0b23cea37af01dadb98c81cee363556b5ceb8565cad7a288a",
+        "frame": {
+          "room": "s37",
+          "width": 430,
+          "height": 687,
+          "player": [
+            172,
+            526.242
+          ],
+          "camera": 1113.75,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                120.004,
+                444.594,
+                192.737,
+                160.591
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        },
+        "reduced": {
+          "room": "s37",
+          "width": 430,
+          "height": 687,
+          "player": [
+            172,
+            526.242
+          ],
+          "camera": 1113.75,
+          "draws": [
+            {
+              "key": "creatures/adult",
+              "edges": [
+                120.004,
+                444.594,
+                192.737,
+                160.591
+              ],
+              "error": 0,
+              "full": true
+            }
+          ]
+        }
+      }
+    ],
+    "captures": {
+      "390-HYBRID-adult-dead.png": "c334fc61aaefaeb015f55b25fac3c8f662a240eaa86f44f76137c47363c4ca2e",
+      "390-HYBRID-adult-moving.png": "a773801b272a620bed9d6c4c4bf99bf0e6d0f877838c78710f0a8f38d84d8fc5",
+      "390-HYBRID-queen-alert.png": "32af8b20a6e66b66c8e4dfbb47be842f53896418e61d42eb3a9d5cc3916c1e31",
+      "390-HYBRID-queen-dead.png": "bdff267a3ede58b9232155b225fe092be03ed1aaeaf0691fff99c7cf5b84c0e5",
+      "390-HYBRID-stunned.png": "055df7d22aa93bfa5d7edd06d36075758c1c371e1bc05a0dd1bd0fbbbc0b5fad",
+      "844-HYBRID-adult-dead.png": "0075629b82842077af989650247ef92b4ad43a3becc37dcebc8ea4a0764352ce",
+      "844-HYBRID-adult-moving.png": "8968a07c9a597d8c794a00a3e696d034340f458e08634405af5a22435758b916",
+      "844-HYBRID-queen-alert.png": "efc4471e70b7105b50a8fc5fb2685ce062a9c7f6765afdcf190e367b749995d0",
+      "844-HYBRID-queen-dead.png": "d3bfa348d88a7181236fbd835268b80719c9d3f5522073b86d2deef36c7ded25",
+      "844-HYBRID-stunned.png": "53ef75fb67d605fc7ef532fb933e00bbc5f373a54423fff0faac3eac8a85aefa"
+    },
+    "errors": [],
+    "chromium": "154.0.8037.57"
+  },
+  "inputs": [
+    {
+      "path": "dlc/sea-of-sorrows-visual/RUNTIME_MANIFEST.json",
+      "sha256": "ef18367fccfc5c8e1c6eaa1194cbfae8bd3542b0d5b37ddb47d206ecb59a8d32"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/src/png-renderer.js",
+      "sha256": "b1daa16b0fbeb12bfdbaf30dcb67a4e2f0eafc276fe1cfafecd99f1d18ad5acf"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/src/art-pack.js",
+      "sha256": "66d2e8a9164b56fbb11c4c47592bb75739c4001d8138078d1b9054c4531093cb"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json",
+      "sha256": "ee6a51b29f33a890e41214745a5e3c653297efdf67d72e9f581d5a1ba4ed1e88"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/src/render.js",
+      "sha256": "19ce8ed0e479f23de97cf891fe5a01cc18028c24c44e2851a9a285ae90dcac83"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/src/core.js",
+      "sha256": "987dfd21417803619c2dfbe655f9daba090684d88a27ae3f406cf7988fb7001d"
+    },
+    {
+      "path": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_19.json",
+      "sha256": "a45aecd326edc0a6b436eff966313e91eded96681ec4d60c71eb3cf3b7758662"
+    },
+    {
+      "path": "docs/mer-des-chagrins-20261126/BIBLE_COMPLETION_20261126.json",
+      "sha256": "c784e066e59ac07804d3bebbcc172847e5ba5422129692e8d9633443a9503835"
+    },
+    {
+      "path": "scripts/qa-mer-portrait-pass22-20261214.py",
+      "sha256": "db23b88bb1d9e4dc4d1cb71ea63a0babeac8ffe130c6caad6fb45f6f7a92a2c1"
+    }
+  ]
+}

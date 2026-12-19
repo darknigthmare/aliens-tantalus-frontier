@@ -1,0 +1,1547 @@
+{
+  "schema": "covenant-pass13-v1",
+  "date": "2026-12-13",
+  "base": "7ccd51b0d2272a255bdb2c9e5514a17f5617aff7",
+  "baseline": "docs/covenant/BIBLE_COVENANT_V026.json",
+  "canonExact": false,
+  "postGenerationPixelEditing": false,
+  "originals": 11,
+  "frames": 88,
+  "assets": [
+    {
+      "id": "ankor-walk",
+      "path": "assets/story/covenant-pass13/ankor-walk.png",
+      "profile": "ankor",
+      "source": "assets/openai/sprites/alien-covenant-v011/ankor.png",
+      "sourceSha256": "accb60303b6c78e8bc47624c8396c273ea0b4e7c8a3e57d006078f54e06b2caa",
+      "state": "walk",
+      "sha256": "019c626d3af706e41889158d85eaa23b571bf37b3b9800e7d6b62671c8504089",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1907048,
+      "frames": [
+        [
+          46,
+          7,
+          370,
+          485,
+          182
+        ],
+        [
+          460,
+          10,
+          691,
+          489,
+          576
+        ],
+        [
+          882,
+          10,
+          1050,
+          492,
+          965
+        ],
+        [
+          1228,
+          10,
+          1447,
+          488,
+          1340
+        ],
+        [
+          47,
+          520,
+          381,
+          999,
+          180
+        ],
+        [
+          461,
+          522,
+          666,
+          997,
+          574
+        ],
+        [
+          882,
+          522,
+          1048,
+          997,
+          968
+        ],
+        [
+          1197,
+          522,
+          1462,
+          998,
+          1336
+        ]
+      ],
+      "label": "Ankor • marche",
+      "use": "Dossier de bord",
+      "status": "Consultable",
+      "fps": 8,
+      "frameCount": 8,
+      "contexts": "voice-ankor-expedition"
+    },
+    {
+      "id": "cole-walk",
+      "path": "assets/story/covenant-pass13/cole-walk.png",
+      "profile": "cole",
+      "source": "assets/openai/sprites/alien-covenant-v011/cole.png",
+      "sourceSha256": "d480556468ad43211af110dd9fa72f5e722f2cc1b1cb43851dee517e67e934ba",
+      "state": "walk",
+      "sha256": "883e3404f9e6bd44c713b0893118ca265e1fe2330c78b3e49327fed01dd0fbcb",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1984966,
+      "frames": [
+        [
+          49,
+          9,
+          373,
+          485,
+          192
+        ],
+        [
+          474,
+          10,
+          688,
+          486,
+          595
+        ],
+        [
+          911,
+          10,
+          1041,
+          486,
+          978
+        ],
+        [
+          1247,
+          11,
+          1453,
+          489,
+          1359
+        ],
+        [
+          49,
+          523,
+          383,
+          999,
+          191
+        ],
+        [
+          481,
+          523,
+          686,
+          996,
+          592
+        ],
+        [
+          888,
+          523,
+          1047,
+          997,
+          978
+        ],
+        [
+          1216,
+          523,
+          1511,
+          1000,
+          1347
+        ]
+      ],
+      "label": "Cole • marche",
+      "use": "Dossier de bord",
+      "status": "Consultable",
+      "fps": 8,
+      "frameCount": 8,
+      "contexts": "voice-cole-expedition"
+    },
+    {
+      "id": "daniels-eva-run",
+      "path": "assets/story/covenant-pass13/daniels-eva-run.png",
+      "profile": "daniels-eva",
+      "source": "assets/openai/sprites/alien-covenant-v011/daniels-eva.png",
+      "sourceSha256": "22e7bb3b400cc38f4278717745fd0ecbe01f141e7a2caa6c17d70f7dfbe2c904",
+      "state": "run",
+      "sha256": "4bb907be364308c94391d2b7c530794c44c70d5452a94e58b3ee9c28311d2daa",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2126868,
+      "frames": [
+        [
+          39,
+          5,
+          371,
+          490,
+          189
+        ],
+        [
+          502,
+          5,
+          700,
+          493,
+          580
+        ],
+        [
+          902,
+          5,
+          1053,
+          492,
+          959
+        ],
+        [
+          1210,
+          6,
+          1450,
+          490,
+          1345
+        ],
+        [
+          24,
+          518,
+          399,
+          999,
+          193
+        ],
+        [
+          519,
+          518,
+          681,
+          1003,
+          576
+        ],
+        [
+          899,
+          517,
+          1051,
+          999,
+          959
+        ],
+        [
+          1188,
+          517,
+          1456,
+          993,
+          1340
+        ]
+      ],
+      "label": "Daniels • EVA • course",
+      "use": "Course en salle",
+      "status": "En jeu",
+      "fps": 14,
+      "frameCount": 8,
+      "contexts": "lifter • cargo • sailaccess"
+    },
+    {
+      "id": "daniels-run",
+      "path": "assets/story/covenant-pass13/daniels-run.png",
+      "profile": "daniels",
+      "source": "assets/openai/sprites/alien-covenant-v011/daniels.png",
+      "sourceSha256": "eac65f04e3e4e6c8cc764bd54ba94a2c96271e4f323863a9d9f3dba01d368d86",
+      "state": "run",
+      "sha256": "345e38371eff637d459ecdb90b4ca9949f213e606de68c42c916cddc023201ab",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2114987,
+      "frames": [
+        [
+          19,
+          13,
+          391,
+          491,
+          201
+        ],
+        [
+          472,
+          14,
+          701,
+          490,
+          581
+        ],
+        [
+          866,
+          14,
+          1068,
+          490,
+          955
+        ],
+        [
+          1184,
+          13,
+          1456,
+          488,
+          1329
+        ],
+        [
+          15,
+          526,
+          403,
+          1004,
+          186
+        ],
+        [
+          485,
+          527,
+          693,
+          1005,
+          569
+        ],
+        [
+          860,
+          527,
+          1076,
+          1005,
+          960
+        ],
+        [
+          1208,
+          527,
+          1459,
+          1003,
+          1327
+        ]
+      ],
+      "label": "Daniels • expédition • course",
+      "use": "Course en salle",
+      "status": "En jeu",
+      "fps": 14,
+      "frameCount": 8,
+      "contexts": "landing • wheat • ravine • forest • juggernaut • pilot • medlander • burning • reeds • necropolis • court • workshop • gallery • garden • crypt • shaw • catacomb • nave • plaza • infirmary • corridor • returncryo • embryos • coolantwalk • evaclocker • cistern • undercroft • stores • relay • aqueduct • sluiceworks • effigybasin • reliquary • windfall • sporehollow • surveyblind • landerhold • landercockpit • landermed • davidquarters • musicroom • washroom • colonistvault"
+    },
+    {
+      "id": "daniels-work-run",
+      "path": "assets/story/covenant-pass13/daniels-work-run.png",
+      "profile": "daniels-work",
+      "source": "assets/openai/sprites/alien-covenant-v011/daniels-work.png",
+      "sourceSha256": "4afb94cd68d3594f6b1b151722a44a78f704e04060c768b4dc8f1cfff01367bf",
+      "state": "run",
+      "sha256": "8bc4fb4e7f3dc1597f4337142af81fffc896569d44b2fa4cbc34e4c072cdefe3",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1994059,
+      "frames": [
+        [
+          23,
+          9,
+          364,
+          492,
+          185
+        ],
+        [
+          466,
+          9,
+          672,
+          489,
+          574
+        ],
+        [
+          885,
+          9,
+          1035,
+          491,
+          947
+        ],
+        [
+          1193,
+          10,
+          1445,
+          488,
+          1340
+        ],
+        [
+          11,
+          523,
+          379,
+          1007,
+          187
+        ],
+        [
+          492,
+          524,
+          674,
+          1004,
+          566
+        ],
+        [
+          864,
+          522,
+          1045,
+          1006,
+          956
+        ],
+        [
+          1191,
+          523,
+          1446,
+          1005,
+          1350
+        ]
+      ],
+      "label": "Daniels • travail • course",
+      "use": "Course en salle",
+      "status": "En jeu",
+      "fps": 14,
+      "frameCount": 8,
+      "contexts": "cryo • service • cabin • funeralairlock • evaprep • bridge • comms"
+    },
+    {
+      "id": "david-walk",
+      "path": "assets/story/covenant-pass13/david-walk.png",
+      "profile": "david",
+      "source": "assets/openai/sprites/alien-covenant-v011/david.png",
+      "sourceSha256": "25cb51bb9b1542a337c7d408c8281e4ec9146f60999f810aba3238f5a1ffeabd",
+      "state": "walk",
+      "sha256": "9ad90a43af33fe0655607250d961f78f3b9f4e8f3dd48ad74fd54ac14077b108",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2096235,
+      "frames": [
+        [
+          31,
+          11,
+          355,
+          496,
+          177
+        ],
+        [
+          445,
+          11,
+          687,
+          496,
+          580
+        ],
+        [
+          860,
+          11,
+          1050,
+          497,
+          959
+        ],
+        [
+          1220,
+          11,
+          1449,
+          495,
+          1352
+        ],
+        [
+          30,
+          525,
+          372,
+          1011,
+          196
+        ],
+        [
+          462,
+          525,
+          681,
+          1011,
+          586
+        ],
+        [
+          859,
+          525,
+          1061,
+          1012,
+          957
+        ],
+        [
+          1212,
+          525,
+          1504,
+          1007,
+          1341
+        ]
+      ],
+      "label": "David • manteau • marche",
+      "use": "Patrouille en salle",
+      "status": "En jeu",
+      "fps": 8,
+      "frameCount": 8,
+      "contexts": "necropolis • court"
+    },
+    {
+      "id": "david-young-run",
+      "path": "assets/story/covenant-pass13/david-young-run.png",
+      "profile": "david-young",
+      "source": "assets/openai/sprites/alien-covenant-v011/david-young.png",
+      "sourceSha256": "50d058bf675eadf6632f664efa97321ab68a71814e83319156318c6d48b8b552",
+      "state": "run",
+      "sha256": "7bf0970485c0c8dae702cf3ba458af21555bea515532f668e345bfe6cbef99dd",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1834417,
+      "frames": [
+        [
+          29,
+          13,
+          371,
+          476,
+          190
+        ],
+        [
+          486,
+          15,
+          676,
+          477,
+          571
+        ],
+        [
+          887,
+          13,
+          1049,
+          477,
+          958
+        ],
+        [
+          1203,
+          13,
+          1453,
+          477,
+          1357
+        ],
+        [
+          19,
+          526,
+          376,
+          989,
+          186
+        ],
+        [
+          488,
+          527,
+          673,
+          990,
+          566
+        ],
+        [
+          872,
+          526,
+          1056,
+          989,
+          962
+        ],
+        [
+          1209,
+          526,
+          1457,
+          989,
+          1363
+        ]
+      ],
+      "label": "David • activation • course",
+      "use": "Course en salle",
+      "status": "En jeu",
+      "fps": 14,
+      "frameCount": 8,
+      "contexts": "whiteroom"
+    },
+    {
+      "id": "hallett-walk",
+      "path": "assets/story/covenant-pass13/hallett-walk.png",
+      "profile": "hallett",
+      "source": "assets/openai/sprites/alien-covenant-v011/hallett.png",
+      "sourceSha256": "925a129b06b191c14c16104f6c6690340b6dd6eff092d1ef7c5108589addec34",
+      "state": "walk",
+      "sha256": "2affef17ea64f8c202eee3d65aa2d12aa36badcedf18b04281d61e4e36fa6c62",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1999091,
+      "frames": [
+        [
+          32,
+          9,
+          372,
+          496,
+          174
+        ],
+        [
+          445,
+          9,
+          679,
+          497,
+          569
+        ],
+        [
+          869,
+          9,
+          1037,
+          497,
+          959
+        ],
+        [
+          1185,
+          9,
+          1453,
+          494,
+          1338
+        ],
+        [
+          36,
+          522,
+          382,
+          1011,
+          174
+        ],
+        [
+          447,
+          522,
+          680,
+          1009,
+          566
+        ],
+        [
+          865,
+          522,
+          1040,
+          1008,
+          954
+        ],
+        [
+          1187,
+          522,
+          1452,
+          1007,
+          1321
+        ]
+      ],
+      "label": "Hallett • marche",
+      "use": "Dossier de bord",
+      "status": "Consultable",
+      "fps": 8,
+      "frameCount": 8,
+      "contexts": "voice-hallett-expedition"
+    },
+    {
+      "id": "ledward-walk",
+      "path": "assets/story/covenant-pass13/ledward-walk.png",
+      "profile": "ledward",
+      "source": "assets/openai/sprites/alien-covenant-v011/ledward.png",
+      "sourceSha256": "1fee22ec40b39e1da4f5d275e3503484494df465bc82c015a4fbe99938aaf161",
+      "state": "walk",
+      "sha256": "d4e103a73ef19fa70aca7c3495eb7b176f8558fb4474bce35bf14fb5dc28ba0f",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1976859,
+      "frames": [
+        [
+          51,
+          10,
+          389,
+          478,
+          196
+        ],
+        [
+          479,
+          9,
+          691,
+          479,
+          600
+        ],
+        [
+          893,
+          8,
+          1046,
+          479,
+          985
+        ],
+        [
+          1236,
+          9,
+          1519,
+          477,
+          1355
+        ],
+        [
+          51,
+          522,
+          390,
+          991,
+          188
+        ],
+        [
+          492,
+          523,
+          665,
+          991,
+          593
+        ],
+        [
+          893,
+          523,
+          1064,
+          991,
+          984
+        ],
+        [
+          1217,
+          523,
+          1486,
+          990,
+          1358
+        ]
+      ],
+      "label": "Ledward • marche",
+      "use": "Dossier de bord",
+      "status": "Consultable",
+      "fps": 8,
+      "frameCount": 8,
+      "contexts": "voice-ledward-expedition"
+    },
+    {
+      "id": "lope-walk",
+      "path": "assets/story/covenant-pass13/lope-walk.png",
+      "profile": "lope",
+      "source": "assets/openai/sprites/alien-covenant-v011/lope.png",
+      "sourceSha256": "0abd03ce52373e1fd8aa008243fe7a8706b94b077751b59964abc02480e8cd9a",
+      "state": "walk",
+      "sha256": "67d4f6ded22a928da966875402f09f61077d489320bb36435d4e5416fb48f2c9",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2040901,
+      "frames": [
+        [
+          58,
+          7,
+          389,
+          487,
+          199
+        ],
+        [
+          488,
+          7,
+          694,
+          489,
+          591
+        ],
+        [
+          892,
+          7,
+          1037,
+          490,
+          968
+        ],
+        [
+          1220,
+          7,
+          1484,
+          489,
+          1334
+        ],
+        [
+          51,
+          518,
+          401,
+          1005,
+          193
+        ],
+        [
+          479,
+          519,
+          690,
+          1005,
+          588
+        ],
+        [
+          904,
+          518,
+          1056,
+          1002,
+          972
+        ],
+        [
+          1211,
+          519,
+          1455,
+          1003,
+          1324
+        ]
+      ],
+      "label": "Lope • marche",
+      "use": "Dossier de bord",
+      "status": "Consultable",
+      "fps": 8,
+      "frameCount": 8,
+      "contexts": "voice-lope-landing"
+    },
+    {
+      "id": "rosenthal-walk",
+      "path": "assets/story/covenant-pass13/rosenthal-walk.png",
+      "profile": "rosenthal",
+      "source": "assets/openai/sprites/alien-covenant-v011/rosenthal.png",
+      "sourceSha256": "c5968863303be61ad9cfaba51d0f3a717547dab8b09ab6bc21326a743e4f8901",
+      "state": "walk",
+      "sha256": "2688251eb568439cbeefd8f06fc1810b2ee34ef3399fc0adca50541bc16c752c",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2075566,
+      "frames": [
+        [
+          58,
+          9,
+          362,
+          493,
+          171
+        ],
+        [
+          462,
+          10,
+          688,
+          494,
+          561
+        ],
+        [
+          883,
+          10,
+          1052,
+          495,
+          964
+        ],
+        [
+          1259,
+          10,
+          1426,
+          495,
+          1358
+        ],
+        [
+          58,
+          523,
+          371,
+          1006,
+          180
+        ],
+        [
+          462,
+          524,
+          661,
+          1006,
+          573
+        ],
+        [
+          885,
+          524,
+          1037,
+          1006,
+          962
+        ],
+        [
+          1239,
+          524,
+          1443,
+          1008,
+          1344
+        ]
+      ],
+      "label": "Rosenthal • marche",
+      "use": "Dossier de bord",
+      "status": "Consultable",
+      "fps": 8,
+      "frameCount": 8,
+      "contexts": "voice-rosenthal-expedition"
+    }
+  ],
+  "frameFormat": [
+    "left",
+    "top",
+    "rightExclusive",
+    "bottomExclusive",
+    "hipX"
+  ],
+  "anchor": "Ancrage horizontal au bassin. La limite inférieure du rectangle est le point de contact avec le sol. Les PNG entiers sont décodés à la demande.",
+  "provenance": "Onze variantes créées par OpenAI ImageGen à partir des onze poses intégrales du dépôt. Chaque source et sa planche portent une empreinte distincte. La ressemblance, les détails et les phases restent à comparer aux références de production.",
+  "brief": "Planche transparente de huit poses, deux rangées de quatre. Profil droit, silhouette et vêtements de la pose source, rien dans les mains. Alterner les appuis, le passage et le mouvement des bras.",
+  "scope": {
+    "playerRunProfiles": 4,
+    "patrolActors": [
+      "david-necropolis",
+      "david-court"
+    ],
+    "archiveOnly": [
+      "voice-ankor-expedition",
+      "voice-cole-expedition",
+      "voice-hallett-expedition",
+      "voice-ledward-expedition",
+      "voice-lope-landing",
+      "voice-rosenthal-expedition"
+    ],
+    "remainingMobileProfiles": [
+      "ankor",
+      "cole",
+      "hallett",
+      "ledward",
+      "lope",
+      "rosenthal"
+    ],
+    "retry": "Une nouvelle série de travail pour Daniels et un nouveau cycle de Lope consultable après récupération de sa fiche. Aucun essai interrompu n’est réutilisé.",
+    "limits": "La visibilité du mouvement en salle dépend du déplacement, du profil actif et des mains libres. Les six dossiers ne modifient aucune patrouille. Les phases proches, le rythme des foulées et les variations de tissu demandent une revue artistique."
+  },
+  "sources": [
+    {
+      "path": "scripts/verify-covenant-cycles-pass13.mjs",
+      "sha256": "b15d8ffbc6a9044a98d56c30b66cdc460218576d1430995ecd8fa32af321ee45"
+    },
+    {
+      "path": "scripts/qa-covenant-cycles-pass13.py",
+      "sha256": "da21038f49982c338446b9171afebf2465a0cf9c882db6cdf016572cb8f939d7"
+    },
+    {
+      "path": "scripts/build-covenant-v011.mjs",
+      "sha256": "764fb898bbc425ac69aefcd1b52a1af7de002d01efcc26e703e0dc15d1874f76"
+    },
+    {
+      "path": "dlc/covenant/index.html",
+      "sha256": "935fbd9ff63b5fb4ae5c6c321b6ce72508209293f7f87f83559736aba6fa93b7"
+    },
+    {
+      "path": "modules/covenant/dlc/covenant/sprite-art-v011.js",
+      "sha256": "e069f28491dcf900af810ddd665fe2baf6f736db68f4fcc55c0e42bbb5e7245e"
+    },
+    {
+      "path": "modules/covenant/dlc/covenant/sprite-registry-v011.js",
+      "sha256": "1a42350aea57a5fa3853953832425949c4f89a11d54f0b4618d41b1ec16bc7bd"
+    }
+  ],
+  "validation": {
+    "nodePass": 113,
+    "browserChecks": 48,
+    "chromium": "154.0.8037.57",
+    "fixture": "Chargement de salle, caméra, mains libres, position initiale et dossiers récupérés préparés. Simulation à 60 Hz, déplacement réel observé pendant 93 pas. Sélection par le bouton du dossier, échantillonnage des huit vues, puis masquage des entrées non récupérées. Deux contextes bloquent les images exprès.",
+    "views": [
+      {
+        "room": "cryo",
+        "id": "daniels-work-run",
+        "frames": 8,
+        "count": 95,
+        "native": 0,
+        "paused": true,
+        "shifted": false,
+        "drawn": 8,
+        "distance": 437.10000000000247,
+        "elapsed": 1.5499999999999992,
+        "mode": "desktop",
+        "blocked": false,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "capture": "desktop-cryo-normal.png",
+        "sha256": "16179184ab3d8fd0840785388605cc953b32d5d9adacdd0f92b0513b6844d46e"
+      },
+      {
+        "room": "landing",
+        "id": "daniels-run",
+        "frames": 8,
+        "count": 95,
+        "native": 0,
+        "paused": true,
+        "shifted": false,
+        "drawn": 8,
+        "distance": 437.10000000000247,
+        "elapsed": 1.5499999999999992,
+        "mode": "desktop",
+        "blocked": false,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "capture": "desktop-landing-normal.png",
+        "sha256": "df57c7e6527afeed0f4c2e1a9d5bf5d73b279336db6be13a2fd3e22e4ab2c0c7"
+      },
+      {
+        "room": "sailaccess",
+        "id": "daniels-eva-run",
+        "frames": 8,
+        "count": 95,
+        "native": 0,
+        "paused": true,
+        "shifted": false,
+        "drawn": 8,
+        "distance": 437.10000000000247,
+        "elapsed": 1.5499999999999992,
+        "mode": "desktop",
+        "blocked": false,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "capture": "desktop-sailaccess-normal.png",
+        "sha256": "9a1bcb80228fa230db9776ec2ef4b97436d6bd40ff52a19f1c3c9e1a1291f101"
+      },
+      {
+        "room": "whiteroom",
+        "id": "david-young-run",
+        "frames": 8,
+        "count": 95,
+        "native": 0,
+        "paused": true,
+        "shifted": false,
+        "drawn": 8,
+        "distance": 437.10000000000247,
+        "elapsed": 1.5499999999999992,
+        "mode": "desktop",
+        "blocked": false,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "capture": "desktop-whiteroom-normal.png",
+        "sha256": "a7891360e25abf8222e43ce8325ce384c5d9d4da980ae41dbe839c3e9463b2c1"
+      },
+      {
+        "room": "necropolis",
+        "id": "david-walk",
+        "frames": 8,
+        "count": 95,
+        "native": 0,
+        "paused": true,
+        "shifted": false,
+        "drawn": 8,
+        "distance": 40.30000000000564,
+        "elapsed": 1.5499999999999945,
+        "mode": "desktop",
+        "blocked": false,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "capture": "desktop-necropolis-normal.png",
+        "sha256": "f1cb22e52689f34e8bc652454a4abfbb8af900ffce26710db15dbfa7d532a14c"
+      },
+      {
+        "room": "court",
+        "id": "david-walk",
+        "frames": 8,
+        "count": 95,
+        "native": 0,
+        "paused": true,
+        "shifted": false,
+        "drawn": 8,
+        "distance": 40.30000000000564,
+        "elapsed": 1.5499999999999945,
+        "mode": "desktop",
+        "blocked": false,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "capture": "desktop-court-normal.png",
+        "sha256": "4a9908c652ef8893e5f7520e42cc2cf3e7e06e4d5e17bc70300e084ac426d039"
+      },
+      {
+        "room": "cryo",
+        "id": "daniels-work-run",
+        "frames": 0,
+        "count": 0,
+        "native": 95,
+        "paused": true,
+        "shifted": false,
+        "drawn": 0,
+        "distance": 437.10000000000247,
+        "elapsed": 1.5499999999999992,
+        "mode": "desktop",
+        "blocked": true,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "capture": "desktop-cryo-fallback.png",
+        "sha256": "b2c3f3913a116b8cfb453d9a6c45104168d0e861049ea2def53f2fa6d784ce01"
+      },
+      {
+        "room": "landing",
+        "id": "daniels-run",
+        "frames": 0,
+        "count": 0,
+        "native": 95,
+        "paused": true,
+        "shifted": false,
+        "drawn": 0,
+        "distance": 437.10000000000247,
+        "elapsed": 1.5499999999999992,
+        "mode": "desktop",
+        "blocked": true,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "capture": "desktop-landing-fallback.png",
+        "sha256": "a9845fca035890ad19160cff5af505c24f1030e67af4a76ff0b01b173f2f498f"
+      },
+      {
+        "room": "sailaccess",
+        "id": "daniels-eva-run",
+        "frames": 0,
+        "count": 0,
+        "native": 95,
+        "paused": true,
+        "shifted": false,
+        "drawn": 0,
+        "distance": 437.10000000000247,
+        "elapsed": 1.5499999999999992,
+        "mode": "desktop",
+        "blocked": true,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "capture": "desktop-sailaccess-fallback.png",
+        "sha256": "e181cf499d8ead3ad56f2d094a4beadf68afa6af450c53fb8b949bf815afb03d"
+      },
+      {
+        "room": "whiteroom",
+        "id": "david-young-run",
+        "frames": 0,
+        "count": 0,
+        "native": 95,
+        "paused": true,
+        "shifted": false,
+        "drawn": 0,
+        "distance": 437.10000000000247,
+        "elapsed": 1.5499999999999992,
+        "mode": "desktop",
+        "blocked": true,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "capture": "desktop-whiteroom-fallback.png",
+        "sha256": "079232fa425baf0cc9c9cba899ad26b71f182cfe23a93733972166a849ec5271"
+      },
+      {
+        "room": "necropolis",
+        "id": "david-walk",
+        "frames": 0,
+        "count": 0,
+        "native": 95,
+        "paused": true,
+        "shifted": false,
+        "drawn": 0,
+        "distance": 40.30000000000564,
+        "elapsed": 1.5499999999999945,
+        "mode": "desktop",
+        "blocked": true,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "capture": "desktop-necropolis-fallback.png",
+        "sha256": "26058dad7a2557d7ba6baed2a79e5b31d6dec5c806a9c9b62a9cb66ebd29870e"
+      },
+      {
+        "room": "court",
+        "id": "david-walk",
+        "frames": 0,
+        "count": 0,
+        "native": 95,
+        "paused": true,
+        "shifted": false,
+        "drawn": 0,
+        "distance": 40.30000000000564,
+        "elapsed": 1.5499999999999945,
+        "mode": "desktop",
+        "blocked": true,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "capture": "desktop-court-fallback.png",
+        "sha256": "3353f90203946e1bb4fe75714c31a569a168bc46bfe8d6fa648340adf02c1061"
+      },
+      {
+        "room": "cryo",
+        "id": "daniels-work-run",
+        "frames": 8,
+        "count": 95,
+        "native": 0,
+        "paused": true,
+        "shifted": false,
+        "drawn": 8,
+        "distance": 437.10000000000247,
+        "elapsed": 1.5499999999999992,
+        "mode": "mobile",
+        "blocked": false,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "capture": "mobile-cryo-normal.png",
+        "sha256": "6e87c52eecff724b9331aaead0079d985f6aa1ed9ecb709f7bc44e71327456be"
+      },
+      {
+        "room": "landing",
+        "id": "daniels-run",
+        "frames": 8,
+        "count": 95,
+        "native": 0,
+        "paused": true,
+        "shifted": false,
+        "drawn": 8,
+        "distance": 437.10000000000247,
+        "elapsed": 1.5499999999999992,
+        "mode": "mobile",
+        "blocked": false,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "capture": "mobile-landing-normal.png",
+        "sha256": "c498c0d0753f5ab13c407fc73435d6c4dd88d5823e00df9ade546bef9e33c732"
+      },
+      {
+        "room": "sailaccess",
+        "id": "daniels-eva-run",
+        "frames": 8,
+        "count": 95,
+        "native": 0,
+        "paused": true,
+        "shifted": false,
+        "drawn": 8,
+        "distance": 437.10000000000247,
+        "elapsed": 1.5499999999999992,
+        "mode": "mobile",
+        "blocked": false,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "capture": "mobile-sailaccess-normal.png",
+        "sha256": "07dc8d7e92056e5bb36b0f69705e6b6e3b2c39632d95600d04612569e4d743f7"
+      },
+      {
+        "room": "whiteroom",
+        "id": "david-young-run",
+        "frames": 8,
+        "count": 95,
+        "native": 0,
+        "paused": true,
+        "shifted": false,
+        "drawn": 8,
+        "distance": 437.10000000000247,
+        "elapsed": 1.5499999999999992,
+        "mode": "mobile",
+        "blocked": false,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "capture": "mobile-whiteroom-normal.png",
+        "sha256": "b064b98efd422993685dd35c8af6bd49094496c6089fd40bbb98bb68786cb800"
+      },
+      {
+        "room": "necropolis",
+        "id": "david-walk",
+        "frames": 8,
+        "count": 95,
+        "native": 0,
+        "paused": true,
+        "shifted": false,
+        "drawn": 8,
+        "distance": 40.30000000000564,
+        "elapsed": 1.5499999999999945,
+        "mode": "mobile",
+        "blocked": false,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "capture": "mobile-necropolis-normal.png",
+        "sha256": "770cc93f3f3234dcd1194ffb3793dd8c49267d9d19531df9c79d7d00619d39ba"
+      },
+      {
+        "room": "court",
+        "id": "david-walk",
+        "frames": 8,
+        "count": 95,
+        "native": 0,
+        "paused": true,
+        "shifted": false,
+        "drawn": 8,
+        "distance": 40.30000000000564,
+        "elapsed": 1.5499999999999945,
+        "mode": "mobile",
+        "blocked": false,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "capture": "mobile-court-normal.png",
+        "sha256": "0e1b4bbb24e2220258014a62bdf05824bdd34ca9bd6a2c581565ed9a55e50120"
+      },
+      {
+        "room": "cryo",
+        "id": "daniels-work-run",
+        "frames": 0,
+        "count": 0,
+        "native": 95,
+        "paused": true,
+        "shifted": false,
+        "drawn": 0,
+        "distance": 437.10000000000247,
+        "elapsed": 1.5499999999999992,
+        "mode": "mobile",
+        "blocked": true,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "capture": "mobile-cryo-fallback.png",
+        "sha256": "13af127758e1a319f26e84d330a1f02f9bf95a23c2b5f3ac88bc62fb28097853"
+      },
+      {
+        "room": "landing",
+        "id": "daniels-run",
+        "frames": 0,
+        "count": 0,
+        "native": 95,
+        "paused": true,
+        "shifted": false,
+        "drawn": 0,
+        "distance": 437.10000000000247,
+        "elapsed": 1.5499999999999992,
+        "mode": "mobile",
+        "blocked": true,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "capture": "mobile-landing-fallback.png",
+        "sha256": "3334f5ccf706de1ac590ffd7a67ab8333f21432b66256e16ef1f42ddc557d720"
+      },
+      {
+        "room": "sailaccess",
+        "id": "daniels-eva-run",
+        "frames": 0,
+        "count": 0,
+        "native": 95,
+        "paused": true,
+        "shifted": false,
+        "drawn": 0,
+        "distance": 437.10000000000247,
+        "elapsed": 1.5499999999999992,
+        "mode": "mobile",
+        "blocked": true,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "capture": "mobile-sailaccess-fallback.png",
+        "sha256": "7e988dcd7dffbb81af4d97fe197239f4e9f4361773fd9f1601ffec8d7804b86f"
+      },
+      {
+        "room": "whiteroom",
+        "id": "david-young-run",
+        "frames": 0,
+        "count": 0,
+        "native": 95,
+        "paused": true,
+        "shifted": false,
+        "drawn": 0,
+        "distance": 437.10000000000247,
+        "elapsed": 1.5499999999999992,
+        "mode": "mobile",
+        "blocked": true,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "capture": "mobile-whiteroom-fallback.png",
+        "sha256": "350ca1baff390c8b8fc9bcb110b73b4c5bc2db483173efd7fda4fbcb2252fcf6"
+      },
+      {
+        "room": "necropolis",
+        "id": "david-walk",
+        "frames": 0,
+        "count": 0,
+        "native": 95,
+        "paused": true,
+        "shifted": false,
+        "drawn": 0,
+        "distance": 40.30000000000564,
+        "elapsed": 1.5499999999999945,
+        "mode": "mobile",
+        "blocked": true,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "capture": "mobile-necropolis-fallback.png",
+        "sha256": "2ecb8dda39d8b0284435bf372bc8c4e75d3e00585bb2d00cebb2fac4c7e9310f"
+      },
+      {
+        "room": "court",
+        "id": "david-walk",
+        "frames": 0,
+        "count": 0,
+        "native": 95,
+        "paused": true,
+        "shifted": false,
+        "drawn": 0,
+        "distance": 40.30000000000564,
+        "elapsed": 1.5499999999999945,
+        "mode": "mobile",
+        "blocked": true,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "capture": "mobile-court-fallback.png",
+        "sha256": "29328e4a33aaa5a2289a5942ed0893091bee00c713c7ca64beb779764c8066e6"
+      }
+    ],
+    "archives": [
+      {
+        "mode": "desktop",
+        "id": "voice-lope-landing",
+        "frames": 8,
+        "blocked": false
+      },
+      {
+        "mode": "desktop",
+        "id": "voice-rosenthal-expedition",
+        "frames": 8,
+        "blocked": false
+      },
+      {
+        "mode": "desktop",
+        "id": "voice-hallett-expedition",
+        "frames": 8,
+        "blocked": false
+      },
+      {
+        "mode": "desktop",
+        "id": "voice-ledward-expedition",
+        "frames": 8,
+        "blocked": false
+      },
+      {
+        "mode": "desktop",
+        "id": "voice-cole-expedition",
+        "frames": 8,
+        "blocked": false
+      },
+      {
+        "mode": "desktop",
+        "id": "voice-ankor-expedition",
+        "frames": 8,
+        "blocked": false
+      },
+      {
+        "mode": "desktop",
+        "id": "voice-lope-landing",
+        "frames": 0,
+        "blocked": true
+      },
+      {
+        "mode": "desktop",
+        "id": "voice-rosenthal-expedition",
+        "frames": 0,
+        "blocked": true
+      },
+      {
+        "mode": "desktop",
+        "id": "voice-hallett-expedition",
+        "frames": 0,
+        "blocked": true
+      },
+      {
+        "mode": "desktop",
+        "id": "voice-ledward-expedition",
+        "frames": 0,
+        "blocked": true
+      },
+      {
+        "mode": "desktop",
+        "id": "voice-cole-expedition",
+        "frames": 0,
+        "blocked": true
+      },
+      {
+        "mode": "desktop",
+        "id": "voice-ankor-expedition",
+        "frames": 0,
+        "blocked": true
+      },
+      {
+        "mode": "mobile",
+        "id": "voice-lope-landing",
+        "frames": 8,
+        "blocked": false
+      },
+      {
+        "mode": "mobile",
+        "id": "voice-rosenthal-expedition",
+        "frames": 8,
+        "blocked": false
+      },
+      {
+        "mode": "mobile",
+        "id": "voice-hallett-expedition",
+        "frames": 8,
+        "blocked": false
+      },
+      {
+        "mode": "mobile",
+        "id": "voice-ledward-expedition",
+        "frames": 8,
+        "blocked": false
+      },
+      {
+        "mode": "mobile",
+        "id": "voice-cole-expedition",
+        "frames": 8,
+        "blocked": false
+      },
+      {
+        "mode": "mobile",
+        "id": "voice-ankor-expedition",
+        "frames": 8,
+        "blocked": false
+      },
+      {
+        "mode": "mobile",
+        "id": "voice-lope-landing",
+        "frames": 0,
+        "blocked": true
+      },
+      {
+        "mode": "mobile",
+        "id": "voice-rosenthal-expedition",
+        "frames": 0,
+        "blocked": true
+      },
+      {
+        "mode": "mobile",
+        "id": "voice-hallett-expedition",
+        "frames": 0,
+        "blocked": true
+      },
+      {
+        "mode": "mobile",
+        "id": "voice-ledward-expedition",
+        "frames": 0,
+        "blocked": true
+      },
+      {
+        "mode": "mobile",
+        "id": "voice-cole-expedition",
+        "frames": 0,
+        "blocked": true
+      },
+      {
+        "mode": "mobile",
+        "id": "voice-ankor-expedition",
+        "frames": 0,
+        "blocked": true
+      }
+    ],
+    "commands": [
+      "node --test modules/covenant/qa/sprite-v011.test.cjs scripts/verify-covenant-integration-v011.mjs scripts/verify-covenant-cycles-pass13.mjs",
+      "python scripts/qa-covenant-cycles-pass13.py --output /tmp/covenant-pass13"
+    ]
+  }
+}

@@ -765,7 +765,11 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     }
     const atlasDrawn=captureViewV163?.target===fighter&&!exitView&&!sequenceCue
       &&drawXenoTrialsCaptureTargetV163(context,images.get(captureViewV163.atlas.path),captureViewV163);
-    const spritesBlocked = Boolean(atlasDrawn || exitView || sequenceCue || pilotPose || presentationPose || captureViewV163
+    // Without the paired atlas, damage can also trigger a generic hurt pose.
+    // Keep the sampled captive pose through its own finite release instead.
+    const captivePose = !captureViewV163 && cue?.role === 'captive'
+      && Boolean(pose?.restraintPoseV156 || pose?.captureReceptionV158);
+    const spritesBlocked = Boolean(atlasDrawn || exitView || sequenceCue || pilotPose || presentationPose || captureViewV163 || captivePose
       || presentationState.blocksSimulation || authoredCue && authoredCue.clip !== 'recovery');
     const spec = fighter.attack && getXenoTrialsAttackV147(definition, fighter.attack.kind, XENO_TRIALS_ATTACKS_V96[fighter.attack.kind]);
     const newPose = !spritesBlocked && drawXenoTrialsPoseV209(context, fighter, art, images,
@@ -782,7 +786,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
     const groundRecovery = !ordinarySpritesBlocked && getXenoTrialsGroundRecoveryV211(match, fighter);
     const reactionCue = groundRecovery || (actionTakesPriority ? null : observedReaction);
     const meshCue = groundRecovery ? { ...groundRecovery, state: groundRecovery.state === 'rise-v211' ? 'recover' : 'guard-break' } : reactionCue;
-    const paintedFrameV240 = !atlasDrawn && !exitView && !sequenceCue && !pilotPose && !presentationPose && !captureViewV163
+    const paintedFrameV240 = !captivePose && !atlasDrawn && !exitView && !sequenceCue && !pilotPose && !presentationPose && !captureViewV163
       && !presentationState.blocksSimulation && getXenoTrialsPaintedNativePoseV240(fighter, art, {
         spec, cue: fighter.guardBrokenV147 && groundRecovery?.state === 'fall-v211'
           ? { state: 'guard-break', progress: groundRecovery.progress } : reactionCue, phase: match.phase, reducedMotion });
@@ -824,7 +828,7 @@ export function createXenoTrialsRuntimeV96(options = {}) {
       spriteOptions.metrics, drawX, ground, drawFacing)) || (!drawnAtlas && !reactionBlocked
         && drawXenoTrialsReactionV186(context, fighter, art, image,
           { cue: meshCue, metrics: spriteOptions.metrics, x: drawX, y: ground, facing: drawFacing, reducedMotion }));
-    const swarmDrawn = !newPose && !drawnAtlas && !reactionDrawn && !atlasDrawn && !exitView && !sequenceCue && !pilotPose && !presentationPose && !authoredCue && !captureViewV163
+    const swarmDrawn = !captivePose && !newPose && !drawnAtlas && !reactionDrawn && !atlasDrawn && !exitView && !sequenceCue && !pilotPose && !presentationPose && !authoredCue && !captureViewV163
       && drawXenoTrialsSwarmSpriteV180(context, fighter, art, image, { ...swarmView,
         metrics: { width, height, pivotX, bottom, sourceFacing },
         spec,

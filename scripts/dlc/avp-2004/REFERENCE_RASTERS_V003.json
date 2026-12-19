@@ -1,0 +1,38 @@
+{
+  "schema": "avp2004-reference-illustrations-v003",
+  "scope": "Existing reference illustrations in the fidelity notebook only. No stage actor, state, collider, inventory, simulation or catalogue presence is added.",
+  "exactCertified": false,
+  "newOriginals": 0,
+  "entries": [
+    {
+      "catalogId": "AVP2004-186",
+      "path": "assets/openai/sprites/avp2004-reference-v002/weyland-satellite-avp2004-v002.png",
+      "sha256": "6e6c218bc11d364089727a575b0077a6474c74180159297ee6880e1e0cdcc97e",
+      "bytes": 1741951,
+      "width": 1536,
+      "height": 1024,
+      "caption": "Étude du satellite, d’après une maquette de production ; faces cachées à vérifier.",
+      "alt": "Satellite Weyland — étude de référence"
+    },
+    {
+      "catalogId": "AVP2004-190",
+      "path": "assets/openai/sprites/avp2004-reference-v002/celtic-damaged-avp2004-v001.png",
+      "sha256": "7a63b003195d3bc92b5aee3b4b79a1b2160495b61dc437e738afb2a2ad819d61",
+      "bytes": 2238279,
+      "width": 1024,
+      "height": 1536,
+      "caption": "Étude du costume endommagé ; pose et instant du duel à confirmer.",
+      "alt": "Celtic endommagé — étude de costume"
+    },
+    {
+      "catalogId": "AVP2004-062",
+      "path": "assets/openai/sprites/avp2004-reference-v002/queen-machine-avp2004-v001.png",
+      "sha256": "6699b2e272cc387e20a3b59c20f7d87e76c009588174c1b403b950acc7baea83",
+      "bytes": 2211150,
+      "width": 1774,
+      "height": 887,
+      "caption": "Étude du dispositif de ponte ; attaches hors cadre et état animé non établis.",
+      "alt": "Machine de ponte de la Reine — étude incomplète"
+    }
+  ]
+}

@@ -52,7 +52,7 @@ export function inspectPng(bytes) {
   assert.ok(transparency, 'Sprite PNG must support transparency.');
   return { width, height };
 }
-export function assembleVisualHtml({ original, renderSource, fidelityUiSource, manifest, loader, creature, actors }) {
+export function assembleVisualHtml({ original, renderSource, fidelityUiSource, manifest, loader, creature, actors, guide }) {
   const originalBytes = Buffer.from(original, 'utf8');
   assert.equal(hash(originalBytes), RIVER_ORIGINAL_SHA256, 'The frozen v0.9 standalone has changed.');
   const renderTag = '<script>\n' + escapeScript(renderSource) + '\n</script>';
@@ -64,7 +64,47 @@ export function assembleVisualHtml({ original, renderSource, fidelityUiSource, m
   let html = once(original, firstScript,
     inline('manifest', manifestCode) + inline('sprite-loader', loader) + firstScript);
   html = once(html, renderTag, renderTag + '\n' + inline('creature-png', creature));
-  html = once(html, uiTag, uiTag + '\n' + inline('actors-props-png', actors));
+  html = once(html, uiTag, uiTag + '\n' + inline('actors-props-png', actors)
+    + inline('exploration-hud', guide));
+  // Only the derived shell gains input and presentation hooks. Use the
+  // native dialog lifecycle and event queue, including on touch screens.
+  const mount = "const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;";
+  html = once(html, mount, `const fieldGuide=root.ROP_FIELD_GUIDE.install({
+    getSim:()=>sim, canPlay:()=>started&&!modal&&sim.s.status==='playing',
+    getCrouch:()=>crouchToggle, toggleCrouch:()=>{crouchToggle=!crouchToggle;},
+    renderer, openDialog, closeDialog, events, map, detours, journal,
+    residents:()=>lifeUI.contacts(), thresholds, rover:()=>roverUI.panel()
+  });\n` + mount);
+  // Reset only once the model has accepted a replacement state. Doing this
+  // in renderHud() would also swallow a new save error from replaceStored().
+  const notice = 'function notify(text){';
+  html = once(html, notice, `function clearNotice(){
+    noticeTimer = 0;
+    const node = $('notice');
+    node.classList.remove('visible');
+    node.textContent = '';
+  }
+  function restoreSessionView(){
+    clearNotice();
+    crouchToggle = !!sim.s.player.crouch && !root.ROP_MOBILITY.mounted(sim.s);
+    mapMode = 'colony';
+    mapLevel = 'all';
+    mapFocus = null;
+    renderer.room = '';
+  }\n` + notice);
+  const start = 'started=true;if(!resume)replaceStored();';
+  html = once(html, start, 'restoreSessionView();' + start);
+  for (const accepted of [
+    'const apply=()=>{sim.load(text);', 'load(text){C.parseSave(text);sim.load(text);',
+    'sim.retry();', 'sim.nextChapter();'
+  ]) html = once(html, accepted, accepted + 'restoreSessionView();');
+  const menu = 'function toMenu(){';
+  html = once(html, menu, menu + 'clearNotice();');
+  const clear = 'function clearInput(){keys.clear();held.clear();';
+  html = once(html, clear, clear + 'fieldGuide.release();');
+  html = once(html, "sprint:isDown('ShiftLeft','ShiftRight'),brake:keys.has('Space')",
+    "sprint:isDown('ShiftLeft','ShiftRight')||fieldGuide.sprint(),brake:keys.has('Space')");
+  html = once(html, 'updateSystemsHud();}', 'updateSystemsHud();fieldGuide.render(c ?? null);}');
   html = once(html, '</head>', '<meta name="rop-visual-revision" content="' + RIVER_VISUAL_ID + '">'
     + '<meta name="rop-source-sha256" content="' + RIVER_ORIGINAL_SHA256 + '">\n</head>');
   html = once(html, 'DÉCORS PROVISOIRES DESSINÉS PAR CODE', 'COLONIE HADLEY’S HOPE · 2179');
@@ -94,17 +134,18 @@ export async function renderRiverOfPainVisuals({ root = process.cwd(), manifestP
       && asset.bounds.y + asset.bounds.h <= dimensions.height, 'Alpha bounds exceed PNG: ' + asset.id);
     checkedAssets.push({ id: asset.id, file: asset.file, bytes: bytes.length, ...dimensions, sha256: asset.sha256 });
   }
-  const [originalBytes, renderSource, fidelityUiSource, loader, creature, actors] = await Promise.all([
+  const [originalBytes, renderSource, fidelityUiSource, loader, creature, actors, guide] = await Promise.all([
     readFile(join(dlc, 'JOUER.html')),
     readFile(join(dlc, 'src/river-of-pain/render.js'), 'utf8'),
     readFile(join(dlc, 'src/river-of-pain/fidelity-ui.js'), 'utf8'),
     readFile(loaderPath, 'utf8'),
     regularFileBelow(visual, join(visual, 'creature-png.js')).then(path => readFile(path, 'utf8')),
-    regularFileBelow(visual, join(visual, 'actors-props-png.js')).then(path => readFile(path, 'utf8'))
+    regularFileBelow(visual, join(visual, 'actors-props-png.js')).then(path => readFile(path, 'utf8')),
+    regularFileBelow(visual, join(visual, 'exploration-hud.js')).then(path => readFile(path, 'utf8'))
   ]);
   assert.equal(hash(originalBytes), RIVER_ORIGINAL_SHA256, 'Original v0.9 bytes failed verification.');
   const html = assembleVisualHtml({ original: originalBytes.toString('utf8'), renderSource, fidelityUiSource,
-    manifest, loader, creature, actors });
+    manifest, loader, creature, actors, guide });
   return { html, visualId: RIVER_VISUAL_ID, sourceSha256: RIVER_ORIGINAL_SHA256,
     manifestSha256: hash(manifestBytes), htmlSha256: hash(Buffer.from(html, 'utf8')),
     htmlBytes: Buffer.byteLength(html), assets: checkedAssets };

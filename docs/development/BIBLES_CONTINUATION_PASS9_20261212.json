@@ -1,0 +1,1263 @@
+{
+  "schema": "tantalus-bibles-pass9-v1",
+  "date": "2026-12-12",
+  "baseCommit": "682b48f84e6029ed560aed5783fd698105aaeb38",
+  "section": "56.32",
+  "status": "Partiel",
+  "countingPolicy": "Un original par fichier et par empreinte. Les captures, reprises écartées, assemblages de pièces existantes et occurrences en jeu sont comptés séparément. Les données de registres hétérogènes ne forment aucun taux de complétion.",
+  "newOriginalPngCount": 47,
+  "newOriginalBytes": 79445585,
+  "newOriginalsByDomain": {
+    "Route du dépôt": 12,
+    "Annexes": 9,
+    "Sauvegarde": 1,
+    "Ruche-monde": 8,
+    "Covenant": 5,
+    "Hors des ombres": 4,
+    "Fleuve de la douleur": 4,
+    "La Mer des Chagrins": 4
+  },
+  "newOriginalsWithAlpha": 36,
+  "approved1to1": 0,
+  "canonExact": false,
+  "postGenerationPixelEditing": false,
+  "artReview": "Interprétations à partir des plans, personnages et dessins du projet. Les empreintes démontrent l’intégrité des fichiers. Les proportions, matières, couleurs et références de franchise demandent une validation humaine.",
+  "scope": [
+    {
+      "domain": "40e anniversaire",
+      "id": "40th-anniversary",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "Écarts du dossier de reprise à vérifier dans la version actuelle.",
+      "source": "docs/narrative/dlc/40th-anniversary.md",
+      "sha256": "3d68de661b32f3d19a467bea65890f71d8e418edf9c98974ed6be860e19ef1ea"
+    },
+    {
+      "domain": "Nostromo",
+      "id": "alien-1979-nostromo",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "Écarts du dossier de reprise à vérifier dans la version actuelle.",
+      "source": "docs/narrative/dlc/alien-1979-nostromo.md",
+      "sha256": "dda64d18f3b4b35e94c3c14968c5339960164cdbc87cd1f854caf0ad65278151"
+    },
+    {
+      "domain": "Blackout",
+      "id": "alien-blackout",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "Écarts du dossier de reprise à vérifier dans la version actuelle.",
+      "source": "docs/development/ALIEN_BLACKOUT_ART_PASS8_20261210.json",
+      "sha256": "ac9b0354d1a0254068e2cfff096ffe38e944e99dda6bb692f3c8ee8c6f36c510"
+    },
+    {
+      "domain": "Covenant",
+      "id": "alien-covenant",
+      "kind": "Extension",
+      "status": "Partiel",
+      "action": "Cinq PNG • 17 placements dans sept salles. Les 15 autres occurrences des mêmes familles restent en dessin natif.",
+      "source": "docs/covenant/BIBLE_COVENANT_V026.json",
+      "sha256": "c48c36f5d8e19cfdff7218ee4e3e2138b040eccd2b9770860aeb4c1ecd32b2d2"
+    },
+    {
+      "domain": "Alien Earth",
+      "id": "alien-earth",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "70 salles sans fond complet. Sullivan reste sans portrait attribué.",
+      "source": "docs/development/alien-earth-v12/inventory.json",
+      "sha256": "b9fcc62394d498a98ef059aa661c1d0f4be3f77a549719e505dca1341467ee20"
+    },
+    {
+      "domain": "Isolation",
+      "id": "alien-isolation",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "38 images admises et 13 candidates en réserve au dernier relevé.",
+      "source": "docs/development/alien-isolation-fidelity/README.md",
+      "sha256": "1dcf22811bd37e3a660ed2fc6885dac139cb0ddd01ef16450f6935975aea813d"
+    },
+    {
+      "domain": "Résurrection",
+      "id": "alien-resurrection",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "Écarts du dossier de reprise à vérifier dans la version actuelle.",
+      "source": "docs/narrative/dlc/alien-resurrection.md",
+      "sha256": "01e845de4b7b35afd7de11035f082bb3dcdc9031a8f64cc584f49ed73991ccdf"
+    },
+    {
+      "domain": "Romulus",
+      "id": "alien-romulus",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "Écarts du dossier de reprise à vérifier dans la version actuelle.",
+      "source": "docs/narrative/dlc/alien-romulus.md",
+      "sha256": "40ec93245c24e28f11f8e30b904ac0ef589579c77d8940c143f64e3d34038b23"
+    },
+    {
+      "domain": "Fiorina 161",
+      "id": "alien3-fiorina",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "Cinq corrections écartées. Les matières du manteau et du crâne demandent encore une reprise.",
+      "source": "docs/development/FIORINA_SPRITES_V118.json",
+      "sha256": "3de47a875f944b35275302e5409c1c397bcdfa1611ef176df92628f74047e6ad"
+    },
+    {
+      "domain": "Projet Lazare",
+      "id": "alien5-projet-lazare",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "Écarts du dossier de reprise à vérifier dans la version actuelle.",
+      "source": "docs/narrative/dlc/alien5-projet-lazare.md",
+      "sha256": "9b9595dbee3909d53dede68809d9e71d693d607c17508e62d9ede0e8319cbfda"
+    },
+    {
+      "domain": "Aliens 1986",
+      "id": "aliens-1986",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "Écarts du dossier de reprise à vérifier dans la version actuelle.",
+      "source": "docs/development/aliens-1986-raster-v131/manifest.json",
+      "sha256": "0f059a9715cb954c2de1844a609be941eac1a67949e4b313849fd0fcb81e42c5"
+    },
+    {
+      "domain": "AVP 2004",
+      "id": "avp-2004",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "Écarts du dossier de reprise à vérifier dans la version actuelle.",
+      "source": "docs/narrative/dlc/avp-2004.md",
+      "sha256": "c5bad0ad27a9b9f5525303aa914739e63e9af1297472db54b46d54834771b74a"
+    },
+    {
+      "domain": "AVP Requiem",
+      "id": "avp-requiem",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "Écarts du dossier de reprise à vérifier dans la version actuelle.",
+      "source": "docs/narrative/dlc/avp-requiem.md",
+      "sha256": "c08190206579c62c55b11c48fc3acd29e58c1047a82d1da976e48d31886de991"
+    },
+    {
+      "domain": "Colonial Marines",
+      "id": "colonial-marines",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "Écarts du dossier de reprise à vérifier dans la version actuelle.",
+      "source": "docs/narrative/dlc/colonial-marines.md",
+      "sha256": "6b55e3927aeb10b437b45849e76728c4da88322d7c76844351a70b2645bd43bb"
+    },
+    {
+      "domain": "Hors des ombres",
+      "id": "out-of-the-shadows",
+      "kind": "Extension",
+      "status": "Partiel",
+      "action": "Quatre objets • 38 emplacements dans le Marion et sur le site minier.",
+      "source": "docs/development/HORS_DES_OMBRES_ART_PASS9_20261212.json",
+      "sha256": "2808170309556064685eb0b9169d3a6c8e6dcec59df9bfa0ad83c8e2a40e83e3"
+    },
+    {
+      "domain": "Prometheus",
+      "id": "prometheus",
+      "kind": "Extension",
+      "status": "À vérifier",
+      "action": "Écarts du dossier de reprise à vérifier dans la version actuelle.",
+      "source": "docs/narrative/dlc/prometheus.md",
+      "sha256": "fc8fa8df8a7cd7b592347cb23175897676e1ef807826cc21b1356c0853f65ab2"
+    },
+    {
+      "domain": "Fleuve de la douleur",
+      "id": "river-of-pain",
+      "kind": "Extension",
+      "status": "Partiel",
+      "action": "Quatre accessoires • 39 placements. 167 fiches attendent un visuel dédié.",
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json",
+      "sha256": "55d90c59d582900c386737a81e2ded4d4ac4ecd6266834f96f7f999253434435"
+    },
+    {
+      "domain": "La Mer des Chagrins",
+      "id": "sea-of-sorrows",
+      "kind": "Extension",
+      "status": "Partiel",
+      "action": "Quatre sols • 536 travaux ouverts, 32 partiels et 8 résolutions de portée limitée.",
+      "source": "docs/mer-des-chagrins-20261126/BIBLE_COMPLETION_20261126.json",
+      "sha256": "7528af9b994994c5816d6660d3ca79a2654dea55002e29139d6a8c780e82f5c6"
+    },
+    {
+      "domain": "Tantalus",
+      "id": "tantalus-campaign",
+      "kind": "Transversal",
+      "status": "Partiel",
+      "action": "Huit introductions, Grue, route, épaves, tranchée, dépôt et terminal de sauvegarde P0-8.",
+      "source": "docs/narrative/CAMPAGNE_PRINCIPALE.md",
+      "sha256": "4777504e9905619292219285dae7cd37f96250fe06058c416893f94f2efddc1b"
+    },
+    {
+      "domain": "Tenues",
+      "id": "player-costumes",
+      "kind": "Transversal",
+      "status": "Partiel",
+      "action": "31 fiches • 23 aperçus par assemblage, quatre planches et quatre uniformes incomplets.",
+      "source": "docs/development/COSTUMES_V187.json",
+      "sha256": "cab11695a5ee5652f7498965b61485f1c8ef5ec9da5af4ac11db1fbafa3ebed2"
+    },
+    {
+      "domain": "Arsenal",
+      "id": "arsenal",
+      "kind": "Transversal",
+      "status": "À vérifier",
+      "action": "Les fichiers spécialisés figurent au relevé administratif.",
+      "source": "docs/development/ARSENAL_COMPLETION_V188.md",
+      "sha256": "b101ac8b07a6447eab1d4949047a9cd44ed87dd383d6f46af01e1f22f624eee5"
+    },
+    {
+      "domain": "Bestiaire",
+      "id": "main-enemies-and-bosses",
+      "kind": "Transversal",
+      "status": "Partiel",
+      "action": "Huit visuels pour les organes et le noyau de TR-0. Les autres rencontres restent à qualifier.",
+      "source": "docs/narrative/CAMPAGNE_PRINCIPALE.md",
+      "sha256": "4777504e9905619292219285dae7cd37f96250fe06058c416893f94f2efddc1b"
+    },
+    {
+      "domain": "Xeno Trials",
+      "id": "xeno-trials",
+      "kind": "Transversal",
+      "status": "À vérifier",
+      "action": "66 exigences V250, dont quatre non commencées et cinq bloquées.",
+      "source": "docs/forge/xeno-trials/backlog-v250.json",
+      "sha256": "df6942ff618258cfb299d752dc881c62dfaa46499128bf275aef5ad18567b372"
+    }
+  ],
+  "receipts": [
+    {
+      "path": "docs/narrative/CAMPAGNE_PRINCIPALE.md",
+      "sha256": "4777504e9905619292219285dae7cd37f96250fe06058c416893f94f2efddc1b"
+    },
+    {
+      "path": "docs/development/ROUTE_DEPOT_ART_PASS9_20261212.json",
+      "sha256": "f73dfc1bb1349225b38bf9e6ec326817cbc4d8ae683beb20a517640354a5a0c7"
+    },
+    {
+      "path": "docs/development/ANNEX_ART_PASS9_20261212.json",
+      "sha256": "1fe9f1247253ec9e3d3585d8d2222466352b09315766621be7e450b2a3c4e116"
+    },
+    {
+      "path": "docs/development/HIVE_WORLD_ORGANS_PASS9_20261212.json",
+      "sha256": "5c34643882572215d2b4a9bb1a314e76e32717ea21973237dadbfc9c364f9803"
+    },
+    {
+      "path": "docs/covenant/BIBLE_COVENANT_V026.json",
+      "sha256": "c48c36f5d8e19cfdff7218ee4e3e2138b040eccd2b9770860aeb4c1ecd32b2d2"
+    },
+    {
+      "path": "docs/covenant/qa/v026/browser.json",
+      "sha256": "d10ad893237daa53ac75fb68f523a56430dfc6f541acb59909ea825ddb512ae4"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json",
+      "sha256": "55d90c59d582900c386737a81e2ded4d4ac4ecd6266834f96f7f999253434435"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json",
+      "sha256": "29f7cc489fba9e24ba64ecf37bbe9f32b733198c8d89776fee910894806d65f1"
+    },
+    {
+      "path": "docs/development/HORS_DES_OMBRES_ART_PASS9_20261212.json",
+      "sha256": "2808170309556064685eb0b9169d3a6c8e6dcec59df9bfa0ad83c8e2a40e83e3"
+    },
+    {
+      "path": "docs/mer-des-chagrins-20261126/BIBLE_COMPLETION_20261126.json",
+      "sha256": "7528af9b994994c5816d6660d3ca79a2654dea55002e29139d6a8c780e82f5c6"
+    },
+    {
+      "path": "docs/mer-des-chagrins-20261126/GENERATION_0_10_7.json",
+      "sha256": "6d10c3517c6ae2f099249006c4cdabfa453fc87ea0fad12bbde79c9239f685b4"
+    },
+    {
+      "path": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_7.json",
+      "sha256": "304ffe12473d46840d91fe15687cb64d97dbab4817dcafb3d89702cf602533e8"
+    }
+  ],
+  "workbook": {
+    "path": "docs/development/TANTALUS_SUIVI_BIBLES_PASS9_20261212.xlsx",
+    "tabs": 35,
+    "linkedTabs": 34,
+    "internalLinks": 75,
+    "formulas": 196,
+    "validatedLists": 22,
+    "filteredTables": 32,
+    "images": 4,
+    "sha256": "572c24c32837d93604f3dee4b0fd29c6155de1ab0492a53f09f99b94d7ee1615",
+    "crc": "ok",
+    "validation": "Ouverture OOXML, formules et valeurs conservées, intégrité ZIP, liens internes, tables filtrées et rapprochement des images. Aucun moteur de calcul Excel utilisé.",
+    "sourceRevision": "682b48f84e6029ed560aed5783fd698105aaeb38",
+    "inputWorkbooks": 31,
+    "trackedInputs": 30,
+    "externalInput": {
+      "path": "TANTALUS-SUIVI-V179.xlsx",
+      "sha256": "6f8118ed4080aa4d2c3af93259ec5c8aa7494e7dea9329c2f19eafaada16ae1b",
+      "sheets": 12
+    },
+    "inputWorksheets": 448,
+    "identicalTables": 38,
+    "selectedRecords": 4350,
+    "recordsByScope": {
+      "Archives Trials": 1104,
+      "Covenant": 604,
+      "Covenant · placements": 623,
+      "Covenant · seuils": 134,
+      "Recettes": 71,
+      "Tantalus": 1407,
+      "The Pit": 407
+    },
+    "statusByScope": {
+      "Archives Trials": {
+        "Bloqué": 982,
+        "En cours": 1,
+        "Partiel": 11,
+        "À produire": 110
+      },
+      "Covenant": {
+        "Bloqué": 2,
+        "Non commencé": 3,
+        "Partiel": 20,
+        "Refusé": 2,
+        "À documenter": 419,
+        "À produire": 5,
+        "À préciser": 3,
+        "À vérifier": 150
+      },
+      "Covenant · placements": {
+        "Bloqué": 1,
+        "Partiel": 21,
+        "À documenter": 492,
+        "À vérifier": 109
+      },
+      "Covenant · seuils": {
+        "À tester": 134
+      },
+      "Recettes": {
+        "À tester": 71
+      },
+      "Tantalus": {
+        "Différé": 3,
+        "En cours": 1,
+        "En quarantaine": 19,
+        "Non commencé": 280,
+        "Partiel": 318,
+        "Refusé": 4,
+        "Suspendu": 1,
+        "À documenter": 89,
+        "À produire": 2,
+        "À préciser": 31,
+        "À retrouver": 134,
+        "À tester": 288,
+        "À vérifier": 237
+      },
+      "The Pit": {
+        "Partiel": 13,
+        "À documenter": 12,
+        "À produire": 144,
+        "À vérifier": 238
+      }
+    },
+    "historicalTrialsGridRows": 7356,
+    "additionalReferences": 8068,
+    "closureFindings": 16,
+    "sourceWorkbooksModified": 0,
+    "origin": "Sept registres de travail après rapprochement. Les numéros de ligne d’origine restent dans le classeur. L’état Non commencé des 280 dossiers de personnages V197 est historique. Les registres spécialisés d’équipement sont regroupés par volume.",
+    "binaryMatches": {
+      "checked_png": 3810,
+      "unique_png_contents": 3477,
+      "checked_bytes": 4909031180,
+      "V194_sprites": 67,
+      "V194_identical_git_png": 30,
+      "V194_quarantine": 19,
+      "V194_identical_in_quarantine": 2,
+      "V190_parts": 114,
+      "V190_identical_git_png": 0,
+      "V187_costumes": 31,
+      "V187_equippable": 27,
+      "V187_outfits_unavailable": [
+        "franchise-dark-descent-technician",
+        "franchise-david8",
+        "franchise-fireteam-specialist",
+        "franchise-walter"
+      ],
+      "archiveProfiles": 17,
+      "archiveImages": 29,
+      "conditionalArchiveImages": 3,
+      "otherStaticSelection": 1,
+      "limitations": "Comparaison SHA-256 des fichiers PNG individuels de la base Git. Les contenus de ZIP, les régions de planches et les modifications de pixels ne sont pas comparés. Les deux correspondances en quarantaine restent exclues du recrutement."
+    },
+    "campaign": {
+      "priorities": 14,
+      "cellsToReconcile": 377,
+      "designRows": 184,
+      "musicEntries": 31,
+      "tracksToProduce": 31,
+      "availableShortLoops": 3,
+      "otherSlotsWithFallback": 7,
+      "dlcNamedRows": 66
+    },
+    "junAsha": {
+      "preuve": "CI760 s’arrête après 17 contrôles Asha, sans motif détaillé conservé. Un échec ultérieur confirme un délai mural de 900 s alors que Jun progresse. Le profil ci-slow4 est actif et le job 45755581569/139693427495 a réussi sur une autre tête. Les 32 tests Node ciblés passent sur 682b48f8.",
+      "action": "Conserver le diagnostic ouvert. Sur la révision livrée, vérifier le job crew-lifts, le reçu du retour physique de Jun, puis l’occupation et le retour d’Asha. Pour attribuer une cause à CI760, il faudrait récupérer son accusé d’origine.",
+      "limite": "Les succès ultérieurs et les contrôles Node ne permettent pas d’attribuer l’échec CI760 au plafond mural. La clôture du parcours sur 68023b0b conserve sa portée initiale."
+    }
+  },
+  "changes": [
+    {
+      "domain": "CIN-A",
+      "introductions": 8,
+      "newRadioPortraits": 1,
+      "terminal": 1,
+      "notes": "Les fonds des huit introductions et le portrait de Grue s’affichent dans leurs séquences. Le boîtier de sauvegarde suit le point sécurisé. La barre chronométrée s’affiche sous les équipiers."
+    },
+    {
+      "domain": "Route du dépôt",
+      "newPng": 12,
+      "wreckKinds": 3,
+      "wreckPlacements": 5,
+      "notes": "Une planche est partagée entre clôture, borne et ventilation. Les deux bouches de drainage et le passage dans la tranchée utilisent les règles existantes."
+    },
+    {
+      "domain": "Ruche-monde",
+      "newPng": 8,
+      "statesPerOrgan": 2,
+      "organs": 4,
+      "oldIntactGanglion": 1,
+      "sharedNucleus": 1,
+      "notes": "Sept conduits pulsés et 96 particules à l’effondrement. Un seul noyau pour les trois phases. Renforts vectoriels."
+    },
+    {
+      "domain": "Tenues",
+      "records": 31,
+      "equippable": 27,
+      "newPreviewsFromExistingParts": 23,
+      "existingBoards": 4,
+      "newPartialPreview": "Walter",
+      "newPng": 0,
+      "incomplete": [
+        "franchise-dark-descent-technician",
+        "franchise-david8",
+        "franchise-fireteam-specialist",
+        "franchise-walter"
+      ],
+      "notes": "Aperçus statiques sans équiper le personnage. Le haut de Walter reste présenté séparément."
+    },
+    {
+      "domain": "Covenant",
+      "version": "V026",
+      "newPng": 5,
+      "families": 4,
+      "placements": 17,
+      "examined": 32,
+      "rooms": 7,
+      "remainingNative": 15,
+      "sourcePng": 208,
+      "runtimePng": 152,
+      "notes": "Les cycles de course et de marche restent ouverts. La course de Daniels conserve son statut antérieur."
+    },
+    {
+      "domain": "Fleuve de la douleur",
+      "newPng": 4,
+      "placements": 39,
+      "records": 279,
+      "withoutDedicatedPng": 167,
+      "withoutAnyPng": 166,
+      "notes": "Dans la salle d’alimentation, le chemin de câbles couvre encore une partie du cadran décoratif selon le tri du dessin initial."
+    },
+    {
+      "domain": "Hors des ombres",
+      "newPng": 4,
+      "placements": 38,
+      "notes": "Les placements et les masquages restent ceux de la version 0.10.0."
+    },
+    {
+      "domain": "La Mer des Chagrins",
+      "version": "0.10.7",
+      "newPng": 4,
+      "rooms": 12,
+      "ledger": {
+        "Ouvert": 536,
+        "Partiel": 32,
+        "Clôture bornée": 8
+      },
+      "notes": "Les sols restent des adaptations. Les autres plans du décor sont ouverts."
+    }
+  ],
+  "openReviews": {
+    "trialsV250": {
+      "En cours": 56,
+      "Bloqué": 5,
+      "Quasi fini": 1,
+      "Non commencé": 4
+    },
+    "earthV12RoomsWithoutFullBackdrop": 70,
+    "earthV12OtherChecks": 29,
+    "fiorina": {
+      "attempts": 5,
+      "accepted": 0,
+      "kept": "V118",
+      "cyclesCompleted": 0,
+      "candidates": [
+        {
+          "source": "assets/openai/sprites/alien3-fiorina-v118/ripley-coat-idle.png",
+          "prompt": "Edit this supplied production sprite to fix a texture defect. Redo the entire surface texture on the adult woman's head, face, neck, hands, jacket and trousers using clean plain utilitarian materials. Especially the hair must be a flat even buzz cut, 2 millimetres of very fine dark straight stubble uniform over the skull. Plain natural skin and pores, solid matte olive drab military surplus cotton twill, worn brown cotton hooded sweater, plain taupe canvas trousers. The source has unwanted leaf and doily patterns and swirls everywhere which must completely disappear, especially on the scalp. Reconstruct the plain textures from scratch. Retain the supplied exact head shape, expression, pose, proportions, clothing cut, patch layout and boots. Both feet fully visible. Output one clean full-body realistic photographic sprite at the identical scale with a genuinely transparent empty background, crisp contour, no glow or halo. No environment, no shadow.",
+          "sha256": "2659bb8fd354b2b03c40fd8516e34e3c88d03bb773e6e0641ca4b563fef2120a",
+          "sourceSha256": "27dcdf8167db97796bc57dd32504f44b921d5dbb44985d479b9c15792052bfed",
+          "status": "Écarté",
+          "reason": "Motifs encore visibles sur les tempes ou le crâne et sur le tissu. Marquage du costume à contrôler."
+        },
+        {
+          "source": "assets/openai/sprites/alien3-fiorina-v118/ripley-coat-walk-a.png",
+          "prompt": "Edit this supplied production sprite to fix a texture defect. Redo the entire surface texture on the adult woman's head, face, neck, hands, jacket and trousers using clean plain utilitarian materials. Especially the hair must be a flat even buzz cut, 2 millimetres of very fine dark straight stubble uniform over the skull. Plain natural skin and pores, solid matte olive drab military surplus cotton twill, worn brown cotton hooded sweater, plain taupe canvas trousers. The source has unwanted leaf and doily patterns and swirls everywhere which must completely disappear, especially on the scalp. Reconstruct the plain textures from scratch. Retain the supplied exact head shape, expression, pose, proportions, clothing cut, patch layout and boots. Both feet fully visible. Output one clean full-body realistic photographic sprite at the identical scale with a genuinely transparent empty background, crisp contour, no glow or halo. No environment, no shadow.",
+          "sha256": "d7a70b545e4870fcde34628e03d61e1cc0653ad348fd19b311480ed184497b13",
+          "sourceSha256": "f3cafc7a9ae494b8fe1fcd6110e8ba442b1dea1ac8cd1f94b14c044738d392e6",
+          "status": "Écarté",
+          "reason": "Motifs encore visibles sur les tempes ou le crâne et sur le tissu. Marquage du costume à contrôler."
+        },
+        {
+          "source": "assets/openai/sprites/alien3-fiorina-v118/ripley-coat-walk-b.png",
+          "prompt": "Edit this supplied production sprite to fix a texture defect. Redo the entire surface texture on the adult woman's head, face, neck, hands, jacket and trousers using clean plain utilitarian materials. Especially the hair must be a flat even buzz cut, 2 millimetres of very fine dark straight stubble uniform over the skull. Plain natural skin and pores, solid matte olive drab military surplus cotton twill, worn brown cotton hooded sweater, plain taupe canvas trousers. The source has unwanted leaf and doily patterns and swirls everywhere which must completely disappear, especially on the scalp. Reconstruct the plain textures from scratch. Retain the supplied exact head shape, expression, pose, proportions, clothing cut, patch layout and boots. Both feet fully visible. Output one clean full-body realistic photographic sprite at the identical scale with a genuinely transparent empty background, crisp contour, no glow or halo. No environment, no shadow.",
+          "sha256": "6a0327b30a0fa983d7ddf8c3092546d7a7b5874d73ec631c5faad5f22dcd6e39",
+          "sourceSha256": "2aa86d12e648d658831887ab38ebc9ea533931aff5e35c51c43aeddaa0e272b1",
+          "status": "Écarté",
+          "reason": "Motifs encore visibles sur les tempes ou le crâne et sur le tissu. Marquage du costume à contrôler."
+        },
+        {
+          "source": "assets/openai/sprites/alien3-fiorina-v118/ripley-coat-run-a.png",
+          "prompt": "Edit this supplied production sprite to fix a texture defect. Redo the entire surface texture on the adult woman's head, face, neck, hands, jacket and trousers using clean plain utilitarian materials. Especially the hair must be a flat even buzz cut, 2 millimetres of very fine dark straight stubble uniform over the skull. Plain natural skin and pores, solid matte olive drab military surplus cotton twill, worn brown cotton hooded sweater, plain taupe canvas trousers. The source has unwanted leaf and doily patterns and swirls everywhere which must completely disappear, especially on the scalp. Reconstruct the plain textures from scratch. Retain the supplied exact head shape, expression, pose, proportions, clothing cut, patch layout and boots. Both feet fully visible. Output one clean full-body realistic photographic sprite at the identical scale with a genuinely transparent empty background, crisp contour, no glow or halo. No environment, no shadow.",
+          "sha256": "9a8001bcca131f2d5939b6a3e86c426ef4f5897287170c4e9ef17b3ff83e1bbb",
+          "sourceSha256": "b3c8e46662cd0ce92ff18799ffb9be19363c169de0649190749b3bad39e7c049",
+          "status": "Écarté",
+          "reason": "Motifs encore visibles sur les tempes ou le crâne et sur le tissu. Marquage du costume à contrôler."
+        },
+        {
+          "source": "assets/openai/sprites/alien3-fiorina-v118/ripley-coat-run-b.png",
+          "prompt": "Edit this supplied production sprite to fix a texture defect. Redo the entire surface texture on the adult woman's head, face, neck, hands, jacket and trousers using clean plain utilitarian materials. Especially the hair must be a flat even buzz cut, 2 millimetres of very fine dark straight stubble uniform over the skull. Plain natural skin and pores, solid matte olive drab military surplus cotton twill, worn brown cotton hooded sweater, plain taupe canvas trousers. The source has unwanted leaf and doily patterns and swirls everywhere which must completely disappear, especially on the scalp. Reconstruct the plain textures from scratch. Retain the supplied exact head shape, expression, pose, proportions, clothing cut, patch layout and boots. Both feet fully visible. Output one clean full-body realistic photographic sprite at the identical scale with a genuinely transparent empty background, crisp contour, no glow or halo. No environment, no shadow.",
+          "sha256": "0fe06678501bd9ba1552084a1f4fa418bb686000f72d2dc15e4649e0f6837f47",
+          "sourceSha256": "ee1b81542ad23631884b6860df2ed9ab73f2c1bb7d9a01beb91dc4ce4fa038e5",
+          "status": "Écarté",
+          "reason": "Motifs encore visibles sur les tempes ou le crâne et sur le tissu. Marquage du costume à contrôler."
+        }
+      ]
+    },
+    "historicalRefusals": "Les refus, suspensions et mises en quarantaine conservent leurs décisions et leurs pièces d’origine. Les cinq reprises de qualité concernent uniquement les matières de Fiorina."
+  },
+  "sourceChecks": {
+    "note": "Suites ciblées avec recoupements. Les simulations et les sauvegardes préparées sont identifiées dans les reçus. Ces contrôles ne couvrent pas une partie complète.",
+    "route": {
+      "node": 52,
+      "cameraPositions": 4,
+      "missingImagesView": 1,
+      "fixture": "GameEngine, graine 7 et caméra imposée"
+    },
+    "campaign": {
+      "node": 114,
+      "annexChecks": 69,
+      "missionStarts": 8,
+      "terminalFr": 15,
+      "terminalEn": 15,
+      "fixture": "Galerie aux temps fixés et missions lancées avec le sélecteur de développement. QZ-17, pause, sauvegarde puis reprise."
+    },
+    "hive": {
+      "node": 111,
+      "captures": 14,
+      "fixture": "États injectés et reprise sur les quatre organes"
+    },
+    "wardrobe": {
+      "node": 135,
+      "captures": 25,
+      "mobile": 2,
+      "fixture": "Rendu natif des archives avec un profil de contrôle."
+    },
+    "music": {
+      "node": 24,
+      "command": "npm run audio:check"
+    },
+    "covenant": {
+      "v026BrowserChecks": 173,
+      "fixture": "Rendus des sept salles, objets activés ou bloqués."
+    },
+    "novels": {
+      "fleuveBrowser": 432,
+      "horsNative": 13,
+      "seaCanvas": 350,
+      "seaBrowser": 9,
+      "fixture": "Contrôles des placements, variantes sans image, reprises préparées et parcours des versions autonomes."
+    },
+    "admission": {
+      "successors": 75,
+      "predecessorsChecked": 75,
+      "tableSha256": "279afd473932e8380b3b32b9b860956accd1684d4e3475270edde93854c29298",
+      "chain": 95,
+      "relay": 25,
+      "workerAndHud": 90
+    }
+  },
+  "newOriginalPngs": [
+    {
+      "domain": "Route du dépôt",
+      "label": "Chariot renversé",
+      "id": "cart",
+      "source": "assets/story/route-depot-pass9/cart.png",
+      "evidence": "src/route-depot-exterior-v188.js",
+      "width": 1683,
+      "height": 935,
+      "alpha": "Oui",
+      "bytes": 2274569,
+      "sha256": "8c0eb5a7e2ca0775d5d14dce12d7b653396706d8ac311d710176980e685f7c9c",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Route du dépôt",
+      "label": "Chenillard",
+      "id": "crawler",
+      "source": "assets/story/route-depot-pass9/crawler.png",
+      "evidence": "src/route-depot-exterior-v188.js",
+      "width": 1586,
+      "height": 992,
+      "alpha": "Oui",
+      "bytes": 2202771,
+      "sha256": "5835e959c59d08e96b6f6107d715ef15d0424379dd4d9277b42e76ec03abeeb6",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Route du dépôt",
+      "label": "Bouche du caniveau",
+      "id": "culvert",
+      "source": "assets/story/route-depot-pass9/culvert.png",
+      "evidence": "src/route-depot-exterior-v188.js",
+      "width": 1774,
+      "height": 887,
+      "alpha": "Oui",
+      "bytes": 2096827,
+      "sha256": "f84ab7aa6972c2ec60e84b25121211352eae8b063a560599c2df59e1b99f60a5",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Route du dépôt",
+      "label": "Paroi du fossé",
+      "id": "drain",
+      "source": "assets/story/route-depot-pass9/drain.png",
+      "evidence": "src/route-depot-exterior-v188.js",
+      "width": 2172,
+      "height": 724,
+      "alpha": "Non",
+      "bytes": 2721300,
+      "sha256": "e06d916d6248c83a748f6be473d61b0c04700e3437bb6730c3314a9de797cb32",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Route du dépôt",
+      "label": "Portail fermé",
+      "id": "gate",
+      "source": "assets/story/route-depot-pass9/gate.png",
+      "evidence": "src/route-depot-exterior-v188.js",
+      "width": 1254,
+      "height": 1254,
+      "alpha": "Oui",
+      "bytes": 3008789,
+      "sha256": "4ca614c230b024ca8849271438d4a040158d21d559466cdea7eb2070a254b03b",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Route du dépôt",
+      "label": "Panorama de Cocyte",
+      "id": "horizon",
+      "source": "assets/story/route-depot-pass9/horizon.png",
+      "evidence": "src/route-depot-exterior-v188.js",
+      "width": 1942,
+      "height": 809,
+      "alpha": "Non",
+      "bytes": 1952173,
+      "sha256": "e663621121a5585af70d86deee08b718a61a8b89a27787deef7dbeccb05a8f62",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Route du dépôt",
+      "label": "Échelle de drainage",
+      "id": "ladder",
+      "source": "assets/story/route-depot-pass9/ladder.png",
+      "evidence": "src/route-depot-exterior-v188.js",
+      "width": 860,
+      "height": 1828,
+      "alpha": "Oui",
+      "bytes": 1136605,
+      "sha256": "bf404a409c2a122686ef087da31bb342ee20503b9fea611543a86e2c4c2f90d8",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Route du dépôt",
+      "label": "Buse en béton",
+      "id": "pipe",
+      "source": "assets/story/route-depot-pass9/pipe.png",
+      "evidence": "src/route-depot-exterior-v188.js",
+      "width": 1706,
+      "height": 922,
+      "alpha": "Oui",
+      "bytes": 2199648,
+      "sha256": "25dc335c9f6c7cdbee6eacd9b1f6cd639ade48daae426691e664b562eea87ebe",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Route du dépôt",
+      "label": "Pylône",
+      "id": "pylon",
+      "source": "assets/story/route-depot-pass9/pylon.png",
+      "evidence": "src/route-depot-exterior-v188.js",
+      "width": 836,
+      "height": 1881,
+      "alpha": "Oui",
+      "bytes": 879026,
+      "sha256": "f5f560e08bff2d106cde3add61074839e12712feaf68b50c97f9ff3bab8b8594",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Route du dépôt",
+      "label": "Chaussée détrempée",
+      "id": "road",
+      "source": "assets/story/route-depot-pass9/road.png",
+      "evidence": "src/route-depot-exterior-v188.js",
+      "width": 2172,
+      "height": 724,
+      "alpha": "Non",
+      "bytes": 3004328,
+      "sha256": "256d88a0713e2554cb0d94ceb404e33a7a981ad550ab4781517ed386960259c1",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Route du dépôt",
+      "label": "Camion à plateau",
+      "id": "truck",
+      "source": "assets/story/route-depot-pass9/truck.png",
+      "evidence": "src/route-depot-exterior-v188.js",
+      "width": 1261,
+      "height": 1247,
+      "alpha": "Oui",
+      "bytes": 1540597,
+      "sha256": "e0a11d0384c970b52769c7ac41b9236e5175d7726b88857c2e839a9991bb92db",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Route du dépôt",
+      "label": "Grillage, borne et grille",
+      "id": "verge",
+      "source": "assets/story/route-depot-pass9/verge.png",
+      "evidence": "src/route-depot-exterior-v188.js",
+      "width": 1774,
+      "height": 887,
+      "alpha": "Oui",
+      "bytes": 2012118,
+      "sha256": "8dc4f732494920bf13d507e55c3dc51dee4593418cce29a8221add3a9bade817",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Annexes",
+      "label": "Sas 7",
+      "id": "airlock-7",
+      "source": "assets/story/annex-pass9/airlock-7.png",
+      "evidence": "src/added-cinematics-v188.js",
+      "width": 1942,
+      "height": 809,
+      "alpha": "Non",
+      "bytes": 2367307,
+      "sha256": "417688bc54eaa65704c1f1e90922f6fd4c591655b6eb69247d10e7b84af63079",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Annexes",
+      "label": "Citernes",
+      "id": "cisterns",
+      "source": "assets/story/annex-pass9/cisterns.png",
+      "evidence": "src/added-cinematics-v188.js",
+      "width": 1942,
+      "height": 809,
+      "alpha": "Non",
+      "bytes": 3073237,
+      "sha256": "da34c457cbaa969cc0151160f8afd2f94f406fc3d7117085d905cafaeffce01c",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Annexes",
+      "label": "Salle de classe",
+      "id": "classroom",
+      "source": "assets/story/annex-pass9/classroom.png",
+      "evidence": "src/added-cinematics-v188.js",
+      "width": 1942,
+      "height": 809,
+      "alpha": "Non",
+      "bytes": 2528659,
+      "sha256": "c2cfc43f90ad124fc66e0092b1b38a1579e84aac49a5734874c87f4b39107b21",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Annexes",
+      "label": "Soute d’Echo-8",
+      "id": "echo8-hold",
+      "source": "assets/story/annex-pass9/echo8-hold.png",
+      "evidence": "src/added-cinematics-v188.js",
+      "width": 1942,
+      "height": 809,
+      "alpha": "Non",
+      "bytes": 2268034,
+      "sha256": "c14d923938a2f3555226e8dadeeb57299ff8ed65e077efa388d78648dc655e12",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Annexes",
+      "label": "Serres du nord",
+      "id": "greenhouses",
+      "source": "assets/story/annex-pass9/greenhouses.png",
+      "evidence": "src/added-cinematics-v188.js",
+      "width": 1942,
+      "height": 809,
+      "alpha": "Non",
+      "bytes": 2842289,
+      "sha256": "d2ab6f222192a9144540457d37e08fce8a4e99bd9b5206f5f3110b5b89adbc74",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Annexes",
+      "label": "Grue, portrait radio",
+      "id": "grue",
+      "source": "assets/story/annex-pass9/grue.png",
+      "evidence": "src/story-cinematics-v188.js",
+      "width": 1254,
+      "height": 1254,
+      "alpha": "Oui",
+      "bytes": 2040847,
+      "sha256": "f944e41e70ea17f7f7aa939bc2789a4d7377d9555a55107a6e6c553c727e8ac3",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Annexes",
+      "label": "Capitainerie inondée",
+      "id": "harbour-office",
+      "source": "assets/story/annex-pass9/harbour-office.png",
+      "evidence": "src/added-cinematics-v188.js",
+      "width": 1942,
+      "height": 809,
+      "alpha": "Non",
+      "bytes": 2453353,
+      "sha256": "6fc9e6c4956dd5ae984c55fe37652bb88ef1f87b5204b7488c2e6cd07a8e7203",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Annexes",
+      "label": "Marché de l’anneau",
+      "id": "ring-market",
+      "source": "assets/story/annex-pass9/ring-market.png",
+      "evidence": "src/added-cinematics-v188.js",
+      "width": 1942,
+      "height": 809,
+      "alpha": "Non",
+      "bytes": 2651677,
+      "sha256": "da2b4e5e2f573d70df985f75a4927f3a91ab33aca6af4b53110dd9692b8af94e",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Sauvegarde",
+      "label": "Terminal de sauvegarde",
+      "id": "save-terminal",
+      "source": "assets/story/annex-pass9/save-terminal.png",
+      "evidence": "src/tension-director-v188.js",
+      "width": 962,
+      "height": 1635,
+      "alpha": "Oui",
+      "bytes": 1342377,
+      "sha256": "d3285cf435f842a73e8a90bc3f338790695ad6626fa45cf949d22eac2b17cef8",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Annexes",
+      "label": "Bureau scellé",
+      "id": "sealed-office",
+      "source": "assets/story/annex-pass9/sealed-office.png",
+      "evidence": "src/added-cinematics-v188.js",
+      "width": 1923,
+      "height": 817,
+      "alpha": "Non",
+      "bytes": 2416675,
+      "sha256": "6a751220b3d0fb9c4ce7b290269cec0265a79993f01df036e4504718b951fae3",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Ruche-monde",
+      "label": "Ganglion épuisé",
+      "id": "ganglion-depleted",
+      "source": "assets/story/hive-world-pass9/ganglion-depleted.png",
+      "evidence": "src/hive-world-organs-pass9.js",
+      "width": 1254,
+      "height": 1254,
+      "alpha": "Oui",
+      "bytes": 442982,
+      "sha256": "b345e292ea9d6bd44b06edf3b1c1ee4693ff355dc1f16d1df259517ee7d171fc",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Ruche-monde",
+      "label": "Poumon épuisé",
+      "id": "lung-depleted",
+      "source": "assets/story/hive-world-pass9/lung-depleted.png",
+      "evidence": "src/hive-world-organs-pass9.js",
+      "width": 1254,
+      "height": 1254,
+      "alpha": "Oui",
+      "bytes": 445769,
+      "sha256": "5bd49f0c94be69b02bc7a82a171b9e5bec5acfb1d2d7375c677382f2116d44c0",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Ruche-monde",
+      "label": "Poumon intact",
+      "id": "lung-intact",
+      "source": "assets/story/hive-world-pass9/lung-intact.png",
+      "evidence": "src/hive-world-organs-pass9.js",
+      "width": 1254,
+      "height": 1254,
+      "alpha": "Oui",
+      "bytes": 427332,
+      "sha256": "fcfe13dcd79c1b1d1edb874abdb1a9ff435f7d022a81f4959d7dbbcaf4c8d052",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Ruche-monde",
+      "label": "Noyau planétaire",
+      "id": "nucleus",
+      "source": "assets/story/hive-world-pass9/nucleus.png",
+      "evidence": "src/hive-world-organs-pass9.js",
+      "width": 1290,
+      "height": 1219,
+      "alpha": "Oui",
+      "bytes": 1144756,
+      "sha256": "109199ce041851ceba729b657aef60f641ef2572e01aaf73cdb445501975aa75",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Ruche-monde",
+      "label": "Estomac épuisé",
+      "id": "stomach-depleted",
+      "source": "assets/story/hive-world-pass9/stomach-depleted.png",
+      "evidence": "src/hive-world-organs-pass9.js",
+      "width": 1254,
+      "height": 1254,
+      "alpha": "Oui",
+      "bytes": 435403,
+      "sha256": "2ce1d5e41a911a4b9a8793c701f2432e6f4b6ae7e88fc1517fdbbad3360a8539",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Ruche-monde",
+      "label": "Estomac intact",
+      "id": "stomach-intact",
+      "source": "assets/story/hive-world-pass9/stomach-intact.png",
+      "evidence": "src/hive-world-organs-pass9.js",
+      "width": 1254,
+      "height": 1254,
+      "alpha": "Oui",
+      "bytes": 436666,
+      "sha256": "eba1de7d1a5248e56f8f589fa3d173e5f5455afa61561535222286ca9c316e1c",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Ruche-monde",
+      "label": "Ventricule épuisé",
+      "id": "ventricle-depleted",
+      "source": "assets/story/hive-world-pass9/ventricle-depleted.png",
+      "evidence": "src/hive-world-organs-pass9.js",
+      "width": 1254,
+      "height": 1254,
+      "alpha": "Oui",
+      "bytes": 438194,
+      "sha256": "dc9c06f63bf5fa024f9ee163381c8f63788fd1e9059250da85a785b96962a1dc",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Ruche-monde",
+      "label": "Ventricule intact",
+      "id": "ventricle-intact",
+      "source": "assets/story/hive-world-pass9/ventricle-intact.png",
+      "evidence": "src/hive-world-organs-pass9.js",
+      "width": 1254,
+      "height": 1254,
+      "alpha": "Oui",
+      "bytes": 435691,
+      "sha256": "44013bd010f3c88b4d6d76ec4723f8ac6e347bad1919adbcf7d86f1b07e8259e",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Covenant",
+      "label": "Caisse de fret",
+      "id": "prop-landing-cargo-crate",
+      "source": "assets/openai/sprites/alien-covenant-v026/prop-landing-cargo-crate.png",
+      "evidence": "modules/covenant/dlc/covenant/sprite-art-v011.js",
+      "width": 1586,
+      "height": 992,
+      "alpha": "Oui",
+      "bytes": 2626678,
+      "sha256": "4d6b12f90b497faadd23c4cd035925056be1d99990f8a092d8c02124f0d10ef2",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Covenant",
+      "label": "Radio de terrain",
+      "id": "prop-landing-fieldradio",
+      "source": "assets/openai/sprites/alien-covenant-v026/prop-landing-fieldradio.png",
+      "evidence": "modules/covenant/dlc/covenant/sprite-art-v011.js",
+      "width": 977,
+      "height": 1610,
+      "alpha": "Oui",
+      "bytes": 1632803,
+      "sha256": "c596f12bcc9888ddea90a5179b29a0f00eec199c054974a78be665bd73612e52",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Covenant",
+      "label": "Tronc échoué",
+      "id": "world-planet4-driftwood",
+      "source": "assets/openai/sprites/alien-covenant-v026/world-planet4-driftwood.png",
+      "evidence": "modules/covenant/dlc/covenant/sprite-art-v011.js",
+      "width": 2172,
+      "height": 724,
+      "alpha": "Oui",
+      "bytes": 1734410,
+      "sha256": "6bc90c7d8c31113a8e292a0b0a19b28a74b979552201468a72a6bb3adeeafdd7",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Covenant",
+      "label": "Fougère en couronne",
+      "id": "world-planet4-fern-crown",
+      "source": "assets/openai/sprites/alien-covenant-v026/world-planet4-fern-crown.png",
+      "evidence": "modules/covenant/dlc/covenant/sprite-art-v011.js",
+      "width": 1635,
+      "height": 962,
+      "alpha": "Oui",
+      "bytes": 1952133,
+      "sha256": "8eed404365eecc1919ecc5292f04c27022ea80a86e494c81f12fa828c77e75e1",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Covenant",
+      "label": "Fougère étalée",
+      "id": "world-planet4-fern-spread",
+      "source": "assets/openai/sprites/alien-covenant-v026/world-planet4-fern-spread.png",
+      "evidence": "modules/covenant/dlc/covenant/sprite-art-v011.js",
+      "width": 1774,
+      "height": 887,
+      "alpha": "Oui",
+      "bytes": 1536623,
+      "sha256": "2df0a6e0576990eb0e96d0311d5db7d3d5a466e8ad5f8ddd59fe883a6d44a7b7",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Hors des ombres",
+      "label": "Armoire vitrée",
+      "id": "cabinet",
+      "source": "dlc/alien-hors-des-ombres/art-pass9/cabinet.png",
+      "evidence": "src/oth-v1/oth-art-pass8.js",
+      "width": 1254,
+      "height": 1254,
+      "alpha": "Oui",
+      "bytes": 833699,
+      "sha256": "83df8647bbb8efd2b8831fb1ca825513762aede3ede70ddf1e62a3423920e398",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Hors des ombres",
+      "label": "Chaise",
+      "id": "chair",
+      "source": "dlc/alien-hors-des-ombres/art-pass9/chair.png",
+      "evidence": "src/oth-v1/oth-art-pass8.js",
+      "width": 1254,
+      "height": 1254,
+      "alpha": "Oui",
+      "bytes": 335511,
+      "sha256": "753f6d41e01a545b67e641f1314c15a96a7468210df67081c289b49a8ddc0977",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Hors des ombres",
+      "label": "Caisse",
+      "id": "crate",
+      "source": "dlc/alien-hors-des-ombres/art-pass9/crate.png",
+      "evidence": "src/oth-v1/oth-art-pass8.js",
+      "width": 1373,
+      "height": 1145,
+      "alpha": "Oui",
+      "bytes": 2085373,
+      "sha256": "9f286d7e5a3d2b21889c041d09b3a188064cdfcfdce8dd07fa39b7c48e228173",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Hors des ombres",
+      "label": "Rayonnage",
+      "id": "rack",
+      "source": "dlc/alien-hors-des-ombres/art-pass9/rack.png",
+      "evidence": "src/oth-v1/oth-art-pass8.js",
+      "width": 1254,
+      "height": 1254,
+      "alpha": "Oui",
+      "bytes": 612857,
+      "sha256": "07be81a601dca031708aa259dfdf08b21a97ff9d316457fbd7adc6360bbce87b",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Fleuve de la douleur",
+      "label": "Chemin de câbles",
+      "id": "prop-cable-tray",
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-cable-tray.png",
+      "evidence": "dlc/fleuve-de-la-douleur/visual-v1/sprite-loader.js",
+      "width": 1254,
+      "height": 1254,
+      "alpha": "Oui",
+      "bytes": 584375,
+      "sha256": "1b760daba12fa6bfa9140112277662fa22baa6cbf53078481d0d8408d4f322f7",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Fleuve de la douleur",
+      "label": "Jauge",
+      "id": "prop-gauge",
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-gauge.png",
+      "evidence": "dlc/fleuve-de-la-douleur/visual-v1/sprite-loader.js",
+      "width": 1254,
+      "height": 1254,
+      "alpha": "Oui",
+      "bytes": 1233469,
+      "sha256": "ed6ac3f6983022f8bfbc572e5481714e8e6d7b5c146ae95184d9bdc2f7295640",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Fleuve de la douleur",
+      "label": "Tasse",
+      "id": "prop-mug",
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-mug.png",
+      "evidence": "dlc/fleuve-de-la-douleur/visual-v1/sprite-loader.js",
+      "width": 1254,
+      "height": 1254,
+      "alpha": "Oui",
+      "bytes": 903623,
+      "sha256": "f232d4239d8c24b63e57611b87e8bf1209bed8447082c4d46384816242882be6",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "Fleuve de la douleur",
+      "label": "Grille de ventilation",
+      "id": "prop-vent-cover",
+      "source": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-vent-cover.png",
+      "evidence": "dlc/fleuve-de-la-douleur/visual-v1/sprite-loader.js",
+      "width": 1999,
+      "height": 786,
+      "alpha": "Oui",
+      "bytes": 1686266,
+      "sha256": "e5ede3f1e6576b7b10a5cf14f3b2e47353a3a4615d3daf51e6ca1cd5a68dc29f",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "La Mer des Chagrins",
+      "label": "Sol de décontamination",
+      "id": "decon",
+      "source": "dlc/sea-of-sorrows-visual/sprites/terrain/decon.png",
+      "evidence": "dlc/sea-of-sorrows-visual/src/png-renderer.js",
+      "width": 1254,
+      "height": 1254,
+      "alpha": "Oui",
+      "bytes": 1879162,
+      "sha256": "fc93d2370584e31bb4697f406afcc89306f2fb13209b00df9eac99cfbfc4badb",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "La Mer des Chagrins",
+      "label": "Sol du secteur énergie",
+      "id": "power",
+      "source": "dlc/sea-of-sorrows-visual/sprites/terrain/power.png",
+      "evidence": "dlc/sea-of-sorrows-visual/src/png-renderer.js",
+      "width": 1254,
+      "height": 1254,
+      "alpha": "Oui",
+      "bytes": 1819920,
+      "sha256": "3dc16b64ef975c712ec2b62f74fa97d3ee7f142d3e750bdce854bb5aa3ed6b7f",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "La Mer des Chagrins",
+      "label": "Sol du relais",
+      "id": "relay",
+      "source": "dlc/sea-of-sorrows-visual/sprites/terrain/relay.png",
+      "evidence": "dlc/sea-of-sorrows-visual/src/png-renderer.js",
+      "width": 1254,
+      "height": 1254,
+      "alpha": "Oui",
+      "bytes": 1747252,
+      "sha256": "2a6093e8caf822088468e9380db50874379dc0d79d63d4b8036d3e9423bfedc8",
+      "status": "Raccordé",
+      "cert": "À valider"
+    },
+    {
+      "domain": "La Mer des Chagrins",
+      "label": "Sol de l’atelier",
+      "id": "workshop",
+      "source": "dlc/sea-of-sorrows-visual/sprites/terrain/workshop.png",
+      "evidence": "dlc/sea-of-sorrows-visual/src/png-renderer.js",
+      "width": 1254,
+      "height": 1254,
+      "alpha": "Oui",
+      "bytes": 3021432,
+      "sha256": "b7aa5555fd15a5d974c94c7a10779b7741e40cc8e9f11e5871b1ee8fe4686a6f",
+      "status": "Raccordé",
+      "cert": "À valider"
+    }
+  ]
+}

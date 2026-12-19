@@ -1,3 +1,4 @@
+import { NEW_MUSIC_SLOTS_PASS12 } from './music-score-pass12.js';
 import { AUDIO_CUE_IDS_V188 } from './audio-cues-v188.js';
 export const AUDIO_FORMATS_V77 = Object.freeze([
   { extension: 'mp3', mime: 'audio/mpeg' }, { extension: 'wav', mime: 'audio/wav' },
@@ -10,15 +11,22 @@ export const AUDIO_MIME_V77 = Object.freeze(Object.fromEntries(AUDIO_FORMATS_V77
 export const AUDIO_SLOTS_V77 = Object.freeze({
   // V188 (bible §56, P0-2/P0-3): 40 priority cues and four in-mission music moods.
   sfx: Object.freeze(['shot', 'tracker', 'hit', 'ui', 'alarm', 'checkpoint', 'locked', 'kill', 'pickup', 'victory', ...AUDIO_CUE_IDS_V188]),
-  music: Object.freeze(['menu', 'hub', 'mission', 'travel', 'briefing', 'archives', 'alert', 'boss', 'ending', 'calm'])
+  music: Object.freeze(['menu', 'hub', 'mission', 'travel', 'briefing', 'archives', 'alert', 'boss', 'ending', 'calm', ...NEW_MUSIC_SLOTS_PASS12])
 });
 // New view scenes fall back to the legacy music they used before V184.
 // V188 moods fall back to existing music until the owner's tracks exist (§53.2).
 export const AUDIO_MUSIC_FALLBACK_V184 = Object.freeze({ travel: 'menu', briefing: 'menu', archives: 'menu',
   alert: 'mission', boss: 'mission', ending: 'menu', calm: 'hub' });
 // Leaving a playable world must invalidate its pending music and delayed effects.
-export const resolveViewAudioSceneV77 = view => ['play', 'bioforge'].includes(view) ? 'mission' : view === 'hub' ? 'hub'
-  : view === 'galaxy' ? 'travel' : view === 'operations' ? 'briefing' : view === 'archives' ? 'archives' : 'menu';
+export function resolveViewAudioSceneV77(view, ship = null) {
+  if (view === 'hub') {
+    if (ship?.activeCrisis?.id && !ship.activeCrisis.resolved) return 'alert';
+    return ship?.roomId === 'briefing' ? 'briefing' : 'hub';
+  }
+  if (view === 'play' || view === 'bioforge') return 'mission';
+  if (view === 'command' || view === 'operations') return 'briefing';
+  return view === 'galaxy' ? 'travel' : view === 'archives' ? 'archives' : 'menu';
+}
 export const emptyAudioManifestV77 = () => ({ schema: 1, tracks: Object.fromEntries(Object.entries(AUDIO_SLOTS_V77)
   .map(([kind, ids]) => [kind, Object.fromEntries(ids.map(id => [id, { sources: [], fallback: kind === 'sfx' ? 'synth' : 'silence' }]))])) });
 

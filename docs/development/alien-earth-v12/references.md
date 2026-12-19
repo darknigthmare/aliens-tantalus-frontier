@@ -1,5 +1,159 @@
 # Références visuelles — Alien: Earth V12
 
+## PASS22 — Marche après une réponse
+
+La [fiche de contrôle](PASS22_20261214.json) donne les empreintes SHA-256 des quatre planches déjà présentes dans la révision `780e8df9415522a14d7917710eb7aa5dcf9be6f0`. Les personnages reprennent leur tenue de dialogue et les deux profils des planches de relais. Le jeu réutilise les découpes existantes et conserve les pixels des PNG.
+
+| Salle | Personnage | Planche du jeu |
+| --- | --- | --- |
+| R01 | Dame Sylvia | [sylvia-relay](../../../modules/alien-earth/v12/assets/raster-v12/sylvia-relay.png) |
+| R04 | Arthur Sylvia | [arthur-relay](../../../modules/alien-earth/v12/assets/raster-v12/arthur-relay.png) |
+| R21 | Curly | [curly-neverland-relay](../../../modules/alien-earth/v12/assets/raster-v12/curly-neverland-relay.png) |
+| R31 | Boy Kavalier | [boy-relay](../../../modules/alien-earth/v12/assets/raster-v12/boy-relay.png) |
+
+Les trajets et pauses sont des choix de mise en scène pour rendre lisible la fin des échanges. La correspondance des fichiers avec ceux du dépôt est vérifiable. Une comparaison visuelle plan par plan avec la série reste à effectuer.
+
+## PASS21 — Campagne et intervention à distance
+
+Les vingt planches de marche proviennent du dépôt à la révision `25b81eaf4da00b0fff03393de9a89b6f087933e2`. La sélection des images repose sur la tenue et la distance parcourue. Le moteur applique le voile de transmission à Yutani à l’affichage. Les fichiers et le registre de génération de PASS20 sont intacts.
+
+| Salle | Personnage | Présence | Borne | Objectif local | Planches réutilisées |
+| --- | --- | --- | --- | --- | --- |
+| C01 · R02 · Galerie des hybrides | Kirsh | Guide | AR-02 | AE-02 · Rétablir l’accès au jardin | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/kirsh-relay.png) |
+| C02 · R06 · Brèche du Maginot | Siberian | Guide | AR-06 | AE-06 · Identifier un accès praticable | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/siberian-relay.png) |
+| C03 · R09 · Couloir des appartements | Curly | Guide | AR-09 | AE-09 · Suivre la trace des secours | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/curly-relay.png) |
+| C03 · R10 · Appartement traversant | Nibs | Guide | AR-10 | AE-10 · Ouvrir la liaison de service | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/nibs-relay.png) |
+| C03 · R11 · Quai de chargement · conteneur | Smee | Guide | AR-11 | AE-11 · Libérer Joe | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/smee-relay.png) |
+| C03 · R12 · Quai · zone de récupération | Slightly | Guide | AR-12 | AE-12 · Sécuriser le point d’embarquement | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/slightly-relay.png) |
+| C05 · R17 · Chambre cryogénique étendue | Clem | Guide | AR-17 | AE-17 · Réveiller les systèmes de secours | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/clem-relay.png) |
+| C05 · R18 · Le Zoo · échantillons du Maginot | Teng | Guide | AR-18 | AE-18 · Récupérer le manifeste de cargaison | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/teng-relay.png) |
+| C05 · R19 · Coursive d’ingénierie du Maginot | Petrovich | Guide | AR-19 | AE-19 · Dériver les commandes de secours | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/petrovich-relay.png) |
+| C05 · R20 · Chambre d’impact | Morrow | Joueur | AR-20 | AE-20 · Verrouiller la chambre d’impact | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/morrow-relay.png) |
+| C08 · R31 · Résidence de Kavalier | Yutani | Transmission à distance | AR-31 | AE-31 · Faire tomber les derniers verrous | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/yutani-relay.png) |
+| C02 · R35 · Poste de triage | Rashidi | Guide | AR-35 | AE-35 · Dégager Leïla | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/rashidi-relay.png) |
+| C01 · R57 · Dortoir des hybrides | Tootles | Guide | AR-57 | AE-57 · Lire le registre des lits | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/tootles-relay.png) |
+| C05 · R59 · Passerelle du Maginot | Rahim | Guide | AR-59 | AE-59 · Vérifier le journal de navigation | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/rahim-relay.png) |
+| C05 · R60 · Réfectoire du Maginot | Chibuzo | Guide | AR-60 | AE-60 · Examiner la table du bord | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/chibuzo-relay.png) |
+| C05 · R61 · Interface MU/TH/UR | Sullivan | Guide | AR-61 | AE-61 · Consulter la liaison du bord | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/sullivan-relay.png) |
+| C05 · R63 · Medbay One | Dr. Zaveri | Guide | AR-63 | AE-63 · Vérifier la quarantaine médicale | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/zaveri-relay.png) |
+| C05 · R64 · Salle des machines · Engineering Room | Shmuel | Guide | AR-64 | AE-64 · Tracer le transfert des fonctions | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/shmuel-relay.png) |
+| C05 · R65 · Chambre de confinement du Maginot | Malachite | Guide | AR-65 | AE-65 · Inspecter les chaînes de confinement | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/malachite-relay.png) |
+| C01 · R68 · Salle d’entretien (« Talking Room ») | Atom Eins | Guide | AR-68 | AE-68 · Consigner l’entretien | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/atom-relay.png) |
+
+Le [relevé PASS21](PASS21_20261214.json) relie les empreintes aux prises en situation. Les affectations relèvent de l’adaptation jouable. La fidélité 1:1 reste à vérifier.
+
+## PASS20 — Marche des relais
+
+ImageGen a adapté chaque silhouette du dépôt à la révision `6c18a54a4be4e7b45da5ffc3885c7b2ee399666d`. Les 25 PNG conservent leurs octets de génération. Les rectangles de lecture et les pivots de sol sont exprimés en pixels source. La première rangée comporte quatre pas vers la gauche, la seconde quatre vers la droite. Les deux planches de Wendy viennent de PASS17.
+
+| Personnage | Salle | Archive | Source du jeu | Marche |
+| --- | --- | --- | --- | --- |
+| Joe Hermit | R11 | AR-11 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/joe-mcsx-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/joe-relay.png) |
+| Wendy | R37 | AR-37 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/wendy-idle.png) | [Gauche](../../../modules/alien-earth/v12/assets/raster-v12/wendy-walk-left.png) · [Droite](../../../modules/alien-earth/v12/assets/raster-v12/wendy-walk-right.png) |
+| Dame Sylvia | R01 | AR-01 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/sylvia-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/sylvia-relay.png) |
+| Arthur Sylvia | R04 | AR-04 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/arthur-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/arthur-relay.png) |
+| Curly · Neverland | R21 | AR-21 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/curly-neverland-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/curly-neverland-relay.png) |
+| Boy Kavalier | R29 | AR-29 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/boy-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/boy-relay.png) |
+| Kirsh | R02 | AR-02 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/kirsh-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/kirsh-relay.png) |
+| Siberian | R06 | AR-06 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/siberian-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/siberian-relay.png) |
+| Curly · Secours | R09 | AR-09 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/curly-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/curly-relay.png) |
+| Nibs | R10 | AR-10 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/nibs-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/nibs-relay.png) |
+| Smee | R11 | AR-11 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/smee-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/smee-relay.png) |
+| Slightly | R12 | AR-12 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/slightly-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/slightly-relay.png) |
+| Clem | R17 | AR-17 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/clem-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/clem-relay.png) |
+| Teng | R18 | AR-18 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/teng-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/teng-relay.png) |
+| Petrovich | R19 | AR-19 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/petrovich-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/petrovich-relay.png) |
+| Morrow | R20 | AR-20 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/morrow-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/morrow-relay.png) |
+| Yutani | R31 | AR-31 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/yutani-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/yutani-relay.png) |
+| Rashidi | R35 | AR-35 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/rashidi-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/rashidi-relay.png) |
+| Tootles | R57 | AR-57 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/tootles-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/tootles-relay.png) |
+| Rahim | R59 | AR-59 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/rahim-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/rahim-relay.png) |
+| Chibuzo | R60 | AR-60 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/chibuzo-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/chibuzo-relay.png) |
+| Sullivan | R61 | AR-61 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/sullivan-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/sullivan-relay.png) |
+| Dr. Zaveri | R63 | AR-63 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/zaveri-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/zaveri-relay.png) |
+| Shmuel | R64 | AR-64 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/shmuel-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/shmuel-relay.png) |
+| Malachite | R65 | AR-65 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/malachite-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/malachite-relay.png) |
+| Atom Eins | R68 | AR-68 | [Tenue](../../../modules/alien-earth/v12/assets/raster-v12/atom-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/atom-relay.png) |
+
+Les requêtes complètes figurent dans le [registre de génération](generation-ledger.json). Les empreintes des sources, planches et captures figurent dans le [relevé PASS20](PASS20_20261214.json). La fidélité 1:1 reste à contrôler.
+
+## PASS19 — Gestes des portraits de borne
+
+Chaque planche est une adaptation ImageGen de la tenue déjà fournie dans la révision `f2938f2ec61bc28d3ebfdc778c9f9daf1301f228`. Les deux orientations sont dessinées dans le même PNG. Le jeu lit les rectangles source et positionne les pieds sur une ligne commune. Les fichiers originaux conservent leurs octets RGBA. La main visible, les asymétries du costume, les inscriptions et les traits vus de profil restent des interprétations. La source de Sullivan conserve sa portée provisoire.
+
+| Salle | Archive | Modèle du jeu | Planche originale |
+| --- | --- | --- | --- |
+| R02 | AR-02 | [Kirsh](../../../modules/alien-earth/v12/assets/raster-v12/kirsh-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/kirsh-signal.png) |
+| R06 | AR-06 | [Siberian](../../../modules/alien-earth/v12/assets/raster-v12/siberian-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/siberian-signal.png) |
+| R09 | AR-09 | [Curly](../../../modules/alien-earth/v12/assets/raster-v12/curly-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/curly-signal.png) |
+| R10 | AR-10 | [Nibs](../../../modules/alien-earth/v12/assets/raster-v12/nibs-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/nibs-signal.png) |
+| R11 | AR-11 | [Smee](../../../modules/alien-earth/v12/assets/raster-v12/smee-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/smee-signal.png) |
+| R12 | AR-12 | [Slightly](../../../modules/alien-earth/v12/assets/raster-v12/slightly-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/slightly-signal.png) |
+| R17 | AR-17 | [Clem](../../../modules/alien-earth/v12/assets/raster-v12/clem-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/clem-signal.png) |
+| R18 | AR-18 | [Teng](../../../modules/alien-earth/v12/assets/raster-v12/teng-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/teng-signal.png) |
+| R19 | AR-19 | [Petrovich](../../../modules/alien-earth/v12/assets/raster-v12/petrovich-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/petrovich-signal.png) |
+| R20 | AR-20 | [Morrow](../../../modules/alien-earth/v12/assets/raster-v12/morrow-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/morrow-signal.png) |
+| R31 | AR-31 | [Yutani](../../../modules/alien-earth/v12/assets/raster-v12/yutani-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/yutani-signal.png) |
+| R35 | AR-35 | [Rashidi](../../../modules/alien-earth/v12/assets/raster-v12/rashidi-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/rashidi-signal.png) |
+| R57 | AR-57 | [Tootles](../../../modules/alien-earth/v12/assets/raster-v12/tootles-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/tootles-signal.png) |
+| R59 | AR-59 | [Rahim](../../../modules/alien-earth/v12/assets/raster-v12/rahim-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/rahim-signal.png) |
+| R60 | AR-60 | [Chibuzo](../../../modules/alien-earth/v12/assets/raster-v12/chibuzo-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/chibuzo-signal.png) |
+| R61 | AR-61 | [Sullivan](../../../modules/alien-earth/v12/assets/raster-v12/sullivan-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/sullivan-signal.png) |
+| R63 | AR-63 | [Dr. Zaveri](../../../modules/alien-earth/v12/assets/raster-v12/zaveri-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/zaveri-signal.png) |
+| R64 | AR-64 | [Shmuel](../../../modules/alien-earth/v12/assets/raster-v12/shmuel-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/shmuel-signal.png) |
+| R65 | AR-65 | [Malachite](../../../modules/alien-earth/v12/assets/raster-v12/malachite-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/malachite-signal.png) |
+| R68 | AR-68 | [Atom Eins](../../../modules/alien-earth/v12/assets/raster-v12/atom-idle.png) | [Deux profils](../../../modules/alien-earth/v12/assets/raster-v12/atom-signal.png) |
+
+Le [registre de génération](generation-ledger.json) contient les requêtes exactes. Le [relevé PASS19](PASS19_20261214.json) associe les sources à leurs empreintes et aux prises en jeu.
+
+## PASS18 — Marche basse et gestes des quatre interlocuteurs
+
+Les dessins de départ proviennent de la révision `9f72a6bfc655f2bec3d70d606c4a020e79d8817f`. Chaque paire de planches reprend une silhouette distincte. Les profils gauche et droit sont des adaptations séparées d’ImageGen. Chaque PNG conserve les octets d’origine. La sélection des cadres, de la ligne du sol et des pivots intervient pendant le rendu.
+
+| Tenue et pose source | Scène | Profil gauche | Profil droit |
+| --- | --- | --- | --- |
+| [Wendy](../../../modules/alien-earth/v12/assets/raster-v12/wendy-idle.png) | Pas accroupi en C03, dont R51 | [4 poses](../../../modules/alien-earth/v12/assets/raster-v12/wendy-crouch-left.png) | [4 poses](../../../modules/alien-earth/v12/assets/raster-v12/wendy-crouch-right.png) |
+| [Dame Sylvia](../../../modules/alien-earth/v12/assets/raster-v12/sylvia-idle.png) | Accueil en R01 · AE-01 | [4 poses](../../../modules/alien-earth/v12/assets/raster-v12/sylvia-gesture-left.png) | [4 poses](../../../modules/alien-earth/v12/assets/raster-v12/sylvia-gesture-right.png) |
+| [Arthur](../../../modules/alien-earth/v12/assets/raster-v12/arthur-idle.png) | Lunettes en R04 · AE-04 | [4 poses](../../../modules/alien-earth/v12/assets/raster-v12/arthur-gesture-left.png) | [4 poses](../../../modules/alien-earth/v12/assets/raster-v12/arthur-gesture-right.png) |
+| [Curly](../../../modules/alien-earth/v12/assets/raster-v12/curly-neverland-idle.png) | Salut en R21 · AE-21 | [4 poses](../../../modules/alien-earth/v12/assets/raster-v12/curly-neverland-gesture-left.png) | [4 poses](../../../modules/alien-earth/v12/assets/raster-v12/curly-neverland-gesture-right.png) |
+| [Boy Kavalier](../../../modules/alien-earth/v12/assets/raster-v12/boy-idle.png) | Explication en R31 · AE-31 | [4 poses](../../../modules/alien-earth/v12/assets/raster-v12/boy-gesture-left.png) | [4 poses](../../../modules/alien-earth/v12/assets/raster-v12/boy-gesture-right.png) |
+
+Les deux profils de Wendy comportent des poses d’appui proches l’une de l’autre. Les gestes peuvent changer de main entre deux poses, notamment pour Sylvia, Arthur et Curly. Le visage, les mains, les chaussures et les accessoires varient aussi selon la direction. Le jeu reprend la tenue marine de Curly pour sa seule conversation de Neverland. La silhouette de sauvetage reste distincte. Les repères et empreintes sont dans le [manifeste](manifest.json), les consignes exactes dans le [journal de génération](generation-ledger.json).
+
+## PASS17 — Wendy en tenue de sauvetage
+
+Les quatre planches de marche et de course proviennent de la [pose fixe du dépôt](../../../modules/alien-earth/v12/assets/raster-v12/wendy-idle.png) à la révision `4a171aa42d14544370e9baa804eaf24bf2f4c680`. Chaque planche conserve les octets de sortie d’ImageGen. Le rendu sélectionne quatre cadres dans une image transparente de 1 024 × 1 536 pixels. Aucune symétrie ne sert à fabriquer le profil opposé.
+
+Le dessin de départ fixe le vêtement, la coiffure et la peluche. Les mouvements du tissu, les appuis, la position de la peluche et les profils du visage varient selon la pose. Les étapes du mouvement et la cadence sont adaptées au jeu. Le [journal](generation-ledger.json) conserve les consignes et le [manifeste](manifest.json) les empreintes et les repères des seize cadres.
+
+## PASS15 — atlas terrestre et véhicules civils
+
+Les profils de la vedette et de l’ambulance sont des adaptations ImageGen des panoramas R28 et R35 du dépôt `01a642cd8296fdb555ad423077921cc8fed1d742`. La référence de la vedette ne montre pas la coque entière. La partie basse et certains détails du profil de l’ambulance restent interprétés.
+
+Les deux textures terrestres sont des créations originales pour l’interface des dossiers. Les littoraux, zones éclairées et nuages sont approximatifs. La position de l’île n’est pas établie. Le [journal de génération](generation-ledger.json) conserve les quatre consignes et le [manifeste](manifest.json) fournit les empreintes des originaux. Les quatre PNG conservent les octets produits, sans retouche.
+
+## PASS14 — 40 poses et 18 planches consultables
+
+Les références sont les originaux de `94cb829c938c4e5ef81c62ca14fa2d7f96999aae`. Les deux silhouettes du Maginot et de Neverland, la Tique adulte, les deux Mouches fixes et les deux planches de marche du Facehugger ont guidé les dix nouvelles planches ImageGen. Les premiers essais gauches du Maginot et de Neverland présentaient le dôme dans le sens inverse du déplacement. Les nouvelles versions retenues replacent la grille claire vers la gauche.
+
+Le [registre de production](generation-ledger.json) conserve les consignes des planches retenues. Le [manifeste](manifest.json) fournit les références, les empreintes SHA-256 et les points d’ancrage du corps. Les PNG sont utilisés sans retouche. Des contours translucides peuvent subsister. Les teintes de l’abdomen gonflé, les appuis et la posture du bond sont des interprétations du jeu. Les transitions et la conformité image par image restent à instruire.
+
+## PASS13 — huit planches de mouvement
+
+Le point de départ de cette passe est le dépôt au commit `7ccd51b0d2272a255bdb2c9e5514a17f5617aff7`. Les deux poses au repos du Facehugger, les deux profils de la Mouche, les deux états de l’Orchidée et les deux hôtes de l’Œil viennent de ses PNG. Chaque planche a été produite à partir des références correspondantes avec ImageGen.
+
+Les huit planches retenues gardent leurs octets d’origine. Le [manifeste](manifest.json) conserve chaque empreinte, les boîtes alpha et les quatre rectangles de lecture. Le [registre](generation-ledger.json) reproduit les consignes de génération. De légers halos peuvent rester visibles, notamment sur les pattes. Les sources ne permettent pas de mesurer les cycles filmés.
+
+## PASS12 — dessins de référence du projet
+
+Les huit images du 13 décembre 2026 utilisent le matériel du dépôt au commit `dc1c5bd65e9596fdfc84a2844027613a00bb96b9`. Les empreintes figurent dans [le manifeste](manifest.json) et les instructions de génération dans [le registre](generation-ledger.json).
+
+Le point de départ de Sullivan est le tracé natif de `drawHuman` sans arme, orienté à droite, sur un canevas de 620 × 480. Le portrait de Teng fournit un repère de rendu. Le visage de Sullivan et la construction du vêtement restent une interprétation. La mention MGT et la palette viennent du dessin de jeu.
+
+Les deux individus et les deux hôtes reprennent le tracé de `drawCreature` à l’instant 0,32 du rendu. Le modèle de Neverland est plus clair et ramassé. Le mouton est orienté à droite et la silhouette en tenue bleue regarde à gauche. L’étude de l’hôte mobile conserve l’abstraction du visage à œil unique propre au jeu.
+
+Les profils gauches de la Mouche et du Facehugger s’appuient sur les PNG de la passe 8. L’étape intermédiaire de l’Orchidée reprend les deux états précédents. Les huit originaux sont conservés sans retouche. Les bords translucides peuvent produire un léger halo. Les tests de sélection protègent les vues et poses incompatibles.
+
 Les photographies et concepts servent de références et ne sont pas redistribués. Les PNG générés sont distincts des images sources. Le manifeste conserve la page primaire, un nom descriptif et l’empreinte des octets de la référence consultée. Les adresses techniques CDN à identifiants opaques restent hors de ce suivi public.
 
 ## Sources utilisées
@@ -110,3 +264,31 @@ Le plan ne documente que le haut de tenue assis. Pose debout et bas de tenue son
 La photographie Patrick Brown/FX de l’épisode 4 publiée dans [l’entretien de Suttirat Anne Larlarb pour The Credits](https://www.motionpictures.org/2025/09/costume-designer-suttirat-anne-larlarb-on-dressing-scorching-corporate-controlled-future-in-alien-earth/) donne un ordre gauche→droite de cinq noms, terminé par Curly. La personne à droite porte tee-shirt marine, ceinture noire et pantalon bleu. Source JPEG téléchargée intacte : SHA-256 `5076354ccd3a872108ce419321773b9e1598c1db0bd82e9c7f4e37778b9bf7da`, 113626 octets. La photographie reste hors dépôt.
 
 Cette tenue d’E04 est adaptée pour l’acteur Curly déjà écrit en R21/C06. Elle ne prouve pas une scène exacte E06. Pose debout, jambes, chaussures et sens opposés restent adaptés ; l’ancien PNG de sauvetage reste distinct. Sullivan reste non attribuée et aucun nouveau PNG n’est inventé pour elle. Le payload original du refus `xenomorph-maginot` n’est pas retrouvé ; aucune fausse répétition identique ni autre requête de remplacement.
+
+
+## PASS8 du 10 décembre — créatures Wētā individuellement attribuées
+
+La [galerie du fabricant Wētā Workshop](https://www.wetaworkshop.com/projects/alien-earth) a été consultée directement. Les photos et concepts sources restent hors du dépôt. Chaque image de référence possède une empreinte distincte dans le manifeste.
+
+| Original | Référence primaire consultée | SHA-256 de la référence | Limite |
+| --- | --- | --- | --- |
+| Facehugger au repos | [Prop photographié en atelier, `_40I1085_040723`](https://www.wetaworkshop.com/web/image/132631-d1daaa38/_40I1085_040723.jpg) | `31eef0d2acd387335e6e2264f763c4173607680b68831efb79f98ecdeab69a19` | Silhouette et matière de prop, pose et échelle de jeu adaptées ; côté opposé non produit. |
+| Mouche adulte | [Deux variantes du concept adulte ; individu de droite seulement](https://www.wetaworkshop.com/web/image/132203-68bf7de5/3%20-%20MR%20O%20FX%20SELECTS_2.jpg) | `6fddb16339112cd4c2fef46e403d6e0067fddbf51946ae34cd2e901857e94bb1` | Variante neutre, pas la variante gonflée de gauche. Le concept `678_MO_FLY_01_A_VF` représente un cocon/organisme partiel et n’est pas attribué comme vue adulte. |
+| Orchidée fermée | [Prop suspendu derrière le verre](https://www.wetaworkshop.com/web/image/132321-f7f6586e/1---MR-O-FX-SELECTS.jpg) | `7f724e29cccbfa94e18612fba0ab3dd447fb5faf0a977cccf38914e53eb20fa3` | Verre et environnement exclus ; suspension de jeu adaptée. |
+| Orchidée ouverte | [Concept tonal `603_MO_Orchid_TonalPass_A_02`](https://www.wetaworkshop.com/web/image/132322-142da116/603_MO_Orchid_TonalPass_A_02_VF%2CWW.jpg) | `df6993852ae56207f15cc60c3eef41c62dce9cc1838643df09dbcda1eb6a8cc7` | Corolle/filaments/leurre documentés par concept, personne exclue ; pas une mesure du modèle final à l’écran. |
+
+Les vues de T. Ocellus libre ont été examinées mais ne remplacent aucun hôte : `eye_caged` représente le mouton, `eye_host` l’humain infecté. Sullivan reste sans attribution primaire individuelle suffisamment démontrée. Une source de production, la transparence réelle et le raccord natif ne valent pas certification de silhouette, métrique ou animation 1:1. Les quatre nouveaux dessins conservent leurs octets bruts, sans miroir ni retouche Python.
+
+Les textes exacts des invocations ImageGen ne sont pas conservés dans le relevé courant. Le journal renseigne cette limite et donne des résumés explicitement distincts de prompts exacts ; aucune reconstitution n’est présentée comme une archive d’appel.
+
+## PASS10 du 12 décembre 2026 — R01 à R08
+
+Le [plan de jeu V11](../../../modules/alien-earth/v12/src/alien-earth-data.js) porte les identifiants, les thèmes, les largeurs, les accès et les objets de chaque salle. Son empreinte SHA-256 est `c2cfcdea2ed4ca311627bbc43fd072c24a4a3f37692ca98b802cddf36543f432`. La [bible](BIBLE.md) relie les originaux aux lieux correspondants.
+
+Le lit de transfert, la galerie sur la jungle, le portique, les archives, le carrefour, la brèche, l’atrium et la gaine sont des compositions d’ambiance originales. Les huit commandes du [journal](generation-ledger.json) partent du texte et du plan du jeu. Les couleurs, les éclairages et les éléments éloignés relèvent de l’adaptation. Les dimensions du décor de tournage et une correspondance image par image avec la série ne sont pas établies.
+
+## PASS11 du 12 décembre 2026 — R09 à R70
+
+Le [plan de jeu](../../../modules/alien-earth/v12/src/alien-earth-data.js) conserve la même empreinte que pour PASS10. Les repères et les dimensions de chaque salle guident les compositions. Les huit [galeries techniques](../../../modules/alien-earth/v12/src/alien-earth-ducts-art-v7.js) conservent le couloir et le mouvement des pièces actives.
+
+Les 62 créations de cette passe proviennent de descriptions textuelles originales. Le [journal de génération](generation-ledger.json) en conserve les formulations exactes. Le [manifeste](manifest.json) donne la somme SHA-256, le point de raccord et l’emplacement de chaque fichier. Les éclairages, les finitions et les éléments éloignés sont des choix artistiques. La comparaison métrique avec les lieux de tournage reste ouverte.

@@ -1,7 +1,7 @@
 """Native audio QA: real controls, original banks and read-only runtime observations.
 
-Root alone runs Chromium. The single controlled missing-manifest scenario uses
-an HTTP404 route; no game/audio method, actor, clock, storage or visibility field
+Root alone runs Chromium. The controlled missing-manifest and missing-arrangement
+scenarios use HTTP404 routes; no game/audio method, actor, clock, storage or visibility field
 is replaced. Native browser tab/window controls request an actual hidden state.
 """
 import argparse
@@ -26,10 +26,10 @@ if output == repo or repo in output.parents:
 output.mkdir(parents=True, exist_ok=True)
 report = {'status': 'running', 'checks': [], 'captures': [], 'pageErrors': [], 'requestFailures': [], 'httpErrors': [],
           'controlledHttpResponses': [], 'audioResponses': [],
-          'method': 'Native title/navigation, Save file input, keyboard sliders, held fire, real reload, native tab/window switching. Read-only audio observations. One disclosed HTTP404 manifest scenario.',
+          'method': 'Native title/navigation, Save file input, keyboard sliders, held fire, real reload, native tab/window switching. Read-only audio observations. Separate browser transfers for the 25 extra scores outside this mission. HTTP404 for one absent manifest and five missing long arrangements in separate contexts.',
           'limitations': ['Automated Chromium, not human listening or physical speaker/headphone validation.',
-                         'Every published effect buffer and the advancing original music loops prove decode/playback, not canonical franchise sound or recorded audible output.',
-                         'No new audio asset, voice recording or artwork is introduced.',
+                         'Every published effect buffer and the advancing original music tracks prove decode/playback, not canonical franchise sound or recorded audible output.',
+                         'The primary profile plays M-01 through M-06. qa-music-pass12.py separately tests native playback of M-06 through M-31.',
                          'Background playback may continue or pause under browser policy; only an actually observed hidden state is counted as hidden-tab coverage.']}
 
 
@@ -72,9 +72,9 @@ OBSERVE = '''()=>{const a=globalThis.__ATF_AUDIO_V77__;return a?{
  pending:a.musicPendingGeneration,status:a.musicStatus,volumes:{...a.volumes},
  effects:[...a.effectBuffers].map(([id,b])=>({id,duration:b.duration,channels:b.numberOfChannels,length:b.length})),
  voices:a.effectVoices.size,timers:a.timers.size,hidden:document.hidden,visibility:document.visibilityState,
- music:[...a.musicVoices].map(v=>({scene:v.scene,stopping:v.stopping,paused:v.audio.paused,
+ music:[...a.musicVoices].map(v=>({scene:v.scene,stopping:v.stopping,paused:v.audio.paused,loop:v.audio.loop,
  time:v.audio.currentTime,duration:v.audio.duration,volume:v.audio.volume,readyState:v.audio.readyState})),
- codecs:['audio/wav','audio/ogg'].map(mime=>({mime,support:a.probe?.canPlayType?.(mime)||''})),
+ codecs:['audio/wav','audio/ogg','audio/webm'].map(mime=>({mime,support:a.probe?.canPlayType?.(mime)||''})),
  running:!!globalThis.__ATF_GAME__?.running,mission:globalThis.__ATF_GAME__?.mission?.state,
  shots:globalThis.__ATF_GAME__?.player?.shots||0}:null}'''
 
@@ -91,14 +91,22 @@ def watch(page, scenario):
         path = urlparse(response.url).path
         if response.status >= 400:
             row = {'scenario': scenario, 'url': response.url, 'status': response.status}
-            if scenario == 'missing-manifest-404' and path == '/assets/audio/manifest.json' and response.status == 404:
+            missing_manifest = scenario == 'missing-manifest-404' and path == '/assets/audio/manifest.json'
+            missing_long = scenario == 'missing-arrangements' and path in {
+                '/assets/audio/music/' + scene + '.webm' for scene in arrangements}
+            if response.status == 404 and (missing_manifest or missing_long):
                 report['controlledHttpResponses'].append(row)
             else:
                 report['httpErrors'].append(row)
-        if scenario == 'native-banks' and path.startswith('/assets/audio/') and path.endswith(('.wav', '.ogg')) and response.ok:
+        # Count each published bank in the scenario in which it is actually used.
+        # The long mission score is heard on the primary page. The missing alert uses the short mission loop.
+        old_bank = scenario == 'missing-arrangements' and path in {
+            '/assets/audio/music/menu.ogg', '/assets/audio/music/hub.ogg', '/assets/audio/music/mission.ogg'}
+        crisis_bank = scenario == 'crisis' and path == '/assets/audio/music/alert.webm'
+        if (scenario == 'native-banks' or old_bank or crisis_bank) and path.startswith('/assets/audio/') and path.endswith(('.wav', '.ogg', '.webm')) and response.ok:
             try:
                 raw = response.body()
-                report['audioResponses'].append({'path': path, 'url': response.url, 'status': response.status,
+                report['audioResponses'].append({'scenario': scenario, 'path': path, 'url': response.url, 'status': response.status,
                     'mime': response.headers.get('content-type', '').split(';')[0].lower(),
                     'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()})
             except Exception as error:
@@ -136,14 +144,16 @@ def open_title_settings(page):
     page.locator('.view[data-panel="settings"].active').wait_for(state='visible', timeout=remaining_ui_budget(deadline))
 
 
-def playing(page, scene):
+def playing(page, scene, *, short=False):
     page.wait_for_function('''scene=>{const a=__ATF_AUDIO_V77__;return a.scene===scene&&a.musicStatus==='playing'
       &&[...a.musicVoices].some(v=>v.scene===scene&&!v.stopping&&!v.audio.paused
         &&Number.isFinite(v.audio.duration)&&v.audio.currentTime>.12&&v.audio.volume>0)}''', arg=scene, timeout=45000)
     state = observed(page)
     live = [v for v in state['music'] if v['scene'] == scene and not v['stopping']]
-    check('Actual ' + scene + ' music decodes and advances after native gestures',
-          len(live) == 1 and abs(live[0]['duration'] - 24) < .05 and live[0]['volume'] > 0)
+    duration = 24 if short else 180 if scene == 'mission' else arrangements[scene]
+    check('Actual ' + scene + ' music decodes and advances after native gestures (' + str(duration) + ' s)',
+          len(live) == 1 and abs(live[0]['duration'] - duration) < .05 and live[0]['volume'] > 0
+          and live[0]['loop'] == (short or scene != 'menu'))
     return state
 
 
@@ -171,9 +181,10 @@ def verify_bank_transfer(source, actual):
     expected = {key: source[key] for key in ['mime', 'bytes', 'sha256']}
     observed_transfer = {key: actual.get(key) for key in expected} if actual else None
     accepted_alias = bool(actual and source['mime'] == 'audio/wav' and actual['mime'] == 'audio/x-wav')
+    webm_alias = bool(actual and source['mime'] == 'audio/webm' and actual['mime'] == 'video/webm')
     return {'path': source['path'], 'expected': expected, 'actual': observed_transfer,
-            'acceptedMimeAlias': 'audio/x-wav -> audio/wav' if accepted_alias else None,
-            'mimeAccepted': bool(actual and (actual['mime'] == source['mime'] or accepted_alias)),
+            'acceptedMimeAlias': 'audio/x-wav -> audio/wav' if accepted_alias else 'video/webm -> audio/webm' if webm_alias else None,
+            'mimeAccepted': bool(actual and (actual['mime'] == source['mime'] or accepted_alias or webm_alias)),
             'bytesAndSha256Exact': bool(actual and all(actual[key] == source[key] for key in ['bytes', 'sha256']))}
 
 
@@ -227,6 +238,7 @@ def native_hidden_probe(page, context):
         report['limitations'].append('This browser did not expose an actual hidden state after native tab/window actions; hidden-tab audio behavior is not certified by this run.')
 
 
+arrangements = {'menu': 150, 'hub': 180, 'alert': 150, 'travel': 180, 'briefing': 120}
 script = """import{createDefaultSave}from'./src/save.js';const s=createDefaultSave();s.needsPlayerCreationV84=false;
 s.player.name='QA audio V162';s.scene='command';s.strategy.plannedCampaignId='pair-004-frontier';
 s.settings.reducedMotion=true;s.settings.music=.6;s.settings.effects=.7;console.log(JSON.stringify(s));"""
@@ -234,6 +246,23 @@ raw_profile = subprocess.run(['node', '--input-type=module', '-e', script], cwd=
                              capture_output=True, text=True, check=True).stdout.encode()
 (output / 'disclosed-audio-profile-v162.json').write_bytes(raw_profile)
 report['fixtureSha256'] = hashlib.sha256(raw_profile).hexdigest()
+crisis_script = script.replace('console.log(JSON.stringify(s))', """import {createHubCrisis} from './src/world-crisis-core.js';
+s.player.name='QA crise';createHubCrisis(s,{kind:'synthetic',force:true});console.log(JSON.stringify(s))""")
+raw_crisis = subprocess.run(['node', '--input-type=module', '-e', crisis_script], cwd=repo,
+                            capture_output=True, text=True, check=True).stdout.encode()
+(output / 'disclosed-crisis-profile-pass11.json').write_bytes(raw_crisis)
+report['crisisFixtureSha256'] = hashlib.sha256(raw_crisis).hexdigest()
+
+
+def import_crisis(target):
+    open_view(target, 'settings')
+    target.locator('#save-import').set_input_files({'name': 'crisis-profile.json', 'mimeType': 'application/json', 'buffer': raw_crisis})
+    target.wait_for_function('()=>__ATF_V51__.saveSystem.data.player.name==="QA crise"')
+    open_view(target, 'hub')
+    target.wait_for_function('()=>__ATF_HUB__.running&&!!__ATF_V51__.saveSystem.data.hub.activeCrisis?.id')
+
+
+
 source_paths = sorted([*repo.glob('src/**/*.js'), *repo.glob('*.css'), repo / 'sw.js', repo / 'index.html',
                        manifest_path, Path(__file__).resolve()])
 source_start = {str(p.relative_to(repo)): hashlib.sha256(p.read_bytes()).hexdigest() for p in source_paths}
@@ -252,7 +281,7 @@ with sync_playwright() as pw:
             pending_menu.append(route)
         else:
             route.continue_()
-    page.route('**/assets/audio/music/menu.ogg*', delayed_menu)
+    page.route('**/assets/audio/music/menu.webm*', delayed_menu)
     try:
         step('native gesture unlock, real bank loading and mute during a disclosed pending music transfer')
         page.goto(args.base, wait_until='domcontentloaded')
@@ -294,15 +323,23 @@ with sync_playwright() as pw:
             open_view(page, 'hub')
             page.wait_for_function('()=>__ATF_HUB__.running')
         page.locator('#exit-hub').click()
-        playing(page, 'menu')
+        playing(page, 'briefing')
         page.wait_for_function('()=>__ATF_AUDIO_V77__.musicVoices.size===1')
         check('Rapid real navigation retires old loops and leaves one current media element',
-              len(observed(page)['music']) == 1 and observed(page)['music'][0]['scene'] == 'menu')
+              len(observed(page)['music']) == 1 and observed(page)['music'][0]['scene'] == 'briefing')
+        open_view(page, 'galaxy')
+        playing(page, 'travel')
+        capture(page, '05-galaxy-travel.png')
         open_view(page, 'command')
+        playing(page, 'briefing')
+        capture(page, '06-command-briefing.png')
         selected = page.locator('#command-mission-v110')
         if selected.input_value() != 'pair-004-frontier':
             selected.select_option('pair-004-frontier')
         page.locator('#operation-launch').click()
+        # The unchanged default profile hears Velez before an operation exists.
+        reminder = page.locator('dialog.content-scene-v188').filter(has=page.get_by_role('heading', name='Sergent Velez · avant le départ', exact=True))
+        reminder.locator('[data-content-choice-v188="depart"]').click()
         for _ in range(12):
             if page.evaluate('()=>!!__ATF_GAME__?.running&&__ATF_GAME__.mission?.state==="active"'):
                 break
@@ -314,6 +351,12 @@ with sync_playwright() as pw:
         page.wait_for_function('()=>__ATF_GAME__?.running&&__ATF_GAME__.mission?.state==="active"&&!__ATF_GAME__.enemyAtlasLoadingPausedV65', timeout=90000)
         playing(page, 'mission')
         page.wait_for_function('()=>__ATF_AUDIO_V77__.musicVoices.size===1')
+        # The mission becomes active before the insertion hands control back.
+        # On a slow renderer, wait for the landing or its native skip prompt.
+        page.wait_for_function('()=>!__ATF_GAME__.handoverV188?.blocking||__ATF_GAME__.handoverV188.t>.25', timeout=45000)
+        if page.evaluate('()=>!!__ATF_GAME__.handoverV188?.blocking'):
+            page.keyboard.press('Enter')
+        page.wait_for_function('()=>!__ATF_GAME__.handoverV188?.blocking')
         before_fire = observed(page)
         page.locator('#game-canvas').click(position={'x': 420, 'y': 340})
         page.keyboard.down('KeyF')
@@ -331,6 +374,65 @@ with sync_playwright() as pw:
         # A real gesture owns any resume required by the browser's policy.
         page.locator('#game-canvas').click(position={'x': 420, 'y': 340})
         playing(page, 'mission')
+        step('a real saved ship crisis takes priority over the regular hub loop')
+        crisis_ctx = browser.new_context(viewport={'width': 1600, 'height': 1000}, service_workers='block')
+        crisis_page = crisis_ctx.new_page()
+        watch(crisis_page, 'crisis')
+        crisis_page.goto(args.base, wait_until='domcontentloaded')
+        open_title_settings(crisis_page)
+        import_crisis(crisis_page)
+        playing(crisis_page, 'alert')
+        capture(crisis_page, '07-ship-alert.png')
+        crisis_ctx.close()
+
+        step('controlled HTTP404 on all five scores exercises the three original loops')
+        old_ctx = browser.new_context(viewport={'width': 1600, 'height': 1000}, service_workers='block')
+        legacy = old_ctx.new_page()
+        watch(legacy, 'missing-arrangements')
+        for scene in arrangements:
+            legacy.route('**/assets/audio/music/' + scene + '.webm*',
+                         lambda route: route.fulfill(status=404, content_type='audio/webm', body=''))
+        legacy.goto(args.base, wait_until='domcontentloaded')
+        open_title_settings(legacy)
+        playing(legacy, 'menu', short=True)
+        legacy.locator('#save-import').set_input_files({'name': 'audio-profile.json', 'mimeType': 'application/json', 'buffer': raw_profile})
+        legacy.wait_for_function('()=>__ATF_V51__.saveSystem.data.player.name==="QA audio V162"')
+        open_view(legacy, 'hub')
+        legacy.wait_for_function('()=>__ATF_HUB__?.running')
+        playing(legacy, 'hub', short=True)
+        open_view(legacy, 'command')
+        playing(legacy, 'briefing', short=True)
+        open_view(legacy, 'galaxy')
+        playing(legacy, 'travel', short=True)
+        import_crisis(legacy)
+        playing(legacy, 'alert', short=True)
+        check('All five inaccessible scores fall back to the original 24-second tracks',
+              {urlparse(row['url']).path for row in report['controlledHttpResponses']
+               if row['scenario'] == 'missing-arrangements'} == {'/assets/audio/music/' + scene + '.webm' for scene in arrangements})
+        old_ctx.close()
+        page.bring_to_front()
+
+        # These scenes require other campaigns, bosses and mutually exclusive
+        # endings. Verify their exact HTTP transfers here without changing the
+        # game state. The separate PASS12 recipe exercises each decoder.
+        step('separate HTTP checks for scores outside the selected campaigns')
+        extra_scores = [source['path'] for scene, sources in expected_banks['music'].items()
+                        if scene not in arrangements and scene != 'mission' for source in sources]
+        assert len(extra_scores) == 25
+        report['additionalTransferPaths'] = extra_scores
+        for path in extra_scores:
+            page.evaluate('''async path => { const response = await fetch(path);
+              if (!response.ok) throw Error(path);
+              await response.arrayBuffer(); }''', path)
+        # The browser can finish fetch() before Playwright has copied the
+        # last response body into Python. Let the callbacks complete before
+        # taking the snapshot. Missing or duplicate transfers still fail.
+        deadline = time.monotonic() + 10
+        pending_paths = set(expected_paths)
+        while pending_paths and time.monotonic() < deadline:
+            pending_paths.difference_update(row['path'] for row in report['audioResponses'])
+            if pending_paths:
+                page.wait_for_timeout(25)
         received = {}
         for entry in report['audioResponses']:
             received.setdefault(entry['path'], []).append(entry)
@@ -341,10 +443,10 @@ with sync_playwright() as pw:
             report['bankTransferVerification'].append({**row, 'transferCount': len(transfers)})
         report['unexpectedAudioPaths'] = sorted(set(received) - set(expected_paths))
         report['duplicateAudioPaths'] = sorted(path for path, transfers in received.items() if len(transfers) != 1)
-        report['httpMimePolicy'] = {'exactTypes': ['audio/wav', 'audio/ogg'],
-                                   'explicitAliases': {'audio/x-wav': 'audio/wav'},
+        report['httpMimePolicy'] = {'exactTypes': ['audio/wav', 'audio/ogg', 'audio/webm'],
+                                   'explicitAliases': {'audio/x-wav': 'audio/wav', 'video/webm': 'audio/webm'},
                                    'unknownTypesAccepted': False, 'bytesAndSha256MustMatchExactly': True}
-        check('Every published audio source transfers once with exact bytes/SHA256 and the declared MIME or explicit WAV alias',
+        check('Every published audio source transfers once with exact bytes/SHA256 and the declared MIME or explicit WAV or WebM alias',
               set(received) == set(expected_paths) and not report['duplicateAudioPaths']
               and all(row['transferCount'] == 1 and row['mimeAccepted'] and row['bytesAndSha256Exact']
                       for row in report['bankTransferVerification']))
@@ -377,7 +479,7 @@ with sync_playwright() as pw:
         fallback.wait_for_function('()=>__ATF_AUDIO_V77__.manifestStatus==="unavailable"&&__ATF_AUDIO_V77__.context?.state==="running"&&__ATF_AUDIO_V77__.musicStatus==="silent-missing"')
         state = observed(fallback)
         check('The controlled HTTP404 manifest leaves an unlocked context, no fake decoded bank and no music voice',
-              len(report['controlledHttpResponses']) >= 1 and state['effects'] == [] and state['music'] == [] and state['context'] == 'running')
+              any(row['scenario'] == 'missing-manifest-404' for row in report['controlledHttpResponses']) and state['effects'] == [] and state['music'] == [] and state['context'] == 'running')
         slider(fallback, '#setting-music', 0); slider(fallback, '#setting-music', 1)
         fallback.wait_for_function('()=>__ATF_AUDIO_V77__.musicStatus==="silent-missing"')
         check('Native controls remain available and music stays silent with the optional manifest unavailable',

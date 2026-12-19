@@ -1,16 +1,57 @@
+import { fallbackPass12, singlePlayPass12, tableScorePass12 } from './music-score-pass12.js';
 import { AudioAssetBankV77, emptyAudioManifestV77, normalizeAudioManifestV77, AUDIO_MUSIC_FALLBACK_V184, AUDIO_SLOTS_V77 } from './audio-assets-v77.js';
+
+// The long arrangements only replace the shipped 24-second loops in their
+// own scenes. Keep the order of owner-supplied banks and all indirect moods.
+const SCORE_PASS10 = Object.freeze({
+  menu: {
+    arrangement: '4162fe2aa05a7546afe34b76d843f25407cd78836480c9462372e1c743d29d7b',
+    short: '563bc7a70087c146fccd8c2bc33f193307eac695bcca747d38247fca387bb66f'
+  },
+  mission: {
+    arrangement: 'f147ab166bd5ca41edf116ee76515512f3a10b76415f5e8b996b7d72a43c431a',
+    short: 'f956d3cb9bcca77f65b118de0b6ed2e2d182a576bb7d50708e354d8f5a12f3d6'
+  },
+  hub: {
+    arrangement: '07457edb3d6ed5014651eea6fbf5a116121f8835419f2c93841b0b253e68bcd2',
+    short: 'db2655c13a2bb05942df9ec0664dff384cb952f6272320c0f071560d54bfe4e5'
+  }
+});
+function sceneSourcesPass10(scene, own) {
+  const versions = SCORE_PASS10[scene];
+  if (!versions || own[0]?.sha256 !== versions.short) return own;
+  const arrangement = own.find(source => source.sha256 === versions.arrangement);
+  return arrangement ? [arrangement, ...own.filter(source => source !== arrangement)] : own;
+}
+
+// Chromium may leave a Blob range open even after a score is fully buffered.
+// Releasing the outgoing voice then cancels that range. Give these verified
+// game tracks to the media element in full, without caching a second copy.
+const INLINE_SCORES = Object.freeze({
+  menu: SCORE_PASS10.menu.arrangement,
+  hub: SCORE_PASS10.hub.arrangement,
+  briefing: 'c18d51aef6d8ea520f839441e0f04a52857b58327793aa1e3148d4fa6f167758'
+});
+function inlineScore(blob, Reader) {
+  return new Promise((resolve, reject) => {
+    const reader = new Reader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reader.onabort = () => reject(reader.error || new Error('score-audio-read'));
+    reader.readAsDataURL(blob);
+  });
+}
 
 // V188: the scene to return to after a story cinematic. In a mission that did
 // not end meanwhile, the mood that was live before (tension, alert, boss) wins.
-export function cinematicReturnSceneV188({ viewBefore, viewAfter, sceneBefore, viewScene } = {}) {
-  return viewBefore === 'play' && viewAfter === 'play' && AUDIO_SLOTS_V77.music.includes(sceneBefore) ? sceneBefore : viewScene;
+export function cinematicReturnSceneV188({ viewBefore, viewAfter, sceneBefore, viewScene, cinematicScore } = {}) {
+  return viewBefore === 'play' && viewAfter === 'play' && AUDIO_SLOTS_V77.music.includes(sceneBefore) ? sceneBefore : tableScorePass12(viewAfter, viewScene, cinematicScore);
 }
 const level = (value, fallback = 1) => Number.isFinite(Number(value)) ? Math.max(0, Math.min(1, Number(value))) : fallback;
 export class AudioDirector {
   constructor({ manifestUrl = '/assets/audio/manifest.json', fetchImpl = globalThis.fetch?.bind(globalThis),
     AudioContextCtor = globalThis.AudioContext || globalThis.webkitAudioContext, AudioCtor = globalThis.Audio,
-    urlApi = globalThis.URL, now = () => Date.now(), bank = null } = {}) {
-    Object.assign(this, { manifestUrl, fetchImpl, AudioContextCtor, AudioCtor, urlApi, now });
+    FileReaderCtor = globalThis.FileReader, urlApi = globalThis.URL, now = () => Date.now(), bank = null } = {}) {
+    Object.assign(this, { manifestUrl, fetchImpl, AudioContextCtor, AudioCtor, FileReaderCtor, urlApi, now });
     this.context = null; this.master = null; this._enabled = true; this.disposed = false;
     this.volumes = { master: 1, effects: 0.7, music: 0.6 };
     this.bank = bank || new AudioAssetBankV77({ fetchImpl, now });
@@ -19,7 +60,7 @@ export class AudioDirector {
     this.effectBuffers = new Map(); this.effectPending = new Map(); this.decodeFailures = new Map();
     this.effectBytes = 0; this.effectVoices = new Set(); this.timers = new Set();
     this.scene = null; this.sceneGeneration = 0; this.musicVoices = new Set(); this.musicPendingGeneration = -1;
-    this.musicStatus = 'silent'; this.unlockStatus = 'locked';
+    this.musicStatus = 'silent'; this.unlockStatus = 'locked'; this.finishedMusicGeneration = -1;
     try { this.probe = AudioCtor ? new AudioCtor() : null; } catch { this.probe = null; }
   }
   get enabled() { return this._enabled; }
@@ -251,13 +292,19 @@ export class AudioDirector {
     const generation = this.sceneGeneration, scene = this.scene;
     if (this.disposed || !scene || !this._enabled || !this.volumes.music || !this.volumes.master || this.context?.state !== 'running') return false;
     if ([...this.musicVoices].some(voice => voice.scene === scene && !voice.stopping)) return true;
-    if (this.musicPendingGeneration === generation) return false;
+    // The title and finales play once. Repeated unlock gestures must
+    // not restart a cue after its coda. A new scene or unmute has a new generation.
+    if (this.finishedMusicGeneration === generation || this.musicPendingGeneration === generation) return false;
     this.musicPendingGeneration = generation;
     const current = () => !this.disposed && generation === this.sceneGeneration && this._enabled && this.volumes.music > 0 && this.volumes.master > 0;
     try {
       await this.prepare();
-      const own = this.sources('music', scene);
-      const playlist = own.length || !AUDIO_MUSIC_FALLBACK_V184[scene] ? own : this.sources('music', AUDIO_MUSIC_FALLBACK_V184[scene]);
+      if (!current()) return false;
+      const own = sceneSourcesPass10(scene, this.sources('music', scene));
+      // A declared track may be unavailable offline or fail during decode.
+      // Try the same legacy scene as for an empty slot, after all local formats.
+      const fallback = AUDIO_MUSIC_FALLBACK_V184[scene] || fallbackPass12(scene);
+      const playlist = fallback ? [...own, ...this.sources('music', fallback)] : own;
       for (const source of playlist) {
         const failureKey = `music:${source.path}:${source.sha256}`;
         if ((this.decodeFailures.get(failureKey) || 0) > this.now()) continue;
@@ -265,9 +312,24 @@ export class AudioDirector {
         let voice;
         try {
           if (!this.AudioCtor || !this.urlApi?.createObjectURL) break;
-          const audio = new this.AudioCtor(), url = this.urlApi.createObjectURL(new Blob([file.data], { type: file.mime }));
+          const blob = new Blob([file.data], { type: file.mime });
+          const inline = typeof this.FileReaderCtor === 'function' && source.mime === 'audio/webm'
+            && source.sha256 === INLINE_SCORES[scene];
+          const data = inline ? await inlineScore(blob, this.FileReaderCtor) : null;
+          if (!current()) return false;
+          const audio = new this.AudioCtor(), url = inline ? null : this.urlApi.createObjectURL(blob);
           voice = { audio, url, scene, weight: 0, timer: null, stopping: false };
-          audio.loop = true; audio.preload = 'auto'; audio.volume = 0; audio.src = url;
+          audio.loop = (scene !== 'menu' || source.sha256 !== SCORE_PASS10.menu.arrangement)
+            && !singlePlayPass12(scene, source);
+          if (!audio.loop) audio.onended = () => {
+            if (!this.musicVoices.has(voice)) return;
+            if (current() && !voice.stopping) {
+              this.finishedMusicGeneration = generation;
+              this.musicStatus = 'finished';
+            }
+            this.releaseMusic(voice);
+          };
+          audio.preload = 'auto'; audio.volume = 0; audio.src = data ?? url;
           this.musicVoices.add(voice);
           while (this.musicVoices.size > 2) this.releaseMusic(this.musicVoices.values().next().value);
           let timeout;
@@ -304,8 +366,8 @@ export class AudioDirector {
   releaseMusic(voice) {
     if (!voice || !this.musicVoices.delete(voice)) return;
     clearTimeout(voice.timer);
-    try { voice.audio.pause(); voice.audio.removeAttribute('src'); voice.audio.load(); } catch {}
-    this.urlApi?.revokeObjectURL?.(voice.url);
+    try { voice.audio.onended = null; voice.audio.pause(); voice.audio.removeAttribute('src'); voice.audio.load(); } catch {}
+    if (voice.url) this.urlApi?.revokeObjectURL?.(voice.url);
   }
   stopMusic(fadeSeconds = 0) { for (const voice of this.musicVoices) this.fadeMusic(voice, 0, fadeSeconds); this.musicStatus = 'silent'; }
   dispose() {

@@ -53,7 +53,27 @@ with sync_playwright() as pw:
    reduced=page.evaluate('x=>review(x)',{'id':s['id'],'progress':.24,'facing':1,'reduced':True})
    check(s['id']+': reduced motion exactly preserves native pixels',reduced['changed']==0 and reduced['receipt'] is None)
   ready=page.evaluate('''async()=>{
-   const {createXenoTrialsRuntimeV96}=await import('/src/xeno-trials-runtime-v96.js');window.results=[];
+   const {createXenoTrialsRuntimeV96}=await import('/src/xeno-trials-runtime-v96.js');
+   const {getXenoTrialsPresentationPlateV230}=await import('/src/xeno-trials-presentation-art-v230.js');
+   // The current Prowler victory is a measured V240 plate rendered before the
+   // historical mesh branch. Observe only this exact admitted identity/plate;
+   // the twenty historical render fixtures above remain unchanged.
+   window.observesProwlerVictoryV240=s=>{
+    const winner=s.fighters.find(f=>f.side===s.result?.winner),outro=s.outroV155;
+    if(s.phase!=='match-over'||!s.result?.completed||winner?.id!=='prowler'||winner.variant!==null||!(winner.hp>0)||winner.y!==0
+     ||outro?.winner!==winner.side||outro.matchId!==s.config.matchId||outro.terminalTick!==s.tick)return false;
+    const plate=getXenoTrialsPresentationPlateV230('victory',winner.id,winner.variant);
+    const path='/assets/openai/xeno-trials-v240/research/prowler-presentation-atlas-v240.png',profile='castes-game_afe_prowler',rect=[0,627,627,627];
+    if(plate?.fighterId!=='prowler'||plate.variant!==null||plate.profileId!==profile||plate.kind!=='victory'||plate.path!==path
+     ||plate.sha256!=='74602166e619f55233e7d641b8cf7f7bfa938fb1b4cb68c7f47ad79aa9df4258'
+     ||plate.sourceStylePath!=='/assets/user/castes-v87/game_afe_prowler.png'
+     ||plate.sourceStyleSha256!=='48edd1af2710048a065433b9e2c8dc20a03b05bc0a46a47394704f3a0c8bd544'
+     ||JSON.stringify(plate.sourceRect)!==JSON.stringify(rect))return false;
+    return s.rigViewsV154.some(v=>v.side===winner.side&&v.presentationV230?.kind==='win-final'&&v.presentationV230.mode==='painted-victory'
+     &&v.presentationV230.fighterId===winner.id&&v.presentationV230.variant===null&&v.presentationV230.profileId===profile&&v.presentationV230.platePath===path
+     &&v.poseV240?.kind==='victory'&&v.poseV240.fighterId===winner.id&&v.poseV240.variant===null&&v.poseV240.path===path
+     &&JSON.stringify(v.poseV240.sourceRect)===JSON.stringify(rect));
+   };window.results=[];
    window.r=createXenoTrialsRuntimeV96({canvas:document.querySelector('#arena'),config:{playerId:'dd-darwin-era-cultist',opponentId:'prowler',seed:155,difficulty:'hard',rulesV119:{initialHp:1},roundSeconds:30},onResult:x=>results.push(structuredClone(x))});
    for(const [id,method] of [['pause','pause'],['resume','resume'],['skip','skipSequence'],['stop','stop']])document.querySelector('#'+id).onclick=()=>r[method]();
    return await r.start();
@@ -67,7 +87,7 @@ with sync_playwright() as pw:
   check('Final result is emitted before the skippable animation completes',page.evaluate('()=>results.length===1') and frozen['outroV155']['phase']=='playing')
   page.wait_for_timeout(250);check('Keyboard pause freezes the terminal timeline and match',page.evaluate('()=>r.getState()')==frozen)
   page.keyboard.press('KeyP')
-  page.wait_for_function("()=>r.getState().outroV155.elapsedMs>=300&&r.getState().rigViewsV154.some(v=>v.sequenceIdV155?.endsWith('::outro-win'))",polling='raf')
+  page.wait_for_function("()=>{const s=r.getState();return s.outroV155.elapsedMs>=300&&(s.rigViewsV154.some(v=>v.sequenceIdV155?.endsWith('::outro-win'))||observesProwlerVictoryV240(s));}",polling='raf')
   page.keyboard.press('KeyP')
   frame=page.evaluate("()=>({state:r.getState(),results:structuredClone(results),png:document.querySelector('#arena').toDataURL('image/png')})")
   check('Both terminal reactions are drawn and physical combat remains frozen',len(frame['state']['rigViewsV154'])==2 and frame['state']['tick']==frozen['tick'] and frame['state']['fighters']==frozen['fighters'])

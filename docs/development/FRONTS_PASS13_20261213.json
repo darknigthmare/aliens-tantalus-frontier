@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-13",
+  "base": "7ccd51b0d2272a255bdb2c9e5514a17f5617aff7",
+  "references": [
+    "docs/narrative/CAMPAGNE_PRINCIPALE.md §5, §19, §22.9, §22.16, §48 et §50",
+    "docs/development/MUSIC_PASS12_20261213.json"
+  ],
+  "tracks": {
+    "M-07": {
+      "score": "inquiry",
+      "placement": "Dossier QZ17, poste d’analyse QZ-18, retours QZ17 et QZ-18, escorte à Gateway.",
+      "adaptation": false,
+      "gap": null,
+      "sceneIds": [
+        "special-archive-relay",
+        "cin-qz17-retour",
+        "cin-20",
+        "cin-20-rook",
+        "active-gateway-2"
+      ]
+    },
+    "M-30": {
+      "score": "hearing",
+      "placement": "Audience ICC à Gateway. L’audience antérieure du quai reste jouable avec son accompagnement.",
+      "adaptation": false,
+      "gap": null,
+      "sceneIds": [
+        "active-gateway-1"
+      ]
+    },
+    "M-31": {
+      "score": "reserve",
+      "placement": "Les trois étapes de la réserve sur LV-742 et les opérations du monde déjà sonorisées.",
+      "adaptation": false,
+      "gap": null,
+      "sceneIds": [
+        "avp-hunt-1",
+        "avp-hunt-2",
+        "avp-hunt-3"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "special-archive-relay",
+      "title": "Poste d’analyse de QZ-18",
+      "track": "M-07",
+      "score": "inquiry",
+      "placement": "Le poste de confrontation prend la musique de l’enquête et rend la main à la fermeture. Les autres terminaux gardent l’ambiance en cours.",
+      "status": "jouable",
+      "gap": null
+    },
+    {
+      "id": "cin-qz17-retour",
+      "title": "Retour de QZ-17",
+      "track": "M-07",
+      "score": "inquiry",
+      "placement": "Compte rendu avec Inez.",
+      "status": "jouable",
+      "gap": null
+    },
+    {
+      "id": "cin-20",
+      "title": "Treize minutes",
+      "track": "M-07",
+      "score": "inquiry",
+      "placement": "Lecture de la transmission libérée.",
+      "status": "jouable",
+      "gap": null
+    },
+    {
+      "id": "cin-20-rook",
+      "title": "La signature",
+      "track": "M-07",
+      "score": "inquiry",
+      "placement": "Suite du compte rendu de QZ-18.",
+      "status": "jouable",
+      "gap": null
+    },
+    {
+      "id": "active-gateway-2",
+      "title": "Les quais civils",
+      "track": "M-07",
+      "score": "inquiry",
+      "placement": "Gateway. Escorte de Tomas Wren après les carnets du quai ou de Tobiah Rask après le sauvetage du canyon. La voie écrite reste possible sans témoin.",
+      "status": "jouable sur plan tactique",
+      "gap": "Les quais sont joués sur plan. Szabo dépend de la campagne Fièvre noire, encore absente."
+    },
+    {
+      "id": "active-gateway-1",
+      "title": "L’audience de l’ICC",
+      "track": "M-30",
+      "score": "hearing",
+      "placement": "Gateway. Trois objections, pièces QZ17 effectivement obtenues et réponses au conseil de la compagnie. Ajournement, conservation des registres ou enquête selon les débats et le dossier.",
+      "status": "jouable sur plan tactique",
+      "gap": "Audience jouée sur plan, sans portraits des juges. La décision du greffe ne débloque pas la conclusion ATARAX."
+    },
+    {
+      "id": "avp-hunt-1",
+      "title": "La réserve",
+      "track": "M-31",
+      "score": "reserve",
+      "placement": "LV-742. Lecture des marqueurs, récupération de trois géomètres et décision de retour. Une piste respectée évite la rencontre et donne une marée d’avance.",
+      "status": "jouable sur plan tactique",
+      "gap": "Sauvetage par ordres sur carte. Le gain d’une marée est une règle de cette adaptation."
+    },
+    {
+      "id": "avp-hunt-2",
+      "title": "Les trophées",
+      "track": "M-31",
+      "score": "reserve",
+      "placement": "LV-742. Laisser la galerie intacte ou prendre un fragment pour Inez et fuir avant que le sas se referme.",
+      "status": "jouable sur plan tactique",
+      "gap": "Poursuite par choix en temps décompté par ordre. Le fragment figure au bilan de la mission."
+    },
+    {
+      "id": "avp-hunt-3",
+      "title": "La saison",
+      "track": "M-31",
+      "score": "reserve",
+      "placement": "LV-742. Quatre groupes à évacuer. Le passage bref du Garde du Seuil réduit la pression. Le faire partir oblige à réorganiser les passages.",
+      "status": "jouable sur plan tactique",
+      "gap": "Le plan montre le passage détourné. L’apparence de l’ancien, les animations et le parcours latéral restent à produire."
+    }
+  ],
+  "access": "Commandement → Opérations à distance. Ouvrir les routes de Gateway et de LV-742 avec la reconnaissance longue portée. Chaque étape est enregistrée dans le profil courant.",
+  "scope": "Cinq missions à distance en français et en anglais, indépendantes des déploiements latéraux et de leurs récompenses. Les deux routes ont une reprise par journal. Le rejouement remplace seulement les choix de la route concernée.",
+  "limitations": [
+    "Les plans, échanges, règles de priorité et seuils de l’audience sont des adaptations originales du projet. La fidélité visuelle 1:1 reste à vérifier.",
+    "Aucun échange de sauvegarde avec un autre jeu. Les pistes M-07, M-30 et M-31 sont celles de PASS12, sans nouvelle génération."
+  ],
+  "checks": [
+    "node --test scripts/verify-fronts-pass13.mjs",
+    "python3 scripts/qa-fronts-pass13.py --output /tmp/fronts-playthrough"
+  ],
+  "sha256": {
+    "src/app.js": "e7ba52cbb0f3534581734be281e1916315e73c26e8064bdaf6bde4575cf48412",
+    "src/save.js": "1556340a74af36a3499d46efe33540057866b7ec88c7186fdb75ec8a07b7e510",
+    "src/archive-relay-ui-v122.js": "37a03951b1acc09ede0a19d035d9c9c3746a609f992c845ce010d360dded7567",
+    "src/fronts-pass13.js": "90f527e91a3d3a8ef3c249e05af7e87abeb832cd6d10ad76e347c3c0e0bf1397",
+    "src/fronts-ui-pass13.js": "6a500f1cfa1a3750bafc2f4ecdc38fb52fec42337933df7ebd83099a0550fb27",
+    "scripts/verify-fronts-pass13.mjs": "250a4b6366299d69f870e6f0c73da727d17976243247fc59c54dfe1eace36fa8",
+    "scripts/qa-fronts-pass13.py": "ef3694410da15cfe987176df47fa9d3d10ac5135bcb99b366f062e90cf004653"
+  }
+}

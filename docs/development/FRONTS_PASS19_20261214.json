@@ -1,0 +1,269 @@
+{
+  "date": "2026-12-14",
+  "base": "f2938f2ec61bc28d3ebfdc778c9f9daf1301f228",
+  "references": [
+    "docs/narrative/CAMPAGNE_PRINCIPALE.md §§14.4, 30.1 et M-19",
+    "src/side-campaign-queens-v188.js · queens-1-2-bassins, queens-a-filets et queens-a-navarre",
+    "docs/development/FRONTS_PASS18_20261214.json"
+  ],
+  "world": "world-31-nacre-7",
+  "scenes": [
+    {
+      "id": "nacre-pools",
+      "title": "Les bassins de Sous-Récif",
+      "score": "deep",
+      "track": "M-19",
+      "status": "jouable au clavier et au toucher",
+      "placement": "Abaisser les deux bassins de 8 à 4 m. Après le sauvetage, vider les deux cuves et rejoindre le laboratoire.",
+      "gap": "Coupe animée des cuves. Les œufs au fond des bassins sont décrits par le récit."
+    },
+    {
+      "id": "nacre-nets",
+      "title": "Les filets d’élevage",
+      "score": "deep",
+      "track": "M-19",
+      "status": "jouable au clavier et au toucher",
+      "placement": "Compenser les mouvements de la houle et relever deux filets de cinq crans. Libérer les deux pêcheurs.",
+      "gap": "Un filet commun aux deux treuils. Les deux pêcheurs sont évoqués par le texte."
+    },
+    {
+      "id": "nacre-laboratory",
+      "title": "Les carnets de Navarre",
+      "score": "deep",
+      "track": "M-19",
+      "status": "jouable au clavier et au toucher",
+      "placement": "Classer trois pages du laboratoire inondé puis décider de la priorité de la relève. Le menu Aide conserve les pages du premier bilan.",
+      "gap": "Le tri des pages remplace le déplacement libre dans le laboratoire."
+    }
+  ],
+  "coverage": [
+    {
+      "label": "Gameplay",
+      "unit": "séquences jouables",
+      "before": 0,
+      "after": 3,
+      "total": 3,
+      "scope": "Vidange, hissage et classement des pages dans la nouvelle sortie."
+    },
+    {
+      "label": "HUD",
+      "unit": "tableaux de bord",
+      "before": 0,
+      "after": 3,
+      "total": 3,
+      "scope": "Niveaux et chauffe, houle et treuil, pages classées."
+    },
+    {
+      "label": "VFX",
+      "unit": "effets animés",
+      "before": 0,
+      "after": 4,
+      "total": 4,
+      "scope": "Ligne d’eau, écoulement, gouttes du filet et cercles au sol du laboratoire."
+    },
+    {
+      "label": "SFX",
+      "unit": "signaux sonores",
+      "before": 0,
+      "after": 12,
+      "total": 12,
+      "scope": "Douze WAV existants reliés aux bassins et au phare de Nacre-7. Aucun nouvel enregistrement."
+    }
+  ],
+  "tracks": {
+    "M-19": {
+      "score": "deep",
+      "sceneIds": [
+        "nacre-pools",
+        "nacre-nets",
+        "nacre-laboratory"
+      ],
+      "placement": "Le thème de Nacre-7 accompagne la vidange, les deux treuils et le laboratoire. Le briefing reprend à la fermeture.",
+      "adaptation": false,
+      "gap": null
+    }
+  },
+  "access": "Après l’Acte V, accepter l’appel de Nacre-7 et réussir 1.1 « Le quai noyé ». En orbite de Nacre-7, ouvrir Commandement → Retour des expéditions → Sous-Récif · Les bassins.",
+  "controls": {
+    "keys": "Les touches 1, 2 et 3 désignent les boutons affichés. R revient sur la dernière action. H ouvre le guide. Échap referme le guide puis la sortie.",
+    "pump": "Une pompe retire deux mètres. L’écart ne doit pas dépasser deux mètres. Refroidir après deux activations.",
+    "net": "À chaque cran, ramener la tension à zéro. Un filet par pêcheur. Chaque relevé du premier bilan du phare permet de prévoir un mouvement supplémentaire.",
+    "lab": "Retrouver les pages et les classer par date. Le premier bilan rend les trois pages consultables à chaque réouverture.",
+    "motion": "Le guide désactive les mouvements localement. Le réglage global du jeu et la préférence du système priment."
+  },
+  "sound": {
+    "signals": {
+      "pump": "step-water",
+      "cool": "airlock-depressurize",
+      "lift": "lift-depart",
+      "landed": "lift-arrive",
+      "rescue": "container-knock",
+      "note": "tracker-pulse",
+      "blocked": "door-locked",
+      "filed": "door-open",
+      "undo": "ui",
+      "contact": "tracker-near",
+      "bell": "tracker-far",
+      "throttle": "step-grating"
+    },
+    "settings": "Le réglage Sons Nacre dans le guide commande les prochains effets du phare et des bassins sur ce profil. Le moteur conserve les volumes général et effets. La musique est indépendante.",
+    "checks": "Essai Node des douze signaux dans le moteur audio avec sorties simulées. Chromium observe les tampons WAV des sources actives, le mode silencieux local et le retour au briefing.",
+    "newRecordings": 0
+  },
+  "save": {
+    "key": "nacrePoolsPass19",
+    "schema": 19,
+    "checkpoint": "Chaque geste accepté alimente un journal borné. La relecture restitue les niveaux, la chauffe, les filets, les pêcheurs et les pages. Bilan et récompense sont inscrits ensemble.",
+    "migration": "Les anciens profils gardent leurs missions et les relevés du phare. Le journal des bassins est vide. Les réglages de son et de mouvement sont propres au profil."
+  },
+  "effects": {
+    "rescue": "Deux personnes rejoignent la colonie au premier bilan complet.",
+    "logs": "La remise des carnets rapporte au plus huit points de recherche.",
+    "quay": "La relance des bassins rend au plus cinq points de stabilité au lieu du gain de recherche."
+  },
+  "images": [
+    {
+      "id": "basins",
+      "path": "assets/abyss/pass19/basins.png",
+      "source": "assets/abyss/pass18/pier.png",
+      "sources": [
+        "assets/abyss/pass18/pier.png",
+        "assets/abyss/pass17/hold.png"
+      ],
+      "title": "Les bassins de Sous-Récif",
+      "label": "Les bassins de Sous-Récif",
+      "capture": "pompes",
+      "evidence": "campagne/pompes.png",
+      "method": "imagegen",
+      "postGenerationPixelEditing": false,
+      "width": 1942,
+      "height": 809,
+      "bytes": 2569909,
+      "sha256": "2a28224e1d10817e7542dc238657e2e3d86d4061fc89cc014b05868b0aacd39d",
+      "referenceUse": "Architecture sur pilotis du ponton et structures rivetées de la cale. Le filet reprend les cordages et les flotteurs de la pêcherie.",
+      "animation": "Les niveaux d’eau et l’écoulement suivent la pompe activée."
+    },
+    {
+      "id": "laboratory",
+      "path": "assets/abyss/pass19/laboratory.png",
+      "source": "assets/abyss/pass18/pier.png",
+      "sources": [
+        "assets/abyss/pass18/pier.png",
+        "assets/abyss/pass17/hold.png"
+      ],
+      "title": "Laboratoire de Navarre",
+      "label": "Laboratoire de Navarre",
+      "capture": "carnets",
+      "evidence": "campagne/carnets.png",
+      "method": "imagegen",
+      "postGenerationPixelEditing": false,
+      "width": 1942,
+      "height": 809,
+      "bytes": 3355953,
+      "sha256": "97bb305c3b213446933949ab6820b50451952e0bedfb28ff4174fdab81689117",
+      "referenceUse": "Architecture sur pilotis du ponton et structures rivetées de la cale. Le filet reprend les cordages et les flotteurs de la pêcherie.",
+      "animation": "Les ondulations sur le sol inondé s’étendent puis disparaissent."
+    },
+    {
+      "id": "net",
+      "path": "assets/abyss/pass19/net.png",
+      "source": "assets/abyss/pass18/pier.png",
+      "sources": [
+        "assets/abyss/pass18/pier.png",
+        "assets/abyss/pass17/hold.png"
+      ],
+      "title": "Filet aquacole",
+      "label": "Filet aquacole",
+      "capture": "treuil",
+      "evidence": "campagne/treuil.png",
+      "method": "imagegen",
+      "postGenerationPixelEditing": false,
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1919245,
+      "sha256": "c099cc57dd47fdbc18c59c84f940e5774900e60d4b2fc79dd98e5db5aba531cd",
+      "referenceUse": "Architecture sur pilotis du ponton et structures rivetées de la cale. Le filet reprend les cordages et les flotteurs de la pêcherie.",
+      "animation": "Le câble et les gouttes accompagnent le hissage du filet."
+    }
+  ],
+  "limitations": [
+    "La sortie au tour par tour reste distincte des missions et contrats de terrain V188. Elle suit les conditions de l’escorte des canots après 1.1.",
+    "Le filet est réutilisé dans les deux bassins. Le récit décrit les pêcheurs et les œufs. Aucun personnage supplémentaire et aucune certification de fidélité 1:1.",
+    "Le navigateur utilise un profil après « Le quai noyé » et un écran tactile émulé. Les contrôles audio portent sur le démarrage des sources, sans appréciation artistique du mixage."
+  ],
+  "checks": [
+    "node --test scripts/verify-fronts-pass19.mjs",
+    "python scripts/qa-fronts-pass19.py --base http://127.0.0.1:4173/ --output /tmp/nacre-pass19"
+  ],
+  "browser": {
+    "version": "154.0.8037.57",
+    "sha256": "373104b5032dc29afb6652f5d191118f0d66221b11c6185a415e6dd53627c287",
+    "status": "passed",
+    "checks": 83,
+    "actions": 26,
+    "captures": {
+      "pompes": "03efd8e74a4dc819cfaaa6bd62cc1c02490eae7616358ccb9a53683825f9da06",
+      "treuil": "28b057d15be3551f565ee3a2332b96794e841b38410c3ee795c89b2e0105b75e",
+      "aide": "8b0c35f7bddf83e1af66c6298f1d403e00af6e0883bebd715142c8709395578b",
+      "filet-mobile": "3debd71f3f8b9bdd70a66853eb6ca97117b20e603557de94e1bc6e65e581f231",
+      "pompes-mobile": "301271d6d567355feee17efaa8af8b34058a9a5adc18a1df08643667ede49517",
+      "carnets-mobile": "bb8002582a7ead7f87530e632ebdac55a40b819d1fb791aafbe56d114e1d4831",
+      "carnets": "017a571e8e18feba1c266c559512a6e2e7b679f40094679d1ebdb2474bb9d0f6",
+      "retour": "97d5a9fd341345dd80c7fad8e91d8521b3074c613c8201d847ce9dce0b6fa7e8"
+    },
+    "errors": [],
+    "httpErrors": [],
+    "nativeCues": [
+      "airlock-depressurize",
+      "container-knock",
+      "door-locked",
+      "door-open",
+      "lift-arrive",
+      "lift-depart",
+      "step-grating",
+      "step-water",
+      "tracker-far",
+      "tracker-near",
+      "tracker-pulse",
+      "ui"
+    ],
+    "viewports": [
+      [
+        1440,
+        960
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "method": "Partie au clavier puis au toucher. Rechargement du premier filet et reprise des carnets. Bilan complet et lecture du journal au retour. Essai du phare et des douze effets sonores."
+  },
+  "sha256": {
+    "src/app.js": "794155710fc65c3f5831b28b6cb11e409ed801e7a3a02c925ef544c07edb49ee",
+    "src/save.js": "0cc5f206628a9ecbc5e9c8e62d64b0a26b49232d1d9e1f4bb83d55d308abcf60",
+    "src/fronts-ui-pass15.js": "d3b39525ef090925d8b760304526ce5b990b66fa79c522b385f0937b0ef0be6b",
+    "src/nacre-lighthouse-ui-pass18.js": "99b2bd3d66b4af7324f07d0218b151ec4641109dde47b350bd875034caa9bbd2",
+    "src/nacre-pools-pass19.js": "2514bc2cf4db6459c97649bac76333d400afb3364775cfa35c642a0f9dac49b3",
+    "src/nacre-pools-ui-pass19.js": "e97821ed16a47a072474ea9246b01688729d6b137a4c34edf2beee5f850f1c87",
+    "scripts/qa-fronts-pass19.py": "d3f3acaa449bd74d0ca6dc35331c4cea9117eb1afea57d5a5dd4f57d98148f35",
+    "scripts/verify-fronts-pass19.mjs": "5dec91b5239a0141615f64705fc98e3889cffff364bcfc513ac4276a5c5d5ce4",
+    "assets/abyss/pass18/pier.png": "ac78a71b28b3e2fcf6da5fa74ce87491731737297588fd37129c40143d17ec72",
+    "assets/abyss/pass17/hold.png": "f578cd5aa7a2a1e6c2726345f0b908132342818fffd2b727f4331d11a912e8ed",
+    "assets/abyss/pass19/basins.png": "2a28224e1d10817e7542dc238657e2e3d86d4061fc89cc014b05868b0aacd39d",
+    "assets/abyss/pass19/laboratory.png": "97bb305c3b213446933949ab6820b50451952e0bedfb28ff4174fdab81689117",
+    "assets/abyss/pass19/net.png": "c099cc57dd47fdbc18c59c84f940e5774900e60d4b2fc79dd98e5db5aba531cd",
+    "assets/audio/sfx/step-water.wav": "14d89c595319c429f24839a7a5453099f3c2f132a24f6d76f4d368774bea7a30",
+    "assets/audio/sfx/airlock-depressurize.wav": "55fa30241b514c795d53b0e1268087bdc1b7e81a10b3eeee904bc5e4d1677057",
+    "assets/audio/sfx/lift-depart.wav": "6d747fb5bf9288c883040d9c162dec8ea4030750c592bf7fd537e6dadf16456a",
+    "assets/audio/sfx/lift-arrive.wav": "85e12b3acd0856ee6e34ad25dabb2f81e39c74ecc8015d748fed509353fd1030",
+    "assets/audio/sfx/container-knock.wav": "61c1251b7d785e7217fbc6b7ab958adabff9609c01f9fe9320950f7fa352d717",
+    "assets/audio/sfx/tracker-pulse.wav": "29a2f5dfc49530b99a6b49305f80b91e421850a1c16a86da9107c21ed4a4fadb",
+    "assets/audio/sfx/door-locked.wav": "911b8bedcda3ad4697fef4330291b71019df43cfe29dbde05a19ed3558593b2f",
+    "assets/audio/sfx/door-open.wav": "5333403cc364f6e3d800d2d90714a502755f0673ee4d5890c2e1c1825b5d0279",
+    "assets/audio/sfx/ui.wav": "3422246de830acdb7d189bc4b7db55eaf4f01b4eb989faa860a00b4a43128652",
+    "assets/audio/sfx/tracker-near.wav": "8e9589dce1be27887624365d56dd08df92f22b3ea258d53fb68576400c4faf9c",
+    "assets/audio/sfx/tracker-far.wav": "a71751e719efbe08c9131f26633266be6fc7c3d3b416ccafc6f1df76c0dca0ec",
+    "assets/audio/sfx/step-grating.wav": "0840fc42c2e66ae3a25c49dedd8d307e9c8020b168762f013541988552714023"
+  }
+}

@@ -675,3 +675,97 @@ test('V165 built admission omits tooling while source QA and every runtime/PNG i
     for(const built of [false,true])await assert.rejects(()=>verifyPublicCostumeAdmissionsV165(fixture,{strict:true,built}),/ENOENT/);
   }finally{rmSync(fixture,{recursive:true,force:true});}
 });
+
+test('Archives: the 23 additional fitted previews preserve the four boards and four incomplete uniforms', () => {
+  const { entries } = buildCostumeArchivesModelV119(), boards = [], fitted = [], incomplete = [];
+  for (const entry of entries) {
+    const html = renderCostumeArchiveCardV119(entry, { locked: true });
+    const pose = html.match(/data-costume-pose="([^"]+)"/)?.[1];
+    if (pose) {
+      fitted.push(entry.id);
+      assert.equal(pose, entry.id);
+      assert.equal(getCostumeOutfitV165(pose)?.costumeId, entry.id);
+      assert.match(html, /data-costume-id="[^"]+" disabled/);
+      assert.doesNotMatch(html, /<image /);
+    } else if (html.includes('<image ') && !html.includes('data-costume-detail')) boards.push(entry.id);
+    else {
+      incomplete.push(entry.id);
+      if (entry.id === 'franchise-walter') {
+        assert.match(html, /data-costume-detail/);
+        assert.equal(html.match(/walter-board-upper\/upper.png/g)?.length, 3);
+        assert.doesNotMatch(html, /legs\.png|VISUEL ABSENT/);
+      } else assert.doesNotMatch(html, /data-costume-detail|<image /);
+      assert.doesNotMatch(html, /data-costume-id=/);
+    }
+  }
+  assert.equal(fitted.length, 23);
+  assert.deepEqual(boards, ['franchise-nostromo-crew', 'franchise-amanda-working',
+    'franchise-sevastopol-security', 'franchise-working-joe-uniform']);
+  assert.deepEqual(incomplete, ['franchise-david8', 'franchise-walter', 'franchise-fireteam-specialist',
+    'franchise-dark-descent-technician']);
+});
+
+test('Archives: on-screen static poses use the Armory rig, dismiss stale renders and keep missing-layer text', async t => {
+  const { host: browserHost } = await import('./engine-host-v188.mjs');
+  const { observeCostumeCardsV119 } = await import('../src/costume-ui-v119.js');
+  const globals = ['IntersectionObserver', 'requestAnimationFrame', 'cancelAnimationFrame', 'Image', 'document',
+    'addEventListener', 'removeEventListener', 'dispatchEvent'];
+  const old = globals.map(name => [name, Object.getOwnPropertyDescriptor(globalThis, name)]);
+  t.after(() => {
+    for (const [name, descriptor] of old) {
+      if (descriptor) Object.defineProperty(globalThis, name, descriptor);
+      else delete globalThis[name];
+    }
+  });
+  const scene = browserHost(), Base = globalThis.Image;
+  let load, observed = 0, queuedFrames = 0, disconnected = 0, broken = false;
+  globalThis.requestAnimationFrame = () => ++queuedFrames;
+  globalThis.IntersectionObserver = class {
+    constructor(callback) { load = callback; }
+    observe() { observed++; }
+    unobserve() {}
+    disconnect() { disconnected++; }
+  };
+  globalThis.Image = class extends Base {
+    set src(value) {
+      super.src = value;
+      if (broken && value.endsWith('/upper.png')) this.naturalWidth = 0;
+    }
+    get src() { return super.src; }
+  };
+  const makeCard = id => ({
+    dataset: { costumePose: id }, closest: () => ({ dataset: { archiveCostume: id } }),
+    replaceWith(canvas) { this.rendered = canvas; }
+  });
+  const id = 'franchise-andy-coveralls', regular = makeCard(id), failure = makeCard(id), stale = makeCard(id);
+  const targets = [regular, failure, stale];
+  let created = 0;
+  const root = {
+    contains: target => targets.includes(target), querySelectorAll: () => targets,
+    ownerDocument: { createElement(name) {
+      created++;
+      assert.equal(name, 'canvas');
+      return { dataset: {}, style: {}, getContext: () => scene.ctx,
+        setAttribute(key, value) { this[key] = value; } };
+    } }
+  };
+  const dispose = observeCostumeCardsV119(root);
+  assert.equal(observed, 3); assert.equal(created, 0);
+  const show = target => load([{ target, isIntersecting: true }]);
+  show(regular);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(regular.rendered.dataset.costumePose, id);
+  assert.equal(regular.rendered.dataset.appearanceReadyV126, 'true');
+  assert.equal(regular.rendered.role, 'img');
+  for (const file of ['upper.png', 'legs.png'])
+    assert.ok(scene.draws.some(({ path }) => path.endsWith('/andy-coveralls/' + file)), file);
+  broken = true;
+  show(failure);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(failure.rendered, undefined);
+  broken = false;
+  show(stale); dispose();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(stale.rendered, undefined);
+  assert.equal(queuedFrames, 0); assert.equal(disconnected, 1);
+});

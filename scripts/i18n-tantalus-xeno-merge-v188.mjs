@@ -6,6 +6,7 @@
  * entry may differ. Both changed keys were retranslated by the Tantalus line only;
  * the Xeno Trials line kept the shared V185 base value. */
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 
 export const TANTALUS_I18N_DELTA_V188 = Object.freeze({
   "exact": {
@@ -1698,11 +1699,35 @@ export const FIORINA_I18N_ADDITIONS_V114 = Object.freeze({
   "Four principal / plateforme": "Main furnace / platform"
 });
 
+// PASS9 (695292b0) inserted this contiguous block after the first 76 entries.
+// Its four outfit labels and two hive labels are independent of the V188 merge.
+const PASS9_I18N_ADDITIONS = Object.freeze({
+  "HAUT DISPONIBLE À L’ARMURERIE": "TOP AVAILABLE IN THE ARMORY",
+  "Torse et manches séparés. Complétez la tenue à votre guise.": "Separate torso and sleeves. Complete the outfit as you like.",
+  "UNIFORME INCOMPLET": "INCOMPLETE UNIFORM",
+  "HAUT ADAPTÉ DISPONIBLE · UNIFORME COMPLET INDISPONIBLE": "ADAPTED TOP AVAILABLE · COMPLETE UNIFORM UNAVAILABLE",
+  "Les quatre organes de la ruche alimentent le noyau planétaire. Le sas orbital est votre seule issue.": "The four hive organs feed the planetary core. The orbital airlock is your only way out.",
+  "TR-0 · RÉSEAU ORGANIQUE · SAS ORBITAL À L’OUEST": "TR-0 · ORGANIC NETWORK · ORBITAL AIRLOCK TO THE WEST"
+});
+
 /** The Xeno Trials view of a merged catalogue (kind: 'exact' or 'patterns'). */
 export function withoutTantalusI18nV188(catalog, kind) {
   const delta = TANTALUS_I18N_DELTA_V188[kind];
   assert.ok(delta, 'Unknown catalogue kind: ' + kind);
   const result = { ...catalog };
+  if (kind === 'exact') {
+    const additions = Object.entries(PASS9_I18N_ADDITIONS);
+    assert.deepEqual(Object.entries(result).slice(76, 76 + additions.length), additions,
+      'PASS9 translations must match the six reviewed pairs at their original positions');
+    for (const [fr] of additions) delete result[fr];
+  }
+  // Hash unsorted entries from 682b48f8, the physical predecessor of PASS9.
+  // This also checks the position and value of every earlier Tantalus entry.
+  const expected = kind === 'exact'
+    ? 'd04bbee75c1223b5d7e272a07852b3fa268fe0c3dc597dd43d2affa5968c920c'
+    : 'c544b2da6bb460c4f0330ea564702928d27dd6f291fdaa883d85d05c65afacf5';
+  assert.equal(createHash('sha256').update(JSON.stringify(Object.entries(result))).digest('hex'),
+    expected, 'Unexpected content or order in the pre-PASS9 ' + kind + ' catalogue');
   if (kind === 'exact') for (const [fr, en] of Object.entries(FIORINA_I18N_ADDITIONS_V114)) {
     assert.equal(result[fr], en, 'Unreviewed or missing Fiorina catalogue entry: ' + fr);
     delete result[fr];

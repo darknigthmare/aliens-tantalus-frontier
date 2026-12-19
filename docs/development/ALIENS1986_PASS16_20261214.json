@@ -1,0 +1,167 @@
+{
+  "schema": "aliens-1986-frames-pass16-v1",
+  "date": "2026-12-14",
+  "base": "e957f9c65c995e5800f94db4f5f1f4335ecf099e",
+  "manifest": "docs/development/ALIENS1986_FRAMES_PASS16.json",
+  "sourceSha256": {
+    "docs/development/ALIENS1986_FRAMES_PASS16.json": "6b46e3683562143e1e145f99b379f618f2bb1eed4829054c8780b10c2d59b2ef",
+    "modules/aliens-1986/v132/raster-frames-v132.mjs": "d59c86577d6b954a9b7d2a60cf55f265ed999fc2d56915bb4732a9c5e1c591d2",
+    "scripts/derive-aliens1986-raster-v116.mjs": "a0bb775ff856efa4b0c954eed2926414ec87437518948470c41be648394c581a",
+    "scripts/public-aliens1986-dlc-admissions.mjs": "2955192b971e2de47116fab959d5d67c9378ac5387ac55a65d9c39bf1d69f6c9",
+    "scripts/verify-aliens1986-frames-pass16.mjs": "dd095af9bfe209a7a801c26be317a870ce2564718cb070e4013143502dbbcfd9",
+    "scripts/qa-aliens1986-frames-pass16.py": "9b4365bd56496dfa010b9cad5bed661b7b8da0ae7ff8d62467d4301ba68b9c7f",
+    "scripts/verify-aliens1986-raster-presentation-v116.mjs": "92e0636c3f13cca27ca60109bca91e84f8d8d47d086ca75d8c245395186ffc53",
+    "scripts/verify-aliens1986-dlc-integration.mjs": "d97209edfec40195174b41054086f0815277b9849e6aea717e6f29b5ba693ed7"
+  },
+  "revision": 132,
+  "retained": 174,
+  "added": 9,
+  "total": 183,
+  "linkFaces": {
+    "total": 40,
+    "front": 7,
+    "reverse": 3,
+    "side": 30
+  },
+  "interiorDoors": 25,
+  "mapping": {
+    "front": "Les sept façades conservent les versions V129 et V130 et gagnent la brèche V132.",
+    "reverse": "Trois vues arrière, avec quatre états chacune.",
+    "side": "Trente vues latérales, avec deux montants par ouverture et quatre états.",
+    "inside": "Les vingt-cinq portes intérieures gardent leurs montants intacts à l’ouverture et à la fermeture."
+  },
+  "validation": {
+    "nodeTests": 6,
+    "presentationChecks": 357,
+    "chromium": "154.0.8037.57",
+    "preparedRoomCases": 18,
+    "blockedImageCases": 9,
+    "errors": [],
+    "samples": [
+      {
+        "id": "frame-breached",
+        "roomId": "v106-hadley",
+        "exitId": "hadley-to-mess",
+        "blocked": false,
+        "sha256": "8f92a932c3456b942ad08e36c3da10cc6792619e143976c385a446a9a486cef2"
+      },
+      {
+        "id": "frame-reverse",
+        "roomId": "v107-operations",
+        "exitId": "ops-to-logistics",
+        "blocked": false,
+        "sha256": "bd7b83ad1cd6dc254f01bd49678401262681f5a93d7219de16114f6263002ee4"
+      },
+      {
+        "id": "rail-intact",
+        "roomId": "v106-hadley",
+        "exitId": "hadley-to-ops",
+        "blocked": false,
+        "sha256": "24a25374debfadd8b1d67fd469250ca0f22fc22c7876821781f3f4ded9e25402"
+      },
+      {
+        "id": "rail-damaged",
+        "roomId": "v106-hadley",
+        "exitId": "hadley-to-ops",
+        "blocked": false,
+        "sha256": "9eea34aec5f86398ebb4fe469e11edfba14b17cf933651852d0c18ab5363630a"
+      },
+      {
+        "id": "rail-reinforced",
+        "roomId": "v106-hadley",
+        "exitId": "hadley-to-ops",
+        "blocked": false,
+        "sha256": "096b51e27ba2e2abf2393383f3bb2d94662ed00dde5ebfb1bda4c9272ece2eea"
+      },
+      {
+        "id": "rail-breached",
+        "roomId": "v106-hadley",
+        "exitId": "hadley-to-ops",
+        "blocked": false,
+        "sha256": "d2b8b5e567d5e1912b7dfabb92cbcfb7fc36be108e3d1920071c8b13bb4cb184"
+      },
+      {
+        "id": "reverse-damaged",
+        "roomId": "v107-operations",
+        "exitId": "ops-to-logistics",
+        "blocked": false,
+        "sha256": "809c9ff5665db1bb822efa389415ef5bd2ec320bd032875fef167ec2e9b949f7"
+      },
+      {
+        "id": "reverse-reinforced",
+        "roomId": "v107-operations",
+        "exitId": "ops-to-logistics",
+        "blocked": false,
+        "sha256": "e8628d0af2ce29fd6c05725e817b95057ab9832241a9dd50b4231bd76997e6f5"
+      },
+      {
+        "id": "reverse-breached",
+        "roomId": "v107-operations",
+        "exitId": "ops-to-logistics",
+        "blocked": false,
+        "sha256": "f2bfd2d0c3bbd7658db4524bcf10b7f57f4babf3af46b268f6fe2873e0d52fc8"
+      },
+      {
+        "id": "frame-breached",
+        "roomId": "v106-hadley",
+        "exitId": "hadley-to-mess",
+        "blocked": true
+      },
+      {
+        "id": "frame-reverse",
+        "roomId": "v107-operations",
+        "exitId": "ops-to-logistics",
+        "blocked": true
+      },
+      {
+        "id": "rail-intact",
+        "roomId": "v106-hadley",
+        "exitId": "hadley-to-ops",
+        "blocked": true
+      },
+      {
+        "id": "rail-damaged",
+        "roomId": "v106-hadley",
+        "exitId": "hadley-to-ops",
+        "blocked": true
+      },
+      {
+        "id": "rail-reinforced",
+        "roomId": "v106-hadley",
+        "exitId": "hadley-to-ops",
+        "blocked": true
+      },
+      {
+        "id": "rail-breached",
+        "roomId": "v106-hadley",
+        "exitId": "hadley-to-ops",
+        "blocked": true
+      },
+      {
+        "id": "reverse-damaged",
+        "roomId": "v107-operations",
+        "exitId": "ops-to-logistics",
+        "blocked": true
+      },
+      {
+        "id": "reverse-reinforced",
+        "roomId": "v107-operations",
+        "exitId": "ops-to-logistics",
+        "blocked": true
+      },
+      {
+        "id": "reverse-breached",
+        "roomId": "v107-operations",
+        "exitId": "ops-to-logistics",
+        "blocked": true
+      }
+    ]
+  },
+  "limits": [
+    "Vues statiques plaquées sur la géométrie de la salle. Les panneaux, les contacts et les sauvegardes restent régis par V114.",
+    "États préparés pour les vues Chromium. Les tests Node couvrent aussi une brèche native et la reprise de la sauvegarde. La campagne continue reste à valider.",
+    "Le mode inspection présente les montants intacts. La variante de brèche est réservée au mode opération.",
+    "La fidélité au film et les cycles complets restent à examiner."
+  ],
+  "filmFidelityValidated": false
+}

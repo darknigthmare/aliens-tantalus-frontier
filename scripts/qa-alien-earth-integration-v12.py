@@ -67,6 +67,68 @@ def read_storage(page, keys):
     return page.evaluate("ks=>Object.fromEntries(ks.map(k=>[k,localStorage.getItem(k)]))", keys)
 
 
+# A static, script-free document on the HTTP origin used by the game. A fresh
+# context is seeded once on this document. No route or init script can repeat
+# the write on a game navigation, reload, or history restoration.
+STORAGE_PATH = "/__earth-qa-initial-storage__.html"
+
+
+def serve_storage_document(handler):
+    body = b'<!doctype html><meta charset="utf-8"><title>Earth QA storage</title>'
+    handler.send_response(200)
+    handler.send_header("Content-Type", "text/html; charset=utf-8")
+    handler.send_header("Content-Length", str(len(body)))
+    handler.send_header("Content-Security-Policy", "default-src 'none'")
+    handler.send_header("Cache-Control", "no-store")
+    handler.end_headers()
+    handler.wfile.write(body)
+
+
+def verify_storage_bytes(page, expected, report, stage, initial=False):
+    """Compare a blind read with the independent fixture, recording only digests."""
+    wanted = dict(expected)
+    if initial:
+        wanted.setdefault(EARTH_KEY, None)
+    observed = read_storage(page, list(wanted))
+
+    def evidence(value):
+        if value is None:
+            return None
+        data = value.encode("utf-8")
+        return {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+
+    missing = [k for k, v in wanted.items() if v is not None and observed.get(k) is None]
+    changed = [k for k, v in wanted.items() if k not in missing and observed.get(k) != v]
+    result = {"stage": stage, "url": page.url, "beforeGame": initial,
+              "profileKeys": NATIVE_KEYS, "selectedProfile": observed.get(SELECTED_KEY),
+              "expected": {k: evidence(v) for k, v in wanted.items()},
+              "observed": {k: evidence(v) for k, v in observed.items()},
+              "missing": missing, "different": changed, "ok": observed == wanted}
+    report.setdefault("storageChecks", []).append(result)
+    if not result["ok"]:
+        reason = "Initial storage injection incomplete before game" if initial else "Native profile bytes or selected-profile marker changed"
+        raise AssertionError(f"{reason} at {stage}. Missing {missing}. Different {changed}.")
+
+
+def prepare_storage(page, origin, expected, report, stage):
+    if page.url != "about:blank":
+        raise AssertionError("Initial storage injection requires a fresh page")
+    for index, key in enumerate(NATIVE_KEYS, 1):
+        if key not in expected or json.loads(expected[key]).get("profile") != index:
+            raise AssertionError(f"Invalid native profile fixture {key}")
+    if expected.get(SELECTED_KEY) != "2":
+        raise AssertionError("Invalid selected profile fixture")
+    response = page.goto(origin + STORAGE_PATH, wait_until="load")
+    if not response or response.status != 200 or page.url != origin + STORAGE_PATH:
+        raise AssertionError("Neutral storage document unavailable")
+    page.evaluate("""entries=>{
+      if(document.scripts.length!==0 || localStorage.length!==0)
+        throw Error('Initial storage requires a script-free page and an empty origin');
+      for(const [key,value] of entries)localStorage.setItem(key,value);
+    }""", list(expected.items()))
+    verify_storage_bytes(page, expected, report, stage, initial=True)
+
+
 def document_observation(page):
     """Read document, history-entry and audio identity without changing state."""
     return page.evaluate("""() => {
@@ -272,6 +334,10 @@ def main():
     class QuietHandler(handler.func):
         def __init__(self, *a, **kw):
             super().__init__(*a, directory=str(args.root), **kw)
+        def do_GET(self):
+            if self.path == STORAGE_PATH:
+                return serve_storage_document(self)
+            super().do_GET()
         def log_message(self, *_):
             pass
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler)
@@ -295,12 +361,42 @@ def main():
             return p.chromium.launch(executable_path=executable, headless=True, args=browser_args, ignore_default_args=ignored)
         browser = launch_browser()
         report["browser"] = browser.version
-        def new_context(with_earth=False, earth_override=None):
+        def wait_for_menu_audio(pg, stage):
+            # NETWORK_IDLE and buffered can be true before a Chromium Blob
+            # range completes. Verify actual playback and the bytes handed to
+            # the media element. No media request failure is exempt.
+            pg.wait_for_function('''() => {
+              const a=globalThis.__ATF_AUDIO_V77__;
+              if(!a || a.disposed || a.scene!=='menu')return false;
+              return a.musicStatus==='playing' && [...a.musicVoices].some(({scene,stopping,audio})=>
+                scene==='menu' && !stopping && !audio.paused && !audio.error
+                && audio.readyState===HTMLMediaElement.HAVE_ENOUGH_DATA
+                && audio.networkState===HTMLMediaElement.NETWORK_IDLE
+                && Number.isFinite(audio.duration) && audio.currentTime>0
+                && audio.buffered.length>0 && audio.buffered.end(audio.buffered.length-1)>=audio.duration-.05);
+            }''', timeout=45000)
+            assert not report['resourceErrors'], f'Failed resource before {stage}: {report["resourceErrors"][:2]}'
+            tracks = pg.evaluate('''async () => Promise.all([...globalThis.__ATF_AUDIO_V77__.musicVoices].map(async ({audio, scene}) => {
+              const src = audio.currentSrc, inline = src.startsWith('data:audio/webm;base64,');
+              const bytes = inline ? Uint8Array.from(atob(src.slice(src.indexOf(',')+1)), c => c.charCodeAt(0)) : null;
+              const hash = bytes && new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+              return {scene, inline, bytes:bytes?.length, sha256:hash && [...hash].map(n=>n.toString(16).padStart(2,'0')).join(''),
+                ready:audio.readyState,network:audio.networkState,time:audio.currentTime,duration:audio.duration,
+                buffered:audio.buffered.length?audio.buffered.end(audio.buffered.length-1):0};
+            }))''')
+            report.setdefault('menuAudioTransfers', []).append({
+                'stage': stage, 'tracks': tracks, 'status': pg.evaluate('globalThis.__ATF_AUDIO_V77__.musicStatus')})
+            assert len(tracks) == 1 and tracks[0]['scene'] == 'menu' and tracks[0]['inline'], tracks
+            expected = args.source_root / 'assets/audio/music/menu.webm'
+            assert tracks[0]['bytes'] == expected.stat().st_size
+            assert tracks[0]['sha256'] == hashlib.sha256(expected.read_bytes()).hexdigest(), tracks
+            assert not report['resourceErrors'], report['resourceErrors']
+
+        def new_context(stage, with_earth=False, earth_override=None):
             storage = dict(fixture["native"])
             if with_earth:
                 storage[EARTH_KEY] = earth_override if earth_override is not None else fixture["earth"]
-            context = browser.new_context(viewport={"width": 1440, "height": 900}, accept_downloads=True,
-                storage_state={"cookies": [], "origins": [{"origin": origin, "localStorage": [{"name": k, "value": v} for k, v in storage.items()]}]})
+            context = browser.new_context(viewport={"width": 1440, "height": 900}, accept_downloads=True)
             context.tracing.start(screenshots=args.trace_mode == "full", snapshots=args.trace_mode == "full", sources=False)
             contexts.append(context)
             pg = context.new_page()
@@ -311,22 +407,25 @@ def main():
                     report["resourceErrors"].append({"status": response.status, "url": response.url})
             pg.on("response", response_check)
             pg.on("requestfailed", lambda req: report["resourceErrors"].append({"url": req.url, "failure": req.failure}))
+            prepare_storage(pg, origin, storage, report, stage)
             return context, pg
         def passed(name, **details):
             report["checks"].append({"name": name, "ok": True, **details})
             (args.output / "earth-v12-browser-progress.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
             print("PASS " + name, flush=True)
         def native_intact(pg):
-            actual = read_storage(pg, list(fixture["native"]))
-            assert actual == fixture["native"], "Native profile bytes or selected-profile marker changed"
+            verify_storage_bytes(pg, fixture["native"], report, "native-integrity")
 
         if args.scenario == "all":
-            existing_context, page = new_context(with_earth=True)
+            existing_context, page = new_context("existing-title", with_earth=True)
             if not args.skip_title:
                 page.goto(host_url, wait_until="networkidle")
+                page.locator('#intro-v188').wait_for(state='detached')
                 page.locator('#title-start').click()
+                page.locator('#title-dlc').click()
                 page.locator('#title-alien-earth').wait_for()
                 native_intact(page)
+                wait_for_menu_audio(page, 'first-launch')
                 page.locator('#title-alien-earth').click()
                 page.wait_for_url("**/dlc/alien-earth/v12/**", timeout=15000)
                 passed("host UI launches Earth")
@@ -334,7 +433,10 @@ def main():
                 page.goto(earth_url, wait_until="networkidle")
             page.locator('#shell[data-state="title"]').wait_for()
             assert page.evaluate("()=>typeof window.__EARTH_QA") == "undefined", "QA observer exposed on normal route"
-            assert "12.0.0" in page.locator("#panel").inner_text(), "Title version is not 12.0.0"
+            title_text = page.locator("#panel").inner_text()
+            assert "TANTALUS FRONTIER · ARCHIVES PRODIGY" in title_text, "Reviewed Earth expedition voice is missing"
+            assert "Dialogues et plans originaux · Les enfants de Neverland." in title_text, "Reviewed Earth title line is missing"
+            assert "Crédits · œuvre de fan d’après la saison 1 d’Alien: Earth, sans lien avec les ayants droit. Contient des révélations." in title_text, "Real Earth fan-work credit is missing"
             page.evaluate("()=>document.dispatchEvent(new Event('visibilitychange'))")
             page.wait_for_timeout(200)
             assert read_storage(page, [EARTH_KEY])[EARTH_KEY] == fixture["earth"], "Title/visibility overwrote existing Earth save"
@@ -345,7 +447,7 @@ def main():
             existing_context.close();contexts.remove(existing_context)
             browser.close();browser = launch_browser()
 
-            context, page = new_context()
+            context, page = new_context("fresh-title")
             page.goto(earth_url + "?qa=1", wait_until="networkidle")
             page.wait_for_function("()=>!!window.__EARTH_QA")
             page.evaluate("()=>document.dispatchEvent(new Event('visibilitychange'))")
@@ -426,8 +528,15 @@ def main():
                 link = page.locator('[data-act="host"]')
                 assert link.count(), "Missing real host return button"
                 link.first.click()
-                page.wait_for_url(lambda url: "/dlc/alien-earth/" not in url, timeout=15000)
-                assert "/dlc/alien-earth/" not in page.url, "Host return link did not leave DLC"
+                # This context opened the DLC directly. Wait for navigation
+                # first and give the full host its own loading budget. A
+                # completed URL change alone is insufficient on a slow build.
+                page.wait_for_url(lambda url: "/dlc/alien-earth/" not in url, wait_until="commit", timeout=15000)
+                page.wait_for_function("""() => document.readyState === 'complete'
+                    && document.visibilityState === 'visible'""", timeout=60000)
+                assert page.url.startswith(host_url) and "/dlc/alien-earth/" not in page.url, "Host return link did not leave DLC"
+                page.locator('#intro-v188').wait_for(state='detached')
+                page.locator('#title-start:visible, #title-dlc:visible, #title-alien-earth:visible').first.click(trial=True)
                 native_intact(page)
                 passed("host return link works and preserves native profiles")
             assert report["pageErrors"] == [], f"Browser page errors: {report['pageErrors']}"
@@ -439,7 +548,7 @@ def main():
 
             # Explicit synthetic checkpoint, kept separate from the physical R01/R02
             # journey above. No QA mutator, teleporter or progression action is used.
-            scene_context, page = new_context(with_earth=True, earth_override=fixture["zoo"])
+            scene_context, page = new_context("zoo-checkpoint", with_earth=True, earth_override=fixture["zoo"])
             page.goto(earth_url + "?qa=1", wait_until="networkidle")
             page.locator('[data-act="continue"]').click()
             page.wait_for_function("()=>window.__EARTH_QA.state().room==='R18'")
@@ -472,21 +581,25 @@ def main():
             # reinjection between cycles. This specifically covers the earlier
             # crash observed after loading the host's decoded image atlases.
             browser.close();browser = launch_browser(ordinary=True)
-            repeated_context, page = new_context(with_earth=True)
+            repeated_context, page = new_context("host-roundtrips", with_earth=True)
             page.add_init_script("""window.__ATF_QA_PAGESHOWS=[];addEventListener('pageshow',e=>window.__ATF_QA_PAGESHOWS.push({persisted:e.persisted,url:location.href,timeOrigin:performance.timeOrigin}));""")
             report["hostDocumentObservations"] = []
             cycles = []
             report["sameBrowserRoundTrips"] = {"cycles": cycles, "browserResetBetweenCycles": False, "backForwardCacheDisableFlagRemoved": True, "status": "running"}
             page.goto(host_url, wait_until="networkidle")
             for cycle in (1, 2):
-                page.locator('#title-start:visible, #title-alien-earth:visible').first.wait_for()
+                page.locator('#intro-v188').wait_for(state='detached')
+                page.locator('#title-start:visible, #title-dlc:visible, #title-alien-earth:visible').first.wait_for()
                 if page.locator('#title-start').is_visible():
                     page.locator('#title-start').click()
+                if page.locator('#title-dlc').is_visible():
+                    page.locator('#title-dlc').click()
                 page.locator('#title-alien-earth').wait_for()
                 native_intact(page)
                 assert read_storage(page, [EARTH_KEY])[EARTH_KEY] == fixture["earth"]
                 native_before = document_observation(page)
                 report["hostDocumentObservations"].append({"cycle": cycle, "stage": "native-before-earth", **native_before})
+                wait_for_menu_audio(page, f'roundtrip-{cycle}')
                 page.locator('#title-alien-earth').click()
                 page.wait_for_url("**/dlc/alien-earth/v12/**", timeout=15000)
                 page.locator('#shell[data-state="title"]').wait_for()
@@ -501,8 +614,25 @@ def main():
                     page.go_back(wait_until="commit")
                     return_method = "real browser history back"
                 page.wait_for_url(lambda url: "/dlc/alien-earth/" not in url, wait_until="commit", timeout=15000)
-                page.wait_for_load_state("networkidle")
-                page.wait_for_timeout(300)
+                # A restored page has already finished loading. Chromium emits a
+                # persisted pageshow, but may never emit a second networkidle.
+                # Inspect the latest return only, then check the menu is usable
+                # regardless of whether this is a restoration or a fresh load.
+                page.wait_for_function("""() => document.readyState === 'complete'
+                    && document.visibilityState === 'visible'
+                    && window.__ATF_QA_PAGESHOWS?.length > 0""")
+                restored = page.evaluate("() => window.__ATF_QA_PAGESHOWS.at(-1).persisted")
+                if not restored:
+                    page.wait_for_load_state("networkidle")
+                button = page.locator('#title-start:visible, #title-dlc:visible, #title-alien-earth:visible').first
+                button.click(trial=True)
+                if restored:
+                    wait_for_menu_audio(page, f'restored-{cycle}')
+                report.setdefault("restorations", []).append({
+                    "cycle": cycle, "fromCache": restored, "networkIdleChecked": not restored,
+                    "actionableMenu": True,
+                })
+                page.screenshot(path=str(args.output / f"host-after-return-{cycle}.png"))
                 native_intact(page)
                 assert read_storage(page, [EARTH_KEY])[EARTH_KEY] == fixture["earth"], "Repeated return changed Earth bytes"
                 native_after = document_observation(page)
@@ -525,7 +655,7 @@ def main():
             browser.close();browser = launch_browser()
             portable = args.standalone.resolve()
             assert portable.is_file(), f"Portable HTML missing: {portable}"
-            portable_context, page = new_context()
+            portable_context, page = new_context("portable")
             remote_requests = []
             page.on("request", lambda req: remote_requests.append(req.url) if req.url.startswith(("https://", "http://")) else None)
             page.add_init_script("""window.__EARTH_RASTER_QA_EVENTS=[];document.addEventListener('earth-raster-ready-v12',e=>window.__EARTH_RASTER_QA_EVENTS.push({...e.detail}));""")

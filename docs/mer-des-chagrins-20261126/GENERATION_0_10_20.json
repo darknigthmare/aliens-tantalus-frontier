@@ -1,0 +1,249 @@
+{
+  "schema": 1,
+  "version": "0.10.20",
+  "date": "2026-12-14",
+  "parentCommit": "41a1f07184c3d79f42addbb9c81969a4e33b39ed",
+  "newOriginalPngs": 9,
+  "successfulImageCalls": 9,
+  "admittedPngs": 9,
+  "supersededCandidates": [],
+  "refusedNewAssetIds": [],
+  "reusedProjectAssetIds": [],
+  "refusedRequests": [],
+  "generator": "image_gen",
+  "transparentBackground": true,
+  "pixelEditing": false,
+  "canonicalOneToOneCertified": false,
+  "projectSources": [
+    {
+      "path": "dlc/sea-of-sorrows/data/campaign.json",
+      "sha256": "9e6a975031967dc2a18709f24e6cc23523c2418c827c8af6ac09a63e6a0bddf0"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/src/core.js",
+      "sha256": "987dfd21417803619c2dfbe655f9daba090684d88a27ae3f406cf7988fb7001d"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/effects/foam.png",
+      "sha256": "1c931f31666534b6fbe70235d2faba7ae647ac9cf1a4d6f2696878583d2dbdee"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/effects/flame.png",
+      "sha256": "9f338786aedd57ce4543ed7058b1b2a3e7abc9ee6ce0aee580185c26966eafc4"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/effects/impact.png",
+      "sha256": "12f7f250107c45bc671d8b1b3b9fb88f3ea7eb74ea0d470ad1cba9b62cd98528"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/effects/muzzle.png",
+      "sha256": "e52dd7f8d42da158100f33bb357e5e98b4abadb43eb0220a9f4af32cd4efe526"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/badejo.png",
+      "sha256": "2c7695a8c524955cfac625ec900319a3cb3c78e62b36245a5397e90d8b0ee7d5"
+    }
+  ],
+  "assets": [
+    {
+      "id": "effects/foam-rise",
+      "label": "Mousse · expansion",
+      "path": "dlc/sea-of-sorrows-visual/sprites/effects/foam-rise.png",
+      "sha256": "0b3fd0331d6e806a218a0385499ac25c5398f2909290750477b36eb629481f10",
+      "sizeBytes": 391512,
+      "width": 1774,
+      "height": 887,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Image de début de l’effet temporaire. Affichage lié à la durée de l’événement natif, sans restriction à une salle.",
+      "adaptation": "Dessin interprété pour le jeu. Apparence canonique non certifiée.",
+      "roomIds": [],
+      "prompt": "One individual transparent PNG effect sprite for the supplied side-view game, drawn as the next distinct key pose of this reference in exactly the same hand-painted style and palette. Landscape 2:1. Repaint the exact same ivory wet foam as the FIRST instant of its growth, one low compact oval mound of glossy small tightly packed bubbles with just two slightly bigger bulges starting to crest near center. Lower, narrower and smaller footprint than the reference. Same low three quarter camera facing the heap. Cream olive shadows, wet highlights. Softly scalloped edge. One small cluster, no floor, no shadow. Whole effect comfortably within canvas, generous transparent padding at every edge. True transparent background. No text, no mockup, no checkerboard, no panels, no other subjects.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/effects/foam.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/effects/foam.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "1c931f31666534b6fbe70235d2faba7ae647ac9cf1a4d6f2696878583d2dbdee"
+    },
+    {
+      "id": "effects/foam-fade",
+      "label": "Mousse · effondrement",
+      "path": "dlc/sea-of-sorrows-visual/sprites/effects/foam-fade.png",
+      "sha256": "27bf14c5c94049e3864b1377ba10cd5c113b565a81ffd7672cd93d32da69df3c",
+      "sizeBytes": 813405,
+      "width": 1774,
+      "height": 887,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Image de fin de l’effet temporaire. Affichage lié à la durée de l’événement natif, sans restriction à une salle.",
+      "adaptation": "Dessin interprété pour le jeu. Apparence canonique non certifiée.",
+      "roomIds": [],
+      "prompt": "One individual transparent PNG effect sprite for the supplied side-view game, drawn as the next distinct key pose of this reference in exactly the same hand-painted style and palette. Landscape 2:1. Repaint the same ivory wet foam as the FINAL collapsed remnant. The heap has subsided into an extremely low wide broken oval of foam residue on invisible ground. Tiny clumps of dense cream bubbles spread out, a few individual larger bubbles at left and right, shallow center with a small opening, freshly popped bubbles. Same low three quarter camera, cream olive shadows and wet highlights. No floor, no shadow. Whole effect comfortably within canvas, generous transparent padding at every edge. True transparent background. No text, no mockup, no checkerboard, no panels, no other subjects.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/effects/foam.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/effects/foam.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "1c931f31666534b6fbe70235d2faba7ae647ac9cf1a4d6f2696878583d2dbdee"
+    },
+    {
+      "id": "effects/flame-rise",
+      "label": "Flamme · apparition",
+      "path": "dlc/sea-of-sorrows-visual/sprites/effects/flame-rise.png",
+      "sha256": "ba39e1541334738ff0eb5d1152178d40fd08dabf1c495f4bffd0350ae26cea77",
+      "sizeBytes": 171219,
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Image de début de l’effet temporaire. Affichage lié à la durée de l’événement natif, sans restriction à une salle.",
+      "adaptation": "Dessin interprété pour le jeu. Apparence canonique non certifiée.",
+      "roomIds": [],
+      "prompt": "One individual transparent PNG effect sprite for the supplied side-view game, drawn as the next distinct key pose of this reference in exactly the same hand-painted style and palette. Ultra-wide landscape 3:1. Paint an earlier frame of this same horizontal streak of orange fire. Render a much thinner and shorter single pointed tongue of fire, first growing to the right with two little curling tips. A bright hot thread of alabaster at the heart widening into luminous yellow, wrapped in vermilion and red. Horizontal centerline aligned through the left point. Leave generous transparent margins. Whole effect comfortably within canvas, generous transparent padding at every edge. True transparent background. No text, no mockup, no checkerboard, no panels, no other subjects.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/effects/flame.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/effects/flame.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "9f338786aedd57ce4543ed7058b1b2a3e7abc9ee6ce0aee580185c26966eafc4"
+    },
+    {
+      "id": "effects/flame-fade",
+      "label": "Flamme · extinction",
+      "path": "dlc/sea-of-sorrows-visual/sprites/effects/flame-fade.png",
+      "sha256": "a82ba41e9009e83d2378d73ed7ea41fd0d5738572689bf611129794f81dfecfa",
+      "sizeBytes": 222719,
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Image de fin de l’effet temporaire. Affichage lié à la durée de l’événement natif, sans restriction à une salle.",
+      "adaptation": "Dessin interprété pour le jeu. Apparence canonique non certifiée.",
+      "roomIds": [],
+      "prompt": "One individual transparent PNG effect sprite for the supplied side-view game, drawn as the next distinct key pose of this reference in exactly the same hand-painted style and palette. Ultra-wide landscape 3:1. Paint the final frame of the same orange fire as it extinguishes. About four delicate thin residual torn flame wisps separated by clear air. Arrange on a shared horizontal left-to-right axis, mostly on the right, a fine orange thread at left then an airy curled, broken translucent orange-red ribbon toward the right with very few golden highlights. Very little white. No solid central mass, no smoke or background. Whole effect comfortably within canvas, generous transparent padding at every edge. True transparent background. No text, no mockup, no checkerboard, no panels, no other subjects.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/effects/flame.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/effects/flame.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "9f338786aedd57ce4543ed7058b1b2a3e7abc9ee6ce0aee580185c26966eafc4"
+    },
+    {
+      "id": "effects/impact-rise",
+      "label": "Impact · éclat",
+      "path": "dlc/sea-of-sorrows-visual/sprites/effects/impact-rise.png",
+      "sha256": "faaadcac9ba1654bae2803eff6ed40e71a7d4b1027f2ee4d875ad3dfcb8d48d3",
+      "sizeBytes": 714191,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Image de début de l’effet temporaire. Affichage lié à la durée de l’événement natif, sans restriction à une salle.",
+      "adaptation": "Dessin interprété pour le jeu. Apparence canonique non certifiée.",
+      "roomIds": [],
+      "prompt": "One individual transparent PNG effect sprite for the supplied side-view game, drawn as the next distinct key pose of this reference in exactly the same hand-painted style and palette. Landscape 3:2. An earlier animation frame of this same game effect. Small tightly concentrated flash at exact center. Bright warm ivory pinprick with a few ochre silver flecks only just separating from the core, small delicate pale gold translucent bloom. Short unequal rays only, no long streaks yet. Occupies just middle third of canvas. Rich painterly detail. Transparent clean air around it. Whole effect comfortably within canvas, generous transparent padding at every edge. True transparent background. No text, no mockup, no checkerboard, no panels, no other subjects.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/effects/impact.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/effects/impact.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "12f7f250107c45bc671d8b1b3b9fb88f3ea7eb74ea0d470ad1cba9b62cd98528"
+    },
+    {
+      "id": "effects/impact-fade",
+      "label": "Impact · dispersion",
+      "path": "dlc/sea-of-sorrows-visual/sprites/effects/impact-fade.png",
+      "sha256": "05b31eb15c00f3e036e8d10cf92c51c24830458f83ec3901d570422b3b114d68",
+      "sizeBytes": 782587,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Image de fin de l’effet temporaire. Affichage lié à la durée de l’événement natif, sans restriction à une salle.",
+      "adaptation": "Dessin interprété pour le jeu. Apparence canonique non certifiée.",
+      "roomIds": [],
+      "prompt": "One individual transparent PNG effect sprite for the supplied side-view game, drawn as the next distinct key pose of this reference in exactly the same hand-painted style and palette. Landscape 3:2. Repaint the effect a moment AFTER this frame. Center entirely transparent where the flash has already vanished. Only a sparse radial scattering of tiny bronze-gray chips and a few fine short, fading pale golden flecks carried outward along the same directions as reference. Widely spaced floating specks around an empty middle following an irregular oval centered on canvas. No flash, no central star, no backdrop. Whole effect comfortably within canvas, generous transparent padding at every edge. True transparent background. No text, no mockup, no checkerboard, no panels, no other subjects.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/effects/impact.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/effects/impact.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "12f7f250107c45bc671d8b1b3b9fb88f3ea7eb74ea0d470ad1cba9b62cd98528"
+    },
+    {
+      "id": "effects/muzzle-rise",
+      "label": "Lueur ambrée · apparition",
+      "path": "dlc/sea-of-sorrows-visual/sprites/effects/muzzle-rise.png",
+      "sha256": "a1ac91f6158dc75865783ee18b794a62e738f8297d710a9e920ecbc04ba3abc0",
+      "sizeBytes": 92245,
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Image de début de l’effet temporaire. Affichage lié à la durée de l’événement natif, sans restriction à une salle.",
+      "adaptation": "Dessin interprété pour le jeu. Apparence canonique non certifiée.",
+      "roomIds": [],
+      "prompt": "Paint one individual transparent PNG effect sprite as a distinct animation frame of this exact graphic of an abstract amber light streak. Same painterly arcade game style, use the same golden ochres, bright amber and pale yellows. Wide landscape 3:1. Very early growing frame. Draw a small tightly concentrated lance of light with an intense small ivory center, just beginning to fork into two short golden prongs. Preserve the needle-fine point on the left end and the centerline running horizontally towards the right. Only occupy the central third of the picture. True alpha transparent background, clean cutout with generous transparent padding at every edge. Just the light itself. No objects, no people, no text, no mockup, no checkerboard, no background, no panels.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/effects/muzzle.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/effects/muzzle.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "e52dd7f8d42da158100f33bb357e5e98b4abadb43eb0220a9f4af32cd4efe526"
+    },
+    {
+      "id": "effects/muzzle-fade",
+      "label": "Lueur ambrée · dispersion",
+      "path": "dlc/sea-of-sorrows-visual/sprites/effects/muzzle-fade.png",
+      "sha256": "26b43f59480b0b37da777e1b7ba003ab142a15aec2298eb3f86a6182bc61851d",
+      "sizeBytes": 188718,
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Image de fin de l’effet temporaire. Affichage lié à la durée de l’événement natif, sans restriction à une salle.",
+      "adaptation": "Dessin interprété pour le jeu. Apparence canonique non certifiée.",
+      "roomIds": [],
+      "prompt": "Paint one individual transparent PNG effect sprite as a distinct animation frame of this exact graphic of an abstract amber light streak. Same painterly arcade game style, use the same golden ochres, bright amber and pale yellows. Wide landscape 3:1. Very late frame of the fading glint. Draw just three tapered short, wispy, evenly separated shards of dim orange light traveling toward the right. Vanished center, transparent gap between streaks, minimal bright yellow, warm reddish tips. Echo the angular, almost straight forks of the source. Horizontal composition, with one high, one long central and one low shard. True alpha transparent background, clean cutout with generous transparent padding at every edge. Just the light itself. No objects, no people, no text, no mockup, no checkerboard, no background, no panels.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/effects/muzzle.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/effects/muzzle.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "e52dd7f8d42da158100f33bb357e5e98b4abadb43eb0220a9f4af32cd4efe526"
+    },
+    {
+      "id": "characters/worker",
+      "label": "Personnel · réception cryogénique (figuration originale)",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/worker.png",
+      "sha256": "6ede7ce167833e57b0567fd17b6724c6e01c966a74f533aa106e82f19d76cc2e",
+      "sizeBytes": 1702369,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Figuration collective à la réception de la cargaison en s38. Présence de décor dans la zone vitrée, sans ajout au nombre des acteurs de campagne.",
+      "adaptation": "Dessin interprété pour le jeu. Apparence canonique non certifiée.",
+      "roomIds": [
+        "s38"
+      ],
+      "prompt": "Create one original civilian staff member for an industrial sci-fi side-view game. Use the supplied game sprite solely as a reference for the illustration quality, distressed fabric detailing, proportions and neutral studio lighting. A distinct adult woman about age 45 with warm tan skin (#b59a79), dark chestnut hair (#474136) gathered into a neat low bun, focused calm expression, facing to the RIGHT in three-quarter side profile. Dressed in a grey sage green (#78857c) work jacket with a muted ivory shoulder yoke, charcoal undershirt high collar, plain dark utility trousers with knee patches, sturdy grey safety boots. Both hands empty at her sides. Grounded neutral standing pose with feet a little apart. This is a highly detailed realistic hand-painted game sprite, readably silhouetted at small scale. Full body, frame from head to both boot soles, entirely within the frame, 5 percent transparent margin above the head and below the soles. Portrait 2:3 canvas 1024 x 1536. The one whole figure only, true transparent background with clean alpha edges. No scenery, ground, shadows cast on a floor, props, cutaways, writing, logos, stars, colored glow or border.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/badejo.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/characters/badejo.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "2c7695a8c524955cfac625ec900319a3cb3c78e62b36245a5397e90d8b0ee7d5"
+    }
+  ]
+}

@@ -1,0 +1,5570 @@
+{
+  "schema": 1,
+  "version": "0.10.22",
+  "date": "2026-12-15",
+  "parentCommit": "0d37f37fe72997dc2fb9bad21cce218146956715",
+  "generationRecord": "GENERATION_0_10_22.json",
+  "originalCampaignChanged": false,
+  "canonicalOneToOneCertified": false,
+  "fullNovelCompared": false,
+  "browserFullCampaignPlayed": false,
+  "visualChecks": 163,
+  "metadata": {
+    "verifiedPngFiles": 276,
+    "verifiedBytes": 535148091,
+    "uniquePngHashes": 276,
+    "historicalPngFilesUnchanged": 119,
+    "historicalInventorySha256": "5aaa154ce42483758ffc2693dd117938f3c50fd4f3b50d01c17c3c99d746ee7e",
+    "previousEditionPngAndMetadataUnchanged": 274,
+    "previousEditionAssetRowsSha256": "a893c4a8a2cbbec215d240a26cfbcfc29b160a877b85dc8c75ec14fc5054eac8",
+    "newThisEditionPngFiles": 2,
+    "reusedThisEdition": 0,
+    "generatedThisEdition": 2,
+    "newSourcePngFiles": 156,
+    "categories": {
+      "characters": 63,
+      "corpses": 3,
+      "creatures": 6,
+      "decor": 76,
+      "devices": 6,
+      "doors": 5,
+      "effects": 18,
+      "equipment": 27,
+      "objectives": 5,
+      "obstacles": 6,
+      "organic": 1,
+      "parasites": 4,
+      "planets": 2,
+      "stretchers": 6,
+      "terrain": 22,
+      "weapons": 4,
+      "backdrop": 22
+    },
+    "browserGameplayCertified": false
+  },
+  "inputs": [
+    {
+      "path": "dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json",
+      "sha256": "99bae3ff0746ee83b367d6722e39d0d2d93637501585fd2e93531968f14801db"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/RUNTIME_MANIFEST.json",
+      "sha256": "a18db469a934300980d5e71f3b26baa8c37ae3dec5364f49b72472b78e5a9792"
+    },
+    {
+      "path": "docs/mer-des-chagrins-20261126/GENERATION_0_10_22.json",
+      "sha256": "7ad486bafb4c4e13287654571a336197bd40f7da2c8ed5897662c2d1426dc6ac"
+    },
+    {
+      "path": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_21.json",
+      "sha256": "ff96057beeff2738745ed93b136d7a641d5dfc202b59acc48d3ac859a0a9888b"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/data/campaign.json",
+      "sha256": "9e6a975031967dc2a18709f24e6cc23523c2418c827c8af6ac09a63e6a0bddf0"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/data/fidelity.json",
+      "sha256": "d96799d500c58e5cad44cb9042aacc569fe7b998569f738f97bb6f9e58b28359"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/src/core.js",
+      "sha256": "987dfd21417803619c2dfbe655f9daba090684d88a27ae3f406cf7988fb7001d"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/qa/tactical.cjs",
+      "sha256": "f5f6a7f59a2d202cbdf244b5c239d66d8b3399ea87eb72f0cb67dc04e820d618"
+    },
+    {
+      "path": "scripts/qa-mer-chantier-pass26.py",
+      "sha256": "73d0512612914210cc0540936dec82560737d8ed5f794e1371873175328d3089"
+    },
+    {
+      "path": "scripts/qa-mer-feedback-pass26.py",
+      "sha256": "6abeb93a93ed23afad8f2768f1b5d724775e9720fda09a0ac02cde72273c6df9"
+    },
+    {
+      "path": "scripts/qa-mer-galerie-pass26.py",
+      "sha256": "69c43922b1bb71140fac77d7dfd8ceaf4ca172176012afb72c05e190e6c3ecdc"
+    }
+  ],
+  "workLedger": {
+    "itemCount": 576,
+    "counts": {
+      "resolved-for-declared-scope": 537,
+      "partially-implemented": 12,
+      "open": 27
+    },
+    "priorResolved": 534,
+    "changedToResolved": 3,
+    "updatedPartial": 2
+  },
+  "coverage": {
+    "vehicles": {
+      "before": 6,
+      "after": 7,
+      "total": 8
+    },
+    "characters": {
+      "before": 62,
+      "after": 64,
+      "total": 74
+    },
+    "rescueReferences": {
+      "before": 0,
+      "after": 2,
+      "total": 2
+    },
+    "galleryPlayer": {
+      "before": 0,
+      "after": 25,
+      "total": 25
+    },
+    "siteFeedback": {
+      "before": 0,
+      "after": 4,
+      "total": 4
+    }
+  },
+  "engineJourneys": [
+    {
+      "resumeEach": false,
+      "storageTour": true,
+      "presentation": "HYBRID",
+      "difficulty": "exploration",
+      "passed": true,
+      "objectives": 33,
+      "rooms": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s06",
+        "s05",
+        "s07",
+        "s08",
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s41",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s42",
+        "s47",
+        "s48",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s43",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s44",
+        "s30",
+        "s31",
+        "s32",
+        "s33",
+        "s34",
+        "s35",
+        "s45",
+        "s49",
+        "s50",
+        "s36",
+        "s46",
+        "s37",
+        "s38",
+        "s39",
+        "s40"
+      ],
+      "ticks": 20201,
+      "simulationSeconds": 1010.0499999996291
+    },
+    {
+      "resumeEach": false,
+      "storageTour": true,
+      "presentation": "CLASSIC",
+      "difficulty": "exploration",
+      "passed": true,
+      "objectives": 33,
+      "rooms": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s06",
+        "s05",
+        "s07",
+        "s08",
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s41",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s42",
+        "s47",
+        "s48",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s43",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s44",
+        "s30",
+        "s31",
+        "s32",
+        "s33",
+        "s34",
+        "s35",
+        "s45",
+        "s49",
+        "s50",
+        "s36",
+        "s46",
+        "s37",
+        "s38",
+        "s39",
+        "s40"
+      ],
+      "ticks": 20468,
+      "simulationSeconds": 1023.399999999617
+    }
+  ],
+  "browser": {
+    "engine": "Chromium",
+    "version": "154.0.8037.57",
+    "source": "Local HTTP, dlc/sea-of-sorrows-visual/?qa et galerie.html",
+    "errors": [],
+    "method": "Chaque cycle de fouille compte une fois par mode, taille et orientation. L’interruption avec reprise, les mouvements réduits et le repli sans image comptent séparément. Chaque signal sonore et chaque série jouée par format de galerie comptent une fois.",
+    "nativeBrowserChecks": 127,
+    "cases": {
+      "excavatorCycles": 20,
+      "excavatorInterruption": 1,
+      "excavatorReducedMotion": 1,
+      "excavatorFallback": 1,
+      "feedbackCues": 4,
+      "galleryCycles": 100
+    }
+  },
+  "civilReferences": {
+    "sources": [
+      {
+        "id": "NOVEL-DE-CH01-04",
+        "tier": "primary-authorized-excerpt",
+        "continuity": "roman_2014",
+        "title": "James A. Moore, Alien – Jenseits der Sterne, trad. Kristof Kurz, Heyne, 2015, ISBN 9783641162610",
+        "url": "https://www.bic-media.com/books/content/shortened/9783641162610.epub",
+        "verifiedInThisPass": true,
+        "scope": "Extrait publié par Heyne via le lecteur de Penguin. Les mentions de traduction identifient Sea of Sorrows. Chapitres 1 à 3 et début du chapitre 4, du chantier de New Galveston au réveil sur le Carlyle.",
+        "limits": "Traduction allemande. La lecture s’arrête au chapitre 4, avant Chicago. Aucun portrait, trajet urbain ou passage final certifié.",
+        "verification": {
+          "date": "2026-12-15",
+          "status": 200,
+          "bytes": 727895,
+          "sha256": "235378dd2ed8a415e983a86182ef48040a39c4547349a69964598e35a466f9fa",
+          "publisherUrl": "https://www.penguin.de/buecher/james-a-moore-alien-jenseits-der-sterne/ebook/9783641162610",
+          "publisherLink": "Leseprobe",
+          "isbn": "9783641162610",
+          "language": "de",
+          "locatorRule": "Chaque paragraphe est un élément p non vide du XHTML indiqué. Compter à partir de 1, numéro de chapitre et titre compris. Les empreintes portent sur les octets décompressés de chaque fichier.",
+          "sections": [
+            {
+              "chapter": null,
+              "title": "Mentions de traduction",
+              "path": "OEBPS/6DC5CB073DD147D4A8ADB27F48D44570.xhtml",
+              "paragraphs": 15,
+              "bytes": 2646,
+              "sha256": "d77ff1c924296c944db0d7162f5a0cdd20ba30b28582a19546dd1df68a30a9f1"
+            },
+            {
+              "chapter": 1,
+              "title": "SCHWARZER SAND",
+              "path": "OEBPS/B79A057C7ED949A282D8D4374EBFE70E.xhtml",
+              "paragraphs": 51,
+              "bytes": 16571,
+              "sha256": "cd1ac5bd04beef988a5379ddab08d3bb4309e260ea63debf3e334465d1aaab2c"
+            },
+            {
+              "chapter": 2,
+              "title": "UNSICHERES TERRAIN",
+              "path": "OEBPS/3D3309D486D44597BA64B74EE8C3F93D.xhtml",
+              "paragraphs": 33,
+              "bytes": 8444,
+              "sha256": "c73a7052043e40c42fdf77eb30ad800d6d4e3dcd21de8a2f03f7bcd008c09f84"
+            },
+            {
+              "chapter": 3,
+              "title": "DER GERUCH",
+              "path": "OEBPS/55AD970DBA344F2A9702D0444C969B00.xhtml",
+              "paragraphs": 77,
+              "bytes": 17624,
+              "sha256": "8e2114b40d487ea52d76f223bd8acd0d54e7fd284d11b4d78314f13b0e77588e"
+            },
+            {
+              "chapter": 4,
+              "title": "IM UNGEWISSEN",
+              "path": "OEBPS/BF5CAC22EC47490BA234F91EE488A147.xhtml",
+              "paragraphs": 14,
+              "bytes": 2318,
+              "sha256": "6ceb0b822c7c89d60bbf82b3d79c46303efbb335e25697d8894c228341b48b8b"
+            }
+          ]
+        }
+      },
+      {
+        "id": "NOVEL-EN-CONTENTS",
+        "tier": "bibliographic-index",
+        "continuity": "roman_2014",
+        "title": "James A. Moore, Alien – Sea of Sorrows (Book 2), Titan Books, édition électronique 2014, ISBN 9781781162712",
+        "url": "https://books.google.com/books?id=3044CgAAQBAJ&printsec=frontcover",
+        "verifiedInThisPass": true,
+        "scope": "Sommaire du volume 3044CgAAQBAJ sur Google Books. Les identifiants PT désignent des positions de lecture propres à cette édition.",
+        "limits": "Le sommaire donne des titres et des positions. Il ne permet de confirmer aucune action, aucun déplacement ni la correspondance entre un chapitre et une salle.",
+        "verification": {
+          "date": "2026-12-15",
+          "status": 200,
+          "bytes": 35786,
+          "sha256": "83bb224a188d84034ed1e1737bae315011bfcf785ec7954ea85d92588e35aea5",
+          "isbn": "9781781162712",
+          "language": "en",
+          "positions": {
+            "PT9": "Black Sand",
+            "PT16": "Unsure Footing",
+            "PT20": "The Scent",
+            "PT28": "Adrift",
+            "PT34": "Home Again",
+            "PT45": "Paranoia",
+            "PT296": "Samples",
+            "PT300": "Plain Sight",
+            "PT308": "Deliveries"
+          }
+        }
+      },
+      {
+        "id": "US-CENSUS-IL-2024",
+        "tier": "official-geography",
+        "continuity": "real_world_2024",
+        "title": "U.S. Census Bureau, 2024 Gazetteer Files, Illinois, Places, GEOID 1714000",
+        "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_gaz_place_17.txt",
+        "verifiedInThisPass": true,
+        "scope": "Point interne de la commune de Chicago, Illinois, en degrés décimaux. La ligne est identifiable par GEOID et NAME.",
+        "limits": "Donnée réelle de 2024. Le point ne localise ni les intérieurs du jeu ni les arrêts de la liaison en 2497.",
+        "verification": {
+          "date": "2026-12-15",
+          "status": 200,
+          "bytes": 293852,
+          "sha256": "fd1e136173c6d1edd51d049e66e9cdef3884c3fa334972e87eaf748ad3a404a0",
+          "row": {
+            "GEOID": "1714000",
+            "NAME": "Chicago city",
+            "INTPTLAT": 41.837045,
+            "INTPTLONG": -87.684939
+          }
+        }
+      }
+    ],
+    "reviews": [
+      {
+        "workId": "MER-PERS-check-markowitz-W01",
+        "sourceIds": [
+          "NOVEL-DE-CH01-04",
+          "NOVEL-CH04",
+          "PROJECT-CAMPAIGN",
+          "PROJECT-FIDELITY"
+        ],
+        "note": "Chapitre 3, Der Geruch, §9, 23, 31, 48–49, 52 et 69. Appelée du camp avec Herschel après l’accident du carottier, Markowitz arrive avec la trousse, examine et anesthésie la blessure à la cuisse. La secouriste travaille en binôme et reste auprès de Decker lors de la crise. Référence limitée au secours en S02.",
+        "status": "resolved-for-declared-scope",
+        "limits": "Statut établi pendant le secours. Le devenir ultérieur, le grade, le portrait et le placement restent indéterminés. La médecin du Carlyle au chapitre 4 et le rôle composite medic gardent leur identité propre.",
+        "person": "Markowitz",
+        "chapter": 3,
+        "paragraphs": [
+          23,
+          31,
+          47,
+          48,
+          52,
+          55,
+          69
+        ],
+        "mentions": 9,
+        "roleParagraphs": [
+          9,
+          23,
+          48,
+          49
+        ],
+        "nextScene": {
+          "chapter": 4,
+          "paragraphs": [
+            9,
+            12
+          ],
+          "sourceId": "NOVEL-CH04"
+        },
+        "game": [
+          "s02/accident",
+          "s03/report_sent"
+        ]
+      },
+      {
+        "workId": "MER-PERS-check-herschel-W01",
+        "sourceIds": [
+          "NOVEL-DE-CH01-04",
+          "NOVEL-CH04",
+          "PROJECT-CAMPAIGN",
+          "PROJECT-FIDELITY"
+        ],
+        "note": "Chapitre 3, Der Geruch, §9, 23–24, 27, 31–32, 47–49 et 53. Herschel, secouriste du camp, intervient avec Markowitz après l’accident du carottier. Il appelle Rand, vérifie la situation auprès de Badejo, rassure Decker et dégage le vêtement autour de la plaie. Référence limitée au secours en S02.",
+        "status": "resolved-for-declared-scope",
+        "limits": "Statut établi pendant le secours. Le devenir ultérieur, le grade, le portrait et le placement restent indéterminés. La médecin du Carlyle au chapitre 4 et le rôle composite medic gardent leur identité propre.",
+        "person": "Herschel",
+        "chapter": 3,
+        "paragraphs": [
+          23,
+          24,
+          27,
+          31,
+          32,
+          47,
+          53
+        ],
+        "mentions": 8,
+        "roleParagraphs": [
+          9,
+          23,
+          48,
+          49
+        ],
+        "nextScene": {
+          "chapter": 4,
+          "paragraphs": [
+            9,
+            12
+          ],
+          "sourceId": "NOVEL-CH04"
+        },
+        "game": [
+          "s02/accident",
+          "s03/report_sent"
+        ]
+      },
+      {
+        "workId": "MER-PLANETE-lv178-W02",
+        "sourceIds": [
+          "NOVEL-DE-CH01-04",
+          "titan",
+          "PROJECT-CAMPAIGN"
+        ],
+        "note": "Le chapitre 1 (§3–5, 16, 18, 20) situe le sable noir au nord du point d’observation, sur près de 60 miles. New Galveston, alias LV-178, compte trois grandes villes reliées par train rapide et un chantier de quatrième ville. Le chapitre 2 (§3) place la dispute à environ 100 m de Decker. Au chapitre 3 (§53), Decker prend pour comparaison Rutledge, à 100 miles de là.",
+        "status": "partially-implemented",
+        "limits": "La comparaison avec Rutledge ne fournit ni cap ni itinéraire. Les coordonnées, les distances entre les villes et la carte complète restent inconnues. Les cases du jeu ne fixent aucune échelle physique.",
+        "game": [
+          "s01",
+          "s02/accident"
+        ],
+        "measures": [
+          {
+            "chapter": 1,
+            "paragraph": 5,
+            "subject": "Étendue de sable noir",
+            "qualifier": "près de",
+            "value": 60,
+            "unit": "mi"
+          },
+          {
+            "chapter": 2,
+            "paragraph": 3,
+            "subject": "Éloignement des mécaniciens lors de la dispute",
+            "qualifier": "environ",
+            "value": 100,
+            "unit": "m"
+          },
+          {
+            "chapter": 3,
+            "paragraph": 53,
+            "subject": "Comparaison avec Rutledge",
+            "qualifier": "distance évoquée",
+            "value": 100,
+            "unit": "mi"
+          }
+        ]
+      },
+      {
+        "workId": "MER-PLANETE-earth-W02",
+        "sourceIds": [
+          "NOVEL-DE-CH01-04",
+          "NOVEL-CH04",
+          "plot",
+          "US-CENSUS-IL-2024",
+          "PROJECT-CAMPAIGN"
+        ],
+        "note": "Le réveil sur le Carlyle est attesté dans les deux extraits du chapitre 4 (§12 en allemand). La dernière phrase de l’extrait anglais fixe 47 jours vers la Terre. Le résumé secondaire situe le retour à Chicago au Nouvel An 2497. Le point interne municipal du Census fournit un repère contemporain pour la ville.",
+        "status": "partially-implemented",
+        "limits": "Aucune distance interstellaire déductible du temps de vol. Les positions et distances entre la Commission, l’appartement et la consultation en 2497 restent inconnues. Les coordonnées municipales de 2024 ne doivent servir à géolocaliser aucune salle.",
+        "game": [
+          "s03/report_sent",
+          "s04/report_filed",
+          "s05/earth_done",
+          "s06/exam_done"
+        ],
+        "secondarySection": "plot#the-report-and-earth",
+        "transitDays": 47,
+        "contemporaryPlace": "1714000"
+      },
+      {
+        "workId": "MER-VEH-tram-W01",
+        "sourceIds": [
+          "NOVEL-DE-CH01-04",
+          "NOVEL-EN-CONTENTS",
+          "PROJECT-CAMPAIGN"
+        ],
+        "note": "Au chapitre 1 §18, les trains rapides relient les villes de New Galveston. Dans le jeu, link-04 relie la Commission et l’appartement sur Terre. « Home Again » et « Paranoia » donnent deux points de départ pour une vérification du trajet dans le roman.",
+        "status": "open",
+        "limits": "Le véhicule du déplacement terrestre reste à confirmer. Le tram S04–S05 est une adaptation. Les trains interurbains de LV-178 ne le justifient pas.",
+        "game": [
+          "s04",
+          "s05"
+        ],
+        "edgeId": "link-04",
+        "readingLeads": [
+          "PT34",
+          "PT45"
+        ]
+      },
+      {
+        "workId": "MER-LIEU-s37-W04",
+        "sourceIds": [
+          "plot",
+          "NOVEL-EN-CONTENTS",
+          "PROJECT-CAMPAIGN",
+          "PROJECT-CORE"
+        ],
+        "note": "Le résumé secondaire attribue à Muller et Dave l’embarquement des patients, puis l’intervention après la mort du pilote. Il associe Manning à la capture et Rollins à la réception. Les rubriques Samples, Plain Sight et Deliveries fournissent des pistes de lecture à la fin du volume.",
+        "status": "partially-implemented",
+        "limits": "Les titres du sommaire ne localisent pas à eux seuls le passage. La comparaison des gestes et de leur ordre exige encore le texte intégral de la séquence. La scène du jeu demeure condensée.",
+        "game": [
+          "s34/hosts_secured",
+          "s11/beacon_lit",
+          "s37/live_capture",
+          "s38/specimens_delivered"
+        ],
+        "secondarySections": [
+          "plot#evacuation-and-the-live-capture",
+          "plot#decker-back-to-hypersleep"
+        ],
+        "readingLeads": [
+          "PT296",
+          "PT300",
+          "PT308"
+        ]
+      }
+    ]
+  },
+  "chantier": {
+    "scope": [
+      "s21"
+    ],
+    "operationId": "o07-02",
+    "views": [
+      {
+        "mode": "HYBRID",
+        "width": 1366,
+        "height": 768,
+        "direction": "left",
+        "frames": [
+          {
+            "name": "before",
+            "phase": "idle",
+            "elapsed": 0,
+            "complete": false,
+            "working": false,
+            "facing": -1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              414.07,
+              338.25
+            ],
+            "track": [
+              329.77,
+              320.13
+            ],
+            "trackEnd": [
+              426.35,
+              323.76
+            ],
+            "cameraPx": 819.6,
+            "edges": [
+              317.36,
+              208.85,
+              855.23,
+              211.49
+            ],
+            "flip": false
+          },
+          {
+            "name": "start",
+            "phase": "idle",
+            "elapsed": 0.25,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Pompe en marche",
+            "asset": "decor/excavator",
+            "pivot": [
+              414.07,
+              338.25
+            ],
+            "track": [
+              329.77,
+              320.13
+            ],
+            "trackEnd": [
+              426.35,
+              323.76
+            ],
+            "cameraPx": 819.6,
+            "edges": [
+              317.36,
+              208.85,
+              855.23,
+              211.49
+            ],
+            "flip": false
+          },
+          {
+            "name": "lower",
+            "phase": "lower",
+            "elapsed": 1,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Descente du bras",
+            "asset": "decor/excavator-lower",
+            "pivot": [
+              414.07,
+              338.25
+            ],
+            "track": [
+              329.77,
+              320.13
+            ],
+            "trackEnd": [
+              426.35,
+              323.76
+            ],
+            "cameraPx": 819.6,
+            "edges": [
+              317.36,
+              242.23,
+              857.42,
+              209.42
+            ],
+            "flip": false
+          },
+          {
+            "name": "curl",
+            "phase": "curl",
+            "elapsed": 2,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Repli du godet",
+            "asset": "decor/excavator-curl",
+            "pivot": [
+              414.07,
+              338.25
+            ],
+            "track": [
+              329.77,
+              320.13
+            ],
+            "trackEnd": [
+              426.35,
+              323.76
+            ],
+            "cameraPx": 819.6,
+            "edges": [
+              317.23,
+              208.72,
+              872.29,
+              211.36
+            ],
+            "flip": false
+          },
+          {
+            "name": "return",
+            "phase": "idle",
+            "elapsed": 2.75,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Retour du bras",
+            "asset": "decor/excavator",
+            "pivot": [
+              414.07,
+              338.25
+            ],
+            "track": [
+              329.77,
+              320.13
+            ],
+            "trackEnd": [
+              426.35,
+              323.76
+            ],
+            "cameraPx": 819.6,
+            "edges": [
+              317.36,
+              208.85,
+              855.23,
+              211.49
+            ],
+            "flip": false
+          },
+          {
+            "name": "complete",
+            "phase": "idle",
+            "elapsed": 3,
+            "complete": true,
+            "working": false,
+            "facing": -1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              414.07,
+              338.25
+            ],
+            "track": [
+              329.77,
+              320.13
+            ],
+            "trackEnd": [
+              426.35,
+              323.76
+            ],
+            "cameraPx": 819.6,
+            "edges": [
+              317.36,
+              208.85,
+              855.23,
+              211.49
+            ],
+            "flip": false
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "width": 1366,
+        "height": 768,
+        "direction": "right",
+        "frames": [
+          {
+            "name": "before",
+            "phase": "idle",
+            "elapsed": 0,
+            "complete": false,
+            "working": false,
+            "facing": 1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              414.07,
+              338.25
+            ],
+            "track": [
+              329.77,
+              320.13
+            ],
+            "trackEnd": [
+              426.35,
+              323.76
+            ],
+            "cameraPx": 819.6,
+            "edges": [
+              317.36,
+              208.85,
+              855.23,
+              211.49
+            ],
+            "flip": false
+          },
+          {
+            "name": "start",
+            "phase": "idle",
+            "elapsed": 0.25,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Pompe en marche",
+            "asset": "decor/excavator",
+            "pivot": [
+              414.07,
+              338.25
+            ],
+            "track": [
+              329.77,
+              320.13
+            ],
+            "trackEnd": [
+              426.35,
+              323.76
+            ],
+            "cameraPx": 819.6,
+            "edges": [
+              317.36,
+              208.85,
+              855.23,
+              211.49
+            ],
+            "flip": false
+          },
+          {
+            "name": "lower",
+            "phase": "lower",
+            "elapsed": 1,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Descente du bras",
+            "asset": "decor/excavator-lower",
+            "pivot": [
+              414.07,
+              338.25
+            ],
+            "track": [
+              329.77,
+              320.13
+            ],
+            "trackEnd": [
+              426.35,
+              323.76
+            ],
+            "cameraPx": 819.6,
+            "edges": [
+              317.36,
+              242.23,
+              857.42,
+              209.42
+            ],
+            "flip": false
+          },
+          {
+            "name": "curl",
+            "phase": "curl",
+            "elapsed": 2,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Repli du godet",
+            "asset": "decor/excavator-curl",
+            "pivot": [
+              414.07,
+              338.25
+            ],
+            "track": [
+              329.77,
+              320.13
+            ],
+            "trackEnd": [
+              426.35,
+              323.76
+            ],
+            "cameraPx": 819.6,
+            "edges": [
+              317.23,
+              208.72,
+              872.29,
+              211.36
+            ],
+            "flip": false
+          },
+          {
+            "name": "return",
+            "phase": "idle",
+            "elapsed": 2.75,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Retour du bras",
+            "asset": "decor/excavator",
+            "pivot": [
+              414.07,
+              338.25
+            ],
+            "track": [
+              329.77,
+              320.13
+            ],
+            "trackEnd": [
+              426.35,
+              323.76
+            ],
+            "cameraPx": 819.6,
+            "edges": [
+              317.36,
+              208.85,
+              855.23,
+              211.49
+            ],
+            "flip": false
+          },
+          {
+            "name": "complete",
+            "phase": "idle",
+            "elapsed": 3,
+            "complete": true,
+            "working": false,
+            "facing": 1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              414.07,
+              338.25
+            ],
+            "track": [
+              329.77,
+              320.13
+            ],
+            "trackEnd": [
+              426.35,
+              323.76
+            ],
+            "cameraPx": 819.6,
+            "edges": [
+              317.36,
+              208.85,
+              855.23,
+              211.49
+            ],
+            "flip": false
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "width": 1024,
+        "height": 576,
+        "direction": "left",
+        "frames": [
+          {
+            "name": "before",
+            "phase": "idle",
+            "elapsed": 0,
+            "complete": false,
+            "working": false,
+            "facing": -1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              310.4,
+              220.17
+            ],
+            "track": [
+              255.56,
+              208.38
+            ],
+            "trackEnd": [
+              318.39,
+              210.74
+            ],
+            "cameraPx": 614.4,
+            "edges": [
+              247.48,
+              135.94,
+              650.68,
+              137.66
+            ],
+            "flip": false
+          },
+          {
+            "name": "start",
+            "phase": "idle",
+            "elapsed": 0.25,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Pompe en marche",
+            "asset": "decor/excavator",
+            "pivot": [
+              310.4,
+              220.17
+            ],
+            "track": [
+              255.56,
+              208.38
+            ],
+            "trackEnd": [
+              318.39,
+              210.74
+            ],
+            "cameraPx": 614.4,
+            "edges": [
+              247.48,
+              135.94,
+              650.68,
+              137.66
+            ],
+            "flip": false
+          },
+          {
+            "name": "lower",
+            "phase": "lower",
+            "elapsed": 1,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Descente du bras",
+            "asset": "decor/excavator-lower",
+            "pivot": [
+              310.4,
+              220.17
+            ],
+            "track": [
+              255.56,
+              208.38
+            ],
+            "trackEnd": [
+              318.39,
+              210.74
+            ],
+            "cameraPx": 614.4,
+            "edges": [
+              247.48,
+              157.67,
+              652.11,
+              136.31
+            ],
+            "flip": false
+          },
+          {
+            "name": "curl",
+            "phase": "curl",
+            "elapsed": 2,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Repli du godet",
+            "asset": "decor/excavator-curl",
+            "pivot": [
+              310.4,
+              220.17
+            ],
+            "track": [
+              255.56,
+              208.38
+            ],
+            "trackEnd": [
+              318.39,
+              210.74
+            ],
+            "cameraPx": 614.4,
+            "edges": [
+              247.4,
+              135.86,
+              661.79,
+              137.58
+            ],
+            "flip": false
+          },
+          {
+            "name": "return",
+            "phase": "idle",
+            "elapsed": 2.75,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Retour du bras",
+            "asset": "decor/excavator",
+            "pivot": [
+              310.4,
+              220.17
+            ],
+            "track": [
+              255.56,
+              208.38
+            ],
+            "trackEnd": [
+              318.39,
+              210.74
+            ],
+            "cameraPx": 614.4,
+            "edges": [
+              247.48,
+              135.94,
+              650.68,
+              137.66
+            ],
+            "flip": false
+          },
+          {
+            "name": "complete",
+            "phase": "idle",
+            "elapsed": 3,
+            "complete": true,
+            "working": false,
+            "facing": -1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              310.4,
+              220.17
+            ],
+            "track": [
+              255.56,
+              208.38
+            ],
+            "trackEnd": [
+              318.39,
+              210.74
+            ],
+            "cameraPx": 614.4,
+            "edges": [
+              247.48,
+              135.94,
+              650.68,
+              137.66
+            ],
+            "flip": false
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "width": 1024,
+        "height": 576,
+        "direction": "right",
+        "frames": [
+          {
+            "name": "before",
+            "phase": "idle",
+            "elapsed": 0,
+            "complete": false,
+            "working": false,
+            "facing": 1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              310.4,
+              220.17
+            ],
+            "track": [
+              255.56,
+              208.38
+            ],
+            "trackEnd": [
+              318.39,
+              210.74
+            ],
+            "cameraPx": 614.4,
+            "edges": [
+              247.48,
+              135.94,
+              650.68,
+              137.66
+            ],
+            "flip": false
+          },
+          {
+            "name": "start",
+            "phase": "idle",
+            "elapsed": 0.25,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Pompe en marche",
+            "asset": "decor/excavator",
+            "pivot": [
+              310.4,
+              220.17
+            ],
+            "track": [
+              255.56,
+              208.38
+            ],
+            "trackEnd": [
+              318.39,
+              210.74
+            ],
+            "cameraPx": 614.4,
+            "edges": [
+              247.48,
+              135.94,
+              650.68,
+              137.66
+            ],
+            "flip": false
+          },
+          {
+            "name": "lower",
+            "phase": "lower",
+            "elapsed": 1,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Descente du bras",
+            "asset": "decor/excavator-lower",
+            "pivot": [
+              310.4,
+              220.17
+            ],
+            "track": [
+              255.56,
+              208.38
+            ],
+            "trackEnd": [
+              318.39,
+              210.74
+            ],
+            "cameraPx": 614.4,
+            "edges": [
+              247.48,
+              157.67,
+              652.11,
+              136.31
+            ],
+            "flip": false
+          },
+          {
+            "name": "curl",
+            "phase": "curl",
+            "elapsed": 2,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Repli du godet",
+            "asset": "decor/excavator-curl",
+            "pivot": [
+              310.4,
+              220.17
+            ],
+            "track": [
+              255.56,
+              208.38
+            ],
+            "trackEnd": [
+              318.39,
+              210.74
+            ],
+            "cameraPx": 614.4,
+            "edges": [
+              247.4,
+              135.86,
+              661.79,
+              137.58
+            ],
+            "flip": false
+          },
+          {
+            "name": "return",
+            "phase": "idle",
+            "elapsed": 2.75,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Retour du bras",
+            "asset": "decor/excavator",
+            "pivot": [
+              310.4,
+              220.17
+            ],
+            "track": [
+              255.56,
+              208.38
+            ],
+            "trackEnd": [
+              318.39,
+              210.74
+            ],
+            "cameraPx": 614.4,
+            "edges": [
+              247.48,
+              135.94,
+              650.68,
+              137.66
+            ],
+            "flip": false
+          },
+          {
+            "name": "complete",
+            "phase": "idle",
+            "elapsed": 3,
+            "complete": true,
+            "working": false,
+            "facing": 1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              310.4,
+              220.17
+            ],
+            "track": [
+              255.56,
+              208.38
+            ],
+            "trackEnd": [
+              318.39,
+              210.74
+            ],
+            "cameraPx": 614.4,
+            "edges": [
+              247.48,
+              135.94,
+              650.68,
+              137.66
+            ],
+            "flip": false
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "width": 844,
+        "height": 390,
+        "direction": "left",
+        "frames": [
+          {
+            "name": "before",
+            "phase": "idle",
+            "elapsed": 0,
+            "complete": false,
+            "working": false,
+            "facing": -1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              255.84,
+              134.69
+            ],
+            "track": [
+              222.32,
+              127.47
+            ],
+            "trackEnd": [
+              260.72,
+              128.91
+            ],
+            "cameraPx": 506.4,
+            "edges": [
+              217.38,
+              83.16,
+              549.71,
+              84.21
+            ],
+            "flip": false
+          },
+          {
+            "name": "start",
+            "phase": "idle",
+            "elapsed": 0.25,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Pompe en marche",
+            "asset": "decor/excavator",
+            "pivot": [
+              255.84,
+              134.69
+            ],
+            "track": [
+              222.32,
+              127.47
+            ],
+            "trackEnd": [
+              260.72,
+              128.91
+            ],
+            "cameraPx": 506.4,
+            "edges": [
+              217.38,
+              83.16,
+              549.71,
+              84.21
+            ],
+            "flip": false
+          },
+          {
+            "name": "lower",
+            "phase": "lower",
+            "elapsed": 1,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Descente du bras",
+            "asset": "decor/excavator-lower",
+            "pivot": [
+              255.84,
+              134.69
+            ],
+            "track": [
+              222.32,
+              127.47
+            ],
+            "trackEnd": [
+              260.72,
+              128.91
+            ],
+            "cameraPx": 506.4,
+            "edges": [
+              217.38,
+              96.45,
+              550.58,
+              83.39
+            ],
+            "flip": false
+          },
+          {
+            "name": "curl",
+            "phase": "curl",
+            "elapsed": 2,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Repli du godet",
+            "asset": "decor/excavator-curl",
+            "pivot": [
+              255.84,
+              134.69
+            ],
+            "track": [
+              222.32,
+              127.47
+            ],
+            "trackEnd": [
+              260.72,
+              128.91
+            ],
+            "cameraPx": 506.4,
+            "edges": [
+              217.33,
+              83.11,
+              556.49,
+              84.16
+            ],
+            "flip": false
+          },
+          {
+            "name": "return",
+            "phase": "idle",
+            "elapsed": 2.75,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Retour du bras",
+            "asset": "decor/excavator",
+            "pivot": [
+              255.84,
+              134.69
+            ],
+            "track": [
+              222.32,
+              127.47
+            ],
+            "trackEnd": [
+              260.72,
+              128.91
+            ],
+            "cameraPx": 506.4,
+            "edges": [
+              217.38,
+              83.16,
+              549.71,
+              84.21
+            ],
+            "flip": false
+          },
+          {
+            "name": "complete",
+            "phase": "idle",
+            "elapsed": 3,
+            "complete": true,
+            "working": false,
+            "facing": -1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              255.84,
+              134.69
+            ],
+            "track": [
+              222.32,
+              127.47
+            ],
+            "trackEnd": [
+              260.72,
+              128.91
+            ],
+            "cameraPx": 506.4,
+            "edges": [
+              217.38,
+              83.16,
+              549.71,
+              84.21
+            ],
+            "flip": false
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "width": 844,
+        "height": 390,
+        "direction": "right",
+        "frames": [
+          {
+            "name": "before",
+            "phase": "idle",
+            "elapsed": 0,
+            "complete": false,
+            "working": false,
+            "facing": 1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              255.84,
+              134.69
+            ],
+            "track": [
+              222.32,
+              127.47
+            ],
+            "trackEnd": [
+              260.72,
+              128.91
+            ],
+            "cameraPx": 506.4,
+            "edges": [
+              217.38,
+              83.16,
+              549.71,
+              84.21
+            ],
+            "flip": false
+          },
+          {
+            "name": "start",
+            "phase": "idle",
+            "elapsed": 0.25,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Pompe en marche",
+            "asset": "decor/excavator",
+            "pivot": [
+              255.84,
+              134.69
+            ],
+            "track": [
+              222.32,
+              127.47
+            ],
+            "trackEnd": [
+              260.72,
+              128.91
+            ],
+            "cameraPx": 506.4,
+            "edges": [
+              217.38,
+              83.16,
+              549.71,
+              84.21
+            ],
+            "flip": false
+          },
+          {
+            "name": "lower",
+            "phase": "lower",
+            "elapsed": 1,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Descente du bras",
+            "asset": "decor/excavator-lower",
+            "pivot": [
+              255.84,
+              134.69
+            ],
+            "track": [
+              222.32,
+              127.47
+            ],
+            "trackEnd": [
+              260.72,
+              128.91
+            ],
+            "cameraPx": 506.4,
+            "edges": [
+              217.38,
+              96.45,
+              550.58,
+              83.39
+            ],
+            "flip": false
+          },
+          {
+            "name": "curl",
+            "phase": "curl",
+            "elapsed": 2,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Repli du godet",
+            "asset": "decor/excavator-curl",
+            "pivot": [
+              255.84,
+              134.69
+            ],
+            "track": [
+              222.32,
+              127.47
+            ],
+            "trackEnd": [
+              260.72,
+              128.91
+            ],
+            "cameraPx": 506.4,
+            "edges": [
+              217.33,
+              83.11,
+              556.49,
+              84.16
+            ],
+            "flip": false
+          },
+          {
+            "name": "return",
+            "phase": "idle",
+            "elapsed": 2.75,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Retour du bras",
+            "asset": "decor/excavator",
+            "pivot": [
+              255.84,
+              134.69
+            ],
+            "track": [
+              222.32,
+              127.47
+            ],
+            "trackEnd": [
+              260.72,
+              128.91
+            ],
+            "cameraPx": 506.4,
+            "edges": [
+              217.38,
+              83.16,
+              549.71,
+              84.21
+            ],
+            "flip": false
+          },
+          {
+            "name": "complete",
+            "phase": "idle",
+            "elapsed": 3,
+            "complete": true,
+            "working": false,
+            "facing": 1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              255.84,
+              134.69
+            ],
+            "track": [
+              222.32,
+              127.47
+            ],
+            "trackEnd": [
+              260.72,
+              128.91
+            ],
+            "cameraPx": 506.4,
+            "edges": [
+              217.38,
+              83.16,
+              549.71,
+              84.21
+            ],
+            "flip": false
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "width": 390,
+        "height": 844,
+        "direction": "left",
+        "frames": [
+          {
+            "name": "before",
+            "phase": "idle",
+            "elapsed": 0,
+            "complete": false,
+            "working": false,
+            "facing": -1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              299.04,
+              357.32
+            ],
+            "track": [
+              238.16,
+              344.24
+            ],
+            "trackEnd": [
+              307.92,
+              346.86
+            ],
+            "cameraPx": 524.83,
+            "edges": [
+              229.19,
+              263.93,
+              21.11,
+              223.5
+            ],
+            "flip": false
+          },
+          {
+            "name": "start",
+            "phase": "idle",
+            "elapsed": 0.25,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Pompe en marche",
+            "asset": "decor/excavator",
+            "pivot": [
+              178.84,
+              357.32
+            ],
+            "track": [
+              117.96,
+              344.24
+            ],
+            "trackEnd": [
+              187.71,
+              346.86
+            ],
+            "cameraPx": 645.03,
+            "edges": [
+              108.99,
+              263.93,
+              141.31,
+              223.5
+            ],
+            "flip": false
+          },
+          {
+            "name": "lower",
+            "phase": "lower",
+            "elapsed": 1,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Descente du bras",
+            "asset": "decor/excavator-lower",
+            "pivot": [
+              156.83,
+              357.32
+            ],
+            "track": [
+              95.95,
+              344.24
+            ],
+            "trackEnd": [
+              165.71,
+              346.86
+            ],
+            "cameraPx": 667.04,
+            "edges": [
+              86.98,
+              288.03,
+              164.9,
+              222
+            ],
+            "flip": false
+          },
+          {
+            "name": "curl",
+            "phase": "curl",
+            "elapsed": 2,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Repli du godet",
+            "asset": "decor/excavator-curl",
+            "pivot": [
+              156.73,
+              357.32
+            ],
+            "track": [
+              95.85,
+              344.24
+            ],
+            "trackEnd": [
+              165.6,
+              346.86
+            ],
+            "cameraPx": 667.14,
+            "edges": [
+              86.79,
+              263.84,
+              175.75,
+              223.4
+            ],
+            "flip": false
+          },
+          {
+            "name": "return",
+            "phase": "idle",
+            "elapsed": 2.75,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Retour du bras",
+            "asset": "decor/excavator",
+            "pivot": [
+              156.73,
+              357.32
+            ],
+            "track": [
+              95.85,
+              344.24
+            ],
+            "trackEnd": [
+              165.6,
+              346.86
+            ],
+            "cameraPx": 667.14,
+            "edges": [
+              86.88,
+              263.93,
+              163.42,
+              223.5
+            ],
+            "flip": false
+          },
+          {
+            "name": "complete",
+            "phase": "idle",
+            "elapsed": 3,
+            "complete": true,
+            "working": false,
+            "facing": -1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              156.73,
+              357.32
+            ],
+            "track": [
+              95.85,
+              344.24
+            ],
+            "trackEnd": [
+              165.6,
+              346.86
+            ],
+            "cameraPx": 667.14,
+            "edges": [
+              86.88,
+              263.93,
+              163.42,
+              223.5
+            ],
+            "flip": false
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "width": 390,
+        "height": 844,
+        "direction": "right",
+        "frames": [
+          {
+            "name": "before",
+            "phase": "idle",
+            "elapsed": 0,
+            "complete": false,
+            "working": false,
+            "facing": 1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              153.88,
+              357.32
+            ],
+            "track": [
+              92.99,
+              344.24
+            ],
+            "trackEnd": [
+              162.75,
+              346.86
+            ],
+            "cameraPx": 670,
+            "edges": [
+              84.03,
+              263.93,
+              166.27,
+              223.5
+            ],
+            "flip": false
+          },
+          {
+            "name": "start",
+            "phase": "idle",
+            "elapsed": 0.25,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Pompe en marche",
+            "asset": "decor/excavator",
+            "pivot": [
+              147.85,
+              357.32
+            ],
+            "track": [
+              86.96,
+              344.24
+            ],
+            "trackEnd": [
+              156.72,
+              346.86
+            ],
+            "cameraPx": 676.03,
+            "edges": [
+              78,
+              263.93,
+              172.3,
+              223.5
+            ],
+            "flip": false
+          },
+          {
+            "name": "lower",
+            "phase": "lower",
+            "elapsed": 1,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Descente du bras",
+            "asset": "decor/excavator-lower",
+            "pivot": [
+              146.74,
+              357.32
+            ],
+            "track": [
+              85.86,
+              344.24
+            ],
+            "trackEnd": [
+              155.61,
+              346.86
+            ],
+            "cameraPx": 677.13,
+            "edges": [
+              76.89,
+              288.03,
+              174.99,
+              222
+            ],
+            "flip": false
+          },
+          {
+            "name": "curl",
+            "phase": "curl",
+            "elapsed": 2,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Repli du godet",
+            "asset": "decor/excavator-curl",
+            "pivot": [
+              146.74,
+              357.32
+            ],
+            "track": [
+              85.85,
+              344.24
+            ],
+            "trackEnd": [
+              155.61,
+              346.86
+            ],
+            "cameraPx": 677.14,
+            "edges": [
+              76.79,
+              263.84,
+              185.74,
+              223.4
+            ],
+            "flip": false
+          },
+          {
+            "name": "return",
+            "phase": "idle",
+            "elapsed": 2.75,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Retour du bras",
+            "asset": "decor/excavator",
+            "pivot": [
+              146.74,
+              357.32
+            ],
+            "track": [
+              85.85,
+              344.24
+            ],
+            "trackEnd": [
+              155.61,
+              346.86
+            ],
+            "cameraPx": 677.14,
+            "edges": [
+              76.89,
+              263.93,
+              173.41,
+              223.5
+            ],
+            "flip": false
+          },
+          {
+            "name": "complete",
+            "phase": "idle",
+            "elapsed": 3,
+            "complete": true,
+            "working": false,
+            "facing": 1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              146.74,
+              357.32
+            ],
+            "track": [
+              85.85,
+              344.24
+            ],
+            "trackEnd": [
+              155.61,
+              346.86
+            ],
+            "cameraPx": 677.14,
+            "edges": [
+              76.89,
+              263.93,
+              173.41,
+              223.5
+            ],
+            "flip": false
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "width": 320,
+        "height": 568,
+        "direction": "left",
+        "frames": [
+          {
+            "name": "before",
+            "phase": "idle",
+            "elapsed": 0,
+            "complete": false,
+            "working": false,
+            "facing": -1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              80.44,
+              180.2
+            ],
+            "track": [
+              35.49,
+              170.54
+            ],
+            "trackEnd": [
+              86.99,
+              172.47
+            ],
+            "cameraPx": 356.22,
+            "edges": [
+              28.87,
+              111.26,
+              188,
+              112.67
+            ],
+            "flip": false
+          },
+          {
+            "name": "start",
+            "phase": "idle",
+            "elapsed": 0.25,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Pompe en marche",
+            "asset": "decor/excavator",
+            "pivot": [
+              109.55,
+              180.2
+            ],
+            "track": [
+              64.6,
+              170.54
+            ],
+            "trackEnd": [
+              116.09,
+              172.47
+            ],
+            "cameraPx": 327.11,
+            "edges": [
+              57.98,
+              111.26,
+              158.89,
+              112.67
+            ],
+            "flip": false
+          },
+          {
+            "name": "lower",
+            "phase": "lower",
+            "elapsed": 1,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Descente du bras",
+            "asset": "decor/excavator-lower",
+            "pivot": [
+              114.87,
+              180.2
+            ],
+            "track": [
+              69.93,
+              170.54
+            ],
+            "trackEnd": [
+              121.42,
+              172.47
+            ],
+            "cameraPx": 321.78,
+            "edges": [
+              63.31,
+              129.04,
+              154.73,
+              111.56
+            ],
+            "flip": false
+          },
+          {
+            "name": "curl",
+            "phase": "curl",
+            "elapsed": 2,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Repli du godet",
+            "asset": "decor/excavator-curl",
+            "pivot": [
+              114.9,
+              180.2
+            ],
+            "track": [
+              69.95,
+              170.54
+            ],
+            "trackEnd": [
+              121.45,
+              172.47
+            ],
+            "cameraPx": 321.76,
+            "edges": [
+              63.27,
+              111.19,
+              162.64,
+              112.6
+            ],
+            "flip": false
+          },
+          {
+            "name": "return",
+            "phase": "idle",
+            "elapsed": 2.75,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Retour du bras",
+            "asset": "decor/excavator",
+            "pivot": [
+              114.9,
+              180.2
+            ],
+            "track": [
+              69.95,
+              170.54
+            ],
+            "trackEnd": [
+              121.45,
+              172.47
+            ],
+            "cameraPx": 321.76,
+            "edges": [
+              63.33,
+              111.26,
+              153.54,
+              112.67
+            ],
+            "flip": false
+          },
+          {
+            "name": "complete",
+            "phase": "idle",
+            "elapsed": 3,
+            "complete": true,
+            "working": false,
+            "facing": -1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              114.9,
+              180.2
+            ],
+            "track": [
+              69.95,
+              170.54
+            ],
+            "trackEnd": [
+              121.45,
+              172.47
+            ],
+            "cameraPx": 321.76,
+            "edges": [
+              63.33,
+              111.26,
+              153.54,
+              112.67
+            ],
+            "flip": false
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "width": 320,
+        "height": 568,
+        "direction": "right",
+        "frames": [
+          {
+            "name": "before",
+            "phase": "idle",
+            "elapsed": 0,
+            "complete": false,
+            "working": false,
+            "facing": 1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              113.34,
+              180.2
+            ],
+            "track": [
+              68.39,
+              170.54
+            ],
+            "trackEnd": [
+              119.89,
+              172.47
+            ],
+            "cameraPx": 323.31,
+            "edges": [
+              61.78,
+              111.26,
+              155.09,
+              112.67
+            ],
+            "flip": false
+          },
+          {
+            "name": "start",
+            "phase": "idle",
+            "elapsed": 0.25,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Pompe en marche",
+            "asset": "decor/excavator",
+            "pivot": [
+              110.05,
+              180.2
+            ],
+            "track": [
+              65.1,
+              170.54
+            ],
+            "trackEnd": [
+              116.59,
+              172.47
+            ],
+            "cameraPx": 326.61,
+            "edges": [
+              58.48,
+              111.26,
+              158.39,
+              112.67
+            ],
+            "flip": false
+          },
+          {
+            "name": "lower",
+            "phase": "lower",
+            "elapsed": 1,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Descente du bras",
+            "asset": "decor/excavator-lower",
+            "pivot": [
+              109.44,
+              180.2
+            ],
+            "track": [
+              64.5,
+              170.54
+            ],
+            "trackEnd": [
+              115.99,
+              172.47
+            ],
+            "cameraPx": 327.21,
+            "edges": [
+              57.88,
+              129.04,
+              160.17,
+              111.56
+            ],
+            "flip": false
+          },
+          {
+            "name": "curl",
+            "phase": "curl",
+            "elapsed": 2,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Repli du godet",
+            "asset": "decor/excavator-curl",
+            "pivot": [
+              109.44,
+              180.2
+            ],
+            "track": [
+              64.49,
+              170.54
+            ],
+            "trackEnd": [
+              115.99,
+              172.47
+            ],
+            "cameraPx": 327.22,
+            "edges": [
+              57.81,
+              111.19,
+              168.1,
+              112.6
+            ],
+            "flip": false
+          },
+          {
+            "name": "return",
+            "phase": "idle",
+            "elapsed": 2.75,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Retour du bras",
+            "asset": "decor/excavator",
+            "pivot": [
+              109.44,
+              180.2
+            ],
+            "track": [
+              64.49,
+              170.54
+            ],
+            "trackEnd": [
+              115.99,
+              172.47
+            ],
+            "cameraPx": 327.22,
+            "edges": [
+              57.87,
+              111.26,
+              159,
+              112.67
+            ],
+            "flip": false
+          },
+          {
+            "name": "complete",
+            "phase": "idle",
+            "elapsed": 3,
+            "complete": true,
+            "working": false,
+            "facing": 1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              109.44,
+              180.2
+            ],
+            "track": [
+              64.49,
+              170.54
+            ],
+            "trackEnd": [
+              115.99,
+              172.47
+            ],
+            "cameraPx": 327.22,
+            "edges": [
+              57.87,
+              111.26,
+              159,
+              112.67
+            ],
+            "flip": false
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "width": 1366,
+        "height": 768,
+        "direction": "left",
+        "frames": [
+          {
+            "name": "before",
+            "phase": "idle",
+            "elapsed": 0,
+            "complete": false,
+            "working": false,
+            "facing": -1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              250.28,
+              338.25
+            ],
+            "track": [
+              165.99,
+              320.13
+            ],
+            "trackEnd": [
+              262.56,
+              323.76
+            ],
+            "cameraPx": 983.39,
+            "edges": [
+              153.58,
+              208.85,
+              1019.01,
+              211.49
+            ],
+            "flip": false
+          },
+          {
+            "name": "start",
+            "phase": "idle",
+            "elapsed": 0.25,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Pompe en marche",
+            "asset": "decor/excavator",
+            "pivot": [
+              388.62,
+              338.25
+            ],
+            "track": [
+              304.33,
+              320.13
+            ],
+            "trackEnd": [
+              400.9,
+              323.76
+            ],
+            "cameraPx": 845.05,
+            "edges": [
+              291.92,
+              208.85,
+              880.67,
+              211.49
+            ],
+            "flip": false
+          },
+          {
+            "name": "lower",
+            "phase": "lower",
+            "elapsed": 1,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Descente du bras",
+            "asset": "decor/excavator-lower",
+            "pivot": [
+              413.95,
+              338.25
+            ],
+            "track": [
+              329.65,
+              320.13
+            ],
+            "trackEnd": [
+              426.23,
+              323.76
+            ],
+            "cameraPx": 819.72,
+            "edges": [
+              317.24,
+              242.23,
+              857.54,
+              209.42
+            ],
+            "flip": false
+          },
+          {
+            "name": "curl",
+            "phase": "curl",
+            "elapsed": 2,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Repli du godet",
+            "asset": "decor/excavator-curl",
+            "pivot": [
+              414.07,
+              338.25
+            ],
+            "track": [
+              329.77,
+              320.13
+            ],
+            "trackEnd": [
+              426.35,
+              323.76
+            ],
+            "cameraPx": 819.6,
+            "edges": [
+              317.23,
+              208.72,
+              872.29,
+              211.36
+            ],
+            "flip": false
+          },
+          {
+            "name": "return",
+            "phase": "idle",
+            "elapsed": 2.75,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Retour du bras",
+            "asset": "decor/excavator",
+            "pivot": [
+              414.07,
+              338.25
+            ],
+            "track": [
+              329.77,
+              320.13
+            ],
+            "trackEnd": [
+              426.35,
+              323.76
+            ],
+            "cameraPx": 819.6,
+            "edges": [
+              317.36,
+              208.85,
+              855.23,
+              211.49
+            ],
+            "flip": false
+          },
+          {
+            "name": "complete",
+            "phase": "idle",
+            "elapsed": 3,
+            "complete": true,
+            "working": false,
+            "facing": -1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              414.07,
+              338.25
+            ],
+            "track": [
+              329.77,
+              320.13
+            ],
+            "trackEnd": [
+              426.35,
+              323.76
+            ],
+            "cameraPx": 819.6,
+            "edges": [
+              317.36,
+              208.85,
+              855.23,
+              211.49
+            ],
+            "flip": false
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "width": 1366,
+        "height": 768,
+        "direction": "right",
+        "frames": [
+          {
+            "name": "before",
+            "phase": "idle",
+            "elapsed": 0,
+            "complete": false,
+            "working": false,
+            "facing": 1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              414.07,
+              338.25
+            ],
+            "track": [
+              329.77,
+              320.13
+            ],
+            "trackEnd": [
+              426.35,
+              323.76
+            ],
+            "cameraPx": 819.6,
+            "edges": [
+              317.36,
+              208.85,
+              855.23,
+              211.49
+            ],
+            "flip": false
+          },
+          {
+            "name": "start",
+            "phase": "idle",
+            "elapsed": 0.25,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Pompe en marche",
+            "asset": "decor/excavator",
+            "pivot": [
+              414.07,
+              338.25
+            ],
+            "track": [
+              329.77,
+              320.13
+            ],
+            "trackEnd": [
+              426.35,
+              323.76
+            ],
+            "cameraPx": 819.6,
+            "edges": [
+              317.36,
+              208.85,
+              855.23,
+              211.49
+            ],
+            "flip": false
+          },
+          {
+            "name": "lower",
+            "phase": "lower",
+            "elapsed": 1,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Descente du bras",
+            "asset": "decor/excavator-lower",
+            "pivot": [
+              414.07,
+              338.25
+            ],
+            "track": [
+              329.77,
+              320.13
+            ],
+            "trackEnd": [
+              426.35,
+              323.76
+            ],
+            "cameraPx": 819.6,
+            "edges": [
+              317.36,
+              242.23,
+              857.42,
+              209.42
+            ],
+            "flip": false
+          },
+          {
+            "name": "curl",
+            "phase": "curl",
+            "elapsed": 2,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Repli du godet",
+            "asset": "decor/excavator-curl",
+            "pivot": [
+              414.07,
+              338.25
+            ],
+            "track": [
+              329.77,
+              320.13
+            ],
+            "trackEnd": [
+              426.35,
+              323.76
+            ],
+            "cameraPx": 819.6,
+            "edges": [
+              317.23,
+              208.72,
+              872.29,
+              211.36
+            ],
+            "flip": false
+          },
+          {
+            "name": "return",
+            "phase": "idle",
+            "elapsed": 2.75,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Retour du bras",
+            "asset": "decor/excavator",
+            "pivot": [
+              414.07,
+              338.25
+            ],
+            "track": [
+              329.77,
+              320.13
+            ],
+            "trackEnd": [
+              426.35,
+              323.76
+            ],
+            "cameraPx": 819.6,
+            "edges": [
+              317.36,
+              208.85,
+              855.23,
+              211.49
+            ],
+            "flip": false
+          },
+          {
+            "name": "complete",
+            "phase": "idle",
+            "elapsed": 3,
+            "complete": true,
+            "working": false,
+            "facing": 1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              414.07,
+              338.25
+            ],
+            "track": [
+              329.77,
+              320.13
+            ],
+            "trackEnd": [
+              426.35,
+              323.76
+            ],
+            "cameraPx": 819.6,
+            "edges": [
+              317.36,
+              208.85,
+              855.23,
+              211.49
+            ],
+            "flip": false
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "width": 1024,
+        "height": 576,
+        "direction": "left",
+        "frames": [
+          {
+            "name": "before",
+            "phase": "idle",
+            "elapsed": 0,
+            "complete": false,
+            "working": false,
+            "facing": -1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              310.4,
+              220.17
+            ],
+            "track": [
+              255.56,
+              208.38
+            ],
+            "trackEnd": [
+              318.39,
+              210.74
+            ],
+            "cameraPx": 614.4,
+            "edges": [
+              247.48,
+              135.94,
+              650.68,
+              137.66
+            ],
+            "flip": false
+          },
+          {
+            "name": "start",
+            "phase": "idle",
+            "elapsed": 0.25,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Pompe en marche",
+            "asset": "decor/excavator",
+            "pivot": [
+              310.4,
+              220.17
+            ],
+            "track": [
+              255.56,
+              208.38
+            ],
+            "trackEnd": [
+              318.39,
+              210.74
+            ],
+            "cameraPx": 614.4,
+            "edges": [
+              247.48,
+              135.94,
+              650.68,
+              137.66
+            ],
+            "flip": false
+          },
+          {
+            "name": "lower",
+            "phase": "lower",
+            "elapsed": 1,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Descente du bras",
+            "asset": "decor/excavator-lower",
+            "pivot": [
+              310.4,
+              220.17
+            ],
+            "track": [
+              255.56,
+              208.38
+            ],
+            "trackEnd": [
+              318.39,
+              210.74
+            ],
+            "cameraPx": 614.4,
+            "edges": [
+              247.48,
+              157.67,
+              652.11,
+              136.31
+            ],
+            "flip": false
+          },
+          {
+            "name": "curl",
+            "phase": "curl",
+            "elapsed": 2,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Repli du godet",
+            "asset": "decor/excavator-curl",
+            "pivot": [
+              310.4,
+              220.17
+            ],
+            "track": [
+              255.56,
+              208.38
+            ],
+            "trackEnd": [
+              318.39,
+              210.74
+            ],
+            "cameraPx": 614.4,
+            "edges": [
+              247.4,
+              135.86,
+              661.79,
+              137.58
+            ],
+            "flip": false
+          },
+          {
+            "name": "return",
+            "phase": "idle",
+            "elapsed": 2.75,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Retour du bras",
+            "asset": "decor/excavator",
+            "pivot": [
+              310.4,
+              220.17
+            ],
+            "track": [
+              255.56,
+              208.38
+            ],
+            "trackEnd": [
+              318.39,
+              210.74
+            ],
+            "cameraPx": 614.4,
+            "edges": [
+              247.48,
+              135.94,
+              650.68,
+              137.66
+            ],
+            "flip": false
+          },
+          {
+            "name": "complete",
+            "phase": "idle",
+            "elapsed": 3,
+            "complete": true,
+            "working": false,
+            "facing": -1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              310.4,
+              220.17
+            ],
+            "track": [
+              255.56,
+              208.38
+            ],
+            "trackEnd": [
+              318.39,
+              210.74
+            ],
+            "cameraPx": 614.4,
+            "edges": [
+              247.48,
+              135.94,
+              650.68,
+              137.66
+            ],
+            "flip": false
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "width": 1024,
+        "height": 576,
+        "direction": "right",
+        "frames": [
+          {
+            "name": "before",
+            "phase": "idle",
+            "elapsed": 0,
+            "complete": false,
+            "working": false,
+            "facing": 1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              310.4,
+              220.17
+            ],
+            "track": [
+              255.56,
+              208.38
+            ],
+            "trackEnd": [
+              318.39,
+              210.74
+            ],
+            "cameraPx": 614.4,
+            "edges": [
+              247.48,
+              135.94,
+              650.68,
+              137.66
+            ],
+            "flip": false
+          },
+          {
+            "name": "start",
+            "phase": "idle",
+            "elapsed": 0.25,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Pompe en marche",
+            "asset": "decor/excavator",
+            "pivot": [
+              310.4,
+              220.17
+            ],
+            "track": [
+              255.56,
+              208.38
+            ],
+            "trackEnd": [
+              318.39,
+              210.74
+            ],
+            "cameraPx": 614.4,
+            "edges": [
+              247.48,
+              135.94,
+              650.68,
+              137.66
+            ],
+            "flip": false
+          },
+          {
+            "name": "lower",
+            "phase": "lower",
+            "elapsed": 1,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Descente du bras",
+            "asset": "decor/excavator-lower",
+            "pivot": [
+              310.4,
+              220.17
+            ],
+            "track": [
+              255.56,
+              208.38
+            ],
+            "trackEnd": [
+              318.39,
+              210.74
+            ],
+            "cameraPx": 614.4,
+            "edges": [
+              247.48,
+              157.67,
+              652.11,
+              136.31
+            ],
+            "flip": false
+          },
+          {
+            "name": "curl",
+            "phase": "curl",
+            "elapsed": 2,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Repli du godet",
+            "asset": "decor/excavator-curl",
+            "pivot": [
+              310.4,
+              220.17
+            ],
+            "track": [
+              255.56,
+              208.38
+            ],
+            "trackEnd": [
+              318.39,
+              210.74
+            ],
+            "cameraPx": 614.4,
+            "edges": [
+              247.4,
+              135.86,
+              661.79,
+              137.58
+            ],
+            "flip": false
+          },
+          {
+            "name": "return",
+            "phase": "idle",
+            "elapsed": 2.75,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Retour du bras",
+            "asset": "decor/excavator",
+            "pivot": [
+              310.4,
+              220.17
+            ],
+            "track": [
+              255.56,
+              208.38
+            ],
+            "trackEnd": [
+              318.39,
+              210.74
+            ],
+            "cameraPx": 614.4,
+            "edges": [
+              247.48,
+              135.94,
+              650.68,
+              137.66
+            ],
+            "flip": false
+          },
+          {
+            "name": "complete",
+            "phase": "idle",
+            "elapsed": 3,
+            "complete": true,
+            "working": false,
+            "facing": 1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              310.4,
+              220.17
+            ],
+            "track": [
+              255.56,
+              208.38
+            ],
+            "trackEnd": [
+              318.39,
+              210.74
+            ],
+            "cameraPx": 614.4,
+            "edges": [
+              247.48,
+              135.94,
+              650.68,
+              137.66
+            ],
+            "flip": false
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "width": 844,
+        "height": 390,
+        "direction": "left",
+        "frames": [
+          {
+            "name": "before",
+            "phase": "idle",
+            "elapsed": 0,
+            "complete": false,
+            "working": false,
+            "facing": -1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              255.84,
+              134.69
+            ],
+            "track": [
+              222.32,
+              127.47
+            ],
+            "trackEnd": [
+              260.72,
+              128.91
+            ],
+            "cameraPx": 506.4,
+            "edges": [
+              217.38,
+              83.16,
+              549.71,
+              84.21
+            ],
+            "flip": false
+          },
+          {
+            "name": "start",
+            "phase": "idle",
+            "elapsed": 0.25,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Pompe en marche",
+            "asset": "decor/excavator",
+            "pivot": [
+              255.84,
+              134.69
+            ],
+            "track": [
+              222.32,
+              127.47
+            ],
+            "trackEnd": [
+              260.72,
+              128.91
+            ],
+            "cameraPx": 506.4,
+            "edges": [
+              217.38,
+              83.16,
+              549.71,
+              84.21
+            ],
+            "flip": false
+          },
+          {
+            "name": "lower",
+            "phase": "lower",
+            "elapsed": 1,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Descente du bras",
+            "asset": "decor/excavator-lower",
+            "pivot": [
+              255.84,
+              134.69
+            ],
+            "track": [
+              222.32,
+              127.47
+            ],
+            "trackEnd": [
+              260.72,
+              128.91
+            ],
+            "cameraPx": 506.4,
+            "edges": [
+              217.38,
+              96.45,
+              550.58,
+              83.39
+            ],
+            "flip": false
+          },
+          {
+            "name": "curl",
+            "phase": "curl",
+            "elapsed": 2,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Repli du godet",
+            "asset": "decor/excavator-curl",
+            "pivot": [
+              255.84,
+              134.69
+            ],
+            "track": [
+              222.32,
+              127.47
+            ],
+            "trackEnd": [
+              260.72,
+              128.91
+            ],
+            "cameraPx": 506.4,
+            "edges": [
+              217.33,
+              83.11,
+              556.49,
+              84.16
+            ],
+            "flip": false
+          },
+          {
+            "name": "return",
+            "phase": "idle",
+            "elapsed": 2.75,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Retour du bras",
+            "asset": "decor/excavator",
+            "pivot": [
+              255.84,
+              134.69
+            ],
+            "track": [
+              222.32,
+              127.47
+            ],
+            "trackEnd": [
+              260.72,
+              128.91
+            ],
+            "cameraPx": 506.4,
+            "edges": [
+              217.38,
+              83.16,
+              549.71,
+              84.21
+            ],
+            "flip": false
+          },
+          {
+            "name": "complete",
+            "phase": "idle",
+            "elapsed": 3,
+            "complete": true,
+            "working": false,
+            "facing": -1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              255.84,
+              134.69
+            ],
+            "track": [
+              222.32,
+              127.47
+            ],
+            "trackEnd": [
+              260.72,
+              128.91
+            ],
+            "cameraPx": 506.4,
+            "edges": [
+              217.38,
+              83.16,
+              549.71,
+              84.21
+            ],
+            "flip": false
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "width": 844,
+        "height": 390,
+        "direction": "right",
+        "frames": [
+          {
+            "name": "before",
+            "phase": "idle",
+            "elapsed": 0,
+            "complete": false,
+            "working": false,
+            "facing": 1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              255.84,
+              134.69
+            ],
+            "track": [
+              222.32,
+              127.47
+            ],
+            "trackEnd": [
+              260.72,
+              128.91
+            ],
+            "cameraPx": 506.4,
+            "edges": [
+              217.38,
+              83.16,
+              549.71,
+              84.21
+            ],
+            "flip": false
+          },
+          {
+            "name": "start",
+            "phase": "idle",
+            "elapsed": 0.25,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Pompe en marche",
+            "asset": "decor/excavator",
+            "pivot": [
+              255.84,
+              134.69
+            ],
+            "track": [
+              222.32,
+              127.47
+            ],
+            "trackEnd": [
+              260.72,
+              128.91
+            ],
+            "cameraPx": 506.4,
+            "edges": [
+              217.38,
+              83.16,
+              549.71,
+              84.21
+            ],
+            "flip": false
+          },
+          {
+            "name": "lower",
+            "phase": "lower",
+            "elapsed": 1,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Descente du bras",
+            "asset": "decor/excavator-lower",
+            "pivot": [
+              255.84,
+              134.69
+            ],
+            "track": [
+              222.32,
+              127.47
+            ],
+            "trackEnd": [
+              260.72,
+              128.91
+            ],
+            "cameraPx": 506.4,
+            "edges": [
+              217.38,
+              96.45,
+              550.58,
+              83.39
+            ],
+            "flip": false
+          },
+          {
+            "name": "curl",
+            "phase": "curl",
+            "elapsed": 2,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Repli du godet",
+            "asset": "decor/excavator-curl",
+            "pivot": [
+              255.84,
+              134.69
+            ],
+            "track": [
+              222.32,
+              127.47
+            ],
+            "trackEnd": [
+              260.72,
+              128.91
+            ],
+            "cameraPx": 506.4,
+            "edges": [
+              217.33,
+              83.11,
+              556.49,
+              84.16
+            ],
+            "flip": false
+          },
+          {
+            "name": "return",
+            "phase": "idle",
+            "elapsed": 2.75,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Retour du bras",
+            "asset": "decor/excavator",
+            "pivot": [
+              255.84,
+              134.69
+            ],
+            "track": [
+              222.32,
+              127.47
+            ],
+            "trackEnd": [
+              260.72,
+              128.91
+            ],
+            "cameraPx": 506.4,
+            "edges": [
+              217.38,
+              83.16,
+              549.71,
+              84.21
+            ],
+            "flip": false
+          },
+          {
+            "name": "complete",
+            "phase": "idle",
+            "elapsed": 3,
+            "complete": true,
+            "working": false,
+            "facing": 1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              255.84,
+              134.69
+            ],
+            "track": [
+              222.32,
+              127.47
+            ],
+            "trackEnd": [
+              260.72,
+              128.91
+            ],
+            "cameraPx": 506.4,
+            "edges": [
+              217.38,
+              83.16,
+              549.71,
+              84.21
+            ],
+            "flip": false
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "width": 390,
+        "height": 844,
+        "direction": "left",
+        "frames": [
+          {
+            "name": "before",
+            "phase": "idle",
+            "elapsed": 0,
+            "complete": false,
+            "working": false,
+            "facing": -1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              299.04,
+              357.32
+            ],
+            "track": [
+              238.16,
+              344.24
+            ],
+            "trackEnd": [
+              307.92,
+              346.86
+            ],
+            "cameraPx": 524.83,
+            "edges": [
+              229.19,
+              263.93,
+              21.11,
+              223.5
+            ],
+            "flip": false
+          },
+          {
+            "name": "start",
+            "phase": "idle",
+            "elapsed": 0.25,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Pompe en marche",
+            "asset": "decor/excavator",
+            "pivot": [
+              178.84,
+              357.32
+            ],
+            "track": [
+              117.96,
+              344.24
+            ],
+            "trackEnd": [
+              187.71,
+              346.86
+            ],
+            "cameraPx": 645.03,
+            "edges": [
+              108.99,
+              263.93,
+              141.31,
+              223.5
+            ],
+            "flip": false
+          },
+          {
+            "name": "lower",
+            "phase": "lower",
+            "elapsed": 1,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Descente du bras",
+            "asset": "decor/excavator-lower",
+            "pivot": [
+              156.83,
+              357.32
+            ],
+            "track": [
+              95.95,
+              344.24
+            ],
+            "trackEnd": [
+              165.71,
+              346.86
+            ],
+            "cameraPx": 667.04,
+            "edges": [
+              86.98,
+              288.03,
+              164.9,
+              222
+            ],
+            "flip": false
+          },
+          {
+            "name": "curl",
+            "phase": "curl",
+            "elapsed": 2,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Repli du godet",
+            "asset": "decor/excavator-curl",
+            "pivot": [
+              156.73,
+              357.32
+            ],
+            "track": [
+              95.85,
+              344.24
+            ],
+            "trackEnd": [
+              165.6,
+              346.86
+            ],
+            "cameraPx": 667.14,
+            "edges": [
+              86.79,
+              263.84,
+              175.75,
+              223.4
+            ],
+            "flip": false
+          },
+          {
+            "name": "return",
+            "phase": "idle",
+            "elapsed": 2.75,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Retour du bras",
+            "asset": "decor/excavator",
+            "pivot": [
+              156.73,
+              357.32
+            ],
+            "track": [
+              95.85,
+              344.24
+            ],
+            "trackEnd": [
+              165.6,
+              346.86
+            ],
+            "cameraPx": 667.14,
+            "edges": [
+              86.88,
+              263.93,
+              163.42,
+              223.5
+            ],
+            "flip": false
+          },
+          {
+            "name": "complete",
+            "phase": "idle",
+            "elapsed": 3,
+            "complete": true,
+            "working": false,
+            "facing": -1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              156.73,
+              357.32
+            ],
+            "track": [
+              95.85,
+              344.24
+            ],
+            "trackEnd": [
+              165.6,
+              346.86
+            ],
+            "cameraPx": 667.14,
+            "edges": [
+              86.88,
+              263.93,
+              163.42,
+              223.5
+            ],
+            "flip": false
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "width": 390,
+        "height": 844,
+        "direction": "right",
+        "frames": [
+          {
+            "name": "before",
+            "phase": "idle",
+            "elapsed": 0,
+            "complete": false,
+            "working": false,
+            "facing": 1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              153.88,
+              357.32
+            ],
+            "track": [
+              92.99,
+              344.24
+            ],
+            "trackEnd": [
+              162.75,
+              346.86
+            ],
+            "cameraPx": 670,
+            "edges": [
+              84.03,
+              263.93,
+              166.27,
+              223.5
+            ],
+            "flip": false
+          },
+          {
+            "name": "start",
+            "phase": "idle",
+            "elapsed": 0.25,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Pompe en marche",
+            "asset": "decor/excavator",
+            "pivot": [
+              147.85,
+              357.32
+            ],
+            "track": [
+              86.96,
+              344.24
+            ],
+            "trackEnd": [
+              156.72,
+              346.86
+            ],
+            "cameraPx": 676.03,
+            "edges": [
+              78,
+              263.93,
+              172.3,
+              223.5
+            ],
+            "flip": false
+          },
+          {
+            "name": "lower",
+            "phase": "lower",
+            "elapsed": 1,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Descente du bras",
+            "asset": "decor/excavator-lower",
+            "pivot": [
+              146.74,
+              357.32
+            ],
+            "track": [
+              85.86,
+              344.24
+            ],
+            "trackEnd": [
+              155.61,
+              346.86
+            ],
+            "cameraPx": 677.13,
+            "edges": [
+              76.89,
+              288.03,
+              174.99,
+              222
+            ],
+            "flip": false
+          },
+          {
+            "name": "curl",
+            "phase": "curl",
+            "elapsed": 2,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Repli du godet",
+            "asset": "decor/excavator-curl",
+            "pivot": [
+              146.74,
+              357.32
+            ],
+            "track": [
+              85.85,
+              344.24
+            ],
+            "trackEnd": [
+              155.61,
+              346.86
+            ],
+            "cameraPx": 677.14,
+            "edges": [
+              76.79,
+              263.84,
+              185.74,
+              223.4
+            ],
+            "flip": false
+          },
+          {
+            "name": "return",
+            "phase": "idle",
+            "elapsed": 2.75,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Retour du bras",
+            "asset": "decor/excavator",
+            "pivot": [
+              146.74,
+              357.32
+            ],
+            "track": [
+              85.85,
+              344.24
+            ],
+            "trackEnd": [
+              155.61,
+              346.86
+            ],
+            "cameraPx": 677.14,
+            "edges": [
+              76.89,
+              263.93,
+              173.41,
+              223.5
+            ],
+            "flip": false
+          },
+          {
+            "name": "complete",
+            "phase": "idle",
+            "elapsed": 3,
+            "complete": true,
+            "working": false,
+            "facing": 1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              146.74,
+              357.32
+            ],
+            "track": [
+              85.85,
+              344.24
+            ],
+            "trackEnd": [
+              155.61,
+              346.86
+            ],
+            "cameraPx": 677.14,
+            "edges": [
+              76.89,
+              263.93,
+              173.41,
+              223.5
+            ],
+            "flip": false
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "width": 320,
+        "height": 568,
+        "direction": "left",
+        "frames": [
+          {
+            "name": "before",
+            "phase": "idle",
+            "elapsed": 0,
+            "complete": false,
+            "working": false,
+            "facing": -1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              80.44,
+              180.2
+            ],
+            "track": [
+              35.49,
+              170.54
+            ],
+            "trackEnd": [
+              86.99,
+              172.47
+            ],
+            "cameraPx": 356.22,
+            "edges": [
+              28.87,
+              111.26,
+              188,
+              112.67
+            ],
+            "flip": false
+          },
+          {
+            "name": "start",
+            "phase": "idle",
+            "elapsed": 0.25,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Pompe en marche",
+            "asset": "decor/excavator",
+            "pivot": [
+              109.55,
+              180.2
+            ],
+            "track": [
+              64.6,
+              170.54
+            ],
+            "trackEnd": [
+              116.09,
+              172.47
+            ],
+            "cameraPx": 327.11,
+            "edges": [
+              57.98,
+              111.26,
+              158.89,
+              112.67
+            ],
+            "flip": false
+          },
+          {
+            "name": "lower",
+            "phase": "lower",
+            "elapsed": 1,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Descente du bras",
+            "asset": "decor/excavator-lower",
+            "pivot": [
+              114.87,
+              180.2
+            ],
+            "track": [
+              69.93,
+              170.54
+            ],
+            "trackEnd": [
+              121.42,
+              172.47
+            ],
+            "cameraPx": 321.78,
+            "edges": [
+              63.31,
+              129.04,
+              154.73,
+              111.56
+            ],
+            "flip": false
+          },
+          {
+            "name": "curl",
+            "phase": "curl",
+            "elapsed": 2,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Repli du godet",
+            "asset": "decor/excavator-curl",
+            "pivot": [
+              114.9,
+              180.2
+            ],
+            "track": [
+              69.95,
+              170.54
+            ],
+            "trackEnd": [
+              121.45,
+              172.47
+            ],
+            "cameraPx": 321.76,
+            "edges": [
+              63.27,
+              111.19,
+              162.64,
+              112.6
+            ],
+            "flip": false
+          },
+          {
+            "name": "return",
+            "phase": "idle",
+            "elapsed": 2.75,
+            "complete": false,
+            "working": true,
+            "facing": -1,
+            "reduced": false,
+            "caption": "Retour du bras",
+            "asset": "decor/excavator",
+            "pivot": [
+              114.9,
+              180.2
+            ],
+            "track": [
+              69.95,
+              170.54
+            ],
+            "trackEnd": [
+              121.45,
+              172.47
+            ],
+            "cameraPx": 321.76,
+            "edges": [
+              63.33,
+              111.26,
+              153.54,
+              112.67
+            ],
+            "flip": false
+          },
+          {
+            "name": "complete",
+            "phase": "idle",
+            "elapsed": 3,
+            "complete": true,
+            "working": false,
+            "facing": -1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              114.9,
+              180.2
+            ],
+            "track": [
+              69.95,
+              170.54
+            ],
+            "trackEnd": [
+              121.45,
+              172.47
+            ],
+            "cameraPx": 321.76,
+            "edges": [
+              63.33,
+              111.26,
+              153.54,
+              112.67
+            ],
+            "flip": false
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "width": 320,
+        "height": 568,
+        "direction": "right",
+        "frames": [
+          {
+            "name": "before",
+            "phase": "idle",
+            "elapsed": 0,
+            "complete": false,
+            "working": false,
+            "facing": 1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              113.34,
+              180.2
+            ],
+            "track": [
+              68.39,
+              170.54
+            ],
+            "trackEnd": [
+              119.89,
+              172.47
+            ],
+            "cameraPx": 323.31,
+            "edges": [
+              61.78,
+              111.26,
+              155.09,
+              112.67
+            ],
+            "flip": false
+          },
+          {
+            "name": "start",
+            "phase": "idle",
+            "elapsed": 0.25,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Pompe en marche",
+            "asset": "decor/excavator",
+            "pivot": [
+              110.05,
+              180.2
+            ],
+            "track": [
+              65.1,
+              170.54
+            ],
+            "trackEnd": [
+              116.59,
+              172.47
+            ],
+            "cameraPx": 326.61,
+            "edges": [
+              58.48,
+              111.26,
+              158.39,
+              112.67
+            ],
+            "flip": false
+          },
+          {
+            "name": "lower",
+            "phase": "lower",
+            "elapsed": 1,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Descente du bras",
+            "asset": "decor/excavator-lower",
+            "pivot": [
+              109.44,
+              180.2
+            ],
+            "track": [
+              64.5,
+              170.54
+            ],
+            "trackEnd": [
+              115.99,
+              172.47
+            ],
+            "cameraPx": 327.21,
+            "edges": [
+              57.88,
+              129.04,
+              160.17,
+              111.56
+            ],
+            "flip": false
+          },
+          {
+            "name": "curl",
+            "phase": "curl",
+            "elapsed": 2,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Repli du godet",
+            "asset": "decor/excavator-curl",
+            "pivot": [
+              109.44,
+              180.2
+            ],
+            "track": [
+              64.49,
+              170.54
+            ],
+            "trackEnd": [
+              115.99,
+              172.47
+            ],
+            "cameraPx": 327.22,
+            "edges": [
+              57.81,
+              111.19,
+              168.1,
+              112.6
+            ],
+            "flip": false
+          },
+          {
+            "name": "return",
+            "phase": "idle",
+            "elapsed": 2.75,
+            "complete": false,
+            "working": true,
+            "facing": 1,
+            "reduced": false,
+            "caption": "Retour du bras",
+            "asset": "decor/excavator",
+            "pivot": [
+              109.44,
+              180.2
+            ],
+            "track": [
+              64.49,
+              170.54
+            ],
+            "trackEnd": [
+              115.99,
+              172.47
+            ],
+            "cameraPx": 327.22,
+            "edges": [
+              57.87,
+              111.26,
+              159,
+              112.67
+            ],
+            "flip": false
+          },
+          {
+            "name": "complete",
+            "phase": "idle",
+            "elapsed": 3,
+            "complete": true,
+            "working": false,
+            "facing": 1,
+            "reduced": false,
+            "caption": "",
+            "asset": "decor/excavator",
+            "pivot": [
+              109.44,
+              180.2
+            ],
+            "track": [
+              64.49,
+              170.54
+            ],
+            "trackEnd": [
+              115.99,
+              172.47
+            ],
+            "cameraPx": 327.22,
+            "edges": [
+              57.87,
+              111.26,
+              159,
+              112.67
+            ],
+            "flip": false
+          }
+        ]
+      }
+    ],
+    "captures": {
+      "chantier-HYBRID-1366-left-before.png": "0e993015b7f8823b9a97578d5430cd5b7aff2b7be1da4c6da8ddf10c0e5b382f",
+      "chantier-HYBRID-1366-left-start.png": "054e2318f81a4631aa3c608ec76babb25f82fc10e92e5ef217a28b49f830e10c",
+      "chantier-HYBRID-1366-left-lower.png": "b246dea51cc1ac1930ad3f0e4f84e48f7e49eea1c2fb73075c8e7b5a195b9951",
+      "chantier-HYBRID-1366-left-curl.png": "45b798a0634ad2b6146aa2925bc189d607d8b126f66b22c46decf3c4719f6189",
+      "chantier-HYBRID-1366-left-return.png": "f12986ed61658a8a48ca2676ac768cd40dc662afa2899e4f25301e4c09b2ec06",
+      "chantier-HYBRID-1366-right-before.png": "9b3ce2a1d3d461424b78d708a89aecc6f435a80c43f610019c51087ed59472c8",
+      "chantier-HYBRID-1366-right-start.png": "1da8f82c27f27199c98e5107f25afde9017c28540b5a038c96d6d416477f22b4",
+      "chantier-HYBRID-1366-right-lower.png": "361cd2cff5741dfd6212bc323dd43eaf002e30df7f02bca793c3f41210f221ed",
+      "chantier-HYBRID-1366-right-curl.png": "ff8a47c862227a9316c1fc5edca2e775d9f298886d65bfdcc811963bfd3a7f62",
+      "chantier-HYBRID-1366-right-return.png": "f44f7bc509efd968f8066181879a70269581108dbdcb71a1bf9efd5c970d4c8c",
+      "chantier-HYBRID-390-left-before.png": "24d42e697224d53ba42d90c3571eb24e2e7fbe4e9eece6efe1967ea46fbf5e4b",
+      "chantier-HYBRID-390-left-start.png": "2d563351092120f226afaa04855b2decf3c9b9b00ae391e6cef1dcd954399543",
+      "chantier-HYBRID-390-left-lower.png": "e175caf619f55d9ae5fdd30c30230714de9cb37faa99b59f5437f39191c9084c",
+      "chantier-HYBRID-390-left-curl.png": "f71e3dcd9b75356a3d88651da46fb9789e2e4c29d21fb4f147a041e400e20d86",
+      "chantier-HYBRID-390-left-return.png": "5caf33809ef6266c1d41b32d5f3bf57575b1cb5d6c2b79870d4dac56a0cb19ed",
+      "chantier-HYBRID-390-right-before.png": "0ea06061be075d49ed58a85a98a6dfa7257ada97fe9e0fe41500da72882af333",
+      "chantier-HYBRID-390-right-start.png": "9e18fb1081d22a3c149843e6a5670ed880fe5b92c1d8ef3afb9abc0286e6699d",
+      "chantier-HYBRID-390-right-lower.png": "5ebacda0f5ce9de8f3f9af749e3a58bd28ee86ca0e7c875401d6b68d9f19ebde",
+      "chantier-HYBRID-390-right-curl.png": "e7f312865114fa633bc8fcad14f86e1b3f152add817bed36efafcf11b8d060c2",
+      "chantier-HYBRID-390-right-return.png": "6d1964a4e6b1d0a3165c1788e68fb5012d62d63f5efe8456c57deef51bf23236",
+      "chantier-CLASSIC-1366-left-before.png": "ce922f307e03a982ec8e239cf3942a8e4656c5fd14322adef5f760d7f4a83191",
+      "chantier-CLASSIC-1366-left-start.png": "2518216a6f78889046fbc03c1a9316c062242be275e033cdef2b9212d3e3a8f9",
+      "chantier-CLASSIC-1366-left-lower.png": "46569161a5463367c7a39a95a3b202d06e996e07dac42e962fc3553b4fcc3b65",
+      "chantier-CLASSIC-1366-left-curl.png": "d8d793e806fa4d6968e06011e4ba77d51cbd2ee49be128813ea516e76dc896e8",
+      "chantier-CLASSIC-1366-left-return.png": "f64ff8c50824f8ef9aaca06112f098e94b446937a11e5d38f3637cffe386cab4",
+      "chantier-CLASSIC-1366-right-before.png": "045255adbb39dd9ca3367b8017d3ca26b788b0de7f852c370b8d59ad59e14032",
+      "chantier-CLASSIC-1366-right-start.png": "4089f58d2151e9c098fa703f1299cb3e9ea32f0af095edb37896ca461f2071c1",
+      "chantier-CLASSIC-1366-right-lower.png": "4339826fde870692d7a461c8108153b03795a7c1c743d7116c3f8fe1c584f51c",
+      "chantier-CLASSIC-1366-right-curl.png": "6809dd1a170e567d688a5bddd18764870e8172556a34b921e5941a0d030a9bce",
+      "chantier-CLASSIC-1366-right-return.png": "7af750331bd0a5a63e505803595713344a9b1b18cecd12a1d4239e8d79bc28eb",
+      "chantier-CLASSIC-390-left-before.png": "9fd03b972a0d29a3584bc646c36b82050c15ab8e7f587426da734bce1271bce6",
+      "chantier-CLASSIC-390-left-start.png": "2e198f15e6f9a524dcebdea09796d6a080058a0f6ff972076aecfce925c40f2e",
+      "chantier-CLASSIC-390-left-lower.png": "10b9423050eb134b6e92eba5f84073d8b42a475d53713980aa26793f3771c531",
+      "chantier-CLASSIC-390-left-curl.png": "127bb47e7075675153aec75da78cfc6b797dbd483bb67161fee6e4653247127c",
+      "chantier-CLASSIC-390-left-return.png": "6a4c5bcf3c23aba70454e6c6ee514663c9e60540ed59595546fbdc2a50ddda2d",
+      "chantier-CLASSIC-390-right-before.png": "4a6259d02a918cc8f639b7666d70bdf8306fc8de552d377eaf93c48370f51ddb",
+      "chantier-CLASSIC-390-right-start.png": "57f693b11f39b8d7ce2d8fd7581ee7563139b1b87bfc4e93d7e2a9ec0d6ca1bc",
+      "chantier-CLASSIC-390-right-lower.png": "f1cd4071c778f771c0cb4a502ea299c40236b2ba73444964f009ba8bed340bfa",
+      "chantier-CLASSIC-390-right-curl.png": "6030cf85b98c3a14cb291c22c6290f732ccb59fdc7c2e6e7c4a5cce17c116292",
+      "chantier-CLASSIC-390-right-return.png": "da6efb729e00df19c376d94e721ad95bedf0188e9ac3618dfc5a87af02a7a043"
+    },
+    "errors": [],
+    "blocked": [
+      "excavator-lower.png"
+    ],
+    "checks": [
+      "Held E on both approaches",
+      "Camera-relative pivot and wheel centres",
+      "Release, 25 s pause, export and reload",
+      "Reduced motion",
+      "Blocked lower PNG"
+    ],
+    "sources": {
+      "idle": "4f60a82130cc1143bd04d8f6e7de0c9abde7cfc7e81cb223695df61a32a795e3",
+      "lower": "166ef3a5297c370efdbc2a953685551842ac9632edafcdff8a8aeed013a27765",
+      "curl": "01c117fe808b1be91f0d64bc532c19bbad2f89f50cfe5cd12259f2866144b6ad"
+    },
+    "saveSources": {
+      "HYBRID": "2418b225778cd27a2f64891dd56c57eb762f520ce92f0ecfc40671aaa95b2f6d",
+      "CLASSIC": "8fe8c5a444a0dfd88a2d1487fa17df265d3e8dcde07b690dd6357d745d918fa6"
+    },
+    "chromium": "154.0.8037.57",
+    "interruption": {
+      "before": {
+        "phase": "lower",
+        "elapsed": 1,
+        "complete": false,
+        "working": true,
+        "facing": -1,
+        "reduced": false,
+        "caption": "Descente du bras",
+        "asset": "decor/excavator-lower",
+        "pivot": [
+          413.92,
+          338.25
+        ],
+        "track": [
+          329.62,
+          320.13
+        ],
+        "trackEnd": [
+          426.2,
+          323.76
+        ],
+        "cameraPx": 819.75,
+        "edges": [
+          317.21,
+          242.23,
+          857.57,
+          209.42
+        ],
+        "flip": false
+      },
+      "released": {
+        "phase": "lower",
+        "elapsed": 1,
+        "complete": false,
+        "working": false,
+        "facing": -1,
+        "reduced": false,
+        "caption": "",
+        "asset": "decor/excavator-lower",
+        "pivot": [
+          414.04,
+          338.25
+        ],
+        "track": [
+          329.74,
+          320.13
+        ],
+        "trackEnd": [
+          426.32,
+          323.76
+        ],
+        "cameraPx": 819.63,
+        "edges": [
+          317.33,
+          242.23,
+          857.46,
+          209.42
+        ],
+        "flip": false
+      },
+      "paused": {
+        "phase": "lower",
+        "elapsed": 1,
+        "complete": false,
+        "working": false,
+        "facing": -1,
+        "reduced": false,
+        "caption": "",
+        "asset": "decor/excavator-lower",
+        "pivot": [
+          414.04,
+          338.25
+        ],
+        "track": [
+          329.75,
+          320.13
+        ],
+        "trackEnd": [
+          426.32,
+          323.76
+        ],
+        "cameraPx": 819.63,
+        "edges": [
+          317.34,
+          242.23,
+          857.45,
+          209.42
+        ],
+        "flip": false
+      },
+      "resumed": {
+        "phase": "lower",
+        "elapsed": 1,
+        "complete": false,
+        "working": false,
+        "facing": -1,
+        "reduced": false,
+        "caption": "",
+        "asset": "decor/excavator-lower",
+        "pivot": [
+          414.05,
+          338.25
+        ],
+        "track": [
+          329.76,
+          320.13
+        ],
+        "trackEnd": [
+          426.33,
+          323.76
+        ],
+        "cameraPx": 819.62,
+        "edges": [
+          317.34,
+          242.23,
+          857.44,
+          209.42
+        ],
+        "flip": false
+      },
+      "curl": {
+        "phase": "curl",
+        "elapsed": 2,
+        "complete": false,
+        "working": true,
+        "facing": -1,
+        "reduced": false,
+        "caption": "Repli du godet",
+        "asset": "decor/excavator-curl",
+        "pivot": [
+          414.07,
+          338.25
+        ],
+        "track": [
+          329.77,
+          320.13
+        ],
+        "trackEnd": [
+          426.35,
+          323.76
+        ],
+        "cameraPx": 819.6,
+        "edges": [
+          317.23,
+          208.72,
+          872.29,
+          211.36
+        ],
+        "flip": false
+      },
+      "done": {
+        "phase": "idle",
+        "elapsed": 3,
+        "complete": true,
+        "working": false,
+        "facing": -1,
+        "reduced": false,
+        "caption": "",
+        "asset": "decor/excavator",
+        "pivot": [
+          414.07,
+          338.25
+        ],
+        "track": [
+          329.77,
+          320.13
+        ],
+        "trackEnd": [
+          426.35,
+          323.76
+        ],
+        "cameraPx": 819.6,
+        "edges": [
+          317.36,
+          208.85,
+          855.23,
+          211.49
+        ],
+        "flip": false
+      }
+    },
+    "reduced": [
+      {
+        "name": "before",
+        "phase": "idle",
+        "elapsed": 0,
+        "complete": false,
+        "working": false,
+        "facing": -1,
+        "reduced": true,
+        "caption": "",
+        "asset": "decor/excavator",
+        "pivot": [
+          414.07,
+          338.25
+        ],
+        "track": [
+          329.77,
+          320.13
+        ],
+        "trackEnd": [
+          426.35,
+          323.76
+        ],
+        "cameraPx": 819.6,
+        "edges": [
+          317.36,
+          208.85,
+          855.23,
+          211.49
+        ],
+        "flip": false
+      },
+      {
+        "name": "start",
+        "phase": "idle",
+        "elapsed": 0.25,
+        "complete": false,
+        "working": true,
+        "facing": -1,
+        "reduced": true,
+        "caption": "Pompe en marche",
+        "asset": "decor/excavator",
+        "pivot": [
+          414.07,
+          338.25
+        ],
+        "track": [
+          329.77,
+          320.13
+        ],
+        "trackEnd": [
+          426.35,
+          323.76
+        ],
+        "cameraPx": 819.6,
+        "edges": [
+          317.36,
+          208.85,
+          855.23,
+          211.49
+        ],
+        "flip": false
+      },
+      {
+        "name": "lower",
+        "phase": "lower",
+        "elapsed": 1,
+        "complete": false,
+        "working": true,
+        "facing": -1,
+        "reduced": true,
+        "caption": "Descente du bras",
+        "asset": "decor/excavator",
+        "pivot": [
+          414.07,
+          338.25
+        ],
+        "track": [
+          329.77,
+          320.13
+        ],
+        "trackEnd": [
+          426.35,
+          323.76
+        ],
+        "cameraPx": 819.6,
+        "edges": [
+          317.36,
+          208.85,
+          855.23,
+          211.49
+        ],
+        "flip": false
+      },
+      {
+        "name": "curl",
+        "phase": "curl",
+        "elapsed": 2,
+        "complete": false,
+        "working": true,
+        "facing": -1,
+        "reduced": true,
+        "caption": "Repli du godet",
+        "asset": "decor/excavator",
+        "pivot": [
+          414.07,
+          338.25
+        ],
+        "track": [
+          329.77,
+          320.13
+        ],
+        "trackEnd": [
+          426.35,
+          323.76
+        ],
+        "cameraPx": 819.6,
+        "edges": [
+          317.36,
+          208.85,
+          855.23,
+          211.49
+        ],
+        "flip": false
+      },
+      {
+        "name": "return",
+        "phase": "idle",
+        "elapsed": 2.75,
+        "complete": false,
+        "working": true,
+        "facing": -1,
+        "reduced": true,
+        "caption": "Retour du bras",
+        "asset": "decor/excavator",
+        "pivot": [
+          414.07,
+          338.25
+        ],
+        "track": [
+          329.77,
+          320.13
+        ],
+        "trackEnd": [
+          426.35,
+          323.76
+        ],
+        "cameraPx": 819.6,
+        "edges": [
+          317.36,
+          208.85,
+          855.23,
+          211.49
+        ],
+        "flip": false
+      },
+      {
+        "name": "complete",
+        "phase": "idle",
+        "elapsed": 3,
+        "complete": true,
+        "working": false,
+        "facing": -1,
+        "reduced": true,
+        "caption": "",
+        "asset": "decor/excavator",
+        "pivot": [
+          414.07,
+          338.25
+        ],
+        "track": [
+          329.77,
+          320.13
+        ],
+        "trackEnd": [
+          426.35,
+          323.76
+        ],
+        "cameraPx": 819.6,
+        "edges": [
+          317.36,
+          208.85,
+          855.23,
+          211.49
+        ],
+        "flip": false
+      }
+    ],
+    "fallback": [
+      {
+        "name": "before",
+        "phase": "idle",
+        "elapsed": 0,
+        "complete": false,
+        "working": false,
+        "facing": 1,
+        "reduced": false,
+        "caption": "",
+        "asset": "decor/excavator",
+        "pivot": [
+          414.07,
+          338.25
+        ],
+        "track": [
+          329.77,
+          320.13
+        ],
+        "trackEnd": [
+          426.35,
+          323.76
+        ],
+        "cameraPx": 819.6,
+        "edges": [
+          317.36,
+          208.85,
+          855.23,
+          211.49
+        ],
+        "flip": false
+      },
+      {
+        "name": "start",
+        "phase": "idle",
+        "elapsed": 0.25,
+        "complete": false,
+        "working": true,
+        "facing": 1,
+        "reduced": false,
+        "caption": "Pompe en marche",
+        "asset": "decor/excavator",
+        "pivot": [
+          414.07,
+          338.25
+        ],
+        "track": [
+          329.77,
+          320.13
+        ],
+        "trackEnd": [
+          426.35,
+          323.76
+        ],
+        "cameraPx": 819.6,
+        "edges": [
+          317.36,
+          208.85,
+          855.23,
+          211.49
+        ],
+        "flip": false
+      },
+      {
+        "name": "lower",
+        "phase": "lower",
+        "elapsed": 1,
+        "complete": false,
+        "working": true,
+        "facing": 1,
+        "reduced": false,
+        "caption": "Descente du bras",
+        "asset": "decor/excavator",
+        "pivot": [
+          414.07,
+          338.25
+        ],
+        "track": [
+          329.77,
+          320.13
+        ],
+        "trackEnd": [
+          426.35,
+          323.76
+        ],
+        "cameraPx": 819.6,
+        "edges": [
+          317.36,
+          208.85,
+          855.23,
+          211.49
+        ],
+        "flip": false
+      },
+      {
+        "name": "curl",
+        "phase": "curl",
+        "elapsed": 2,
+        "complete": false,
+        "working": true,
+        "facing": 1,
+        "reduced": false,
+        "caption": "Repli du godet",
+        "asset": "decor/excavator",
+        "pivot": [
+          414.07,
+          338.25
+        ],
+        "track": [
+          329.77,
+          320.13
+        ],
+        "trackEnd": [
+          426.35,
+          323.76
+        ],
+        "cameraPx": 819.6,
+        "edges": [
+          317.36,
+          208.85,
+          855.23,
+          211.49
+        ],
+        "flip": false
+      },
+      {
+        "name": "return",
+        "phase": "idle",
+        "elapsed": 2.75,
+        "complete": false,
+        "working": true,
+        "facing": 1,
+        "reduced": false,
+        "caption": "Retour du bras",
+        "asset": "decor/excavator",
+        "pivot": [
+          414.07,
+          338.25
+        ],
+        "track": [
+          329.77,
+          320.13
+        ],
+        "trackEnd": [
+          426.35,
+          323.76
+        ],
+        "cameraPx": 819.6,
+        "edges": [
+          317.36,
+          208.85,
+          855.23,
+          211.49
+        ],
+        "flip": false
+      },
+      {
+        "name": "complete",
+        "phase": "idle",
+        "elapsed": 3,
+        "complete": true,
+        "working": false,
+        "facing": 1,
+        "reduced": false,
+        "caption": "",
+        "asset": "decor/excavator",
+        "pivot": [
+          414.07,
+          338.25
+        ],
+        "track": [
+          329.77,
+          320.13
+        ],
+        "trackEnd": [
+          426.35,
+          323.76
+        ],
+        "cameraPx": 819.6,
+        "edges": [
+          317.36,
+          208.85,
+          855.23,
+          211.49
+        ],
+        "flip": false
+      }
+    ]
+  },
+  "galleryPlayer": {
+    "errors": [],
+    "captures": {
+      "excavator-1366.png": "c33f67aa6f360d034c0558ea4a730002c8b1dc40cdbd6591b877166bbe1281a5",
+      "walk-320.png": "89b0d5206da0fe8bf8f899565a33bdb1d3576ec0f9041513bcc84d5b3dca24cc",
+      "foam-844.png": "f6724561c6304f337bdf0724fd68dfe662b84d403d1e77521c49eecea1ddb0a4",
+      "dialogue-390.png": "560b3aa4b39e3e00cc8ec998b51eae18f526dd151e7aa2b607b5ed42559e1561"
+    },
+    "files": {
+      "src/gallery.js": "d7783977367646d0b7938e376b6d7f0bcfd2e689e89e706a7be4b7dbbea2959b",
+      "galerie.html": "847e8bd81d377979b12159591d9220fff99f0480d5ffa72f99b53e07715560b8",
+      "src/art-pack.js": "abf3e76247c3550b0f011a1da95277b2a97337b7a473ffe9aa20f921f6449a2a"
+    },
+    "chromium": "154.0.8037.57",
+    "baseline": {
+      "commit": "0d37f37fe72997dc2fb9bad21cce218146956715",
+      "files": {
+        "src/gallery.js": "9675af2de3dd8e4062ec2aedca5f239544dff110584b136adff587e895dc4fcb",
+        "galerie.html": "c582ae340332aeeb19718c1e64870358735e4f49d538d16b366e7322b62ed8cb",
+        "src/art-pack.js": "d25b2027ce1008ca977bb1755ca0ba731a23aa0534c94caafc9bd4bb533d600f"
+      },
+      "manual": 6,
+      "playable": 0
+    },
+    "views": [
+      {
+        "width": 1366,
+        "height": 768,
+        "touch": false,
+        "reduced": false,
+        "played": [
+          "decor/excavator",
+          "characters/decker-walk-a",
+          "characters/decker-medical-seated",
+          "effects/acid-rise",
+          "effects/flame-rise",
+          "effects/foam-rise",
+          "effects/impact-rise",
+          "effects/muzzle-rise",
+          "effects/spark-rise",
+          "characters/rand",
+          "characters/bronson",
+          "characters/badejo",
+          "characters/carlyle-physician",
+          "characters/harriman",
+          "characters/medic",
+          "characters/rollins",
+          "characters/adams",
+          "characters/elway",
+          "characters/cho",
+          "characters/cherbourg",
+          "characters/silas-archive-1",
+          "characters/muller-archive-1",
+          "characters/dave-archive-1",
+          "characters/pritchett-archive-1",
+          "characters/manning-archive-1"
+        ],
+        "frames": [
+          "decor/excavator",
+          "decor/excavator-lower",
+          "decor/excavator-curl",
+          "characters/decker-walk-a",
+          "characters/decker-walk-pass-a",
+          "characters/decker-walk-b",
+          "characters/decker-walk-pass-b",
+          "characters/decker-medical-seated",
+          "characters/decker-medical-rising",
+          "characters/decker-medical-gown",
+          "effects/acid-rise",
+          "effects/acid",
+          "effects/acid-fade",
+          "effects/flame-rise",
+          "effects/flame",
+          "effects/flame-fade",
+          "effects/foam-rise",
+          "effects/foam",
+          "effects/foam-fade",
+          "effects/impact-rise",
+          "effects/impact",
+          "effects/impact-fade",
+          "effects/muzzle-rise",
+          "effects/muzzle",
+          "effects/muzzle-fade",
+          "effects/spark-rise",
+          "effects/spark",
+          "effects/spark-fade",
+          "characters/rand",
+          "characters/rand-dialogue",
+          "characters/bronson",
+          "characters/bronson-dialogue",
+          "characters/badejo",
+          "characters/badejo-dialogue",
+          "characters/carlyle-physician",
+          "characters/carlyle-physician-dialogue",
+          "characters/harriman",
+          "characters/harriman-dialogue",
+          "characters/medic",
+          "characters/medic-dialogue",
+          "characters/rollins",
+          "characters/rollins-dialogue",
+          "characters/adams",
+          "characters/adams-dialogue",
+          "characters/elway",
+          "characters/elway-dialogue",
+          "characters/cho",
+          "characters/cho-dialogue",
+          "characters/cherbourg",
+          "characters/cherbourg-dialogue",
+          "characters/silas-archive-1",
+          "characters/silas-archive-2",
+          "characters/muller-archive-1",
+          "characters/muller-archive-2",
+          "characters/dave-archive-1",
+          "characters/dave-archive-2",
+          "characters/pritchett-archive-1",
+          "characters/pritchett-archive-2",
+          "characters/manning-archive-1",
+          "characters/manning-archive-2"
+        ]
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "touch": true,
+        "reduced": true,
+        "played": [
+          "decor/excavator",
+          "characters/decker-walk-a",
+          "characters/decker-medical-seated",
+          "effects/acid-rise",
+          "effects/flame-rise",
+          "effects/foam-rise",
+          "effects/impact-rise",
+          "effects/muzzle-rise",
+          "effects/spark-rise",
+          "characters/rand",
+          "characters/bronson",
+          "characters/badejo",
+          "characters/carlyle-physician",
+          "characters/harriman",
+          "characters/medic",
+          "characters/rollins",
+          "characters/adams",
+          "characters/elway",
+          "characters/cho",
+          "characters/cherbourg",
+          "characters/silas-archive-1",
+          "characters/muller-archive-1",
+          "characters/dave-archive-1",
+          "characters/pritchett-archive-1",
+          "characters/manning-archive-1"
+        ],
+        "frames": [
+          "decor/excavator",
+          "decor/excavator-lower",
+          "decor/excavator-curl",
+          "characters/decker-walk-a",
+          "characters/decker-walk-pass-a",
+          "characters/decker-walk-b",
+          "characters/decker-walk-pass-b",
+          "characters/decker-medical-seated",
+          "characters/decker-medical-rising",
+          "characters/decker-medical-gown",
+          "effects/acid-rise",
+          "effects/acid",
+          "effects/acid-fade",
+          "effects/flame-rise",
+          "effects/flame",
+          "effects/flame-fade",
+          "effects/foam-rise",
+          "effects/foam",
+          "effects/foam-fade",
+          "effects/impact-rise",
+          "effects/impact",
+          "effects/impact-fade",
+          "effects/muzzle-rise",
+          "effects/muzzle",
+          "effects/muzzle-fade",
+          "effects/spark-rise",
+          "effects/spark",
+          "effects/spark-fade",
+          "characters/rand",
+          "characters/rand-dialogue",
+          "characters/bronson",
+          "characters/bronson-dialogue",
+          "characters/badejo",
+          "characters/badejo-dialogue",
+          "characters/carlyle-physician",
+          "characters/carlyle-physician-dialogue",
+          "characters/harriman",
+          "characters/harriman-dialogue",
+          "characters/medic",
+          "characters/medic-dialogue",
+          "characters/rollins",
+          "characters/rollins-dialogue",
+          "characters/adams",
+          "characters/adams-dialogue",
+          "characters/elway",
+          "characters/elway-dialogue",
+          "characters/cho",
+          "characters/cho-dialogue",
+          "characters/cherbourg",
+          "characters/cherbourg-dialogue",
+          "characters/silas-archive-1",
+          "characters/silas-archive-2",
+          "characters/muller-archive-1",
+          "characters/muller-archive-2",
+          "characters/dave-archive-1",
+          "characters/dave-archive-2",
+          "characters/pritchett-archive-1",
+          "characters/pritchett-archive-2",
+          "characters/manning-archive-1",
+          "characters/manning-archive-2"
+        ]
+      },
+      {
+        "width": 320,
+        "height": 568,
+        "touch": true,
+        "reduced": true,
+        "played": [
+          "decor/excavator",
+          "characters/decker-walk-a",
+          "characters/decker-medical-seated",
+          "effects/acid-rise",
+          "effects/flame-rise",
+          "effects/foam-rise",
+          "effects/impact-rise",
+          "effects/muzzle-rise",
+          "effects/spark-rise",
+          "characters/rand",
+          "characters/bronson",
+          "characters/badejo",
+          "characters/carlyle-physician",
+          "characters/harriman",
+          "characters/medic",
+          "characters/rollins",
+          "characters/adams",
+          "characters/elway",
+          "characters/cho",
+          "characters/cherbourg",
+          "characters/silas-archive-1",
+          "characters/muller-archive-1",
+          "characters/dave-archive-1",
+          "characters/pritchett-archive-1",
+          "characters/manning-archive-1"
+        ],
+        "frames": [
+          "decor/excavator",
+          "decor/excavator-lower",
+          "decor/excavator-curl",
+          "characters/decker-walk-a",
+          "characters/decker-walk-pass-a",
+          "characters/decker-walk-b",
+          "characters/decker-walk-pass-b",
+          "characters/decker-medical-seated",
+          "characters/decker-medical-rising",
+          "characters/decker-medical-gown",
+          "effects/acid-rise",
+          "effects/acid",
+          "effects/acid-fade",
+          "effects/flame-rise",
+          "effects/flame",
+          "effects/flame-fade",
+          "effects/foam-rise",
+          "effects/foam",
+          "effects/foam-fade",
+          "effects/impact-rise",
+          "effects/impact",
+          "effects/impact-fade",
+          "effects/muzzle-rise",
+          "effects/muzzle",
+          "effects/muzzle-fade",
+          "effects/spark-rise",
+          "effects/spark",
+          "effects/spark-fade",
+          "characters/rand",
+          "characters/rand-dialogue",
+          "characters/bronson",
+          "characters/bronson-dialogue",
+          "characters/badejo",
+          "characters/badejo-dialogue",
+          "characters/carlyle-physician",
+          "characters/carlyle-physician-dialogue",
+          "characters/harriman",
+          "characters/harriman-dialogue",
+          "characters/medic",
+          "characters/medic-dialogue",
+          "characters/rollins",
+          "characters/rollins-dialogue",
+          "characters/adams",
+          "characters/adams-dialogue",
+          "characters/elway",
+          "characters/elway-dialogue",
+          "characters/cho",
+          "characters/cho-dialogue",
+          "characters/cherbourg",
+          "characters/cherbourg-dialogue",
+          "characters/silas-archive-1",
+          "characters/silas-archive-2",
+          "characters/muller-archive-1",
+          "characters/muller-archive-2",
+          "characters/dave-archive-1",
+          "characters/dave-archive-2",
+          "characters/pritchett-archive-1",
+          "characters/pritchett-archive-2",
+          "characters/manning-archive-1",
+          "characters/manning-archive-2"
+        ]
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "touch": true,
+        "reduced": true,
+        "played": [
+          "decor/excavator",
+          "characters/decker-walk-a",
+          "characters/decker-medical-seated",
+          "effects/acid-rise",
+          "effects/flame-rise",
+          "effects/foam-rise",
+          "effects/impact-rise",
+          "effects/muzzle-rise",
+          "effects/spark-rise",
+          "characters/rand",
+          "characters/bronson",
+          "characters/badejo",
+          "characters/carlyle-physician",
+          "characters/harriman",
+          "characters/medic",
+          "characters/rollins",
+          "characters/adams",
+          "characters/elway",
+          "characters/cho",
+          "characters/cherbourg",
+          "characters/silas-archive-1",
+          "characters/muller-archive-1",
+          "characters/dave-archive-1",
+          "characters/pritchett-archive-1",
+          "characters/manning-archive-1"
+        ],
+        "frames": [
+          "decor/excavator",
+          "decor/excavator-lower",
+          "decor/excavator-curl",
+          "characters/decker-walk-a",
+          "characters/decker-walk-pass-a",
+          "characters/decker-walk-b",
+          "characters/decker-walk-pass-b",
+          "characters/decker-medical-seated",
+          "characters/decker-medical-rising",
+          "characters/decker-medical-gown",
+          "effects/acid-rise",
+          "effects/acid",
+          "effects/acid-fade",
+          "effects/flame-rise",
+          "effects/flame",
+          "effects/flame-fade",
+          "effects/foam-rise",
+          "effects/foam",
+          "effects/foam-fade",
+          "effects/impact-rise",
+          "effects/impact",
+          "effects/impact-fade",
+          "effects/muzzle-rise",
+          "effects/muzzle",
+          "effects/muzzle-fade",
+          "effects/spark-rise",
+          "effects/spark",
+          "effects/spark-fade",
+          "characters/rand",
+          "characters/rand-dialogue",
+          "characters/bronson",
+          "characters/bronson-dialogue",
+          "characters/badejo",
+          "characters/badejo-dialogue",
+          "characters/carlyle-physician",
+          "characters/carlyle-physician-dialogue",
+          "characters/harriman",
+          "characters/harriman-dialogue",
+          "characters/medic",
+          "characters/medic-dialogue",
+          "characters/rollins",
+          "characters/rollins-dialogue",
+          "characters/adams",
+          "characters/adams-dialogue",
+          "characters/elway",
+          "characters/elway-dialogue",
+          "characters/cho",
+          "characters/cho-dialogue",
+          "characters/cherbourg",
+          "characters/cherbourg-dialogue",
+          "characters/silas-archive-1",
+          "characters/silas-archive-2",
+          "characters/muller-archive-1",
+          "characters/muller-archive-2",
+          "characters/dave-archive-1",
+          "characters/dave-archive-2",
+          "characters/pritchett-archive-1",
+          "characters/pritchett-archive-2",
+          "characters/manning-archive-1",
+          "characters/manning-archive-2"
+        ]
+      }
+    ],
+    "frames": 60,
+    "coverage": {
+      "before": 0,
+      "after": 25,
+      "total": 25
+    }
+  },
+  "siteFeedback": {
+    "coverage": {
+      "before": 0,
+      "after": 4,
+      "total": 4
+    },
+    "cases": [
+      {
+        "phase": "start",
+        "caption": "Pompe en marche",
+        "before": false,
+        "after": true,
+        "sha256": "6013e3145ae17da173652048510b94c7ceb1d947e11923166c0145cfcfc63bd5",
+        "samples": 16321,
+        "peak": 0.079623,
+        "rms": 0.024582
+      },
+      {
+        "phase": "lower",
+        "caption": "Descente du bras",
+        "before": false,
+        "after": true,
+        "sha256": "3ad8ef240b2abc9288f0836aa4ed63adc79bdcdded35bd410493b40789c0d686",
+        "samples": 21600,
+        "peak": 0.100192,
+        "rms": 0.025207
+      },
+      {
+        "phase": "curl",
+        "caption": "Repli du godet",
+        "before": false,
+        "after": true,
+        "sha256": "f85245af31f51446cd420169b8bd31e6536c4efbe04df1a67ba4999401385f5c",
+        "samples": 22080,
+        "peak": 0.081606,
+        "rms": 0.025485
+      },
+      {
+        "phase": "return",
+        "caption": "Retour du bras",
+        "before": false,
+        "after": true,
+        "sha256": "85ab3f3684830c9919434197325f5ced01d3eccdbe9e0f0aeeeefc1b5456a786",
+        "samples": 16800,
+        "peak": 0.074343,
+        "rms": 0.024523
+      }
+    ],
+    "checks": {
+      "audible": true,
+      "paused": true,
+      "muted": true,
+      "sameState": true,
+      "completed": true,
+      "captionsCleared": true,
+      "reducedMotion": true
+    },
+    "chromium": "154.0.8037.57",
+    "sampleRate": 48000,
+    "encoding": "PCM_S16LE",
+    "errors": [],
+    "moduleSha256": "39d0888365bbc782c4aeed1a24deb41e0b19751ba6104668b1c0fc78dd2f89aa"
+  }
+}

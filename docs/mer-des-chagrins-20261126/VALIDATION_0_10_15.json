@@ -1,0 +1,2565 @@
+{
+  "schema": 1,
+  "version": "0.10.15",
+  "date": "2026-12-14",
+  "parentCommit": "4a171aa42d14544370e9baa804eaf24bf2f4c680",
+  "generationRecord": "GENERATION_0_10_15.json",
+  "originalCampaignChanged": false,
+  "canonicalOneToOneCertified": false,
+  "fullNovelCompared": false,
+  "browserFullCampaignPlayed": false,
+  "visualChecks": 163,
+  "metadata": {
+    "verifiedPngFiles": 226,
+    "verifiedBytes": 454673666,
+    "uniquePngHashes": 226,
+    "historicalPngFilesUnchanged": 119,
+    "historicalInventorySha256": "5aaa154ce42483758ffc2693dd117938f3c50fd4f3b50d01c17c3c99d746ee7e",
+    "previousEditionPngAndMetadataUnchanged": 218,
+    "previousEditionAssetRowsSha256": "5a7bc8c0d801d064d3d97adb8ea2d92b9d3bfc72ae240c2b69f13ac04605569b",
+    "newThisEditionPngFiles": 8,
+    "newSourcePngFiles": 107,
+    "categories": {
+      "characters": 47,
+      "corpses": 1,
+      "creatures": 2,
+      "decor": 63,
+      "devices": 6,
+      "doors": 5,
+      "effects": 6,
+      "equipment": 26,
+      "objectives": 5,
+      "obstacles": 6,
+      "organic": 1,
+      "parasites": 2,
+      "planets": 2,
+      "stretchers": 6,
+      "terrain": 22,
+      "weapons": 4,
+      "backdrop": 22
+    },
+    "browserGameplayCertified": false
+  },
+  "inputs": [
+    {
+      "path": "dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json",
+      "sha256": "caa3c0d4909b20e0890f70775f0b6a8f62fe2ee8667c35e50185d8b0b703c5f6"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/RUNTIME_MANIFEST.json",
+      "sha256": "3c004b6ba083349b01145f8e17fa13dfb2186fcbaa5e0b88b845d16488cb15a5"
+    },
+    {
+      "path": "docs/mer-des-chagrins-20261126/GENERATION_0_10_15.json",
+      "sha256": "de777f07ca7c6d52f7fa245a359bed45024e508d286656314ccc14fb8ecf3cd2"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/data/campaign.json",
+      "sha256": "9e6a975031967dc2a18709f24e6cc23523c2418c827c8af6ac09a63e6a0bddf0"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/data/fidelity.json",
+      "sha256": "d96799d500c58e5cad44cb9042aacc569fe7b998569f738f97bb6f9e58b28359"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/src/core.js",
+      "sha256": "987dfd21417803619c2dfbe655f9daba090684d88a27ae3f406cf7988fb7001d"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/qa/tactical.cjs",
+      "sha256": "f5f6a7f59a2d202cbdf244b5c239d66d8b3399ea87eb72f0cb67dc04e820d618"
+    }
+  ],
+  "workLedger": {
+    "itemCount": 576,
+    "counts": {
+      "resolved-for-declared-scope": 488,
+      "partially-implemented": 15,
+      "open": 73
+    },
+    "priorResolved": 480,
+    "changedToResolved": 8
+  },
+  "engineJourneys": [
+    {
+      "storageTour": true,
+      "presentation": "HYBRID",
+      "difficulty": "exploration",
+      "passed": true,
+      "objectives": 33,
+      "rooms": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s06",
+        "s05",
+        "s07",
+        "s08",
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s41",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s42",
+        "s47",
+        "s48",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s43",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s44",
+        "s30",
+        "s31",
+        "s32",
+        "s33",
+        "s34",
+        "s35",
+        "s45",
+        "s49",
+        "s50",
+        "s36",
+        "s46",
+        "s37",
+        "s38",
+        "s39",
+        "s40"
+      ],
+      "ticks": 20201,
+      "simulationSeconds": 1010.0499999996291
+    },
+    {
+      "storageTour": true,
+      "presentation": "CLASSIC",
+      "difficulty": "exploration",
+      "passed": true,
+      "objectives": 33,
+      "rooms": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s06",
+        "s05",
+        "s07",
+        "s08",
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s41",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s42",
+        "s47",
+        "s48",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s43",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s44",
+        "s30",
+        "s31",
+        "s32",
+        "s33",
+        "s34",
+        "s35",
+        "s45",
+        "s49",
+        "s50",
+        "s36",
+        "s46",
+        "s37",
+        "s38",
+        "s39",
+        "s40"
+      ],
+      "ticks": 20467,
+      "simulationSeconds": 1023.349999999617
+    }
+  ],
+  "browser": {
+    "engine": "Chromium",
+    "version": "154.0.8037.57",
+    "source": "Local HTTP, dlc/sea-of-sorrows-visual/?qa",
+    "viewport": [
+      1220,
+      780
+    ],
+    "errors": [],
+    "method": "Reprises locales d’exploration. Contrôle des appels drawImage et des matrices du canevas. Le centre de chaque roue est comparé à son point de fixation dans le décor. Les coordonnées hors champ sont distinguées des pivots visibles. Les sauvegardes sont vérifiées avant et après rendu. Le jeu dans le navigateur se fait en séquences distinctes.",
+    "runs": [
+      {
+        "mode": "HYBRID",
+        "id": "o01-01",
+        "pictures": [
+          "drill-rotor",
+          "reel-rotor"
+        ],
+        "label": "Volant du carottier\nMoyeu du dévidoir\nRelever le carottier\nProgression conservée · 15 %\n\nMaintenez la commande d’interaction au poste pendant 2,6 s.\n\nGuider vers le poste",
+        "guide": "o01-01",
+        "pathPoints": 1,
+        "completed": true,
+        "valid": true,
+        "duration": 3,
+        "selected": null,
+        "before": {
+          "room": "s02",
+          "elapsed": 0,
+          "active": null,
+          "rotors": [
+            {
+              "name": "drill-rotor",
+              "x": 157.51844184197967,
+              "y": 276.2971521033245,
+              "inside": true,
+              "angle": 0,
+              "error": 8.449443139464943e-07
+            },
+            {
+              "name": "reel-rotor",
+              "x": 790.888645357287,
+              "y": 312.00492061124385,
+              "inside": true,
+              "angle": 0,
+              "error": 1.3795196637268063e-06
+            }
+          ]
+        },
+        "turning": {
+          "room": "s02",
+          "elapsed": 0.44999999999999996,
+          "active": "o01-01",
+          "rotors": [
+            {
+              "name": "drill-rotor",
+              "x": 157.51844184197967,
+              "y": 276.2971521033245,
+              "inside": true,
+              "angle": 1.884955604606219,
+              "error": 8.449443139464943e-07
+            },
+            {
+              "name": "reel-rotor",
+              "x": 790.888645357287,
+              "y": 312.00492061124385,
+              "inside": true,
+              "angle": -2.8274333728520564,
+              "error": 1.3795196637268063e-06
+            }
+          ]
+        },
+        "halted": {
+          "room": "s02",
+          "elapsed": 0.44999999999999996,
+          "active": null,
+          "rotors": [
+            {
+              "name": "drill-rotor",
+              "x": 157.51844184197967,
+              "y": 276.2971521033245,
+              "inside": true,
+              "angle": 1.884955604606219,
+              "error": 8.449443139464943e-07
+            },
+            {
+              "name": "reel-rotor",
+              "x": 790.888645357287,
+              "y": 312.00492061124385,
+              "inside": true,
+              "angle": -2.8274333728520564,
+              "error": 1.3795196637268063e-06
+            }
+          ]
+        },
+        "still": {
+          "room": "s02",
+          "elapsed": 0.44999999999999996,
+          "active": null,
+          "rotors": [
+            {
+              "name": "drill-rotor",
+              "x": 157.51844184197967,
+              "y": 276.2971521033245,
+              "inside": true,
+              "angle": 0,
+              "error": 8.449443139464943e-07
+            },
+            {
+              "name": "reel-rotor",
+              "x": 790.888645357287,
+              "y": 312.00492061124385,
+              "inside": true,
+              "angle": 0,
+              "error": 1.3795196637268063e-06
+            }
+          ]
+        },
+        "reloaded": {
+          "room": "s02",
+          "elapsed": 0.44999999999999996,
+          "active": null,
+          "rotors": [
+            {
+              "name": "drill-rotor",
+              "x": 157.51844184197967,
+              "y": 276.2971521033245,
+              "inside": true,
+              "angle": 1.884955604606219,
+              "error": 8.449443139464943e-07
+            },
+            {
+              "name": "reel-rotor",
+              "x": 790.888645357287,
+              "y": 312.00492061124385,
+              "inside": true,
+              "angle": -2.8274333728520564,
+              "error": 1.3795196637268063e-06
+            }
+          ]
+        },
+        "restarted": {
+          "room": "s02",
+          "elapsed": 0.7500000000000001,
+          "active": "o01-01",
+          "rotors": [
+            {
+              "name": "drill-rotor",
+              "x": 157.51844184197967,
+              "y": 276.2971521033245,
+              "inside": true,
+              "angle": -3.1415926535897927,
+              "error": 8.449443139464943e-07
+            },
+            {
+              "name": "reel-rotor",
+              "x": 790.888645357287,
+              "y": 312.00492061124385,
+              "inside": true,
+              "angle": 1.570796326794895,
+              "error": 1.3795196637268063e-06
+            }
+          ]
+        },
+        "end": {
+          "room": "s02",
+          "elapsed": 3,
+          "active": null,
+          "rotors": [
+            {
+              "name": "drill-rotor",
+              "x": 157.51844184197967,
+              "y": 276.2971521033245,
+              "inside": true,
+              "angle": 0,
+              "error": 8.449443139464943e-07
+            },
+            {
+              "name": "reel-rotor",
+              "x": 790.888645357287,
+              "y": 312.00492061124385,
+              "inside": true,
+              "angle": 0,
+              "error": 1.3795196637268063e-06
+            }
+          ]
+        },
+        "failed": null
+      },
+      {
+        "mode": "HYBRID",
+        "id": "o05-03",
+        "pictures": [
+          "hoist-drive-rotor",
+          "winch-rotor"
+        ],
+        "label": "Transmission de la cage\nFlasque du treuil\nMettre la cage en service\nProgression conservée · 11 %\n\nMaintenez la commande d’interaction au poste pendant 3,6 s.\n\nGuider vers le poste",
+        "guide": "o05-03",
+        "pathPoints": 1,
+        "completed": true,
+        "valid": true,
+        "duration": 4,
+        "selected": null,
+        "before": {
+          "room": "s14",
+          "elapsed": 0,
+          "active": null,
+          "rotors": [
+            {
+              "name": "hoist-drive-rotor",
+              "x": 135.92401465145974,
+              "y": 273.12497380253166,
+              "inside": true,
+              "angle": 0,
+              "error": 1.5506072949099185e-05
+            },
+            {
+              "name": "winch-rotor",
+              "x": 804.2271946779133,
+              "y": 279.6967330584025,
+              "inside": true,
+              "angle": 0,
+              "error": 4.320419269895315e-06
+            }
+          ]
+        },
+        "turning": {
+          "room": "s14",
+          "elapsed": 0.44999999999999996,
+          "active": "o05-03",
+          "rotors": [
+            {
+              "name": "hoist-drive-rotor",
+              "x": 135.92401465145974,
+              "y": 273.12497380253166,
+              "inside": true,
+              "angle": 2.1205750404436188,
+              "error": 1.5506072949099185e-05
+            },
+            {
+              "name": "winch-rotor",
+              "x": 804.2271946779133,
+              "y": 279.6967330584025,
+              "inside": true,
+              "angle": -1.4137167021109804,
+              "error": 4.320419269895315e-06
+            }
+          ]
+        },
+        "halted": {
+          "room": "s14",
+          "elapsed": 0.44999999999999996,
+          "active": null,
+          "rotors": [
+            {
+              "name": "hoist-drive-rotor",
+              "x": 135.92401465145974,
+              "y": 273.12497380253166,
+              "inside": true,
+              "angle": 2.1205750404436188,
+              "error": 1.5506072949099185e-05
+            },
+            {
+              "name": "winch-rotor",
+              "x": 804.2271946779133,
+              "y": 279.6967330584025,
+              "inside": true,
+              "angle": -1.4137167021109804,
+              "error": 4.320419269895315e-06
+            }
+          ]
+        },
+        "still": {
+          "room": "s14",
+          "elapsed": 0.44999999999999996,
+          "active": null,
+          "rotors": [
+            {
+              "name": "hoist-drive-rotor",
+              "x": 135.92401465145974,
+              "y": 273.12497380253166,
+              "inside": true,
+              "angle": 0,
+              "error": 1.5506072949099185e-05
+            },
+            {
+              "name": "winch-rotor",
+              "x": 804.2271946779133,
+              "y": 279.6967330584025,
+              "inside": true,
+              "angle": 0,
+              "error": 4.320419269895315e-06
+            }
+          ]
+        },
+        "reloaded": {
+          "room": "s14",
+          "elapsed": 0.44999999999999996,
+          "active": null,
+          "rotors": [
+            {
+              "name": "hoist-drive-rotor",
+              "x": 135.92401465145974,
+              "y": 273.12497380253166,
+              "inside": true,
+              "angle": 2.1205750404436188,
+              "error": 1.5506072949099185e-05
+            },
+            {
+              "name": "winch-rotor",
+              "x": 804.2271946779133,
+              "y": 279.6967330584025,
+              "inside": true,
+              "angle": -1.4137167021109804,
+              "error": 4.320419269895315e-06
+            }
+          ]
+        },
+        "restarted": {
+          "room": "s14",
+          "elapsed": 0.7500000000000001,
+          "active": "o05-03",
+          "rotors": [
+            {
+              "name": "hoist-drive-rotor",
+              "x": 135.92401465145974,
+              "y": 273.12497380253166,
+              "inside": true,
+              "angle": -2.7488935713121405,
+              "error": 1.5506072949099185e-05
+            },
+            {
+              "name": "winch-rotor",
+              "x": 804.2271946779133,
+              "y": 279.6967330584025,
+              "inside": true,
+              "angle": -2.3561944643181247,
+              "error": 4.320419269895315e-06
+            }
+          ]
+        },
+        "end": {
+          "room": "s14",
+          "elapsed": 4,
+          "active": null,
+          "rotors": [
+            {
+              "name": "hoist-drive-rotor",
+              "x": 135.92401465145974,
+              "y": 273.12497380253166,
+              "inside": true,
+              "angle": 0,
+              "error": 1.5506072949099185e-05
+            },
+            {
+              "name": "winch-rotor",
+              "x": 804.2271946779133,
+              "y": 279.6967330584025,
+              "inside": true,
+              "angle": 0,
+              "error": 4.320419269895315e-06
+            }
+          ]
+        },
+        "failed": null
+      },
+      {
+        "mode": "HYBRID",
+        "id": "o06-02",
+        "pictures": [
+          "generator-rotor",
+          "pump-rotor"
+        ],
+        "label": "Volant de la génératrice\nRoue de la pompe\nRétablir la desserte\nProgression conservée · 18 %\n\nMaintenez la commande d’interaction au poste pendant 2,1 s.\n\nGuider vers le poste",
+        "guide": "o06-02",
+        "pathPoints": 1,
+        "completed": true,
+        "valid": true,
+        "duration": 2.5,
+        "selected": null,
+        "before": {
+          "room": "s18",
+          "elapsed": 0,
+          "active": null,
+          "rotors": [
+            {
+              "name": "generator-rotor",
+              "x": -245.97107478154595,
+              "y": 297.50253401397936,
+              "inside": false,
+              "angle": 0,
+              "error": 4.289245191187484e-06
+            },
+            {
+              "name": "pump-rotor",
+              "x": 568.4959280285175,
+              "y": 308.1005649687789,
+              "inside": true,
+              "angle": 0,
+              "error": 3.719416928715018e-06
+            }
+          ]
+        },
+        "turning": {
+          "room": "s18",
+          "elapsed": 0.44999999999999996,
+          "active": "o06-02",
+          "rotors": [
+            {
+              "name": "generator-rotor",
+              "x": -245.97107478154595,
+              "y": 297.50253401397936,
+              "inside": false,
+              "angle": -2.890265231052411,
+              "error": 4.289245191187484e-06
+            },
+            {
+              "name": "pump-rotor",
+              "x": 568.4959280285175,
+              "y": 308.1005649687789,
+              "inside": true,
+              "angle": -2.2619467396885087,
+              "error": 3.719416928715018e-06
+            }
+          ]
+        },
+        "halted": {
+          "room": "s18",
+          "elapsed": 0.44999999999999996,
+          "active": null,
+          "rotors": [
+            {
+              "name": "generator-rotor",
+              "x": -245.97107478154595,
+              "y": 297.50253401397936,
+              "inside": false,
+              "angle": -2.890265231052411,
+              "error": 4.289245191187484e-06
+            },
+            {
+              "name": "pump-rotor",
+              "x": 568.4959280285175,
+              "y": 308.1005649687789,
+              "inside": true,
+              "angle": -2.2619467396885087,
+              "error": 3.719416928715018e-06
+            }
+          ]
+        },
+        "still": {
+          "room": "s18",
+          "elapsed": 0.44999999999999996,
+          "active": null,
+          "rotors": [
+            {
+              "name": "generator-rotor",
+              "x": -245.97107478154595,
+              "y": 297.50253401397936,
+              "inside": false,
+              "angle": 0,
+              "error": 4.289245191187484e-06
+            },
+            {
+              "name": "pump-rotor",
+              "x": 568.4959280285175,
+              "y": 308.1005649687789,
+              "inside": true,
+              "angle": 0,
+              "error": 3.719416928715018e-06
+            }
+          ]
+        },
+        "reloaded": {
+          "room": "s18",
+          "elapsed": 0.44999999999999996,
+          "active": null,
+          "rotors": [
+            {
+              "name": "generator-rotor",
+              "x": -245.97107478154595,
+              "y": 297.50253401397936,
+              "inside": false,
+              "angle": -2.890265231052411,
+              "error": 4.289245191187484e-06
+            },
+            {
+              "name": "pump-rotor",
+              "x": 568.4959280285175,
+              "y": 308.1005649687789,
+              "inside": true,
+              "angle": -2.2619467396885087,
+              "error": 3.719416928715018e-06
+            }
+          ]
+        },
+        "restarted": {
+          "room": "s18",
+          "elapsed": 0.7500000000000001,
+          "active": "o06-02",
+          "rotors": [
+            {
+              "name": "generator-rotor",
+              "x": -245.97107478154595,
+              "y": 297.50253401397936,
+              "inside": false,
+              "angle": -0.6283185509534404,
+              "error": 4.289245191187484e-06
+            },
+            {
+              "name": "pump-rotor",
+              "x": 568.4959280285175,
+              "y": 308.1005649687789,
+              "inside": true,
+              "angle": 2.5132741510503664,
+              "error": 3.719416928715018e-06
+            }
+          ]
+        },
+        "end": {
+          "room": "s18",
+          "elapsed": 2.5,
+          "active": null,
+          "rotors": [
+            {
+              "name": "generator-rotor",
+              "x": -245.97107478154595,
+              "y": 297.50253401397936,
+              "inside": false,
+              "angle": 0,
+              "error": 4.289245191187484e-06
+            },
+            {
+              "name": "pump-rotor",
+              "x": 568.4959280285175,
+              "y": 308.1005649687789,
+              "inside": true,
+              "angle": 0,
+              "error": 3.719416928715018e-06
+            }
+          ]
+        },
+        "failed": null
+      },
+      {
+        "mode": "HYBRID",
+        "id": "device-pumps",
+        "pictures": [
+          "pump-rotor",
+          "generator-rotor"
+        ],
+        "label": "Roue de la pompe\nVolant de la génératrice\nRelancer la desserte\nProgression conservée · 11 %\n\nMaintenez la commande d’interaction au poste pendant 3,6 s.\n\nGuider vers le poste",
+        "guide": "device-pumps",
+        "pathPoints": 1,
+        "completed": true,
+        "valid": true,
+        "duration": 4,
+        "selected": null,
+        "before": {
+          "room": "s42",
+          "elapsed": 0,
+          "active": null,
+          "rotors": [
+            {
+              "name": "pump-rotor",
+              "x": -85.58888953631948,
+              "y": 295.33152244182884,
+              "inside": false,
+              "angle": 0,
+              "error": 4.762667823298852e-06
+            },
+            {
+              "name": "generator-rotor",
+              "x": 599.8770992205049,
+              "y": 309.79602167368625,
+              "inside": true,
+              "angle": 0,
+              "error": 3.349696411962091e-06
+            }
+          ]
+        },
+        "turning": {
+          "room": "s42",
+          "elapsed": 0.44999999999999996,
+          "active": "device-pumps",
+          "rotors": [
+            {
+              "name": "pump-rotor",
+              "x": -85.58888953631948,
+              "y": 295.33152244182884,
+              "inside": false,
+              "angle": -1.4137166849596463,
+              "error": 4.762667823298852e-06
+            },
+            {
+              "name": "generator-rotor",
+              "x": 599.8770992205049,
+              "y": 309.79602167368625,
+              "inside": true,
+              "angle": 2.1205750222153026,
+              "error": 3.349696411962091e-06
+            }
+          ]
+        },
+        "halted": {
+          "room": "s42",
+          "elapsed": 0.44999999999999996,
+          "active": null,
+          "rotors": [
+            {
+              "name": "pump-rotor",
+              "x": -85.58888953631948,
+              "y": 295.33152244182884,
+              "inside": false,
+              "angle": -1.4137166849596463,
+              "error": 4.762667823298852e-06
+            },
+            {
+              "name": "generator-rotor",
+              "x": 599.8770992205049,
+              "y": 309.79602167368625,
+              "inside": true,
+              "angle": 2.1205750222153026,
+              "error": 3.349696411962091e-06
+            }
+          ]
+        },
+        "still": {
+          "room": "s42",
+          "elapsed": 0.44999999999999996,
+          "active": null,
+          "rotors": [
+            {
+              "name": "pump-rotor",
+              "x": -85.58888953631948,
+              "y": 295.33152244182884,
+              "inside": false,
+              "angle": 0,
+              "error": 4.762667823298852e-06
+            },
+            {
+              "name": "generator-rotor",
+              "x": 599.8770992205049,
+              "y": 309.79602167368625,
+              "inside": true,
+              "angle": 0,
+              "error": 3.349696411962091e-06
+            }
+          ]
+        },
+        "reloaded": {
+          "room": "s42",
+          "elapsed": 0.44999999999999996,
+          "active": null,
+          "rotors": [
+            {
+              "name": "pump-rotor",
+              "x": -85.58888953631948,
+              "y": 295.33152244182884,
+              "inside": false,
+              "angle": -1.4137166849596463,
+              "error": 4.762667823298852e-06
+            },
+            {
+              "name": "generator-rotor",
+              "x": 599.8770992205049,
+              "y": 309.79602167368625,
+              "inside": true,
+              "angle": 2.1205750222153026,
+              "error": 3.349696411962091e-06
+            }
+          ]
+        },
+        "restarted": {
+          "room": "s42",
+          "elapsed": 0.7500000000000001,
+          "active": "device-pumps",
+          "rotors": [
+            {
+              "name": "pump-rotor",
+              "x": -85.58888953631948,
+              "y": 295.33152244182884,
+              "inside": false,
+              "angle": -2.3561945198210075,
+              "error": 4.762667823298852e-06
+            },
+            {
+              "name": "generator-rotor",
+              "x": 599.8770992205049,
+              "y": 309.79602167368625,
+              "inside": true,
+              "angle": -2.748893556846067,
+              "error": 3.349696411962091e-06
+            }
+          ]
+        },
+        "end": {
+          "room": "s42",
+          "elapsed": 4,
+          "active": null,
+          "rotors": [
+            {
+              "name": "pump-rotor",
+              "x": -85.58888953631948,
+              "y": 295.33152244182884,
+              "inside": false,
+              "angle": 0,
+              "error": 4.762667823298852e-06
+            },
+            {
+              "name": "generator-rotor",
+              "x": 599.8770992205049,
+              "y": 309.79602167368625,
+              "inside": true,
+              "angle": 0,
+              "error": 3.349696411962091e-06
+            }
+          ]
+        },
+        "failed": null
+      },
+      {
+        "mode": "HYBRID",
+        "id": "device-vent",
+        "pictures": [
+          "valve-rotor"
+        ],
+        "label": "Volant de purge\nFermer la purge bruyante\nProgression conservée · 11 %\n\nMaintenez la commande d’interaction au poste pendant 3,6 s.\n\nGuider vers le poste",
+        "guide": "device-vent",
+        "pathPoints": 1,
+        "completed": true,
+        "valid": true,
+        "duration": 4,
+        "selected": null,
+        "before": {
+          "room": "s44",
+          "elapsed": 0,
+          "active": null,
+          "rotors": [
+            {
+              "name": "valve-rotor",
+              "x": 695.9534881393596,
+              "y": 287.2632237352793,
+              "inside": true,
+              "angle": 0,
+              "error": 4.287149873587351e-06
+            }
+          ]
+        },
+        "turning": {
+          "room": "s44",
+          "elapsed": 0.44999999999999996,
+          "active": "device-vent",
+          "rotors": [
+            {
+              "name": "valve-rotor",
+              "x": 695.9534881393596,
+              "y": 287.2632237352793,
+              "inside": true,
+              "angle": 0.7068583470577033,
+              "error": 4.287149873587351e-06
+            }
+          ]
+        },
+        "halted": {
+          "room": "s44",
+          "elapsed": 0.44999999999999996,
+          "active": null,
+          "rotors": [
+            {
+              "name": "valve-rotor",
+              "x": 695.9534881393596,
+              "y": 287.2632237352793,
+              "inside": true,
+              "angle": 0.7068583470577033,
+              "error": 4.287149873587351e-06
+            }
+          ]
+        },
+        "still": {
+          "room": "s44",
+          "elapsed": 0.44999999999999996,
+          "active": null,
+          "rotors": [
+            {
+              "name": "valve-rotor",
+              "x": 695.9534881393596,
+              "y": 287.2632237352793,
+              "inside": true,
+              "angle": 0,
+              "error": 4.287149873587351e-06
+            }
+          ]
+        },
+        "reloaded": {
+          "room": "s44",
+          "elapsed": 0.44999999999999996,
+          "active": null,
+          "rotors": [
+            {
+              "name": "valve-rotor",
+              "x": 695.9534881393596,
+              "y": 287.2632237352793,
+              "inside": true,
+              "angle": 0.7068583470577033,
+              "error": 4.287149873587351e-06
+            }
+          ]
+        },
+        "restarted": {
+          "room": "s44",
+          "elapsed": 0.7500000000000001,
+          "active": "device-vent",
+          "rotors": [
+            {
+              "name": "valve-rotor",
+              "x": 695.9534881393596,
+              "y": 287.2632237352793,
+              "inside": true,
+              "angle": 1.1780972450961726,
+              "error": 4.287149873587351e-06
+            }
+          ]
+        },
+        "end": {
+          "room": "s44",
+          "elapsed": 4,
+          "active": null,
+          "rotors": [
+            {
+              "name": "valve-rotor",
+              "x": 695.9534881393596,
+              "y": 287.2632237352793,
+              "inside": true,
+              "angle": 0,
+              "error": 4.287149873587351e-06
+            }
+          ]
+        },
+        "failed": null
+      },
+      {
+        "mode": "HYBRID",
+        "id": "o15-01",
+        "pictures": [
+          "winch-rotor"
+        ],
+        "label": "Flasque du treuil\nActionner le treuil\nProgression conservée · 7 %\n\nMaintenez la commande d’interaction au poste pendant 5,6 s.\n\nGuider vers le poste",
+        "guide": "o15-01",
+        "pathPoints": 1,
+        "completed": true,
+        "valid": true,
+        "duration": 6,
+        "selected": null,
+        "before": {
+          "room": "s35",
+          "elapsed": 0,
+          "active": null,
+          "rotors": [
+            {
+              "name": "winch-rotor",
+              "x": 852.074068929875,
+              "y": 279.6967330584025,
+              "inside": true,
+              "angle": 0,
+              "error": 4.320419269895315e-06
+            }
+          ]
+        },
+        "turning": {
+          "room": "s35",
+          "elapsed": 0.44999999999999996,
+          "active": "o15-01",
+          "rotors": [
+            {
+              "name": "winch-rotor",
+              "x": 852.074068929875,
+              "y": 279.6967330584025,
+              "inside": true,
+              "angle": -0.942477820684784,
+              "error": 4.320419269895315e-06
+            }
+          ]
+        },
+        "halted": {
+          "room": "s35",
+          "elapsed": 0.44999999999999996,
+          "active": null,
+          "rotors": [
+            {
+              "name": "winch-rotor",
+              "x": 852.074068929875,
+              "y": 279.6967330584025,
+              "inside": true,
+              "angle": -0.942477820684784,
+              "error": 4.320419269895315e-06
+            }
+          ]
+        },
+        "still": {
+          "room": "s35",
+          "elapsed": 0.44999999999999996,
+          "active": null,
+          "rotors": [
+            {
+              "name": "winch-rotor",
+              "x": 852.074068929875,
+              "y": 279.6967330584025,
+              "inside": true,
+              "angle": 0,
+              "error": 4.320419269895315e-06
+            }
+          ]
+        },
+        "reloaded": {
+          "room": "s35",
+          "elapsed": 0.44999999999999996,
+          "active": null,
+          "rotors": [
+            {
+              "name": "winch-rotor",
+              "x": 852.074068929875,
+              "y": 279.6967330584025,
+              "inside": true,
+              "angle": -0.942477820684784,
+              "error": 4.320419269895315e-06
+            }
+          ]
+        },
+        "restarted": {
+          "room": "s35",
+          "elapsed": 0.7500000000000001,
+          "active": "o15-01",
+          "rotors": [
+            {
+              "name": "winch-rotor",
+              "x": 852.074068929875,
+              "y": 279.6967330584025,
+              "inside": true,
+              "angle": -1.570796326794897,
+              "error": 4.320419269895315e-06
+            }
+          ]
+        },
+        "end": {
+          "room": "s35",
+          "elapsed": 6,
+          "active": null,
+          "rotors": [
+            {
+              "name": "winch-rotor",
+              "x": 852.074068929875,
+              "y": 279.6967330584025,
+              "inside": true,
+              "angle": 0,
+              "error": 4.320419269895315e-06
+            }
+          ]
+        },
+        "failed": null
+      },
+      {
+        "mode": "CLASSIC",
+        "id": "o01-01",
+        "pictures": [
+          "drill-rotor",
+          "reel-rotor"
+        ],
+        "label": "Volant du carottier\nMoyeu du dévidoir\nRelever le carottier\nProgression conservée · 15 %\n\nMaintenez la commande d’interaction au poste pendant 2,6 s.\n\nGuider vers le poste",
+        "guide": "o01-01",
+        "pathPoints": 1,
+        "completed": true,
+        "valid": true,
+        "duration": 3,
+        "selected": null,
+        "before": {
+          "room": "s02",
+          "elapsed": 0,
+          "active": null,
+          "rotors": [
+            {
+              "name": "drill-rotor",
+              "x": 157.51844184197967,
+              "y": 276.2971521033245,
+              "inside": true,
+              "angle": 0,
+              "error": 8.449443139464943e-07
+            },
+            {
+              "name": "reel-rotor",
+              "x": 790.888645357287,
+              "y": 312.00492061124385,
+              "inside": true,
+              "angle": 0,
+              "error": 1.3795196637268063e-06
+            }
+          ]
+        },
+        "turning": {
+          "room": "s02",
+          "elapsed": 0.44999999999999996,
+          "active": "o01-01",
+          "rotors": [
+            {
+              "name": "drill-rotor",
+              "x": 157.51844184197967,
+              "y": 276.2971521033245,
+              "inside": true,
+              "angle": 1.884955604606219,
+              "error": 8.449443139464943e-07
+            },
+            {
+              "name": "reel-rotor",
+              "x": 790.888645357287,
+              "y": 312.00492061124385,
+              "inside": true,
+              "angle": -2.8274333728520564,
+              "error": 1.3795196637268063e-06
+            }
+          ]
+        },
+        "halted": {
+          "room": "s02",
+          "elapsed": 0.44999999999999996,
+          "active": null,
+          "rotors": [
+            {
+              "name": "drill-rotor",
+              "x": 157.51844184197967,
+              "y": 276.2971521033245,
+              "inside": true,
+              "angle": 1.884955604606219,
+              "error": 8.449443139464943e-07
+            },
+            {
+              "name": "reel-rotor",
+              "x": 790.888645357287,
+              "y": 312.00492061124385,
+              "inside": true,
+              "angle": -2.8274333728520564,
+              "error": 1.3795196637268063e-06
+            }
+          ]
+        },
+        "still": {
+          "room": "s02",
+          "elapsed": 0.44999999999999996,
+          "active": null,
+          "rotors": [
+            {
+              "name": "drill-rotor",
+              "x": 157.51844184197967,
+              "y": 276.2971521033245,
+              "inside": true,
+              "angle": 0,
+              "error": 8.449443139464943e-07
+            },
+            {
+              "name": "reel-rotor",
+              "x": 790.888645357287,
+              "y": 312.00492061124385,
+              "inside": true,
+              "angle": 0,
+              "error": 1.3795196637268063e-06
+            }
+          ]
+        },
+        "reloaded": {
+          "room": "s02",
+          "elapsed": 0.44999999999999996,
+          "active": null,
+          "rotors": [
+            {
+              "name": "drill-rotor",
+              "x": 157.51844184197967,
+              "y": 276.2971521033245,
+              "inside": true,
+              "angle": 1.884955604606219,
+              "error": 8.449443139464943e-07
+            },
+            {
+              "name": "reel-rotor",
+              "x": 790.888645357287,
+              "y": 312.00492061124385,
+              "inside": true,
+              "angle": -2.8274333728520564,
+              "error": 1.3795196637268063e-06
+            }
+          ]
+        },
+        "restarted": {
+          "room": "s02",
+          "elapsed": 0.7500000000000001,
+          "active": "o01-01",
+          "rotors": [
+            {
+              "name": "drill-rotor",
+              "x": 157.51844184197967,
+              "y": 276.2971521033245,
+              "inside": true,
+              "angle": -3.1415926535897927,
+              "error": 8.449443139464943e-07
+            },
+            {
+              "name": "reel-rotor",
+              "x": 790.888645357287,
+              "y": 312.00492061124385,
+              "inside": true,
+              "angle": 1.570796326794895,
+              "error": 1.3795196637268063e-06
+            }
+          ]
+        },
+        "end": {
+          "room": "s02",
+          "elapsed": 3,
+          "active": null,
+          "rotors": [
+            {
+              "name": "drill-rotor",
+              "x": 157.51844184197967,
+              "y": 276.2971521033245,
+              "inside": true,
+              "angle": 0,
+              "error": 8.449443139464943e-07
+            },
+            {
+              "name": "reel-rotor",
+              "x": 790.888645357287,
+              "y": 312.00492061124385,
+              "inside": true,
+              "angle": 0,
+              "error": 1.3795196637268063e-06
+            }
+          ]
+        },
+        "failed": null
+      },
+      {
+        "mode": "CLASSIC",
+        "id": "o05-03",
+        "pictures": [
+          "hoist-drive-rotor",
+          "winch-rotor"
+        ],
+        "label": "Transmission de la cage\nFlasque du treuil\nMettre la cage en service\nProgression conservée · 11 %\n\nMaintenez la commande d’interaction au poste pendant 3,6 s.\n\nGuider vers le poste",
+        "guide": "o05-03",
+        "pathPoints": 1,
+        "completed": true,
+        "valid": true,
+        "duration": 4,
+        "selected": null,
+        "before": {
+          "room": "s14",
+          "elapsed": 0,
+          "active": null,
+          "rotors": [
+            {
+              "name": "hoist-drive-rotor",
+              "x": 135.92401465145974,
+              "y": 273.12497380253166,
+              "inside": true,
+              "angle": 0,
+              "error": 1.5506072949099185e-05
+            },
+            {
+              "name": "winch-rotor",
+              "x": 804.2271946779133,
+              "y": 279.6967330584025,
+              "inside": true,
+              "angle": 0,
+              "error": 4.320419269895315e-06
+            }
+          ]
+        },
+        "turning": {
+          "room": "s14",
+          "elapsed": 0.44999999999999996,
+          "active": "o05-03",
+          "rotors": [
+            {
+              "name": "hoist-drive-rotor",
+              "x": 135.92401465145974,
+              "y": 273.12497380253166,
+              "inside": true,
+              "angle": 2.1205750404436188,
+              "error": 1.5506072949099185e-05
+            },
+            {
+              "name": "winch-rotor",
+              "x": 804.2271946779133,
+              "y": 279.6967330584025,
+              "inside": true,
+              "angle": -1.4137167021109804,
+              "error": 4.320419269895315e-06
+            }
+          ]
+        },
+        "halted": {
+          "room": "s14",
+          "elapsed": 0.44999999999999996,
+          "active": null,
+          "rotors": [
+            {
+              "name": "hoist-drive-rotor",
+              "x": 135.92401465145974,
+              "y": 273.12497380253166,
+              "inside": true,
+              "angle": 2.1205750404436188,
+              "error": 1.5506072949099185e-05
+            },
+            {
+              "name": "winch-rotor",
+              "x": 804.2271946779133,
+              "y": 279.6967330584025,
+              "inside": true,
+              "angle": -1.4137167021109804,
+              "error": 4.320419269895315e-06
+            }
+          ]
+        },
+        "still": {
+          "room": "s14",
+          "elapsed": 0.44999999999999996,
+          "active": null,
+          "rotors": [
+            {
+              "name": "hoist-drive-rotor",
+              "x": 135.92401465145974,
+              "y": 273.12497380253166,
+              "inside": true,
+              "angle": 0,
+              "error": 1.5506072949099185e-05
+            },
+            {
+              "name": "winch-rotor",
+              "x": 804.2271946779133,
+              "y": 279.6967330584025,
+              "inside": true,
+              "angle": 0,
+              "error": 4.320419269895315e-06
+            }
+          ]
+        },
+        "reloaded": {
+          "room": "s14",
+          "elapsed": 0.44999999999999996,
+          "active": null,
+          "rotors": [
+            {
+              "name": "hoist-drive-rotor",
+              "x": 135.92401465145974,
+              "y": 273.12497380253166,
+              "inside": true,
+              "angle": 2.1205750404436188,
+              "error": 1.5506072949099185e-05
+            },
+            {
+              "name": "winch-rotor",
+              "x": 804.2271946779133,
+              "y": 279.6967330584025,
+              "inside": true,
+              "angle": -1.4137167021109804,
+              "error": 4.320419269895315e-06
+            }
+          ]
+        },
+        "restarted": {
+          "room": "s14",
+          "elapsed": 0.7500000000000001,
+          "active": "o05-03",
+          "rotors": [
+            {
+              "name": "hoist-drive-rotor",
+              "x": 135.92401465145974,
+              "y": 273.12497380253166,
+              "inside": true,
+              "angle": -2.7488935713121405,
+              "error": 1.5506072949099185e-05
+            },
+            {
+              "name": "winch-rotor",
+              "x": 804.2271946779133,
+              "y": 279.6967330584025,
+              "inside": true,
+              "angle": -2.3561944643181247,
+              "error": 4.320419269895315e-06
+            }
+          ]
+        },
+        "end": {
+          "room": "s14",
+          "elapsed": 4,
+          "active": null,
+          "rotors": [
+            {
+              "name": "hoist-drive-rotor",
+              "x": 135.92401465145974,
+              "y": 273.12497380253166,
+              "inside": true,
+              "angle": 0,
+              "error": 1.5506072949099185e-05
+            },
+            {
+              "name": "winch-rotor",
+              "x": 804.2271946779133,
+              "y": 279.6967330584025,
+              "inside": true,
+              "angle": 0,
+              "error": 4.320419269895315e-06
+            }
+          ]
+        },
+        "failed": null
+      },
+      {
+        "mode": "CLASSIC",
+        "id": "o06-02",
+        "pictures": [
+          "generator-rotor",
+          "pump-rotor"
+        ],
+        "label": "Volant de la génératrice\nRoue de la pompe\nRétablir la desserte\nProgression conservée · 18 %\n\nMaintenez la commande d’interaction au poste pendant 2,1 s.\n\nGuider vers le poste",
+        "guide": "o06-02",
+        "pathPoints": 1,
+        "completed": true,
+        "valid": true,
+        "duration": 2.5,
+        "selected": null,
+        "before": {
+          "room": "s18",
+          "elapsed": 0,
+          "active": null,
+          "rotors": [
+            {
+              "name": "generator-rotor",
+              "x": -245.97107478154595,
+              "y": 297.50253401397936,
+              "inside": false,
+              "angle": 0,
+              "error": 4.289245191187484e-06
+            },
+            {
+              "name": "pump-rotor",
+              "x": 568.4959280285175,
+              "y": 308.1005649687789,
+              "inside": true,
+              "angle": 0,
+              "error": 3.719416928715018e-06
+            }
+          ]
+        },
+        "turning": {
+          "room": "s18",
+          "elapsed": 0.44999999999999996,
+          "active": "o06-02",
+          "rotors": [
+            {
+              "name": "generator-rotor",
+              "x": -245.97107478154595,
+              "y": 297.50253401397936,
+              "inside": false,
+              "angle": -2.890265231052411,
+              "error": 4.289245191187484e-06
+            },
+            {
+              "name": "pump-rotor",
+              "x": 568.4959280285175,
+              "y": 308.1005649687789,
+              "inside": true,
+              "angle": -2.2619467396885087,
+              "error": 3.719416928715018e-06
+            }
+          ]
+        },
+        "halted": {
+          "room": "s18",
+          "elapsed": 0.44999999999999996,
+          "active": null,
+          "rotors": [
+            {
+              "name": "generator-rotor",
+              "x": -245.97107478154595,
+              "y": 297.50253401397936,
+              "inside": false,
+              "angle": -2.890265231052411,
+              "error": 4.289245191187484e-06
+            },
+            {
+              "name": "pump-rotor",
+              "x": 568.4959280285175,
+              "y": 308.1005649687789,
+              "inside": true,
+              "angle": -2.2619467396885087,
+              "error": 3.719416928715018e-06
+            }
+          ]
+        },
+        "still": {
+          "room": "s18",
+          "elapsed": 0.44999999999999996,
+          "active": null,
+          "rotors": [
+            {
+              "name": "generator-rotor",
+              "x": -245.97107478154595,
+              "y": 297.50253401397936,
+              "inside": false,
+              "angle": 0,
+              "error": 4.289245191187484e-06
+            },
+            {
+              "name": "pump-rotor",
+              "x": 568.4959280285175,
+              "y": 308.1005649687789,
+              "inside": true,
+              "angle": 0,
+              "error": 3.719416928715018e-06
+            }
+          ]
+        },
+        "reloaded": {
+          "room": "s18",
+          "elapsed": 0.44999999999999996,
+          "active": null,
+          "rotors": [
+            {
+              "name": "generator-rotor",
+              "x": -245.97107478154595,
+              "y": 297.50253401397936,
+              "inside": false,
+              "angle": -2.890265231052411,
+              "error": 4.289245191187484e-06
+            },
+            {
+              "name": "pump-rotor",
+              "x": 568.4959280285175,
+              "y": 308.1005649687789,
+              "inside": true,
+              "angle": -2.2619467396885087,
+              "error": 3.719416928715018e-06
+            }
+          ]
+        },
+        "restarted": {
+          "room": "s18",
+          "elapsed": 0.7500000000000001,
+          "active": "o06-02",
+          "rotors": [
+            {
+              "name": "generator-rotor",
+              "x": -245.97107478154595,
+              "y": 297.50253401397936,
+              "inside": false,
+              "angle": -0.6283185509534404,
+              "error": 4.289245191187484e-06
+            },
+            {
+              "name": "pump-rotor",
+              "x": 568.4959280285175,
+              "y": 308.1005649687789,
+              "inside": true,
+              "angle": 2.5132741510503664,
+              "error": 3.719416928715018e-06
+            }
+          ]
+        },
+        "end": {
+          "room": "s18",
+          "elapsed": 2.5,
+          "active": null,
+          "rotors": [
+            {
+              "name": "generator-rotor",
+              "x": -245.97107478154595,
+              "y": 297.50253401397936,
+              "inside": false,
+              "angle": 0,
+              "error": 4.289245191187484e-06
+            },
+            {
+              "name": "pump-rotor",
+              "x": 568.4959280285175,
+              "y": 308.1005649687789,
+              "inside": true,
+              "angle": 0,
+              "error": 3.719416928715018e-06
+            }
+          ]
+        },
+        "failed": null
+      },
+      {
+        "mode": "CLASSIC",
+        "id": "device-pumps",
+        "pictures": [
+          "pump-rotor",
+          "generator-rotor"
+        ],
+        "label": "Roue de la pompe\nVolant de la génératrice\nRelancer la desserte\nProgression conservée · 11 %\n\nMaintenez la commande d’interaction au poste pendant 3,6 s.\n\nGuider vers le poste",
+        "guide": "device-pumps",
+        "pathPoints": 1,
+        "completed": true,
+        "valid": true,
+        "duration": 4,
+        "selected": null,
+        "before": {
+          "room": "s42",
+          "elapsed": 0,
+          "active": null,
+          "rotors": [
+            {
+              "name": "pump-rotor",
+              "x": -85.58888953631948,
+              "y": 295.33152244182884,
+              "inside": false,
+              "angle": 0,
+              "error": 4.762667823298852e-06
+            },
+            {
+              "name": "generator-rotor",
+              "x": 599.8770992205049,
+              "y": 309.79602167368625,
+              "inside": true,
+              "angle": 0,
+              "error": 3.349696411962091e-06
+            }
+          ]
+        },
+        "turning": {
+          "room": "s42",
+          "elapsed": 0.44999999999999996,
+          "active": "device-pumps",
+          "rotors": [
+            {
+              "name": "pump-rotor",
+              "x": -85.58888953631948,
+              "y": 295.33152244182884,
+              "inside": false,
+              "angle": -1.4137166849596463,
+              "error": 4.762667823298852e-06
+            },
+            {
+              "name": "generator-rotor",
+              "x": 599.8770992205049,
+              "y": 309.79602167368625,
+              "inside": true,
+              "angle": 2.1205750222153026,
+              "error": 3.349696411962091e-06
+            }
+          ]
+        },
+        "halted": {
+          "room": "s42",
+          "elapsed": 0.44999999999999996,
+          "active": null,
+          "rotors": [
+            {
+              "name": "pump-rotor",
+              "x": -85.58888953631948,
+              "y": 295.33152244182884,
+              "inside": false,
+              "angle": -1.4137166849596463,
+              "error": 4.762667823298852e-06
+            },
+            {
+              "name": "generator-rotor",
+              "x": 599.8770992205049,
+              "y": 309.79602167368625,
+              "inside": true,
+              "angle": 2.1205750222153026,
+              "error": 3.349696411962091e-06
+            }
+          ]
+        },
+        "still": {
+          "room": "s42",
+          "elapsed": 0.44999999999999996,
+          "active": null,
+          "rotors": [
+            {
+              "name": "pump-rotor",
+              "x": -85.58888953631948,
+              "y": 295.33152244182884,
+              "inside": false,
+              "angle": 0,
+              "error": 4.762667823298852e-06
+            },
+            {
+              "name": "generator-rotor",
+              "x": 599.8770992205049,
+              "y": 309.79602167368625,
+              "inside": true,
+              "angle": 0,
+              "error": 3.349696411962091e-06
+            }
+          ]
+        },
+        "reloaded": {
+          "room": "s42",
+          "elapsed": 0.44999999999999996,
+          "active": null,
+          "rotors": [
+            {
+              "name": "pump-rotor",
+              "x": -85.58888953631948,
+              "y": 295.33152244182884,
+              "inside": false,
+              "angle": -1.4137166849596463,
+              "error": 4.762667823298852e-06
+            },
+            {
+              "name": "generator-rotor",
+              "x": 599.8770992205049,
+              "y": 309.79602167368625,
+              "inside": true,
+              "angle": 2.1205750222153026,
+              "error": 3.349696411962091e-06
+            }
+          ]
+        },
+        "restarted": {
+          "room": "s42",
+          "elapsed": 0.7500000000000001,
+          "active": "device-pumps",
+          "rotors": [
+            {
+              "name": "pump-rotor",
+              "x": -85.58888953631948,
+              "y": 295.33152244182884,
+              "inside": false,
+              "angle": -2.3561945198210075,
+              "error": 4.762667823298852e-06
+            },
+            {
+              "name": "generator-rotor",
+              "x": 599.8770992205049,
+              "y": 309.79602167368625,
+              "inside": true,
+              "angle": -2.748893556846067,
+              "error": 3.349696411962091e-06
+            }
+          ]
+        },
+        "end": {
+          "room": "s42",
+          "elapsed": 4,
+          "active": null,
+          "rotors": [
+            {
+              "name": "pump-rotor",
+              "x": -85.58888953631948,
+              "y": 295.33152244182884,
+              "inside": false,
+              "angle": 0,
+              "error": 4.762667823298852e-06
+            },
+            {
+              "name": "generator-rotor",
+              "x": 599.8770992205049,
+              "y": 309.79602167368625,
+              "inside": true,
+              "angle": 0,
+              "error": 3.349696411962091e-06
+            }
+          ]
+        },
+        "failed": null
+      },
+      {
+        "mode": "CLASSIC",
+        "id": "device-vent",
+        "pictures": [
+          "valve-rotor"
+        ],
+        "label": "Volant de purge\nFermer la purge bruyante\nProgression conservée · 11 %\n\nMaintenez la commande d’interaction au poste pendant 3,6 s.\n\nGuider vers le poste",
+        "guide": "device-vent",
+        "pathPoints": 1,
+        "completed": true,
+        "valid": true,
+        "duration": 4,
+        "selected": null,
+        "before": {
+          "room": "s44",
+          "elapsed": 0,
+          "active": null,
+          "rotors": [
+            {
+              "name": "valve-rotor",
+              "x": 695.9534881393596,
+              "y": 287.2632237352793,
+              "inside": true,
+              "angle": 0,
+              "error": 4.287149873587351e-06
+            }
+          ]
+        },
+        "turning": {
+          "room": "s44",
+          "elapsed": 0.44999999999999996,
+          "active": "device-vent",
+          "rotors": [
+            {
+              "name": "valve-rotor",
+              "x": 695.9534881393596,
+              "y": 287.2632237352793,
+              "inside": true,
+              "angle": 0.7068583470577033,
+              "error": 4.287149873587351e-06
+            }
+          ]
+        },
+        "halted": {
+          "room": "s44",
+          "elapsed": 0.44999999999999996,
+          "active": null,
+          "rotors": [
+            {
+              "name": "valve-rotor",
+              "x": 695.9534881393596,
+              "y": 287.2632237352793,
+              "inside": true,
+              "angle": 0.7068583470577033,
+              "error": 4.287149873587351e-06
+            }
+          ]
+        },
+        "still": {
+          "room": "s44",
+          "elapsed": 0.44999999999999996,
+          "active": null,
+          "rotors": [
+            {
+              "name": "valve-rotor",
+              "x": 695.9534881393596,
+              "y": 287.2632237352793,
+              "inside": true,
+              "angle": 0,
+              "error": 4.287149873587351e-06
+            }
+          ]
+        },
+        "reloaded": {
+          "room": "s44",
+          "elapsed": 0.44999999999999996,
+          "active": null,
+          "rotors": [
+            {
+              "name": "valve-rotor",
+              "x": 695.9534881393596,
+              "y": 287.2632237352793,
+              "inside": true,
+              "angle": 0.7068583470577033,
+              "error": 4.287149873587351e-06
+            }
+          ]
+        },
+        "restarted": {
+          "room": "s44",
+          "elapsed": 0.7500000000000001,
+          "active": "device-vent",
+          "rotors": [
+            {
+              "name": "valve-rotor",
+              "x": 695.9534881393596,
+              "y": 287.2632237352793,
+              "inside": true,
+              "angle": 1.1780972450961726,
+              "error": 4.287149873587351e-06
+            }
+          ]
+        },
+        "end": {
+          "room": "s44",
+          "elapsed": 4,
+          "active": null,
+          "rotors": [
+            {
+              "name": "valve-rotor",
+              "x": 695.9534881393596,
+              "y": 287.2632237352793,
+              "inside": true,
+              "angle": 0,
+              "error": 4.287149873587351e-06
+            }
+          ]
+        },
+        "failed": null
+      },
+      {
+        "mode": "CLASSIC",
+        "id": "o15-01",
+        "pictures": [
+          "winch-rotor"
+        ],
+        "label": "Flasque du treuil\nActionner le treuil\nProgression conservée · 7 %\n\nMaintenez la commande d’interaction au poste pendant 5,6 s.\n\nGuider vers le poste",
+        "guide": "o15-01",
+        "pathPoints": 1,
+        "completed": true,
+        "valid": true,
+        "duration": 6,
+        "selected": null,
+        "before": {
+          "room": "s35",
+          "elapsed": 0,
+          "active": null,
+          "rotors": [
+            {
+              "name": "winch-rotor",
+              "x": 852.074068929875,
+              "y": 279.6967330584025,
+              "inside": true,
+              "angle": 0,
+              "error": 4.320419269895315e-06
+            }
+          ]
+        },
+        "turning": {
+          "room": "s35",
+          "elapsed": 0.44999999999999996,
+          "active": "o15-01",
+          "rotors": [
+            {
+              "name": "winch-rotor",
+              "x": 852.074068929875,
+              "y": 279.6967330584025,
+              "inside": true,
+              "angle": -0.942477820684784,
+              "error": 4.320419269895315e-06
+            }
+          ]
+        },
+        "halted": {
+          "room": "s35",
+          "elapsed": 0.44999999999999996,
+          "active": null,
+          "rotors": [
+            {
+              "name": "winch-rotor",
+              "x": 852.074068929875,
+              "y": 279.6967330584025,
+              "inside": true,
+              "angle": -0.942477820684784,
+              "error": 4.320419269895315e-06
+            }
+          ]
+        },
+        "still": {
+          "room": "s35",
+          "elapsed": 0.44999999999999996,
+          "active": null,
+          "rotors": [
+            {
+              "name": "winch-rotor",
+              "x": 852.074068929875,
+              "y": 279.6967330584025,
+              "inside": true,
+              "angle": 0,
+              "error": 4.320419269895315e-06
+            }
+          ]
+        },
+        "reloaded": {
+          "room": "s35",
+          "elapsed": 0.44999999999999996,
+          "active": null,
+          "rotors": [
+            {
+              "name": "winch-rotor",
+              "x": 852.074068929875,
+              "y": 279.6967330584025,
+              "inside": true,
+              "angle": -0.942477820684784,
+              "error": 4.320419269895315e-06
+            }
+          ]
+        },
+        "restarted": {
+          "room": "s35",
+          "elapsed": 0.7500000000000001,
+          "active": "o15-01",
+          "rotors": [
+            {
+              "name": "winch-rotor",
+              "x": 852.074068929875,
+              "y": 279.6967330584025,
+              "inside": true,
+              "angle": -1.570796326794897,
+              "error": 4.320419269895315e-06
+            }
+          ]
+        },
+        "end": {
+          "room": "s35",
+          "elapsed": 6,
+          "active": null,
+          "rotors": [
+            {
+              "name": "winch-rotor",
+              "x": 852.074068929875,
+              "y": 279.6967330584025,
+              "inside": true,
+              "angle": 0,
+              "error": 4.320419269895315e-06
+            }
+          ]
+        },
+        "failed": null
+      }
+    ],
+    "notes": [
+      {
+        "mode": "HYBRID",
+        "room": "s01",
+        "hidden": true,
+        "source": "decor/survey-flag",
+        "text": "Variante audio · voir le balisage du relevé\n\nDans la dramatique audio, le fanion jaune indique le relevé. Le tissu et le piquet sont une interprétation graphique. Ce repère reste hors du parcours du roman.",
+        "width": 1024,
+        "display": 74
+      },
+      {
+        "mode": "HYBRID",
+        "room": "s02",
+        "hidden": true,
+        "source": "decor/survey-flag",
+        "text": "Variante audio · voir le balisage du relevé\n\nDans la dramatique audio, le fanion jaune indique le relevé. Le tissu et le piquet sont une interprétation graphique. Ce repère reste hors du parcours du roman.",
+        "width": 1024,
+        "display": 74
+      },
+      {
+        "mode": "CLASSIC",
+        "room": "s01",
+        "hidden": true,
+        "source": "decor/survey-flag",
+        "text": "Variante audio · voir le balisage du relevé\n\nDans la dramatique audio, le fanion jaune indique le relevé. Le tissu et le piquet sont une interprétation graphique. Ce repère reste hors du parcours du roman.",
+        "width": 1024,
+        "display": 74
+      },
+      {
+        "mode": "CLASSIC",
+        "room": "s02",
+        "hidden": true,
+        "source": "decor/survey-flag",
+        "text": "Variante audio · voir le balisage du relevé\n\nDans la dramatique audio, le fanion jaune indique le relevé. Le tissu et le piquet sont une interprétation graphique. Ce repère reste hors du parcours du roman.",
+        "width": 1024,
+        "display": 74
+      }
+    ],
+    "otherRooms": [
+      {
+        "mode": "HYBRID",
+        "scene": {
+          "room": "s15",
+          "elapsed": 0,
+          "active": null,
+          "rotors": []
+        },
+        "machines": 0,
+        "survey": false
+      },
+      {
+        "mode": "HYBRID",
+        "scene": {
+          "room": "s31",
+          "elapsed": 0,
+          "active": null,
+          "rotors": []
+        },
+        "machines": 0,
+        "survey": false
+      },
+      {
+        "mode": "CLASSIC",
+        "scene": {
+          "room": "s15",
+          "elapsed": 0,
+          "active": null,
+          "rotors": []
+        },
+        "machines": 0,
+        "survey": false
+      },
+      {
+        "mode": "CLASSIC",
+        "scene": {
+          "room": "s31",
+          "elapsed": 0,
+          "active": null,
+          "rotors": []
+        },
+        "machines": 0,
+        "survey": false
+      }
+    ],
+    "captures": {
+      "o01-01.png": "5aa59a171cc02f963af4ac45e4a215723823f5ed8787bcb12334606c8d60cd1e",
+      "map-o01-01.png": "e49d027ba9e5a36af8fb40cf8eb2f5f955c1747fa370873db75a05aa4f6162b3",
+      "o05-03.png": "c382829d1ff489bb9ef9133815f2f802c3d1d862e50134bf77b7cb5128b45353",
+      "map-o05-03.png": "05645065589eb88e7d3d56e3121050db74432593191124ea50bfdd8d133f1eb1",
+      "o06-02.png": "2274f0e98fd22e0fc7bb02699993779e6fefe02b8e03029f28c444805a406f1e",
+      "map-o06-02.png": "8fc51a7efa9f86dc0168633e40eec0f4df038e6522934a84c86dd1e467a10188",
+      "device-pumps.png": "3791e23ea9c7656850c4aa647e734ce84589397ba7feb5519a779853122d2d9e",
+      "map-device-pumps.png": "e67483401b10bab0e31af082c8764b262cacb29ce145e367cde45153af4fdd72",
+      "device-vent.png": "afd4b496290acdcaa8013ef589ac4861095bc3e54f8961b0037a1e90bb5a715b",
+      "map-device-vent.png": "18f9180153656f437c1c6abf6ef502ea01f5219b5caf37553ec85e58309c51e2",
+      "o15-01.png": "638eae1023afa366e59335c581e127898bf7d51f57be1ecd0225e3ce610119db",
+      "map-o15-01.png": "b414e138b94971fec97bf6d7d8c1d1a8b9c2162dfe625da1f461e2b72d72a2ac",
+      "survey-s01.png": "6070b73a959a84268ef705845b256c2abaeffbfae902fcf2051b48281043d508",
+      "survey-s02.png": "99d6c9093232aa9a51ee0d0593b11d29c045b7e977a54f5fc8c14f0a5b44ae60",
+      "mobile.png": "fb14ec97f1e705049573903e4185a2fe8e1a372607842f82192f653da567ec3c"
+    },
+    "responsive": [
+      {
+        "viewport": [
+          2560,
+          800
+        ],
+        "id": "o01-01",
+        "scene": {
+          "room": "s02",
+          "elapsed": 0.39999999999999997,
+          "active": "o01-01",
+          "rotors": [
+            {
+              "name": "drill-rotor",
+              "x": 264.369632835046,
+              "y": 285.90750853869616,
+              "inside": true,
+              "angle": 1.6755160863192053,
+              "error": 8.743337043329687e-07
+            },
+            {
+              "name": "reel-rotor",
+              "x": 1682.0897011436589,
+              "y": 322.85728664196034,
+              "inside": true,
+              "angle": -2.513274097988483,
+              "error": 1.427503059147649e-06
+            }
+          ]
+        },
+        "inside": true,
+        "switched": true
+      },
+      {
+        "viewport": [
+          2560,
+          800
+        ],
+        "id": "o05-03",
+        "scene": {
+          "room": "s14",
+          "elapsed": 0.39999999999999997,
+          "active": "o05-03",
+          "rotors": [
+            {
+              "name": "hoist-drive-rotor",
+              "x": 242.0240945999029,
+              "y": 282.6249935229621,
+              "inside": true,
+              "angle": 1.88495559167264,
+              "error": 1.6045414956016776e-05
+            },
+            {
+              "name": "winch-rotor",
+              "x": 1695.8922005362763,
+              "y": 289.42533475907527,
+              "inside": true,
+              "angle": -1.2566370766444022,
+              "error": 4.470694992287015e-06
+            }
+          ]
+        },
+        "inside": true,
+        "switched": null
+      },
+      {
+        "viewport": [
+          2560,
+          800
+        ],
+        "id": "o06-02",
+        "scene": {
+          "room": "s18",
+          "elapsed": 0.39999999999999997,
+          "active": "o06-02",
+          "rotors": [
+            {
+              "name": "generator-rotor",
+              "x": -448.35040499535796,
+              "y": 307.8504694746256,
+              "inside": false,
+              "angle": 3.0159289421548645,
+              "error": 4.438436474681942e-06
+            },
+            {
+              "name": "pump-rotor",
+              "x": 1218.3998352906938,
+              "y": 318.817127169719,
+              "inside": true,
+              "angle": -2.0106193211267445,
+              "error": 3.848788211124278e-06
+            }
+          ]
+        },
+        "inside": true,
+        "switched": null
+      },
+      {
+        "viewport": [
+          2560,
+          800
+        ],
+        "id": "device-pumps",
+        "scene": {
+          "room": "s42",
+          "elapsed": 0.39999999999999997,
+          "active": "device-pumps",
+          "rotors": [
+            {
+              "name": "pump-rotor",
+              "x": -146.95633253553416,
+              "y": 305.6039444028365,
+              "inside": false,
+              "angle": -1.2566370440206263,
+              "error": 4.928325962863666e-06
+            },
+            {
+              "name": "generator-rotor",
+              "x": 1311.6958967330054,
+              "y": 320.571556349173,
+              "inside": true,
+              "angle": 1.8849555796476603,
+              "error": 3.466207667768218e-06
+            }
+          ]
+        },
+        "inside": true,
+        "switched": null
+      },
+      {
+        "viewport": [
+          2560,
+          800
+        ],
+        "id": "device-vent",
+        "scene": {
+          "room": "s44",
+          "elapsed": 0.39999999999999997,
+          "active": "device-vent",
+          "rotors": [
+            {
+              "name": "valve-rotor",
+              "x": 1452.4739685160152,
+              "y": 297.2550080212449,
+              "inside": true,
+              "angle": 0.6283185307179586,
+              "error": 4.436268338864823e-06
+            }
+          ]
+        },
+        "inside": true,
+        "switched": null
+      },
+      {
+        "viewport": [
+          2560,
+          800
+        ],
+        "id": "o15-01",
+        "scene": {
+          "room": "s35",
+          "elapsed": 0.39999999999999997,
+          "active": "o15-01",
+          "rotors": [
+            {
+              "name": "winch-rotor",
+              "x": 1796.2922020323529,
+              "y": 289.42533475907527,
+              "inside": true,
+              "angle": -0.837758066689757,
+              "error": 4.470694992287015e-06
+            }
+          ]
+        },
+        "inside": true,
+        "switched": null
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "id": "o01-01",
+        "scene": {
+          "room": "s02",
+          "elapsed": 0.39999999999999997,
+          "active": "o01-01",
+          "rotors": [
+            {
+              "name": "drill-rotor",
+              "x": -47.03862154238655,
+              "y": 271.0114735263803,
+              "inside": false,
+              "angle": 1.6755160863192053,
+              "error": 8.287802027733032e-07
+            },
+            {
+              "name": "reel-rotor",
+              "x": 353.1402995910356,
+              "y": 306.03613758849457,
+              "inside": true,
+              "angle": -2.513274097988483,
+              "error": 1.3531288710141478e-06
+            }
+          ]
+        },
+        "inside": true,
+        "switched": true
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "id": "o05-03",
+        "scene": {
+          "room": "s14",
+          "elapsed": 0.39999999999999997,
+          "active": "o05-03",
+          "rotors": [
+            {
+              "name": "hoist-drive-rotor",
+              "x": -68.21993850778273,
+              "y": 267.8999802940272,
+              "inside": false,
+              "angle": 1.88495559167264,
+              "error": 1.5209435406905078e-05
+            },
+            {
+              "name": "winch-rotor",
+              "x": 366.223677080356,
+              "y": 274.3460187015826,
+              "inside": true,
+              "angle": -1.2566370766444024,
+              "error": 4.237767845805151e-06
+            }
+          ]
+        },
+        "inside": true,
+        "switched": null
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "id": "o06-02",
+        "scene": {
+          "room": "s18",
+          "elapsed": 0.39999999999999997,
+          "active": "o06-02",
+          "rotors": [
+            {
+              "name": "pump-rotor",
+              "x": 77.37374626385973,
+              "y": 302.20647384508163,
+              "inside": true,
+              "angle": -2.0106193211267445,
+              "error": 3.64826294910547e-06
+            }
+          ]
+        },
+        "inside": true,
+        "switched": null
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "id": "device-pumps",
+        "scene": {
+          "room": "s42",
+          "elapsed": 0.39999999999999997,
+          "active": "device-pumps",
+          "rotors": [
+            {
+              "name": "generator-rotor",
+              "x": 83.58498185503583,
+              "y": 303.8694957790187,
+              "inside": true,
+              "angle": 1.8849555796476603,
+              "error": 3.2856152839923774e-06
+            }
+          ]
+        },
+        "inside": true,
+        "switched": null
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "id": "device-vent",
+        "scene": {
+          "room": "s44",
+          "elapsed": 0.39999999999999997,
+          "active": "device-vent",
+          "rotors": [
+            {
+              "name": "valve-rotor",
+              "x": 171.0932102223556,
+              "y": 281.76775935833604,
+              "inside": true,
+              "angle": 0.6283185307179586,
+              "error": 4.2051350061892855e-06
+            }
+          ]
+        },
+        "inside": true,
+        "switched": null
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "id": "o15-01",
+        "scene": {
+          "room": "s35",
+          "elapsed": 0.39999999999999997,
+          "active": "o15-01",
+          "rotors": [
+            {
+              "name": "winch-rotor",
+              "x": 398.39731268235346,
+              "y": 274.3460187015826,
+              "inside": false,
+              "angle": -0.8377580666897572,
+              "error": 4.237767789282159e-06
+            }
+          ]
+        },
+        "inside": true,
+        "switched": null
+      }
+    ]
+  },
+  "audioReview": {
+    "sourceId": "AUDIO-SAMPLE",
+    "url": "https://m.media-amazon.com/images/G/02/AudibleUK/en_GB/cruk/email/merch/2019/May_AudibleNewcomersCompetition/ALIEN.pdf",
+    "sha256": "3d252bbf72131b4b6e8ab5c934a7d0318467fb43a7baa8e2dc8f8dfd50441845",
+    "pdfPage": 13,
+    "printedPage": 12,
+    "continuity": "audio_dirk_maggs_optional",
+    "fact": "Decker indique une balise jaune installée à la lisière du sable noir pour un relevé antérieur.",
+    "interpretation": "Triangle, piquet, coutures et usure sont des choix graphiques. La taille visible sur la carte ne donne pas de mesure physique."
+  }
+}

@@ -54,8 +54,61 @@ function admittedVisualRows(rows) {
 // This script-local index keeps path checks usable in a sparse checkout. It is
 // checked against the actual validated visual manifest before copying a build.
 export const RIVER_OF_PAIN_VISUAL_ASSETS = Object.freeze(admittedVisualRows(RIVER_OF_PAIN_MANIFEST.visualAssets));
+// Full-color backgrounds have no sprite anchors. Only these explicitly
+// approved copies ship. The reference library and prompts remain source-only.
+export function riverOfPainPlaneStudy(room) {
+  // The historical derelict study depicts the vessel, not the walkable entrance.
+  const stem = room === 'derelict' ? 'derelict-threshold' : room === 'med' ? 'medlab' : room.replaceAll('_', '-');
+  return RIVER_OF_PAIN_VISUAL_ROOT + '/bible/production/' + stem + '-study-v1.png';
+}
+export function riverOfPainPlaneRows(rows) {
+  assert.ok(Array.isArray(rows) && rows.length === 47, 'Expected 47 painted backgrounds.');
+  const rooms = new Set();
+  const admitted = rows.map(row => {
+    assert.deepEqual(Object.keys(row).sort(), ['height', 'path', 'room', 'sha256', 'width']);
+    assert.match(row.room, /^[a-z][a-z0-9]*(?:_[a-z]+)*$/);
+    assert.ok(!rooms.has(row.room), 'Duplicate background room.');
+    rooms.add(row.room);
+    assert.equal(row.path, RIVER_OF_PAIN_VISUAL_ROOT + '/planes/' + row.room + '.png', 'Invalid background path.');
+    assert.match(row.sha256, /^[a-f0-9]{64}$/);
+    assert.ok([row.width, row.height].every(n => Number.isInteger(n) && n > 0 && n <= 4096));
+    return Object.freeze({ ...row });
+  });
+  assert.equal(hash(JSON.stringify(admitted)), '9717e647e59cf62a692ab8601f9f3f1225210734f99056a5cc20dcb14b6e57a2',
+    'Background index differs from the admitted rooms, dimensions or hashes.');
+  return Object.freeze(admitted);
+}
+export const RIVER_OF_PAIN_PLANES = riverOfPainPlaneRows(RIVER_OF_PAIN_MANIFEST.visualPlanes);
+export function riverOfPainPortraitStudy(key) {
+  return RIVER_OF_PAIN_VISUAL_ROOT + '/bible/production/portraits-' + key + '-study-v1.png';
+}
+export function riverOfPainPortraitRows(rows) {
+  assert.ok(Array.isArray(rows) && rows.length === 7, 'Expected seven portrait sheets.');
+  const keys = new Set(), subjects = new Set();
+  const admitted = rows.map(row => {
+    assert.deepEqual(Object.keys(row).sort(), ['height', 'ids', 'key', 'path', 'sha256', 'width']);
+    assert.match(row.key, /^[a-z]+$/);
+    assert.ok(!keys.has(row.key), 'Duplicate portrait sheet.');
+    keys.add(row.key);
+    assert.equal(row.path, RIVER_OF_PAIN_VISUAL_ROOT + '/portraits/' + row.key + '.png');
+    assert.ok(Array.isArray(row.ids) && row.ids.length === 2);
+    for (const id of row.ids) {
+      assert.match(id, /^[a-z][a-z0-9-]+$/);
+      assert.ok(!subjects.has(id), 'Duplicate portrait subject.');
+      subjects.add(id);
+    }
+    assert.match(row.sha256, /^[a-f0-9]{64}$/);
+    assert.ok(Number.isInteger(row.width) && row.width === row.height * 2 && row.height > 0 && row.width <= 4096);
+    return Object.freeze({ ...row, ids: Object.freeze([...row.ids]) });
+  });
+  assert.equal(hash(JSON.stringify(admitted)), 'b3d19580f4b7363546e6db7a35995e5a9e27211f285d7642b4066f5079dc8ce9',
+    'Portrait index differs from the admitted subjects, dimensions or hashes.');
+  return Object.freeze(admitted);
+}
+export const RIVER_OF_PAIN_PORTRAITS = riverOfPainPortraitRows(RIVER_OF_PAIN_MANIFEST.visualPortraits);
 export const RIVER_OF_PAIN_RUNTIME = Object.freeze([
-  ...RIVER_OF_PAIN_MANIFEST.runtimeFiles, ...RIVER_OF_PAIN_VISUAL_ASSETS.map(row => row.path)
+  ...RIVER_OF_PAIN_MANIFEST.runtimeFiles, ...RIVER_OF_PAIN_VISUAL_ASSETS.map(row => row.path),
+  ...RIVER_OF_PAIN_PLANES.map(row => row.path), ...RIVER_OF_PAIN_PORTRAITS.map(row => row.path)
 ]);
 assert.equal(new Set(RIVER_OF_PAIN_RUNTIME).size, RIVER_OF_PAIN_RUNTIME.length, 'Duplicate public DLC file.');
 const runtime = new Set(RIVER_OF_PAIN_RUNTIME);
@@ -132,6 +185,23 @@ export async function verifyRiverOfPainVisualSource(root) {
   const rows = riverOfPainVisualAssetRows(JSON.parse(bytes), { sourceRoot: root });
   assert.deepEqual(rows, RIVER_OF_PAIN_VISUAL_ASSETS,
     'Sprite files differ from the visual admission index.');
+  const renderer = await readFile(await checkedFile(root, RIVER_OF_PAIN_VISUAL_ROOT + '/actors-props-png.js'), 'utf8');
+  for (const { room, path, sha256, width, height } of RIVER_OF_PAIN_PLANES) {
+    const image = await readFile(await checkedFile(root, path));
+    assert.equal(hash(image), sha256, 'Background bytes differ: ' + path);
+    assert.deepEqual([image.readUInt32BE(16), image.readUInt32BE(20)], [width, height], path);
+    const study = riverOfPainPlaneStudy(room);
+    assert.equal(hash(await readFile(await checkedFile(root, study))), sha256, 'Background differs from study: ' + room);
+    assert.ok(renderer.includes(room + ": { file: 'planes/" + room + ".png', width: " + width + ", height: " + height + " }"),
+      'Renderer missing admitted room or dimensions: ' + room);
+  }
+  for (const { key, path, sha256, width, height } of RIVER_OF_PAIN_PORTRAITS) {
+    const image = await readFile(await checkedFile(root, path));
+    assert.equal(hash(image), sha256, 'Portrait bytes differ: ' + path);
+    assert.deepEqual([image.readUInt32BE(16), image.readUInt32BE(20)], [width, height], path);
+    const study = riverOfPainPortraitStudy(key);
+    assert.equal(hash(await readFile(await checkedFile(root, study))), sha256, 'Portrait differs from study: ' + key);
+  }
   return { manifestSha256: hash(bytes), assets: rows.length };
 }
 export async function copyRiverOfPainRuntime(root, output) {
@@ -172,7 +242,7 @@ export async function verifyRiverOfPainRuntime(root, { sourceRoot = checkoutRoot
     'Sprite manifest changed after distribution admission.');
   assert.equal(hash(await readFile(join(root, RIVER_OF_PAIN_VISUAL_ROOT, 'JOUER.html'))), visual.htmlSha256,
     'Visual DLC HTML differs from its canonical build.');
-  for (const row of RIVER_OF_PAIN_VISUAL_ASSETS) {
+  for (const row of [...RIVER_OF_PAIN_VISUAL_ASSETS, ...RIVER_OF_PAIN_PLANES, ...RIVER_OF_PAIN_PORTRAITS]) {
     assert.equal(hash(await readFile(join(root, row.path))), row.sha256,
       'Visual DLC PNG differs from its declared hash: ' + row.path);
   }

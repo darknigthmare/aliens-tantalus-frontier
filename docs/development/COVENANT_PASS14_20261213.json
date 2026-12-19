@@ -1,0 +1,1675 @@
+{
+  "schema": "covenant-pass14-v1",
+  "date": "2026-12-13",
+  "base": "94cb829c938c4e5ef81c62ca14fa2d7f96999aae",
+  "baseline": "docs/covenant/BIBLE_COVENANT_V026.json",
+  "canonExact": false,
+  "verified1to1": false,
+  "postGenerationPixelEditing": false,
+  "originals": 11,
+  "frames": 29,
+  "assets": [
+    {
+      "id": "iris-0",
+      "path": "assets/story/covenant-pass14/iris-0.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1611970,
+      "sha256": "91dc697d31b553cf3174cd7d65056a943c39f7a475de68e16bccdf4c5f2100c3",
+      "sources": [
+        {
+          "path": "assets/openai/sprites/alien-covenant-v017/prop-juggernaut-bay-iris-closed.png",
+          "sha256": "ae9b94016da39e404e61810d8aed8fd5284c0325e5e54e2af84fec6fd67b640a"
+        },
+        {
+          "path": "assets/openai/sprites/alien-covenant-v017/prop-juggernaut-bay-iris-open.png",
+          "sha256": "a3252805283e86cd9947a9821d0f1fd0089faf1af720e11cd22d8e6a33c8c3b7"
+        }
+      ],
+      "kind": "iris",
+      "phase": 0,
+      "frameCount": 1,
+      "label": "Iris de soute • cran 1/5",
+      "apertureRatio": 0.0,
+      "contexts": "room-juggernaut",
+      "use": "Dossier de l’épave",
+      "status": "Consultable"
+    },
+    {
+      "id": "iris-25",
+      "path": "assets/story/covenant-pass14/iris-25.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1561366,
+      "sha256": "d53319ce99d2c82be976ee6084ec03437338f00dd8b06953d4073dcdc5016fe3",
+      "sources": [
+        {
+          "path": "assets/openai/sprites/alien-covenant-v017/prop-juggernaut-bay-iris-closed.png",
+          "sha256": "ae9b94016da39e404e61810d8aed8fd5284c0325e5e54e2af84fec6fd67b640a"
+        },
+        {
+          "path": "assets/openai/sprites/alien-covenant-v017/prop-juggernaut-bay-iris-open.png",
+          "sha256": "a3252805283e86cd9947a9821d0f1fd0089faf1af720e11cd22d8e6a33c8c3b7"
+        }
+      ],
+      "kind": "iris",
+      "phase": 25,
+      "frameCount": 1,
+      "label": "Iris de soute • cran 2/5",
+      "apertureRatio": 0.08,
+      "contexts": "room-juggernaut",
+      "use": "Dossier de l’épave",
+      "status": "Consultable"
+    },
+    {
+      "id": "iris-50",
+      "path": "assets/story/covenant-pass14/iris-50.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1436974,
+      "sha256": "0482111599cb554cc76d7dc3b9d76e781dd8c0d3d77ffe7e4f6af19210a52634",
+      "sources": [
+        {
+          "path": "assets/openai/sprites/alien-covenant-v017/prop-juggernaut-bay-iris-closed.png",
+          "sha256": "ae9b94016da39e404e61810d8aed8fd5284c0325e5e54e2af84fec6fd67b640a"
+        },
+        {
+          "path": "assets/openai/sprites/alien-covenant-v017/prop-juggernaut-bay-iris-open.png",
+          "sha256": "a3252805283e86cd9947a9821d0f1fd0089faf1af720e11cd22d8e6a33c8c3b7"
+        }
+      ],
+      "kind": "iris",
+      "phase": 50,
+      "frameCount": 1,
+      "label": "Iris de soute • cran 3/5",
+      "apertureRatio": 0.391,
+      "contexts": "room-juggernaut",
+      "use": "Dossier de l’épave",
+      "status": "Consultable"
+    },
+    {
+      "id": "iris-75",
+      "path": "assets/story/covenant-pass14/iris-75.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1411183,
+      "sha256": "d6a02cec128eddb46fb65c8ca4f3243cf9c4bb14103da9d0024f408f97b4753b",
+      "sources": [
+        {
+          "path": "assets/openai/sprites/alien-covenant-v017/prop-juggernaut-bay-iris-closed.png",
+          "sha256": "ae9b94016da39e404e61810d8aed8fd5284c0325e5e54e2af84fec6fd67b640a"
+        },
+        {
+          "path": "assets/openai/sprites/alien-covenant-v017/prop-juggernaut-bay-iris-open.png",
+          "sha256": "a3252805283e86cd9947a9821d0f1fd0089faf1af720e11cd22d8e6a33c8c3b7"
+        }
+      ],
+      "kind": "iris",
+      "phase": 75,
+      "frameCount": 1,
+      "label": "Iris de soute • cran 4/5",
+      "apertureRatio": 0.603,
+      "contexts": "room-juggernaut",
+      "use": "Dossier de l’épave",
+      "status": "Consultable"
+    },
+    {
+      "id": "iris-100",
+      "path": "assets/story/covenant-pass14/iris-100.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1176193,
+      "sha256": "3a7bd9417ea3a95fd334f73fa9a17ddfdc016a4d14efd1304dd9a044db8be465",
+      "sources": [
+        {
+          "path": "assets/openai/sprites/alien-covenant-v017/prop-juggernaut-bay-iris-closed.png",
+          "sha256": "ae9b94016da39e404e61810d8aed8fd5284c0325e5e54e2af84fec6fd67b640a"
+        },
+        {
+          "path": "assets/openai/sprites/alien-covenant-v017/prop-juggernaut-bay-iris-open.png",
+          "sha256": "a3252805283e86cd9947a9821d0f1fd0089faf1af720e11cd22d8e6a33c8c3b7"
+        }
+      ],
+      "kind": "iris",
+      "phase": 100,
+      "frameCount": 1,
+      "label": "Iris de soute • cran 5/5",
+      "apertureRatio": 0.821,
+      "contexts": "room-juggernaut",
+      "use": "Dossier de l’épave",
+      "status": "Consultable"
+    },
+    {
+      "id": "protomorph-idle",
+      "path": "assets/story/covenant-pass14/protomorph-idle.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1189675,
+      "sha256": "ce2bcdab8a1286bdda54a6254e21d6b43c32f468b599496150eecdae6155b406",
+      "sources": [
+        {
+          "path": "assets/openai/sprites/enemies/protomorph-action-sheet-v56.png",
+          "sha256": "d11477e11b25ae4143aa3f91301e1af62dc4ed05a8222fb6a4939588a26572d2"
+        }
+      ],
+      "kind": "creature",
+      "phase": "idle",
+      "profile": "protomorph",
+      "frameCount": 4,
+      "frames": [
+        [
+          65,
+          80,
+          486,
+          582,
+          355
+        ],
+        [
+          694,
+          31,
+          1097,
+          581,
+          967
+        ],
+        [
+          95,
+          699,
+          560,
+          1192,
+          340
+        ],
+        [
+          692,
+          716,
+          1152,
+          1191,
+          965
+        ]
+      ],
+      "contexts": "lifter • cargo • corridor • stores • relay",
+      "label": "Protomorphe • veille",
+      "status": "En jeu",
+      "use": "Veille et recherche"
+    },
+    {
+      "id": "protomorph-move",
+      "path": "assets/story/covenant-pass14/protomorph-move.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 871535,
+      "sha256": "c74223a09fdcf80daffb2a221003c65ad19f55c3f3f6669f17681e0b32af4573",
+      "sources": [
+        {
+          "path": "assets/openai/sprites/enemies/protomorph-action-sheet-v56.png",
+          "sha256": "d11477e11b25ae4143aa3f91301e1af62dc4ed05a8222fb6a4939588a26572d2"
+        }
+      ],
+      "kind": "creature",
+      "phase": "move",
+      "profile": "protomorph",
+      "frameCount": 4,
+      "frames": [
+        [
+          46,
+          153,
+          603,
+          494,
+          386
+        ],
+        [
+          678,
+          173,
+          1173,
+          491,
+          986
+        ],
+        [
+          34,
+          778,
+          604,
+          1097,
+          390
+        ],
+        [
+          701,
+          756,
+          1212,
+          1138,
+          968
+        ]
+      ],
+      "contexts": "lifter • cargo • corridor • stores • relay",
+      "label": "Protomorphe • déplacement",
+      "status": "En jeu",
+      "use": "Mouvement au sol"
+    },
+    {
+      "id": "facehugger-idle",
+      "path": "assets/story/covenant-pass14/facehugger-idle.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1438678,
+      "sha256": "c9c88ee93168b16e166b629c30381a85bab1714dc7279b66a2dc34e0d473f63c",
+      "sources": [
+        {
+          "path": "assets/openai/sprites/alien-covenant-v011/facehugger.png",
+          "sha256": "de72f31ae6dd591bb7a6ff33ce86ee2ec09a3647faad46cb14c6190a25f6ad8c"
+        }
+      ],
+      "kind": "creature",
+      "phase": "idle",
+      "profile": "facehugger",
+      "frameCount": 4,
+      "frames": [
+        [
+          32,
+          240,
+          756,
+          370,
+          439
+        ],
+        [
+          793,
+          215,
+          1526,
+          370,
+          1212
+        ],
+        [
+          31,
+          695,
+          758,
+          854,
+          441
+        ],
+        [
+          793,
+          719,
+          1526,
+          854,
+          1213
+        ]
+      ],
+      "contexts": "crypt • catacomb",
+      "label": "Facehugger • veille",
+      "status": "En jeu",
+      "use": "Veille et recherche"
+    },
+    {
+      "id": "neomorph-idle",
+      "path": "assets/story/covenant-pass14/neomorph-idle.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 887338,
+      "sha256": "67d9412696b1038c6d02a1fd5ef24c8d02cf9181669d7431b85c74e805d1bdc9",
+      "sources": [
+        {
+          "path": "assets/openai/sprites/alien-covenant-v011/neomorph.png",
+          "sha256": "ea7701c09629c22d42538baa4756551956ef2b23e2cccede8799b7aba5ebe091"
+        }
+      ],
+      "kind": "creature",
+      "phase": "idle",
+      "profile": "neomorph",
+      "frameCount": 4,
+      "frames": [
+        [
+          14,
+          126,
+          600,
+          550,
+          382
+        ],
+        [
+          634,
+          87,
+          1224,
+          550,
+          1010
+        ],
+        [
+          14,
+          770,
+          612,
+          1168,
+          359
+        ],
+        [
+          642,
+          763,
+          1205,
+          1168,
+          994
+        ]
+      ],
+      "contexts": "burning • reeds • effigybasin",
+      "label": "Néomorphe • veille",
+      "status": "En jeu",
+      "use": "Veille et recherche"
+    },
+    {
+      "id": "neomorph-move",
+      "path": "assets/story/covenant-pass14/neomorph-move.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 772565,
+      "sha256": "ce25180d25b9ff220c0f37467567ad91f40965c05e054a7345f8b1262e7a805f",
+      "sources": [
+        {
+          "path": "assets/openai/sprites/alien-covenant-v011/neomorph.png",
+          "sha256": "ea7701c09629c22d42538baa4756551956ef2b23e2cccede8799b7aba5ebe091"
+        }
+      ],
+      "kind": "creature",
+      "phase": "move",
+      "profile": "neomorph",
+      "frameCount": 4,
+      "frames": [
+        [
+          9,
+          145,
+          617,
+          490,
+          371
+        ],
+        [
+          659,
+          162,
+          1205,
+          487,
+          1022
+        ],
+        [
+          15,
+          775,
+          622,
+          1111,
+          343
+        ],
+        [
+          646,
+          767,
+          1231,
+          1128,
+          989
+        ]
+      ],
+      "contexts": "burning • reeds • effigybasin",
+      "label": "Néomorphe • déplacement",
+      "status": "En jeu",
+      "use": "Mouvement au sol"
+    },
+    {
+      "id": "facehugger-move",
+      "path": "assets/story/covenant-pass14/facehugger-move.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1573409,
+      "sha256": "d77fc21f2dc912d06a7f32775c9670f49aa45e9d925e920df27c9a6974927ced",
+      "sources": [
+        {
+          "path": "assets/openai/sprites/alien-covenant-v011/facehugger.png",
+          "sha256": "de72f31ae6dd591bb7a6ff33ce86ee2ec09a3647faad46cb14c6190a25f6ad8c"
+        }
+      ],
+      "kind": "creature",
+      "phase": "move",
+      "profile": "facehugger",
+      "frameCount": 4,
+      "frames": [
+        [
+          16,
+          212,
+          760,
+          367,
+          433
+        ],
+        [
+          787,
+          213,
+          1483,
+          368,
+          1208
+        ],
+        [
+          17,
+          695,
+          760,
+          841,
+          423
+        ],
+        [
+          785,
+          695,
+          1523,
+          839,
+          1207
+        ]
+      ],
+      "contexts": "crypt • catacomb",
+      "label": "Facehugger • déplacement",
+      "status": "En jeu",
+      "use": "Mouvement au sol"
+    }
+  ],
+  "frameFormat": [
+    "left",
+    "top",
+    "rightExclusive",
+    "bottomExclusive",
+    "anchorX"
+  ],
+  "anchor": "Ancrage horizontal défini par vue. La profondeur et le contact au sol dépendent de la position dans la scène. Les PNG sont décodés entiers à la demande.",
+  "provenance": "Création avec OpenAI ImageGen à partir des fichiers indiqués pour chaque planche. Les deux vues V017 de l’iris restent au catalogue. Une première version du Protomorphe au repos présentait un voile résiduel. Seule la reprise transparente est intégrée.",
+  "brief": "Deux planches de quatre vues par créature. Profil droit, au repos ou en déplacement avec appuis alternés. Cinq ouvertures successives de l’iris de soute vu de face sur fond transparent.",
+  "scope": {
+    "profiles": [
+      "neomorph",
+      "facehugger",
+      "protomorph"
+    ],
+    "states": [
+      "idle",
+      "move"
+    ],
+    "actors": 7,
+    "archiveOnly": "room-juggernaut",
+    "limits": "Le déplacement observé commande la foulée des acteurs au sol. Les phases spéciales conservent le rendu antérieur. Les cinq crans illustrent le dossier récupéré, sans modifier les accès. Les rapports d’ouverture mesurés dans l’image ne décrivent aucune dimension physique. Anatomie, continuité des appuis et pales à comparer aux références."
+  },
+  "sources": [
+    {
+      "path": "scripts/verify-covenant-fauna-pass14.mjs",
+      "sha256": "7053bfe185e304147cc1a83cdd4a1d6437eca4db594d125cec5357b6f982039d"
+    },
+    {
+      "path": "scripts/qa-covenant-fauna-pass14.py",
+      "sha256": "942ebd10a996d0dbb1e2dbbc956a3f1b6793dcdb3e79b312eb3dafe78f84d3be"
+    },
+    {
+      "path": "scripts/build-covenant-v011.mjs",
+      "sha256": "afe9cd8b651c97768af7a0a6e52dc8476356a5473a2917f2ac93f20fe1b44166"
+    },
+    {
+      "path": "dlc/covenant/index.html",
+      "sha256": "71d4e9738230f7c2a0ef76a714368448e80da26b754accb87cf8b67945c402b2"
+    },
+    {
+      "path": "modules/covenant/dlc/covenant/sprite-art-v011.js",
+      "sha256": "0c289def2c38272e310c64494c0fb7ef2ca81609d3d4c5d023f4ddd01c8b783e"
+    },
+    {
+      "path": "modules/covenant/dlc/covenant/sprite-registry-v011.js",
+      "sha256": "371b158f4839d45e610fe97472fc22b7516f98ca4641eb01dd80665ff188d9e0"
+    }
+  ],
+  "validation": {
+    "nodePass": 118,
+    "browserChecks": 68,
+    "chromium": "154.0.8037.57",
+    "fixture": "Caméra, chargements de salle, phase de recherche et état du dossier préparés. Déplacement par le moteur. Les deux formats couvrent sept salles en veille et en mouvement, les cinq positions du dossier, la navigation au clavier et une seconde série avec les fichiers indisponibles.",
+    "views": [
+      {
+        "id": "neomorph-move",
+        "actor": "neo-site",
+        "phase": "idle",
+        "room": "burning",
+        "dx": 113.9511413054638,
+        "rectangles": 4,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 63,
+        "mode": "desktop",
+        "blocked": false,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "capture": "desktop-burning-move.png",
+        "sha256": "38434d2d58c20ee1838bcb4197a9a78834a24eb8cb1a3e6afd810bb2a1fd422d"
+      },
+      {
+        "id": "neomorph-idle",
+        "actor": "neo-site",
+        "phase": "search",
+        "room": "burning",
+        "dx": 0,
+        "rectangles": 4,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 38,
+        "mode": "desktop",
+        "blocked": false,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "capture": "desktop-burning-idle.png",
+        "sha256": "30c3907e2af08c4c72cd87591d32a7fa5ed348d86041afe53646f72e9914ba06"
+      },
+      {
+        "id": "neomorph-move",
+        "actor": "neo-reeds",
+        "phase": "idle",
+        "room": "reeds",
+        "dx": 113.9511413054638,
+        "rectangles": 4,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 63,
+        "mode": "desktop",
+        "blocked": false,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "capture": "desktop-reeds-move.png",
+        "sha256": "f4c5f6aab941e1b7a4b8b75c7ee2eea51a660e2b9108107e7951ed1e394812a8"
+      },
+      {
+        "id": "neomorph-idle",
+        "actor": "neo-reeds",
+        "phase": "search",
+        "room": "reeds",
+        "dx": 0,
+        "rectangles": 4,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 38,
+        "mode": "desktop",
+        "blocked": false,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "capture": "desktop-reeds-idle.png",
+        "sha256": "230f0d80f93ada8995b5fcbbf8b91fc1edf8f99b48582639b30dcbf6c0e7dcb8"
+      },
+      {
+        "id": "neomorph-move",
+        "actor": "neo-basin",
+        "phase": "idle",
+        "room": "effigybasin",
+        "dx": 122.57265139871129,
+        "rectangles": 4,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 63,
+        "mode": "desktop",
+        "blocked": false,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "capture": "desktop-effigybasin-move.png",
+        "sha256": "5785594b53b8b50b272089e908ee278473904312bed5b7014282700446714fa0"
+      },
+      {
+        "id": "neomorph-idle",
+        "actor": "neo-basin",
+        "phase": "search",
+        "room": "effigybasin",
+        "dx": 0,
+        "rectangles": 4,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 38,
+        "mode": "desktop",
+        "blocked": false,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "capture": "desktop-effigybasin-idle.png",
+        "sha256": "9af3ddd56105d0ff466bedcdbea58fd8ae583e8ab43bc20a82898804b8fe06d9"
+      },
+      {
+        "id": "facehugger-move",
+        "actor": "hugger-crypt",
+        "phase": "idle",
+        "room": "crypt",
+        "dx": 69.07705381992218,
+        "rectangles": 4,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 63,
+        "mode": "desktop",
+        "blocked": false,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "capture": "desktop-crypt-move.png",
+        "sha256": "2aed1732f1af2536553eb99f28e4125d6935c27bb1f048481bef38d825a3b4d3"
+      },
+      {
+        "id": "facehugger-idle",
+        "actor": "hugger-crypt",
+        "phase": "search",
+        "room": "crypt",
+        "dx": 0,
+        "rectangles": 4,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 38,
+        "mode": "desktop",
+        "blocked": false,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "capture": "desktop-crypt-idle.png",
+        "sha256": "7109b8fb5f3ccccfa4eca0ebce58e4faa022b4ede4a45bc12564bb279322a991"
+      },
+      {
+        "id": "facehugger-move",
+        "actor": "hugger-stairs",
+        "phase": "idle",
+        "room": "catacomb",
+        "dx": 69.07705381992218,
+        "rectangles": 4,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 63,
+        "mode": "desktop",
+        "blocked": false,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "capture": "desktop-catacomb-move.png",
+        "sha256": "191daeae89cae939a4f5436b80351b34f7177834af84d5613955007afd413881"
+      },
+      {
+        "id": "facehugger-idle",
+        "actor": "hugger-stairs",
+        "phase": "search",
+        "room": "catacomb",
+        "dx": 0,
+        "rectangles": 4,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 38,
+        "mode": "desktop",
+        "blocked": false,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "capture": "desktop-catacomb-idle.png",
+        "sha256": "be040ddfc812495cea03ff595ed14cb534b23f7395c1d5d2ca9afabb113e66db"
+      },
+      {
+        "id": "protomorph-move",
+        "actor": "xeno-lifter",
+        "phase": "idle",
+        "room": "lifter",
+        "dx": 113.9511413054638,
+        "rectangles": 4,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 63,
+        "mode": "desktop",
+        "blocked": false,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "capture": "desktop-lifter-move.png",
+        "sha256": "10d49911cacb5bd9c2a1c059312a39f43a887842bb4165aa78922dd9af3d04a7"
+      },
+      {
+        "id": "protomorph-idle",
+        "actor": "xeno-lifter",
+        "phase": "search",
+        "room": "lifter",
+        "dx": 0,
+        "rectangles": 4,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 38,
+        "mode": "desktop",
+        "blocked": false,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "capture": "desktop-lifter-idle.png",
+        "sha256": "0bfcda9227832370e2ce40673730bcd739008d933f8a54b2df39e107a783dbb8"
+      },
+      {
+        "id": "protomorph-move",
+        "actor": "xeno-cargo",
+        "phase": "idle",
+        "room": "cargo",
+        "dx": 113.9511413054638,
+        "rectangles": 4,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 63,
+        "mode": "desktop",
+        "blocked": false,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "capture": "desktop-cargo-move.png",
+        "sha256": "aed247ca2b4ce24f0ec4a670f375ed790206d1ea624fd35d07c8531f7fd77141"
+      },
+      {
+        "id": "protomorph-idle",
+        "actor": "xeno-cargo",
+        "phase": "search",
+        "room": "cargo",
+        "dx": 0,
+        "rectangles": 4,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 38,
+        "mode": "desktop",
+        "blocked": false,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "capture": "desktop-cargo-idle.png",
+        "sha256": "ed86c58d4a76540e5354b8e7a4408078d56d1cace165812c1ce12a146e6debf2"
+      },
+      {
+        "id": "neomorph-move",
+        "actor": "neo-site",
+        "phase": "idle",
+        "room": "burning",
+        "dx": 113.9511413054638,
+        "rectangles": 0,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 0,
+        "mode": "desktop",
+        "blocked": true,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "capture": "desktop-burning-move-fallback.png",
+        "sha256": "f8cc9250b47fda1d3c2c88e2a31fd209f58effa2888818c4ed8c0f72c39f64b4"
+      },
+      {
+        "id": "neomorph-idle",
+        "actor": "neo-site",
+        "phase": "search",
+        "room": "burning",
+        "dx": 0,
+        "rectangles": 0,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 0,
+        "mode": "desktop",
+        "blocked": true,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        }
+      },
+      {
+        "id": "neomorph-move",
+        "actor": "neo-reeds",
+        "phase": "idle",
+        "room": "reeds",
+        "dx": 113.9511413054638,
+        "rectangles": 0,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 0,
+        "mode": "desktop",
+        "blocked": true,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        }
+      },
+      {
+        "id": "neomorph-idle",
+        "actor": "neo-reeds",
+        "phase": "search",
+        "room": "reeds",
+        "dx": 0,
+        "rectangles": 0,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 0,
+        "mode": "desktop",
+        "blocked": true,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        }
+      },
+      {
+        "id": "neomorph-move",
+        "actor": "neo-basin",
+        "phase": "idle",
+        "room": "effigybasin",
+        "dx": 122.57265139871129,
+        "rectangles": 0,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 0,
+        "mode": "desktop",
+        "blocked": true,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        }
+      },
+      {
+        "id": "neomorph-idle",
+        "actor": "neo-basin",
+        "phase": "search",
+        "room": "effigybasin",
+        "dx": 0,
+        "rectangles": 0,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 0,
+        "mode": "desktop",
+        "blocked": true,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        }
+      },
+      {
+        "id": "facehugger-move",
+        "actor": "hugger-crypt",
+        "phase": "idle",
+        "room": "crypt",
+        "dx": 69.07705381992218,
+        "rectangles": 0,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 0,
+        "mode": "desktop",
+        "blocked": true,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "capture": "desktop-crypt-move-fallback.png",
+        "sha256": "484d338aa67575ab409bfd5988cfe81d2d4b9fcd07ca6f0c5062e9b42899f30e"
+      },
+      {
+        "id": "facehugger-idle",
+        "actor": "hugger-crypt",
+        "phase": "search",
+        "room": "crypt",
+        "dx": 0,
+        "rectangles": 0,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 0,
+        "mode": "desktop",
+        "blocked": true,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        }
+      },
+      {
+        "id": "facehugger-move",
+        "actor": "hugger-stairs",
+        "phase": "idle",
+        "room": "catacomb",
+        "dx": 69.07705381992218,
+        "rectangles": 0,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 0,
+        "mode": "desktop",
+        "blocked": true,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        }
+      },
+      {
+        "id": "facehugger-idle",
+        "actor": "hugger-stairs",
+        "phase": "search",
+        "room": "catacomb",
+        "dx": 0,
+        "rectangles": 0,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 0,
+        "mode": "desktop",
+        "blocked": true,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        }
+      },
+      {
+        "id": "protomorph-move",
+        "actor": "xeno-lifter",
+        "phase": "idle",
+        "room": "lifter",
+        "dx": 113.9511413054638,
+        "rectangles": 0,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 0,
+        "mode": "desktop",
+        "blocked": true,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        }
+      },
+      {
+        "id": "protomorph-idle",
+        "actor": "xeno-lifter",
+        "phase": "search",
+        "room": "lifter",
+        "dx": 0,
+        "rectangles": 0,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 0,
+        "mode": "desktop",
+        "blocked": true,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        }
+      },
+      {
+        "id": "protomorph-move",
+        "actor": "xeno-cargo",
+        "phase": "idle",
+        "room": "cargo",
+        "dx": 113.9511413054638,
+        "rectangles": 0,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 0,
+        "mode": "desktop",
+        "blocked": true,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "capture": "desktop-cargo-move-fallback.png",
+        "sha256": "e3fed16e2d6949815ed5a00a682cc1831558e4771e2b85400908292cacf06dab"
+      },
+      {
+        "id": "protomorph-idle",
+        "actor": "xeno-cargo",
+        "phase": "search",
+        "room": "cargo",
+        "dx": 0,
+        "rectangles": 0,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 0,
+        "mode": "desktop",
+        "blocked": true,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        }
+      },
+      {
+        "id": "neomorph-move",
+        "actor": "neo-site",
+        "phase": "idle",
+        "room": "burning",
+        "dx": 113.9511413054638,
+        "rectangles": 4,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 63,
+        "mode": "mobile",
+        "blocked": false,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "capture": "mobile-burning-move.png",
+        "sha256": "2e407f78d03094d7a0de933168adf22ea3068a1ec90654ec3646c07d4e6a0f62"
+      },
+      {
+        "id": "neomorph-idle",
+        "actor": "neo-site",
+        "phase": "search",
+        "room": "burning",
+        "dx": 0,
+        "rectangles": 4,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 38,
+        "mode": "mobile",
+        "blocked": false,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "capture": "mobile-burning-idle.png",
+        "sha256": "b3ba10411bacb2e82f426a410ac7c54b0a72143d2216f1c553693f248a24fa4e"
+      },
+      {
+        "id": "neomorph-move",
+        "actor": "neo-reeds",
+        "phase": "idle",
+        "room": "reeds",
+        "dx": 113.9511413054638,
+        "rectangles": 4,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 63,
+        "mode": "mobile",
+        "blocked": false,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "capture": "mobile-reeds-move.png",
+        "sha256": "04268c2f57bc4b61a675bdd000e0f602569e5747c4827d425e9c16063bcb0589"
+      },
+      {
+        "id": "neomorph-idle",
+        "actor": "neo-reeds",
+        "phase": "search",
+        "room": "reeds",
+        "dx": 0,
+        "rectangles": 4,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 38,
+        "mode": "mobile",
+        "blocked": false,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "capture": "mobile-reeds-idle.png",
+        "sha256": "aedf0ccd175c78e2e5603e7d5be2cef275d8d31a17a3c10fe5203a04770ad312"
+      },
+      {
+        "id": "neomorph-move",
+        "actor": "neo-basin",
+        "phase": "idle",
+        "room": "effigybasin",
+        "dx": 122.57265139871129,
+        "rectangles": 4,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 63,
+        "mode": "mobile",
+        "blocked": false,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "capture": "mobile-effigybasin-move.png",
+        "sha256": "645e15ff982c5e556b93f8de0d6768ac7bbc9906b26c2881d308f17b1d167014"
+      },
+      {
+        "id": "neomorph-idle",
+        "actor": "neo-basin",
+        "phase": "search",
+        "room": "effigybasin",
+        "dx": 0,
+        "rectangles": 4,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 38,
+        "mode": "mobile",
+        "blocked": false,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "capture": "mobile-effigybasin-idle.png",
+        "sha256": "bf05e5e60c4d8001ffc8b75e8e1712c213e8f8d17ba9aa5e74f13096f91aee67"
+      },
+      {
+        "id": "facehugger-move",
+        "actor": "hugger-crypt",
+        "phase": "idle",
+        "room": "crypt",
+        "dx": 69.07705381992218,
+        "rectangles": 4,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 63,
+        "mode": "mobile",
+        "blocked": false,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "capture": "mobile-crypt-move.png",
+        "sha256": "6723a5ffadfd0c45d86ee32a98cb5b04f2ecd9f183783f3af73b86f2c194e733"
+      },
+      {
+        "id": "facehugger-idle",
+        "actor": "hugger-crypt",
+        "phase": "search",
+        "room": "crypt",
+        "dx": 0,
+        "rectangles": 4,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 38,
+        "mode": "mobile",
+        "blocked": false,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "capture": "mobile-crypt-idle.png",
+        "sha256": "c8d2eba48f9def89a4128cfb86a8e675f784e5896a14525a9bb446500239b9f4"
+      },
+      {
+        "id": "facehugger-move",
+        "actor": "hugger-stairs",
+        "phase": "idle",
+        "room": "catacomb",
+        "dx": 69.07705381992218,
+        "rectangles": 4,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 63,
+        "mode": "mobile",
+        "blocked": false,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "capture": "mobile-catacomb-move.png",
+        "sha256": "42b69aeaec4dd68bb039811c185aafd65bb41de37a3a850d213f626a7250caa8"
+      },
+      {
+        "id": "facehugger-idle",
+        "actor": "hugger-stairs",
+        "phase": "search",
+        "room": "catacomb",
+        "dx": 0,
+        "rectangles": 4,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 38,
+        "mode": "mobile",
+        "blocked": false,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "capture": "mobile-catacomb-idle.png",
+        "sha256": "b67d881aa443a1fd7bdb128f7efd836ef4bde68c4be92ed5d5e91e6d800bee69"
+      },
+      {
+        "id": "protomorph-move",
+        "actor": "xeno-lifter",
+        "phase": "idle",
+        "room": "lifter",
+        "dx": 113.9511413054638,
+        "rectangles": 4,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 63,
+        "mode": "mobile",
+        "blocked": false,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "capture": "mobile-lifter-move.png",
+        "sha256": "24608187c5179fb931ec95dfb08472c0caca5be9f0d1b845ed644cd3c018e44d"
+      },
+      {
+        "id": "protomorph-idle",
+        "actor": "xeno-lifter",
+        "phase": "search",
+        "room": "lifter",
+        "dx": 0,
+        "rectangles": 4,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 38,
+        "mode": "mobile",
+        "blocked": false,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "capture": "mobile-lifter-idle.png",
+        "sha256": "12e3f9c8b901ec319ccc4fce67de7c38f1b29a1c81f69f87d909ab805fb3aa37"
+      },
+      {
+        "id": "protomorph-move",
+        "actor": "xeno-cargo",
+        "phase": "idle",
+        "room": "cargo",
+        "dx": 113.9511413054638,
+        "rectangles": 4,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 63,
+        "mode": "mobile",
+        "blocked": false,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "capture": "mobile-cargo-move.png",
+        "sha256": "07d8ae0a03c817f126e504694f22d485ce1f0193f140e58a9255d32baf5d46b1"
+      },
+      {
+        "id": "protomorph-idle",
+        "actor": "xeno-cargo",
+        "phase": "search",
+        "room": "cargo",
+        "dx": 0,
+        "rectangles": 4,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 38,
+        "mode": "mobile",
+        "blocked": false,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "capture": "mobile-cargo-idle.png",
+        "sha256": "f714e1d14a679346802da04b65b5353758ec2fb58866d1abb107047c135dbbfb"
+      },
+      {
+        "id": "neomorph-move",
+        "actor": "neo-site",
+        "phase": "idle",
+        "room": "burning",
+        "dx": 113.9511413054638,
+        "rectangles": 0,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 0,
+        "mode": "mobile",
+        "blocked": true,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "capture": "mobile-burning-move-fallback.png",
+        "sha256": "addc0be33514a8a87b368f55975cc5e8d9fa576e82e1d72f2fab09053ad69f72"
+      },
+      {
+        "id": "neomorph-idle",
+        "actor": "neo-site",
+        "phase": "search",
+        "room": "burning",
+        "dx": 0,
+        "rectangles": 0,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 0,
+        "mode": "mobile",
+        "blocked": true,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        }
+      },
+      {
+        "id": "neomorph-move",
+        "actor": "neo-reeds",
+        "phase": "idle",
+        "room": "reeds",
+        "dx": 113.9511413054638,
+        "rectangles": 0,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 0,
+        "mode": "mobile",
+        "blocked": true,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        }
+      },
+      {
+        "id": "neomorph-idle",
+        "actor": "neo-reeds",
+        "phase": "search",
+        "room": "reeds",
+        "dx": 0,
+        "rectangles": 0,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 0,
+        "mode": "mobile",
+        "blocked": true,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        }
+      },
+      {
+        "id": "neomorph-move",
+        "actor": "neo-basin",
+        "phase": "idle",
+        "room": "effigybasin",
+        "dx": 122.57265139871129,
+        "rectangles": 0,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 0,
+        "mode": "mobile",
+        "blocked": true,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        }
+      },
+      {
+        "id": "neomorph-idle",
+        "actor": "neo-basin",
+        "phase": "search",
+        "room": "effigybasin",
+        "dx": 0,
+        "rectangles": 0,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 0,
+        "mode": "mobile",
+        "blocked": true,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        }
+      },
+      {
+        "id": "facehugger-move",
+        "actor": "hugger-crypt",
+        "phase": "idle",
+        "room": "crypt",
+        "dx": 69.07705381992218,
+        "rectangles": 0,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 0,
+        "mode": "mobile",
+        "blocked": true,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "capture": "mobile-crypt-move-fallback.png",
+        "sha256": "25b9834c8d964dc4283fe8c25531657feeb334c501201e78cfca703a3fd7a1aa"
+      },
+      {
+        "id": "facehugger-idle",
+        "actor": "hugger-crypt",
+        "phase": "search",
+        "room": "crypt",
+        "dx": 0,
+        "rectangles": 0,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 0,
+        "mode": "mobile",
+        "blocked": true,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        }
+      },
+      {
+        "id": "facehugger-move",
+        "actor": "hugger-stairs",
+        "phase": "idle",
+        "room": "catacomb",
+        "dx": 69.07705381992218,
+        "rectangles": 0,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 0,
+        "mode": "mobile",
+        "blocked": true,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        }
+      },
+      {
+        "id": "facehugger-idle",
+        "actor": "hugger-stairs",
+        "phase": "search",
+        "room": "catacomb",
+        "dx": 0,
+        "rectangles": 0,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 0,
+        "mode": "mobile",
+        "blocked": true,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        }
+      },
+      {
+        "id": "protomorph-move",
+        "actor": "xeno-lifter",
+        "phase": "idle",
+        "room": "lifter",
+        "dx": 113.9511413054638,
+        "rectangles": 0,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 0,
+        "mode": "mobile",
+        "blocked": true,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        }
+      },
+      {
+        "id": "protomorph-idle",
+        "actor": "xeno-lifter",
+        "phase": "search",
+        "room": "lifter",
+        "dx": 0,
+        "rectangles": 0,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 0,
+        "mode": "mobile",
+        "blocked": true,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        }
+      },
+      {
+        "id": "protomorph-move",
+        "actor": "xeno-cargo",
+        "phase": "idle",
+        "room": "cargo",
+        "dx": 113.9511413054638,
+        "rectangles": 0,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 0,
+        "mode": "mobile",
+        "blocked": true,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "capture": "mobile-cargo-move-fallback.png",
+        "sha256": "e7bca694889eb681f3e25c1c055492cbec2d391c0a6afedb06cc28c8823dec30"
+      },
+      {
+        "id": "protomorph-idle",
+        "actor": "xeno-cargo",
+        "phase": "search",
+        "room": "cargo",
+        "dx": 0,
+        "rectangles": 0,
+        "wrongPhase": false,
+        "footError": 0,
+        "paused": true,
+        "calls": 0,
+        "mode": "mobile",
+        "blocked": true,
+        "viewport": {
+          "width": 844,
+          "height": 390
+        }
+      }
+    ],
+    "codex": [
+      {
+        "mode": "desktop",
+        "blocked": false,
+        "index": 0,
+        "capture": "desktop-iris-0.png",
+        "sha256": "5326565d805fe0143d4fbdab5455f72115522bca534aeaa7e562b227e545d85a"
+      },
+      {
+        "mode": "desktop",
+        "blocked": false,
+        "index": 1,
+        "capture": "desktop-iris-25.png",
+        "sha256": "b320fc5fad624cb3e6544f4bdeee578714314b3c9216c02f67411a74c23c8722"
+      },
+      {
+        "mode": "desktop",
+        "blocked": false,
+        "index": 2,
+        "capture": "desktop-iris-50.png",
+        "sha256": "a6d3f008bad01ec311055e5c863a636a3defad12168f8226bbb762120d209ecb"
+      },
+      {
+        "mode": "desktop",
+        "blocked": false,
+        "index": 3,
+        "capture": "desktop-iris-75.png",
+        "sha256": "bd74f94aa18a24d29ed57805ccc2844e24df5f35eec9b4d8a266392a8988e667"
+      },
+      {
+        "mode": "desktop",
+        "blocked": false,
+        "index": 4,
+        "capture": "desktop-iris-100.png",
+        "sha256": "c15df307b83753b5f7aaf1f02236827ca77b652c043686f24eb8f4e8da81c711"
+      },
+      {
+        "mode": "desktop",
+        "blocked": true,
+        "textRetained": true
+      },
+      {
+        "mode": "mobile",
+        "blocked": false,
+        "index": 0,
+        "capture": "mobile-iris-0.png",
+        "sha256": "16e49daa5f23064c434c1c85ebe17357c0e3ba11adc7617005300b254a609e74"
+      },
+      {
+        "mode": "mobile",
+        "blocked": false,
+        "index": 1,
+        "capture": "mobile-iris-25.png",
+        "sha256": "1d8e8e97cfaef8ec2f176e27a9237cc52be82a9e4c594febe30d3489006b5d86"
+      },
+      {
+        "mode": "mobile",
+        "blocked": false,
+        "index": 2,
+        "capture": "mobile-iris-50.png",
+        "sha256": "4ee957175aab5aa1d5d4075bc0327270a0637b948e2fb59f8885ebfac81bef1f"
+      },
+      {
+        "mode": "mobile",
+        "blocked": false,
+        "index": 3,
+        "capture": "mobile-iris-75.png",
+        "sha256": "e945b22ea137515aed638e0d90b52c3bb109fedd50df22d56c20217f416bb18b"
+      },
+      {
+        "mode": "mobile",
+        "blocked": false,
+        "index": 4,
+        "capture": "mobile-iris-100.png",
+        "sha256": "91c4344a8a3021498b63e14e046a5ab47a31018a575d69aac8c16a7812951c14"
+      },
+      {
+        "mode": "mobile",
+        "blocked": true,
+        "textRetained": true
+      }
+    ],
+    "commands": [
+      "node --test scripts/verify-covenant-fauna-pass14.mjs modules/covenant/qa/sprite-v011.test.cjs scripts/verify-covenant-cycles-pass13.mjs scripts/verify-covenant-integration-v011.mjs",
+      "python scripts/qa-covenant-fauna-pass14.py --output /tmp/covenant-pass14"
+    ]
+  }
+}

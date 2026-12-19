@@ -185,6 +185,12 @@ docs/arsenal/**
 archives
 archives/**
 
+# Exact source manifest required to verify and copy the reviewed Hors runtime.
+!archives/
+!archives/dlc-hors-des-ombres-v010/
+archives/dlc-hors-des-ombres-v010/**
+!archives/dlc-hors-des-ombres-v010/manifest.json
+
 # Original DLC ZIP history is retained in Git, not sent to the web builder.
 archives/river-of-pain
 archives/river-of-pain/**

@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "version": "0.10.22",
+  "date": "2026-12-15",
+  "parentCommit": "0d37f37fe72997dc2fb9bad21cce218146956715",
+  "newOriginalPngs": 2,
+  "successfulImageCalls": 2,
+  "admittedPngs": 2,
+  "supersededCandidates": [],
+  "refusedNewAssetIds": [],
+  "reusedProjectAssetIds": [],
+  "refusedRequests": [],
+  "generator": "image_gen",
+  "transparentBackground": true,
+  "pixelEditing": false,
+  "canonicalOneToOneCertified": false,
+  "projectSources": [
+    {
+      "path": "dlc/sea-of-sorrows/data/campaign.json",
+      "sha256": "9e6a975031967dc2a18709f24e6cc23523c2418c827c8af6ac09a63e6a0bddf0"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/src/core.js",
+      "sha256": "987dfd21417803619c2dfbe655f9daba090684d88a27ae3f406cf7988fb7001d"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/excavator.png",
+      "sha256": "4f60a82130cc1143bd04d8f6e7de0c9abde7cfc7e81cb223695df61a32a795e3"
+    }
+  ],
+  "assets": [
+    {
+      "id": "decor/excavator-lower",
+      "label": "Excavateur · descente du bras",
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/excavator-lower.png",
+      "sha256": "166ef3a5297c370efdbc2a953685551842ac9632edafcdff8a8aeed013a27765",
+      "sizeBytes": 2203495,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "En s21, l’objectif o07-02 demande de retrouver le balisage de fouille. La cabine et les chenilles suivent l’excavateur du projet.",
+      "adaptation": "Le bras descend et le godet atteint la limite inférieure de l’image. Ce mouvement accompagne le relevé. La machine reste immobile et ne se pilote pas.",
+      "roomIds": [
+        "s21"
+      ],
+      "prompt": "Create the next exact sprite animation cel by editing this supplied original 3D-rendered civilian mining excavator. Transparent RGBA background (clear, NO ground, NO shadow, NO glow). One complete machine, landscape 1536 by 1024 canvas. It is essential to keep the stationary chassis, tracks, wheels, cab, details and lights exactly the same as the reference at the SAME SIZE AND POSITION, cab roof at y=360, near track spanning x=20 to x=960 and y=770 to y=1000. Unchanged slight front right three-quarter side view facing right. Keep every scratch, muted dark olive grey rusty metal, unmarked, exact same studio lighting, amber headlights. Only articulate the hydraulic arm on the right and the attached bucket for this cel. Now LOWER the upper arm by about 100 pixels, pivoting clockwise from its base and bend the stick accordingly so the entire bucket is now lowered. Bucket mouth open facing to the LEFT, teeth touching the ground level exactly at y=1000, next to the right of the tracks, ALL teeth visible and connected. Maintain the credible engineering, polished steel piston rods, hinge pins, rubber hoses. Keep the whole machine within frame, no clipping. No other objects, labels, letters, panels, caption or people.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/excavator.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/decor/excavator.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "4f60a82130cc1143bd04d8f6e7de0c9abde7cfc7e81cb223695df61a32a795e3"
+    },
+    {
+      "id": "decor/excavator-curl",
+      "label": "Excavateur · godet replié",
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/excavator-curl.png",
+      "sha256": "01c117fe808b1be91f0d64bc532c19bbad2f89f50cfe5cd12259f2866144b6ad",
+      "sizeBytes": 2294535,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "En s21, l’objectif o07-02 demande de retrouver le balisage de fouille. La cabine et les chenilles suivent l’excavateur du projet.",
+      "adaptation": "Le bras se relève et le godet se replie vers la cabine. Ce mouvement accompagne le relevé. La machine reste immobile et ne se pilote pas.",
+      "roomIds": [
+        "s21"
+      ],
+      "prompt": "Create the next exact sprite animation cel by editing this supplied original 3D-rendered civilian mining excavator. Transparent RGBA background (clear, NO ground, NO shadow, NO glow). One complete machine, landscape 1536 by 1024 canvas. It is essential to keep the stationary chassis, tracks, wheels, cab, details and lights exactly the same as the reference at the SAME SIZE AND POSITION, cab roof at y=360, near track spanning x=20 to x=960 and y=770 to y=1000. Unchanged slight front right three-quarter side view facing right. Keep every scratch, muted dark olive grey rusty metal, unmarked, exact same studio lighting, amber headlights. Only articulate the hydraulic arm on the right and the attached bucket for this cel. Now CURL THE BUCKET visibly UPWARDS towards the machine to the left and lift it high (teeth tips at x=930, y=490, bucket belly at y=650, entirely ABOVE the track). Pull the stick back so the bucket is tucked inward, empty bowl faces upward with teeth hooked up. Keep the upper boom peak near the top edge, do NOT leave bucket drooping down. Maintain the credible engineering, polished steel piston rods, hinge pins, rubber hoses. Keep the whole machine within frame, no clipping. No other objects, labels, letters, panels, caption or people.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/excavator.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/decor/excavator.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "4f60a82130cc1143bd04d8f6e7de0c9abde7cfc7e81cb223695df61a32a795e3"
+    }
+  ]
+}

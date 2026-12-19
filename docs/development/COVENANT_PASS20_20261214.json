@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-14",
+  "base": "6c18a54a4be4e7b45da5ffc3885c7b2ee399666d",
+  "newPngs": 0,
+  "scope": "Douze commandes de navigation, de fermeture et de déplacement utilisent des pictogrammes vectoriels intégrés à la page. Les actions de proximité se répartissent en deux rangées jusqu’à 520 px. Les sept commandes et leurs raccourcis conservent leurs cibles.",
+  "limits": "Essais Chromium avec écran tactile émulé. La longueur des noms et des objectifs peut nécessiter des points de suspension sur un écran étroit. Les états historiques et les taux de couverture des dessins restent inchangés.",
+  "controls": [
+    "fidelityBtn",
+    "leaveScene",
+    "mapBtn",
+    "codexBtn",
+    "pauseBtn",
+    "closePanel",
+    "jump",
+    "crouch",
+    "left",
+    "right",
+    "up",
+    "down"
+  ],
+  "checks": {
+    "node": 3,
+    "previous": 23,
+    "layouts": 32,
+    "sizes": [
+      [
+        320,
+        640
+      ],
+      [
+        360,
+        760
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        480,
+        800
+      ],
+      [
+        481,
+        768
+      ],
+      [
+        520,
+        760
+      ],
+      [
+        521,
+        760
+      ],
+      [
+        568,
+        320
+      ],
+      [
+        650,
+        740
+      ],
+      [
+        651,
+        740
+      ],
+      [
+        680,
+        720
+      ],
+      [
+        681,
+        720
+      ],
+      [
+        800,
+        640
+      ],
+      [
+        801,
+        640
+      ],
+      [
+        844,
+        390
+      ],
+      [
+        1366,
+        768
+      ]
+    ],
+    "menus": 12,
+    "jumps": [
+      320,
+      844,
+      1366
+    ],
+    "browser": "154.0.8037.57",
+    "method": "Ouverture du souvenir et nouvelle partie depuis le menu, sans déplacement forcé. Contrôle des icônes, des zones cliquables, des libellés de proximité et du retour au sol."
+  },
+  "files": {
+    "scripts/build-covenant-v011.mjs": "7b0e3ecbfd487eeaaa3f1f38afea9b39c2c8f54adb44651a90acb691b7d76e7e",
+    "dlc/covenant/index.html": "dd729d183be9643f95a709cd735a3b92372ea36e2601de3d4870e3603ba546bd",
+    "scripts/verify-covenant-controls-pass20.mjs": "b9921770e1a1ab32f0e3bb412090d6542b30d24c4b385f6092b6ca763d8d62ca",
+    "scripts/qa-covenant-controls-pass20.py": "821abab7bc1d09333f0ab30bdca2b633dbbb7d83366782bc016d9b29c9116416"
+  }
+}

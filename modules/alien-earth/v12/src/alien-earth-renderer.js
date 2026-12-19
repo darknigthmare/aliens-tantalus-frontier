@@ -1,5 +1,11 @@
+import { earthMorrowStepV21 } from './alien-earth-guides-pass21.js';
+import { earthEscortStrideV20 } from './alien-earth-relays-pass20.js';
+import { earthCrouchMotionV18, earthGreetingV18, earthSpeakerV18 } from './alien-earth-gestures-pass18.js';
+import { earthStrideMotionV17 } from './alien-earth-strides-pass17.js';
+import { earthCycleMotionV13 } from './alien-earth-cycles-pass13.js';
+import { drawEarthArchiveTerminalV12 } from './alien-earth-records-pass12.js';
 import { drawReferenceHumanV11, drawReferencePortalV11, drawReferenceBackdropV11 } from './alien-earth-reference-art-v11.js';
-import { drawEarthRasterCreatureV12, drawEarthRasterPropV12, isEarthRasterActionActiveV12 } from './alien-earth-raster-v12.js';
+import { earthSpeakerWalkReadyV22, drawEarthCampaignV21, drawEarthRelayV20, drawEarthRoomPanoramaV12, drawEarthRasterCreatureV12, drawEarthRasterPropV12, isEarthRasterActionActiveV12 } from './alien-earth-raster-v12.js';
 import { drawSecurityGroundV9, drawSecurityDeviceV9 } from './alien-earth-security-art-v9.js';
 import { drawDuctBackdropV7, drawDuctPropV7, drawDuctHatchV7 } from './alien-earth-ducts-art-v7.js';
 import { drawContainmentPadV5 } from './alien-earth-containment-art-v5.js';
@@ -57,8 +63,8 @@ function drawXeno(c,x,y,e,t,scale){
  for(let j=0;j<6;j++)line(c,27+j*2,-120+bend,28+j*2,-114+bend,'#afbbb0',1.2);
  c.restore();
 }
-function drawCreature(c,x,y,e,t,scale){
- if(drawEarthRasterCreatureV12(c,x,y,e,t,scale))return;
+function drawCreature(c,x,y,e,t,scale,motion=null){
+ if(drawEarthRasterCreatureV12(c,x,y,e,t,scale,motion))return;
  if(e.kind.startsWith('xeno')){drawXeno(c,x,y,e,t,scale);return;}
  c.save();c.translate(x,y);c.scale(scale,scale);
  if(e.kind==='facehugger'){
@@ -89,12 +95,17 @@ function drawCreature(c,x,y,e,t,scale){
  }
  c.restore();
 }
+// Static codex fallback, drawn from the same native geometry as the encounter.
+export function drawEarthGuideFallbackV12(c,kind){
+ const [x,y,scale]=({fly:[160,188,1.1],orchid:[160,172,.53],facehugger:[183,103,1.8],
+   eye_caged:[160,145,1.5],eye_host:[160,161,1.17]})[kind]||[kind.startsWith('xeno')?205:160,159,.96];
+ drawCreature(c,x,y,{kind,mode:'patrol',facing:kind==='eye_host'?-1:1},0,scale);
+}
 export class EarthRenderer{
- constructor(canvas){this.canvas=canvas;this.c=canvas.getContext('2d',{alpha:false});canvas.width=1280;canvas.height=720;this.camera=0;this.lastRoom=null;this.time=0;this.reduced=false;this.flashlight=false;}
+ constructor(canvas){this.canvas=canvas;this.c=canvas.getContext('2d',{alpha:false});canvas.width=1280;canvas.height=720;this.camera=0;this.lastRoom=null;this.strides=new WeakMap();this.performers=new WeakMap();this.time=0;this.reduced=false;this.flashlight=false;}
  resetCamera(engine){this.camera=clamp(engine.player.x-400,0,engine.room.width-1280);}
  foot(z){return 411+z*1.08;}
- backdrop(engine){
-  if(drawDuctBackdropV7(this,engine))return;
+ proceduralScenery(engine){
   const c=this.c,r=engine.room,p=PALETTES[r.kit],cam=this.camera,t=this.time;
   const sky=c.createLinearGradient(0,0,0,720);sky.addColorStop(0,p.sky);sky.addColorStop(.65,p.wall);sky.addColorStop(1,'#101a1b');c.fillStyle=sky;c.fillRect(0,0,1280,720);
   // Distant landscape is independent of the playable layer.
@@ -155,11 +166,34 @@ export class EarthRenderer{
   drawRoomArchitectureV2(c,r,cam,t,engine.powered);
   // Floor begins exactly at the base of the structural wall.
   const fg=c.createLinearGradient(0,414,0,720);fg.addColorStop(0,p.floor);fg.addColorStop(1,'#132321');c.fillStyle=fg;c.fillRect(0,419,1280,301);
+ }
+ backdrop(engine){
+  if(drawDuctBackdropV7(this,engine)){
+   drawEarthRoomPanoramaV12(this.c,engine.room,this.camera,()=>drawDuctBackdropV7(this,engine));
+   return;
+  }
+  const c=this.c,r=engine.room,p=PALETTES[r.kit],cam=this.camera;
+  const panorama=drawEarthRoomPanoramaV12(c,r,cam);
+  if(!panorama)this.proceduralScenery(engine);
+  else if(r.wiring){
+   // The native wall fixtures scroll with the player, independently of the
+   // distant wall. Carry their brackets from the existing V4 service rail.
+   const rail=r.wiring.height+16;
+   for(const fixture of r.props){
+    if(fixture.render===false||!['wall-light','wall-panel'].includes(fixture.type))continue;
+    const x=fixture.x+fixture.w*.5-cam,y=fixture.type==='wall-light'?225:210;
+    if(x<-30||x>1310)continue;
+    line(c,x,rail,x,y,'#10252ada',7);
+    line(c,x-1,rail,x-1,y,'#87a29a99',1);
+   }
+   for(const x of [259-cam,431-cam])if(x>=0&&x<=1280)line(c,x,372,x,419,'#182929d9',8);
+  }
+  // All interactive overlays, surface marks and signs retain world-space anchors.
   for(let z=25;z<=225;z+=40){const y=this.foot(z);line(c,0,y,1280,y,'#afc2a616',1);}
   for(let x=Math.floor(cam/155)*155;x<cam+1500;x+=155){const sx=x-cam;line(c,sx,420,sx+(sx-640)*.19,720,'#abcdb312',1);}
   if(['city','wreck','dock'].includes(r.kit))for(let i=0;i<22;i++){const x=(i*139-cam*.9)%1500,y=472+hash(i)*190;ellipse(c,x,y,22+hash(i+1)*50,2+hash(i)*7,'#c7dcc614');}
   if(r.kit==='jungle')for(let i=0;i<45;i++)leaf(c,(i*87-cam)%1450,455+hash(i)*245,10+hash(i+10)*12,i,'#69895145');
-  if(!r.duct){c.fillStyle='#2c4542';c.fillRect(0,419,1280,this.foot(25)-419);line(c,0,this.foot(25),1280,this.foot(25),'#758b7f',2);}
+  if(!r.duct){c.fillStyle=panorama?'#0c22294a':'#2c4542';c.fillRect(0,419,1280,this.foot(25)-419);line(c,0,this.foot(25),1280,this.foot(25),'#758b7f',2);}
   drawReferenceBackdropV11(this,engine);
   // A wall sign locates the room without an oversized overlay.
   const sx=230-cam,sy=r.id==='R18'?146:304;if(sx>-220&&sx<1250){c.fillStyle='#101f24d9';rr(c,sx,sy,230,68,3);c.fill();c.fillStyle=p.accent;c.fillRect(sx,sy,3,68);text(c,engine.chapter.id+' / '+r.level,sx+17,sy+22,11,p.accent);text(c,r.title.toUpperCase(),sx+17,sy+47,r.id==='R18'?10:12,p.light);}
@@ -241,9 +275,20 @@ export class EarthRenderer{
  task(engine){
   if(engine.room.duct)return;
   const c=this.c,r=engine.room,t=r.task,x=t.x-this.camera,y=this.foot(t.z),done=engine.state.completed.includes(t.id),active=near(engine.player,t),p=PALETTES[r.kit];
-  if(x<-130||x>1380)return;
+  let mark=x;
+  const speaker=this.reduced?null:engine.speakerActor;
+  if(!speaker&&(x<-130||x>1380))return;
   if(t.kind==='talk'&&t.speaker!=='Wendy'){
-   const role=EARTH_DATA.speakerRoles[t.speaker]||'civil';drawHuman(c,x,y,role,{scale:.94,time:this.time,facing:-1,chapter:engine.state.chapter,nativeRoomId:r.id,nativeTaskId:t.id});
+   const role=EARTH_DATA.speakerRoles[t.speaker]||'civil';
+   const greeting=earthGreetingV18(this.performers,engine,role,this.reduced);
+   const actor=earthSpeakerV18(role,engine.state.chapter,r.id,t.id);
+   const ready=actor&&!this.reduced&&(greeting||engine.pending?.id===t.id||speaker)&&earthSpeakerWalkReadyV22(actor.costume);
+   if(ready&&speaker?.costume===actor.costume&&drawEarthCampaignV21(c,actor.costume,speaker,speaker.x-this.camera,y,.94)){
+    mark=speaker.x-this.camera;
+   }else{
+    drawHuman(c,x,y,role,{scale:.94,time:this.time,facing:greeting?.facing??-1,gesture:greeting?.frame,
+     chapter:engine.state.chapter,nativeRoomId:r.id,nativeTaskId:t.id});
+   }
   }else if(t.kind==='rescue'){
    this.prop({x:t.x-52,z:t.z,w:95,d:18,h:73,type:'console'},engine);
    if(t.reward?.survivor&&!engine.state.survivors[t.reward.survivor])drawHuman(c,x-55,y,'civil',{scale:.9,time:0,crouching:true});
@@ -253,11 +298,62 @@ export class EarthRenderer{
    const bob=this.reduced?0:Math.sin(this.time*2)*3;
    c.strokeStyle=p.accent;c.lineWidth=1.7;c.save();c.translate(x,y-149+bob);c.rotate(Math.PI/4);c.strokeRect(-5,-5,10,10);c.restore();
    if(active)text(c,'E',x,y-165,16,p.accent,'center');
-  }else{c.strokeStyle='#94c39b';c.lineWidth=2;line(c,x-5,y-139,x-1,y-135,'#94c39b',2);line(c,x-1,y-135,x+6,y-144,'#94c39b',2);}
+  }else{c.strokeStyle='#94c39b';c.lineWidth=2;line(c,mark-5,y-139,mark-1,y-135,'#94c39b',2);line(c,mark-1,y-135,mark+6,y-144,'#94c39b',2);}
+ }
+ drawCampaignGuide(engine,actor){
+  const c=this.c,g=engine.localGuide,x=actor.x-this.camera,y=this.foot(actor.z),scale=.86+actor.z*.00105;
+  const remote=g.mode==='transmission',ink=remote?'#9cf6f5':'#f6dda0';
+  const name=(remote?'TRANSMISSION · ':'')+g.name.toUpperCase();
+  c.save();
+  if(remote){
+   c.fillStyle='#208c9955';c.fillRect(x-50,y-142,100,142);
+   c.globalAlpha=.68;
+  }
+  if(!drawEarthCampaignV21(c,g.role,actor,x,y,scale,this.reduced)){
+   drawHuman(c,x,y,g.role,{scale,time:this.time,moving:actor.moving&&!this.reduced,raster:false,facing:actor.facing});
+  }
+  if(remote){
+   c.globalAlpha=1;
+   for(let dy=3;dy<142;dy+=6)line(c,x-50,y-dy,x+50,y-dy,'#8afafa4a',1);
+   line(c,x-50,y,x+50,y,ink,2);
+  }
+  const tag=(engine.guideAction?'[E]  ':'')+name,w=tag.length*8.7+26;
+  c.fillStyle='#0e2124ed';rr(c,x-w/2,y-174,w,26,4);c.fill();
+  text(c,tag,x,y-156,14,ink,'center');
+  c.restore();
+ }
+ drawRelay(engine){
+  const c=this.c,r=engine.relay,p=engine.player,cam=this.camera;
+  const floor=this.foot(p.z),scale=.86+p.z*.00105;
+  // The front lane stays visible even in rooms with tall foreground cabinets.
+  for(const o of engine.room.props.filter(o=>o.render!==false&&o.z<=p.z).sort((a,b)=>a.z-b.z))this.prop(o,engine);
+  for(const mark of r.marks){
+   const x=mark.x-cam,active=engine.target===mark;
+   const ink=active?'#ffe199':'#93bdb9';
+   ellipse(c,x,floor,52,11,active?'#f6de8055':'#b4e1e51e');
+   line(c,x-42,floor+6,x+42,floor+6,ink,3);
+   line(c,x,floor-179,x,floor-35,active?'#ffe19985':'#93bdb959',2);
+   c.fillStyle='#0b1d22ec';rr(c,x-63,floor-213,126,39,5);c.fill();
+   text(c,(active&&engine.inReach?'E · ':'')+mark.code,x,floor-186,22,ink,'center');
+  }
+  const actor={distance:engine.distance,moving:engine.moving,facing:p.facing};
+  if(!drawEarthRelayV20(c,r.costume,actor,p.x-cam,floor,scale,this.reduced)){
+   drawHuman(c,p.x-cam,floor,r.role,{scale,time:this.time,raster:false,facing:p.facing,moving:engine.moving&&!this.reduced});
+  }
+  const target=engine.target;
+  c.fillStyle='#0b1d22e8';rr(c,28,28,1224,68,7);c.fill();
+  text(c,r.name.toUpperCase(),54,72,28,'#e9f2d9');
+  text(c,r.archive+'   →   '+(engine.loaded?target.code:'?'),640,72,28,'#ffe199','center');
+  text(c,engine.inReach?'[ E ]':target.x<p.x?'←  '+target.code:target.code+'  →',1224,72,28,'#ffe199','right');
  }
  draw(engine,dt=0){
   const c=this.c;this.time+=this.reduced?0:Math.min(dt,.05);
-  if(this.lastRoom!==engine.room.id){this.lastRoom=engine.room.id;this.resetCamera(engine);}
+  if(this.lastRoom!==engine.room.id){this.lastRoom=engine.room.id;this.strides=new WeakMap();this.performers=new WeakMap();this.resetCamera(engine);}
+  if(engine.relay){
+   const [a,,b]=engine.relay.marks;
+   this.camera=clamp((a.x+b.x)/2-640,0,engine.room.width-1280);
+   this.backdrop(engine);drawFloorV3(this,engine);this.drawRelay(engine);return;
+  }
   const target=clamp(engine.player.x-490,0,engine.room.width-1280);this.camera+= (target-this.camera)*Math.min(1,dt*7.5||1);
   this.backdrop(engine);drawServiceWiringV4(this,engine);drawFloorV3(this,engine);const r=engine.room,p=engine.player,palette=PALETTES[r.kit];
   if(engine.state.presentation==='CLASSIC'&&r.mode!=='SIDE'){
@@ -270,7 +366,14 @@ export class EarthRenderer{
    c.strokeStyle='#ef9e73';c.lineWidth=2;c.beginPath();c.ellipse(x,y,e.kind==='orchid'?85:55,22,0,0,Math.PI*2);c.stroke();text(c,'!',x,y-9,18,'#ffd6ab','center');
   }
   drawGroundSystemsV2(this,engine);drawSecurityGroundV9(this,engine);
-  const queue=r.props.filter(o=>o.render!==false).map(o=>({z:o.z+o.d*.3,draw:()=>this.prop(o,engine)}));
+  const guide=engine.guideActor;
+  const queue=r.props.filter(o=>o.render!==false).map(o=>({z:o.z+o.d*.3,draw:()=>{
+   // Keep the companion readable through the front row of tall furniture.
+   if(guide&&o.z>guide.z&&guide.x>o.x-46&&guide.x<o.x+o.w+46){
+    c.save();c.globalAlpha=.28;this.prop(o,engine);c.restore();
+   }else this.prop(o,engine);
+  }}));
+  if(guide)queue.push({z:guide.z,draw:()=>this.drawCampaignGuide(engine,guide)});
   if(r.gate)queue.push({z:240,draw:()=>drawGateV2(this,engine)});
   for(const i of r.interactables||[]){if(engine.nearestInteraction()?.id===i.id)queue.push({z:i.z,draw:()=>text(c,'E',i.x-this.camera,this.foot(i.z)-110,15,palette.accent,'center')});}
   for(const d of r.portals)queue.push({z:d.z-7,draw:()=>this.portal(d,engine)});
@@ -279,7 +382,8 @@ export class EarthRenderer{
    const x=ar.x-this.camera,y=this.foot(ar.z);this.prop({x:ar.x-20,z:ar.z,w:40,d:10,h:56,type:'console'},engine);text(c,'▤',x,y-76,18,palette.accent,'center');
   }});}
   for(const e of engine.enemies)queue.push({z:e.z,draw:()=>{
-   drawCreature(c,e.x-this.camera,this.foot(e.z),e,this.time,.86+e.z*.00105);
+   const motion=this.reduced?null:earthCycleMotionV13(this.strides,e,engine.state.playSeconds);
+   drawCreature(c,e.x-this.camera,this.foot(e.z),e,this.time,.86+e.z*.00105,motion);
    if((engine.gear?.foamUntil[e.id]||0)>engine.state.playSeconds){c.fillStyle='#c9d7c088';c.beginPath();c.ellipse(e.x-this.camera,this.foot(e.z)-43,36,56,0,0,Math.PI*2);c.fill();text(c,'MOUSSE',e.x-this.camera,this.foot(e.z)-107,9,'#e0e6cb','center');}
    if(e.stun>0){c.strokeStyle='#92ccc5';c.lineWidth=2;c.beginPath();c.arc(e.x-this.camera,this.foot(e.z)-170,9,this.time*2,this.time*2+Math.PI*1.7);c.stroke();}
    if(e.kind==='eye_caged'){
@@ -292,10 +396,23 @@ export class EarthRenderer{
    if(f.stress>20&&f.status!=='down'){c.fillStyle='#132526';c.fillRect(f.x-this.camera-26,this.foot(f.z)-126,52,3);c.fillStyle=f.stress>=75?'#e4a17b':'#cabc8e';c.fillRect(f.x-this.camera-26,this.foot(f.z)-126,52*f.stress/100,3);}
    if(f.status==='down')text(c,'U KIT / P PORTER',f.x-this.camera,this.foot(f.z)-151,9,'#e6ba8d','center');
   }});
-  if(engine.state.escort)queue.push({z:engine.escortActor.z,draw:()=>drawHuman(c,engine.escortActor.x-this.camera,this.foot(engine.escortActor.z),'joe',{time:this.time,moving:engine.moving,crouching:!!r.duct,lowPassage:!!r.duct,scale:.86+engine.escortActor.z*.00105,facing:p.facing})});
+  if(engine.state.escort)queue.push({z:engine.escortActor.z,draw:()=>{
+   const a=engine.escortActor,x=a.x-this.camera,y=this.foot(a.z),scale=.86+a.z*.00105;
+   const stride=earthEscortStrideV20(this.strides,engine);
+   if(!stride||!drawEarthRelayV20(c,'joe',stride,x,y,scale,this.reduced,true)){
+    drawHuman(c,x,y,'joe',{time:this.time,moving:engine.moving,crouching:!!r.duct,lowPassage:!!r.duct,scale,facing:p.facing});
+   }
+  }});
   queue.push({z:p.z+.1,draw:()=>{
    c.save();if(engine.hidden)c.globalAlpha=.22;else if(engine.iframe>0&&engine.iframe<.9)c.globalAlpha=.7+Math.sin(this.time*33)*.2;
-   drawHuman(c,p.x-this.camera,this.foot(p.z),engine.character.id,{time:this.time,scale:.86+p.z*.00105,moving:engine.moving,acting:isEarthRasterActionActiveV12(engine),crouching:engine.crouching,lowPassage:!!r.duct,carrying:!!engine.carrying,facing:p.facing,chapter:engine.state.chapter,weapon:engine.weaponId,cutterIntact:engine.gear?.cutterIntact,initial:!engine.state.completed.includes('AE-01')});drawCarriedV4(this,engine);c.restore();
+   const step=earthMorrowStepV21(this.strides,engine,this.reduced);
+   if(step&&!isEarthRasterActionActiveV12(engine)&&drawEarthCampaignV21(c,'morrow',step,p.x-this.camera,this.foot(p.z),.86+p.z*.00105)){
+    c.restore();return;
+   }
+   drawHuman(c,p.x-this.camera,this.foot(p.z),engine.character.id,{
+    stride:earthStrideMotionV17(this.strides,engine,this.reduced),
+    lowStep:earthCrouchMotionV18(this.performers,engine,this.reduced),
+    time:this.time,scale:.86+p.z*.00105,moving:engine.moving,acting:isEarthRasterActionActiveV12(engine),crouching:engine.crouching,lowPassage:!!r.duct,carrying:!!engine.carrying,facing:p.facing,chapter:engine.state.chapter,weapon:engine.weaponId,cutterIntact:engine.gear?.cutterIntact,initial:!engine.state.completed.includes('AE-01')});drawCarriedV4(this,engine);c.restore();
   }});
   for(const d of engine.localSensors())queue.push({z:d.z+.08,draw:()=>drawSensorV6(this,engine,d)});
   if(engine.localSecurity)queue.push({z:engine.localSecurity.sensor.z+.04,draw:()=>drawSecurityDeviceV9(this,engine)});
@@ -316,6 +433,14 @@ export class EarthRenderer{
   if(!engine.powered){c.fillStyle='#00101735';c.fillRect(0,0,1280,720);}
   if(engine.state.lightOn){const x=p.x-this.camera,y=this.foot(p.z)-75;c.save();c.globalCompositeOperation='screen';const glow=c.createRadialGradient(x+p.facing*150,y,5,x+p.facing*150,y,220);glow.addColorStop(0,'#bdd6ba18');glow.addColorStop(1,'#bdd6ba00');c.fillStyle=glow;c.fillRect(x-250,y-250,500,500);c.restore();}
   const vignette=c.createRadialGradient(640,350,250,640,350,780);vignette.addColorStop(0,'#00000000');vignette.addColorStop(1,engine.powered?'#020c0a55':'#020c0a99');c.fillStyle=vignette;c.fillRect(0,0,1280,720);
+  drawEarthArchiveTerminalV12(c,engine,this.camera,this.foot(ar.z),this.reduced);
+  if(engine.guideStep?.phase==='charted'){
+   const x=r.task.x-this.camera,y=this.foot(r.task.z);
+   c.save();c.strokeStyle='#efdb92';c.lineWidth=2;
+   c.beginPath();c.ellipse(x,y,51,12,0,0,Math.PI*2);c.stroke();
+   c.fillStyle='#0e2124ed';rr(c,x-43,y-215,86,28,4);c.fill();
+   text(c,r.task.id,x,y-196,16,'#efdb92','center');c.restore();
+  }
   drawFieldActionV3(this,engine);drawServiceActionV4(this,engine);
   if(engine.hold){const x=p.x-this.camera,y=this.foot(p.z)+23;c.fillStyle='#132526';c.fillRect(x-46,y,92,5);c.fillStyle=palette.accent;c.fillRect(x-46,y,92*clamp(engine.hold.time/r.task.duration,0,1),5);}
  }

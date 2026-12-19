@@ -14,6 +14,9 @@ import { preloadQueenMotherGuardArtV188, queenMotherGuardArtReadyV188, isQueenMo
   drawQueenMotherGuardArtV188, queenMotherGuardVisualBoundsV188 } from './queen-mother-guard-art-v188.js';
 import { preloadQueenMotherChoirArtV188, queenMotherChoirArtReadyV188, isQueenMotherChoirArtOwnerV188,
   drawQueenMotherChoirArtV188, queenMotherChoirVisualBoundsV188 } from './queen-mother-choir-art-v188.js';
+import { drawHiveProgressPass10 } from './hive-world-nucleus-pass10.js';
+import { preloadHiveWorldOrgansPass9, disposeHiveWorldOrgansPass9,
+  hiveWorldGuardCaptionPass10, drawHiveWorldOrgansPass9, drawHiveWorldArteriesPass9, drawSpentNucleusPass10, spentNucleusReadyPass10 } from './hive-world-organs-pass9.js';
 
 const clone = value => structuredClone(value);
 const list = value => Array.isArray(value) ? value : [];
@@ -33,6 +36,7 @@ const campaign = (id, operationId, name, summary, objective) => Object.freeze({ 
   source: 'Tantalus Special Operations', routes: 2, templateId: 'planet-exterior',
   description: operationId === 'queen-mother-song'
     ? 'Adaptation jouable originale : Reine-Mère rouge, gardes et trois Chœurs locaux illustrés et animés. Le casting royal complet et les actes étendus restent à produire.'
+    : operationId === 'hive-world' ? 'Les quatre organes de la ruche alimentent le noyau planétaire. Le sas orbital est votre seule issue.'
     : 'Adaptation jouable originale : acteurs biologiques vectoriels provisoires. Les planches dédiées et le scénario complet restent à produire.',
   artworkStatus: ecosystemArtworkStatusV188(operationId), canonExact: false, implementationStatus: 'partial' });
 export const ECOSYSTEM_CAMPAIGNS_V131 = Object.freeze([
@@ -112,6 +116,7 @@ export function withEcosystemMissionsV131(BaseEngine) {
   return class EcosystemMissionsV131 extends BaseEngine {
     static ecosystemRuntimeV131 = true;
     start(options = {}) {
+      disposeHiveWorldOrgansPass9(this.images);
       this.ecosystemActiveV131 = ECOSYSTEM_CAMPAIGNS_V131.some(entry => entry.id === options.campaign?.id);
       this.ecosystemV131 = this.ecosystemActiveV131 ? createEcosystemStateV131(options.campaign.specialOperationId) : null;
       this.ecosystemCheckpointV131 = null;
@@ -124,12 +129,18 @@ export function withEcosystemMissionsV131(BaseEngine) {
         preloadQueenMotherArtV188(this.images);preloadQueenMotherGuardArtV188(this.images);
         preloadQueenMotherChoirArtV188(this.images);
       }
+      if (options.campaign?.id === 'special-hive-world-v131' && this.ecosystemV131.operationId === 'hive-world')
+        preloadHiveWorldOrgansPass9(this.images);
       if (options.resumeState) this.lastResumeResult = this.applyResumeState(options.resumeState);
       this.syncEcosystemV131();
       this.ecosystemCheckpointV131 ||= this.captureEcosystemCheckpointV131();
       this.onEvent?.({ type: 'special-operation-started', operationId: this.ecosystemV131.operationId,
         artworkStatus: ecosystemArtworkStatusV188(this.ecosystemV131.operationId), canonExact: false });
       return { ...result, ecosystemV131: this.ecosystemSnapshotV131() };
+    }
+    stop(...args) {
+      disposeHiveWorldOrgansPass9(this.images);
+      return super.stop(...args);
     }
     isEcosystemV131() { return Boolean(this.ecosystemActiveV131 && this.ecosystemV131); }
     ecosystemCanActV131(actor = this.player) {
@@ -612,6 +623,8 @@ export function withEcosystemMissionsV131(BaseEngine) {
         preloadQueenMotherArtV188(this.images);preloadQueenMotherGuardArtV188(this.images);
         preloadQueenMotherChoirArtV188(this.images);
       }
+      if (this.campaign?.id === 'special-hive-world-v131' && this.ecosystemV131.operationId === 'hive-world')
+        preloadHiveWorldOrgansPass9(this.images);
       const checkpoint = raw.specialOperation.ecosystemCheckpointV131;
       if (checkpoint && this.validateEcosystemResumeV131(checkpoint).valid) {
         this.ecosystemCheckpointV131 = clone(checkpoint); delete this.ecosystemCheckpointV131.specialOperation.ecosystemCheckpointV131;
@@ -672,14 +685,12 @@ export function withEcosystemMissionsV131(BaseEngine) {
         ctx.fillStyle = prehistoric ? '#29403288' : '#49374566';
         ctx.beginPath(); ctx.ellipse(x, 500, prehistoric ? 25 : 44, 180 + index % 3 * 40, .14, 0, Math.PI * 2); ctx.fill();
       }
-      if (state.operationId === 'hive-world') {
-        ctx.strokeStyle = '#a3676460'; ctx.lineWidth = 7 + Math.sin(this.animationTime * 2) * 2;
-        for (let index = 0; index < 7; index++) { ctx.beginPath(); ctx.moveTo(index * 220, 720); ctx.bezierCurveTo(index * 220 + 40, 520, index * 220 - 100, 240, index * 220 + 30, 0); ctx.stroke(); }
-      }
+      drawHiveWorldArteriesPass9(ctx, this);
       ctx.restore();
     }
     drawWorld(ctx) {
       if (!this.isEcosystemV131()) return super.drawWorld(ctx);
+      drawSpentNucleusPass10(ctx, this);
       super.drawWorld(ctx);
       const state = this.ecosystemV131;
       ctx.save(); ctx.font = '11px monospace';
@@ -698,12 +709,15 @@ export function withEcosystemMissionsV131(BaseEngine) {
     }
     drawEnemy(ctx, actor) {
       if (!this.isEcosystemV131() || !own(actor)) return super.drawEnemy(ctx, actor);
+      // The inert core is already painted behind the crew in world space.
+      if (!actor.alive && spentNucleusReadyPass10(this, actor)) return;
       const descriptor = actor.ecosystemActorV131, member = this.ecosystemV131.population.find(member => member.id === actor.id);
       const caste = SAURIA_CASTES_V131.find(caste => caste.id === (member?.caste || descriptor.caste));
       const healthy = member?.status === 'healthy', target = descriptor.role === 'target', boss = descriptor.role === 'boss';
       const illustrated = drawQueenMotherArtV188(ctx, this.images, this, actor)
         || drawQueenMotherGuardArtV188(ctx, this.images, this, actor)
-        || drawQueenMotherChoirArtV188(ctx, this.images, this, actor);
+        || drawQueenMotherChoirArtV188(ctx, this.images, this, actor)
+        || drawHiveWorldOrgansPass9(ctx, this.images, this, actor);
       if (!illustrated) {
         ctx.save(); ctx.globalAlpha = !actor.alive ? .3 : actor.actionPhase === 1 ? .35 : 1;
         ctx.translate(actor.x + actor.w / 2, actor.y + actor.h);
@@ -739,19 +753,25 @@ export function withEcosystemMissionsV131(BaseEngine) {
           ctx.beginPath(); ctx.moveTo(x, -h * .78); ctx.lineTo(x + w * .08, -h * .98); ctx.lineTo(x + w * .13, -h * .72); ctx.stroke(); }
         ctx.restore();
       }
+      const hiveGuard = this.ecosystemV131.operationId === 'hive-world' && descriptor.role === 'guard';
+      if (hiveGuard && !actor.alive) return;
+      const caption = hiveGuard ? hiveWorldGuardCaptionPass10(this, actor, autoTranslateV185('GARDE')) : null;
+      const labelY = caption?.y ?? actor.y;
       ctx.save(); ctx.font = '10px monospace'; ctx.fillStyle = healthy ? '#d8eab5' : '#e0d3d4';
-      ctx.fillText(actor.name, actor.x - 10, actor.y - 15);
-      if (actor.alive) { ctx.fillStyle = '#1d2225'; ctx.fillRect(actor.x, actor.y - 8, actor.w, 4);
-        ctx.fillStyle = healthy ? '#91bd78' : '#b88d9b'; ctx.fillRect(actor.x, actor.y - 8, actor.w * actor.health / actor.maxHealth, 4); }
+      if (caption) ctx.textAlign = 'center';
+      ctx.fillText(caption?.label ?? actor.name, caption ? actor.x + actor.w / 2 : actor.x - 10, labelY - 15);
+      if (actor.alive) { ctx.fillStyle = '#1d2225'; ctx.fillRect(actor.x, labelY - 8, actor.w, 4);
+        ctx.fillStyle = healthy ? '#91bd78' : '#b88d9b'; ctx.fillRect(actor.x, labelY - 8, actor.w * actor.health / actor.maxHealth, 4); }
       ctx.restore();
     }
     drawHud(ctx) {
       super.drawHud(ctx); if (!this.isEcosystemV131()) return;
       const state = this.ecosystemV131, dossier = ecosystemDossierV131(state);
-      ctx.save(); ctx.fillStyle = '#091819ed'; ctx.fillRect(18, 113, 1235, 87); ctx.fillStyle = '#d0dfd4'; ctx.font = '700 13px monospace';
+      ctx.save(); ctx.fillStyle = state.operationId === 'hive-world' ? '#091819' : '#091819ed'; ctx.fillRect(18, 113, 1235, 87); ctx.fillStyle = '#d0dfd4'; ctx.font = '700 13px monospace';
       // V188: each part is translated on its own (the joined line has no catalog
       // entry) and the phase is named, not drawn as its internal id.
       const tr = autoTranslateV185;
+      if (state.operationId === 'hive-world') drawHiveProgressPass10(ctx, state, this.ecosystemActorV131('eco131-boss'), tr);
       ctx.fillText(`${tr(dossier.title)} · ${tr(dossier.pressureLabel)} ${Math.round(dossier.pressure)}% · ${tr(ecosystemPhaseLabelV188(state.phase))}`, 30, 134);
       ctx.font = '11px monospace'; ctx.fillText(dossier.instruction, 30, 155);
       const extra = state.operationId === 'hive-world' ? `SAS ORBITAL : ${Math.ceil(state.collapseRemaining)} S · L’ALERTE ≥70 FERME L’ARTÈRE BASSE ; ROUTE HAUTE ACCESSIBLE`
@@ -760,6 +780,7 @@ export function withEcosystemMissionsV131(BaseEngine) {
       ctx.fillText(extra, 30, 174); ctx.fillStyle = '#a5b8b5';
       ctx.fillText(state.operationId === 'queen-mother-song'
         ? 'ADAPTATION ORIGINALE · REINE-MÈRE, GARDES ET CHŒURS ILLUSTRÉS'
+        : state.operationId === 'hive-world' ? tr('TR-0 · RÉSEAU ORGANIQUE · SAS ORBITAL À L’OUEST')
         : 'ADAPTATION ORIGINALE · PERSONNAGES VECTORIELS PROVISOIRES · PLANCHES DÉDIÉES À PRODUIRE', 30, 191); ctx.restore();
     }
   };

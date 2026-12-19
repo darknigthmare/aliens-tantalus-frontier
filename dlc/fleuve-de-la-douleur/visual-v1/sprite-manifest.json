@@ -2845,6 +2845,2588 @@
         "status": "native-renderer-project-adaptation",
         "note": "Caisse de carburant décorative, plaque vierge ; la légende FUEL reste du texte Canvas natif. Corps décoratif seulement ; aucune variante collidable, objectif, récompense ou fidélité filmique 1:1 admise."
       }
+    },
+    {
+      "id": "prop-antenna",
+      "file": "assets/prop-antenna.png",
+      "category": "prop",
+      "targetIds": [
+        "antenna"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 230,
+      "bounds": {
+        "x": 476,
+        "y": 213,
+        "w": 302,
+        "h": 862
+      },
+      "anchor": {
+        "x": 627.0,
+        "y": 1075
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "63245cdefff66cbbca57a5987cda13a7069786d121d06fea80a6a177daa826f9",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Mât et croix d’antenne de la silhouette native, boîtier de témoin conservé ; métal et fixations interprétés. Halo et couleur d’état restent Canvas natifs. Aucune fidélité filmique ou romanesque 1:1 certifiée."
+      }
+    },
+    {
+      "id": "prop-pipe",
+      "file": "assets/prop-pipe.png",
+      "category": "prop",
+      "targetIds": [
+        "pipe"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 117,
+      "bounds": {
+        "x": 179,
+        "y": 607,
+        "w": 860,
+        "h": 461
+      },
+      "anchor": {
+        "x": 609.0,
+        "y": 1068
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "d38ee6b1839121c423a9db07bc5443c91e6d34852daa0f1483c619d74c432dec",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Conduite coudée à quatre brides, même enveloppe et ancrage natifs ; seules huit occurrences décoratives sont illustrées, la conduite physique reste native. Aucune fidélité filmique ou romanesque 1:1 certifiée."
+      }
+    },
+    {
+      "id": "prop-cable",
+      "file": "assets/prop-cable.png",
+      "category": "prop",
+      "targetIds": [
+        "cable"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 117,
+      "bounds": {
+        "x": 184,
+        "y": 613,
+        "w": 841,
+        "h": 455
+      },
+      "anchor": {
+        "x": 604.5,
+        "y": 1068
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "87169b09168e6f5211de984dbae9a401d3655e461225cb9f127cbd20c097e4a9",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Faisceau de câble sous gaine à quatre attaches ; silhouette native partagée avec la conduite, matière différenciée par adaptation. Neuf occurrences décoratives seulement. Aucune fidélité filmique ou romanesque 1:1 certifiée."
+      }
+    },
+    {
+      "id": "prop-gauge",
+      "file": "assets/prop-gauge.png",
+      "category": "prop",
+      "targetIds": [
+        "gauge"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 50,
+      "bounds": {
+        "x": 158,
+        "y": 149,
+        "w": 928,
+        "h": 951
+      },
+      "anchor": {
+        "x": 622.0,
+        "y": 1100
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "ed6ac3f6983022f8bfbc572e5481714e8e6d7b5c146ae95184d9bdc2f7295640",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Cadran à douze graduations et deux aiguilles aux orientations du dessin natif. Le contour du nouveau cadran est très légèrement ovale. Matières interprétées à partir des références Canvas du projet."
+      }
+    },
+    {
+      "id": "prop-mug",
+      "file": "assets/prop-mug.png",
+      "category": "prop",
+      "targetIds": [
+        "mug"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 23,
+      "bounds": {
+        "x": 206,
+        "y": 285,
+        "w": 851,
+        "h": 736
+      },
+      "anchor": {
+        "x": 631.5,
+        "y": 1021
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "f232d4239d8c24b63e57611b87e8bf1209bed8447082c4d46384816242882be6",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Tasse du décor avec ouverture elliptique et anse carrée à droite. Cet objet ne remplace jamais la tasse portée par un résident. Matières interprétées à partir des références Canvas du projet."
+      }
+    },
+    {
+      "id": "prop-vent-cover",
+      "file": "assets/prop-vent-cover.png",
+      "category": "prop",
+      "targetIds": [
+        "vent-cover"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 52,
+      "bounds": {
+        "x": 178,
+        "y": 100,
+        "w": 1643,
+        "h": 566
+      },
+      "anchor": {
+        "x": 999.5,
+        "y": 666
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "e5ede3f1e6576b7b10a5cf14f3b2e47353a3a4615d3daf51e6ca1cd5a68dc29f",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Grille murale à onze évidements verticaux. Le corps illustré est un peu moins haut que le dessin natif à largeur égale. Matières interprétées à partir des références Canvas du projet."
+      }
+    },
+    {
+      "id": "prop-cable-tray",
+      "file": "assets/prop-cable-tray.png",
+      "category": "prop",
+      "targetIds": [
+        "cable-tray"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 52,
+      "bounds": {
+        "x": 199,
+        "y": 522,
+        "w": 857,
+        "h": 335
+      },
+      "anchor": {
+        "x": 627.5,
+        "y": 857
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "1b760daba12fa6bfa9140112277662fa22baa6cbf53078481d0d8408d4f322f7",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Chemin de câbles mural à onze brides. Les faisceaux visibles distinguent ce modèle du cache de ventilation procédural. Matières interprétées à partir des références Canvas du projet."
+      }
+    },
+    {
+      "id": "prop-barrier",
+      "file": "assets/prop-barrier.png",
+      "category": "prop",
+      "targetIds": [
+        "barrier"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 68,
+      "bounds": {
+        "x": 184,
+        "y": 59,
+        "w": 1311,
+        "h": 776
+      },
+      "anchor": {
+        "x": 839.5,
+        "y": 835
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "77a9147c6ef135c47d9a007e82307755d346397082cb387a65bdc01e760725c8",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Barrière de balisage à six bandes obliques, sur deux pieds métalliques sans socle. Le panneau est un peu plus étroit que le tracé de départ. Matières interprétées à partir des références Canvas du projet."
+      }
+    },
+    {
+      "id": "prop-bolt-panel",
+      "file": "assets/prop-bolt-panel.png",
+      "category": "prop",
+      "targetIds": [
+        "bolt-panel"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 49,
+      "bounds": {
+        "x": 155,
+        "y": 130,
+        "w": 1209,
+        "h": 763
+      },
+      "anchor": {
+        "x": 759.5,
+        "y": 893
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "cbc202cb49b70fb438861f2d9bd8baccb88693edc87c4ec32802307af457f8ab",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Plaque à quatre nervures claires de longueurs alternées. Des boulons apparents soulignent les angles du cadre vert. Matières interprétées à partir des références Canvas du projet."
+      }
+    },
+    {
+      "id": "prop-pipe-elbow",
+      "file": "assets/prop-pipe-elbow.png",
+      "category": "prop",
+      "targetIds": [
+        "pipe-elbow"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 121,
+      "bounds": {
+        "x": 176,
+        "y": 213,
+        "w": 798,
+        "h": 878
+      },
+      "anchor": {
+        "x": 575.0,
+        "y": 1091
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "5a584a9910365ee7c4e16af38634bc7ea3aed672ab519a98a62c1681d52a8656",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Coude de tuyauterie tourné vers le bas à droite. Les deux colliers du modèle sont présents, avec une bordure rivetée ajoutée. Matières interprétées à partir des références Canvas du projet."
+      }
+    },
+    {
+      "id": "prop-duct-junction",
+      "file": "assets/prop-duct-junction.png",
+      "category": "prop",
+      "targetIds": [
+        "duct-junction"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 52,
+      "bounds": {
+        "x": 82,
+        "y": 77,
+        "w": 1835,
+        "h": 627
+      },
+      "anchor": {
+        "x": 999.5,
+        "y": 704
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "bd2ba119fed5f68c0b9c4ea4e15e6e7407f7bc2562c0fbf91b1ead8836d00fe1",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Raccord de ventilation à onze montants vert sombre. Les fermoirs latéraux et les rivets sont interprétés. Matières interprétées à partir des références Canvas du projet."
+      }
+    },
+    {
+      "id": "prop-kitchen-hood",
+      "file": "assets/prop-kitchen-hood.png",
+      "category": "prop",
+      "targetIds": [
+        "kitchen-hood"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 52,
+      "bounds": {
+        "x": 134,
+        "y": 96,
+        "w": 1731,
+        "h": 595
+      },
+      "anchor": {
+        "x": 999.5,
+        "y": 691
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "4acf5d5ae9e7c54fe2161977fa97b357a986fe9724c9aeabc8517b9d5a41f04c",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Hotte à onze lamelles, filtre métallique et deux attaches couleur laiton. La largeur reste celle du modèle, la hauteur visible est réduite. Matières interprétées à partir des références Canvas du projet."
+      }
+    },
+    {
+      "id": "prop-chain-hoist",
+      "file": "assets/prop-chain-hoist.png",
+      "category": "prop",
+      "targetIds": [
+        "chain-hoist"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 184,
+      "bounds": {
+        "x": 151,
+        "y": 167,
+        "w": 421,
+        "h": 1926
+      },
+      "anchor": {
+        "x": 361.5,
+        "y": 2093
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "b4f1e6226a35eb4ae307c45dad7d14822b150a6818ff6800c50ea4bf3496818c",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Palan suspendu à une seule chaîne terminée par un demi-anneau à droite. Le boîtier est plus étroit et le nombre de maillons diffère du modèle. Matières interprétées à partir des références Canvas du projet."
+      }
+    },
+    {
+      "id": "prop-window",
+      "file": "assets/prop-window.png",
+      "category": "prop",
+      "targetIds": [
+        "window"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 122,
+      "bounds": {
+        "x": 164,
+        "y": 129,
+        "w": 1320,
+        "h": 696
+      },
+      "anchor": {
+        "x": 824.0,
+        "y": 825
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "29babd589a15a2d27517ced5270dc634bab671ba07ff799a79a0619fe53c8b96",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Fenêtre à trois vitres bleu sombre avec reflet oblique. Les montants et les renforts aux angles sont plus visibles que dans le tracé du jeu. Matières interprétées à partir des références Canvas du projet."
+      }
+    },
+    {
+      "id": "prop-shower",
+      "file": "assets/prop-shower.png",
+      "category": "prop",
+      "targetIds": [
+        "shower"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 170,
+      "bounds": {
+        "x": 114,
+        "y": 159,
+        "w": 801,
+        "h": 1249
+      },
+      "anchor": {
+        "x": 514.5,
+        "y": 1408
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "c70c13a88630ccdd01fb746319c876ea9b41f82b0e917bbea216340b92a0b374",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Cabine de douche du sas. Le panneau dépoli est plus clair que dans le modèle. Sa poignée et les gouttes sur la vitre sont ajoutées. Matières interprétées à partir des références Canvas du projet."
+      }
+    },
+    {
+      "id": "prop-tractor",
+      "file": "assets/prop-tractor.png",
+      "category": "prop",
+      "targetIds": [
+        "tractor"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 158,
+      "bounds": {
+        "x": 42,
+        "y": 18,
+        "w": 1832,
+        "h": 785
+      },
+      "anchor": {
+        "x": 958.0,
+        "y": 803
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "1c7954f2b3fc298ee637735d7f94e7ca5e2f593235fd5ad08cf4f7b8e882fc0c",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Tracteur de service à cabine orange et châssis allongé. Détails et couleurs interprétés dans le gabarit décoratif du projet."
+      }
+    },
+    {
+      "id": "prop-shuttle",
+      "file": "assets/prop-shuttle.png",
+      "category": "prop",
+      "targetIds": [
+        "shuttle"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 189,
+      "bounds": {
+        "x": 70,
+        "y": 80,
+        "w": 1810,
+        "h": 645
+      },
+      "anchor": {
+        "x": 975.0,
+        "y": 725
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "2b399b22b711515fa4e99ea57773d4f976d9c6a72e4933c80d0f9dc524c0625f",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Navette de recherche posée sur son train, hublots sombres et carénage clair. Détails et couleurs interprétés dans le gabarit décoratif du projet."
+      }
+    },
+    {
+      "id": "prop-rock",
+      "file": "assets/prop-rock.png",
+      "category": "prop",
+      "targetIds": [
+        "rock"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 76,
+      "bounds": {
+        "x": 80,
+        "y": 111,
+        "w": 1743,
+        "h": 611
+      },
+      "anchor": {
+        "x": 951.5,
+        "y": 722
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "2493b4f9e14fdd9f2bb9baa33c6854a3a59fa570ab0ea8e97b21527b1dca433a",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Bloc de basalte à strate claire. Détails et couleurs interprétés dans le gabarit décoratif du projet."
+      }
+    },
+    {
+      "id": "prop-rock-fragment",
+      "file": "assets/prop-rock-fragment.png",
+      "category": "prop",
+      "targetIds": [
+        "rock-fragment"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 32,
+      "bounds": {
+        "x": 100,
+        "y": 112,
+        "w": 1533,
+        "h": 699
+      },
+      "anchor": {
+        "x": 866.5,
+        "y": 811
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "243f3d637d2ac4c8686cb67822a55019808f25827654ca2292d62697fec45858",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Éclat de roche sombre à face de fracture claire. Détails et couleurs interprétés dans le gabarit décoratif du projet."
+      }
+    },
+    {
+      "id": "prop-survey-stake",
+      "file": "assets/prop-survey-stake.png",
+      "category": "prop",
+      "targetIds": [
+        "survey-stake"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 128,
+      "bounds": {
+        "x": 314,
+        "y": 65,
+        "w": 626,
+        "h": 1139
+      },
+      "anchor": {
+        "x": 627.0,
+        "y": 1204
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "fb64e28fb003dc5f82ce19267a7c96b6034bf9d3d0080cbc24301b6ba6317e76",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Jalon de prospection orange sur un unique pied. Détails et couleurs interprétés dans le gabarit décoratif du projet."
+      }
+    },
+    {
+      "id": "prop-screen",
+      "file": "assets/prop-screen.png",
+      "category": "prop",
+      "targetIds": [
+        "screen"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 104,
+      "bounds": {
+        "x": 48,
+        "y": 147,
+        "w": 1539,
+        "h": 668
+      },
+      "anchor": {
+        "x": 817.5,
+        "y": 815
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "4f285d32a83bdfd18a5e652dfbd2d1aac729db4f61933bba83b883e0f0e713e8",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Écran de contrôle à tracé lumineux. Détails et couleurs interprétés dans le gabarit décoratif du projet."
+      }
+    },
+    {
+      "id": "prop-map",
+      "file": "assets/prop-map.png",
+      "category": "prop",
+      "targetIds": [
+        "map"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 104,
+      "bounds": {
+        "x": 78,
+        "y": 97,
+        "w": 1477,
+        "h": 767
+      },
+      "anchor": {
+        "x": 816.5,
+        "y": 864
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "969bcb4939ffb428a9b8c9b1a08a60605004e21c10d8fac4bf37a2cdf3e605ce",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Carte murale encadrée à courbes de niveau. Détails et couleurs interprétés dans le gabarit décoratif du projet."
+      }
+    },
+    {
+      "id": "prop-radio-mast",
+      "file": "assets/prop-radio-mast.png",
+      "category": "prop",
+      "targetIds": [
+        "radio-mast"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 266,
+      "bounds": {
+        "x": 130,
+        "y": 35,
+        "w": 605,
+        "h": 1746
+      },
+      "anchor": {
+        "x": 432.5,
+        "y": 1781
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "5b76c22283b5a88736edfe78e0f67b16a283b9a45ba83ad13a6bf49abcb167a0",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Mât de communication sur des pieds évasés. Détails et couleurs interprétés dans le gabarit décoratif du projet."
+      }
+    },
+    {
+      "id": "prop-hab-door",
+      "file": "assets/prop-hab-door.png",
+      "category": "prop",
+      "targetIds": [
+        "hab-door"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 158,
+      "bounds": {
+        "x": 100,
+        "y": 76,
+        "w": 759,
+        "h": 1486
+      },
+      "anchor": {
+        "x": 479.5,
+        "y": 1562
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "2bfe182506c001af398a1a9b48b1f06a11a613b6dc39cc7683bd1199ea93b0a4",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Porte de logement fermée au seuil renforcé. Détails et couleurs interprétés dans le gabarit décoratif du projet."
+      }
+    },
+    {
+      "id": "prop-door-plaque",
+      "file": "assets/prop-door-plaque.png",
+      "category": "prop",
+      "targetIds": [
+        "door-plaque"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 49,
+      "bounds": {
+        "x": 64,
+        "y": 168,
+        "w": 1391,
+        "h": 684
+      },
+      "anchor": {
+        "x": 759.5,
+        "y": 852
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "7078c7d2dae46d217423d63f62704c53291a0993625ccc205c6630a08aad1602",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Plaque de logement bordée de métal. Détails et couleurs interprétés dans le gabarit décoratif du projet."
+      }
+    },
+    {
+      "id": "prop-drawing",
+      "file": "assets/prop-drawing.png",
+      "category": "prop",
+      "targetIds": [
+        "drawing"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 57,
+      "bounds": {
+        "x": 61,
+        "y": 45,
+        "w": 1229,
+        "h": 1059
+      },
+      "anchor": {
+        "x": 675.5,
+        "y": 1104
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "67dddf4823a16df1789863b595bc429df86dd344729c3514ae345b492d72a0d3",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Maison et soleil dessinés sur une feuille fixée au mur. Détails et couleurs interprétés dans le gabarit décoratif du projet."
+      }
+    },
+    {
+      "id": "prop-toy",
+      "file": "assets/prop-toy.png",
+      "category": "prop",
+      "targetIds": [
+        "toy"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 56,
+      "bounds": {
+        "x": 73,
+        "y": 61,
+        "w": 909,
+        "h": 1376
+      },
+      "anchor": {
+        "x": 527.5,
+        "y": 1437
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "549e425f8a566667972bd9f53e6c885a0f25ef1d81c2b48b252d8dcb7dc34b43",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Ourson en tissu vêtu de bleu. Détails et couleurs interprétés dans le gabarit décoratif du projet."
+      }
+    },
+    {
+      "id": "prop-photo",
+      "file": "assets/prop-photo.png",
+      "category": "prop",
+      "targetIds": [
+        "photo"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 49,
+      "bounds": {
+        "x": 95,
+        "y": 73,
+        "w": 1323,
+        "h": 885
+      },
+      "anchor": {
+        "x": 756.5,
+        "y": 958
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "59f1edb3b00969310febb5b8d2ac066ceb7359bb869edc24817b1ddb3ed3f26b",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Portrait de famille aux teintes sépia dans un cadre clair. Détails et couleurs interprétés dans le gabarit décoratif du projet."
+      }
+    },
+    {
+      "id": "prop-tray",
+      "file": "assets/prop-tray.png",
+      "category": "prop",
+      "targetIds": [
+        "tray"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 11,
+      "bounds": {
+        "x": 60,
+        "y": 274,
+        "w": 2052,
+        "h": 177
+      },
+      "anchor": {
+        "x": 1086.0,
+        "y": 451
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "78cb3aef44138ee750956a34b665d8a7756e78941379da0676221f0e3324219f",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Plateau métallique bas vu de profil. Détails et couleurs interprétés dans le gabarit décoratif du projet."
+      }
+    },
+    {
+      "id": "prop-tools",
+      "file": "assets/prop-tools.png",
+      "category": "prop",
+      "targetIds": [
+        "tools"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 40,
+      "bounds": {
+        "x": 60,
+        "y": 111,
+        "w": 1514,
+        "h": 740
+      },
+      "anchor": {
+        "x": 817.0,
+        "y": 851
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "18d61498b5f031b96d4253646e2480f55c8ecb36b8d603ef1ce791bbfccfa2cd",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Caisse à outils à fermoirs clairs et poignée. Détails et couleurs interprétés dans le gabarit décoratif du projet."
+      }
+    },
+    {
+      "id": "prop-pallet",
+      "file": "assets/prop-pallet.png",
+      "category": "prop",
+      "targetIds": [
+        "pallet"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 73,
+      "bounds": {
+        "x": 96,
+        "y": 119,
+        "w": 1318,
+        "h": 837
+      },
+      "anchor": {
+        "x": 755.0,
+        "y": 956
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "2b2e3ff2720f204e4b48603ede138118efbf6df20495cd7578b6b5662bd3cd2a",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Chargement sanglé sur une palette de bois. Détails et couleurs interprétés dans le gabarit décoratif du projet."
+      }
+    },
+    {
+      "id": "prop-transformer",
+      "file": "assets/prop-transformer.png",
+      "category": "prop",
+      "targetIds": [
+        "transformer"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 184,
+      "bounds": {
+        "x": 59,
+        "y": 32,
+        "w": 937,
+        "h": 1432
+      },
+      "anchor": {
+        "x": 527.5,
+        "y": 1464
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "70a4c17cbda9e889acffc8c52bb31ce9ec0bee6f1cf9074250fa5f0a06e02fca",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Transformateur à ailettes et isolateurs de céramique. Détails et couleurs interprétés dans le gabarit décoratif du projet."
+      }
+    },
+    {
+      "id": "prop-coil",
+      "file": "assets/prop-coil.png",
+      "category": "prop",
+      "targetIds": [
+        "coil"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 184,
+      "bounds": {
+        "x": 56,
+        "y": 57,
+        "w": 860,
+        "h": 1507
+      },
+      "anchor": {
+        "x": 486.0,
+        "y": 1564
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "955809aba6a23e98b12f3c9f3ea2bd916940bfd6afe08298ef45e0a5442499cb",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Enroulement de cuivre sur un bâti industriel. Détails et couleurs interprétés dans le gabarit décoratif du projet."
+      }
+    },
+    {
+      "id": "prop-tower",
+      "file": "assets/prop-tower.png",
+      "category": "prop",
+      "targetIds": [
+        "tower"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 184,
+      "bounds": {
+        "x": 100,
+        "y": 42,
+        "w": 686,
+        "h": 1537
+      },
+      "anchor": {
+        "x": 443.0,
+        "y": 1579
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "456313539a01dd98e8169be3f94fb8dd89543e3d0eff45fc1e2c18d12d8c2b7d",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Tour de traitement bordée de passerelles. Détails et couleurs interprétés dans le gabarit décoratif du projet."
+      }
+    },
+    {
+      "id": "prop-cocoon",
+      "file": "assets/prop-cocoon.png",
+      "category": "prop",
+      "targetIds": [
+        "cocoon"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 164,
+      "bounds": {
+        "x": 94,
+        "y": 9,
+        "w": 668,
+        "h": 1799
+      },
+      "anchor": {
+        "x": 428.0,
+        "y": 1808
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "ec3c41cca48e5e448bb23218b2c6c82083a9b733f1d2ce5dc22f23a64191670e",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Cocon de résine vide à nervures sombres. Détails et couleurs interprétés dans le gabarit décoratif du projet."
+      }
+    },
+    {
+      "id": "prop-trace-mark",
+      "file": "assets/prop-trace-mark.png",
+      "category": "prop",
+      "targetIds": [
+        "trace-mark"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 49,
+      "bounds": {
+        "x": 92,
+        "y": 155,
+        "w": 1335,
+        "h": 726
+      },
+      "anchor": {
+        "x": 759.5,
+        "y": 881
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "52e33a19b08a3cfd32d489bf47c7310be424e133033defa576935b8c1665bc30",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Repère orange portant un pictogramme de montagne. Détails et couleurs interprétés dans le gabarit décoratif du projet."
+      }
+    },
+    {
+      "id": "prop-blanket",
+      "file": "assets/prop-blanket.png",
+      "category": "prop",
+      "targetIds": [
+        "blanket"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 27,
+      "bounds": {
+        "x": 83,
+        "y": 198,
+        "w": 1970,
+        "h": 396
+      },
+      "anchor": {
+        "x": 1068.0,
+        "y": 594
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "ce7e295c16b1fc3fbe53ef3c72447c3ca044a9e359d4d2b1ad0390a68b4f438b",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Couverture verte pliée, à carreaux clairs. Détails et couleurs interprétés dans le gabarit décoratif du projet."
+      }
+    },
+    {
+      "id": "prop-ration",
+      "file": "assets/prop-ration.png",
+      "category": "prop",
+      "targetIds": [
+        "ration"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 40,
+      "bounds": {
+        "x": 73,
+        "y": 122,
+        "w": 1488,
+        "h": 725
+      },
+      "anchor": {
+        "x": 817.0,
+        "y": 847
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "d6bd1360eaceddf7c967a6948cd8ca0fd82373dec38e8fe5e258aa1e43a036cb",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Ration individuelle emballée. Détails et couleurs interprétés dans le gabarit décoratif du projet."
+      }
+    },
+    {
+      "id": "prop-seat",
+      "file": "assets/prop-seat.png",
+      "category": "prop",
+      "targetIds": [
+        "seat"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 69,
+      "bounds": {
+        "x": 67,
+        "y": 97,
+        "w": 1546,
+        "h": 765
+      },
+      "anchor": {
+        "x": 840.0,
+        "y": 862
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "aaa23107943fdeaf88f55b5fcea114619e5bf271176e214f6fc502abb2198a6e",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Banquette capitonnée sur bâti de métal sombre. Détails et couleurs interprétés dans le gabarit décoratif du projet."
+      }
+    },
+    {
+      "id": "prop-planter",
+      "file": "assets/prop-planter.png",
+      "category": "prop",
+      "targetIds": [
+        "planter"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 103.30515485383202,
+      "bounds": {
+        "x": 69,
+        "y": 127,
+        "w": 1721,
+        "h": 609
+      },
+      "anchor": {
+        "x": 929.5,
+        "y": 736
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "4e0e24cf222528586fe17bc4dd0818a7fd84117712fc8eea6841f42c47dddd81",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Bac de culture sur pieds avec végétation. Détails et couleurs interprétés dans le gabarit décoratif du projet."
+      }
+    },
+    {
+      "id": "prop-sign",
+      "file": "assets/prop-sign.png",
+      "category": "prop",
+      "targetIds": [
+        "sign"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 40,
+      "bounds": {
+        "x": 92,
+        "y": 186,
+        "w": 1988,
+        "h": 351
+      },
+      "anchor": {
+        "x": 1086.0,
+        "y": 537
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "a5d0152c4ba128376138cf1db88e5c1b0a9329a355f9312443363b90cc8fd27c",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Panneau bleu-vert à bordure rivetée. Détails et couleurs interprétés dans le gabarit décoratif du projet."
+      }
+    },
+    {
+      "id": "prop-panel",
+      "file": "assets/prop-panel.png",
+      "category": "prop",
+      "targetIds": [
+        "panel"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 78,
+      "bounds": {
+        "x": 81,
+        "y": 73,
+        "w": 1183,
+        "h": 1020
+      },
+      "anchor": {
+        "x": 672.5,
+        "y": 1093
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "e078b32e6d196bdbcaf9c22d430f03573cb5264ab46759ab2e686e39d2bc4b14",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Poste à écran cathodique et pupitre intégré. Détails et couleurs interprétés dans le gabarit décoratif du projet."
+      }
+    },
+    {
+      "id": "anne-walk1-right",
+      "file": "assets/anne-walk1-right.png",
+      "category": "person",
+      "targetIds": [
+        "anne"
+      ],
+      "pose": "walk1",
+      "facing": 1,
+      "height": 96.1466,
+      "bounds": {
+        "x": 36,
+        "y": 13,
+        "w": 942,
+        "h": 1500
+      },
+      "anchor": {
+        "x": 467.7,
+        "y": 1513
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "4323a7f811df4c9de39394fa89232780bde9d108eaa750d5c8f89d93a357e658",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Entrée du pas, jambes écartées. Veste et cheveux repris du dessin debout. Adaptation de la silhouette du projet. La continuité anatomique et les détails asymétriques restent à comparer."
+      }
+    },
+    {
+      "id": "anne-walk2-right",
+      "file": "assets/anne-walk2-right.png",
+      "category": "person",
+      "targetIds": [
+        "anne"
+      ],
+      "pose": "walk2",
+      "facing": 1,
+      "height": 98.41,
+      "bounds": {
+        "x": 193,
+        "y": 14,
+        "w": 508,
+        "h": 1496
+      },
+      "anchor": {
+        "x": 492.1,
+        "y": 1510
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "a78fee1cc692f0fe4f4c1ce8e002e387ab3567ee6088a861b1454d2216f7cbd7",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Premier passage de la jambe libre. Veste et cheveux repris du dessin debout. Adaptation de la silhouette du projet. La continuité anatomique et les détails asymétriques restent à comparer."
+      }
+    },
+    {
+      "id": "anne-walk3-right",
+      "file": "assets/anne-walk3-right.png",
+      "category": "person",
+      "targetIds": [
+        "anne"
+      ],
+      "pose": "walk3",
+      "facing": 1,
+      "height": 96.1466,
+      "bounds": {
+        "x": 54,
+        "y": 16,
+        "w": 897,
+        "h": 1495
+      },
+      "anchor": {
+        "x": 497.0,
+        "y": 1511
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "24e08e1f00ac6b903e2458692195bd2259e5e183b901c4ffccf209eec9f875b5",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Seconde foulée. Veste et cheveux repris du dessin debout. Adaptation de la silhouette du projet. La continuité anatomique et les détails asymétriques restent à comparer."
+      }
+    },
+    {
+      "id": "anne-walk4-right",
+      "file": "assets/anne-walk4-right.png",
+      "category": "person",
+      "targetIds": [
+        "anne"
+      ],
+      "pose": "walk4",
+      "facing": 1,
+      "height": 98.41,
+      "bounds": {
+        "x": 301,
+        "y": 18,
+        "w": 421,
+        "h": 1496
+      },
+      "anchor": {
+        "x": 509.8,
+        "y": 1514
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "4c94e2d305ac0bd510240b11160dc5a54555609f17a3e53bf7b185cf92af054a",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Seconde flexion de la jambe libre. Veste et cheveux repris du dessin debout. Adaptation de la silhouette du projet. La continuité anatomique et les détails asymétriques restent à comparer."
+      }
+    },
+    {
+      "id": "anne-crouch-right",
+      "file": "assets/anne-crouch-right.png",
+      "category": "person",
+      "targetIds": [
+        "anne"
+      ],
+      "pose": "crouch",
+      "facing": 1,
+      "height": 65.9347,
+      "bounds": {
+        "x": 105,
+        "y": 104,
+        "w": 760,
+        "h": 1317
+      },
+      "anchor": {
+        "x": 485.0,
+        "y": 1421
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "d28c680c31eff84678442158a25b73338b707b044bee86af4ab91e6049c56614",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Anne immobile en appui bas, mains libres. Veste et cheveux repris du dessin debout. Adaptation de la silhouette du projet. La continuité anatomique et les détails asymétriques restent à comparer."
+      }
+    },
+    {
+      "id": "newt-walk1-right",
+      "file": "assets/newt-walk1-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "walk1",
+      "facing": 1,
+      "height": 74.5353,
+      "bounds": {
+        "x": 63,
+        "y": 27,
+        "w": 892,
+        "h": 1487
+      },
+      "anchor": {
+        "x": 472.5,
+        "y": 1514
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "f7c8870bf11b3585c4adb1f3269ee86f1e7369a18a179953ea95b6b5ae7e7c90",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Entrée du pas, jambes écartées. La tenue de début de colonie exclut la phase tardive. Adaptation de la silhouette du projet. La continuité anatomique et les détails asymétriques restent à comparer."
+      }
+    },
+    {
+      "id": "newt-walk2-right",
+      "file": "assets/newt-walk2-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "walk2",
+      "facing": 1,
+      "height": 76.29,
+      "bounds": {
+        "x": 217,
+        "y": 18,
+        "w": 504,
+        "h": 1499
+      },
+      "anchor": {
+        "x": 520.8,
+        "y": 1517
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "1ecc82bc4d9011cf055f7823b4339547c935fe2a331a86be9f0f02879c1dd98d",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Premier passage de la jambe libre. La tenue de début de colonie exclut la phase tardive. Adaptation de la silhouette du projet. La continuité anatomique et les détails asymétriques restent à comparer."
+      }
+    },
+    {
+      "id": "newt-walk3-right",
+      "file": "assets/newt-walk3-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "walk3",
+      "facing": 1,
+      "height": 74.5353,
+      "bounds": {
+        "x": 24,
+        "y": 16,
+        "w": 967,
+        "h": 1501
+      },
+      "anchor": {
+        "x": 488.5,
+        "y": 1517
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "89cbffbcc1051c9053e8b6bea48016694d5229cb051028fc1132d4009b07b0c8",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Seconde foulée. La tenue de début de colonie exclut la phase tardive. Adaptation de la silhouette du projet. La continuité anatomique et les détails asymétriques restent à comparer."
+      }
+    },
+    {
+      "id": "newt-walk4-right",
+      "file": "assets/newt-walk4-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "walk4",
+      "facing": 1,
+      "height": 76.29,
+      "bounds": {
+        "x": 284,
+        "y": 23,
+        "w": 430,
+        "h": 1485
+      },
+      "anchor": {
+        "x": 481.0,
+        "y": 1508
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "e69d4618aac5f573ede92b30d6be8c44431a8dc2b89d11bfdc6b69dff3ef8664",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Seconde flexion de la jambe libre. La tenue de début de colonie exclut la phase tardive. Adaptation de la silhouette du projet. La continuité anatomique et les détails asymétriques restent à comparer."
+      }
+    },
+    {
+      "id": "brackett-walk1-right",
+      "file": "assets/brackett-walk1-right.png",
+      "category": "person",
+      "targetIds": [
+        "brackett"
+      ],
+      "pose": "walk1",
+      "facing": 1,
+      "height": 102.3212,
+      "bounds": {
+        "x": 51,
+        "y": 36,
+        "w": 920,
+        "h": 1473
+      },
+      "anchor": {
+        "x": 496.6,
+        "y": 1509
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "44f10c2726c91ab3868ed74eecc8de9e552d4617c8d644fbc83777242e7437f9",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Entrée du pas, jambes écartées. Utilisation dans les escaliers pendant le transfert. Adaptation de la silhouette du projet. La continuité anatomique et les détails asymétriques restent à comparer."
+      }
+    },
+    {
+      "id": "brackett-walk2-right",
+      "file": "assets/brackett-walk2-right.png",
+      "category": "person",
+      "targetIds": [
+        "brackett"
+      ],
+      "pose": "walk2",
+      "facing": 1,
+      "height": 104.73,
+      "bounds": {
+        "x": 187,
+        "y": 35,
+        "w": 553,
+        "h": 1459
+      },
+      "anchor": {
+        "x": 519.8,
+        "y": 1494
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "97aed62dbb7738e623c20cd7d744f44395aef80dd81db83cc4d13ef49cfc0263",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Premier passage de la jambe libre. Utilisation dans les escaliers pendant le transfert. Adaptation de la silhouette du projet. La continuité anatomique et les détails asymétriques restent à comparer."
+      }
+    },
+    {
+      "id": "brackett-walk3-right",
+      "file": "assets/brackett-walk3-right.png",
+      "category": "person",
+      "targetIds": [
+        "brackett"
+      ],
+      "pose": "walk3",
+      "facing": 1,
+      "height": 102.3212,
+      "bounds": {
+        "x": 52,
+        "y": 37,
+        "w": 920,
+        "h": 1471
+      },
+      "anchor": {
+        "x": 484.8,
+        "y": 1508
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "1692b939bf07bec0547957dffa5647a94c1ddc597d77947dc95491079c25ea7e",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Seconde foulée. Utilisation dans les escaliers pendant le transfert. Adaptation de la silhouette du projet. La continuité anatomique et les détails asymétriques restent à comparer."
+      }
+    },
+    {
+      "id": "brackett-walk4-right",
+      "file": "assets/brackett-walk4-right.png",
+      "category": "person",
+      "targetIds": [
+        "brackett"
+      ],
+      "pose": "walk4",
+      "facing": 1,
+      "height": 104.73,
+      "bounds": {
+        "x": 331,
+        "y": 32,
+        "w": 395,
+        "h": 1469
+      },
+      "anchor": {
+        "x": 505.2,
+        "y": 1501
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "2ef9a4baae0f93f7d986c94831dd6578339de5b7b9249c36176b8be71a18cf3d",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Seconde flexion de la jambe libre. Utilisation dans les escaliers pendant le transfert. Adaptation de la silhouette du projet. La continuité anatomique et les détails asymétriques restent à comparer."
+      }
+    },
+    {
+      "id": "paris-walk1-right",
+      "file": "assets/paris-walk1-right.png",
+      "category": "person",
+      "targetIds": [
+        "paris"
+      ],
+      "pose": "walk1",
+      "facing": 1,
+      "height": 98.4621,
+      "bounds": {
+        "x": 58,
+        "y": 18,
+        "w": 893,
+        "h": 1475
+      },
+      "anchor": {
+        "x": 490.9,
+        "y": 1493
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "7a5949374c4f227f05e6fa1a1849ec4fcf1623025d8e53f73c6cae9c055b0013",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Entrée du pas, jambes écartées. Utilisation dans les escaliers pendant le transfert. Adaptation de la silhouette du projet. La continuité anatomique et les détails asymétriques restent à comparer."
+      }
+    },
+    {
+      "id": "paris-walk2-right",
+      "file": "assets/paris-walk2-right.png",
+      "category": "person",
+      "targetIds": [
+        "paris"
+      ],
+      "pose": "walk2",
+      "facing": 1,
+      "height": 100.78,
+      "bounds": {
+        "x": 207,
+        "y": 17,
+        "w": 517,
+        "h": 1473
+      },
+      "anchor": {
+        "x": 483.5,
+        "y": 1490
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "be9aaddc56b9d5bd75f2ee6783edf8fa0b6e1eff43c8dcb1fc47342c2d68516c",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Premier passage de la jambe libre. Utilisation dans les escaliers pendant le transfert. Adaptation de la silhouette du projet. La continuité anatomique et les détails asymétriques restent à comparer."
+      }
+    },
+    {
+      "id": "paris-walk3-right",
+      "file": "assets/paris-walk3-right.png",
+      "category": "person",
+      "targetIds": [
+        "paris"
+      ],
+      "pose": "walk3",
+      "facing": 1,
+      "height": 98.4621,
+      "bounds": {
+        "x": 71,
+        "y": 16,
+        "w": 883,
+        "h": 1487
+      },
+      "anchor": {
+        "x": 482.3,
+        "y": 1503
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "912018072451400229edf53460bb70bbae67024e4a49cf32c7fd01840c1f347f",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Seconde foulée. Utilisation dans les escaliers pendant le transfert. Adaptation de la silhouette du projet. La continuité anatomique et les détails asymétriques restent à comparer."
+      }
+    },
+    {
+      "id": "paris-walk4-right",
+      "file": "assets/paris-walk4-right.png",
+      "category": "person",
+      "targetIds": [
+        "paris"
+      ],
+      "pose": "walk4",
+      "facing": 1,
+      "height": 100.78,
+      "bounds": {
+        "x": 311,
+        "y": 11,
+        "w": 390,
+        "h": 1501
+      },
+      "anchor": {
+        "x": 476.5,
+        "y": 1512
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "c29d8c791d89219c81c53f62c0a2ab3098acfc89da86616ecc59f2ba92656a2e",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Seconde flexion de la jambe libre. Utilisation dans les escaliers pendant le transfert. Adaptation de la silhouette du projet. La continuité anatomique et les détails asymétriques restent à comparer."
+      }
+    },
+    {
+      "id": "newt-late-idle-right",
+      "file": "assets/newt-late-idle-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "idle",
+      "facing": 1,
+      "height": 76.29,
+      "bounds": {
+        "x": 323,
+        "y": 21,
+        "w": 350,
+        "h": 1510
+      },
+      "anchor": {
+        "x": 498.0,
+        "y": 1531
+      },
+      "weapon": "none",
+      "state": "late",
+      "sha256": "98f460744eddfbde69dcced86a6d878ebd3722950ad9700cbde99d981b071ebe",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue de la chute. La bretelle flottante est une interprétation du tracé natif. Debout à l’arrêt. La continuité du visage, des appuis et du tissu reste à comparer."
+      }
+    },
+    {
+      "id": "newt-late-walk1-right",
+      "file": "assets/newt-late-walk1-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "walk1",
+      "facing": 1,
+      "height": 74.5353,
+      "bounds": {
+        "x": 62,
+        "y": 28,
+        "w": 895,
+        "h": 1485
+      },
+      "anchor": {
+        "x": 473.3,
+        "y": 1513
+      },
+      "weapon": "none",
+      "state": "late",
+      "sha256": "653b361026bafaeab47b04567178fd156309e77674f3c340b1802111c7bc0049",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue de la chute. La bretelle flottante est une interprétation du tracé natif. Marche, appui 1 sur 4. La continuité du visage, des appuis et du tissu reste à comparer."
+      }
+    },
+    {
+      "id": "newt-late-walk2-right",
+      "file": "assets/newt-late-walk2-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "walk2",
+      "facing": 1,
+      "height": 76.29,
+      "bounds": {
+        "x": 216,
+        "y": 21,
+        "w": 506,
+        "h": 1497
+      },
+      "anchor": {
+        "x": 521.1,
+        "y": 1518
+      },
+      "weapon": "none",
+      "state": "late",
+      "sha256": "15a4a7801997a1304c8540724f0f5eadb44092a66df20c2103122819e047d1da",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue de la chute. La bretelle flottante est une interprétation du tracé natif. Marche, appui 2 sur 4. La continuité du visage, des appuis et du tissu reste à comparer."
+      }
+    },
+    {
+      "id": "newt-late-walk3-right",
+      "file": "assets/newt-late-walk3-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "walk3",
+      "facing": 1,
+      "height": 74.5353,
+      "bounds": {
+        "x": 23,
+        "y": 17,
+        "w": 969,
+        "h": 1500
+      },
+      "anchor": {
+        "x": 489.4,
+        "y": 1517
+      },
+      "weapon": "none",
+      "state": "late",
+      "sha256": "dfe628281e99c3844afdb28bb30705ba2727e913d66f404c3a7017538cfe1ff8",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue de la chute. La bretelle flottante est une interprétation du tracé natif. Marche, appui 3 sur 4. La continuité du visage, des appuis et du tissu reste à comparer."
+      }
+    },
+    {
+      "id": "newt-late-walk4-right",
+      "file": "assets/newt-late-walk4-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "walk4",
+      "facing": 1,
+      "height": 76.29,
+      "bounds": {
+        "x": 274,
+        "y": 26,
+        "w": 441,
+        "h": 1482
+      },
+      "anchor": {
+        "x": 483.0,
+        "y": 1508
+      },
+      "weapon": "none",
+      "state": "late",
+      "sha256": "85436c7b4c4a5dfa21006a686a5cd48c9e822e5104000ec242ab82b71d22b100",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue de la chute. La bretelle flottante est une interprétation du tracé natif. Marche, appui 4 sur 4. La continuité du visage, des appuis et du tissu reste à comparer."
+      }
+    },
+    {
+      "id": "newt-late-crouch-right",
+      "file": "assets/newt-late-crouch-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "crouch",
+      "facing": 1,
+      "height": 62.9943,
+      "bounds": {
+        "x": 153,
+        "y": 68,
+        "w": 726,
+        "h": 1447
+      },
+      "anchor": {
+        "x": 516.0,
+        "y": 1515
+      },
+      "weapon": "none",
+      "state": "late",
+      "sha256": "2a0cce05f015052f55aaf276a0de06249d483932e51107fb304d7ec6bcd52475",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue de la chute. La bretelle flottante est une interprétation du tracé natif. Accroupie à l’arrêt. La continuité du visage, des appuis et du tissu reste à comparer."
+      }
+    },
+    {
+      "id": "newt-late-sneak1-right",
+      "file": "assets/newt-late-sneak1-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "sneak1",
+      "facing": 1,
+      "height": 62.9943,
+      "bounds": {
+        "x": 18,
+        "y": 261,
+        "w": 996,
+        "h": 1064
+      },
+      "anchor": {
+        "x": 487.1,
+        "y": 1325
+      },
+      "weapon": "none",
+      "state": "late",
+      "sha256": "2577ca8f29e8a1b6b8403c1ae6f6bb6e3b77c758436aee3f03b7b5ebc343e1c3",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue de la chute. La bretelle flottante est une interprétation du tracé natif. Premier appui en marche accroupie. La continuité du visage, des appuis et du tissu reste à comparer."
+      }
+    },
+    {
+      "id": "newt-late-sneak2-right",
+      "file": "assets/newt-late-sneak2-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "sneak2",
+      "facing": 1,
+      "height": 62.9943,
+      "bounds": {
+        "x": 11,
+        "y": 236,
+        "w": 1005,
+        "h": 1124
+      },
+      "anchor": {
+        "x": 397.6,
+        "y": 1360
+      },
+      "weapon": "none",
+      "state": "late",
+      "sha256": "4f30ef5bb8cc030006c2ec0fc9cbd5167390a17168d344e3186608c8676e83d4",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue de la chute. La bretelle flottante est une interprétation du tracé natif. Second appui en marche accroupie. La continuité du visage, des appuis et du tissu reste à comparer."
+      }
+    },
+    {
+      "id": "newt-sneak1-right",
+      "file": "assets/newt-sneak1-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "sneak1",
+      "facing": 1,
+      "height": 62.9943,
+      "bounds": {
+        "x": 12,
+        "y": 229,
+        "w": 994,
+        "h": 1124
+      },
+      "anchor": {
+        "x": 478.2,
+        "y": 1353
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "fdc5bc23a0a9044b85a24cd23b0ec4433b0dc1cf10a825700180915346c56928",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue du début de colonie. Premier appui en marche accroupie. La continuité du visage, des appuis et du tissu reste à comparer."
+      }
+    },
+    {
+      "id": "newt-sneak2-right",
+      "file": "assets/newt-sneak2-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "sneak2",
+      "facing": 1,
+      "height": 62.9943,
+      "bounds": {
+        "x": 18,
+        "y": 209,
+        "w": 1004,
+        "h": 1174
+      },
+      "anchor": {
+        "x": 362.8,
+        "y": 1383
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "620058e8c2beb2d20cf69fac81e463bcfc27666888c677659405720282a29c7d",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue du début de colonie. Second appui en marche accroupie. La continuité du visage, des appuis et du tissu reste à comparer."
+      }
+    },
+    {
+      "id": "anne-sneak1-right",
+      "file": "assets/anne-sneak1-right.png",
+      "category": "person",
+      "targetIds": [
+        "anne"
+      ],
+      "pose": "sneak1",
+      "facing": 1,
+      "height": 65.9347,
+      "bounds": {
+        "x": 49,
+        "y": 94,
+        "w": 1161,
+        "h": 1087
+      },
+      "anchor": {
+        "x": 614.0,
+        "y": 1181
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "60d35f3c926ba32b35228dbeb3f9f97046c8b446f3473894eee1ff5c6bb7afbc",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Veste de travail et pantalon d’Anne. Marche accroupie, pose 1 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche."
+      }
+    },
+    {
+      "id": "anne-sneak2-right",
+      "file": "assets/anne-sneak2-right.png",
+      "category": "person",
+      "targetIds": [
+        "anne"
+      ],
+      "pose": "sneak2",
+      "facing": 1,
+      "height": 65.9347,
+      "bounds": {
+        "x": 52,
+        "y": 50,
+        "w": 1150,
+        "h": 1180
+      },
+      "anchor": {
+        "x": 523.2,
+        "y": 1230
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "b9b657f633ba1fcf61e279ef03dcd6e4f139f9bcea282f9caff82832d228110a",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Veste de travail et pantalon d’Anne. Marche accroupie, pose 2 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche."
+      }
+    },
+    {
+      "id": "anne-sneak3-right",
+      "file": "assets/anne-sneak3-right.png",
+      "category": "person",
+      "targetIds": [
+        "anne"
+      ],
+      "pose": "sneak3",
+      "facing": 1,
+      "height": 65.9347,
+      "bounds": {
+        "x": 12,
+        "y": 111,
+        "w": 1232,
+        "h": 1058
+      },
+      "anchor": {
+        "x": 563.8,
+        "y": 1169
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "14378597e8ad1bd1cef35708eb97742ab4690691136fbfc858dde6eadb151b69",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Veste de travail et pantalon d’Anne. Marche accroupie, pose 3 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche."
+      }
+    },
+    {
+      "id": "anne-sneak4-right",
+      "file": "assets/anne-sneak4-right.png",
+      "category": "person",
+      "targetIds": [
+        "anne"
+      ],
+      "pose": "sneak4",
+      "facing": 1,
+      "height": 65.9347,
+      "bounds": {
+        "x": 93,
+        "y": 49,
+        "w": 945,
+        "h": 1162
+      },
+      "anchor": {
+        "x": 568.4,
+        "y": 1211
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "b375f29d9719c8ee8358296d64ecfe7a71b53a659238b6eac7850ec0e53a6f99",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Veste de travail et pantalon d’Anne. Marche accroupie, pose 4 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche."
+      }
+    },
+    {
+      "id": "newt-sneak3-right",
+      "file": "assets/newt-sneak3-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "sneak3",
+      "facing": 1,
+      "height": 62.9943,
+      "bounds": {
+        "x": 18,
+        "y": 130,
+        "w": 1220,
+        "h": 1003
+      },
+      "anchor": {
+        "x": 626.0,
+        "y": 1133
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "9d1950fff3118e5c04a12e9e18022f72d9e4a2012723c5780d5e3282ab808168",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue du début de colonie de Newt. Marche accroupie, pose 3 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche."
+      }
+    },
+    {
+      "id": "newt-sneak4-right",
+      "file": "assets/newt-sneak4-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "sneak4",
+      "facing": 1,
+      "height": 62.9943,
+      "bounds": {
+        "x": 148,
+        "y": 81,
+        "w": 920,
+        "h": 1118
+      },
+      "anchor": {
+        "x": 578.4,
+        "y": 1199
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "abff325884cb7fa5563686ff292713be215fdfd16dd7b35b44a5f88cd5208d8e",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue du début de colonie de Newt. Marche accroupie, pose 4 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche."
+      }
+    },
+    {
+      "id": "newt-late-sneak3-right",
+      "file": "assets/newt-late-sneak3-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "sneak3",
+      "facing": 1,
+      "height": 62.9943,
+      "bounds": {
+        "x": 7,
+        "y": 104,
+        "w": 1234,
+        "h": 1072
+      },
+      "anchor": {
+        "x": 609.0,
+        "y": 1176
+      },
+      "weapon": "none",
+      "state": "late",
+      "sha256": "58f7af0857eaec74007b2bd26ee5779165458a66e7a6c2c1420f213a84eba653",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue de la chute de Newt, bretelle flottante. Marche accroupie, pose 3 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche."
+      }
+    },
+    {
+      "id": "newt-late-sneak4-right",
+      "file": "assets/newt-late-sneak4-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "sneak4",
+      "facing": 1,
+      "height": 62.9943,
+      "bounds": {
+        "x": 137,
+        "y": 105,
+        "w": 929,
+        "h": 1072
+      },
+      "anchor": {
+        "x": 598.4,
+        "y": 1177
+      },
+      "weapon": "none",
+      "state": "late",
+      "sha256": "0552a415157bbdba659c47f6c943b8a0a6cdcf773bb42012d2b9ae7ba4bd9068",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue de la chute de Newt, bretelle flottante. Marche accroupie, pose 4 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche."
+      }
+    },
+    {
+      "id": "anne-run1-right",
+      "file": "assets/anne-run1-right.png",
+      "category": "person",
+      "targetIds": [
+        "anne"
+      ],
+      "pose": "run1",
+      "facing": 1,
+      "height": 72.8234,
+      "bounds": {
+        "x": 69,
+        "y": 13,
+        "w": 1311,
+        "h": 937
+      },
+      "anchor": {
+        "x": 779.2,
+        "y": 950
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "a77aabca09fd9e721361441fc1b4c5b87d8edb87d99bf78d009f766754de46dd",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Veste de travail et pantalon d’Anne. Course, pose 1 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Suspension au-dessus du sol."
+      },
+      "groundClearance": 16.7297
+    },
+    {
+      "id": "anne-run2-right",
+      "file": "assets/anne-run2-right.png",
+      "category": "person",
+      "targetIds": [
+        "anne"
+      ],
+      "pose": "run2",
+      "facing": 1,
+      "height": 89.5531,
+      "bounds": {
+        "x": 39,
+        "y": 46,
+        "w": 859,
+        "h": 1429
+      },
+      "anchor": {
+        "x": 427.0,
+        "y": 1475
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "4312e9ef363dea3a9bcbc53bab6750dad33a136961e8f5da950a512c20bfe5ce",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Veste de travail et pantalon d’Anne. Course, pose 2 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Contact au sol."
+      }
+    },
+    {
+      "id": "anne-run3-right",
+      "file": "assets/anne-run3-right.png",
+      "category": "person",
+      "targetIds": [
+        "anne"
+      ],
+      "pose": "run3",
+      "facing": 1,
+      "height": 79.7121,
+      "bounds": {
+        "x": 8,
+        "y": 16,
+        "w": 1014,
+        "h": 1177
+      },
+      "anchor": {
+        "x": 492.9,
+        "y": 1193
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "0c1400a5f79ced5a1a421a82802d348979818e5d9e19d5d47870d1a0f3018745",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Veste de travail et pantalon d’Anne. Course, pose 3 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Suspension au-dessus du sol."
+      },
+      "groundClearance": 11.3171
+    },
+    {
+      "id": "anne-run4-right",
+      "file": "assets/anne-run4-right.png",
+      "category": "person",
+      "targetIds": [
+        "anne"
+      ],
+      "pose": "run4",
+      "facing": 1,
+      "height": 91.5213,
+      "bounds": {
+        "x": 159,
+        "y": 22,
+        "w": 739,
+        "h": 1482
+      },
+      "anchor": {
+        "x": 482.8,
+        "y": 1504
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "090f954c0717ef7ab88d3d4cd72499549542d2f8ba2cf1f6db703a02f59e5ec8",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Veste de travail et pantalon d’Anne. Course, pose 4 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Contact au sol."
+      }
+    },
+    {
+      "id": "newt-run1-right",
+      "file": "assets/newt-run1-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "run1",
+      "facing": 1,
+      "height": 56.4546,
+      "bounds": {
+        "x": 78,
+        "y": 10,
+        "w": 1320,
+        "h": 984
+      },
+      "anchor": {
+        "x": 807.5,
+        "y": 994
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "91cf1336e5a828830ce498641036103869646d4b558e434bbbf233a1f2959a69",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue du début de colonie de Newt. Course, pose 1 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Suspension au-dessus du sol."
+      },
+      "groundClearance": 12.9693
+    },
+    {
+      "id": "newt-run2-right",
+      "file": "assets/newt-run2-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "run2",
+      "facing": 1,
+      "height": 69.4239,
+      "bounds": {
+        "x": 31,
+        "y": 47,
+        "w": 870,
+        "h": 1420
+      },
+      "anchor": {
+        "x": 467.9,
+        "y": 1467
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "f70918cb2150150af60d487e2888427bb6b637b35ba8980d563ddb180666bf14",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue du début de colonie de Newt. Course, pose 2 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Contact au sol."
+      }
+    },
+    {
+      "id": "newt-run3-right",
+      "file": "assets/newt-run3-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "run3",
+      "facing": 1,
+      "height": 61.7949,
+      "bounds": {
+        "x": 21,
+        "y": 22,
+        "w": 978,
+        "h": 1207
+      },
+      "anchor": {
+        "x": 477.0,
+        "y": 1229
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "ee3d45b40b8034b35ae2cbd35fe4ab95b62d59c4ca733494932c850364d54b8f",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue du début de colonie de Newt. Course, pose 3 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Suspension au-dessus du sol."
+      },
+      "groundClearance": 8.7734
+    },
+    {
+      "id": "newt-run4-right",
+      "file": "assets/newt-run4-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "run4",
+      "facing": 1,
+      "height": 70.9497,
+      "bounds": {
+        "x": 169,
+        "y": 33,
+        "w": 711,
+        "h": 1472
+      },
+      "anchor": {
+        "x": 461.4,
+        "y": 1505
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "c4ce6c3c820784306bac8083c797c253b6098411b28858fa5c7714dcc4ab0b29",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue du début de colonie de Newt. Course, pose 4 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Contact au sol."
+      }
+    },
+    {
+      "id": "newt-late-run1-right",
+      "file": "assets/newt-late-run1-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "run1",
+      "facing": 1,
+      "height": 56.4546,
+      "bounds": {
+        "x": 102,
+        "y": 11,
+        "w": 1279,
+        "h": 994
+      },
+      "anchor": {
+        "x": 805.8,
+        "y": 1005
+      },
+      "weapon": "none",
+      "state": "late",
+      "sha256": "0c396d1046b88973a7d31c2e338ed9c2515c5248dda44f2ff8f05ae5ef4be835",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue de la chute de Newt, bretelle flottante. Course, pose 1 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Suspension au-dessus du sol."
+      },
+      "groundClearance": 12.9693
+    },
+    {
+      "id": "newt-late-run2-right",
+      "file": "assets/newt-late-run2-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "run2",
+      "facing": 1,
+      "height": 69.4239,
+      "bounds": {
+        "x": 37,
+        "y": 50,
+        "w": 883,
+        "h": 1416
+      },
+      "anchor": {
+        "x": 461.5,
+        "y": 1466
+      },
+      "weapon": "none",
+      "state": "late",
+      "sha256": "f247ca11fa98608adca550fa53760aa5a9215965b3d01359b281dd7480811dfe",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue de la chute de Newt, bretelle flottante. Course, pose 2 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Contact au sol."
+      }
+    },
+    {
+      "id": "newt-late-run3-right",
+      "file": "assets/newt-late-run3-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "run3",
+      "facing": 1,
+      "height": 61.7949,
+      "bounds": {
+        "x": 13,
+        "y": 26,
+        "w": 1007,
+        "h": 1172
+      },
+      "anchor": {
+        "x": 475.2,
+        "y": 1198
+      },
+      "weapon": "none",
+      "state": "late",
+      "sha256": "8339625ea3e335da94a892c3b05a19613dc08ebd1ae8945e636419888689b9c5",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue de la chute de Newt, bretelle flottante. Course, pose 3 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Suspension au-dessus du sol."
+      },
+      "groundClearance": 8.7734
+    },
+    {
+      "id": "newt-late-run4-right",
+      "file": "assets/newt-late-run4-right.png",
+      "category": "person",
+      "targetIds": [
+        "newt"
+      ],
+      "pose": "run4",
+      "facing": 1,
+      "height": 70.9497,
+      "bounds": {
+        "x": 160,
+        "y": 35,
+        "w": 753,
+        "h": 1475
+      },
+      "anchor": {
+        "x": 470.5,
+        "y": 1510
+      },
+      "weapon": "none",
+      "state": "late",
+      "sha256": "12522c287a899fe476fecc84fb9951f4a12402ba5555e99cdd20d18f2df3ac55",
+      "fidelity": {
+        "status": "supplied-sprite-adaptation",
+        "note": "Tenue de la chute de Newt, bretelle flottante. Course, pose 4 sur 4. Appuis et plis à vérifier en mouvement, notamment de profil gauche. Contact au sol."
+      }
+    },
+    {
+      "id": "prop-briefing-case",
+      "file": "assets/prop-briefing-case.png",
+      "category": "prop",
+      "targetIds": [
+        "rifle-case"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 61,
+      "bounds": {
+        "x": 53,
+        "y": 160,
+        "w": 1546,
+        "h": 669
+      },
+      "anchor": {
+        "x": 826,
+        "y": 829
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "43514e32524cc380b15b1d2020b2cc38adc5b0d44cc469592dc4dc000f275071",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Coffret de transport fermé à coins sombres et poignée ocre. Le dessin reprend la palette industrielle du projet. La forme et les couleurs sont interprétées."
+      }
+    },
+    {
+      "id": "prop-briefing-shelf",
+      "file": "assets/prop-briefing-shelf.png",
+      "category": "prop",
+      "targetIds": [
+        "rifle-rack"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 123,
+      "bounds": {
+        "x": 128,
+        "y": 87,
+        "w": 1049,
+        "h": 1035
+      },
+      "anchor": {
+        "x": 652.5,
+        "y": 1122
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "28fc411ec020f74183178fd9bc6a56c4e738fb8648bef47c61705b9e364f0bc2",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Étagère vide à quatre tablettes et trois ouvertures transparentes. Le dessin reprend la palette industrielle du projet. La forme et les couleurs sont interprétées."
+      }
+    },
+    {
+      "id": "prop-storage-cabinet",
+      "file": "assets/prop-storage-cabinet.png",
+      "category": "prop",
+      "targetIds": [
+        "weapon-rack"
+      ],
+      "pose": "static",
+      "facing": 0,
+      "height": 139,
+      "bounds": {
+        "x": 80,
+        "y": 54,
+        "w": 1059,
+        "h": 1201
+      },
+      "anchor": {
+        "x": 609.5,
+        "y": 1255
+      },
+      "weapon": "none",
+      "state": "normal",
+      "sha256": "55998982e5282713be96404c7a37654e83ffb4636e2ea80acd469913b71901c8",
+      "fidelity": {
+        "status": "native-renderer-project-adaptation",
+        "note": "Casier de rangement à portes fermées. Le dessin reprend la palette industrielle du projet. La forme et les couleurs sont interprétées."
+      }
     }
   ]
 }

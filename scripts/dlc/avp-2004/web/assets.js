@@ -4,3 +4,6 @@ globalThis.AVP_ASSETS = {"altar": "<svg xmlns=\"http://www.w3.org/2000/svg\" wid
 
 // Filled by build-dlc-avp-2004.mjs; editable sources retain every SVG fallback.
 globalThis.AVP_RASTER_ASSETS = /* AVP_RASTER_PAYLOAD */ {};
+
+// Reference studies stay in the notebook; they are never registered as stage rasters.
+globalThis.AVP_REFERENCE_ILLUSTRATIONS = /* AVP_REFERENCE_PAYLOAD */ {};

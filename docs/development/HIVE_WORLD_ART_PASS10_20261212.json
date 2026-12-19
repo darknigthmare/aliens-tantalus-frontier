@@ -1,0 +1,533 @@
+{
+  "scope": "PASS10 • TR-0, chapitre local La Ruche-monde",
+  "date": "2026-12-12",
+  "baseCommit": "695292b0b45f84976a671886de3a30040c90da38",
+  "sources": {
+    "bible": "docs/narrative/CAMPAGNE_PRINCIPALE.md §§14.6, 30.3, 56.31 à 56.33",
+    "consumer": "src/app.js → src/game-production-runtime.js → src/ecosystem-missions-v131.js → src/hive-world-organs-pass9.js et src/hive-world-nucleus-pass10.js",
+    "reference": {
+      "path": "assets/story/hive-world-pass9/nucleus.png",
+      "sha256": "109199ce041851ceba729b657aef60f641ef2572e01aaf73cdb445501975aa75"
+    },
+    "nativeGuardFixture": {
+      "id": "eco131-guard-0",
+      "name": "GARDE D’ORGANE",
+      "dim": [
+        58,
+        70
+      ],
+      "facing": -1,
+      "dimensions": [
+        1152,
+        1024
+      ],
+      "sha256": "2d8d99d324b690f49735ecea521b759b2916c19113e4608a860fc12c967b2f41",
+      "source": "src/ecosystem-missions-v131.js",
+      "method": "Rendu Chromium du garde vectoriel du jeu avant le branchement des deux illustrations. Canvas transparent, échelle ×10, centre au sol (480,850), nom et jauge omis pendant le rendu. Cette capture a servi de gabarit et reste hors distribution."
+    },
+    "generator": "OpenAI ImageGen",
+    "origin": "Les cinq images adaptent les dessins locaux de TR-0. Les formes, les couleurs des phases et les fragments sont des propositions artistiques du projet.",
+    "postGenerationPixelEditing": false,
+    "measurement": "Lecture du canal alpha. Les bornes alpha1 et alpha128 sont en coordonnées gauche, haut, droite exclue et bas exclu. La fenêtre crop contient x, y, largeur et hauteur avec 12 pixels de marge autour du seuil 128. Le pivot est relatif à cette fenêtre, entre les deux appuis au sol."
+  },
+  "counts": {
+    "newOriginalPngs": 5,
+    "bytes": 5020903,
+    "livePhasesAdded": 2,
+    "spentShells": 1,
+    "guardVariants": 2,
+    "illustratedOrganGuards": 6,
+    "illustratedReinforcements": 4,
+    "localOriginalPngsPass8To10": 14,
+    "newActors": 0,
+    "refused": 0,
+    "approved1to1": 0
+  },
+  "canonExact": false,
+  "implementationStatus": "partial",
+  "art": {
+    "nucleus-2": {
+      "path": "assets/story/hive-world-pass10/nucleus-2.png",
+      "sha256": "89df461f242a7789e7cdd7a2cda8039fb51380954551992b972c5f9b841f55b1",
+      "bytes": 1224345,
+      "dimensions": [
+        1290,
+        1219
+      ],
+      "mode": "RGBA",
+      "alpha128": [
+        97,
+        184,
+        1140,
+        1034
+      ],
+      "alpha1": [
+        0,
+        8,
+        1260,
+        1219
+      ],
+      "crop": [
+        85,
+        172,
+        1067,
+        874
+      ],
+      "pivot": [
+        425,
+        862
+      ],
+      "maxAlphaOutside": 1,
+      "scale": 0.24211764705882355,
+      "heightInGameAtAlpha128": 205.8,
+      "rawImageGenBytesPreserved": true,
+      "references": [
+        "assets/story/hive-world-pass9/nucleus.png"
+      ],
+      "prompt": "Edit the provided project sprite. One solitary flat side-view 2D game sprite of the SAME original purple folded shell / planetary seedpod. Real transparent background, absolutely nothing outside its silhouette. Keep exact view, proportions and registration of this supplied art. The two short rectangular feet must stay at the same locations on one baseline, preserve the square projecting block on the LEFT, exactly SEVEN triangular spikes arranged in a horizontal row at top and large isolated pointed fin on the RIGHT. Retain the painterly finely brushed botanical texture, pale sage bevel on the contour, layered mauve leaf-like plates and strong clean silhouettes legible at 200px. Orthographic, left-facing, no perspective, no ground, no shadow around the object, no glow outside, no typography, no icon, no labels, no border. Do not add a face, eye, mouth or limbs. Transparent padding all around. This new frame depicts STAGE TWO: awakening. The folded purple plates now visibly unfurl near the middle, exposing a NEW bright warm honey-gold luminous amber faceted lozenge occupying the full central third, instead of the white lavender inner pearl. The lozenge is tall, sharply tapered top and bottom, with a split down the middle and a thin molten-gold inner seam. Two concentric split edges of the adjacent leaf folds are rimmed in golden light. Warm veins run outward toward two sides of the hull. The remaining outer shell stays violet. The outer contour and the seven spikes are undamaged and match the reference. Strong graphic contrast between amber and rich violet."
+    },
+    "nucleus-3": {
+      "path": "assets/story/hive-world-pass10/nucleus-3.png",
+      "sha256": "4cca8518168696f115e8bb91b95e95bc935ba441067f641eb3da3b5f3b147803",
+      "bytes": 1256674,
+      "dimensions": [
+        1290,
+        1219
+      ],
+      "mode": "RGBA",
+      "alpha128": [
+        96,
+        177,
+        1146,
+        1033
+      ],
+      "alpha1": [
+        0,
+        7,
+        1276,
+        1219
+      ],
+      "crop": [
+        84,
+        165,
+        1074,
+        880
+      ],
+      "pivot": [
+        422,
+        868
+      ],
+      "maxAlphaOutside": 1,
+      "scale": 0.24042056074766358,
+      "heightInGameAtAlpha128": 205.8,
+      "rawImageGenBytesPreserved": true,
+      "references": [
+        "assets/story/hive-world-pass9/nucleus.png"
+      ],
+      "prompt": "Edit the provided project sprite. One solitary flat side-view 2D game sprite of the SAME original purple folded shell / planetary seedpod. Real transparent background, absolutely nothing outside its silhouette. Keep exact view, proportions and registration of this supplied art. The two short rectangular feet must stay at the same locations on one baseline, preserve the square projecting block on the LEFT, exactly SEVEN triangular spikes arranged in a horizontal row at top and large isolated pointed fin on the RIGHT. Retain the painterly finely brushed botanical texture, pale sage bevel on the contour, layered mauve leaf-like plates and strong clean silhouettes legible at 200px. Orthographic, left-facing, no perspective, no ground, no shadow around the object, no glow outside, no typography, no icon, no labels, no border. Do not add a face, eye, mouth or limbs. Transparent padding all around. This new frame depicts STAGE THREE: imminent rupture. The purple layered shell remains nearly the SAME OUTLINE but its darker plum folds have peeled wide apart in a huge radiating five-point star-shaped opening, exposing the brilliant white-hot golden core in an inner cavity of vivid fiery vermilion and red-orange crystal. Replace the pale purple pearl. Show a thick jagged graphically clear network of very bright branching molten orange fissures across all of the plum shell and into several of the seven triangular spikes. The opening is now much wider than half the round body. The edges of cracked folds cast dark shadows in relief. Intense contrast and luminosity. Entire body and both feet hold together, no airborne debris, no flames."
+    },
+    "nucleus-spent": {
+      "path": "assets/story/hive-world-pass10/nucleus-spent.png",
+      "sha256": "ccc34886a2330d95a261e5ef1cee135fd6fb352f15ac494faae9ae5cf560278e",
+      "bytes": 671975,
+      "dimensions": [
+        1290,
+        1219
+      ],
+      "mode": "RGBA",
+      "alpha128": [
+        97,
+        502,
+        1144,
+        946
+      ],
+      "alpha1": [
+        0,
+        47,
+        1272,
+        1195
+      ],
+      "crop": [
+        85,
+        490,
+        1071,
+        468
+      ],
+      "pivot": [
+        426,
+        456
+      ],
+      "maxAlphaOutside": 1,
+      "scale": 0.24355029585798818,
+      "heightInGameAtAlpha128": 108.136,
+      "rawImageGenBytesPreserved": true,
+      "references": [
+        "assets/story/hive-world-pass9/nucleus.png"
+      ],
+      "prompt": "Edit the provided project sprite. One solitary flat side-view 2D game sprite of the SAME original purple folded shell / planetary seedpod. Real transparent background, absolutely nothing outside its silhouette. Keep exact view, proportions and registration of this supplied art. The two short rectangular feet must stay at the same locations on one baseline, preserve the square projecting block on the LEFT, exactly SEVEN triangular spikes arranged in a horizontal row at top and large isolated pointed fin on the RIGHT. Retain the painterly finely brushed botanical texture, pale sage bevel on the contour, layered mauve leaf-like plates and strong clean silhouettes legible at 200px. Orthographic, left-facing, no perspective, no ground, no shadow around the object, no glow outside, no typography, no icon, no labels, no border. Do not add a face, eye, mouth or limbs. Transparent padding all around. This new frame depicts THE FINAL SPENT HUSK: completely inert, shattered and hollow variation lying low. The luminous pearl has burned out and disappeared altogether, leaving only a yawning very dark angular hole in the fractured middle of the pod. No remaining light. Jagged, broken desaturated blue-grey ashen shell plates have caved inward, upper shell visibly crumpled, crown shattered down to seven heavily cracked truncated spike bases. The feet, square left block, long pointed right fin and lower contour are clearly identifiable in the same order as the reference. Preserve width, art style and registration but reduce height of the crumbled body to THREE FIFTHS OF ITS ORIGINAL HEIGHT; broken plates and crown pieces still attached. A horizontal low hollow collapsed remnant. No extra pebbles or detached parts. It should look unmistakably inactive, cool and matte."
+    },
+    "guard": {
+      "path": "assets/story/hive-world-pass10/guard.png",
+      "sha256": "b136c7b7b241600779f4f7bfa084422b09c1b87db6a2225b0d63091d5f96a7b9",
+      "bytes": 930709,
+      "dimensions": [
+        1330,
+        1182
+      ],
+      "mode": "RGBA",
+      "alpha128": [
+        145,
+        264,
+        1136,
+        985
+      ],
+      "alpha1": [
+        73,
+        38,
+        1291,
+        1182
+      ],
+      "crop": [
+        133,
+        252,
+        1015,
+        745
+      ],
+      "pivot": [
+        407,
+        733
+      ],
+      "maxAlphaOutside": 1,
+      "scale": 0.08446601941747572,
+      "heightInGameAtAlpha128": 60.9,
+      "rawImageGenBytesPreserved": true,
+      "references": [
+        "nativeGuardFixture",
+        "assets/story/hive-world-pass9/nucleus.png"
+      ],
+      "prompt": "Edit the provided flat teal vector sprite in first image. Fully paint it as a side-view single original sprite in style of second original painted image, with brushed directional highlights on layered plates, tiny surface imperfections and dark purple crevices. Keep exact simple contour geometry of teal flat sprite, single round shell with smooth continuous curved back, orthographic facing LEFT, two short separate rectangular feet at same baseline, short squared block on LEFT sticking out at upper face, long pointed triangular fin on RIGHT. No spikes, no wings, no face, no character, no text, no ground or surrounding effect. Completely transparent background. Optimize for tiny game size. Color is deep metallic jade green overlapping folded chitin with ivory bevel, inner luminous cyan resting oval and three dark concentric plates around it. No purple body, no spikes. Make the cyan oval the clear central focal point."
+    },
+    "reinforcement": {
+      "path": "assets/story/hive-world-pass10/reinforcement.png",
+      "sha256": "cf55d9b11053bcc1c736b068b24728ba48f97523c043add7f1c59f3e41eddadb",
+      "bytes": 937200,
+      "dimensions": [
+        1330,
+        1182
+      ],
+      "mode": "RGBA",
+      "alpha128": [
+        148,
+        265,
+        1137,
+        979
+      ],
+      "alpha1": [
+        0,
+        0,
+        1260,
+        1182
+      ],
+      "crop": [
+        136,
+        253,
+        1013,
+        738
+      ],
+      "pivot": [
+        406,
+        726
+      ],
+      "maxAlphaOutside": 1,
+      "scale": 0.08529411764705883,
+      "heightInGameAtAlpha128": 60.9,
+      "rawImageGenBytesPreserved": true,
+      "references": [
+        "nativeGuardFixture",
+        "assets/story/hive-world-pass9/nucleus.png"
+      ],
+      "prompt": "Edit the provided flat teal vector sprite in first image. Fully paint it as a side-view single original sprite in style of second original painted image, with brushed directional highlights on layered plates, tiny surface imperfections and dark purple crevices. Keep exact simple contour geometry of teal flat sprite, single round shell with smooth continuous curved back, orthographic facing LEFT, two short separate rectangular feet at same baseline, short squared block on LEFT sticking out at upper face, long pointed triangular fin on RIGHT. No spikes, no wings, no face, no character, no text, no ground or surrounding effect. Completely transparent background. Optimize for tiny game size. Color is dark teal overlapping folded chitin with a bold fiery orange dorsal segmented stripe, illuminated amber split in center between evocative overlapping dark plates. Strong orange on top and through the center, very visible from far away. No spikes."
+    }
+  },
+  "presentation": {
+    "nucleus": "Le noyau verrouillé et la phase 1 conservent le dessin violet de PASS9. Le cristal ambré s’ouvre à 360 PV, puis le cœur se fissure en étoile à 180 PV. Les trois dessins ont une hauteur de 205,8 px et un ancrage commun au sol. Le halo suit l’horloge du noyau à 0,75, 1 et 1,25 Hz. Les avertissements natifs restent visibles.",
+    "collapse": "La coque éteinte est peinte derrière les acteurs, au sol y=570, pendant l’évacuation. Le compte à rebours de 100 s détermine directement sa lueur et le mouvement de 18 éclats avec un rebond. La gravité visuelle vaut 480 px/s² et le coefficient de restitution 0,27. Tous ces effets cessent dans les 2,4 premières secondes. Les poussières de PASS9 continuent ensuite.",
+    "guards": "Les six gardes des organes reçoivent le cœur cyan. Les deux vagues de deux renforts reçoivent le dos orange. Chaque dessin fixe suit l’acteur en position et en orientation, à 60,9 px de haut. Les gardes ne changent ni de position ni de profil de jeu pour la mise en page.",
+    "readability": "La jauge sous la minicarte passe de quatre organes à trois segments de vie puis au temps restant. Les deux vagues peuvent naître au même endroit. Les libellés courts et leurs barres de vie se répartissent sur plusieurs lignes en fonction de la position réelle.",
+    "saveAndMotion": "Aucun nouvel état de sauvegarde. La pause arrête les horloges. Le jeu reconstitue la scène à la reprise. La réduction des mouvements coupe la pulsation, les éclats et la lueur de la coque.",
+    "fallback": "Une phase manquante reprend l’image du noyau de PASS9 si elle est disponible. Sinon le jeu garde le dessin vectoriel. Un garde ou une coque sans illustration valide conserve le rendu natif pendant sa durée normale. Les autres campagnes gardent leurs propres ressources."
+  },
+  "validation": {
+    "nodeFocused": {
+      "command": "node --test scripts/verify-hive-world-ganglion-art-pass8.mjs",
+      "tests": 22,
+      "pass": 22,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "logSha256": "35b351484bea906a70b98be68cad95ac0cb81ea37e27f6cf74c3ebb7aa1f6781"
+    },
+    "node": {
+      "command": "node --test --test-concurrency=2 scripts/verify-hive-world-ganglion-art-pass8.mjs scripts/verify-ecosystem-missions-v131.mjs scripts/verify-queen-mother-art-v188.mjs scripts/verify-queen-mother-guard-art-v188.mjs scripts/verify-queen-mother-choir-art-v188.mjs scripts/verify-operation-receipts-v131.mjs scripts/verify-operations-integration-v131.mjs",
+      "tests": 118,
+      "pass": 118,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "logSha256": "620ceee827e1c068b2a693bead3a9a53b73da0344c704fadeade4d73b8fb9b16"
+    },
+    "admission": "scripts/public-hive-world-nucleus-pass10.mjs • SHA-256, structure PNG, dimensions, fenêtres, pivots, échelles et répertoire public strict.",
+    "browser": {
+      "method": "Chromium local avec le moteur de production sur un Canvas détaché. La caméra est cadrée pour le contrôle. Le test appelle les dégâts natifs, relance la mission sur quatre sauvegardes et règle les orientations, les avertissements, le compteur, la réduction des mouvements et les indisponibilités d’images. La simulation reste en pause entre deux rendus. Les captures restent hors du jeu.",
+      "canvas": [
+        1280,
+        720
+      ],
+      "viewport": [
+        1360,
+        820
+      ],
+      "initial": {
+        "worldId": "world-65-tr-0",
+        "campaignId": "special-hive-world-v131",
+        "phase": "organs"
+      },
+      "resumes": [
+        {
+          "applied": true,
+          "health": 540,
+          "oldRejected": true,
+          "phase": "nucleus-1",
+          "time": 100
+        },
+        {
+          "applied": true,
+          "health": 360.00000000000006,
+          "oldRejected": true,
+          "phase": "nucleus-2",
+          "time": 100
+        },
+        {
+          "applied": true,
+          "health": 180.00000000000003,
+          "oldRejected": true,
+          "phase": "nucleus-3",
+          "time": 100
+        },
+        {
+          "applied": true,
+          "health": 0,
+          "oldRejected": true,
+          "phase": "collapse",
+          "time": 99.38
+        }
+      ],
+      "pageErrors": [],
+      "captures": 20,
+      "savesUnchanged": true,
+      "snapshots": [
+        {
+          "file": "guards.png",
+          "sha256": "1052416f3bfe12044f5a06bdb54823f6b2342bf9ca529207097a20bc8e18f196",
+          "phase": "organs",
+          "drawn": [
+            "lung-intact.png",
+            "stomach-intact.png",
+            "guard.png"
+          ]
+        },
+        {
+          "file": "guard-fallback.png",
+          "sha256": "d72e8d1e09e75ed59c48543bead61b1f937c34d5ff9a93e364faf19ff2d0b8da",
+          "phase": "organs",
+          "drawn": [
+            "lung-intact.png",
+            "stomach-intact.png"
+          ]
+        },
+        {
+          "file": "nucleus-locked.png",
+          "sha256": "8840349d4862fef365ebce6e2bdd4a2f4dde08fc6c5dfad2927dba3b114d59a6",
+          "phase": "organs",
+          "drawn": [
+            "nucleus.png",
+            "guard.png"
+          ]
+        },
+        {
+          "file": "nucleus-1.png",
+          "sha256": "0a6951e328658220ab96514583e69a3eaf6531e763721d77e1f04d4c6dfe1b2e",
+          "phase": "nucleus-1",
+          "drawn": [
+            "nucleus.png",
+            "guard.png"
+          ]
+        },
+        {
+          "file": "nucleus-1-resume.png",
+          "sha256": "2774faf033e9b9bd55e18d35c2f159144790382e3b49c3841aebe71533a0d1b9",
+          "phase": "nucleus-1",
+          "drawn": [
+            "nucleus.png",
+            "guard.png"
+          ]
+        },
+        {
+          "file": "nucleus-2.png",
+          "sha256": "ddef85c41a417a699763574c7456bb550e9b5e6ecee29b77fd646165f34326d5",
+          "phase": "nucleus-2",
+          "drawn": [
+            "nucleus-2.png",
+            "guard.png",
+            "reinforcement.png"
+          ]
+        },
+        {
+          "file": "nucleus-2-resume.png",
+          "sha256": "adb20b93dc73dc74d99ccca2a9478a8473866939c99631c36036f693c4a53493",
+          "phase": "nucleus-2",
+          "drawn": [
+            "nucleus-2.png",
+            "guard.png",
+            "reinforcement.png"
+          ]
+        },
+        {
+          "file": "reinforcement-fallback.png",
+          "sha256": "24ab378c1ebc50744f9afefdd20ea8fc96691e926290e5ee4e9c8029b9d6af1a",
+          "phase": "nucleus-2",
+          "drawn": [
+            "nucleus-2.png",
+            "guard.png"
+          ]
+        },
+        {
+          "file": "nucleus-2-fallback.png",
+          "sha256": "9e41b5483de3e838a9061bdacdd6bab20e6f535560f65a489b84256eef81aa95",
+          "phase": "nucleus-2",
+          "drawn": [
+            "nucleus.png",
+            "guard.png",
+            "reinforcement.png"
+          ]
+        },
+        {
+          "file": "nucleus-2-telegraph.png",
+          "sha256": "6a1a7569201931c76e8b4931419f567e4a3476e023172a5c82f419fe710495ad",
+          "phase": "nucleus-2",
+          "drawn": [
+            "nucleus-2.png",
+            "guard.png",
+            "reinforcement.png"
+          ]
+        },
+        {
+          "file": "nucleus-3.png",
+          "sha256": "c47b3d4bc34e14eb64fe81978dfbf1a81a2d6b211bcbbfb5fd395d8f03704448",
+          "phase": "nucleus-3",
+          "drawn": [
+            "nucleus-3.png",
+            "guard.png",
+            "reinforcement.png"
+          ]
+        },
+        {
+          "file": "nucleus-3-resume.png",
+          "sha256": "2e611475318dae1ac94efeee56cde1db08d25b162de8f4119290fe7ffd0054ac",
+          "phase": "nucleus-3",
+          "drawn": [
+            "nucleus-3.png",
+            "guard.png",
+            "reinforcement.png"
+          ]
+        },
+        {
+          "file": "nucleus-3-fallback.png",
+          "sha256": "80738865095cbd65fd4a444dc53267821513615da1fa577b2f685cad002554e6",
+          "phase": "nucleus-3",
+          "drawn": [
+            "nucleus.png",
+            "guard.png",
+            "reinforcement.png"
+          ]
+        },
+        {
+          "file": "nucleus-3-telegraph.png",
+          "sha256": "bc90d9a461f776d68993a81ec3131684d73217645472953283accc6c9e8e49ba",
+          "phase": "nucleus-3",
+          "drawn": [
+            "nucleus-3.png",
+            "guard.png",
+            "reinforcement.png"
+          ]
+        },
+        {
+          "file": "collapse.png",
+          "sha256": "3c752d6ea13fe50713cf4bafd5517c518408fe0aec533fac75850c4a455863d3",
+          "phase": "collapse",
+          "drawn": [
+            "nucleus-spent.png",
+            "guard.png",
+            "reinforcement.png"
+          ]
+        },
+        {
+          "file": "collapse-fall.png",
+          "sha256": "03a9fff8624f6b27614c3a7da8df7d33c302de7e651601f1b8b4b0f1007064e0",
+          "phase": "collapse",
+          "drawn": [
+            "nucleus-spent.png",
+            "guard.png",
+            "reinforcement.png"
+          ]
+        },
+        {
+          "file": "collapse-resume.png",
+          "sha256": "03cc4bfc29e03633ad42b7e4d02da8d3113eb5863d71b5faaa9abceda218d9f6",
+          "phase": "collapse",
+          "drawn": [
+            "nucleus-spent.png",
+            "guard.png",
+            "reinforcement.png"
+          ]
+        },
+        {
+          "file": "collapse-still.png",
+          "sha256": "e07de50490d5d67ed8b59b320f45582e07cebf04ac12b4d835563e7b53068be8",
+          "phase": "collapse",
+          "drawn": [
+            "nucleus-spent.png",
+            "guard.png",
+            "reinforcement.png"
+          ]
+        },
+        {
+          "file": "collapse-spent.png",
+          "sha256": "c78ee2a599e995342e205ae17157f219c16a22fbe6c6c5081d1d86ac62a78836",
+          "phase": "collapse",
+          "drawn": [
+            "nucleus-spent.png",
+            "guard.png",
+            "reinforcement.png"
+          ]
+        },
+        {
+          "file": "collapse-fallback.png",
+          "sha256": "9c3636cab26fdfc348a963e876d1d34ac26bdde6b60d66dcfeebad39e2512046",
+          "phase": "collapse",
+          "drawn": [
+            "guard.png",
+            "reinforcement.png"
+          ]
+        }
+      ]
+    }
+  },
+  "remaining": [
+    "Validation artistique 1:1 toujours ouverte pour ces créations du projet.",
+    "Cycles de déplacement, de contact et de disparition propres aux gardes. Les acteurs superposés conservent la même position physique.",
+    "Transitions dessinées image par image pour les organes et le noyau. La coque remplace le noyau à la fin de la phase 3.",
+    "Décors et changements physiques du terrain pendant l’effondrement, autres chapitres et casting étendu.",
+    "Les contrôles de rendu ne constituent pas une partie complète de la campagne."
+  ]
+}

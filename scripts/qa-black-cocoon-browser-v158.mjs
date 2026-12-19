@@ -105,7 +105,11 @@ async function launch() {
   }, report.fixture.credits);
   await page.locator('[data-view="command"]').click();
   await page.locator('#command-mission-v110').selectOption('special-black-cocoon');
-  await page.locator('#operation-launch').click(); await ready();
+  await page.locator('#operation-launch').click();
+  // Each unchanged default profile hears the native Velez departure reminder.
+  const reminder = page.locator('dialog.content-scene-v188').filter({ has: page.getByRole('heading', { name: 'Sergent Velez · avant le départ', exact: true }) });
+  await reminder.locator('[data-content-choice-v188="depart"]').click();
+  await ready();
   await page.waitForFunction(() => globalThis.__ATF_GAME__.player.blackCocoonVisualV158?.nativeBody === true);
   return context;
 }

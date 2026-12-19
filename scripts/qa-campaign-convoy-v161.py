@@ -11,22 +11,35 @@ import os
 from pathlib import Path
 import subprocess
 import time
+from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--base', default=os.environ.get('ATF_BASE_URL', 'http://127.0.0.1:4173'))
 parser.add_argument('--output', type=Path, required=True)
 args = parser.parse_args()
+base_url = urlsplit(args.base)
+local_blob_prefix = f"blob:{base_url.scheme}://{base_url.netloc}/"
 repo = Path(__file__).resolve().parents[1]
 output = args.output.resolve()
 if output == repo or repo in output.parents:
     raise SystemExit('Evidence must remain outside the repository.')
 output.mkdir(parents=True, exist_ok=True)
-report = {'status': 'running', 'checks': [], 'captures': [], 'pageErrors': [], 'requestFailures': [], 'httpErrors': [],
+report = {'status': 'running', 'checks': [], 'captures': [], 'pageErrors': [], 'requestFailures': [], 'cancelledMedia': [], 'httpErrors': [],
           'method': 'Native Save import of an unplayed convoy plan, confirmation of the displayed M577 manifest, five-phase insertion and choice, actual pause/reload, real keyboard M577 course, native extraction, committed reading and replay retreat.',
           'limitations': ['Automated controls, not human QA or canonical artwork approval.',
                          'One original Tantalus operation; no complete campaign or franchise1:1 claim.',
                          'The bounded debrief follows strategy.lastOperation and can be replaced by a later operation.']}
+
+
+def record_request_failure(request):
+    # AudioDirector.releaseMusic retires its local player and revokes the blob
+    # on scene changes. Keep those Chromium cancellations as separate evidence,
+    # as in qa-audio-browser-v132.mjs. Every network failure remains blocking.
+    event = {'url': request.url, 'failure': request.failure, 'resource': request.resource_type}
+    local_media_cancelled = (request.failure == 'net::ERR_ABORTED' and request.resource_type == 'media'
+                             and request.url.startswith(local_blob_prefix))
+    report['cancelledMedia' if local_media_cancelled else 'requestFailures'].append(event)
 
 
 def check(label, condition):
@@ -178,7 +191,7 @@ with sync_playwright() as pw:
     page = context.new_page()
     page.set_default_timeout(30000)
     page.on('pageerror', lambda error: report['pageErrors'].append(str(error)))
-    page.on('requestfailed', lambda request: report['requestFailures'].append({'url': request.url, 'failure': request.failure}))
+    page.on('requestfailed', record_request_failure)
     page.on('response', lambda response: report['httpErrors'].append({'url': response.url, 'status': response.status}) if response.status >= 400 else None)
     page.on('dialog', lambda dialog: dialog.accept())
     held = set()
@@ -201,7 +214,7 @@ with sync_playwright() as pw:
         page.wait_for_function("()=>__ATF_V51__?.saveSystem.data.player.name==='QA CONVOY V161'")
         open_plan(page)
         page.locator('#operation-launch').click()
-        manifest_dialog = page.locator('dialog.m577-manifest-v188')
+        manifest_dialog = page.locator('dialog.m577-manifest-v188[aria-labelledby="m577-title-v188"]')
         manifest_dialog.wait_for(state='visible')
         manifest_choice = {'containers': int(manifest_dialog.locator('#m577-range-v188').input_value()),
                            'colonists': int(manifest_dialog.locator('#m577-seats-v188').inner_text()), 'resolved': False}
@@ -213,6 +226,9 @@ with sync_playwright() as pw:
         capture(page, '00-native-m577-manifest.png', 'dialog.m577-manifest-v188')
         manifest_dialog.locator('[data-m577-confirm]').click()
         manifest_dialog.wait_for(state='hidden')
+        # Velez is a separate native decision, after the signed M577 manifest.
+        reminder = page.locator('dialog.content-scene-v188').filter(has=page.get_by_role('heading', name='Sergent Velez · avant le départ', exact=True))
+        reminder.locator('[data-content-choice-v188="depart"]').click()
         page.locator('#mission-insertion-v62[data-insertion-phase="briefing"]').wait_for(state='visible')
         check('signing the unchanged displayed manifest persists its choice and launches the native convoy',
               observe(page)['save']['storyCampaignV188']['m577Manifest'] == manifest_choice

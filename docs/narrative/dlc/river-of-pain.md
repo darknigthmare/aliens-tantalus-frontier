@@ -2,6 +2,34 @@
 
 [Retour à l'index des DLC](../DLC_INDEX_20261126.md)
 
+## PASS11 du 12 décembre 2026 — seize lieux en jeu
+
+Le [jeu](../../../dlc/fleuve-de-la-douleur/visual-v1/JOUER.html) montre le poste des opérations sous la pluie, le couloir habité, les bornes d’arcade, la chambre d’isolement, le laboratoire, les cartes des prospecteurs, les rayonnages du quai et les conduites du sous-sol. Les huit études antérieures rejoignent ces huit nouveaux lieux en fond de scène. La caméra, l’alimentation électrique et les objets au premier plan déterminent ce que le joueur en voit.
+
+Le filtre **Fond peint en jeu** de la [bible](../../../dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html) retrouve les seize fiches. Le jeu conserve ses 116 sprites. Parmi les 279 fiches de la bible, 136 ont un visuel propre, une seule dispose d’une image de contexte et 142 restent sans image. Ces études interprètent les données locales du projet. Les [contrôles](../../development/RIVER_OF_PAIN_SPRITE_QA.md) couvrent les départs de chaque salle sans certifier le roman ni le parcours intégral.
+
+## PASS10 du 12 décembre 2026 — du sas aux pompes
+
+La [bible interactive](../../../dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html) ajoute **huit études de lieux**. L’arrivée relie l’aire d’atterrissage, le sas et la coursive centrale. Le réfectoire et la buanderie montrent la vie quotidienne. Les archives, le garage et la station de pompage détaillent les espaces de travail. Ces vues suivent les repères du jeu. Le garage montre le pont roulant et la voie de service, avec le tracteur hors champ.
+
+La [galerie](../../../dlc/fleuve-de-la-douleur/visual-v1/GALLERY.html) ajoute **huit sprites pour 33 emplacements décoratifs**. Le cadran de la salle électrique reste lisible devant les câbles. Le modèle de collision et les 40 placements physiques des familles couvertes restent inchangés.
+
+Le jeu dispose de **116 sprites** et la bible de **16 illustrations réservées à la production**. Sur 279 fiches, 128 ont une image propre et **151 attendent encore un visuel dédié**, dont 42 lieux et 42 objets. Une fiche dispose seulement d’une vue de contexte. Les 150 autres n’ont aucune image. Les décors en couches, les animations et la comparaison canonique 1:1 restent à vérifier séparément.
+
+## PASS9 du 12 décembre 2026 — cadrans, tasses, grilles et câbles
+
+Quatre nouveaux sprites remplacent les tracés de **39 éléments du décor**. La colonie compte six cadrans, six tasses, treize grilles d’aération et quatorze chemins de câbles concernés. Leurs proportions, leurs ancrages et leur ordre de dessin restent ceux du jeu. Les surfaces sont des interprétations des dessins Canvas.
+
+La [bible structurée](../../../dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json) suit **279 fiches**, dont **167 sans image dédiée** et **166 sans aucune image**. Le jeu dispose de 108 sprites. La bible contient également huit illustrations. Les [preuves de production](../../../dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json) consignent les 39 tests de source et 432 contrôles dans Chromium. Les vérifications spécifiques de placement couvrent les quatre objets sur ordinateur et mobile. Le parcours complet et la comparaison canonique 1:1 restent ouverts.
+
+## PASS8 du 10 décembre 2026 — antenne, conduite et câble
+
+Le registre courant contient **104 sprites runtime et huit illustrations de bible**. Trois nouveaux originaux remplacent les corps décoratifs d’antenne, de conduite coudée et de câble : **21 consommateurs décoratifs** dans les données natives. L’unique conduite physique reste intégralement native. Le halo et la couleur de phase de l’antenne sont conservés par le renderer. Le modèle source et les neuf archives historiques sont inchangés.
+
+La [bible structurée courante](../../../dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json) suit toujours **279 fiches**, dont **171 sans image dédiée** et **170 sans aucune image**. Les trois PNG sont des adaptations de silhouettes Canvas définies par le projet ; aucune certification globale 1:1 n’est ajoutée. Les [prompts et empreintes](../../../dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json) distinguent cette nouvelle preuve de chaque lot antérieur. Les états interactifs, la physique, les entrées, la lumière, la carte et les sauvegardes restent natifs.
+
+La preuve actuelle passe **39/39 tests Node et 390/390 contrôles Chromium**, avec 104 PNG décodés et 47 captures. Les résultats détaillés sont consignés dans le [suivi visuel courant](../../../dlc/fleuve-de-la-douleur/visual-v1/README.md). Les départs de salles importés pour observer les corps sont déclarés ; ils ne constituent pas une traversée complète de la colonie. Les sujets encore absents ou seulement partiels demeurent ouverts dans la bible.
+
 ## Périmètre et version
 
 **Source examinée : 0.9.0-candidate.1 + packs visuels.** Module autonome récupéré ; raccord et 42 sprites fusionnés dans main selon snapshot, 28 props sur branche distincte.

@@ -19,9 +19,10 @@
 // They join `CINEMATICS_V188` and play through the same Canvas player: skippable (Escape), next shot (Space,
 // Enter, click), played once per save and recorded in `storyCampaignV188.cinematicsSeen` (additive), replayable
 // from Système → Cinématiques once seen, no reward. Reduced motion: still camera, frozen rain and noise.
-// PLACEHOLDERS: every picture is a Canvas primitive drawn behind a named slot (`added-cin-*`); no image was
-// generated for this lot. The aft-quay board reuses the in-level board drawing of QZ-17. Lines are [PROPOSÉ].
+// The eight CIN-A scenes and four mission sequences have their own paintings. The original Canvas scenes remain available while
+// loading and offline. The aft-quay board reuses the in-level board drawing of QZ-17. Lines are [PROPOSÉ].
 // No story-player import here (the player imports this file).
+import { drawMissionArtPass10, missionSourcesPass10 } from './mission-art-pass10.js';
 import { QZ17_BOARD_ACCESSES_V188, drawQz17AccessStatusV188 } from './qz17-end-access-v188.js';
 
 const t = (fr, en) => Object.freeze({ fr, en });
@@ -86,7 +87,7 @@ export const ADDED_CINEMATICS_V188 = Object.freeze({
 });
 export const ADDED_CINEMATIC_IDS_V188 = Object.freeze(Object.keys(ADDED_CINEMATICS_V188));
 
-/** Named placeholder slots, one per scene (no file behind any of them yet). */
+/** Keep the same slot whether the illustration or its Canvas fallback is visible. */
 export const ADDED_CINEMATIC_SLOTS_V188 = Object.freeze({
   'qz17-aft-quay': 'added-cin-qz17-aft-quay', 'qz17-access-board': 'added-cin-qz17-access-board',
   'north-quay-landing': 'added-cin-north-quay-landing', 'north-quay-stretcher': 'added-cin-north-quay-stretcher',
@@ -117,19 +118,19 @@ export const ADDED_CINEMATIC_TRIGGERS_V188 = Object.freeze({
 
 /** Sources and status of each picture (never « 1:1 »). */
 export const ADDED_CINEMATIC_FIDELITY_V188 = Object.freeze({
-  'cin-10-arriere': 'Documenté : l’arrivée sous la pluie et le détecteur de mouvement « calme » (Aliens, 1986, Hadley’s Hope). Adapté du projet : quai arrière, tableau des quatre accès de QZ-17 (même liste que le niveau), conduit en forçage manuel (V-7d). Réplique [PROPOSÉ].',
-  'cin-21': 'Adapté du projet (bible §5.10, CIN-20) : dalle du quai nord, poste de navette vide, civière. Aucune référence de franchise directe. Répliques [PROPOSÉ].',
+  'cin-10-arriere': 'Documenté : l’arrivée sous la pluie et le détecteur de mouvement « calme » (Aliens, 1986, Hadley’s Hope). Adapté du projet : quai arrière, tableau des quatre accès de QZ-17 (même liste que le niveau), conduit en forçage manuel (V-7d). Décor, navette et console PASS10. Réplique [PROPOSÉ].',
+  'cin-21': 'Adapté du projet (bible §5.10, CIN-20) : dalle du quai nord, poste de navette vide, civière. Deux lieux et navette PASS10. Aucune référence de franchise directe. Répliques [PROPOSÉ].',
   'cin-50': 'Documenté : caméras de casque des marines et leur image dégradée (Aliens, 1986, scène du centre de commandement). Adapté : dégradation progressive (déchirures, blocs, chrominance), coupure. Silhouette au plafond : art existant.',
-  'cin-59': 'Documenté : équipe de la compagnie venue récupérer l’« actif » (Alien 3, 1992, dernière partie). Adapté : transport sans marquage, commandos en deux colonnes, caisses de confinement. Le transport et les commandos sont des primitives à créer. Réplique [PROPOSÉ].',
-  'cin-73': 'Documenté : stations et vaisseaux tournants, IA de gestion (Alien: Isolation, Sevastopol, 2014, pour l’ambiance ; jamais reproduit). Adapté : rayons, sections éteintes vers le moyeu. Réplique [PROPOSÉ].',
-  'cin-a-ecole': 'Adapté du projet (CIN-A, décision du 2026-12-05) : salle de classe de la colonie, pupitres, dessins d’enfants, grille de conduit condamnée. Aucune référence de franchise directe ; image en primitives Canvas derrière l’emplacement nommé, à produire. Réplique : celle de l’introduction de la mission.',
-  'cin-a-pluie': 'Adapté du projet (CIN-A, décision du 2026-12-05) : gouttières, citerne de pluie, eau qui goutte, lampes de l’escouade. Aucune référence de franchise directe ; image en primitives Canvas derrière l’emplacement nommé, à produire. Réplique : celle de l’introduction de la mission.',
-  'cin-a-registre': 'Adapté du projet (CIN-A, décision du 2026-12-05) : capitainerie inondée, étagères, registre au fond, niveau d’eau. Aucune référence de franchise directe ; image en primitives Canvas derrière l’emplacement nommé, à produire. Réplique : celle de l’introduction de la mission.',
-  'cin-a-ferme': 'Adapté du projet (CIN-A, décision du 2026-12-05) : serres en arceaux, bacs de semences, colons qui attendent. Aucune référence de franchise directe ; image en primitives Canvas derrière l’emplacement nommé, à produire. Réplique : celle de l’introduction de la mission.',
-  'cin-a-kessler': 'Adapté du projet (CIN-A, décision du 2026-12-05) : soute du dropship d’Echo-8, rangée de casiers, pochoir KESSLER. Aucune référence de franchise directe ; image en primitives Canvas derrière l’emplacement nommé, à produire. Réplique : celle de l’introduction de la mission.',
-  'cin-a-ivarsson': 'Adapté du projet (CIN-A, décision du 2026-12-05) : porte scellée, terminal de bureau (interface de station inspirée d’Alien: Isolation, 2014, pour l’ambiance ; jamais reproduite). Aucune référence de franchise directe ; image en primitives Canvas derrière l’emplacement nommé, à produire. Réplique : celle de l’introduction de la mission.',
-  'cin-a-anneau': 'Adapté du projet (CIN-A, décision du 2026-12-05) : étals du marché de l’anneau, éclairage qui tombe section par section. Aucune référence de franchise directe ; image en primitives Canvas derrière l’emplacement nommé, à produire. Réplique : celle de l’introduction de la mission.',
-  'cin-a-sas': 'Adapté du projet (CIN-A, décision du 2026-12-05) : sas numéroté 7, voyant de cycle, personne devant. Aucune référence de franchise directe ; image en primitives Canvas derrière l’emplacement nommé, à produire. Réplique : celle de l’introduction de la mission.'
+  'cin-59': 'Documenté : équipe de la compagnie venue récupérer l’« actif » (Alien 3, 1992, dernière partie). Adapté : transport sans marquage, commandos en deux colonnes, caisses de confinement. Site et transport PASS10, rampe ouverte et fermée. Équipe et chariots animés en Canvas. Réplique [PROPOSÉ].',
+  'cin-73': 'Documenté : stations et vaisseaux tournants, IA de gestion (Alien: Isolation, Sevastopol, 2014, pour l’ambiance ; jamais reproduit). Adapté : six rayons sur la vue PASS10. Extinction vers le moyeu en cinq temps. Réplique [PROPOSÉ].',
+  'cin-a-ecole': 'Adapté du projet (CIN-A, décision du 2026-12-05) : salle de classe de la colonie, pupitres, dessins d’enfants, grille de conduit condamnée. Illustration originale PASS9 avec repli Canvas. Réplique de l’introduction de la mission.',
+  'cin-a-pluie': 'Adapté du projet (CIN-A, décision du 2026-12-05) : gouttières, citerne de pluie, eau qui goutte, lampes de l’escouade. Illustration originale PASS9 avec repli Canvas. Réplique de l’introduction de la mission.',
+  'cin-a-registre': 'Adapté du projet (CIN-A, décision du 2026-12-05) : capitainerie inondée, étagères, registre au fond, niveau d’eau. Illustration originale PASS9 avec repli Canvas. Réplique de l’introduction de la mission.',
+  'cin-a-ferme': 'Adapté du projet (CIN-A, décision du 2026-12-05) : serres en arceaux, bacs de semences, colons qui attendent. Illustration originale PASS9 avec repli Canvas. Réplique de l’introduction de la mission.',
+  'cin-a-kessler': 'Adapté du projet (CIN-A, décision du 2026-12-05) : soute du dropship d’Echo-8, rangée de casiers, pochoir KESSLER. Illustration originale PASS9 avec repli Canvas. Réplique de l’introduction de la mission.',
+  'cin-a-ivarsson': 'Adapté du projet (CIN-A, décision du 2026-12-05) : porte scellée, terminal de bureau (interface de station inspirée d’Alien: Isolation, 2014, pour l’ambiance ; jamais reproduite). Illustration originale PASS9 avec repli Canvas. Réplique de l’introduction de la mission.',
+  'cin-a-anneau': 'Adapté du projet (CIN-A, décision du 2026-12-05) : étals du marché de l’anneau, éclairage qui tombe section par section, portrait radio de Grue issu de son modèle asph-grue et du buste CIN-A-1. Illustration originale PASS9 avec repli Canvas. Réplique de l’introduction de la mission.',
+  'cin-a-sas': 'Adapté du projet (CIN-A, décision du 2026-12-05) : sas numéroté 7, voyant de cycle, personne devant. Illustration originale PASS9 avec repli Canvas. Réplique de l’introduction de la mission.'
 });
 
 /** Audio cues of the existing set (audio-cues-v188.js), at seconds from the start of a cinematic. */
@@ -185,7 +186,7 @@ export function act4Cin50PlanV188({ seen = [] } = {}) {
   return { id: 'cin-50', replay: true, marker: ACT4_CIN50_REPLAY_MARKER_V188 };
 }
 
-// —— Drawing (primitives only) ——
+// —— Drawing ——
 const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
 const ready = image => Boolean(image?.complete && image.naturalWidth > 0);
 const DROPSHIP = '/assets/openai/mission/insertion/tantalus-dropship-approach-v62.png'; // existing painting (CIN-10)
@@ -301,6 +302,9 @@ function ridgeView(ctx, { local, progress, reducedMotion, W, H, commandos = fals
     for (const side of [-1, 1]) { const d = clamp(walk * 1.4 - .3, 0, 1); ctx.fillStyle = '#c8c09a'; ctx.fillRect(640 + side * 20 - 24 + side * d * 60, 538 + d * 16, 48, 26); ctx.fillStyle = '#1a1a14'; ctx.fillRect(640 + side * 20 - 18 + side * d * 60, 546 + d * 16, 36, 4); }
   }
   rain(ctx, local, reducedMotion, W, H, 'rgba(160,190,200,.22)', 140);
+  binoculars(ctx, W, H);
+}
+function binoculars(ctx, W, H) {
   // The observer's binocular frame (two overlapping circles), the ridge rock in the foreground.
   ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.arc(470, 380, 300, 0, Math.PI * 2, true); ctx.clip?.(); // outside the left lens…
   ctx.fillStyle = 'rgba(0,0,0,.72)'; ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.arc(810, 380, 300, 0, Math.PI * 2, true); ctx.fill(); ctx.restore(); // …and the right one
@@ -326,7 +330,7 @@ function hubSpokes(ctx, { local, progress, reducedMotion, W, H, dark = false }) 
   if (!dark || pulse > .4) glow(ctx, cx, cy, 70, `rgba(233,90,70,${dark ? .25 : .12 + pulse * .1})`); // CASSIUS's core light, last one on
   ctx.fillStyle = '#0c1116'; ctx.fillRect(0, 560, W, 70); ctx.fillStyle = 'rgba(160,200,210,.12)'; for (let x = 0; x < W; x += 90) ctx.fillRect(x, 560, 60, 3); // the ring floor
 }
-// —— CIN-A places (primitives; each stands for its named slot `added-cin-annex-*`) ——
+// —— CIN-A places (the complete Canvas fallbacks for `added-cin-annex-*`) ——
 function room(ctx, W, H, wall, floor) { ctx.fillStyle = wall; ctx.fillRect(0, 0, W, H); ctx.fillStyle = floor; ctx.fillRect(0, 520, W, H - 520); }
 function torch(ctx, x, y, tx, ty, spread = 60, alpha = .07) { ctx.fillStyle = `rgba(230,240,210,${alpha})`; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(tx, ty - spread); ctx.lineTo(tx, ty + spread); ctx.closePath(); ctx.fill(); }
 function squad(ctx, local, progress, reducedMotion, from = 120) {
@@ -421,6 +425,137 @@ function airlock7(ctx, { local, progress, reducedMotion, W, H }) {
 }
 const ANNEX_SCENES_V188 = Object.freeze({ 'annex-classroom': classroom, 'annex-cisterns': cisterns, 'annex-harbour-office': harbourOffice, 'annex-greenhouses': greenhouses,
   'annex-echo8-hold': echo8Hold, 'annex-sealed-office': sealedOffice, 'annex-ring-market': ringMarket, 'annex-airlock-7': airlock7 });
+
+// CIN-A / CIN-A-1. Original Port-Méridien and Asphodèle art. Source coordinates
+// also anchor the animated masks, so a different resolution uses the fallback.
+const plate = (name, width = 1942, height = 809) =>
+  Object.freeze({ path: '/assets/story/annex-pass9/' + name + '.png', width, height });
+export const ANNEX_ART_PASS9 = Object.freeze({
+  'annex-classroom': plate('classroom'),
+  'annex-cisterns': plate('cisterns'),
+  'annex-harbour-office': plate('harbour-office'),
+  'annex-greenhouses': plate('greenhouses'),
+  'annex-echo8-hold': plate('echo8-hold'),
+  'annex-sealed-office': plate('sealed-office', 1923, 817),
+  'annex-ring-market': plate('ring-market'),
+  'annex-airlock-7': plate('airlock-7'),
+  grue: plate('grue', 1254, 1254)
+});
+
+function annexImage(images, art) {
+  const image = images?.[art.path];
+  if (!image?.complete || image.naturalWidth !== art.width || image.naturalHeight !== art.height) return null;
+  const source = image.currentSrc || image.src;
+  const origin = globalThis.location?.origin;
+  return source === art.path || (origin && origin !== 'null' && source === origin + art.path) ? image : null;
+}
+
+export function drawGrueRadioPortraitPass9(ctx, images, x, y, size) {
+  const art = ANNEX_ART_PASS9.grue, image = annexImage(images, art);
+  if (!image || !ctx?.drawImage || ![x, y, size].every(Number.isFinite) || size <= 0) return false;
+  ctx.save();
+  try {
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(image, 0, 0, art.width, art.height, x, y, size, size);
+    return true;
+  } catch { return false; }
+  finally { ctx.restore(); }
+}
+
+function cycleAirlock(ctx, image, amount, time) {
+  // Two rigid leaves slide behind the bevel of the fixed frame. No movement
+  // beyond the first shot and no repeated opening during the radio line.
+  const shift = Math.round(Math.sin(amount * Math.PI) * 112);
+  if (shift > 0) {
+    ctx.save();
+    try {
+      ctx.beginPath(); ctx.moveTo(662, 243); ctx.lineTo(710, 196); ctx.lineTo(1232, 196);
+      ctx.lineTo(1280, 243); ctx.lineTo(1280, 666); ctx.lineTo(662, 666); ctx.closePath(); ctx.clip();
+      grad(ctx, 196, 666, '#03070b', '#1b2b35');
+      ctx.fillRect(662, 196, 618, 470);
+      ctx.drawImage(image, 662, 196, 309, 470, 662 - shift, 196, 309, 470);
+      ctx.drawImage(image, 971, 196, 309, 470, 971 + shift, 196, 309, 470);
+      glow(ctx, 971, 652, 170, 'rgba(177,211,219,.26)');
+    } finally { ctx.restore(); }
+  }
+  glow(ctx, 971, 128, 104, `rgba(255,154,38,${.3 + .24 * Math.sin(time * 6)})`);
+}
+
+function annexEffects(ctx, scene, image, art, { local, progress, reducedMotion, lang }) {
+  const time = reducedMotion ? 0 : local, phase = reducedMotion ? .6 : progress;
+  switch (scene) {
+    case 'annex-classroom':
+      ctx.save(); ctx.beginPath(); ctx.rect(1378, 151, 196, 227); ctx.rect(1614, 118, 276, 267);
+      ctx.clip(); ctx.translate(1378, 118); rain(ctx, time, reducedMotion, 512, 291, 'rgba(193,219,229,.36)', 56); ctx.restore();
+      break;
+    case 'annex-cisterns':
+    case 'annex-greenhouses':
+      rain(ctx, time, reducedMotion, art.width, art.height, 'rgba(178,212,228,.25)', 310);
+      break;
+    case 'annex-harbour-office': {
+      const level = 556 - phase * 39;
+      grad(ctx, level, level + 190, 'rgba(74,114,124,.28)', 'rgba(25,63,79,.02)');
+      ctx.fillRect(0, level, art.width, 190);
+      ctx.fillStyle = 'rgba(189,228,231,.24)';
+      for (let i = 0; i < 30; i++) ctx.fillRect((i * 331 + time * 38) % art.width,
+        level + i * 6 + Math.sin(time * 4 + i) * 3, 36 + (i % 5) * 10, 1.6);
+      break;
+    }
+    case 'annex-echo8-hold':
+      for (const x of [300, 1686]) glow(ctx, x, 111, 200, `rgba(252,64,32,${.18 + .14 * Math.sin(time * 4)})`);
+      break;
+    case 'annex-sealed-office': {
+      const lines = lang === 'en' ? ['ADM. IVARSSON', 'LOG ENDS', 'OFFICE ACTIVE', 'LAST ENTRY'] :
+        ['ADM. IVARSSON', 'JOURNAL : FIN', 'BUREAU ACTIF', 'DERNIÈRE SAISIE'];
+      const count = reducedMotion ? lines.length : Math.min(lines.length, 1 + Math.floor(phase * 5));
+      ctx.fillStyle = '#b1ffb7'; ctx.font = '700 13px monospace';
+      for (let i = 0; i < count; i++) ctx.fillText(lines[i], 1388, 328 + i * 17);
+      glow(ctx, 1447, 345, 113, `rgba(77,244,125,${.1 + .03 * Math.sin(time * 7)})`);
+      break;
+    }
+    case 'annex-ring-market': {
+      // Start and stop at the actual gaps between the six awnings.
+      const outages = Math.floor((reducedMotion ? .6 : clamp(phase * 1.3, 0, 1)) * 6);
+      if (!outages) break;
+      const edge = [0, 361, 675, 982, 1286, 1605, 2020][outages];
+      const shade = ctx.createLinearGradient(edge - 80, 0, edge + 48, 0);
+      shade.addColorStop(0, 'rgba(3,10,19,.78)'); shade.addColorStop(1, 'rgba(3,10,19,0)');
+      ctx.fillStyle = shade; ctx.fillRect(0, 0, art.width, art.height);
+      break;
+    }
+    case 'annex-airlock-7':
+      cycleAirlock(ctx, image, reducedMotion ? 0 : phase, time);
+      break;
+  }
+  // View from the squad. Only their moving searchlights reach into the frame.
+  for (let i = 0; i < 3; i++) {
+    const tx = 345 + i * 345 + phase * 337, ty = 414 + Math.sin(time * 1.3 + i) * 74;
+    torch(ctx, -150, 605 + i * 29, tx, ty, 86, .038);
+    glow(ctx, tx, ty, 138, 'rgba(215,232,224,.13)');
+  }
+}
+
+function drawAnnex(ctx, scene, options) {
+  if (!Object.hasOwn(ANNEX_SCENES_V188, scene)) return false;
+  const art = ANNEX_ART_PASS9[scene], image = annexImage(options.images, art);
+  const { W, H } = options;
+  if (image && ctx.drawImage) {
+    // Cover the 2.39:1 aperture, preserving the painting's native aspect ratio.
+    const aperture = H - 2 * Math.round((H - W / 2.39) / 2);
+    const scale = Math.max(W / art.width, aperture / art.height);
+    ctx.save();
+    try {
+      ctx.translate((W - art.width * scale) / 2, (H - art.height * scale) / 2);
+      ctx.scale(scale, scale); ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(image, 0, 0, art.width, art.height);
+      annexEffects(ctx, scene, image, art, options);
+      return true;
+    } catch { /* a failed draw keeps the complete original scene available */ }
+    finally { ctx.restore(); }
+  }
+  ANNEX_SCENES_V188[scene](ctx, options);
+  return true;
+}
 // —— CIN-50 helmet-camera degradation (shared with the grille of « La route du dépôt ») ——
 /** Draws the degradation over the helmet feed; `strength` 0..1 (more tears, blocks and dropouts as it grows). */
 export function drawHelmetDegradeV188(ctx, { strength = .5, local = 0, reducedMotion = false, W = 1280, H = 720 } = {}) {
@@ -442,11 +577,23 @@ export function drawHelmetDegradeV188(ctx, { strength = .5, local = 0, reducedMo
   if (s > .35) { ctx.fillStyle = `rgba(233,208,122,${reducedMotion ? .8 : (seed % 4 ? .85 : .3)})`; ctx.font = '700 14px monospace'; ctx.fillText(`TRAMES PERDUES ${Math.round(s * 100)} % · LOST FRAMES`, W - 380, 124); }
 }
 
+function drawMission(ctx, scene, options) {
+  if (!drawMissionArtPass10(ctx, scene, options)) return false;
+  const { local, reducedMotion, W, H } = options;
+  if (scene.startsWith('recovery-')) {
+    rain(ctx, local, reducedMotion, W, H, 'rgba(170,197,208,.19)', 135);
+    binoculars(ctx, W, H);
+  } else if (['qz17-aft-quay', 'north-quay-landing', 'north-quay-stretcher'].includes(scene)) {
+    rain(ctx, local, reducedMotion, W, H, 'rgba(181,203,213,.21)', 162);
+  }
+  return true;
+}
+
 /** Draws one `added-shot`; returns false for any other kind (the caller keeps its own path). */
 export function drawAddedCinematicShotV188(ctx, current, { images = {}, local = 0, progress = 0, lang = 'fr', reducedMotion = false, caption = () => {}, W = 1280, H = 720 } = {}) {
   if (current?.kind !== 'added-shot' || !ADDED_CINEMATIC_SLOTS_V188[current.scene]) return false;
   const options = { images, local, progress, lang, reducedMotion, W, H };
-  switch (current.scene) {
+  if (!drawMission(ctx, current.scene, options)) switch (current.scene) {
     case 'qz17-aft-quay': aftQuay(ctx, images, options); break;
     case 'qz17-access-board': accessBoard(ctx, options); break;
     case 'north-quay-landing': northQuayLanding(ctx, options); break;
@@ -454,21 +601,30 @@ export function drawAddedCinematicShotV188(ctx, current, { images = {}, local = 
     case 'recovery-transport': ridgeView(ctx, options); break;
     case 'recovery-commandos': ridgeView(ctx, { ...options, commandos: true }); break;
     case 'hub-spokes': hubSpokes(ctx, options); break;
-    default: if (!ANNEX_SCENES_V188[current.scene]) return false; ANNEX_SCENES_V188[current.scene](ctx, options);
+    default: if (!drawAnnex(ctx, current.scene, options)) return false;
   }
   caption(current.caption?.[lang]); return true;
 }
 /** Background of a dialogue shot staged in one of these scenes (the subtitle is drawn by the player). */
-export function drawAddedCinematicBackgroundV188(ctx, images, cinematicId, scene, { time = 0, reducedMotion = false, W = 1280, H = 720 } = {}) {
+export function drawAddedCinematicBackgroundV188(ctx, images, cinematicId, scene, { time = 0, reducedMotion = false, lang = 'fr', W = 1280, H = 720 } = {}) {
   if (!ADDED_CINEMATICS_V188[cinematicId] || !ADDED_CINEMATIC_SLOTS_V188[scene]) return false;
-  const options = { images, local: time, progress: .85, lang: 'fr', reducedMotion, W, H };
+  const options = { images, local: time, progress: .85, lang, reducedMotion, W, H };
+  if (ADDED_CINEMATICS_V188[cinematicId].shots.at(-1)?.scene === scene && drawMission(ctx, scene, options)) return true;
   if (scene === 'qz17-aft-quay') aftQuay(ctx, images, options);
   else if (scene === 'north-quay-stretcher') northQuayStretcher(ctx, options);
   else if (scene === 'recovery-ridge') ridgeView(ctx, { ...options, commandos: true, still: true });
   else if (scene === 'hub-spokes-dark') hubSpokes(ctx, { ...options, dark: true });
-  else if (ANNEX_SCENES_V188[scene]) ANNEX_SCENES_V188[scene](ctx, options);
+  else if (ADDED_CINEMATICS_V188[cinematicId].shots[1]?.scene === scene)
+    return drawAnnex(ctx, scene, { ...options, local: 7 + time, progress: 1 });
   else return false;
   return true;
 }
-/** Images these cinematics read (the UD-4L painting of CIN-10 only); null means « not one of these ». */
-export const addedCinematicSourcesV188 = id => id === 'cin-10-arriere' ? [DROPSHIP] : ADDED_CINEMATICS_V188[id] ? [] : null;
+/** Mission plates and sprites or one place per annex, plus the radio bust at the market. Other speakers are loaded by the player. */
+export function addedCinematicSourcesV188(id) {
+  const sources = missionSourcesPass10(id);
+  if (sources) return id === 'cin-10-arriere' ? [DROPSHIP, ...sources] : sources;
+  if (!Object.hasOwn(ADDED_CINEMATICS_V188, id)) return null;
+  const plate = ANNEX_ART_PASS9[ADDED_CINEMATICS_V188[id].shots[0].scene];
+  if (!plate) return [];
+  return id === 'cin-a-anneau' ? [plate.path, ANNEX_ART_PASS9.grue.path] : [plate.path];
+}

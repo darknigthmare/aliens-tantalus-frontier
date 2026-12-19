@@ -590,15 +590,22 @@ def main():
             capture(page, "04-public-prologue-tableau", "Public isolated prologue button; campaign save remains unchanged")
             page.locator("#leaveScene").click()
             check("Leaving the tableau preserves the exact campaign bytes", storage(page)[DLC_KEY] == stored_before_tableau)
+            game_document = page
             if not args.skip_title:
                 page.locator("#returnHost").click()
+                page.locator("#intro-v188").wait_for(state="detached")
                 page.locator("#title-start").wait_for(state="visible")
                 page.locator("#title-start").click()
+                page.locator("#title-dlc").click()
                 page.locator("#title-covenant").wait_for(state="visible")
                 check("Host title returns with Covenant in its public menu", page.locator("#title-covenant").is_visible())
                 page.locator("#title-covenant").click()
-                page.wait_for_url("**/dlc/covenant/?from=tantalus")
-                page.locator("#resume").wait_for(state="visible")
+                page.wait_for_url("**/dlc/expedition-voice/?x=covenant")
+                voice_frame = page.frame_locator("#expedition-voice-frame")
+                voice_frame.locator("#resume").wait_for(state="visible")
+                game_document = page.locator("#expedition-voice-frame").element_handle().content_frame()
+                check("Host voice frame targets the existing Covenant entry",
+                      page.locator("#expedition-voice-frame").get_attribute("src") == "/dlc/covenant/?from=tantalus")
                 check("Host menu opens the preserved Covenant campaign", storage(page)[DLC_KEY] == stored_before_tableau)
             check("All host profiles remain byte-identical", host_preserved(page))
 
@@ -740,7 +747,7 @@ def main():
                 partial_errors = []
                 partial_page.on("pageerror", lambda error: partial_errors.append(str(error)))
                 missing_phase = cycle["frames"][-1]
-                missing_path = page.evaluate("id=>CovenantSpritesV011.entries().find(row=>row.id===id).path", missing_phase)
+                missing_path = game_document.evaluate("id=>CovenantSpritesV011.entries().find(row=>row.id===id).path", missing_phase)
                 partial_page.route("**" + missing_path, lambda route: route.abort("failed"))
                 partial_page.goto(base + "/dlc/covenant/?qa=1", wait_until="load")
                 partial_page.wait_for_function("!!window.__COVENANT_QA__")
@@ -816,20 +823,43 @@ def main():
                             lambda route: route.abort("failed"))
             lake_page.goto(base + "/dlc/covenant/?qa=1", wait_until="load")
             lake_page.wait_for_function("!!window.__COVENANT_QA__")
-            lake_page.evaluate("""()=>{const q=__COVENANT_QA__;
-                q.go('landing',true);q.engine.state.weapon=false;q.resume();}""")
+            # The renderer also counts the title's necropolis panorama. Take
+            # the baseline in the same JS task as go(), before any landing frame.
+            prior_backgrounds = lake_page.evaluate("""()=>{const q=__COVENANT_QA__;
+                const count=q.renderer.spriteDrawsV011.background;
+                q.go('landing',true);q.engine.state.weapon=false;q.resume();return count;}""")
             lake_page.wait_for_function("CovenantSpritesV011.inspect().images.some(row=>row.id==='background-planet4-lake'&&row.status==='unavailable')")
             before_lake = observation(lake_page)
             lake_page.keyboard.down("ArrowRight")
             try:
-                lake_page.wait_for_timeout(300)
+                lake_page.wait_for_function("x=>__COVENANT_QA__.engine.state.player.x>x+10",
+                                            arg=before_lake["player"]["x"], timeout=5000)
             finally:
                 lake_page.keyboard.up("ArrowRight")
+            # A blank sky would also leave the PNG counter unchanged. Observe
+            # the inherited sky pass on a complete frame and restore its method.
+            native_sky = lake_page.evaluate("""()=>{
+              const q=__COVENANT_QA__,r=q.renderer;
+              let parent=Object.getPrototypeOf(CovenantSpriteRendererV011.prototype);
+              while(!Object.hasOwn(parent,'sky'))parent=Object.getPrototypeOf(parent);
+              const sky=parent.sky,before=JSON.stringify(q.snapshot());
+              let native=false;
+              parent.sky=function(...args){
+                if(this===r&&q.engine.room.id==='landing')native=true;
+                return sky.apply(this,args);
+              };
+              try{r.frame(0,{})}finally{parent.sky=sky}
+              return {native,pure:before===JSON.stringify(q.snapshot())};
+            }""")
             after_lake = observation(lake_page)
+            landing_backgrounds = after_lake["spriteDraws"]["background"] - prior_backgrounds
             check("An unavailable lake PNG retains the native landing background and real movement",
-                  after_lake["player"]["x"] > before_lake["player"]["x"] + 10
-                  and after_lake["spriteDraws"]["background"] == 0 and not lake_errors,
-                  {"expectedPNGFailure": True, "gameplayStateInjected": True, "pageErrors": lake_errors})
+                  before_lake["room"] == after_lake["room"] == "landing"
+                  and after_lake["player"]["x"] > before_lake["player"]["x"] + 10
+                  and landing_backgrounds == 0 and all(native_sky.values()) and not lake_errors,
+                  {"expectedPNGFailure": True, "gameplayStateInjected": True, "pageErrors": lake_errors,
+                   "priorBackgroundDraws": prior_backgrounds, "landingBackgroundDraws": landing_backgrounds,
+                   "nativeSky": native_sky, "playerX": [before_lake["player"]["x"], after_lake["player"]["x"]]})
             capture(lake_page, "fixture-missing-lake", "Prepared landing with only its lake PNG blocked; native sky fallback")
             lake_context.close()
 

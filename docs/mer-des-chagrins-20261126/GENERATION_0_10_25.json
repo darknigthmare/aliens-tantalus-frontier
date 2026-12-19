@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "version": "0.10.25",
+  "date": "2026-12-15",
+  "parentCommit": "6a34213d720a29b429d72488dee18e5fabbe63d1",
+  "newOriginalPngs": 3,
+  "successfulImageCalls": 3,
+  "admittedPngs": 3,
+  "supersededCandidates": [],
+  "refusedNewAssetIds": [],
+  "reusedProjectAssetIds": [],
+  "refusedRequests": [],
+  "generator": "image_gen",
+  "transparentBackground": true,
+  "pixelEditing": false,
+  "canonicalOneToOneCertified": false,
+  "projectSources": [
+    {
+      "path": "dlc/sea-of-sorrows/data/campaign.json",
+      "sha256": "9e6a975031967dc2a18709f24e6cc23523c2418c827c8af6ac09a63e6a0bddf0"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/src/core.js",
+      "sha256": "987dfd21417803619c2dfbe655f9daba090684d88a27ae3f406cf7988fb7001d"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker-walk-a.png",
+      "sha256": "5346662681f590e25e53dbd75da3360c345284254942cea9f717c5095317987d"
+    }
+  ],
+  "assets": [
+    {
+      "id": "characters/decker-cross-lift",
+      "label": "Decker · jambe levée",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker-cross-lift.png",
+      "sha256": "d32a74a8afa1ab8133551739f74869530a93563bd821fb35bf7c7f366f29431e",
+      "sizeBytes": 1848828,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Avant équipement, douze arrivées par sept liaisons conduisent dans huit salles du début de campagne.",
+      "adaptation": "Decker lève le pied pour passer le seuil. La silhouette reprend une image du projet. Les détails de la pose relèvent de l’adaptation du jeu.",
+      "roomIds": [
+        "s01",
+        "s02",
+        "s04",
+        "s05",
+        "s06",
+        "s07",
+        "s08",
+        "s09"
+      ],
+      "prompt": "Edit the supplied game sprite to make ONE new animation cel in the same exact art direction. Match this adult male's facial identity, haircut, skin tone, physique, realistic proportions, charcoal shirt, weathered warm grey field jacket, crossbody bag in front of viewer-side hip, cargo trousers, boots, colors, lighting and realistic painted detail. Right-facing exact side profile. Just beginning a careful high step over a metal threshold: viewer-near thigh on the right is lifted high, knee flexed about 90 degrees, lower leg hangs down towards floor, front boot pointing right with its toe half a shin above floor. His far leg is fully planted nearly vertically beneath him bearing his weight. Near arm angled backwards, far forearm forward and bent. Torso inclined a little forward, eyes attentive slightly downward at the step. Exactly two arms, two legs, both boots fully visible. A natural human step. KEEP the entire person centered with narrow but distinct margins on all sides. Portrait transparent 1024 x 1536 RGBA canvas. No other objects, no door or threshold visible, no floor, no shadow below the feet, no text, no glow, no scenery, just one isolated full body with clean transparent edges.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker-walk-a.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/characters/decker-walk-a.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "5346662681f590e25e53dbd75da3360c345284254942cea9f717c5095317987d"
+    },
+    {
+      "id": "characters/decker-cross-stride",
+      "label": "Decker · enjambée",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker-cross-stride.png",
+      "sha256": "8e208f2fb7da74bcf8a8a50de4c30c89c61f2c19dd4f5d0f6e1759a991d097c1",
+      "sizeBytes": 1692747,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Avant équipement, douze arrivées par sept liaisons conduisent dans huit salles du début de campagne.",
+      "adaptation": "Decker franchit le seuil et étend la jambe vers l’avant. La silhouette reprend une image du projet. Les détails de la pose relèvent de l’adaptation du jeu.",
+      "roomIds": [
+        "s01",
+        "s02",
+        "s04",
+        "s05",
+        "s06",
+        "s07",
+        "s08",
+        "s09"
+      ],
+      "prompt": "Edit the supplied game sprite to make ONE new animation cel in the same exact art direction. Match this adult male's facial identity, haircut, skin tone, physique, realistic proportions, charcoal shirt, weathered warm grey field jacket, crossbody bag in front of viewer-side hip, cargo trousers, boots, colors, lighting and realistic painted detail. Right-facing exact side profile. High step at its most extended as he crosses over an invisible high threshold. The viewer-near leg goes FORWARD to the right, thigh raised, knee bent, strong diagonal shin reaching DOWN AND OUT to the right and the boot extended ahead clearly off the ground, toes lifted. His straight far leg angled back pushes off, with only the toe contacting the ground. Very distinct long step silhouette, torso leaning forward, glancing down slightly. Near arm stretches backwards, far elbow forward and bent, empty hand relaxed. Exactly two arms, two legs, both boots fully visible. A natural human step. KEEP the entire person centered with narrow but distinct margins on all sides. Portrait transparent 1024 x 1536 RGBA canvas. No other objects, no door or threshold visible, no floor, no shadow below the feet, no text, no glow, no scenery, just one isolated full body with clean transparent edges.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker-walk-a.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/characters/decker-walk-a.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "5346662681f590e25e53dbd75da3360c345284254942cea9f717c5095317987d"
+    },
+    {
+      "id": "characters/decker-cross-land",
+      "label": "Decker · réception",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker-cross-land.png",
+      "sha256": "680de59e2041299469a0ed117b36747762d7ee5f401a1ab52be987d1a55990bf",
+      "sizeBytes": 1913343,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Avant équipement, douze arrivées par sept liaisons conduisent dans huit salles du début de campagne.",
+      "adaptation": "Le pied avant touche le sol et le buste s’abaisse. La silhouette reprend une image du projet. Les détails de la pose relèvent de l’adaptation du jeu.",
+      "roomIds": [
+        "s01",
+        "s02",
+        "s04",
+        "s05",
+        "s06",
+        "s07",
+        "s08",
+        "s09"
+      ],
+      "prompt": "Edit the supplied game sprite to make ONE new animation cel in the same exact art direction. Match this adult male's facial identity, haircut, skin tone, physique, realistic proportions, charcoal shirt, weathered warm grey field jacket, crossbody bag in front of viewer-side hip, cargo trousers, boots, colors, lighting and realistic painted detail. Right-facing exact side profile. Weight acceptance just after he has stepped over an invisible threshold: body weight is low on his bent front knee (viewer-near leg facing right), front boot fully planted on the floor flat slightly ahead of the hip. The other leg trails slightly behind, knee BENT, heel clearly raised off the ground, sole diagonally tilted with only toe still touching. Short compact stance, torso leaning forward from the hips. His near arm is relaxing down behind his bag while his far hand comes down in front of his waist as he regains balance. Exactly two arms, two legs, both boots fully visible. A natural human step. KEEP the entire person centered with narrow but distinct margins on all sides. Portrait transparent 1024 x 1536 RGBA canvas. No other objects, no door or threshold visible, no floor, no shadow below the feet, no text, no glow, no scenery, just one isolated full body with clean transparent edges.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker-walk-a.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/characters/decker-walk-a.png"
+      ],
+      "reused": false,
+      "provenance": "imagegen-new-source",
+      "referenceSha256": "5346662681f590e25e53dbd75da3360c345284254942cea9f717c5095317987d"
+    }
+  ]
+}

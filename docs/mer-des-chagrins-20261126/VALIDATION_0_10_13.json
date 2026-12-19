@@ -1,0 +1,879 @@
+{
+  "schema": 1,
+  "version": "0.10.13",
+  "date": "2026-12-14",
+  "parentCommit": "01a642cd8296fdb555ad423077921cc8fed1d742",
+  "generationRecord": "GENERATION_0_10_13.json",
+  "originalCampaignChanged": false,
+  "canonicalOneToOneCertified": false,
+  "fullNovelCompared": false,
+  "browserFullCampaignPlayed": false,
+  "visualChecks": 163,
+  "metadata": {
+    "verifiedPngFiles": 210,
+    "verifiedBytes": 418659456,
+    "uniquePngHashes": 210,
+    "historicalPngFilesUnchanged": 119,
+    "historicalInventorySha256": "5aaa154ce42483758ffc2693dd117938f3c50fd4f3b50d01c17c3c99d746ee7e",
+    "previousEditionPngAndMetadataUnchanged": 199,
+    "previousEditionAssetRowsSha256": "ea7594cda0e27ef798eefbf41226ca4040a38c428a1d267aa1e96b94656bd7e0",
+    "newThisEditionPngFiles": 11,
+    "newSourcePngFiles": 91,
+    "categories": {
+      "characters": 47,
+      "corpses": 1,
+      "creatures": 2,
+      "decor": 55,
+      "devices": 6,
+      "doors": 5,
+      "effects": 6,
+      "equipment": 22,
+      "objectives": 5,
+      "obstacles": 6,
+      "organic": 1,
+      "parasites": 2,
+      "planets": 2,
+      "stretchers": 2,
+      "terrain": 22,
+      "weapons": 4,
+      "backdrop": 22
+    },
+    "browserGameplayCertified": false
+  },
+  "inputs": [
+    {
+      "path": "dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json",
+      "sha256": "b90d549bd532bab4813820502795421d1dfd586d871fae6d3f5c72059dd115f8"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/RUNTIME_MANIFEST.json",
+      "sha256": "064ea9c234446239056206287ceca621995a66fb66064d68af74f56cafe97a44"
+    },
+    {
+      "path": "docs/mer-des-chagrins-20261126/GENERATION_0_10_13.json",
+      "sha256": "d9adbbb5298956202460f77762d9e7bf351b2f933ebbe3b4d430d95a11026f9f"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/data/campaign.json",
+      "sha256": "9e6a975031967dc2a18709f24e6cc23523c2418c827c8af6ac09a63e6a0bddf0"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/data/fidelity.json",
+      "sha256": "d96799d500c58e5cad44cb9042aacc569fe7b998569f738f97bb6f9e58b28359"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/src/core.js",
+      "sha256": "987dfd21417803619c2dfbe655f9daba090684d88a27ae3f406cf7988fb7001d"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/qa/tactical.cjs",
+      "sha256": "f5f6a7f59a2d202cbdf244b5c239d66d8b3399ea87eb72f0cb67dc04e820d618"
+    }
+  ],
+  "workLedger": {
+    "itemCount": 576,
+    "counts": {
+      "resolved-for-declared-scope": 473,
+      "partially-implemented": 18,
+      "open": 85
+    },
+    "priorResolved": 463,
+    "changedToResolved": 10
+  },
+  "engineJourneys": [
+    {
+      "presentation": "HYBRID",
+      "difficulty": "exploration",
+      "passed": true,
+      "objectives": 33,
+      "rooms": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s06",
+        "s05",
+        "s07",
+        "s08",
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s41",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s42",
+        "s47",
+        "s48",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s43",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s44",
+        "s30",
+        "s31",
+        "s32",
+        "s33",
+        "s34",
+        "s35",
+        "s45",
+        "s49",
+        "s50",
+        "s36",
+        "s46",
+        "s37",
+        "s38",
+        "s39",
+        "s40"
+      ],
+      "ticks": 20201,
+      "simulationSeconds": 1010.0499999996291
+    },
+    {
+      "presentation": "CLASSIC",
+      "difficulty": "exploration",
+      "passed": true,
+      "objectives": 33,
+      "rooms": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s06",
+        "s05",
+        "s07",
+        "s08",
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s41",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s42",
+        "s47",
+        "s48",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s43",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s44",
+        "s30",
+        "s31",
+        "s32",
+        "s33",
+        "s34",
+        "s35",
+        "s45",
+        "s49",
+        "s50",
+        "s36",
+        "s46",
+        "s37",
+        "s38",
+        "s39",
+        "s40"
+      ],
+      "ticks": 20467,
+      "simulationSeconds": 1023.349999999617
+    }
+  ],
+  "browser": {
+    "engine": "Chromium",
+    "version": "154.0.8037.57",
+    "source": "Local HTTP, dlc/sea-of-sorrows-visual/?qa",
+    "viewport": [
+      1220,
+      780
+    ],
+    "errors": [],
+    "method": "Reprises de sauvegardes obtenues en exploration. Sélection et annulation du guidage sur la carte, nouvelle sélection, interaction de proximité, contrôle de l’image sur Canvas et de la réplique, retour au repos. Les captures sont des témoins locaux en mode hybride.",
+    "reviews": [
+      {
+        "mode": "HYBRID",
+        "actor": "rand",
+        "room": "s01",
+        "cleared": true,
+        "selected": "rand",
+        "unchanged": true,
+        "near": "rand",
+        "pose": "characters/rand-dialogue",
+        "idle": "characters/rand",
+        "drawn": [
+          "characters/rand-dialogue"
+        ],
+        "match": true,
+        "title": "Lucas Rand",
+        "image": "characters/rand-dialogue",
+        "visible": [
+          200,
+          289
+        ],
+        "released": true,
+        "preserve": true,
+        "captureSha256": "946fd7856c71494b697c15e18972e1ae66b1bad7245043ede37c8855cab02c2f",
+        "restored": true,
+        "inactive": true
+      },
+      {
+        "mode": "HYBRID",
+        "actor": "badejo",
+        "room": "s02",
+        "cleared": true,
+        "selected": "badejo",
+        "unchanged": true,
+        "near": "badejo",
+        "pose": "characters/badejo-dialogue",
+        "idle": "characters/badejo",
+        "drawn": [
+          "characters/badejo-dialogue"
+        ],
+        "match": true,
+        "title": "Badejo",
+        "image": "characters/badejo-dialogue",
+        "visible": [
+          200,
+          289
+        ],
+        "released": true,
+        "preserve": true,
+        "captureSha256": "97e51b4f6d9a81d23220e70210a3978a64de8e4532d111f4163a8ec673af40ca",
+        "restored": true,
+        "inactive": true
+      },
+      {
+        "mode": "HYBRID",
+        "actor": "bronson",
+        "room": "s02",
+        "cleared": true,
+        "selected": "bronson",
+        "unchanged": true,
+        "near": "bronson",
+        "pose": "characters/bronson-dialogue",
+        "idle": "characters/bronson",
+        "drawn": [
+          "characters/bronson-dialogue"
+        ],
+        "match": true,
+        "title": "Bronson",
+        "image": "characters/bronson-dialogue",
+        "visible": [
+          200,
+          289
+        ],
+        "released": true,
+        "preserve": true,
+        "captureSha256": "8c1aa869e94471bdac69f5bc7638a0d053a1cff91b930819fc0d3dc8a6554917",
+        "restored": true,
+        "inactive": true
+      },
+      {
+        "mode": "HYBRID",
+        "actor": "medic",
+        "room": "s03",
+        "cleared": true,
+        "selected": "medic",
+        "unchanged": true,
+        "near": "medic",
+        "pose": "characters/carlyle-physician-dialogue",
+        "idle": "characters/carlyle-physician",
+        "drawn": [
+          "characters/carlyle-physician-dialogue"
+        ],
+        "match": true,
+        "title": "Équipe médicale",
+        "image": "characters/carlyle-physician-dialogue",
+        "visible": [
+          200,
+          289
+        ],
+        "released": true,
+        "preserve": true,
+        "captureSha256": "6aee88e8dae2acd842feef94ec67e56aab6f48b387d358a822f91f649109bb7a",
+        "restored": true,
+        "inactive": true
+      },
+      {
+        "mode": "HYBRID",
+        "actor": "harriman",
+        "room": "s04",
+        "cleared": true,
+        "selected": "harriman",
+        "unchanged": true,
+        "near": "harriman",
+        "pose": "characters/harriman-dialogue",
+        "idle": "characters/harriman",
+        "drawn": [
+          "characters/harriman-dialogue"
+        ],
+        "match": true,
+        "title": "Walter Harriman",
+        "image": "characters/harriman-dialogue",
+        "visible": [
+          200,
+          289
+        ],
+        "released": true,
+        "preserve": true,
+        "captureSha256": "6afd5572bfbd176b7bc8df2ffafe30c562d03708fa140946d691aecd8b28d8f2",
+        "restored": true,
+        "inactive": true
+      },
+      {
+        "mode": "HYBRID",
+        "actor": "medic",
+        "room": "s06",
+        "cleared": true,
+        "selected": "medic",
+        "unchanged": true,
+        "near": "medic",
+        "pose": "characters/medic-dialogue",
+        "idle": "characters/medic",
+        "drawn": [
+          "characters/medic-dialogue"
+        ],
+        "match": true,
+        "title": "Équipe médicale",
+        "image": "characters/medic-dialogue",
+        "visible": [
+          200,
+          289
+        ],
+        "released": true,
+        "preserve": true,
+        "captureSha256": "50c998397b0846ad102ccaf1262c8c6ede35026a25704c8d65b7e2f900f00b67",
+        "restored": true,
+        "inactive": true
+      },
+      {
+        "mode": "HYBRID",
+        "actor": "rollins",
+        "room": "s08",
+        "cleared": true,
+        "selected": "rollins",
+        "unchanged": true,
+        "near": "rollins",
+        "pose": "characters/rollins-dialogue",
+        "idle": "characters/rollins",
+        "drawn": [
+          "characters/rollins-dialogue"
+        ],
+        "match": true,
+        "title": "Andrea Rollins",
+        "image": "characters/rollins-dialogue",
+        "visible": [
+          200,
+          289
+        ],
+        "released": true,
+        "preserve": true,
+        "captureSha256": "00d286e6cd6777e4a2ed52bfc99bafb03c33c8f448e4d94192714814c871d809",
+        "restored": true,
+        "inactive": true
+      },
+      {
+        "mode": "HYBRID",
+        "actor": "adams",
+        "room": "s09",
+        "cleared": true,
+        "selected": "adams",
+        "unchanged": true,
+        "near": "adams",
+        "pose": "characters/adams-dialogue",
+        "idle": "characters/adams",
+        "drawn": [
+          "characters/adams-dialogue"
+        ],
+        "match": true,
+        "title": "Adams",
+        "image": "characters/adams-dialogue",
+        "visible": [
+          200,
+          289
+        ],
+        "released": true,
+        "preserve": true,
+        "captureSha256": "82c1f0093f39eec3c2d4fd2d0becae816ebe99fe78d56221a72fe0d08817deea",
+        "restored": true,
+        "inactive": true
+      },
+      {
+        "mode": "HYBRID",
+        "actor": "elway",
+        "room": "s10",
+        "cleared": true,
+        "selected": "elway",
+        "unchanged": true,
+        "near": "elway",
+        "pose": "characters/elway-dialogue",
+        "idle": "characters/elway",
+        "drawn": [
+          "characters/elway-dialogue"
+        ],
+        "match": true,
+        "title": "Elway",
+        "image": "characters/elway-dialogue",
+        "visible": [
+          200,
+          289
+        ],
+        "released": true,
+        "preserve": true,
+        "captureSha256": "bf91c985e8c9775d28329202eddb8e9014cbbed7777fffc4557efc9ea2396572",
+        "restored": true,
+        "inactive": true
+      },
+      {
+        "mode": "HYBRID",
+        "actor": "adams",
+        "room": "s12",
+        "cleared": true,
+        "selected": "adams",
+        "unchanged": true,
+        "near": "adams",
+        "pose": "characters/adams-dialogue",
+        "idle": "characters/adams",
+        "drawn": [
+          "characters/adams-dialogue"
+        ],
+        "match": true,
+        "title": "Adams",
+        "image": "characters/adams-dialogue",
+        "visible": [
+          200,
+          289
+        ],
+        "released": true,
+        "preserve": true,
+        "restored": true,
+        "inactive": true
+      },
+      {
+        "mode": "HYBRID",
+        "actor": "cho",
+        "room": "s16",
+        "cleared": true,
+        "selected": "cho",
+        "unchanged": true,
+        "near": "cho",
+        "pose": "characters/cho-dialogue",
+        "idle": "characters/cho",
+        "drawn": [
+          "characters/cho-dialogue"
+        ],
+        "match": true,
+        "title": "Cho",
+        "image": "characters/cho-dialogue",
+        "visible": [
+          200,
+          289
+        ],
+        "released": true,
+        "preserve": true,
+        "captureSha256": "a76b347d747008e4daa9aa4a16789895c38798ad6a6d0e00e6c158a9fc775cd5",
+        "restored": true,
+        "inactive": true
+      },
+      {
+        "mode": "HYBRID",
+        "actor": "rollins",
+        "room": "s38",
+        "cleared": true,
+        "selected": "rollins",
+        "unchanged": true,
+        "near": "rollins",
+        "pose": "characters/rollins-dialogue",
+        "idle": "characters/rollins",
+        "drawn": [
+          "characters/rollins-dialogue"
+        ],
+        "match": true,
+        "title": "Andrea Rollins",
+        "image": "characters/rollins-dialogue",
+        "visible": [
+          200,
+          289
+        ],
+        "released": true,
+        "preserve": true,
+        "restored": true,
+        "inactive": true
+      },
+      {
+        "mode": "HYBRID",
+        "actor": "cherbourg",
+        "room": "s39",
+        "cleared": true,
+        "selected": "cherbourg",
+        "unchanged": true,
+        "near": "cherbourg",
+        "pose": "characters/cherbourg-dialogue",
+        "idle": "characters/cherbourg",
+        "drawn": [
+          "characters/cherbourg-dialogue"
+        ],
+        "match": true,
+        "title": "Cherbourg",
+        "image": "characters/cherbourg-dialogue",
+        "visible": [
+          200,
+          289
+        ],
+        "released": true,
+        "preserve": true,
+        "captureSha256": "2bbc0a222a569be67efb053b996c041c189bff45c96020117154c36c9d3a4be1",
+        "restored": true,
+        "inactive": true
+      },
+      {
+        "mode": "CLASSIC",
+        "actor": "rand",
+        "room": "s01",
+        "cleared": true,
+        "selected": "rand",
+        "unchanged": true,
+        "near": "rand",
+        "pose": "characters/rand-dialogue",
+        "idle": "characters/rand",
+        "drawn": [
+          "characters/rand-dialogue"
+        ],
+        "match": true,
+        "title": "Lucas Rand",
+        "image": "characters/rand-dialogue",
+        "visible": [
+          200,
+          289
+        ],
+        "released": true,
+        "preserve": true,
+        "restored": true,
+        "inactive": true
+      },
+      {
+        "mode": "CLASSIC",
+        "actor": "badejo",
+        "room": "s02",
+        "cleared": true,
+        "selected": "badejo",
+        "unchanged": true,
+        "near": "badejo",
+        "pose": "characters/badejo-dialogue",
+        "idle": "characters/badejo",
+        "drawn": [
+          "characters/badejo-dialogue"
+        ],
+        "match": true,
+        "title": "Badejo",
+        "image": "characters/badejo-dialogue",
+        "visible": [
+          200,
+          289
+        ],
+        "released": true,
+        "preserve": true,
+        "restored": true,
+        "inactive": true
+      },
+      {
+        "mode": "CLASSIC",
+        "actor": "bronson",
+        "room": "s02",
+        "cleared": true,
+        "selected": "bronson",
+        "unchanged": true,
+        "near": "bronson",
+        "pose": "characters/bronson-dialogue",
+        "idle": "characters/bronson",
+        "drawn": [
+          "characters/bronson-dialogue"
+        ],
+        "match": true,
+        "title": "Bronson",
+        "image": "characters/bronson-dialogue",
+        "visible": [
+          200,
+          289
+        ],
+        "released": true,
+        "preserve": true,
+        "restored": true,
+        "inactive": true
+      },
+      {
+        "mode": "CLASSIC",
+        "actor": "medic",
+        "room": "s03",
+        "cleared": true,
+        "selected": "medic",
+        "unchanged": true,
+        "near": "medic",
+        "pose": "characters/carlyle-physician-dialogue",
+        "idle": "characters/carlyle-physician",
+        "drawn": [
+          "characters/carlyle-physician-dialogue"
+        ],
+        "match": true,
+        "title": "Équipe médicale",
+        "image": "characters/carlyle-physician-dialogue",
+        "visible": [
+          200,
+          289
+        ],
+        "released": true,
+        "preserve": true,
+        "restored": true,
+        "inactive": true
+      },
+      {
+        "mode": "CLASSIC",
+        "actor": "harriman",
+        "room": "s04",
+        "cleared": true,
+        "selected": "harriman",
+        "unchanged": true,
+        "near": "harriman",
+        "pose": "characters/harriman-dialogue",
+        "idle": "characters/harriman",
+        "drawn": [
+          "characters/harriman-dialogue"
+        ],
+        "match": true,
+        "title": "Walter Harriman",
+        "image": "characters/harriman-dialogue",
+        "visible": [
+          200,
+          289
+        ],
+        "released": true,
+        "preserve": true,
+        "restored": true,
+        "inactive": true
+      },
+      {
+        "mode": "CLASSIC",
+        "actor": "medic",
+        "room": "s06",
+        "cleared": true,
+        "selected": "medic",
+        "unchanged": true,
+        "near": "medic",
+        "pose": "characters/medic-dialogue",
+        "idle": "characters/medic",
+        "drawn": [
+          "characters/medic-dialogue"
+        ],
+        "match": true,
+        "title": "Équipe médicale",
+        "image": "characters/medic-dialogue",
+        "visible": [
+          200,
+          289
+        ],
+        "released": true,
+        "preserve": true,
+        "restored": true,
+        "inactive": true
+      },
+      {
+        "mode": "CLASSIC",
+        "actor": "rollins",
+        "room": "s08",
+        "cleared": true,
+        "selected": "rollins",
+        "unchanged": true,
+        "near": "rollins",
+        "pose": "characters/rollins-dialogue",
+        "idle": "characters/rollins",
+        "drawn": [
+          "characters/rollins-dialogue"
+        ],
+        "match": true,
+        "title": "Andrea Rollins",
+        "image": "characters/rollins-dialogue",
+        "visible": [
+          200,
+          289
+        ],
+        "released": true,
+        "preserve": true,
+        "restored": true,
+        "inactive": true
+      },
+      {
+        "mode": "CLASSIC",
+        "actor": "adams",
+        "room": "s09",
+        "cleared": true,
+        "selected": "adams",
+        "unchanged": true,
+        "near": "adams",
+        "pose": "characters/adams-dialogue",
+        "idle": "characters/adams",
+        "drawn": [
+          "characters/adams-dialogue"
+        ],
+        "match": true,
+        "title": "Adams",
+        "image": "characters/adams-dialogue",
+        "visible": [
+          200,
+          289
+        ],
+        "released": true,
+        "preserve": true,
+        "restored": true,
+        "inactive": true
+      },
+      {
+        "mode": "CLASSIC",
+        "actor": "elway",
+        "room": "s10",
+        "cleared": true,
+        "selected": "elway",
+        "unchanged": true,
+        "near": "elway",
+        "pose": "characters/elway-dialogue",
+        "idle": "characters/elway",
+        "drawn": [
+          "characters/elway-dialogue"
+        ],
+        "match": true,
+        "title": "Elway",
+        "image": "characters/elway-dialogue",
+        "visible": [
+          200,
+          289
+        ],
+        "released": true,
+        "preserve": true,
+        "restored": true,
+        "inactive": true
+      },
+      {
+        "mode": "CLASSIC",
+        "actor": "adams",
+        "room": "s12",
+        "cleared": true,
+        "selected": "adams",
+        "unchanged": true,
+        "near": "adams",
+        "pose": "characters/adams-dialogue",
+        "idle": "characters/adams",
+        "drawn": [
+          "characters/adams-dialogue"
+        ],
+        "match": true,
+        "title": "Adams",
+        "image": "characters/adams-dialogue",
+        "visible": [
+          200,
+          289
+        ],
+        "released": true,
+        "preserve": true,
+        "restored": true,
+        "inactive": true
+      },
+      {
+        "mode": "CLASSIC",
+        "actor": "cho",
+        "room": "s16",
+        "cleared": true,
+        "selected": "cho",
+        "unchanged": true,
+        "near": "cho",
+        "pose": "characters/cho-dialogue",
+        "idle": "characters/cho",
+        "drawn": [
+          "characters/cho-dialogue"
+        ],
+        "match": true,
+        "title": "Cho",
+        "image": "characters/cho-dialogue",
+        "visible": [
+          200,
+          289
+        ],
+        "released": true,
+        "preserve": true,
+        "restored": true,
+        "inactive": true
+      },
+      {
+        "mode": "CLASSIC",
+        "actor": "rollins",
+        "room": "s38",
+        "cleared": true,
+        "selected": "rollins",
+        "unchanged": true,
+        "near": "rollins",
+        "pose": "characters/rollins-dialogue",
+        "idle": "characters/rollins",
+        "drawn": [
+          "characters/rollins-dialogue"
+        ],
+        "match": true,
+        "title": "Andrea Rollins",
+        "image": "characters/rollins-dialogue",
+        "visible": [
+          200,
+          289
+        ],
+        "released": true,
+        "preserve": true,
+        "restored": true,
+        "inactive": true
+      },
+      {
+        "mode": "CLASSIC",
+        "actor": "cherbourg",
+        "room": "s39",
+        "cleared": true,
+        "selected": "cherbourg",
+        "unchanged": true,
+        "near": "cherbourg",
+        "pose": "characters/cherbourg-dialogue",
+        "idle": "characters/cherbourg",
+        "drawn": [
+          "characters/cherbourg-dialogue"
+        ],
+        "match": true,
+        "title": "Cherbourg",
+        "image": "characters/cherbourg-dialogue",
+        "visible": [
+          200,
+          289
+        ],
+        "released": true,
+        "preserve": true,
+        "restored": true,
+        "inactive": true
+      }
+    ]
+  }
+}

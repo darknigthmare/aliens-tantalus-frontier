@@ -1,7 +1,7 @@
 import { publicEarthDlcPathAdmissionV12, earthRecoveryFileV11, verifyEarthDlcV12 } from './public-alien-earth-dlc-admissions.mjs';
 import { riverOfPainPathAdmission, verifyRiverOfPainRuntime } from './river-of-pain-distribution.mjs';
 import { expeditionVoicePathAdmission20261206, verifyExpeditionVoice20261206 } from './public-expedition-voice-20261206.mjs';
-import { publicAlienBlackoutPathAdmission20261206, verifyAlienBlackoutRecovery20261206 } from './public-alien-blackout-admissions-20261206.mjs';
+import { publicAlienBlackoutArtPathAdmissionPass8, verifyAlienBlackoutArtPass8 } from './public-alien-blackout-art-pass8.mjs';
 import { MER_CATALOG_20261206 } from './mer-des-chagrins-catalog-20261206.mjs';
 import { publicChatgptArchivePathAdmission20261202, verifyChatgptArchive20261202 } from './public-chatgpt-archive-admissions-20261202.mjs';
 import { publicCovenantPathAdmissionV011 } from './public-covenant-admissions-v011.mjs';
@@ -19,6 +19,9 @@ import { horsDesOmbresPathAdmissionV010, verifyHorsDesOmbresV010 } from './hors-
 import { DEV_TOOLS_FILES_V188, isDevToolsPublicPathV188 } from './build-dev-tools-v188.mjs';
 import { publicAliens1986DlcPathAdmission, aliens1986RecoveryFile, verifyAliens1986DlcAdmissions } from './public-aliens1986-dlc-admissions.mjs';
 import { publicFiorinaSpritePathAdmissionV115, verifyFiorinaSpriteAdmissionsV115 } from './public-fiorina-sprite-admissions-v115.mjs';
+import { publicFiorinaCoatPathAdmissionV118, verifyFiorinaCoatAdmissionsV118 } from './public-fiorina-coat-v118.mjs';
+import { publicAvpReferencePathAdmissionV003, verifyAvpReferenceIllustrationsV003 } from './public-avp-reference-v003.mjs';
+import { publicAliensFurniturePathAdmissionV131, verifyAliensFurnitureV131 } from './public-aliens-furniture-v131.mjs';
 import { publicXenoProductionPathAdmissionV206, verifyXenoProductionAdmissionsV206 } from './public-xeno-production-admissions-v206.mjs';
 import { publicXenoVisualPathAdmissionV205, verifyXenoVisualAdmissionsV205 } from './public-xeno-visual-admissions-v205.mjs';
 import { publicXenoPriorityPathAdmissionV204, verifyXenoPriorityAdmissionsV204 } from './public-xeno-priority-admissions-v204.mjs';
@@ -63,10 +66,31 @@ import { publicCostumePathAdmissionV183, verifyPublicCostumeAdmissionsV183 } fro
 import { publicCostumePathAdmissionV184, verifyPublicCostumeAdmissionsV184 } from './public-costume-admissions-v184.mjs';
 import { publicCostumePathAdmissionV185, verifyPublicCostumeAdmissionsV185 } from './public-costume-admissions-v185.mjs';
 import { publicCostumePathAdmissionV186, verifyPublicCostumeAdmissionsV186 } from './public-costume-admissions-v186.mjs';
+import { publicCostumePathAdmissionV187, verifyPublicCostumeAdmissionsV187 } from './public-costume-admissions-v187.mjs';
 import { publicVoyageArtPathAdmissionV190, verifyPublicVoyageArtV190 } from './public-voyage-art-v190.mjs';
 import { publicVoyageCanopyPathAdmissionV191, verifyPublicVoyageCanopyV191 } from './public-voyage-canopy-v191.mjs';
 import { publicVoyageNavigationPathAdmissionV192, verifyPublicVoyageNavigationV192 } from './public-voyage-navigation-v192.mjs';
 import { publicConfrontationArtPathAdmissionV192, verifyPublicConfrontationArtV192 } from './public-confrontation-art-v192.mjs';
+import { publicBioforgePortraitPathAdmissionV193, verifyPublicBioforgePortraitsV193 } from './public-bioforge-portraits-v193.mjs';
+import { publicHiveWorldGanglionPathAdmissionPass8, verifyPublicHiveWorldGanglionAdmissionsPass8 } from './public-hive-world-ganglion-admissions-pass8.mjs';
+import { publicAnnexArtPathAdmissionPass9, verifyPublicAnnexArtPass9 } from './public-annex-art-pass9.mjs';
+import { publicHiveWorldOrgansPathAdmissionPass9, verifyPublicHiveWorldOrgansPass9 } from './public-hive-world-organs-pass9.mjs';
+import { publicRouteDepotArtPathAdmissionPass9, verifyPublicRouteDepotArtPass9 } from './public-route-depot-art-pass9.mjs';
+import { publicMissionArtPathAdmissionPass10, verifyPublicMissionArtPass10 } from './public-mission-art-pass10.mjs';
+import { publicHiveWorldNucleusPathAdmissionPass10, verifyPublicHiveWorldNucleusPass10 } from './public-hive-world-nucleus-pass10.mjs';
+import { publicPlayerEnsemblesPathAdmissionPass11, verifyPublicPlayerEnsemblesPass11 } from './public-player-ensembles-pass11.mjs';
+import { publicPlayerEnsemblesPathAdmissionPass13, verifyPublicPlayerEnsemblesPass13 } from './public-player-ensembles-pass13.mjs';
+import { publicPlayerEnsemblesPathAdmissionPass14, verifyPublicPlayerEnsemblesPass14 } from './public-player-ensembles-pass14.mjs';
+import { publicPlayerEnsemblesPathAdmissionPass15, verifyPublicPlayerEnsemblesPass15 } from './public-player-ensembles-pass15.mjs';
+import { publicPlayerEnsemblesPathAdmissionPass19, verifyPublicPlayerEnsemblesPass19 } from './public-player-ensembles-pass19.mjs';
+import { publicPlayerEnsemblesPathAdmissionPass18, verifyPublicPlayerEnsemblesPass18 } from './public-player-ensembles-pass18.mjs';
+import { publicCovenantCyclesPathAdmissionPass13, verifyPublicCovenantCyclesPass13 } from './public-covenant-cycles-pass13.mjs';
+import { publicCovenantFaunaPathAdmissionPass14, verifyPublicCovenantFaunaPass14 } from './public-covenant-fauna-pass14.mjs';
+import { publicCovenantCrewPathAdmissionPass15, verifyPublicCovenantCrewPass15 } from './public-covenant-crew-pass15.mjs';
+import { publicCampaignArtPathAdmissionPass16, verifyPublicCampaignArtPass16 } from './public-campaign-art-pass16.mjs';
+import { publicCampaignArtPathAdmissionPass17, verifyPublicCampaignArtPass17 } from './public-campaign-art-pass17.mjs';
+import { publicCampaignArtPathAdmissionPass18, verifyPublicCampaignArtPass18 } from './public-campaign-art-pass18.mjs';
+import { publicCampaignArtPathAdmissionPass19, verifyPublicCampaignArtPass19 } from './public-campaign-art-pass19.mjs';
 import { publicStoryDossierArtPathAdmissionV188, verifyPublicStoryDossierArtV188 } from './public-story-dossier-art-v188.mjs';
 import { publicStoryDossierArtPathAdmissionV189, verifyPublicStoryDossierArtV189 } from './public-story-dossier-art-v189.mjs';
 import { publicXenoSpritePathAdmissionV189, verifyXenoSpriteAdmissionsV189 } from './public-xeno-sprite-admissions-v189.mjs';
@@ -88,6 +112,14 @@ const ROOT_FILES = new Set([
   'xeno-trials.html', 'xeno-trials-standalone.css'
 ]);
 const SCRIPT_FILES = new Set([
+  'public-aliens-furniture-v131.mjs', 'verify-aliens1986-furniture-v131.mjs', 'qa-aliens1986-furniture-v131.mjs',
+  'public-hive-world-ganglion-admissions-pass8.mjs', 'verify-hive-world-ganglion-art-pass8.mjs', 'qa-hive-world-ganglion-art-pass8.py',
+  'qa-xeno-trials-armorsuit-v250.mjs',
+  'public-bioforge-portraits-v193.mjs', 'verify-bioforge-portraits-v193.mjs', 'qa-bioforge-portraits-v193.mjs',
+  'public-avp-reference-v003.mjs', 'verify-avp-reference-v003.mjs', 'qa-avp-reference-v003.mjs',
+  'verify-bibles-continuation-pass8-20261210.mjs',
+  'public-fiorina-coat-v118.mjs', 'verify-fiorina-coat-v118.mjs', 'qa-fiorina-coat-v118.mjs',
+  'public-costume-admissions-v187.mjs', 'verify-costume-parts-v187.mjs', 'qa-costume-parts-v187.py',
   'verify-bibles-continuation-pass3-20261202.mjs',
   'public-costume-admissions-v183.mjs',
   'verify-costume-parts-v183.mjs',
@@ -2044,7 +2076,344 @@ const AVP_REFERENCE_SOURCE_FILES_V002 = new Set([
   'assets/openai/sprites/avp2004-reference-v002/queen-machine-avp2004-v001.png'
 ]);
 
+const BIBLES_SOURCE_ONLY_PASS9_20261212 = new Set([
+  'docs/development/BIBLES_CONTINUATION_PASS9_20261212.json',
+  'docs/development/TANTALUS_SUIVI_BIBLES_PASS9_20261212.xlsx',
+  'docs/development/ANNEX_ART_PASS9_20261212.json',
+  'docs/development/HIVE_WORLD_ORGANS_PASS9_20261212.json',
+  'docs/development/ROUTE_DEPOT_ART_PASS9_20261212.json',
+  'docs/development/HORS_DES_OMBRES_ART_PASS9_20261212.json',
+  'scripts/verify-bibles-continuation-pass9-20261212.mjs',
+  'scripts/verify-route-depot-art-pass9.mjs',
+  'scripts/public-annex-art-pass9.mjs',
+  'scripts/public-hive-world-organs-pass9.mjs',
+  'scripts/public-route-depot-art-pass9.mjs',
+]);
+
+const BIBLES_SOURCE_ONLY_PASS10_20261212 = new Set([
+  'docs/development/BIBLES_CONTINUATION_PASS10_20261212.json',
+  'docs/development/TANTALUS_SUIVI_BIBLES_PASS10_20261212.xlsx',
+  'docs/development/MISSION_ART_PASS10_20261212.json',
+  'docs/development/HIVE_WORLD_ART_PASS10_20261212.json',
+  'docs/development/MUSIC_PASS10_20261212.json',
+  'scripts/verify-bibles-continuation-pass10-20261212.mjs',
+  'scripts/verify-mission-art-pass10.mjs',
+  'scripts/verify-music-pass10.mjs',
+  'scripts/public-mission-art-pass10.mjs',
+  'scripts/public-hive-world-nucleus-pass10.mjs',
+  'scripts/compose-music-pass10.py',
+]);
+
+const BIBLES_SOURCE_ONLY_PASS11_20261212 = new Set([
+  'docs/development/BIBLES_CONTINUATION_PASS11_20261212.json',
+  'docs/development/TANTALUS_SUIVI_BIBLES_PASS11_20261212.xlsx',
+  'docs/development/PLAYER_ENSEMBLES_PASS11_20261212.json',
+  'docs/development/ROUTE_DEPOT_CROSSING_PASS11_20261212.json',
+  'docs/development/MUSIC_PASS11_20261212.json',
+  'scripts/verify-bibles-continuation-pass11-20261212.mjs',
+  'scripts/verify-route-depot-crossing-pass11.mjs',
+  'scripts/verify-music-pass11.mjs',
+  'scripts/compose-music-pass11.py',
+]);
+
+const BIBLES_SOURCE_ONLY_PASS12_20261213 = new Set([
+  'docs/development/BIBLES_CONTINUATION_PASS12_20261213.json',
+  'docs/development/TANTALUS_SUIVI_BIBLES_PASS12_20261213.xlsx',
+  'docs/development/PLAYER_ENSEMBLES_PASS12_20261213.json',
+  'docs/development/MUSIC_PASS12_20261213.json',
+  'docs/development/COVENANT_SURFACE_PASS12_20261213.json',
+  'scripts/verify-bibles-continuation-pass12-20261213.mjs',
+  'scripts/verify-music-pass12.mjs',
+  'scripts/verify-player-ensembles-pass12.mjs',
+  'scripts/verify-mer-routes-pass12-20261213.mjs',
+  'scripts/verify-covenant-passages-pass12.mjs',
+  'scripts/qa-player-ensembles-pass12.py',
+  'scripts/compose-music-pass12.py',
+  'scripts/qa-music-pass12.py',
+]);
+
+const BIBLES_SOURCE_ONLY_PASS13_20261213 = new Set([
+  'docs/development/BIBLES_CONTINUATION_PASS13_20261213.json',
+  'docs/development/TANTALUS_SUIVI_BIBLES_PASS13_20261213.xlsx',
+  'docs/development/COVENANT_PASS13_20261213.json',
+  'docs/development/FRONTS_PASS13_20261213.json',
+  'scripts/verify-bibles-continuation-pass13-20261213.mjs',
+  'scripts/verify-mer-scenes-pass13-20261213.mjs',
+  'scripts/verify-fronts-pass13.mjs',
+  'scripts/verify-covenant-cycles-pass13.mjs',
+  'scripts/qa-fronts-pass13.py',
+  'scripts/qa-covenant-cycles-pass13.py',
+  'scripts/public-covenant-cycles-pass13.mjs',
+  'docs/development/PLAYER_ENSEMBLES_PASS13_20261213.json',
+]);
+
+const BIBLES_SOURCE_ONLY_PASS14_20261213 = new Set([
+  'docs/development/BIBLES_CONTINUATION_PASS14_20261213.json',
+  'docs/development/TANTALUS_SUIVI_BIBLES_PASS14_20261213.xlsx',
+  'docs/development/PLAYER_ENSEMBLES_PASS14_20261213.json',
+  'docs/development/FRONTS_PASS14_20261213.json',
+  'docs/development/COVENANT_PASS14_20261213.json',
+  'scripts/verify-bibles-continuation-pass14-20261213.mjs',
+  'scripts/verify-mer-passages-pass14-20261213.mjs',
+  'scripts/verify-fronts-pass14.mjs',
+  'scripts/qa-fronts-pass14.py',
+  'scripts/public-covenant-fauna-pass14.mjs',
+  'scripts/verify-covenant-fauna-pass14.mjs',
+  'scripts/qa-covenant-fauna-pass14.py',
+]);
+
+const BIBLES_SOURCE_ONLY_PASS15_20261214 = new Set([
+  'docs/development/BIBLES_CONTINUATION_PASS15_20261214.json',
+  'docs/development/TANTALUS_SUIVI_BIBLES_PASS15_20261214.xlsx',
+  'docs/development/PLAYER_ENSEMBLES_PASS15_20261214.json',
+  'docs/development/FRONTS_PASS15_20261214.json',
+  'docs/development/COVENANT_PASS15_20261214.json',
+  'scripts/verify-bibles-continuation-pass15-20261214.mjs',
+  'scripts/verify-mer-dialogues-pass15-20261214.mjs',
+  'scripts/verify-fronts-pass15.mjs',
+  'scripts/qa-fronts-pass15.py',
+  'scripts/public-covenant-crew-pass15.mjs',
+  'scripts/verify-covenant-crew-pass15.mjs',
+  'scripts/qa-covenant-crew-pass15.py',
+]);
+
+const BIBLES_SOURCE_ONLY_PASS16_20261214 = new Set([
+  'docs/development/BIBLES_CONTINUATION_PASS16_20261214.json',
+  'docs/development/TANTALUS_SUIVI_BIBLES_PASS16_20261214.xlsx',
+  'docs/development/PLAYER_ENSEMBLES_PASS16_20261214.json',
+  'docs/development/FRONTS_PASS16_20261214.json',
+  'scripts/verify-bibles-continuation-pass16-20261214.mjs',
+  'scripts/verify-player-ensembles-pass16.mjs',
+  'scripts/qa-player-ensembles-pass16.py',
+  'scripts/verify-fronts-pass16.mjs',
+  'scripts/qa-fronts-pass16.py',
+  'scripts/verify-mer-escort-pass16-20261214.mjs',
+  'scripts/public-campaign-art-pass16.mjs',
+]);
+
+const BIBLES_SOURCE_ONLY_PASS17_20261214 = new Set([
+  'docs/development/BIBLES_CONTINUATION_PASS17_20261214.json',
+  'docs/development/TANTALUS_SUIVI_BIBLES_PASS17_20261214.xlsx',
+  'docs/development/FRONTS_PASS17_20261214.json',
+  'docs/development/PLAYER_ENSEMBLES_PASS17_20261214.json',
+  'docs/development/COVENANT_PASS17_20261214.json',
+  'scripts/verify-bibles-continuation-pass17-20261214.mjs',
+  'scripts/public-campaign-art-pass17.mjs',
+  'scripts/verify-fronts-pass17.mjs',
+  'scripts/qa-fronts-pass17.py',
+  'scripts/verify-mer-machines-pass17-20261214.mjs',
+  'scripts/verify-player-ensembles-pass17.mjs',
+  'scripts/qa-player-ensembles-pass17.py',
+  'scripts/verify-covenant-landscapes-pass17.mjs',
+  'scripts/qa-covenant-landscapes-pass17.py',
+]);
+
+const BIBLES_SOURCE_ONLY_PASS18_20261214 = new Set([
+  'docs/development/BIBLES_CONTINUATION_PASS18_20261214.json',
+  'docs/development/TANTALUS_SUIVI_BIBLES_PASS18_20261214.xlsx',
+  'docs/development/FRONTS_PASS18_20261214.json',
+  'docs/development/COVENANT_PASS18_20261214.json',
+  'docs/development/PLAYER_ENSEMBLES_PASS18_20261214.json',
+  'scripts/verify-bibles-continuation-pass18-20261214.mjs',
+  'scripts/public-campaign-art-pass18.mjs',
+  'scripts/verify-mer-gestures-pass18-20261214.mjs',
+  'scripts/verify-fronts-pass18.mjs',
+  'scripts/qa-fronts-pass18.py',
+  'scripts/verify-covenant-interiors-pass18.mjs',
+  'scripts/qa-covenant-interiors-pass18.py',
+  'scripts/public-player-ensembles-pass18.mjs',
+  'scripts/verify-player-ensembles-pass18.mjs',
+  'scripts/qa-player-ensembles-pass18.py',
+]);
+
+const BIBLES_SOURCE_ONLY_PASS19_20261214 = new Set([
+  'docs/development/BIBLES_CONTINUATION_PASS19_20261214.json',
+  'docs/development/TANTALUS_SUIVI_BIBLES_PASS19_20261214.xlsx',
+  'docs/development/PLAYER_ENSEMBLES_PASS19_20261214.json',
+  'docs/development/COVENANT_PASS19_20261214.json',
+  'docs/development/FRONTS_PASS19_20261214.json',
+  'scripts/verify-bibles-continuation-pass19-20261214.mjs',
+  'scripts/public-campaign-art-pass19.mjs',
+  'scripts/completion-pass19.mjs',
+  'scripts/verify-completion-pass19.mjs',
+  'scripts/public-player-ensembles-pass19.mjs',
+  'scripts/verify-player-ensembles-pass19.mjs',
+  'scripts/qa-player-ensembles-pass19.py',
+  'scripts/verify-covenant-instruments-pass19.mjs',
+  'scripts/qa-covenant-instruments-pass19.py',
+  'scripts/verify-fronts-pass19.mjs',
+  'scripts/qa-fronts-pass19.py',
+  'scripts/verify-mer-voyages-pass19-20261214.mjs',
+]);
+
+const BIBLES_SOURCE_ONLY_PASS29_20261215 = new Set([
+  'docs/development/BIBLES_CONTINUATION_PASS29_20261215.json',
+  'docs/development/TANTALUS_SUIVI_BIBLES_PASS29_20261215.xlsx',
+  'scripts/verify-bibles-continuation-pass29-20261215.mjs',
+  'scripts/completion-pass29.mjs',
+  'scripts/qa-mer-cross-pass29.py',
+  'scripts/qa-mer-galerie-pass29.py',
+  'scripts/qa-mer-doors-pass29.py',
+  'scripts/verify-completion-pass29.mjs',
+  'scripts/verify-mer-edition-pass29-20261215.mjs',
+  'scripts/verify-mer-cross-pass29.mjs',
+  'scripts/verify-mer-galerie-pass29.mjs',
+  'scripts/verify-mer-doors-pass29.mjs',
+]);
+
+const BIBLES_SOURCE_ONLY_PASS28_20261215 = new Set([
+  'docs/development/BIBLES_CONTINUATION_PASS28_20261215.json',
+  'docs/development/TANTALUS_SUIVI_BIBLES_PASS28_20261215.xlsx',
+  'scripts/verify-bibles-continuation-pass28-20261215.mjs',
+  'scripts/completion-pass28.mjs',
+  'scripts/qa-mer-decker-pass28.py',
+  'scripts/qa-mer-brood-pass28.py',
+  'scripts/qa-mer-galerie-pass28.py',
+  'scripts/qa-mer-feedback-pass28.py',
+  'scripts/verify-completion-pass28.mjs',
+  'scripts/verify-mer-edition-pass28-20261215.mjs',
+  'scripts/verify-mer-brood-pass28.mjs',
+  'scripts/verify-mer-decker-pass28.mjs',
+  'scripts/verify-mer-galerie-pass28.mjs',
+  'scripts/verify-mer-feedback-pass28.mjs',
+]);
+
+const BIBLES_SOURCE_ONLY_PASS27_20261215 = new Set([
+  'docs/development/BIBLES_CONTINUATION_PASS27_20261215.json',
+  'docs/development/TANTALUS_SUIVI_BIBLES_PASS27_20261215.xlsx',
+  'scripts/verify-bibles-continuation-pass27-20261215.mjs',
+  'scripts/completion-pass27.mjs',
+  'scripts/mer-encounters-pass27.cjs',
+  'scripts/qa-mer-creatures-pass27.py',
+  'scripts/qa-mer-motion-pass27.py',
+  'scripts/qa-mer-galerie-pass27.py',
+  'scripts/verify-completion-pass27.mjs',
+  'scripts/verify-mer-edition-pass27-20261215.mjs',
+  'scripts/verify-mer-creatures-pass27.mjs',
+  'scripts/verify-mer-motion-pass27.mjs',
+  'scripts/verify-mer-galerie-pass27.mjs',
+]);
+
+const BIBLES_SOURCE_ONLY_PASS26_20261215 = new Set([
+  'docs/development/BIBLES_CONTINUATION_PASS26_20261215.json',
+  'docs/development/TANTALUS_SUIVI_BIBLES_PASS26_20261215.xlsx',
+  'scripts/verify-bibles-continuation-pass26-20261215.mjs',
+  'scripts/completion-pass26.mjs',
+  'scripts/qa-mer-chantier-pass26.py',
+  'scripts/qa-mer-feedback-pass26.py',
+  'scripts/qa-mer-galerie-pass26.py',
+  'scripts/verify-completion-pass26.mjs',
+  'scripts/verify-mer-edition-pass26-20261215.mjs',
+  'scripts/verify-mer-chantier-pass26.mjs',
+  'scripts/verify-mer-feedback-pass26.mjs',
+  'scripts/verify-mer-galerie-pass26.mjs',
+  'scripts/verify-mer-sources-pass26.mjs',
+]);
+
+const BIBLES_SOURCE_ONLY_PASS25_20261215 = new Set([
+  'docs/development/BIBLES_CONTINUATION_PASS25_20261215.json',
+  'docs/development/TANTALUS_SUIVI_BIBLES_PASS25_20261215.xlsx',
+  'docs/development/RIVER_PROPS_PASS25_20261215.json',
+  'docs/development/PLAYER_ENSEMBLES_PASS25_20261215.json',
+  'scripts/verify-bibles-continuation-pass25-20261215.mjs',
+  'scripts/completion-pass25.mjs',
+  'scripts/verify-completion-pass25.mjs',
+  'scripts/qa-river-props-pass25.py',
+  'scripts/verify-river-props-pass25.mjs',
+  'scripts/qa-player-ensembles-pass25.py',
+  'scripts/verify-player-ensembles-pass25.mjs',
+]);
+
+const BIBLES_SOURCE_ONLY_PASS24_20261214 = new Set([
+  'docs/development/BIBLES_CONTINUATION_PASS24_20261214.json',
+  'docs/development/TANTALUS_SUIVI_BIBLES_PASS24_20261214.xlsx',
+  'scripts/verify-bibles-continuation-pass24-20261214.mjs',
+  'scripts/completion-pass24.mjs',
+  'scripts/verify-completion-pass24.mjs',
+  'scripts/verify-mer-edition-pass24-20261214.mjs',
+  'scripts/verify-mer-rack-pass24.mjs',
+  'scripts/verify-mer-audio-note-pass24.mjs',
+  'scripts/verify-mer-cadence-pass24.mjs',
+  'scripts/verify-mer-gallery-pass24.mjs',
+]);
+
+const BIBLES_SOURCE_ONLY_PASS23_20261214 = new Set([
+  'docs/development/BIBLES_CONTINUATION_PASS23_20261214.json',
+  'docs/development/TANTALUS_SUIVI_BIBLES_PASS23_20261214.xlsx',
+  'scripts/verify-bibles-continuation-pass23-20261214.mjs',
+  'scripts/completion-pass23.mjs',
+  'scripts/verify-completion-pass23.mjs',
+  'scripts/verify-mer-effects-pass23-20261214.mjs',
+  'scripts/verify-mer-edition-pass23-20261214.mjs',
+  'scripts/verify-mer-personnel-pass23-20261214.mjs',
+]);
+
+const BIBLES_SOURCE_ONLY_PASS22_20261214 = new Set([
+  'docs/development/BIBLES_CONTINUATION_PASS22_20261214.json',
+  'docs/development/TANTALUS_SUIVI_BIBLES_PASS22_20261214.xlsx',
+  'docs/development/AUDIO_PASS22_20261214.json',
+  'scripts/verify-bibles-continuation-pass22-20261214.mjs',
+  'scripts/completion-pass22.mjs',
+  'scripts/verify-completion-pass22.mjs',
+  'scripts/verify-mer-portrait-pass22-20261214.mjs',
+]);
+
+const BIBLES_SOURCE_ONLY_PASS21_20261214 = new Set([
+  'docs/development/BIBLES_CONTINUATION_PASS21_20261214.json',
+  'docs/development/TANTALUS_SUIVI_BIBLES_PASS21_20261214.xlsx',
+  'scripts/verify-bibles-continuation-pass21-20261214.mjs',
+  'scripts/completion-pass21.mjs',
+  'scripts/verify-completion-pass21.mjs',
+  'scripts/verify-mer-creatures-pass21-20261214.mjs',
+]);
+
+const BIBLES_SOURCE_ONLY_PASS20_20261214 = new Set([
+  'docs/development/BIBLES_CONTINUATION_PASS20_20261214.json',
+  'docs/development/TANTALUS_SUIVI_BIBLES_PASS20_20261214.xlsx',
+  'docs/development/COVENANT_PASS20_20261214.json',
+  'docs/development/PLAYER_ENSEMBLES_PASS20_20261214.json',
+  'scripts/verify-bibles-continuation-pass20-20261214.mjs',
+  'scripts/completion-pass20.mjs',
+  'scripts/verify-completion-pass20.mjs',
+  'scripts/verify-mer-archives-pass20-20261214.mjs',
+  'scripts/verify-covenant-controls-pass20.mjs',
+  'scripts/qa-covenant-controls-pass20.py',
+  'scripts/qa-player-ensembles-pass20.py',
+  'scripts/verify-player-ensembles-pass20.mjs',
+]);
+
 export function isPublicDistributionPathV86(path, { directory = false, built = false } = {}) {
+  if (built && typeof path === 'string' && (path === 'scripts' || path.startsWith('scripts/'))) return false;
+  if (BIBLES_SOURCE_ONLY_PASS9_20261212.has(path)) return !built && !directory;
+  if (BIBLES_SOURCE_ONLY_PASS10_20261212.has(path)) return !built && !directory;
+  if (BIBLES_SOURCE_ONLY_PASS11_20261212.has(path)) return !built && !directory;
+  if (BIBLES_SOURCE_ONLY_PASS12_20261213.has(path)) return !built && !directory;
+  if (BIBLES_SOURCE_ONLY_PASS13_20261213.has(path)) return !built && !directory;
+  if (BIBLES_SOURCE_ONLY_PASS14_20261213.has(path)) return !built && !directory;
+  if (BIBLES_SOURCE_ONLY_PASS15_20261214.has(path)) return !built && !directory;
+  if (BIBLES_SOURCE_ONLY_PASS16_20261214.has(path)) return !built && !directory;
+  if (BIBLES_SOURCE_ONLY_PASS17_20261214.has(path)) return !built && !directory;
+  if (BIBLES_SOURCE_ONLY_PASS18_20261214.has(path)) return !built && !directory;
+  if (BIBLES_SOURCE_ONLY_PASS19_20261214.has(path)) return !built && !directory;
+  if (BIBLES_SOURCE_ONLY_PASS20_20261214.has(path)) return !built && !directory;
+  if (BIBLES_SOURCE_ONLY_PASS25_20261215.has(path)) return !built && !directory;
+  if (BIBLES_SOURCE_ONLY_PASS26_20261215.has(path)) return !built && !directory;
+  if (BIBLES_SOURCE_ONLY_PASS27_20261215.has(path)) return !built && !directory;
+  if (BIBLES_SOURCE_ONLY_PASS28_20261215.has(path)) return !built && !directory;
+  if (BIBLES_SOURCE_ONLY_PASS29_20261215.has(path)) return !built && !directory;
+  if (BIBLES_SOURCE_ONLY_PASS24_20261214.has(path)) return !built && !directory;
+  if (BIBLES_SOURCE_ONLY_PASS23_20261214.has(path)) return !built && !directory;
+  if (BIBLES_SOURCE_ONLY_PASS22_20261214.has(path)) return !built && !directory;
+  if (BIBLES_SOURCE_ONLY_PASS21_20261214.has(path)) return !built && !directory;
+  if (/^assets\/audio\/music(?:\/|$)/i.test(path)) return directory ? path === 'assets/audio/music' : AUDIO_FILES.has(path);
+  const aliensFurnitureAdmissionV131 = publicAliensFurniturePathAdmissionV131(path, { directory, built });
+  if (aliensFurnitureAdmissionV131 !== null) return aliensFurnitureAdmissionV131;
+  if (path === 'modules/aliens-1986/v131' || path === 'docs/development/aliens-1986-raster-v131') return directory && !built;
+  const avpReferenceAdmissionV003 = publicAvpReferencePathAdmissionV003(path, { directory, built });
+  if (avpReferenceAdmissionV003 !== null) return avpReferenceAdmissionV003;
+  if (path === 'docs/narrative/dlc/avp-2004-reference-v003') return directory && !built;
+  if(path === 'scripts/verify-bibles-continuation-pass8-20261210.mjs')return !directory && !built;
+  if(path === 'scripts/qa-xeno-trials-armorsuit-v250.mjs')return !directory && !built;
   if(path === 'scripts/verify-bibles-continuation-pass7-20261203.mjs')return !directory && !built;
   if (path === 'docs/development/BIBLES_CONTINUATION_20261202.json'
     || path === 'docs/development/BIBLES_CONTINUATION_PASS2_20261202.json'
@@ -2054,12 +2423,18 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
     || path === 'docs/development/BIBLES_CONTINUATION_PASS5_20261203.json'
     || path === 'docs/development/BIBLES_CONTINUATION_PASS6_20261203.json'
     || path === 'docs/development/BIBLES_CONTINUATION_PASS7_20261203.json'
+    || path === 'docs/development/BIBLES_CONTINUATION_PASS8_20261210.json'
+    || path === 'docs/development/BIOFORGE_PORTRAITS_PASS8_20261210.json'
+    || path === 'docs/development/HIVE_WORLD_GANGLION_PASS8_20261210.json'
+    || path === 'docs/development/XENO_TRIALS_ARMORSUIT_V250_PASS8_20261210.json'
+    || path === 'docs/covenant/CONTINUATION_PASS8_20261210.json'
     || path === 'docs/development/CONFRONTATION_ART_V192_PASS7_20261203.json'
     || path === 'docs/development/VOYAGE_NAVIGATION_V192_PASS7_20261203.json'
     || path === 'docs/development/VOYAGE_CANOPY_V191_PASS6_20261203.json'
     || path === 'docs/development/COSTUMES_V184.json'
     || path === 'docs/development/COSTUMES_V185.json'
     || path === 'docs/development/COSTUMES_V186.json'
+    || path === 'docs/development/COSTUMES_V187.json'
     || path === 'docs/development/VOYAGE_ART_V190_PASS5_20261203.json'
     || path === 'docs/development/BIBLES_CONTINUATION_PASS3_20261202.json') return !directory && !built;
   const dossierArtAdmissionV189 = publicStoryDossierArtPathAdmissionV189(path, { directory });
@@ -2082,6 +2457,8 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
     return !built && !directory && AVP_PRODUCTION_SOURCE_FILES_20261126.has(path);
   const covenantAdmission = publicCovenantPathAdmissionV011(path, { directory, built });
   if (covenantAdmission !== null) return covenantAdmission;
+  const fiorinaCoatAdmissionV118 = publicFiorinaCoatPathAdmissionV118(path, { directory, built });
+  if (fiorinaCoatAdmissionV118 !== null) return fiorinaCoatAdmissionV118;
   const fiorinaSpriteAdmission = publicFiorinaSpritePathAdmissionV115(path, { directory, built });
   if (fiorinaSpriteAdmission !== null) return fiorinaSpriteAdmission;
   const isolationAdmission = publicAlienIsolationDlcPathAdmission(path, { directory, built });
@@ -2102,7 +2479,7 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   if (riverAdmission !== null) return riverAdmission;
   // Alien: Blackout v0.7 recovery: exact source-only records; since 2026-12-06 (RM-7) a build ships exactly the
   // playable page and its return frame (additive successor module, the 2026-11-25 module keeps its published bytes).
-  const blackoutAdmission = publicAlienBlackoutPathAdmission20261206(path, { directory, built });
+  const blackoutAdmission = publicAlienBlackoutArtPathAdmissionPass8(path, { directory, built });
   if (blackoutAdmission !== null) return blackoutAdmission;
   const chatgptArchiveAdmission = publicChatgptArchivePathAdmission20261202(path, { directory, built });
   if (chatgptArchiveAdmission !== null) return chatgptArchiveAdmission;
@@ -2180,6 +2557,59 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   if (voyageNavigationAdmissionV192 !== null) return voyageNavigationAdmissionV192;
   const confrontationArtAdmissionV192 = publicConfrontationArtPathAdmissionV192(path, { directory, built });
   if (confrontationArtAdmissionV192 !== null) return confrontationArtAdmissionV192;
+  const bioforgePortraitAdmissionV193 = publicBioforgePortraitPathAdmissionV193(path, { directory, built });
+  if (bioforgePortraitAdmissionV193 !== null) return bioforgePortraitAdmissionV193;
+  const hiveWorldGanglionAdmissionPass8 = publicHiveWorldGanglionPathAdmissionPass8(path, { directory, built });
+  if (hiveWorldGanglionAdmissionPass8 !== null) return hiveWorldGanglionAdmissionPass8;
+  const annexPass9 = publicAnnexArtPathAdmissionPass9(path, { directory, built });
+  if (annexPass9 !== null) return annexPass9;
+  const hiveWorldOrgansPass9 = publicHiveWorldOrgansPathAdmissionPass9(path, { directory, built });
+  if (hiveWorldOrgansPass9 !== null) return hiveWorldOrgansPass9;
+  const routeDepotPass9 = publicRouteDepotArtPathAdmissionPass9(path, { directory, built });
+  if (routeDepotPass9 !== null) return routeDepotPass9;
+  const missionArtPass10 = publicMissionArtPathAdmissionPass10(path, { directory, built });
+  if (missionArtPass10 !== null) return missionArtPass10;
+  const hiveWorldNucleusPass10 = publicHiveWorldNucleusPathAdmissionPass10(path, { directory, built });
+  if (hiveWorldNucleusPass10 !== null) return hiveWorldNucleusPass10;
+  const playerEnsemblesPass11 = publicPlayerEnsemblesPathAdmissionPass11(path, { directory, built });
+  if (playerEnsemblesPass11 !== null) return playerEnsemblesPass11;
+  const playerEnsemblesPass13 = publicPlayerEnsemblesPathAdmissionPass13(path, { directory, built });
+  if (playerEnsemblesPass13 !== null) return playerEnsemblesPass13;
+  const playerEnsemblesPass14 = publicPlayerEnsemblesPathAdmissionPass14(path, { directory, built });
+  if (playerEnsemblesPass14 !== null) return playerEnsemblesPass14;
+  const playerEnsemblesPass15 = publicPlayerEnsemblesPathAdmissionPass15(path, { directory, built });
+  const playerEnsemblesPass19 = publicPlayerEnsemblesPathAdmissionPass19(path, { directory, built });
+  const playerEnsemblesPass18 = publicPlayerEnsemblesPathAdmissionPass18(path, { directory, built });
+  if (playerEnsemblesPass15 !== null) return playerEnsemblesPass15;
+  if (playerEnsemblesPass19 !== null) return playerEnsemblesPass19;
+  if (playerEnsemblesPass18 !== null) return playerEnsemblesPass18;
+  const covenantCyclesPass13 = publicCovenantCyclesPathAdmissionPass13(path, { directory, built });
+  if (covenantCyclesPass13 !== null) return covenantCyclesPass13;
+  const covenantFaunaPass14 = publicCovenantFaunaPathAdmissionPass14(path, { directory, built });
+  if (covenantFaunaPass14 !== null) return covenantFaunaPass14;
+  const covenantCrewPass15 = publicCovenantCrewPathAdmissionPass15(path, { directory, built });
+  if (covenantCrewPass15 !== null) return covenantCrewPass15;
+  const campaignArtPass16 = publicCampaignArtPathAdmissionPass16(path, { directory });
+  if (campaignArtPass16 !== null) return campaignArtPass16;
+  const campaignArtPass17 = publicCampaignArtPathAdmissionPass17(path, { directory });
+  if (campaignArtPass17 !== null) return campaignArtPass17;
+  const campaignArtPass18 = publicCampaignArtPathAdmissionPass18(path, { directory });
+  if (campaignArtPass18 !== null) return campaignArtPass18;
+  const campaignArtPass19 = publicCampaignArtPathAdmissionPass19(path, { directory });
+  if (campaignArtPass19 !== null) return campaignArtPass19;
+  if (/^src\/route-depot-crossing-pass11/i.test(path)) return !directory && path === 'src/route-depot-crossing-pass11.js';
+  if (/^src\/music-score-pass12/i.test(path)) return !directory && path === 'src/music-score-pass12.js';
+  if (/^src\/fronts(?:-ui)?-pass13/i.test(path)) return !directory && (path === 'src/fronts-pass13.js' || path === 'src/fronts-ui-pass13.js');
+  if (/^src\/fronts(?:-ui)?-pass14/i.test(path)) return !directory && (path === 'src/fronts-pass14.js' || path === 'src/fronts-ui-pass14.js');
+  if (/^src\/fronts(?:-ui)?-pass15/i.test(path)) return !directory && (path === 'src/fronts-pass15.js' || path === 'src/fronts-ui-pass15.js');
+  if (/^src\/nacre-pursuit(?:-ui)?-pass15/i.test(path)) return !directory && (path === 'src/nacre-pursuit-pass15.js' || path === 'src/nacre-pursuit-ui-pass15.js');
+  if (/^src\/nacre-depths(?:-ui)?-pass16/i.test(path)) return !directory && (path === 'src/nacre-depths-pass16.js' || path === 'src/nacre-depths-ui-pass16.js');
+  if (/^src\/nacre-wrecks(?:-ui)?-pass17/i.test(path)) return !directory && (path === 'src/nacre-wrecks-pass17.js' || path === 'src/nacre-wrecks-ui-pass17.js');
+  if (/^src\/nacre-lighthouse(?:-ui)?-pass18/i.test(path)) return !directory && (path === 'src/nacre-lighthouse-pass18.js' || path === 'src/nacre-lighthouse-ui-pass18.js');
+  if (/^src\/nacre-pools(?:-ui)?-pass19/i.test(path)) return !directory && (path === 'src/nacre-pools-pass19.js' || path === 'src/nacre-pools-ui-pass19.js');
+  if (/^src\/squad-crew-limbs-pass19/i.test(path)) return !directory && (path === 'src/squad-crew-limbs-pass19.js');
+  if (/^src\/player-ensembles-pass20/i.test(path)) return !directory && (path === 'src/player-ensembles-pass20.js');
+  if (/^src\/squad-crew-profiles-pass18/i.test(path)) return !directory && (path === 'src/squad-crew-profiles-pass18.js');
   const voyageCanopyAdmissionV191 = publicVoyageCanopyPathAdmissionV191(path, { directory });
   if (voyageCanopyAdmissionV191 !== null) return voyageCanopyAdmissionV191;
   const voyageArtAdmissionV190 = publicVoyageArtPathAdmissionV190(path, { directory });
@@ -2190,6 +2620,8 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   if (costumeAdmissionV185 !== null) return costumeAdmissionV185;
   const costumeAdmissionV186 = publicCostumePathAdmissionV186(path, { directory, built });
   if (costumeAdmissionV186 !== null) return costumeAdmissionV186;
+  const costumeAdmissionV187 = publicCostumePathAdmissionV187(path, { directory, built });
+  if (costumeAdmissionV187 !== null) return costumeAdmissionV187;
   const costumeAdmissionV182 = publicCostumePathAdmissionV182(path, { directory });
   if (costumeAdmissionV182 !== null) return costumeAdmissionV182;
   const costumeAdmissionV181 = publicCostumePathAdmissionV181(path, { directory });
@@ -2272,6 +2704,77 @@ const BIBLES_SOURCE_METADATA_PASS7_20261203 = new Map([
   ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json", "ec2b748cdbf13e3fbee8538c181bdb414ab13ce208158fba946c99f7b324ff14"],
 ]);
 
+const BIBLES_SOURCE_METADATA_PASS8_20261210 = new Map([
+  ['docs/development/FIORINA_SPRITES_V118.json', '3de47a875f944b35275302e5409c1c397bcdfa1611ef176df92628f74047e6ad'],
+  ['docs/development/HIVE_WORLD_GANGLION_PASS8_20261210.json', 'c4c5b0b5b2ae4cdbe8d2d9f0ea37df08a464503e41e3886cc09d8aa16116c47d'],
+  ["dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json", "976b8590b38cbc7a6af7abba0ba5923ef405e7da80df3ad2e627331a65153e89"],
+  ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html", "a200a9636d998e811ccae2af4f15e85c49cfb9bd530a92d0b078a454e182d1b8"],
+  ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json", "372307d8122f1daa293eb4af831d84c17b35f8393017a06a88636589b5d30fd5"],
+]);
+
+const BIBLES_SOURCE_METADATA_PASS9_20261212 = new Map([
+  ['dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json', '29f7cc489fba9e24ba64ecf37bbe9f32b733198c8d89776fee910894806d65f1'],
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html', '026784e4e213f40cb2212b7170e6c65ed284c6a4c28265edfe6f6855f3452d1d'],
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json', '55d90c59d582900c386737a81e2ded4d4ac4ecd6266834f96f7f999253434435'],
+]);
+
+const BIBLES_SOURCE_METADATA_PASS10_20261212 = new Map([
+  ['dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json', '639809a71d936012b80182f9267b86d969396d91d0c895470362d82567e2eae5'],
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html', 'b1ce68de4466f1a1c8aa1657480b30280efb0e114a0d0e6562610ae61aae79d5'],
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json', 'b245ea9733c9477d8242bc3bbf8c84309c76fb63b337804cf3e7032aa1dfa595'],
+]);
+
+const BIBLES_SOURCE_METADATA_PASS11_20261212 = new Map([
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html', 'd5183653d3c52715720005458be8cb9476496bbee3ea9f26feb656936529f8af'],
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json', '617316898753f9c2a0a8d3e0eac97990620fb6b234397d08a208c4a2424e6c48'],
+]);
+
+const BIBLES_SOURCE_METADATA_PASS12_20261213 = new Map([
+  ['dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json', '1ea17d4759460cb2b6c21361dc53c31408e46f83f4bf80524c622718948009ac'],
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html', 'db5aa79fa20926b3d58285e5cc6379e98a196df3d64c29a07ff43b9d70f0626d'],
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json', '8083502f67facd5eb9bbda03dcba6ef739f4f19fcb9ad298c14fdfe58331ace1'],
+]);
+
+const BIBLES_SOURCE_METADATA_PASS13_20261213 = new Map([
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html', 'd1664e1e5b2745d2511f8bf076d0e04092fa75f8f97fb83abfc9a6643903988e'],
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json', 'e21fef62bb98a523ab1b265a5a85a749137d7461694afb53a4a9cece8edba8f1'],
+]);
+
+const BIBLES_SOURCE_METADATA_PASS14_20261213 = new Map([
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html', '2e85291a550745a32eb4ae87c098e44c6c2d1951ebc15c54356a72b1b9682c7d'],
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json', '367ca3f615d0177bde666035b80ff6918cfbcfc6784f0717bec50f98bb13925b'],
+]);
+
+const BIBLES_SOURCE_METADATA_PASS15_20261214 = new Map([
+  ['dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json', '2a52e1e70eaf8e119f95b0930b728a44c78f249d52182099820c6d12d9bc5621'],
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html', 'ba8ffbe58df45dbdbd1a9848c0838d6006e38f6ed39f365c4a364fef1e3ba83a'],
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json', '493c0d61ab699736218bddd9b7f974caaf214e218e2bdbf0b574eefb1543566e'],
+]);
+
+const BIBLES_SOURCE_METADATA_PASS16_20261214 = new Map([
+  ['dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json', 'ad581dc253fd855f3fb5fd637350666904fcde5eb572d379b70ef307f4fb2d29'],
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html', '6be62c0346678ff04b8312c81963c493d41bebbf795901076dd60f095d900a2e'],
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json', '3c067c67cdb7cbcd5609cd03a6bf8c7740d226a654c52f4b24fc627814ed2183'],
+]);
+
+const BIBLES_SOURCE_METADATA_PASS17_20261214 = new Map([
+  ['dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json', 'a30d0ff0251c7c3f9e3832156dfe05e55d9646796aae4d11bb645080cb1c4566'],
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html', '0962e9afd30a10af8596245e5786a344621a694796e4899807c5c240ff24f177'],
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json', '157516d64bf75c74a80eaacc229764c5f9f18b9b93a03adbe3fc891e0d8d98e7'],
+]);
+
+const BIBLES_SOURCE_METADATA_PASS18_20261214 = new Map([
+  ['dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json', '840ec1e50c1f98b16351e22fa2436b5b4cc1cdbc92207875d2c5865f4126a3aa'],
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html', '134b72e139d7e63e435c76f1a5c60dbe9afc6e4bc94e4b2a77819523529c0376'],
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json', '2cf1eb9871fa5174c1c2abf3ac2627705f97260d569a56538685457ce5ef0430'],
+]);
+
+const BIBLES_SOURCE_METADATA_PASS25_20261215 = new Map([
+  ['dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json', '1c15c6edf92946d17db6dad030b2691d4f0327d84133b1c149a1734645eb9198'],
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html', '8f0d60a31aa293bd4d2e08f31170f38b7b3919cc8fe6bf63d31c17fe96c316f9'],
+  ['dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json', 'fc611a53c3637310e9c9031ef4231f1df71eea52d6cb2181e6dbfef72f61631f'],
+]);
+
 export async function verifyPublicReleaseV86(root = process.cwd(), { built = basename(resolve(root)) === 'dist' } = {}) {
   const validation = validateContent();
   assert.equal(validation.ok, true, `Gameplay registry invalid: ${validation.failures.join(', ')}`);
@@ -2333,7 +2836,7 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
         assert.equal(digest, AI_TOOLS_FILE_SHA256_V188.get(path), `Unreviewed AI tooling bytes: ${path}`);
         continue;
       }
-      const reviewedBibleMetadata = BIBLES_SOURCE_METADATA_PASS7_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS6_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS5_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS4_20261203.get(path) || BIBLES_SOURCE_METADATA_20261202.get(path);
+      const reviewedBibleMetadata = BIBLES_SOURCE_METADATA_PASS25_20261215.get(path) || BIBLES_SOURCE_METADATA_PASS18_20261214.get(path) || BIBLES_SOURCE_METADATA_PASS17_20261214.get(path) || BIBLES_SOURCE_METADATA_PASS16_20261214.get(path) || BIBLES_SOURCE_METADATA_PASS15_20261214.get(path) || BIBLES_SOURCE_METADATA_PASS14_20261213.get(path) || BIBLES_SOURCE_METADATA_PASS13_20261213.get(path) || BIBLES_SOURCE_METADATA_PASS12_20261213.get(path) || BIBLES_SOURCE_METADATA_PASS11_20261212.get(path) || BIBLES_SOURCE_METADATA_PASS10_20261212.get(path) || BIBLES_SOURCE_METADATA_PASS9_20261212.get(path) || BIBLES_SOURCE_METADATA_PASS8_20261210.get(path) || BIBLES_SOURCE_METADATA_PASS7_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS6_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS5_20261203.get(path) || BIBLES_SOURCE_METADATA_PASS4_20261203.get(path) || BIBLES_SOURCE_METADATA_20261202.get(path);
       if (!built && reviewedBibleMetadata) {
         const digest = createHash('sha256').update(await readFile(join(directory, entry.name))).digest('hex');
         assert.equal(digest, reviewedBibleMetadata, 'Changed bible generation provenance: ' + path);
@@ -2355,12 +2858,15 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
   await verifyAliens1986DlcAdmissions(root, { built });
   await verifyAlienIsolationDlcAdmissions(root, { built });
   await verifyFiorinaSpriteAdmissionsV115(root);
+  await verifyFiorinaCoatAdmissionsV118(root);
+  if (!built) await verifyAvpReferenceIllustrationsV003(root);
+  if (!built) await verifyAliensFurnitureV131(root);
   if (built) await verifyCovenantAssetsV011(root);
   else await verifyCovenantBundleV011(root);
   await verifyAvpAdmission(root, { built });
   if (built) await verifyRiverOfPainRuntime(root);
   await verifyEarthDlcV12(root, { built });
-  await verifyAlienBlackoutRecovery20261206(root, { built });
+  await verifyAlienBlackoutArtPass8(root, { built });
   await verifyExpeditionVoice20261206(root);
   await verifyChatgptArchive20261202(root, { built });
   await verifyHorsDesOmbresV010(root, { built });
@@ -2382,10 +2888,31 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
   await verifyPublicCostumeAdmissionsV184(root, { strict: true });
   await verifyPublicCostumeAdmissionsV185(root, { strict: true });
   await verifyPublicCostumeAdmissionsV186(root, { strict: true });
+  await verifyPublicCostumeAdmissionsV187(root, { strict: true });
   await verifyPublicVoyageArtV190(root, { strict: true });
   await verifyPublicVoyageCanopyV191(root, { strict: true });
   await verifyPublicVoyageNavigationV192(root, { strict: true });
   await verifyPublicConfrontationArtV192(root, { strict: true });
+  await verifyPublicBioforgePortraitsV193(root, { strict: true });
+  await verifyPublicHiveWorldGanglionAdmissionsPass8(root, { strict: true });
+  await verifyPublicAnnexArtPass9(root, { strict: true });
+  await verifyPublicHiveWorldOrgansPass9(root, { strict: true });
+  await verifyPublicRouteDepotArtPass9(root, { strict: true });
+  await verifyPublicMissionArtPass10(root, { strict: true });
+  await verifyPublicHiveWorldNucleusPass10(root, { strict: true });
+  await verifyPublicPlayerEnsemblesPass11(root, { strict: true });
+  await verifyPublicPlayerEnsemblesPass13(root, { strict: true });
+  await verifyPublicPlayerEnsemblesPass14(root, { strict: true });
+  await verifyPublicPlayerEnsemblesPass15(root, { strict: true });
+  await verifyPublicPlayerEnsemblesPass19(root, { strict: true });
+  await verifyPublicPlayerEnsemblesPass18(root, { strict: true });
+  await verifyPublicCovenantCyclesPass13(root, { strict: true });
+  await verifyPublicCovenantFaunaPass14(root, { strict: true });
+  await verifyPublicCovenantCrewPass15(root, { strict: true });
+  await verifyPublicCampaignArtPass16(root, { strict: true });
+  await verifyPublicCampaignArtPass17(root, { strict: true });
+  await verifyPublicCampaignArtPass18(root, { strict: true });
+  await verifyPublicCampaignArtPass19(root, { strict: true });
   await verifyPublicStoryDossierArtV188(root);
   await verifyPublicStoryDossierArtV189(root);
   await verifyCampaignArtAdmissionsV180(root);

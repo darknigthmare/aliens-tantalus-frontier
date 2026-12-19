@@ -1,5 +1,5 @@
 // Static offline shell. The release builder verifies local imports and stamps this cache.
-const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d';
+const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-bibles-pass8-20261210-bibles-pass9-20261212-bibles-pass10-20261212-bibles-pass11-20261212-bibles-pass12-20261213-bibles-pass13-20261213-bibles-pass14-20261213-bibles-pass15-20261214-bibles-pass16-20261214-bibles-pass17-20261214-bibles-pass18-20261214-bibles-pass19-20261214-bibles-pass20-20261214-bibles-pass21-20261214-bibles-pass22-20261214-bibles-pass23-20261214-bibles-pass24-20261214-bibles-pass25-20261215-bibles-pass26-20261215-bibles-pass27-20261215-bibles-pass28-20261215-bibles-pass29-20261215';
 const SHELL = Object.freeze([
   '/assets/openai/xeno-trials-v250/humanoid/drive-engineer-chair-suit-low-evade-atlas-v250.png',
   '/assets/openai/xeno-trials-v250/humanoid/engineer-armorsuit-heavy-guard-atlas-v250.png',
@@ -337,6 +337,14 @@ const SHELL = Object.freeze([
   '/src/oth-v1/oth-data.js',
   '/src/oth-v1/oth-engine.js',
   '/src/oth-v1/oth-render.js',
+  '/src/oth-v1/oth-art-pass8.js',
+  '/dlc/alien-hors-des-ombres/art-pass8/bed.png',
+  '/dlc/alien-hors-des-ombres/art-pass8/locker.png',
+  '/dlc/alien-hors-des-ombres/art-pass8/barrel.png',
+  '/dlc/alien-hors-des-ombres/art-pass9/rack.png',
+  '/dlc/alien-hors-des-ombres/art-pass9/crate.png',
+  '/dlc/alien-hors-des-ombres/art-pass9/cabinet.png',
+  '/dlc/alien-hors-des-ombres/art-pass9/chair.png',
   '/src/oth-v1/oth-ui.js',
   '/src/oth-v1/oth-ui.css',
   '/src/oth-v1/oth-bridge.js',
@@ -456,10 +464,42 @@ const SHELL = Object.freeze([
   '/src/player-costume-parts-v184.js',
   '/src/player-costume-parts-v185.js',
   '/src/player-costume-parts-v186.js',
+  '/src/player-costume-parts-v187.js',
   '/src/voyage-art-v190.js',
   '/src/voyage-canopy-art-v191.js',
   '/src/voyage-navigation-art-v192.js',
   '/src/confrontation-portrait-art-v192.js',
+  '/src/bioforge-portrait-art-v193.js',
+  '/src/hive-world-ganglion-art-pass8.js',
+  '/src/hive-world-organs-pass9.js',
+  '/src/route-depot-art-pass9.js',
+  '/src/mission-art-pass10.js',
+  '/src/hive-world-nucleus-pass10.js',
+  '/src/player-ensembles-pass11.js',
+  '/src/route-depot-crossing-pass11.js',
+  '/src/music-score-pass12.js',
+  '/src/fronts-pass13.js',
+  '/src/fronts-ui-pass13.js',
+  '/src/player-ensembles-pass13.js',
+  '/src/fronts-pass14.js',
+  '/src/fronts-ui-pass14.js',
+  '/src/player-ensembles-pass14.js',
+  '/src/fronts-pass15.js',
+  '/src/fronts-ui-pass15.js',
+  '/src/nacre-pursuit-pass15.js',
+  '/src/nacre-pursuit-ui-pass15.js',
+  '/src/player-ensembles-pass15.js',
+  '/src/nacre-depths-pass16.js',
+  '/src/nacre-depths-ui-pass16.js',
+  '/src/nacre-wrecks-pass17.js',
+  '/src/nacre-wrecks-ui-pass17.js',
+  '/src/nacre-lighthouse-pass18.js',
+  '/src/nacre-lighthouse-ui-pass18.js',
+  '/src/squad-crew-profiles-pass18.js',
+  '/src/nacre-pools-pass19.js',
+  '/src/nacre-pools-ui-pass19.js',
+  '/src/squad-crew-limbs-pass19.js',
+  '/src/player-ensembles-pass20.js',
   '/src/story-dossier-illustrations-v188.js',
   '/src/story-dossier-illustrations-v189.js',
   '/src/player-costume-atlases-v165.js',
@@ -1291,6 +1331,7 @@ const SHELL = Object.freeze([
   '/src/alien3-production-v114.js',
   '/src/alien3-production-v115.js',
   '/src/alien3-sprites-v115.js',
+  '/src/alien3-sprites-v118.js',
   '/assets/openai/sprites/alien3-fiorina-v115/manifest.json',
   '/src/alien3-pursuit-v105.js',
   '/src/alien3-pursuit-v106.js',
@@ -1450,6 +1491,222 @@ const QUEEN_MOTHER_ART_PATHS_V188 = new Set([
 const QUEEN_MOTHER_CHOIR_ART_PATHS_V188 = new Set([
   '/assets/queen-mother/v188/choirs-original.png'
 ]);
+const STORY_ART_PATHS_PASS8_20261210 = new Set([
+  '/assets/story/bioforge-v193/bishop9-bust.png',
+  '/assets/story/bioforge-v193/inez-harlow-bust.png',
+  '/assets/story/hive-world-pass8/ganglion-intact.png'
+]);
+const STORY_ART_PATHS_PASS9_20261212 = new Set([
+  '/assets/story/annex-pass9/grue.png',
+  '/assets/story/annex-pass9/classroom.png',
+  '/assets/story/annex-pass9/cisterns.png',
+  '/assets/story/annex-pass9/harbour-office.png',
+  '/assets/story/annex-pass9/greenhouses.png',
+  '/assets/story/annex-pass9/echo8-hold.png',
+  '/assets/story/annex-pass9/sealed-office.png',
+  '/assets/story/annex-pass9/ring-market.png',
+  '/assets/story/annex-pass9/airlock-7.png',
+  '/assets/story/annex-pass9/save-terminal.png',
+  '/assets/story/hive-world-pass9/lung-intact.png',
+  '/assets/story/hive-world-pass9/stomach-intact.png',
+  '/assets/story/hive-world-pass9/ventricle-intact.png',
+  '/assets/story/hive-world-pass9/nucleus.png',
+  '/assets/story/hive-world-pass9/lung-depleted.png',
+  '/assets/story/hive-world-pass9/stomach-depleted.png',
+  '/assets/story/hive-world-pass9/ganglion-depleted.png',
+  '/assets/story/hive-world-pass9/ventricle-depleted.png',
+  '/assets/story/route-depot-pass9/cart.png',
+  '/assets/story/route-depot-pass9/truck.png',
+  '/assets/story/route-depot-pass9/crawler.png',
+  '/assets/story/route-depot-pass9/pipe.png',
+  '/assets/story/route-depot-pass9/gate.png',
+  '/assets/story/route-depot-pass9/culvert.png',
+  '/assets/story/route-depot-pass9/ladder.png',
+  '/assets/story/route-depot-pass9/pylon.png',
+  '/assets/story/route-depot-pass9/horizon.png',
+  '/assets/story/route-depot-pass9/verge.png',
+  '/assets/story/route-depot-pass9/road.png',
+  '/assets/story/route-depot-pass9/drain.png'
+]);
+const STORY_ART_PATHS_PASS10_20261212 = new Set([
+  '/assets/story/mission-pass10/aft-quay.png',
+  '/assets/story/mission-pass10/access-frame.png',
+  '/assets/story/mission-pass10/north-quay.png',
+  '/assets/story/mission-pass10/stretcher.png',
+  '/assets/story/mission-pass10/shuttle.png',
+  '/assets/story/mission-pass10/basin.png',
+  '/assets/story/mission-pass10/transport.png',
+  '/assets/story/mission-pass10/unloading.png',
+  '/assets/story/mission-pass10/spokes.png',
+  '/assets/story/hive-world-pass10/nucleus-2.png',
+  '/assets/story/hive-world-pass10/nucleus-3.png',
+  '/assets/story/hive-world-pass10/nucleus-spent.png',
+  '/assets/story/hive-world-pass10/guard.png',
+  '/assets/story/hive-world-pass10/reinforcement.png'
+]);
+const STORY_ART_PATHS_PASS11_20261212 = new Set([
+  '/assets/story/ensembles-pass11/watch-legs.png',
+  '/assets/story/ensembles-pass11/liaison-legs.png',
+  '/assets/story/ensembles-pass11/specialist-legs.png',
+  '/assets/story/ensembles-pass11/technician-legs.png',
+  '/assets/story/ensembles-pass11/liaison-upper.png',
+  '/assets/story/ensembles-pass11/specialist-upper.png',
+  '/assets/story/ensembles-pass11/technician-upper.png'
+]);
+const STORY_ART_PATHS_PASS13_20261213 = new Set([
+  '/assets/story/ensembles-pass13/packs.png',
+  '/assets/story/ensembles-pass13/steward-upper.png',
+  '/assets/story/ensembles-pass13/steward-legs.png',
+  '/assets/story/covenant-pass13/daniels-run.png',
+  '/assets/story/covenant-pass13/daniels-work-run.png',
+  '/assets/story/covenant-pass13/daniels-eva-run.png',
+  '/assets/story/covenant-pass13/david-young-run.png',
+  '/assets/story/covenant-pass13/david-walk.png',
+  '/assets/story/covenant-pass13/lope-walk.png',
+  '/assets/story/covenant-pass13/hallett-walk.png',
+  '/assets/story/covenant-pass13/ankor-walk.png',
+  '/assets/story/covenant-pass13/rosenthal-walk.png',
+  '/assets/story/covenant-pass13/ledward-walk.png',
+  '/assets/story/covenant-pass13/cole-walk.png'
+]);
+const STORY_ART_PATHS_PASS14_20261213 = new Set([
+  '/assets/story/ensembles-pass14/survey-upper.png',
+  '/assets/story/ensembles-pass14/survey-legs.png',
+  '/assets/story/ensembles-pass14/boiler-upper.png',
+  '/assets/story/ensembles-pass14/boiler-legs.png',
+  '/assets/story/ensembles-pass14/rescue-upper.png',
+  '/assets/story/ensembles-pass14/rescue-legs.png',
+  '/assets/story/ensembles-pass14/relay-upper.png',
+  '/assets/story/ensembles-pass14/relay-legs.png',
+  '/assets/story/covenant-pass14/iris-0.png',
+  '/assets/story/covenant-pass14/iris-25.png',
+  '/assets/story/covenant-pass14/iris-50.png',
+  '/assets/story/covenant-pass14/iris-75.png',
+  '/assets/story/covenant-pass14/iris-100.png',
+  '/assets/story/covenant-pass14/neomorph-move.png',
+  '/assets/story/covenant-pass14/neomorph-idle.png',
+  '/assets/story/covenant-pass14/facehugger-move.png',
+  '/assets/story/covenant-pass14/facehugger-idle.png',
+  '/assets/story/covenant-pass14/protomorph-move.png',
+  '/assets/story/covenant-pass14/protomorph-idle.png'
+]);
+const STORY_ART_PATHS_PASS15_20261214 = new Set([
+  '/assets/story/ensembles-pass15/survey-head.png',
+  '/assets/story/ensembles-pass15/boiler-head.png',
+  '/assets/story/ensembles-pass15/rescue-head.png',
+  '/assets/story/ensembles-pass15/relay-head.png',
+  '/assets/story/covenant-pass15/ankor.png',
+  '/assets/story/covenant-pass15/bridge-station.png',
+  '/assets/story/covenant-pass15/care-bed.png',
+  '/assets/story/covenant-pass15/cole.png',
+  '/assets/story/covenant-pass15/descent-table.png',
+  '/assets/story/covenant-pass15/hallett.png',
+  '/assets/story/covenant-pass15/ledward.png',
+  '/assets/story/covenant-pass15/lope.png',
+  '/assets/story/covenant-pass15/pilot-console.png',
+  '/assets/story/covenant-pass15/rosenthal.png'
+]);
+const CAMPAIGN_ART_PATHS_PASS16_20261214 = new Set([
+  '/assets/abyss/pass16/nacre-depths.png',
+  '/assets/abyss/pass16/nacre-trawler.png',
+  '/assets/story/aliens1986-pass16/frame-breached.png',
+  '/assets/story/aliens1986-pass16/frame-reverse.png',
+  '/assets/story/aliens1986-pass16/rail-breached.png',
+  '/assets/story/aliens1986-pass16/rail-damaged.png',
+  '/assets/story/aliens1986-pass16/rail-intact.png',
+  '/assets/story/aliens1986-pass16/rail-reinforced.png',
+  '/assets/story/aliens1986-pass16/reverse-breached.png',
+  '/assets/story/aliens1986-pass16/reverse-damaged.png',
+  '/assets/story/aliens1986-pass16/reverse-reinforced.png'
+]);
+const CAMPAIGN_ART_PATHS_PASS17_20261214 = new Set([
+  '/assets/abyss/pass17/hold.png',
+  '/assets/abyss/pass17/trawler-east.png',
+  '/assets/abyss/pass17/wheelhouse.png',
+  '/assets/story/covenant-pass17/aqueduct.png',
+  '/assets/story/covenant-pass17/burning.png',
+  '/assets/story/covenant-pass17/forest.png',
+  '/assets/story/covenant-pass17/garden.png',
+  '/assets/story/covenant-pass17/juggernaut.png',
+  '/assets/story/covenant-pass17/lifter.png',
+  '/assets/story/covenant-pass17/necropolis.png',
+  '/assets/story/covenant-pass17/pilot.png',
+  '/assets/story/covenant-pass17/plaza.png',
+  '/assets/story/covenant-pass17/ravine.png',
+  '/assets/story/covenant-pass17/reeds.png',
+  '/assets/story/covenant-pass17/sporehollow.png',
+  '/assets/story/covenant-pass17/surveyblind.png',
+  '/assets/story/covenant-pass17/wheat.png',
+  '/assets/story/covenant-pass17/windfall.png'
+]);
+const CAMPAIGN_ART_PATHS_PASS18_20261214 = new Set([
+  '/assets/abyss/pass18/channel.png',
+  '/assets/abyss/pass18/lifeboat.png',
+  '/assets/abyss/pass18/lighthouse.png',
+  '/assets/abyss/pass18/pier.png',
+  '/assets/story/covenant-pass18/bridge.png',
+  '/assets/story/covenant-pass18/cabin.png',
+  '/assets/story/covenant-pass18/cargo.png',
+  '/assets/story/covenant-pass18/catacomb.png',
+  '/assets/story/covenant-pass18/cistern.png',
+  '/assets/story/covenant-pass18/colonistvault.png',
+  '/assets/story/covenant-pass18/comms.png',
+  '/assets/story/covenant-pass18/coolantduct.png',
+  '/assets/story/covenant-pass18/coolantwalk.png',
+  '/assets/story/covenant-pass18/corridor.png',
+  '/assets/story/covenant-pass18/court.png',
+  '/assets/story/covenant-pass18/cryo.png',
+  '/assets/story/covenant-pass18/crypt.png',
+  '/assets/story/covenant-pass18/davidquarters.png',
+  '/assets/story/covenant-pass18/effigybasin.png',
+  '/assets/story/covenant-pass18/embryos.png',
+  '/assets/story/covenant-pass18/evaclocker.png',
+  '/assets/story/covenant-pass18/evaprep.png',
+  '/assets/story/covenant-pass18/filterduct.png',
+  '/assets/story/covenant-pass18/freightduct.png',
+  '/assets/story/covenant-pass18/funeralairlock.png',
+  '/assets/story/covenant-pass18/gallery.png',
+  '/assets/story/covenant-pass18/infirmary.png',
+  '/assets/story/covenant-pass18/landercockpit.png',
+  '/assets/story/covenant-pass18/landerhold.png',
+  '/assets/story/covenant-pass18/landermed.png',
+  '/assets/story/covenant-pass18/medlander.png',
+  '/assets/story/covenant-pass18/musicroom.png',
+  '/assets/story/covenant-pass18/nave.png',
+  '/assets/story/covenant-pass18/relay.png',
+  '/assets/story/covenant-pass18/reliquary.png',
+  '/assets/story/covenant-pass18/returncryo.png',
+  '/assets/story/covenant-pass18/sailaccess.png',
+  '/assets/story/covenant-pass18/service.png',
+  '/assets/story/covenant-pass18/shaw.png',
+  '/assets/story/covenant-pass18/sluiceworks.png',
+  '/assets/story/covenant-pass18/stores.png',
+  '/assets/story/covenant-pass18/undercroft.png',
+  '/assets/story/covenant-pass18/washroom.png',
+  '/assets/story/covenant-pass18/whiteroom.png',
+  '/assets/story/covenant-pass18/workshop.png',
+  '/assets/story/ensembles-pass18/crew-01.png',
+  '/assets/story/ensembles-pass18/crew-02.png',
+  '/assets/story/ensembles-pass18/crew-03.png',
+  '/assets/story/ensembles-pass18/crew-04.png',
+  '/assets/story/ensembles-pass18/jackets-01.png',
+  '/assets/story/ensembles-pass18/jackets-02.png',
+  '/assets/story/ensembles-pass18/jackets-03.png',
+  '/assets/story/ensembles-pass18/jackets-04.png'
+]);
+const CAMPAIGN_ART_PATHS_PASS19_20261214 = new Set([
+  '/assets/abyss/pass19/basins.png',
+  '/assets/abyss/pass19/laboratory.png',
+  '/assets/abyss/pass19/net.png',
+  '/assets/story/ensembles-pass19/arms-01.png',
+  '/assets/story/ensembles-pass19/arms-02.png',
+  '/assets/story/ensembles-pass19/arms-03.png',
+  '/assets/story/ensembles-pass19/arms-04.png',
+  '/assets/story/ensembles-pass19/legs-01.png',
+  '/assets/story/ensembles-pass19/legs-02.png',
+  '/assets/story/ensembles-pass19/legs-03.png',
+  '/assets/story/ensembles-pass19/legs-04.png'
+]);
 const MAX_RUNTIME_ENTRIES_V143 = 256;
 const MAX_ENEMY_ATLAS_BATCH_V65 = 12;
 const PRIVATE_HEADERS_V143 = ['authorization', 'proxy-authorization', 'apikey', 'x-api-key', 'x-auth-token'];
@@ -1478,6 +1735,17 @@ function cacheableRequestV143(request) {
     if (BROODSTORM_QUEEN_ART_PATHS_V188.has(path)) return true;
     if (QUEEN_MOTHER_ART_PATHS_V188.has(path)) return true;
     if (QUEEN_MOTHER_CHOIR_ART_PATHS_V188.has(path)) return true;
+    if (STORY_ART_PATHS_PASS8_20261210.has(path)) return true;
+    if (STORY_ART_PATHS_PASS9_20261212.has(path)) return true;
+    if (STORY_ART_PATHS_PASS10_20261212.has(path)) return true;
+    if (STORY_ART_PATHS_PASS11_20261212.has(path)) return true;
+    if (STORY_ART_PATHS_PASS13_20261213.has(path)) return true;
+    if (STORY_ART_PATHS_PASS14_20261213.has(path)) return true;
+    if (STORY_ART_PATHS_PASS15_20261214.has(path)) return true;
+    if (CAMPAIGN_ART_PATHS_PASS16_20261214.has(path)) return true;
+    if (CAMPAIGN_ART_PATHS_PASS17_20261214.has(path)) return true;
+    if (CAMPAIGN_ART_PATHS_PASS18_20261214.has(path)) return true;
+    if (CAMPAIGN_ART_PATHS_PASS19_20261214.has(path)) return true;
     // No API, account, save, unknown document or third-party endpoint can enter
     // Cache Storage, even when it returns HTTP 200 or an image-like extension.
     return /^\/assets\/(?:openai|user|equipment)\/[a-z0-9/_.-]+\.(?:png|webp|jpg|jpeg)$/i.test(path)

@@ -22,7 +22,8 @@ import { isPublicDistributionPathV86 } from './verify-public-release-v86.mjs';
 import { collectReleaseTestsV143 } from './test-release-v143.mjs';
 import { SPECIAL_OPERATIONS_V131 as operations, SPECIAL_OPERATION_COUNTS_V131 as operationCounts } from '../src/special-operations-v131.js';
 import { CAMPAIGNS, CONTENT_COUNTS, CONTENT_TARGETS } from '../src/content.js';
-import { AVP_HOST_SUCCESSORS_20261125 } from './audit-dlc-avp-2004-20261125.mjs';
+import { AVP_HOST_SUCCESSORS_20261125, reviewedPostPasse12Tail20261205 } from './audit-dlc-avp-2004-20261125.mjs';
+import { readBeforePostPasse12Links20261205 } from './post-passe12-recovery-20261205.mjs';
 // V188 owner decision LC-3 (2026-11-28): reviewed campaigns after Fiorina, then the unchanged historical receipt.
 import { projectCampaignsAfterFiorinaV188, TANTALUS_CAMPAIGN_COUNT_V188 } from './audit-campaigns-after-fiorina-v188.mjs';
 
@@ -733,7 +734,12 @@ test('V188 verifies every reviewed successor and keeps the V187 chain intact', (
     assert.equal(Object.hasOwn(choirs.successors, path) || Object.hasOwn(choirs.addedSourceSuccessors, path)
       || Object.hasOwn(choirs.addedSources, path), false, 'An unchanged R or Q source needs no choir successor: ' + path);
   }
-  const noticeTest = read('scripts/verify-queen-mother-art-v188.mjs').toString();
+  // PASS9 updates the TR-0 HUD assertion. Recover the exact choir-era test before checking its notice.
+  const noticePath = 'scripts/verify-queen-mother-art-v188.mjs';
+  const choirDigest = choirs.addedSourceSuccessors[noticePath].currentSha256;
+  assert.equal(sha(read(noticePath)), reviewedPostPasse12Tail20261205(noticePath, choirDigest));
+  const noticeTest = readBeforePostPasse12Links20261205(noticePath, choirDigest).toString();
+  assert.equal(sha(noticeTest), choirDigest);
   const noticePattern = /^const queenNotice='[^'\r\n]*';$/gm;
   assert.equal([...noticeTest.matchAll(noticePattern)].length, 1);
   assert.equal(sha(noticeTest.replace(noticePattern, "const queenNotice='<reviewed R wording>';")),
@@ -885,7 +891,7 @@ test('V188 rejects mutated bytes and arbitrary predecessor endpoints', () => {
   }
   for (const [path, receipt] of Object.entries(TANTALUS_PRIORITIES_QUEEN_MOTHER_GUARD_V188.addedSourceSuccessors)) {
     assert.equal(reviewedTantalusPrioritiesDigestV188(path, TANTALUS_PRIORITIES_QUEEN_MOTHER_V188.addedSources[path]),
-      TANTALUS_PRIORITIES_QUEEN_MOTHER_CHOIR_V188.addedSourceSuccessors[path]?.currentSha256 || receipt.currentSha256);
+      reviewedPostPasse12Tail20261205(path, TANTALUS_PRIORITIES_QUEEN_MOTHER_CHOIR_V188.addedSourceSuccessors[path]?.currentSha256 || receipt.currentSha256));
     assert.throws(() => reviewedTantalusPrioritiesDigestV188(path, '0'.repeat(64)), /Broken c1d4c636-to-queen-mother-guard/);
     assert.throws(() => reviewedTantalusPrioritiesDigestV188(path, receipt.currentSha256), /Broken c1d4c636-to-queen-mother-guard/);
   }
@@ -1035,7 +1041,7 @@ test('Queen Mother choir resolves through exact R predecessors and rejects bypas
   }
   const notice = 'scripts/verify-queen-mother-art-v188.mjs';
   assert.equal(reviewedTantalusPrioritiesDigestV188(notice, TANTALUS_PRIORITIES_QUEEN_MOTHER_V188.addedSources[notice]),
-    choir.addedSourceSuccessors[notice].currentSha256);
+    reviewedPostPasse12Tail20261205(notice, choir.addedSourceSuccessors[notice].currentSha256));
   for (const endpoint of [choir.addedSourceSuccessors[notice].previousSha256, choir.addedSourceSuccessors[notice].currentSha256]) {
     assert.throws(() => reviewedTantalusPrioritiesDigestV188(notice, endpoint), /Broken c1d4c636-to-queen-mother-guard/);
   }

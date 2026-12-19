@@ -1,0 +1,1967 @@
+{
+  "ok": true,
+  "sourceBefore": {
+    "dlc/covenant/index.html": "79a4e350f35be63f7292e7c2234d9838b425fc08e823f0d597380bdb6072ba0a",
+    "dlc/covenant/sprites-v011.json": "4c2631ef0478c947e1affdada47df23b726d467fcc1c8923dd755a9378914109",
+    "assets/openai/sprites/alien-covenant-v026/prop-landing-fieldradio.png": "c596f12bcc9888ddea90a5179b29a0f00eec199c054974a78be665bd73612e52",
+    "assets/openai/sprites/alien-covenant-v026/prop-landing-cargo-crate.png": "4d6b12f90b497faadd23c4cd035925056be1d99990f8a092d8c02124f0d10ef2",
+    "assets/openai/sprites/alien-covenant-v026/world-planet4-fern-crown.png": "8eed404365eecc1919ecc5292f04c27022ea80a86e494c81f12fa828c77e75e1",
+    "assets/openai/sprites/alien-covenant-v026/world-planet4-fern-spread.png": "2df0a6e0576990eb0e96d0311d5db7d3d5a466e8ad5f8ddd59fe883a6d44a7b7",
+    "assets/openai/sprites/alien-covenant-v026/world-planet4-driftwood.png": "6bc90c7d8c31113a8e292a0b0a19b28a74b979552201468a72a6bb3adeeafdd7"
+  },
+  "checks": [
+    {
+      "name": "desktop-landing-1200-normal · native room and simulation",
+      "ok": true
+    },
+    {
+      "name": "desktop-landing-1200-normal · PNG requests",
+      "ok": true
+    },
+    {
+      "name": "desktop-landing-1200-normal · geometry",
+      "ok": true
+    },
+    {
+      "name": "desktop-landing-1200-normal · landing-detail-3 · source and support",
+      "ok": true
+    },
+    {
+      "name": "desktop-landing-1200-normal · landing-f10-fieldradio · source and support",
+      "ok": true
+    },
+    {
+      "name": "desktop-landing-1200-normal · landing-detail-2 · source and support",
+      "ok": true
+    },
+    {
+      "name": "desktop-landing-1200-normal · landing-detail-4 · source and support",
+      "ok": true
+    },
+    {
+      "name": "desktop-forest-1000-normal · native room and simulation",
+      "ok": true
+    },
+    {
+      "name": "desktop-forest-1000-normal · PNG requests",
+      "ok": true
+    },
+    {
+      "name": "desktop-forest-1000-normal · geometry",
+      "ok": true
+    },
+    {
+      "name": "desktop-forest-1000-normal · forest-detail-2 · source and support",
+      "ok": true
+    },
+    {
+      "name": "desktop-forest-1000-normal · forest-detail-4 · source and support",
+      "ok": true
+    },
+    {
+      "name": "desktop-forest-1000-normal · forest-detail-3 · source and support",
+      "ok": true
+    },
+    {
+      "name": "desktop-forest-2040-normal · native room and simulation",
+      "ok": true
+    },
+    {
+      "name": "desktop-forest-2040-normal · PNG requests",
+      "ok": true
+    },
+    {
+      "name": "desktop-forest-2040-normal · geometry",
+      "ok": true
+    },
+    {
+      "name": "desktop-forest-2040-normal · forest-detail-4 · source and support",
+      "ok": true
+    },
+    {
+      "name": "desktop-forest-2040-normal · forest-detail-3 · source and support",
+      "ok": true
+    },
+    {
+      "name": "desktop-garden-530-normal · native room and simulation",
+      "ok": true
+    },
+    {
+      "name": "desktop-garden-530-normal · PNG requests",
+      "ok": true
+    },
+    {
+      "name": "desktop-garden-530-normal · geometry",
+      "ok": true
+    },
+    {
+      "name": "desktop-garden-530-normal · garden-detail-2 · source and support",
+      "ok": true
+    },
+    {
+      "name": "desktop-aqueduct-1450-normal · native room and simulation",
+      "ok": true
+    },
+    {
+      "name": "desktop-aqueduct-1450-normal · PNG requests",
+      "ok": true
+    },
+    {
+      "name": "desktop-aqueduct-1450-normal · geometry",
+      "ok": true
+    },
+    {
+      "name": "desktop-aqueduct-1450-normal · aqueduct-v7-p14 · source and support",
+      "ok": true
+    },
+    {
+      "name": "desktop-aqueduct-1450-normal · aqueduct-v7-p15 · source and support",
+      "ok": true
+    },
+    {
+      "name": "desktop-windfall-925-normal · native room and simulation",
+      "ok": true
+    },
+    {
+      "name": "desktop-windfall-925-normal · PNG requests",
+      "ok": true
+    },
+    {
+      "name": "desktop-windfall-925-normal · geometry",
+      "ok": true
+    },
+    {
+      "name": "desktop-windfall-925-normal · windfall-v8-p12 · source and support",
+      "ok": true
+    },
+    {
+      "name": "desktop-windfall-925-normal · windfall-v8-p7 · source and support",
+      "ok": true
+    },
+    {
+      "name": "desktop-windfall-925-normal · windfall-v8-p6 · source and support",
+      "ok": true
+    },
+    {
+      "name": "desktop-sporehollow-925-normal · native room and simulation",
+      "ok": true
+    },
+    {
+      "name": "desktop-sporehollow-925-normal · PNG requests",
+      "ok": true
+    },
+    {
+      "name": "desktop-sporehollow-925-normal · geometry",
+      "ok": true
+    },
+    {
+      "name": "desktop-sporehollow-925-normal · sporehollow-v8-p12 · source and support",
+      "ok": true
+    },
+    {
+      "name": "desktop-sporehollow-925-normal · sporehollow-v8-p7 · source and support",
+      "ok": true
+    },
+    {
+      "name": "desktop-sporehollow-925-normal · sporehollow-v8-p6 · source and support",
+      "ok": true
+    },
+    {
+      "name": "desktop-reeds-2200-normal · native room and simulation",
+      "ok": true
+    },
+    {
+      "name": "desktop-reeds-2200-normal · PNG requests",
+      "ok": true
+    },
+    {
+      "name": "desktop-reeds-2200-normal · geometry",
+      "ok": true
+    },
+    {
+      "name": "desktop-reeds-2200-normal · reeds-detail-5 · source and support",
+      "ok": true
+    },
+    {
+      "name": "desktop · all placements in frame",
+      "ok": true
+    },
+    {
+      "name": "desktop-landing-1200-fallback · native room and simulation",
+      "ok": true
+    },
+    {
+      "name": "desktop-landing-1200-fallback · PNG requests",
+      "ok": true
+    },
+    {
+      "name": "desktop-landing-1200-fallback · geometry",
+      "ok": true
+    },
+    {
+      "name": "desktop-landing-1200-fallback · inherited drawing",
+      "ok": true
+    },
+    {
+      "name": "desktop-landing-1200-fallback · actions, exits and solids",
+      "ok": true
+    },
+    {
+      "name": "desktop-forest-1000-fallback · native room and simulation",
+      "ok": true
+    },
+    {
+      "name": "desktop-forest-1000-fallback · PNG requests",
+      "ok": true
+    },
+    {
+      "name": "desktop-forest-1000-fallback · geometry",
+      "ok": true
+    },
+    {
+      "name": "desktop-forest-1000-fallback · inherited drawing",
+      "ok": true
+    },
+    {
+      "name": "desktop-forest-1000-fallback · actions, exits and solids",
+      "ok": true
+    },
+    {
+      "name": "desktop-forest-2040-fallback · native room and simulation",
+      "ok": true
+    },
+    {
+      "name": "desktop-forest-2040-fallback · PNG requests",
+      "ok": true
+    },
+    {
+      "name": "desktop-forest-2040-fallback · geometry",
+      "ok": true
+    },
+    {
+      "name": "desktop-forest-2040-fallback · inherited drawing",
+      "ok": true
+    },
+    {
+      "name": "desktop-forest-2040-fallback · actions, exits and solids",
+      "ok": true
+    },
+    {
+      "name": "desktop-garden-530-fallback · native room and simulation",
+      "ok": true
+    },
+    {
+      "name": "desktop-garden-530-fallback · PNG requests",
+      "ok": true
+    },
+    {
+      "name": "desktop-garden-530-fallback · geometry",
+      "ok": true
+    },
+    {
+      "name": "desktop-garden-530-fallback · inherited drawing",
+      "ok": true
+    },
+    {
+      "name": "desktop-garden-530-fallback · actions, exits and solids",
+      "ok": true
+    },
+    {
+      "name": "desktop-aqueduct-1450-fallback · native room and simulation",
+      "ok": true
+    },
+    {
+      "name": "desktop-aqueduct-1450-fallback · PNG requests",
+      "ok": true
+    },
+    {
+      "name": "desktop-aqueduct-1450-fallback · geometry",
+      "ok": true
+    },
+    {
+      "name": "desktop-aqueduct-1450-fallback · inherited drawing",
+      "ok": true
+    },
+    {
+      "name": "desktop-aqueduct-1450-fallback · actions, exits and solids",
+      "ok": true
+    },
+    {
+      "name": "desktop-windfall-925-fallback · native room and simulation",
+      "ok": true
+    },
+    {
+      "name": "desktop-windfall-925-fallback · PNG requests",
+      "ok": true
+    },
+    {
+      "name": "desktop-windfall-925-fallback · geometry",
+      "ok": true
+    },
+    {
+      "name": "desktop-windfall-925-fallback · inherited drawing",
+      "ok": true
+    },
+    {
+      "name": "desktop-windfall-925-fallback · actions, exits and solids",
+      "ok": true
+    },
+    {
+      "name": "desktop-sporehollow-925-fallback · native room and simulation",
+      "ok": true
+    },
+    {
+      "name": "desktop-sporehollow-925-fallback · PNG requests",
+      "ok": true
+    },
+    {
+      "name": "desktop-sporehollow-925-fallback · geometry",
+      "ok": true
+    },
+    {
+      "name": "desktop-sporehollow-925-fallback · inherited drawing",
+      "ok": true
+    },
+    {
+      "name": "desktop-sporehollow-925-fallback · actions, exits and solids",
+      "ok": true
+    },
+    {
+      "name": "desktop-reeds-2200-fallback · native room and simulation",
+      "ok": true
+    },
+    {
+      "name": "desktop-reeds-2200-fallback · PNG requests",
+      "ok": true
+    },
+    {
+      "name": "desktop-reeds-2200-fallback · geometry",
+      "ok": true
+    },
+    {
+      "name": "desktop-reeds-2200-fallback · inherited drawing",
+      "ok": true
+    },
+    {
+      "name": "desktop-reeds-2200-fallback · actions, exits and solids",
+      "ok": true
+    },
+    {
+      "name": "desktop · all fallback placements",
+      "ok": true
+    },
+    {
+      "name": "mobile-landing-1200-normal · native room and simulation",
+      "ok": true
+    },
+    {
+      "name": "mobile-landing-1200-normal · PNG requests",
+      "ok": true
+    },
+    {
+      "name": "mobile-landing-1200-normal · geometry",
+      "ok": true
+    },
+    {
+      "name": "mobile-landing-1200-normal · landing-detail-3 · source and support",
+      "ok": true
+    },
+    {
+      "name": "mobile-landing-1200-normal · landing-f10-fieldradio · source and support",
+      "ok": true
+    },
+    {
+      "name": "mobile-landing-1200-normal · landing-detail-2 · source and support",
+      "ok": true
+    },
+    {
+      "name": "mobile-landing-1200-normal · landing-detail-4 · source and support",
+      "ok": true
+    },
+    {
+      "name": "mobile-forest-1000-normal · native room and simulation",
+      "ok": true
+    },
+    {
+      "name": "mobile-forest-1000-normal · PNG requests",
+      "ok": true
+    },
+    {
+      "name": "mobile-forest-1000-normal · geometry",
+      "ok": true
+    },
+    {
+      "name": "mobile-forest-1000-normal · forest-detail-2 · source and support",
+      "ok": true
+    },
+    {
+      "name": "mobile-forest-1000-normal · forest-detail-4 · source and support",
+      "ok": true
+    },
+    {
+      "name": "mobile-forest-1000-normal · forest-detail-3 · source and support",
+      "ok": true
+    },
+    {
+      "name": "mobile-forest-2040-normal · native room and simulation",
+      "ok": true
+    },
+    {
+      "name": "mobile-forest-2040-normal · PNG requests",
+      "ok": true
+    },
+    {
+      "name": "mobile-forest-2040-normal · geometry",
+      "ok": true
+    },
+    {
+      "name": "mobile-forest-2040-normal · forest-detail-2 · source and support",
+      "ok": true
+    },
+    {
+      "name": "mobile-forest-2040-normal · forest-detail-4 · source and support",
+      "ok": true
+    },
+    {
+      "name": "mobile-forest-2040-normal · forest-detail-3 · source and support",
+      "ok": true
+    },
+    {
+      "name": "mobile-garden-530-normal · native room and simulation",
+      "ok": true
+    },
+    {
+      "name": "mobile-garden-530-normal · PNG requests",
+      "ok": true
+    },
+    {
+      "name": "mobile-garden-530-normal · geometry",
+      "ok": true
+    },
+    {
+      "name": "mobile-garden-530-normal · garden-detail-2 · source and support",
+      "ok": true
+    },
+    {
+      "name": "mobile-aqueduct-1450-normal · native room and simulation",
+      "ok": true
+    },
+    {
+      "name": "mobile-aqueduct-1450-normal · PNG requests",
+      "ok": true
+    },
+    {
+      "name": "mobile-aqueduct-1450-normal · geometry",
+      "ok": true
+    },
+    {
+      "name": "mobile-aqueduct-1450-normal · aqueduct-v7-p14 · source and support",
+      "ok": true
+    },
+    {
+      "name": "mobile-aqueduct-1450-normal · aqueduct-v7-p15 · source and support",
+      "ok": true
+    },
+    {
+      "name": "mobile-windfall-925-normal · native room and simulation",
+      "ok": true
+    },
+    {
+      "name": "mobile-windfall-925-normal · PNG requests",
+      "ok": true
+    },
+    {
+      "name": "mobile-windfall-925-normal · geometry",
+      "ok": true
+    },
+    {
+      "name": "mobile-windfall-925-normal · windfall-v8-p12 · source and support",
+      "ok": true
+    },
+    {
+      "name": "mobile-windfall-925-normal · windfall-v8-p7 · source and support",
+      "ok": true
+    },
+    {
+      "name": "mobile-windfall-925-normal · windfall-v8-p6 · source and support",
+      "ok": true
+    },
+    {
+      "name": "mobile-sporehollow-925-normal · native room and simulation",
+      "ok": true
+    },
+    {
+      "name": "mobile-sporehollow-925-normal · PNG requests",
+      "ok": true
+    },
+    {
+      "name": "mobile-sporehollow-925-normal · geometry",
+      "ok": true
+    },
+    {
+      "name": "mobile-sporehollow-925-normal · sporehollow-v8-p12 · source and support",
+      "ok": true
+    },
+    {
+      "name": "mobile-sporehollow-925-normal · sporehollow-v8-p7 · source and support",
+      "ok": true
+    },
+    {
+      "name": "mobile-sporehollow-925-normal · sporehollow-v8-p6 · source and support",
+      "ok": true
+    },
+    {
+      "name": "mobile-reeds-2200-normal · native room and simulation",
+      "ok": true
+    },
+    {
+      "name": "mobile-reeds-2200-normal · PNG requests",
+      "ok": true
+    },
+    {
+      "name": "mobile-reeds-2200-normal · geometry",
+      "ok": true
+    },
+    {
+      "name": "mobile-reeds-2200-normal · reeds-detail-5 · source and support",
+      "ok": true
+    },
+    {
+      "name": "mobile · all placements in frame",
+      "ok": true
+    },
+    {
+      "name": "mobile-landing-1200-fallback · native room and simulation",
+      "ok": true
+    },
+    {
+      "name": "mobile-landing-1200-fallback · PNG requests",
+      "ok": true
+    },
+    {
+      "name": "mobile-landing-1200-fallback · geometry",
+      "ok": true
+    },
+    {
+      "name": "mobile-landing-1200-fallback · inherited drawing",
+      "ok": true
+    },
+    {
+      "name": "mobile-landing-1200-fallback · actions, exits and solids",
+      "ok": true
+    },
+    {
+      "name": "mobile-forest-1000-fallback · native room and simulation",
+      "ok": true
+    },
+    {
+      "name": "mobile-forest-1000-fallback · PNG requests",
+      "ok": true
+    },
+    {
+      "name": "mobile-forest-1000-fallback · geometry",
+      "ok": true
+    },
+    {
+      "name": "mobile-forest-1000-fallback · inherited drawing",
+      "ok": true
+    },
+    {
+      "name": "mobile-forest-1000-fallback · actions, exits and solids",
+      "ok": true
+    },
+    {
+      "name": "mobile-forest-2040-fallback · native room and simulation",
+      "ok": true
+    },
+    {
+      "name": "mobile-forest-2040-fallback · PNG requests",
+      "ok": true
+    },
+    {
+      "name": "mobile-forest-2040-fallback · geometry",
+      "ok": true
+    },
+    {
+      "name": "mobile-forest-2040-fallback · inherited drawing",
+      "ok": true
+    },
+    {
+      "name": "mobile-forest-2040-fallback · actions, exits and solids",
+      "ok": true
+    },
+    {
+      "name": "mobile-garden-530-fallback · native room and simulation",
+      "ok": true
+    },
+    {
+      "name": "mobile-garden-530-fallback · PNG requests",
+      "ok": true
+    },
+    {
+      "name": "mobile-garden-530-fallback · geometry",
+      "ok": true
+    },
+    {
+      "name": "mobile-garden-530-fallback · inherited drawing",
+      "ok": true
+    },
+    {
+      "name": "mobile-garden-530-fallback · actions, exits and solids",
+      "ok": true
+    },
+    {
+      "name": "mobile-aqueduct-1450-fallback · native room and simulation",
+      "ok": true
+    },
+    {
+      "name": "mobile-aqueduct-1450-fallback · PNG requests",
+      "ok": true
+    },
+    {
+      "name": "mobile-aqueduct-1450-fallback · geometry",
+      "ok": true
+    },
+    {
+      "name": "mobile-aqueduct-1450-fallback · inherited drawing",
+      "ok": true
+    },
+    {
+      "name": "mobile-aqueduct-1450-fallback · actions, exits and solids",
+      "ok": true
+    },
+    {
+      "name": "mobile-windfall-925-fallback · native room and simulation",
+      "ok": true
+    },
+    {
+      "name": "mobile-windfall-925-fallback · PNG requests",
+      "ok": true
+    },
+    {
+      "name": "mobile-windfall-925-fallback · geometry",
+      "ok": true
+    },
+    {
+      "name": "mobile-windfall-925-fallback · inherited drawing",
+      "ok": true
+    },
+    {
+      "name": "mobile-windfall-925-fallback · actions, exits and solids",
+      "ok": true
+    },
+    {
+      "name": "mobile-sporehollow-925-fallback · native room and simulation",
+      "ok": true
+    },
+    {
+      "name": "mobile-sporehollow-925-fallback · PNG requests",
+      "ok": true
+    },
+    {
+      "name": "mobile-sporehollow-925-fallback · geometry",
+      "ok": true
+    },
+    {
+      "name": "mobile-sporehollow-925-fallback · inherited drawing",
+      "ok": true
+    },
+    {
+      "name": "mobile-sporehollow-925-fallback · actions, exits and solids",
+      "ok": true
+    },
+    {
+      "name": "mobile-reeds-2200-fallback · native room and simulation",
+      "ok": true
+    },
+    {
+      "name": "mobile-reeds-2200-fallback · PNG requests",
+      "ok": true
+    },
+    {
+      "name": "mobile-reeds-2200-fallback · geometry",
+      "ok": true
+    },
+    {
+      "name": "mobile-reeds-2200-fallback · inherited drawing",
+      "ok": true
+    },
+    {
+      "name": "mobile-reeds-2200-fallback · actions, exits and solids",
+      "ok": true
+    },
+    {
+      "name": "mobile · all fallback placements",
+      "ok": true
+    },
+    {
+      "name": "No browser page errors",
+      "ok": true
+    },
+    {
+      "name": "Reviewed source bytes stable",
+      "ok": true
+    }
+  ],
+  "contexts": [
+    {
+      "name": "desktop-landing-1200-normal",
+      "viewport": "desktop",
+      "room": "landing",
+      "centre": 1200,
+      "failed": false,
+      "capture": "desktop-landing-1200-normal.png",
+      "sha256": "c9b48ff50c0b3365f05404f3ce39b5d2c3bbeb007e86323e1f8ac1286990f487",
+      "draws": [
+        {
+          "id": "landing-detail-3",
+          "src": "world-planet4-fern-crown.png",
+          "size": [
+            1635,
+            962
+          ],
+          "crop": [
+            56,
+            106,
+            1530,
+            790
+          ],
+          "drawn": [
+            150,
+            77.45098039215686
+          ],
+          "centreError": 2.115248469181097e-05,
+          "groundError": 9.96652374851692e-07,
+          "visible": true
+        },
+        {
+          "id": "landing-f10-fieldradio",
+          "src": "prop-landing-fieldradio.png",
+          "size": [
+            977,
+            1610
+          ],
+          "crop": [
+            94,
+            38,
+            783,
+            1535
+          ],
+          "drawn": [
+            43.35830618892508,
+            85
+          ],
+          "centreError": 5.396051619754871e-06,
+          "groundError": 1.0135926800103334e-06,
+          "visible": true
+        },
+        {
+          "id": "landing-detail-2",
+          "src": "prop-landing-cargo-crate.png",
+          "size": [
+            1586,
+            992
+          ],
+          "crop": [
+            54,
+            161,
+            1480,
+            696
+          ],
+          "drawn": [
+            128,
+            60.1945945945946
+          ],
+          "centreError": 2.1773627736365597e-05,
+          "groundError": 1.0220628041679447e-06,
+          "visible": true
+        },
+        {
+          "id": "landing-detail-4",
+          "src": "world-planet4-driftwood.png",
+          "size": [
+            2172,
+            724
+          ],
+          "crop": [
+            55,
+            208,
+            2067,
+            414
+          ],
+          "drawn": [
+            260,
+            52.075471698113205
+          ],
+          "centreError": 2.032429392784252e-05,
+          "groundError": 1.2225226555528934e-06,
+          "visible": true
+        }
+      ],
+      "fallbacks": []
+    },
+    {
+      "name": "desktop-forest-1000-normal",
+      "viewport": "desktop",
+      "room": "forest",
+      "centre": 1000,
+      "failed": false,
+      "capture": "desktop-forest-1000-normal.png",
+      "sha256": "869344206b5214d08d7812e5d5208c89aa7a2e9fb7b27ab3a3e512032f41061c",
+      "draws": [
+        {
+          "id": "forest-detail-2",
+          "src": "world-planet4-fern-crown.png",
+          "size": [
+            1635,
+            962
+          ],
+          "crop": [
+            56,
+            106,
+            1530,
+            790
+          ],
+          "drawn": [
+            210.00000000000003,
+            108.43137254901961
+          ],
+          "centreError": 6.527400955746998e-06,
+          "groundError": 1.016416035781731e-06,
+          "visible": true
+        },
+        {
+          "id": "forest-detail-4",
+          "src": "world-planet4-fern-spread.png",
+          "size": [
+            1774,
+            887
+          ],
+          "crop": [
+            55,
+            149,
+            1666,
+            640
+          ],
+          "drawn": [
+            180,
+            69.14765906362545
+          ],
+          "centreError": 9.030795808939729e-06,
+          "groundError": 1.0192393915531284e-06,
+          "visible": false
+        },
+        {
+          "id": "forest-detail-3",
+          "src": "world-planet4-driftwood.png",
+          "size": [
+            2172,
+            724
+          ],
+          "crop": [
+            55,
+            208,
+            2067,
+            414
+          ],
+          "drawn": [
+            300,
+            60.08708272859216
+          ],
+          "centreError": 7.750864597255713e-06,
+          "groundError": 1.2366394912532996e-06,
+          "visible": true
+        }
+      ],
+      "fallbacks": []
+    },
+    {
+      "name": "desktop-forest-2040-normal",
+      "viewport": "desktop",
+      "room": "forest",
+      "centre": 2040,
+      "failed": false,
+      "capture": "desktop-forest-2040-normal.png",
+      "sha256": "46b2fdd573cbabe1df5646b84afb8dedde4ba31a44a931172126fc86c7f169dc",
+      "draws": [
+        {
+          "id": "forest-detail-4",
+          "src": "world-planet4-fern-spread.png",
+          "size": [
+            1774,
+            887
+          ],
+          "crop": [
+            55,
+            149,
+            1666,
+            640
+          ],
+          "drawn": [
+            180,
+            69.14765906362545
+          ],
+          "centreError": 7.0732539825257845e-06,
+          "groundError": 1.0192393915531284e-06,
+          "visible": true
+        },
+        {
+          "id": "forest-detail-3",
+          "src": "world-planet4-driftwood.png",
+          "size": [
+            2172,
+            724
+          ],
+          "crop": [
+            55,
+            208,
+            2067,
+            414
+          ],
+          "drawn": [
+            300,
+            60.08708272859216
+          ],
+          "centreError": 5.793322657154931e-06,
+          "groundError": 1.2366394912532996e-06,
+          "visible": true
+        }
+      ],
+      "fallbacks": []
+    },
+    {
+      "name": "desktop-garden-530-normal",
+      "viewport": "desktop",
+      "room": "garden",
+      "centre": 530,
+      "failed": false,
+      "capture": "desktop-garden-530-normal.png",
+      "sha256": "8790ca0adda26dd16ed9e168fc6a0b735621a0951be923b075d4d6566607ed2d",
+      "draws": [
+        {
+          "id": "garden-detail-2",
+          "src": "world-planet4-fern-crown.png",
+          "size": [
+            1635,
+            962
+          ],
+          "crop": [
+            56,
+            106,
+            1530,
+            790
+          ],
+          "drawn": [
+            219.99999999999997,
+            113.59477124183006
+          ],
+          "centreError": 8.093683163679088e-07,
+          "groundError": 1.0248861599393422e-06,
+          "visible": true
+        }
+      ],
+      "fallbacks": []
+    },
+    {
+      "name": "desktop-aqueduct-1450-normal",
+      "viewport": "desktop",
+      "room": "aqueduct",
+      "centre": 1450,
+      "failed": false,
+      "capture": "desktop-aqueduct-1450-normal.png",
+      "sha256": "b5952156f294ce3670cc678dec827da6f6a1867e68a23b7221cf86b842c1c2b9",
+      "draws": [
+        {
+          "id": "aqueduct-v7-p14",
+          "src": "world-planet4-fern-crown.png",
+          "size": [
+            1635,
+            962
+          ],
+          "crop": [
+            56,
+            106,
+            1530,
+            790
+          ],
+          "drawn": [
+            115,
+            59.37908496732026
+          ],
+          "centreError": 6.169773087094654e-06,
+          "groundError": 1.2225226555528934e-06,
+          "visible": true
+        },
+        {
+          "id": "aqueduct-v7-p15",
+          "src": "world-planet4-fern-spread.png",
+          "size": [
+            1774,
+            887
+          ],
+          "crop": [
+            55,
+            149,
+            1666,
+            640
+          ],
+          "drawn": [
+            115,
+            44.17767106842737
+          ],
+          "centreError": 7.65675213187933e-06,
+          "groundError": 1.2225226555528934e-06,
+          "visible": true
+        }
+      ],
+      "fallbacks": []
+    },
+    {
+      "name": "desktop-windfall-925-normal",
+      "viewport": "desktop",
+      "room": "windfall",
+      "centre": 925,
+      "failed": false,
+      "capture": "desktop-windfall-925-normal.png",
+      "sha256": "730cbfdb13d94e0f4f790657d4687c927b8b3276475d21aabb628f8597616aae",
+      "draws": [
+        {
+          "id": "windfall-v8-p12",
+          "src": "world-planet4-driftwood.png",
+          "size": [
+            2172,
+            724
+          ],
+          "crop": [
+            55,
+            208,
+            2067,
+            414
+          ],
+          "drawn": [
+            280,
+            56.08127721335269
+          ],
+          "centreError": 2.7292653612676077e-06,
+          "groundError": 9.994757874665083e-07,
+          "visible": true
+        },
+        {
+          "id": "windfall-v8-p7",
+          "src": "world-planet4-fern-spread.png",
+          "size": [
+            1774,
+            887
+          ],
+          "crop": [
+            55,
+            149,
+            1666,
+            640
+          ],
+          "drawn": [
+            249.99999999999997,
+            96.03841536614645
+          ],
+          "centreError": 1.995187062675541e-06,
+          "groundError": 1.0220628041679447e-06,
+          "visible": true
+        },
+        {
+          "id": "windfall-v8-p6",
+          "src": "world-planet4-fern-crown.png",
+          "size": [
+            1635,
+            962
+          ],
+          "crop": [
+            56,
+            106,
+            1530,
+            790
+          ],
+          "drawn": [
+            213.0379746835443,
+            110
+          ],
+          "centreError": 9.034808954311302e-07,
+          "groundError": 1.0333562840969535e-06,
+          "visible": true
+        }
+      ],
+      "fallbacks": []
+    },
+    {
+      "name": "desktop-sporehollow-925-normal",
+      "viewport": "desktop",
+      "room": "sporehollow",
+      "centre": 925,
+      "failed": false,
+      "capture": "desktop-sporehollow-925-normal.png",
+      "sha256": "059c9467af7cc2b10581bfd059eca5ed6e0a3eb8a18df27947c536485c8289a4",
+      "draws": [
+        {
+          "id": "sporehollow-v8-p12",
+          "src": "world-planet4-driftwood.png",
+          "size": [
+            2172,
+            724
+          ],
+          "crop": [
+            55,
+            208,
+            2067,
+            414
+          ],
+          "drawn": [
+            280,
+            56.08127721335269
+          ],
+          "centreError": 2.7292653612676077e-06,
+          "groundError": 9.994757874665083e-07,
+          "visible": true
+        },
+        {
+          "id": "sporehollow-v8-p7",
+          "src": "world-planet4-fern-crown.png",
+          "size": [
+            1635,
+            962
+          ],
+          "crop": [
+            56,
+            106,
+            1530,
+            790
+          ],
+          "drawn": [
+            242.08860759493672,
+            125.00000000000001
+          ],
+          "centreError": 1.995187062675541e-06,
+          "groundError": 1.0220628041679447e-06,
+          "visible": true
+        },
+        {
+          "id": "sporehollow-v8-p6",
+          "src": "world-planet4-fern-spread.png",
+          "size": [
+            1774,
+            887
+          ],
+          "crop": [
+            55,
+            149,
+            1666,
+            640
+          ],
+          "drawn": [
+            230,
+            88.35534213685474
+          ],
+          "centreError": 9.034808954311302e-07,
+          "groundError": 1.0333562840969535e-06,
+          "visible": true
+        }
+      ],
+      "fallbacks": []
+    },
+    {
+      "name": "desktop-reeds-2200-normal",
+      "viewport": "desktop",
+      "room": "reeds",
+      "centre": 2200,
+      "failed": false,
+      "capture": "desktop-reeds-2200-normal.png",
+      "sha256": "1d5a7ed866c8ea15cdb9edc04ea4e1a473f52dbc87d0ca6a7b3ef96c20428cef",
+      "draws": [
+        {
+          "id": "reeds-detail-5",
+          "src": "world-planet4-driftwood.png",
+          "size": [
+            2172,
+            724
+          ],
+          "crop": [
+            55,
+            208,
+            2067,
+            414
+          ],
+          "drawn": [
+            190,
+            38.055152394775035
+          ],
+          "centreError": 1.3186559499445138e-05,
+          "groundError": 1.225345954480872e-06,
+          "visible": true
+        }
+      ],
+      "fallbacks": []
+    },
+    {
+      "name": "desktop-landing-1200-fallback",
+      "viewport": "desktop",
+      "room": "landing",
+      "centre": 1200,
+      "failed": true,
+      "capture": "desktop-landing-1200-fallback.png",
+      "sha256": "4a20c79836cb3b252d505399402f906d69c352ab147dd0b5e87bcacc5635880f",
+      "draws": [],
+      "fallbacks": [
+        "landing-detail-2",
+        "landing-detail-3",
+        "landing-detail-4",
+        "landing-f10-fieldradio"
+      ]
+    },
+    {
+      "name": "desktop-forest-1000-fallback",
+      "viewport": "desktop",
+      "room": "forest",
+      "centre": 1000,
+      "failed": true,
+      "capture": "desktop-forest-1000-fallback.png",
+      "sha256": "62c68d884b8fce5cc54e42ad14f24266648b0a5ec61b32311f5c1c544e338aa6",
+      "draws": [],
+      "fallbacks": [
+        "forest-detail-2",
+        "forest-detail-3",
+        "forest-detail-4"
+      ]
+    },
+    {
+      "name": "desktop-forest-2040-fallback",
+      "viewport": "desktop",
+      "room": "forest",
+      "centre": 2040,
+      "failed": true,
+      "capture": "desktop-forest-2040-fallback.png",
+      "sha256": "fabe08b9d8a13b999646ea018b708948fa2a3d4598c731358272202e311c249e",
+      "draws": [],
+      "fallbacks": [
+        "forest-detail-2",
+        "forest-detail-3",
+        "forest-detail-4"
+      ]
+    },
+    {
+      "name": "desktop-garden-530-fallback",
+      "viewport": "desktop",
+      "room": "garden",
+      "centre": 530,
+      "failed": true,
+      "capture": "desktop-garden-530-fallback.png",
+      "sha256": "d423c1cc9435ac5f556226dd2c67d62a8727423c32ca564466b67ce230af6d67",
+      "draws": [],
+      "fallbacks": [
+        "garden-detail-2"
+      ]
+    },
+    {
+      "name": "desktop-aqueduct-1450-fallback",
+      "viewport": "desktop",
+      "room": "aqueduct",
+      "centre": 1450,
+      "failed": true,
+      "capture": "desktop-aqueduct-1450-fallback.png",
+      "sha256": "481425a9c8c9de0df02cf2a55b9b85669b54ae8bf04181ddeb8247a084533400",
+      "draws": [],
+      "fallbacks": [
+        "aqueduct-v7-p14",
+        "aqueduct-v7-p15"
+      ]
+    },
+    {
+      "name": "desktop-windfall-925-fallback",
+      "viewport": "desktop",
+      "room": "windfall",
+      "centre": 925,
+      "failed": true,
+      "capture": "desktop-windfall-925-fallback.png",
+      "sha256": "7ff5d6e0812ffe60a23941f037b1177ce70ad68cdf3eb492ffec6ec31435a600",
+      "draws": [],
+      "fallbacks": [
+        "windfall-v8-p12",
+        "windfall-v8-p6",
+        "windfall-v8-p7"
+      ]
+    },
+    {
+      "name": "desktop-sporehollow-925-fallback",
+      "viewport": "desktop",
+      "room": "sporehollow",
+      "centre": 925,
+      "failed": true,
+      "capture": "desktop-sporehollow-925-fallback.png",
+      "sha256": "d3a7732370c178e1a9a7a03744a8d0ddd105d14ba2027ca794783a90be490501",
+      "draws": [],
+      "fallbacks": [
+        "sporehollow-v8-p12",
+        "sporehollow-v8-p6",
+        "sporehollow-v8-p7"
+      ]
+    },
+    {
+      "name": "desktop-reeds-2200-fallback",
+      "viewport": "desktop",
+      "room": "reeds",
+      "centre": 2200,
+      "failed": true,
+      "capture": "desktop-reeds-2200-fallback.png",
+      "sha256": "029973e0e82143ee2a3e8d41b1e80a0755f98edc774cdf471ee76cc1166e85ed",
+      "draws": [],
+      "fallbacks": [
+        "reeds-detail-5"
+      ]
+    },
+    {
+      "name": "mobile-landing-1200-normal",
+      "viewport": "mobile",
+      "room": "landing",
+      "centre": 1200,
+      "failed": false,
+      "capture": "mobile-landing-1200-normal.png",
+      "sha256": "cd86d3f2e51d80a600e6b2f724c36af06610995944aee181f5f0e84733e61df3",
+      "draws": [
+        {
+          "id": "landing-detail-3",
+          "src": "world-planet4-fern-crown.png",
+          "size": [
+            1635,
+            962
+          ],
+          "crop": [
+            56,
+            106,
+            1530,
+            790
+          ],
+          "drawn": [
+            150,
+            77.45098039215686
+          ],
+          "centreError": 7.70782173731277e-06,
+          "groundError": 3.2391203035331273e-06,
+          "visible": true
+        },
+        {
+          "id": "landing-f10-fieldradio",
+          "src": "prop-landing-fieldradio.png",
+          "size": [
+            977,
+            1610
+          ],
+          "crop": [
+            94,
+            38,
+            783,
+            1535
+          ],
+          "drawn": [
+            43.35830618892508,
+            85
+          ],
+          "centreError": 4.4656427462541615e-06,
+          "groundError": 3.294176195822729e-06,
+          "visible": true
+        },
+        {
+          "id": "landing-detail-2",
+          "src": "prop-landing-cargo-crate.png",
+          "size": [
+            1586,
+            992
+          ],
+          "crop": [
+            54,
+            161,
+            1480,
+            696
+          ],
+          "drawn": [
+            128,
+            60.1945945945946
+          ],
+          "centreError": 5.689106501449714e-06,
+          "groundError": 3.321704127756675e-06,
+          "visible": true
+        },
+        {
+          "id": "landing-detail-4",
+          "src": "world-planet4-driftwood.png",
+          "size": [
+            2172,
+            724
+          ],
+          "crop": [
+            55,
+            208,
+            2067,
+            414
+          ],
+          "drawn": [
+            260,
+            52.075471698113205
+          ],
+          "centreError": 1.0399441976005619e-05,
+          "groundError": 3.973198573703485e-06,
+          "visible": true
+        }
+      ],
+      "fallbacks": []
+    },
+    {
+      "name": "mobile-forest-1000-normal",
+      "viewport": "mobile",
+      "room": "forest",
+      "centre": 1000,
+      "failed": false,
+      "capture": "mobile-forest-1000-normal.png",
+      "sha256": "966eb5dde74bb861e0f54f2e1e3ff0ba8b4e70fa65c22d5f0f573483256fef8a",
+      "draws": [
+        {
+          "id": "forest-detail-2",
+          "src": "world-planet4-fern-crown.png",
+          "size": [
+            1635,
+            962
+          ],
+          "crop": [
+            56,
+            106,
+            1530,
+            790
+          ],
+          "drawn": [
+            210.00000000000003,
+            108.43137254901961
+          ],
+          "centreError": 4.77150868505305e-06,
+          "groundError": 3.3033521731340443e-06,
+          "visible": true
+        },
+        {
+          "id": "forest-detail-4",
+          "src": "world-planet4-fern-spread.png",
+          "size": [
+            1774,
+            887
+          ],
+          "crop": [
+            55,
+            149,
+            1666,
+            640
+          ],
+          "drawn": [
+            180,
+            69.14765906362545
+          ],
+          "centreError": 1.290754266847216e-05,
+          "groundError": 3.3125281504453596e-06,
+          "visible": true
+        },
+        {
+          "id": "forest-detail-3",
+          "src": "world-planet4-driftwood.png",
+          "size": [
+            2172,
+            724
+          ],
+          "crop": [
+            55,
+            208,
+            2067,
+            414
+          ],
+          "drawn": [
+            300,
+            60.08708272859216
+          ],
+          "centreError": 8.747765889438597e-06,
+          "groundError": 4.0190784602600615e-06,
+          "visible": true
+        }
+      ],
+      "fallbacks": []
+    },
+    {
+      "name": "mobile-forest-2040-normal",
+      "viewport": "mobile",
+      "room": "forest",
+      "centre": 2040,
+      "failed": false,
+      "capture": "mobile-forest-2040-normal.png",
+      "sha256": "7c284514c16d1372875e459855c76aae228fbf21f51d51cae483f66125b4c8bd",
+      "draws": [
+        {
+          "id": "forest-detail-2",
+          "src": "world-planet4-fern-crown.png",
+          "size": [
+            1635,
+            962
+          ],
+          "crop": [
+            56,
+            106,
+            1530,
+            790
+          ],
+          "drawn": [
+            210.00000000000003,
+            108.43137254901961
+          ],
+          "centreError": 4.77150868505305e-06,
+          "groundError": 3.3033521731340443e-06,
+          "visible": true
+        },
+        {
+          "id": "forest-detail-4",
+          "src": "world-planet4-fern-spread.png",
+          "size": [
+            1774,
+            887
+          ],
+          "crop": [
+            55,
+            149,
+            1666,
+            640
+          ],
+          "drawn": [
+            180,
+            69.14765906362545
+          ],
+          "centreError": 1.290754266847216e-05,
+          "groundError": 3.3125281504453596e-06,
+          "visible": true
+        },
+        {
+          "id": "forest-detail-3",
+          "src": "world-planet4-driftwood.png",
+          "size": [
+            2172,
+            724
+          ],
+          "crop": [
+            55,
+            208,
+            2067,
+            414
+          ],
+          "drawn": [
+            300,
+            60.08708272859216
+          ],
+          "centreError": 8.747765889438597e-06,
+          "groundError": 4.0190784602600615e-06,
+          "visible": true
+        }
+      ],
+      "fallbacks": []
+    },
+    {
+      "name": "mobile-garden-530-normal",
+      "viewport": "mobile",
+      "room": "garden",
+      "centre": 530,
+      "failed": false,
+      "capture": "mobile-garden-530-normal.png",
+      "sha256": "0ac1436dd508ab9b8e68e5055ff69c658153b02c0d5b14bf23ed05970039df3e",
+      "draws": [
+        {
+          "id": "garden-detail-2",
+          "src": "world-planet4-fern-crown.png",
+          "size": [
+            1635,
+            962
+          ],
+          "crop": [
+            56,
+            106,
+            1530,
+            790
+          ],
+          "drawn": [
+            219.99999999999997,
+            113.59477124183006
+          ],
+          "centreError": 2.6304470850391226e-06,
+          "groundError": 3.3308801050679904e-06,
+          "visible": true
+        }
+      ],
+      "fallbacks": []
+    },
+    {
+      "name": "mobile-aqueduct-1450-normal",
+      "viewport": "mobile",
+      "room": "aqueduct",
+      "centre": 1450,
+      "failed": false,
+      "capture": "mobile-aqueduct-1450-normal.png",
+      "sha256": "70d640689f1aa01c40b71867bbc875e3ce4895c48a9b9aa6d4368d9f59f04dd1",
+      "draws": [
+        {
+          "id": "aqueduct-v7-p14",
+          "src": "world-planet4-fern-crown.png",
+          "size": [
+            1635,
+            962
+          ],
+          "crop": [
+            56,
+            106,
+            1530,
+            790
+          ],
+          "drawn": [
+            115,
+            59.37908496732026
+          ],
+          "centreError": 6.362011561122927e-06,
+          "groundError": 3.973198573703485e-06,
+          "visible": true
+        },
+        {
+          "id": "aqueduct-v7-p15",
+          "src": "world-planet4-fern-spread.png",
+          "size": [
+            1774,
+            887
+          ],
+          "crop": [
+            55,
+            149,
+            1666,
+            640
+          ],
+          "drawn": [
+            115,
+            44.17767106842737
+          ],
+          "centreError": 1.1194693456673122e-05,
+          "groundError": 3.973198573703485e-06,
+          "visible": true
+        }
+      ],
+      "fallbacks": []
+    },
+    {
+      "name": "mobile-windfall-925-normal",
+      "viewport": "mobile",
+      "room": "windfall",
+      "centre": 925,
+      "failed": false,
+      "capture": "mobile-windfall-925-normal.png",
+      "sha256": "37fd89ca594fac2f07d13d7d50d137212c9b03adef38d48eff58e001732147f4",
+      "draws": [
+        {
+          "id": "windfall-v8-p12",
+          "src": "world-planet4-driftwood.png",
+          "size": [
+            2172,
+            724
+          ],
+          "crop": [
+            55,
+            208,
+            2067,
+            414
+          ],
+          "drawn": [
+            280,
+            56.08127721335269
+          ],
+          "centreError": 8.870112310432887e-06,
+          "groundError": 3.2482962808444427e-06,
+          "visible": true
+        },
+        {
+          "id": "windfall-v8-p7",
+          "src": "world-planet4-fern-spread.png",
+          "size": [
+            1774,
+            887
+          ],
+          "crop": [
+            55,
+            149,
+            1666,
+            640
+          ],
+          "drawn": [
+            249.99999999999997,
+            96.03841536614645
+          ],
+          "centreError": 6.484357925273798e-06,
+          "groundError": 3.321704127756675e-06,
+          "visible": true
+        },
+        {
+          "id": "windfall-v8-p6",
+          "src": "world-planet4-fern-crown.png",
+          "size": [
+            1635,
+            962
+          ],
+          "crop": [
+            56,
+            106,
+            1530,
+            790
+          ],
+          "drawn": [
+            213.0379746835443,
+            110
+          ],
+          "centreError": 2.9363130380488656e-06,
+          "groundError": 3.3584080370019365e-06,
+          "visible": true
+        }
+      ],
+      "fallbacks": []
+    },
+    {
+      "name": "mobile-sporehollow-925-normal",
+      "viewport": "mobile",
+      "room": "sporehollow",
+      "centre": 925,
+      "failed": false,
+      "capture": "mobile-sporehollow-925-normal.png",
+      "sha256": "41ed60984b96a894c497a63a40f2641745d2de980721b45cfb2b84235f81bd82",
+      "draws": [
+        {
+          "id": "sporehollow-v8-p12",
+          "src": "world-planet4-driftwood.png",
+          "size": [
+            2172,
+            724
+          ],
+          "crop": [
+            55,
+            208,
+            2067,
+            414
+          ],
+          "drawn": [
+            280,
+            56.08127721335269
+          ],
+          "centreError": 8.870112310432887e-06,
+          "groundError": 3.2482962808444427e-06,
+          "visible": true
+        },
+        {
+          "id": "sporehollow-v8-p7",
+          "src": "world-planet4-fern-crown.png",
+          "size": [
+            1635,
+            962
+          ],
+          "crop": [
+            56,
+            106,
+            1530,
+            790
+          ],
+          "drawn": [
+            242.08860759493672,
+            125.00000000000001
+          ],
+          "centreError": 6.484357925273798e-06,
+          "groundError": 3.321704127756675e-06,
+          "visible": true
+        },
+        {
+          "id": "sporehollow-v8-p6",
+          "src": "world-planet4-fern-spread.png",
+          "size": [
+            1774,
+            887
+          ],
+          "crop": [
+            55,
+            149,
+            1666,
+            640
+          ],
+          "drawn": [
+            230,
+            88.35534213685474
+          ],
+          "centreError": 2.9363130380488656e-06,
+          "groundError": 3.3584080370019365e-06,
+          "visible": true
+        }
+      ],
+      "fallbacks": []
+    },
+    {
+      "name": "mobile-reeds-2200-normal",
+      "viewport": "mobile",
+      "room": "reeds",
+      "centre": 2200,
+      "failed": false,
+      "capture": "mobile-reeds-2200-normal.png",
+      "sha256": "689d255cd636d66e5b4bdd93f6961388b2fb8f0b9e8de939638c11ff0a23e41f",
+      "draws": [
+        {
+          "id": "reeds-detail-5",
+          "src": "world-planet4-driftwood.png",
+          "size": [
+            2172,
+            724
+          ],
+          "crop": [
+            55,
+            208,
+            2067,
+            414
+          ],
+          "drawn": [
+            190,
+            38.055152394775035
+          ],
+          "centreError": 1.486508472225978e-05,
+          "groundError": 3.9823745510148e-06,
+          "visible": true
+        }
+      ],
+      "fallbacks": []
+    },
+    {
+      "name": "mobile-landing-1200-fallback",
+      "viewport": "mobile",
+      "room": "landing",
+      "centre": 1200,
+      "failed": true,
+      "capture": "mobile-landing-1200-fallback.png",
+      "sha256": "860c699e0e74071b4213a400bdcf4cc6812bb0e7d71890ce9365301e67ec69e9",
+      "draws": [],
+      "fallbacks": [
+        "landing-detail-2",
+        "landing-detail-3",
+        "landing-detail-4",
+        "landing-f10-fieldradio"
+      ]
+    },
+    {
+      "name": "mobile-forest-1000-fallback",
+      "viewport": "mobile",
+      "room": "forest",
+      "centre": 1000,
+      "failed": true,
+      "capture": "mobile-forest-1000-fallback.png",
+      "sha256": "9caa1f9dbae9ceac7a376c3d237d58fea704163da18cd3a2e99b2ee5c58c61e1",
+      "draws": [],
+      "fallbacks": [
+        "forest-detail-2",
+        "forest-detail-3",
+        "forest-detail-4"
+      ]
+    },
+    {
+      "name": "mobile-forest-2040-fallback",
+      "viewport": "mobile",
+      "room": "forest",
+      "centre": 2040,
+      "failed": true,
+      "capture": "mobile-forest-2040-fallback.png",
+      "sha256": "14abf82a860bf1770f0303014ee88ba813353f7e8b3b398b061a95e3bb44d881",
+      "draws": [],
+      "fallbacks": [
+        "forest-detail-2",
+        "forest-detail-3",
+        "forest-detail-4"
+      ]
+    },
+    {
+      "name": "mobile-garden-530-fallback",
+      "viewport": "mobile",
+      "room": "garden",
+      "centre": 530,
+      "failed": true,
+      "capture": "mobile-garden-530-fallback.png",
+      "sha256": "b06a47c5bd9ce3fe5a459149f485ce81a0985940f392b742bbaabfed8cf9d5f4",
+      "draws": [],
+      "fallbacks": [
+        "garden-detail-2"
+      ]
+    },
+    {
+      "name": "mobile-aqueduct-1450-fallback",
+      "viewport": "mobile",
+      "room": "aqueduct",
+      "centre": 1450,
+      "failed": true,
+      "capture": "mobile-aqueduct-1450-fallback.png",
+      "sha256": "5c98ace07400f44f929a424677154490a4d86dd2540fadfad68c1bbf860d83ab",
+      "draws": [],
+      "fallbacks": [
+        "aqueduct-v7-p14",
+        "aqueduct-v7-p15"
+      ]
+    },
+    {
+      "name": "mobile-windfall-925-fallback",
+      "viewport": "mobile",
+      "room": "windfall",
+      "centre": 925,
+      "failed": true,
+      "capture": "mobile-windfall-925-fallback.png",
+      "sha256": "d3f97da6a30589ccb12d713acab2b95a2d4ca5430777d5332295dcde41b23a26",
+      "draws": [],
+      "fallbacks": [
+        "windfall-v8-p12",
+        "windfall-v8-p6",
+        "windfall-v8-p7"
+      ]
+    },
+    {
+      "name": "mobile-sporehollow-925-fallback",
+      "viewport": "mobile",
+      "room": "sporehollow",
+      "centre": 925,
+      "failed": true,
+      "capture": "mobile-sporehollow-925-fallback.png",
+      "sha256": "4b8e124b8c5ed62a1552e2d6a1a844ae6a75d05fe4ebf72cc73c55e742755e06",
+      "draws": [],
+      "fallbacks": [
+        "sporehollow-v8-p12",
+        "sporehollow-v8-p6",
+        "sporehollow-v8-p7"
+      ]
+    },
+    {
+      "name": "mobile-reeds-2200-fallback",
+      "viewport": "mobile",
+      "room": "reeds",
+      "centre": 2200,
+      "failed": true,
+      "capture": "mobile-reeds-2200-fallback.png",
+      "sha256": "dd9349d08449a7c9e158c3f5d9895488412a7a1f9fe15b04cc98ad6ad729691f",
+      "draws": [],
+      "fallbacks": [
+        "reeds-detail-5"
+      ]
+    }
+  ],
+  "errors": [],
+  "fixture": "Native go(room,true), player x, z and camera prepared for each view, paused simulation. Normal loads and deliberate image failures in separate contexts.",
+  "limitations": [
+    "Prepared rendering fixtures, no campaign progression claimed.",
+    "Mobile viewport emulated. No film-accuracy certification."
+  ],
+  "browser": "154.0.8037.57",
+  "sourceAfter": {
+    "dlc/covenant/index.html": "79a4e350f35be63f7292e7c2234d9838b425fc08e823f0d597380bdb6072ba0a",
+    "dlc/covenant/sprites-v011.json": "4c2631ef0478c947e1affdada47df23b726d467fcc1c8923dd755a9378914109",
+    "assets/openai/sprites/alien-covenant-v026/prop-landing-fieldradio.png": "c596f12bcc9888ddea90a5179b29a0f00eec199c054974a78be665bd73612e52",
+    "assets/openai/sprites/alien-covenant-v026/prop-landing-cargo-crate.png": "4d6b12f90b497faadd23c4cd035925056be1d99990f8a092d8c02124f0d10ef2",
+    "assets/openai/sprites/alien-covenant-v026/world-planet4-fern-crown.png": "8eed404365eecc1919ecc5292f04c27022ea80a86e494c81f12fa828c77e75e1",
+    "assets/openai/sprites/alien-covenant-v026/world-planet4-fern-spread.png": "2df0a6e0576990eb0e96d0311d5db7d3d5a466e8ad5f8ddd59fe883a6d44a7b7",
+    "assets/openai/sprites/alien-covenant-v026/world-planet4-driftwood.png": "6bc90c7d8c31113a8e292a0b0a19b28a74b979552201468a72a6bb3adeeafdd7"
+  }
+}

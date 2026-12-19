@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-14",
+  "base": "e957f9c65c995e5800f94db4f5f1f4335ecf099e",
+  "references": [
+    "docs/narrative/CAMPAGNE_PRINCIPALE.md §§14.4, 25, 27.1 et 30.1",
+    "docs/development/FRONTS_PASS15_20261214.json",
+    "docs/development/MUSIC_PASS12_20261213.json"
+  ],
+  "world": "world-63-nacre-7-depths",
+  "scenes": [
+    {
+      "id": "nacre-depths",
+      "title": "La fosse",
+      "track": "M-19",
+      "score": "deep",
+      "status": "jouable en pilotage libre",
+      "placement": "Depuis le ponton de Sous-Récif, récupérer la balise au fond de la fosse et ramener le relevé.",
+      "gap": "Exploration libre de cette zone. Le nid, la poursuite et la remontée sur 15 portes restent accessibles séparément."
+    },
+    {
+      "id": "nacre-trawlers",
+      "title": "Les chalutiers",
+      "track": "M-19",
+      "score": "deep",
+      "status": "jouable en pilotage libre",
+      "placement": "Faire étape près de chaque épave pour télécharger les deux journaux pendant la même plongée.",
+      "gap": "Les deux épaves partagent un dessin, présenté sous deux angles. Leurs intérieurs ne sont pas explorables."
+    }
+  ],
+  "tracks": {
+    "M-19": {
+      "score": "deep",
+      "sceneIds": [
+        "nacre-depths",
+        "nacre-trawlers"
+      ],
+      "placement": "Pilotage du MANTA-6 et collecte au fond de la fosse. Retour à la musique du commandement à la fermeture.",
+      "adaptation": false,
+      "gap": null
+    }
+  },
+  "access": "Après une visite des grands fonds de Nacre-7, depuis Commandement → Retour des expéditions → La fosse · Pilotage libre, hors mission, trajet ou crise.",
+  "controls": {
+    "desktop": "Flèches, ZQSD ou WASD pour piloter, Espace pour freiner, P pour la pause. Clic pour fixer un cap direct.",
+    "touch": "Toucher l’eau pour fixer un cap direct, ou maintenir les directions et le frein. Les caps ne contournent pas les récifs.",
+    "goal": "Ralentir sous 6 m/s près du signal, charger la balise, revenir au ponton P et remettre le relevé. A et B indiquent les deux journaux facultatifs."
+  },
+  "field": {
+    "size": [
+      2020,
+      1120
+    ],
+    "viewport": [
+      960,
+      504
+    ],
+    "hz": 60,
+    "reefs": 9,
+    "currents": 4,
+    "sites": [
+      "dock",
+      "west",
+      "charge",
+      "east",
+      "beacon"
+    ],
+    "service": "La borne + restaure la batterie et la coque une fois par plongée. En cas de panne, repartir du ponton."
+  },
+  "save": {
+    "key": "nacreDepthsPass16",
+    "schema": 16,
+    "checkpoint": "Contacts, toutes les huit secondes de simulation, perte de focus, pause et fermeture. Reprise de la position, vitesse, coque, batterie, délai après impact et contacts en cours.",
+    "handling": "Les anciens profils gardent leur avancement. Les retours obsolètes et événements incohérents sont rejetés. En cas d’échec de l’écriture, réessayer ou confirmer la sortie sans enregistrer."
+  },
+  "effects": {
+    "fleet": "Au premier retour, au plus 3 de carburant et 5 de stabilité pour les grands fonds.",
+    "archive": "Autre choix initial, relevé confié à Navarre pour 7 de recherche au maximum.",
+    "trawlers": "140 crédits une seule fois pour les deux journaux, y compris lors d’une plongée ultérieure.",
+    "replay": "Aucun changement de choix après le premier rapport. Aucun autre front terminé automatiquement."
+  },
+  "images": [
+    {
+      "id": "water",
+      "path": "assets/abyss/pass16/nacre-depths.png",
+      "title": "Les fonds de Nacre-7",
+      "width": 1672,
+      "height": 941,
+      "sha256": "e33b671d5b6848c9e7b10998d644cb0ebbfea4c3e46a94aadb3aa03f4630e27f",
+      "source": "assets/abyss/v188/manta-6-hull.png",
+      "method": "imagegen",
+      "description": "Décor original de la fosse en arrière-plan des récifs et des veines de courant."
+    },
+    {
+      "id": "trawler",
+      "path": "assets/abyss/pass16/nacre-trawler.png",
+      "title": "Épave de chalutier",
+      "width": 2172,
+      "height": 724,
+      "sha256": "46d77fcd444649537865877e023209b22b71d90c490f65385769aea1554ec295",
+      "source": "assets/abyss/v188/manta-6-hull.png",
+      "method": "imagegen",
+      "description": "Épave originale sur fond transparent, employée aux deux points de collecte."
+    }
+  ],
+  "limitations": [
+    "La coque fournie du MANTA-6 est orientée sans déformation. Les deux nouveaux visuels sont des interprétations originales inspirées de cette référence, sans certification de fidélité 1:1.",
+    "Aucun nouveau personnage ni animation de la Reine. Les parois jouables suivent les récifs dessinés sur la carte, pas les détails du décor."
+  ],
+  "checks": [
+    "node --test scripts/verify-fronts-pass16.mjs",
+    "python scripts/qa-fronts-pass16.py --base http://127.0.0.1:4173/ --output /tmp/nacre-pass16"
+  ],
+  "sha256": {
+    "src/save.js": "e08708392e5ebbe948126a40e03d8ce1166213e351cb71f5ae95db505621c543",
+    "src/fronts-ui-pass15.js": "877c956e2db67b156afc1d869d4a7ce00fee5b501b778fe53c2b5df1f02022bb",
+    "src/nacre-depths-pass16.js": "b4786ffe8e32a001a8efa5874859782e10329c04c00e003eb6af9eead4d93056",
+    "src/nacre-depths-ui-pass16.js": "3942cb0b15fca844abd306d8ec4101731691f758ccee81917a3f001b5e76989a",
+    "scripts/qa-fronts-pass16.py": "a0097e49b3220b8260ad14c9031c765b56df0354295e76d3bf1df34baf42f2f1",
+    "scripts/verify-fronts-pass16.mjs": "d9032316841b98b12cc31ee28dfc4eebe62339c3b54e7999b92b111b1e08b368",
+    "assets/abyss/v188/manta-6-hull.png": "9aa46795758c27e5871fdb561e3508e5298d6771109c9f5014618a287d629a07",
+    "assets/abyss/pass16/nacre-depths.png": "e33b671d5b6848c9e7b10998d644cb0ebbfea4c3e46a94aadb3aa03f4630e27f",
+    "assets/abyss/pass16/nacre-trawler.png": "46d77fcd444649537865877e023209b22b71d90c490f65385769aea1554ec295"
+  }
+}

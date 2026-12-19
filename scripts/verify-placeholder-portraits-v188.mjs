@@ -60,7 +60,7 @@ test('every resident cinematic retains its primitive when the authored image is 
   for (const [id, cinematic] of Object.entries(CINEMATICS_V188)) for (const shot of cinematic.shots) {
     if (!shot.line || !getPlaceholderPortraitV188(shot.line.speaker)) continue;
     seen.add(shot.line.speaker);
-    assert.equal(cinematicSpeakerPortraitKindV188(shot.line), shot.line.speaker === 'GRUE · RADIO' ? 'placeholder-portrait' : 'colony-portrait', id);
+    assert.equal(cinematicSpeakerPortraitKindV188(shot.line), shot.line.speaker === 'GRUE · RADIO' ? 'grue-radio-portrait' : 'colony-portrait', id);
   }
   assert.deepEqual([...seen].sort(), [...NAMES, 'GRUE · RADIO'].sort());
   // Real frames: the subtitle portrait paints the bust, no initials text.
@@ -187,10 +187,27 @@ test('CIN-A-1: Grue’s radio line in cin-a-anneau shows her drawn bust, never h
   for (const shot of shots) {
     const time = start + shot.seconds * .9; start += shot.seconds;
     if (!shot.line) continue;
-    assert.equal(cinematicSpeakerPortraitKindV188(shot.line), 'placeholder-portrait');
+    assert.equal(cinematicSpeakerPortraitKindV188(shot.line), 'grue-radio-portrait');
     const ctx = recorder(); drawCinematicFrameV188(ctx, id, time, { language: 'fr' });
     assert.equal(ctx.calls.some(([key, text]) => key === 'fillText' && (text === 'GR' || text === 'G')), false, 'no initials');
     assert.ok(ctx.calls.some(([key, x, y, w, h]) => key === 'rect' && x === 74 && w === 80 && h === 80), 'portrait clip in frame');
+    const path = '/assets/story/annex-pass9/grue.png';
+    const image = { src: path, complete: true, naturalWidth: 1254, naturalHeight: 1254 };
+    // Compare the clipped portrait itself. The rest of the frame includes
+    // canvas gradients whose functions have a new identity on every draw.
+    const bust = calls => {
+      const start = calls.findIndex(([op, x, y, w, h]) => op === 'rect' && x === 74 && y === 540 && w === 80 && h === 80);
+      assert.ok(start >= 0);
+      const end = calls.findIndex(([op], i) => i > start && op === 'restore');
+      assert.ok(end > start + 24);
+      return calls.slice(start, end + 1);
+    };
+    for (const invalid of [{ complete: false }, { naturalHeight: 0 }, { naturalWidth: 1 }, { src: path + '?old' },
+      { currentSrc: '/assets/story/annex-pass9/ring-market.png' }]) {
+      const failed = recorder();
+      drawCinematicFrameV188(failed, id, time, { language: 'fr', images: { [path]: { ...image, ...invalid } } });
+      assert.deepEqual(bust(failed.calls), bust(ctx.calls), 'all failures preserve the exact CIN-A-1 bust');
+    }
     checked++;
   }
   assert.equal(checked, 1);

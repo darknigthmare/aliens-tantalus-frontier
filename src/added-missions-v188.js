@@ -43,7 +43,7 @@ export const ADDED_MISSION_SPECS_V188 = Object.freeze({
         step('inspect', 'cut', .38, t('E  EXAMINER LA CLÔTURE', 'E  EXAMINE THE FENCE'), t('Clôture électrifiée, coupée de l’intérieur.', 'Electrified fence, cut from the inside.')),
         step('inspect', 'vents', .46, t('E  TOUCHER LA VENTILATION', 'E  TOUCH THE VENT'), t('L’air qui sort du sol est chaud. Quelque chose tourne en dessous.', 'The air coming out of the ground is warm. Something runs below.'))]),
       phase('patrol', t('Contourner la patrouille ou la nettoyer', 'Slip past the patrol or clear it'), [
-        step('choice', 'approach', .56, t('E (MAINTENIR)  PASSER PAR LE FOSSÉ DE DRAINAGE', 'E (HOLD)  TAKE THE DRAINAGE DITCH'), t('Le fossé passe sous la patrouille.', 'The ditch runs under the patrol.'),
+        step('choice', 'approach', .56, t('E (MAINTENIR 3 S)  RACCOURCI PAR LE FOSSÉ', 'E (HOLD 3 S)  DITCH SHORTCUT'), t('Le fossé passe sous la patrouille.', 'The ditch runs under the patrol.'),
           { seconds: 3, beyond: .62, exitAt: .8, patrol: 3, values: Object.freeze({ hold: 'drain', beyond: 'fence' }) })]),
       phase('grille', t('Atteindre la grille du dépôt', 'Reach the depot grille'), [
         step('hold', 'grille', .9, t('E (MAINTENIR)  ÉCOUTER À LA GRILLE', 'E (HOLD)  LISTEN AT THE GRILLE'), t('La caméra du casque grésille. Le signal se perd.', 'The helmet camera crackles. The signal is lost.'), { seconds: 4, degrade: true })])
@@ -51,7 +51,7 @@ export const ADDED_MISSION_SPECS_V188 = Object.freeze({
     result: pr => ({ approach: pr.values.approach === 'drain' ? 'drain' : 'fence' }),
     fields: Object.freeze({ approach: Object.freeze(['enum', Object.freeze(['drain', 'fence'])]) }),
     effect: t('Approche du dépôt enregistrée ({approach}).', 'Depot approach recorded ({approach}).'),
-    fidelity: 'Documenté : installation de la compagnie hors des cartes (Aliens, 1986, Hadley’s Hope et le processeur). Adapté : route, clôture, fossé ; extérieur pluvieux et géométrie propre de la route (chaussée, épaves, pylônes, flaques, portail du dépôt, décision Q-IF-4-b du 2026-12-06, primitives Canvas en attente d’art). À définir : CIN-50.'
+    fidelity: 'Documenté : installation de la compagnie hors des cartes (Aliens, 1986, Hadley’s Hope et le processeur). Adapté : route, clôture, fossé ; extérieur pluvieux et géométrie propre de la route (chaussée, épaves, pylônes, flaques, portail du dépôt, décisions Q-IF-4-b/c du 2026-12-06, décors et accessoires PASS9 avec repli Canvas). À définir : CIN-50.'
   }),
   'story-moyeu': Object.freeze({
     id: 'story-moyeu', nameEn: 'ASPHODÈLE · THE HUB', giver: 'Idris Kwan', register: 'horror', after: ['station-s3'],

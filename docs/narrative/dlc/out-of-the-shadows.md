@@ -2,6 +2,20 @@
 
 [Retour à l'index des DLC](../DLC_INDEX_20261126.md)
 
+## PASS9 du 12 décembre 2026 — mobilier et rangement
+
+Les onze baies techniques, treize caisses, huit armoires et six chaises utilisent quatre nouveaux PNG. Avec les lits, casiers et barils de la passe précédente, **sept silhouettes couvrent 63 emplacements**, dont 38 nouveaux. Leurs proportions et couleurs proviennent des dessins Canvas existants. Les textures et les détails de fabrication restent des interprétations.
+
+Le [rapport de production](../../development/HORS_DES_OMBRES_ART_PASS9_20261212.json) distingue les 24 tests de source, les 13 contrôles dans le navigateur et les cas de rendu isolés. Le dessin d’origine a été vérifié pixel par pixel en attente de chargement, puis sur les 63 emplacements après l’échec volontaire des sept requêtes. Le parcours joué couvre notamment le déplacement, la sauvegarde, le redémarrage du navigateur et les commandes mobiles. La version récupérée reste la **0.10.0 à 41 pièces**. Le parcours intégral, les apparences canoniques et la récupération de la 0.11 restent ouverts.
+
+## PASS8 du 10 décembre 2026 — trois corps de props raccordés
+
+Le runtime récupéré reste **0.10.0, 41 pièces**. Trois nouveaux PNG indépendants remplacent les seuls corps natifs `bed`, `locker` et `barrel`, soit **25 placements : deux lits, onze armoires et douze barils**. Le modèle, les dimensions physiques, les règles de couvert, le tri, la transparence d’occlusion et les sauvegardes restent ceux de la source. Une image absente, en attente ou invalide laisse le dessin natif.
+
+Les silhouettes, proportions et palettes proviennent des vrais appels Canvas du projet. Les matériaux et détails sont des adaptations déclarées ; ils ne sont pas des vues canoniques authentifiées du roman. Le [reçu de production et de validation](../../development/HORS_DES_OMBRES_ART_PASS8_20261210.json) conserve les prompts, les empreintes des trois originaux, les ancrages et les limites. Le lot est nommé `art-pass8` : il ne récupère pas l’ancienne V0.11 à 49 pièces.
+
+Un parcours HTTP réel vérifie le menu, la campagne, les commandes, les sauvegardes/reprises, la carte, le codex, le mobile et le retour. Les 25 placements et le repli pixel à pixel sont vérifiés séparément dans des fixtures Chromium explicitement préparées ; ils ne représentent pas 25 salles parcourues en continu. La confrontation intégrale du texte, les portraits, les lieux complets et les trois écarts ci-dessous restent ouverts.
+
 ## Périmètre et version
 
 **Source examinée : 0.10.0.** Extrait autorisé et sources éditoriales ; roman/dramatique à distinguer.

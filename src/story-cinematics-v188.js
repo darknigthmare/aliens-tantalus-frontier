@@ -16,9 +16,9 @@ import { prologueCinematicSourcesV188, drawPrologueBackgroundV188, drawPrologueS
 import { QUEENS_CINEMATICS_V188, drawQueensShotV188, queensCinematicSourcesV188 } from './queens-cinematics-v188.js';
 // V188 spec 015: the jump sequences (full, short, mid-route wake), Canvas placeholders.
 import { VOYAGE_CINEMATICS_V188, drawVoyageShotV188, voyageCinematicSourcesV188, resetVoyageArtFailuresV190 } from './voyage-cinematics-v188.js';
-// V188: CIN-21, CIN-59, CIN-73, the CIN-50 reprise and the aft-quay variant of CIN-10 (added-cinematics-v188.js, Canvas placeholders).
+// CIN-21, CIN-59, CIN-73, the aft-quay variant of CIN-10 and eight illustrated CIN-A intros.
 import { ADDED_CINEMATICS_V188, drawAddedCinematicShotV188, drawAddedCinematicBackgroundV188, drawHelmetDegradeV188,
-  addedCinematicSourcesV188, addedCinematicArtIdV188, addedCinematicCuesDueV188 } from './added-cinematics-v188.js';
+  addedCinematicSourcesV188, addedCinematicArtIdV188, addedCinematicCuesDueV188, drawGrueRadioPortraitPass9 } from './added-cinematics-v188.js';
 
 const t = (fr, en) => Object.freeze({ fr, en });
 const shot = (seconds, kind, data = {}) => Object.freeze({ seconds, kind, ...data });
@@ -486,10 +486,10 @@ function drawSet(ctx, scene, { cast = null, time = 0, reducedMotion = false, spe
   }
   return layout;
 }
-function background(ctx, images, scene, time, reducedMotion, { cast = null, speakerId = null, cinematicId = null } = {}) {
+function background(ctx, images, scene, time, reducedMotion, { cast = null, speakerId = null, cinematicId = null, lang = 'fr' } = {}) {
   const set = { cast, time, reducedMotion, speakerId, cinematicId };
   const prologue = () => drawPrologueBackgroundV188(ctx, images, cinematicId, scene, { time, reducedMotion });
-  if (drawAddedCinematicBackgroundV188(ctx, images, cinematicId, scene, { time, reducedMotion, W, H })) return;
+  if (drawAddedCinematicBackgroundV188(ctx, images, cinematicId, scene, { time, reducedMotion, lang, W, H })) return;
   if (drawAct5DialogueV188(ctx, cinematicId, scene, { images, time, reducedMotion })) return;
   if (drawBiologicalBackgroundV188(ctx, images, cinematicId, scene, { time, reducedMotion, speakerId })) return;
   if (drawStationBackgroundV188(ctx, images, cinematicId, scene, { time, reducedMotion, W, H })) {
@@ -579,7 +579,7 @@ function background(ctx, images, scene, time, reducedMotion, { cast = null, spea
 export function cinematicSpeakerPortraitKindV188(line) {
   if (line?.crewId && getNpcDialoguePortraitV168(line.crewId)) return 'crew-crop';
   if (!line?.crewId && getColonyPortraitV188(line?.speaker)) return 'colony-portrait';
-  // CIN-A-1 (owner decision 2026-12-06): Grue's drawn placeholder bust instead of her initials.
+  if (!line?.crewId && line?.speaker === 'GRUE · RADIO') return 'grue-radio-portrait';
   return !line?.crewId && getPlaceholderPortraitV188(line?.speaker) ? 'placeholder-portrait' : 'initials';
 }
 function portrait(ctx, images, crewId, name, x, y, size) {
@@ -593,6 +593,7 @@ function portrait(ctx, images, crewId, name, x, y, size) {
   const colony = crewId ? null : getColonyPortraitV188(name);
   if (colony && drawColonyPortraitV188(ctx, images[colony.source], colony,
     { x: x + 4, y: y + 4, width: size - 8 })) return true;
+  if (!crewId && name === 'GRUE · RADIO' && drawGrueRadioPortraitPass9(ctx, images, x + 4, y + 4, size - 8)) return true;
   // Wren, Ferro, Sarrazin (Q78), Grue (CIN-A-1): keep a readable bust when the art is unavailable.
   const placeholder = crewId ? null : getPlaceholderPortraitV188(name);
   if (placeholder) { drawPlaceholderPortraitV188(ctx, placeholder, { x: x + 4, y: y + 4, size: size - 8, colorblind: colorblindPaletteActiveV188() }); return true; }
@@ -818,7 +819,7 @@ export function drawCinematicFrameV188(ctx, id, time, { images = {}, ImageCtor =
     }
     case 'dialogue': {
       if (id === 'cin-60' && current.scene === 'alarm') act5LoaderV188.draw(ctx, 'm577-rain-departure', W, H, { images, language: lang, time: local, progress: .45, reducedMotion });
-      else background(ctx, images, current.scene, local, reducedMotion, { cast: current.cast, speakerId: current.line?.crewId, cinematicId: id });
+      else background(ctx, images, current.scene, local, reducedMotion, { cast: current.cast, speakerId: current.line?.crewId, cinematicId: id, lang });
       subtitle = current; break;
     }
     default:
@@ -855,7 +856,7 @@ function drawSubtitleV188(ctx, images, entry, progress, lang, local, reducedMoti
   if (entry.radio) { const seed = reducedMotion ? 3 : Math.floor(local * 18); ctx.fillStyle = 'rgba(233,208,122,.18)'; for (let i = 0; i < 60; i++) ctx.fillRect(74 + (i * 37 + seed * 11) % 80, top + 8 + (i * 53 + seed * 7) % 80, 2, 2); }
   ctx.fillStyle = entry.radio ? '#e9d07a' : '#83d5a1'; ctx.font = '700 16px monospace'; ctx.fillText(speaker.speaker, 180, top + 22);
   ctx.fillStyle = '#eef4ee'; ctx.font = '21px sans-serif';
-  const text = speaker.text[lang], visible = text.slice(0, Math.ceil(text.length * Math.min(1, progress * 1.6)));
+  const text = speaker.text[lang], visible = reducedMotion ? text : text.slice(0, Math.ceil(text.length * Math.min(1, progress * 1.6)));
   wrap(ctx, visible, W - 260).slice(0, 5).forEach((row, row_) => ctx.fillText(row, 180, top + 54 + row_ * 27));
 }
 
@@ -870,7 +871,7 @@ export class CinematicPlayerV188 {
     const stationSources = stationCinematicSourcesV188(id);
     const act5Sources = act5CinematicSourcesV188(id);
     const biologicalSources = biologicalCinematicSourcesV188(addedCinematicArtIdV188(id));
-    const addedSources = addedCinematicSourcesV188(id); // V188 added cinematics: the UD-4L painting for the aft quay, primitives otherwise
+    const addedSources = addedCinematicSourcesV188(id);
     const prologueSources = prologueCinematicSourcesV188(id);
     const queensSources = queensCinematicSourcesV188(id); // V188 spec 011: primitives only, no image source
     const voyageSources = voyageCinematicSourcesV188(id); // The cryo room only; V190 sources load by phase.
@@ -881,7 +882,7 @@ export class CinematicPlayerV188 {
       const colony = !entry.line?.crewId ? getColonyPortraitV188(entry.line?.speaker) : null;
       if (colony) sources.add(colony.source);
     }
-    for (const source of sources) if ((!this.images[source] || ((act5Sources || biologicalSources || prologueSources) && this.images[source].complete && !this.images[source].naturalWidth)) && this.ImageCtor) {
+    for (const source of sources) if ((!this.images[source] || ((act5Sources || biologicalSources || prologueSources || addedSources) && this.images[source].complete && !this.images[source].naturalWidth)) && this.ImageCtor) {
       const image = new this.ImageCtor(); image.src = source; this.images[source] = image;
     }
   }

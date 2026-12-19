@@ -10,6 +10,7 @@ import {drawReferenceHumanV10,drawReferenceWeaponV10} from '../src/alien-earth-r
 import {drawReferenceHumanV11,drawReferenceWeaponV11,drawReferenceBackdropV11} from '../src/alien-earth-reference-art-v11.js';
 import {
   EARTH_RASTER_ASSETS_V12 as ASSETS,EARTH_RASTER_PROP_OVERRIDES_V12 as OVERRIDES,
+  getEarthRoomPanoramaPlanV12,drawEarthRoomPanoramaV12,
   resolveEarthRasterURLV12,preloadEarthRasterV12,getEarthRasterDiagnosticsV12,resetEarthRasterV12,
   getEarthRasterPlacementV12,getEarthRasterPropPlanV12,getEarthRasterBackdropPlanV12,
   selectEarthRasterHumanV12,selectEarthRasterCreatureV12,selectEarthRasterPropV12,
@@ -18,6 +19,7 @@ import {
 } from '../src/alien-earth-raster-v12.js';
 
 const BASE='https://example.invalid/dlc/alien-earth/v12/index.html';
+const PANORAMA_ROOMS=Array.from({length:70},(_,i)=>'R'+String(i+1).padStart(2,'0'));
 const room=EARTH_DATA.rooms.find(r=>r.id==='R18');
 const diagnostic=id=>getEarthRasterDiagnosticsV12().assets.find(a=>a.id===id);
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,`${a} != ${b}`);
@@ -92,7 +94,17 @@ test('every admitted PNG matches the independent manifest IDs, bytes and dimensi
     const bytes=readFileSync(new URL('../'+asset.path,import.meta.url));
     assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
     assert.equal(bytes.readUInt32BE(16),asset.width);assert.equal(bytes.readUInt32BE(20),asset.height);
-    assert.equal(bytes[24],8);assert.equal(bytes[25],6);
+    assert.equal(bytes[24],8);
+    const panorama=PANORAMA_ROOMS.some(room=>'room-'+room.toLowerCase()===asset.id);
+    const texture=['earth-day','earth-night'].includes(asset.id);
+    assert.equal(bytes[25],panorama||texture?2:6);
+    if(panorama){
+      assert.equal(original.baseline,asset.pivot[1]);
+      assert.equal(original.roomWidth,asset.roomWidth);
+      assert.equal(original.roomChapter,asset.chapter);
+      assert.equal(original.kit,asset.kit);
+    }
+    assert.equal(original.pngColorType,bytes[25]);
     assert.equal(bytes.length,original.bytes);assert.equal(createHash('sha256').update(bytes).digest('hex'),original.sha256);
     assert.equal(asset.exact,false);assert.ok(Object.isFrozen(asset)&&Object.isFrozen(asset.source)&&Object.isFrozen(asset.pivot));
     const [x,y,w,h]=asset.source,[bx,by,bw,bh]=asset.bounds;
@@ -375,7 +387,7 @@ test('the real full renderer keeps infected Arthur vectorial and tick telegraph,
   ];
   engine.gear.foamUntil['qa-tick']=engine.state.playSeconds+10;
   const before=JSON.stringify(engine.state),trace=canvasTrace();rendererFor(trace).draw(engine,0);
-  assert.deepEqual(trace.images().map(c=>c.args[0].id),['sylvia-idle','species19-adult']);
+  assert.deepEqual(trace.images().map(c=>c.args[0].id),['room-r01','room-r01','sylvia-idle','species19-adult']);
   assert.ok(trace.calls.some(c=>c.name==='fillText'&&c.args[0]==='!'));
   assert.ok(trace.calls.some(c=>c.name==='fillText'&&c.args[0]==='MOUSSE'));
   assert.ok(trace.calls.some(c=>c.name==='arc'&&c.args[2]===9&&c.stroke==='#92ccc5'));
@@ -511,13 +523,27 @@ test('Zaveri remains the R63 field console speaker and the three catalogue refer
   state.completed=EARTH_DATA.chapters.slice(0,4).flatMap(chapter=>chapter.goals);state.player.x=1400;state.player.z=125;
   const engine=new EarthEngine(state),trace=canvasTrace(),renderer=rendererFor(trace),props=[];
   const original=renderer.prop.bind(renderer);renderer.prop=(prop,host)=>{props.push(prop);return original(prop,host);};
-  const before=JSON.stringify(engine.state);renderer.draw(engine,0);
+  const before=JSON.stringify(engine.state);renderer.reduced=true;renderer.draw(engine,0);
   assert.equal(engine.room.task.kind,'field');assert.equal(engine.room.task.speaker,'Zaveri');
   assert.ok(props.some(prop=>prop.type==='console'&&prop.x===engine.room.task.x-48&&prop.w===96&&prop.h===85));
-  assert.equal(trace.images().filter(call=>['yutani-idle','zaveri-idle','rahim-idle'].includes(call.args[0].id)).length,0);
+  // The uncollected archive is nearby. Its monitor may use one portrait,
+  // independently of the existing task console and its speaker.
+  const portraits=()=>trace.images().map(call=>call.args[0].id).filter(id=>['yutani-idle','zaveri-idle','rahim-idle'].includes(id));
+  assert.deepEqual(portraits(),['zaveri-idle']);
+  assert.equal(diagnostic('zaveri-idle').lastDraw.usage,'terminal:zaveri-idle');
+  const signals=()=>trace.images().map(call=>call.args[0].id).filter(id=>id.endsWith('-signal'));
+  assert.deepEqual(signals(),[]);
+  renderer.reduced=false;renderer.draw(engine,0);
+  assert.deepEqual(signals(),['zaveri-signal']);
+  assert.equal(diagnostic('zaveri-signal').lastDraw.usage,'terminal-signal:zaveri');
+  assert.equal(JSON.stringify(engine.state),before);
+  assert.equal(engine.interact().id,'AR-63');
+  renderer.draw(engine,0);
+  assert.deepEqual(portraits(),['zaveri-idle']);
+  assert.deepEqual(signals(),['zaveri-signal']);
   for(const role of ['yutani','zaveri','rahim'])
     assert.equal(EARTH_DATA.rooms.filter(room=>room.task?.kind==='talk'&&EARTH_DATA.speakerRoles[room.task.speaker]===role).length,0);
-  assert.equal(JSON.stringify(engine.state),before);assert.equal(trace.depth(),0);
+  assert.equal(trace.depth(),0);
 });
 
 test('Clem and Teng require their own catalogue costume and preserve world, action and image fallbacks',()=>{
@@ -708,4 +734,186 @@ test('the real R21 renderer dresses its existing Curly actor without changing th
   assert.equal(trace.images().filter(call=>call.args[0].id==='curly-neverland-idle').length,1);
   assert.equal(trace.images().filter(call=>call.args[0].id==='curly-idle').length,0);
   assert.equal(JSON.stringify(engine.state),before);assert.equal(JSON.stringify(EARTH_DATA.rooms),beforeData);assert.equal(trace.depth(),0);
+});
+
+test('PASS8 creature poses require exact authored identities and native modes, leaving all other species and duct bodies unchanged',()=>{
+  const definitions=EARTH_DATA.rooms.flatMap(room=>room.enemies);
+  const sample=(id,mode)=>({...definitions.find(enemy=>enemy.id===id),mode});
+  for(const [id,mode,expected] of [['EN-24','cooldown','facehugger-rest'],['EN-12','patrol','fly-hover'],['EN-26','patrol','orchid-closed'],['EN-26','windup','orchid-open'],['EN-45','cooldown','orchid-open']]){
+    const enemy=freeze(sample(id,mode)),before=JSON.stringify(enemy);
+    assert.equal(selectEarthRasterCreatureV12(enemy),expected);assert.equal(JSON.stringify(enemy),before);
+    for(const delta of [{id:'foreign'},{kind:'eye_host'},{hp:0},{hp:NaN},{x:NaN},{z:NaN},{stun:1},{mode:'arriving'},{mode:'strike'}]){
+      assert.equal(selectEarthRasterCreatureV12({...enemy,...delta}),null,JSON.stringify(delta));
+    }
+  }
+  for(const kind of ['xeno_maginot','xeno_neverland','eye_caged','eye_host'])assert.equal(selectEarthRasterCreatureV12({...sample('EN-12','patrol'),kind}),null);
+  for(const id of ['R52-facehugger-v7','R53-facehugger-v7','R56-facehugger-v7'])assert.equal(selectEarthRasterCreatureV12(sample(id,'cooldown')),null);
+  assert.equal(selectEarthRasterCreatureV12({...sample('EN-24','cooldown'),facing:-1}),'facehugger-left','independent left-side facehugger');
+  assert.equal(selectEarthRasterCreatureV12({...sample('EN-12','patrol'),facing:-1}),'fly-left','distinct left-side fly');
+  for(const mode of ['patrol','investigate','hunt','windup','strike'])assert.equal(selectEarthRasterCreatureV12(sample('EN-24',mode)),null);
+});
+
+test('PASS8 live creature modes preserve native hover and ceiling offsets without mutating frozen encounter inputs',()=>{
+  imageEnvironment('ready');
+  const defs=EARTH_DATA.rooms.flatMap(room=>room.enemies),fly=freeze({...defs.find(e=>e.id==='EN-12'),mode:'patrol',facing:1});
+  for(const time of [0,.5,1.3]){
+    const trace=canvasTrace();assert.equal(drawEarthRasterCreatureV12(trace.c,120,520,fly,time,1.2),true);
+    assert.deepEqual(trace.images().map(call=>call.args[0].id),['fly-hover']);assert.equal(diagnostic('fly-hover').lastDraw.facing,1);
+    close(diagnostic('fly-hover').lastDraw.y,520+(-54+Math.sin(time*5)*7)*1.2);assert.equal(trace.depth(),0);
+  }
+  const orchid=defs.find(e=>e.id==='EN-26');
+  for(const [mode,asset,shift] of [['patrol','orchid-closed',0],['windup','orchid-open',0],['cooldown','orchid-open',68]]){
+    const enemy=freeze({...orchid,mode}),before=JSON.stringify(enemy),trace=canvasTrace();
+    assert.equal(drawEarthRasterCreatureV12(trace.c,120,520,enemy,1,1.2),true);
+    assert.deepEqual(trace.images().map(call=>call.args[0].id),[asset]);close(diagnostic(asset).lastDraw.y,520+(-53+shift)*1.2);
+    assert.ok(trace.calls.some(call=>call.name==='bezierCurveTo'&&JSON.stringify(call.args)==='[20,-230,-20,-195,0,-135]'));
+    assert.equal(JSON.stringify(enemy),before);assert.equal(trace.depth(),0);
+  }
+});
+
+test('PASS8 PNG loading, errors, bad dimensions and rejected drawing preserve a false return and balanced native fallback boundary',()=>{
+  const defs=EARTH_DATA.rooms.flatMap(room=>room.enemies);
+  for(const [id,mode,asset] of [['EN-24','cooldown','facehugger-rest'],['EN-12','patrol','fly-hover'],['EN-26','patrol','orchid-closed'],['EN-45','windup','orchid-open']]){
+    const enemy=freeze({...defs.find(e=>e.id===id),mode});
+    for(const loading of ['loading','error','wrong-size','ready']){
+      imageEnvironment(loading);const trace=canvasTrace({rejectImage:loading==='ready'});trace.c.globalAlpha=.42;
+      assert.equal(drawEarthRasterCreatureV12(trace.c,150,520,enemy,.3,1),false);
+      assert.equal(trace.images().length,0);assert.equal(trace.depth(),0);assert.equal(trace.c.globalAlpha,.42);
+      assert.equal(diagnostic(asset).draws,0);
+    }
+  }
+});
+
+test('PASS8 real room renderers draw only the declared existing encounter poses and leave live engine state untouched',()=>{
+  const beforeData=JSON.stringify(EARTH_DATA.rooms);
+  for(const [roomId,id,mode,asset] of [['R24','EN-24','cooldown','facehugger-rest'],['R12','EN-12','patrol','fly-hover'],['R26','EN-26','patrol','orchid-closed'],['R26','EN-26','windup','orchid-open'],['R45','EN-45','cooldown','orchid-open']]){
+    imageEnvironment('ready');const room=EARTH_DATA.rooms.find(r=>r.id===roomId),state=newState();
+    state.chapter=EARTH_DATA.chapters.findIndex(c=>c.id===room.chapter);state.room=roomId;state.visited=[roomId];
+    state.completed=EARTH_DATA.chapters.slice(0,state.chapter).flatMap(c=>c.goals);
+    const def=room.enemies.find(e=>e.id===id);state.player.x=def.x-280;state.player.z=def.z;
+    const engine=new EarthEngine(state),enemy=engine.enemies.find(e=>e.id===id);
+    // Declared initial render fixture only; the engine's active simulation is not advanced or forced by the renderer.
+    enemy.mode=mode;const before=JSON.stringify({state:engine.state,enemies:engine.enemies,effects:engine.effects,projectiles:engine.projectiles});
+    for(const reduced of [true,false]){
+      const trace=canvasTrace(),renderer=rendererFor(trace);renderer.reduced=reduced;
+      renderer.draw(engine,0);
+      const expected=!reduced&&asset==='fly-hover'?'cycle-flight-right':asset;
+      const creatures=trace.images().map(call=>call.args[0].id).filter(id=>['cycle','creature'].includes(ASSETS[id]?.kind));
+      assert.deepEqual(creatures,[expected],roomId+' / '+mode+' / reduced '+reduced);
+      assert.equal(JSON.stringify({state:engine.state,enemies:engine.enemies,effects:engine.effects,projectiles:engine.projectiles}),before);
+      assert.equal(trace.depth(),0);
+    }
+  }
+  assert.equal(JSON.stringify(EARTH_DATA.rooms),beforeData);
+});
+
+test('PASS10/11 panoramas are scoped to 70 authored layouts and scroll the complete original elevation',()=>{
+  const keys=PANORAMA_ROOMS;
+  const covered=EARTH_DATA.rooms.filter(r=>getEarthRoomPanoramaPlanV12(r,0));
+  assert.deepEqual(covered.map(r=>r.id),keys);
+  for(const room of covered){
+    const id='room-'+room.id.toLowerCase(),spec=ASSETS[id];
+    const left=getEarthRoomPanoramaPlanV12(room,0),right=getEarthRoomPanoramaPlanV12(room,room.width-1280);
+    const center=getEarthRoomPanoramaPlanV12(room,(room.width-1280)/2);
+    assert.equal(left.id,id);assert.equal(left.x,0);assert.equal(left.floorY,room.duct?305:419);
+    assert.equal(left.lowerY,room.duct?628:419);
+    assert.equal(spec.kind,'room-background');assert.equal(spec.room,room.id);
+    close(left.width/1280,left.baseline/left.floorY);
+    assert.equal(spec.ductId,room.duct?.id??null);
+    if(room.duct){
+      for(const duct of [null,{...room.duct,id:'DT-00'},{...room.duct,task:'AE-00'}])
+        assert.equal(getEarthRoomPanoramaPlanV12({...room,duct},0),null);
+    }
+    close(center.x,right.x/2);close(right.x+right.width,spec.width);
+    assert.ok(right.x>0&&right.width>0&&right.height>right.baseline);
+    assert.deepEqual(getEarthRoomPanoramaPlanV12(room,-2),left);
+    assert.deepEqual(getEarthRoomPanoramaPlanV12(room,room.width),right);
+    assert.equal(getEarthRoomPanoramaPlanV12(room,NaN),null);
+    for(const delta of [{id:room.id.toLowerCase()},{id:'R00'},{kit:'other'},{width:room.width+1},{duct:true},{task:null},{task:{id:'AE-00'}},{chapter:'C00'}])
+      assert.equal(getEarthRoomPanoramaPlanV12({...room,...delta},0),null);
+  }
+  for(const room of [null,{},'constructor',{id:4},{id:'__proto__'}])
+    assert.equal(getEarthRoomPanoramaPlanV12(room,0),null);
+});
+
+function panoramaState(room){
+  const state=newState();state.room=room.id;state.visited=[room.id];
+  state.chapter=EARTH_DATA.chapters.findIndex(ch=>ch.id===room.chapter);
+  state.completed=EARTH_DATA.chapters.slice(0,state.chapter).flatMap(ch=>ch.goals);
+  if(room.duct){
+    const hatch=room.portals.find(p=>p.hatchKey);
+    state.completed.push(...hatch.requires);
+    state.ducts.opened.push(hatch.hatchKey);
+  }
+  return state;
+}
+
+test('PASS10/11 the actual renderer loads just the current panorama before native interactions and keeps its save',()=>{
+  const beforeData=JSON.stringify(EARTH_DATA.rooms),env=imageEnvironment('ready');
+  for(const room of EARTH_DATA.rooms.filter(r=>PANORAMA_ROOMS.includes(r.id))){
+    const state=panoramaState(room);
+    const engine=new EarthEngine(state),trace=canvasTrace(),view=rendererFor(trace);
+    const id='room-'+room.id.toLowerCase(),before=JSON.stringify(engine.snapshot());
+    const previous=env.images.length;
+    view.draw(engine,0);view.draw(engine,0);
+    assert.deepEqual(env.images.slice(previous).filter(i=>i.id.startsWith('room-')).map(i=>i.id),[id]);
+    const drawn=trace.images().filter(c=>c.args[0].id===id);
+    assert.equal(drawn.length,4);assert.deepEqual(drawn[0].args.slice(-4),[0,0,1280,room.duct?305:419]);
+    assert.deepEqual(drawn[1].args.slice(-4),room.duct?[0,628,1280,92]:[0,419,1280,301]);
+    const [image,sx,,sw,sh]=drawn[0].args;
+    assert.deepEqual(drawn[1].args.slice(0,5),[image,sx,sh,sw,724-sh]);
+    const title=(room.duct?room.duct.id+' / ':'')+room.title.toUpperCase();
+    const sign=trace.calls.findIndex(c=>c.name==='fillText'&&c.args[0]===title);
+    assert.ok(sign>=0);
+    if(room.duct)assert.ok(sign<trace.calls.indexOf(drawn[0]));
+    else assert.ok(sign>trace.calls.indexOf(drawn[1]));
+    assert.equal(diagnostic(id).draws,2);assert.equal(trace.depth(),0);
+    assert.equal(JSON.stringify(engine.snapshot()),before);
+  }
+  assert.equal(JSON.stringify(EARTH_DATA.rooms),beforeData);
+});
+
+test('PASS10 failed loads and rejected floor strips repaint complete native scenery with no stale room',()=>{
+  const engine=new EarthEngine(newState()),id='room-r01';
+  for(const mode of ['loading','error','wrong-size','ready']){
+    const env=imageEnvironment(mode),trace=canvasTrace(),view=rendererFor(trace);
+    let strips=0;
+    view.c=new Proxy(trace.c,{get(target,key){
+      if(key!=='drawImage')return target[key];
+      return (image,...args)=>{
+        if(image.id===id&&++strips===2)throw new Error('Rejected floor strip');
+        target.drawImage(image,...args);
+      };
+    }});
+    view.backdrop(engine);
+    assert.equal(env.images.length,1);assert.equal(trace.depth(),0);
+    const fallback=trace.calls.findIndex(call=>call.name==='fillRect'&&call.args.join(',')==='0,0,1280,720');
+    assert.ok(fallback>=0);assert.equal(diagnostic(id).draws,0);
+    if(mode==='ready'){
+      assert.equal(strips,2);assert.equal(diagnostic(id).error,'image-draw-failed');
+      assert.ok(fallback>trace.calls.indexOf(trace.images()[0]));
+    }
+    if(mode==='loading'){
+      env.images[0].finish();view.c=trace.c;view.backdrop(engine);
+      assert.equal(diagnostic(id).draws,1);
+    }
+    assert.equal(drawEarthRoomPanoramaV12(trace.c,{...engine.room,width:0},0),false);
+  }
+});
+
+test('PASS11 a failed duct panel redraws the V7 service bay, including the original sign',()=>{
+  const state=panoramaState(EARTH_DATA.rooms.find(r=>r.id==='R49'));
+  const engine=new EarthEngine(state),trace=canvasTrace(),view=rendererFor(trace);
+  imageEnvironment('ready');
+  let strips=0;
+  view.c=new Proxy(trace.c,{get(target,key){
+    if(key!=='drawImage')return target[key];
+    return (...args)=>{if(++strips===2)throw new Error('Rejected lower panel');target.drawImage(...args);};
+  }});
+  view.backdrop(engine);
+  const title=engine.room.duct.id+' / '+engine.room.title.toUpperCase();
+  assert.equal(strips,2);assert.equal(trace.depth(),0);
+  assert.equal(diagnostic('room-r49').error,'image-draw-failed');
+  assert.equal(trace.calls.filter(c=>c.name==='fillText'&&c.args[0]===title).length,2);
+  assert.ok(trace.calls.findLastIndex(c=>c.name==='fillRect'&&c.args.join(',')==='0,0,1280,720')>trace.calls.indexOf(trace.images()[0]));
 });

@@ -1,0 +1,266 @@
+{
+  "schema": 1,
+  "version": "0.10.18",
+  "date": "2026-12-14",
+  "parentCommit": "6c18a54a4be4e7b45da5ffc3885c7b2ee399666d",
+  "newOriginalPngs": 10,
+  "successfulImageCalls": 10,
+  "supersededCandidates": [],
+  "refusedNewAssetIds": [],
+  "generator": "image_gen",
+  "transparentBackground": true,
+  "pixelEditing": false,
+  "canonicalOneToOneCertified": false,
+  "projectSources": [
+    {
+      "path": "dlc/sea-of-sorrows/data/campaign.json",
+      "sha256": "9e6a975031967dc2a18709f24e6cc23523c2418c827c8af6ac09a63e6a0bddf0"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/src/core.js",
+      "sha256": "987dfd21417803619c2dfbe655f9daba090684d88a27ae3f406cf7988fb7001d"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/silas.png",
+      "sha256": "7a23a1626dde3cd3c26a7bad253530cbf3a880fe5bd44cecbd1d3fb4249fc73b"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/muller.png",
+      "sha256": "bf832b75447f05790585c261562c52c394dc35871dd5de4365453e8f7f5be94a"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/dave.png",
+      "sha256": "99875e126bbdc0ce421b3548baffd8a22243b02b5df0de26a23698d98c36161e"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/pritchett.png",
+      "sha256": "e49bec711487259e6906cac4f7349c1abb787e8e6a58b019d5eed3af6bba7c75"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/manning.png",
+      "sha256": "7d1e5c39cd1d44ee2464be0cf1a8875ea25c68eef8fcbe84e7eb6f564cdeeb19"
+    }
+  ],
+  "assets": [
+    {
+      "id": "characters/silas-archive-1",
+      "label": "Nigel Silas · Carnet de fouille · 1/2",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/silas-archive-1.png",
+      "sha256": "5a67930a203c981ac5effc10a2c578d4db65d2506d7c6ca1c64ae9c64cc4a158",
+      "sizeBytes": 1690423,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Reconstruction in the incident log after dossier-silas. Room IDs identify the source milestones, never a living cast placement. Gestures are illustrative.",
+      "adaptation": "Original interpretation for this project. Appearance is not certified.",
+      "roomIds": [
+        "s21",
+        "s30"
+      ],
+      "prompt": "Adapt this supplied standing sprite to create ONE additional pose of exactly the same fully clothed adult fictional crew member in a narrative game. Pose 1: He is starting to retrieve a small off-white unmarked notebook from his existing satchel, looking gently down at his hands. Preserve their face, age, hair, detailed workwear and boots exactly, original height in frame, head scale, and the position of the feet planted on the same baseline. Full length portrait orientation facing screen right in three quarter view. Keep the standing posture and camera unchanged. Empty hands except as specified. No weapons. One single standalone PNG on transparent background with transparent margins, isolated complete cutout. No text, titles, watermark, frame, floor shadow, lighting halo or additional scenery. Keep the painterly game sprite style with the same color palette, practical materials, realistic anatomy and controlled neutral lighting as the supplied artwork. Keep full silhouette, without cropping or clipping.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/silas.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/characters/silas.png"
+      ]
+    },
+    {
+      "id": "characters/silas-archive-2",
+      "label": "Nigel Silas · Carnet de fouille · 2/2",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/silas-archive-2.png",
+      "sha256": "a43632f105800111a2b8f2a1e907b17f56dc8e628e2fb243538a7c6ee821edff",
+      "sizeBytes": 1635964,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Reconstruction in the incident log after dossier-silas. Room IDs identify the source milestones, never a living cast placement. Gestures are illustrative.",
+      "adaptation": "Original interpretation for this project. Appearance is not certified.",
+      "roomIds": [
+        "s21",
+        "s30"
+      ],
+      "prompt": "Adapt this supplied standing sprite to create ONE additional pose of exactly the same fully clothed adult fictional crew member in a narrative game. Pose 2: He is examining a small off-white notebook open in both hands at chest height, looking down and right. A field researcher. Preserve their face, age, hair, detailed workwear and boots exactly, original height in frame, head scale, and the position of the feet planted on the same baseline. Full length portrait orientation facing screen right in three quarter view. Keep the standing posture and camera unchanged. Empty hands except as specified. No weapons. One single standalone PNG on transparent background with transparent margins, isolated complete cutout. No text, titles, watermark, frame, floor shadow, lighting halo or additional scenery. Keep the painterly game sprite style with the same color palette, practical materials, realistic anatomy and controlled neutral lighting as the supplied artwork. Keep full silhouette, without cropping or clipping.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/silas.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/characters/silas.png"
+      ]
+    },
+    {
+      "id": "characters/muller-archive-1",
+      "label": "Muller · Écoute · 1/2",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/muller-archive-1.png",
+      "sha256": "3333317d5aa9556e81b38750cf28336501aaed8796ae2cda24f0393889246049",
+      "sizeBytes": 1665353,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Reconstruction in the incident log after hosts_secured. Room IDs identify the source milestones, never a living cast placement. Gestures are illustrative.",
+      "adaptation": "Original interpretation for this project. Appearance is not certified.",
+      "roomIds": [
+        "s34",
+        "s37"
+      ],
+      "prompt": "Adapt this supplied standing sprite to create ONE additional pose of exactly the same fully clothed adult fictional crew member in a narrative game. Pose 1: She looks to her right and bends her near forearm, fingers at her chest, preparing to gesture as she turns her head to listen. Preserve their face, age, hair, detailed workwear and boots exactly, original height in frame, head scale, and the position of the feet planted on the same baseline. Full length portrait orientation facing screen right in three quarter view. Keep the standing posture and camera unchanged. Empty hands except as specified. No weapons. One single standalone PNG on transparent background with transparent margins, isolated complete cutout. No text, titles, watermark, frame, floor shadow, lighting halo or additional scenery. Keep the painterly game sprite style with the same color palette, practical materials, realistic anatomy and controlled neutral lighting as the supplied artwork. Keep full silhouette, without cropping or clipping.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/muller.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/characters/muller.png"
+      ]
+    },
+    {
+      "id": "characters/muller-archive-2",
+      "label": "Muller · Écoute · 2/2",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/muller-archive-2.png",
+      "sha256": "6ac34b45ca8c4539711d8fa33ff5516a998ae44c01c0d9f2268de6158c4fda06",
+      "sizeBytes": 1731058,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Reconstruction in the incident log after hosts_secured. Room IDs identify the source milestones, never a living cast placement. Gestures are illustrative.",
+      "adaptation": "Original interpretation for this project. Appearance is not certified.",
+      "roomIds": [
+        "s34",
+        "s37"
+      ],
+      "prompt": "Adapt this supplied standing sprite to create ONE additional pose of exactly the same fully clothed adult fictional crew member in a narrative game. Pose 2: She looks right with the palm of her near hand raised close to her ear, listening intently to a distant sound. Preserve their face, age, hair, detailed workwear and boots exactly, original height in frame, head scale, and the position of the feet planted on the same baseline. Full length portrait orientation facing screen right in three quarter view. Keep the standing posture and camera unchanged. Empty hands except as specified. No weapons. One single standalone PNG on transparent background with transparent margins, isolated complete cutout. No text, titles, watermark, frame, floor shadow, lighting halo or additional scenery. Keep the painterly game sprite style with the same color palette, practical materials, realistic anatomy and controlled neutral lighting as the supplied artwork. Keep full silhouette, without cropping or clipping.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/muller.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/characters/muller.png"
+      ]
+    },
+    {
+      "id": "characters/dave-archive-1",
+      "label": "Dave · Contrôle de l’heure · 1/2",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/dave-archive-1.png",
+      "sha256": "40594ae48a1eb0bb1e6789efe759166beb737131c07c9eb4104e327d73a40512",
+      "sizeBytes": 1735570,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Reconstruction in the incident log after hosts_secured. Room IDs identify the source milestones, never a living cast placement. Gestures are illustrative.",
+      "adaptation": "Original interpretation for this project. Appearance is not certified.",
+      "roomIds": [
+        "s34",
+        "s37"
+      ],
+      "prompt": "Adapt this supplied standing sprite to create ONE additional pose of exactly the same fully clothed adult fictional crew member in a narrative game. Pose 1: He is starting to bring his near forearm across his abdomen and looks down towards his hand. Preserve their face, age, hair, detailed workwear and boots exactly, original height in frame, head scale, and the position of the feet planted on the same baseline. Full length portrait orientation facing screen right in three quarter view. Keep the standing posture and camera unchanged. Empty hands except as specified. No weapons. One single standalone PNG on transparent background with transparent margins, isolated complete cutout. No text, titles, watermark, frame, floor shadow, lighting halo or additional scenery. Keep the painterly game sprite style with the same color palette, practical materials, realistic anatomy and controlled neutral lighting as the supplied artwork. Keep full silhouette, without cropping or clipping.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/dave.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/characters/dave.png"
+      ]
+    },
+    {
+      "id": "characters/dave-archive-2",
+      "label": "Dave · Contrôle de l’heure · 2/2",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/dave-archive-2.png",
+      "sha256": "f1de0e03db3ba35fae0fe698ec30cb32d70360fb69ea80f8783ac7c940600693",
+      "sizeBytes": 1724272,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Reconstruction in the incident log after hosts_secured. Room IDs identify the source milestones, never a living cast placement. Gestures are illustrative.",
+      "adaptation": "Original interpretation for this project. Appearance is not certified.",
+      "roomIds": [
+        "s34",
+        "s37"
+      ],
+      "prompt": "Adapt this supplied standing sprite to create ONE additional pose of exactly the same fully clothed adult fictional crew member in a narrative game. Pose 2: He is checking a plain dark wristwatch worn on the wrist of the near arm using his far hand, looking down at his own watch. Preserve their face, age, hair, detailed workwear and boots exactly, original height in frame, head scale, and the position of the feet planted on the same baseline. Full length portrait orientation facing screen right in three quarter view. Keep the standing posture and camera unchanged. Empty hands except as specified. No weapons. One single standalone PNG on transparent background with transparent margins, isolated complete cutout. No text, titles, watermark, frame, floor shadow, lighting halo or additional scenery. Keep the painterly game sprite style with the same color palette, practical materials, realistic anatomy and controlled neutral lighting as the supplied artwork. Keep full silhouette, without cropping or clipping.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/dave.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/characters/dave.png"
+      ]
+    },
+    {
+      "id": "characters/pritchett-archive-1",
+      "label": "Pritchett · Calot de pilote · 1/2",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/pritchett-archive-1.png",
+      "sha256": "ff8ba8e1003704e00be8f3fdca694c3bb24856e28c2f624be38d17900287c139",
+      "sizeBytes": 1708142,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Reconstruction in the incident log after live_capture. Room IDs identify the source milestones, never a living cast placement. Gestures are illustrative.",
+      "adaptation": "Original interpretation for this project. Appearance is not certified.",
+      "roomIds": [
+        "s37"
+      ],
+      "prompt": "Adapt this supplied standing sprite to create ONE additional pose of exactly the same fully clothed adult fictional crew member in a narrative game. Pose 1: The pilot is unhooking his green cap from his own belt and holding it near the buckle of his belt with one hand, eyes down. Preserve their face, age, hair, detailed workwear and boots exactly, original height in frame, head scale, and the position of the feet planted on the same baseline. Full length portrait orientation facing screen right in three quarter view. Keep the standing posture and camera unchanged. Empty hands except as specified. No weapons. One single standalone PNG on transparent background with transparent margins, isolated complete cutout. No text, titles, watermark, frame, floor shadow, lighting halo or additional scenery. Keep the painterly game sprite style with the same color palette, practical materials, realistic anatomy and controlled neutral lighting as the supplied artwork. Keep full silhouette, without cropping or clipping.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/pritchett.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/characters/pritchett.png"
+      ]
+    },
+    {
+      "id": "characters/pritchett-archive-2",
+      "label": "Pritchett · Calot de pilote · 2/2",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/pritchett-archive-2.png",
+      "sha256": "3a41e6d5a720de8bd88e4f665cf615684c007eaa09a487942c166e062fe3e960",
+      "sizeBytes": 1659091,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Reconstruction in the incident log after live_capture. Room IDs identify the source milestones, never a living cast placement. Gestures are illustrative.",
+      "adaptation": "Original interpretation for this project. Appearance is not certified.",
+      "roomIds": [
+        "s37"
+      ],
+      "prompt": "Adapt this supplied standing sprite to create ONE additional pose of exactly the same fully clothed adult fictional crew member in a narrative game. Pose 2: The pilot now holds his single green cap taken from his belt in both hands at chest height. He looks to the right, poised for departure. There is no cap on his belt anymore. Preserve their face, age, hair, detailed workwear and boots exactly, original height in frame, head scale, and the position of the feet planted on the same baseline. Full length portrait orientation facing screen right in three quarter view. Keep the standing posture and camera unchanged. Empty hands except as specified. No weapons. One single standalone PNG on transparent background with transparent margins, isolated complete cutout. No text, titles, watermark, frame, floor shadow, lighting halo or additional scenery. Keep the painterly game sprite style with the same color palette, practical materials, realistic anatomy and controlled neutral lighting as the supplied artwork. Keep full silhouette, without cropping or clipping.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/pritchett.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/characters/pritchett.png"
+      ]
+    },
+    {
+      "id": "characters/manning-archive-1",
+      "label": "Manning · Signal du chef de convoi · 1/2",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/manning-archive-1.png",
+      "sha256": "5f15224be35d9b777e06d31a95dff454fab70037c8ee288aaccb0b09c5308a8b",
+      "sizeBytes": 1831102,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Reconstruction in the incident log after beacon_lit. Room IDs identify the source milestones, never a living cast placement. Gestures are illustrative.",
+      "adaptation": "Original interpretation for this project. Appearance is not certified.",
+      "roomIds": [
+        "s11",
+        "s37",
+        "s38"
+      ],
+      "prompt": "Adapt this supplied standing sprite to create ONE additional pose of exactly the same fully clothed adult fictional crew member in a narrative game. Pose 1: The team leader raises his near hand to shoulder height, palm open, in a patient wait gesture. A calm, protective expression while looking to his right. Preserve their face, age, hair, detailed workwear and boots exactly, original height in frame, head scale, and the position of the feet planted on the same baseline. Full length portrait orientation facing screen right in three quarter view. Keep the standing posture and camera unchanged. Empty hands except as specified. No weapons. One single standalone PNG on transparent background with transparent margins, isolated complete cutout. No text, titles, watermark, frame, floor shadow, lighting halo or additional scenery. Keep the painterly game sprite style with the same color palette, practical materials, realistic anatomy and controlled neutral lighting as the supplied artwork. Keep full silhouette, without cropping or clipping.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/manning.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/characters/manning.png"
+      ]
+    },
+    {
+      "id": "characters/manning-archive-2",
+      "label": "Manning · Signal du chef de convoi · 2/2",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/manning-archive-2.png",
+      "sha256": "9934b0e82776dcacc999dcc320e651aedcc560fc4db299fb4d703522091a953a",
+      "sizeBytes": 1789928,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Reconstruction in the incident log after beacon_lit. Room IDs identify the source milestones, never a living cast placement. Gestures are illustrative.",
+      "adaptation": "Original interpretation for this project. Appearance is not certified.",
+      "roomIds": [
+        "s11",
+        "s37",
+        "s38"
+      ],
+      "prompt": "Adapt this supplied standing sprite to create ONE additional pose of exactly the same fully clothed adult fictional crew member in a narrative game. Pose 2: He signals a reassuring affirmative thumbs up with the hand closest to the viewer at chest height, looks to his right, a slight smile of relief on his face. Preserve their face, age, hair, detailed workwear and boots exactly, original height in frame, head scale, and the position of the feet planted on the same baseline. Full length portrait orientation facing screen right in three quarter view. Keep the standing posture and camera unchanged. Empty hands except as specified. No weapons. One single standalone PNG on transparent background with transparent margins, isolated complete cutout. No text, titles, watermark, frame, floor shadow, lighting halo or additional scenery. Keep the painterly game sprite style with the same color palette, practical materials, realistic anatomy and controlled neutral lighting as the supplied artwork. Keep full silhouette, without cropping or clipping.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/manning.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/characters/manning.png"
+      ]
+    }
+  ]
+}

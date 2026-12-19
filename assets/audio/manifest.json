@@ -537,6 +537,12 @@
             "mime": "audio/ogg",
             "bytes": 265318,
             "sha256": "563bc7a70087c146fccd8c2bc33f193307eac695bcca747d38247fca387bb66f"
+          },
+          {
+            "path": "/assets/audio/music/menu.webm",
+            "mime": "audio/webm",
+            "bytes": 3152806,
+            "sha256": "4162fe2aa05a7546afe34b76d843f25407cd78836480c9462372e1c743d29d7b"
           }
         ],
         "fallback": "silence"
@@ -548,6 +554,12 @@
             "mime": "audio/ogg",
             "bytes": 262783,
             "sha256": "db2655c13a2bb05942df9ec0664dff384cb952f6272320c0f071560d54bfe4e5"
+          },
+          {
+            "path": "/assets/audio/music/hub.webm",
+            "mime": "audio/webm",
+            "bytes": 3496761,
+            "sha256": "07457edb3d6ed5014651eea6fbf5a116121f8835419f2c93841b0b253e68bcd2"
           }
         ],
         "fallback": "silence"
@@ -559,24 +571,58 @@
             "mime": "audio/ogg",
             "bytes": 261569,
             "sha256": "f956d3cb9bcca77f65b118de0b6ed2e2d182a576bb7d50708e354d8f5a12f3d6"
+          },
+          {
+            "path": "/assets/audio/music/mission.webm",
+            "mime": "audio/webm",
+            "bytes": 3041996,
+            "sha256": "f147ab166bd5ca41edf116ee76515512f3a10b76415f5e8b996b7d72a43c431a"
           }
         ],
         "fallback": "silence"
       },
       "travel": {
-        "sources": [],
+        "sources": [
+          {
+            "path": "/assets/audio/music/travel.webm",
+            "mime": "audio/webm",
+            "bytes": 3745358,
+            "sha256": "2c2faf9aa6063447bd0ff153dd9c0c2c1f4917b395c9fdabcd3d9ee5fcc7c108"
+          }
+        ],
         "fallback": "silence"
       },
       "briefing": {
-        "sources": [],
+        "sources": [
+          {
+            "path": "/assets/audio/music/briefing.webm",
+            "mime": "audio/webm",
+            "bytes": 2346467,
+            "sha256": "c18d51aef6d8ea520f839441e0f04a52857b58327793aa1e3148d4fa6f167758"
+          }
+        ],
         "fallback": "silence"
       },
       "archives": {
-        "sources": [],
+        "sources": [
+          {
+            "path": "/assets/audio/music/archives.webm",
+            "mime": "audio/webm",
+            "bytes": 3770116,
+            "sha256": "7cb275f902a46583b6c9710ae813252f256f86cb994785e04051343d8d6fcf11"
+          }
+        ],
         "fallback": "silence"
       },
       "alert": {
-        "sources": [],
+        "sources": [
+          {
+            "path": "/assets/audio/music/alert.webm",
+            "mime": "audio/webm",
+            "bytes": 3086809,
+            "sha256": "6f618ef5d2f8c8a6aa1aa7bb4e19aae98b8782b96166c4dfc3b428a5de6a1a2b"
+          }
+        ],
         "fallback": "silence"
       },
       "boss": {
@@ -589,6 +635,270 @@
       },
       "calm": {
         "sources": [],
+        "fallback": "silence"
+      },
+      "inquiry": {
+        "sources": [
+          {
+            "path": "/assets/audio/music/inquiry.webm",
+            "mime": "audio/webm",
+            "bytes": 3076802,
+            "sha256": "731d6d911f6012f0a678403ea55538389b31b5264eb19538d97f754732646b92"
+          }
+        ],
+        "fallback": "silence"
+      },
+      "contact": {
+        "sources": [
+          {
+            "path": "/assets/audio/music/contact.webm",
+            "mime": "audio/webm",
+            "bytes": 2785696,
+            "sha256": "cf1b0fb3068e222ec2520c8a8ba5b4063b4d9cb4fd4747c489c6a9d66efb88d7"
+          }
+        ],
+        "fallback": "silence"
+      },
+      "convoy": {
+        "sources": [
+          {
+            "path": "/assets/audio/music/convoy.webm",
+            "mime": "audio/webm",
+            "bytes": 3176631,
+            "sha256": "a3c21dabfd890fa6ef538200c859b7d4e757ee5626aa935f6e308d63b879c8db"
+          }
+        ],
+        "fallback": "silence"
+      },
+      "colony": {
+        "sources": [
+          {
+            "path": "/assets/audio/music/colony.webm",
+            "mime": "audio/webm",
+            "bytes": 3936501,
+            "sha256": "8be157a949f5590ef69927f572fed538b0886ab29257c79953e76460c6f1aaba"
+          }
+        ],
+        "fallback": "silence"
+      },
+      "siege": {
+        "sources": [
+          {
+            "path": "/assets/audio/music/siege.webm",
+            "mime": "audio/webm",
+            "bytes": 3797225,
+            "sha256": "c035f60abfac04f71e48053cd4a94ca6be9d7d6305a1ea87d6bd4746e58f7038"
+          }
+        ],
+        "fallback": "silence"
+      },
+      "asphodel": {
+        "sources": [
+          {
+            "path": "/assets/audio/music/asphodel.webm",
+            "mime": "audio/webm",
+            "bytes": 3396766,
+            "sha256": "e855edaafa31be222e6d2d27f89a0d1bbc98dab60d546ac42e182f7a4db68108"
+          }
+        ],
+        "fallback": "silence"
+      },
+      "cassius": {
+        "sources": [
+          {
+            "path": "/assets/audio/music/cassius.webm",
+            "mime": "audio/webm",
+            "bytes": 2453970,
+            "sha256": "a70daa4f1e6906aff6fca41dc9bf52cb858739e411f03ee6b8b2b47e9cfb78a8"
+          }
+        ],
+        "fallback": "silence"
+      },
+      "orbital": {
+        "sources": [
+          {
+            "path": "/assets/audio/music/orbital.webm",
+            "mime": "audio/webm",
+            "bytes": 3843061,
+            "sha256": "bab7f1279bf229f2aeb22cb33b98b12161b01e11bf8a2129267af1dbfeef0dbc"
+          }
+        ],
+        "fallback": "silence"
+      },
+      "depot": {
+        "sources": [
+          {
+            "path": "/assets/audio/music/depot.webm",
+            "mime": "audio/webm",
+            "bytes": 3544450,
+            "sha256": "96b566e03e9969cba58daf9389fd06e7c208a8815c872d20b28cbde332b99190"
+          }
+        ],
+        "fallback": "silence"
+      },
+      "relay": {
+        "sources": [
+          {
+            "path": "/assets/audio/music/relay.webm",
+            "mime": "audio/webm",
+            "bytes": 2883953,
+            "sha256": "fe6ffad7786167737cd82bfd51877f060fbad3f70a8c163594986c4378b2a977"
+          }
+        ],
+        "fallback": "silence"
+      },
+      "freight": {
+        "sources": [
+          {
+            "path": "/assets/audio/music/freight.webm",
+            "mime": "audio/webm",
+            "bytes": 2431585,
+            "sha256": "3186423925f4913bfe71cafac749eeea7ce5dd200c1c2b7948c651992c8ed3f5"
+          }
+        ],
+        "fallback": "silence"
+      },
+      "survivors": {
+        "sources": [
+          {
+            "path": "/assets/audio/music/survivors.webm",
+            "mime": "audio/webm",
+            "bytes": 2166778,
+            "sha256": "912c2e986e40aac4b236031e5d09d58ebe05d14798552b50002efd17dd2a9e38"
+          }
+        ],
+        "fallback": "silence"
+      },
+      "deep": {
+        "sources": [
+          {
+            "path": "/assets/audio/music/deep.webm",
+            "mime": "audio/webm",
+            "bytes": 3651267,
+            "sha256": "c989facc33bfe312720ac9263a52810ca520a10e7c83db879c161a56a9c6d7b2"
+          }
+        ],
+        "fallback": "silence"
+      },
+      "queens": {
+        "sources": [
+          {
+            "path": "/assets/audio/music/queens.webm",
+            "mime": "audio/webm",
+            "bytes": 3894913,
+            "sha256": "61b29114e5cecf912cb04c6763603e7fbb77c4c76a19e71fe7e6ec5823934b63"
+          }
+        ],
+        "fallback": "silence"
+      },
+      "synthetics": {
+        "sources": [
+          {
+            "path": "/assets/audio/music/synthetics.webm",
+            "mime": "audio/webm",
+            "bytes": 3935840,
+            "sha256": "d4718dc8212d9803909ab4178a1f101c527cfb2c10c70a4f6688c1f7b033eb38"
+          }
+        ],
+        "fallback": "silence"
+      },
+      "choir": {
+        "sources": [
+          {
+            "path": "/assets/audio/music/choir.webm",
+            "mime": "audio/webm",
+            "bytes": 3490994,
+            "sha256": "ad83a092e14f6a90a3ff85b7348bcfa4a48385986ddf90dcf4d31c7c3611d3e9"
+          }
+        ],
+        "fallback": "silence"
+      },
+      "builders": {
+        "sources": [
+          {
+            "path": "/assets/audio/music/builders.webm",
+            "mime": "audio/webm",
+            "bytes": 3616230,
+            "sha256": "123848200eb607657c650bf4267c2a155df3e02a3173d65f135d7477e8db0164"
+          }
+        ],
+        "fallback": "silence"
+      },
+      "sleeper": {
+        "sources": [
+          {
+            "path": "/assets/audio/music/sleeper.webm",
+            "mime": "audio/webm",
+            "bytes": 3742469,
+            "sha256": "ea2a959c7d0adeb3ad5e08838f298cf0625a33cc16710df320b47cb1210c24b2"
+          }
+        ],
+        "fallback": "silence"
+      },
+      "fever": {
+        "sources": [
+          {
+            "path": "/assets/audio/music/fever.webm",
+            "mime": "audio/webm",
+            "bytes": 3436754,
+            "sha256": "39a6e78881f58cc6f3d81bcbfe29dbc08d514d7046e6d6f1546ca30e4cf0db48"
+          }
+        ],
+        "fallback": "silence"
+      },
+      "company": {
+        "sources": [
+          {
+            "path": "/assets/audio/music/company.webm",
+            "mime": "audio/webm",
+            "bytes": 3834109,
+            "sha256": "dd9b9b3969488bbde727ce0759842bfd8455572899a41dc406e80e1560469949"
+          }
+        ],
+        "fallback": "silence"
+      },
+      "titan": {
+        "sources": [
+          {
+            "path": "/assets/audio/music/titan.webm",
+            "mime": "audio/webm",
+            "bytes": 3494465,
+            "sha256": "2b669bc9bbc1bf4652c7d421f4bd3ae155d7545c151533cfcb6e3a356c04a9d2"
+          }
+        ],
+        "fallback": "silence"
+      },
+      "legacy": {
+        "sources": [
+          {
+            "path": "/assets/audio/music/legacy.webm",
+            "mime": "audio/webm",
+            "bytes": 3290911,
+            "sha256": "af3f1785b0bc20272ffe35a84d504053dc456d50438dd7b85eadf2d37ebfa263"
+          }
+        ],
+        "fallback": "silence"
+      },
+      "hearing": {
+        "sources": [
+          {
+            "path": "/assets/audio/music/hearing.webm",
+            "mime": "audio/webm",
+            "bytes": 3009163,
+            "sha256": "8af181015dcae9ad66dc81deb8158c88793df13d50b1163800363faffe3a6514"
+          }
+        ],
+        "fallback": "silence"
+      },
+      "reserve": {
+        "sources": [
+          {
+            "path": "/assets/audio/music/reserve.webm",
+            "mime": "audio/webm",
+            "bytes": 3437649,
+            "sha256": "b3a9a7eb128b6554ce36b03f7e2c89bde5ff3a9a94b2a2c5c480d152a48f24f6"
+          }
+        ],
         "fallback": "silence"
       }
     }

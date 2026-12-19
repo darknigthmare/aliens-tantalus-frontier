@@ -154,7 +154,7 @@ export const EXPEDITION_VOICE_TEXTS_V188 = Object.freeze({
   'alien-blackout': {
     frameTitle: { fr: 'Alien: Blackout — Tantalus Frontier', en: 'Alien: Blackout — Tantalus Frontier' },
     // RM-7-b: in English the wrapper opens the translated page (built from the reviewed one, same save key).
-    frames: [{ selector: '#alien-blackout-game', language: 'en', src: '/dlc/expedition-voice/alien-blackout-en.html' }],
+    frames: [{ selector: '#alien-blackout-game', language: 'en', src: '/dlc/alien-blackout/visual-pass8-en.html' }],
     voice: [
       { from: 'ADAPTATION NON OFFICIELLE · v0.7.0 · ART VECTORIEL PROVISOIRE', fr: FAN.blackout.fr, en: FAN.blackout.en },
       { from: /^(Sept réseaux distincts, 56 pièces et 21 interventions annexes \(dont sept maintenances\)\. Les circuits marqués \+ sur la carte offrent une recharge ou une isolation temporaire des gaines\.) Plans, objectifs et dialogues originaux : ce prototype autonome n’est pas un portage 1:1 du jeu mobile, ni une fusion au moteur Tantalus\.( Les pertes persistent entre secteurs ; recommencer restaure les effectifs et les ressources d’entrée du secteur\.)$/, fr: '$1$2' },

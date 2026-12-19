@@ -1,3 +1,4 @@
+import { ciWorkflowBeforeTitleSplitPass25 } from './ci-workflow-fixtures-pass5.mjs';
 import { TANTALUS_PRIORITIES_LEAD_CONTINUATION_V188, TANTALUS_PRIORITIES_XENO_TRIALS_JOIN_V188 } from './audit-tantalus-priorities-v188.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -37,7 +38,8 @@ function workflowBeforeParallelReloadsPass5(source) {
 }
 
 test('parallel reload workflow has an exact idempotent inverse and rejects changed branches', () => {
-  const current = read('.github/workflows/non-forge-regression-v163.yml').toString();
+  const path = '.github/workflows/non-forge-regression-v163.yml';
+  const current = ciWorkflowBeforeTitleSplitPass25(path, read(path)).toString();
   const prior = workflowBeforeParallelReloadsPass5(current);
   assert.equal(sha(prior), RELOAD_WORKFLOW_PASS5.previousSha256);
   assert.equal(workflowBeforeParallelReloadsPass5(prior), prior);
@@ -90,7 +92,7 @@ test('V187 continues the exact V180 dependency guard instead of removing its imm
 
 test('V187 resource selection and 55 minute job survive the exact V190 complete-history checkout addition', () => {
   const path = '.github/workflows/non-forge-regression-v163.yml';
-  const workflow = workflowBeforeParallelReloadsPass5(read(path).toString());
+  const workflow = workflowBeforeParallelReloadsPass5(ciWorkflowBeforeTitleSplitPass25(path, read(path)).toString());
   const option = ' --dependency-resource-profile ci-slow4';
   assert.equal(workflow.split(option).length - 1, 1);
   const sourceHistoryOption = '          fetch-depth: 0\n';

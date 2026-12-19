@@ -2,7 +2,35 @@
 
 [Retour à l'index des DLC](../DLC_INDEX_20261126.md)
 
-## Continuation 0.10.5 — état courant
+## Continuation 0.10.9 — PASS11 du 12 décembre 2026
+
+Les dunes et le camp de prospection débouchent sur les arches des fouilles, la passerelle, les poulies du puits et le hangar. Ces six peintures apparaissent dans 14 salles de [l’édition visuelle](../../../dlc/sea-of-sorrows-visual/index.html). Les éléments de jeu et les chemins restent ceux de la simulation. Les douze fonds peints couvrent maintenant 34 salles.
+
+Le [suivi des travaux](../../mer-des-chagrins-20261126/BIBLE_COMPLETION_20261126.md) compte 519 tâches ouvertes, 42 partielles et 15 résolues dans leur périmètre. Les [contrôles de la 0.10.9](../../mer-des-chagrins-20261126/VALIDATION_0_10_9.json) identifient les démarrages importés et les passages réellement joués. Les visuels interprètent les indications du projet sans certification 1:1.
+
+## Continuation 0.10.8 — PASS10 du 12 décembre 2026
+
+Les sols des vingt intérieurs médicaux, administratifs et techniques s’accompagnent désormais de six fonds peints. Les conduites de plafond et les parois suivent la caméra en arrière-plan. Les accès restent ceux de la simulation. Les textures et le mobilier mural sont des choix artistiques du projet.
+
+La [bible structurée](../../mer-des-chagrins-20261126/BIBLE_COMPLETION_20261126.json) distingue 530 travaux ouverts, 32 partiels et 14 résolus dans leur périmètre. Les [essais](../../mer-des-chagrins-20261126/VALIDATION_0_10_8.json) comprennent un parcours au clavier jusqu’au transport sanitaire et des imports de sauvegarde pour les vingt salles. La vérification complète du roman et de tous les trajets reste ouverte.
+
+## Continuation 0.10.7 — PASS9 du 12 décembre 2026
+
+Quatre nouveaux PNG couvrent les sols de décontamination, d’alimentation électrique, des relais et des ateliers dans douze salles. La galerie présente **158 images pour 302 509 027 octets**. Les 154 images précédentes et leurs métadonnées restent intactes. Les matériaux reprennent la palette des dessins Canvas du projet. Les murs, les plafonds et la profondeur restent à traiter.
+
+La [bible détaillée](../../mer-des-chagrins-20261126/BIBLE_COMPLETION_20261126.md) conserve **239 fiches et 576 travaux**, dont 536 ouverts, 32 partiellement réalisés et huit résolus dans leur ancien périmètre. Les [contrôles](../../mer-des-chagrins-20261126/VALIDATION_0_10_7.json) portent sur 350 cas Canvas, dont 48 nouveaux, et neuf vérifications dans Chromium. Le parcours au clavier a rejoint s03. Les douze autres salles ont été examinées par import de sauvegardes de démonstration. La campagne intégrale et la fidélité canonique 1:1 restent à vérifier.
+
+## Continuation 0.10.6 — PASS8 du 10 décembre 2026
+
+**154 PNG uniques, dont deux nouveaux sols, pour 294 041 261 octets.** Le lot illustre le matériau médical des salles s03, s06, s38, s40, s45 et s49 et celui des bureaux s04 et s08. Les positions dans le monde, le clip du sol, les deux présentations natives, les murs, plafonds, obstacles, acteurs, seuils et objectifs restent ceux de la campagne 0.10.0. Les 152 PNG et leurs lignes complètes de métadonnées antérieures sont préservés.
+
+La [bible détaillée courante](../../mer-des-chagrins-20261126/BIBLE_COMPLETION_20261126.md) conserve **239 fiches et 576 travaux : 540 ouverts, 28 partiels et huit résolus dans leur périmètre historique**. Seules deux tâches de sol avancent en partie. Les matières sont des adaptations de la palette Canvas du projet ; les sources primaires médicales ouvertes ne fournissent pas de plan ou de revêtement canonique coté.
+
+La nouvelle preuve comprend **130/130 tests visuels**, la vérification stricte des 154 fichiers et **302 cas Canvas déclarés** : les 270 cas de compatibilité rejoués plus 32 cas de sols dans les huit salles, les deux présentations et les deux contrastes. Les 154 PNG sont décodés et 142 types atteignent effectivement `drawImage`. Cette mesure de rendu ne constitue pas un parcours complet. Voir les [prompts 0.10.6](../../mer-des-chagrins-20261126/GENERATION_0_10_6.json), la [validation actuelle](../../mer-des-chagrins-20261126/VALIDATION_0_10_6.json) et la [planche des sols](../../mer-des-chagrins-20261126/canvas-0.10.6/interior-terrain-0.10.6.png). La confrontation intégrale du roman, les parois, les plafonds, les cycles et les variantes encore ouvertes restent à produire.
+
+Le pilote navigateur actuel passe **9/9 contrôles** : aller-retour joué s01 ↔ s02, carottier réellement exécuté, passage vers s03, pause/carte/codex/F6, export/recharge et tactile. Huit imports de sauvegardes natives et deux cas de PNG indisponible sont des contrôles séparés et déclarés. Le reçu mentionne la requête de favicon absente du serveur source ; aucune campagne complète ou build global n’est déduit de ces contrôles.
+
+## Checkpoint publié 0.10.5
 
 Cette passe prolonge la [PR #58](https://github.com/darknigthmare/aliens-tantalus-frontier/pull/58) depuis le commit publié `7d90c5f81d046c9c8840c48dfed4051c809714e8`. **Treize nouveaux PNG sont produits** : quatre poses armées de Manning, deux contacts de Decker au pistolet, quatre états de dispositifs ou d’équipement, une brèche frontale réutilisée avant/arrière, une rampe d’embarquement et un sol de ruche. Le lot contient 152 PNG, soit 290 100 077 octets ; les 13 ajouts représentent 19 505 614 octets. Les 139 images et leurs métadonnées historiques sont préservées. Les 13 ajouts sont observés dans les fixtures Canvas de cette édition.
 

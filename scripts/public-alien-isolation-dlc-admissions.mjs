@@ -21,12 +21,14 @@ export const ALIEN_ISOLATION_SOURCE_ONLY_FILES = Object.freeze([
   'scripts/verify-alien-isolation-dlc-integration.mjs',
   'scripts/qa-alien-isolation-integration.py',
   'scripts/qa-alien-isolation-fidelity.py',
+  'scripts/verify-isolation-pass8-20261210.mjs',
+  'scripts/qa-isolation-pass8-20261210.py',
   'scripts/recover-alien-isolation-source.py',
   '.github/workflows/recover-alien-isolation-source.yml',
   '.github/workflows/alien-isolation-dlc.yml',
   'docs/development/ALIEN_ISOLATION_GITHUB_INTEGRATION_20261126.md',
   'docs/development/ALIEN_ISOLATION_GITHUB_INTEGRATION_20261126.json',
-  ...['README.md', 'coverage.json', 'prompts.json', 'visual-qa.json', 'index.html', 'source-assets.json', 'props-production-local-20261126.json', 'portraits-production-local-20261126.json', 'local-recovery-20261126.json', 'local-recovery-20261126.html', 'rewire-production-20261126.json']
+  ...['README.md', 'coverage.json', 'prompts.json', 'visual-qa.json', 'index.html', 'source-assets.json', 'props-production-local-20261126.json', 'portraits-production-local-20261126.json', 'local-recovery-20261126.json', 'local-recovery-20261126.html', 'rewire-production-20261126.json', 'pass8-production-20261210.json']
     .map(name => 'docs/development/alien-isolation-fidelity/' + name),
 ]);
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -36,10 +38,10 @@ const validPath = path => typeof path === 'string' && path.length > 0
 
 
 export const ALIEN_ISOLATION_RUNTIME_MANIFEST = ALIEN_ISOLATION_RUNTIME_ROOT + '/fidelity/manifest.json';
-export const ALIEN_ISOLATION_RUNTIME_MANIFEST_SHA256 = 'a1d005d0d20cacadb2ebdbd669d1d259170d0d2884211792976d3896c87914cd';
+export const ALIEN_ISOLATION_RUNTIME_MANIFEST_SHA256 = '389cfb7384693875ffaad4f8593a938ba74ca126e7b93935dfb88b77bf3f6ee7';
 export const ALIEN_ISOLATION_FIDELITY_SOURCE_ROOT = 'docs/development/alien-isolation-fidelity';
 export const ALIEN_ISOLATION_SOURCE_ASSETS_MANIFEST = ALIEN_ISOLATION_FIDELITY_SOURCE_ROOT + '/source-assets.json';
-export const ALIEN_ISOLATION_SOURCE_ASSETS_MANIFEST_SHA256 = 'e905a54ad1da9ddb401ffdf8ecad8bd8ebd0945c46d775c4df2a96b9a2647753';
+export const ALIEN_ISOLATION_SOURCE_ASSETS_MANIFEST_SHA256 = 'bf7f49865e46c0771e0b17609c115de8c650c16165fb31799599966a6d0e338b';
 const RASTER_INJECTION = '<script type="module" src="./fidelity/adapter.js"></script>\n';
 const roleNames = new Set(['amanda', 'eva', 'marlow', 'alien', 'joe', 'human', 'facehugger', 'nora', 'elias']);
 const poseNames = new Set(['idle', 'walk', 'crouch', 'crouch-walk']);
@@ -198,8 +200,10 @@ export function compileAlienIsolationSourceAssetsManifest(bytes, expectedSha256 
     exactKeys(record, ['path', 'bytes', 'sha256', 'width', 'height', 'generated', 'status', 'runtimeIntegrated', 'exact'], [], 'source asset');
     assert.match(record.path, /^candidates\/[a-z0-9][a-z0-9-]*\.png$/, 'Unsafe source candidate path.');
     checkedRecord(record, 'source asset'); checkedDimensions(record);
-    assert.equal(record.generated, true); assert.equal(record.status, 'candidate');
-    assert.equal(record.runtimeIntegrated, false); assert.equal(record.exact, false);
+    assert.equal(record.generated, true);
+    assert.ok(record.status === 'candidate' && record.runtimeIntegrated === false
+      || record.status === 'source-archive' && record.runtimeIntegrated === true, 'Contradictory candidate/archive state.');
+    assert.equal(record.exact, false);
     const path = ALIEN_ISOLATION_FIDELITY_SOURCE_ROOT + '/' + record.path;
     assert.equal(files.has(path), false, 'Duplicate source candidate.');
     files.set(path, Object.freeze({ ...record, path })); addParents(directories, path);
@@ -390,13 +394,22 @@ export async function verifyAlienIsolationSourceAssets(root) {
   for (const path of ALIEN_ISOLATION_SOURCE_ONLY_FILES.filter(path => path.startsWith(ALIEN_ISOLATION_FIDELITY_SOURCE_ROOT + '/')))
     files.set(path, null);
   await closedTree(base, ALIEN_ISOLATION_FIDELITY_SOURCE_ROOT, files, directories);
-  let candidateBytes = 0;
+  let candidateBytes = 0, sourceArchiveBytes = 0, sourceArchiveImages = 0;
   for (const [path, expected] of inventory.files) {
     const bytes = await verifyBytes(base, path, expected); verifyPng(bytes, expected);
-    candidateBytes += bytes.length;
+    if (expected.status === 'source-archive') {
+      const runtime = reviewedAlienIsolationRuntime(), id = path.split('/').at(-1).slice(0, -4);
+      const asset = runtime.assets.get(id), admitted = asset && runtime.images.get(asset.path);
+      assert.ok(admitted, 'A source archive must match an independently pinned runtime image.');
+      for (const key of ['bytes', 'sha256', 'width', 'height'])
+        assert.equal(expected[key], admitted[key], 'Source archive differs from its admitted runtime image: ' + key);
+      sourceArchiveBytes += bytes.length; sourceArchiveImages++;
+    } else candidateBytes += bytes.length;
   }
   assert.equal(digest(await readFile(manifestPath)), inventory.expectedSha256, 'Source inventory changed during verification.');
-  return { candidateImages: inventory.files.size, candidateBytes, sourceAssetsManifestSha256: inventory.expectedSha256 };
+  return { candidateImages: inventory.files.size - sourceArchiveImages, candidateBytes,
+    sourceArchiveImages, sourceArchiveBytes, sourceImages: inventory.files.size,
+    sourceAssetsManifestSha256: inventory.expectedSha256 };
 }
 
 /** Validate all recovered files, including omissions, additions and symlinks.

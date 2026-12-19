@@ -1,0 +1,781 @@
+{
+  "schema": "annex-campaign-art-pass9-v1",
+  "date": "2026-12-12",
+  "baseCommit": "682b48f84e6029ed560aed5783fd698105aaeb38",
+  "scope": "Campagne principale, huit introductions CIN-A, portrait radio CIN-A-1 et terminal de sauvegarde P0-8.",
+  "newOriginalPngs": 10,
+  "saveTerminals": 1,
+  "illustratedLocations": 8,
+  "portraits": 1,
+  "copiedHistoricalPngs": 0,
+  "approved1to1": 0,
+  "canonExact": false,
+  "projectReferences": [
+    {
+      "path": "docs/narrative/CAMPAGNE_PRINCIPALE.md",
+      "sections": [
+        "§2.3",
+        "§10",
+        "§56.2",
+        "§56.4",
+        "§56.28",
+        "§56.29"
+      ]
+    },
+    {
+      "path": "docs/development/QUESTIONS_PROPRIETAIRE_V188.md",
+      "items": [
+        "CIN-A",
+        "CIN-A-1"
+      ]
+    },
+    {
+      "path": "src/added-cinematics-v188.js",
+      "baseSha256": "29ff88cdb18af453189f9646857e1a04f3a6455e098a5ca0491111686feb2edd"
+    },
+    {
+      "path": "src/placeholder-portraits-v188.js",
+      "baseSha256": "856b85fa8b424aea2248af3a2215aa1cf315322698d09b700293107522be45bb"
+    },
+    {
+      "path": "assets/asphodele/v188/asph-grue.png",
+      "baseSha256": "5c3562f5a6868f3e578649433349eb93974b21a431a42c054cc71f893b64af32"
+    },
+    {
+      "path": "src/tension-director-v188.js",
+      "baseSha256": "96df05855eb01543fcbd07792b4679275be6c414c9d24dffef0a159c1abdf8c6"
+    }
+  ],
+  "assets": [
+    {
+      "id": "classroom",
+      "assetSlot": "added-cin-annex-classroom",
+      "campaignId": "colony-a-ecole",
+      "cinematicId": "cin-a-ecole",
+      "shots": [
+        "added-shot",
+        "dialogue"
+      ],
+      "path": "assets/story/annex-pass9/classroom.png",
+      "bytes": 2528659,
+      "sha256": "c2cfc43f90ad124fc66e0092b1b38a1579e84aac49a5734874c87f4b39107b21",
+      "width": 1942,
+      "height": 809,
+      "mode": "RGB",
+      "sourceUnedited": true,
+      "generator": "OpenAI ImageGen",
+      "transparentBackgroundRequested": false,
+      "visualReview": "Six dessins, conduit condamné par deux bandes et deux rangées de pupitres. Dix pupitres sont visibles, huit dans le dessin de substitution.",
+      "prompt": "Paint one single WIDE horizontal 2.4:1 establishing shot for an ORIGINAL hand-painted science fiction adventure game, a polished high-end gouache and digital matte painting, bold value shapes, beautiful thin highlights, natural industrial details simplified by brushwork, tactile metal and canvas, cold blue green-grey industrial shadows contrasted with sparse worn yellow ochre, amber practicals. Luminous, moody, directional side-light with a textured haze. Eye level, widescreen edge-to-edge artwork. Compose for a very wide letterboxed crop: all essential details between 23% and 67% of height, dark near foreground below, extend ceiling and foreground fully to the edges without black bars. The scene must read clearly at 1280 × 540. No overlays, no lettering or symbols unless expressly requested, no captions or borders. Original location and visual design. Empty pioneer colony classroom in a prefabricated metal port settlement on a stormy moon. Long horizontal composition across a pair of rows of eight little scarred school desks with little child-sized chairs. Six colorful children's crayon drawings of stars and ships on the dark steel back wall to the left, single large rain-streaked double pane window on the right, light shaft backlighting dust motes and glancing across the tops of desks. Key detail at middle right: a rectangular ventilation grille sealed shut with a conspicuous X of yellow maintenance tape. A couple of pencils rolling on the floor. No people whatsoever.",
+      "promptSha256": "598e762e871d5464cfb7774d13782911bfdbb6dc1efa00efcb22ff50c0ed7dd3",
+      "reference": "Descriptions et tracés du projet, aucune image fournie à la génération."
+    },
+    {
+      "id": "cisterns",
+      "assetSlot": "added-cin-annex-cisterns",
+      "campaignId": "colony-a-pluie",
+      "cinematicId": "cin-a-pluie",
+      "shots": [
+        "added-shot",
+        "dialogue"
+      ],
+      "path": "assets/story/annex-pass9/cisterns.png",
+      "bytes": 3073237,
+      "sha256": "da34c457cbaa969cc0151160f8afd2f94f406fc3d7117085d905cafaeffce01c",
+      "width": 1942,
+      "height": 809,
+      "mode": "RGB",
+      "sourceUnedited": true,
+      "generator": "OpenAI ImageGen",
+      "transparentBackgroundRequested": false,
+      "visualReview": "Trois réservoirs alimentés par les gouttières. Les numéros du dessin de substitution ne sont pas repris.",
+      "prompt": "Paint one single WIDE horizontal 2.4:1 establishing shot for an ORIGINAL hand-painted science fiction adventure game, a polished high-end gouache and digital matte painting, bold value shapes, beautiful thin highlights, natural industrial details simplified by brushwork, tactile metal and canvas, cold blue green-grey industrial shadows contrasted with sparse worn yellow ochre, amber practicals. Luminous, moody, directional side-light with a textured haze. Eye level, widescreen edge-to-edge artwork. Compose for a very wide letterboxed crop: all essential details between 23% and 67% of height, dark near foreground below, extend ceiling and foreground fully to the edges without black bars. The scene must read clearly at 1280 × 540. No overlays, no lettering or symbols unless expressly requested, no captions or borders. Original location and visual design. Outside at rain-soaked Port-Méridien, a remote sea port colony in a violent downpour. The essential subject is a rainwater collection system at the outside wall of a utility shed. Horizontally show three large separate cylindrical steel cisterns each with riveted lids and a strip of worn ochre paint, each fed by a separate bent vertical downpipe from a long overflowing rain gutter above. Visible water pouring down at the joins. Puddled wet concrete with reflected yellow service lights. Rain mist, heavy rain behind the tank farm and dusky port cranes in the distance. Low gleaming concrete in foreground. No people. ",
+      "promptSha256": "474829e20bc387406538a2a3cbd2057e4d3d1b8caebbd3f7829759e7b9ac1fb5",
+      "reference": "Descriptions et tracés du projet, aucune image fournie à la génération."
+    },
+    {
+      "id": "harbour-office",
+      "assetSlot": "added-cin-annex-harbour-office",
+      "campaignId": "colony-a-registre",
+      "cinematicId": "cin-a-registre",
+      "shots": [
+        "added-shot",
+        "dialogue"
+      ],
+      "path": "assets/story/annex-pass9/harbour-office.png",
+      "bytes": 2453353,
+      "sha256": "6fc9e6c4956dd5ae984c55fe37652bb88ef1f87b5204b7488c2e6cd07a8e7203",
+      "width": 1942,
+      "height": 809,
+      "mode": "RGB",
+      "sourceUnedited": true,
+      "generator": "OpenAI ImageGen",
+      "transparentBackgroundRequested": false,
+      "visualReview": "Registre orange au fond, rayonnages et comptoir inondé. Le niveau et les reflets restent animés.",
+      "prompt": "Paint one single WIDE horizontal 2.4:1 establishing shot for an ORIGINAL hand-painted science fiction adventure game, a polished high-end gouache and digital matte painting, bold value shapes, beautiful thin highlights, natural industrial details simplified by brushwork, tactile metal and canvas, cold blue green-grey industrial shadows contrasted with sparse worn yellow ochre, amber practicals. Luminous, moody, directional side-light with a textured haze. Eye level, widescreen edge-to-edge artwork. Compose for a very wide letterboxed crop: all essential details between 23% and 67% of height, dark near foreground below, extend ceiling and foreground fully to the edges without black bars. The scene must read clearly at 1280 × 540. No overlays, no lettering or symbols unless expressly requested, no captions or borders. Original location and visual design. Abandoned flooding harbour office of an industrial sea port colony. A dim paneled bunker, large window to viewer's left with a view of rainy industrial port cranes and floodlights. A backlit analog desk terminal on top of a counter. The key detail is ONE conspicuously luminous ochre orange red leather ledger with brass corners and binding on a rear bookshelf at right of center, among many grey ledgers, a single desk lamp illuminating this special ledger. Rising blue-green floodwater reaching a third of the way up the furniture, a floating file and paper debris, broken reflections of shelves and terminal. No people. ",
+      "promptSha256": "54ecdffc799a43fea8df410bd0c8d2a45c5b73fd2ee2e30bbb98488d8918ea8b",
+      "reference": "Descriptions et tracés du projet, aucune image fournie à la génération."
+    },
+    {
+      "id": "greenhouses",
+      "assetSlot": "added-cin-annex-greenhouses",
+      "campaignId": "colony-a-ferme",
+      "cinematicId": "cin-a-ferme",
+      "shots": [
+        "added-shot",
+        "dialogue"
+      ],
+      "path": "assets/story/annex-pass9/greenhouses.png",
+      "bytes": 2842289,
+      "sha256": "d2ab6f222192a9144540457d37e08fce8a4e99bd9b5206f5f3110b5b89adbc74",
+      "width": 1942,
+      "height": 809,
+      "mode": "RGB",
+      "sourceUnedited": true,
+      "generator": "OpenAI ImageGen",
+      "transparentBackgroundRequested": false,
+      "visualReview": "Trois serres, trois adultes et leurs caissettes de semis. Ce sont des personnages de décor.",
+      "prompt": "Paint one single WIDE horizontal 2.4:1 establishing shot for an ORIGINAL hand-painted science fiction adventure game, a polished high-end gouache and digital matte painting, bold value shapes, beautiful thin highlights, natural industrial details simplified by brushwork, tactile metal and canvas, cold blue green-grey industrial shadows contrasted with sparse worn yellow ochre, amber practicals. Luminous, moody, directional side-light with a textured haze. Eye level, widescreen edge-to-edge artwork. Compose for a very wide letterboxed crop: all essential details between 23% and 67% of height, dark near foreground below, extend ceiling and foreground fully to the edges without black bars. The scene must read clearly at 1280 × 540. No overlays, no lettering or symbols unless expressly requested, no captions or borders. Original location and visual design. A chain of three ribbed semicircular glass greenhouses glowing warmly from within at a rain-soaked sea port agricultural colony. Dense vegetable foliage and neat racks of green shoots, seed trays visible through windows. A group of three small but distinct adult farmers in ochre hooded work coats are waiting with stacked crates of seedlings, under an awning just left of center, visibly dwarfed by the structures. Industrial stormy skyline, rain mist, rain-slicked asphalt reflecting the warm light. A quiet sense of urgency.",
+      "promptSha256": "8d3446b69b0c2832b4abba9c274b570cb38811022836b9bf70d0717a052e07a7",
+      "reference": "Descriptions et tracés du projet, aucune image fournie à la génération."
+    },
+    {
+      "id": "echo8-hold",
+      "assetSlot": "added-cin-annex-echo8-hold",
+      "campaignId": "station-a-kessler",
+      "cinematicId": "cin-a-kessler",
+      "shots": [
+        "added-shot",
+        "dialogue"
+      ],
+      "path": "assets/story/annex-pass9/echo8-hold.png",
+      "bytes": 2268034,
+      "sha256": "c14d923938a2f3555226e8dadeeb57299ff8ed65e077efa388d78648dc655e12",
+      "width": 1942,
+      "height": 809,
+      "mode": "RGB",
+      "sourceUnedited": true,
+      "generator": "OpenAI ImageGen",
+      "transparentBackgroundRequested": false,
+      "visualReview": "Sept casiers dont celui de Kessler au centre. Les hublots montrent le hangar de la station après correction.",
+      "prompt": "Precisely edit the provided existing artwork of a cargo hold. It is parked INSIDE an orbital space station hangar. The only necessary change is the view through the small windows at far right (blue area). Replace the blue rocky mountain cliffs with a dark cold blue futuristic metal space station docking bay with steel walls and scaffolding and dim teal lights. NO mountain landscape. Keep the two existing angled window frames, all seven lockers, the exact text KESSLER in white stencil on the center locker, and all other details of the interior intact. Maintain the same wide horizontal 2.4:1 aspect ratio, framing, painted style, composition and lighting.",
+      "promptSha256": "e6ec860c059a2877453c86d1d7a89fad340c210374d7b9753d9097ae58d78455",
+      "reference": {
+        "source": "Candidat intermédiaire de cette passe, conservé hors du jeu.",
+        "sha256": "6f24164bbf897b391c107216588ae871c343ee587c72bccdae4729f6d8cca613",
+        "prompt": "Paint one single WIDE horizontal 2.4:1 establishing shot for an ORIGINAL hand-painted science fiction adventure game, a polished high-end gouache and digital matte painting, bold value shapes, beautiful thin highlights, natural industrial details simplified by brushwork, tactile metal and canvas, cold blue green-grey industrial shadows contrasted with sparse worn yellow ochre, amber practicals. Luminous, moody, directional side-light with a textured haze. Eye level, widescreen edge-to-edge artwork. Compose for a very wide letterboxed crop: all essential details between 23% and 67% of height, dark near foreground below, extend ceiling and foreground fully to the edges without black bars. The scene must read clearly at 1280 × 540. No overlays, no lettering or symbols unless expressly requested, no captions or borders. Original location and visual design. Interior of a small battered sci-fi cargo shuttle, moody red cargo lights through light steam, cold steel ribbed ceiling, strapped cargo net on the left. Main subject at center: a row of seven tall olive grey crew lockers with vents and latches. The middle locker is separated by amber light from a small signal lamp above it and bears the single exact easy-to-read stencil \"KESSLER\" in clean white letters on its chest-high panel. Only that locker has lettering. Corrugated non-slip steel deck. No people whatsoever.",
+        "promptSha256": "a0e8fb6d902bfb362b00d84a5b0b923f4c440bd5cbdc66df927821b500ce7b32",
+        "reason": "Le premier essai montrait des falaises au lieu du hangar orbital."
+      }
+    },
+    {
+      "id": "sealed-office",
+      "assetSlot": "added-cin-annex-sealed-office",
+      "campaignId": "station-a-ivarsson",
+      "cinematicId": "cin-a-ivarsson",
+      "shots": [
+        "added-shot",
+        "dialogue"
+      ],
+      "path": "assets/story/annex-pass9/sealed-office.png",
+      "bytes": 2416675,
+      "sha256": "6a751220b3d0fb9c4ce7b290269cec0265a79993f01df036e4504718b951fae3",
+      "width": 1923,
+      "height": 817,
+      "mode": "RGB",
+      "sourceUnedited": true,
+      "generator": "OpenAI ImageGen",
+      "transparentBackgroundRequested": false,
+      "visualReview": "Porte sous scellé, terminal à droite. Les lignes du moniteur sont affichées par le moteur en français ou en anglais.",
+      "prompt": "Paint one single WIDE horizontal 2.4:1 establishing shot for an ORIGINAL hand-painted science fiction adventure game, a polished high-end gouache and digital matte painting, bold value shapes, beautiful thin highlights, natural industrial details simplified by brushwork, tactile metal and canvas, cold blue green-grey industrial shadows contrasted with sparse worn yellow ochre, amber practicals. Luminous, moody, directional side-light with a textured haze. Eye level, widescreen edge-to-edge artwork. Compose for a very wide letterboxed crop: all essential details between 23% and 67% of height, dark near foreground below, extend ceiling and foreground fully to the edges without black bars. The scene must read clearly at 1280 × 540. No overlays, no lettering or symbols unless expressly requested, no captions or borders. Original location and visual design. Silent, unoccupied orbiting station corridor. Emphasize a single closed substantial rectangular cream enamel office door at center, heavy rounded frame, sealed shut with frayed yellow and black striped quarantine tape across its middle. On wall, just to the right of that door at about 74% across the image, a wall-mounted analog green phosphor computer terminal with curved monitor glass showing only faint green luminous lines, cream housing and small mechanical keyboard. Dust motes and warm light under the bottom of the closed door. Dirty ivory retrofuturist 1980s design. No people.",
+      "promptSha256": "093befbf4090a8d0cdb85f1d5b697ebab2b781c91df5e1c1dde0b626efdefd17",
+      "reference": "Descriptions et tracés du projet, aucune image fournie à la génération."
+    },
+    {
+      "id": "ring-market",
+      "assetSlot": "added-cin-annex-ring-market",
+      "campaignId": "station-a-anneau",
+      "cinematicId": "cin-a-anneau",
+      "shots": [
+        "added-shot",
+        "dialogue"
+      ],
+      "path": "assets/story/annex-pass9/ring-market.png",
+      "bytes": 2651677,
+      "sha256": "da2b4e5e2f573d70df985f75a4927f3a91ab33aca6af4b53110dd9692b8af94e",
+      "width": 1942,
+      "height": 809,
+      "mode": "RGB",
+      "sourceUnedited": true,
+      "generator": "OpenAI ImageGen",
+      "transparentBackgroundRequested": false,
+      "visualReview": "Six étals éclairés et six paliers de coupure. Le dessin de substitution conserve ses propres silhouettes.",
+      "prompt": "Paint one single WIDE horizontal 2.4:1 establishing shot for an ORIGINAL hand-painted science fiction adventure game, a polished high-end gouache and digital matte painting, bold value shapes, beautiful thin highlights, natural industrial details simplified by brushwork, tactile metal and canvas, cold blue green-grey industrial shadows contrasted with sparse worn yellow ochre, amber practicals. Luminous, moody, directional side-light with a textured haze. Eye level, widescreen edge-to-edge artwork. Compose for a very wide letterboxed crop: all essential details between 23% and 67% of height, dark near foreground below, extend ceiling and foreground fully to the edges without black bars. The scene must read clearly at 1280 × 540. No overlays, no lettering or symbols unless expressly requested, no captions or borders. Original location and visual design. Market on the promenade of an aging orbital ring station at night. A broadside view of a row of six little abandoned salvage stalls each with a worn orange ochre canvas awning, stacked equipment crates, small metal parts in bins, scrap electronics and warm incandescent bulbs. Facing the row frontally across a broad empty metal walkway; six consecutive stalls distributed horizontally edge-to-edge. The market concourse has curved dark teal industrial ribs and a strip of overhead windows into a star field. No people. Warm pools of light separated by shadows. No writing on the stalls.",
+      "promptSha256": "9b481a809d40da3abe6115ada80f9a7c94feb384ef7592be6d4326007d2eea83",
+      "reference": "Descriptions et tracés du projet, aucune image fournie à la génération."
+    },
+    {
+      "id": "airlock-7",
+      "assetSlot": "added-cin-annex-airlock-7",
+      "campaignId": "station-a-sas",
+      "cinematicId": "cin-a-sas",
+      "shots": [
+        "added-shot",
+        "dialogue"
+      ],
+      "path": "assets/story/annex-pass9/airlock-7.png",
+      "bytes": 2367307,
+      "sha256": "417688bc54eaa65704c1f1e90922f6fd4c591655b6eb69247d10e7b84af63079",
+      "width": 1942,
+      "height": 809,
+      "mode": "RGB",
+      "sourceUnedited": true,
+      "generator": "OpenAI ImageGen",
+      "transparentBackgroundRequested": false,
+      "visualReview": "Chiffre 7, voyant orange et deux vantaux décalés en sens opposé derrière un cadre fixe. Le sas reste fermé en mouvement réduit.",
+      "prompt": "Paint one single WIDE horizontal 2.4:1 establishing shot for an ORIGINAL hand-painted science fiction adventure game, a polished high-end gouache and digital matte painting, bold value shapes, beautiful thin highlights, natural industrial details simplified by brushwork, tactile metal and canvas, cold blue green-grey industrial shadows contrasted with sparse worn yellow ochre, amber practicals. Luminous, moody, directional side-light with a textured haze. Eye level, widescreen edge-to-edge artwork. Compose for a very wide letterboxed crop: all essential details between 23% and 67% of height, dark near foreground below, extend ceiling and foreground fully to the edges without black bars. The scene must read clearly at 1280 × 540. No overlays, no lettering or symbols unless expressly requested, no captions or borders. Original location and visual design. No people. Perfectly frontal symmetrical straight-on view of an unoccupied industrial airlock on an old orbital station. Essential subject exactly on the centerline is a CLOSED set of TWO rectangular worn gunmetal pressure doors meeting vertically in the middle, plain straight central seam, no wheel or handle, no windows. The pair is one third the width of the image. Chunky cream industrial frame with yellow and black caution stripes, a single amber cycle lamp centered above the doors, and one large legible cream stencil numeral \"7\" painted on wall just to the RIGHT of the door frame. Heavy steam hisses near the floor, ribbed metal deck. No other text.",
+      "promptSha256": "995e4d38269c0e84fb8a7d2dd3c7172eda2de57b3ccd4fa3b6d8cbe512709276",
+      "reference": "Descriptions et tracés du projet, aucune image fournie à la génération."
+    },
+    {
+      "id": "grue",
+      "assetSlot": "GRUE · RADIO",
+      "campaignId": "station-a-anneau",
+      "cinematicId": "cin-a-anneau",
+      "shots": [
+        "dialogue"
+      ],
+      "path": "assets/story/annex-pass9/grue.png",
+      "bytes": 2040847,
+      "sha256": "f944e41e70ea17f7f7aa939bc2789a4d7377d9555a55107a6e6c553c727e8ac3",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "sourceUnedited": true,
+      "generator": "OpenAI ImageGen",
+      "transparentBackgroundRequested": true,
+      "visualReview": "Bonnet sombre et sangles orange du buste CIN-A-1, col côtelé et cheveux grisonnants du personnage des quais. Le visage de trois quarts et la radio sont une interprétation.",
+      "prompt": "Use the provided artwork of our game character as the exact reference to paint a new square character bust of this SAME woman speaking over radio. Original character Grue, female salvage captain around 50. Match her expressive, weathered face closely: tan skin, dark brows, determined eyes and cheekbones, short dark tousled hair with distinct white streak at the temples. Preserve the worn olive-brown work jacket's seams and ribbed collar; over it she now wears a well-used bright orange webbing salvage harness on both shoulders with dark fasteners, and a close-fitting dark charcoal folded knit watch cap on the crown allowing grey curls to show. Dignified, commanding gaze just right of camera; mouth almost closed; face turned only slightly right, both eyes in clear view. Bright soft key light from screen right, subtle warm rim. Grounded hand-painted style like the reference, softly detailed and easy to recognize even when displayed at 96px. CRITICAL: close portrait head and shoulders with whole cap and both shoulders visible, no torso below upper chest. Center the face; leave a very small margin above the cap. One isolated bust cutout on transparent background. No text, no frame or graphical overlays.",
+      "promptSha256": "f051d658cefe9f51d0de06ab0b9f8a752520e65224ca60125821d66091f43ce5",
+      "reference": "assets/asphodele/v188/asph-grue.png"
+    },
+    {
+      "id": "save-terminal",
+      "assetSlot": "P0-8",
+      "path": "assets/story/annex-pass9/save-terminal.png",
+      "bytes": 1342377,
+      "sha256": "d3285cf435f842a73e8a90bc3f338790695ad6626fa45cf949d22eac2b17cef8",
+      "width": 962,
+      "height": 1635,
+      "mode": "RGBA",
+      "sourceUnedited": true,
+      "generator": "OpenAI ImageGen",
+      "transparentBackgroundRequested": true,
+      "prompt": "Translate this exact game placeholder into a richly illustrated science-fiction GAME SPRITE preserving its orthographic front silhouette, exact proportions, alignment and placement. One full-height, upright freestanding checkpoint computer, facing straight towards camera, no isometric perspective, no floor, no shadow below the feet, on fully transparent background. Preserve all transparent margins of the reference. The wide projecting flat cap must remain 36 units wide by 8 units high, the narrower metal body below 28 units wide by 54 units high; entire machine exactly 36 wide by 62 tall. Hard square sturdy silhouette. Dark worn olive-grey metal casing with broad illuminated edges, beveled metal seams and sparse pale ochre hazard stripes on the broad cap at both ends. Two thick black narrow horizontal rows of chunky cream keyboard keys below the screen where the two horizontal lines are drawn. Utility hatch on lower body with a simple recessed latch near bottom. Design like a painted 1980s industrial offshore-era machine for a gritty orbital colony. A high-contrast hand-painted sprite that reads clearly at just 36×62 pixels. CRUCIAL: replace the green rectangular display of the reference by an identical flat blank dark-charcoal rectangular glass display, 20 units wide by 14 units high aligned exactly like the original, centered horizontally with its top edge 12 units below the machine's cap top, its bottom edge 26 units below the cap top. Our game animates green and amber light there, so the illuminated area must be black and unlit in this sprite, with no markings, static lights, writing or numbers. Do not invent text or logos, no external attachments, no wires protruding through the silhouette, no people. Single complete isolated object.",
+      "promptSha256": "2c865c4db7a0eaa2cdd3c82b238b5b4470ab4d8bc432a66333492773889ae18c",
+      "reference": {
+        "sourceFile": "src/tension-director-v188.js",
+        "baseSha256": "96df05855eb01543fcbd07792b4679275be6c414c9d24dffef0a159c1abdf8c6",
+        "nativeFunction": "withTensionDirectorV188.drawObjective",
+        "capturedReferenceSha256": "3eb36426889d05280296eaaf94a8eaebd6b5d471ebfb1e0351e95ad2a48af38c",
+        "capture": "Ancien tracé du registre horreur sur un canevas transparent de 500 × 850, échelle ×10. Point de contrôle (25, −7), personnage distant et temps d’animation π/6."
+      },
+      "visualReview": "Pupitre métallique, clavier et visière. Le PNG présente une vitre éteinte. Les deux couleurs et leur pulsation sont celles du jeu."
+    }
+  ],
+  "integration": {
+    "reader": "src/story-cinematics-v188.js",
+    "scenes": "src/added-cinematics-v188.js",
+    "trigger": "src/app.js — addedMissionStartCinematicV188 puis playStoryCinematicV188",
+    "openingSeconds": 7,
+    "radioSeconds": 5,
+    "portraitPixels": [
+      74,
+      540,
+      80,
+      80
+    ],
+    "viewport": [
+      1280,
+      720
+    ],
+    "letterbox": 92,
+    "loading": "Une illustration par annexe et le portrait de son interlocuteur. Grue intervient au marché. Le lecteur partage les requêtes en cours et retente les chargements échoués à la relecture.",
+    "movement": "Les faisceaux de l’escouade entrent depuis le hors-champ. Les effets suivent le temps du lecteur. Le mode mouvements réduits fige les effets et la caméra.",
+    "fallback": "Les tracés précédents restent le repli pour une source absente, incomplète ou de mauvaises dimensions. Un échec du portrait seul laisse le décor intact.",
+    "persistence": "Identifiants, cadences, événements audio, sauvegardes et accès aux missions inchangés.",
+    "terminal": {
+      "reader": "src/tension-director-v188.js",
+      "registers": [
+        "horror",
+        "tension"
+      ],
+      "sourceRectAlphaAtLeast8": [
+        130,
+        206,
+        703,
+        1160
+      ],
+      "glassRect": [
+        296,
+        451,
+        368,
+        248
+      ],
+      "maxBox": [
+        36,
+        62
+      ],
+      "drawnSize": [
+        36,
+        59.40256045519203
+      ],
+      "anchor": "Centre du point de contrôle, bord inférieur au niveau des pieds.",
+      "loading": "Le moteur charge l’image dans sa table existante à l’entrée des missions équipées de terminaux.",
+      "fallback": "Le tracé d’origine reste disponible pendant le chargement ou en cas d’échec. La distance, le délai de sauvegarde, la pulsation du voyant, les invites et la barre de progression restent gérés par le jeu.",
+      "hud": "Le panneau suit les rangs visibles de l’escouade. Sa position minimale de 224 px préserve aussi l’espace des bannières de mission. Contrôle du placement à zéro, trois et cinq équipiers dans le moteur de production."
+    }
+  },
+  "limitations": [
+    "Les peintures représentent les lieux originaux du projet. Aucune certification de fidélité à une œuvre de franchise.",
+    "Le portrait radio ne fournit ni sprite de déplacement ni animation labiale. Les tableaux ne remplacent pas les niveaux de jeu.",
+    "La disposition des objets est interprétée. Les silhouettes génériques de l’escouade restent dans le dessin de substitution, les visuels illustrés montrent son éclairage."
+  ],
+  "verification": {
+    "node": {
+      "total": 114,
+      "passed": 114,
+      "failed": 0,
+      "skipped": 0,
+      "command": "node --test --test-concurrency=2 scripts/verify-added-cinematics-v188.mjs scripts/verify-placeholder-portraits-v188.mjs scripts/verify-review-decisions-c-20261206-v188.mjs scripts/verify-colony-portraits-v188.mjs scripts/verify-story-cinematics-v188.mjs scripts/verify-review-decisions-b-20261205-v188.mjs scripts/verify-cinematic-coherence-v188.mjs scripts/verify-tension-director-v188.mjs scripts/verify-visual-fixes-v188.mjs"
+    },
+    "browser": {
+      "server": "Développement",
+      "fixture": "Chromium isolé, service worker désactivé. Les empreintes identifient les comptes rendus locaux. Les captures restent hors du jeu.",
+      "gallery": {
+        "sha256": "e6f1d846430724ea6c8a276a9f5324091cb1c19a15ed5378e5d459877075490d",
+        "checks": 69,
+        "passed": 69,
+        "failed": 0,
+        "pageOrAssetErrors": 0,
+        "captures": 16,
+        "fixture": "Lecteur et rendu Canvas natifs à temps fixes sur une page isolée. Introduction en français à 3,5 s et plan radio en anglais à 10,5 s. Contrôle du repli et du mode mouvements réduits.",
+        "portraitChangedPixels": {
+          "out": 0,
+          "inside": 3754
+        },
+        "shots": [
+          {
+            "file": "cin-a-ecole-intro-fr.png",
+            "sha256": "c71f56e3a1bd3bec79d6af80d4b89021ef7fdfdeefb557f9c99b5467929ee376",
+            "time": 3.5
+          },
+          {
+            "file": "cin-a-ecole-radio-en.png",
+            "sha256": "10ee927f266671fc01997c3dec5b13a1870a8b5f38ce6ec3de83bbae1033b288",
+            "time": 10.5
+          },
+          {
+            "file": "cin-a-pluie-intro-fr.png",
+            "sha256": "7b857df90815a765a0fc15b7d2fc39549a29178249a1d78de965b212a10d723c",
+            "time": 3.5
+          },
+          {
+            "file": "cin-a-pluie-radio-en.png",
+            "sha256": "a2f1a9e722811a26626f740a425d0bd44695ade6e9fbcd521777c617b8340516",
+            "time": 10.5
+          },
+          {
+            "file": "cin-a-registre-intro-fr.png",
+            "sha256": "ae4becd9cb69f5e3b2a208fa271618c461df8f7397aa84c3436737fa059cab48",
+            "time": 3.5
+          },
+          {
+            "file": "cin-a-registre-radio-en.png",
+            "sha256": "3f5f5e919687ab99dcdf1c200dc834b0a719313ebaec6403184f8092aa5fcb1c",
+            "time": 10.5
+          },
+          {
+            "file": "cin-a-ferme-intro-fr.png",
+            "sha256": "22de23e30d2a5852acbc956dbae4053eb2422080d1afe8c9b44b751c9c7248f9",
+            "time": 3.5
+          },
+          {
+            "file": "cin-a-ferme-radio-en.png",
+            "sha256": "1a778ecf2811ce75ff94db3578c9ed3d8b447e17cd990587b58c3b35381c7858",
+            "time": 10.5
+          },
+          {
+            "file": "cin-a-kessler-intro-fr.png",
+            "sha256": "166773939d7bf56b72cae1ff7f46f2b0514ddf7acab948eaf7622882d91994dc",
+            "time": 3.5
+          },
+          {
+            "file": "cin-a-kessler-radio-en.png",
+            "sha256": "664fce642685bcb885019dd28c4eafbe073bc21e0c484ef8472211e39341deca",
+            "time": 10.5
+          },
+          {
+            "file": "cin-a-ivarsson-intro-fr.png",
+            "sha256": "f57a15a76d0e4b99f33513e8f0507b460d5c34682c894c1f3cbf2c4f4ee46f60",
+            "time": 3.5
+          },
+          {
+            "file": "cin-a-ivarsson-radio-en.png",
+            "sha256": "a51003b3c538049e62c3e9e508108fddbd1efb4804fbf80f210b370eba6ea296",
+            "time": 10.5
+          },
+          {
+            "file": "cin-a-anneau-intro-fr.png",
+            "sha256": "e86da85272ee89ffccafe6a1d728fde0f0452a7bbd1ff6c008c5bf9341d71d80",
+            "time": 3.5
+          },
+          {
+            "file": "cin-a-anneau-radio-en.png",
+            "sha256": "867bb3217b81ae91ccb15249d9e4785510c11592080fa55cc3d3fde784354677",
+            "time": 10.5
+          },
+          {
+            "file": "cin-a-sas-intro-fr.png",
+            "sha256": "78cf4c64816116d83342a144f54f8cf5fc8f7748dea9df62bb556078199c1abd",
+            "time": 3.5
+          },
+          {
+            "file": "cin-a-sas-radio-en.png",
+            "sha256": "3c586207aab1ee6d6ddfe590b14e2b49084733e4b21d1b8cd5a72a0f0bae4dea",
+            "time": 10.5
+          }
+        ]
+      },
+      "missionTriggers": {
+        "fixture": "Lanceur de développement. Observation des sources Canvas, légendes, interlocuteurs, reprise et indicateur de lecture. Les captures en direct peuvent être décalées, les contrôles chronométrés reposent sur la galerie.",
+        "firstRun": {
+          "sha256": "81b166263b5241ebaed0fd5ed4fc4c79a29e15326325e5f9360ebd84626a348c",
+          "checks": 55,
+          "passed": 53,
+          "failed": 2,
+          "pageOrAssetErrors": 0,
+          "captures": 14,
+          "timeouts": [
+            "cin-a-ferme",
+            "cin-a-kessler"
+          ],
+          "limitSeconds": 25
+        },
+        "retry": {
+          "sha256": "6b0b9b5f2217f62691e28d81a964bce495dca4899e4224be219d4d1ce173c551",
+          "checks": 24,
+          "passed": 24,
+          "failed": 0,
+          "pageOrAssetErrors": 0,
+          "captures": 4,
+          "ids": [
+            "cin-a-ferme",
+            "cin-a-kessler"
+          ],
+          "limitSeconds": 25
+        },
+        "totalUniquePassed": 8,
+        "beforeFields": [
+          "running",
+          "paused",
+          "status",
+          "campaignId"
+        ],
+        "afterFields": [
+          "running",
+          "paused",
+          "status",
+          "seen"
+        ],
+        "missions": [
+          {
+            "entry": "cinematic-trigger-cin-a-anneau",
+            "id": "cin-a-anneau",
+            "language": "fr",
+            "injections": [
+              "act1-evidence",
+              "velez-m41a-reminder-heard"
+            ],
+            "before": [
+              true,
+              true,
+              "active",
+              "station-a-anneau"
+            ],
+            "after": [
+              true,
+              false,
+              "active",
+              true
+            ],
+            "drawn": [
+              "/assets/story/annex-pass9/ring-market.png",
+              "/assets/story/annex-pass9/grue.png"
+            ]
+          },
+          {
+            "entry": "cinematic-trigger-cin-a-sas",
+            "id": "cin-a-sas",
+            "language": "en",
+            "injections": [
+              "act1-evidence",
+              "velez-m41a-reminder-heard"
+            ],
+            "before": [
+              true,
+              true,
+              "active",
+              "station-a-sas"
+            ],
+            "after": [
+              true,
+              false,
+              "active",
+              true
+            ],
+            "drawn": [
+              "/assets/story/annex-pass9/airlock-7.png"
+            ]
+          },
+          {
+            "entry": "cinematic-trigger-cin-a-ivarsson",
+            "id": "cin-a-ivarsson",
+            "language": "en",
+            "injections": [
+              "act1-evidence",
+              "velez-m41a-reminder-heard"
+            ],
+            "before": [
+              true,
+              true,
+              "active",
+              "station-a-ivarsson"
+            ],
+            "after": [
+              true,
+              false,
+              "active",
+              true
+            ],
+            "drawn": [
+              "/assets/story/annex-pass9/sealed-office.png"
+            ]
+          },
+          {
+            "entry": "cinematic-trigger-cin-a-ecole",
+            "id": "cin-a-ecole",
+            "language": "fr",
+            "injections": [
+              "act1-evidence",
+              "velez-m41a-reminder-heard"
+            ],
+            "before": [
+              true,
+              true,
+              "active",
+              "colony-a-ecole"
+            ],
+            "after": [
+              true,
+              false,
+              "active",
+              true
+            ],
+            "drawn": [
+              "/assets/story/annex-pass9/classroom.png"
+            ]
+          },
+          {
+            "entry": "cinematic-trigger-cin-a-pluie",
+            "id": "cin-a-pluie",
+            "language": "fr",
+            "injections": [
+              "act1-evidence",
+              "velez-m41a-reminder-heard"
+            ],
+            "before": [
+              true,
+              true,
+              "active",
+              "colony-a-pluie"
+            ],
+            "after": [
+              true,
+              false,
+              "active",
+              true
+            ],
+            "drawn": [
+              "/assets/story/annex-pass9/cisterns.png"
+            ]
+          },
+          {
+            "entry": "cinematic-trigger-cin-a-registre",
+            "id": "cin-a-registre",
+            "language": "en",
+            "injections": [
+              "act1-evidence",
+              "velez-m41a-reminder-heard"
+            ],
+            "before": [
+              true,
+              true,
+              "active",
+              "colony-a-registre"
+            ],
+            "after": [
+              true,
+              false,
+              "active",
+              true
+            ],
+            "drawn": [
+              "/assets/story/annex-pass9/harbour-office.png"
+            ]
+          },
+          {
+            "entry": "cinematic-trigger-cin-a-ferme",
+            "id": "cin-a-ferme",
+            "language": "en",
+            "injections": [
+              "act1-evidence",
+              "colony-resources-topped-up",
+              "velez-m41a-reminder-heard"
+            ],
+            "before": [
+              true,
+              true,
+              "active",
+              "colony-a-ferme"
+            ],
+            "after": [
+              true,
+              false,
+              "active",
+              true
+            ],
+            "drawn": [
+              "/assets/story/annex-pass9/greenhouses.png"
+            ]
+          },
+          {
+            "entry": "cinematic-trigger-cin-a-kessler",
+            "id": "cin-a-kessler",
+            "language": "fr",
+            "injections": [
+              "act1-evidence",
+              "velez-m41a-reminder-heard"
+            ],
+            "before": [
+              true,
+              true,
+              "active",
+              "station-a-kessler"
+            ],
+            "after": [
+              true,
+              false,
+              "active",
+              true
+            ],
+            "drawn": [
+              "/assets/story/annex-pass9/echo8-hold.png"
+            ]
+          }
+        ]
+      },
+      "terminal": {
+        "language": "fr",
+        "sha256": "c6c4812c1c29bd2fad93cd33384bddac18103823c78d193ebce27d9483c5e1c4",
+        "checks": 15,
+        "passed": 15,
+        "failed": 0,
+        "pageOrAssetErrors": 0,
+        "captures": 3,
+        "entry": "main-act1-qz17",
+        "launch": {
+          "kind": "mission",
+          "campaignId": "special-narrative-qz17",
+          "milestone": "act2"
+        },
+        "injections": [
+          "velez-m41a-reminder-heard"
+        ],
+        "fixture": "Lanceur de développement avec sauvegarde isolée. Pause, clic sur la sauvegarde, reprise. Observation du dessin sur le canevas de jeu, du voyant vert puis ambre, des invites, de la progression et de la mise à jour de la sauvegarde locale.",
+        "started": {
+          "remaining": 3,
+          "total": 3
+        },
+        "register": "horror",
+        "anchor": {
+          "canvas": "game-canvas",
+          "args": [
+            130,
+            206,
+            703,
+            1160,
+            141,
+            808.5974395448079,
+            36,
+            59.40256045519203
+          ],
+          "w": 962,
+          "h": 1635,
+          "foot": 868,
+          "x": 159
+        },
+        "activeOperationPreserved": true,
+        "localSaveUpdated": true,
+        "hasResume": true,
+        "hud": {
+          "squad": [
+            18,
+            118,
+            244,
+            94
+          ],
+          "savePanel": [
+            18,
+            224,
+            244,
+            30
+          ],
+          "gapPixels": 12,
+          "savingScreenshotSha256": "a44dd24839acea5d665edd381b0603ec0c25107a6952960ce6385995ec81e2c3"
+        },
+        "englishCheck": {
+          "sha256": "bdc4b016fc7e7b9706fc5737725ec2153f697bcec160e417d2d2e74bcad14ca4",
+          "checks": 15,
+          "passed": 15,
+          "failed": 0,
+          "pageOrAssetErrors": 0,
+          "captures": 3,
+          "hud": {
+            "squad": [
+              18,
+              118,
+              244,
+              94
+            ],
+            "savePanel": [
+              18,
+              224,
+              244,
+              30
+            ],
+            "gapPixels": 12,
+            "savingScreenshotSha256": "23a9fd030293ecba71dd09a707f531e9ef5af56565319aee091e2691b254d08b"
+          },
+          "started": {
+            "remaining": 3,
+            "total": 3
+          },
+          "activeOperationPreserved": true,
+          "localSaveUpdated": true,
+          "hasResume": true
+        }
+      }
+    }
+  }
+}

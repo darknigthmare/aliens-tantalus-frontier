@@ -1,0 +1,199 @@
+{
+  "schema": "player-ensembles-pass13",
+  "date": "2026-12-13",
+  "base": "7ccd51b0",
+  "approved1to1": 0,
+  "scope": "Les quatre dossiers historiques restent incomplets. Les 27 autres tenues du catalogue restent équipables. Les cinq ensembles du Tantalus se préparent séparément pour J1 et J2.",
+  "prior": [
+    "docs/development/PLAYER_ENSEMBLES_PASS12_20261213.json",
+    "docs/development/COSTUMES_V186.json",
+    "docs/development/COSTUMES_V187.json",
+    "docs/covenant/BIBLE_COVENANT_V017.md"
+  ],
+  "sources": {
+    "holovis": {
+      "link": "https://www.holovis.com/entertainment/alien-escape-madame-tussauds",
+      "evidence": "docs/development/PLAYER_ENSEMBLES_PASS12_20261213.json#/sources/holovis"
+    },
+    "prometheus": {
+      "link": "https://www.20thcenturystudios.com/movies/prometheus",
+      "evidence": "docs/development/PLAYER_ENSEMBLES_PASS12_20261213.json#/sources/prometheus"
+    },
+    "david": {
+      "link": "https://www.avpgalaxy.net/characters/david/",
+      "evidence": "docs/development/PLAYER_ENSEMBLES_PASS12_20261213.json#/sources/david"
+    },
+    "afe": {
+      "link": "https://www.aliensfireteamelite.com/en/releasenotes/",
+      "evidence": "docs/development/PLAYER_ENSEMBLES_PASS12_20261213.json#/sources/afe"
+    },
+    "tecker": {
+      "link": "https://store.steampowered.com/news/app/1150440/view/5229301621575528860",
+      "evidence": "docs/development/PLAYER_ENSEMBLES_PASS12_20261213.json#/sources/tecker"
+    },
+    "costumes": {
+      "index": "archives/dlc-source-recovery-20261126/prometheus/documents/PROMETHEUS_DLC_V12/docs/REFERENCE_MATRIX_V11.json",
+      "link": "https://clothesonfilm.net/2013/01/13/prometheus-exclusive-interview-with-costume-designer-janty-yates/",
+      "title": "Prometheus — entretien avec la costumière Janty Yates, Clothes on Film",
+      "status": 200,
+      "bytes": 97987,
+      "sha256": "ab20961dff2d77a5dcd0a6d18d81f1c3ead484e7b73c0c3388a53469701583f1",
+      "scope": "Yates distingue la combinaison, la veste avec pantalon et la version vert foncé. Elle décrit le pantalon court et les tongs. L’article associe les tenues au col officier. La bible ACOV-015 distingue les états de David dans Covenant, notamment le déguisement en Walter."
+    }
+  },
+  "recovered": {
+    "index": "archives/dlc-source-recovery-20261126/prometheus/IMAGE_CANDIDATES.json",
+    "parts": [
+      "archives/dlc-source-recovery-20261126/prometheus/parts/ALIENS_TANTALUS_DLC_PROMETHEUS_V12.zip.part-000",
+      "archives/dlc-source-recovery-20261126/prometheus/parts/ALIENS_TANTALUS_DLC_PROMETHEUS_V12.zip.part-001"
+    ],
+    "entries": [
+      {
+        "entry": "PROMETHEUS_DLC_V12/assets/portraits/david.svg",
+        "bytes": 1774,
+        "sha256": "34b37bbe8a1c6aab7be6bfff4c6fe823036e5adc614e054afaaf433129555ee4"
+      },
+      {
+        "entry": "PROMETHEUS_DLC_V12/assets/crew/david.svg",
+        "bytes": 1791,
+        "sha256": "b9ea0d6405bf3036d779ce36eb28f9daa19d972a729740f9ac8c44ca291db034"
+      }
+    ],
+    "scope": "Deux portraits stylisés de 190 × 222 unités, consultés dans l’archive. Ils ne documentent ni le bas de la tenue ni les chaussures. Aucune copie dans le jeu."
+  },
+  "archives": {
+    "franchise-walter": {
+      "preset": "tantalus-watch-pass11",
+      "sources": [
+        "holovis"
+      ],
+      "contribution": "Le haut V187 et les huit poses de marche fournies aident à placer le sac de quart sur le dos. ACOV-016 distingue la présentation, le terrain et la blessure de Walter.",
+      "open": [
+        "Silhouette de profil du pantalon et des bottines du film",
+        "Dos de la capuche"
+      ],
+      "historicalUniformComplete": false,
+      "fieldPreset": "tantalus-watch-field-pass13",
+      "pack": "back-tantalus-watch-pass13"
+    },
+    "franchise-david8": {
+      "preset": "tantalus-liaison-pass11",
+      "sources": [
+        "prometheus",
+        "david",
+        "costumes"
+      ],
+      "contribution": "L’entretien avec Janty Yates distingue plusieurs tenues. L’étude Intendance de bord réunit la couleur vert foncé, le pantalon court et les sandales. La liaison de ces éléments dans le même plan reste à établir.",
+      "open": [
+        "Un même plan de 2012 reliant le col et les poignets à la taille du pantalon et aux chaussures",
+        "Profil et dos de cette même variante"
+      ],
+      "historicalUniformComplete": false,
+      "fieldPreset": "tantalus-liaison-field-pass13",
+      "pack": "back-tantalus-liaison-pass13",
+      "alternative": "tantalus-steward-pass13"
+    },
+    "franchise-fireteam-specialist": {
+      "preset": "tantalus-specialist-pass11",
+      "sources": [
+        "afe"
+      ],
+      "contribution": "Les deux variantes Specialist et Specialist Elite figurent séparément dans les notes du jeu. La sculpture du Lancer ne permet pas d’identifier leur peinture. La caisse de secours est une création du Tantalus.",
+      "open": [
+        "Classe et variante Specialist sélectionnées en jeu",
+        "Épaules, gants et jambes sur la même variante"
+      ],
+      "historicalUniformComplete": false,
+      "fieldPreset": "tantalus-specialist-field-pass13",
+      "pack": "back-tantalus-specialist-pass13"
+    },
+    "franchise-dark-descent-technician": {
+      "preset": "tantalus-technician-pass11",
+      "sources": [
+        "tecker"
+      ],
+      "contribution": "Le nom de classe Tecker est établi. Le marine générique de la documentation V186 ne permet pas de déterminer la coupe propre à cette classe. Le sac d’atelier reste une interprétation.",
+      "open": [
+        "Vues de face, de profil et de dos sur un même Tecker",
+        "Protections, paquetage et bottes visibles"
+      ],
+      "historicalUniformComplete": false,
+      "fieldPreset": "tantalus-technician-field-pass13",
+      "pack": "back-tantalus-technician-pass13"
+    }
+  },
+  "play": {
+    "menu": "Équipage → Archives des tenues → Ensemble du Tantalus. Sélectionner le paquetage ou essayer Intendance de bord sur la fiche de David. Préparer ensuite J1 ou J2 dans l’Armurerie.",
+    "gestures": [
+      "idle",
+      "walk",
+      "crouch",
+      "medical",
+      "interact",
+      "climb-up",
+      "climb-down",
+      "revive"
+    ],
+    "seconds": [
+      0,
+      3
+    ],
+    "stepSeconds": 0.05,
+    "motion": "Une seule fiche animée à la fois. Le réglage de mouvement réduit conserve le curseur manuel et désactive la lecture. Le chargement incomplet masque le personnage.",
+    "slots": [
+      "back-tantalus-watch-pass13",
+      "back-tantalus-liaison-pass13",
+      "back-tantalus-specialist-pass13",
+      "back-tantalus-technician-pass13",
+      "torso-tantalus-steward-pass13",
+      "arms-tantalus-steward-pass13",
+      "legs-tantalus-steward-pass13"
+    ]
+  },
+  "generation": "Trois PNG RGBA issus d’ImageGen, conservés tels quels. Quatre paquetages originaux et deux planches de service adaptées des planches de liaison du projet. Les cadrages et les pivots sont appliqués à l’affichage.",
+  "assets": [
+    {
+      "path": "assets/story/ensembles-pass13/packs.png",
+      "bytes": 1487466,
+      "sha256": "79817bf9bd906d4fef25348b43459753c7f3d1f7fa03e92a268c7492f54e4bbc",
+      "width": 1254,
+      "height": 1254,
+      "pixelEditsAfterGeneration": false,
+      "reference": []
+    },
+    {
+      "path": "assets/story/ensembles-pass13/steward-upper.png",
+      "bytes": 1201725,
+      "sha256": "817a17e4fb6f4a5648e7be650d5c5f7400ea38d22f1d6c360a23068c5afec5dc",
+      "width": 1254,
+      "height": 1254,
+      "pixelEditsAfterGeneration": false,
+      "reference": [
+        "assets/story/ensembles-pass11/liaison-upper.png"
+      ]
+    },
+    {
+      "path": "assets/story/ensembles-pass13/steward-legs.png",
+      "bytes": 1230688,
+      "sha256": "83c92a8823bfc8df1d7875fa459a417e8cae3b9f27bcd4b35e39daaa1ade99bc",
+      "width": 1254,
+      "height": 1254,
+      "pixelEditsAfterGeneration": false,
+      "reference": [
+        "assets/story/ensembles-pass11/liaison-legs.png"
+      ]
+    }
+  ],
+  "tests": {
+    "node": "node --test scripts/verify-player-ensembles-pass13.mjs",
+    "nativeSamples": 160,
+    "sampleTimesSeconds": [
+      0.1,
+      0.85
+    ],
+    "outfits": 5,
+    "facings": 2,
+    "archiveGestures": 8,
+    "browser": "python scripts/qa-player-ensembles-pass13.py --base http://127.0.0.1:4173 --output /tmp/tenues-pass13"
+  }
+}

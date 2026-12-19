@@ -6,9 +6,11 @@ it does not modify the live simulation or stand in for a campaign playthrough.
 """
 from __future__ import annotations
 import argparse
+import base64
 import hashlib
 import importlib.metadata
 import json
+import math
 import os
 from pathlib import Path
 import tempfile
@@ -107,9 +109,9 @@ def game_frame(page):
     return frame
 
 
-COMPOSITION = r"""() => {
+COMPOSITION = r"""({offset,limit}) => {
   const registry=ROP_SPRITES, liveBefore=JSON.stringify(ROP_APP.simulation.s);
-  const entries=registry.entries.filter(entry=>entry.status==='ready');
+  const entries=registry.entries.filter(entry=>entry.status==='ready').slice(offset,offset+limit);
   const columns=4, width=300, height=240, header=45;
   const canvas=document.createElement('canvas');
   canvas.width=columns*width; canvas.height=header+Math.max(1,Math.ceil(entries.length/columns))*height;
@@ -150,7 +152,7 @@ COMPOSITION = r"""() => {
     renderer.reduced=true;
     renderer.project=()=>position;
     // This is a separate presentation context, not ROP_APP.simulation.s.
-    renderer.fidelitySim={s:{room:'presentation-fixture',character:id,phase:0,status:'playing',player:{x:0,z:.7},
+    renderer.fidelitySim={s:{room:'presentation-fixture',character:id,phase:a.state==='late'?3:0,status:'playing',player:{x:0,z:.7},
       passages:{transit:null},armory:{kits:{brackett:{selected:a.weapon},paris:{selected:a.weapon}}}},cooldown:0};
     let draws=0,sourcePropId=null,sourceRoom=null;
     const drawImage=ctx.drawImage;
@@ -160,7 +162,20 @@ COMPOSITION = r"""() => {
       if(a.category==='person'){
         const resident=ROP_DATA.life.residents.find(def=>def.id===id);
         if(resident)body.appearance=resident;
-        body.crouch=a.pose==='crouch';body.stowed=a.pose==='stowed'
+        const sneak=a.pose.startsWith('sneak');
+        const run=a.pose.startsWith('run');
+        if(a.pose.startsWith('walk')||sneak||run){
+          body.walk=(Number(a.pose.slice(-1))-.5)*Math.PI/2;
+          if(run){
+            const dt=.025,speed=(id==='newt'?200:250)*1.45;
+            renderer.fidelitySim.s.elapsed=0;
+            registry.moving(renderer,'player:'+id,{x:-speed*dt,z:body.z,stamina:100,walk:body.walk-speed*dt/18});
+            body.stamina=100-dt*21;
+            renderer.fidelitySim.s.elapsed=dt;
+          }
+          renderer.reduced=false;
+        }
+        body.crouch=a.pose==='crouch'||sneak;body.stowed=a.pose==='stowed'||a.pose.startsWith('walk')
           ||a.pose==='crouch'&&a.weapon==='none'&&['brackett','paris'].includes(id);
         if(resident&&a.accessory)renderer.resident({...body,wait:1,alarm:0},resident,renderer.fidelitySim);
         else renderer.person(body,resident?'anne':id,Boolean(ROP_DATA.characters[id]));
@@ -198,6 +213,512 @@ COMPOSITION = r"""() => {
 }"""
 
 
+def portrait_journey(frame, report, check, screenshot):
+    """Exercise the menu before starting a game, using the admitted left/right order."""
+    sheets = json.loads((REPO / "scripts/river-of-pain-manifest.json").read_text(encoding="utf-8"))["visualPortraits"]
+    dialog = frame.locator("#rop-portraits")
+    check("The menu defers portraits until opened", frame.evaluate("""() => !performance.getEntriesByType('resource')
+          .some(r => r.name.includes('/visual-v1/portraits/'))"""))
+    frame.locator("#rop-open-portraits").click()
+    report["portraits"] = []
+    for sheet in sheets:
+        for side, subject in enumerate(sheet["ids"]):
+            if report["portraits"]:
+                dialog.locator("footer button").last.click()
+            frame.wait_for_function("document.querySelector('#rop-portraits img')?.naturalWidth>0")
+            card = dialog.evaluate("""d => {
+              const i=d.querySelector('img'),image=i.getBoundingClientRect(),crop=i.parentNode.getBoundingClientRect();
+              return {id:d.querySelector('select').value,side:Number(i.dataset.side),path:new URL(i.src).pathname,
+                name:d.querySelector('h2').textContent,width:i.naturalWidth,height:i.naturalHeight,
+                cropped:image.width===2*crop.width && Math.abs(image.height-crop.height)<1
+                  && Math.abs(image.left+Number(i.dataset.side)*crop.width-crop.left)<1};
+            }""")
+            report["portraits"].append(card)
+            check("Correct subject and half of sheet for " + subject,
+                  card["id"] == subject and card["name"] and card["side"] == side and card["cropped"]
+                  and card["path"] == "/" + sheet["path"]
+                  and card["width"] == sheet["width"] and card["height"] == sheet["height"])
+    screenshot("menu-portrait.png")
+    frame.keyboard.press("ArrowRight")
+    check("Right arrow cycles back to the first portrait", dialog.locator("select").input_value() == sheets[0]["ids"][0])
+    frame.keyboard.press("Escape")
+    dialog.wait_for(state="hidden")
+    check("Closing the portraits restores menu focus", frame.evaluate("document.activeElement.id==='rop-open-portraits'"))
+
+
+def campaign_journey(frame, report, check, output):
+    """Exercise the shipping simulation via the recovered campaign pilot."""
+    source = (REPO / ROUTE.lstrip("/") / "tests/traversal.cjs").read_text(encoding="utf-8")
+    report["pilotSHA256"] = hashlib.sha256(source.encode()).hexdigest()
+    pilot = source[source.index("function runCampaign("):source.index("if(require.main===module)")]
+    # Run the same movement and interaction logic as the six model journeys.
+    # Replace only its constructor and add a drawing observation after updates.
+    constructor = "const sim=new C.Simulation(C.createState(difficulty,mode))"
+    tick = "sim.update(.05,input);sim.drain();timing.ticks++;"
+    check("Recognized the original pilot constructor and update", pilot.count(constructor) == pilot.count(tick) == 1)
+    pilot = pilot.replace(constructor, "const sim=ROP_APP.simulation").replace(tick, tick + "observe(sim,timing.ticks,input);")
+    driver = """() => {
+      const C=ROP_CORE,D=ROP_DATA,renderer=ROP_APP.renderer;
+      const require=path=>window['ROP_'+path.split('/').at(-1).split('.')[0].toUpperCase()];
+      const visits=[],rooms=new Set(),chapters=new Set(),frames=[];
+      const walks={}, runs={}, crouched={}, drawn=new Set(), nativeDraw=ROP_SPRITES.draw;
+      // The recovered pilot crouches as Newt only. Anne's low steps have
+      // their own keyboard test. Never steer the pilot to force a capture.
+      const expectedRuns=ROP_SPRITES.entries.filter(e=>e.asset.pose.startsWith('run')).map(e=>e.asset.id);
+      const expectedLow=ROP_SPRITES.entries.filter(e=>e.asset.pose.startsWith('sneak')&&
+        e.asset.targetIds[0]==='newt').map(e=>e.asset.id);
+      const wanted=ROP_SPRITES.entries.filter(e=>e.asset.pose.startsWith('walk')).map(e=>e.asset.id);
+      ROP_SPRITES.draw=function(ctx,entry,placement){
+        const ok=nativeDraw.call(this,ctx,entry,placement);
+        if(ok && ctx===renderer.ctx && /^(walk|run|sneak)[1-4]$/.test(entry.asset.pose))drawn.add(entry.asset.id);
+        return ok;
+      };
+      function observe(sim,tick,input) {
+        const s=sim.s;
+        if(visits.at(-1)?.room!==s.room) visits.push({room:s.room,tick,chapter:s.chapter+1});
+        const passage=s.passages.transit;
+        const stairs=passage?.stage==='travel'&&passage.type==='stairs';
+        const eligible=stairs||(!passage&&['anne','newt'].includes(s.character)&&(input.x||input.z));
+        const gait=stairs?'walk':s.player.crouch?'sneak':input.sprint?'run':'walk';
+        const targets=gait==='walk'?walks:gait==='run'?runs:crouched;
+        const requested=gait==='walk'?wanted:gait==='run'?expectedRuns:expectedLow;
+        const phase=stairs?Math.min(1,passage.timer/passage.duration)*26:s.player.walk;
+        const late=s.character==='newt'&&s.phase>=3;
+        const expected=s.character+(late?'-late':'')+'-'+gait+(1+Math.floor(phase*2/Math.PI)%4)+'-right';
+        const sample=eligible&&requested.includes(expected)&&!targets[expected];
+        if(sample||!rooms.has(s.room)||!chapters.has(s.chapter)){
+          drawn.clear();
+          rooms.add(s.room);
+          chapters.add(s.chapter);
+          renderer.render(sim,.05);
+          frames.push({room:s.room,tick,chapter:s.chapter+1,x:s.player.x,z:s.player.z});
+          if(sample && drawn.has(expected)){
+            targets[expected]={room:s.room,tick,chapter:s.chapter+1,phase,stairs,stamina:s.player.stamina,facing:s.player.facing,wardrobe:late?'late':'normal',
+              png:document.getElementById('scene').toDataURL('image/png').split(',')[1]};
+          }
+        }
+      }
+      """ + pilot + """
+      let result;
+      try { result=runCampaign('hybrid','story',true,true,true,true,true,true); }
+      finally { ROP_SPRITES.draw=nativeDraw; }
+      const {state,...progress}=result;
+      const restored=ROP_CORE.parseSave(ROP_APP.simulation.save());
+      return {visits,rooms:[...rooms],chaptersRendered:chapters.size,frames,progress,walks,wanted,runs,expectedRuns,crouched,expectedLow,
+        savedStatus:restored.state?.status??restored.status,active:state===ROP_APP.simulation.s};
+    }"""
+    # Keep the opening briefing on screen. The deterministic pilot advances the
+    # simulation at 50 ms intervals without a concurrent animation-frame tick.
+    frame.wait_for_function("ROP_APP.started && ROP_APP.modal==='brief'")
+    check("Started a fresh hybrid story campaign", frame.evaluate("""() => {
+      const s=ROP_APP.simulation.s;
+      return s.chapter===0 && s.elapsed===0 && s.mode==='hybrid' && s.difficulty==='story';
+    }"""))
+    result = frame.evaluate(driver)
+    report["campaign"] = result
+    allowed = set(result["wanted"] + result["expectedRuns"] + result["expectedLow"])
+    for key, row in {**result["walks"], **result["runs"], **result["crouched"]}.items():
+        if key not in allowed or not key.isascii() or not key.replace("-", "").isalnum():
+            raise AssertionError("Unexpected captured asset name")
+        data = base64.b64decode(row.pop("png"), validate=True)
+        row["file"] = key + ".png"
+        row["sha256"] = hashlib.sha256(data).hexdigest()
+        (output / row["file"]).write_bytes(data)
+        report["captures"].append({"file": row["file"], "kind": "native-campaign-canvas"})
+    check("All admitted walk phases appeared during native traversal",
+          len(result["wanted"]) > 0 and set(result["walks"]) == set(result["wanted"]))
+    check("All running phases appeared during native traversal",
+          len(result["expectedRuns"]) == 12 and set(result["runs"]) == set(result["expectedRuns"]))
+    check("Newt used both complete low cycles during native traversal",
+          len(result["expectedLow"]) == 8 and set(result["crouched"]) == set(result["expectedLow"]))
+    progress = result["progress"]
+    check("Completed the active game and parsed its final save",
+          result["active"] and progress["passed"] and progress["status"] == result["savedStatus"] == "complete")
+    check("Drew all 16 chapters and all 47 visited rooms", result["chaptersRendered"] == len(progress["chapters"]) == 16
+          and len(result["rooms"]) == progress["visited"] == 47)
+    check("Completed both escorts and both extra exploration stages",
+          progress["stats"]["escorts"] == len(progress["fidelity"]) == 2)
+
+
+def movement_journey(page, report, check, output):
+    """Move three imported protagonists using the game's own keys and drawing loop."""
+    report["movement"] = {}
+    for chapter, stem, phase in [(2, "anne", 0), (7, "newt", 1), (15, "newt-late", 3)]:
+        page.locator("#scene").focus()
+        page.keyboard.press("Escape")
+        page.wait_for_function("ROP_APP.modal==='pause'")
+        # The game validates, serializes, and later loads its own chapter start.
+        # Never assign the running simulation state from the test.
+        prepared = page.evaluate("""index => {
+          const s=ROP_CORE.createState('story','hybrid'),chapter=ROP_DATA.chapters[index];
+          const def=ROP_DATA.characters[chapter.character];
+          Object.assign(s,{chapter:index,character:chapter.character,room:chapter.start,
+            phase:chapter.phase,visited:[chapter.start]});
+          Object.assign(s.player,{ammo:def.clip,reserve:def.reserve,medkits:def.medkits,flares:def.flares});
+          return new ROP_CORE.Simulation(ROP_CORE.validateState(s)).save();
+        }""", chapter - 1)
+        fixture = output / (stem + "-start.json")
+        fixture.write_text(prepared, encoding="utf-8")
+        page.locator("#import-file").set_input_files(str(fixture))
+        page.get_by_role("button", name="CHARGER", exact=True).click()
+        page.get_by_role("button", name="REPRENDRE LE PARCOURS", exact=True).click()
+        page.wait_for_function("n=>!ROP_APP.modal&&ROP_APP.simulation.s.chapter===n", arg=chapter - 1)
+        ids = {pose: stem + "-" + pose + "-right" for pose in
+               ["idle", "crouch", "walk1", "walk2", "walk3", "walk4", "sneak1", "sneak2", "sneak3", "sneak4",
+                "run1", "run2", "run3", "run4"]}
+        # Observe successful draws only. Wait until the complete canvas frame
+        # has been painted before recording the first occurrence of each pose.
+        page.evaluate("""ids => {
+          const draw=ROP_SPRITES.draw, images={}, mirrors={}, allowed=new Set(Object.values(ids));
+          window.__movement={images,mirrors,stop(){ROP_SPRITES.draw=draw;delete window.__movement;}};
+          ROP_SPRITES.draw=function(ctx,entry,placement) {
+            const ok=draw.apply(this,arguments), id=entry.asset.id;
+            const target=placement.facing===-1?mirrors:images;
+            if(ok&&ctx===ROP_APP.renderer.ctx&&allowed.has(id)&&!target[id]&&
+                (target===images||entry.asset.pose.startsWith('run'))){
+              const s=ROP_APP.simulation.s;
+              const row=target[id]={x:s.player.x,z:s.player.z,phase:s.phase,facing:s.player.facing,
+                stamina:s.player.stamina,elapsed:s.elapsed,
+                crouch:s.player.crouch,walk:s.player.walk,chapter:s.chapter+1,room:s.room};
+              queueMicrotask(()=>{row.png=document.getElementById('scene').toDataURL('image/png').split(',')[1]});
+            }
+            return ok;
+          };
+        }""", ids)
+
+        def wait_for_poses(names):
+            page.wait_for_function("ids=>ids.every(id=>__movement.images[id]?.png)",
+                                   arg=[ids[key] for key in names], timeout=30000)
+
+        def advance(prefix):
+            page.keyboard.down("KeyD")
+            try:
+                wait_for_poses([prefix + str(i) for i in range(1, 5)])
+            finally:
+                page.keyboard.up("KeyD")
+
+        try:
+            page.locator("#scene").focus()
+            wait_for_poses(["idle"])
+            page.keyboard.press("KeyC")
+            wait_for_poses(["crouch"])
+            advance("sneak")
+            page.keyboard.press("KeyC")
+            page.wait_for_function("!ROP_APP.simulation.s.player.crouch")
+            advance("walk")
+            # Return along the ground we just crossed before sprinting
+            # forward again. The source is the same PNG in both directions.
+            page.keyboard.down("ShiftLeft")
+            try:
+                page.keyboard.down("ArrowLeft")
+                try:
+                    page.wait_for_function("keys=>keys.every(id=>__movement.mirrors[id]?.png)",
+                                           arg=[ids["run" + str(i)] for i in range(1, 5)], timeout=30000)
+                finally:
+                    page.keyboard.up("ArrowLeft")
+                advance("run")
+            finally:
+                page.keyboard.up("ShiftLeft")
+            poses, mirrors = page.evaluate("() => [__movement.images,__movement.mirrors]")
+        finally:
+            page.evaluate("() => __movement.stop()")
+
+        check("All fourteen poses appeared in chapter " + str(chapter), set(poses) == set(ids.values()))
+        for pose, key in ids.items():
+            row = poses[key]
+            low = pose.startswith("sneak") or pose == "crouch"
+            check("Correct chapter, wardrobe and stance for " + key,
+                  (row["chapter"], row["phase"], row["crouch"]) == (chapter, phase, low))
+            if pose.startswith(("sneak", "walk", "run")):
+                check("Step follows native travel for " + key,
+                      row["facing"] == 1 and (pose.startswith("run") or row["x"] > poses[ids["idle"]]["x"]) and
+                      (int(row["walk"] * 2 / math.pi) % 4) + 1 == int(pose[-1]))
+            data = base64.b64decode(row.pop("png"), validate=True)
+            row.update(file=key + ".png", sha256=hashlib.sha256(data).hexdigest())
+            (output / row["file"]).write_bytes(data)
+            report["captures"].append({"file": row["file"], "kind": "native-keyboard-canvas"})
+        check("Four sprint phases to the left in chapter " + str(chapter),
+              set(mirrors) == {ids["run" + str(i)] for i in range(1, 5)})
+        for key, row in mirrors.items():
+            check("Left and right sprints consume stamina in the same outfit for " + key,
+                  row["chapter"] == chapter and row["phase"] == phase and row["facing"] == -1 and
+                  not row["crouch"] and (int(row["walk"] * 2 / math.pi) % 4) + 1 == int(key.removesuffix('-right')[-1]) and
+                  row["elapsed"] < poses[key]["elapsed"] and row["stamina"] < poses[ids["idle"]]["stamina"]
+                  and poses[key]["stamina"] < poses[ids["idle"]]["stamina"])
+            data = base64.b64decode(row.pop("png"), validate=True)
+            row.update(file=key.removesuffix("-right") + "-left.png", sha256=hashlib.sha256(data).hexdigest())
+            (output / row["file"]).write_bytes(data)
+            report["captures"].append({"file": row["file"], "kind": "native-keyboard-canvas"})
+        report["movement"][stem] = {"fixture": fixture.name, "chapter": chapter, "poses": poses, "mirrors": mirrors}
+
+
+def guide_journey(page, report, check, screenshot, output):
+    """Read the live path, follow a marker and operate the touch controls."""
+    page.set_default_timeout(30000)
+    page.wait_for_function("document.querySelector('#rop-compass').dataset.target==='welcome'")
+    hint = page.locator("#rop-compass")
+    report["guide"] = {"widths": []}
+    check("First objective shows local distance and direction", "8,2 m" in hint.inner_text()
+          and hint.get_attribute("data-ready") == "false")
+    check("Walkable route projects onto the game floor",
+          page.locator("#rop-route path").get_attribute("d").startswith("M"))
+    page.keyboard.press("Digit8")
+    page.wait_for_function("ROP_APP.modal==='field'")
+    before = page.evaluate("ROP_APP.simulation.s.elapsed")
+    page.keyboard.press("Tab")
+    check("Guide uses native pause and keyboard focus", page.evaluate(
+        "t=>ROP_APP.simulation.s.elapsed===t&&document.querySelector('#dialog').contains(document.activeElement)", before))
+    page.keyboard.press("Escape")
+    page.wait_for_function("document.activeElement.id==='scene'&&!ROP_APP.modal")
+    check("Escape restores scene focus", True)
+    # A prior route, posture or notification must not leak into a new session.
+    def snapshot():
+        return page.evaluate("""() => {
+          const s=ROP_APP.simulation.s,n=document.querySelector('#notice');
+          return {chapter:s.chapter+1,room:s.room,crouch:s.player.crouch,
+            markers:s.systems.markers.length,notice:n.textContent,visible:n.classList.contains('visible')};
+        }""")
+
+    def pause_and_import(file):
+        page.keyboard.press("Escape")
+        page.wait_for_function("ROP_APP.modal==='pause'")
+        page.locator("#import-file").set_input_files(str(file))
+        page.get_by_role("button", name="CHARGER", exact=True).click()
+        page.wait_for_function("ROP_APP.modal==='brief'")
+
+    def resume():
+        # An inherited crouch toggle only affects the loaded state on the
+        # next simulation step, after the briefing has left the screen.
+        elapsed = page.evaluate("ROP_APP.simulation.s.elapsed")
+        page.get_by_role("button", name="REPRENDRE LE PARCOURS", exact=True).click()
+        page.wait_for_function("t=>!ROP_APP.modal && ROP_APP.simulation.s.elapsed>t", arg=elapsed)
+
+    changes = report["guide"]["sessionChanges"] = {}
+    page.locator("#map-button").click()
+    page.locator("#map-destination").select_option("pad")
+    page.locator("#map-level").select_option("1")
+    page.locator('[data-map-mode="local"]').click()
+    page.keyboard.press("Escape")
+    page.keyboard.press("KeyC")
+    page.wait_for_function("ROP_APP.simulation.s.player.crouch")
+    page.keyboard.press("KeyM")
+    page.wait_for_function("document.querySelector('#notice').textContent==='Repère de repli posé.'")
+    changes["before"] = snapshot()
+    check("First chapter has its own marker and posture", changes["before"]["markers"] == 1
+          and changes["before"]["crouch"] and changes["before"]["visible"])
+    screenshot("guide-avant-import.png")
+    # All valid fixtures are produced and parsed by the shipping game.
+    data = page.evaluate("""() => {
+      const state=ROP_CORE.createState('story','hybrid'),c=ROP_DATA.chapters[6],def=ROP_DATA.characters[c.character];
+      Object.assign(state,{chapter:6,character:c.character,room:c.start,phase:c.phase,visited:[c.start]});
+      Object.assign(state.player,{ammo:def.clip,reserve:def.reserve,medkits:def.medkits,flares:def.flares});
+      return new ROP_CORE.Simulation(ROP_CORE.validateState(state)).save();
+    }""")
+    fixture = output / "guide-start.json"
+    fixture.write_text(data, encoding="utf-8")
+    page.keyboard.press("Escape")
+    page.wait_for_function("ROP_APP.modal==='pause'")
+    page.locator("#import-file").set_input_files(str(fixture))
+    page.get_by_role("button", name="ANNULER", exact=True).click()
+    changes["cancelled"] = snapshot()
+    check("Cancelling import preserves the current marker, message and posture",
+          all(changes["cancelled"][k] == changes["before"][k] for k in ("chapter","room","markers","notice","crouch")))
+    page.keyboard.press("Escape")
+    page.wait_for_function("ROP_APP.modal==='pause'")
+    page.locator("#import-file").set_input_files({"name":"invalid.json", "mimeType":"application/json", "buffer":b"{}"})
+    page.wait_for_function("document.querySelector('#notice').textContent.startsWith('Sauvegarde refusée')")
+    changes["rejected"] = snapshot()
+    check("Invalid import leaves a useful warning and keeps the previous save active",
+          changes["rejected"]["visible"] and changes["rejected"]["chapter"] == 1
+          and changes["rejected"]["markers"] == 1 and changes["rejected"]["crouch"])
+    page.keyboard.press("Escape")
+    page.keyboard.press("KeyM")
+    page.wait_for_function("ROP_APP.simulation.s.systems.markers.length===2")
+    pause_and_import(fixture)
+    changes["confirmed"] = snapshot()
+    resume()
+    page.wait_for_function("!ROP_APP.modal&&document.querySelector('#rop-compass').dataset.target==='jorden>vent_hab'")
+    changes["resumed"] = snapshot()
+    check("Guide switches to the child route after validated import", "32,1 m" in hint.inner_text())
+    page.locator("#map-button").click()
+    changes["map"] = page.evaluate("""() => ({
+      target:document.querySelector('#map-destination').value,goal:ROP_APP.simulation.objective.room,
+      level:document.querySelector('#map-level').value,mode:document.querySelector('[data-map-mode][aria-pressed=true]').dataset.mapMode
+    })""")
+    page.keyboard.press("Escape")
+    check("Successful import clears the old live region immediately and after resuming",
+          all(changes[step]["notice"] == "" and not changes[step]["visible"] for step in ("confirmed","resumed")))
+    check("Previous marker and crouch toggle do not override an imported standing player",
+          changes["resumed"]["chapter"] == 7 and not changes["resumed"]["crouch"]
+          and changes["resumed"]["markers"] == 0)
+    check("New session starts on its own objective with the full colony map",
+          changes["map"]["mode"] == "colony" and changes["map"]["level"] == "all"
+          and changes["map"]["target"] == changes["map"]["goal"])
+    screenshot("guide-terrain.png")
+    hint.click()
+    page.locator("#rop-field-line").click()
+    check("Hide path while keeping instructions", page.locator("#rop-route").is_hidden() and hint.is_visible())
+    hint.click()
+    page.locator("#rop-field-line").click()
+    page.locator("#rop-route").wait_for(state="visible")
+    hint.click()
+    page.locator("#rop-field-posture").click()
+    page.wait_for_function("ROP_APP.simulation.s.player.crouch")
+    page.keyboard.press("KeyC")
+    page.wait_for_function("!ROP_APP.simulation.s.player.crouch")
+    check("Guide and keyboard share the same crouch toggle", True)
+    for width, height in [(320, 700), (390, 844), (844, 390), (1280, 800)]:
+        page.set_viewport_size({"width": width, "height": height})
+        page.wait_for_function("Math.abs(ROP_APP.renderer.w-innerWidth)<=1")
+        layout = page.evaluate("""() => {
+          const ids=['rop-compass','rop-sprint','rop-marker','rop-lamp','touch-interact','map-button','pause-button'];
+          const boxes=ids.map(id=>document.getElementById(id).getBoundingClientRect());
+          return {width:innerWidth,height:innerHeight,inside:boxes.every(b=>b.width>0&&b.height>0&&b.left>=0&&
+            b.top>=0&&b.right<=innerWidth+1&&b.bottom<=innerHeight+1),
+            hit:ids.every((id,i)=>{const b=boxes[i];return document.elementFromPoint(b.left+b.width/2,b.top+b.height/2)
+              ?.closest('button')?.id===id}),touchWidth:document.getElementById('touch').scrollWidth};
+        }""")
+        report["guide"]["widths"].append(layout)
+        screenshot("guide-" + str(width) + ".png")
+        check("Field buttons visible and reachable at " + str(width), layout["inside"] and layout["hit"])
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.locator("#rop-lamp").tap()
+    # The toggle is immediate. Battery drain starts on the next simulation tick.
+    page.wait_for_function("ROP_APP.simulation.s.systems.flashlight && ROP_APP.simulation.s.systems.battery<100")
+    check("Touch light uses the native battery", page.locator("#rop-lamp").get_attribute("aria-pressed") == "true")
+    page.locator("#rop-marker").tap()
+    page.wait_for_function("ROP_APP.simulation.s.systems.markers.length===1")
+    hint.tap()
+    page.locator("#rop-field-points").wait_for()
+    screenshot("guide-menu.png")
+    page.locator("#rop-field-follow").tap()
+    page.wait_for_function("document.querySelector('#rop-compass').dataset.kind==='marker'")
+    check("Guide reads native marker", "Repère atteint" in hint.inner_text())
+    def touch_point(css, index):
+        box = page.locator(css).bounding_box()
+        return {"x": box["x"] + box["width"]/2, "y": box["y"] + box["height"]/2, "id": index}
+    cdp = page.context.new_cdp_session(page)
+    def touch(kind, points):
+        cdp.send("Input.dispatchTouchEvent", {"type": kind, "touchPoints": points})
+    sprint = touch_point("#rop-sprint", 1)
+    walk = touch_point('#touch [data-held="right"]', 2)
+    try:
+        touch("touchStart", [sprint])
+        touch("touchStart", [sprint, walk])
+        page.wait_for_function("ROP_APP.simulation.s.player.x>445&&ROP_APP.simulation.s.player.stamina<100")
+    finally:
+        touch("touchEnd", [])
+    page.wait_for_function("document.querySelector('#rop-sprint').getAttribute('aria-pressed')==='false'")
+    page.wait_for_function("document.querySelector('#rop-compass b').textContent==='←'")
+    report["guide"]["sprint"] = page.evaluate("""()=>{const s=ROP_APP.simulation.s;
+      return {x:s.player.x, stamina:s.player.stamina, marker:s.systems.markers[0],room:s.room}}""")
+    check("Two fingers move and sprint while the marker now points left", True)
+    screenshot("guide-retour.png")
+    touch("touchStart", [sprint])
+    touch("touchCancel", [])
+    page.wait_for_function("document.querySelector('#rop-sprint').getAttribute('aria-pressed')==='false'")
+    check("Touch cancellation releases sprint", True)
+    hint.tap()
+    page.locator("#rop-field-mission").tap()
+    page.wait_for_function("document.querySelector('#rop-compass').dataset.kind==='mission'")
+    check("Player can return to the mission", "Conduits" in hint.inner_text())
+    hint.tap()
+    page.locator("#rop-field-detours").tap()
+    page.wait_for_function("ROP_APP.modal==='detours'")
+    check("Guide opens the native detours dialog", page.locator("[data-track-job]").count() > 0)
+    page.locator('[data-track-job="nest"]:enabled').click()
+    page.keyboard.press("Escape")
+    hint.tap()
+    page.locator("#rop-field-detour").tap()
+    page.wait_for_function("document.querySelector('#rop-compass').dataset.kind==='detour'")
+    check("Tracked job guides to the current step", page.evaluate("""()=>{
+      const sim=ROP_APP.simulation,step=sim.tracked.step;
+      const restored=ROP_CORE.parseSave(sim.save()).state;
+      return restored.systems.markers.length===1&&restored.exploration.trackedJob===sim.tracked.job.id&&
+       !('fieldGuide' in restored)&&ROP_FIELD_GUIDE.reading(sim,ROP_CORE,null).goal.id===step.id;
+    }"""))
+    screenshot("guide-detour.png")
+    page.keyboard.press("KeyC")
+    page.wait_for_function("ROP_APP.simulation.s.player.crouch")
+    page.locator("#rop-marker").tap()
+    page.wait_for_function("ROP_APP.simulation.s.systems.markers.length===2")
+    crouched = output / "guide-crouched.json"
+    crouched.write_text(page.evaluate("ROP_APP.simulation.save()"), encoding="utf-8")
+    changes["beforeCabin"] = snapshot()
+    check("A fresh notice is displayed for the second marker",
+          changes["beforeCabin"]["visible"] and changes["beforeCabin"]["notice"] == "Repère de repli posé.")
+    data = page.evaluate("""() => {
+      const state=ROP_CORE.createState('story','hybrid'), v=state.mobility.rover;
+      Object.assign(state,{chapter:2,phase:ROP_DATA.chapters[2].phase,room:v.room,visited:[v.room]});
+      state.collected.push('tractor');
+      v.driver=state.character;
+      Object.assign(state.player,{x:v.x,z:v.z});
+      return new ROP_CORE.Simulation(ROP_CORE.validateState(state)).save();
+    }""")
+    fixture = output / "guide-cabine.json"
+    fixture.write_text(data, encoding="utf-8")
+    pause_and_import(fixture)
+    resume()
+    page.wait_for_function("!ROP_APP.modal&&document.querySelector('#rop-sprint').textContent==='GUIDE'")
+    changes["cabin"] = snapshot()
+    check("Cabin has no notification or marker from the previous chapter",
+          not changes["cabin"]["visible"] and not changes["cabin"]["notice"] and changes["cabin"]["markers"] == 0)
+    check("Driver controls replace walking controls", page.locator("#rop-marker").is_disabled()
+          and page.locator("#rop-lamp").inner_text() == "PHARES" and page.locator("#rop-route").is_hidden())
+    page.locator("#rop-lamp").tap()
+    page.wait_for_function("ROP_APP.simulation.s.mobility.rover.lights")
+    check("Touch lights control the tractor", True)
+    page.locator("#rop-sprint").tap()
+    page.wait_for_function("ROP_APP.modal==='field'")
+    check("Cabin guide distinguishes driving from the walking route",
+          "Guidage à pied uniquement" in page.locator("#rop-field").inner_text())
+    page.keyboard.press("Escape")
+    page.wait_for_function("!ROP_APP.modal")
+    check("One native brake control remains", page.get_by_role("button", name="FREIN", exact=True).count() == 1)
+    brake = touch_point('#touch [data-held="crouch"]', 1)
+    drive = touch_point('#touch [data-held="right"]', 2)
+    try:
+        touch("touchStart", [drive])
+        page.wait_for_function("ROP_APP.simulation.s.mobility.rover.speed>60")
+        speed = page.evaluate("ROP_APP.simulation.s.mobility.rover.speed")
+        touch("touchStart", [drive, brake])
+        page.wait_for_function("ROP_APP.simulation.s.mobility.rover.speed===0")
+        report["guide"]["braking"] = {"speedBefore": speed, "speedAfter": 0}
+        screenshot("guide-frein.png")
+        check("Cabin brake stops the vehicle with drive still held", speed > 60)
+    finally:
+        touch("touchEnd", [])
+
+    pause_and_import(crouched)
+    resume()
+    page.wait_for_function("document.querySelector('#rop-compass').dataset.kind==='detour'")
+    changes["restoredCrouch"] = snapshot()
+    check("A saved low posture, tracked route and markers survive replacement",
+          changes["restoredCrouch"]["crouch"] and changes["restoredCrouch"]["markers"] == 2
+          and not changes["restoredCrouch"]["notice"])
+    screenshot("guide-reprise.png")
+    page.keyboard.press("KeyM")
+    page.wait_for_function("ROP_APP.simulation.s.systems.markers.length===3")
+    page.keyboard.press("Escape")
+    page.get_by_role("button", name="MENU PRINCIPAL", exact=True).click()
+    page.locator("#continue").click()
+    resume()
+    changes["continued"] = snapshot()
+    check("Continue restores the current progress without the previous live announcement",
+          not changes["continued"]["notice"] and changes["continued"]["crouch"]
+          and changes["continued"]["markers"] == 3)
+    page.keyboard.press("Escape")
+    page.get_by_role("button", name="MENU PRINCIPAL", exact=True).click()
+    page.locator("#start").click()
+    page.get_by_role("button", name="COMMENCER", exact=True).click()
+    page.get_by_role("button", name="PRENDRE LE CONTRÔLE", exact=True).click()
+    page.wait_for_function("!ROP_APP.modal && ROP_APP.simulation.s.elapsed>0")
+    changes["restarted"] = snapshot()
+    check("A new game clears the continued save's posture and markers",
+          changes["restarted"]["chapter"] == 1 and changes["restarted"]["markers"] == 0
+          and not changes["restarted"]["crouch"] and not changes["restarted"]["notice"])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=REPO / "dist")
@@ -206,12 +727,18 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--dlc-only", action="store_true", help="Wrapper and DLC only; no host title/return claim.")
     mode.add_argument("--file-only", action="store_true", help="Open the derived HTML directly as file://; no wrapper or host claim.")
+    mode.add_argument("--guide-only", action="store_true",
+                      help="Check directions, saved markers and touch controls in a fresh browser.")
+    mode.add_argument("--movement-only", action="store_true",
+                      help="Exercise low steps, walking and bidirectional sprints in chapters 2, 7 and 15 via native imports.")
+    mode.add_argument("--campaign-only", action="store_true",
+                      help="Run the native 16-chapter simulation pilot in the derived browser game.")
     args = parser.parse_args()
     root, output = args.root.resolve(), args.output.resolve()
     if output == REPO or REPO in output.parents or output == root or root in output.parents:
         parser.error("Evidence must be written outside the checkout and served distribution.")
     output.mkdir(parents=True, exist_ok=True)
-    mode_name = "file" if args.file_only else "dlc-only" if args.dlc_only else "integration"
+    mode_name = "guide" if args.guide_only else "movement" if args.movement_only else "campaign" if args.campaign_only else "file" if args.file_only else "dlc-only" if args.dlc_only else "integration"
     report = {"status": "running", "mode": mode_name, "checks": [], "captures": [], "pageErrors": [],
         "httpErrors": [], "requestFailures": [], "assets": [],
         "method": "Native game controls and storage; separate labelled real-Canvas presentation fixture.",
@@ -221,6 +748,20 @@ def main():
             "Service workers are blocked in this isolated sprite journey; no offline precache claim.",
             "This journey starts a fresh browser profile. Existing populated-host save qualification is the separate qa-river-of-pain.py suite.",
             "PNG composition must be visually reviewed from the emitted images before declaring an artistic fidelity result."]}
+    if args.campaign_only:
+        report["method"] = "Native browser simulation with the recovered movement pilot and extra exploration enabled."
+        report["limitations"] = [
+            "Accelerated simulation in hybrid story mode. The pilot uses game actions, with no imported state.",
+            "The opening briefing freezes UI input. Rendering samples room and chapter arrivals.",
+            "Keyboard traversal, host navigation, offline mode and visual fidelity require separate qualification."]
+    if args.guide_only:
+        report["method"] = "Real keyboard and emulated touchscreen in chapters 1, 3 and 7 with validated imports."
+        report["limitations"] = ["One Chromium profile with touch emulation. No physical mobile device or full playthrough."]
+    if args.movement_only:
+        report["method"] = "Validated chapter imports, real keyboard movement and decoded canvas samples."
+        report["limitations"] = [
+            "Separate native imports for chapters 2, 7 and 15. No continuous playthrough claimed.",
+            "Visual fidelity and offline navigation require separate qualification."]
     if args.dlc_only or args.file_only:
         report["limitations"].append("Host title, established Frontier save and return are outside this mode.")
     started = time.monotonic()
@@ -266,10 +807,10 @@ def main():
             browser = pw.chromium.launch(**launch)
             browser_started = True
             report["browserVersion"] = browser.version
-            context = browser.new_context(viewport={"width": 1440, "height": 1000},
+            context = browser.new_context(has_touch=args.guide_only, viewport={"width": 1440, "height": 1000},
                 locale="fr-FR", accept_downloads=True, service_workers="block")
             page = context.new_page()
-            page.set_default_timeout(20000)
+            page.set_default_timeout(120000 if args.campaign_only or args.movement_only or args.guide_only else 20000)
             page.on("pageerror", lambda error: report["pageErrors"].append(str(error)))
             page.on("response", lambda response: report["httpErrors"].append(
                 {"path": urlparse(response.url).path, "status": response.status})
@@ -277,7 +818,11 @@ def main():
             page.on("requestfailed", lambda request: report["requestFailures"].append(
                 {"path": urlparse(request.url).path, "failure": request.failure})
                 if request.failure != "net::ERR_ABORTED" and not request.url.endswith("/favicon.ico") else None)
-            if args.file_only:
+            if args.campaign_only or args.movement_only or args.guide_only:
+                page.goto(base + DERIVED, wait_until="domcontentloaded")
+                page.wait_for_function("Boolean(globalThis.ROP_APP && globalThis.ROP_SPRITES)")
+                frame = page
+            elif args.file_only:
                 page.goto(derived.as_uri(), wait_until="domcontentloaded")
                 frame = page
                 frame.wait_for_function("Boolean(globalThis.ROP_APP && globalThis.ROP_SPRITES)")
@@ -288,6 +833,15 @@ def main():
                     check("Built host index exists", (root / "index.html").is_file())
                     page.goto(base + "/", wait_until="domcontentloaded")
                     page.locator("#title-start").click(timeout=60000)
+                    page.wait_for_function("() => !document.querySelector('#intro-v188') && ['title-dlc','title-river-of-pain'].some(id => { const el=document.getElementById(id); return el && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden'; })", timeout=60000)
+                    extensions = page.locator("#title-dlc")
+                    if extensions.is_visible():
+                        # Let the title's queued initial focus finish before
+                        # the real keyboard choice of the Extensions button.
+                        page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+                        extensions.focus()
+                        page.keyboard.press("Enter")
+                    report["hostDlcMenuObservation"] = page.evaluate("() => ({state:document.querySelector('#title-screen')?.dataset.state, focusedControl:document.activeElement?.id, expansionMenuHidden:document.querySelector('#title-dlc-menu')?.hidden})")
                     page.locator("#title-river-of-pain").wait_for(state="visible", timeout=60000)
                     page.locator("#title-river-of-pain").click()
                     page.wait_for_url(base + ROUTE)
@@ -321,10 +875,33 @@ def main():
                 else:
                     check("HTTP relative PNG resolves: " + asset["id"],
                         urlparse(asset["url"]).path == ROUTE + "visual-v1/" + asset["file"])
+            if args.campaign_only:
+                portrait_journey(frame, report, check, screenshot)
             frame.locator("#difficulty").select_option("story")
             frame.locator("#start").click()
+            if args.campaign_only:
+                campaign_journey(frame, report, check, output)
+                # The accelerated pilot can finish while the final backgrounds
+                # are in flight. Observe their real loads before closing the page.
+                frame.wait_for_function("""() => new Set(performance.getEntriesByType('resource')
+                  .filter(r => r.name.includes('/visual-v1/planes/') && r.decodedBodySize > 0)
+                  .map(r => r.name)).size === 47""")
+                check("Completed background requests for all 47 rooms", True)
+                check("No browser or network errors",
+                      not report["pageErrors"] and not report["httpErrors"] and not report["requestFailures"])
+                report["status"] = "passed"
+                return 0
             frame.get_by_role("button", name="PRENDRE LE CONTRÔLE", exact=True).click()
             frame.wait_for_function("ROP_APP.started && !ROP_APP.modal")
+            if args.movement_only or args.guide_only:
+                if args.guide_only:
+                    guide_journey(page, report, check, screenshot, output)
+                else:
+                    movement_journey(page, report, check, output)
+                check("No browser or network errors",
+                      not report["pageErrors"] and not report["httpErrors"] and not report["requestFailures"])
+                report["status"] = "passed"
+                return 0
             if any(a["id"] == "brackett-crouch-pulse-right" for a in assets):
                 frame.evaluate(OBSERVE_PLAYER_POSE)
                 frame.locator("#scene").focus()
@@ -377,28 +954,26 @@ def main():
             check("All declared PNGs decode after the actual reload",
                 all(a["status"] == "ready" for a in report["reloadedAssets"]))
             original_viewport = page.viewport_size
+            # Keep each sheet at most three rows tall. Resizing the live game
+            # to 7,005px for one sheet can exhaust a software compositor.
             fixture_id = "river-sprite-composition-fixture"
-            try:
-                composition = frame.evaluate(COMPOSITION)
-                check("Presentation fixture leaves live simulation unchanged", composition["liveStateUnchanged"])
-                check("Presentation fixture covers the complete declared manifest",
-                    [row["id"] for row in composition["results"]] == [a["id"] for a in assets])
-                check("Every admitted asset reaches its renderer", all(row["pngDraws"] == 1 for row in composition["results"]))
-                # The native game is paused. Extra vertical room also contains
-                # the wrapper header so its iframe cannot crop the fixture.
-                page.set_viewport_size({
-                    "width": max(original_viewport["width"], composition["width"] + 32),
-                    "height": max(original_viewport["height"], composition["height"] + 160),
-                })
-                frame.locator("#" + composition["canvasId"]).screenshot(
-                    path=str(output / "02-renderer-composition.png"))
-                report["composition"] = composition["results"]
-                report["captures"].append({"file": "02-renderer-composition.png", "kind": "labelled-canvas-presentation-fixture"})
-            finally:
+            sheet_size = 12
+            report["composition"] = []
+            unchanged = True
+            for offset in range(0, len(assets), sheet_size):
                 try:
-                    frame.evaluate("id => document.getElementById(id)?.remove()", fixture_id)
+                    composition = frame.evaluate(COMPOSITION, {"offset": offset, "limit": sheet_size})
+                    unchanged = unchanged and composition["liveStateUnchanged"]
+                    report["composition"].extend(composition["results"])
+                    filename = f"02-renderer-composition-{1 + offset // sheet_size:02}.png"
+                    frame.locator("#" + composition["canvasId"]).screenshot(path=str(output / filename))
+                    report["captures"].append({"file": filename, "kind": "labelled-canvas-presentation-fixture"})
                 finally:
-                    page.set_viewport_size(original_viewport)
+                    frame.evaluate("id => document.getElementById(id)?.remove()", fixture_id)
+            check("Presentation fixture leaves live simulation unchanged", unchanged)
+            check("Presentation fixture covers the complete declared manifest",
+                  [row["id"] for row in report["composition"]] == [a["id"] for a in assets])
+            check("Every admitted asset reaches its renderer", all(row["pngDraws"] == 1 for row in report["composition"]))
             declared_items = {identity for a in assets if a["category"] == "item" for identity in a["targetIds"]}
             if declared_items:
                 frame.get_by_role("button", name="REPRENDRE LE PARCOURS", exact=True).click()
@@ -844,6 +1419,108 @@ def main():
                 check('Real reload preserves earned beacon and exact native player state',observed(frame)==saved_beacon)
                 report['nativePass7Beacon']={'state':saved_beacon,'earlierObjectivesDeclared':['coordinates','tractor'],'earlierObjectivesEarnedThisRoute':False}
                 report['limitations'].append('Pass7 uses18 declared room/kind imports plus a physical tank approach and chapter3 beacon approach.24 renderer consumers are observed, with per-body screen bounds; this does not assert24 unobscured silhouettes. Four families have desktop/mobile native captures. Eight collidable variants and objective beacons remain native. D/W detour and E task are real; prior coordinates/tractor are declared, not earned here. Existing pressure-board journey is independently replayed above.')
+            if all(any(a['id']=='prop-'+kind for a in assets) for kind in ['antenna','pipe','cable']):
+                pass8_rooms=[('pad','antenna'),('ops','antenna'),('relay','antenna'),('aerial','antenna'),
+                    ('pump','pipe'),('service','pipe'),('processor6','pipe'),('approach','pipe'),('vent_med','pipe'),('drain','pipe'),
+                    ('pad','cable'),('power','cable'),('service','cable'),('plateau','cable'),('lift','cable'),
+                    ('vent_hab','cable'),('vent_med','cable'),('vent_survey','cable'),('nest','cable')]
+                decorative8=[];physical8=[];visible8=[]
+                for room_id,kind in pass8_rooms:
+                    import_prop_fixture(room_id,kind)
+                    frame.wait_for_function(r'''kind=>ROP_APP.simulation.room.props.filter(p=>p.kind===kind).every(p=>
+                      __ropPropObservation.calls[p.id]>0&&((p.collidable||p.footprint)
+                        ?__ropPropObservation.assets[p.id]===null:__ropPropObservation.assets[p.id]==='prop-'+kind))''',arg=kind)
+                    rows=frame.evaluate(r'''kind=>ROP_APP.simulation.room.props.filter(p=>p.kind===kind).map(p=>({
+                      room:ROP_APP.simulation.s.room,id:p.id,physical:!!(p.collidable||p.footprint),
+                      called:__ropPropObservation.calls[p.id]||0,asset:__ropPropObservation.assets[p.id]||null,
+                      bounds:__ropPropObservation.bounds[p.id]||null}))''',kind)
+                    check('Pass8 preserves actual '+kind+' presentation ownership in '+room_id,
+                        all(r['called']>0 and (r['asset'] is None if r['physical'] else r['asset']=='prop-'+kind) for r in rows))
+                    decorative8.extend(r for r in rows if not r['physical']);physical8.extend(r for r in rows if r['physical'])
+                    if (room_id,kind) in [('pad','antenna'),('pump','pipe'),('pad','cable')]:
+                        shown=[r for r in rows if not r['physical'] and r['bounds'] and r['bounds']['intersectsCanvas']]
+                        check('Pass8 '+kind+' has a real on-canvas body at desktop',bool(shown));visible8.extend(shown)
+                        screenshot('11-native-prop-'+kind+'.png')
+                        original_viewport=page.viewport_size
+                        page.set_viewport_size({'width':390,'height':844});frame.wait_for_timeout(160)
+                        check('Pass8 '+kind+' body intersects the real390px canvas',frame.evaluate("kind=>ROP_APP.simulation.room.props.some(p=>p.kind===kind&&__ropPropObservation.assets[p.id]==='prop-'+kind&&__ropPropObservation.bounds[p.id]?.intersectsCanvas)",kind))
+                        screenshot('11-mobile-prop-'+kind+'.png');page.set_viewport_size(original_viewport)
+                    page.keyboard.press('Escape');frame.evaluate('__ropStopPropObservation()')
+                report['nativePass8PropPlacements']=decorative8;report['protectedPass8PhysicalPlacements']=physical8
+                report['nativePass8OnCanvasSample']=visible8
+                check('All21 Pass8 decorative renderer consumers are observed',len(decorative8)==21 and len({r['id'] for r in decorative8})==21)
+                check('The physical processor pipe retains its original native body',len(physical8)==1 and physical8[0]['id']=='processor6-cover2' and physical8[0]['asset'] is None)
+                import_prop_fixture('processor6','pipe',True)
+                obstacle=frame.evaluate("()=>ROP_APP.simulation.room.props.find(p=>p.kind==='pipe'&&p.collidable)")
+                initial_x=frame.evaluate('ROP_APP.simulation.s.player.x')
+                page.keyboard.down('KeyD');page.wait_for_timeout(700);page.keyboard.up('KeyD')
+                blocked_x=frame.evaluate('ROP_APP.simulation.s.player.x')
+                check('Physical pipe blocks real D input at its unchanged footprint',initial_x<blocked_x<obstacle['x']-obstacle['footprint']['w']/2)
+                page.keyboard.down('KeyW');page.wait_for_timeout(700);page.keyboard.up('KeyW')
+                page.keyboard.down('KeyD');page.wait_for_timeout(1900);page.keyboard.up('KeyD')
+                detour=frame.evaluate('({x:ROP_APP.simulation.s.player.x,z:ROP_APP.simulation.s.player.z})')
+                check('Real depth input passes around the protected physical pipe',detour['x']>obstacle['x']+obstacle['footprint']['w']/2)
+                report['propFixtures'][-1]['movement']={'startX':initial_x,'blockedX':blocked_x,'afterDetour':detour,'nativeObstacle':obstacle['id']}
+                screenshot('11-native-pipe-detour.png');page.keyboard.press('Escape');frame.evaluate('__ropStopPropObservation()')
+                report['limitations'].append('Pass8 uses19 declared room/kind imports plus one physical pipe approach through the native save UI.21 decorative renderer consumers and one protected physical pipe are recorded, not21 fully unobscured silhouettes or a continuous campaign. Three families have desktop/mobile captures. Real D/W inputs test collision and detour; all earlier pressure, supply, beacon and save journeys are replayed independently above.')
+            # The fixture import uses the native schema, save UI and draw path.
+            # Group targets by room so overlapping decorations share one observation.
+            def check_room_decorations(batch, prefix, counts, targets):
+                kinds = list(counts)
+                if not all(any(a['id'] == 'prop-' + kind for a in assets) for kind in kinds):
+                    return
+                rooms_by_kind = frame.evaluate("""kinds => ROP_DATA.rooms.map(room => ({
+                    room:room.id, props:room.props.filter(p=>kinds.includes(p.kind)).map(p=>({kind:p.kind,id:p.id}))
+                })).filter(r=>r.props.length)""", kinds)
+                drawn, samples = [], []
+                for fixture in rooms_by_kind:
+                    room_id = fixture['room']
+                    kind = targets.get(room_id, fixture['props'][0]['kind'])
+                    import_prop_fixture(room_id, kind)
+                    frame.wait_for_function("""props=>props.every(p=>
+                        __ropPropObservation.calls[p.id]>0 && __ropPropObservation.assets[p.id]==='prop-'+p.kind)""",
+                        arg=fixture['props'])
+                    rows = frame.evaluate("""kinds=>ROP_APP.simulation.room.props.filter(p=>kinds.includes(p.kind)).map(p=>({
+                        room:ROP_APP.simulation.s.room,id:p.id,kind:p.kind,physical:!!(p.collidable||p.footprint),
+                        asset:__ropPropObservation.assets[p.id],bounds:__ropPropObservation.bounds[p.id]}))""", kinds)
+                    check(batch + ' decorative PNGs on the native scene in ' + room_id,
+                          len(rows)==len(fixture['props']) and all(not row['physical'] and row['asset']=='prop-'+row['kind'] for row in rows))
+                    drawn.extend(rows)
+                    if room_id in targets:
+                        shown = [r for r in rows if r['kind']==kind and r['bounds']['intersectsCanvas']]
+                        check(batch + ' ' + kind + ' intersects the desktop canvas', bool(shown))
+                        samples.extend(shown)
+                        screenshot(prefix + '-native-prop-' + kind + '.png')
+                        original_viewport = page.viewport_size
+                        page.set_viewport_size({'width':390,'height':844})
+                        frame.wait_for_function("""kind => ROP_APP.simulation.room.props.some(p=>p.kind===kind &&
+                            __ropPropObservation.assets[p.id]==='prop-'+kind && __ropPropObservation.bounds[p.id]?.intersectsCanvas)
+                            && window.innerWidth <= 390""", arg=kind)
+                        check(batch + ' ' + kind + ' intersects the mobile canvas', frame.evaluate('window.innerWidth <= 390'))
+                        screenshot(prefix + '-mobile-prop-' + kind + '.png')
+                        page.set_viewport_size(original_viewport)
+                    page.keyboard.press('Escape')
+                    frame.evaluate('__ropStopPropObservation()')
+                report['native' + batch + 'PropPlacements'] = drawn
+                report['native' + batch + 'OnCanvasSample'] = samples
+                expected = sum(counts.values())
+                check(f'{batch} observes all {expected} distinct native room decorations',
+                      len(drawn) == len({r['id'] for r in drawn}) == expected and
+                      all(sum(r['kind'] == k for r in drawn) == count for k, count in counts.items()) and
+                      {r['kind'] for r in samples} == set(kinds))
+                report['limitations'].append(
+                    f'{batch} uses {len(rooms_by_kind)} declared room imports. All {expected} renderer calls are observed. '
+                    f'Desktop and mobile captures sample each of the {len(kinds)} families. '
+                    'No continuous campaign or unobstructed view of all bodies is claimed.')
+
+            check_room_decorations('Pass9', '12',
+                {'gauge': 6, 'mug': 6, 'vent-cover': 13, 'cable-tray': 14},
+                {'power': 'gauge', 'mess': 'mug', 'airlock': 'vent-cover', 'records': 'cable-tray'})
+            check_room_decorations('Pass10', '13',
+                {'barrier': 5, 'bolt-panel': 5, 'pipe-elbow': 9, 'duct-junction': 4,
+                 'kitchen-hood': 2, 'chain-hoist': 4, 'window': 3, 'shower': 1},
+                {'pad': 'barrier', 'refuge': 'bolt-panel', 'power': 'pipe-elbow', 'vent_hab': 'duct-junction',
+                 'mess': 'kitchen-hood', 'garage': 'chain-hoist', 'hab': 'window', 'airlock': 'shower'})
             if not args.file_only:
                 frame.locator("#scene").focus()
                 page.keyboard.press("F6")

@@ -2,6 +2,7 @@
  * synthetic doubles; none of these assertions is a native gameplay receipt. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync,mkdtempSync,rmSync,mkdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
@@ -11,6 +12,8 @@ const root=resolve(new URL('..',import.meta.url).pathname);
 const workflow=readFileSync(join(root,'.github/workflows/non-forge-regression-v163.yml'),'utf8');
 const branch=workflow.match(/^            weapons-title\)[\s\S]*?^              ;;/m)?.[0];
 assert.ok(branch,'Missing actual weapons-title workflow branch');
+const titleBranch=workflow.match(/^            title-compositions\)[\s\S]*?^              ;;/m)?.[0];
+assert.ok(titleBranch, 'Missing actual title-compositions workflow branch');
 const groups=[...branch.matchAll(/qa-reload-branches-v163\.py[^\n]*?--feeds ([a-z -]+?) --output/g)].map(x=>x[1].trim().split(/\s+/));
 const source='a'.repeat(40),identity={sourceCommit:source,buildId:'143.0.0+aaaaaaaaaaaa',buildInfoSha256:'b'.repeat(64)};
 const feeds=['box','drum','tank','tube','single','cell','cylinder','belt'];
@@ -97,8 +100,6 @@ if(script==='scripts/qa-reload-branches-v163.py'){
 }else if(script==='scripts/verify-reload-ci-coverage-pass5.py'){
  if(!['reloads-a','reloads-b'].every(x=>existsSync(join(process.env.RUNNER_TEMP,x+'.done'))))throw Error('Coverage ran before both shards finished');
  const r=spawnSync('python3',['-B',script,...args],{encoding:'utf8'});process.stdout.write(r.stdout);process.stderr.write(r.stderr);process.exit(r.status??1);
-}else if(script==='scripts/qa-title-compositions-v163.py'){
- if(!['reloads-a','reloads-b'].every(x=>existsSync(join(process.env.RUNNER_TEMP,x+'.done'))))throw Error('Title ran before native shard waits');
 }else throw Error('Unexpected browser command: '+script);
 `);
     mkdirSync(join(temp,'atf-gameplay-v163'));
@@ -111,10 +112,40 @@ if(script==='scripts/qa-reload-branches-v163.py'){
     if(!fail){assert.equal(summary.matrixCells,64);assert.equal(summary.nativeSingleEmptyProbes,2);assert.deepEqual(summary.nativeResumes,['box','tank']);}
     const calls=readFileSync(events,'utf8').trim().split('\n').map(JSON.parse);
     assert.equal(calls.filter(x=>x.script==='scripts/qa-reload-branches-v163.py').length,2);
-    assert.equal(calls.at(-1).script,'scripts/qa-title-compositions-v163.py');
+    assert.equal(calls.at(-1).script,'scripts/verify-reload-ci-coverage-pass5.py');
+    assert.equal(calls.length,3);
   }finally{rmSync(temp,{recursive:true,force:true});}
 });
 
+
+test('the separate title job preserves all presets and modes and propagates browser failures',()=>{
+  assert.match(workflow,/^        include:\n          - workstream: title-compositions$/m);
+  assert.equal(workflow.match(/^              python scripts\/qa-title-compositions-v163\.py /gm)?.length,1);
+  assert.match(workflow,/name: gameplay-v163-\$\{\{ matrix.workstream \}\}/);
+  const temp=mkdtempSync(join(tmpdir(),'atf-title-ci-'));
+  try{
+    mkdirSync(join(temp,'atf-gameplay-v163'));
+    const script=`set -e -o pipefail
+python(){ printf '%s\\n' "$@" > "$RUNNER_TEMP/args"; return "$EXIT"; }
+annotate_failure(){ printf '%s\\n' "$@" > "$RUNNER_TEMP/failure"; }
+status=0
+case "$WORKSTREAM" in
+${titleBranch}
+esac
+exit "$status"
+`;
+    for(const code of [0,11]){
+      const base='http://127.0.0.1:4173',output=join(temp,'atf-gameplay-v163/title');
+      const run=spawnSync('bash',['-c',script],{cwd:root,env:{...process.env,WORKSTREAM:'title-compositions',
+        ATF_BASE_URL:base,RUNNER_TEMP:temp,EXIT:String(code)},encoding:'utf8',timeout:12000});
+      assert.equal(run.status,code?1:0,run.stderr);
+      assert.deepEqual(readFileSync(join(temp,'args'),'utf8').trim().split('\n'),
+        ['scripts/qa-title-compositions-v163.py','--base',base,'--stage','after','--output',output]);
+      if(code)assert.deepEqual(readFileSync(join(temp,'failure'),'utf8').trim().split('\n'),
+        ['scripts/qa-title-compositions-v163.py',join(output,'report.json')]);
+    }
+  }finally{rmSync(temp,{recursive:true,force:true});}
+});
 
 // Release orchestration doubles below execute the real shell with actual child
 // process groups. They replace only npm/browser drivers and HTTP requests;
@@ -162,9 +193,9 @@ else if(kind==='python'&&args[0]==='-m'){
   const prefix=`export PATH="${join(temp,'bin')}:$PATH"\n`;
   return{script:prefix+fullRun,events,options:{cwd:temp,env:{...process.env,RUNNER_TEMP:temp,QA_STUB:stub,QA_FAIL:fail,QA_HOLD:hold,PYTHONDONTWRITEBYTECODE:'1'},encoding:'utf8'}};
 }
-test('release parallel supervisor preserves every native command, permissions and45-minute budget',()=>{
+test('release parallel supervisor preserves every native command, permissions and the reviewed 90-minute job budget',()=>{
   assert.equal(nativeScripts.length,27);assert.equal(new Set(nativeScripts).size,27);
-  assert.match(fullWorkflow,/^    timeout-minutes: 45$/m);assert.match(fullWorkflow,/^  contents: read$/m);
+  assert.match(fullWorkflow,/^    timeout-minutes: 90$/m);assert.match(fullWorkflow,/^  contents: read$/m);
   assert.equal((fullRun.match(/npm run test:all/g)||[]).length,1);
   assert.ok(fullWorkflow.indexOf('Guard and build the complete distribution')<fullWorkflow.indexOf('Complete Node suite and native journeys in parallel'));
   assert.match(fullWorkflow,/if: always\(\)[\s\S]*name: full-release-evidence/);
@@ -199,13 +230,43 @@ test('release parallel cancellation stops both groups and their real server chil
     assert.equal(JSON.parse(readFileSync(join(temp,'atf-release-qa/orchestration.json'))).status,'cancelled');
   }finally{rmSync(temp,{recursive:true,force:true});}
 });
-test('CI fixture adapter recovers both exact published workflows and rejects old or corrupted current bytes',async()=>{
-  const {publishedCiWorkflowPass5,CI_WORKFLOW_FIXTURES_PASS5}=await import('./ci-workflow-fixtures-pass5.mjs');
+test('CI fixture adapter accepts only the exact R8 and title split successors before both unchanged published workflow recoveries',async()=>{
+  const {publishedCiWorkflowPass5,ciWorkflowBeforeTitleSplitPass25,CI_WORKFLOW_FIXTURES_PASS5,CI_WORKFLOW_SUCCESSORS_R8_20261210,ciWorkflowBeforeR8_20261210}=await import('./ci-workflow-fixtures-pass5.mjs');
+  const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
+  assert.equal(digest(JSON.stringify(CI_WORKFLOW_FIXTURES_PASS5)),'4bb56fceb7ade186de6459a7e257d1496693eae57dfb1ff897b07823ac976e93','Both historical rows and their exact inverse recipes must remain unchanged.');
+  assert.deepEqual(Object.keys(CI_WORKFLOW_SUCCESSORS_R8_20261210),['.github/workflows/full-release-v143.yml']);
+  assert.ok(Object.isFrozen(CI_WORKFLOW_SUCCESSORS_R8_20261210));
   for(const path of Object.keys(CI_WORKFLOW_FIXTURES_PASS5)){
     const bytes=readFileSync(join(root,path)),old=publishedCiWorkflowPass5(path,bytes);
     const git=execFileSync('git',['show','ad140b3aad99bdf37313a1e7b2d94d4b2c504cb6:'+path],{cwd:root});
     assert.deepEqual(old,git);
-    for(const bad of [old,bytes.subarray(0,-1),Buffer.concat([bytes,Buffer.from(' ')])])assert.throws(()=>publishedCiWorkflowPass5(path,bad),/Unreviewed current CI workflow fixture/);
+    const altered=Buffer.from(bytes);altered[0]^=1;
+    for(const bad of [old,altered,bytes.subarray(0,-1),Buffer.concat([bytes,Buffer.from(' ')])])assert.throws(()=>publishedCiWorkflowPass5(path,bad),/Unreviewed current CI workflow fixture/);
+    const row=CI_WORKFLOW_SUCCESSORS_R8_20261210[path];
+    if(row){
+      assert.ok(Object.isFrozen(row)&&Object.isFrozen(row.edits)&&row.edits.every(edit=>typeof edit==='string'||Object.isFrozen(edit)));
+      assert.equal(digest(bytes),row.currentSha256);
+      const ca7=execFileSync('git',['show','ca7d632b128e1d18552da57e0cc8f00f54f1e3bb:'+path],{cwd:root});
+      assert.equal(digest(ca7),row.previousSha256);
+      assert.equal(row.previousSha256,CI_WORKFLOW_FIXTURES_PASS5[path].currentSha256);
+      assert.deepEqual(ciWorkflowBeforeR8_20261210(path,bytes),ca7);
+      for(const bad of [ca7,old,altered,bytes.subarray(0,-1),Buffer.concat([bytes,Buffer.from(' ')])]){
+        assert.throws(()=>publishedCiWorkflowPass5(path,bad),/Unreviewed current CI workflow fixture/);
+        assert.throws(()=>ciWorkflowBeforeR8_20261210(path,bad),/Unreviewed current CI workflow fixture/);
+      }
+      assert.throws(()=>publishedCiWorkflowPass5(path,bytes.toString('utf8')),/Workflow fixture must receive real bytes/);
+    }else{
+      assert.equal(ciWorkflowBeforeR8_20261210(path,bytes),bytes,'The other workflow keeps its exact existing adapter.');
+      const preSplit=ciWorkflowBeforeTitleSplitPass25(path,bytes);
+      assert.equal(digest(preSplit),CI_WORKFLOW_FIXTURES_PASS5[path].currentSha256);
+      assert.deepEqual(preSplit,execFileSync('git',['show','6bf49e217a431994c44e5ae1771ba79a31555b0c:'+path],{cwd:root}));
+      for(const bad of [preSplit,Buffer.from(bytes.toString().replace('title-compositions)','renamed)')),
+        Buffer.from(bytes.toString().replace('timeout-minutes: 55','timeout-minutes: 56'))]){
+        assert.throws(()=>publishedCiWorkflowPass5(path,bad),/Unreviewed current CI workflow fixture/);
+        assert.throws(()=>ciWorkflowBeforeTitleSplitPass25(path,bad),/Unreviewed current CI workflow fixture/);
+      }
+    }
   }
-  const bytes=Buffer.from('unrelated');assert.equal(publishedCiWorkflowPass5('unlisted',bytes),bytes);
+  const bytes=Buffer.from('unrelated');assert.equal(publishedCiWorkflowPass5('unlisted',bytes),bytes);assert.equal(ciWorkflowBeforeR8_20261210('unlisted',bytes),bytes);
+  assert.equal(publishedCiWorkflowPass5('unlisted','untouched'),'untouched');
 });

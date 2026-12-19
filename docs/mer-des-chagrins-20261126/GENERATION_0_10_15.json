@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "version": "0.10.15",
+  "date": "2026-12-14",
+  "parentCommit": "4a171aa42d14544370e9baa804eaf24bf2f4c680",
+  "newOriginalPngs": 8,
+  "successfulImageCalls": 8,
+  "supersededCandidates": [],
+  "refusedNewAssetIds": [],
+  "generator": "image_gen",
+  "transparentBackground": true,
+  "pixelEditing": false,
+  "canonicalOneToOneCertified": false,
+  "projectSources": [
+    {
+      "path": "dlc/sea-of-sorrows/data/campaign.json",
+      "sha256": "9e6a975031967dc2a18709f24e6cc23523c2418c827c8af6ac09a63e6a0bddf0"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/src/core.js",
+      "sha256": "987dfd21417803619c2dfbe655f9daba090684d88a27ae3f406cf7988fb7001d"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/drill.png",
+      "sha256": "ed5eba789c2bcb6e1463003d7b2bf6fd9d6150a11ca614d7932d87b0184be180"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/reel.png",
+      "sha256": "42592fb514713a3e5ea546dc075608a533568d25c97f7989d498aeb8540296a9"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/hoist-drive.png",
+      "sha256": "72982665cb381ea79275125dacbbd85318567d87bb237d716f241495c0e7e3ef"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/winch.png",
+      "sha256": "538fff5639861792f1c2300c9eea34042fbd5c4d5b44f697636e46c2e12111de"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/generator.png",
+      "sha256": "e316c38a8423765e30e4873cb254d73215f628f33ec525677aad9cbfa48552d8"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/pump.png",
+      "sha256": "5ddbb80487b0e9d147cf8f0a62a2557e69aafbc3cf9882145e4552fc26ed2f2b"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/valve.png",
+      "sha256": "6f0bcc2de433cbc4d1f66ba6a3ed1832842e0ae08b2b5cd6f1c36e7a11681c90"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/survey.png",
+      "sha256": "e9427cdb48e7342332010b6b6f0c25b92932b7c312b75d0b0c47a5ac3a45f101"
+    }
+  ],
+  "assets": [
+    {
+      "id": "decor/drill-rotor",
+      "label": "Volant du carottier",
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/drill-rotor.png",
+      "sha256": "5ef8506ffc9933c6d19a1bb9bd6d1659c8759833d62c4e56ff980356bff93d5f",
+      "sizeBytes": 2318690,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native work progression and fixed scenery.",
+      "adaptation": "Artwork created for this game. Not a canonical model.",
+      "roomIds": [
+        "s02"
+      ],
+      "prompt": "Use this single supplied game asset as a reference for materials, proportions and art style. Depict ONLY the five-spoked small geared control handwheel on the lower right of the drilling derrick. The raised metal spokes lie over a dark olive backing disk. One spoke painted golden ochre. It must be ONE perfectly round opaque circular metal plate with a tiny centered spindle, viewed exactly straight-on like an orthographic projection along the axle. The rotational pivot is at image center. No perspective, ellipse or tilt. Solid dark inset surfaces, not transparent holes within the circle. The circular part fills 92% of a square 1:1 canvas. Do not show the original machine, housing, axle support or any other surrounding objects. The circular part must be free of brackets and handles extending beyond its rim. Match the existing industrial hand-painted realistic game art, tarnished steel, subtly worn paint, soft even ambient lighting. A centered cutout with transparent margins, transparent background RGBA PNG. No text, characters, shadow on the ground, background scene, border or labels.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/drill.png"
+    },
+    {
+      "id": "decor/reel-rotor",
+      "label": "Moyeu du dévidoir",
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/reel-rotor.png",
+      "sha256": "3e8394c67d0c938d738c46a5de40074dacef22ed60c6fc39c5ece5bb82730915",
+      "sizeBytes": 2366161,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native work progression and fixed scenery.",
+      "adaptation": "Artwork created for this game. Not a canonical model.",
+      "roomIds": [
+        "s02"
+      ],
+      "prompt": "Use this single supplied game asset as a reference for materials, proportions and art style. Depict ONLY the movable round winding cap on the central spindle of the cable spool. The cap has a bronze star-like five arm reinforcement on its solid olive face plate, visible golden yellow alignment triangle pointing to twelve o’clock. It must be ONE perfectly round opaque circular metal plate with a tiny centered spindle, viewed exactly straight-on like an orthographic projection along the axle. The rotational pivot is at image center. No perspective, ellipse or tilt. Solid dark inset surfaces, not transparent holes within the circle. The circular part fills 92% of a square 1:1 canvas. Do not show the original machine, housing, axle support or any other surrounding objects. The circular part must be free of brackets and handles extending beyond its rim. Match the existing industrial hand-painted realistic game art, tarnished steel, subtly worn paint, soft even ambient lighting. A centered cutout with transparent margins, transparent background RGBA PNG. No text, characters, shadow on the ground, background scene, border or labels.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/reel.png"
+    },
+    {
+      "id": "decor/hoist-drive-rotor",
+      "label": "Transmission de la cage",
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/hoist-drive-rotor.png",
+      "sha256": "1dde4d34d073a0c81c08f957ebb3882f7163c655538cd6c6bc72e9f6999602cd",
+      "sizeBytes": 2504540,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native work progression and fixed scenery.",
+      "adaptation": "Artwork created for this game. Not a canonical model.",
+      "roomIds": [
+        "s14"
+      ],
+      "prompt": "Use this single supplied game asset as a reference for materials, proportions and art style. Depict ONLY the steel transmission flywheel of the hoist motor, seven broad raised olive spokes above a dark solid backing disk, a single stripe of cream paint across one of its spokes. It must be ONE perfectly round opaque circular metal plate with a tiny centered spindle, viewed exactly straight-on like an orthographic projection along the axle. The rotational pivot is at image center. No perspective, ellipse or tilt. Solid dark inset surfaces, not transparent holes within the circle. The circular part fills 92% of a square 1:1 canvas. Do not show the original machine, housing, axle support or any other surrounding objects. The circular part must be free of brackets and handles extending beyond its rim. Match the existing industrial hand-painted realistic game art, tarnished steel, subtly worn paint, soft even ambient lighting. A centered cutout with transparent margins, transparent background RGBA PNG. No text, characters, shadow on the ground, background scene, border or labels.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/hoist-drive.png"
+    },
+    {
+      "id": "decor/winch-rotor",
+      "label": "Flasque du treuil",
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/winch-rotor.png",
+      "sha256": "e3933196f251a3c60c4940bfe9375557c3db5155cce416a1a8e529dde521152b",
+      "sizeBytes": 2562755,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native work progression and fixed scenery.",
+      "adaptation": "Artwork created for this game. Not a canonical model.",
+      "roomIds": [
+        "s14",
+        "s35"
+      ],
+      "prompt": "Use this single supplied game asset as a reference for materials, proportions and art style. Depict ONLY the compact axle flange on the RIGHT END of the large winch cable drum. Six raised radial ribs, three bolts and a bright orange alignment notch on an olive steel solid disk. It must be ONE perfectly round opaque circular metal plate with a tiny centered spindle, viewed exactly straight-on like an orthographic projection along the axle. The rotational pivot is at image center. No perspective, ellipse or tilt. Solid dark inset surfaces, not transparent holes within the circle. The circular part fills 92% of a square 1:1 canvas. Do not show the original machine, housing, axle support or any other surrounding objects. The circular part must be free of brackets and handles extending beyond its rim. Match the existing industrial hand-painted realistic game art, tarnished steel, subtly worn paint, soft even ambient lighting. A centered cutout with transparent margins, transparent background RGBA PNG. No text, characters, shadow on the ground, background scene, border or labels.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/winch.png"
+    },
+    {
+      "id": "decor/generator-rotor",
+      "label": "Volant de la génératrice",
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/generator-rotor.png",
+      "sha256": "7bbc8c7e659178e58d5ada1591cf1c585088842bd0a76ccc8f96be41fda4fca4",
+      "sizeBytes": 2580747,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native work progression and fixed scenery.",
+      "adaptation": "Artwork created for this game. Not a canonical model.",
+      "roomIds": [
+        "s18",
+        "s42"
+      ],
+      "prompt": "Use this single supplied game asset as a reference for materials, proportions and art style. Depict ONLY the six-spoke steel flywheel in the opening of this power generator. Include a dark recessed backing disk behind the spokes. A worn white stripe marks ONE single spoke. No guard bars over it. It must be ONE perfectly round opaque circular metal plate with a tiny centered spindle, viewed exactly straight-on like an orthographic projection along the axle. The rotational pivot is at image center. No perspective, ellipse or tilt. Solid dark inset surfaces, not transparent holes within the circle. The circular part fills 92% of a square 1:1 canvas. Do not show the original machine, housing, axle support or any other surrounding objects. The circular part must be free of brackets and handles extending beyond its rim. Match the existing industrial hand-painted realistic game art, tarnished steel, subtly worn paint, soft even ambient lighting. A centered cutout with transparent margins, transparent background RGBA PNG. No text, characters, shadow on the ground, background scene, border or labels.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/generator.png"
+    },
+    {
+      "id": "decor/pump-rotor",
+      "label": "Roue de la pompe",
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/pump-rotor.png",
+      "sha256": "2311b49c5146ea4ddb177892b9a11df01d04a6f61b900ae9f516645115912886",
+      "sizeBytes": 2368526,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native work progression and fixed scenery.",
+      "adaptation": "Artwork created for this game. Not a canonical model.",
+      "roomIds": [
+        "s18",
+        "s42"
+      ],
+      "prompt": "Use this single supplied game asset as a reference for materials, proportions and art style. Depict ONLY the five-spoke belt pulley of this pump. The pulley is made of dull oxidized steel, with dark solid backing disk, four small axle bolts and a golden amber crescent marking painted on the rim. It must be ONE perfectly round opaque circular metal plate with a tiny centered spindle, viewed exactly straight-on like an orthographic projection along the axle. The rotational pivot is at image center. No perspective, ellipse or tilt. Solid dark inset surfaces, not transparent holes within the circle. The circular part fills 92% of a square 1:1 canvas. Do not show the original machine, housing, axle support or any other surrounding objects. The circular part must be free of brackets and handles extending beyond its rim. Match the existing industrial hand-painted realistic game art, tarnished steel, subtly worn paint, soft even ambient lighting. A centered cutout with transparent margins, transparent background RGBA PNG. No text, characters, shadow on the ground, background scene, border or labels.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/pump.png"
+    },
+    {
+      "id": "decor/valve-rotor",
+      "label": "Volant de purge",
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/valve-rotor.png",
+      "sha256": "75fdd1eb0a878dcd3d815c1760f4f0d036c9e03e686cdac1180305b83a4331c1",
+      "sizeBytes": 2352406,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Native work progression and fixed scenery.",
+      "adaptation": "Artwork created for this game. Not a canonical model.",
+      "roomIds": [
+        "s44"
+      ],
+      "prompt": "Use this single supplied game asset as a reference for materials, proportions and art style. Depict ONLY the four-spoked red valve wheel with a steel central nut, over a dark olive recessed backing plate. Add one cream radial paint stripe on the upper spoke. It must be ONE perfectly round opaque circular metal plate with a tiny centered spindle, viewed exactly straight-on like an orthographic projection along the axle. The rotational pivot is at image center. No perspective, ellipse or tilt. Solid dark inset surfaces, not transparent holes within the circle. The circular part fills 92% of a square 1:1 canvas. Do not show the original machine, housing, axle support or any other surrounding objects. The circular part must be free of brackets and handles extending beyond its rim. Match the existing industrial hand-painted realistic game art, tarnished steel, subtly worn paint, soft even ambient lighting. A centered cutout with transparent margins, transparent background RGBA PNG. No text, characters, shadow on the ground, background scene, border or labels.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/valve.png"
+    },
+    {
+      "id": "decor/survey-flag",
+      "label": "Fanion jaune · variante audio",
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/survey-flag.png",
+      "sha256": "33897f23b84ffc78d479a79481172e4eb8a38496fca95a261b56594648d9318a",
+      "sizeBytes": 1240026,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "AUDIO-SAMPLE in bible, optional yellow marker. No placement in novel campaign.",
+      "adaptation": "Artwork created for this game. Not a canonical model.",
+      "roomIds": [
+        "s01",
+        "s02"
+      ],
+      "prompt": "Use this single supplied game asset as a reference for materials, proportions and art style. Depict ONLY a small bright yellow triangular canvas survey pennant on a thin vertical galvanized steel stake. Worn industrial material and realistic folds, amber stitching, and a dark reinforced pointed foot. One complete standalone pole with yellow cloth streaming to the right, a windblown cloth almost half the length of the pole. No machinery, people or environment. Centered cutout, transparent background. Match the existing industrial hand-painted realistic game style. No text or letters.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/survey.png"
+    }
+  ]
+}

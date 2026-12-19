@@ -1,0 +1,143 @@
+{
+  "schema": "alien-earth-english-v12-pass11",
+  "date": "2026-12-12",
+  "status": "En jeu, relecture linguistique ouverte",
+  "languages": [
+    "fr",
+    "en"
+  ],
+  "defaultLanguage": "fr",
+  "hostPreference": "atf-language-v185",
+  "override": "?lang=en ou ?lang=fr sur cet écran. La préférence du jeu hôte reste inchangée.",
+  "saveMigration": false,
+  "report": "Seuls les intitulés affichés et la notice du rapport de terrain exporté changent. Le profil de progression et les codes restent communs.",
+  "scope": {
+    "catalogue": 2442,
+    "differentText": 2333,
+    "chapters": 8,
+    "rooms": 70,
+    "roomObjectives": 70,
+    "roomDialogues": 70,
+    "uniqueDialogues": 63,
+    "archives": 70,
+    "investigations": 8,
+    "referenceProfiles": 25,
+    "creatures": 8,
+    "codexRules": 331,
+    "controls": "Menus, aides, légendes, attributs accessibles et textes du canevas",
+    "workbook": "420 couples français-anglais, six champs par salle"
+  },
+  "counts": "Clés distinctes après regroupement des doublons, incluant menus communs, termes identiques et fragments de libellés. Les variantes tronquées et en capitales sont calculées au chargement.",
+  "files": [
+    {
+      "path": "modules/alien-earth/v12/src/alien-earth-english-v12.js",
+      "sha256": "ceda4e65cff77e4fe1466e60ad51f0ad683bae01f048e8b21227c43917345408"
+    },
+    {
+      "path": "modules/alien-earth/v12/src/alien-earth-ui.js",
+      "sha256": "46b0df41cc18f9c4fa63afc307ddadae4892e76a65ec26f8564638bbe6ee4bf1"
+    },
+    {
+      "path": "modules/alien-earth/v12/src/alien-earth-data.js",
+      "sha256": "c2cfcdea2ed4ca311627bbc43fd072c24a4a3f37692ca98b802cddf36543f432"
+    },
+    {
+      "path": "modules/alien-earth/v12/src/dlc-voice-v188.js",
+      "sha256": "7aec2ce52c20b3ff54915e4d9706d9eba7c3f0517c1c2ac5ad7a39852419c76a"
+    },
+    {
+      "path": "modules/alien-earth/v12/src/dlc-voice-texts-v188.js",
+      "sha256": "d1f8e3a13bc047f6562e61eff73d262ac0b447cad85f5eb5c7cb284745771675"
+    },
+    {
+      "path": "modules/alien-earth/v12/tests/english-v12.test.mjs",
+      "sha256": "72de9be2b79b7c7f3c6c02698be480d5a820c38abd4ec7a5ce369ca9a55aea41"
+    },
+    {
+      "path": "scripts/qa-earth-english-pass11-20261212.py",
+      "sha256": "afe1b7493b0f52d4f70e464347d18800af13d26f1d982d38bdebe1581db95563"
+    }
+  ],
+  "checks": {
+    "node": 5,
+    "chromium": {
+      "normalProfile": "fr → en → fr",
+      "selections": "en",
+      "labels": 23,
+      "localizedReport": true,
+      "roomFixtures": 70,
+      "errors": [],
+      "method": "Création et reprise ordinaires. Chargement direct des salles et placement à la première conversation par le mode de test intégré."
+    },
+    "additionalSampling": {
+      "sections": {
+        "title": 1,
+        "options": 1,
+        "showChapters": 1,
+        "showPause": 9,
+        "fidelity": 4,
+        "codex-equipment": 21,
+        "codex-organisms": 8,
+        "codex-people": 3,
+        "codex-places": 70,
+        "codex-rules": 30,
+        "codex-sources": 1,
+        "room": 70,
+        "task": 70,
+        "archive-prompt": 70,
+        "dialog": 70,
+        "puzzle": 48,
+        "portal": 212,
+        "archive": 70,
+        "service-powercab": 8,
+        "containment": 16,
+        "service-cameraConsole": 8,
+        "service-workbench": 8,
+        "emptyArchives": 8,
+        "emptyInvestigations": 8,
+        "briefing": 8,
+        "showJournal": 8,
+        "showBag": 8,
+        "showMap": 8,
+        "showSensors": 8,
+        "showContainmentRegister": 8,
+        "showFieldReport": 8,
+        "showSecurity": 8,
+        "showInvestigations": 8,
+        "objectives-all": 8,
+        "objectives-main": 8,
+        "objectives-optional": 8,
+        "objectives-archives": 8,
+        "investigation": 8,
+        "chapter-end": 8,
+        "showArchiveIndex": 1,
+        "dead": 1,
+        "finished": 1
+      },
+      "displayCount": 938,
+      "distinctStrings": 3680,
+      "candidates": 0,
+      "errors": [],
+      "method": "Playwright · Chromium 154 · isolated context. Opt-in QA room loader, local exposure of game UI render functions in the browser response, normal DOM observer and Canvas paint interception after localization. Inventory, dialogue, journal, empty collections and reread states seeded by the harness. No storage exported.",
+      "ignored": "Language self-label Français, proper names and English/French cognates read in English context.",
+      "scope": "The check covers panels, labels and game text rendered during these scenarios. It does not certify every possible game state, English idiom or visual fit.",
+      "checkedAfterCorrection": [
+        "Prepare Work",
+        "Prepare Observation",
+        "Prepare Stealth",
+        "Prepare Crawlers",
+        "Prepare Fliers",
+        "INTERVIEW ROOM (TALKING ROOM)",
+        "SECURE LAB · EGG CHAMBER"
+      ]
+    }
+  },
+  "review": "Les tests couvrent les écrans et les contraintes de sauvegarde. Restent à relire le naturel des échanges, les termes en contexte et la largeur des libellés. Certaines descriptions de matériel sont condensées. Le contrôle par chargement de salle ne remplace pas un parcours continu.",
+  "translation": {
+    "work": "Traductions rédigées et reprises pour le jeu. Consultation locale de brouillons automatiques et harmonisation des entrées en contexte. Aucun modèle embarqué.",
+    "tool": "Argos Translate fr_en 1.9",
+    "reference": "Jörg Tiedemann and Santhosh Thottingal, OPUS-MT — Building open translation services for the World, EAMT 2020.",
+    "source": "https://argos-net.com/v1/translate-fr_en-1_9.argosmodel",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+}

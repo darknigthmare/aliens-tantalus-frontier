@@ -86,6 +86,11 @@ function fixtureAssets() {
   Object.assign(assets.equipment.lamp, { worldHeight: 9, mountAnchor: [80, 280], emitterAnchor: [200, 160] });
   Object.assign(assets.equipment['light-panel'], { facing: 'none', worldHeight: 39, onAnchor: [190, 100], offAnchor: [190, 60] });
   Object.assign(assets.equipment['shutter-control'], { facing: 'none', worldHeight: 27, statusAnchor: [190, 90] });
+  for (const status of ['closed', 'broken']) {
+    assets.equipment['shutter-' + status] = entry('equipment', 'shutter-' + status, {
+      facing: 'none', worldHeight: 27, statusAnchor: [190, 90], sceneScope: ['s13'], shutterState: status,
+    });
+  }
   for (const value of Object.values(assets.doors)) Object.assign(value, { width: 500, height: 700, crop: [20, 20, 460, 640], pivot: [250, 660], worldHeight: 180, facing: 'none' });
   assets.doors['bulkhead-frame'].apertureBounds = [100, 100, 300, 520];
   Object.assign(assets.doors['bulkhead-panel'], { crop: [92, 91, 316, 537], pivot: [250, 628], canvasMatch: 'bulkhead-frame' });
@@ -560,8 +565,9 @@ for (const status of ['open', 'closed', 'broken']) test(`both actual shutter con
   Object.assign(f.game.p, { x: controls[0].x, z: controls[0].z });
   const before = snapshot(f); f.renderer.shutter(s, 0); assert.equal(snapshot(f), before);
   const images = drawn(f); assert.equal(images.length, 2);
-  const a = f.assets.equipment['shutter-control'], color = status === 'closed' ? '#c1a680' : status === 'broken' ? '#925f50' : '#97bab3';
+  const a = f.assets.equipment[status === 'open' ? 'shutter-control' : 'shutter-' + status], color = status === 'closed' ? '#c1a680' : status === 'broken' ? '#925f50' : '#97bab3';
   for (const [i, image] of images.entries()) {
+    assert.equal(image.src, a.src);
     const q = f.renderer.pos(controls[i].x, f.game.zFor(controls[i])), base = sourcePoint(image, a.pivot);
     close(base[0], q.x); close(base[1], q.y - 50);
     const bulb = sourcePoint(image, a.statusAnchor);
@@ -1389,5 +1395,319 @@ test('loading and failed frontal portal images retain closed gates and never dis
     Object.assign(f.game.p, { x: d.x, z: d.z }); assert.equal(f.game.doorStatus(d).open, false);
     f.renderer.door(d); await flush(); assertNativeParity(f, 'door', [d]);
     assert.equal(f.game.doorStatus(d).open, false);
+  }
+});
+
+const interiorRoomsByKind = {
+  medical: ['s03', 's06', 's38', 's40', 's45', 's49'], office: ['s04', 's08'],
+  decon: ['s13', 's41'], power: ['s18', 's34', 's42', 's48'],
+  relay: ['s16', 's24', 's46'], workshop: ['s17', 's47', 's50'],
+};
+function interiorTerrainAssets() {
+  const assets = edition105Assets();
+  for (const kind of Object.keys(interiorRoomsByKind)) {
+    assets.terrain[kind] = entry('terrain', kind, {
+      width: 1254, height: 1254, crop: [60, 60, 1130, 1130], pivot: [625, 625],
+      worldHeight: 90, facing: 'none', terrainScope: [kind],
+    });
+  }
+  return assets;
+}
+test('interior materials respect the native floor clip and only apply in their twenty authored rooms', async () => {
+  const f = boot({ assets: interiorTerrainAssets() });
+  await f.api.preload();
+  const seen = Object.fromEntries(Object.keys(interiorRoomsByKind).map(kind => [kind, []]));
+  const sources = new Set(Object.keys(seen).map(kind => f.assets.terrain[kind].src));
+  const additions = () => drawn(f).filter(a => sources.has(a.src));
+  const clipRects = [], oldRect = f.ctx.rect, oldClip = f.ctx.clip;
+  let clipCalls = 0;
+  f.ctx.rect = function (...args) { clipRects.push(args); return oldRect.apply(this, args); };
+  f.ctx.clip = function (...args) { clipCalls++; return oldClip.apply(this, args); };
+  for (const room of f.context.SoSData.rooms) {
+    f.game.enter(room.id);
+    f.calls.length = clipRects.length = clipCalls = 0;
+    assertNoSimulationChange(f, () => f.renderer.floor(0));
+    const images = additions();
+    if (!Object.hasOwn(seen, room.kind)) {
+      assert.equal(images.length, 0, room.id);
+      continue;
+    }
+    seen[room.kind].push(room.id);
+    assert.ok(images.length > 0, room.id);
+    assert.ok(images.every(a => a.src === f.assets.terrain[room.kind].src && a.alpha === .38));
+    assert.ok(clipRects.some(([x, y, w, h]) => x === 0 && Math.abs(y - f.renderer.H * .605) < 1e-8 &&
+      w === f.renderer.W && Math.abs(h - f.renderer.H * .395) < 1e-8) && clipCalls > 0, 'floor clip in ' + room.id);
+    f.calls.length = 0;
+    assertNoSimulationChange(f, () => f.renderer.floor(130));
+    assert.deepEqual(additions(), images, 'time cannot scroll the floor texture');
+    f.renderer.highContrast = true;
+    f.calls.length = 0;
+    assertNoSimulationChange(f, () => f.renderer.floor(0));
+    assert.equal(additions().length, images.length);
+    assert.ok(drawn(f).every(a => a.alpha === .2));
+    f.renderer.highContrast = false;
+  }
+  assert.deepEqual(seen, interiorRoomsByKind);
+});
+for (const [kind, [room]] of Object.entries(interiorRoomsByKind)) {
+  test(kind + ' floor retains exact native fallback for foreign, pending, failed and mismatched PNGs', async () => {
+    for (const mode of ['scope', 'pending', 'failed', 'wrong-size']) {
+      const assets = interiorTerrainAssets(), path = assets.terrain[kind].src;
+      if (mode === 'scope') assets.terrain[kind].terrainScope = ['hive'];
+      const f = boot({ assets, behavior: mode === 'scope' ? {} : { [path]: mode } });
+      if (mode !== 'pending') await f.api.preload();
+      f.game.enter(room);
+      assertNativeParity(f, 'floor', [0]);
+    }
+  });
+}
+
+function interiorBackdropAssets() {
+  const assets = interiorTerrainAssets();
+  assets.backdrop = Object.fromEntries(Object.entries(interiorRoomsByKind).map(([kind, sceneScope]) =>
+    [kind, entry('backdrop', kind, { width: 2172, height: 724, crop: [0, 0, 2172, 724],
+      pivot: [0, 0], worldHeight: 724, facing: 'none', terrainScope: [kind], sceneScope })]));
+  return assets;
+}
+test('interior back walls tile up to the floor, with camera parallax and reduced contrast', async () => {
+  const f = boot({ assets: interiorBackdropAssets() });
+  await f.api.preload();
+  const seen = Object.fromEntries(Object.keys(interiorRoomsByKind).map(kind => [kind, []]));
+  for (const room of f.context.SoSData.rooms) {
+    f.game.enter(room.id);
+    if (!Object.hasOwn(seen, room.kind)) {
+      assertNativeParity(f, 'backdrop', [0]);
+      continue;
+    }
+    seen[room.kind].push(room.id);
+    for (const camera of [0, 100, -100, 10347]) for (const highContrast of [false, true]) {
+      Object.assign(f.renderer, { camera, highContrast });
+      f.calls.length = 0;
+      assertNoSimulationChange(f, () => f.renderer.backdrop(0));
+      const images = drawn(f);
+      assert.ok(images.length > 0, room.id);
+      let edge = sourcePoint(images[0], [0, 0])[0];
+      assert.ok(edge <= 0);
+      if (camera === 100) close(edge, -34);
+      for (const image of images) {
+        assert.equal(image.src, f.assets.backdrop[room.kind].src);
+        close(image.alpha, highContrast ? .52 : 1);
+        const [left, top] = sourcePoint(image, [0, 0]);
+        close(left, edge);
+        close(top, 0);
+        const [right, bottom] = sourcePoint(image, [2172, 724]);
+        close(bottom, f.renderer.H * .605);
+        edge = right;
+      }
+      assert.ok(edge >= f.renderer.W);
+      f.calls.length = 0;
+      assertNoSimulationChange(f, () => f.renderer.backdrop(90));
+      assert.deepEqual(drawn(f), images, 'the wall moves with the camera only');
+    }
+  }
+  assert.deepEqual(seen, interiorRoomsByKind);
+});
+for (const [kind, [room]] of Object.entries(interiorRoomsByKind)) {
+  test(kind + ' backdrop retains native wall if scope, load or dimensions fail', async () => {
+    for (const mode of ['sceneScope', 'terrainScope', 'pending', 'failed', 'wrong-size']) {
+      const assets = interiorBackdropAssets(), wall = assets.backdrop[kind];
+      if (mode.endsWith('Scope')) wall[mode] = ['foreign'];
+      const f = boot({ assets, behavior: mode.endsWith('Scope') ? {} : { [wall.src]: mode } });
+      if (mode !== 'pending') await f.api.preload();
+      f.game.enter(room);
+      assertNativeParity(f, 'backdrop', [0]);
+    }
+  });
+}
+
+const panoramaRooms = {
+  home: ['s05'],
+  ship: ['s07', 's39'],
+  armory: ['s09'],
+  derelict: ['s19'],
+  alien: ['s20'],
+  ossuary: ['s23'],
+  silica: ['s26', 's27', 's29', 's44'],
+  hive: ['s28', 's32'],
+  stairs: ['s31', 's35'],
+  queen: ['s33'],
+
+  'sand': [
+    's01',
+    's02',
+    's11',
+    's36'
+  ],
+  'camp': [
+    's12'
+  ],
+  'ruins': [
+    's21',
+    's22',
+    's43'
+  ],
+  'bridge': [
+    's25'
+  ],
+  'lift': [
+    's14',
+    's15',
+    's30'
+  ],
+  'hangar': [
+    's10',
+    's37'
+  ]
+};
+function panoramaAssets() {
+  const assets = interiorBackdropAssets();
+  for (const [kind, sceneScope] of Object.entries(panoramaRooms)) {
+    assets.backdrop[kind] = entry('backdrop', kind, { width: 2172, height: 724,
+      crop: [0, 0, 2172, 724], pivot: [0, 0], worldHeight: 724, facing: 'none', terrainScope: [kind], sceneScope });
+  }
+  return assets;
+}
+test('thirty panorama rooms use a single uniformly scaled background, with no repeating horizon', async () => {
+  const f = boot({ assets: panoramaAssets() });
+  await f.api.preload();
+  for (const [kind, rooms] of Object.entries(panoramaRooms)) for (const room of rooms) {
+    f.game.enter(room);
+    assert.equal(f.game.room.kind, kind);
+    for (const highContrast of [false, true]) for (const camera of [0, 100, -100, 10347]) {
+      Object.assign(f.renderer, { camera, highContrast });
+      f.calls.length = 0;
+      assertNoSimulationChange(f, () => f.renderer.backdrop(0));
+      const images = drawn(f);
+      assert.equal(images.length, 1, room);
+      const image = images[0];
+      assert.equal(image.src, f.assets.backdrop[kind].src);
+      close(image.alpha, highContrast ? .52 : 1);
+      const [x, y] = sourcePoint(image, [0, 0]);
+      const [end, bottom] = sourcePoint(image, [2172, 724]);
+      assert.ok(x <= 1e-6 && y <= 1e-6 && end >= f.renderer.W - 1e-6 && bottom >= f.renderer.H * .605 - 1e-6);
+      close(end - x, (bottom - y) * 3);
+    }
+  }
+});
+for (const [kind, [room]] of Object.entries(panoramaRooms)) {
+  test(kind + ' backdrop retains native wall if scope, load or dimensions fail', async () => {
+    for (const mode of ['sceneScope', 'terrainScope', 'pending', 'failed', 'wrong-size']) {
+      const assets = panoramaAssets(), wall = assets.backdrop[kind];
+      if (mode.endsWith('Scope')) wall[mode] = ['foreign'];
+      const f = boot({ assets, behavior: mode.endsWith('Scope') ? {} : { [wall.src]: mode } });
+      if (mode !== 'pending') await f.api.preload();
+      f.game.enter(room);
+      assertNativeParity(f, 'backdrop', [0]);
+    }
+  });
+}
+
+test('painted s11 and s22 keep the horizon visible and ground both frontal openings', async () => {
+  for (const [room, id] of [['s11', 'link-42-a'], ['s22', 'link-24-a']]) {
+    const assets = edition105Assets();
+    assets.backdrop = panoramaAssets().backdrop;
+    const f = boot({ assets });
+    await f.api.preload();
+    f.game.enter(room);
+    const door = f.game.room.doors.find(d => d.id === id);
+    const geometry = geometryRecorder(f);
+    const paintDoor = () => {
+      f.calls.length = 0; geometry.length = 0;
+      assertNoSimulationChange(f, () => f.renderer.door(door));
+      assert.ok(drawn(f).some(a => a.src === 'sprites/doors/' + door.portal.type + '.png'));
+      return geometry.filter(a => a.name === 'rect' && a.args[2] > 500);
+    };
+    assert.ok(paintDoor().length > 0, 'without any painted backdrop the full native wall stays');
+    assertNoSimulationChange(f, () => f.renderer.backdrop(0));
+    assert.equal(f.renderer.paintedBackdrop, room);
+    assert.equal(paintDoor().length, 0, 'a single bay leaves the scenery visible');
+    const threshold = f.renderer.pos(door.x, door.portal.apertureZ);
+    const bases = geometry.filter(a => a.name === 'path' && a.args[0].some(([, y]) => y === threshold.y));
+    assert.ok(bases.length >= 2);
+    f.assets.backdrop[f.game.room.kind].sceneScope = [];
+    assertNoSimulationChange(f, () => f.renderer.backdrop(0));
+    assert.ok(paintDoor().length > 0, 'no stale framing after a fallback');
+  }
+});
+
+
+test('the new surface families use the authored room scope, motion lock, contrast and native fallback', async () => {
+  const manifest = JSON.parse(read('dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json'));
+  const surfaces = manifest.assets.filter(a => a.id.startsWith('terrain/') && a.metadata.sceneScope);
+  assert.equal(surfaces.length, 13);
+  const assets = fixtureAssets();
+  assets.terrain = Object.fromEntries(surfaces.map(a => [a.id.split('/')[1], a.metadata]));
+  const f = boot({ assets });
+  await f.api.preload();
+  const rooms = new Set();
+  for (const source of surfaces) {
+    const { sceneScope, terrainScope, src } = source.metadata;
+    for (const room of sceneScope) {
+      assert.ok(!rooms.has(room));
+      rooms.add(room);
+      f.game.enter(room);
+      assert.deepEqual(terrainScope, [f.game.room.kind]);
+      for (const highContrast of [false, true]) {
+        Object.assign(f.renderer, { camera: 315, highContrast });
+        const run = time => {
+          f.calls.length = 0;
+          assertNoSimulationChange(f, () => f.renderer.floor(time));
+          return drawn(f);
+        };
+        const first = run(0);
+        assert.ok(first.length > 2 && first.every(d => d.src === src && d.alpha === (highContrast ? .2 : .32)));
+        assert.deepEqual(run(18), first, room + ' fixed to world coordinates');
+      }
+      source.metadata.sceneScope = [];
+      assertNativeParity(f, 'floor', [0]);
+      source.metadata.sceneScope = sceneScope;
+    }
+  }
+  assert.equal(rooms.size, 20);
+});
+
+test('a floor guide appears only for the chosen passable exit and never mutates gameplay', () => {
+  const f = boot();
+  const g = f.game, r = f.renderer;
+  const door = g.room.doors[0];
+  const markers = () => {
+    f.calls.length = 0;
+    assertNoSimulationChange(f, () => r.tacticalGround(0));
+    return f.calls.filter(call => call.op === 'ellipse' && ['#89eddb', '#ffcb75'].includes(call.fill));
+  };
+  assert.equal(markers().length, 0);
+  assert.ok(g.setWaypoint(door.to));
+  assert.ok(markers().length > 0);
+  assert.deepEqual(markers(), markers());
+  g.setWaypoint(null);
+  assert.equal(markers().length, 0);
+  const nativePath = g.pathTo;
+  g.pathTo = () => [];
+  g.setWaypoint(door.to);
+  assert.equal(markers().length, 0);
+  g.pathTo = nativePath;
+  g.setWaypoint(null);
+  assert.equal(markers().length, 0);
+  g.setWaypoint(door.to);
+  g.routeBarrier = () => ({ label: 'Closed fixture' });
+  assert.equal(markers().length, 0);
+});
+
+
+test('shutter variants do not depict a working lever on a broken or mismatched control', async () => {
+  for (const state of ['closed', 'broken']) {
+    for (const invalid of ['scope', 'state', 'missing']) {
+      const assets = fixtureAssets();
+      const variant = assets.equipment['shutter-' + state];
+      if (invalid === 'scope') variant.sceneScope = ['s15'];
+      if (invalid === 'state') variant.shutterState = 'open';
+      if (invalid === 'missing') delete assets.equipment['shutter-' + state];
+      const f = boot({ assets });
+      await f.api.preload();
+      f.game.enter('s13');
+      const shutter = f.game.room.shutters[0];
+      f.game.rs.shutters[shutter.id].status = state;
+      assertNativeParity(f, 'shutter', [shutter, 0]);
+    }
   }
 });

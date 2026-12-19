@@ -1,0 +1,75 @@
+{
+  "schema": "aliens1986-furniture-v131",
+  "presentationRevision": 131,
+  "assetRevision": 130,
+  "newOriginals": 0,
+  "totalPngs": 174,
+  "filmFidelityValidated": false,
+  "reusedImages": [
+    {
+      "id": "apc-monitors",
+      "path": "assets/dlc/aliens-1986/v115/architecture/apc-monitors.png",
+      "sha256": "20de569984eff0f5813035a7749cd0b555661c5723b90d746ff3de2dc136b26c",
+      "bytes": 2610668,
+      "width": 1536,
+      "height": 1024,
+      "bbox": [
+        20,
+        24,
+        1519,
+        997
+      ]
+    },
+    {
+      "id": "cryopod-sulaco",
+      "path": "assets/dlc/aliens-1986/v115/architecture/cryopod-sulaco.png",
+      "sha256": "0bf703c67b06330889f36ce8ac9ce6b531264dac106bfc28f8a9230b39cc95f4",
+      "bytes": 2019585,
+      "width": 1983,
+      "height": 793,
+      "bbox": [
+        25,
+        45,
+        1960,
+        747
+      ]
+    }
+  ],
+  "module": {
+    "path": "modules/aliens-1986/v131/raster-furniture-v131.mjs",
+    "sha256": "28eb7d6fbb3ea1be710bdf63da8e964d5c03c7080827a8a23f76ef42f8a9161f",
+    "bytes": 3809
+  },
+  "placements": [
+    {
+      "room": "v114-sulaco-cryo",
+      "body": "v114-sulaco-cryo-body-0",
+      "prop": "v114-sulaco-cryo-prop-0",
+      "asset": "cryopod-sulaco"
+    },
+    {
+      "room": "v114-sulaco-cryo",
+      "body": "v114-sulaco-cryo-body-1",
+      "prop": "v114-sulaco-cryo-prop-1",
+      "asset": "cryopod-sulaco"
+    },
+    {
+      "room": "v114-sulaco-cryo",
+      "body": "v114-sulaco-cryo-body-2",
+      "prop": "v114-sulaco-cryo-prop-2",
+      "asset": "cryopod-sulaco"
+    },
+    {
+      "room": "v114-apc",
+      "body": "v114-apc-body-0",
+      "prop": "v114-apc-prop-0",
+      "asset": "apc-monitors"
+    }
+  ],
+  "limits": [
+    "Existing two PNGs were already visible as props; this pass combines their four identified physical bodies instead of double-painting them.",
+    "No claim of a new source image, actor, complete campaign or film1:1 certification.",
+    "The unlabeled fourth cryo body and APC bench retain native fallback.",
+    "Projection fits a single source uniformly into the existing physical envelope; source camera/perspective not certified."
+  ]
+}

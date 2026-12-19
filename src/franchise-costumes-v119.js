@@ -1,4 +1,5 @@
 import { getCostumeOutfitV165 } from './player-costume-outfits-v165.js';
+import { getDocumentedCostumeGarmentV187 } from './player-costume-parts-v187.js';
 
 // Source identities are separate from the 392 historical modular combinations.
 // A documented outfit is not a certified 1:1 skin. Missing art cannot be equipped.
@@ -6,7 +7,8 @@ const freeze = value => { if (value && typeof value === 'object') { Object.value
 const source = (work, url = null) => ({ work, url, status: url ? 'documented-primary-reference' : 'reference-pending' });
 const costume = (slug, name, work, character, faction, era, type, layers, url = null, skinId = null) => {
   const outfit = getCostumeOutfitV165(`franchise-${slug}`);
-  const referenceUrl = url || outfit?.references?.[0] || null;
+  const garment = getDocumentedCostumeGarmentV187(`franchise-${slug}`);
+  const referenceUrl = url || outfit?.references?.[0] || garment?.references?.[0] || null;
   return freeze({
   id: `franchise-${slug}`, name, collection: 'franchise', body: 'human-a', bodyCompatibility: ['human-a', 'human-b', 'human-c', 'synthetic-a', 'synthetic-b'],
   sourceWork: work, sourceCharacter: character, sourceFaction: faction, faction, era, type,
@@ -15,9 +17,10 @@ const costume = (slug, name, work, character, faction, era, type, layers, url = 
     accessories: layers[3] || [], environmentSuit: type === 'environment-suit' ? name : null },
   skinId, outfitId: outfit?.id || null,
   visualStatus: outfit ? 'adapted-modular-outfit' : skinId ? 'adapted-dedicated-atlas' : 'missing', exact: false,
+  ...(garment ? { documentedGarmentItems: garment.items, referenceScope: garment.referenceScope, completeUniform: false } : {}),
   equipmentPolicy: 'cosmetic-only-no-inferred-bonuses', provenance: 'franchise-reference-project-adaptation',
   part: type, palette: 'source-outfit', wear: 'field',
-  description: `${name} — référence ${character || faction}. ${outfit ? 'Tenue adaptée en pièces séparées, personnalisable sur votre opérateur ; fidélité exacte non certifiée.' : skinId ? 'Planches dédiées adaptées au joueur ; fidélité exacte non certifiée.' : 'Visuel joueur dédié à produire ; non équipable pour le moment.'}`
+  description: `${name} — référence ${character || faction}. ${outfit ? 'Tenue adaptée en pièces séparées, personnalisable sur votre opérateur ; fidélité exacte non certifiée.' : skinId ? 'Planches dédiées adaptées au joueur ; fidélité exacte non certifiée.' : garment ? 'Haut de bord disponible en pièces à l’Armurerie ; uniforme complet encore à documenter.' : 'Visuel joueur dédié à produire ; non équipable pour le moment.'}`
   });
 };
 const necaCrew = 'https://store.necaonline.com/blogs/behind-the-scenes/closer-look-alien-series-4-action-figures';

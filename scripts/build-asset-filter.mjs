@@ -1,6 +1,7 @@
 import { publicCovenantPathAdmissionV011 } from './public-covenant-admissions-v011.mjs';
 import { publicXenoProductionPathAdmissionV206 } from './public-xeno-production-admissions-v206.mjs';
 import { publicFiorinaSpritePathAdmissionV115, FIORINA_SPRITE_DIRECTORY_V115 } from './public-fiorina-sprite-admissions-v115.mjs';
+import { publicFiorinaCoatPathAdmissionV118, FIORINA_COAT_DIRECTORY_V118 } from './public-fiorina-coat-v118.mjs';
 import { publicXenoVisualPathAdmissionV205, PUBLIC_XENO_VISUAL_DIRECTORIES_V205 } from './public-xeno-visual-admissions-v205.mjs';
 import { publicXenoPriorityPathAdmissionV204, PUBLIC_XENO_PRIORITY_DIRECTORY_V204 } from './public-xeno-priority-admissions-v204.mjs';
 import { publicXenoPriorityPathAdmissionV203, PUBLIC_XENO_PRIORITY_DIRECTORY_V203 } from './public-xeno-priority-admissions-v203.mjs';
@@ -25,10 +26,31 @@ import { PUBLIC_COSTUME_ASSET_PATHS_V183, publicCostumePathAdmissionV183 } from 
 import { PUBLIC_COSTUME_ASSET_PATHS_V184, publicCostumePathAdmissionV184 } from './public-costume-admissions-v184.mjs';
 import { PUBLIC_COSTUME_ASSET_PATHS_V185, publicCostumePathAdmissionV185 } from './public-costume-admissions-v185.mjs';
 import { PUBLIC_COSTUME_ASSET_PATHS_V186, publicCostumePathAdmissionV186 } from './public-costume-admissions-v186.mjs';
+import { PUBLIC_COSTUME_ASSET_PATHS_V187, publicCostumePathAdmissionV187 } from './public-costume-admissions-v187.mjs';
 import { publicVoyageArtPathAdmissionV190 } from './public-voyage-art-v190.mjs';
 import { publicVoyageCanopyPathAdmissionV191 } from './public-voyage-canopy-v191.mjs';
 import { publicVoyageNavigationPathAdmissionV192 } from './public-voyage-navigation-v192.mjs';
 import { publicConfrontationArtPathAdmissionV192 } from './public-confrontation-art-v192.mjs';
+import { publicBioforgePortraitPathAdmissionV193 } from './public-bioforge-portraits-v193.mjs';
+import { publicHiveWorldGanglionPathAdmissionPass8 } from './public-hive-world-ganglion-admissions-pass8.mjs';
+import { publicAnnexArtPathAdmissionPass9 } from './public-annex-art-pass9.mjs';
+import { publicHiveWorldOrgansPathAdmissionPass9 } from './public-hive-world-organs-pass9.mjs';
+import { publicRouteDepotArtPathAdmissionPass9 } from './public-route-depot-art-pass9.mjs';
+import { publicMissionArtPathAdmissionPass10 } from './public-mission-art-pass10.mjs';
+import { publicHiveWorldNucleusPathAdmissionPass10 } from './public-hive-world-nucleus-pass10.mjs';
+import { publicPlayerEnsemblesPathAdmissionPass11 } from './public-player-ensembles-pass11.mjs';
+import { publicPlayerEnsemblesPathAdmissionPass13 } from './public-player-ensembles-pass13.mjs';
+import { publicPlayerEnsemblesPathAdmissionPass14 } from './public-player-ensembles-pass14.mjs';
+import { publicPlayerEnsemblesPathAdmissionPass15 } from './public-player-ensembles-pass15.mjs';
+import { publicPlayerEnsemblesPathAdmissionPass19 } from './public-player-ensembles-pass19.mjs';
+import { publicPlayerEnsemblesPathAdmissionPass18 } from './public-player-ensembles-pass18.mjs';
+import { publicCovenantCyclesPathAdmissionPass13 } from './public-covenant-cycles-pass13.mjs';
+import { publicCovenantFaunaPathAdmissionPass14 } from './public-covenant-fauna-pass14.mjs';
+import { publicCovenantCrewPathAdmissionPass15 } from './public-covenant-crew-pass15.mjs';
+import { publicCampaignArtPathAdmissionPass16, CAMPAIGN_ART_FOLDERS_PASS16 } from './public-campaign-art-pass16.mjs';
+import { publicCampaignArtPathAdmissionPass17, CAMPAIGN_ART_FOLDERS_PASS17 } from './public-campaign-art-pass17.mjs';
+import { publicCampaignArtPathAdmissionPass18, CAMPAIGN_ART_FOLDERS_PASS18 } from './public-campaign-art-pass18.mjs';
+import { publicCampaignArtPathAdmissionPass19, CAMPAIGN_ART_FOLDERS_PASS19 } from './public-campaign-art-pass19.mjs';
 import { publicStoryDossierArtPathAdmissionV188 } from './public-story-dossier-art-v188.mjs';
 import { publicStoryDossierArtPathAdmissionV189 } from './public-story-dossier-art-v189.mjs';
 import { relative } from 'node:path';
@@ -66,6 +88,10 @@ const costumeDirectoriesV185 = new Set(PUBLIC_COSTUME_ASSET_PATHS_V185.flatMap(p
   return parts.slice(0, -1).map((_, index) => parts.slice(0, index + 1).join('/'));
 }));
 const costumeDirectoriesV186 = new Set(PUBLIC_COSTUME_ASSET_PATHS_V186.flatMap(path => {
+  const parts = path.split('/');
+  return parts.slice(0, -1).map((_, index) => parts.slice(0, index + 1).join('/'));
+}));
+const costumeDirectoriesV187 = new Set(PUBLIC_COSTUME_ASSET_PATHS_V187.flatMap(path => {
   const parts = path.split('/');
   return parts.slice(0, -1).map((_, index) => parts.slice(0, index + 1).join('/'));
 }));
@@ -109,6 +135,7 @@ import { WEAPON_NATIVE_PROFILES_V117 } from '../src/weapon-native-visuals-v117.j
 import { VEHICLE_NATIVE_POSES_V117 } from '../src/vehicle-native-visuals-v117.js';
 import { WEAPON_NATIVE_PROFILES_V118 } from '../src/weapon-native-visuals-v118.js';
 import { VEHICLE_NATIVE_POSES_V118 } from '../src/vehicle-native-visuals-v118.js';
+import { AUDIO_FORMATS_V77, AUDIO_SLOTS_V77 } from '../src/audio-assets-v77.js';
 import { ENEMY_SOURCE_ADAPTATIONS_V118 } from '../src/enemy-source-adaptations-v118.js';
 import { publicReleasePathAdmissionV119, validatePlayerCostumeAdmissionsV119 } from './public-release-admissions-v119.mjs';
 import { publicReleasePathAdmissionV120 } from './public-release-admissions-v120.mjs';
@@ -173,6 +200,9 @@ export const EXCLUDED_BUILD_ASSET_PATHS = Object.freeze([
     ['frames', 'reference-masters', 'previews', 'metadata'].map((directory) =>
       `assets/openai/sprites/${directory}/${version}`))
 ]);
+
+const musicFiles = new Set(AUDIO_SLOTS_V77.music.flatMap(id =>
+  AUDIO_FORMATS_V77.map(format => 'assets/audio/music/' + id + '.' + format.extension)));
 
 export function createBuildAssetFilter(projectRoot, {
   readyV66Assets = V66_READY_ENEMY_PROFILE_ASSETS,
@@ -306,6 +336,7 @@ export function createBuildAssetFilter(projectRoot, {
     // fs.cp also visits the source root (relative path ''). This is a container,
     // not a distributable filename; descend before applying file-path rules.
     if (sourcePath === '') return true;
+    if (/^assets\/audio\/music(?:\/|$)/i.test(sourcePath)) return sourcePath === 'assets/audio/music' || musicFiles.has(sourcePath);
     const covenantAdmission = publicCovenantPathAdmissionV011(sourcePath, { directory: sourcePath === 'assets/openai/sprites/alien-covenant-v011', built: true });
     if (covenantAdmission !== null) return covenantAdmission;
     const merAdmission = merDesChagrinsPathAdmission20261125(sourcePath, {
@@ -315,6 +346,8 @@ export function createBuildAssetFilter(projectRoot, {
     if (merAdmission !== null) return merAdmission;
     // DLC runtimes are copied by their own exact build steps, never by this filter.
     if (sourcePath === 'dlc' || sourcePath.startsWith('dlc/')) return false;
+    const fiorinaCoatAdmissionV118 = publicFiorinaCoatPathAdmissionV118(sourcePath, { directory: sourcePath === FIORINA_COAT_DIRECTORY_V118, built: true });
+    if (fiorinaCoatAdmissionV118 !== null) return fiorinaCoatAdmissionV118;
     const fiorinaSpriteAdmission = publicFiorinaSpritePathAdmissionV115(sourcePath, { directory: sourcePath === FIORINA_SPRITE_DIRECTORY_V115, built: true });
     if (fiorinaSpriteAdmission !== null) return fiorinaSpriteAdmission;
     const productionAdmissionV206 = publicXenoProductionPathAdmissionV206(sourcePath, { built: true });
@@ -365,6 +398,59 @@ export function createBuildAssetFilter(projectRoot, {
     if (voyageNavigationAdmissionV192 !== null) return voyageNavigationAdmissionV192;
     const confrontationArtAdmissionV192 = publicConfrontationArtPathAdmissionV192(sourcePath, { directory: sourcePath === 'assets/story/confrontation-v192', built: true });
     if (confrontationArtAdmissionV192 !== null) return confrontationArtAdmissionV192;
+    const bioforgePortraitAdmissionV193 = publicBioforgePortraitPathAdmissionV193(sourcePath, { directory: sourcePath === 'assets/story/bioforge-v193', built: true });
+    if (bioforgePortraitAdmissionV193 !== null) return bioforgePortraitAdmissionV193;
+    const hiveWorldGanglionAdmissionPass8 = publicHiveWorldGanglionPathAdmissionPass8(sourcePath, { directory: sourcePath === 'assets/story/hive-world-pass8', built: true });
+    if (hiveWorldGanglionAdmissionPass8 !== null) return hiveWorldGanglionAdmissionPass8;
+    const annexPass9 = publicAnnexArtPathAdmissionPass9(sourcePath, { directory: sourcePath === 'assets/story/annex-pass9', built: true });
+    if (annexPass9 !== null) return annexPass9;
+    const hiveWorldOrgansPass9 = publicHiveWorldOrgansPathAdmissionPass9(sourcePath, { directory: sourcePath === 'assets/story/hive-world-pass9', built: true });
+    if (hiveWorldOrgansPass9 !== null) return hiveWorldOrgansPass9;
+    const routeDepotPass9 = publicRouteDepotArtPathAdmissionPass9(sourcePath, { directory: sourcePath === 'assets/story/route-depot-pass9', built: true });
+    if (routeDepotPass9 !== null) return routeDepotPass9;
+    const missionArtPass10 = publicMissionArtPathAdmissionPass10(sourcePath, { directory: sourcePath === 'assets/story/mission-pass10', built: true });
+    if (missionArtPass10 !== null) return missionArtPass10;
+    const hiveWorldNucleusPass10 = publicHiveWorldNucleusPathAdmissionPass10(sourcePath, { directory: sourcePath === 'assets/story/hive-world-pass10', built: true });
+    if (hiveWorldNucleusPass10 !== null) return hiveWorldNucleusPass10;
+    const playerEnsemblesPass11 = publicPlayerEnsemblesPathAdmissionPass11(sourcePath, { directory: sourcePath === 'assets/story/ensembles-pass11', built: true });
+    if (playerEnsemblesPass11 !== null) return playerEnsemblesPass11;
+    const playerEnsemblesPass13 = publicPlayerEnsemblesPathAdmissionPass13(sourcePath, { directory: sourcePath === 'assets/story/ensembles-pass13', built: true });
+    if (playerEnsemblesPass13 !== null) return playerEnsemblesPass13;
+    const playerEnsemblesPass14 = publicPlayerEnsemblesPathAdmissionPass14(sourcePath, { directory: sourcePath === 'assets/story/ensembles-pass14', built: true });
+    if (playerEnsemblesPass14 !== null) return playerEnsemblesPass14;
+    const playerEnsemblesPass15 = publicPlayerEnsemblesPathAdmissionPass15(sourcePath, { directory: sourcePath === 'assets/story/ensembles-pass15', built: true });
+    const playerEnsemblesPass19 = publicPlayerEnsemblesPathAdmissionPass19(sourcePath, { directory: sourcePath === 'assets/story/ensembles-pass19', built: true });
+    const playerEnsemblesPass18 = publicPlayerEnsemblesPathAdmissionPass18(sourcePath, { directory: sourcePath === 'assets/story/ensembles-pass18', built: true });
+    if (playerEnsemblesPass15 !== null) return playerEnsemblesPass15;
+    if (playerEnsemblesPass19 !== null) return playerEnsemblesPass19;
+    if (playerEnsemblesPass18 !== null) return playerEnsemblesPass18;
+    const covenantCyclesPass13 = publicCovenantCyclesPathAdmissionPass13(sourcePath, { directory: sourcePath === 'assets/story/covenant-pass13', built: true });
+    if (covenantCyclesPass13 !== null) return covenantCyclesPass13;
+    const covenantFaunaPass14 = publicCovenantFaunaPathAdmissionPass14(sourcePath, { directory: sourcePath === 'assets/story/covenant-pass14', built: true });
+    if (covenantFaunaPass14 !== null) return covenantFaunaPass14;
+    const covenantCrewPass15 = publicCovenantCrewPathAdmissionPass15(sourcePath, { directory: sourcePath === 'assets/story/covenant-pass15', built: true });
+    if (covenantCrewPass15 !== null) return covenantCrewPass15;
+    const campaignArtPass16 = publicCampaignArtPathAdmissionPass16(sourcePath, { directory: CAMPAIGN_ART_FOLDERS_PASS16.includes(sourcePath) });
+    if (campaignArtPass16 !== null) return campaignArtPass16;
+    const campaignArtPass17 = publicCampaignArtPathAdmissionPass17(sourcePath, { directory: CAMPAIGN_ART_FOLDERS_PASS17.includes(sourcePath) });
+    if (campaignArtPass17 !== null) return campaignArtPass17;
+    const campaignArtPass18 = publicCampaignArtPathAdmissionPass18(sourcePath, { directory: CAMPAIGN_ART_FOLDERS_PASS18.includes(sourcePath) });
+    if (campaignArtPass18 !== null) return campaignArtPass18;
+    const campaignArtPass19 = publicCampaignArtPathAdmissionPass19(sourcePath, { directory: CAMPAIGN_ART_FOLDERS_PASS19.includes(sourcePath) });
+    if (campaignArtPass19 !== null) return campaignArtPass19;
+    if (/^src\/route-depot-crossing-pass11/i.test(sourcePath)) return sourcePath === 'src/route-depot-crossing-pass11.js';
+    if (/^src\/music-score-pass12/i.test(sourcePath)) return sourcePath === 'src/music-score-pass12.js';
+    if (/^src\/fronts(?:-ui)?-pass13/i.test(sourcePath)) return sourcePath === 'src/fronts-pass13.js' || sourcePath === 'src/fronts-ui-pass13.js';
+    if (/^src\/fronts(?:-ui)?-pass14/i.test(sourcePath)) return sourcePath === 'src/fronts-pass14.js' || sourcePath === 'src/fronts-ui-pass14.js';
+    if (/^src\/fronts(?:-ui)?-pass15/i.test(sourcePath)) return sourcePath === 'src/fronts-pass15.js' || sourcePath === 'src/fronts-ui-pass15.js';
+    if (/^src\/nacre-pursuit(?:-ui)?-pass15/i.test(sourcePath)) return sourcePath === 'src/nacre-pursuit-pass15.js' || sourcePath === 'src/nacre-pursuit-ui-pass15.js';
+    if (/^src\/nacre-depths(?:-ui)?-pass16/i.test(sourcePath)) return sourcePath === 'src/nacre-depths-pass16.js' || sourcePath === 'src/nacre-depths-ui-pass16.js';
+    if (/^src\/nacre-wrecks(?:-ui)?-pass17/i.test(sourcePath)) return sourcePath === 'src/nacre-wrecks-pass17.js' || sourcePath === 'src/nacre-wrecks-ui-pass17.js';
+    if (/^src\/nacre-lighthouse(?:-ui)?-pass18/i.test(sourcePath)) return sourcePath === 'src/nacre-lighthouse-pass18.js' || sourcePath === 'src/nacre-lighthouse-ui-pass18.js';
+    if (/^src\/nacre-pools(?:-ui)?-pass19/i.test(sourcePath)) return sourcePath === 'src/nacre-pools-pass19.js' || sourcePath === 'src/nacre-pools-ui-pass19.js';
+    if (/^src\/squad-crew-limbs-pass19/i.test(sourcePath)) return sourcePath === 'src/squad-crew-limbs-pass19.js';
+    if (/^src\/player-ensembles-pass20/i.test(sourcePath)) return sourcePath === 'src/player-ensembles-pass20.js';
+    if (/^src\/squad-crew-profiles-pass18/i.test(sourcePath)) return sourcePath === 'src/squad-crew-profiles-pass18.js';
     const voyageCanopyAdmissionV191 = publicVoyageCanopyPathAdmissionV191(sourcePath, { directory: sourcePath === 'assets/story/voyage-v191' });
     if (voyageCanopyAdmissionV191 !== null) return voyageCanopyAdmissionV191;
     const voyageArtAdmissionV190 = publicVoyageArtPathAdmissionV190(sourcePath, { directory: sourcePath === 'assets/story/voyage-v190' });
@@ -375,6 +461,8 @@ export function createBuildAssetFilter(projectRoot, {
     if (costumeAdmissionV185 !== null) return costumeAdmissionV185;
     const costumeAdmissionV186 = publicCostumePathAdmissionV186(sourcePath, { directory: costumeDirectoriesV186.has(sourcePath), built: true });
     if (costumeAdmissionV186 !== null) return costumeAdmissionV186;
+    const costumeAdmissionV187 = publicCostumePathAdmissionV187(sourcePath, { directory: costumeDirectoriesV187.has(sourcePath), built: true });
+    if (costumeAdmissionV187 !== null) return costumeAdmissionV187;
     const costumeAdmissionV182 = publicCostumePathAdmissionV182(sourcePath, { directory: costumeDirectoriesV182.has(sourcePath) });
     if (costumeAdmissionV182 !== null) return costumeAdmissionV182;
     const costumeAdmissionV181 = publicCostumePathAdmissionV181(sourcePath, { directory: costumeDirectoriesV181.has(sourcePath) });

@@ -1,6 +1,16 @@
 # Alien: Isolation — bible de production du pack visuel
 
-## État courant après la passe de dérivation du 26 novembre 2026
+## État courant — admissions du 10 décembre 2026 (PASS8)
+
+**51 images originales distinctes : 38 au runtime et 13 non admises.** Cette passe ne génère aucun nouveau PNG Isolation : elle raccorde neuf images déjà produites, sans modifier leurs octets. Les neuf copies sources restent conservées sous un état explicite `source-archive`; elles ne sont pas neuf nouvelles générations.
+
+Les quatre nouveaux portraits de dossier sont Amanda Ripley, Ricardo, Dr Kuhlman et Catherine Foster. Les 75 casiers fermés, 78 valises, trois cryocouchettes du Torrens et cinq distributeurs reçoivent les images dédiées dans leurs enveloppes natives. Les valises ouvertes suivent exclusivement `opened` ou la collecte de ravitaillement déjà implémentés. Le casier ouvert reste candidat : les actions de cachette utilisent `hidden` et ne produisent pas ce nouvel état. Les anciennes sauvegardes contenant un casier `opened` conservent son SVG.
+
+Les 646 fichiers historiques, le HTML dérivé, l’adaptateur et les 51 PNG antérieurs gardent leurs octets. Le runtime comporte 42 fichiers, dont 38 PNG. Le registre source compte toujours 22 fichiers, désormais 13 candidats et neuf archives d’images admises; son admission reste indépendante du manifeste runtime épinglé.
+
+Le [registre PASS8](pass8-production-20261210.json) expose les neuf promotions, leurs empreintes, les 161 placements et les limites. La QA canonique source passe 30/30 avec huit captures et zéro erreur JavaScript : acquisition réelle de la lampe, reprise, dix portraits de codex et 341 objets dans une fixture de rendu indépendante. La QA native ciblée passe 19/19 avec sept captures : loot, cachette/sortie, station de sauvegarde, export exact, rechargement/Continuer et import publics sur 1440 et 390 px, plus le repli SVG après l’échec volontaire de l’image ouverte. Les contrôles Node passent 22/22 (quatre nouveaux et dix-huit existants). Deux premières tentatives de la QA ciblée ont corrigé son observateur et son assertion de fermeture du modal ; leurs échecs restent conservés dans les preuves de travail. Le rejeu du build final gelé reste distinct de ces preuves source. Ces résultats ne valent ni parcours complet de la campagne ni certification franchise 1:1.
+
+## État précédent après la passe de dérivation du 26 novembre 2026
 
 **51 PNG sont conservés : 29 utilisés par le jeu et 22 candidats dans les sources.** Cette passe ajoute seulement `rewire-panel.png`. Les 50 PNG antérieurs, les 646 fichiers historiques V0.8, le jeu dérivé et l’adaptateur gardent leurs octets. Les inventaires et la galerie regroupent désormais les 11 candidats récupérés précédemment ; ils ne sont pas comptés comme de nouvelles générations.
 

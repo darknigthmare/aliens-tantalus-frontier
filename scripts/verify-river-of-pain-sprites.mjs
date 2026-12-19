@@ -13,7 +13,7 @@ const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const dlc = join(root, 'dlc/fleuve-de-la-douleur');
 const src = join(dlc, 'src/river-of-pain'), visual = join(dlc, 'visual-v1');
 const require = createRequire(import.meta.url);
-const { validateManifest, createRegistry, propLayouts } = require(join(visual, 'sprite-loader.js'));
+const { validateManifest, createRegistry, propLayouts, decorativeMounts } = require(join(visual, 'sprite-loader.js'));
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const empty = () => ({ schema: 1, id: 'river-of-pain-visual-v1', assets: [] });
 function asset(overrides = {}) {
@@ -99,7 +99,7 @@ const decorative = prop => !prop.collidable && !prop.footprint;
 // Independent measurements of the frozen native Canvas geometry, before any
 // PNG is selected. All admitted prop bodies use this flat local transform.
 // Text and the shared floor shadow are separate from the measured body.
-function nativeBodyBounds(calls) {
+function nativeBodyBounds(calls, kind) {
   const points = [];
   for (const { method, args } of calls) {
     const [x, y, a, b] = args;
@@ -111,6 +111,14 @@ function nativeBodyBounds(calls) {
     else if (method === 'ellipse') {
       if (x === 0 && y === 1 && a === 45 && b === 7) continue;
       points.push([x - a, y - b], [x + a, y + b]);
+    }
+    if (method === 'quadraticCurveTo' && kind === 'pipe-elbow') {
+      // The monotone bend stays within the turn and the straight sections.
+      // Only its horizontal outer stroke extends beyond the other bounds.
+      assert.deepEqual(points, [[-60, -136], [17, -136]]);
+      assert.deepEqual(args, [38, -136, 38, -114]);
+      points.push([17, y - 18 / 2], [a, b]);
+      continue;
     }
     assert.ok(!['rotate', 'transform', 'bezierCurveTo', 'quadraticCurveTo'].includes(method),
       'A newly complex body needs a new independent geometry measurement.');
@@ -481,7 +489,7 @@ test('standing Marines keep their own M41A PNG while native action states and ot
   }
 });
 
-test('Newt crouches unarmed in her early-colony wardrobe and keeps the late-collapse body native', async () => {
+test('Newt crouches unarmed in her early-colony wardrobe and falls back to native if late-collapse PNGs are absent', async () => {
   const manifest = JSON.parse(await readFile(join(visual, 'sprite-manifest.json'), 'utf8'));
   const pose = manifest.assets.find(row => row.id==='newt-crouch-right');assert.ok(pose);
   class RealNewtImage extends FakeImage {
@@ -751,13 +759,13 @@ test('only static noncollidable props change; physical cover, portal and object 
 
 test('decorative prop contracts match real native body bounds, including wall mounts and wheel bottoms', async () => {
   const fixture = await runtime(), candidates = roomProps(fixture.context);
-  assert.equal(Object.keys(propLayouts).length, 49);
+  assert.equal(Object.keys(propLayouts).length, 94);
   for (const [kind, layout] of Object.entries(propLayouts)) {
     const candidate = candidates.find(row => row.prop.kind === kind && decorative(row.prop));
     assert.ok(candidate, kind + ' exists as decorative content in the frozen map.');
     fixture.calls.length = 0;
     fixture.renderer.prop(candidate.prop, candidate.room, fixture.sim.s);
-    const native = nativeBodyBounds(fixture.calls);
+    const native = nativeBodyBounds(fixture.calls, kind);
     for (const side of ['left', 'right', 'top', 'bottom']) {
       // The native plant's thick leaf strokes extend three units beyond their
       // path centreline. Other rows are body geometry without stroke padding.
@@ -777,7 +785,7 @@ test('decorative prop contracts match real native body bounds, including wall mo
   }
 });
 
-test('all 206 admitted map instances use PNGs; all 39 physical instances retain their exact native rendering', async () => {
+test('all 384 admitted map instances use PNGs and all 59 physical instances retain their exact native rendering', async () => {
   const native = await runtime(), covered = await runtime(Object.keys(propLayouts).map(kind => propAsset(kind)));
   const beforeMap = JSON.stringify(covered.context.ROP_DATA.rooms), beforeState = JSON.stringify(covered.sim.s);
   let admitted = 0, physical = 0;
@@ -795,7 +803,7 @@ test('all 206 admitted map instances use PNGs; all 39 physical instances retain 
       assert.equal(JSON.stringify(covered.calls), JSON.stringify(native.calls), prop.id + ': complete native body.');
     }
   }
-  assert.equal(admitted, 206); assert.equal(physical, 39);
+  assert.equal(admitted, 384); assert.equal(physical, 59);
   assert.equal(JSON.stringify(covered.context.ROP_DATA.rooms), beforeMap, 'Positions, routes and footprints stay native.');
   assert.equal(JSON.stringify(covered.sim.s), beforeState, 'Rendering does not mutate simulation or saves.');
 });
@@ -825,6 +833,35 @@ test('decorative prop selection excludes synthesized hardware, another room and 
   assert.equal(pngs(covered.calls).length, 1);
 });
 
+test('cable trays respect a mounted dial at equal depth without changing the map or the fallback', async () => {
+  for (const withGauge of [true, false]) {
+    const fixture = await runtime([propAsset('cable-tray'), ...(withGauge ? [propAsset('gauge', { bounds: { x: 10, y: 110, w: 80, h: 80 } })] : [])]);
+    const { renderer, calls } = fixture;
+    renderer.scale = 1.5; renderer.cam = 100; renderer.h = 760;
+    const before = JSON.stringify(fixture.context.ROP_DATA.rooms);
+    for (const { room, prop } of roomProps(fixture.context).filter(row => row.prop.kind === 'cable-tray')) {
+      calls.length = 0;
+      renderer.prop(prop, room, fixture.sim.s);
+      const clip = calls.find(c => c.method === 'clip');
+      assert.equal(pngs(calls).length, 1);
+      const expected = withGauge && ['power', 'pump'].includes(room.id);
+      assert.equal(Boolean(clip), expected, room.id);
+      if (!expected) continue;
+      assert.deepEqual(clip.args, ['evenodd']);
+      const gauge = room.props.find(p => p.kind === 'gauge');
+      const pos = renderer.project(gauge.x, gauge.z), scale = renderer.scale * (.8 + gauge.z * .28);
+      const [x, y, rx, ry] = calls.find(c => c.method === 'ellipse').args;
+      assert.equal(x, pos.x);
+      assert.equal(y + ry, pos.y - 109 * scale);
+      assert.ok(Math.abs(ry - 25 * scale) < 1e-8);
+      assert.ok(Math.abs(rx / ry - 1) < 1e-8);
+      assert.deepEqual(calls.filter(c => ['save', 'restore'].includes(c.method)).map(c => c.method),
+        ['save', 'save', 'restore', 'restore']);
+    }
+    assert.equal(JSON.stringify(fixture.context.ROP_DATA.rooms), before);
+  }
+});
+
 test('each decorative image stays whole, proportional and inside its native body envelope at every tested depth', async () => {
   for (const bounds of [{ x: 10, y: 10, w: 80, h: 180 }, { x: 10, y: 10, w: 80, h: 20 }]) {
     const fixture = await runtime(Object.keys(propLayouts).map(kind => propAsset(kind, {
@@ -835,6 +872,9 @@ test('each decorative image stays whole, proportional and inside its native body
       const { prop, room } = roomProps(fixture.context).find(row => row.prop.kind === kind && decorative(row.prop));
       for (const z of [.22, .7, .88]) {
         const body = { ...prop, z }, position = fixture.renderer.project(body.x, z);
+        const [dxMount, dyMount] = decorativeMounts[body.id] || [0, 0];
+        position.x += dxMount * fixture.renderer.scale;
+        position.y += dyMount * fixture.renderer.scale;
         fixture.calls.length = 0; fixture.renderer.prop(body, room, fixture.sim.s);
         const image = pngs(fixture.calls)[0];
         assert.ok(image, kind); assert.equal(image.args.length, 5, 'The complete PNG is drawn without an atlas crop.');
@@ -857,7 +897,99 @@ test('each decorative image stays whole, proportional and inside its native body
   }
 });
 
-test('native captions retain their exact words, world position, size and colour above decorative PNGs', async () => {
+test('decorative mounts separate crowded drawings without moving map data or blocking doors', async () => {
+  const manifest = JSON.parse(await readFile(join(visual, 'sprite-manifest.json')));
+  const images = manifest.assets.filter(a => a.category === 'prop' && Object.hasOwn(propLayouts, a.targetIds[0]));
+  const sizes = new Map(await Promise.all(images.map(async a => {
+    const png = await readFile(join(visual, a.file));
+    return [a.file, [png.readUInt32BE(16), png.readUInt32BE(20)]];
+  })));
+  class DecorativeImage extends FakeImage {
+    set src(value) {
+      [this.naturalWidth, this.naturalHeight] = sizes.get(value.split('/visual-v1/')[1]);
+      super.src = value;
+    }
+    get src() { return super.src; }
+  }
+  const fixture = await runtime(images, null, { ImageClass: DecorativeImage });
+  const seen = new Set(), rooms = new Set(), saved = JSON.stringify(fixture.sim.s);
+  const map = JSON.stringify(fixture.context.ROP_DATA.rooms);
+  const onWall = new Set(['screen', 'noticeboard', 'wall-clock', 'medical-cross', 'white-monitor',
+    'cable-tray', 'vent-cover', 'duct-junction', 'hanging-coat', 'hose-reel', 'fire-cabinet']);
+  const overlap = (a, b) => {
+    const width = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left));
+    const height = Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+    return width * height / Math.min(a.area, b.area);
+  };
+  const storage = new Set(['prop-briefing-case', 'prop-briefing-shelf', 'prop-storage-cabinet']);
+  let before = 0, after = 0, newPairs = 0;
+  fixture.renderer.scale = 1; fixture.renderer.h = 760; fixture.renderer.cam = 0;
+  for (const room of fixture.context.ROP_DATA.rooms) {
+    const boxes = [];
+    for (const prop of room.props) {
+      const mount = decorativeMounts[prop.id], layout = propLayouts[prop.kind];
+      if (mount) {
+        assert.ok(layout && decorative(prop), prop.id);
+        assert.ok(!seen.has(prop.id)); seen.add(prop.id); rooms.add(room.id);
+        assert.ok(mount.every(n => Number.isInteger(n) && Math.abs(n) <= 160));
+        if (prop.id === 'briefing-detail-1') {
+          // This container stands on the floor. Its old generic wall panel
+          // had a lower edge 78 units above the baseline.
+          assert.equal(prop.mount, 'floor');
+          assert.equal(layout.bottom, -78);
+          assert.equal(mount[1], -layout.bottom);
+        } else {
+          assert.ok(mount[1] === 0 || (mount[1] < 0 && onWall.has(prop.kind)), prop.id);
+        }
+      }
+      if (!layout || !decorative(prop)) continue;
+      const asset = images.find(a => a.targetIds.includes(prop.kind));
+      assert.ok(asset, prop.kind);
+      const { bounds } = asset, scale = .8 + prop.z * .28;
+      const signal = prop.kind === 'radio-mast' ? 215 : prop.kind === 'survey-stake' ? 73 : layout.height;
+      const unit = scale * Math.min(signal / bounds.h, layout.width / bounds.w);
+      const width = bounds.w * unit, height = bounds.h * unit;
+      const pos = fixture.renderer.project(prop.x, prop.z);
+      const x = pos.x + layout.centerX * scale, y = pos.y + layout.bottom * scale;
+      const box = (u, v) => ({ left: u - width / 2, right: u + width / 2,
+        top: v - height, bottom: v, area: width * height });
+      const [dx, dy] = mount || [0, 0], old = box(x, y), current = box(x + dx, y + dy);
+      if (mount) {
+        const calls = fixture.calls;
+        calls.length = 0;
+        fixture.renderer.prop(prop, room, fixture.sim.s);
+        assert.equal(pngs(calls).length, 1, prop.id);
+        const [tx, ty] = calls.find(c => c.method === 'translate').args;
+        assert.ok(Math.abs(tx - x - dx) < 1e-6 && Math.abs(ty - y - dy) < 1e-6, prop.id);
+        // Only the inscriptions printed on these two bodies may move.
+        const print = { 'pantry-set-4': 'FOOD', 'wash-detail-4': 'FIRE' }[prop.id];
+        assert.deepEqual(words(calls), print ? [print] : [], prop.id);
+        assert.ok(current.left >= 64 && current.right <= room.width - 64);
+        for (const door of room.portals) {
+          const zone = { left: door.x - 76, right: door.x + 76, top: 230, bottom: 670, area: 152 * 440 };
+          assert.ok(overlap(current, zone) <= overlap(old, zone) + 1e-6, prop.id + ' encroaches on a door.');
+        }
+      }
+      for (const other of boxes) {
+        if (overlap(old, other.old) > .35) {
+          if (storage.has(asset.id) || storage.has(other.id)) newPairs++;
+          else before++;
+        }
+        if (overlap(current, other.current) > .35) after++;
+      }
+      boxes.push({ old, current, id:asset.id });
+    }
+  }
+  assert.deepEqual([...seen].sort(), Object.keys(decorativeMounts).sort());
+  assert.equal(rooms.size, 32);
+  assert.equal(seen.size, 52);
+  assert.equal(newPairs, 1, 'The new storage drawings add one pair to separate.');
+  assert.deepEqual([before, after], [53, 0], 'More than 35% of the smaller rectangle overlaps: ' + before + ' -> ' + after);
+  assert.equal(JSON.stringify(fixture.context.ROP_DATA.rooms), map);
+  assert.equal(JSON.stringify(fixture.sim.s), saved);
+});
+
+test('native captions retain their exact words, position relative to each housing, size and colour above decorative PNGs', async () => {
   const native = await runtime(), covered = await runtime(Object.keys(propLayouts).map(kind => propAsset(kind)));
   native.renderer.scale = covered.renderer.scale = 1.35;
   native.renderer.cam = covered.renderer.cam = 100;
@@ -869,8 +1001,9 @@ test('native captions retain their exact words, world position, size and colour 
     globalAlpha: .63, font: '13px serif', textAlign: 'right'
   });
   const labels = new Set();
-  for (const kind of Object.keys(propLayouts)) {
-    const { room, prop } = roomProps(covered.context).find(row => row.prop.kind === kind && decorative(row.prop));
+  for (const { room, prop } of roomProps(covered.context)) {
+    const kind = prop.kind;
+    if (!Object.hasOwn(propLayouts, kind) || !decorative(prop)) continue;
     native.calls.length = 0; covered.calls.length = 0;
     const nativeBefore = native.canvasState(), coveredBefore = covered.canvasState();
     native.renderer.prop(prop, room, native.sim.s);
@@ -884,7 +1017,10 @@ test('native captions retain their exact words, world position, size and colour 
       labels.add(label.args[0]);
       const [tx, ty] = native.calls.find(call => call.method === 'translate').args;
       const [sx, sy] = native.calls.find(call => call.method === 'scale').args;
-      assert.deepEqual(imageLabels[index].args, [label.args[0], tx + label.args[1] * sx, ty + label.args[2] * sy]);
+      const [dx, dy] = decorativeMounts[prop.id] || [0, 0];
+      assert.deepEqual(imageLabels[index].args, [label.args[0],
+        tx + dx * covered.renderer.scale + label.args[1] * sx,
+        ty + dy * covered.renderer.scale + label.args[2] * sy], prop.id);
       // Compare the paint captured at fillText, not the correctly restored
       // post-draw context. Native text is scaled by its enclosing transform.
       const originalPaint = label.styles, imagePaint = imageLabels[index].styles;
@@ -896,7 +1032,15 @@ test('native captions retain their exact words, world position, size and colour 
       assert.equal(imagePaint.globalAlpha, originalPaint.globalAlpha);
     }
   }
-  assert.deepEqual([...labels].sort(), ['!', 'FIRE', 'FUEL', 'STOCK', 'UNITÉ OBSTÉTRICALE', 'W-Y']);
+  assert.deepEqual([...labels].sort(), ['!', 'DOTATION / 6', 'FIRE', 'FOOD', 'FUEL', 'HAB 11', 'HAB 13', 'HAB 15', 'HADLEY’S HOPE', 'HOME', 'SERVICE', 'STOCK', 'UNITÉ OBSTÉTRICALE', 'W-Y']);
+  const doors = roomProps(covered.context).filter(row => row.prop.kind === 'hab-door' && decorative(row.prop));
+  assert.equal(doors.length, 3);
+  for (const { room, prop } of doors) {
+    native.calls.length = 0; covered.calls.length = 0;
+    native.renderer.prop(prop, room, native.sim.s);
+    covered.renderer.prop(prop, room, covered.sim.s);
+    assert.deepEqual(words(covered.calls), words(native.calls), prop.id + ' retains its own address.');
+  }
 });
 
 test('new decorative PNG failures restore the whole native body and caption without changing save state', async () => {
@@ -920,7 +1064,7 @@ test('new decorative PNG failures restore the whole native body and caption with
 test('static admitted native bodies remain stable; other dynamic hardware remains native', async () => {
   const fixture = await runtime([], null, { recordStyles: true });
   const candidates = roomProps(fixture.context);
-  for (const kind of Object.keys(propLayouts).filter(kind => !['bed', 'beacon'].includes(kind))) {
+  for (const kind of Object.keys(propLayouts).filter(kind => !['bed', 'beacon', 'antenna', 'radio-mast', 'survey-stake'].includes(kind))) {
     const { room, prop } = candidates.find(row => row.prop.kind === kind && decorative(row.prop));
     fixture.sim.s.phase = 0; fixture.renderer.time = 0;
     fixture.calls.length = 0; fixture.renderer.prop(prop, room, fixture.sim.s);
@@ -946,8 +1090,8 @@ test('static admitted native bodies remain stable; other dynamic hardware remain
   }
 });
 
-test('illustrated beds, tanks and beacons retain their exact native state surfaces in every phase', async () => {
-  const native = await runtime(), covered = await runtime(['bed', 'tank', 'beacon'].map(kind => propAsset(kind)));
+test('illustrated beds, tanks, beacons and antennas retain their exact native state surfaces in every phase', async () => {
+  const native = await runtime(), covered = await runtime(['bed', 'tank', 'beacon', 'antenna'].map(kind => propAsset(kind)));
   const paint = fixture => {
     const calls = [];
     for (const method of ['rect', 'glow']) {
@@ -968,7 +1112,7 @@ test('illustrated beds, tanks and beacons retain their exact native state surfac
       : kind === 'tank' ? method === 'rect' && (x === -13 && y === -112 || x === -8 && y === -108)
         : method === 'glow' && x === 0 && y === -136 && w === 70
           || method === 'rect' && x === -14 && y === -138 && w === 28 && h === 10);
-  for (const kind of ['bed', 'tank', 'beacon']) {
+  for (const kind of ['bed', 'tank', 'beacon', 'antenna']) {
     const { prop, room } = roomProps(covered.context).find(row => row.prop.kind === kind && decorative(row.prop));
     for (const phase of [0, 1, 2, 3, 4]) {
       native.sim.s.phase = covered.sim.s.phase = phase;
@@ -982,9 +1126,47 @@ test('illustrated beds, tanks and beacons retain their exact native state surfac
       assert.equal(JSON.stringify(covered.sim.s), before);
       assert.deepEqual(covered.canvasState(), canvasBefore, 'State overlays restore the enclosing Canvas state.');
       if (kind === 'bed') assert.equal(actual[0].args[4], phase < 2 ? '#566d69' : '#524b3e');
-      if (kind === 'beacon') assert.equal(actual[1].args[4], phase < 2 ? '#e4d29e' : '#d79666');
+      if (kind === 'beacon' || kind === 'antenna') assert.equal(actual[1].args[4], phase < 2 ? '#e4d29e' : '#d79666');
     }
   }
+});
+
+test('survey stakes and radio masts retain the native light and power state at every placement', async () => {
+  const kinds = ['radio-mast', 'survey-stake'];
+  const native = await runtime(), covered = await runtime(kinds.map(kind => propAsset(kind)));
+  function watch(fixture) {
+    const lights = [];
+    for (const method of ['glow', 'rect']) {
+      const original = fixture.renderer[method];
+      fixture.renderer[method] = function (...args) {
+        lights.push({ method, args });
+        return original.apply(this, args);
+      };
+    }
+    return lights;
+  }
+  const expected = watch(native), actual = watch(covered), modes = new Set();
+  const placements = roomProps(covered.context).filter(({ prop }) => kinds.includes(prop.kind) && decorative(prop));
+  assert.equal(placements.length, 8);
+  for (const { prop, room } of placements) {
+    for (const phase of [0, 1, 2, 3, 4]) for (const power of [0, 5]) {
+      for (const fixture of [native, covered]) {
+        fixture.sim.s.phase = phase;
+        for (const circuit of Object.keys(fixture.sim.s.systems.circuits)) fixture.sim.s.systems.circuits[circuit] = power;
+        fixture.calls.length = 0;
+      }
+      const before = JSON.stringify(covered.sim.s), canvas = covered.canvasState();
+      expected.length = actual.length = 0;
+      native.renderer.prop(prop, room, native.sim.s);
+      covered.renderer.prop(prop, room, covered.sim.s);
+      assert.deepEqual(actual, expected, prop.id + ' preserves lamp colour and glow.');
+      assert.equal(pngs(covered.calls).length, 1);
+      assert.equal(JSON.stringify(covered.sim.s), before);
+      assert.deepEqual(covered.canvasState(), canvas);
+      modes.add(actual.some(draw => draw.method === 'glow'));
+    }
+  }
+  assert.deepEqual([...modes].sort(), [false, true]);
 });
 
 test('inventory PNGs decorate the real armory factory without replacing its controls or granting supplies', async () => {
@@ -1113,7 +1295,7 @@ test('derived build preserves the original bytes and inserts adapters before nat
     await cp(join(dlc, 'JOUER.html'), join(fixtureDlc, 'JOUER.html'));
     for (const file of ['render.js', 'fidelity-ui.js'])
       await cp(join(src, file), join(fixtureDlc, 'src/river-of-pain', file));
-    for (const file of ['sprite-loader.js', 'creature-png.js', 'actors-props-png.js'])
+    for (const file of ['sprite-loader.js', 'creature-png.js', 'actors-props-png.js', 'exploration-hud.js'])
       await cp(join(visual, file), join(fixtureVisual, file));
     await writeFile(join(fixtureVisual, 'sprite-manifest.json'), JSON.stringify(empty()));
     const recomposed = await renderRiverOfPainVisuals({ root: directory });
@@ -1129,6 +1311,9 @@ test('derived build preserves the original bytes and inserts adapters before nat
     const defense = html.indexOf('const base=P.creature;');
     const late = html.indexOf('data-rop-visual="actors-props-png"');
     const startup = html.indexOf("const renderer=new root.ROP_Renderer($('scene'))");
+    const guide = html.indexOf('data-rop-visual="exploration-hud"');
+    assert.ok(guide > late && guide < startup);
+    assert.ok(html.includes('fieldGuide.sprint()') && html.includes('fieldGuide.render(c ?? null)'));
     assert.ok(early > html.indexOf('root.ROP_Renderer=Renderer;') && early < defense);
     assert.ok(late > html.indexOf('root.ROP_FIDELITY_UI=function') && late < startup);
     assert.equal((html.match(/<script src=/g) || []).length, 0, 'Derived scripts remain inline.');
@@ -1156,4 +1341,552 @@ test('derived build preserves the original bytes and inserts adapters before nat
     await writeFile(join(fixtureDlc, 'JOUER.html'), html);
     await assert.rejects(buildRiverOfPainVisuals({ root: directory }), /Original v0\.9 bytes failed/);
   } finally { await rm(directory, { recursive: true, force: true }); }
+});
+
+test('painted rooms preserve the native architecture until ready and when image dimensions are invalid', async () => {
+  const images = [];
+  class Plane {
+    constructor() { images.push(this); }
+  }
+  const { context, renderer, sim, calls, canvasState } = await runtime([], null, { ImageClass: Plane });
+  const { visualPlanes } = JSON.parse(await readFile(join(root, 'scripts/river-of-pain-manifest.json')));
+  const rooms = new Map(context.ROP_DATA.rooms.map(room => [room.id, room]));
+  const snapshot = JSON.stringify(sim.s);
+  const draw = room => {
+    calls.length = 0;
+    renderer.architecture(room, sim.s);
+    assert.equal(canvasState().depth, 0);
+    return pngs(calls);
+  };
+  assert.deepEqual(visualPlanes.map(row => row.room).sort(), [...rooms.keys()].sort());
+  // All current rooms have a painting. A new id must still fall back safely.
+  const unknown = { ...rooms.get('pad'), id: 'unlisted_room' };
+  assert.deepEqual(draw(unknown), []);
+  assert.equal(images.length, 0);
+  for (const [index, row] of visualPlanes.entries()) {
+    const room = rooms.get(row.room);
+    renderer.cam = 0;
+    assert.deepEqual(draw(room), []);
+    const native = [...calls];
+    const image = images.at(-1);
+    assert.equal(images.length, index + 1);
+    assert.equal(image.src, 'https://example.test/' + row.path);
+    image.complete = true;
+    image.naturalWidth = row.width - 1;
+    image.naturalHeight = row.height;
+    draw(room);
+    assert.deepEqual(calls, native, 'wrong dimensions retain every native draw');
+    image.naturalWidth = row.width;
+    const painted = draw(room);
+    assert.equal(painted.length, 1);
+    assert.deepEqual(calls.slice(0, native.length), native);
+    const [source, x, , width, height] = painted[0].args;
+    assert.equal(source, image);
+    assert.ok(x <= 1e-6 && x + width >= renderer.w - 1e-6, 'unbroken wall');
+    assert.ok(Math.abs(width / height - row.width / row.height) < 1e-6);
+    renderer.cam = Math.max(0, room.width - renderer.w);
+    const moved = draw(room)[0].args;
+    assert.ok(moved[1] + moved[3] >= renderer.w - 1e-6);
+    if (renderer.cam) assert.ok(moved[1] < x && x - moved[1] < renderer.cam);
+    assert.equal(images.length, index + 1, 'cached requests, including pending and failed loads');
+  }
+  assert.deepEqual(draw(rooms.get(visualPlanes[0].room)), [], 'first room was evicted');
+  assert.equal(images.length, visualPlanes.length + 1);
+  assert.equal(JSON.stringify(sim.s), snapshot);
+});
+
+function walkingAssets(id) {
+  return [1, 2, 3, 4].map(n => asset({ id: id + '-walk' + n, file: 'assets/' + id + '-walk' + n + '.png',
+    pose: 'walk' + n, weapon: 'none', targetIds: [id] }));
+}
+
+test('walking requires four distinct unarmed phases for one supported person and all four decodes', async () => {
+  const walk = walkingAssets('anne');
+  const check = assets => validateManifest({ ...empty(), assets });
+  check(walk);
+  assert.throws(() => check(walk.slice(1)), /incomplete walk cycle/);
+  for (const invalid of [{ pose: 'walk5' }, { pose: 'walk2' }, { facing: -1 }, { weapon: 'pulse' },
+    { targetIds: ['anne', 'newt'] }, { targetIds: ['joel'] }, { accessory: 'mug' }, { state: 'dead' }]) {
+    assert.throws(() => check([{ ...walk[0], ...invalid }, ...walk.slice(1)]));
+  }
+  const fixture = await runtime(walk);
+  const registry = fixture.context.ROP_SPRITES;
+  for (const phase of [-1, NaN, Infinity, undefined]) assert.equal(registry.walking('anne', phase), null);
+  for (const status of ['pending', 'error']) {
+    registry.entries[2].status = status;
+    assert.equal(registry.walking('anne', .2), null);
+    fixture.calls.length = 0;
+    fixture.renderer.person(person({ walk: .2 }), 'anne', true);
+    assert.equal(pngs(fixture.calls).length, 0);
+  }
+});
+
+test('motion follows the live walk phase and facing, with native fallback for unsupported actions', async () => {
+  for (const id of ['anne', 'newt', 'brackett', 'paris']) {
+    const { renderer, calls, sim } = await runtime(walkingAssets(id));
+    sim.s.character = id;
+    const prior = JSON.stringify(sim.s);
+    for (const facing of [1, -1]) for (let n = 0; n < 8; n++) {
+      const body = person({ facing, stowed: true, walk: (n + .5) * Math.PI / 2 });
+      const snapshot = JSON.stringify(body);
+      calls.length = 0;
+      renderer.person(body, id, true);
+      const drawn = pngs(calls);
+      assert.equal(drawn.length, 1, id);
+      assert.equal(drawn[0].args.length, 5);
+      assert.ok(drawn[0].args[0].src.endsWith('/' + id + '-walk' + (1 + n % 4) + '.png'));
+      assert.equal(Math.sign(calls.find(c => c.method === 'scale').args[0]), facing);
+      assert.equal(JSON.stringify(body), snapshot);
+      calls.length = 0;
+      renderer.person(body, id, true);
+      assert.equal(pngs(calls).length, 0, 'Stopped actor must not freeze in mid-stride.');
+    }
+    let walk = 20;
+    for (const changes of [{ crouch: true }, { hp: 0 }, { hurt: .5 }, { reload: 1 }, { aim: { x: 1, z: 0 } }]) {
+      calls.length = 0;
+      renderer.person(person({ stowed: true, walk: ++walk, ...changes }), id, true);
+      assert.equal(pngs(calls).length, 0);
+    }
+    assert.equal(JSON.stringify(sim.s), prior);
+    if (id === 'newt') {
+      sim.s.phase = 3;
+      calls.length = 0;
+      renderer.person(person({ walk: ++walk }), id, true);
+      assert.equal(pngs(calls).length, 0);
+    }
+  }
+});
+
+test('stair travel uses its own projected foot position and excludes other connector types and escorts', async () => {
+  const { renderer, calls, sim } = await runtime(walkingAssets('brackett'));
+  renderer.reduced = false;
+  for (const [stage, type, id, expected] of [['travel', 'stairs', 'brackett', true],
+    ['travel', 'lift', 'brackett', false], ['travel', 'ladder', 'brackett', false],
+    ['boarding', 'stairs', 'brackett', false], ['travel', 'stairs', 'civilian', false]]) {
+    sim.s.passages.transit = { stage, type };
+    const before = JSON.stringify(sim.s), projection = renderer.project;
+    calls.length = 0;
+    renderer.connectorActor(180, 320, id, 2);
+    assert.equal(pngs(calls).length, Number(expected));
+    assert.equal(renderer.project, projection);
+    assert.equal(JSON.stringify(sim.s), before);
+    if (expected) {
+      assert.deepEqual(calls.find(c => c.method === 'translate').args, [180, 320]);
+      assert.ok(pngs(calls)[0].args[0].src.endsWith('/brackett-walk2.png'));
+    }
+  }
+  renderer.reduced = true;
+  calls.length = 0;
+  renderer.connectorActor(180, 320, 'brackett', 2);
+  assert.equal(pngs(calls).length, 0);
+});
+
+function wardrobeAssets() {
+  const early = [
+    ...['idle', 'crouch'].map(pose => asset({ id: 'newt-' + pose, pose,
+      targetIds: ['newt'], file: 'assets/newt-' + pose + '.png', weapon: 'none' })),
+    ...walkingAssets('newt')
+  ];
+  const late = early.map(a => ({ ...a, state: 'late', id: a.id.replace('newt-', 'newt-late-'),
+    file: a.file.replace('newt-', 'newt-late-') }));
+  return { early, late };
+}
+
+test('late wardrobe is restricted to Newt and each wardrobe must have its own complete walk', () => {
+  const { early, late } = wardrobeAssets();
+  const check = assets => validateManifest({ ...empty(), assets });
+  check([...early, ...late]);
+  for (const incomplete of [[...early, ...late.slice(0, -1)], [...early.slice(1, -1), ...late]]) {
+    assert.throws(() => check(incomplete), /incomplete walk cycle/);
+  }
+  for (const change of [{ targetIds: ['anne'] }, { targetIds: ['newt', 'anne'] }, { pose: 'stowed' },
+    { category: 'creature' }, { state: 'unknown' }, { facing: -1 }]) {
+    assert.throws(() => check([{ ...late[0], ...change }]));
+  }
+});
+
+test('Newt changes wardrobe at phase 3 across stationary, crouched, ground and stair poses', async () => {
+  const { early, late } = wardrobeAssets();
+  const { renderer, sim, calls } = await runtime([...early, ...late]);
+  renderer.reduced = false;
+  sim.s.character = 'newt';
+  for (const phase of [0, 1, 2, 3, 1]) {
+    sim.s.phase = phase;
+    const before = JSON.stringify(sim.s);
+    const expect = pose => {
+      const images = pngs(calls);
+      assert.equal(images.length, 1);
+      const name = (phase === 3 ? 'newt-late-' : 'newt-') + pose + '.png';
+      assert.ok(images[0].args[0].src.endsWith('/' + name), name);
+    };
+    const facing = phase < 3 ? 1 : -1;
+    for (const pose of ['idle', 'crouch', 'stowed']) {
+      calls.length = 0;
+      const actor = person({ crouch: pose === 'crouch', stowed: pose === 'stowed', facing });
+      renderer.person(actor, 'newt', true);
+      // A moving actor can retain its previous integrated phase for a draw.
+      calls.length = 0;
+      renderer.person(actor, 'newt', true);
+      expect(pose === 'crouch' ? pose : 'idle');
+    }
+    for (let n = 1; n <= 4; n++) {
+      const walk = (n - .5) * Math.PI / 2;
+      calls.length = 0;
+      renderer.person(person({ walk, facing }), 'newt', true);
+      expect('walk' + n);
+      sim.s.passages.transit = { stage: 'travel', type: 'stairs' };
+      calls.length = 0;
+      renderer.connectorActor(180, 320, 'newt', walk, facing);
+      expect('walk' + n);
+      sim.s.passages.transit = null;
+    }
+    assert.equal(JSON.stringify(sim.s), before);
+  }
+});
+
+test('a missing late phase never borrows an early image or disables the early cycle', async () => {
+  const { early, late } = wardrobeAssets();
+  const { context, renderer, sim, calls } = await runtime([...early, ...late]);
+  const registry = context.ROP_SPRITES;
+  registry.entries.find(e => e.asset.id === 'newt-late-walk3').status = 'failed';
+  registry.entries.find(e => e.asset.id === 'newt-late-idle').status = 'failed';
+  sim.s.character = 'newt';
+  sim.s.phase = 3;
+  renderer.reduced = false;
+  for (const walk of [0, .5, 2, 4, 5]) {
+    assert.equal(registry.walking('newt', walk, 'late'), null);
+    assert.equal(registry.walking('newt', walk).asset.state, 'normal');
+    calls.length = 0;
+    renderer.person(person({ walk }), 'newt', true);
+    assert.equal(pngs(calls).length, 0);
+  }
+});
+
+test('low steps alternate by distance, remain independent of upright cycles and retain native fallback', async () => {
+  const { early, late } = wardrobeAssets();
+  const low = ['normal', 'late'].flatMap(state => [1, 2, 3, 4].map(i => {
+    const name = 'newt-' + state + '-sneak' + i;
+    return asset({ id: name, file: 'assets/' + name + '.png', state, weapon: 'none',
+      targetIds: ['newt'], pose: 'sneak' + i });
+  }));
+  const check = assets => validateManifest({ ...empty(), assets });
+  assert.throws(() => check([...early, ...late, ...low.slice(1)]), /incomplete walk cycle/);
+  const anne = low.slice(0, 4).map(a => ({ ...a, targetIds: ['anne'] }));
+  check(anne);
+  assert.throws(() => check(anne.slice(0, 2)), /incomplete walk cycle/);
+  assert.throws(() => check(anne.map(a => ({ ...a, state: 'late' }))));
+  assert.throws(() => check(anne.map(a => ({ ...a, targetIds: ['joel'] }))));
+  const { renderer, calls, context, sim } = await runtime([...early, ...late, ...low]);
+  const registry = context.ROP_SPRITES;
+  renderer.reduced = false;
+  sim.s.character = 'newt';
+  for (const phase of [1, 3]) {
+    sim.s.phase = phase;
+    for (let n = 0; n < 4; n++) {
+      calls.length = 0;
+      renderer.person(person({ crouch: true, walk: n * Math.PI / 2 + .2 }), 'newt', true);
+      const src = pngs(calls)[0].args[0].src;
+      assert.ok(src.endsWith('/newt-' + (phase === 3 ? 'late' : 'normal') + '-sneak' + (n + 1) + '.png'));
+    }
+  }
+  renderer.reduced = true;
+  calls.length = 0;
+  renderer.person(person({ crouch: true, walk: 18 }), 'newt', true);
+  assert.equal(pngs(calls).length, 0);
+  registry.entries.find(e => e.asset.id === 'newt-late-sneak2').status = 'failed';
+  assert.equal(registry.walking('newt', .2, 'late', true), null);
+  assert.equal(registry.walking('newt', .2, 'late').asset.pose, 'walk1');
+  assert.equal(registry.walking('newt', .2, 'normal', true).asset.pose, 'sneak1');
+});
+
+test('Anne can change height without restarting her gait, including turns, stops and failed decodes', async () => {
+  const low = walkingAssets('anne').map(a => ({ ...a, id: a.id.replace('walk', 'sneak'),
+    file: a.file.replace('walk', 'sneak'), pose: a.pose.replace('walk', 'sneak') }));
+  const rest = asset({ id: 'anne-crouch', targetIds: ['anne'], file: 'assets/anne-crouch.png',
+    pose: 'crouch', weapon: 'none' });
+  const { renderer, calls, sim, context } = await runtime([rest, ...walkingAssets('anne'), ...low]);
+  renderer.reduced = false;
+  sim.s.character = 'anne';
+  const before = JSON.stringify(sim.s);
+  function verify(walk, facing, crouch, pose) {
+    calls.length = 0;
+    renderer.person(person({ crouch, walk, facing }), 'anne', true);
+    const images = pngs(calls);
+    assert.equal(images.length, pose ? 1 : 0);
+    if (pose) assert.ok(images[0].args[0].src.endsWith('/anne-' + pose + '.png'), pose);
+  }
+  verify(0, 1, true, 'crouch');
+  for (let n = 0; n < 8; n++) {
+    const facing = n < 4 ? 1 : -1;
+    const walk = n * Math.PI / 2;
+    verify(walk + .1, facing, true, 'sneak' + (n % 4 + 1));
+    verify(walk + .2, facing, false, 'walk' + (n % 4 + 1));
+    verify(walk + .3, facing, true, 'sneak' + (n % 4 + 1));
+    verify(walk + .3, facing, true, 'crouch');
+  }
+  context.ROP_SPRITES.entries.find(e => e.asset.id === 'anne-sneak4').status = 'failed';
+  verify(Math.PI * 4 + .1, 1, true, null);
+  verify(Math.PI * 4 + .2, 1, false, 'walk1');
+  assert.equal(JSON.stringify(sim.s), before);
+});
+
+function runningAssets(id, state = 'normal') {
+  return walkingAssets(id).map(a => {
+    const pose = a.pose.replace('walk', 'run');
+    const name = id + (state === 'late' ? '-late-' : '-') + pose;
+    return { ...a, id: name, file: 'assets/' + name + '.png', pose, state };
+  });
+}
+
+test('sprint cycles must be complete for each outfit and isolated from other gaits', async () => {
+  const check = assets => validateManifest({ ...empty(), assets });
+  const anne = runningAssets('anne'), early = runningAssets('newt'), late = runningAssets('newt', 'late');
+  check([...anne, ...early, ...late]);
+  for (const invalid of [runningAssets('anne', 'late'), runningAssets('joel'), runningAssets('brackett'),
+    [...anne.slice(0, -1), ...walkingAssets('anne')], [...early.slice(1), ...late], [...early, ...late.slice(1)]]) {
+    assert.throws(() => check(invalid));
+  }
+  const { context } = await runtime([...anne, ...early, ...late, ...walkingAssets('newt')]);
+  const registry = context.ROP_SPRITES;
+  registry.entries.find(e => e.asset.id === 'newt-late-run4').status = 'failed';
+  assert.equal(registry.walking('newt', .25, 'late', false, true), null);
+  assert.equal(registry.walking('newt', .25, 'normal', false, true).asset.pose, 'run1');
+  assert.equal(registry.walking('newt', .25, 'normal').asset.pose, 'walk1');
+  assert.equal(registry.walking('newt', .25, 'normal', true, true), null);
+});
+
+test('actual sprint pace, stamina, room, posture and direction govern the painted run', async () => {
+  for (const [id, phase, speed] of [['anne', 0, 250], ['newt', 1, 200], ['newt', 3, 200]]) {
+    const { early, late } = wardrobeAssets();
+    const moving = id === 'anne' ? walkingAssets(id) : [...early, ...late];
+    const outfits = id === 'anne' ? runningAssets(id) : [...runningAssets(id), ...runningAssets(id, 'late')];
+    const { renderer, calls, sim, context } = await runtime([...moving, ...outfits]);
+    renderer.reduced = false;
+    Object.assign(sim.s, { character: id, phase, elapsed: 0, chapter: 1, room: 'hab' });
+    let x = 320, walk = 0, stamina = 100;
+    function step(factor, loss, facing = 1, extra = {}) {
+      const distance = speed * factor * .05;
+      walk += distance / 18; x += facing * distance; stamina -= loss; sim.s.elapsed += .05;
+      const body = person({ x, facing, walk, stamina, ...extra });
+      const snapshot = JSON.stringify([sim.s, body]);
+      calls.length = 0;
+      renderer.person(body, id, true);
+      assert.equal(JSON.stringify([sim.s, body]), snapshot);
+      const images = pngs(calls);
+      if (!images.length) return null;
+      assert.equal(Math.sign(calls.find(c => c.method === 'scale').args[0]), facing);
+      const stem = id + (phase === 3 ? '-late-' : '-');
+      const file = images[0].args[0].src.split('/').at(-1);
+      assert.ok(file.startsWith(stem), file);
+      return file.slice(stem.length, -4);
+    }
+    const frame = () => 1 + Math.floor(walk * 2 / Math.PI) % 4;
+    assert.equal(step(1, 0), 'walk' + frame());
+    for (const dir of [1, -1]) {
+      const seen = new Set();
+      for (let n = 0; n < 12; n++) {
+        const pose = step(1.45, 1.05, dir);
+        assert.equal(pose, 'run' + frame());
+        seen.add(pose);
+      }
+      assert.equal(seen.size, 4);
+    }
+    assert.equal(step(1, 7), 'walk' + frame());
+    assert.equal(step(1.45, 0), 'walk' + frame());
+    sim.s.room = 'pad';
+    assert.equal(step(1.45, 1.05), 'walk' + frame());
+    sim.s.chapter++;
+    assert.equal(step(1.45, 1.05), 'walk' + frame());
+    assert.equal(step(1.45, 1.05, 1, { crouch: true }), null);
+    renderer.reduced = true;
+    assert.equal(step(1.45, 1.05), null);
+    renderer.reduced = false;
+    assert.equal(step(0, 1.05), id === 'anne' ? null : 'idle');
+    context.ROP_SPRITES.entries.find(e => e.asset.pose === 'run4' &&
+      e.asset.state === (phase === 3 ? 'late' : 'normal')).status = 'failed';
+    assert.equal(step(1.45, 1.05), null);
+    assert.equal(step(1, -.75), 'walk' + frame());
+  }
+});
+
+test('only flight frames lift the entire sprite above the native ground anchor', async () => {
+  const poses = runningAssets('anne');
+  poses[0].groundClearance = 4;
+  poses[2].groundClearance = 5;
+  const check = assets => validateManifest({ ...empty(), assets });
+  check(poses);
+  for (const invalid of [0, -1, NaN, Infinity, poses[0].height * .4, '4']) {
+    assert.throws(() => check([{ ...poses[0], groundClearance: invalid }, ...poses.slice(1)]));
+  }
+  assert.throws(() => check([poses[0], { ...poses[1], groundClearance: 4 }, ...poses.slice(2)]));
+  const { renderer, calls, context } = await runtime(poses);
+  const sprites = context.ROP_SPRITES;
+  for (const [i, entry] of sprites.entries.entries()) for (const facing of [1, -1]) {
+    calls.length = 0;
+    assert.ok(sprites.draw(renderer.ctx, entry, { x: 120, y: 240, facing, scale: 1.5 }));
+    const translate = calls.find(c => c.method === 'translate');
+    assert.deepEqual(translate.args, [120, 240 - [4, 0, 5, 0][i] * 1.5]);
+  }
+});
+
+test('the native import commits session UI changes only after loading and preserves new storage warnings', async () => {
+  const html = await readFile(join(visual, 'JOUER.html'), 'utf8');
+  const start = html.indexOf('function clearNotice()');
+  const end = html.indexOf('function stored()', start);
+  const importer = html.split('\n').find(line => line.startsWith("$('import-file').addEventListener('change'"));
+  assert.ok(start >= 0 && end > start && importer);
+  assert.equal(html.split('restoreSessionView();').length - 1, 5);
+  assert.ok(html.includes('restoreSessionView();started=true;if(!resume)replaceStored();'));
+  assert.ok(html.includes('sim.retry();restoreSessionView();closeDialog(true);'));
+  assert.ok(html.includes('sim.nextChapter();restoreSessionView();events();'));
+  assert.ok(html.includes('C.parseSave(text);sim.load(text);restoreSessionView();started=true;'));
+  const classes = new Set(['visible']);
+  const notice = { textContent: 'previous', classList: {
+    add: value => classes.add(value), remove: value => classes.delete(value)
+  } };
+  let change, buttons;
+  const noop = () => {};
+  const nodes = { notice, menu: {}, 'import-file': {
+    addEventListener(event, handler) { assert.equal(event, 'change'); change = handler; }
+  } };
+  const ui = {
+    $: id => nodes[id], root: { ROP_MOBILITY: { mounted: s => s.driver } },
+    C: { parseSave: text => JSON.parse(text) },
+    sim: { s: { player: { crouch: false } }, load(text) { this.s = JSON.parse(text); } },
+    noticeTimer: 3, crouchToggle: true, mapMode: 'local', mapLevel: '1',
+    mapFocus: 'pad', renderer: { room: 'pad' }, started: true, storageBroken: false,
+    openDialog(kind, title, body, actions) { assert.equal(kind, 'confirmImport'); buttons = actions; },
+    closeDialog: noop, playingUi: noop, renderHud: noop, save: noop, briefing: noop,
+    replaceStored() { ui.notify('fresh warning'); }
+  };
+  vm.runInNewContext(html.slice(start, end) + '\n' + importer, ui);
+  const choose = text => change({ target: { files: [{ size: text.length, text: async () => text }] } });
+  const payload = JSON.stringify({ status: 'playing', player: { crouch: false } });
+  await choose(payload);
+  buttons[0].run();
+  assert.deepEqual([notice.textContent, ui.noticeTimer, ui.mapFocus, ui.crouchToggle], ['previous', 3, 'pad', true]);
+  await choose('invalid');
+  assert.ok(notice.textContent.startsWith('Sauvegarde refusée') && classes.has('visible'));
+  assert.deepEqual([ui.mapMode, ui.mapLevel, ui.mapFocus, ui.renderer.room], ['local', '1', 'pad', 'pad']);
+  await choose(payload);
+  buttons[1].run();
+  assert.deepEqual([ui.mapMode, ui.mapLevel, ui.mapFocus, ui.renderer.room], ['colony', 'all', null, '']);
+  assert.equal(ui.crouchToggle, false);
+  assert.ok(classes.has('visible'));
+  assert.deepEqual([notice.textContent, ui.noticeTimer], ['fresh warning', 4.5]);
+  ui.replaceStored = noop;
+  for (const driver of [false, true]) {
+    await choose(JSON.stringify({ status: 'playing', driver, player: { crouch: true } }));
+    buttons[1].run();
+    assert.equal(ui.crouchToggle, !driver);
+    assert.equal(classes.has('visible'), false);
+    assert.deepEqual([notice.textContent, ui.noticeTimer], ['', 0]);
+  }
+});
+
+const fieldGuide = require(join(visual, 'exploration-hud.js'));
+const guideModel = require(join(src, 'core.js'));
+const guideData = require(join(src, 'data.js'));
+
+test('the guide resolves every objective and tracked job step on both playable floors without mutating state', () => {
+  const goals = new Set(), steps = new Set();
+  function check(sim, id, kind) {
+    // The native HUD initializes resident positions during its first query.
+    const current = sim.candidates()[0] ?? null;
+    const previous = JSON.stringify(sim.s);
+    const info = fieldGuide.reading(sim, guideModel, null, current);
+    assert.equal(info.goal.kind, kind);
+    assert.equal(info.target.id, id);
+    assert.ok(info.ready || info.path.length > 0, id);
+    assert.ok(Number.isFinite(info.distance), id);
+    if (sim.s.mode === 'classic') assert.ok(info.path.every(p => p.z === .7));
+    assert.equal(JSON.stringify(sim.s), previous);
+  }
+  for (const mode of ['hybrid', 'classic']) {
+    for (const chapter of guideData.chapters) {
+      for (const [index, objective] of chapter.objectives.entries()) {
+        const state = guideModel.createState('story', mode);
+        Object.assign(state, { room: objective.room, character: chapter.character, phase: chapter.phase,
+          chapter: chapter.index, objective: index, visited: [objective.room] });
+        check(new guideModel.Simulation(state), objective.id, 'mission');
+        goals.add(objective.id);
+      }
+    }
+    for (const job of guideData.jobs) {
+      for (const [n, step] of job.steps.entries()) {
+        const state = guideModel.createState('story', mode);
+        const chapter = guideData.chapters[job.childOnly ? 6 : 1];
+        Object.assign(state, { room: step.room, chapter: chapter.index, phase: chapter.phase,
+          character: chapter.character, visited: [step.room] });
+        state.exploration.jobs[job.id] = n;
+        const sim = new guideModel.Simulation(state);
+        assert.equal(sim.trackJob(job.id), true);
+        check(sim, step.id, 'detour');
+        steps.add(step.id);
+      }
+    }
+  }
+  const metrics = require('./river-of-pain-manifest.json').coveragePass19;
+  assert.deepEqual(metrics.map(r => r.after), [goals.size, steps.size, 12, 4]);
+  assert.deepEqual(metrics.map(r => r.total), [49, 18, 12, 4]);
+  assert.ok(metrics.every(r => r.before === 0));
+});
+
+test('only the first interaction can light the arrival ring and the active room determines the exit', () => {
+  const sim = new guideModel.Simulation(guideModel.createState('story', 'hybrid'));
+  const read = () => fieldGuide.reading(sim, guideModel);
+  assert.equal(read().symbol, '→');
+  assert.ok(read().distance > 330);
+  Object.assign(sim.s.player, { x: 667, z: .81 });
+  assert.equal(read().ready, true);
+  assert.equal(read().symbol, 'E');
+  const candidates = sim.candidates.bind(sim);
+  sim.candidates = () => [{ type: 'object', ref: { id: 'other' } }, ...candidates()];
+  assert.equal(read().ready, false);
+  sim.candidates = candidates;
+  sim.s.objective++;
+  assert.equal(read().route.at(-1), sim.objective.room);
+  assert.equal(read().target.to, read().route[1]);
+  sim.s.passages.transit = { stage: 'travel' };
+  assert.equal(read(), null);
+  sim.s.passages.transit = null;
+  sim.s.systems.hiding = 'cover';
+  assert.equal(read(), null);
+  sim.s.status = 'complete';
+  sim.s.systems.hiding = null;
+  assert.equal(read(), null);
+});
+
+test('all twelve stored markers can be selected, and stale references cannot survive replacement or import', () => {
+  const sim = new guideModel.Simulation(guideModel.createState('story', 'hybrid'));
+  const pins = sim.s.systems.markers;
+  for (let n = 0; n < 12; ++n) {
+    sim.s.player.x += 5;
+    assert.equal(sim.dropMarker(), true);
+  }
+  assert.equal(pins.length, 12);
+  const oldest = pins[0];
+  for (const pin of pins) {
+    const cue = fieldGuide.reading(sim, guideModel, pin);
+    assert.equal(cue.target, pin);
+    assert.equal(cue.goal.kind, 'marker');
+  }
+  assert.equal(fieldGuide.reading(sim, guideModel, pins.at(-1)).symbol, '✓');
+  assert.equal(sim.dropMarker(), true);
+  assert.equal(fieldGuide.destination(sim, oldest).kind, 'mission');
+  const restored = new guideModel.Simulation(guideModel.parseSave(sim.save()).state);
+  assert.equal(restored.s.systems.markers.length, 12);
+  assert.equal(fieldGuide.destination(restored, pins[1]).kind, 'mission');
+});
+
+test('an unavailable detour, a blocked local route and an active escort produce safe guidance', () => {
+  const sim = new guideModel.Simulation(guideModel.createState('story', 'hybrid'));
+  assert.ok(sim.trackJob(guideData.jobs.find(j => j.childOnly).id));
+  assert.equal(fieldGuide.destination(sim).kind, 'mission');
+  const blocked = fieldGuide.reading(sim, { ...guideModel, localPath: () => [] });
+  assert.equal(blocked.point, undefined);
+  assert.equal(blocked.ready, false);
+  sim.s.escort = { goal: 'ops', name: 'Essai', x: 300, z: .7, room: sim.s.room };
+  assert.equal(fieldGuide.destination(sim).kind, 'escort');
+  assert.equal(fieldGuide.reading(sim, guideModel).route.at(-1), 'ops');
 });

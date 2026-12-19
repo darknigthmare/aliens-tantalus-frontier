@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-14",
+  "title": "Alien Earth V12 · Wendy en tenue de sauvetage",
+  "baselineCommit": "4a171aa42d14544370e9baa804eaf24bf2f4c680",
+  "production": {
+    "totalPngs": 142,
+    "pngBytes": 285311222,
+    "newPngs": 4,
+    "newBytes": 7915092,
+    "javascriptModules": 30,
+    "runtimeFiles": 174,
+    "sourceFiles": 338,
+    "saveSchemaChanged": false,
+    "screenExactCertification": false,
+    "productionDeployment": false
+  },
+  "source": {
+    "path": "modules/alien-earth/v12/assets/raster-v12/wendy-idle.png",
+    "bytes": 1635742,
+    "sha256": "7e0bb40b9b67f78f52ea79fe86ef1941a4e7ca8c78e468a47244d4393d4e4fe8"
+  },
+  "newSheets": [
+    {
+      "id": "wendy-walk-left",
+      "label": "Wendy · Marche vers la gauche",
+      "frames": 4,
+      "path": "modules/alien-earth/v12/assets/raster-v12/wendy-walk-left.png",
+      "bytes": 1916286,
+      "sha256": "63e0152f42c05e67c9147c86320c4ea6086d65296117cd48bacfa325f2215eda"
+    },
+    {
+      "id": "wendy-walk-right",
+      "label": "Wendy · Marche vers la droite",
+      "frames": 4,
+      "path": "modules/alien-earth/v12/assets/raster-v12/wendy-walk-right.png",
+      "bytes": 1955765,
+      "sha256": "fc2e82774e247522bc835dcbf44cb78d627ed8fc135b7c6342e6a92cfabad32b"
+    },
+    {
+      "id": "wendy-run-left",
+      "label": "Wendy · Course vers la gauche",
+      "frames": 4,
+      "path": "modules/alien-earth/v12/assets/raster-v12/wendy-run-left.png",
+      "bytes": 2021996,
+      "sha256": "3f52f3a4c98617afbc935978881c48d51d04cd4530a1ea93ae865b0325b0436f"
+    },
+    {
+      "id": "wendy-run-right",
+      "label": "Wendy · Course vers la droite",
+      "frames": 4,
+      "path": "modules/alien-earth/v12/assets/raster-v12/wendy-run-right.png",
+      "bytes": 2021045,
+      "sha256": "f913604bd80f02fb9da5b9a7e879ccd9150a3aab001e6efb6aaa2705aba3ae1a"
+    }
+  ],
+  "art": {
+    "method": "Quatre adaptations ImageGen de la pose de secours fournie par le projet. Les originaux RGBA sont conservés sans retouche. Les appuis, le visage et le mouvement de la peluche sont interprétés.",
+    "poses": 16,
+    "animatedHumanCostumes": 1,
+    "humanCostumes": 26,
+    "creatureSheetsUnchanged": 18,
+    "creaturePosesUnchanged": 72
+  },
+  "integration": {
+    "chapter": "C03",
+    "rooms": [
+      "R09",
+      "R10",
+      "R11",
+      "R12",
+      "R37",
+      "R38"
+    ],
+    "guide": "Dossiers de Neverland → Personnes → Wendy → Étude du mouvement",
+    "movement": "Le déplacement du joueur dans le moteur règle le choix de l’allure et la pose. La commande tactile ⇧ active la course au même titre que Maj.",
+    "fallback": "Les actions particulières, le portage, les conduits, les autres costumes et la réduction des mouvements conservent le rendu antérieur.",
+    "files": [
+      {
+        "path": "modules/alien-earth/v12/index.html",
+        "bytes": 65375,
+        "sha256": "2b22e4a9b3aa1a3408e456446ef8276769917b6347774d049ac1bd13e3e104fb"
+      },
+      {
+        "path": "modules/alien-earth/v12/src/alien-earth-renderer.js",
+        "bytes": 32039,
+        "sha256": "c49b4a7d7b610bf6c0e5df57192db512041c34d354711c11a95175699f7a8f8d"
+      },
+      {
+        "path": "modules/alien-earth/v12/src/alien-earth-raster-v12.js",
+        "bytes": 47111,
+        "sha256": "f936c98b18cc8e559093cb4710ee82561b79935da3983eec40debfede978818f"
+      },
+      {
+        "path": "modules/alien-earth/v12/src/alien-earth-strides-pass17.js",
+        "bytes": 3613,
+        "sha256": "3252e7c55268ef1910026a0521626c40cc03916097ae94c1e0cf851269b3f69d"
+      },
+      {
+        "path": "modules/alien-earth/v12/src/alien-earth-ui.js",
+        "bytes": 102252,
+        "sha256": "34457e93741e69453fb3c0cc7420af2c6c66e7780a6e068c65148647a5b38d87"
+      },
+      {
+        "path": "modules/alien-earth/v12/tests/strides-pass17.test.mjs",
+        "bytes": 6037,
+        "sha256": "c428e7e08f812fa73eb846c424b9e3d1c0d2d6082df8f726f513e29621d97129"
+      },
+      {
+        "path": "scripts/qa-earth-strides-pass17-20261214.py",
+        "bytes": 11452,
+        "sha256": "9064a3f3de76e9cc1b02b68b6ac243e1aa308aba8168822822e678af93f6bfbc"
+      }
+    ]
+  },
+  "verification": {
+    "moduleTests": {
+      "command": "node --test --test-concurrency=1 modules/alien-earth/v12/tests/*.test.mjs",
+      "passed": 1306,
+      "failed": 0,
+      "skipped": 0
+    },
+    "assetChecks": {
+      "pngSha256AndHeader": 142,
+      "rgba8": 70,
+      "rgb8": 72,
+      "distinct": 142
+    },
+    "chromium": {
+      "version": "154.0.8037.57",
+      "script": "scripts/qa-earth-strides-pass17-20261214.py",
+      "scope": "Module source servi en HTTP local. Les six essais au clavier utilisent les salles et points de départ déclarés du pilote. La simulation tourne normalement pendant les mesures, puis le pilote fige une image pour la capture.",
+      "rounds": [
+        {
+          "room": "R09",
+          "sheet": "wendy-walk-left",
+          "speed": -225.0,
+          "frames": [
+            1,
+            2,
+            3,
+            0
+          ]
+        },
+        {
+          "room": "R10",
+          "sheet": "wendy-walk-right",
+          "speed": 225.0,
+          "frames": [
+            1,
+            2,
+            3,
+            0
+          ]
+        },
+        {
+          "room": "R11",
+          "sheet": "wendy-run-left",
+          "speed": -321.75,
+          "frames": [
+            1,
+            2,
+            3,
+            0
+          ]
+        },
+        {
+          "room": "R12",
+          "sheet": "wendy-run-right",
+          "speed": 321.75,
+          "frames": [
+            1,
+            2,
+            3,
+            0
+          ]
+        },
+        {
+          "room": "R37",
+          "sheet": "wendy-walk-left",
+          "speed": -225.0,
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "room": "R38",
+          "sheet": "wendy-walk-right",
+          "speed": 225.0,
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "keyboardCases": 6,
+      "keyboardFrames": 24,
+      "distinctFrames": 16,
+      "pauseAndResume": true,
+      "reducedMotion": true,
+      "lowDuct": "R51",
+      "crouch": "R10",
+      "errors": [],
+      "noSaveChanges": true,
+      "deliberateFailure": {
+        "asset": "wendy-walk-right.png",
+        "error": "image-load-failed",
+        "draws": 0,
+        "movementContinued": true
+      },
+      "manualGuide": {
+        "widths": {
+          "fr": 1280,
+          "en": 390
+        },
+        "sheetsPerLanguage": 4,
+        "framesObservedPerSheet": [
+          3,
+          0,
+          1,
+          2,
+          3
+        ],
+        "checkedBounds": [
+          320,
+          180
+        ]
+      },
+      "touch": {
+        "width": 390,
+        "language": "en",
+        "action": "ShiftLeft+ArrowRight",
+        "resumedSave": true,
+        "qaHook": false,
+        "released": true,
+        "sheet": "wendy-run-right",
+        "room": "R09",
+        "scope": "Reprise depuis le titre avec un point de départ déclaré en mémoire locale, dans un contexte tactile sans interface QA. Deux doigts maintenus puis relâchés."
+      },
+      "screenshots": [
+        {
+          "file": "people-en.png",
+          "width": 390,
+          "height": 800,
+          "sha256": "dffa1f4887b1b095588b3f078bddb678ef6754ccde23625cfae9cb618dc9bd4f"
+        },
+        {
+          "file": "people-fr.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "20d672ed9f801edffbec34e4a45511fcd6dc3dab398dfdb5532717f4d0d399b8"
+        },
+        {
+          "file": "touch-en.png",
+          "width": 390,
+          "height": 800,
+          "sha256": "e6ee1305f5d1b7e8ab8c151c32b040e40cd7c6f12cacb0741243cbe82e163bb4"
+        },
+        {
+          "file": "wendy-run-left-R11.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "2f73f4662dade27834d5a884c62f720d42a23fbf1ec7cc1f9488a752d130ad5b"
+        },
+        {
+          "file": "wendy-run-right-R12.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "1d680a7846523f6b9e6b627343a3a5332da8a387c66237dc14106100d70c44f9"
+        },
+        {
+          "file": "wendy-walk-left-R09.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "653d07d2a33ce315cf5bada88b79023865033bf3b8ee0129dcc12c6b072f7020"
+        },
+        {
+          "file": "wendy-walk-right-R10.png",
+          "width": 1280,
+          "height": 800,
+          "sha256": "845d9d177e64e508b7c7fa59231256e45cf2b91c20272614cdcfcb3f3e2c3c65"
+        }
+      ]
+    }
+  },
+  "remaining": [
+    "Les 25 autres tenues attendent leurs cycles PNG.",
+    "Transitions et vues en profondeur, fidélité des détails et cadence filmée restent à comparer aux références.",
+    "Le contrôle du chapitre utilise des points de départ déclarés. La campagne continue reste à parcourir."
+  ]
+}

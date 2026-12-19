@@ -145,6 +145,10 @@ import { mountLetheContinuityV163 } from './campaign-lethe-continuity-ui-v163.js
 import { withHubMotionTrackerV160 } from './motion-tracker-v160.js';
 import { GameEngine } from './game-production-runtime.js';
 import { bindTacticalReloadButtonV77 } from './mission-input-v77.js';
+import { mountFrontsPass15 } from './fronts-ui-pass15.js';
+import { expeditionsPass14 } from './fronts-ui-pass14.js';
+import { mountFrontsPass13 } from './fronts-ui-pass13.js';
+import { cinematicScorePass12, eventScorePass12, missionScorePass12 } from './music-score-pass12.js';
 import { resolveViewAudioSceneV77 } from './audio-assets-v77.js';
 import { buildMissionLevelV52 } from './mission-levels-v52.js';
 import { missionDeploymentLogV188, JERI_SOLO_BRIEFING_V188 } from './mission-deployment-log-v188.js';
@@ -949,7 +953,16 @@ function setupXenoTrialsUiV96() {
 
 // Once the story ending is reached, the briefing table plays the ending theme (also after a cinematic).
 function viewAudioSceneV188(name) {
-  return ['operations', 'command'].includes(name) && storyEndingReachedV188(saveSystem.data) ? 'ending' : resolveViewAudioSceneV77(name);
+  return ['operations', 'command'].includes(name) && storyEndingReachedV188(saveSystem.data) ? 'ending'
+    : name === 'play' && !standaloneContext ? missionScorePass12(saveSystem.data.strategy?.currentOperation)
+    : name === 'hub' && !standaloneContext && hubEngine.isPortMeridienV90?.() ? 'colony'
+    : name === 'hub' && !standaloneContext && hubEngine.isAsphodeleV188?.() ? 'orbital'
+    : resolveViewAudioSceneV77(name, name === 'hub' ? shipMusicContextPass11() : null);
+}
+function shipMusicContextPass11() {
+  if (standaloneContext || hubEngine.isPortMeridienV90?.() || hubEngine.isAsphodeleV188?.()) return null;
+  const ship = saveSystem.data.hub;
+  return { roomId: (hubEngine.running && hubEngine.currentRoom?.()?.id) || ship.roomId, activeCrisis: ship.activeCrisis };
 }
 function showView(name) {
   name = resolvePlayerViewV110(name, developerModeV110);
@@ -973,6 +986,7 @@ function showView(name) {
   if (name !== 'play') squadCommandDockV132?.close({ restoreFocus: false });
   closeHubDialogue({ resume: false, restoreFocus: false });
   closeHubStation({ resume: false });
+  if (name !== 'command') document.querySelector('dialog[data-front-pass13][open]')?.close();
   if (activeView === 'play' && name !== 'play') engine.stop();
   if (name !== 'armory') disposePlayerAppearancePreviewV126();
   if (activeView === 'hub' && name !== 'hub') hubEngine.stop();
@@ -1341,7 +1355,8 @@ function playStoryCinematicV188(id, { once = true, record = true, context = {} }
   const restore = cinematicReturnV188 = outer
     ? { ...outer, resumeHub: outer.resumeHub || resumeHub, resumeMission: outer.resumeMission || resumeMission }
     : { viewBefore: activeView, sceneBefore: audio.scene, resumeHub, resumeMission };
-  const music = CINEMATICS_V188[id].music;
+  const music = ['cin-qz17-retour', 'cin-20', 'cin-20-rook'].includes(id) ? 'inquiry'
+    : /^cin-(60|90-)/.test(id) ? cinematicScorePass12(id, CINEMATICS_V188[id].music) : CINEMATICS_V188[id].music;
   if (music) audio.setMusicMoodV188(music); else audio.stopMusic?.(0.6);
   return cinematicPlayerV188.play(id, { language: document.documentElement.lang, context, onCue: cue => audio.cue(cue),
     reducedMotion: Boolean(saveSystem.data?.settings?.reducedMotion || globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) }).then(result => {
@@ -1354,7 +1369,7 @@ function playStoryCinematicV188(id, { once = true, record = true, context = {} }
     if (restore.resumeHub && activeView === 'hub') hubEngine.resume();
     if (restore.resumeMission && activeView === 'play' && engine.running && engine.paused) engine.togglePause();
     audio.restoreMoodV188(cinematicReturnSceneV188({ viewBefore: restore.viewBefore, viewAfter: activeView,
-      sceneBefore: restore.sceneBefore, viewScene: viewAudioSceneV188(activeView) }));
+      sceneBefore: restore.sceneBefore, viewScene: viewAudioSceneV188(activeView), cinematicScore: music }));
     return result;
   });
 }
@@ -1649,6 +1664,7 @@ function launchTitleDlcV188(entry, label, button) {
 }
 
 function showTitleScreen() {
+  document.querySelector('dialog[data-front-pass13][open]')?.close();
   disposePlayerAppearancePreviewV126();
   refugeControllerV87.close();
   closeHubDialogue({ resume: false, restoreFocus: false });
@@ -1714,6 +1730,43 @@ function renderCommand() {
     .map(message => `<article class="alert-item travel-message-v188" data-travel-message-v188="${escapeHtml(message.kind)}"><span>${escapeHtml(message.label)}</span><div><strong>${escapeHtml(message.from)}</strong><p>${escapeHtml(message.body)}${message.kind === 'colony' && ageingLineV188(saveSystem.data, 'colony', langV188) ? ` ${escapeHtml(ageingLineV188(saveSystem.data, 'colony', langV188))}` : ''}</p></div></article>`).join('');
   byId('frontier-alerts').innerHTML = lateV188 + (saveSystem.data.galaxy.alerts || []).slice(0, 6).map((alert) => `<article class="alert-item"><span>${escapeHtml(alert.severity || 'info')}</span><div><strong>${escapeHtml(alert.type || 'signal')}</strong><p>${escapeHtml(alert.message || '')}</p></div></article>`).join('') || '<p class="detail-copy">Aucune alerte stratégique.</p>';
   renderCommandMissionsV110();
+  const remoteOptions = {
+    anchor: byId('story-dossier-v188'), getSave: () => saveSystem.data, owner: currentOwnerV84,
+    canAct: owner => activeView === 'command' && ownsTimelineV84(owner) && !saveSystem.recoveryNeeded
+      && !standaloneContext && !creatorOwnerV84 && !cinematicReturnV188 && !cinematicPlayerV188.active,
+    commit: frontsPass13 => {
+      try { saveSystem.commit({ frontsPass13 }); return true; }
+      catch (error) { toast(error.message); return false; }
+    },
+    music: scene => audio.setMusicMoodV188(scene),
+    sfx: id => audio.cue(id),
+    restore: () => { if (['hearing', 'inquiry', 'reserve'].includes(audio.scene)) audio.restoreMoodV188(viewAudioSceneV188('command')); }
+  };
+  const showReturns = () => mountFrontsPass15({
+    ...remoteOptions, anchor: byId('fronts-pass14'),
+    commit: patch => {
+      try { saveSystem.commit(patch); return true; }
+      catch (error) { toast(error.message); return false; }
+    },
+    refresh: renderCommand,
+    restore: () => {
+      if (['queens', 'deep'].includes(audio.scene)) audio.restoreMoodV188(viewAudioSceneV188('command'));
+    }
+  });
+  mountFrontsPass13(remoteOptions);
+  mountFrontsPass13({
+    ...remoteOptions, anchor: byId('fronts-pass13'), missions: expeditionsPass14,
+    commit: frontsPass14 => {
+      try { saveSystem.commit({ frontsPass14 }); }
+      catch (error) { toast(error.message); return false; }
+      showReturns();
+      return true;
+    },
+    restore: () => {
+      if (expeditionsPass14.scores.includes(audio.scene)) audio.restoreMoodV188(viewAudioSceneV188('command'));
+    }
+  });
+  showReturns();
 }
 
 const COLONY_REASONS_V188 = {
@@ -2021,7 +2074,10 @@ function openStationCassiusHearingV188() {
   const lang = document.documentElement.lang === 'en' ? 'en' : 'fr';
   const resume = activeView === 'play' && engine.running && !engine.paused;
   if (resume) engine.togglePause();
+  const beforeHearing = audio.scene;
+  audio.setMusicMoodV188('cassius');
   const close = () => {
+    if (activeView === 'play' && audio.scene === 'cassius') audio.restoreMoodV188(beforeHearing);
     if (resume && activeView === 'play' && engine.running && engine.paused) engine.togglePause();
     engine.resolveStationCassiusHearingV188?.(confrontationOutcomeV188(saveSystem.data, id));
   };
@@ -2343,8 +2399,13 @@ function openAct5AudienceV188() {
     reducedMotion: Boolean(saveSystem.data.settings?.reducedMotion || globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches),
     getView: () => confrontationViewV188(saveSystem.data, ACT5_AUDIENCE_ID_V188, lang),
     onMove: pieceId => { let move = null; commitCandidateV188(candidate => { move = playConfrontationMoveV188(candidate, ACT5_AUDIENCE_ID_V188, pieceId); return move ? true : false; }); return move; },
-    onClose: () => { act5FlowOpenV188 = false; queueMicrotask(() => act5OnViewV188()); } });
-  if (!dialog) act5FlowOpenV188 = false;
+    onClose: () => {
+      if (audio.scene === 'hearing') audio.restoreMoodV188(viewAudioSceneV188(activeView));
+      act5FlowOpenV188 = false;
+      queueMicrotask(() => act5OnViewV188());
+    } });
+  if (dialog) audio.setMusicMoodV188('hearing');
+  else act5FlowOpenV188 = false;
 }
 function openAct5CouncilV188() {
   if (document.querySelector('[data-act5-scene-v188]')) return;
@@ -3538,6 +3599,12 @@ function translateObjectiveV185(kind, objective) {
 
 function renderHubStatus(status = lastHubStatus) {
   lastHubStatus = status || lastHubStatus;
+  // Crossing the briefing threshold or resolving a crisis changes the score
+  // in place. A running cinematic owns its music until the normal return.
+  if (activeView === 'hub' && hubEngine.running && !cinematicReturnV188 && !cinematicPlayerV188.active) {
+    const mood = viewAudioSceneV188('hub');
+    if (mood !== audio.scene) audio.setMusicMoodV188(mood);
+  }
   const deck = status?.deck ?? saveSystem.data.hub.deck;
   const room = status?.roomName || HUB_DECKS[deck]?.rooms.find((entry) => entry.id === saveSystem.data.hub.roomId)?.name || saveSystem.data.hub.roomId;
   byId('hub-deck-label').textContent = tFromFrenchV185(status?.deckName || HUB_DECKS[deck]?.name || `PONT ${deck + 1}`);
@@ -3782,8 +3849,8 @@ function renderAll() {
   renderVehicles();
   renderCrew();
   if (!costumeArchivesUiV119) costumeArchivesUiV119 = new CostumeArchivesUiV119({ root: byId('costume-archives-v119'), COSTUMES,
-    onOpenAppearance: presetId => {
-      appearanceOwnerV126 = 'player';
+    onOpenAppearance: (presetId, owner = 'player') => {
+      appearanceOwnerV126 = owner === 'coop' ? 'coop' : 'player';
       showView('armory');
       if (activeView !== 'armory') return;
       const panel = byId('player-appearance-v126');
@@ -3872,7 +3939,18 @@ function setupMissionArchiveOverlayV68() {
 }
 
 function setupArchiveRelayReaderV122() {
-  archiveRelayReaderV122 ||= new ArchiveRelayReaderV122({ engine, canvas: byId('game-canvas') });
+  let beforeAnalysis = null;
+  archiveRelayReaderV122 ||= new ArchiveRelayReaderV122({ engine, canvas: byId('game-canvas'),
+    onAnalysis: (opened, resume) => {
+      if (opened) {
+        beforeAnalysis = audio.scene;
+        audio.setMusicMoodV188('inquiry');
+      } else {
+        if (resume && activeView === 'play' && audio.scene === 'inquiry') audio.restoreMoodV188(beforeAnalysis);
+        beforeAnalysis = null;
+      }
+    }
+  });
   return archiveRelayReaderV122;
 }
 
@@ -4143,6 +4221,7 @@ function destroyMissionInsertionUiV62() {
 function discardProfileRuntimeV78() {
   // Revoke all callbacks BEFORE any close/stop hook can attempt persistence.
   profileEpochV78 += 1;
+  document.querySelector('dialog[data-front-pass13][open]')?.close();
   missionOwnerV78 = null;
   hubOwnerV84 = null;
   bioforgeOwnerV84 = null;
@@ -4930,10 +5009,11 @@ function handleGameEvent(event) {
     const captionV188 = saveSystem.data.settings.subtitles ? soundCaptionV188(cueV188, document.documentElement.lang) : null;
     if (captionV188) engine.pushCaption?.('sound', captionV188);
   }
-  if (event.type === 'tension-phase-v188') audio.setMusicMoodV188(event.phase === 'peak' ? 'alert'
-    : event.phase === 'relax' || event.register === 'horror' ? 'calm' : 'mission');
-  if (enemyV188?.isBoss || event.type === 'mecha-boss-warning-v131') audio.setMusicMoodV188('boss');
-  if (event.type === 'boss-defeated' || event.type === 'mecha-boss-defeated-v131') audio.setMusicMoodV188('mission');
+  if (activeView === 'play' && !cinematicReturnV188 && !cinematicPlayerV188.active) {
+    const operation = standaloneContext ? null : saveSystem.data.strategy?.currentOperation;
+    const score = eventScorePass12(operation, event, audio.scene, enemyV188?.isBoss);
+    if (score) audio.setMusicMoodV188(score);
+  }
   // Act I cinematics (bible §5.1): approach at insertion, the opened cradle on the maintenance route.
   // V-7d-b: entered by the aft quay (landing site `sas-arriere`), QZ-17 opens on the variant of CIN-10.
   if (event.type === 'special-operation-started' && event.campaignId === 'special-narrative-qz17' && engine.landingSiteV188?.siteId === 'sas-arriere') void playStoryCinematicV188(addedQz17ApproachCinematicV188('sas-arriere'));
@@ -6048,6 +6128,20 @@ function bind() {
       catch (error) { toast(error.message); }
     }
   };
+  // Both panels share the command view. Enter by keyboard or pointer and
+  // restore the table on the next selection outside these two panels.
+  for (const id of ['story-dossier-v188', 'colony-reconstruction-v188']) byId(id)?.setAttribute('tabindex', '0');
+  function tableSelectionPass12(event) {
+    if (document.querySelector('dialog[data-front-pass13][open]')) return;
+    if (activeView !== 'command' || cinematicReturnV188 || cinematicPlayerV188.active || act5FlowOpenV188) return;
+    const panel = event.target.closest?.('[data-panel="command"]');
+    if (!panel) return;
+    if (event.target.closest('#story-dossier-v188')) audio.setMusicMoodV188('inquiry');
+    else if (event.target.closest('#colony-reconstruction-v188')) audio.setMusicMoodV188('colony');
+    else if (['inquiry', 'colony'].includes(audio.scene)) audio.setMusicMoodV188(viewAudioSceneV188('command'));
+  }
+  document.addEventListener('focusin', tableSelectionPass12);
+  document.addEventListener('click', tableSelectionPass12);
   all('[data-close-hub-station]').forEach((button) => {
     button.onclick = () => closeHubStation();
   });

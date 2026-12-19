@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "version": "0.10.12",
+  "date": "2026-12-13",
+  "parentCommit": "94cb829c938c4e5ef81c62ca14fa2d7f96999aae",
+  "newOriginalPngs": 6,
+  "successfulImageCalls": 6,
+  "supersededCandidates": [],
+  "refusedNewAssetIds": [],
+  "generator": "image_gen",
+  "transparentBackground": true,
+  "pixelEditing": false,
+  "canonicalOneToOneCertified": false,
+  "projectSources": [
+    {
+      "path": "dlc/sea-of-sorrows/data/campaign.json",
+      "sha256": "9e6a975031967dc2a18709f24e6cc23523c2418c827c8af6ac09a63e6a0bddf0"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/src/core.js",
+      "sha256": "987dfd21417803619c2dfbe655f9daba090684d88a27ae3f406cf7988fb7001d"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/equipment/shutter-control.png",
+      "sha256": "55b7ced4991e520902caf3edcaa1de4ce462da9222ad653437a95d267c34d4b7"
+    }
+  ],
+  "assets": [
+    {
+      "id": "planets/earth-orbital",
+      "label": "Retour sur Terre",
+      "path": "dlc/sea-of-sorrows-visual/sprites/planets/earth-orbital.png",
+      "sha256": "b67b84d174a2d8fb281bb6996b33eaea9c2feebbad4060f3de1da113fb42b6da",
+      "sizeBytes": 2306330,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Available travel links from the campaign.",
+      "adaptation": "Artwork created for this game. Not a canonical model.",
+      "roomIds": [
+        "s03",
+        "s04"
+      ],
+      "prompt": "Single original industrial science-fiction game inventory illustration, detailed hand painted retro futurism, light from above left, readable graphic silhouette and a restrained petrol blue, cool cream and amber palette. Isolate the SINGLE fully visible subject on real transparent PNG alpha, generous clear transparent empty margins on all four sides, no ground, no scenery or cast shadow, no text, letters, labels, emblems, numbers, humans or branding. Landscape canvas. One solitary suspended globe of planet Earth as seen from orbit, the Atlantic and continents at daybreak, deep marine blue ocean, cloud swirls and narrow atmospheric rim. No stars or other celestial objects. Square frame.",
+      "referenceSourcePath": null
+    },
+    {
+      "id": "decor/tram",
+      "label": "Tram de Chicago",
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/tram.png",
+      "sha256": "da0f9601eaf0b6d311214e04ae0f1914eb2f9450a3cd71d2f1cc559bef9568e6",
+      "sizeBytes": 1906325,
+      "width": 1774,
+      "height": 887,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Available travel links from the campaign.",
+      "adaptation": "Artwork created for this game. Not a canonical model.",
+      "roomIds": [
+        "s04",
+        "s05"
+      ],
+      "prompt": "Single original industrial science-fiction game inventory illustration, detailed hand painted retro futurism, light from above left, readable graphic silhouette and a restrained petrol blue, cool cream and amber palette. Isolate the SINGLE fully visible subject on real transparent PNG alpha, generous clear transparent empty margins on all four sides, no ground, no scenery or cast shadow, no text, letters, labels, emblems, numbers, humans or branding. Landscape canvas. A grounded compact articulated two-section commuter tram with wrap-around windscreen, in an alternate future Chicago. Ivory enamel, desaturated petrol blue lower panels, amber passenger windows. See the entire tram in slightly elevated three-quarter side view. No rails or wires.",
+      "referenceSourcePath": null
+    },
+    {
+      "id": "decor/carlyle",
+      "label": "Transport sanitaire Carlyle",
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/carlyle.png",
+      "sha256": "98ab3e70eccf81deb1de5bb381b6d5b7a2a4c89a2ad9133961bb12b474f9f790",
+      "sizeBytes": 1705994,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Available travel links from the campaign.",
+      "adaptation": "Artwork created for this game. Not a canonical model.",
+      "roomIds": [
+        "s02",
+        "s03"
+      ],
+      "prompt": "Single original industrial science-fiction game inventory illustration, detailed hand painted retro futurism, light from above left, readable graphic silhouette and a restrained petrol blue, cool cream and amber palette. Isolate the SINGLE fully visible subject on real transparent PNG alpha, generous clear transparent empty margins on all four sides, no ground, no scenery or cast shadow, no text, letters, labels, emblems, numbers, humans or branding. Landscape canvas. One civilian deep-space hospital transport vessel, in flight, three-quarter side view, streamlined clusters of three squat off-white clinic pods around a single orange central spine, rounded pressurized docking collar, fine vent panels. No engine trail or stars.",
+      "referenceSourcePath": null
+    },
+    {
+      "id": "decor/contractual",
+      "label": "Transport sous contrat",
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/contractual.png",
+      "sha256": "2680718faf02dc230c7329afc7a330292245d52edf135b4edea6ee14e8fa9613",
+      "sizeBytes": 1452304,
+      "width": 1774,
+      "height": 887,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Available travel links from the campaign.",
+      "adaptation": "Artwork created for this game. Not a canonical model.",
+      "roomIds": [
+        "s05",
+        "s07",
+        "s37",
+        "s38"
+      ],
+      "prompt": "Single original industrial science-fiction game inventory illustration, detailed hand painted retro futurism, light from above left, readable graphic silhouette and a restrained petrol blue, cool cream and amber palette. Isolate the SINGLE fully visible subject on real transparent PNG alpha, generous clear transparent empty margins on all four sides, no ground, no scenery or cast shadow, no text, letters, labels, emblems, numbers, humans or branding. Landscape canvas. One long civilian industrial interplanetary freight vessel, boxy deep-sea blue cargo hull with repeating ribbed cargo modules and a single amber window band on the angular bridge. Recessed ochre hangar at one end. Full three-quarter side view, no engine trails or stars.",
+      "referenceSourcePath": null
+    },
+    {
+      "id": "equipment/shutter-closed",
+      "label": "Commande de cloison · fermée",
+      "path": "dlc/sea-of-sorrows-visual/sprites/equipment/shutter-closed.png",
+      "sha256": "ac2c882286dd9029d910a1cc76a2470c4662863a437040865ae5b861ccd91537",
+      "sizeBytes": 2284567,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Existing shutter state",
+      "adaptation": "Artwork created for this game. Not a canonical model.",
+      "roomIds": [
+        "s13",
+        "s15",
+        "s17",
+        "s18",
+        "s30",
+        "s35",
+        "s37",
+        "s42"
+      ],
+      "prompt": "Edit the provided game sprite to represent one specific state of an industrial door control box. Preserve the exact orthographic front projection, overall position, original width, height, materials, lighting and wheel, all details on the right half of the housing identical. Transparent real PNG with transparent margins as source, no shadow or backdrop. No text. The lever has been pulled down. Rotate the lever down mechanically by 165 degrees so its red cylindrical grip is near the BOTTOM of the left slot and below the pivot axis. Leave the upper part vacant. Preserve the tiny indicator lens exactly in its position.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/equipment/shutter-control.png"
+    },
+    {
+      "id": "equipment/shutter-broken",
+      "label": "Commande de cloison · rompue",
+      "path": "dlc/sea-of-sorrows-visual/sprites/equipment/shutter-broken.png",
+      "sha256": "921befbd96649378d4d21fa147fb38d1a2312355e0209a54349ec0dac51665a9",
+      "sizeBytes": 2397944,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Existing shutter state",
+      "adaptation": "Artwork created for this game. Not a canonical model.",
+      "roomIds": [
+        "s13",
+        "s15",
+        "s17",
+        "s18",
+        "s30",
+        "s35",
+        "s37",
+        "s42"
+      ],
+      "prompt": "Edit the provided game sprite to represent one specific state of an industrial door control box. Preserve the exact orthographic front projection, overall position, original width, height, materials, lighting and wheel, all details on the right half of the housing identical. Transparent real PNG with transparent margins as source, no shadow or backdrop. No text. The lever has snapped off. The left lever slot now contains only a little broken, bent stump, with NO red grip. Tiny disconnected wire ends, black scuffed paint around the vacant left slot. Preserve the tiny indicator lens exactly in its position.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/equipment/shutter-control.png"
+    }
+  ]
+}

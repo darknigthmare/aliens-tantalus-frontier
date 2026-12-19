@@ -1,0 +1,180 @@
+{
+  "date": "2026-12-12",
+  "campaign": "story-route-depot",
+  "references": [
+    "docs/narrative/CAMPAGNE_PRINCIPALE.md §56.28 à §56.30",
+    "src/route-depot-exterior-v188.js",
+    "src/added-missions-runtime-v188.js"
+  ],
+  "documented": "Aliens (1986), ambiance nocturne et pluvieuse, véhicules de colonie. Aucun plan du film utilisé.",
+  "adaptation": "Installation, paysage, accessoires, proportions et marquages propres à Cocyte. Les feux du camion restent visibles malgré le vitrage brisé. Les dégâts et la suie sont interprétés.",
+  "provider": "OpenAI ImageGen",
+  "originals": [
+    {
+      "key": "cart",
+      "path": "assets/story/route-depot-pass9/cart.png",
+      "sha256": "8c0eb5a7e2ca0775d5d14dce12d7b653396706d8ac311d710176980e685f7c9c",
+      "bytes": 2274569,
+      "width": 1683,
+      "height": 935,
+      "colorType": 6,
+      "prompt": "Create a single beautifully painted sprite for the original 2D side-scrolling game Tantalus Frontier. Production-ready cutout with a genuinely transparent alpha background. Exactly one isolated prop, perfectly sharp side-on orthographic elevation, parallel lines, as seen at eye level by a player in a side scrolling platformer. No floor plane, no cast shadow, no atmospheric haze, no annotations, no interface, no lettering or numbers, no logos, no people, no landscape, no other objects. Keep the whole silhouette fully visible within frame with a narrow clear margin. Detailed industrial retrofuturism on a remote mining moon on a rainy night. Coal black, oxidized blue steel and muted green-grey with chipped ochre enamel safety stripes, rivets, grime, damp edges catching cool moonlight from upper left and tiny warm amber accents, legible chunky shapes and contrasting cool rim lights, controlled hand-painted graphic realism with crisp contours. It must remain legible at 100 pixels wide. Landscape format. An overturned heavy industrial low cargo trolley upside down with its two visible chunky wheels sticking UP at the TOP and its battered dented rectangular metal cargo bin on the bottom resting FLAT on an invisible baseline. Storehouse field equipment. A broad horizontal chipped ochre stripe across the bin. Overall object width 1.8 times height. No loose clutter. No handles extending beyond the sides."
+    },
+    {
+      "key": "truck",
+      "path": "assets/story/route-depot-pass9/truck.png",
+      "sha256": "e0a11d0384c970b52769c7ac41b9236e5175d7726b88857c2e839a9991bb92db",
+      "bytes": 1540597,
+      "width": 1261,
+      "height": 1247,
+      "colorType": 6,
+      "prompt": "Create a single beautifully painted sprite for the original 2D side-scrolling game Tantalus Frontier. Production-ready cutout with a genuinely transparent alpha background. Exactly one isolated prop, perfectly sharp side-on orthographic elevation, parallel lines, as seen at eye level by a player in a side scrolling platformer. No floor plane, no cast shadow, no atmospheric haze, no annotations, no interface, no lettering or numbers, no logos, no people, no landscape, no other objects. Keep the whole silhouette fully visible within frame with a narrow clear margin. Detailed industrial retrofuturism on a remote mining moon on a rainy night. Coal black, oxidized blue steel and muted green-grey with chipped ochre enamel safety stripes, rivets, grime, damp edges catching cool moonlight from upper left and tiny warm amber accents, legible chunky shapes and contrasting cool rim lights, controlled hand-painted graphic realism with crisp contours. It must remain legible at 100 pixels wide. Almost square format. An extremely stubby, short wheelbase, high-cab BURNT OUT industrial colony flatbed freight truck facing RIGHT. A compact, tall soot-black cab with broken windows on the far right third, the remaining left two thirds a fully empty, short utility flatbed, top edge of the wide flat bed exactly halfway up vehicle height. Three visible thick tyres in profile aligned flat against one invisible horizontal baseline. No flames, no smoke, no trailer. Strong unmistakable silhouette, total width only 1.4 times height."
+    },
+    {
+      "key": "crawler",
+      "path": "assets/story/route-depot-pass9/crawler.png",
+      "sha256": "5835e959c59d08e96b6f6107d715ef15d0424379dd4d9277b42e76ec03abeeb6",
+      "bytes": 2202771,
+      "width": 1586,
+      "height": 992,
+      "colorType": 6,
+      "prompt": "Create a single beautifully painted sprite for the original 2D side-scrolling game Tantalus Frontier. Production-ready cutout with a genuinely transparent alpha background. Exactly one isolated prop, perfectly sharp side-on orthographic elevation, parallel lines, as seen at eye level by a player in a side scrolling platformer. No floor plane, no cast shadow, no atmospheric haze, no annotations, no interface, no lettering or numbers, no logos, no people, no landscape, no other objects. Keep the whole silhouette fully visible within frame with a narrow clear margin. Detailed industrial retrofuturism on a remote mining moon on a rainy night. Coal black, oxidized blue steel and muted green-grey with chipped ochre enamel safety stripes, rivets, grime, damp edges catching cool moonlight from upper left and tiny warm amber accents, legible chunky shapes and contrasting cool rim lights, controlled hand-painted graphic realism with crisp contours. It must remain legible at 100 pixels wide. Landscape format. Stalled industrial tracked utility tractor, short, compact, civilian hauler with a wide, blunt cab centered ON TOP with one small golden amber light, a slab-like rectangular body in faded teal grey and a fully visible heavy continuous caterpillar track along its bottom third, flat on its base all along. Faces right. No crane, no tools. The machine is only 1.6 times as wide as tall. Main hull top is two thirds of the height."
+    },
+    {
+      "key": "pipe",
+      "path": "assets/story/route-depot-pass9/pipe.png",
+      "sha256": "25dc335c9f6c7cdbee6eacd9b1f6cd639ade48daae426691e664b562eea87ebe",
+      "bytes": 2199648,
+      "width": 1706,
+      "height": 922,
+      "colorType": 6,
+      "prompt": "Create a single beautifully painted sprite for the original 2D side-scrolling game Tantalus Frontier. Production-ready cutout with a genuinely transparent alpha background. Exactly one isolated prop, perfectly sharp side-on orthographic elevation, parallel lines, as seen at eye level by a player in a side scrolling platformer. No floor plane, no cast shadow, no atmospheric haze, no annotations, no interface, no lettering or numbers, no logos, no people, no landscape, no other objects. Keep the whole silhouette fully visible within frame with a narrow clear margin. Detailed industrial retrofuturism on a remote mining moon on a rainy night. Coal black, oxidized blue steel and muted green-grey with chipped ochre enamel safety stripes, rivets, grime, damp edges catching cool moonlight from upper left and tiny warm amber accents, legible chunky shapes and contrasting cool rim lights, controlled hand-painted graphic realism with crisp contours. It must remain legible at 100 pixels wide. Landscape format. A large detached thick precast concrete drainage pipe segment on its side, a single simple hollow tube 1.85 times as long as its height. Its long axis horizontal from left to right with flat straight bottom. Slight angle ONLY enough to see the dark elliptical opening on the LEFT occupying a sixth of the width, the rest strictly horizontal pipe. Cold wet worn cement, broken and abraded raised concrete ring near right end with rust streaks, a single faded stenciled mustard ochre hazard band. No other objects."
+    },
+    {
+      "key": "ladder",
+      "path": "assets/story/route-depot-pass9/ladder.png",
+      "sha256": "bf404a409c2a122686ef087da31bb342ee20503b9fea611543a86e2c4c2f90d8",
+      "bytes": 1136605,
+      "width": 860,
+      "height": 1828,
+      "colorType": 6,
+      "prompt": "Create a single beautifully painted sprite for the original 2D side-scrolling game Tantalus Frontier. Production-ready cutout on genuinely transparent alpha. Exactly one isolated prop, perfectly sharp straight-on orthographic elevation, parallel lines. No floor plane, no cast shadow, no atmospheric haze, no annotations, no interface, no lettering or numbers, no logos, no people, no landscape, no other objects. Keep the whole silhouette fully visible within frame with a narrow clear margin. Detailed industrial retrofuturism on a remote mining moon on a rainy night. Coal black, oxidized blue steel and muted green-grey with chipped ochre enamel safety stripes, rivets, grime, damp edges catching cool moonlight from upper left and tiny warm amber accents, legible chunky shapes and contrasting cool rim lights, controlled hand-painted graphic realism with crisp contours. It must remain legible at 100 pixels wide. Tall portrait format. Draw one tall straight vertical industrial climbing ladder in exact front elevation, standing perfectly vertically with eight evenly spaced horizontal rungs joining the reinforced square rails, open space between rungs, no other structure, no cage. Worn galvanized steel, anti-slip rungs, ochre painted upper ends. Silhouette height 4.25 times the width."
+    },
+    {
+      "key": "pylon",
+      "path": "assets/story/route-depot-pass9/pylon.png",
+      "sha256": "f5f560e08bff2d106cde3add61074839e12712feaf68b50c97f9ff3bab8b8594",
+      "bytes": 879026,
+      "width": 836,
+      "height": 1881,
+      "colorType": 6,
+      "prompt": "Create a single beautifully painted sprite for the original 2D side-scrolling game Tantalus Frontier. Production-ready cutout on genuinely transparent alpha. Exactly one isolated prop, perfectly sharp straight-on orthographic elevation, parallel lines. No floor plane, no cast shadow, no atmospheric haze, no annotations, no interface, no lettering or numbers, no logos, no people, no landscape, no other objects. Keep the whole silhouette fully visible within frame with a narrow clear margin. Detailed industrial retrofuturism on a remote mining moon on a rainy night. Coal black, oxidized blue steel and muted green-grey with chipped ochre enamel safety stripes, rivets, grime, damp edges catching cool moonlight from upper left and tiny warm amber accents, legible chunky shapes and contrasting cool rim lights, controlled hand-painted graphic realism with crisp contours. It must remain legible at 100 pixels wide. Tall portrait format. ONE very tall slender simple steel lattice power line tower, narrow tapering truss, one horizontal crossarm very near the top and two insulators hanging just from its ends. Height of pylon is 4.5 times the width of the crossarm. Small centered warning beacon at the very top. No power lines or attached cables. Industrial, thin struts with open transparent space throughout. Perfectly symmetrical front view."
+    },
+    {
+      "key": "gate",
+      "path": "assets/story/route-depot-pass9/gate.png",
+      "sha256": "4ca614c230b024ca8849271438d4a040158d21d559466cdea7eb2070a254b03b",
+      "bytes": 3008789,
+      "width": 1254,
+      "height": 1254,
+      "colorType": 6,
+      "prompt": "Create a single beautifully painted sprite for the original 2D side-scrolling game Tantalus Frontier. Production-ready cutout on genuinely transparent alpha. Exactly one isolated prop, perfectly sharp straight-on orthographic elevation, parallel lines. No floor plane, no cast shadow, no atmospheric haze, no annotations, no interface, no lettering or numbers, no logos, no people, no landscape, no other objects. Keep the whole silhouette fully visible within frame with a narrow clear margin. Detailed industrial retrofuturism on a remote mining moon on a rainy night. Coal black, oxidized blue steel and muted green-grey with chipped ochre enamel safety stripes, rivets, grime, damp edges catching cool moonlight from upper left and tiny warm amber accents, legible chunky shapes and contrasting cool rim lights, controlled hand-painted graphic realism with crisp contours. It must remain legible at 100 pixels wide. Square format. Show the elevation of a large heavy industrial freight depot gate built into a prefabricated wall. A single rectangular nearly square section of a metal building wall, with a large CLOSED blast shutter inset in a mechanical frame, a thick battered door jamb on the far left bearing yellow horizontal industrial warning stripes at the bottom, and some conduits and work lights up top. Vertical right and left edges, rectangular silhouette, single flat perfectly level baseline at the bottom, no floor. The whole wall is seen head-on, all parallel lines. No writing or signage."
+    },
+    {
+      "key": "culvert",
+      "path": "assets/story/route-depot-pass9/culvert.png",
+      "sha256": "f84ab7aa6972c2ec60e84b25121211352eae8b063a560599c2df59e1b99f60a5",
+      "bytes": 2096827,
+      "width": 1774,
+      "height": 887,
+      "colorType": 6,
+      "prompt": "Create a single beautifully painted sprite for the original 2D side-scrolling game Tantalus Frontier. Production-ready cutout on genuinely transparent alpha. Exactly one isolated prop, perfectly sharp straight-on orthographic elevation, parallel lines. No floor plane, no cast shadow, no atmospheric haze, no annotations, no interface, no lettering or numbers, no logos, no people, no landscape, no other objects. Keep the whole silhouette fully visible within frame with a narrow clear margin. Detailed industrial retrofuturism on a remote mining moon on a rainy night. Coal black, oxidized blue steel and muted green-grey with chipped ochre enamel safety stripes, rivets, grime, damp edges catching cool moonlight from upper left and tiny warm amber accents, legible chunky shapes and contrasting cool rim lights, controlled hand-painted graphic realism with crisp contours. It must remain legible at 100 pixels wide. Landscape format. Directly front-on view of the very top half of a circular drainage tunnel opening, a semicircular arch of thick mottled reinforced concrete with a deep near-black half-circle opening beneath. Dark industrial riveted interior ribs. The bottom is cut flat, the silhouette is exactly half a horizontal circle with width twice its height, with small ochre paint markings on the two feet. No water, floor, wall or landscape."
+    },
+    {
+      "key": "horizon",
+      "path": "assets/story/route-depot-pass9/horizon.png",
+      "sha256": "e663621121a5585af70d86deee08b718a61a8b89a27787deef7dbeccb05a8f62",
+      "bytes": 1952173,
+      "width": 1942,
+      "height": 809,
+      "colorType": 2,
+      "prompt": "A landscape 2.4:1 widescreen cinematic hand-painted matte plate to use as the distant background of a 2D original gritty retro futurist game Tantalus Frontier. A stormy night at an immense isolated freight depot and processing complex on the remote mining moon Cocyte, seen in perfectly horizontal side elevation from the flat plain two kilometres away. A cluster of long low prefabricated hangars, two squat cooling towers, small stacks, steel catwalks and tiny narrow vertical strips of warm amber lit windows along a distant service gantry in the middle distance. Small red aircraft warning lights, pale industrial floodlight beams that rake the low scudding clouds. Reflected sodium light in the billowing vapour is the focal point. Dramatic cold blue-green steel and deep petrol gray with restrained highlights. Windblown mist, distant jagged charcoal black ridges disappearing into soft sheets of rain and soot. Upper half cloudscape, complex and low mountains on horizon in middle band, bottom quarter very dark, featureless and almost black flat wet ground falling off to shadow. Wide horizontal layering, cinema production design. Richly detailed, painterly photorealism. No near objects, no people, no vehicles, no powerlines, no road, no foreground fence or trees, no streaks of rain in foreground, no frames, lettering, signage, logos or interface. Fill the entire horizontal image to its edges."
+    },
+    {
+      "key": "verge",
+      "path": "assets/story/route-depot-pass9/verge.png",
+      "sha256": "8dc4f732494920bf13d507e55c3dc51dee4593418cce29a8221add3a9bade817",
+      "bytes": 2012118,
+      "width": 1774,
+      "height": 887,
+      "colorType": 6,
+      "prompt": "A transparent prop sheet for the original 2D side-scrolling game Tantalus Frontier, exactly THREE separated props. Hard edged cutouts isolated on genuinely transparent empty background. Cold wet dark blue-green steel, mustard enamel hazard stripes, rain highlights, chipped paint, tiny rivets and deep charcoal shadows. High end painterly industrial realism. Level side-elevation view. NO words, symbols, people, floor, halos, glow or cast shadows. Landscape canvas. Top row across the full width, occupying the upper 45 percent: a single long low rectangular perimeter fence section, chain-link steel mesh with exactly three supporting vertical posts, torn on its far right edge, the frayed severed wires angled down, a plain rectangular faded yellow placard near the right end. It stands on an invisible baseline. Bottom row, well separated, aligned on an invisible baseline near bottom border: in the lower left, an upright narrow roadside steel bollard, flat bottom, yellow reflective band around the top, no markings or number, over three times as tall as it is wide. In the lower right, a long low horizontal steel industrial ventilation grate seen straight from the side with many vertical bars and a faint copper amber colour between slats: it is six times as wide as it is high. Leave a very generous clear gap between the top row fence, the bollard and the grille. Leave a little margin on all four sides. No ground or frames."
+    },
+    {
+      "key": "road",
+      "path": "assets/story/route-depot-pass9/road.png",
+      "sha256": "256d88a0713e2554cb0d94ceb404e33a7a981ad550ab4781517ed386960259c1",
+      "bytes": 3004328,
+      "width": 2172,
+      "height": 724,
+      "colorType": 2,
+      "prompt": "A seamless horizontally tiling 2D game pavement texture strip. Extremely wide 3:1 landscape. Orthographic straight overhead view of dark wet empty asphalt freight depot access road for a retro futuristic mining colony in a rain storm at night. Fill image edge to edge ONLY with the top-down road surface. Precisely horizontal. From top to bottom, narrow rain-wet steel kerbstones and a drainage channel along the very top edge, then a broad lane of dark cold green-grey gritty asphalt, subtle warm amber and silver highlights reflecting in patches of puddles, a pair of straight worn muddy tire ruts running horizontally left to right across the full width of the image, broken patches of worn out dull yellow dashed line running horizontally through the middle of the lane, a ribbed steel curb along the very bottom edge. Deep black-blue shadows, isolated metallic specular highlights. Painterly retro industrial realism. Even lighting, tile loops seamlessly left to right. No text, no road arrows, no perspective, no vehicles, no walls, no props, no scenery, no horizon, no border."
+    },
+    {
+      "key": "drain",
+      "path": "assets/story/route-depot-pass9/drain.png",
+      "sha256": "e06d916d6248c83a748f6be473d61b0c04700e3437bb6730c3314a9de797cb32",
+      "bytes": 2721300,
+      "width": 2172,
+      "height": 724,
+      "colorType": 2,
+      "prompt": "A seamless horizontally repeating game texture in 3:1 very wide format. Production-ready realistic digital painting of a rain-darkened reinforced concrete trench wall with a thin strip of water in the bottom 10%. Underground storm drain in a retro futuristic industrial mining colony. Straight-on orthographic side elevation with zero perspective, no depth, tiled from left to right with repeated concrete retaining wall sections, chunky dark corroded metal support uprights at regular intervals, horizontal pipe conduits strapped to the upper quarter of the wall, a few small rivets, damp cold green-blue highlights, leaks and rust streaks, one tiny dim amber utility light in a steel cage. Misty moody low contrast dark shadow. Bottom edge of wall partially submerged in a narrow strip of rippling black water. The wall plane extends all the way to the edges. Wall texture only, no floor, no borders, no cutouts or openings, no portals, no ladder, no close objects, no pipes on ground, no foreground, no figures, no text. High detail cinematic brushed metal industrial sci-fi. Seamlessly tiles horizontally."
+    }
+  ],
+  "approved1to1": 0,
+  "postGenerationPixelEditing": false,
+  "rendering": "Les cinq épaves suivent les colliders existants. La clôture est lue en deux sens. La tôle, la borne et la grille de ventilation partagent une planche. La pluie, la vapeur, les éclaboussures, les câbles, les panneaux et le mouvement de l’eau restent en Canvas. Chaque fichier conserve son repli.",
+  "verification": {
+    "node": {
+      "passed": 52,
+      "failed": 0,
+      "files": [
+        "verify-route-depot-art-pass9",
+        "verify-review-decisions-b-20261205-v188",
+        "verify-review-decisions-c-20261206-v188",
+        "verify-review-decisions-d-20261206-v188",
+        "verify-added-missions-v188",
+        "verify-added-outcomes-v188"
+      ],
+      "fixture": "Hôte Node V188, dimensions PNG réelles, acteur placé aux étapes, santé restaurée pour les passages. Aller-retour, franchissement et reprise."
+    },
+    "browser": {
+      "mode": "Fixture Chromium du GameEngine de production, seed 7 et caméra imposée, sans parcours complet.",
+      "captureCameraXY": [
+        [
+          0,
+          0
+        ],
+        [
+          1100,
+          0
+        ],
+        [
+          2360,
+          135
+        ],
+        [
+          3760,
+          0
+        ]
+      ],
+      "decodedAndVisible": 12,
+      "withoutImages": [
+        2360,
+        135
+      ],
+      "savedSnapshotsUnchanged": 5,
+      "pageErrors": 0
+    }
+  }
+}

@@ -1,0 +1,486 @@
+{
+  "schema": 1,
+  "date": "2026-12-12",
+  "baseline": "682b48f84e6029ed560aed5783fd698105aaeb38",
+  "scope": "Four additional prop bodies. Existing native cameras, sorting, lighting, occlusion and gameplay remain unchanged.",
+  "newOriginalPngs": 4,
+  "newOriginalBytes": 3867440,
+  "nativeVersion": "0.10.0",
+  "rooms": 41,
+  "recoveredHistoricalV011": false,
+  "canonicalOneToOneCertified": false,
+  "previousManifestSha256": "42240982e5c698d33258b56bf4691d41a1b4e52b8e6ba87943fa10dcc07951ed",
+  "currentManifestSha256": "be6732d9e23d3bd07d626328cd3cacc5b63686c2c57f46f9b0bee76bf4e08479",
+  "placements": [
+    {
+      "room": "bridge",
+      "id": "bridge:prop:1",
+      "kind": "chair",
+      "x": 670,
+      "y": 150,
+      "physical": true
+    },
+    {
+      "room": "comms",
+      "id": "comms:prop:0",
+      "kind": "rack",
+      "x": 330,
+      "y": 16,
+      "physical": false
+    },
+    {
+      "room": "comms",
+      "id": "comms:prop:4",
+      "kind": "rack",
+      "x": 1277,
+      "y": 16,
+      "physical": false
+    },
+    {
+      "room": "junction",
+      "id": "junction:prop:3",
+      "kind": "crate",
+      "x": 1525,
+      "y": 160,
+      "physical": true
+    },
+    {
+      "room": "engineering",
+      "id": "engineering:prop:3",
+      "kind": "crate",
+      "x": 1562,
+      "y": 160,
+      "physical": true
+    },
+    {
+      "room": "hangar",
+      "id": "hangar:prop:1",
+      "kind": "crate",
+      "x": 887,
+      "y": 150,
+      "physical": true
+    },
+    {
+      "room": "hangar",
+      "id": "hangar:prop:4",
+      "kind": "crate",
+      "x": 2174,
+      "y": 18,
+      "physical": true
+    },
+    {
+      "room": "workshop",
+      "id": "workshop:prop:4",
+      "kind": "rack",
+      "x": 1490,
+      "y": 18,
+      "physical": true
+    },
+    {
+      "room": "medical",
+      "id": "medical:prop:2",
+      "kind": "cabinet",
+      "x": 1030,
+      "y": 12,
+      "physical": true
+    },
+    {
+      "room": "medical",
+      "id": "medical:prop:5",
+      "kind": "chair",
+      "x": 1915,
+      "y": 145,
+      "physical": true
+    },
+    {
+      "room": "server",
+      "id": "server:prop:0",
+      "kind": "rack",
+      "x": 330,
+      "y": 16,
+      "physical": false
+    },
+    {
+      "room": "server",
+      "id": "server:prop:1",
+      "kind": "rack",
+      "x": 608,
+      "y": 165,
+      "physical": false
+    },
+    {
+      "room": "server",
+      "id": "server:prop:4",
+      "kind": "rack",
+      "x": 1490,
+      "y": 16,
+      "physical": false
+    },
+    {
+      "room": "dock",
+      "id": "dock:prop:2",
+      "kind": "crate",
+      "x": 966,
+      "y": 12,
+      "physical": true
+    },
+    {
+      "room": "narcissus",
+      "id": "narcissus:prop:5",
+      "kind": "cabinet",
+      "x": 1275,
+      "y": 165,
+      "physical": false
+    },
+    {
+      "room": "samson",
+      "id": "samson:prop:0",
+      "kind": "crate",
+      "x": 330,
+      "y": 15,
+      "physical": true
+    },
+    {
+      "room": "samson",
+      "id": "samson:prop:4",
+      "kind": "crate",
+      "x": 1626,
+      "y": 18,
+      "physical": true
+    },
+    {
+      "room": "cockpit",
+      "id": "cockpit:prop:0",
+      "kind": "chair",
+      "x": 330,
+      "y": 16,
+      "physical": false
+    },
+    {
+      "room": "cockpit",
+      "id": "cockpit:prop:2",
+      "kind": "chair",
+      "x": 718,
+      "y": 16,
+      "physical": false
+    },
+    {
+      "room": "landing",
+      "id": "landing:prop:3",
+      "kind": "crate",
+      "x": 1736,
+      "y": 160,
+      "physical": true
+    },
+    {
+      "room": "control",
+      "id": "control:prop:3",
+      "kind": "chair",
+      "x": 1302,
+      "y": 160,
+      "physical": true
+    },
+    {
+      "room": "control",
+      "id": "control:prop:5",
+      "kind": "rack",
+      "x": 1775,
+      "y": 145,
+      "physical": true
+    },
+    {
+      "room": "stores",
+      "id": "stores:prop:4",
+      "kind": "cabinet",
+      "x": 1794,
+      "y": 18,
+      "physical": true
+    },
+    {
+      "room": "haul",
+      "id": "haul:prop:5",
+      "kind": "crate",
+      "x": 2515,
+      "y": 145,
+      "physical": true
+    },
+    {
+      "room": "refuge",
+      "id": "refuge:prop:2",
+      "kind": "cabinet",
+      "x": 828,
+      "y": 12,
+      "physical": true
+    },
+    {
+      "room": "lift_east",
+      "id": "lift_east:prop:5",
+      "kind": "crate",
+      "x": 1635,
+      "y": 165,
+      "physical": false
+    },
+    {
+      "room": "hold",
+      "id": "hold:prop:0",
+      "kind": "crate",
+      "x": 330,
+      "y": 15,
+      "physical": true
+    },
+    {
+      "room": "rec",
+      "id": "rec:prop:2",
+      "kind": "cabinet",
+      "x": 1050,
+      "y": 155,
+      "physical": true
+    },
+    {
+      "room": "maintenance",
+      "id": "maintenance:prop:2",
+      "kind": "rack",
+      "x": 1240,
+      "y": 165,
+      "physical": false
+    },
+    {
+      "room": "return_gallery",
+      "id": "return_gallery:v07:11",
+      "kind": "crate",
+      "x": 1760,
+      "y": 12,
+      "physical": true
+    },
+    {
+      "room": "survey",
+      "id": "survey:v07:0",
+      "kind": "rack",
+      "x": 320,
+      "y": 12,
+      "physical": false
+    },
+    {
+      "room": "survey",
+      "id": "survey:v07:2",
+      "kind": "chair",
+      "x": 730,
+      "y": 160,
+      "physical": false
+    },
+    {
+      "room": "survey",
+      "id": "survey:v07:5",
+      "kind": "cabinet",
+      "x": 1300,
+      "y": 160,
+      "physical": false
+    },
+    {
+      "room": "survey",
+      "id": "survey:v07:6",
+      "kind": "rack",
+      "x": 1500,
+      "y": 12,
+      "physical": false
+    },
+    {
+      "room": "specimen_store",
+      "id": "specimen_store:v07:4",
+      "kind": "cabinet",
+      "x": 1180,
+      "y": 162,
+      "physical": true
+    },
+    {
+      "room": "specimen_store",
+      "id": "specimen_store:v07:5",
+      "kind": "crate",
+      "x": 1630,
+      "y": 165,
+      "physical": true
+    },
+    {
+      "room": "boarding",
+      "id": "boarding:v10:rack:1910:12",
+      "kind": "rack",
+      "x": 1910,
+      "y": 12,
+      "physical": true
+    },
+    {
+      "room": "boarding",
+      "id": "boarding:v10:cabinet:1450:15",
+      "kind": "cabinet",
+      "x": 1450,
+      "y": 15,
+      "physical": true
+    }
+  ],
+  "assets": [
+    {
+      "id": "rack",
+      "path": "dlc/alien-hors-des-ombres/art-pass9/rack.png",
+      "sha256": "07be81a601dca031708aa259dfdf08b21a97ff9d316457fbd7adc6360bbce87b",
+      "bytes": 612857,
+      "width": 1254,
+      "height": 1254,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "prompt": "Make a detailed, realistic illustrated 2D game prop faithful to this exact silhouette, palette and geometry from the project's original Canvas drawing. An upright shipboard mainframe computer rack. Match the precise 32:77 rectangular outline ratio. Dark teal chassis and pale sage-grey outer rim. Deep sea-green recessed inside with exactly SIX identical horizontal metal units one above another. Tiny single square lamp at the RIGHT end of each drawer, lamp colors from the top amber, green, green, amber, green, green. Subtle fixings only. Orthographic sprite in a grounded industrial science fiction world, restrained hand-painted realism, quiet studio lighting, no camera rotation or perspective. Exactly one isolated complete object, centred on a square PNG with a small clear margin on all sides. No ground, scene, people, floor, cast shadow, glow, logo, numbers or text. Transparent background with clean alpha.",
+      "alphaBounds128": [
+        438,
+        157,
+        817,
+        1067
+      ],
+      "reference": {
+        "sourcePath": "src/oth-v1/oth-render.js",
+        "sourceSha256": "9b4cd319d8189de15670c467fa1e16c10ac7856877103116dff14c1c88bc448f",
+        "componentCaptureSha256": "706addfd79a77a020503806734ef1ccb5fc669c0b866ece3c899776351298ff9"
+      },
+      "rawPngBytesPreserved": true,
+      "pixelEditing": "none",
+      "sourceStatus": "original-project-native-geometry",
+      "canonicalOneToOneCertified": false
+    },
+    {
+      "id": "crate",
+      "path": "dlc/alien-hors-des-ombres/art-pass9/crate.png",
+      "sha256": "9f286d7e5a3d2b21889c041d09b3a188064cdfcfdce8dd07fa39b7c48e228173",
+      "bytes": 2085373,
+      "width": 1373,
+      "height": 1145,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "prompt": "Make a detailed, realistic illustrated 2D game prop faithful to this exact silhouette, palette and geometry from the project's original Canvas drawing. A single square-ended cargo crate viewed absolutely head on. Match 35:29 width to height. Dark desaturated sea green face, thin pale metal rim, precisely two vertical broad khaki straps at left and right, two thin darker teal horizontal rails across the entire front. On the centre is a small faded ochre rectangle stenciled with one plain uppercase dark letter M and nothing else. Worn edges, tiny fasteners and transport scuffs. Orthographic sprite in a grounded industrial science fiction world, restrained hand-painted realism, quiet studio lighting, no camera rotation or perspective. Exactly one isolated complete object, centred on a square PNG with a small clear margin on all sides. No ground, scene, people, floor, cast shadow, glow, logo or additional text. Transparent background with clean alpha.",
+      "alphaBounds128": [
+        187,
+        102,
+        1187,
+        1042
+      ],
+      "reference": {
+        "sourcePath": "src/oth-v1/oth-render.js",
+        "sourceSha256": "9b4cd319d8189de15670c467fa1e16c10ac7856877103116dff14c1c88bc448f",
+        "componentCaptureSha256": "bf3278b1785268aa33944e2929bc07efb058fbc6b16d90131865a1c00fc7e675"
+      },
+      "rawPngBytesPreserved": true,
+      "pixelEditing": "none",
+      "sourceStatus": "original-project-native-geometry",
+      "canonicalOneToOneCertified": false
+    },
+    {
+      "id": "cabinet",
+      "path": "dlc/alien-hors-des-ombres/art-pass9/cabinet.png",
+      "sha256": "83df8647bbb8efd2b8831fb1ca825513762aede3ede70ddf1e62a3423920e398",
+      "bytes": 833699,
+      "width": 1254,
+      "height": 1254,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "prompt": "Make a detailed, realistic illustrated 2D game prop faithful to this exact silhouette, palette and geometry from the project's original Canvas drawing. A tall, front-facing closed sea-green metal cabinet. Width to height ratio 27:54. Narrow pale grey-green outer frame, inset rim, five horizontal dark ventilation slots high on the door, translucent rectangular glass inset at upper centre, small pale brass vertical handle on the right, and slim horizontal latch pointing left. Capture the precise relative proportions and placement of these elements. Weathered enamel with fine brushed metal edges. Orthographic sprite in a grounded industrial science fiction world, restrained hand-painted realism, quiet studio lighting, no camera rotation or perspective. Exactly one isolated complete object, centred on a square PNG with a small clear margin on all sides. No ground, scene, people, floor, cast shadow, glow, logo, numbers or text. Transparent background with clean alpha.",
+      "alphaBounds128": [
+        399,
+        158,
+        856,
+        1071
+      ],
+      "reference": {
+        "sourcePath": "src/oth-v1/oth-render.js",
+        "sourceSha256": "9b4cd319d8189de15670c467fa1e16c10ac7856877103116dff14c1c88bc448f",
+        "componentCaptureSha256": "6e8ca022fa65f26cd22d68bd637eeaddc600079adc9f896ee63308a13950acc5"
+      },
+      "rawPngBytesPreserved": true,
+      "pixelEditing": "none",
+      "sourceStatus": "original-project-native-geometry",
+      "canonicalOneToOneCertified": false
+    },
+    {
+      "id": "chair",
+      "path": "dlc/alien-hors-des-ombres/art-pass9/chair.png",
+      "sha256": "753f6d41e01a545b67e641f1314c15a96a7468210df67081c289b49a8ddc0977",
+      "bytes": 335511,
+      "width": 1254,
+      "height": 1254,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "prompt": "Make a detailed, realistic illustrated 2D game prop faithful to this exact silhouette, palette and geometry from the project's original Canvas drawing. A single utilitarian mess chair in strict side profile facing LEFT. Match 19:32 total width to height. Exactly two visible slim straight square metal legs with pale sage finish and a green low padded vinyl seat that is horizontal. Thin perfectly vertical back rest on the RIGHT, stopping at the seat. No diagonal braces or arm rests. Slight painted edge wear and small screws at joints. Orthographic sprite in a grounded industrial science fiction world, restrained hand-painted realism, quiet studio lighting, no camera rotation or perspective. Exactly one isolated complete object, centred on a square PNG with a small clear margin on all sides. No ground, scene, people, floor, cast shadow, glow, logo, numbers or text. Transparent background with clean alpha.",
+      "alphaBounds128": [
+        364,
+        161,
+        889,
+        1094
+      ],
+      "reference": {
+        "sourcePath": "src/oth-v1/oth-render.js",
+        "sourceSha256": "9b4cd319d8189de15670c467fa1e16c10ac7856877103116dff14c1c88bc448f",
+        "componentCaptureSha256": "a33126b6c03326c281b5a7a7fc1b13a63660d989d36dd07ae9901f276f2fbefd"
+      },
+      "rawPngBytesPreserved": true,
+      "pixelEditing": "none",
+      "sourceStatus": "original-project-native-geometry",
+      "canonicalOneToOneCertified": false
+    }
+  ],
+  "validation": {
+    "state": "SCOPED_SOURCE_CANVAS_AND_BROWSER_VERIFIED",
+    "sourceTests": {
+      "command": "node --test scripts/verify-hors-des-ombres-{integration,art-pass8}.mjs",
+      "passed": 24,
+      "failed": 0,
+      "logSha256": "0719ff7473bccefb48e88c9e83b0991a6d9e09f6b37cfb319e33b9c444b8e3ca"
+    },
+    "nativeBrowser": {
+      "script": "scripts/qa-hors-des-ombres-integration.py",
+      "passed": 13,
+      "failed": 0,
+      "reportSha256": "856efad9211c8a3e90fd61d58e3c305fca80b6ec4c4736167749cc05f30385c3",
+      "screenshots": 8,
+      "scope": "Real movement, save, map, Codex, storage separation, reload, browser restart, mobile directional controls and return to the title."
+    },
+    "componentFixtures": {
+      "chromium": "154.0.8037.57",
+      "scope": "Real headless Chromium renders and native image decoding, with explicit room/player/camera fixtures. This is separate from the real-input journey and does not claim gameplay progression through these 63 placements.",
+      "counts": {
+        "newOriginalPngs": 4,
+        "previousOriginalPngs": 3,
+        "readyNativePlacements": 63,
+        "pendingNativePixelComparisons": 1,
+        "failedNativePixelComparisons": 63
+      },
+      "driverSha256": "ae0dbf0878b4ee9c89900ac71c166250e2c729683219427ba0332170921550aa",
+      "sourceBytesUnchanged": true,
+      "passed": 4,
+      "failed": 0,
+      "deliberateHttp404": 7,
+      "unexpectedHttpErrors": 0,
+      "reportSha256": "e1a81ac70a84c99f3a57672c41026b277a6ecb49ed03f2b4166db71c3cb13011",
+      "captures": [
+        {
+          "file": "fixtures-overview.png",
+          "sha256": "399d56dc3f199dee9167ff8f4ae39f347e239e3c7ad7c9c57c9c5364c4316e16"
+        },
+        {
+          "file": "body-sheet.png",
+          "sha256": "d7ae72782d9624981c18fc1e1c728aa8fc259931bc2ffee41aa97d54ca8eb9f4"
+        }
+      ]
+    },
+    "fullCampaignPlayed": false,
+    "offlineCacheQualified": false
+  },
+  "knownLimits": [
+    "The cabinet interior, surface wear and hardware are project adaptations. No original orthographic plans were available.",
+    "The cargo case is slightly narrower than the 35 by 29 native silhouette after isotropic fitting. The medical cabinet has a maximum alpha of 254.",
+    "The recovered 41-room campaign is distinct from historical 49-room V0.11 notes."
+  ]
+}

@@ -1185,6 +1185,7 @@
     "dlc/fleuve-de-la-douleur/visual-v1/sprite-loader.js",
     "dlc/fleuve-de-la-douleur/visual-v1/creature-png.js",
     "dlc/fleuve-de-la-douleur/visual-v1/actors-props-png.js",
+    "dlc/fleuve-de-la-douleur/visual-v1/exploration-hud.js",
     "dlc/fleuve-de-la-douleur/visual-v1/sprite-manifest.json",
     "dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json",
     "dlc/fleuve-de-la-douleur/visual-v1/README.md",
@@ -1198,6 +1199,95 @@
     "dlc/fleuve-de-la-douleur/visual-v1/bible/production/uplink-study-v1.png",
     "dlc/fleuve-de-la-douleur/visual-v1/bible/production/lv426-surface-study-v1.png",
     "dlc/fleuve-de-la-douleur/visual-v1/bible/production/greenhouse-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/pad-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/airlock-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/concourse-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/mess-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/records-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/pump-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/wash-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/garage-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/hab-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/isolation-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/ops-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/recreation-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/science-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/service-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/stores-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/survey-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/briefing-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/jorden-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/power-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/road-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/plateau-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/derelict-threshold-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/processor6-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/approach-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/lift-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/hive-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/coolant-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/vent-hab-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/vent-med-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/vent-survey-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/refuge-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/hangar-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/shuttle-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/relay-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/clinic-store-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/pantry-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/biomed-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/aerial-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/workshop-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/drain-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/nest-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/armory-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/derelict-gallery-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/pilot-chamber-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/egg-vault-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/salvage-bay-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/salvage-shuttle-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/orbital-medical-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/dropship-arrival-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/salvage-flight-deck-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/earth-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/sheet-mineraux-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/sheet-ateliers-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/sheet-habitats-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/sheet-postes-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/sheet-passages-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/sheet-soins-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/sheet-recoins-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/sheet-lampes-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/sheet-machines-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/sheet-indices-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/sheet-signes-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/sheet-secours-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/sheet-transports-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/sheet-canot-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/costume-otto-finch-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/costume-curtis-finch-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/costume-coughlin-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/costume-stamovich-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/costume-marvin-draper-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/costume-yousseff-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/costume-reese-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/costume-hidalgo-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/costume-monet-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/costume-tressa-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/costume-jernigan-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/costume-landers-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/costume-fleet-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/costume-moore-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/reference-ripley-v115.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/reference-burke-v115.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/reference-p5000-v115.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/portraits-prospection-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/portraits-garnison-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/portraits-quart-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/portraits-recherche-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/portraits-arrivees-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/portraits-recuperation-study-v1.png",
+    "dlc/fleuve-de-la-douleur/visual-v1/bible/production/portraits-equipage-study-v1.png",
     "dlc/fleuve-de-la-douleur/visual-v1/bible/README.md",
     "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json",
     "dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.md",
@@ -1206,7 +1296,7 @@
   "unrecovered": [
     "Version 0.10 locale mentionnée dans le suivi ; aucun fichier source ni paquet sauvegardé retrouvé."
   ],
-  "visualManifestSha256": "232e26ca7e4d7449f399b83c43f19f9607371c572857c45dfe2da74e75a6b3b8",
+  "visualManifestSha256": "d18e13b98b14cbff73aca9a8bfdc34c6acd97b4ff3280d29dbbb10f833726e90",
   "visualAssets": [
     {
       "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-idle-right.png",
@@ -1611,6 +1701,818 @@
     {
       "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-fuel.png",
       "sha256": "db54b44dcfc8061d2db4ffa503ce7d951c628e4de9598962fee0305fe33720b3"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-antenna.png",
+      "sha256": "63245cdefff66cbbca57a5987cda13a7069786d121d06fea80a6a177daa826f9"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-pipe.png",
+      "sha256": "d38ee6b1839121c423a9db07bc5443c91e6d34852daa0f1483c619d74c432dec"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-cable.png",
+      "sha256": "87169b09168e6f5211de984dbae9a401d3655e461225cb9f127cbd20c097e4a9"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-gauge.png",
+      "sha256": "ed6ac3f6983022f8bfbc572e5481714e8e6d7b5c146ae95184d9bdc2f7295640"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-mug.png",
+      "sha256": "f232d4239d8c24b63e57611b87e8bf1209bed8447082c4d46384816242882be6"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-vent-cover.png",
+      "sha256": "e5ede3f1e6576b7b10a5cf14f3b2e47353a3a4615d3daf51e6ca1cd5a68dc29f"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-cable-tray.png",
+      "sha256": "1b760daba12fa6bfa9140112277662fa22baa6cbf53078481d0d8408d4f322f7"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-barrier.png",
+      "sha256": "77a9147c6ef135c47d9a007e82307755d346397082cb387a65bdc01e760725c8"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-bolt-panel.png",
+      "sha256": "cbc202cb49b70fb438861f2d9bd8baccb88693edc87c4ec32802307af457f8ab"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-pipe-elbow.png",
+      "sha256": "5a584a9910365ee7c4e16af38634bc7ea3aed672ab519a98a62c1681d52a8656"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-duct-junction.png",
+      "sha256": "bd2ba119fed5f68c0b9c4ea4e15e6e7407f7bc2562c0fbf91b1ead8836d00fe1"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-kitchen-hood.png",
+      "sha256": "4acf5d5ae9e7c54fe2161977fa97b357a986fe9724c9aeabc8517b9d5a41f04c"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-chain-hoist.png",
+      "sha256": "b4f1e6226a35eb4ae307c45dad7d14822b150a6818ff6800c50ea4bf3496818c"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-window.png",
+      "sha256": "29babd589a15a2d27517ced5270dc634bab671ba07ff799a79a0619fe53c8b96"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-shower.png",
+      "sha256": "c70c13a88630ccdd01fb746319c876ea9b41f82b0e917bbea216340b92a0b374"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-tractor.png",
+      "sha256": "1c7954f2b3fc298ee637735d7f94e7ca5e2f593235fd5ad08cf4f7b8e882fc0c"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-shuttle.png",
+      "sha256": "2b399b22b711515fa4e99ea57773d4f976d9c6a72e4933c80d0f9dc524c0625f"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-rock.png",
+      "sha256": "2493b4f9e14fdd9f2bb9baa33c6854a3a59fa570ab0ea8e97b21527b1dca433a"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-rock-fragment.png",
+      "sha256": "243f3d637d2ac4c8686cb67822a55019808f25827654ca2292d62697fec45858"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-survey-stake.png",
+      "sha256": "fb64e28fb003dc5f82ce19267a7c96b6034bf9d3d0080cbc24301b6ba6317e76"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-screen.png",
+      "sha256": "4f285d32a83bdfd18a5e652dfbd2d1aac729db4f61933bba83b883e0f0e713e8"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-map.png",
+      "sha256": "969bcb4939ffb428a9b8c9b1a08a60605004e21c10d8fac4bf37a2cdf3e605ce"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-radio-mast.png",
+      "sha256": "5b76c22283b5a88736edfe78e0f67b16a283b9a45ba83ad13a6bf49abcb167a0"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-hab-door.png",
+      "sha256": "2bfe182506c001af398a1a9b48b1f06a11a613b6dc39cc7683bd1199ea93b0a4"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-door-plaque.png",
+      "sha256": "7078c7d2dae46d217423d63f62704c53291a0993625ccc205c6630a08aad1602"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-drawing.png",
+      "sha256": "67dddf4823a16df1789863b595bc429df86dd344729c3514ae345b492d72a0d3"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-toy.png",
+      "sha256": "549e425f8a566667972bd9f53e6c885a0f25ef1d81c2b48b252d8dcb7dc34b43"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-photo.png",
+      "sha256": "59f1edb3b00969310febb5b8d2ac066ceb7359bb869edc24817b1ddb3ed3f26b"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-tray.png",
+      "sha256": "78cb3aef44138ee750956a34b665d8a7756e78941379da0676221f0e3324219f"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-tools.png",
+      "sha256": "18d61498b5f031b96d4253646e2480f55c8ecb36b8d603ef1ce791bbfccfa2cd"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-pallet.png",
+      "sha256": "2b2e3ff2720f204e4b48603ede138118efbf6df20495cd7578b6b5662bd3cd2a"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-transformer.png",
+      "sha256": "70a4c17cbda9e889acffc8c52bb31ce9ec0bee6f1cf9074250fa5f0a06e02fca"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-coil.png",
+      "sha256": "955809aba6a23e98b12f3c9f3ea2bd916940bfd6afe08298ef45e0a5442499cb"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-tower.png",
+      "sha256": "456313539a01dd98e8169be3f94fb8dd89543e3d0eff45fc1e2c18d12d8c2b7d"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-cocoon.png",
+      "sha256": "ec3c41cca48e5e448bb23218b2c6c82083a9b733f1d2ce5dc22f23a64191670e"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-trace-mark.png",
+      "sha256": "52e33a19b08a3cfd32d489bf47c7310be424e133033defa576935b8c1665bc30"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-blanket.png",
+      "sha256": "ce7e295c16b1fc3fbe53ef3c72447c3ca044a9e359d4d2b1ad0390a68b4f438b"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-ration.png",
+      "sha256": "d6bd1360eaceddf7c967a6948cd8ca0fd82373dec38e8fe5e258aa1e43a036cb"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-seat.png",
+      "sha256": "aaa23107943fdeaf88f55b5fcea114619e5bf271176e214f6fc502abb2198a6e"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-planter.png",
+      "sha256": "4e0e24cf222528586fe17bc4dd0818a7fd84117712fc8eea6841f42c47dddd81"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-sign.png",
+      "sha256": "a5d0152c4ba128376138cf1db88e5c1b0a9329a355f9312443363b90cc8fd27c"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-panel.png",
+      "sha256": "e078b32e6d196bdbcaf9c22d430f03573cb5264ab46759ab2e686e39d2bc4b14"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/anne-walk1-right.png",
+      "sha256": "4323a7f811df4c9de39394fa89232780bde9d108eaa750d5c8f89d93a357e658"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/anne-walk2-right.png",
+      "sha256": "a78fee1cc692f0fe4f4c1ce8e002e387ab3567ee6088a861b1454d2216f7cbd7"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/anne-walk3-right.png",
+      "sha256": "24e08e1f00ac6b903e2458692195bd2259e5e183b901c4ffccf209eec9f875b5"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/anne-walk4-right.png",
+      "sha256": "4c94e2d305ac0bd510240b11160dc5a54555609f17a3e53bf7b185cf92af054a"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/anne-crouch-right.png",
+      "sha256": "d28c680c31eff84678442158a25b73338b707b044bee86af4ab91e6049c56614"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-walk1-right.png",
+      "sha256": "f7c8870bf11b3585c4adb1f3269ee86f1e7369a18a179953ea95b6b5ae7e7c90"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-walk2-right.png",
+      "sha256": "1ecc82bc4d9011cf055f7823b4339547c935fe2a331a86be9f0f02879c1dd98d"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-walk3-right.png",
+      "sha256": "89cbffbcc1051c9053e8b6bea48016694d5229cb051028fc1132d4009b07b0c8"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-walk4-right.png",
+      "sha256": "e69d4618aac5f573ede92b30d6be8c44431a8dc2b89d11bfdc6b69dff3ef8664"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/brackett-walk1-right.png",
+      "sha256": "44f10c2726c91ab3868ed74eecc8de9e552d4617c8d644fbc83777242e7437f9"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/brackett-walk2-right.png",
+      "sha256": "97aed62dbb7738e623c20cd7d744f44395aef80dd81db83cc4d13ef49cfc0263"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/brackett-walk3-right.png",
+      "sha256": "1692b939bf07bec0547957dffa5647a94c1ddc597d77947dc95491079c25ea7e"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/brackett-walk4-right.png",
+      "sha256": "2ef9a4baae0f93f7d986c94831dd6578339de5b7b9249c36176b8be71a18cf3d"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/paris-walk1-right.png",
+      "sha256": "7a5949374c4f227f05e6fa1a1849ec4fcf1623025d8e53f73c6cae9c055b0013"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/paris-walk2-right.png",
+      "sha256": "be9aaddc56b9d5bd75f2ee6783edf8fa0b6e1eff43c8dcb1fc47342c2d68516c"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/paris-walk3-right.png",
+      "sha256": "912018072451400229edf53460bb70bbae67024e4a49cf32c7fd01840c1f347f"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/paris-walk4-right.png",
+      "sha256": "c29d8c791d89219c81c53f62c0a2ab3098acfc89da86616ecc59f2ba92656a2e"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-idle-right.png",
+      "sha256": "98f460744eddfbde69dcced86a6d878ebd3722950ad9700cbde99d981b071ebe"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-walk1-right.png",
+      "sha256": "653b361026bafaeab47b04567178fd156309e77674f3c340b1802111c7bc0049"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-walk2-right.png",
+      "sha256": "15a4a7801997a1304c8540724f0f5eadb44092a66df20c2103122819e047d1da"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-walk3-right.png",
+      "sha256": "dfe628281e99c3844afdb28bb30705ba2727e913d66f404c3a7017538cfe1ff8"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-walk4-right.png",
+      "sha256": "85436c7b4c4a5dfa21006a686a5cd48c9e822e5104000ec242ab82b71d22b100"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-crouch-right.png",
+      "sha256": "2a0cce05f015052f55aaf276a0de06249d483932e51107fb304d7ec6bcd52475"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-sneak1-right.png",
+      "sha256": "2577ca8f29e8a1b6b8403c1ae6f6bb6e3b77c758436aee3f03b7b5ebc343e1c3"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-sneak2-right.png",
+      "sha256": "4f30ef5bb8cc030006c2ec0fc9cbd5167390a17168d344e3186608c8676e83d4"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-sneak1-right.png",
+      "sha256": "fdc5bc23a0a9044b85a24cd23b0ec4433b0dc1cf10a825700180915346c56928"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-sneak2-right.png",
+      "sha256": "620058e8c2beb2d20cf69fac81e463bcfc27666888c677659405720282a29c7d"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/anne-sneak1-right.png",
+      "sha256": "60d35f3c926ba32b35228dbeb3f9f97046c8b446f3473894eee1ff5c6bb7afbc"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/anne-sneak2-right.png",
+      "sha256": "b9b657f633ba1fcf61e279ef03dcd6e4f139f9bcea282f9caff82832d228110a"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/anne-sneak3-right.png",
+      "sha256": "14378597e8ad1bd1cef35708eb97742ab4690691136fbfc858dde6eadb151b69"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/anne-sneak4-right.png",
+      "sha256": "b375f29d9719c8ee8358296d64ecfe7a71b53a659238b6eac7850ec0e53a6f99"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-sneak3-right.png",
+      "sha256": "9d1950fff3118e5c04a12e9e18022f72d9e4a2012723c5780d5e3282ab808168"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-sneak4-right.png",
+      "sha256": "abff325884cb7fa5563686ff292713be215fdfd16dd7b35b44a5f88cd5208d8e"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-sneak3-right.png",
+      "sha256": "58f7af0857eaec74007b2bd26ee5779165458a66e7a6c2c1420f213a84eba653"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-sneak4-right.png",
+      "sha256": "0552a415157bbdba659c47f6c943b8a0a6cdcf773bb42012d2b9ae7ba4bd9068"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/anne-run1-right.png",
+      "sha256": "a77aabca09fd9e721361441fc1b4c5b87d8edb87d99bf78d009f766754de46dd"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/anne-run2-right.png",
+      "sha256": "4312e9ef363dea3a9bcbc53bab6750dad33a136961e8f5da950a512c20bfe5ce"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/anne-run3-right.png",
+      "sha256": "0c1400a5f79ced5a1a421a82802d348979818e5d9e19d5d47870d1a0f3018745"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/anne-run4-right.png",
+      "sha256": "090f954c0717ef7ab88d3d4cd72499549542d2f8ba2cf1f6db703a02f59e5ec8"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-run1-right.png",
+      "sha256": "91cf1336e5a828830ce498641036103869646d4b558e434bbbf233a1f2959a69"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-run2-right.png",
+      "sha256": "f70918cb2150150af60d487e2888427bb6b637b35ba8980d563ddb180666bf14"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-run3-right.png",
+      "sha256": "ee3d45b40b8034b35ae2cbd35fe4ab95b62d59c4ca733494932c850364d54b8f"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-run4-right.png",
+      "sha256": "c4ce6c3c820784306bac8083c797c253b6098411b28858fa5c7714dcc4ab0b29"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-run1-right.png",
+      "sha256": "0c396d1046b88973a7d31c2e338ed9c2515c5248dda44f2ff8f05ae5ef4be835"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-run2-right.png",
+      "sha256": "f247ca11fa98608adca550fa53760aa5a9215965b3d01359b281dd7480811dfe"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-run3-right.png",
+      "sha256": "8339625ea3e335da94a892c3b05a19613dc08ebd1ae8945e636419888689b9c5"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/newt-late-run4-right.png",
+      "sha256": "12522c287a899fe476fecc84fb9951f4a12402ba5555e99cdd20d18f2df3ac55"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-briefing-case.png",
+      "sha256": "43514e32524cc380b15b1d2020b2cc38adc5b0d44cc469592dc4dc000f275071"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-briefing-shelf.png",
+      "sha256": "28fc411ec020f74183178fd9bc6a56c4e738fb8648bef47c61705b9e364f0bc2"
+    },
+    {
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/assets/prop-storage-cabinet.png",
+      "sha256": "55998982e5282713be96404c7a37654e83ffb4636e2ea80acd469913b71901c8"
+    }
+  ],
+  "visualPlanes": [
+    {
+      "room": "pad",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/pad.png",
+      "sha256": "f63464f00c66cdabac07f71ccd4050d4600e02a86a9804ec11196f923127f355",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "airlock",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/airlock.png",
+      "sha256": "85e4b1323c1ac6c4ef680ca1b45517a3784bf8a791acf96c73ef1f2299f79ff2",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "concourse",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/concourse.png",
+      "sha256": "f39e8b88254df63fbd1456f5e6fa5904aadd8c14dc4b740ad136983069f2bb86",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "mess",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/mess.png",
+      "sha256": "d937ca15da4e5473bb4f147045d41745a8aef4851bdeeabe85c883a991f5eeea",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "records",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/records.png",
+      "sha256": "ec84e45f3bc5e53fa7fa0a6ee478ba0f8f55aa42718de879ac1f155c7f329278",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "pump",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/pump.png",
+      "sha256": "55856ce521a569c06a2f318af77f7703d00778c003f33b60b678aec10189aadf",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "wash",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/wash.png",
+      "sha256": "a99ce45f2e7c99a4794171bf02148f3ae765c96bb85320980abd7ce6398d26e0",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "garage",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/garage.png",
+      "sha256": "6a197c645df52c326a26fe7464749f32e221a2204d997aa714bf0dade70a1e4a",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "ops",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/ops.png",
+      "sha256": "7716f20f3b44d28e72493cf3d83086f8e6904343599f367228af2e2fdb67247e",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "hab",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/hab.png",
+      "sha256": "2cfee25f62c18c306917c246ce8d8d625a65cd20df77179f77212f9584f70015",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "recreation",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/recreation.png",
+      "sha256": "5f494e9254b66b890058c801b97cfeb2b8a91e7b5f7c6be8962e3017e9d99817",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "isolation",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/isolation.png",
+      "sha256": "82e1c5fb4b6bc9f0337cf2d1a3d1963f8cef9c054cb04be2dd4f1e16cbb9b54e",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "science",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/science.png",
+      "sha256": "434f9e2baa447fd1cd16995b28804702b07e10c78ba08e3be0aee7c0284a1c18",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "survey",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/survey.png",
+      "sha256": "7937bc23712c2e159d33ae04f2b2c9f01ecde9ff97683f5ec7235011df3ccbe8",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "stores",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/stores.png",
+      "sha256": "5e2c64e5ec4f94c4a0de472b0bd3104fd4887292448acaee0e9d471ebe8501a0",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "service",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/service.png",
+      "sha256": "3091403c084bd0d925f8a1bcb11c1cbdfba275aa359d42d7cfe1475a91bc3ebf",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "briefing",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/briefing.png",
+      "sha256": "7c32c6e5a6128a001aa801ab640f0a37e011dfcfd71a1d89f1971527a7e819b5",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "jorden",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/jorden.png",
+      "sha256": "8ddb31b2be21a943b763789fbe0b369b35550d0ea17d7b57d3fe410e0b1d6727",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "power",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/power.png",
+      "sha256": "78593fa9efba7bd1a5946a7ec852ea249dfc8163ed6a6744832e3a5342e849be",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "road",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/road.png",
+      "sha256": "45db4fe665bbfc318478d10a4386edb7fec2a880c3a3eed6296406eeadb76aaa",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "plateau",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/plateau.png",
+      "sha256": "ab22a24079d8dc63b90a9791cb0b2b7b9fdfa6e12945eb2434299c548757a11d",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "derelict",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/derelict.png",
+      "sha256": "cccf128d1bdd6b5ee9a1670c0d2a650cf6a58c698ce933c76e4ff3580c841396",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "processor6",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/processor6.png",
+      "sha256": "aa25c351400f04d2821b4d68ee880faf2084958bb00b763f6641d961057f591a",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "approach",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/approach.png",
+      "sha256": "d04dc1d8fdc1d6c93d2376b7fc11633ae5702e9793887efd7cc4c56793798fc5",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "lift",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/lift.png",
+      "sha256": "a0442cd518ec82eb82ed99326fae92d2dfe48b187a21f87a514cf21c1bce47f2",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "hive",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/hive.png",
+      "sha256": "05c8a6b29b24ef57df710767808516cd05b74cea85f864eeb055dc5d4594d518",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "coolant",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/coolant.png",
+      "sha256": "654218bdb4ec718c67e8fe2e667a6acfa8421c5d2f825a7a56fc8d37fe2db76e",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "vent_hab",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/vent_hab.png",
+      "sha256": "4e9ea422fbdd99bd7e969f7acc77dea81b86e497b80720f15a7a86fa25e9e5c1",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "vent_med",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/vent_med.png",
+      "sha256": "f287409807a24282a25e070d616aac78a01e9869eab0f52ee429886642495c90",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "vent_survey",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/vent_survey.png",
+      "sha256": "fc3096408caf7ceda7fedcd2324647ab7752b6931188571be64867867a32c3b2",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "refuge",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/refuge.png",
+      "sha256": "5bc0cdf58828940944808138f8cc329df21fe62abcc12cbbcb8c4cbbe5b1a24c",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "hangar",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/hangar.png",
+      "sha256": "900e85344981700e5cae9a2370e37dd20b3d5f8399751e5ad379ac32314c49c3",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "shuttle",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/shuttle.png",
+      "sha256": "b84ee4b45144aa91669d4b8bc29e829df54c4a62da06100d8e1070cd7ca9ba6d",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "relay",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/relay.png",
+      "sha256": "7a590291dfb0356e8e8bf4ef83f192f886e8e30aec9526714a38058d3ac193db",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "clinic_store",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/clinic_store.png",
+      "sha256": "2a02ddb43cf157aabe49a7d6c058fa3d838fb77705e1070421fdbf5a71ba9be2",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "pantry",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/pantry.png",
+      "sha256": "7d1e8d3ef611cfbaeb149e4e9b7c87e9099b00711fa58f371a547fd5c3f5fdf9",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "biomed",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/biomed.png",
+      "sha256": "344e65bc292ea9827e97831ea8e56e195cd552a2f5ce3d2eece9f0b64463921f",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "aerial",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/aerial.png",
+      "sha256": "9ed4cef2080f1e737e4f1ea139d388542db1342b40ea5bec0b8d2b288f78d7d2",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "workshop",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/workshop.png",
+      "sha256": "ef3918e9c9fe598d7f0ad6275e993bfcc3df2f8b1fdffa6cc1bd31975661269c",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "drain",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/drain.png",
+      "sha256": "db2949e195ca3fff49a06f06e8de78d56d726492dcda43ad046a610cb92df99e",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "nest",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/nest.png",
+      "sha256": "ac49abd8b345762fd2cd572b3b5db49f475ee1467bbfd11c03307ca013897911",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "armory",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/armory.png",
+      "sha256": "6469c08d2eaa32ec8d115387ad7725dc755004b11afe01669689a4cf2730a0fa",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "derelict_gallery",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/derelict_gallery.png",
+      "sha256": "346467e3efad9688d15925640e2f97d0e5e9dd66621e5f1a27a929ed29067e3a",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "pilot_chamber",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/pilot_chamber.png",
+      "sha256": "d69102d71e5849e08c4f10870e09e6316a24078ab2da7d27d5813afce479ea63",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "egg_vault",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/egg_vault.png",
+      "sha256": "2c8f248883a3d5609e1c081a04535dafabbe4da0e33d3f365c43bbc0707832ac",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "med",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/med.png",
+      "sha256": "a9f74c68033ae67012c89c1afca1ea309819ee037486a299292b5ffd47b16cf2",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "room": "greenhouse",
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/planes/greenhouse.png",
+      "sha256": "4d7182df7f763562ba15cfb7256dad8cff14fb44c5894fc4f82c1f1a314df028",
+      "width": 1774,
+      "height": 887
+    }
+  ],
+  "visualPortraits": [
+    {
+      "key": "prospection",
+      "ids": [
+        "otto-finch",
+        "curtis-finch"
+      ],
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/portraits/prospection.png",
+      "sha256": "12700328491ba5b83266c017fe8b6a65f7806892185529c5026036cedf9e6e39",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "key": "garnison",
+      "ids": [
+        "coughlin",
+        "stamovich"
+      ],
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/portraits/garnison.png",
+      "sha256": "0b0489eff888fc7fb070e73f8b8a1b5c965f3c3252bb406d9e2b518f3070af6a",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "key": "quart",
+      "ids": [
+        "marvin-draper",
+        "yousseff"
+      ],
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/portraits/quart.png",
+      "sha256": "3dc24996b4f58d7fd53f8ba2456596332d5583bc8af0eaf36f81d1993aed2207",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "key": "recherche",
+      "ids": [
+        "reese",
+        "hidalgo"
+      ],
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/portraits/recherche.png",
+      "sha256": "b5a36c555f02cfcd2ce79e2cd826def4142b0869fe761c42896c786c81863e32",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "key": "arrivees",
+      "ids": [
+        "monet",
+        "tressa"
+      ],
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/portraits/arrivees.png",
+      "sha256": "10bba8dc03221efb76ebc7afe07a939d42307f8d47b291248851c198262fbb40",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "key": "recuperation",
+      "ids": [
+        "jernigan",
+        "landers"
+      ],
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/portraits/recuperation.png",
+      "sha256": "f9cde0ab3bbc6fd8cce406df33d28c34199cb83851876b86e3f399d21c566597",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "key": "equipage",
+      "ids": [
+        "fleet",
+        "moore"
+      ],
+      "path": "dlc/fleuve-de-la-douleur/visual-v1/portraits/equipage.png",
+      "sha256": "f5479392a236e93b0f00a858da755ccd22b1627d683e1eaa38a97d73aa88d512",
+      "width": 1774,
+      "height": 887
+    }
+  ],
+  "coveragePass19": [
+    {
+      "label": "Guidage local des objectifs",
+      "unit": "objectifs",
+      "before": 0,
+      "after": 49,
+      "total": 49,
+      "scope": "Flèche et trajet au sol vers les objectifs des 16 chapitres dans les deux modes de déplacement."
+    },
+    {
+      "label": "Guidage des détours",
+      "unit": "étapes",
+      "before": 0,
+      "after": 18,
+      "total": 18,
+      "scope": "Trois étapes par détour suivi, pour les six détours et les personnages admissibles."
+    },
+    {
+      "label": "Retour aux repères",
+      "unit": "repères",
+      "before": 0,
+      "after": 12,
+      "total": 12,
+      "scope": "Nombre de repères de repli mémorisés pouvant servir de destination au guide par sauvegarde."
+    },
+    {
+      "label": "Commandes tactiles de terrain",
+      "unit": "actions",
+      "before": 0,
+      "after": 4,
+      "total": 4,
+      "scope": "Accès directs au jeu tactile pour courir, allumer la lampe, allumer les phares et poser un repère. Le frein existait déjà."
     }
   ]
 }

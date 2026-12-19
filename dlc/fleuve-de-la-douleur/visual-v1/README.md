@@ -4,6 +4,180 @@ Cette présentation dérive de la version récupérée `0.9.0-candidate.1`. Elle
 des sprites PNG individuels au jeu existant. Ce travail ne constitue pas une
 récupération de la version 0.10 autrefois restée locale.
 
+## PASS20 du 14 décembre 2026 — reprendre la bonne partie
+
+Le [jeu](JOUER.html) efface le message du repère précédent au moment où le chargement réussit. Le personnage reprend la posture de sa sauvegarde. Le plan de la colonie se recentre sur son objectif et affiche de nouveau tous les niveaux. La caméra rejoint la nouvelle position, même si la salle ne change pas. Annuler un import laisse la partie intacte. Un fichier refusé garde son message d’erreur et un échec de sauvegarde après import reste signalé.
+
+Le contrôle du guide compare les états avant et après le passage du chapitre 1 au chapitre 7, puis l’entrée en cabine au chapitre 3. Il recharge ensuite la partie du chapitre 7 avec deux repères et la posture basse, pose un troisième repère et vérifie **Continuer** depuis le menu. Le clavier et le tactile émulé utilisent les commandes du jeu.
+
+La [bible](bible/BIBLE_FLEUVE_DOULEUR.html) conserve **268 fiches illustrées sur 279**. Les onze fiches sans image dédiée restent ouvertes. Cette correction de reprise ne modifie ni les illustrations, ni le format des sauvegardes, ni le jeu d’origine.
+
+```sh
+python scripts/verify-river-of-pain-sprites-browser.py --root . --guide-only --output /tmp/fleuve-reprise
+```
+
+## PASS19 du 14 décembre 2026 — guide d’exploration
+
+Dans le [jeu](JOUER.html), appuyez sur **8** ou touchez **GUIDE** sous la mission. Le guide met le jeu en pause et affiche la suite des salles à traverser. **Échap** rend la main au personnage. Le bouton **Masquer le tracé** laisse la flèche et la distance à l’écran.
+
+Sur le terrain, la flèche donne le premier virage. Le tracé en pointillé contourne les obstacles du chemin local. La distance affichée s’arrête au prochain passage ou à la destination si elle se trouve dans la salle. Elle suit l’échelle du jeu de 42 unités par mètre. Le cercle devient vert lorsque la bonne interaction passe en tête de liste. Si le chemin est indisponible, le guide invite à consulter le plan. Il s’efface pendant les traversées, à couvert et en cabine.
+
+- Dans **Détours**, choisissez une tâche puis reprenez le jeu. Si vous aviez sélectionné **Mission**, ouvrez le guide et choisissez **Détour suivi**. Une escorte ou un détour inaccessible au personnage donne la priorité à la mission.
+- Posez un repère avec **M** ou **REPÈRE**. Dans le guide, choisissez le point de retour puis **Guider vers ce repère**. La sauvegarde conserve les douze derniers repères. Le choix du point de retour s’efface au chargement.
+- Sur écran tactile, maintenez **COURIR** avec une direction. En cabine, ce bouton devient **GUIDE** et **LAMPE** devient **PHARES**. La commande **BAS** devient **FREIN** comme auparavant. Les raccourcis clavier restent disponibles.
+
+La [couverture du guide](../../../scripts/river-of-pain-manifest.json) dénombre les destinations vérifiées en modes profondeur et latéral. Les contrôles couvrent les 49 objectifs des 16 chapitres, les 18 étapes des six détours et les 12 emplacements de repères. Les quatre actions tactiles comptent les libellés dédiés à la course, à la lampe, aux phares et au repère. Le guide réutilise les 190 sprites et les calculs du moteur sans ajouter d’image ni de champ de sauvegarde.
+
+Le contrôle Chromium utilise le clavier et une émulation tactile à quatre largeurs. Il commence au chapitre 1 puis importe deux sauvegardes validées par le jeu pour vérifier les chapitres 7 et 3. Il ne mesure pas les performances sur téléphone physique.
+
+```sh
+node --test scripts/verify-river-of-pain-sprites.mjs
+python scripts/verify-river-of-pain-sprites-browser.py --root . --guide-only --output /tmp/fleuve-guide
+```
+
+## PASS18 du 14 décembre 2026 — courir sur le terrain
+
+Dans le [jeu](JOUER.html), maintenir **Maj** avec **Q** ou **D** en position debout. Anne peut courir au chapitre 2. Le chapitre 7 permet de suivre Newt en tenue de début de colonie. Sa deuxième tenue apparaît aux chapitres 15 et 16. Relâcher Maj pour repasser à la marche. La touche **C** conserve la marche basse.
+
+Les **douze nouveaux PNG** occupent **23 572 101 octets** et portent le [registre](sprite-manifest.json) à **190 sprites**. Chaque course comporte deux appuis et deux phases de suspension. Le dessin se soulève tandis que l’ombre reste au sol. Le moteur observe la vitesse du pas et la baisse d’endurance entre deux rendus de la même salle et du même chapitre. Il peut afficher un pas de marche avant de reconnaître une accélération. Le calcul conserve les règles de déplacement et de sauvegarde existantes.
+
+Une phase absente ou encore en chargement rétablit la course native pour la tenue concernée. Les escaliers gardent le cycle de marche. Le mode de mouvement réduit conserve le déplacement natif. Le profil gauche est un miroir. Les transitions, les variations du buste, l’alternance des appuis et les détails de la bretelle demandent encore une relecture.
+
+Le contrôle au clavier importe trois débuts de chapitre validés par le jeu, puis utilise C, les touches de déplacement et Maj. Il vérifie quatorze poses par tenue et les quatre foulées en miroir. Le parcours continu emploie le pilote de la campagne et relève les mouvements effectivement dessinés. Ce pilote se baisse uniquement pour Newt.
+
+```sh
+python scripts/verify-river-of-pain-sprites-browser.py --root . --movement-only --output /tmp/fleuve-clavier
+python scripts/verify-river-of-pain-sprites-browser.py --root . --campaign-only --output /tmp/fleuve-parcours
+```
+
+## PASS17 du 14 décembre 2026 — trois marches accroupies
+
+Dans le [jeu](JOUER.html), appuyer sur **C** pour se baisser puis sur **Q** ou **D**. Anne dispose maintenant de quatre dessins de marche basse. Les deux tenues de Newt passent chacune de deux à quatre poses. Le chapitre 2 permet d’essayer Anne, le chapitre 7 montre la première tenue de Newt et les chapitres 15 et 16 la seconde. Les deux silhouettes conservent une pose immobile distincte à l’arrêt.
+
+Les huit nouveaux PNG occupent **12 048 471 octets** et portent le [registre](sprite-manifest.json) à **178 sprites**. Les pas utilisent la distance du jeu. Une pose manquante désactive tout le cycle concerné, sans changer le mouvement debout ni l’autre tenue. Le mouvement réduit conserve le dessin natif. Le retournement gauche reste un miroir. La course dédiée, les transitions et le détail des appuis demandent encore du travail.
+
+Depuis la racine du dépôt, ce contrôle ouvre trois sauvegardes de départ validées par le jeu. Il utilise les touches C et D et enregistre trente images du canevas, avec la salle, le chapitre et la position de chaque pas. Le contrôle de la campagne intégrale reste distinct.
+
+```sh
+python scripts/verify-river-of-pain-sprites-browser.py --root . --movement-only --output /tmp/fleuve-mouvements
+```
+
+## PASS16 du 14 décembre 2026 — les deux tenues de Newt
+
+Dans [le jeu](JOUER.html), Newt porte ses deux bretelles au chapitre 7. Aux chapitres 15 et 16, l’une se détache et la salopette est poussiéreuse. Cette différence suit la phase 3 définie dans le [rendu de la colonie](../src/river-of-pain/fidelity-visuals.js). Chaque tenue possède désormais huit poses à comparer dans la [bible](bible/BIBLE_FLEUVE_DOULEUR.html).
+
+Utiliser **C** à l’arrêt pour se baisser, puis **Q** ou **D** pour marcher accroupie. La distance parcourue détermine le changement d’appui. Deux poses alternent en position basse et quatre en position debout. Dans les escaliers, le mouvement debout suit toujours le transfert entre étages. Le mode de mouvement réduit garde le déplacement natif.
+
+Les **10 PNG** ajoutés représentent **19 815 585 octets** et portent le [registre](sprite-manifest.json) à **170 sprites**. Si une des phases échoue au décodage, le jeu dessine le mouvement natif pour le cycle concerné. Il ne mélange pas les deux tenues. L’apparence n’ajoute aucun champ de sauvegarde. Les deux appuis bas restent une ébauche de mouvement, avec les transitions et l’alternance anatomique des jambes à affiner. La bretelle change de côté lors du miroir gauche.
+
+## PASS15 du 14 décembre 2026 — la marche des quatre personnages
+
+Dans la [version visuelle](JOUER.html), les quatre personnages jouables disposent chacun de quatre poses de marche mains libres. Les pieds se calent sur la position calculée par le moteur. Au sol, la progression du pas suit la distance parcourue. Dans les escaliers, elle suit celle du transfert. Le mode de mouvement réduit conserve le rendu natif des déplacements.
+
+| Personnage | Où observer le mouvement |
+| --- | --- |
+| Anne | Déplacements au sol et dans les escaliers. À l’arrêt, la touche C affiche aussi sa nouvelle posture basse. |
+| Newt | Déplacements au sol et dans les escaliers avec la tenue de début de colonie. Les déplacements après la chute gardent le dessin natif. |
+| Brackett et Paris | Passage d’un étage à l’autre dans les escaliers. La marche ordinaire conserve le rendu natif. |
+
+Le [registre](sprite-manifest.json) contient **160 sprites**, dont **17 nouveaux PNG transparents** totalisant **31 148 090 octets**. Une image qui manque ou échoue au décodage suffit à désactiver le cycle concerné. Les échelles, les cordes, les cabines et les compagnons de trajet gardent leur comportement. Les mouvements rapides reprennent les mêmes poses à cadence accélérée. La course dédiée, la marche accroupie et les transitions restent à produire.
+
+La commande de parcours ci-dessous enregistre également le premier dessin observé de chaque phase de marche. Chaque entrée du rapport indique la salle, le chapitre, le pas de simulation et l’empreinte de la capture du canevas.
+
+## PASS14 du 13 décembre 2026 — Visages du récit
+
+Dans le [menu du jeu](JOUER.html), ouvrir **Visages du récit**. Choisir un nom dans la liste ou faire défiler les portraits avec les flèches gauche et droite. Échap ferme la galerie. L’illustration se charge à la première consultation de la planche. Si ce chargement échoue, le nom et le rôle restent lisibles.
+
+Les sept planches présentent **14 portraits originaux**. Les vêtements reprennent les [études de la bible](bible/README.md). Les visages sont des interprétations. Les fiches du menu restent indépendantes des personnages contrôlables et des sauvegardes.
+
+### Dégagement de cinq espaces
+
+La version visuelle ajuste désormais **50 accessoires dans 32 salles**. Au laboratoire, le meuble sur roulettes reste au sol à côté de la paillasse. Le chemin de câbles passe au-dessus du cadran. La buanderie sépare le manteau, le coffret et la machine. Dans l’office, le paquet de provisions dégage le placard. Dans l’atelier, la chaîne se situe au bord du portique. Les inscriptions des deux boîtiers marqués « FIRE » et « FOOD » suivent leur support.
+
+Le test des 378 accessoires décoratifs mesure chaque paire de rectangles dans une projection de 760 unités de haut. Il relève **0 paire avec un recouvrement supérieur à 35 % du plus petit rectangle**, contre 5 à la révision précédente et 53 aux positions natives. Des recouvrements plus petits restent possibles. Le contrôle porte uniquement sur les accessoires admissibles et ne couvre pas toutes les configurations de caméra ni les personnages mobiles. Les emplacements physiques, accès et interactions restent inchangés.
+
+La commande de parcours ci-dessous vérifie aussi la sélection des 14 portraits avant la première mission.
+
+## PASS13 du 13 décembre 2026 — dégagement des décors
+
+Dans la salle de contrôle, les écrans, le tableau d’affichage et l’horloge disposent désormais de supports distincts. La [version visuelle](JOUER.html) ajuste le dessin de **45 accessoires dans 30 salles**. Seuls des éléments décoratifs se déplacent. Les légendes, voyants, portes, obstacles, interactions et coordonnées de sauvegarde conservent leur place. Si un PNG manque, le moteur utilise la position d’origine.
+
+Le test des sprites mesure le recouvrement des rectangles visibles des 378 accessoires décoratifs admissibles, dans la projection de référence de 760 unités de haut. Il compte les paires dont plus de 35 % du petit rectangle est couvert par le grand. Le total passe de 53 à 5. Les cas restants concernent le laboratoire, le tableau électrique, la buanderie, l’office et l’atelier. Les surfaces transparentes peuvent laisser voir le décor à travers ces rectangles.
+
+### Rejouer le parcours de contrôle
+
+Depuis la racine du dépôt avec Playwright et Chromium installés, exécuter
+
+```sh
+python scripts/verify-river-of-pain-sprites-browser.py --campaign-only --root . --output /tmp/fleuve-campagne
+```
+
+L’option `--executable` accepte le chemin d’un Chromium local. Le pilote de [parcours](../tests/traversal.cjs) commande la simulation du navigateur en mode hybride et difficulté histoire. Il déclenche les déplacements et les interactions sans importer de sauvegarde. La fenêtre du briefing suspend la boucle de saisie pendant que le pilote avance le jeu par pas de 50 millisecondes. Le rapport conserve les passages, les chapitres, les appels de rendu aux premières arrivées et la relecture de la sauvegarde finale.
+
+Les six parcours du modèle couvrent les deux modes et les trois difficultés. Chacun atteint les 47 salles et les 16 chapitres. Le test navigateur contrôle une combinaison et échantillonne le dessin. Un parcours intégral aux commandes et la fidélité artistique restent à vérifier séparément.
+
+## PASS12 du 13 décembre 2026 — les 47 salles de la colonie
+
+Les 47 salles du [jeu visuel](JOUER.html) ont leur propre fond peint. Les 31 ajouts comprennent 29 peintures originales, l’infirmerie et la serre. L’[étude du seuil](bible/production/derelict-threshold-study-v1.png) distingue l’accès à l’épave de la [vue extérieure du vaisseau](bible/production/derelict-study-v1.png).
+
+Les [143 sprites](GALLERY.html) incluent 27 nouveaux PNG transparents, soit 53 084 715 octets. Ces derniers habillent 79 emplacements décoratifs. Les 19 exemplaires des mêmes familles qui servent d’obstacles gardent leur dessin natif. Sur la route, le tracteur pilotable conserve ses commandes et son propre rendu. La navette posée dans le hangar et sa cabine ont chacune une illustration.
+
+Les numéros de porte suivent les identifiants des logements. Les mâts radio et les piquets de prospection conservent leurs voyants et leur halo lié à l’alimentation. Les tests comparent le dessin de ces signaux aux appels du moteur d’origine dans les cinq phases.
+
+La [bible](bible/README.md) détaille les limites des images et distingue les fiches documentaires du contenu jouable. Les adaptations restent à confronter aux sources avant toute validation de fidélité 1:1.
+
+## PASS11 du 12 décembre 2026 — décors en couches
+
+Les [seize fonds peints](bible/BIBLE_FLEUVE_DOULEUR.html) suivent la caméra derrière les acteurs, les équipements et les seuils. Les supports des baies défilent à la vitesse du premier plan. L’éclairage dépend du circuit de chaque salle. La zone de marche et les collisions gardent les coordonnées d’origine.
+
+Le jeu charge la copie de chaque tableau à l’entrée dans le lieu. Il conserve les trois dernières images en mémoire. Le dessin du moteur reste visible en cas d’absence, de chargement incomplet ou de dimensions incorrectes. Les copies dans `planes/` sont vérifiées par rapport aux études et à l’index de diffusion. Les dossiers documentaires restent exclus du jeu distribué.
+
+La galerie conserve les 116 sprites transparents. Le filtre **Fond peint en jeu** de la bible donne accès aux 16 autres images de la présentation. Le contrôle dans Chromium utilise seize départs importés. La vérification de l’intégralité du parcours et la fidélité au roman restent ouvertes.
+
+## PASS10 du 12 décembre 2026 — réseaux, service et habitat
+
+Le jeu utilise [116 sprites](GALLERY.html). Huit nouveaux PNG transparents, soit **11 910 518 octets**, reprennent les dessins Canvas de la colonie. Le moteur les affiche à 33 emplacements décoratifs dans 26 salles. Les [16 illustrations de la bible](bible/README.md) sont comptées séparément.
+
+| Objet | Sprite | Emplacements |
+| --- | --- | ---: |
+| Barrière de balisage | [`prop-barrier`](assets/prop-barrier.png) | 5 |
+| Panneau boulonné | [`prop-bolt-panel`](assets/prop-bolt-panel.png) | 5 |
+| Coude de tuyauterie | [`prop-pipe-elbow`](assets/prop-pipe-elbow.png) | 9 |
+| Raccord de ventilation | [`prop-duct-junction`](assets/prop-duct-junction.png) | 4 |
+| Hotte | [`prop-kitchen-hood`](assets/prop-kitchen-hood.png) | 2 |
+| Palan à chaîne | [`prop-chain-hoist`](assets/prop-chain-hoist.png) | 4 |
+| Fenêtre à trois vitres | [`prop-window`](assets/prop-window.png) | 3 |
+| Cabine de douche | [`prop-shower`](assets/prop-shower.png) | 1 |
+
+Le [journal de génération](GENERATION_LOG.json) conserve les empreintes des dessins de référence, des fichiers originaux et de leurs sources. Les ancrages sont mesurés au seuil alpha 128. Le rendu conserve les proportions de chaque PNG dans l’enveloppe du dessin natif. Certains détails diffèrent, notamment le nombre de maillons du palan et la hauteur de la hotte.
+
+Dans la salle électrique, une ouverture ajustée au cadran laisse voir les aiguilles devant les câbles. Le rendu conserve les deux positions, l’ordre des couches et les objets qui passent devant le cadran. En l’absence du PNG du cadran, le chemin de câbles retrouve son rendu normal. Les objets physiques, les collisions et les sauvegardes restent inchangés.
+
+## PASS9 du 12 décembre 2026 — objets du quotidien et réseaux techniques
+
+La présentation utilise **108 sprites**. Les huit illustrations de la bible sont comptées à part. Les quatre nouveaux PNG totalisent 4 407 733 octets. Ils reprennent les proportions, la palette et les points d’ancrage des dessins Canvas existants. La matière des objets reste interprétée.
+
+| Objet | Référence | Placements décoratifs |
+| --- | --- | ---: |
+| Cadran | `prop-gauge` | 6 |
+| Tasse | `prop-mug` | 6 |
+| Grille d’aération | `prop-vent-cover` | 13 |
+| Chemin de câbles | `prop-cable-tray` | 14 |
+
+Le moteur conserve le tri en profondeur et les superpositions du décor. Dans la salle de distribution électrique, le chemin de câbles masque ainsi une partie du cadran. Les 40 emplacements physiques restent sous le contrôle du moteur d’origine. Les 104 images précédentes et leurs métadonnées sont conservées.
+
+Les [résultats du lot](GENERATION_LOG.json) distinguent les 39 tests de source et les 432 contrôles Chromium. Les 39 placements sont contrôlés par des cas de rendu ciblés, indépendamment du parcours joué. Les captures sur ordinateur et mobile couvrent chaque nouvelle silhouette. La fidélité absolue au roman et le parcours intégral restent à vérifier.
+
+## PASS8 du 10 décembre 2026 — antenne, conduite et câble
+
+**104 PNG runtime et huit illustrations de bible.** Ce lot ajoute trois originaux bruts, soit **733 843 octets**, avec une référence Canvas native propre à chaque silhouette. Les 101 images antérieures et leurs lignes complètes de manifeste sont conservées. Les 222 fichiers source récupérés et les neuf archives ont été revérifiés physiquement.
+
+Les quatre antennes, huit conduites décoratives et neuf câbles représentent **21 consommateurs nouveaux**. L’unique conduite physique reste native. Les corps gardent leur ratio, leur enveloppe et leur ancre basse ; le témoin et le halo de l’antenne suivent encore la phase native. Les textures et détails sont des adaptations du projet, **exact: false** ; ils ne constituent pas une certification romanesque 1:1.
+
+La bible conserve **279 fiches**, dont **171 sans image dédiée** et **170 sans aucune image**. Les trois sujets avancent ; les huit illustrations existantes ne sont pas recomptées comme nouvelles. Les [prompts, empreintes et reçus](GENERATION_LOG.json) distinguent cette passe de l’historique.
+
+Vérifications réellement exécutées : **39/39 tests Node** et **390/390 contrôles Chromium**, avec les **104 PNG décodés et 47 captures**. Le pilote observe les 21 consommateurs dans leurs salles natives par 19 imports déclarés, trois familles à l’écran sur desktop/mobile, et la conduite physique protégée. Les vrais inputs D/W testent blocage et contournement ; les parcours existants rejouent les objectifs de pression, réserve finie et balise, puis sauvegarde/recharge, passage au runtime archivé et retour au titre hôte. Ces départs préparés ne sont pas une traversée continue de la colonie. Le build public et le cache hors ligne restent des validations distinctes, à exécuter par l’intégrateur.
+
 ## Lot 10 — portique, conduite avec vanne et turbine
 
 Trois nouveaux originaux ImageGen, soit **3 088 931 octets**, portent le

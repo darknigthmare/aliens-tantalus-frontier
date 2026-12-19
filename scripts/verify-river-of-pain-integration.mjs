@@ -9,7 +9,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { RIVER_OF_PAIN_MANIFEST as manifest, RIVER_OF_PAIN_ROOT as dlc,
   RIVER_OF_PAIN_RUNTIME as runtime, riverOfPainPathAdmission,
   RIVER_OF_PAIN_VISUAL_ROOT as visualRoot, RIVER_OF_PAIN_VISUAL_ASSETS as visualAssets,
-  riverOfPainVisualAssetRows,
+  riverOfPainVisualAssetRows, riverOfPainPlaneRows, riverOfPainPlaneStudy, RIVER_OF_PAIN_PLANES as planes,
+  riverOfPainPortraitRows, riverOfPainPortraitStudy, RIVER_OF_PAIN_PORTRAITS as portraits,
   verifyRiverOfPainRecovery, copyRiverOfPainRuntime, verifyRiverOfPainRuntime } from './river-of-pain-distribution.mjs';
 import { isPublicDistributionPathV86, isPublicDistributionTextV86 } from './verify-public-release-v86.mjs';
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -155,6 +156,48 @@ test('visual tooling and standalone metadata stay source-only and satisfy the sh
     ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html", "c26168ee2c48c56fc04eeb2c3f33530d4e06e9f193a3f5194bda0f8063eb8d89"],
     ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json", "ec2b748cdbf13e3fbee8538c181bdb414ab13ce208158fba946c99f7b324ff14"],
   ]);
+  const pass8SourceOnlyMetadata = new Map([
+  ["dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json", "976b8590b38cbc7a6af7abba0ba5923ef405e7da80df3ad2e627331a65153e89"],
+  ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html", "a200a9636d998e811ccae2af4f15e85c49cfb9bd530a92d0b078a454e182d1b8"],
+  ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json", "372307d8122f1daa293eb4af831d84c17b35f8393017a06a88636589b5d30fd5"],
+  ]);
+  const pass9SourceOnlyMetadata = new Map([
+    ["dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json", "29f7cc489fba9e24ba64ecf37bbe9f32b733198c8d89776fee910894806d65f1"],
+    ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html", "026784e4e213f40cb2212b7170e6c65ed284c6a4c28265edfe6f6855f3452d1d"],
+    ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json", "55d90c59d582900c386737a81e2ded4d4ac4ecd6266834f96f7f999253434435"],
+  ]);
+  const pass10SourceOnlyMetadata = new Map([
+    ["dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json", "639809a71d936012b80182f9267b86d969396d91d0c895470362d82567e2eae5"],
+    ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html", "b1ce68de4466f1a1c8aa1657480b30280efb0e114a0d0e6562610ae61aae79d5"],
+    ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json", "b245ea9733c9477d8242bc3bbf8c84309c76fb63b337804cf3e7032aa1dfa595"],
+  ]);
+  const pass11SourceOnlyMetadata = new Map([
+    ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html", "d5183653d3c52715720005458be8cb9476496bbee3ea9f26feb656936529f8af"],
+    ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json", "617316898753f9c2a0a8d3e0eac97990620fb6b234397d08a208c4a2424e6c48"],
+  ]);
+  const pass12SourceOnlyMetadata = new Map([
+    ["dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json", "1ea17d4759460cb2b6c21361dc53c31408e46f83f4bf80524c622718948009ac"],
+    ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html", "db5aa79fa20926b3d58285e5cc6379e98a196df3d64c29a07ff43b9d70f0626d"],
+    ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json", "8083502f67facd5eb9bbda03dcba6ef739f4f19fcb9ad298c14fdfe58331ace1"],
+  ]);
+  const pass13SourceOnlyMetadata = new Map([
+    ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html", "d1664e1e5b2745d2511f8bf076d0e04092fa75f8f97fb83abfc9a6643903988e"],
+    ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json", "e21fef62bb98a523ab1b265a5a85a749137d7461694afb53a4a9cece8edba8f1"],
+  ]);
+  const pass14SourceOnlyMetadata = new Map([
+    ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html", "2e85291a550745a32eb4ae87c098e44c6c2d1951ebc15c54356a72b1b9682c7d"],
+    ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json", "367ca3f615d0177bde666035b80ff6918cfbcfc6784f0717bec50f98bb13925b"],
+  ]);
+  const pass18SourceOnlyMetadata = new Map([
+    ["dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json", "840ec1e50c1f98b16351e22fa2436b5b4cc1cdbc92207875d2c5865f4126a3aa"],
+    ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html", "134b72e139d7e63e435c76f1a5c60dbe9afc6e4bc94e4b2a77819523529c0376"],
+    ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json", "2cf1eb9871fa5174c1c2abf3ac2627705f97260d569a56538685457ce5ef0430"],
+  ]);
+  const pass25SourceOnlyMetadata = new Map([
+    ["dlc/fleuve-de-la-douleur/visual-v1/GENERATION_LOG.json", "1c15c6edf92946d17db6dad030b2691d4f0327d84133b1c149a1734645eb9198"],
+    ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.html", "8f0d60a31aa293bd4d2e08f31170f38b7b3919cc8fe6bf63d31c17fe96c316f9"],
+    ["dlc/fleuve-de-la-douleur/visual-v1/bible/BIBLE_FLEUVE_DOULEUR.json", "fc611a53c3637310e9c9031ef4231f1df71eea52d6cb2181e6dbfef72f61631f"],
+  ]);
   for (const path of [...manifest.visualSourceFiles,
     'docs/development/RIVER_OF_PAIN_SPRITE_INVENTORY.md',
     'docs/development/RIVER_OF_PAIN_SPRITE_REFERENCES.md',
@@ -167,7 +210,7 @@ test('visual tooling and standalone metadata stay source-only and satisfy the sh
     if (/\.(?:js|mjs|py|json|css|html|md|webmanifest)$/i.test(path)) {
       const bytes = await readFile(join(root, path));
       if (sourceOnlyMetadata.has(path)) {
-        assert.equal(createHash('sha256').update(bytes).digest('hex'), pass7SourceOnlyMetadata.get(path) || pass6SourceOnlyMetadata.get(path) || pass5SourceOnlyMetadata.get(path) || currentSourceOnlyMetadata.get(path) || sourceOnlyMetadata.get(path),
+        assert.equal(createHash('sha256').update(bytes).digest('hex'), pass25SourceOnlyMetadata.get(path) || pass18SourceOnlyMetadata.get(path) || pass14SourceOnlyMetadata.get(path) || pass13SourceOnlyMetadata.get(path) || pass12SourceOnlyMetadata.get(path) || pass11SourceOnlyMetadata.get(path) || pass10SourceOnlyMetadata.get(path) || pass9SourceOnlyMetadata.get(path) || pass8SourceOnlyMetadata.get(path) || pass7SourceOnlyMetadata.get(path) || pass6SourceOnlyMetadata.get(path) || pass5SourceOnlyMetadata.get(path) || currentSourceOnlyMetadata.get(path) || sourceOnlyMetadata.get(path),
           'Changed exact source-only provenance: ' + path);
         assert.equal(isPublicDistributionTextV86(bytes.toString('utf8')), false,
           'Generation UUIDs must remain rejected by the public-text scanner: ' + path);
@@ -179,7 +222,7 @@ test('visual tooling and standalone metadata stay source-only and satisfy the sh
       }
     }
   }
-  for (const row of visualAssets) {
+  for (const row of [...visualAssets, ...planes]) {
     assert.equal(riverOfPainPathAdmission(row.path), true, row.path);
     assert.equal(riverOfPainPathAdmission(row.path, { built: true }), true, row.path);
   }
@@ -250,4 +293,259 @@ test('unknown DLC routes cannot become the Frontier HTML fallback', async () => 
   assert.equal(pattern.test('/dlc/fleuve-de-la-douleur/missing'), false);
   assert.equal(pattern.test('/archives/river-of-pain/missing'), false);
   assert.equal(pattern.test('/hub'), true);
+});
+
+test('painted backgrounds require approved study bytes, room, dimensions and runtime path', () => {
+  assert.equal(planes.length, 47);
+  for (const row of planes) {
+    const source = riverOfPainPlaneStudy(row.room);
+    assert.equal(riverOfPainPathAdmission(source), true, source);
+    assert.equal(riverOfPainPathAdmission(source, { built: true }), false, source);
+  }
+  for (const invalid of [{ path: visualRoot + '/planes/../pad.png' }, { room: 'outside' },
+    { width: planes[0].width + 1 }, { sha256: '0'.repeat(64) }, { extra: 'invalid' }]) {
+    assert.throws(() => riverOfPainPlaneRows([{ ...planes[0], ...invalid }, ...planes.slice(1)]));
+  }
+  assert.throws(() => riverOfPainPlaneRows([planes[1], ...planes.slice(1)]), /Duplicate background/);
+  assert.throws(() => riverOfPainPlaneRows(planes.slice(1)), /Expected 47/);
+});
+
+test('costume studies document context only and V115 references keep their original subject and bytes', async () => {
+  const bible = JSON.parse(await readFile(join(root, visualRoot, 'bible/BIBLE_FLEUVE_DOULEUR.json')));
+  const records = new Map(bible.records.map(r => [r.id, r]));
+  const outfits = bible.production.assets.filter(a => a.kind === 'costume_study');
+  assert.equal(outfits.length, 14);
+  assert.equal(new Set(outfits.map(a => a.sha256)).size, outfits.length);
+  assert.equal(new Set(outfits.map(a => a.targets[0].recordId)).size, outfits.length);
+  for (const a of outfits) {
+    const r = records.get(a.targets[0].recordId);
+    assert.equal(r.category, 'personnages');
+    assert.deepEqual(a.targets, [{ recordId: r.id, role: 'context' }]);
+    assert.equal(r.productionStatus.generation, 'illustration_present');
+    assert.ok(r.menuPortrait);
+    assert.equal(r.productionAssets.filter(a => a.relation === 'subject').length, 1);
+    assert.equal(r.status.integration, 'absent');
+    assert.equal(r.assetIds.length, 0);
+    assert.equal(a.validation.fidelity1to1, 'not_certified');
+    assert.equal(riverOfPainPathAdmission(a.file, { built: true }), false);
+    assert.equal(createHash('sha256').update(await readFile(join(root, a.file))).digest('hex'), a.sha256);
+  }
+  const references = new Map([
+    ['rop:personnages:burke', 'characters/burke-idle-right.png'],
+    ['rop:personnages:ripley', 'variants/ripley-gateway.png'],
+    ['rop:vehicules:p5000', 'vehicles/p5000-right.png']
+  ]);
+  for (const [id, file] of references) {
+    const r = records.get(id);
+    assert.equal(r.status.integration, 'absent');
+    const copy = r.productionAssets.find(a => a.generation.reusedOn && a.relation === 'subject');
+    assert.equal(copy.generation.projectSource.path, 'assets/dlc/aliens-1986/v115/' + file);
+    const original = await readFile(join(root, copy.generation.projectSource.path));
+    assert.equal(createHash('sha256').update(original).digest('hex'), copy.sha256);
+    assert.ok(original.equals(await readFile(join(root, copy.file))));
+    assert.equal(riverOfPainPathAdmission(copy.file, { built: true }), false);
+  }
+});
+
+test('PASS25 adds three illustrated furnishings at six map positions and preserves the earlier 190 sprites', async () => {
+  const raw = await readFile(join(root, visualRoot, 'sprite-manifest.json'), 'utf8');
+  const sprites = JSON.parse(raw);
+  const log = JSON.parse(await readFile(join(root, visualRoot, 'GENERATION_LOG.json')));
+  const bible = JSON.parse(await readFile(join(root, visualRoot, 'bible/BIBLE_FLEUVE_DOULEUR.json')));
+  const batch = log.batches.find(item => item.id === 'pass25-20261215');
+  const additions = new Map([
+    ['prop-briefing-case', ['briefing-detail-1']],
+    ['prop-briefing-shelf', ['briefing-set-1']],
+    ['prop-storage-cabinet', ['armory-v09-0', 'armory-v09-2', 'armory-v09-5', 'armory-v09-7']],
+  ]);
+  const sha = content => createHash('sha256').update(content).digest('hex');
+  // Use the original prefix. Some earlier dimensions have significant
+  // formatting differences between the JS and Python serialisers.
+  const marker = ',\n    {\n      "id": "prop-briefing-case"';
+  assert.equal(raw.split(marker).length, 2);
+  const prior = raw.slice(0, raw.indexOf(marker)) + '\n  ]\n}\n';
+  assert.equal(sha(prior), '6e87a9528fc54ffa3ab326ad570d0808839b015dae9e734cf084766505a6452b');
+  assert.equal(batch.historicalManifestSha256, sha(prior));
+  assert.equal(bible.baseline.currentSourceHashes.manifest, sha(raw));
+  assert.equal(bible.revision, '2026-12-15.25');
+  assert.deepEqual(sprites.assets.slice(0, 190), JSON.parse(prior).assets);
+  assert.deepEqual(sprites.assets.slice(190).map(a => a.id), [...additions.keys()]);
+  assert.deepEqual(batch.assets, [...additions.keys()]);
+  assert.equal(batch.newOriginalPngs, 3);
+  const records = bible.records.filter(r => r.category === 'props');
+  assert.equal(records.length, 112);
+  assert.equal(records.filter(r => r.assets.length).length, 95);
+  assert.equal(records.filter(r => !r.assets.length && r.productionAssets.some(a => a.relation === 'subject')).length, 17);
+  assert.equal(bible.summary.recordsWithoutDedicatedPng, 8);
+  assert.equal(bible.summary.confirmed1to1Records, 0);
+  const hashes = new Set(sprites.assets.slice(0, 190).map(a => a.sha256));
+  let bytes = 0;
+  for (const [id, placements] of additions) {
+    const asset = sprites.assets.find(a => a.id === id);
+    assert.equal(asset.file, 'assets/' + id + '.png');
+    assert.equal(asset.pose, 'static');
+    assert.equal(asset.category, 'prop');
+    assert.equal(asset.targetIds.length, 1);
+    const entries = records.filter(r => r.assetIds.includes(id));
+    assert.equal(entries.length, 1);
+    const [record] = entries;
+    assert.equal(record.placement.nativeKind, asset.targetIds[0]);
+    assert.deepEqual(record.placement.allowedDecorativeIds, placements);
+    assert.deepEqual(record.placement.instances.map(p => p.id), placements);
+    assert.ok(record.placement.instances.every(p => !p.collidable && !p.footprint));
+    assert.equal(record.status.integration, 'png_decoratif_selectif');
+    assert.equal(record.status.fidelity1to1, 'not_certified');
+    const path = visualRoot + '/' + asset.file;
+    assert.equal(riverOfPainPathAdmission(path, { built: true }), true);
+    const original = await readFile(join(root, path));
+    assert.equal(original[25], 6);
+    assert.equal(sha(original), asset.sha256);
+    assert.ok(!hashes.has(asset.sha256));
+    hashes.add(asset.sha256);
+    const row = log.assets.find(a => a.id === id);
+    assert.equal(row.file, asset.file);
+    assert.equal(row.sha256, asset.sha256);
+    assert.deepEqual(row.bounds, asset.bounds);
+    assert.deepEqual(row.anchor, asset.anchor);
+    assert.equal(row.bytes, original.length);
+    assert.deepEqual(row.pixels, {width:original.readUInt32BE(16), height:original.readUInt32BE(20)});
+    assert.equal(row.referenceSourcePath, visualRoot + '/assets/prop-crate.png');
+    assert.equal(row.referenceSourceSha256, sha(await readFile(join(root, row.referenceSourcePath))));
+    assert.equal(row.pixelEditing, 'none');
+    assert.equal(row.exact, false);
+    assert.equal(record.assets[0].sha256, asset.sha256);
+    bytes += original.length;
+  }
+  assert.equal(bytes, batch.newOriginalBytes);
+});
+
+test('portrait sheets retain both costume references, menu order and bytes without adding playable sprites', async () => {
+  const bible = JSON.parse(await readFile(join(root, visualRoot, 'bible/BIBLE_FLEUVE_DOULEUR.json')));
+  const renderer = await readFile(join(root, visualRoot, 'actors-props-png.js'), 'utf8');
+  const menu = JSON.parse(renderer.match(/const studies = (\[[\s\S]*?\n    \]);/)[1]);
+  assert.equal(menu.length, 14);
+  assert.equal(bible.summary.portraitSubjects, menu.length);
+  assert.equal(bible.summary.portraitStudies, portraits.length);
+  assert.equal(bible.summary.recordsWithDedicatedPng, 271);
+  assert.equal(bible.summary.recordsWithProductionContextOnly, 0);
+  assert.equal(bible.summary.confirmed1to1Records, 0);
+  assert.equal(bible.summary.pngFiles, 193);
+  for (const [index, sheet] of portraits.entries()) {
+    const source = riverOfPainPortraitStudy(sheet.key);
+    assert.equal(riverOfPainPathAdmission(source), true);
+    assert.equal(riverOfPainPathAdmission(source, { built: true }), false);
+    assert.equal(riverOfPainPathAdmission(sheet.path, { built: true }), true);
+    const original = await readFile(join(root, source));
+    assert.ok(original.equals(await readFile(join(root, sheet.path))));
+    assert.equal(createHash('sha256').update(original).digest('hex'), sheet.sha256);
+    for (const [side, id] of sheet.ids.entries()) {
+      const r = bible.records.find(r => r.id === 'rop:personnages:' + id);
+      const card = menu[index * 2 + side];
+      assert.deepEqual([card.id, card.name, card.side, visualRoot + '/' + card.file], [id, r.name, side, sheet.path]);
+      const portrait = r.productionAssets.find(a => a.kind === 'portrait_study');
+      const outfit = r.productionAssets.find(a => a.kind === 'costume_study');
+      assert.deepEqual(portrait.generation.projectSources[side], { recordId: r.id, path: outfit.file, sha256: outfit.sha256 });
+      assert.equal(outfit.relation, 'context');
+      assert.equal(portrait.relation, 'subject');
+      assert.equal(portrait.file, source);
+      assert.equal(portrait.sha256, sheet.sha256);
+      assert.equal(portrait.panelLocation, side ? 'à droite' : 'à gauche');
+      assert.equal(r.menuPortrait.side, side ? 'right' : 'left');
+      assert.equal(r.menuPortrait.productionAssetId, portrait.id);
+      assert.equal(r.status.integration, 'absent');
+      assert.equal(r.assetIds.length, 0);
+    }
+  }
+  const [first, ...rest] = portraits;
+  for (const invalid of [{ path: visualRoot + '/portraits/../private.png' }, { key: 'other' },
+    { ids: first.ids.slice().reverse() }, { ids: [first.ids[0], first.ids[0]] }, { ids: [first.ids[0]] },
+    { height: first.height + 1 }, { sha256: '0'.repeat(64) }, { extra: 'invalid' }]) {
+    assert.throws(() => riverOfPainPortraitRows([{ ...first, ...invalid }, ...rest]));
+  }
+  assert.throws(() => riverOfPainPortraitRows([rest[0], ...rest]), /Duplicate portrait sheet/);
+  assert.throws(() => riverOfPainPortraitRows(rest), /Expected seven/);
+});
+
+test('walking sheets identify four distinct unarmed phases per traveller and a separate low pose for Anne', async () => {
+  const bible = JSON.parse(await readFile(join(root, visualRoot, 'bible/BIBLE_FLEUVE_DOULEUR.json')));
+  const generation = JSON.parse(await readFile(join(root, visualRoot, 'GENERATION_LOG.json')));
+  const sprites = JSON.parse(await readFile(join(root, visualRoot, 'sprite-manifest.json')));
+  const walkers = bible.records.filter(r => r.walkCycle);
+  assert.deepEqual(walkers.map(r => r.nativeId).sort(), ['anne', 'brackett', 'newt', 'paris']);
+  const phases = walkers.flatMap(r => {
+    const rows = r.assets.filter(a => a.state === 'normal' && a.pose.startsWith('walk'));
+    assert.deepEqual(rows.map(a => a.pose), ['walk1', 'walk2', 'walk3', 'walk4']);
+    assert.deepEqual(rows.map(a => a.id), r.walkCycle.frames);
+    assert.equal(r.walkCycle.stairsOnly, ['paris', 'brackett'].includes(r.nativeId));
+    return r.walkCycle.frames;
+  });
+  const newt = walkers.find(r => r.nativeId === 'newt');
+  assert.equal(newt.walkCycle.phaseLimit, 2);
+  assert.equal(newt.lateWalkCycle.phaseStart, 3);
+  assert.deepEqual(newt.lateWalkCycle.chapters, [15, 16]);
+  assert.deepEqual(newt.lateWalkCycle.frames,
+    newt.assets.filter(a => a.state === 'late' && a.pose.startsWith('walk')).map(a => a.id));
+  assert.equal(bible.summary.walkCycles, 5);
+  assert.equal(bible.summary.walkFrames, phases.length + newt.lateWalkCycle.frames.length);
+  assert.equal(bible.summary.lateWardrobeSprites, 14);
+  assert.equal(bible.summary.crouchWalkCycles, 3);
+  assert.equal(bible.summary.crouchWalkFrames, 12);
+  assert.deepEqual(newt.wardrobeComparison.map(p => p.pose),
+    ['idle', 'walk1', 'walk2', 'walk3', 'walk4', 'crouch', 'sneak1', 'sneak2', 'sneak3', 'sneak4',
+      'run1', 'run2', 'run3', 'run4']);
+  for (const pair of newt.wardrobeComparison) {
+    const early = newt.assets.find(a => a.id === pair.early);
+    const late = newt.assets.find(a => a.id === pair.late);
+    assert.deepEqual([early.state, late.state], ['normal', 'late']);
+    assert.deepEqual([early.pose, late.pose], [pair.pose, pair.pose]);
+    assert.notEqual(early.sha256, late.sha256);
+  }
+  for (const cycle of newt.crouchWalkCycles) {
+    assert.deepEqual(cycle.frames, newt.wardrobeComparison.filter(row => row.pose.startsWith('sneak')).map(row => row[cycle.wardrobe]));
+  }
+  const added = newt.assets.filter(a => (a.state === 'late' || a.pose.startsWith('sneak')) && !a.pose.startsWith('run')).map(a => a.id);
+  assert.equal(added.length, 14);
+  const anne = walkers.find(r => r.nativeId === 'anne');
+  const low = anne.assets.filter(a => a.pose.startsWith('sneak'));
+  assert.deepEqual(low.map(a => a.pose), ['sneak1', 'sneak2', 'sneak3', 'sneak4']);
+  assert.deepEqual(anne.crouchWalkCycles, [{ wardrobe: 'normal', frames: low.map(a => a.id) }]);
+  assert.equal(bible.summary.runCycles, 3);
+  assert.equal(bible.summary.runFrames, 12);
+  const runs = [anne, newt].flatMap(actor => actor.runCycles.flatMap(cycle => {
+    const state = cycle.wardrobe === 'late' ? 'late' : 'normal';
+    const frames = actor.assets.filter(a => a.state === state && a.pose.startsWith('run'));
+    assert.deepEqual(frames.map(a => a.pose), ['run1', 'run2', 'run3', 'run4']);
+    assert.deepEqual(frames.map(a => a.id), cycle.frames);
+    assert.deepEqual(frames.map(a => !!a.groundClearance), [true, false, true, false]);
+    if (actor === newt)
+      assert.deepEqual(cycle.frames, newt.wardrobeComparison.slice(-4).map(pair => pair[cycle.wardrobe]));
+    return cycle.frames;
+  }));
+  assert.equal(new Set(runs).size, 12);
+  assert.deepEqual(generation.batches.find(batch => batch.id === 'pass18-20261214').assets.toSorted(), runs.toSorted());
+  const ids = [...phases, 'anne-crouch-right', ...added, ...low.map(a => a.id), ...runs];
+  const hashes = new Set();
+  for (const id of ids) {
+    const row = generation.assets.find(a => a.id === id);
+    const sprite = sprites.assets.find(a => a.id === id);
+    const source = sprites.assets.find(a => visualRoot + '/' + a.file === row.referenceSourcePath);
+    assert.deepEqual(source.targetIds, sprite.targetIds);
+    assert.equal(source.sha256, row.referenceSourceSha256);
+    if (sprite.pose.startsWith('run')) {
+      assert.equal(source.pose, sprite.pose.replace('run', 'walk'));
+      assert.equal(source.state, sprite.state);
+      assert.equal(row.groundClearance, sprite.groundClearance || 0);
+      assert.equal(row.nativeBytesPreserved, true);
+    }
+    assert.equal(sprite.weapon, 'none');
+    assert.equal(row.sha256, sprite.sha256);
+    assert.equal(row.exact, false);
+    assert.equal(row.pixelEditing, 'none');
+    assert.deepEqual(row.bounds, sprite.bounds);
+    assert.deepEqual(row.anchor, sprite.anchor);
+    assert.equal(sprite.anchor.y, sprite.bounds.y + sprite.bounds.h);
+    assert.equal(createHash('sha256').update(await readFile(join(root, visualRoot, sprite.file))).digest('hex'), sprite.sha256);
+    hashes.add(sprite.sha256);
+  }
+  assert.equal(hashes.size, 47);
 });

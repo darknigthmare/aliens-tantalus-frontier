@@ -37,11 +37,11 @@ test('new native PNG bytes, dimensions and all170 predecessor records remain exa
 test('canonical derivative installs V127 after V124–V126 and keeps native simulation registry unchanged',async()=>{
  const r=await renderAliens1986RasterV116({root}),registry=parseAliens1986RegistryV116(r.html).registry;
  const texts=await Promise.all([...paths,SUPPLEMENT_PATH_V130].map(path=>readFile(new URL('../'+path,import.meta.url),'utf8'))),compiled=compileAliens1986RasterSupplementV130(...texts),compact=({id,path,sha256,bytes})=>({id,path,sha256,bytes});
- assert.equal(r.assetRevision,130);assert.equal(r.presentationExtensionRevision,130);assert.equal(r.assets.length,174);
+ assert.equal(r.assetRevision,132);assert.equal(r.presentationExtensionRevision,132);assert.equal(registry['v131/raster-furniture-v131.mjs'].source,await readFile(new URL('../modules/aliens-1986/v131/raster-furniture-v131.mjs',import.meta.url),'utf8'));assert.deepEqual(registry['v131/raster-furniture-v131.mjs'].deps,{'../v116/sprite-loader-v116.mjs':'v116/sprite-loader-v116.mjs'});assert.equal(registry['preview/renderer.mjs'].source.split('installRasterFurnitureV131(Renderer,').length,2);assert.ok(registry['preview/renderer.mjs'].source.lastIndexOf('installRasterFurnitureV131(Renderer,')>registry['preview/renderer.mjs'].source.lastIndexOf('installRasterDoorStatesV130(Renderer,'));assert.equal(r.assets.length,183);
  assert.equal(entries.length,172);assert.deepEqual(r.assets.slice(0,172),entries.map(compact),'Every historical V127 asset remains the exact ordered prefix.');
  assert.deepEqual(compiled.assets.slice(0,172),entries,'The successor compiler preserves every historical V127 metadata field.');
- assert.deepEqual(r.assets,compiled.assets.map(compact),'Only the exact V130 compiler result is admitted.');
- assert.deepEqual(r.assets.slice(172).map(asset=>asset.id),['door-frame-damaged','door-frame-reinforced'],'Only the two reviewed V130 states extend the prefix.');
+ assert.deepEqual(r.assets.slice(0,174),compiled.assets.map(compact),'The complete V130 prefix is unchanged.');
+ assert.deepEqual(r.assets.slice(172,174).map(asset=>asset.id),['door-frame-damaged','door-frame-reinforced'],'Only the two reviewed V130 states extend the prefix.');
  const renderer=registry['preview/renderer.mjs'].source;
  assert.ok(renderer.indexOf('installRasterDefeatsV127(Renderer,')>renderer.indexOf('installRasterCostumesV126(Renderer)'));
  assert.ok(renderer.indexOf('installRasterDoorStatesV130(Renderer,')>renderer.indexOf('installRasterDoorFramesV129(Renderer,'));

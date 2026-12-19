@@ -107,6 +107,55 @@ export function scheduleFalseEchoV188(now, random) {
   return now + minGap + (maxGap - minGap) * random();
 }
 
+// P0-8. The bitmap contains an unlit display. The screen colour, saving pulse,
+// interaction, prompt and HUD remain owned by the world and mission clocks.
+export const SAVE_TERMINAL_ART_PASS9 = Object.freeze({
+  path: '/assets/story/annex-pass9/save-terminal.png', width: 962, height: 1635,
+  source: Object.freeze([130, 206, 703, 1160]), glass: Object.freeze([296, 451, 368, 248])
+});
+
+function terminalSource(image) {
+  const source = image?.currentSrc || image?.src, origin = globalThis.location?.origin;
+  const { path } = SAVE_TERMINAL_ART_PASS9;
+  return source === path || Boolean(origin && origin !== 'null' && source === origin + path);
+}
+
+function terminalReady(image) {
+  return image?.complete && image.naturalWidth === SAVE_TERMINAL_ART_PASS9.width
+    && image.naturalHeight === SAVE_TERMINAL_ART_PASS9.height && terminalSource(image);
+}
+
+// Use the engine's existing image map on mission entry. There are no per-frame
+// requests, callbacks or timers that could outlive a mission.
+function preloadTerminal(images) {
+  if (!(images instanceof Map) || typeof globalThis.Image !== 'function') return;
+  const { path } = SAVE_TERMINAL_ART_PASS9, current = images.get(path);
+  if (terminalReady(current) || (current && !current.complete && terminalSource(current))) return;
+  try {
+    const image = new globalThis.Image();
+    image.decoding = 'async'; image.src = path;
+    images.set(path, image);
+  } catch { /* the primitive remains available */ }
+}
+
+function paintTerminal(ctx, image, x, foot, signal) {
+  if (!terminalReady(image) || !ctx.drawImage) return false;
+  const { source, glass } = SAVE_TERMINAL_ART_PASS9;
+  const [sx, sy, w, h] = source, [gx, gy, gw, gh] = glass;
+  // The >= 8 alpha envelope fits the same 36 × 62 box without stretching.
+  const scale = Math.min(36 / w, 62 / h);
+  const left = x - w * scale / 2, top = foot - h * scale;
+  ctx.save();
+  try {
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(image, sx, sy, w, h, left, top, w * scale, h * scale);
+    ctx.fillStyle = signal;
+    ctx.fillRect(left + (gx - sx) * scale, top + (gy - sy) * scale, gw * scale, gh * scale);
+    return true;
+  } catch { return false; }
+  finally { ctx.restore(); }
+}
+
 export function withTensionDirectorV188(Base) {
   if (Base.tensionDirectorRuntimeV188) return Base;
   return class TensionDirectorV188 extends Base {
@@ -123,6 +172,7 @@ export function withTensionDirectorV188(Base) {
       this.nextFalseEchoAtV188 = scheduleFalseEchoV188(0, this.falseEchoRandomV188);
       this.authoredPacingV188 = createAuthoredPacingV188(); this.hordePacedWaveV188 = 0;
       const result = super.start(options);
+      if (missionRegisterProfileV188(this.missionRegisterV188).save.terminal) preloadTerminal(this.images);
       const pacing = options.resumeState?.tensionPacingV188;
       if (pacing && this.lastResumeResult?.applied !== false && Number.isInteger(pacing.hordeWave) && pacing.hordeWave >= 0) this.hordePacedWaveV188 = pacing.hordeWave;
       return result;
@@ -306,8 +356,7 @@ export function withTensionDirectorV188(Base) {
       save.remaining = Math.max(0, save.remaining - step);
       if (save.remaining === 0) { this.terminalSaveV188 = null; this.onEvent?.({ type: 'terminal-save-v188' }); }
     }
-    // Placeholder save terminal at the secured checkpoint (Canvas primitives,
-    // no bitmap): drawn in world space with the other mission objects.
+    // The terminal follows the secured checkpoint in world space.
     saveTerminalVisibleV188() {
       return Boolean(this.checkpoint && Number.isFinite(this.checkpoint.x) && Number.isFinite(this.checkpoint.y)
         && missionRegisterProfileV188(this.missionRegisterV188).save.terminal);
@@ -319,11 +368,14 @@ export function withTensionDirectorV188(Base) {
       const px = finite(this.player?.x) + finite(this.player?.w) / 2;
       const inReach = Math.hypot(px - x, finite(this.player?.y) - this.checkpoint.y) <= SAVE_RULES_V188.terminalReach;
       ctx.save();
-      ctx.fillStyle = '#1c2622'; ctx.fillRect(x - 14, foot - 58, 28, 58);
-      ctx.fillStyle = '#2e3b35'; ctx.fillRect(x - 18, foot - 62, 36, 8);
       const pulse = .55 + .45 * Math.sin(finite(this.animationTime) * (saving ? 9 : 3));
-      ctx.fillStyle = saving ? `rgba(233,208,122,${pulse})` : `rgba(141,240,176,${pulse})`; ctx.fillRect(x - 10, foot - 50, 20, 14);
-      ctx.fillStyle = '#0a110e'; ctx.fillRect(x - 8, foot - 30, 16, 3); ctx.fillRect(x - 8, foot - 24, 16, 3);
+      const signal = saving ? `rgba(233,208,122,${pulse})` : `rgba(141,240,176,${pulse})`;
+      if (!paintTerminal(ctx, this.images?.get?.(SAVE_TERMINAL_ART_PASS9.path), x, foot, signal)) {
+        ctx.fillStyle = '#1c2622'; ctx.fillRect(x - 14, foot - 58, 28, 58);
+        ctx.fillStyle = '#2e3b35'; ctx.fillRect(x - 18, foot - 62, 36, 8);
+        ctx.fillStyle = signal; ctx.fillRect(x - 10, foot - 50, 20, 14);
+        ctx.fillStyle = '#0a110e'; ctx.fillRect(x - 8, foot - 30, 16, 3); ctx.fillRect(x - 8, foot - 24, 16, 3);
+      }
       if (inReach) {
         // The prompt never covers a marine (at spawn the squad stands on the terminal): raised above the sprites, on a plate.
         const text = saving ? 'SAUVEGARDE…' : 'TERMINAL · SAUVEGARDER';
@@ -340,10 +392,16 @@ export function withTensionDirectorV188(Base) {
     drawHud(ctx) {
       super.drawHud(ctx);
       const save = this.terminalSaveV188; if (!save || !ctx) return;
-      const width = 220, x = 24, y = 120, ratio = 1 - save.remaining / save.total;
-      ctx.save(); ctx.fillStyle = 'rgba(4,10,8,.82)'; ctx.fillRect(x, y, width, 26);
-      ctx.fillStyle = '#8df0b0'; ctx.fillRect(x + 3, y + 18, (width - 6) * ratio, 5);
-      ctx.font = '11px monospace'; ctx.fillText('TERMINAL · SAUVEGARDE', x + 6, y + 13); ctx.restore();
+      // Match the V52 squad column, counting the displayed rows (co-op excludes
+      // its operator). Mission banners can occupy this column down to y=215.
+      const rows = this.activeSquadActors?.().length ?? 0;
+      const width = 244, x = 18, y = Math.max(224, 118 + 22 + rows * 24 + 8);
+      const ratio = 1 - save.remaining / save.total;
+      ctx.save(); ctx.fillStyle = 'rgba(4,10,8,.9)'; ctx.fillRect(x, y, width, 30);
+      ctx.strokeStyle = '#668b71'; ctx.lineWidth = 1; ctx.strokeRect(x + .5, y + .5, width - 1, 29);
+      ctx.fillStyle = '#26372e'; ctx.fillRect(x + 10, y + 19, width - 20, 5);
+      ctx.fillStyle = '#8df0b0'; ctx.fillRect(x + 10, y + 19, (width - 20) * ratio, 5);
+      ctx.font = 'bold 11px monospace'; ctx.textAlign = 'left'; ctx.fillText('TERMINAL · SAUVEGARDE', x + 10, y + 14); ctx.restore();
     }
     getSnapshot() {
       return { ...super.getSnapshot(), tensionV188: this.tensionV188 ? { ...this.tensionV188 } : null,

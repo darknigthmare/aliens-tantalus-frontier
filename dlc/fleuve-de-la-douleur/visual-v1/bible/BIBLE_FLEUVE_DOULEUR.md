@@ -1,25 +1,25 @@
 # Fleuve de la Douleur — bible de production détaillée
 
-Révision 2026-11-26.3 · Base récupérée 0.9.0-candidate.1
+Révision 2026-12-15.25 · Base récupérée 0.9.0-candidate.1
 
 Profils humains et créatures natifs, lieux, props et placements, équipements, mobilité, matériaux et mondes du DLC récupéré, avec les manquants identifiés dans les sources consultées.
 
 ## État de production
 
-**279 fiches**, **101 PNG runtime**, **8 illustrations de production**, **174 fiches sans image du sujet**, **173 fiches sans aucune image**, **47 salles**, **64 connexions**, **113 familles de props**, **547 placements** et **118 détails de phase**.
+**279 fiches**, **193 sprites en jeu**, **5 marches en quatre poses**, **3 marches accroupies en quatre poses**, **3 courses en quatre poses**, **47 lieux avec fond peint**, **97 illustrations de production**, **14 portraits au menu sur 7 planches**, **8 fiches sans image du sujet**, **8 fiches sans aucune image**, **47 salles**, **64 connexions**, **113 familles de props**, **547 placements** et **118 détails de phase**.
 
-Définition, génération, intégration et validations restent distinctes. Les illustrations de production servent à la bible ; leur présence ne modifie pas l’intégration en jeu. Aucun statut de fidélité 1:1 n’est certifié.
+Définition, génération, intégration et validations restent distinctes. Les fiches distinguent les sprites des copies d’études utilisées en arrière-plan dans la version visuelle. Aucun statut de fidélité 1:1 n’est certifié.
 
-| Domaine | Fiches | Avec PNG runtime | Avec illustration de production | Sujet illustré en production | Sans image du sujet | Sans aucune image |
+| Domaine | Fiches | Avec sprite en jeu | Avec illustration de production | Sujet illustré en production | Sans image du sujet | Sans aucune image |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Personnages et créatures | 45 | 28 | 1 | 1 | 16 | 16 |
-| Lieux | 52 | 0 | 3 | 2 | 50 | 49 |
-| Armes et équipements | 27 | 15 | 0 | 0 | 12 | 12 |
-| Props et mobilier | 112 | 54 | 1 | 1 | 57 | 57 |
-| Véhicules | 5 | 0 | 1 | 1 | 4 | 4 |
-| Vaisseaux | 5 | 0 | 1 | 1 | 4 | 4 |
-| Terrains et matériaux | 31 | 0 | 1 | 1 | 30 | 30 |
-| Planètes et satellites | 2 | 0 | 1 | 1 | 1 | 1 |
+| Personnages et créatures | 45 | 28 | 17 | 17 | 0 | 0 |
+| Lieux | 52 | 0 | 52 | 52 | 0 | 0 |
+| Armes et équipements | 27 | 15 | 4 | 4 | 8 | 8 |
+| Props et mobilier | 112 | 95 | 17 | 17 | 0 | 0 |
+| Véhicules | 5 | 1 | 4 | 4 | 0 | 0 |
+| Vaisseaux | 5 | 1 | 4 | 4 | 0 | 0 |
+| Terrains et matériaux | 31 | 2 | 29 | 29 | 0 | 0 |
+| Planètes et satellites | 2 | 0 | 2 | 2 | 0 | 0 |
 
 ## Continuité
 
@@ -62,7 +62,7 @@ Capitaine de la garnison, personnage jouable.
 
 **Chronologie :** Variante 2179. Un passage situé en 2173 ne valide pas automatiquement la tenue ou la scène de 2179.
 
-**Jeu :** Jouable. Capitaine · garnison coloniale. Arme de base : M41A.
+**Jeu :** Jouable. Capitaine · garnison coloniale. Arme de base : M41A. Quatre phases de marche mains libres dans les escaliers pendant le transfert. Les pas suivent la progression du personnage. Toute image manquante rétablit la marche native.
 
 **Localisation :** Aire d’atterrissage ; Garage des prospecteurs ; Contrôle colonial ; Accès au processeur un ; Hangar scientifique
 
@@ -70,13 +70,13 @@ Capitaine de la garnison, personnage jouable.
 
 **État :** génération = png_present ; intégration = png_selectif_repli_natif_pour_etats_absents ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** [brackett-stowed-right](../assets/brackett-stowed-right.png) — 1024 × 1536, pose stowed, ancre 500/1516 ; [brackett-crouch-stowed-right](../assets/brackett-crouch-stowed-right.png) — 1207 × 1303, pose crouch, ancre 586/1257 ; [brackett-crouch-pulse-right](../assets/brackett-crouch-pulse-right.png) — 1207 × 1303, pose crouch, ancre 580/1260 ; [brackett-idle-pulse-right](../assets/brackett-idle-pulse-right.png) — 1024 × 1536, pose idle, ancre 505/1512
+**PNG runtime :** [brackett-stowed-right](../assets/brackett-stowed-right.png) — 1024 × 1536, pose stowed, ancre 500/1516 ; [brackett-crouch-stowed-right](../assets/brackett-crouch-stowed-right.png) — 1207 × 1303, pose crouch, ancre 586/1257 ; [brackett-crouch-pulse-right](../assets/brackett-crouch-pulse-right.png) — 1207 × 1303, pose crouch, ancre 580/1260 ; [brackett-idle-pulse-right](../assets/brackett-idle-pulse-right.png) — 1024 × 1536, pose idle, ancre 505/1512 ; [brackett-walk1-right](../assets/brackett-walk1-right.png) — 1024 × 1536, pose walk1, ancre 496.6/1509 ; [brackett-walk2-right](../assets/brackett-walk2-right.png) — 1024 × 1536, pose walk2, ancre 519.8/1494 ; [brackett-walk3-right](../assets/brackett-walk3-right.png) — 1024 × 1536, pose walk3, ancre 484.8/1508 ; [brackett-walk4-right](../assets/brackett-walk4-right.png) — 1024 × 1536, pose walk4, ancre 505.2/1501
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- Cycles de marche/course et transitions complets absents du registre PNG.
+- Course spécifique, transitions et marche accroupie à produire. Vérifier l’alternance des appuis et la continuité du visage. Les autres déplacements conservent le dessin natif.
 - Accroupissement avec M240, interaction, blessure, franchissement et actions d’arme applicables à produire puis raccorder ; les poses accroupies immobiles avec M41A ou mains vides possèdent leurs PNG propres.
 - Comparer visage, costume, proportions et détails asymétriques aux références de la période.
 
@@ -98,7 +98,7 @@ Lieutenant Paris, personnage jouable.
 
 **Chronologie :** Variante 2179. Un passage situé en 2173 ne valide pas automatiquement la tenue ou la scène de 2179.
 
-**Jeu :** Jouable. Marine · garnison coloniale. Arme de base : M41A.
+**Jeu :** Jouable. Marine · garnison coloniale. Arme de base : M41A. Quatre phases de marche mains libres dans les escaliers pendant le transfert. Les pas suivent la progression du personnage. Toute image manquante rétablit la marche native.
 
 **Localisation :** Aire d’atterrissage ; Infirmerie ; Laboratoire de la Compagnie
 
@@ -106,13 +106,13 @@ Lieutenant Paris, personnage jouable.
 
 **État :** génération = png_present ; intégration = png_selectif_repli_natif_pour_etats_absents ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** [paris-stowed-right](../assets/paris-stowed-right.png) — 1024 × 1536, pose stowed, ancre 490/1523 ; [paris-crouch-stowed-right](../assets/paris-crouch-stowed-right.png) — 1207 × 1303, pose crouch, ancre 560/1265 ; [paris-crouch-pulse-right](../assets/paris-crouch-pulse-right.png) — 1207 × 1303, pose crouch, ancre 560/1267 ; [paris-idle-pulse-right](../assets/paris-idle-pulse-right.png) — 1024 × 1536, pose idle, ancre 485/1522
+**PNG runtime :** [paris-stowed-right](../assets/paris-stowed-right.png) — 1024 × 1536, pose stowed, ancre 490/1523 ; [paris-crouch-stowed-right](../assets/paris-crouch-stowed-right.png) — 1207 × 1303, pose crouch, ancre 560/1265 ; [paris-crouch-pulse-right](../assets/paris-crouch-pulse-right.png) — 1207 × 1303, pose crouch, ancre 560/1267 ; [paris-idle-pulse-right](../assets/paris-idle-pulse-right.png) — 1024 × 1536, pose idle, ancre 485/1522 ; [paris-walk1-right](../assets/paris-walk1-right.png) — 1024 × 1536, pose walk1, ancre 490.9/1493 ; [paris-walk2-right](../assets/paris-walk2-right.png) — 1024 × 1536, pose walk2, ancre 483.5/1490 ; [paris-walk3-right](../assets/paris-walk3-right.png) — 1024 × 1536, pose walk3, ancre 482.3/1503 ; [paris-walk4-right](../assets/paris-walk4-right.png) — 1024 × 1536, pose walk4, ancre 476.5/1512
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- Cycles de marche/course et transitions complets absents du registre PNG.
+- Course spécifique, transitions et marche accroupie à produire. Vérifier l’alternance des appuis et la continuité du visage. Les autres déplacements conservent le dessin natif.
 - Accroupissement avec M240, interaction, blessure, franchissement et actions d’arme applicables à produire puis raccorder ; les poses accroupies immobiles avec M41A ou mains vides possèdent leurs PNG propres.
 - Comparer visage, costume, proportions et détails asymétriques aux références de la période.
 
@@ -134,7 +134,7 @@ Prospectrice, mère de Newt.
 
 **Chronologie :** Variante 2179. Un passage situé en 2173 ne valide pas automatiquement la tenue ou la scène de 2179.
 
-**Jeu :** Jouable. Prospectrice · Hadley’s Hope. Arme de base : aucune.
+**Jeu :** Jouable. Prospectrice · Hadley’s Hope. Arme de base : aucune. Quatre phases de marche mains libres sur le terrain et dans les escaliers. La touche C permet de se baisser. Le pas accroupi comporte quatre poses et garde le rythme du déplacement. Maintenir Maj en avançant debout pour courir. Les poses 1 et 3 montrent la suspension. Les poses 2 et 4 marquent le contact au sol. La course dépend du rythme et du souffle restant. Les pas suivent la progression du personnage. Toute image manquante rétablit la marche native.
 
 **Localisation :** Logement des Jorden ; Bureau des prospecteurs ; Infirmerie
 
@@ -142,14 +142,14 @@ Prospectrice, mère de Newt.
 
 **État :** génération = png_present ; intégration = png_selectif_repli_natif_pour_etats_absents ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** [anne-idle-right](../assets/anne-idle-right.png) — 1024 × 1536, pose idle, ancre 517/1532
+**PNG runtime :** [anne-idle-right](../assets/anne-idle-right.png) — 1024 × 1536, pose idle, ancre 517/1532 ; [anne-walk1-right](../assets/anne-walk1-right.png) — 1024 × 1536, pose walk1, ancre 467.7/1513 ; [anne-walk2-right](../assets/anne-walk2-right.png) — 1024 × 1536, pose walk2, ancre 492.1/1510 ; [anne-walk3-right](../assets/anne-walk3-right.png) — 1024 × 1536, pose walk3, ancre 497/1511 ; [anne-walk4-right](../assets/anne-walk4-right.png) — 1024 × 1536, pose walk4, ancre 509.8/1514 ; [anne-crouch-right](../assets/anne-crouch-right.png) — 1024 × 1536, pose crouch, ancre 485/1421 ; [anne-sneak1-right](../assets/anne-sneak1-right.png) — 1254 × 1254, pose sneak1, ancre 614/1181 ; [anne-sneak2-right](../assets/anne-sneak2-right.png) — 1254 × 1254, pose sneak2, ancre 523.2/1230 ; [anne-sneak3-right](../assets/anne-sneak3-right.png) — 1254 × 1254, pose sneak3, ancre 563.8/1169 ; [anne-sneak4-right](../assets/anne-sneak4-right.png) — 1254 × 1254, pose sneak4, ancre 568.4/1211 ; [anne-run1-right](../assets/anne-run1-right.png) — 1536 × 1024, pose run1, ancre 779.2/950 ; [anne-run2-right](../assets/anne-run2-right.png) — 1024 × 1536, pose run2, ancre 427/1475 ; [anne-run3-right](../assets/anne-run3-right.png) — 1024 × 1536, pose run3, ancre 492.9/1193 ; [anne-run4-right](../assets/anne-run4-right.png) — 1024 × 1536, pose run4, ancre 482.8/1504
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- Cycles de marche/course et transitions complets absents du registre PNG.
-- Accroupissement, interaction, blessure, franchissement et actions d’arme applicables à produire puis raccorder.
+- Transitions entre marche, course et position basse à produire. Vérifier l’alternance des appuis et la continuité du visage.
+- Accroupissement immobile disponible. Interaction, blessure et franchissement à produire.
 - Comparer visage, costume, proportions et détails asymétriques aux références de la période.
 
 **Contrôles attendus :**
@@ -170,7 +170,7 @@ Rebecca Jorden, enfant jouable dans les conduits.
 
 **Chronologie :** Six ans en juin 2179. Distinguer cette variante du nouveau-né de 2173.
 
-**Jeu :** Jouable. Habitat · conduits. Arme de base : aucune.
+**Jeu :** Jouable. Habitat · conduits. Arme de base : aucune. Quatre phases de marche mains libres sur le terrain et dans les escaliers. Au chapitre 7, Newt porte ses deux bretelles. Aux chapitres 15 et 16, son pull et sa salopette sont couverts de poussière. La bretelle détachée du dessin natif reste à comparer entre les quatorze poses. La touche C permet de se baisser. Le pas accroupi comporte quatre poses et garde le rythme du déplacement. Maintenir Maj en avançant debout pour courir. Les poses 1 et 3 montrent la suspension. Les poses 2 et 4 marquent le contact au sol. La course dépend du rythme et du souffle restant. Les pas suivent la progression du personnage. Toute image manquante rétablit la marche native.
 
 **Localisation :** Bureau des prospecteurs ; Logement des Jorden ; Cache des conduits
 
@@ -178,14 +178,14 @@ Rebecca Jorden, enfant jouable dans les conduits.
 
 **État :** génération = png_present ; intégration = png_selectif_repli_natif_pour_etats_absents ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** [newt-idle-right](../assets/newt-idle-right.png) — 887 × 1774, pose idle, ancre 453/1766 ; [newt-crouch-right](../assets/newt-crouch-right.png) — 1102 × 1428, pose crouch, ancre 540/1391
+**PNG runtime :** [newt-idle-right](../assets/newt-idle-right.png) — 887 × 1774, pose idle, ancre 453/1766 ; [newt-crouch-right](../assets/newt-crouch-right.png) — 1102 × 1428, pose crouch, ancre 540/1391 ; [newt-walk1-right](../assets/newt-walk1-right.png) — 1024 × 1536, pose walk1, ancre 472.5/1514 ; [newt-walk2-right](../assets/newt-walk2-right.png) — 1024 × 1536, pose walk2, ancre 520.8/1517 ; [newt-walk3-right](../assets/newt-walk3-right.png) — 1024 × 1536, pose walk3, ancre 488.5/1517 ; [newt-walk4-right](../assets/newt-walk4-right.png) — 1024 × 1536, pose walk4, ancre 481/1508 ; [newt-late-idle-right](../assets/newt-late-idle-right.png) — 1024 × 1536, pose idle, ancre 498/1531 ; [newt-late-walk1-right](../assets/newt-late-walk1-right.png) — 1024 × 1536, pose walk1, ancre 473.3/1513 ; [newt-late-walk2-right](../assets/newt-late-walk2-right.png) — 1024 × 1536, pose walk2, ancre 521.1/1518 ; [newt-late-walk3-right](../assets/newt-late-walk3-right.png) — 1024 × 1536, pose walk3, ancre 489.4/1517 ; [newt-late-walk4-right](../assets/newt-late-walk4-right.png) — 1024 × 1536, pose walk4, ancre 483/1508 ; [newt-late-crouch-right](../assets/newt-late-crouch-right.png) — 1024 × 1536, pose crouch, ancre 516/1515 ; [newt-late-sneak1-right](../assets/newt-late-sneak1-right.png) — 1024 × 1536, pose sneak1, ancre 487.1/1325 ; [newt-late-sneak2-right](../assets/newt-late-sneak2-right.png) — 1024 × 1536, pose sneak2, ancre 397.6/1360 ; [newt-sneak1-right](../assets/newt-sneak1-right.png) — 1024 × 1536, pose sneak1, ancre 478.2/1353 ; [newt-sneak2-right](../assets/newt-sneak2-right.png) — 1024 × 1536, pose sneak2, ancre 362.8/1383 ; [newt-sneak3-right](../assets/newt-sneak3-right.png) — 1254 × 1254, pose sneak3, ancre 626/1133 ; [newt-sneak4-right](../assets/newt-sneak4-right.png) — 1254 × 1254, pose sneak4, ancre 578.4/1199 ; [newt-late-sneak3-right](../assets/newt-late-sneak3-right.png) — 1254 × 1254, pose sneak3, ancre 609/1176 ; [newt-late-sneak4-right](../assets/newt-late-sneak4-right.png) — 1254 × 1254, pose sneak4, ancre 598.4/1177 ; [newt-run1-right](../assets/newt-run1-right.png) — 1536 × 1024, pose run1, ancre 807.5/994 ; [newt-run2-right](../assets/newt-run2-right.png) — 1024 × 1536, pose run2, ancre 467.9/1467 ; [newt-run3-right](../assets/newt-run3-right.png) — 1024 × 1536, pose run3, ancre 477/1229 ; [newt-run4-right](../assets/newt-run4-right.png) — 1024 × 1536, pose run4, ancre 461.4/1505 ; [newt-late-run1-right](../assets/newt-late-run1-right.png) — 1536 × 1024, pose run1, ancre 805.8/1005 ; [newt-late-run2-right](../assets/newt-late-run2-right.png) — 1024 × 1536, pose run2, ancre 461.5/1466 ; [newt-late-run3-right](../assets/newt-late-run3-right.png) — 1024 × 1536, pose run3, ancre 475.2/1198 ; [newt-late-run4-right](../assets/newt-late-run4-right.png) — 1024 × 1536, pose run4, ancre 470.5/1510
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- Cycles de marche/course et transitions complets absents du registre PNG.
-- Interaction, blessure et franchissement à produire puis raccorder ; pose accroupie immobile sans arme disponible pour la tenue de début de colonie, variante tardive après la chute non couverte.
+- Transitions entre marche, course et position basse à produire. Vérifier l’alternance des appuis et la continuité du visage.
+- Interaction, blessure et franchissement à produire. Vérifier la forme et le côté de la bretelle flottante sur les poses tardives.
 - Comparer visage, costume, proportions et détails asymétriques aux références de la période.
 
 **Contrôles attendus :**
@@ -975,11 +975,11 @@ Prospecteur, l’un des frères Finch.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
 
-**Apparence :** Visage, costume précis et couleurs à documenter.
+**Apparence :** Traits et couleurs proposés par le projet. Le ciré jaune tombe au-dessus du genou. Une sacoche brune en bandoulière et des bottes à semelle ocre évoquent les sorties sous la pluie.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Fiche de production manquante ; ni profil ni spawn ajouté par la bible.
+**Jeu :** Portrait consultable dans « Visages du récit » depuis le menu. Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** Hors parcours ou scène à préciser.
 
@@ -987,13 +987,62 @@ Prospecteur, l’un des frères Finch.
 
 **État :** génération = no_png ; intégration = absent ; automatique = source_reference_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Visages du récit** · Portrait à gauche sur la [planche du menu](../portraits/prospection.png).
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Otto Finch — Le ciré de prospection
+
+![Otto Finch — Le ciré de prospection](production/costume-otto-finch-study-v1.png)
+
+**Rôle :** étude de tenue sur mannequin anonyme. **Fichier :** `prod-costume-otto-finch-study-v1` ; 1024 × 1536 ; 2676237 octets.
+
+**Sources :** [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
+
+- La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes. (R5).
+
+**Interprétations :**
+
+- Le ciré jaune tombe au-dessus du genou. Une sacoche brune en bandoulière et des bottes à semelle ocre évoquent les sorties sous la pluie.
+
+**Chronologie :** Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- La tenue est présentée sur mannequin anonyme. Une planche distincte propose un visage. Les poses et états jouables restent à produire.
+
+#### Illustration de production — Prospection — Otto Finch et Curtis Finch
+
+**Emplacement sur la planche** · à gauche.
+
+![Prospection — Otto Finch et Curtis Finch](production/portraits-prospection-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-portraits-prospection-study-v1` ; 1774 × 887 ; 2621152 octets.
+
+**Sources :** [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
+
+- Le registre associe les deux noms à cette source. Les vêtements reprennent les deux études sur mannequin du projet. (R5).
+
+**Interprétations :**
+
+- Les boucles rousses et la barbe d’Otto reprennent les tons du ciré jaune. Le casque à lampe et les taches de rousseur distinguent Curtis.
+
+**Chronologie :** Étude de personnages du récit de 2179. La juxtaposition des portraits ne suppose aucune rencontre.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les traits du visage, l’âge apparent et la coiffure sont des propositions originales. La copie du menu présente chaque moitié séparément.
 
 **À compléter :**
 
-- Profil en jeu, PNG runtime et états propres à la scène à produire.
+- Confronter la proposition de visage et la tenue aux sources de la scène concernée.
+- Profil, sprites et états de jeu propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
 **Contrôles attendus :**
@@ -1009,11 +1058,11 @@ Prospecteur distinct d’Otto.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
 
-**Apparence :** Visage, costume précis et couleurs à documenter.
+**Apparence :** Traits et couleurs proposés par le projet. Le plastron vert à poches contraste avec le pull côtelé couleur rouille. La loupe du casque et les gants clairs distinguent cette proposition de celle d’Otto.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Fiche de production manquante ; ni profil ni spawn ajouté par la bible.
+**Jeu :** Portrait consultable dans « Visages du récit » depuis le menu. Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** Hors parcours ou scène à préciser.
 
@@ -1021,13 +1070,62 @@ Prospecteur distinct d’Otto.
 
 **État :** génération = no_png ; intégration = absent ; automatique = source_reference_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Visages du récit** · Portrait à droite sur la [planche du menu](../portraits/prospection.png).
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Curtis Finch — Salopette et casque de terrain
+
+![Curtis Finch — Salopette et casque de terrain](production/costume-curtis-finch-study-v1.png)
+
+**Rôle :** étude de tenue sur mannequin anonyme. **Fichier :** `prod-costume-curtis-finch-study-v1` ; 1024 × 1536 ; 2680846 octets.
+
+**Sources :** [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
+
+- La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes. (R5).
+
+**Interprétations :**
+
+- Le plastron vert à poches contraste avec le pull côtelé couleur rouille. La loupe du casque et les gants clairs distinguent cette proposition de celle d’Otto.
+
+**Chronologie :** Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- La tenue est présentée sur mannequin anonyme. Une planche distincte propose un visage. Les poses et états jouables restent à produire.
+
+#### Illustration de production — Prospection — Otto Finch et Curtis Finch
+
+**Emplacement sur la planche** · à droite.
+
+![Prospection — Otto Finch et Curtis Finch](production/portraits-prospection-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-portraits-prospection-study-v1` ; 1774 × 887 ; 2621152 octets.
+
+**Sources :** [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
+
+- Le registre associe les deux noms à cette source. Les vêtements reprennent les deux études sur mannequin du projet. (R5).
+
+**Interprétations :**
+
+- Les boucles rousses et la barbe d’Otto reprennent les tons du ciré jaune. Le casque à lampe et les taches de rousseur distinguent Curtis.
+
+**Chronologie :** Étude de personnages du récit de 2179. La juxtaposition des portraits ne suppose aucune rencontre.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les traits du visage, l’âge apparent et la coiffure sont des propositions originales. La copie du menu présente chaque moitié séparément.
 
 **À compléter :**
 
-- Profil en jeu, PNG runtime et états propres à la scène à produire.
+- Confronter la proposition de visage et la tenue aux sources de la scène concernée.
+- Profil, sprites et états de jeu propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
 **Contrôles attendus :**
@@ -1043,11 +1141,11 @@ Marine de la garnison.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
 
-**Apparence :** Petit et corpulent ; traits fins et tenue à préciser.
+**Apparence :** Petit et corpulent ; traits fins et tenue à préciser. Le mannequin trapu porte une veste vert bouteille serrée à la taille. Le pantalon ample se resserre au-dessus des bottines.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Fiche de production manquante ; ni profil ni spawn ajouté par la bible.
+**Jeu :** Portrait consultable dans « Visages du récit » depuis le menu. Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** Hors parcours ou scène à préciser.
 
@@ -1055,13 +1153,62 @@ Marine de la garnison.
 
 **État :** génération = no_png ; intégration = absent ; automatique = source_reference_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Visages du récit** · Portrait à gauche sur la [planche du menu](../portraits/garnison.png).
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Sergent Coughlin — La veste courte
+
+![Sergent Coughlin — La veste courte](production/costume-coughlin-study-v1.png)
+
+**Rôle :** étude de tenue sur mannequin anonyme. **Fichier :** `prod-costume-coughlin-study-v1` ; 1024 × 1536 ; 2807112 octets.
+
+**Sources :** [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
+
+- La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes. (R5).
+
+**Interprétations :**
+
+- Le mannequin trapu porte une veste vert bouteille serrée à la taille. Le pantalon ample se resserre au-dessus des bottines.
+
+**Chronologie :** Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- La tenue est présentée sur mannequin anonyme. Une planche distincte propose un visage. Les poses et états jouables restent à produire.
+
+#### Illustration de production — La garnison — Sergent Coughlin et Soldat Stamovich
+
+**Emplacement sur la planche** · à gauche.
+
+![La garnison — Sergent Coughlin et Soldat Stamovich](production/portraits-garnison-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-portraits-garnison-study-v1` ; 1774 × 887 ; 2671114 octets.
+
+**Sources :** [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
+
+- Le registre associe les deux noms à cette source. Les vêtements reprennent les deux études sur mannequin du projet. (R5).
+
+**Interprétations :**
+
+- Les épaules larges de Coughlin contrastent avec le visage étroit de Stamovich. La vue de face permet difficilement de juger le profil du nez de ce dernier.
+
+**Chronologie :** Étude de personnages du récit de 2179. La juxtaposition des portraits ne suppose aucune rencontre.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les traits du visage, l’âge apparent et la coiffure sont des propositions originales. La copie du menu présente chaque moitié séparément.
 
 **À compléter :**
 
-- Profil en jeu, PNG runtime et états propres à la scène à produire.
+- Confronter la proposition de visage et la tenue aux sources de la scène concernée.
+- Profil, sprites et états de jeu propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
 **Contrôles attendus :**
@@ -1077,11 +1224,11 @@ Marine de la garnison.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
 
-**Apparence :** Mince, pâle, nez aquilin ; tenue détaillée à documenter.
+**Apparence :** Mince, pâle, nez aquilin ; tenue détaillée à documenter. Sur la silhouette élancée, les manches vertes prolongent les épaules grises. Le pantalon se termine par un revers court sur la chaussure noire.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Fiche de production manquante ; ni profil ni spawn ajouté par la bible.
+**Jeu :** Portrait consultable dans « Visages du récit » depuis le menu. Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** Hors parcours ou scène à préciser.
 
@@ -1089,13 +1236,62 @@ Marine de la garnison.
 
 **État :** génération = no_png ; intégration = absent ; automatique = source_reference_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Visages du récit** · Portrait à droite sur la [planche du menu](../portraits/garnison.png).
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Soldat Stamovich — La chemise bicolore
+
+![Soldat Stamovich — La chemise bicolore](production/costume-stamovich-study-v1.png)
+
+**Rôle :** étude de tenue sur mannequin anonyme. **Fichier :** `prod-costume-stamovich-study-v1` ; 1024 × 1536 ; 2581479 octets.
+
+**Sources :** [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
+
+- La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes. (R5).
+
+**Interprétations :**
+
+- Sur la silhouette élancée, les manches vertes prolongent les épaules grises. Le pantalon se termine par un revers court sur la chaussure noire.
+
+**Chronologie :** Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- La tenue est présentée sur mannequin anonyme. Une planche distincte propose un visage. Les poses et états jouables restent à produire.
+
+#### Illustration de production — La garnison — Sergent Coughlin et Soldat Stamovich
+
+**Emplacement sur la planche** · à droite.
+
+![La garnison — Sergent Coughlin et Soldat Stamovich](production/portraits-garnison-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-portraits-garnison-study-v1` ; 1774 × 887 ; 2671114 octets.
+
+**Sources :** [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
+
+- Le registre associe les deux noms à cette source. Les vêtements reprennent les deux études sur mannequin du projet. (R5).
+
+**Interprétations :**
+
+- Les épaules larges de Coughlin contrastent avec le visage étroit de Stamovich. La vue de face permet difficilement de juger le profil du nez de ce dernier.
+
+**Chronologie :** Étude de personnages du récit de 2179. La juxtaposition des portraits ne suppose aucune rencontre.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les traits du visage, l’âge apparent et la coiffure sont des propositions originales. La copie du menu présente chaque moitié séparément.
 
 **À compléter :**
 
-- Profil en jeu, PNG runtime et états propres à la scène à produire.
+- Confronter la proposition de visage et la tenue aux sources de la scène concernée.
+- Profil, sprites et états de jeu propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
 **Contrôles attendus :**
@@ -1111,11 +1307,11 @@ Marine identifié dans le chapitre 7.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
 
-**Apparence :** Visage, costume précis et couleurs à documenter.
+**Apparence :** Traits et couleurs proposés par le projet. Une veste ouverte laisse voir le col ocre. La casquette pliée glissée sous la patte d’épaule et le pli du pantalon donnent une allure soignée.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Fiche de production manquante ; ni profil ni spawn ajouté par la bible.
+**Jeu :** Portrait consultable dans « Visages du récit » depuis le menu. Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** Hors parcours ou scène à préciser.
 
@@ -1123,13 +1319,62 @@ Marine identifié dans le chapitre 7.
 
 **État :** génération = no_png ; intégration = absent ; automatique = source_reference_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Visages du récit** · Portrait à gauche sur la [planche du menu](../portraits/quart.png).
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Sergent Marvin Draper — Le col roulé ocre
+
+![Sergent Marvin Draper — Le col roulé ocre](production/costume-marvin-draper-study-v1.png)
+
+**Rôle :** étude de tenue sur mannequin anonyme. **Fichier :** `prod-costume-marvin-draper-study-v1` ; 1024 × 1536 ; 2715691 octets.
+
+**Sources :** [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
+
+- La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes. (R5).
+
+**Interprétations :**
+
+- Une veste ouverte laisse voir le col ocre. La casquette pliée glissée sous la patte d’épaule et le pli du pantalon donnent une allure soignée.
+
+**Chronologie :** Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- La tenue est présentée sur mannequin anonyme. Une planche distincte propose un visage. Les poses et états jouables restent à produire.
+
+#### Illustration de production — Équipe de quart — Sergent Marvin Draper et Yousseff
+
+**Emplacement sur la planche** · à gauche.
+
+![Équipe de quart — Sergent Marvin Draper et Yousseff](production/portraits-quart-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-portraits-quart-study-v1` ; 1774 × 887 ; 2647040 octets.
+
+**Sources :** [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
+
+- Le registre associe les deux noms à cette source. Les vêtements reprennent les deux études sur mannequin du projet. (R5).
+
+**Interprétations :**
+
+- Le col ocre de Draper souligne sa barbe grise. Les cheveux courts et le foulard bleu de Yousseff dégagent le col de la combinaison.
+
+**Chronologie :** Étude de personnages du récit de 2179. La juxtaposition des portraits ne suppose aucune rencontre.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les traits du visage, l’âge apparent et la coiffure sont des propositions originales. La copie du menu présente chaque moitié séparément.
 
 **À compléter :**
 
-- Profil en jeu, PNG runtime et états propres à la scène à produire.
+- Confronter la proposition de visage et la tenue aux sources de la scène concernée.
+- Profil, sprites et états de jeu propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
 **Contrôles attendus :**
@@ -1145,11 +1390,11 @@ Membre de la garnison cité dans l’extrait.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
 
-**Apparence :** Visage, costume précis et couleurs à documenter.
+**Apparence :** Traits et couleurs proposés par le projet. Les manches retroussées laissent voir le tricot clair. Un foulard bleu au col et des chaussures de toile ivoire éclaircissent la silhouette vert sauge.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Fiche de production manquante ; ni profil ni spawn ajouté par la bible.
+**Jeu :** Portrait consultable dans « Visages du récit » depuis le menu. Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** Hors parcours ou scène à préciser.
 
@@ -1157,13 +1402,62 @@ Membre de la garnison cité dans l’extrait.
 
 **État :** génération = no_png ; intégration = absent ; automatique = source_reference_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Visages du récit** · Portrait à droite sur la [planche du menu](../portraits/quart.png).
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Yousseff — La combinaison de service
+
+![Yousseff — La combinaison de service](production/costume-yousseff-study-v1.png)
+
+**Rôle :** étude de tenue sur mannequin anonyme. **Fichier :** `prod-costume-yousseff-study-v1` ; 1024 × 1536 ; 2769206 octets.
+
+**Sources :** [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
+
+- La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes. (R5).
+
+**Interprétations :**
+
+- Les manches retroussées laissent voir le tricot clair. Un foulard bleu au col et des chaussures de toile ivoire éclaircissent la silhouette vert sauge.
+
+**Chronologie :** Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- La tenue est présentée sur mannequin anonyme. Une planche distincte propose un visage. Les poses et états jouables restent à produire.
+
+#### Illustration de production — Équipe de quart — Sergent Marvin Draper et Yousseff
+
+**Emplacement sur la planche** · à droite.
+
+![Équipe de quart — Sergent Marvin Draper et Yousseff](production/portraits-quart-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-portraits-quart-study-v1` ; 1774 × 887 ; 2647040 octets.
+
+**Sources :** [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
+
+- Le registre associe les deux noms à cette source. Les vêtements reprennent les deux études sur mannequin du projet. (R5).
+
+**Interprétations :**
+
+- Le col ocre de Draper souligne sa barbe grise. Les cheveux courts et le foulard bleu de Yousseff dégagent le col de la combinaison.
+
+**Chronologie :** Étude de personnages du récit de 2179. La juxtaposition des portraits ne suppose aucune rencontre.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les traits du visage, l’âge apparent et la coiffure sont des propositions originales. La copie du menu présente chaque moitié séparément.
 
 **À compléter :**
 
-- Profil en jeu, PNG runtime et états propres à la scène à produire.
+- Confronter la proposition de visage et la tenue aux sources de la scène concernée.
+- Profil, sprites et états de jeu propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
 **Contrôles attendus :**
@@ -1179,11 +1473,11 @@ Chercheur de la Compagnie.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
 
-**Apparence :** Visage, costume précis et couleurs à documenter.
+**Apparence :** Traits et couleurs proposés par le projet. Une blouse longue à boutonnage décentré couvre le pantalon gris. Deux crayons signalent la poche de poitrine.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Fiche de production manquante ; ni profil ni spawn ajouté par la bible.
+**Jeu :** Portrait consultable dans « Visages du récit » depuis le menu. Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** Hors parcours ou scène à préciser.
 
@@ -1191,13 +1485,62 @@ Chercheur de la Compagnie.
 
 **État :** génération = no_png ; intégration = absent ; automatique = source_reference_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Visages du récit** · Portrait à gauche sur la [planche du menu](../portraits/recherche.png).
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Dr Reese — La blouse ivoire
+
+![Dr Reese — La blouse ivoire](production/costume-reese-study-v1.png)
+
+**Rôle :** étude de tenue sur mannequin anonyme. **Fichier :** `prod-costume-reese-study-v1` ; 1024 × 1536 ; 2650605 octets.
+
+**Sources :** [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
+
+- La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes. (R5).
+
+**Interprétations :**
+
+- Une blouse longue à boutonnage décentré couvre le pantalon gris. Deux crayons signalent la poche de poitrine.
+
+**Chronologie :** Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- La tenue est présentée sur mannequin anonyme. Une planche distincte propose un visage. Les poses et états jouables restent à produire.
+
+#### Illustration de production — Les chercheurs — Dr Reese et Dr Hidalgo
+
+**Emplacement sur la planche** · à gauche.
+
+![Les chercheurs — Dr Reese et Dr Hidalgo](production/portraits-recherche-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-portraits-recherche-study-v1` ; 1774 × 887 ; 2815011 octets.
+
+**Sources :** [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
+
+- Le registre associe les deux noms à cette source. Les vêtements reprennent les deux études sur mannequin du projet. (R5).
+
+**Interprétations :**
+
+- Des lunettes fines soulignent le regard de Reese. La chevelure sombre et bouclée de Hidalgo contraste avec le pull moutarde.
+
+**Chronologie :** Étude de personnages du récit de 2179. La juxtaposition des portraits ne suppose aucune rencontre.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les traits du visage, l’âge apparent et la coiffure sont des propositions originales. La copie du menu présente chaque moitié séparément.
 
 **À compléter :**
 
-- Profil en jeu, PNG runtime et états propres à la scène à produire.
+- Confronter la proposition de visage et la tenue aux sources de la scène concernée.
+- Profil, sprites et états de jeu propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
 **Contrôles attendus :**
@@ -1213,11 +1556,11 @@ Chercheur distinct de Mori et Reese.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
 
-**Apparence :** Visage, costume précis et couleurs à documenter.
+**Apparence :** Traits et couleurs proposés par le projet. Le manteau bleu usé reste ouvert sur un pull moutarde et un pantalon clair. Les lunettes accrochées à la poche permettent de distinguer la silhouette de celle de Reese.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Fiche de production manquante ; ni profil ni spawn ajouté par la bible.
+**Jeu :** Portrait consultable dans « Visages du récit » depuis le menu. Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** Hors parcours ou scène à préciser.
 
@@ -1225,13 +1568,62 @@ Chercheur distinct de Mori et Reese.
 
 **État :** génération = no_png ; intégration = absent ; automatique = source_reference_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Visages du récit** · Portrait à droite sur la [planche du menu](../portraits/recherche.png).
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Dr Hidalgo — Le manteau de travail bleu
+
+![Dr Hidalgo — Le manteau de travail bleu](production/costume-hidalgo-study-v1.png)
+
+**Rôle :** étude de tenue sur mannequin anonyme. **Fichier :** `prod-costume-hidalgo-study-v1` ; 1024 × 1536 ; 2741764 octets.
+
+**Sources :** [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
+
+- La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes. (R5).
+
+**Interprétations :**
+
+- Le manteau bleu usé reste ouvert sur un pull moutarde et un pantalon clair. Les lunettes accrochées à la poche permettent de distinguer la silhouette de celle de Reese.
+
+**Chronologie :** Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- La tenue est présentée sur mannequin anonyme. Une planche distincte propose un visage. Les poses et états jouables restent à produire.
+
+#### Illustration de production — Les chercheurs — Dr Reese et Dr Hidalgo
+
+**Emplacement sur la planche** · à droite.
+
+![Les chercheurs — Dr Reese et Dr Hidalgo](production/portraits-recherche-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-portraits-recherche-study-v1` ; 1774 × 887 ; 2815011 octets.
+
+**Sources :** [R5](https://www.dreadcentral.com/wp-content/uploads/2014/11/RiverOfPainExcerpt.pdf)
+
+- Le registre associe les deux noms à cette source. Les vêtements reprennent les deux études sur mannequin du projet. (R5).
+
+**Interprétations :**
+
+- Des lunettes fines soulignent le regard de Reese. La chevelure sombre et bouclée de Hidalgo contraste avec le pull moutarde.
+
+**Chronologie :** Étude de personnages du récit de 2179. La juxtaposition des portraits ne suppose aucune rencontre.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les traits du visage, l’âge apparent et la coiffure sont des propositions originales. La copie du menu présente chaque moitié séparément.
 
 **À compléter :**
 
-- Profil en jeu, PNG runtime et états propres à la scène à produire.
+- Confronter la proposition de visage et la tenue aux sources de la scène concernée.
+- Profil, sprites et états de jeu propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
 **Contrôles attendus :**
@@ -1247,11 +1639,11 @@ Identité du registre historique, sans profil individuel.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
 
-**Apparence :** Visage, costume précis et couleurs à documenter.
+**Apparence :** Traits et couleurs proposés par le projet. Gilet matelassé brique, pull à grosses mailles et pantalon de denim indigo. La sacoche et les bottines en cuir reprennent les tons chauds du gilet.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Fiche de production manquante ; ni profil ni spawn ajouté par la bible.
+**Jeu :** Portrait consultable dans « Visages du récit » depuis le menu. Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** Hors parcours ou scène à préciser.
 
@@ -1259,13 +1651,62 @@ Identité du registre historique, sans profil individuel.
 
 **État :** génération = no_png ; intégration = absent ; automatique = source_reference_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Visages du récit** · Portrait à gauche sur la [planche du menu](../portraits/arrivees.png).
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Samantha Monet — Une tenue civile
+
+![Samantha Monet — Une tenue civile](production/costume-monet-study-v1.png)
+
+**Rôle :** étude de tenue sur mannequin anonyme. **Fichier :** `prod-costume-monet-study-v1` ; 1024 × 1536 ; 2755340 octets.
+
+**Sources :** [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
+
+- Le registre du projet mentionne cette identité. L’extrait associé ne fournit pas une référence graphique complète. (R1).
+
+**Interprétations :**
+
+- Gilet matelassé brique, pull à grosses mailles et pantalon de denim indigo. La sacoche et les bottines en cuir reprennent les tons chauds du gilet.
+
+**Chronologie :** Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- La tenue est présentée sur mannequin anonyme. Une planche distincte propose un visage. Les poses et états jouables restent à produire.
+
+#### Illustration de production — Arrivées — Samantha Monet et Tressa
+
+**Emplacement sur la planche** · à gauche.
+
+![Arrivées — Samantha Monet et Tressa](production/portraits-arrivees-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-portraits-arrivees-study-v1` ; 1774 × 887 ; 2830171 octets.
+
+**Sources :** [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
+
+- Le registre associe les deux noms à cette source. Les vêtements reprennent les deux études sur mannequin du projet. (R1).
+
+**Interprétations :**
+
+- Les cheveux roux de Samantha Monet reprennent la couleur du gilet. Le casque à micro de Tressa et les sangles claires évoquent le poste de pilotage.
+
+**Chronologie :** Étude de personnages du récit de 2179. La juxtaposition des portraits ne suppose aucune rencontre.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les traits du visage, l’âge apparent et la coiffure sont des propositions originales. La copie du menu présente chaque moitié séparément.
 
 **À compléter :**
 
-- Profil en jeu, PNG runtime et états propres à la scène à produire.
+- Confronter la proposition de visage et la tenue aux sources de la scène concernée.
+- Profil, sprites et états de jeu propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
 **Contrôles attendus :**
@@ -1281,11 +1722,11 @@ Personnage de la récupération et de Gateway.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
 
-**Apparence :** Visage, costume précis et couleurs à documenter.
+**Apparence :** Visage, costume précis et couleurs à documenter. La chemise claire et le pantalon taille haute correspondent à l’audience de Gateway dans la collection V115. La couchette et l’hôpital demandent chacun une tenue différente.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Fiche de production manquante ; ni profil ni spawn ajouté par la bible.
+**Jeu :** Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** salvage_shuttle ; orbital_medical
 
@@ -1293,9 +1734,31 @@ Personnage de la récupération et de Gateway.
 
 **État :** génération = no_png ; intégration = absent ; automatique = source_reference_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Ripley — audience à Gateway · référence de projet V115
+
+![Ripley — audience à Gateway · référence de projet V115](production/reference-ripley-v115.png)
+
+**Rôle :** référence du projet Aliens 1986 V115. **Fichier :** `prod-reference-ripley-v115` ; 1024 × 1536 ; 1492531 octets.
+
+**Sources :** [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
+
+- Le récit situe cette identité à Gateway. La tenue représentée provient de la collection visuelle Aliens 1986 du projet. (R1).
+
+**Interprétations :**
+
+- La chemise claire et le pantalon taille haute correspondent à l’audience de Gateway dans la collection V115. La couchette et l’hôpital demandent chacun une tenue différente.
+
+**Chronologie :** Référence comparative du projet Aliens 1986. Son emploi dans la séquence du roman reste à vérifier.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Cette copie conserve les octets du visuel V115. La comparaison concerne le sujet représenté, sans attestation de scène ni nouvelle intégration en jeu.
 
 **À compléter :**
 
@@ -1315,11 +1778,11 @@ Personnage lié à Gateway.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
 
-**Apparence :** Visage, costume précis et couleurs à documenter.
+**Apparence :** Visage, costume précis et couleurs à documenter. La chemise à carreaux et le gilet beige appartiennent à la tenue de terrain V115. La tenue de visite à Gateway reste à documenter séparément.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Fiche de production manquante ; ni profil ni spawn ajouté par la bible.
+**Jeu :** Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** orbital_medical
 
@@ -1327,9 +1790,31 @@ Personnage lié à Gateway.
 
 **État :** génération = no_png ; intégration = absent ; automatique = source_reference_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Burke — gilet et chemise de terrain · référence de projet V115
+
+![Burke — gilet et chemise de terrain · référence de projet V115](production/reference-burke-v115.png)
+
+**Rôle :** référence du projet Aliens 1986 V115. **Fichier :** `prod-reference-burke-v115` ; 1024 × 1536 ; 1592804 octets.
+
+**Sources :** [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
+
+- Le récit situe cette identité à Gateway. La tenue représentée provient de la collection visuelle Aliens 1986 du projet. (R1).
+
+**Interprétations :**
+
+- La chemise à carreaux et le gilet beige appartiennent à la tenue de terrain V115. La tenue de visite à Gateway reste à documenter séparément.
+
+**Chronologie :** Référence comparative du projet Aliens 1986. Son emploi dans la séquence du roman reste à vérifier.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Cette copie conserve les octets du visuel V115. La comparaison concerne le sujet représenté, sans attestation de scène ni nouvelle intégration en jeu.
 
 **À compléter :**
 
@@ -1353,7 +1838,7 @@ Chat de Ripley ; acteur animal distinct des créatures hostiles.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Fiche de production manquante ; ni profil ni spawn ajouté par la bible.
+**Jeu :** Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** salvage_shuttle
 
@@ -1361,7 +1846,7 @@ Chat de Ripley ; acteur animal distinct des créatures hostiles.
 
 **État :** génération = no_png ; intégration = absent ; automatique = source_reference_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
 **Production documentaire :** illustration_present.
 
@@ -1409,11 +1894,11 @@ Pilote du véhicule de descente de Brackett.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
 
-**Apparence :** Visage, costume précis et couleurs à documenter.
+**Apparence :** Traits et couleurs proposés par le projet. Un harnais en toile claire traverse la combinaison orange. Les renforts aux genoux, les bottes bleues et le casque à micro proposent une lecture immédiate du poste de pilotage.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Fiche de production manquante ; ni profil ni spawn ajouté par la bible.
+**Jeu :** Portrait consultable dans « Visages du récit » depuis le menu. Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** dropship_arrival
 
@@ -1421,13 +1906,62 @@ Pilote du véhicule de descente de Brackett.
 
 **État :** génération = no_png ; intégration = absent ; automatique = source_reference_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Visages du récit** · Portrait à droite sur la [planche du menu](../portraits/arrivees.png).
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Tressa — La tenue de descente
+
+![Tressa — La tenue de descente](production/costume-tressa-study-v1.png)
+
+**Rôle :** étude de tenue sur mannequin anonyme. **Fichier :** `prod-costume-tressa-study-v1` ; 1024 × 1536 ; 2685398 octets.
+
+**Sources :** [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
+
+- La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes. (R1).
+
+**Interprétations :**
+
+- Un harnais en toile claire traverse la combinaison orange. Les renforts aux genoux, les bottes bleues et le casque à micro proposent une lecture immédiate du poste de pilotage.
+
+**Chronologie :** Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- La tenue est présentée sur mannequin anonyme. Une planche distincte propose un visage. Les poses et états jouables restent à produire.
+
+#### Illustration de production — Arrivées — Samantha Monet et Tressa
+
+**Emplacement sur la planche** · à droite.
+
+![Arrivées — Samantha Monet et Tressa](production/portraits-arrivees-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-portraits-arrivees-study-v1` ; 1774 × 887 ; 2830171 octets.
+
+**Sources :** [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
+
+- Le registre associe les deux noms à cette source. Les vêtements reprennent les deux études sur mannequin du projet. (R1).
+
+**Interprétations :**
+
+- Les cheveux roux de Samantha Monet reprennent la couleur du gilet. Le casque à micro de Tressa et les sangles claires évoquent le poste de pilotage.
+
+**Chronologie :** Étude de personnages du récit de 2179. La juxtaposition des portraits ne suppose aucune rencontre.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les traits du visage, l’âge apparent et la coiffure sont des propositions originales. La copie du menu présente chaque moitié séparément.
 
 **À compléter :**
 
-- Profil en jeu, PNG runtime et états propres à la scène à produire.
+- Confronter la proposition de visage et la tenue aux sources de la scène concernée.
+- Profil, sprites et états de jeu propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
 **Contrôles attendus :**
@@ -1443,11 +1977,11 @@ Membre de la récupération spatiale.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
 
-**Apparence :** Visage, costume précis et couleurs à documenter.
+**Apparence :** Traits et couleurs proposés par le projet. Sur le scaphandre ivoire, les épaules orange, les moufles brunes et la visière ambrée permettent de distinguer le premier membre de l’équipe de récupération.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Fiche de production manquante ; ni profil ni spawn ajouté par la bible.
+**Jeu :** Portrait consultable dans « Visages du récit » depuis le menu. Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** salvage_bay
 
@@ -1455,13 +1989,62 @@ Membre de la récupération spatiale.
 
 **État :** génération = no_png ; intégration = absent ; automatique = source_reference_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Visages du récit** · Portrait à gauche sur la [planche du menu](../portraits/recuperation.png).
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Jernigan — Empiècements orange
+
+![Jernigan — Empiècements orange](production/costume-jernigan-study-v1.png)
+
+**Rôle :** étude de tenue sur mannequin anonyme. **Fichier :** `prod-costume-jernigan-study-v1` ; 1024 × 1536 ; 2786237 octets.
+
+**Sources :** [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
+
+- La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes. (R1).
+
+**Interprétations :**
+
+- Sur le scaphandre ivoire, les épaules orange, les moufles brunes et la visière ambrée permettent de distinguer le premier membre de l’équipe de récupération.
+
+**Chronologie :** Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- La tenue est présentée sur mannequin anonyme. Une planche distincte propose un visage. Les poses et états jouables restent à produire.
+
+#### Illustration de production — Récupération spatiale — Jernigan et Landers
+
+**Emplacement sur la planche** · à gauche.
+
+![Récupération spatiale — Jernigan et Landers](production/portraits-recuperation-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-portraits-recuperation-study-v1` ; 1774 × 887 ; 2787483 octets.
+
+**Sources :** [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
+
+- Le registre associe les deux noms à cette source. Les vêtements reprennent les deux études sur mannequin du projet. (R1).
+
+**Interprétations :**
+
+- Le visage buriné de Jernigan et les cheveux ras de Landers se détachent des cols rigides. Les casques retirés permettent de comparer les deux expressions.
+
+**Chronologie :** Étude de personnages du récit de 2179. La juxtaposition des portraits ne suppose aucune rencontre.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les traits du visage, l’âge apparent et la coiffure sont des propositions originales. La copie du menu présente chaque moitié séparément.
 
 **À compléter :**
 
-- Profil en jeu, PNG runtime et états propres à la scène à produire.
+- Confronter la proposition de visage et la tenue aux sources de la scène concernée.
+- Profil, sprites et états de jeu propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
 **Contrôles attendus :**
@@ -1477,11 +2060,11 @@ Membre de la récupération à individualiser.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
 
-**Apparence :** Visage, costume précis et couleurs à documenter.
+**Apparence :** Traits et couleurs proposés par le projet. Les gants bleus reprennent la couleur du plastron et des guêtres. Une poche de toile latérale accompagne le vêtement de récupération.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Fiche de production manquante ; ni profil ni spawn ajouté par la bible.
+**Jeu :** Portrait consultable dans « Visages du récit » depuis le menu. Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** salvage_bay
 
@@ -1489,13 +2072,62 @@ Membre de la récupération à individualiser.
 
 **État :** génération = no_png ; intégration = absent ; automatique = source_reference_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Visages du récit** · Portrait à droite sur la [planche du menu](../portraits/recuperation.png).
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Landers — Le plastron bleu
+
+![Landers — Le plastron bleu](production/costume-landers-study-v1.png)
+
+**Rôle :** étude de tenue sur mannequin anonyme. **Fichier :** `prod-costume-landers-study-v1` ; 1024 × 1536 ; 2673554 octets.
+
+**Sources :** [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
+
+- La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes. (R1).
+
+**Interprétations :**
+
+- Les gants bleus reprennent la couleur du plastron et des guêtres. Une poche de toile latérale accompagne le vêtement de récupération.
+
+**Chronologie :** Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- La tenue est présentée sur mannequin anonyme. Une planche distincte propose un visage. Les poses et états jouables restent à produire.
+
+#### Illustration de production — Récupération spatiale — Jernigan et Landers
+
+**Emplacement sur la planche** · à droite.
+
+![Récupération spatiale — Jernigan et Landers](production/portraits-recuperation-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-portraits-recuperation-study-v1` ; 1774 × 887 ; 2787483 octets.
+
+**Sources :** [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
+
+- Le registre associe les deux noms à cette source. Les vêtements reprennent les deux études sur mannequin du projet. (R1).
+
+**Interprétations :**
+
+- Le visage buriné de Jernigan et les cheveux ras de Landers se détachent des cols rigides. Les casques retirés permettent de comparer les deux expressions.
+
+**Chronologie :** Étude de personnages du récit de 2179. La juxtaposition des portraits ne suppose aucune rencontre.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les traits du visage, l’âge apparent et la coiffure sont des propositions originales. La copie du menu présente chaque moitié séparément.
 
 **À compléter :**
 
-- Profil en jeu, PNG runtime et états propres à la scène à produire.
+- Confronter la proposition de visage et la tenue aux sources de la scène concernée.
+- Profil, sprites et états de jeu propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
 **Contrôles attendus :**
@@ -1511,11 +2143,11 @@ Membre de la récupération à individualiser.
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
 
-**Apparence :** Visage, costume précis et couleurs à documenter.
+**Apparence :** Traits et couleurs proposés par le projet. Des rayures jaunes sur les manches reprennent le jaune des épaules. Une lampe domine la visière et les renforts gris signalent les articulations.
 
 **Chronologie :** Conserver scène, époque et rôle du roman ; aucune insertion automatique dans la colonie.
 
-**Jeu :** Fiche de production manquante ; ni profil ni spawn ajouté par la bible.
+**Jeu :** Portrait consultable dans « Visages du récit » depuis le menu. Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** salvage_bay
 
@@ -1523,13 +2155,62 @@ Membre de la récupération à individualiser.
 
 **État :** génération = no_png ; intégration = absent ; automatique = source_reference_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Visages du récit** · Portrait à gauche sur la [planche du menu](../portraits/equipage.png).
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Fleet — Les brassards jaunes
+
+![Fleet — Les brassards jaunes](production/costume-fleet-study-v1.png)
+
+**Rôle :** étude de tenue sur mannequin anonyme. **Fichier :** `prod-costume-fleet-study-v1` ; 1024 × 1536 ; 2738461 octets.
+
+**Sources :** [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
+
+- La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes. (R1).
+
+**Interprétations :**
+
+- Des rayures jaunes sur les manches reprennent le jaune des épaules. Une lampe domine la visière et les renforts gris signalent les articulations.
+
+**Chronologie :** Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- La tenue est présentée sur mannequin anonyme. Une planche distincte propose un visage. Les poses et états jouables restent à produire.
+
+#### Illustration de production — À bord — Fleet et Moore
+
+**Emplacement sur la planche** · à gauche.
+
+![À bord — Fleet et Moore](production/portraits-equipage-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-portraits-equipage-study-v1` ; 1774 × 887 ; 2779314 octets.
+
+**Sources :** [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
+
+- Le registre associe les deux noms à cette source. Les vêtements reprennent les deux études sur mannequin du projet. (R1).
+
+**Interprétations :**
+
+- Les cheveux noirs de Fleet contrastent avec les bandes jaunes du vêtement. Moore garde un casque audio autour du cou, au-dessus du blouson en cuir.
+
+**Chronologie :** Étude de personnages du récit de 2179. La juxtaposition des portraits ne suppose aucune rencontre.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les traits du visage, l’âge apparent et la coiffure sont des propositions originales. La copie du menu présente chaque moitié séparément.
 
 **À compléter :**
 
-- Profil en jeu, PNG runtime et états propres à la scène à produire.
+- Confronter la proposition de visage et la tenue aux sources de la scène concernée.
+- Profil, sprites et états de jeu propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
 **Contrôles attendus :**
@@ -1545,11 +2226,11 @@ Reste au poste de pilotage pendant que les trois autres récupérateurs descende
 
 **Provenance :** personnage_atteste_extrait_roman. Références : [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
 
-**Apparence :** Visage, costume précis et couleurs à documenter.
+**Apparence :** Traits et couleurs proposés par le projet. Le blouson court en cuir usé laisse voir les poignets rayés de la combinaison marine. Un casque audio repose autour du cou.
 
 **Chronologie :** Récupération spatiale, 16 mai 2179.
 
-**Jeu :** Fiche de production manquante ; ni profil ni spawn ajouté par la bible.
+**Jeu :** Portrait consultable dans « Visages du récit » depuis le menu. Profil de jeu et placement à définir dans la séquence correspondante.
 
 **Localisation :** salvage_flight_deck
 
@@ -1557,13 +2238,62 @@ Reste au poste de pilotage pendant que les trois autres récupérateurs descende
 
 **État :** génération = no_png ; intégration = absent ; automatique = source_reference_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Visages du récit** · Portrait à droite sur la [planche du menu](../portraits/equipage.png).
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Moore — La veste du quart
+
+![Moore — La veste du quart](production/costume-moore-study-v1.png)
+
+**Rôle :** étude de tenue sur mannequin anonyme. **Fichier :** `prod-costume-moore-study-v1` ; 1024 × 1536 ; 2717013 octets.
+
+**Sources :** [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
+
+- La fiche du projet rattache le rôle à cet extrait. Les textiles et les couleurs relèvent de la conception des costumes. (R1).
+
+**Interprétations :**
+
+- Le blouson court en cuir usé laisse voir les poignets rayés de la combinaison marine. Un casque audio repose autour du cou.
+
+**Chronologie :** Piste vestimentaire pour le récit de 2179. Le port de cette tenue à une date précise reste à documenter.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- La tenue est présentée sur mannequin anonyme. Une planche distincte propose un visage. Les poses et états jouables restent à produire.
+
+#### Illustration de production — À bord — Fleet et Moore
+
+**Emplacement sur la planche** · à droite.
+
+![À bord — Fleet et Moore](production/portraits-equipage-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-portraits-equipage-study-v1` ; 1774 × 887 ; 2779314 octets.
+
+**Sources :** [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
+
+- Le registre associe les deux noms à cette source. Les vêtements reprennent les deux études sur mannequin du projet. (R1).
+
+**Interprétations :**
+
+- Les cheveux noirs de Fleet contrastent avec les bandes jaunes du vêtement. Moore garde un casque audio autour du cou, au-dessus du blouson en cuir.
+
+**Chronologie :** Étude de personnages du récit de 2179. La juxtaposition des portraits ne suppose aucune rencontre.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les traits du visage, l’âge apparent et la coiffure sont des propositions originales. La copie du menu présente chaque moitié séparément.
 
 **À compléter :**
 
-- Profil en jeu, PNG runtime et états propres à la scène à produire.
+- Confronter la proposition de visage et la tenue aux sources de la scène concernée.
+- Profil, sprites et états de jeu propres à la scène à produire.
 - Placement, interactions et séquence à intégrer après validation des sources.
 
 **Contrôles attendus :**
@@ -1663,15 +2393,41 @@ Périmètre, niveau 0. Repère : Tour de contrôle et feux d’approche.
 
 **Dimensions et ancrage :** {"authoredMetres":[69,9,3.4],"widthModelUnits":2900,"navigableZ":[0.25,0.9],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/pad.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Aire d’atterrissage — Feux d’approche sous l’averse
+
+![Aire d’atterrissage — Feux d’approche sous l’averse](production/pad-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-pad-study-v1` ; 1672 × 941 ; 2996457 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu. (S1).
+
+**Interprétations :**
+
+- Le balisage orange se reflète dans l’aire détrempée. Le touret et la rambarde guident le regard vers les bâtiments bas.
+- Repère du modèle du jeu (pad) — Tour de contrôle et feux d’approche.
+
+**Chronologie :** Colonie en 2179, étude d’ambiance sans attribution à une scène précise.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- La tour de contrôle du jeu se confond ici avec les autres bâtiments. Les feux marquent une direction sans fixer les distances de la piste.
+- Image de production en une seule couche. Les collisions, les seuils et la parallaxe restent ceux du jeu.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -1705,15 +2461,41 @@ Accueil, niveau 0. Repère : Double porte pressurisée, douche de décontaminati
 
 **Dimensions et ancrage :** {"authoredMetres":[42.9,2.8,3.4],"widthModelUnits":1800,"navigableZ":[0.7,0.7],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/airlock.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Sas des arrivants — Le seuil de décontamination
+
+![Sas des arrivants — Le seuil de décontamination](production/airlock-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-airlock-study-v1` ; 1672 × 941 ; 2852622 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu. (S1).
+
+**Interprétations :**
+
+- Trois douches longent le couloir. Le tuyau rouge et le cylindre vert balisent le passage vers les deux battants du fond.
+- Repère du modèle du jeu (airlock) — Double porte pressurisée, douche de décontamination.
+
+**Chronologie :** Colonie en 2179, étude d’ambiance sans attribution à une scène précise.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Le cadre du premier seuil reste partiellement hors champ. Les traces de pas et la rigole jaune sont des choix de mise en scène.
+- Image de production en une seule couche. Les collisions, les seuils et la parallaxe restent ceux du jeu.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -1748,15 +2530,41 @@ Accueil, niveau 0. Repère : Signalétique des blocs, galerie vitrée.
 
 **Dimensions et ancrage :** {"authoredMetres":[71.4,9,3.4],"widthModelUnits":3000,"navigableZ":[0.25,0.9],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/concourse.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Coursive centrale — La galerie vitrée
+
+![Coursive centrale — La galerie vitrée](production/concourse-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-concourse-study-v1` ; 1672 × 941 ; 2959599 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu. (S1).
+
+**Interprétations :**
+
+- Les bancs et les baies suivent la coursive jusqu’au seuil éclairé. Deux distributeurs jouxtent le panneau des annonces sur le mur opposé.
+- Repère du modèle du jeu (concourse) — Signalétique des blocs, galerie vitrée.
+
+**Chronologie :** Colonie en 2179, étude d’ambiance sans attribution à une scène précise.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Le panneau suggère des avis sans reproduire la signalétique des blocs du jeu. Le tracé précis des embranchements reste à définir.
+- Image de production en une seule couche. Les collisions, les seuils et la parallaxe restent ceux du jeu.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -1794,15 +2602,41 @@ Administration, niveau 1. Repère : Baie de supervision et consoles de communica
 
 **Dimensions et ancrage :** {"authoredMetres":[57.1,9,3.4],"widthModelUnits":2400,"navigableZ":[0.25,0.9],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/ops.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Contrôle colonial — La veille sous la pluie
+
+![Contrôle colonial — La veille sous la pluie](production/ops-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-ops-study-v1` ; 1672 × 941 ; 2941210 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu. (S1).
+
+**Interprétations :**
+
+- Un casque suspendu ouvre la rangée de consoles à écrans verts. Les lampes se reflètent sur les vitres inclinées de la baie.
+- Repère du modèle du jeu (ops) — Baie de supervision et consoles de communications.
+
+**Chronologie :** Colonie en 2179, étude d’ambiance sans attribution à une scène précise.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- La position des tours, le détail des écrans et l’heure de la pendule sont interprétés.
+- La version visuelle utilise une copie identique en arrière-plan. Les seuils et collisions restent ceux du jeu.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -1840,15 +2674,39 @@ Administration, niveau 1. Repère : Casiers individuels et table de service.
 
 **Dimensions et ancrage :** {"authoredMetres":[52.4,2.8,3.4],"widthModelUnits":2200,"navigableZ":[0.7,0.7],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/briefing.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Poste de la garnison — étude d’ambiance
+
+![Poste de la garnison — étude d’ambiance](production/briefing-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-briefing-study-v1` ; 1672 × 941 ; 2667649 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Les imperméables orange ponctuent le mur de casiers. Les cartes roulées et les tabourets situent le rassemblement à venir.
+
+**Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -1883,15 +2741,41 @@ Habitat, niveau 1. Repère : Portes numérotées et fenêtres des logements.
 
 **Dimensions et ancrage :** {"authoredMetres":[64.3,2.8,3.4],"widthModelUnits":2700,"navigableZ":[0.7,0.7],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/hab.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Coursive résidentielle — Le banc du palier
+
+![Coursive résidentielle — Le banc du palier](production/hab-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-hab-study-v1` ; 1672 × 941 ; 2501885 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu. (S1).
+
+**Interprétations :**
+
+- Des bottes attendent près du paillasson. Un tricot repose sur le banc, sous les pots de la fenêtre éclairée.
+- Repère du modèle du jeu (hab) — Portes numérotées et fenêtres des logements.
+
+**Chronologie :** Colonie en 2179, étude d’ambiance sans attribution à une scène précise.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les plaques sur les portes restent vierges. La vue ne donne pas les numéros des appartements.
+- La version visuelle utilise une copie identique en arrière-plan. Les seuils et collisions restent ceux du jeu.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -1929,15 +2813,39 @@ Habitat, niveau 1. Repère : Table familiale, lits et dessins d’enfant.
 
 **Dimensions et ancrage :** {"authoredMetres":[44,9,3.4],"widthModelUnits":1850,"navigableZ":[0.25,0.9],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/jorden.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Logement des Jorden — étude d’ambiance
+
+![Logement des Jorden — étude d’ambiance](production/jorden-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-jorden-study-v1` ; 1672 × 941 ; 2897226 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Une lampe éclaire la table et les couchettes superposées. Un oiseau de bois et des soleils dessinés occupent l’étagère du haut.
+
+**Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -1972,15 +2880,41 @@ Habitat, niveau 0. Repère : Tables, cuisine et distributeurs.
 
 **Dimensions et ancrage :** {"authoredMetres":[61.9,9,3.4],"widthModelUnits":2600,"navigableZ":[0.25,0.9],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/mess.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Réfectoire — Devant le passe-plat
+
+![Réfectoire — Devant le passe-plat](production/mess-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-mess-study-v1` ; 1672 × 941 ; 2534315 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu. (S1).
+
+**Interprétations :**
+
+- Le plateau et la tasse du premier plan prolongent la rangée de tables jusqu’à la cuisine. La hotte domine le comptoir sous un éclairage plus chaud.
+- Repère du modèle du jeu (mess) — Tables, cuisine et distributeurs.
+
+**Chronologie :** Colonie en 2179, étude d’ambiance sans attribution à une scène précise.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Le distributeur, la vaisselle émaillée et la vue par le hublot donnent une échelle d’ambiance. Les bâtiments au loin sont imaginés.
+- Image de production en une seule couche. Les collisions, les seuils et la parallaxe restent ceux du jeu.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -2017,15 +2951,41 @@ Habitat, niveau 0. Repère : Jeux, bancs et accès à la maintenance.
 
 **Dimensions et ancrage :** {"authoredMetres":[53.6,9,3.4],"widthModelUnits":2250,"navigableZ":[0.25,0.9],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/recreation.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Centre de loisirs — Après la fête
+
+![Centre de loisirs — Après la fête](production/recreation-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-recreation-study-v1` ; 1672 × 941 ; 2802992 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu. (S1).
+
+**Interprétations :**
+
+- Une guirlande relie les trois bornes d’arcade. La table de ping-pong repliée dégage la vue sur les banquettes.
+- Repère du modèle du jeu (recreation) — Jeux, bancs et accès à la maintenance.
+
+**Chronologie :** Colonie en 2179, étude d’ambiance sans attribution à une scène précise.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les reliefs de la baie et la décoration sont imaginés. Les écrans ne présentent aucun jeu.
+- La version visuelle utilise une copie identique en arrière-plan. Les seuils et collisions restent ceux du jeu.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -2062,9 +3022,11 @@ Médical, niveau 0. Repère : Lits isolés, vitres d’observation et moniteurs.
 
 **Dimensions et ancrage :** {"authoredMetres":[66.7,9,3.4],"widthModelUnits":2800,"navigableZ":[0.25,0.9],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
+
+**Fond en jeu** · [Copie du décor](../planes/med.png) · 1672 × 941
 
 **Production documentaire :** illustration_present.
 
@@ -2095,7 +3057,7 @@ Médical, niveau 0. Repère : Lits isolés, vitres d’observation et moniteurs.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -2133,15 +3095,41 @@ Médical, niveau 0. Repère : Lit d’observation et hublot de quarantaine.
 
 **Dimensions et ancrage :** {"authoredMetres":[40.5,2.8,3.4],"widthModelUnits":1700,"navigableZ":[0.7,0.7],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/isolation.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Chambre d’isolement — Le cercle du hublot
+
+![Chambre d’isolement — Le cercle du hublot](production/isolation-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-isolation-study-v1` ; 1672 × 941 ; 2543598 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu. (S1).
+
+**Interprétations :**
+
+- Sur le bureau, le téléphone et le registre se trouvent à portée de main. Au-delà du hublot, une lampe éclaire le lit vide.
+- Repère du modèle du jeu (isolation) — Lit d’observation et hublot de quarantaine.
+
+**Chronologie :** Colonie en 2179, étude d’ambiance sans attribution à une scène précise.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Le hublot circulaire et le mobilier du poste sont proposés pour cette vue. La chambre ne représente aucun patient.
+- La version visuelle utilise une copie identique en arrière-plan. Les seuils et collisions restent ceux du jeu.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -2176,15 +3164,41 @@ Recherche, niveau 0. Repère : Paillasses, cuves et racks de confinement.
 
 **Dimensions et ancrage :** {"authoredMetres":[57.1,9,3.4],"widthModelUnits":2400,"navigableZ":[0.25,0.9],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/science.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Laboratoire de la Compagnie — Sous les suspensions
+
+![Laboratoire de la Compagnie — Sous les suspensions](production/science-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-science-study-v1` ; 1672 × 941 ; 2929155 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu. (S1).
+
+**Interprétations :**
+
+- Deux cuves vitrées vides se détachent devant le paysage. Un microscope et des casiers occupent la longue paillasse.
+- Repère du modèle du jeu (science) — Paillasses, cuves et racks de confinement.
+
+**Chronologie :** Colonie en 2179, étude d’ambiance sans attribution à une scène précise.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les instruments donnent une échelle à la pièce. Aucun protocole ni contenu des cuves ne peut en être déduit.
+- La version visuelle utilise une copie identique en arrière-plan. Les seuils et collisions restent ceux du jeu.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -2221,15 +3235,41 @@ Recherche, niveau 1. Repère : Bandes de données et baie réseau.
 
 **Dimensions et ancrage :** {"authoredMetres":[42.9,2.8,3.4],"widthModelUnits":1800,"navigableZ":[0.7,0.7],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/records.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Salle des archives — Entre les bandes magnétiques
+
+![Salle des archives — Entre les bandes magnétiques](production/records-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-records-study-v1` ; 1672 × 941 ; 2691436 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu. (S1).
+
+**Interprétations :**
+
+- Un lecteur à deux bobines borde l’allée de rangement. Un tiroir ouvert mène le regard vers le poste à écran vert sous les lampes ambrées.
+- Repère du modèle du jeu (records) — Bandes de données et baie réseau.
+
+**Chronologie :** Colonie en 2179, étude d’ambiance sans attribution à une scène précise.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les étiquettes et les écrans ne donnent aucun indice de jeu. Le câblage et la baie réseau restent partiellement hors champ.
+- Image de production en une seule couche. Les collisions, les seuils et la parallaxe restent ceux du jeu.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -2264,15 +3304,41 @@ Logistique, niveau 0. Repère : Tracteur de prospection sur sa voie de service.
 
 **Dimensions et ancrage :** {"authoredMetres":[76.2,9,3.4],"widthModelUnits":3200,"navigableZ":[0.25,0.9],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/garage.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Garage des prospecteurs — Sous le pont roulant
+
+![Garage des prospecteurs — Sous le pont roulant](production/garage-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-garage-study-v1` ; 1672 × 941 ; 2833942 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu. (S1).
+
+**Interprétations :**
+
+- Un palan jaune descend au-dessus de la voie de service. Les pneus de rechange, l’escalier et l’établi occupent le mur de droite.
+- Repère du modèle du jeu (garage) — Tracteur de prospection sur sa voie de service.
+
+**Chronologie :** Colonie en 2179, étude d’ambiance sans attribution à une scène précise.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Le tracteur de prospection reste hors champ. Cette étude ne documente ni sa silhouette ni son gabarit.
+- Image de production en une seule couche. Les collisions, les seuils et la parallaxe restent ceux du jeu.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -2310,15 +3376,41 @@ Logistique, niveau 0. Repère : Cartes topographiques et postes radio.
 
 **Dimensions et ancrage :** {"authoredMetres":[59.5,9,3.4],"widthModelUnits":2500,"navigableZ":[0.25,0.9],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/survey.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Bureau des prospecteurs — La table des prospecteurs
+
+![Bureau des prospecteurs — La table des prospecteurs](production/survey-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-survey-study-v1` ; 1672 × 941 ; 2927233 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu. (S1).
+
+**Interprétations :**
+
+- La lampe articulée éclaire le plateau miniature et les courbes de niveau tracées sur le papier. L’imperméable sèche derrière le poste de radio.
+- Repère du modèle du jeu (survey) — Cartes topographiques et postes radio.
+
+**Chronologie :** Colonie en 2179, étude d’ambiance sans attribution à une scène précise.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les cartes et la maquette représentent une topographie inventée. Elles ne servent pas à la navigation.
+- La version visuelle utilise une copie identique en arrière-plan. Les seuils et collisions restent ceux du jeu.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -2354,15 +3446,41 @@ Logistique, niveau 0. Repère : Palettes, rack de levage et allées dégagées.
 
 **Dimensions et ancrage :** {"authoredMetres":[73.8,9,3.4],"widthModelUnits":3100,"navigableZ":[0.25,0.9],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/stores.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Magasin de fret — Les rayonnages du quai
+
+![Magasin de fret — Les rayonnages du quai](production/stores-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-stores-study-v1` ; 1672 × 941 ; 2791572 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu. (S1).
+
+**Interprétations :**
+
+- Les travées de stockage convergent vers le quai éclairé. Un chariot jaune stationne au pied d’une palette retenue par un filet.
+- Repère du modèle du jeu (stores) — Palettes, rack de levage et allées dégagées.
+
+**Chronologie :** Colonie en 2179, étude d’ambiance sans attribution à une scène précise.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Les conteneurs et la profondeur de l’allée donnent une échelle au dépôt. Leur nombre ne décrit pas l’inventaire.
+- La version visuelle utilise une copie identique en arrière-plan. Les seuils et collisions restent ceux du jeu.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -2398,15 +3516,39 @@ Maintenance, niveau -1. Repère : Deux banques de coupe-circuits et conduites.
 
 **Dimensions et ancrage :** {"authoredMetres":[61.9,9,3.4],"widthModelUnits":2600,"navigableZ":[0.25,0.9],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/power.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Distribution électrique — étude d’ambiance
+
+![Distribution électrique — étude d’ambiance](production/power-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-power-study-v1` ; 1672 × 941 ; 2658935 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- De hauts isolateurs de céramique dominent les armoires vertes. Les lignes de cuivre se perdent dans le bleu de la salle.
+
+**Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -2442,15 +3584,41 @@ Maintenance, niveau -1. Repère : Collecteurs, vannes et caniveaux protégés.
 
 **Dimensions et ancrage :** {"authoredMetres":[57.1,9,3.4],"widthModelUnits":2400,"navigableZ":[0.25,0.9],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/pump.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Station de pompage — La passerelle des collecteurs
+
+![Station de pompage — La passerelle des collecteurs](production/pump-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-pump-study-v1` ; 1672 × 941 ; 2844531 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu. (S1).
+
+**Interprétations :**
+
+- Le manomètre et les volants rouges précèdent les moteurs bleus, les cuves et les grilles de drainage.
+- Repère du modèle du jeu (pump) — Collecteurs, vannes et caniveaux protégés.
+
+**Chronologie :** Colonie en 2179, étude d’ambiance sans attribution à une scène précise.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- La perspective sépare la passerelle du sol humide. Les raccords et le nombre de cuves constituent une proposition de décor.
+- Image de production en une seule couche. Les collisions, les seuils et la parallaxe restent ceux du jeu.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -2487,15 +3655,41 @@ Maintenance, niveau -1. Repère : Passage sous les bâtiments, conduites continu
 
 **Dimensions et ancrage :** {"authoredMetres":[71.4,2.8,3.4],"widthModelUnits":3000,"navigableZ":[0.7,0.7],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/service.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Galerie technique — La grille déposée
+
+![Galerie technique — La grille déposée](production/service-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-service-study-v1` ; 1672 × 941 ; 2974359 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu. (S1).
+
+**Interprétations :**
+
+- La lumière des ampoules se reflète dans les caillebotis mouillés. La plaque appuyée au mur laisse voir les tuyaux sous le sol.
+- Repère du modèle du jeu (service) — Passage sous les bâtiments, conduites continues.
+
+**Chronologie :** Colonie en 2179, étude d’ambiance sans attribution à une scène précise.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- L’ouverture du premier plan fait partie de la peinture et ne marque aucun passage utilisable.
+- La version visuelle utilise une copie identique en arrière-plan. Les seuils et collisions restent ceux du jeu.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -2531,15 +3725,39 @@ Périmètre, niveau 0. Repère : Piquets de balisage, roches et ravines non prat
 
 **Dimensions et ancrage :** {"authoredMetres":[88.1,9,3.4],"widthModelUnits":3700,"navigableZ":[0.25,0.9],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/road.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Piste du plateau — étude d’ambiance
+
+![Piste du plateau — étude d’ambiance](production/road-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-road-study-v1` ; 1672 × 941 ; 3077474 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- La pluie creuse les ornières entre les falaises de basalte. Les bornes reliées par une chaîne suivent le virage.
+
+**Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -2575,15 +3793,39 @@ Périmètre, niveau 0. Repère : Jalons de prospection, dépôt de service et ac
 
 **Dimensions et ancrage :** {"authoredMetres":[69,9,3.4],"widthModelUnits":2900,"navigableZ":[0.25,0.9],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/plateau.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Plateau des relevés — étude d’ambiance
+
+![Plateau des relevés — étude d’ambiance](production/plateau-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-plateau-study-v1` ; 1672 × 941 ; 2858674 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Le trépied et les fanions orange marquent le bord du plateau. Les reliefs lointains disparaissent dans la brume.
+
+**Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -2618,15 +3860,39 @@ Identifiant : `rop:lieux:derelict`
 
 **Dimensions et ancrage :** {"authoredMetres":[59.5,9,3.4],"widthModelUnits":2500,"navigableZ":[0.25,0.9],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/derelict.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Seuil de l’épave — étude d’ambiance
+
+![Seuil de l’épave — étude d’ambiance](production/derelict-threshold-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-derelict-threshold-study-v1` ; 1672 × 941 ; 3005238 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Une lumière ambrée émane du seuil. Des concrétions minérales composent le relief de ses bords.
+
+**Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -2661,15 +3927,39 @@ Terraformage, niveau 0. Repère : Passerelle industrielle et conduites sous pres
 
 **Dimensions et ancrage :** {"authoredMetres":[71.4,9,3.4],"widthModelUnits":3000,"navigableZ":[0.25,0.9],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/processor6.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Processeur six — étude d’ambiance
+
+![Processeur six — étude d’ambiance](production/processor6-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-processor6-study-v1` ; 1672 × 941 ; 2659318 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Des instruments ronds rythment la file des échangeurs. La vapeur efface les machines les plus éloignées de la passerelle.
+
+**Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -2704,15 +3994,39 @@ Terraformage, niveau 0. Repère : Pylônes, sas de maintenance et énormes écha
 
 **Dimensions et ancrage :** {"authoredMetres":[76.2,9,3.4],"widthModelUnits":3200,"navigableZ":[0.25,0.9],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/approach.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Accès au processeur un — étude d’ambiance
+
+![Accès au processeur un — étude d’ambiance](production/approach-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-approach-study-v1` ; 1672 × 941 ; 2898832 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Sous le processeur, le chemin disparaît sous les piliers. Les reflets des projecteurs traversent les flaques.
+
+**Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -2747,15 +4061,39 @@ Terraformage, niveau -1. Repère : Cabine de fret et paliers identifiés.
 
 **Dimensions et ancrage :** {"authoredMetres":[42.9,2.8,3.4],"widthModelUnits":1800,"navigableZ":[0.7,0.7],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/lift.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Monte-charge du processeur — étude d’ambiance
+
+![Monte-charge du processeur — étude d’ambiance](production/lift-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-lift-study-v1` ; 1672 × 941 ; 2838347 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- La cage rouge et les seuils rayés découpent les paliers. Les câbles verticaux soulignent la hauteur du puits.
+
+**Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -2790,15 +4128,39 @@ Terraformage, niveau -2. Repère : Résine sur les structures industrielles, bal
 
 **Dimensions et ancrage :** {"authoredMetres":[71.4,9,3.4],"widthModelUnits":3000,"navigableZ":[0.25,0.9],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/hive.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Soubassements envahis — étude d’ambiance
+
+![Soubassements envahis — étude d’ambiance](production/hive-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-hive-study-v1` ; 1672 × 941 ; 2638118 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- La résine emprisonne les poutres. Quelques reflets bleu nuit distinguent les conduites de leurs nouvelles enveloppes.
+
+**Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -2833,15 +4195,39 @@ Terraformage, niveau -2. Repère : Passage étroit entre les échangeurs, ruche 
 
 **Dimensions et ancrage :** {"authoredMetres":[64.3,9,3.4],"widthModelUnits":2700,"navigableZ":[0.25,0.9],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/coolant.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Galerie du refroidissement — étude d’ambiance
+
+![Galerie du refroidissement — étude d’ambiance](production/coolant-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-coolant-study-v1` ; 1672 × 941 ; 2652129 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Un brouillard vert longe les conduites isolées. Les brides claires guident le regard au-dessus des dépôts noirs.
+
+**Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -2877,15 +4263,39 @@ Ventilation, niveau 1. Repère : Jonctions basses, grilles et câbles de repéra
 
 **Dimensions et ancrage :** {"authoredMetres":[61.9,1.1,3.4],"widthModelUnits":2600,"navigableZ":[0.7,0.7],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/vent_hab.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Conduits de l’habitat — étude d’ambiance
+
+![Conduits de l’habitat — étude d’ambiance](production/vent-hab-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-vent-hab-study-v1` ; 1672 × 941 ; 2728476 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- La lumière chaude traverse les lames de la grille. Un ruban rouge donne une échelle aux canalisations gainées.
+
+**Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -2922,15 +4332,39 @@ Ventilation, niveau 1. Repère : Grilles d’observation et courbe de service.
 
 **Dimensions et ancrage :** {"authoredMetres":[57.1,1.1,3.4],"widthModelUnits":2400,"navigableZ":[0.7,0.7],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/vent_med.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Conduits de l’infirmerie — étude d’ambiance
+
+![Conduits de l’infirmerie — étude d’ambiance](production/vent-med-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-vent-med-study-v1` ; 1672 × 941 ; 2436745 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Une grille horizontale donne sur l’infirmerie. Les reflets bleus sur les rivets reprennent la lumière de la pièce.
+
+**Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -2966,15 +4400,39 @@ Ventilation, niveau 0. Repère : Grille de secours au-dessus de la dernière bar
 
 **Dimensions et ancrage :** {"authoredMetres":[56,1.1,3.4],"widthModelUnits":2350,"navigableZ":[0.7,0.7],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/vent_survey.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Conduits des prospecteurs — étude d’ambiance
+
+![Conduits des prospecteurs — étude d’ambiance](production/vent-survey-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-vent-survey-study-v1` ; 1672 × 941 ; 2837733 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Une coupe dégage la galerie sous le poste de relevés. Une lumière ambrée éclaire les supports et les câbles au pied des bâtiments.
+
+**Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -3010,15 +4468,39 @@ Ventilation, niveau 0. Repère : Petit renfoncement hors des axes de ventilation
 
 **Dimensions et ancrage :** {"authoredMetres":[41.7,1.1,3.4],"widthModelUnits":1750,"navigableZ":[0.7,0.7],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/refuge.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Cache des conduits — étude d’ambiance
+
+![Cache des conduits — étude d’ambiance](production/refuge-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-refuge-study-v1` ; 1672 × 941 ; 2522929 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Une guirlande d’étoiles en papier éclaire la petite tente entre les gaines de service. Le refuge donne ici sur une terrasse ouverte.
+
+**Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -3054,15 +4536,39 @@ Recherche, niveau 0. Repère : Navette de service, passerelle et réserves de ca
 
 **Dimensions et ancrage :** {"authoredMetres":[78.6,9,3.4],"widthModelUnits":3300,"navigableZ":[0.25,0.9],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/hangar.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Hangar scientifique — étude d’ambiance
+
+![Hangar scientifique — étude d’ambiance](production/hangar-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-hangar-study-v1` ; 1672 × 941 ; 2832678 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- La charpente domine le berceau vide. Les colis regroupés sur le côté dégagent la rampe.
+
+**Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -3097,15 +4603,39 @@ Recherche, niveau 0. Repère : Sas arrière, sièges et commandes de navigation.
 
 **Dimensions et ancrage :** {"authoredMetres":[51.2,2.8,3.4],"widthModelUnits":2150,"navigableZ":[0.7,0.7],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/shuttle.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Navette de la Compagnie — étude d’ambiance
+
+![Navette de la Compagnie — étude d’ambiance](production/shuttle-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-shuttle-study-v1` ; 1672 × 941 ; 2804311 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Deux rangées de sièges sous harnais encadrent la coursive. La coque arrondie se referme autour du hublot.
+
+**Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -3139,15 +4669,41 @@ Habitat, niveau 0. Repère : Machines, linge abandonné et évier de service.
 
 **Dimensions et ancrage :** {"authoredMetres":[44,9,3.4],"widthModelUnits":1850,"navigableZ":[0.25,0.9],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/wash.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Buanderie — Une machine entrouverte
+
+![Buanderie — Une machine entrouverte](production/wash-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-wash-study-v1` ; 1672 × 941 ; 2854610 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books situe le récit dans la colonie. Le plan du lieu relève du jeu. (S1).
+
+**Interprétations :**
+
+- Le linge plié remplit le chariot devant les machines. L’évier se trouve sous le miroir, à côté du dévidoir rouge.
+- Repère du modèle du jeu (wash) — Machines, linge abandonné et évier de service.
+
+**Chronologie :** Colonie en 2179, étude d’ambiance sans attribution à une scène précise.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Le linge resté dans la machine ouverte suggère une tâche interrompue. La disposition des arrivées d’eau et le revêtement du sol sont interprétés.
+- Image de production en une seule couche. Les collisions, les seuils et la parallaxe restent ceux du jeu.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -3184,15 +4740,39 @@ Administration, niveau 1. Repère : Baie relais et émetteurs directionnels.
 
 **Dimensions et ancrage :** {"authoredMetres":[46.4,2.8,3.4],"widthModelUnits":1950,"navigableZ":[0.7,0.7],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/relay.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Relais de communications — étude d’ambiance
+
+![Relais de communications — étude d’ambiance](production/relay-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-relay-study-v1` ; 1672 × 941 ; 2906930 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Les câbles de liaison pendent entre les baies informatiques. Un siège pliant marque le poste de veille.
+
+**Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -3228,15 +4808,39 @@ Médical, niveau 0. Repère : Tiroirs de soins et stockage réfrigéré.
 
 **Dimensions et ancrage :** {"authoredMetres":[40.5,2.8,3.4],"widthModelUnits":1700,"navigableZ":[0.7,0.7],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/clinic_store.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Réserve médicale — étude d’ambiance
+
+![Réserve médicale — étude d’ambiance](production/clinic-store-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-clinic-store-study-v1` ; 1672 × 941 ; 2714908 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Des piles de linge clair occupent les rayonnages entre les meubles réfrigérés.
+
+**Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -3271,15 +4875,39 @@ Habitat, niveau 0. Repère : Passe-plats, chambre froide et escalier réservé a
 
 **Dimensions et ancrage :** {"authoredMetres":[50,9,3.4],"widthModelUnits":2100,"navigableZ":[0.25,0.9],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/pantry.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Office de la cuisine — étude d’ambiance
+
+![Office de la cuisine — étude d’ambiance](production/pantry-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-pantry-study-v1` ; 1672 × 941 ; 2761698 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Des bandes colorées distinguent les rations. La lumière ambrée de la cuisine déborde sur l’évier en acier.
+
+**Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -3314,15 +4942,39 @@ Médical, niveau 0. Repère : Banc de réparation, berceaux de moniteurs et port
 
 **Dimensions et ancrage :** {"authoredMetres":[58.3,9,3.4],"widthModelUnits":2450,"navigableZ":[0.25,0.9],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/biomed.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Atelier biomédical — étude d’ambiance
+
+![Atelier biomédical — étude d’ambiance](production/biomed-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-biomed-study-v1` ; 1672 × 941 ; 2614078 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Une loupe et des lampes articulées encadrent les moniteurs de l’établi. Des outils sont rangés sur la cloison latérale.
+
+**Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -3357,17 +5009,19 @@ Administration, niveau 2. Repère : Mâts inclinés par le vent, boîtier de syn
 
 **Dimensions et ancrage :** {"authoredMetres":[64.3,9,3.4],"widthModelUnits":2700,"navigableZ":[0.25,0.9],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** context_image_only.
+**Fond en jeu** · [Copie du décor](../planes/aerial.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
 
 #### Illustration de production — Tour Uplink de Hadley’s Hope — étude extérieure
 
 ![Tour Uplink de Hadley’s Hope — étude extérieure](production/uplink-study-v1.png)
 
-**Rôle :** contexte visuel associé, sans livraison du sujet propre à la fiche. **Fichier :** `prod-uplink-study-v1` ; 1254 × 1254 ; 1511242 octets.
+**Rôle :** contexte visuel associé. **Fichier :** `prod-uplink-study-v1` ; 1254 × 1254 ; 1511242 octets.
 
 **Sources :** [R24](https://propstore.com/product/aliens-1986/lot-13-uplink-tower-model-miniature/)
 
@@ -3388,9 +5042,31 @@ Administration, niveau 2. Repère : Mâts inclinés par le vent, boîtier de syn
 - Fin bruit alpha résiduel hors silhouette signalé ; détourage destiné à l’illustration documentaire, non certifié pour un sprite.
 - La silhouette principale reste entière au seuil alpha 16 ; seuls des pixels faibles (alpha 1 à 15) atteignent la périphérie.
 
+#### Illustration de production — Terrasse des antennes — étude d’ambiance
+
+![Terrasse des antennes — étude d’ambiance](production/aerial-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-aerial-study-v1` ; 1672 × 941 ; 2971914 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Les paraboles se découpent dans l’orage. Les câbles posés sur le toit longent le garde-corps.
+
+**Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable.
+
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -3425,15 +5101,39 @@ Logistique, niveau 0. Repère : Chaîne de palan, établi moteur et galerie vers
 
 **Dimensions et ancrage :** {"authoredMetres":[71.4,9,3.4],"widthModelUnits":3000,"navigableZ":[0.25,0.9],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/workshop.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Atelier de manutention — étude d’ambiance
+
+![Atelier de manutention — étude d’ambiance](production/workshop-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-workshop-study-v1` ; 1672 × 941 ; 2666844 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Le pont roulant rouge surplombe le chariot et le capot jaune. Des traces d’huile brillent sur le sol.
+
+**Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -3468,15 +5168,39 @@ Maintenance, niveau -2. Repère : Deux vannes de purge, cuves fermées et passer
 
 **Dimensions et ancrage :** {"authoredMetres":[67.9,9,3.4],"widthModelUnits":2850,"navigableZ":[0.25,0.9],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/drain.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Dérivation des eaux grises — étude d’ambiance
+
+![Dérivation des eaux grises — étude d’ambiance](production/drain-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-drain-study-v1` ; 1672 × 941 ; 2928204 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- La passerelle en caillebotis franchit un mince filet d’eau entre les conduites oxydées.
+
+**Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -3511,15 +5235,39 @@ Ventilation, niveau 1. Repère : Rubans colorés, couverture pliée et petite gr
 
 **Dimensions et ancrage :** {"authoredMetres":[46.4,1.2,2.2],"widthModelUnits":1950,"navigableZ":[0.7,0.7],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/nest.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Renfoncement des câbles — étude d’ambiance
+
+![Renfoncement des câbles — étude d’ambiance](production/nest-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-nest-study-v1` ; 1672 × 941 ; 2625064 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Les câbles composent une niche au-dessus de la couche de fortune. Le garde-corps laisse voir les bâtiments en contrebas.
+
+**Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -3554,9 +5302,11 @@ Habitat, niveau 0. Repère : Dôme vitré hémisphérique : présence attestée,
 
 **Dimensions et ancrage :** {"authoredMetres":[65.5,9,5.5],"widthModelUnits":2750,"navigableZ":[0.25,0.9],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
+
+**Fond en jeu** · [Copie du décor](../planes/greenhouse.png) · 1774 × 887
 
 **Production documentaire :** illustration_present.
 
@@ -3586,7 +5336,7 @@ Habitat, niveau 0. Repère : Dôme vitré hémisphérique : présence attestée,
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -3621,15 +5371,39 @@ Administration, niveau 1. Repère : Râteliers identifiés et dépôt séparé d
 
 **Dimensions et ancrage :** {"authoredMetres":[52.4,9,5.5],"widthModelUnits":2200,"navigableZ":[0.25,0.9],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/armory.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Armurerie de la garnison — étude d’ambiance
+
+![Armurerie de la garnison — étude d’ambiance](production/armory-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-armory-study-v1` ; 1672 × 941 ; 2720414 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Des casiers grillagés et des bacs fermés longent un sol à carreaux sous les tubes fluorescents.
+
+**Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -3664,15 +5438,39 @@ Identifiant : `rop:lieux:derelict_gallery`
 
 **Dimensions et ancrage :** {"authoredMetres":[57.1,9,5.5],"widthModelUnits":2400,"navigableZ":[0.25,0.9],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/derelict_gallery.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Galerie biomécanique — étude d’ambiance
+
+![Galerie biomécanique — étude d’ambiance](production/derelict-gallery-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-derelict-gallery-study-v1` ; 1672 × 941 ; 2926280 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Des arches minérales longent une coursive bordée de câbles. Des lumières froides et chaudes alternent sous la voûte.
+
+**Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -3707,15 +5505,39 @@ Identifiant : `rop:lieux:pilot_chamber`
 
 **Dimensions et ancrage :** {"authoredMetres":[71.4,9,5.5],"widthModelUnits":3000,"navigableZ":[0.25,0.9],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/pilot_chamber.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Chambre du pilote — étude d’ambiance
+
+![Chambre du pilote — étude d’ambiance](production/pilot-chamber-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-pilot-chamber-study-v1` ; 1672 × 941 ; 2595531 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Un siège de pierre fait face à un instrument circulaire. Les arcades ouvrent la salle sur un horizon orangé.
+
+**Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -3750,15 +5572,39 @@ Identifiant : `rop:lieux:egg_vault`
 
 **Dimensions et ancrage :** {"authoredMetres":[67.9,9,5.5],"widthModelUnits":2850,"navigableZ":[0.25,0.9],"officialMeasurements":false}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = painted_background_present ; intégration = fond_peint_et_repli_natif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Fond en jeu** · [Copie du décor](../planes/egg_vault.png) · 1672 × 941
+
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Cale aux œufs — étude d’ambiance
+
+![Cale aux œufs — étude d’ambiance](production/egg-vault-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-egg-vault-study-v1` ; 1672 × 941 ; 2624563 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Des volumes sombres aux reflets d’ambre affleurent dans la résine noire. Une lumière bleue traverse la cale. Le relief suggère le lit d’œufs sans en préciser la forme ou le nombre.
+
+**Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Une copie identique sert de fond dans la salle. Les accès, les collisions et les distances restent ceux du modèle jouable.
 
 **À compléter :**
 
-- Décor final et parallaxe propres au lieu à produire ; rendu actuel largement procédural.
+- Vérifier le raccord du fond mobile aux cloisons et aux objets de premier plan dans chaque état de la salle.
 - Vérifier chaque seuil, sa cloison, l’arrivée dégagée et l’aller-retour en jeu.
 - Plans et dimensions officiels non établis par les sources consultées.
 
@@ -3794,13 +5640,35 @@ Séquence extérieure au plan colonial, attestée dans l’extrait. Ne pas la re
 
 **État :** génération = no_png ; intégration = absent ; automatique = source_reference_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Baie et sas du récupérateur — étude d’ambiance
+
+![Baie et sas du récupérateur — étude d’ambiance](production/salvage-bay-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-salvage-bay-study-v1` ; 1672 × 941 ; 2625168 octets.
+
+**Sources :** [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
+
+- L’extrait situe la séquence dans le récit. La composition et les proportions sont libres. (R1).
+
+**Interprétations :**
+
+- Le grand cadre d’amarrage fait face au chariot. La rambarde jaune souligne le seuil du sas latéral.
+
+**Chronologie :** Scène indépendante de la carte coloniale ; ellipse de récit explicite.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
-- Décor, acteurs, objectifs et transitions propres à la scène absents.
+- Décor jouable, acteurs, objectifs et transitions propres à la scène absents.
 - Références et plan architectural à établir.
 
 **Contrôles attendus :**
@@ -3827,13 +5695,35 @@ Séquence extérieure au plan colonial, attestée dans l’extrait. Ne pas la re
 
 **État :** génération = no_png ; intégration = absent ; automatique = source_reference_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Navette retrouvée / couchette de Ripley — étude d’ambiance
+
+![Navette retrouvée / couchette de Ripley — étude d’ambiance](production/salvage-shuttle-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-salvage-shuttle-study-v1` ; 1672 × 941 ; 2495963 octets.
+
+**Sources :** [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
+
+- L’extrait situe la séquence dans le récit. La composition et les proportions sont libres. (R1).
+
+**Interprétations :**
+
+- La couchette ouverte et les couvertures défaites occupent l’étroite cabine éclairée par le hublot.
+
+**Chronologie :** Scène indépendante de la carte coloniale ; ellipse de récit explicite.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
-- Décor, acteurs, objectifs et transitions propres à la scène absents.
+- Décor jouable, acteurs, objectifs et transitions propres à la scène absents.
 - Références et plan architectural à établir.
 
 **Contrôles attendus :**
@@ -3860,13 +5750,35 @@ Séquence extérieure au plan colonial, attestée dans l’extrait. Ne pas la re
 
 **État :** génération = no_png ; intégration = absent ; automatique = source_reference_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Service médical de Gateway Station — étude d’ambiance
+
+![Service médical de Gateway Station — étude d’ambiance](production/orbital-medical-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-orbital-medical-study-v1` ; 1672 × 941 ; 2696554 octets.
+
+**Sources :** [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
+
+- L’extrait situe la séquence dans le récit. La composition et les proportions sont libres. (R1).
+
+**Interprétations :**
+
+- La courbe de la Terre emplit la fenêtre inclinée. Une couverture bleue et des fougères adoucissent la lumière du poste médical.
+
+**Chronologie :** Scène indépendante de la carte coloniale ; ellipse de récit explicite.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
-- Décor, acteurs, objectifs et transitions propres à la scène absents.
+- Décor jouable, acteurs, objectifs et transitions propres à la scène absents.
 - Références et plan architectural à établir.
 
 **Contrôles attendus :**
@@ -3893,13 +5805,35 @@ Séquence extérieure au plan colonial, attestée dans l’extrait. Ne pas la re
 
 **État :** génération = no_png ; intégration = absent ; automatique = source_reference_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Cabine de descente de Brackett — étude d’ambiance
+
+![Cabine de descente de Brackett — étude d’ambiance](production/dropship-arrival-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-dropship-arrival-study-v1` ; 1672 × 941 ; 3040428 octets.
+
+**Sources :** [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
+
+- L’extrait situe la séquence dans le récit. La composition et les proportions sont libres. (R1).
+
+**Interprétations :**
+
+- Les sièges à harnais orange longent les hublots striés de pluie. Les poignées épaisses ponctuent la cabine.
+
+**Chronologie :** Scène indépendante de la carte coloniale ; ellipse de récit explicite.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
-- Décor, acteurs, objectifs et transitions propres à la scène absents.
+- Décor jouable, acteurs, objectifs et transitions propres à la scène absents.
 - Références et plan architectural à établir.
 
 **Contrôles attendus :**
@@ -3926,9 +5860,31 @@ Poste où Moore reste pendant la descente des autres récupérateurs.
 
 **État :** génération = no_png ; intégration = absent ; automatique = source_reference_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Pont de pilotage du récupérateur — étude d’ambiance
+
+![Pont de pilotage du récupérateur — étude d’ambiance](production/salvage-flight-deck-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-salvage-flight-deck-study-v1` ; 1672 × 941 ; 2826032 octets.
+
+**Sources :** [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
+
+- L’extrait situe la séquence dans le récit. La composition et les proportions sont libres. (R1).
+
+**Interprétations :**
+
+- Deux fauteuils usés font face à la baie du remorqueur. Un écran rond se détache parmi les instruments de navigation.
+
+**Chronologie :** 16 mai 2179 — récupération spatiale.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -3960,7 +5916,7 @@ M41A utilisable dans le modèle récupéré.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
 **Production documentaire :** no_production_image.
 
@@ -3999,7 +5955,7 @@ M240 facultatif du râtelier.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
 **Production documentaire :** no_production_image.
 
@@ -4038,7 +5994,7 @@ Mode sous-canon du M41A, projectile et explosion natifs.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
 **Production documentaire :** no_production_image.
 
@@ -4072,7 +6028,7 @@ Référence du fusil de Hicks dans Aliens ; aucun porteur ou scène de River of 
 
 **État :** génération = no_png ; intégration = absent ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
 **Production documentaire :** no_production_image.
 
@@ -4458,9 +6414,37 @@ Balise de repli du gameplay.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Secours et récupération
+
+**Emplacement sur la planche** · en haut à gauche.
+
+![Secours et récupération](production/sheet-secours-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-secours-study-v1` ; 1254 × 1254 ; 2862138 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Balise de repli en haut à gauche.
+- Robot de découpe de récupération en haut à droite.
+- Scanner de récupération en bas à gauche.
+- Scaphandre de récupération en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -4491,9 +6475,37 @@ Robot de découpe de récupération spatiale.
 
 **État :** génération = no_png ; intégration = absent ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Secours et récupération
+
+**Emplacement sur la planche** · en haut à droite.
+
+![Secours et récupération](production/sheet-secours-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-secours-study-v1` ; 1254 × 1254 ; 2862138 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Balise de repli en haut à gauche.
+- Robot de découpe de récupération en haut à droite.
+- Scanner de récupération en bas à gauche.
+- Scaphandre de récupération en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -4525,9 +6537,37 @@ Scanner de récupération spatiale.
 
 **État :** génération = no_png ; intégration = absent ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Secours et récupération
+
+**Emplacement sur la planche** · en bas à gauche.
+
+![Secours et récupération](production/sheet-secours-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-secours-study-v1` ; 1254 × 1254 ; 2862138 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Balise de repli en haut à gauche.
+- Robot de découpe de récupération en haut à droite.
+- Scanner de récupération en bas à gauche.
+- Scaphandre de récupération en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -4559,9 +6599,37 @@ Scaphandre de récupération spatiale.
 
 **État :** génération = no_png ; intégration = absent ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Secours et récupération
+
+**Emplacement sur la planche** · en bas à droite.
+
+![Secours et récupération](production/sheet-secours-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-secours-study-v1` ; 1254 × 1254 ; 2862138 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Balise de repli en haut à gauche.
+- Robot de découpe de récupération en haut à droite.
+- Scanner de récupération en bas à gauche.
+- Scaphandre de récupération en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -4593,7 +6661,7 @@ Déposé sur les commandes de la navette de Ripley ; distinct du réseau de bras
 
 **État :** génération = no_png ; intégration = absent ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
 **Production documentaire :** no_production_image.
 
@@ -4627,7 +6695,7 @@ Ne pas déduire sa présence dans River of Pain du seul arsenal de la franchise.
 
 **État :** génération = no_png ; intégration = absent ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
 **Production documentaire :** no_production_image.
 
@@ -4661,7 +6729,7 @@ Ne pas déduire sa présence dans River of Pain du seul arsenal de la franchise.
 
 **État :** génération = no_png ; intégration = absent ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
 **Production documentaire :** no_production_image.
 
@@ -4695,7 +6763,7 @@ Ne pas déduire sa présence dans River of Pain du seul arsenal de la franchise.
 
 **État :** génération = no_png ; intégration = absent ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
 **Production documentaire :** no_production_image.
 
@@ -4847,7 +6915,7 @@ Communication ou mesure, raccordée au poste. 4 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Mât et croix d’antenne de la silhouette native, boîtier de témoin conservé ; métal et fixations interprétés. Halo et couleur d’état restent Canvas natifs. Aucune fidélité filmique ou romanesque 1:1 certifiée.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -4855,17 +6923,16 @@ Communication ou mesure, raccordée au poste. 4 placement(s) de base.
 
 **Localisation :** Aire d’atterrissage ; Contrôle colonial ; Relais de communications ; Terrasse des antennes
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-40,"right":40,"top":-230,"bottom":0,"width":80,"height":230,"centerX":0,"mountHeight":0},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-antenna](../assets/prop-antenna.png) — 1254 × 1254, pose static, ancre 627/1075
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -4895,11 +6962,15 @@ Machine du centre de loisirs avec état d’alimentation cohérent. 3 placement(
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor avec 1 exemplaire(s) physique(s) conservés sous rendu natif. 
+**Jeu :** Décor avec 1 exemplaire(s) physique(s) conservés sous rendu natif.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Centre de loisirs
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-41,"right":51,"top":-176,"bottom":0,"width":92,"height":176,"centerX":5,"mountHeight":0},"physicalFootprints":[{"id":"recreation-cover1","room":"recreation","footprint":{"w":125,"d":0.17}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- recreation-set-0 · recreation · x 24 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -4934,25 +7005,28 @@ Guide la circulation d’un espace industriel ou extérieur. 5 placement(s) de b
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Barrière de balisage à six bandes obliques, sur deux pieds métalliques sans socle. Le panneau est un peu plus étroit que le tracé de départ. Matières interprétées à partir des références Canvas du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Aire d’atterrissage ; Piste du plateau ; Plateau des relevés ; Accès au processeur un ; Terrasse des antennes
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-62,"right":60,"top":-68,"bottom":0,"width":122,"height":68,"centerX":-1,"mountHeight":0},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+- pad-detail-3 · pad · x -120 · y 0
+
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
+
+**PNG runtime :** [prop-barrier](../assets/prop-barrier.png) — 1680 × 936, pose static, ancre 839.5/835
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -5086,9 +7160,37 @@ Identifiant : `rop:props:prop-bed-lamp`
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Lumières de la colonie
+
+**Emplacement sur la planche** · en haut à gauche.
+
+![Lumières de la colonie](production/sheet-lampes-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-lampes-study-v1` ; 1254 × 1254 ; 2499728 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Lampe de chevet en haut à gauche.
+- Éclairage de plafond en haut à droite.
+- Projecteur en bas à gauche.
+- Luminaire de service en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -5162,7 +7264,7 @@ Textile domestique ou médical lié à son support. 2 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Couverture verte pliée, à carreaux clairs. Détails et couleurs interprétés dans le gabarit décoratif du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -5170,17 +7272,16 @@ Textile domestique ou médical lié à son support. 2 placement(s) de base.
 
 **Localisation :** Cache des conduits ; Renfoncement des câbles
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-50,"right":53,"top":-25,"bottom":2,"width":103,"height":27,"centerX":1.5,"mountHeight":-2},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-blanket](../assets/prop-blanket.png) — 2127 × 739, pose static, ancre 1068/594
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -5204,25 +7305,28 @@ Plaque technique fixée dans sa paroi. 5 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Plaque à quatre nervures claires de longueurs alternées. Des boulons apparents soulignent les angles du cadre vert. Matières interprétées à partir des références Canvas du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Conduits de l’habitat ; Conduits de l’infirmerie ; Conduits des prospecteurs ; Cache des conduits ; Renfoncement des câbles
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-36,"right":36,"top":-148,"bottom":-99,"width":72,"height":49,"centerX":0,"mountHeight":99},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+- refuge-detail-3 · refuge · x 80 · y 0
+
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
+
+**PNG runtime :** [prop-bolt-panel](../assets/prop-bolt-panel.png) — 1520 × 1035, pose static, ancre 759.5/893
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -5249,25 +7353,28 @@ Liaison à raccorder à un appareil ou cheminement. 9 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Faisceau de câble sous gaine à quatre attaches ; silhouette native partagée avec la conduite, matière différenciée par adaptation. Neuf occurrences décoratives seulement. Aucune fidélité filmique ou romanesque 1:1 certifiée.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Aire d’atterrissage ; Distribution électrique ; Galerie technique ; Plateau des relevés ; Monte-charge du processeur ; Conduits de l’habitat ; Conduits de l’infirmerie ; Conduits des prospecteurs ; Renfoncement des câbles
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-120,"right":98,"top":-117,"bottom":0,"width":218,"height":117,"centerX":-11,"mountHeight":0},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+- power-set-4 · power · x 104 · y 0
+
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
+
+**PNG runtime :** [prop-cable](../assets/prop-cable.png) — 1254 × 1254, pose static, ancre 604.5/1068
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -5302,11 +7409,16 @@ Réserve de câble sur bobine. 6 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 2 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Aire d’atterrissage ; Piste du plateau ; Plateau des relevés ; Accès au processeur un ; Terrasse des antennes ; Atelier de manutention
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-51,"right":51,"top":-67,"bottom":-9,"width":102,"height":58,"centerX":0,"mountHeight":9},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- road-detail-2 · road · x -120 · y 0
+- approach-detail-2 · approach · x 136 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -5343,25 +7455,31 @@ Support mural ou suspendu pour réseaux. 14 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Chemin de câbles mural à onze brides. Les faisceaux visibles distinguent ce modèle du cache de ventilation procédural. Matières interprétées à partir des références Canvas du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 4 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Salle des archives ; Magasin de fret ; Distribution électrique ; Station de pompage ; Galerie technique ; Processeur six ; Monte-charge du processeur ; Soubassements envahis ; Galerie du refroidissement ; Conduits de l’habitat ; Conduits de l’infirmerie ; Conduits des prospecteurs ; Relais de communications ; Terrasse des antennes
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-66,"right":66,"top":-175,"bottom":-123,"width":132,"height":52,"centerX":0,"mountHeight":123},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+- records-detail-2 · records · x 0 · y -64
+- power-detail-4 · power · x -32 · y -40
+- service-detail-3 · service · x 0 · y -96
+- vent_med-detail-2 · vent_med · x 0 · y -48
+
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
+
+**PNG runtime :** [prop-cable-tray](../assets/prop-cable-tray.png) — 1254 × 1254, pose static, ancre 627.5/857
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -5409,9 +7527,37 @@ Roues et plateau doivent garder une ligne de sol cohérente. 3 placement(s) de b
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Machines et manutention
+
+**Emplacement sur la planche** · en haut à gauche.
+
+![Machines et manutention](production/sheet-machines-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-machines-study-v1` ; 1254 × 1254 ; 2919518 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Chariot de manutention en haut à gauche.
+- Ventilateur en haut à droite.
+- Baie informatique en bas à gauche.
+- Roue de réserve en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -5497,9 +7643,37 @@ Luminaire relié visuellement à un support supérieur. 10 placement(s) de base.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Lumières de la colonie
+
+**Emplacement sur la planche** · en haut à droite.
+
+![Lumières de la colonie](production/sheet-lampes-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-lampes-study-v1` ; 1254 × 1254 ; 2499728 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Lampe de chevet en haut à gauche.
+- Éclairage de plafond en haut à droite.
+- Projecteur en bas à gauche.
+- Luminaire de service en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -5536,25 +7710,29 @@ Levage nécessitant support et charge cohérents. 4 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Palan suspendu à une seule chaîne terminée par un demi-anneau à droite. Le boîtier est plus étroit et le nombre de maillons diffère du modèle. Matières interprétées à partir des références Canvas du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 2 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Garage des prospecteurs ; Monte-charge du processeur ; Hangar scientifique ; Atelier de manutention
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-25,"right":25,"top":-225,"bottom":-41,"width":50,"height":184,"centerX":0,"mountHeight":41},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+- hangar-detail-0 · hangar · x -96 · y 0
+- workshop-set-0 · workshop · x -108 · y 0
+
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
+
+**PNG runtime :** [prop-chain-hoist](../assets/prop-chain-hoist.png) — 723 × 2176, pose static, ancre 361.5/2093
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -5584,11 +7762,15 @@ Assise des postes ou des espaces civils. 4 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Contrôle colonial ; Réfectoire ; Centre de loisirs ; Bureau des prospecteurs
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-24,"right":24,"top":-86,"bottom":0,"width":48,"height":86,"centerX":0,"mountHeight":0},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- mess-detail-0 · mess · x 104 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -5623,25 +7805,28 @@ Volume organique lié à la phase d’envahissement. 6 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Cocon de résine vide à nervures sombres. Détails et couleurs interprétés dans le gabarit décoratif du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor avec 1 exemplaire(s) physique(s) conservés sous rendu natif. 
+**Jeu :** Décor avec 1 exemplaire(s) physique(s) conservés sous rendu natif.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Soubassements envahis ; Galerie du refroidissement
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[{"id":"hive-cover2","room":"hive","footprint":{"w":190,"d":0.14}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-38,"right":38,"top":-170,"bottom":-6,"width":76,"height":164,"centerX":0,"mountHeight":6},"physicalFootprints":[{"id":"hive-cover2","room":"hive","footprint":{"w":190,"d":0.14}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+- coolant-set-2 · coolant · x -56 · y 0
+
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
+
+**PNG runtime :** [prop-cocoon](../assets/prop-cocoon.png) — 864 × 1821, pose static, ancre 428/1808
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Habillage des exemplaires physiques à concevoir sans réduire emprise ou interactions.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
@@ -5670,7 +7855,7 @@ Stockage ou réseau selon la fonction de la salle. 2 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Enroulement de cuivre sur un bâti industriel. Détails et couleurs interprétés dans le gabarit décoratif du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -5678,17 +7863,16 @@ Stockage ou réseau selon la fonction de la salle. 2 placement(s) de base.
 
 **Localisation :** Distribution électrique
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[{"id":"power-cover2","room":"power","footprint":{"w":210,"d":0.13}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-55,"right":55,"top":-182,"bottom":2,"width":110,"height":184,"centerX":0,"mountHeight":-2},"physicalFootprints":[{"id":"power-cover2","room":"power","footprint":{"w":210,"d":0.13}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-coil](../assets/prop-coil.png) — 971 × 1620, pose static, ancre 486/1564
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Habillage des exemplaires physiques à concevoir sans réduire emprise ou interactions.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
@@ -5717,11 +7901,16 @@ Pupitre et affichage associés à une fonction réelle. 10 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor avec 2 exemplaire(s) physique(s) conservés sous rendu natif. 
+**Jeu :** Décor avec 2 exemplaire(s) physique(s) conservés sous rendu natif.  Le décalage visuel de 2 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Contrôle colonial ; Laboratoire de la Compagnie ; Salle des archives ; Bureau des prospecteurs ; Hangar scientifique ; Navette de la Compagnie ; Relais de communications
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-40,"right":50,"top":-78,"bottom":0,"width":90,"height":78,"centerX":5,"mountHeight":0},"physicalFootprints":[{"id":"ops-cover1","room":"ops","footprint":{"w":210,"d":0.16}},{"id":"ops-cover2","room":"ops","footprint":{"w":170,"d":0.14}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- ops-set-2 · ops · x 56 · y 0
+- shuttle-set-2 · shuttle · x 72 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -5858,7 +8047,7 @@ Signalétique liée à une porte précise. 1 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Plaque de logement bordée de métal. Détails et couleurs interprétés dans le gabarit décoratif du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -5866,17 +8055,16 @@ Signalétique liée à une porte précise. 1 placement(s) de base.
 
 **Localisation :** Coursive résidentielle
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-36,"right":36,"top":-148,"bottom":-99,"width":72,"height":49,"centerX":0,"mountHeight":99},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-door-plaque](../assets/prop-door-plaque.png) — 1519 × 1035, pose static, ancre 759.5/852
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -5899,7 +8087,7 @@ Détail de vie coloniale attaché à un support. 6 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Maison et soleil dessinés sur une feuille fixée au mur. Détails et couleurs interprétés dans le gabarit décoratif du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -5907,17 +8095,16 @@ Détail de vie coloniale attaché à un support. 6 placement(s) de base.
 
 **Localisation :** Coursive résidentielle ; Logement des Jorden ; Centre de loisirs ; Conduits de l’habitat ; Cache des conduits ; Renfoncement des câbles
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-33,"right":34,"top":-117,"bottom":-60,"width":67,"height":57,"centerX":0.5,"mountHeight":60},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-drawing](../assets/prop-drawing.png) — 1354 × 1161, pose static, ancre 675.5/1104
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -5945,25 +8132,29 @@ Raccord aligné sur les volumes de ventilation. 4 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Raccord de ventilation à onze montants vert sombre. Les fermoirs latéraux et les rivets sont interprétés. Matières interprétées à partir des références Canvas du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 2 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Conduits de l’habitat ; Conduits de l’infirmerie ; Conduits des prospecteurs ; Renfoncement des câbles
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-66,"right":66,"top":-175,"bottom":-123,"width":132,"height":52,"centerX":0,"mountHeight":123},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+- vent_med-detail-0 · vent_med · x 0 · y -48
+- vent_survey-detail-0 · vent_survey · x 8 · y -96
+
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
+
+**PNG runtime :** [prop-duct-junction](../assets/prop-duct-junction.png) — 1999 × 787, pose static, ancre 999.5/704
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -6041,9 +8232,37 @@ Zone organique large ; un œuf seul ne la remplace pas. 1 placement(s) de base.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Repères de la colonie et du récit orbital
+
+**Emplacement sur la planche** · en haut à gauche.
+
+![Repères de la colonie et du récit orbital](production/sheet-signes-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-signes-study-v1` ; 1254 × 1254 ; 2978363 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Lit d’œufs en haut à gauche.
+- Siège du pilote de l’épave en haut à droite.
+- Présence médicale signalée en bas à gauche.
+- Bras de capture du récupérateur en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -6084,9 +8303,37 @@ Organe d’air fixé à une ouverture technique. 4 placement(s) de base.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Machines et manutention
+
+**Emplacement sur la planche** · en haut à droite.
+
+![Machines et manutention](production/sheet-machines-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-machines-study-v1` ; 1254 × 1254 ; 2919518 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Chariot de manutention en haut à gauche.
+- Ventilateur en haut à droite.
+- Baie informatique en bas à gauche.
+- Roue de réserve en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -6120,11 +8367,15 @@ Coffret mural de secours, légende conservée. 9 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Coursive centrale ; Coursive résidentielle ; Réfectoire ; Centre de loisirs ; Magasin de fret ; Galerie technique ; Buanderie ; Atelier de manutention ; Dérivation des eaux grises
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-31,"right":31,"top":-128,"bottom":-26,"width":62,"height":102,"centerX":0,"mountHeight":26},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- wash-detail-4 · wash · x -24 · y -104
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -6176,9 +8427,37 @@ Identifiant : `rop:props:prop-floodlight`
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Lumières de la colonie
+
+**Emplacement sur la planche** · en bas à gauche.
+
+![Lumières de la colonie](production/sheet-lampes-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-lampes-study-v1` ; 1254 × 1254 ; 2499728 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Lampe de chevet en haut à gauche.
+- Éclairage de plafond en haut à droite.
+- Projecteur en bas à gauche.
+- Luminaire de service en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -6344,7 +8623,7 @@ Instrument relié à un circuit de pression. 6 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Cadran à douze graduations et deux aiguilles aux orientations du dessin natif. Le contour du nouveau cadran est très légèrement ovale. Matières interprétées à partir des références Canvas du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -6352,17 +8631,16 @@ Instrument relié à un circuit de pression. 6 placement(s) de base.
 
 **Localisation :** Distribution électrique ; Station de pompage ; Galerie technique ; Processeur six ; Monte-charge du processeur ; Dérivation des eaux grises
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-25,"right":25,"top":-159,"bottom":-109,"width":50,"height":50,"centerX":0,"mountHeight":109},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-gauge](../assets/prop-gauge.png) — 1254 × 1254, pose static, ancre 622/1100
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -6434,11 +8712,15 @@ Rangement au vitrage réellement transparent. 2 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Laboratoire de la Compagnie ; Atelier biomédical
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-57,"right":57,"top":-154,"bottom":3,"width":114,"height":157,"centerX":0,"mountHeight":-3},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- science-detail-0 · science · x -92 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -6559,7 +8841,7 @@ Façade à distinguer d’un portail interactif. 3 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Porte de logement fermée au seuil renforcé. Détails et couleurs interprétés dans le gabarit décoratif du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -6567,17 +8849,16 @@ Façade à distinguer d’un portail interactif. 3 placement(s) de base.
 
 **Localisation :** Coursive résidentielle
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-45,"right":45,"top":-158,"bottom":0,"width":90,"height":158,"centerX":0,"mountHeight":0},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-hab-door](../assets/prop-hab-door.png) — 959 × 1639, pose static, ancre 479.5/1562
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -6647,11 +8928,16 @@ Vêtement accroché à hauteur cohérente. 5 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 2 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Poste de la garnison ; Logement des Jorden ; Navette de la Compagnie ; Buanderie ; Office de la cuisine
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-36,"right":36,"top":-145,"bottom":-33,"width":72,"height":112,"centerX":0,"mountHeight":33},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- shuttle-detail-0 · shuttle · x -80 · y 0
+- wash-detail-0 · wash · x -88 · y -128
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -6731,11 +9017,16 @@ Flexible sur support de service. 5 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 2 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Sas des arrivants ; Garage des prospecteurs ; Hangar scientifique ; Buanderie ; Dérivation des eaux grises
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-37,"right":37,"top":-107,"bottom":-4,"width":74,"height":103,"centerX":0,"mountHeight":4},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- garage-detail-2 · garage · x 48 · y 0
+- wash-detail-1 · wash · x -40 · y -32
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -6771,7 +9062,7 @@ Extraction au-dessus de la cuisson. 2 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Hotte à onze lamelles, filtre métallique et deux attaches couleur laiton. La largeur reste celle du modèle, la hauteur visible est réduite. Matières interprétées à partir des références Canvas du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -6779,17 +9070,16 @@ Extraction au-dessus de la cuisson. 2 placement(s) de base.
 
 **Localisation :** Réfectoire ; Office de la cuisine
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-66,"right":66,"top":-175,"bottom":-123,"width":132,"height":52,"centerX":0,"mountHeight":123},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-kitchen-hood](../assets/prop-kitchen-hood.png) — 1999 × 787, pose static, ancre 999.5/691
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -6817,11 +9107,15 @@ Plan de travail scientifique ; certaines instances sont physiques. 3 placement(s
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor avec 2 exemplaire(s) physique(s) conservés sous rendu natif. 
+**Jeu :** Décor avec 2 exemplaire(s) physique(s) conservés sous rendu natif.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Laboratoire de la Compagnie ; Atelier biomédical
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-77,"right":77,"top":-114,"bottom":-3,"width":154,"height":111,"centerX":0,"mountHeight":3},"physicalFootprints":[{"id":"science-cover1","room":"science","footprint":{"w":210,"d":0.15}},{"id":"biomed-cover2","room":"biomed","footprint":{"w":190,"d":0.14}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- science-detail-1 · science · x -36 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -6869,9 +9163,37 @@ Identifiant : `rop:props:prop-lamp`
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Lumières de la colonie
+
+**Emplacement sur la planche** · en bas à droite.
+
+![Lumières de la colonie](production/sheet-lampes-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-lampes-study-v1` ; 1254 × 1254 ; 2499728 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Lampe de chevet en haut à gauche.
+- Éclairage de plafond en haut à droite.
+- Projecteur en bas à gauche.
+- Luminaire de service en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -6984,7 +9306,7 @@ Orientation ; contenu du plan à documenter séparément. 2 placement(s) de base
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Carte murale encadrée à courbes de niveau. Détails et couleurs interprétés dans le gabarit décoratif du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -6992,17 +9314,16 @@ Orientation ; contenu du plan à documenter séparément. 2 placement(s) de base
 
 **Localisation :** Contrôle colonial ; Bureau des prospecteurs
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-90,"right":90,"top":-160,"bottom":-56,"width":180,"height":104,"centerX":0,"mountHeight":56},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-map](../assets/prop-map.png) — 1635 × 962, pose static, ancre 816.5/864
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -7030,11 +9351,15 @@ Repère mural au-dessus du poste ou passage. 4 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Infirmerie ; Chambre d’isolement ; Réserve médicale ; Atelier biomédical
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-25,"right":25,"top":-142,"bottom":-90,"width":50,"height":52,"centerX":0,"mountHeight":90},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- med-detail-2 · med · x -48 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -7073,11 +9398,15 @@ Fournitures sur rangement médical identifiable. 4 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Infirmerie ; Réserve médicale ; Atelier biomédical
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-62,"right":62,"top":-170,"bottom":1,"width":124,"height":171,"centerX":0,"mountHeight":-1},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- biomed-set-5 · biomed · x -144 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -7194,7 +9523,7 @@ Objet d’usage quotidien des postes civils. 6 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Tasse du décor avec ouverture elliptique et anse carrée à droite. Cet objet ne remplace jamais la tasse portée par un résident. Matières interprétées à partir des références Canvas du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -7202,17 +9531,16 @@ Objet d’usage quotidien des postes civils. 6 placement(s) de base.
 
 **Localisation :** Logement des Jorden ; Réfectoire ; Centre de loisirs ; Cache des conduits ; Office de la cuisine ; Renfoncement des câbles
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-9,"right":17,"top":-23,"bottom":0,"width":26,"height":23,"centerX":4,"mountHeight":0},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-mug](../assets/prop-mug.png) — 1254 × 1254, pose static, ancre 631.5/1021
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -7252,9 +9580,37 @@ Repère de scène qui ne remplace pas un humain individualisé. 1 placement(s) d
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Repères de la colonie et du récit orbital
+
+**Emplacement sur la planche** · en bas à gauche.
+
+![Repères de la colonie et du récit orbital](production/sheet-signes-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-signes-study-v1` ; 1254 × 1254 ; 2978363 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Lit d’œufs en haut à gauche.
+- Siège du pilote de l’épave en haut à droite.
+- Présence médicale signalée en bas à gauche.
+- Bras de capture du récupérateur en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -7326,11 +9682,16 @@ Informations murales de la colonie. 7 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 2 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Coursive centrale ; Contrôle colonial ; Poste de la garnison ; Coursive résidentielle ; Centre de loisirs ; Bureau des prospecteurs ; Office de la cuisine
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-36,"right":36,"top":-148,"bottom":-99,"width":72,"height":49,"centerX":0,"mountHeight":99},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- ops-detail-1 · ops · x 0 · y -64
+- briefing-detail-2 · briefing · x 0 · y -64
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -7372,11 +9733,15 @@ Réservoir, régulateur et support stable. 7 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Sas des arrivants ; Infirmerie ; Chambre d’isolement ; Laboratoire de la Compagnie ; Navette de la Compagnie ; Réserve médicale ; Atelier biomédical
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-18,"right":18,"top":-99,"bottom":1,"width":36,"height":100,"centerX":0,"mountHeight":-1},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- science-detail-2 · science · x 48 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -7414,7 +9779,7 @@ Support de fret avec emprise lisible. 5 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Chargement sanglé sur une palette de bois. Détails et couleurs interprétés dans le gabarit décoratif du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -7422,17 +9787,16 @@ Support de fret avec emprise lisible. 5 placement(s) de base.
 
 **Localisation :** Magasin de fret ; Hangar scientifique
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[{"id":"stores-cover1","room":"stores","footprint":{"w":280,"d":0.14}},{"id":"stores-cover3","room":"stores","footprint":{"w":120,"d":0.04}},{"id":"hangar-cover2","room":"hangar","footprint":{"w":260,"d":0.14}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-48,"right":58,"top":-73,"bottom":0,"width":106,"height":73,"centerX":5,"mountHeight":0},"physicalFootprints":[{"id":"stores-cover1","room":"stores","footprint":{"w":280,"d":0.14}},{"id":"stores-cover3","room":"stores","footprint":{"w":120,"d":0.04}},{"id":"hangar-cover2","room":"hangar","footprint":{"w":260,"d":0.14}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-pallet](../assets/prop-pallet.png) — 1510 × 1041, pose static, ancre 755/956
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Habillage des exemplaires physiques à concevoir sans réduire emprise ou interactions.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
@@ -7460,25 +9824,28 @@ Interface fixée à la cloison ou à l’appareil. 4 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Poste à écran cathodique et pupitre intégré. Détails et couleurs interprétés dans le gabarit décoratif du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Sas des arrivants ; Distribution électrique ; Monte-charge du processeur
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-40,"right":50,"top":-78,"bottom":0,"width":90,"height":78,"centerX":5,"mountHeight":0},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+- power-set-3 · power · x -72 · y 0
+
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
+
+**PNG runtime :** [prop-panel](../assets/prop-panel.png) — 1345 × 1169, pose static, ancre 672.5/1093
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -7504,7 +9871,7 @@ Détail domestique ; ne pas inventer une identité canonique. 3 placement(s) de 
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Portrait de famille aux teintes sépia dans un cadre clair. Détails et couleurs interprétés dans le gabarit décoratif du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -7512,17 +9879,16 @@ Détail domestique ; ne pas inventer une identité canonique. 3 placement(s) de 
 
 **Localisation :** Logement des Jorden ; Cache des conduits ; Renfoncement des câbles
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-36,"right":36,"top":-148,"bottom":-99,"width":72,"height":49,"centerX":0,"mountHeight":99},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-photo](../assets/prop-photo.png) — 1510 × 1042, pose static, ancre 756.5/958
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -7559,9 +9925,37 @@ Structure biomécanique monumentale liée à sa chambre. 1 placement(s) de base.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Repères de la colonie et du récit orbital
+
+**Emplacement sur la planche** · en haut à droite.
+
+![Repères de la colonie et du récit orbital](production/sheet-signes-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-signes-study-v1` ; 1254 × 1254 ; 2978363 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Lit d’œufs en haut à gauche.
+- Siège du pilote de l’épave en haut à droite.
+- Présence médicale signalée en bas à gauche.
+- Bras de capture du récupérateur en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -7590,25 +9984,28 @@ Réseau technique continu avec fixations. 9 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Conduite coudée à quatre brides, même enveloppe et ancrage natifs ; seules huit occurrences décoratives sont illustrées, la conduite physique reste native. Aucune fidélité filmique ou romanesque 1:1 certifiée.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor avec 1 exemplaire(s) physique(s) conservés sous rendu natif. 
+**Jeu :** Décor avec 1 exemplaire(s) physique(s) conservés sous rendu natif.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Station de pompage ; Galerie technique ; Processeur six ; Accès au processeur un ; Conduits de l’infirmerie ; Dérivation des eaux grises
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[{"id":"processor6-cover2","room":"processor6","footprint":{"w":210,"d":0.14}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-120,"right":98,"top":-117,"bottom":0,"width":218,"height":117,"centerX":-11,"mountHeight":0},"physicalFootprints":[{"id":"processor6-cover2","room":"processor6","footprint":{"w":210,"d":0.14}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+- drain-set-1 · drain · x -160 · y 0
+
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
+
+**PNG runtime :** [prop-pipe](../assets/prop-pipe.png) — 1254 × 1254, pose static, ancre 609/1068
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Habillage des exemplaires physiques à concevoir sans réduire emprise ou interactions.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
@@ -7640,25 +10037,30 @@ Changement de direction raccordé aux tronçons. 9 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Coude de tuyauterie tourné vers le bas à droite. Les deux colliers du modèle sont présents, avec une bordure rivetée ajoutée. Matières interprétées à partir des références Canvas du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 3 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Coursive centrale ; Coursive résidentielle ; Distribution électrique ; Station de pompage ; Galerie technique ; Processeur six ; Soubassements envahis ; Galerie du refroidissement ; Dérivation des eaux grises
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-60,"right":52,"top":-145,"bottom":-24,"width":112,"height":121,"centerX":-4,"mountHeight":24},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+- concourse-detail-4 · concourse · x 48 · y 0
+- hab-detail-2 · hab · x -112 · y 0
+- processor6-detail-1 · processor6 · x -80 · y 0
+
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
+
+**PNG runtime :** [prop-pipe-elbow](../assets/prop-pipe-elbow.png) — 1206 × 1304, pose static, ancre 575/1091
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -7729,7 +10131,7 @@ Culture intérieure, drainage et support. 8 placement(s) de base.
 
 **Provenance :** repere_source_forme_et_implantation_adaptees. Références : [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
 
-**Apparence :** Bac de culture intérieur avec drainage et support cohérents.
+**Apparence :** Bac de culture intérieur avec drainage et support cohérents. Bac de culture sur pieds avec végétation. Détails et couleurs interprétés dans le gabarit décoratif du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -7737,17 +10139,16 @@ Culture intérieure, drainage et support. 8 placement(s) de base.
 
 **Localisation :** Serre vitrée
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[{"id":"greenhouse-v09-0","room":"greenhouse","footprint":{"w":250,"d":0.11}},{"id":"greenhouse-v09-1","room":"greenhouse","footprint":{"w":250,"d":0.11}},{"id":"greenhouse-v09-2","room":"greenhouse","footprint":{"w":250,"d":0.11}},{"id":"greenhouse-v09-3","room":"greenhouse","footprint":{"w":250,"d":0.11}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-110,"right":115,"top":-84.30515485383202,"bottom":19,"width":225,"height":103.30515485383202,"centerX":2.5,"mountHeight":-19},"physicalFootprints":[{"id":"greenhouse-v09-0","room":"greenhouse","footprint":{"w":250,"d":0.11}},{"id":"greenhouse-v09-1","room":"greenhouse","footprint":{"w":250,"d":0.11}},{"id":"greenhouse-v09-2","room":"greenhouse","footprint":{"w":250,"d":0.11}},{"id":"greenhouse-v09-3","room":"greenhouse","footprint":{"w":250,"d":0.11}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-planter](../assets/prop-planter.png) — 1860 × 846, pose static, ancre 929.5/736
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Habillage des exemplaires physiques à concevoir sans réduire emprise ou interactions.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
@@ -7782,11 +10183,15 @@ Séparation mobile autour des soins. 4 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Infirmerie ; Chambre d’isolement ; Réserve médicale ; Atelier biomédical
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-57,"right":57,"top":-154,"bottom":3,"width":114,"height":157,"centerX":0,"mountHeight":-3},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- isolation-detail-0 · isolation · x 144 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -7825,11 +10230,15 @@ Machine reliée au réseau, parfois physique. 7 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor avec 2 exemplaire(s) physique(s) conservés sous rendu natif. 
+**Jeu :** Décor avec 2 exemplaire(s) physique(s) conservés sous rendu natif.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Distribution électrique ; Station de pompage ; Processeur six ; Atelier de manutention ; Dérivation des eaux grises
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-70,"right":79,"top":-83,"bottom":0,"width":149,"height":83,"centerX":4.5,"mountHeight":0},"physicalFootprints":[{"id":"pump-cover2","room":"pump","footprint":{"w":175,"d":0.14}},{"id":"drain-cover2","room":"drain","footprint":{"w":240,"d":0.13}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- pump-detail-2 · pump · x 40 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -7954,7 +10363,7 @@ Structure extérieure raccordée au site. 4 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Mât de communication sur des pieds évasés. Détails et couleurs interprétés dans le gabarit décoratif du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -7962,17 +10371,16 @@ Structure extérieure raccordée au site. 4 placement(s) de base.
 
 **Localisation :** Contrôle colonial ; Bureau des prospecteurs ; Terrasse des antennes
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-64,"right":64,"top":-266,"bottom":0,"width":128,"height":266,"centerX":0,"mountHeight":0},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-radio-mast](../assets/prop-radio-mast.png) — 865 × 1818, pose static, ancre 432.5/1781
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -7998,25 +10406,28 @@ Réserve visible distincte de l’objet d’inventaire. 2 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Ration individuelle emballée. Détails et couleurs interprétés dans le gabarit décoratif du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Cache des conduits ; Office de la cuisine
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-29,"right":39,"top":-40,"bottom":0,"width":68,"height":40,"centerX":5,"mountHeight":0},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+- pantry-set-4 · pantry · x -48 · y 0
+
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
+
+**PNG runtime :** [prop-ration](../assets/prop-ration.png) — 1635 × 962, pose static, ancre 817/847
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -8040,25 +10451,28 @@ Conteneur dédié, contenu à référencer. 1 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Coffret de transport fermé à coins sombres et poignée ocre. Le dessin reprend la palette industrielle du projet. La forme et les couleurs sont interprétées.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Poste de la garnison
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-53,"right":53,"top":-139,"bottom":-78,"width":106,"height":61,"centerX":0,"mountHeight":78},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+- briefing-detail-1 · briefing · x 150 · y 78
+
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
+
+**PNG runtime :** [prop-briefing-case](../assets/prop-briefing-case.png) — 1654 × 951, pose static, ancre 826/829
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -8081,25 +10495,28 @@ Support qui ne crée pas une dotation supplémentaire. 1 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Étagère vide à quatre tablettes et trois ouvertures transparentes. Le dessin reprend la palette industrielle du projet. La forme et les couleurs sont interprétées.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Poste de la garnison
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-58,"right":58,"top":-134,"bottom":-11,"width":116,"height":123,"centerX":0,"mountHeight":11},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+- briefing-set-1 · briefing · x -68 · y 0
+
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
+
+**PNG runtime :** [prop-briefing-shelf](../assets/prop-briefing-shelf.png) — 1305 × 1205, pose static, ancre 652.5/1122
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -8122,25 +10539,28 @@ Affichage lié au contrôle local. 4 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Écran de contrôle à tracé lumineux. Détails et couleurs interprétés dans le gabarit décoratif du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Contrôle colonial ; Salle des archives ; Navette de la Compagnie
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-90,"right":90,"top":-160,"bottom":-56,"width":180,"height":104,"centerX":0,"mountHeight":56},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+- ops-set-4 · ops · x -24 · y -128
+
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
+
+**PNG runtime :** [prop-screen](../assets/prop-screen.png) — 1635 × 962, pose static, ancre 817.5/815
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -8213,7 +10633,7 @@ Siège associé à la salle ou au véhicule. 2 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Banquette capitonnée sur bâti de métal sombre. Détails et couleurs interprétés dans le gabarit décoratif du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -8221,17 +10641,16 @@ Siège associé à la salle ou au véhicule. 2 placement(s) de base.
 
 **Localisation :** Navette de la Compagnie
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-64,"right":61,"top":-69,"bottom":0,"width":125,"height":69,"centerX":-1.5,"mountHeight":0},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-seat](../assets/prop-seat.png) — 1681 × 936, pose static, ancre 840/862
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -8267,9 +10686,37 @@ Meuble technique ventilé et alimenté. 2 placement(s) de base.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Machines et manutention
+
+**Emplacement sur la planche** · en bas à gauche.
+
+![Machines et manutention](production/sheet-machines-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-machines-study-v1` ; 1254 × 1254 ; 2919518 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Chariot de manutention en haut à gauche.
+- Ventilateur en haut à droite.
+- Baie informatique en bas à gauche.
+- Roue de réserve en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -8340,7 +10787,7 @@ Arrivée et évacuation dans le sas. 1 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Cabine de douche du sas. Le panneau dépoli est plus clair que dans le modèle. Sa poignée et les gouttes sur la vitre sont ajoutées. Matières interprétées à partir des références Canvas du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -8348,17 +10795,16 @@ Arrivée et évacuation dans le sas. 1 placement(s) de base.
 
 **Localisation :** Sas des arrivants
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-52.5,"right":62.5,"top":-170,"bottom":0,"width":115,"height":170,"centerX":5,"mountHeight":0},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-shower](../assets/prop-shower.png) — 1031 × 1525, pose static, ancre 514.5/1408
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -8381,7 +10827,7 @@ Panneau cohérent avec la direction réelle du secteur. 1 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Panneau bleu-vert à bordure rivetée. Détails et couleurs interprétés dans le gabarit décoratif du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -8389,17 +10835,16 @@ Panneau cohérent avec la direction réelle du secteur. 1 placement(s) de base.
 
 **Localisation :** Coursive centrale
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-85,"right":85,"top":-170,"bottom":-130,"width":170,"height":40,"centerX":0,"mountHeight":130},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-sign](../assets/prop-sign.png) — 2172 × 724, pose static, ancre 1086/537
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -8426,11 +10871,15 @@ Cuve, robinet et raccords. 7 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Réfectoire ; Infirmerie ; Chambre d’isolement ; Laboratoire de la Compagnie ; Buanderie ; Office de la cuisine ; Atelier biomédical
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-50,"right":60,"top":-107,"bottom":0,"width":110,"height":107,"centerX":5,"mountHeight":0},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- science-set-3 · science · x 56 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -8553,7 +11002,7 @@ Repère de prospection implanté au sol. 4 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Jalon de prospection orange sur un unique pied. Détails et couleurs interprétés dans le gabarit décoratif du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -8561,17 +11010,16 @@ Repère de prospection implanté au sol. 4 placement(s) de base.
 
 **Localisation :** Aire d’atterrissage ; Piste du plateau ; Plateau des relevés ; Accès au processeur un
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-64,"right":64,"top":-124,"bottom":4,"width":128,"height":128,"centerX":0,"mountHeight":-4},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-survey-stake](../assets/prop-survey-stake.png) — 1254 × 1254, pose static, ancre 627/1204
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -8744,11 +11192,16 @@ Rangement mural d’outils. 5 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 2 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Garage des prospecteurs ; Magasin de fret ; Hangar scientifique ; Atelier biomédical ; Atelier de manutention
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-53,"right":53,"top":-139,"bottom":-78,"width":106,"height":61,"centerX":0,"mountHeight":78},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- garage-detail-3 · garage · x 96 · y 0
+- stores-detail-1 · stores · x 40 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -8784,7 +11237,7 @@ Outils sur support ou suspendus. 5 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Caisse à outils à fermoirs clairs et poignée. Détails et couleurs interprétés dans le gabarit décoratif du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -8792,17 +11245,16 @@ Outils sur support ou suspendus. 5 placement(s) de base.
 
 **Localisation :** Garage des prospecteurs ; Bureau des prospecteurs ; Atelier de manutention
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[{"id":"garage-cover1","room":"garage","footprint":{"w":230,"d":0.17}},{"id":"workshop-cover2","room":"workshop","footprint":{"w":210,"d":0.14}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-29,"right":39,"top":-40,"bottom":0,"width":68,"height":40,"centerX":5,"mountHeight":0},"physicalFootprints":[{"id":"garage-cover1","room":"garage","footprint":{"w":230,"d":0.17}},{"id":"workshop-cover2","room":"workshop","footprint":{"w":210,"d":0.14}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-tools](../assets/prop-tools.png) — 1635 × 962, pose static, ancre 817/851
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Habillage des exemplaires physiques à concevoir sans réduire emprise ou interactions.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
@@ -8830,7 +11282,7 @@ Volume du périmètre raccordé à l’horizon. 2 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Tour de traitement bordée de passerelles. Détails et couleurs interprétés dans le gabarit décoratif du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -8838,17 +11290,16 @@ Volume du périmètre raccordé à l’horizon. 2 placement(s) de base.
 
 **Localisation :** Accès au processeur un
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-55,"right":55,"top":-182,"bottom":2,"width":110,"height":184,"centerX":0,"mountHeight":-2},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-tower](../assets/prop-tower.png) — 962 × 1635, pose static, ancre 443/1579
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -8872,7 +11323,7 @@ Objet personnel de l’habitat familial. 3 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Ourson en tissu vêtu de bleu. Détails et couleurs interprétés dans le gabarit décoratif du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -8880,17 +11331,16 @@ Objet personnel de l’habitat familial. 3 placement(s) de base.
 
 **Localisation :** Logement des Jorden ; Cache des conduits ; Renfoncement des câbles
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-20,"right":20,"top":-49,"bottom":7,"width":40,"height":56,"centerX":0,"mountHeight":-7},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-toy](../assets/prop-toy.png) — 1060 × 1484, pose static, ancre 527.5/1437
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -8915,25 +11365,28 @@ Indice au sol associé au passage et à la phase. 5 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Repère orange portant un pictogramme de montagne. Détails et couleurs interprétés dans le gabarit décoratif du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Conduits de l’habitat ; Conduits de l’infirmerie ; Conduits des prospecteurs ; Cache des conduits ; Renfoncement des câbles
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-36,"right":36,"top":-148,"bottom":-99,"width":72,"height":49,"centerX":0,"mountHeight":99},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+- vent_med-detail-4 · vent_med · x 112 · y 0
+
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
+
+**PNG runtime :** [prop-trace-mark](../assets/prop-trace-mark.png) — 1520 × 1035, pose static, ancre 759.5/881
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -8960,7 +11413,7 @@ Appareil associé au circuit et à ses sécurités. 3 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Transformateur à ailettes et isolateurs de céramique. Détails et couleurs interprétés dans le gabarit décoratif du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -8968,17 +11421,16 @@ Appareil associé au circuit et à ses sécurités. 3 placement(s) de base.
 
 **Localisation :** Distribution électrique
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[{"id":"power-cover1","room":"power","footprint":{"w":240,"d":0.16}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-55,"right":75,"top":-182,"bottom":2,"width":130,"height":184,"centerX":10,"mountHeight":-2},"physicalFootprints":[{"id":"power-cover1","room":"power","footprint":{"w":240,"d":0.16}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-transformer](../assets/prop-transformer.png) — 1052 × 1494, pose static, ancre 527.5/1464
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Habillage des exemplaires physiques à concevoir sans réduire emprise ou interactions.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
@@ -9004,7 +11456,7 @@ Support de nourriture ou d’instruments selon la salle. 1 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Plateau métallique bas vu de profil. Détails et couleurs interprétés dans le gabarit décoratif du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -9012,17 +11464,16 @@ Support de nourriture ou d’instruments selon la salle. 1 placement(s) de base.
 
 **Localisation :** Réfectoire
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-35,"right":38,"top":-16,"bottom":-5,"width":73,"height":11,"centerX":1.5,"mountHeight":5},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-tray](../assets/prop-tray.png) — 2172 × 724, pose static, ancre 1086/451
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -9135,11 +11586,15 @@ Mobilier de service ; certaines instances restent physiques. 3 placement(s) de b
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor avec 1 exemplaire(s) physique(s) conservés sous rendu natif. 
+**Jeu :** Décor avec 1 exemplaire(s) physique(s) conservés sous rendu natif.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Coursive centrale ; Réfectoire
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-41,"right":51,"top":-176,"bottom":0,"width":92,"height":176,"centerX":5,"mountHeight":0},"physicalFootprints":[{"id":"concourse-cover2","room":"concourse","footprint":{"w":220,"d":0.14}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- concourse-set-3 · concourse · x -24 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -9174,25 +11629,29 @@ Grille fixée à une bouche ou un conduit. 13 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Grille murale à onze évidements verticaux. Le corps illustré est un peu moins haut que le dessin natif à largeur égale. Matières interprétées à partir des références Canvas du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 2 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Sas des arrivants ; Logement des Jorden ; Laboratoire de la Compagnie ; Salle des archives ; Galerie technique ; Conduits de l’habitat ; Conduits de l’infirmerie ; Conduits des prospecteurs ; Cache des conduits ; Navette de la Compagnie ; Buanderie ; Relais de communications ; Renfoncement des câbles
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-66,"right":66,"top":-175,"bottom":-123,"width":132,"height":52,"centerX":0,"mountHeight":123},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+- service-detail-2 · service · x 0 · y -96
+- vent_survey-detail-1 · vent_survey · x -104 · y -96
+
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
+
+**PNG runtime :** [prop-vent-cover](../assets/prop-vent-cover.png) — 1999 × 786, pose static, ancre 999.5/666
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -9231,11 +11690,17 @@ Repère horaire accroché au mur. 12 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 3 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Coursive centrale ; Contrôle colonial ; Poste de la garnison ; Centre de loisirs ; Infirmerie ; Chambre d’isolement ; Salle des archives ; Bureau des prospecteurs ; Buanderie ; Relais de communications ; Réserve médicale ; Office de la cuisine
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-25,"right":25,"top":-159,"bottom":-109,"width":50,"height":50,"centerX":0,"mountHeight":109},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- briefing-detail-3 · briefing · x -40 · y 0
+- relay-detail-4 · relay · x 72 · y 0
+- clinic_store-detail-3 · clinic_store · x 32 · y 0
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -9373,7 +11838,7 @@ Support lié aux règles d’équipement. 4 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Casier de rangement à portes fermées. Le dessin reprend la palette industrielle du projet. La forme et les couleurs sont interprétées.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -9381,17 +11846,16 @@ Support lié aux règles d’équipement. 4 placement(s) de base.
 
 **Localisation :** Armurerie de la garnison
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-65,"right":65,"top":-139,"bottom":0,"width":130,"height":139,"centerX":0,"mountHeight":0},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-storage-cabinet](../assets/prop-storage-cabinet.png) — 1219 × 1290, pose static, ancre 609.5/1255
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -9429,9 +11893,37 @@ Pièce stockée au garage. 4 placement(s) de base.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Machines et manutention
+
+**Emplacement sur la planche** · en bas à droite.
+
+![Machines et manutention](production/sheet-machines-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-machines-study-v1` ; 1254 × 1254 ; 2919518 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Chariot de manutention en haut à gauche.
+- Ventilateur en haut à droite.
+- Baie informatique en bas à gauche.
+- Roue de réserve en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -9466,11 +11958,15 @@ Châssis blanc, témoins verts et bleus. 1 placement(s) de base.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
-**Jeu :** Décor sans collision pour ses instances de base. 
+**Jeu :** Décor sans collision pour ses instances de base.  Le décalage visuel de 1 exemplaire(s) dégage les objets voisins. Les coordonnées de jeu restent inchangées.
 
 **Localisation :** Infirmerie
 
 **Dimensions et ancrage :** {"nativeEnvelope":{"left":-26,"right":27,"top":-103,"bottom":0,"width":53,"height":103,"centerX":0.5,"mountHeight":0},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+
+**Montage des décors** · décalages du dessin en unités du modèle, axe vertical positif vers le bas.
+
+- med-v09-15 · med · x 0 · y -80
 
 **État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
@@ -9502,7 +11998,7 @@ Vitrage intégré à un mur. 3 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Fenêtre à trois vitres bleu sombre avec reflet oblique. Les montants et les renforts aux angles sont plus visibles que dans le tracé du jeu. Matières interprétées à partir des références Canvas du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -9510,17 +12006,16 @@ Vitrage intégré à un mur. 3 placement(s) de base.
 
 **Localisation :** Coursive centrale ; Coursive résidentielle
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-105,"right":105,"top":-175,"bottom":-53,"width":210,"height":122,"centerX":0,"mountHeight":53},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-window](../assets/prop-window.png) — 1646 × 956, pose static, ancre 824/825
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -9557,9 +12052,37 @@ Variante de phase de l’installation existante. 0 placement(s) de base et 32 de
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Indices de passage
+
+**Emplacement sur la planche** · en haut à gauche.
+
+![Indices de passage](production/sheet-indices-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-indices-study-v1` ; 1254 × 1254 ; 2749434 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Éclairage défaillant en haut à gauche.
+- Flèche d’urgence en haut à droite.
+- Papiers dispersés en bas à gauche.
+- Trace de brûlure en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -9593,9 +12116,37 @@ Doit indiquer un trajet accessible. 0 placement(s) de base et 27 de phase.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Indices de passage
+
+**Emplacement sur la planche** · en haut à droite.
+
+![Indices de passage](production/sheet-indices-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-indices-study-v1` ; 1254 × 1254 ; 2749434 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Éclairage défaillant en haut à gauche.
+- Flèche d’urgence en haut à droite.
+- Papiers dispersés en bas à gauche.
+- Trace de brûlure en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -9629,9 +12180,37 @@ Désordre sans collision ajoutée. 0 placement(s) de base et 32 de phase.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Indices de passage
+
+**Emplacement sur la planche** · en bas à gauche.
+
+![Indices de passage](production/sheet-indices-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-indices-study-v1` ; 1254 × 1254 ; 2749434 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Éclairage défaillant en haut à gauche.
+- Flèche d’urgence en haut à droite.
+- Papiers dispersés en bas à gauche.
+- Trace de brûlure en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -9665,9 +12244,37 @@ Détail de surface sans trou traversable implicite. 0 placement(s) de base et 27
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Indices de passage
+
+**Emplacement sur la planche** · en bas à droite.
+
+![Indices de passage](production/sheet-indices-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-indices-study-v1` ; 1254 × 1254 ; 2749434 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Éclairage défaillant en haut à gauche.
+- Flèche d’urgence en haut à droite.
+- Papiers dispersés en bas à gauche.
+- Trace de brûlure en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -9701,9 +12308,37 @@ Réseau de bras maintenant la navette dans la baie ; distinct du pistolet-grappi
 
 **État :** génération = no_png ; intégration = absent ; automatique = source_reference_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Repères de la colonie et du récit orbital
+
+**Emplacement sur la planche** · en bas à droite.
+
+![Repères de la colonie et du récit orbital](production/sheet-signes-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-signes-study-v1` ; 1254 × 1254 ; 2978363 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Lit d’œufs en haut à gauche.
+- Siège du pilote de l’épave en haut à droite.
+- Présence médicale signalée en bas à gauche.
+- Bras de capture du récupérateur en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -9733,7 +12368,7 @@ Tour de communication extérieure attestée par une miniature de production util
 
 **État :** génération = no_png ; intégration = absent ; automatique = source_reference_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
 **Production documentaire :** illustration_present.
 
@@ -9784,7 +12419,7 @@ Distinct du tracteur pilotable natif. 2 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : [R6](https://propstore.com/product/aliens-1986/hand-illustrated-ron-cobb-daihotai-tractor-concept-sketch/)
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Tracteur de service à cabine orange et châssis allongé. Détails et couleurs interprétés dans le gabarit décoratif du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -9792,17 +12427,16 @@ Distinct du tracteur pilotable natif. 2 placement(s) de base.
 
 **Localisation :** Aire d’atterrissage ; Atelier de manutention
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-180,"right":180,"top":-143,"bottom":15,"width":360,"height":158,"centerX":0,"mountHeight":-15},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-tractor](../assets/prop-tractor.png) — 1895 × 830, pose static, ancre 958/803
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Établir si cette instance correspond au Daihotai ou à un autre modèle ; ne pas assimiler au heavy-crawler du roman.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
@@ -9839,9 +12473,37 @@ Tracteur pilotable entre piste et plateau, distinct des véhicules statiques.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Transports de surface et de récupération
+
+**Emplacement sur la planche** · en haut à gauche.
+
+![Transports de surface et de récupération](production/sheet-transports-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-transports-study-v1` ; 1254 × 1254 ; 2725125 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Tracteur de prospection 01 en haut à gauche.
+- Heavy-crawler — récupération en haut à droite.
+- Véhicule de descente de Brackett en bas à gauche.
+- Vaisseau récupérateur en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -9874,7 +12536,7 @@ Concept de tracteur conçu pour Aliens.
 
 **État :** génération = no_png ; intégration = absent ; automatique = source_reference_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
 **Production documentaire :** illustration_present.
 
@@ -9934,9 +12596,37 @@ Véhicule de récupération évoqué au chapitre 7.
 
 **État :** génération = no_png ; intégration = absent ; automatique = source_reference_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Transports de surface et de récupération
+
+**Emplacement sur la planche** · en haut à droite.
+
+![Transports de surface et de récupération](production/sheet-transports-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-transports-study-v1` ; 1254 × 1254 ; 2725125 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Tracteur de prospection 01 en haut à gauche.
+- Heavy-crawler — récupération en haut à droite.
+- Véhicule de descente de Brackett en bas à gauche.
+- Vaisseau récupérateur en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -9955,7 +12645,7 @@ Piste historique du registre, sans présence authentifiée dans ce récit.
 
 **Provenance :** presence_dans_ce_recit_a_verifier. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Ne pas ajouter l’exosquelette sur la seule base d’autres scènes Aliens.
+**Apparence :** Ne pas ajouter l’exosquelette sur la seule base d’autres scènes Aliens. La vue de l’engin vide permet de comparer sa silhouette au matériel de manutention. Sa présence dans le roman reste à établir. Aucun véhicule jouable supplémentaire n’est introduit.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -9967,9 +12657,31 @@ Piste historique du registre, sans présence authentifiée dans ce récit.
 
 **État :** génération = no_png ; intégration = absent ; automatique = source_reference_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — P5000 — poste vide, orienté à droite · référence de projet V115
+
+![P5000 — poste vide, orienté à droite · référence de projet V115](production/reference-p5000-v115.png)
+
+**Rôle :** référence du projet Aliens 1986 V115. **Fichier :** `prod-reference-p5000-v115` ; 1312 × 1199 ; 1647148 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de l’éditeur situe la campagne dans la colonie. Elle ne confirme pas la présence de cet engin. (S1).
+
+**Interprétations :**
+
+- La vue de l’engin vide permet de comparer sa silhouette au matériel de manutention. Sa présence dans le roman reste à établir. Aucun véhicule jouable supplémentaire n’est introduit.
+
+**Chronologie :** Référence comparative du projet Aliens 1986. Son emploi dans la séquence du roman reste à vérifier.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Cette copie conserve les octets du visuel V115. La comparaison concerne le sujet représenté, sans attestation de scène ni nouvelle intégration en jeu.
 
 **À compléter :**
 
@@ -9990,7 +12702,7 @@ Modèle et nom exacts non établis. 1 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Navette de recherche posée sur son train, hublots sombres et carénage clair. Détails et couleurs interprétés dans le gabarit décoratif du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -9998,17 +12710,16 @@ Modèle et nom exacts non établis. 1 placement(s) de base.
 
 **Localisation :** Hangar scientifique
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-230,"right":230,"top":-178,"bottom":11,"width":460,"height":189,"centerX":0,"mountHeight":-11},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-shuttle](../assets/prop-shuttle.png) — 1954 × 805, pose static, ancre 975/725
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Nom et classe non confirmés ; ne pas nommer Onager ou Daihotai par défaut.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
@@ -10044,7 +12755,7 @@ Vaisseau en fer à cheval associé à son seuil. 1 placement(s) de base.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
 **Production documentaire :** illustration_present.
 
@@ -10114,9 +12825,37 @@ Appareil piloté par Tressa à l’arrivée.
 
 **État :** génération = no_png ; intégration = absent ; automatique = source_reference_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Transports de surface et de récupération
+
+**Emplacement sur la planche** · en bas à gauche.
+
+![Transports de surface et de récupération](production/sheet-transports-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-transports-study-v1` ; 1254 × 1254 ; 2725125 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Tracteur de prospection 01 en haut à gauche.
+- Heavy-crawler — récupération en haut à droite.
+- Véhicule de descente de Brackett en bas à gauche.
+- Vaisseau récupérateur en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -10148,9 +12887,37 @@ Cadre spatial de récupération, distinct de la colonie.
 
 **État :** génération = no_png ; intégration = absent ; automatique = source_reference_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Transports de surface et de récupération
+
+**Emplacement sur la planche** · en bas à droite.
+
+![Transports de surface et de récupération](production/sheet-transports-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-transports-study-v1` ; 1254 × 1254 ; 2725125 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Tracteur de prospection 01 en haut à gauche.
+- Heavy-crawler — récupération en haut à droite.
+- Véhicule de descente de Brackett en bas à gauche.
+- Vaisseau récupérateur en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -10182,9 +12949,31 @@ Navette et couchette de la scène de récupération.
 
 **État :** génération = no_png ; intégration = absent ; automatique = source_reference_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — La navette retrouvée sous quatre angles
+
+![La navette retrouvée sous quatre angles](production/sheet-canot-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-canot-study-v1` ; 1254 × 1254 ; 2632446 octets.
+
+**Sources :** [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
+
+- L’extrait situe la séquence dans le récit. La composition et les proportions sont libres. (R1).
+
+**Interprétations :**
+
+- Les points de vue explorent la forme du canot. Les divergences entre les vues restent à résoudre avant toute modélisation.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -10218,9 +13007,37 @@ Habillage de ruche selon phase et surface. 10 placement(s) de base.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Basalte, ornières et concrétions
+
+**Emplacement sur la planche** · en bas à gauche.
+
+![Basalte, ornières et concrétions](production/sheet-mineraux-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-mineraux-study-v1` ; 1254 × 1254 ; 3537290 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- GRAVIER MEUBLE en haut à gauche.
+- ORNIÈRES en haut à droite.
+- Résine organique en bas à gauche.
+- Nervure biomécanique en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -10269,9 +13086,37 @@ Structure de l’épave ou de la ruche. 38 placement(s) de base.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Basalte, ornières et concrétions
+
+**Emplacement sur la planche** · en bas à droite.
+
+![Basalte, ornières et concrétions](production/sheet-mineraux-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-mineraux-study-v1` ; 1254 × 1254 ; 3537290 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- GRAVIER MEUBLE en haut à gauche.
+- ORNIÈRES en haut à droite.
+- Résine organique en bas à gauche.
+- Nervure biomécanique en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -10336,7 +13181,7 @@ Relief extérieur parfois utilisé comme couverture. 12 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Bloc de basalte à strate claire. Détails et couleurs interprétés dans le gabarit décoratif du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -10344,17 +13189,16 @@ Relief extérieur parfois utilisé comme couverture. 12 placement(s) de base.
 
 **Localisation :** Aire d’atterrissage ; Piste du plateau ; Plateau des relevés ; Seuil de l’épave ; Accès au processeur un ; Cale aux œufs
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[{"id":"pad-cover2","room":"pad","footprint":{"w":190,"d":0.14}},{"id":"road-cover2","room":"road","footprint":{"w":190,"d":0.14}},{"id":"plateau-cover2","room":"plateau","footprint":{"w":190,"d":0.14}},{"id":"derelict-cover2","room":"derelict","footprint":{"w":190,"d":0.14}},{"id":"approach-cover2","room":"approach","footprint":{"w":190,"d":0.14}},{"id":"egg_vault-v09-8","room":"egg_vault","footprint":{"w":145,"d":0.11}},{"id":"egg_vault-v09-9","room":"egg_vault","footprint":{"w":145,"d":0.11}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-86,"right":89,"top":-73,"bottom":3,"width":175,"height":76,"centerX":1.5,"mountHeight":-3},"physicalFootprints":[{"id":"pad-cover2","room":"pad","footprint":{"w":190,"d":0.14}},{"id":"road-cover2","room":"road","footprint":{"w":190,"d":0.14}},{"id":"plateau-cover2","room":"plateau","footprint":{"w":190,"d":0.14}},{"id":"derelict-cover2","room":"derelict","footprint":{"w":190,"d":0.14}},{"id":"approach-cover2","room":"approach","footprint":{"w":190,"d":0.14}},{"id":"egg_vault-v09-8","room":"egg_vault","footprint":{"w":145,"d":0.11}},{"id":"egg_vault-v09-9","room":"egg_vault","footprint":{"w":145,"d":0.11}}],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-rock](../assets/prop-rock.png) — 1900 × 828, pose static, ancre 951.5/722
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Habillage des exemplaires physiques à concevoir sans réduire emprise ou interactions.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
@@ -10389,7 +13233,7 @@ Détail du sol dans la palette de la zone. 5 placement(s) de base.
 
 **Provenance :** forme_et_implantation_originales_du_projet. Références : Données du projet ; référence externe précise non établie.
 
-**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés.
+**Apparence :** Silhouette et palette de la famille locale ; détails non sourcés explicitement adaptés. Éclat de roche sombre à face de fracture claire. Détails et couleurs interprétés dans le gabarit décoratif du projet.
 
 **Chronologie :** Campagne coloniale 2179 ; dialogues et parcours adaptés.
 
@@ -10397,17 +13241,16 @@ Détail du sol dans la palette de la zone. 5 placement(s) de base.
 
 **Localisation :** Aire d’atterrissage ; Piste du plateau ; Plateau des relevés ; Seuil de l’épave ; Accès au processeur un
 
-**Dimensions et ancrage :** {"nativeEnvelope":null,"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
+**Dimensions et ancrage :** {"nativeEnvelope":{"left":-25,"right":35,"top":-32,"bottom":0,"width":60,"height":32,"centerX":5,"mountHeight":0},"physicalFootprints":[],"units":"coordonnees_logiques ; z = profondeur_normalisee"}
 
-**État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
+**État :** génération = png_present ; intégration = png_decoratif_selectif ; automatique = file_sha256_and_png_dimensions_verified ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** [prop-rock-fragment](../assets/prop-rock-fragment.png) — 1729 × 910, pose static, ancre 866.5/811
 
 **Production documentaire :** no_production_image.
 
 **À compléter :**
 
-- PNG runtime individuel absent.
 - Comparer échelle et montage en contexte ; référence filmique exacte non certifiée.
 
 **Contrôles attendus :**
@@ -10446,9 +13289,37 @@ Stockage, cloisons et circulation administrative.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Revêtements des postes de travail
+
+**Emplacement sur la planche** · en bas à gauche.
+
+![Revêtements des postes de travail](production/sheet-postes-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-postes-study-v1` ; 1254 × 1254 ; 3307699 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Matériaux du contrôle en haut à gauche.
+- Matériaux de la garnison en haut à droite.
+- Matériaux des archives en bas à gauche.
+- Matériaux de l’armurerie en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -10481,9 +13352,37 @@ Aménagement militaire local et dotation.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Revêtements des postes de travail
+
+**Emplacement sur la planche** · en haut à droite.
+
+![Revêtements des postes de travail](production/sheet-postes-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-postes-study-v1` ; 1254 × 1254 ; 3307699 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Matériaux du contrôle en haut à gauche.
+- Matériaux de la garnison en haut à droite.
+- Matériaux des archives en bas à gauche.
+- Matériaux de l’armurerie en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -10516,9 +13415,37 @@ Sols, surfaces lavables et service civil.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Les sols du quotidien
+
+**Emplacement sur la planche** · en bas à droite.
+
+![Les sols du quotidien](production/sheet-habitats-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-habitats-study-v1` ; 1254 × 1254 ; 3470515 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Matériaux domestiques en haut à gauche.
+- Matériaux résidentiels en haut à droite.
+- Matériaux des loisirs en bas à gauche.
+- Matériaux de restauration en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -10551,9 +13478,37 @@ Pupitres et structures du poste colonial.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Revêtements des postes de travail
+
+**Emplacement sur la planche** · en haut à gauche.
+
+![Revêtements des postes de travail](production/sheet-postes-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-postes-study-v1` ; 1254 × 1254 ; 3307699 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Matériaux du contrôle en haut à gauche.
+- Matériaux de la garnison en haut à droite.
+- Matériaux des archives en bas à gauche.
+- Matériaux de l’armurerie en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -10586,9 +13541,37 @@ Assemblages répétables entre les secteurs.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Du couloir à la cabine
+
+**Emplacement sur la planche** · en haut à gauche.
+
+![Du couloir à la cabine](production/sheet-passages-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-passages-study-v1` ; 1254 × 1254 ; 3272097 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Matériaux des coursives centrales en haut à gauche.
+- Matériaux des conduits en haut à droite.
+- Matériaux des puits en bas à gauche.
+- Matériaux de la navette en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -10621,9 +13604,37 @@ Joints, drainage et surfaces de décontamination.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Humidité et surfaces lavables
+
+**Emplacement sur la planche** · en bas à droite.
+
+![Humidité et surfaces lavables](production/sheet-soins-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-soins-study-v1` ; 1254 × 1254 ; 3293870 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Matériaux de la serre en haut à gauche.
+- Matériaux médicaux en haut à droite.
+- Matériaux de laboratoire en bas à gauche.
+- Matériaux du sas en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -10656,9 +13667,37 @@ Parois et nervures biomécaniques monumentales.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Roches, tissus et résine
+
+**Emplacement sur la planche** · en haut à gauche.
+
+![Roches, tissus et résine](production/sheet-recoins-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-recoins-study-v1` ; 1254 × 1254 ; 3672354 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Matériaux de l’épave en haut à gauche.
+- Matériaux des cachettes en haut à droite.
+- Matériaux de ruche en bas à gauche.
+- Matériaux des services en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -10691,9 +13730,37 @@ Logements, textiles et vie quotidienne.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Les sols du quotidien
+
+**Emplacement sur la planche** · en haut à gauche.
+
+![Les sols du quotidien](production/sheet-habitats-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-habitats-study-v1` ; 1254 × 1254 ; 3470515 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Matériaux domestiques en haut à gauche.
+- Matériaux résidentiels en haut à droite.
+- Matériaux des loisirs en bas à gauche.
+- Matériaux de restauration en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -10726,7 +13793,7 @@ Roche, poussière et structures exposées.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
 **Production documentaire :** illustration_present.
 
@@ -10759,7 +13826,7 @@ Roche, poussière et structures exposées.
 
 ![LV-426 / Acheron — vue de surface](production/lv426-surface-study-v1.png)
 
-**Rôle :** contexte visuel associé, sans livraison du sujet propre à la fiche. **Fichier :** `prod-lv426-surface-study-v1` ; 1774 × 887 ; 2614374 octets.
+**Rôle :** contexte visuel associé. **Fichier :** `prod-lv426-surface-study-v1` ; 1774 × 887 ; 2614374 octets.
 
 **Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/), [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/), [R12](https://propstore.com/product/aliens-1986/hadleys-hope-model-miniature-building/)
 
@@ -10812,9 +13879,37 @@ Supports, cloisons sécurisées et sol dégagé.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Revêtements des postes de travail
+
+**Emplacement sur la planche** · en bas à droite.
+
+![Revêtements des postes de travail](production/sheet-postes-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-postes-study-v1` ; 1254 × 1254 ; 3307699 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Matériaux du contrôle en haut à gauche.
+- Matériaux de la garnison en haut à droite.
+- Matériaux des archives en bas à gauche.
+- Matériaux de l’armurerie en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -10847,9 +13942,37 @@ Vitrage, ossature, culture et drainage.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Humidité et surfaces lavables
+
+**Emplacement sur la planche** · en haut à gauche.
+
+![Humidité et surfaces lavables](production/sheet-soins-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-soins-study-v1` ; 1254 × 1254 ; 3293870 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Matériaux de la serre en haut à gauche.
+- Matériaux médicaux en haut à droite.
+- Matériaux de laboratoire en bas à gauche.
+- Matériaux du sas en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -10882,9 +14005,37 @@ Manutention, sol porteur et ouvertures.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Du hangar aux quais de fret
+
+**Emplacement sur la planche** · en haut à gauche.
+
+![Du hangar aux quais de fret](production/sheet-ateliers-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-ateliers-study-v1` ; 1254 × 1254 ; 3439148 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Matériaux du hangar en haut à gauche.
+- Matériaux des processeurs en haut à droite.
+- Matériaux de maintenance en bas à gauche.
+- Matériaux du fret en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -10917,9 +14068,37 @@ Résine superposée au bâti industriel.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Roches, tissus et résine
+
+**Emplacement sur la planche** · en bas à gauche.
+
+![Roches, tissus et résine](production/sheet-recoins-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-recoins-study-v1` ; 1254 × 1254 ; 3672354 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Matériaux de l’épave en haut à gauche.
+- Matériaux des cachettes en haut à droite.
+- Matériaux de ruche en bas à gauche.
+- Matériaux des services en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -10952,9 +14131,37 @@ Métal, machines, tuyaux et passerelles.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Du hangar aux quais de fret
+
+**Emplacement sur la planche** · en haut à droite.
+
+![Du hangar aux quais de fret](production/sheet-ateliers-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-ateliers-study-v1` ; 1254 × 1254 ; 3439148 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Matériaux du hangar en haut à gauche.
+- Matériaux des processeurs en haut à droite.
+- Matériaux de maintenance en bas à gauche.
+- Matériaux du fret en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -10987,9 +14194,37 @@ Surfaces techniques, vitrages et mobilier.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Humidité et surfaces lavables
+
+**Emplacement sur la planche** · en bas à gauche.
+
+![Humidité et surfaces lavables](production/sheet-soins-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-soins-study-v1` ; 1254 × 1254 ; 3293870 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Matériaux de la serre en haut à gauche.
+- Matériaux médicaux en haut à droite.
+- Matériaux de laboratoire en bas à gauche.
+- Matériaux du sas en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -11022,9 +14257,37 @@ Mobilier civil et détente.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Les sols du quotidien
+
+**Emplacement sur la planche** · en bas à gauche.
+
+![Les sols du quotidien](production/sheet-habitats-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-habitats-study-v1` ; 1254 × 1254 ; 3470515 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Matériaux domestiques en haut à gauche.
+- Matériaux résidentiels en haut à droite.
+- Matériaux des loisirs en bas à gauche.
+- Matériaux de restauration en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -11057,9 +14320,37 @@ Trappes, outillage et réseaux.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Du hangar aux quais de fret
+
+**Emplacement sur la planche** · en bas à gauche.
+
+![Du hangar aux quais de fret](production/sheet-ateliers-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-ateliers-study-v1` ; 1254 × 1254 ; 3439148 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Matériaux du hangar en haut à gauche.
+- Matériaux des processeurs en haut à droite.
+- Matériaux de maintenance en bas à gauche.
+- Matériaux du fret en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -11092,9 +14383,37 @@ Surfaces nettoyables et circulation de soins.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Humidité et surfaces lavables
+
+**Emplacement sur la planche** · en haut à droite.
+
+![Humidité et surfaces lavables](production/sheet-soins-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-soins-study-v1` ; 1254 × 1254 ; 3293870 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Matériaux de la serre en haut à gauche.
+- Matériaux médicaux en haut à droite.
+- Matériaux de laboratoire en bas à gauche.
+- Matériaux du sas en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -11127,9 +14446,37 @@ Volumes abrités, câbles et accès enfant.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Roches, tissus et résine
+
+**Emplacement sur la planche** · en haut à droite.
+
+![Roches, tissus et résine](production/sheet-recoins-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-recoins-study-v1` ; 1254 × 1254 ; 3672354 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Matériaux de l’épave en haut à gauche.
+- Matériaux des cachettes en haut à droite.
+- Matériaux de ruche en bas à gauche.
+- Matériaux des services en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -11162,9 +14509,37 @@ Coursives, plaques et façades de logements.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Les sols du quotidien
+
+**Emplacement sur la planche** · en haut à droite.
+
+![Les sols du quotidien](production/sheet-habitats-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-habitats-study-v1` ; 1254 × 1254 ; 3470515 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Matériaux domestiques en haut à gauche.
+- Matériaux résidentiels en haut à droite.
+- Matériaux des loisirs en bas à gauche.
+- Matériaux de restauration en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -11197,9 +14572,37 @@ Guides, parois, plateformes et niveaux.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Du couloir à la cabine
+
+**Emplacement sur la planche** · en bas à gauche.
+
+![Du couloir à la cabine](production/sheet-passages-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-passages-study-v1` ; 1254 × 1254 ; 3272097 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Matériaux des coursives centrales en haut à gauche.
+- Matériaux des conduits en haut à droite.
+- Matériaux des puits en bas à gauche.
+- Matériaux de la navette en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -11232,9 +14635,37 @@ Cabine, sièges et seuils du vaisseau.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Du couloir à la cabine
+
+**Emplacement sur la planche** · en bas à droite.
+
+![Du couloir à la cabine](production/sheet-passages-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-passages-study-v1` ; 1254 × 1254 ; 3272097 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Matériaux des coursives centrales en haut à gauche.
+- Matériaux des conduits en haut à droite.
+- Matériaux des puits en bas à gauche.
+- Matériaux de la navette en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -11267,9 +14698,37 @@ Buanderie, réserves et conduites.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Roches, tissus et résine
+
+**Emplacement sur la planche** · en bas à droite.
+
+![Roches, tissus et résine](production/sheet-recoins-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-recoins-study-v1` ; 1254 × 1254 ; 3672354 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Matériaux de l’épave en haut à gauche.
+- Matériaux des cachettes en haut à droite.
+- Matériaux de ruche en bas à gauche.
+- Matériaux des services en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -11302,9 +14761,37 @@ Sections étroites, raccords et grilles.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Du couloir à la cabine
+
+**Emplacement sur la planche** · en haut à droite.
+
+![Du couloir à la cabine](production/sheet-passages-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-passages-study-v1` ; 1254 × 1254 ; 3272097 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Matériaux des coursives centrales en haut à gauche.
+- Matériaux des conduits en haut à droite.
+- Matériaux des puits en bas à gauche.
+- Matériaux de la navette en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -11337,9 +14824,37 @@ Stockage, marquages et manutention.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Du hangar aux quais de fret
+
+**Emplacement sur la planche** · en bas à droite.
+
+![Du hangar aux quais de fret](production/sheet-ateliers-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-ateliers-study-v1` ; 1254 × 1254 ; 3439148 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- Matériaux du hangar en haut à gauche.
+- Matériaux des processeurs en haut à droite.
+- Matériaux de maintenance en bas à gauche.
+- Matériaux du fret en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -11372,9 +14887,37 @@ Surface routière du système de mobilité.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Basalte, ornières et concrétions
+
+**Emplacement sur la planche** · en haut à gauche.
+
+![Basalte, ornières et concrétions](production/sheet-mineraux-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-mineraux-study-v1` ; 1254 × 1254 ; 3537290 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- GRAVIER MEUBLE en haut à gauche.
+- ORNIÈRES en haut à droite.
+- Résine organique en bas à gauche.
+- Nervure biomécanique en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -11405,9 +14948,37 @@ Surface routière du système de mobilité.
 
 **État :** génération = no_png ; intégration = native_procedural ; automatique = data_inventory_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Basalte, ornières et concrétions
+
+**Emplacement sur la planche** · en haut à droite.
+
+![Basalte, ornières et concrétions](production/sheet-mineraux-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-sheet-mineraux-study-v1` ; 1254 × 1254 ; 3537290 octets.
+
+**Sources :** [S1](https://titanbooks.com/6486-alien-river-of-pain-book-3/)
+
+- La présentation de Titan Books donne le cadre du récit. Les détails visuels suivent les fiches du projet. (S1).
+
+**Interprétations :**
+
+- GRAVIER MEUBLE en haut à gauche.
+- ORNIÈRES en haut à droite.
+- Résine organique en bas à gauche.
+- Nervure biomécanique en bas à droite.
+- Chaque case illustre une fiche distincte. Les vues sont à des échelles différentes.
+
+**Chronologie :** Étude pour la campagne de 2179. Les vignettes ne forment pas une séquence chronologique.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
@@ -11440,7 +15011,7 @@ Lune du récit, territoire de la colonie et de l’épave.
 
 **État :** génération = no_png ; intégration = cadre_narratif_sans_asset_orbital ; automatique = source_reference_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
 **Production documentaire :** illustration_present.
 
@@ -11488,7 +15059,7 @@ La Terre est visible depuis Gateway dans l’extrait ; fiche de cadre orbital di
 
 **Provenance :** cadre_orbital_atteste_extrait_roman. Références : [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
 
-**Apparence :** Vue orbitale à documenter depuis la station ; aucun diamètre ou plan de surface inventé.
+**Apparence :** La station cadre une vue peinte de la Terre. Les masses nuageuses et le point de vue restent interprétés.
 
 **Chronologie :** Séquence de Gateway en 2179 ; ne pas la fusionner avec le prologue colonial de 2173.
 
@@ -11500,13 +15071,35 @@ La Terre est visible depuis Gateway dans l’extrait ; fiche de cadre orbital di
 
 **État :** génération = no_png ; intégration = absent ; automatique = source_reference_only ; visuel = not_certified.
 
-**PNG runtime :** Aucun PNG runtime individuel référencé.
+**PNG runtime :** Aucun sprite individuel référencé.
 
-**Production documentaire :** no_production_image.
+**Production documentaire :** illustration_present.
+
+#### Illustration de production — Terre — cadre orbital de Gateway — étude d’ambiance
+
+![Terre — cadre orbital de Gateway — étude d’ambiance](production/earth-study-v1.png)
+
+**Rôle :** sujet principal de la fiche. **Fichier :** `prod-earth-study-v1` ; 1672 × 941 ; 2877885 octets.
+
+**Sources :** [R1](https://dailydead.com/read-exclusive-excerpt-alien-river-pain/)
+
+- L’extrait situe la séquence dans le récit. La composition et les proportions sont libres. (R1).
+
+**Interprétations :**
+
+- Depuis une ouverture de la station, la mer et les terres ocre se distinguent sous les nuages. Un trait bleu souligne l’atmosphère.
+
+**Chronologie :** Séquence de Gateway en 2179 ; ne pas la fusionner avec le prologue colonial de 2173.
+
+**Échelle :** Aucune échelle physique, ancre ou ligne de sol certifiée.
+
+**Validation :** fichier = file_sha256_and_png_dimensions_verified ; revue visuelle = reviewed_with_limitations ; fidélité 1:1 = not_certified.
+
+- Étude documentaire. Les proportions et les couleurs sont proposées pour le projet. La scène et ses interactions restent à traiter séparément.
 
 **À compléter :**
 
-- Vue depuis Gateway et transition spatiale à référencer puis produire.
+- Valider le cadrage depuis Gateway et produire la transition spatiale en jeu.
 
 **Contrôles attendus :**
 

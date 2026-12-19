@@ -146,16 +146,18 @@ test('standalone build contains only the admitted page, runtime manifest and ori
     const { compiled } = await covenantManifestV011(root);
     assert.equal(result.sprites, compiled.entries.length);
     assert.deepEqual((await readdir(join(out, 'dlc/covenant'))).sort(), ['index.html', 'sprites-v011.json']);
+    const furniture = ['prop-console-covenant-bridge', 'prop-holotable-covenant-bridge', 'prop-console-lander-main', 'prop-medbay-table'];
     for (const base of COVENANT_ASSET_ROOTS) {
       const entries = compiled.entries.filter(row => row.path.startsWith('/' + base + '/'));
       if (entries.length) assert.deepEqual((await readdir(join(out, base))).sort(),
-        entries.map(row => row.id + '.png').sort());
+        entries.map(row => row.id + '.png').concat(base === COVENANT_SOURCE_ONLY_ASSETS_V015
+          ? furniture.map(id => id + '.png') : []).sort());
       else await assert.rejects(readdir(join(out, base)), error => error.code === 'ENOENT');
     }
     assert.deepEqual((await readdir(join(out, COVENANT_SOURCE_ONLY_ASSETS_V015))).sort(),
       [...['oram', 'ricks'].flatMap(key => Array.from({ length: 8 }, (_, i) => key + '-walk-0' + (i + 1) + '.png')),
-        'prop-seat-covenant-bridge.png', 'prop-seat-lander.png'].sort(),
-      'Only sixteen V019 walk frames and the two exact V020 seat originals may enter the standalone build');
+        'prop-seat-covenant-bridge.png', 'prop-seat-lander.png', ...furniture.map(id => id + '.png')].sort(),
+      'Only sixteen V019 walk frames, two V020 seats and four PASS15 stations may enter the V015 folder');
     assert.equal((await readdir(out)).includes('modules'), false);
     assert.equal((await readdir(out)).includes('docs'), false);
     assert.equal((await readdir(out)).includes('scripts'), false);
@@ -275,7 +277,7 @@ test('four unchanged player walk cycles follow the real costume scopes without i
   const { manifest, compiled } = await covenantManifestV011(root);
   const data = require('../modules/covenant/dlc/covenant/content.js');
   const { appearance } = require('../modules/covenant/dlc/covenant/fidelity.js');
-  assert.equal(manifest.release, '0.25.0');
+  assert.equal(manifest.release, '0.26.0');
   const playerCycles = compiled.cycles.filter(row => row.consumer !== 'npc');
   assert.deepEqual(playerCycles.map(row => row.key).sort(),
     ['daniels', 'daniels-eva', 'daniels-work', 'david-young']);
@@ -370,7 +372,7 @@ test('V014 extends rendering with only the actual unarmed cryo Walter and the la
 });
 
 
-test('V015 preserves all 22 originals while V019 walks and two V020 seats have exact public consumers', async () => {
+test('V015 preserves 22 originals including the four exact PASS15 station sources', async () => {
   const path = COVENANT_SOURCE_ONLY_PROVENANCE_V015;
   const bytes = await readFile(join(root, path));
   assert.equal(reviewedCovenantSourceMetadataV011(path, bytes), true);
@@ -415,11 +417,11 @@ test('V015 preserves all 22 originals while V019 walks and two V020 seats have e
     assert.equal(original.readUInt32BE(16), row.width, 'Changed native width: ' + row.id);
     assert.equal(original.readUInt32BE(20), row.height, 'Changed native height: ' + row.id);
     assert.equal(admit(row.path, { built: false }), true);
-    assert.equal(admit(row.path, { built: true }), /^(?:(?:ricks|oram)-walk-0[1-8]|prop-seat-(?:covenant-bridge|lander))$/.test(row.id));
+    assert.equal(admit(row.path, { built: true }), true, row.id);
   }
   const { manifest, compiled } = await covenantManifestV011(root);
-  assert.equal(manifest.release, '0.25.0', 'The cumulative release must identify its actual runtime');
-  assert.equal(compiled.entries.length, 147);
+  assert.equal(manifest.release, '0.26.0', 'The cumulative release must identify its actual runtime');
+  assert.equal(compiled.entries.length, 152);
   assert.equal(compiled.cycles.length, 14);
   const promoted = compiled.entries.filter(row => row.path.startsWith('/' + COVENANT_SOURCE_ONLY_ASSETS_V015 + '/'));
   assert.equal(promoted.length, 18);
@@ -492,4 +494,53 @@ test('V015 source texts require exact reviewed bytes and stay outside the built 
   }
   assert.equal(admit('docs/covenant/BIBLE_COVENANT_V015.xlsx', { built: false }), false,
     'The unavailable workbook is not part of this preservation release');
+});
+
+test('V026 publishes only reviewed PNGs and retains the private workbook occurrence mapping', async () => {
+  const base = 'assets/openai/sprites/alien-covenant-v026';
+  const file = base + '/manifest.json';
+  const bytes = await readFile(join(root, file));
+  assert.equal(reviewedCovenantSourceMetadataV011(file, bytes), true);
+  assert.equal(reviewedCovenantSourceMetadataV011(file, Buffer.concat([bytes, Buffer.from('\n')])), false);
+  assert.equal(reviewedCovenantSourceMetadataV011(file, bytes, { built: true }), false);
+  const { assets, sourceWorkbook, sourceReferences } = JSON.parse(bytes);
+  const { compiled } = await covenantManifestV011(root);
+  for (const row of [sourceWorkbook, ...sourceReferences]) {
+    assert.equal(digest(await readFile(join(root, row.path))), row.sha256);
+  }
+  assert.deepEqual(assets.map(a => a.excelPropsRow), [51, 18, 49, 49, 73]);
+  const rows = new Set();
+  for (const asset of assets) {
+    assert.equal(asset.verified1to1, false);
+    assert.equal(asset.originalBytesPreserved, true);
+    assert.equal(admit(asset.path), true);
+    assert.equal(admit(asset.path, { built: true }), true);
+    assert.equal(compiled.get(asset.id).sha256, asset.sha256);
+    for (const { id, room, excelRow } of asset.nativeOccurrences) {
+      assert.equal(compiled.resolve('prop', id, 'idle', room).id, asset.id);
+      rows.add(excelRow);
+    }
+  }
+  assert.equal(rows.size, 17);
+  const index = 'docs/covenant/BIBLE_COVENANT_V026.json';
+  const review = await readFile(join(root, index));
+  assert.equal(reviewedCovenantSourceMetadataV011(index, review), true);
+  assert.equal(reviewedCovenantSourceMetadataV011(index, review, { built: true }), false);
+  const bible = JSON.parse(review);
+  assert.equal(bible.verified1to1, false);
+  assert.equal(bible.assetIndex.length, 208);
+  assert.equal(bible.assetIndex.filter(a => a.currentAdmission === 'runtime').length, 152);
+  const admittedRows = bible.propFamilies.flatMap(f => f.occurrences.filter(o => o.sprite).map(o => o.excelRow));
+  assert.deepEqual(new Set(admittedRows), rows);
+  for (const ref of [bible.runtimeManifest, bible.productionManifest, bible.evidence, bible.historicalRuntime]) {
+    assert.equal(digest(await readFile(join(root, ref.path))), ref.sha256);
+  }
+  for (const privatePath of [file, 'docs/covenant/history/RUNTIME_V025.json', 'docs/covenant/qa/v026/browser.json',
+    'scripts/qa-covenant-props-v026.py', 'scripts/build-covenant-bible-v026.py',
+    ...['md', 'html', 'json'].map(ext => 'docs/covenant/BIBLE_COVENANT_V026.' + ext)]) {
+    assert.equal(admit(privatePath), true);
+    assert.equal(admit(privatePath, { built: true }), false);
+  }
+  assert.equal(admit(base + '/unknown.png'), false);
+  assert.equal(admit(base + '/unknown.png', { built: true }), false);
 });

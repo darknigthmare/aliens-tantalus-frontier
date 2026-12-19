@@ -40,6 +40,150 @@ HOST = '''<!doctype html><html lang="fr"><meta charset="utf-8"><title>Trials V15
 <button data-xt="pause" id="pause">Pause</button><button data-xt="resume-overlay" id="resume">Reprendre</button>
 <button data-xt="skip-sequence" id="skip">Passer</button><button data-xt="taunt" id="taunt">T · Défi</button><button id="stop">Fermer</button></html>'''
 
+AIR_EXIT_ADMISSION_JS = r"""async ({state=null,fighterIds,prepare=false})=>{
+ const [D,R,Q,P,V,A,B,C,S]=await Promise.all([import('/src/xeno-trials-data-v96.js'),import('/src/xeno-trials-rig-v154.js'),
+  import('/src/xeno-trials-sequences-v155.js'),import('/src/xeno-trials-pilot-sequences-v197.js'),import('/src/xeno-trials-presentation-v230.js'),
+  import('/src/xeno-trials-sprite-atlas-v188.js'),import('/src/xeno-trials-sprite-atlas-v189.js'),import('/src/xeno-trials-sprite-atlas-v191.js'),import('/src/xeno-trials-scale-v110.js')]);
+ const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),fail=reason=>({ok:false,reason});
+ if(!Array.isArray(fighterIds)||fighterIds.length!==2||new Set(fighterIds).size!==2||fighterIds[1]!=='prowler')return fail('Exact selected two identities required');
+ const key=fighterIds.join('::');
+ if(prepare){
+  const images=new Map(),bindings=new Map();
+  for(const id of fighterIds){
+   const definition=D.getXenoTrialsFighterV96(id),art=definition&&D.getXenoTrialsArtV96(id,null),rig=art&&R.getXenoTrialsRigV154(definition,art);
+   if(!definition||!art||!rig||rig.path!==art.path||!/^[a-f0-9]{64}$/.test(rig.sourceSha256))return fail('Historical fixture source identity not admitted');
+   const actor={id,variant:null,hp:1,x:0,y:0,vy:0,facing:1};
+   const textures=[{path:art.path,sha256:rig.sourceSha256,width:art.sourceWidth,height:art.sourceHeight},
+    ...[A.getXenoTrialsSpriteAtlasV188(actor,art),B.getXenoTrialsSpriteAtlasV189(actor,art),C.getXenoTrialsRuntimeSpriteAtlas(actor,art)].filter(Boolean).map(x=>x.texture)];
+   for(const texture of textures){
+    if(!texture||!/^[a-f0-9]{64}$/.test(texture.sha256))return fail('Served factory texture lacks exact source hash');
+    if(bindings.has(texture.path)){if(!same(bindings.get(texture.path),texture))return fail('Conflicting native texture binding');continue;}
+    const response=await fetch(texture.path,{cache:'no-store'});if(!response.ok||new URL(response.url).origin!==location.origin)return fail('Native texture is not served by the same build');
+    const raw=await response.arrayBuffer(),digest=[...new Uint8Array(await crypto.subtle.digest('SHA-256',raw))].map(n=>n.toString(16).padStart(2,'0')).join('');
+    if(digest!==texture.sha256)return fail('Native texture SHA mismatch');
+    const image=new Image(),url=URL.createObjectURL(new Blob([raw],{type:'image/png'}));
+    try{image.src=url;await image.decode();if(image.naturalWidth!==texture.width||image.naturalHeight!==texture.height)return fail('Native texture dimensions mismatch');}
+    finally{URL.revokeObjectURL(url);}
+    images.set(texture.path,image);bindings.set(texture.path,texture);
+   }
+  }
+  window.__ATF_QA_NATIVE_EXIT_CACHE__??=new Map();window.__ATF_QA_NATIVE_EXIT_CACHE__.set(key,{images,bindings});
+  return{ok:true,bindings:[...bindings.values()]};
+ }
+ const cache=window.__ATF_QA_NATIVE_EXIT_CACHE__?.get(key),match=state,images=cache?.images,result=match?.result;
+ if(!cache||match.phase!=='match-over'||result?.completed!==true||!['player','opponent'].includes(result.winner)
+  ||result.matchId!==match.config?.matchId||result.durationTicks!==match.tick||result.seed!==match.config.seed||result.stageId!==match.config.stageId
+  ||!same(result.wins,match.wins)||match.fighters.length!==2||match.paused!==false)return fail('Native completed result, unpaused clock or constructor identity mismatch');
+ for(const [index,actor]of match.fighters.entries())if(actor.side!==['player','opponent'][index]||actor.id!==fighterIds[index]||actor.variant!==null
+  ||result[actor.side+'Id']!==actor.id||result[actor.side+'Variant']!==actor.variant||![actor.x,actor.y,actor.vy,actor.hp].every(Number.isFinite))return fail('Native result participant identity mismatch');
+ const complete=clock=>clock&&{...clock,phase:'complete',elapsedMs:clock.durationMs,paused:false};
+ let outro=P.createXenoTrialsPilotOutroV197(match,Q.createXenoTrialsOutroV155(match,false,images),false);
+ outro=V.createXenoTrialsVictoryClockV230(match,outro,images,false);outro=complete(outro);
+ const terminal=complete(P.createXenoTrialsPilotReturnV212(match,Q.createXenoTrialsTerminalV156(match,'outro',false,outro,images),outro,images));
+ const landing=complete(Q.createXenoTrialsLandingV157(match,false,images,true));
+ if(!same(match.outroV155,outro)||!same(match.terminalV156,terminal)||!same(match.landingV157,landing))return fail('Exact canonical completed verdict/return/landing clocks mismatch');
+ const c=match.cameraV119;if(!c||![c.zoom,c.center,c.pixelsPerMeter].every(Number.isFinite)||c.zoom<=0||c.pixelsPerMeter!==90*c.zoom)return fail('Frozen native camera mismatch');
+ // Validate the actual unpaused clocks above, then reconstruct the same
+ // completed inputs used when the native exit was created.
+ const expected=Q.createXenoTrialsExitV157(match,terminal&&{...terminal,paused:false},{translateX:500-c.center*c.zoom,zoom:c.zoom},false,landing&&{...landing,paused:false},images),actual=match.exitV157;
+ if(!expected||!actual||actual.phase!=='playing'||actual.paused!==false||actual.skipped||actual.reducedMotion||!Number.isFinite(actual.elapsedMs)||actual.elapsedMs<0||actual.elapsedMs>=actual.durationMs)return fail('No current finite native spatial exit');
+ const signed={...expected,elapsedMs:actual.elapsedMs,paused:false};if(!same(actual,signed))return fail('Exact served exit constructor or native clock mismatch');
+ const selected=expected.participants.map(p=>p.fighterId),winner=match.fighters.find(f=>f.side===result.winner),loser=match.fighters.find(f=>f.side!==result.winner);
+ let branch;
+ // Preserve the historical two-identity branch. The only additional branch is
+ // the factory's signed airborne living winner after its exact V224 landing.
+ if(selected.length===2&&new Set(selected).size===2&&fighterIds.every(id=>selected.includes(id)))branch='historical-two-identity-exit';
+ else if(selected.length===1&&selected[0]===winner.id&&winner.hp>0&&winner.y>0&&loser.hp===0
+  &&landing?.participants.some(p=>p.side===winner.side&&p.fighterId===winner.id&&p.airAtlasPathV224)
+  &&expected.participants[0].kind==='winner'&&same(expected.participants[0].fromLandingV224,{y:winner.y,vy:winner.vy}))branch='exact-airborne-winner-v224';
+ else return fail('Native participant cardinality has no exact admitted historical or V224 branch');
+ const views=match.fighters.map(f=>Q.getXenoTrialsExitViewV157(match,f,actual,false)).filter(Boolean);
+ if(!same(match.exitViewsV157,views)||views.length!==selected.length)return fail('Exact current exit views differ from served view factory');
+ for(const view of views){
+  const receipts=match.rigViewsV154.filter(r=>r.side===view.side&&r.drawn&&r.exitV157?.stepped);
+  if(receipts.length!==1)return fail('One actual native stepped render receipt required per admitted participant');
+  const receipt=receipts[0];if(!Object.keys(view).every(k=>same(receipt.exitV157[k],view[k])))return fail('Rendered exit receipt differs from exact current native view');
+  if(view.atlasPathV220){const binding=cache.bindings.get(view.atlasPathV220),atlas=receipt.spriteAtlasV189;
+   if(!binding||atlas?.fighterId!==view.fighterId||atlas.path!==binding.path||atlas.sha256!==binding.sha256||atlas.kind!=='motion'||!atlas.grounded)return fail('Exact stepped atlas source identity mismatch');
+   const fighter=match.fighters.find(f=>f.side===view.side&&f.id===view.fighterId),art=D.getXenoTrialsArtV96(fighter.id,fighter.variant);
+   const visual={...fighter,y:0,attack:null,hitFlash:0,guard:false,stun:0};
+   const metrics=S.getXenoTrialsRenderMetricsV110(fighter.id,fighter.variant,S.getXenoTrialsDisplayScaleV110(match.fighters));
+   const source=B.getXenoTrialsSpriteAtlasV189(visual,art),options={metrics,x:view.x,y:view.ground,facing:view.direction,moving:true,distance:view.distance};
+   const selected=source&&B.sampleXenoTrialsSpriteAtlasV189(source,visual,options);
+   const layout=selected?.frame&&B.getXenoTrialsSpriteLayoutV189(source,selected.frame,metrics,{x:view.x,y:view.ground,facing:view.direction});
+   if(!selected||!layout||view.turn!==1)return fail('Exact native stepped atlas sample/layout is absent');
+   const expectedReceipt={side:view.side,drawn:true,animation:'drawn-sprite-atlas-v189',bounds:layout.bounds,supports:layout.supports,
+    spriteAtlasV189:{fighterId:fighter.id,profileId:source.profileId,kind:source.kind,frameId:selected.frame.id,phase:selected.phase,
+     path:source.texture.path,sha256:source.texture.sha256,scale:layout.scale,grounded:visual.y===0,canonExact:false,fullLocomotion:false,
+     fullProne:selected.frame.id==='ko-ground',movementCoverage:source.movementCoverage,primaryAction:source.primaryAction,reducedMotion:selected.reducedMotion},
+    exitV157:{...view,stepped:true,pose:null}};
+   if(!same(receipt,JSON.parse(JSON.stringify(expectedReceipt))))return fail('Exact native atlas frame/phase/scale/bounds/support receipt mismatch');}
+  else if(receipt.rigId!==view.rigId)return fail('Exact historical stepped rig identity mismatch');
+ }
+ return{ok:true,branch,expectedParticipantIds:selected,participants:expected.participants,sourceBindings:[...cache.bindings.values()],nativeClock:{matchId:actual.matchId,terminalTick:actual.terminalTick,phase:actual.phase,elapsedMs:actual.elapsedMs,durationMs:actual.durationMs},canonicalClocks:{outro,terminal,landing}};
+}"""
+
+# The installed Playwright poller does not await Promise predicates. Keep its
+# predicate synchronous and serialize the existing read-only async oracle.
+RESOLVED_TRUTHY_PROBE_PASS8 = r"""({namespace, expression, argument}) => {
+  const s = globalThis[namespace];
+  if (!s || s.cancelled) throw new Error('Missing or cancelled QA resolved probe');
+  if (s.error) throw new Error(s.error);
+  if (s.ready) return s.value;
+  if (s.pending) return false;
+  s.pending = true; s.inFlight++;
+  s.maximumConcurrent = Math.max(s.maximumConcurrent, s.inFlight);
+  const number = ++s.started, startedAt = performance.now();
+  Promise.resolve().then(async () => {
+    const oracle = (0, eval)(expression);
+    return await (typeof oracle === 'function' ? oracle(argument) : oracle);
+  }).then(value => {
+    s.inFlight--; s.pending = false;
+    if (s.cancelled) return;
+    s.settled++; s.ready = Boolean(value); s.value = value;
+    if (s.ready) s.truthy++; else s.falsy++;
+    s.observations.push({number, startedAt, settledAt:performance.now(), truthy:s.ready,
+      resolvedType:value === null ? 'null' : typeof value});
+  }, error => {
+    s.inFlight--; s.pending = false;
+    if (!s.cancelled) s.error = String(error?.stack || error);
+  });
+  return false;
+}"""
+
+def wait_resolved_truthy_probe_pass8(page, expression, *, arg=None, timeout, polling, label):
+    namespace = '__ATF_QA_RESOLVED_TRUTHY_PROBE_PASS8__'
+    page.evaluate("""({namespace,label}) => {
+      if (globalThis[namespace]) throw new Error('Concurrent QA resolved probe');
+      globalThis[namespace] = {label,pending:false,ready:false,value:null,cancelled:false,
+        started:0,settled:0,inFlight:0,maximumConcurrent:0,truthy:0,falsy:0,
+        observations:[],error:null};
+    }""", {'namespace':namespace,'label':label})
+    handle = None
+    try:
+        handle = page.wait_for_function(RESOLVED_TRUTHY_PROBE_PASS8,
+            arg={'namespace':namespace,'expression':expression,'argument':arg},
+            timeout=timeout, polling=polling)
+        return handle.json_value()
+    finally:
+        if handle is not None:
+            handle.dispose()
+        try:
+            probe = page.evaluate("""namespace => {
+              const s = globalThis[namespace];
+              if (!s) return {missingProbe:true};
+              s.cancelled = true;
+              const copy = {label:s.label,pending:s.pending,ready:s.ready,started:s.started,settled:s.settled,
+                inFlight:s.inFlight,maximumConcurrent:s.maximumConcurrent,truthy:s.truthy,falsy:s.falsy,
+                observations:s.observations,error:s.error};
+              delete globalThis[namespace];
+              return {...copy,namespaceRemoved:!Object.hasOwn(globalThis,namespace)};
+            }""", namespace)
+        except Exception as cleanup_error:
+            probe = {'cleanupError':str(cleanup_error)}
+        report.setdefault('resolvedWaitProbes', []).append({'label':label,'timeoutMs':timeout,
+            'polling':polling,'probe':probe,'method':'synchronous predicate; one serialized read-only async oracle; original resolved truthy value returned'})
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(headless=True, **({'executable_path': os.environ['ATF_CHROMIUM_EXECUTABLE']} if os.environ.get('ATF_CHROMIUM_EXECUTABLE') else {}))
     context = browser.new_context(viewport={'width': 1200, 'height': 850}, service_workers='block')
@@ -174,6 +318,8 @@ with sync_playwright() as pw:
         # Separate native CPU ticket: seed20 naturally finishes with the
         # Prowler airborne on each tested frame cadence. No HP, y/vy, result,
         # participant or RNG injection is used. RAF remains the browser clock.
+        air_source_binding = page.evaluate(AIR_EXIT_ADMISSION_JS, {'fighterIds': ['dd-darwin-era-cultist', 'prowler'], 'prepare': True})
+        check('Separate airborne ticket has exact current native source bindings before start', air_source_binding['ok'])
         native_air_started = page.evaluate('''async()=>{
           const {createXenoTrialsRuntimeV96}=await import('/src/xeno-trials-runtime-v96.js');
           window.results=[];window.nativeLandingAdmission=null;window.nativeLandingSettled=null;window.firstTerminalPhysical=null;
@@ -198,9 +344,12 @@ with sync_playwright() as pw:
         landed_air = page.wait_for_function('()=>nativeLandingSettled', polling='raf', timeout=15000).json_value()
         check('Native render landing completes within600ms at the ground while physical y/vy remain airborne', landed_air['state']['landingV157']['durationMs'] <= 600 and all(v['renderY'] == 0 and v['ground'] == 450 for v in landed_air['state']['landingViewsV157']) and page.evaluate('()=>physical(r.getState())===firstTerminalPhysical'))
         capture('native-cpu-airborne-landed-v157.png', landed_air, 'Actual native CPU outcome after bounded render-only landing; raw engine y/vy remain terminal values')
-        air_exit = page.wait_for_function("()=>{const s=r.getState();return s.exitV157?.phase==='playing'&&s.exitV157.participants.length===2&&s.rigViewsV154.some(v=>v.side==='opponent'&&v.exitV157?.stepped)?frame():null}", polling='raf', timeout=15000).json_value()
-        check('Both actual CPU finalists enter the V157 spatial exit after the airborne plate settles', len(air_exit['state']['exitV157']['participants']) == 2 and len(air_exit['results']) == 1 and page.evaluate('()=>physical(r.getState())===firstTerminalPhysical'))
-        capture('native-cpu-airborne-exit-both-v157.png', air_exit, 'Actual CPU winner and loser spatial exit; no fake historical participant or terminal')
+        air_exit = wait_resolved_truthy_probe_pass8(page, 'async()=>{const admit=('+AIR_EXIT_ADMISSION_JS+');return (await admit({state:r.getState(),fighterIds:["dd-darwin-era-cultist","prowler"]})).ok?frame():null}', polling='raf', timeout=15000, label='exact native airborne spatial exit')
+        air_admission = page.evaluate(AIR_EXIT_ADMISSION_JS, {'state': air_exit['state'], 'fighterIds': ['dd-darwin-era-cultist', 'prowler']})
+        historical_pair = len(air_exit['state']['exitV157']['participants']) == 2
+        check('Every exactly admitted CPU finalist enters the V157 spatial exit after the airborne plate settles', air_admission['ok'] and (historical_pair or air_admission['branch'] == 'exact-airborne-winner-v224') and len(air_exit['results']) == 1 and page.evaluate('()=>physical(r.getState())===firstTerminalPhysical'))
+        report['nativeAirExitAdmission'] = air_admission
+        capture('native-cpu-airborne-exit-admitted-v157.png', air_exit, 'Exact factory-admitted native CPU spatial exit participants after real landing; no fake historical participant or terminal')
         page.wait_for_function("()=>r.getState().exitV157?.phase==='complete'", polling='raf', timeout=30000)
         check('Native airborne verdict still ends with no remaining rig and a single result', page.evaluate('()=>results.length===1&&r.getState().rigViewsV154.length===0&&physical(r.getState())===firstTerminalPhysical'))
         page.locator('#stop').click()

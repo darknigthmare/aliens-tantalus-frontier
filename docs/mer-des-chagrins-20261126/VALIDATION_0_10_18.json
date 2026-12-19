@@ -1,0 +1,4206 @@
+{
+  "schema": 1,
+  "version": "0.10.18",
+  "date": "2026-12-14",
+  "parentCommit": "6c18a54a4be4e7b45da5ffc3885c7b2ee399666d",
+  "generationRecord": "GENERATION_0_10_18.json",
+  "originalCampaignChanged": false,
+  "canonicalOneToOneCertified": false,
+  "fullNovelCompared": false,
+  "browserFullCampaignPlayed": false,
+  "visualChecks": 163,
+  "metadata": {
+    "verifiedPngFiles": 253,
+    "verifiedBytes": 506000188,
+    "uniquePngHashes": 253,
+    "historicalPngFilesUnchanged": 119,
+    "historicalInventorySha256": "5aaa154ce42483758ffc2693dd117938f3c50fd4f3b50d01c17c3c99d746ee7e",
+    "previousEditionPngAndMetadataUnchanged": 243,
+    "previousEditionAssetRowsSha256": "8db7051c139190656df99f256c293658f4716f2945f34f3c136c0afb7d84337e",
+    "newThisEditionPngFiles": 10,
+    "newSourcePngFiles": 134,
+    "categories": {
+      "characters": 62,
+      "corpses": 1,
+      "creatures": 2,
+      "decor": 73,
+      "devices": 6,
+      "doors": 5,
+      "effects": 6,
+      "equipment": 26,
+      "objectives": 5,
+      "obstacles": 6,
+      "organic": 1,
+      "parasites": 4,
+      "planets": 2,
+      "stretchers": 6,
+      "terrain": 22,
+      "weapons": 4,
+      "backdrop": 22
+    },
+    "browserGameplayCertified": false
+  },
+  "inputs": [
+    {
+      "path": "dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json",
+      "sha256": "6a87f2107f1e5eecbd6745db7090471e933070bb928e293cd7b3040cd8876945"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/RUNTIME_MANIFEST.json",
+      "sha256": "951c7c4bb406ae355d6359390303fbd045a70aa6e0de90c73c8077c4dd946c8e"
+    },
+    {
+      "path": "docs/mer-des-chagrins-20261126/GENERATION_0_10_18.json",
+      "sha256": "cd4b6f716f55768177612dacdb313a86789affc008e1cf47205efb5bae01801d"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/data/campaign.json",
+      "sha256": "9e6a975031967dc2a18709f24e6cc23523c2418c827c8af6ac09a63e6a0bddf0"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/data/fidelity.json",
+      "sha256": "d96799d500c58e5cad44cb9042aacc569fe7b998569f738f97bb6f9e58b28359"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/src/core.js",
+      "sha256": "987dfd21417803619c2dfbe655f9daba090684d88a27ae3f406cf7988fb7001d"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/qa/tactical.cjs",
+      "sha256": "f5f6a7f59a2d202cbdf244b5c239d66d8b3399ea87eb72f0cb67dc04e820d618"
+    }
+  ],
+  "workLedger": {
+    "itemCount": 576,
+    "counts": {
+      "resolved-for-declared-scope": 513,
+      "partially-implemented": 12,
+      "open": 51
+    },
+    "priorResolved": 504,
+    "changedToResolved": 9
+  },
+  "engineJourneys": [
+    {
+      "storageTour": true,
+      "presentation": "HYBRID",
+      "difficulty": "exploration",
+      "passed": true,
+      "objectives": 33,
+      "rooms": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s06",
+        "s05",
+        "s07",
+        "s08",
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s41",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s42",
+        "s47",
+        "s48",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s43",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s44",
+        "s30",
+        "s31",
+        "s32",
+        "s33",
+        "s34",
+        "s35",
+        "s45",
+        "s49",
+        "s50",
+        "s36",
+        "s46",
+        "s37",
+        "s38",
+        "s39",
+        "s40"
+      ],
+      "ticks": 20201,
+      "simulationSeconds": 1010.0499999996291
+    },
+    {
+      "storageTour": true,
+      "presentation": "CLASSIC",
+      "difficulty": "exploration",
+      "passed": true,
+      "objectives": 33,
+      "rooms": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s06",
+        "s05",
+        "s07",
+        "s08",
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s41",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s42",
+        "s47",
+        "s48",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s43",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s44",
+        "s30",
+        "s31",
+        "s32",
+        "s33",
+        "s34",
+        "s35",
+        "s45",
+        "s49",
+        "s50",
+        "s36",
+        "s46",
+        "s37",
+        "s38",
+        "s39",
+        "s40"
+      ],
+      "ticks": 20467,
+      "simulationSeconds": 1023.349999999617
+    }
+  ],
+  "browser": {
+    "engine": "Chromium",
+    "version": "154.0.8037.57",
+    "source": "Local HTTP, dlc/sea-of-sorrows-visual/?qa",
+    "viewport": [
+      1220,
+      780
+    ],
+    "errors": [],
+    "method": "Reprises locales des deux campagnes moteur. Chaque action a été exécutée à proximité de la cible, puis le résultat sauvegardé et relu. Contrôles du rôle, des commandes du compagnon, des étapes de vol et des images par rapport à leur pivot. Les cinq gestes sont aussi parcourus manuellement avec réduction des mouvements à 320 et 390 pixels. Les lectures et jeux de chronologie ne modifient pas la sauvegarde.",
+    "transitions": [
+      {
+        "mode": "HYBRID",
+        "flag": "dig_seen",
+        "target": "o07-02",
+        "before": {
+          "room": "s21",
+          "completed": "o07-01",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "waiting"
+            ],
+            [
+              "elway",
+              "waiting"
+            ]
+          ],
+          "valid": true,
+          "specimen": null,
+          "profiles": [],
+          "lengths": [],
+          "quiz": 0
+        },
+        "state": {
+          "room": "s21",
+          "completed": "o07-02",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "waiting"
+            ],
+            [
+              "elway",
+              "waiting"
+            ]
+          ],
+          "valid": true,
+          "specimen": null
+        },
+        "shown": "o07-02",
+        "witness": {
+          "silas": "Avant la descente, Silas étudie les vestiges de la cité enfouie pour la compagnie."
+        },
+        "after": {
+          "room": "s21",
+          "completed": "o07-02",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "waiting"
+            ],
+            [
+              "elway",
+              "waiting"
+            ]
+          ],
+          "valid": true,
+          "specimen": null,
+          "profiles": [
+            "silas"
+          ],
+          "lengths": [
+            1
+          ],
+          "quiz": 0
+        },
+        "reloaded": {
+          "room": "s21",
+          "completed": "o07-02",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "waiting"
+            ],
+            [
+              "elway",
+              "waiting"
+            ]
+          ],
+          "valid": true,
+          "specimen": null,
+          "profiles": [
+            "silas"
+          ],
+          "lengths": [
+            1
+          ],
+          "quiz": 0
+        },
+        "status": null
+      },
+      {
+        "mode": "HYBRID",
+        "flag": "lift_lost",
+        "target": "o11-01",
+        "before": {
+          "room": "s30",
+          "completed": "o10-02",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "waiting"
+            ],
+            [
+              "elway",
+              "waiting"
+            ]
+          ],
+          "valid": true,
+          "specimen": null,
+          "profiles": [
+            "silas"
+          ],
+          "lengths": [
+            1
+          ],
+          "quiz": 0
+        },
+        "state": {
+          "room": "s30",
+          "completed": "o11-01",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "waiting"
+            ],
+            [
+              "elway",
+              "waiting"
+            ]
+          ],
+          "valid": true,
+          "specimen": null
+        },
+        "shown": "o11-01",
+        "witness": {
+          "silas": "Revenu au poste avec des blessés, Silas alerte Cho. Il condamne le premier puits et meurt au poste. Le second ascenseur est déjà hors service quand le groupe de Manning y arrive."
+        },
+        "after": {
+          "room": "s30",
+          "completed": "o11-01",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "waiting"
+            ],
+            [
+              "elway",
+              "waiting"
+            ]
+          ],
+          "valid": true,
+          "specimen": null,
+          "profiles": [
+            "silas"
+          ],
+          "lengths": [
+            2
+          ],
+          "quiz": 0
+        },
+        "reloaded": {
+          "room": "s30",
+          "completed": "o11-01",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "waiting"
+            ],
+            [
+              "elway",
+              "waiting"
+            ]
+          ],
+          "valid": true,
+          "specimen": null,
+          "profiles": [
+            "silas"
+          ],
+          "lengths": [
+            2
+          ],
+          "quiz": 0
+        },
+        "status": null
+      },
+      {
+        "mode": "HYBRID",
+        "flag": "hosts_secured",
+        "target": "o14-02",
+        "before": {
+          "room": "s34",
+          "completed": "o14-01",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "ready"
+            ],
+            [
+              "elway",
+              "waiting"
+            ]
+          ],
+          "valid": true,
+          "specimen": null,
+          "profiles": [
+            "silas"
+          ],
+          "lengths": [
+            2
+          ],
+          "quiz": 0
+        },
+        "state": {
+          "room": "s34",
+          "completed": "o14-02",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "following"
+            ],
+            [
+              "elway",
+              "following"
+            ]
+          ],
+          "valid": true,
+          "specimen": null
+        },
+        "shown": "o14-02",
+        "witness": {
+          "muller": "Muller fait partie de l’équipe chargée de ramener Adams et Elway.",
+          "dave": "Dave accompagne la remontée des deux porteurs vers la surface."
+        },
+        "after": {
+          "room": "s34",
+          "completed": "o14-02",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "following"
+            ],
+            [
+              "elway",
+              "following"
+            ]
+          ],
+          "valid": true,
+          "specimen": null,
+          "profiles": [
+            "silas",
+            "muller",
+            "dave"
+          ],
+          "lengths": [
+            2,
+            1,
+            1
+          ],
+          "quiz": 0
+        },
+        "reloaded": {
+          "room": "s34",
+          "completed": "o14-02",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "following"
+            ],
+            [
+              "elway",
+              "following"
+            ]
+          ],
+          "valid": true,
+          "specimen": null,
+          "profiles": [
+            "silas",
+            "muller",
+            "dave"
+          ],
+          "lengths": [
+            2,
+            1,
+            1
+          ],
+          "quiz": 0
+        },
+        "status": null
+      },
+      {
+        "mode": "HYBRID",
+        "flag": "beacon_lit",
+        "target": "o15-03",
+        "before": {
+          "room": "s11",
+          "completed": "o15-02",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "following"
+            ],
+            [
+              "elway",
+              "following"
+            ]
+          ],
+          "valid": true,
+          "specimen": null,
+          "profiles": [
+            "silas",
+            "muller",
+            "dave"
+          ],
+          "lengths": [
+            2,
+            1,
+            1
+          ],
+          "quiz": 0
+        },
+        "state": {
+          "room": "s11",
+          "completed": "o15-03",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "following"
+            ],
+            [
+              "elway",
+              "following"
+            ]
+          ],
+          "valid": true,
+          "specimen": null
+        },
+        "shown": "o15-03",
+        "witness": {
+          "manning": "Manning donne la priorité aux deux brancards pour l’embarquement."
+        },
+        "after": {
+          "room": "s11",
+          "completed": "o15-03",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "following"
+            ],
+            [
+              "elway",
+              "following"
+            ]
+          ],
+          "valid": true,
+          "specimen": null,
+          "profiles": [
+            "silas",
+            "muller",
+            "dave",
+            "manning"
+          ],
+          "lengths": [
+            2,
+            1,
+            1,
+            1
+          ],
+          "quiz": 0
+        },
+        "reloaded": {
+          "room": "s11",
+          "completed": "o15-03",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "following"
+            ],
+            [
+              "elway",
+              "following"
+            ]
+          ],
+          "valid": true,
+          "specimen": null,
+          "profiles": [
+            "silas",
+            "muller",
+            "dave",
+            "manning"
+          ],
+          "lengths": [
+            2,
+            1,
+            1,
+            1
+          ],
+          "quiz": 0
+        },
+        "status": null
+      },
+      {
+        "mode": "HYBRID",
+        "flag": "aboard",
+        "target": "device-embark",
+        "before": {
+          "room": "s37",
+          "completed": "o15-03",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "following"
+            ],
+            [
+              "elway",
+              "following"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "stunned",
+            "alive": true
+          },
+          "profiles": [
+            "silas",
+            "muller",
+            "dave",
+            "manning"
+          ],
+          "lengths": [
+            2,
+            1,
+            1,
+            1
+          ],
+          "quiz": 0
+        },
+        "state": {
+          "room": "s37",
+          "completed": "o15-03",
+          "roles": [],
+          "order": "follow",
+          "aboard": true,
+          "hosts": [
+            [
+              "adams",
+              "aboard"
+            ],
+            [
+              "elway",
+              "aboard"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "stunned",
+            "alive": true
+          }
+        },
+        "shown": null,
+        "witness": {},
+        "after": {
+          "room": "s37",
+          "completed": "o15-03",
+          "roles": [],
+          "order": "follow",
+          "aboard": true,
+          "hosts": [
+            [
+              "adams",
+              "aboard"
+            ],
+            [
+              "elway",
+              "aboard"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "stunned",
+            "alive": true
+          },
+          "profiles": [
+            "silas",
+            "muller",
+            "dave",
+            "manning"
+          ],
+          "lengths": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "quiz": 0
+        },
+        "reloaded": {
+          "room": "s37",
+          "completed": "o15-03",
+          "roles": [],
+          "order": "follow",
+          "aboard": true,
+          "hosts": [
+            [
+              "adams",
+              "aboard"
+            ],
+            [
+              "elway",
+              "aboard"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "stunned",
+            "alive": true
+          },
+          "profiles": [
+            "silas",
+            "muller",
+            "dave",
+            "manning"
+          ],
+          "lengths": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "quiz": 0
+        },
+        "status": {
+          "count": 2,
+          "heading": "Arrimage terminé · 2 / 2 brancards arrimés",
+          "note": "Une fois les deux porteurs à bord, Manning veille sur la rampe.",
+          "order": "Demander à Manning d’attendre"
+        }
+      },
+      {
+        "mode": "HYBRID",
+        "flag": "live_capture",
+        "target": "o16-01",
+        "before": {
+          "room": "s37",
+          "completed": "o15-03",
+          "roles": [],
+          "order": "follow",
+          "aboard": true,
+          "hosts": [
+            [
+              "adams",
+              "aboard"
+            ],
+            [
+              "elway",
+              "aboard"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "stunned",
+            "alive": true
+          },
+          "profiles": [
+            "silas",
+            "muller",
+            "dave",
+            "manning"
+          ],
+          "lengths": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "quiz": 0
+        },
+        "state": {
+          "room": "s37",
+          "completed": "o16-01",
+          "roles": [],
+          "order": "follow",
+          "aboard": true,
+          "hosts": [
+            [
+              "adams",
+              "aboard"
+            ],
+            [
+              "elway",
+              "aboard"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "captured",
+            "alive": true
+          }
+        },
+        "shown": "o16-01",
+        "witness": {
+          "pritchett": "Un adulte entre avant la fermeture de la porte. Pritchett meurt dans l’allée de la navette.",
+          "muller": "Dans la soute, Muller et Dave repoussent l’intrus. Le rapport perd ensuite la trace de Muller.",
+          "dave": "Dave et Muller repoussent l’adulte qui menace Decker. La suite du parcours de Dave reste inconnue.",
+          "manning": "Après l’intervention de Muller et Dave, Manning immobilise le spécimen et ordonne sa mise en cage. Le caisson se ferme sur l’adulte vivant."
+        },
+        "after": {
+          "room": "s37",
+          "completed": "o16-01",
+          "roles": [],
+          "order": "follow",
+          "aboard": true,
+          "hosts": [
+            [
+              "adams",
+              "aboard"
+            ],
+            [
+              "elway",
+              "aboard"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "captured",
+            "alive": true
+          },
+          "profiles": [
+            "silas",
+            "muller",
+            "dave",
+            "pritchett",
+            "manning"
+          ],
+          "lengths": [
+            2,
+            3,
+            3,
+            2,
+            3
+          ],
+          "quiz": 4
+        },
+        "reloaded": {
+          "room": "s37",
+          "completed": "o16-01",
+          "roles": [],
+          "order": "follow",
+          "aboard": true,
+          "hosts": [
+            [
+              "adams",
+              "aboard"
+            ],
+            [
+              "elway",
+              "aboard"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "captured",
+            "alive": true
+          },
+          "profiles": [
+            "silas",
+            "muller",
+            "dave",
+            "pritchett",
+            "manning"
+          ],
+          "lengths": [
+            2,
+            3,
+            3,
+            2,
+            3
+          ],
+          "quiz": 4
+        },
+        "status": {
+          "count": 2,
+          "heading": "Spécimen vivant à bord · 2 / 2 brancards arrimés",
+          "note": "Après l’intervention de Muller et Dave, Manning immobilise le spécimen et ordonne sa mise en cage. Le caisson se ferme sur l’adulte vivant.",
+          "order": null
+        }
+      },
+      {
+        "mode": "HYBRID",
+        "flag": "specimens_delivered",
+        "target": "o17-01",
+        "before": {
+          "room": "s38",
+          "completed": "o16-01",
+          "roles": [
+            "rollins"
+          ],
+          "order": "follow",
+          "aboard": true,
+          "hosts": [
+            [
+              "adams",
+              "aboard"
+            ],
+            [
+              "elway",
+              "aboard"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "captured",
+            "alive": true
+          },
+          "profiles": [
+            "silas",
+            "muller",
+            "dave",
+            "pritchett",
+            "manning"
+          ],
+          "lengths": [
+            2,
+            3,
+            3,
+            2,
+            3
+          ],
+          "quiz": 4
+        },
+        "state": {
+          "room": "s38",
+          "completed": "o17-01",
+          "roles": [
+            "rollins"
+          ],
+          "order": "follow",
+          "aboard": true,
+          "hosts": [
+            [
+              "adams",
+              "aboard"
+            ],
+            [
+              "elway",
+              "aboard"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "captured",
+            "alive": true
+          }
+        },
+        "shown": "o17-01",
+        "witness": {
+          "manning": "Manning fait maîtriser Decker. Rollins récupère le caisson et les deux porteurs en stase."
+        },
+        "after": {
+          "room": "s38",
+          "completed": "o17-01",
+          "roles": [
+            "rollins"
+          ],
+          "order": "follow",
+          "aboard": true,
+          "hosts": [
+            [
+              "adams",
+              "aboard"
+            ],
+            [
+              "elway",
+              "aboard"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "captured",
+            "alive": true
+          },
+          "profiles": [
+            "silas",
+            "muller",
+            "dave",
+            "pritchett",
+            "manning"
+          ],
+          "lengths": [
+            2,
+            3,
+            3,
+            2,
+            4
+          ],
+          "quiz": 5
+        },
+        "reloaded": {
+          "room": "s38",
+          "completed": "o17-01",
+          "roles": [
+            "rollins"
+          ],
+          "order": "follow",
+          "aboard": true,
+          "hosts": [
+            [
+              "adams",
+              "aboard"
+            ],
+            [
+              "elway",
+              "aboard"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "captured",
+            "alive": true
+          },
+          "profiles": [
+            "silas",
+            "muller",
+            "dave",
+            "pritchett",
+            "manning"
+          ],
+          "lengths": [
+            2,
+            3,
+            3,
+            2,
+            4
+          ],
+          "quiz": 5
+        },
+        "status": {
+          "count": 2,
+          "heading": "Transfert confirmé · 2 / 2 brancards arrimés",
+          "note": "Manning fait maîtriser Decker. Rollins récupère le caisson et les deux porteurs en stase.",
+          "order": null
+        }
+      },
+      {
+        "mode": "CLASSIC",
+        "flag": "dig_seen",
+        "target": "o07-02",
+        "before": {
+          "room": "s21",
+          "completed": "o07-01",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "waiting"
+            ],
+            [
+              "elway",
+              "waiting"
+            ]
+          ],
+          "valid": true,
+          "specimen": null,
+          "profiles": [],
+          "lengths": [],
+          "quiz": 0
+        },
+        "state": {
+          "room": "s21",
+          "completed": "o07-02",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "waiting"
+            ],
+            [
+              "elway",
+              "waiting"
+            ]
+          ],
+          "valid": true,
+          "specimen": null
+        },
+        "shown": "o07-02",
+        "witness": {
+          "silas": "Avant la descente, Silas étudie les vestiges de la cité enfouie pour la compagnie."
+        },
+        "after": {
+          "room": "s21",
+          "completed": "o07-02",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "waiting"
+            ],
+            [
+              "elway",
+              "waiting"
+            ]
+          ],
+          "valid": true,
+          "specimen": null,
+          "profiles": [
+            "silas"
+          ],
+          "lengths": [
+            1
+          ],
+          "quiz": 0
+        },
+        "reloaded": {
+          "room": "s21",
+          "completed": "o07-02",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "waiting"
+            ],
+            [
+              "elway",
+              "waiting"
+            ]
+          ],
+          "valid": true,
+          "specimen": null,
+          "profiles": [
+            "silas"
+          ],
+          "lengths": [
+            1
+          ],
+          "quiz": 0
+        },
+        "status": null
+      },
+      {
+        "mode": "CLASSIC",
+        "flag": "lift_lost",
+        "target": "o11-01",
+        "before": {
+          "room": "s30",
+          "completed": "o10-02",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "waiting"
+            ],
+            [
+              "elway",
+              "waiting"
+            ]
+          ],
+          "valid": true,
+          "specimen": null,
+          "profiles": [
+            "silas"
+          ],
+          "lengths": [
+            1
+          ],
+          "quiz": 0
+        },
+        "state": {
+          "room": "s30",
+          "completed": "o11-01",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "waiting"
+            ],
+            [
+              "elway",
+              "waiting"
+            ]
+          ],
+          "valid": true,
+          "specimen": null
+        },
+        "shown": "o11-01",
+        "witness": {
+          "silas": "Revenu au poste avec des blessés, Silas alerte Cho. Il condamne le premier puits et meurt au poste. Le second ascenseur est déjà hors service quand le groupe de Manning y arrive."
+        },
+        "after": {
+          "room": "s30",
+          "completed": "o11-01",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "waiting"
+            ],
+            [
+              "elway",
+              "waiting"
+            ]
+          ],
+          "valid": true,
+          "specimen": null,
+          "profiles": [
+            "silas"
+          ],
+          "lengths": [
+            2
+          ],
+          "quiz": 0
+        },
+        "reloaded": {
+          "room": "s30",
+          "completed": "o11-01",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "waiting"
+            ],
+            [
+              "elway",
+              "waiting"
+            ]
+          ],
+          "valid": true,
+          "specimen": null,
+          "profiles": [
+            "silas"
+          ],
+          "lengths": [
+            2
+          ],
+          "quiz": 0
+        },
+        "status": null
+      },
+      {
+        "mode": "CLASSIC",
+        "flag": "hosts_secured",
+        "target": "o14-02",
+        "before": {
+          "room": "s34",
+          "completed": "o14-01",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "ready"
+            ],
+            [
+              "elway",
+              "waiting"
+            ]
+          ],
+          "valid": true,
+          "specimen": null,
+          "profiles": [
+            "silas"
+          ],
+          "lengths": [
+            2
+          ],
+          "quiz": 0
+        },
+        "state": {
+          "room": "s34",
+          "completed": "o14-02",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "following"
+            ],
+            [
+              "elway",
+              "following"
+            ]
+          ],
+          "valid": true,
+          "specimen": null
+        },
+        "shown": "o14-02",
+        "witness": {
+          "muller": "Muller fait partie de l’équipe chargée de ramener Adams et Elway.",
+          "dave": "Dave accompagne la remontée des deux porteurs vers la surface."
+        },
+        "after": {
+          "room": "s34",
+          "completed": "o14-02",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "following"
+            ],
+            [
+              "elway",
+              "following"
+            ]
+          ],
+          "valid": true,
+          "specimen": null,
+          "profiles": [
+            "silas",
+            "muller",
+            "dave"
+          ],
+          "lengths": [
+            2,
+            1,
+            1
+          ],
+          "quiz": 0
+        },
+        "reloaded": {
+          "room": "s34",
+          "completed": "o14-02",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "following"
+            ],
+            [
+              "elway",
+              "following"
+            ]
+          ],
+          "valid": true,
+          "specimen": null,
+          "profiles": [
+            "silas",
+            "muller",
+            "dave"
+          ],
+          "lengths": [
+            2,
+            1,
+            1
+          ],
+          "quiz": 0
+        },
+        "status": null
+      },
+      {
+        "mode": "CLASSIC",
+        "flag": "beacon_lit",
+        "target": "o15-03",
+        "before": {
+          "room": "s11",
+          "completed": "o15-02",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "following"
+            ],
+            [
+              "elway",
+              "following"
+            ]
+          ],
+          "valid": true,
+          "specimen": null,
+          "profiles": [
+            "silas",
+            "muller",
+            "dave"
+          ],
+          "lengths": [
+            2,
+            1,
+            1
+          ],
+          "quiz": 0
+        },
+        "state": {
+          "room": "s11",
+          "completed": "o15-03",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "following"
+            ],
+            [
+              "elway",
+              "following"
+            ]
+          ],
+          "valid": true,
+          "specimen": null
+        },
+        "shown": "o15-03",
+        "witness": {
+          "manning": "Manning donne la priorité aux deux brancards pour l’embarquement."
+        },
+        "after": {
+          "room": "s11",
+          "completed": "o15-03",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "following"
+            ],
+            [
+              "elway",
+              "following"
+            ]
+          ],
+          "valid": true,
+          "specimen": null,
+          "profiles": [
+            "silas",
+            "muller",
+            "dave",
+            "manning"
+          ],
+          "lengths": [
+            2,
+            1,
+            1,
+            1
+          ],
+          "quiz": 0
+        },
+        "reloaded": {
+          "room": "s11",
+          "completed": "o15-03",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "following"
+            ],
+            [
+              "elway",
+              "following"
+            ]
+          ],
+          "valid": true,
+          "specimen": null,
+          "profiles": [
+            "silas",
+            "muller",
+            "dave",
+            "manning"
+          ],
+          "lengths": [
+            2,
+            1,
+            1,
+            1
+          ],
+          "quiz": 0
+        },
+        "status": null
+      },
+      {
+        "mode": "CLASSIC",
+        "flag": "aboard",
+        "target": "device-embark",
+        "before": {
+          "room": "s37",
+          "completed": "o15-03",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "following"
+            ],
+            [
+              "elway",
+              "following"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "stunned",
+            "alive": true
+          },
+          "profiles": [
+            "silas",
+            "muller",
+            "dave",
+            "manning"
+          ],
+          "lengths": [
+            2,
+            1,
+            1,
+            1
+          ],
+          "quiz": 0
+        },
+        "state": {
+          "room": "s37",
+          "completed": "o15-03",
+          "roles": [],
+          "order": "follow",
+          "aboard": true,
+          "hosts": [
+            [
+              "adams",
+              "aboard"
+            ],
+            [
+              "elway",
+              "aboard"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "stunned",
+            "alive": true
+          }
+        },
+        "shown": null,
+        "witness": {},
+        "after": {
+          "room": "s37",
+          "completed": "o15-03",
+          "roles": [],
+          "order": "follow",
+          "aboard": true,
+          "hosts": [
+            [
+              "adams",
+              "aboard"
+            ],
+            [
+              "elway",
+              "aboard"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "stunned",
+            "alive": true
+          },
+          "profiles": [
+            "silas",
+            "muller",
+            "dave",
+            "manning"
+          ],
+          "lengths": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "quiz": 0
+        },
+        "reloaded": {
+          "room": "s37",
+          "completed": "o15-03",
+          "roles": [],
+          "order": "follow",
+          "aboard": true,
+          "hosts": [
+            [
+              "adams",
+              "aboard"
+            ],
+            [
+              "elway",
+              "aboard"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "stunned",
+            "alive": true
+          },
+          "profiles": [
+            "silas",
+            "muller",
+            "dave",
+            "manning"
+          ],
+          "lengths": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "quiz": 0
+        },
+        "status": {
+          "count": 2,
+          "heading": "Arrimage terminé · 2 / 2 brancards arrimés",
+          "note": "Une fois les deux porteurs à bord, Manning veille sur la rampe.",
+          "order": "Demander à Manning d’attendre"
+        }
+      },
+      {
+        "mode": "CLASSIC",
+        "flag": "live_capture",
+        "target": "o16-01",
+        "before": {
+          "room": "s37",
+          "completed": "o15-03",
+          "roles": [],
+          "order": "follow",
+          "aboard": true,
+          "hosts": [
+            [
+              "adams",
+              "aboard"
+            ],
+            [
+              "elway",
+              "aboard"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "stunned",
+            "alive": true
+          },
+          "profiles": [
+            "silas",
+            "muller",
+            "dave",
+            "manning"
+          ],
+          "lengths": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "quiz": 0
+        },
+        "state": {
+          "room": "s37",
+          "completed": "o16-01",
+          "roles": [],
+          "order": "follow",
+          "aboard": true,
+          "hosts": [
+            [
+              "adams",
+              "aboard"
+            ],
+            [
+              "elway",
+              "aboard"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "captured",
+            "alive": true
+          }
+        },
+        "shown": "o16-01",
+        "witness": {
+          "pritchett": "Un adulte entre avant la fermeture de la porte. Pritchett meurt dans l’allée de la navette.",
+          "muller": "Dans la soute, Muller et Dave repoussent l’intrus. Le rapport perd ensuite la trace de Muller.",
+          "dave": "Dave et Muller repoussent l’adulte qui menace Decker. La suite du parcours de Dave reste inconnue.",
+          "manning": "Après l’intervention de Muller et Dave, Manning immobilise le spécimen et ordonne sa mise en cage. Le caisson se ferme sur l’adulte vivant."
+        },
+        "after": {
+          "room": "s37",
+          "completed": "o16-01",
+          "roles": [],
+          "order": "follow",
+          "aboard": true,
+          "hosts": [
+            [
+              "adams",
+              "aboard"
+            ],
+            [
+              "elway",
+              "aboard"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "captured",
+            "alive": true
+          },
+          "profiles": [
+            "silas",
+            "muller",
+            "dave",
+            "pritchett",
+            "manning"
+          ],
+          "lengths": [
+            2,
+            3,
+            3,
+            2,
+            3
+          ],
+          "quiz": 4
+        },
+        "reloaded": {
+          "room": "s37",
+          "completed": "o16-01",
+          "roles": [],
+          "order": "follow",
+          "aboard": true,
+          "hosts": [
+            [
+              "adams",
+              "aboard"
+            ],
+            [
+              "elway",
+              "aboard"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "captured",
+            "alive": true
+          },
+          "profiles": [
+            "silas",
+            "muller",
+            "dave",
+            "pritchett",
+            "manning"
+          ],
+          "lengths": [
+            2,
+            3,
+            3,
+            2,
+            3
+          ],
+          "quiz": 4
+        },
+        "status": {
+          "count": 2,
+          "heading": "Spécimen vivant à bord · 2 / 2 brancards arrimés",
+          "note": "Après l’intervention de Muller et Dave, Manning immobilise le spécimen et ordonne sa mise en cage. Le caisson se ferme sur l’adulte vivant.",
+          "order": null
+        }
+      },
+      {
+        "mode": "CLASSIC",
+        "flag": "specimens_delivered",
+        "target": "o17-01",
+        "before": {
+          "room": "s38",
+          "completed": "o16-01",
+          "roles": [
+            "rollins"
+          ],
+          "order": "follow",
+          "aboard": true,
+          "hosts": [
+            [
+              "adams",
+              "aboard"
+            ],
+            [
+              "elway",
+              "aboard"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "captured",
+            "alive": true
+          },
+          "profiles": [
+            "silas",
+            "muller",
+            "dave",
+            "pritchett",
+            "manning"
+          ],
+          "lengths": [
+            2,
+            3,
+            3,
+            2,
+            3
+          ],
+          "quiz": 4
+        },
+        "state": {
+          "room": "s38",
+          "completed": "o17-01",
+          "roles": [
+            "rollins"
+          ],
+          "order": "follow",
+          "aboard": true,
+          "hosts": [
+            [
+              "adams",
+              "aboard"
+            ],
+            [
+              "elway",
+              "aboard"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "captured",
+            "alive": true
+          }
+        },
+        "shown": "o17-01",
+        "witness": {
+          "manning": "Manning fait maîtriser Decker. Rollins récupère le caisson et les deux porteurs en stase."
+        },
+        "after": {
+          "room": "s38",
+          "completed": "o17-01",
+          "roles": [
+            "rollins"
+          ],
+          "order": "follow",
+          "aboard": true,
+          "hosts": [
+            [
+              "adams",
+              "aboard"
+            ],
+            [
+              "elway",
+              "aboard"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "captured",
+            "alive": true
+          },
+          "profiles": [
+            "silas",
+            "muller",
+            "dave",
+            "pritchett",
+            "manning"
+          ],
+          "lengths": [
+            2,
+            3,
+            3,
+            2,
+            4
+          ],
+          "quiz": 5
+        },
+        "reloaded": {
+          "room": "s38",
+          "completed": "o17-01",
+          "roles": [
+            "rollins"
+          ],
+          "order": "follow",
+          "aboard": true,
+          "hosts": [
+            [
+              "adams",
+              "aboard"
+            ],
+            [
+              "elway",
+              "aboard"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "captured",
+            "alive": true
+          },
+          "profiles": [
+            "silas",
+            "muller",
+            "dave",
+            "pritchett",
+            "manning"
+          ],
+          "lengths": [
+            2,
+            3,
+            3,
+            2,
+            4
+          ],
+          "quiz": 5
+        },
+        "status": {
+          "count": 2,
+          "heading": "Transfert confirmé · 2 / 2 brancards arrimés",
+          "note": "Manning fait maîtriser Decker. Rollins récupère le caisson et les deux porteurs en stase.",
+          "order": null
+        }
+      }
+    ],
+    "orders": [
+      {
+        "mode": "HYBRID",
+        "save": "s37",
+        "before": {
+          "room": "s37",
+          "completed": "o15-03",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "following"
+            ],
+            [
+              "elway",
+              "following"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "hunt",
+            "alive": true
+          }
+        },
+        "main": {
+          "count": 0,
+          "heading": "Embarquement · 0 / 2 brancards arrimés",
+          "note": "Manning donne la priorité aux deux brancards pour l’embarquement.",
+          "order": "Demander à Manning d’attendre"
+        },
+        "held": {
+          "room": "s37",
+          "completed": "o15-03",
+          "roles": [],
+          "order": "hold",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "following"
+            ],
+            [
+              "elway",
+              "following"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "hunt",
+            "alive": true
+          }
+        },
+        "reload": {
+          "room": "s37",
+          "completed": "o15-03",
+          "roles": [],
+          "order": "hold",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "following"
+            ],
+            [
+              "elway",
+              "following"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "hunt",
+            "alive": true
+          }
+        },
+        "heldPanel": {
+          "count": 0,
+          "heading": "Embarquement · 0 / 2 brancards arrimés",
+          "note": "Manning donne la priorité aux deux brancards pour l’embarquement.",
+          "order": "Rappeler Manning"
+        },
+        "follow": {
+          "room": "s37",
+          "completed": "o15-03",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "following"
+            ],
+            [
+              "elway",
+              "following"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "hunt",
+            "alive": true
+          }
+        },
+        "reloadFollow": {
+          "room": "s37",
+          "completed": "o15-03",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "following"
+            ],
+            [
+              "elway",
+              "following"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "hunt",
+            "alive": true
+          }
+        }
+      },
+      {
+        "mode": "HYBRID",
+        "save": "aboard",
+        "before": {
+          "room": "s37",
+          "completed": "o15-03",
+          "roles": [],
+          "order": "follow",
+          "aboard": true,
+          "hosts": [
+            [
+              "adams",
+              "aboard"
+            ],
+            [
+              "elway",
+              "aboard"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "stunned",
+            "alive": true
+          }
+        },
+        "main": {
+          "count": 2,
+          "heading": "Arrimage terminé · 2 / 2 brancards arrimés",
+          "note": "Une fois les deux porteurs à bord, Manning veille sur la rampe.",
+          "order": "Demander à Manning d’attendre"
+        },
+        "held": {
+          "room": "s37",
+          "completed": "o15-03",
+          "roles": [],
+          "order": "hold",
+          "aboard": true,
+          "hosts": [
+            [
+              "adams",
+              "aboard"
+            ],
+            [
+              "elway",
+              "aboard"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "stunned",
+            "alive": true
+          }
+        },
+        "reload": {
+          "room": "s37",
+          "completed": "o15-03",
+          "roles": [],
+          "order": "hold",
+          "aboard": true,
+          "hosts": [
+            [
+              "adams",
+              "aboard"
+            ],
+            [
+              "elway",
+              "aboard"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "stunned",
+            "alive": true
+          }
+        },
+        "heldPanel": {
+          "count": 2,
+          "heading": "Arrimage terminé · 2 / 2 brancards arrimés",
+          "note": "Une fois les deux porteurs à bord, Manning veille sur la rampe.",
+          "order": "Rappeler Manning"
+        },
+        "follow": {
+          "room": "s37",
+          "completed": "o15-03",
+          "roles": [],
+          "order": "follow",
+          "aboard": true,
+          "hosts": [
+            [
+              "adams",
+              "aboard"
+            ],
+            [
+              "elway",
+              "aboard"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "stunned",
+            "alive": true
+          }
+        },
+        "reloadFollow": {
+          "room": "s37",
+          "completed": "o15-03",
+          "roles": [],
+          "order": "follow",
+          "aboard": true,
+          "hosts": [
+            [
+              "adams",
+              "aboard"
+            ],
+            [
+              "elway",
+              "aboard"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "stunned",
+            "alive": true
+          }
+        }
+      },
+      {
+        "mode": "CLASSIC",
+        "save": "s37",
+        "before": {
+          "room": "s37",
+          "completed": "o15-03",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "following"
+            ],
+            [
+              "elway",
+              "following"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "hunt",
+            "alive": true
+          }
+        },
+        "main": {
+          "count": 0,
+          "heading": "Embarquement · 0 / 2 brancards arrimés",
+          "note": "Manning donne la priorité aux deux brancards pour l’embarquement.",
+          "order": "Demander à Manning d’attendre"
+        },
+        "held": {
+          "room": "s37",
+          "completed": "o15-03",
+          "roles": [],
+          "order": "hold",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "following"
+            ],
+            [
+              "elway",
+              "following"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "hunt",
+            "alive": true
+          }
+        },
+        "reload": {
+          "room": "s37",
+          "completed": "o15-03",
+          "roles": [],
+          "order": "hold",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "following"
+            ],
+            [
+              "elway",
+              "following"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "hunt",
+            "alive": true
+          }
+        },
+        "heldPanel": {
+          "count": 0,
+          "heading": "Embarquement · 0 / 2 brancards arrimés",
+          "note": "Manning donne la priorité aux deux brancards pour l’embarquement.",
+          "order": "Rappeler Manning"
+        },
+        "follow": {
+          "room": "s37",
+          "completed": "o15-03",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "following"
+            ],
+            [
+              "elway",
+              "following"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "hunt",
+            "alive": true
+          }
+        },
+        "reloadFollow": {
+          "room": "s37",
+          "completed": "o15-03",
+          "roles": [],
+          "order": "follow",
+          "aboard": false,
+          "hosts": [
+            [
+              "adams",
+              "following"
+            ],
+            [
+              "elway",
+              "following"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "hunt",
+            "alive": true
+          }
+        }
+      },
+      {
+        "mode": "CLASSIC",
+        "save": "aboard",
+        "before": {
+          "room": "s37",
+          "completed": "o15-03",
+          "roles": [],
+          "order": "follow",
+          "aboard": true,
+          "hosts": [
+            [
+              "adams",
+              "aboard"
+            ],
+            [
+              "elway",
+              "aboard"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "stunned",
+            "alive": true
+          }
+        },
+        "main": {
+          "count": 2,
+          "heading": "Arrimage terminé · 2 / 2 brancards arrimés",
+          "note": "Une fois les deux porteurs à bord, Manning veille sur la rampe.",
+          "order": "Demander à Manning d’attendre"
+        },
+        "held": {
+          "room": "s37",
+          "completed": "o15-03",
+          "roles": [],
+          "order": "hold",
+          "aboard": true,
+          "hosts": [
+            [
+              "adams",
+              "aboard"
+            ],
+            [
+              "elway",
+              "aboard"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "stunned",
+            "alive": true
+          }
+        },
+        "reload": {
+          "room": "s37",
+          "completed": "o15-03",
+          "roles": [],
+          "order": "hold",
+          "aboard": true,
+          "hosts": [
+            [
+              "adams",
+              "aboard"
+            ],
+            [
+              "elway",
+              "aboard"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "stunned",
+            "alive": true
+          }
+        },
+        "heldPanel": {
+          "count": 2,
+          "heading": "Arrimage terminé · 2 / 2 brancards arrimés",
+          "note": "Une fois les deux porteurs à bord, Manning veille sur la rampe.",
+          "order": "Rappeler Manning"
+        },
+        "follow": {
+          "room": "s37",
+          "completed": "o15-03",
+          "roles": [],
+          "order": "follow",
+          "aboard": true,
+          "hosts": [
+            [
+              "adams",
+              "aboard"
+            ],
+            [
+              "elway",
+              "aboard"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "stunned",
+            "alive": true
+          }
+        },
+        "reloadFollow": {
+          "room": "s37",
+          "completed": "o15-03",
+          "roles": [],
+          "order": "follow",
+          "aboard": true,
+          "hosts": [
+            [
+              "adams",
+              "aboard"
+            ],
+            [
+              "elway",
+              "aboard"
+            ]
+          ],
+          "valid": true,
+          "specimen": {
+            "id": "s37-e0",
+            "mode": "stunned",
+            "alive": true
+          }
+        }
+      }
+    ],
+    "quizzes": [
+      {
+        "mode": "HYBRID",
+        "save": "live_capture",
+        "wrong": {
+          "count": 0,
+          "feedback": "Il manque une étape avant « Perte du pilote ». Relisez les témoignages."
+        },
+        "solved": {
+          "count": 3,
+          "feedback": "Chronologie rétablie."
+        },
+        "restarted": {
+          "count": 0,
+          "feedback": ""
+        }
+      },
+      {
+        "mode": "HYBRID",
+        "save": "specimens_delivered",
+        "wrong": {
+          "count": 0,
+          "feedback": "Il manque une étape avant « Fermeture du caisson ». Relisez les témoignages."
+        },
+        "solved": {
+          "count": 4,
+          "feedback": "Chronologie rétablie."
+        },
+        "restarted": {
+          "count": 0,
+          "feedback": ""
+        }
+      },
+      {
+        "mode": "CLASSIC",
+        "save": "live_capture",
+        "wrong": {
+          "count": 0,
+          "feedback": "Il manque une étape avant « Perte du pilote ». Relisez les témoignages."
+        },
+        "solved": {
+          "count": 3,
+          "feedback": "Chronologie rétablie."
+        },
+        "restarted": {
+          "count": 0,
+          "feedback": ""
+        }
+      },
+      {
+        "mode": "CLASSIC",
+        "save": "specimens_delivered",
+        "wrong": {
+          "count": 0,
+          "feedback": "Il manque une étape avant « Fermeture du caisson ». Relisez les témoignages."
+        },
+        "solved": {
+          "count": 4,
+          "feedback": "Chronologie rétablie."
+        },
+        "restarted": {
+          "count": 0,
+          "feedback": ""
+        }
+      }
+    ],
+    "gestures": [
+      {
+        "mode": "HYBRID",
+        "id": "silas",
+        "series": [
+          {
+            "id": "silas",
+            "x": 243.60939025878906,
+            "y": 586.5908610026042,
+            "height": 303.9828186035156,
+            "phase": 0,
+            "inside": true
+          },
+          {
+            "id": "silas-archive-1",
+            "x": 243.60938262939453,
+            "y": 586.5771993001301,
+            "height": 303.98963928222656,
+            "phase": 1,
+            "inside": true
+          },
+          {
+            "id": "silas-archive-2",
+            "x": 243.609375,
+            "y": 586.5818684895833,
+            "height": 303.9807891845703,
+            "phase": 2,
+            "inside": true
+          },
+          {
+            "id": "silas-archive-1",
+            "x": 243.60938262939453,
+            "y": 586.5771993001301,
+            "height": 303.98963928222656,
+            "phase": 1,
+            "inside": true
+          },
+          {
+            "id": "silas",
+            "x": 243.60939025878906,
+            "y": 586.5908610026042,
+            "height": 303.9828186035156,
+            "phase": 0,
+            "inside": true
+          }
+        ],
+        "profiles": [
+          "silas",
+          "muller",
+          "dave",
+          "pritchett",
+          "manning"
+        ],
+        "lengths": [
+          2,
+          3,
+          3,
+          2,
+          4
+        ],
+        "quiz": 5,
+        "filtered": [
+          "silas"
+        ],
+        "disabled": false
+      },
+      {
+        "mode": "HYBRID",
+        "id": "muller",
+        "series": [
+          {
+            "id": "muller",
+            "x": 241.99999237060547,
+            "y": 530.6312662760416,
+            "height": 182.9883270263672,
+            "phase": 0,
+            "inside": true
+          },
+          {
+            "id": "muller-archive-1",
+            "x": 242,
+            "y": 530.624267578125,
+            "height": 182.97283935546875,
+            "phase": 1,
+            "inside": true
+          },
+          {
+            "id": "muller-archive-2",
+            "x": 241.99999240785837,
+            "y": 530.6131591796875,
+            "height": 182.98493213951588,
+            "phase": 2,
+            "inside": true
+          },
+          {
+            "id": "muller-archive-1",
+            "x": 242,
+            "y": 530.624267578125,
+            "height": 182.97283935546875,
+            "phase": 1,
+            "inside": true
+          },
+          {
+            "id": "muller",
+            "x": 241.99999237060547,
+            "y": 530.6312662760416,
+            "height": 182.9883270263672,
+            "phase": 0,
+            "inside": true
+          }
+        ],
+        "profiles": [
+          "silas",
+          "muller",
+          "dave",
+          "pritchett",
+          "manning"
+        ],
+        "lengths": [
+          2,
+          3,
+          3,
+          2,
+          4
+        ],
+        "quiz": 5,
+        "filtered": [
+          "muller",
+          "dave",
+          "manning"
+        ],
+        "disabled": false
+      },
+      {
+        "mode": "HYBRID",
+        "id": "dave",
+        "series": [
+          {
+            "id": "dave",
+            "x": 610.0000152587891,
+            "y": 530.6197204589844,
+            "height": 182.98980712890625,
+            "phase": 0,
+            "inside": true
+          },
+          {
+            "id": "dave-archive-1",
+            "x": 610.0000152587891,
+            "y": 530.6280212402344,
+            "height": 182.9970703125,
+            "phase": 1,
+            "inside": true
+          },
+          {
+            "id": "dave-archive-2",
+            "x": 610,
+            "y": 530.6316833496094,
+            "height": 182.99417114257812,
+            "phase": 2,
+            "inside": true
+          },
+          {
+            "id": "dave-archive-1",
+            "x": 610.0000152587891,
+            "y": 530.6280212402344,
+            "height": 182.9970703125,
+            "phase": 1,
+            "inside": true
+          },
+          {
+            "id": "dave",
+            "x": 610.0000152587891,
+            "y": 530.6197204589844,
+            "height": 182.98980712890625,
+            "phase": 0,
+            "inside": true
+          }
+        ],
+        "profiles": [
+          "silas",
+          "muller",
+          "dave",
+          "pritchett",
+          "manning"
+        ],
+        "lengths": [
+          2,
+          3,
+          3,
+          2,
+          4
+        ],
+        "quiz": 5,
+        "filtered": [
+          "muller",
+          "dave",
+          "manning"
+        ],
+        "disabled": false
+      },
+      {
+        "mode": "HYBRID",
+        "id": "pritchett",
+        "series": [
+          {
+            "id": "pritchett",
+            "x": 243.609375,
+            "y": 634.7323404947917,
+            "height": 303.9814453125,
+            "phase": 0,
+            "inside": true
+          },
+          {
+            "id": "pritchett-archive-1",
+            "x": 243.609375,
+            "y": 634.7271321614583,
+            "height": 303.9807891845703,
+            "phase": 1,
+            "inside": true
+          },
+          {
+            "id": "pritchett-archive-2",
+            "x": 243.609375,
+            "y": 634.7359924316406,
+            "height": 303.9814453125,
+            "phase": 2,
+            "inside": true
+          },
+          {
+            "id": "pritchett-archive-1",
+            "x": 243.609375,
+            "y": 634.7271321614583,
+            "height": 303.9807891845703,
+            "phase": 1,
+            "inside": true
+          },
+          {
+            "id": "pritchett",
+            "x": 243.609375,
+            "y": 634.7323404947917,
+            "height": 303.9814453125,
+            "phase": 0,
+            "inside": true
+          }
+        ],
+        "profiles": [
+          "silas",
+          "muller",
+          "dave",
+          "pritchett",
+          "manning"
+        ],
+        "lengths": [
+          2,
+          3,
+          3,
+          2,
+          4
+        ],
+        "quiz": 5,
+        "filtered": [
+          "pritchett"
+        ],
+        "disabled": false
+      },
+      {
+        "mode": "HYBRID",
+        "id": "manning",
+        "series": [
+          {
+            "id": "manning",
+            "x": 886,
+            "y": 530.6120910644531,
+            "height": 182.98495483398438,
+            "phase": 0,
+            "inside": true
+          },
+          {
+            "id": "manning-archive-1",
+            "x": 886,
+            "y": 530.630615234375,
+            "height": 182.99560546875,
+            "phase": 1,
+            "inside": true
+          },
+          {
+            "id": "manning-archive-2",
+            "x": 885.9999847412109,
+            "y": 530.6120910644531,
+            "height": 182.98495483398438,
+            "phase": 2,
+            "inside": true
+          },
+          {
+            "id": "manning-archive-1",
+            "x": 886,
+            "y": 530.630615234375,
+            "height": 182.99560546875,
+            "phase": 1,
+            "inside": true
+          },
+          {
+            "id": "manning",
+            "x": 886,
+            "y": 530.6120910644531,
+            "height": 182.98495483398438,
+            "phase": 0,
+            "inside": true
+          }
+        ],
+        "profiles": [
+          "silas",
+          "muller",
+          "dave",
+          "pritchett",
+          "manning"
+        ],
+        "lengths": [
+          2,
+          3,
+          3,
+          2,
+          4
+        ],
+        "quiz": 5,
+        "filtered": [
+          "silas",
+          "manning"
+        ],
+        "disabled": false
+      },
+      {
+        "mode": "CLASSIC",
+        "id": "silas",
+        "series": [
+          {
+            "id": "silas",
+            "x": 243.60939025878906,
+            "y": 586.5908610026042,
+            "height": 303.9828186035156,
+            "phase": 0,
+            "inside": true
+          },
+          {
+            "id": "silas-archive-1",
+            "x": 243.60938262939453,
+            "y": 586.5771993001301,
+            "height": 303.98963928222656,
+            "phase": 1,
+            "inside": true
+          },
+          {
+            "id": "silas-archive-2",
+            "x": 243.609375,
+            "y": 586.5818684895833,
+            "height": 303.9807891845703,
+            "phase": 2,
+            "inside": true
+          },
+          {
+            "id": "silas-archive-1",
+            "x": 243.60938262939453,
+            "y": 586.5771993001301,
+            "height": 303.98963928222656,
+            "phase": 1,
+            "inside": true
+          },
+          {
+            "id": "silas",
+            "x": 243.60939025878906,
+            "y": 586.5908610026042,
+            "height": 303.9828186035156,
+            "phase": 0,
+            "inside": true
+          }
+        ],
+        "profiles": [
+          "silas",
+          "muller",
+          "dave",
+          "pritchett",
+          "manning"
+        ],
+        "lengths": [
+          2,
+          3,
+          3,
+          2,
+          4
+        ],
+        "quiz": 5,
+        "filtered": [
+          "silas"
+        ],
+        "disabled": false
+      },
+      {
+        "mode": "CLASSIC",
+        "id": "muller",
+        "series": [
+          {
+            "id": "muller",
+            "x": 241.99999237060547,
+            "y": 530.6312662760416,
+            "height": 182.9883270263672,
+            "phase": 0,
+            "inside": true
+          },
+          {
+            "id": "muller-archive-1",
+            "x": 242,
+            "y": 530.624267578125,
+            "height": 182.97283935546875,
+            "phase": 1,
+            "inside": true
+          },
+          {
+            "id": "muller-archive-2",
+            "x": 241.99999240785837,
+            "y": 530.6131591796875,
+            "height": 182.98493213951588,
+            "phase": 2,
+            "inside": true
+          },
+          {
+            "id": "muller-archive-1",
+            "x": 242,
+            "y": 530.624267578125,
+            "height": 182.97283935546875,
+            "phase": 1,
+            "inside": true
+          },
+          {
+            "id": "muller",
+            "x": 241.99999237060547,
+            "y": 530.6312662760416,
+            "height": 182.9883270263672,
+            "phase": 0,
+            "inside": true
+          }
+        ],
+        "profiles": [
+          "silas",
+          "muller",
+          "dave",
+          "pritchett",
+          "manning"
+        ],
+        "lengths": [
+          2,
+          3,
+          3,
+          2,
+          4
+        ],
+        "quiz": 5,
+        "filtered": [
+          "muller",
+          "dave",
+          "manning"
+        ],
+        "disabled": false
+      },
+      {
+        "mode": "CLASSIC",
+        "id": "dave",
+        "series": [
+          {
+            "id": "dave",
+            "x": 610.0000152587891,
+            "y": 530.6197204589844,
+            "height": 182.98980712890625,
+            "phase": 0,
+            "inside": true
+          },
+          {
+            "id": "dave-archive-1",
+            "x": 610.0000152587891,
+            "y": 530.6280212402344,
+            "height": 182.9970703125,
+            "phase": 1,
+            "inside": true
+          },
+          {
+            "id": "dave-archive-2",
+            "x": 610,
+            "y": 530.6316833496094,
+            "height": 182.99417114257812,
+            "phase": 2,
+            "inside": true
+          },
+          {
+            "id": "dave-archive-1",
+            "x": 610.0000152587891,
+            "y": 530.6280212402344,
+            "height": 182.9970703125,
+            "phase": 1,
+            "inside": true
+          },
+          {
+            "id": "dave",
+            "x": 610.0000152587891,
+            "y": 530.6197204589844,
+            "height": 182.98980712890625,
+            "phase": 0,
+            "inside": true
+          }
+        ],
+        "profiles": [
+          "silas",
+          "muller",
+          "dave",
+          "pritchett",
+          "manning"
+        ],
+        "lengths": [
+          2,
+          3,
+          3,
+          2,
+          4
+        ],
+        "quiz": 5,
+        "filtered": [
+          "muller",
+          "dave",
+          "manning"
+        ],
+        "disabled": false
+      },
+      {
+        "mode": "CLASSIC",
+        "id": "pritchett",
+        "series": [
+          {
+            "id": "pritchett",
+            "x": 243.609375,
+            "y": 634.7323404947917,
+            "height": 303.9814453125,
+            "phase": 0,
+            "inside": true
+          },
+          {
+            "id": "pritchett-archive-1",
+            "x": 243.609375,
+            "y": 634.7271321614583,
+            "height": 303.9807891845703,
+            "phase": 1,
+            "inside": true
+          },
+          {
+            "id": "pritchett-archive-2",
+            "x": 243.609375,
+            "y": 634.7359924316406,
+            "height": 303.9814453125,
+            "phase": 2,
+            "inside": true
+          },
+          {
+            "id": "pritchett-archive-1",
+            "x": 243.609375,
+            "y": 634.7271321614583,
+            "height": 303.9807891845703,
+            "phase": 1,
+            "inside": true
+          },
+          {
+            "id": "pritchett",
+            "x": 243.609375,
+            "y": 634.7323404947917,
+            "height": 303.9814453125,
+            "phase": 0,
+            "inside": true
+          }
+        ],
+        "profiles": [
+          "silas",
+          "muller",
+          "dave",
+          "pritchett",
+          "manning"
+        ],
+        "lengths": [
+          2,
+          3,
+          3,
+          2,
+          4
+        ],
+        "quiz": 5,
+        "filtered": [
+          "pritchett"
+        ],
+        "disabled": false
+      },
+      {
+        "mode": "CLASSIC",
+        "id": "manning",
+        "series": [
+          {
+            "id": "manning",
+            "x": 886,
+            "y": 530.6120910644531,
+            "height": 182.98495483398438,
+            "phase": 0,
+            "inside": true
+          },
+          {
+            "id": "manning-archive-1",
+            "x": 886,
+            "y": 530.630615234375,
+            "height": 182.99560546875,
+            "phase": 1,
+            "inside": true
+          },
+          {
+            "id": "manning-archive-2",
+            "x": 885.9999847412109,
+            "y": 530.6120910644531,
+            "height": 182.98495483398438,
+            "phase": 2,
+            "inside": true
+          },
+          {
+            "id": "manning-archive-1",
+            "x": 886,
+            "y": 530.630615234375,
+            "height": 182.99560546875,
+            "phase": 1,
+            "inside": true
+          },
+          {
+            "id": "manning",
+            "x": 886,
+            "y": 530.6120910644531,
+            "height": 182.98495483398438,
+            "phase": 0,
+            "inside": true
+          }
+        ],
+        "profiles": [
+          "silas",
+          "muller",
+          "dave",
+          "pritchett",
+          "manning"
+        ],
+        "lengths": [
+          2,
+          3,
+          3,
+          2,
+          4
+        ],
+        "quiz": 5,
+        "filtered": [
+          "silas",
+          "manning"
+        ],
+        "disabled": false
+      }
+    ],
+    "reduced": [
+      {
+        "width": 390,
+        "height": 844,
+        "id": "silas",
+        "series": [
+          {
+            "id": "silas",
+            "x": 195,
+            "y": 531.203369140625,
+            "height": 146.994873046875,
+            "phase": 0,
+            "inside": true
+          },
+          {
+            "id": "silas-archive-1",
+            "x": 195.00000762939453,
+            "y": 531.1967976888021,
+            "height": 146.98374938964844,
+            "phase": 1,
+            "inside": true
+          },
+          {
+            "id": "silas-archive-2",
+            "x": 195,
+            "y": 531.1990458170573,
+            "height": 146.97265625,
+            "phase": 2,
+            "inside": true
+          },
+          {
+            "id": "silas",
+            "x": 195,
+            "y": 531.203369140625,
+            "height": 146.994873046875,
+            "phase": 0,
+            "inside": true
+          }
+        ],
+        "profiles": [
+          "silas",
+          "muller",
+          "dave",
+          "pritchett",
+          "manning"
+        ],
+        "lengths": [
+          2,
+          3,
+          3,
+          2,
+          3
+        ],
+        "quiz": 4,
+        "filtered": [
+          "silas"
+        ],
+        "disabled": true
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "id": "muller",
+        "series": [
+          {
+            "id": "muller",
+            "x": 195,
+            "y": 531.194091796875,
+            "height": 146.98870849609375,
+            "phase": 0,
+            "inside": true
+          },
+          {
+            "id": "muller-archive-1",
+            "x": 195,
+            "y": 531.2033081054688,
+            "height": 146.974365234375,
+            "phase": 1,
+            "inside": true
+          },
+          {
+            "id": "muller-archive-2",
+            "x": 194.99999237060547,
+            "y": 531.2076822916666,
+            "height": 146.98753356933594,
+            "phase": 2,
+            "inside": true
+          },
+          {
+            "id": "muller",
+            "x": 195,
+            "y": 531.194091796875,
+            "height": 146.98870849609375,
+            "phase": 0,
+            "inside": true
+          }
+        ],
+        "profiles": [
+          "silas",
+          "muller",
+          "dave",
+          "pritchett",
+          "manning"
+        ],
+        "lengths": [
+          2,
+          3,
+          3,
+          2,
+          3
+        ],
+        "quiz": 4,
+        "filtered": [
+          "muller",
+          "dave",
+          "manning"
+        ],
+        "disabled": true
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "id": "dave",
+        "series": [
+          {
+            "id": "dave",
+            "x": 195.00000762939453,
+            "y": 554.3211364746094,
+            "height": 146.97708129882812,
+            "phase": 0,
+            "inside": true
+          },
+          {
+            "id": "dave-archive-1",
+            "x": 194.99999237060547,
+            "y": 554.330810546875,
+            "height": 146.98974609375,
+            "phase": 1,
+            "inside": true
+          },
+          {
+            "id": "dave-archive-2",
+            "x": 195,
+            "y": 554.3337097167969,
+            "height": 146.9840087890625,
+            "phase": 2,
+            "inside": true
+          },
+          {
+            "id": "dave",
+            "x": 195.00000762939453,
+            "y": 554.3211364746094,
+            "height": 146.97708129882812,
+            "phase": 0,
+            "inside": true
+          }
+        ],
+        "profiles": [
+          "silas",
+          "muller",
+          "dave",
+          "pritchett",
+          "manning"
+        ],
+        "lengths": [
+          2,
+          3,
+          3,
+          2,
+          3
+        ],
+        "quiz": 4,
+        "filtered": [
+          "muller",
+          "dave",
+          "manning"
+        ],
+        "disabled": true
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "id": "pritchett",
+        "series": [
+          {
+            "id": "pritchett",
+            "x": 195,
+            "y": 561.5252278645834,
+            "height": 146.99102783203125,
+            "phase": 0,
+            "inside": true
+          },
+          {
+            "id": "pritchett-archive-1",
+            "x": 195,
+            "y": 561.522705078125,
+            "height": 146.99551391601562,
+            "phase": 1,
+            "inside": true
+          },
+          {
+            "id": "pritchett-archive-2",
+            "x": 195,
+            "y": 561.5225219726562,
+            "height": 146.99102783203125,
+            "phase": 2,
+            "inside": true
+          },
+          {
+            "id": "pritchett",
+            "x": 195,
+            "y": 561.5252278645834,
+            "height": 146.99102783203125,
+            "phase": 0,
+            "inside": true
+          }
+        ],
+        "profiles": [
+          "silas",
+          "muller",
+          "dave",
+          "pritchett",
+          "manning"
+        ],
+        "lengths": [
+          2,
+          3,
+          3,
+          2,
+          3
+        ],
+        "quiz": 4,
+        "filtered": [
+          "pritchett"
+        ],
+        "disabled": true
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "id": "manning",
+        "series": [
+          {
+            "id": "manning",
+            "x": 195,
+            "y": 554.0275065104166,
+            "height": 146.98753356933594,
+            "phase": 0,
+            "inside": true
+          },
+          {
+            "id": "manning-archive-1",
+            "x": 195,
+            "y": 554.038818359375,
+            "height": 146.99951171875,
+            "phase": 1,
+            "inside": true
+          },
+          {
+            "id": "manning-archive-2",
+            "x": 194.99999237060547,
+            "y": 554.0275065104166,
+            "height": 146.98753356933594,
+            "phase": 2,
+            "inside": true
+          },
+          {
+            "id": "manning",
+            "x": 195,
+            "y": 554.0275065104166,
+            "height": 146.98753356933594,
+            "phase": 0,
+            "inside": true
+          }
+        ],
+        "profiles": [
+          "silas",
+          "muller",
+          "dave",
+          "pritchett",
+          "manning"
+        ],
+        "lengths": [
+          2,
+          3,
+          3,
+          2,
+          3
+        ],
+        "quiz": 4,
+        "filtered": [
+          "silas",
+          "manning"
+        ],
+        "disabled": true
+      },
+      {
+        "width": 320,
+        "height": 690,
+        "id": "silas",
+        "series": [
+          {
+            "id": "silas",
+            "x": 160,
+            "y": 477.265869140625,
+            "height": 146.994873046875,
+            "phase": 0,
+            "inside": true
+          },
+          {
+            "id": "silas-archive-1",
+            "x": 160.00000762939453,
+            "y": 477.2592976888021,
+            "height": 146.98374938964844,
+            "phase": 1,
+            "inside": true
+          },
+          {
+            "id": "silas-archive-2",
+            "x": 160,
+            "y": 477.26154581705725,
+            "height": 146.97265625,
+            "phase": 2,
+            "inside": true
+          },
+          {
+            "id": "silas",
+            "x": 160,
+            "y": 477.265869140625,
+            "height": 146.994873046875,
+            "phase": 0,
+            "inside": true
+          }
+        ],
+        "profiles": [
+          "silas",
+          "muller",
+          "dave",
+          "pritchett",
+          "manning"
+        ],
+        "lengths": [
+          2,
+          3,
+          3,
+          2,
+          3
+        ],
+        "quiz": 4,
+        "filtered": [
+          "silas"
+        ],
+        "disabled": true
+      },
+      {
+        "width": 320,
+        "height": 690,
+        "id": "muller",
+        "series": [
+          {
+            "id": "muller",
+            "x": 160,
+            "y": 477.256591796875,
+            "height": 146.98870849609375,
+            "phase": 0,
+            "inside": true
+          },
+          {
+            "id": "muller-archive-1",
+            "x": 160,
+            "y": 477.26580810546875,
+            "height": 146.974365234375,
+            "phase": 1,
+            "inside": true
+          },
+          {
+            "id": "muller-archive-2",
+            "x": 159.9999962039292,
+            "y": 477.27018229166663,
+            "height": 146.9875222221017,
+            "phase": 2,
+            "inside": true
+          },
+          {
+            "id": "muller",
+            "x": 160,
+            "y": 477.256591796875,
+            "height": 146.98870849609375,
+            "phase": 0,
+            "inside": true
+          }
+        ],
+        "profiles": [
+          "silas",
+          "muller",
+          "dave",
+          "pritchett",
+          "manning"
+        ],
+        "lengths": [
+          2,
+          3,
+          3,
+          2,
+          3
+        ],
+        "quiz": 4,
+        "filtered": [
+          "muller",
+          "dave",
+          "manning"
+        ],
+        "disabled": true
+      },
+      {
+        "width": 320,
+        "height": 690,
+        "id": "dave",
+        "series": [
+          {
+            "id": "dave",
+            "x": 160.00000390037894,
+            "y": 477.3836364746094,
+            "height": 146.97709254920483,
+            "phase": 0,
+            "inside": true
+          },
+          {
+            "id": "dave-archive-1",
+            "x": 159.99999609962106,
+            "y": 477.393310546875,
+            "height": 146.98973488807678,
+            "phase": 1,
+            "inside": true
+          },
+          {
+            "id": "dave-archive-2",
+            "x": 160,
+            "y": 477.3962097167969,
+            "height": 146.9840087890625,
+            "phase": 2,
+            "inside": true
+          },
+          {
+            "id": "dave",
+            "x": 160.00000390037894,
+            "y": 477.3836364746094,
+            "height": 146.97709254920483,
+            "phase": 0,
+            "inside": true
+          }
+        ],
+        "profiles": [
+          "silas",
+          "muller",
+          "dave",
+          "pritchett",
+          "manning"
+        ],
+        "lengths": [
+          2,
+          3,
+          3,
+          2,
+          3
+        ],
+        "quiz": 4,
+        "filtered": [
+          "muller",
+          "dave",
+          "manning"
+        ],
+        "disabled": true
+      },
+      {
+        "width": 320,
+        "height": 690,
+        "id": "pritchett",
+        "series": [
+          {
+            "id": "pritchett",
+            "x": 160,
+            "y": 477.27522786458337,
+            "height": 146.99102783203125,
+            "phase": 0,
+            "inside": true
+          },
+          {
+            "id": "pritchett-archive-1",
+            "x": 160,
+            "y": 477.272705078125,
+            "height": 146.99551391601562,
+            "phase": 1,
+            "inside": true
+          },
+          {
+            "id": "pritchett-archive-2",
+            "x": 160,
+            "y": 477.27252197265625,
+            "height": 146.99102783203125,
+            "phase": 2,
+            "inside": true
+          },
+          {
+            "id": "pritchett",
+            "x": 160,
+            "y": 477.27522786458337,
+            "height": 146.99102783203125,
+            "phase": 0,
+            "inside": true
+          }
+        ],
+        "profiles": [
+          "silas",
+          "muller",
+          "dave",
+          "pritchett",
+          "manning"
+        ],
+        "lengths": [
+          2,
+          3,
+          3,
+          2,
+          3
+        ],
+        "quiz": 4,
+        "filtered": [
+          "pritchett"
+        ],
+        "disabled": true
+      },
+      {
+        "width": 320,
+        "height": 690,
+        "id": "manning",
+        "series": [
+          {
+            "id": "manning",
+            "x": 160,
+            "y": 476.98063151041663,
+            "height": 146.98753356933594,
+            "phase": 0,
+            "inside": true
+          },
+          {
+            "id": "manning-archive-1",
+            "x": 160,
+            "y": 476.991943359375,
+            "height": 146.99951171875,
+            "phase": 1,
+            "inside": true
+          },
+          {
+            "id": "manning-archive-2",
+            "x": 159.999996278435,
+            "y": 476.98063151041663,
+            "height": 146.9875222221017,
+            "phase": 2,
+            "inside": true
+          },
+          {
+            "id": "manning",
+            "x": 160,
+            "y": 476.98063151041663,
+            "height": 146.98753356933594,
+            "phase": 0,
+            "inside": true
+          }
+        ],
+        "profiles": [
+          "silas",
+          "muller",
+          "dave",
+          "pritchett",
+          "manning"
+        ],
+        "lengths": [
+          2,
+          3,
+          3,
+          2,
+          3
+        ],
+        "quiz": 4,
+        "filtered": [
+          "silas",
+          "manning"
+        ],
+        "disabled": true
+      }
+    ],
+    "routes": [
+      {
+        "mode": "HYBRID",
+        "save": "s01",
+        "links": {}
+      },
+      {
+        "mode": "HYBRID",
+        "save": "s21",
+        "links": {
+          "link-02": "Évacuation sanitaire · CarlyleLe carottier → Transport sanitaire",
+          "link-03": "Retour sur Terre · ChicagoTransport sanitaire → Commission · bureau de HarrimanNew Galveston → Terre · 47 jours de voyage annoncés à bord du Carlyle.",
+          "link-04": "Tram · ChicagoCommission · bureau de Harriman ↔ Appartement de Decker",
+          "link-06": "Départ à bord du transportAppartement de Decker → Coursive sous garde",
+          "link-10": "Descente vers New GalvestonBaie d’embarquement → Aire d’atterrissageNew Galveston · LV-178. Trois villes habitées. Le chantier de la quatrième, au nord, a été interrompu."
+        }
+      },
+      {
+        "mode": "HYBRID",
+        "save": "s37",
+        "links": {
+          "link-02": "Évacuation sanitaire · CarlyleLe carottier → Transport sanitaire",
+          "link-03": "Retour sur Terre · ChicagoTransport sanitaire → Commission · bureau de HarrimanNew Galveston → Terre · 47 jours de voyage annoncés à bord du Carlyle.",
+          "link-04": "Tram · ChicagoCommission · bureau de Harriman ↔ Appartement de Decker",
+          "link-06": "Départ à bord du transportAppartement de Decker → Coursive sous garde",
+          "link-10": "Descente vers New GalvestonBaie d’embarquement → Aire d’atterrissageNew Galveston · LV-178. Trois villes habitées. Le chantier de la quatrième, au nord, a été interrompu."
+        }
+      },
+      {
+        "mode": "HYBRID",
+        "save": "s38",
+        "links": {
+          "link-02": "Évacuation sanitaire · CarlyleLe carottier → Transport sanitaire",
+          "link-03": "Retour sur Terre · ChicagoTransport sanitaire → Commission · bureau de HarrimanNew Galveston → Terre · 47 jours de voyage annoncés à bord du Carlyle.",
+          "link-04": "Tram · ChicagoCommission · bureau de Harriman ↔ Appartement de Decker",
+          "link-06": "Départ à bord du transportAppartement de Decker → Coursive sous garde",
+          "link-10": "Descente vers New GalvestonBaie d’embarquement → Aire d’atterrissageNew Galveston · LV-178. Trois villes habitées. Le chantier de la quatrième, au nord, a été interrompu.",
+          "link-43": "Retour au transportSoute de la navette → Consigne cryogénique W-Y"
+        }
+      },
+      {
+        "mode": "CLASSIC",
+        "save": "s01",
+        "links": {}
+      },
+      {
+        "mode": "CLASSIC",
+        "save": "s21",
+        "links": {
+          "link-02": "Évacuation sanitaire · CarlyleLe carottier → Transport sanitaire",
+          "link-03": "Retour sur Terre · ChicagoTransport sanitaire → Commission · bureau de HarrimanNew Galveston → Terre · 47 jours de voyage annoncés à bord du Carlyle.",
+          "link-04": "Tram · ChicagoCommission · bureau de Harriman ↔ Appartement de Decker",
+          "link-06": "Départ à bord du transportAppartement de Decker → Coursive sous garde",
+          "link-10": "Descente vers New GalvestonBaie d’embarquement → Aire d’atterrissageNew Galveston · LV-178. Trois villes habitées. Le chantier de la quatrième, au nord, a été interrompu."
+        }
+      },
+      {
+        "mode": "CLASSIC",
+        "save": "s37",
+        "links": {
+          "link-02": "Évacuation sanitaire · CarlyleLe carottier → Transport sanitaire",
+          "link-03": "Retour sur Terre · ChicagoTransport sanitaire → Commission · bureau de HarrimanNew Galveston → Terre · 47 jours de voyage annoncés à bord du Carlyle.",
+          "link-04": "Tram · ChicagoCommission · bureau de Harriman ↔ Appartement de Decker",
+          "link-06": "Départ à bord du transportAppartement de Decker → Coursive sous garde",
+          "link-10": "Descente vers New GalvestonBaie d’embarquement → Aire d’atterrissageNew Galveston · LV-178. Trois villes habitées. Le chantier de la quatrième, au nord, a été interrompu."
+        }
+      },
+      {
+        "mode": "CLASSIC",
+        "save": "s38",
+        "links": {
+          "link-02": "Évacuation sanitaire · CarlyleLe carottier → Transport sanitaire",
+          "link-03": "Retour sur Terre · ChicagoTransport sanitaire → Commission · bureau de HarrimanNew Galveston → Terre · 47 jours de voyage annoncés à bord du Carlyle.",
+          "link-04": "Tram · ChicagoCommission · bureau de Harriman ↔ Appartement de Decker",
+          "link-06": "Départ à bord du transportAppartement de Decker → Coursive sous garde",
+          "link-10": "Descente vers New GalvestonBaie d’embarquement → Aire d’atterrissageNew Galveston · LV-178. Trois villes habitées. Le chantier de la quatrième, au nord, a été interrompu.",
+          "link-43": "Retour au transportSoute de la navette → Consigne cryogénique W-Y"
+        }
+      }
+    ],
+    "captures": {
+      "story-dig_seen.png": "f0bafd64d2ca932426af76dde5e67350340d4194aa4f4fe2e2d16a59f2480678",
+      "story-lift_lost.png": "5410de4727161220b69f8187a3607938f4df6ef3f28e1e5247fd8562b0c30efa",
+      "story-hosts_secured.png": "2e2cd8aa46d80a1a358b84a11d70c9be4a0380477fec95c091cbd181a9723e35",
+      "story-beacon_lit.png": "967641ec4f128e1577873f477503c83478ec5794f09184fd51473f6915277643",
+      "embark.png": "0f70823201471be85dd659d9d571aae1438130c9cf1a9d0fc1f09bfbc1b8da44",
+      "story-live_capture.png": "44b4df56f4ad8fd5e39dc9f9461195084967e89bd80658a2df6062a5c7e2161c",
+      "story-specimens_delivered.png": "d5b1d93cce06fb6eeeeaf7d2aa9e4f93b20d6953071550d10354bb313258e985",
+      "incidents.png": "7885dd86d8a0c7446a0604138874192af79b39448f547b0e6b9c0ad1b37aa773",
+      "silas-1.png": "e0c5c9a9d8217535b0ab3177cf4b7f18ea96f00b708f6665f50ed4eac0bf06f5",
+      "silas-2.png": "cb615ef3a0a16dd2b0380bbd94a16fef7abf9b9d07687adfe5f2f69b3bebafb9",
+      "muller-1.png": "8d93d4a3eabae3a3abd68dd74fd56517778274f11f86e044cd5ca1f61a9caeaa",
+      "muller-2.png": "5bcab2a766b3477168d89f8b84874d585a9a5a5ec924f99af3e897cf72e7200c",
+      "dave-1.png": "495dc6fa0945c8af905993c024e1925cd1fba486fe5ab4208f761e242776e42d",
+      "dave-2.png": "f3df54013a9881bd43cb26248cd725f6950de59ffa191c06203a85226ce9e743",
+      "pritchett-1.png": "6398848fe07fbb516de032fb8d9a88efe264c5990af337d1a171eafbb3bea96d",
+      "pritchett-2.png": "89058df582f3416dbca3f497859970e6ae410729eaa6aab4e25192e341c8d872",
+      "manning-1.png": "acb9f65a59613fd0386b199646b3ecdb51038aa2d9dcfe021c7d9834e0a15d38",
+      "manning-2.png": "26a00d86573ab8c105228731efd5370b8159b2aedd186c2653843aeac6c7da15",
+      "mobile-silas.png": "4fd152dca993a41d227285fcbbc66069052911a9550b2438e9d1b0718a33d5cc",
+      "mobile-muller.png": "75fb08f514de6aabcd451ff9fc5e56635afdab0da15e400279ed4e8590ccb7c7",
+      "mobile-dave.png": "a80f63eb65df9926376bb47e9d51f8d235d770b68896613722cbf1c6f9c22aa5",
+      "mobile-pritchett.png": "511b68a0131d5c8ab56f587106665153d6df234a17a328f17f4c418cbe64d51b",
+      "mobile-manning.png": "4167a8b3dc4a8b3ba9d24db4014f45a426e83b9fe538102646d74bfbeebc1918",
+      "mobile-story-390.png": "06cfa6c4b1b93fa35df392fbd6e4d0501d07ccf059fc0d88f2d54f92b728c6be",
+      "mobile-story-320.png": "fe3489f5ba8442260f7baa74cc756e2d4cc6978dc1431b9a5d731c1a3e23ef7a"
+    }
+  },
+  "chronologyReview": {
+    "date": "2026-12-14",
+    "scope": "État documentaire préalable à l’intégration. Les trois articles AvP Central relèvent de la même rédaction. Les rôles et leur dernier état documenté sont secondaires. Les fiches de production ne certifient ni une apparence ni la transposition intégrale du roman.",
+    "document": "docs/mer-des-chagrins-20261126/BIBLE_COMPLETION_20261126.json",
+    "sources": {
+      "plot": {
+        "url": "https://www.avpcentral.com/alien-sea-of-sorrows",
+        "tier": "secondary",
+        "status": 200,
+        "bytes": 91433,
+        "sha256": "2cd7b308ae92790177b73faf58af81cc3cb5726aa45e67b4d4ff34f9bec2f562"
+      },
+      "decker": {
+        "url": "https://www.avpcentral.com/alan-decker",
+        "tier": "secondary",
+        "status": 200,
+        "bytes": 63818,
+        "sha256": "dfd069addc2ade06dc252c61088e94470144963c70141c10732702ab42df78bf"
+      },
+      "titan": {
+        "url": "https://titanbooks.com/6484-alien-sea-of-sorrows-book-2/",
+        "tier": "primary",
+        "status": 200,
+        "bytes": 47348,
+        "sha256": "47f8b1adce1e46bc978d42c42410de3f3cd0890ef8067151112174d609db0e93"
+      },
+      "NOVEL-CH04": {
+        "url": "https://www.joblo.com/exclusive-book-preview-of-alien-sea-of-sorrows-178/",
+        "tier": "primary-authorized-excerpt",
+        "status": 200,
+        "bytes": 555594,
+        "sha256": "278e70cb6a6f803d85814271c56e214062e99f7b4615cde64983fa8570b25408"
+      },
+      "lv178": {
+        "url": "https://www.avpcentral.com/lv-178",
+        "tier": "secondary",
+        "status": 200,
+        "bytes": 57615,
+        "sha256": "f331c828620802bf8bbef5546496a41c1c6a03c32cc1a4b8b04253f136aebdf3"
+      },
+      "AUDIO-SAMPLE": {
+        "url": "https://m.media-amazon.com/images/G/02/AudibleUK/en_GB/cruk/email/merch/2019/May_AudibleNewcomersCompetition/ALIEN.pdf",
+        "tier": "primary-audio-script",
+        "review": "Exemplaire PDF local antérieur, pages imprimées 2 à 3 et 6. Variante audio distincte du roman.",
+        "bytes": 356632,
+        "sha256": "3d252bbf72131b4b6e8ab5c934a7d0318467fb43a7baa8e2dc8f8dfd50441845"
+      },
+      "PROJECT-FIDELITY": {
+        "path": "dlc/sea-of-sorrows/data/fidelity.json",
+        "tier": "project-primary",
+        "bytes": 17652,
+        "sha256": "d96799d500c58e5cad44cb9042aacc569fe7b998569f738f97bb6f9e58b28359"
+      },
+      "PROJECT-CAMPAIGN": {
+        "path": "dlc/sea-of-sorrows/data/campaign.json",
+        "tier": "project-primary",
+        "bytes": 391247,
+        "sha256": "9e6a975031967dc2a18709f24e6cc23523c2418c827c8af6ac09a63e6a0bddf0"
+      },
+      "PROJECT-CORE": {
+        "path": "dlc/sea-of-sorrows/src/core.js",
+        "tier": "project-primary",
+        "bytes": 88172,
+        "sha256": "987dfd21417803619c2dfbe655f9daba090684d88a27ae3f406cf7988fb7001d"
+      }
+    },
+    "roles": [
+      {
+        "id": "MER-PERS-silas-W02",
+        "name": "Nigel Silas",
+        "role": "Scientifique de la Compagnie, responsable des recherches dans la cité en ruines.",
+        "intervention": "Revient au poste de Cho avec des blessés et quatre disparus à signaler. Alerte sur les occupants de la cité. Condamne le premier puits.",
+        "lastKnown": "Meurt au poste après l’effondrement, du fait de Cho.",
+        "limits": "Le second ascenseur est découvert hors service par le groupe de Manning. Ne pas y placer Silas ni lui attribuer cette panne. Une confirmation différée par radio est une adaptation.",
+        "sources": [
+          "plot#descent-into-the-old-mine",
+          "plot#cho-silas-and-the-blown-elevator",
+          "plot#the-queen-chamber",
+          "plot#key-characters"
+        ],
+        "game": [
+          "s16",
+          "s21/dig_seen",
+          "s23/survey_complete",
+          "s30/lift_lost"
+        ]
+      },
+      {
+        "id": "MER-PERS-pritchett-W02",
+        "name": "Pritchett",
+        "role": "Pilote de la navette.",
+        "intervention": "Assure la descente de nuit, puis revient sur l’aire avant autorisation.",
+        "lastKnown": "Meurt dans l’allée de la navette lorsque l’adulte entre par la porte en cours de fermeture.",
+        "limits": "Ne pas le maintenir vivant après cette entrée ni lui attribuer le trajet suivant.",
+        "sources": [
+          "plot#descent-into-the-old-mine",
+          "plot#evacuation-and-the-live-capture",
+          "plot#mannings-mercenaries",
+          "decker#queen-chamber-and-evacuation"
+        ],
+        "game": [
+          "s11/beacon_lit",
+          "s37/embark",
+          "s37/live_capture"
+        ]
+      },
+      {
+        "id": "MER-PERS-muller-W02",
+        "name": "Muller",
+        "role": "Mercenaire de la remontée.",
+        "intervention": "Avec Dave, fait embarquer les deux hôtes puis repousse l’adulte qui vient d’entrer.",
+        "lastKnown": "Vivant au dernier geste décrit dans la navette. Devenir individuel ultérieur non précisé.",
+        "limits": "Aucune assignation personnelle d’un brancard ni survie à long terme établie. Le partage des tâches dans le jeu reste une adaptation.",
+        "sources": [
+          "plot#evacuation-and-the-live-capture",
+          "decker#queen-chamber-and-evacuation"
+        ],
+        "game": [
+          "s11/beacon_lit",
+          "s37/embark",
+          "s37/live_capture"
+        ]
+      },
+      {
+        "id": "MER-PERS-dave-W02",
+        "name": "Dave",
+        "role": "Mercenaire de la remontée.",
+        "intervention": "Avec Muller, fait embarquer les deux hôtes puis repousse l’adulte qui vient d’entrer.",
+        "lastKnown": "Vivant au dernier geste décrit dans la navette. Devenir individuel ultérieur non précisé.",
+        "limits": "Aucune assignation personnelle d’un brancard ni survie à long terme établie. Le partage des tâches dans le jeu reste une adaptation.",
+        "sources": [
+          "plot#evacuation-and-the-live-capture",
+          "decker#queen-chamber-and-evacuation"
+        ],
+        "game": [
+          "s11/beacon_lit",
+          "s37/embark",
+          "s37/live_capture"
+        ]
+      },
+      {
+        "id": "MER-PERS-manning-W03",
+        "name": "Manning",
+        "role": "Chef des mercenaires chargé de la prise vivante.",
+        "intervention": "Après le recul de l’intrus, l’immobilise à la mousse et ordonne sa mise en cage. Fait ensuite maîtriser Decker.",
+        "lastKnown": "Vivante à la réception de la cargaison, la même créature est remise avec les deux hôtes à Rollins. Manning demeure présent après la remise.",
+        "limits": "Distinguer le rôle de Manning du contrôle de Decker par le joueur. Un ordre de mise en cage ne désigne pas à lui seul la personne qui la verrouille.",
+        "sources": [
+          "plot#evacuation-and-the-live-capture",
+          "plot#mannings-mercenaries",
+          "plot#decker-back-to-hypersleep",
+          "decker#queen-chamber-and-evacuation",
+          "decker#aftermath"
+        ],
+        "game": [
+          "s37/embark",
+          "s37/live_capture",
+          "s38/specimens_delivered"
+        ]
+      },
+      {
+        "id": "MER-LIEU-s37-W04",
+        "name": "Soute de la navette",
+        "intervention": "Adams et Elway à bord, irruption de l’adulte, décès du pilote, intervention de Muller et Dave, intervention de Manning, mise en cage et transfert à Rollins.",
+        "limits": "Aucune confrontation directe du passage littéraire final. Le parcours en jeu peut condenser les étapes. S’abstenir d’une clôture de ce critère sur ces seuls résumés.",
+        "sources": [
+          "plot#evacuation-and-the-live-capture",
+          "plot#mannings-mercenaries",
+          "plot#decker-back-to-hypersleep",
+          "decker#queen-chamber-and-evacuation"
+        ],
+        "game": [
+          "s34/hosts_secured",
+          "s11/beacon_lit",
+          "s37/embark",
+          "s37/live_capture",
+          "s38/specimens_delivered"
+        ]
+      }
+    ],
+    "other": [
+      {
+        "ids": [
+          "MER-PERS-check-markowitz-W01",
+          "MER-PERS-check-herschel-W01"
+        ],
+        "evidence": "Deux soignants dégagent Decker après l’accident de carottage. Leur citation relève du résumé secondaire uniquement. Le chapitre 4 commence à bord du Carlyle, avec une soignante anonyme.",
+        "limits": "Le critère exige le texte primaire sur leur intervention et statut. Ne pas assimiler ces identités à la médecin ni au rôle composite medic.",
+        "sources": [
+          "plot#black-sand-and-the-sea-of-sorrows",
+          "NOVEL-CH04"
+        ],
+        "game": [
+          "s02/accident",
+          "s03/report_sent"
+        ]
+      },
+      {
+        "ids": [
+          "MER-PLANETE-lv178-W02",
+          "MER-PLANETE-earth-W02"
+        ],
+        "evidence": "Titan atteste l’identité New Galveston et LV-178, ainsi que les sables toxiques. La dernière phrase du chapitre 4 donne une durée de 47 jours vers la Terre. Les notices secondaires mentionnent trois villes, la quatrième projetée au nord, environ soixante miles de sables, Chicago et le Nouvel An 2497.",
+        "limits": "Les sources consultées ne donnent ni coordonnées, ni plan complet. Une durée ne donne pas la distance. La notice secondaire ne nomme aucun système stellaire pour LV-178.",
+        "sources": [
+          "titan",
+          "NOVEL-CH04",
+          "plot#the-report-and-earth",
+          "lv178#designation-and-setting",
+          "lv178#terraforming-and-new-galveston",
+          "lv178#sea-of-sorrows"
+        ],
+        "game": [
+          "s03/report_sent",
+          "s04/report_filed"
+        ]
+      }
+    ],
+    "audio": "Le scénario de Dirk Maggs fait intervenir Muller auprès de Manning dans le prélude et nomme Manning responsable de l’équipe. Cette scène audio ne documente ni la remontée ni la prise finale du roman.",
+    "format": "Chaque référence est identifiée par la source et, si disponible, son ancre HTML. Les repères de jeu indiquent une salle et son drapeau ou son dispositif, sans imposer une progression ni ajouter de figurant."
+  }
+}

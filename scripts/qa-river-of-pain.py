@@ -148,7 +148,7 @@ def main():
                 check("Slashless wrapper resolves its stylesheet",
                       page.locator('link[rel="stylesheet"]').evaluate("(el)=>el.href")==base+ROUTE+"integration.css")
                 check("Slashless wrapper resolves its integration script",
-                      page.locator('script[type="module"]').evaluate("(el)=>el.src")==base+ROUTE+"integration.js")
+                      page.locator('script[type="module"][src="/dlc/fleuve-de-la-douleur/integration.js"]').evaluate("(el)=>el.src")==base+ROUTE+"integration.js")
                 # ROP_APP becomes available before the iframe's load event.
                 # Wait for the real shell handler while its PNG requests finish.
                 page.locator("#river-loading").wait_for(state="hidden",timeout=30000)
@@ -191,7 +191,19 @@ def main():
                 report["fixture"]={"method":"Native Frontier file import","payload":FIXTURE}
                 page.locator("#return-title").click()
                 page.locator("#title-screen").wait_for(state="visible")
+                page.locator("#intro-v188").wait_for(state="detached")
                 if page.locator("#title-start").is_visible(): page.locator("#title-start").click()
+                page.locator("#title-dlc").wait_for(state="visible")
+                page.keyboard.press("Home")
+                extension_order=[]
+                for _ in range(8):
+                    focused=page.evaluate("document.activeElement?.id")
+                    extension_order.append(focused)
+                    if focused=="title-dlc": break
+                    page.keyboard.press("ArrowDown")
+                report["titleExtensionFocusOrder"]=extension_order
+                check("EXTENSIONS reachable using native title keyboard controls",extension_order[-1]=="title-dlc")
+                page.keyboard.press("Enter")
                 page.locator("#title-river-of-pain").wait_for(state="visible")
                 before=storage(page)
                 check("Native Frontier profile exists","atf-v47-profile-1" in before)

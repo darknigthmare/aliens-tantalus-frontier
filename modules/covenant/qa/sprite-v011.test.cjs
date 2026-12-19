@@ -1471,7 +1471,7 @@ function injuredHarness() {
 
 test('V025 preserves all 131 historical bindings and adds only sixteen intact paired Walter originals', () => {
   const root = path.join(__dirname, '../../..');
-  const raw = JSON.parse(fs.readFileSync(path.join(root, 'dlc/covenant/sprites-v011.json'), 'utf8'));
+  const raw = JSON.parse(fs.readFileSync(path.join(root, 'docs/covenant/history/RUNTIME_V025.json'), 'utf8'));
   const previous = JSON.parse(fs.readFileSync(path.join(root, 'docs/covenant/history/RUNTIME_V024.json'), 'utf8'));
   const source = JSON.parse(fs.readFileSync(path.join(root, 'assets/openai/sprites/alien-covenant-v025/manifest.json'), 'utf8'));
   const compiled = compileManifest(raw);
@@ -1605,4 +1605,117 @@ test('injured-Walter archive import resets observations and final identity retai
     }
     engine.enter('cryo'); assert.equal(engine.crew().some(v => v.id === id), false);
   }
+});
+
+const surfaceManifest = () => JSON.parse(fs.readFileSync(
+  path.join(__dirname, '../../../dlc/covenant/sprites-v011.json'), 'utf8'));
+
+test('V026 original 17 placements and 15 PASS12 placements use the exact room and prop keys', () => {
+  const raw = surfaceManifest(), compiled = compileManifest(raw);
+  const previous = fs.readFileSync(path.join(__dirname, '../../../docs/covenant/history/RUNTIME_V025.json'));
+  assert.equal(require('node:crypto').createHash('sha256').update(previous).digest('hex'),
+    'e06d710e4fce1853ca61c14b8f6d495adb9d9df2a0de398211a62da56f76a99d');
+  assert.equal(raw.release, '0.26.0');
+  assert.deepEqual({ ...raw, release: '0.25.0', assets: raw.assets.slice(0, 147) }, JSON.parse(previous));
+  assert.equal(compiled.entries.length, 152);
+  const data = require('../dlc/covenant/content.js');
+  const added = compiled.entries.filter(e => e.surfaceKind);
+  assert.equal(added.length, 5);
+  assert.equal(new Set(added.map(e => e.sha256)).size, 5);
+  const placements = new Set();
+  for (const entry of added) {
+    for (const [i, id] of entry.instances.entries()) {
+      const room = data.rooms.find(r => r.id === entry.rooms[i]);
+      const prop = room.props.find(p => p.id === id);
+      assert.equal(prop.solid, id === 'surveyblind-v8-p10');
+      assert.equal(prop.kind, entry.surfaceKind);
+      assert.equal(placements.has(id), false);
+      placements.add(id);
+      for (const candidate of data.rooms) {
+        assert.equal(compiled.resolve('prop', id, 'idle', candidate.id), candidate === room ? entry : null);
+        assert.equal(compiled.resolve('prop', prop.kind, 'idle', candidate.id), null);
+      }
+    }
+  }
+  const packed = raw.assets.filter(asset => asset.path.includes('alien-covenant-v026/'));
+  assert.equal(packed.flatMap(asset => asset.instances).length, 17);
+  for (const asset of packed) {
+    const entry = compiled.get(asset.id);
+    assert.deepEqual(entry.instances.slice(0,asset.instances.length),asset.instances);
+    assert.deepEqual(entry.rooms.slice(0,asset.rooms.length),asset.rooms);
+  }
+  const kinds = new Set(added.map(e => e.surfaceKind));
+  const expected = data.rooms.flatMap(r => r.props.filter(p => kinds.has(p.kind)).map(p => p.id));
+  assert.equal(placements.size, 32);
+  assert.deepEqual(placements, new Set(expected));
+  for (const id of ['landing-detail-5', 'surveyblind-v8-p11', 'cargo-detail-3']) {
+    assert.equal(compiled.resolve('prop', id, 'idle', id.split('-')[0]), null);
+  }
+});
+
+test('V026 rejects cross-room aliases, pack substitutions, invalid baselines and unknown releases', () => {
+  const raw = surfaceManifest(), fern = raw.assets.find(a => a.id === 'world-planet4-fern-crown');
+  const only = { ...raw, assets: [fern], cycles: [] };
+  assert.equal(compileManifest(only).entries.length, 1);
+  for (const release of ['0.11.0', '0.15.0', '0.16.0', '0.18.0', '0.25.0', '0.26.1', '0.27.0', 26]) {
+    assert.throws(() => compileManifest({ ...only, release }));
+  }
+  for (const mutation of [
+    { key: 'fern' }, { state: 'walk' }, { kind: 'human' }, { instances: undefined },
+    { instances: fern.instances.slice().reverse() }, { rooms: fern.rooms.slice().reverse() },
+    { rooms: ['landing'] }, { path: fern.path.replace('v026', 'v014') },
+    { id: 'alternate', path: fern.path.replace(fern.id, 'alternate') },
+    { sourceFacing: -1 }, { alphaThreshold: 0 }, { anchor: [fern.anchor[0], fern.anchor[1] - 1] }
+  ]) assert.throws(() => compileManifest({ ...only, assets: [{ ...fern, ...mutation }] }));
+});
+
+test('V026 preserves native feet and aspect ratio, with fallback on changed props or missing images', () => {
+  const raw = surfaceManifest(), data = require('../dlc/covenant/content.js');
+  const source = JSON.parse(fs.readFileSync(path.join(__dirname,
+    '../../../assets/openai/sprites/alien-covenant-v026/manifest.json'), 'utf8'));
+  for (const asset of source.assets) for (const occurrence of asset.nativeOccurrences) {
+    const room = data.rooms.find(r => r.id === occurrence.room);
+    const prop = room.props.find(p => p.id === occurrence.id);
+    const { renderer, commands, inherited } = harness([], { manifest: raw, room });
+    renderer.W = room.width;
+    renderer.prop(prop);
+    const images = commands.filter(row => row[0] === 'drawImage');
+    assert.equal(images.length, 1);
+    const [, image, l, t, sw, sh, dx, dy, w, h] = images[0];
+    assert.equal(image.id, asset.id);
+    assert.deepEqual([l, t, l + sw, t + sh], asset.alphaBounds);
+    assert.ok(Math.abs(dx + w / 2) < 1e-8 && Math.abs(dy + h) < 1e-8);
+    assert.ok(w > 0 && h > 0 && w <= prop.w + 1e-8 && h <= prop.h + 1e-8);
+    assert.ok(Math.abs(w / h - sw / sh) < 1e-8);
+    renderer.prop({ ...prop, solid: true });
+    renderer.prop({ ...prop, kind: 'different' });
+    renderer.prop({ ...prop, renderSuppressedByExit: room.exits[0].id });
+    assert.equal(inherited.length, 2);
+    renderer.spriteRegistry = createRegistry({ manifest: raw, ImageClass: null });
+    renderer.prop(prop);
+    assert.equal(inherited.length, 3);
+    assert.equal(inherited.at(-1)[1], prop);
+    assert.equal(commands.filter(row => row[0] === 'drawImage').length, 1);
+  }
+});
+
+test('PASS12 · the jumpable log keeps its geometry and falls back when altered', () => {
+  const room = require('../dlc/covenant/content.js').rooms.find(r => r.id === 'surveyblind');
+  const log = room.props.find(o => o.id === 'surveyblind-v8-p10');
+  const { renderer, commands, inherited } = harness([], { manifest: surfaceManifest(), room });
+  renderer.W = room.width;
+  const before = JSON.stringify(room);
+  renderer.prop(log);
+  assert.equal(JSON.stringify(room), before);
+  const images = commands.filter(c => c[0] === 'drawImage');
+  assert.equal(images.length, 2);
+  const height = images[0][9];
+  assert.ok(height < log.h && height * 2 >= log.h);
+  assert.ok(commands.some(r => r[0] === 'translate' && r[1] === 0 && r[2] === height - log.h));
+  assert.equal(inherited.length, 0);
+  for (const change of [{solid:false}, {kind:'fern'}, {w:120}, {h:20}, {x:656}, {z:.55}]) {
+    renderer.prop({...log,...change});
+  }
+  assert.equal(inherited.length, 6);
+  assert.equal(commands.filter(c => c[0] === 'drawImage').length, 2);
 });

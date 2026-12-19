@@ -1,0 +1,5190 @@
+{
+  "schema": 1,
+  "version": "0.10.24",
+  "date": "2026-12-15",
+  "parentCommit": "e276bc6abd28a598b2f005a534ed986200bf7e91",
+  "generationRecord": "GENERATION_0_10_24.json",
+  "originalCampaignChanged": false,
+  "canonicalOneToOneCertified": false,
+  "fullNovelCompared": false,
+  "browserFullCampaignPlayed": false,
+  "visualChecks": 163,
+  "metadata": {
+    "verifiedPngFiles": 296,
+    "verifiedBytes": 569730133,
+    "uniquePngHashes": 296,
+    "historicalPngFilesUnchanged": 119,
+    "historicalInventorySha256": "5aaa154ce42483758ffc2693dd117938f3c50fd4f3b50d01c17c3c99d746ee7e",
+    "previousEditionPngAndMetadataUnchanged": 287,
+    "previousEditionAssetRowsSha256": "cc481609d8a7bb6340685fb850424e7e15f0007376b6eabf07c84c9736a39176",
+    "newThisEditionPngFiles": 9,
+    "reusedThisEdition": 0,
+    "generatedThisEdition": 9,
+    "newSourcePngFiles": 176,
+    "categories": {
+      "characters": 69,
+      "corpses": 3,
+      "creatures": 17,
+      "decor": 76,
+      "devices": 6,
+      "doors": 5,
+      "effects": 18,
+      "equipment": 27,
+      "objectives": 5,
+      "obstacles": 6,
+      "organic": 4,
+      "parasites": 4,
+      "planets": 2,
+      "stretchers": 6,
+      "terrain": 22,
+      "weapons": 4,
+      "backdrop": 22
+    },
+    "browserGameplayCertified": false
+  },
+  "inputs": [
+    {
+      "path": "dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json",
+      "sha256": "bc3d582246617c0e919c16b7141b67c9e74af75b34428db7d748dbdf5d552a9b"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/RUNTIME_MANIFEST.json",
+      "sha256": "440e4c0bc61c7a0fc6e06c8203f311225c318a67b4dcee9d0f6f226a777c0074"
+    },
+    {
+      "path": "docs/mer-des-chagrins-20261126/GENERATION_0_10_24.json",
+      "sha256": "2232abc216ceb3f20441c14aa5bab046fc407c870ae6fd0c4aad8e5a169f28db"
+    },
+    {
+      "path": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_23.json",
+      "sha256": "022f52b56c61c8d3c94e59058f1dd7d4b73d4c7a75899dff1a7d167357ea3b11"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/data/campaign.json",
+      "sha256": "9e6a975031967dc2a18709f24e6cc23523c2418c827c8af6ac09a63e6a0bddf0"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/data/fidelity.json",
+      "sha256": "d96799d500c58e5cad44cb9042aacc569fe7b998569f738f97bb6f9e58b28359"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/src/core.js",
+      "sha256": "987dfd21417803619c2dfbe655f9daba090684d88a27ae3f406cf7988fb7001d"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/qa/tactical.cjs",
+      "sha256": "f5f6a7f59a2d202cbdf244b5c239d66d8b3399ea87eb72f0cb67dc04e820d618"
+    },
+    {
+      "path": "scripts/qa-mer-brood-pass28.py",
+      "sha256": "bdc49a1c68605e4cb3d2206beee5237fd405f926c24f69814f4f33373738fc69"
+    },
+    {
+      "path": "scripts/qa-mer-galerie-pass28.py",
+      "sha256": "f245b9a98d9a7ab24f6dc28973e562b20bd11247c258921e8d8131c17341b40f"
+    },
+    {
+      "path": "scripts/qa-mer-feedback-pass28.py",
+      "sha256": "1df58e5675812ab72caf3c002d654717345ec9ffedab8469bd9701824bd861f8"
+    },
+    {
+      "path": "scripts/qa-mer-decker-pass28.py",
+      "sha256": "c2272a4f37340c60317828fa4d2a516b579308fce350bf2609c87eba8715a08b"
+    }
+  ],
+  "workLedger": {
+    "itemCount": 576,
+    "counts": {
+      "resolved-for-declared-scope": 542,
+      "partially-implemented": 9,
+      "open": 25
+    },
+    "priorResolved": 541,
+    "changedToResolved": 1,
+    "updatedPartial": 1
+  },
+  "coverage": {
+    "characters": {
+      "before": 68,
+      "after": 69,
+      "total": 74
+    },
+    "animation": {
+      "before": 42,
+      "after": 43,
+      "total": 50
+    },
+    "eggAnimation": {
+      "before": 0,
+      "after": 1,
+      "total": 1
+    },
+    "broodFeedback": {
+      "before": 0,
+      "after": 4,
+      "total": 4
+    },
+    "galleryActions": {
+      "before": 0,
+      "after": 3,
+      "total": 3
+    },
+    "deckerActions": {
+      "before": 0,
+      "after": 10,
+      "total": 10
+    }
+  },
+  "engineJourneys": [
+    {
+      "resumeEach": false,
+      "storageTour": true,
+      "presentation": "HYBRID",
+      "difficulty": "exploration",
+      "passed": true,
+      "objectives": 33,
+      "rooms": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s06",
+        "s05",
+        "s07",
+        "s08",
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s41",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s42",
+        "s47",
+        "s48",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s43",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s44",
+        "s30",
+        "s31",
+        "s32",
+        "s33",
+        "s34",
+        "s35",
+        "s45",
+        "s49",
+        "s50",
+        "s36",
+        "s46",
+        "s37",
+        "s38",
+        "s39",
+        "s40"
+      ],
+      "ticks": 20201,
+      "simulationSeconds": 1010.0499999996291
+    },
+    {
+      "resumeEach": false,
+      "storageTour": true,
+      "presentation": "CLASSIC",
+      "difficulty": "exploration",
+      "passed": true,
+      "objectives": 33,
+      "rooms": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s06",
+        "s05",
+        "s07",
+        "s08",
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s41",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s42",
+        "s47",
+        "s48",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s43",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s44",
+        "s30",
+        "s31",
+        "s32",
+        "s33",
+        "s34",
+        "s35",
+        "s45",
+        "s49",
+        "s50",
+        "s36",
+        "s46",
+        "s37",
+        "s38",
+        "s39",
+        "s40"
+      ],
+      "ticks": 20468,
+      "simulationSeconds": 1023.399999999617
+    }
+  ],
+  "browser": {
+    "engine": "Chromium",
+    "version": "154.0.8037.57",
+    "source": "Local HTTP, dlc/sea-of-sorrows-visual/?qa et galerie.html",
+    "errors": [],
+    "method": "Le relevé compte les vues de l’œuf par format, présentation et réglage du mouvement, avec des essais séparés pour l’interruption, le périmètre et le chargement défaillant. Chaque geste de Decker compte une fois par présentation. Les quatre sons et l’écho comptent une fois chacun. Chaque séquence de la galerie compte une fois par format. Les 39 départs sur sauvegarde comprennent 27 contrôles de l’œuf, 10 gestes et 2 écoutes. Les répétitions internes restent dans leur essai.",
+    "nativeBrowserChecks": 54,
+    "cases": {
+      "broodViews": 20,
+      "broodInterruptions": 2,
+      "broodFallbacks": 1,
+      "broodGuards": 4,
+      "galleryCycles": 12,
+      "deckerActions": 10,
+      "broodCues": 4,
+      "broodEcho": 1
+    }
+  },
+  "brood": {
+    "scope": [
+      "s32"
+    ],
+    "operationId": "o12-02",
+    "views": [
+      {
+        "mode": "HYBRID",
+        "width": 1366,
+        "height": 768,
+        "reduced": false,
+        "frames": [
+          {
+            "name": "before",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0,
+            "working": false,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 1041.575,
+            "caption": "",
+            "asset": "organic/egg",
+            "pivot": [
+              704.344,
+              359.7
+            ],
+            "error": 0,
+            "edges": [
+              685.149,
+              306.514,
+              642.461,
+              190.205
+            ]
+          },
+          {
+            "name": "closed",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 1041.575,
+            "caption": "Pulsation sourde",
+            "asset": "organic/egg",
+            "pivot": [
+              704.344,
+              359.7
+            ],
+            "error": 0,
+            "edges": [
+              685.149,
+              306.514,
+              642.461,
+              190.205
+            ]
+          },
+          {
+            "name": "tense",
+            "room": "s32",
+            "phase": "tense",
+            "elapsed": 0.75,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 1041.575,
+            "caption": "La membrane se tend",
+            "asset": "organic/egg-tense",
+            "pivot": [
+              704.344,
+              359.7
+            ],
+            "error": 0,
+            "edges": [
+              685.109,
+              306.515,
+              642.373,
+              190.204
+            ]
+          },
+          {
+            "name": "opening",
+            "room": "s32",
+            "phase": "opening",
+            "elapsed": 1.5,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 1041.575,
+            "caption": "L’œuf s’entrouvre",
+            "asset": "organic/egg-opening",
+            "pivot": [
+              704.344,
+              359.7
+            ],
+            "error": 0,
+            "edges": [
+              682.091,
+              306.515,
+              639.644,
+              190.204
+            ]
+          },
+          {
+            "name": "open",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 1041.575,
+            "caption": "Souffle humide",
+            "asset": "organic/egg-open",
+            "pivot": [
+              704.344,
+              359.7
+            ],
+            "error": 0,
+            "edges": [
+              682.319,
+              308.231,
+              639.35,
+              190.206
+            ]
+          },
+          {
+            "name": "complete",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 1041.575,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              704.344,
+              359.7
+            ],
+            "error": 0,
+            "edges": [
+              682.319,
+              308.231,
+              639.35,
+              190.206
+            ]
+          },
+          {
+            "name": "stable",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 1041.575,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              704.344,
+              368.202
+            ],
+            "error": 0,
+            "edges": [
+              681.778,
+              315.517,
+              638.802,
+              194.702
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "width": 1366,
+        "height": 768,
+        "reduced": true,
+        "frames": [
+          {
+            "name": "before",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0,
+            "working": false,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 1041.575,
+            "caption": "",
+            "asset": "organic/egg",
+            "pivot": [
+              704.344,
+              359.7
+            ],
+            "error": 0,
+            "edges": [
+              685.149,
+              306.514,
+              642.461,
+              190.205
+            ]
+          },
+          {
+            "name": "closed",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 1041.575,
+            "caption": "Pulsation sourde",
+            "asset": "organic/egg",
+            "pivot": [
+              704.344,
+              359.7
+            ],
+            "error": 0,
+            "edges": [
+              685.149,
+              306.514,
+              642.461,
+              190.205
+            ]
+          },
+          {
+            "name": "tense",
+            "room": "s32",
+            "phase": "tense",
+            "elapsed": 0.75,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 1041.575,
+            "caption": "La membrane se tend",
+            "asset": "organic/egg",
+            "pivot": [
+              704.344,
+              359.7
+            ],
+            "error": 0,
+            "edges": [
+              685.149,
+              306.514,
+              642.461,
+              190.205
+            ]
+          },
+          {
+            "name": "opening",
+            "room": "s32",
+            "phase": "opening",
+            "elapsed": 1.5,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 1041.575,
+            "caption": "L’œuf s’entrouvre",
+            "asset": "organic/egg",
+            "pivot": [
+              704.344,
+              359.7
+            ],
+            "error": 0,
+            "edges": [
+              685.149,
+              306.514,
+              642.461,
+              190.205
+            ]
+          },
+          {
+            "name": "open",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 1041.575,
+            "caption": "Souffle humide",
+            "asset": "organic/egg",
+            "pivot": [
+              704.344,
+              359.7
+            ],
+            "error": 0,
+            "edges": [
+              685.149,
+              306.514,
+              642.461,
+              190.205
+            ]
+          },
+          {
+            "name": "complete",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 1041.575,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              704.344,
+              359.7
+            ],
+            "error": 0,
+            "edges": [
+              682.319,
+              308.231,
+              639.35,
+              190.206
+            ]
+          },
+          {
+            "name": "stable",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 1041.575,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              704.344,
+              368.202
+            ],
+            "error": 0,
+            "edges": [
+              681.778,
+              315.517,
+              638.802,
+              194.702
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "width": 1024,
+        "height": 576,
+        "reduced": false,
+        "frames": [
+          {
+            "name": "before",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0,
+            "working": false,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 780.8,
+            "caption": "",
+            "asset": "organic/egg",
+            "pivot": [
+              528,
+              234.132
+            ],
+            "error": 0,
+            "edges": [
+              515.512,
+              199.513,
+              483.512,
+              123.806
+            ]
+          },
+          {
+            "name": "closed",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 780.8,
+            "caption": "Pulsation sourde",
+            "asset": "organic/egg",
+            "pivot": [
+              528,
+              234.132
+            ],
+            "error": 0,
+            "edges": [
+              515.512,
+              199.513,
+              483.512,
+              123.806
+            ]
+          },
+          {
+            "name": "tense",
+            "room": "s32",
+            "phase": "tense",
+            "elapsed": 0.75,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 780.8,
+            "caption": "La membrane se tend",
+            "asset": "organic/egg-tense",
+            "pivot": [
+              528,
+              234.132
+            ],
+            "error": 0,
+            "edges": [
+              515.486,
+              199.513,
+              483.455,
+              123.805
+            ]
+          },
+          {
+            "name": "opening",
+            "room": "s32",
+            "phase": "opening",
+            "elapsed": 1.5,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 780.8,
+            "caption": "L’œuf s’entrouvre",
+            "asset": "organic/egg-opening",
+            "pivot": [
+              528,
+              234.132
+            ],
+            "error": 0,
+            "edges": [
+              513.523,
+              199.513,
+              481.679,
+              123.806
+            ]
+          },
+          {
+            "name": "open",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 780.8,
+            "caption": "Souffle humide",
+            "asset": "organic/egg-open",
+            "pivot": [
+              528,
+              234.132
+            ],
+            "error": 0,
+            "edges": [
+              513.671,
+              200.631,
+              481.488,
+              123.807
+            ]
+          },
+          {
+            "name": "complete",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 780.8,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              528,
+              234.132
+            ],
+            "error": 0,
+            "edges": [
+              513.671,
+              200.631,
+              481.488,
+              123.807
+            ]
+          },
+          {
+            "name": "stable",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 780.8,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              528,
+              242.634
+            ],
+            "error": 0,
+            "edges": [
+              513.13,
+              207.916,
+              480.94,
+              128.303
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "width": 1024,
+        "height": 576,
+        "reduced": true,
+        "frames": [
+          {
+            "name": "before",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0,
+            "working": false,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 780.8,
+            "caption": "",
+            "asset": "organic/egg",
+            "pivot": [
+              528,
+              234.132
+            ],
+            "error": 0,
+            "edges": [
+              515.512,
+              199.513,
+              483.512,
+              123.806
+            ]
+          },
+          {
+            "name": "closed",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 780.8,
+            "caption": "Pulsation sourde",
+            "asset": "organic/egg",
+            "pivot": [
+              528,
+              234.132
+            ],
+            "error": 0,
+            "edges": [
+              515.512,
+              199.513,
+              483.512,
+              123.806
+            ]
+          },
+          {
+            "name": "tense",
+            "room": "s32",
+            "phase": "tense",
+            "elapsed": 0.75,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 780.8,
+            "caption": "La membrane se tend",
+            "asset": "organic/egg",
+            "pivot": [
+              528,
+              234.132
+            ],
+            "error": 0,
+            "edges": [
+              515.512,
+              199.513,
+              483.512,
+              123.806
+            ]
+          },
+          {
+            "name": "opening",
+            "room": "s32",
+            "phase": "opening",
+            "elapsed": 1.5,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 780.8,
+            "caption": "L’œuf s’entrouvre",
+            "asset": "organic/egg",
+            "pivot": [
+              528,
+              234.132
+            ],
+            "error": 0,
+            "edges": [
+              515.512,
+              199.513,
+              483.512,
+              123.806
+            ]
+          },
+          {
+            "name": "open",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 780.8,
+            "caption": "Souffle humide",
+            "asset": "organic/egg",
+            "pivot": [
+              528,
+              234.132
+            ],
+            "error": 0,
+            "edges": [
+              515.512,
+              199.513,
+              483.512,
+              123.806
+            ]
+          },
+          {
+            "name": "complete",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 780.8,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              528,
+              234.132
+            ],
+            "error": 0,
+            "edges": [
+              513.671,
+              200.631,
+              481.488,
+              123.807
+            ]
+          },
+          {
+            "name": "stable",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 780.8,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              528,
+              242.634
+            ],
+            "error": 0,
+            "edges": [
+              513.13,
+              207.916,
+              480.94,
+              128.303
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "width": 844,
+        "height": 390,
+        "reduced": false,
+        "frames": [
+          {
+            "name": "before",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0,
+            "working": false,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 643.55,
+            "caption": "",
+            "asset": "organic/egg",
+            "pivot": [
+              435.187,
+              143.226
+            ],
+            "error": 0,
+            "edges": [
+              427.555,
+              122.048,
+              401.18,
+              75.736
+            ]
+          },
+          {
+            "name": "closed",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 643.55,
+            "caption": "Pulsation sourde",
+            "asset": "organic/egg",
+            "pivot": [
+              435.187,
+              143.226
+            ],
+            "error": 0,
+            "edges": [
+              427.555,
+              122.048,
+              401.18,
+              75.736
+            ]
+          },
+          {
+            "name": "tense",
+            "room": "s32",
+            "phase": "tense",
+            "elapsed": 0.75,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 643.55,
+            "caption": "La membrane se tend",
+            "asset": "organic/egg-tense",
+            "pivot": [
+              435.187,
+              143.226
+            ],
+            "error": 0,
+            "edges": [
+              427.539,
+              122.049,
+              401.145,
+              75.736
+            ]
+          },
+          {
+            "name": "opening",
+            "room": "s32",
+            "phase": "opening",
+            "elapsed": 1.5,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 643.55,
+            "caption": "L’œuf s’entrouvre",
+            "asset": "organic/egg-opening",
+            "pivot": [
+              435.187,
+              143.226
+            ],
+            "error": 0,
+            "edges": [
+              426.339,
+              122.049,
+              400.06,
+              75.736
+            ]
+          },
+          {
+            "name": "open",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 643.55,
+            "caption": "Souffle humide",
+            "asset": "organic/egg-open",
+            "pivot": [
+              435.187,
+              143.226
+            ],
+            "error": 0,
+            "edges": [
+              426.43,
+              122.732,
+              399.943,
+              75.737
+            ]
+          },
+          {
+            "name": "complete",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 643.55,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              435.187,
+              143.226
+            ],
+            "error": 0,
+            "edges": [
+              426.43,
+              122.732,
+              399.943,
+              75.737
+            ]
+          },
+          {
+            "name": "stable",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 643.55,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              435.187,
+              156.306
+            ],
+            "error": 0,
+            "edges": [
+              425.628,
+              133.941,
+              399.131,
+              82.653
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "width": 844,
+        "height": 390,
+        "reduced": true,
+        "frames": [
+          {
+            "name": "before",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0,
+            "working": false,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 643.55,
+            "caption": "",
+            "asset": "organic/egg",
+            "pivot": [
+              435.187,
+              143.226
+            ],
+            "error": 0,
+            "edges": [
+              427.555,
+              122.048,
+              401.18,
+              75.736
+            ]
+          },
+          {
+            "name": "closed",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 643.55,
+            "caption": "Pulsation sourde",
+            "asset": "organic/egg",
+            "pivot": [
+              435.187,
+              143.226
+            ],
+            "error": 0,
+            "edges": [
+              427.555,
+              122.048,
+              401.18,
+              75.736
+            ]
+          },
+          {
+            "name": "tense",
+            "room": "s32",
+            "phase": "tense",
+            "elapsed": 0.75,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 643.55,
+            "caption": "La membrane se tend",
+            "asset": "organic/egg",
+            "pivot": [
+              435.187,
+              143.226
+            ],
+            "error": 0,
+            "edges": [
+              427.555,
+              122.048,
+              401.18,
+              75.736
+            ]
+          },
+          {
+            "name": "opening",
+            "room": "s32",
+            "phase": "opening",
+            "elapsed": 1.5,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 643.55,
+            "caption": "L’œuf s’entrouvre",
+            "asset": "organic/egg",
+            "pivot": [
+              435.187,
+              143.226
+            ],
+            "error": 0,
+            "edges": [
+              427.555,
+              122.048,
+              401.18,
+              75.736
+            ]
+          },
+          {
+            "name": "open",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 643.55,
+            "caption": "Souffle humide",
+            "asset": "organic/egg",
+            "pivot": [
+              435.187,
+              143.226
+            ],
+            "error": 0,
+            "edges": [
+              427.555,
+              122.048,
+              401.18,
+              75.736
+            ]
+          },
+          {
+            "name": "complete",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 643.55,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              435.187,
+              143.226
+            ],
+            "error": 0,
+            "edges": [
+              426.43,
+              122.732,
+              399.943,
+              75.737
+            ]
+          },
+          {
+            "name": "stable",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 643.55,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              435.187,
+              156.306
+            ],
+            "error": 0,
+            "edges": [
+              425.628,
+              133.941,
+              399.131,
+              82.653
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "width": 390,
+        "height": 844,
+        "reduced": false,
+        "frames": [
+          {
+            "name": "before",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0,
+            "working": false,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 644.621,
+            "caption": "",
+            "asset": "organic/egg",
+            "pivot": [
+              352.316,
+              379.974
+            ],
+            "error": 0,
+            "edges": [
+              338.452,
+              341.593,
+              23.819,
+              200.957
+            ]
+          },
+          {
+            "name": "closed",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 750.104,
+            "caption": "Pulsation sourde",
+            "asset": "organic/egg",
+            "pivot": [
+              246.834,
+              379.974
+            ],
+            "error": 0,
+            "edges": [
+              232.969,
+              341.593,
+              129.302,
+              200.957
+            ]
+          },
+          {
+            "name": "tense",
+            "room": "s32",
+            "phase": "tense",
+            "elapsed": 0.75,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 768.982,
+            "caption": "La membrane se tend",
+            "asset": "organic/egg-tense",
+            "pivot": [
+              227.955,
+              379.974
+            ],
+            "error": 0,
+            "edges": [
+              214.062,
+              341.594,
+              148.117,
+              200.957
+            ]
+          },
+          {
+            "name": "opening",
+            "room": "s32",
+            "phase": "opening",
+            "elapsed": 1.5,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 769.504,
+            "caption": "L’œuf s’entrouvre",
+            "asset": "organic/egg-opening",
+            "pivot": [
+              227.434,
+              379.974
+            ],
+            "error": 0,
+            "edges": [
+              211.361,
+              341.594,
+              146.667,
+              200.957
+            ]
+          },
+          {
+            "name": "open",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 769.506,
+            "caption": "Souffle humide",
+            "asset": "organic/egg-open",
+            "pivot": [
+              227.431,
+              379.974
+            ],
+            "error": 0,
+            "edges": [
+              211.523,
+              342.833,
+              146.457,
+              200.958
+            ]
+          },
+          {
+            "name": "complete",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 769.506,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              227.431,
+              379.974
+            ],
+            "error": 0,
+            "edges": [
+              211.523,
+              342.833,
+              146.457,
+              200.958
+            ]
+          },
+          {
+            "name": "stable",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 769.506,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              227.431,
+              391.746
+            ],
+            "error": 0,
+            "edges": [
+              211.523,
+              354.605,
+              146.457,
+              207.186
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "width": 390,
+        "height": 844,
+        "reduced": true,
+        "frames": [
+          {
+            "name": "before",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0,
+            "working": false,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 769.506,
+            "caption": "",
+            "asset": "organic/egg",
+            "pivot": [
+              227.431,
+              379.974
+            ],
+            "error": 0,
+            "edges": [
+              213.567,
+              341.593,
+              148.704,
+              200.957
+            ]
+          },
+          {
+            "name": "closed",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 769.506,
+            "caption": "Pulsation sourde",
+            "asset": "organic/egg",
+            "pivot": [
+              227.431,
+              379.974
+            ],
+            "error": 0,
+            "edges": [
+              213.567,
+              341.593,
+              148.704,
+              200.957
+            ]
+          },
+          {
+            "name": "tense",
+            "room": "s32",
+            "phase": "tense",
+            "elapsed": 0.75,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 769.506,
+            "caption": "La membrane se tend",
+            "asset": "organic/egg",
+            "pivot": [
+              227.431,
+              379.974
+            ],
+            "error": 0,
+            "edges": [
+              213.567,
+              341.593,
+              148.704,
+              200.957
+            ]
+          },
+          {
+            "name": "opening",
+            "room": "s32",
+            "phase": "opening",
+            "elapsed": 1.5,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 769.506,
+            "caption": "L’œuf s’entrouvre",
+            "asset": "organic/egg",
+            "pivot": [
+              227.431,
+              379.974
+            ],
+            "error": 0,
+            "edges": [
+              213.567,
+              341.593,
+              148.704,
+              200.957
+            ]
+          },
+          {
+            "name": "open",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 769.506,
+            "caption": "Souffle humide",
+            "asset": "organic/egg",
+            "pivot": [
+              227.431,
+              379.974
+            ],
+            "error": 0,
+            "edges": [
+              213.567,
+              341.593,
+              148.704,
+              200.957
+            ]
+          },
+          {
+            "name": "complete",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 769.506,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              227.431,
+              379.974
+            ],
+            "error": 0,
+            "edges": [
+              211.523,
+              342.833,
+              146.457,
+              200.958
+            ]
+          },
+          {
+            "name": "stable",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 769.506,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              227.431,
+              391.746
+            ],
+            "error": 0,
+            "edges": [
+              211.523,
+              354.605,
+              146.457,
+              207.186
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "width": 320,
+        "height": 568,
+        "reduced": false,
+        "frames": [
+          {
+            "name": "before",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0,
+            "working": false,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 408.244,
+            "caption": "",
+            "asset": "organic/egg",
+            "pivot": [
+              136.469,
+              191.622
+            ],
+            "error": 0,
+            "edges": [
+              126.234,
+              163.288,
+              173.296,
+              101.327
+            ]
+          },
+          {
+            "name": "closed",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 382.432,
+            "caption": "Pulsation sourde",
+            "asset": "organic/egg",
+            "pivot": [
+              162.281,
+              191.622
+            ],
+            "error": 0,
+            "edges": [
+              152.046,
+              163.288,
+              147.484,
+              101.327
+            ]
+          },
+          {
+            "name": "tense",
+            "room": "s32",
+            "phase": "tense",
+            "elapsed": 0.75,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 377.813,
+            "caption": "La membrane se tend",
+            "asset": "organic/egg-tense",
+            "pivot": [
+              166.901,
+              191.622
+            ],
+            "error": 0,
+            "edges": [
+              156.645,
+              163.289,
+              142.817,
+              101.327
+            ]
+          },
+          {
+            "name": "opening",
+            "room": "s32",
+            "phase": "opening",
+            "elapsed": 1.5,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 377.685,
+            "caption": "L’œuf s’entrouvre",
+            "asset": "organic/egg-opening",
+            "pivot": [
+              167.029,
+              191.622
+            ],
+            "error": 0,
+            "edges": [
+              155.163,
+              163.289,
+              141.234,
+              101.327
+            ]
+          },
+          {
+            "name": "open",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 377.684,
+            "caption": "Souffle humide",
+            "asset": "organic/egg-open",
+            "pivot": [
+              167.029,
+              191.622
+            ],
+            "error": 0,
+            "edges": [
+              155.285,
+              164.203,
+              141.077,
+              101.328
+            ]
+          },
+          {
+            "name": "complete",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 377.684,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              167.029,
+              191.622
+            ],
+            "error": 0,
+            "edges": [
+              155.285,
+              164.203,
+              141.077,
+              101.328
+            ]
+          },
+          {
+            "name": "stable",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 422.861,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              177.625,
+              211.242
+            ],
+            "error": 0,
+            "edges": [
+              164.679,
+              181.016,
+              129.263,
+              111.703
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "width": 320,
+        "height": 568,
+        "reduced": true,
+        "frames": [
+          {
+            "name": "before",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0,
+            "working": false,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 377.684,
+            "caption": "",
+            "asset": "organic/egg",
+            "pivot": [
+              167.029,
+              191.622
+            ],
+            "error": 0,
+            "edges": [
+              156.794,
+              163.288,
+              142.736,
+              101.327
+            ]
+          },
+          {
+            "name": "closed",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 377.684,
+            "caption": "Pulsation sourde",
+            "asset": "organic/egg",
+            "pivot": [
+              167.029,
+              191.622
+            ],
+            "error": 0,
+            "edges": [
+              156.794,
+              163.288,
+              142.736,
+              101.327
+            ]
+          },
+          {
+            "name": "tense",
+            "room": "s32",
+            "phase": "tense",
+            "elapsed": 0.75,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 377.684,
+            "caption": "La membrane se tend",
+            "asset": "organic/egg",
+            "pivot": [
+              167.029,
+              191.622
+            ],
+            "error": 0,
+            "edges": [
+              156.794,
+              163.288,
+              142.736,
+              101.327
+            ]
+          },
+          {
+            "name": "opening",
+            "room": "s32",
+            "phase": "opening",
+            "elapsed": 1.5,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 377.684,
+            "caption": "L’œuf s’entrouvre",
+            "asset": "organic/egg",
+            "pivot": [
+              167.029,
+              191.622
+            ],
+            "error": 0,
+            "edges": [
+              156.794,
+              163.288,
+              142.736,
+              101.327
+            ]
+          },
+          {
+            "name": "open",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 377.684,
+            "caption": "Souffle humide",
+            "asset": "organic/egg",
+            "pivot": [
+              167.029,
+              191.622
+            ],
+            "error": 0,
+            "edges": [
+              156.794,
+              163.288,
+              142.736,
+              101.327
+            ]
+          },
+          {
+            "name": "complete",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 377.684,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              167.029,
+              191.622
+            ],
+            "error": 0,
+            "edges": [
+              155.285,
+              164.203,
+              141.077,
+              101.328
+            ]
+          },
+          {
+            "name": "stable",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 429.461,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              171.025,
+              211.242
+            ],
+            "error": 0,
+            "edges": [
+              158.079,
+              181.016,
+              135.863,
+              111.703
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "width": 1366,
+        "height": 768,
+        "reduced": false,
+        "frames": [
+          {
+            "name": "before",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0,
+            "working": false,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 1041.575,
+            "caption": "",
+            "asset": "organic/egg",
+            "pivot": [
+              704.344,
+              359.7
+            ],
+            "error": 0,
+            "edges": [
+              685.149,
+              306.514,
+              642.461,
+              190.205
+            ]
+          },
+          {
+            "name": "closed",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 1041.575,
+            "caption": "Pulsation sourde",
+            "asset": "organic/egg",
+            "pivot": [
+              704.344,
+              359.7
+            ],
+            "error": 0,
+            "edges": [
+              685.149,
+              306.514,
+              642.461,
+              190.205
+            ]
+          },
+          {
+            "name": "tense",
+            "room": "s32",
+            "phase": "tense",
+            "elapsed": 0.75,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 1041.575,
+            "caption": "La membrane se tend",
+            "asset": "organic/egg-tense",
+            "pivot": [
+              704.344,
+              359.7
+            ],
+            "error": 0,
+            "edges": [
+              685.109,
+              306.515,
+              642.373,
+              190.204
+            ]
+          },
+          {
+            "name": "opening",
+            "room": "s32",
+            "phase": "opening",
+            "elapsed": 1.5,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 1041.575,
+            "caption": "L’œuf s’entrouvre",
+            "asset": "organic/egg-opening",
+            "pivot": [
+              704.344,
+              359.7
+            ],
+            "error": 0,
+            "edges": [
+              682.091,
+              306.515,
+              639.644,
+              190.204
+            ]
+          },
+          {
+            "name": "open",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 1041.575,
+            "caption": "Souffle humide",
+            "asset": "organic/egg-open",
+            "pivot": [
+              704.344,
+              359.7
+            ],
+            "error": 0,
+            "edges": [
+              682.319,
+              308.231,
+              639.35,
+              190.206
+            ]
+          },
+          {
+            "name": "complete",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 1041.575,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              704.344,
+              359.7
+            ],
+            "error": 0,
+            "edges": [
+              682.319,
+              308.231,
+              639.35,
+              190.206
+            ]
+          },
+          {
+            "name": "stable",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 1041.575,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              704.344,
+              368.202
+            ],
+            "error": 0,
+            "edges": [
+              681.778,
+              315.517,
+              638.802,
+              194.702
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "width": 1366,
+        "height": 768,
+        "reduced": true,
+        "frames": [
+          {
+            "name": "before",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0,
+            "working": false,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 1041.575,
+            "caption": "",
+            "asset": "organic/egg",
+            "pivot": [
+              704.344,
+              359.7
+            ],
+            "error": 0,
+            "edges": [
+              685.149,
+              306.514,
+              642.461,
+              190.205
+            ]
+          },
+          {
+            "name": "closed",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 1041.575,
+            "caption": "Pulsation sourde",
+            "asset": "organic/egg",
+            "pivot": [
+              704.344,
+              359.7
+            ],
+            "error": 0,
+            "edges": [
+              685.149,
+              306.514,
+              642.461,
+              190.205
+            ]
+          },
+          {
+            "name": "tense",
+            "room": "s32",
+            "phase": "tense",
+            "elapsed": 0.75,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 1041.575,
+            "caption": "La membrane se tend",
+            "asset": "organic/egg",
+            "pivot": [
+              704.344,
+              359.7
+            ],
+            "error": 0,
+            "edges": [
+              685.149,
+              306.514,
+              642.461,
+              190.205
+            ]
+          },
+          {
+            "name": "opening",
+            "room": "s32",
+            "phase": "opening",
+            "elapsed": 1.5,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 1041.575,
+            "caption": "L’œuf s’entrouvre",
+            "asset": "organic/egg",
+            "pivot": [
+              704.344,
+              359.7
+            ],
+            "error": 0,
+            "edges": [
+              685.149,
+              306.514,
+              642.461,
+              190.205
+            ]
+          },
+          {
+            "name": "open",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 1041.575,
+            "caption": "Souffle humide",
+            "asset": "organic/egg",
+            "pivot": [
+              704.344,
+              359.7
+            ],
+            "error": 0,
+            "edges": [
+              685.149,
+              306.514,
+              642.461,
+              190.205
+            ]
+          },
+          {
+            "name": "complete",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 1041.575,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              704.344,
+              359.7
+            ],
+            "error": 0,
+            "edges": [
+              682.319,
+              308.231,
+              639.35,
+              190.206
+            ]
+          },
+          {
+            "name": "stable",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 1041.575,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              704.344,
+              368.202
+            ],
+            "error": 0,
+            "edges": [
+              681.778,
+              315.517,
+              638.802,
+              194.702
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "width": 1024,
+        "height": 576,
+        "reduced": false,
+        "frames": [
+          {
+            "name": "before",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0,
+            "working": false,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 780.8,
+            "caption": "",
+            "asset": "organic/egg",
+            "pivot": [
+              528,
+              234.132
+            ],
+            "error": 0,
+            "edges": [
+              515.512,
+              199.513,
+              483.512,
+              123.806
+            ]
+          },
+          {
+            "name": "closed",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 780.8,
+            "caption": "Pulsation sourde",
+            "asset": "organic/egg",
+            "pivot": [
+              528,
+              234.132
+            ],
+            "error": 0,
+            "edges": [
+              515.512,
+              199.513,
+              483.512,
+              123.806
+            ]
+          },
+          {
+            "name": "tense",
+            "room": "s32",
+            "phase": "tense",
+            "elapsed": 0.75,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 780.8,
+            "caption": "La membrane se tend",
+            "asset": "organic/egg-tense",
+            "pivot": [
+              528,
+              234.132
+            ],
+            "error": 0,
+            "edges": [
+              515.486,
+              199.513,
+              483.455,
+              123.805
+            ]
+          },
+          {
+            "name": "opening",
+            "room": "s32",
+            "phase": "opening",
+            "elapsed": 1.5,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 780.8,
+            "caption": "L’œuf s’entrouvre",
+            "asset": "organic/egg-opening",
+            "pivot": [
+              528,
+              234.132
+            ],
+            "error": 0,
+            "edges": [
+              513.523,
+              199.513,
+              481.679,
+              123.806
+            ]
+          },
+          {
+            "name": "open",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 780.8,
+            "caption": "Souffle humide",
+            "asset": "organic/egg-open",
+            "pivot": [
+              528,
+              234.132
+            ],
+            "error": 0,
+            "edges": [
+              513.671,
+              200.631,
+              481.488,
+              123.807
+            ]
+          },
+          {
+            "name": "complete",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 780.8,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              528,
+              234.132
+            ],
+            "error": 0,
+            "edges": [
+              513.671,
+              200.631,
+              481.488,
+              123.807
+            ]
+          },
+          {
+            "name": "stable",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 780.8,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              528,
+              242.634
+            ],
+            "error": 0,
+            "edges": [
+              513.13,
+              207.916,
+              480.94,
+              128.303
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "width": 1024,
+        "height": 576,
+        "reduced": true,
+        "frames": [
+          {
+            "name": "before",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0,
+            "working": false,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 780.8,
+            "caption": "",
+            "asset": "organic/egg",
+            "pivot": [
+              528,
+              234.132
+            ],
+            "error": 0,
+            "edges": [
+              515.512,
+              199.513,
+              483.512,
+              123.806
+            ]
+          },
+          {
+            "name": "closed",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 780.8,
+            "caption": "Pulsation sourde",
+            "asset": "organic/egg",
+            "pivot": [
+              528,
+              234.132
+            ],
+            "error": 0,
+            "edges": [
+              515.512,
+              199.513,
+              483.512,
+              123.806
+            ]
+          },
+          {
+            "name": "tense",
+            "room": "s32",
+            "phase": "tense",
+            "elapsed": 0.75,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 780.8,
+            "caption": "La membrane se tend",
+            "asset": "organic/egg",
+            "pivot": [
+              528,
+              234.132
+            ],
+            "error": 0,
+            "edges": [
+              515.512,
+              199.513,
+              483.512,
+              123.806
+            ]
+          },
+          {
+            "name": "opening",
+            "room": "s32",
+            "phase": "opening",
+            "elapsed": 1.5,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 780.8,
+            "caption": "L’œuf s’entrouvre",
+            "asset": "organic/egg",
+            "pivot": [
+              528,
+              234.132
+            ],
+            "error": 0,
+            "edges": [
+              515.512,
+              199.513,
+              483.512,
+              123.806
+            ]
+          },
+          {
+            "name": "open",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 780.8,
+            "caption": "Souffle humide",
+            "asset": "organic/egg",
+            "pivot": [
+              528,
+              234.132
+            ],
+            "error": 0,
+            "edges": [
+              515.512,
+              199.513,
+              483.512,
+              123.806
+            ]
+          },
+          {
+            "name": "complete",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 780.8,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              528,
+              234.132
+            ],
+            "error": 0,
+            "edges": [
+              513.671,
+              200.631,
+              481.488,
+              123.807
+            ]
+          },
+          {
+            "name": "stable",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 780.8,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              528,
+              242.634
+            ],
+            "error": 0,
+            "edges": [
+              513.13,
+              207.916,
+              480.94,
+              128.303
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "width": 844,
+        "height": 390,
+        "reduced": false,
+        "frames": [
+          {
+            "name": "before",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0,
+            "working": false,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 643.55,
+            "caption": "",
+            "asset": "organic/egg",
+            "pivot": [
+              435.187,
+              143.226
+            ],
+            "error": 0,
+            "edges": [
+              427.555,
+              122.048,
+              401.18,
+              75.736
+            ]
+          },
+          {
+            "name": "closed",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 643.55,
+            "caption": "Pulsation sourde",
+            "asset": "organic/egg",
+            "pivot": [
+              435.187,
+              143.226
+            ],
+            "error": 0,
+            "edges": [
+              427.555,
+              122.048,
+              401.18,
+              75.736
+            ]
+          },
+          {
+            "name": "tense",
+            "room": "s32",
+            "phase": "tense",
+            "elapsed": 0.75,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 643.55,
+            "caption": "La membrane se tend",
+            "asset": "organic/egg-tense",
+            "pivot": [
+              435.187,
+              143.226
+            ],
+            "error": 0,
+            "edges": [
+              427.539,
+              122.049,
+              401.145,
+              75.736
+            ]
+          },
+          {
+            "name": "opening",
+            "room": "s32",
+            "phase": "opening",
+            "elapsed": 1.5,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 643.55,
+            "caption": "L’œuf s’entrouvre",
+            "asset": "organic/egg-opening",
+            "pivot": [
+              435.187,
+              143.226
+            ],
+            "error": 0,
+            "edges": [
+              426.339,
+              122.049,
+              400.06,
+              75.736
+            ]
+          },
+          {
+            "name": "open",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 643.55,
+            "caption": "Souffle humide",
+            "asset": "organic/egg-open",
+            "pivot": [
+              435.187,
+              143.226
+            ],
+            "error": 0,
+            "edges": [
+              426.43,
+              122.732,
+              399.943,
+              75.737
+            ]
+          },
+          {
+            "name": "complete",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 643.55,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              435.187,
+              143.226
+            ],
+            "error": 0,
+            "edges": [
+              426.43,
+              122.732,
+              399.943,
+              75.737
+            ]
+          },
+          {
+            "name": "stable",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 643.55,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              435.187,
+              156.306
+            ],
+            "error": 0,
+            "edges": [
+              425.628,
+              133.941,
+              399.131,
+              82.653
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "width": 844,
+        "height": 390,
+        "reduced": true,
+        "frames": [
+          {
+            "name": "before",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0,
+            "working": false,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 643.55,
+            "caption": "",
+            "asset": "organic/egg",
+            "pivot": [
+              435.187,
+              143.226
+            ],
+            "error": 0,
+            "edges": [
+              427.555,
+              122.048,
+              401.18,
+              75.736
+            ]
+          },
+          {
+            "name": "closed",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 643.55,
+            "caption": "Pulsation sourde",
+            "asset": "organic/egg",
+            "pivot": [
+              435.187,
+              143.226
+            ],
+            "error": 0,
+            "edges": [
+              427.555,
+              122.048,
+              401.18,
+              75.736
+            ]
+          },
+          {
+            "name": "tense",
+            "room": "s32",
+            "phase": "tense",
+            "elapsed": 0.75,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 643.55,
+            "caption": "La membrane se tend",
+            "asset": "organic/egg",
+            "pivot": [
+              435.187,
+              143.226
+            ],
+            "error": 0,
+            "edges": [
+              427.555,
+              122.048,
+              401.18,
+              75.736
+            ]
+          },
+          {
+            "name": "opening",
+            "room": "s32",
+            "phase": "opening",
+            "elapsed": 1.5,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 643.55,
+            "caption": "L’œuf s’entrouvre",
+            "asset": "organic/egg",
+            "pivot": [
+              435.187,
+              143.226
+            ],
+            "error": 0,
+            "edges": [
+              427.555,
+              122.048,
+              401.18,
+              75.736
+            ]
+          },
+          {
+            "name": "open",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 643.55,
+            "caption": "Souffle humide",
+            "asset": "organic/egg",
+            "pivot": [
+              435.187,
+              143.226
+            ],
+            "error": 0,
+            "edges": [
+              427.555,
+              122.048,
+              401.18,
+              75.736
+            ]
+          },
+          {
+            "name": "complete",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 643.55,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              435.187,
+              143.226
+            ],
+            "error": 0,
+            "edges": [
+              426.43,
+              122.732,
+              399.943,
+              75.737
+            ]
+          },
+          {
+            "name": "stable",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 643.55,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              435.187,
+              156.306
+            ],
+            "error": 0,
+            "edges": [
+              425.628,
+              133.941,
+              399.131,
+              82.653
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "width": 390,
+        "height": 844,
+        "reduced": false,
+        "frames": [
+          {
+            "name": "before",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0,
+            "working": false,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 645.355,
+            "caption": "",
+            "asset": "organic/egg",
+            "pivot": [
+              351.582,
+              379.974
+            ],
+            "error": 0,
+            "edges": [
+              337.718,
+              341.593,
+              24.553,
+              200.957
+            ]
+          },
+          {
+            "name": "closed",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 752.39,
+            "caption": "Pulsation sourde",
+            "asset": "organic/egg",
+            "pivot": [
+              244.547,
+              379.974
+            ],
+            "error": 0,
+            "edges": [
+              230.683,
+              341.593,
+              131.588,
+              200.957
+            ]
+          },
+          {
+            "name": "tense",
+            "room": "s32",
+            "phase": "tense",
+            "elapsed": 0.75,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 771.547,
+            "caption": "La membrane se tend",
+            "asset": "organic/egg-tense",
+            "pivot": [
+              225.391,
+              379.974
+            ],
+            "error": 0,
+            "edges": [
+              211.498,
+              341.594,
+              150.681,
+              200.957
+            ]
+          },
+          {
+            "name": "opening",
+            "room": "s32",
+            "phase": "opening",
+            "elapsed": 1.5,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 772.076,
+            "caption": "L’œuf s’entrouvre",
+            "asset": "organic/egg-opening",
+            "pivot": [
+              224.862,
+              379.974
+            ],
+            "error": 0,
+            "edges": [
+              208.789,
+              341.594,
+              149.239,
+              200.957
+            ]
+          },
+          {
+            "name": "open",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 772.078,
+            "caption": "Souffle humide",
+            "asset": "organic/egg-open",
+            "pivot": [
+              224.859,
+              379.974
+            ],
+            "error": 0,
+            "edges": [
+              208.951,
+              342.833,
+              149.029,
+              200.958
+            ]
+          },
+          {
+            "name": "complete",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 772.078,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              224.859,
+              379.974
+            ],
+            "error": 0,
+            "edges": [
+              208.951,
+              342.833,
+              149.029,
+              200.958
+            ]
+          },
+          {
+            "name": "stable",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 772.078,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              224.859,
+              391.746
+            ],
+            "error": 0,
+            "edges": [
+              208.951,
+              354.605,
+              149.029,
+              207.186
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "width": 390,
+        "height": 844,
+        "reduced": true,
+        "frames": [
+          {
+            "name": "before",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0,
+            "working": false,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 772.078,
+            "caption": "",
+            "asset": "organic/egg",
+            "pivot": [
+              224.859,
+              379.974
+            ],
+            "error": 0,
+            "edges": [
+              210.995,
+              341.593,
+              151.276,
+              200.957
+            ]
+          },
+          {
+            "name": "closed",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 772.078,
+            "caption": "Pulsation sourde",
+            "asset": "organic/egg",
+            "pivot": [
+              224.859,
+              379.974
+            ],
+            "error": 0,
+            "edges": [
+              210.995,
+              341.593,
+              151.276,
+              200.957
+            ]
+          },
+          {
+            "name": "tense",
+            "room": "s32",
+            "phase": "tense",
+            "elapsed": 0.75,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 772.078,
+            "caption": "La membrane se tend",
+            "asset": "organic/egg",
+            "pivot": [
+              224.859,
+              379.974
+            ],
+            "error": 0,
+            "edges": [
+              210.995,
+              341.593,
+              151.276,
+              200.957
+            ]
+          },
+          {
+            "name": "opening",
+            "room": "s32",
+            "phase": "opening",
+            "elapsed": 1.5,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 772.078,
+            "caption": "L’œuf s’entrouvre",
+            "asset": "organic/egg",
+            "pivot": [
+              224.859,
+              379.974
+            ],
+            "error": 0,
+            "edges": [
+              210.995,
+              341.593,
+              151.276,
+              200.957
+            ]
+          },
+          {
+            "name": "open",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 772.078,
+            "caption": "Souffle humide",
+            "asset": "organic/egg",
+            "pivot": [
+              224.859,
+              379.974
+            ],
+            "error": 0,
+            "edges": [
+              210.995,
+              341.593,
+              151.276,
+              200.957
+            ]
+          },
+          {
+            "name": "complete",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 772.078,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              224.859,
+              379.974
+            ],
+            "error": 0,
+            "edges": [
+              208.951,
+              342.833,
+              149.029,
+              200.958
+            ]
+          },
+          {
+            "name": "stable",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 772.078,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              224.859,
+              391.746
+            ],
+            "error": 0,
+            "edges": [
+              208.951,
+              354.605,
+              149.029,
+              207.186
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "width": 320,
+        "height": 568,
+        "reduced": false,
+        "frames": [
+          {
+            "name": "before",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0,
+            "working": false,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 409.65,
+            "caption": "",
+            "asset": "organic/egg",
+            "pivot": [
+              135.064,
+              191.622
+            ],
+            "error": 0,
+            "edges": [
+              124.829,
+              163.288,
+              174.701,
+              101.327
+            ]
+          },
+          {
+            "name": "closed",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 383.838,
+            "caption": "Pulsation sourde",
+            "asset": "organic/egg",
+            "pivot": [
+              160.876,
+              191.622
+            ],
+            "error": 0,
+            "edges": [
+              150.641,
+              163.288,
+              148.889,
+              101.327
+            ]
+          },
+          {
+            "name": "tense",
+            "room": "s32",
+            "phase": "tense",
+            "elapsed": 0.75,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 379.218,
+            "caption": "La membrane se tend",
+            "asset": "organic/egg-tense",
+            "pivot": [
+              165.496,
+              191.622
+            ],
+            "error": 0,
+            "edges": [
+              155.239,
+              163.289,
+              144.222,
+              101.327
+            ]
+          },
+          {
+            "name": "opening",
+            "room": "s32",
+            "phase": "opening",
+            "elapsed": 1.5,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 379.09,
+            "caption": "L’œuf s’entrouvre",
+            "asset": "organic/egg-opening",
+            "pivot": [
+              165.623,
+              191.622
+            ],
+            "error": 0,
+            "edges": [
+              153.758,
+              163.289,
+              142.639,
+              101.327
+            ]
+          },
+          {
+            "name": "open",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 379.09,
+            "caption": "Souffle humide",
+            "asset": "organic/egg-open",
+            "pivot": [
+              165.624,
+              191.622
+            ],
+            "error": 0,
+            "edges": [
+              153.88,
+              164.203,
+              142.482,
+              101.328
+            ]
+          },
+          {
+            "name": "complete",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 379.09,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              165.624,
+              191.622
+            ],
+            "error": 0,
+            "edges": [
+              153.88,
+              164.203,
+              142.482,
+              101.328
+            ]
+          },
+          {
+            "name": "stable",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 424.41,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              176.076,
+              211.242
+            ],
+            "error": 0,
+            "edges": [
+              163.13,
+              181.016,
+              130.812,
+              111.703
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "width": 320,
+        "height": 568,
+        "reduced": true,
+        "frames": [
+          {
+            "name": "before",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0,
+            "working": false,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 379.09,
+            "caption": "",
+            "asset": "organic/egg",
+            "pivot": [
+              165.624,
+              191.622
+            ],
+            "error": 0,
+            "edges": [
+              155.389,
+              163.288,
+              144.141,
+              101.327
+            ]
+          },
+          {
+            "name": "closed",
+            "room": "s32",
+            "phase": "closed",
+            "elapsed": 0.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 379.09,
+            "caption": "Pulsation sourde",
+            "asset": "organic/egg",
+            "pivot": [
+              165.624,
+              191.622
+            ],
+            "error": 0,
+            "edges": [
+              155.389,
+              163.288,
+              144.141,
+              101.327
+            ]
+          },
+          {
+            "name": "tense",
+            "room": "s32",
+            "phase": "tense",
+            "elapsed": 0.75,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 379.09,
+            "caption": "La membrane se tend",
+            "asset": "organic/egg",
+            "pivot": [
+              165.624,
+              191.622
+            ],
+            "error": 0,
+            "edges": [
+              155.389,
+              163.288,
+              144.141,
+              101.327
+            ]
+          },
+          {
+            "name": "opening",
+            "room": "s32",
+            "phase": "opening",
+            "elapsed": 1.5,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 379.09,
+            "caption": "L’œuf s’entrouvre",
+            "asset": "organic/egg",
+            "pivot": [
+              165.624,
+              191.622
+            ],
+            "error": 0,
+            "edges": [
+              155.389,
+              163.288,
+              144.141,
+              101.327
+            ]
+          },
+          {
+            "name": "open",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.25,
+            "working": true,
+            "complete": false,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 379.09,
+            "caption": "Souffle humide",
+            "asset": "organic/egg",
+            "pivot": [
+              165.624,
+              191.622
+            ],
+            "error": 0,
+            "edges": [
+              155.389,
+              163.288,
+              144.141,
+              101.327
+            ]
+          },
+          {
+            "name": "complete",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 379.09,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              165.624,
+              191.622
+            ],
+            "error": 0,
+            "edges": [
+              153.88,
+              164.203,
+              142.482,
+              101.328
+            ]
+          },
+          {
+            "name": "stable",
+            "room": "s32",
+            "phase": "open",
+            "elapsed": 2.5,
+            "working": false,
+            "complete": true,
+            "enemyCount": 4,
+            "liveCount": 0,
+            "cameraPx": 431.01,
+            "caption": "",
+            "asset": "organic/egg-open",
+            "pivot": [
+              169.476,
+              211.242
+            ],
+            "error": 0,
+            "edges": [
+              156.53,
+              181.016,
+              137.412,
+              111.703
+            ]
+          }
+        ]
+      }
+    ],
+    "captures": {
+      "brood-HYBRID-1366-closed.png": "629b80620da5bd9c92d5ffd23ec21fd2761d33a7957767caa6e86298f6425cd3",
+      "brood-HYBRID-1366-tense.png": "50ec98ee486491a833a98fceb70851d6cce9316db551b262d50b70c225e9072f",
+      "brood-HYBRID-1366-opening.png": "8825dbc4b11ee1e670c26ec647224ddd679cfcd77bf22c2f0b10e55d3e0c795a",
+      "brood-HYBRID-1366-open.png": "ce420dfc81bee23faabf5a6eaa209d447e5f9f8801af9f14d492d54326ac1f5c",
+      "brood-HYBRID-1366-stable.png": "47dcd212eade0da5b3ebaaede714b8d32a976c329def7a22c806d0cca2646151",
+      "brood-HYBRID-390-closed.png": "ce53026842b50002112ef3aae06973cd8666670a806134323cbe934f2e809dcf",
+      "brood-HYBRID-390-tense.png": "498a380828e9259a8ce3bd541ee41647fc22000dc9a84a65462cf9cd0a01f803",
+      "brood-HYBRID-390-opening.png": "0438363761660f363e1fd7dae02f99805d25843cca045865dd424a4fdfb76714",
+      "brood-HYBRID-390-open.png": "e791180d8710cb9377e8ab0972fed0429da33e9682ab00d2d9a73f0c14de8bf5",
+      "brood-HYBRID-390-stable.png": "21141e1c245859a2fbd0ab33f2e29a890e84e1b87ae189e245d0757ba7f03f5e",
+      "brood-CLASSIC-1366-closed.png": "59cefe9d538aeed90af1c0b33691f5edca24b95976c45b08d3ce4383c8da50eb",
+      "brood-CLASSIC-1366-tense.png": "98455de2b5fdedf2f01fd0475a15398d9e447f2c78e8dc46e2c042224e17326f",
+      "brood-CLASSIC-1366-opening.png": "3ad4a2323e883aed1f0e5d155e4e547849946e036445c106910f45292d579d9d",
+      "brood-CLASSIC-1366-open.png": "3e4c12a410c670388896083561d5f0c6950e868da40b8b95ef8a29716220ef07",
+      "brood-CLASSIC-1366-stable.png": "dab8ba46e442b93a36d82562c4b04d6c05aa7cd2032023c8be6c22203346ab48",
+      "brood-CLASSIC-390-closed.png": "22d631d5ddfea7a0f3178cc43917cf49d6826d3a26d6014ba263a395ab539122",
+      "brood-CLASSIC-390-tense.png": "31e7cd2fae458950562a76fff49150b61ecae9aa7191742a30221870b1864e28",
+      "brood-CLASSIC-390-opening.png": "b383399807bb7ef1f7adaf68342e7a19246d3e80d3be383f818d209114d505b7",
+      "brood-CLASSIC-390-open.png": "2e8c4d4922b81b0c51516b8d6bea281058e8d62372dae5746350aefb21725b80",
+      "brood-CLASSIC-390-stable.png": "af28d7788d6698f58f67e7b46b77846a04bad7d0dbcffe308be2e64fc4797a3a"
+    },
+    "errors": [],
+    "blocked": [
+      "egg-opening.png"
+    ],
+    "interruptions": {
+      "HYBRID": {
+        "before": {
+          "room": "s32",
+          "phase": "opening",
+          "elapsed": 1.5,
+          "working": true,
+          "complete": false,
+          "enemyCount": 4,
+          "liveCount": 0,
+          "cameraPx": 1041.579,
+          "caption": "L’œuf s’entrouvre",
+          "asset": "organic/egg-opening",
+          "pivot": [
+            704.34,
+            359.7
+          ],
+          "error": 0,
+          "edges": [
+            682.087,
+            306.515,
+            639.648,
+            190.204
+          ]
+        },
+        "released": {
+          "room": "s32",
+          "phase": "opening",
+          "elapsed": 1.5,
+          "working": false,
+          "complete": false,
+          "enemyCount": 4,
+          "liveCount": 0,
+          "cameraPx": 1041.577,
+          "caption": "",
+          "asset": "organic/egg-opening",
+          "pivot": [
+            704.342,
+            359.7
+          ],
+          "error": 0,
+          "edges": [
+            682.09,
+            306.515,
+            639.646,
+            190.204
+          ]
+        },
+        "paused": {
+          "room": "s32",
+          "phase": "opening",
+          "elapsed": 1.5,
+          "working": false,
+          "complete": false,
+          "enemyCount": 4,
+          "liveCount": 0,
+          "cameraPx": 1041.576,
+          "caption": "",
+          "asset": "organic/egg-opening",
+          "pivot": [
+            704.342,
+            359.7
+          ],
+          "error": 0,
+          "edges": [
+            682.09,
+            306.515,
+            639.645,
+            190.204
+          ]
+        },
+        "resumed": {
+          "room": "s32",
+          "phase": "opening",
+          "elapsed": 1.5,
+          "working": false,
+          "complete": false,
+          "enemyCount": 4,
+          "liveCount": 0,
+          "cameraPx": 1041.576,
+          "caption": "",
+          "asset": "organic/egg-opening",
+          "pivot": [
+            704.343,
+            359.7
+          ],
+          "error": 0,
+          "edges": [
+            682.09,
+            306.515,
+            639.645,
+            190.204
+          ]
+        },
+        "opened": {
+          "room": "s32",
+          "phase": "open",
+          "elapsed": 2.25,
+          "working": true,
+          "complete": false,
+          "enemyCount": 4,
+          "liveCount": 0,
+          "cameraPx": 1041.575,
+          "caption": "Souffle humide",
+          "asset": "organic/egg-open",
+          "pivot": [
+            704.344,
+            359.7
+          ],
+          "error": 0,
+          "edges": [
+            682.319,
+            308.231,
+            639.35,
+            190.206
+          ]
+        },
+        "completed": {
+          "room": "s32",
+          "phase": "open",
+          "elapsed": 2.5,
+          "working": false,
+          "complete": true,
+          "enemyCount": 4,
+          "liveCount": 0,
+          "cameraPx": 1041.575,
+          "caption": "",
+          "asset": "organic/egg-open",
+          "pivot": [
+            704.344,
+            359.7
+          ],
+          "error": 0,
+          "edges": [
+            682.319,
+            308.231,
+            639.35,
+            190.206
+          ]
+        }
+      },
+      "CLASSIC": {
+        "before": {
+          "room": "s32",
+          "phase": "opening",
+          "elapsed": 1.5,
+          "working": true,
+          "complete": false,
+          "enemyCount": 4,
+          "liveCount": 0,
+          "cameraPx": 1041.579,
+          "caption": "L’œuf s’entrouvre",
+          "asset": "organic/egg-opening",
+          "pivot": [
+            704.34,
+            359.7
+          ],
+          "error": 0,
+          "edges": [
+            682.087,
+            306.515,
+            639.648,
+            190.204
+          ]
+        },
+        "released": {
+          "room": "s32",
+          "phase": "opening",
+          "elapsed": 1.5,
+          "working": false,
+          "complete": false,
+          "enemyCount": 4,
+          "liveCount": 0,
+          "cameraPx": 1041.577,
+          "caption": "",
+          "asset": "organic/egg-opening",
+          "pivot": [
+            704.342,
+            359.7
+          ],
+          "error": 0,
+          "edges": [
+            682.09,
+            306.515,
+            639.646,
+            190.204
+          ]
+        },
+        "paused": {
+          "room": "s32",
+          "phase": "opening",
+          "elapsed": 1.5,
+          "working": false,
+          "complete": false,
+          "enemyCount": 4,
+          "liveCount": 0,
+          "cameraPx": 1041.576,
+          "caption": "",
+          "asset": "organic/egg-opening",
+          "pivot": [
+            704.342,
+            359.7
+          ],
+          "error": 0,
+          "edges": [
+            682.09,
+            306.515,
+            639.645,
+            190.204
+          ]
+        },
+        "resumed": {
+          "room": "s32",
+          "phase": "opening",
+          "elapsed": 1.5,
+          "working": false,
+          "complete": false,
+          "enemyCount": 4,
+          "liveCount": 0,
+          "cameraPx": 1041.576,
+          "caption": "",
+          "asset": "organic/egg-opening",
+          "pivot": [
+            704.343,
+            359.7
+          ],
+          "error": 0,
+          "edges": [
+            682.09,
+            306.515,
+            639.645,
+            190.204
+          ]
+        },
+        "opened": {
+          "room": "s32",
+          "phase": "open",
+          "elapsed": 2.25,
+          "working": true,
+          "complete": false,
+          "enemyCount": 4,
+          "liveCount": 0,
+          "cameraPx": 1041.575,
+          "caption": "Souffle humide",
+          "asset": "organic/egg-open",
+          "pivot": [
+            704.344,
+            359.7
+          ],
+          "error": 0,
+          "edges": [
+            682.319,
+            308.231,
+            639.35,
+            190.206
+          ]
+        },
+        "completed": {
+          "room": "s32",
+          "phase": "open",
+          "elapsed": 2.5,
+          "working": false,
+          "complete": true,
+          "enemyCount": 4,
+          "liveCount": 0,
+          "cameraPx": 1041.575,
+          "caption": "",
+          "asset": "organic/egg-open",
+          "pivot": [
+            704.344,
+            359.7
+          ],
+          "error": 0,
+          "edges": [
+            682.319,
+            308.231,
+            639.35,
+            190.206
+          ]
+        }
+      }
+    },
+    "guards": {
+      "HYBRID": [
+        {
+          "room": "s32",
+          "complete": true,
+          "scene": [
+            "organic/egg-open"
+          ],
+          "other": [
+            "organic/egg"
+          ]
+        },
+        {
+          "room": "s33",
+          "complete": true,
+          "scene": [],
+          "other": [
+            "organic/egg"
+          ]
+        }
+      ],
+      "CLASSIC": [
+        {
+          "room": "s32",
+          "complete": true,
+          "scene": [
+            "organic/egg-open"
+          ],
+          "other": [
+            "organic/egg"
+          ]
+        },
+        {
+          "room": "s33",
+          "complete": true,
+          "scene": [],
+          "other": [
+            "organic/egg"
+          ]
+        }
+      ]
+    },
+    "fallback": [
+      {
+        "name": "before",
+        "room": "s32",
+        "phase": "closed",
+        "elapsed": 0,
+        "working": false,
+        "complete": false,
+        "enemyCount": 4,
+        "liveCount": 0,
+        "cameraPx": 1041.575,
+        "caption": "",
+        "asset": "organic/egg",
+        "pivot": [
+          704.344,
+          359.7
+        ],
+        "error": 0,
+        "edges": [
+          685.149,
+          306.514,
+          642.461,
+          190.205
+        ]
+      },
+      {
+        "name": "closed",
+        "room": "s32",
+        "phase": "closed",
+        "elapsed": 0.25,
+        "working": true,
+        "complete": false,
+        "enemyCount": 4,
+        "liveCount": 0,
+        "cameraPx": 1041.575,
+        "caption": "Pulsation sourde",
+        "asset": "organic/egg",
+        "pivot": [
+          704.344,
+          359.7
+        ],
+        "error": 0,
+        "edges": [
+          685.149,
+          306.514,
+          642.461,
+          190.205
+        ]
+      },
+      {
+        "name": "tense",
+        "room": "s32",
+        "phase": "tense",
+        "elapsed": 0.75,
+        "working": true,
+        "complete": false,
+        "enemyCount": 4,
+        "liveCount": 0,
+        "cameraPx": 1041.575,
+        "caption": "La membrane se tend",
+        "asset": "organic/egg",
+        "pivot": [
+          704.344,
+          359.7
+        ],
+        "error": 0,
+        "edges": [
+          685.149,
+          306.514,
+          642.461,
+          190.205
+        ]
+      },
+      {
+        "name": "opening",
+        "room": "s32",
+        "phase": "opening",
+        "elapsed": 1.5,
+        "working": true,
+        "complete": false,
+        "enemyCount": 4,
+        "liveCount": 0,
+        "cameraPx": 1041.575,
+        "caption": "L’œuf s’entrouvre",
+        "asset": "organic/egg",
+        "pivot": [
+          704.344,
+          359.7
+        ],
+        "error": 0,
+        "edges": [
+          685.149,
+          306.514,
+          642.461,
+          190.205
+        ]
+      },
+      {
+        "name": "open",
+        "room": "s32",
+        "phase": "open",
+        "elapsed": 2.25,
+        "working": true,
+        "complete": false,
+        "enemyCount": 4,
+        "liveCount": 0,
+        "cameraPx": 1041.575,
+        "caption": "Souffle humide",
+        "asset": "organic/egg",
+        "pivot": [
+          704.344,
+          359.7
+        ],
+        "error": 0,
+        "edges": [
+          685.149,
+          306.514,
+          642.461,
+          190.205
+        ]
+      },
+      {
+        "name": "complete",
+        "room": "s32",
+        "phase": "open",
+        "elapsed": 2.5,
+        "working": false,
+        "complete": true,
+        "enemyCount": 4,
+        "liveCount": 0,
+        "cameraPx": 1041.575,
+        "caption": "",
+        "asset": "organic/egg-open",
+        "pivot": [
+          704.344,
+          359.7
+        ],
+        "error": 0,
+        "edges": [
+          682.319,
+          308.231,
+          639.35,
+          190.206
+        ]
+      },
+      {
+        "name": "stable",
+        "room": "s32",
+        "phase": "open",
+        "elapsed": 2.5,
+        "working": false,
+        "complete": true,
+        "enemyCount": 4,
+        "liveCount": 0,
+        "cameraPx": 1041.575,
+        "caption": "",
+        "asset": "organic/egg-open",
+        "pivot": [
+          704.344,
+          368.202
+        ],
+        "error": 0,
+        "edges": [
+          681.778,
+          315.517,
+          638.802,
+          194.702
+        ]
+      }
+    ],
+    "sources": {
+      "closed": "ec912802480b5de57c138fbf57e41696be9c3151d736fca75ceaf2a3dfc4262e",
+      "tense": "731d64cb7e11eebc479380989239a6b5dde4647e85dd9b2bb9feecbc972a083d",
+      "opening": "d735cd03c6f25c803d835c3b415b8b9bc5e9525e7b364c0e1afd18fb0206bcee",
+      "open": "2a073b4b76f5a63ba1a77c532defacdc7de46dcbd61e4d21c3d2d883f526ba96"
+    },
+    "saveSources": {
+      "HYBRID": {
+        "approach": "e107371f505a2f70d516ec67dda7289ec35ff600281ab0f258185646fd23eef2",
+        "s32": "04148f40ff6bbe044193c7053e8bbef3ffa93557ce1fb462a77549a3c234d194",
+        "s33": "6c221e0a6cfa89f591008cd2df9c5ee85600039ec69285a996938661eaec4510"
+      },
+      "CLASSIC": {
+        "approach": "68ab6dd3ae8444c4978faf604d5921d9244fdcc022caa09997ecf3383d04fdb8",
+        "s32": "34ab7448ac9838c179cbe2df06f27430854a1ed9144b811ce6129a1a95d09ee2",
+        "s33": "282e438f4b55747a4f72e56f0f74471772aafda3ec3ac55d4826bef19783bc3d"
+      }
+    },
+    "chromium": "154.0.8037.57"
+  },
+  "broodFeedback": {
+    "coverage": {
+      "before": 0,
+      "after": 4,
+      "total": 4
+    },
+    "cases": [
+      {
+        "phase": "closed",
+        "caption": "Pulsation sourde",
+        "before": false,
+        "after": true,
+        "file": "closed.wav",
+        "bus": "effects",
+        "sha256": "a0f5139eafda344e618a0c38c83e8d358f374a68964ca6f6c7eeaa7abb7bf17e",
+        "wavSha256": "8761822292d6d8b352ee33b071bc4b31ec6980fa492aaba31cce4f194f5e9488",
+        "samples": 20160,
+        "peak": 0.094028,
+        "rms": 0.025968
+      },
+      {
+        "phase": "tense",
+        "caption": "La membrane se tend",
+        "before": false,
+        "after": true,
+        "file": "tense.wav",
+        "bus": "effects",
+        "sha256": "07705016fa131b5aa544dd0df946ff9c23c4cdde11d2c42d3c3841633e85666f",
+        "wavSha256": "85ef118be003bc9efdacd73e649d486a945ac5dde2ffe100db272096ad57235e",
+        "samples": 31680,
+        "peak": 0.073275,
+        "rms": 0.018359
+      },
+      {
+        "phase": "opening",
+        "caption": "L’œuf s’entrouvre",
+        "before": false,
+        "after": true,
+        "file": "opening.wav",
+        "bus": "effects",
+        "sha256": "292df55b23739adcc955a8000a6660dec3bb0c803b2b7e2922f0b6ef369513dc",
+        "wavSha256": "c67c18f31363541dd288b0e74246321d0c3e9281e4bfecdff506780cdd6eeb43",
+        "samples": 25920,
+        "peak": 0.13065,
+        "rms": 0.02995
+      },
+      {
+        "phase": "open",
+        "caption": "Souffle humide",
+        "before": false,
+        "after": true,
+        "file": "open.wav",
+        "bus": "effects",
+        "sha256": "b4eda76831df1d293ef6d459c6bc961b3ec9fb1350553e1f7b6f36493abe4ddc",
+        "wavSha256": "a8866e066d2a3e9bc81b7f0492a0b7a025987d5cdff018d8e665952dc1b9f7b4",
+        "samples": 21120,
+        "peak": 0.089908,
+        "rms": 0.019486
+      }
+    ],
+    "echo": {
+      "phase": "echo",
+      "caption": "Écho dans la cavité",
+      "before": false,
+      "after": true,
+      "file": "echo.wav",
+      "bus": "ambience",
+      "sha256": "5b88fb96a175e14ce0516d300e7d41f3c7f6f3bcfdde753aa09b1d7476f7a84d",
+      "wavSha256": "6394e8db5c7cd30992dca8d0b8c78b58f9ca99d9209fa554826bc22499b88b50",
+      "samples": 34080,
+      "peak": 0.053499,
+      "rms": 0.015239
+    },
+    "checks": {
+      "sameState": true,
+      "muted": true,
+      "paused": true,
+      "audible": true,
+      "reducedMotion": true,
+      "completed": true,
+      "captionsCleared": true,
+      "cancelled": true,
+      "reloaded": true,
+      "noReplay": true,
+      "independentBuses": true
+    },
+    "chromium": "154.0.8037.57",
+    "sampleRate": 48000,
+    "encoding": "PCM_S16LE",
+    "errors": [],
+    "moduleSha256": "010498167fe6c7ab43cd1b69e7a19d8b512e19a498ee6949c6a6b6c93c88e302",
+    "fixture": "S32, sauvegarde de test validée en version 8, objectifs antérieurs acquis et salle dégagée. Comparaison du même repérage avec et sans le module. Observation des appels au mélangeur et des connexions Web Audio. Chaque capture clavier provient d’une nouvelle lecture de la même sauvegarde pour isoler le délai de compression.",
+    "runs": [
+      {
+        "signals": [
+          {
+            "phase": "closed",
+            "heard": true,
+            "label": "Pulsation sourde",
+            "seconds": 0.05
+          },
+          {
+            "phase": "tense",
+            "heard": true,
+            "label": "La membrane se tend",
+            "seconds": 0.5499000000000006
+          },
+          {
+            "phase": "opening",
+            "heard": true,
+            "label": "L’œuf s’entrouvre",
+            "seconds": 1.2665000000000004
+          },
+          {
+            "phase": "open",
+            "heard": true,
+            "label": "Souffle humide",
+            "seconds": 2.016400000000001
+          }
+        ],
+        "captions": [
+          "Pulsation sourde",
+          "La membrane se tend",
+          "La membrane se tend",
+          "L’œuf s’entrouvre",
+          "L’œuf s’entrouvre",
+          "Souffle humide"
+        ],
+        "generic": 0,
+        "presentation": "HYBRID",
+        "seconds": 2.5,
+        "operations": 1,
+        "completed": true,
+        "reducedMotion": false,
+        "captionsCleared": true,
+        "valid": true,
+        "stoppedAt": 0.6999000000000007,
+        "reloadedAt": 1.3665000000000005,
+        "input": "keyboard",
+        "captures": [
+          {
+            "file": "keyboard-closed.png",
+            "sha256": "b236025917f59230b456272ea28b7f8bbcd6c5c9d50ed1da088cee60f1c83ac2",
+            "caption": "Pulsation sourde"
+          },
+          {
+            "file": "keyboard-tense.png",
+            "sha256": "46969df74f5c89479a3b3f5551029e7b039f778599ab6296f4b805398eefb7a0",
+            "caption": "La membrane se tend"
+          },
+          {
+            "file": "keyboard-opening.png",
+            "sha256": "28864e16e0d797bc5595bbd79420fe77760341a55394588327b5ab0ee9c8eaf5",
+            "caption": "L’œuf s’entrouvre"
+          },
+          {
+            "file": "keyboard-open.png",
+            "sha256": "943e3347ed12ef10764d2cc6f916d4dbde4e17d494245d6366bace10ee4d8ed6",
+            "caption": "Souffle humide"
+          }
+        ]
+      },
+      {
+        "signals": [
+          {
+            "phase": "closed",
+            "heard": false,
+            "label": "Pulsation sourde",
+            "seconds": 0.016700000000000274
+          },
+          {
+            "phase": "tense",
+            "heard": false,
+            "label": "La membrane se tend",
+            "seconds": 0.5000000000000004
+          },
+          {
+            "phase": "opening",
+            "heard": false,
+            "label": "L’œuf s’entrouvre",
+            "seconds": 1.266600000000001
+          },
+          {
+            "phase": "open",
+            "heard": false,
+            "label": "Souffle humide",
+            "seconds": 2.0164999999999993
+          }
+        ],
+        "captions": [
+          "Pulsation sourde",
+          "La membrane se tend",
+          "L’œuf s’entrouvre",
+          "Souffle humide"
+        ],
+        "generic": 0,
+        "presentation": "CLASSIC",
+        "seconds": 2.5,
+        "operations": 1,
+        "completed": true,
+        "reducedMotion": true,
+        "captionsCleared": true,
+        "valid": true,
+        "input": "touch",
+        "captures": [
+          {
+            "file": "touch-opening.png",
+            "sha256": "a614ed8581da719aa67d491c471085db3c2af55a67d830c9bc673ea74e05e851",
+            "caption": "L’œuf s’entrouvre"
+          }
+        ]
+      }
+    ],
+    "buses": [
+      [
+        "effects",
+        "ambience"
+      ],
+      [
+        "effects"
+      ],
+      [
+        "ambience"
+      ]
+    ]
+  },
+  "galleryActions": {
+    "errors": [],
+    "captures": {
+      "ouverture-1366.png": "4d41139d029f78234f3124e97491e13789fc5f4df06bd68466a7eadeb581e056",
+      "ouvert-390.png": "07c279122b80bdf32ee7a3ef9bd715f589846c30cdbf98be4a48b45e7582242f",
+      "course-320.png": "67655ffbf2b02c2622163b78c79ccbb39ffbb59649084d4587948d5784ccd9ad",
+      "interaction-844.png": "8a7bbf8fc3976950105cf653ed9e3523ab664925389681f286fd37b2284a326d"
+    },
+    "files": {
+      "src/gallery.js": "3e94a68fb0e9de399b36113a58b3f54abde6ee391b1df9e0854217b46112f70c",
+      "galerie.html": "187fbd95bc8a833fc3c34f76cafda55259dd088579b0ae530c0738028f6f6ecf",
+      "src/art-pack.js": "085eaade7794d88acf3b58ca79a379d6ce4a6eb8064dbf4f429de8c23c9dc7ea",
+      "src/brood-feedback.js": "010498167fe6c7ab43cd1b69e7a19d8b512e19a498ee6949c6a6b6c93c88e302"
+    },
+    "sequences": {
+      "egg/open": [
+        "organic/egg",
+        "organic/egg-tense",
+        "organic/egg-opening",
+        "organic/egg-open"
+      ],
+      "decker/run": [
+        "characters/decker-run-a",
+        "characters/decker-run-pass-a",
+        "characters/decker-run-b",
+        "characters/decker-run-pass-b"
+      ],
+      "decker/interact": [
+        "characters/decker",
+        "characters/decker-interact-lift",
+        "characters/decker-interact-reach",
+        "characters/decker-interact-lift",
+        "characters/decker"
+      ]
+    },
+    "chromium": "154.0.8037.57",
+    "baseline": {
+      "commit": "e276bc6abd28a598b2f005a534ed986200bf7e91",
+      "files": {
+        "src/gallery.js": "e27250f5edcb1c18a51936b0245da71b892b3b3204b42862e0e99cc091f11852",
+        "galerie.html": "6caa0db981c62a007483fd7041dc9ff118c18cb89c2f8bd5fbce812f88444b6b",
+        "src/art-pack.js": "9caa0d633244e5f12cad411973a5b7acb753e940aaa242eb62920a78f5a4c35d"
+      },
+      "cards": 2,
+      "playable": 0
+    },
+    "views": [
+      {
+        "width": 1366,
+        "height": 768,
+        "touch": false,
+        "reduced": false,
+        "played": [
+          "egg/open",
+          "decker/run",
+          "decker/interact"
+        ],
+        "frames": [
+          "organic/egg",
+          "organic/egg-tense",
+          "organic/egg-opening",
+          "organic/egg-open",
+          "characters/decker-run-a",
+          "characters/decker-run-pass-a",
+          "characters/decker-run-b",
+          "characters/decker-run-pass-b",
+          "characters/decker",
+          "characters/decker-interact-lift",
+          "characters/decker-interact-reach"
+        ],
+        "steps": 13,
+        "maxRegistrationErrorPx": 0.045,
+        "audioLayers": [
+          "closed",
+          "tense",
+          "opening",
+          "echo",
+          "open"
+        ],
+        "simultaneousEcho": true,
+        "mutedByDefault": true
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "touch": true,
+        "reduced": true,
+        "played": [
+          "egg/open",
+          "decker/run",
+          "decker/interact"
+        ],
+        "frames": [
+          "organic/egg",
+          "organic/egg-tense",
+          "organic/egg-opening",
+          "organic/egg-open",
+          "characters/decker-run-a",
+          "characters/decker-run-pass-a",
+          "characters/decker-run-b",
+          "characters/decker-run-pass-b",
+          "characters/decker",
+          "characters/decker-interact-lift",
+          "characters/decker-interact-reach"
+        ],
+        "steps": 13,
+        "maxRegistrationErrorPx": 0.0537,
+        "audioLayers": [
+          "closed",
+          "tense",
+          "opening",
+          "echo",
+          "open"
+        ],
+        "simultaneousEcho": true,
+        "mutedByDefault": true
+      },
+      {
+        "width": 320,
+        "height": 568,
+        "touch": true,
+        "reduced": true,
+        "played": [
+          "egg/open",
+          "decker/run",
+          "decker/interact"
+        ],
+        "frames": [
+          "organic/egg",
+          "organic/egg-tense",
+          "organic/egg-opening",
+          "organic/egg-open",
+          "characters/decker-run-a",
+          "characters/decker-run-pass-a",
+          "characters/decker-run-b",
+          "characters/decker-run-pass-b",
+          "characters/decker",
+          "characters/decker-interact-lift",
+          "characters/decker-interact-reach"
+        ],
+        "steps": 13,
+        "maxRegistrationErrorPx": 0.0615,
+        "audioLayers": [
+          "closed",
+          "tense",
+          "opening",
+          "echo",
+          "open"
+        ],
+        "simultaneousEcho": true,
+        "mutedByDefault": true
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "touch": true,
+        "reduced": true,
+        "played": [
+          "egg/open",
+          "decker/run",
+          "decker/interact"
+        ],
+        "frames": [
+          "organic/egg",
+          "organic/egg-tense",
+          "organic/egg-opening",
+          "organic/egg-open",
+          "characters/decker-run-a",
+          "characters/decker-run-pass-a",
+          "characters/decker-run-b",
+          "characters/decker-run-pass-b",
+          "characters/decker",
+          "characters/decker-interact-lift",
+          "characters/decker-interact-reach"
+        ],
+        "steps": 13,
+        "maxRegistrationErrorPx": 0.0571,
+        "audioLayers": [
+          "closed",
+          "tense",
+          "opening",
+          "echo",
+          "open"
+        ],
+        "simultaneousEcho": true,
+        "mutedByDefault": true
+      }
+    ],
+    "coverage": {
+      "before": 0,
+      "after": 3,
+      "total": 3
+    },
+    "frames": 11
+  },
+  "deckerActions": {
+    "coverage": {
+      "before": 0,
+      "after": 10,
+      "total": 10
+    },
+    "errors": [],
+    "cases": [
+      {
+        "mode": "HYBRID",
+        "action": "run",
+        "width": 1366,
+        "height": 768,
+        "saveSha256": "571114cdaeb03b5e9296692c86dcdbad0c1f7394f76bde9ce538d772461dbb4a",
+        "room": "s02",
+        "directions": {
+          "1": [
+            "decker-run-a",
+            "decker-run-pass-a",
+            "decker-run-b",
+            "decker-run-pass-b",
+            "decker-run-a",
+            "decker-run-pass-a"
+          ],
+          "-1": [
+            "decker-run-a",
+            "decker-run-pass-a",
+            "decker-run-b",
+            "decker-run-pass-b",
+            "decker-run-a",
+            "decker-run-pass-a"
+          ]
+        },
+        "paused": true,
+        "completed": true,
+        "frames": 42,
+        "stateSha256": "6f0c9071be21506783925f59885a72cbf30ce9275094a1b1610871712bce574a",
+        "before": [
+          "decker-walk-a",
+          "decker-walk-pass-a",
+          "decker-walk-b",
+          "decker-walk-pass-b",
+          "decker-walk-a",
+          "decker-walk-pass-a",
+          "decker-walk-b",
+          "decker-walk-pass-b",
+          "decker-walk-a",
+          "decker-walk-pass-a",
+          "decker-walk-b",
+          "decker-walk-pass-b",
+          "decker"
+        ],
+        "after": [
+          "decker-walk-a",
+          "decker-run-a",
+          "decker-run-pass-a",
+          "decker-run-b",
+          "decker-run-pass-b",
+          "decker-run-a",
+          "decker-run-pass-a",
+          "decker-run-a",
+          "decker-run-pass-a",
+          "decker-run-b",
+          "decker-run-pass-b",
+          "decker-run-a",
+          "decker-run-pass-a",
+          "decker-walk-b",
+          "decker-walk-pass-b",
+          "decker"
+        ],
+        "sameState": true,
+        "reduced": true
+      },
+      {
+        "mode": "HYBRID",
+        "action": "o01-01",
+        "width": 1366,
+        "height": 768,
+        "saveSha256": "571114cdaeb03b5e9296692c86dcdbad0c1f7394f76bde9ce538d772461dbb4a",
+        "room": "s02",
+        "directions": {
+          "1": [],
+          "-1": []
+        },
+        "paused": true,
+        "completed": true,
+        "frames": 90,
+        "stateSha256": "2b737adafee58350c84c1e852777a5b9a499fcd99a5361f0264abc9a1e364950",
+        "before": [
+          "decker-walk-a",
+          "decker"
+        ],
+        "after": [
+          "decker-walk-a",
+          "decker",
+          "decker-interact-lift",
+          "decker-interact-reach",
+          "decker-interact-lift",
+          "decker"
+        ],
+        "sameState": true,
+        "reduced": true
+      },
+      {
+        "mode": "HYBRID",
+        "action": "o03-01",
+        "width": 1366,
+        "height": 768,
+        "saveSha256": "1e0901ae9939eac55db496875167fbe71e0fd8516ce640b1899d0f69680abbf5",
+        "room": "s04",
+        "directions": {
+          "1": [],
+          "-1": []
+        },
+        "paused": true,
+        "completed": true,
+        "frames": 60,
+        "stateSha256": "a21e86dc7bf98fa614216754bfdff7c6fdf845bbba9b978626eb48b4812c481a",
+        "before": [
+          "decker-walk-b",
+          "decker"
+        ],
+        "after": [
+          "decker-walk-b",
+          "decker",
+          "decker-interact-lift",
+          "decker-interact-reach",
+          "decker-interact-lift",
+          "decker"
+        ],
+        "sameState": true,
+        "reduced": true
+      },
+      {
+        "mode": "HYBRID",
+        "action": "o03-02",
+        "width": 1366,
+        "height": 768,
+        "saveSha256": "ef30fa229e92a31c8eaa7aa666de3bf9a0e68557c13f8737498eb4018038a1fc",
+        "room": "s06",
+        "directions": {
+          "1": [],
+          "-1": []
+        },
+        "paused": true,
+        "completed": true,
+        "frames": 75,
+        "stateSha256": "bad594ff16742b5c32979d7bab51cece86bd91bdee1ce24740f082f9a04ff718",
+        "before": [
+          "decker-walk-a",
+          "decker"
+        ],
+        "after": [
+          "decker-walk-a",
+          "decker",
+          "decker-interact-lift",
+          "decker-interact-reach",
+          "decker-interact-lift",
+          "decker"
+        ],
+        "sameState": true,
+        "reduced": true
+      },
+      {
+        "mode": "HYBRID",
+        "action": "o04-02",
+        "width": 1366,
+        "height": 768,
+        "saveSha256": "b57dae611c687ac714a4b83fdfdefdbf2ab3724e27f0274fc044575ae9bc94c1",
+        "room": "s09",
+        "directions": {
+          "1": [],
+          "-1": []
+        },
+        "paused": true,
+        "completed": true,
+        "frames": 66,
+        "stateSha256": "9fc22c49c1815e5da3553503b131d6a252c2c46a5273438095f1c7e7ab404e5e",
+        "before": [
+          "decker-walk-b",
+          "decker",
+          "equipped"
+        ],
+        "after": [
+          "decker-walk-b",
+          "decker",
+          "decker-interact-lift",
+          "decker-interact-reach",
+          "decker-interact-lift",
+          "decker",
+          "equipped"
+        ],
+        "sameState": true,
+        "reduced": true
+      },
+      {
+        "mode": "CLASSIC",
+        "action": "run",
+        "width": 390,
+        "height": 844,
+        "saveSha256": "38bdb6e9d29494f2591798a1d791fe12e90ac7577d5713ce9cc7647af98f1465",
+        "room": "s02",
+        "directions": {
+          "1": [
+            "decker-run-a",
+            "decker-run-pass-a",
+            "decker-run-b",
+            "decker-run-pass-b",
+            "decker-run-a",
+            "decker-run-pass-a"
+          ],
+          "-1": [
+            "decker-run-a",
+            "decker-run-pass-a",
+            "decker-run-b",
+            "decker-run-pass-b",
+            "decker-run-a",
+            "decker-run-pass-a"
+          ]
+        },
+        "paused": true,
+        "completed": true,
+        "frames": 42,
+        "stateSha256": "38bed2926eaa4b95f4b3fc497f7c833e75d5f1ed6a6aeda47548ddba391a8525",
+        "before": [
+          "decker-walk-a",
+          "decker-walk-pass-a",
+          "decker-walk-b",
+          "decker-walk-pass-b",
+          "decker-walk-a",
+          "decker-walk-pass-a",
+          "decker-walk-b",
+          "decker-walk-pass-b",
+          "decker-walk-a",
+          "decker-walk-pass-a",
+          "decker-walk-b",
+          "decker-walk-pass-b",
+          "decker"
+        ],
+        "after": [
+          "decker-walk-a",
+          "decker-run-a",
+          "decker-run-pass-a",
+          "decker-run-b",
+          "decker-run-pass-b",
+          "decker-run-a",
+          "decker-run-pass-a",
+          "decker-run-a",
+          "decker-run-pass-a",
+          "decker-run-b",
+          "decker-run-pass-b",
+          "decker-run-a",
+          "decker-run-pass-a",
+          "decker-walk-b",
+          "decker-walk-pass-b",
+          "decker"
+        ],
+        "sameState": true,
+        "reduced": true
+      },
+      {
+        "mode": "CLASSIC",
+        "action": "o01-01",
+        "width": 390,
+        "height": 844,
+        "saveSha256": "38bdb6e9d29494f2591798a1d791fe12e90ac7577d5713ce9cc7647af98f1465",
+        "room": "s02",
+        "directions": {
+          "1": [],
+          "-1": []
+        },
+        "paused": true,
+        "completed": true,
+        "frames": 90,
+        "stateSha256": "505c1386cf14107e8ac0a7ee802038bd646f66238fd43ad914de5191571d18ea",
+        "before": [
+          "decker-walk-a",
+          "decker"
+        ],
+        "after": [
+          "decker-walk-a",
+          "decker",
+          "decker-interact-lift",
+          "decker-interact-reach",
+          "decker-interact-lift",
+          "decker"
+        ],
+        "sameState": true,
+        "reduced": true
+      },
+      {
+        "mode": "CLASSIC",
+        "action": "o03-01",
+        "width": 390,
+        "height": 844,
+        "saveSha256": "5b6aefb743227e297ed9147c0a251caccfd9c4c26b6ff06f0ef5c02fd82d1316",
+        "room": "s04",
+        "directions": {
+          "1": [],
+          "-1": []
+        },
+        "paused": true,
+        "completed": true,
+        "frames": 60,
+        "stateSha256": "c43b93b31243875f41fa0ae97d98d3776976d7053c43d4fb5cb20488e71f6125",
+        "before": [
+          "decker-walk-b",
+          "decker"
+        ],
+        "after": [
+          "decker-walk-b",
+          "decker",
+          "decker-interact-lift",
+          "decker-interact-reach",
+          "decker-interact-lift",
+          "decker"
+        ],
+        "sameState": true,
+        "reduced": true
+      },
+      {
+        "mode": "CLASSIC",
+        "action": "o03-02",
+        "width": 390,
+        "height": 844,
+        "saveSha256": "79ef234ec9a3053dcf239a501810f12a57b9184368cbf32e3af61b5b680daf77",
+        "room": "s06",
+        "directions": {
+          "1": [],
+          "-1": []
+        },
+        "paused": true,
+        "completed": true,
+        "frames": 75,
+        "stateSha256": "5dd6c58c79e341de68243c674a69fb4c6724c078f20458cd2b8c97ac3055051a",
+        "before": [
+          "decker-walk-a",
+          "decker"
+        ],
+        "after": [
+          "decker-walk-a",
+          "decker",
+          "decker-interact-lift",
+          "decker-interact-reach",
+          "decker-interact-lift",
+          "decker"
+        ],
+        "sameState": true,
+        "reduced": true
+      },
+      {
+        "mode": "CLASSIC",
+        "action": "o04-02",
+        "width": 390,
+        "height": 844,
+        "saveSha256": "3be9c0e5765c7b61ca3a019367c28a348073008ebc3152e38f400a0cde4c5e96",
+        "room": "s09",
+        "directions": {
+          "1": [],
+          "-1": []
+        },
+        "paused": true,
+        "completed": true,
+        "frames": 66,
+        "stateSha256": "25176b9df0fba547d88046cb2c146b2f3fbfe03d1c6d2736321b7d68f324ea50",
+        "before": [
+          "decker-walk-b",
+          "decker",
+          "equipped"
+        ],
+        "after": [
+          "decker-walk-b",
+          "decker",
+          "decker-interact-lift",
+          "decker-interact-reach",
+          "decker-interact-lift",
+          "decker",
+          "equipped"
+        ],
+        "sameState": true,
+        "reduced": true
+      }
+    ],
+    "captures": {
+      "HYBRID-run-decker-run-a.png": "418a713339cb5feefd9ac7a2315e4230edf93d916cd515759c84bfa1a165f667",
+      "HYBRID-run-decker-run-pass-a.png": "6444eab01d97cecf53d8fd3fb82669666d0d57395d8e8d327b8f77a81acd979a",
+      "HYBRID-run-decker-run-b.png": "cd0a02d09be0844aa1074dd28ba0e0440f9e058456186e2f4cebd6aedf8a9053",
+      "HYBRID-run-decker-run-pass-b.png": "8d31a893c1b40da7fefa0debdffcbee9e8ecb0f3b2bd5aaeeafdf513420a7c2c",
+      "HYBRID-o01-01-decker-interact-lift.png": "4ea249a63d6c753fd637c490c5bb924df6b22a50bdc13612c97960ef7a1733d6",
+      "HYBRID-o01-01-decker-interact-reach.png": "7b4e0aab0c43ead049d8b745990b531b00278ffea1f5ca314fca4aacc78e21d7",
+      "HYBRID-o03-01-decker-interact-lift.png": "59c639b267d26977604e0606b572c85010a2883138376716756f13916e88d39d",
+      "HYBRID-o03-01-decker-interact-reach.png": "876f4a08fcd121ac4176125f13129381f30ce42d3f2b84682eeffc31adafc9be",
+      "HYBRID-o03-02-decker-interact-lift.png": "05e2ec73b2ecda160d678e76ec6dd6710beffda2061346c4d5f62dfc0c1a64f9",
+      "HYBRID-o03-02-decker-interact-reach.png": "238289e060803216c1cac605f2aaf945455a3616a2e2aab99690339547ac49d4",
+      "HYBRID-o04-02-decker-interact-lift.png": "65a9305738f203f548ca6e9e36032b3015b9d258639e5a645f6b4f5c97e3288c",
+      "HYBRID-o04-02-decker-interact-reach.png": "bead6e9c55324766e2987222cedc928c149ed17b384965fe63ca28d35d466ed0",
+      "CLASSIC-run-decker-run-a.png": "698c1a4894da17cf51195d2041eb079d87098ef218f99f915e13387adf7b1285",
+      "CLASSIC-run-decker-run-pass-a.png": "0d7a877ec98758791158ea0d78aa0ddb488876f764ff3e9f27bd053a27e9779e",
+      "CLASSIC-run-decker-run-b.png": "22376c1662deff8c78d403b1408e0126d28624b0281405ff0825716347347d9e",
+      "CLASSIC-run-decker-run-pass-b.png": "1dccecf4a9157f89a4283926ab10e1bd56eae2db648a048f05b5e4dfcca9d283",
+      "CLASSIC-o01-01-decker-interact-lift.png": "e407e9096a11431cac534398a247912b9f5446ac14b888178c30c880ca4d02c5",
+      "CLASSIC-o01-01-decker-interact-reach.png": "f5cd24e0db742349f982a2bec36accff35c0cde2da997647e06e069c2c67c791",
+      "CLASSIC-o03-01-decker-interact-lift.png": "303a91bf8b63afaa97602e93e988c8f7e51cc4f9c27c09d2ad62c376bf9f128b",
+      "CLASSIC-o03-01-decker-interact-reach.png": "d20523a7c5adcbf33f7606c6a403f8ab39ec0a8285fed66bb895468031212032",
+      "CLASSIC-o03-02-decker-interact-lift.png": "ad63be92f87f0426f906d6fe0ba495edb3e55156b32a5d3a5a771755055d3398",
+      "CLASSIC-o03-02-decker-interact-reach.png": "17027185ac2564adeb51c28c0abcf7a6f73ac2e7db15a2456fbe8d023817ae11",
+      "CLASSIC-o04-02-decker-interact-lift.png": "a8f57cc113b61f9a9fd198095c4f060b0fc22a5928e669abb60603a603137a57",
+      "CLASSIC-o04-02-decker-interact-reach.png": "1bf8602124e0ffbc60e03673f468690948d382248fe58ef7c501dce805a7a1d8"
+    },
+    "chromium": "154.0.8037.57",
+    "baseline": "e276bc6abd28a598b2f005a534ed986200bf7e91",
+    "beforeFiles": {
+      "dlc/sea-of-sorrows-visual/src/art-pack.js": "9caa0d633244e5f12cad411973a5b7acb753e940aaa242eb62920a78f5a4c35d",
+      "dlc/sea-of-sorrows-visual/src/png-renderer.js": "21b19caa1db1296eb0354b042a437c5289e1fcc1533796b73c4088d1dfa7c46f"
+    },
+    "afterFiles": {
+      "dlc/sea-of-sorrows-visual/src/art-pack.js": "085eaade7794d88acf3b58ca79a379d6ce4a6eb8064dbf4f429de8c23c9dc7ea",
+      "dlc/sea-of-sorrows-visual/src/png-renderer.js": "90c843340bb550c2845be0082b572fa2b915e4d911b6087296ceaa40c2ee9224"
+    }
+  }
+}

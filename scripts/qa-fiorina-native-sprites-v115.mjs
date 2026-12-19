@@ -156,12 +156,17 @@ try {
   Object.assign(engine.player, { moving: false, vx: 0, vy: 0, grounded: true, climbing: false, crouching: false,
     v52HurtClock: 0, shockClock: 0, interactionClock: 0 });
   const playerFocus = () => ({ x: engine.player.x + engine.player.w / 2, y: engine.player.y + engine.player.h });
+  const playerFixtureZone = engine.missionLevelVisualState.activeZoneId;
   for (const [phase, id] of [['wreckage','ripley-crash-idle'],['infirmary','ripley-prison-idle']]) {
     assert.ok(hasAsset(id), 'Required native player asset: ' + id);
     engine.alien3V88.phase = phase;
+    // The historical prison fixture belongs to the infirmary. The initial
+    // native coast now deliberately owns the post-EEV coat presentation.
+    engine.missionLevelVisualState.activeZoneId = phase === 'infirmary' ? 'f161-infirmary' : playerFixtureZone;
     await sample(id, (ctx) => engine.drawActor(ctx, engine.player), { focus: playerFocus(), expected: id,
-      fixture: 'Native player draw; phase=' + phase + '; grounded idle.' });
+      fixture: 'Native player draw; phase=' + phase + '; zone=' + engine.missionLevelVisualState.activeZoneId + '; grounded idle.' });
   }
+  engine.missionLevelVisualState.activeZoneId = playerFixtureZone;
   engine.alien3V88.phase = 'wreckage';
   for (const [pose, speed] of [['walk', 120], ['run', 270]]) {
     const sprite = 'ripley-crash-' + pose;

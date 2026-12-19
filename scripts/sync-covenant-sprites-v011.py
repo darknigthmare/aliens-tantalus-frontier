@@ -515,6 +515,33 @@ def reviewed_v025_directional_walter_cycles():
     return entries, cycles
 
 
+def reviewed_v026_surface_props():
+    """Only listed, inert placements can consume the new field artwork."""
+    folder = ROOT / 'assets/openai/sprites/alien-covenant-v026'
+    raw = (folder / 'manifest.json').read_bytes()
+    if hashlib.sha256(raw).hexdigest() != '4465dc47659860a3f638390372896a90756416cc2e12167d7344e5f491970895':
+        raise ValueError('Surface sprite provenance changed')
+    source = json.loads(raw)
+    content = (ROOT / 'modules/covenant/dlc/covenant/content.js').read_text()
+    data = json.loads(content[len('(function(root){const data='):content.rfind(';if(typeof module')])
+    props = {p['id']: (room['id'], p) for room in data['rooms'] for p in room['props']}
+    entries = []
+    for row in source['assets']:
+        for occurrence in row['nativeOccurrences']:
+            room, prop = props[occurrence['id']]
+            if (room != occurrence['room'] or prop['kind'] != row['propKind'] or prop['solid'] is not False
+                    or any(prop[k] != occurrence[k] for k in ('kind', 'x', 'z', 'w', 'h'))
+                    or prop.get('renderSuppressedBy') or prop.get('renderSuppressedByExit')):
+                raise ValueError('Native surface occurrence changed: ' + occurrence['id'])
+        entry = measured_continuation(row, folder / (row['id'] + '.png'), 'prop', row['instances'][0], 'idle')
+        if any(entry[k] != row[k] for k in ('width', 'height', 'bytes', 'alphaBounds', 'alphaThreshold')):
+            raise ValueError('Surface image metrics changed: ' + row['id'])
+        entry['instances'] = row['instances']
+        entry['note'] = 'Project scenery, non-solid native occurrences only. Film fidelity is not certified.'
+        entries.append(entry)
+    return entries
+
+
 def main():
     inventory = json.loads(INVENTORY.read_text())
     profiles = {row['id']: row for row in inventory['profiles']}
@@ -650,6 +677,11 @@ def main():
     manifest['release'] = '0.25.0'
     manifest['assets'] += additions
     manifest['cycles'] += injured_walter_cycles
+    previous = (json.dumps(manifest, ensure_ascii=False, indent=2) + '\n').encode()
+    if hashlib.sha256(previous).hexdigest() != 'e06d710e4fce1853ca61c14b8f6d495adb9d9df2a0de398211a62da56f76a99d':
+        raise ValueError('The 147 V025 bindings and 14 cycles must remain byte-identical')
+    manifest['release'] = '0.26.0'
+    manifest['assets'] += reviewed_v026_surface_props()
     serialized = json.dumps(manifest, ensure_ascii=False, indent=2) + '\n'
     # Validate the complete candidate before replacing the last working registry.
     subprocess.run(['node', '-e',

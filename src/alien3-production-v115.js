@@ -2,7 +2,8 @@ import { withAlien3ProductionV114 } from './alien3-production-v114.js';
 import { compileEvidencePropsV113 } from './alien3-fidelity-v113.js';
 import { drawPersonV113, drawEvidencePropV113, drawCompanyV113 } from './alien3-art-v113.js';
 import { drawCommandoUpgradeV114 } from './alien3-art-v114.js';
-import { createAlien3SpriteBankV115, loadAlien3SpriteBankV115, drawAlien3SpriteV115,
+import { loadFiorinaCoatSpriteBankV118 as loadAlien3SpriteBankV115, fiorinaCoatRenderContextV118 } from './alien3-sprites-v118.js';
+import { createAlien3SpriteBankV115, drawAlien3SpriteV115,
   selectAlien3HumanSpriteV115, selectAlien3RunnerSpriteV115 } from './alien3-sprites-v115.js';
 
 const depth = (actor) => Math.max(0, Math.min(2, actor.depth ?? 1));
@@ -31,7 +32,11 @@ export function withAlien3ProductionV115(Base) {
           }
           this.alien3SpriteBankV115 = bank;
           if (!bank) return null;
-          const costume = this.alien3CostumeContextV113();
+          const costume = fiorinaCoatRenderContextV118(this.alien3CostumeContextV113(), {
+            actor: this.player, player: this.player, id: 'ripley',
+            zoneId: this.missionLevelVisualState?.activeZoneId,
+            operationActive: !!this.alien3OperationsV107?.active
+          });
           const ripley = selectAlien3HumanSpriteV115('ripley', { grounded: true }, costume).id;
           const nearby = (this.alien3CastV88 || [])
             .filter((actor) => !['ripley', 'bishop'].includes(actor.id) && actor.status === 'active' && inView(this, actor))
@@ -77,7 +82,10 @@ export function withAlien3ProductionV115(Base) {
       const downedPlayer = actor === this.player && id === 'ripley' && actor?.downed === true;
       if (!this.isAlien3ProductionV114() || (!actor?.alive && !downedPlayer) || !this.alien3SpriteBankV115) return false;
       if (!inView(this, actor)) return false;
-      const costume = this.alien3CostumeContextV113();
+      const costume = fiorinaCoatRenderContextV118(this.alien3CostumeContextV113(), {
+        actor, player: this.player, id, zoneId: this.missionLevelVisualState?.activeZoneId,
+        operationActive: !!this.alien3OperationsV107?.active
+      });
       const selected = selectAlien3HumanSpriteV115(id, actor, {
         ...costume,
         operationActive: id === 'ripley' && actor === this.player && !!this.alien3OperationsV107?.active

@@ -2,6 +2,7 @@
 // Choirs do not certify the complete royal cast or extended narrative corpus.
 export const ECOSYSTEM_OPERATIONS_V131 = Object.freeze(['queen-mother-song', 'hive-world', 'pangaea-second-extinction']);
 export function ecosystemArtworkStatusV188(operationId) {
+  if (operationId === 'hive-world') return 'hive-world-local-organs-and-nucleus-illustrated';
   return operationId === 'queen-mother-song' ? 'queen-mother-local-cast-illustrated' : 'original-vector-prototype';
 }
 export const SAURIA_CASTES_V131 = Object.freeze([

@@ -1,0 +1,5513 @@
+{
+  "schema": 1,
+  "version": "0.10.21",
+  "date": "2026-12-14",
+  "parentCommit": "305503edb82039d5a943f4e13918205e30092c62",
+  "generationRecord": "GENERATION_0_10_21.json",
+  "originalCampaignChanged": false,
+  "canonicalOneToOneCertified": false,
+  "fullNovelCompared": false,
+  "browserFullCampaignPlayed": false,
+  "visualChecks": 163,
+  "metadata": {
+    "verifiedPngFiles": 274,
+    "verifiedBytes": 530650061,
+    "uniquePngHashes": 274,
+    "historicalPngFilesUnchanged": 119,
+    "historicalInventorySha256": "5aaa154ce42483758ffc2693dd117938f3c50fd4f3b50d01c17c3c99d746ee7e",
+    "previousEditionPngAndMetadataUnchanged": 272,
+    "previousEditionAssetRowsSha256": "534cf611ea7a042f7087b5748e60a4807dc48c6154a2ad953b486cdc307baa47",
+    "newThisEditionPngFiles": 2,
+    "reusedThisEdition": 0,
+    "generatedThisEdition": 2,
+    "newSourcePngFiles": 154,
+    "categories": {
+      "characters": 63,
+      "corpses": 3,
+      "creatures": 6,
+      "decor": 74,
+      "devices": 6,
+      "doors": 5,
+      "effects": 18,
+      "equipment": 27,
+      "objectives": 5,
+      "obstacles": 6,
+      "organic": 1,
+      "parasites": 4,
+      "planets": 2,
+      "stretchers": 6,
+      "terrain": 22,
+      "weapons": 4,
+      "backdrop": 22
+    },
+    "browserGameplayCertified": false
+  },
+  "inputs": [
+    {
+      "path": "dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json",
+      "sha256": "4b3639b74cedfeef7dbd16419865023e54fb510443bfd0fee19cfff34f648d55"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/RUNTIME_MANIFEST.json",
+      "sha256": "4503a4b92ce883bc2782cde1588296394604eb754c58e45885f3b937207b6046"
+    },
+    {
+      "path": "docs/mer-des-chagrins-20261126/GENERATION_0_10_21.json",
+      "sha256": "f5efa0a3e2ce985fd9c0149f422fef9cd9d7283eb436e8ddd5a1e45374d2212a"
+    },
+    {
+      "path": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_19.json",
+      "sha256": "a45aecd326edc0a6b436eff966313e91eded96681ec4d60c71eb3cf3b7758662"
+    },
+    {
+      "path": "docs/mer-des-chagrins-20261126/VALIDATION_0_10_20.json",
+      "sha256": "a8750b1ea909401ed2d755a9bd888928e17e2b028fa34acfc5e5e4dc6f7a7486"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/data/campaign.json",
+      "sha256": "9e6a975031967dc2a18709f24e6cc23523c2418c827c8af6ac09a63e6a0bddf0"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/data/fidelity.json",
+      "sha256": "d96799d500c58e5cad44cb9042aacc569fe7b998569f738f97bb6f9e58b28359"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/src/core.js",
+      "sha256": "987dfd21417803619c2dfbe655f9daba090684d88a27ae3f406cf7988fb7001d"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/qa/tactical.cjs",
+      "sha256": "f5f6a7f59a2d202cbdf244b5c239d66d8b3399ea87eb72f0cb67dc04e820d618"
+    },
+    {
+      "path": "scripts/qa-mer-effects-pass23-20261214.py",
+      "sha256": "98bf1b0ce2db432066856195d3ca244e5ce4a743a739a40c87018cd38f56e355"
+    },
+    {
+      "path": "scripts/qa-mer-rack-pass24.py",
+      "sha256": "3b94bfbd50ff3e7cd48baedaeaf1d763c468303b896c136b7f98e19a2af0f7d9"
+    },
+    {
+      "path": "scripts/qa-mer-audio-note-pass24.py",
+      "sha256": "fc47e8829f80211c31bbd6852f8c7aa7499554cadd2e78e56ab5460ce20a0959"
+    },
+    {
+      "path": "scripts/qa-mer-cadence-pass24.py",
+      "sha256": "71477de8b38605fb2988f9137281e878f8fa191b9bc3a15123265efdc4e99c33"
+    },
+    {
+      "path": "scripts/qa-mer-gallery-pass24.py",
+      "sha256": "8e9fc18b242a544081ab4d42824e4036ad5ee7d1420cd3ac0348d1f902c3477e"
+    }
+  ],
+  "workLedger": {
+    "itemCount": 576,
+    "counts": {
+      "resolved-for-declared-scope": 534,
+      "partially-implemented": 14,
+      "open": 28
+    },
+    "priorResolved": 525,
+    "changedToResolved": 9
+  },
+  "coverage": {
+    "propVisuals": {
+      "before": 88,
+      "after": 90,
+      "total": 90
+    },
+    "propReferences": {
+      "before": 77,
+      "after": 84,
+      "total": 84
+    },
+    "cadences": {
+      "before": 46,
+      "after": 54,
+      "total": 54
+    }
+  },
+  "engineJourneys": [
+    {
+      "resumeEach": false,
+      "storageTour": true,
+      "presentation": "HYBRID",
+      "difficulty": "exploration",
+      "passed": true,
+      "objectives": 33,
+      "rooms": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s06",
+        "s05",
+        "s07",
+        "s08",
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s41",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s42",
+        "s47",
+        "s48",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s43",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s44",
+        "s30",
+        "s31",
+        "s32",
+        "s33",
+        "s34",
+        "s35",
+        "s45",
+        "s49",
+        "s50",
+        "s36",
+        "s46",
+        "s37",
+        "s38",
+        "s39",
+        "s40"
+      ],
+      "ticks": 20201,
+      "simulationSeconds": 1010.0499999996291
+    },
+    {
+      "resumeEach": false,
+      "storageTour": true,
+      "presentation": "CLASSIC",
+      "difficulty": "exploration",
+      "passed": true,
+      "objectives": 33,
+      "rooms": [
+        "s01",
+        "s02",
+        "s03",
+        "s04",
+        "s06",
+        "s05",
+        "s07",
+        "s08",
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s41",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s42",
+        "s47",
+        "s48",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s43",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s44",
+        "s30",
+        "s31",
+        "s32",
+        "s33",
+        "s34",
+        "s35",
+        "s45",
+        "s49",
+        "s50",
+        "s36",
+        "s46",
+        "s37",
+        "s38",
+        "s39",
+        "s40"
+      ],
+      "ticks": 20468,
+      "simulationSeconds": 1023.399999999617
+    }
+  ],
+  "browser": {
+    "engine": "Chromium",
+    "version": "154.0.8037.57",
+    "source": "Local HTTP, dlc/sea-of-sorrows-visual/?qa et galerie.html",
+    "errors": [],
+    "method": "Reprises ciblées des parcours du pilote. Un cas de cadence compare les deux rendus au même pas simulé. Le meuble est observé avec et sans mouvement réduit. Les sélections dans la galerie comptent chacune une fois par écran.",
+    "nativeBrowserChecks": 220,
+    "cases": {
+      "cadencePairs": 54,
+      "rackStatePairs": 40,
+      "rackControls": 4,
+      "rackFallbacks": 2,
+      "rackLandscape": 14,
+      "audioViews": 8,
+      "audioOutsideS05": 10,
+      "audioFallbacks": 8,
+      "gallerySelections": 80
+    }
+  },
+  "referenceReviews": [
+    {
+      "workId": "MER-PROP-effects-acid-W01",
+      "id": "effects/acid",
+      "sourceIds": [
+        "PROJECT-ART",
+        "PROJECT-RUNTIME"
+      ],
+      "receipt": "VALIDATION_0_10_19.json#/vfx/captures",
+      "frames": [
+        {
+          "assetId": "effects/acid-rise",
+          "sha256": "835b1baedaa8c740105aee74eaded4e445d067e06bd6015cb8d4782625c375f1",
+          "sourceSize": [
+            2172,
+            724
+          ],
+          "visibleBoundsAlpha8": [
+            352,
+            318,
+            1815,
+            673
+          ],
+          "visiblePixelsAlpha8": 347430,
+          "pivot": [
+            1083,
+            500
+          ],
+          "worldHeight": 17,
+          "observedTrait": "Une petite flaque vert olive forme des bulles arrondies.",
+          "captures": {
+            "HYBRID-s48-acid-rise.png": "81f8f4a369f6970d34d1144adf8e374e74a4798b6aede49e2b359f037509bda3",
+            "CLASSIC-s48-acid-rise.png": "5e7ad02a7e1970e74622b68ffc0bd8acb0d2a873e35561e9efcb2e96ff4157e1"
+          }
+        },
+        {
+          "assetId": "effects/acid",
+          "sha256": "ffe8719cc542e03c494e62dd5552f4d5df3ecfd7655489b41cf539b5d118b1fe",
+          "sourceSize": [
+            1774,
+            887
+          ],
+          "visibleBoundsAlpha8": [
+            83,
+            254,
+            1688,
+            667
+          ],
+          "visiblePixelsAlpha8": 443483,
+          "pivot": [
+            886,
+            470
+          ],
+          "worldHeight": 18,
+          "observedTrait": "Les bords lobés s’étendent autour de la surface pleine.",
+          "captures": {
+            "HYBRID-s48-acid.png": "6f6bb1bd8e9f7404791c24b008210ff195458831e6f74b1edb4e42cb121a982c",
+            "CLASSIC-s48-acid.png": "d7ad06c1172b820ac839136e3e9d0361a42f3d289749f451d6ea7fcd350fdd6e"
+          }
+        },
+        {
+          "assetId": "effects/acid-fade",
+          "sha256": "9f0d9954ecca78ef7a754c9fd36f587702fcf17bf2ec14f58a3704b9fb4837a5",
+          "sourceSize": [
+            2172,
+            724
+          ],
+          "visibleBoundsAlpha8": [
+            137,
+            206,
+            2014,
+            547
+          ],
+          "visiblePixelsAlpha8": 86165,
+          "pivot": [
+            1076,
+            376
+          ],
+          "worldHeight": 12,
+          "observedTrait": "Un trait olive discontinu entoure le centre transparent.",
+          "captures": {
+            "HYBRID-s48-acid-fade.png": "33d23dde6f23bd4866b001a493e5f597b2d2ec81d796d3f91da4b6e094c262cf",
+            "CLASSIC-s48-acid-fade.png": "d2ceef905175aa09ef9bf983c688402a3e61c790b106157d5a69e6f31398a42c"
+          }
+        }
+      ],
+      "limit": "Les traits relevés décrivent les images du jeu. Forme, matière, couleur et échelle sont des choix d’adaptation.",
+      "canonicalOneToOneCertified": false
+    },
+    {
+      "workId": "MER-PROP-effects-flame-W01",
+      "id": "effects/flame",
+      "sourceIds": [
+        "PROJECT-ART",
+        "PROJECT-RUNTIME"
+      ],
+      "receipt": "VALIDATION_0_10_20.json#/vfx/captures",
+      "frames": [
+        {
+          "assetId": "effects/flame-rise",
+          "sha256": "ba39e1541334738ff0eb5d1152178d40fd08dabf1c495f4bffd0350ae26cea77",
+          "sourceSize": [
+            2172,
+            724
+          ],
+          "visibleBoundsAlpha8": [
+            504,
+            287,
+            1211,
+            465
+          ],
+          "visiblePixelsAlpha8": 56855,
+          "pivot": [
+            504,
+            398
+          ],
+          "worldHeight": 23,
+          "observedTrait": "Une courte pointe claire précède deux replis orangés.",
+          "captures": {
+            "HYBRID-s33-flame-rise.png": "a04d535d1b553382b9728df48faebec390c3b28111c958b927a9aa3f1c162a54",
+            "CLASSIC-s33-flame-rise.png": "945550357cdcd3ae90f740f60ff46dfe49e26e7b364eade4118fb158049fa526"
+          }
+        },
+        {
+          "assetId": "effects/flame",
+          "sha256": "9f338786aedd57ce4543ed7058b1b2a3e7abc9ee6ce0aee580185c26966eafc4",
+          "sourceSize": [
+            2172,
+            724
+          ],
+          "visibleBoundsAlpha8": [
+            171,
+            119,
+            2003,
+            581
+          ],
+          "visiblePixelsAlpha8": 447411,
+          "pivot": [
+            171,
+            398
+          ],
+          "worldHeight": 33,
+          "observedTrait": "Le cœur jaune et blanc se prolonge en volutes orange.",
+          "captures": {
+            "HYBRID-s33-flame.png": "e4da3c1fbf4ccf8ed108ba03efa32bc7001c28161f4e4ebfe0273f43cd607f56",
+            "CLASSIC-s33-flame.png": "b54424e0303dbf1bf3416967954235672abc0bde80489afa2dd9f0434c3cefde"
+          }
+        },
+        {
+          "assetId": "effects/flame-fade",
+          "sha256": "a82ba41e9009e83d2378d73ed7ea41fd0d5738572689bf611129794f81dfecfa",
+          "sourceSize": [
+            2172,
+            724
+          ],
+          "visibleBoundsAlpha8": [
+            206,
+            265,
+            1958,
+            455
+          ],
+          "visiblePixelsAlpha8": 49698,
+          "pivot": [
+            206,
+            399
+          ],
+          "worldHeight": 14,
+          "observedTrait": "Un mince filet sinueux subsiste avec des extrémités éteintes.",
+          "captures": {
+            "HYBRID-s33-flame-fade.png": "ebe9377d1a77e2c7e117142076076351b6dd19080c26d8a32e7514d500f78106",
+            "CLASSIC-s33-flame-fade.png": "54a8152acabbf02b175fc7a817722cb97f9186ae95657d487c5e30b32f770d08"
+          }
+        }
+      ],
+      "limit": "Les traits relevés décrivent les images du jeu. Forme, matière, couleur et échelle sont des choix d’adaptation.",
+      "canonicalOneToOneCertified": false
+    },
+    {
+      "workId": "MER-PROP-effects-foam-W01",
+      "id": "effects/foam",
+      "sourceIds": [
+        "PROJECT-ART",
+        "PROJECT-RUNTIME"
+      ],
+      "receipt": "VALIDATION_0_10_20.json#/vfx/captures",
+      "frames": [
+        {
+          "assetId": "effects/foam-rise",
+          "sha256": "0b3fd0331d6e806a218a0385499ac25c5398f2909290750477b36eb629481f10",
+          "sourceSize": [
+            1774,
+            887
+          ],
+          "visibleBoundsAlpha8": [
+            439,
+            330,
+            1321,
+            588
+          ],
+          "visiblePixelsAlpha8": 157223,
+          "pivot": [
+            880.0,
+            588
+          ],
+          "worldHeight": 19,
+          "observedTrait": "Un amas bas de bulles ivoire se forme au sol.",
+          "captures": {
+            "HYBRID-s37-foam-rise.png": "034199879f8edac4e606921e4e849f50346c7b2afec23a62b0e52c7cf8bae914",
+            "CLASSIC-s37-foam-rise.png": "97b0460ca05ee11b7d24cff59333376e0f6580bcad8ad53576f43d6f1de7ce70"
+          }
+        },
+        {
+          "assetId": "effects/foam",
+          "sha256": "1c931f31666534b6fbe70235d2faba7ae647ac9cf1a4d6f2696878583d2dbdee",
+          "sourceSize": [
+            1752,
+            897
+          ],
+          "visibleBoundsAlpha8": [
+            29,
+            68,
+            1723,
+            841
+          ],
+          "visiblePixelsAlpha8": 889688,
+          "pivot": [
+            876,
+            841
+          ],
+          "worldHeight": 36,
+          "observedTrait": "La mousse monte en dôme irrégulier, percé de petites cavités.",
+          "captures": {
+            "HYBRID-s37-foam.png": "cac5f891fc5c0cadb17a3fb9bd1425651fdae1ef56231d899d060bc95a597335",
+            "CLASSIC-s37-foam.png": "50342c499394c26376ee3f49cf0669191f743a90ab05cba354d17804f1da39aa"
+          }
+        },
+        {
+          "assetId": "effects/foam-fade",
+          "sha256": "27bf14c5c94049e3864b1377ba10cd5c113b565a81ffd7672cd93d32da69df3c",
+          "sourceSize": [
+            1774,
+            887
+          ],
+          "visibleBoundsAlpha8": [
+            70,
+            338,
+            1703,
+            672
+          ],
+          "visiblePixelsAlpha8": 308200,
+          "pivot": [
+            886.5,
+            672
+          ],
+          "worldHeight": 15,
+          "observedTrait": "Le centre se vide et des bulles détachées bordent l’anneau restant.",
+          "captures": {
+            "HYBRID-s37-foam-fade.png": "75bd577a946f190c28ef462e25af1f846630876a9e87f5e4eec81f8a730eeffe",
+            "CLASSIC-s37-foam-fade.png": "46f44746e72e6e1439a8da74e424f81b83400482dd009324b72112e764496314"
+          }
+        }
+      ],
+      "limit": "Les traits relevés décrivent les images du jeu. Forme, matière, couleur et échelle sont des choix d’adaptation.",
+      "canonicalOneToOneCertified": false
+    },
+    {
+      "workId": "MER-PROP-effects-impact-W01",
+      "id": "effects/impact",
+      "sourceIds": [
+        "PROJECT-ART",
+        "PROJECT-RUNTIME"
+      ],
+      "receipt": "VALIDATION_0_10_20.json#/vfx/captures",
+      "frames": [
+        {
+          "assetId": "effects/impact-rise",
+          "sha256": "faaadcac9ba1654bae2803eff6ed40e71a7d4b1027f2ee4d875ad3dfcb8d48d3",
+          "sourceSize": [
+            1536,
+            1024
+          ],
+          "visibleBoundsAlpha8": [
+            626,
+            365,
+            900,
+            646
+          ],
+          "visiblePixelsAlpha8": 56746,
+          "pivot": [
+            763,
+            508
+          ],
+          "worldHeight": 19,
+          "observedTrait": "Une lueur pâle entoure un point blanc.",
+          "captures": {
+            "HYBRID-s43-impact-rise.png": "7809b0b7383f79deed79baa439442927bf9e4f68d97408db36cebc37dcecb650",
+            "CLASSIC-s43-impact-rise.png": "910d27fd393fb9e14dbbe9c6b0084351f66ff298e2822edc4de1ca5c40aa0f4e"
+          }
+        },
+        {
+          "assetId": "effects/impact",
+          "sha256": "12f7f250107c45bc671d8b1b3b9fb88f3ea7eb74ea0d470ad1cba9b62cd98528",
+          "sourceSize": [
+            1536,
+            1024
+          ],
+          "visibleBoundsAlpha8": [
+            537,
+            291,
+            1040,
+            703
+          ],
+          "visiblePixelsAlpha8": 124153,
+          "pivot": [
+            762,
+            519
+          ],
+          "worldHeight": 30,
+          "observedTrait": "Des éclats anguleux rayonnent autour du point brillant.",
+          "captures": {
+            "HYBRID-s43-impact.png": "99a125296feffb7c3d6e2acd4435062dff5dd051c469b36290897db2b0fd37e1",
+            "CLASSIC-s43-impact.png": "33c281ae6b0f6dca0d18ded13d7a7cdfd50c36f8b6691550ea6f1daccba33c9b"
+          }
+        },
+        {
+          "assetId": "effects/impact-fade",
+          "sha256": "05b31eb15c00f3e036e8d10cf92c51c24830458f83ec3901d570422b3b114d68",
+          "sourceSize": [
+            1536,
+            1024
+          ],
+          "visibleBoundsAlpha8": [
+            390,
+            216,
+            1152,
+            739
+          ],
+          "visiblePixelsAlpha8": 6842,
+          "pivot": [
+            762,
+            519
+          ],
+          "worldHeight": 43,
+          "observedTrait": "Les fragments clairs se séparent autour d’un centre vide.",
+          "captures": {
+            "HYBRID-s43-impact-fade.png": "4b69b68e0e40a5a0131fa06932de371aa64281a68b3d0e0a046d36918a258750",
+            "CLASSIC-s43-impact-fade.png": "3def8037fc32dff9b7076267954f9ac38d2cc152ffa1df6682cd9a95891764d4"
+          }
+        }
+      ],
+      "limit": "Les traits relevés décrivent les images du jeu. Forme, matière, couleur et échelle sont des choix d’adaptation.",
+      "canonicalOneToOneCertified": false
+    },
+    {
+      "workId": "MER-PROP-effects-muzzle-W01",
+      "id": "effects/muzzle",
+      "sourceIds": [
+        "PROJECT-ART",
+        "PROJECT-RUNTIME"
+      ],
+      "receipt": "VALIDATION_0_10_20.json#/vfx/captures",
+      "frames": [
+        {
+          "assetId": "effects/muzzle-rise",
+          "sha256": "a1ac91f6158dc75865783ee18b794a62e738f8297d710a9e920ecbc04ba3abc0",
+          "sourceSize": [
+            2172,
+            724
+          ],
+          "visibleBoundsAlpha8": [
+            853,
+            303,
+            1239,
+            406
+          ],
+          "visiblePixelsAlpha8": 17019,
+          "pivot": [
+            853,
+            362
+          ],
+          "worldHeight": 11,
+          "observedTrait": "Une lueur ambrée étroite se divise en pointes.",
+          "captures": {
+            "HYBRID-s48-muzzle-rise.png": "a2045eda6504da9e4adab3e5d2dc7f25aec4ae233bc590af9a55584bec0236e8",
+            "CLASSIC-s48-muzzle-rise.png": "8982245f9ffc5117fb076941617c3fb0c839600280696a205215f4241a0b0931"
+          }
+        },
+        {
+          "assetId": "effects/muzzle",
+          "sha256": "e52dd7f8d42da158100f33bb357e5e98b4abadb43eb0220a9f4af32cd4efe526",
+          "sourceSize": [
+            2172,
+            724
+          ],
+          "visibleBoundsAlpha8": [
+            540,
+            179,
+            1636,
+            527
+          ],
+          "visiblePixelsAlpha8": 151802,
+          "pivot": [
+            540,
+            398
+          ],
+          "worldHeight": 18,
+          "observedTrait": "Le centre blanc s’élargit vers trois langues orangées.",
+          "captures": {
+            "HYBRID-s48-muzzle.png": "3dc7b4ef321c3b8082c30f8a99689da2123fe9f9a120ae4048b1c126084c6b8c",
+            "CLASSIC-s48-muzzle.png": "e9770dc6404950c8b5caf9d09a3ae048e1b92d8df15ec7cc062983ae3fe6cc60"
+          }
+        },
+        {
+          "assetId": "effects/muzzle-fade",
+          "sha256": "26b43f59480b0b37da777e1b7ba003ab142a15aec2298eb3f86a6182bc61851d",
+          "sourceSize": [
+            2172,
+            724
+          ],
+          "visibleBoundsAlpha8": [
+            840,
+            242,
+            1646,
+            503
+          ],
+          "visiblePixelsAlpha8": 49476,
+          "pivot": [
+            840,
+            372
+          ],
+          "worldHeight": 15,
+          "observedTrait": "Les traces orangées se détachent en filets séparés.",
+          "captures": {
+            "HYBRID-s48-muzzle-fade.png": "54a12f86ebc3838378f56786a249cfff116190d5d8ecbbfe9b48f1e15e8bad4e",
+            "CLASSIC-s48-muzzle-fade.png": "0977a9ae448198271ac76e33677e2f265fcf091f7ca5382784030dd48c1a4d56"
+          }
+        }
+      ],
+      "limit": "Les traits relevés décrivent les images du jeu. Forme, matière, couleur et échelle sont des choix d’adaptation.",
+      "canonicalOneToOneCertified": false
+    },
+    {
+      "workId": "MER-PROP-effects-spark-W01",
+      "id": "effects/spark",
+      "sourceIds": [
+        "PROJECT-ART",
+        "PROJECT-RUNTIME"
+      ],
+      "receipt": "VALIDATION_0_10_19.json#/vfx/captures",
+      "frames": [
+        {
+          "assetId": "effects/spark-rise",
+          "sha256": "5609bb4c48e32618de4238d671839514b9735789292eff74809933882b22ab97",
+          "sourceSize": [
+            1536,
+            1024
+          ],
+          "visibleBoundsAlpha8": [
+            541,
+            314,
+            970,
+            744
+          ],
+          "visiblePixelsAlpha8": 137790,
+          "pivot": [
+            756,
+            529
+          ],
+          "worldHeight": 19,
+          "observedTrait": "Une petite lueur diffuse souligne quelques traits dorés.",
+          "captures": {
+            "HYBRID-s18-spark-rise.png": "6b105c132215d7d972fa558d1e3486dc20f8b5952293d6cb7b08ccbef4032779",
+            "HYBRID-s31-spark-rise.png": "d47375a26b36261139517b86aa93b3cad86a71d980a3da00031f57783293c5f4",
+            "CLASSIC-s18-spark-rise.png": "abe9748162dac3f8bedb502ce33aea9ebcdcc85eda65b95f0cdb95dbc75f39c3",
+            "CLASSIC-s31-spark-rise.png": "1e18faa41ca2fdab8f0648352bac92c01eaa92dbfea07081133f55be9c7dec9a"
+          }
+        },
+        {
+          "assetId": "effects/spark",
+          "sha256": "5e8d62e424bdacc69874b527deb46fd3dad482e59f047ad2b5dd6661b4d20300",
+          "sourceSize": [
+            1536,
+            1024
+          ],
+          "visibleBoundsAlpha8": [
+            496,
+            324,
+            1054,
+            704
+          ],
+          "visiblePixelsAlpha8": 23160,
+          "pivot": [
+            755,
+            531
+          ],
+          "worldHeight": 24,
+          "observedTrait": "Des filaments fins et orangés rayonnent autour du noyau lumineux.",
+          "captures": {
+            "HYBRID-s18-spark.png": "dae999061e0a444c61a4425d0190ad144dcbc71f5b79b40a37f9793f7ca6afd1",
+            "HYBRID-s31-spark.png": "a995bdaadeaa178bcf706d3718efb754689f4cd8067b68a5f1886fb6caa8b102",
+            "CLASSIC-s18-spark.png": "c471676b7ce613ed882b1459f7e690a1de81fe5ed55d924f51c35e986979411d",
+            "CLASSIC-s31-spark.png": "40d31792eaa63e98da731dc470d84ec4008d05c5f2766286dce0ceb7066c6f72"
+          }
+        },
+        {
+          "assetId": "effects/spark-fade",
+          "sha256": "12bc124800e7284abdd8770dc2ca663bcbbca345d1b31b94fd2af56e9b083ede",
+          "sourceSize": [
+            1774,
+            887
+          ],
+          "visibleBoundsAlpha8": [
+            665,
+            269,
+            1107,
+            706
+          ],
+          "visiblePixelsAlpha8": 17462,
+          "pivot": [
+            880,
+            431
+          ],
+          "worldHeight": 31,
+          "observedTrait": "Des points isolés s’éteignent à distance du centre.",
+          "captures": {
+            "HYBRID-s18-spark-fade.png": "47d3f2eaf674ac40c52a30f19760defc21ef70977c73cd3946eba7c2e023cc05",
+            "HYBRID-s31-spark-fade.png": "c8c2be4613d8484a02f51a2c5d656f9c23f464281141238827f00c49f29824d3",
+            "CLASSIC-s18-spark-fade.png": "4878f3d71c9aa27ce055c9bde2c85a0b97668e7787ce0cda049f1dedc6a93686",
+            "CLASSIC-s31-spark-fade.png": "3faf8df1ea57c50b13f09b26dbae68312699c2ca537b4031d6fd0c99d9c28ad1"
+          }
+        }
+      ],
+      "limit": "Les traits relevés décrivent les images du jeu. Forme, matière, couleur et échelle sont des choix d’adaptation.",
+      "canonicalOneToOneCertified": false
+    },
+    {
+      "workId": "MER-PROP-equipment-armory-rack-W01",
+      "id": "equipment/armory-rack",
+      "sourceIds": [
+        "PROJECT-ART",
+        "PROJECT-RUNTIME"
+      ],
+      "receipt": "VALIDATION_0_10_21.json#/rack",
+      "frames": [
+        {
+          "assetId": "equipment/armory-rack-stocked",
+          "sha256": "4deee77c26a313bfacad7222d968b3c5eccd9733f7718261fe5bbfa85e6a98f4",
+          "sourceSize": [
+            1254,
+            1254
+          ],
+          "visibleBoundsAlpha8": [
+            30,
+            26,
+            1224,
+            1202
+          ],
+          "visiblePixelsAlpha8": 925187,
+          "pivot": [
+            627.0,
+            1202
+          ],
+          "worldHeight": 146,
+          "observedTrait": "Deux mallettes opaques à bandes ocre reposent sur les deux rangées de supports."
+        },
+        {
+          "assetId": "equipment/armory-rack",
+          "sha256": "b0f4f5d7cc10e1c0d221e41e13f77654a137c25a2a39f0772f25b81b0202106a",
+          "sourceSize": [
+            1312,
+            1199
+          ],
+          "visibleBoundsAlpha8": [
+            75,
+            27,
+            1249,
+            1175
+          ],
+          "visiblePixelsAlpha8": 865014,
+          "pivot": [
+            662,
+            1175
+          ],
+          "worldHeight": 146,
+          "observedTrait": "Les quatre appuis sombres restent visibles sur le cadre ajouré à deux pieds."
+        }
+      ],
+      "limit": "Les traits relevés décrivent les images du jeu. Forme, matière, couleur et échelle sont des choix d’adaptation.",
+      "canonicalOneToOneCertified": false
+    }
+  ],
+  "vfx": {
+    "version": "0.10.21",
+    "errors": [],
+    "rates": [
+      20,
+      24,
+      25,
+      30,
+      50,
+      60,
+      90,
+      120,
+      144
+    ],
+    "sources": {
+      "HYBRID-s33-flame": {
+        "save": "1fc7c8b02046f6d0ec19e11343cd6d9ac3ee244ec58adb7b94dbcabffd401454",
+        "event": "6ddcf3802bcebbb2f884b684a58ea20b432bf6a4a85fa7d8d0e7c17e4dd101e1"
+      },
+      "HYBRID-s43-impact": {
+        "save": "33cb8e34507f7834f55047136133da187a4dea4ee004d2335ab4a61a67aa5767",
+        "event": "f220f3fdaeec807c56cceb71a2a011d86d4e5458366f01efa054b8946d6d7e4f"
+      },
+      "HYBRID-s48-muzzle": {
+        "save": "d688092f918bfe7fafb986c19c98f0912af0437490a558015f1c66c597caa316",
+        "event": "152f0ce3d6725d9d41cde4a87baa52fab40fb1499ead1ffab358a697b69a9366"
+      },
+      "CLASSIC-s33-flame": {
+        "save": "b08a6d897aef5322fbdf9377c3a02956d46cd812c3bc9e4f2928688652045f7b",
+        "event": "7ddcff31460954587a9468da9e286997edb66db8177413d5c37247fef1d51a3b"
+      },
+      "CLASSIC-s43-impact": {
+        "save": "8f5516af7d7d380290c090acd90978ecbad870eca2489873a54387fa4b019df7",
+        "event": "f220f3fdaeec807c56cceb71a2a011d86d4e5458366f01efa054b8946d6d7e4f"
+      },
+      "CLASSIC-s48-muzzle": {
+        "save": "fa34f410e5be29bc5764502f7d115b0a02baae8002b5f2616b4deb605dc6c1b4",
+        "event": "152f0ce3d6725d9d41cde4a87baa52fab40fb1499ead1ffab358a697b69a9366"
+      }
+    },
+    "cycles": [
+      {
+        "mode": "HYBRID",
+        "effect": "flame",
+        "source": "HYBRID-s33-flame",
+        "room": "s33",
+        "fps": 20,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "flame",
+            "frames": 1
+          },
+          {
+            "id": "flame-fade",
+            "frames": 1
+          }
+        ],
+        "after": [
+          {
+            "id": "flame-rise",
+            "frames": 1
+          },
+          {
+            "id": "flame",
+            "frames": 1
+          },
+          {
+            "id": "flame-fade",
+            "frames": 1
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "effect": "flame",
+        "source": "HYBRID-s33-flame",
+        "room": "s33",
+        "fps": 24,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "flame-rise",
+            "frames": 1
+          },
+          {
+            "id": "flame-fade",
+            "frames": 2
+          }
+        ],
+        "after": [
+          {
+            "id": "flame-rise",
+            "frames": 1
+          },
+          {
+            "id": "flame",
+            "frames": 1
+          },
+          {
+            "id": "flame-fade",
+            "frames": 1
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "effect": "flame",
+        "source": "HYBRID-s33-flame",
+        "room": "s33",
+        "fps": 25,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "flame-rise",
+            "frames": 1
+          },
+          {
+            "id": "flame",
+            "frames": 1
+          },
+          {
+            "id": "flame-fade",
+            "frames": 1
+          }
+        ],
+        "after": [
+          {
+            "id": "flame-rise",
+            "frames": 1
+          },
+          {
+            "id": "flame",
+            "frames": 1
+          },
+          {
+            "id": "flame-fade",
+            "frames": 1
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "effect": "flame",
+        "source": "HYBRID-s33-flame",
+        "room": "s33",
+        "fps": 30,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "flame-rise",
+            "frames": 1
+          },
+          {
+            "id": "flame",
+            "frames": 1
+          },
+          {
+            "id": "flame-fade",
+            "frames": 1
+          }
+        ],
+        "after": [
+          {
+            "id": "flame-rise",
+            "frames": 1
+          },
+          {
+            "id": "flame",
+            "frames": 1
+          },
+          {
+            "id": "flame-fade",
+            "frames": 1
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "effect": "flame",
+        "source": "HYBRID-s33-flame",
+        "room": "s33",
+        "fps": 50,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "flame-rise",
+            "frames": 2
+          },
+          {
+            "id": "flame",
+            "frames": 2
+          },
+          {
+            "id": "flame-fade",
+            "frames": 2
+          }
+        ],
+        "after": [
+          {
+            "id": "flame-rise",
+            "frames": 2
+          },
+          {
+            "id": "flame",
+            "frames": 2
+          },
+          {
+            "id": "flame-fade",
+            "frames": 2
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "effect": "flame",
+        "source": "HYBRID-s33-flame",
+        "room": "s33",
+        "fps": 60,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "flame-rise",
+            "frames": 2
+          },
+          {
+            "id": "flame",
+            "frames": 2
+          },
+          {
+            "id": "flame-fade",
+            "frames": 3
+          }
+        ],
+        "after": [
+          {
+            "id": "flame-rise",
+            "frames": 2
+          },
+          {
+            "id": "flame",
+            "frames": 2
+          },
+          {
+            "id": "flame-fade",
+            "frames": 3
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "effect": "flame",
+        "source": "HYBRID-s33-flame",
+        "room": "s33",
+        "fps": 90,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "flame-rise",
+            "frames": 4
+          },
+          {
+            "id": "flame",
+            "frames": 3
+          },
+          {
+            "id": "flame-fade",
+            "frames": 4
+          }
+        ],
+        "after": [
+          {
+            "id": "flame-rise",
+            "frames": 4
+          },
+          {
+            "id": "flame",
+            "frames": 3
+          },
+          {
+            "id": "flame-fade",
+            "frames": 4
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "effect": "flame",
+        "source": "HYBRID-s33-flame",
+        "room": "s33",
+        "fps": 120,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "flame-rise",
+            "frames": 5
+          },
+          {
+            "id": "flame",
+            "frames": 4
+          },
+          {
+            "id": "flame-fade",
+            "frames": 6
+          }
+        ],
+        "after": [
+          {
+            "id": "flame-rise",
+            "frames": 5
+          },
+          {
+            "id": "flame",
+            "frames": 4
+          },
+          {
+            "id": "flame-fade",
+            "frames": 6
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "effect": "flame",
+        "source": "HYBRID-s33-flame",
+        "room": "s33",
+        "fps": 144,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "flame-rise",
+            "frames": 6
+          },
+          {
+            "id": "flame",
+            "frames": 5
+          },
+          {
+            "id": "flame-fade",
+            "frames": 7
+          }
+        ],
+        "after": [
+          {
+            "id": "flame-rise",
+            "frames": 6
+          },
+          {
+            "id": "flame",
+            "frames": 5
+          },
+          {
+            "id": "flame-fade",
+            "frames": 7
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "effect": "impact",
+        "source": "HYBRID-s43-impact",
+        "room": "s43",
+        "fps": 20,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "impact-rise",
+            "frames": 1
+          },
+          {
+            "id": "impact",
+            "frames": 1
+          },
+          {
+            "id": "impact-fade",
+            "frames": 2
+          }
+        ],
+        "after": [
+          {
+            "id": "impact-rise",
+            "frames": 1
+          },
+          {
+            "id": "impact",
+            "frames": 1
+          },
+          {
+            "id": "impact-fade",
+            "frames": 2
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "effect": "impact",
+        "source": "HYBRID-s43-impact",
+        "room": "s43",
+        "fps": 24,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "impact-rise",
+            "frames": 1
+          },
+          {
+            "id": "impact",
+            "frames": 2
+          },
+          {
+            "id": "impact-fade",
+            "frames": 2
+          }
+        ],
+        "after": [
+          {
+            "id": "impact-rise",
+            "frames": 1
+          },
+          {
+            "id": "impact",
+            "frames": 2
+          },
+          {
+            "id": "impact-fade",
+            "frames": 2
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "effect": "impact",
+        "source": "HYBRID-s43-impact",
+        "room": "s43",
+        "fps": 25,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "impact-rise",
+            "frames": 1
+          },
+          {
+            "id": "impact",
+            "frames": 2
+          },
+          {
+            "id": "impact-fade",
+            "frames": 2
+          }
+        ],
+        "after": [
+          {
+            "id": "impact-rise",
+            "frames": 1
+          },
+          {
+            "id": "impact",
+            "frames": 2
+          },
+          {
+            "id": "impact-fade",
+            "frames": 2
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "effect": "impact",
+        "source": "HYBRID-s43-impact",
+        "room": "s43",
+        "fps": 30,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "impact-rise",
+            "frames": 2
+          },
+          {
+            "id": "impact",
+            "frames": 2
+          },
+          {
+            "id": "impact-fade",
+            "frames": 2
+          }
+        ],
+        "after": [
+          {
+            "id": "impact-rise",
+            "frames": 2
+          },
+          {
+            "id": "impact",
+            "frames": 2
+          },
+          {
+            "id": "impact-fade",
+            "frames": 2
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "effect": "impact",
+        "source": "HYBRID-s43-impact",
+        "room": "s43",
+        "fps": 50,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "impact-rise",
+            "frames": 3
+          },
+          {
+            "id": "impact",
+            "frames": 4
+          },
+          {
+            "id": "impact-fade",
+            "frames": 3
+          }
+        ],
+        "after": [
+          {
+            "id": "impact-rise",
+            "frames": 3
+          },
+          {
+            "id": "impact",
+            "frames": 4
+          },
+          {
+            "id": "impact-fade",
+            "frames": 3
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "effect": "impact",
+        "source": "HYBRID-s43-impact",
+        "room": "s43",
+        "fps": 60,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "impact-rise",
+            "frames": 4
+          },
+          {
+            "id": "impact",
+            "frames": 4
+          },
+          {
+            "id": "impact-fade",
+            "frames": 5
+          }
+        ],
+        "after": [
+          {
+            "id": "impact-rise",
+            "frames": 4
+          },
+          {
+            "id": "impact",
+            "frames": 4
+          },
+          {
+            "id": "impact-fade",
+            "frames": 5
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "effect": "impact",
+        "source": "HYBRID-s43-impact",
+        "room": "s43",
+        "fps": 90,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "impact-rise",
+            "frames": 6
+          },
+          {
+            "id": "impact",
+            "frames": 6
+          },
+          {
+            "id": "impact-fade",
+            "frames": 7
+          }
+        ],
+        "after": [
+          {
+            "id": "impact-rise",
+            "frames": 6
+          },
+          {
+            "id": "impact",
+            "frames": 6
+          },
+          {
+            "id": "impact-fade",
+            "frames": 7
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "effect": "impact",
+        "source": "HYBRID-s43-impact",
+        "room": "s43",
+        "fps": 120,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "impact-rise",
+            "frames": 9
+          },
+          {
+            "id": "impact",
+            "frames": 7
+          },
+          {
+            "id": "impact-fade",
+            "frames": 10
+          }
+        ],
+        "after": [
+          {
+            "id": "impact-rise",
+            "frames": 9
+          },
+          {
+            "id": "impact",
+            "frames": 7
+          },
+          {
+            "id": "impact-fade",
+            "frames": 10
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "effect": "impact",
+        "source": "HYBRID-s43-impact",
+        "room": "s43",
+        "fps": 144,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "impact-rise",
+            "frames": 11
+          },
+          {
+            "id": "impact",
+            "frames": 9
+          },
+          {
+            "id": "impact-fade",
+            "frames": 11
+          }
+        ],
+        "after": [
+          {
+            "id": "impact-rise",
+            "frames": 11
+          },
+          {
+            "id": "impact",
+            "frames": 9
+          },
+          {
+            "id": "impact-fade",
+            "frames": 11
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "effect": "muzzle",
+        "source": "HYBRID-s48-muzzle",
+        "room": "s48",
+        "fps": 20,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "muzzle",
+            "frames": 1
+          },
+          {
+            "id": "muzzle-fade",
+            "frames": 1
+          }
+        ],
+        "after": [
+          {
+            "id": "muzzle-rise",
+            "frames": 1
+          },
+          {
+            "id": "muzzle",
+            "frames": 1
+          },
+          {
+            "id": "muzzle-fade",
+            "frames": 1
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "effect": "muzzle",
+        "source": "HYBRID-s48-muzzle",
+        "room": "s48",
+        "fps": 24,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "muzzle-rise",
+            "frames": 1
+          },
+          {
+            "id": "muzzle-fade",
+            "frames": 2
+          }
+        ],
+        "after": [
+          {
+            "id": "muzzle-rise",
+            "frames": 1
+          },
+          {
+            "id": "muzzle",
+            "frames": 1
+          },
+          {
+            "id": "muzzle-fade",
+            "frames": 1
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "effect": "muzzle",
+        "source": "HYBRID-s48-muzzle",
+        "room": "s48",
+        "fps": 25,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "muzzle-rise",
+            "frames": 1
+          },
+          {
+            "id": "muzzle",
+            "frames": 1
+          },
+          {
+            "id": "muzzle-fade",
+            "frames": 1
+          }
+        ],
+        "after": [
+          {
+            "id": "muzzle-rise",
+            "frames": 1
+          },
+          {
+            "id": "muzzle",
+            "frames": 1
+          },
+          {
+            "id": "muzzle-fade",
+            "frames": 1
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "effect": "muzzle",
+        "source": "HYBRID-s48-muzzle",
+        "room": "s48",
+        "fps": 30,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "muzzle-rise",
+            "frames": 1
+          },
+          {
+            "id": "muzzle",
+            "frames": 1
+          },
+          {
+            "id": "muzzle-fade",
+            "frames": 1
+          }
+        ],
+        "after": [
+          {
+            "id": "muzzle-rise",
+            "frames": 1
+          },
+          {
+            "id": "muzzle",
+            "frames": 1
+          },
+          {
+            "id": "muzzle-fade",
+            "frames": 1
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "effect": "muzzle",
+        "source": "HYBRID-s48-muzzle",
+        "room": "s48",
+        "fps": 50,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "muzzle-rise",
+            "frames": 2
+          },
+          {
+            "id": "muzzle",
+            "frames": 2
+          },
+          {
+            "id": "muzzle-fade",
+            "frames": 2
+          }
+        ],
+        "after": [
+          {
+            "id": "muzzle-rise",
+            "frames": 2
+          },
+          {
+            "id": "muzzle",
+            "frames": 2
+          },
+          {
+            "id": "muzzle-fade",
+            "frames": 2
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "effect": "muzzle",
+        "source": "HYBRID-s48-muzzle",
+        "room": "s48",
+        "fps": 60,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "muzzle-rise",
+            "frames": 2
+          },
+          {
+            "id": "muzzle",
+            "frames": 2
+          },
+          {
+            "id": "muzzle-fade",
+            "frames": 3
+          }
+        ],
+        "after": [
+          {
+            "id": "muzzle-rise",
+            "frames": 2
+          },
+          {
+            "id": "muzzle",
+            "frames": 2
+          },
+          {
+            "id": "muzzle-fade",
+            "frames": 3
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "effect": "muzzle",
+        "source": "HYBRID-s48-muzzle",
+        "room": "s48",
+        "fps": 90,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "muzzle-rise",
+            "frames": 4
+          },
+          {
+            "id": "muzzle",
+            "frames": 3
+          },
+          {
+            "id": "muzzle-fade",
+            "frames": 4
+          }
+        ],
+        "after": [
+          {
+            "id": "muzzle-rise",
+            "frames": 4
+          },
+          {
+            "id": "muzzle",
+            "frames": 3
+          },
+          {
+            "id": "muzzle-fade",
+            "frames": 4
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "effect": "muzzle",
+        "source": "HYBRID-s48-muzzle",
+        "room": "s48",
+        "fps": 120,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "muzzle-rise",
+            "frames": 5
+          },
+          {
+            "id": "muzzle",
+            "frames": 4
+          },
+          {
+            "id": "muzzle-fade",
+            "frames": 6
+          }
+        ],
+        "after": [
+          {
+            "id": "muzzle-rise",
+            "frames": 5
+          },
+          {
+            "id": "muzzle",
+            "frames": 4
+          },
+          {
+            "id": "muzzle-fade",
+            "frames": 6
+          }
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "effect": "muzzle",
+        "source": "HYBRID-s48-muzzle",
+        "room": "s48",
+        "fps": 144,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "muzzle-rise",
+            "frames": 6
+          },
+          {
+            "id": "muzzle",
+            "frames": 5
+          },
+          {
+            "id": "muzzle-fade",
+            "frames": 7
+          }
+        ],
+        "after": [
+          {
+            "id": "muzzle-rise",
+            "frames": 6
+          },
+          {
+            "id": "muzzle",
+            "frames": 5
+          },
+          {
+            "id": "muzzle-fade",
+            "frames": 7
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "effect": "flame",
+        "source": "CLASSIC-s33-flame",
+        "room": "s33",
+        "fps": 20,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "flame",
+            "frames": 1
+          },
+          {
+            "id": "flame-fade",
+            "frames": 1
+          }
+        ],
+        "after": [
+          {
+            "id": "flame-rise",
+            "frames": 1
+          },
+          {
+            "id": "flame",
+            "frames": 1
+          },
+          {
+            "id": "flame-fade",
+            "frames": 1
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "effect": "flame",
+        "source": "CLASSIC-s33-flame",
+        "room": "s33",
+        "fps": 24,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "flame-rise",
+            "frames": 1
+          },
+          {
+            "id": "flame-fade",
+            "frames": 2
+          }
+        ],
+        "after": [
+          {
+            "id": "flame-rise",
+            "frames": 1
+          },
+          {
+            "id": "flame",
+            "frames": 1
+          },
+          {
+            "id": "flame-fade",
+            "frames": 1
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "effect": "flame",
+        "source": "CLASSIC-s33-flame",
+        "room": "s33",
+        "fps": 25,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "flame-rise",
+            "frames": 1
+          },
+          {
+            "id": "flame",
+            "frames": 1
+          },
+          {
+            "id": "flame-fade",
+            "frames": 1
+          }
+        ],
+        "after": [
+          {
+            "id": "flame-rise",
+            "frames": 1
+          },
+          {
+            "id": "flame",
+            "frames": 1
+          },
+          {
+            "id": "flame-fade",
+            "frames": 1
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "effect": "flame",
+        "source": "CLASSIC-s33-flame",
+        "room": "s33",
+        "fps": 30,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "flame-rise",
+            "frames": 1
+          },
+          {
+            "id": "flame",
+            "frames": 1
+          },
+          {
+            "id": "flame-fade",
+            "frames": 1
+          }
+        ],
+        "after": [
+          {
+            "id": "flame-rise",
+            "frames": 1
+          },
+          {
+            "id": "flame",
+            "frames": 1
+          },
+          {
+            "id": "flame-fade",
+            "frames": 1
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "effect": "flame",
+        "source": "CLASSIC-s33-flame",
+        "room": "s33",
+        "fps": 50,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "flame-rise",
+            "frames": 2
+          },
+          {
+            "id": "flame",
+            "frames": 2
+          },
+          {
+            "id": "flame-fade",
+            "frames": 2
+          }
+        ],
+        "after": [
+          {
+            "id": "flame-rise",
+            "frames": 2
+          },
+          {
+            "id": "flame",
+            "frames": 2
+          },
+          {
+            "id": "flame-fade",
+            "frames": 2
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "effect": "flame",
+        "source": "CLASSIC-s33-flame",
+        "room": "s33",
+        "fps": 60,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "flame-rise",
+            "frames": 2
+          },
+          {
+            "id": "flame",
+            "frames": 2
+          },
+          {
+            "id": "flame-fade",
+            "frames": 3
+          }
+        ],
+        "after": [
+          {
+            "id": "flame-rise",
+            "frames": 2
+          },
+          {
+            "id": "flame",
+            "frames": 2
+          },
+          {
+            "id": "flame-fade",
+            "frames": 3
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "effect": "flame",
+        "source": "CLASSIC-s33-flame",
+        "room": "s33",
+        "fps": 90,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "flame-rise",
+            "frames": 4
+          },
+          {
+            "id": "flame",
+            "frames": 3
+          },
+          {
+            "id": "flame-fade",
+            "frames": 4
+          }
+        ],
+        "after": [
+          {
+            "id": "flame-rise",
+            "frames": 4
+          },
+          {
+            "id": "flame",
+            "frames": 3
+          },
+          {
+            "id": "flame-fade",
+            "frames": 4
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "effect": "flame",
+        "source": "CLASSIC-s33-flame",
+        "room": "s33",
+        "fps": 120,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "flame-rise",
+            "frames": 5
+          },
+          {
+            "id": "flame",
+            "frames": 4
+          },
+          {
+            "id": "flame-fade",
+            "frames": 6
+          }
+        ],
+        "after": [
+          {
+            "id": "flame-rise",
+            "frames": 5
+          },
+          {
+            "id": "flame",
+            "frames": 4
+          },
+          {
+            "id": "flame-fade",
+            "frames": 6
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "effect": "flame",
+        "source": "CLASSIC-s33-flame",
+        "room": "s33",
+        "fps": 144,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "flame-rise",
+            "frames": 6
+          },
+          {
+            "id": "flame",
+            "frames": 5
+          },
+          {
+            "id": "flame-fade",
+            "frames": 7
+          }
+        ],
+        "after": [
+          {
+            "id": "flame-rise",
+            "frames": 6
+          },
+          {
+            "id": "flame",
+            "frames": 5
+          },
+          {
+            "id": "flame-fade",
+            "frames": 7
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "effect": "impact",
+        "source": "CLASSIC-s43-impact",
+        "room": "s43",
+        "fps": 20,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "impact-rise",
+            "frames": 1
+          },
+          {
+            "id": "impact",
+            "frames": 1
+          },
+          {
+            "id": "impact-fade",
+            "frames": 2
+          }
+        ],
+        "after": [
+          {
+            "id": "impact-rise",
+            "frames": 1
+          },
+          {
+            "id": "impact",
+            "frames": 1
+          },
+          {
+            "id": "impact-fade",
+            "frames": 2
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "effect": "impact",
+        "source": "CLASSIC-s43-impact",
+        "room": "s43",
+        "fps": 24,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "impact-rise",
+            "frames": 1
+          },
+          {
+            "id": "impact",
+            "frames": 2
+          },
+          {
+            "id": "impact-fade",
+            "frames": 2
+          }
+        ],
+        "after": [
+          {
+            "id": "impact-rise",
+            "frames": 1
+          },
+          {
+            "id": "impact",
+            "frames": 2
+          },
+          {
+            "id": "impact-fade",
+            "frames": 2
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "effect": "impact",
+        "source": "CLASSIC-s43-impact",
+        "room": "s43",
+        "fps": 25,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "impact-rise",
+            "frames": 1
+          },
+          {
+            "id": "impact",
+            "frames": 2
+          },
+          {
+            "id": "impact-fade",
+            "frames": 2
+          }
+        ],
+        "after": [
+          {
+            "id": "impact-rise",
+            "frames": 1
+          },
+          {
+            "id": "impact",
+            "frames": 2
+          },
+          {
+            "id": "impact-fade",
+            "frames": 2
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "effect": "impact",
+        "source": "CLASSIC-s43-impact",
+        "room": "s43",
+        "fps": 30,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "impact-rise",
+            "frames": 2
+          },
+          {
+            "id": "impact",
+            "frames": 2
+          },
+          {
+            "id": "impact-fade",
+            "frames": 2
+          }
+        ],
+        "after": [
+          {
+            "id": "impact-rise",
+            "frames": 2
+          },
+          {
+            "id": "impact",
+            "frames": 2
+          },
+          {
+            "id": "impact-fade",
+            "frames": 2
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "effect": "impact",
+        "source": "CLASSIC-s43-impact",
+        "room": "s43",
+        "fps": 50,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "impact-rise",
+            "frames": 3
+          },
+          {
+            "id": "impact",
+            "frames": 4
+          },
+          {
+            "id": "impact-fade",
+            "frames": 3
+          }
+        ],
+        "after": [
+          {
+            "id": "impact-rise",
+            "frames": 3
+          },
+          {
+            "id": "impact",
+            "frames": 4
+          },
+          {
+            "id": "impact-fade",
+            "frames": 3
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "effect": "impact",
+        "source": "CLASSIC-s43-impact",
+        "room": "s43",
+        "fps": 60,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "impact-rise",
+            "frames": 4
+          },
+          {
+            "id": "impact",
+            "frames": 4
+          },
+          {
+            "id": "impact-fade",
+            "frames": 5
+          }
+        ],
+        "after": [
+          {
+            "id": "impact-rise",
+            "frames": 4
+          },
+          {
+            "id": "impact",
+            "frames": 4
+          },
+          {
+            "id": "impact-fade",
+            "frames": 5
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "effect": "impact",
+        "source": "CLASSIC-s43-impact",
+        "room": "s43",
+        "fps": 90,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "impact-rise",
+            "frames": 6
+          },
+          {
+            "id": "impact",
+            "frames": 6
+          },
+          {
+            "id": "impact-fade",
+            "frames": 7
+          }
+        ],
+        "after": [
+          {
+            "id": "impact-rise",
+            "frames": 6
+          },
+          {
+            "id": "impact",
+            "frames": 6
+          },
+          {
+            "id": "impact-fade",
+            "frames": 7
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "effect": "impact",
+        "source": "CLASSIC-s43-impact",
+        "room": "s43",
+        "fps": 120,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "impact-rise",
+            "frames": 9
+          },
+          {
+            "id": "impact",
+            "frames": 7
+          },
+          {
+            "id": "impact-fade",
+            "frames": 10
+          }
+        ],
+        "after": [
+          {
+            "id": "impact-rise",
+            "frames": 9
+          },
+          {
+            "id": "impact",
+            "frames": 7
+          },
+          {
+            "id": "impact-fade",
+            "frames": 10
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "effect": "impact",
+        "source": "CLASSIC-s43-impact",
+        "room": "s43",
+        "fps": 144,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "impact-rise",
+            "frames": 11
+          },
+          {
+            "id": "impact",
+            "frames": 9
+          },
+          {
+            "id": "impact-fade",
+            "frames": 11
+          }
+        ],
+        "after": [
+          {
+            "id": "impact-rise",
+            "frames": 11
+          },
+          {
+            "id": "impact",
+            "frames": 9
+          },
+          {
+            "id": "impact-fade",
+            "frames": 11
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "effect": "muzzle",
+        "source": "CLASSIC-s48-muzzle",
+        "room": "s48",
+        "fps": 20,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "muzzle",
+            "frames": 1
+          },
+          {
+            "id": "muzzle-fade",
+            "frames": 1
+          }
+        ],
+        "after": [
+          {
+            "id": "muzzle-rise",
+            "frames": 1
+          },
+          {
+            "id": "muzzle",
+            "frames": 1
+          },
+          {
+            "id": "muzzle-fade",
+            "frames": 1
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "effect": "muzzle",
+        "source": "CLASSIC-s48-muzzle",
+        "room": "s48",
+        "fps": 24,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "muzzle-rise",
+            "frames": 1
+          },
+          {
+            "id": "muzzle-fade",
+            "frames": 2
+          }
+        ],
+        "after": [
+          {
+            "id": "muzzle-rise",
+            "frames": 1
+          },
+          {
+            "id": "muzzle",
+            "frames": 1
+          },
+          {
+            "id": "muzzle-fade",
+            "frames": 1
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "effect": "muzzle",
+        "source": "CLASSIC-s48-muzzle",
+        "room": "s48",
+        "fps": 25,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "muzzle-rise",
+            "frames": 1
+          },
+          {
+            "id": "muzzle",
+            "frames": 1
+          },
+          {
+            "id": "muzzle-fade",
+            "frames": 1
+          }
+        ],
+        "after": [
+          {
+            "id": "muzzle-rise",
+            "frames": 1
+          },
+          {
+            "id": "muzzle",
+            "frames": 1
+          },
+          {
+            "id": "muzzle-fade",
+            "frames": 1
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "effect": "muzzle",
+        "source": "CLASSIC-s48-muzzle",
+        "room": "s48",
+        "fps": 30,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "muzzle-rise",
+            "frames": 1
+          },
+          {
+            "id": "muzzle",
+            "frames": 1
+          },
+          {
+            "id": "muzzle-fade",
+            "frames": 1
+          }
+        ],
+        "after": [
+          {
+            "id": "muzzle-rise",
+            "frames": 1
+          },
+          {
+            "id": "muzzle",
+            "frames": 1
+          },
+          {
+            "id": "muzzle-fade",
+            "frames": 1
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "effect": "muzzle",
+        "source": "CLASSIC-s48-muzzle",
+        "room": "s48",
+        "fps": 50,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "muzzle-rise",
+            "frames": 2
+          },
+          {
+            "id": "muzzle",
+            "frames": 2
+          },
+          {
+            "id": "muzzle-fade",
+            "frames": 2
+          }
+        ],
+        "after": [
+          {
+            "id": "muzzle-rise",
+            "frames": 2
+          },
+          {
+            "id": "muzzle",
+            "frames": 2
+          },
+          {
+            "id": "muzzle-fade",
+            "frames": 2
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "effect": "muzzle",
+        "source": "CLASSIC-s48-muzzle",
+        "room": "s48",
+        "fps": 60,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "muzzle-rise",
+            "frames": 2
+          },
+          {
+            "id": "muzzle",
+            "frames": 2
+          },
+          {
+            "id": "muzzle-fade",
+            "frames": 3
+          }
+        ],
+        "after": [
+          {
+            "id": "muzzle-rise",
+            "frames": 2
+          },
+          {
+            "id": "muzzle",
+            "frames": 2
+          },
+          {
+            "id": "muzzle-fade",
+            "frames": 3
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "effect": "muzzle",
+        "source": "CLASSIC-s48-muzzle",
+        "room": "s48",
+        "fps": 90,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "muzzle-rise",
+            "frames": 4
+          },
+          {
+            "id": "muzzle",
+            "frames": 3
+          },
+          {
+            "id": "muzzle-fade",
+            "frames": 4
+          }
+        ],
+        "after": [
+          {
+            "id": "muzzle-rise",
+            "frames": 4
+          },
+          {
+            "id": "muzzle",
+            "frames": 3
+          },
+          {
+            "id": "muzzle-fade",
+            "frames": 4
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "effect": "muzzle",
+        "source": "CLASSIC-s48-muzzle",
+        "room": "s48",
+        "fps": 120,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "muzzle-rise",
+            "frames": 5
+          },
+          {
+            "id": "muzzle",
+            "frames": 4
+          },
+          {
+            "id": "muzzle-fade",
+            "frames": 6
+          }
+        ],
+        "after": [
+          {
+            "id": "muzzle-rise",
+            "frames": 5
+          },
+          {
+            "id": "muzzle",
+            "frames": 4
+          },
+          {
+            "id": "muzzle-fade",
+            "frames": 6
+          }
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "effect": "muzzle",
+        "source": "CLASSIC-s48-muzzle",
+        "room": "s48",
+        "fps": 144,
+        "paused": true,
+        "sameSave": true,
+        "reduced": true,
+        "before": [
+          {
+            "id": "muzzle-rise",
+            "frames": 6
+          },
+          {
+            "id": "muzzle",
+            "frames": 5
+          },
+          {
+            "id": "muzzle-fade",
+            "frames": 7
+          }
+        ],
+        "after": [
+          {
+            "id": "muzzle-rise",
+            "frames": 6
+          },
+          {
+            "id": "muzzle",
+            "frames": 5
+          },
+          {
+            "id": "muzzle-fade",
+            "frames": 7
+          }
+        ]
+      }
+    ],
+    "captures": {
+      "HYBRID-s33-flame-rise-20.png": "759dc739b24e0f173977fa41eb7fead2d3a13d86d5f83554fa6ccb499f4b8204",
+      "HYBRID-s33-flame-20.png": "64d5a9ecf4d309d12f0fc05f3f4f34255b743deb4fed8ac0342001476f856eb5",
+      "HYBRID-s33-flame-fade-20.png": "d437dccc081016d967170c73b410fc22a2f70ae8b3e41e847063a86fe71ec39f",
+      "HYBRID-s33-flame-rise-24.png": "b5507d568e385eca94f524499b36b73543571e015d2884b81e3ef6f5641aec03",
+      "HYBRID-s33-flame-24.png": "e4da3c1fbf4ccf8ed108ba03efa32bc7001c28161f4e4ebfe0273f43cd607f56",
+      "HYBRID-s33-flame-fade-24.png": "7c26073026a8fe09ae21972fb1744190ba40fba1e7021bd8df25d3471f7db4f1",
+      "HYBRID-s48-muzzle-rise-20.png": "2fed1e02138978384f1b5220db85c8f3d4d63fc91e63830f744921f22d8bb416",
+      "HYBRID-s48-muzzle-20.png": "ea1066000daf802547e8105b4c6b72ca7ca7c2bf4bfb0f155e4ed3a95883b18f",
+      "HYBRID-s48-muzzle-fade-20.png": "95974236050d7a7ff9077de13e4c93e541fd047031b8cbaa0d68616e2a7e1a11",
+      "HYBRID-s48-muzzle-rise-24.png": "c690337e2b7645594783c8954b05a62573215a32673ba31d16b7df4d47a9bdbf",
+      "HYBRID-s48-muzzle-24.png": "3dc7b4ef321c3b8082c30f8a99689da2123fe9f9a120ae4048b1c126084c6b8c",
+      "HYBRID-s48-muzzle-fade-24.png": "35146e6b9c9b0541716acf74baf0f6b98355d5f659a1be458c656e48c56c981c"
+    },
+    "reference": "305503edb82039d5a943f4e13918205e30092c62",
+    "beforeSha256": "adae5bb60b42bba228322e826e54609fff625bf39555e99345801bce1ad7be78",
+    "afterSha256": "62bdf3814a985cd27980e7c23eb88e0da5c8d997960b3b06ed73584940179d51",
+    "method": "Mêmes événements et sauvegardes des deux parcours PASS23, relus dans Chromium. Seul le rendu PNG est remplacé par sa version antérieure pour le témoin. Pas de dessin constants sur horloge figée, sans mesure de performance matérielle. Chaque image est répétée en pause, en mouvement réduit puis en mode normal. Les opacités nulles à trois décimales sont exclues des décomptes. Chaque séquence finit par une image sans effet.",
+    "chromium": "154.0.8037.57"
+  },
+  "rack": {
+    "views": [
+      {
+        "width": 1366,
+        "height": 768,
+        "mode": "HYBRID",
+        "samples": {
+          "s09-stocked": {
+            "room": "s09",
+            "mode": "HYBRID",
+            "claimed": false,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack-stocked.png",
+                "crop": [
+                  28,
+                  24,
+                  1198,
+                  1180
+                ],
+                "foot": [
+                  1084.26,
+                  350.19
+                ],
+                "edges": [
+                  1032.11,
+                  247.61,
+                  229.58,
+                  212.64
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "DOTATION SCELLÉE",
+                "size": 11,
+                "baseline": 238.29,
+                "margins": [
+                  1030.41,
+                  227.89
+                ]
+              }
+            ]
+          },
+          "s09-empty": {
+            "room": "s09",
+            "mode": "HYBRID",
+            "claimed": true,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack.png",
+                "crop": [
+                  73,
+                  25,
+                  1178,
+                  1152
+                ],
+                "foot": [
+                  1084.26,
+                  350.19
+                ],
+                "edges": [
+                  1031.73,
+                  247.62,
+                  229.2,
+                  212.64
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "ALLOCATION RETIRÉE",
+                "size": 11,
+                "baseline": 238.29,
+                "margins": [
+                  1024.51,
+                  221.98
+                ]
+              }
+            ]
+          },
+          "s17-stocked": {
+            "room": "s17",
+            "mode": "HYBRID",
+            "claimed": false,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack-stocked.png",
+                "crop": [
+                  28,
+                  24,
+                  1198,
+                  1180
+                ],
+                "foot": [
+                  1047.94,
+                  350.19
+                ],
+                "edges": [
+                  995.79,
+                  247.61,
+                  265.9,
+                  212.64
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "DOTATION SCELLÉE",
+                "size": 11,
+                "baseline": 219.29,
+                "margins": [
+                  994.09,
+                  264.2
+                ]
+              }
+            ]
+          },
+          "s17-empty": {
+            "room": "s17",
+            "mode": "HYBRID",
+            "claimed": true,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack.png",
+                "crop": [
+                  73,
+                  25,
+                  1178,
+                  1152
+                ],
+                "foot": [
+                  1047.94,
+                  350.19
+                ],
+                "edges": [
+                  995.41,
+                  247.62,
+                  265.52,
+                  212.64
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "ALLOCATION RETIRÉE",
+                "size": 11,
+                "baseline": 219.29,
+                "margins": [
+                  988.19,
+                  258.3
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "mode": "CLASSIC",
+        "samples": {
+          "s09-stocked": {
+            "room": "s09",
+            "mode": "CLASSIC",
+            "claimed": false,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack-stocked.png",
+                "crop": [
+                  28,
+                  24,
+                  1198,
+                  1180
+                ],
+                "foot": [
+                  1084.26,
+                  350.19
+                ],
+                "edges": [
+                  1032.11,
+                  247.61,
+                  229.58,
+                  212.64
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "DOTATION SCELLÉE",
+                "size": 11,
+                "baseline": 238.29,
+                "margins": [
+                  1030.41,
+                  227.89
+                ]
+              }
+            ]
+          },
+          "s09-empty": {
+            "room": "s09",
+            "mode": "CLASSIC",
+            "claimed": true,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack.png",
+                "crop": [
+                  73,
+                  25,
+                  1178,
+                  1152
+                ],
+                "foot": [
+                  1084.26,
+                  350.19
+                ],
+                "edges": [
+                  1031.73,
+                  247.62,
+                  229.2,
+                  212.64
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "ALLOCATION RETIRÉE",
+                "size": 11,
+                "baseline": 238.29,
+                "margins": [
+                  1024.51,
+                  221.98
+                ]
+              }
+            ]
+          },
+          "s17-stocked": {
+            "room": "s17",
+            "mode": "CLASSIC",
+            "claimed": false,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack-stocked.png",
+                "crop": [
+                  28,
+                  24,
+                  1198,
+                  1180
+                ],
+                "foot": [
+                  1047.94,
+                  350.19
+                ],
+                "edges": [
+                  995.79,
+                  247.61,
+                  265.9,
+                  212.64
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "DOTATION SCELLÉE",
+                "size": 11,
+                "baseline": 219.29,
+                "margins": [
+                  994.09,
+                  264.2
+                ]
+              }
+            ]
+          },
+          "s17-empty": {
+            "room": "s17",
+            "mode": "CLASSIC",
+            "claimed": true,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack.png",
+                "crop": [
+                  73,
+                  25,
+                  1178,
+                  1152
+                ],
+                "foot": [
+                  1047.94,
+                  350.19
+                ],
+                "edges": [
+                  995.41,
+                  247.62,
+                  265.52,
+                  212.64
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "ALLOCATION RETIRÉE",
+                "size": 11,
+                "baseline": 219.29,
+                "margins": [
+                  988.19,
+                  258.3
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "width": 1024,
+        "height": 576,
+        "mode": "HYBRID",
+        "samples": {
+          "s09-stocked": {
+            "room": "s09",
+            "mode": "HYBRID",
+            "claimed": false,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack-stocked.png",
+                "crop": [
+                  28,
+                  24,
+                  1198,
+                  1180
+                ],
+                "foot": [
+                  812.8,
+                  230.76
+                ],
+                "edges": [
+                  778.43,
+                  163.17,
+                  176.83,
+                  140.12
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "DOTATION SCELLÉE",
+                "size": 11,
+                "baseline": 157.03,
+                "margins": [
+                  758.96,
+                  157.36
+                ]
+              }
+            ]
+          },
+          "s09-empty": {
+            "room": "s09",
+            "mode": "HYBRID",
+            "claimed": true,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack.png",
+                "crop": [
+                  73,
+                  25,
+                  1178,
+                  1152
+                ],
+                "foot": [
+                  812.8,
+                  230.76
+                ],
+                "edges": [
+                  778.18,
+                  163.17,
+                  176.58,
+                  140.12
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "ALLOCATION RETIRÉE",
+                "size": 11,
+                "baseline": 157.03,
+                "margins": [
+                  753.06,
+                  151.46
+                ]
+              }
+            ]
+          },
+          "s17-stocked": {
+            "room": "s17",
+            "mode": "HYBRID",
+            "claimed": false,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack-stocked.png",
+                "crop": [
+                  28,
+                  24,
+                  1198,
+                  1180
+                ],
+                "foot": [
+                  791.19,
+                  230.76
+                ],
+                "edges": [
+                  756.82,
+                  163.17,
+                  198.44,
+                  140.12
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "DOTATION SCELLÉE",
+                "size": 11,
+                "baseline": 144.5,
+                "margins": [
+                  737.35,
+                  178.97
+                ]
+              }
+            ]
+          },
+          "s17-empty": {
+            "room": "s17",
+            "mode": "HYBRID",
+            "claimed": true,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack.png",
+                "crop": [
+                  73,
+                  25,
+                  1178,
+                  1152
+                ],
+                "foot": [
+                  791.19,
+                  230.76
+                ],
+                "edges": [
+                  756.57,
+                  163.17,
+                  198.19,
+                  140.12
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "ALLOCATION RETIRÉE",
+                "size": 11,
+                "baseline": 144.5,
+                "margins": [
+                  731.45,
+                  173.07
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "width": 1024,
+        "height": 576,
+        "mode": "CLASSIC",
+        "samples": {
+          "s09-stocked": {
+            "room": "s09",
+            "mode": "CLASSIC",
+            "claimed": false,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack-stocked.png",
+                "crop": [
+                  28,
+                  24,
+                  1198,
+                  1180
+                ],
+                "foot": [
+                  812.8,
+                  230.76
+                ],
+                "edges": [
+                  778.43,
+                  163.17,
+                  176.83,
+                  140.12
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "DOTATION SCELLÉE",
+                "size": 11,
+                "baseline": 157.03,
+                "margins": [
+                  758.96,
+                  157.36
+                ]
+              }
+            ]
+          },
+          "s09-empty": {
+            "room": "s09",
+            "mode": "CLASSIC",
+            "claimed": true,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack.png",
+                "crop": [
+                  73,
+                  25,
+                  1178,
+                  1152
+                ],
+                "foot": [
+                  812.8,
+                  230.76
+                ],
+                "edges": [
+                  778.18,
+                  163.17,
+                  176.58,
+                  140.12
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "ALLOCATION RETIRÉE",
+                "size": 11,
+                "baseline": 157.03,
+                "margins": [
+                  753.06,
+                  151.46
+                ]
+              }
+            ]
+          },
+          "s17-stocked": {
+            "room": "s17",
+            "mode": "CLASSIC",
+            "claimed": false,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack-stocked.png",
+                "crop": [
+                  28,
+                  24,
+                  1198,
+                  1180
+                ],
+                "foot": [
+                  791.19,
+                  230.76
+                ],
+                "edges": [
+                  756.82,
+                  163.17,
+                  198.44,
+                  140.12
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "DOTATION SCELLÉE",
+                "size": 11,
+                "baseline": 144.5,
+                "margins": [
+                  737.35,
+                  178.97
+                ]
+              }
+            ]
+          },
+          "s17-empty": {
+            "room": "s17",
+            "mode": "CLASSIC",
+            "claimed": true,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack.png",
+                "crop": [
+                  73,
+                  25,
+                  1178,
+                  1152
+                ],
+                "foot": [
+                  791.19,
+                  230.76
+                ],
+                "edges": [
+                  756.57,
+                  163.17,
+                  198.19,
+                  140.12
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "ALLOCATION RETIRÉE",
+                "size": 11,
+                "baseline": 144.5,
+                "margins": [
+                  731.45,
+                  173.07
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "mode": "HYBRID",
+        "samples": {
+          "s09-stocked": {
+            "room": "s09",
+            "mode": "HYBRID",
+            "claimed": false,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack-stocked.png",
+                "crop": [
+                  28,
+                  24,
+                  1198,
+                  1180
+                ],
+                "foot": [
+                  229.13,
+                  372.58
+                ],
+                "edges": [
+                  192.36,
+                  300.27,
+                  124.11,
+                  226.3
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "DOTATION SCELLÉE",
+                "size": 11,
+                "baseline": 293.69,
+                "margins": [
+                  175.28,
+                  107.03
+                ]
+              }
+            ]
+          },
+          "s09-empty": {
+            "room": "s09",
+            "mode": "HYBRID",
+            "claimed": true,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack.png",
+                "crop": [
+                  73,
+                  25,
+                  1178,
+                  1152
+                ],
+                "foot": [
+                  229.13,
+                  372.58
+                ],
+                "edges": [
+                  192.09,
+                  300.27,
+                  123.84,
+                  226.3
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "ALLOCATION RETIRÉE",
+                "size": 11,
+                "baseline": 293.69,
+                "margins": [
+                  169.37,
+                  101.12
+                ]
+              }
+            ]
+          },
+          "s17-stocked": {
+            "room": "s17",
+            "mode": "HYBRID",
+            "claimed": false,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack-stocked.png",
+                "crop": [
+                  28,
+                  24,
+                  1198,
+                  1180
+                ],
+                "foot": [
+                  200.09,
+                  372.58
+                ],
+                "edges": [
+                  163.32,
+                  300.27,
+                  153.14,
+                  226.3
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "DOTATION SCELLÉE",
+                "size": 11,
+                "baseline": 280.3,
+                "margins": [
+                  146.24,
+                  136.06
+                ]
+              }
+            ]
+          },
+          "s17-empty": {
+            "room": "s17",
+            "mode": "HYBRID",
+            "claimed": true,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack.png",
+                "crop": [
+                  73,
+                  25,
+                  1178,
+                  1152
+                ],
+                "foot": [
+                  200.09,
+                  372.58
+                ],
+                "edges": [
+                  163.06,
+                  300.27,
+                  152.87,
+                  226.3
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "ALLOCATION RETIRÉE",
+                "size": 11,
+                "baseline": 280.3,
+                "margins": [
+                  140.34,
+                  130.16
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "mode": "CLASSIC",
+        "samples": {
+          "s09-stocked": {
+            "room": "s09",
+            "mode": "CLASSIC",
+            "claimed": false,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack-stocked.png",
+                "crop": [
+                  28,
+                  24,
+                  1198,
+                  1180
+                ],
+                "foot": [
+                  229.13,
+                  372.58
+                ],
+                "edges": [
+                  192.36,
+                  300.27,
+                  124.11,
+                  226.3
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "DOTATION SCELLÉE",
+                "size": 11,
+                "baseline": 293.69,
+                "margins": [
+                  175.28,
+                  107.03
+                ]
+              }
+            ]
+          },
+          "s09-empty": {
+            "room": "s09",
+            "mode": "CLASSIC",
+            "claimed": true,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack.png",
+                "crop": [
+                  73,
+                  25,
+                  1178,
+                  1152
+                ],
+                "foot": [
+                  229.13,
+                  372.58
+                ],
+                "edges": [
+                  192.09,
+                  300.27,
+                  123.84,
+                  226.3
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "ALLOCATION RETIRÉE",
+                "size": 11,
+                "baseline": 293.69,
+                "margins": [
+                  169.37,
+                  101.12
+                ]
+              }
+            ]
+          },
+          "s17-stocked": {
+            "room": "s17",
+            "mode": "CLASSIC",
+            "claimed": false,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack-stocked.png",
+                "crop": [
+                  28,
+                  24,
+                  1198,
+                  1180
+                ],
+                "foot": [
+                  200.09,
+                  372.58
+                ],
+                "edges": [
+                  163.32,
+                  300.27,
+                  153.14,
+                  226.3
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "DOTATION SCELLÉE",
+                "size": 11,
+                "baseline": 280.3,
+                "margins": [
+                  146.24,
+                  136.06
+                ]
+              }
+            ]
+          },
+          "s17-empty": {
+            "room": "s17",
+            "mode": "CLASSIC",
+            "claimed": true,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack.png",
+                "crop": [
+                  73,
+                  25,
+                  1178,
+                  1152
+                ],
+                "foot": [
+                  200.09,
+                  372.58
+                ],
+                "edges": [
+                  163.06,
+                  300.27,
+                  152.87,
+                  226.3
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "ALLOCATION RETIRÉE",
+                "size": 11,
+                "baseline": 280.3,
+                "margins": [
+                  140.34,
+                  130.16
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "width": 320,
+        "height": 568,
+        "mode": "HYBRID",
+        "samples": {
+          "s09-stocked": {
+            "room": "s09",
+            "mode": "HYBRID",
+            "claimed": false,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack-stocked.png",
+                "crop": [
+                  28,
+                  24,
+                  1198,
+                  1180
+                ],
+                "foot": [
+                  223.1,
+                  200.91
+                ],
+                "edges": [
+                  193.18,
+                  142.06,
+                  66.98,
+                  121.99
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "DOTATION SCELLÉE",
+                "size": 11,
+                "baseline": 136.71,
+                "margins": [
+                  169.22,
+                  43.02
+                ]
+              }
+            ]
+          },
+          "s09-empty": {
+            "room": "s09",
+            "mode": "HYBRID",
+            "claimed": true,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack.png",
+                "crop": [
+                  73,
+                  25,
+                  1178,
+                  1152
+                ],
+                "foot": [
+                  223.1,
+                  200.91
+                ],
+                "edges": [
+                  192.96,
+                  142.06,
+                  66.76,
+                  121.99
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "ALLOCATION RETIRÉE",
+                "size": 11,
+                "baseline": 136.71,
+                "margins": [
+                  163.31,
+                  37.11
+                ]
+              }
+            ]
+          },
+          "s17-stocked": {
+            "room": "s17",
+            "mode": "HYBRID",
+            "claimed": false,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack-stocked.png",
+                "crop": [
+                  28,
+                  24,
+                  1198,
+                  1180
+                ],
+                "foot": [
+                  196.38,
+                  200.91
+                ],
+                "edges": [
+                  166.46,
+                  142.06,
+                  93.7,
+                  121.99
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "DOTATION SCELLÉE",
+                "size": 11,
+                "baseline": 125.81,
+                "margins": [
+                  142.5,
+                  69.74
+                ]
+              }
+            ]
+          },
+          "s17-empty": {
+            "room": "s17",
+            "mode": "HYBRID",
+            "claimed": true,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack.png",
+                "crop": [
+                  73,
+                  25,
+                  1178,
+                  1152
+                ],
+                "foot": [
+                  196.38,
+                  200.91
+                ],
+                "edges": [
+                  166.24,
+                  142.06,
+                  93.48,
+                  121.99
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "ALLOCATION RETIRÉE",
+                "size": 11,
+                "baseline": 125.81,
+                "margins": [
+                  136.59,
+                  63.83
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "width": 320,
+        "height": 568,
+        "mode": "CLASSIC",
+        "samples": {
+          "s09-stocked": {
+            "room": "s09",
+            "mode": "CLASSIC",
+            "claimed": false,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack-stocked.png",
+                "crop": [
+                  28,
+                  24,
+                  1198,
+                  1180
+                ],
+                "foot": [
+                  223.1,
+                  200.91
+                ],
+                "edges": [
+                  193.18,
+                  142.06,
+                  66.98,
+                  121.99
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "DOTATION SCELLÉE",
+                "size": 11,
+                "baseline": 136.71,
+                "margins": [
+                  169.22,
+                  43.02
+                ]
+              }
+            ]
+          },
+          "s09-empty": {
+            "room": "s09",
+            "mode": "CLASSIC",
+            "claimed": true,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack.png",
+                "crop": [
+                  73,
+                  25,
+                  1178,
+                  1152
+                ],
+                "foot": [
+                  223.1,
+                  200.91
+                ],
+                "edges": [
+                  192.96,
+                  142.06,
+                  66.76,
+                  121.99
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "ALLOCATION RETIRÉE",
+                "size": 11,
+                "baseline": 136.71,
+                "margins": [
+                  163.31,
+                  37.11
+                ]
+              }
+            ]
+          },
+          "s17-stocked": {
+            "room": "s17",
+            "mode": "CLASSIC",
+            "claimed": false,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack-stocked.png",
+                "crop": [
+                  28,
+                  24,
+                  1198,
+                  1180
+                ],
+                "foot": [
+                  196.38,
+                  200.91
+                ],
+                "edges": [
+                  166.46,
+                  142.06,
+                  93.7,
+                  121.99
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "DOTATION SCELLÉE",
+                "size": 11,
+                "baseline": 125.81,
+                "margins": [
+                  142.5,
+                  69.74
+                ]
+              }
+            ]
+          },
+          "s17-empty": {
+            "room": "s17",
+            "mode": "CLASSIC",
+            "claimed": true,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack.png",
+                "crop": [
+                  73,
+                  25,
+                  1178,
+                  1152
+                ],
+                "foot": [
+                  196.38,
+                  200.91
+                ],
+                "edges": [
+                  166.24,
+                  142.06,
+                  93.48,
+                  121.99
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "ALLOCATION RETIRÉE",
+                "size": 11,
+                "baseline": 125.81,
+                "margins": [
+                  136.59,
+                  63.83
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "mode": "HYBRID",
+        "samples": {
+          "s09-stocked": {
+            "room": "s09",
+            "mode": "HYBRID",
+            "claimed": false,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack-stocked.png",
+                "crop": [
+                  28,
+                  24,
+                  1198,
+                  1180
+                ],
+                "foot": [
+                  669.92,
+                  148.66
+                ],
+                "edges": [
+                  647.83,
+                  105.11,
+                  151.98,
+                  90.27
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "DOTATION SCELLÉE",
+                "size": 11,
+                "baseline": 101.16,
+                "margins": [
+                  616.18,
+                  120.33
+                ]
+              }
+            ]
+          },
+          "s09-empty": {
+            "room": "s09",
+            "mode": "HYBRID",
+            "claimed": true,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack.png",
+                "crop": [
+                  73,
+                  25,
+                  1178,
+                  1152
+                ],
+                "foot": [
+                  669.92,
+                  148.66
+                ],
+                "edges": [
+                  647.67,
+                  105.12,
+                  151.82,
+                  90.27
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "ALLOCATION RETIRÉE",
+                "size": 11,
+                "baseline": 101.16,
+                "margins": [
+                  610.29,
+                  114.44
+                ]
+              }
+            ]
+          },
+          "s17-stocked": {
+            "room": "s17",
+            "mode": "HYBRID",
+            "claimed": false,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack-stocked.png",
+                "crop": [
+                  28,
+                  24,
+                  1198,
+                  1180
+                ],
+                "foot": [
+                  659.51,
+                  148.66
+                ],
+                "edges": [
+                  637.42,
+                  105.11,
+                  162.39,
+                  90.27
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "DOTATION SCELLÉE",
+                "size": 11,
+                "baseline": 93.09,
+                "margins": [
+                  605.77,
+                  130.74
+                ]
+              }
+            ]
+          },
+          "s17-empty": {
+            "room": "s17",
+            "mode": "HYBRID",
+            "claimed": true,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack.png",
+                "crop": [
+                  73,
+                  25,
+                  1178,
+                  1152
+                ],
+                "foot": [
+                  659.51,
+                  148.66
+                ],
+                "edges": [
+                  637.26,
+                  105.12,
+                  162.23,
+                  90.27
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "ALLOCATION RETIRÉE",
+                "size": 11,
+                "baseline": 93.09,
+                "margins": [
+                  599.88,
+                  124.85
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "mode": "CLASSIC",
+        "samples": {
+          "s09-stocked": {
+            "room": "s09",
+            "mode": "CLASSIC",
+            "claimed": false,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack-stocked.png",
+                "crop": [
+                  28,
+                  24,
+                  1198,
+                  1180
+                ],
+                "foot": [
+                  669.92,
+                  148.66
+                ],
+                "edges": [
+                  647.83,
+                  105.11,
+                  151.98,
+                  90.27
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "DOTATION SCELLÉE",
+                "size": 11,
+                "baseline": 101.16,
+                "margins": [
+                  616.18,
+                  120.33
+                ]
+              }
+            ]
+          },
+          "s09-empty": {
+            "room": "s09",
+            "mode": "CLASSIC",
+            "claimed": true,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack.png",
+                "crop": [
+                  73,
+                  25,
+                  1178,
+                  1152
+                ],
+                "foot": [
+                  669.92,
+                  148.66
+                ],
+                "edges": [
+                  647.67,
+                  105.12,
+                  151.82,
+                  90.27
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "ALLOCATION RETIRÉE",
+                "size": 11,
+                "baseline": 101.16,
+                "margins": [
+                  610.29,
+                  114.44
+                ]
+              }
+            ]
+          },
+          "s17-stocked": {
+            "room": "s17",
+            "mode": "CLASSIC",
+            "claimed": false,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack-stocked.png",
+                "crop": [
+                  28,
+                  24,
+                  1198,
+                  1180
+                ],
+                "foot": [
+                  659.51,
+                  148.66
+                ],
+                "edges": [
+                  637.42,
+                  105.11,
+                  162.39,
+                  90.27
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "DOTATION SCELLÉE",
+                "size": 11,
+                "baseline": 93.09,
+                "margins": [
+                  605.77,
+                  130.74
+                ]
+              }
+            ]
+          },
+          "s17-empty": {
+            "room": "s17",
+            "mode": "CLASSIC",
+            "claimed": true,
+            "native": 0,
+            "pictures": [
+              {
+                "key": "armory-rack.png",
+                "crop": [
+                  73,
+                  25,
+                  1178,
+                  1152
+                ],
+                "foot": [
+                  659.51,
+                  148.66
+                ],
+                "edges": [
+                  637.26,
+                  105.12,
+                  162.23,
+                  90.27
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "text": "ALLOCATION RETIRÉE",
+                "size": 11,
+                "baseline": 93.09,
+                "margins": [
+                  599.88,
+                  124.85
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "controls": [
+      {
+        "mode": "HYBRID",
+        "width": 1366,
+        "control": "keyboard",
+        "start": [
+          1463,
+          false,
+          11
+        ],
+        "end": [
+          1509.7399999999996,
+          false,
+          11
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "width": 1366,
+        "control": "keyboard",
+        "start": [
+          1463,
+          false,
+          11
+        ],
+        "end": [
+          1512.1999999999996,
+          false,
+          11
+        ]
+      },
+      {
+        "mode": "HYBRID",
+        "width": 390,
+        "control": "touch",
+        "start": [
+          1463,
+          false,
+          11
+        ],
+        "end": [
+          1512.1999999999996,
+          false,
+          11
+        ]
+      },
+      {
+        "mode": "CLASSIC",
+        "width": 390,
+        "control": "touch",
+        "start": [
+          1463,
+          false,
+          11
+        ],
+        "end": [
+          1512.1999999999996,
+          false,
+          11
+        ]
+      }
+    ],
+    "landscape": [
+      {
+        "width": 480,
+        "height": 320,
+        "coarse": true,
+        "bars": [
+          3,
+          3,
+          12
+        ],
+        "reached": [
+          "wheelBtn",
+          "inventoryBtn",
+          "mapBtn",
+          "codexBtn",
+          "pauseBtn",
+          "ArrowLeft",
+          "ArrowUp",
+          "ArrowDown",
+          "ArrowRight",
+          "touchInteract",
+          "touchFire",
+          "KeyG",
+          "Space"
+        ],
+        "panels": [
+          "hud",
+          "viewport",
+          "mission",
+          "signalRail",
+          "touchControls"
+        ],
+        "canvas": 113,
+        "image": "armory-rack-stocked.png",
+        "room": "s17"
+      },
+      {
+        "width": 534,
+        "height": 320,
+        "coarse": true,
+        "bars": [
+          3,
+          3,
+          12
+        ],
+        "reached": [
+          "wheelBtn",
+          "inventoryBtn",
+          "mapBtn",
+          "codexBtn",
+          "pauseBtn",
+          "ArrowLeft",
+          "ArrowUp",
+          "ArrowDown",
+          "ArrowRight",
+          "touchInteract",
+          "touchFire",
+          "KeyG",
+          "Space"
+        ],
+        "panels": [
+          "hud",
+          "viewport",
+          "mission",
+          "signalRail",
+          "touchControls"
+        ],
+        "canvas": 113,
+        "image": "armory-rack-stocked.png",
+        "room": "s17"
+      },
+      {
+        "width": 568,
+        "height": 320,
+        "coarse": true,
+        "bars": [
+          3,
+          3,
+          12
+        ],
+        "reached": [
+          "wheelBtn",
+          "inventoryBtn",
+          "mapBtn",
+          "codexBtn",
+          "pauseBtn",
+          "ArrowLeft",
+          "ArrowUp",
+          "ArrowDown",
+          "ArrowRight",
+          "touchInteract",
+          "touchFire",
+          "KeyG",
+          "Space"
+        ],
+        "panels": [
+          "hud",
+          "viewport",
+          "mission",
+          "signalRail",
+          "touchControls"
+        ],
+        "canvas": 113,
+        "image": "armory-rack-stocked.png",
+        "room": "s17"
+      },
+      {
+        "width": 640,
+        "height": 360,
+        "coarse": true,
+        "bars": [
+          3,
+          3,
+          12
+        ],
+        "reached": [
+          "wheelBtn",
+          "inventoryBtn",
+          "mapBtn",
+          "codexBtn",
+          "pauseBtn",
+          "ArrowLeft",
+          "ArrowUp",
+          "ArrowDown",
+          "ArrowRight",
+          "touchInteract",
+          "touchFire",
+          "KeyG",
+          "Space"
+        ],
+        "panels": [
+          "hud",
+          "viewport",
+          "mission",
+          "signalRail",
+          "touchControls"
+        ],
+        "canvas": 153,
+        "image": "armory-rack-stocked.png",
+        "room": "s17"
+      },
+      {
+        "width": 651,
+        "height": 320,
+        "coarse": true,
+        "bars": [
+          3,
+          3,
+          12
+        ],
+        "reached": [
+          "wheelBtn",
+          "inventoryBtn",
+          "mapBtn",
+          "codexBtn",
+          "pauseBtn",
+          "ArrowLeft",
+          "ArrowUp",
+          "ArrowDown",
+          "ArrowRight",
+          "touchInteract",
+          "touchFire",
+          "KeyG",
+          "Space"
+        ],
+        "panels": [
+          "hud",
+          "viewport",
+          "mission",
+          "signalRail",
+          "touchControls"
+        ],
+        "canvas": 111,
+        "image": "armory-rack-stocked.png",
+        "room": "s17"
+      },
+      {
+        "width": 667,
+        "height": 375,
+        "coarse": true,
+        "bars": [
+          3,
+          3,
+          12
+        ],
+        "reached": [
+          "wheelBtn",
+          "inventoryBtn",
+          "mapBtn",
+          "codexBtn",
+          "pauseBtn",
+          "ArrowLeft",
+          "ArrowUp",
+          "ArrowDown",
+          "ArrowRight",
+          "touchInteract",
+          "touchFire",
+          "KeyG",
+          "Space"
+        ],
+        "panels": [
+          "hud",
+          "viewport",
+          "mission",
+          "signalRail",
+          "touchControls"
+        ],
+        "canvas": 166,
+        "image": "armory-rack-stocked.png",
+        "room": "s17"
+      },
+      {
+        "width": 720,
+        "height": 360,
+        "coarse": true,
+        "bars": [
+          3,
+          3,
+          12
+        ],
+        "reached": [
+          "wheelBtn",
+          "inventoryBtn",
+          "mapBtn",
+          "codexBtn",
+          "pauseBtn",
+          "ArrowLeft",
+          "ArrowUp",
+          "ArrowDown",
+          "ArrowRight",
+          "touchInteract",
+          "touchFire",
+          "KeyG",
+          "Space"
+        ],
+        "panels": [
+          "hud",
+          "viewport",
+          "mission",
+          "signalRail",
+          "touchControls"
+        ],
+        "canvas": 151,
+        "image": "armory-rack-stocked.png",
+        "room": "s17"
+      },
+      {
+        "width": 768,
+        "height": 384,
+        "coarse": true,
+        "bars": [
+          3,
+          3,
+          12
+        ],
+        "reached": [
+          "wheelBtn",
+          "inventoryBtn",
+          "mapBtn",
+          "codexBtn",
+          "pauseBtn",
+          "ArrowLeft",
+          "ArrowUp",
+          "ArrowDown",
+          "ArrowRight",
+          "touchInteract",
+          "touchFire",
+          "KeyG",
+          "Space"
+        ],
+        "panels": [
+          "hud",
+          "viewport",
+          "mission",
+          "signalRail",
+          "touchControls"
+        ],
+        "canvas": 175,
+        "image": "armory-rack-stocked.png",
+        "room": "s17"
+      },
+      {
+        "width": 801,
+        "height": 360,
+        "coarse": true,
+        "bars": [
+          3,
+          3,
+          12
+        ],
+        "reached": [
+          "wheelBtn",
+          "inventoryBtn",
+          "mapBtn",
+          "codexBtn",
+          "pauseBtn",
+          "ArrowLeft",
+          "ArrowUp",
+          "ArrowDown",
+          "ArrowRight",
+          "touchInteract",
+          "touchFire",
+          "KeyG",
+          "Space"
+        ],
+        "panels": [
+          "hud",
+          "viewport",
+          "mission",
+          "signalRail",
+          "touchControls"
+        ],
+        "canvas": 151,
+        "image": "armory-rack-stocked.png",
+        "room": "s17"
+      },
+      {
+        "width": 812,
+        "height": 375,
+        "coarse": true,
+        "bars": [
+          3,
+          3,
+          12
+        ],
+        "reached": [
+          "wheelBtn",
+          "inventoryBtn",
+          "mapBtn",
+          "codexBtn",
+          "pauseBtn",
+          "ArrowLeft",
+          "ArrowUp",
+          "ArrowDown",
+          "ArrowRight",
+          "touchInteract",
+          "touchFire",
+          "KeyG",
+          "Space"
+        ],
+        "panels": [
+          "hud",
+          "viewport",
+          "mission",
+          "signalRail",
+          "touchControls"
+        ],
+        "canvas": 166,
+        "image": "armory-rack-stocked.png",
+        "room": "s17"
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "coarse": true,
+        "bars": [
+          3,
+          3,
+          12
+        ],
+        "reached": [
+          "wheelBtn",
+          "inventoryBtn",
+          "mapBtn",
+          "codexBtn",
+          "pauseBtn",
+          "ArrowLeft",
+          "ArrowUp",
+          "ArrowDown",
+          "ArrowRight",
+          "touchInteract",
+          "touchFire",
+          "KeyG",
+          "Space"
+        ],
+        "panels": [
+          "hud",
+          "viewport",
+          "mission",
+          "signalRail",
+          "touchControls"
+        ],
+        "canvas": 181,
+        "image": "armory-rack-stocked.png",
+        "room": "s17"
+      },
+      {
+        "width": 896,
+        "height": 414,
+        "coarse": true,
+        "bars": [
+          3,
+          3,
+          12
+        ],
+        "reached": [
+          "wheelBtn",
+          "inventoryBtn",
+          "mapBtn",
+          "codexBtn",
+          "pauseBtn",
+          "ArrowLeft",
+          "ArrowUp",
+          "ArrowDown",
+          "ArrowRight",
+          "touchInteract",
+          "touchFire",
+          "KeyG",
+          "Space"
+        ],
+        "panels": [
+          "hud",
+          "viewport",
+          "mission",
+          "signalRail",
+          "touchControls"
+        ],
+        "canvas": 205,
+        "image": "armory-rack-stocked.png",
+        "room": "s17"
+      },
+      {
+        "width": 932,
+        "height": 430,
+        "coarse": true,
+        "bars": [
+          3,
+          3,
+          12
+        ],
+        "reached": [
+          "wheelBtn",
+          "inventoryBtn",
+          "mapBtn",
+          "codexBtn",
+          "pauseBtn",
+          "ArrowLeft",
+          "ArrowUp",
+          "ArrowDown",
+          "ArrowRight",
+          "touchInteract",
+          "touchFire",
+          "KeyG",
+          "Space"
+        ],
+        "panels": [
+          "hud",
+          "viewport",
+          "mission",
+          "signalRail",
+          "touchControls"
+        ],
+        "canvas": 221,
+        "image": "armory-rack-stocked.png",
+        "room": "s17"
+      },
+      {
+        "width": 1024,
+        "height": 440,
+        "coarse": true,
+        "bars": [
+          3,
+          3,
+          12
+        ],
+        "reached": [
+          "wheelBtn",
+          "inventoryBtn",
+          "mapBtn",
+          "codexBtn",
+          "pauseBtn",
+          "ArrowLeft",
+          "ArrowUp",
+          "ArrowDown",
+          "ArrowRight",
+          "touchInteract",
+          "touchFire",
+          "KeyG",
+          "Space"
+        ],
+        "panels": [
+          "hud",
+          "viewport",
+          "mission",
+          "signalRail",
+          "touchControls"
+        ],
+        "canvas": 231,
+        "image": "armory-rack-stocked.png",
+        "room": "s17"
+      }
+    ],
+    "captures": {
+      "rack-s09-stocked-1366.png": "44b44ab61bd4febe16e1245d9ceae2b890114055f676ac1a27c2cbabf5a11ffb",
+      "rack-s09-empty-1366.png": "6360e22b9570f9724528b6832f27e9fe8cc06f69ce51ffde2310b9b441fc8ef3",
+      "rack-s17-stocked-1366.png": "2003ed5f7c55cc02e0f88bbec93c0d029ab8cb718757d621f0c7d99d791272a4",
+      "rack-s17-empty-1366.png": "ff8008d4923ab0d7d34d9f557132efb82d108a45404795878dda28d0330f9264",
+      "rack-s09-stocked-1024.png": "dfe3b165d341eca3aedb19b0675a4fe2c5cfca8f58a4c0d645ca28985ba4e114",
+      "rack-s17-stocked-1024.png": "9bdee1da0b07f0a429e6674a94699f64f2fa5dd7fd89f3f156c0e006189b6350",
+      "rack-s09-stocked-390.png": "0155251d85608702e8e0494939bf40a059f9f552ae10530a85243b8537f27359",
+      "rack-s17-stocked-390.png": "02cc586a75fc04684f2ce84c131b0fc1b5a00fa96bba9b01890077eca7e6e078",
+      "rack-s09-stocked-320.png": "36f65c1d1e88ed9c90fde7e21e5f453f510f46ede35cad6be90fe1b0b935e037",
+      "rack-s17-stocked-320.png": "46ab37791ac301c26816ef351de8363879ec9e00461d4b26a9c37d458bf38c5b",
+      "rack-s09-stocked-844.png": "ff54102fe1d36ab7360ff27ff4b18e79d1ba4d514f775cded270eee63bc3da7e",
+      "rack-s17-stocked-844.png": "29d8531ac4a6d6d3d1472122e35adacd8bc6aa348ff30d8522dd345e9379f28a",
+      "rack-hud-568.png": "8b11d9ac3c5bc0d815e4f84f7143a011f626fd26312033e8dc1851d4f37654bd",
+      "rack-hud-667.png": "278d4cc2c0c31b78dd61af0438323be398547643c9d5b85588b0e422f3125a55",
+      "rack-hud-844.png": "f6c0f3f1e39d6163173885dc786e07e78a644ed25927b123812bf6eeb1a3f36e",
+      "rack-gallery.png": "4d2a1f48fb29ddaa6285da24e00c97e3f2ee6711b2921919df336d8a161fa19b"
+    },
+    "errors": [],
+    "blocked": [
+      "armory-rack-stocked.png",
+      "armory-rack.png"
+    ],
+    "fallback": {
+      "stocked": {
+        "room": "s09",
+        "mode": "HYBRID",
+        "claimed": false,
+        "native": 1,
+        "pictures": [],
+        "labels": []
+      },
+      "empty": {
+        "room": "s09",
+        "mode": "HYBRID",
+        "claimed": true,
+        "native": 1,
+        "pictures": [],
+        "labels": [
+          {
+            "text": "ALLOCATION RETIRÉE",
+            "size": 6.44,
+            "baseline": 217.97,
+            "margins": [
+              981.07,
+              229.07
+            ]
+          }
+        ]
+      }
+    },
+    "sources": {
+      "stocked": "4deee77c26a313bfacad7222d968b3c5eccd9733f7718261fe5bbfa85e6a98f4",
+      "empty": "b0f4f5d7cc10e1c0d221e41e13f77654a137c25a2a39f0772f25b81b0202106a"
+    },
+    "chromium": "154.0.8037.57",
+    "gallery": {
+      "title": "Étagère de réserve · deux mallettes",
+      "download": "equipment-armory-rack-stocked.png",
+      "size": [
+        1254,
+        1254
+      ]
+    }
+  },
+  "audio": {
+    "asset": "decor/audio-tranquillizer",
+    "sourceId": "AUDIO-SAMPLE",
+    "sourceReview": {
+      "sourceId": "AUDIO-SAMPLE",
+      "continuity": "audio_dirk_maggs_optional",
+      "scene": 3,
+      "url": "https://m.media-amazon.com/images/G/02/AudibleUK/en_GB/cruk/email/merch/2019/May_AudibleNewcomersCompetition/ALIEN.pdf",
+      "sha256": "3d252bbf72131b4b6e8ab5c934a7d0318467fb43a7baa8e2dc8f8dfd50441845",
+      "pdfPage": 4,
+      "printedPage": 3,
+      "fact": "Dans l’appartement, un sifflement précède la perte de connaissance de Decker.",
+      "interpretation": "L’étui médical fermé et son aspect sont imaginés pour la fiche facultative."
+    },
+    "scope": [
+      "s05"
+    ],
+    "pngSha256": "73a36f7cbc823685cac8084a7f6ac71e524aeb7ec2764b051801f3292ec137c5",
+    "errors": [],
+    "blocked": [
+      "audio-tranquillizer.png"
+    ],
+    "checks": {
+      "HYBRID": {
+        "s01": [
+          "crawler"
+        ],
+        "s04": [],
+        "s06": [],
+        "s07": [
+          "hood"
+        ],
+        "s08": [
+          "chair"
+        ],
+        "s05": [
+          "tranquillizer",
+          "hood"
+        ]
+      },
+      "CLASSIC": {
+        "s01": [
+          "crawler"
+        ],
+        "s04": [],
+        "s06": [],
+        "s07": [
+          "hood"
+        ],
+        "s08": [
+          "chair"
+        ],
+        "s05": [
+          "tranquillizer",
+          "hood"
+        ]
+      }
+    },
+    "views": [
+      {
+        "source": "sprites/decor/audio-tranquillizer.png",
+        "size": [
+          1536,
+          1024
+        ],
+        "visible": true,
+        "fits": true,
+        "attributed": true,
+        "width": 1366,
+        "height": 768,
+        "mode": "HYBRID",
+        "taps": 0,
+        "requests": 1
+      },
+      {
+        "source": "sprites/decor/audio-tranquillizer.png",
+        "size": [
+          1536,
+          1024
+        ],
+        "visible": true,
+        "fits": true,
+        "attributed": true,
+        "width": 390,
+        "height": 844,
+        "mode": "HYBRID",
+        "taps": 3,
+        "requests": 1
+      },
+      {
+        "source": "sprites/decor/audio-tranquillizer.png",
+        "size": [
+          1536,
+          1024
+        ],
+        "visible": true,
+        "fits": true,
+        "attributed": true,
+        "width": 320,
+        "height": 700,
+        "mode": "HYBRID",
+        "taps": 3,
+        "requests": 1
+      },
+      {
+        "source": "sprites/decor/audio-tranquillizer.png",
+        "size": [
+          1536,
+          1024
+        ],
+        "visible": true,
+        "fits": true,
+        "attributed": true,
+        "width": 844,
+        "height": 390,
+        "mode": "HYBRID",
+        "taps": 3,
+        "requests": 1
+      },
+      {
+        "source": "sprites/decor/audio-tranquillizer.png",
+        "size": [
+          1536,
+          1024
+        ],
+        "visible": true,
+        "fits": true,
+        "attributed": true,
+        "width": 1366,
+        "height": 768,
+        "mode": "CLASSIC",
+        "taps": 0,
+        "requests": 1
+      },
+      {
+        "source": "sprites/decor/audio-tranquillizer.png",
+        "size": [
+          1536,
+          1024
+        ],
+        "visible": true,
+        "fits": true,
+        "attributed": true,
+        "width": 390,
+        "height": 844,
+        "mode": "CLASSIC",
+        "taps": 3,
+        "requests": 1
+      },
+      {
+        "source": "sprites/decor/audio-tranquillizer.png",
+        "size": [
+          1536,
+          1024
+        ],
+        "visible": true,
+        "fits": true,
+        "attributed": true,
+        "width": 320,
+        "height": 700,
+        "mode": "CLASSIC",
+        "taps": 3,
+        "requests": 1
+      },
+      {
+        "source": "sprites/decor/audio-tranquillizer.png",
+        "size": [
+          1536,
+          1024
+        ],
+        "visible": true,
+        "fits": true,
+        "attributed": true,
+        "width": 844,
+        "height": 390,
+        "mode": "CLASSIC",
+        "taps": 3,
+        "requests": 1
+      }
+    ],
+    "captures": {
+      "audio-1366-HYBRID.png": "a46421cd14435f262e4fa5ecb5ac7f1515d33d4ee54fbaad4a8401c0d6eb98a6",
+      "audio-390-HYBRID.png": "3215f2e51c2e9e1c5e54747a864d3419a887c437c39fbd27b1dee1760f2115a4",
+      "audio-320-HYBRID.png": "8b0877ef963550bbaed6ec5745570c1f8738f569f7a6fc093c8af22adc6e90f5",
+      "audio-844-HYBRID.png": "4cbc9687a5b04c0e5dd4426cf8a0c69c0f8c16e281d4fd2ac81867a495c90925"
+    },
+    "fallback": {
+      "missing": "unavailable",
+      "wrongFile": "textOnly",
+      "unsafe": "textOnly",
+      "invalidSize": "textOnly",
+      "scope": "absent",
+      "continuity": "absent",
+      "world": "absent",
+      "wrongSize": "unavailable"
+    },
+    "saveSources": {
+      "HYBRID": {
+        "s01": "cea1d454afb26067671d582eca28e4c239c0498f6329e34575c5f0414941ac90",
+        "s04": "56a4bdf7771effb182df7805d3e13359c129faf99e1a8f1f54123476ec06bcc2",
+        "s06": "7105012a4f5f7d33ccf7c880b26f8ea45ad0c320670ee8f235cd2f3ba5e3c4c9",
+        "s05": "43a63fc65995a8dcf5ec216024fa2a6f0fe5105785dc46a5989dea689c176c17",
+        "s07": "d2eed2811f56c6bf184d343b33aed1d33add917adfca041dbe69c6d47bf4a5d0",
+        "s08": "f903c68938bc607da7b0c4da82f4bd965b8e973cc092e1ed3dbfb0fb5e6b3a13"
+      },
+      "CLASSIC": {
+        "s01": "3c5d00727657c5becd6610a0a110acc0b0ba4c86601ec6a800c2d20b0e6a2f5b",
+        "s04": "d16bdc9f10ad60ac29a122d0a89670b1067b9320dc05b3e43387cd02ade5b8b6",
+        "s06": "14a3a6946ffd2cf4a43b7346cc0a9905c4c5299af1b204d4aa2a24aa23a90aa4",
+        "s05": "e31bdd146ebe3426069dc251d6d39333dad66b475b0f7e45376d94c447fed917",
+        "s07": "049aaaacea50952c8f529726ca89a3f70b929b34987c54c802c876e9c16204d6",
+        "s08": "bda19043076616b7355b7d49d7598a5515f5ccd8fcf177f0b39b570ad29cc397"
+      }
+    },
+    "chromium": "154.0.8037.57",
+    "gallery": {
+      "title": "Étui médical · variante audio",
+      "download": "decor-audio-tranquillizer.png",
+      "size": [
+        1536,
+        1024
+      ]
+    }
+  },
+  "gallery": {
+    "errors": [],
+    "captures": {
+      "1366-armory-rack-stocked.png": "cadbd5fcb63a71f3ab373b05427136bf82d4952af83208b99cd9b943ae434a8f",
+      "390-foam.png": "088ad9c2a360da7a55fb8533e8962a18155fc24f1bdc0fb5e9dff06038f248e3",
+      "390-armory-rack.png": "4ebe4339546ce88c63906710848b6a667db2edb7e11ea8dc63ee4dd70ef6d260",
+      "320-spark-fade.png": "64fc79d3e2f5785f402c4a0a829cc88bade32d27b2f5318d7dfc8e096762dbe9"
+    },
+    "views": [
+      {
+        "width": 1366,
+        "height": 768,
+        "touch": false,
+        "keys": [
+          "effects/acid-rise",
+          "effects/acid",
+          "effects/acid-fade",
+          "effects/flame-rise",
+          "effects/flame",
+          "effects/flame-fade",
+          "effects/foam-rise",
+          "effects/foam",
+          "effects/foam-fade",
+          "effects/impact-rise",
+          "effects/impact",
+          "effects/impact-fade",
+          "effects/muzzle-rise",
+          "effects/muzzle",
+          "effects/muzzle-fade",
+          "effects/spark-rise",
+          "effects/spark",
+          "effects/spark-fade",
+          "equipment/armory-rack-stocked",
+          "equipment/armory-rack"
+        ],
+        "families": 7
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "touch": true,
+        "keys": [
+          "effects/acid-rise",
+          "effects/acid",
+          "effects/acid-fade",
+          "effects/flame-rise",
+          "effects/flame",
+          "effects/flame-fade",
+          "effects/foam-rise",
+          "effects/foam",
+          "effects/foam-fade",
+          "effects/impact-rise",
+          "effects/impact",
+          "effects/impact-fade",
+          "effects/muzzle-rise",
+          "effects/muzzle",
+          "effects/muzzle-fade",
+          "effects/spark-rise",
+          "effects/spark",
+          "effects/spark-fade",
+          "equipment/armory-rack-stocked",
+          "equipment/armory-rack"
+        ],
+        "families": 7
+      },
+      {
+        "width": 320,
+        "height": 568,
+        "touch": true,
+        "keys": [
+          "effects/acid-rise",
+          "effects/acid",
+          "effects/acid-fade",
+          "effects/flame-rise",
+          "effects/flame",
+          "effects/flame-fade",
+          "effects/foam-rise",
+          "effects/foam",
+          "effects/foam-fade",
+          "effects/impact-rise",
+          "effects/impact",
+          "effects/impact-fade",
+          "effects/muzzle-rise",
+          "effects/muzzle",
+          "effects/muzzle-fade",
+          "effects/spark-rise",
+          "effects/spark",
+          "effects/spark-fade",
+          "equipment/armory-rack-stocked",
+          "equipment/armory-rack"
+        ],
+        "families": 7
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "touch": true,
+        "keys": [
+          "effects/acid-rise",
+          "effects/acid",
+          "effects/acid-fade",
+          "effects/flame-rise",
+          "effects/flame",
+          "effects/flame-fade",
+          "effects/foam-rise",
+          "effects/foam",
+          "effects/foam-fade",
+          "effects/impact-rise",
+          "effects/impact",
+          "effects/impact-fade",
+          "effects/muzzle-rise",
+          "effects/muzzle",
+          "effects/muzzle-fade",
+          "effects/spark-rise",
+          "effects/spark",
+          "effects/spark-fade",
+          "equipment/armory-rack-stocked",
+          "equipment/armory-rack"
+        ],
+        "families": 7
+      }
+    ],
+    "files": {
+      "src/gallery.js": "9675af2de3dd8e4062ec2aedca5f239544dff110584b136adff587e895dc4fcb",
+      "galerie.html": "c582ae340332aeeb19718c1e64870358735e4f49d538d16b366e7322b62ed8cb",
+      "src/art-pack.js": "d25b2027ce1008ca977bb1755ca0ba731a23aa0534c94caafc9bd4bb533d600f"
+    },
+    "chromium": "154.0.8037.57"
+  }
+}

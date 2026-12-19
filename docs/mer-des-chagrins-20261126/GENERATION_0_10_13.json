@@ -1,0 +1,270 @@
+{
+  "schema": 1,
+  "version": "0.10.13",
+  "date": "2026-12-14",
+  "parentCommit": "01a642cd8296fdb555ad423077921cc8fed1d742",
+  "newOriginalPngs": 11,
+  "successfulImageCalls": 11,
+  "supersededCandidates": [],
+  "refusedNewAssetIds": [],
+  "generator": "image_gen",
+  "transparentBackground": true,
+  "pixelEditing": false,
+  "canonicalOneToOneCertified": false,
+  "projectSources": [
+    {
+      "path": "dlc/sea-of-sorrows/data/campaign.json",
+      "sha256": "9e6a975031967dc2a18709f24e6cc23523c2418c827c8af6ac09a63e6a0bddf0"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/src/core.js",
+      "sha256": "987dfd21417803619c2dfbe655f9daba090684d88a27ae3f406cf7988fb7001d"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/rand.png",
+      "sha256": "30dd8d3896acb52b15e2fcab9329f72a08d0b84995fe66ce6445d6dd298b5dca"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/bronson.png",
+      "sha256": "5ee1aadf105c6baf8b6c22a2a46267c13c1fda7bc1f1877027b7f91d9e3b2b67"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/badejo.png",
+      "sha256": "2c7695a8c524955cfac625ec900319a3cb3c78e62b36245a5397e90d8b0ee7d5"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/carlyle-physician.png",
+      "sha256": "a357b23a4509b913f8467f7efd98815c64b4b5b58f8b9851b94f60c325ec52f7"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/harriman.png",
+      "sha256": "992c5a3f1a2622cf710489ad86cc34b7723e5e81edc9f56928511beeb6653b86"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/medic.png",
+      "sha256": "fb8c5bfe9dfe8d1267c54e665fd20bc8a94d6de8b3450a6d5ead61deae12c3e6"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/rollins.png",
+      "sha256": "e8d9fcbaaf98338623cdd20aa22b02b5081662a705ea41a10f90d62247cbea86"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/adams.png",
+      "sha256": "3fc67597bdf89b97cb018f20fddf2843dca86b70a0d9d09dc13cff7517c44778"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/elway.png",
+      "sha256": "0c41e21aeb7641924bbd906ca0a89088e0c1102ca91200336f012dd3c2c73bd6"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/cho.png",
+      "sha256": "569cdcbbc0c909a4f6bb0190a9d7f0c9490270d8bf7510fad52ef19600e21de9"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/cherbourg.png",
+      "sha256": "d6393f978fbf34e6f7d006164aa92e1e95dc5e8e9078179d4a69e46cc3fd19f2"
+    }
+  ],
+  "assets": [
+    {
+      "id": "characters/rand-dialogue",
+      "label": "Rand · Dialogue",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/rand-dialogue.png",
+      "sha256": "b70fccbe5024f3907cdc9e105c091163399e8f10c1bb3becb96bb514da908247",
+      "sizeBytes": 1900416,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Active cast and original native conversation.",
+      "adaptation": "Artwork created for this game. Not a canonical model.",
+      "roomIds": [
+        "s01"
+      ],
+      "prompt": "Edit this exact supplied full-body game character art into a single dialogue key pose. Preserve their face, hair, age, proportions, exact clothing design, color, every garment and boots, same head scale and same right-facing three-quarter side view. Both feet remain planted in precisely the same positions as in the input. Keep the same lighting, art technique, proportions, vertical 2:3 canvas, transparent PNG groundless cutout, no border, no shadow outside the character. Show one entire adult person only, from hair to both boot soles with a little fully transparent margin on all sides. No props except those explicitly requested. No text, no weapon, no background. Change upper body and arms only. He is speaking and indicating the route ahead with one hand extended in front of his torso toward screen right, palm facing slightly upwards. Other hand at his belt.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/rand.png"
+    },
+    {
+      "id": "characters/bronson-dialogue",
+      "label": "Bronson · Dialogue",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/bronson-dialogue.png",
+      "sha256": "c56c9c27e14829909c1a4d236e407ec5278eb0a42382c4594adee6f77704e1e3",
+      "sizeBytes": 1816968,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Active cast and original native conversation.",
+      "adaptation": "Artwork created for this game. Not a canonical model.",
+      "roomIds": [
+        "s02"
+      ],
+      "prompt": "Edit this exact supplied full-body game character art into a single dialogue key pose. Preserve their face, hair, age, proportions, exact clothing design, color, every garment and boots, same head scale and same right-facing three-quarter side view. Both feet remain planted in precisely the same positions as in the input. Keep the same lighting, art technique, proportions, vertical 2:3 canvas, transparent PNG groundless cutout, no border, no shadow outside the character. Show one entire adult person only, from hair to both boot soles with a little fully transparent margin on all sides. No props except those explicitly requested. No text, no weapon, no background. Change upper body and arms only. He speaks with a cautionary expression and raises a single forearm, palm facing outward in a clear stop gesture. The other arm hangs relaxed.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/bronson.png"
+    },
+    {
+      "id": "characters/badejo-dialogue",
+      "label": "Badejo · Dialogue",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/badejo-dialogue.png",
+      "sha256": "2a1996ebaf787263a9e53bcd565c9a8e64fe2d12f52102806c7c724bdd478c7a",
+      "sizeBytes": 1700631,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Active cast and original native conversation.",
+      "adaptation": "Artwork created for this game. Not a canonical model.",
+      "roomIds": [
+        "s02"
+      ],
+      "prompt": "Edit this exact supplied full-body game character art into a single dialogue key pose. Preserve their face, hair, age, proportions, exact clothing design, color, every garment and boots, same head scale and same right-facing three-quarter side view. Both feet remain planted in precisely the same positions as in the input. Keep the same lighting, art technique, proportions, vertical 2:3 canvas, transparent PNG groundless cutout, no border, no shadow outside the character. Show one entire adult person only, from hair to both boot soles with a little fully transparent margin on all sides. No props except those explicitly requested. No text, no weapon, no background. Change upper body and arms only. He speaks while consulting a small rectangular industrial pressure gauge, holding the gauge at chest level in one palm and indicating its dial with the index finger of his other hand.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/badejo.png"
+    },
+    {
+      "id": "characters/carlyle-physician-dialogue",
+      "label": "Médecin du Carlyle · Dialogue",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/carlyle-physician-dialogue.png",
+      "sha256": "41a31b3ce8b592edd35fba426f73f335c79a17a1c53cdaad48a7f1bf1ee50df4",
+      "sizeBytes": 1703557,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Active cast and original native conversation.",
+      "adaptation": "Artwork created for this game. Not a canonical model.",
+      "roomIds": [
+        "s03"
+      ],
+      "prompt": "Edit this exact supplied full-body game character art into a single dialogue key pose. Preserve their face, hair, age, proportions, exact clothing design, color, every garment and boots, same head scale and same right-facing three-quarter side view. Both feet remain planted in precisely the same positions as in the input. Keep the same lighting, art technique, proportions, vertical 2:3 canvas, transparent PNG groundless cutout, no border, no shadow outside the character. Show one entire adult person only, from hair to both boot soles with a little fully transparent margin on all sides. No props except those explicitly requested. No text, no weapon, no background. Change upper body and arms only. She speaks while pointing with her right index finger to a specific page in a thin open medical file held in her other hand at waist level.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/carlyle-physician.png"
+    },
+    {
+      "id": "characters/harriman-dialogue",
+      "label": "Harriman · Dialogue",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/harriman-dialogue.png",
+      "sha256": "2f84a73c1713175507ba21d5d4f7134c0f537b2102b8e8bf46fead5056f2d92e",
+      "sizeBytes": 1651355,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Active cast and original native conversation.",
+      "adaptation": "Artwork created for this game. Not a canonical model.",
+      "roomIds": [
+        "s04"
+      ],
+      "prompt": "Edit this exact supplied full-body game character art into a single dialogue key pose. Preserve their face, hair, age, proportions, exact clothing design, color, every garment and boots, same head scale and same right-facing three-quarter side view. Both feet remain planted in precisely the same positions as in the input. Keep the same lighting, art technique, proportions, vertical 2:3 canvas, transparent PNG groundless cutout, no border, no shadow outside the character. Show one entire adult person only, from hair to both boot soles with a little fully transparent margin on all sides. No props except those explicitly requested. No text, no weapon, no background. Change upper body and arms only. He speaks sternly and indicates a sheet inside an open thin manila case folder held at waist height.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/harriman.png"
+    },
+    {
+      "id": "characters/medic-dialogue",
+      "label": "Médecin · Dialogue",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/medic-dialogue.png",
+      "sha256": "9bcd758549f6a9522b1be976702cc65807c959e64e11373731c68d440198a1f9",
+      "sizeBytes": 1598424,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Active cast and original native conversation.",
+      "adaptation": "Artwork created for this game. Not a canonical model.",
+      "roomIds": [
+        "s06"
+      ],
+      "prompt": "Edit this exact supplied full-body game character art into a single dialogue key pose. Preserve their face, hair, age, proportions, exact clothing design, color, every garment and boots, same head scale and same right-facing three-quarter side view. Both feet remain planted in precisely the same positions as in the input. Keep the same lighting, art technique, proportions, vertical 2:3 canvas, transparent PNG groundless cutout, no border, no shadow outside the character. Show one entire adult person only, from hair to both boot soles with a little fully transparent margin on all sides. No props except those explicitly requested. No text, no weapon, no background. Change upper body and arms only. She speaks reassuringly while gesturing with a gloved hand toward a place to rest off screen right.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/medic.png"
+    },
+    {
+      "id": "characters/rollins-dialogue",
+      "label": "Rollins · Dialogue",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/rollins-dialogue.png",
+      "sha256": "3806aae4895d8d80a473ffedf7886a72a68ba435956e3fc34ac709c2ab202ab5",
+      "sizeBytes": 1490311,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Active cast and original native conversation.",
+      "adaptation": "Artwork created for this game. Not a canonical model.",
+      "roomIds": [
+        "s08",
+        "s38"
+      ],
+      "prompt": "Edit this exact supplied full-body game character art into a single dialogue key pose. Preserve their face, hair, age, proportions, exact clothing design, color, every garment and boots, same head scale and same right-facing three-quarter side view. Both feet remain planted in precisely the same positions as in the input. Keep the same lighting, art technique, proportions, vertical 2:3 canvas, transparent PNG groundless cutout, no border, no shadow outside the character. Show one entire adult person only, from hair to both boot soles with a little fully transparent margin on all sides. No props except those explicitly requested. No text, no weapon, no background. Change upper body and arms only. She is giving firm instructions to someone offscreen. Her lips are slightly parted, right forearm raised with one open hand calmly emphasizing her words, the other arm relaxed.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/rollins.png"
+    },
+    {
+      "id": "characters/adams-dialogue",
+      "label": "Adams · Dialogue",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/adams-dialogue.png",
+      "sha256": "53e4b31113d7be4969cea29166be027bb22d6af63f1853a8568e7ca4c6e02f49",
+      "sizeBytes": 1812723,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Active cast and original native conversation.",
+      "adaptation": "Artwork created for this game. Not a canonical model.",
+      "roomIds": [
+        "s09",
+        "s12"
+      ],
+      "prompt": "Edit this exact supplied full-body game character art into a single dialogue key pose. Preserve their face, hair, age, proportions, exact clothing design, color, every garment and boots, same head scale and same right-facing three-quarter side view. Both feet remain planted in precisely the same positions as in the input. Keep the same lighting, art technique, proportions, vertical 2:3 canvas, transparent PNG groundless cutout, no border, no shadow outside the character. Show one entire adult person only, from hair to both boot soles with a little fully transparent margin on all sides. No props except those explicitly requested. No text, no weapon, no background. Change upper body and arms only. She gives a measured briefing, one elbow bent, her open palm upwards to emphasize a point. Other hand at her hip.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/adams.png"
+    },
+    {
+      "id": "characters/elway-dialogue",
+      "label": "Elway · Dialogue",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/elway-dialogue.png",
+      "sha256": "7684a5c7e0d70fcf400906ab0a572199934df0f405da2599f7e8461ad1fa39f7",
+      "sizeBytes": 1745720,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Active cast and original native conversation.",
+      "adaptation": "Artwork created for this game. Not a canonical model.",
+      "roomIds": [
+        "s10"
+      ],
+      "prompt": "Edit this exact supplied full-body game character art into a single dialogue key pose. Preserve their face, hair, age, proportions, exact clothing design, color, every garment and boots, same head scale and same right-facing three-quarter side view. Both feet remain planted in precisely the same positions as in the input. Keep the same lighting, art technique, proportions, vertical 2:3 canvas, transparent PNG groundless cutout, no border, no shadow outside the character. Show one entire adult person only, from hair to both boot soles with a little fully transparent margin on all sides. No props except those explicitly requested. No text, no weapon, no background. Change upper body and arms only. He is speaking while holding a small dark rectangular cargo manifest clipboard against his chest with one arm, his free hand gesturing outward.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/elway.png"
+    },
+    {
+      "id": "characters/cho-dialogue",
+      "label": "Cho · Dialogue",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/cho-dialogue.png",
+      "sha256": "b89be9eb9a026c9744c75d9deea8b88222c6e731b1d856803c8ead354b4a0be7",
+      "sizeBytes": 1685987,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Active cast and original native conversation.",
+      "adaptation": "Artwork created for this game. Not a canonical model.",
+      "roomIds": [
+        "s16"
+      ],
+      "prompt": "Edit this exact supplied full-body game character art into a single dialogue key pose. Preserve their face, hair, age, proportions, exact clothing design, color, every garment and boots, same head scale and same right-facing three-quarter side view. Both feet remain planted in precisely the same positions as in the input. Keep the same lighting, art technique, proportions, vertical 2:3 canvas, transparent PNG groundless cutout, no border, no shadow outside the character. Show one entire adult person only, from hair to both boot soles with a little fully transparent margin on all sides. No props except those explicitly requested. No text, no weapon, no background. Change upper body and arms only. He is speaking urgently into the handheld radio from his belt. One hand holds the radio in front of his mouth, the other rests at the now empty clip on his belt. Only one radio.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/cho.png"
+    },
+    {
+      "id": "characters/cherbourg-dialogue",
+      "label": "Cherbourg · Dialogue",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/cherbourg-dialogue.png",
+      "sha256": "02f670fe5743f43c8de5296e0f6e8665a2b144d3af79f8d4376bbd4c8737c18b",
+      "sizeBytes": 1466922,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Active cast and original native conversation.",
+      "adaptation": "Artwork created for this game. Not a canonical model.",
+      "roomIds": [
+        "s39"
+      ],
+      "prompt": "Edit this exact supplied full-body game character art into a single dialogue key pose. Preserve their face, hair, age, proportions, exact clothing design, color, every garment and boots, same head scale and same right-facing three-quarter side view. Both feet remain planted in precisely the same positions as in the input. Keep the same lighting, art technique, proportions, vertical 2:3 canvas, transparent PNG groundless cutout, no border, no shadow outside the character. Show one entire adult person only, from hair to both boot soles with a little fully transparent margin on all sides. No props except those explicitly requested. No text, no weapon, no background. Change upper body and arms only. She is issuing a calm directive, one hand gesturing with its palm down and angled outward to the right, the other hand tucked behind her back. Her lips are slightly parted.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/cherbourg.png"
+    }
+  ]
+}

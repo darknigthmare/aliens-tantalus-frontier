@@ -1,0 +1,541 @@
+{
+  "date": "2026-12-13",
+  "base": "94cb829c938c4e5ef81c62ca14fa2d7f96999aae",
+  "references": [
+    "docs/narrative/CAMPAGNE_PRINCIPALE.md §§13.5, 14.4, 15.6, 15.7, 15.9, 16.4, 16.6, 16.8, 17.5, 18.5, 22.1, 22.3, 22.4, 22.9, 27.1 et 48",
+    "docs/development/MUSIC_PASS12_20261213.json",
+    "docs/development/FRONTS_PASS13_20261213.json"
+  ],
+  "tracks": {
+    "M-20": {
+      "score": "queens",
+      "placement": "Nacre-7, poursuite de la Reine des récifs en MANTA-6, traversée du nid et remontée.",
+      "adaptation": false,
+      "gap": null,
+      "sceneIds": [
+        "queens-1-4-recifs"
+      ]
+    },
+    "M-21": {
+      "score": "synthetics",
+      "placement": "Les cinq étapes des chantiers de Kéos, de l’arrimage au serveur de mises à jour.",
+      "adaptation": false,
+      "gap": null,
+      "sceneIds": [
+        "synth-2-1",
+        "synth-2-2",
+        "synth-2-3",
+        "synth-2-4",
+        "synth-2-5"
+      ]
+    },
+    "M-22": {
+      "score": "choir",
+      "placement": "Murmure, du Premier-Né aux quatre conclusions du Chœur en passant par HUSH-6, les pylônes et le Chasseur de Mères.",
+      "adaptation": false,
+      "gap": null,
+      "sceneIds": [
+        "synth-3-1",
+        "synth-3-3",
+        "synth-3-4"
+      ]
+    },
+    "M-23": {
+      "score": "builders",
+      "placement": "Les cinq étapes de la dérive de Tyndare et les trois premières étapes du temple de Hiéron.",
+      "adaptation": false,
+      "gap": null,
+      "sceneIds": [
+        "builders-1-1",
+        "builders-1-2",
+        "builders-1-3",
+        "builders-1-4",
+        "builders-1-5",
+        "builders-3-1",
+        "builders-3-2",
+        "builders-3-3"
+      ]
+    },
+    "M-24": {
+      "score": "sleeper",
+      "placement": "Hiéron, réveil du Dormeur et confrontation du Bâtisseur suivie de trois issues possibles.",
+      "adaptation": false,
+      "gap": null,
+      "sceneIds": [
+        "builders-3-4",
+        "builders-3-5"
+      ]
+    },
+    "M-25": {
+      "score": "fever",
+      "placement": "Les quatre étapes du vaisseau-hôpital Clémence, avec le sauvetage de Hana Szabo puis sa disponibilité à Gateway.",
+      "adaptation": false,
+      "gap": null,
+      "sceneIds": [
+        "fever-2-1",
+        "fever-2-2",
+        "fever-2-3",
+        "fever-2-4"
+      ]
+    },
+    "M-26": {
+      "score": "company",
+      "placement": "Les quatre étapes du Bonne-Espérance. Détournement des deux mille dormeurs vers Asphodèle ou Port-Méridien.",
+      "adaptation": false,
+      "gap": null,
+      "sceneIds": [
+        "bench-2-1",
+        "bench-2-2",
+        "bench-2-3",
+        "bench-2-4"
+      ]
+    },
+    "M-29": {
+      "score": "legacy",
+      "placement": "Sept missions Héritage dédiées, trois à Acheron, deux à Fiorina et deux à Sevastopol.",
+      "adaptation": false,
+      "gap": null,
+      "sceneIds": [
+        "legacy-acheron-1",
+        "legacy-acheron-2",
+        "legacy-acheron-3",
+        "legacy-fury-1",
+        "legacy-fury-2",
+        "legacy-sevastopol-1",
+        "legacy-sevastopol-2"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "queens-1-4-recifs",
+      "title": "La Reine des récifs",
+      "track": "M-20",
+      "score": "queens",
+      "status": "jouable sur plan tactique",
+      "placement": "Nacre-7 · Poursuite. Le MANTA-6 plonge dans le fossé. Repérez trois retours de la Reine entre les arêtes. Nid. Des remous repoussent le sous-marin vers la paroi. Relevez les trois sorties du nid. Remontée. La Reine coupe le faisceau. Passez les balises du câble de surface avant le retour du ressac. Navarre n’a qu’un canal libre. Que lui confiez-vous ?",
+      "gap": "Les trois phases se jouent sur une carte du fossé. La Reine est localisée par échos. Son animation de nage et le niveau de pilotage dédié manquent encore.",
+      "route": "reef",
+      "orders": 16,
+      "boards": 3
+    },
+    {
+      "id": "fever-2-1",
+      "title": "Arrimage",
+      "track": "M-25",
+      "score": "fever",
+      "status": "jouable sur plan tactique",
+      "placement": "Clémence · Douze jours de silence. Suivez les feux de garde pour arrimer la navette au flanc du vaisseau en rotation.",
+      "gap": "Cartographie des ponts au lieu de coursives latérales. La quarantaine d’Orphée et le recrutement médical restent à produire.",
+      "route": "clemence",
+      "orders": 4,
+      "boards": 1
+    },
+    {
+      "id": "fever-2-2",
+      "title": "Le service d’isolement",
+      "track": "M-25",
+      "score": "fever",
+      "status": "jouable sur plan tactique",
+      "placement": "Clémence · Cent lits défaits. Des pas derrière le verre. Verrouillez les deux portes du service en traversant les coursives.",
+      "gap": "Cartographie des ponts au lieu de coursives latérales. La quarantaine d’Orphée et le recrutement médical restent à produire.",
+      "route": "clemence",
+      "orders": 5,
+      "boards": 1
+    },
+    {
+      "id": "fever-2-3",
+      "title": "Dr Szabo",
+      "track": "M-25",
+      "score": "fever",
+      "status": "jouable sur plan tactique",
+      "placement": "Clémence · Trois coups viennent de la pharmacie. Récupérez le journal puis rejoignez Hana Szabo avant la fermeture du pont. « Une navette d’Orphée réclamait mes patients par leur numéro. » Szabo vous tend le registre.",
+      "gap": "Cartographie des ponts au lieu de coursives latérales. La quarantaine d’Orphée et le recrutement médical restent à produire.",
+      "route": "clemence",
+      "orders": 5,
+      "boards": 1
+    },
+    {
+      "id": "fever-2-4",
+      "title": "Le cœur du vaisseau",
+      "track": "M-25",
+      "score": "fever",
+      "status": "jouable sur plan tactique",
+      "placement": "Clémence · Rétablissez le support-vie et la propulsion. L’ombre de Pallas monte dans le hublot.",
+      "gap": "Cartographie des ponts au lieu de coursives latérales. La quarantaine d’Orphée et le recrutement médical restent à produire.",
+      "route": "clemence",
+      "orders": 5,
+      "boards": 1
+    },
+    {
+      "id": "synth-2-1",
+      "title": "Arrimage à Kéos",
+      "track": "M-21",
+      "score": "synthetics",
+      "status": "jouable sur plan tactique",
+      "placement": "Kéos · Murmure · « Les niveaux inférieurs sont fermés pour votre sécurité. » Un ancien modèle hors réseau propose de vous guider.",
+      "gap": "Le chantier et les passerelles se jouent par ordres. Aucun nouveau monde orbital ni avatar de maintenance en animation.",
+      "route": "directive",
+      "orders": 1,
+      "boards": 0
+    },
+    {
+      "id": "synth-2-2",
+      "title": "Les ouvriers",
+      "track": "M-21",
+      "score": "synthetics",
+      "status": "jouable sur plan tactique",
+      "placement": "Kéos · Murmure · Le personnel a été enfermé. Libérez les quartiers au-dessus des chaînes.",
+      "gap": "Le chantier et les passerelles se jouent par ordres. Aucun nouveau monde orbital ni avatar de maintenance en animation.",
+      "route": "directive",
+      "orders": 4,
+      "boards": 1
+    },
+    {
+      "id": "synth-2-3",
+      "title": "La chaîne de montage",
+      "track": "M-21",
+      "score": "synthetics",
+      "status": "jouable sur plan tactique",
+      "placement": "Kéos · Murmure · Les nouveaux modèles ouvrent les yeux ensemble. Coupez les trois sections avant le prochain cycle.",
+      "gap": "Le chantier et les passerelles se jouent par ordres. Aucun nouveau monde orbital ni avatar de maintenance en animation.",
+      "route": "directive",
+      "orders": 5,
+      "boards": 1
+    },
+    {
+      "id": "synth-2-4",
+      "title": "Marta Oyelaran",
+      "track": "M-21",
+      "score": "synthetics",
+      "status": "jouable sur plan tactique",
+      "placement": "Kéos · Murmure · Un outil frappe dans un conduit. Suivez les coups de Marta. Elle connaît le contrat entre Hyperdyne et le chantier.",
+      "gap": "Le chantier et les passerelles se jouent par ordres. Aucun nouveau monde orbital ni avatar de maintenance en animation.",
+      "route": "directive",
+      "orders": 4,
+      "boards": 1
+    },
+    {
+      "id": "synth-2-5",
+      "title": "Le serveur de mises à jour",
+      "track": "M-21",
+      "score": "synthetics",
+      "status": "jouable sur plan tactique",
+      "placement": "Kéos · Murmure · Le géant de maintenance déplace les passerelles. Inversez les relais pour remonter la directive jusqu’à Murmure.",
+      "gap": "Le chantier et les passerelles se jouent par ordres. Aucun nouveau monde orbital ni avatar de maintenance en animation.",
+      "route": "directive",
+      "orders": 5,
+      "boards": 1
+    },
+    {
+      "id": "synth-3-1",
+      "title": "Les arbres qui écoutent",
+      "track": "M-22",
+      "score": "choir",
+      "status": "jouable sur plan tactique",
+      "placement": "Kéos · Murmure · À Murmure, la forêt se tait. Le Premier-Né attend entre deux gardes. Lui répondre coûte 20 de charge et gagne sa loyauté.",
+      "gap": "Les seuils des quatre fins viennent du chapitre jouable. Les choix restent locaux. L’épisode de Jeri et le chapitre de Cocyte conservent leurs parcours d’origine.",
+      "route": "directive",
+      "orders": 1,
+      "boards": 0
+    },
+    {
+      "id": "synth-3-3",
+      "title": "HUSH-6",
+      "track": "M-22",
+      "score": "choir",
+      "status": "jouable sur plan tactique",
+      "placement": "Kéos · Murmure · L’enregistrement révèle la mise en service d’Éloïse. Sauver la mémoire coûte 18 de charge.",
+      "gap": "Les seuils des quatre fins viennent du chapitre jouable. Les choix restent locaux. L’épisode de Jeri et le chapitre de Cocyte conservent leurs parcours d’origine.",
+      "route": "directive",
+      "orders": 1,
+      "boards": 0
+    },
+    {
+      "id": "synth-3-4",
+      "title": "La reine sans couronne",
+      "track": "M-22",
+      "score": "choir",
+      "status": "jouable sur plan tactique",
+      "placement": "Kéos · Murmure · Mémoire. L’accord exige HUSH-6, le Premier-Né loyal et un Chœur de 45. Douleur. Rompre le Chœur exige deux ruptures et moins de 90 de douleur. Chœur. Pour la couronne, accordez les trois pylônes et gardez 20 de charge. Le Chasseur de Mères écrase les ponts. Détournez-le vers les trois résonateurs pour dégager la sortie. « Pourquoi m’avoir construite ? » La voix vient de tous les côtés. Choisissez la dernière directive.",
+      "gap": "Les seuils des quatre fins viennent du chapitre jouable. Les choix restent locaux. L’épisode de Jeri et le chapitre de Cocyte conservent leurs parcours d’origine.",
+      "route": "directive",
+      "orders": 10,
+      "boards": 1
+    },
+    {
+      "id": "builders-1-1",
+      "title": "Le camp de Grue",
+      "track": "M-23",
+      "score": "builders",
+      "status": "jouable sur plan tactique",
+      "placement": "Tyndare · Hiéron · Grue a perdu la moitié de son équipe. Traversez la dérive pour arrimer le Tantalus au camp Crucible.",
+      "gap": "Exploration sur plan. Pangaea reste le chapitre existant et ne s’intercale pas dans le parcours distant.",
+      "route": "builders",
+      "orders": 4,
+      "boards": 1
+    },
+    {
+      "id": "builders-1-2",
+      "title": "La brèche",
+      "track": "M-23",
+      "score": "builders",
+      "status": "jouable sur plan tactique",
+      "placement": "Tyndare · Hiéron · Dans la brèche, les semelles quittent le sol. Ramassez deux plaques des disparus de Grue.",
+      "gap": "Exploration sur plan. Pangaea reste le chapitre existant et ne s’intercale pas dans le parcours distant.",
+      "route": "builders",
+      "orders": 4,
+      "boards": 1
+    },
+    {
+      "id": "builders-1-3",
+      "title": "La baie aux ampoules",
+      "track": "M-23",
+      "score": "builders",
+      "status": "jouable sur plan tactique",
+      "placement": "Tyndare · Hiéron · Les rangées semblent sans fin. Traversez sans heurter les socles et rappelez les deux éclaireurs.",
+      "gap": "Exploration sur plan. Pangaea reste le chapitre existant et ne s’intercale pas dans le parcours distant.",
+      "route": "builders",
+      "orders": 5,
+      "boards": 1
+    },
+    {
+      "id": "builders-1-4",
+      "title": "Le siège du pilote",
+      "track": "M-23",
+      "score": "builders",
+      "status": "jouable sur plan tactique",
+      "placement": "Tyndare · Hiéron · Une carte immense s’allume au-dessus du siège vide. Alignez ses trois étoiles sur la route du temple.",
+      "gap": "Exploration sur plan. Pangaea reste le chapitre existant et ne s’intercale pas dans le parcours distant.",
+      "route": "builders",
+      "orders": 5,
+      "boards": 1
+    },
+    {
+      "id": "builders-1-5",
+      "title": "L’expédition Viret",
+      "track": "M-23",
+      "score": "builders",
+      "status": "jouable sur plan tactique",
+      "placement": "Tyndare · Hiéron · Viret exige un passage vers Hiéron. Le prendre à bord lui permet de dicter son rapport.",
+      "gap": "Exploration sur plan. Pangaea reste le chapitre existant et ne s’intercale pas dans le parcours distant.",
+      "route": "builders",
+      "orders": 1,
+      "boards": 0
+    },
+    {
+      "id": "builders-3-1",
+      "title": "Le dôme",
+      "track": "M-23",
+      "score": "builders",
+      "status": "jouable sur plan tactique",
+      "placement": "Tyndare · Hiéron · Sur Hiéron, le dôme surgit de la tempête. Repérez les deux bornes dans la neige.",
+      "gap": "Temple et charges du Dormeur sur plan. Les conséquences stratégiques du choix final et le combat latéral restent à produire.",
+      "route": "builders",
+      "orders": 4,
+      "boards": 1
+    },
+    {
+      "id": "builders-3-2",
+      "title": "La salle des fresques",
+      "track": "M-23",
+      "score": "builders",
+      "status": "jouable sur plan tactique",
+      "placement": "Tyndare · Hiéron · Le jardin, la forme et la cendre. Reconstituez les trois panneaux qui se répondent de part et d’autre du vide.",
+      "gap": "Temple et charges du Dormeur sur plan. Les conséquences stratégiques du choix final et le combat latéral restent à produire.",
+      "route": "builders",
+      "orders": 5,
+      "boards": 1
+    },
+    {
+      "id": "builders-3-3",
+      "title": "La chambre de semence",
+      "track": "M-23",
+      "score": "builders",
+      "status": "jouable sur plan tactique",
+      "placement": "Tyndare · Hiéron · La carte de Tyndare indique une route vers des colonies habitées. Mettez la chambre à l’arrêt avant le départ.",
+      "gap": "Temple et charges du Dormeur sur plan. Les conséquences stratégiques du choix final et le combat latéral restent à produire.",
+      "route": "builders",
+      "orders": 5,
+      "boards": 1
+    },
+    {
+      "id": "builders-3-4",
+      "title": "Le Dormeur",
+      "track": "M-24",
+      "score": "sleeper",
+      "status": "jouable sur plan tactique",
+      "placement": "Tyndare · Hiéron · Un signal de Viret réveille le Dormeur. Les piliers cèdent. Maintenez les deux voies de sortie ouvertes.",
+      "gap": "Temple et charges du Dormeur sur plan. Les conséquences stratégiques du choix final et le combat latéral restent à produire.",
+      "route": "builders",
+      "orders": 5,
+      "boards": 1
+    },
+    {
+      "id": "builders-3-5",
+      "title": "Le bâtisseur",
+      "track": "M-24",
+      "score": "sleeper",
+      "status": "jouable sur plan tactique",
+      "placement": "Tyndare · Hiéron · Le colosse revient à chaque pulsation. Dérobez-vous à ses charges et libérez les trois arches avant qu’il ne referme le dôme. Le Dormeur reste sous la dernière arche. La carte est entre vos mains.",
+      "gap": "Temple et charges du Dormeur sur plan. Les conséquences stratégiques du choix final et le combat latéral restent à produire.",
+      "route": "builders",
+      "orders": 6,
+      "boards": 1
+    },
+    {
+      "id": "bench-2-1",
+      "title": "Le vaisseau qui dort",
+      "track": "M-26",
+      "score": "company",
+      "status": "jouable sur plan tactique",
+      "placement": "Bonne-Espérance · Deux mille caissons en service. Aucun officier à la passerelle. Remontez les lignes du registre.",
+      "gap": "Le choix du port figure au bilan sans modifier les populations. Le bloc opératoire annexe reste à produire.",
+      "route": "transport",
+      "orders": 4,
+      "boards": 1
+    },
+    {
+      "id": "bench-2-2",
+      "title": "Les caissons verts",
+      "track": "M-26",
+      "score": "company",
+      "status": "jouable sur plan tactique",
+      "placement": "Bonne-Espérance · Un tiers du registre est vert. Inez découvre des passagers porteurs à leur insu. Signalez les trois baies.",
+      "gap": "Le choix du port figure au bilan sans modifier les populations. Le bloc opératoire annexe reste à produire.",
+      "route": "transport",
+      "orders": 5,
+      "boards": 1
+    },
+    {
+      "id": "bench-2-3",
+      "title": "L’équipage",
+      "track": "M-26",
+      "score": "company",
+      "status": "jouable sur plan tactique",
+      "placement": "Bonne-Espérance · L’équipage s’est barricadé sur les ponts techniques. Ouvrez deux voies vers la passerelle. Le commandant offre son journal de bord. Son contrat indiquait une soute vide.",
+      "gap": "Le choix du port figure au bilan sans modifier les populations. Le bloc opératoire annexe reste à produire.",
+      "route": "transport",
+      "orders": 6,
+      "boards": 1
+    },
+    {
+      "id": "bench-2-4",
+      "title": "Changer de cap",
+      "track": "M-26",
+      "score": "company",
+      "status": "jouable sur plan tactique",
+      "placement": "Bonne-Espérance · Le pilote automatique annonce Khepri Forge. Où envoyer les deux mille dormeurs ? Tenez la passerelle durant le calcul. Confirmez les trois corrections de cap avant la reprise automatique.",
+      "gap": "Le choix du port figure au bilan sans modifier les populations. Le bloc opératoire annexe reste à produire.",
+      "route": "transport",
+      "orders": 6,
+      "boards": 1
+    },
+    {
+      "id": "legacy-acheron-1",
+      "title": "Le cratère",
+      "track": "M-29",
+      "score": "legacy",
+      "status": "jouable sur plan tactique",
+      "placement": "Acheron · Trois récupérateurs de Crucible appellent sous les structures fondues. Relevez leurs balises avant la nuit.",
+      "gap": "La trace des balises reste dans le compte rendu de l’expédition. Le total des pièces QZ17 est inchangé.",
+      "route": "acheron",
+      "orders": 5,
+      "boards": 1
+    },
+    {
+      "id": "legacy-acheron-2",
+      "title": "Ce qui a survécu",
+      "track": "M-29",
+      "score": "legacy",
+      "status": "jouable sur plan tactique",
+      "placement": "Acheron · Des traces fraîches quittent le réseau de drainage. Suivez deux empreintes au-delà du bord du cratère.",
+      "gap": "La trace des balises reste dans le compte rendu de l’expédition. Le total des pièces QZ17 est inchangé.",
+      "route": "acheron",
+      "orders": 4,
+      "boards": 1
+    },
+    {
+      "id": "legacy-acheron-3",
+      "title": "Les balises de la compagnie",
+      "track": "M-29",
+      "score": "legacy",
+      "status": "jouable sur plan tactique",
+      "placement": "Acheron · Relevez les trois bornes qui encadrent l’épave. Elles émettent encore vers un dépôt de fret. Le dernier relevé porte le sigle QZ17. À qui confier son origine ?",
+      "gap": "La trace des balises reste dans le compte rendu de l’expédition. Le total des pièces QZ17 est inchangé.",
+      "route": "acheron",
+      "orders": 6,
+      "boards": 1
+    },
+    {
+      "id": "legacy-fury-1",
+      "title": "La fonderie froide",
+      "track": "M-29",
+      "score": "legacy",
+      "status": "jouable sur plan tactique",
+      "placement": "Fiorina 161 · Les récupérateurs ont entendu un bruit dans le refroidissement. Retrouvez-les dans les galeries du four.",
+      "gap": "Le sort des archives figure au bilan. La préquelle et la fonderie latérale dédiée restent à produire.",
+      "route": "fury",
+      "orders": 5,
+      "boards": 1
+    },
+    {
+      "id": "legacy-fury-2",
+      "title": "L’infirmerie",
+      "track": "M-29",
+      "score": "legacy",
+      "status": "jouable sur plan tactique",
+      "placement": "Fiorina 161 · La salle des dossiers est encore fermée. Rassemblez les trois feuillets épars de l’inventaire. Une délégation réclame les archives médicales. Le dernier registre porte des noms de détenus.",
+      "gap": "Le sort des archives figure au bilan. La préquelle et la fonderie latérale dédiée restent à produire.",
+      "route": "fury",
+      "orders": 6,
+      "boards": 1
+    },
+    {
+      "id": "legacy-sevastopol-1",
+      "title": "Le champ de débris",
+      "track": "M-29",
+      "score": "legacy",
+      "status": "jouable sur plan tactique",
+      "placement": "Sevastopol · En orbite basse de KG-348, trois impulsions trahissent un module Seegson encore alimenté. Accrochez sa trajectoire.",
+      "gap": "Le synthétique est présent au bilan sans ajout à l’effectif du vaisseau.",
+      "route": "sevastopol",
+      "orders": 5,
+      "boards": 1
+    },
+    {
+      "id": "legacy-sevastopol-2",
+      "title": "Les synthétiques de Seegson",
+      "track": "M-29",
+      "score": "legacy",
+      "status": "jouable sur plan tactique",
+      "placement": "Sevastopol · Une voix récite une consigne d’accueil. Suivez les échos du serveur pour retrouver le synthétique éveillé. « Tous les visiteurs sont priés de rejoindre le hall. » Il ne reste plus de hall.",
+      "gap": "Le synthétique est présent au bilan sans ajout à l’effectif du vaisseau.",
+      "route": "sevastopol",
+      "orders": 5,
+      "boards": 1
+    }
+  ],
+  "scope": "Huit expéditions sur cartes originales en trois couloirs, en français et anglais. Les 34 étapes comprennent des déplacements, des décisions et des rencontres. Un parcours complet représente 167 ordres sans échec.",
+  "access": "Commandement → Expéditions après l’Acte V. Les cartes Héritage exigent une orbite visitée. La plongée suit Les bassins. Le Clémence demande la route de Pallas Rift. Kéos, Tyndare et le Bonne-Espérance sont accessibles depuis les routes de Sable Meridian, LV-223 et MIRE-9 après un, deux ou trois parcours annexes. Tyndare exige le sauvetage du Clémence. Le débriefing final de la Saison des Reines compte pour un parcours.",
+  "controls": "Choisir la ligne de la prochaine colonne au clavier, au clic ou au toucher. Les losanges sont les balises. Une collision et un écart de deux lignes coûtent chacun une réserve. La croix verte rend une réserve. Chaque ordre valide est sauvegardé. Un échec permet de recommencer le passage. Rejouer conserve la dernière réussite.",
+  "limitations": [
+    "Chaque piste accompagne dorénavant une scène à sa destination narrative. adaptation ne porte que sur l’affectation musicale. Les limites de réalisation figurent sur chaque scène.",
+    "Les cartes de commandement ne sont ni de nouveaux mondes sur la carte galactique ni des déploiements latéraux. Aucun gain de ressources ou achèvement de campagne latérale n’est attribué.",
+    "Les sprites spécifiques, les animations et la fidélité visuelle 1:1 restent à traiter. Les huit enregistrements proviennent de PASS12."
+  ],
+  "checks": [
+    "node --test scripts/verify-fronts-pass14.mjs",
+    "python3 scripts/qa-fronts-pass14.py --output /tmp/expeditions-playthrough"
+  ],
+  "sha256": {
+    "src/app.js": "e5904a419b8be6d4cc002e8c8fa1ff2be1cd8110a2472af36f86af142dfb2d36",
+    "src/save.js": "c5918e0a8957388d5c7c1c54ddfe6ebdf411015ce8fac1309f7565360370411e",
+    "src/fronts-pass13.js": "22119f656c8b621a32b9217da8cbdc2ee4d48cbf68fc36889f5bb0833de4268b",
+    "src/fronts-ui-pass13.js": "86d61988e9caaae887156835e9679a511cf369a4e20e5168f8fd6fd7ae410f8f",
+    "src/fronts-pass14.js": "c28f9259b3506d8c7df1f77f8b596ba75c95031a922df0314a33c02c36db327b",
+    "src/fronts-ui-pass14.js": "49b740a68eb97b77fbb77a4ff9e6ce742c79174d5d6ada67b8aa1a0c21814261",
+    "scripts/qa-fronts-pass14.py": "2e2c60e0052bb4798dfd15c5207cc479fe71feb79039622623b65e685a2681d1",
+    "scripts/verify-fronts-pass14.mjs": "e6efe254380a3e23aa9b42860cfe1260457fe2fca23cdcbcb79610bef149f859"
+  }
+}

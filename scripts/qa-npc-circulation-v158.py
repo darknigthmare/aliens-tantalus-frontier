@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import time
 from playwright.sync_api import sync_playwright
 
 parser = argparse.ArgumentParser()
@@ -95,6 +96,42 @@ def walk_to(page, x):
     finally:
         page.keyboard.up(key)
     page.wait_for_function('()=>Math.abs(__ATF_HUB__.player.vx)<1', timeout=30000)
+
+
+def take_lift(page, key, destination):
+    # A slow runner can consume the whole general timeout in a moving cabin.
+    # Check each native phase for forward progress with the existing deadline.
+    # A skipped phase is fine when a frame already shows the next one.
+    before = observed(page)
+    assert before['deck'] != destination and not before['liftTransit'].get('trip')
+    trip_id = before['liftTransit']['serial'] + 1
+    phases = ['boarding', 'closing', 'travel', 'opening']
+    trace = {'origin': before['deck'], 'destination': destination, 'id': trip_id, 'observations': []}
+    report.setdefault('liftJourneys', []).append(trace)
+    page.keyboard.press(key)
+    deadline = time.monotonic() + 480  # Same cap as the native walk observer.
+    milestone, elapsed = -1, 0
+    while True:
+        remaining = (deadline - time.monotonic()) * 1000
+        if remaining <= 0:
+            raise AssertionError('Lift never reached a grounded arrival')
+        sample = page.wait_for_function('''q=>{
+          const h=__ATF_HUB__,p=h.player,l=h.hubLiftTransitV163,t=l?.trip;
+          if(l?.serial!==q.id)return false;
+          if(!t)return h.state.deck===q.destination && p.grounded && !p.climbing
+            && Math.abs(p.y+p.h-624)<.001 && {phase:'arrived',deck:h.state.deck};
+          const phase=q.phases.indexOf(t.phase);
+          if(t.id!==q.id || t.fromDeck!==q.origin || t.toDeck!==q.destination
+            || phase<0 || phase<q.milestone || !Number.isFinite(t.elapsed)
+            || (phase===q.milestone && t.elapsed<q.elapsed+.15))return false;
+          return {phase:t.phase,deck:h.state.deck,elapsed:t.elapsed};
+        }''', arg={'id': trip_id, 'origin': before['deck'], 'destination': destination,
+                  'milestone': milestone, 'elapsed': elapsed, 'phases': phases},
+                  timeout=min(30000, remaining)).json_value()
+        trace['observations'].append(sample)
+        if sample['phase'] == 'arrived':
+            return
+        milestone, elapsed = phases.index(sample['phase']), sample['elapsed']
 
 
 def collect(page, name, destination=None, seconds=None):
@@ -218,11 +255,7 @@ with sync_playwright() as pw:
         capture(page, '03-tactical-post-after-native-dialogue.png')
         phase('real lift to Habitat and medical service advances the campaign to 14:00')
         walk_to(page, 2350)
-        page.keyboard.press('KeyS')
-        # The chart handoff starts the native opening phase; its cabin still
-        # owns inputs. Send the next real walk only after that journey finishes.
-        page.wait_for_function('''()=>{const h=__ATF_HUB__,p=h.player;return h.state.deck===1
-          &&!h.hubLiftTransitV163?.trip&&p.grounded&&!p.climbing&&Math.abs(p.y+p.h-624)<.001;}''')
+        take_lift(page, 'KeyS', 1)
         # Bounds come from the current authored compartment through a read-only module.
         medical_x = page.evaluate('''async()=>{const {HUB_DECKS}=await import('/src/hub-game.js');
           const b=HUB_DECKS[1].rooms.find(r=>r.id==='medical').propInteractionBounds;return b.x+b.w/2-22;}''')
@@ -235,11 +268,7 @@ with sync_playwright() as pw:
         check('native medical service changes the routine target while keeping ECHO-A at its real source position',
               offscreen['state']['actor']['roomId'] == 'combat-information' and offscreen['clock']['hour'] == 14)
         walk_to(page, 2350)
-        page.keyboard.press('KeyW')
-        # The chart handoff starts the native opening phase; its cabin still
-        # owns inputs. Send the next real walk only after that journey finishes.
-        page.wait_for_function('''()=>{const h=__ATF_HUB__,p=h.player;return h.state.deck===0
-          &&!h.hubLiftTransitV163?.trip&&p.grounded&&!p.climbing&&Math.abs(p.y+p.h-624)<.001;}''')
+        take_lift(page, 'KeyW', 0)
         walk_to(page, 2200)
         returning = collect(page, '04-return-through-sas', destination='briefing')
         check('return reaches the original native briefing post, after actual travel and a second crossing',

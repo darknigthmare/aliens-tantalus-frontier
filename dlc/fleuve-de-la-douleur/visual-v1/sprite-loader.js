@@ -21,7 +21,8 @@
 })(globalThis, function () {
   'use strict';
   const categories = {
-    person: new Set(['idle', 'crouch', 'stowed']),
+    person: new Set(['idle', 'crouch', 'stowed', 'walk1', 'walk2', 'walk3', 'walk4', 'sneak1', 'sneak2', 'sneak3', 'sneak4',
+      'run1', 'run2', 'run3', 'run4']),
     creature: new Set(['idle']),
     weapon: new Set(['inventory']),
     prop: new Set(['static']),
@@ -60,13 +61,108 @@
     grille: [-67, 67, -65, 0], hatch: [-52.5, 62.5, -170, 0], crate: [-48, 58, -73, 0],
     gantry: [-110, 123, -237, 0], valve: [-120, 98, -131, 0], turbine: [-112, 112, -173, -1],
     bed: [-81, 81, -40, 9], tank: [-55, 55, -182, 2],
-    beacon: [-18, 18, -142, 0], fuel: [-48, 58, -73, 0]
+    beacon: [-18, 18, -142, 0], fuel: [-48, 58, -73, 0],
+    antenna: [-40, 40, -230, 0], pipe: [-120, 98, -117, 0], cable: [-120, 98, -117, 0],
+    gauge: [-25, 25, -159, -109], mug: [-9, 17, -23, 0],
+    'vent-cover': [-66, 66, -175, -123], 'cable-tray': [-66, 66, -175, -123],
+    barrier: [-62, 60, -68, 0], 'bolt-panel': [-36, 36, -148, -99],
+    'pipe-elbow': [-60, 52, -145, -24], 'duct-junction': [-66, 66, -175, -123],
+    'kitchen-hood': [-66, 66, -175, -123], 'chain-hoist': [-25, 25, -225, -41],
+    window: [-105, 105, -175, -53], shower: [-52.5, 62.5, -170, 0],
+    tractor: [-180, 180, -143, 15],
+    shuttle: [-230, 230, -178, 11],
+    rock: [-86, 89, -73, 3],
+    'rock-fragment': [-25, 35, -32, 0],
+    'survey-stake': [-64, 64, -124, 4],
+    screen: [-90, 90, -160, -56],
+    map: [-90, 90, -160, -56],
+    'radio-mast': [-64, 64, -266, 0],
+    'hab-door': [-45, 45, -158, 0],
+    'door-plaque': [-36, 36, -148, -99],
+    drawing: [-33, 34, -117, -60],
+    toy: [-20, 20, -49, 7],
+    photo: [-36, 36, -148, -99],
+    tray: [-35, 38, -16, -5],
+    tools: [-29, 39, -40, 0],
+    pallet: [-48, 58, -73, 0],
+    transformer: [-55, 75, -182, 2],
+    coil: [-55, 55, -182, 2],
+    tower: [-55, 55, -182, 2],
+    cocoon: [-38, 38, -170, -6],
+    'trace-mark': [-36, 36, -148, -99],
+    blanket: [-50, 53, -25, 2],
+    ration: [-29, 39, -40, 0],
+    seat: [-64, 61, -69, 0],
+    planter: [-110, 115, -84.30515485383202, 19],
+    sign: [-85, 85, -170, -130],
+    panel: [-40, 50, -78, 0],
+    'rifle-case': [-53, 53, -139, -78],
+    'rifle-rack': [-58, 58, -134, -11],
+    'weapon-rack': [-65, 65, -139, 0]
   };
   const propLayouts = Object.freeze(Object.fromEntries(Object.entries(propEnvelopeRows)
     .map(([kind, [left, right, top, bottom]]) => [kind, Object.freeze({
       left, right, top, bottom, width: right - left, height: bottom - top,
       centerX: (left + right) / 2, mountHeight: -bottom
     })])));
+  // Presentation only, in model units. A few crowded wall fixtures need
+  // separate mounting points. Keys are exact room placement ids. The sole
+  // downward correction returns the briefing case to its declared floor
+  // mount. The native fallback draws it at the height of a wall panel.
+  const decorativeMounts = Object.freeze({
+    'pad-detail-3': Object.freeze([-120, 0]),
+    'concourse-set-3': Object.freeze([-24, 0]),
+    'concourse-detail-4': Object.freeze([48, 0]),
+    'ops-set-2': Object.freeze([56, 0]),
+    'ops-set-4': Object.freeze([-24, -128]),
+    'ops-detail-1': Object.freeze([0, -64]),
+    'briefing-set-1': Object.freeze([-68, 0]),
+    'briefing-detail-1': Object.freeze([150, 78]),
+    'briefing-detail-2': Object.freeze([0, -64]),
+    'briefing-detail-3': Object.freeze([-40, 0]),
+    'hab-detail-2': Object.freeze([-112, 0]),
+    'mess-detail-0': Object.freeze([104, 0]),
+    'recreation-set-0': Object.freeze([24, 0]),
+    'med-detail-2': Object.freeze([-48, 0]),
+    'med-v09-15': Object.freeze([0, -80]),
+    'isolation-detail-0': Object.freeze([144, 0]),
+    'science-set-3': Object.freeze([56, 0]),
+    'science-detail-0': Object.freeze([-92, 0]),
+    'science-detail-1': Object.freeze([-36, 0]),
+    'science-detail-2': Object.freeze([48, 0]),
+    'records-detail-2': Object.freeze([0, -64]),
+    'garage-detail-2': Object.freeze([48, 0]),
+    'garage-detail-3': Object.freeze([96, 0]),
+    'stores-detail-1': Object.freeze([40, 0]),
+    'power-set-3': Object.freeze([-72, 0]),
+    'power-set-4': Object.freeze([104, 0]),
+    'power-detail-4': Object.freeze([-32, -40]),
+    'pump-detail-2': Object.freeze([40, 0]),
+    'service-detail-2': Object.freeze([0, -96]),
+    'service-detail-3': Object.freeze([0, -96]),
+    'road-detail-2': Object.freeze([-120, 0]),
+    'processor6-detail-1': Object.freeze([-80, 0]),
+    'approach-detail-2': Object.freeze([136, 0]),
+    'coolant-set-2': Object.freeze([-56, 0]),
+    'vent_med-detail-0': Object.freeze([0, -48]),
+    'vent_med-detail-2': Object.freeze([0, -48]),
+    'vent_med-detail-4': Object.freeze([112, 0]),
+    'vent_survey-detail-0': Object.freeze([8, -96]),
+    'vent_survey-detail-1': Object.freeze([-104, -96]),
+    'refuge-detail-3': Object.freeze([80, 0]),
+    'hangar-detail-0': Object.freeze([-96, 0]),
+    'shuttle-set-2': Object.freeze([72, 0]),
+    'shuttle-detail-0': Object.freeze([-80, 0]),
+    'wash-detail-0': Object.freeze([-88, -128]),
+    'wash-detail-4': Object.freeze([-24, -104]),
+    'pantry-set-4': Object.freeze([-48, 0]),
+    'workshop-set-0': Object.freeze([-108, 0]),
+    'wash-detail-1': Object.freeze([-40, -32]),
+    'relay-detail-4': Object.freeze([72, 0]),
+    'clinic_store-detail-3': Object.freeze([32, 0]),
+    'biomed-set-5': Object.freeze([-144, 0]),
+    'drain-set-1': Object.freeze([-160, 0])
+  });
   const identifier = /^[a-z][a-z0-9_-]{0,95}$/;
   const fileName = /^assets\/[a-z0-9][a-z0-9_/-]*\.png$/;
   const finite = value => typeof value === 'number' && Number.isFinite(value);
@@ -78,7 +174,7 @@
     requireValue(record(manifest) && manifest.schema === 1, 'schema must be 1.');
     requireValue(manifest.id === 'river-of-pain-visual-v1', 'unexpected visual identity.');
     requireValue(Array.isArray(manifest.assets) && manifest.assets.length <= 512, 'assets must be a bounded array.');
-    const ids = new Set(), coverage = new Set();
+    const ids = new Set(), coverage = new Set(), walkers = new Set();
     for (const asset of manifest.assets) {
       requireValue(record(asset) && identifier.test(asset.id || ''), 'invalid asset id.');
       requireValue(!ids.has(asset.id), 'duplicate id: ' + asset.id);
@@ -95,6 +191,10 @@
         ? asset.facing === 1 || asset.facing === -1 : asset.facing === 0,
       'facing must be 1/-1 for actors, 0 for objects and inventory.');
       requireValue(finite(asset.height) && asset.height > 0 && asset.height <= 2048, 'invalid display height.');
+      if (Object.hasOwn(asset, 'groundClearance'))
+        requireValue(['run1', 'run3'].includes(asset.pose) && finite(asset.groundClearance)
+          && asset.groundClearance > 0 && asset.groundClearance <= asset.height * .25,
+        'ground clearance is reserved for the two airborne sprint poses.');
       const b = asset.bounds, a = asset.anchor;
       requireValue(record(b) && ['x', 'y', 'w', 'h'].every(key => Number.isInteger(b[key]))
         && b.x >= 0 && b.y >= 0 && b.w > 0 && b.h > 0, 'invalid alpha bounds.');
@@ -115,16 +215,26 @@
         'inventory items must target a native life item or equipment control.');
       requireValue(asset.category !== 'weapon' || ['pulse', 'flame'].includes(asset.weapon),
         'inventory weapon selector must be pulse or flame.');
+      const gait = asset.pose.slice(0, -1);
+      if (['sneak', 'walk', 'run'].includes(gait)) {
+        const actors = gait === 'walk' ? ['anne', 'newt', 'brackett', 'paris'] : ['anne', 'newt'];
+        requireValue(asset.targetIds.length === 1 && actors.includes(asset.targetIds[0])
+          && asset.weapon === 'none' && asset.facing === 1, 'walk frames must be right-facing individual unarmed poses.');
+        walkers.add([asset.targetIds[0], asset.state, gait].join('|'));
+      }
       if (Object.hasOwn(asset, 'accessory'))
         requireValue(asset.category === 'person' && asset.pose === 'idle' && asset.weapon === 'none'
           && typeof asset.accessory === 'string'
           && asset.targetIds.every(id => Object.hasOwn(residentAccessories, id)
             && residentAccessories[id] === asset.accessory),
         'accessory must match the native tool of each targeted idle, unarmed resident.');
-      requireValue(asset.state === 'normal' || asset.state === 'dead'
+      const lateOutfit = asset.state === 'late' && asset.category === 'person'
+        && asset.targetIds.length === 1 && asset.targetIds[0] === 'newt'
+        && asset.weapon === 'none' && asset.facing === 1 && asset.pose !== 'stowed';
+      requireValue(asset.state === 'normal' || lateOutfit || asset.state === 'dead'
         && asset.category === 'creature' && asset.pose === 'idle'
         && asset.targetIds.every(id => ['adult', 'facehugger'].includes(id)),
-      'only normal images or explicit native creature dead states are admitted.');
+      'only normal images, Newt’s late wardrobe or explicit native creature dead states are admitted.');
       requireValue(record(asset.fidelity) && typeof asset.fidelity.status === 'string'
         && asset.fidelity.status.length > 0 && asset.fidelity.status.length <= 120
         && typeof asset.fidelity.note === 'string' && asset.fidelity.note.length <= 2400,
@@ -134,6 +244,13 @@
         const key = [asset.category, id, asset.pose, asset.weapon, asset.state, asset.facing].join('|');
         requireValue(!coverage.has(key), 'ambiguous visual coverage: ' + key);
         coverage.add(key);
+      }
+    }
+    for (const key of walkers) {
+      const [id, state, gait] = key.split('|');
+      for (let n = 1; n <= 4; n++) {
+        requireValue(coverage.has(['person', id, gait + n, 'none', state, 1].join('|')),
+          'incomplete walk cycle: ' + key);
       }
     }
     return manifest;
@@ -217,12 +334,28 @@
     const jobs = Array.from({ length: Math.min(4, entries.length) }, async () => {
       while (nextEntry < entries.length) await load(entries[nextEntry++]);
     });
+    // Admit a cycle as a single unit. A pending or failed frame must not
+    // make the actor alternate between two render styles on every step.
+    const cycles = new Map();
+    for (const entry of entries) {
+      const { pose, targetIds } = entry.asset;
+      if (!['sneak', 'walk', 'run'].includes(pose.slice(0, -1))) continue;
+      const key = [targetIds[0], entry.asset.state, pose.slice(0, -1)].join('|');
+      if (!cycles.has(key)) cycles.set(key, []);
+      cycles.get(key)[Number(pose.slice(-1)) - 1] = entry;
+    }
     const registry = {
       manifest,
       entries,
-      propLayouts,
+      propLayouts, decorativeMounts,
       settled: Promise.all(jobs).then(() => entries),
       subscribe(listener) { listeners.add(listener); return () => listeners.delete(listener); },
+      walking(id, phase, state = 'normal', crouch = false, sprint = false) {
+        const frames = cycles.get([id, state, crouch ? 'sneak' : sprint ? 'run' : 'walk'].join('|'));
+        if (!frames || !Number.isFinite(phase) || phase < 0 || frames.some(e => e.status !== 'ready')) return null;
+        // The simulation integrates walk in radians as distance / 18.
+        return frames[Math.floor(phase * frames.length / (2 * Math.PI)) % frames.length];
+      },
       select(query) {
         const matches = entries.filter(entry => entry.status === 'ready'
           && entry.asset.category === query.category && entry.asset.targetIds.includes(query.targetId)
@@ -237,15 +370,28 @@
       moving(renderer, key, body) {
         let states = observations.get(renderer);
         if (!states) { states = new Map(); observations.set(renderer, states); }
-        const room = renderer.fidelitySim && renderer.fidelitySim.s && renderer.fidelitySim.s.room;
-        const sample = { x: body.x, z: body.z, walk: body.walk || 0, room };
+        const state = renderer.fidelitySim?.s;
+        const sample = { x: body.x, z: body.z, walk: body.walk || 0, stamina: body.stamina,
+          room: state?.room, chapter: state?.chapter, elapsed: state?.elapsed };
         const previous = states.get(key);
-        const changed = previous && previous.room === room
+        const local = previous && previous.room === sample.room && previous.chapter === sample.chapter;
+        const changed = local
           ? Math.abs(sample.x - previous.x) > 0.0001 || Math.abs(sample.z - previous.z) > 0.000001
             || Math.abs(sample.walk - previous.walk) > 0.0001
           : Math.abs(sample.walk) > 0.0001;
+        // core.js advances walk by speed * dt / 18 only on a successful
+        // step. Check both pace and stamina, so walking after a sprint,
+        // merely holding Shift at a wall, and spending stamina while
+        // walking do not masquerade as running. No input hooks or save data.
+        const baseSpeed = state?.character === 'newt' ? 200 : 250;
+        sample.sprinting = Boolean(local && !body.crouch && sample.elapsed > previous.elapsed
+          && sample.stamina < previous.stamina && (sample.x !== previous.x || sample.z !== previous.z)
+          && (sample.walk - previous.walk) * 18 > baseSpeed * 1.2 * (sample.elapsed - previous.elapsed));
         states.set(key, sample);
         return Boolean(changed);
+      },
+      sprinting(renderer, key) {
+        return observations.get(renderer)?.get(key)?.sprinting === true;
       },
       draw(context, entry, placement) {
         if (!entry || entry.status !== 'ready') return false;
@@ -254,7 +400,9 @@
         const mirrored = asset.facing && placement.facing && asset.facing !== placement.facing ? -1 : 1;
         context.save();
         try {
-          context.translate(placement.x, placement.y);
+          // Lift the entire airborne pose. The shadow and the simulation's
+          // contact point stay on the ground throughout the stride.
+          context.translate(placement.x, placement.y - (asset.groundClearance || 0) * placement.scale);
           context.scale(placement.scale * mirrored, placement.scale);
           // Draw the complete PNG. Bounds are alpha bounds for scale calibration,
           // never a spritesheet source rectangle.
@@ -271,5 +419,5 @@
     };
     return registry;
   }
-  return { validateManifest, createRegistry, propLayouts };
+  return { validateManifest, createRegistry, propLayouts, decorativeMounts };
 });

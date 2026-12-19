@@ -158,10 +158,10 @@ def main():
             response=page.goto(base+"/dlc/aliens-1986/",wait_until="load")
             check("La route DLC repond en HTTP",response.status==200)
             child=frame(page)
-            check("Le derive V116 charge avec 25 inspections et le schema historique",
+            check("Le derive V116 charge ses 25 inspections et l'identite publique de Hadley's Hope",
                   child.locator("[data-sector]").count()==25
                   and child.locator('meta[name="aliens-raster-version"]').get_attribute("content")=="116"
-                  and "V114" in child.locator(".stamp").inner_text())
+                  and "HADLEY’S HOPE" in child.locator(".stamp").inner_text().upper())
             check("Les profils natifs restent identiques au chargement",storage(page)==sentinels)
             screenshot(page,"01-dlc-menu.png","Route servie et menu historique du derive V116 dans l'iframe")
             child.locator("#start-operation").click()
@@ -233,7 +233,9 @@ def main():
                 receipt["parentTitleUnexecuted"]="Requested --skip-title; native shell launch is not claimed"
             else:
                 page.locator("#title-screen").wait_for(state="visible",timeout=60000)
+                page.locator("#intro-v188").wait_for(state="detached")
                 if page.locator("#title-start").is_visible():page.locator("#title-start").click()
+                page.locator("#title-dlc").click()
                 page.locator("#title-aliens1986").wait_for(state="visible",timeout=30000)
                 screenshot(page,"03-tantalus-title-dlc.png","Entree DLC dans le vrai menu titre Tantalus")
                 with page.expect_navigation(wait_until="load"):page.locator("#title-aliens1986").click()

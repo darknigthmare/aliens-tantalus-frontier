@@ -1,0 +1,372 @@
+{
+  "schema": "player-ensembles-pass20",
+  "date": "2026-12-14",
+  "base": "6c18a54a4be4e7b45da5ffc3885c7b2ee399666d",
+  "approved1to1": 0,
+  "scope": "Comparaison synchronisée de variantes existantes. Aucun nouveau PNG du jeu, aucune modification des identifiants historiques ni des décisions de refus.",
+  "prior": [
+    "docs/development/COSTUMES_V186.json",
+    "docs/development/COSTUMES_V187.json",
+    "docs/development/PLAYER_ENSEMBLES_PASS13_20261213.json",
+    "docs/development/PLAYER_ENSEMBLES_PASS19_20261214.json"
+  ],
+  "history": {
+    "total": 31,
+    "complete": 27,
+    "modular": 26,
+    "dedicatedAtlas": 1,
+    "incomplete": 4,
+    "historicalAdditions": 0,
+    "newVisualFiles": 0,
+    "catalogue": "src/franchise-costumes-v119.js · canEquipCostumeV119 exige un atlas dédié déclaré ou une tenue modulaire dont costumeId et outfitId correspondent.",
+    "sourceGate": "V190, Sources_et_gates G1 · identifier le vêtement de la bonne œuvre, du bon personnage et de la scène, avec comparatif visuel et vérification des droits. Les deux classeurs V190 et V194 ne contiennent aucun média incorporé.",
+    "nextGates": "G2 à G7 · pièces séparées, pivots, deux directions, actions du moteur, persistance et revue artistique avec validation des droits. La comparaison ci-dessous ne porte que sur des variantes du Tantalus.",
+    "workbooks": [
+      {
+        "path": "archives/chatgpt-2026-12/atelier-octobre/ALIENS_TANTALUS_FIDELITE_COSTUMES_RIG_V190.xlsx",
+        "sha256": "764c086f11c684a51f19be6b7203f86d283a3da4c296a378c167c14e4db57ac3"
+      },
+      {
+        "path": "archives/chatgpt-2026-12/atelier-octobre/ALIENS_TANTALUS_SUIVI_FIDELITE_1TO1_V194_20261031.xlsx",
+        "sha256": "c795fd42fd9420bc89396c7d4eeec4eb1b29d7857980ed2e19a16dfe7406c895"
+      }
+    ],
+    "open": [
+      {
+        "id": "franchise-david8",
+        "rowV190": 15,
+        "name": "Uniforme de David 8",
+        "work": "Prometheus (2012)",
+        "presets": [
+          "tantalus-liaison-pass11",
+          "tantalus-liaison-field-pass13",
+          "tantalus-boiler-pass14",
+          "tantalus-boiler-field-pass14",
+          "tantalus-boiler-head-pass15",
+          "tantalus-boiler-field-head-pass15",
+          "tantalus-steward-pass13"
+        ],
+        "available": "Deux portraits SVG du DLC Prometheus V12. Janty Yates décrit plusieurs coupes de bord. La tenue de sortie et la photographie de Covenant correspondent à d’autres scènes. Le fichier david-memory est le pupitre de diagnostic du David-8R du Tantalus.",
+        "missing": "Une seule tenue de bord de 2012 sur laquelle le col, les poignets, la taille et les chaussures sont identifiables de face, de profil et de dos.",
+        "reviewed": [
+          {
+            "path": "assets/user/pack-v100/wy-covenant-david.jpg",
+            "sha256": "55a60267bb7217dd28b8589ba66986615f6bda0b6ef1fec2c52937f41f813f36"
+          },
+          {
+            "path": "assets/openai/sprites/npcs/david-8r-locomotion-sheet.png",
+            "sha256": "76244e868899996312fee03ae9b678d115ac1499a185f3e16b30b65c327b4c94"
+          },
+          {
+            "path": "docs/development/ASPHODELE_ART_PROVENANCE_20261116.json",
+            "sha256": "d2a803f09f631a3824bfed3665dfa79329b444dbbf13099bdc44e2aa0d21690d"
+          }
+        ]
+      },
+      {
+        "id": "franchise-walter",
+        "rowV190": 17,
+        "name": "Uniforme de Walter",
+        "work": "Alien: Covenant (2017)",
+        "presets": [
+          "tantalus-watch-pass11",
+          "tantalus-watch-field-pass13",
+          "tantalus-survey-pass14",
+          "tantalus-survey-field-pass14",
+          "tantalus-survey-head-pass15",
+          "tantalus-survey-field-head-pass15"
+        ],
+        "available": "Le haut matelassé de la figure exposée est adapté en torse et manches V187. Les silhouettes de marche du projet et la tenue de terrain V011 permettent des études du Tantalus. Les images V025 montrent le personnage blessé.",
+        "missing": "Pantalon et bottines de profil dans la même tenue de bord intacte, avec la capuche visible de dos.",
+        "reviewed": [
+          {
+            "path": "assets/openai/sprites/player/costume-parts-v187/walter-board-upper/upper.png",
+            "sha256": "480b8b4facf48b20a07e38c3c6bc727cbd8cb29ae596fcf10c569ddcec919aaf"
+          },
+          {
+            "path": "assets/openai/sprites/alien-covenant-v011/walter.png",
+            "sha256": "02fb4529e6616100201bc86df1f200e19b34e2df4481bc879c12a2a927026958"
+          },
+          {
+            "path": "assets/openai/sprites/alien-covenant-v011/walter-field.png",
+            "sha256": "5612335b92ae4c4db10b1ebacba9732aafcaa1deb949cba0bd14400774307375"
+          },
+          {
+            "path": "assets/openai/sprites/alien-covenant-v014/walter-walk-01.png",
+            "sha256": "041afc1c15181d0594fd4388048dc06cc6b1dadab06d2861a1d7d14f7e5a6b9c"
+          },
+          {
+            "path": "assets/openai/sprites/alien-covenant-v025/walter-injured-left-walk-01.png",
+            "sha256": "2f19ef90eedc11ecbdf6166d6f3eb6dcf1475491ef3211a4777a360613aaecbd"
+          }
+        ]
+      },
+      {
+        "id": "franchise-fireteam-specialist",
+        "rowV190": 28,
+        "name": "Tenue de spécialiste colonial",
+        "work": "Aliens: Fireteam Elite (2021)",
+        "presets": [
+          "tantalus-specialist-pass11",
+          "tantalus-specialist-field-pass13",
+          "tantalus-rescue-pass14",
+          "tantalus-rescue-field-pass14",
+          "tantalus-rescue-head-pass15",
+          "tantalus-rescue-field-head-pass15"
+        ],
+        "available": "Les notes de mise à jour séparent Specialist et Specialist Elite. Le plastron APE Mk.3 et la sculpture Lancer disposent de leurs propres pièces.",
+        "missing": "Vue de la classe et du kit Specialist sélectionnés, avec les couleurs, les épaules, les gants, le pantalon et les bottes du même modèle.",
+        "reviewed": [
+          {
+            "path": "assets/openai/sprites/player/costume-parts-v186/fireteam-ape-mk3/upper.png",
+            "sha256": "04e8ac88bcdaf157b2fcff599796826a0aee0adc3e903cc584e20219aea5de43"
+          },
+          {
+            "path": "assets/openai/sprites/player/costume-parts-v187/lancer-production-sculpt/upper.png",
+            "sha256": "dc0eef6993ae78fde40851cfa61caa515eac19f131a66cc61aed2cb019c32775"
+          },
+          {
+            "path": "assets/openai/sprites/player/costume-parts-v187/lancer-production-sculpt/legs.png",
+            "sha256": "57f8f7be9d5d8e0f50b26ecd7f0efdb490684ced9ade6ad7f5ca1847eb75c3b8"
+          }
+        ]
+      },
+      {
+        "id": "franchise-dark-descent-technician",
+        "rowV190": 32,
+        "name": "Tenue de technicien de Lethe",
+        "work": "Aliens: Dark Descent (2023)",
+        "presets": [
+          "tantalus-technician-pass11",
+          "tantalus-technician-field-pass13",
+          "tantalus-relay-pass14",
+          "tantalus-relay-field-pass14",
+          "tantalus-relay-head-pass15",
+          "tantalus-relay-field-head-pass15"
+        ],
+        "available": "Le nom de classe Tecker est établi. Le marine générique V186 vient d’un concept préparatoire. Le technicien d’Asphodèle appartient à une autre campagne.",
+        "missing": "Face, profil et dos du même Tecker avec protections, sac technique et bottes reconnaissables.",
+        "reviewed": [
+          {
+            "path": "assets/openai/sprites/player/costume-parts-v186/dark-descent-marine/upper.png",
+            "sha256": "f84e70ffcd88c2cd0da19f7811939ee9693017402033cb064701c69b222f183b"
+          },
+          {
+            "path": "assets/openai/sprites/player/costume-parts-v186/dark-descent-marine/legs.png",
+            "sha256": "f607a831af8ccd54821c7d1f749882925f65db727b4c50e18b8a3e390d109f3c"
+          },
+          {
+            "path": "assets/asphodele/v188/asph-npc-technician.png",
+            "sha256": "bb2f1e1712d5162a871c63ae9c755130f3a9c08e337a6eb6c0ef22ab3046d861"
+          }
+        ]
+      }
+    ]
+  },
+  "refusals": [
+    {
+      "id": "VILAIN:golic_straitjacket_restrained_v13",
+      "evidence": "archives/project-recovery-20261116/fiorina/ALIEN3_FIORINA_V114_ATLAS_CONTINUITE_SUR_V113.zip → qa-v114/captures/05_golic_confinement.png et qa-v114/browser.json",
+      "comparison": "Le fichier 05_golic_confinement.png de Fiorina V114 illustre un lieu classé « inspection-only » avec deux silhouettes superposées. On ne peut pas en déduire la coupe de la camisole attachée.",
+      "statusChanged": false
+    },
+    {
+      "id": "VILAIN:vickers_cryo",
+      "evidence": "archives/dlc-source-recovery-20261126/prometheus/IMAGE_CANDIDATES.json → assets/portraits/vickers.svg et assets/crew/vickers.svg",
+      "comparison": "Les deux portraits de Vickers du DLC Prometheus V12, dessins SVG de 190 × 222 unités, ne montrent ni la tenue complète de cryosommeil ni sa pose.",
+      "statusChanged": false
+    },
+    {
+      "id": "VILAIN:rook_damaged",
+      "evidence": "archives/dlc-source-recovery-20261126/romulus/IMAGE_CANDIDATES.json → ALIEN_ROMULUS_CONVERGENCES_v0.20/captures/v19_actor_Rook.png • archives/dlc-source-recovery-20261126/romulus/documents/ALIEN_ROMULUS_CONVERGENCES_v0.20/docs/REGISTRE_CONCORDANCE_V19.json, lignes 2755–2761",
+      "comparison": "La recherche étendue aux archives découpées corrige le constat antérieur. La capture v19_actor_Rook.png du DLC Romulus v0.20 montre le torse couché avec deux bras et les câbles visibles. Sa légende indique une pose préparée dans l’atelier de rendu. Le registre V19 précise que le visage et les prothèses exacts ne sont pas reproduits. Cette pièce documente l’interprétation interne du synthétique, sans valider le modèle du film ni le candidat refusé.",
+      "statusChanged": false
+    },
+    {
+      "id": "VILAIN:dark_descent_guardian_model",
+      "evidence": "assets/openai/sprites/static-game-v106/game-dd-guardian.png • src/xeno-trials-painted-humanoid-v247.js",
+      "comparison": "Le contrôle de provenance rattache encore la silhouette V106 et ses variantes V247 au concept de Raymond Sébastien. Ces pièces ne justifient aucune attribution au modèle de Tamás Kerti.",
+      "statusChanged": false
+    },
+    {
+      "id": "CV-PROFILE:daniels",
+      "evidence": "assets/story/covenant-pass13/daniels-work-run.png • assets/story/covenant-pass13/daniels-run.png",
+      "comparison": "Les empreintes des deux cycles fournis concordent avec le reçu PASS13. Les huit poses de chaque planche restent distinctes de la tentative de travail interrompue en PASS8.",
+      "statusChanged": false
+    },
+    {
+      "id": "CV-PROFILE:lope",
+      "evidence": "assets/story/covenant-pass13/lope-walk.png • modules/covenant/dlc/covenant/sprite-art-v011.js",
+      "comparison": "La planche de huit poses du dossier de bord correspond à l’empreinte PASS13. Les candidats V025 interrompus restent séparés du cycle archivé.",
+      "statusChanged": false
+    }
+  ],
+  "archives": {
+    "romulus": {
+      "index": {
+        "path": "archives/dlc-source-recovery-20261126/romulus/IMAGE_CANDIDATES.json",
+        "sha256": "eb2394af524d1211957ff39472112848c389f437d10a470bf597f2c980c3c9c5"
+      },
+      "parts": [
+        {
+          "path": "archives/dlc-source-recovery-20261126/romulus/parts/ALIEN_ROMULUS_CONVERGENCES_v0.20.zip.part-000",
+          "sha256": "2b6293abcbbddba97c0ac5c885ccf42604e61fdd25e67c32dcb5e19859f50685"
+        },
+        {
+          "path": "archives/dlc-source-recovery-20261126/romulus/parts/ALIEN_ROMULUS_CONVERGENCES_v0.20.zip.part-001",
+          "sha256": "e523bae96cc211de9ce20cd800c632d8dd335c22137ebee1230d59c98edd3639"
+        },
+        {
+          "path": "archives/dlc-source-recovery-20261126/romulus/parts/ALIEN_ROMULUS_CONVERGENCES_v0.20.zip.part-002",
+          "sha256": "bc0c4a85087db25d86d837e0d437326a40083a5a45e929898a612c7ba506836b"
+        },
+        {
+          "path": "archives/dlc-source-recovery-20261126/romulus/parts/ALIEN_ROMULUS_CONVERGENCES_v0.20.zip.part-003",
+          "sha256": "bf4932363772ce077d7b4e41d45d9cf99e95be9695bb98c7177b0952e85e7f7b"
+        },
+        {
+          "path": "archives/dlc-source-recovery-20261126/romulus/parts/ALIEN_ROMULUS_CONVERGENCES_v0.20.zip.part-004",
+          "sha256": "6e04525c92f8b66b200cc9eaa9d2835c3f26b383b9f9421044eb0ecd07b18519"
+        }
+      ]
+    },
+    "prometheus": {
+      "index": {
+        "path": "archives/dlc-source-recovery-20261126/prometheus/IMAGE_CANDIDATES.json",
+        "sha256": "fce2d1dbeecd8fef53c489210cd88869a37c15b38a44e6d60a4ab4875977929d"
+      },
+      "parts": [
+        {
+          "path": "archives/dlc-source-recovery-20261126/prometheus/parts/ALIENS_TANTALUS_DLC_PROMETHEUS_V12.zip.part-000",
+          "sha256": "bc7e9b94ae4bb2473153b686f16cc3525d1088f60c1b847fa7d7233f6ce5058f"
+        },
+        {
+          "path": "archives/dlc-source-recovery-20261126/prometheus/parts/ALIENS_TANTALUS_DLC_PROMETHEUS_V12.zip.part-001",
+          "sha256": "96b9844af6a686ff87fcf4b2e079acc72fad5df4db586f9e1e9ef79e62eb7837"
+        }
+      ]
+    },
+    "fiorina": {
+      "parts": [
+        {
+          "path": "archives/project-recovery-20261116/fiorina/ALIEN3_FIORINA_V114_ATLAS_CONTINUITE_SUR_V113.zip",
+          "sha256": "9e466319875f269c6a94993e803f386de209bdae5576117469dbdbd89afb6695"
+        }
+      ]
+    }
+  },
+  "archiveMembers": [
+    {
+      "group": "romulus",
+      "path": "ALIEN_ROMULUS_CONVERGENCES_v0.20/captures/v19_actor_Rook.png",
+      "bytes": 27513,
+      "sha256": "c0b4cf845e7b1fd321d799720c0fb5b24b5449a9fe07d7415b7333c2e34c1828"
+    },
+    {
+      "group": "prometheus",
+      "path": "PROMETHEUS_DLC_V12/assets/portraits/vickers.svg",
+      "bytes": 1795,
+      "sha256": "fd1b74381a17e7cfd6f1f3ca8d06a8485f1651b9c030e940b4d4e6d4cf18d1e1"
+    },
+    {
+      "group": "prometheus",
+      "path": "PROMETHEUS_DLC_V12/assets/portraits/david.svg",
+      "bytes": 1774,
+      "sha256": "34b37bbe8a1c6aab7be6bfff4c6fe823036e5adc614e054afaaf433129555ee4"
+    },
+    {
+      "group": "prometheus",
+      "path": "PROMETHEUS_DLC_V12/assets/crew/vickers.svg",
+      "bytes": 1812,
+      "sha256": "607c597c1c9dea7a8f15710b1af4bccab53140d67ba5f7b1f21578c819af49b2"
+    },
+    {
+      "group": "prometheus",
+      "path": "PROMETHEUS_DLC_V12/assets/crew/david.svg",
+      "bytes": 1791,
+      "sha256": "b9ea0d6405bf3036d779ce36eb28f9daa19d972a729740f9ac8c44ca291db034"
+    },
+    {
+      "group": "fiorina",
+      "archive": "archives/project-recovery-20261116/fiorina/ALIEN3_FIORINA_V114_ATLAS_CONTINUITE_SUR_V113.zip",
+      "path": "qa-v114/captures/05_golic_confinement.png",
+      "bytes": 384071,
+      "sha256": "1cb63f456f597c15f4102ad6d613498ec4679eb08030bebe445fdd34d332d994"
+    }
+  ],
+  "archiveCheck": "Lecture des membres originaux dans les ZIP de Fiorina V114, Prometheus V12 et Romulus v0.20. Les deux derniers ont été ouverts après concaténation en mémoire des fragments numérotés. Les images de Rook et de la salle de confinement ont été inspectées. Les portraits SVG ont été identifiés par leur intitulé et leur structure.",
+  "rook": {
+    "path": "archives/dlc-source-recovery-20261126/romulus/documents/ALIEN_ROMULUS_CONVERGENCES_v0.20/docs/REGISTRE_CONCORDANCE_V19.json",
+    "sha256": "6372bbf7f264d4f5ae74c0cc4baca5963cfaffe0e980624b3b554624709ed053",
+    "lines": [
+      2755,
+      2761
+    ],
+    "source": "Atelier de rendu V19 · capture de pose préparée du synthétique. Le registre précise que le visage et les prothèses exactes restent à reproduire. Aucun sprite supplémentaire livré."
+  },
+  "comparison": {
+    "presets": 25,
+    "families": 4,
+    "gestures": 14,
+    "owners": [
+      "player",
+      "coop"
+    ],
+    "orderedPairs": 157,
+    "access": "Équipage → Archives de tenues → Ensemble du Tantalus → Comparer les tenues. Choisir deux versions du même dossier. Geste, orientation et instant sont communs. Retenir A ou B modifie l’aperçu de la fiche. Le choix final revient à l’Armurerie.",
+    "limits": "Deux poses fixes synchronisées. L’animation continue reste disponible sur la fiche selon les options de mouvement. Les pièces sont comparées par identifiant."
+  },
+  "checks": {
+    "node": "node --test scripts/verify-player-ensembles-pass20.mjs",
+    "browser": "python scripts/qa-player-ensembles-pass20.py --base http://127.0.0.1:4173 --output /tmp/pass20-compare",
+    "chromium": "154.0.8037.57",
+    "reportSha256": "a1af1fa040b5db9aa61897500e67a04c1ae3721e2f54cca2013fc67c2c6aa999",
+    "captured": {
+      "desktop-watch.png": "35e14284201a92a0dfdda0946389a46e41abdf2170016fe1e01c46b6bf3a703a",
+      "desktop-liaison.png": "10f4efb1a0af3c8c2bf0916a11b8a87834df2716cb1175c85428ed045712b097",
+      "desktop-specialist.png": "3b0bb94456556595416e2c1aa942361e7f3e612a016fdd5cd776c6035051f56c",
+      "desktop-technician.png": "6d4625a92d4846603889e2b02c937a91b17eb81f396d569b3829a7e44965d3db",
+      "mobile-watch.png": "fc730caa9bf8357ca38d2585c92d26bfb898c80c0b0f78a9cec7c9bc74335893",
+      "mobile-liaison.png": "e4df95da8a80500a22a2a0b5c75eef92fad030f687d1568b7bae25dba84e7e56",
+      "mobile-specialist.png": "f560150b7557f5499e0eb3b64196e90b91158770e1a37b13aa7ef57d98821e5e",
+      "mobile-technician.png": "158da4fa679c99a4f1f22c2ec37b619fce051e8c69eceb52011ab64a5267a96c"
+    },
+    "selections": {
+      "desktop/watch": [
+        "player",
+        "tantalus-survey-field-head-pass15"
+      ],
+      "desktop/liaison": [
+        "coop",
+        "tantalus-steward-pass13"
+      ],
+      "desktop/specialist": [
+        "player",
+        "tantalus-rescue-field-head-pass15"
+      ],
+      "desktop/technician": [
+        "coop",
+        "tantalus-relay-field-head-pass15"
+      ],
+      "mobile/watch": [
+        "player",
+        "tantalus-survey-head-pass15"
+      ],
+      "mobile/liaison": [
+        "coop",
+        "tantalus-boiler-head-pass15"
+      ],
+      "mobile/specialist": [
+        "player",
+        "tantalus-rescue-head-pass15"
+      ],
+      "mobile/technician": [
+        "coop",
+        "tantalus-relay-head-pass15"
+      ]
+    },
+    "states": 50,
+    "errors": [],
+    "coverage": "Chromium local, service worker désactivé. Les 25 variantes ont été sélectionnées dans quatre dossiers à gauche en marche accroupie sur ordinateur puis à droite en montée sur écran tactile simulé. Huit passages à l’Armurerie, deux rechargements. Aucun contrôle de fidélité au film ni essai de mission dans cette comparaison."
+  }
+}

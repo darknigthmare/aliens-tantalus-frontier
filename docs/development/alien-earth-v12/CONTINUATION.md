@@ -1,5 +1,239 @@
 # Reprise technique et validation — Alien: Earth V12
 
+## Continuation PASS22 — 14 décembre 2026
+
+Le [reçu des marches après dialogue](PASS22_20261214.json) relie chaque trajet à son objectif, sa planche, ses huit poses et sa capture. Les fichiers servis restent au nombre de 234, dont 35 modules JavaScript et les 197 PNG d’origine. L’admission source compte 403 fichiers dans le module.
+
+Dans `alien-earth-guides-pass21.js`, `EARTH_SPEAKER_WALKS_V22` reprend la distribution des dialogues de PASS18. Seule une réponse acceptée lance l’aller-retour. Le champ facultatif `speakerWalkV22` contient la tâche, le sens initial et le temps écoulé. Le chargement V11 recalcule le personnage et sa position depuis la salle et rejette un trajet hors contexte. Les sauvegardes antérieures fonctionnent sans migration.
+
+La planche se charge dès l’ouverture du dialogue. Pendant le trajet, `drawEarthCampaignV21` sélectionne le profil de marche selon la direction et la pose selon la distance parcourue. Le repos reste fixe si le mouvement est réduit ou la planche indisponible. Le personnage n’ajoute ni obstacle ni récompense. Le choix et la progression de la tâche restent acquis après la fin du trajet ou le départ de la salle.
+
+### Vérification reproductible
+
+Depuis la racine du dépôt, lancer la suite Node puis le serveur local.
+
+```sh
+node --test --test-concurrency=1 modules/alien-earth/v12/tests/*.test.mjs
+python -B -m http.server 8762 --bind 127.0.0.1 --directory modules/alien-earth/v12
+```
+
+Dans un autre terminal, avec Playwright et Chromium disponibles, lancer les contrôles ciblés.
+
+```sh
+python -B scripts/qa-earth-walks-pass22-20261214.py http://127.0.0.1:8762 /tmp/earth-walks
+```
+
+Les **1 388 tests Node**, dont 14 nouveaux, ont réussi. Chromium a observé 32 poses distinctes en campagne. Le mode QA place le joueur à proximité de chaque interlocuteur et prépare les chapitres antérieurs. Chaque dialogue est ensuite ouvert par la commande de jeu. La première réponse a été testée en français dans les quatre salles. En R21, la seconde réponse a été choisie en anglais sur écran tactile, avec pause puis reprise après rechargement. En R04, deux essais distincts ont vérifié le mouvement réduit et l’indisponibilité volontaire de la planche. Les captures et le journal `walks-all.json` restent dans le dossier de sortie. Ces essais locaux ne couvrent pas un parcours continu des 70 salles.
+
+## Continuation PASS21 — 14 décembre 2026
+
+Le paquet de 234 fichiers contient 35 scripts, une feuille de style, une page HTML et 197 PNG de 385 519 493 octets. Les planches proviennent de PASS20.
+
+La campagne anime les 26 tenues des 25 rôles. **25 tenues sont portées sur place. La dernière est celle de Yutani, visible uniquement par transmission en R31.** Le bouton **Ouvrir la liaison à distance** fait apparaître sa projection bleutée. Elle ne rejoint jamais les survivants. Sur les 22 tenues avec marche, 21 sont physiques et une est projetée. Les quatre autres tenues ont des gestes de dialogue.
+
+L’extension facultative `guidesV21` de la sauvegarde V11 retient par salle une phase et une abscisse. La phase indique l’approche, le rendez-vous, la marche, l’arrivée ou le repérage terminé. La reprise vérifie les bornes de la trajectoire, le sol libre, la visite et l’archive correspondante. L’absence de ce champ conserve le fonctionnement des parties précédentes. La reprise restaure le trajet en cours sans attribuer l’objectif. Les portes et les interactions natives conservent la priorité. En mode de mouvement réduit ou si la planche ne charge pas, le moteur utilise la silhouette fixe du même rôle.
+
+Dans deux terminaux, servir la source et lancer les contrôles.
+
+```sh
+python -m http.server 8721 --bind 127.0.0.1 --directory modules/alien-earth/v12
+python -B scripts/qa-earth-guides-pass21-20261214.py http://127.0.0.1:8721 /tmp/earth-guides all
+node --test --test-concurrency=1 modules/alien-earth/v12/tests/*.test.mjs
+```
+
+Le pilote initialise chaque salle près de sa borne avec les chapitres antérieurs accomplis. Il lit ensuite les archives, utilise les commandes réelles et vérifie les deux profils en mouvement. R11 et R31 utilisent une sauvegarde locale initialisée à la borne puis enregistrée par le jeu lui-même. Le [relevé PASS21](PASS21_20261214.json) détaille les rechargements et les limites. Le pilote de PASS20 relâche la touche de déplacement pendant la capture PNG pour éviter de dépasser le récepteur en R37 et reprend la marche si nécessaire.
+
+## Continuation PASS20 — 14 décembre 2026
+
+Le paquet de 233 fichiers contient 34 scripts, une feuille de style, une page HTML et 197 PNG de 385 519 493 octets. Les 25 ajouts représentent 48 029 566 octets.
+
+Les 26 tenues des 25 rôles ont désormais un cycle de marche en salle. Les 20 portraits animés représentent des tenues déjà comptées dans ce total. Les relais sont des exercices indépendants. Ils ne modifient ni la progression ni les points de vue de la campagne. Ils ne prouvent aucune présence dans la série.
+
+Le moteur des relais charge la salle et son chapitre, puis déplace le personnage sur une ligne libre avec les collisions du jeu. Le poste de collecte reprend l’abscisse de l’archive. Sa profondeur est celle du couloir d’exercice. Le jeu retient les codes des tenues livrées et un seul parcours dans `sessionStorage` sous `earth.field-relays.20`. La reprise vérifie l’abscisse, le sens de marche et le chargement du relevé.
+
+Pour reproduire les contrôles, lancer le serveur et le pilote dans deux terminaux.
+
+```sh
+python -m http.server 8775 --bind 127.0.0.1 --directory modules/alien-earth/v12
+python -B scripts/qa-earth-relays-pass20-20261214.py http://127.0.0.1:8775 /tmp/earth-relays field
+python -B scripts/qa-earth-relays-pass20-20261214.py http://127.0.0.1:8775 /tmp/earth-relays other
+node --test --test-concurrency=1 modules/alien-earth/v12/tests/*.test.mjs
+```
+
+Le pilote utilise les touches et les commandes tactiles du module. Le mode d’inspection observe les positions et les images. Pour l’escorte en campagne seulement, il place le joueur au point de secours AE-11. Le [relevé PASS20](PASS20_20261214.json) documente la portée des essais.
+
+## Continuation PASS19 — 14 décembre 2026
+
+Les vingt planches ajoutent 34 894 091 octets. Le module réunit 32 scripts, 172 PNG (337 489 927 octets), une feuille de style et une page HTML. Les 206 fichiers publics sont recensés dans les admissions Earth.
+
+Chaque entrée de `EARTH_FIELD_RECORDS_V12` associe une borne à une tenue. Lorsque la borne devient l’interaction la plus proche, le portrait pointe vers son emplacement. La position de la carte à l’écran fixe le profil. Le temps de simulation règle les deux phases et le geste se fige pendant la pause. Le portrait initial reste disponible si le PNG manque ou si les mouvements réduits sont activés.
+
+L’exercice charge les mêmes planches. Les réponses et l’ordre des quarante cartes sont conservés dans la session de l’onglet sous `earth.signal-drill.19`. Le score est recalculé à la reprise. Le mode à mouvements réduits présente directement la pose bras levé. Une flèche prend le relais en cas de panne d’image. Le format des profils de campagne reste inchangé.
+
+Lancer le serveur puis le pilote dans deux terminaux. Le pilote utilise des départs déclarés pour les vingt salles et ouvre une page tactile normale pour l’exercice en anglais. Pour la recette hôte, indiquer `--expected-raster-count 172`.
+
+```sh
+python -m http.server 8775 --bind 127.0.0.1 --directory modules/alien-earth/v12
+python -B scripts/qa-earth-signals-pass19-20261214.py http://127.0.0.1:8775 /tmp/earth-signals
+node --test --test-concurrency=1 modules/alien-earth/v12/tests/*.test.mjs
+```
+
+Le [relevé PASS19](PASS19_20261214.json) répertorie les sorties. Les instructions des passes précédentes documentent leur état historique.
+
+## Continuation PASS18 — 14 décembre 2026
+
+Le paquet public contient 185 fichiers, dont 31 modules JavaScript et 152 PNG. Les dix planches ajoutent 17 284 614 octets. Les images occupent au total 302 595 836 octets. La révision de sauvegarde reste la même.
+
+`alien-earth-gestures-pass18.js` recense les quatre conversations avec un interlocuteur physique. La tâche doit correspondre au chapitre, au rôle, à la salle et à l’interaction la plus proche. Le rendu suit le côté d’approche du joueur. Le temps de simulation règle le geste dans la salle. Le portrait du dialogue suit une horloge visuelle pendant que le terrain est en pause. Le réglage de réduction des mouvements conserve les poses fixes. Si une planche échoue, le portrait fixe reste disponible et le choix de réponse reste actif.
+
+Pour Wendy, le moteur impose déjà la marche basse en R51. La position et le temps de simulation permettent d’écarter les changements de salle et les sauts de position. Le pas tient compte de la profondeur et progresse sur quatre poses par tranche de 72 unités de jeu. Les suivis de pose restent dans le moteur de rendu. La commande tactile **C** active la même action que le clavier.
+
+Le [relevé PASS18](PASS18_20261214.json) documente les essais sur le module source. Depuis la racine du dépôt, lancer le serveur dans un terminal séparé. Les deux pilotes acceptent aussi une URL pointant vers le module distribué. Pour la recette hôte, utiliser `--expected-raster-count 152`.
+
+```sh
+python -m http.server 8773 --bind 127.0.0.1 --directory modules/alien-earth/v12
+python -B scripts/qa-earth-gestures-pass18-20261214.py http://127.0.0.1:8773 /tmp/earth-gestures
+python -B scripts/qa-earth-strides-pass17-20261214.py http://127.0.0.1:8773 /tmp/earth-strides
+node --test --test-concurrency=1 modules/alien-earth/v12/tests/*.test.mjs
+```
+
+## Continuation PASS17 — 14 décembre 2026
+
+Le dossier source contient 338 fichiers. Le paquet public en admet 174, dont 30 modules JavaScript, 142 PNG, le HTML et la feuille de style. Les quatre planches de Wendy ajoutent 7 915 092 octets aux images, pour un total de 285 311 222 octets.
+
+Le fichier `alien-earth-strides-pass17.js` suit la distance du joueur entre deux instants de simulation. Les deux profils ont des repères distincts pour le bassin et les pieds. Les phases aériennes de la course gardent l’ombre au sol. Le passage marche/course conserve la phase. Un changement de salle, un saut de position ou un arrêt réinitialise le suivi. Une pause fige la pose. Ces valeurs restent dans le moteur de rendu, hors sauvegarde.
+
+Le lecteur des dossiers réutilise les mêmes cadres et décalages. La réduction des mouvements désactive les nouvelles animations automatiques, sans bloquer le feuilletage manuel. Les autres tenues, les conduits et les actions de service conservent le rendu antérieur. Une planche manquante laisse la commande du personnage au joueur.
+
+Le [relevé PASS17](PASS17_20261214.json) précise les contrôles. Depuis la racine du dépôt, lancer le serveur puis exécuter le pilote dans un second terminal. Le premier argument peut aussi être l’URL du module dans la distribution. Pour la recette générale, utiliser `--expected-raster-count 142`.
+
+```sh
+python -m http.server 8772 --bind 127.0.0.1 --directory modules/alien-earth/v12
+python -B scripts/qa-earth-strides-pass17-20261214.py http://127.0.0.1:8772 /tmp/earth-strides
+node --test --test-concurrency=1 modules/alien-earth/v12/tests/*.test.mjs
+```
+
+## Continuation PASS16 — 14 décembre 2026
+
+### Transferts narratifs
+
+Avant cette passe, le bilan effaçait le choix de départ en attente. Sa fermeture renvoyait au terrain et il fallait interagir de nouveau avec le seuil. Le bilan conserve maintenant ce choix lors de la consultation des onglets. Le bouton de retour et la touche Échap rouvrent la confirmation du secteur courant. Rester dans le secteur annule le départ. La validation du transfert continue de dépendre du moteur.
+
+Dans les deux langues, les compteurs du menu et de la confirmation sont calculés par `sectorReportV8`. La mention de fin de saison compte les objectifs des huit chapitres et les salles facultatives du registre. Le profil et la structure des sauvegardes restent inchangés.
+
+### Retour au Tantalus
+
+Lors du passage au DLC, Chromium peut annoncer le tampon de la musique complet alors que la lecture de la plage d’octets d’une URL Blob reste ouverte. Le retrait de la source sonore déclenche alors une annulation. Le menu fournit désormais directement au lecteur les octets déjà vérifiés de son arrangement WebM. Après la lecture asynchrone, le directeur contrôle que la scène reste active. Les pistes personnalisées, le repli Ogg et les autres scènes conservent leur chemin habituel.
+
+Le pilote vérifie la lecture effective, le nombre d’octets et le SHA-256 de la piste de titre avant le départ et après chaque retour depuis le cache. Tous les échecs de requête restent consignés et bloquants. Les essais unitaires couvrent aussi la lecture qui aboutit après le départ et le recours au son de secours.
+
+### Reproduire les essais
+
+Depuis la racine du dépôt, avec Chromium et Playwright disponibles, choisir un répertoire de travail et une distribution compilée à jour.
+
+```sh
+sortie=$(mktemp -d)
+python -B scripts/qa-earth-transfers-pass16-20261214.py "$sortie/transferts"
+python -B scripts/qa-earth-transfers-pass16-20261214.py --objectives "$sortie/actions"
+python -B scripts/qa-alien-earth-integration-v12.py --root dist --source-root "$PWD" --scenario host-roundtrips --trace-mode light --expected-raster-count 138 --output "$sortie/retours"
+```
+
+Les sorties sont vérifiées en français à 1 280 pixels et en anglais à 390 pixels. Chaque cas part d’une sauvegarde préparée au seuil et vérifie l’enregistrement, le rechargement puis la poursuite du récit. Huit autres sauvegardes laissent un objectif manquant et doivent empêcher le transfert. Le contrôle des actions utilise des positions initiales au voisinage de l’objectif et préremplit les objectifs principaux précédents. Les commandes passent ensuite par les boutons et le clavier, sans interface de débogage ni écriture du pilote dans une partie commencée. Ces contrôles distincts laissent à vérifier la continuité du parcours complet.
+
+## Continuation PASS15 — 14 décembre 2026
+
+Le module contient 138 PNG, 29 modules JavaScript, le HTML et la feuille de style, soit 169 fichiers d’exécution. Les quatre nouveaux originaux ajoutent 9 626 006 octets et portent l’ensemble des PNG à 277 396 130 octets. Les deux textures RVB et les deux véhicules RVBA mesurent 1 774 × 887 pixels. Le lecteur respecte le cadre entier et le sens d’origine. Un échec de chargement signale l’indisponibilité de l’image tout en conservant le texte et le lien de la salle.
+
+### Reproduire les contrôles
+
+Depuis la racine, lancer `python -B scripts/qa-earth-atlas-pass15-20261214.py DOSSIER` pour tester les vues en français et en anglais, le retour aux lieux, le guidage des quatre salles et les cas de stockage. Le script utilise Chromium et Playwright. La suite Node s’exécute avec `node --test --test-concurrency=1 modules/alien-earth/v12/tests/*.test.mjs`.
+
+Dans `scripts/qa-alien-earth-integration-v12.py`, chaque contexte démarre sur une page HTML vide servie par le pilote HTTP local. Cette page n’exécute aucun code du jeu. Le pilote initialise le stockage vide une seule fois, puis le relit séparément. Le rapport `storageChecks` compare les octets et les empreintes des trois profils natifs, la sélection du deuxième profil et la présence ou l’absence de la sauvegarde Earth attendue. Un profil manquant ou différent arrête la procédure. Les contrôles suivants lisent le stockage sans réinitialiser les profils.
+
+Pour la distribution complète, utiliser `--expected-raster-count 138`. Le scénario `--scenario host-roundtrips` permet d’isoler deux retours consécutifs via le menu puis l’historique du navigateur. Le contrôle initial reste actif dans chaque contexte.
+
+## Continuation PASS14 — 13 décembre 2026
+
+Le jeu regroupe 134 PNG et 29 modules JavaScript, soit 165 fichiers avec le HTML et la feuille de style. Les dix planches de la passe ajoutent 16 526 950 octets. Le poids cumulé des PNG est de 267 770 124 octets.
+
+Le registre de `src/alien-earth-cycles-pass14.js` définit les profils admis et leurs rectangles source. Les déplacements du Maginot, de Neverland et de la Tique utilisent respectivement 29, 24 et 9 unités par changement d’appui. La durée du bond est de 0,52 s, la hauteur du tracé passe de 41 à 22 unités en conduit. La Mouche parcourt la séquence inverse pendant les 0,4 premières secondes de récupération. Les temps sont ceux du jeu. Aucun nouveau champ n’entre dans une sauvegarde.
+
+Chaque fiche du codex débute sur son image fixe. Le lecteur charge le mouvement demandé et emploie une échelle commune aux quatre vues. Un échec laisse l’étude fixe visible et signale l’indisponibilité du mouvement. Dans le monde, les anciennes poses prennent le relais selon l’espèce.
+
+Pour reproduire les essais, servir localement `modules/alien-earth/v12` et exécuter depuis la racine du dépôt `python -B scripts/qa-earth-cycles-pass14-20261213.py URL DOSSIER`. Les 35 situations préparées couvrent 32 identifiants de salle. La marche de la Tique en R05 est aussi suivie à l’horloge réelle. Les fiches sont parcourues en français et en anglais. Pour le contrôle d’intégration en distribution, choisir `--expected-raster-count 134`.
+
+## Continuation PASS13 — 13 décembre 2026
+
+Le jeu contient 124 PNG et 28 modules JavaScript, pour 154 fichiers avec HTML et CSS. Les huit planches ajoutent 13 525 909 octets. Les PNG occupent ensemble 251 243 174 octets.
+
+Le module `src/alien-earth-cycles-pass13.js` décrit les rectangles source, points d’ancrage et échelles des 32 poses. Le moteur de rendu conserve la distance du dernier appui dans une table faible liée aux corps à l’écran. La pause et les changements de salle n’avancent pas les pas. Aucun nouvel état n’est sérialisé. Seule la hauteur affichée du bond varie. Les déplacements de jeu et interactions suivent les règles existantes.
+
+Le contrôle `python scripts/qa-earth-cycles-pass13-20261213.py URL DOSSIER` utilise l’URL locale du module. Les treize cas isolent distance, sens et minuterie. Le clignement est aussi observé sur l’horloge réelle. Deux cas supplémentaires contrôlent l’échec de chargement et la préférence système de mouvement réduit.
+
+Le parcours titre et retour du script d’intégration attend la lecture et la fin du transfert audio avant la navigation. Il conserve les erreurs de requêtes et les contrôles de sauvegarde. La version portable est testée sur un serveur local.
+
+## Continuation PASS12 — 13 décembre 2026
+
+Le jeu reçoit huit PNG RGBA de 10 976 149 octets au total. Les 116 images occupent 237 717 265 octets. Le graphe d’exécution comprend 27 modules JavaScript. Le nouveau module `src/alien-earth-records-pass12.js` associe les bornes et les fiches aux images du registre. La sauvegarde ne reçoit aucun champ supplémentaire.
+
+Pour vérifier le raccord, servir le dossier du module en HTTP local, puis lancer depuis la racine `python scripts/qa-earth-records-pass12-20261213.py URL DOSSIER_DE_SORTIE`. Le test pilote Chromium, positionne le joueur près de chaque archive et vérifie la collecte en français et en anglais. Il relit le document AR-61 via le journal, contrôle le codex, observe sept poses avec leur minuterie figée et simule deux images manquantes. Le [reçu](PASS12_20261213.json) détaille le périmètre.
+
+La suite vise les cycles animés, les variantes de scène et les silhouettes des conduits. Les limites antérieures concernant les costumes et la géométrie filmée restent valables. Le registre contient désormais un portrait provisoire de Sullivan et les quatre profils jusque-là sans illustration.
+
+## Continuation PASS11 — 12 décembre 2026
+
+Les 70 panoramas RVB de 2 172 × 724 pixels se chargent à la demande. Les 62 nouveaux originaux occupent 147 366 946 octets. Les 108 PNG du lot complet occupent 226 741 116 octets. Le jeu compilé comprend ces PNG, 26 modules JavaScript, son document HTML et sa feuille de style.
+
+Le registre associe un point de raccord mesuré sur chaque original au chapitre, au thème, à la largeur et à l’objectif de la salle. Les salles ordinaires gardent la ligne de sol à 419. Les conduits R49 à R56 exigent aussi l’identifiant du conduit et son objectif. Ils dessinent les machines de 0 à 304 et les carters de 628 à 719. Entre ces bandes, le rendu V7 conserve visuellement le passage bas et ses interactions. Le moteur redessine le décor natif si le tracé de la seconde bande échoue.
+
+### Reproduire les contrôles
+
+Depuis la racine du dépôt, avec Node, Chromium et Playwright pour Python, créer une sortie temporaire. Adapter la variable ATF_CHROMIUM_EXECUTABLE au besoin.
+
+```sh
+sortie=$(mktemp -d)
+node --test --test-concurrency=2 modules/alien-earth/v12/tests/*.test.mjs
+ATF_BUILD_OUTPUT="$sortie/site" node scripts/build-alien-earth-dlc.mjs
+node scripts/build-alien-earth-dlc.mjs --standalone --output="$sortie/earth.html"
+python -B scripts/qa-earth-rooms-pass10-20261212.py --lot all --compact --root "$sortie/site" --output "$sortie/salles"
+python -B scripts/qa-alien-earth-integration-v12.py --root "$sortie/site" --source-root "$PWD" --output "$sortie/jeu" --skip-title --expected-raster-count 108 --trace-mode light
+```
+
+Le pilote des panoramas accepte `--lot pass10` pour R01 à R08, `--lot pass11` pour R09 à R70 et `--lot all` pour la totalité des connexions entre les salles. L’option `--compact` ne garde sur disque que les vues centrales. Chaque vue reste contrôlée à la définition native, y compris les deux extrémités et la vue de secours après réponse HTTP 503.
+
+Le pilote utilise le mode QA, place le joueur au seuil puis presse E. Il prépare les prérequis locaux et ouvre les grilles lors des passages autorisés. Les sorties R52 vers R40 et R53 vers R42 rejoignent la ligne 125 commune à leur salle latérale, conformément à `EarthEngine.enter`. Les autres sorties utilisent les deux coordonnées du portail. Les huit transitions narratives et une campagne suivie restent hors du contrôle des portes. Voir les [preuves des salles](PASS11_20261212.json) et le [relevé anglais](ENGLISH_PASS11_20261212.json).
+
+## Historique PASS10 — 12 décembre 2026
+
+Le registre charge à la demande huit vues originales RVB de 2 172 × 724 pixels. La sélection recoupe l’identifiant de salle, le chapitre, le thème du lieu, la largeur et l’objectif. Un conduit ou un plan différent garde son décor habituel.
+
+Au dessin, la ligne de sol de chaque original rejoint la ligne 419 du Canvas de 1 280 × 720. La partie supérieure conserve ses proportions. Le sol suit le même défilement horizontal et sa profondeur s’adapte aux 301 pixels disponibles. Le parcours de la caméra expose les deux bords de chaque original. Les supports des appliques et des panneaux rejoignent le réseau existant. Les seuils, les objets, la grille praticable, la lumière et le premier plan sont toujours dessinés par le moteur. En attente, en cas d’erreur de chargement, de dimensions incompatibles ou de refus de dessin, le décor natif recouvre toute la surface.
+
+Le [relevé PASS10](PASS10_20261212.json) détaille les contrôles. Depuis la racine du dépôt, ces commandes créent une sortie temporaire hors de la distribution. Le navigateur doit disposer de Chromium et de Playwright pour Python.
+
+```sh
+sortie=$(mktemp -d)
+node --test modules/alien-earth/v12/tests/*.test.mjs
+ATF_BUILD_OUTPUT="$sortie/site" node scripts/build-alien-earth-dlc.mjs
+node scripts/build-alien-earth-dlc.mjs --standalone --output="$sortie/earth.html"
+python -B scripts/qa-earth-rooms-pass10-20261212.py --root "$sortie/site" --output "$sortie/salles"
+python -B scripts/qa-alien-earth-integration-v12.py --root "$sortie/site" --source-root "$PWD" --output "$sortie/jeu" --skip-title --expected-raster-count 46 --trace-mode light
+```
+
+Le pilote des salles active `?qa=1`. Il prépare les chapitres antérieurs, place le joueur et fige la simulation pour examiner les deux extrémités et le centre de chaque salle. Un second contexte HTTP provoque huit réponses 503 sur les seuls fonds. Les contrôles des accès positionnent le joueur sur chaque seuil et pressent E. Ils préparent uniquement les prérequis locaux lors des essais déverrouillés. Le contrôle historique distinct réalise la marche au clavier aller-retour R01 et R02, la sauvegarde, la reprise et l’import. Ces vérifications laissent la campagne complète et les transferts narratifs à parcourir.
+
+## Historique PASS8 — 10 décembre 2026
+
+Quatre nouveaux originaux Wētā documentés sont intégrés aux rencontres déjà présentes : Facehugger en récupération droite, Mouche adulte, Orchidée fermée et Orchidée ouverte. Le détail des gardes, des 15 IDs concernés et des manques conservés figure dans [le reçu courant](PASS8_20261210.json). Les 34 PNG précédents restent identiques ; aucun cycle complet, personnage, route ou interaction n’est inventé.
+
+Le défaut de paquet indépendant était reproductible : le HTML Earth chargeait la voix par `/src/dlc-voice-v188.js` et une icône par `/assets/...`, alors que ces chemins appartenaient à l’hôte. Le graphe fermé importe maintenant deux copies exactes de la voix hôte ; le builder et l’admission imposent leur égalité. Les octets de l’icône existante sont embarqués dans le HTML. La décision propriétaire RM-5-b-2 continue de s’appliquer aux textes en univers, à FR/EN et au crédit.
+
+Vérifications PASS8 : 1 273 tests de module réussis ; 57 raster/cycle de vie inclus ; 11 contrôles HTTP historiques réussis ; huit contrôles Chromium ciblés réussis. Une panne 503 d’une image est injectée et contrôlée précisément, sans ignorer les erreurs réseau inattendues. Le fichier autonome de 25 modules / 38 images fonctionne via HTTP FR/EN sans sous-requête. L’ouverture `file://` demeure bloquée par `ERR_BLOCKED_BY_ADMINISTRATOR` avant le démarrage du code. L’intégration globale reste à rejouer après le gel de la succession du fichier partagé V86 ; le résultat courant 15/16 est conservé comme tel.
+
+Le pilote ciblé est `scripts/qa-earth-creatures-pass8-20261210.py`. Il n’écrit pas dans le moteur après les fixtures initiales ; les captures de Canvas en pause sont des lectures, les atlas clair/sombre sont des aperçus détachés identifiés. Le menu hôte et ses retours sont vérifiés séparément par la coordination principale. Aucune certification de campagne complète ni fidélité 1:1 n’est revendiquée.
+
+---
+
 ## Historique conservé
 
 Le point initial de la PR78, commit `c3fd0cdc72c58a9a4fd89684c00dc64125cee80d`, conservait huit PNG et sept documents après une perte d’accès à l’exécuteur. Le répertoire temporaire a ensuite disparu. Cette continuation a restauré la base depuis GitHub et reconstruit les raccords ; le texte des anciennes notes reste consultable dans ce commit historique.
@@ -179,3 +413,12 @@ Le nouveau tee-shirt et pantalon marine de Curly proviennent de la photographie 
 Le sprite remplace seulement l’idle du **PNJ Curly déjà présent en R21, tâche AE-21, chapitre index 5**. Il exige ce contexte natif précis. Le costume de sauvetage C03 reste séparé et le joueur n’est pas remplacé. Aucun corps, dialogue, objectif, récompense ou volume physique n’est ajouté. Le repli Canvas garde les actions et les chargements refusés. Aucun `exact:true`. Validation courante : `verification.pass7_20261203`.
 
 Validation PASS7 ciblée rejouée : **49 tests raster + 4 de persistance**, dont les 46 anciens raster rejoués, puis **16 contrôles navigateur source et 7 captures**. Bureau et 390 px : déplacement clavier, interaction E, choix existant AE-21, export, rechargement/Continuer, conservation du catalogue de sauvetage et repli sous échec HTTP503 déclaré. Les comparaisons de chargement utilisent des doubles Image déclarés ; le parcours natif utilise un profil initial C06/R21 importé par l’interface et ne force ensuite aucun acteur, résultat ou horloge. Les 33 anciens PNG et lignes de manifeste sont conservés. Aucun build global ni parcours complet de campagne revendiqué.
+
+
+### Synchronisation commune finale de la voix — 10 décembre 2026
+
+Après le raccord anglais Blackout appliqué par la coordination principale, les **deux** modules de voix Earth ont été recopiés exactement depuis leurs sources communes. Le graphe/portable est reconstruit : **65 fichiers, 25 modules, 38 PNG**. Les deux copies du paquet construit correspondent également aux sources ; une corruption isolée d’un octet de chacune est refusée par le vrai builder dans deux fixtures de fichiers distinctes.
+
+Sur cette révision et avec les deux garde-côtés finales, **1 273 tests de module, 11 contrôles HTTP et huit contrôles Chromium ciblés passent**. La fixture positive de la Mouche commence désormais en récupération droite native de 1,1 seconde : l’ancienne attente en patrouille avait pris le côté gauche au premier tick et le PNG était correctement resté non demandé. Cet échec de fixture est conservé, sans mutation du moteur après entrée ni garde relâchée. Les dernières preuves additives sont dans `verification.voiceSyncFinal_20261210` du manifeste et du reçu PASS8 ; les anciennes empreintes et le refus administrateur `file://` restent historiques.
+
+La sélection de six contrôles d’intégration conserve cinq réussites et un échec au manifeste partagé AVP en cours de modification ; le contrôle global de succession attend le gel et le replay de la coordination. Il n’est pas transformé en réussite Earth globale. Aucun nouveau runtime ni asset n’est ajouté après cette synchronisation.

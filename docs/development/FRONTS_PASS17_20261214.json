@@ -1,0 +1,201 @@
+{
+  "date": "2026-12-14",
+  "base": "4a171aa42d14544370e9baa804eaf24bf2f4c680",
+  "references": [
+    "docs/narrative/CAMPAGNE_PRINCIPALE.md §§14.4, 25 et 30.1",
+    "docs/development/FRONTS_PASS16_20261214.json",
+    "docs/development/MUSIC_PASS12_20261213.json"
+  ],
+  "world": "world-63-nacre-7-depths",
+  "scenes": [
+    {
+      "id": "nacre-wheelhouse",
+      "title": "Chalutier A · Timonerie",
+      "score": "deep",
+      "track": "M-19",
+      "status": "jouable avec la sonde du MANTA-6",
+      "placement": "Depuis le sas de la timonerie, alimenter le tableau puis extraire les données de la boîte noire.",
+      "gap": "La visite se limite à la timonerie. La descente dans la coque reste à produire."
+    },
+    {
+      "id": "nacre-hold",
+      "title": "Chalutier B · Cale frigorifique",
+      "score": "deep",
+      "track": "M-19",
+      "status": "jouable avec la sonde du MANTA-6",
+      "placement": "Depuis la trappe supérieure, arrêter la pompe, dégager le loquet et récupérer le second enregistrement.",
+      "gap": "La cale est jouable. Le reste de ce chalutier reste hors champ."
+    }
+  ],
+  "tracks": {
+    "M-19": {
+      "score": "deep",
+      "sceneIds": [
+        "nacre-wheelhouse",
+        "nacre-hold"
+      ],
+      "placement": "La fosse et les deux incursions en sonde partagent la musique des grands fonds. La fermeture restitue la musique du commandement.",
+      "adaptation": false,
+      "gap": null
+    }
+  },
+  "access": "Visiter les grands fonds de Nacre-7. Dans Commandement → Retour des expéditions → La fosse, stabiliser le MANTA-6 près du repère A ou B. Après la réception du journal extérieur, choisir Explorer.",
+  "controls": {
+    "launch": "Explorer ou E après réception du journal.",
+    "steer": "Cases adjacentes, touches de direction, ZQSD ou WASD. Un mètre par pas. Un câble ne peut pas se croiser.",
+    "actions": "E ou bouton de la station. R ou Rembobiner pour récupérer un mètre. Après la lecture, revenir par le câble ou utiliser Hisser, puis transférer au sas S.",
+    "abort": "Abandonner puis Confirmer efface la sortie de sonde en cours et rend le pilotage. Fermer conserve la position."
+  },
+  "boards": {
+    "west": {
+      "title": "A · Timonerie",
+      "art": "wheelhouse",
+      "cable": 12,
+      "rows": [
+        "...#.#....",
+        ".#...#..#.",
+        ".....=....",
+        "S.#1###.2.",
+        "..####...."
+      ],
+      "story": "« On a laissé les filets. Le bateau rouge rentre par la passe est. »",
+      "steps": [
+        "Rétablir le courant",
+        "Lire la boîte noire"
+      ]
+    },
+    "east": {
+      "title": "B · Cale frigorifique",
+      "art": "hold",
+      "cable": 12,
+      "rows": [
+        "..#..#..S.",
+        "...2.#.#..",
+        ".#...=....",
+        ".3.#.#..1.",
+        "##...#.###"
+      ],
+      "story": "« Le dernier canot a quitté la cale. Cap sur les feux de Sous-Récif. »",
+      "steps": [
+        "Arrêter la pompe",
+        "Libérer le loquet",
+        "Lire la boîte noire"
+      ]
+    }
+  },
+  "save": {
+    "key": "nacreWrecksPass17",
+    "schema": 17,
+    "checkpoint": "Chaque manœuvre acceptée est enregistrée. La suite de déplacements et les validations de station sont rejouées pour retrouver le câble, les ouvertures et la position. La charge du MANTA-6 reste figée pendant le sondage.",
+    "migration": "Une sauvegarde antérieure conserve les journaux, crédits et relevés déjà acquis. Les enregistrements intérieurs commencent vides. Les deux révisions et le point de contact empêchent le suivi d’une autre plongée."
+  },
+  "effects": {
+    "recorders": "Chaque boîte noire revient au MANTA-6 après transfert au sas. Les deux récupérations peuvent se faire pendant des plongées différentes.",
+    "delivery": "Au premier retour de la balise au ponton avec les deux boîtes noires, Navarre reçoit les archives. Le vaisseau gagne au plus 6 de recherche, une seule fois.",
+    "logs": "Les journaux radio extérieurs restent distincts. Les 140 crédits des deux journaux sont conservés selon la règle PASS16."
+  },
+  "images": [
+    {
+      "id": "east",
+      "title": "Chalutier B · Usine frigorifique",
+      "path": "assets/abyss/pass17/trawler-east.png",
+      "width": 2172,
+      "height": 724,
+      "bytes": 2939397,
+      "sha256": "252fd5af474a93b1f5d0694e872932b95f940ebd50df2a1cce508e5cb507f743",
+      "method": "imagegen",
+      "source": "assets/abyss/pass16/nacre-trawler.png",
+      "sources": [
+        "assets/abyss/pass16/nacre-trawler.png"
+      ],
+      "capture": "chalutier-b",
+      "postGenerationPixelEditing": false
+    },
+    {
+      "id": "wheelhouse",
+      "title": "Chalutier A · Timonerie",
+      "path": "assets/abyss/pass17/wheelhouse.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 3098358,
+      "sha256": "7d2eefbaf9478361f9d5ba514bc62b95ca7076a0ec6dd84e6a6dbff8cee9348c",
+      "method": "imagegen",
+      "source": "assets/abyss/pass16/nacre-trawler.png",
+      "sources": [
+        "assets/abyss/pass16/nacre-trawler.png",
+        "assets/abyss/pass16/nacre-depths.png"
+      ],
+      "capture": "timonerie",
+      "postGenerationPixelEditing": false
+    },
+    {
+      "id": "hold",
+      "title": "Chalutier B · Cale",
+      "path": "assets/abyss/pass17/hold.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2586237,
+      "sha256": "f578cd5aa7a2a1e6c2726345f0b908132342818fffd2b727f4331d11a912e8ed",
+      "method": "imagegen",
+      "source": "assets/abyss/pass16/nacre-trawler.png",
+      "sources": [
+        "assets/abyss/pass16/nacre-trawler.png",
+        "assets/abyss/pass16/nacre-depths.png"
+      ],
+      "capture": "archive-b",
+      "postGenerationPixelEditing": false
+    }
+  ],
+  "limitations": [
+    "Deux compartiments explorables en grille de 10 × 5 cases. La sonde avance au tour par tour et le MANTA-6 reste au sas. Les décors sont fixes.",
+    "Images originales adaptées des références du projet. Aucune validation de fidélité 1:1. Aucun nouveau personnage ni cycle de nage de la Reine.",
+    "Le profil de test a visité les grands fonds. La recette couvre la plongée et le retour depuis le commandement. La campagne intégrale ne fait pas partie de cet essai."
+  ],
+  "checks": [
+    "node --test scripts/verify-fronts-pass17.mjs",
+    "python scripts/qa-fronts-pass17.py --base http://127.0.0.1:4173/ --output /tmp/nacre-pass17"
+  ],
+  "browser": {
+    "version": "154.0.8037.57",
+    "sha256": "dfa398414eba53e0901975ed797097ed27046657b5bfb30e472f0a495c57776c",
+    "status": "passed",
+    "checks": 34,
+    "actions": 22,
+    "captures": {
+      "chalutier-a": "19fcf88609a5596de9279240f4df460aa822c295dd7f1c5152cc93771ffca255",
+      "timonerie": "8cb05d6e756786e33ef8e787ddadf631e5882f8e3ef689a33f0c3a59ef3345c7",
+      "archive-a": "678f7e05aed5a68993dd5b5b8551911af9799cb4c7f508ffe7c77198e5497358",
+      "chalutier-b": "6b54548fc2a078a3a6f8dbc8dc205cefe53b1ad89da908b45d8062b33ae15c0e",
+      "cale": "55f3bc8ed398ef5b5b3901a3d1e0cc629bce87a053c78a9819dffd1b95357b31",
+      "archive-b": "803d17c73baa0c344c04001d8162559db7636a87660ba50bc046eb19ee41cf87",
+      "balise": "3dd64b17d4d573057dbd989b02f19d0cf177b013e6a60233da40f211c0e0221f",
+      "retour": "e3f7cb69fd77b81c5fd83bc3fa5bf45d0970858e80b66b47fdab1b0051243aaf"
+    },
+    "errors": [],
+    "httpErrors": [],
+    "viewports": [
+      [
+        1440,
+        960
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "method": "Pilotage en temps réel depuis le ponton, première épave au clavier et seconde au toucher, fermeture et reprise intérieure dans les deux cas, balise, retour à la flottille et restitution de la musique."
+  },
+  "sha256": {
+    "src/save.js": "bbe41728ea40f3b579fecdf04b5737c5945e083de00ad12102952effa7016062",
+    "src/nacre-depths-ui-pass16.js": "d8689f942be928d65462d4cdeab2132fee67f6a1880716165cdf7f30759faa36",
+    "src/nacre-wrecks-pass17.js": "00513d462b8a694f7f244a63670a4cc6eab8f5f95f05c9f43d580295dc9001f8",
+    "src/nacre-wrecks-ui-pass17.js": "653db917e7450670e38ef6541c31641bb9b60271a3e0f3b75a246878058e757e",
+    "scripts/qa-fronts-pass17.py": "ac56a6c590137c8b25d620e04be45d9906b012f19bb9f43eba170fac0ef5d06b",
+    "scripts/verify-fronts-pass17.mjs": "27999200c14cca822f50c28b8d3979a7460b4941985a540f8cc5d99e8c187cdd",
+    "assets/abyss/pass16/nacre-trawler.png": "46d77fcd444649537865877e023209b22b71d90c490f65385769aea1554ec295",
+    "assets/abyss/pass16/nacre-depths.png": "e33b671d5b6848c9e7b10998d644cb0ebbfea4c3e46a94aadb3aa03f4630e27f",
+    "assets/abyss/pass17/trawler-east.png": "252fd5af474a93b1f5d0694e872932b95f940ebd50df2a1cce508e5cb507f743",
+    "assets/abyss/pass17/wheelhouse.png": "7d2eefbaf9478361f9d5ba514bc62b95ca7076a0ec6dd84e6a6dbff8cee9348c",
+    "assets/abyss/pass17/hold.png": "f578cd5aa7a2a1e6c2726345f0b908132342818fffd2b727f4331d11a912e8ed"
+  }
+}

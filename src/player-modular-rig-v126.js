@@ -1,3 +1,4 @@
+import { getPlayerPackPass13 } from './player-ensembles-pass13.js';
 import { getPlayerCostumeBackV185 } from './player-costume-parts-v185.js';
 import { getPlayerCostumeBackV184 } from './player-costume-parts-v184.js';
 import { getPlayerCostumeBackV183 } from './player-costume-parts-v183.js';
@@ -224,9 +225,10 @@ export function resolvePlayerModularRigV126({bodyRig,appearance,images}={}) {
   const waistPouch=getPlayerCostumeWaistPouchV181(slots.back,bodyRig.facing);
   if(slots.back && !waistPouch) {
     const colonialBack=getPlayerCostumeBackV185(slots.back)||getPlayerCostumeBackV184(slots.back)||getPlayerCostumeBackV183(slots.back)||getPlayerColonialBackV129(slots.back,bodyRig.facing);
-    const p=colonialBack?.part || PLAYER_MODULAR_RIG_PARTS_V126.back[slots.back];
+    const pack = getPlayerPackPass13(slots.back);
+    const p=pack?.part || colonialBack?.part || PLAYER_MODULAR_RIG_PARTS_V126.back[slots.back];
     const anchor=point(sourceShoulders.near.x-8,sourceShoulders.near.y-12);
-    layers.push(layer('back','back',slots.back,colonialBack?.asset || HEAD_BACK,
+    layers.push(layer('back','back',slots.back,pack?.asset || colonialBack?.asset || HEAD_BACK,
       colonialBack?'film-back-attachment':'pack',p,
       compose(m,attachment(p.mount,anchor,
         (p.scaleX ?? .155)*(p.sourceFacing ?? 1),p.scaleY ?? .24,lean))));
@@ -260,6 +262,7 @@ export function resolvePlayerModularRigV126({bodyRig,appearance,images}={}) {
     point(belt.x+512,belt.y-512),point(belt.x+512,belt.y+3*bodyRig.scale),
     point(belt.x-512,belt.y+3*bodyRig.scale)],clipMatrix:{a:1,b:0,c:0,d:1,e:0,f:0},
     sourceSeparation:'jacket-above-articulated-belt'} : {};
+  if (torsoPart.sleeveInFront) beltClip.sleeveInFront = true;
   layers.push(layer('torso','torso',slots.torso,colonialTorso?.asset || UPPER,anatomical.family,torsoPart,torsoMatrix,beltClip));
   if(waistPouch) {
     const p=waistPouch.part,beltPoint=validPoint(bodyRig.modularBeltV142)
@@ -328,6 +331,21 @@ export function createPlayerNeutralPoseV126(bodyRig) {
     :point(bodyRig.shoulders.near.x+f*8*s+sway,bodyRig.shoulders.near.y+55*s);
   const support=swing?point(bodyRig.shoulders.far.x-f*8*s+swing.far.x,bodyRig.shoulders.far.y+55*s+swing.far.y)
     :point(bodyRig.shoulders.far.x-f*8*s-sway,bodyRig.shoulders.far.y+55*s);
+  // In a squat the old standing targets put both empty hands within
+  // the arc of the knees. Bend both elbows and oppose the actual stride.
+  // A support-owned blend also handles entry, release and interrupted stops.
+  if (gait?.lowStance) {
+    const { blend } = gait.lowStance;
+    const span = (gait.legs.near.ankle.x - gait.legs.far.ankle.x) * f;
+    const swing = Math.tanh(span / (24 * s)) * envelope;
+    const lift = (from, shoulder, x, y) => point(
+      from.x + (shoulder.x + f * x * s - from.x) * blend,
+      from.y + (shoulder.y + y * s - from.y) * blend);
+    const near = lift(grip, bodyRig.shoulders.near, 25 - 4 * swing, -1 + 3 * swing);
+    const far = lift(support, bodyRig.shoulders.far, 35 + 5 * swing, 3 - 2 * swing);
+    return freeze({ unarmed:true, visible:false, grip:near, support:far,
+      serviceHand:far, translation:point(0, 0) });
+  }
   return freeze({unarmed:true,visible:false,grip,support,serviceHand:support,translation:point(0,0)});
 }
 
@@ -414,7 +432,12 @@ export function drawPlayerModularRigV126(ctx,options={}) {
   };
   ctx.save();
   const back=resolved.layers.find(l=>l.id==='back');if(back)draw(back);
-  drawArm('far','upper');drawArm('far','fore');drawArm('near','upper');
+  // The heavy jackets have an opaque lining inside the arm opening.
+  // Place the sleeve over that lining and behind the front accessories.
+  const frontSleeve = identity ? Boolean(identity.sleeveInFront?.())
+    : resolved.layers.some(l => l.id === 'torso' && l.sleeveInFront);
+  drawArm('far','upper');drawArm('far','fore');
+  if (!frontSleeve) drawArm('near','upper');
   let identityLegs=false;
   for(const l of resolved.layers) {
     if(l.id==='back')continue;
@@ -432,10 +455,12 @@ export function drawPlayerModularRigV126(ctx,options={}) {
       for(const [id,slot,paint] of [['torso','torso',identity.drawTorso],['head','head',identity.drawHead]]) {
         ctx.save();paint(ctx,geometry);ctx.restore();
         layers.push({id,slot,itemId:identity.slots?.[slot]||null,imageKey:null,part:geometry.family,identityV188:true});
+        if (frontSleeve && id === 'torso') drawArm('near','upper');
       }
       continue;
     }
     draw(l);
+    if (frontSleeve && l.id === 'torso') drawArm('near','upper');
   }
   if(hasWeapon) {
     ctx.save();options.drawWeapon(ctx,weaponPose);ctx.restore();

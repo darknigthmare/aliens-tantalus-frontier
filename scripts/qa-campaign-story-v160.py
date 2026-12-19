@@ -389,6 +389,9 @@ with sync_playwright() as pw:
         page.wait_for_function("()=>__ATF_V51__?.saveSystem.data.player.name==='QA QZ18 V160'")
         open_plan(page)
         page.locator('#operation-launch').click()
+        # The unchanged default profile hears Velez before an operation exists.
+        reminder = page.locator('dialog.content-scene-v188').filter(has=page.get_by_role('heading', name='Sergent Velez · avant le départ', exact=True))
+        reminder.locator('[data-content-choice-v188="depart"]').click()
         page.locator('#mission-insertion-v62[data-insertion-phase="briefing"]').wait_for(state='visible')
         check('a new solo QZ18 operation actually enters its authored insertion', 'Ramenez les relevés' in page.locator('#mission-insertion-v62').inner_text())
         actual_insertion = observed(page)['save']['strategy']['currentOperation']['insertionState']

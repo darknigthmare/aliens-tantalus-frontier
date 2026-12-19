@@ -6,7 +6,7 @@ import { getXenoTrialsBodyGapV105 } from '../src/xeno-trials-geometry-v105.js';
 import { createXenoTrialsCameraV119, getXenoTrialsRenderMetricsV110 } from '../src/xeno-trials-scale-v110.js';
 import { getXenoTrialsSpriteAtlasV188 } from '../src/xeno-trials-sprite-atlas-v188.js';
 import { getXenoTrialsSpriteAtlasV189, getXenoTrialsSpriteLayoutV189 } from '../src/xeno-trials-sprite-atlas-v189.js';
-import { advanceXenoTrialsOutroV155, createXenoTrialsExitV157, createXenoTrialsOutroV155,
+import { advanceXenoTrialsOutroV155, createXenoTrialsExitV157, createXenoTrialsLandingV157, createXenoTrialsOutroV155,
   createXenoTrialsTerminalV156, getXenoTrialsExitViewV157, skipXenoTrialsIntroV155, skipXenoTrialsOutroV155 } from '../src/xeno-trials-sequences-v155.js';
 import { createXenoPresentationV97, advanceXenoPresentationV97, getXenoPresentationViewV97 } from '../src/xeno-trials-presentation-v97.js';
 import { drawXenoTrialsArrivalV221, drawXenoTrialsSpatialOutroV220, getXenoTrialsArrivalViewV221 } from '../src/xeno-trials-spatial-outro-v220.js';
@@ -118,6 +118,93 @@ test('V220 honors the loaded atlas, signed render participants, pause, skip, and
   assert.equal(getXenoTrialsExitViewV157(match, winner, { ...exit, participants: [{ ...participant, startX: winner.x + 1 }] }), null);
   images.set(participant.atlasPathV220, texture(1, 1));
   assert.equal(create(), null);
+  assert.deepEqual(match, snapshot);
+});
+
+
+function previousDouble(value) {
+  const view = new DataView(new ArrayBuffer(8));
+  view.setFloat64(0, value);
+  view.setBigUint64(0, view.getBigUint64(0) - 1n);
+  return view.getFloat64(0);
+}
+
+// Detached verdict fixture from the CI9a V156 capture (tick477). Only the
+// recorded physical/camera inputs are restored; native factories derive every
+// landing/exit participant and clock. This is not a played controller journey.
+function capturedAirborneExit() {
+  const match = createXenoTrialsMatchV96({ playerId: 'dd-darwin-era-cultist', opponentId: 'prowler',
+    stageId: 'containment-deck', difficulty: 'hard', seed: 155, introSeconds: 0,
+    roundsToWin: 2, roundSeconds: 30, holdRoundTransition: true, rulesV119: { initialHp: 1 } });
+  const [loser, winner] = match.fighters;
+  Object.assign(loser, { x: 284, y: 0, vy: 0, hp: 0 });
+  Object.assign(winner, { x: 406.5, y: 5.553083333333321, vy: -225.4166666666668, hp: 1, facing: -1 });
+  match.phase = 'match-over';
+  match.tick = 477;
+  match.result = { completed: true, winner: 'opponent', reason: 'ko', matchId: match.config.matchId,
+    durationTicks: match.tick, playerId: loser.id, opponentId: winner.id,
+    playerVariant: loser.variant, opponentVariant: winner.variant };
+  const zoom = 1.626101780384423, center = 404.91560660044917;
+  const camera = { zoom, translateX: 500 - center * zoom };
+  const images = textures(match), snapshot = structuredClone(match);
+  const landing = finish(createXenoTrialsLandingV157(match, false, images));
+  assert.equal(landing.durationMs, 228.2779772968294);
+  const exit = createXenoTrialsExitV157(match, null, camera, false, landing, images);
+  assert.ok(exit);
+  assert.equal(exit.participants.length, 1);
+  assert.equal(exit.participants[0].travelMs, 1932.621309282293);
+  assert.equal(exit.durationMs, 2172.6213092822927);
+  return { match, winner, camera, images, exit, snapshot };
+}
+
+test('V157 completes a factory-derived exit at the exact binary64 CI deadline, after the immediately previous double', () => {
+  const { match, winner, camera, images, exit, snapshot } = capturedAirborneExit();
+  const before = { ...exit, elapsedMs: previousDouble(exit.durationMs) };
+  const previous = getXenoTrialsExitViewV157(match, winner, before);
+  assert.ok(previous);
+  assert.equal(previous.complete, false);
+  assert.equal(previous.visible, true);
+  // Native advancement clamps to the unchanged additive deadline. At this
+  // exact value the old subtract/divide expression rounded just below one.
+  const completed = finish(exit);
+  assert.equal(completed.elapsedMs, exit.durationMs);
+  assert.equal(completed.phase, 'complete');
+  assert.equal((completed.elapsedMs - 240) / exit.participants[0].travelMs, 0.9999999999999999);
+  const view = getXenoTrialsExitViewV157(match, winner, completed);
+  assert.equal(view.complete, true);
+  assert.equal(view.visible, false);
+  assert.equal(view.x, view.endX);
+  assert.equal(view.distance, Math.abs(view.endX - view.startX));
+  const art = getXenoTrialsArtV96(winner.id, winner.variant);
+  const sprite = getXenoTrialsSpriteAtlasV189(winner, art);
+  const metrics = getXenoTrialsRenderMetricsV110(winner.id, winner.variant);
+  for (const frame of sprite.frames.filter(frame => frame.id.startsWith('walk-'))) {
+    const { bounds } = getXenoTrialsSpriteLayoutV189(sprite, frame, metrics, { x: view.x, y: 450, facing: view.direction });
+    assert.ok(bounds.left * camera.zoom + camera.translateX >= 1012 - 1e-8);
+  }
+  assert.equal(drawXenoTrialsSpatialOutroV220({}, match, winner, images, view, metrics), null);
+  assert.deepEqual(match, snapshot);
+  assert.equal(exit.elapsedMs, 0);
+  assert.equal(exit.phase, 'playing');
+});
+
+test('V157 exact-deadline completion preserves identity, participant and clock rejects', () => {
+  const { match, winner, exit, snapshot } = capturedAirborneExit();
+  const completed = finish(exit);
+  const view = clock => getXenoTrialsExitViewV157(match, winner, clock);
+  for (const change of [ { matchId: 'forged' }, { terminalTick: match.tick + 1 }, { phase: 'forged' },
+    { elapsedMs: -1 }, { elapsedMs: NaN }, { elapsedMs: Infinity } ]) {
+    assert.equal(view({ ...completed, ...change }), null);
+  }
+  const participant = completed.participants[0];
+  for (const change of [ { fighterId: 'warrior' }, { side: 'player' }, { startX: winner.x + 1 },
+    { travelMs: 0 }, { travelMs: Infinity }, { direction: 0 }, { atlasPathV220: '/forged.png' },
+    { fromLandingV224: { y: winner.y + 1, vy: winner.vy } } ]) {
+    assert.equal(view({ ...completed, participants: [{ ...participant, ...change }] }), null);
+  }
+  assert.equal(getXenoTrialsExitViewV157(match, { ...winner }, completed), null);
+  assert.equal(getXenoTrialsExitViewV157({ ...match, phase: 'active' }, winner, completed), null);
+  assert.equal(getXenoTrialsExitViewV157({ ...match, result: { ...match.result, completed: false } }, winner, completed), null);
   assert.deepEqual(match, snapshot);
 });
 

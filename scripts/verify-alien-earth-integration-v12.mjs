@@ -209,6 +209,70 @@ test('Earth silences a pending native music transfer without destroying the audi
   assert.deepEqual({ enabled: audio.enabled, volumes: { ...audio.volumes } }, muted);
   assert.equal(audio.disposed, false); assert.equal(audio.scene, 'menu');
 });
+function menuPlaybackHarness(t, FileReaderCtor) {
+  const events = [];
+  class Media {
+    canPlayType() { return 'probably'; }
+    async play() { events.push(['play', this.src]); }
+    pause() { events.push(['pause']); }
+    removeAttribute() { this.src = ''; }
+    load() {}
+  }
+  const menu = { path: '/assets/audio/music/menu.webm', mime: 'audio/webm',
+    sha256: '4162fe2aa05a7546afe34b76d843f25407cd78836480c9462372e1c743d29d7b' };
+  const fallback = { path: '/assets/audio/music/menu.ogg', mime: 'audio/ogg', sha256: 'b'.repeat(64) };
+  const director = new AudioDirector({ AudioCtor: Media, FileReaderCtor,
+    bank: { load: async source => ({ data: new Uint8Array([1,2,3]).buffer, mime: source.mime }), dispose() {} },
+    urlApi: {
+      createObjectURL(blob) { events.push(['create', blob.type]); return 'blob:' + blob.type; },
+      revokeObjectURL(url) { events.push(['revoke', url]); }
+    }
+  });
+  director.context = { state: 'running' };
+  director.manifestStatus = 'ready';
+  director.manifest = { tracks: { sfx: {}, music: { menu: { sources: [menu, fallback] } } } };
+  t.after(() => director.dispose());
+  return { director, events };
+}
+test('Earth departure releases an inline title score without any outstanding object URL', async t => {
+  class Reader {
+    async readAsDataURL(blob) {
+      this.result = 'data:' + blob.type + ';base64,' + Buffer.from(await blob.arrayBuffer()).toString('base64');
+      this.onload();
+    }
+  }
+  const { director, events } = menuPlaybackHarness(t, Reader);
+  const host = launchHarness(await read('src/app.js'));
+  host.context.audio = director;
+  assert.equal(await director.setScene('menu'), true);
+  const voice = [...director.musicVoices][0];
+  assert.equal(voice.audio.loop, false);
+  assert.equal(host.context.launch(), true);
+  assert.equal(voice.audio.src, '');
+  assert.equal(director.musicVoices.size, 0);
+  assert.deepEqual(events, [['play', 'data:audio/webm;base64,AQID'], ['pause']]);
+});
+test('a menu read that resolves after Earth departure cannot restart the title', async t => {
+  let started;
+  const loading = new Promise(resolve => { started = resolve; });
+  class Reader { readAsDataURL() { started(this); } }
+  const { director, events } = menuPlaybackHarness(t, Reader);
+  const playing = director.setScene('menu');
+  const reader = await loading;
+  await director.setScene(null);
+  reader.result = 'data:audio/webm;base64,AQID';
+  reader.onload();
+  assert.equal(await playing, false);
+  assert.equal(director.musicVoices.size, 0);
+  assert.deepEqual(events, []);
+});
+test('a failed title read falls back to the existing Ogg track and releases its URL', async t => {
+  class Reader { readAsDataURL() { this.onerror(); } }
+  const { director, events } = menuPlaybackHarness(t, Reader);
+  assert.equal(await director.setScene('menu'), true);
+  director.stopMusic(0);
+  assert.deepEqual(events, [['create', 'audio/ogg'], ['play', 'blob:audio/ogg'], ['pause'], ['revoke', 'blob:audio/ogg']]);
+});
 test('closed admission rejects extra runtime files, reports, traversal and source publication', () => {
   assert.deepEqual([...EARTH_RASTER_FILES_V12].sort(), Object.values(EARTH_RASTER_ASSETS_V12).map(asset => asset.path).sort());
   for (const file of EARTH_RUNTIME_FILES_V12) assert.equal(publicEarthDlcPathAdmissionV12(EARTH_RUNTIME_ROOT_V12 + '/' + file, { built: true }), true);
@@ -242,7 +306,8 @@ test('archive inventory is independently pinned and every source member is prese
 test('public derivative rejects missing files, changed bytes and added source reports', async t => {
   const output = await temporary(t), result = await buildAlienEarthDlc(root, output);
   const checked = await verifyEarthDlcV12(output, { built: true });
-  assert.equal(checked.files, result.files); assert.equal(result.modules, 23);
+  assert.equal(checked.files, result.files); assert.equal(result.modules, 35);
+  assert.ok(EARTH_RUNTIME_FILES_V12.includes('src/alien-earth-english-v12.js'));
   assert.equal(result.saveNamespace, 'atf.dlc.alien-earth.s1.profile-1');
   for (const file of EARTH_RUNTIME_FILES_V12) {
     const path = EARTH_RUNTIME_ROOT_V12 + '/' + file;
@@ -263,6 +328,9 @@ test('portable output is deterministic, scoped and embeds its scripts, styles an
   assert.equal(first.html, second.html);
   assert.doesNotMatch(first.html, /<script[^>]+src=|<link[^>]+rel="stylesheet"/);
   assert.match(first.html, /EARTH_RASTER_INLINE_V12/);
+  assert.doesNotMatch(first.html, /from ['\"]\/src\/dlc-voice-v188\.js['\"]/, 'Portable Earth cannot depend on the host web root.');
+  assert.match(first.html, /installExpeditionVoiceV188/, 'Portable Earth keeps the owner-approved voice and credits.');
+  assert.match(first.html, /href="data:image\/png;base64,/, 'Portable Earth keeps its declared icon offline.');
   new Function(first.html.match(/<script>\n([\s\S]*)\n<\/script>/)[1]);
   assert.equal((await earthModuleGraphV12(root)).at(-1).path, 'src/alien-earth-ui.js');
 });

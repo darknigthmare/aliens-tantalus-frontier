@@ -218,17 +218,27 @@ export function playerAirborneFeetV188(state, { hips, floor, scale = 1, facing =
 
 /** Channels for one drawn body, from the observed state and the solved legs. */
 export function samplePlayerMotionV188(state, { timeSeconds, facing = 1, belt = null, legs = null,
-  stride = 0, envelope = 0, run = 0, grounded = true } = {}) {
+  stride = 0, envelope = 0, run = 0, grounded = true, supportBlend = 0 } = {}) {
   if (state?.schema !== 188 || !validPoint(belt)) return null;
   // `turnAt` is null until a turn: every field stays finite or null, so the
   // state survives JSON and the Forge checkpoint graph encoder.
   const since = Number.isFinite(state.turnAt) ? finite(timeSeconds, state.time) - state.turnAt : Infinity;
   const twist = since >= 0 && since < M.turn.duration ? 1 - smoothHumanStepV136(since / M.turn.duration) : 0;
-  const reach = legs && stride > 0 && grounded
+  const reach = legs && stride > 0
     ? Math.tanh((legs.near.ankle.x - legs.far.ankle.x) * (facing < 0 ? -1 : 1) / (stride * .25)) : 0;
+  // The free arms oppose the actual split in flight, and carry that
+  // balance through touchdown. Keep the standing torso counter unchanged.
+  const transfer = grounded ? clamp(supportBlend) : 1;
+  const speed = smoothHumanStepV136(Math.abs(finite(state.vx)) / M.airborne.speedReference);
+  const swing = transfer * speed, strideWeight = Math.max(clamp(envelope), swing);
+  const flight = !grounded && Number.isFinite(state.airborneAt)
+    ? smoothHumanStepV136((state.time - state.airborneAt) / M.airborne.blendIn) : transfer;
+  const lift = speed * flight * (grounded ? .45 : .75 - .4 * Math.tanh(finite(state.vy) / 650));
   const amplitude = M.breath.restAmplitude + M.breath.exertionAmplitude * state.exertion;
   return freeze({ schema: 188, active: true, pitch: state.pitch, packLag: state.pack - state.pitch, twist,
-    counter: reach * clamp(envelope) * (1 - twist), breath: Math.sin(state.breathPhase * Math.PI * 2) * amplitude,
+    counter: grounded ? reach * clamp(envelope) * (1 - twist) : 0,
+    ...(swing > 0 ? { freeArms: { counter: reach * strideWeight * (1 - twist), lift } } : {}),
+    breath: Math.sin(state.breathPhase * Math.PI * 2) * amplitude,
     envelope: clamp(envelope), run: clamp(run), forward: state.forward, exertion: state.exertion, belt: point(belt.x, belt.y) });
 }
 
@@ -290,9 +300,18 @@ export function playerEmptyHandSwingV188(bodyRig) {
   if (!motion?.active) return null;
   const s = bodyRig.scale, A = M.armSwing, run = motion.run;
   const reach = (A.walk + (A.run - A.walk) * run) * s, lift = (A.elbowLiftWalk + (A.elbowLiftRun - A.elbowLiftWalk) * run) * s;
-  const f = bodyRig.facing < 0 ? -1 : 1, c = motion.counter;
+  const f = bodyRig.facing < 0 ? -1 : 1, c = motion.freeArms?.counter ?? motion.counter;
+  const airborneLift = (motion.freeArms?.lift ?? 0) * s;
   // counter > 0: near foot ahead, so the near hand is behind and the far hand ahead.
-  const hand = sign => { const forward = sign * c; return point(f * forward * reach, -lift * Math.max(0, forward) ** 2 - .35 * lift * Math.max(0, -forward) ** 2); };
+  const hand = sign => {
+    const forward = sign * c;
+    // Open the forward forearm above the leading knee. The far wrist
+    // otherwise stays hidden inside the jacket for most of the jump.
+    const drive = Math.max(0, forward) * airborneLift * clamp(airborneLift / s);
+    return point(f * (forward * (reach + 9 * airborneLift) + 30 * drive),
+      -lift * Math.max(0, forward) ** 2 - .35 * lift * Math.max(0, -forward) ** 2
+      - airborneLift * (12 + 7 * forward) - 7 * drive);
+  };
   return { near: hand(-1), far: hand(1) };
 }
 

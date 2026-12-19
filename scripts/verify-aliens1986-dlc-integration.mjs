@@ -49,13 +49,14 @@ import {
   ALIENS1986_RASTER_SOURCE_SHA256_V128, ALIENS1986_RASTER_SOURCE_SUCCESSORS_V128, ALIENS1986_RASTER_SOURCE_ONLY_FILES_V128, reviewedAliens1986RasterDigestV128,
   ALIENS1986_RASTER_SOURCE_SHA256_V129, ALIENS1986_RASTER_SOURCE_SUCCESSORS_V129, ALIENS1986_RASTER_SOURCE_ONLY_FILES_V129, reviewedAliens1986RasterDigestV129,
   ALIENS1986_RASTER_SOURCE_SHA256_V130, ALIENS1986_RASTER_SOURCE_SUCCESSORS_V130, reviewedAliens1986RasterDigestV130,
+  ALIENS1986_RASTER_SOURCE_SUCCESSORS_V131, reviewedAliens1986RasterDigestV131, reviewedAliens1986RasterDigestV132,
   compileAliens1986RecoveryManifest, publicAliens1986DlcPathAdmission,
   reviewedAliens1986Recovery, verifyAliens1986DlcAdmissions, verifyAliens1986Runtime,
   verifyAliens1986RasterSourcesV116, reviewedAliens1986RasterDigestV117, reviewedAliens1986RasterDigestV118, reviewedAliens1986RasterDigestV119, reviewedAliens1986RasterDigestV120, reviewedAliens1986RasterDigestV121, reviewedAliens1986RasterDigestV122, reviewedAliens1986RasterDigestV123,
 } from './public-aliens1986-dlc-admissions.mjs';
 import { buildAliens1986Dlc } from './build-aliens1986-dlc.mjs';
 import {
-  renderAliens1986RasterV116, compileAliens1986RasterSupplementV117,
+  renderAliens1986RasterV116, parseAliens1986RegistryV116, compileAliens1986RasterSupplementV117,
   MANIFEST_PATH_V116, MANIFEST_SHA256_V116, SUPPLEMENT_PATH_V117, SUPPLEMENT_IDS_V117,
   compileAliens1986RasterSupplementV118, SUPPLEMENT_SHA256_V117, SUPPLEMENT_PATH_V118, SUPPLEMENT_IDS_V118,
   compileAliens1986RasterSupplementV119, SUPPLEMENT_SHA256_V118, SUPPLEMENT_PATH_V119, SUPPLEMENT_IDS_V119,
@@ -394,16 +395,22 @@ test('a built tree rejects the recovered corpus even when its files are valid', 
   await assert.rejects(verifyAliens1986DlcAdmissions(directory, { built: true }), /Changed Aliens 1986 runtime/);
 });
 
-test('the builder binds V130 while preserving V114 and all172 predecessors as an exact prefix', async t => {
+test('the builder binds presentation V132 with all 174 prior assets as an exact prefix', async t => {
   const output = await temp(t);
   const originalHtml = await readFile(join(root, ALIENS1986_RUNTIME_ROOT, 'game.html'));
   const derivative = await renderAliens1986RasterV116({ root });
   const result = await buildAliens1986Dlc(root, output);
   assert.equal(result.runtimeFiles, 2);
   assert.equal(result.rasterRevision, 116);
-  assert.equal(result.rasterAssetRevision, 130);
-  assert.equal(result.rasterExtensionRevision, 130);
-  assert.equal(result.rasterAssets, 174);
+  assert.equal(result.rasterAssetRevision, 132);
+  assert.equal(result.rasterExtensionRevision, 132);
+  const registry131=parseAliens1986RegistryV116(derivative.html).registry;
+  assert.equal(derivative.presentationExtensionRevision,132);
+  assert.equal(registry131['v131/raster-furniture-v131.mjs'].source,await readFile(join(root,'modules/aliens-1986/v131/raster-furniture-v131.mjs'),'utf8'));
+  assert.deepEqual(registry131['v131/raster-furniture-v131.mjs'].deps,{'../v116/sprite-loader-v116.mjs':'v116/sprite-loader-v116.mjs'});
+  assert.equal(registry131['preview/renderer.mjs'].source.split('installRasterFurnitureV131(Renderer,').length,2);
+  assert.ok(registry131['preview/renderer.mjs'].source.lastIndexOf('installRasterFurnitureV131(Renderer,')>registry131['preview/renderer.mjs'].source.lastIndexOf('installRasterDoorStatesV130(Renderer,'));
+  assert.equal(result.rasterAssets, 183);
   assert.equal(result.rasterAssets, derivative.assets.length);
   assert.equal(result.gameSha256, derivative.sha256);
   assert.deepEqual((await readdir(output)).sort(), ['assets', 'dlc']);
@@ -437,9 +444,11 @@ test('the builder binds V130 while preserving V114 and all172 predecessors as an
   assert.deepEqual(derivative.assets.slice(170,172),v127Manifest.assets.map(({id,path,sha256,bytes})=>({id,path,sha256,bytes})));
   const v130Manifest = JSON.parse(await readFile(join(root, SUPPLEMENT_PATH_V130), 'utf8'));
   assert.equal(derivative.assets.slice(0, 172).length, 172);
-  assert.deepEqual(derivative.assets.slice(172), v130Manifest.assets.map(({id,path,sha256,bytes})=>({id,path,sha256,bytes})));
-  assert.deepEqual(derivative.assets.slice(172).map(asset=>asset.id), ['door-frame-damaged', 'door-frame-reinforced']);
-  for (const asset of [derivative.assets[172], derivative.assets[173], derivative.assets[0], derivative.assets[123], derivative.assets[130], derivative.assets[141], derivative.assets[147], derivative.assets[151], derivative.assets[155], derivative.assets[164], derivative.assets[166], derivative.assets[169], derivative.assets[170], derivative.assets[171]]) {
+  assert.deepEqual(derivative.assets.slice(172,174), v130Manifest.assets.map(({id,path,sha256,bytes})=>({id,path,sha256,bytes})));
+  assert.deepEqual(derivative.assets.slice(172,174).map(asset=>asset.id), ['door-frame-damaged', 'door-frame-reinforced']);
+  const frames = JSON.parse(await readFile(join(root,'docs/development/ALIENS1986_FRAMES_PASS16.json'),'utf8'));
+  assert.deepEqual(derivative.assets.slice(174),frames.assets.map(({id,path,sha256,bytes})=>({id,path,sha256,bytes})));
+  for (const asset of [derivative.assets[174],derivative.assets[172], derivative.assets[173], derivative.assets[0], derivative.assets[123], derivative.assets[130], derivative.assets[141], derivative.assets[147], derivative.assets[151], derivative.assets[155], derivative.assets[164], derivative.assets[166], derivative.assets[169], derivative.assets[170], derivative.assets[171]]) {
     const bytes = await readFile(join(output, asset.path));
     await writeFile(join(output, asset.path), Buffer.from('unreviewed raster change'));
     await assert.rejects(verifyAliens1986Runtime(output, { built: true }), /Changed Aliens 1986 raster bytes/);
@@ -528,7 +537,7 @@ test('the builder binds V130 while preserving V114 and all172 predecessors as an
     await assert.rejects(verifyAliens1986Runtime(output, { built }), /Aliens 1986 V123 raster symlink/);
     await rm(missingV123);
     await cp(join(root, ALIENS1986_RASTER_ASSET_FILES_V123[1]), missingV123);
-    assert.equal((await verifyAliens1986Runtime(output, { built })).rasterAssets, 174);
+    assert.equal((await verifyAliens1986Runtime(output, { built })).rasterAssets, 183);
   }
 });
 
@@ -1021,7 +1030,15 @@ test('V123 through V130 continue only the derivative through their exact publish
   assert.equal(v129Endpoint,ALIENS1986_RASTER_SOURCE_SUCCESSORS_V129[path].currentSha256);
   assert.deepEqual(Object.keys(ALIENS1986_RASTER_SOURCE_SUCCESSORS_V130),[path]);
   assert.equal(v129Endpoint,ALIENS1986_RASTER_SOURCE_SUCCESSORS_V130[path].previousSha256);
-  assert.equal(reviewedAliens1986RasterDigestV130(path,v129Endpoint),hash(await readFile(join(root,path))));
+  const v130Endpoint=reviewedAliens1986RasterDigestV130(path,v129Endpoint);
+  assert.equal(v130Endpoint,ALIENS1986_RASTER_SOURCE_SUCCESSORS_V130[path].currentSha256);
+  assert.deepEqual(Object.keys(ALIENS1986_RASTER_SOURCE_SUCCESSORS_V131),[path]);
+  assert.equal(v130Endpoint,ALIENS1986_RASTER_SOURCE_SUCCESSORS_V131[path].previousSha256);
+  const v131Endpoint=reviewedAliens1986RasterDigestV131(path,v130Endpoint);
+  assert.equal(v131Endpoint,ALIENS1986_RASTER_SOURCE_SUCCESSORS_V131[path].currentSha256);
+  assert.equal(reviewedAliens1986RasterDigestV132(path,v131Endpoint),hash(await readFile(join(root,path))));
+  for(const ancestor of [ALIENS1986_RASTER_SOURCE_SUCCESSORS_V123[path].currentSha256,v124Endpoint,v125Endpoint,v126Endpoint,v127Endpoint,v128Endpoint,v129Endpoint,ALIENS1986_RASTER_SOURCE_SUCCESSORS_V131[path].currentSha256])
+    assert.throws(()=>reviewedAliens1986RasterDigestV131(path,ancestor),/Broken Aliens 1986 V131 presentation predecessor/);
   for(const ancestor of [ALIENS1986_RASTER_SOURCE_SUCCESSORS_V123[path].currentSha256,v124Endpoint,v125Endpoint,v126Endpoint,v127Endpoint,v128Endpoint])
     assert.throws(()=>reviewedAliens1986RasterDigestV130(path,ancestor),/Broken Aliens 1986 V130 presentation predecessor/);
   for(const ancestor of [ALIENS1986_RASTER_SOURCE_SUCCESSORS_V123[path].currentSha256,v124Endpoint,v125Endpoint,v126Endpoint,v127Endpoint])

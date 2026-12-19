@@ -1,0 +1,416 @@
+{
+  "schema": 1,
+  "version": "0.10.16",
+  "date": "2026-12-14",
+  "parentCommit": "9f72a6bfc655f2bec3d70d606c4a020e79d8817f",
+  "newOriginalPngs": 10,
+  "successfulImageCalls": 10,
+  "supersededCandidates": [],
+  "refusedNewAssetIds": [],
+  "generator": "image_gen",
+  "transparentBackground": true,
+  "pixelEditing": false,
+  "canonicalOneToOneCertified": false,
+  "projectSources": [
+    {
+      "path": "dlc/sea-of-sorrows/data/campaign.json",
+      "sha256": "9e6a975031967dc2a18709f24e6cc23523c2418c827c8af6ac09a63e6a0bddf0"
+    },
+    {
+      "path": "dlc/sea-of-sorrows/src/core.js",
+      "sha256": "987dfd21417803619c2dfbe655f9daba090684d88a27ae3f406cf7988fb7001d"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker.png",
+      "sha256": "2122dd795b37a0f8ef0b6f441861eb0d03f960986a37b3996285bc3937d5563c"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/equipment/medkit.png",
+      "sha256": "1d9f947ea9474df00034ff368669ac492c6a203416f1eda5455e68d7065c0b3c"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/equipment/filter.png",
+      "sha256": "3b7163bc5afa46c14ff819fd51bd20f7be31d2831ce8b2debeb140e4b90a3753"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/equipment/tracker.png",
+      "sha256": "941fe7967be24b45d50c2bfd9f9b0cefed5edf0e828b49fcdcf65e0a4b27bf1c"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker-medical-gown.png",
+      "sha256": "b2b55de00f85e0bc2df551e88ec3dbe3fa64782f10516771689a261b6a3476d4"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/parasites/normal.png",
+      "sha256": "e4a69f08d08619d30f871ac41e275f5ddeaf13e64e720be0191550434a00e12d"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/parasites/royal.png",
+      "sha256": "c4ea5e393a2e481ef6e47a08132a0a0e440d8b7c1d581c0416ced3ab34566690"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/survey.png",
+      "sha256": "e9427cdb48e7342332010b6b6f0c25b92932b7c312b75d0b0c47a5ac3a45f101"
+    },
+    {
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/medical.png",
+      "sha256": "325e5622bd318fbcda739d68d546271245632d251f537c50317a855501fbd649"
+    }
+  ],
+  "assets": [
+    {
+      "id": "characters/decker-medkit",
+      "label": "Decker · Utiliser la trousse",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker-medkit.png",
+      "sha256": "0a711ffab0ddf5ad18994791b27e7537daee713ee056fdcfc408fff29aafc9e6",
+      "sizeBytes": 1733605,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Accepted use of medkit. Figure holds the field item.",
+      "adaptation": "Original interpretation for this project. Appearance is not certified.",
+      "roomIds": [
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s30",
+        "s31",
+        "s32",
+        "s33",
+        "s34",
+        "s35",
+        "s36",
+        "s37",
+        "s38",
+        "s39",
+        "s40",
+        "s41",
+        "s42",
+        "s43",
+        "s44",
+        "s45",
+        "s46",
+        "s47",
+        "s48",
+        "s49",
+        "s50"
+      ],
+      "prompt": "Create the next body pose of the same adult male from reference 1 for a 2D side-scrolling game. Match his face and brown jacket, charcoal shirt, black work trousers, dark leather combat boots, cross-body satchel and shoulder strap exactly. Keep him standing upright, three quarter profile looking RIGHT, both feet planted like the first sprite. Preserve existing camera angle, leg lengths and head-to-body ratio. This is a NONCOMBAT gesture, show the entire character and ONLY the tool from reference 2. He has just opened a tiny olive first-aid satchel like the second reference, resting against his waist. One hand supports the green satchel while his other hand brings up a small roll of white gauze bandage from the open satchel. He looks down at the bandage. Calm practical pose, no wounds. One single standalone PNG on transparent background with transparent margins, isolated complete cutout. No text, titles, watermark, frame, floor shadow, lighting halo or additional scenery. Keep the painterly game sprite style with the same color palette, practical materials, realistic anatomy and controlled neutral lighting as the supplied artwork. Keep full silhouette, without cropping or clipping.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/characters/decker.png",
+        "dlc/sea-of-sorrows-visual/sprites/equipment/medkit.png"
+      ]
+    },
+    {
+      "id": "characters/decker-filter",
+      "label": "Decker · Ajuster le masque",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker-filter.png",
+      "sha256": "acd0d0e0db8bf142fad8018bc4e7f654e3f4ee1b44cca7c4ae37d52defa82858",
+      "sizeBytes": 1701523,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Accepted use of filter. Figure holds the field item.",
+      "adaptation": "Original interpretation for this project. Appearance is not certified.",
+      "roomIds": [
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s30",
+        "s31",
+        "s32",
+        "s33",
+        "s34",
+        "s35",
+        "s36",
+        "s37",
+        "s38",
+        "s39",
+        "s40",
+        "s41",
+        "s42",
+        "s43",
+        "s44",
+        "s45",
+        "s46",
+        "s47",
+        "s48",
+        "s49",
+        "s50"
+      ],
+      "prompt": "Create the next body pose of the same adult male from reference 1 for a 2D side-scrolling game. Match his face and brown jacket, charcoal shirt, black work trousers, dark leather combat boots, cross-body satchel and shoulder strap exactly. Keep him standing upright, three quarter profile looking RIGHT, both feet planted like the first sprite. Preserve existing camera angle, leg lengths and head-to-body ratio. This is a NONCOMBAT gesture, show the entire character and ONLY the tool from reference 2. He wears the snug half-face respirator from the second reference, covering nose and mouth. His upper face and eyes remain visible. He lifts one hand to the olive circular filter canister on his cheek, his other hand supports the other side of the mask. No other equipment. One single standalone PNG on transparent background with transparent margins, isolated complete cutout. No text, titles, watermark, frame, floor shadow, lighting halo or additional scenery. Keep the painterly game sprite style with the same color palette, practical materials, realistic anatomy and controlled neutral lighting as the supplied artwork. Keep full silhouette, without cropping or clipping.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/characters/decker.png",
+        "dlc/sea-of-sorrows-visual/sprites/equipment/filter.png"
+      ]
+    },
+    {
+      "id": "characters/decker-tracker",
+      "label": "Decker · Lire le détecteur",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker-tracker.png",
+      "sha256": "1ea3d172f4fce9409ea464d80dae3e2e519cb572eaccc96e6a683e47d753a0fb",
+      "sizeBytes": 1756578,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Accepted use of tracker. Figure holds the field item.",
+      "adaptation": "Original interpretation for this project. Appearance is not certified.",
+      "roomIds": [
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s30",
+        "s31",
+        "s32",
+        "s33",
+        "s34",
+        "s35",
+        "s36",
+        "s37",
+        "s38",
+        "s39",
+        "s40",
+        "s41",
+        "s42",
+        "s43",
+        "s44",
+        "s45",
+        "s46",
+        "s47",
+        "s48",
+        "s49",
+        "s50"
+      ],
+      "prompt": "Create the next body pose of the same adult male from reference 1 for a 2D side-scrolling game. Match his face and brown jacket, charcoal shirt, black work trousers, dark leather combat boots, cross-body satchel and shoulder strap exactly. Keep him standing upright, three quarter profile looking RIGHT, both feet planted like the first sprite. Preserve existing camera angle, leg lengths and head-to-body ratio. This is a NONCOMBAT gesture, show the entire character and ONLY the tool from reference 2. With both arms bent, the surveyor reads a small vintage electronic survey instrument held just in front of him at upper abdomen height in both hands. The bulky olive box has a dark green monitor turned slightly up facing him, exactly like the second reference. His eyes look down at this screen. No other gear. One single standalone PNG on transparent background with transparent margins, isolated complete cutout. No text, titles, watermark, frame, floor shadow, lighting halo or additional scenery. Keep the painterly game sprite style with the same color palette, practical materials, realistic anatomy and controlled neutral lighting as the supplied artwork. Keep full silhouette, without cropping or clipping.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/characters/decker.png",
+        "dlc/sea-of-sorrows-visual/sprites/equipment/tracker.png"
+      ]
+    },
+    {
+      "id": "characters/decker-medical-seated",
+      "label": "Decker · Assis dans l’infirmerie",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker-medical-seated.png",
+      "sha256": "4fcdf7774e50d2628927af1c78138a48a9684684e3f18294616b719739e68294",
+      "sizeBytes": 1995430,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Medical arrival in s03. Stool and movement are a visual interpretation.",
+      "adaptation": "Original interpretation for this project. Appearance is not certified.",
+      "roomIds": [
+        "s03"
+      ],
+      "prompt": "Use the supplied game sprite to create a transitional medical scene pose of the same adult male. Keep his face, physique, complete opaque blue-grey knee-length hospital gown, both slippers, short dark hair and three-quarter profile facing RIGHT. Both feet planted flat, head and feet both in the frame. Portrait aspect 2:3. He is sitting up on a compact dark grey medical stool. His knees are bent at 90 degrees. The gown drapes fully over the knees. Both hands rest on his thighs as if preparing to get up, his shoulders slightly rounded. Include the entire metal stool with a dark rectangular cushioned seat and four short metal legs. One single standalone PNG on transparent background with transparent margins, isolated complete cutout. No text, titles, watermark, frame, floor shadow, lighting halo or additional scenery. Keep the painterly game sprite style with the same color palette, practical materials, realistic anatomy and controlled neutral lighting as the supplied artwork. Keep full silhouette, without cropping or clipping.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker-medical-gown.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/characters/decker-medical-gown.png"
+      ]
+    },
+    {
+      "id": "characters/decker-medical-rising",
+      "label": "Decker · Lever du patient",
+      "path": "dlc/sea-of-sorrows-visual/sprites/characters/decker-medical-rising.png",
+      "sha256": "5023e964cc308767d967557e503966b0e939cfe1a893403e20b5c2fa7667136e",
+      "sizeBytes": 1725156,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Medical arrival in s03. Stool and movement are a visual interpretation.",
+      "adaptation": "Original interpretation for this project. Appearance is not certified.",
+      "roomIds": [
+        "s03"
+      ],
+      "prompt": "Use the supplied game sprite to create a transitional medical scene pose of the same adult male. Keep his face, physique, complete opaque blue-grey knee-length hospital gown, both slippers, short dark hair and three-quarter profile facing RIGHT. Both feet planted flat, head and feet both in the frame. Portrait aspect 2:3. He is halfway through rising to stand up. Both knees remain slightly bent, torso leaning forward, head lifted, hands pressing against thighs just above the knees, transitions naturally toward the standing pose. Do not include a stool, chair or any equipment. One single standalone PNG on transparent background with transparent margins, isolated complete cutout. No text, titles, watermark, frame, floor shadow, lighting halo or additional scenery. Keep the painterly game sprite style with the same color palette, practical materials, realistic anatomy and controlled neutral lighting as the supplied artwork. Keep full silhouette, without cropping or clipping.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/characters/decker-medical-gown.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/characters/decker-medical-gown.png"
+      ]
+    },
+    {
+      "id": "parasites/normal-inhale",
+      "label": "Respiration · Elway",
+      "path": "dlc/sea-of-sorrows-visual/sprites/parasites/normal-inhale.png",
+      "sha256": "173f7cb694eabadf8dc5c438aec469cdf940eee0e0aafc25e9c9b8e872f1a2c4",
+      "sizeBytes": 1917901,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Visual breathing phase during active transport. The 1.27 ratio belongs to the game.",
+      "adaptation": "Original interpretation for this project. Appearance is not certified.",
+      "roomIds": [
+        "s11",
+        "s34",
+        "s35",
+        "s36",
+        "s37",
+        "s45",
+        "s46",
+        "s49",
+        "s50"
+      ],
+      "prompt": "Edit only the supplied game sprite to draw its alternate animation keyframe. Show the single same fictional organism alone, isolated, no host, nobody else, no blood. The second frame shows the central rounded abdomen softly inflated for an inhale, fingers flexed inwards a little, paired sacs slightly fuller, the long segmented tail curving a little higher but still arching to the right. Keep the same number of fingers and segmentation, the exact central pivot, perspective, colors and widths, same 3:2 frame. Preserve the narrow, separated joints and brown highlights. One single standalone PNG on transparent background with transparent margins, isolated complete cutout. No text, titles, watermark, frame, floor shadow, lighting halo or additional scenery. Keep the painterly game sprite style with the same color palette, practical materials, realistic anatomy and controlled neutral lighting as the supplied artwork. Keep full silhouette, without cropping or clipping.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/parasites/normal.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/parasites/normal.png"
+      ]
+    },
+    {
+      "id": "parasites/royal-inhale",
+      "label": "Respiration · Adams",
+      "path": "dlc/sea-of-sorrows-visual/sprites/parasites/royal-inhale.png",
+      "sha256": "de7e1ce1784a3995f33f5122c0b611f04b0f035b48ec035aeb6939cbbc1be8a4",
+      "sizeBytes": 2072097,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "Visual breathing phase during active transport. The 1.27 ratio belongs to the game.",
+      "adaptation": "Original interpretation for this project. Appearance is not certified.",
+      "roomIds": [
+        "s11",
+        "s34",
+        "s35",
+        "s36",
+        "s37",
+        "s45",
+        "s46",
+        "s49",
+        "s50"
+      ],
+      "prompt": "Edit only the supplied game sprite to draw its alternate animation keyframe. Show the single same fictional organism alone, isolated, no host, nobody else, no blood. The second frame shows the central rounded abdomen softly inflated for an inhale, fingers flexed inwards a little, paired sacs slightly fuller, the long segmented tail curving a little higher but still arching to the right. Keep the same number of fingers and segmentation, the exact central pivot, perspective, colors and widths, same 3:2 frame. Preserve the translucent webbing between the finger bases, the warm, pale caramel color, and the thick central ridge. One single standalone PNG on transparent background with transparent margins, isolated complete cutout. No text, titles, watermark, frame, floor shadow, lighting halo or additional scenery. Keep the painterly game sprite style with the same color palette, practical materials, realistic anatomy and controlled neutral lighting as the supplied artwork. Keep full silhouette, without cropping or clipping.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/parasites/royal.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/parasites/royal.png"
+      ]
+    },
+    {
+      "id": "decor/audio-crawler",
+      "label": "Véhicule de relevé · variante audio",
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/audio-crawler.png",
+      "sha256": "ec3440ded752366b2ff3d3572d508ee96fe5746e86792b7b46c0a0729ece9bba",
+      "sizeBytes": 2575639,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "AUDIO-SAMPLE in the project bible. Optional audio note with no placement in the novel campaign.",
+      "adaptation": "Original interpretation for this project. Appearance is not certified.",
+      "roomIds": [
+        "s01",
+        "s02"
+      ],
+      "prompt": "Use the supplied project sprite to guide color, materials, tracks, lamps and utilitarian proportions. Draw one new enclosed compact industrial survey crawler, a science-fiction tracked two-seat vehicle with an open near-side passenger door and one access step clearly visible. Broad low sealed cab, two empty seats, old steel olive paint, warm ochre strip, flood lamp on the roof. Horizon-level three-quarter side view facing RIGHT. No crane, excavation arm, scoop or separate parts. No people. Wide 3:2 composition. One single standalone PNG on transparent background with transparent margins, isolated complete cutout. No text, titles, watermark, frame, floor shadow, lighting halo or additional scenery. Keep the painterly game sprite style with the same color palette, practical materials, realistic anatomy and controlled neutral lighting as the supplied artwork. Keep full silhouette, without cropping or clipping.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/survey.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/decor/survey.png"
+      ]
+    },
+    {
+      "id": "decor/audio-chair",
+      "label": "Fauteuil de l’infirmerie · variante audio",
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/audio-chair.png",
+      "sha256": "b0f22f46788376857ddafe3f43852d356b9b919f5eb664a8398b84160a9ebf12",
+      "sizeBytes": 2002902,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "AUDIO-SAMPLE in the project bible. Optional audio note with no placement in the novel campaign.",
+      "adaptation": "Original interpretation for this project. Appearance is not certified.",
+      "roomIds": [
+        "s08"
+      ],
+      "prompt": "Use the supplied project sprite for materials and style only. Show one original unoccupied medical transit chair in three-quarter side perspective, upright, olive-grey worn seat cushion, steel frame and headrest, loosely resting canvas safety seat belt across the seat. One small folded footrest. This is a single seated chair on a pedestal base, no wheels, no bed, no monitor, no tools, no people, no hoses. One single standalone PNG on transparent background with transparent margins, isolated complete cutout. No text, titles, watermark, frame, floor shadow, lighting halo or additional scenery. Keep the painterly game sprite style with the same color palette, practical materials, realistic anatomy and controlled neutral lighting as the supplied artwork. Keep full silhouette, without cropping or clipping.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/decor/medical.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/decor/medical.png"
+      ]
+    },
+    {
+      "id": "decor/audio-hood",
+      "label": "Cagoule de toile · variante audio",
+      "path": "dlc/sea-of-sorrows-visual/sprites/decor/audio-hood.png",
+      "sha256": "cbcc03f5745ead719548a25508364e42ae6f23fa57cbf0ac4b63934e338a451f",
+      "sizeBytes": 2539803,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "sourceFact": "AUDIO-SAMPLE in the project bible. Optional audio note with no placement in the novel campaign.",
+      "adaptation": "Original interpretation for this project. Appearance is not certified.",
+      "roomIds": [
+        "s05",
+        "s07"
+      ],
+      "prompt": "Use the supplied project sprite for materials and style only. An empty, plain, soft dark charcoal canvas cloth hood lies on its side in loose folds, open on the bottom end, stitched along the top, no eye holes and no insignia. Make it read clearly as a soft completely empty sack with a hemispherical top. Fine fabric weave with subtle olive highlights. No people or mannequins, no other objects. One single standalone PNG on transparent background with transparent margins, isolated complete cutout. No text, titles, watermark, frame, floor shadow, lighting halo or additional scenery. Keep the painterly game sprite style with the same color palette, practical materials, realistic anatomy and controlled neutral lighting as the supplied artwork. Keep full silhouette, without cropping or clipping.",
+      "referenceSourcePath": "dlc/sea-of-sorrows-visual/sprites/equipment/medkit.png",
+      "referenceImages": [
+        "dlc/sea-of-sorrows-visual/sprites/equipment/medkit.png"
+      ]
+    }
+  ]
+}

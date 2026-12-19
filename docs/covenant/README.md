@@ -1,3 +1,21 @@
+# État courant — 12 décembre 2026
+
+La [galerie V026](BIBLE_COVENANT_V026.html) réunit une radio de terrain, une caisse, deux silhouettes de fougère et un tronc. **Dix-sept emplacements de sept salles** reçoivent ces cinq PNG sans modification des collisions ni des sauvegardes. Les quatre familles correspondent aux lignes 18, 49, 51 et 73 de la feuille Props du [classeur V017](BIBLE_COVENANT_V017.xlsx). Les quinze autres occurrences gardent le rendu natif.
+
+La [bible V026](BIBLE_COVENANT_V026.md) et son [index JSON](BIBLE_COVENANT_V026.json) comptent 208 originaux, dont 152 dans le rendu et 56 au catalogue. Les 14 cycles de marche couvrent 13 groupes. Sept profils mobiles restent sans marche PNG et quatre profils jouables sans course PNG. Les illustrations adaptent les dessins du jeu. Aucune fidélité 1:1 au film n’est certifiée.
+
+Le [rapport de contrôle](qa/v026/browser.json) couvre les 17 emplacements avec les PNG chargés et en cas d’échec de chargement, sur ordinateur et sur mobile émulé. Pour vérifier le classeur, les originaux et la concordance des trois documents, exécuter `python -B scripts/build-covenant-bible-v026.py --check` à la racine du dépôt.
+
+---
+
+## État au 10 décembre 2026
+
+La bible de cette passe était **V025 : 203 PNG, 147 admis au rendu, 56 au catalogue**, 14 objets de cycles / 13 groupes de marche. [Le reçu PASS8](CONTINUATION_PASS8_20261210.json) conserve ce comptage : aucun nouveau cycle Covenant n’est promu. Un lot de course de Daniels s’est arrêté après le refus d’une phase ; les sept résultats déjà soumis restent hors production, sans nouvelle tentative.
+
+Les trois vues intermédiaires de l’iris restent ouvertes : les passages natifs du Juggernaut sont des arches, sans consommateur identifié pour cet iris. Aucun remplacement de porte ou raccord physique n’est inventé. Les 203 PNG historiques correspondent toujours à leurs empreintes V025. Les sections antérieures ci-dessous conservent leurs comptes historiques.
+
+---
+
 # Alien: Covenant — continuation V018
 
 La continuation ajoute **un sas latéral orange retenu au catalogue**. La grande porte terminale est conservée séparément comme **candidat documentaire à réviser** : son rapport de silhouette vaut 2,319:1 pour une cible indicative d’environ 2,8:1 (écart −17,17 %) et son graphisme rouge reste à reprendre. La famille de décor n’est pas déclarée terminée.

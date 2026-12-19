@@ -59,7 +59,7 @@ test('source utilities are admitted only by exact source paths', () => {
   assert.equal(isMerVisualSourceOnly20261126(path), false, 'Unpinned tools retain the ordinary private-text guard.');
   assert.equal(merVisualPathAdmission20261126('unrelated/file.js'), null);
   assert.equal(merVisualPathAdmission20261126('docs/mer-des-chagrins-20261126/canvas/secret.txt'), false);
-  for (const member of ['BIBLE_COMPLETION_20261126.md', 'BIBLE_COMPLETION_20261126.json', 'GENERATION_0_10_3.json', 'VALIDATION_0_10_3.json', 'canvas-0.10.3/medical-queen.png', 'GENERATION_0_10_4.json', 'VALIDATION_0_10_4.json', 'canvas-0.10.4/states-and-world.png', 'GENERATION_0_10_5.json', 'VALIDATION_0_10_5.json', 'canvas-0.10.5/armed-gaits.png', 'canvas-0.10.5/states-portals.png']) {
+  for (const member of ['BIBLE_COMPLETION_20261126.md', 'BIBLE_COMPLETION_20261126.json', 'GENERATION_0_10_3.json', 'VALIDATION_0_10_3.json', 'canvas-0.10.3/medical-queen.png', 'GENERATION_0_10_4.json', 'VALIDATION_0_10_4.json', 'canvas-0.10.4/states-and-world.png', 'GENERATION_0_10_5.json', 'VALIDATION_0_10_5.json', 'canvas-0.10.5/armed-gaits.png', 'canvas-0.10.5/states-portals.png', 'GENERATION_0_10_6.json', 'VALIDATION_0_10_6.json', 'canvas-0.10.6/interior-terrain-0.10.6.png', 'GENERATION_0_10_7.json', 'VALIDATION_0_10_7.json', 'GENERATION_0_10_8.json', 'VALIDATION_0_10_8.json', 'GENERATION_0_10_9.json', 'VALIDATION_0_10_9.json', 'GENERATION_0_10_10.json', 'VALIDATION_0_10_10.json', 'GENERATION_0_10_11.json', 'VALIDATION_0_10_11.json']) {
     const source = 'docs/mer-des-chagrins-20261126/' + member;
     assert.equal(merVisualPathAdmission20261126(source), true);
     assert.equal(merVisualPathAdmission20261126(source, { built: true }), false);
@@ -68,6 +68,8 @@ test('source utilities are admitted only by exact source paths', () => {
   assert.equal(merVisualPathAdmission20261126('docs/mer-des-chagrins-20261126/canvas-0.10.4/secret.txt'), false);
   assert.equal(merVisualPathAdmission20261126('docs/mer-des-chagrins-20261126/canvas-0.10.5/secret.txt'), false);
   assert.equal(merVisualPathAdmission20261126('docs/mer-des-chagrins-20261126/canvas-0.10.5/extra.png'), false);
+  assert.equal(merVisualPathAdmission20261126('docs/mer-des-chagrins-20261126/canvas-0.10.6/secret.txt'), false);
+  assert.equal(merVisualPathAdmission20261126('docs/mer-des-chagrins-20261126/canvas-0.10.6/extra.png'), false);
 });
 
 test('copy publishes only reviewed runtime, excluding both manifests', async t => {

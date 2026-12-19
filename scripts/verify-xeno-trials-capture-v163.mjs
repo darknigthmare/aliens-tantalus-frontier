@@ -181,7 +181,7 @@ function captureEventTarget(extra={}){
   emit(type,event={}){for(const fn of [...(listeners.get(type)||[])])fn({preventDefault(){},stopPropagation(){},...event});},
   closest(){return null;},click(){if(!this.disabled){this.clicks=(this.clicks||0)+1;this.onclick?.();}}},extra);
 }
-function captureRuntimeHost(config={}){
+function captureRuntimeHost(config={}, {captureAtlas=true}={}){
  const win=captureEventTarget(),doc=captureEventTarget({hidden:false,hasFocus:()=>true});
  const context=new Proxy({measureText:s=>({width:String(s).length*8}),createLinearGradient:()=>({addColorStop(){}}),
   createRadialGradient:()=>({addColorStop(){}})},{get:(o,k)=>o[k]??(()=>{})});
@@ -196,7 +196,10 @@ function captureRuntimeHost(config={}){
  const requestAnimationFrame=fn=>{queue.set(++serial,fn);return serial;};
  const runtime=createXenoTrialsRuntimeV96({canvas,window:win,document:doc,controlsRoot:root,
   config:{playerId:'prowler',opponentId:'import-game-dd-wy-commando',stageId:'tantalus-cargo',seed:153,difficulty:'hard',roundSeconds:120,...config},
-  loadImage:async path=>images.get(path)||{naturalWidth:1024,naturalHeight:1024,complete:true},
+  loadImage:async path=>{
+   if(!captureAtlas && atlases.some(a=>a.path===path)) throw Error('Optional capture atlas unavailable');
+   return images.get(path)||{naturalWidth:1024,naturalHeight:1024,complete:true};
+  },
   requestAnimationFrame,cancelAnimationFrame:id=>queue.delete(id)});
  ui.runtime=runtime;
  const frame=(count=1,deltaMs=1000/120)=>{for(let i=0;i<count;i++){time+=deltaMs;for(const[id,fn]of [...queue])if(queue.delete(id))fn(time);}};
@@ -206,6 +209,51 @@ function captureRuntimeHost(config={}){
    for(let i=0;i<1200&&runtime.getState().presentation.blocksSimulation;i++)frame();
    assert.equal(runtime.getState().presentation.blocksSimulation,false);frame(2);}
  };
+}
+for(const captureAtlas of [false,true]){
+ test('CPU capture keeps every rendered target pose through guard escape '+(captureAtlas?'with the V163 atlas':'on the native fallback'),async()=>{
+  const h=captureRuntimeHost({playerId:'import-game-dd-wy-commando',opponentId:'prowler',seed:1},{captureAtlas});
+  try{
+   await h.start();
+   const seen=new Set();
+   let hold,guard=false,released;
+   for(let i=0;i<160;i++){
+    // Sample coarse RAF intervals. Damage to the captive must not replace the
+    // current reception, hold or release with a generic defense animation.
+    h.frame(1,100);
+    const m=h.runtime.getState();
+    if(!hold)hold=m.grappleV153;
+    if(!hold||m.tick<=hold.bornTick)continue;
+    assert.equal(hold.target,'player');
+    const age=m.tick-hold.bornTick;
+    if(m.grappleV153){
+     assert.equal(m.grappleV153.id,hold.id);
+     if(!guard&&age>=48){h.key('KeyS');guard=true;}
+    }else{
+     released=m.events.find(e=>e.type==='grapple-end-v153'&&e.grappleId===hold.id);
+     assert.equal(released?.reason,'escaped');
+     if(m.tick-released.tick>=30)break;
+    }
+    const target=m.rigViewsV154.find(v=>v.side==='player');
+    const clip=released?'release':m.grappleV153.escapeProgress?'struggle':'restraint';
+    // V163 switches in only when the captor has landed.
+    if(captureAtlas&&(released||m.fighters[1].y===0)){
+     assert.equal(target?.captureV163?.grappleId,hold.id);
+     assert.equal(target.captureV163.role,'captive');
+     assert.equal(target.captureV163.phase,released?'recovery':'capture');
+     assert.equal(target.restraintPoseV156,undefined);
+    }else{
+     assert.equal(target?.clip,clip,'tick '+m.tick+' during '+clip);
+     assert.equal(target.restraintPoseV156?.stage,released?'rising':'lowering');
+     assert.equal(Boolean(target.captureReceptionV158),age/120<.36);
+     assert.equal(target.captureV163,undefined);
+    }
+    seen.add(age/120<.36?'reception':clip);
+   }
+   assert.deepEqual([...seen],['reception','restraint','struggle','release']);
+   assert.equal(h.runtime.getState().fighters[0].stats.grappleEscapesV153,1);
+  }finally{h.runtime.stop();}
+ });
 }
 async function nativePlayerCaptureForPause(h,{onAttempt}={}){
  await h.start();let move=null,guard=false;

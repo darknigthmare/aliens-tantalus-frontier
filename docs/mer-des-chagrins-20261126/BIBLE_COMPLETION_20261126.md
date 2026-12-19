@@ -1,6 +1,6 @@
 # La Mer des Chagrins — bible de complétion des huit domaines
 
-**Édition 0.10.5 : 152 PNG, dont 13 nouveaux, et 239 fiches détaillées.** Les 239 fiches et leurs contrats suivent toujours 576 travaux distincts. Chaque édition conserve ses chiffres, ses images et sa portée de preuve.
+**Édition visuelle 0.10.25 du 15 décembre 2026.** Le [plan local et les arrivées de Decker](#edition-01025) complètent l’exploration. Six fiches partielles progressent. Le registre reste à 542 travaux résolus sur 576.
 
 **Référence : édition visuelle 0.10.2, PR #58, commit `ff6d538b32f9eb8946f2d296df1b790bf479eef9`.** Ce complément recense les définitions et les images réellement présentes à ce checkpoint, puis détaille le travail restant pour personnages, lieux, armes, props, véhicules, vaisseaux, terrain et planètes. Le roman intégral n’a pas été confronté : le recensement de toutes ses omissions et la fidélité globale 1:1 restent ouverts.
 
@@ -23,6 +23,632 @@ La [version structurée](BIBLE_COMPLETION_20261126.json) conserve les placements
 | Fiches de production | 239 | 29 personnages/variantes, 50 lieux, 7 armes, 119 props, 5 véhicules, 5 vaisseaux, 22 terrains et 2 planètes. |
 
 Le manifeste de référence déclare 117 raccordements de monde et quatre images d’interface. Cela ne signifie pas 117 sprites observés dans chaque parcours : Silas, Muller, Dave et Pritchett ont un portrait mais aucun placement `room.cast` dans les 50 salles. Les mesures de rendu restent celles du reçu qui les a réellement observées.
+
+<a id="edition-01025"></a>
+
+## Édition 0.10.25 du 15 décembre 2026
+
+### Choisir une sortie sur le plan
+
+Dans le plan de la salle, sélectionner une sortie pour situer le passage, consulter ses conditions et repérer les allers simples. Le trajet suit les points calculés par le moteur. Si la voie est coupée, l’interface signale l’obstacle. Pour une sortie accessible, **Marquer ce passage** fixe la destination. **Effacer le repère** annule ce choix. Consulter une autre sortie laisse le repère en place.
+
+Les 113 passages orientés des 50 salles sont consultables dans les deux présentations. Les essais vérifient l’emplacement et l’état de chaque sortie sur des sauvegardes d’exploration. Une direction compte une fois, même si la liaison permet un retour. Le dessin d’un trajet jusqu’au seuil n’implique pas que la porte soit déverrouillée.
+
+### Decker en mouvement
+
+À l’arrivée, Decker lève le pied, enjambe le seuil et prend appui. Le geste dure 0,45 seconde. La marche reprend dès que le joueur se déplace. Une pause suspend le geste. Charger une partie évite de rejouer l’arrivée. Le mouvement réduit et une image manquante laissent la pose de repos disponible. L’arrivée médicale en s03 conserve son propre dessin.
+
+Les [trois nouveaux PNG](GENERATION_0_10_25.json) s’appuient sur le même dessin de marche. Ils couvrent douze arrivées sur sept liaisons avant équipement. La [galerie](../../dlc/sea-of-sorrows-visual/galerie.html) permet de comparer l’appui et la réception à vitesse normale, à mi-vitesse et au quart de la vitesse. Les 296 images déjà publiées et leurs métadonnées restent intactes.
+
+### Six relectures documentaires
+
+Le [relevé documentaire](VALIDATION_0_10_25.json#/supplementaryReferences) consigne les sources et dix-huit repères vérifiables. Il distingue le roman, l’adaptation audio et les notices secondaires.
+
+- Le [prologue fourni par Titan Books](https://www.avpgalaxy.net/literature/aliens-novels/alien-sea-sorrows-preview/) décrit une prise au visage dans une vision de Decker. Les notices évoquent les deux patients. Le rapport de taille de 1,27 reste un réglage graphique du jeu.
+- Sur LV-178, les repères de 15 et 100 miles vers Rutledge correspondent à des contextes différents. Les positions de départ restent incertaines. Les distances du script audio relèvent de cette adaptation.
+- Sur Terre, les sources distinguent Chicago de New Cabrini. Le mode de transport entre la Commission et l’appartement reste inconnu. Le tram demeure une interprétation du jeu.
+- Les notices sur Manning et Rollins précisent le transport des patients et le transfert du spécimen vivant. La scène de s37 reste condensée en attendant la comparaison directe avec la fin du roman.
+
+### Mesures et limites
+
+| Indicateur | Avant | Après |
+| --- | ---: | ---: |
+| Passages sélectionnables avec guidage local | 0/113 | 113/113 |
+| Arrivées civiles avec les trois poses, deux présentations comprises | 0/24 | 24/24 |
+| Franchissement lisible en galerie | 0/1 | 1/1 |
+| PNG distincts | 296 | 299 |
+| Travaux d’animation résolus | 43/50 | 43/50 |
+
+Les [305 contrôles sous Chromium](VALIDATION_0_10_25.json) comprennent 226 sélections de sortie, quatre essais des commandes du plan, 71 essais d’arrivée et quatre lectures en galerie. Les essais d’arrivée regroupent les 24 passages comparés à l’édition précédente, 40 vues du premier seuil, quatre interruptions, deux arrivées médicales et un défaut de chargement simulé. Séparément, le moteur parcourt les 50 salles et les 33 objectifs dans les deux présentations.
+
+Le [registre](BIBLE_COMPLETION_20261126.json) conserve **542 travaux résolus sur 576 (94,10 %)**, **9 partiels** et **25 ouverts**. La fiche de Decker et cinq fiches documentaires progressent à statut constant. La relecture du tram ne fournit aucune preuve du véhicule décrit. Une traversée manuelle intégrale et la comparaison complète avec le roman restent à faire.
+
+<a id="edition-01024"></a>
+
+## Édition 0.10.24 du 15 décembre 2026
+
+### La traversée du couvain
+
+En s32, maintenir la commande de repérage près du passage entre les œufs déclenche un mouvement sur une seule coque, à droite du repère. Les quatre phases suivent les 2,5 secondes de l’objectif `o12-02`.
+
+| Progression | Dessin | Sous-titre sonore |
+| --- | --- | --- |
+| Début | Œuf fermé, déjà présent dans le projet | Pulsation sourde |
+| 20 % | La coiffe se tend | La membrane se tend |
+| 50 % | Les bords se séparent | L’œuf s’entrouvre |
+| 80 % | Les lobes se déploient | Souffle humide |
+
+Un écho accompagne l’ouverture sur le canal d’ambiance. Relâcher la commande suspend le mouvement. La reprise retrouve la même progression, y compris après sauvegarde. Une fois le repérage validé, le drapeau `brood_seen` maintient la coque ouverte. Le réglage de réduction des mouvements limite le changement au passage de la coque fermée à la coque ouverte en fin d’opération.
+
+La fiche `MER-PERS-egg-W02` se termine pour cette ouverture environnementale. Les autres œufs et la salle suivante conservent leur état. Aucune nouvelle créature n’apparaît. Le dessin de la membrane et l’interprétation sonore relèvent de l’adaptation du jeu.
+
+### Les gestes de Decker
+
+Quatre poses donnent à Decker une foulée de course avant équipement dans les salles s01, s02 et s04 à s09. Le test en s02 suit les deux directions jusqu’au retour au repos. Pour la seconde foulée, le premier dessin reprenait l’appui de la première. L’image conservée s’appuie sur le dessin de marche opposé.
+
+Deux autres poses montrent la main qui se lève, l’index tendu puis le retrait du bras. Ce geste suit la progression des interventions en s02, s04, s06 et s09. La fiche `MER-PERS-decker-W02` reste partielle, notamment pour les franchissements. Les proportions et les détails anatomiques peuvent varier entre deux dessins.
+
+### Mesures
+
+La [galerie](../../dlc/sea-of-sorrows-visual/galerie.html) permet d’arrêter les trois séquences, d’examiner les onze images distinctes et d’écouter les sons du couvain sur demande. Les [neuf nouveaux PNG](GENERATION_0_10_24.json) reprennent quatre références du projet. Les 287 images antérieures et leurs métadonnées sont conservées.
+
+Les [54 contrôles sous Chromium](VALIDATION_0_10_24.json) se répartissent entre 27 essais du couvain, dix essais de Decker, douze lectures en galerie et cinq signaux sonores. Les vingt vues du couvain couvrent cinq formats, deux présentations et les deux réglages du mouvement. Les essais comprennent aussi deux interruptions, quatre contrôles du périmètre et une simulation d’image indisponible. En parallèle, le moteur parcourt les 50 salles et les 33 objectifs dans chaque présentation.
+
+| Indicateur | Avant | Après |
+| --- | ---: | ---: |
+| Travaux d’animation | 42/50 | 43/50 |
+| Travaux MER-PERS | 68/74 | 69/74 |
+| Gestes d’exploration de Decker testés dans les deux présentations | 0/10 | 10/10 |
+| Phases du couvain avec son et sous-titre | 0/4 | 4/4 |
+| Séquences ajoutées à la galerie | 0/3 | 3/3 |
+| PNG distincts | 287 | 296 |
+
+Le [registre](BIBLE_COMPLETION_20261126.json) compte **542 travaux résolus sur 576 (94,10 %)**, **9 partiels** et **25 ouverts**. L’animation de l’œuf figure dans deux indicateurs et compte une seule fois au total. Une traversée manuelle intégrale et la comparaison avec le texte complet du roman restent à faire.
+
+<a id="edition-01023"></a>
+
+## Édition 0.10.23 du 15 décembre 2026
+
+### Trois silhouettes pour quatre rôles
+
+La [galerie](../../dlc/sea-of-sorrows-visual/galerie.html) permet de lire les mouvements, de les arrêter et de parcourir chaque séquence image par image. Les onze séquences des créatures utilisent vingt PNG distincts. Les neuf dessins déjà publiés gardent leurs octets et leurs coordonnées. Les [onze nouvelles poses](GENERATION_0_10_23.json) reprennent quatre références du projet.
+
+| Rôle | Nouveaux dessins | Mouvement observé |
+| --- | ---: | --- |
+| Adulte | 4 | Second appui, redressement, extension des bras, repli puis pose au sol en s29. |
+| Adulte de capture | 0 supplémentaire | Les mêmes images servent en s37. La silhouette repliée marque l’immobilisation. Le sujet reste vivant après le transfert en caisson. |
+| Facehugger libre | 5 | Deux appuis, pattes regroupées puis déployées, repli au sol en s50. Les parasites attachés gardent leur animation propre. |
+| Reine | 2 | La tête se lève, les bras se déploient, puis le buste s’abaisse. La reine reste sur place en s33. |
+
+L’appui au sol suit le bas de chaque silhouette. Pendant le saut, le pivot garde la ligne de repos du Facehugger et laisse les pattes en l’air. L’orientation suit le personnage du moteur. Les hauteurs de dessin tiennent compte de la posture. Les variations de perspective et les détails anatomiques restent des interprétations.
+
+### Essais et limites
+
+Les [observations sous Chromium](VALIDATION_0_10_23.json) couvrent 24 approches et huit vues issues de deux traversées du moteur. Sur les 32 vues, **1 215 observations** ont permis de contrôler les limites des silhouettes et 34 pauses. L’adulte ordinaire, la reine et le Facehugger passent par une chute et une pose au sol. La reprise d’une sauvegarde conserve l’issue enregistrée. Les essais de blocage de trois fichiers vérifient séparément le retour aux poses de base des quatre rôles.
+
+Le sujet de s37 s’immobilise puis repart au cours du parcours. Pour les quatre rôles, les contrôles de reprise partent aussi de copies de sauvegardes préparées au seuil d’immobilisation. Les comparaisons de cadence suivent chaque geste à neuf fréquences dans les deux présentations. Le moteur parcourt 50 salles et 33 objectifs par présentation. Le navigateur cible le rendu des rencontres. La traversée manuelle intégrale reste à faire.
+
+| Indicateur | Avant | Après |
+| --- | ---: | ---: |
+| Fiches d’animation des quatre rôles | 0/4 | 4/4 |
+| Travaux d’animation de la bible | 38/50 | 42/50 |
+| Travaux MER-PERS | 64/74 | 68/74 |
+| Gestes avec préparation, extension et retour aux neuf cadences | 0/72 | 72/72 |
+| Séquences des créatures lisibles dans la galerie | 0/11 | 11/11 |
+| PNG distincts | 276 | 287 |
+
+Le [registre](BIBLE_COMPLETION_20261126.json) compte **541 travaux résolus sur 576 (93,92 %)**, **9 partiels** et **26 ouverts**. Les trois indicateurs de la bible recouvrent les mêmes quatre résolutions. Les essais de cadence et les séquences de la galerie se comptent séparément. La comparaison intégrale avec le roman reste ouverte.
+
+<a id="edition-01022"></a>
+
+## Édition 0.10.22 du 15 décembre 2026
+
+### Le balisage de la tranchée
+
+En s21, la sonde marque l’entrée de la tranchée. L’excavateur reste près du balisage. Pendant les trois secondes du relevé `o07-02`, le bras descend et le godet se replie. La machine retrouve sa pose de repos avant la fin de l’opération. Une interruption conserve l’avancement du relevé. La reprise retrouve la pose correspondante, y compris après une sauvegarde.
+
+| Phase | Image de l’excavateur | Indication sonore et légende |
+| --- | --- | --- |
+| Mise en marche | `decor/excavator` | Pompe en marche |
+| Descente | `decor/excavator-lower` | Descente du bras |
+| Repli | `decor/excavator-curl` | Repli du godet |
+| Retour | `decor/excavator` | Retour du bras |
+
+Les [deux nouvelles poses](GENERATION_0_10_22.json) reprennent la cabine et la chenille de la machine d’origine. Le pivot commun et les deux axes de roue maintiennent le châssis en place malgré la différence de hauteur du bras. Les dents du godet atteignent le bord inférieur de la pose de descente. En mouvement réduit ou si une des deux images manque, l’excavateur garde sa pose de repos. Les trois autres salles conservent leur décor. La machine reste fixe et le relevé garde ses règles d’origine.
+
+### Deux secouristes identifiés au chapitre 3
+
+L’[extrait de l’édition Heyne](https://www.bic-media.com/books/content/shortened/9783641162610.epub) confirme les rôles de **Markowitz** et **Herschel** pendant l’accident du carottier, repris en s02. Markowitz apporte la trousse et soigne la blessure à la cuisse. Herschel rassure Decker et dégage le vêtement autour de la plaie. Les deux fiches de référence sont résolues pour cette intervention. Le devenir des deux secouristes et leur apparence restent à établir. Le rôle composite du jeu et la médecin du Carlyle restent distincts.
+
+Les [six relevés documentaires](VALIDATION_0_10_22.json#/civilReferences/reviews) séparent l’extrait, le sommaire anglais et la géographie contemporaine. Les trains du chapitre 1 desservent les villes de LV-178. Le trajet de la Commission à l’appartement sur Terre attend encore son passage. Les 47 jours du voyage ne donnent aucune distance. Les deux fiches géographiques restent partielles, tout comme la comparaison détaillée de la capture en s37.
+
+### Bilan des vérifications
+
+| Périmètre | Avant | Après |
+| --- | ---: | ---: |
+| Travaux MER-VEH | 6/8 | 7/8 |
+| Travaux MER-PERS | 62/74 | 64/74 |
+| Séries avec lecture animée dans la galerie | 0/25 | 25/25 |
+| Signaux sonores avec légende pendant le relevé | 0/4 | 4/4 |
+| PNG distincts | 274 | 276 |
+
+Le [registre](BIBLE_COMPLETION_20261126.json) compte **537 travaux résolus sur 576 (93,23 %)**, **12 partiels** et **27 ouverts**. Les deux soignants et le geste de fouille apportent les trois résolutions. Les commandes de la galerie et les retours sonores font l’objet de mesures séparées.
+
+Le [reçu de validation](VALIDATION_0_10_22.json) consigne 20 parcours de fouille sous Chromium, couvrant deux modes de présentation, deux orientations et cinq formats, avec un essai distinct de pause et de reprise. La galerie a joué les 25 séries sur quatre formats. Les deux parcours continus du moteur ont franchi 50 salles et 33 objectifs chacun. Une traversée intégrale sous navigateur et la comparaison du roman entier restent à faire.
+
+<a id="edition-01021"></a>
+
+## Édition 0.10.21 du 14 décembre 2026
+
+### Le meuble et le plan de l’appartement
+
+Dans les salles s09 et s17, deux mallettes opaques reposent sur le meuble avant la collecte. Une fois la réserve retirée, les quatre appuis restent apparents. Les deux états conservent la même hauteur de référence et le même point de contact au sol. Dans Chromium, les cinq formats d’écran, les deux modes et les deux réglages de mouvement donnent 80 observations. Le contrôle comprend quatre approches au clavier ou au toucher et deux essais du rendu de secours.
+
+Dans l’appartement de Decker en s05, la carte propose une fiche facultative de la dramatique audio. La [scène 3 du script de Dirk Maggs](https://m.media-amazon.com/images/G/02/AudibleUK/en_GB/cruk/email/merch/2019/May_AudibleNewcomersCompetition/ALIEN.pdf#page=4), au folio 3, décrit un sifflement suivi de la perte de connaissance de Decker. Le boîtier clair, la courbe turquoise et la bande ocre sont une interprétation graphique. Le PNG se charge à l’ouverture de la fiche. Il reste absent du décor et de l’inventaire de la campagne principale. Le contrôle de la carte concerne six salles et les deux présentations.
+
+### Sept relevés graphiques et vingt états consultables
+
+Le [relevé de validation](VALIDATION_0_10_21.json) relie chaque trait observé à une image, son empreinte, ses dimensions, ses pixels visibles, son pivot et son contrôle en jeu. Les références décrivent les dessins de la collection. Les formes, les matières et les couleurs n’établissent aucune correspondance officielle avec un film ou avec le roman.
+
+| Module | Traits observés sur les PNG | Salles de contrôle |
+| --- | --- | --- |
+| Acide | Bulles olive, flaque étendue puis contour discontinu | s48 |
+| Flamme | Pointe claire, volutes orange puis filet sinueux | s33 |
+| Mousse | Bulles ivoire, dôme puis anneau creux | s37 |
+| Impact | Point blanc, étoile puis fragments séparés | s43 |
+| Lueur ambrée | Pointe étroite, trois langues puis filets séparés | s48 |
+| Étincelles | Lueur diffuse, traits dorés puis points isolés | s18 et s31 |
+| Meuble | Deux mallettes sur les supports puis cadre vide | s09 et s17 |
+
+Dans la galerie, on peut sélectionner chaque phase des six effets et chaque état du meuble. Quatre formats d’écran ont couvert les vingt sélections, soit 80 contrôles. Les PNG restent téléchargeables séparément.
+
+### Commandes en paysage
+
+Dans les fenêtres basses en paysage, les commandes et la barre d’état disposent de leur propre espace. La zone de jeu occupe la hauteur restante après l’affichage de l’objectif. Sur quatorze formats tactiles de 480 × 320 à 1 024 × 440, les treize boutons sont accessibles en salle s17. Les 182 vérifications portent sur leur visibilité et la zone de contact au centre de chaque bouton.
+
+### Cadence et registre
+
+À 20 images par seconde, la flamme et la lueur ambrée perdaient leur début. À 24, leur phase centrale pouvait disparaître. Le contrôle à pas simulé porte sur trois effets, neuf cadences et deux présentations. Les trois phases sont observées dans **54 cas sur 54**, contre 46 auparavant. Le test vérifie l’ordre des images. Il ne chiffre pas les performances d’un appareil.
+
+Le [registre](BIBLE_COMPLETION_20261126.json) atteint **534 travaux résolus sur 576** dans le périmètre défini, soit **92,71 %**. Il reste 14 travaux partiels et 28 ouverts. Les identifiants commençant par `MER-PROP-` couvrent désormais **207 travaux résolus sur 207**, dont 90 visuels et 84 références. Les autres catégories gardent leurs propres critères. Les [deux nouveaux PNG](GENERATION_0_10_21.json) s’ajoutent aux 272 fichiers préservés pour un total de **274 PNG distincts**.
+
+Les deux traversées automatisées du moteur en Exploration valident 50 salles et 33 objectifs chacune sans reprise sur la partie active. Les contrôles ciblés du navigateur utilisent des sauvegardes et des fenêtres simulées. La comparaison complète du roman, la fidélité visuelle 1:1 et une traversée manuelle restent à vérifier.
+
+<a id="edition-01020"></a>
+
+## Édition 0.10.20 du 14 décembre 2026
+
+### La réception en salle s38
+
+La vitre sépare le personnel de la cargaison. À l’arrivée et pendant le transfert, le guichet reste vide. Quand l’objectif o17-01 est validé, une employée apparaît derrière la vitre. Sa présence est liée à cette livraison dans la salle s38. Le profil composite « Personnel » garde son identité originale et n’ajoute ni dialogue ni acteur à la distribution de la campagne.
+
+Les **17 profils humains distincts** ont chacun un dessin dédié, contre 16 auparavant. La tenue médicale de Decker ne crée pas une identité supplémentaire. Le nombre de placements statiques humains reste de treize. Les 48 relevés couvrent quatre états de la salle, trois formats d’écran, les deux modes de présentation et les deux réglages de mouvement. Le transfert a également été rejoué dans les deux modes avec une reprise de sauvegarde. Une image volontairement bloquée laisse la vitre visible.
+
+### Six effets en trois phases
+
+Les huit nouveaux dessins complètent quatre images existantes. L’acide et l’arc électrique avaient déjà trois phases dans la version 0.10.19. Le décompte atteint donc **6 effets sur 6**, contre 2 auparavant.
+
+| Effet | Salle de contrôle | Déroulement |
+| --- | --- | --- |
+| Flamme | s33 | La flamme s’allonge puis se dissipe en filets. |
+| Mousse | s37 | La mousse monte, s’étale et retombe en anneau. |
+| Impact | s43 | Le point lumineux grossit puis se disperse en fragments. |
+| Lueur ambrée | s48 | Un éclat bref apparaît, culmine puis se disperse. |
+
+Les essais de Chromium reprennent des sauvegardes et des événements du moteur en modes HYBRID et CLASSIC. Dans chaque cas, ils suivent l’apparition, le maximum, la dissipation et la disparition. Les huit cycles ont fourni 24 captures. Le réglage de mouvement réduit conserve l’image centrale pendant l’effet. Quatre essais ont bloqué la première image pour vérifier le repli. La mousse reste liée au temps simulé. Le brancard peut encore la masquer en partie.
+
+### Commandes sur petit écran
+
+Sur les écrans étroits, le lieu et la navigation occupent deux lignes. La pause prend la forme de deux barres. En salle s38, 127 contrôles de boutons sur 127 réussissent sur onze formats d’écran, contre 118 avant la correction. Chaque mesure vérifie les bords, l’espace du libellé et le pointage au centre. Les mêmes boutons reviennent sur plusieurs formats. La taille du canevas de jeu reste inchangée pour chaque paire.
+
+### Registre et limites
+
+Le [registre de 576 travaux](BIBLE_COMPLETION_20261126.json) compte **525 travaux résolus dans leur périmètre, 14 partiels et 37 ouverts**. La nouvelle figuration porte le volet visuel à 192 sur 199. Les quatre effets portent l’animation à 37 sur 50. La [fiche de production](GENERATION_0_10_20.json) identifie les **neuf nouveaux PNG** et leurs références. Les 263 images précédentes et leurs métadonnées sont préservées, pour un total de **272 PNG distincts**.
+
+Le [relevé de validation](VALIDATION_0_10_20.json) sépare les deux traversées continues du moteur de 50 salles et 33 objectifs des parcours ciblés du navigateur. Les fenêtres des appareils sont simulées dans Chromium. Une comparaison complète du roman, la fidélité visuelle 1:1 et une partie continue dans le navigateur restent à vérifier.
+
+<a id="edition-01019"></a>
+
+## Édition 0.10.19 du 14 décembre 2026
+
+### Trois rôles, deux silhouettes
+
+| Rôle | Ce qui apparaît en jeu | Limites |
+| --- | --- | --- |
+| Adulte | La pose de repos et un appui alternent selon la distance parcourue. L’arrêt, la pause et les mouvements réduits interrompent la cadence. | Deux dessins pour la marche. Les gestes complets et la chute restent à réaliser. |
+| Spécimen de la navette | En s37, le même dessin suit le spécimen encore mobile ou immobilisé. Après une capture réussie, il reste vivant dans le caisson et disparaît du sol. | Le test de perte, distinct du parcours réussi, déclenche volontairement l’échec. |
+| Reine | En s33, la reine reste ancrée. Elle change d’appui, relève la tête et revient au repos en suivant le temps du moteur. | Les deux nouvelles poses décrivent une alerte. La reine ne parcourt pas la salle. |
+
+Les deux silhouettes ont une pose finale distincte. Celle de la reine devient translucide lorsqu’elle passe devant Decker ou Manning et les masque en profondeur. Dans la vue latérale, l’équipe apparaît devant la reine au sol. Le dessin vectoriel d’origine assure le repli en cas d’image manquante. La présentation conserve les positions, les collisions et les sauvegardes du moteur.
+
+### Effets de terrain
+
+La flaque évolue pendant les sept secondes déjà prévues par la simulation. Les arcs électriques des salles s18 et s31 passent par l’amorce, la pleine lumière et l’extinction. L’arrêt du circuit interrompt l’effet. Les mouvements réduits gardent une seule image par effet. Les caisses du premier plan peuvent masquer en partie le sol selon la position de la caméra.
+
+### Origine et vérifications
+
+La [fiche de production](GENERATION_0_10_19.json) distingue les **neuf PNG inédits** du [dessin de repos fourni par Fleuve de la douleur](../../dlc/fleuve-de-la-douleur/visual-v1/assets/adult-idle-right.png), repris à l’octet près. Deux demandes de génération ont été refusées, celle d’une nouvelle silhouette de repos et celle du second appui. Aucune image issue de ces refus n’est comptée. Les 253 fichiers précédents et leurs métadonnées sont préservés. Le module possède désormais **263 PNG distincts**.
+
+Le [relevé de validation](VALIDATION_0_10_19.json) sépare les deux campagnes continues de 50 salles et 33 objectifs dans le moteur des reprises ciblées de Chromium. Les 74 essais de créatures comprennent les 21 salles de départ des créatures dans les deux modes, six séquences animées, 14 états avec reprise, deux échecs provoqués et dix essais sur écrans étroits. Les appels au canevas couvrent les 40 créatures initiales par mode, y compris hors écran. Les cinq poses testées à 844 × 390 pixels tiennent dans le cadre. À 390 × 844 pixels, le cadrage du joueur coupe une partie de la créature dans quatre situations sur cinq. Ces essais utilisent des dimensions simulées.
+
+Six cycles d’effets, deux images volontairement indisponibles et quatre cadrages rapprochés complètent ce relevé. En s31, seul le temps des dangers a été avancé pendant l’observation des arcs. La comparaison intégrale du roman, la fidélité visuelle 1:1 et une partie continue dans le navigateur restent à vérifier.
+
+Le [registre de 576 travaux](BIBLE_COMPLETION_20261126.json) compte **520 résolus dans leur périmètre, 14 partiels et 42 ouverts**. Cinq travaux visuels et deux animations de terrain sont résolus. Les trois animations des créatures passent au statut partiel. Le profil composite du personnel sert exclusivement de repli. Aucun des treize placements humains existants ne l’utilise, son illustration reste donc conditionnelle.
+
+<a id="edition-01018"></a>
+
+## Édition 0.10.18 du 14 décembre 2026
+
+### Reconstituer le vol
+
+Après la découverte du chantier, les comptes rendus s’ajoutent aux **Dossiers** (J) au fil de l’expédition. Six objectifs présentent les témoignages dans le dialogue de fin. Sélectionnez un nom pour lire sa contribution. Les dossiers permettent aussi de rechercher un mot, de **Lire le geste** ou de passer à l’**Image suivante**. La lecture manuelle reste disponible en mode de mouvement réduit.
+
+| Personne | Premier rapport | Informations qui se débloquent ensuite |
+| --- | --- | --- |
+| Nigel Silas | Fouilles en s21 | En s30, le compte rendu distingue la condamnation du premier puits par Silas et le second ascenseur déjà hors service. |
+| Muller et Dave | Prise en charge en s34 | Chaque rapport suit l’embarquement des deux porteurs puis l’intervention dans la soute. Le devenir ultérieur de chacun reste inconnu. |
+| Manning | Balise en s11 | Sa fiche suit la rampe en s37, l’ordre de mise en cage puis le transfert à Rollins en s38. |
+| Pritchett | Après la capture en s37 | Le rapport revient sur le posé et la mort du pilote dans l’allée de la navette. |
+
+En s37, ouvrez les **Ordres d’escorte** depuis la pause ou l’équipement. Le panneau compte les brancards arrimés. Avant la capture, demandez à Manning d’attendre ou rappelez-le. Sa consigne est conservée dans la sauvegarde. Les témoignages et gestes des dossiers sont des reconstitutions. Ils n’ajoutent aucun figurant aux salles.
+
+Une fois le spécimen capturé, ouvrez les **Dossiers** sans filtre et choisissez **Reconstituer le vol**. Remettez les trois événements en ordre. La quatrième étape apparaît après la remise à Rollins. Vous pouvez recommencer après une erreur. La partie mémorise les étapes accessibles et laisse les essais dans le panneau.
+
+### Sources et contrôles
+
+Le [résumé du roman](https://www.avpcentral.com/alien-sea-of-sorrows#evacuation-and-the-live-capture) et la [notice de Decker](https://www.avpcentral.com/alan-decker#queen-chamber-and-evacuation) permettent d’attribuer les interventions. Ces deux textes proviennent de la même rédaction. **Le récit de s37 reste partiel** en attendant une comparaison avec le passage du roman. La mention de Markowitz et Herschel auprès de Decker accidenté reste secondaire. Aucun portrait ni placement ne leur est attribué.
+
+La carte rappelle les 47 jours de voyage annoncés à la fin du [chapitre 4](https://www.joblo.com/exclusive-book-preview-of-alien-sea-of-sorrows-178/) et les trois villes mentionnées dans la [notice de LV-178](https://www.avpcentral.com/lv-178#terraforming-and-new-galveston). Les distances, les coordonnées et la géographie complète restent à vérifier.
+
+Les [dix nouvelles poses](GENERATION_0_10_18.json) portent le total à **253 PNG distincts**. Les 243 précédents conservent leurs octets et leurs métadonnées. Le [relevé des contrôles](VALIDATION_0_10_18.json) documente les sources, 25 captures et 50 essais dans Chromium. Ils couvrent 14 actions avant et après reprise, quatre changements de consigne avec rappel, quatre reconstitutions du vol, huit cartes et vingt lectures de gestes dont dix manuelles à 320 et 390 pixels. Les campagnes continues de 50 salles et 33 objectifs ont été jouées dans le moteur en HYBRID et CLASSIC. Chromium a repris des sauvegardes de ces parcours.
+
+Dans le [registre des 576 travaux](BIBLE_COMPLETION_20261126.json), **513 sont résolus dans leur périmètre, 12 restent partiels et 51 ouverts**. Les cinq intégrations et quatre gestes de dossiers répondent aux critères de leurs fiches. Les deux soignants et les deux fiches géographiques passent au statut partiel. L’animation complète du compagnon, les apparences exactes et la comparaison 1:1 avec le roman restent ouvertes.
+
+<a id="edition-01017"></a>
+
+## Édition 0.10.17 du 14 décembre 2026
+
+### Retrouver un passage
+
+Sur la carte de l’expédition, ouvrez **Plans de bord** dans la rubrique **Accès**. Choisissez un bâtiment déjà visité. La commande **Voir l’extérieur** permet de comparer la coupe à la silhouette. Pour préparer un retour, choisissez un bouton **Trajet**, vérifiez les passages proposés puis utilisez **Marquer le chemin**. Les salles inaccessibles restent indiquées sans destination active.
+
+| Plan | Accès représenté | Lieux du jeu |
+| --- | --- | --- |
+| Carlyle | Sas annulaire à droite, couloir et baie médicale | Transport sanitaire en s03 |
+| Transport sous contrat | Baie ambrée à gauche et coursive | Embarquement de s07 à s10 et retour de s38 à s40 |
+| Navette | Rampe centrale et soute derrière la cabine | Baie en s10, aire en s11 et soute en s37 |
+| Carène enfouie | Ouverture dans la paroi à droite | Coque en s19 et brèche en s20 |
+
+La fiche **Variante audio · Kiangya** s’ouvre séparément en s07 et s08. Les pages imprimées 3 et 4 du [script audio](https://m.media-amazon.com/images/G/02/AudibleUK/en_GB/cruk/email/merch/2019/May_AudibleNewcomersCompetition/ALIEN.pdf) relient la coursive à la baie médicale. L’illustration représente ce passage sur une seule coupe. Elle n’ajoute ni salle ni itinéraire et ne renomme aucun vaisseau de la campagne.
+
+### Deux trajets en navette
+
+Lors des transferts de s10 vers s11 et de s37 vers s38, un encart anime le vol, la sortie du train et le posé dans le sens du trajet. Il suit le temps de la partie et s’efface après 3,2 secondes. La reprise d’une sauvegarde et le réglage de mouvement réduit évitent la répétition de l’animation. Le franchissement reste immédiat dans le moteur.
+
+Les [sept nouvelles images](GENERATION_0_10_17.json) portent le total à **243 PNG distincts**. Les 236 précédents conservent leurs octets et leurs métadonnées. Le [relevé des contrôles](VALIDATION_0_10_17.json) couvre 20 franchissements rejoués avec mouvements réduits, 36 consultations de carte et 10 vérifications à 390 et 768 pixels. Les deux parcours continus de 50 salles et 33 objectifs ont eu lieu dans le moteur. Les essais dans Chromium utilisent des sauvegardes de ces parcours.
+
+Le [registre](BIBLE_COMPLETION_20261126.json) conserve les 576 travaux. Trois travaux partiels et trois ouverts ont été résolus. **504 sont résolus dans leur périmètre, 12 restent partiels et 60 ouverts.** Les proportions, les agencements et les trajectoires sont des interprétations graphiques. La comparaison intégrale du roman, la fidélité 1:1 et une partie continue dans le navigateur restent à vérifier.
+
+<a id="edition-01016"></a>
+
+## Édition 0.10.16 du 14 décembre 2026
+
+### Prévoir un soin et suivre ses effets
+
+Dans **Équipement**, ouvrez **Soins**, **Masque** ou **Détecteur**. L’aperçu indique l’état actuel, le gain et les réserves restantes avant confirmation. Le détecteur affiche son état et peut être mis en veille ou rallumé. La sélection seule conserve les réserves. Les boutons deviennent indisponibles si l’action est inutile, si le stock est vide ou si le détecteur est absent.
+
+À l’arrêt, le geste de Decker accompagne une commande acceptée pendant 0,95 seconde de jeu. La pause conserve la pose. Une reprise de sauvegarde conserve les conséquences du geste sans le rejouer. Le mouvement réduit garde la posture habituelle.
+
+### Repères pour retrouver chaque animation
+
+| Emplacement | Ce qui change | Limite |
+| --- | --- | --- |
+| Transport sanitaire, s03 | Après l’évacuation, Decker se lève du tabouret. Une sauvegarde pendant le lever reprend à la même étape. | La scène laisse le déplacement immédiat. Le tabouret et le rythme sont des choix de mise en scène. |
+| Puits de mine, s14 et s15 | Une coupe animée montre le départ, les suspentes, la course et l’arrivée de la cage dans les deux sens. | La simulation conserve son transfert immédiat. La durée du schéma et la profondeur représentée sont indicatives. |
+| Convoi, neuf salles | La respiration alterne entre repos et inspiration sur le visage d’Elway et celui d’Adams. Ouvrez **Ordres d’escorte** puis **Comparer les deux phases** pour les agrandir. | L’animation s’arrête à l’arrimage. Le rythme et le rapport de taille de 1,27 viennent du jeu. |
+
+### Trois illustrations de la version audio
+
+Les notes **Variante audio** de la carte restent repliées. Le [script de Dirk Maggs](https://m.media-amazon.com/images/G/02/AudibleUK/en_GB/cruk/email/merch/2019/May_AudibleNewcomersCompetition/ALIEN.pdf) situe la cagoule et les sangles du fauteuil aux pages imprimées 3 et 4, l’arrêt du véhicule et l’ouverture des portes à la page 11. Les illustrations se consultent en s05 et s07 pour la cagoule, en s08 pour le fauteuil, en s01 et s02 pour le véhicule. Leurs formes, matériaux et proportions sont interprétés. La campagne du roman conserve ses lieux et ses objectifs.
+
+### Vérifications et limites
+
+Les [dix nouveaux PNG](GENERATION_0_10_16.json) portent le total à **236 images distinctes**. Les 226 précédentes conservent leurs octets et leurs métadonnées. Le [relevé des contrôles](VALIDATION_0_10_16.json) distingue les deux parcours du moteur sur 50 salles et 33 objectifs des séquences locales dans Chromium. Il couvre notamment 18 essais de convoi sur 13 instants chacun, les deux sens de la cage, les réserves, les commandes indisponibles, la reprise et les affichages à 390 et 1 440 pixels.
+
+Le [registre](BIBLE_COMPLETION_20261126.json) conserve les 576 travaux et leur historique. **498 sont résolus dans leur périmètre, 15 restent partiels et 63 ouverts.** La lecture intégrale du roman, les cycles complets de tous les personnages, la conformité visuelle 1:1 et un parcours continu dans le navigateur restent à vérifier.
+
+<a id="edition-01015"></a>
+
+## Édition 0.10.15 du 14 décembre 2026
+
+### Retrouver un poste et terminer la manœuvre
+
+Sur la **Carte**, choisissez **Guider vers le poste**. Les points dorés mènent à la commande. Le repère de voyage est conservé. Vous pouvez annuler ce guidage, sélectionner un interlocuteur ou terminer le travail pour retrouver votre trajet. La fiche affiche le temps restant et le pourcentage déjà effectué.
+
+| Salle | Intervention | Mouvement visible pendant la commande |
+| --- | --- | --- |
+| s02 | Relever le carottier | Le volant tourne pendant que le dévidoir accompagne le câble. |
+| s14 | Mettre la cage en service | La transmission et le treuil se mettent en mouvement. Le trajet de la cabine reste une ellipse. |
+| s18 | Rétablir la desserte | La pompe et la génératrice suivent la durée du moteur. Elle passe de 4 à 2,5 secondes si le circuit secondaire a été relancé. |
+| s35 | Actionner le treuil | Le flasque tourne après regroupement des deux brancards. |
+| s42 | Relancer la desserte | Le poste secondaire entraîne la pompe et la génératrice. |
+| s44 | Fermer la purge | Le volant rouge effectue un tour. |
+
+Relâcher la commande fige la position de la roue. Une sauvegarde suivie d’une reprise conserve cette position. Le réglage de réduction des mouvements garde les roues fixes pendant le travail. Seuls les dispositifs associés à une intervention reçoivent ces animations. Le cadrage peut laisser une partie de la transmission hors champ, notamment la génératrice en s18 et la pompe en s42. Leurs deux images restent consultables sur la carte.
+
+### La balise de la version audio
+
+Dans les deux premières salles, ouvrez **Variante audio** sur la carte pour afficher le fanion. La [page imprimée 12 du script de Dirk Maggs](https://m.media-amazon.com/images/G/02/AudibleUK/en_GB/cruk/email/merch/2019/May_AudibleNewcomersCompetition/ALIEN.pdf#page=13) mentionne un repère jaune posé lors d’un relevé précédent à la lisière du sable noir. Le triangle de toile, les coutures, le piquet et leur taille sont des choix graphiques. La note reste repliée à l’ouverture et le fanion n’apparaît jamais dans le décor de la campagne du roman.
+
+### Étendue des vérifications
+
+Les [huit nouveaux PNG](GENERATION_0_10_15.json) portent le total à **226 images distinctes**. Les 218 précédentes gardent leurs octets et leurs métadonnées. Les [résultats du contrôle](VALIDATION_0_10_15.json) distinguent les deux parcours continus du moteur, chacun sur 50 salles et 33 objectifs, des reprises locales dans Chromium. Douze séquences y vérifient l’entrée, la rotation, la suspension, la réduction du mouvement, le rechargement, la reprise et l’arrêt. Quatre consultations du fanion, quatre contre-exemples dans des salles sans intervention et douze contrôles de carte à 390 et 2 560 pixels complètent ces mesures.
+
+Le [registre](BIBLE_COMPLETION_20261126.json) conserve les 576 identifiants et les décisions antérieures. **488 travaux sont résolus dans leur périmètre, 15 restent partiels et 73 ouverts.** Les pièces mobiles sont des interprétations des décors du jeu. La lecture intégrale du roman, la conformité visuelle 1:1 et un parcours continu dans le navigateur restent à vérifier.
+
+<a id="edition-01014"></a>
+
+## Édition 0.10.14 du 14 décembre 2026
+
+### Ramener les deux patients
+
+La console **Escorte** indique le mouvement, la halte, les réparations et l’arrimage de chaque brancard. La **Carte** détaille les deux présences à chaque seuil. Quand un seul patient manque, vous pouvez repérer lequel doit encore rejoindre le groupe.
+
+| Étape | Ce qui change à l’écran |
+| --- | --- |
+| Déplacement | Les repères des roues tournent en fonction de la distance parcourue. Le réglage de réduction des mouvements les garde fixes. |
+| Halte | Les freins apparaissent. Si un châssis a besoin d’une intervention, la console indique comment s’en approcher et si des renforts restent disponibles. |
+| Intervention | La trappe apparaît pendant le travail sur le brancard concerné. En pause, la console indique le pourcentage conservé. Seule une réparation terminée consomme un renfort. |
+| Franchissement | Les deux patients doivent rejoindre le seuil. Le passage à la salle suivante conserve la coupe du jeu. Une reprise restitue les deux positions d’arrivée. |
+| Soute et stase | Deux ancrages par châssis confirment l’arrimage. Le parasite royal reste sur Adams et le parasite commun sur Elway. |
+
+### Lire une installation
+
+Dans neuf salles, la carte et le pupitre du décor reprennent le cycle de l’installation. Le chevron bleu marque l’intervalle libre, le triangle jaune annonce l’alerte et la croix rouge indique la phase active. Le cadenas vert apparaît lorsque l’installation est consignée. La carte affiche aussi les durées et les personnes présentes dans la zone. Le chronomètre reste en pause pendant la consultation.
+
+### Vérifications et limites
+
+Le [reçu Chromium](VALIDATION_0_10_14.json) rassemble 116 séquences sur reprises locales en modes hybride et classique. Elles couvrent 72 observations des installations, 24 franchissements avec le convoi, 16 observations du transfert et quatre séquences de réparation. Les mesures de rendu relient les roues et les ancrages à chaque châssis et les parasites à chaque visage avec moins de 0,01 pixel d’écart sur le canevas.
+
+Les quatre parcours du moteur terminent les 33 objectifs. Deux visitent 46 salles et deux incluent aussi les quatre annexes de stockage. Le [test d’escorte](../../scripts/verify-mer-escort-pass16-20261214.mjs) distingue le trajet avec le spécimen vivant et un test indépendant où sa perte provoque bien l’échec de la mission.
+
+Les [huit nouveaux PNG](GENERATION_0_10_14.json) dérivent du brancard d’Adams et de la commande d’éclairage du projet. Les fichiers générés totalisent 17 720 359 octets. Les 210 images précédentes restent inchangées. Les accessoires et les indicateurs sont des choix graphiques du jeu. La comparaison intégrale avec le roman, la fidélité globale de 1:1 et une campagne continue dans le navigateur restent à vérifier.
+
+Le registre compte désormais **480 travaux résolus dans leur périmètre**, **15 partiels** et **81 ouverts** sur 576. Les sept travaux résolus comprennent trois travaux auparavant partiels.
+
+<a id="edition-01013"></a>
+
+## Édition 0.10.13 du 14 décembre 2026
+
+### Rejoindre un interlocuteur
+
+Dans la **Carte**, ouvrez la rubrique **Parler dans cette salle**. Sélectionnez une personne, fermez la carte et suivez les points dorés. Le trajet utilise les passages praticables calculés par le jeu. Appuyez sur la commande d’interaction à proximité. Votre repère de voyage revient après le dialogue. Pour abandonner le guidage, sélectionnez de nouveau la même personne.
+
+Sur le terrain et dans la fenêtre de dialogue, la pose change pendant la réplique. La personne reprend ensuite sa posture initiale. Les onze [images de dialogue](GENERATION_0_10_13.json) partent des portraits en pied du projet. Chaque fichier conserve ses octets de sortie du générateur. Les costumes et les gestes sont des interprétations. Il s’agit de poses clés, sans animation intermédiaire ni synchronisation labiale.
+
+| Rencontres | Salles | Portée |
+| --- | --- | --- |
+| Rand, Bronson, Badejo | s01 et s02 | La sélection distingue les deux interlocuteurs qui se trouvent ensemble dans la deuxième salle. |
+| Équipes médicales | s03 et s06 | Le médecin du Carlyle montre son dossier. L’autre équipe conserve son propre costume et sa propre gestuelle. |
+| Harriman, Rollins, Cherbourg | s04, s08, s38 et s39 | Le retour de Rollins réutilise son modèle et suit la réplique locale. |
+| Adams, Elway | s09, s10 et s12 | Les poses de dialogue s’appliquent aux rencontres avant transport. Les mouvements des brancards, les haltes et l’arrimage restent à animer. |
+| Cho | s16 | Cho porte sa radio à la bouche pour demander un signalement. Ce geste conserve les règles de communication et les réserves du jeu. |
+
+### Vérification et registre
+
+Le [test des dialogues](../../scripts/verify-mer-dialogues-pass15-20261214.mjs) parcourt les 50 salles et les 33 objectifs dans chaque mode. Il restaure les points de départ, marche jusqu’aux personnes et vérifie les répliques. Le [reçu Chromium](VALIDATION_0_10_13.json) porte sur 26 reprises locales, soit les 13 rencontres en hybride puis en classique. Il documente la sélection et son annulation, le dessin effectif de la pose, sa présence dans la fenêtre et le retour au repos. Les sauvegardes sont identiques avant et après chaque dialogue. La partie continue dans le navigateur reste à vérifier.
+
+Le manifeste réunit **210 PNG** dont les 199 de l’édition précédente. Les onze nouveaux fichiers totalisent 18 573 014 octets. Le registre des 576 travaux compte **473 résolus dans leur périmètre**, **18 partiels** et **85 ouverts**. Dix travaux sont résolus dans cette édition et deux progressent partiellement. La comparaison intégrale avec le roman et une fidélité visuelle globale de 1:1 restent à établir.
+
+<a id="edition-01012"></a>
+
+## Édition 0.10.12 du 13 décembre 2026
+
+### Retrouver un passage ou un ravitaillement
+
+1. Ouvrir **Carte**. Le bouton **Vers l’objectif** apparaît lorsque sa salle figure parmi les destinations possibles. **Ravitaillement le plus proche** propose un poste déjà visité dont la réserve reste disponible. La comparaison porte sur le nombre de passages ouverts. Le trajet peut encore comporter des dangers.
+2. Vérifier l’aperçu, puis choisir **Marquer le chemin** pour enregistrer le repère. Tant que le trajet reste en aperçu, la destination enregistrée est conservée.
+3. Sous **Accès**, ouvrir **Voir le passage**. Le détail distingue le montage de départ, le retour après découverte et les points de dépose sans retour. Le **Carnet de voyage** conserve les trajets dont les deux extrémités ont été visitées. Les cinq transferts à sens unique sont distingués de la liaison en tram entre les deux stations de Chicago.
+
+### Suivre le groupe et le matériel
+
+Les portraits de Silas, Muller, Dave et Pritchett deviennent consultables dans **Dossiers** au fil de la campagne. La recherche porte aussi sur ces fiches. Silas dépend de son dossier d’origine, Muller et Dave de la préparation des deux patients, Pritchett de la capture vivante. Ces jalons relèvent du jeu. Les interventions détaillées des quatre personnes restent à confronter au roman.
+
+La console d’escorte associe le portrait de chaque patient au brancard. La forme royale reste attachée à Adams et la forme commune à Elway, y compris lors de la stase. L’indication d’arrimage évolue avec le convoi. Les leurres disparaissent de l’illustration de réserve au dernier usage. Le panneau des capteurs représente leur mise en veille et leur arrêt. Les leviers des cloisons se présentent levés, abaissés ou cassés selon l’état réel.
+
+### Images et contrôles
+
+Les [six illustrations](GENERATION_0_10_12.json) totalisent 12 053 464 octets. La Terre, le tram, le Carlyle et le transport sous contrat apparaissent dans le carnet. Les deux variantes de levier utilisent le boîtier de référence du projet. Le [manifeste](../../dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json) réunit 199 PNG distincts, dont 191 associés au rendu du monde et huit réservés à l’interface.
+
+| Contrôle | Résultat et portée |
+| --- | --- |
+| Jeu continu du moteur | 50 salles et 33 objectifs dans chacune des deux présentations en exploration. |
+| Reprises dans Chromium | 226 départs, arrivées praticables et réimportations. Les 113 accès couvrent 12 familles. |
+| Interface dans Chromium | 70 ouvertures de panneaux. L’écart entre ancrage facial et parasite reste inférieur à un pixel CSS sur les fiches d’escorte mesurées. |
+| Appels de rendu après reprise | 353 états isolés dont 184 pour les objectifs, 78 pour les dispositifs, 60 pour les armoires et 31 pour les réserves. Le huitième état épuisé est observé uniquement dans la présentation hybride. |
+| Canvas | 670 cas, 199 PNG chargés et 183 effectivement dessinés dans cette suite. |
+
+Le [reçu](VALIDATION_0_10_12.json) donne les observations et leurs limites. Le [test des passages](../../scripts/verify-mer-passages-pass14-20261213.mjs) les rapproche des définitions et rejoue les deux parcours dans le moteur. Les essais du navigateur partent de sauvegardes distinctes.
+
+**Sur les 576 travaux, 463 sont résolus pour leur portée déclarée, 16 restent partiels et 97 ouverts.** Les 60 résolutions supplémentaires couvrent les passages, les états des objets, la présentation des patients et les attributions documentaires. L’identité des modèles, la géographie, les extérieurs des vaisseaux et les proportions graphiques restent interprétés. La campagne continue dans le navigateur et la comparaison intégrale du roman restent ouvertes.
+
+<a id="edition-01011"></a>
+
+## Édition 0.10.11 du 13 décembre 2026
+
+### Préparer son itinéraire
+
+1. Ouvrir **Carte** et choisir une **Destination repérée**. L’aperçu présente les étapes, la position de chaque ouverture et les éventuels allers simples. Une destination encore inconnue garde son numéro. La sélection peut être modifiée avant confirmation.
+2. Choisir **Marquer le chemin** pour remplacer le repère actif. Le pointillé suit le chemin calculé par le moteur dans la salle actuelle. Une cloison fermée suspend le guidage. Le tracé ne garantit ni l’absence de danger ni la présence de tout le groupe.
+3. Revenir sur la carte et choisir **Effacer** pour retirer le repère. Les sauvegardes conservent le format de la campagne d’origine.
+
+### Matières et lecture en mouvement
+
+Les [13 nouvelles surfaces](GENERATION_0_10_11.json) couvrent les 20 derniers lieux. Le [manifeste](../../dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json) recense 193 PNG pour 388 032 978 octets, dont 35 107 465 octets de sols supplémentaires. Deux essais ont été remplacés car leurs marges ne comportaient aucun pixel totalement transparent. Les PNG retenus sont les originaux intacts.
+
+| Famille | Surface | Lieux |
+| --- | --- | --- |
+| Appartement habité | [Dalles en vinyle](../../dlc/sea-of-sorrows-visual/sprites/terrain/home.png) | s05 |
+| Coursive et observatoire du transport | [Pont pressurisé](../../dlc/sea-of-sorrows-visual/sprites/terrain/ship.png) | s07, s39 |
+| Armurerie | [Plaques antidérapantes](../../dlc/sea-of-sorrows-visual/sprites/terrain/armory.png) | s09 |
+| Carène enfouie | [Dépôts calcaires](../../dlc/sea-of-sorrows-visual/sprites/terrain/derelict.png) | s19 |
+| Brèche de coque | [Céramique fracturée](../../dlc/sea-of-sorrows-visual/sprites/terrain/alien.png) | s20 |
+| Restes enfouis | [Silt fossilifère](../../dlc/sea-of-sorrows-visual/sprites/terrain/ossuary.png) | s23 |
+| Escalier et paliers | [Tôle de palier](../../dlc/sea-of-sorrows-visual/sprites/terrain/stairs.png) | s31, s35 |
+| Chambre royale | [Éventail de résine](../../dlc/sea-of-sorrows-visual/sprites/terrain/queen.png) | s33 |
+| Abri Quonset | [Plancher ensablé](../../dlc/sea-of-sorrows-visual/sprites/terrain/camp.png) | s12 |
+| Fouilles ensevelies | [Blocs de basalte](../../dlc/sea-of-sorrows-visual/sprites/terrain/ruins.png) | s21, s22, s43 |
+| Passerelle de fouille | [Grille de passerelle](../../dlc/sea-of-sorrows-visual/sprites/terrain/bridge.png) | s25 |
+| Puits et recettes | [Plaques de mine](../../dlc/sea-of-sorrows-visual/sprites/terrain/lift.png) | s14, s15, s30 |
+| Hangar et soute | [Béton de piste](../../dlc/sea-of-sorrows-visual/sprites/terrain/hangar.png) | s10, s37 |
+
+Les 22 familles disposent chacune d’un sol et d’un fond. Le jeu assemble ces couches, l’architecture, les accessoires et les personnages à l’exécution. Les plans, les matériaux et les dimensions restent des adaptations.
+
+### Mesures et contrôles
+
+- Le [reçu](VALIDATION_0_10_11.json) associe les 113 départs aux deux réglages de présentation. Les 226 séquences Chromium partent de sauvegardes obtenues en exploration. Chaque contrôle vérifie la prévisualisation du trajet, la sauvegarde du repère, le mouvement, la position projetée des pieds et les consignes de l’interface. Les salles latérales conservent leur projection d’origine.
+- Le rapport du Carlyle a été rejoué dans les deux présentations. Le lecteur est sur son support avant l’action, puis visible dans la pose de consultation. Après une seconde, la sauvegarde est réimportée. L’envoi survient à deux secondes et le nouvel objectif persiste après une seconde reprise.
+- Les 56 modules fixes ont une mesure de silhouette en huit bandes, un contrôle d’alpha et une teinte moyenne. **50** ont aussi une taille observée à l’écran. Les objets sans mesure en contexte restent partiels. Les comparaisons portent sur les fichiers publiés du projet.
+- Le [test de scènes](../../scripts/verify-mer-scenes-pass13-20261213.mjs) rapproche le reçu de la campagne, des PNG et du registre. Les 162 tests visuels ont réussi.
+
+### Registre des 239 fiches
+
+| Domaine | Ouverts | Partiels | Résolus dans le périmètre déclaré | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Personnages et créatures | 56 | 4 | 14 | 74 |
+| Lieux | 1 | 0 | 152 | 153 |
+| Objets et passages | 48 | 26 | 159 | 233 |
+| Terrains | 0 | 0 | 66 | 66 |
+| Véhicules | 6 | 0 | 4 | 10 |
+| Vaisseaux | 5 | 1 | 7 | 13 |
+| Planètes | 3 | 0 | 1 | 4 |
+| Armement | 21 | 2 | 0 | 23 |
+| **Ensemble** | **140** | **33** | **403** | **576** |
+
+La [version structurée](BIBLE_COMPLETION_20261126.json) conserve les preuves antérieures. Les 159 résolutions supplémentaires comprennent des mesures graphiques et des décisions documentaires. Les sept variantes audio restent distinctes du parcours du roman. Les informations de profil utilisent les notices déjà relevées. Les observations de déplacement portent sur les abords des seuils. Une partie continue en navigateur, la comparaison complète avec le texte et la fidélité visuelle 1:1 restent à vérifier.
+
+<a id="edition-01010"></a>
+
+## Édition 0.10.10 du 13 décembre 2026
+
+### Suivre une sortie
+
+Ouvrir **Carte** et faire défiler jusqu’à **Accès**. Les départs sont rangés de gauche à droite. Chaque fiche indique l’emplacement de l’ouverture, le type de passage et la condition à remplir. **Marquer** reprend le repère du jeu. Une destination inconnue conserve son numéro jusqu’à sa découverte. Les transferts à sens unique sont signalés avant le départ.
+
+La rampe de l’aire d’atterrissage en s11 et la brèche de l’esplanade en s22 s’appuient sur des contreforts locaux. Le paysage reste visible de part et d’autre. Si le fond manque, le moteur restitue la paroi continue. Les portes, les collisions, la progression et le format des sauvegardes restent ceux de la campagne 0.10.0.
+
+### Dix fonds nouveaux pour les seize derniers lieux
+
+Les [dix originaux](GENERATION_0_10_10.json) apportent 22 630 152 octets. Ils sont conservés sans modification. Les 180 PNG du [manifeste](../../dlc/sea-of-sorrows-visual/SPRITE_MANIFEST.json) totalisent 352 925 513 octets. La répartition couvre 176 raccordements au monde et quatre images d’interface. Les 22 familles partagent leurs fonds entre les salles. Neuf familles disposent aussi d’un module de sol en PNG.
+
+| Famille | Peinture | Lieux |
+| --- | --- | --- |
+| Appartement habité | [Fenêtres sur la ville](../../dlc/sea-of-sorrows-visual/sprites/backdrop/home.png) | s05 |
+| Coursive et observatoire du transport | [Le limbe au hublot](../../dlc/sea-of-sorrows-visual/sprites/backdrop/ship.png) | s07, s39 |
+| Armurerie | [Casiers de dotation](../../dlc/sea-of-sorrows-visual/sprites/backdrop/armory.png) | s09 |
+| Carène enfouie | [Carène sous les strates](../../dlc/sea-of-sorrows-visual/sprites/backdrop/derelict.png) | s19 |
+| Brèche de coque | [Côtes de céramique](../../dlc/sea-of-sorrows-visual/sprites/backdrop/alien.png) | s20 |
+| Restes enfouis | [Vertèbres fossiles](../../dlc/sea-of-sorrows-visual/sprites/backdrop/ossuary.png) | s23 |
+| Tubes de silice | [Orgues de silice](../../dlc/sea-of-sorrows-visual/sprites/backdrop/silica.png) | s26, s27, s29, s44 |
+| Ruche et résine | [Rideaux de résine](../../dlc/sea-of-sorrows-visual/sprites/backdrop/hive.png) | s28, s32 |
+| Escalier et paliers | [Volées suspendues](../../dlc/sea-of-sorrows-visual/sprites/backdrop/stairs.png) | s31, s35 |
+| Chambre royale | [Nef ambrée](../../dlc/sea-of-sorrows-visual/sprites/backdrop/queen.png) | s33 |
+
+### Travaux sur les 239 fiches
+
+| Domaine | Ouverts | Partiels | Résolus dans le périmètre déclaré | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Personnages et créatures | 63 | 6 | 5 | 74 |
+| Lieux | 1 | 51 | 101 | 153 |
+| Objets et passages | 107 | 22 | 104 | 233 |
+| Terrains | 0 | 35 | 31 | 66 |
+| Véhicules | 9 | 0 | 1 | 10 |
+| Vaisseaux | 11 | 1 | 1 | 13 |
+| Planètes | 3 | 0 | 1 | 4 |
+| Armement | 21 | 2 | 0 | 23 |
+| **Ensemble** | **215** | **117** | **244** | **576** |
+
+Les **229 résolutions supplémentaires** se répartissent entre 164 attributions documentaires ou qualifications de créations du jeu, 50 vérifications de lieux, 12 vérifications de familles de passages, deux raccords de sols et de fonds et une distinction narrative sur la chambre royale. La description du résumé et les trois attaches de jeu sont séparées dans la fiche s33.
+
+Dans la [bible structurée](BIBLE_COMPLETION_20261126.json), chaque nouvelle attribution figure dans `traitAttribution`. Elle précise le trait étayé, la source, la preuve de projet et la part d’interprétation. Les dimensions en pixels concernent les fichiers. Les dix annexes restent des créations du jeu. Les références littéraires viennent des notices déjà consignées. Aucun texte intégral n’a été comparé et aucune fidélité graphique 1:1 n’est certifiée. Les statuts d’origine restent consultables dans `missingWork` et les changements dans `currentWorkLedger`.
+
+### Vérifications reproductibles
+
+Le [reçu de contrôle](VALIDATION_0_10_10.json) détaille les résultats par porte et par présentation. Le [test des parcours](../../scripts/verify-mer-routes-pass12-20261213.mjs) relance deux campagnes en exploration et compare les résultats aux mêmes identifiants.
+
+- Les campagnes du moteur ont atteint chacune les 33 objectifs et les 50 salles. Le pilote a ensuite bifurqué depuis les sauvegardes obtenues en jouant.
+- Pour chaque réglage, 113 départs ont été franchis, dont 17 en convoi. Après réimport, 108 retours ont emprunté le seuil réciproque. Les cinq autres passages ont abouti à leur ancre narrative. Une interaction fermée a été vérifiée sur 29 seuils par réglage.
+- Dans Chromium, 226 sauvegardes au seuil ont servi aux essais de la carte, du choix et de l’effacement du repère, puis de la touche **E** et de l’arrivée. Ces essais discontinus ont porté sur les sources locales. Sur les 50 salles, 37 changent de projection et 13 restent latérales dans les deux réglages.
+- Le contrôle Canvas a décodé 180 PNG et observé 168 images distinctes dessinées. Ses 550 cas comprennent 200 compositions de fond, avec les deux réglages de présentation et de contraste. Les 160 tests du rendu et de l’admission visuelle ainsi que les six contrôles de récupération ont réussi.
+
+Le contrôle des coordonnées, des consignes et de la visibilité des sorties au seuil laisse ouverte la lecture détaillée des silhouettes et des pieds pendant tout le trajet. Les priorités restantes sont regroupées par domaine dans `currentEdition.remainingPriorities`. Les éditions antérieures sont conservées ci-dessous avec leurs décomptes historiques.
+
+## Édition 0.10.9 — horizons et décors de la mine du 12 décembre 2026
+
+**519 travaux ouverts, 42 partiels et 15 résolus dans leur périmètre.** Les six nouvelles peintures couvrent quatorze salles. La caméra parcourt une seule composition à la fois pour éviter de répéter le soleil, les arches ou la chute d’eau. Les accès et les objets restent devant le décor.
+
+| Famille | Détail peint | Salles |
+| --- | --- | --- |
+| Sable noir | Les dunes et les bâtiments sous l’orage | s01, s02, s11, s36 |
+| Camp | Lampes et cartes suspendues à la toile | s12 |
+| Fouilles | Arches brisées sous un puits de lumière | s21, s22, s43 |
+| Passerelle | Haubans et cascade dans la brume | s25 |
+| Puits | Tambours, poulies et câbles | s14, s15, s30 |
+| Hangar | Travées et poutres du pont roulant | s10, s37 |
+
+Le sable réunit le sol de la 0.10.4, le nouvel horizon et le vent du jeu. Le travail de composition `MER-TERRAIN-sand-W01` est résolu dans ce périmètre. Le vent se fige quand le joueur réduit les animations. Les cinq autres fonds utilisent encore les sols procéduraux du moteur. Leurs tâches `W01` restent partielles.
+
+Les six tâches `W03` avancent grâce à 14 paires de captures en présentation HYBRID puis CLASSIC ou dans l’ordre inverse. Les deux présentations de s25 restent latérales. Les départs contrôlés laissent à vérifier chaque trajet complet et le franchissement des accès. Les références de couleurs, de matériaux et de proportions restent ouvertes pour les six tâches `W02`.
+
+Les [six peintures originales](GENERATION_0_10_9.json) totalisent 13 598 390 octets. Les [contrôles](VALIDATION_0_10_9.json) couvrent les images, le rendu et les importations de sauvegardes. Les visuels interprètent les données locales du jeu. La fidélité au roman reste à établir.
+
+## Édition 0.10.8 — parois et plafonds du 12 décembre 2026
+
+**530 travaux ouverts, 32 partiels et 14 résolus dans leur périmètre.** Les six compositions de fond s’ajoutent aux sols des deux éditions précédentes. Les murs défilent plus lentement que les piliers et les panneaux des salles. Les passages visibles au premier plan conservent leurs positions et leurs conditions d’accès.
+
+| Famille | Détail peint | Salles |
+| --- | --- | --- |
+| Médical | Faïence et conduites | s03, s06, s38, s40, s45, s49 |
+| Bureaux | Rangées d’archives | s04, s08 |
+| Décontamination | Filtres et équipement de lavage | s13, s41 |
+| Alimentation | Barres de cuivre | s18, s34, s42, s48 |
+| Relais | Baies techniques | s16, s24, s46 |
+| Atelier | Établi, outils et flexibles | s17, s47, s50 |
+
+Les six tâches `W01` de ces familles atteignent leur critère de composition. Les six tâches `W03` avancent grâce à la comparaison des deux réglages de présentation au même point de départ. En mode classique, toutes les salles passent en vue latérale. En mode hybride, neuf salles adoptent la projection hybride, cinq utilisent la profondeur et six gardent la vue latérale (s03, s13, s18, s38, s40 et s41). Le contrôle de chaque accès en mouvement reste à faire. Les six tâches `W02` restent ouvertes en l’absence de sources qui établissent les matières, les teintes et les dimensions exactes.
+
+Les [six originaux](GENERATION_0_10_8.json) représentent 14 187 944 octets. Les [contrôles](VALIDATION_0_10_8.json) distinguent le parcours au clavier jusqu’à s03 et les vingt démarrages sur sauvegardes de contrôle. Les familles partagent leur décor. Les couleurs et les détails des équipements relèvent de l’adaptation artistique.
+
+## Édition 0.10.7 — sols techniques du 12 décembre 2026
+
+Quatre nouveaux matériaux de sol complètent les décors de douze salles. Le dessin Canvas du projet fournit les couleurs et les repères de pose. La texture reste une interprétation. Les murs, plafonds, obstacles, acteurs, seuils et objectifs conservent leur dessin et leur position d’origine.
+
+| Tâche partiellement réalisée | Sol | Salles de la campagne | Cas Canvas |
+| --- | --- | --- | ---: |
+| `MER-TERRAIN-decon-W01` | Décontamination | s13, s41 | 8 |
+| `MER-TERRAIN-power-W01` | Alimentation électrique | s18, s34, s42, s48 | 16 |
+| `MER-TERRAIN-relay-W01` | Relais | s16, s24, s46 | 12 |
+| `MER-TERRAIN-workshop-W01` | Atelier | s17, s47, s50 | 12 |
+
+Il reste **536 travaux ouverts, 32 partiellement réalisés et huit résolus dans leur périmètre historique**. Les quatre tâches avancées demandent encore de travailler les parois, les plafonds et la profondeur, puis de confronter ces choix aux sources. La [bible structurée](BIBLE_COMPLETION_20261126.json) conserve l’état complet de la 0.10.6 dans `editionHistory[0]`.
+
+Les quatre PNG ajoutent 8 467 766 octets. Les 154 images précédentes et leurs métadonnées sont conservées. Les [instructions de génération](GENERATION_0_10_7.json) retracent les trois variantes retravaillées pour adoucir les bords. Les fichiers retenus gardent leurs octets bruts.
+
+Les [résultats détaillés](VALIDATION_0_10_7.json) couvrent 135 tests de présentation, six tests de conservation et 350 cas Canvas. Le rendu décode les 158 images et en dessine 146 distinctes pendant ces essais. Les 80 cas de sols intérieurs incluent les 48 nouveaux cas ci-dessus. Chaque salle est vérifiée dans les deux présentations et aux deux niveaux de contraste. La texture reste sous la limite du sol et ne se déplace pas avec l’horloge.
+
+Les neuf contrôles Chromium distinguent le parcours au clavier jusqu’à s03 et les douze sauvegardes de démonstration importées à travers l’interface. Les quatre échecs de chargement provoqués laissent le sol d’origine visible et permettent encore de se déplacer et de sauvegarder. Le parcours intégral et la fidélité canonique 1:1 restent à établir.
+
+## Édition 0.10.6 — sols médicaux et bureaux, PASS8 du 10 décembre 2026
+
+Deux nouveaux PNG bruts illustrent uniquement le sol des six salles `medical` (s03, s06, s38, s40, s45, s49) et des deux salles `office` (s04, s08). Les 154 images représentent **294 041 261 octets**, dont **3 941 184 nouveaux**. Le clip, les deux présentations natives, les positions de monde, les murs, obstacles, acteurs, seuils et objectifs restent natifs. Les 152 sources et leurs métadonnées précédentes sont conservées. Les matières sont des adaptations du projet, fondées sur sa palette Canvas ; les extraits du roman ne fournissent aucun dessin coté de ces surfaces. Aucun stage complet ni fidélité globale 1:1 n’est déclaré achevé.
+
+Le registre courant garde **576 travaux : 540 ouverts, 28 partiels et huit résolus dans leur ancien périmètre**. Les deux tâches de sols deviennent partielles ; parois, plafonds, profondeur, preuves canoniques et parcours complets restent ouverts. La preuve 0.10.5 est conservée intégralement dans `editionHistory[0]`.
+
+La suite visuelle passe **130/130 tests** ; les 154 fichiers et les 152 lignes complètes historiques sont vérifiés. La QA Canvas décode 154 sources, en dessine effectivement 142 types et vérifie **302 cas préparés** : 270 cas de compatibilité rejoués plus 32 cas des nouveaux sols (huit salles × deux présentations × deux contrastes). Les seize captures de cette édition incluent les huit vues de salle, sept diagnostics et la planche posture/arme. Les pixels au-dessus du clip, les états et les sauvegardes des fixtures sont préservés.
+
+Le pilote navigateur distinct passe **9/9 contrôles**. Il joue réellement s01 ↔ s02, le carottier et le passage vers s03, observe le sol médical, puis contrôle pause, carte, codex, F6, export téléchargé, recharge et commandes tactiles. Huit départs supplémentaires sont des sauvegardes natives explicitement préparées et importées par l’UI ; ils ne sont pas un parcours continu. Dans un contexte neuf, les deux images de sol volontairement indisponibles laissent le sol natif, le clavier et la sauvegarde fonctionnels. Une requête de favicon absente du serveur source est consignée séparément des ressources du jeu. Aucun build global, cache hors ligne, matériel tactile physique ou achèvement de campagne n’est certifié par cette preuve.
+
+Voir les [prompts exacts](GENERATION_0_10_6.json), le [reçu final](VALIDATION_0_10_6.json) et la [planche des sols](canvas-0.10.6/interior-terrain-0.10.6.png). Les chiffres et preuves historiques suivants gardent leur édition.
 
 ## Édition 0.10.5 — production, raccords et vérification
 

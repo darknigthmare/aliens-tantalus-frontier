@@ -1,0 +1,279 @@
+{
+  "date": "2026-12-14",
+  "base": "9f72a6bfc655f2bec3d70d606c4a020e79d8817f",
+  "references": [
+    "docs/narrative/CAMPAGNE_PRINCIPALE.md §§14.4, 30.1, 38.5 et M-19",
+    "src/side-campaign-queens-v188.js · queens-a-phare et queens-l-canots",
+    "docs/development/MUSIC_PASS12_20261213.json"
+  ],
+  "world": "world-31-nacre-7",
+  "scenes": [
+    {
+      "id": "nacre-lighthouse",
+      "title": "Le phare de Sous-Récif",
+      "score": "deep",
+      "track": "M-19",
+      "status": "jouable au clavier et au toucher",
+      "placement": "À la demande de Rook, rétablir les trois contacts puis orienter le faisceau sur chacun des trois canots.",
+      "gap": "La commande se joue au tableau. L’intérieur de la tour et le portrait de Rook restent à produire."
+    },
+    {
+      "id": "nacre-channel",
+      "title": "La passe de Sous-Récif",
+      "score": "deep",
+      "track": "M-19",
+      "status": "jouable au clavier et au toucher",
+      "placement": "Traverser trois chenaux de huit étapes. Tenir compte de la dérive, attendre la renverse et relever les bouées en évitant les récifs.",
+      "gap": "La traversée se joue par tours sur cinq lignes. Les récifs figurent sur une carte superposée à la mer."
+    },
+    {
+      "id": "nacre-pier",
+      "title": "Le ponton de Sous-Récif",
+      "score": "deep",
+      "track": "M-19",
+      "status": "jouable au clavier et au toucher",
+      "placement": "Régler l’allure pour amarrer chaque canot au ponton. Répartir la réserve après le troisième sauvetage.",
+      "gap": "Les rescapés restent à bord. La mise à terre et le trajet vers la salle des pompes restent à dessiner."
+    }
+  ],
+  "tracks": {
+    "M-19": {
+      "score": "deep",
+      "sceneIds": [
+        "nacre-lighthouse",
+        "nacre-channel",
+        "nacre-pier"
+      ],
+      "placement": "Le thème de Nacre-7 accompagne le phare, les trois traversées et les trois approches du ponton. Le briefing revient à la fermeture.",
+      "adaptation": false,
+      "gap": null
+    }
+  },
+  "access": "Après l’Acte V, accepter l’appel de Nacre-7 et réussir 1.1 « Le quai noyé ». En orbite de Nacre-7, ouvrir Commandement → Retour des expéditions → Le phare de Sous-Récif.",
+  "controls": {
+    "launch": "Tourner les contacts A, B et C. Chacun avance d’un cran et entraîne le suivant en sens inverse. E rallume le phare une fois les trois repères alignés.",
+    "signal": "Flèches gauche et droite pour viser les secteurs. E pour envoyer le signal à un canot.",
+    "steer": "Haut, droite et bas déplacent la barre d’un cran ou la maintiennent au centre. La dérive s’ajoute au cap. T attend la renverse. Les flèches vertes de la carte sont tactiles.",
+    "approach": "Haut, droite ou bas pour accélérer, maintenir ou freiner. Rejoindre le quai à 1 m par tour puis amarrer avec E.",
+    "undo": "R revient sur une manœuvre avant le dépôt du bilan. Les boutons reproduisent toutes les commandes."
+  },
+  "crossings": [
+    {
+      "start": 2,
+      "berth": 1,
+      "length": 12,
+      "tide": [
+        0,
+        1,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "rows": [
+        "..##...##",
+        "...#.#...",
+        ".#..#.#.#",
+        "....*..##",
+        "..#..#..#"
+      ]
+    },
+    {
+      "start": 3,
+      "berth": 3,
+      "length": 15,
+      "tide": [
+        -1,
+        0,
+        1,
+        1,
+        0,
+        -1,
+        0,
+        1
+      ],
+      "rows": [
+        ".#..#..##",
+        "...#*.#.#",
+        "..#..#..#",
+        ".#.##.#..",
+        "...#....#"
+      ]
+    },
+    {
+      "start": 1,
+      "berth": 2,
+      "length": 18,
+      "tide": [
+        1,
+        0,
+        -1,
+        1,
+        -1,
+        0,
+        1,
+        -1
+      ],
+      "rows": [
+        "...#.#.##",
+        ".#.....##",
+        "..#.#.#..",
+        ".#.#*.#.#",
+        "....#..##"
+      ]
+    }
+  ],
+  "save": {
+    "key": "nacreWatchPass18",
+    "schema": 18,
+    "checkpoint": "Chaque manœuvre acceptée est enregistrée. La relecture du journal retrouve la position des contacts, le faisceau, les appels, le courant, les relevés, les amarres et la vitesse. Le premier bilan et les effets sont écrits ensemble.",
+    "migration": "Les profils antérieurs commencent sans relevé du phare et conservent les contrats de terrain, les plongées et leurs récompenses. La sauvegarde du phare reste disponible au retour en orbite."
+  },
+  "effects": {
+    "harbour": "Affecter la réserve au phare donne au plus six points de stabilité à Nacre-7.",
+    "ship": "Confier la réserve au Tantalus donne au plus quatre unités de carburant.",
+    "records": "Chaque bouée relevée au premier sauvetage ajoute un point de recherche, pour un maximum de trois avant plafond. Un nouveau sauvetage conserve ce premier bilan."
+  },
+  "images": [
+    {
+      "id": "lighthouse",
+      "path": "assets/abyss/pass18/lighthouse.png",
+      "source": "assets/openai/equipment/v121-vehicles/ceto-patrol-boat-native-v121.png",
+      "sources": [
+        "assets/openai/equipment/v121-vehicles/ceto-patrol-boat-native-v121.png",
+        "assets/openai/equipment/v121-vehicles/reef-hydrofoil-native-v121.png"
+      ],
+      "title": "Le phare de Sous-Récif",
+      "label": "Le phare de Sous-Récif",
+      "capture": "faisceau",
+      "evidence": "campagne/faisceau.png",
+      "method": "imagegen",
+      "postGenerationPixelEditing": false,
+      "width": 1942,
+      "height": 809,
+      "bytes": 2147339,
+      "sha256": "4f4670ed3bf06a1c63bc50e4e32e2a79329734fdeceff4b04a52036b4a727064",
+      "referenceUse": "Réemploi de la palette, des assemblages rivetés et des traces de corrosion des deux coques comme guide de style pour la colonie aquacole de la bible.",
+      "animation": "Les trois roues entraînent leurs voisines. Après la mise sous tension, le projecteur balaie les sept secteurs."
+    },
+    {
+      "id": "channel",
+      "path": "assets/abyss/pass18/channel.png",
+      "source": "assets/openai/equipment/v121-vehicles/ceto-patrol-boat-native-v121.png",
+      "sources": [
+        "assets/openai/equipment/v121-vehicles/ceto-patrol-boat-native-v121.png",
+        "assets/openai/equipment/v121-vehicles/reef-hydrofoil-native-v121.png"
+      ],
+      "title": "Passe de Sous-Récif",
+      "label": "Passe de Sous-Récif",
+      "capture": "courant",
+      "evidence": "campagne/courant.png",
+      "method": "imagegen",
+      "postGenerationPixelEditing": false,
+      "width": 1942,
+      "height": 809,
+      "bytes": 2192630,
+      "sha256": "b6846437f7f690a4884216aba7097b029f5cb17c281437d962726e1c3704e02c",
+      "referenceUse": "Réemploi de la palette, des assemblages rivetés et des traces de corrosion des deux coques comme guide de style pour la colonie aquacole de la bible.",
+      "animation": "Les indications de barre suivent les changements de marée. Pluie et cercles sur l’eau en temps réel."
+    },
+    {
+      "id": "pier",
+      "path": "assets/abyss/pass18/pier.png",
+      "source": "assets/openai/equipment/v121-vehicles/ceto-patrol-boat-native-v121.png",
+      "sources": [
+        "assets/openai/equipment/v121-vehicles/ceto-patrol-boat-native-v121.png",
+        "assets/openai/equipment/v121-vehicles/reef-hydrofoil-native-v121.png"
+      ],
+      "title": "Ponton de Sous-Récif",
+      "label": "Ponton de Sous-Récif",
+      "capture": "retour",
+      "evidence": "campagne/retour.png",
+      "method": "imagegen",
+      "postGenerationPixelEditing": false,
+      "width": 1942,
+      "height": 809,
+      "bytes": 2367257,
+      "sha256": "ac78a71b28b3e2fcf6da5fa74ce87491731737297588fd37129c40143d17ec72",
+      "referenceUse": "Réemploi de la palette, des assemblages rivetés et des traces de corrosion des deux coques comme guide de style pour la colonie aquacole de la bible.",
+      "animation": "Approche du canot par pas de vitesse. L’amarre apparaît à portée du ponton."
+    },
+    {
+      "id": "lifeboat",
+      "path": "assets/abyss/pass18/lifeboat.png",
+      "source": "assets/openai/equipment/v121-vehicles/ceto-patrol-boat-native-v121.png",
+      "sources": [
+        "assets/openai/equipment/v121-vehicles/ceto-patrol-boat-native-v121.png",
+        "assets/openai/equipment/v121-vehicles/reef-hydrofoil-native-v121.png"
+      ],
+      "title": "Canot de sauvetage de Nacre-7",
+      "label": "Canot de sauvetage de Nacre-7",
+      "capture": "accostage",
+      "evidence": "campagne/accostage.png",
+      "method": "imagegen",
+      "postGenerationPixelEditing": false,
+      "width": 1983,
+      "height": 793,
+      "bytes": 1911136,
+      "sha256": "fb10e396b4071cb0e60c2bca5d0d63d394f185bbb2674032ce986d5e9ee41b15",
+      "referenceUse": "Forme de la timonerie, rambardes, défenses et contraste entre la coque bleu pétrole et les pièces de secours orange.",
+      "animation": "Le canot se déplace selon la dérive et la vitesse. Les flotteurs suivent la houle. Un sillage accompagne le déplacement."
+    }
+  ],
+  "limitations": [
+    "La sortie de secours est distincte des missions génériques V188. Elle suit le verrou du contrat queens-l-canots. Les deux opérations de terrain gardent leurs objectifs et leurs bilans.",
+    "Trois traversées au tour par tour avec déplacements animés. Un même canot est redessiné à des positions différentes. La réduction des animations fige les mouvements de houle et de pluie et applique sans transition les manœuvres.",
+    "Les images sont des créations originales adaptées des deux navires du projet. Les horaires, les chenaux et le partage de la réserve sont des choix de mise en scène du jeu. Aucune certification de fidélité 1:1.",
+    "La recette importe un profil placé en orbite après le quai noyé. Elle ne couvre pas les étapes antérieures de la campagne ni un téléphone physique."
+  ],
+  "checks": [
+    "node --test scripts/verify-fronts-pass18.mjs",
+    "python scripts/qa-fronts-pass18.py --base http://127.0.0.1:4173/ --output /tmp/nacre-pass18"
+  ],
+  "browser": {
+    "version": "154.0.8037.57",
+    "sha256": "5063b93d68b54b819f965704a18da8b77c7757976559d5458741c5bbeb256dc1",
+    "status": "passed",
+    "checks": 69,
+    "actions": 64,
+    "captures": {
+      "phare": "858e75a5f07aa1156fc8b679a3f7be865d7ccba3214c61b643b995c7092e1431",
+      "faisceau": "2c0ea039231035362df17b8a59c13beea5b099a4e69b16416803342f7ba7479e",
+      "courant": "fca08eeadbaaff71b20e2ab7ea27bcc0c8180ffa35fcb199e0354fecb9186d8c",
+      "accostage": "d6d346087d53b46ad98ab7a6561facc6be2cc531737a0edbbb2cd41d3ac8391b",
+      "ponton-mobile": "d69494ba588b48fdeb10cc776c47851d594cf43deccfcf3165cb7ad0872572d1",
+      "passe-mobile": "58c5569121896c56f34d712426e39f592709e302a093b3fe0b8432c07399b378",
+      "bilan-mobile": "5177d70d30c5646b90e929f6508b4408ebb8551b3d8531a11de9774a66fff028",
+      "retour": "6bcceaf8844e6e5b67c5b03bfceab22d08371e6cd90dc53ff0d022f8dcd245bd"
+    },
+    "errors": [],
+    "httpErrors": [],
+    "viewports": [
+      [
+        1440,
+        960
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "method": "Session Chromium au clavier puis au toucher. Rechargement de la page dans le premier chenal et reprise de vitesse pendant la deuxième approche. Trois canots amarrés, trois relevés, bilan au phare, nouvelle ouverture et retour musical au briefing."
+  },
+  "sha256": {
+    "src/save.js": "5505f962d1716bbf4e4c51cc903d60dbd2dd3d81beb754dab50f43d0660ac279",
+    "src/fronts-ui-pass15.js": "a12551d370ed466cc181c48664dff9de3d637a2c2920ae2c0027d3dff4311ba3",
+    "src/nacre-lighthouse-pass18.js": "0ced99f89647e8fc1174c7c316824ab42ce4134b775f3641e7048b7afc86ef40",
+    "src/nacre-lighthouse-ui-pass18.js": "34a1f685452ed302f977830de2e683c7b54363bbb2e1de7a401bd5fed6d6effb",
+    "scripts/qa-fronts-pass18.py": "8ddcfcd2cdea86b0bd330b89ecba7aea96d9e79d2b468389f11adad9f8090901",
+    "scripts/verify-fronts-pass18.mjs": "d2403db203e0be2ed43246d9ad191e61d128ecbae1bb635b7fc7215d4f009a1e",
+    "assets/openai/equipment/v121-vehicles/ceto-patrol-boat-native-v121.png": "21aaeef1ee664b08a1c2c087404808e0d275b23786ea1e38d6752a93083fb920",
+    "assets/openai/equipment/v121-vehicles/reef-hydrofoil-native-v121.png": "cab9a1a9e546661919938fd09c91923a9c59b49274a8b4caab02d810ebf94766",
+    "assets/abyss/pass18/lighthouse.png": "4f4670ed3bf06a1c63bc50e4e32e2a79329734fdeceff4b04a52036b4a727064",
+    "assets/abyss/pass18/channel.png": "b6846437f7f690a4884216aba7097b029f5cb17c281437d962726e1c3704e02c",
+    "assets/abyss/pass18/pier.png": "ac78a71b28b3e2fcf6da5fa74ce87491731737297588fd37129c40143d17ec72",
+    "assets/abyss/pass18/lifeboat.png": "fb10e396b4071cb0e60c2bca5d0d63d394f185bbb2674032ce986d5e9ee41b15"
+  }
+}

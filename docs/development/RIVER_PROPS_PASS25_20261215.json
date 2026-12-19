@@ -1,0 +1,1722 @@
+{
+  "schema": 1,
+  "reference": "6bf49e217a431994c44e5ae1771ba79a31555b0c",
+  "beforeSha256": "6bf5678e7cfa5ac3ef3cd3dfb19670ea682fea86960d084c22094e828c417b90",
+  "afterSha256": "a10f0aa59867602d242eb26e8541e3702c0dcb844793620d89425d73508a90c3",
+  "method": "Deux parcours depuis le départ du jeu via le moteur Node. Le pont QA de Chromium importe douze sauvegardes. Horloge figée et mouvements réduits. Un rendu témoin omet chaque image pour mesurer sa contribution au canevas.",
+  "errors": [],
+  "captures": {
+    "briefing-1366.png": "325e8d8f92a8ba189c345397ae40eae36c929fdaac1a7c5329bdb1620f48108d",
+    "briefing-745-1366.png": "175247645ffd76efe233b1483c712c747e297d7db23848d103f28457cf4dc52f",
+    "armory-1366.png": "0140055883d534cb432e9c04d4df2825181467ece0896f8ef282736c7187f404",
+    "armory-650-1366.png": "c98ca83fd51ab8c79644e359354be98945b9ac35980182a8a69f95b232f39073",
+    "armory-1350-1366.png": "ac2c8a138310ce11d32f23729bf219e194b0494941e2672f13a3c5f435b95231",
+    "armory-1720-1366.png": "5f30bc3904d28cd26ebdff34b5b656bf0ba43c4a0c513f2b3e7a57efd8d55e5f",
+    "briefing-390.png": "17b1758fabecabc3ba08d28ad03c42cf7b0608855a4ef42f84ffb62e778afffd",
+    "briefing-745-390.png": "7158e8c636c8b517e93d75e8fa6f3901830f88c6de951eccd1aacca7c4d8feb0",
+    "armory-390.png": "36cd53000f45bb1ef2e0e4833e7cf78b0fd1e5b06e6eb2e7279505f0c05c6f58",
+    "armory-650-390.png": "b2f2bec59082024896a4a57a1f32e572d3ad290e31f79e01481bcd930e9a847a",
+    "armory-1350-390.png": "1f3b9f47208fbab41ebb07bca5db7c15833ee6ee565d9240fd32bc9e5f2f1318",
+    "armory-1720-390.png": "ac566326c57a566d4b72f961bf84b0337c12926c4b078c1024e6dda5fac3b33e"
+  },
+  "views": [
+    {
+      "width": 1366,
+      "height": 768,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 9,
+      "id": "briefing-set-1",
+      "room": "briefing",
+      "mode": "hybrid",
+      "calls": 1,
+      "images": [
+        "prop-briefing-shelf"
+      ],
+      "labels": [],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        557.838,
+        423.15,
+        100.998,
+        99.65
+      ],
+      "offset": [
+        -68,
+        -9.478
+      ],
+      "ratio": 1.0135265700483091,
+      "visible": 4951,
+      "pixels": 9900,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "acc8210d1ecb62dcbcae75ca25c1840ec8d7cab74f06b6dfd62fc818919141cb"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 1,
+      "id": "briefing-detail-1",
+      "room": "briefing",
+      "mode": "hybrid",
+      "calls": 1,
+      "images": [
+        "prop-briefing-case"
+      ],
+      "labels": [],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        621.952,
+        600.805,
+        106.687,
+        46.167
+      ],
+      "offset": [
+        150,
+        0.312
+      ],
+      "ratio": 2.310911808669656,
+      "visible": 4601,
+      "pixels": 4876,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "69717d78ca812b100c12c9413850c2dec445064db3e87d80a06e1750e4725e20"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 12,
+      "id": "armory-v09-0",
+      "room": "armory",
+      "mode": "hybrid",
+      "calls": 1,
+      "images": [
+        "prop-storage-cabinet"
+      ],
+      "labels": [
+        "DOTATION / 6"
+      ],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        340.748,
+        411.355,
+        106.714,
+        121.023
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "ratio": 0.8817651956702748,
+      "visible": 12513,
+      "pixels": 12826,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "39c51cc80e43db5a6f4d9d2608b3e45a7f0df5be3989e5f8e75fd026b95645f2"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 12,
+      "id": "armory-v09-2",
+      "room": "armory",
+      "mode": "hybrid",
+      "calls": 1,
+      "images": [
+        "prop-storage-cabinet"
+      ],
+      "labels": [
+        "DOTATION / 6"
+      ],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        620.175,
+        411.355,
+        106.714,
+        121.023
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "ratio": 0.8817651956702748,
+      "visible": 12502,
+      "pixels": 12826,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "7ed477416868e8e0614a2cb2ca7a9f6107ee38ad52abc29ee526afb6fb57acb4"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 12,
+      "id": "armory-v09-5",
+      "room": "armory",
+      "mode": "hybrid",
+      "calls": 1,
+      "images": [
+        "prop-storage-cabinet"
+      ],
+      "labels": [
+        "DOTATION / 6"
+      ],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        620.175,
+        411.355,
+        106.714,
+        121.023
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "ratio": 0.8817651956702748,
+      "visible": 12520,
+      "pixels": 12826,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "f0d689496ef4a9f342d4bc811fdae26dd6f0eb7e581d0b3b4899ec3c46332a17"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 12,
+      "id": "armory-v09-7",
+      "room": "armory",
+      "mode": "hybrid",
+      "calls": 1,
+      "images": [
+        "prop-storage-cabinet"
+      ],
+      "labels": [
+        "DOTATION / 6"
+      ],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        908.433,
+        411.355,
+        106.714,
+        121.023
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "ratio": 0.8817651956702748,
+      "visible": 12515,
+      "pixels": 12826,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "ef4f681d70088f1174aa157635eaaf4b326e403d8f24efb300c3b70acead7851"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 9,
+      "id": "briefing-set-1",
+      "room": "briefing",
+      "mode": "classic",
+      "calls": 1,
+      "images": [
+        "prop-briefing-shelf"
+      ],
+      "labels": [],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        557.838,
+        423.15,
+        100.998,
+        99.65
+      ],
+      "offset": [
+        -68,
+        -9.478
+      ],
+      "ratio": 1.0135265700483091,
+      "visible": 4951,
+      "pixels": 9900,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "0542b89174590fea8336062a28ea1402d06d8b487d9bb181dfa854ab22cd6fda"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 1,
+      "id": "briefing-detail-1",
+      "room": "briefing",
+      "mode": "classic",
+      "calls": 1,
+      "images": [
+        "prop-briefing-case"
+      ],
+      "labels": [],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        621.952,
+        600.805,
+        106.687,
+        46.167
+      ],
+      "offset": [
+        150,
+        0.312
+      ],
+      "ratio": 2.310911808669656,
+      "visible": 4601,
+      "pixels": 4876,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "7f1f7baa74299a05190732555ff6e39d4d531b37683e3b1838b4dd44615fcb00"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 12,
+      "id": "armory-v09-0",
+      "room": "armory",
+      "mode": "classic",
+      "calls": 1,
+      "images": [
+        "prop-storage-cabinet"
+      ],
+      "labels": [
+        "DOTATION / 6"
+      ],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        340.748,
+        411.355,
+        106.714,
+        121.023
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "ratio": 0.8817651956702748,
+      "visible": 12513,
+      "pixels": 12826,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "9a6b926cdf927a907bec9e6b12671ddec03b098e91dd1e0aba56cfd403a883a5"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 12,
+      "id": "armory-v09-2",
+      "room": "armory",
+      "mode": "classic",
+      "calls": 1,
+      "images": [
+        "prop-storage-cabinet"
+      ],
+      "labels": [
+        "DOTATION / 6"
+      ],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        619.918,
+        411.355,
+        106.714,
+        121.023
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "ratio": 0.8817651956702748,
+      "visible": 12496,
+      "pixels": 12826,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "b495081ff5373caf415f54829edaf72846d43ff92fa8f5d38a63395e2ae47128"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 12,
+      "id": "armory-v09-5",
+      "room": "armory",
+      "mode": "classic",
+      "calls": 1,
+      "images": [
+        "prop-storage-cabinet"
+      ],
+      "labels": [
+        "DOTATION / 6"
+      ],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        619.918,
+        411.355,
+        106.714,
+        121.023
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "ratio": 0.8817651956702748,
+      "visible": 12511,
+      "pixels": 12826,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "856a9f4d61d489f0716396530fa37871fa720fbd63c26dcf5349f7a29f6ca3db"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 12,
+      "id": "armory-v09-7",
+      "room": "armory",
+      "mode": "classic",
+      "calls": 1,
+      "images": [
+        "prop-storage-cabinet"
+      ],
+      "labels": [
+        "DOTATION / 6"
+      ],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        908.433,
+        411.355,
+        106.714,
+        121.023
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "ratio": 0.8817651956702748,
+      "visible": 12515,
+      "pixels": 12826,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "97c641cc1d43d15e99e581ab86f40d3344880a614644f56a1c5241b9be92d542"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 9,
+      "id": "briefing-set-1",
+      "room": "briefing",
+      "mode": "hybrid",
+      "calls": 1,
+      "images": [
+        "prop-briefing-shelf"
+      ],
+      "labels": [],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        208.82,
+        465.025,
+        110.992,
+        109.511
+      ],
+      "offset": [
+        -68,
+        -9.478
+      ],
+      "ratio": 1.0135265700483091,
+      "visible": 5916,
+      "pixels": 11990,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "acc8210d1ecb62dcbcae75ca25c1840ec8d7cab74f06b6dfd62fc818919141cb"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 1,
+      "id": "briefing-detail-1",
+      "room": "briefing",
+      "mode": "hybrid",
+      "calls": 1,
+      "images": [
+        "prop-briefing-case"
+      ],
+      "labels": [],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        205.693,
+        660.259,
+        117.245,
+        50.735
+      ],
+      "offset": [
+        150,
+        0.312
+      ],
+      "ratio": 2.310911808669656,
+      "visible": 5476,
+      "pixels": 5850,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "69717d78ca812b100c12c9413850c2dec445064db3e87d80a06e1750e4725e20"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 12,
+      "id": "armory-v09-0",
+      "room": "armory",
+      "mode": "hybrid",
+      "calls": 1,
+      "images": [
+        "prop-storage-cabinet"
+      ],
+      "labels": [
+        "DOTATION / 6"
+      ],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        203.74,
+        452.062,
+        117.274,
+        132.999
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "ratio": 0.8817651956702748,
+      "visible": 15091,
+      "pixels": 15444,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "39c51cc80e43db5a6f4d9d2608b3e45a7f0df5be3989e5f8e75fd026b95645f2"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 12,
+      "id": "armory-v09-2",
+      "room": "armory",
+      "mode": "hybrid",
+      "calls": 1,
+      "images": [
+        "prop-storage-cabinet"
+      ],
+      "labels": [
+        "DOTATION / 6"
+      ],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        203.74,
+        452.062,
+        117.274,
+        132.999
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "ratio": 0.8817651956702748,
+      "visible": 15094,
+      "pixels": 15444,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "7ed477416868e8e0614a2cb2ca7a9f6107ee38ad52abc29ee526afb6fb57acb4"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 12,
+      "id": "armory-v09-5",
+      "room": "armory",
+      "mode": "hybrid",
+      "calls": 1,
+      "images": [
+        "prop-storage-cabinet"
+      ],
+      "labels": [
+        "DOTATION / 6"
+      ],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        203.74,
+        452.062,
+        117.274,
+        132.999
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "ratio": 0.8817651956702748,
+      "visible": 15094,
+      "pixels": 15444,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "f0d689496ef4a9f342d4bc811fdae26dd6f0eb7e581d0b3b4899ec3c46332a17"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 12,
+      "id": "armory-v09-7",
+      "room": "armory",
+      "mode": "hybrid",
+      "calls": 1,
+      "images": [
+        "prop-storage-cabinet"
+      ],
+      "labels": [
+        "DOTATION / 6"
+      ],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        203.74,
+        452.062,
+        117.274,
+        132.999
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "ratio": 0.8817651956702748,
+      "visible": 15089,
+      "pixels": 15444,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "ef4f681d70088f1174aa157635eaaf4b326e403d8f24efb300c3b70acead7851"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 9,
+      "id": "briefing-set-1",
+      "room": "briefing",
+      "mode": "classic",
+      "calls": 1,
+      "images": [
+        "prop-briefing-shelf"
+      ],
+      "labels": [],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        208.82,
+        465.025,
+        110.992,
+        109.511
+      ],
+      "offset": [
+        -68,
+        -9.478
+      ],
+      "ratio": 1.0135265700483091,
+      "visible": 5916,
+      "pixels": 11990,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "0542b89174590fea8336062a28ea1402d06d8b487d9bb181dfa854ab22cd6fda"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 1,
+      "id": "briefing-detail-1",
+      "room": "briefing",
+      "mode": "classic",
+      "calls": 1,
+      "images": [
+        "prop-briefing-case"
+      ],
+      "labels": [],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        205.693,
+        660.259,
+        117.245,
+        50.735
+      ],
+      "offset": [
+        150,
+        0.312
+      ],
+      "ratio": 2.310911808669656,
+      "visible": 5476,
+      "pixels": 5850,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "7f1f7baa74299a05190732555ff6e39d4d531b37683e3b1838b4dd44615fcb00"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 12,
+      "id": "armory-v09-0",
+      "room": "armory",
+      "mode": "classic",
+      "calls": 1,
+      "images": [
+        "prop-storage-cabinet"
+      ],
+      "labels": [
+        "DOTATION / 6"
+      ],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        203.458,
+        452.062,
+        117.274,
+        132.999
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "ratio": 0.8817651956702748,
+      "visible": 15091,
+      "pixels": 15444,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "9a6b926cdf927a907bec9e6b12671ddec03b098e91dd1e0aba56cfd403a883a5"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 12,
+      "id": "armory-v09-2",
+      "room": "armory",
+      "mode": "classic",
+      "calls": 1,
+      "images": [
+        "prop-storage-cabinet"
+      ],
+      "labels": [
+        "DOTATION / 6"
+      ],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        203.458,
+        452.062,
+        117.274,
+        132.999
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "ratio": 0.8817651956702748,
+      "visible": 15092,
+      "pixels": 15444,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "b495081ff5373caf415f54829edaf72846d43ff92fa8f5d38a63395e2ae47128"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 12,
+      "id": "armory-v09-5",
+      "room": "armory",
+      "mode": "classic",
+      "calls": 1,
+      "images": [
+        "prop-storage-cabinet"
+      ],
+      "labels": [
+        "DOTATION / 6"
+      ],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        203.458,
+        452.062,
+        117.274,
+        132.999
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "ratio": 0.8817651956702748,
+      "visible": 15091,
+      "pixels": 15444,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "856a9f4d61d489f0716396530fa37871fa720fbd63c26dcf5349f7a29f6ca3db"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 12,
+      "id": "armory-v09-7",
+      "room": "armory",
+      "mode": "classic",
+      "calls": 1,
+      "images": [
+        "prop-storage-cabinet"
+      ],
+      "labels": [
+        "DOTATION / 6"
+      ],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        203.458,
+        452.062,
+        117.274,
+        132.999
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "ratio": 0.8817651956702748,
+      "visible": 15080,
+      "pixels": 15444,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "97c641cc1d43d15e99e581ab86f40d3344880a614644f56a1c5241b9be92d542"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 9,
+      "id": "briefing-set-1",
+      "room": "briefing",
+      "mode": "hybrid",
+      "calls": 1,
+      "images": [
+        "prop-briefing-shelf"
+      ],
+      "labels": [],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        165.273,
+        312.955,
+        74.696,
+        73.699
+      ],
+      "offset": [
+        -68,
+        -9.478
+      ],
+      "ratio": 1.0135265700483091,
+      "visible": 2614,
+      "pixels": 5402,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "acc8210d1ecb62dcbcae75ca25c1840ec8d7cab74f06b6dfd62fc818919141cb"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 1,
+      "id": "briefing-detail-1",
+      "room": "briefing",
+      "mode": "hybrid",
+      "calls": 1,
+      "images": [
+        "prop-briefing-case"
+      ],
+      "labels": [],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        163.169,
+        444.345,
+        78.904,
+        34.144
+      ],
+      "offset": [
+        150,
+        0.312
+      ],
+      "ratio": 2.310911808669656,
+      "visible": 2479,
+      "pixels": 2652,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "69717d78ca812b100c12c9413850c2dec445064db3e87d80a06e1750e4725e20"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 12,
+      "id": "armory-v09-0",
+      "room": "armory",
+      "mode": "hybrid",
+      "calls": 1,
+      "images": [
+        "prop-storage-cabinet"
+      ],
+      "labels": [
+        "DOTATION / 6"
+      ],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        161.854,
+        304.231,
+        78.924,
+        89.507
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "ratio": 0.8817651956702748,
+      "visible": 6705,
+      "pixels": 6942,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "39c51cc80e43db5a6f4d9d2608b3e45a7f0df5be3989e5f8e75fd026b95645f2"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 12,
+      "id": "armory-v09-2",
+      "room": "armory",
+      "mode": "hybrid",
+      "calls": 1,
+      "images": [
+        "prop-storage-cabinet"
+      ],
+      "labels": [
+        "DOTATION / 6"
+      ],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        161.854,
+        304.231,
+        78.924,
+        89.507
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "ratio": 0.8817651956702748,
+      "visible": 6737,
+      "pixels": 6942,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "7ed477416868e8e0614a2cb2ca7a9f6107ee38ad52abc29ee526afb6fb57acb4"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 12,
+      "id": "armory-v09-5",
+      "room": "armory",
+      "mode": "hybrid",
+      "calls": 1,
+      "images": [
+        "prop-storage-cabinet"
+      ],
+      "labels": [
+        "DOTATION / 6"
+      ],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        161.854,
+        304.231,
+        78.924,
+        89.507
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "ratio": 0.8817651956702748,
+      "visible": 6737,
+      "pixels": 6942,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "f0d689496ef4a9f342d4bc811fdae26dd6f0eb7e581d0b3b4899ec3c46332a17"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 12,
+      "id": "armory-v09-7",
+      "room": "armory",
+      "mode": "hybrid",
+      "calls": 1,
+      "images": [
+        "prop-storage-cabinet"
+      ],
+      "labels": [
+        "DOTATION / 6"
+      ],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        161.854,
+        304.231,
+        78.924,
+        89.507
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "ratio": 0.8817651956702748,
+      "visible": 6736,
+      "pixels": 6942,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "ef4f681d70088f1174aa157635eaaf4b326e403d8f24efb300c3b70acead7851"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 9,
+      "id": "briefing-set-1",
+      "room": "briefing",
+      "mode": "classic",
+      "calls": 1,
+      "images": [
+        "prop-briefing-shelf"
+      ],
+      "labels": [],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        165.273,
+        312.955,
+        74.696,
+        73.699
+      ],
+      "offset": [
+        -68,
+        -9.478
+      ],
+      "ratio": 1.0135265700483091,
+      "visible": 2614,
+      "pixels": 5402,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "0542b89174590fea8336062a28ea1402d06d8b487d9bb181dfa854ab22cd6fda"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 1,
+      "id": "briefing-detail-1",
+      "room": "briefing",
+      "mode": "classic",
+      "calls": 1,
+      "images": [
+        "prop-briefing-case"
+      ],
+      "labels": [],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        163.169,
+        444.345,
+        78.904,
+        34.144
+      ],
+      "offset": [
+        150,
+        0.312
+      ],
+      "ratio": 2.310911808669656,
+      "visible": 2479,
+      "pixels": 2652,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "7f1f7baa74299a05190732555ff6e39d4d531b37683e3b1838b4dd44615fcb00"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 12,
+      "id": "armory-v09-0",
+      "room": "armory",
+      "mode": "classic",
+      "calls": 1,
+      "images": [
+        "prop-storage-cabinet"
+      ],
+      "labels": [
+        "DOTATION / 6"
+      ],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        161.664,
+        304.231,
+        78.924,
+        89.507
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "ratio": 0.8817651956702748,
+      "visible": 6707,
+      "pixels": 6942,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "9a6b926cdf927a907bec9e6b12671ddec03b098e91dd1e0aba56cfd403a883a5"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 12,
+      "id": "armory-v09-2",
+      "room": "armory",
+      "mode": "classic",
+      "calls": 1,
+      "images": [
+        "prop-storage-cabinet"
+      ],
+      "labels": [
+        "DOTATION / 6"
+      ],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        161.664,
+        304.231,
+        78.924,
+        89.507
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "ratio": 0.8817651956702748,
+      "visible": 6739,
+      "pixels": 6942,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "b495081ff5373caf415f54829edaf72846d43ff92fa8f5d38a63395e2ae47128"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 12,
+      "id": "armory-v09-5",
+      "room": "armory",
+      "mode": "classic",
+      "calls": 1,
+      "images": [
+        "prop-storage-cabinet"
+      ],
+      "labels": [
+        "DOTATION / 6"
+      ],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        161.664,
+        304.231,
+        78.924,
+        89.507
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "ratio": 0.8817651956702748,
+      "visible": 6738,
+      "pixels": 6942,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "856a9f4d61d489f0716396530fa37871fa720fbd63c26dcf5349f7a29f6ca3db"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 12,
+      "id": "armory-v09-7",
+      "room": "armory",
+      "mode": "classic",
+      "calls": 1,
+      "images": [
+        "prop-storage-cabinet"
+      ],
+      "labels": [
+        "DOTATION / 6"
+      ],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        161.664,
+        304.231,
+        78.924,
+        89.507
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "ratio": 0.8817651956702748,
+      "visible": 6737,
+      "pixels": 6942,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "97c641cc1d43d15e99e581ab86f40d3344880a614644f56a1c5241b9be92d542"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 9,
+      "id": "briefing-set-1",
+      "room": "briefing",
+      "mode": "hybrid",
+      "calls": 1,
+      "images": [
+        "prop-briefing-shelf"
+      ],
+      "labels": [],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        283.277,
+        214.881,
+        51.288,
+        50.603
+      ],
+      "offset": [
+        -68,
+        -9.478
+      ],
+      "ratio": 1.0135265700483091,
+      "visible": 1282,
+      "pixels": 2550,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "acc8210d1ecb62dcbcae75ca25c1840ec8d7cab74f06b6dfd62fc818919141cb"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 1,
+      "id": "briefing-detail-1",
+      "room": "briefing",
+      "mode": "hybrid",
+      "calls": 1,
+      "images": [
+        "prop-briefing-case"
+      ],
+      "labels": [],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        380.476,
+        305.096,
+        54.177,
+        23.444
+      ],
+      "offset": [
+        150,
+        0.312
+      ],
+      "ratio": 2.310911808669656,
+      "visible": 1211,
+      "pixels": 1242,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "69717d78ca812b100c12c9413850c2dec445064db3e87d80a06e1750e4725e20"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 12,
+      "id": "armory-v09-0",
+      "room": "armory",
+      "mode": "hybrid",
+      "calls": 1,
+      "images": [
+        "prop-storage-cabinet"
+      ],
+      "labels": [
+        "DOTATION / 6"
+      ],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        173.036,
+        208.891,
+        54.191,
+        61.457
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "ratio": 0.8817651956702748,
+      "visible": 3165,
+      "pixels": 3294,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "39c51cc80e43db5a6f4d9d2608b3e45a7f0df5be3989e5f8e75fd026b95645f2"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 12,
+      "id": "armory-v09-2",
+      "room": "armory",
+      "mode": "hybrid",
+      "calls": 1,
+      "images": [
+        "prop-storage-cabinet"
+      ],
+      "labels": [
+        "DOTATION / 6"
+      ],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        347.51,
+        208.891,
+        54.191,
+        61.457
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "ratio": 0.8817651956702748,
+      "visible": 3164,
+      "pixels": 3294,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "7ed477416868e8e0614a2cb2ca7a9f6107ee38ad52abc29ee526afb6fb57acb4"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 12,
+      "id": "armory-v09-5",
+      "room": "armory",
+      "mode": "hybrid",
+      "calls": 1,
+      "images": [
+        "prop-storage-cabinet"
+      ],
+      "labels": [
+        "DOTATION / 6"
+      ],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        421.773,
+        208.891,
+        54.191,
+        61.457
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "ratio": 0.8817651956702748,
+      "visible": 3114,
+      "pixels": 3294,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "f0d689496ef4a9f342d4bc811fdae26dd6f0eb7e581d0b3b4899ec3c46332a17"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 12,
+      "id": "armory-v09-7",
+      "room": "armory",
+      "mode": "hybrid",
+      "calls": 1,
+      "images": [
+        "prop-storage-cabinet"
+      ],
+      "labels": [
+        "DOTATION / 6"
+      ],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        611.642,
+        208.891,
+        54.191,
+        61.457
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "ratio": 0.8817651956702748,
+      "visible": 3159,
+      "pixels": 3294,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "ef4f681d70088f1174aa157635eaaf4b326e403d8f24efb300c3b70acead7851"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 9,
+      "id": "briefing-set-1",
+      "room": "briefing",
+      "mode": "classic",
+      "calls": 1,
+      "images": [
+        "prop-briefing-shelf"
+      ],
+      "labels": [],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        283.277,
+        214.881,
+        51.288,
+        50.603
+      ],
+      "offset": [
+        -68,
+        -9.478
+      ],
+      "ratio": 1.0135265700483091,
+      "visible": 1282,
+      "pixels": 2550,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "0542b89174590fea8336062a28ea1402d06d8b487d9bb181dfa854ab22cd6fda"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 1,
+      "id": "briefing-detail-1",
+      "room": "briefing",
+      "mode": "classic",
+      "calls": 1,
+      "images": [
+        "prop-briefing-case"
+      ],
+      "labels": [],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        380.476,
+        305.096,
+        54.177,
+        23.444
+      ],
+      "offset": [
+        150,
+        0.312
+      ],
+      "ratio": 2.310911808669656,
+      "visible": 1211,
+      "pixels": 1242,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "7f1f7baa74299a05190732555ff6e39d4d531b37683e3b1838b4dd44615fcb00"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 12,
+      "id": "armory-v09-0",
+      "room": "armory",
+      "mode": "classic",
+      "calls": 1,
+      "images": [
+        "prop-storage-cabinet"
+      ],
+      "labels": [
+        "DOTATION / 6"
+      ],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        173.036,
+        208.891,
+        54.191,
+        61.457
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "ratio": 0.8817651956702748,
+      "visible": 3165,
+      "pixels": 3294,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "9a6b926cdf927a907bec9e6b12671ddec03b098e91dd1e0aba56cfd403a883a5"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 12,
+      "id": "armory-v09-2",
+      "room": "armory",
+      "mode": "classic",
+      "calls": 1,
+      "images": [
+        "prop-storage-cabinet"
+      ],
+      "labels": [
+        "DOTATION / 6"
+      ],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        347.51,
+        208.891,
+        54.191,
+        61.457
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "ratio": 0.8817651956702748,
+      "visible": 3164,
+      "pixels": 3294,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "b495081ff5373caf415f54829edaf72846d43ff92fa8f5d38a63395e2ae47128"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 12,
+      "id": "armory-v09-5",
+      "room": "armory",
+      "mode": "classic",
+      "calls": 1,
+      "images": [
+        "prop-storage-cabinet"
+      ],
+      "labels": [
+        "DOTATION / 6"
+      ],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        421.773,
+        208.891,
+        54.191,
+        61.457
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "ratio": 0.8817651956702748,
+      "visible": 3114,
+      "pixels": 3294,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "856a9f4d61d489f0716396530fa37871fa720fbd63c26dcf5349f7a29f6ca3db"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "before": false,
+      "fallback": true,
+      "nativeRects": 12,
+      "id": "armory-v09-7",
+      "room": "armory",
+      "mode": "classic",
+      "calls": 1,
+      "images": [
+        "prop-storage-cabinet"
+      ],
+      "labels": [
+        "DOTATION / 6"
+      ],
+      "rectangles": [],
+      "plate": true,
+      "bounds": [
+        611.642,
+        208.891,
+        54.191,
+        61.457
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "ratio": 0.8817651956702748,
+      "visible": 3159,
+      "pixels": 3294,
+      "sameSave": true,
+      "sameRoom": true,
+      "save": "97c641cc1d43d15e99e581ab86f40d3344880a614644f56a1c5241b9be92d542"
+    }
+  ],
+  "placements": [
+    {
+      "id": "briefing-set-1",
+      "room": "briefing",
+      "assetId": "prop-briefing-shelf",
+      "before": false,
+      "after": true
+    },
+    {
+      "id": "briefing-detail-1",
+      "room": "briefing",
+      "assetId": "prop-briefing-case",
+      "before": false,
+      "after": true
+    },
+    {
+      "id": "armory-v09-0",
+      "room": "armory",
+      "assetId": "prop-storage-cabinet",
+      "before": false,
+      "after": true
+    },
+    {
+      "id": "armory-v09-2",
+      "room": "armory",
+      "assetId": "prop-storage-cabinet",
+      "before": false,
+      "after": true
+    },
+    {
+      "id": "armory-v09-5",
+      "room": "armory",
+      "assetId": "prop-storage-cabinet",
+      "before": false,
+      "after": true
+    },
+    {
+      "id": "armory-v09-7",
+      "room": "armory",
+      "assetId": "prop-storage-cabinet",
+      "before": false,
+      "after": true
+    }
+  ],
+  "chromium": "154.0.8037.57",
+  "coverage": {
+    "before": 0,
+    "after": 6,
+    "total": 6
+  }
+}

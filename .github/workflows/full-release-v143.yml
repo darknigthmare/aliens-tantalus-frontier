@@ -12,7 +12,9 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    # The complete Node suite and native lane exceeded 45 minutes on ca7.
+    # Keep their assertions and scenario deadlines while allowing a full verdict.
+    timeout-minutes: 90
     env:
       PYTHONDONTWRITEBYTECODE: '1'
     steps:

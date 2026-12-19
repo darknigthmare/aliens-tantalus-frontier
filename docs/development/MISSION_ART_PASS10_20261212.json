@@ -1,0 +1,426 @@
+{
+  "schema": "mission-art-pass10",
+  "date": "2026-12-12",
+  "base": "695292b0b45f84976a671886de3a30040c90da38",
+  "scope": "Onze plans de quatre cinématiques, dont quatre échanges radio. Les durées, les répliques et les conditions de déclenchement ont été conservées.",
+  "art": {
+    "aft-quay": {
+      "path": "assets/story/mission-pass10/aft-quay.png",
+      "sha256": "40d7c0f08dbb22ddf53932221b5c2e3205ec46d98ddc4dbd4ec74a6e8f273bb0",
+      "bytes": 2802718,
+      "width": 1942,
+      "height": 809,
+      "alpha": false,
+      "prompt": "Create ONE original ultra wide panoramic 2.4:1 establishing shot for Tantalus Frontier, a narrative videogame on alien industrial outposts. A polished cinematic digital matte painting, sculptural crisp forms, delicate gouache brushwork, tactile patinated metal, cold teal grey-green shadows, selective copper/rust and practical amber lights. Beautiful directional contrast, restrained atmosphere with luminous mist. Rigorous realistic perspective and scale. Strong silhouettes readable even at 1280 × 540. Widescreen, no bars, no masks, no UI, no lettering or symbols, no logos or watermark. Keep the principal subject in the middle 60% vertically. A dystopian commercial space freighter at the aft service quay at rainy blue hour. On the left a towering metal bulkhead covered in layered oxidized pipes, heavy fluted castings, yellow safety accents. At x32%, y51% a small open person-sized rectangular maintenance hatch with black and yellow striped frame, human-sized and inviting a closer look. Above it one small horizontal EMPTY ochre plaque. On the wet platform just to its right, three original small adult salvage workers, silhouettes in muted dark space suits seen from behind in helmet lights, searching the opening with beams. In the RIGHT HALF leave open sky and blue fog over a deep breakwater with a single distant tower, no ships in sky. Three bollards along the wet edge. Tense, mysterious, very wet. No lettering anywhere.",
+      "references": [],
+      "sourceUnedited": true
+    },
+    "access-frame": {
+      "path": "assets/story/mission-pass10/access-frame.png",
+      "sha256": "f0e800cd6c074874a2e0a17ef84d4aaf4579ae04cac650a756d4efdd2d4f8dd5",
+      "bytes": 2170098,
+      "width": 1942,
+      "height": 809,
+      "alpha": false,
+      "prompt": "Create ONE original ultra wide panoramic 2.4:1 establishing shot for Tantalus Frontier, a narrative videogame on alien industrial outposts. A polished cinematic digital matte painting, sculptural crisp forms, delicate gouache brushwork, tactile patinated metal, cold teal grey-green shadows, selective copper/rust and practical amber lights. Beautiful directional contrast, restrained atmosphere with luminous mist. Rigorous realistic perspective and scale. Strong silhouettes readable even at 1280 × 540. Widescreen, no bars, no masks, no UI, no lettering or symbols, no logos or watermark. Keep the principal subject in the middle 60% vertically. An ultra-wide straight-on close-up of a functional vintage industrial maritime console. The hero is an extra large EMPTY deep green black rectangular unlit glass monitor in the middle, axis aligned perfectly horizontal and vertical, filling 58 percent of the entire picture WIDTH and 77 percent of its HEIGHT. Its surface MUST be blank black, without glare, lights or text; a live display will be placed there later. Thick screwed corners, amber status LEDs, clusters of clunky rocker switches, slotted cooling vents, coiled black cords, flaking yellow trim and chunky mechanical key panels are on either side of the screen, beads of water at the edges. No human, no legible text.",
+      "references": [],
+      "sourceUnedited": true
+    },
+    "north-quay": {
+      "path": "assets/story/mission-pass10/north-quay.png",
+      "sha256": "ae858067dcf902641bfb7736d04940ebf5e39596ee96a38f68818e11deeafb1c",
+      "bytes": 2720870,
+      "width": 1939,
+      "height": 811,
+      "alpha": false,
+      "prompt": "Create ONE original ultra wide panoramic 2.4:1 establishing shot for Tantalus Frontier, a narrative videogame on alien industrial outposts. A polished cinematic digital matte painting, sculptural crisp forms, delicate gouache brushwork, tactile patinated metal, cold teal grey-green shadows, selective copper/rust and practical amber lights. Beautiful directional contrast, restrained atmosphere with luminous mist. Rigorous realistic perspective and scale. Strong silhouettes readable even at 1280 × 540. Widescreen, no bars, no masks, no UI, no lettering or symbols, no logos or watermark. Keep the principal subject in the middle 60% vertically. A cold rainy industrial port perched on the ice plateau of a distant planet at blue hour. Extremely clear slightly elevated wide shot showing TWO EMPTY landing bays side by side, on one broad flat wet concrete deck with reflections covering lower half. At x26%, y67% and x74%, y67% are the centers of the two empty identical landing spaces marked with thin worn out ocher yellow rectangular outlines. Foreshorten the rectangles. Small open mooring clamps beside the right berth. The center area of both must be clear. Far beyond, a single low continuous line of immense concrete relay outbuildings with scattered warm windows, then misty slate mountain peaks on the horizon silhouetted in vast dark storm sky. No spaceships, no vehicles, no people. No numbers or writing. Awe inspiring emptiness.",
+      "references": [],
+      "sourceUnedited": true
+    },
+    "stretcher": {
+      "path": "assets/story/mission-pass10/stretcher.png",
+      "sha256": "688612e73f4830ab383fecfc0185d89fabbfd6795a669bd8e40e884c20c9b282",
+      "bytes": 2809610,
+      "width": 1942,
+      "height": 809,
+      "alpha": false,
+      "prompt": "Create ONE original ultra wide panoramic 2.4:1 establishing shot for Tantalus Frontier, a narrative videogame on alien industrial outposts. A polished cinematic digital matte painting, sculptural crisp forms, delicate gouache brushwork, tactile patinated metal, cold teal grey-green shadows, selective copper/rust and practical amber lights. Beautiful directional contrast, restrained atmosphere with luminous mist. Rigorous realistic perspective and scale. Strong silhouettes readable even at 1280 × 540. Widescreen, no bars, no masks, no UI, no lettering or symbols, no logos or watermark. Keep the principal subject in the middle 60% vertically. One story object abandoned in rain on an EMPTY spaceport concrete pier above a stormy sea. The main subject is a lone, highly readable EMPTY wheeled medical stretcher with folded crossed dark steel struts and well defined small rubber wheels, olive drab canvas top, a mustard tan wool blanket hanging halfway off the right side rippling in the wind. Low three-quarter view. Place stretcher in center from x34 to x68 percent and y30 to y70 percent. Dark shadow and reflection in a rainwater pool. A worn interrupted yellow edge line on the dark slick concrete runs across foreground. Two small empty open docking clamps in background, out of focus. A low dim industrial complex with a few orange lights on the horizon, steel blue rain. No people, no ships. Tension of a recent evacuation, strong light on the blanket.",
+      "references": [],
+      "sourceUnedited": true
+    },
+    "shuttle": {
+      "path": "assets/story/mission-pass10/shuttle.png",
+      "sha256": "b9da69e82eb280d719d55b02c9f2112fdf69a116894b1e75e204f22bc8be77b5",
+      "bytes": 1998337,
+      "width": 1903,
+      "height": 826,
+      "alpha": true,
+      "prompt": "Create ONE original isolated vehicle sprite with a fully transparent background to be composited at 400 px width in a 2D game. Painterly cinematic science fiction with restrained detail, tactile metal paneling, three-dimensional industrial design, dark petrol steel, pale cool-blue edge lighting and a few tiny warm amber running lights. Elaborate but readable silhouette. Landscape ~2.3:1. Fill almost all the canvas, small clear padding on all sides. Complete vehicle visible, including legs. No ground or shadow, no sky, no atmosphere, no thrust or smoke. No letters, no watermark, no markings. Civilian transport, no armaments. A rain-slick squat civilian colony shuttle in complete strict side profile, short tapered glass cockpit pointing LEFT, a broad functional hauler fuselage with vents, two bulky vertical lift nacelles near each end, squared off shallow elevated tail on RIGHT. Retractable landing gear deployed with sturdy skids. Faded industrial yellow-orange paint and bone white accent strip amid dark graphite metal. Backlit silhouette in wet blue dusk.",
+      "references": [],
+      "sourceUnedited": true
+    },
+    "basin": {
+      "path": "assets/story/mission-pass10/basin.png",
+      "sha256": "772d8bb53a24e1fd192c260c2ba129aaa1754db799df23c93e2bfd5f09c91c4e",
+      "bytes": 2836491,
+      "width": 1942,
+      "height": 809,
+      "alpha": false,
+      "prompt": "Create ONE original ultra wide panoramic 2.4:1 establishing shot for Tantalus Frontier, a narrative videogame on alien industrial outposts. A polished cinematic digital matte painting, sculptural crisp forms, delicate gouache brushwork, tactile patinated metal, cold teal grey-green shadows, selective copper/rust and practical amber lights. Beautiful directional contrast, restrained atmosphere with luminous mist. Rigorous realistic perspective and scale. Strong silhouettes readable even at 1280 × 540. Widescreen, no bars, no masks, no UI, no lettering or symbols, no logos or watermark. Keep the principal subject in the middle 60% vertically. A wide unobstructed telephoto view from a dark mountain ridge looking slightly downward across an industrial cargo depot in a rainstorm at night. Primary feature is a completely EMPTY circular landing circle centered horizontally at 50 percent and vertically at 65 percent, seen as a wide foreshortened ellipse of thin faded cyan paint about half the image width. Tiny warm inset lights around perimeter, center empty grey tarmac, clean wet reflections. A line of low wire fencing BEHIND the pad, dark teal blocky warehouse roofs, steaming ventilation ducts, cold mist, floodlight towers, stacks of containers, black cliffs. Keep lower left and right foreground rocky, dark and subtle. No ships, no people, no text, no masks or lens. Evocative atmospheric lighting.",
+      "references": [],
+      "sourceUnedited": true
+    },
+    "transport": {
+      "path": "assets/story/mission-pass10/transport.png",
+      "sha256": "682b3346f2dfeb2541c8d67aa874194d8be8c697efa3f005e69965d523f4d805",
+      "bytes": 1844349,
+      "width": 1902,
+      "height": 827,
+      "alpha": true,
+      "prompt": "Create ONE original isolated vehicle sprite with a fully transparent background to be composited at 400 px width in a 2D game. Painterly cinematic science fiction with restrained detail, tactile metal paneling, three-dimensional industrial design, dark petrol steel, pale cool-blue edge lighting and a few tiny warm amber running lights. Elaborate but readable silhouette. Landscape ~2.3:1. Fill almost all the canvas, small clear padding on all sides. Complete vehicle visible, including legs. No ground or shadow, no sky, no atmosphere, no thrust or smoke. No letters, no watermark, no markings. Civilian transport, no armaments. Perfectly symmetrical straight-on slightly elevated view of the broad rear of a futuristic orbital cargo lander. A low very wide slab-like black unmarked hull, extremely blunt angular chamfered corners, four squat engine nacelles, two at each side with cyan glints under them. A central inset rectangular cargo bay door SHUT, centered with angular seams. Low hydraulic legs touching down. No wings. No text. Shape language of brutalist airport machinery.",
+      "references": [],
+      "sourceUnedited": true
+    },
+    "unloading": {
+      "path": "assets/story/mission-pass10/unloading.png",
+      "sha256": "7664d153537fb02bf6e8425380058160c69f7b809bb99735bd3c27c4e657ee03",
+      "bytes": 2128590,
+      "width": 1900,
+      "height": 828,
+      "alpha": true,
+      "prompt": "Create a second transparent sprite of this same original unmarked civilian cargo shuttle from exactly this rear elevation, same light, same palette, same four nacelles, same flat landing gear, same aspect ratio and scale, same chamfered silhouette, same details. The ONLY change is that the large central cargo hatch is now WIDE OPEN and a broad open metal loading ramp descends to the ground in the foreground. In the opening see a real detailed deep empty boxy cargo hold with ceiling strips of warm amber and dim industrial red lights. Two thin strips of tiny recessed amber dots guide along both sides of the dark ramp. Nothing may obscure the ramp or cargo bay; outside is fully transparent. No workers or cargo, no letters, no surrounding scene, no armaments, no shadows outside of the craft. Center the entire vehicle in a horizontal 2.3:1 transparent frame without cutting off its feet, corners, ramp or its ends.",
+      "references": [
+        "assets/story/mission-pass10/transport.png"
+      ],
+      "sourceUnedited": true
+    },
+    "spokes": {
+      "path": "assets/story/mission-pass10/spokes.png",
+      "sha256": "4e9a4e4387d92ab7f6737bb4b2a8eb3f9a0f530c568741e89ca2d3ffe138e65b",
+      "bytes": 2535740,
+      "width": 1944,
+      "height": 809,
+      "alpha": false,
+      "prompt": "Edit this original orbital station artwork for geometric accuracy, keeping the very wide 2.4:1 panorama. Preserve the hub, cables, cool rim lights, black sky, planetary horizon in the top left, and the foreground catwalk as in the original. The geometric correction is essential: the original has FIVE large bridge trusses radiating towards the bottom edge. Replace the single truss in the middle with TWO parallel-looking separate trusses with a pronounced empty gap of black space between them. The finished composition MUST have SIX steel truss bridges visible coming towards the camera from the distant round hub, THREE on its left and THREE on its right, like a symmetric fan spreading out. There must be a V-shaped space of black sky down the central axis. No truss exactly in the middle. They must terminate at six separate footings on the foreground walkway. Ensure consistency of perspective. No text, no glow strips, no artificial lighting, no spacecraft, no humans.",
+      "references": [],
+      "sourceUnedited": true,
+      "priorCandidateSha256": "c6e461a7c0cc90a37d7c63c82c8a4d18d4f3b2386485facbe0b0bd630d4fb4a7",
+      "priorPrompt": "Create ONE original ultra wide panoramic 2.4:1 establishing shot for Tantalus Frontier, a narrative videogame on alien industrial outposts. A polished cinematic digital matte painting, sculptural crisp forms, delicate gouache brushwork, tactile patinated metal, cold teal grey-green shadows, selective copper/rust and practical amber lights. Beautiful directional contrast, restrained atmosphere with luminous mist. Rigorous realistic perspective and scale. Strong silhouettes readable even at 1280 × 540. Widescreen, no bars, no masks, no UI, no lettering or symbols, no logos or watermark. Keep the principal subject in the middle 60% vertically. Outer space at the industrial Asphodèle mining orbital. Cinematic one-point perspective from the inside edge of a HUGE orbital ring toward its hub in the middle of the black starry sky. Precise radial symmetry. A single round, monumental dark circular industrial hub seen face-on, centered x50% y42%, has a small dim red core. Exactly SIX long straight heavy graphite truss causeways fan out from the hub DOWN TOWARD THE BOTTOM EDGE, reaching the viewer at evenly spaced positions along the lower edge from far left to far right like fingers of a hand. All six spokes connect to the bright lower foreground rim. The trusses have detailed mechanical ribs with crisp blue-white rim light and NO artificial lighting, no glowing lines, the game engine adds path lights. Vast depth and strong negative space. Very thin metallic catwalk edge foreground, thin distant planetary horizon upper left. No other stations, craft or people.",
+      "reason": "Cinq branches sur la première proposition. Six sur la vue intégrée."
+    }
+  },
+  "integration": {
+    "src/added-cinematics-v188.js": "Préchargement au périmètre de la séquence, dessins de repli, pluie et jumelles. Les cadrages utilisent les sources entières.",
+    "src/mission-art-pass10.js": "Plaque localisée, tableau du niveau, descente des véhicules, rampe ouverte, douze figurants et deux chariots, six rayons et cinq sections.",
+    "src/story-cinematics-v188.js": "Le lecteur commun affiche toute la réplique en mode de réduction des mouvements."
+  },
+  "sequences": [
+    {
+      "id": "cin-10-arriere",
+      "seconds": 30,
+      "shots": [
+        "aft-quay + shuttle",
+        "access-frame",
+        "aft-quay + shuttle"
+      ]
+    },
+    {
+      "id": "cin-21",
+      "seconds": 25,
+      "shots": [
+        "north-quay + shuttle",
+        "stretcher",
+        "stretcher"
+      ]
+    },
+    {
+      "id": "cin-59",
+      "seconds": 20,
+      "shots": [
+        "basin + transport",
+        "basin + unloading",
+        "basin + unloading"
+      ]
+    },
+    {
+      "id": "cin-73",
+      "seconds": 20,
+      "shots": [
+        "spokes",
+        "spokes"
+      ]
+    }
+  ],
+  "verification": {
+    "tests": [
+      "scripts/verify-added-cinematics-v188.mjs",
+      "scripts/verify-mission-art-pass10.mjs",
+      "scripts/verify-story-cinematics-v188.mjs"
+    ],
+    "passed": 33,
+    "browser": "Chromium, moteur natif en page isolée. Cadrages de contrôle aux fractions 0,29 et 0,76 de chaque plan. Les tentatives avec un seul plan absent utilisent le dessin historique.",
+    "browserChecks": 101,
+    "frames": [
+      {
+        "scene": "qz17-aft-quay",
+        "language": "fr",
+        "frame": "cin-10-arriere-0-fr.png",
+        "sources": [
+          "/assets/story/mission-pass10/aft-quay.png",
+          "/assets/story/mission-pass10/shuttle.png"
+        ],
+        "stillStable": true,
+        "fallbackDistinct": true,
+        "motion": true
+      },
+      {
+        "scene": "qz17-access-board",
+        "language": "fr",
+        "frame": "cin-10-arriere-1-fr.png",
+        "sources": [
+          "/assets/story/mission-pass10/access-frame.png"
+        ],
+        "stillStable": true,
+        "fallbackDistinct": true,
+        "motion": true
+      },
+      {
+        "scene": "qz17-aft-quay",
+        "language": "fr",
+        "frame": "cin-10-arriere-2-fr.png",
+        "sources": [
+          "/assets/story/mission-pass10/aft-quay.png",
+          "/assets/story/mission-pass10/shuttle.png"
+        ],
+        "stillStable": true,
+        "fallbackDistinct": true,
+        "motion": true
+      },
+      {
+        "scene": "qz17-aft-quay",
+        "language": "en",
+        "frame": "cin-10-arriere-0-en.png",
+        "sources": [
+          "/assets/story/mission-pass10/aft-quay.png",
+          "/assets/story/mission-pass10/shuttle.png"
+        ],
+        "stillStable": true,
+        "fallbackDistinct": true,
+        "motion": true
+      },
+      {
+        "scene": "qz17-access-board",
+        "language": "en",
+        "frame": "cin-10-arriere-1-en.png",
+        "sources": [
+          "/assets/story/mission-pass10/access-frame.png"
+        ],
+        "stillStable": true,
+        "fallbackDistinct": true,
+        "motion": true
+      },
+      {
+        "scene": "qz17-aft-quay",
+        "language": "en",
+        "frame": "cin-10-arriere-2-en.png",
+        "sources": [
+          "/assets/story/mission-pass10/aft-quay.png",
+          "/assets/story/mission-pass10/shuttle.png"
+        ],
+        "stillStable": true,
+        "fallbackDistinct": true,
+        "motion": true
+      },
+      {
+        "scene": "north-quay-landing",
+        "language": "fr",
+        "frame": "cin-21-0-fr.png",
+        "sources": [
+          "/assets/story/mission-pass10/north-quay.png",
+          "/assets/story/mission-pass10/shuttle.png"
+        ],
+        "stillStable": true,
+        "fallbackDistinct": true,
+        "motion": true
+      },
+      {
+        "scene": "north-quay-stretcher",
+        "language": "fr",
+        "frame": "cin-21-1-fr.png",
+        "sources": [
+          "/assets/story/mission-pass10/stretcher.png"
+        ],
+        "stillStable": true,
+        "fallbackDistinct": true,
+        "motion": true
+      },
+      {
+        "scene": "north-quay-stretcher",
+        "language": "fr",
+        "frame": "cin-21-2-fr.png",
+        "sources": [
+          "/assets/story/mission-pass10/stretcher.png"
+        ],
+        "stillStable": true,
+        "fallbackDistinct": true,
+        "motion": true
+      },
+      {
+        "scene": "north-quay-landing",
+        "language": "en",
+        "frame": "cin-21-0-en.png",
+        "sources": [
+          "/assets/story/mission-pass10/north-quay.png",
+          "/assets/story/mission-pass10/shuttle.png"
+        ],
+        "stillStable": true,
+        "fallbackDistinct": true,
+        "motion": true
+      },
+      {
+        "scene": "north-quay-stretcher",
+        "language": "en",
+        "frame": "cin-21-1-en.png",
+        "sources": [
+          "/assets/story/mission-pass10/stretcher.png"
+        ],
+        "stillStable": true,
+        "fallbackDistinct": true,
+        "motion": true
+      },
+      {
+        "scene": "north-quay-stretcher",
+        "language": "en",
+        "frame": "cin-21-2-en.png",
+        "sources": [
+          "/assets/story/mission-pass10/stretcher.png"
+        ],
+        "stillStable": true,
+        "fallbackDistinct": true,
+        "motion": true
+      },
+      {
+        "scene": "recovery-transport",
+        "language": "fr",
+        "frame": "cin-59-0-fr.png",
+        "sources": [
+          "/assets/story/mission-pass10/basin.png",
+          "/assets/story/mission-pass10/transport.png"
+        ],
+        "stillStable": true,
+        "fallbackDistinct": true,
+        "motion": true
+      },
+      {
+        "scene": "recovery-commandos",
+        "language": "fr",
+        "frame": "cin-59-1-fr.png",
+        "sources": [
+          "/assets/story/mission-pass10/basin.png",
+          "/assets/story/mission-pass10/unloading.png"
+        ],
+        "stillStable": true,
+        "fallbackDistinct": true,
+        "motion": true
+      },
+      {
+        "scene": "recovery-ridge",
+        "language": "fr",
+        "frame": "cin-59-2-fr.png",
+        "sources": [
+          "/assets/story/mission-pass10/basin.png",
+          "/assets/story/mission-pass10/unloading.png"
+        ],
+        "stillStable": true,
+        "fallbackDistinct": true,
+        "motion": true
+      },
+      {
+        "scene": "recovery-transport",
+        "language": "en",
+        "frame": "cin-59-0-en.png",
+        "sources": [
+          "/assets/story/mission-pass10/basin.png",
+          "/assets/story/mission-pass10/transport.png"
+        ],
+        "stillStable": true,
+        "fallbackDistinct": true,
+        "motion": true
+      },
+      {
+        "scene": "recovery-commandos",
+        "language": "en",
+        "frame": "cin-59-1-en.png",
+        "sources": [
+          "/assets/story/mission-pass10/basin.png",
+          "/assets/story/mission-pass10/unloading.png"
+        ],
+        "stillStable": true,
+        "fallbackDistinct": true,
+        "motion": true
+      },
+      {
+        "scene": "recovery-ridge",
+        "language": "en",
+        "frame": "cin-59-2-en.png",
+        "sources": [
+          "/assets/story/mission-pass10/basin.png",
+          "/assets/story/mission-pass10/unloading.png"
+        ],
+        "stillStable": true,
+        "fallbackDistinct": true,
+        "motion": true
+      },
+      {
+        "scene": "hub-spokes",
+        "language": "fr",
+        "frame": "cin-73-0-fr.png",
+        "sources": [
+          "/assets/story/mission-pass10/spokes.png"
+        ],
+        "stillStable": true,
+        "fallbackDistinct": true,
+        "motion": true
+      },
+      {
+        "scene": "hub-spokes-dark",
+        "language": "fr",
+        "frame": "cin-73-1-fr.png",
+        "sources": [
+          "/assets/story/mission-pass10/spokes.png"
+        ],
+        "stillStable": true,
+        "fallbackDistinct": true,
+        "motion": true
+      },
+      {
+        "scene": "hub-spokes",
+        "language": "en",
+        "frame": "cin-73-0-en.png",
+        "sources": [
+          "/assets/story/mission-pass10/spokes.png"
+        ],
+        "stillStable": true,
+        "fallbackDistinct": true,
+        "motion": true
+      },
+      {
+        "scene": "hub-spokes-dark",
+        "language": "en",
+        "frame": "cin-73-1-en.png",
+        "sources": [
+          "/assets/story/mission-pass10/spokes.png"
+        ],
+        "stillStable": true,
+        "fallbackDistinct": true,
+        "motion": true
+      }
+    ]
+  },
+  "approved1to1": 0,
+  "canonExact": false,
+  "limitations": [
+    "Illustrations originales du projet. Les personnes sur le quai et la civière sont peintes dans leur décor.",
+    "La rampe est représentée ouverte ou fermée. Les marcheurs et les chariots utilisent le rendu Canvas."
+  ]
+}
