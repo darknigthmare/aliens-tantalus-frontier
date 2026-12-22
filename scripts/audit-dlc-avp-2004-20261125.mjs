@@ -4349,7 +4349,7 @@ export const NEXT_GEN_RENDER_SUCCESSORS_20261222 = Object.freeze({
   }),
   'index.html': Object.freeze({
     previousSha256: '45ab74083cc4f5b68aafd2239300032849165c4b45888e7f654bb7b5d9660b7c',
-    currentSha256: 'adf233fd90990fc8e3e30bd74e8825c312ce5cf0fdd1039cb6021c15ef7a0311'
+    currentSha256: 'c4d0163a224be2be254135c4e7e4b6f05715a5c84a40454de032f3f8bbaf9566'
   }),
   'package.json': Object.freeze({
     previousSha256: '8c29d930123ef45588620c55b846a2ec7453eea582a33b28a04a81ee2f50dad2',
@@ -4382,10 +4382,6 @@ export const NEXT_GEN_RENDER_SUCCESSORS_20261222 = Object.freeze({
   'src/game-v52-runtime.js': Object.freeze({
     previousSha256: '10551938a23e2b0f235d5b1e031b5d0befac5713d31d74bba27af7d655075fb2',
     currentSha256: 'd31fbdfe99c61f2711650bd2068849ac9f4dbefe1402f23b5b6ad15cb03c9ffc'
-  }),
-  'src/i18n-v185.js': Object.freeze({
-    previousSha256: '2de564bbadb1f78ec80dfc42165baec812528aa9648e1d6469d73ae63230d8ce',
-    currentSha256: 'ca17f83ca11a44537f6060616bf25cf726c8c0c1b55d98c6157f64a638610e83'
   }),
   'src/save.js': Object.freeze({
     previousSha256: 'e9f0bf16b625676015113e615be0a66da62fdd1c46fee2701f952886040f570b',

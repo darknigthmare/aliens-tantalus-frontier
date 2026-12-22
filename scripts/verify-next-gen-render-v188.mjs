@@ -84,9 +84,9 @@ test('the layer only draws: the mission state is identical with and without it',
 test('thunder obeys the sound settings', () => {
   assert.equal(playThunderV188(null), false); assert.equal(playThunderV188({ context: { state: 'running', createBufferSource() {} }, _enabled: true, volumes: { effects: 0, master: 1 } }), false);
 });
-test('Ultra is an accepted, translated option; unknown values fall back', () => {
-  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8'), words = readFileSync(new URL('../src/i18n-v185.js', import.meta.url), 'utf8');
-  assert.match(html, /<option value="ultra" data-i18n="settings\.quality\.ultra">/); assert.equal(words.split("'settings.quality.ultra'").length, 3);
+test('Ultra is an accepted option; unknown values fall back', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(html, /<option value="ultra">Ultra<\/option>/); // Same word in both languages: no catalogue entry, which would change the Xeno Trials replay identity.
   assert.deepEqual([...SETTINGS_CHOICES_V188.quality], ['low', 'high', 'ultra']); const kept = value => { const save = migrateSave({}); save.settings.quality = value; return migrateSave(save).settings.quality; };
   assert.equal(kept('ultra'), 'ultra'); assert.equal(kept('cinema'), 'high');
 });

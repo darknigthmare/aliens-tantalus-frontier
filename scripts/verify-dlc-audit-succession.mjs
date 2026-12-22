@@ -3577,7 +3577,7 @@ test('post-passe-12 tail link REVIEW_DECISIONS_E_SUCCESSORS_20261206 admits exac
 // BEGIN POST-PASSE-12 TEST NEXT_GEN_RENDER_SUCCESSORS_20261222
 test('post-passe-12 tail link NEXT_GEN_RENDER_SUCCESSORS_20261222 admits exactly its reviewed bytes', () => {
   assert.equal(NEXT_GEN_RENDER_BASELINE_20261222, '1296a3be00cc61a0c6b84f9f0be7567c0269e3c4');
-  assert.deepEqual(Object.keys(NEXT_GEN_RENDER_SUCCESSORS_20261222), ["AGENTS.md", "CLAUDE.md", "docs/development/AUDIT_CONTENU_V188.md", "docs/development/QUESTIONS_PROPRIETAIRE_V188.md", "index.html", "package.json", "scripts/verify-audit-v143.mjs", "scripts/verify-public-release-v86.mjs", "src/apc-convoy-runtime-v121.js", "src/game-production-runtime.js", "src/game-v51-runtime.js", "src/game-v52-level-runtime.js", "src/game-v52-runtime.js", "src/i18n-v185.js", "src/save.js", "src/vfx-v188.js", "sw.js"]);
+  assert.deepEqual(Object.keys(NEXT_GEN_RENDER_SUCCESSORS_20261222), ["AGENTS.md", "CLAUDE.md", "docs/development/AUDIT_CONTENU_V188.md", "docs/development/QUESTIONS_PROPRIETAIRE_V188.md", "index.html", "package.json", "scripts/verify-audit-v143.mjs", "scripts/verify-public-release-v86.mjs", "src/apc-convoy-runtime-v121.js", "src/game-production-runtime.js", "src/game-v51-runtime.js", "src/game-v52-level-runtime.js", "src/game-v52-runtime.js", "src/save.js", "src/vfx-v188.js", "sw.js"]);
   for (const [path, receipt] of Object.entries(NEXT_GEN_RENDER_SUCCESSORS_20261222)) {
     assert.ok(Object.isFrozen(receipt), path);
     for (const predecessor of [receipt.previousSha256, ...(receipt.alternateSha256s || [])])
