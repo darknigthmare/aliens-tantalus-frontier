@@ -4495,7 +4495,7 @@ export const SAURIA_LANDSCAPE_BASELINE_20261224 = '74cdce1eb55e7622a599f2e9694b6
 export const SAURIA_LANDSCAPE_SUCCESSORS_20261224 = Object.freeze({
   'docs/development/AUDIT_CONTENU_V188.md': Object.freeze({
     previousSha256: '8a2f0350cab4b3466ceebcef8703e2dcf70582cedc234417197a95462afbef21',
-    currentSha256: '0f13cb3ab1c53bf9312dd81404353b572508eea7d2a68d91e4a3f33bb4b6d6cf'
+    currentSha256: '25d735289cee3271f9928e5557fe1cfae9c25b4a709973d83695ff40cf996c4d'
   }),
   'docs/development/QUESTIONS_PROPRIETAIRE_V188.md': Object.freeze({
     previousSha256: '7889dbe5d3962bbc4dca78310b380d36812781b09fb2fe72de8a9b48c3b31997',
@@ -4535,7 +4535,7 @@ export const SAURIA_LANDSCAPE_SUCCESSORS_20261224 = Object.freeze({
   }),
   'scripts/verify-colony-crew-v188.mjs': Object.freeze({
     previousSha256: 'b1e4b78cd0f57c8d9d6e551276313d3166c4dd148b6452f4eb4f991adc7b6a71',
-    currentSha256: 'f62a608a420aaacbb2918fbc654cd925ec03a3eae1b6260d7933cbf55bc7b378'
+    currentSha256: '1e62f60754df8647178368f0996ae7fcac7d9c503125a9b53df780fa40886f0e'
   }),
   'scripts/verify-colony-siege-v188.mjs': Object.freeze({
     previousSha256: '7fe94e462c3b9bfcee0165854254a0669ec61df3135f339e5c0cfc9ccfe4c26b',

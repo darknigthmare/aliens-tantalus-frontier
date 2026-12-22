@@ -91,7 +91,7 @@ Les statuts « À faire » du §53 (tir, tension, caste, accessibilité, répliq
 | --- | --- | --- |
 | `station-intro-silence` (Calme, à bord) | Manquant | Débloqué par la quête de Rook (§8.1) |
 | S1 L'arrimage, S2 La voix de CASSIUS, S3 Les ponts scellés, S4 Le hub Asphodèle | Partiel (spec 005 ; niveaux dédiés du 22 novembre) | Q6 : produire S1-S4 comme missions avant le hub ; Q103 : feature Spec Kit. *22 novembre : niveaux dédiés de S1-S4 posés sur le gabarit vaisseau (V1), voir la section finale ; dix emplacements en primitives, voix absentes* |
-| Choix CASSIUS (réécrire / brider / effacer) | Manquant | Q7 : choix définitif |
+| Choix CASSIUS (réécrire / brider / effacer) | Fait (spec 005) | Q7 : choix définitif *Mise à jour du 2026-12-22 : décision unique, `station-asphodele-v188.js`.* |
 | Annexes (7) et contrats locaux (6) | Partiel (spec 007) | Les 13 sont lançables après S4, verrous [PROPOSÉ] ; contrats comptés ; seul *Relais en dérive* a un effet ; décor générique d'intérieur de vaisseau |
 | Hub Asphodèle : 7 modules (§7.3, §42) | Partiel (spec 007 et suite) | 12 modules de §42.2 atteignables à pied (Q22 A, Q23 A) ; quartiers, infirmerie, ponts inférieurs et hangar de réparation rouverts (§7.7) ; commerce Crucible (Q30 A) ; effets des six contrats ; foules ; treize parois et vingt détails PNG intégrés dans les treize salles, trois atlas d'ouvriers animés ; plan V3 non fait |
 | Décor de station, CASSIUS, récupérateurs, dropship d'Echo-8 (§29.4) | Catalogue jouable illustré ; suite ouverte | Les 42 emplacements déclarés disposent de PNG : neuf objets de mission, treize parois et vingt accessoires/éléments intermédiaires/acteurs. Les écrans, textes, témoins et états restent natifs. Les six illustrations de scène, les cinématiques et les besoins hors catalogue sont distincts |
@@ -121,7 +121,7 @@ Les statuts « À faire » du §53 (tir, tension, caste, accessibilité, répliq
 | Messages en retard, colonies qui évoluent pendant le voyage (§13.2) | Partiel (lot colonie et équipage) | `travel-messages-v188.js` : 3 à 5 messages par saut, une fois, au journal des alertes, FR/EN ; les mondes évoluent déjà (simulation) ; vieillissement de l'équipage absent |
 | Chapitres V131 raccordés à leur campagne (§13.4) | Partiel | Campagne 1 raccordée (spec 011) : Abysse Noir sur `world-31-nacre-7`, Broodstorm sur `world-27-echo-basin`, Reine-Mère et Ruche-monde sur `world-65-tr-0` (ancien monde accepté pour un déploiement en cours ; verrouillés jusqu'à leur place, puis librement rejouables) ; les chapitres des campagnes 2 à 5 restent isolés sur leur monde actuel (Ceto n'était pas Cocyte : relevé en bible §13.4) ; déplacement campagne par campagne (Q15) |
 | Campagne 1 *La Saison des Reines* (§14) | Partiel | Niveaux dédiés des six missions propres aux arcs 2 et 3 depuis le 2026-11-23 (T106 partiel, géométrie des gabarits, primitives). Spec 011 : appel après l'Acte V, acceptation, sauts vers Nacre-7, Echo Basin et TR-0 ; trois arcs jouables de bout en bout (9 missions propres d'histoire, 4 chapitres réutilisés, 9 annexes, 6 contrats) sur gabarits génériques ; choix de Rask et du Praetorian, crise de l'œuf saisi à bord, comptes rendus et fin nuancée ; CQ-01 à CQ-06 jouées en primitives ; quêtes `ship-q-*` et bestiaire. Manquent : niveaux dédiés, **art**, variantes de castes, arme anti-Reine, statistiques Cheyenne/smartgun, recrue Navarre, effets sur la campagne 5 |
-| Campagnes 2 à 5 (§15-§18) | Manquant | Chapitres V131 réutilisables ; aucun arc, appel, cinématique ni quête liée. Q13 : après l'Acte V |
+| Campagnes 2 à 5 (§15-§18) | Partiel (spec 016) | Chapitres V131 réutilisables ; aucun arc, appel, cinématique ni quête liée. Q13 : après l'Acte V *Mise à jour du 2026-12-22 : les quatre campagnes sont jouables ; décors et images à produire.* |
 | Mondes proposés (Kéos, Murmure, Tyndare, Pangaea, Hiéron, *Clémence*, *Bonne-Espérance*) | Manquant | Absents du catalogue |
 | Déblocage et ordre des campagnes (§13.5) | Partiel | Campagne 1 après le générique de l'Acte V (spec 011) ; campagnes 2 à 5 non raccordées |
 
@@ -130,9 +130,9 @@ Les statuts « À faire » du §53 (tir, tension, caste, accessibilité, répliq
 | Élément | Statut | Constat |
 | --- | --- | --- |
 | Archive 001 Nostromo | Partiel | `mire-archive-001`, dettes `complete-nostromo-cast`, `complete-historical-campaign` |
-| Archives originales 002-006, `mire-nostromo-b` | Manquant | Q18 : originales d'abord |
+| Archives originales 002-006, `mire-nostromo-b` | Partiel (spec 017) | Q18 : originales d'abord *Mise à jour du 2026-12-22 : les 25 missions originales sont jouables.* |
 | Archives fidèles (8) | Manquant | Condition de licence à confirmer (Q18) |
-| Protocoles MIRE (5, un seul à la fois, §26.9) | Manquant | Q19 validée par défaut ; dépendent des archives 002-006 |
+| Protocoles MIRE (5, un seul à la fois, §26.9) | Fait (spec 017) | Q19 validée par défaut ; dépendent des archives 002-006 *Mise à jour du 2026-12-22 : choix au Commandement.* |
 
 Les 206 paires `pair-NNN-mire` sont des reconstitutions génériques, pas les archives du §26.
 
@@ -142,8 +142,8 @@ Les 206 paires `pair-NNN-mire` sont des reconstitutions génériques, pas les ar
 | --- | --- | --- |
 | Lecture des faux signaux du détecteur | Fait | Fausses alertes V188 (§56.4) |
 | Chantiers de reconstruction | Fait | Voir §3 ci-dessus (règles partielles) |
-| Second hub (Asphodèle) | Manquant | Voir §4 |
-| Choix de protocole MIRE | Manquant | Voir §8 |
+| Second hub (Asphodèle) | Partiel (spec 007) | Voir §4 *Mise à jour du 2026-12-22 : hub parcouru à pied ; art et foules à compléter.* |
+| Choix de protocole MIRE | Fait (spec 017) | Voir §8 *Mise à jour du 2026-12-22 : `mire-protocols-v188.js`.* |
 | Capture d'organisme vivant | Partiel | Objectif générique `capture a live organism` et choix de l'Interlude ; pas de mécanique dédiée |
 | Commande d'arrêt synthétique, accès avec indice de confiance | Partiel | Chapitres Jeri, A.T.A.X.-Q (`hive-control-v131.js`) ; aucun système commun |
 | Largage de remorque, manifeste fret / passagers | Partiel | Manifeste du M577 (Acte III) ; largage absent (Q17). *2026-11-21 : largage jouable dans la course de l'Acte V (`act5-convoy-race-v188.js`), contenu des remorques lu dans le manifeste, conséquences additives `act5.convoyV188` ; voir « Course du convoi de l'Acte V ».* |
