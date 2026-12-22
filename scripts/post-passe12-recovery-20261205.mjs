@@ -1212,6 +1212,9 @@ recovery.push([FRANCHISE_FIGURES_SUCCESSORS_20261227, {
   "src/game-v51-runtime.js": {
     "ec8a9309ec2995b642612fe9bb6ba2a5796d496801057b6e92a06e1dc8e54f2d": [[0, 16304], [16422, 16637], "    + (Number(source.health) || 80) * 1.2\n    + (Number(source.damage) || 12) * 3.5\n    + (Number(source.armor) || 0) * 0.7\n", [16758, 145556]]
   },
+  "src/game-v52-level-runtime.js": {
+    "89cc934ad72bc7e5efcbea866067bc1f23ca4b7de19d525e7a20ce61c4af4ab9": [[0, 44772], "          const aligned = Math.abs(enemy.x - boardingX) <= 7;\n", [44904, 123723]]
+  },
   "src/hive-missions-v131.js": {
     "6358b7625e5958781916d592e1f1d0228eb43de53e570c48289fbb1a39d82557": [[0, 249], "import { ENEMIES, LEVEL_SEEDS } from './content-core-v50.js';\n", [347, 84504]]
   },

@@ -921,7 +921,7 @@ export function withV52LevelRuntime(BaseEngine) {
         enemy.attacking = false;
         if (!navigation.riding) {
           this.moveEnemyOnMissionSurface(enemy, boardingX, delta, 0.9);
-          const aligned = Math.abs(enemy.x - boardingX) <= 7;
+          const aligned = Math.abs(enemy.x - boardingX) <= 5; // the last step is a snap: keep it under 8 px for fast creatures too
           const liftAtEntry = Math.abs(lift.y - (enemy.y + enemy.h)) <= 18;
           if (aligned && liftAtEntry) {
             enemy.x = boardingX;

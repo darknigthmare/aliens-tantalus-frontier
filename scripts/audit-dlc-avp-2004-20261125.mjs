@@ -4860,6 +4860,10 @@ export const FRANCHISE_FIGURES_SUCCESSORS_20261227 = Object.freeze({
     previousSha256: 'ec8a9309ec2995b642612fe9bb6ba2a5796d496801057b6e92a06e1dc8e54f2d',
     currentSha256: '6fb2d11db3804a50dfbb9550bede2dde2200be8ab09e1464cfcf3a1ae34b8690'
   }),
+  'src/game-v52-level-runtime.js': Object.freeze({
+    previousSha256: '89cc934ad72bc7e5efcbea866067bc1f23ca4b7de19d525e7a20ce61c4af4ab9',
+    currentSha256: '705f711936f2616e5acd2171020b3dab93f0698a3db4991f2a6856a0f725bc7e'
+  }),
   'src/hive-missions-v131.js': Object.freeze({
     previousSha256: '6358b7625e5958781916d592e1f1d0228eb43de53e570c48289fbb1a39d82557',
     currentSha256: 'e562c02f54c87bb003c3c502188287ee19cece348818a9b81582e121a0ddb1da'
