@@ -48,7 +48,22 @@ export const MIRE_FAITHFUL_CAMPAIGNS_V188 = Object.freeze({
       'MIRE archive filed: USCSS Nostromo, 2122. The rebuilt logbook stops at order 937.') }),
   ...chapters('mire-fidele-acheron', 6, { work: 'Aliens (1986)', workYear: 2179, title: t('Hadley’s Hope', 'Hadley’s Hope'),
     sheet: t('Archive MIRE versée au dossier : Hadley’s Hope, 2179. Quatre dormeurs à bord du Sulaco ; la suite n’est pas dans ce modèle.',
-      'MIRE archive filed: Hadley’s Hope, 2179. Four sleepers aboard the Sulaco; what follows is not in this model.') })
+      'MIRE archive filed: Hadley’s Hope, 2179. Four sleepers aboard the Sulaco; what follows is not in this model.') }),
+  ...chapters('mire-fidele-sevastopol', 6, { work: 'Alien: Isolation (2014)', workYear: 2137, title: t('Sevastopol', 'Sevastopol'),
+    sheet: t('Archive MIRE versée au dossier : Sevastopol, 2137. La station avait été rachetée avant l’arrivée d’Amanda Ripley.',
+      'MIRE archive filed: Sevastopol, 2137. The station had been bought before Amanda Ripley arrived.') }),
+  ...chapters('mire-fidele-renaissance', 5, { work: 'Alien: Romulus (2024)', workYear: 2142, title: t('Renaissance', 'Renaissance'),
+    sheet: t('Archive MIRE versée au dossier : Renaissance, 2142. Deux dormeurs en route vers Yvaga III. Les fioles ne sont pas au compte.',
+      'MIRE archive filed: Renaissance, 2142. Two sleepers bound for Yvaga III. The vials are unaccounted for.') }),
+  ...chapters('mire-fidele-lv223', 5, { work: 'Prometheus (2012)', workYear: 2093, title: t('LV-223', 'LV-223'),
+    sheet: t('Archive MIRE versée au dossier : LV-223, 2093. Un vaisseau manque au dépôt. Elizabeth Shaw aussi.',
+      'MIRE archive filed: LV-223, 2093. One ship is missing from the depot. So is Elizabeth Shaw.') }),
+  ...chapters('mire-fidele-katanga', 5, { work: 'Aliens: Fireteam Elite (2021)', workYear: 2202, title: t('Katanga', 'Katanga'),
+    sheet: t('Archive MIRE versée au dossier : Katanga, 2202. Raffinerie détruite par l’équipe de l’Endeavor.',
+      'MIRE archive filed: Katanga, 2202. Refinery destroyed by the Endeavor’s fireteam.') }),
+  ...chapters('mire-fidele-auriga', 5, { work: 'Alien Resurrection (1997)', workYear: 2381, title: t('Auriga (hors chronologie)', 'Auriga (out of chronology)'),
+    sheet: t('Archive MIRE classée hors chronologie : USM Auriga, 2381. Origine des données : inconnue du programme.',
+      'MIRE archive filed out of chronology: USM Auriga, 2381. Origin of the data: unknown to the programme.') })
 });
 /** The chapter that pays: the only one of a single-mission archive, the last one of an archive in chapters. */
 const lastChapter = id => { const entry = MIRE_FAITHFUL_CAMPAIGNS_V188[id]; return Boolean(entry) && (!entry.chapters || entry.chapter === entry.chapters); };

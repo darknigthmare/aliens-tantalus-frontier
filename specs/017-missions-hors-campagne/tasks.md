@@ -8,7 +8,7 @@
 - [x] T006 Protocoles MIRE (§26.9)
 - [x] T007 Décors Canvas propres aux nouveaux lieux
 - [x] T008 Lanceur de développement : une entrée par mission et par variante, table de briefing
-- [ ] T009 (en cours, spec 021 : Acheron fait) Archives fidèles `mire-fidele-*` (§26.10) : personnages des œuvres à produire
+- [x] T009 (spec 021) Archives fidèles `mire-fidele-*` (§26.10) ; portraits et voix suivis en T2110
 - [ ] T010 Planches dédiées ; aujourd'hui, dessin Canvas ou planches existantes
 - [ ] T011 Équilibrage par une personne : durées, chasses, protocoles
 - [ ] T012 Relecture des textes anglais par une personne anglophone

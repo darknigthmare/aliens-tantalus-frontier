@@ -42,6 +42,10 @@ const LEGACY = { 'special-nostromo-v131': 'Nostromo chronicle: a 2122 commercial
 const MECHA_REASON = 'mecha arena duel: the operator starts in a mecha the UD-4L cannot carry at project scale';
 // Spec 021 (Aliens, 1986): where the work has no dropship at hand, none lands and none comes back.
 const ACHERON = n => `mire-fidele-acheron-${n}`, CARRIER = 'the platoon moves in its own carrier', LOST = 'the dropship has crashed: nobody is flown in or out';
+// The other archives: another age, another ship, or an indoor scene that follows on. Only the Endeavor's team is flown in and out.
+const OTHER_AGE = 'this archive has no Tantalus dropship: another ship, or the scene follows on', CHAPTERS = { sevastopol: 6, renaissance: 5, lv223: 5, auriga: 5 };
+const OTHER_ARCHIVES = Object.fromEntries(Object.entries(CHAPTERS).flatMap(([name, count]) => Array.from({ length: count }, (_, i) => [`mire-fidele-${name}-${i + 1}`, OTHER_AGE])));
+const KATANGA = n => `mire-fidele-katanga-${n}`;
 /** Mission kinds that keep their own arrival or departure, with the reason. */
 export const DROPSHIP_HANDOVER_SKIPS_V188 = Object.freeze({
   insertion: Object.freeze({
@@ -49,8 +53,9 @@ export const DROPSHIP_HANDOVER_SKIPS_V188 = Object.freeze({
     'special-archive-relay': 'QZ-18 keeps its authored relay insertion shots',
     'special-black-cocoon': 'the operator wakes cocooned in resin: the capture is the authored insertion',
     ...Object.fromEntries(MECHA.map(id => [id, MECHA_REASON])), ...LEGACY,
-    [ACHERON(2)]: CARRIER, [ACHERON(3)]: LOST, [ACHERON(4)]: 'the survivors are already inside the block' }),
-  extraction: Object.freeze({ [ACHERON(1)]: CARRIER, [ACHERON(2)]: CARRIER, [ACHERON(3)]: LOST, [ACHERON(6)]: 'the Sulaco is heading home',
+    [ACHERON(2)]: CARRIER, [ACHERON(3)]: LOST, [ACHERON(4)]: 'the survivors are already inside the block',
+    ...OTHER_ARCHIVES, [KATANGA(3)]: OTHER_AGE, [KATANGA(5)]: OTHER_AGE }),
+  extraction: Object.freeze({ [ACHERON(1)]: CARRIER, [ACHERON(2)]: CARRIER, [ACHERON(3)]: LOST, [ACHERON(6)]: 'the Sulaco is heading home', ...OTHER_ARCHIVES, [KATANGA(2)]: OTHER_AGE, [KATANGA(4)]: OTHER_AGE,
     ...Object.fromEntries(MECHA.map(id => [id, MECHA_REASON])), ...LEGACY })
 });
 

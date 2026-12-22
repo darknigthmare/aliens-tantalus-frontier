@@ -7,8 +7,9 @@ import { WORLD_LEGACY_V188 } from './world-legacy-v188.js';
 import { WORLD_SITES_V188 } from './world-sites-v188.js';
 import { WORLD_ARCHIVE_V188 } from './world-archive-v188.js';
 import { WORLD_FAITHFUL_V188 } from './world-faithful-v188.js';
+import { WORLD_FAITHFUL_WORKS_V188 } from './world-faithful-works-v188.js';
 
-export const WORLD_MISSIONS_V188 = Object.freeze([...WORLD_AFTER_V188, ...WORLD_LEGACY_V188, ...WORLD_SITES_V188, ...WORLD_ARCHIVE_V188, ...WORLD_FAITHFUL_V188]);
+export const WORLD_MISSIONS_V188 = Object.freeze([...WORLD_AFTER_V188, ...WORLD_LEGACY_V188, ...WORLD_SITES_V188, ...WORLD_ARCHIVE_V188, ...WORLD_FAITHFUL_V188, ...WORLD_FAITHFUL_WORKS_V188]);
 /** Catalogue records, appended last to CAMPAIGNS (content.js). */
 export const WORLD_MISSION_CATALOG_V188 = Object.freeze(WORLD_MISSIONS_V188.map(entry => entry.catalog));
 const BY_ID = new Map(WORLD_MISSIONS_V188.map(entry => [entry.id, entry]));

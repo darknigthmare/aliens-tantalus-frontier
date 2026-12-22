@@ -1,4 +1,4 @@
-// V188 spec 021 — the faithful MIRE archive of Hadley's Hope (after Aliens, 1986), in six chapters.
+// V188 spec 021 — the faithful MIRE archives: Hadley's Hope (after Aliens, 1986), then Sevastopol, Renaissance, LV-223, Katanga and the Auriga.
 // Fixtures: annexRun / playMission (scripts/annex-play-v188.mjs, real engine, headless canvas), constructed saves.
 // Injections: the phase is set through the engine's own restore; the operator's place is written before a strike.
 import test from 'node:test';
@@ -7,6 +7,8 @@ import { annexRun, playMission } from './annex-play-v188.mjs';
 import { CAMPAIGNS, WORLDS } from '../src/content.js';
 import { createDefaultSave } from '../src/save.js';
 import { WORLD_FAITHFUL_V188 } from '../src/world-faithful-v188.js';
+import { WORLD_FAITHFUL_WORKS_V188 } from '../src/world-faithful-works-v188.js';
+import { resolveHeldWeaponProfileV125 } from '../src/held-weapon-profiles-v125.js';
 import { worldMissionLockV188 } from '../src/world-missions-state-v188.js';
 import { classifyMissionV188, applyMireArchiveRewardV188, mireArchivePlanNoticeV188 } from '../src/mission-classes-v188.js';
 import { dropshipHandoverPolicyV188 } from '../src/mission-dropship-handover-v188.js';
@@ -83,4 +85,52 @@ test('inside means inside: no weather in the closed chapters, and no dropship on
   assert.equal((await annexRun(id(1))).engine.annexIndoorsV188(), false);
   const policy = n => dropshipHandoverPolicyV188({ insertionHandoverV188: { mode: 'foot' }, missionLevel: {}, campaign: { id: id(n) } });
   assert.equal(policy(1).insertion, true); assert.equal(policy(3).insertion, false); assert.equal(policy(3).extraction, false); assert.equal(policy(4).extraction, true);
+});
+
+// —— The five other works ——
+const WORKS = { sevastopol: 6, renaissance: 5, lv223: 5, katanga: 5, auriga: 5 }, of = (work, n) => `mire-fidele-${work}-${n}`;
+test('the five other archives: chapters in order, both languages, one reward each, no Tantalus dropship in another age', () => {
+  assert.deepEqual(WORLD_FAITHFUL_WORKS_V188.map(spec => spec.id), Object.entries(WORKS).flatMap(([work, count]) => Array.from({ length: count }, (_, i) => of(work, i + 1))));
+  const save = createDefaultSave();
+  for (const [work, count] of Object.entries(WORKS)) for (let n = 1; n <= count; n++) {
+    const spec = WORLD_FAITHFUL_WORKS_V188.find(entry => entry.id === of(work, n));
+    assert.equal(spec.after || null, n > 1 ? of(work, n - 1) : null);
+    for (const text of [spec.title, spec.summary, spec.brief, spec.returned, ...spec.phases.flatMap(ph => [ph.label, ...ph.steps.map(step => step.message)])]) assert.ok(text.fr && text.en && (text.fr !== text.en || /^[A-Z][\w -]*$/.test(text.fr)), `${spec.id}: ${text.fr}`);
+    assert.equal(classifyMissionV188(CAMPAIGNS.find(c => c.id === spec.id), WORLDS).classId, 'mire-faithful');
+    const paid = applyMireArchiveRewardV188(save, { success: true, campaignId: spec.id });
+    assert.equal(Boolean(paid), n === count, spec.id);
+    if (work !== 'katanga') { const policy = dropshipHandoverPolicyV188({ insertionHandoverV188: { mode: 'foot' }, missionLevel: {}, campaign: { id: spec.id } }); assert.deepEqual([policy.insertion, policy.extraction], [false, false]); }
+  }
+  assert.ok(WORLD_FAITHFUL_WORKS_V188.filter(spec => spec.id.includes('auriga')).every(spec => /hors chronologie/i.test(spec.summary.fr) && /out of chronology/i.test(spec.summary.en)));
+});
+
+for (const [work, count] of Object.entries(WORKS)) for (let n = 1; n <= count; n++) test(`${work} ${n} plays from arrival to the end`, async () => {
+  const run = await annexRun(of(work, n)); run.option = 0;
+  assert.equal(playMission(run).finished, true);
+});
+
+test('each character wears the clothes and carries the weapon of the work', async () => {
+  for (const [id, costume, weapon] of [['sevastopol-3', 'franchise-amanda-working', 'weapon-196-sevastopol-flamethrower'], ['renaissance-3', 'franchise-rain-jacket', 'weapon-281-rain-jacksons-star-pulse-rifle'],
+    ['renaissance-5', 'franchise-rain-pressure', null], ['lv223-1', 'franchise-prometheus-expedition', null], ['auriga-1', 'franchise-ripley8', null]]) {
+    const { engine } = await annexRun(`mire-fidele-${id}`); assert.equal(engine.player.costumeId, costume); if (weapon) assert.equal(engine.weaponRuntime.id, weapon);
+  }
+  const { engine } = await annexRun(of('katanga', 1)); assert.equal(engine.player.costumeId, null);
+});
+
+test('every weapon handed out has a picture to be held with', async () => {
+  for (const spec of [...WORLD_FAITHFUL_V188, ...WORLD_FAITHFUL_WORKS_V188].filter(entry => entry.env.weapon)) {
+    const { engine } = await annexRun(spec.id), profile = resolveHeldWeaponProfileV125(engine.heldWeaponDescriptorV125(engine.player));
+    assert.ok(profile?.path, `${spec.id}: ${spec.env.weapon}`); assert.equal(engine.weaponRuntime.id, spec.env.weapon);
+  }
+});
+
+test('the creature of Sevastopol is not killed: fire makes it give ground, then it comes back', async () => {
+  const run = await annexRun(of('sevastopol', 3)), { engine } = run; run.place(run.at(.88)); atPhase(engine, 'eject'); run.place(run.at(.8)); engine.update(1 / 60);
+  const hunter = engine.annexMissionV188.runtime.hunter; assert.ok(hunter);
+  engine.player.x = hunter.x - 200; engine.player.facing = 1;
+  const ammo = engine.player.ammo; for (let i = 0; i < 60 && engine.player.ammo === ammo; i++) { engine.fire(engine.player); engine.update(1 / 60); }
+  assert.ok(engine.player.ammo < ammo); const at = hunter.x; for (let i = 0; i < 60; i++) engine.update(1 / 60);
+  assert.ok(hunter.x > at + 40, 'it backs away');
+  for (let i = 0; i < 240; i++) engine.update(1 / 60);
+  assert.ok(hunter.x < at + 200, 'it comes back');
 });

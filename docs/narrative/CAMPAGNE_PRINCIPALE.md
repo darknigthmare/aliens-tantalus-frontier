@@ -2552,7 +2552,7 @@ Code : `src/mission-classes-v188.js` ; détail par mission : `docs/development/M
 
 | Classe | Missions du catalogue (527 avant les missions du §5.9-§5.10) | Changement |
 | --- | --- | --- |
-| Archive MIRE (fidèle) | 3 archives, 8 entrées : `special-alien3-fiorina-161` (*Alien 3*), `special-nostromo-v131` (*Alien*, Mire Archive 001), `mire-fidele-acheron-1` à `-6` (*Aliens*, spec 021) | Récompense unique ; plus de conséquence sur le monde porteur (Fiorina modifiait Cocyte), ni de chantier, ni de composant de quête |
+| Archive MIRE (fidèle) | 8 archives, 34 entrées : `special-alien3-fiorina-161` (*Alien 3*), `special-nostromo-v131` (*Alien*, Mire Archive 001), `mire-fidele-acheron-1` à `-6` (*Aliens*, spec 021), et 26 chapitres de Sevastopol, Renaissance, LV-223, Katanga et Auriga | Récompense unique ; plus de conséquence sur le monde porteur (Fiorina modifiait Cocyte), ni de chantier, ni de composant de quête |
 | Annexe · ancienne archive originale | 206 reconstitutions générées `pair-NNN-mire` (escouade du joueur, histoire non écrite) | Groupe « Annexes » ; déjà jouées dans la campagne réelle |
 | Annexe · héritage | 212 (échos `pair-NNN-frontier`, signatures sur des mondes ou sites de la franchise) | Étiquette |
 | Annexe · préquelle | 10 (échos d'*Alien Resurrection*, signatures sur LV-1201 et l'USM Auriga) | Étiquette |
@@ -3046,15 +3046,17 @@ Le propriétaire veut **les deux** : des archives **fidèles à 100 % aux évén
 | ID | Œuvre | Année | Lieu | Remarque |
 | --- | --- | --- | --- | --- |
 | `mire-fidele-nostromo` | *Alien* | 2122 | USCSS Nostromo | Chapitre existant **Mire Archive 001** [PARTIEL] ; dettes `complete-nostromo-cast`, `complete-historical-campaign` |
-| `mire-fidele-lv223` | *Prometheus* | 2093 | LV-223 | — |
-| `mire-fidele-sevastopol` | *Alien: Isolation* | 2137 | Sevastopol | — |
-| `mire-fidele-renaissance` | *Alien: Romulus* | 2142 | Renaissance Station | Pièces de costumes d'Andy et Navarro préparées hors dépôt (`docs/development/SPRITE_PACK_V170.md`) |
+| `mire-fidele-lv223` | *Prometheus* | 2093 | LV-223 | **[PARTIEL] V188** : cinq chapitres jouables |
+| `mire-fidele-sevastopol` | *Alien: Isolation* | 2137 | Sevastopol | **[PARTIEL] V188** : six chapitres jouables |
+| `mire-fidele-renaissance` | *Alien: Romulus* | 2142 | Renaissance Station | **[PARTIEL] V188** : cinq chapitres jouables. Pièces de costumes d'Andy et Navarro préparées hors dépôt (`docs/development/SPRITE_PACK_V170.md`) |
 | `mire-fidele-acheron` | *Aliens* | 2179 | Acheron / LV-426 | **[PARTIEL] V188 (spec 021)** : six chapitres jouables, voir ci-dessous |
 | `mire-fidele-fiorina` | *Alien 3* | 2179 | Fiorina 161 | Costume Ripley *Alien 3* préparé hors dépôt (`docs/development/SPRITE_PACK_V170.md`) |
-| `mire-fidele-katanga` | *Aliens: Fireteam Elite* | 2202 | Katanga, LV-895 | — |
-| `mire-fidele-auriga` | *Alien Resurrection* | 2381 | USM Auriga | **Hors chronologie** (MIRE ne peut pas modéliser 2381 en 2204) : contenu bonus, signalé comme tel. Costume Ripley 8 préparé hors dépôt |
+| `mire-fidele-katanga` | *Aliens: Fireteam Elite* | 2202 | Katanga, LV-895 | **[PARTIEL] V188** : cinq chapitres jouables |
+| `mire-fidele-auriga` | *Alien Resurrection* | 2381 | USM Auriga | **Hors chronologie** (MIRE ne peut pas modéliser 2381 en 2204) : contenu bonus, signalé comme tel. **[PARTIEL] V188** : cinq chapitres jouables |
 
 > **État V188 (spec 021, 2026-12-22) — [PARTIEL].** `mire-fidele-acheron-1` à `-6` (`src/world-faithful-v188.js`) suivent *Aliens* (James Cameron, 1986) dans l'ordre du film : *Les portes closes*, *Sous les tours de refroidissement*, *Dix-sept jours*, *Le plafond*, *Le nid*, *Le pont du Sulaco*. Le joueur est Hicks (chapitres 1 et 2), puis Ripley (3 à 6), avec l'arme et l'escouade du film ; ceux que le film emporte quittent la mission. Les textes sont originaux et ne citent pas les dialogues. Les tourelles automatiques viennent de la version longue de 1990. Récompense unique au sixième chapitre. « Partiel » : gabarits de niveau du projet, décors en primitives, marines sous l'uniforme générique, Ripley en tenue de travail du Nostromo, pas de portraits ni de voix. Durées, dégâts et distances : [PROPOSÉ]. Les chapitres condensent le film ; aucune fidélité « 1:1 » n'est revendiquée.
+>
+> Les cinq autres (`src/world-faithful-works-v188.js`, 26 chapitres) suivent la même règle : œuvre dans l'ordre, tenue et arme du personnage, textes originaux en français et en anglais, récompense au dernier chapitre. Restent à produire : portraits, voix, images propres de sept armes. Sources et choix : `specs/021-archives-fideles/spec.md`.
 
 **Archives originales :** les cinq archives des §26.3 à §26.7, plus `mire-nostromo-b` (ancienne option B du §26.2 : technicien de la raffinerie remorquée, 4 missions).
 

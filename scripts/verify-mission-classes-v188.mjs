@@ -13,10 +13,10 @@ import { classifyMissionV188, missionClassCountsV188, campaignMatchesFilterV188,
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 
-test('classes: every campaign gets exactly one class; the faithful archives are Fiorina, Nostromo and the six chapters of Hadley’s Hope', () => {
+test('classes: every campaign gets exactly one class; the faithful archives are Fiorina, Nostromo and the chapters of six works', () => {
   const counts = missionClassCountsV188(CAMPAIGNS, WORLDS);
   assert.equal(Object.values(counts).reduce((a, b) => a + b, 0), CAMPAIGNS.length);
-  assert.equal(counts['mire-faithful'], 8);
+  assert.equal(counts['mire-faithful'], 34);
   assert.deepEqual(CAMPAIGNS.filter(c => classifyMissionV188(c, WORLDS).classId === 'mire-faithful').map(c => c.id).sort(), Object.keys(MIRE_FAITHFUL_CAMPAIGNS_V188).sort());
   // The 206 generated MIRE reconstructions (original cast: the player's squad) become annexes; ids and modes are kept.
   const generated = CAMPAIGNS.filter(c => c.mode === 'MIRE');

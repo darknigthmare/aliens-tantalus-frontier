@@ -11,6 +11,7 @@ import { ANNEX_RULES_V188 as R, annexMissionSpecV188, annexTriageQueueV188, anne
 import { MIRE_PROTOCOL_RULES_V188 as PROTOCOLS, mireProtocolDamageV188 } from './mire-protocols-v188.js';
 import { WEAPONS } from './content-core-v50.js';
 import { loadPlayerCostumeAssetsV119 } from './player-costume-skins-v119.js';
+import { getCostumeOutfitV165 } from './player-costume-outfits-v165.js';
 import { worldMissionSpecV188 } from './world-missions-v188.js';
 import { drawAnnexWorldV188, drawAnnexAdversaryV188, drawAnnexHudV188, drawAnnexLoaderV188 } from './annex-art-v188.js';
 
@@ -20,6 +21,11 @@ const feet = actor => actor.y + (actor.h || 0);
 const english = () => { try { return currentLanguageV185() === 'en'; } catch { return false; } };
 /** The only civilian work outfit of the wardrobe with its own drawn atlas [PROPOSÉ for the other archives]. */
 const PERSONA_COSTUME = 'franchise-nostromo-crew';
+/** Spec 021: weapons of the works that have no picture of their own yet are held with the picture of the nearest one of the
+ * same family; without a picture the whole character falls back to the marine. Name, damage and ammunition stay theirs. */
+const HELD_LIKE_V188 = Object.freeze({ 'weapon-194-hicks-ithaca-37-shotgun': 'weapon-007-m37a2-pump-shotgun', 'weapon-195-sevastopol-pump-shotgun': 'weapon-007-m37a2-pump-shotgun', 'weapon-206-vriess-collapsible-shotgun': 'weapon-007-m37a2-pump-shotgun',
+  'weapon-196-sevastopol-flamethrower': 'weapon-006-m240-incinerator-unit', 'weapon-210-prometheus-flamethrower': 'weapon-006-m240-incinerator-unit',
+  'weapon-266-ripley-m41a-m240-combination': 'weapon-001-m41a-pulse-rifle', 'weapon-281-rain-jacksons-star-pulse-rifle': 'weapon-017-f44aa-pulse-rifle' });
 /** Spec 021: the power loader of a faithful archive (P-5000): a slow, sheltered body that strikes with its claws. [PROPOSÉ] values. */
 export const ANNEX_LOADER_V188 = Object.freeze({ reach: 190, period: .7, damage: 21, noise: 1500, taken: .45, speed: .72, push: 26, seat: 82 });
 /** The work's own people beside the player: crew records of the archive only, never those of the Tantalus. */
@@ -61,6 +67,8 @@ export function withAnnexMissionsV188(Base) {
       // Spec 021: a faithful archive hands out the weapon the work gives to its character.
       const issued = spec?.env.weapon && WEAPONS.find(entry => entry.id === spec.env.weapon);
       if (issued) Object.assign(persona, { weapon: issued, equipment: null });
+      // Its clothes too, never the player's own choices: a modular outfit of the catalogue, or the plain uniform.
+      if (spec?.env.persona) persona.playerAppearanceV126 = { schema: 126, slots: { ...getCostumeOutfitV165(spec.env.costume)?.slots } };
       const result = super.start(spec ? { ...options, ...persona, hordeDirectorV132: false } : options);
       if (!this.editorMode && Array.isArray(this.hazards)) this.hazards = groundHazardsV188(this.hazards, options.missionLevel?.templateId || options.campaign?.templateId, options.world?.biomes, Boolean(spec?.env.gravity));
       if (!spec || !this.missionLevelRuntime || this.editorMode) return result;
@@ -70,6 +78,8 @@ export function withAnnexMissionsV188(Base) {
         phase: 0, progress: { ...freshProgress(), filter: filterMax }, filterMax, treatments: Math.max(0, Math.floor(Number(setup.treatments) || 0)), pressure: Math.max(0, Math.min(2, Math.floor(Number(setup.pressure) || 0))), snapshot: null, checkpointId: null, finished: false,
         runtime: this.annexFreshRuntimeV188(), message: null, lastHitAt: -Infinity, clouds: [], statues: [] };
       this.enemies = [];
+      // Spec 021: the rifle left on the way of ordinary missions belongs neither to the place nor to the time.
+      if (spec.env.persona && this.weaponPickup) this.weaponPickup.taken = true;
       if (spec.env.persona && this.player) { this.squadActors = (this.squadActors || []).filter(actor => spec.env.squad?.some(([id]) => actor.crewId === `mire-${id}`));
         for (const actor of this.squadActors) Object.assign(actor, { spriteId: 'player.echo9-marine.locomotion', archiveUniformV188: true, archiveWeaponV188: spec.env.squad.find(([id]) => actor.crewId === `mire-${id}`)[3] || null });
         this.player.costumeId = spec.env.costume === 'marine' ? null : spec.env.costume || PERSONA_COSTUME; if (this.player.costumeId) loadPlayerCostumeAssetsV119(this.images, this.player.costumeId); }
@@ -183,7 +193,9 @@ export function withAnnexMissionsV188(Base) {
     }
 
     updatePlayer(player, delta, controls) {
-      const g = this.annexMissionV188 && player ? annexGravityV188(this.annexMissionV188.spec) : 1;
+      // Spec 021: a flooded room carries the body the way low gravity does.
+      const flooded = player && this.annexMissionV188?.spec.env.flooded, p = this.annexMissionV188?.places;
+      const g = flooded?.some(([a, b]) => centre(player) > p.at(a) && centre(player) < p.at(b)) ? R.floodedGravity : this.annexMissionV188 && player ? annexGravityV188(this.annexMissionV188.spec) : 1;
       if (this.annexLoaderV188(player)) { const from = player.x, moved = super.updatePlayer(player, delta, controls); player.x = from + (player.x - from) * ANNEX_LOADER_V188.speed; return moved; }
       if (g >= 1) return super.updatePlayer(player, delta, controls);
       const x0 = player.x, result = super.updatePlayer(player, delta, controls), dt = Math.max(0, Number(delta) || 0);
@@ -214,11 +226,17 @@ export function withAnnexMissionsV188(Base) {
       return true;
     }
     melee(actor = this.player) { return this.annexLoaderV188(actor) ? this.strikeAnnexLoaderV188(actor) : super.melee(actor); }
-    fire(actor = this.player) { return this.annexLoaderV188(actor) ? this.strikeAnnexLoaderV188(actor) : this.annexUnarmedV188(actor) ? false : this.repelAnnexHunterV188(actor, super.fire(actor)); }
-    repelAnnexHunterV188(actor, fired) {
+    fire(actor = this.player) { return this.annexLoaderV188(actor) ? this.strikeAnnexLoaderV188(actor) : this.annexUnarmedV188(actor) ? false : this.repelAnnexHunterV188(actor, actor?.ammo, super.fire(actor)); }
+    heldWeaponDescriptorV125(actor = this.player) {
+      const held = super.heldWeaponDescriptorV125?.(actor) ?? null, like = this.annexMissionV188?.spec.env.persona && HELD_LIKE_V188[held?.id];
+      return like ? WEAPONS.find(entry => entry.id === like) || held : held;
+    }
+    /** The drawn stand-in replaces the arsenal's own placeholder: never both. */
+    drawArsenalPlaceholdersV188(ctx) { if (!(this.annexMissionV188?.spec.env.persona && HELD_LIKE_V188[this.annexMissionV188.spec.env.weapon])) return super.drawArsenalPlaceholdersV188?.(ctx); }
+    repelAnnexHunterV188(actor, ammo, result) {
       const m = this.annexMissionV188, h = m?.runtime.hunter, reach = m?.spec.env.hunter?.repel;
-      if (fired && h && reach && (h.x - centre(actor)) * (actor.facing < 0 ? -1 : 1) > 0 && Math.abs(h.x - centre(actor)) < reach) h.flee = 1.6;
-      return fired;
+      if (actor?.ammo < ammo && h && reach && (h.x - centre(actor)) * (actor.facing < 0 ? -1 : 1) > 0 && Math.abs(h.x - centre(actor)) < reach) h.flee = 1.6;
+      return result;
     }
     reload(actor = this.player) { return this.annexUnarmedV188(actor) ? false : super.reload(actor); }
     update(delta) {
@@ -548,7 +566,7 @@ export function withAnnexMissionsV188(Base) {
       const m = this.annexMissionV188, pr = m.progress, open = this.annexOpenStepV188(), lines = [];
       if (pr.critical !== null) lines.push(`${pick('SEUIL ATTEINT · TRAITEMENT DANS', 'THRESHOLD · TREATMENT WITHIN')} ${Math.ceil(pr.critical)} s`);
       if (m.runtime.boss?.alive) lines.push(`${say(open?.label)} · ${Math.max(1, Math.round(m.runtime.boss.health / m.runtime.boss.maxHealth * 100))} %`);
-      if (m.runtime.hunter && !m.runtime.hunter.passive) lines.push(m.runtime.hunter.cloak ? pick('NE VOUS RETOURNEZ PAS · FUYEZ', 'DO NOT TURN AROUND · RUN') : pick('AUCUNE ARME NE L’ARRÊTE · FUYEZ VERS LA PORTE', 'NO WEAPON STOPS HIM · RUN FOR THE DOOR'));
+      if (m.runtime.hunter && !m.runtime.hunter.passive) lines.push(m.runtime.hunter.cloak ? pick('NE VOUS RETOURNEZ PAS · FUYEZ', 'DO NOT TURN AROUND · RUN') : m.spec.env.hunter.repel ? pick('ELLE NE MEURT PAS · TIREZ POUR LA FAIRE RECULER', 'IT WILL NOT DIE · FIRE TO DRIVE IT BACK') : pick('AUCUNE ARME NE L’ARRÊTE · FUYEZ VERS LA PORTE', 'NO WEAPON STOPS HIM · RUN FOR THE DOOR'));
       const d = m.runtime.defence;
       if (d) lines.push(d.inside ? `${pick('TENIR', 'HOLD')} ${Math.ceil(d.remaining)} s` : pick('REVENEZ DANS LA ZONE À TENIR', 'GET BACK TO THE ZONE'));
       if (open?.kind === 'clear') lines.push(`${open.stopOnly ? pick('UNITÉS ARRÊTÉES', 'UNITS STOPPED') : pick('CONTACTS', 'CONTACTS')} ${pr.counts[open.key] || 0}/${open.count}`);
@@ -587,10 +605,10 @@ export function withAnnexMissionsV188(Base) {
       }
       ctx.save(); try { if (statue.off) ctx.globalAlpha = .72; super.drawEnemy(ctx, statue.body); } finally { ctx.restore(); }
     }
-    /** Spec 021: the Queen in pursuit, drawn with her own picture. */
+    /** Spec 021: a creature in pursuit, drawn with its own picture (the Queen by default). */
     drawAnnexHunterV188(ctx, hunter) {
       const y = this.annexMissionV188.places.groundAt(hunter.x);
-      hunter.body ||= this.createEnemy(this.annexSourceV188('enemy-008-queen'), 3990, hunter.x, y, { boss: false, keyCarrier: false });
+      hunter.body ||= this.createEnemy(this.annexSourceV188(this.annexMissionV188.spec.env.hunter?.enemyId || 'enemy-008-queen'), 3990, hunter.x, y, { boss: false, keyCarrier: false });
       Object.assign(hunter.body, { x: hunter.x - hunter.body.w / 2, y: y - hunter.body.h, vx: hunter.facing * 150, facing: hunter.facing, alert: false, grounded: true });
       super.drawEnemy(ctx, hunter.body);
     }

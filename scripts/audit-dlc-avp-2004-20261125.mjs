@@ -4495,7 +4495,7 @@ export const SAURIA_LANDSCAPE_BASELINE_20261224 = '74cdce1eb55e7622a599f2e9694b6
 export const SAURIA_LANDSCAPE_SUCCESSORS_20261224 = Object.freeze({
   'docs/development/AUDIT_CONTENU_V188.md': Object.freeze({
     previousSha256: '8a2f0350cab4b3466ceebcef8703e2dcf70582cedc234417197a95462afbef21',
-    currentSha256: '6d3c004c7456c736222899e44ec31f81e10f4f9c8a7ec349baffb92d310da942'
+    currentSha256: 'c062839d35a78e18c559c907ac34441f8278edeaae1d4e9a7c0c8888605eda0d'
   }),
   'docs/development/QUESTIONS_PROPRIETAIRE_V188.md': Object.freeze({
     previousSha256: '7889dbe5d3962bbc4dca78310b380d36812781b09fb2fe72de8a9b48c3b31997',
@@ -4503,7 +4503,7 @@ export const SAURIA_LANDSCAPE_SUCCESSORS_20261224 = Object.freeze({
   }),
   'docs/narrative/CAMPAGNE_PRINCIPALE.md': Object.freeze({
     previousSha256: '49603f2d105a7b08bd6c48297ca610a9ccc6ada6ff3240436a62944fae471fc5',
-    currentSha256: 'afde41742936b7e8940bec3852a9460d6643ae90546064b27994b2ccc666e123'
+    currentSha256: '5a0e1ead95717528cac3b14c9ea56397e93b5cfc1dbb42c3c3a3d4603d1bceb3'
   }),
   'index.html': Object.freeze({
     previousSha256: '2d79022cc6bb5254c342772d92b86b371ee42eb2b204c532682a3defdfd0568b',
@@ -4527,7 +4527,7 @@ export const SAURIA_LANDSCAPE_SUCCESSORS_20261224 = Object.freeze({
   }),
   'scripts/verify-audit-v143.mjs': Object.freeze({
     previousSha256: 'a9ac97c2ef11a12d71448ba2726cdafa1c64114f70be7d2124d38b415b393128',
-    currentSha256: '630898b7993053c6f0ff79d99699b95a754b840b8fbe840b290fcb59e150c570'
+    currentSha256: 'e6dd56a9037b36aabfa3fa68f17f9cac1e71b1b9248d57ce969bd8775c1a21ed'
   }),
   'scripts/verify-bugfix-insertion-v188.mjs': Object.freeze({
     previousSha256: 'fe98a1c57b1cb7d59c81003f2d1693dd53968898117dd17d90c1f828293d0bb0',
@@ -4551,7 +4551,7 @@ export const SAURIA_LANDSCAPE_SUCCESSORS_20261224 = Object.freeze({
   }),
   'scripts/verify-mission-classes-v188.mjs': Object.freeze({
     previousSha256: 'd25effc206849831968e2848991723794c7d7b57c23a74d0abe4715b2166148b',
-    currentSha256: 'c802e900f92c43ccff042bdc75a00c45d507f1d5397ff1629a55b56a52229338'
+    currentSha256: '70066cca07d1130ca5822260469cd20097942ff06c64665ff0954d78120130fc'
   }),
   'scripts/verify-public-release-v86.mjs': Object.freeze({
     previousSha256: '587f4b96517fecf1a54f8fff2a51c1a7635e36c2e8180922874bb167f3db0cef',
@@ -4601,6 +4601,10 @@ export const SAURIA_LANDSCAPE_SUCCESSORS_20261224 = Object.freeze({
     previousSha256: '89e5657f6b7bec097fd56a874344d4ef6a467cc40fc9658986cf3b74d7274ee8',
     currentSha256: '9f46e38d008bbf57f27f1bf227c6446b2df95ae99044d55f109689fc6bb33938'
   }),
+  'src/game-v52-runtime.js': Object.freeze({
+    previousSha256: 'd31fbdfe99c61f2711650bd2068849ac9f4dbefe1402f23b5b6ad15cb03c9ffc',
+    currentSha256: '2ce0bf78145f0d918f0481c032955462df4f6a19cb314b84934e5f7287614516'
+  }),
   'src/hub-port-meridien-v90.js': Object.freeze({
     previousSha256: 'c6b38c0fd78f8576cfc72769b6b3b0a8bda12764dfdffb2b35f20bbf23ff1fc9',
     currentSha256: '4af81e30802e78646c328ddd52f673cdda90c8b451d4e1e1502f08895349a1c5'
@@ -4611,7 +4615,7 @@ export const SAURIA_LANDSCAPE_SUCCESSORS_20261224 = Object.freeze({
   }),
   'src/mission-dropship-handover-v188.js': Object.freeze({
     previousSha256: 'a9254499a4bf318b3cf9a0535d20ff72ec65916ea8532701829db82390fd2326',
-    currentSha256: '0d233c13bbd046e522c97ec5359a7624dbf6bb809dd0d2bc28baefb19e2b38eb'
+    currentSha256: '726f9cd9ef5eef9af11b5d308059796f3994e2447abe4631a0dfc276f08546aa'
   }),
   'src/player-creator-ui-v84.js': Object.freeze({
     previousSha256: '9fbd87b348d2e9c4a15658f37de3b065b57a04447b4dc4aaa7d90af70077f52e',
@@ -4635,7 +4639,7 @@ export const SAURIA_LANDSCAPE_SUCCESSORS_20261224 = Object.freeze({
   }),
   'sw.js': Object.freeze({
     previousSha256: '2bc0beddaada6711d8d99110a5322bf3486a7689e251340739a7ee411bd215ec',
-    currentSha256: 'd31393b8998614541f55f3207e1e72c2e93dcd89604ec3c5abf0a2738b55f093'
+    currentSha256: '3e6e7aa97368ed340fd9de5104627283d0010b53e56f6ca5d9b593a460fb038e'
   })
 });
 export function reviewedSauriaLandscape20261224(path, endpoint) {

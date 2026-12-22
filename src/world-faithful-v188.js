@@ -12,7 +12,7 @@ const HICKS = 'Dwayne Hicks, caporal|Dwayne Hicks, corporal', RIPLEY = 'Ellen Ri
 const SMARTGUN = 'weapon-005-m56-smartgun';
 const t = tx, APONE = ['apone', 'Apone', t('Sergent|Sergeant')], VASQUEZ = ['vasquez', 'Vasquez', t('Smartgun|Smartgun'), SMARTGUN], DRAKE = ['drake', 'Drake', t('Smartgun|Smartgun'), SMARTGUN], HUDSON = ['hudson', 'Hudson', t('Transmissions|Comms')], HICKS_ALLY = ['hicks', 'Hicks', t('Caporal|Corporal')];
 const RIFLE = 'weapon-001-m41a-pulse-rifle', SHOTGUN = 'weapon-194-hicks-ithaca-37-shotgun', TAPED = 'weapon-266-ripley-m41a-m240-combination';
-const hicks = extra => ({ persona: tx(HICKS), costume: 'marine', ...extra }), ripley = extra => ({ persona: tx(RIPLEY), ...extra });
+const hicks = extra => ({ persona: tx(HICKS), costume: 'franchise-hicks-combat', ...extra }), ripley = extra => ({ persona: tx(RIPLEY), costume: 'franchise-ripley-bomber', ...extra });
 
 export const WORLD_FAITHFUL_V188 = Object.freeze([
   m(id(1), 'R', COLONY, C, 'Les portes closes|Closed Doors', 'rescue survivors', 'colony', 'tension',

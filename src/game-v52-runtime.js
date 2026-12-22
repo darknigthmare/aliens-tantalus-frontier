@@ -2227,7 +2227,7 @@ export function withV52MissionRuntime(BaseEngine) {
         ctx.strokeStyle = '#79c895';
         ctx.strokeRect(actor.x - 3, actor.y + 32, actor.w + 6, actor.h - 29);
       }
-      if (actor === this.player && this.costumeRuntime?.active && !this.costumeRuntime.cosmeticOnly) {
+      if (render.fallback && actor === this.player && this.costumeRuntime?.active && !this.costumeRuntime.cosmeticOnly) {
         ctx.fillStyle = this.costumeRuntime.visual.primary;
         ctx.globalAlpha = 0.34;
         ctx.fillRect(actor.x + 5, actor.y + 20, Math.max(8, actor.w - 10), 8);

@@ -25,6 +25,7 @@ export const ANNEX_RULES_V188 = Object.freeze({
   cold: Object.freeze({ perSecond: 1.6, recoverPerSecond: 28, damagePerSecond: 5 }),
   stop: Object.freeze({ seconds: 1.1, reach: 105 }),
   sleepers: Object.freeze({ hearing: 760, grace: 1.5 }),
+  floodedGravity: .38, // spec 021: a flooded room
   hunter: Object.freeze({ reach: 64, period: 1.5, headStart: 260 }),
   triage: Object.freeze({ seconds: 2.4, spacing: 84, decisionOffset: 62 })
 });

@@ -181,6 +181,7 @@ export const ANNEX_SETS_V188 = Object.freeze({
   hive2179: [['duct', .1, 1], ['resin', .2, 1.1], ['engine', .3, .9], ['cocoon', .4, 1], ['cocoon', .47, 1.05], ['resin', .55, 1.2], ['cocoon', .64, 1], ['eggs', .74, .9], ['resin', .84, 1.2], ['engine', .93, .9]],
   opcentre: [['crates', .12, 1], ['screens', .22, .8], ['welded', .35, 1], ['duct', .45, 1], ['turret', .54, 1], ['desk', .62, 1], ['duct', .7, 1.1], ['bed', .79, 1], ['tube', .84, 1], ['tube', .865, 1], ['welded', .94, .9]],
   queenroom: [['duct', .1, 1], ['resin', .22, 1.1], ['engine', .34, .9], ['cocoon', .46, 1], ['cocoon', .57, 1.05], ['resin', .67, 1.2], ['eggs', .76, 1], ['eggs', .82, 1.1], ['eggs', .88, 1], ['eggs', .94, 1.1]],
+  galley: [['duct', .08, 1], ['tank', .18, .9], ['desk', .27, 1], ['rack', .35, .9], ['desk', .43, 1], ['crates', .5, .8], ['duct', .57, 1], ['eggs', .67, .9], ['resin', .76, 1.1], ['duct', .88, 1]],
   sulaco: [['bay', .12, 1], ['crates', .28, 1.1], ['bay', .4, 1], ['loader', .52, 1.05], ['crates', .62, 1], ['bay', .74, 1], ['podBlue', .86, 1], ['podBlue', .9, 1], ['podBlue', .94, 1]],
   atarax: [['desk', .16, 1], ['glass', .3, 1], ['rack', .42, 1], ['glass', .54, 1], ['desk', .66, 1], ['screens', .78, .9], ['glass', .9, .9]]
 });
@@ -280,12 +281,21 @@ function herdAnimal(c, x, y, row, facing, stride) {
 }
 
 /** Everything the mission puts in the world, behind the actors. */
+/** Spec 021: a room under water, from its floor to its ceiling: tint, moving light, bubbles. */
+function flood(ctx, x0, x1, groundAt, time) {
+  const ground = groundAt((x0 + x1) / 2), top = ground - 214;
+  ctx.fillStyle = grad(ctx, 0, top, 0, ground, 'rgba(58,142,150,.34)', 'rgba(12,52,66,.56)'); ctx.fillRect(x0, top, x1 - x0, ground - top);
+  ctx.strokeStyle = 'rgba(176,232,226,.2)'; ctx.lineWidth = 2;
+  for (let row = 0; row < 3; row++) { ctx.beginPath(); for (let x = x0; x <= x1; x += 24) { const y = top + 10 + row * 30 + Math.sin(x * .02 + time * (1.1 + row * .3) + row) * 7; if (x === x0) ctx.moveTo(x, y); else ctx.lineTo(x, y); } ctx.stroke(); }
+  for (let i = 0, count = Math.floor((x1 - x0) / 46); i < count; i++) { const y = ground - (i * 71 + time * (24 + i % 5 * 9)) % 206, r = 1.5 + i % 4; ctx.strokeStyle = 'rgba(206,242,238,.4)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x0 + 20 + i * 46 + Math.sin(time * 2 + i) * 5, y, r, 0, Math.PI * 2); ctx.stroke(); }
+}
 export function drawAnnexWorldV188(ctx, { mission: m, phase, open, time, camera, rules, english, drawStatue, drawHunter }) {
   const p = m.places, pr = m.progress, env = m.spec.env, left = (camera?.x ?? 0) - 260, right = left + 1800, seen = (x, pad = 0) => x > left - pad && x < right + pad;
   ctx.save();
   try {
     for (const [piece, at, scale] of ANNEX_SETS_V188[m.spec.art] || []) { const x = p.x0 + (p.x1 - p.x0) * at; if (seen(x, 260)) drawAnnexPieceV188(ctx, piece, x, p.groundAt(x), scale, { tone: .44 }); }
     for (const [a, b] of env.model || []) modelGap(ctx, Math.max(left, p.at(a)), Math.min(right, p.at(b)), p.groundAt, time);
+    for (const [a, b] of env.flooded || []) { const x0 = Math.max(left, p.at(a)), x1 = Math.min(right, p.at(b)); if (x1 > x0) flood(ctx, x0, x1, p.groundAt, time); }
     for (const at of env.decon || []) { const x = p.at(at); if (!seen(x)) continue; const y = p.groundAt(x);
       if (env.cold) { drawAnnexPieceV188(ctx, 'heater', x, y, 1); continue; }
       plate(ctx, x - 34, y - 126, 10, 126); plate(ctx, x + 24, y - 126, 10, 126); plate(ctx, x - 34, y - 136, 68, 12); box(ctx, 'rgba(130,214,232,.14)', x - 24, y - 124, 48, 124); box(ctx, '#7fd6e8', x - 8, y - 132, 16, 4); glow(ctx, 'rgba(110,210,235,.3)', x, y - 120, 50); }
@@ -320,7 +330,7 @@ export function drawAnnexWorldV188(ctx, { mission: m, phase, open, time, camera,
     }
     const hunter = m.runtime.hunter;
     if (hunter?.cloak) { if (seen(hunter.x)) shimmer(ctx, hunter.x, p.groundAt(hunter.x), hunter.facing, time); }
-    else if (hunter?.look === 'queen') { if (seen(hunter.x, 200)) drawHunter?.(hunter); }
+    else if (hunter?.look === 'queen' || hunter?.look === 'beast') { if (seen(hunter.x, 200)) drawHunter?.(hunter); }
     else if (hunter) drawAnnexBuilderV188(ctx, { x: hunter.x, y: p.groundAt(hunter.x), height: 152, facing: hunter.facing, stride: time * 5.4, strike: hunter.strike > 0 ? 1 : 0 });
     for (const [a, b] of env.spores || []) { const x0 = p.at(a), x1 = p.at(b); if (x1 > left && x0 < right) for (let x = x0; x < x1; x += 240) spores(ctx, x, Math.min(x1, x + 240), p.groundAt(x + 60), time); }
     for (const cloud of m.clouds) if (seen(cloud.x)) spores(ctx, cloud.x - rules.ampoule.cloudRadius, cloud.x + rules.ampoule.cloudRadius, cloud.y, time * 1.6, Math.min(1, cloud.left / 4) * 1.6);
