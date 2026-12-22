@@ -4525,6 +4525,10 @@ export const SAURIA_LANDSCAPE_SUCCESSORS_20261224 = Object.freeze({
     previousSha256: 'a9ac97c2ef11a12d71448ba2726cdafa1c64114f70be7d2124d38b415b393128',
     currentSha256: '20705e87357da9b667d03f25e3ead69ef7f82a55b82a641a4a0aaae456952292'
   }),
+  'scripts/verify-bugfix-insertion-v188.mjs': Object.freeze({
+    previousSha256: 'fe98a1c57b1cb7d59c81003f2d1693dd53968898117dd17d90c1f828293d0bb0',
+    currentSha256: '394a182c7e1161cb91b60baaf291a76f5b3260189240a387a31dd42641d80a9d'
+  }),
   'scripts/verify-campaign-story-v160.mjs': Object.freeze({
     previousSha256: 'a4f1dd47a487b7afe8acbb0190351a20d9cd0a9ae64f4f6eafb70a5887ea39a5',
     currentSha256: '3d47352374bd20fc07dfe1cecd4b534af4064e97258f8c94d324d0417d981a84'

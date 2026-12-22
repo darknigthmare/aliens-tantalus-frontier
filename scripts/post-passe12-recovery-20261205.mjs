@@ -975,6 +975,9 @@ recovery.push([SAURIA_LANDSCAPE_SUCCESSORS_20261224, {
   "scripts/verify-audit-v143.mjs": {
     "a9ac97c2ef11a12d71448ba2726cdafa1c64114f70be7d2124d38b415b393128": [[0, 20062], "  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-revue-e-rendu-meteo-webgl-niveaux-eau-modeles');\n", [20350, 48723]]
   },
+  "scripts/verify-bugfix-insertion-v188.mjs": {
+    "fe98a1c57b1cb7d59c81003f2d1693dd53968898117dd17d90c1f828293d0bb0": [[0, 5351], "    /withCasteBehaviorsV188\\(withInsertionSafeZoneV188\\(withRunOptionsRuntimeV188\\(/);\n", [5463, 13160]]
+  },
   "scripts/verify-campaign-story-v160.mjs": {
     "a4f1dd47a487b7afe8acbb0190351a20d9cd0a9ae64f4f6eafb70a5887ea39a5": [[0, 64291], "    renderColonyReconstructionV188() {}, renderStationFrontV188() {}, renderQueensPanelV188() {}, renderCrewQuestsPanelV188() {}, renderAct5PanelV188() {},\n", [64498, 82336]]
   },

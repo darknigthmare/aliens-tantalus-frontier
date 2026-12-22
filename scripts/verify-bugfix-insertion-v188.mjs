@@ -75,7 +75,7 @@ test('grace: horde and tension directors cannot open a wave inside the window', 
   // The layer sits under the caste behaviours (their dash and lunge scale the held step).
   const { readFileSync } = await import('node:fs');
   assert.match(readFileSync(new URL('../src/game-production-runtime.js', import.meta.url), 'utf8'),
-    /withCasteBehaviorsV188\(withInsertionSafeZoneV188\(withRunOptionsRuntimeV188\(/);
+    /withCasteBehaviorsV188\(withInsertionSafeZoneV188\(withCampaignRewardsV188\(withRunOptionsRuntimeV188\(/);
 });
 
 test('story chapters and resumed missions keep their authored encounters (QZ-17, QZ-18, APC, C-12, cocoon)', async () => {
