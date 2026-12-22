@@ -90,7 +90,7 @@ function assertNativeComposition(room, draw) {
 test('production composition puts RoomLife inside the final armory owner', () => {
   const list = app.match(/const NativeHubGame = \[([\s\S]*?)\]\.reduce/)[1];
   assert.ok(list.indexOf('withHubRoomDressingV134') < list.indexOf('withHubRoomLifeV136'));
-  assert.match(app, /const HubGame = withHubArmoryStorefrontV169\([\s\S]*?NativeHubGame\)\)\)\)/);
+  assert.match(app, /const HubGame = withPortVisitV188\(withHubArmoryStorefrontV169\([\s\S]*?NativeHubGame\)\)\)\)/);
 });
 
 test('layer selection composes each original atlas crop once and keeps the default standalone API', () => {

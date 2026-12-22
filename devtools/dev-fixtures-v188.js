@@ -612,6 +612,8 @@ export function buildDevSaveV188(launch, options = {}) {
     save.asphodeleHubV188 = { ...save.asphodeleHubV188, relayOnline: true, contracts: { ...save.asphodeleHubV188.contracts, 'relay-drift': 3 } }; const act5 = save.storyCampaignV188.act5; act5.decision = { ...act5.decision, option: 'transmit', ending: 'relay-speaks' };
     ledger.injections.add('colony-sites-complete');
   }
+  // Spec 020: the free play after another ending, for the status of Vega or Inez.
+  if (launch.endedWith) { const act5 = save.storyCampaignV188.act5; act5.decision = { ...act5.decision, ...launch.endedWith }; ledger.injections.add('other-ending'); }
   // Spec 018 (life aboard): declared values of the clock, the sleep already done and the people met today.
   if (launch.voyageDays) { save.voyageV188 = { ...voyageStateV188(save), sleepDays: launch.voyageDays, jumps: 10 }; save.clock.day += launch.voyageDays; ledger.injections.add('hypersleep-days'); }
   if (Number.isFinite(launch.clockHour)) { save.clock.hour = launch.clockHour; ledger.injections.add('ship-hour'); }

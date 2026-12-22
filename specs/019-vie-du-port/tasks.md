@@ -4,4 +4,4 @@
 - [x] T1902 Palier *Libre* et premier convoi civil (§6.3)
 - [x] T1903 Dossier caviardé d'`origin-20` (§2.4.3)
 - [x] T1904 Tests `scripts/verify-colony-life-v188.mjs`, entrées de développement
-- [ ] T1905 Relève de Vega et démission d'Inez en partie libre (décision du propriétaire)
+- [x] T1905 Relève de Vega et démission d'Inez en partie libre (décision du 2026-12-22, faite dans la spec 020)

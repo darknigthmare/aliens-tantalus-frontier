@@ -1012,7 +1012,7 @@ Décisions par défaut appliquées (questionnaire `QUESTIONS_PROPRIETAIRE_V188.m
 - **Fidélité** : ton de la compagnie qui « cite » (§1.3) ; audience de l'ICC (*Aliens*, 1986). Clause 14 reprise du §21 (CE-05) ; autres numéros de clause et répliques **[PROPOSÉ]**. Portrait de Halloran : illustration originale adaptée V192 sur la liaison CRT (`confrontation-halloran-crt`), avec les primitives en repli pendant le chargement ou en cas d’erreur. Le cœur CASSIUS (`confrontation-cassius-core`) reçoit un anneau illustré, son œil pulsant restant natif. Le visage, l’âge apparent, la coupe et les détails mécaniques sont des propositions propres au projet, sans fidélité filmique « 1:1 » ni validation humaine revendiquée. Voir [la provenance et les contrôles V192](../development/CONFRONTATION_ART_V192_PASS7_20261203.json).
 - **Entrée prête pour S2** : interrogatoire de CASSIUS (`station-s2-cassius`, §7.2), non raccordé (lot des niveaux de la station) ; voir spec 010.
 
-**Reste à faire** : art de la Reine en poursuite et du M577 de mission, longueur documentée du M577, effets durables de la relève de Vega et de la démission d'Inez en partie libre. La nouvelle partie + est jouable (§55.8).
+**Reste à faire** : art de la Reine en poursuite et du M577 de mission, longueur documentée du M577, (la relève de Vega et la démission d'Inez sont faites, spec 020 : toutes deux restent à bord avec un nouveau statut). La nouvelle partie + est jouable (§55.8).
 
 ---
 
@@ -1152,7 +1152,7 @@ Sources et fidélité (aucune fidélité « 1:1 ») — documenté : portes soud
 
 **Décisions du 2026-11-22 (C1, C3, C4).** Le M577 du joueur reste à bord dans C1, C3 et C4 : véhicule rangé au démarrage, insertion et extraction à pied (le M577 garé au quai de C3 reste un décor de l'arrivée des rescapés ; second tour du 2026-11-22 : il est à l'échelle, 449 px entièrement sur le sol du quai, nez vers le début du niveau, porte arrière vers les rescapés, sur le tablier derrière la voie des marines, non conduisible ; l'écran de préparation de C3 liste Noor Okafor « indisponible · à l'infirmerie » avec la raison). C1 : la perspective du pont du couloir est plafonnée à un demi-écran (`deckPerspectiveSpan` 640 px [PROPOSÉ]) ; aux deux bouts, les joints penchent comme au bord d'un écran centré, ≈ 85 px au lieu de ≈ 296 px.
 
-**Reste à faire.** Art des niveaux dédiés de C1-C4 (20 emplacements en primitives, dont la grille et la porte de toit soudées de C4) et voix ; console du quai (Q26) ; quartiers V2 (Q24) ; cycle jour/nuit et routines des habitants (§43.3). Les annexes et contrats gardent leurs gabarits génériques.
+**Reste à faire.** Art des niveaux dédiés de C1-C4 (20 emplacements en primitives, dont la grille et la porte de toit soudées de C4) et voix ; console du quai (Q26) ; quartiers V2 (Q24) ; (le cycle jour/nuit et les routines du quai sont faits, spec 020). Les annexes et contrats gardent leurs gabarits génériques.
 
 ---
 
@@ -2769,6 +2769,8 @@ Chaque monde reçoit une **chaîne** de 2 à 4 missions, disponible après la ca
 
 ### 22.17 Biomes et atmosphères corrigés — [PROPOSÉ]
 
+**Echo Basin (2026-12-22, spec 020) :** `world-27-echo-basin` et `world-59-echo-basin-basin` passent de `cryogenic` / `reactor` à `badlands` / `caverns`, conformément aux §14.5 et §24.
+
 **Validé (2026-11-05) :** correction des mondes de la franchise. Les valeurs ci-dessous s'appuient sur la description du catalogue et sur l'œuvre. Une atmosphère marquée « à vérifier » n'est pas établie par nos sources : elle doit être confirmée avant d'être écrite dans le code.
 
 | Monde | ID | Biomes actuels | Biomes proposés | Atmosphère actuelle | Atmosphère proposée |
@@ -4064,7 +4066,7 @@ Construits : plan (anneau + rayon A, en V2, sans vue V3, Q23 A), quais (V2), pon
 | **Indicateurs** | Population, moral, air, eau, énergie, sécurité, stabilité et infestation (valeurs existantes du monde) |
 | **Effets des campagnes** | Réfugiés de MIRE-9 et du *Bonne-Espérance*, serre d'Asphodèle, *Clémence* comme hôpital, recrues |
 
-> **État V188 (spec 019, 2026-12-22) — [PARTIEL].** Les six événements sont jouables au Commandement : un appel toutes les deux opérations, deux réponses, chacun une fois (`src/colony-life-v188.js`, valeurs [PROPOSÉ]). Restent : cycle jour/nuit, routines des habitants, plan à 35°.
+> **État V188 (spec 019, 2026-12-22) — [PARTIEL].** Les six événements sont jouables au Commandement : un appel toutes les deux opérations, deux réponses, chacun une fois (`src/colony-life-v188.js`, valeurs [PROPOSÉ]). **Spec 020 (2026-12-22) :** le quai se visite depuis le hangar, à l'heure de l'horloge du Tantalus ; jour, soir et nuit, douze habitants nommés et leurs routines (`src/port-life-v188.js`) ; la nuit, l'intrusion passe avant les autres appels. Reste : plan à 35° et ses neuf quartiers.
 
 ### 43.4 Bilan de Port-Méridien
 

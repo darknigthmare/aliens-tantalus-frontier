@@ -6,6 +6,7 @@ import { addColonyPopulationV188 } from './colony-missions-v188.js';
 import { asphodeleRelayReadyV188 } from './asphodele-hub-v188.js';
 import { davidMemoryRestoredV188 } from './crew-quests-v188.js';
 import { ORIGINS_V188 } from './run-options-v188.js';
+import { portNightV188 } from './port-life-v188.js';
 import { ACT5_ORIGIN_RETURN_LINES_V188 } from './story-act5-v188.js';
 
 const t = (fr, en) => Object.freeze({ fr, en });
@@ -75,7 +76,8 @@ export function advanceColonyLifeV188(save) {
     if (state.pending) return;
     state.operations = Math.min(COLONY_EVENT_EVERY_V188, state.operations + 1);
     if (state.operations < COLONY_EVENT_EVERY_V188) return;
-    arrived = COLONY_EVENTS_V188.find(entry => !state.answers[entry.id] && entry.when(save)) || null;
+    const ready = COLONY_EVENTS_V188.filter(entry => !state.answers[entry.id] && entry.when(save));
+    arrived = (portNightV188(save.clock?.hour) && ready.find(entry => entry.id === 'intrusion')) || ready[0] || null; // §43.3: at night the airlocks come first
     if (arrived) { state.pending = arrived.id; state.operations = 0; }
   });
   return arrived;

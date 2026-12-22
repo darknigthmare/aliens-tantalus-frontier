@@ -144,6 +144,12 @@ async function runLaunch() {
     if (activeView() !== 'hub') api.showView('hub');
     await waitFor(() => activeView() === 'hub' && api.hubEngine.running, { label: 'hub' });
     const hub = api.hubEngine, room = hub.isAsphodeleV188?.() ? hub.currentRoom?.()?.id : hub.currentRoom?.()?.id;
+    if (launch.portVisit) { // spec 020: by the pilot's own dialog, like the player
+      hub.onAction({ action: 'navigate:operations', id: 'dropship-hangar', roomId: 'dropship-hangar', name: 'UD-4L', description: 'UD-4L' });
+      (await waitFor(() => document.querySelector('[data-port-visit-v188="ready"]'), { label: 'port visit choice' })).click();
+      await waitFor(() => hub.isPortVisitV188?.() && hub.running, { label: 'port visit' });
+      state.landed = 'hub:port-meridien-quay'; return;
+    }
     state.landed = launch.asphodele ? `asphodele:${room}` : `hub:${room}`; await openVoyageStep(launch); return;
   }
   if (launch.kind === 'view') {

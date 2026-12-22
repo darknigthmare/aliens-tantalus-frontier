@@ -370,7 +370,7 @@ export function withPortMeridienV90(Base) {
       const ctx = this.ctx, state = this.portStateV90, camera = this.annexCameraV71.x;
       const bitmap = (key, x, y, w, h) => { const image = this.portImagesV90?.get(key); if (ready(image)) ctx.drawImage(resolveSpriteDrawableV134(image), x, y, w, h); };
       ctx.save(); ctx.clearRect(0, 0, 1280, 720); ctx.fillStyle = '#071015'; ctx.fillRect(0, 0, 1280, 720);
-      for (let x = -camera * .2; x < 1280; x += 1536) bitmap('far', x, 0, 1536, 720);
+      if (!this.drawPortVisitSkyV188?.(ctx, camera)) for (let x = -camera * .2; x < 1280; x += 1536) bitmap('far', x, 0, 1536, 720); // spec 020: the sky of the visit's hour
       ctx.save(); ctx.translate(-camera, 0);
       // Distant industrial structures are scenery, not additional traversable platforms.
       ctx.globalAlpha = .3;
@@ -416,6 +416,7 @@ export function withPortMeridienV90(Base) {
       // Colony supplier is visual-only, beyond the existing real mission gate.
       // No replacement of the actual report terminal, actors or colliders.
       const shopPlan = getArmoryStorefrontPlanV169('port-meridien-quay');
+      this.drawPortVisitBackV188?.(ctx); // spec 020: canteen and school corner, only during a visit
       if (shopPlan) {
         drawArmoryStorefrontV169(ctx, this.portArmoryImageV169, shopPlan, { phase: 'back' });
         drawArmoryStorefrontV169(ctx, this.portArmoryImageV169, shopPlan, { phase: 'front' });
@@ -429,11 +430,13 @@ export function withPortMeridienV90(Base) {
           ? [0, 1].forEach(i => { bitmap('crate', prop.x + i * 50, 574, 50, 46); ctx.fillStyle = '#2b2419'; ctx.fillRect(prop.x, 620, prop.w, 4); })
           : prop.kind === 'iso-container' ? drawIsoContainerV188(ctx, box.x, box.y, box.w, box.h) : drawDepthPropV188(ctx, prop, box) };
       });
-      for (const person of scene.people) items.push({ z: person.z, draw: () => {
+      const visitItems = this.portVisitItemsV188?.(ctx) || null; // spec 020: the inhabitants at their hour
+      if (visitItems) items.push(...visitItems);
+      else for (const person of scene.people) items.push({ z: person.z, draw: () => {
         const feetY = 624 + depthToScreenOffsetV188(person.z);
         if (!drawPortQuayPersonV188(ctx, this.portImagesV90, person, feetY)) drawPersonV188(ctx, person, feetY);
       } });
-      if (ready(civilians)) state.civiliansX.forEach((x, row) => items.push({ z: civiliansZ[row] ?? 0, draw: () => {
+      if (!visitItems && ready(civilians)) state.civiliansX.forEach((x, row) => items.push({ z: civiliansZ[row] ?? 0, draw: () => {
         const column = row === 0 && ['unload', 'carry', 'triage'].includes(state.phase) ? 2
           : state.following && portCivilianWalkingV188(x, row, this.player.x, this.player.grounded) ? 1 : 0;
         this.drawSheetCell(ctx, civilians, column, row, x - 55, 515 + depthToScreenOffsetV188(civiliansZ[row] ?? 0), 116, 116, false, 4, 3);
@@ -448,9 +451,9 @@ export function withPortMeridienV90(Base) {
       for (const item of items.sort((a, b) => b.z - a.z)) item.draw();
       const label = (text, x, y, color = '#aac6c5') => { ctx.fillStyle = '#071015'; ctx.fillRect(x - 8, y - 17, ctx.measureText(text).width + 16, 24); ctx.fillStyle = color; ctx.fillText(text, x, y); };
       ctx.font = '700 12px ui-monospace, monospace';
-      for (const sign of scene.signs) label(portSignTextV188(sign), sign.x, sign.y, sign.color);
+      for (const sign of scene.signs) label(this.portVisitSignV188?.(sign) || portSignTextV188(sign), sign.x, sign.y, sign.color);
       const target = PORT_POSTS_V90[state.phase];
-      if (target && !(state.phase === 'escort' && state.following)) {
+      if (target && !visitItems && !(state.phase === 'escort' && state.following)) {
         ctx.strokeStyle = '#f3d995'; ctx.lineWidth = 2; ctx.strokeRect(target.x - 44, target.y - 114, 88, 116);
       }
       ctx.restore();
@@ -458,10 +461,11 @@ export function withPortMeridienV90(Base) {
       ctx.strokeStyle = 'rgba(170,200,215,.22)'; ctx.lineWidth = 1; const fall = this.reducedMotion ? 0 : (this.animationTime || 0) * 620;
       for (let i = 0; i < 90; i++) { const rx = (i * 97 + camera * .6) % 1280, ry = ((i * 53) + fall + i * 17) % 760 - 40;
         ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 5, ry + 22); ctx.stroke(); }
+      this.drawPortVisitLightV188?.(ctx, camera);
       ctx.fillStyle = 'rgba(2,9,12,.94)'; ctx.fillRect(18, 18, 1244, 89);
-      ctx.font = '700 18px ui-monospace, monospace'; ctx.fillStyle = '#dce9dd'; ctx.fillText('PORT-MÉRIDIEN // LE QUAI DES VIVANTS', 34, 45);
+      ctx.font = '700 18px ui-monospace, monospace'; ctx.fillStyle = '#dce9dd'; ctx.fillText(this.portVisitHeaderV188?.()?.title || 'PORT-MÉRIDIEN // LE QUAI DES VIVANTS', 34, 45);
       ctx.font = '600 13px ui-monospace, monospace'; ctx.fillStyle = '#edcf92';
-      const objective = getPortMeridienObjectiveV90(state, { phase: 'ready' }, { phase: 'complete' }).text;
+      const objective = this.portVisitHeaderV188?.()?.line || getPortMeridienObjectiveV90(state, { phase: 'ready' }, { phase: 'complete' }).text;
       const words = objective.split(' '); let line = '', y = 69;
       for (const word of words) { if (ctx.measureText(`${line} ${word}`).width > 1190) { ctx.fillText(line, 34, y); line = word; y += 19; } else line += `${line ? ' ' : ''}${word}`; }
       ctx.fillText(line, 34, y);

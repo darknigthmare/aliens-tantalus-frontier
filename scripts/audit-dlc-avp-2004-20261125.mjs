@@ -4495,15 +4495,15 @@ export const SAURIA_LANDSCAPE_BASELINE_20261224 = '74cdce1eb55e7622a599f2e9694b6
 export const SAURIA_LANDSCAPE_SUCCESSORS_20261224 = Object.freeze({
   'docs/development/AUDIT_CONTENU_V188.md': Object.freeze({
     previousSha256: '8a2f0350cab4b3466ceebcef8703e2dcf70582cedc234417197a95462afbef21',
-    currentSha256: '25d735289cee3271f9928e5557fe1cfae9c25b4a709973d83695ff40cf996c4d'
+    currentSha256: '623eb6331ab141cb7303ff432484eca478fa7e52c7eb8207060808cfd030614b'
   }),
   'docs/development/QUESTIONS_PROPRIETAIRE_V188.md': Object.freeze({
     previousSha256: '7889dbe5d3962bbc4dca78310b380d36812781b09fb2fe72de8a9b48c3b31997',
-    currentSha256: '023249924af5fa0fa7ab1a4d8662ebcc018a1035783f1c0aa2b5293a8b8ed99f'
+    currentSha256: 'af88740c6c68fc203dd47af2d0ea4c29c2c5aa9c9959bc7528578232fca53377'
   }),
   'docs/narrative/CAMPAGNE_PRINCIPALE.md': Object.freeze({
     previousSha256: '49603f2d105a7b08bd6c48297ca610a9ccc6ada6ff3240436a62944fae471fc5',
-    currentSha256: '955230ffcfdfdfe7b1a28f74d2a1f5ec4a1dab59c166a5cb00d1769a0b114a5e'
+    currentSha256: '94bd4b8a3dcd0492b02e233d5b1386b86c05533d12760711b0a8a6be7c4ae8bf'
   }),
   'index.html': Object.freeze({
     previousSha256: '2d79022cc6bb5254c342772d92b86b371ee42eb2b204c532682a3defdfd0568b',
@@ -4511,7 +4511,7 @@ export const SAURIA_LANDSCAPE_SUCCESSORS_20261224 = Object.freeze({
   }),
   'package.json': Object.freeze({
     previousSha256: 'c176e58712ea57ca1f0a8038fc595e7e94fd8f73fa5d79d15c1a44b44b07d793',
-    currentSha256: '84759f32e46cffc117c77b1a0d8321a273ad98802552048b3cf515bcfeadf179'
+    currentSha256: '0b7998f9c1db8dc49ad0e48fb4722d78bfb571228fe6311fd03fb1259f38835d'
   }),
   'player-onboarding-v84.css': Object.freeze({
     previousSha256: '6777002acd6f07dc583388b59aecf11a03e7e254aca7dab3c93c3b21d49522a4',
@@ -4523,7 +4523,7 @@ export const SAURIA_LANDSCAPE_SUCCESSORS_20261224 = Object.freeze({
   }),
   'scripts/verify-audit-v143.mjs': Object.freeze({
     previousSha256: 'a9ac97c2ef11a12d71448ba2726cdafa1c64114f70be7d2124d38b415b393128',
-    currentSha256: '20705e87357da9b667d03f25e3ead69ef7f82a55b82a641a4a0aaae456952292'
+    currentSha256: '4a6fdce732ae9189a894afe98cffe0c9191665b5fc2941a9c633173ca403e061'
   }),
   'scripts/verify-bugfix-insertion-v188.mjs': Object.freeze({
     previousSha256: 'fe98a1c57b1cb7d59c81003f2d1693dd53968898117dd17d90c1f828293d0bb0',
@@ -4545,13 +4545,21 @@ export const SAURIA_LANDSCAPE_SUCCESSORS_20261224 = Object.freeze({
     previousSha256: '7fe94e462c3b9bfcee0165854254a0669ec61df3135f339e5c0cfc9ccfe4c26b',
     currentSha256: 'c5c293e7d320f0f5060cdcc6b5ed88c6035575681dfac7035184c684a81d3c6e'
   }),
+  'scripts/verify-hub-depth-rooms-v188.mjs': Object.freeze({
+    previousSha256: '8d6aada65dd1d9f2638665a54f2cc7cb346fadddb2bb5d9c083baa0a3a93af34',
+    currentSha256: 'fcbd85f4fe4d437ba49c146f99912cd3b5ebcbd096cb365a85e9dfb1ea6ed980'
+  }),
   'scripts/verify-mission-classes-v188.mjs': Object.freeze({
     previousSha256: 'd25effc206849831968e2848991723794c7d7b57c23a74d0abe4715b2166148b',
     currentSha256: '1a0deb561227ff5dc3398816989eca8d1ae552a66d2c4f11adbd7fa14f7aa6ed'
   }),
+  'scripts/verify-prologue-rooms-v188.mjs': Object.freeze({
+    previousSha256: '4211b29c3a9e9e362d0687108b5a350f54c342c194d07c0cf1dd6998b17d5bcd',
+    currentSha256: '636b57ff8ad3e70105b99837a28e49336930762de35744767c8e0566a1ea3f77'
+  }),
   'scripts/verify-public-release-v86.mjs': Object.freeze({
     previousSha256: '587f4b96517fecf1a54f8fff2a51c1a7635e36c2e8180922874bb167f3db0cef',
-    currentSha256: 'ef6acac934510feb9929fae94c339df66e84fff401600e0bfc8b255c8ec72899'
+    currentSha256: '829e6c3b9c1a16a645bbb13925e359a43d43c9c5145c5abd67c52b6bdeffc599'
   }),
   'scripts/verify-queen-mother-art-v188.mjs': Object.freeze({
     previousSha256: '2bfd94395adcd5ca0b6d6b6ae9ed8dd9bf9d550e3cb90b3dc52b903e63de2b24',
@@ -4575,7 +4583,7 @@ export const SAURIA_LANDSCAPE_SUCCESSORS_20261224 = Object.freeze({
   }),
   'src/app.js': Object.freeze({
     previousSha256: '572c55f77625186ec8acf2ce321592759ea48c28b4c3e5fb03039580b7872674',
-    currentSha256: '45a26522e3ea0ca7474d8a105b5c532159ca3c195b41ece457c12cb8954b6b34'
+    currentSha256: '333bd1f4ec853e2861e977afa0ebb52196edc39f6a2cac6f8ca5d9b510d8e869'
   }),
   'src/content.js': Object.freeze({
     previousSha256: 'd44ce88086d728ece61c6196206aa70e93499e138726db2a9f0d51d48164987a',
@@ -4587,7 +4595,7 @@ export const SAURIA_LANDSCAPE_SUCCESSORS_20261224 = Object.freeze({
   }),
   'src/crew-ui-v85.js': Object.freeze({
     previousSha256: 'ca538c46b5134d1b9f2ff7d8f6d1e0392a5c729f73456051de3ad682aff01835',
-    currentSha256: '6f24eb0971853596c0c7c72fb8c739dd4f68e5e40ae063fe5da9b7f6b8142377'
+    currentSha256: '881d591a0e579467234d78906a77657ddeeaa120e9cabe4eb3a6f3d18d174bd5'
   }),
   'src/ecosystem-missions-v131.js': Object.freeze({
     previousSha256: '2ba0d226c219ad785cb3e28ea515e7b04de0fe100781196736c61ec19d7db43d',
@@ -4596,6 +4604,10 @@ export const SAURIA_LANDSCAPE_SUCCESSORS_20261224 = Object.freeze({
   'src/game-production-runtime.js': Object.freeze({
     previousSha256: '89e5657f6b7bec097fd56a874344d4ef6a467cc40fc9658986cf3b74d7274ee8',
     currentSha256: '9f46e38d008bbf57f27f1bf227c6446b2df95ae99044d55f109689fc6bb33938'
+  }),
+  'src/hub-port-meridien-v90.js': Object.freeze({
+    previousSha256: 'c6b38c0fd78f8576cfc72769b6b3b0a8bda12764dfdffb2b35f20bbf23ff1fc9',
+    currentSha256: '4af81e30802e78646c328ddd52f673cdda90c8b451d4e1e1502f08895349a1c5'
   }),
   'src/i18n-auto-v185.js': Object.freeze({
     previousSha256: '78de41b2bdeda2ef697b9f06cbb5ce2c32913afec72bcdbb2f08fa7ffd000d9f',
@@ -4609,6 +4621,10 @@ export const SAURIA_LANDSCAPE_SUCCESSORS_20261224 = Object.freeze({
     previousSha256: '077421c92d65d53ed5e554b36d18a25e7832696550bb843f26dda012f76cbf6e',
     currentSha256: '474390e81456d3d7ed35d2c0bcc0f29d67bcc893044969d6ca3c4a56b2335293'
   }),
+  'src/story-act5-v188.js': Object.freeze({
+    previousSha256: '02d49f6588fd3c8e5fb7d0b393a553eec8af65b050f00c40e1aa0dec13499a1d',
+    currentSha256: '78dc1e75f32a49a1316421d0bf15c97f117f2a7f534a117afddfcc8730e8a1f6'
+  }),
   'src/story-cinematics-v188.js': Object.freeze({
     previousSha256: 'da4694f0041b778f0b5e744d512027c943b8b98a65cb42184bf7c3eb3f85f411',
     currentSha256: '5c16972f32b355d7ee90bce34ed2163d5fd6423667e38b9abdc18fe8488e3532'
@@ -4619,7 +4635,7 @@ export const SAURIA_LANDSCAPE_SUCCESSORS_20261224 = Object.freeze({
   }),
   'sw.js': Object.freeze({
     previousSha256: '2bc0beddaada6711d8d99110a5322bf3486a7689e251340739a7ee411bd215ec',
-    currentSha256: 'bbced60c2bbb9d34e3c1cb32def96bed6c70f3f69cd0f0a4ffbd119ad6fc7fd8'
+    currentSha256: '42d695ee3a5a0f7f4f93f78bc8375bad7216de02dcc959880ce33916f81b47c6'
   })
 });
 export function reviewedSauriaLandscape20261224(path, endpoint) {

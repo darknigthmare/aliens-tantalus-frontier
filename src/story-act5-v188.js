@@ -525,6 +525,20 @@ export function act5ConvoyArrivedV188(save) {
 export const act5Origin18LineV188 = save => ACT5_ORIGIN18_CONVOY_LINES_V188[act5ConvoyArrivedV188(save).trailers] || ACT5_ORIGIN18_CONVOY_LINES_V188[0];
 // [PROPOSÉ] one last line per crew member and ending (§5.8 « chaque personnage a une réplique finale selon la fin »).
 const line3 = (relay, freight, living) => Object.freeze({ 'relay-speaks': relay, 'freight-first': freight, 'living-without-proof': living });
+/** Free play (owner decision 2026-12-22): Vega relieved and Inez resigned both stay aboard under a new status.
+ * They keep their sheet, quests and duties; only the title changes. Wording [PROPOSÉ]. */
+const CREW_STATUS_V188 = Object.freeze({
+  'living-without-proof': Object.freeze({ 'crew-01-mara-vega': Object.freeze({
+    status: t('Relevée de son commandement · conseillère d’Echo-9', 'Relieved of command · adviser to Echo-9'),
+    line: t('« Ils ont envoyé l’ordre de relève. Ils n’ont pas envoyé de navette. Je reste. Vous commandez, je vous dis quand vous vous trompez. »', '"They sent the order relieving me. They didn’t send a shuttle. I’m staying. You command, I tell you when you’re wrong."') }) }),
+  'freight-first': Object.freeze({ 'crew-09-inez-harlow': Object.freeze({
+    status: t('Démissionnaire de la compagnie · scientifique hors contrat', 'Resigned from the company · scientist off contract'),
+    line: t('« Je n’ai plus de badge, plus de budget, plus de hiérarchie. J’ai mes notes et votre laboratoire. C’est un meilleur contrat. »', '"No badge, no budget, no chain of command. I have my notes and your laboratory. It’s a better contract."') }) })
+});
+export function act5CrewStatusV188(save, crewId, language = 'fr') {
+  const state = act5StateV188(save), entry = state.phase === 'complete' ? CREW_STATUS_V188[state.decision?.ending]?.[crewId] : null;
+  return entry ? Object.freeze({ status: entry.status[L(language)], line: entry.line[L(language)] }) : null;
+}
 export const ACT5_CREW_EPILOGUE_V188 = Object.freeze({
   'crew-01-mara-vega': line3(t('« Le rapport est parti. Pour une fois, je signe sans relire. »', '"The report has gone out. For once, I sign without rereading."'),
     t('« J’ai obéi. Je m’en souviendrai plus longtemps qu’eux. »', '"I obeyed. I’ll remember it longer than they will."'),
@@ -589,8 +603,8 @@ const EPILOGUE_TEXT = Object.freeze({
   taken: t('La cellule du laboratoire est vide : la compagnie a emporté la créature pendant la nuit des murs.', 'The laboratory cell is empty: the company took the creature during the night of the walls.'),
   rollCall: t('Arrivés à Port-Méridien :', 'Arrived at Port-Méridien:'),
   solid: t('Membres de l’équipage en confiance solide :', 'Crew members with solid trust:'),
-  vegaRelieved: t('Mara Vega est relevée de son commandement.', 'Mara Vega is relieved of her command.'),
-  inezResigned: t('Inez Harlow quitte le Tantalus.', 'Inez Harlow leaves the Tantalus.'),
+  vegaRelieved: t('Mara Vega est relevée de son commandement. Elle reste à bord, sans commandement, comme conseillère d’Echo-9.', 'Mara Vega is relieved of her command. She stays aboard, without a command, as Echo-9’s adviser.'),
+  inezResigned: t('Inez Harlow démissionne de la compagnie. Elle reste à bord, hors contrat.', 'Inez Harlow resigns from the company. She stays aboard, off contract.'),
   cryo: t('Le Tantalus se prépare à repartir : la baie cryo rouvre ses caissons.', 'The Tantalus prepares to leave: the cryo bay reopens its pods.'),
   // Owner decision 2026-11-22: the epilogue names the lost freight.
   freightRavine: t('Fret perdu : la remorque est au fond du ravin du pont avec {0} conteneur(s) QZ17 ; rien n’en a été ramené.',

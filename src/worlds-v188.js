@@ -2,4 +2,12 @@
 // replay identity covers it) followed by the places of the annex campaigns.
 import { WORLDS as CORE_WORLDS } from './content-core-v50.js';
 import { ANNEX_WORLDS_V188 } from './annex-worlds-v188.js';
-export const WORLDS = Object.freeze([...CORE_WORLDS, ...ANNEX_WORLDS_V188]);
+
+// Spec 020 (owner decision 2026-12-22, bible §14.5 and §24): Echo Basin is a land of red canyons and caves; the
+// generated catalogue carried `cryogenic` / `reactor`. Identifier, danger, atmosphere and seeds are unchanged.
+const CANYONS = Object.freeze(['badlands', 'caverns']);
+export const WORLD_BIOME_CORRECTIONS_V188 = Object.freeze({ 'world-27-echo-basin': CANYONS, 'world-59-echo-basin-basin': CANYONS });
+export const WORLDS = Object.freeze([
+  ...CORE_WORLDS.map(world => WORLD_BIOME_CORRECTIONS_V188[world.id] ? Object.freeze({ ...world, biomes: WORLD_BIOME_CORRECTIONS_V188[world.id] }) : world),
+  ...ANNEX_WORLDS_V188
+]);

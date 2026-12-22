@@ -57,7 +57,7 @@ import { autoTranslateV185 } from './i18n-auto-v185.js';
 import { filterAct5CampaignsV188, act5LockReasonV188, act5LockTextV188, applyAct5LaunchAdvantagesV188, applyAct5OperationResultV188, applyAct5SiegeResultV188, act5TableActionV188,
   startAct5CouncilV188, act5CouncilV188, decideAct5V188, advanceAct5ToEndingV188, act5EndingSummaryV188, finishAct5EndingV188, finishAct5EpilogueV188,
   finishAct5CreditsV188, act5StateV188, act5BridgeDueV188, act5BridgeSecondsV188, chooseAct5BridgeV188, ACT5_BRIDGE_TEXT_V188, ACT5_STANDOFF_TEXT_V188,
-  act5CrewEpilogueLineV188, markAct5EpilogueTalkV188, act5LockerLabelV188, act5CinematicContextV188, deriveStoryWithAct5V188, act5SnapshotV188,
+  act5CrewEpilogueLineV188, act5CrewStatusV188, markAct5EpilogueTalkV188, act5LockerLabelV188, act5CinematicContextV188, deriveStoryWithAct5V188, act5SnapshotV188,
   act5LateColonistsSavedV188, act5ConvoySetupV188, recordAct5TrailerDropV188, markAct5BridgeCrossedV188, recordAct5QueenKilledV188,
   ACT5_AUDIENCE_ID_V188, startAct5AudienceV188, act5AudienceDueV188 } from './story-act5-v188.js';
 import { confrontationViewV188, playConfrontationMoveV188 } from './confrontation-v188.js';
@@ -138,6 +138,8 @@ import {
 } from './hub-annex-services-v71.js';
 import { advanceGalaxy, resolveHubCrisisEvent } from './world-crisis.js';
 import { withHubDepthRoomsV188 } from './hub-depth-runtime-v188.js';
+import { withPortVisitV188 } from './hub-port-visit-v188.js';
+import { portVisitStatusV188, portVisitTextV188, portResidentCardV188, portBoardV188 } from './port-life-v188.js';
 import { TitleVfxV188 } from './title-vfx-v188.js';
 import { playIntroV188 } from './intro-sequence-v188.js';
 import { createHubCrisis as createForcedHubCrisisV188 } from './world-crisis-core.js';
@@ -406,7 +408,7 @@ const NativeHubGame = [
   withHubDestinationSignsV138, withHubNpcInterdeckRoutesV165, withHubNpcInterdeckPassageV165, withHubNpcStationRelaysV166, withHubLiftTransitV163,
   withHubVoyageV188
 ].reduce((Game, decorate) => decorate(Game), HubGameV88);
-const HubGame = withHubArmoryStorefrontV169(withHubDepthRoomsV188(withHubMotionTrackerV160(withHubInterludeHuntV188(withForgeDecorationV141(withForgeShipRuntimeV141(withHubPrologueRoomsV188(withHubEcho8LockerV188(NativeHubGame))))))));
+const HubGame = withPortVisitV188(withHubArmoryStorefrontV169(withHubDepthRoomsV188(withHubMotionTrackerV160(withHubInterludeHuntV188(withForgeDecorationV141(withForgeShipRuntimeV141(withHubPrologueRoomsV188(withHubEcho8LockerV188(NativeHubGame)))))))));
 // V188 spec 007: the Asphodèle second hub owns the location while the marine is aboard the station (outermost, like a ground location).
 const StationHubGameV188 = withHubAsphodeleV188(HubGame);
 const hubEngine = new StationHubGameV188(byId('hub-canvas'), {
@@ -1031,9 +1033,9 @@ function showView(name) {
       // V188 spec 015: a confirmed jump or a mid-route wake is recalled when the player enters the ship.
       if (!standaloneContext && ownsTimelineV84(hubOwnerV84)) { voyageUiV188.reconcile(); voyageUiV188.syncHub(); const voyageObjectiveV188 = voyageUiV188.hubObjective(); if (voyageObjectiveV188 && activeView !== 'hub') toast(voyageObjectiveV188); }
       hubEngine.start(saveSystem.data.hub, { routineContextV62: getHubRoutineContextV62(), onboardingV84: saveSystem.data.onboardingV84, openingV88: saveSystem.data.openingV88, openingExerciseV89: saveSystem.data.openingExerciseV89, portMeridienV90: saveSystem.data.portMeridienV90,
-        trainingOperatorIdV132: getHubTrainingOperatorIdV132(saveSystem.data), asphodeleSaveViewV188: standaloneContext ? null : asphodeleSaveViewV188(saveSystem.data) });
+        trainingOperatorIdV132: getHubTrainingOperatorIdV132(saveSystem.data), asphodeleSaveViewV188: standaloneContext ? null : asphodeleSaveViewV188(saveSystem.data), portVisitV188: standaloneContext ? null : portVisitOptionsV188() });
     }
-    if (hubEngine.isPortMeridienV90()) { byId('breadcrumb').textContent = 'PALISADE // PORT-MÉRIDIEN'; byId('view-title').textContent = 'Le quai des vivants'; }
+    if (hubEngine.isPortMeridienV90()) { byId('breadcrumb').textContent = 'PALISADE // PORT-MÉRIDIEN'; byId('view-title').textContent = hubEngine.isPortVisitV188?.() ? portVisitTextV188('room', asphodeleLangV188()) : 'Le quai des vivants'; }
     if (hubEngine.isAsphodeleV188?.()) { const langV188 = document.documentElement.lang === 'en' ? 'en' : 'fr'; byId('breadcrumb').textContent = asphodeleTextV188('breadcrumb', langV188); byId('view-title').textContent = langV188 === 'en' ? 'Asphodèle station' : 'Station Asphodèle'; }
   }
   if (name === 'bioforge') prepareBioforgeViewV80();
@@ -1185,6 +1187,7 @@ function ownsTimelineV84(owner) { return owner && owner.profile === saveSystem.p
 function captureHubPoseV84() {
   if (!ownsTimelineV84(hubOwnerV84) || activeView !== 'hub' || !hubEngine.player || standaloneContext) return {};
   if (hubEngine.isPortMeridienV90?.()) return {}; // Ground coordinates must never overwrite the ship return pose.
+  if (hubEngine.isPortVisitV188?.()) return {}; // spec 020: a visit to the port neither.
   if (hubEngine.isAsphodeleV188?.()) return {}; // V188 spec 007: nor do the station's coordinates.
   const annex = hubEngine.currentAnnexV71();
   if (annex) return projectRefugeHubSaveV87({
@@ -2198,6 +2201,47 @@ function appendAsphodeleShuttleChoiceV188() {
   if (status !== 'ready') { button.disabled = true; button.title = asphodeleTextV188(SHUTTLE_STATUS_TEXT_V188[status], lang); }
   byId('hub-dialogue-choices').append(button);
 }
+// —— V188 spec 020: a visit to Port-Méridien by the ship's clock (bible §43.3). Runtime only: a reload wakes aboard. ——
+let portVisitOwnerV188 = null;
+function portVisitOptionsV188() {
+  if (!portVisitOwnerV188) return null;
+  if (!ownsTimelineV84(portVisitOwnerV188) || portVisitStatusV188(saveSystem.data) !== 'ready') { portVisitOwnerV188 = null; return null; }
+  return { hour: saveSystem.data.clock.hour };
+}
+function appendPortVisitChoiceV188() {
+  const status = portVisitStatusV188(saveSystem.data); if (status === 'hub-closed') return;
+  const lang = asphodeleLangV188();
+  const button = Object.assign(document.createElement('button'), { type: 'button', className: 'hub-dialogue-choice asphodele-shuttle-v188', textContent: portVisitTextV188('shuttle', lang) });
+  button.dataset.portVisitV188 = status;
+  if (status !== 'ready') { button.disabled = true; button.title = portVisitTextV188(status, lang); }
+  byId('hub-dialogue-choices').append(button);
+}
+function travelToPortV188() {
+  const lang = asphodeleLangV188();
+  if (!ownsTimelineV84(hubOwnerV84) || activeView !== 'hub' || standaloneContext || creatorOwnerV84 || saveSystem.recoveryNeeded
+    || hubEngine.isPortMeridienV90?.() || hubEngine.isAsphodeleV188?.() || hubEngine.currentRoom?.()?.id !== 'dropship-hangar') return false;
+  const status = portVisitStatusV188(saveSystem.data);
+  if (status !== 'ready') { toast(portVisitTextV188(status, lang)); return false; }
+  if (!commitCandidateV188(candidate => { Object.assign(candidate.hub, captureHubPoseV84()); return true; })) return false; // the hangar pose the dropship returns to
+  closeHubDialogue({ resume: false, restoreFocus: false });
+  portVisitOwnerV188 = currentOwnerV84();
+  hubEngine.stop(false); showView('hub');
+  toast(portVisitTextV188('arrived', lang)); return true;
+}
+function handlePortVisitV188(interaction) {
+  if (!ownsTimelineV84(hubOwnerV84) || activeView !== 'hub' || standaloneContext || !hubEngine.isPortVisitV188?.()) return false;
+  const lang = asphodeleLangV188(), [, action, id] = interaction.action.split(':');
+  if (action === 'return') {
+    portVisitOwnerV188 = null; hubEngine.stop(false); showView('hub');
+    toast(portVisitTextV188('returned', lang)); return true;
+  }
+  const card = action === 'talk' ? portResidentCardV188(saveSystem.data, id, hubEngine.portVisitV188.hour, lang) : action === 'board' ? portBoardV188(saveSystem.data, lang) : null;
+  if (!card) return false;
+  hubEngine.pause();
+  openContentSceneDialogV188({ language: lang, title: card.title, text: card.text, options: [{ id: 'close', label: portVisitTextV188('close', lang) }],
+    onChoose: () => null, onClose: () => { if (activeView === 'hub' && !activeHubStation) hubEngine.resume(); } });
+  return true;
+}
 function travelToAsphodeleV188() {
   const lang = asphodeleLangV188();
   if (!ownsTimelineV84(hubOwnerV84) || activeView !== 'hub' || standaloneContext || creatorOwnerV84 || saveSystem.recoveryNeeded
@@ -2638,6 +2682,15 @@ function openCrewTimeV188(crewId) {
   const name = resolveCrewDefinitionV85(saveSystem.data.crew.find(member => member.id === crewId) || { id: crewId }, CREW)?.name || crewId;
   openContentSceneDialogV188({ language: lang, title: `${name} · ${en ? 'The time we slept' : 'Le temps qui passe'}`, text: `${text}\n${crewTimeRecordV188(saveSystem.data, crewId, lang) || ''}`,
     options: [{ id: 'close', label: en ? 'CLOSE' : 'FERMER' }], onChoose: () => null, onClose: () => { if (activeView === 'hub' && !activeHubStation) hubEngine.resume(); } });
+  return true;
+}
+function openCrewStatusV188(crewId) {
+  const lang = document.documentElement.lang === 'en' ? 'en' : 'fr', entry = act5CrewStatusV188(saveSystem.data, crewId, lang);
+  if (!entry) return false;
+  closeHubDialogue({ resume: false, restoreFocus: false }); hubEngine.pause();
+  const name = resolveCrewDefinitionV85(saveSystem.data.crew.find(member => member.id === crewId) || { id: crewId }, CREW)?.name || crewId;
+  openContentSceneDialogV188({ language: lang, title: `${name} · ${entry.status}`, text: entry.line,
+    options: [{ id: 'close', label: lang === 'en' ? 'CLOSE' : 'FERMER' }], onChoose: () => null, onClose: () => { if (activeView === 'hub' && !activeHubStation) hubEngine.resume(); } });
   return true;
 }
 // Opened from the hub conversation; the hub stays paused until the quest dialog closes.
@@ -5510,8 +5563,9 @@ function handleHubAction(interaction) {
   // V188 spec 015: navigation table, hypersleep pod, mid-route wake contact.
   if (interaction.action.startsWith('voyage:')) return voyageUiV188.handleHubAction(interaction);
   if (interaction.action.startsWith('asphodele:')) return handleAsphodeleActionV188(interaction);
+  if (interaction.action.startsWith('port-visit:')) return handlePortVisitV188(interaction);
   if (interaction.action === 'navigate:operations' && (interaction.roomId || interaction.id) === 'dropship-hangar' && !standaloneContext
-    && (!saveSystem.data.onboardingV84 || saveSystem.data.onboardingV84.phase === 'complete') && openHubDialogue(interaction)) { appendAsphodeleShuttleChoiceV188(); return; }
+    && (!saveSystem.data.onboardingV84 || saveSystem.data.onboardingV84.phase === 'complete') && openHubDialogue(interaction)) { appendPortVisitChoiceV188(); appendAsphodeleShuttleChoiceV188(); return; }
   if (interaction.action.startsWith('port:')) return handlePortMeridienV90(interaction);
   if (standaloneContext === 'forge-playtest') {
     const advanced = interaction.action === 'editor:project-complete' && forgeCampaignUIV161?.completeNative(hubEngine);
@@ -6164,6 +6218,12 @@ function bind() {
         textContent: document.documentElement.lang === 'en' ? 'THE TIME WE SLEPT' : 'LE TEMPS QUI PASSE' });
       button.dataset.crewTimeV188 = event.detail.crewId; event.currentTarget.append(button);
     }
+    // Spec 020: Vega relieved or Inez resigned, still aboard once the campaign is over.
+    if (act5CrewStatusV188(saveSystem.data, event.detail?.crewId)) {
+      const button = Object.assign(document.createElement('button'), { type: 'button', className: 'hub-dialogue-choice crew-quest-choice-v188',
+        textContent: document.documentElement.lang === 'en' ? 'YOUR PLACE ABOARD' : 'VOTRE PLACE À BORD' });
+      button.dataset.crewStatusV188 = event.detail.crewId; event.currentTarget.append(button);
+    }
     // V188 spec 006: each crew member's last line in the epilogue.
     if (crewEpilogueLineV188(event.detail?.crewId, document.documentElement.lang === 'en' ? 'en' : 'fr')) {
       const button = Object.assign(document.createElement('button'), { type: 'button', className: 'hub-dialogue-choice crew-quest-choice-v188',
@@ -6173,10 +6233,13 @@ function bind() {
   });
   byId('hub-dialogue-choices').onclick = (event) => {
     if (event.target.closest('[data-asphodele-shuttle-v188]')) { travelToAsphodeleV188(); return; }
+    if (event.target.closest('[data-port-visit-v188]')) { travelToPortV188(); return; }
     const questIdV188 = event.target.closest('[data-crew-quest-v188]')?.dataset.crewQuestV188;
     if (questIdV188) { openCrewQuestV188(questIdV188); return; }
     const timeCrewV188 = event.target.closest('[data-crew-time-v188]')?.dataset.crewTimeV188;
     if (timeCrewV188) { openCrewTimeV188(timeCrewV188); return; }
+    const statusCrewV188 = event.target.closest('[data-crew-status-v188]')?.dataset.crewStatusV188;
+    if (statusCrewV188) { openCrewStatusV188(statusCrewV188); return; }
     const epilogueCrewV188 = event.target.closest('[data-act5-epilogue-v188]')?.dataset.act5EpilogueV188;
     if (epilogueCrewV188) { openAct5EpilogueLineV188(epilogueCrewV188); return; }
     const choiceId = event.target.closest('[data-npc-dialogue-choice]')?.dataset.npcDialogueChoice;
