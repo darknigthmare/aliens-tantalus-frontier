@@ -1713,3 +1713,12 @@ QA Chromium (serveur de développement, 1280 × 720, profil neuf, langue inject�
 **Questions ouvertes**
 - ~~**RM-5-b-3-a [DLC].** Six expéditions restent en français dans le jeu enregistré en anglais. Poursuivre dans le même ordre au prochain lot ?~~ **Fait le 2026-12-06** : les six sont traduites, une par commit, dans l'ordre demandé (voir RM-5-b-3).
 - **Q-IF-4-e [QA].** Le script de QA navigateur publié `scripts/qa-owner-decisions-20261128-v188.mjs` attend encore le passage maintenu du fossé. Lui donner un successeur additif, ou le laisser historique ?
+
+## Rendu « next-gen » des missions (demande du 2026-12-21)
+
+Fait : ciel, nuages, météo, lumière à rebonds, images en flux et niveau de détail ; détail, limites et mesures dans [RENDU_NEXT_GEN_V188.md](RENDU_NEXT_GEN_V188.md).
+
+**Questions ouvertes**
+- **RN-1 [RENDU].** Rester en Canvas 2D (règle actuelle), ou autoriser WebGL pour confier ces effets à la carte graphique ?
+- **RN-2 [RENDU].** Garder « Haute » par défaut, ou proposer « Ultra » sur les écrans haute densité ?
+- **RN-3 [JEU].** La météo reste visuelle. Doit-elle agir sur le jeu (pluie qui couvre le bruit, brume qui réduit la vue) ?

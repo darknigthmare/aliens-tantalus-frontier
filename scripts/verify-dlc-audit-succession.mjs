@@ -1334,6 +1334,9 @@ import { REVIEW_DECISIONS_D_BASELINE_20261206, REVIEW_DECISIONS_D_SUCCESSORS_202
 // BEGIN POST-PASSE-12 IMPORT REVIEW_DECISIONS_E_SUCCESSORS_20261206
 import { REVIEW_DECISIONS_E_BASELINE_20261206, REVIEW_DECISIONS_E_SUCCESSORS_20261206, reviewedReviewDecisionsE20261206 } from './audit-dlc-avp-2004-20261125.mjs';
 // END POST-PASSE-12 IMPORT REVIEW_DECISIONS_E_SUCCESSORS_20261206
+// BEGIN POST-PASSE-12 IMPORT NEXT_GEN_RENDER_SUCCESSORS_20261222
+import { NEXT_GEN_RENDER_BASELINE_20261222, NEXT_GEN_RENDER_SUCCESSORS_20261222, reviewedNextGenRender20261222 } from './audit-dlc-avp-2004-20261125.mjs';
+// END POST-PASSE-12 IMPORT NEXT_GEN_RENDER_SUCCESSORS_20261222
 function readCurrent(path) {
   const head = readLive(path);
   const bytes = Object.hasOwn(biblesPublishedRecovery, path) ? publishedBeforeBibles(path, head)
@@ -2670,12 +2673,13 @@ test('main shared skill guidance preserves the exact passe12 predecessor and adm
   assert.equal(receipt.previousSha256,passe12Successors[guidePath].currentSha256);
   assert.equal(sha(readCurrent(guidePath)),receipt.previousSha256);
   assert.equal(sha(readLive(guidePath)),receipt.currentSha256);
-  assert.equal(advanceSharedGuide(guidePath,receipt.previousSha256),receipt.currentSha256);
-  assert.equal(advanceOnlyLatest(guidePath,passe12Successors[guidePath].previousSha256),receipt.currentSha256);
+  assert.equal(sha(readBeforePostPasse12Links20261205(guidePath,receipt.currentSha256)),receipt.currentSha256);
+  assert.equal(advanceSharedGuide(guidePath,receipt.previousSha256),viaTail(guidePath,receipt.currentSha256));
+  assert.equal(advanceOnlyLatest(guidePath,passe12Successors[guidePath].previousSha256),viaTail(guidePath,receipt.currentSha256));
   for(const digest of [receipt.currentSha256,'0'.repeat(64),undefined])
     assert.throws(()=>advanceSharedGuide(guidePath,digest),/Broken passe12-to-shared-skill-guidance source chain/);
   for(const digest of [passe12Successors[guidePath].previousSha256,receipt.previousSha256,receipt.currentSha256])
-    assert.deepEqual(runtimeViewLatest({[guidePath]:digest}),{[guidePath]:receipt.currentSha256});
+    assert.deepEqual(runtimeViewLatest({[guidePath]:digest}),{[guidePath]:viaTail(guidePath,receipt.currentSha256)});
   assert.equal(verifyLatest().successors,verifiedPaths.length);
   assert.throws(()=>verifyLatest(path=>path===guidePath?readCurrent(path):readHead(path)),/Unreviewed Tantalus passe 12 source bytes/);
   assert.throws(()=>verifyLatest(path=>path===guidePath?Buffer.concat([readHead(path),Buffer.from(' ')]):readHead(path)),/Unreviewed Tantalus passe 12 source bytes/);
@@ -2690,10 +2694,10 @@ test('main 9ea42ab0 joins the Tantalus line: relief filter and shared guide foll
   }
   assert.equal(advanceAfterPasse12('index.html', 'unlisted'), 'unlisted');
   assert.equal(advanceOnlyLatest(guidePath, passe12Successors[guidePath].previousSha256),
-    sharedGuideSuccessors[guidePath].currentSha256);
+    viaTail(guidePath, sharedGuideSuccessors[guidePath].currentSha256));
   assert.deepEqual(runtimeViewLatest({[reliefGuardPath]: reliefSuccessors[reliefGuardPath].previousSha256,
     [guidePath]: sharedGuideSuccessors[guidePath].previousSha256}),
-  {[reliefGuardPath]: viaTail(reliefGuardPath, reliefSuccessors[reliefGuardPath].currentSha256), [guidePath]: sharedGuideSuccessors[guidePath].currentSha256});
+  {[reliefGuardPath]: viaTail(reliefGuardPath, reliefSuccessors[reliefGuardPath].currentSha256), [guidePath]: viaTail(guidePath, sharedGuideSuccessors[guidePath].currentSha256)});
   assert.equal(verifyLatest().successors, verifiedPaths.length);
 });
 
@@ -3569,3 +3573,33 @@ test('post-passe-12 tail link REVIEW_DECISIONS_E_SUCCESSORS_20261206 admits exac
   assert.equal(verifyLatest().successors, verifiedPaths.length);
 });
 // END POST-PASSE-12 TEST REVIEW_DECISIONS_E_SUCCESSORS_20261206
+
+// BEGIN POST-PASSE-12 TEST NEXT_GEN_RENDER_SUCCESSORS_20261222
+test('post-passe-12 tail link NEXT_GEN_RENDER_SUCCESSORS_20261222 admits exactly its reviewed bytes', () => {
+  assert.equal(NEXT_GEN_RENDER_BASELINE_20261222, '1296a3be00cc61a0c6b84f9f0be7567c0269e3c4');
+  assert.deepEqual(Object.keys(NEXT_GEN_RENDER_SUCCESSORS_20261222), ["AGENTS.md", "CLAUDE.md", "docs/development/AUDIT_CONTENU_V188.md", "docs/development/QUESTIONS_PROPRIETAIRE_V188.md", "index.html", "package.json", "scripts/verify-audit-v143.mjs", "scripts/verify-public-release-v86.mjs", "src/apc-convoy-runtime-v121.js", "src/game-production-runtime.js", "src/game-v51-runtime.js", "src/game-v52-level-runtime.js", "src/game-v52-runtime.js", "src/i18n-v185.js", "src/save.js", "src/vfx-v188.js", "sw.js"]);
+  for (const [path, receipt] of Object.entries(NEXT_GEN_RENDER_SUCCESSORS_20261222)) {
+    assert.ok(Object.isFrozen(receipt), path);
+    for (const predecessor of [receipt.previousSha256, ...(receipt.alternateSha256s || [])])
+      assert.equal(reviewedNextGenRender20261222(path, predecessor), receipt.currentSha256, path);
+    for (const digest of [receipt.currentSha256, '0'.repeat(64), undefined])
+      assert.throws(() => reviewedNextGenRender20261222(path, digest), /Broken next\-gen\-render source chain/, path);
+    const live = sha(readHead(path)), before = beforeAfterPasse12(path, live);
+    assert.equal(sha(readBeforePostPasse12Links20261205(path, receipt.previousSha256)), receipt.previousSha256, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      assert.equal(sha(readCurrent(path)), before, path);
+      assert.equal(advanceAfterPasse12(path, before), live, path);
+    }
+    assert.equal(advancePostPasse12After20261205(path, receipt.previousSha256), live, path);
+    for (const predecessor of receipt.alternateSha256s || [])
+      assert.equal(sha(readBeforePostPasse12Links20261205(path, predecessor)), predecessor, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      for (const digest of [receipt.previousSha256, receipt.currentSha256])
+        assert.deepEqual(runtimeViewLatest({[path]: digest}), {[path]: live}, path);
+      assert.throws(() => verifyLatest(candidate => candidate === path ? Buffer.concat([readHead(candidate), Buffer.from(' ')]) : readHead(candidate)),
+        /Unreviewed/, path);
+    }
+  }
+  assert.equal(verifyLatest().successors, verifiedPaths.length);
+});
+// END POST-PASSE-12 TEST NEXT_GEN_RENDER_SUCCESSORS_20261222

@@ -836,3 +836,59 @@ recovery.push([REVIEW_DECISIONS_E_SUCCESSORS_20261206, {
   }
 }]);
 // END POST-PASSE-12 RECOVERY REVIEW_DECISIONS_E_SUCCESSORS_20261206
+// BEGIN POST-PASSE-12 RECOVERY NEXT_GEN_RENDER_SUCCESSORS_20261222
+import { NEXT_GEN_RENDER_SUCCESSORS_20261222 } from './audit-dlc-avp-2004-20261125.mjs';
+recovery.push([NEXT_GEN_RENDER_SUCCESSORS_20261222, {
+  "AGENTS.md": {
+    "ecbab22bdd818227e367016e6ca9747907583247bff0d462835934c7c230cbf2": [[0, 9285]]
+  },
+  "CLAUDE.md": {
+    "7b05a38d786af6850a14a1c768a2b2665726f0ab7503a40830e6c5c792202987": [[0, 695]]
+  },
+  "docs/development/AUDIT_CONTENU_V188.md": {
+    "ec0b6755ab8c0addee2c7f598fba8f03c4d5a0d30ae7260b7984a20a7638a694": [[0, 189554]]
+  },
+  "docs/development/QUESTIONS_PROPRIETAIRE_V188.md": {
+    "963e1aaf772cf271519c920191b84a3b50b7522375fa8b6c1c59f7644526eb0b": [[0, 209612]]
+  },
+  "index.html": {
+    "45ab74083cc4f5b68aafd2239300032849165c4b45888e7f654bb7b5d9660b7c": [[0, 33372], "            <article class=\"panel\"><header><h3 data-i18n=\"settings.experience\">Expérience</h3></header><label data-i18n=\"settings.language\">LANGUE<select id=\"language-select-v185\"><option value=\"fr\">Français</option><option value=\"en\">English</option></select></label><label data-i18n=\"settings.difficulty\">DIFFICULTÉ<select id=\"setting-difficulty\"><option value=\"story\" data-i18n=\"settings.difficulty.story\">Histoire</option><option value=\"standard\" data-i18n=\"settings.difficulty.standard\">Standard</option><option value=\"nightmare\" data-i18n=\"settings.difficulty.nightmare\">Cauchemar</option><option value=\"custom\">À la carte</option></select></label><fieldset id=\"setting-custom-v188\" class=\"custom-difficulty-v188\" hidden><legend>DIFFICULTÉ À LA CARTE · récompense calculée</legend><label>SANTÉ DES ENNEMIS<input id=\"setting-custom-enemyHealth-v188\" type=\"range\" min=\"0.5\" max=\"1.5\" step=\"0.05\"></label><label>DÉGÂTS DES ENNEMIS<input id=\"setting-custom-enemyDamage-v188\" type=\"range\" min=\"0.5\" max=\"1.5\" step=\"0.05\"></label><label>VITESSE DES ENNEMIS<input id=\"setting-custom-enemySpeed-v188\" type=\"range\" min=\"0.8\" max=\"1.25\" step=\"0.05\"></label><label>APPARITIONS<input id=\"setting-custom-spawnMultiplier-v188\" type=\"range\" min=\"0.5\" max=\"1.5\" step=\"0.05\"></label><label>MUNITIONS TROUVÉES<input id=\"setting-custom-ammoFound-v188\" type=\"range\" min=\"0.5\" max=\"1.5\" step=\"0.05\"></label><label>FRÉQUENCE DES ALERTES<input id=\"setting-custom-alertFrequency-v188\" type=\"range\" min=\"0.5\" max=\"1.5\" step=\"0.05\"></label><label><input id=\"setting-custom-noFalseAlarms-v188\" type=\"checkbox\"> Sans fausses alertes du détecteur</label><p class=\"hint\">Chaque réglage va de 50 % à 150 % du niveau Standard. Les alertes regroupent les faux échos, les vagues et le rythme des phases écrites.</p></fieldset><label><input id=\"setting-permadeath-v188\" type=\"checkbox\"> Mort définitive de l’équipage (désactivable, irréversible)</label><label data-i18n=\"settings.quality\">QUALITÉ<select id=\"setting-quality\"><option value=\"low\" data-i18n=\"settings.quality.low\">Basse</option><option value=\"high\" data-i18n=\"settings.quality.high\">Haute</option></select></label><label data-i18n=\"settings.contrast\">CONTRASTE<select id=\"setting-contrast\"><option value=\"standard\" data-i18n=\"settings.contrast.standard\">Standard</option><option value=\"high\" data-i18n=\"settings.contrast.high\">Renforcé</option></select></label><label data-i18n=\"settings.aim\">AIDE À LA VISÉE<select id=\"setting-aim-assist\"><option value=\"off\" data-i18n=\"settings.aim.off\">Désactivée</option><option value=\"standard\" data-i18n=\"settings.aim.standard\">Standard</option><option value=\"high\" data-i18n=\"settings.aim.high\">Forte</option></select></label><label data-i18n=\"settings.shake\">SECOUSSES CAMÉRA<input id=\"setting-screen-shake\" type=\"range\" min=\"0\" max=\"1\" step=\"0.05\"></label><label data-i18n=\"settings.coop\"><input id=\"setting-coop\" type=\"checkbox\"> Coop locale</label><label data-i18n=\"settings.motion\"><input id=\"setting-motion\" type=\"checkbox\"> Réduire les mouvements</label><label data-i18n=\"settings.subtitles\"><input id=\"setting-subtitles\" type=\"checkbox\"> Sous-titres</label><label><input id=\"setting-insertion-full-v188\" type=\"checkbox\"> Insertions : toujours la version complète</label><label><input id=\"setting-voyage-full-v188\" type=\"checkbox\"> Sauts : toujours la séquence complète</label><label><input id=\"setting-pump-manual-v188\" type=\"checkbox\"> Fusils à pompe : pompe manuelle (touche dédiée)</label><label><input id=\"setting-squad-rig-v188\" type=\"checkbox\"> Coéquipiers : mouvement articulé réaliste</label><label>MODE DALTONIEN<select id=\"setting-colorblind-v188\"><option value=\"off\">Désactivé</option><option value=\"protanopia\">Protanopie</option><option value=\"deuteranopia\">Deutéranopie</option><option value=\"tritanopia\">Tritanopie</option></select></label><label>TAILLE DU TEXTE<select id=\"setting-text-scale-v188\"><option value=\"1\">Standard</option><option value=\"1.15\">Grande</option><option value=\"1.3\">Très grande</option></select></label><label data-i18n=\"settings.effects\">EFFETS AUDIO<input id=\"setting-effects\" type=\"range\" min=\"0\" max=\"1\" step=\"0.05\"></label><label data-i18n=\"settings.music\">MUSIQUE<input id=\"setting-music\" type=\"range\" min=\"0\" max=\"1\" step=\"0.05\"></label></article>\n", [37766, 46101]]
+  },
+  "package.json": {
+    "8c29d930123ef45588620c55b846a2ec7453eea582a33b28a04a81ee2f50dad2": [[0, 9584], [9672, 44892]]
+  },
+  "scripts/verify-audit-v143.mjs": {
+    "4d2da745dd349a8885002700a3c788336d576fd35f7be0b8a312d54617171a80": [[0, 20062], "  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-revue-e');\n", [20239, 48612]]
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "80e47fa804c340326936fee09ee37dfca104d9044eac497664ed95d6c2708daa": [[0, 597], [723, 52349], [52597, 120772], [120947, 142425], [142482, 145598]]
+  },
+  "src/apc-convoy-runtime-v121.js": {
+    "166567754ff9a6b1a5c03d6bc3c36937324835ba371bc2b7718716604ca03200": [[0, 31268], "      ctx.fillStyle = '#0b1418'; ctx.fillRect(0, 0, 1280, 720);\n", [31361, 35042]]
+  },
+  "src/game-production-runtime.js": {
+    "3881eaa5127ebe4c077fce65f053a07504a3dd09a10d1db6e53a4d45f8943aec": [[0, 6017], [6084, 11184], [11459, 11754], "export class GameEngine extends withMissionDropshipHandoverV188(withMissionDepthRoomsV188(withQz17LevelDressingV188(withCasteBehaviorsV188(withInsertionSafeZoneV188(withRunOptionsRuntimeV188(withAsphodeleMissionDressingV188(withVfxV188(withFranchiseFidelityV188(withGameplayGapsV188(withCombatFeelV188(withCreatureScaleV188(withFootstepCuesV188(withColonyMissionLevelsV188(withMissionObjectivePanelV188(withStationMissionLevelsV188(withTensionDirectorV188(withQueensMissionLevelsV188(withArbiterCampaignRuntimeV190(withColonySiegeV188(withStoryQuaiNordV188(withAddedMissionsV188(withFieldEquipmentV188(withMagazineRecoveryWorldV168(withSecondaryFireV188(withArsenalFeedsV188(withMotionTrackerV160(withArchiveRelayPresentationV160(withAlien3ProductionV115(withForgeDecorationV141(withForgeMissionRuntimeV141(withMissionLayerMatteV188(V158ProductionEngine)))))))))))))))))))))))))))))))) {\n", [12665, 23634]]
+  },
+  "src/game-v51-runtime.js": {
+    "8adb6bf47a43266b87227bf9539130b8dff2b8aaf09a3af59ae19cf69f188c19": [[77, 17485], "    this.images = new Map(Object.entries(EAGER_ASSETS).map(([name, source]) => [name, createImage(source)]));\n", [17596, 145602]]
+  },
+  "src/game-v52-level-runtime.js": {
+    "4275cea457def20803b604fe14ebe8425a31b94317f4e8dd475e6010aa0551e0": [[0, 21163], [21326, 21994], [22165, 96454], "        for (const zone of asList(plan.biomeZones)) {\n", [96666, 123620]]
+  },
+  "src/game-v52-runtime.js": {
+    "10551938a23e2b0f235d5b1e031b5d0befac5713d31d74bba27af7d655075fb2": [[67, 20665], [20864, 130259]]
+  },
+  "src/i18n-v185.js": {
+    "2de564bbadb1f78ec80dfc42165baec812528aa9648e1d6469d73ae63230d8ce": [[0, 2400], [2439, 21262], [21301, 41742]]
+  },
+  "src/save.js": {
+    "e9f0bf16b625676015113e615be0a66da62fdd1c46fee2701f952886040f570b": [[0, 23151], "  quality: Object.freeze(['low', 'high']),\n", [23203, 167058]]
+  },
+  "src/vfx-v188.js": {
+    "38fc52189d7679728aacfe9a912fd6c13ef00ef62af0ee7d3085eb223ce8520d": [[0, 19214], "      if (this.missionLevelVisualState?.storm && !reduced && (clock.storm -= dt) <= 0) {\n", [19337, 24941]]
+  },
+  "sw.js": {
+    "890a580ca90f1749087dbf2cc84228b45b01d7a5b9d11bf363d0799117a7a551": [[0, 91], "const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-revue-e';\n", [253, 34229], [34442, 73124]]
+  }
+}]);
+// END POST-PASSE-12 RECOVERY NEXT_GEN_RENDER_SUCCESSORS_20261222

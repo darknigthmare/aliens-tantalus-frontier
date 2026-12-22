@@ -1067,3 +1067,7 @@ Décisions : `docs/development/QUESTIONS_PROPRIETAIRE_V188.md` (section « revue
 | Icône de Covenant (RM-5-b-4) | `/favicon.ico` renvoyé vers la page du jeu | **Fait** : `favicon.ico` à la racine, dérivé de l'icône 192 px, admis par empreinte (`scripts/public-site-icon-20261206.mjs`) ; page de Covenant inchangée | — |
 | Xeno Trials autonome | Servie en développement à `/xeno-trials` | **Vérifié** : publiée dans le même déploiement que le jeu, à `/xeno-trials.html` (et `/xeno-trials`) ; build, `vercel.json` et `.vercelignore` déjà conformes | — |
 Distribution : `dlc/expedition-english/<id>/` et `favicon.ico` admis par chemin exact et empreinte (appelés par `check`, `build` et `scripts/dev.mjs`) ; générateur, tables et suites restent en source. Vérifications : `scripts/verify-review-decisions-e-20261206-v188.mjs`.
+
+## Rendu des missions (2026-12-22)
+
+Ciel, nuages, météo, lumière dynamique, images en flux et régulateur ajoutés aux missions ; réglage « Ultra ». Présentation seulement, règles de jeu et sauvegardes inchangées. Voir [RENDU_NEXT_GEN_V188.md](RENDU_NEXT_GEN_V188.md) ; suite `scripts/verify-next-gen-render-v188.mjs`. Restent à mesurer : machine avec carte graphique, téléphone, réseau lent.

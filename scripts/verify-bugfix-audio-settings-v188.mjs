@@ -63,7 +63,7 @@ test('cinematic audio: playStoryCinematicV188 captures the scene before and rest
 test('settings: invalid closed choices and volumes fall back to their defaults', () => {
   const base = saveModule.createDefaultSave(1).settings;
   const save = saveModule.createDefaultSave(1);
-  Object.assign(save.settings, { music: 7, effects: 'loud', quality: 'ultra', contrast: 42, difficulty: 'godmode', language: 'de',
+  Object.assign(save.settings, { music: 7, effects: 'loud', quality: 'cinema', contrast: 42, difficulty: 'godmode', language: 'de',
     colorblindV188: 'sepia', textScaleV188: 9, customDifficultyV188: { enemyHealth: 99, enemyDamage: 'x' } });
   const migrated = saveModule.migrateSave(save, 1).settings;
   assert.equal(migrated.music, 1, 'volume clamped to 1');

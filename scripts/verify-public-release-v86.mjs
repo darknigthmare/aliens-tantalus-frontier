@@ -3,6 +3,7 @@ import { riverOfPainPathAdmission, verifyRiverOfPainRuntime } from './river-of-p
 import { expeditionVoicePathAdmission20261206, verifyExpeditionVoice20261206 } from './public-expedition-voice-20261206.mjs';
 import { expeditionEnglishPathAdmission20261206, verifyExpeditionEnglish20261206 } from './public-expedition-english-20261206.mjs';
 import { siteIconPathAdmission20261206, verifySiteIcon20261206 } from './public-site-icon-20261206.mjs';
+import { assistantSkillsPathAdmission20261222, verifyAssistantSkills20261222 } from './public-assistant-skills-20261222.mjs';
 import { publicAlienBlackoutPathAdmission20261206, verifyAlienBlackoutRecovery20261206 } from './public-alien-blackout-admissions-20261206.mjs';
 import { MER_CATALOG_20261206 } from './mer-des-chagrins-catalog-20261206.mjs';
 import { publicChatgptArchivePathAdmission20261202, verifyChatgptArchive20261202 } from './public-chatgpt-archive-admissions-20261202.mjs';
@@ -908,6 +909,10 @@ const FORGE_TOOLING_V140 = new Set([
   // V188 mission VFX pass (slots + sourcing table), source-only exact paths.
   'scripts/verify-vfx-v188.mjs',
   'docs/development/VFX_V188.md',
+  // V188 next-gen render (sky, weather, light, streaming) and the audit tail-link generator, source-only exact paths.
+  'scripts/verify-next-gen-render-v188.mjs',
+  'docs/development/RENDU_NEXT_GEN_V188.md',
+  'scripts/regen-audit-tail-link.mjs',
   'scripts/verify-gameplay-gaps-v188.mjs',
   // V188 graphics audit fixes (items 12–17), source-only exact paths.
   'scripts/verify-visual-fixes-v188.mjs',
@@ -2078,6 +2083,8 @@ export function isPublicDistributionPathV86(path, { directory = false, built = f
   const expeditionEnglishAdmission = expeditionEnglishPathAdmission20261206(path, { directory, built });
   if (expeditionEnglishAdmission !== null) return expeditionEnglishAdmission;
   // Owner decision 2026-12-06 (RM-5-b-4): the site icon every page without an icon link falls back to.
+  const assistantSkillsAdmission = assistantSkillsPathAdmission20261222(path, { directory, built });
+  if (assistantSkillsAdmission !== null) return assistantSkillsAdmission;
   const siteIconAdmission = siteIconPathAdmission20261206(path, { directory, built });
   if (siteIconAdmission !== null) return siteIconAdmission;
   const merAdmission = merDesChagrinsPathAdmission20261125(path, { directory, built });
@@ -2372,6 +2379,7 @@ export async function verifyPublicReleaseV86(root = process.cwd(), { built = bas
   await verifyExpeditionVoice20261206(root);
   await verifyExpeditionEnglish20261206(root);
   await verifySiteIcon20261206(root);
+  if (!built) await verifyAssistantSkills20261222(root);
   await verifyChatgptArchive20261202(root, { built });
   await verifyHorsDesOmbresV010(root, { built });
   const { USER_REFERENCE_LIBRARY_V100 } = await import(pathToFileURL(join(resolve(root), 'src/user-reference-library-v100.js')).href);
