@@ -4438,7 +4438,7 @@ export const WEATHER_PLAY_SUCCESSORS_20261223 = Object.freeze({
   }),
   'src/ecosystem-missions-v131.js': Object.freeze({
     previousSha256: '552a626c4780b8d4784d1f122b556cc7e37a1bfe3b2f3b4577d42a39bd1abb59',
-    currentSha256: '486471724cdb138d121a88f301f591213b7e631024d5e01a3e596a580babe8b9'
+    currentSha256: '2ba0d226c219ad785cb3e28ea515e7b04de0fe100781196736c61ec19d7db43d'
   }),
   'src/game-production-runtime.js': Object.freeze({
     previousSha256: '1fc1fbdd0971e008444aa45858c4155f8f7181d750e159ffdf00bfbf2e77a241',

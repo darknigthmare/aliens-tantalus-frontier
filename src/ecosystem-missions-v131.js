@@ -711,7 +711,7 @@ export function withEcosystemMissionsV131(BaseEngine) {
         ctx.save(); ctx.globalAlpha = !actor.alive ? .3 : actor.actionPhase === 1 ? .35 : 1;
         ctx.translate(actor.x + actor.w / 2, actor.y + actor.h);
         ctx.scale(actor.facing < 0 ? -1 : 1, 1);
-        const w = actor.w, h = actor.h, painted = canPaintV188(ctx);
+        const w = actor.w, h = actor.h, painted = this.ecosystemV131.operationId !== 'queen-mother-song' && canPaintV188(ctx); // the reviewed royal kit keeps its own fallback
         if (painted) drawSauriaV188(ctx, actor, { shape: caste?.shape, healthy, target, boss, windup: actor.windup > 0 }, (Number(this.animationTime) || 0) + actor.x * .013);
         ctx.fillStyle = healthy ? '#8da77b' : target ? '#b47791' : boss ? '#787089' : '#3e766e';
         ctx.strokeStyle = actor.windup > 0 ? '#ffcb68' : healthy ? '#d8dea4' : '#b8c6bf'; ctx.lineWidth = actor.windup > 0 ? 4 : 2;
