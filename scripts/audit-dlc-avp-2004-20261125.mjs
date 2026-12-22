@@ -4519,7 +4519,7 @@ export const SAURIA_LANDSCAPE_SUCCESSORS_20261224 = Object.freeze({
   }),
   'scripts/verify-asphodele-hub-2-v188.mjs': Object.freeze({
     previousSha256: '7ad4418aac65adc50159683c59a96ddce452823ab09ef938cfb82066898bd469',
-    currentSha256: '07d50dc9cfd6bc018a5aa82bcfe5b6a1fee0513893ebcdc359f7a60ba0411579'
+    currentSha256: 'c647d9f8a124addab3f5b93ca89e1a557ff0717f34bfad34d919dc941bd6206a'
   }),
   'scripts/verify-audit-v143.mjs': Object.freeze({
     previousSha256: 'a9ac97c2ef11a12d71448ba2726cdafa1c64114f70be7d2124d38b415b393128',

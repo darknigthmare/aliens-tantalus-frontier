@@ -970,7 +970,7 @@ recovery.push([SAURIA_LANDSCAPE_SUCCESSORS_20261224, {
     "6777002acd6f07dc583388b59aecf11a03e7e254aca7dab3c93c3b21d49522a4": [[0, 2366], "@media (max-width: 640px), (max-height: 520px) { #player-creator-v84 { padding: 16px; } #player-creator-v84 .creator-grid-v84 { grid-template-columns: 1fr; gap: 8px; } #player-creator-v84 figure { display: none; } #player-creator-v84 header p { font-size: calc(13px * var(--atf-text-scale-v188, 1)); } #player-creator-v84 footer button { flex: 1; } }\n"]
   },
   "scripts/verify-asphodele-hub-2-v188.mjs": {
-    "7ad4418aac65adc50159683c59a96ddce452823ab09ef938cfb82066898bd469": [[0, 920], "import { useCatalogV185, autoTranslateV185 } from '../src/i18n-auto-v185.js';\n", [1095, 31404], [31543, 31731], "      const english = EN_CATALOG_V185[name]; assert.ok(english, `${name} in the catalogue`);\n", [31843, 37179]]
+    "7ad4418aac65adc50159683c59a96ddce452823ab09ef938cfb82066898bd469": [[0, 920], "import { useCatalogV185, autoTranslateV185 } from '../src/i18n-auto-v185.js';\n", [1095, 26241], "  assert.match(read('src/game-production-runtime.js'), /withCasteBehaviorsV188\\(withInsertionSafeZoneV188\\(withRunOptionsRuntimeV188\\(withAsphodeleMissionDressingV188\\(/);\n", [26438, 31429], [31568, 31756], "      const english = EN_CATALOG_V185[name]; assert.ok(english, `${name} in the catalogue`);\n", [31868, 37204]]
   },
   "scripts/verify-audit-v143.mjs": {
     "a9ac97c2ef11a12d71448ba2726cdafa1c64114f70be7d2124d38b415b393128": [[0, 20062], "  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-revue-e-rendu-meteo-webgl-niveaux-eau-modeles');\n", [20350, 48723]]
