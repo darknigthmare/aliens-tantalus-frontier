@@ -1242,10 +1242,11 @@ export function getProcurementQuote(save, kind, item) {
     return { credits: Math.ceil(((140 + basis.damage * 8 + basis.magazine * 2 + basis.penetration * 3)
       * rarityFactor(priced.rarity) * (1 + (Number.isFinite(bonus) ? bonus : 0)) * discount) / 10) * 10 };
   }
-  if (kind === 'equipment') return { credits: Math.ceil(((100 + item.charges * 80 + item.mass * 30) * factor * discount) / 10) * 10 };
+  const basis = item.priceBasisV188 || item; // spec 023: corrected figures keep their price
+  if (kind === 'equipment') return { credits: Math.ceil(((100 + basis.charges * 80 + basis.mass * 30) * factor * discount) / 10) * 10 };
   if (kind === 'vehicle') return {
-    credits: Math.ceil(((900 + item.hull * 10 + item.speed * 5 + item.seats.length * 100) * discount) / 10) * 10,
-    alloy: Math.max(4, Math.ceil(((item.hull + item.armor) / 20) * discount))
+    credits: Math.ceil(((900 + basis.hull * 10 + basis.speed * 5 + item.seats.length * 100) * discount) / 10) * 10,
+    alloy: Math.max(4, Math.ceil(((basis.hull + basis.armor) / 20) * discount))
   };
   throw new Error('Type d’acquisition inconnu.');
 }

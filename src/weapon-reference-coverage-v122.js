@@ -1,4 +1,4 @@
-import { WEAPONS } from './content-core-v50.js';
+import { WEAPONS } from './weapons-v188.js'; // spec 023: the armoury catalogue, lot D included
 import { WEAPON_GEOMETRY_COVERAGE_V121, WEAPON_REFERENCE_COVERAGE_V121 } from './weapon-reference-coverage-v121.js';
 import { resolveAdmittedWeaponProfileV122 } from './weapon-release-v122.js';
 import { isPendingPlaqueWeaponV188 } from './weapon-catalog-additions-v188.js';
@@ -38,7 +38,7 @@ function pendingPlaqueRowV188(entry) {
 }
 export const WEAPON_REFERENCE_COVERAGE_V122 = freeze(WEAPONS.map(entry => {
   if (historicalRows.has(entry.id)) return historicalRows.get(entry.id);
-  if (isPendingPlaqueWeaponV188(entry)) return pendingPlaqueRowV188(entry);
+  if (isPendingPlaqueWeaponV188(entry) || entry.lotV188 === 'D') return pendingPlaqueRowV188(entry);
   const profile = resolveAdmittedWeaponProfileV122(entry);
   if (!profile) throw new Error(`Unreviewed V122 weapon catalogue addition: ${entry.id}`);
   const geometry = freeze({

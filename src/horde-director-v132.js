@@ -2,7 +2,7 @@ import { drawRearHatchV188 } from './model-paint-v188.js';
 import { stableMissionHashV52 } from './mission-levels-v52.js';
 import { missionRegisterProfileV188, resolveMissionRegisterV188 } from './mission-register-v188.js';
 import { INSERTION_SAFE_ZONE_V188 } from './insertion-safe-zone-v188.js';
-import { ENEMIES } from './content-core-v50.js';
+import { ENEMIES } from './enemies-v188.js';
 import { CRAWLER_ID_V188, CRAWLER_CASTE_V188, crawlerCampaignAdmittedV188 } from './crawler-caste-v188.js';
 
 // Occasional bounded pressure in ordinary missions. Campaign controllers own

@@ -47,8 +47,8 @@ function parseCsv(text) {
 }
 
 test('catalogue integrity: 178 historical ids unchanged, append-only additions (three Lot-A, then the franchise lot B)', () => {
-  assert.equal(WEAPONS.length, 178 + WEAPON_ADDITION_IDS_V188.length); assert.equal(CONTENT_COUNTS.weapons, WEAPONS.length); assert.deepEqual(validateContent?.() ?? [], validateContent?.() ?? []);
-  assert.deepEqual(WEAPONS.slice(178).map(weapon => weapon.id), WEAPON_ADDITION_IDS_V188);
+  assert.equal(WEAPONS.length, 178 + WEAPON_ADDITION_IDS_V188.length + 25); // + lot D (spec 023) assert.equal(CONTENT_COUNTS.weapons, WEAPONS.length); assert.deepEqual(validateContent?.() ?? [], validateContent?.() ?? []);
+  assert.deepEqual(WEAPONS.slice(178, -25).map(weapon => weapon.id), WEAPON_ADDITION_IDS_V188);
   assert.equal(new Set(WEAPONS.map(weapon => weapon.id)).size, WEAPONS.length);
   assert.equal(WEAPONS[0].id, 'weapon-001-m41a-pulse-rifle'); assert.equal(WEAPONS[177].id, 'weapon-177-8a7-dambulla-machine-pistol');
   for (const weapon of WEAPON_CATALOG_ADDITIONS_V188) {
@@ -103,7 +103,7 @@ test('feed policy: physical detachable magazines stay limited to the reviewed M4
       assert.equal(profile.feed.kind, profile.feed.nativeBridge, 'the bridge follows the recorded feed: ' + profile.weaponId);
     }
   }
-  assert.equal(ARSENAL_BRIDGED_WEAPON_IDS_V188.length, 94); // 31 Lot-A ids + lot B (T104 bases with finishes, bridged franchise rows) + 19 bridged lot-C rows
+  assert.equal(ARSENAL_BRIDGED_WEAPON_IDS_V188.length, 101); // 31 Lot-A ids + lot B (T104 bases with finishes, bridged franchise rows) + 19 bridged lot-C rows + 7 of lot D
   assert.equal(getArsenalProfileV188('weapon-011-m83-sadar').feed.runtimeCapacity, 1);
   assert.equal(getArsenalProfileV188('weapon-021-357-magnum-revolver').feed.runtimeCapacity, 6);
   assert.equal(getArsenalProfileV188('weapon-005-m56-smartgun').vfx.ejection, 'none-caseless');

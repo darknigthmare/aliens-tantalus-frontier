@@ -1,6 +1,11 @@
 import { APP_RELEASE_V143 } from './release-info-v143.js';
 import { buildMireCampaignsV143, validateMireCampaignsV143 } from './mire-settings-v143.js';
+import { WEAPON_CATALOG_LOT_D_V188 } from './weapon-catalog-lot-d-v188.js'; // V188 spec 023: 25 weapons that were missing
 import { WEAPONS } from './weapons-v188.js'; // V188 spec 022: magazines with a published figure
+import { ENEMIES } from './enemies-v188.js'; // V188 spec 023: figures that follow the works
+import { VEHICLES } from './vehicles-v188.js';
+import { EQUIPMENT } from './equipment-v188.js';
+import { SHIP_MODULES, NEURO_XENO_PROFILES } from './ship-neuro-figures-v188.js';
 import { WORLDS } from './worlds-v188.js'; // V188 spec 016: the core catalogue and the places of the annex campaigns
 import {
   WORLDS as CORE_WORLDS,
@@ -28,13 +33,13 @@ import { ANNEX_CATALOG_V188 } from './annex-missions-v188.js';
 import { WORLD_MISSION_CATALOG_V188 } from './world-missions-v188.js';
 
 export * from './content-core-v50.js';
-export { WORLDS, WEAPONS };
+export { WORLDS, WEAPONS, ENEMIES, VEHICLES, EQUIPMENT, SHIP_MODULES, NEURO_XENO_PROFILES };
 
 export const CAMPAIGNS = Object.freeze([...buildCampaignsWithSpecialOperationsV67(buildMireCampaignsV143(CORE_CAMPAIGNS, CORE_WORLDS)), BLACK_COCOON_CAMPAIGN_V121, APC_CONVOY_CAMPAIGN_V121, C12_HORDE_CAMPAIGN_V121, ARCHIVE_RELAY_CAMPAIGN_V122, ...NEW_SPECIAL_CAMPAIGNS_V131, ...STATION_CAMPAIGNS_V188, ...ASPHODELE_CAMPAIGNS_V188, ...ACT5_CAMPAIGNS_V188, ...COLONY_CAMPAIGNS_V188, ...ARBITER_CAMPAIGNS_V190, ...QUEENS_CAMPAIGNS_V188, FIORINA_CAMPAIGN_V114, ...ADDED_CAMPAIGNS_V188, ...ANNEX_CATALOG_V188, ...WORLD_MISSION_CATALOG_V188]);
-export const CONTENT_COUNTS = Object.freeze({ ...CORE_CONTENT_COUNTS, campaigns: CAMPAIGNS.length, worlds: WORLDS.length });
+export const CONTENT_COUNTS = Object.freeze({ ...CORE_CONTENT_COUNTS, campaigns: CAMPAIGNS.length, worlds: WORLDS.length, weapons: WEAPONS.length });
 // Fiorina V114 adds one native MIRE reconstruction to the 526 existing campaigns.
 // V188 owner decision LC-3 (2026-11-28): the missions of bible §5.9-§5.10 follow Fiorina (scripts/audit-campaigns-after-fiorina-v188.mjs).
-export const CONTENT_TARGETS = Object.freeze({ ...CORE_CONTENT_TARGETS, campaigns: 527 + ADDED_CAMPAIGNS_V188.length + ANNEX_CATALOG_V188.length + WORLD_MISSION_CATALOG_V188.length, worlds: 72 }); // V188 spec 011: + the nine Arc 1 missions of « La Saison des Reines » (3 story, 3 side, 3 local contracts); V188: + the four Asphodèle station missions (spec 005), + 7 station side missions and 6 contracts (spec 007), + the four Act V missions (spec 006), + the lower-decks night mission orig-asphodele-2 (spec 007 follow-up) + 19 Port-Méridien colony missions and contracts; V190: + the six Xeno Arbiter special operations Second lot (2026-11-23): + 15 missions of Arc 2 (4 story, 4 side, 3 local contracts on Echo Basin) and Arc 3 (2 story, 2 side on TR-0) → 526.
+export const CONTENT_TARGETS = Object.freeze({ ...CORE_CONTENT_TARGETS, campaigns: 527 + ADDED_CAMPAIGNS_V188.length + ANNEX_CATALOG_V188.length + WORLD_MISSION_CATALOG_V188.length, worlds: 72, weapons: CORE_CONTENT_TARGETS.weapons + WEAPON_CATALOG_LOT_D_V188.length }); // V188 spec 011: + the nine Arc 1 missions of « La Saison des Reines » (3 story, 3 side, 3 local contracts); V188: + the four Asphodèle station missions (spec 005), + 7 station side missions and 6 contracts (spec 007), + the four Act V missions (spec 006), + the lower-decks night mission orig-asphodele-2 (spec 007 follow-up) + 19 Port-Méridien colony missions and contracts; V190: + the six Xeno Arbiter special operations Second lot (2026-11-23): + 15 missions of Arc 2 (4 story, 4 side, 3 local contracts on Echo Basin) and Arc 3 (2 story, 2 side on TR-0) → 526.
 
 export function validateContent() {
   const core = validateCoreContent();

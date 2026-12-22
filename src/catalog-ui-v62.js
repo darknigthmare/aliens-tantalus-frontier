@@ -43,7 +43,7 @@ const LABELS = Object.freeze({
   armor: 'Armure',
   behavior: 'Comportement',
   canonExact: 'Exactitude canon',
-  cargo: 'Cargo',
+  cargo: 'Cargo (t)',
   category: 'Catégorie',
   controlMode: 'Commande',
   caste: 'Caste',

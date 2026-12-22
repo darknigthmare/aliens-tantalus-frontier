@@ -143,7 +143,7 @@ test('provisional plaque: drawn with Canvas primitives behind named slots, and t
 });
 
 test('T104: native feeds outside Lot A — cells, project tanks, belts and the Frontier cylinder conserve ammunition', () => {
-  assert.equal(ARSENAL_BRIDGED_WEAPON_IDS_V188.length, 94); // 75 through lot B + 19 bridged lot-C rows
+  assert.equal(ARSENAL_BRIDGED_WEAPON_IDS_V188.length, 101); // 75 through lot B + 19 bridged lot-C rows + 7 of lot D
   const bases = ['weapon-020-es-4-electroshock-pistol', 'weapon-025-plasma-rifle', 'weapon-035-neuro-link-disruptor', 'weapon-158-n79-eva-laser',
     'weapon-160-eds-93-zadak', 'weapon-166-p649-hel', 'weapon-168-evi-87-zvezda', 'weapon-036-ripper-acid-projector', 'weapon-037-reef-caster',
     'weapon-039-cryo-lance', 'weapon-040-pathogen-containment-projector', 'weapon-147-ocap-91-volcan', 'weapon-152-type-99-incinerator',

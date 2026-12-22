@@ -14,7 +14,7 @@ import { WEAPON_CATALOG_FRANCHISE_V188, WEAPON_CATALOG_FRANCHISE_LOT_C_V188, WEA
   WEAPON_RESEARCH_SUPPLEMENT_V188, WEAPON_FRANCHISE_DESCRIPTIONS_EN_V188 } from '../src/weapon-catalog-franchise-v188.js';
 import { FRANCHISE_LOT_C_ROWS_V188, FRANCHISE_LOT_C_RESEARCH_V188 } from '../src/weapon-catalog-franchise-c-v188.js';
 import { WEAPON_ADDITION_IDS_V188 } from '../src/weapon-catalog-additions-v188.js';
-import { getArsenalProfileV188, ARSENAL_LOT_C_IDS_V188, ARSENAL_LOT_B_IDS_V188, listArsenalProfilesV188, ARSENAL_THROWN_DEVICES_V188,
+import { getArsenalProfileV188, ARSENAL_LOT_C_IDS_V188, ARSENAL_LOT_D_IDS_V188, ARSENAL_LOT_B_IDS_V188, listArsenalProfilesV188, ARSENAL_THROWN_DEVICES_V188,
   ARSENAL_PLACEHOLDER_CATEGORIES_V188, ARSENAL_STATUS_CARRIER_V188 } from '../src/weapon-arsenal-v188.js';
 import { ARSENAL_PLACEHOLDER_SLOTS_V188, hasProvisionalPlaqueV188, drawProvisionalPlaqueV188, provisionalPlaqueSlotV188 } from '../src/weapon-provisional-plaque-v188.js';
 import { WEAPON_RESEARCH_INDEX_V171, getWeaponResearchIndexV171 } from '../src/weapon-research-index-v171.js';
@@ -53,11 +53,11 @@ const NAME_ONLY = FRANCHISE_LOT_C_ROWS_V188.filter(row => row.evidence === 'inde
 
 test('catalogue: 64 append-only lot-C rows after lot B, wrapping ids skipped, no art borrowed, lot B untouched', () => {
   assert.equal(WEAPON_CATALOG_FRANCHISE_LOT_C_V188.length, 64);
-  assert.equal(WEAPONS.length, 283);
-  assert.deepEqual(WEAPONS.slice(-64).map(weapon => weapon.id), WEAPON_FRANCHISE_LOT_C_IDS_V188);
+  assert.equal(WEAPONS.length, 308); // lot D (spec 023) appends 25 rows after lot C
+  assert.deepEqual(WEAPONS.slice(-89, -25).map(weapon => weapon.id), WEAPON_FRANCHISE_LOT_C_IDS_V188);
   assert.deepEqual(WEAPON_ADDITION_IDS_V188.slice(-64), WEAPON_FRANCHISE_LOT_C_IDS_V188);
   assert.equal(new Set(WEAPONS.map(weapon => weapon.id)).size, WEAPONS.length);
-  assert.equal(new Set(WEAPONS.slice(-105).map(weapon => weapon.name)).size, 105, 'no duplicate name among the additions');
+  assert.equal(new Set(WEAPONS.slice(-130, -25).map(weapon => weapon.name)).size, 105, 'no duplicate name among the additions');
   const numbers = WEAPON_FRANCHISE_LOT_C_IDS_V188.map(id => Number(id.slice(7, 10)));
   assert.deepEqual(numbers, Array.from({ length: 66 }, (_, i) => 236 + i).filter(n => n !== 256 && n !== 296));
   // 256 and 296 wrap onto the Heavy Pulse Rifle plate through the historical resolver, exactly like 216.
@@ -148,12 +148,12 @@ test('provisional plaque and purchase: every lot-C weapon is drawn with Canvas p
 });
 
 test('thrown devices: only the eight declared rows get the thrown action; each throw spends one device and explodes with its status', () => {
-  const devices = Object.keys(ARSENAL_THROWN_DEVICES_V188);
+  const all = Object.keys(ARSENAL_THROWN_DEVICES_V188), devices = all.filter(id => !ARSENAL_LOT_D_IDS_V188.includes(id));
   assert.deepEqual(devices, ['weapon-260-m20-claymore-mine', 'weapon-285-g2-electroshock-grenade', 'weapon-286-u4-firebomb', 'weapon-288-sevastopol-molotov',
     'weapon-289-sevastopol-pipe-bomb', 'weapon-290-sevastopol-emp-mine', 'weapon-291-sevastopol-flashbang', 'weapon-293-gem-80-mine']);
   for (const weapon of WEAPONS) {
     const thrown = resolveWeaponActionProfileV130(weapon)?.kind === 'grenade';
-    assert.equal(thrown, devices.includes(weapon.id) || weapon.name.split(' — ')[0] === 'M40 HEDP Grenade', weapon.id);
+    assert.equal(thrown, all.includes(weapon.id) || weapon.name.split(' — ')[0] === 'M40 HEDP Grenade', weapon.id);
   }
   // A field alone does not admit another weapon: both the field and the exact mechanism are required.
   assert.equal(resolveWeaponActionProfileV130({ id: 'weapon-999-x', name: 'X', family: 'explosive', thrownDeviceV188: { radius: 100, fuse: 1 } }), null);
@@ -211,7 +211,7 @@ test('every lot-C weapon is playable in a mission: fires, spends exactly its sho
 
 test('secondary fire: the mode table cites its sources and keeps documented / proposed / to define apart', () => {
   assert.deepEqual(WEAPON_SECONDARY_MODES_V188.map(mode => mode.id), ['m41a-u1-30mm-pump', 'm41a2-avp2010-grenade', 'f90-sl40-grenade', 'draco-grenade',
-    'ripley-m240-flame', 'zx76-both-barrels', 'vp78-single-shot']);
+    'ripley-m240-flame', 'lot-d-pump-grenade', 'ripley-mark-2-flame', 'zx76-both-barrels', 'vp78-single-shot']);
   for (const mode of WEAPON_SECONDARY_MODES_V188) {
     assert.ok(Object.isFrozen(mode) && mode.sources.every(url => /^https:\/\//.test(url)) && mode.documented.length && mode.proposed.length && mode.toDefine.length, mode.id);
     assert.ok(!/1:1/.test(JSON.stringify(mode)), mode.id);
@@ -224,7 +224,8 @@ test('secondary fire: the mode table cites its sources and keeps documented / pr
   assert.equal(resolveSecondaryModeV188('weapon-002-m41a2-pulse-rifle'), null);
   assert.equal(resolveSecondaryModeV188('weapon-262-hudson-pulse-rifle-legendary'), null);
   assert.deepEqual(SECONDARY_FIRE_WEAPON_IDS_V188.filter(id => !m41a.includes(id)), ['weapon-202-draco-double-burner', 'weapon-212-covenant-thales-f90-sl40',
-    'weapon-225-vp78-pistol', 'weapon-226-zx-76-shotgun', 'weapon-227-m41a-2-pulse-rifle', 'weapon-266-ripley-m41a-m240-combination']);
+    'weapon-225-vp78-pistol', 'weapon-226-zx-76-shotgun', 'weapon-227-m41a-2-pulse-rifle', 'weapon-266-ripley-m41a-m240-combination',
+    'weapon-308-harrington-automatic-rifle', 'weapon-310-m41-darnall-prototype', 'weapon-312-m41e-pulse-rifle', 'weapon-313-ripley-pulse-rifle-mark-2']);
   assert.equal(getArsenalProfileV188('weapon-001-m41a-pulse-rifle').fire.modes.includes('underbarrel-30mm-native-secondary-fire-v188'), true);
 });
 

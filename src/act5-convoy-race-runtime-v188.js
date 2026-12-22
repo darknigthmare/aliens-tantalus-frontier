@@ -12,7 +12,7 @@
 // Owner decision 2026-11-22: the M577 is drawn and collides to scale (m577-scale-v188.js,
 // 8.8 m [À VÉRIFIER] ≈ 449 px; Canvas placeholder behind the slot m577-mission-side-scale);
 // the trailers keep their own 4.6 m [PROPOSÉ] and hang on the M577's rear hitch.
-import { VEHICLES } from './content-core-v50.js';
+import { VEHICLES } from './vehicles-v188.js';
 import { M577_SCALE_V188, applyM577MissionScaleV188, m577AnchorsV188, m577HitboxRuntimeV188, drawM577ScaledPlaceholderV188 } from './m577-scale-v188.js';
 import {
   ACT5_RACE_V188, ACT5_RACE_TEXT_V188, isAct5RaceCampaignV188, createAct5RaceStateV188, stepAct5RaceV188, engageAct5RaceV188,

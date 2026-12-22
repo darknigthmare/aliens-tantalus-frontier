@@ -81,6 +81,8 @@ function setQueenState(queen, next) {
 const finite = (value, fallback = 0) => Number.isFinite(Number(value)) ? Number(value) : fallback;
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 /** apcLength: metres of the drawn hull (vehicle.w / 51; the M577 to scale is 8.8 m [À VÉRIFIER], m577-scale-v188.js). */
+/** Spec 023: the chase was tuned and measured on these figures; it keeps them whatever the catalogue says of the Queen. */
+const CHASE_QUEEN = Object.freeze({ health: 185, damage: 24 });
 export function createAct5RaceStateV188({ campaignId, trailers = [], apcLength = 8.8, trailerLength = ACT5_RACE_V188.trailer.length, bridgeSeconds = 15, queenProfile = null, replay = false } = {}) {
   if (!isAct5RaceCampaignV188(campaignId)) return null;
   const R = ACT5_RACE_V188, chase = campaignId === 'act5-depot-queen';
@@ -100,8 +102,8 @@ export function createAct5RaceStateV188({ campaignId, trailers = [], apcLength =
   if (chase) {
     const admitted = act5QueenAdmissibleV188(queenProfile);
     if (!admitted.admitted) return null;
-    state.queen = { profileId: queenProfile.id, name: queenProfile.name || 'Queen', s: front - R.chase.queenStart, v: 0, health: finite(queenProfile.health, 185) * R.queen.healthFactor,
-      maxHealth: finite(queenProfile.health, 185) * R.queen.healthFactor, damage: finite(queenProfile.damage, 24), state: 'stalk', clock: 0, staggerMeter: 0,
+    state.queen = { profileId: queenProfile.id, name: queenProfile.name || 'Queen', s: front - R.chase.queenStart, v: 0, health: CHASE_QUEEN.health * R.queen.healthFactor,
+      maxHealth: CHASE_QUEEN.health * R.queen.healthFactor, damage: CHASE_QUEEN.damage, state: 'stalk', clock: 0, staggerMeter: 0,
       feedingOn: null, height: admitted.height, gait: 0 };
   }
   return state;

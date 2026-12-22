@@ -1,4 +1,4 @@
-import { ENEMIES } from './content-core-v50.js';
+import { ENEMIES } from './enemies-v188.js';
 import { resolveEnemyVisualProfile } from './enemy-visual-runtime-v53.js';
 import { getEnemyDedicatedPoseV99 } from './enemy-dedicated-poses-v99.js';
 import { resolveSpriteSheet, resolveSpriteClip, resolveEnemyAnimation, SPRITE_HITBOXES, SPRITE_PIVOTS } from './sprite-animation-runtime.js';

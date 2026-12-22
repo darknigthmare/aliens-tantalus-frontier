@@ -297,12 +297,13 @@ const V64_ENEMY_PHYSICS = Object.freeze({
 });
 
 function bossProfileScore(source = {}, index = 0) {
+  const basis = source.bossBasisV188 || source; // spec 023: new figures do not change which creature leads a mission
   const frequencyScore = { common: 0, uncommon: 24, rare: 52, apex: 88, scripted: 76 }[String(source.frequency || 'common').toLowerCase()] || 0;
   return frequencyScore
     + (isRoyalEnemyProfile(source) ? 110 : 0)
-    + (Number(source.health) || 80) * 1.2
-    + (Number(source.damage) || 12) * 3.5
-    + (Number(source.armor) || 0) * 0.7
+    + (Number(basis.health) || 80) * 1.2
+    + (Number(basis.damage) || 12) * 3.5
+    + (Number(basis.armor) || 0) * 0.7
     + (Number(source.acid) || 0) * 0.15
     - index * 0.001;
 }

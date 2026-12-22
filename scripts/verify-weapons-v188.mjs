@@ -12,8 +12,8 @@ import { createDefaultSave, getProcurementQuote } from '../src/save.js';
 const byId = id => WEAPONS.find(weapon => weapon.id === id);
 
 test('same weapons, same order, same identity: only the figures move', () => {
-  assert.deepEqual(WEAPONS.map(weapon => weapon.id), CORE.map(weapon => weapon.id));
-  WEAPONS.forEach((weapon, index) => { for (const key of ['name', 'family', 'mark', 'rarity', 'penetration', 'manufacturer']) assert.deepEqual(weapon[key], CORE[index][key], weapon.id + ' ' + key); });
+  assert.deepEqual(WEAPONS.slice(0, CORE.length).map(weapon => weapon.id), CORE.map(weapon => weapon.id)); // lot D follows (spec 023)
+  WEAPONS.slice(0, CORE.length).forEach((weapon, index) => { for (const key of ['name', 'family', 'mark', 'rarity', 'penetration', 'manufacturer']) assert.deepEqual(weapon[key], CORE[index][key], weapon.id + ' ' + key); });
   assert.equal(byId('weapon-001-m41a-pulse-rifle'), CORE[0], 'the reviewed M41A is untouched');
 });
 
@@ -55,5 +55,5 @@ test('a weapon without its own plate is held with the plate of a relative, and k
     if (!like) continue;
     count++; assert.equal(resolveHeldWeaponProfileV125(weapon), null, weapon.id); assert.equal(resolveHeldWeaponProfileV125(like)?.portable, true, weapon.id);
   }
-  assert.equal(count, 105);
+  assert.equal(count, 130); // 105 + lot D
 });

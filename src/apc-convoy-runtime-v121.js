@@ -1,4 +1,4 @@
-import { VEHICLES } from './content-core-v50.js';
+import { VEHICLES } from './vehicles-v188.js';
 import { M577_SCALE_V188, applyM577MissionScaleV188, m577AnchorsV188, m577HitboxRuntimeV188, drawM577ScaledPlaceholderV188 } from './m577-scale-v188.js';
 import { buildMissionLevelV52 } from './mission-levels-v52.js';
 import { cancelTacticalReloadV77 } from './tactical-reload-v77.js';

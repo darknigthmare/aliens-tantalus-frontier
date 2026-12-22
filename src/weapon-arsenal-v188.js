@@ -23,7 +23,8 @@ import { resolveWeaponMechanicsV122 } from './weapon-mechanics-weapons-v122.js';
 import { WEAPON_MODULE_CATALOG_V168 } from './weapon-attachments-v168.js';
 import { M41A_UNDERBARREL_HOST_V174 } from './weapon-underbarrel-v174.js';
 import { WEAPON_MASTERY_MAX_LEVEL_V167 } from './weapon-mastery-v167.js';
-import { WEAPON_CATALOG_ADDITIONS_V188, isPendingPlaqueWeaponV188 } from './weapon-catalog-additions-v188.js';
+import { WEAPON_CATALOG_ADDITIONS_V188 as CORE_ADDITIONS_V188, isPendingPlaqueWeaponV188 as isCorePendingV188 } from './weapon-catalog-additions-v188.js';
+import { WEAPON_CATALOG_LOT_D_V188, WEAPON_LOT_D_IDS_V188 } from './weapon-catalog-lot-d-v188.js';
 import { ARSENAL_PLACEHOLDER_CATEGORIES_V188 } from './weapon-provisional-plaque-v188.js';
 
 export const WEAPON_ARSENAL_SCHEMA_V188 = 188;
@@ -110,15 +111,21 @@ export const ARSENAL_SOURCE_ROWS_V188 = freeze([
 const sourceRows = new Map(ARSENAL_SOURCE_ROWS_V188.map(([id, feed, ammo, media, credibility, capacity, role]) =>
   [id, { id, feed, ammo, media, credibility, capacity, role }]));
 
+const WEAPON_CATALOG_ADDITIONS_V188 = Object.freeze([...CORE_ADDITIONS_V188, ...WEAPON_CATALOG_LOT_D_V188]);
+const isPendingPlaqueWeaponV188 = weapon => isCorePendingV188(weapon) || WEAPON_LOT_D_IDS_V188.includes(weapon?.id);
+
 /** The verified lot (spec 014 §Lot A): USCM-issue seeds 001–017, the V171
  * revolver prototype and the V188 additions, with every finish variant. */
 const MARINE_BASES = Object.freeze(Array.from({ length: 17 }, (_, index) => WEAPONS[index].id));
 export const ARSENAL_LOT_A_BASE_IDS_V188 = Object.freeze([...MARINE_BASES, 'weapon-021-357-magnum-revolver',
   ...WEAPON_CATALOG_ADDITIONS_V188.filter(weapon => !weapon.feedV188).map(weapon => weapon.id)]);
 /** Lot B (franchise arsenal): the provisional-plaque rows 197+, each verified in a mission by its own suite. */
-export const ARSENAL_LOT_B_IDS_V188 = Object.freeze(WEAPON_CATALOG_ADDITIONS_V188.filter(weapon => weapon.feedV188 && weapon.lotV188 !== 'C').map(weapon => weapon.id));
+export const ARSENAL_LOT_B_IDS_V188 = Object.freeze(WEAPON_CATALOG_ADDITIONS_V188.filter(weapon => weapon.lotV188 === 'B').map(weapon => weapon.id));
 /** Lot C (remaining works): rows 236+, same admission; verified by scripts/verify-weapon-franchise-lot-c-v188.mjs. */
 export const ARSENAL_LOT_C_IDS_V188 = Object.freeze(WEAPON_CATALOG_ADDITIONS_V188.filter(weapon => weapon.lotV188 === 'C').map(weapon => weapon.id));
+
+/** Lot D (spec 023, rows 302–326): weapons that were missing; verified by scripts/verify-franchise-figures-v188.mjs. */
+export const ARSENAL_LOT_D_IDS_V188 = WEAPON_LOT_D_IDS_V188;
 
 /** Native specialized-feed bridge. Each kind reuses one V171 mechanism state
  * machine; the template id names that state machine, never the weapon source. */
@@ -277,7 +284,7 @@ function buildProfile(weapon) {
   return {
     schema: 188, weaponId: weapon.id, baseId, name: weapon.name, family: weapon.family, source: weapon.source,
     mark: weapon.mark, lotA: ARSENAL_LOT_A_BASE_IDS_V188.includes(baseId), lotB: ARSENAL_LOT_B_IDS_V188.includes(weapon.id),
-    lotC: ARSENAL_LOT_C_IDS_V188.includes(weapon.id),
+    lotC: ARSENAL_LOT_C_IDS_V188.includes(weapon.id), lotD: WEAPON_LOT_D_IDS_V188.includes(weapon.id),
     role: row?.role || (placeholder ? placeholder[2] : weapon.family),
     feed,
     fire: { actionKind: action?.kind || 'legacy-single-bullet', modes,
@@ -322,7 +329,7 @@ export function getArsenalProfileV188(weaponOrId) {
     : weaponOrId && typeof weaponOrId === 'object' ? weaponOrId.id || weaponOrId.weaponId || weaponOrId.catalogId : null;
   return typeof id === 'string' ? byId.get(id) || null : null;
 }
-export function listArsenalProfilesV188({ lotA = null, lotB = null, lotC = null, bridged = null } = {}) {
-  return profiles.filter(p => (lotA === null || p.lotA === lotA) && (lotB === null || p.lotB === lotB) && (lotC === null || p.lotC === lotC)
+export function listArsenalProfilesV188({ lotA = null, lotB = null, lotC = null, lotD = null, bridged = null } = {}) {
+  return profiles.filter(p => (lotA === null || p.lotA === lotA) && (lotB === null || p.lotB === lotB) && (lotC === null || p.lotC === lotC) && (lotD === null || p.lotD === lotD)
     && (bridged === null || Boolean(p.feed.nativeBridge) === bridged));
 }

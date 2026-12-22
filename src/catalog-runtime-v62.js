@@ -3,7 +3,7 @@ import {
   EQUIPMENT,
   VEHICLES,
   WEAPONS
-} from './content-core-v50.js';
+} from './content.js';
 import { resolveEnemyVisualProfile } from './enemy-visual-runtime-v53.js';
 import { getEnemyPhysicalSizeV100 } from './enemy-physical-size-v100.js';
 import { ENGINEER_REFERENCE_DOSSIERS_V105, ENGINEER_REFERENCE_PROFILE_IDS_V105, getEnemyCatalogPolicyV105, isCatalogRecordVisibleV105 } from './enemy-catalog-taxonomy-v105.js';

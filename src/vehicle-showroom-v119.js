@@ -1,4 +1,4 @@
-import { VEHICLES } from './content-core-v50.js';
+import { VEHICLES } from './vehicles-v188.js';
 import { getVehicleReferenceV120 } from './vehicle-reference-registry-v120.js';
 
 /** Hangar context is presentation only. It never changes the historic vehicle

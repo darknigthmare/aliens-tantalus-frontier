@@ -99,7 +99,7 @@ export function buildVehicleRuntime(vehicle = {}) {
     hull: Math.round(finite(vehicle.hull, 340, 20, 2000)),
     speed: finite(vehicle.speed, 105, 1, 500),
     runtimeSpeed: clamp(150 + finite(vehicle.speed, 105, 1, 500) * 1.85, 170, 620),
-    cargo: Math.round(finite(vehicle.cargo, 20, 0, 500)),
+    cargo: Math.round(finite(vehicle.stowageV188 ?? vehicle.cargo, 20, 0, 500)), // spec 023: ammunition, fuel and salvage index; `cargo` is now a load in tonnes
     armor: finite(vehicle.armor, 35, 0, 100),
     provenance: String(vehicle.provenance || 'runtime-default'),
     visualStatus: String(vehicle.visualStatus || 'RUNTIME_DEFAULT'),

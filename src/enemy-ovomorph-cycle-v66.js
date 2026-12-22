@@ -1,4 +1,4 @@
-import { ENEMIES } from './content-core-v50.js';
+import { ENEMIES } from './enemies-v188.js';
 import { isEnemyMeleeTargetValidV64 } from './enemy-combat-runtime-v64.js';
 
 export const OVOMORPH_CYCLE_V66 = Object.freeze({

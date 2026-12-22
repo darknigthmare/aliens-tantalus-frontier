@@ -269,6 +269,7 @@ import { createUserReferenceEffectsGalleryV95 } from './user-reference-effects-v
 import { createUserReferenceLibraryV100 } from './user-reference-library-v100.js';
 import { createUserSpecimenBenchV106 } from './user-specimen-bench-v106.js';
 import { installAutoTranslationV185, registerCatalogPairsV188 } from './i18n-auto-v185.js';
+import { WEAPON_LOT_D_PAIRS_V188 } from './weapon-catalog-lot-d-v188.js';
 import { filterAddedMissionsV188, addedMissionLockReasonV188, addedMissionLockTextV188, applyAddedMissionResultV188, ADDED_MISSION_IDS_V188 } from './added-missions-v188.js';
 import { bindAnnexMissionNamesV188, annexMissionNameV188, annexSettingNoteV188, ANNEX_NOSTROMO_SISTER_SHIP_V188 } from './annex-mission-names-v188.js';
 import { addedKesslerBelongingsV188, addedGrueStockBonusV188, addedMarketLeadV188, addedOutcomeLinesV188, addedOutcomePlanNoticeV188, addedWrenDetailV188, addedIvarssonFrontV188 } from './added-mission-outcomes-v188.js';
@@ -1967,7 +1968,7 @@ function renderQueensPanelV188() {
   }
   host.replaceChildren(...parts);
 }
-registerCatalogPairsV188([...ANNEX_WORLD_PAIRS_V188, ...annexMissionPairsV188(), ...worldMissionPairsV188()]);
+registerCatalogPairsV188([...WEAPON_LOT_D_PAIRS_V188, ...ANNEX_WORLD_PAIRS_V188, ...annexMissionPairsV188(), ...worldMissionPairsV188()]);
 const annexUiV188 = createAnnexCampaignsUiV188({ save: () => saveSystem.data, language: () => document.documentElement.lang, commitCandidate: mutate => commitCandidateV188(mutate),
   openDialog: openContentSceneDialogV188, playCinematic: id => playStoryCinematicV188(id), pushMessage: pushCampaignTravelMessageV188, createCrisis: createForcedHubCrisisV188,
   fuelTo: worldId => queensJumpFuelV188(worldId), daysTo: worldId => queensJumpDaysV188(worldId), toast, renderAll: () => renderAll(), afterClose: () => markStoryDebriefOnViewV188(),

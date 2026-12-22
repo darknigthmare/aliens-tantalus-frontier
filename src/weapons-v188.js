@@ -10,6 +10,7 @@
 //   sustained damage on an armoured warrior stays close to what it was: more rounds, lighter hits. Prices are unchanged
 //   (`priceBasisV188`).
 import { WEAPONS as CORE_WEAPONS, WEAPON_FINISH_BONUS_V188 } from './content-core-v50.js';
+import { WEAPON_CATALOG_LOT_D_V188 } from './weapon-catalog-lot-d-v188.js';
 
 const TM = 'https://www.avpcentral.com/aliens-colonial-marines-technical-manual', HISTORY = 'https://avpcentral.com/m41a-pulse-rifle-history-and-variants';
 const fix = (magazine, fireRate, reload, damage, note, url) => Object.freeze({ magazine, fireRate, reload, damage, note, url });
@@ -31,4 +32,4 @@ const correct = (weapon, index) => {
     statsPolicy: 'documented-magazine-v188', documentedV188: Object.freeze({ magazine: note, url }),
     priceBasisV188: Object.freeze({ damage: weapon.damage, magazine: weapon.magazine, penetration: weapon.penetration }) });
 };
-export const WEAPONS = Object.freeze(CORE_WEAPONS.map(correct));
+export const WEAPONS = Object.freeze([...CORE_WEAPONS.map(correct), ...WEAPON_CATALOG_LOT_D_V188]); // spec 023: + 25 missing weapons

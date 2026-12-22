@@ -1,6 +1,7 @@
 import { createJeriSurfaceStateV135, buildJeriSurfaceSceneV135, findJeriSurfaceV135,
   validateJeriSurfaceStateV135, attachJeriSurfaceV135, releaseJeriSurfaceV135, stepJeriSurfaceV135, jeriSurfaceContactsV135 } from './jeri-surface-motion-v135.js';
-import { ENEMIES, LEVEL_SEEDS } from './content-core-v50.js';
+import { LEVEL_SEEDS } from './content-core-v50.js';
+import { ENEMIES } from './enemies-v188.js';
 import { buildMissionLevelV52, validateMissionPhysicalTopologyV57, validateMissionTopologyV52 } from './mission-levels-v52.js';
 import { computeMissionLayerCoverCropV62 } from './game-v52-level-runtime.js';
 import { verticalLayerOffsetV130 } from './vertical-world-v130.js';

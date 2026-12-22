@@ -995,7 +995,7 @@ Décisions par défaut appliquées (questionnaire `QUESTIONS_PROPRIETAIRE_V188.m
 | Tracé | course 1 500 m, pont à 700 m sur 90 m, effondrement 2 m/s (enlisé) puis 7 m/s ; poursuite 1 600 m |
 | Tourelle arrière | 8 coups/s, 12 dégâts, portée 70 m, surchauffe à 100 % |
 | Coureurs | `enemy-006-runner`, 80 PV, 19 m/s, vagues de 2 toutes les 7 s, arrêtés 4 s par une remorque |
-| Reine | santé du catalogue × 12, traque 20 m/s, bond 24 m/s, 34 dégâts à une remorque, dégâts du catalogue au blindage, festin 6 s ; avant le carrefour, plancher de santé 30 %, recul de 8 m en 0,8 s |
+| Reine | santé 185 × 12 (chiffres de la course, indépendants du catalogue depuis la spec 023), traque 20 m/s, bond 24 m/s, 34 dégâts à une remorque, 24 dégâts au blindage, festin 6 s ; avant le carrefour, plancher de santé 30 %, recul de 8 m en 0,8 s |
 | M577 et remorques (2026-11-22) | M577 8,8 m [À VÉRIFIER] = 449 px, coque 2,2 m = 112 px ; remorque 4,6 m = 235 px |
 
 **Fidélité** : documenté (*Aliens*, 1986) — le M577 et sa fuite du processeur, la Reine qui poursuit les survivants jusqu'à la plate-forme d'évacuation du *Sulaco*. Adaptation du projet — remorques, pont, poursuite routière, tourelle tirant vers l'arrière, festin sur une remorque. À définir — sprite de la Reine (emplacement `act5-queen-chase-side`, 520 × 245, aucun fichier demandé tant qu'il est absent), sprite de mission du M577 (emplacement `m577-mission-side-scale`, 449 × 140) et sa longueur documentée (8,8 m [À VÉRIFIER]). Aucune fidélité « 1:1 ».
@@ -5860,3 +5860,13 @@ Réponses à RM-5-b-3, Q-IF-4-d et RM-5-b-4 ; tableau complet dans `docs/develop
 - **La route du dépôt (Q-IF-4-d).** Le fossé ne se franchit plus en maintenant E : on y descend par la première bouche, on le suit sous la quatrième épave et on ressort par la seconde. C'est la seule approche silencieuse ; le résultat enregistré (`drain` ou `fence`) ne change pas de sens.
 - **Icône (RM-5-b-4).** Toutes les pages sans icône déclarée, dont *Covenant* ouvert directement, reçoivent l'icône du Tantalus.
 Vérifications : `scripts/verify-review-decisions-e-20261206-v188.mjs` ; `scripts/verify-depot-ditch-reviewed-20261206-v188.mjs`.
+
+### 56.32 Chiffres de l'univers et armes manquantes (spec 023, 2026-12-22) — [PARTIEL] V188
+Demande : porter à la fidélité tous les domaines qui ne l'étaient pas, comme pour les armes. Détail et sources : `specs/023-chiffres-de-l-univers/spec.md`. Toutes les sources lues sont secondaires.
+- **Créatures.** Santé, dégâts, vitesse et blindage suivent l'ordre des œuvres : œuf, Facehugger, Chestburster, Runner, Drone, Warrior, Prétorien, Reine, dans les onze variantes. Aucun chiffre publié n'a été trouvé : toutes les valeurs sont **[PROPOSÉ]**. La créature qui mène chaque mission ne change pas.
+- **Véhicules.** M577 à 150 km/h, Cheyenne à 16 t de charge utile, P-5000 à 4 t levées ; le reste est ordonné et **[PROPOSÉ]**.
+- **Équipement et modules.** Chaque objet est rangé selon son usage : un chalumeau ne donne plus de trousses de soins, un module médical soigne.
+- **Contrôle neural.** Une Reine est la créature la plus difficile à tenir.
+- **Armes.** 25 armes manquantes (302 à 326) ; le catalogue en compte 308. Planches provisoires.
+Restent à faire : dessin exact des armes sans planche, contrôle des chiffres dans les livres et les jeux.
+Vérification : `scripts/verify-franchise-figures-v188.mjs`.

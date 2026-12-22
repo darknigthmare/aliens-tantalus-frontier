@@ -1,5 +1,6 @@
 import { canPaintV188, drawGantryV188, drawSiegeBossV188 } from './machine-paint-v188.js';
-import { ENEMIES, LEVEL_SEEDS } from './content-core-v50.js';
+import { LEVEL_SEEDS } from './content-core-v50.js';
+import { ENEMIES } from './enemies-v188.js';
 import { buildMissionLevelV52, validateMissionTopologyV52, validateMissionPhysicalTopologyV57 } from './mission-levels-v52.js';
 import { validateMissionTopologyV58 } from './topology-coherence-v58.js';
 import { firstProjectileObstacleV83, sweepProjectileAabbV83 } from './projectile-collision-v83.js';
