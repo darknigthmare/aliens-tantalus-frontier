@@ -4450,7 +4450,7 @@ export const WEATHER_PLAY_SUCCESSORS_20261223 = Object.freeze({
   }),
   'src/game-v52-level-runtime.js': Object.freeze({
     previousSha256: '8a9fc41a78ce782863adc140a65fcccbc4588fc9f383e55a13a84da98fd1c472',
-    currentSha256: '64e76219b8f004bd47a762f1fc546322f4e04f4112cd02632d8114f4e8bb3a33'
+    currentSha256: '89cc934ad72bc7e5efcbea866067bc1f23ca4b7de19d525e7a20ce61c4af4ab9'
   }),
   'src/legacy-operations-v131.js': Object.freeze({
     previousSha256: 'eda2db2f498ee7a692c3a41225edd42d144918417168b7fc2678f715fd896d76',

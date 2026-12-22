@@ -1931,10 +1931,10 @@ export function withV52LevelRuntime(BaseEngine) {
       if (plan) {
         ctx.save();
         // V188: under an open sky the air already carries the colour of the place; flat zone tints would show as bands.
-        for (const zone of this.weatherOwnsStormV188?.() || this.levelArchitectureV188 ? [] : asList(plan.biomeZones)) {
+        for (const zone of this.weatherOwnsStormV188?.() ? [] : asList(plan.biomeZones)) {
           ctx.globalAlpha = zone.id === this.missionLevelVisualState.activeZoneId ? 0.12 : 0.045;
           ctx.fillStyle = zone.visual?.tint || plan.palette?.haze || '#243b36';
-          ctx.fillRect(zone.x, 110, zone.w, 820);
+          if (!this.levelArchitectureV188) ctx.fillRect(zone.x, 110, zone.w, 820);
           if (zone.visual?.fog) {
             // V188 (graphics audit item 16): feathered fog wisps, no hard-edged translucent bands on the wall.
             ctx.globalAlpha = zone.visual.fog * 0.18;

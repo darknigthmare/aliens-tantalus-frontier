@@ -59,7 +59,7 @@ export function drawPowerRelayV188(ctx, { x, y, w, h, active }, time = 0, calm =
 
 /** Lift call post of the vertical levels. */
 export function drawLiftPostV188(ctx, x, y, state = 'ready') {
-  const on = state === 'blocked' ? '#e5ac67' : '#92d3ba'; ctx.save(); plateV188(ctx, x, y, 22, 48, '#3f4a4d'); plateV188(ctx, x + 3, y + 5, 16, 14, '#1c2527'); ctx.fillStyle = on; ctx.font = 'bold 10px monospace'; ctx.textAlign = 'center'; ctx.fillText('E', x + 11, y + 16); for (const [dy, up] of [[27, 1], [38, -1]]) { ctx.fillStyle = '#141b1c'; ctx.beginPath(); ctx.arc(x + 11, y + dy, 5, 0, TAU); ctx.fill(); ctx.fillStyle = on; polygonV188(ctx, [[x + 11, y + dy - 3 * up], [x + 14, y + dy + 2 * up], [x + 8, y + dy + 2 * up]]); ctx.fill(); } glow(ctx, x + 11, y + 14, 22, on, .25); ctx.restore();
+  const on = state === 'blocked' ? '#e5ac67' : '#92d3ba'; ctx.save(); plateV188(ctx, x, y, 22, 48, '#3f4a4d'); plateV188(ctx, x + 3, y + 5, 16, 14, '#1c2527'); ctx.fillStyle = on; ctx.font = 'bold 10px monospace'; ctx.textAlign = 'center'; ctx.fillText('E', x + 11, y + 16); for (const [dy, up] of [[27, 1], [38, -1]]) { ctx.fillStyle = '#141b1c'; ctx.beginPath(); ctx.arc(x + 11, y + dy, 5, 0, TAU); ctx.fill(); ctx.fillStyle = on; polygonV188(ctx, [[x + 11, y + dy - 3 * up], [x + 14, y + dy + 2 * up], [x + 8, y + dy + 2 * up]]); ctx.fill(); } ctx.restore();
 }
 
 const soft = (ctx, points, color, width) => { // limb: tapered tube with a dark side and a wet highlight
