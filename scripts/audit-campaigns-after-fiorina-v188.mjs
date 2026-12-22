@@ -324,7 +324,7 @@ export const TANTALUS_CAMPAIGNS_AFTER_FIORINA_V188 = freeze({
     { id: 'mire-fidele-katanga-1', sha256: '1b50c8130abba4a0855deb122f97ed98693d1cedb9e1654b97b505252a5a70c1' },
     { id: 'mire-fidele-katanga-2', sha256: '9ee56b9df079cd02dbf203da841612b06cb1b387d39a2121cc5098e67dbcb783' },
     { id: 'mire-fidele-katanga-3', sha256: 'c21732d0e54f2781b6c5f03eee693c5052182018f8519cd25d51a36737cf11ed' },
-    { id: 'mire-fidele-katanga-4', sha256: '67f99414ffea4d56fba08542a530671beeaa03a6fb728281ece03ec18e479e03' },
+    { id: 'mire-fidele-katanga-4', sha256: '89aa6120e2e0dd288204f3f0c57a821bcf016e2067ef70fef8cec0b4c82d73fc' },
     { id: 'mire-fidele-katanga-5', sha256: '9158ec06ded804f90b74aded5dcfb65790d32c65cd8653eea145ebc973e991aa' },
     { id: 'mire-fidele-auriga-1', sha256: 'a2621e78946b5ffddad0cba28d0db76d8468e71f63b45c45e082fdba878b9109' },
     { id: 'mire-fidele-auriga-2', sha256: '366cdd3d7180217da46ebbe02f7e321473e65edf357c022a3c2011cac982233e' },
