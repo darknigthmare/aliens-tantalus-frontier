@@ -4830,7 +4830,7 @@ export const FRANCHISE_FIGURES_SUCCESSORS_20261227 = Object.freeze({
   }),
   'src/apc-convoy-runtime-v121.js': Object.freeze({
     previousSha256: '9ba9a43944b83594851d6474235a06106c54a9221d20b1248d797630af0fb52c',
-    currentSha256: 'bb0b723cad0c2bea9f85e52c894d0ec66e3d9bcf36cd97bbf67fa32504a4fe27'
+    currentSha256: '1b7c775fecaf20b201d45b01214748cb14e86e0fe44e57b0cd67fdf7cb0deca6'
   }),
   'src/app.js': Object.freeze({
     previousSha256: '1ef175fd4438e11e10714c0fa0c70733d4b8a64e61a1977b03949b9e38b2224b',

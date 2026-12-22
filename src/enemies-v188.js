@@ -50,6 +50,6 @@ const correct = enemy => {
   const [health, armor, damage, speed] = base, [h, a, d, s] = variant;
   return Object.freeze({ ...enemy, health: Math.round(health * h), armor: Math.max(0, armor + (armor ? a : Math.max(0, a))),
     damage: Math.round(damage * d), speed: Math.round(speed * s * 100) / 100, figuresV188: 'proposed-order-secondary-v188',
-    bossBasisV188: Object.freeze({ health: enemy.health, damage: enemy.damage, armor: enemy.armor }) });
+    bossBasisV188: Object.freeze({ health: enemy.health, damage: enemy.damage, armor: enemy.armor, speed: enemy.speed }) });
 };
 export const ENEMIES = Object.freeze(CORE_ENEMIES.map(correct));

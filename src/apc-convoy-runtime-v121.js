@@ -43,7 +43,7 @@ export function withApcConvoyRuntimeV121(BaseEngine) {
       // Mission-issued ammunition and hull tuning are original gameplay rules,
       // not a new canonical M577 configuration or a change to its catalog entry.
       const base = VEHICLES.find(vehicle => vehicle.id === APC_ID);
-      super.start({ ...options, resumeState: undefined, vehicle: { ...base, hull: 340, cargo: 60 }, crew: [],
+      super.start({ ...options, resumeState: undefined, vehicle: { ...base, hull: 340, cargo: 60, stowageV188: 60 }, crew: [],
         squad: [], userCasteCampaignV88: false, neuroProfile: null, apexDossier: null });
       this.configureApcConvoyWorldV121();
       if (options.resumeState) this.lastResumeResult = this.applyResumeState(options.resumeState);
@@ -236,7 +236,8 @@ export function withApcConvoyRuntimeV121(BaseEngine) {
       const entry = descriptor || { id: `apcv121-${++state.enemySequence}`, profileId, role,
         spawnX: role === 'horde' ? 50 + state.enemySequence % 3 * 70 : 80,
         attackClock: 1.2, chargeClock: 0.7, chargePhase: 'windup' };
-      const enemy = this.createEnemy(profile, Number(entry.id.split('-')[1]), entry.spawnX, 570, { boss: role !== 'horde', keyCarrier: false });
+      // Spec 023: the corridor was tuned and measured on the earlier figures; it keeps them.
+      const enemy = this.createEnemy({ ...profile, ...profile.bossBasisV188 }, Number(entry.id.split('-')[1]), entry.spawnX, 570, { boss: role !== 'horde', keyCarrier: false });
       enemy.id = entry.id; enemy.apcConvoyRoleV121 = entry.role; enemy.apcConvoyProfileV121 = profileId;
       enemy.alert = true; enemy.dormant = false; enemy.facing = 1;
       enemy.apcConvoyAttackClockV121 = entry.attackClock; enemy.apcConvoyChargeClockV121 = entry.chargeClock; enemy.apcConvoyChargePhaseV121 = entry.chargePhase;

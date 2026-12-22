@@ -76,7 +76,7 @@ export function withAct5ConvoyRaceV188(BaseEngine) {
       const setup = options.act5RaceV188 && options.act5RaceV188.campaignId === campaignId ? options.act5RaceV188 : defaultAct5RaceSetupV188(campaignId);
       this.act5RaceSetupV188 = setup;
       const base = VEHICLES.find(vehicle => vehicle.id === APC_ID);
-      super.start({ ...options, resumeState: undefined, vehicle: { ...base, hull: ACT5_RACE_V188.apc.hull, cargo: 60 }, crew: [], squad: [],
+      super.start({ ...options, resumeState: undefined, vehicle: { ...base, hull: ACT5_RACE_V188.apc.hull, cargo: 60, stowageV188: 60 }, crew: [], squad: [],
         userCasteCampaignV88: false, hordeDirectorV132: false, neuroProfile: null, apexDossier: null });
       this.configureAct5RaceWorldV188();
       const ppm = ACT5_RACE_V188.pixelsPerMetre;
