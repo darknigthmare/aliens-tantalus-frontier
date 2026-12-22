@@ -6,6 +6,7 @@ import { createTravelMessagesV188, normalizeTravelMessagesV188, COCYTE_WORLD_ID_
 import { createVoyageV188, normalizeVoyageV188 } from './voyage-v188.js';
 import { createStationV188, normalizeStationV188 } from './station-asphodele-v188.js';
 import { createSideCampaignsV188, normalizeSideCampaignsV188 } from './side-campaign-queens-v188.js';
+import { createAnnexCampaignsV188, normalizeAnnexCampaignsV188 } from './annex-campaigns-v188.js';
 import { createCrewQuestsV188, normalizeCrewQuestsV188 } from './crew-quests-v188.js';
 import { createAsphodeleHubV188, normalizeAsphodeleHubV188 } from './asphodele-hub-v188.js';
 import { asphodeleRiskReductionV188 } from './asphodele-missions-v188.js';
@@ -401,6 +402,7 @@ export function createDefaultSave(profile = 1) {
     voyageV188: createVoyageV188(),
     stationV188: createStationV188(),
     sideCampaignsV188: createSideCampaignsV188(),
+    annexCampaignsV188: createAnnexCampaignsV188(),
     crewQuestsV188: createCrewQuestsV188(),
     asphodeleHubV188: createAsphodeleHubV188(),
     alphaBravoDoctrine: createAlphaBravoDoctrineV69(),
@@ -2521,6 +2523,8 @@ export function migrateSave(input, profile = 1) {
   migrated.stationV188 = normalizeStationV188(source.stationV188);
   // V188 spec 011: additive; an older save has received no side-campaign call.
   migrated.sideCampaignsV188 = normalizeSideCampaignsV188(source.sideCampaignsV188);
+  // V188 spec 016: additive; an older save has received none of the four other side-campaign calls.
+  migrated.annexCampaignsV188 = normalizeAnnexCampaignsV188(source.annexCampaignsV188);
   migrated.crewQuestsV188 = normalizeCrewQuestsV188(source.crewQuestsV188);
   // V188 spec 007: additive; an older save is aboard the Tantalus, with no contract done.
   migrated.asphodeleHubV188 = normalizeAsphodeleHubV188(source.asphodeleHubV188);

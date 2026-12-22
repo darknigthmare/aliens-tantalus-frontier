@@ -62,7 +62,7 @@ function recorder() {
 
 // —— 1. Positions, distances, units ——
 test('every world has a chart position in a separate table; the catalogue is untouched', () => {
-  assert.equal(WORLDS.length, 65);
+  assert.equal(WORLDS.length, 72); // spec 016 appends seven places after TR-0
   assert.deepEqual(Object.keys(WORLD_CHART_POSITIONS_V188), WORLDS.map(entry => entry.id), 'one position per world, same ids, same order');
   for (const entry of WORLDS) {
     const position = worldChartPositionV188(entry.id);

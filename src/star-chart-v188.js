@@ -13,7 +13,7 @@
 //   origin. Only the Sol – Zeta II Reticuli distance is anchored on a source.
 // - [PROPOSÉ]: every other position, the sector outlines, the lanes, the speed
 //   of the Tantalus, the fuel rates and the closed zones.
-import { WORLDS } from './content-core-v50.js';
+import { WORLDS } from './worlds-v188.js';
 
 const t = (fr, en) => Object.freeze({ fr, en });
 const L = language => language === 'en' ? 'en' : 'fr';
@@ -64,11 +64,15 @@ const SYSTEM_MERGES = Object.freeze({ 0: 'zeta-ii-reticuli', 1: 'zeta-ii-reticul
 const SYSTEM_STAR_NAMES = Object.freeze({ 'zeta-ii-reticuli': 'Zeta II Reticuli', jackson: 'Jackson', 'sys-16': 'Sol', 'sys-65': 'TR-0' });
 // Anchored positions (light-years). Zeta II Reticuli: 39 ly from Sol (DOCUMENTED distance, direction [PROPOSÉ]).
 // The Nostromo's wreck lies on the « Zeta route », towards Sol [PROPOSÉ].
-const SYSTEM_ANCHORS = Object.freeze({ 'sys-16': [0, 0], 'zeta-ii-reticuli': [30, 25], 'sys-04': [38.5, 31.5], 'sys-14': [26.4, 22] });
+// The places of the annex campaigns carry their own position (annex-worlds-v188.js): anchored, they move nobody.
+const SYSTEM_ANCHORS = Object.freeze({ 'sys-16': [0, 0], 'zeta-ii-reticuli': [30, 25], 'sys-04': [38.5, 31.5], 'sys-14': [26.4, 22],
+  ...Object.fromEntries(WORLDS.flatMap((world, index) => Number.isFinite(world.chartV188?.x) ? [[`sys-${index + 1}`, [world.chartV188.x, world.chartV188.y]]] : [])) });
 const GOLDEN = 2.399963229728653;
 
 function systemIdOfIndex(index) {
-  if (index >= 64) return `sys-${index + 1}`; // authored worlds (TR-0): one system each
+  const shared = WORLDS[index].chartV188?.systemOf; // spec 016: a ship in orbit of a known world
+  if (shared) return systemIdOfIndex(WORLDS.findIndex(world => world.id === shared));
+  if (index >= 64) return `sys-${index + 1}`; // authored worlds (TR-0, spec 016): one system each
   const seed = index % SEED_COUNT;
   return SYSTEM_MERGES[seed] || `sys-${String(seed).padStart(2, '0')}`;
 }
@@ -84,6 +88,7 @@ const SURFACE_BY_SEED = Object.freeze({ 0: 'industrial', 1: 'badlands', 2: 'foun
 export function worldBodyV188(worldId) {
   const index = WORLDS.findIndex(world => world.id === worldId), world = WORLDS[index];
   if (!world) return null;
+  if (world.chartV188) return Object.freeze({ kind: world.chartV188.kind, surface: world.chartV188.surface }); // spec 016
   if (index >= 64) return Object.freeze({ kind: 'planet', surface: 'hive' }); // TR-0
   const seed = index % SEED_COUNT, station = STATION_SEEDS.has(seed) || /—\s+Station$/.test(world.name);
   return Object.freeze({ kind: station ? 'station' : 'planet', surface: SURFACE_BY_SEED[seed] || world.biomes?.[0] || 'industrial' });

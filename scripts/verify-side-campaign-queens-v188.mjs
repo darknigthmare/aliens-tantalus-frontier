@@ -168,10 +168,10 @@ test('the reused chapters moved to their campaign worlds additively: ids kept, f
 });
 
 test('TR-0 is a 65th world, original to the project, hidden until Arc 3; the 64 generated worlds are unchanged', () => {
-  assert.equal(WORLDS.length, 65); assert.equal(CONTENT_COUNTS.worlds, 65); assert.equal(CONTENT_TARGETS.worlds, 65);
-  assert.equal(WORLDS.at(-1), TR0_WORLD_V188); assert.equal(tr0.id, 'world-65-tr-0');
+  assert.equal(CONTENT_COUNTS.worlds, WORLDS.length); assert.equal(CONTENT_TARGETS.worlds, WORLDS.length); // spec 016 appends seven places after TR-0
+  assert.equal(WORLDS[64], TR0_WORLD_V188); assert.equal(tr0.id, 'world-65-tr-0');
   assert.equal(tr0.provenance, 'project-canon'); assert.equal(tr0.hiddenUntilV188, 'queens-arc3'); assert.equal(tr0.faction, 'red-hive');
-  assert.equal(WORLDS.filter(world => world.hiddenUntilV188).length, 1);
+  assert.equal(WORLDS.slice(0, 65).filter(world => world.hiddenUntilV188).length, 1);
   // Additive: identifiers of the generated worlds, and what was generated from them, did not move.
   assert.equal(WORLDS[0].id, 'world-01-acheron-lv-426'); assert.equal(WORLDS[26].id, 'world-27-echo-basin'); assert.equal(WORLDS[30].id, 'world-31-nacre-7');
   assert.equal(WORLDS[63].id, 'world-64-khepri-forge-frontier');
@@ -715,7 +715,7 @@ test('Tantalus quests of the campaign: ship-q-doyle, ship-q-orlov, ship-q-harlow
   assert.deepEqual(QUEENS_CREW_QUEST_IDS_V188, ['ship-q-doyle', 'ship-q-orlov', 'ship-q-harlow'], 'ids of bible §14.9');
   assert.deepEqual(QUEENS_CREW_QUESTS_V188.map(quest => quest.crewId), ['crew-07-sanaa-doyle', 'crew-08-maksim-orlov', 'crew-09-inez-harlow']);
   assert.deepEqual(QUEENS_CREW_QUESTS_V188.map(quest => quest.title.fr), ['Tirer sur ce qui vole', 'Le vent des canyons', 'L’arbre des lignées']);
-  assert.deepEqual(CREW_QUESTS_ALL_V188.slice(-4, -1), [...QUEENS_CREW_QUESTS_V188], 'after the crew and ship-life quests (spec 015 V-5: the stowaway quest follows them)');
+  assert.deepEqual(CREW_QUESTS_ALL_V188.slice(-16, -13), [...QUEENS_CREW_QUESTS_V188], 'after the crew and ship-life quests (spec 015 V-5: the stowaway quest then the twelve of spec 016 follow them)');
   const offered = (save, quest) => crewQuestActionsV188(save, quest.crewId, 'fr').some(entry => entry.id === quest.id);
   const early = arc1Done('destroy');
   for (const quest of QUEENS_CREW_QUESTS_V188) { assert.equal(offered(early, quest), false, `${quest.id} waits for Arc 2`); assert.equal(acceptCrewQuestV188(early, quest.id), false); }
@@ -757,7 +757,7 @@ test('Tantalus quests of the campaign: ship-q-doyle, ship-q-orlov, ship-q-harlow
 
 test('app wiring: lists, launch lock, result, jump arrival and egg crisis, briefing table, roster, hidden world', () => {
   const app = read('src/app.js');
-  assert.match(app, /function unlockedCampaignsV188\(list\) \{ return filterQueensCampaignsV188\(saveSystem\.data, filterColonyCampaignsV188\(/);
+  assert.match(app, /function unlockedCampaignsV188\(list\) \{ return filterAnnexCampaignsV188\(saveSystem\.data, filterQueensCampaignsV188\(saveSystem\.data, filterColonyCampaignsV188\(/);
   assert.match(app, /const queensLockV188 = activeOperation \? null : queensLockReasonV188\(saveSystem\.data, campaign\.id\);/);
   assert.match(app, /const queensChangeV188 = applyQueensOperationResultV188\(candidate, \{ success: resolvedSuccess, campaignId: operation\.campaignId \}\);/);
   assert.ok(app.indexOf('applyQueensOperationResultV188(candidate') < app.indexOf('advanceGalaxy(candidate, { hours: resolvedSuccess ? 4 : 8'), 'inside the resolution transaction');

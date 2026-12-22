@@ -22,6 +22,11 @@ import { filterQueensCampaignsV188, queensLockReasonV188, queensLockTextV188, ap
   QUEENS_ARCS_V188, syncQueensRoutesV188, queensWorldHiddenV188, queensEggCrisisDueV188, startQueensEggCrisisV188, resolveQueensEggCrisisV188,
   reconcileQueensEggCrisisV188, queensCampaignUpkeepDueV188, QUEENS_EGG_CRISIS_NOTICE_V188 } from './side-campaign-queens-v188.js';
 import { QueensSceneLoaderV188 } from './queens-cinematics-v188.js';
+// V188 spec 016: the four other side campaigns (synthetics, Builders, Black Fever, test bench) share one state engine and one UI.
+import { filterAnnexCampaignsV188, annexLockV188, applyAnnexOperationResultV188, annexStartOptionsV188, recordAnnexArrivalsV188, syncAnnexCrisesV188, resolveAnnexCrisisV188 } from './annex-campaigns-v188.js';
+import { createAnnexCampaignsUiV188 } from './annex-campaigns-ui-v188.js';
+import { annexMissionPairsV188 } from './annex-missions-v188.js';
+import { ANNEX_WORLD_PAIRS_V188 } from './annex-worlds-v188.js';
 import { filterColonyCampaignsV188, colonyLockReasonV188, colonyLockTextV188, applyColonyMissionResultV188, applyColonyC5LaunchV188, colonyMissionsSnapshotV188,
   colonyReturnSceneDueV188, markColonySceneSeenV188, COLONY_SCENES_V188, colonyC4DecisionPendingV188, colonyGrueDecisionPendingV188, colonyC4OptionsV188,
   chooseColonyC4V188, chooseColonyGrueV188, COLONY_DECISION_TEXT_V188, COLONY_GRUE_CHOICES_V188, colonyCampaignNameV188 } from './colony-missions-v188.js';
@@ -254,7 +259,7 @@ import { resolvePlayerAppearancePreviewWeaponV127 } from './player-appearance-lo
 import { createUserReferenceEffectsGalleryV95 } from './user-reference-effects-v95.js';
 import { createUserReferenceLibraryV100 } from './user-reference-library-v100.js';
 import { createUserSpecimenBenchV106 } from './user-specimen-bench-v106.js';
-import { installAutoTranslationV185 } from './i18n-auto-v185.js';
+import { installAutoTranslationV185, registerCatalogPairsV188 } from './i18n-auto-v185.js';
 import { filterAddedMissionsV188, addedMissionLockReasonV188, addedMissionLockTextV188, applyAddedMissionResultV188, ADDED_MISSION_IDS_V188 } from './added-missions-v188.js';
 import { bindAnnexMissionNamesV188, annexMissionNameV188, annexSettingNoteV188, ANNEX_NOSTROMO_SISTER_SHIP_V188 } from './annex-mission-names-v188.js';
 import { addedKesslerBelongingsV188, addedGrueStockBonusV188, addedMarketLeadV188, addedOutcomeLinesV188, addedOutcomePlanNoticeV188, addedWrenDetailV188, addedIvarssonFrontV188 } from './added-mission-outcomes-v188.js';
@@ -1287,6 +1292,8 @@ function markStoryDebriefOnViewV188() {
   if (colonyReturnOnViewV188()) return;
   // V188 spec 011: « La Saison des Reines » — the call after Act V, then its return scenes, the Rask choice and the debrief.
   if (queensOnViewV188()) return;
+  // V188 spec 016: the four other side campaigns, one call at a time.
+  if (annexUiV188.onView()) return;
   if (deriveStoryCampaignV188(saveSystem.data).step !== 'debrief') return;
   try {
     const candidate = clone(saveSystem.data);
@@ -1883,6 +1890,11 @@ function renderQueensPanelV188() {
   }
   host.replaceChildren(...parts);
 }
+registerCatalogPairsV188([...ANNEX_WORLD_PAIRS_V188, ...annexMissionPairsV188()]);
+const annexUiV188 = createAnnexCampaignsUiV188({ save: () => saveSystem.data, language: () => document.documentElement.lang, commitCandidate: mutate => commitCandidateV188(mutate),
+  openDialog: openContentSceneDialogV188, playCinematic: id => playStoryCinematicV188(id), pushMessage: pushCampaignTravelMessageV188, createCrisis: createForcedHubCrisisV188,
+  fuelTo: worldId => queensJumpFuelV188(worldId), daysTo: worldId => queensJumpDaysV188(worldId), toast, renderAll: () => renderAll(), afterClose: () => markStoryDebriefOnViewV188(),
+  briefingVisible: () => ['operations', 'command'].includes(activeView), busy: () => Boolean(document.querySelector('.content-scene-v188') || cinematicPlayerV188.active) });
 const queensSceneLoaderV188 = new QueensSceneLoaderV188();
 let queensSceneOpenV188 = false;
 function openQueensCallDialogV188() {
@@ -2299,7 +2311,7 @@ function openKesslerTagDialogV188(notes) {
 }
 // —— V188 spec 006 (bible §5.6-§5.8): Act V « Non viable » ——
 // Hoisted helpers: the briefing table and the mission lists read them during the first render.
-function unlockedCampaignsV188(list) { return filterQueensCampaignsV188(saveSystem.data, filterColonyCampaignsV188(saveSystem.data, filterAct5CampaignsV188(saveSystem.data, filterUnlockedCampaignsV188(saveSystem.data, filterStoryQuaiNordCampaignsV188(saveSystem.data, filterAddedMissionsV188(saveSystem.data, list)))))); }
+function unlockedCampaignsV188(list) { return filterAnnexCampaignsV188(saveSystem.data, filterQueensCampaignsV188(saveSystem.data, filterColonyCampaignsV188(saveSystem.data, filterAct5CampaignsV188(saveSystem.data, filterUnlockedCampaignsV188(saveSystem.data, filterStoryQuaiNordCampaignsV188(saveSystem.data, filterAddedMissionsV188(saveSystem.data, list))))))); }
 function storyStateV188() { return deriveStoryWithAct5V188(saveSystem.data, { language: document.documentElement.lang === 'en' ? 'en' : 'fr' }); }
 function act5LangV188() { return document.documentElement.lang === 'en' ? 'en' : 'fr'; }
 let act5LoaderInstanceV188 = null;
@@ -2633,6 +2645,7 @@ function renderCommandMissionsV110() {
   renderColonyReconstructionV188();
   renderStationFrontV188();
   renderQueensPanelV188();
+  annexUiV188.render(byId('side-campaigns-annex-v188'));
   renderCrewQuestsPanelV188();
   renderAct5PanelV188();
   renderAddedOutcomesPanelV188();
@@ -2842,9 +2855,13 @@ function settleJumpArrivalExtrasV188(settlement) {
   // V188 spec 011: the first arrival in the orbit of an open arc (Nacre-7, Echo Basin, TR-0), in the same transaction.
   const queensArrivalV188 = recordQueensArrivalV188(saveSystem.data, settlement);
   if (queensArrivalV188) pushCampaignTravelMessageV188(saveSystem.data, queensArrivalV188);
+  // V188 spec 016: the same record for campaigns 2-5.
+  for (const message of recordAnnexArrivalsV188(saveSystem.data, settlement)) pushCampaignTravelMessageV188(saveSystem.data, message);
   // The seized royal egg hatches when the crew wakes above TR-0: the hub's own quarantine crisis (same transaction).
   if (queensEggCrisisDueV188(saveSystem.data) && startQueensEggCrisisV188(saveSystem.data, createForcedHubCrisisV188))
     settlement.result = `${settlement.result} ${QUEENS_EGG_CRISIS_NOTICE_V188[document.documentElement.lang === 'en' ? 'en' : 'fr']}`;
+  const annexCrisisV188 = syncAnnexCrisesV188(saveSystem.data, createForcedHubCrisisV188);
+  if (annexCrisisV188) settlement.result = `${settlement.result} ${annexCrisisV188.notice[document.documentElement.lang === 'en' ? 'en' : 'fr']}`;
   return lateV188.length;
 }
 
@@ -4261,6 +4278,8 @@ function startMissionRuntimeNowV62(context, insertionHandoverV188 = null) {
     storyQuaiNordV188: { completed: [...(saveSystem.data.galaxy?.completedCampaignIds || [])].filter(id => id === 'story-quai-nord') },
     // V188: the other missions of bible §5.9-§5.10 (a replay records nothing).
     addedMissionsV188: { completed: [...(saveSystem.data.galaxy?.completedCampaignIds || [])].filter(id => ADDED_MISSION_IDS_V188.includes(id)) },
+    // V188 spec 016: improved filters, early-exposure treatments left, extra pressure at the test bench.
+    annexCampaignsV188: annexStartOptionsV188(saveSystem.data, campaign.id),
     arbiterProgressV190: saveSystem.data.xenoArbiterV190,
     seed: levelSeed.seed,
     world: { ...world, ...worldState },
@@ -4461,6 +4480,9 @@ function launchCampaign(campaign = null, options = {}) {
   // V188 spec 011: « La Saison des Reines » follows its call, the Tantalus orbit of Nacre-7 and the arc order.
   const queensLockV188 = activeOperation ? null : queensLockReasonV188(saveSystem.data, campaign.id);
   if (queensLockV188) { toast(queensLockTextV188(queensLockV188, document.documentElement.lang)); return false; }
+  // V188 spec 016: the missions of campaigns 2-5 follow their call, their orbit and their arc.
+  const annexLockedV188 = activeOperation ? null : annexLockV188(saveSystem.data, campaign.id);
+  if (annexLockedV188) { toast(annexLockedV188.text[document.documentElement.lang === 'en' ? 'en' : 'fr']); return false; }
   // V188 campaign combat lot C: « Le quai nord » opens after Act II (bible §5.10).
   const quaiNordLockV188 = activeOperation ? null : storyQuaiNordLockReasonV188(saveSystem.data, campaign.id);
   if (quaiNordLockV188) { toast(storyQuaiNordLockTextV188(quaiNordLockV188, document.documentElement.lang)); return false; }
@@ -4664,6 +4686,8 @@ function finalizeOperation(success, event = {}, reason = success ? 'objective' :
   const act5ChangeV188 = applyAct5OperationResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId });
   // V188 spec 011: a mission of « La Saison des Reines » completed while the campaign is accepted advances its arc.
   const queensChangeV188 = applyQueensOperationResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId });
+  // V188 spec 016: same rule for campaigns 2-5; Éloïse's nexus hands over the conclusion the player chose there.
+  const annexChangeV188 = applyAnnexOperationResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId, result: engine.annexMissionResultV188?.() || null, hiveEnding: engine.hiveV131?.ending || null });
   // V188 owner decision 2026-11-23, round 4 (P-6): a successful mission brings fuel back (capped return).
   outcome.fuelPaidV188 = applyMissionFuelReturnV188(candidate, { success: resolvedSuccess });
   // V188 debrief: the amounts the hub actually receives (before the transit clock runs).
@@ -4692,6 +4716,7 @@ function finalizeOperation(success, event = {}, reason = success ? 'objective' :
   if (addedMissionV188?.text) toast(addedMissionV188.text);
   if (asphodeleContractV188) toast(asphodeleContractEffectTextV188(candidate, asphodeleContractV188, document.documentElement.lang === 'en' ? 'en' : 'fr'));
   if (queensChangeV188?.kind === 'contract') toast(document.documentElement.lang === 'en' ? `${world?.name || 'Nacre-7'}: local contract done (${queensCampaignNameV188(operation.campaignId, 'en')} ×${queensChangeV188.count}).` : `${world?.name || 'Nacre-7'} : contrat local accompli (${queensCampaignNameV188(operation.campaignId, 'fr')} ×${queensChangeV188.count}).`);
+  if (annexChangeV188?.kind === 'contract') toast(`${missionNameV188(campaign)} ×${annexChangeV188.count}`);
   if (act5ChangeV188?.kind === 'bridge-default') toast(ACT5_BRIDGE_TEXT_V188.results.timeout[document.documentElement.lang === 'en' ? 'en' : 'fr']);
   for (const change of questChangeV188 || []) {
     const questToastV188 = getCrewQuestV188(change.id)?.toastText?.[document.documentElement.lang === 'en' ? 'en' : 'fr'];
@@ -5484,6 +5509,8 @@ function handleHubAction(interaction) {
       // V188 spec 015: a mid-route « deck alert » ends with the hub's own outcome; the trip may then resume at the pod.
       voyageUiV188.onCrisisEnded(result.crisis?.id || interaction.crisisId);
       // V188 spec 011: the seized royal egg's crisis ends with the hub's own outcome (creature neutralised, or team extracted).
+      if (resolveAnnexCrisisV188(saveSystem.data, result.crisis?.id || interaction.crisisId, result.outcome)) { saveSystem.commit(); renderAll();
+        toast(document.documentElement.lang === 'en' ? 'Alert over aboard. Report to the briefing table.' : 'Alerte terminée à bord. Rendez-vous à la table de briefing.'); }
       if (resolveQueensEggCrisisV188(saveSystem.data, result.crisis?.id || interaction.crisisId, result.outcome)) {
         saveSystem.commit(); renderAll();
         toast(document.documentElement.lang === 'en' ? 'Quarantine deck secured. Report to the briefing table.' : 'Pont de quarantaine sécurisé. Rendez-vous à la table de briefing.');

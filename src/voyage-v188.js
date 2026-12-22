@@ -7,7 +7,7 @@
 // arrival, `arriveVoyageV188`). A save written at any step resumes at that step.
 //
 // Numbers marked [PROPOSÉ] are project choices (bible §13.8). ARGOS is the project's ship computer (§1).
-import { WORLDS } from './content-core-v50.js';
+import { WORLDS } from './worlds-v188.js';
 import { getJumpReadinessV115, prepareJumpV116, confirmJumpV115, getShipWorldIdV116, JUMP_CHARGE_MS_V116 } from './galaxy-jump-v115.js';
 import { applyJumpTravelTimeV188, infestationJumpGuidanceV188 } from './galaxy-travel-v188.js';
 import { landingSiteCatalogueV188 } from './landing-sites-v188.js';

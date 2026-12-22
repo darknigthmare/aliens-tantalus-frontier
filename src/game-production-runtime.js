@@ -84,6 +84,7 @@ import { withWaterV188 } from './water-v188.js';
 import { withLevelArchitectureV188 } from './level-architecture-v188.js';
 import { withNextGenRenderV188 } from './next-gen-render-v188.js';
 import { withAddedMissionsV188 } from './added-missions-runtime-v188.js';
+import { withAnnexMissionsV188 } from './annex-missions-runtime-v188.js';
 
 export * from './game-production-core.js';
 
@@ -148,14 +149,16 @@ export function buildEnemyEncounterEligibility(enemy = {}, context = {}) {
 // every V188 presentation layer (handover, depth, castes, insertion safe zone, combat feel, tension
 // director), whose order and pinned adjacencies are unchanged. The added main mission « Le quai nord »
 // (story-quai-nord-v188.js, same lot) sits just inside it, on the same terms.
-// The sky, weather, dynamic light and picture streaming (V188, next-gen-render-v188.js) sit just outside the
+// The sky, weather, dynamic light and picture streaming (V188, next-gen-render-v188.js) sit just inside the
 // VFX: above every level runtime whose backdrop, decks and foreground they complete, under the layers whose
 // adjacencies the other suites pin. Presentation only.
 // The in-level dropship handover (V188) wraps every mission layer: while it
 // withholds control nothing below it runs, so mission time (and with it the
 // insertion grace) only starts when control is given, and it can hold the
 // mission-complete event of any mode until the boarding is over.
-export class GameEngine extends withMissionDropshipHandoverV188(withMissionDepthRoomsV188(withQz17LevelDressingV188(withCasteBehaviorsV188(withInsertionSafeZoneV188(withRunOptionsRuntimeV188(withAsphodeleMissionDressingV188(withWaterV188(withLevelArchitectureV188(withNextGenRenderV188(withWeatherPlayV188(withVfxV188(withFranchiseFidelityV188(withGameplayGapsV188(withCombatFeelV188(withCreatureScaleV188(withFootstepCuesV188(withColonyMissionLevelsV188(withMissionObjectivePanelV188(withStationMissionLevelsV188(withTensionDirectorV188(withQueensMissionLevelsV188(withArbiterCampaignRuntimeV190(withColonySiegeV188(withStoryQuaiNordV188(withAddedMissionsV188(withFieldEquipmentV188(withMagazineRecoveryWorldV168(withSecondaryFireV188(withArsenalFeedsV188(withMotionTrackerV160(withArchiveRelayPresentationV160(withAlien3ProductionV115(withForgeDecorationV141(withForgeMissionRuntimeV141(withMissionLayerMatteV188(V158ProductionEngine)))))))))))))))))))))))))))))))))))) {
+// The missions of the annex campaigns 2-5 (V188, annex-missions-runtime-v188.js, spec 016) sit just outside the
+// north quay and the added missions, on the same terms: each layer only wakes for its own campaigns.
+export class GameEngine extends withMissionDropshipHandoverV188(withMissionDepthRoomsV188(withQz17LevelDressingV188(withCasteBehaviorsV188(withInsertionSafeZoneV188(withRunOptionsRuntimeV188(withAsphodeleMissionDressingV188(withWaterV188(withLevelArchitectureV188(withNextGenRenderV188(withWeatherPlayV188(withVfxV188(withFranchiseFidelityV188(withGameplayGapsV188(withCombatFeelV188(withCreatureScaleV188(withFootstepCuesV188(withColonyMissionLevelsV188(withMissionObjectivePanelV188(withStationMissionLevelsV188(withTensionDirectorV188(withQueensMissionLevelsV188(withArbiterCampaignRuntimeV190(withColonySiegeV188(withAnnexMissionsV188(withStoryQuaiNordV188(withAddedMissionsV188(withFieldEquipmentV188(withMagazineRecoveryWorldV168(withSecondaryFireV188(withArsenalFeedsV188(withMotionTrackerV160(withArchiveRelayPresentationV160(withAlien3ProductionV115(withForgeDecorationV141(withForgeMissionRuntimeV141(withMissionLayerMatteV188(V158ProductionEngine))))))))))))))))))))))))))))))))))))) {
   updateEnemy(actor, delta) {
     // Observe final accepted displacement after every existing wrapper,
     // including insertion grace and depth holds. Their order is unchanged.

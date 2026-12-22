@@ -14,6 +14,7 @@ import { Act5AssetLoaderV188, act5CinematicSourcesV188, drawAct5DialogueV188 } f
 import { biologicalCinematicSourcesV188, drawBiologicalBackgroundV188, drawBiologicalShotV188, drawBiologicalHelmetHudV188 } from './biological-art-v188.js';
 import { prologueCinematicSourcesV188, drawPrologueBackgroundV188, drawPrologueSetArtV188, drawPrologueShotV188 } from './prologue-art-v188.js';
 import { QUEENS_CINEMATICS_V188, drawQueensShotV188, queensCinematicSourcesV188 } from './queens-cinematics-v188.js';
+import { ANNEX_CINEMATICS_V188, drawAnnexShotV188, drawAnnexSceneV188, annexCinematicSourcesV188 } from './annex-cinematics-v188.js';
 // V188 spec 015: the jump sequences (full, short, mid-route wake), Canvas placeholders.
 import { VOYAGE_CINEMATICS_V188, drawVoyageShotV188, voyageCinematicSourcesV188, resetVoyageArtFailuresV190 } from './voyage-cinematics-v188.js';
 // V188: CIN-21, CIN-59, CIN-73, the CIN-50 reprise and the aft-quay variant of CIN-10 (added-cinematics-v188.js, Canvas placeholders).
@@ -221,6 +222,8 @@ export const CINEMATICS_V188 = Object.freeze({
   ...STATION_CINEMATICS_V188,
   // V188 spec 011: CQ-01 to CQ-06, « La Saison des Reines » (queens-cinematics-v188.js, Canvas placeholders).
   ...QUEENS_CINEMATICS_V188,
+  // V188 spec 016: the cinematics of the annex campaigns 2-5 (annex-cinematics-v188.js, Canvas).
+  ...ANNEX_CINEMATICS_V188,
   // V188 spec 015: the jump sequence of the Tantalus (voyage-cinematics-v188.js, Canvas placeholders).
   ...VOYAGE_CINEMATICS_V188,
   // V188: the cinematics of the added missions (bible §5.10) and the aft-quay arrival of QZ-17 (V-7d-b).
@@ -488,6 +491,7 @@ function drawSet(ctx, scene, { cast = null, time = 0, reducedMotion = false, spe
 }
 function background(ctx, images, scene, time, reducedMotion, { cast = null, speakerId = null, cinematicId = null } = {}) {
   const set = { cast, time, reducedMotion, speakerId, cinematicId };
+  if (drawAnnexSceneV188(ctx, scene, .8, reducedMotion ? 0 : time, W, H)) return;
   const prologue = () => drawPrologueBackgroundV188(ctx, images, cinematicId, scene, { time, reducedMotion });
   if (drawAddedCinematicBackgroundV188(ctx, images, cinematicId, scene, { time, reducedMotion, W, H })) return;
   if (drawAct5DialogueV188(ctx, cinematicId, scene, { images, time, reducedMotion })) return;
@@ -824,6 +828,7 @@ export function drawCinematicFrameV188(ctx, id, time, { images = {}, ImageCtor =
     default:
       if (drawAddedCinematicShotV188(ctx, current, { images, local, progress, lang, reducedMotion, caption: (text, y) => caption(ctx, text, y), W, H })) break;
       if (drawQueensShotV188(ctx, current, { local, progress, lang, reducedMotion, caption: (text, y) => caption(ctx, text, y), W, H })) break;
+      if (drawAnnexShotV188(ctx, current, { local, progress, lang, reducedMotion, caption: (text, y) => caption(ctx, text, y), W, H })) break;
       if (drawVoyageShotV188(ctx, current, { images, ImageCtor, local, progress, lang, reducedMotion, context, caption: (text, y) => caption(ctx, text, y), W, H })) break;
       drawStationShotV188(ctx, current, { images, local, progress, lang, reducedMotion, caption: (text, y) => caption(ctx, text, y), W, H }); break;
   }
@@ -873,9 +878,10 @@ export class CinematicPlayerV188 {
     const addedSources = addedCinematicSourcesV188(id); // V188 added cinematics: the UD-4L painting for the aft quay, primitives otherwise
     const prologueSources = prologueCinematicSourcesV188(id);
     const queensSources = queensCinematicSourcesV188(id); // V188 spec 011: primitives only, no image source
+    const annexSources = annexCinematicSourcesV188(id); // V188 spec 016: Canvas only
     const voyageSources = voyageCinematicSourcesV188(id); // The cryo room only; V190 sources load by phase.
     if (voyageSources) resetVoyageArtFailuresV190(this.images);
-    const sources = new Set(stationSources || act5Sources || biologicalSources || prologueSources || queensSources || voyageSources || addedSources || Object.values(CINEMATIC_IMAGES_V188));
+    const sources = new Set(stationSources || act5Sources || biologicalSources || prologueSources || queensSources || annexSources || voyageSources || addedSources || Object.values(CINEMATIC_IMAGES_V188));
     for (const entry of CINEMATICS_V188[id]?.shots || []) {
       const profile = entry.line?.crewId ? getNpcDialoguePortraitV168(entry.line.crewId) : null; if (profile) sources.add(profile.source);
       const colony = !entry.line?.crewId ? getColonyPortraitV188(entry.line?.speaker) : null;

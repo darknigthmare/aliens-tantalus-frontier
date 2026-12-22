@@ -2070,6 +2070,12 @@ Lieu : monde forestier pâle, presque sans vent. Une base Hyperdyne / W-Y a reli
 
 Outil de commande d'arrêt synthétique, main-d'œuvre synthétique pour Asphodèle (si cuves gardées), recrue possible : **Marta Oyelaran** (ingénieure), entrées de bestiaire synthétiques.
 
+### 15.12 État de production — [PARTIEL] V188 (spec 016, 2026-12-22)
+
+Jouable de bout en bout, en français et en anglais : appel, missions, annexes, contrats, choix, films, quêtes liées et fins. Données : `src/annex-synth-v188.js`. Les chapitres *Le faux fils* (3.2) et *Éloïse* (3.3-3.4) sont repris à leur place. Mécanique propre : la commande d’arrêt, qui éteint un synthétique dans le dos sans le détruire. L’interlude demande un isolement total, partiel ou nul des relais, puis ECHO-A garde l’armurerie ; les quatre fins de §15.9 sont atteintes selon la conclusion du chapitre Éloïse.
+
+« Partiel » : personnages propres, décors et films sont dessinés en Canvas ou reprennent des planches existantes ; aucune image n’a été générée. Valeurs, étapes et répliques sont **[PROPOSÉ]**. Reste : planches dédiées, équilibrage par une personne, relecture anglaise (`specs/016-campagnes-annexes/tasks.md`).
+
 ---
 
 ## 16. Campagne annexe 3 — « Les Bâtisseurs »
@@ -2192,6 +2198,12 @@ Lieu : monde froid et sans vie apparente. Une structure en forme de dôme taill�
 
 Scanner de contamination (détecte le Pathogène), entrées de bestiaire Ingénieurs et Sauria, amélioration du scaphandre (froid extrême), recrue possible : **Grue** (si alliée sur deux campagnes).
 
+### 16.11 État de production — [PARTIEL] V188 (spec 016, 2026-12-22)
+
+Jouable de bout en bout, en français et en anglais : appel, missions, annexes, contrats, choix, films, quêtes liées et fins. Données : `src/annex-builders-v188.js`. 2.1 et 2.3 à 2.5 sont le chapitre *Pangaea* existant. Mécaniques propres : gravité faible dans l’épave, ampoules à ne pas casser, froid sur Hiéron, le Dormeur qu’aucune arme n’arrête. Les échantillons gardés à bord ouvrent une crise.
+
+« Partiel » : personnages propres, décors et films sont dessinés en Canvas ou reprennent des planches existantes ; aucune image n’a été générée. Valeurs, étapes et répliques sont **[PROPOSÉ]**. Reste : planches dédiées, équilibrage par une personne, relecture anglaise (`specs/016-campagnes-annexes/tasks.md`).
+
 ---
 
 ## 17. Campagne annexe 4 — « Fièvre noire »
@@ -2308,6 +2320,12 @@ Lieu : station de recherche et de défense W-Y en orbite haute ; elle contrôle 
 ### 17.10 Récompenses
 
 Traitement d'exposition précoce (consommable), masques améliorés, entrées de bestiaire Pathogène, recrue possible : **Dr Hana Szabo** (médecin).
+
+### 17.11 État de production — [PARTIEL] V188 (spec 016, 2026-12-22)
+
+Jouable de bout en bout, en français et en anglais : appel, missions, annexes, contrats, choix, films, quêtes liées et fins. Données : `src/annex-fever-v188.js`. Orphée est le monde 08 du catalogue. Mécaniques propres : jauge d’exposition, sas de décontamination, triage avec résultat incertain. Embarquer une personne contaminée ouvre une crise biologique à bord.
+
+« Partiel » : personnages propres, décors et films sont dessinés en Canvas ou reprennent des planches existantes ; aucune image n’a été générée. Valeurs, étapes et répliques sont **[PROPOSÉ]**. Reste : planches dédiées, équilibrage par une personne, relecture anglaise (`specs/016-campagnes-annexes/tasks.md`).
 
 ---
 
@@ -2426,6 +2444,12 @@ Lieu : planète-forteresse industrielle. Fonderies, hangars d'essai de chargeurs
 ### 18.10 Récompenses
 
 Chargeur de combat (selon le modèle choisi), accès aux prototypes ATARAX (restreints), réfugiés de MIRE-9 et du *Bonne-Espérance* pour Port-Méridien, recrue possible : **Capitaine Rask** (ancien de la compagnie).
+
+### 18.11 État de production — [PARTIEL] V188 (spec 016, 2026-12-22)
+
+Jouable de bout en bout, en français et en anglais : appel, missions, annexes, contrats, choix, films, quêtes liées et fins. Données : `src/annex-bench-v188.js`. 1.4, 3.2, 3.3 et 3.6 sont les chapitres existants *Nostromo* (archive MIRE 001), Z-110, A.T.A.X.-Q et *Talos*. Mécaniques propres : murs mobiles, chirurgie d’urgence, dossier QZ17. Remettre le dossier à l’ICC demande six pièces et l’arrestation de Halloran.
+
+« Partiel » : personnages propres, décors et films sont dessinés en Canvas ou reprennent des planches existantes ; aucune image n’a été générée. Valeurs, étapes et répliques sont **[PROPOSÉ]**. Reste : planches dédiées, équilibrage par une personne, relecture anglaise (`specs/016-campagnes-annexes/tasks.md`).
 
 ---
 
@@ -3244,6 +3268,8 @@ Elles se jouent surtout au hub, avec des PNJ **[PRÉSENT]**. Besoins **[À CRÉE
 
 ## 31. Campagne annexe 2 — Directive zéro
 
+> **État au 2026-12-22 (spec 016).** Liste d’origine conservée. Les actions et systèmes marqués **[À CRÉER]** ci-dessous existent en jeu ; les décors, props et VFX existent en dessin Canvas **[PROPOSÉ]**. Les personnages et animations dédiés restent à produire (T009).
+
 ### 31.1 Arc 1 · Sable Meridian
 
 **Socle de l'arc :** désert, dunes, relais de Sel-Blanc, oasis **[À CRÉER]** ; caravane minière (`crucible-caravan-crawler` **[PRÉSENT]**) ; synthétiques Seegson (`working-joe-combat-sheet`, `seegson-security` **[PRÉSENT]**) ; `caravan-stalker`, `dust-runner` **[PRÉSENT]** ; colons du désert **[À CRÉER]**.
@@ -3295,6 +3321,8 @@ Elles se jouent surtout au hub, avec des PNJ **[PRÉSENT]**. Besoins **[À CRÉE
 
 ## 32. Campagne annexe 3 — Les Bâtisseurs
 
+> **État au 2026-12-22 (spec 016).** Liste d’origine conservée. Les actions et systèmes marqués **[À CRÉER]** ci-dessous existent en jeu ; les décors, props et VFX existent en dessin Canvas **[PROPOSÉ]**. Les personnages et animations dédiés restent à produire (T009).
+
 **Socle commun :** échelle surhumaine des Ingénieurs ; ampoules de Pathogène (intactes, fendues, brisées) **[À CRÉER]** ; glyphes et fresques (au moins 6 panneaux) **[À CRÉER]** ; néomorphe **[PRÉSENT]** (`neomorph-locomotion-sheet`), protomorph et `deacon-line` **[PRÉSENT]** ; Dr Viret et expédition **[À CRÉER]** ; Grue et récupérateurs **[À CRÉER]**.
 
 | Mission | Décors / props | Personnages / ennemis | Animations | VFX | Actions |
@@ -3315,6 +3343,8 @@ Elles se jouent surtout au hub, avec des PNJ **[PRÉSENT]**. Besoins **[À CRÉE
 
 ## 33. Campagne annexe 4 — Fièvre noire
 
+> **État au 2026-12-22 (spec 016).** Liste d’origine conservée. Les actions et systèmes marqués **[À CRÉER]** ci-dessous existent en jeu ; les décors, props et VFX existent en dessin Canvas **[PROPOSÉ]**. Les personnages et animations dédiés restent à produire (T009).
+
 **Socle commun :** jauge de contamination, masques et filtres (interface et équipement) **[À CRÉER]** ; `pathogen-containment-projector` **[PRÉSENT]** ; `pathogen-mimic`, `abomination-pathogen-brute`, néomorphe, protomorph **[PRÉSENT]** ; planche `pathogen-fauna-animation-sheet.png` **[PRÉSENT]** ; Dr Szabo, Moreau, colons de Pallas Rift **[À CRÉER]**.
 
 | Mission | Décors / props | Personnages / ennemis | Animations | VFX | Actions |
@@ -3332,6 +3362,8 @@ Elles se jouent surtout au hub, avec des PNJ **[PRÉSENT]**. Besoins **[À CRÉE
 ---
 
 ## 34. Campagne annexe 5 — Le banc d'essai
+
+> **État au 2026-12-22 (spec 016).** Liste d’origine conservée. Les actions et systèmes marqués **[À CRÉER]** ci-dessous existent en jeu ; les décors, props et VFX existent en dessin Canvas **[PROPOSÉ]**. Les personnages et animations dédiés restent à produire (T009).
 
 | Mission | Décors / props | Personnages / ennemis | Animations | VFX | Actions |
 | --- | --- | --- | --- | --- | --- |

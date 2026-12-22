@@ -1,5 +1,5 @@
 // Static offline shell. The release builder verifies local imports and stamps this cache.
-const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-revue-e-rendu-meteo-webgl-niveaux-eau-modeles-sauria-paysage';
+const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-revue-e-rendu-meteo-webgl-niveaux-eau-modeles-sauria-paysage-campagnes-annexes';
 const SHELL = Object.freeze([
   '/assets/openai/xeno-trials-v250/humanoid/drive-engineer-chair-suit-low-evade-atlas-v250.png',
   '/assets/openai/xeno-trials-v250/humanoid/engineer-armorsuit-heavy-guard-atlas-v250.png',
@@ -777,6 +777,20 @@ const SHELL = Object.freeze([
   '/src/side-campaign-queens-v188.js',
   '/src/queens-cinematics-v188.js',
   '/src/queens-crew-quests-v188.js',
+  '/src/annex-worlds-v188.js',
+  '/src/worlds-v188.js',
+  '/src/annex-mission-kit-v188.js',
+  '/src/annex-synth-v188.js',
+  '/src/annex-builders-v188.js',
+  '/src/annex-fever-v188.js',
+  '/src/annex-bench-v188.js',
+  '/src/annex-missions-v188.js',
+  '/src/annex-missions-runtime-v188.js',
+  '/src/annex-art-v188.js',
+  '/src/annex-campaigns-v188.js',
+  '/src/annex-campaigns-ui-v188.js',
+  '/src/annex-cinematics-v188.js',
+  '/src/annex-crew-quests-v188.js',
   '/src/asphodele-missions-v188.js',
   '/src/asphodele-hub-v188.js',
   '/src/asphodele-hub-slots-v188.js',

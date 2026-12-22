@@ -801,6 +801,18 @@ const compilePatterns = patterns => Object.entries(patterns).map(([fr, en]) => {
   return { regex: new RegExp(source + '$', 'su'), order, en, upperRegex: new RegExp(source.toUpperCase() + '$', 'su') };
 }).sort((a, b) => b.regex.source.length - a.regex.source.length);
 
+// V188 spec 016: modules that carry their own French and English register them here (annex campaigns, new worlds).
+const extraPairs = new Map();
+export function registerCatalogPairsV188(pairs = []) {
+  for (const [fr, en] of pairs) if (typeof fr === 'string' && fr && typeof en === 'string' && en) { extraPairs.set(fr, en); if (exact.size) addPair(fr, en); }
+  cache.clear();
+}
+function addPair(fr, en) {
+  if (exact.has(fr)) return; // the reviewed catalogue keeps the last word
+  exact.set(fr, en); english.add(en);
+  if (fr !== fr.toUpperCase()) { upper.set(fr.toUpperCase(), en.toUpperCase()); english.add(en.toUpperCase()); }
+}
+
 /** Fill the lookup tables from a catalog module (exported for tests). */
 export function useCatalogV185({ EN_CATALOG_V185: catalog = {}, EN_PATTERNS_V185: patterns = {} } = {}) {
   exact.clear(); upper.clear(); english.clear(); cache.clear();
@@ -808,6 +820,7 @@ export function useCatalogV185({ EN_CATALOG_V185: catalog = {}, EN_PATTERNS_V185
     exact.set(fr, en); english.add(en);
     if (fr !== fr.toUpperCase()) { upper.set(fr.toUpperCase(), en.toUpperCase()); english.add(en.toUpperCase()); }
   }
+  if (exact.size) for (const [fr, en] of extraPairs) addPair(fr, en);
   compiled = compilePatterns(patterns);
   return autoCatalogSizeV185();
 }

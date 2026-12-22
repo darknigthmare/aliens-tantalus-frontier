@@ -12,6 +12,7 @@
 import { JUMP_TRAVEL_DAYS_V188 } from './galaxy-travel-v188.js';
 // V188 spec 011: the side-campaign calls (kind 'campaign') use the same journal; texts in the campaign module.
 import { QUEENS_MESSAGE_TEXT_V188, queensMessageVariantV188 } from './side-campaign-queens-v188.js';
+import { annexMessageTextV188 } from './annex-campaigns-v188.js'; // spec 016: the calls and arrivals of campaigns 2-5
 // V188 spec 015 (owner decision V-5): the stowaway put ashore writes once, on a later trip.
 import { VOYAGE_STOWAWAY_MESSAGE_V188, voyageStowawayV188 } from './voyage-stowaway-v188.js';
 
@@ -131,7 +132,7 @@ export const TRAVEL_MESSAGES_TEXT_V188 = Object.freeze({
 
 /** Display text for one message, in the current language; `worldName(id)` names a world. */
 export function travelMessageTextV188(message, save, language = 'fr', worldName = id => id) {
-  const lang = L(language), text = message?.kind === 'campaign' ? QUEENS_MESSAGE_TEXT_V188[queensMessageVariantV188(message)] : TEXT[message?.kind];
+  const lang = L(language), text = message?.kind === 'campaign' ? QUEENS_MESSAGE_TEXT_V188[queensMessageVariantV188(message)] || annexMessageTextV188(message) : TEXT[message?.kind];
   if (!text) return null;
   const now = message.worldId ? worldOf(save, message.worldId) : null;
   const delay = message.receivedDay - message.sentDay;
@@ -151,7 +152,7 @@ export const travelArrivalNoticeV188 = (count, language = 'fr') => fill(TRAVEL_M
 
 /** V188 spec 011: files one side-campaign message (call or arrival) in the journal. Mutates the candidate save; true when added. */
 export function pushCampaignTravelMessageV188(save, message) {
-  if (!save || message?.kind !== 'campaign' || !queensMessageVariantV188(message)) return false;
+  if (!save || message?.kind !== 'campaign' || !queensMessageVariantV188(message) && !annexMessageTextV188(message)) return false;
   const state = normalizeTravelMessagesV188(save.travelMessagesV188);
   if (state.messages.some(entry => entry.id === message.id)) return false;
   state.messages = [...state.messages, message];

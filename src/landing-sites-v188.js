@@ -18,7 +18,7 @@
 // gallery hatch (the warehouse doorway lurker is 665 px away).
 // Distances in metres at 51 px per metre. Names, notes and effects are [PROPOSÉ].
 
-import { WORLDS } from './content-core-v50.js';
+import { WORLDS } from './worlds-v188.js';
 import { selectMissionTemplateV52, MISSION_LEVEL_TEMPLATES_V52 } from './mission-levels-v52.js';
 
 const t = (fr, en) => Object.freeze({ fr, en });
@@ -116,6 +116,7 @@ const valid = id => typeof id === 'string' && /^[a-z0-9-]{1,40}$/.test(id);
 export function landingSiteCatalogueV188(campaign) {
   const id = campaign?.id;
   if (typeof id !== 'string' || !WORLDS.some(world => world.id === campaign.worldId)) return [];
+  if (campaign.annexCampaignV188) return []; // spec 016: each of these missions stages its own arrival, one site
   if (Array.isArray(campaign?.landingSitesV188)) return []; // an explicit declaration is read by voyage-v188.js as before
   if (LANDING_SINGLE_SITE_REASONS_V188[id] || STAGED_IDS_V188.includes(id) || STAGED_ARRIVAL.test(id) && !STORY_SITES_V188[id]) return [];
   const template = LANDING_TEMPLATE_SITES_V188[templateOf(campaign)];
