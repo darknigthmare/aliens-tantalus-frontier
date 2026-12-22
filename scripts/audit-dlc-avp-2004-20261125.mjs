@@ -4478,7 +4478,7 @@ export const WEATHER_PLAY_SUCCESSORS_20261223 = Object.freeze({
   }),
   'sw.js': Object.freeze({
     previousSha256: '4371b672f73cb8a267cfa691dbf1fa4d531a85975a193a03b510decc6679ee46',
-    currentSha256: '419b1a6ee01c1c6dcb5a737790cbdab3ca7dbacd5580af1891163e9ca00105e9'
+    currentSha256: '2bc0beddaada6711d8d99110a5322bf3486a7689e251340739a7ee411bd215ec'
   })
 });
 export function reviewedWeatherPlay20261223(path, endpoint) {

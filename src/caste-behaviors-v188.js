@@ -67,7 +67,8 @@ import { isEnemyBatchCombatV66 } from './enemy-batch-combat-v66.js';
 import { ENEMIES } from './content.js';
 import { COLONY_SIEGE_RULES_V188 } from './colony-siege-v188.js';
 import { INTERLUDE_HUNT_RULES_V188 } from './hub-interlude-hunt-v188.js';
-import { CRAWLER_ID_V188, CRAWLER_CASTE_V188, applyCrawlerBodyV188, crawlerCampaignAdmittedV188, drawCrawlerPlaceholderV188, crawlerAmbientChapterV188, crawlerAmbientTotalV188,
+import { drawCrawlerBodyV188 } from './crawler-paint-v188.js';
+import { CRAWLER_ID_V188, CRAWLER_CASTE_V188, applyCrawlerBodyV188, crawlerCampaignAdmittedV188, crawlerAmbientChapterV188, crawlerAmbientTotalV188,
   crawlerAmbientExtraVentV188, drawCrawlerAmbientVentV188, CRAWLER_AMBIENT_LEAVE_V188, CRAWLER_AMBIENT_EXTRA_VENTS_V188 } from './crawler-caste-v188.js';
 import { resolveMissionRegisterV188 } from './mission-register-v188.js';
 
@@ -194,10 +195,10 @@ export function withCasteBehaviorsV188(Base) {
       if (enemy?.crawlerV188 && ctx?.save) {
         if (enemy.dormant || !enemy.alive && !(enemy.deathClock > 0)) return undefined;
         const reducedMotion = Boolean(this.accessibilityRuntime?.reducedMotion || this.reducedMotion);
-        if (enemy.casteV188?.mode !== 'ceiling') return drawCrawlerPlaceholderV188(ctx, enemy, { reducedMotion });
+        if (enemy.casteV188?.mode !== 'ceiling') return drawCrawlerBodyV188(ctx, enemy, { reducedMotion });
         const cy = finite(enemy.y) + finite(enemy.h) / 2;
         ctx.save(); ctx.translate(0, cy * 2); ctx.scale(1, -1);
-        try { return drawCrawlerPlaceholderV188(ctx, enemy, { reducedMotion }); } finally { ctx.restore(); }
+        try { return drawCrawlerBodyV188(ctx, enemy, { reducedMotion }); } finally { ctx.restore(); }
       }
       if (enemy?.casteV188?.mode !== 'ceiling' || !ctx?.save) {
         const result = super.drawEnemy(ctx, enemy);

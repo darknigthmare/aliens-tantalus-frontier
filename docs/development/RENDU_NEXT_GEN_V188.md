@@ -64,7 +64,7 @@ Demande du propriétaire du 2026-12-22 : meilleure eau, meilleurs modèles sans 
 
 **Eau** — `src/water-v188.js` : surface à ressorts (vagues, remous des pas, des chutes et des tirs), réfraction, reflet, caustiques, écume, gouttes ; bassins tenus par la roche, fuites avec leur tuyau percé. Dégâts et ralentissement inchangés. Option `waterV188: false`.
 
-**Modèles** — `src/model-paint-v188.js` et `src/machine-paint-v188.js` : M577, Crawler, robots de combat (4 configurations, jambes articulées), boss de siège, Sauria (7 castes, hôtes sains, nids, colosse), cloche de plongée, consoles, portiques, caisses et panneaux destructibles, trappes, preuves, relais électriques, bornes d'ascenseur, fougères. Mêmes boîtes et mêmes ancrages qu'avant.
+**Modèles** — `src/model-paint-v188.js`, `src/machine-paint-v188.js` et `src/crawler-paint-v188.js` : M577, Crawler, robots de combat (4 configurations, jambes articulées), boss de siège, Sauria (7 castes, hôtes sains, nids, colosse), cloche de plongée, consoles, portiques, caisses et panneaux destructibles, trappes, preuves, relais électriques, bornes d'ascenseur, fougères. Mêmes boîtes et mêmes ancrages qu'avant.
 
 Coût, médiane de `draw` sur trois passages, Chromium sans carte graphique, même page :
 

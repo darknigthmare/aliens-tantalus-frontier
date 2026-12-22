@@ -665,6 +665,7 @@ const SHELL = Object.freeze([
   '/src/water-v188.js',
   '/src/model-paint-v188.js',
   '/src/machine-paint-v188.js',
+  '/src/crawler-paint-v188.js',
   '/src/cloud-field-v188.js',
   '/src/mission-image-store-v188.js',
   '/src/next-gen-render-v188.js',
