@@ -948,3 +948,20 @@ recovery.push([WEATHER_PLAY_SUCCESSORS_20261223, {
   }
 }]);
 // END POST-PASSE-12 RECOVERY WEATHER_PLAY_SUCCESSORS_20261223
+// BEGIN POST-PASSE-12 RECOVERY SAURIA_LANDSCAPE_SUCCESSORS_20261224
+import { SAURIA_LANDSCAPE_SUCCESSORS_20261224 } from './audit-dlc-avp-2004-20261125.mjs';
+recovery.push([SAURIA_LANDSCAPE_SUCCESSORS_20261224, {
+  "docs/development/QUESTIONS_PROPRIETAIRE_V188.md": {
+    "7889dbe5d3962bbc4dca78310b380d36812781b09fb2fe72de8a9b48c3b31997": [[0, 210684], "- **RN-6 [ART].** Les silhouettes dessinées par le code (robots, boss de siège, Sauria, cloche) conviennent-elles, ou faut-il les rapprocher d'une référence précise ? Elles sont [PROPOSÉ].\n"]
+  },
+  "scripts/verify-audit-v143.mjs": {
+    "a9ac97c2ef11a12d71448ba2726cdafa1c64114f70be7d2124d38b415b393128": [[0, 20062], "  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-revue-e-rendu-meteo-webgl-niveaux-eau-modeles');\n", [20286, 48659]]
+  },
+  "src/ecosystem-missions-v131.js": {
+    "2ba0d226c219ad785cb3e28ea515e7b04de0fe100781196736c61ec19d7db43d": ["import { canPaintV188, drawConsoleV188, drawFernV188, drawSauriaV188 } from './machine-paint-v188.js';\n", [144, 56396], "        if (painted) drawSauriaV188(ctx, actor, { shape: caste?.shape, healthy, target, boss, windup: actor.windup > 0 }, (Number(this.animationTime) || 0) + actor.x * .013);\n", [56663, 61235]]
+  },
+  "sw.js": {
+    "2bc0beddaada6711d8d99110a5322bf3486a7689e251340739a7ee411bd215ec": [[0, 91], "const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-revue-e-rendu-meteo-webgl-niveaux-eau-modeles';\n", [300, 34492], [34523, 73421]]
+  }
+}]);
+// END POST-PASSE-12 RECOVERY SAURIA_LANDSCAPE_SUCCESSORS_20261224
