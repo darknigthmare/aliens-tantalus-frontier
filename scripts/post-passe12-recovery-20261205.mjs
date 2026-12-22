@@ -1188,6 +1188,9 @@ recovery.push([FRANCHISE_FIGURES_SUCCESSORS_20261227, {
   "scripts/verify-weapon-franchise-v188.mjs": {
     "376dd3dccdbb08e89762db7e38c0600d2aa9b0775bd58683c4e83d58fa337476": [[0, 11363], "  assert.equal(ARSENAL_BRIDGED_WEAPON_IDS_V188.length, 94); // 75 through lot B + 19 bridged lot-C rows\n", [11481, 18360]]
   },
+  "scripts/verify-weapon-presentation-profiles-v124.mjs": {
+    "25b3f9cdba084cb82cbd3f77f0415a840c3c86b04e2a551227ab9d5f6a7b36e6": [[0, 71], "import { WEAPONS } from '../src/content-core-v50.js';\n", [116, 9567]]
+  },
   "src/apc-convoy-runtime-v121.js": {
     "9ba9a43944b83594851d6474235a06106c54a9221d20b1248d797630af0fb52c": ["import { VEHICLES } from './content-core-v50.js';\n", [47, 3382], "      super.start({ ...options, resumeState: undefined, vehicle: { ...base, hull: 340, cargo: 60 }, crew: [],\n", [3509, 17269], "      const enemy = this.createEnemy(profile, Number(entry.id.split('-')[1]), entry.spawnX, 570, { boss: role !== 'horde', keyCarrier: false });\n", [17541, 35183]]
   },

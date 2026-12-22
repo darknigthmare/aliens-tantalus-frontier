@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { WEAPONS } from '../src/content-core-v50.js';
+import { WEAPONS } from '../src/content.js';
 import { getWeaponPresentationProfileV124 as profile, WEAPON_PRESENTATION_PROFILES_V124, WEAPON_PRESENTATION_SOURCES_V124 } from '../src/weapon-presentation-profiles-v124.js';
 
 const named = name => WEAPONS.find(weapon => weapon.name === name);

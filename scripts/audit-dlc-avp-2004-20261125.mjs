@@ -4828,6 +4828,10 @@ export const FRANCHISE_FIGURES_SUCCESSORS_20261227 = Object.freeze({
     previousSha256: '376dd3dccdbb08e89762db7e38c0600d2aa9b0775bd58683c4e83d58fa337476',
     currentSha256: '08f4599f3abe56bd8a5d58699e9b1e58cbc3239aa6edf17e053cc1dd1da22260'
   }),
+  'scripts/verify-weapon-presentation-profiles-v124.mjs': Object.freeze({
+    previousSha256: '25b3f9cdba084cb82cbd3f77f0415a840c3c86b04e2a551227ab9d5f6a7b36e6',
+    currentSha256: '683b3540f8f41af851c61b445c2ed1a23afe142bb78661315eb2856fdc0927bd'
+  }),
   'src/apc-convoy-runtime-v121.js': Object.freeze({
     previousSha256: '9ba9a43944b83594851d6474235a06106c54a9221d20b1248d797630af0fb52c',
     currentSha256: '1b7c775fecaf20b201d45b01214748cb14e86e0fe44e57b0cd67fdf7cb0deca6'
