@@ -1761,6 +1761,7 @@ const COLONY_REASONS_V188 = {
 // V188 (bible §6.3): Port-Méridien reconstruction table at the briefing table.
 function renderColonyReconstructionV188() {
   const host = byId('colony-reconstruction-v188'); if (!host) return;
+  renderOriginFileV188();
   const en = document.documentElement.lang === 'en', lang = en ? 'en' : 'fr', snapshot = colonySnapshotV188(saveSystem.data, lang);
   const title = document.createElement('h4');
   title.textContent = `${en ? 'PORT-MÉRIDIEN RECONSTRUCTION' : 'RECONSTRUCTION DE PORT-MÉRIDIEN'} · ${COLONY_TIERS_V188.find(tier => tier.id === (colonyLifeSnapshotV188(saveSystem.data, lang).free ? 'free' : snapshot.tier)).label[lang].toUpperCase()}`;
@@ -2734,7 +2735,6 @@ function renderCommandMissionsV110() {
     dossierHostV188.replaceChildren(title, list, signer);
   }
   renderColonyReconstructionV188();
-  renderOriginFileV188();
   renderStationFrontV188();
   renderQueensPanelV188();
   annexUiV188.render(byId('side-campaigns-annex-v188'));

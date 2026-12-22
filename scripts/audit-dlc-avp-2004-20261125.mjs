@@ -4575,7 +4575,7 @@ export const SAURIA_LANDSCAPE_SUCCESSORS_20261224 = Object.freeze({
   }),
   'src/app.js': Object.freeze({
     previousSha256: '572c55f77625186ec8acf2ce321592759ea48c28b4c3e5fb03039580b7872674',
-    currentSha256: '180063b67027853581967411037059455c449c3132a92bbaf78ebf2a5619ac50'
+    currentSha256: '45a26522e3ea0ca7474d8a105b5c532159ca3c195b41ece457c12cb8954b6b34'
   }),
   'src/content.js': Object.freeze({
     previousSha256: 'd44ce88086d728ece61c6196206aa70e93499e138726db2a9f0d51d48164987a',
