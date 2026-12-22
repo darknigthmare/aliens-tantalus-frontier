@@ -1,3 +1,4 @@
+import { canPaintV188, drawConsoleV188, drawFernV188, drawSauriaV188 } from './machine-paint-v188.js';
 import { buildMissionLevelV52, validateMissionTopologyV52, validateMissionPhysicalTopologyV57 } from './mission-levels-v52.js';
 import { validateMissionTopologyV58 } from './topology-coherence-v58.js';
 import { sweepProjectileAabbV83 } from './projectile-collision-v83.js';
@@ -669,6 +670,7 @@ export function withEcosystemMissionsV131(BaseEngine) {
       ctx.save();
       for (let index = 0; index < 20; index++) {
         const x = index * 110 - this.camera.x * .18 % 110;
+        if (prehistoric && canPaintV188(ctx)) { if (index % 2 === 0) { const at = index + 2 * Math.floor(this.camera.x * .18 / 220); drawFernV188(ctx, index * 110 - this.camera.x * .18 % 220, 590, 190 + (at * 37 % 11) * 13, at, (Number(this.animationTime) || 0), index % 4 ? '#2b4634' : '#35503a'); } continue; }
         ctx.fillStyle = prehistoric ? '#29403288' : '#49374566';
         ctx.beginPath(); ctx.ellipse(x, 500, prehistoric ? 25 : 44, 180 + index % 3 * 40, .14, 0, Math.PI * 2); ctx.fill();
       }
@@ -684,7 +686,8 @@ export function withEcosystemMissionsV131(BaseEngine) {
       const state = this.ecosystemV131;
       ctx.save(); ctx.font = '11px monospace';
       const marker = (prop, label, used, color = '#a4c8b3') => {
-        ctx.fillStyle = used ? '#29453a' : color; ctx.fillRect(prop.x - 16, prop.floorY - 48, 32, 48);
+        if (canPaintV188(ctx)) drawConsoleV188(ctx, prop.x - 16, prop.floorY - 48, 32, 48, { floor: prop.floorY, light: color, used, time: (Number(this.animationTime) || 0) });
+        else { ctx.fillStyle = used ? '#29453a' : color; ctx.fillRect(prop.x - 16, prop.floorY - 48, 32, 48); }
         ctx.fillStyle = '#d9e0ce'; ctx.fillText(label, prop.x - 50, prop.floorY - 59);
       };
       marker(props.supply, 'E · DÉPÔT', state.supplyTaken);
@@ -708,15 +711,17 @@ export function withEcosystemMissionsV131(BaseEngine) {
         ctx.save(); ctx.globalAlpha = !actor.alive ? .3 : actor.actionPhase === 1 ? .35 : 1;
         ctx.translate(actor.x + actor.w / 2, actor.y + actor.h);
         ctx.scale(actor.facing < 0 ? -1 : 1, 1);
-        const w = actor.w, h = actor.h;
+        const w = actor.w, h = actor.h, painted = canPaintV188(ctx);
+        if (painted) drawSauriaV188(ctx, actor, { shape: caste?.shape, healthy, target, boss, windup: actor.windup > 0 }, (Number(this.animationTime) || 0) + actor.x * .013);
         ctx.fillStyle = healthy ? '#8da77b' : target ? '#b47791' : boss ? '#787089' : '#3e766e';
         ctx.strokeStyle = actor.windup > 0 ? '#ffcb68' : healthy ? '#d8dea4' : '#b8c6bf'; ctx.lineWidth = actor.windup > 0 ? 4 : 2;
-        ctx.beginPath(); ctx.ellipse(0, -h * .48, w * .47, h * .39, target ? .18 : -.1, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        if (!target) {
+        ctx.beginPath(); ctx.ellipse(0, -h * .48, w * .47, h * .39, target ? .18 : -.1, 0, Math.PI * 2); if (!painted) ctx.fill(); if (!painted || actor.windup > 0) ctx.stroke();
+        if (!painted && !target) {
           ctx.beginPath(); ctx.moveTo(-w * .35, -h * .6); ctx.lineTo(-w * .88, -h * .2); ctx.lineTo(-w * .35, -h * .4); ctx.fill();
           ctx.fillRect(w * .25, -h * .8, w * .35, h * .22);
           ctx.fillRect(-w * .22, -h * .3, w * .12, h * .3); ctx.fillRect(w * .12, -h * .3, w * .12, h * .3);
         }
+        if (!painted) {
         if (boss || caste?.shape === 'plates' || caste?.shape === 'spikes') {
           for (let index = 0; index < (boss ? 7 : 4); index++) { const x = -w * .45 + index * w * .13;
             ctx.beginPath(); ctx.moveTo(x, -h * .78); ctx.lineTo(x + w * .08, -h * .98); ctx.lineTo(x + w * .13, -h * .72); ctx.fill(); ctx.stroke(); }
@@ -724,6 +729,7 @@ export function withEcosystemMissionsV131(BaseEngine) {
         if (caste?.shape === 'horns') { ctx.beginPath(); ctx.moveTo(w * .4, -h * .82); ctx.lineTo(w * .7, -h * .99); ctx.lineTo(w * .55, -h * .7); ctx.fill(); }
         if (caste?.shape === 'sail' || caste?.shape === 'wings' || caste?.shape === 'fin') {
           ctx.beginPath(); ctx.moveTo(-w * .3, -h * .5); ctx.lineTo(0, -h * 1.16); ctx.lineTo(w * .2, -h * .5); ctx.fill(); ctx.stroke();
+        }
         }
         ctx.restore();
       } else if (actor.windup > 0) {

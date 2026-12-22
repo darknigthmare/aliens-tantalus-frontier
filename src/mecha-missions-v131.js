@@ -1,3 +1,4 @@
+import { canPaintV188, drawGantryV188, drawSiegeBossV188 } from './machine-paint-v188.js';
 import { ENEMIES, LEVEL_SEEDS } from './content-core-v50.js';
 import { buildMissionLevelV52, validateMissionTopologyV52, validateMissionPhysicalTopologyV57 } from './mission-levels-v52.js';
 import { validateMissionTopologyV58 } from './topology-coherence-v58.js';
@@ -900,6 +901,8 @@ export function withMechaMissionsV131(Base) {
       if (!this.isMechaMissionV131() || !enemy.mechaBossV131) return super.drawEnemy(ctx, enemy);
       const { x, y, w, h } = enemy;
       ctx.save(); ctx.globalAlpha = enemy.alive ? 1 : Math.max(0, enemy.deathClock / 3);
+      if (canPaintV188(ctx)) drawSiegeBossV188(ctx, enemy, { titan: enemy.id === 'mecha-titan-v131', finish: this.mechaMissionV131.finishReady, windup: enemy.bossV131.windup > 0 }, (Number(this.animationTime) || 0));
+      else {
       ctx.fillStyle = '#24373a'; ctx.fillRect(x + w * 0.22, y + h * 0.28, w * 0.55, h * 0.48);
       ctx.fillStyle = '#506366'; ctx.fillRect(x + w * 0.1, y + h * 0.07, w * 0.7, h * 0.23);
       ctx.fillStyle = '#18312d'; ctx.fillRect(x + w * 0.15, y + h * 0.77, w * 0.22, h * 0.23);
@@ -910,6 +913,7 @@ export function withMechaMissionsV131(Base) {
       ctx.fillStyle = this.mechaMissionV131.finishReady ? '#ddec9b' : '#8eaa81'; ctx.fillRect(x + w * 0.41, y + h * 0.44, w * 0.18, h * 0.16);
       ctx.fillStyle = '#789491';
       for (let i = 0; i < 5; i++) ctx.fillRect(x + w * (0.15 + i * 0.12), y - 8 - i % 2 * 8, 10, h * 0.12);
+      }
       if (enemy.bossV131.windup > 0) {
         ctx.strokeStyle = '#e9b378'; ctx.lineWidth = 2; ctx.beginPath();
         ctx.moveTo(x + w / 2, y + h * 0.3); ctx.lineTo(enemy.bossV131.targetX, enemy.bossV131.targetY); ctx.stroke();
@@ -925,6 +929,7 @@ export function withMechaMissionsV131(Base) {
         ctx.fillStyle = '#869b49'; for (const x of [2020, 2780]) ctx.fillRect(x, plan.floorY - 6, 170, 6);
       }
       for (const station of [plan.hangar, plan.maintenance, plan.extraction]) {
+        if (canPaintV188(ctx)) { drawGantryV188(ctx, station, station === plan.hangar ? 'HANGAR' : station === plan.maintenance ? 'MAINT.' : 'RETOUR', station === plan.extraction ? '#7fe0b4' : '#e2b04c'); continue; }
         ctx.fillStyle = '#244c49'; ctx.fillRect(station.x, station.y, station.w, station.h);
         ctx.strokeStyle = '#92bab1'; ctx.strokeRect(station.x, station.y, station.w, station.h);
         ctx.fillStyle = '#d7e2c8'; ctx.fillText(station === plan.hangar ? 'HANGAR' : station === plan.maintenance ? 'MAINT.' : 'RETOUR', station.x + 6, station.y + 18);

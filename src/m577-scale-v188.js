@@ -15,6 +15,8 @@
 // placeholder, the hitch for the Act V trailers; to define = the mission sprite (named slot below,
 // none requested while absent). Nothing here claims a 1:1 reproduction.
 
+import { sheenV188, toneV188, polygonV188, plateV188, boltsV188, wheelV188, glowV188 } from './model-paint-v188.js';
+
 const freeze = Object.freeze;
 export const M577_VEHICLE_ID_V188 = 'vehicle-001-m577-armored-personnel-carrier';
 export const M577_SCALE_V188 = freeze({
@@ -66,47 +68,51 @@ export function m577AnchorsV188(vehicle) {
   };
 }
 
-/** Canvas placeholder: wheels on the feet line `footY`, from x to x + w, nose towards `facing`. */
+/** M577 drawn by code: wheels on the feet line `footY`, from x to x + w, nose towards `facing`. */
 export function drawM577ScaledPlaceholderV188(ctx, x, footY, facing = 1, { w = M577_SCALE_V188.w, wheelTurn = 0, hurt = 0, turretRecoil = 0, command = false, wreck = false } = {}) {
-  const S = M577_SCALE_V188, k = w / S.w, H = S.drawnHeight;
-  ctx.save(); ctx.translate(x + w / 2, footY); ctx.scale(facing < 0 ? -k : k, k); ctx.translate(-S.w / 2, 0);
-  ctx.lineWidth = 2; ctx.strokeStyle = '#191c16';
-  // Long low wedge hull: flat rear, long roof, sloped glacis to the nose (right).
-  ctx.fillStyle = hurt > 0 ? '#4b4433' : '#3d4434';
-  ctx.beginPath(); ctx.moveTo(2, -S.clearance); ctx.lineTo(2, -104); ctx.lineTo(18, -112); ctx.lineTo(330, -112); ctx.lineTo(392, -92);
-  ctx.lineTo(S.w - 4, -60); ctx.lineTo(S.w - 2, -S.clearance - 6); ctx.lineTo(S.w - 22, -S.clearance); ctx.closePath(); ctx.fill(); ctx.stroke();
-  // Sloped cockpit glazing in the nose.
-  ctx.fillStyle = '#1b2427'; ctx.beginPath(); ctx.moveTo(336, -106); ctx.lineTo(384, -90); ctx.lineTo(380, -80); ctx.lineTo(334, -96); ctx.closePath(); ctx.fill();
-  // Lower skirt line and armour seams.
-  ctx.fillStyle = '#323829'; ctx.fillRect(4, -S.clearance - 14, S.w - 30, 10);
-  ctx.strokeStyle = '#2a2f24'; ctx.beginPath(); for (const sx of [70, 150, 270, 330]) { ctx.moveTo(sx, -110); ctx.lineTo(sx, -S.clearance - 14); } ctx.stroke();
+  const S = M577_SCALE_V188, k = w / S.w, H = S.drawnHeight, green = hurt > 0 ? '#5a5140' : '#4a5340', dark = '#2c3127', sill = -S.clearance;
+  ctx.save(); ctx.translate(x + w / 2, footY); ctx.scale(facing < 0 ? -k : k, k); ctx.translate(-S.w / 2, 0); ctx.lineJoin = 'round'; ctx.lineWidth = 2; ctx.strokeStyle = '#12150f';
+  // Shadow, chassis and running gear behind the wheels.
+  ctx.fillStyle = 'rgba(0,0,0,.38)'; ctx.beginPath(); ctx.ellipse(S.w / 2, 0, S.w * .5, 6, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#10120e'; ctx.fillRect(20, sill - 6, S.w - 60, 14); for (const u of S.wheels) { const cx = u * S.w; ctx.fillStyle = '#080908'; ctx.beginPath(); ctx.arc(cx, -S.wheelRadius, S.wheelRadius + 7, Math.PI, 0); ctx.lineTo(cx + S.wheelRadius + 7, sill); ctx.lineTo(cx - S.wheelRadius - 7, sill); ctx.fill(); }
+  // Long low wedge hull, arches cut for the wheels: flat rear, long roof, glacis sloped to the nose.
+  const hull = () => { ctx.beginPath(); ctx.moveTo(2, sill); ctx.lineTo(2, -104); ctx.lineTo(18, -112); ctx.lineTo(330, -112); ctx.lineTo(392, -92); ctx.lineTo(S.w - 4, -60); ctx.lineTo(S.w - 2, sill - 6); ctx.lineTo(S.w - 22, sill);
+    for (const u of [...S.wheels].reverse()) { const cx = u * S.w, r = S.wheelRadius + 6; ctx.lineTo(cx + r, sill); ctx.lineTo(cx + r * .74, -S.wheelRadius - r * .72); ctx.lineTo(cx - r * .74, -S.wheelRadius - r * .72); ctx.lineTo(cx - r, sill); } ctx.closePath(); };
+  hull(); ctx.fillStyle = sheenV188(ctx, 0, -112, 0, sill, green, [[0, 1.5], [.07, 1.22], [.3, 1], [.7, .74], [1, .44]]); ctx.fill(); ctx.stroke();
+  ctx.save(); hull(); ctx.clip();
+  // Upper facet, glacis and lower skirt: three planes, three lights.
+  ctx.fillStyle = toneV188(green, 1.45, .4); polygonV188(ctx, [[2, -104], [18, -112], [330, -112], [336, -99], [14, -99]]); ctx.fill();
+  ctx.fillStyle = toneV188(green, 1.75, .32); polygonV188(ctx, [[330, -112], [392, -92], [S.w - 4, -60], [S.w - 14, -56], [384, -84], [328, -101]]); ctx.fill();
+  ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.fillRect(0, sill - 18, S.w, 20); ctx.fillStyle = toneV188(green, 1.5, .35); ctx.fillRect(0, sill - 19, S.w, 1.5);
+  // Panel lines, each with its lit edge; bolts; streaks of dust and rust.
+  for (const sx of [40, 70, 150, 270, 318, 362]) { const y0 = sx > 330 ? -100 : -98; ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(sx, y0, 1.6, -y0 + sill - 19); ctx.fillStyle = toneV188(green, 1.8, .4); ctx.fillRect(sx + 1.6, y0, 1, -y0 + sill - 19); }
+  ctx.fillStyle = 'rgba(0,0,0,.42)'; ctx.fillRect(2, -72, 172, 1.5); ctx.fillRect(250, -72, 190, 1.5);
+  boltsV188(ctx, [[46, -93], [64, -93], [76, -93], [144, -93], [276, -93], [312, -93], [46, -78], [64, -78], [276, -78], [312, -78], [324, -78], [356, -78], [158, -48], [158, -62], [262, -48], [262, -62]]);
+  for (let i = 0; i < 26; i++) { const q = Math.abs(Math.sin(i * 91.7) * 43758.5) % 1, z = Math.abs(Math.sin(i * 37.1) * 9871.3) % 1; ctx.fillStyle = i % 3 ? `rgba(20,18,12,${.1 + q * .16})` : `rgba(150,112,66,${.08 + q * .12})`; ctx.fillRect(8 + z * (S.w - 24), -100 + q * 40, 1.5 + q * 2, 12 + z * 36); }
+  ctx.fillStyle = 'rgba(122,104,76,.2)'; ctx.fillRect(0, sill - 12, S.w, 14);
+  // Vision slits, vents, tow eye, stencil.
+  for (const vx of [90, 112]) { plateV188(ctx, vx, -90, 16, 8, '#39402f'); ctx.fillStyle = '#0a1012'; ctx.fillRect(vx + 2, -88, 12, 3); } plateV188(ctx, 284, -66, 26, 20, dark); ctx.fillStyle = 'rgba(0,0,0,.65)'; for (let i = 0; i < 4; i++) ctx.fillRect(287, -62 + i * 4, 20, 2);
+  ctx.fillStyle = 'rgba(206,204,176,.62)'; ctx.font = 'bold 11px monospace'; if (facing < 0) { ctx.save(); ctx.translate(14 + 28, 0); ctx.scale(-1, 1); ctx.fillText?.('M577', -14, -56); ctx.restore(); } else ctx.fillText?.('M577', 14, -56);
+  ctx.restore();
+  // Sloped cockpit glazing in the nose, with the reflection of the sky.
+  polygonV188(ctx, [[334, -107], [386, -90], [382, -78], [332, -95]]); ctx.fillStyle = sheenV188(ctx, 334, -107, 382, -78, '#2b3d44', [[0, 1.9], [.35, .8], [.5, 1.5], [.56, .6], [1, .32]]); ctx.fill(); ctx.strokeStyle = '#0c0f0d'; ctx.stroke(); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(359, -99); ctx.lineTo(357, -86); ctx.stroke();
   // Side door between the two road wheels.
-  ctx.fillStyle = '#596049'; ctx.strokeStyle = '#1e211b';
-  ctx.beginPath(); ctx.moveTo(176, -S.clearance - 16); ctx.lineTo(176, -92); ctx.lineTo(184, -100); ctx.lineTo(240, -100); ctx.lineTo(248, -92); ctx.lineTo(248, -S.clearance - 16); ctx.closePath(); ctx.fill(); ctx.stroke();
-  // Rear roof turret (two parallel barrels pointing forward) and the squat nose mount.
-  const t0 = S.turret.x0 * S.w, t1 = S.turret.x1 * S.w, bx = S.turret.barrels * S.w - turretRecoil * 6;
-  ctx.fillStyle = '#323829'; ctx.beginPath(); ctx.moveTo(t0, -112); ctx.lineTo(t0 + 10, -H + 6); ctx.lineTo(t1 - 8, -H + 6); ctx.lineTo(t1, -112); ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#1e211b'; ctx.fillRect(t1 - 10, -H + 10, bx - t1 + 10, 4); ctx.fillRect(t1 - 10, -H + 18, bx - t1 + 10, 4);
-  ctx.fillStyle = '#2b3026'; ctx.fillRect(S.w - 44, -70, 26, 16); ctx.fillStyle = '#1e211b'; ctx.fillRect(S.w - 20, -66, 16, 3); ctx.fillRect(S.w - 20, -60, 16, 3);
-  // Rear hitch (Act V trailers) at the hitch height.
-  ctx.fillStyle = '#8a8f7a'; ctx.fillRect(-6, -S.hitchHeight - 4, 10, 8);
-  // Two road wheels per flank, tyres touching the feet line.
-  for (const u of S.wheels) {
-    const cx = u * S.w, cy = -S.wheelRadius;
-    ctx.fillStyle = '#1f221c'; ctx.beginPath(); ctx.arc(cx, cy, S.wheelRadius, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#454b3f'; ctx.beginPath(); ctx.arc(cx, cy, S.wheelRadius * .45, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#2c3127'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(wheelTurn) * S.wheelRadius * .8, cy + Math.sin(wheelTurn) * S.wheelRadius * .8); ctx.stroke();
-    ctx.lineWidth = 2;
-    // Flat armoured wheel cover above the tyre.
-    ctx.fillStyle = '#353b2d'; ctx.fillRect(cx - S.wheelRadius - 6, cy - S.wheelRadius - 8, (S.wheelRadius + 6) * 2, 8);
-  }
+  ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(176, sill - 16); ctx.lineTo(176, -92); ctx.lineTo(184, -100); ctx.lineTo(240, -100); ctx.lineTo(248, -92); ctx.lineTo(248, sill - 16); ctx.closePath(); ctx.fillStyle = sheenV188(ctx, 0, -100, 0, sill - 16, '#5c654f', [[0, 1.35], [.1, 1.05], [1, .62]]); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = 'rgba(0,0,0,.42)'; ctx.lineWidth = 1.5; ctx.strokeRect(184, -92, 56, 26); ctx.strokeRect(184, -60, 56, 17); ctx.fillStyle = toneV188('#5c654f', 1.8, .4); ctx.fillRect(185, -91, 54, 1); ctx.fillRect(185, -59, 54, 1); plateV188(ctx, 233, -64, 8, 3, '#8a917c'); ctx.fillStyle = '#c9b04a'; ctx.fillRect(178, sill - 19, 68, 2.5);
+  // Rear roof turret with two parallel barrels pointing forward.
+  const t0 = S.turret.x0 * S.w, t1 = S.turret.x1 * S.w, bx = S.turret.barrels * S.w - turretRecoil * 6; ctx.strokeStyle = '#12150f'; ctx.lineWidth = 2; ctx.fillStyle = '#1a1d17'; ctx.fillRect(t0 + 8, -115, t1 - t0 - 16, 5);
+  for (const by of [-H + 9, -H + 18]) { ctx.fillStyle = sheenV188(ctx, 0, by, 0, by + 6, '#33382f'); ctx.fillRect(t1 - 12, by, bx - t1 + 12, 5.5); ctx.fillStyle = '#0c0e0b'; ctx.fillRect(bx - 12, by - 1, 11, 7.5); ctx.fillStyle = 'rgba(255,255,255,.16)'; ctx.fillRect(t1 - 6, by + .6, bx - t1 - 8, 1); } plateV188(ctx, t1 + 14, -H + 7, 8, 19, '#30352b');
+  polygonV188(ctx, [[t0, -113], [t0 + 10, -H + 6], [t0 + 24, -H + 1], [t1 - 16, -H + 1], [t1 - 5, -H + 7], [t1, -113]]); ctx.fillStyle = sheenV188(ctx, 0, -H, 0, -112, '#48503d', [[0, 1.6], [.2, 1.1], [1, .5]]); ctx.fill(); ctx.stroke(); ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.fillRect(t0 + 32, -H + 3, 1.5, 24); ctx.fillRect(t1 - 32, -H + 3, 1.5, 24); boltsV188(ctx, [[t0 + 18, -H + 9], [t0 + 26, -H + 9], [t1 - 24, -H + 9], [t1 - 14, -118], [t0 + 14, -118]]); plateV188(ctx, t0 + 40, -H - 3, 22, 5, '#3a4133');
+  // Squat nose mount, lamps, rear hitch (Act V trailers).
+  ctx.fillStyle = sheenV188(ctx, 0, -72, 0, -52, '#363c30'); polygonV188(ctx, [[S.w - 48, -74], [S.w - 24, -68], [S.w - 18, -54], [S.w - 46, -52]]); ctx.fill(); ctx.stroke(); for (const by of [-66, -60]) { ctx.fillStyle = '#151812'; ctx.fillRect(S.w - 24, by, 21, 3.5); ctx.fillStyle = 'rgba(255,255,255,.2)'; ctx.fillRect(S.w - 24, by, 19, 1); }
+  if (!wreck) { for (const ly of [-50, -42]) { ctx.fillStyle = '#f3e6bd'; ctx.fillRect(S.w - 9, ly, 5, 5); } glowV188(ctx, S.w - 5, -45, 34, '#ffe9b0', .42); ctx.fillStyle = '#b83a2a'; ctx.fillRect(2, -86, 3, 9); }
+  plateV188(ctx, -7, -S.hitchHeight - 5, 12, 9, '#8a8f7a'); for (const hx of [30, 120, 280]) { ctx.strokeStyle = '#6f7763'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(hx, -112); ctx.lineTo(hx + 2, -116); ctx.lineTo(hx + 20, -116); ctx.lineTo(hx + 22, -112); ctx.stroke(); }
+  // Two road wheels per flank, tyres touching the feet line, under their armoured covers.
+  for (const u of S.wheels) { const cx = u * S.w, cy = -S.wheelRadius, r = S.wheelRadius + 7; wheelV188(ctx, cx, cy, S.wheelRadius, wheelTurn); ctx.fillStyle = sheenV188(ctx, 0, cy - r, 0, cy - r + 14, '#434b38'); polygonV188(ctx, [[cx - r - 2, cy - r * .42], [cx - r * .78, cy - r * .98], [cx + r * .78, cy - r * .98], [cx + r + 2, cy - r * .42], [cx + r - 3, cy - r * .42], [cx + r * .68, cy - r * .76], [cx - r * .68, cy - r * .76], [cx - r + 3, cy - r * .42]]); ctx.fill(); ctx.strokeStyle = '#12150f'; ctx.lineWidth = 1.5; ctx.stroke(); }
   // Command variant (vehicle 002, same hull) [PROPOSÉ]: two whip antennas and a roof comms box behind the turret.
-  if (command) {
-    ctx.strokeStyle = '#1e211b'; ctx.lineWidth = 2; ctx.fillStyle = '#2b3026';
-    ctx.fillRect(22, -124, 40, 12); ctx.beginPath(); ctx.moveTo(30, -124); ctx.lineTo(24, -196); ctx.moveTo(52, -124); ctx.lineTo(48, -178); ctx.stroke();
-  }
-  // Destroyed hull: scorched, the glazing out (the existing damage clip is not at this scale).
-  if (wreck) { ctx.fillStyle = 'rgba(12,10,8,.55)'; ctx.fillRect(2, -112, S.w - 4, 112 - S.clearance); }
+  if (command) { plateV188(ctx, 22, -126, 40, 14, '#3a4133'); boltsV188(ctx, [[27, -122], [57, -122]]); ctx.strokeStyle = '#1e211b'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(30, -126); ctx.lineTo(24, -196); ctx.moveTo(52, -126); ctx.lineTo(48, -178); ctx.stroke(); }
+  // Destroyed hull: scorched, holed, the lamps out.
+  if (wreck) { ctx.save(); hull(); ctx.clip(); ctx.fillStyle = 'rgba(12,10,8,.62)'; ctx.fillRect(2, -112, S.w - 4, 112 + sill); ctx.fillStyle = '#050505'; for (const [hx, hy, r] of [[118, -66, 15], [300, -84, 11], [214, -50, 9]]) { ctx.beginPath(); for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283, q = r * (.7 + .5 * Math.abs(Math.sin(i * 7.3 + hx))); if (i) ctx.lineTo(hx + Math.cos(a) * q, hy + Math.sin(a) * q); else ctx.moveTo(hx + q, hy); } ctx.fill(); } ctx.restore(); }
   ctx.restore();
 }
 

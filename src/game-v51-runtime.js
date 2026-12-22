@@ -1,3 +1,4 @@
+import { drawPowerRelayV188 } from './model-paint-v188.js';
 import { createMissionImageStoreV188 } from './mission-image-store-v188.js';
 import { paidRewardsLineV188 } from './mission-debrief-v188.js';
 import { checkpointLabelV188 } from './mission-log-labels-v188.js';
@@ -2287,22 +2288,23 @@ export class GameEngine {
 
   drawResource(ctx, supply) {
     const descriptor = resolveMissionDropArtV56(supply.type);
-    const frame = this.reducedMotion ? 0 : Math.floor(this.animationTime * 4 + supply.x * 0.01) % 4;
+    // V188: frames 2 and 3 of the sheets are the pickup dissolving; looped at rest they showed a white ghost.
+    const frame = this.reducedMotion ? 0 : Number((this.animationTime + supply.x * 0.01) % 3 < 0.22);
     const width = Math.max(supply.w, supply.type === 'armor' ? 60 : 54);
     const height = Math.max(supply.h, supply.type === 'armor' ? 58 : 52);
     const x = supply.x + supply.w / 2 - width / 2;
-    const y = supply.y + supply.h - height + (this.reducedMotion ? 0 : Math.sin(this.animationTime * 4 + supply.x) * 2);
+    const y = supply.y + supply.h - height;
     if (this.drawAtlasFrame(ctx, descriptor, frame, x, y, width, height)) return;
     this.drawWorldProp(ctx, 'crates', supply.x, supply.y + supply.h, supply.h, supply.w);
   }
 
   drawDrop(ctx, drop) {
     const descriptor = resolveMissionDropArtV56(drop.type);
-    const frame = this.reducedMotion ? 0 : Math.floor(this.animationTime * 5 + drop.x * 0.02) % 4;
+    const frame = this.reducedMotion ? 0 : Number((this.animationTime + drop.x * 0.02) % 2 < 0.22);
     const width = Math.max(drop.w, drop.type === 'security-key' ? 44 : 38);
     const height = Math.max(drop.h, drop.type === 'security-key' ? 42 : 34);
     const x = drop.x + drop.w / 2 - width / 2;
-    const y = drop.y + drop.h - height + (this.reducedMotion ? 0 : Math.sin(this.animationTime * 5 + drop.x) * 3);
+    const y = drop.y + drop.h - height;
     if (this.drawAtlasFrame(ctx, descriptor, frame, x, y, width, height)) return;
     ctx.fillStyle = drop.type === 'security-key' ? '#e6bf55' : drop.type === 'ammo' ? '#c98d5b' : '#72c293';
     ctx.fillRect(drop.x, drop.y, drop.w, drop.h);
@@ -2310,9 +2312,7 @@ export class GameEngine {
 
   drawPowerNode(ctx) {
     if (!this.powerNode) return;
-    this.drawWorldProp(ctx, 'lamp', this.powerNode.x, this.powerNode.y + this.powerNode.h, this.powerNode.h, this.powerNode.w);
-    ctx.fillStyle = this.powerNode.active ? '#77d795' : '#d25b4d';
-    ctx.fillRect(this.powerNode.x + 21, this.powerNode.y + 13, 10, 10);
+    drawPowerRelayV188(ctx, this.powerNode, this.animationTime, this.reducedMotion);
   }
 
   drawArchiveTerminal(ctx) {

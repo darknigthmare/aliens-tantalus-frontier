@@ -152,12 +152,12 @@ export function withNextGenRenderV188(Base) {
     }
     drawWeaponPickup(ctx) {
       // After the decks, before pickups and actors.
-      if (this.atmosphereV188?.outdoor && this.camera && !this.ownsFrameV188()) this.atmosphereV188.drawOnSurfaces(ctx, this.camera, this.platforms);
+      if (this.atmosphereV188?.outdoor && this.camera && !this.ownsFrameV188()) this.atmosphereV188.drawOnSurfaces(ctx, this.camera, this.levelArchitectureV188 ? list(this.platforms).filter(p => this.levelArchitectureV188.isExposed(p)) : this.platforms);
       return super.drawWeaponPickup(ctx);
     }
     drawForeground(ctx) {
       const result = super.drawForeground(ctx), level = this.renderLevelV188();
-      if (this.atmosphereV188?.outdoor && this.camera && level.front) this.atmosphereV188.drawFront(ctx, this.camera);
+      if (this.atmosphereV188?.outdoor && this.camera && level.front) { ctx.save(); this.levelArchitectureV188?.clipSky(ctx, this.camera); this.atmosphereV188.drawFront(ctx, this.camera); ctx.restore(); }
       if (this.renderEffectsV188 && this.missionLevelRuntime && !this.ownsFrameV188() && this.camera && level.light && this.renderQualityV188() !== 'low') this.drawSceneLightV188(ctx, level);
       return result;
     }

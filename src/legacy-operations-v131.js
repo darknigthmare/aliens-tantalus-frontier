@@ -1,3 +1,4 @@
+import { canPaintV188, drawConsoleV188, drawDiveBellV188 } from './machine-paint-v188.js';
 import { VEHICLES, WEAPONS } from './content-core-v50.js';
 import { buildMissionLevelV52 } from './mission-levels-v52.js';
 import { sweepProjectileAabbV83 } from './projectile-collision-v83.js';
@@ -628,7 +629,7 @@ export function withLegacyMissionsV131(BaseEngine) {
       const state = this.legacyMissionV131; ctx.save(); ctx.font = '12px monospace';
       if (state.kind === 'abyss') {
         ctx.fillStyle = '#07577333'; ctx.fillRect(0, 0, 2800, 990);
-        for (const bell of bells) { ctx.fillStyle = '#315761aa'; ctx.fillRect(bell.x, bell.y, bell.w, bell.h); ctx.strokeStyle = '#88daca'; ctx.strokeRect(bell.x, bell.y, bell.w, bell.h); ctx.fillStyle = '#bce6da'; ctx.fillText('CLOCHE · AIR', bell.x + 10, bell.y + 20); }
+        for (const bell of bells) { if (canPaintV188(ctx)) { drawDiveBellV188(ctx, bell, 'CLOCHE · AIR', (Number(this.animationTime) || 0)); continue; } ctx.fillStyle = '#315761aa'; ctx.fillRect(bell.x, bell.y, bell.w, bell.h); ctx.strokeStyle = '#88daca'; ctx.strokeRect(bell.x, bell.y, bell.w, bell.h); ctx.fillStyle = '#bce6da'; ctx.fillText('CLOCHE · AIR', bell.x + 10, bell.y + 20); }
       }
       if (state.kind === 'nostromo') for (const duct of NOSTROMO_ARCHIVE_V188.ducts) { // RM-2: the air ducts of the hunt
         ctx.fillStyle = '#0b0f10'; ctx.fillRect(duct.x, duct.y, duct.w, duct.h); ctx.strokeStyle = '#4c5a5c'; ctx.lineWidth = 3; ctx.strokeRect(duct.x, duct.y, duct.w, duct.h);
@@ -649,7 +650,10 @@ export function withLegacyMissionsV131(BaseEngine) {
       for (const station of LEGACY_STATIONS_V131[state.kind].filter(entry => entry.seconds > 0)) {
         // A flight hold is a navigation point, not a solid fitting over the
         // existing Cheyenne. Preserve its label and native E proximity action.
-        if (state.kind !== 'broodstorm') { ctx.fillStyle = '#244847'; ctx.fillRect(station.x - 18, station.y - 24, 36, 48); }
+        if (state.kind !== 'broodstorm') { ctx.fillStyle = '#244847'; ctx.fillRect(station.x - 18, station.y - 24, 36, 48); } // base coat of the console
+        if (state.kind !== 'broodstorm' && canPaintV188(ctx)) {
+          const decks = (this.platforms || []).filter(p => p.x <= station.x && p.x + p.w >= station.x && p.y >= station.y - 4 && p.y < station.y + (state.kind === 'abyss' ? 2000 : 110)), inBell = state.kind === 'abyss' && bells.some(bell => station.x >= bell.x && station.x <= bell.x + bell.w && station.y >= bell.y && station.y <= bell.y + bell.h); drawConsoleV188(ctx, station.x - 18, station.y - 24, 36, 48, { floor: decks.length && !inBell ? Math.min(...decks.map(p => p.y)) : null, light: '#a2dfcc', time: (Number(this.animationTime) || 0) });
+        }
         ctx.fillStyle = '#a2dfcc'; ctx.fillText(station.label, station.x - 70, station.y - 36, 220);
       }
       ctx.restore();

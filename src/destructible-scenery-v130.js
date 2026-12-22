@@ -1,3 +1,4 @@
+import { canPaintV188, drawObstacleV188 } from './machine-paint-v188.js';
 import { firstProjectileObstacleV83, sweepProjectileAabbV83 } from './projectile-collision-v83.js';
 
 const list = value => Array.isArray(value) ? value : [];
@@ -49,15 +50,16 @@ function drawScenery(ctx, object) {
   ctx.save();
   ctx.globalAlpha = object.plane === 'gameplay' ? 1 : 0.45;
   ctx.fillStyle = '#1b2828';
-  ctx.fillRect(x - 3, y - 3, w + 6, 3); ctx.fillRect(x - 3, y + h, w + 6, 3);
-  ctx.fillRect(x - 3, y, 3, h); ctx.fillRect(x + w, y, 3, h);
+  if (object.material === 'glass' || object.destroyed || !canPaintV188(ctx)) { ctx.fillRect(x - 3, y - 3, w + 6, 3); ctx.fillRect(x - 3, y + h, w + 6, 3);
+  ctx.fillRect(x - 3, y, 3, h); ctx.fillRect(x + w, y, 3, h); }
   if (!object.destroyed) {
     if (object.material === 'glass') {
       // The pane retains the scene behind it; it never paints a black rectangle.
       ctx.fillStyle = 'rgba(105,190,202,0.19)'; ctx.fillRect(x, y, w, h);
       ctx.strokeStyle = '#79a5aa'; ctx.lineWidth = 1; ctx.strokeRect(x + 1, y + 1, w - 2, h - 2);
       ctx.fillStyle = 'rgba(205,248,247,0.22)'; ctx.fillRect(x + w * 0.22, y + 4, Math.max(2, w * 0.12), h - 8);
-    } else {
+    } else if (canPaintV188(ctx)) drawObstacleV188(ctx, object, material.tint);
+    else {
       ctx.fillStyle = object.material === 'crate' ? '#474d3d' : '#334646'; ctx.fillRect(x, y, w, h);
       ctx.strokeStyle = material.tint; ctx.lineWidth = 2; ctx.strokeRect(x + 4, y + 4, w - 8, h - 8);
       ctx.beginPath(); ctx.moveTo(x + 6, y + 6); ctx.lineTo(x + w - 6, y + h - 6);

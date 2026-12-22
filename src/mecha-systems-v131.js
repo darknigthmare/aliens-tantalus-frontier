@@ -1,5 +1,6 @@
 // Original game tuning. These prototypes do not certify a canonical P-9000,
 // TALOS design, Genocide loader configuration or dedicated production sprite.
+import { canPaintV188, drawMechaV188 } from './machine-paint-v188.js';
 export const MECHA_SUBSYSTEMS_V131 = Object.freeze(['cockpit', 'reactor', 'hydraulics', 'leftArm', 'rightArm']);
 export const MECHA_LOADOUTS_V131 = Object.freeze({
   atlas: Object.freeze({ id: 'atlas', name: 'Atlas', role: 'Pince hydraulique / canon de rupture', color: '#bbab68',
@@ -138,6 +139,7 @@ export function validateMechaSystemsV131(raw, { loadoutId, colossal } = {}) {
 
 export function drawMechaPrototypeV131(ctx, vehicle, state, time = 0) {
   if (!vehicle || !state) return;
+  if (canPaintV188(ctx)) return drawMechaV188(ctx, vehicle, state, MECHA_LOADOUTS_V131[state.loadoutId], time);
   const profile = MECHA_LOADOUTS_V131[state.loadoutId], { x, y, w, h } = vehicle;
   const moving = Math.abs(vehicle.vx) > 5, stride = moving ? Math.sin(time * 7) * w * 0.055 : 0;
   ctx.save(); ctx.translate(x + w / 2, y + h); ctx.scale(vehicle.facing < 0 ? -1 : 1, 1);

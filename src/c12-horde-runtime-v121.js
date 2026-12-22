@@ -1,3 +1,5 @@
+import { canPaintV188, drawConsoleV188, drawGantryV188, drawObstacleV188 } from './machine-paint-v188.js';
+import { drawRearHatchV188 } from './model-paint-v188.js';
 import { buildMissionLevelV52 } from './mission-levels-v52.js';
 import { C12_HORDE_CAMPAIGN_V121, C12_HORDE_OPERATION_V121, C12_HORDE_LIMITS_V121,
   createC12HordeStateV121, sanitizeC12HordeStateV121, validateC12HordeStateV121,
@@ -288,6 +290,18 @@ export function withC12HordeRuntimeV121(BaseEngine) {
       if (!this.isC12HordeV121()) return super.drawBackdrop(ctx);
       ctx.fillStyle = '#10181d'; ctx.fillRect(0, 0, 1280, 720);
       for (let x = 0; x < 1280; x += 160) { ctx.fillStyle = '#263338'; ctx.fillRect(x, 245, 4, 325); }
+      this.drawC12FittingsV121(ctx);
+    }
+    /** Doors, reserves and lift of C-12, in front of the rooms. */
+    drawC12FittingsV121(ctx) {
+      if (canPaintV188(ctx)) {
+        const state = this.c12HordeV121, ready = state.defenceElapsed >= 45, time = Number(this.animationTime) || 0;
+        for (const [x, y, w, h] of [[15, 388, 160, 181], [20, 210, 170, 145]]) drawRearHatchV188(ctx, { x: x + 28, y: y + 26, w: w - 56, h: h - 27 }, { open: this.running });
+        drawConsoleV188(ctx, 828, 465, 36, 76, { floor: 570, time });
+        if (!state.ammoTaken) drawObstacleV188(ctx, { x: 744, y: 531, w: 36, h: 38, material: 'crate' });
+        if (!state.cargoTaken) drawObstacleV188(ctx, { x: 377, y: 317, w: 44, h: 36, material: 'crate' });
+        drawGantryV188(ctx, { x: 1085, y: 400, w: 140, h: 170 }, ready ? 'SAS OUVERT' : 'SAS', ready ? '#94d8b0' : '#d0705f'); return;
+      }
       ctx.strokeStyle = '#54777a'; ctx.lineWidth = 5; ctx.strokeRect(15, 388, 160, 181); ctx.strokeRect(20, 210, 170, 145);
       ctx.fillStyle = '#637a7c'; ctx.fillRect(828, 465, 36, 76);
       ctx.fillStyle = this.c12HordeV121.ammoTaken ? '#24353b' : '#c2ac77'; ctx.fillRect(744, 531, 36, 38);

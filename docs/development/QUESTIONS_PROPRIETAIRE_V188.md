@@ -1729,3 +1729,4 @@ Réponses du propriétaire (2026-12-22) :
 **Questions ouvertes**
 - **RN-4 [RENDU].** Le mode WebGL est-il fluide sur ta machine (Réglages, RENDU DU CIEL) ? La réponse décide s'il faut lui confier aussi la lumière.
 - **RN-5 [JEU].** Les pourcentages de la météo conviennent-ils (orage : bruit −40 %, brume : vue −40 %) ?
+- **RN-6 [ART].** Les silhouettes dessinées par le code (robots, boss de siège, Sauria, cloche) conviennent-elles, ou faut-il les rapprocher d'une référence précise ? Elles sont [PROPOSÉ].

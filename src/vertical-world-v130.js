@@ -1,3 +1,4 @@
+import { drawLiftPostV188 } from './model-paint-v188.js';
 import { buildVerticalMissionV130, verticalElevationV130 } from './vertical-levels-v130.js';
 import { sweepProjectileAabbV83 } from './projectile-collision-v83.js';
 import { computeMissionLayerCoverCropV62, MISSION_LEVEL_ZONE_LAYER_FILES_V58 } from './game-v52-level-runtime.js';
@@ -380,10 +381,7 @@ export function withVerticalWorldV130(BaseEngine) {
           }
           ctx.font = '12px monospace'; ctx.textAlign = 'left';
           for (const stop of lift.stops) {
-            ctx.fillStyle = '#14282c'; ctx.fillRect(lift.x - 32, stop.y - 58, 25, 48);
-            ctx.fillStyle = lift.stateV130 === 'blocked' ? '#e5ac67' : '#92d3ba';
-            ctx.fillText('E', lift.x - 24, stop.y - 36);
-            ctx.fillText('↑↓', lift.x - 30, stop.y - 18);
+            drawLiftPostV188(ctx, lift.x - 32, stop.y - 58, lift.stateV130);
           }
         }
         ctx.restore();

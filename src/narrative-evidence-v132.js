@@ -1,3 +1,4 @@
+import { drawEvidenceV188 } from './model-paint-v188.js';
 import { NARRATIVE_COLLECTABLES_V68, NARRATIVE_RELATIONS_V68, normalizeNarrativeArchivesV68,
   getNarrativeInvestigationV68, markNarrativeCollectableReadV68, recordNarrativeDecisionV68 } from './narrative-collectables-v68.js';
 import { ARCHIVE_RELAY_DOCUMENTS_V122, normalizeArchiveRelayArchiveV122, validateArchiveRelayStateV122 } from './archive-relay-state-v122.js';
@@ -512,11 +513,7 @@ export function withNarrativeEvidenceV132(Base) {
     drawWorld(ctx) {
       const result = super.drawWorld(ctx), state = ledger(this.evidenceSaveV132);
       for (const item of this.evidenceActorsV132) if (!state.discovered[item.id]) {
-        ctx.save(); ctx.fillStyle = item.requiresAction ? '#a3ba79' : '#78baa5'; ctx.strokeStyle = '#daecd2';
-        ctx.fillRect(item.x + 6, item.y + 4, item.w - 12, item.h - 4); ctx.strokeRect(item.x + 6, item.y + 4, item.w - 12, item.h - 4);
-        ctx.fillStyle = '#122524'; ctx.fillRect(item.x + 12, item.y + 9, item.w - 24, 8);
-        ctx.fillStyle = '#d9e4c5'; ctx.font = '10px monospace'; ctx.textAlign = 'center';
-        ctx.fillText(item.requiresAction ? 'SCAN' : 'PREUVE', item.x + item.w / 2, item.y - 5); ctx.restore();
+        drawEvidenceV188(ctx, item, this.animationTime || 0, Boolean(this.reducedMotion));
       }
       return result;
     }

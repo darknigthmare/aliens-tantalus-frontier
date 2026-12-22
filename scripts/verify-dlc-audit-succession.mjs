@@ -3610,7 +3610,7 @@ test('post-passe-12 tail link NEXT_GEN_RENDER_SUCCESSORS_20261222 admits exactly
 // BEGIN POST-PASSE-12 TEST WEATHER_PLAY_SUCCESSORS_20261223
 test('post-passe-12 tail link WEATHER_PLAY_SUCCESSORS_20261223 admits exactly its reviewed bytes', () => {
   assert.equal(WEATHER_PLAY_BASELINE_20261223, '625edf836ac53679b8695ba7839da6ecd7132ab0');
-  assert.deepEqual(Object.keys(WEATHER_PLAY_SUCCESSORS_20261223), ["docs/development/QUESTIONS_PROPRIETAIRE_V188.md", "index.html", "package.json", "scripts/verify-audit-v143.mjs", "scripts/verify-public-release-v86.mjs", "src/app.js", "src/game-production-runtime.js", "src/save.js", "sw.js"]);
+  assert.deepEqual(Object.keys(WEATHER_PLAY_SUCCESSORS_20261223), ["docs/development/QUESTIONS_PROPRIETAIRE_V188.md", "index.html", "package.json", "scripts/verify-audit-v143.mjs", "scripts/verify-public-release-v86.mjs", "src/app.js", "src/c12-horde-runtime-v121.js", "src/ecosystem-missions-v131.js", "src/game-production-runtime.js", "src/game-v51-runtime.js", "src/game-v52-level-runtime.js", "src/legacy-operations-v131.js", "src/mecha-missions-v131.js", "src/mecha-systems-v131.js", "src/narrative-evidence-v132.js", "src/save.js", "src/vertical-world-v130.js", "sw.js"]);
   for (const [path, receipt] of Object.entries(WEATHER_PLAY_SUCCESSORS_20261223)) {
     assert.ok(Object.isFrozen(receipt), path);
     for (const predecessor of [receipt.previousSha256, ...(receipt.alternateSha256s || [])])

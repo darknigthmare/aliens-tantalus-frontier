@@ -1,3 +1,4 @@
+import { drawRearHatchV188 } from './model-paint-v188.js';
 import { stableMissionHashV52 } from './mission-levels-v52.js';
 import { missionRegisterProfileV188, resolveMissionRegisterV188 } from './mission-register-v188.js';
 import { INSERTION_SAFE_ZONE_V188 } from './insertion-safe-zone-v188.js';
@@ -439,8 +440,9 @@ export function withHordeDirectorV132(Base) {
     getGameplayReport() { return { ...super.getGameplayReport(), hordeDirectorV132: hordeDirectorMetricsV132(this) }; }
     drawRearEntranceLayerV130(ctx) {
       if (this.hordeDirectorV132) for (const entrance of this.rearEntrancesForTacticsV130().filter(entry => entry.hordeAuthoredV132)) {
-        ctx.save(); ctx.strokeStyle = '#517d81'; ctx.lineWidth = 4; ctx.strokeRect(entrance.x, entrance.y, entrance.w, entrance.h);
-        ctx.fillStyle = '#263f45'; ctx.fillRect(entrance.x + 4, entrance.y + 4, entrance.w - 8, 8); ctx.restore();
+        if (this.camera && (entrance.x > this.camera.x + 1340 || entrance.x + entrance.w < this.camera.x - 60)) continue;
+        drawRearHatchV188(ctx, entrance, { rock: this.missionLevelRuntime?.templateId === 'planet-exterior',
+          open: list(this.enemies).some(enemy => enemy.rearEntryV130?.entranceId === entrance.id && ['warning', 'approach', 'active'].includes(enemy.rearEntryV130.phase)) });
       }
       return super.drawRearEntranceLayerV130(ctx);
     }
