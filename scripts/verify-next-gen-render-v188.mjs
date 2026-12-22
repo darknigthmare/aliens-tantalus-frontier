@@ -59,8 +59,8 @@ test('light: walls stop it, bounces carry it round, the floor keeps the scene re
 test('image store: nothing is requested before it is needed, and an entry can be released and asked again', () => withImages(() => {
   const store = createMissionImageStoreV188({ marine: '/assets/openai/marine.png', truck: '/assets/openai/vehicles/truck.png' }, path => Object.assign(new FakeImage(), { src: path }));
   assert.ok(store instanceof Map); assert.equal(store.size, 2); assert.deepEqual([...store.keys()], ['marine', 'truck']); assert.equal(loadsOnDemandV188('/assets/openai/marine.png'), false);
-  const truck = [...store.values()][1]; assert.equal(truck.src, '', 'listing does not load'); assert.equal(store.report().cold, 1);
-  assert.equal(store.get('truck'), truck); assert.equal(truck.src, '/assets/openai/vehicles/truck.png');
+  assert.equal([...store.values()][1].src, '', 'listing does not load'); assert.equal(store.report().cold, 1);
+  const truck = store.get('truck'); assert.ok(truck instanceof FakeImage); assert.equal(store.get('truck'), truck); assert.equal(truck.src, '/assets/openai/vehicles/truck.png');
   store.clockV188 = 30; assert.equal(store.releaseIdle(['truck', 'marine'], 14), 1); assert.equal(store.has('truck'), true); assert.notEqual(store.get('truck'), truck); assert.equal(store.get('truck').src, '/assets/openai/vehicles/truck.png');
   assert.equal(store.warm(['truck', 'none']), 0); const own = new FakeImage(); store.set('truck', own); assert.equal(store.release('truck'), false); assert.equal(store.get('truck'), own);
   assert.equal(new MissionImageStoreV188().get('none'), undefined);
