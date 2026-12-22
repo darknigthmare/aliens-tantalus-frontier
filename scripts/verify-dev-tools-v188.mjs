@@ -509,3 +509,10 @@ test('god mode also covers the marine of the ship level (review 2026-12-05)', ()
   assert.match(source, /hubEngine, \{ label: 'hub' \}\)\.then\(hub => instrumentHubV188\(hub\)\)/, 'the hub loop applies the toggles');
   assert.match(source, /t\.godMode && hub\?\.running && hub\.player\?\.alive\) hub\.player\.health = /, 'a dead marine is not revived');
 });
+
+test('the host build keeps the archive manifest it reads, and no other archive', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const git = (...args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 1 << 26 }).trim().split('\n');
+  const ignored = new Set(git('ls-files', '-ci', '--exclude-from=.vercelignore')), kept = git('ls-files', 'archives').filter(path => !ignored.has(path));
+  assert.deepEqual(kept, ['archives/dlc-hors-des-ombres-v010/manifest.json']);
+});

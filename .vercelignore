@@ -181,9 +181,11 @@ tests/browser-drive-v123.mjs
 docs/arsenal
 docs/arsenal/**
 
-# Historical project archives are repository sources, never deployment inputs.
-archives
-archives/**
+# Historical project archives are repository sources, never deployment inputs, except the one manifest the build reads.
+archives/*
+!archives/dlc-hors-des-ombres-v010/
+archives/dlc-hors-des-ombres-v010/*
+!archives/dlc-hors-des-ombres-v010/manifest.json
 
 # Original DLC ZIP history is retained in Git, not sent to the web builder.
 archives/river-of-pain

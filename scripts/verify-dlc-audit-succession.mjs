@@ -3676,7 +3676,7 @@ test('post-passe-12 tail link SAURIA_LANDSCAPE_SUCCESSORS_20261224 admits exactl
 // BEGIN POST-PASSE-12 TEST ECHO_BASIN_AIR_SUCCESSORS_20261225
 test('post-passe-12 tail link ECHO_BASIN_AIR_SUCCESSORS_20261225 admits exactly its reviewed bytes', () => {
   assert.equal(ECHO_BASIN_AIR_BASELINE_20261225, '4058743c32026fb99649b37c40587c316058809c');
-  assert.deepEqual(Object.keys(ECHO_BASIN_AIR_SUCCESSORS_20261225), ["docs/development/AUDIT_CONTENU_V188.md", "docs/development/QUESTIONS_PROPRIETAIRE_V188.md", "docs/narrative/CAMPAGNE_PRINCIPALE.md"]);
+  assert.deepEqual(Object.keys(ECHO_BASIN_AIR_SUCCESSORS_20261225), [".vercelignore", "docs/development/AUDIT_CONTENU_V188.md", "docs/development/QUESTIONS_PROPRIETAIRE_V188.md", "docs/narrative/CAMPAGNE_PRINCIPALE.md", "scripts/verify-dev-tools-v188.mjs"]);
   for (const [path, receipt] of Object.entries(ECHO_BASIN_AIR_SUCCESSORS_20261225)) {
     assert.ok(Object.isFrozen(receipt), path);
     for (const predecessor of [receipt.previousSha256, ...(receipt.alternateSha256s || [])])

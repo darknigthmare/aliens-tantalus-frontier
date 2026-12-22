@@ -1067,6 +1067,9 @@ recovery.push([SAURIA_LANDSCAPE_SUCCESSORS_20261224, {
 // BEGIN POST-PASSE-12 RECOVERY ECHO_BASIN_AIR_SUCCESSORS_20261225
 import { ECHO_BASIN_AIR_SUCCESSORS_20261225 } from './audit-dlc-avp-2004-20261125.mjs';
 recovery.push([ECHO_BASIN_AIR_SUCCESSORS_20261225, {
+  ".vercelignore": {
+    "c2552e9024e06ecc5f0628cdb48ae265047ab657e3d7c68c7c9b6561738b4e6a": [[0, 6051], "# Historical project archives are repository sources, never deployment inputs.\narchives\narchives/**\n", [6303, 7035]]
+  },
   "docs/development/AUDIT_CONTENU_V188.md": {
     "d200dcf95381f36838c5d19276c78fdf0978c0f7821cd11c56007681513fe011": [[0, 15668], "| Archives fidèles (8) | Jouables (spec 021) | Nostromo et Fiorina : un chapitre chacune ; Acheron et Sevastopol : six ; Renaissance, LV-223, Katanga, Auriga (hors chronologie) : cinq. Manquent portraits et voix. Condition de licence à confirmer (Q18) |\n", [15976, 191636]]
   },
@@ -1075,6 +1078,9 @@ recovery.push([ECHO_BASIN_AIR_SUCCESSORS_20261225, {
   },
   "docs/narrative/CAMPAGNE_PRINCIPALE.md": {
     "af1e96560b3e1bc39567bff231049de35b556fa1a23bec9d775fae80a448cf7d": [[0, 345536], "**Echo Basin (2026-12-22, spec 020) :** `world-27-echo-basin` et `world-59-echo-basin-basin` passent de `cryogenic` / `reactor` à `badlands` / `caverns`, conformément aux §14.5 et §24.\n", [345824, 724243]]
+  },
+  "scripts/verify-dev-tools-v188.mjs": {
+    "da0ed47af0c98e2a8ea80f12bb18cf83448abcee895670705cf6f04db2358620": [[0, 44922]]
   }
 }]);
 // END POST-PASSE-12 RECOVERY ECHO_BASIN_AIR_SUCCESSORS_20261225
