@@ -36,7 +36,7 @@ export const WEAPON_LOT_D_ROWS_V188 = freeze([
     'Prédécesseur du M56, resté dans les armureries comme arme de secours selon le Technical Manual.',
     'Predecessor of the M56, kept in lockers as a backup according to the Technical Manual.',
     'ancien modèle conservé comme arme de secours', NO_FIGURE),
-  row(306, 'ua-571-d-laser-sentry', 'UA 571-D Laser Sentry', MANUAL, TM, ['energy', ['laser', 'heavy', 'sentry'], 'energy', 'sentry-laser'], ['cell', 120, null, 'capacity not stated'], 'cellule d’énergie [À DÉFINIR]', [30, 6, 3.6, 45],
+  row(306, 'ua-571-d-laser-sentry', 'UA 571-D Laser Sentry', MANUAL, TM, ['energy', ['laser', 'heavy', 'sentry'], 'energy', 'sentry-laser'], ['cell', 120, null, 'capacity not stated'], 'cellule d’énergie [À DÉFINIR]', [78, 6, 3.6, 45],
     'Version laser de la tourelle UA 571-C selon le Technical Manual. Ici elle se tire à la main, comme la 571-C de l’armurerie.',
     'Laser version of the UA 571-C sentry according to the Technical Manual. Here it is fired by hand, like the 571-C of the armoury.',
     'modèle laser de la famille UA 571', [NO_FIGURE, 'pose au sol']),

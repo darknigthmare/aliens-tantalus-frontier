@@ -454,3 +454,35 @@ Huit modèles et leurs 24 finitions portent le chargeur publié pour l’arme (`
 | `weapon-129-m42a-scope-rifle-prototype` | 78 | 15 | 127,62 | 139,62 | 139,62 | 0,51 |
 | `weapon-135-ua-571-c-sentry-gun-prototype` | 37 | 500 | 296,27 | 288,67 | 293,56 | 0,41 |
 | `weapon-137-f44aa-pulse-rifle-prototype` | 33 | 400 | 243,96 | 243,96 | 248,1 | 0,51 |
+
+## Lot D : les 25 armes ajoutées (spec 023, 22 décembre 2026)
+
+Mêmes conditions : tir tenu de 6 s sur une cible de 5 000 points, puis un Guerrier. Valeurs [PROPOSÉ]. Le M56 reste le plafond des armes tenues en main (280,62 DPS tenus).
+
+| Arme | Dégâts | Chargeur | DPS tenu | Rafale | Guerrier (s) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `weapon-302-m41ae2-heavy-pulse-rifle` | 24 | 300 | 155,46 | 163,37 | 0,82 |
+| `weapon-303-m78-pig-plasma-rifle` | 190 | 30 | 61,51 | — | 0 |
+| `weapon-304-m83a2-sadar` | 150 | 1 | 45,88 | 94,15 | 0 |
+| `weapon-305-m38-smartgun` | 27 | 200 | 137,94 | 144,21 | 0,95 |
+| `weapon-306-ua-571-d-laser-sentry` | 78 | 120 | 114,83 | 160,77 | 0,17 |
+| `weapon-307-ua-571-f-grenade-sentry` | 52 | 24 | 69,33 | 69,33 | 1,94 |
+| `weapon-308-harrington-automatic-rifle` | 27 | 30 | 94,05 | 144,21 | 0,95 |
+| `weapon-309-weyland-storm-rifle` | 26 | 40 | 118,73 | 136,54 | 0,95 |
+| `weapon-310-m41-darnall-prototype` | 35 | 60 | 160,86 | 160,86 | 0,85 |
+| `weapon-311-m41a-mk2-pulse-rifle` | 22 | 60 | 101,27 | 105,88 | 1,22 |
+| `weapon-312-m41e-pulse-rifle` | 21 | 60 | 93,94 | 98,21 | 1,36 |
+| `weapon-313-ripley-pulse-rifle-mark-2` | 23 | 95 | 145,63 | 148,1 | 0,92 |
+| `weapon-314-f44a-pulse-rifle` | 20 | 120 | 116,13 | 118,1 | 1,12 |
+| `weapon-315-l36-halberd-mk2` | 17 | 45 | 66,08 | 88,1 | 1,53 |
+| `weapon-316-ev-87-zvezda-mk2` | 29 | 40 | 78,47 | 94,16 | 0,85 |
+| `weapon-317-bd-14-gecho` | 25 | 36 | 100,86 | 128,88 | 1,09 |
+| `weapon-318-type-102-directed-force-sniper` | 98 | 6 | 89,81 | 89,81 | 1,02 |
+| `weapon-319-m39a2-smg` | 16 | 48 | 62,48 | 78,1 | 1,73 |
+| `weapon-320-bd-21-khokosh-smg` | 21 | 40 | 85,4 | 98,21 | 1,36 |
+| `weapon-321-x43a-barrage-flechette-smg` | 18 | 42 | 68,67 | 101,37 | 1,33 |
+| `weapon-322-m4-service-pistol` | 27 | 15 | 59,57 | 81,51 | 1,67 |
+| `weapon-323-p649-hel-mk2` | 115 | 12 | 73,03 | — | 1,84 |
+| `weapon-324-skeeter-launcher` | 92 | 5 | 67,17 | 80,6 | 1,12 |
+| `weapon-325-mega-grenade` | 105 | 2 | 96,51 | 82,72 | 0,78 |
+| `weapon-326-pulse-bomb` | 160 | 1 | 89,79 | 0 | 0,78 |

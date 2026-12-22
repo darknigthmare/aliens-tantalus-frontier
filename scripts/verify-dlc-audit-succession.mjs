@@ -1349,6 +1349,9 @@ import { ECHO_BASIN_AIR_BASELINE_20261225, ECHO_BASIN_AIR_SUCCESSORS_20261225, r
 // BEGIN POST-PASSE-12 IMPORT WEAPON_FIGURES_SUCCESSORS_20261226
 import { WEAPON_FIGURES_BASELINE_20261226, WEAPON_FIGURES_SUCCESSORS_20261226, reviewedWeaponFigures20261226 } from './audit-dlc-avp-2004-20261125.mjs';
 // END POST-PASSE-12 IMPORT WEAPON_FIGURES_SUCCESSORS_20261226
+// BEGIN POST-PASSE-12 IMPORT FRANCHISE_FIGURES_SUCCESSORS_20261227
+import { FRANCHISE_FIGURES_BASELINE_20261227, FRANCHISE_FIGURES_SUCCESSORS_20261227, reviewedFranchiseFigures20261227 } from './audit-dlc-avp-2004-20261125.mjs';
+// END POST-PASSE-12 IMPORT FRANCHISE_FIGURES_SUCCESSORS_20261227
 function readCurrent(path) {
   const head = readLive(path);
   const bytes = Object.hasOwn(biblesPublishedRecovery, path) ? publishedBeforeBibles(path, head)
@@ -3735,3 +3738,33 @@ test('post-passe-12 tail link WEAPON_FIGURES_SUCCESSORS_20261226 admits exactly 
   assert.equal(verifyLatest().successors, verifiedPaths.length);
 });
 // END POST-PASSE-12 TEST WEAPON_FIGURES_SUCCESSORS_20261226
+
+// BEGIN POST-PASSE-12 TEST FRANCHISE_FIGURES_SUCCESSORS_20261227
+test('post-passe-12 tail link FRANCHISE_FIGURES_SUCCESSORS_20261227 admits exactly its reviewed bytes', () => {
+  assert.equal(FRANCHISE_FIGURES_BASELINE_20261227, 'a11b77b9656a5cd820115f76907a4f7abe573129');
+  assert.deepEqual(Object.keys(FRANCHISE_FIGURES_SUCCESSORS_20261227), ["docs/development/ARSENAL_COMPLETION_V188.md", "docs/development/QUESTIONS_PROPRIETAIRE_V188.md", "docs/narrative/CAMPAGNE_PRINCIPALE.md", "package.json", "scripts/verify-audit-continuation-v157.mjs", "scripts/verify-audit-v143.mjs", "scripts/verify-public-release-v86.mjs", "scripts/verify-weapon-arsenal-v188.mjs", "scripts/verify-weapon-franchise-v188.mjs", "src/apc-convoy-runtime-v121.js", "src/app.js", "src/bioforge-runtime-v80.js", "src/catalog-runtime-v62.js", "src/catalog-ui-v62.js", "src/content.js", "src/game-runtime.js", "src/game-v51-runtime.js", "src/hive-missions-v131.js", "src/legacy-operations-v131.js", "src/mecha-missions-v131.js", "src/save.js", "src/weapon-reference-coverage-v122.js", "sw.js"]);
+  for (const [path, receipt] of Object.entries(FRANCHISE_FIGURES_SUCCESSORS_20261227)) {
+    assert.ok(Object.isFrozen(receipt), path);
+    for (const predecessor of [receipt.previousSha256, ...(receipt.alternateSha256s || [])])
+      assert.equal(reviewedFranchiseFigures20261227(path, predecessor), receipt.currentSha256, path);
+    for (const digest of [receipt.currentSha256, '0'.repeat(64), undefined])
+      assert.throws(() => reviewedFranchiseFigures20261227(path, digest), /Broken franchise\-figures source chain/, path);
+    const live = sha(readHead(path)), before = beforeAfterPasse12(path, live);
+    assert.equal(sha(readBeforePostPasse12Links20261205(path, receipt.previousSha256)), receipt.previousSha256, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      assert.equal(sha(readCurrent(path)), before, path);
+      assert.equal(advanceAfterPasse12(path, before), live, path);
+    }
+    assert.equal(advancePostPasse12After20261205(path, receipt.previousSha256), live, path);
+    for (const predecessor of receipt.alternateSha256s || [])
+      assert.equal(sha(readBeforePostPasse12Links20261205(path, predecessor)), predecessor, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      for (const digest of [receipt.previousSha256, receipt.currentSha256])
+        assert.deepEqual(runtimeViewLatest({[path]: digest}), {[path]: live}, path);
+      assert.throws(() => verifyLatest(candidate => candidate === path ? Buffer.concat([readHead(candidate), Buffer.from(' ')]) : readHead(candidate)),
+        /Unreviewed/, path);
+    }
+  }
+  assert.equal(verifyLatest().successors, verifiedPaths.length);
+});
+// END POST-PASSE-12 TEST FRANCHISE_FIGURES_SUCCESSORS_20261227

@@ -1158,3 +1158,77 @@ recovery.push([WEAPON_FIGURES_SUCCESSORS_20261226, {
   }
 }]);
 // END POST-PASSE-12 RECOVERY WEAPON_FIGURES_SUCCESSORS_20261226
+// BEGIN POST-PASSE-12 RECOVERY FRANCHISE_FIGURES_SUCCESSORS_20261227
+import { FRANCHISE_FIGURES_SUCCESSORS_20261227 } from './audit-dlc-avp-2004-20261125.mjs';
+recovery.push([FRANCHISE_FIGURES_SUCCESSORS_20261227, {
+  "docs/development/ARSENAL_COMPLETION_V188.md": {
+    "275c11be54a3488a188291cdf008a4afbaf327b094ec2c7b978be079e6f5c661": [[0, 1307], "| Contrat lisible (stand de tir) | `src/weapon-arsenal-v188.js` : un profil gelé par arme du catalogue (219 au lot B, 283 depuis le lot C) — alimentation + source, capacité de jeu + source, modes/cadence, temps forts de rechargement, transaction, VFX (bouche, éjection, traceur, impact), sons, art tenu, points d’attache, emplacements de modules, maîtrise, fidélité. `getArsenalProfileV188(id)`, `listArsenalProfilesV188()`, et `engine.getArsenalStateV188(role)` pour l’état vivant | Données de jeu, pas mesures de source |\n", [1859, 94889], "## Inventaire — catalogue (177 identités, 283 identifiants)\n", [106731, 206893], "Les 283 entrées conservent donc **178 plaques natives et 105 silhouettes\n", [206983, 208824]]
+  },
+  "docs/development/QUESTIONS_PROPRIETAIRE_V188.md": {
+    "31b6977feb279f7227f440766c877b820cf7dd943c4eb3715bc61347bce788a3": [[0, 212284]]
+  },
+  "docs/narrative/CAMPAGNE_PRINCIPALE.md": {
+    "7df53d2a51b9690216614519275780f5ed0d9ebf965e767bb5344c273e2cb663": [[0, 111923], "| Reine | santé du catalogue × 12, traque 20 m/s, bond 24 m/s, 34 dégâts à une remorque, dégâts du catalogue au blindage, festin 6 s ; avant le carrefour, plancher de santé 30 %, recul de 8 m en 0,8 s |\n", [112186, 725596]]
+  },
+  "package.json": {
+    "7e0f6a66e82d77386eafdc4ddc6b7f065d8f3536163c27599662045ba2bbcc93": [[0, 10920], "    \"test:priorities:v188\": \"node --test scripts/verify-tantalus-priorities-v188.mjs scripts/verify-tension-director-v188.mjs scripts/verify-story-slice-v188.mjs scripts/verify-audio-cues-v188.mjs scripts/verify-combat-feel-v188.mjs scripts/verify-run-options-v188.mjs scripts/verify-accessibility-v188.mjs scripts/verify-reactive-lines-v188.mjs scripts/verify-caste-behaviors-v188.mjs scripts/verify-combat-register-v188.mjs scripts/verify-combat-castes-v188.mjs scripts/verify-combat-squad-v188.mjs scripts/verify-combat-rules-v188.mjs scripts/verify-origin-abilities-v188.mjs scripts/verify-story-cinematics-v188.mjs scripts/verify-story-dossier-v188.mjs scripts/verify-colony-reconstruction-v188.mjs scripts/verify-intro-v188.mjs scripts/verify-title-vfx-v188.mjs scripts/verify-ingame-staging-v188.mjs scripts/verify-hub-depth-rooms-v188.mjs scripts/verify-mission-depth-v188.mjs scripts/verify-cinematic-coherence-v188.mjs scripts/verify-qz17-coherence-v188.mjs scripts/verify-quay-coherence-v188.mjs scripts/verify-prologue-rooms-v188.mjs scripts/verify-bugfix-campaign-v188.mjs scripts/verify-bugfix-first-hour-v188.mjs scripts/verify-bugfix-story-missions-v188.mjs scripts/verify-bugfix-hub-ui-v188.mjs scripts/verify-bugfix-interaction-v188.mjs scripts/verify-bugfix-mobile-ui-v188.mjs scripts/verify-bugfix-hub-story-v188.mjs scripts/verify-bugfix-i18n-v188.mjs scripts/verify-bugfix-systems-v188.mjs scripts/verify-bugfix-i18n-ui-v188.mjs scripts/verify-bugfix-missions-generic-v188.mjs scripts/verify-bugfix-interaction-modes-v188.mjs scripts/verify-bugfix-audio-settings-v188.mjs scripts/verify-bugfix-insertion-v188.mjs scripts/verify-bugfix-texts-v188.mjs scripts/verify-bugfix-playthrough-v188.mjs scripts/verify-placeholder-portraits-v188.mjs scripts/verify-colony-portraits-v188.mjs scripts/verify-bugfix-decisions-v188.mjs scripts/verify-insertion-cinematic-v188.mjs scripts/verify-dropship-handover-v188.mjs scripts/verify-depth-holds-v188.mjs scripts/verify-bugfix-playthrough-modes-v188.mjs scripts/verify-content-gaps-v188.mjs scripts/verify-vfx-v188.mjs scripts/verify-gameplay-gaps-v188.mjs scripts/verify-asphodele-hub-v188.mjs scripts/verify-asphodele-hub-2-v188.mjs scripts/verify-creature-scale-v188.mjs scripts/verify-colony-crew-v188.mjs scripts/verify-colony-levels-v188.mjs scripts/verify-visual-fixes-v188.mjs scripts/verify-act5-endings-v188.mjs scripts/verify-act5-convoy-race-v188.mjs scripts/verify-m577-everywhere-v188.mjs scripts/verify-confrontation-v188.mjs scripts/verify-cargo-matriarch-art-v188.mjs scripts/verify-manta-art-v188.mjs scripts/verify-hadal-player-art-v188.mjs scripts/verify-broodstorm-queen-art-v188.mjs scripts/verify-queen-mother-art-v188.mjs scripts/verify-queen-mother-guard-art-v188.mjs scripts/verify-queen-mother-choir-art-v188.mjs scripts/verify-station-levels-v188.mjs scripts/verify-queens-levels-v188.mjs scripts/verify-side-campaign-queens-v188.mjs scripts/verify-annex-missions-v188.mjs scripts/verify-annex-campaigns-v188.mjs scripts/verify-world-missions-v188.mjs scripts/verify-faithful-archives-v188.mjs scripts/verify-weapons-v188.mjs scripts/verify-live-capture-v188.mjs scripts/verify-moving-walls-v188.mjs scripts/verify-ship-life-v188.mjs scripts/verify-colony-life-v188.mjs scripts/verify-port-life-v188.mjs scripts/verify-bugfix-full-run-v188.mjs scripts/verify-owner-decisions-20261123-v188.mjs scripts/verify-dev-tools-v188.mjs scripts/verify-bioforge-lab-v188.mjs scripts/verify-player-motion-v188.mjs scripts/verify-player-posture-v188.mjs scripts/verify-squad-motion-rig-v188.mjs scripts/verify-colony-siege-v188.mjs scripts/verify-interlude-hunt-v188.mjs scripts/verify-story-quai-nord-v188.mjs scripts/verify-bugfix-playthrough-20261128-v188.mjs scripts/verify-mission-classes-v188.mjs scripts/verify-campaigns-after-fiorina-v188.mjs scripts/verify-lot-c-decisions-v188.mjs scripts/verify-added-outcomes-v188.mjs scripts/verify-review-reines-mire-20261205-v188.mjs scripts/verify-annex-names-v188.mjs scripts/verify-second-entries-v188.mjs scripts/verify-bugfix-owner-20261129-v188.mjs scripts/verify-crawler-caste-v188.mjs scripts/verify-owner-decisions-20261129-v188.mjs scripts/verify-owner-decisions-20261129b-v188.mjs scripts/verify-review-decisions-a-20261205-v188.mjs\",\n", [15231, 45480]]
+  },
+  "scripts/verify-audit-continuation-v157.mjs": {
+    "f13cfb11d5d3a6e09bb761cefda51285ab7ac710f4f7b30673a330005879986d": [[0, 1967], "import { WEAPON_ADDITION_IDS_V188 } from '../src/weapon-catalog-additions-v188.js';\n", [2154, 2368], [2483, 19118]]
+  },
+  "scripts/verify-audit-v143.mjs": {
+    "2cf95454b2bbdd664dd508a6eec79f8c4170821ac57867839d85dd3d459f2091": [[0, 20062], "  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-revue-e-rendu-meteo-webgl-niveaux-eau-modeles-sauria-paysage-campagnes-annexes-missions-hors-campagne-vie-a-bord-vie-du-port-jour-nuit-archives-fideles-chiffres-armes');\n", [20402, 48775]]
+  },
+  "scripts/verify-public-release-v86.mjs": {
+    "bd0c61e1eead3a4ec76db531d97766442e094e951d0bee68962b6b89b10f78e9": [[0, 45151], [45198, 46592], [46765, 147523]]
+  },
+  "scripts/verify-weapon-arsenal-v188.mjs": {
+    "ddcf06f21d0f784ece460d145d24727b3a658598f7cfe02cfed5274ce3b14375": [[0, 2998], "  assert.equal(WEAPONS.length, 178 + WEAPON_ADDITION_IDS_V188.length); assert.equal(CONTENT_COUNTS.weapons, WEAPONS.length); assert.deepEqual(validateContent?.() ?? [], validateContent?.() ?? []);\n  assert.deepEqual(WEAPONS.slice(178).map(weapon => weapon.id), WEAPON_ADDITION_IDS_V188);\n", [3318, 7801], "  assert.equal(ARSENAL_BRIDGED_WEAPON_IDS_V188.length, 94); // 31 Lot-A ids + lot B (T104 bases with finishes, bridged franchise rows) + 19 bridged lot-C rows\n", [7974, 25913]]
+  },
+  "scripts/verify-weapon-franchise-v188.mjs": {
+    "376dd3dccdbb08e89762db7e38c0600d2aa9b0775bd58683c4e83d58fa337476": [[0, 11363], "  assert.equal(ARSENAL_BRIDGED_WEAPON_IDS_V188.length, 94); // 75 through lot B + 19 bridged lot-C rows\n", [11481, 18360]]
+  },
+  "src/apc-convoy-runtime-v121.js": {
+    "9ba9a43944b83594851d6474235a06106c54a9221d20b1248d797630af0fb52c": ["import { VEHICLES } from './content-core-v50.js';\n", [47, 35039]]
+  },
+  "src/app.js": {
+    "1ef175fd4438e11e10714c0fa0c70733d4b8a64e61a1977b03949b9e38b2224b": [[0, 25999], [26073, 134497], "registerCatalogPairsV188([...ANNEX_WORLD_PAIRS_V188, ...annexMissionPairsV188(), ...worldMissionPairsV188()]);\n", [134636, 452919]]
+  },
+  "src/bioforge-runtime-v80.js": {
+    "0ffe71663a484a1072010a89c8ce8ac79a27556d23fb0bc764c6fc0ca3a55297": [[0, 59], "import { ENEMIES } from './content-core-v50.js';\n", [104, 83973]]
+  },
+  "src/catalog-runtime-v62.js": {
+    "af883c02a9d7414b628347367f0b1a812a666df1cf0552ca7cf2995c03e0a26c": [[0, 55], "} from './content-core-v50.js';\n", [78, 34931]]
+  },
+  "src/catalog-ui-v62.js": {
+    "d9fe266a7a50ee446f18ec0d11e40300ec8046e9034743fe2401e09fc2bcc7b9": [[0, 2457], "  cargo: 'Cargo',\n", [2479, 82691]]
+  },
+  "src/content.js": {
+    "0cf18c4203f9b90d57b3eb94797e25bbbfde5a6a5e43ce3ac6b7b6b1f2fb4019": [[0, 152], [275, 372], [643, 2229], "export { WORLDS, WEAPONS };\n", [2322, 2861], "export const CONTENT_COUNTS = Object.freeze({ ...CORE_CONTENT_COUNTS, campaigns: CAMPAIGNS.length, worlds: WORLDS.length });\n", [3011, 3236], "export const CONTENT_TARGETS = Object.freeze({ ...CORE_CONTENT_TARGETS, campaigns: 527 + ADDED_CAMPAIGNS_V188.length + ANNEX_CATALOG_V188.length + WORLD_MISSION_CATALOG_V188.length, worlds: 72 }); // V188 spec 011: + the nine Arc 1 missions of « La Saison des Reines » (3 story, 3 side, 3 local contracts); V188: + the four Asphodèle station missions (spec 005), + 7 station side missions and 6 contracts (spec 007), + the four Act V missions (spec 006), + the lower-decks night mission orig-asphodele-2 (spec 007 follow-up) + 19 Port-Méridien colony missions and contracts; V190: + the six Xeno Arbiter special operations Second lot (2026-11-23): + 15 missions of Arc 2 (4 story, 4 side, 3 local contracts on Echo Basin) and Arc 3 (2 story, 2 side on TR-0) → 526.\n", [4081, 5494]]
+  },
+  "src/game-runtime.js": {
+    "a2dd71ff5cfc8b450172618f82a0f98710a4736e9cc64818a06b949ff7aba6d0": [[0, 5163], "    cargo: Math.round(finite(vehicle.cargo, 20, 0, 500)),\n", [5325, 30237]]
+  },
+  "src/game-v51-runtime.js": {
+    "ec8a9309ec2995b642612fe9bb6ba2a5796d496801057b6e92a06e1dc8e54f2d": [[0, 16304], [16422, 16637], "    + (Number(source.health) || 80) * 1.2\n    + (Number(source.damage) || 12) * 3.5\n    + (Number(source.armor) || 0) * 0.7\n", [16758, 145556]]
+  },
+  "src/hive-missions-v131.js": {
+    "6358b7625e5958781916d592e1f1d0228eb43de53e570c48289fbb1a39d82557": [[0, 249], "import { ENEMIES, LEVEL_SEEDS } from './content-core-v50.js';\n", [347, 84504]]
+  },
+  "src/legacy-operations-v131.js": {
+    "1456c1ce8b68aec9d4ab824ad8b35e793e0611da7f925384f5218f2c4833ba90": [[0, 91], "import { VEHICLES } from './content-core-v50.js';\n", [138, 57432]]
+  },
+  "src/mecha-missions-v131.js": {
+    "83b5363553590d1f8c5b0cf128ac5043a6ce2313f3c114f04691ca7505c84724": [[0, 91], "import { ENEMIES, LEVEL_SEEDS } from './content-core-v50.js';\n", [189, 77688]]
+  },
+  "src/save.js": {
+    "d17bd951973654d157dd20b51c3b12e832d239354bdcc60e3e420ab598c56526": [[0, 65555], "  if (kind === 'equipment') return { credits: Math.ceil(((100 + item.charges * 80 + item.mass * 30) * factor * discount) / 10) * 10 };\n", [65785, 65820], "    credits: Math.ceil(((900 + item.hull * 10 + item.speed * 5 + item.seats.length * 100) * discount) / 10) * 10,\n    alloy: Math.max(4, Math.ceil(((item.hull + item.armor) / 20) * discount))\n", [66016, 168091]]
+  },
+  "src/weapon-reference-coverage-v122.js": {
+    "854d7fc92500e7f0a7a172674c530433b0e5944ef5f9865571b32c3e806287c8": ["import { WEAPONS } from './content-core-v50.js';\n", [96, 2933], "  if (isPendingPlaqueWeaponV188(entry)) return pendingPlaqueRowV188(entry);\n", [3034, 6528]]
+  },
+  "sw.js": {
+    "fac2e697488dba022b6ef6ca4e0839514b63e500cebd46456e8eb1f75de551c0": [[0, 91], "const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-revue-e-rendu-meteo-webgl-niveaux-eau-modeles-sauria-paysage-campagnes-annexes-missions-hors-campagne-vie-a-bord-vie-du-port-jour-nuit-archives-fideles-chiffres-armes';\n", [416, 38947], [39104, 74828]]
+  }
+}]);
+// END POST-PASSE-12 RECOVERY FRANCHISE_FIGURES_SUCCESSORS_20261227
