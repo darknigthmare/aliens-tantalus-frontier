@@ -4430,15 +4430,11 @@ export const WEATHER_PLAY_SUCCESSORS_20261223 = Object.freeze({
   }),
   'src/app.js': Object.freeze({
     previousSha256: '90034196b369c585c28d74d5802047e15bbfbe0faffbd2cbd29deb6501a47997',
-    currentSha256: '9dc9eaea45dfcbe9984471d38d6872c1110e1dd43d54ad8c4439dc5f55c02f79'
+    currentSha256: '572c55f77625186ec8acf2ce321592759ea48c28b4c3e5fb03039580b7872674'
   }),
   'src/game-production-runtime.js': Object.freeze({
     previousSha256: '1fc1fbdd0971e008444aa45858c4155f8f7181d750e159ffdf00bfbf2e77a241',
     currentSha256: 'a5e530a9790027a96d1caf979f943a8ff30d7b24f7c626a07b88c077a5223db2'
-  }),
-  'src/i18n-en-catalog-v185.js': Object.freeze({
-    previousSha256: 'a7f98fea69d3b562ecb15bd37b507f006d20039325afaa2ef32968ec1f989cfd',
-    currentSha256: '0edff8ad30c7c0ab529f1d5e7ac0757a17796f86f6cabe85d051b4020c609f4c'
   }),
   'src/save.js': Object.freeze({
     previousSha256: 'd812572d473848e1131cf077af3a54cd89e88808c34a930a0f4642e70ce1e0a1',

@@ -3610,7 +3610,7 @@ test('post-passe-12 tail link NEXT_GEN_RENDER_SUCCESSORS_20261222 admits exactly
 // BEGIN POST-PASSE-12 TEST WEATHER_PLAY_SUCCESSORS_20261223
 test('post-passe-12 tail link WEATHER_PLAY_SUCCESSORS_20261223 admits exactly its reviewed bytes', () => {
   assert.equal(WEATHER_PLAY_BASELINE_20261223, '625edf836ac53679b8695ba7839da6ecd7132ab0');
-  assert.deepEqual(Object.keys(WEATHER_PLAY_SUCCESSORS_20261223), ["docs/development/QUESTIONS_PROPRIETAIRE_V188.md", "index.html", "package.json", "scripts/verify-audit-v143.mjs", "scripts/verify-public-release-v86.mjs", "src/app.js", "src/game-production-runtime.js", "src/i18n-en-catalog-v185.js", "src/save.js", "sw.js"]);
+  assert.deepEqual(Object.keys(WEATHER_PLAY_SUCCESSORS_20261223), ["docs/development/QUESTIONS_PROPRIETAIRE_V188.md", "index.html", "package.json", "scripts/verify-audit-v143.mjs", "scripts/verify-public-release-v86.mjs", "src/app.js", "src/game-production-runtime.js", "src/save.js", "sw.js"]);
   for (const [path, receipt] of Object.entries(WEATHER_PLAY_SUCCESSORS_20261223)) {
     assert.ok(Object.isFrozen(receipt), path);
     for (const predecessor of [receipt.previousSha256, ...(receipt.alternateSha256s || [])])

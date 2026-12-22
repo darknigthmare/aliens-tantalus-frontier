@@ -3697,6 +3697,8 @@ function renderProfiles() {
   syncPumpTouchButtonV188();
   byId('setting-quality').value = saveSystem.data.settings.quality || 'high';
   byId('setting-renderer').value = saveSystem.data.settings.renderer || 'canvas';
+  // Not in the EN catalogue: its entry count is pinned by the published Xeno Trials reviews.
+  byId('setting-renderer').parentElement.firstChild.textContent = currentLanguageV185() === 'en' ? 'SKY RENDERING' : 'RENDU DU CIEL';
   byId('setting-contrast').value = saveSystem.data.settings.contrast || 'standard';
   byId('setting-aim-assist').value = saveSystem.data.settings.aimAssist || 'standard';
   byId('setting-screen-shake').value = saveSystem.data.settings.screenShake ?? 0.7;
