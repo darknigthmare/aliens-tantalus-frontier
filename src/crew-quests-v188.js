@@ -6,6 +6,7 @@
 // DAVID-8R's only when three components were brought back from missions.
 // Pure rules and texts (FR/EN); the additive save field is `crewQuestsV188`.
 // Values marked [PROPOSÉ] are recorded in bible §8.4.
+import { SHIP_LIFE_QUESTS_V188, enlistQuestRecruitV188 } from './ship-life-quests-v188.js';
 import { markStationIntroHeardV188, STATION_WORLD_ID_V188 } from './station-asphodele-v188.js';
 import { CREW_QUESTS_TANTALUS_V188, CREW_QUESTS_SHIP_LIFE_V188, BIOFORGE_CARE_QUEST_ID_V188, bioforgeAlreadyUsedV188 } from './crew-quests-tantalus-v188.js';
 import { startConfrontationV188, confrontationStateV188, confrontationOutcomeV188, getConfrontationV188 } from './confrontation-v188.js';
@@ -127,7 +128,7 @@ export const CREW_QUESTS_V188 = Object.freeze([
 // appended last: a second quest for Doyle, Orlov and Harlow, offered after the campaign's Arc 2.
 // V188 spec 015 (owner decision V-5, 2026-11-28): the stowaway entered on the manifest (voyage-stowaway-v188.js), appended last.
 // V188 spec 016 (bible §15.10-§18.9): the twelve quests tied to the annex campaigns 2-5, appended after it.
-export const CREW_QUESTS_ALL_V188 = Object.freeze([...CREW_QUESTS_V188, ...CREW_QUESTS_TANTALUS_V188, ...CREW_QUESTS_SHIP_LIFE_V188, ...QUEENS_CREW_QUESTS_V188, VOYAGE_STOWAWAY_QUEST_V188, ...ANNEX_CREW_QUESTS_V188]);
+export const CREW_QUESTS_ALL_V188 = Object.freeze([...CREW_QUESTS_V188, ...CREW_QUESTS_TANTALUS_V188, ...CREW_QUESTS_SHIP_LIFE_V188, ...QUEENS_CREW_QUESTS_V188, VOYAGE_STOWAWAY_QUEST_V188, ...ANNEX_CREW_QUESTS_V188, ...SHIP_LIFE_QUESTS_V188]);
 export const CREW_QUEST_IDS_V188 = Object.freeze(CREW_QUESTS_ALL_V188.map(quest => quest.id));
 const QUEST = new Map(CREW_QUESTS_ALL_V188.map(quest => [quest.id, quest]));
 export const getCrewQuestV188 = id => QUEST.get(id) || null;
@@ -145,6 +146,8 @@ export function normalizeCrewQuestsV188(raw) {
     if (typeof entry.answer === 'string' && /^[a-z-]{1,24}$/.test(entry.answer)) normalized.answer = entry.answer;
     // A gated quest remembers the proof value seen at acceptance (a receipt id or a service window).
     if (quest.gate && (typeof entry.mark === 'string' || Number.isFinite(entry.mark))) normalized.mark = String(entry.mark).slice(0, 120);
+    // One step per day of the ship (« Repas de relève »): the day of the last one.
+    if (quest.dailySteps && Number.isFinite(entry.day)) normalized.day = Math.max(0, Math.floor(entry.day));
     base.quests[quest.id] = normalized;
   }
   return base;
@@ -160,6 +163,24 @@ export function crewQuestGateOpenV188(save, id) {
   return Boolean(state && mark && mark !== (state.mark ?? null));
 }
 
+/** Why an active quest shows nothing to read yet (its proof or the moment of its current step is missing), or null. */
+export function crewQuestHeldV188(save, id, language = 'fr') {
+  const lang = language === 'en' ? 'en' : 'fr', quest = getCrewQuestV188(id), state = stateOf(save, id);
+  if (state?.stage !== 'active') return null;
+  if (quest.gate && !crewQuestGateOpenV188(save, id)) return Object.freeze({ text: quest.gate.waitText[lang], watch: false });
+  const current = quest.steps?.[state.step];
+  if (quest.dailySteps && state.day === save.clock?.day) return Object.freeze({ text: quest.dailySteps[lang], watch: false });
+  if (!current?.when || current.when(save)) return null;
+  const text = typeof current.waitText === 'function' ? current.waitText(save) : current.waitText;
+  return Object.freeze({ text: text[lang], watch: Number.isFinite(quest.watchHour) });
+}
+/** Hours until the next watch of a listening quest (`watchHour`): the caller advances the clock in its transaction. */
+export function crewQuestWatchHoursV188(save, id) {
+  const quest = getCrewQuestV188(id);
+  if (!crewQuestHeldV188(save, id)?.watch || save.strategy?.currentOperation) return 0;
+  return Math.round((((quest.watchHour - (Number(save.clock?.hour) || 0)) % 24 + 24) % 24 || 24) * 100) / 100;
+}
+
 /** One line per quest the crew member can talk about now (offered, active or ready to turn in). */
 export function crewQuestActionsV188(save, crewId, language = 'fr') {
   const lang = language === 'en' ? 'en' : 'fr';
@@ -170,7 +191,7 @@ export function crewQuestActionsV188(save, crewId, language = 'fr') {
     if (!state && quest.offeredInConversation && !quest.offeredInConversation(save)) return null; // met elsewhere first (the Bioforge airlock)
     const ready = quest.kind === 'components' && state && state.components >= quest.components;
     const progress = quest.kind === 'components' && state ? ` (${state.components}/${quest.components})` : '';
-    const gated = state && quest.gate && !crewQuestGateOpenV188(save, quest.id);
+    const gated = crewQuestHeldV188(save, quest.id);
     return Object.freeze({ id: quest.id, title: quest.title[lang], action: !state ? 'accept' : ready ? 'turn-in' : quest.kind === 'debate' ? 'continue' : quest.kind === 'components' || gated ? 'wait' : 'continue',
       label: `${lang === 'en' ? 'QUEST' : 'QUÊTE'} · ${quest.title[lang]}${progress}` });
   }).filter(Boolean);
@@ -189,7 +210,7 @@ export function acceptCrewQuestV188(save, id) {
 /** The current step of an active analysis quest, or null. */
 export function crewQuestStepV188(save, id, language = 'fr') {
   const lang = language === 'en' ? 'en' : 'fr', quest = getCrewQuestV188(id), state = stateOf(save, id);
-  if (!quest || quest.kind !== 'analysis' || state?.stage !== 'active' || !crewQuestGateOpenV188(save, id)) return null;
+  if (!quest || quest.kind !== 'analysis' || state?.stage !== 'active' || crewQuestHeldV188(save, id)) return null;
   const current = quest.steps[state.step];
   if (!current) return null;
   return Object.freeze({ index: state.step, total: quest.steps.length, prompt: current.prompt[lang],
@@ -211,32 +232,35 @@ function grantReward(save, quest, answer) {
   if (reward.research && save.galaxy?.resources) save.galaxy.resources.research = (Number(save.galaxy.resources.research) || 0) + reward.research;
   if (quest.id === 'ship-rook') markStationIntroHeardV188(save);
   // V188 colony and crew lot [PROPOSÉ]: colony, inventory and ship effects of §8.1.
-  const population = reward.population ? addColonyPopulationV188(save, reward.population) : 0;
+  const settlers = reward.populationByAnswer?.[answer] ?? reward.population ?? 0;
+  const population = settlers ? addColonyPopulationV188(save, settlers) : 0;
+  const recruit = enlistQuestRecruitV188(save, quest); // spec 018: the recruit of §8.3 comes aboard, once
   const site = reward.colonySite ? advanceColonySiteV188(save, reward.colonySite, { build: true }) : null;
   const equipment = addOwned(save, 'equipmentIds', reward.equipment) ? reward.equipment : null;
   const weapon = addOwned(save, 'weaponIds', reward.weapon) ? reward.weapon : null;
   if (reward.crewStress && Array.isArray(save.crew)) for (const entry of save.crew) if (entry && Number.isFinite(Number(entry.stress))) entry.stress = Math.max(0, Math.min(100, Number(entry.stress) + reward.crewStress));
   if (reward.shipOxygen && save.hub?.systems && Number.isFinite(save.hub.systems.oxygen)) save.hub.systems.oxygen = Math.min(100, save.hub.systems.oxygen + reward.shipOxygen);
-  return Object.freeze({ loyalty: member ? loyalty : 0, research: reward.research || 0, population, site, equipment, weapon });
+  return Object.freeze({ loyalty: member ? loyalty : 0, research: reward.research || 0, population, site, equipment, weapon, recruit: recruit?.id || null });
 }
-const completionText = (quest, save, lang) => (quest.completionFor?.(save) || quest.completion)[lang];
+const completionText = (quest, save, lang, answer = null) => (quest.completionFor?.(save) || quest.completionByAnswer?.[answer] || quest.completion)[lang];
 
 /** Mutates the candidate save. A wrong reading costs nothing and keeps the step. */
 export function answerCrewQuestStepV188(save, id, optionId, language = 'fr') {
   const lang = language === 'en' ? 'en' : 'fr', quest = getCrewQuestV188(id);
   const all = normalizeCrewQuestsV188(save?.crewQuestsV188), state = all.quests[id];
   if (!quest || quest.kind !== 'analysis' || state?.stage !== 'active') return { ok: false, reason: 'not-active' };
-  if (!crewQuestGateOpenV188(save, id)) return { ok: false, reason: 'gated' };
+  if (crewQuestHeldV188(save, id)) return { ok: false, reason: 'gated' };
   const current = quest.steps[state.step], chosen = current?.options.find(entry => entry.id === optionId);
   if (!chosen) return { ok: false, reason: 'unknown-option' };
   if (!chosen.correct) return { ok: true, correct: false, done: false,
     explain: lang === 'en' ? 'The evidence does not support this reading. Look again.' : 'Les éléments ne soutiennent pas cette lecture. Relisez.' };
   state.step += 1;
+  if (quest.dailySteps && Number.isFinite(save.clock?.day)) state.day = save.clock.day;
   const done = state.step >= quest.steps.length;
   if (done) { state.stage = 'done'; state.answer = optionId; }
   save.crewQuestsV188 = all;
   // The completion is read before the reward (BISHOP-9 answers from the trust earned so far).
-  const completion = done ? completionText(quest, save, lang) : null;
+  const completion = done ? completionText(quest, save, lang, optionId) : null;
   const reward = done ? grantReward(save, quest, optionId) : null;
   return { ok: true, correct: true, done, explain: current.explain[lang], completion, reward };
 }

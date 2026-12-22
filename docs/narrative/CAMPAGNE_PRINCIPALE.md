@@ -1010,7 +1010,7 @@ Décisions par défaut appliquées (questionnaire `QUESTIONS_PROPRIETAIRE_V188.m
 - **Fidélité** : ton de la compagnie qui « cite » (§1.3) ; audience de l'ICC (*Aliens*, 1986). Clause 14 reprise du §21 (CE-05) ; autres numéros de clause et répliques **[PROPOSÉ]**. Portrait de Halloran : illustration originale adaptée V192 sur la liaison CRT (`confrontation-halloran-crt`), avec les primitives en repli pendant le chargement ou en cas d’erreur. Le cœur CASSIUS (`confrontation-cassius-core`) reçoit un anneau illustré, son œil pulsant restant natif. Le visage, l’âge apparent, la coupe et les détails mécaniques sont des propositions propres au projet, sans fidélité filmique « 1:1 » ni validation humaine revendiquée. Voir [la provenance et les contrôles V192](../development/CONFRONTATION_ART_V192_PASS7_20261203.json).
 - **Entrée prête pour S2** : interrogatoire de CASSIUS (`station-s2-cassius`, §7.2), non raccordé (lot des niveaux de la station) ; voir spec 010.
 
-**Reste à faire** : art de la Reine en poursuite et du M577 de mission, longueur documentée du M577, palier *Libre* après « Le relais parle », effets durables de la relève de Vega et de la démission d'Inez en partie libre, nouvelle partie +.
+**Reste à faire** : art de la Reine en poursuite et du M577 de mission, longueur documentée du M577, palier *Libre* après « Le relais parle », effets durables de la relève de Vega et de la démission d'Inez en partie libre. La nouvelle partie + est jouable (§55.8).
 
 ---
 
@@ -1448,6 +1448,8 @@ Elles utilisent le système de rapport existant (`npc-dialogue-v62.js`) : confia
 | `ship-vehicle` | **Les plaques du M577** | Baie véhicules | Une plaque d'un ancien équipage, trouvée dans le blindé. |
 | `ship-bioforge` | **Ce qu'on garde en vie** | Bioforge | Débat Inez / BISHOP-9 sur la conservation des spécimens ; ouvre l'accès narratif à la Bioforge. **[PARTIEL]** : quête jouable depuis le 23 novembre 2026 comme face-à-face sans tir (§8.6) ; portraits en substituts Canvas. Le laboratoire de confinement (spec 013, 2026-11-22) affiche le protocole décidé au stockage froid et sous la file d'admission ; la présence d'Inez et de BISHOP-9 dans la galerie d'observation derrière verre blindé reste **[À DÉFINIR]**. |
 
+> **État V188 (spec 018, 2026-12-22) — [EXISTANT].** Les cinq autres quêtes du tableau sont jouables, en français et en anglais (`src/ship-life-quests-v188.js`). *Repas de relève* : quatre personnes rencontrées dans la même journée de bord, quatre services (Acte I, QZ-18, C-12, fin de campagne). *Le casier vide* : quarantaine, signature, puis S3. *Écoute de nuit* : à la pause de 13 heures ; trois noms rejoignent la liste d'Asha Mbaye. Répliques, preuves et valeurs [PROPOSÉ]. Scènes dessinées par le jeu ; aucune image produite.
+
 ### 8.3 Recrutement
 
 | Recrue | Titre | Front | Résumé |
@@ -1456,6 +1458,8 @@ Elles utilisent le système de rapport existant (`npc-dialogue-v62.js`) : confia
 | **Nadia Bensaïd « SUTURE »** | **Pas de blessé sans extraction** | Colonie | Venue d'une colonie isolée ; rejoint l'équipage quand Port-Méridien atteint *Rétablie*. |
 | **Jonas Reed « BASTION »** | **Sécurité embarquée** | Enquête | Ancien agent de sécurité de cargos ; il a convoyé des scellés QZ17 sans savoir ce qu'ils contenaient. Témoignage au dossier. |
 | **Jun Seo « BALISE »** | **Itinéraires terrestres** | Colonie | Connaît les routes de convoi ; le recruter avant l'Acte III facilite le corridor. |
+
+> **État V188 (spec 018, 2026-12-22) — [PARTIEL].** Les quatre quêtes sont jouables. Chaque recrue est présentée par un membre d'équipage : Mara Voss par Idris Kwan (après QZ-18 et S1), Nadia Bensaïd par Noor Okafor (palier *Rétablie*), Jonas Reed par Asha Mbaye (Acte II), Jun Seo par Cal Mercer (après C1). Elle monte sans les 600 crédits ; déjà recrutée, elle donne seulement sa pièce. Les pièces de Voss et de Reed restent hors du décompte des 7. Routes de Jun Seo : véhicule escorté −10 % de dégâts [PROPOSÉ]. « Partiel » : portraits [À CRÉER].
 
 ### 8.4 Premières quêtes jouables — [PARTIEL] V188 (spec 005, 2026-11-15)
 
@@ -1495,7 +1499,7 @@ Code : `src/crew-quests-tantalus-v188.js` (données), lues par `src/crew-quests-
 
 **Fidélité.** Aucune fidélité « 1:1 ». Repères documentés : tourelles sentinelles UA 571-C (*Aliens*, édition spéciale, 1991) ; M577 et détecteur de mouvement (*Aliens*, 1986) ; lance-grenades U1 du M41A (*Aliens*, 1986 ; désignation M40 HEDP du *Colonial Marines Technical Manual*, 1995) ; directive d'un synthétique de la compagnie, thème de « Special Order 937 » (*Alien*, 1979). Adaptations du projet : Echo-8, Kessler, transport Kappa, ferme 12, registres, relevés du réacteur. Les 11 illustrations de quête sont désormais produites et chargées à la demande par `colony-crew-slots-v188.js` (continuation du 16 novembre 2026). Les heures, quantités, graphes et itinéraire restent dessinés par le jeu en FR/EN, indépendamment des PNG. Les poses de dialogue restent à définir.
 
-**Reste à faire.** Vie à bord (§8.2, dont *Écoute de nuit* et *Le casier vide* comme fil de quête ; *Ce qu'on garde en vie* est jouable, §8.6), recrues (§8.3, dont Nadia Bensaïd à *Rétablie*), effets sur la course APC dédiée de l'Acte V.
+**Reste à faire.** Effets sur la course APC dédiée de l'Acte V. La vie à bord (§8.2) et les recrues (§8.3) sont jouables depuis la spec 018.
 
 ### 8.6 « Ce qu'on garde en vie » (`ship-bioforge`) — [PARTIEL] V188 (décision du 23 novembre 2026)
 
@@ -1915,7 +1919,7 @@ Spec `specs/011-saison-des-reines`. Code : `src/side-campaign-queens-v188.js` (r
 | Retour et fin (§13.3 étape 6, §14.8) | Fait | Scène de retour de chaque mission d'histoire et annexe ; comptes rendus des arcs 1 et 2 ; fin unique : compte rendu de campagne nuancé par chaque choix (Base Ombelle, adresse de Khepri Forge) |
 | Cinématiques (§14.7) | Partiel | CQ-01 à CQ-06 jouées en jeu (appel ; retour de 1.4 ; retour de 2.4 ; orbite de TR-0 ; retour du chapitre de la Reine-Mère ; retour de 3.5), en primitives provisoires (emplacements `queens-cin-*`) |
 | Quêtes liées (§14.9) | Partiel | `ship-q-doyle`, `ship-q-orlov`, `ship-q-harlow` après l'arc 2 (quêtes d'analyse). Effets produits : loyauté, recherche, bestiaire. Réglages du smartgun et amélioration du Cheyenne seulement enregistrés |
-| Récompenses (§14.10) | Partiel | Bestiaire des adaptations à la table de briefing (une entrée par lignée dont l'arc est terminé). Non produits : arme anti-Reine, statistiques du Cheyenne, scaphandre HADAL hors chapitre, recrutement de Navarre (proposé au compte rendu seulement) |
+| Récompenses (§14.10) | Fait | Bestiaire des adaptations. Depuis la spec 018, campagne finie, valeurs [PROPOSÉ] : munitions anti-Reine si Inez a gardé le spécimen (+25 % contre les reines), Cheyenne révisé (+8 s d'extraction chronométrée), scaphandre HADAL à cocher au Commandement (étanche aux zones de vide), Dr Navarre à bord (+1 recherche par opération réussie) ou à Port-Méridien. TR-0 passe à l'état effondré |
 | Niveaux dédiés, art (§30) | Partiel | Arcs 2 et 3 : niveaux dédiés des six missions propres (phases, checkpoints, reprise, mécaniques propres), sur la géométrie des gabarits et en primitives Canvas. Arc 1, annexes et contrats : gabarits génériques. Aucune image |
 
 Valeurs **[PROPOSÉ]** : retards de l'appel (9 j réseau QZ, 2 j relais d'Asphodèle) ; annexes et locales ouvertes après la première mission de chaque arc ; une mission d'histoire ou annexe jouée une fois par campagne ; rosters des lignées et caste royale de 2.4 ; condition de `queens-a-rask` (œuf laissé à Rask) ; objectifs de base des annexes de l'arc 2 que la bible ne fixe pas (`queens-a-mineurs` et `queens-a-rask` : `rescue survivors` ; `queens-a-sorensen` : `escort a colony convoy` ; `queens-a-grue` : `recover black-box data`) et de `queens-a-ombelle` (`rescue survivors`) ; moment de la crise de l'œuf ; effets immédiats du choix du Praetorian ; caractéristiques du monde TR-0 ; moment de CQ-05 ; tous les textes des scènes, des messages, des choix, des comptes rendus et des quêtes. Sauvegarde additive `sideCampaignsV188.queens` (phase, jours d'appel, d'acceptation et d'arrivée par arc, missions faites pendant la campagne, contrats, choix, crise, scènes vues). Un succès d'un chapitre antérieur à la campagne reste enregistré mais ne compte pas pour son arc.
@@ -4732,7 +4736,7 @@ Les autres pistes (alerte, boss, fins, campagnes annexes) attendent de nouveaux 
 | Difficulté à la carte (munitions, dégâts, fréquence des alertes), en plus des niveaux `story`, `standard`, `nightmare` existants (§45.2) | À faire |
 | Terminaux de sauvegarde physiques et sauvegarde libre hors combat selon le registre (§0.3, §45.2) | À faire |
 | Choix final ouvert par les choix cumulés (§5.7.1) : écrit, à implémenter | À faire |
-| Continuer après la fin et nouvelle partie + (§45.2) | À faire |
+| Continuer après la fin et nouvelle partie + (§45.2) | **Fait** V188 (spec 018) |
 | Score par mission | À faire |
 | Coop locale et en ligne : un joueur remplace un membre IA de l'escouade (§45.1) ; coop locale du convoi déclarée inachevée dans `special-operations-v131.js`, aucun réseau dans le code | À faire |
 
@@ -4883,6 +4887,8 @@ Le registre devient un champ de la fiche de mission. Il est lu par :
 
 - **Continuer** : après l'épilogue, la même sauvegarde ouvre la carte galactique et les campagnes annexes (§13.5).
 - **Nouvelle partie +** : crée un **nouveau** profil à partir d'une copie. La sauvegarde d'origine n'est jamais modifiée. Ce qui passe d'une partie à l'autre (origine, apparence, une partie de l'arsenal, archives MIRE débloquées) est à décider ; les choix d'histoire, la colonie et le dossier repartent de zéro.
+
+> **État V188 (spec 018, 2026-12-22) — [EXISTANT].** Bouton au panneau de l'Acte V, campagne terminée. Décision Q54 A : origine, apparence et archives MIRE déjà ouvertes ; aucun arsenal. Elle demande un profil vide ; sans profil libre, rien n'est écrasé. Code : `src/new-game-plus-v188.js`.
 
 ### 55.9 Ordre conseillé
 

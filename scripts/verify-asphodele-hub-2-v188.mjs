@@ -11,7 +11,8 @@ import { readFileSync } from 'node:fs';
 import { createDefaultSave, migrateSave, getOperationBrief } from '../src/save.js';
 import { CAMPAIGNS, WORLDS } from '../src/content.js';
 import { EN_CATALOG_V185, EN_PATTERNS_V185 } from '../src/i18n-en-catalog-v185.js';
-import { useCatalogV185, autoTranslateV185 } from '../src/i18n-auto-v185.js';
+import { useCatalogV185, autoTranslateV185, registerCatalogPairsV188 } from '../src/i18n-auto-v185.js';
+import { worldMissionPairsV188 } from '../src/world-missions-v188.js';
 import { setLanguageV185 } from '../src/i18n-v185.js';
 import {
   ASPHODELE_CONTRACTS_V188, ASPHODELE_NIGHT_MISSIONS_V188, ASPHODELE_CONTRACT_EFFECTS_V188, asphodeleStationIndicesV188, asphodeleRiskReductionV188,
@@ -346,10 +347,11 @@ test('fixes: « ★ » mission names in the briefing dropdown are translated, fo
   useCatalogV185({ EN_CATALOG_V185, EN_PATTERNS_V185 });
   setLanguageV185('en', { document: null, storage: null, persist: false });
   try {
+    const pairs = worldMissionPairsV188(), added = new Map(pairs); registerCatalogPairsV188(pairs); // spec 017 names live in their module
     const names = CAMPAIGNS.filter(entry => /^(station-|orig-asphodele|act5-)/.test(entry.id)).map(entry => entry.name);
     assert.ok(names.length >= 22);
     for (const name of names) {
-      const english = EN_CATALOG_V185[name]; assert.ok(english, `${name} in the catalogue`);
+      const english = EN_CATALOG_V185[name] || added.get(name); assert.ok(english, `${name} in the catalogue`);
       assert.equal(autoTranslateV185(`★ ${name}`), `★ ${english}`, name);
       assert.equal(autoTranslateV185(name), english);
     }

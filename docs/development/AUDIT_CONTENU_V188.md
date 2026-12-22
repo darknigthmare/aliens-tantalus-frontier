@@ -102,8 +102,8 @@ Les statuts « À faire » du §53 (tir, tension, caste, accessibilité, répliq
 | --- | --- | --- |
 | Rapport et confiance de l'équipage (`npc-dialogue-v62.js`) | Partiel | Socle présent : 6 choix génériques, renouvellement 8 h ; aucune quête |
 | 16 quêtes de l'équipage (§8.1) | Partiel (lot colonie et équipage) | 16/16 jouables (spec 005 + `crew-quests-tantalus-v188.js`) ; illustrations de onze quêtes produites par le lot colonie/équipage, puis quatre cartes pour Rook, Vega, Harlow et DAVID-8R par la continuation Asphodèle ; poses de dialogue et props jouables encore provisoires ; deux preuves adaptées (pas de tir, charges de brèche) |
-| Vie à bord (6, §8.2) | Manquant | Le casier vide d'Echo-8 existe comme objet (`hub-echo8-locker-v188.js`), pas comme fil de quête |
-| Recrutement (4, §8.3) | Manquant | Les quatre noms sont des candidats génériques de `crew-recruitment-v85.js`, sans quête ni condition de front |
+| Vie à bord (6, §8.2) | Fait (spec 018) | Six quêtes jouables ; `ship-bioforge` depuis le 23 novembre 2026, les cinq autres dans `ship-life-quests-v188.js` |
+| Recrutement (4, §8.3) | Partiel (spec 018) | Quatre quêtes avec condition de front ; portraits à créer |
 
 ## 6. Opérations secondaires (§9)
 

@@ -99,7 +99,7 @@ test('seen cinematics persist additively and app hooks follow the prologue order
   assert.equal(markStoryCinematicSeenV188(save, 'bad id'), false);
   assert.deepEqual(normalizeStoryCampaignV188({ cinematicsSeen: ['cin-02', 'x', 4] }).cinematicsSeen, ['cin-02']);
   const app = read('src/app.js');
-  assert.match(app, /playStoryCinematicV188\('cin-00', \{ once: false, record: false \}\)\.then\(\(\) => \{ if \(creatorOwnerV84\) playerCreatorUiV84\.open\(profile\); \}\)/);
+  assert.match(app, /playStoryCinematicV188\('cin-00', \{ once: false, record: false \}\)\.then\(\(\) => \{ if \(creatorOwnerV84\) playerCreatorUiV84\.open\(profile, carry\); \}\)/);
   assert.match(app, /=== 'wake-confirmed'\) void playStoryCinematicV188\('cin-01'\)/);
   assert.match(app, /if \(event === 'repair'\) void playStoryCinematicV188\('cin-p2'\)/);
   assert.match(app, /void playStoryCinematicV188\('cin-02'\)\.then\(\(\) => playStoryCinematicV188\('cin-03'\)\)\.then\(\(\) => boardPortMeridienV90\(\)\)/);

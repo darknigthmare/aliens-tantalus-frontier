@@ -209,8 +209,8 @@ test('crew quests: the twelve other §8.1 quests, one per remaining crew member,
   // Sixteen §8.1 quests, then the §8.2 ship-life quest `ship-bioforge` (owner decision 2026-11-23; verify-confrontation-v188.mjs),
   // then the three quests of « La Saison des Reines » (§14.9, spec 011): a second quest for Doyle, Orlov and Harlow,
   // covered by scripts/verify-side-campaign-queens-v188.mjs.
-  assert.equal(CREW_QUESTS_ALL_V188.length, 33); assert.equal(CREW_QUESTS_ALL_V188[16].id, 'ship-bioforge');
-  assert.equal(CREW_QUESTS_ALL_V188.at(-13).id, 'ship-stowaway', 'spec 015 V-5: the stowaway, then the twelve quests of spec 016');
+  assert.equal(CREW_QUESTS_ALL_V188.length, 43); assert.equal(CREW_QUESTS_ALL_V188[16].id, 'ship-bioforge');
+  assert.equal(CREW_QUESTS_ALL_V188.at(-23).id, 'ship-stowaway', 'spec 015 V-5: the stowaway, then the twelve quests of spec 016 and the ten of spec 018');
   assert.deepEqual(CREW_QUESTS_ALL_V188.slice(17, 20).map(quest => quest.id), ['ship-q-doyle', 'ship-q-orlov', 'ship-q-harlow']);
   assert.deepEqual(CREW_QUESTS_V188.map(quest => quest.id), ['ship-rook', 'ship-vega', 'ship-harlow', 'ship-david'], 'spec 005 list unchanged');
   assert.equal(new Set(CREW_QUESTS_ALL_V188.slice(0, 16).map(quest => quest.crewId)).size, 16, 'one §8.1 quest per crew member');
@@ -223,8 +223,8 @@ test('crew quests: the twelve other §8.1 quests, one per remaining crew member,
   assert.equal(crewQuestActionsV188(save, 'crew-07-sanaa-doyle').length, 0, 'Doyle after C1');
   complete(save, 'colony-c1');
   assert.equal(crewQuestActionsV188(save, 'crew-07-sanaa-doyle')[0].id, 'ship-doyle');
-  assert.equal(crewQuestActionsV188(save, 'crew-14-echo-a').length, 0, 'ECHO-A after S3');
-  complete(save, 'station-s3'); assert.equal(crewQuestActionsV188(save, 'crew-14-echo-a').length, 1);
+  assert.equal(crewQuestActionsV188(save, 'crew-14-echo-a').some(entry => entry.id === 'ship-echo-a'), false, 'ECHO-A after S3');
+  complete(save, 'station-s3'); assert.equal(crewQuestActionsV188(save, 'crew-14-echo-a')[0].id, 'ship-echo-a');
   assert.match(read('src/app.js'), /quest\.turnInText\?\.\[lang\]/);
 });
 

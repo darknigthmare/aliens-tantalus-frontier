@@ -2,6 +2,7 @@
 // and what the briefing table shows. Pure rules, no DOM.
 import { WORLD_MISSIONS_V188, worldMissionSpecV188, normalizeWorldMissionsV188 } from './world-missions-v188.js';
 import { annexStateV188, annexCompleteV188, annexArcCompleteV188, applyAnnexFxV188, normalizeAnnexCampaignsV188, ANNEX_CAMPAIGN_RULES_V188 } from './annex-campaigns-v188.js';
+import { carriedArchivesV188 } from './new-game-plus-v188.js';
 import { mainCampaignCompleteV188, queensArcCompleteV188, queensCampaignCompleteV188 } from './side-campaign-queens-v188.js';
 import { colonyTierV188, COLONY_TIERS_V188 } from './colony-reconstruction-v188.js';
 import { normalizeStationV188 } from './station-asphodele-v188.js';
@@ -40,13 +41,16 @@ export const WORLD_MISSION_VARIANTS_V188 = Object.freeze(Object.keys(ALT));
 
 export const worldMissionDoneV188 = (save, id) => done(save).includes(id);
 export const worldMissionVariantV188 = (save, id) => (ALT[worldMissionSpecV188(id)?.alt?.when]?.(save) ? 'alt' : null);
-const open = (save, spec) => COND[spec.cond][0](save) && (!spec.after || worldMissionDoneV188(save, spec.after));
+/** §55.8: a new game + keeps the MIRE archives its first game had opened. */
+const met = (save, spec) => COND[spec.cond][0](save) || spec.group === 'archive' && carriedArchivesV188(save);
+export const mireArchivesOpenV188 = save => WORLD_MISSIONS_V188.some(spec => spec.group === 'archive' && met(save, spec));
+const open = (save, spec) => met(save, spec) && (!spec.after || worldMissionDoneV188(save, spec.after));
 /** Why a mission cannot be launched: { reason, text } or null. */
 export function worldMissionLockV188(save, campaignId) {
   const spec = worldMissionSpecV188(campaignId);
   if (!spec) return null;
   const lock = (reason, text) => Object.freeze({ reason, text });
-  if (!COND[spec.cond][0](save)) return lock(COND[spec.cond][2]?.(save) ? 'closed' : 'condition', COND[spec.cond][1]);
+  if (!met(save, spec)) return lock(COND[spec.cond][2]?.(save) ? 'closed' : 'condition', COND[spec.cond][1]);
   if (spec.after && !worldMissionDoneV188(save, spec.after)) { const title = worldMissionSpecV188(spec.after).title; return lock('previous', t(`Terminez d’abord « ${title.fr} ».`, `Finish "${title.en}" first.`)); }
   if (!spec.catalog.replayableV188 && worldMissionDoneV188(save, spec.id)) return lock('done', t('Mission déjà accomplie.', 'Mission already completed.'));
   // §26.1: an archive is replayed from the consoles of the Tantalus, wherever the ship is.

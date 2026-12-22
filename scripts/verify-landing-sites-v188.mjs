@@ -50,8 +50,10 @@ test('catalogue: two sites per generic template, the template insertion first, F
 
 test('policy: colony missions, contracts and generic operations offer the choice; staged arrivals keep one site, with a reason for the story levels', () => {
   const offered = id => landingSiteCatalogueV188(campaignOf(id)).length;
-  for (const id of CAMPAIGNS.filter(c => /^(?:colony-[al]-|station-[ac]-|queens-[al]-|orig-asphodele-)/.test(c.id)).map(c => c.id))
+  for (const id of CAMPAIGNS.filter(c => /^(?:colony-[al]-|station-[ac]-|queens-[al]-)/.test(c.id)).map(c => c.id))
     assert.equal(offered(id), 2, `${id}: side mission or contract`);
+  // Spec 017: the original archives became missions with their own arrival; none offers a second site.
+  for (const campaign of CAMPAIGNS.filter(c => c.worldMissionV188)) assert.equal(offered(campaign.id), 0, campaign.id);
   assert.ok(CAMPAIGNS.filter(c => /^(?:pair|signature)-/.test(c.id) && offered(c.id) === 2).length > 400, 'generic operations of the 64 worlds');
   // Story missions with a dedicated level: a choice where the level has another way in, otherwise one site and the reason.
   assert.deepEqual(landingSiteCatalogueV188(campaignOf('colony-c1')).map(site => site.id), ['perimetre', 'aire']);

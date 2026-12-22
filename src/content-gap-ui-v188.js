@@ -5,9 +5,11 @@
 import { ContentGapAssetLoaderV188 } from './content-gap-slots-v188.js';
 import { ColonyCrewAssetLoaderV188, getColonyCrewSlotV188 } from './colony-crew-slots-v188.js';
 
-let sharedLoader = null, sharedColonyLoader = null;
+import { ShipLifeSceneLoaderV188, SHIP_LIFE_SLOTS_V188 } from './ship-life-v188.js';
+
+let sharedLoader = null, sharedColonyLoader = null, sharedLifeLoader = null;
 // V188 colony and crew lot: the colony and crew-quest slots have their own loader (colony-crew-slots-v188.js).
-const loaderOf = (loader, slot) => loader || (getColonyCrewSlotV188(slot) ? (sharedColonyLoader ||= new ColonyCrewAssetLoaderV188()) : (sharedLoader ||= new ContentGapAssetLoaderV188()));
+const loaderOf = (loader, slot) => loader || (SHIP_LIFE_SLOTS_V188.includes(slot) ? (sharedLifeLoader ||= new ShipLifeSceneLoaderV188()) : getColonyCrewSlotV188(slot) ? (sharedColonyLoader ||= new ColonyCrewAssetLoaderV188()) : (sharedLoader ||= new ContentGapAssetLoaderV188()));
 
 /**
  * Opens the dialog. `onChoose(id)` may return { text, options, title } to show

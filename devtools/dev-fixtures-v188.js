@@ -52,7 +52,7 @@ import { startConfrontationV188 } from '../src/confrontation-v188.js';
 import { applyAddedMissionResultV188, isAddedMissionV188 } from '../src/added-missions-v188.js';
 import { applyStoryQuaiNordResultV188 } from '../src/story-quai-nord-v188.js';
 import { getShipWorldIdV116 } from '../src/galaxy-jump-v115.js';
-import { confirmVoyageV188, departVoyageV188, arriveVoyageV188, finalizeArrivalV188, bindWakeCrisisV188, completeWakeAboardV188, wakeEventV188, resolveWakeChoiceV188, chooseLandingSiteV188 } from '../src/voyage-v188.js';
+import { voyageStateV188, confirmVoyageV188, departVoyageV188, arriveVoyageV188, finalizeArrivalV188, bindWakeCrisisV188, completeWakeAboardV188, wakeEventV188, resolveWakeChoiceV188, chooseLandingSiteV188 } from '../src/voyage-v188.js';
 import { deliverTravelMessagesV188 } from '../src/travel-messages-v188.js';
 import { velezM41aReminderDueV188, markVelezM41aReminderV188 } from '../src/story-coherence-decisions-v188.js';
 
@@ -596,6 +596,18 @@ export function buildDevSaveV188(launch, options = {}) {
     const campaign = CAMPAIGNS.find(entry => entry.id === launch.campaignId);
     if (!campaign || !chooseLandingSiteV188(save, campaign, launch.landingSite)) throw new Error(`fixture: ${launch.campaignId} has no landing site ${launch.landingSite}`);
     ledger.injections.add('landing-site-chosen');
+  }
+  // Spec 018: a side mission of an earlier arc, played from its own orbit, then back.
+  for (const id of launch.queensElsewhere || []) {
+    const ship = save.galaxy.shipWorldIdV116; save.galaxy.shipWorldIdV116 = CAMPAIGNS.find(entry => entry.id === id).worldId; ledger.injections.add('ship-in-orbit');
+    devCompleteCampaignV188(save, id, ledger, choices); save.galaxy.shipWorldIdV116 = ship;
+  }
+  // Spec 018 (life aboard): declared values of the clock, the sleep already done and the people met today.
+  if (launch.voyageDays) { save.voyageV188 = { ...voyageStateV188(save), sleepDays: launch.voyageDays, jumps: 10 }; save.clock.day += launch.voyageDays; ledger.injections.add('hypersleep-days'); }
+  if (Number.isFinite(launch.clockHour)) { save.clock.hour = launch.clockHour; ledger.injections.add('ship-hour'); }
+  if (launch.messGuests) {
+    for (const member of save.crew.slice(0, launch.messGuests)) save.hub.dialogueMemory.entries[member.id] = { ...save.hub.dialogueMemory.entries[member.id], conversations: 1, lastDay: save.clock.day, lastHour: save.clock.hour };
+    ledger.injections.add('crew-met-today');
   }
   if (launch.hub) {
     Object.assign(save.hub, launch.hub, { visited: [...new Set([...save.hub.visited, launch.hub.roomId])] });

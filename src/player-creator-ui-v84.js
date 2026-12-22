@@ -62,13 +62,18 @@ export class PlayerCreatorUiV84 {
     const describe = () => { if (note) note.textContent = ORIGINS_V188.find(origin => origin.id === select.value)?.ability[lang] || ''; };
     select.onchange = describe; describe();
   }
-  open(profile) {
+  /** `carry` (new game +, bible §55.8): the name, callsign and origin of the finished game are proposed, and stay editable. */
+  open(profile, carry = null) {
     if (this.dialog.open) return false;
     this.dialog.querySelector('form').reset();
     this.error('');
     // V185: the dialog is built once; translate it each time it opens.
     applyStaticTranslationsV185(this.dialog);
     this.renderOriginsV188(true);
+    if (carry) {
+      this.dialog.querySelector('[name="name"]').value = carry.name; this.dialog.querySelector('[name="callsign"]').value = carry.callsign;
+      this.dialog.querySelector('#player-origin-v188').value = carry.origin; this.renderOriginsV188();
+    }
     this.dialog.querySelector('#player-creator-profile-v84').textContent = tV185('creator.profile', `Profil ${profile} : la partie précédente ne sera remplacée qu’à la validation. Annuler la conserve intégralement.`, { profile });
     this.dialog.showModal();
     this.dialog.querySelector('[name="name"]').focus();

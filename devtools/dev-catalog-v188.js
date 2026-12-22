@@ -242,6 +242,12 @@ export function buildDevCatalogV188() {
     add(`world-mission-${item.id}`, 'world', label, mission(item.id, outside(item.id, ...(item.cond === 'benchFile' ? OTHER.benchFile : []))), { keywords });
     if (item.alt) add(`world-mission-${item.id}-alt`, 'world', L(`${label.fr} (autre fin)`, `${label.en} (other ending)`), mission(item.id, outside(item.id, ...OTHER[item.alt.when])), { keywords, sceneId: `mission:${item.id}#alt` });
   }
+  // Life aboard (spec 018): the threads of the ship, the rewards of the second campaign, the new game +.
+  const aboard = { milestone: 'act4', voyageDays: 140, colonyTier: 'restored', before: ['station-s1'] };
+  add('life-mess', 'world', L('Vie à bord · repas de relève prêt (Asha Mbaye)', 'Life aboard · relief meal ready (Asha Mbaye)'), { kind: 'hub', ...aboard, messGuests: 4, hub: { deck: 0, roomId: 'briefing', positionX: 1780, facing: 1 } }, { sceneId: 'life:mess', keywords: 'mbaye mess quete quest recrue recruit' });
+  add('life-listening', 'world', L('Vie à bord · écoute de nuit à 13 h (Rook)', 'Life aboard · night listening at 13:00 (Rook)'), { kind: 'hub', ...aboard, clockHour: 13, hub: { deck: 0, roomId: 'bridge', positionX: 900, facing: 1 } }, { sceneId: 'life:listening', keywords: 'rook sensor capteurs' });
+  add('life-rewards', 'world', L('Acquis de « La Saison des Reines » · scaphandre HADAL, munitions, TR-0', 'Rewards of “The Season of Queens” · HADAL suit, rounds, TR-0'), { kind: 'view', view: 'command', ...ANNEX_BASE, queensElsewhere: ['queens-a-navarre'], queensBefore: ['queens-3-1-peau', 'queens-a-echantillon', ...QUEENS_ARC3_ORDER_V188.slice(1)], choices: { specimen: 'inez' } }, { sceneId: 'life:rewards', keywords: 'hadal navarre reward' });
+  add('life-new-game-plus', 'world', L('Nouvelle partie + (panneau de l’Acte V)', 'New game + (Act V panel)'), { kind: 'view', view: 'command', ...QUEENS_BASE }, { sceneId: 'life:new-game-plus', keywords: 'ng+' });
   // Phase checkpoints of the dedicated levels (one checkpoint per phase)
   // « La Saison des Reines », arcs 2 and 3 (spec 011, T106): the arc's orbit, the missions before it in its order done.
   const queensLevelRecipe = id => { const arc = QUEENS_ARCS_V188.find(entry => entry.order.includes(id)); return { ...QUEENS_ARC(arc.arc), queensBefore: arc.order.slice(0, arc.order.indexOf(id)) }; };

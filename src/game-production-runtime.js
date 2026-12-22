@@ -71,6 +71,7 @@ import { withFootstepCuesV188 } from './audio-cues-v188.js';
 import { withCombatFeelV188 } from './combat-feel-v188.js';
 import { withVfxV188 } from './vfx-v188.js';
 import { withRunOptionsRuntimeV188 } from './run-options-runtime-v188.js';
+import { withCampaignRewardsV188 } from './campaign-rewards-runtime-v188.js';
 import { withCasteBehaviorsV188 } from './caste-behaviors-v188.js';
 import { withCreatureScaleV188 } from './creature-scale-v188.js';
 import { beginQueenMotherGuardStepV188, finishQueenMotherGuardStepV188 } from './queen-mother-guard-art-v188.js';
@@ -158,7 +159,7 @@ export function buildEnemyEncounterEligibility(enemy = {}, context = {}) {
 // mission-complete event of any mode until the boarding is over.
 // The missions of the annex campaigns 2-5 (V188, annex-missions-runtime-v188.js, spec 016) sit just outside the
 // north quay and the added missions, on the same terms: each layer only wakes for its own campaigns.
-export class GameEngine extends withMissionDropshipHandoverV188(withMissionDepthRoomsV188(withQz17LevelDressingV188(withCasteBehaviorsV188(withInsertionSafeZoneV188(withRunOptionsRuntimeV188(withAsphodeleMissionDressingV188(withWaterV188(withLevelArchitectureV188(withNextGenRenderV188(withWeatherPlayV188(withVfxV188(withFranchiseFidelityV188(withGameplayGapsV188(withCombatFeelV188(withCreatureScaleV188(withFootstepCuesV188(withColonyMissionLevelsV188(withMissionObjectivePanelV188(withStationMissionLevelsV188(withTensionDirectorV188(withQueensMissionLevelsV188(withArbiterCampaignRuntimeV190(withColonySiegeV188(withAnnexMissionsV188(withStoryQuaiNordV188(withAddedMissionsV188(withFieldEquipmentV188(withMagazineRecoveryWorldV168(withSecondaryFireV188(withArsenalFeedsV188(withMotionTrackerV160(withArchiveRelayPresentationV160(withAlien3ProductionV115(withForgeDecorationV141(withForgeMissionRuntimeV141(withMissionLayerMatteV188(V158ProductionEngine))))))))))))))))))))))))))))))))))))) {
+export class GameEngine extends withMissionDropshipHandoverV188(withMissionDepthRoomsV188(withQz17LevelDressingV188(withCasteBehaviorsV188(withInsertionSafeZoneV188(withCampaignRewardsV188(withRunOptionsRuntimeV188(withAsphodeleMissionDressingV188(withWaterV188(withLevelArchitectureV188(withNextGenRenderV188(withWeatherPlayV188(withVfxV188(withFranchiseFidelityV188(withGameplayGapsV188(withCombatFeelV188(withCreatureScaleV188(withFootstepCuesV188(withColonyMissionLevelsV188(withMissionObjectivePanelV188(withStationMissionLevelsV188(withTensionDirectorV188(withQueensMissionLevelsV188(withArbiterCampaignRuntimeV190(withColonySiegeV188(withAnnexMissionsV188(withStoryQuaiNordV188(withAddedMissionsV188(withFieldEquipmentV188(withMagazineRecoveryWorldV168(withSecondaryFireV188(withArsenalFeedsV188(withMotionTrackerV160(withArchiveRelayPresentationV160(withAlien3ProductionV115(withForgeDecorationV141(withForgeMissionRuntimeV141(withMissionLayerMatteV188(V158ProductionEngine)))))))))))))))))))))))))))))))))))))) {
   updateEnemy(actor, delta) {
     // Observe final accepted displacement after every existing wrapper,
     // including insertion grace and depth holds. Their order is unchanged.
