@@ -200,7 +200,7 @@ test('colony table: missions, effects and decisions are on the reconstruction ta
   assert.equal(snapshot.localValidation, true); assert.equal(snapshot.wren, true);
   assert.equal(snapshot.sides.find(row => row.id === 'colony-a-ferro').lockText, 'Opens once Port-Méridien is "Restored" (3 sites at level 1).');
   const app = read('src/app.js');
-  assert.match(app, /host\.replaceChildren\(title, info, list, \.\.\.missionsV188\)/);
+  assert.match(app, /host\.replaceChildren\(title, info, list, \.\.\.colonyLifePartsV188\(lang\), \.\.\.missionsV188\)/);
   assert.match(app, /function colonyMissionsPanelPartsV188\(lang\)/);
 });
 

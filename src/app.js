@@ -27,6 +27,7 @@ import { filterAnnexCampaignsV188, annexLockV188, applyAnnexOperationResultV188,
 // V188 spec 017: the missions outside the campaigns (after a campaign, franchise worlds, sites) use the same layer.
 import { mireProtocolV188 } from './mire-protocols-v188.js';
 import { campaignRewardsV188, campaignRewardsSnapshotV188, wearHadalSuitV188, applyShipLifeResultV188, collapsedWorldV188, crewTimeLineV188, crewTimeRecordV188 } from './ship-life-v188.js';
+import { advanceColonyLifeV188, colonyCallLineV188, answerColonyEventV188, colonyLifeSnapshotV188, COLONY_CONVOY_TEXT_V188, welcomeColonyConvoyV188, originFileSnapshotV188, chooseOriginFileV188 } from './colony-life-v188.js';
 import { newGamePlusCarryV188, applyNewGamePlusV188 } from './new-game-plus-v188.js';
 import { worldMissionPairsV188 } from './world-missions-v188.js';
 import { filterWorldMissionsV188, mireArchivesOpenV188, worldMissionLockV188, worldMissionStartOptionsV188, applyWorldMissionResultV188 } from './world-missions-state-v188.js';
@@ -1762,7 +1763,7 @@ function renderColonyReconstructionV188() {
   const host = byId('colony-reconstruction-v188'); if (!host) return;
   const en = document.documentElement.lang === 'en', lang = en ? 'en' : 'fr', snapshot = colonySnapshotV188(saveSystem.data, lang);
   const title = document.createElement('h4');
-  title.textContent = `${en ? 'PORT-MÉRIDIEN RECONSTRUCTION' : 'RECONSTRUCTION DE PORT-MÉRIDIEN'} · ${COLONY_TIERS_V188.find(tier => tier.id === snapshot.tier).label[lang].toUpperCase()}`;
+  title.textContent = `${en ? 'PORT-MÉRIDIEN RECONSTRUCTION' : 'RECONSTRUCTION DE PORT-MÉRIDIEN'} · ${COLONY_TIERS_V188.find(tier => tier.id === (colonyLifeSnapshotV188(saveSystem.data, lang).free ? 'free' : snapshot.tier)).label[lang].toUpperCase()}`;
   const missionsV188 = colonyMissionsPanelPartsV188(lang);
   if (!snapshot.open) { const hint = document.createElement('p'); hint.className = 'hint'; hint.textContent = COLONY_REASONS_V188[lang].locked; host.replaceChildren(title, hint, ...missionsV188); return; }
   const info = document.createElement('p'); info.className = 'hint';
@@ -1796,7 +1797,44 @@ function renderColonyReconstructionV188() {
     }
     list.append(item);
   }
-  host.replaceChildren(title, info, list, ...missionsV188);
+  host.replaceChildren(title, info, list, ...colonyLifePartsV188(lang), ...missionsV188);
+}
+// Spec 019 (bible §43.3, §6.3): the port's call and its answers, what the earlier ones became, the first free convoy.
+function colonyLifePartsV188(lang) {
+  const life = colonyLifeSnapshotV188(saveSystem.data, lang), parts = [];
+  if (!life.pending && !life.past.length && !life.convoyDue && !life.convoyDone) return parts;
+  const add = (tag, text, className = 'hint') => { const node = Object.assign(document.createElement(tag), { textContent: text }); if (className) node.className = className; parts.push(node); return node; };
+  const say = (title, text) => openContentSceneDialogV188({ language: lang, title, text, options: [{ id: 'close', label: COLONY_CONVOY_TEXT_V188.close[lang] }], onChoose: () => null });
+  const button = (label, onClick) => { const node = add('button', label, 'button compact'); node.type = 'button'; node.style.whiteSpace = 'normal'; node.onclick = onClick; return node; };
+  add('h5', life.title, '');
+  if (life.pending) {
+    add('p', life.pending.title, 'eyebrow'); add('p', life.pending.text, 'detail-copy').dataset.colonyEventV188 = life.pending.id;
+    for (const option of life.pending.options) {
+      const node = button(option.label, () => { const result = commitCandidateV188(candidate => answerColonyEventV188(candidate, option.id) || false); if (result) say(life.pending.title, result.said[lang]); });
+      node.dataset.colonyAnswerV188 = option.id; node.disabled = option.blocked;
+    }
+  }
+  if (life.convoyDue) button(COLONY_CONVOY_TEXT_V188.button[lang], () => { if (commitCandidateV188(welcomeColonyConvoyV188)) say(COLONY_CONVOY_TEXT_V188.title[lang], COLONY_CONVOY_TEXT_V188.body[lang]); }).dataset.colonyConvoyV188 = 'true';
+  if (life.convoyDone) add('p', `■ ${COLONY_CONVOY_TEXT_V188.title[lang]}`);
+  for (const line of life.past) add('p', line).dataset.colonyPastV188 = 'true';
+  return parts;
+}
+// Spec 019 (bible §2.4.3): the redacted file of origin 20, under the colony table.
+function renderOriginFileV188() {
+  const table = byId('colony-reconstruction-v188'); if (!table) return;
+  let host = byId('origin-file-v188');
+  if (!host) { host = Object.assign(document.createElement('div'), { id: 'origin-file-v188' }); table.after(host); }
+  const lang = document.documentElement.lang === 'en' ? 'en' : 'fr', file = originFileSnapshotV188(saveSystem.data, lang);
+  if (!file) { host.replaceChildren(); return; }
+  const list = document.createElement('ul');
+  for (const row of file.rows) { const item = Object.assign(document.createElement('li'), { textContent: `${row.done ? '■' : '□'} ${row.text}` }); item.dataset.held = String(row.done); list.append(item); }
+  const parts = [Object.assign(document.createElement('h4'), { textContent: file.title }), list];
+  if (file.chosen || file.prompt) parts.push(Object.assign(document.createElement('p'), { className: 'detail-copy', textContent: file.chosen || file.prompt }));
+  for (const option of file.options) {
+    const node = Object.assign(document.createElement('button'), { type: 'button', className: 'button compact', textContent: option.label });
+    node.dataset.originFileV188 = option.id; node.onclick = () => commitCandidateV188(candidate => chooseOriginFileV188(candidate, option.id)); parts.push(node);
+  }
+  host.replaceChildren(...parts);
 }
 // V188 colony lot (bible §6.2): the colony missions, their effects and the decisions, on the same table.
 function colonyMissionsPanelPartsV188(lang) {
@@ -2696,6 +2734,7 @@ function renderCommandMissionsV110() {
     dossierHostV188.replaceChildren(title, list, signer);
   }
   renderColonyReconstructionV188();
+  renderOriginFileV188();
   renderStationFrontV188();
   renderQueensPanelV188();
   annexUiV188.render(byId('side-campaigns-annex-v188'));
@@ -4745,6 +4784,7 @@ function finalizeOperation(success, event = {}, reason = success ? 'objective' :
   const annexChangeV188 = applyAnnexOperationResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId, result: engine.annexMissionResultV188?.() || null, hiveEnding: engine.hiveV131?.ending || null });
   applyWorldMissionResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId, first: !(saveSystem.data.galaxy.completedCampaignIds || []).includes(operation.campaignId), result: engine.annexMissionResultV188?.() || null });
   applyShipLifeResultV188(candidate, { success: resolvedSuccess });
+  outcome.colonyCallV188 = advanceColonyLifeV188(candidate)?.id || null; // spec 019: a call from the port
   // V188 owner decision 2026-11-23, round 4 (P-6): a successful mission brings fuel back (capped return).
   outcome.fuelPaidV188 = applyMissionFuelReturnV188(candidate, { success: resolvedSuccess });
   // V188 debrief: the amounts the hub actually receives (before the transit clock runs).
@@ -5109,7 +5149,7 @@ function handleGameEvent(event) {
     byId('retreat-mission').textContent = 'RETOUR À BORD';
     // V188: the extraction screen and the log name what was paid, not the native mission tally.
     if (outcome.success && engine.mission) engine.mission.paidRewardsV188 = clone(outcome.paidV188);
-    log.textContent = outcome.success ? `${outcome.result} ${paidRewardsLineV188(outcome.paidV188)}${colonySuppliesLineV188(outcome.suppliesPaidV188, document.documentElement.lang)}${missionFuelLineV188(outcome.fuelPaidV188, document.documentElement.lang)}` : outcome.result;
+    log.textContent = outcome.success ? `${outcome.result} ${paidRewardsLineV188(outcome.paidV188)}${colonySuppliesLineV188(outcome.suppliesPaidV188, document.documentElement.lang)}${colonyCallLineV188(outcome.colonyCallV188, document.documentElement.lang)}${missionFuelLineV188(outcome.fuelPaidV188, document.documentElement.lang)}` : outcome.result;
     toast(outcome?.success
       ? 'Victoire persistée : monde, équipage, économie et continuité mis à jour.'
       : outcome?.result || 'Résolution enregistrée : les conditions de victoire ne sont pas remplies.');

@@ -83,7 +83,7 @@ Les statuts « À faire » du §53 (tir, tension, caste, accessibilité, répliq
 | Missions principales C1-C5 | Partiel (lot colonie et équipage ; niveaux dédiés du 21 novembre) | C1-C4 jouables, récompense unique, chantier construit ; C5 = `act5-port-walls` avec bonus des murs. *21 novembre : niveaux dédiés de C1-C4 posés sur les gabarits (C1 en couloir V2, C2-C4 en V1), voir la section finale ; décors en primitives, voix absentes* |
 | Annexes (7) dont `colony-a-quai` (pièce Wren) | Partiel (lot colonie et équipage) | Les 7 jouables (gabarits génériques), effets uniques, décisions Grue et C4 ; pièce de Wren acquise ; art en placeholders |
 | Contrats locaux rejouables (8) | Partiel (lot colonie et équipage) | 8 contrats `colony-l-*` rejouables, chacun valide son chantier ; « chantier Eau » rattaché à l'Énergie |
-| Vie de la colonie : événements entre deux missions (Q29) | Manquant | — |
+| Vie de la colonie : événements entre deux missions (Q29) | Fait (spec 019) | Six événements au Commandement, deux réponses chacun (`colony-life-v188.js`) |
 
 ## 4. Front station — Asphodèle (§7, §42)
 

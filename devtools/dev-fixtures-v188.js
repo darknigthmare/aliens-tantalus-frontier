@@ -602,6 +602,16 @@ export function buildDevSaveV188(launch, options = {}) {
     const ship = save.galaxy.shipWorldIdV116; save.galaxy.shipWorldIdV116 = CAMPAIGNS.find(entry => entry.id === id).worldId; ledger.injections.add('ship-in-orbit');
     devCompleteCampaignV188(save, id, ledger, choices); save.galaxy.shipWorldIdV116 = ship;
   }
+  // Spec 019 (life in the port): a call of the colony, the « Libre » tier, the fragments of the redacted file.
+  if (launch.portCall || launch.freeColony) {
+    save.crewQuestsV188 = { ...save.crewQuestsV188, quests: { ...save.crewQuestsV188.quests, 'ship-david': { stage: 'done', step: 0 } } }; ledger.injections.add('redacted-file-fragments');
+  }
+  if (launch.portCall) { save.colonyLifeV188 = { ...save.colonyLifeV188, pending: launch.portCall }; ledger.injections.add('port-call'); }
+  if (launch.freeColony) {
+    save.colonyV188 = { schema: 188, sites: Object.fromEntries(COLONY_SITE_IDS_V188.map(id => [id, { invested: 3, validated: 3 }])) };
+    save.asphodeleHubV188 = { ...save.asphodeleHubV188, relayOnline: true, contracts: { ...save.asphodeleHubV188.contracts, 'relay-drift': 3 } }; const act5 = save.storyCampaignV188.act5; act5.decision = { ...act5.decision, option: 'transmit', ending: 'relay-speaks' };
+    ledger.injections.add('colony-sites-complete');
+  }
   // Spec 018 (life aboard): declared values of the clock, the sleep already done and the people met today.
   if (launch.voyageDays) { save.voyageV188 = { ...voyageStateV188(save), sleepDays: launch.voyageDays, jumps: 10 }; save.clock.day += launch.voyageDays; ledger.injections.add('hypersleep-days'); }
   if (Number.isFinite(launch.clockHour)) { save.clock.hour = launch.clockHour; ledger.injections.add('ship-hour'); }

@@ -9,6 +9,7 @@ import { createSideCampaignsV188, normalizeSideCampaignsV188 } from './side-camp
 import { createAnnexCampaignsV188, normalizeAnnexCampaignsV188 } from './annex-campaigns-v188.js';
 import { enlistRecruitV188 } from './crew-enlist-v188.js';
 import { createShipLifeV188, normalizeShipLifeV188 } from './ship-life-v188.js';
+import { createColonyLifeV188, normalizeColonyLifeV188 } from './colony-life-v188.js';
 import { normalizeNewGamePlusV188 } from './new-game-plus-v188.js';
 import { createWorldMissionsV188, normalizeWorldMissionsV188 } from './world-missions-v188.js';
 import { createCrewQuestsV188, normalizeCrewQuestsV188 } from './crew-quests-v188.js';
@@ -410,6 +411,7 @@ export function createDefaultSave(profile = 1) {
     worldMissionsV188: createWorldMissionsV188(),
     shipLifeV188: createShipLifeV188(),
     newGamePlusV188: null,
+    colonyLifeV188: createColonyLifeV188(),
     crewQuestsV188: createCrewQuestsV188(),
     asphodeleHubV188: createAsphodeleHubV188(),
     alphaBravoDoctrine: createAlphaBravoDoctrineV69(),
@@ -2528,6 +2530,7 @@ export function migrateSave(input, profile = 1) {
   migrated.annexCampaignsV188 = normalizeAnnexCampaignsV188(source.annexCampaignsV188);
   migrated.worldMissionsV188 = normalizeWorldMissionsV188(source.worldMissionsV188);
   migrated.shipLifeV188 = normalizeShipLifeV188(source.shipLifeV188);
+  migrated.colonyLifeV188 = normalizeColonyLifeV188(source.colonyLifeV188);
   migrated.newGamePlusV188 = normalizeNewGamePlusV188(source.newGamePlusV188);
   migrated.crewQuestsV188 = normalizeCrewQuestsV188(source.crewQuestsV188);
   // V188 spec 007: additive; an older save is aboard the Tantalus, with no contract done.

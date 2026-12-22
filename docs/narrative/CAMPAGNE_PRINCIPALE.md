@@ -500,6 +500,8 @@ Réservé à `origin-20`. Quatre fragments, un par lieu, sans combat propre :
 
 **Règle :** le fil ne révèle aucun secret qui changerait l'histoire principale ; Echo-9 n'est pas un synthétique ni un agent de la compagnie. Le passé retrouvé ne débloque que les répliques *Retour* de l'origine choisie.
 
+> **État V188 (spec 019, 2026-12-22) — [EXISTANT].** Le dossier s'affiche au Commandement dès le premier fragment. Le choix du passé retrouvé s'y fait après la fin de la campagne, une seule fois. Textes des fragments [PROPOSÉ]. Code : `src/colony-life-v188.js`.
+
 #### 2.4.4 Production
 
 | Élément | Nombre | Remarque |
@@ -1010,7 +1012,7 @@ Décisions par défaut appliquées (questionnaire `QUESTIONS_PROPRIETAIRE_V188.m
 - **Fidélité** : ton de la compagnie qui « cite » (§1.3) ; audience de l'ICC (*Aliens*, 1986). Clause 14 reprise du §21 (CE-05) ; autres numéros de clause et répliques **[PROPOSÉ]**. Portrait de Halloran : illustration originale adaptée V192 sur la liaison CRT (`confrontation-halloran-crt`), avec les primitives en repli pendant le chargement ou en cas d’erreur. Le cœur CASSIUS (`confrontation-cassius-core`) reçoit un anneau illustré, son œil pulsant restant natif. Le visage, l’âge apparent, la coupe et les détails mécaniques sont des propositions propres au projet, sans fidélité filmique « 1:1 » ni validation humaine revendiquée. Voir [la provenance et les contrôles V192](../development/CONFRONTATION_ART_V192_PASS7_20261203.json).
 - **Entrée prête pour S2** : interrogatoire de CASSIUS (`station-s2-cassius`, §7.2), non raccordé (lot des niveaux de la station) ; voir spec 010.
 
-**Reste à faire** : art de la Reine en poursuite et du M577 de mission, longueur documentée du M577, palier *Libre* après « Le relais parle », effets durables de la relève de Vega et de la démission d'Inez en partie libre. La nouvelle partie + est jouable (§55.8).
+**Reste à faire** : art de la Reine en poursuite et du M577 de mission, longueur documentée du M577, effets durables de la relève de Vega et de la démission d'Inez en partie libre. La nouvelle partie + est jouable (§55.8).
 
 ---
 
@@ -1103,6 +1105,8 @@ Après C2, Asha ouvre la **table de reconstruction** (salle commune de Port-Mér
 | **Autonome** | 5 chantiers niveau 2 | La colonie remplit les critères de viabilité ; condition de la fin « Le relais parle ». Ressources régulières. |
 | **Libre** | 7 chantiers niveau 3 + fin « Le relais parle » | Épilogue spécial : premier convoi civil hors réseau QZ. |
 
+> **État V188 (spec 019, 2026-12-22).** Le palier *Libre* est jouable : sept chantiers au niveau 3 et la fin « Le relais parle ». Le premier convoi civil arrive une fois, au Commandement (+1 500 crédits, +10 stabilité, +4 habitants [PROPOSÉ]).
+
 ### 6.4 Missions de la colonie jouables — [PARTIEL] V188 (lot colonie et équipage, 2026-11-16)
 
 **Ravitaillement rendu par la colonie (décision du 2026-11-23) [PROPOSÉ]** : chaque mission de Port-Méridien réussie rend **8** de ravitaillement (rejouées et contrats compris), chaque niveau de chantier validé **4** ; soute plafonnée à 100 (`COLONY_SUPPLY_RETURNS_V188`). Une sortie sur Cocyte coûte 6. Le Commandement affiche ces sources ; le bilan nomme le montant reçu.
@@ -1148,7 +1152,7 @@ Sources et fidélité (aucune fidélité « 1:1 ») — documenté : portes soud
 
 **Décisions du 2026-11-22 (C1, C3, C4).** Le M577 du joueur reste à bord dans C1, C3 et C4 : véhicule rangé au démarrage, insertion et extraction à pied (le M577 garé au quai de C3 reste un décor de l'arrivée des rescapés ; second tour du 2026-11-22 : il est à l'échelle, 449 px entièrement sur le sol du quai, nez vers le début du niveau, porte arrière vers les rescapés, sur le tablier derrière la voie des marines, non conduisible ; l'écran de préparation de C3 liste Noor Okafor « indisponible · à l'infirmerie » avec la raison). C1 : la perspective du pont du couloir est plafonnée à un demi-écran (`deckPerspectiveSpan` 640 px [PROPOSÉ]) ; aux deux bouts, les joints penchent comme au bord d'un écran centré, ≈ 85 px au lieu de ≈ 296 px.
 
-**Reste à faire.** Art des niveaux dédiés de C1-C4 (20 emplacements en primitives, dont la grille et la porte de toit soudées de C4) et voix ; console du quai (Q26) ; quartiers V2 (Q24) ; palier *Libre* ; recrutement de Nadia Bensaïd à *Rétablie* (§8.3) ; vie de la colonie entre deux missions (Q29). Les annexes et contrats gardent leurs gabarits génériques.
+**Reste à faire.** Art des niveaux dédiés de C1-C4 (20 emplacements en primitives, dont la grille et la porte de toit soudées de C4) et voix ; console du quai (Q26) ; quartiers V2 (Q24) ; cycle jour/nuit et routines des habitants (§43.3). Les annexes et contrats gardent leurs gabarits génériques.
 
 ---
 
@@ -4060,6 +4064,8 @@ Construits : plan (anneau + rayon A, en V2, sans vue V3, Q23 A), quais (V2), pon
 | **Indicateurs** | Population, moral, air, eau, énergie, sécurité, stabilité et infestation (valeurs existantes du monde) |
 | **Effets des campagnes** | Réfugiés de MIRE-9 et du *Bonne-Espérance*, serre d'Asphodèle, *Clémence* comme hôpital, recrues |
 
+> **État V188 (spec 019, 2026-12-22) — [PARTIEL].** Les six événements sont jouables au Commandement : un appel toutes les deux opérations, deux réponses, chacun une fois (`src/colony-life-v188.js`, valeurs [PROPOSÉ]). Restent : cycle jour/nuit, routines des habitants, plan à 35°.
+
 ### 43.4 Bilan de Port-Méridien
 
 | Élément | Nombre |
@@ -5117,7 +5123,7 @@ Le propriétaire a demandé une solution pour chaque question. Les trois proposi
 | 2 | `origin-16` *Échantillons* | Le jeu n'a aucun système de prélèvement | La capacité est réinterprétée en **+1 échantillon biologique** (ressource `pathogen`) après chaque mission réussie. La règle actuelle reste respectée : un dossier documentaire comme QZ-18 n'en donne pas. Un vrai système de prélèvement pourra la remplacer plus tard. |
 | 3 | `origin-11` *Matériel de l'Union* | Aucune pénalité n'existe pour les armes UPP | Je n'ajoute **pas de pénalité** aux 19 autres origines, car cela changerait l'équilibrage de tout le jeu. La capacité devient **+10 % de dégâts** avec une arme principale de fabrication UPP (Type 88, AK-4047…). |
 
-**Reste à faire pour les origines :** le fil du dossier caviardé (`origin-20`, §2.4.3). Ses quatre fragments sont placés dans des lieux qui n'existent pas encore dans le jeu : la quête de DAVID-8R, CASSIUS en S2, la salle des relais d'Asphodèle et l'épilogue. **Proposition :** l'intégrer avec le second hub Asphodèle (§42). Le placer ailleurs déplacerait des scènes de la bible.
+**Fait depuis la spec 019 (2026-12-22) ; note d'origine :** le fil du dossier caviardé (`origin-20`, §2.4.3). Ses quatre fragments sont placés dans des lieux qui n'existent pas encore dans le jeu : la quête de DAVID-8R, CASSIUS en S2, la salle des relais d'Asphodèle et l'épilogue. **Proposition :** l'intégrer avec le second hub Asphodèle (§42). Le placer ailleurs déplacerait des scènes de la bible.
 
 ### 56.7 Refonte du prologue (V188, 2026-11-13)
 
@@ -5177,7 +5183,7 @@ La table du §6.3 est jouable dans la vue Commandement. Les sept chantiers, leur
 
 **Coûts [PROPOSÉ] :** niveau 1 : 400 crédits, 20 alliage, 6 h ; niveau 2 : 900 crédits, 45 alliage, 5 recherche, 12 h ; niveau 3 : 1 600 crédits, 80 alliage, 12 recherche, 24 h.
 
-**Toujours à faire :** les missions locales C1–C5 et les annexes, le recrutement de Nadia Bensaïd (palier Rétablie), la console physique dans la salle commune ou les quartiers, l'épilogue du palier Libre.
+**Toujours à faire :** les missions locales C1–C5 et les annexes, la console physique dans la salle commune ou les quartiers. Nadia Bensaïd (spec 018) et le palier *Libre* (spec 019) sont jouables.
 
 ### 56.9 Interlude : Jun Park et routine d'alerte (V188, 2026-11-13)
 
