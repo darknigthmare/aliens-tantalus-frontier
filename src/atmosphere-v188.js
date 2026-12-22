@@ -71,6 +71,7 @@ export class AtmosphereV188 {
     this.time = (seed % 997) * .37; this.outdoor = 0; this.seen = false; this.storm = this.profile.weather === 'storm' ? .7 : 0; this.wet = this.profile.rain ? .55 : 0; this.snowed = this.profile.snow ? .5 : 0;
     this.gust = 1; this.flash = 0; this.bolt = null; this.nextBolt = 4 + hash(seed) * 6; this.thunder = []; this.seed = seed; this.boltSerial = 0;
     this.clouds = null; this.skyCanvas = null; this.masks = new Map(); this.tiles = null; this.skyKey = null; this.skyAge = 0;
+    this.gpu = null; this.gpuScale = 1; this.gpuDrift = hash(seed) * 9; // optional WebGL2 drawing (gpu-atmosphere-v188.js)
   }
   get airless() { return Boolean(this.profile.airless); }
   get wind() { return this.profile.wind * this.gust * (1 + this.storm * .5); }
@@ -83,7 +84,8 @@ export class AtmosphereV188 {
     const target = this.airless ? 0 : storm ? 1 : this.profile.weather === 'storm' ? .55 : 0; this.storm += (target - this.storm) * Math.min(1, dt * .35);
     const t = this.time; this.gust = reduced ? 1 : 1 + .22 * Math.sin(t * .31) + .16 * Math.sin(t * .83 + 1.7) + .12 * Math.sin(t * 2.1 + .4);
     this.wet += ((this.rain > .05 ? 1 : 0) - this.wet) * dt * .05; this.snowed = clamp01(this.snowed + (this.profile.snow ? dt * .006 : 0));
-    if (this.outdoor > 0 && !this.airless) {
+    this.gpuDrift = (this.gpuDrift + this.wind * .011 * dt) % (256 / 27);
+    if (this.outdoor > 0 && !this.airless && !this.gpu?.ready) {
       this.ensureClouds(); this.clouds.advance(dt, this.wind * .011);
       this.clouds.step(this.cloudProfile(), { rows: Math.max(1, Math.round(this.quality.rows * speed)) });
     }
@@ -141,7 +143,8 @@ export class AtmosphereV188 {
     this.seen = true; const mask = this.mask(points); if (!mask) return null;
     const canvas = this.skyCanvas ||= makeCanvas(SKY_W, SKY_H), ctx = canvas?.getContext('2d'); if (!ctx) return null;
     if (this.skyKey === points && ++this.skyAge % 2 && this.flash <= 0) return canvas;
-    this.skyKey = points; const p = this.profile, horizon = mask.horizonV188 * SKY_H, dim = 1 - this.storm * .28, flash = this.reduced ? 0 : this.flash;
+    this.skyKey = points; const fine = this.gpu?.ready ? 2 : 1; if (canvas.width !== SKY_W * fine) { canvas.width = SKY_W * fine; canvas.height = SKY_H * fine; } ctx.setTransform(fine, 0, 0, fine, 0, 0);
+    const p = this.profile, horizon = mask.horizonV188 * SKY_H, dim = 1 - this.storm * .28, flash = this.reduced ? 0 : this.flash;
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.clearRect(0, 0, SKY_W, SKY_H);
     const sky = ctx.createLinearGradient(0, 0, 0, horizon); sky.addColorStop(0, css(scale(p.zenith, dim))); sky.addColorStop(.7, css(scale(mix(p.zenith, p.horizon, .55), dim))); sky.addColorStop(1, css(scale(p.horizon, dim * 1.12)));
     ctx.fillStyle = this.airless ? '#010203' : sky; ctx.fillRect(0, 0, SKY_W, SKY_H);
@@ -150,7 +153,7 @@ export class AtmosphereV188 {
       const sx = SKY_W * (.5 + p.light[0] * .62), sy = horizon * (1 - p.light[1] * 1.05), glow = ctx.createRadialGradient(sx, sy, 0, sx, sy, SKY_W * .42);
       glow.addColorStop(0, css(p.sun, .75 * dim)); glow.addColorStop(.16, css(p.sun, .3 * dim)); glow.addColorStop(1, css(p.sun, 0));
       ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = glow; ctx.fillRect(0, 0, SKY_W, horizon); ctx.globalCompositeOperation = 'source-over';
-      this.ensureClouds(); this.clouds.draw(ctx, 0, 0, SKY_W, horizon + 4);
+      if (!(fine > 1 && this.gpu.drawClouds(ctx, this.cloudProfile(), this.gpuDrift, 0, 0, SKY_W, horizon + 4, this.gpuScale))) { this.ensureClouds(); this.clouds.draw(ctx, 0, 0, SKY_W, horizon + 4); }
       if (flash > .01) this.drawFlash(ctx, horizon, flash);
       if (this.rain > .2) this.drawFarRain(ctx, horizon);
     }
@@ -163,7 +166,7 @@ export class AtmosphereV188 {
       ctx.fillStyle = veil; ctx.fillRect(0, 0, SKY_W, SKY_H);
     }
     ctx.globalCompositeOperation = 'source-over';
-    canvas.complete = true; canvas.naturalWidth = SKY_W; canvas.naturalHeight = SKY_H; canvas.src = 'atmosphere-v188'; return canvas;
+    canvas.complete = true; canvas.naturalWidth = canvas.width; canvas.naturalHeight = canvas.height; canvas.src = 'atmosphere-v188'; return canvas;
   }
   drawFlash(ctx, horizon, flash) {
     const bolt = this.bolt, x = (bolt?.x ?? .5) * SKY_W, glow = ctx.createRadialGradient(x, horizon * .3, 0, x, horizon * .3, SKY_W * .4);
@@ -205,9 +208,15 @@ export class AtmosphereV188 {
     const ox = ((x % tw) + tw) % tw, oy = ((y % th) + th) % th, padX = angle ? 180 : 0, padY = angle ? 320 : 0;
     ctx.translate(ox, oy); ctx.scale(sx, sy); ctx.fillRect((-ox - padX) / sx, (-oy - padY) / sy, (W + padX * 2) / sx, (H + padY * 2) / sy); ctx.restore();
   }
+  drawGpuWeather(ctx, camera, front) {
+    if (!this.gpu?.ready) return false; const p = this.profile, o = this.outdoor;
+    return this.gpu.drawWeather(ctx, { camera: [camera.x, camera.y], time: this.time % 4096, wind: this.wind, rain: this.rain * o, snow: p.snow * o, fog: (p.fog + this.storm * .1) * o, dust: p.dust * (1 + this.storm * .5) * o, front: Number(front), still: this.reduced ? 0 : 1,
+      fogColor: scale(p.horizon, 1.15 / 255), dustColor: scale(p.horizon, 1.45 / 255), dropColor: p.acid ? [.84, .81, .51] : p.snow ? [.91, .94, .97] : [.72, .8, .85] }, this.gpuScale);
+  }
   /** Between the relief and the decks: fog banks, distant precipitation. */
   drawBehind(ctx, camera) {
     if (this.outdoor <= .01 || this.airless) return; const p = this.profile, tiles = this.ensureTiles(), t = this.time, o = this.outdoor, still = this.reduced ? .15 : 1;
+    if (this.drawGpuWeather(ctx, camera, false)) return;
     const drift = this.wind * t * 14 * still, fog = p.fog + this.storm * .1;
     this.weatherPass(ctx, 'behind', half => {
       if (fog > .05) this.fillTile(half, tiles.fog, fog * .24 * o, { sx: 7, sy: 1.9, x: -camera.x * .22 - drift, y: 330 - camera.y * .12 });
@@ -218,6 +227,7 @@ export class AtmosphereV188 {
   /** In front of the decks and actors: near precipitation, blown dust, ground mist. Kept thin: the play stays readable. */
   drawFront(ctx, camera) {
     if (this.outdoor <= .01 || this.airless) return; const p = this.profile, tiles = this.ensureTiles(), t = this.time, o = this.outdoor, still = this.reduced ? .15 : 1;
+    if (this.quality.rainLayers > 1 && this.drawGpuWeather(ctx, camera, true)) return;
     // Nothing to lay in front at this quality: the pass itself is what costs.
     if (this.quality.rainLayers < 2 && !p.dust && !(this.quality.fogLayers > 1 && p.fog > .1)) return;
     this.weatherPass(ctx, 'front', half => {

@@ -1718,7 +1718,14 @@ QA Chromium (serveur de développement, 1280 × 720, profil neuf, langue inject�
 
 Fait : ciel, nuages, météo, lumière à rebonds, images en flux et niveau de détail ; détail, limites et mesures dans [RENDU_NEXT_GEN_V188.md](RENDU_NEXT_GEN_V188.md).
 
+Réponses du propriétaire (2026-12-22) :
+
+| Question | Réponse | Application |
+| --- | --- | --- |
+| RN-1 [RENDU] Canvas 2D ou WebGL | WebGL en parallèle, sans remplacer pour le moment | Réglage RENDU DU CIEL : Canvas 2D (défaut) ou WebGL, avec retour automatique au Canvas |
+| RN-2 [RENDU] Qualité par défaut | « Haute » reste le défaut | Rien à changer |
+| RN-3 [JEU] Météo qui agit sur le jeu | Oui | `src/weather-play-v188.js` : pluie et vent couvrent le bruit, brume, poussière et neige réduisent la vue ; valeurs [PROPOSÉ] |
+
 **Questions ouvertes**
-- **RN-1 [RENDU].** Rester en Canvas 2D (règle actuelle), ou autoriser WebGL pour confier ces effets à la carte graphique ?
-- **RN-2 [RENDU].** Garder « Haute » par défaut, ou proposer « Ultra » sur les écrans haute densité ?
-- **RN-3 [JEU].** La météo reste visuelle. Doit-elle agir sur le jeu (pluie qui couvre le bruit, brume qui réduit la vue) ?
+- **RN-4 [RENDU].** Le mode WebGL est-il fluide sur ta machine (Réglages, RENDU DU CIEL) ? La réponse décide s'il faut lui confier aussi la lumière.
+- **RN-5 [JEU].** Les pourcentages de la météo conviennent-ils (orage : bruit −40 %, brume : vue −40 %) ?

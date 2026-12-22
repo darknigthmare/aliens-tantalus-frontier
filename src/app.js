@@ -1,4 +1,5 @@
 import { launchHorsDesOmbresV010, HORS_DES_OMBRES_EVENT_V010 } from './hors-des-ombres-launch-v010.js';
+import { sharedGpuAtmosphereV188 } from './gpu-atmosphere-v188.js';
 import { framedExpeditionEntryV188 } from './dlc-voice-v188.js';
 import { colonySnapshotV188, investColonySiteV188, applyColonyOperationResultV188, COLONY_TIERS_V188, colonyRescuedV188,
   colonySupplySourcesTextV188, colonySuppliesLineV188 } from './colony-reconstruction-v188.js';
@@ -590,6 +591,7 @@ function applyRuntimeSettings() {
   const settings = saveSystem.data.settings;
   document.documentElement.classList.toggle('reduced-motion', Boolean(settings.reducedMotion));
   document.documentElement.dataset.quality = settings.quality || 'high';
+  document.documentElement.dataset.renderer = settings.renderer || 'canvas';
   document.documentElement.dataset.contrast = settings.contrast || 'standard';
   document.documentElement.dataset.subtitles = settings.subtitles ? 'on' : 'off';
   syncPumpTouchButtonV188();
@@ -3694,6 +3696,7 @@ function renderProfiles() {
   if (byId('setting-squad-rig-v188')) byId('setting-squad-rig-v188').checked = saveSystem.data.settings.squadRigV188 !== false;
   syncPumpTouchButtonV188();
   byId('setting-quality').value = saveSystem.data.settings.quality || 'high';
+  byId('setting-renderer').value = saveSystem.data.settings.renderer || 'canvas';
   byId('setting-contrast').value = saveSystem.data.settings.contrast || 'standard';
   byId('setting-aim-assist').value = saveSystem.data.settings.aimAssist || 'standard';
   byId('setting-screen-shake').value = saveSystem.data.settings.screenShake ?? 0.7;
@@ -6142,6 +6145,7 @@ function bind() {
   const settingBindings = {
     'setting-difficulty': ['difficulty', (element) => element.value],
     'setting-quality': ['quality', (element) => element.value],
+    'setting-renderer': ['renderer', (element) => element.value],
     'setting-contrast': ['contrast', (element) => element.value],
     'setting-aim-assist': ['aimAssist', (element) => element.value],
     'setting-screen-shake': ['screenShake', (element) => Number(element.value)],
@@ -6186,6 +6190,7 @@ function bind() {
   for (const [id, [key, read]] of Object.entries(settingBindings)) byId(id).onchange = (event) => {
     try {
       saveSystem.commit({ settings: { ...saveSystem.data.settings, [key]: read(event.target) } }); applyRuntimeSettings();
+      if (key === 'renderer' && event.target.value === 'webgl' && !sharedGpuAtmosphereV188()) toast(document.documentElement.lang === 'en' ? 'WebGL is not available here: the Canvas 2D sky stays in use.' : 'WebGL n’est pas disponible ici : le ciel reste dessiné en Canvas 2D.');
       if (byId('setting-custom-v188')) byId('setting-custom-v188').hidden = saveSystem.data.settings.difficulty !== 'custom';
       if (byId('setting-permadeath-v188')) Object.assign(byId('setting-permadeath-v188'), {
         checked: saveSystem.data.settings.crewPermadeathV188 !== false, disabled: saveSystem.data.settings.crewPermadeathV188 === false });

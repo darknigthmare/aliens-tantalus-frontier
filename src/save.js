@@ -420,6 +420,7 @@ export function createDefaultSave(profile = 1) {
       language: 'fr',
       difficulty: 'standard',
       quality: 'high',
+      renderer: 'canvas',
       screenShake: 0.7,
       contrast: 'standard',
       subtitles: true,
@@ -447,6 +448,7 @@ export const SETTINGS_CHOICES_V188 = Object.freeze({
   language: Object.freeze(['fr', 'en']),
   difficulty: Object.freeze(['story', 'standard', 'nightmare', 'custom']),
   quality: Object.freeze(['low', 'high', 'ultra']),
+  renderer: Object.freeze(['canvas', 'webgl']),
   contrast: Object.freeze(['standard', 'high'])
 });
 const isRecord = (value) => Boolean(value) && typeof value === 'object' && !Array.isArray(value);

@@ -911,6 +911,7 @@ const FORGE_TOOLING_V140 = new Set([
   'docs/development/VFX_V188.md',
   // V188 next-gen render (sky, weather, light, streaming) and the audit tail-link generator, source-only exact paths.
   'scripts/verify-next-gen-render-v188.mjs',
+  'scripts/verify-weather-play-v188.mjs',
   'docs/development/RENDU_NEXT_GEN_V188.md',
   'scripts/regen-audit-tail-link.mjs',
   'scripts/verify-gameplay-gaps-v188.mjs',

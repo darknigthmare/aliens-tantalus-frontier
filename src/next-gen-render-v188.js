@@ -5,6 +5,8 @@
 // detection, an objective or a save. Quality comes from the player's option (low, high, ultra).
 import { AtmosphereV188 } from './atmosphere-v188.js';
 import { SceneLightV188, backdropLightV188 } from './scene-light-v188.js';
+import { RAINY_NIGHT_V188 } from './weather-play-v188.js';
+import { sharedGpuAtmosphereV188 } from './gpu-atmosphere-v188.js';
 import { playThunderV188 } from './thunder-v188.js';
 import { skylineForImageV188 } from './skyline-v188.js';
 import { MISSION_LEVEL_ZONE_LAYER_FILES_V58 } from './game-v52-level-runtime.js';
@@ -12,8 +14,6 @@ import { resolveMissionHazardArtV56 } from './mission-interactive-art-v56.js';
 
 const W = 1280, H = 720, finite = (n, fallback = 0) => Number.isFinite(n) ? n : fallback, list = value => Array.isArray(value) ? value : [];
 const OPEN_HORIZON = Object.freeze([0, 560, 1000, 560]);
-/** The two story missions written as a rainy night (docs/story), whatever the weather table says of their world. */
-const RAINY_NIGHT = Object.freeze({ weather: 'rain', timeOfDay: 'night', dim: .7, sky: Object.freeze(['#080e13', '#16211f']) });
 const LAYERS = Object.freeze(['far', 'mid', 'foreground']);
 export const STREAMING_V188 = Object.freeze({ ahead: 1500, idleSeconds: 14, checkSeconds: .5 });
 /** Governor: `slow`/`fast` are frame intervals in ms, held `after`/`recover` seconds before a change. */
@@ -58,13 +58,18 @@ export function withNextGenRenderV188(Base) {
     static nextGenRenderV188 = true;
 
     start(options = {}) {
-      this.atmosphereV188 = null; this.sceneLightV188 = null; this.streamClockV188 = 0; this.renderGovernorV188 = { average: 0, level: 0 };
+      this.atmosphereV188 = null; this.gpuTooSlowV188 = false; this.sceneLightV188 = null; this.streamClockV188 = 0; this.renderGovernorV188 = { average: 0, level: 0 };
       this.lightBackdropV188 = null; this.renderEffectsV188 = options.nextGenRenderV188 !== false;
       const result = super.start(options);
       const quality = this.renderQualityV188(); this.appliedQualityV188 = quality;
-      if (this.renderEffectsV188) this.atmosphereV188 = new AtmosphereV188({ forced: this.isAct5RaceV188?.() || this.routeDepotExteriorV188?.() ? RAINY_NIGHT : null, world: this.world || options.world || {}, campaign: this.campaign || options.campaign || null, seed: finite(options.seed, 188), quality });
-      this.applyRenderResolutionV188(quality); this.warmMissionPicturesV188();
+      if (this.renderEffectsV188) this.atmosphereV188 = new AtmosphereV188({ forced: this.isAct5RaceV188?.() || this.routeDepotExteriorV188?.() ? RAINY_NIGHT_V188 : null, world: this.world || options.world || {}, campaign: this.campaign || options.campaign || null, seed: finite(options.seed, 188), quality });
+      this.applyRendererV188(); this.applyRenderResolutionV188(quality); this.warmMissionPicturesV188();
       return result;
+    }
+    /** 'webgl' only when the player chose it and the browser has it; Canvas 2D otherwise. */
+    applyRendererV188() {
+      const air = this.atmosphereV188; if (!air) return; this.appliedRendererV188 = globalThis.document?.documentElement?.dataset?.renderer === 'webgl' ? 'webgl' : 'canvas';
+      air.gpu = this.appliedRendererV188 === 'webgl' && !this.gpuTooSlowV188 ? sharedGpuAtmosphereV188() : null; air.gpuScale = [1, .75, .5, .35][this.renderGovernorV188.level];
     }
     renderQualityV188() { const value = globalThis.document?.documentElement?.dataset?.quality; return value === 'low' || value === 'ultra' ? value : 'high'; }
     /** Ultra draws at the pixels of the screen (at most 2560 x 1440); the logical frame stays 1280 x 720. */
@@ -112,7 +117,12 @@ export function withNextGenRenderV188(Base) {
         const before = this.renderGovernorV188.level; this.renderGovernorV188 = governRenderV188(this.renderGovernorV188, time - previous);
         const quality = this.renderQualityV188();
         if (quality !== this.appliedQualityV188) { this.appliedQualityV188 = quality; this.renderGovernorV188 = { average: 0, level: 0 }; this.atmosphereV188?.setQuality(quality); this.applyRenderResolutionV188(quality); }
-        else if (before !== this.renderGovernorV188.level) this.applyRenderResolutionV188(quality);
+        else if (before !== this.renderGovernorV188.level) {
+          // WebGL still slow at the lowest detail: this mission goes on with the Canvas version, judged afresh.
+          if (this.renderGovernorV188.level === 3 && this.atmosphereV188?.gpu) { this.gpuTooSlowV188 = true; this.renderGovernorV188 = { average: 0, level: 0 }; }
+          this.applyRenderResolutionV188(quality); this.applyRendererV188();
+        }
+        if ((globalThis.document?.documentElement?.dataset?.renderer === 'webgl' ? 'webgl' : 'canvas') !== this.appliedRendererV188) this.applyRendererV188();
       }
       return super.loop(time);
     }
@@ -196,7 +206,7 @@ export function withNextGenRenderV188(Base) {
       light.composite(ctx, this.camera, this.accessibilityRuntime?.highContrast ? .5 : 1);
     }
     getNextGenRenderSnapshotV188() {
-      return { quality: this.renderQualityV188(), governor: { ...this.renderGovernorV188 }, resolution: [this.canvas?.width, this.canvas?.height], atmosphere: this.atmosphereV188?.snapshot() || null,
+      return { quality: this.renderQualityV188(), renderer: this.atmosphereV188?.gpu?.ready ? 'webgl' : 'canvas', governor: { ...this.renderGovernorV188 }, resolution: [this.canvas?.width, this.canvas?.height], atmosphere: this.atmosphereV188?.snapshot() || null,
         light: this.sceneLightV188 ? { frames: this.sceneLightV188.serial, sources: this.sceneLightV188.sources } : null, pictures: this.images?.report?.() || null };
     }
   };

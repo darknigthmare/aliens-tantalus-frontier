@@ -1,5 +1,5 @@
 // Static offline shell. The release builder verifies local imports and stamps this cache.
-const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-revue-e-rendu';
+const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-revue-e-rendu-meteo-webgl';
 const SHELL = Object.freeze([
   '/assets/openai/xeno-trials-v250/humanoid/drive-engineer-chair-suit-low-evade-atlas-v250.png',
   '/assets/openai/xeno-trials-v250/humanoid/engineer-armorsuit-heavy-guard-atlas-v250.png',
@@ -659,6 +659,8 @@ const SHELL = Object.freeze([
   '/src/combat-feel-v188.js',
   '/src/vfx-v188.js',
   '/src/atmosphere-v188.js',
+  '/src/gpu-atmosphere-v188.js',
+  '/src/weather-play-v188.js',
   '/src/cloud-field-v188.js',
   '/src/mission-image-store-v188.js',
   '/src/next-gen-render-v188.js',
