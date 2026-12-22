@@ -1126,8 +1126,14 @@ recovery.push([WEAPON_FIGURES_SUCCESSORS_20261226, {
   "src/content.js": {
     "9de2124302cde57ba46a97b144e2d9b5fff2af1e107ad73ebe71cf1a9718779a": [[0, 152], [249, 1835], "export { WORLDS };\n", [1863, 4936]]
   },
+  "src/held-weapon-profiles-v125.js": {
+    "8ebfdfc221628d6a161c2b30001170273e2be10b05b8aedcd48098c4ca004dcb": ["import { WEAPONS } from './content-core-v50.js';\n", [45, 12636]]
+  },
   "src/legacy-operations-v131.js": {
     "b27a90dd658ac5962dc6007c4c9f92ecc8bc01fed06e7079dbf39f092392390c": [[0, 91], "import { VEHICLES, WEAPONS } from './content-core-v50.js';\n", [186, 57435]]
+  },
+  "src/player-action-rig-v127.js": {
+    "f10520f04b4bdf3e84f53e8b61a8bb970e49e3e4a4597b32af3c6a6d40761195": [[0, 152], "import { WEAPONS } from './content-core-v50.js';\n", [197, 27749]]
   },
   "src/save.js": {
     "474390e81456d3d7ed35d2c0bcc0f29d67bcc893044969d6ca3c4a56b2335293": [[0, 64984], [65073, 65173], "    const bonus = base ? WEAPON_FINISH_PRICE_BONUS_V188[item.mark] : undefined;\n    if (base && Number.isFinite(bonus)) return { credits: Math.ceil(((140 + base.damage * 8 + base.magazine * 2 + base.penetration * 3)\n      * rarityFactor(base.rarity) * (1 + bonus) * discount) / 10) * 10 };\n    return { credits: Math.ceil(((140 + item.damage * 8 + item.magazine * 2 + item.penetration * 3) * factor * discount) / 10) * 10 };\n", [65551, 167992]]

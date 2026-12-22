@@ -4739,9 +4739,17 @@ export const WEAPON_FIGURES_SUCCESSORS_20261226 = Object.freeze({
     previousSha256: '9de2124302cde57ba46a97b144e2d9b5fff2af1e107ad73ebe71cf1a9718779a',
     currentSha256: '0cf18c4203f9b90d57b3eb94797e25bbbfde5a6a5e43ce3ac6b7b6b1f2fb4019'
   }),
+  'src/held-weapon-profiles-v125.js': Object.freeze({
+    previousSha256: '8ebfdfc221628d6a161c2b30001170273e2be10b05b8aedcd48098c4ca004dcb',
+    currentSha256: '6a72f4d3665c552f5486c08683d52f1f21492df955049221f6b2030552451920'
+  }),
   'src/legacy-operations-v131.js': Object.freeze({
     previousSha256: 'b27a90dd658ac5962dc6007c4c9f92ecc8bc01fed06e7079dbf39f092392390c',
     currentSha256: '1456c1ce8b68aec9d4ab824ad8b35e793e0611da7f925384f5218f2c4833ba90'
+  }),
+  'src/player-action-rig-v127.js': Object.freeze({
+    previousSha256: 'f10520f04b4bdf3e84f53e8b61a8bb970e49e3e4a4597b32af3c6a6d40761195',
+    currentSha256: 'a80a735c6e9c2161cb97bbeba1afff94ef7c6a01a345404572a30b206824ef3c'
   }),
   'src/save.js': Object.freeze({
     previousSha256: '474390e81456d3d7ed35d2c0bcc0f29d67bcc893044969d6ca3c4a56b2335293',
