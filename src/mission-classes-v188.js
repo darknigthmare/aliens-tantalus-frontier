@@ -27,7 +27,7 @@ export const MISSION_CLASS_LABELS_V188 = Object.freeze({
   'mire-faithful': t('ARCHIVE MIRE', 'MIRE ARCHIVE'),
   'annex-heritage': t('ANNEXE · HÉRITAGE', 'SIDE MISSION · LEGACY'),
   'annex-prequel': t('ANNEXE · PRÉQUELLE', 'SIDE MISSION · PREQUEL'),
-  'annex-archive': t('ANNEXE · ANCIENNE ARCHIVE ORIGINALE', 'SIDE MISSION · FORMER ORIGINAL ARCHIVE'),
+  'annex-archive': t('ANNEXE · ARCHIVE ORIGINALE', 'SIDE MISSION · ORIGINAL ARCHIVE'),
   campaign: t('CAMPAGNE', 'CAMPAIGN')
 });
 /** Campaign filter groups (the operations list). `MIRE` keeps its option value and now means the faithful archives. */
@@ -75,6 +75,7 @@ export function classifyMissionV188(campaign, worlds = []) {
   if (campaign.pairId && hasWork) return Object.freeze({ classId: year !== null && year > GAME_YEAR_V188 ? 'annex-prequel' : 'annex-heritage',
     rule: 'work-echo-2204', work: source, workYear: year, dateConfirmed: year !== null });
   const world = (worlds || []).find(entry => entry.id === campaign.worldId);
+  if (campaign.worldMissionV188 === 'archive') return Object.freeze({ classId: 'annex-archive', rule: 'original-archive', work: world?.name || null, workYear: campaign.year, dateConfirmed: true }); // bible §26, spec 017
   if (world && FRANCHISE_PROVENANCE.has(world.provenance)) {
     const later = MISSION_PREQUEL_WORLDS_V188[world.id];
     const rule = MISSION_NO_EVENT_WORLDS_V188.includes(world.id) ? 'licensed-world-no-event' : 'franchise-world';

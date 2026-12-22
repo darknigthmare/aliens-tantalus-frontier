@@ -4499,7 +4499,7 @@ export const SAURIA_LANDSCAPE_SUCCESSORS_20261224 = Object.freeze({
   }),
   'docs/narrative/CAMPAGNE_PRINCIPALE.md': Object.freeze({
     previousSha256: '49603f2d105a7b08bd6c48297ca610a9ccc6ada6ff3240436a62944fae471fc5',
-    currentSha256: '33cfd8a4d80e4086aa6bdde08947dbef09d5600fd12b732d82f6c763158ffb0b'
+    currentSha256: '79f4839fb490287adc89e2540d127c138a36763ce8618f98687f5506b64c3d1a'
   }),
   'index.html': Object.freeze({
     previousSha256: '2d79022cc6bb5254c342772d92b86b371ee42eb2b204c532682a3defdfd0568b',
@@ -4507,23 +4507,35 @@ export const SAURIA_LANDSCAPE_SUCCESSORS_20261224 = Object.freeze({
   }),
   'package.json': Object.freeze({
     previousSha256: 'c176e58712ea57ca1f0a8038fc595e7e94fd8f73fa5d79d15c1a44b44b07d793',
-    currentSha256: '462523ad5c733bf9aa09f52dd2826bffa37390bca98e0436917916d93b2bb997'
+    currentSha256: '0fc44de5a7de60a5916180cbfe5baa8de2cb9165dd77488afb7fd38a2bb0bab1'
   }),
   'scripts/verify-audit-v143.mjs': Object.freeze({
     previousSha256: 'a9ac97c2ef11a12d71448ba2726cdafa1c64114f70be7d2124d38b415b393128',
-    currentSha256: 'dae4ae75d457b0a312d58772be8f04dc6d03fafe78f7c2b9330bfc1bd9fb486c'
+    currentSha256: '869414030920921e041efe4a039c19244482e2e41ebc640fbb5e915f2bd6a958'
+  }),
+  'scripts/verify-campaign-story-v160.mjs': Object.freeze({
+    previousSha256: 'a4f1dd47a487b7afe8acbb0190351a20d9cd0a9ae64f4f6eafb70a5887ea39a5',
+    currentSha256: '3d47352374bd20fc07dfe1cecd4b534af4064e97258f8c94d324d0417d981a84'
   }),
   'scripts/verify-campaigns-after-fiorina-v188.mjs': Object.freeze({
     previousSha256: '41e43998c41f551a38400aab1c7acba87d239e934a2b392e66faa43ccfee7d99',
-    currentSha256: 'b4c8424db48880ff2be09a07dbf7bcba6582c356924af2e51adf5725eeabbacc'
+    currentSha256: '6152b11dfbc215ec9c46a0eaad404c267c48ccebdcf75eefe2739c8c9dbc8554'
   }),
   'scripts/verify-colony-crew-v188.mjs': Object.freeze({
     previousSha256: 'b1e4b78cd0f57c8d9d6e551276313d3166c4dd148b6452f4eb4f991adc7b6a71',
     currentSha256: '406d670841e8907d67cf14012f253b2174b2748262c1831929f4e6addaf9c88c'
   }),
+  'scripts/verify-colony-siege-v188.mjs': Object.freeze({
+    previousSha256: '7fe94e462c3b9bfcee0165854254a0669ec61df3135f339e5c0cfc9ccfe4c26b',
+    currentSha256: 'c5c293e7d320f0f5060cdcc6b5ed88c6035575681dfac7035184c684a81d3c6e'
+  }),
+  'scripts/verify-mission-classes-v188.mjs': Object.freeze({
+    previousSha256: 'd25effc206849831968e2848991723794c7d7b57c23a74d0abe4715b2166148b',
+    currentSha256: '1a0deb561227ff5dc3398816989eca8d1ae552a66d2c4f11adbd7fa14f7aa6ed'
+  }),
   'scripts/verify-public-release-v86.mjs': Object.freeze({
     previousSha256: '587f4b96517fecf1a54f8fff2a51c1a7635e36c2e8180922874bb167f3db0cef',
-    currentSha256: 'e9ee8e58bb8f5132094bcac9a06e748248210ca7f069198db8f699196aa5371d'
+    currentSha256: '477d45ab023f204a43df0cbf52eb25a12f07b611b9d792bdbeda933680825101'
   }),
   'scripts/verify-queen-mother-art-v188.mjs': Object.freeze({
     previousSha256: '2bfd94395adcd5ca0b6d6b6ae9ed8dd9bf9d550e3cb90b3dc52b903e63de2b24',
@@ -4531,11 +4543,15 @@ export const SAURIA_LANDSCAPE_SUCCESSORS_20261224 = Object.freeze({
   }),
   'scripts/verify-side-campaign-queens-v188.mjs': Object.freeze({
     previousSha256: '823077ac2b28c4bf3d25ace4dab408ecf06be66ff6f243bd17400fe9c82ef7ba',
-    currentSha256: 'f61574a2de04c1d9413210029eeddb89337ecddcace3357d31005934b9d12f08'
+    currentSha256: '12cb127df7c3b277925fe5c04417c934c763d9f512edff5edf52997a8f36ea9f'
   }),
   'scripts/verify-story-cinematics-v188.mjs': Object.freeze({
     previousSha256: 'ae9e955fcba257fe70204461e17f56735045033c29509adccd9939a08d97c715',
     currentSha256: '19889e8d6600fd4d61bcbd17af8e170abd22ffd7b5073da99b3ae9ccbe484a50'
+  }),
+  'scripts/verify-story-quai-nord-v188.mjs': Object.freeze({
+    previousSha256: 'bb2e91c0977fa1af8350bd3d7102efce0dbe81f5ba950801e4c1c81246c615dd',
+    currentSha256: 'de95d3d996b94273e9b5dcafc6ce4c9117ca80734ac15d95a958528be0860fe9'
   }),
   'scripts/verify-tantalus-priorities-v188.mjs': Object.freeze({
     previousSha256: 'c4531a31c8d716050faeb1f16a527ad568d7b3e082754ebf32b99b8736bd2a11',
@@ -4543,11 +4559,11 @@ export const SAURIA_LANDSCAPE_SUCCESSORS_20261224 = Object.freeze({
   }),
   'src/app.js': Object.freeze({
     previousSha256: '572c55f77625186ec8acf2ce321592759ea48c28b4c3e5fb03039580b7872674',
-    currentSha256: '0f5f4ff545d305ff3d909b469c242c1908d13d766dd93490e84207a6e2be402e'
+    currentSha256: '8537eea5f4a9db2df8cea53a2376fb6c7c79c44bfa1e309c60c82fbf674ff8d8'
   }),
   'src/content.js': Object.freeze({
     previousSha256: 'd44ce88086d728ece61c6196206aa70e93499e138726db2a9f0d51d48164987a',
-    currentSha256: '8cee70913f88404e7a182890dee76be9477f9648b8e7074e13717612aead7d89'
+    currentSha256: '9de2124302cde57ba46a97b144e2d9b5fff2af1e107ad73ebe71cf1a9718779a'
   }),
   'src/crew-quests-v188.js': Object.freeze({
     previousSha256: '3c973ceed9a0e60476e8a5b053c999c45e8b05efa8f11e4da398c0ecb388d9c4',
@@ -4567,7 +4583,7 @@ export const SAURIA_LANDSCAPE_SUCCESSORS_20261224 = Object.freeze({
   }),
   'src/save.js': Object.freeze({
     previousSha256: '077421c92d65d53ed5e554b36d18a25e7832696550bb843f26dda012f76cbf6e',
-    currentSha256: '619aebeff5fb05ccb3b886041527a26031e21ec8226bc5b1eb0b68a144c06f13'
+    currentSha256: 'f38d98e55b102dc3045b4a2b7bb25f6b3fd91f490f7ec7651bf4c4be4ec77325'
   }),
   'src/story-cinematics-v188.js': Object.freeze({
     previousSha256: 'da4694f0041b778f0b5e744d512027c943b8b98a65cb42184bf7c3eb3f85f411',
@@ -4579,7 +4595,7 @@ export const SAURIA_LANDSCAPE_SUCCESSORS_20261224 = Object.freeze({
   }),
   'sw.js': Object.freeze({
     previousSha256: '2bc0beddaada6711d8d99110a5322bf3486a7689e251340739a7ee411bd215ec',
-    currentSha256: '9508205487a24295752d0a6e8af52f4019eb46fe62998920f4f34b3c8a78a4bd'
+    currentSha256: '39818b22bbb6a81ef59c99b0b935b19d024dcde48ed29a18c15df1311f8a1b6d'
   })
 });
 export function reviewedSauriaLandscape20261224(path, endpoint) {

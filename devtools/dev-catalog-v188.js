@@ -12,6 +12,8 @@ import { ADDED_ANNEX_INTRO_CINEMATICS_V188 } from '../src/added-cinematics-v188.
 import { COLONY_LEVEL_PHASES_V188 } from '../src/colony-mission-levels-v188.js';
 import { STATION_LEVEL_PHASES_V188 } from '../src/station-mission-levels-v188.js';
 import { ANNEX_CAMPAIGNS_V188, annexMissionSpecV188 } from '../src/annex-missions-v188.js';
+import { MIRE_PROTOCOLS_V188 } from '../src/mire-protocols-v188.js';
+import { WORLD_MISSIONS_V188, worldMissionSpecV188 } from '../src/world-missions-v188.js';
 import { QUEENS_LEVEL_PHASES_V188 } from '../src/queens-mission-levels-v188.js';
 import { ACT5_NAMES_EN_V188 } from '../src/story-act5-v188.js';
 import { colonyCampaignNameV188 } from '../src/colony-missions-v188.js';
@@ -32,6 +34,7 @@ export const DEV_CATEGORIES_V188 = Object.freeze([
   { id: 'station', fr: 'Station · Asphodèle', en: 'Station · Asphodèle' },
   { id: 'queens', fr: 'Saison des Reines', en: 'Season of Queens' },
   { id: 'annex', fr: 'Campagnes annexes 2 à 5', en: 'Side campaigns 2 to 5' },
+  { id: 'world', fr: 'Missions hors campagne', en: 'Missions outside the campaigns' },
   { id: 'voyage', fr: 'Voyage interstellaire', en: 'Interstellar voyage' },
   { id: 'checkpoints', fr: 'Checkpoints de phase', en: 'Phase checkpoints' },
   { id: 'cinematics', fr: 'Cinématiques', en: 'Cinematics' },
@@ -47,7 +50,7 @@ const worldName = id => WORLDS.find(world => world.id === id)?.name || id;
 function campaignLabel(id) {
   const entry = campaignById.get(id), fr = entry?.name || id;
   const en = ACT5_NAMES_EN_V188[id] || ASPHODELE_SIDE_NAMES_EN_V188?.[id] || ASPHODELE_CONTRACT_NAMES_EN_V188?.[id]
-    || (/^colony-/.test(id) ? colonyCampaignNameV188(id, 'en') : null) || (/^queens-/.test(id) ? queensCampaignNameV188(id, 'en') : null) || QUEENS_NAMES_EN_V188[id] || annexMissionSpecV188(id)?.nameEn || fr;
+    || (/^colony-/.test(id) ? colonyCampaignNameV188(id, 'en') : null) || (/^queens-/.test(id) ? queensCampaignNameV188(id, 'en') : null) || QUEENS_NAMES_EN_V188[id] || annexMissionSpecV188(id)?.nameEn || worldMissionSpecV188(id)?.nameEn || fr;
   return L(fr, en);
 }
 const entry = (id, category, label, launch, extra = {}) => Object.freeze({ id, category, label, launch: Object.freeze({ ...launch }),
@@ -228,6 +231,17 @@ export function buildDevCatalogV188() {
     for (const choice of def.choices) table(`choice-${choice.id}`, `décision · ${choice.title.fr}`, `decision · ${choice.title.en}`, choice.id, choice.id === 'echoa' ? { annex: { isolation: 'partial' } } : null);
     if (!def.ending.fromResult) table('decision', 'décision finale', 'final decision', 'ending');
   }
+  // Missions outside the campaigns (spec 017): each one ready to launch, and once more after the ending that changes it.
+  const WORLD_ENDINGS = { 'builders:ending': 'knowledge', 'fever:ending': 'living', 'bench:ending': 'flames' };
+  const outside = (id, extra = {}, hiveEnding = 'severance') => ({ ...ANNEX_BASE, colonyTier: 'restored', worldMission: id, choices: { hiveEnding, annex: { ...WORLD_ENDINGS, ...extra }, annexRecords: { 'synth-a-cuves': { vats: 'keep' }, 'bench-3-5-halloran': { halloran: 'arrest' } } } });
+  const OTHER = { synthAccord: [{}, 'coexistence'], buildersBarren: [{ 'builders:ending': 'barren' }], feverFire: [{ 'fever:ending': 'fire' }], benchFile: [{ 'bench:ending': 'file' }] };
+  add('world-table', 'world', L('Table de briefing · missions du lieu et protocole MIRE', 'Briefing table · missions of the place and MIRE protocol'),
+    { kind: 'view', view: 'command', ...outside('orig-cocyte-1'), worldDone: MIRE_PROTOCOLS_V188.map(entry => entry.mission) }, { sceneId: 'world:table' });
+  for (const item of WORLD_MISSIONS_V188) {
+    const label = campaignLabel(item.id), keywords = `${item.group} ${item.worldId}`;
+    add(`world-mission-${item.id}`, 'world', label, mission(item.id, outside(item.id, ...(item.cond === 'benchFile' ? OTHER.benchFile : []))), { keywords });
+    if (item.alt) add(`world-mission-${item.id}-alt`, 'world', L(`${label.fr} (autre fin)`, `${label.en} (other ending)`), mission(item.id, outside(item.id, ...OTHER[item.alt.when])), { keywords, sceneId: `mission:${item.id}#alt` });
+  }
   // Phase checkpoints of the dedicated levels (one checkpoint per phase)
   // « La Saison des Reines », arcs 2 and 3 (spec 011, T106): the arc's orbit, the missions before it in its order done.
   const queensLevelRecipe = id => { const arc = QUEENS_ARCS_V188.find(entry => entry.order.includes(id)); return { ...QUEENS_ARC(arc.arc), queensBefore: arc.order.slice(0, arc.order.indexOf(id)) }; };
@@ -272,7 +286,7 @@ export function buildDevCatalogV188() {
   add('trials-bioforge', 'trials', L('Bioforge', 'Bioforge'), { kind: 'view', view: 'bioforge', milestone: 'act2' });
   // Every other campaign of content.js (search / filter by mode and world).
   const story = /^(?:special-|station-|colony-|queens-|act5-)/, inAnnex = new Set(ANNEX_CAMPAIGNS_V188.flatMap(def => def.missions.map(entry => entry.id)));
-  for (const item of CAMPAIGNS.filter(c => !story.test(c.id) && !inAnnex.has(c.id))) add(`campaign-${item.id}`, 'campaigns', L(`${item.name} · ${worldName(item.worldId)}`),
+  for (const item of CAMPAIGNS.filter(c => !story.test(c.id) && !inAnnex.has(c.id) && !c.worldMissionV188)) add(`campaign-${item.id}`, 'campaigns', L(`${item.name} · ${worldName(item.worldId)}`),
     mission(item.id, { worldId: item.worldId, ...(/^orig-asphodele-/.test(item.id) ? { milestone: 'stations' } : {}) }), { keywords: `${item.mode} ${item.worldId} ${item.objective || ''}` });
   // Interstellar voyage (spec 015): the chart, the system view, the pod, each mid-route wake, the arrival and the orbit view.
   // The three jump sequences (cin-voyage-full, -short, -wake) are listed with the cinematics.
@@ -318,8 +332,8 @@ export function buildDevCatalogV188() {
 }
 
 /** The range runs on a normal FRONTIER mission so the squad doctrine (V132) and every mixin are live. */
-export const DEV_RANGE_CAMPAIGN_V188 = (CAMPAIGNS.find(c => c.mode === 'FRONTIER' && c.worldId === 'world-05-lethe' && !/^(?:special-|station-|colony-|queens-|act5-|orig-)/.test(c.id) && !c.annexCampaignV188)
-  || CAMPAIGNS.find(c => c.mode === 'FRONTIER' && !/^(?:special-|station-|colony-|queens-|act5-)/.test(c.id) && !c.annexCampaignV188)).id;
+export const DEV_RANGE_CAMPAIGN_V188 = (CAMPAIGNS.find(c => c.mode === 'FRONTIER' && c.worldId === 'world-05-lethe' && !/^(?:special-|station-|colony-|queens-|act5-|orig-)/.test(c.id) && !c.annexCampaignV188 && !c.worldMissionV188)
+  || CAMPAIGNS.find(c => c.mode === 'FRONTIER' && !/^(?:special-|station-|colony-|queens-|act5-)/.test(c.id) && !c.annexCampaignV188 && !c.worldMissionV188)).id;
 
 /** The scene the dev session reports once landed (`__ATF_DEV_V188__.landed`) for a launch and its built save.
  * Story states (decisions, endings, hearings) land on the view or room that opens them. */

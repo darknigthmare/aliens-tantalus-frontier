@@ -24,6 +24,10 @@ import { filterQueensCampaignsV188, queensLockReasonV188, queensLockTextV188, ap
 import { QueensSceneLoaderV188 } from './queens-cinematics-v188.js';
 // V188 spec 016: the four other side campaigns (synthetics, Builders, Black Fever, test bench) share one state engine and one UI.
 import { filterAnnexCampaignsV188, annexLockV188, applyAnnexOperationResultV188, annexStartOptionsV188, recordAnnexArrivalsV188, syncAnnexCrisesV188, resolveAnnexCrisisV188 } from './annex-campaigns-v188.js';
+// V188 spec 017: the missions outside the campaigns (after a campaign, franchise worlds, sites) use the same layer.
+import { mireProtocolV188 } from './mire-protocols-v188.js';
+import { worldMissionPairsV188 } from './world-missions-v188.js';
+import { filterWorldMissionsV188, worldMissionLockV188, worldMissionStartOptionsV188, applyWorldMissionResultV188 } from './world-missions-state-v188.js';
 import { createAnnexCampaignsUiV188 } from './annex-campaigns-ui-v188.js';
 import { annexMissionPairsV188 } from './annex-missions-v188.js';
 import { ANNEX_WORLD_PAIRS_V188 } from './annex-worlds-v188.js';
@@ -1890,7 +1894,7 @@ function renderQueensPanelV188() {
   }
   host.replaceChildren(...parts);
 }
-registerCatalogPairsV188([...ANNEX_WORLD_PAIRS_V188, ...annexMissionPairsV188()]);
+registerCatalogPairsV188([...ANNEX_WORLD_PAIRS_V188, ...annexMissionPairsV188(), ...worldMissionPairsV188()]);
 const annexUiV188 = createAnnexCampaignsUiV188({ save: () => saveSystem.data, language: () => document.documentElement.lang, commitCandidate: mutate => commitCandidateV188(mutate),
   openDialog: openContentSceneDialogV188, playCinematic: id => playStoryCinematicV188(id), pushMessage: pushCampaignTravelMessageV188, createCrisis: createForcedHubCrisisV188,
   fuelTo: worldId => queensJumpFuelV188(worldId), daysTo: worldId => queensJumpDaysV188(worldId), toast, renderAll: () => renderAll(), afterClose: () => markStoryDebriefOnViewV188(),
@@ -2311,7 +2315,7 @@ function openKesslerTagDialogV188(notes) {
 }
 // —— V188 spec 006 (bible §5.6-§5.8): Act V « Non viable » ——
 // Hoisted helpers: the briefing table and the mission lists read them during the first render.
-function unlockedCampaignsV188(list) { return filterAnnexCampaignsV188(saveSystem.data, filterQueensCampaignsV188(saveSystem.data, filterColonyCampaignsV188(saveSystem.data, filterAct5CampaignsV188(saveSystem.data, filterUnlockedCampaignsV188(saveSystem.data, filterStoryQuaiNordCampaignsV188(saveSystem.data, filterAddedMissionsV188(saveSystem.data, list))))))); }
+function unlockedCampaignsV188(list) { return filterWorldMissionsV188(saveSystem.data, filterAnnexCampaignsV188(saveSystem.data, filterQueensCampaignsV188(saveSystem.data, filterColonyCampaignsV188(saveSystem.data, filterAct5CampaignsV188(saveSystem.data, filterUnlockedCampaignsV188(saveSystem.data, filterStoryQuaiNordCampaignsV188(saveSystem.data, filterAddedMissionsV188(saveSystem.data, list)))))))); }
 function storyStateV188() { return deriveStoryWithAct5V188(saveSystem.data, { language: document.documentElement.lang === 'en' ? 'en' : 'fr' }); }
 function act5LangV188() { return document.documentElement.lang === 'en' ? 'en' : 'fr'; }
 let act5LoaderInstanceV188 = null;
@@ -4279,7 +4283,8 @@ function startMissionRuntimeNowV62(context, insertionHandoverV188 = null) {
     // V188: the other missions of bible §5.9-§5.10 (a replay records nothing).
     addedMissionsV188: { completed: [...(saveSystem.data.galaxy?.completedCampaignIds || [])].filter(id => ADDED_MISSION_IDS_V188.includes(id)) },
     // V188 spec 016: improved filters, early-exposure treatments left, extra pressure at the test bench.
-    annexCampaignsV188: annexStartOptionsV188(saveSystem.data, campaign.id),
+    annexCampaignsV188: annexStartOptionsV188(saveSystem.data, campaign.id) || worldMissionStartOptionsV188(saveSystem.data, campaign.id),
+    mireProtocolV188: mireProtocolV188(saveSystem.data),
     arbiterProgressV190: saveSystem.data.xenoArbiterV190,
     seed: levelSeed.seed,
     world: { ...world, ...worldState },
@@ -4481,7 +4486,7 @@ function launchCampaign(campaign = null, options = {}) {
   const queensLockV188 = activeOperation ? null : queensLockReasonV188(saveSystem.data, campaign.id);
   if (queensLockV188) { toast(queensLockTextV188(queensLockV188, document.documentElement.lang)); return false; }
   // V188 spec 016: the missions of campaigns 2-5 follow their call, their orbit and their arc.
-  const annexLockedV188 = activeOperation ? null : annexLockV188(saveSystem.data, campaign.id);
+  const annexLockedV188 = activeOperation ? null : annexLockV188(saveSystem.data, campaign.id) || worldMissionLockV188(saveSystem.data, campaign.id);
   if (annexLockedV188) { toast(annexLockedV188.text[document.documentElement.lang === 'en' ? 'en' : 'fr']); return false; }
   // V188 campaign combat lot C: « Le quai nord » opens after Act II (bible §5.10).
   const quaiNordLockV188 = activeOperation ? null : storyQuaiNordLockReasonV188(saveSystem.data, campaign.id);
@@ -4688,6 +4693,7 @@ function finalizeOperation(success, event = {}, reason = success ? 'objective' :
   const queensChangeV188 = applyQueensOperationResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId });
   // V188 spec 016: same rule for campaigns 2-5; Éloïse's nexus hands over the conclusion the player chose there.
   const annexChangeV188 = applyAnnexOperationResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId, result: engine.annexMissionResultV188?.() || null, hiveEnding: engine.hiveV131?.ending || null });
+  applyWorldMissionResultV188(candidate, { success: resolvedSuccess, campaignId: operation.campaignId, first: !(saveSystem.data.galaxy.completedCampaignIds || []).includes(operation.campaignId), result: engine.annexMissionResultV188?.() || null });
   // V188 owner decision 2026-11-23, round 4 (P-6): a successful mission brings fuel back (capped return).
   outcome.fuelPaidV188 = applyMissionFuelReturnV188(candidate, { success: resolvedSuccess });
   // V188 debrief: the amounts the hub actually receives (before the transit clock runs).

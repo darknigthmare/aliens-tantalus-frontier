@@ -865,7 +865,7 @@ async function driveNativeReturnConsultation({ seen = [], alreadyDebriefed = fal
       filterAct5CampaignsV188(system.data, filterUnlockedCampaignsV188(system.data, list)))),
     storyStateV188: () => deriveStoryWithAct5V188(system.data, { language: 'fr' }),
     missionNameV188: entry => entry.name, annexNameV188: () => null, annexSettingNoteV188: () => null, ANNEX_NOSTROMO_SISTER_SHIP_V188: { place: '' }, addedOutcomePlanNoticeV188: () => null, addedWrenDetailV188: () => '', renderAddedOutcomesPanelV188() {}, renderSpecialOperationsV67() {}, relabelCampaignFiltersV188() {}, campaignMatchesFilterV188, classifyMissionV188,
-    renderColonyReconstructionV188() {}, renderStationFrontV188() {}, renderQueensPanelV188() {}, renderCrewQuestsPanelV188() {}, renderAct5PanelV188() {},
+    annexUiV188: { onView: () => false, render() {} }, renderColonyReconstructionV188() {}, renderStationFrontV188() {}, renderQueensPanelV188() {}, renderCrewQuestsPanelV188() {}, renderAct5PanelV188() {},
     preserveCampaignStoryReturnV160, preserveConvoyReturnHistoryV162, preserveLetheContinuityV163,
     mountCampaignDebriefV160, mountCampaignDebriefV161, mountConvoyReturnHistoryV162, mountLetheContinuityV163,
     recordCampaignStoryReviewV160, recordLetheContinuityReviewV163, campaignObjectiveLabelV188, researchBonusRowV188: () => '', missionLoadoutVerdictV188, mireArchivePlanNoticeV188, missionClassLabelV188, colonyPreparationCrewV188,

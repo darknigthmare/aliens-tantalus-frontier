@@ -2558,6 +2558,8 @@ En code, il n'existe pas d'emplacement de sauvegarde séparé : « à part » ve
 
 ## 22. Opérations Héritage — mondes de la franchise
 
+> **État V188 (spec 017, 2026-12-22) — [PARTIEL].** Les 36 missions de ce chapitre sont jouables, en français et en anglais (`src/world-legacy-v188.js`). « Partiel » : décors et personnages propres dessinés en Canvas ou repris de planches existantes ; répliques, étapes et valeurs **[PROPOSÉ]**, à équilibrer par une personne.
+
 Chaque monde reçoit une **chaîne** de 2 à 4 missions, disponible après la campagne principale. Durée indicative : 1 h 30 à 3 h par chaîne.
 
 ### 22.1 Acheron / LV-426 — `world-01-acheron-lv-426`
@@ -2788,6 +2790,8 @@ Les mondes sans source trouvée (Ceto, New Galveston, New Albion, Capua VII, Kor
 
 ## 23. Mondes sous licence sans événement d'œuvre utilisé
 
+> **État V188 (spec 017, 2026-12-22) — [PARTIEL].** Jouables, avec les contrats du §25 (`src/world-sites-v188.js`, 39 missions). « Partiel » : décors et personnages propres dessinés en Canvas ou repris de planches existantes ; répliques, étapes et valeurs **[PROPOSÉ]**, à équilibrer par une personne.
+
 Ces mondes sont marqués `licensed-continuity` dans le catalogue, mais la recherche faite pour ce document n'a pas confirmé leur source. Leurs missions n'utilisent **aucun événement d'œuvre** et se fondent seulement sur la description du catalogue.
 
 | Monde | ID | Description du catalogue | Mission unique | Mode | Objectif | Ancrage Alien |
@@ -2803,6 +2807,8 @@ Ces mondes sont marqués `licensed-continuity` dans le catalogue, mais la recher
 ---
 
 ## 24. Mondes originaux du projet — missions hors campagne
+
+> **État V188 (spec 017, 2026-12-22) — [PARTIEL].** Jouables, avec les missions du §39 (`src/world-after-v188.js`, 41 missions).
 
 Les mondes `project-canon` servent déjà aux campagnes annexes. Chacun reçoit en plus une mission unique, rejouable une fois la campagne terminée.
 
@@ -2820,6 +2826,8 @@ Les mondes `project-canon` servent déjà aux campagnes annexes. Chacun reçoit 
 ---
 
 ## 25. Sites frontaliers — un contrat unique par monde
+
+> **État V188 (spec 017, 2026-12-22) — [PARTIEL].** Un contrat par site, joué une fois (`src/world-sites-v188.js`).
 
 Le catalogue contient 32 mondes `frontier-adaptation` (IDs 33 à 64) : chacun porte le nom d'un monde suivi d'un suffixe (Prime, Reach, Basin, Drift, Station, Colony, Depths, Frontier). **[PROPOSÉ]** Chaque suffixe désigne un **site secondaire** du même monde, avec un contrat unique. Les sites frontaliers d'un monde de la franchise suivent le mode de ce monde (§21.3).
 
@@ -2861,6 +2869,8 @@ Le catalogue contient 32 mondes `frontier-adaptation` (IDs 33 à 64) : chacun po
 ---
 
 ## 26. Archives MIRE — chapitres détaillés — [PROPOSÉ]
+
+> **État V188 (spec 017, 2026-12-22) — [PARTIEL].** Les 25 missions des archives **originales** 001 à 006 sont jouables (`src/world-archive-v188.js`) : une personne du lieu, seule et sans arme, fidélité du modèle affichée, aucun gain ni perte, une pièce de dossier à la fin. Les archives **fidèles** du §26.10 restent à faire : elles demandent les personnages des œuvres.
 
 ### 26.1 Cadre
 
@@ -2997,6 +3007,8 @@ Le catalogue contient 32 mondes `frontier-adaptation` (IDs 33 à 64) : chacun po
 | 006 Katanga | *Aliens: Fireteam Elite* | 2202 | à la perte des quais de réception |
 
 ### 26.9 Protocoles MIRE
+
+> **État V188 (spec 017, 2026-12-22) — [EXISTANT].** Choix au Commandement, dès la dernière mission de l'archive (`src/mire-protocols-v188.js`). Valeurs **[PROPOSÉ]** : Working Joe, attaque retardée de 20 % ; capture, 15 secondes de moins à attendre ; civils escortés, moitié plus résistants ; fonderie et raffinerie, dégâts de chaleur réduits de 20 %.
 
 Un protocole s'équipe au briefing, un seul à la fois, et n'est jamais obligatoire.
 
@@ -3764,6 +3776,8 @@ Le dépôt ne contient que 3 musiques et 5 bruitages (compositions originales, `
 # PARTIE VI — Missions sur les lieux originaux de la bible
 
 ## 39. Lieux inventés — missions après campagne — [PROPOSÉ]
+
+> **État V188 (spec 017, 2026-12-22) — [PARTIEL].** Jouables, en français et en anglais (`src/world-after-v188.js`). L'état requis est vérifié : une décision contraire ouvre la variante écrite pour elle, ou ferme la mission avec la raison. « Partiel » : décors et personnages propres dessinés en Canvas ou repris de planches existantes ; répliques, étapes et valeurs **[PROPOSÉ]**, à équilibrer par une personne.
 
 Ces lieux ont été créés par cette bible (§1.4, §14 à §18). Chacun reçoit des missions jouables **après** la campagne qui l'introduit. Leur contenu dépend de l'état du lieu à la fin de cette campagne : l'état est indiqué pour chaque mission.
 

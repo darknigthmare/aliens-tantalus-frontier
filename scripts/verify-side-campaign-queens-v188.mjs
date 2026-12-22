@@ -180,8 +180,8 @@ test('TR-0 is a 65th world, original to the project, hidden until Arc 3; the 64 
   for (const pair of [1, 2, 3, 64]) assert.equal(campaignOf(`pair-${String(pair).padStart(3, '0')}-frontier`).worldId, campaignOf(`pair-${String(pair + 64).padStart(3, '0')}-frontier`).worldId,
     'lore pairs still cycle over the 64 generated worlds');
   assert.equal(ENEMIES.some(enemy => (enemy.encounterWorldIds || []).includes(tr0.id)), false, 'no generated encounter was re-bound');
-  // The only missions on TR-0 are the campaign's.
-  assert.deepEqual(CAMPAIGNS.filter(entry => entry.worldId === tr0.id).map(entry => entry.id).sort(),
+  // The campaign's missions on TR-0 (spec 017 adds its own returns to the place, after the campaign).
+  assert.deepEqual(CAMPAIGNS.filter(entry => entry.worldId === tr0.id && !entry.worldMissionV188).map(entry => entry.id).sort(),
     ['queens-3-1-peau', 'queens-3-2-ombelle', 'queens-a-ombelle', 'queens-a-echantillon', 'special-queen-mother-v131', 'special-hive-world-v131'].sort());
   // A new save: world state present, route closed, hidden.
   const fresh = createDefaultSave();
@@ -757,7 +757,7 @@ test('Tantalus quests of the campaign: ship-q-doyle, ship-q-orlov, ship-q-harlow
 
 test('app wiring: lists, launch lock, result, jump arrival and egg crisis, briefing table, roster, hidden world', () => {
   const app = read('src/app.js');
-  assert.match(app, /function unlockedCampaignsV188\(list\) \{ return filterAnnexCampaignsV188\(saveSystem\.data, filterQueensCampaignsV188\(saveSystem\.data, filterColonyCampaignsV188\(/);
+  assert.match(app, /function unlockedCampaignsV188\(list\) \{ return filterWorldMissionsV188\(saveSystem\.data, filterAnnexCampaignsV188\(saveSystem\.data, filterQueensCampaignsV188\(saveSystem\.data, filterColonyCampaignsV188\(/);
   assert.match(app, /const queensLockV188 = activeOperation \? null : queensLockReasonV188\(saveSystem\.data, campaign\.id\);/);
   assert.match(app, /const queensChangeV188 = applyQueensOperationResultV188\(candidate, \{ success: resolvedSuccess, campaignId: operation\.campaignId \}\);/);
   assert.ok(app.indexOf('applyQueensOperationResultV188(candidate') < app.indexOf('advanceGalaxy(candidate, { hours: resolvedSuccess ? 4 : 8'), 'inside the resolution transaction');

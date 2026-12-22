@@ -166,7 +166,7 @@ export function drawAnnexSceneV188(ctx, scene, progress, time, W = 1280, H = 720
 export const ANNEX_SCENE_IDS_V188 = Object.freeze(Object.keys(SCENES));
 
 // —— Pictures of the dialogs: the set pieces of the mission they talk about ——
-const BACKDROPS = Object.freeze({ caravan: ['#5b4027', '#c79a5a'], relay: ['#4a3522', '#a9773f'], farm: ['#5b4027', '#d2a566'], desert: ['#5b4027', '#c79a5a'], altar: ['#3c5344', '#a3b07e'], jungle: ['#33493c', '#93a676'], snow: ['#53656f', '#d5e0e6'], rift: ['#2a2118', '#7a5c3c'], asteroid: ['#05070b', '#141a22'] });
+const BACKDROPS = Object.freeze({ caravan: ['#5b4027', '#c79a5a'], relay: ['#4a3522', '#a9773f'], farm: ['#5b4027', '#d2a566'], desert: ['#5b4027', '#c79a5a'], altar: ['#3c5344', '#a3b07e'], jungle: ['#33493c', '#93a676'], snow: ['#53656f', '#d5e0e6'], rift: ['#2a2118', '#7a5c3c'], asteroid: ['#05070b', '#141a22'], road: ['#1a2126', '#4d5a5e'], reef: ['#0c1c24', '#2f5a63'], burrow: ['#4a2a1c', '#b0683c'], deadhive: ['#1a1512', '#4a3c30'], overgrown: ['#1f2f26', '#6f8462'], temple: ['#26382c', '#82946a'], hunt: ['#3a2c22', '#8f7a56'], swamp: ['#2b3528', '#7f8a5e'], crater: ['#1b2024', '#525c60'], shaft: ['#53656f', '#cfdbe2'], pier: ['#1c2c36', '#5c7f8c'] });
 const ALIAS = Object.freeze({ desert: 'caravan', armoury: 'server' });
 export class AnnexSceneLoaderV188 {
   preload() {}

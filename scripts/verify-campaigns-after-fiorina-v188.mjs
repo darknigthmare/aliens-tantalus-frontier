@@ -8,6 +8,7 @@ import { readFileSync } from 'node:fs';
 import { CAMPAIGNS, CONTENT_TARGETS, validateContent } from '../src/content.js';
 import { ADDED_CAMPAIGNS_V188 } from '../src/added-missions-catalog-v188.js';
 import { ANNEX_CATALOG_V188 } from '../src/annex-missions-v188.js';
+import { WORLD_MISSION_CATALOG_V188 } from '../src/world-missions-v188.js';
 import { TANTALUS_CAMPAIGNS_AFTER_FIORINA_V188, TANTALUS_CAMPAIGN_COUNT_V188, projectCampaignsAfterFiorinaV188,
   projectTantalusHistoricalCampaignsV188, campaignDeclarationDigestV188 } from '../scripts/audit-campaigns-after-fiorina-v188.mjs';
 import { projectFiorinaHistoricalCampaignsV188, FIORINA_HISTORICAL_CAMPAIGNS_V188, verifyTantalusFiorinaV188 } from '../scripts/audit-tantalus-priorities-v188.mjs';
@@ -20,9 +21,9 @@ test('link: the catalogue is the 527 historical rows, then exactly the reviewed 
   assert.equal(CAMPAIGNS.length, TANTALUS_CAMPAIGN_COUNT_V188);
   assert.equal(CONTENT_TARGETS.campaigns, CAMPAIGNS.length);
   assert.equal(validateContent().ok, true);
-  assert.deepEqual(link.successors.map(row => row.id), [...ADDED_CAMPAIGNS_V188, ...ANNEX_CATALOG_V188].map(entry => entry.id));
+  assert.deepEqual(link.successors.map(row => row.id), [...ADDED_CAMPAIGNS_V188, ...ANNEX_CATALOG_V188, ...WORLD_MISSION_CATALOG_V188].map(entry => entry.id));
   assert.ok(link.successors.some(row => row.id === 'story-quai-nord'));
-  for (const [index, entry] of [...ADDED_CAMPAIGNS_V188, ...ANNEX_CATALOG_V188].entries()) assert.equal(CAMPAIGNS[527 + index], entry);
+  for (const [index, entry] of [...ADDED_CAMPAIGNS_V188, ...ANNEX_CATALOG_V188, ...WORLD_MISSION_CATALOG_V188].entries()) assert.equal(CAMPAIGNS[527 + index], entry);
   const prefix = projectCampaignsAfterFiorinaV188(CAMPAIGNS);
   assert.equal(prefix.length, 527); assert.ok(Object.isFrozen(prefix));
   assert.ok(prefix.every((campaign, index) => campaign === CAMPAIGNS[index]));

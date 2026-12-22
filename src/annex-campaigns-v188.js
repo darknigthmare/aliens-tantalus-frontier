@@ -192,6 +192,9 @@ export function annexMessageTextV188(message) {
   return kind === 'call' ? def.call : def.arcs[Number(arc) - 1] ? { from: def.arcs[Number(arc) - 1].place, body: def.arcs[Number(arc) - 1].arrival } : null;
 }
 
+/** An arc is over: its missions, its decisions and its crisis. */
+export const annexArcCompleteV188 = (save, id, arc) => { const def = DEFS.get(id), state = annexStateV188(save, id); return arcOpen(def, state, def.arcs[arc - 1]) && arcSettled(def, state, def.arcs[arc - 1]); };
+
 // —— Mission locks ——
 const LOCK_TEXT = Object.freeze({
   call: t('Répondez d’abord à l’appel (salle de briefing).', 'First answer the call (briefing room).'),
@@ -224,7 +227,7 @@ export function annexLockV188(save, campaignId) {
 export const filterAnnexCampaignsV188 = (save, campaigns) => { const active = save?.strategy?.currentOperation?.campaignId; return campaigns.filter(entry => entry.id === active || !entry.annexCampaignV188 || !annexLockV188(save, entry.id)); };
 
 // —— Results ——
-function applyFx(save, fx) {
+export function applyAnnexFxV188(save, fx) {
   if (!fx) return;
   const resources = save.galaxy?.resources, systems = save.hub?.systems, crew = Array.isArray(save.crew) ? save.crew : [];
   for (const [key, value] of Object.entries(fx)) {
@@ -265,6 +268,7 @@ export function applyAnnexOperationResultV188(save, { success, campaignId, resul
   syncAnnexRoutesV188(save);
   return { kind: index < 0 ? 'side' : 'step', campaign: def.id, id: campaignId };
 }
+const applyFx = applyAnnexFxV188;
 function setEnding(save, def, key) {
   write(save, def.id, state => { state.ending = key; state.endingDay = today(save); });
   applyFx(save, def.ending.options[key].fx);

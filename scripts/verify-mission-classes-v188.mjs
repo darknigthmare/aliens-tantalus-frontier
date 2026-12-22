@@ -24,12 +24,12 @@ test('classes: every campaign gets exactly one class; the faithful archives are 
   assert.ok(generated.every(c => classifyMissionV188(c, WORLDS).classId === 'annex-archive' && /^pair-\d{3}-mire$/.test(c.id)));
   // Alien Resurrection (2381) echoes and the two franchise worlds whose work is after 2204 are prequels.
   for (const c of CAMPAIGNS.filter(entry => classifyMissionV188(entry, WORLDS).classId === 'annex-prequel'))
-    assert.ok(c.source === 'Alien Resurrection' || ['world-20-lv-1201', 'world-14-usm-auriga'].includes(c.worldId), c.id);
+    assert.ok(c.source === 'Alien Resurrection' || ['world-20-lv-1201', 'world-14-usm-auriga', 'world-52-lv-1201-drift', 'world-46-usm-auriga-colony'].includes(c.worldId), c.id);
   // Project missions stay campaign missions (main story, colony, station, Queens, Arbiter).
   for (const id of ['colony-c1', 'special-narrative-qz17', 'special-archive-relay', 'act5-port-walls'])
     assert.equal(classifyMissionV188(CAMPAIGNS.find(c => c.id === id), WORLDS).classId, 'campaign', id);
   assert.equal(classifyMissionV188('special-alien3-fiorina-161').classId, 'mire-faithful');
-  assert.equal(missionClassLabelV188('annex-archive', 'en'), 'SIDE MISSION · FORMER ORIGINAL ARCHIVE');
+  assert.equal(missionClassLabelV188('annex-archive', 'en'), 'SIDE MISSION · ORIGINAL ARCHIVE');
 });
 
 test('classes: the operations filter keeps its values; MIRE = faithful archives, class:annex = annexes', () => {

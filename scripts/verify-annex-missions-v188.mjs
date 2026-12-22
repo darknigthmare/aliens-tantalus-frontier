@@ -11,9 +11,9 @@ import { ANNEX_CAMPAIGNS_V188, ANNEX_MISSIONS_V188, ANNEX_RULES_V188, annexTriag
 
 const world = id => WORLDS.find(entry => entry.id === id);
 
-test('the catalogue: 94 missions appended last, bilingual, on known worlds, with valid templates and creatures', () => {
+test('the catalogue: 94 missions appended together, bilingual, on known worlds, with valid templates and creatures', () => {
   assert.deepEqual(validateContent().failures, []);
-  assert.deepEqual(CAMPAIGNS.slice(-ANNEX_MISSIONS_V188.length).map(entry => entry.id), ANNEX_MISSIONS_V188.map(entry => entry.id));
+  assert.deepEqual(CAMPAIGNS.filter(entry => entry.annexCampaignV188).map(entry => entry.id), ANNEX_MISSIONS_V188.map(entry => entry.id));
   const enemies = new Set(ENEMIES.map(entry => entry.id)), walk = (value, path) => {
     if (typeof value !== 'object' || !value) return;
     if ('fr' in value && 'en' in value) { assert.ok(path.endsWith('.label') || path.endsWith('.message') || (value.fr && value.en), path); assert.equal(Boolean(value.fr), Boolean(value.en), path); assert.notEqual(value.fr.includes('|'), true, path); }

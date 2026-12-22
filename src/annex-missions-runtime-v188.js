@@ -8,12 +8,20 @@
 import { colonySpawnXV188 } from './colony-mission-levels-v188.js';
 import { currentLanguageV185 } from './i18n-v185.js';
 import { ANNEX_RULES_V188 as R, annexMissionSpecV188, annexTriageQueueV188, annexTriageRecordV188, stepAnnexExposureV188, annexGravityV188, annexResultRecordV188 } from './annex-missions-v188.js';
+import { MIRE_PROTOCOL_RULES_V188 as PROTOCOLS, mireProtocolDamageV188 } from './mire-protocols-v188.js';
+import { loadPlayerCostumeAssetsV119 } from './player-costume-skins-v119.js';
+import { worldMissionSpecV188 } from './world-missions-v188.js';
 import { drawAnnexWorldV188, drawAnnexAdversaryV188, drawAnnexHudV188 } from './annex-art-v188.js';
 
 const clone = value => JSON.parse(JSON.stringify(value));
 const centre = actor => actor.x + (actor.w || 0) / 2;
 const feet = actor => actor.y + (actor.h || 0);
 const english = () => { try { return currentLanguageV185() === 'en'; } catch { return false; } };
+/** The only civilian work outfit of the wardrobe with its own drawn atlas [PROPOSÉ for the other archives]. */
+const PERSONA_COSTUME = 'franchise-nostromo-crew';
+const isJoe = enemy => String(enemy?.id || '').startsWith('enemy-041-working-joe');
+/** The level seed deals out its hazard whatever the place: a breach to space (and its frost over the picture) has no meaning on a planet's ground. */
+export const groundHazardsV188 = (hazards, templateId, biomes = [], airless = false) => (airless || !templateId || /^ship/.test(templateId) || /orbital|shipyard/.test((biomes || []).join(' ')) ? hazards : hazards.filter(hazard => hazard.kind !== 'vacuum'));
 const say = text => (text ? text[english() ? 'en' : 'fr'] : '') || '';
 const pick = (fr, en) => (english() ? en : fr);
 const PLANET_LANE = /^(node-platform-planet-(spawn|valley|surface-[a-z]|ruin|beacon|extraction)|planet-e0[1-7]-step-\d+)$/;
@@ -41,9 +49,12 @@ export function withAnnexMissionsV188(Base) {
     static annexMissionsV188 = true;
 
     start(options = {}) {
-      this.annexMissionV188 = null;
-      const spec = !options.editorProject ? annexMissionSpecV188(options.campaign) : null;
-      const result = super.start(spec ? { ...options, hordeDirectorV132: false } : options);
+      this.annexMissionV188 = null; this.mireProtocolV188 = options.mireProtocolV188 || null;
+      const spec = !options.editorProject ? annexMissionSpecV188(options.campaign) || worldMissionSpecV188(options.campaign, options.annexCampaignsV188?.variant) : null; // spec 017: same layer outside the campaigns
+      // §26.1: an archive is lived by someone of the place, alone: no squad, no vehicle, no gear of the Tantalus.
+      const persona = spec?.env.persona ? { crew: [], squad: [], vehicle: null, neuroProfile: null, apexDossier: null } : {};
+      const result = super.start(spec ? { ...options, ...persona, hordeDirectorV132: false } : options);
+      if (!this.editorMode && Array.isArray(this.hazards)) this.hazards = groundHazardsV188(this.hazards, options.missionLevel?.templateId || options.campaign?.templateId, options.world?.biomes, Boolean(spec?.env.gravity));
       if (!spec || !this.missionLevelRuntime || this.editorMode) return result;
       const setup = options.annexCampaignsV188 || {}, p = annexPlacesV188(this);
       const filterMax = setup.filters ? R.exposure.upgradedFilterSeconds : R.exposure.filterSeconds;
@@ -51,6 +62,7 @@ export function withAnnexMissionsV188(Base) {
         phase: 0, progress: { ...freshProgress(), filter: filterMax }, filterMax, treatments: Math.max(0, Math.floor(Number(setup.treatments) || 0)), pressure: Math.max(0, Math.min(2, Math.floor(Number(setup.pressure) || 0))), snapshot: null, checkpointId: null, finished: false,
         runtime: this.annexFreshRuntimeV188(), message: null, lastHitAt: -Infinity, clouds: [], statues: [] };
       this.enemies = [];
+      if (spec.env.persona && this.player) { this.squadActors = []; this.player.costumeId = PERSONA_COSTUME; loadPlayerCostumeAssetsV119(this.images, PERSONA_COSTUME); }
       if (this.mission?.objectives) this.mission.objectives.boss = true;
       for (const event of this.missionLevelEvents?.values?.() || []) event.triggered = true;
       for (const spawn of this.missionLevelSpawns?.values?.() || []) spawn.active = true;
@@ -85,7 +97,7 @@ export function withAnnexMissionsV188(Base) {
         if (entry.kind === 'triage' && !pr.queue.length) pr.queue = annexTriageQueueV188(m.seed, entry.key, entry.count, entry.safe).map((person, index) => ({ ...person, x: p.at(entry.at) + index * R.triage.spacing * 1.6 }));
       }
       const hunter = m.spec.env.hunter;
-      if (ph.hunt && hunter) m.runtime.hunter = { x: Math.max(p.at(hunter.at), centre(this.player) + R.hunter.headStart), clock: 0, facing: -1 };
+      if (ph.hunt && hunter) m.runtime.hunter = { x: Math.max(p.at(hunter.at), centre(this.player) + R.hunter.headStart), clock: 0, facing: -1, passive: Boolean(hunter.passive), cloak: hunter.look === 'cloak' };
       if (!m.statues.length && m.spec.env.sleepers && !pr.awake) {
         const [from, to, count] = m.spec.env.sleepers, roster = m.spec.roster;
         m.statues = Array.from({ length: count }, (_, i) => ({ id: `statue-${i + 1}`, x: p.at(from + (to - from) * (i + .5) / count) + 46, enemyId: roster[i % roster.length] }));
@@ -102,7 +114,10 @@ export function withAnnexMissionsV188(Base) {
     advanceAnnexPhaseV188() {
       const m = this.annexMissionV188;
       if (m.phase < m.spec.phases.length - 1) {
-        m.phase += 1; this.enterAnnexPhaseV188();
+        m.phase += 1;
+        // Spec 017: a phase that only follows one decision (`when: { step, is }`) is skipped after the other one.
+        while (this.annexPhaseV188().when && m.progress.values[this.annexPhaseV188().when.step] !== this.annexPhaseV188().when.is) m.phase += 1;
+        this.enterAnnexPhaseV188();
         m.snapshot = { phase: m.phase, progress: clone(m.progress) };
         m.checkpointId = `${m.id}-${this.annexPhaseV188().id}`;
         const w = this.player?.w || 44, x = Math.max(m.places.x0, Math.min(m.places.x1, centre(this.player || { x: m.places.drop, w: 0 })));
@@ -159,7 +174,15 @@ export function withAnnexMissionsV188(Base) {
       return result;
     }
 
+    /** Spec 017: some places are entered without a weapon (the hearing, the reconstructed archives). */
+    annexUnarmedV188(actor) {
+      if (!this.annexMissionV188?.spec.env.unarmed || !actor) return false;
+      actor.weaponMode = 'unarmed'; actor.ammo = 0; return true;
+    }
+    fire(actor = this.player) { return this.annexUnarmedV188(actor) ? false : super.fire(actor); }
+    reload(actor = this.player) { return this.annexUnarmedV188(actor) ? false : super.reload(actor); }
     update(delta) {
+      this.annexUnarmedV188(this.player);
       const m = this.annexMissionV188;
       if (!m) return super.update(delta);
       this.updateAnnexAmpoulesV188(); // before the bullets of this tick move on
@@ -286,6 +309,8 @@ export function withAnnexMissionsV188(Base) {
     updateAnnexHunterV188(dt) {
       const m = this.annexMissionV188, h = m.runtime.hunter, conf = m.spec.env.hunter;
       if (!h) return;
+      // Spec 017: someone who watches, or crosses the place on their own business. Never a target, never an attacker.
+      if (h.passive) { if (conf.speed) h.x -= conf.speed * dt; else h.facing = Math.sign(centre(this.player) - h.x) || h.facing; return; }
       const gap = centre(this.player) - h.x; h.facing = Math.sign(gap) || h.facing;
       if (Math.abs(gap) > R.hunter.reach * .7) h.x += h.facing * Math.min(Math.abs(gap), conf.speed * dt);
       h.clock = Math.max(0, h.clock - dt);
@@ -353,7 +378,7 @@ export function withAnnexMissionsV188(Base) {
         const y = p.groundAt(f.x);
         const taker = (this.enemies || []).find(enemy => enemy.alive && !(enemy.annexGraceV188 > 0) && Math.abs(centre(enemy) - f.x) <= R.takeReach && Math.abs(feet(enemy) - y) < 60);
         f.clawed = taker ? (f.clawed || 0) + dt : Math.max(0, (f.clawed || 0) - dt);
-        if (f.clawed >= 1.2) { f.state = 'lost'; taker.staggerClock = Math.max(taker.staggerClock || 0, 2); this.annexSayV188(mine.length > 1 ? pick('Quelqu’un est emporté.', 'Someone is taken.') : pick('Perdu.', 'Lost.'), 3); continue; }
+        if (f.clawed >= 1.2 * (this.mireProtocolV188 === 'colony' ? PROTOCOLS.holdOut : 1)) { f.state = 'lost'; taker.staggerClock = Math.max(taker.staggerClock || 0, 2); this.annexSayV188(mine.length > 1 ? pick('Quelqu’un est emporté.', 'Someone is taken.') : pick('Perdu.', 'Lost.'), 3); continue; }
         if (Math.abs(f.x - goal) <= R.homeRadius) { f.state = 'aboard'; continue; }
         f.moving = false;
         if (Math.abs(centre(actor) - f.x) < R.followRange) {
@@ -368,7 +393,7 @@ export function withAnnexMissionsV188(Base) {
       pr.counts[entry.key] = saved; this.completeAnnexStepV188(entry);
     }
     updateAnnexDefenceV188(dt, entry) {
-      const m = this.annexMissionV188, d = m.runtime.defence ||= { remaining: entry.seconds, x: m.places.at(entry.at), inside: false };
+      const m = this.annexMissionV188, d = m.runtime.defence ||= { remaining: this.mireProtocolV188 === 'cold-chain' && m.spec.catalog.objective === 'capture a live organism' ? Math.max(PROTOCOLS.captureFloor, entry.seconds - PROTOCOLS.captureSeconds) : entry.seconds, x: m.places.at(entry.at), inside: false };
       d.inside = Math.abs(centre(this.player) - d.x) <= R.defendRadius && Math.abs(feet(this.player) - m.places.groundAt(d.x)) < 260;
       if (d.inside && (d.remaining -= dt) <= 0) { m.runtime.defence = null; this.completeAnnexStepV188(entry); }
     }
@@ -383,9 +408,14 @@ export function withAnnexMissionsV188(Base) {
 
     updateEnemy(enemy, delta) {
       if (enemy?.annexGraceV188 > 0) { enemy.annexGraceV188 = Math.max(0, enemy.annexGraceV188 - Math.max(0, Number(delta) || 0)); enemy.vx = 0; return undefined; }
-      return super.updateEnemy(enemy, delta);
+      if (this.mireProtocolV188 !== 'seegson' || !isJoe(enemy)) return super.updateEnemy(enemy, delta);
+      // MIRE protocol « Procédure Seegson »: each new delay before an attack is a little longer.
+      const before = Number(enemy.attackClock) || 0, result = super.updateEnemy(enemy, delta), after = Number(enemy.attackClock) || 0;
+      if (after > before + .05 && after < 20) enemy.attackClock = after * PROTOCOLS.seegsonDelay;
+      return result;
     }
     damagePlayer(actor, amount, options = {}) {
+      if (this.mireProtocolV188) amount = Number(amount) * mireProtocolDamageV188(this.mireProtocolV188, options.source);
       const total = () => (Number(actor?.health) || 0) + (Number(actor?.armor) || 0), before = total(), result = super.damagePlayer(actor, amount, options), m = this.annexMissionV188;
       if (m && actor && total() < before) {
         m.lastHitAt = this.mission?.elapsed || 0;
@@ -468,7 +498,7 @@ export function withAnnexMissionsV188(Base) {
       const m = this.annexMissionV188, pr = m.progress, open = this.annexOpenStepV188(), lines = [];
       if (pr.critical !== null) lines.push(`${pick('SEUIL ATTEINT · TRAITEMENT DANS', 'THRESHOLD · TREATMENT WITHIN')} ${Math.ceil(pr.critical)} s`);
       if (m.runtime.boss?.alive) lines.push(`${say(open?.label)} · ${Math.max(1, Math.round(m.runtime.boss.health / m.runtime.boss.maxHealth * 100))} %`);
-      if (m.runtime.hunter) lines.push(pick('AUCUNE ARME NE L’ARRÊTE · FUYEZ VERS LA PORTE', 'NO WEAPON STOPS HIM · RUN FOR THE DOOR'));
+      if (m.runtime.hunter && !m.runtime.hunter.passive) lines.push(m.runtime.hunter.cloak ? pick('NE VOUS RETOURNEZ PAS · FUYEZ', 'DO NOT TURN AROUND · RUN') : pick('AUCUNE ARME NE L’ARRÊTE · FUYEZ VERS LA PORTE', 'NO WEAPON STOPS HIM · RUN FOR THE DOOR'));
       const d = m.runtime.defence;
       if (d) lines.push(d.inside ? `${pick('TENIR', 'HOLD')} ${Math.ceil(d.remaining)} s` : pick('REVENEZ DANS LA ZONE À TENIR', 'GET BACK TO THE ZONE'));
       if (open?.kind === 'clear') lines.push(`${open.stopOnly ? pick('UNITÉS ARRÊTÉES', 'UNITS STOPPED') : pick('CONTACTS', 'CONTACTS')} ${pr.counts[open.key] || 0}/${open.count}`);
@@ -476,10 +506,15 @@ export function withAnnexMissionsV188(Base) {
       if (open?.kind === 'triage') lines.push(`${pick('EXAMINÉS', 'EXAMINED')} ${pr.queue.filter(q => q.state !== 'waiting' && q.state !== 'tested').length}/${pr.queue.length}`);
       if (m.spec.env.decon && !m.spec.env.cold) lines.push(`${pick('EXPOSITION', 'EXPOSURE')} ${Math.round(pr.exposure)} % · ${pick('FILTRE', 'FILTER')} ${Math.round(pr.filter / m.filterMax * 100)} %`);
       if (m.spec.env.cold) lines.push(`${pick('FROID', 'COLD')} ${Math.round(pr.cold)} %`);
+      if (m.spec.env.persona) lines.push(say(m.spec.env.persona).toUpperCase());
+      if (m.spec.env.model) lines.push(`${pick('FIDÉLITÉ DU MODÈLE', 'MODEL FIDELITY')} ${this.annexModelGapV188() ? 41 : 93} %`);
+      if (m.spec.env.unarmed && !m.spec.env.persona) lines.push(pick('SANS ARME', 'UNARMED'));
       if (m.spec.env.gravity) lines.push(`${pick('GRAVITÉ', 'GRAVITY')} ${Math.round(annexGravityV188(m.spec) * 100)} %`);
       if (!lines.length || (open && !['clear', 'escort', 'triage', 'defend', 'boss'].includes(open.kind) && lines.length < 3)) lines.unshift(this.annexMissingV188() || pick('RETOUR AU DROPSHIP', 'BACK TO THE DROPSHIP'));
       return lines;
     }
+    /** §26.1 rule 3: the company rebuilt some places without knowing them. */
+    annexModelGapV188() { const m = this.annexMissionV188, x = centre(this.player); return (m?.spec.env.model || []).some(([a, b]) => x >= m.places.at(a) && x <= m.places.at(b)); }
     objectiveProgressText() { return this.annexMissionV188 ? this.annexHudLinesV188()[0] : super.objectiveProgressText(); }
     getSnapshot() {
       const snapshot = super.getSnapshot(), m = this.annexMissionV188;

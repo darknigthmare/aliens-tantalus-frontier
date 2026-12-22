@@ -51,11 +51,11 @@ Même couche et même code que les annexes (`buildEchoMissionNamesV188`, `src/an
 | Classe | Missions | Jouée dans |
 | --- | --- | --- |
 | `mire-faithful` — ARCHIVE MIRE | 2 | À part (opération solo, sans conséquence de campagne) ; récompense unique |
-| `annex-heritage` — ANNEXE · HÉRITAGE | 212 | Campagne réelle |
-| `annex-prequel` — ANNEXE · PRÉQUELLE | 10 | Campagne réelle |
-| `annex-archive` — ANNEXE · ANCIENNE ARCHIVE ORIGINALE | 206 | Campagne réelle (déjà le cas avant la décision) |
-| `campaign` — CAMPAGNE | 109 | Campagne réelle (hors lien franchise) |
-| **Total** | **539** | |
+| `annex-heritage` — ANNEXE · HÉRITAGE | 264 | Campagne réelle |
+| `annex-prequel` — ANNEXE · PRÉQUELLE | 16 | Campagne réelle |
+| `annex-archive` — ANNEXE · ARCHIVE ORIGINALE | 231 (206 générées + 25 archives de la bible §26) | Campagne réelle (déjà le cas avant la décision) |
+| `campaign` — CAMPAGNE | 261 | Campagne réelle (hors lien franchise) |
+| **Total** | **774** | |
 
 ### Missions nommées (hors paires générées)
 

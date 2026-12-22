@@ -38,6 +38,8 @@ import { filterQueensCampaignsV188, queensLockReasonV188, applyQueensOperationRe
 import { annexCampaignV188, annexUnlockedV188, annexCompleteV188, annexCallDueV188, receiveAnnexCallV188, acceptAnnexCallV188, annexLockV188, applyAnnexOperationResultV188,
   recordAnnexArrivalsV188, annexBeatV188, settleAnnexBeatV188, syncAnnexCrisesV188, annexStateV188, filterAnnexCampaignsV188, ANNEX_CAMPAIGN_RULES_V188 } from '../src/annex-campaigns-v188.js';
 import { ANNEX_CAMPAIGNS_V188, annexMissionSpecV188 } from '../src/annex-missions-v188.js';
+import { worldMissionSpecV188 } from '../src/world-missions-v188.js';
+import { worldMissionLockV188 } from '../src/world-missions-state-v188.js';
 import { applyAsphodeleOperationResultV188 } from '../src/asphodele-missions-v188.js';
 import { applyColonyOperationResultV188, investColonySiteV188, colonyTierV188, normalizeColonyV188, COLONY_SITE_IDS_V188 } from '../src/colony-reconstruction-v188.js';
 import { COLONY_CAMPAIGNS_V188 } from '../src/colony-missions-v188.js';
@@ -75,6 +77,7 @@ export function devCampaignBlockV188(save, id) {
   const colony = colonyLockReasonV188(save, id); if (colony) return `colony:${colony}`;
   const queens = queensLockReasonV188(save, id); if (queens) return `queens:${queens}`;
   const annex = annexLockV188(save, id); if (annex) return `annex:${annex.reason}`;
+  const outside = worldMissionLockV188(save, id); if (outside) return `world:${outside.reason}`;
   const offered = filterAnnexCampaignsV188(save, filterQueensCampaignsV188(save, filterColonyCampaignsV188(save, filterAct5CampaignsV188(save, filterUnlockedCampaignsV188(save, [entry])))));
   if (!offered.length) return 'filtered';
   if (!getCommandMissionsV110(save, offered).length) return 'route';
@@ -413,7 +416,7 @@ function annexSettleBeats(save, choices, stopAt = () => false) {
     const beat = annexBeatV188(save, 'fr');
     if (!beat || beat.kind === 'call') return false;
     if (stopAt(beat)) return true;
-    const option = beat.options.find(entry => entry.id === choices.annex?.[beat.id])?.id || beat.options[0].id;
+    const wantedOption = choices.annex?.[`${beat.campaign}:${beat.id}`] ?? choices.annex?.[beat.id], option = beat.options.find(entry => entry.id === wantedOption)?.id || beat.options[0].id;
     if (!settleAnnexBeatV188(save, beat, option).ok) throw new Error(`fixture: ${beat.campaign}/${beat.id} refused ${option}`);
   }
   throw new Error('fixture: the briefing table never empties');
@@ -464,6 +467,27 @@ export function devAnnexWalkV188(save, ledger, id, until = 'complete', choices =
   }
   if (until !== 'complete' || !annexCompleteV188(save, id)) throw new Error(`fixture: ${id} never reached ${until}`);
   return save;
+}
+/** The four annex campaigns finished, then the missions before this one, then the orbit it needs. */
+const worldBases = new Map();
+function devWorldMissionV188(save, ledger, id, choices, done = []) {
+  const key = JSON.stringify(choices), stored = worldBases.get(key), spec = worldMissionSpecV188(id);
+  if (stored) { Object.keys(save).forEach(name => delete save[name]); Object.assign(save, clone(stored.save)); stored.completed.forEach(entry => ledger.completed.push(entry)); stored.injections.forEach(entry => ledger.injections.add(entry)); }
+  else {
+    // The side missions of each campaign too: some places depend on what was decided there, and the file needs their documents.
+    for (const def of [...ANNEX_CAMPAIGNS_V188].sort((a, b) => (a.id === 'bench') - (b.id === 'bench'))) {
+      if (!annexCompleteV188(save, def.id)) devAnnexWalkV188(save, ledger, def.id, 'complete', choices);
+      for (const item of def.missions) if (!completed(save).includes(item.id)) { save.galaxy.shipWorldIdV116 = item.worldId; if (!annexLockV188(save, item.id)) devCompleteCampaignV188(save, item.id, ledger, choices); }
+      annexSettleBeats(save, choices);
+    }
+    if (annexSettleBeats(save, choices)) throw new Error('fixture: a scene is left at the table');
+    worldBases.set(key, { save: clone(save), completed: [...ledger.completed], injections: [...ledger.injections] });
+  }
+  const before = [...done]; for (let at = spec.after; at; at = worldMissionSpecV188(at).after) before.unshift(at);
+  for (const item of before) if (!completed(save).includes(item)) { completed(save).push(item); ledger.completed.push(item); ledger.injections.add('world-missions-before-it'); }
+  save.galaxy.shipWorldIdV116 = spec.worldId; ledger.injections.add('ship-in-orbit');
+  if (!save.galaxy.unlockedWorldIds.includes(spec.worldId)) { save.galaxy.unlockedWorldIds.push(spec.worldId); ledger.injections.add('world-route-opened'); }
+  const lock = worldMissionLockV188(save, id); if (lock) throw new Error(`fixture: ${id} stays locked (${lock.reason}: ${lock.text.fr})`);
 }
 // The long way to the annex campaigns is the same for every entry: built once per set of options, then copied.
 const annexBases = new Map();
@@ -523,7 +547,7 @@ export function buildDevSaveV188(launch, options = {}) {
   const ledger = { completed: [], injections: new Set() };
   const choices = launch.choices || {};
   let save;
-  const baseKey = launch.annex ? JSON.stringify([launch.milestone, launch.queens, launch.queensArc, launch.queensBefore, launch.queensSeen, options]) : null, stored = annexBases.get(baseKey);
+  const baseKey = launch.annex || launch.worldMission ? JSON.stringify([launch.milestone, launch.queens, launch.queensArc, launch.queensBefore, launch.queensSeen, options]) : null, stored = annexBases.get(baseKey);
   if (stored) { save = clone(stored.save); ledger.completed.push(...stored.completed); for (const item of stored.injections) ledger.injections.add(item); }
   else {
   if (launch.base === 'default') {
@@ -544,6 +568,7 @@ export function buildDevSaveV188(launch, options = {}) {
   for (const id of launch.queensSeen || []) if (!markQueensSceneSeenV188(save, id)) throw new Error(`fixture: scene ${id} is not due`);
   if (baseKey) annexBases.set(baseKey, { save: clone(save), completed: [...ledger.completed], injections: [...ledger.injections] });
   }
+  if (launch.worldMission) devWorldMissionV188(save, ledger, launch.worldMission, choices, launch.worldDone);
   if (launch.annex) devAnnexWalkV188(save, ledger, launch.annex.id, launch.annex.until, choices);
   if (launch.act5Phase === 'audience') { startAct5AudienceV188(save); }
   if (launch.act5Phase === 'ending' || launch.act5Phase === 'epilogue' || launch.act5Phase === 'credits') {
