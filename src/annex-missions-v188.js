@@ -25,12 +25,20 @@ export const ANNEX_RULES_V188 = Object.freeze({
   cold: Object.freeze({ perSecond: 1.6, recoverPerSecond: 28, damagePerSecond: 5 }),
   stop: Object.freeze({ seconds: 1.1, reach: 105 }),
   sleepers: Object.freeze({ hearing: 760, grace: 1.5 }),
-  floodedGravity: .38, // spec 021: a flooded room
+  // Spec 021: under water the body floats, and there is only so much air.
+  water: Object.freeze({ gravity: .38, depth: 214, breathSeconds: 26, recoverPerSecond: 9, warnSeconds: 9, damagePerSecond: 14 }),
   hunter: Object.freeze({ reach: 64, period: 1.5, headStart: 260 }),
   triage: Object.freeze({ seconds: 2.4, spacing: 84, decisionOffset: 62 })
 });
 
 const clamp = (value, a, b) => Math.max(a, Math.min(b, value));
+/** Spec 021: the flooded stretches of a mission now, in world units. */
+export function annexWaterV188(m) {
+  return (m?.spec.env.flooded || []).map(([a, b]) => {
+    const x0 = m.places.at(a), x1 = m.places.at(b), grounds = [0, .25, .5, .75, 1].map(t => m.places.groundAt(x0 + (x1 - x0) * t));
+    return { x0, x1, top: Math.min(...grounds) - ANNEX_RULES_V188.water.depth };
+  });
+}
 /** Deterministic 0..1 from a seed and a key (same seed → same people in the queue). */
 export function annexRollV188(seed, key) {
   let h = 2166136261 ^ (Number(seed) || 0);

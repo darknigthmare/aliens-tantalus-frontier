@@ -33,8 +33,7 @@ Source : *Aliens* (James Cameron, 1986) ; tourelles automatiques : version longu
 L'Auriga est un bonus : chaque fiche porte « hors chronologie », car 2381 suit l'année du jeu (2204).
 
 Sources consultées le 2026-12-22 : résumés de Wikipédia (*Alien: Isolation*, *Alien: Romulus*, *Alien Resurrection*) ; pour
-*Fireteam Elite*, gamepressure.com (liste des douze missions, campagne 1, mission finale) et avpcentral.com. *Prometheus* : écrit
-sans relire de source, la page de résumé n'a pas répondu ; à relire.
+*Fireteam Elite*, gamepressure.com (liste des douze missions, campagne 1, mission finale) et avpcentral.com. *Prometheus* : résumé de Wikipédia relu après l'écriture, déroulé conforme.
 
 ### Choix du projet ([PROPOSÉ])
 
@@ -42,7 +41,8 @@ sans relire de source, la page de résumé n'a pas répondu ; à relire.
   ligne de description. Alpha et Beta comme noms d'escouade restent à vérifier. La fin suit avpcentral.com (raffinerie détruite).
 - Ripley 8 : incinérateur au chapitre 2, fusil de Vriess au chapitre 3.
 - La créature de Sevastopol et l'hybride du Corbelan ne se tuent pas : un tir les fait reculer 1,6 s.
-- Cuisine inondée : pesanteur à 38 % dans l'eau, sans jauge de souffle.
+- Sous l'eau (Auriga 3) : pesanteur à 38 %, 26 s de souffle, repris en
+  sortant la tête, puis 14 points de dégâts par seconde.
 - Sept armes sans image propre sont tenues avec l'image de l'arme voisine de la même famille ; nom, dégâts et munitions restent les leurs.
 
 ## Hors périmètre

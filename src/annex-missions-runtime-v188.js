@@ -7,7 +7,7 @@
 // weapon stops, named adversaries, decisions taken on the spot.
 import { colonySpawnXV188 } from './colony-mission-levels-v188.js';
 import { currentLanguageV185 } from './i18n-v185.js';
-import { ANNEX_RULES_V188 as R, annexMissionSpecV188, annexTriageQueueV188, annexTriageRecordV188, stepAnnexExposureV188, annexGravityV188, annexResultRecordV188 } from './annex-missions-v188.js';
+import { ANNEX_RULES_V188 as R, annexMissionSpecV188, annexTriageQueueV188, annexTriageRecordV188, stepAnnexExposureV188, annexGravityV188, annexWaterV188, annexResultRecordV188 } from './annex-missions-v188.js';
 import { MIRE_PROTOCOL_RULES_V188 as PROTOCOLS, mireProtocolDamageV188 } from './mire-protocols-v188.js';
 import { WEAPONS } from './content-core-v50.js';
 import { loadPlayerCostumeAssetsV119 } from './player-costume-skins-v119.js';
@@ -36,7 +36,7 @@ export const groundHazardsV188 = (hazards, templateId, biomes = [], airless = fa
 const say = text => (text ? text[english() ? 'en' : 'fr'] : '') || '';
 const pick = (fr, en) => (english() ? en : fr);
 const PLANET_LANE = /^(node-platform-planet-(spawn|valley|surface-[a-z]|ruin|beacon|extraction)|planet-e0[1-7]-step-\d+)$/;
-const freshProgress = () => ({ done: [], values: {}, counts: {}, holdProgress: {}, followers: [], queue: [], exposure: 0, filter: null, critical: null, cold: 0, broken: [], stopped: 0, awake: false });
+const freshProgress = () => ({ done: [], values: {}, counts: {}, holdProgress: {}, followers: [], queue: [], exposure: 0, breath: null, filter: null, critical: null, cold: 0, broken: [], stopped: 0, awake: false });
 
 /** The main deck of the template: its ground height at any x, and the places (deck fractions). */
 export function annexPlacesV188(engine) {
@@ -160,7 +160,7 @@ export function withAnnexMissionsV188(Base) {
     }
     restoreAnnexPhaseV188(saved, { reposition = false } = {}) {
       const m = this.annexMissionV188;
-      m.phase = saved.phase; m.progress = { ...freshProgress(), ...clone(saved.progress) };
+      m.phase = saved.phase; m.progress = { ...freshProgress(), ...clone(saved.progress), breath: null };
       if (m.progress.filter === null) m.progress.filter = m.filterMax;
       m.snapshot = { phase: m.phase, progress: clone(m.progress) };
       m.finished = false; m.message = null; m.lastHitAt = -Infinity; m.clouds = []; m.statues = [];
@@ -193,9 +193,8 @@ export function withAnnexMissionsV188(Base) {
     }
 
     updatePlayer(player, delta, controls) {
-      // Spec 021: a flooded room carries the body the way low gravity does.
-      const flooded = player && this.annexMissionV188?.spec.env.flooded, p = this.annexMissionV188?.places;
-      const g = flooded?.some(([a, b]) => centre(player) > p.at(a) && centre(player) < p.at(b)) ? R.floodedGravity : this.annexMissionV188 && player ? annexGravityV188(this.annexMissionV188.spec) : 1;
+      // Spec 021: under water the body floats the way low gravity makes it.
+      const g = this.annexUnderwaterV188(player) ? R.water.gravity : this.annexMissionV188 && player ? annexGravityV188(this.annexMissionV188.spec) : 1;
       if (this.annexLoaderV188(player)) { const from = player.x, moved = super.updatePlayer(player, delta, controls); player.x = from + (player.x - from) * ANNEX_LOADER_V188.speed; return moved; }
       if (g >= 1) return super.updatePlayer(player, delta, controls);
       const x0 = player.x, result = super.updatePlayer(player, delta, controls), dt = Math.max(0, Number(delta) || 0);
@@ -253,7 +252,7 @@ export function withAnnexMissionsV188(Base) {
       for (const actor of m.spec.env.squad ? this.squadActors || [] : []) if (actor.alive && !actor.downed) actor.health = Math.max(actor.health, actor.maxHealth * .4);
       if (m.message && (m.message.until -= dt) <= 0) m.message = null;
       this.stepAnnexHoldV188(dt); this.stepAnnexStopV188(dt);
-      if (alive) { this.updateAnnexExposureV188(dt); this.updateAnnexColdV188(dt); this.updateAnnexHunterV188(dt); }
+      if (alive) { this.updateAnnexExposureV188(dt); this.updateAnnexColdV188(dt); this.updateAnnexBreathV188(dt); this.updateAnnexHunterV188(dt); }
       if (this.annexMissionV188 !== m || this.annexPhaseV188() !== ph) return result; // the phase moved on or started again
       const open = this.annexOpenStepV188();
       if (open && alive) {
@@ -365,6 +364,17 @@ export function withAnnexMissionsV188(Base) {
       pr.cold = Math.max(0, Math.min(100, pr.cold + (warm ? -C.recoverPerSecond : outside ? C.perSecond : -C.recoverPerSecond / 4) * dt));
       m.runtime.coldClock = pr.cold >= 100 ? (m.runtime.coldClock || 0) + dt : 0;
       if (m.runtime.coldClock >= 1) { m.runtime.coldClock = 0; this.damagePlayer(this.player, C.damagePerSecond, { source: 'cold-v188' }); }
+    }
+    annexUnderwaterV188(actor = this.player) { return Boolean(actor && annexWaterV188(this.annexMissionV188).some(({ x0, x1, top }) => centre(actor) > x0 && centre(actor) < x1 && actor.y > top)); }
+    /** Bible §37.3, limited air: the gauge falls under water, fills again above it, and an empty chest hurts. */
+    updateAnnexBreathV188(dt) {
+      const m = this.annexMissionV188, pr = m.progress, W = R.water;
+      if (!m.spec.env.flooded) return;
+      const before = pr.breath ?? W.breathSeconds, under = this.annexUnderwaterV188();
+      pr.breath = Math.max(0, Math.min(W.breathSeconds, before + (under ? -dt : W.recoverPerSecond * dt)));
+      if (under && before > W.warnSeconds && pr.breath <= W.warnSeconds) this.annexSayV188(pick('Plus beaucoup d’air. Remontez.', 'Not much air left. Get to the surface.'), 3);
+      m.runtime.breathClock = pr.breath <= 0 ? (m.runtime.breathClock || 0) + dt : 0;
+      if (m.runtime.breathClock >= 1) { m.runtime.breathClock = 0; this.damagePlayer(this.player, W.damagePerSecond, { source: 'breath-v188' }); }
     }
     /** §16.5 3.4: the Sleeper. No weapon stops him: he is not a target, only a distance to keep. */
     updateAnnexHunterV188(dt) {
@@ -573,6 +583,7 @@ export function withAnnexMissionsV188(Base) {
       if (open?.kind === 'escort') { const mine = pr.followers.filter(f => f.step === open.key); lines.push(`${pick('ARRIVÉS', 'ARRIVED')} ${mine.filter(f => f.state === 'aboard').length}/${mine.length}${open.limit ? ` · ${Math.max(0, Math.ceil(open.limit - m.runtime.escortClock))} s` : ''}`); }
       if (open?.kind === 'triage') lines.push(`${pick('EXAMINÉS', 'EXAMINED')} ${pr.queue.filter(q => q.state !== 'waiting' && q.state !== 'tested').length}/${pr.queue.length}`);
       if (m.spec.env.decon && !m.spec.env.cold) lines.push(`${pick('EXPOSITION', 'EXPOSURE')} ${Math.round(pr.exposure)} % · ${pick('FILTRE', 'FILTER')} ${Math.round(pr.filter / m.filterMax * 100)} %`);
+      if (m.spec.env.flooded && (pr.breath ?? R.water.breathSeconds) < R.water.breathSeconds) lines.push(`${pick('SOUFFLE', 'AIR')} ${Math.ceil(pr.breath)} s`);
       if (m.spec.env.cold) lines.push(`${pick('FROID', 'COLD')} ${Math.round(pr.cold)} %`);
       if (this.annexLoaderV188()) lines.push(pick('CHARGEUR P-5000 · TIR OU MÊLÉE : FRAPPER', 'P-5000 LOADER · FIRE OR MELEE: STRIKE'));
       if (m.spec.env.persona) lines.push(say(m.spec.env.persona).toUpperCase());

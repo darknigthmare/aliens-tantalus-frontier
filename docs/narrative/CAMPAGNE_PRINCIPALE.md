@@ -3728,13 +3728,13 @@ Pour chaque élément à créer, un **lot de génération** type est indiqué :
 | Vue plan au sol 2.5D (§40) | [À CRÉER] |
 | Voyage galactique avec temps et carburant | Carte présente ; temps et coût [À CRÉER] |
 | Archives MIRE en sauvegarde isolée, protocoles | Base [CODE] (Mire Archive 001) ; généralisation [À CRÉER] |
-| Gravité faible, apesanteur | [À CRÉER] |
+| Gravité faible, apesanteur | [PARTIEL] V188 : gravité faible dans 11 missions, jusqu'au saut flottant ; pas d'apesanteur totale |
 | Accès aux systèmes avec indice de confiance | [À CRÉER] |
 | Contamination, traitement, transformation d'un Marine | [À CRÉER] |
-| Test biologique avec incertitude | [À CRÉER] |
+| Test biologique avec incertitude | [PARTIEL] V188 : file de tri de `site-pallas` et de *Fièvre noire* |
 | Capture d'organisme vivant | [À CRÉER] |
 | Commande d'arrêt synthétique | [À CRÉER] |
-| Oxygène limité en plongée | [À CRÉER] |
+| Oxygène limité en plongée | [PARTIEL] V188 (spec 021) : souffle de 26 s et nage dans `mire-fidele-auriga-3` seulement ; pas de nage libre |
 | Faux signaux du détecteur de mouvement | [À CRÉER] (détecteur [CODE]) |
 | Manifeste fret / passagers, largage de remorque | [À CRÉER] |
 | Face-à-face sans tir, audience à choix de pièces | [À CRÉER] |

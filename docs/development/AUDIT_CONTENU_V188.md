@@ -66,7 +66,7 @@ Les statuts « À faire » du §53 (tir, tension, caste, accessibilité, répliq
 | Acte I QZ-17 (`special-narrative-qz17`) | Fait | Chapitre et retour avec Inez (`cin-qz17-retour`) ; ascenseur de service « B » à placer (Q34) |
 | Acte II QZ-18 (`special-archive-relay`) | Fait | Enquête et verdict |
 | Acte III M577 → C-12 et manifeste | Fait | `special-apc-convoy`, `special-c12-horde`, `M577_MANIFEST_V188`, CIN-31 |
-| Missions ajoutées §5.10 (`story-quai-nord`, `story-route-depot`, `story-moyeu`, `story-recuperation`) | Manquant | Aucun identifiant dans `src/` |
+| Missions ajoutées §5.10 (`story-quai-nord`, `story-route-depot`, `story-moyeu`, `story-recuperation`) | Fait | *Mise à jour du 2026-12-22 : jouables, `src/added-missions-v188.js`.* |
 | Interlude « Quarantaine » | Partiel | Crise du pont 2, Jun Park, choix détruire/capturer ; scènes de BISHOP-9 complètes à écrire (§5.4) |
 | Acte IV Cocon noir | Partiel | `special-black-cocoon`, CIN-51 ; **art** du cocon en dette |
 | Dossier QZ17 (7 pièces) | Partiel | 5 pièces lisibles ; CASSIUS (S2) et Wren (`colony-a-quai`) affichées « pas encore jouables ». *Lot colonie et équipage : les 7 pièces sont jouables ; reste Partiel tant que les pièces 1-5 n'ont pas leur art.* |
@@ -148,13 +148,13 @@ Les 206 paires `pair-NNN-mire` sont des reconstitutions génériques, pas les ar
 | Capture d'organisme vivant | Partiel | Objectif générique `capture a live organism` et choix de l'Interlude ; pas de mécanique dédiée |
 | Commande d'arrêt synthétique, accès avec indice de confiance | Partiel | Chapitres Jeri, A.T.A.X.-Q (`hive-control-v131.js`) ; aucun système commun |
 | Largage de remorque, manifeste fret / passagers | Partiel | Manifeste du M577 (Acte III) ; largage absent (Q17). *2026-11-21 : largage jouable dans la course de l'Acte V (`act5-convoy-race-v188.js`), contenu des remorques lu dans le manifeste, conséquences additives `act5.convoyV188` ; voir « Course du convoi de l'Acte V ».* |
-| Apesanteur, gravité faible | Manquant | — |
-| Contamination et traitement, transformation d'un Marine | Manquant | Q57 : avec *Fièvre noire* |
-| Test biologique avec incertitude | Manquant | — |
-| Oxygène limité en plongée | Manquant | — |
+| Apesanteur, gravité faible | Partiel | *2026-12-22 : gravité faible (`env.gravity`) dans les annexes et archives ; pas d'apesanteur totale* |
+| Contamination et traitement, transformation d'un Marine | Partiel | *2026-12-22 : jauge, filtre, décontamination et traitement jouables (`stepAnnexExposureV188`) ; la transformation d'un Marine n'est pas jouée* |
+| Test biologique avec incertitude | Fait | *2026-12-22 : file de tri à résultats sûrs, incertains ou faux (`annexTriageQueueV188`)* |
+| Oxygène limité en plongée | Partiel (spec 021) | *2026-12-22 : souffle de 26 s sous l'eau, repris au-dessus, dans `mire-fidele-auriga-3` seulement ; pas de nage libre* |
 | Face-à-face sans tir, audience à choix de pièces | Partiel | Q17 : première mécanique à créer. *2026-11-22 (spec 010) : système d'audience réutilisable piloté par des données (`confrontation-v188.js`), raccordé au quai de l'Acte V avec Halloran (issue → `act5.standoff`) ; entrée CASSIUS S2 prête, non raccordée ; portraits en substituts Canvas.* |
-| Retrait d'embryon | Manquant | — |
-| Blocage de murs mobiles | Manquant | — |
+| Retrait d'embryon | Partiel (spec 021) | *2026-12-22 : scène du caisson médical dans `mire-fidele-lv223-3` ; pas de chirurgie dans la campagne 5* |
+| Blocage de murs mobiles | Partiel | *2026-12-22 : gestes de blocage dans la campagne 5, arc MIRE-9 (`annex-bench-v188.js`) ; les murs eux-mêmes ne bougent pas* |
 | Choix CASSIUS, isolement des synthétiques du bord | Manquant | Voir §4 |
 | Vue plan au sol `ground-plane` V2/V3 (§40.4) | Manquant | Salles hybrides 2D / 2,5D faites (§56.12) ; plan au sol V3 reporté (Q83) |
 

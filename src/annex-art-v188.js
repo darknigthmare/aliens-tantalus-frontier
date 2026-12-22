@@ -4,6 +4,7 @@
 // Fidelity (no « 1:1 »): ribbed walls, urns, reclining giant pilot and pale builder in a ribbed suit are project
 // adaptations of looks documented in Alien (1979), Prometheus (2012) and Alien: Covenant (2017); hypersleep pods,
 // stencilled company panels and caged industry adapt Alien (1979) and Aliens (1986). The rest is original.
+import { annexWaterV188 } from './annex-missions-v188.js';
 import { drawColonyCivilianV188, drawWeldSparksV188 } from './colony-level-art-v188.js';
 
 const TAU = Math.PI * 2;
@@ -281,13 +282,15 @@ function herdAnimal(c, x, y, row, facing, stride) {
 }
 
 /** Everything the mission puts in the world, behind the actors. */
-/** Spec 021: a room under water, from its floor to its ceiling: tint, moving light, bubbles. */
-function flood(ctx, x0, x1, groundAt, time) {
-  const ground = groundAt((x0 + x1) / 2), top = ground - 214;
-  ctx.fillStyle = grad(ctx, 0, top, 0, ground, 'rgba(58,142,150,.34)', 'rgba(12,52,66,.56)'); ctx.fillRect(x0, top, x1 - x0, ground - top);
+/** Spec 021: water from its surface down to the floor it follows: tint, moving light, bubbles. */
+function flood(ctx, x0, x1, top, groundAt, time) {
+  const deep = Math.max(groundAt(x0), groundAt((x0 + x1) / 2), groundAt(x1));
+  ctx.fillStyle = grad(ctx, 0, top, 0, deep, 'rgba(58,142,150,.34)', 'rgba(12,52,66,.56)'); ctx.beginPath(); ctx.moveTo(x0, top); ctx.lineTo(x1, top);
+  for (let x = x1; x > x0; x -= 40) ctx.lineTo(x, groundAt(x)); ctx.lineTo(x0, groundAt(x0)); ctx.closePath(); ctx.fill();
   ctx.strokeStyle = 'rgba(176,232,226,.2)'; ctx.lineWidth = 2;
-  for (let row = 0; row < 3; row++) { ctx.beginPath(); for (let x = x0; x <= x1; x += 24) { const y = top + 10 + row * 30 + Math.sin(x * .02 + time * (1.1 + row * .3) + row) * 7; if (x === x0) ctx.moveTo(x, y); else ctx.lineTo(x, y); } ctx.stroke(); }
-  for (let i = 0, count = Math.floor((x1 - x0) / 46); i < count; i++) { const y = ground - (i * 71 + time * (24 + i % 5 * 9)) % 206, r = 1.5 + i % 4; ctx.strokeStyle = 'rgba(206,242,238,.4)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x0 + 20 + i * 46 + Math.sin(time * 2 + i) * 5, y, r, 0, Math.PI * 2); ctx.stroke(); }
+  for (let row = 0; row < 3; row++) { ctx.beginPath(); for (let x = x0; x <= x1; x += 24) { const y = top + 6 + row * 30 + Math.sin(x * .02 + time * (1.1 + row * .3) + row) * 5; if (x === x0) ctx.moveTo(x, y); else ctx.lineTo(x, y); } ctx.stroke(); }
+  ctx.strokeStyle = 'rgba(206,242,238,.4)'; ctx.lineWidth = 1;
+  for (let i = Math.ceil(x0 / 46); i * 46 < x1; i++) { const x = i * 46, ground = groundAt(x), y = ground - (i * 71 + time * (24 + i % 5 * 9)) % (ground - top - 8); ctx.beginPath(); ctx.arc(x + Math.sin(time * 2 + i) * 5, y, 1.5 + i % 4, 0, Math.PI * 2); ctx.stroke(); }
 }
 export function drawAnnexWorldV188(ctx, { mission: m, phase, open, time, camera, rules, english, drawStatue, drawHunter }) {
   const p = m.places, pr = m.progress, env = m.spec.env, left = (camera?.x ?? 0) - 260, right = left + 1800, seen = (x, pad = 0) => x > left - pad && x < right + pad;
@@ -295,7 +298,9 @@ export function drawAnnexWorldV188(ctx, { mission: m, phase, open, time, camera,
   try {
     for (const [piece, at, scale] of ANNEX_SETS_V188[m.spec.art] || []) { const x = p.x0 + (p.x1 - p.x0) * at; if (seen(x, 260)) drawAnnexPieceV188(ctx, piece, x, p.groundAt(x), scale, { tone: .44 }); }
     for (const [a, b] of env.model || []) modelGap(ctx, Math.max(left, p.at(a)), Math.min(right, p.at(b)), p.groundAt, time);
-    for (const [a, b] of env.flooded || []) { const x0 = Math.max(left, p.at(a)), x1 = Math.min(right, p.at(b)); if (x1 > x0) flood(ctx, x0, x1, p.groundAt, time); }
+    for (const water of annexWaterV188(m)) { const x0 = Math.max(left, water.x0), x1 = Math.min(right, water.x1); if (x1 > x0) flood(ctx, x0, x1, water.top, p.groundAt, time);
+      // The water stops at a lock, not in mid-air.
+      for (const x of [water.x0, water.x1]) if (seen(x)) { const y = p.groundAt(x), top = water.top - 26; plate(ctx, x - 23, top, 46, y - top); plate(ctx, x - 30, top - 8, 60, 14); plate(ctx, x - 30, y - 12, 60, 12); box(ctx, '#0a100f', x - 13, y - 132, 26, 34); box(ctx, 'rgba(120,200,205,.45)', x - 10, y - 129, 20, 28); box(ctx, '#d8a53a', x - 17, y - 76, 34, 5); box(ctx, '#7fd6e8', x - 8, top + 12, 16, 4); } }
     for (const at of env.decon || []) { const x = p.at(at); if (!seen(x)) continue; const y = p.groundAt(x);
       if (env.cold) { drawAnnexPieceV188(ctx, 'heater', x, y, 1); continue; }
       plate(ctx, x - 34, y - 126, 10, 126); plate(ctx, x + 24, y - 126, 10, 126); plate(ctx, x - 34, y - 136, 68, 12); box(ctx, 'rgba(130,214,232,.14)', x - 24, y - 124, 48, 124); box(ctx, '#7fd6e8', x - 8, y - 132, 16, 4); glow(ctx, 'rgba(110,210,235,.3)', x, y - 120, 50); }

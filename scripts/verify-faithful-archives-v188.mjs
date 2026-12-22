@@ -134,3 +134,16 @@ test('the creature of Sevastopol is not killed: fire makes it give ground, then 
   for (let i = 0; i < 240; i++) engine.update(1 / 60);
   assert.ok(hunter.x < at + 200, 'it comes back');
 });
+
+test('the flooded galley: the body floats, the air runs out, the surface gives it back', async () => {
+  const { engine } = await annexRun('mire-fidele-auriga-3'), p = engine.player, m = engine.annexMissionV188, step = seconds => { for (let i = 0; i < seconds * 30; i++) engine.updateAnnexBreathV188(1 / 30); };
+  assert.equal(engine.annexUnderwaterV188(), false, 'dry at the start');
+  p.x = m.places.at(.3); p.y = m.places.groundAt(p.x) - p.h;
+  assert.equal(engine.annexUnderwaterV188(), true);
+  step(20); assert.ok(m.progress.breath > 5 && m.progress.breath < 7);
+  assert.ok(engine.annexHudLinesV188().some(line => /^(SOUFFLE|AIR) 6 s$/.test(line)));
+  const hurt = []; engine.damagePlayer = (_, amount, info) => hurt.push([amount, info.source]);
+  step(8.2); assert.deepEqual(hurt, [[14, 'breath-v188'], [14, 'breath-v188']]);
+  p.y -= 260; assert.equal(engine.annexUnderwaterV188(), false, 'head above the surface');
+  step(3); assert.equal(m.progress.breath, 26);
+});
