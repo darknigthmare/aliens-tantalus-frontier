@@ -682,7 +682,7 @@ export function withAddedMissionsV188(Base) {
     }
     drawBackdrop(ctx) {
       if (!this.routeDepotExteriorV188()) return super.drawBackdrop(ctx);
-      drawRouteDepotBackdropV188(ctx, this.routeDepotDrawOptionsV188());
+      drawRouteDepotBackdropV188(ctx, { ...this.routeDepotDrawOptionsV188(), openSky: context => this.drawOpenSkyV188?.(context) });
     }
     drawFloors(ctx) {
       if (!this.routeDepotExteriorV188()) return super.drawFloors(ctx);
@@ -759,7 +759,7 @@ export function withAddedMissionsV188(Base) {
     drawForeground(ctx) {
       if (!this.routeDepotExteriorV188()) return super.drawForeground(ctx);
       this.drawHazardForegroundOverlays?.(ctx);
-      drawRouteDepotRainV188(ctx, this.routeDepotDrawOptionsV188());
+      if (!this.weatherOwnsStormV188?.()) drawRouteDepotRainV188(ctx, this.routeDepotDrawOptionsV188());
     }
     drawHud(ctx) {
       super.drawHud(ctx);

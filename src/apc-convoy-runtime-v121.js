@@ -410,7 +410,7 @@ export function withApcConvoyRuntimeV121(BaseEngine) {
     getGameplayReport() { return { ...super.getGameplayReport(), ...(this.isApcConvoyV121() ? { apcConvoyV121: this.getSnapshot().apcConvoyV121 } : {}) }; }
     drawBackdrop(ctx) {
       if (!this.isApcConvoyV121()) return super.drawBackdrop(ctx);
-      ctx.fillStyle = '#0b1418'; ctx.fillRect(0, 0, 1280, 720);
+      ctx.fillStyle = '#0b1418'; ctx.fillRect(0, 0, 1280, 720); this.drawOpenSkyV188?.(ctx);
       const offset = this.apcConvoyV121.roadOffset;
       for (let index = -1; index < 10; index += 1) {
         const x = index * 190 + offset * 0.12 % 190;

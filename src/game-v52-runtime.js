@@ -1,3 +1,4 @@
+import { loadsOnDemandV188 } from './mission-image-store-v188.js';
 import { resolveSpriteDrawableV134 } from './sprite-alpha-policy-v134.js';
 import { squadActionLabelV188 } from './mission-log-labels-v188.js';
 import { resolveCombatMuzzleV83, buildCombatShotVectorsV83 } from './combat-aim-v83.js';
@@ -448,6 +449,8 @@ export function withV52MissionRuntime(BaseEngine) {
       for (const entry of Object.values(SPRITE_SHEETS)) {
         if (entry.family === 'enemy' || entry.family === 'weapon') continue;
         if (this.images.has(entry.imageKey)) continue;
+        // V188: vehicle and tool sheets wait until a mission draws them.
+        if (this.images.defer && loadsOnDemandV188(entry.path)) { this.images.defer(entry.imageKey, entry.path); continue; }
         const image = new globalThis.Image();
         image.decoding = 'async';
         image.src = entry.path;

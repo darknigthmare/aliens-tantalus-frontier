@@ -404,7 +404,7 @@ export function withAct5ConvoyRaceV188(BaseEngine) {
       const state = this.act5RaceV188, ppm = ACT5_RACE_V188.pixelsPerMetre, offset = state.apc.s * ppm;
       const sky = ctx.createLinearGradient?.(0, 0, 0, 720);
       if (sky) { sky.addColorStop(0, '#05080b'); sky.addColorStop(.6, '#0c1418'); sky.addColorStop(1, '#141a18'); ctx.fillStyle = sky; } else ctx.fillStyle = '#0b1418';
-      ctx.fillRect(0, 0, 1280, 720);
+      ctx.fillRect(0, 0, 1280, 720); this.drawOpenSkyV188?.(ctx);
       // Far ridges and the atmosphere processor glow (parallax).
       ctx.fillStyle = '#10191c';
       for (let i = -1; i < 9; i++) { const x = i * 220 - (offset * .05) % 220; ctx.beginPath(); ctx.moveTo(x, 420); ctx.lineTo(x + 110, 330 - (i % 3) * 22); ctx.lineTo(x + 220, 420); ctx.fill(); }
@@ -422,7 +422,8 @@ export function withAct5ConvoyRaceV188(BaseEngine) {
       for (let x = L - ((offset + L) % 150 + 150) % 150; x < R + 70; x += 150) if (x + 74 < bx0 || x > bx1) ctx.fillRect(x, GROUND + 19, 74, 4);
       if (state.mode === 'chase' || state.mode === 'race') this.drawAct5PortGateV188(ctx);
       ctx.restore();
-      // Rain (reduced motion: still drops).
+      // Rain (reduced motion: still drops); the weather layer brings its own.
+      if (this.weatherOwnsStormV188?.()) return;
       const still = Boolean(this.accessibilityRuntime?.reducedMotion), time = still ? 0 : this.animationTime || 0;
       ctx.strokeStyle = 'rgba(170,200,210,.22)'; ctx.lineWidth = 1; ctx.beginPath();
       for (let i = 0; i < 90; i++) { const x = (i * 137 + time * 380 * (1 + i % 3 * .2)) % 1300 - 10, y = (i * 71 + time * 900) % 720; ctx.moveTo(x, y); ctx.lineTo(x - 6, y + 16); }

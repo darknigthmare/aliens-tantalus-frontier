@@ -301,7 +301,7 @@ export function withVfxV188(Base) {
       this.vfxFootstepsV188();
       const clock = this.vfxClockV188; clock.ambient -= dt;
       if (clock.ambient <= 0) { clock.ambient = reduced ? .7 : .35; this.vfxAmbientV188(); }
-      if (this.missionLevelVisualState?.storm && !reduced && (clock.storm -= dt) <= 0) {
+      if (this.missionLevelVisualState?.storm && !reduced && !this.weatherOwnsStormV188?.() && (clock.storm -= dt) <= 0) {
         clock.storm = .12; const cam = this.camera || { x: 0, y: 0 };
         this.vfxEmitV188('dust', cam.x + VFX_V188.logicalWidth + 20, cam.y + 120 + this.vfxRandomV188() * 520, { angle: Math.PI + .1, spread: .3, speed: 380, life: 3.6, size: 6 });
       }

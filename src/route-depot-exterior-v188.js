@@ -18,7 +18,7 @@ export const isRouteDepotExteriorV188 = campaignId => campaignId === ROUTE_DEPOT
 const wrap = (value, span) => ((value % span) + span) % span;
 
 /** Screen-space backdrop: sky, cloud, the depot on the horizon, the perimeter fence, the far rain. */
-export function drawRouteDepotBackdropV188(ctx, { cameraX = 0, cameraY = 0, time = 0, reducedMotion = false, W = 1280, H = 720 } = {}) {
+export function drawRouteDepotBackdropV188(ctx, { cameraX = 0, cameraY = 0, time = 0, reducedMotion = false, W = 1280, H = 720, openSky = null } = {}) {
   if (!ctx?.save) return false;
   ctx.save();
   try {
@@ -26,8 +26,10 @@ export function drawRouteDepotBackdropV188(ctx, { cameraX = 0, cameraY = 0, time
     sky.addColorStop(0, '#04070a'); sky.addColorStop(.55, '#0c1418'); sky.addColorStop(1, '#141c1c');
     ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
     const lift = -cameraY * .05;
+    // V188 next-gen render: the ray-marched sky takes the place of the drawn cloud (and its rain, below).
+    const weather = Boolean(openSky?.(ctx));
     // Low cloud lit from below by the depot.
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 6 && !weather; i++) {
       const x = wrap(i * 260 - cameraX * .04 + (reducedMotion ? 0 : time * 4), W + 400) - 200;
       ctx.fillStyle = `rgba(70,80,78,${.12 + (i % 3) * .04})`; ctx.beginPath(); ctx.ellipse(x, 90 + (i % 2) * 40 + lift, 260, 40, 0, 0, Math.PI * 2); ctx.fill();
     }
@@ -55,6 +57,7 @@ export function drawRouteDepotBackdropV188(ctx, { cameraX = 0, cameraY = 0, time
     ctx.fillStyle = '#1b2223'; for (let x = wrap(f, 90) - 90; x < W + 90; x += 90) ctx.fillRect(x, fenceY - 10, 5, 58);
     ctx.fillStyle = 'rgba(208,166,63,.5)'; for (let x = wrap(f, 630) - 630; x < W + 630; x += 630) ctx.fillRect(x + 30, fenceY + 6, 34, 18);
     // Far rain.
+    if (weather) return true;
     ctx.strokeStyle = 'rgba(150,175,185,.16)'; ctx.lineWidth = 1;
     const fall = reducedMotion ? 0 : time * 520;
     ctx.beginPath();

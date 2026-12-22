@@ -1,3 +1,4 @@
+import { createMissionImageStoreV188 } from './mission-image-store-v188.js';
 import { paidRewardsLineV188 } from './mission-debrief-v188.js';
 import { checkpointLabelV188 } from './mission-log-labels-v188.js';
 import { resolveSpriteDrawableV134 } from './sprite-alpha-policy-v134.js';
@@ -329,7 +330,7 @@ export class GameEngine {
     this.room = 0;
     this.trackerPulse = 0;
     this.coopEnabled = false;
-    this.images = new Map(Object.entries(EAGER_ASSETS).map(([name, source]) => [name, createImage(source)]));
+    this.images = createMissionImageStoreV188(EAGER_ASSETS, createImage); // V188: large sheets load on demand
     this.weaponImageCacheV125 = new WeaponImageCacheV125({ imageStore: this.images });
     this.enemyAtlasLRUV65 = new EnemyAtlasLRUV65({ imageStore: this.images });
     this.fallbackBackground = createImage('/assets/openai/tantalus-base-environment.png');

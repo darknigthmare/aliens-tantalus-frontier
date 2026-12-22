@@ -446,7 +446,7 @@ export function createDefaultSave(profile = 1) {
 export const SETTINGS_CHOICES_V188 = Object.freeze({
   language: Object.freeze(['fr', 'en']),
   difficulty: Object.freeze(['story', 'standard', 'nightmare', 'custom']),
-  quality: Object.freeze(['low', 'high']),
+  quality: Object.freeze(['low', 'high', 'ultra']),
   contrast: Object.freeze(['standard', 'high'])
 });
 const isRecord = (value) => Boolean(value) && typeof value === 'object' && !Array.isArray(value);

@@ -461,6 +461,7 @@ export function withV52LevelRuntime(BaseEngine) {
           if (existing && contract) existing.missionCoverContractV62 = contract;
           continue;
         }
+        if (this.images.defer) { this.images.defer(key, path, contract ? { decorate: (entry) => { entry.missionCoverContractV62 = contract; } } : {}); continue; }
         const image = new globalThis.Image();
         image.decoding = 'async';
         if (contract) image.missionCoverContractV62 = contract;
@@ -474,6 +475,8 @@ export function withV52LevelRuntime(BaseEngine) {
         for (const [kind, path] of Object.entries(layers)) {
           const key = zoneLayerKey(templateId, zoneId, kind);
           if (this.images.has(key)) continue;
+          // V188: a zone's pictures load when it is near (next-gen-render-v188.js) or drawn.
+          if (this.images.defer) { this.images.defer(key, path); continue; }
           const image = new globalThis.Image();
           image.decoding = 'async';
           image.src = path;
@@ -1927,7 +1930,8 @@ export function withV52LevelRuntime(BaseEngine) {
       const plan = this.missionLevelRuntime;
       if (plan) {
         ctx.save();
-        for (const zone of asList(plan.biomeZones)) {
+        // V188: under an open sky the air already carries the colour of the place; flat zone tints would show as bands.
+        for (const zone of this.weatherOwnsStormV188?.() ? [] : asList(plan.biomeZones)) {
           ctx.globalAlpha = zone.id === this.missionLevelVisualState.activeZoneId ? 0.12 : 0.045;
           ctx.fillStyle = zone.visual?.tint || plan.palette?.haze || '#243b36';
           ctx.fillRect(zone.x, 110, zone.w, 820);
