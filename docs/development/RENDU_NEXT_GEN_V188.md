@@ -88,3 +88,9 @@ Chromium sans carte graphique (rendu logiciel, conteneur) ; ce ne sont pas des c
 Le nouveau rendu **coûte** donc du temps d'image ; aucun gain de fluidité n'est annoncé. Mémoire des images décodées en début de mission : 643 → 382 Mo (`campaign-pair-001-frontier`), 619 → 375 Mo (`030`), 627 → 366 Mo (`001-mire`). Traversée entière de `001-frontier` à 360 px/s : au plus 432 Mo, aucune image de zone manquante aux instants relevés (serveur local).
 
 À vérifier sur une vraie machine avec carte graphique, un téléphone et un réseau lent.
+
+### Sauria et téléphone en paysage (retour du propriétaire, 2026-12-22)
+
+**Sauria** — `src/sauria-paint-v188.js`. Demande : « plus de la fusion de dino et de xénomorphe ». Chaque caste a le corps de son hôte, l'organisme par-dessus (dôme sans yeux, dents d'argent, mâchoire interne à l'attaque, côtes, tubes dorsaux, queue à lame) ; l'hôte sain est le même animal, vivant. Espèces [PROPOSÉ] : Traqueur = droméosaure, Bélier = tricératops, Cracheur = spinosaure (glandes d'acide), Bondisseur = ptérosaure, Fouisseur = ankylosaure, Nageur = mosasaure, Sentinelle = stégosaure, Porte-Ruche Colosse = tyrannosaure à crête royale portant sa ruche. Dans TR-0, le Noyau planétaire est un organe et les gardes sont des xénomorphes simples : ils étaient dessinés en dinosaures. Boîtes, vitesses, dégâts et avertissements d'attaque inchangés. Coût par créature (rendu processeur, médiane, avant → après) : 0,78–1,09 → 0,86–1,12 ms ; colosse 1,38 → 2,29 ms.
+
+**Téléphone en paysage** — fin de `styles-v50.css` (hauteur ≤ 520 px). L'image occupe le centre, les commandes une colonne sous chaque pouce, l'aide clavier est masquée. Image mesurée à 844 × 390 (Pangaea) : 133 × 75 → 615 × 346 px ; contrôlé aussi à 667 × 375, 568 × 320 (bouton photo masqué) et 932 × 430 : aucune commande sur l'image, cibles d'au moins 44 px. Émulation Chromium seulement, pas de vrai téléphone.

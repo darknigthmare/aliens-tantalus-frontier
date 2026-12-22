@@ -1729,4 +1729,5 @@ Réponses du propriétaire (2026-12-22) :
 **Questions ouvertes**
 - **RN-4 [RENDU].** Le mode WebGL est-il fluide sur ta machine (Réglages, RENDU DU CIEL) ? La réponse décide s'il faut lui confier aussi la lumière.
 - **RN-5 [JEU].** Les pourcentages de la météo conviennent-ils (orage : bruit −40 %, brume : vue −40 %) ?
-- **RN-6 [ART].** Les silhouettes dessinées par le code (robots, boss de siège, Sauria, cloche) conviennent-elles, ou faut-il les rapprocher d'une référence précise ? Elles sont [PROPOSÉ].
+- **RN-6 [ART].** Les silhouettes dessinées par le code (robots, boss de siège, Sauria, cloche) conviennent-elles, ou faut-il les rapprocher d'une référence précise ? Elles sont [PROPOSÉ]. **Réponse (2026-12-22) :** trop générique, aller vers la fusion dinosaure et xénomorphe ; fait dans `src/sauria-paint-v188.js`.
+- **RN-7 [UI].** Pangaea et TR-0 affichent encore « personnages vectoriels provisoires · planches dédiées à produire » en mission. Un test approuvé exige cette ligne : peut-on la retirer et adapter ce test ?

@@ -48,12 +48,17 @@ export function drawMechaV188(ctx, vehicle, state, profile, time = 0) {
 function toneArray(color, k) { const n = Array.isArray(color) ? color : [1, 3, 5].map(i => parseInt(color.slice(i, i + 2), 16)); return n.map(v => Math.min(255, v * k)); }
 
 /** A muscle, a tail or a neck: a smooth tube through [x, y, radius] points, shaded in four layers. Pixels, y down. */
-export function fleshV188(ctx, points, color, { rim = .5, end = true } = {}) {
+export const fleshV188 = (ctx, points, color, { rim = .5, end = true } = {}) => fleshGroupV188(ctx, [points], color, { end, layers: [[1.06, 0, .16, 1], [.95, .04, .5, 1], [.74, .16, .78, .85], [.5, .3, 1.08, .7], [.17, .56, 1.9, rim]] });
+/** Several tubes shaded as one body: each layer is laid over all of them, so the joints melt together. */
+export function fleshGroupV188(ctx, tubes, color, { layers, end = true } = {}) {
+  const rings = tubes.map(points => fleshRing(ctx, points, end));
+  for (const [k, shift, tone, alpha, own = color] of layers) for (const ring of rings) { ring(k, shift); ctx.fillStyle = toneV188(own, tone, alpha); ctx.fill(); }
+}
+function fleshRing(ctx, points, end) {
   const line = [], last = points.length - 1, at = i => points[clamp(i, 0, last)];
   for (let i = 0; i < last; i++) { const a = at(i - 1), b = at(i), c = at(i + 1), d = at(i + 2), n = 7; for (let k = 0; k < n + (i === last - 1 ? 1 : 0); k++) { const t = k / n, f = j => .5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t * t * t); line.push([f(0), f(1), Math.max(.5, f(2))]); } }
-  const ring = (k, shift) => { const left = [], right = []; line.forEach((q, i) => { const u = line[Math.max(0, i - 1)], v = line[Math.min(line.length - 1, i + 1)], d = Math.hypot(v[0] - u[0], v[1] - u[1]) || 1, nx = -(v[1] - u[1]) / d, ny = (v[0] - u[0]) / d, r = q[2] * k, cx = q[0] - q[2] * shift * .35, cy = q[1] - q[2] * shift; left.push([cx + nx * r, cy + ny * r]); right.push([cx - nx * r, cy - ny * r]); });
+  return (k, shift) => { const left = [], right = []; line.forEach((q, i) => { const u = line[Math.max(0, i - 1)], v = line[Math.min(line.length - 1, i + 1)], d = Math.hypot(v[0] - u[0], v[1] - u[1]) || 1, nx = -(v[1] - u[1]) / d, ny = (v[0] - u[0]) / d, r = q[2] * k, cx = q[0] - q[2] * shift * .35, cy = q[1] - q[2] * shift; left.push([cx + nx * r, cy + ny * r]); right.push([cx - nx * r, cy - ny * r]); });
     ctx.beginPath(); left.forEach((q, i) => i ? ctx.lineTo(...q) : ctx.moveTo(...q)); const z = line.at(-1), y = line[0]; if (end) { const a = Math.atan2(left.at(-1)[1] - right.at(-1)[1], left.at(-1)[0] - right.at(-1)[0]); ctx.arc(z[0] - z[2] * shift * .35, z[1] - z[2] * shift, z[2] * k, a, a - Math.PI, true); } right.reverse().forEach(q => ctx.lineTo(...q)); const b = Math.atan2(right.at(-1)[1] - left[0][1], right.at(-1)[0] - left[0][0]); ctx.arc(y[0] - y[2] * shift * .35, y[1] - y[2] * shift, y[2] * k, b, b - Math.PI, true); ctx.closePath(); };
-  for (const [k, shift, tone, alpha] of [[1.06, 0, .16, 1], [.95, .04, .5, 1], [.74, .16, .78, .85], [.5, .3, 1.08, .7], [.17, .56, 1.9, rim]]) { ring(k, shift); ctx.fillStyle = toneV188(color, tone, alpha); ctx.fill(); }
 }
 /** Siege boss: a biomechanical queen under plate armour. The core and the wind-up keep their warning colours. */
 export function drawSiegeBossV188(ctx, enemy, { titan = false, finish = false, windup = false } = {}, time = 0) {
@@ -76,33 +81,6 @@ export function drawSiegeBossV188(ctx, enemy, { titan = false, finish = false, w
   fleshV188(ctx, [P(-.06, .8, .075), P(-.2, .815, .062), P(-.34, .785, .042), P(-.43, .755, .022)], skin, { rim: .9 }); const gape = windup ? .055 : .022; fleshV188(ctx, [P(-.12, .755, .035), P(-.26, .74 - gape * .5, .026), P(-.4, .735 - gape, .014)], toneArray(skin, .7));
   ctx.fillStyle = '#d9e2d4'; for (let i = 0; i < 8; i++) { const tx = -w * (.42 - i * .026); polygonV188(ctx, [[tx - w * .006, -h * .752], [tx, -h * .722], [tx + w * .007, -h * .752]]); ctx.fill(); }
   if (windup) glowV188(ctx, -w * .42, -h * .75, w * .3, '#eb935f', .8); ctx.restore();
-}
-
-const CASTE_COLORS = { raptor: '#48766b', horns: '#6b684f', sail: '#667642', wings: '#526682', spikes: '#7a6049', fin: '#427a8a', plates: '#66717c' };
-/** Sauria: a dinosaur host or its xenomorph brood, feet at the origin, looking right. The caste adds its organ. */
-export function drawSauriaV188(ctx, actor, { shape: kind = 'raptor', healthy = false, target = false, boss = false, windup = false } = {}, time = 0) {
-  const { w, h } = actor, base = healthy ? '#8f9a63' : target ? '#8d5068' : boss ? '#5f5a70' : CASTE_COLORS[kind] || '#48766b', big = boss ? 1.25 : kind === 'plates' || kind === 'horns' ? 1.2 : 1, run = Math.abs(actor.vx || 0) > 4, step = run ? time * (boss ? 4 : 9) : time * .8, sway = Math.sin(step) * (run ? 1 : .25);
-  if (target) { // a nest or an organ: a pulsing sac held by tendons
-    const k = 1 + Math.sin(time * 2.2) * .025; for (const s of [-1, -.55, .55, 1]) fleshV188(ctx, [[s * w * .2, -h * .42, w * .09], [s * w * .42, -h * .16, w * .05], [s * w * .66, -2, w * .025]], '#6b4350');
-ctx.save(); ctx.scale(k, k); fleshV188(ctx, [[0, -h * .24, w * .3], [0, -h * .44, w * .5], [0, -h * .68, w * .4], [0, -h * .86, w * .16]], base, { rim: .35 });
-    ctx.strokeStyle = 'rgba(80,20,34,.55)'; for (let i = 0; i < 7; i++) { const a = (i - 3) * .1; ctx.lineWidth = 2.4 - Math.abs(i - 3) * .4; ctx.beginPath(); ctx.moveTo(a * w * .4, -h * .92); ctx.bezierCurveTo(a * w * 1.8, -h * (.7 + (i % 2) * .06), a * w * 1.1, -h * .45, a * w * 1.5, -h * .1); ctx.stroke(); } ctx.restore(); return;
-  }
-  ctx.fillStyle = 'rgba(0,0,0,.42)'; ctx.beginPath(); ctx.ellipse(0, 0, w * .6, h * .035, 0, 0, TAU); ctx.fill();
-  const P = (px, py, r = .05) => [px * w, -py * h, r * w], part = (points, k = 1, options) => fleshV188(ctx, points.map(q => P(...q)), toneArray(base, k), options);
-  const leg = (off, k) => { const s = Math.sin(step + off) * (run ? .17 : .015), up = run ? Math.max(0, Math.cos(step + off)) * .09 : 0, dx = off ? .07 : -.05; part([[dx - .08, .5, .15 * big], [dx + .02 + s * .3, .38, .125 * big], [dx + .1 + s * .6, .28 + up, .06 * big]], k); part([[dx + .1 + s * .6, .29 + up, .062 * big], [dx - .02 + s, .2 + up, .055 * big], [dx - .1 + s, .13 + up, .032 * big]], k); part([[dx - .1 + s, .135 + up, .034 * big], [dx - .05 + s, .06 + up, .028 * big], [dx + s, .03 + up, .03 * big]], k); for (const f of [.07, .13, .18]) part([[dx + s, .025 + up, .022 * big], [dx + s + f, .01 + up, .009]], k * .8); };
-  leg(Math.PI, .5); part([[-.12, .55, .16 * big], [-.36, .54, .1 * big], [-.62, .48 + sway * .02, .06 * big], [-.86, .46 + sway * .05, .034], [-1.08, .54 + sway * .09, .012]]);
-  if (kind === 'wings') for (const k of [.55, 1]) { const flap = Math.sin(time * (run ? 11 : 2)) * .07 + (k < 1 ? .05 : 0), root = [.06, .64], elbow = [-.12, .9 + flap], tips = [[-.02, 1.16 + flap], [-.4, 1.06 + flap], [-.66, .86 + flap], [-.62, .66 + flap * .4]]; ctx.fillStyle = toneV188(base, k * 1.05, .72); ctx.beginPath(); ctx.moveTo(root[0] * w, -root[1] * h); ctx.lineTo(tips[0][0] * w, -tips[0][1] * h); for (let i = 1; i < 4; i++) ctx.quadraticCurveTo((tips[i - 1][0] + tips[i][0]) / 2 * w + w * .06, -((tips[i - 1][1] + tips[i][1]) / 2 - .05) * h, tips[i][0] * w, -tips[i][1] * h); ctx.quadraticCurveTo(-w * .3, -h * .56, -w * .16, -h * .56); ctx.fill(); part([[...root, .035], [...elbow, .026], [...tips[0], .008]], k); for (const t of tips.slice(1)) part([[...elbow, .014], [...t, .004]], k); }
-  if (kind === 'sail' || kind === 'fin') { const high = kind === 'sail' ? .46 : .3, fin = kind === 'sail' ? '#a8873c' : '#5fa3ae', edge = []; for (let i = 0; i <= 8; i++) { const t = i / 8; edge.push([(-.36 + t * .56) * w, -(.6 + t * .05 + Math.sin(t * Math.PI) ** .8 * high * (i % 2 ? .94 : 1)) * h]); } ctx.fillStyle = fin; polygonV188(ctx, [[-w * .38, -h * .54], ...edge, [w * .22, -h * .58]]); ctx.fill(); for (let i = 1; i < 8; i++) { ctx.strokeStyle = 'rgba(20,14,6,.42)'; ctx.lineWidth = Math.max(1, w * .014); ctx.beginPath(); ctx.moveTo(edge[i][0] * .8, -h * .56); ctx.quadraticCurveTo(edge[i][0] * .92, (edge[i][1] - h * .56) / 2, ...edge[i]); ctx.stroke(); } }
-  const plates = boss || kind === 'plates' || kind === 'spikes'; if (plates) { const n = boss ? 9 : 7; for (let i = 0; i < n; i++) { const k = i / (n - 1), px = -.46 + k * .72, py = .57 + Math.sin(k * 2.2) * .09, tall = (.1 + .15 * Math.sin(k * Math.PI)) * (kind === 'spikes' ? 1.15 : 1); blade(ctx, kind === 'spikes' ? [[w * (px - .03), -h * py], [w * (px - .08), -h * (py + tall)], [w * (px + .03), -h * py]] : [[w * (px - .045), -h * py], [w * (px - .06), -h * (py + tall * .6)], [w * (px - .01), -h * (py + tall)], [w * (px + .035), -h * (py + tall * .55)], [w * (px + .04), -h * py]], toneArray(base, 1.2), -h * (py + tall), -h * py); } }
-  part([[-.2, .54, .15 * big], [-.06, .55, .17 * big], [.1, .6, .15 * big], [.2, .68, .1 * big]]); part([[.12, .62, .12 * big], [.26, .74, .085 * big], [.33, .85, .07 * big]]); // trunk, neck
-  if (!healthy) for (let i = 0; i < 7; i++) { const rx = -.2 + i * .055; ctx.strokeStyle = toneV188(base, 1.75, .38); ctx.lineWidth = Math.max(1, w * .012); ctx.beginPath(); ctx.moveTo(rx * w, -h * (.62 + i * .012)); ctx.quadraticCurveTo((rx + .07) * w, -h * (.54 + i * .008), (rx + .015) * w, -h * (.46 + i * .012)); ctx.stroke(); }
-  else for (let i = 0; i < 9; i++) { ctx.fillStyle = 'rgba(58,66,32,.5)'; ctx.beginPath(); ctx.ellipse(w * (-.5 + i * .085), -h * (.585 + Math.max(0, i - 3) * .014), w * .018, h * .036, .35, 0, TAU); ctx.fill(); }
-  leg(0, 1); part([[.17, .6, .055 * big], [.27, .5, .036], [.38, .5, .024]], .85); for (const f of [-.035, 0, .035]) part([[.38, .5, .014], [.45, .47 + f, .004]], .7, { rim: .9 });
-  const gape = windup ? .075 : .018 + Math.max(0, Math.sin(time * 1.3)) * .012;
-  part([[.34, .8, .05], [.5, .785 - gape * .6, .034], [.66, .79 - gape, .014]], .6); ctx.fillStyle = '#e4e4cf'; for (let i = 0; i < 7; i++) { const tx = w * (.45 + i * .032); polygonV188(ctx, [[tx, -h * .805], [tx + w * .008, -h * (.772 - (i % 2) * .008)], [tx + w * .016, -h * .805]]); ctx.fill(); }
-  if (healthy) { part([[.3, .86, .075], [.42, .875, .076], [.56, .84, .05], [.7, .82, .026]]); ctx.fillStyle = '#e3b23c'; ctx.beginPath(); ctx.arc(w * .445, -h * .885, Math.max(1.5, w * .017), 0, TAU); ctx.fill(); ctx.fillStyle = '#15140c'; ctx.beginPath(); ctx.arc(w * .45, -h * .885, Math.max(.7, w * .008), 0, TAU); ctx.fill(); }
-  else part([[.02, .93, .04], [.18, .945, .075], [.38, .91, .085], [.56, .85, .058], [.71, .82, .026]], .85, { rim: .95 }); // smooth xenomorph dome
-  if (kind === 'horns') for (const [hx, k] of [[.36, .6], [.44, 1]]) fleshV188(ctx, [P(hx, .92, .032), P(hx + .13, .99, .022), P(hx + .24, 1.09, .004)], toneArray('#b9ae90', k));
 }
 
 /** Free-standing or wall console. `floor` is the deck under it: the base reaches it, nothing hangs in the air. */

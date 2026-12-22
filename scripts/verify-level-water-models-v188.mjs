@@ -1,10 +1,12 @@
 // V188 — levels that stand on something, water, and the models drawn by code (geometry and rules; pixels need a browser).
+import fs from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildMissionLevelV52 } from '../src/mission-levels-v52.js';
 import { CAMPAIGNS, LEVEL_SEEDS, WORLDS } from '../src/content.js';
 import { LEVEL_ARCHITECTURE_V188, LevelArchitectureV188, levelColumnsV188, levelShaftsV188, withLevelArchitectureV188 } from '../src/level-architecture-v188.js';
 import { WaterBodyV188, WaterFieldV188, waterSpecsV188, withWaterV188 } from '../src/water-v188.js';
+import { drawSauriaV188 } from '../src/sauria-paint-v188.js';
 import * as machines from '../src/machine-paint-v188.js';
 import * as models from '../src/model-paint-v188.js';
 import { MECHA_LOADOUTS_V131, createMechaSystemsV131, drawMechaPrototypeV131 } from '../src/mecha-systems-v131.js';
@@ -49,7 +51,7 @@ const strict = () => { // refuses any number that is not finite
 test('every model drawn by code paints finite shapes, in both directions and in each state', () => {
   const box = { x: 100, y: 200, w: 120, h: 140 };
   for (const id of Object.keys(MECHA_LOADOUTS_V131)) for (const broken of [false, true]) { const s = strict(), state = createMechaSystemsV131(id, false); if (broken) { for (const key of Object.keys(state.systems)) state.systems[key] = 0; state.overheated = true; state.secondaryClock = state.primaryClock = 1; } drawMechaPrototypeV131(s.ctx, { ...box, vx: broken ? 90 : 0, facing: broken ? -1 : 1 }, state, 1.3); assert.ok(s.paints > 60, id); }
-  for (const shape of [undefined, 'raptor', 'horns', 'sail', 'wings', 'spikes', 'fin', 'plates']) for (const flags of [{}, { healthy: true }, { boss: true, windup: true }, { target: true }]) { const s = strict(); machines.drawSauriaV188(s.ctx, { w: 58, h: 70, vx: flags.healthy ? 80 : 0 }, { shape, ...flags }, 2.1); assert.ok(s.paints > 10); }
+  for (const shape of [undefined, 'warrior', 'core', 'raptor', 'horns', 'sail', 'wings', 'spikes', 'fin', 'plates']) for (const flags of [{}, { healthy: true }, { boss: true, windup: true }, { target: true }]) { const s = strict(); drawSauriaV188(s.ctx, { w: 58, h: 70, vx: flags.healthy ? 80 : 0 }, { shape, ...flags }, 2.1); assert.ok(s.paints > 10); }
   for (const flags of [{}, { titan: true }, { finish: true, windup: true }]) { const s = strict(); machines.drawSiegeBossV188(s.ctx, { ...box, facing: flags.titan ? 1 : -1, vx: 30 }, flags, 3); assert.ok(s.paints > 80); }
   const s = strict(); machines.drawConsoleV188(s.ctx, 10, 20, 36, 48, { floor: 90 }); machines.drawConsoleV188(s.ctx, 10, 20, 36, 48, { floor: 900 }); machines.drawConsoleV188(s.ctx, 10, 20, 36, 48, { used: true }); machines.drawGantryV188(s.ctx, box, 'HANGAR'); machines.drawObstacleV188(s.ctx, { ...box, material: 'crate' }); machines.drawObstacleV188(s.ctx, { ...box, w: 12, material: 'panel' }); machines.drawDiveBellV188(s.ctx, box, 'CLOCHE', 1); machines.drawFernV188(s.ctx, 50, 600, 220, 3, 1);
   models.drawRearHatchV188(s.ctx, box, { open: true, rock: true }); models.drawEvidenceV188(s.ctx, box, 1); models.drawPowerRelayV188(s.ctx, box, 1); models.drawLiftPostV188(s.ctx, 5, 5); assert.ok(s.paints > 100); assert.equal(machines.canPaintV188({ fillRect() {} }), false, 'a bare context keeps the plain drawing');
@@ -60,4 +62,17 @@ test('the decor and the water are options of the drawing only, once each, in the
   class Base { start() { this.running = true; } drawPlatform() { return 'grating'; } drawHazard() { return 'flat'; } } const engine = new (withWaterV188(withLevelArchitectureV188(Base)))(), hazard = { id: 'pool', kind: 'flood', active: true, x: 0, y: 0, w: 200, h: 90 };
   engine.start({ levelArchitectureV188: false, waterV188: false }); engine.hazards = [hazard]; engine.missionLevelRuntime = { templateId: 'planet-exterior' }; assert.equal(engine.architectureV188(), null); assert.equal(engine.drawPlatform({}, {}), 'grating'); assert.equal(engine.drawHazard({}, hazard), 'flat');
   engine.start({ editorProject: { id: 'forge' } }); assert.equal(engine.architectureV188(), null, 'Forge projects keep their drawing');
+});
+
+test('each Sauria caste has the body of its own host, never one shared silhouette with an accessory', () => {
+  const trace = (shape, flags = {}) => { const calls = []; const ctx = new Proxy({}, { get: (t, key) => key in t ? t[key] : (...args) => { if (/To$|^arc$/.test(key)) calls.push(`${key}:${args.map(n => Math.round(n)).join()}`); }, set: (t, key, value) => { t[key] = value; return true; } }); drawSauriaV188(ctx, { w: 58, h: 70, vx: 0 }, { shape, ...flags }, 0); return new Set(calls); };
+  const shapes = ['raptor', 'horns', 'sail', 'wings', 'spikes', 'fin', 'plates', 'warrior'], traces = shapes.map(shape => trace(shape));
+  for (let i = 0; i < shapes.length; i++) for (let j = i + 1; j < shapes.length; j++) { const shared = [...traces[i]].filter(call => traces[j].has(call)).length / Math.min(traces[i].size, traces[j].size); assert.ok(shared < .5, `${shapes[i]} / ${shapes[j]}: ${shared.toFixed(2)}`); }
+  assert.notDeepEqual(trace('raptor'), trace('raptor', { healthy: true })); assert.notDeepEqual(trace('core', { boss: true }), trace('raptor', { boss: true }), 'the planetary core is an organ, not an animal');
+});
+
+test('on a phone held in landscape every mission control has its own cell beside the picture', () => {
+  const css = fs.readFileSync(new URL('../styles-v50.css', import.meta.url), 'utf8'), html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), block = css.slice(css.indexOf('V188 phone held in landscape')), cells = [...block.matchAll(/^  \.mission-touch-controls (\S+) \{ grid-area: (\d) \/ (\d); \}/gm)].map(m => ({ target: m[1], cell: `${m[2]}/${m[3]}` }));
+  const buttons = html.match(/<div class="mission-touch-controls.*?<\/div>/s)[0].match(/<button[^>]*>/g); assert.equal(cells.length, buttons.length); assert.equal(new Set(cells.map(c => c.cell)).size, cells.length, 'one control per cell'); assert.ok(cells.every(c => !c.cell.endsWith('/3')), 'the middle column is the picture');
+  for (const button of buttons) { const id = button.match(/ id="([^"]+)"/)?.[1], key = button.match(/data-mission-key="([^"]+)"/)?.[1]; assert.ok(cells.some(c => c.target === `#${id}` || c.target === `[data-mission-key="${key}"]`), button); }
 });

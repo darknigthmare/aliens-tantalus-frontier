@@ -1,4 +1,5 @@
-import { canPaintV188, drawConsoleV188, drawFernV188, drawSauriaV188 } from './machine-paint-v188.js';
+import { canPaintV188, drawConsoleV188, drawFernV188 } from './machine-paint-v188.js';
+import { drawSauriaV188 } from './sauria-paint-v188.js';
 import { buildMissionLevelV52, validateMissionTopologyV52, validateMissionPhysicalTopologyV57 } from './mission-levels-v52.js';
 import { validateMissionTopologyV58 } from './topology-coherence-v58.js';
 import { sweepProjectileAabbV83 } from './projectile-collision-v83.js';
@@ -712,7 +713,7 @@ export function withEcosystemMissionsV131(BaseEngine) {
         ctx.translate(actor.x + actor.w / 2, actor.y + actor.h);
         ctx.scale(actor.facing < 0 ? -1 : 1, 1);
         const w = actor.w, h = actor.h, painted = this.ecosystemV131.operationId !== 'queen-mother-song' && canPaintV188(ctx); // the reviewed royal kit keeps its own fallback
-        if (painted) drawSauriaV188(ctx, actor, { shape: caste?.shape, healthy, target, boss, windup: actor.windup > 0 }, (Number(this.animationTime) || 0) + actor.x * .013);
+        if (painted) drawSauriaV188(ctx, actor, { shape: caste?.shape || (this.ecosystemV131.operationId === 'hive-world' ? boss ? 'core' : 'warrior' : 'raptor'), healthy, target, boss, windup: actor.windup > 0 }, (Number(this.animationTime) || 0) + actor.x * .013);
         ctx.fillStyle = healthy ? '#8da77b' : target ? '#b47791' : boss ? '#787089' : '#3e766e';
         ctx.strokeStyle = actor.windup > 0 ? '#ffcb68' : healthy ? '#d8dea4' : '#b8c6bf'; ctx.lineWidth = actor.windup > 0 ? 4 : 2;
         ctx.beginPath(); ctx.ellipse(0, -h * .48, w * .47, h * .39, target ? .18 : -.1, 0, Math.PI * 2); if (!painted) ctx.fill(); if (!painted || actor.windup > 0) ctx.stroke();
