@@ -3436,7 +3436,7 @@ Elles se jouent surtout au hub, avec des PNJ **[PRÉSENT]**. Besoins **[À CRÉE
 | Jackson's Star / Renaissance | Colonie minière sous la pluie, anneaux **[À CRÉER]** | Module de laboratoire **[À CRÉER]** | Mineurs **[À CRÉER]** | Pluie **[À CRÉER]** | Escorte **[CODE]** |
 | Auriga (préquelle) | Chantier militaire **[À CRÉER]** | Cargaison scellée **[À CRÉER]** | Scientifiques militaires **[À CRÉER]** | — | Confinement **[CODE]** |
 | Épave militaire | Baies de largage, soute scellée **[À CRÉER]** | Matériel des Marines **[PRÉSENT]** (armes) | — | — | — |
-| Gateway | Quais civils, salle d'audience de l'ICC **[À CRÉER]** | Bancs, pupitre **[À CRÉER]** | Juges, avocats de la compagnie, agents de sécurité **[À CRÉER]** | — | Audience à choix de pièces **[À CRÉER]** |
+| Gateway | Quais civils, salle d'audience de l'ICC **[À CRÉER]** | Bancs, pupitre **[À CRÉER]** | Juges, avocats de la compagnie, agents de sécurité **[À CRÉER]** | — | Audience à choix de pièces **[EXISTANT] V188** |
 | LV-895 / Katanga | Site de surface disputé, débris de station **[À CRÉER]** | Stock de Pathogène **[À CRÉER]** | Équipes W-Y **[PRÉSENT]** (commandos) et Hyperdyne **[À CRÉER]** | — | — |
 | Purdan | Installation fermée, ruines **[À CRÉER]** | Balise automatique **[À CRÉER]** | — | — | — |
 | LV-1201 (préquelle) | Jungle de temples **[À CRÉER]** | Trophées, marques non humaines **[À CRÉER]** | Équipe de relevé, guides **[À CRÉER]** | — | — |
@@ -3691,7 +3691,7 @@ Pour chaque élément à créer, un **lot de génération** type est indiqué :
 | Nage en scaphandre | Nacre-7 | [DETTE] ; nage simple [CODE] |
 | Brancardage à deux | Colonie, *Clémence* | [À CRÉER] |
 | Portage d'un blessé, d'une tête synthétique | Plusieurs | [CODE] (`carry`) ; poses dédiées [À CRÉER] |
-| Utilisation de la perche de capture | Interlude, campagnes 1 et 3 | [À CRÉER] (planche d'outil présente) |
+| Utilisation de la perche de capture | Interlude, campagnes 1 et 3 | [PARTIEL] V188 : geste d'outil commun ; pose dédiée [À CRÉER] (planche d'outil présente) |
 | Manœuvre de vanne, de levier lourd | Campagne 4, archive 006 | [À CRÉER] |
 | Test biologique (scanner tenu) | Campagnes 4, C3 | [À CRÉER] (planche `pathogen-scanner` présente) |
 | Chirurgie d'urgence (retrait d'embryon) | Campagne 5 | [À CRÉER] |
@@ -3705,9 +3705,9 @@ Pour chaque élément à créer, un **lot de génération** type est indiqué :
 
 | VFX | Statut |
 | --- | --- |
-| Pluie (légère, battante), pluie noire, neige, tempête de sable, vent | [À CRÉER] |
+| Pluie, neige, poussière, brouillard, vent | [EXISTANT] V188 (`skyline-v188.js`, effets en jeu `weather-play-v188.js`) ; pluie noire [À CRÉER] |
 | Liquide noir (écoulement, flaque, contamination), spores en suspension, éruptions cutanées | [À CRÉER] |
-| Liquide synthétique blanc (impact, flaque) | [À CRÉER] |
+| Liquide synthétique blanc | [EXISTANT] V188 : impact et flaque qui s'étale puis sèche (`impact-synthetic`, `synthetic-pool`, `vfx-slots-v188.js`), en Canvas |
 | Bulles, particules sous-marines, faisceau de lampe sous l'eau, torpilles | [À CRÉER] |
 | Étincelles de soudure, métal en fusion, coulée | [À CRÉER] |
 | Fils organiques lumineux, ondes du Chœur, pulsations de la ruche-monde | [À CRÉER] |
@@ -3722,24 +3722,24 @@ Pour chaque élément à créer, un **lot de génération** type est indiqué :
 
 | Système | Statut |
 | --- | --- |
-| État de campagne `storyCampaign` (drapeaux `story-*`, dossier QZ17) | [À CRÉER] |
-| Gestion de colonie (chantiers, population, paliers, événements) | [À CRÉER] |
-| Second hub Asphodèle (navigation, modules, PNJ) | [À CRÉER] |
+| État de campagne `storyCampaign` (drapeaux `story-*`, dossier QZ17) | [EXISTANT] V188 (`story-campaign-v188.js`, `story-dossier-v188.js`) |
+| Gestion de colonie (chantiers, population, paliers, événements) | [EXISTANT] V188 (`colony-reconstruction-v188.js`, `colony-life-v188.js`) |
+| Second hub Asphodèle (navigation, modules, PNJ) | [EXISTANT] V188 (`asphodele-hub-v188.js`) ; art partiel |
 | Vue plan au sol 2.5D (§40) | [À CRÉER] |
-| Voyage galactique avec temps et carburant | Carte présente ; temps et coût [À CRÉER] |
-| Archives MIRE en sauvegarde isolée, protocoles | Base [CODE] (Mire Archive 001) ; généralisation [À CRÉER] |
+| Voyage galactique avec temps et carburant | [EXISTANT] V188 (`galaxy-travel-v188.js`, `voyage-v188.js`) |
+| Archives MIRE en sauvegarde isolée, protocoles | [EXISTANT] V188 (`world-archive-v188.js`, `mire-protocols-v188.js`) |
 | Gravité faible, apesanteur | [PARTIEL] V188 : gravité faible dans 11 missions, jusqu'au saut flottant ; pas d'apesanteur totale |
 | Accès aux systèmes avec indice de confiance | [À CRÉER] |
 | Contamination, traitement, transformation d'un Marine | [À CRÉER] |
 | Test biologique avec incertitude | [PARTIEL] V188 : file de tri de `site-pallas` et de *Fièvre noire* |
-| Capture d'organisme vivant | [À CRÉER] |
-| Commande d'arrêt synthétique | [À CRÉER] |
+| Capture d'organisme vivant | [EXISTANT] V188 (spec 022) : affaiblir sans tuer, puis perche et cage, dans `builders-l-capture` ; chef de `queens-a-echantillon` par la règle générale |
+| Commande d'arrêt synthétique | [EXISTANT] V188 : missions du Chœur, archives et suites (`stepAnnexStopV188`) |
 | Oxygène limité en plongée | [PARTIEL] V188 (spec 021) : souffle de 26 s et nage dans `mire-fidele-auriga-3` seulement ; pas de nage libre |
-| Faux signaux du détecteur de mouvement | [À CRÉER] (détecteur [CODE]) |
-| Manifeste fret / passagers, largage de remorque | [À CRÉER] |
-| Face-à-face sans tir, audience à choix de pièces | [À CRÉER] |
-| Murs mobiles, retrait d'embryon | [À CRÉER] |
-| Choix CASSIUS, isolement des synthétiques du bord | [À CRÉER] |
+| Faux signaux du détecteur de mouvement | [EXISTANT] V188 : échos rattachés à une grille, une porte ou une machine, en registres Horreur et Tension (`tension-director-v188.js`) |
+| Manifeste fret / passagers, largage de remorque | [EXISTANT] V188 : manifeste du M577 (Acte III), largage dans la course de l'Acte V |
+| Face-à-face sans tir, audience à choix de pièces | [EXISTANT] V188 (`confrontation-v188.js`) |
+| Murs mobiles, retrait d'embryon | [EXISTANT] V188 : retrait d'embryon joué ; les murs de *Les murs bougent* et *Ouvrir les murs* glissent, barrent la rue, s'arrêtent pour qui se tient dessous et restent ouverts une fois calés (`updateAnnexWallsV188`, durées [PROPOSÉ]) |
+| Choix CASSIUS, isolement des synthétiques du bord | [EXISTANT] V188 : décision de la station, interlude « Coupure » (`annex-synth-v188.js`) |
 | Crises à bord (xénomorphe, synthétique, pathogène) | [CODE] (`world-crisis-core.js`) |
 | Soudure, routage d'énergie, caméras, acide | [CODE] |
 
@@ -3762,16 +3762,16 @@ Le dépôt ne contient que 3 musiques et 5 bruitages (compositions originales, `
 
 | Écran | Statut |
 | --- | --- |
-| Carte galactique avec temps et carburant | Image présente (`galaxy-navigation-v115.png`) ; fonctions [À CRÉER] |
-| Table de reconstruction de Port-Méridien | [À CRÉER] |
+| Carte galactique avec temps et carburant | [EXISTANT] V188 |
+| Table de reconstruction de Port-Méridien | [EXISTANT] V188 |
 | Vue de gestion de la colonie (plan au sol, §43) | [À CRÉER] |
 | Interface de CASSIUS | [À CRÉER] |
-| Tableau du dossier QZ17 | [À CRÉER] |
-| Manifeste fret / passagers | [À CRÉER] |
-| Choix de protocole MIRE, indice de fidélité | [À CRÉER] |
-| Jauge de contamination, résultat de test biologique | [À CRÉER] |
-| Audience de l'ICC | [À CRÉER] |
-| Isolement des synthétiques du bord | [À CRÉER] |
+| Tableau du dossier QZ17 | [EXISTANT] V188 |
+| Manifeste fret / passagers | [EXISTANT] V188 (`m577-manifest-ui-v188.js`) |
+| Choix de protocole MIRE, indice de fidélité | [EXISTANT] V188 |
+| Jauge de contamination, résultat de test biologique | [EXISTANT] V188 (missions de *Fièvre noire*) |
+| Audience de l'ICC | [EXISTANT] V188 : *L'audience* (`active-gateway-1`, choix des pièces et réponses) et audience sans tir avec Halloran ; juges et avocats à dessiner en propre |
+| Isolement des synthétiques du bord | [EXISTANT] V188 |
 | Portraits de dialogue des nouveaux personnages | [À CRÉER] (système [CODE], `npc-dialogue-portraits-v168.js`) |
 
 ### 38.15 Cinématiques — manques

@@ -13,7 +13,7 @@
  * the catalogue generator itself (index modulo the 40 seeds in
  * content-core-v50.js); no name, slug or prefix inference is used.
  */
-import { WEAPONS } from './content-core-v50.js';
+import { WEAPONS } from './weapons-v188.js';
 import { getWeaponPresentationProfileV124 } from './weapon-presentation-profiles-v124.js';
 import { resolveHeldWeaponProfileV125 } from './held-weapon-profiles-v125.js';
 import { inspectDetachableFeedV193 } from './weapon-feed-admission-v193.js';

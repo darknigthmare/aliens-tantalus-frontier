@@ -25430,5 +25430,603 @@
     }
    ]
   }
+ },
+ "documentedV188": {
+  "status": "PROPOSÉ",
+  "spec": "022-chiffres-des-armes",
+  "date": "2026-12-22",
+  "ceiling": {
+   "distanceM": 5,
+   "damage": 36,
+   "fireRate": 10,
+   "magazine": 200,
+   "reloadCatalogue": 2.2,
+   "observedRate": 9.8,
+   "perHit": 28.54,
+   "burstDps": 285.38,
+   "sustainedDps": 280.62,
+   "warriorTtk": 0.41,
+   "warriorKilled": true,
+   "shotsToKill": 7,
+   "reloadObserved": 2.21
+  },
+  "rows": [
+   {
+    "id": "weapon-002-m41a2-pulse-rifle",
+    "after": {
+     "distanceM": 5,
+     "damage": 21,
+     "fireRate": 7.7,
+     "magazine": 69,
+     "reloadCatalogue": 1.5,
+     "observedRate": 7.35,
+     "perHit": 12.81,
+     "burstDps": 98.21,
+     "sustainedDps": 93.94,
+     "warriorTtk": 1.36,
+     "warriorKilled": true,
+     "shotsToKill": 12,
+     "reloadObserved": 1.53
+    }
+   },
+   {
+    "id": "weapon-003-m4a3-service-pistol",
+    "after": {
+     "distanceM": 5,
+     "damage": 41,
+     "fireRate": 4.6,
+     "magazine": 12,
+     "reloadCatalogue": 1.5,
+     "observedRate": 4.2,
+     "perHit": 32.81,
+     "burstDps": 137.86,
+     "sustainedDps": 103.9,
+     "warriorTtk": 0.95,
+     "warriorKilled": true,
+     "shotsToKill": 5,
+     "reloadObserved": 1.53
+    }
+   },
+   {
+    "id": "weapon-005-m56-smartgun",
+    "after": {
+     "distanceM": 5,
+     "damage": 36,
+     "fireRate": 10,
+     "magazine": 200,
+     "reloadCatalogue": 2.2,
+     "observedRate": 9.8,
+     "perHit": 28.54,
+     "burstDps": 285.38,
+     "sustainedDps": 280.62,
+     "warriorTtk": 0.41,
+     "warriorKilled": true,
+     "shotsToKill": 7,
+     "reloadObserved": 2.21
+    }
+   },
+   {
+    "id": "weapon-006-m240-incinerator-unit",
+    "after": {
+     "distanceM": 2,
+     "damage": 56,
+     "fireRate": 10,
+     "magazine": 200,
+     "reloadCatalogue": 2.4,
+     "observedRate": 9.8,
+     "perHit": 21.4,
+     "burstDps": 191.6,
+     "sustainedDps": 160.5,
+     "warriorTtk": 0.2,
+     "warriorKilled": true,
+     "shotsToKill": 3,
+     "reloadObserved": 2.41
+    }
+   },
+   {
+    "id": "weapon-008-m39-submachine-gun",
+    "after": {
+     "distanceM": 5,
+     "damage": 23,
+     "fireRate": 8.3,
+     "magazine": 48,
+     "reloadCatalogue": 1.8,
+     "observedRate": 7.35,
+     "perHit": 14.81,
+     "burstDps": 113.54,
+     "sustainedDps": 108.61,
+     "warriorTtk": 1.22,
+     "warriorKilled": true,
+     "shotsToKill": 11,
+     "reloadObserved": 1.8
+    }
+   },
+   {
+    "id": "weapon-009-m42a-scope-rifle",
+    "after": {
+     "distanceM": 5,
+     "damage": 68,
+     "fireRate": 2,
+     "magazine": 15,
+     "reloadCatalogue": 1.6,
+     "observedRate": 1.96,
+     "perHit": 59.81,
+     "burstDps": 119.62,
+     "sustainedDps": 119.62,
+     "warriorTtk": 1.02,
+     "warriorKilled": true,
+     "shotsToKill": 3,
+     "reloadObserved": 1.63
+    }
+   },
+   {
+    "id": "weapon-015-ua-571-c-sentry-gun",
+    "after": {
+     "distanceM": 5,
+     "damage": 32,
+     "fireRate": 12,
+     "magazine": 500,
+     "reloadCatalogue": 4,
+     "observedRate": 9.8,
+     "perHit": 24.36,
+     "burstDps": 243.56,
+     "sustainedDps": 239.5,
+     "warriorTtk": 0.51,
+     "warriorKilled": true,
+     "shotsToKill": 8,
+     "reloadObserved": null
+    }
+   },
+   {
+    "id": "weapon-017-f44aa-pulse-rifle",
+    "after": {
+     "distanceM": 5,
+     "damage": 29,
+     "fireRate": 11.8,
+     "magazine": 400,
+     "reloadCatalogue": 1.8,
+     "observedRate": 9.8,
+     "perHit": 20.81,
+     "burstDps": 208.1,
+     "sustainedDps": 204.63,
+     "warriorTtk": 0.61,
+     "warriorKilled": true,
+     "shotsToKill": 9,
+     "reloadObserved": 1.8
+    }
+   },
+   {
+    "id": "weapon-042-m41a2-pulse-rifle-field",
+    "after": {
+     "distanceM": 5,
+     "damage": 22,
+     "fireRate": 7.7,
+     "magazine": 69,
+     "reloadCatalogue": 1.5,
+     "observedRate": 7.35,
+     "perHit": 13.81,
+     "burstDps": 105.88,
+     "sustainedDps": 101.27,
+     "warriorTtk": 1.22,
+     "warriorKilled": true,
+     "shotsToKill": 11,
+     "reloadObserved": 1.53
+    }
+   },
+   {
+    "id": "weapon-043-m4a3-service-pistol-field",
+    "after": {
+     "distanceM": 5,
+     "damage": 43,
+     "fireRate": 4.6,
+     "magazine": 12,
+     "reloadCatalogue": 1.5,
+     "observedRate": 4.2,
+     "perHit": 34.81,
+     "burstDps": 146.26,
+     "sustainedDps": 110.23,
+     "warriorTtk": 0.71,
+     "warriorKilled": true,
+     "shotsToKill": 4,
+     "reloadObserved": 1.53
+    }
+   },
+   {
+    "id": "weapon-045-m56-smartgun-field",
+    "after": {
+     "distanceM": 5,
+     "damage": 38,
+     "fireRate": 10,
+     "magazine": 200,
+     "reloadCatalogue": 2.2,
+     "observedRate": 9.8,
+     "perHit": 30.54,
+     "burstDps": 305.38,
+     "sustainedDps": 300.29,
+     "warriorTtk": 0.41,
+     "warriorKilled": true,
+     "shotsToKill": 7,
+     "reloadObserved": 2.21
+    }
+   },
+   {
+    "id": "weapon-046-m240-incinerator-unit-field",
+    "after": {
+     "distanceM": 2,
+     "damage": 59,
+     "fireRate": 10,
+     "magazine": 200,
+     "reloadCatalogue": 2.4,
+     "observedRate": 9.8,
+     "perHit": 22.73,
+     "burstDps": 203.6,
+     "sustainedDps": 170.5,
+     "warriorTtk": 0.2,
+     "warriorKilled": true,
+     "shotsToKill": 3,
+     "reloadObserved": 2.41
+    }
+   },
+   {
+    "id": "weapon-048-m39-submachine-gun-field",
+    "after": {
+     "distanceM": 5,
+     "damage": 24,
+     "fireRate": 8.3,
+     "magazine": 48,
+     "reloadCatalogue": 1.8,
+     "observedRate": 7.35,
+     "perHit": 15.81,
+     "burstDps": 121.21,
+     "sustainedDps": 115.94,
+     "warriorTtk": 1.09,
+     "warriorKilled": true,
+     "shotsToKill": 10,
+     "reloadObserved": 1.8
+    }
+   },
+   {
+    "id": "weapon-049-m42a-scope-rifle-field",
+    "after": {
+     "distanceM": 5,
+     "damage": 71,
+     "fireRate": 2,
+     "magazine": 15,
+     "reloadCatalogue": 1.6,
+     "observedRate": 1.96,
+     "perHit": 62.81,
+     "burstDps": 125.62,
+     "sustainedDps": 125.62,
+     "warriorTtk": 1.02,
+     "warriorKilled": true,
+     "shotsToKill": 3,
+     "reloadObserved": 1.63
+    }
+   },
+   {
+    "id": "weapon-055-ua-571-c-sentry-gun-field",
+    "after": {
+     "distanceM": 5,
+     "damage": 34,
+     "fireRate": 12,
+     "magazine": 500,
+     "reloadCatalogue": 4,
+     "observedRate": 9.8,
+     "perHit": 26.36,
+     "burstDps": 263.56,
+     "sustainedDps": 259.17,
+     "warriorTtk": 0.51,
+     "warriorKilled": true,
+     "shotsToKill": 8,
+     "reloadObserved": null
+    }
+   },
+   {
+    "id": "weapon-057-f44aa-pulse-rifle-field",
+    "after": {
+     "distanceM": 5,
+     "damage": 30,
+     "fireRate": 11.8,
+     "magazine": 400,
+     "reloadCatalogue": 1.8,
+     "observedRate": 9.8,
+     "perHit": 21.81,
+     "burstDps": 218.1,
+     "sustainedDps": 214.46,
+     "warriorTtk": 0.61,
+     "warriorKilled": true,
+     "shotsToKill": 9,
+     "reloadObserved": 1.8
+    }
+   },
+   {
+    "id": "weapon-082-m41a2-pulse-rifle-veteran",
+    "after": {
+     "distanceM": 5,
+     "damage": 23,
+     "fireRate": 7.7,
+     "magazine": 69,
+     "reloadCatalogue": 1.5,
+     "observedRate": 7.35,
+     "perHit": 14.81,
+     "burstDps": 113.54,
+     "sustainedDps": 108.61,
+     "warriorTtk": 1.22,
+     "warriorKilled": true,
+     "shotsToKill": 11,
+     "reloadObserved": 1.53
+    }
+   },
+   {
+    "id": "weapon-083-m4a3-service-pistol-veteran",
+    "after": {
+     "distanceM": 5,
+     "damage": 45,
+     "fireRate": 4.6,
+     "magazine": 12,
+     "reloadCatalogue": 1.5,
+     "observedRate": 4.2,
+     "perHit": 36.81,
+     "burstDps": 154.66,
+     "sustainedDps": 116.56,
+     "warriorTtk": 0.71,
+     "warriorKilled": true,
+     "shotsToKill": 4,
+     "reloadObserved": 1.53
+    }
+   },
+   {
+    "id": "weapon-085-m56-smartgun-veteran",
+    "after": {
+     "distanceM": 5,
+     "damage": 40,
+     "fireRate": 10,
+     "magazine": 200,
+     "reloadCatalogue": 2.2,
+     "observedRate": 9.8,
+     "perHit": 32.54,
+     "burstDps": 325.38,
+     "sustainedDps": 319.96,
+     "warriorTtk": 0.41,
+     "warriorKilled": true,
+     "shotsToKill": 7,
+     "reloadObserved": 2.21
+    }
+   },
+   {
+    "id": "weapon-086-m240-incinerator-unit-veteran",
+    "after": {
+     "distanceM": 2,
+     "damage": 62,
+     "fireRate": 10,
+     "magazine": 200,
+     "reloadCatalogue": 2.4,
+     "observedRate": 9.8,
+     "perHit": 24.07,
+     "burstDps": 215.6,
+     "sustainedDps": 180.5,
+     "warriorTtk": 0.2,
+     "warriorKilled": true,
+     "shotsToKill": 3,
+     "reloadObserved": 2.41
+    }
+   },
+   {
+    "id": "weapon-088-m39-submachine-gun-veteran",
+    "after": {
+     "distanceM": 5,
+     "damage": 25,
+     "fireRate": 8.3,
+     "magazine": 48,
+     "reloadCatalogue": 1.8,
+     "observedRate": 7.35,
+     "perHit": 16.81,
+     "burstDps": 128.88,
+     "sustainedDps": 123.27,
+     "warriorTtk": 1.09,
+     "warriorKilled": true,
+     "shotsToKill": 10,
+     "reloadObserved": 1.8
+    }
+   },
+   {
+    "id": "weapon-089-m42a-scope-rifle-veteran",
+    "after": {
+     "distanceM": 5,
+     "damage": 75,
+     "fireRate": 2,
+     "magazine": 15,
+     "reloadCatalogue": 1.6,
+     "observedRate": 1.96,
+     "perHit": 66.81,
+     "burstDps": 133.62,
+     "sustainedDps": 133.62,
+     "warriorTtk": 1.02,
+     "warriorKilled": true,
+     "shotsToKill": 3,
+     "reloadObserved": 1.63
+    }
+   },
+   {
+    "id": "weapon-095-ua-571-c-sentry-gun-veteran",
+    "after": {
+     "distanceM": 5,
+     "damage": 35,
+     "fireRate": 12,
+     "magazine": 500,
+     "reloadCatalogue": 4,
+     "observedRate": 9.8,
+     "perHit": 27.36,
+     "burstDps": 273.56,
+     "sustainedDps": 269,
+     "warriorTtk": 0.51,
+     "warriorKilled": true,
+     "shotsToKill": 8,
+     "reloadObserved": null
+    }
+   },
+   {
+    "id": "weapon-097-f44aa-pulse-rifle-veteran",
+    "after": {
+     "distanceM": 5,
+     "damage": 32,
+     "fireRate": 11.8,
+     "magazine": 400,
+     "reloadCatalogue": 1.8,
+     "observedRate": 9.8,
+     "perHit": 23.81,
+     "burstDps": 238.1,
+     "sustainedDps": 234.13,
+     "warriorTtk": 0.51,
+     "warriorKilled": true,
+     "shotsToKill": 8,
+     "reloadObserved": 1.8
+    }
+   },
+   {
+    "id": "weapon-122-m41a2-pulse-rifle-prototype",
+    "after": {
+     "distanceM": 5,
+     "damage": 24,
+     "fireRate": 7.7,
+     "magazine": 69,
+     "reloadCatalogue": 1.5,
+     "observedRate": 7.35,
+     "perHit": 15.81,
+     "burstDps": 121.21,
+     "sustainedDps": 115.94,
+     "warriorTtk": 1.09,
+     "warriorKilled": true,
+     "shotsToKill": 10,
+     "reloadObserved": 1.53
+    }
+   },
+   {
+    "id": "weapon-123-m4a3-service-pistol-prototype",
+    "after": {
+     "distanceM": 5,
+     "damage": 47,
+     "fireRate": 4.6,
+     "magazine": 12,
+     "reloadCatalogue": 1.5,
+     "observedRate": 4.2,
+     "perHit": 38.81,
+     "burstDps": 163.07,
+     "sustainedDps": 122.9,
+     "warriorTtk": 0.71,
+     "warriorKilled": true,
+     "shotsToKill": 4,
+     "reloadObserved": 1.53
+    }
+   },
+   {
+    "id": "weapon-125-m56-smartgun-prototype",
+    "after": {
+     "distanceM": 5,
+     "damage": 41,
+     "fireRate": 10,
+     "magazine": 200,
+     "reloadCatalogue": 2.2,
+     "observedRate": 9.8,
+     "perHit": 33.54,
+     "burstDps": 335.38,
+     "sustainedDps": 329.79,
+     "warriorTtk": 0.41,
+     "warriorKilled": true,
+     "shotsToKill": 7,
+     "reloadObserved": 2.21
+    }
+   },
+   {
+    "id": "weapon-126-m240-incinerator-unit-prototype",
+    "after": {
+     "distanceM": 2,
+     "damage": 64,
+     "fireRate": 10,
+     "magazine": 200,
+     "reloadCatalogue": 2.4,
+     "observedRate": 9.8,
+     "perHit": 24.96,
+     "burstDps": 223.6,
+     "sustainedDps": 187.17,
+     "warriorTtk": 0.2,
+     "warriorKilled": true,
+     "shotsToKill": 3,
+     "reloadObserved": 2.41
+    }
+   },
+   {
+    "id": "weapon-128-m39-submachine-gun-prototype",
+    "after": {
+     "distanceM": 5,
+     "damage": 26,
+     "fireRate": 8.3,
+     "magazine": 48,
+     "reloadCatalogue": 1.8,
+     "observedRate": 7.35,
+     "perHit": 17.81,
+     "burstDps": 136.54,
+     "sustainedDps": 130.61,
+     "warriorTtk": 0.95,
+     "warriorKilled": true,
+     "shotsToKill": 9,
+     "reloadObserved": 1.8
+    }
+   },
+   {
+    "id": "weapon-129-m42a-scope-rifle-prototype",
+    "after": {
+     "distanceM": 5,
+     "damage": 78,
+     "fireRate": 2,
+     "magazine": 15,
+     "reloadCatalogue": 1.6,
+     "observedRate": 1.96,
+     "perHit": 69.81,
+     "burstDps": 139.62,
+     "sustainedDps": 139.62,
+     "warriorTtk": 0.51,
+     "warriorKilled": true,
+     "shotsToKill": 2,
+     "reloadObserved": 1.63
+    }
+   },
+   {
+    "id": "weapon-135-ua-571-c-sentry-gun-prototype",
+    "after": {
+     "distanceM": 5,
+     "damage": 37,
+     "fireRate": 12,
+     "magazine": 500,
+     "reloadCatalogue": 4,
+     "observedRate": 9.8,
+     "perHit": 29.36,
+     "burstDps": 293.56,
+     "sustainedDps": 288.67,
+     "warriorTtk": 0.41,
+     "warriorKilled": true,
+     "shotsToKill": 7,
+     "reloadObserved": null
+    }
+   },
+   {
+    "id": "weapon-137-f44aa-pulse-rifle-prototype",
+    "after": {
+     "distanceM": 5,
+     "damage": 33,
+     "fireRate": 11.8,
+     "magazine": 400,
+     "reloadCatalogue": 1.8,
+     "observedRate": 9.8,
+     "perHit": 24.81,
+     "burstDps": 248.1,
+     "sustainedDps": 243.96,
+     "warriorTtk": 0.51,
+     "warriorKilled": true,
+     "shotsToKill": 8,
+     "reloadObserved": 1.8
+    }
+   }
+  ]
  }
 }

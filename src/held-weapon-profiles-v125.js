@@ -1,4 +1,4 @@
-import { WEAPONS } from './content-core-v50.js';
+import { WEAPONS } from './weapons-v188.js';
 import { resolveWeaponVisualProfileV63 } from './weapon-visual-runtime-v63.js';
 import { USER_EQUIPMENT_V95 } from './user-equipment-v95.js';
 import { getWeaponPresentationProfileV124 } from './weapon-presentation-profiles-v124.js';

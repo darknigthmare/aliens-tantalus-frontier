@@ -415,3 +415,42 @@ Décision LD-5 → B. Valeurs **[PROPOSÉ]** ; données : `finishesV188.pricesLd
 | `weapon-144-harpoon-gun-prototype` | Prototype | 1040 | 1100 | 1350 | +250 |
 | `weapon-145-plasma-rifle-prototype` | Prototype | 820 | 870 | 1070 | +200 |
 | `weapon-146-combi-stick-prototype` | Prototype | 560 | 610 | 730 | +120 |
+
+## Chargeurs publiés (spec 022, 22 décembre 2026)
+
+Huit modèles et leurs 24 finitions portent le chargeur publié pour l’arme (`src/weapons-v188.js`, sources dans `specs/022-chiffres-des-armes/spec.md`, toutes secondaires). Dégâts, cadence et rechargement sont ajustés [PROPOSÉ] pour garder une puissance voisine. Mêmes conditions qu’au-dessus : 6 s de tir tenu sur une cible de 5 000 points, puis un Guerrier. Les lignes plus anciennes de ce document décrivent l’état d’avant. Le M56 reste le plafond des armes tenues en main ; ses finitions, l’incinérateur et la sentinelle en sont exemptés.
+
+| Arme | Dégâts | Chargeur | DPS tenu avant | DPS tenu après | Rafale | Guerrier (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `weapon-002-m41a2-pulse-rifle` | 21 | 69 | 98,43 | 93,94 | 98,21 | 1,36 |
+| `weapon-003-m4a3-service-pistol` | 41 | 12 | 116,18 | 103,9 | 137,86 | 0,95 |
+| `weapon-005-m56-smartgun` | 36 | 200 | 261,23 | 280,62 | 285,38 | 0,41 |
+| `weapon-006-m240-incinerator-unit` | 56 | 200 | 170,5 | 160,5 | 191,6 | 0,2 |
+| `weapon-008-m39-submachine-gun` | 23 | 48 | 109,05 | 108,61 | 113,54 | 1,22 |
+| `weapon-009-m42a-scope-rifle` | 68 | 15 | 109,62 | 119,62 | 119,62 | 1,02 |
+| `weapon-015-ua-571-c-sentry-gun` | 32 | 500 | 248,43 | 239,5 | 243,56 | 0,51 |
+| `weapon-017-f44aa-pulse-rifle` | 29 | 400 | 214,46 | 204,63 | 208,1 | 0,61 |
+| `weapon-042-m41a2-pulse-rifle-field` | 22 | 69 | 104,43 | 101,27 | 105,88 | 1,22 |
+| `weapon-043-m4a3-service-pistol-field` | 43 | 12 | 124,84 | 110,23 | 146,26 | 0,71 |
+| `weapon-045-m56-smartgun-field` | 38 | 200 | 279,23 | 300,29 | 305,38 | 0,41 |
+| `weapon-046-m240-incinerator-unit-field` | 59 | 200 | 180,5 | 170,5 | 203,6 | 0,2 |
+| `weapon-048-m39-submachine-gun-field` | 24 | 48 | 123,02 | 115,94 | 121,21 | 1,09 |
+| `weapon-049-m42a-scope-rifle-field` | 71 | 15 | 115,62 | 125,62 | 125,62 | 1,02 |
+| `weapon-055-ua-571-c-sentry-gun-field` | 34 | 500 | 262,1 | 259,17 | 263,56 | 0,51 |
+| `weapon-057-f44aa-pulse-rifle-field` | 30 | 400 | 234,13 | 214,46 | 218,1 | 0,61 |
+| `weapon-082-m41a2-pulse-rifle-veteran` | 23 | 69 | 110,43 | 108,61 | 113,54 | 1,22 |
+| `weapon-083-m4a3-service-pistol-veteran` | 45 | 12 | 133,51 | 116,56 | 154,66 | 0,71 |
+| `weapon-085-m56-smartgun-veteran` | 40 | 200 | 291,23 | 319,96 | 325,38 | 0,41 |
+| `weapon-086-m240-incinerator-unit-veteran` | 62 | 200 | 190,5 | 180,5 | 215,6 | 0,2 |
+| `weapon-088-m39-submachine-gun-veteran` | 25 | 48 | 128,18 | 123,27 | 128,88 | 1,09 |
+| `weapon-089-m42a-scope-rifle-veteran` | 75 | 15 | 121,62 | 133,62 | 133,62 | 1,02 |
+| `weapon-095-ua-571-c-sentry-gun-veteran` | 35 | 500 | 275,77 | 269 | 273,56 | 0,51 |
+| `weapon-097-f44aa-pulse-rifle-veteran` | 32 | 400 | 243,96 | 234,13 | 238,1 | 0,51 |
+| `weapon-122-m41a2-pulse-rifle-prototype` | 24 | 69 | 116,43 | 115,94 | 121,21 | 1,09 |
+| `weapon-123-m4a3-service-pistol-prototype` | 47 | 12 | 137,84 | 122,9 | 163,07 | 0,71 |
+| `weapon-125-m56-smartgun-prototype` | 41 | 200 | 309,23 | 329,79 | 335,38 | 0,41 |
+| `weapon-126-m240-incinerator-unit-prototype` | 64 | 200 | 200,5 | 187,17 | 223,6 | 0,2 |
+| `weapon-128-m39-submachine-gun-prototype` | 26 | 48 | 138,52 | 130,61 | 136,54 | 0,95 |
+| `weapon-129-m42a-scope-rifle-prototype` | 78 | 15 | 127,62 | 139,62 | 139,62 | 0,51 |
+| `weapon-135-ua-571-c-sentry-gun-prototype` | 37 | 500 | 296,27 | 288,67 | 293,56 | 0,41 |
+| `weapon-137-f44aa-pulse-rifle-prototype` | 33 | 400 | 243,96 | 243,96 | 248,1 | 0,51 |

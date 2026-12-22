@@ -230,22 +230,53 @@ function spores(c, x0, x1, ground, time, strength = 1) {
   for (let i = 0; i < count; i++) { const r = Math.abs(Math.sin(i * 91.7)), x = x0 + ((i / count + Math.sin(time * .11 + i) * .02 + 1) % 1) * (x1 - x0), y = ground - 6 - ((r * 150 + time * (6 + r * 12)) % 150); c.fillStyle = `rgba(206,214,140,${(.28 + .4 * r) * strength})`; c.beginPath(); c.arc(x, y, .8 + r * 1.7, 0, TAU); c.fill(); }
   c.restore();
 }
-/** A tall pale figure in a ribbed suit, the project’s builder (« Le bâtisseur », « Le Dormeur »). Feet on `y`. */
+/** A limb with a real volume: wide at `a`, narrow at `b`, lit from the front. */
+function limb(c, [ax, ay], [bx, by], wide, thin, tones) {
+  const length = Math.hypot(bx - ax, by - ay) || 1, nx = -(by - ay) / length, ny = (bx - ax) / length, mx = ax + (bx - ax) * .36, my = ay + (by - ay) * .36, belly = wide * 1.12;
+  c.fillStyle = grad(c, Math.min(ax, bx) - wide, 0, Math.max(ax, bx) + wide, 0, ...tones); c.beginPath(); c.moveTo(ax + nx * wide, ay + ny * wide);
+  c.quadraticCurveTo(mx + nx * belly, my + ny * belly, bx + nx * thin, by + ny * thin); c.lineTo(bx - nx * thin, by - ny * thin);
+  c.quadraticCurveTo(mx - nx * belly, my - ny * belly, ax - nx * wide, ay - ny * wide); c.closePath(); c.fill();
+  for (const [x, y, radius] of [[ax, ay, wide], [bx, by, thin]]) { c.beginPath(); c.arc(x, y, radius, 0, Math.PI * 2); c.fill(); }
+}
+/**
+ * The Engineer of Prometheus (2012): a hairless giant, skin like marble, eyes entirely black, in a dark pressure suit that
+ * looks grown on the body (ribs, tubes, neck ring). Also the project's « bâtisseur » and « Dormeur », of the
+ * same people. Drawn by the project, not a copy of a still. Feet on `y`.
+ */
 export function drawAnnexBuilderV188(c, { x, y, height = 146, facing = 1, stride = 0, strike = 0, hurt = 0 } = {}) {
   const s = height / 150; c.save();
   try {
-    c.translate(x, y); c.scale(facing < 0 ? -s : s, s);
-    const swing = Math.sin(stride) * 15, bob = -Math.abs(Math.sin(stride)) * 2, suit = grad(c, -20, -110, 20, 0, '#7b8176', '#4c5249', '#24281f'), skin = grad(c, -10, -150, 12, -110, '#e9ece4', '#a9afa6');
-    const leg = (dx, dark) => { line(c, dark ? '#30352c' : '#565d51', 15, [0, -66 + bob], [dx * .55 + 3, -34], [dx, -5]); line(c, dark ? '#22261f' : '#41473d', 10, [dx, -5], [dx + 11, -3]); for (let i = 1; i < 5; i++) line(c, 'rgba(20,24,18,.55)', 1.5, [dx * .55 * i / 4 - 6 + 3 * i / 4, -66 + i * 8], [dx * .55 * i / 4 + 7 + 3 * i / 4, -66 + i * 8]); };
-    const arm = (dx, dy, dark) => { line(c, dark ? '#353a31' : '#5d6458', 11, [0, -108 + bob], [dx * .5 - 3, -86 + dy * .4], [dx, -68 + dy]); oval(c, dark ? '#9aa097' : '#d8dcd3', dx, -66 + dy, 5.5, 6); };
-    leg(-swing, true); arm(swing * .8 - 4, 0, true);
-    shape(c, suit, [-19, -112 + bob], [18, -114 + bob], [14, -84], [11, -62], [-12, -62], [-15, -86]);
-    for (let i = 0; i < 7; i++) line(c, 'rgba(18,22,16,.55)', 1.7, [-15 + i * .5, -106 + i * 6 + bob], [0, -102 + i * 6 + bob], [15 - i * .6, -107 + i * 6 + bob]);
-    line(c, 'rgba(210,216,200,.35)', 1.5, [16, -112 + bob], [13, -84], [10, -64]);
-    leg(swing, false);
-    line(c, '#cfd4ca', 11, [2, -112 + bob], [4, -124 + bob]);
-    oval(c, skin, 6, -135 + bob, 11, 14, .12); shape(c, 'rgba(120,126,118,.6)', [13, -140 + bob], [18, -134 + bob], [13, -130 + bob]); oval(c, '#0c0d0c', 11, -138 + bob, 2.2, 2); line(c, 'rgba(90,96,88,.8)', 1.2, [10, -127 + bob], [15, -128 + bob]);
-    if (strike > 0) arm(34, -34, false); else arm(-swing * .8 + 7, 0, false);
+    c.translate(x, y); c.scale(facing < 0 ? -s : s, s); c.lineJoin = 'round'; c.lineCap = 'round';
+    const swing = Math.sin(stride) * 17, bob = -Math.abs(Math.sin(stride)) * 2, near = ['#1b2021', '#4b5454', '#7d8783'], far = ['#0c0f10', '#23292a', '#343c3c'], skin = ['#8f9a9b', '#dfe5e2', '#f6f8f4'];
+    const rings = (from, to, count, w, tone) => { for (let i = 1; i <= count; i++) { const t = i / (count + 1), px = from[0] + (to[0] - from[0]) * t, py = from[1] + (to[1] - from[1]) * t; c.strokeStyle = tone; c.lineWidth = 1.1; c.beginPath(); c.moveTo(px - w * (1 - t * .3), py + 1.5); c.quadraticCurveTo(px, py + 4.5, px + w * (1 - t * .3), py); c.stroke(); } };
+    const leg = (dx, tones, front) => {
+      const hip = [front ? 2 : -2, -70 + bob], lift = Math.max(0, (front ? 1 : -1) * Math.cos(stride)) * (Math.abs(swing) > 1 ? 5 : 0), knee = [dx * .5 + 4, -38 - lift * .5], ankle = [dx, -8 - lift];
+      limb(c, hip, knee, 9.6, 6.6, tones); limb(c, knee, ankle, 7, 4.2, tones);
+      shape(c, tones[0], [ankle[0] - 5, ankle[1] - 2], [ankle[0] + 4, ankle[1] - 3], [ankle[0] + 15, ankle[1] + 5], [ankle[0] + 15, ankle[1] + 8], [ankle[0] - 6, ankle[1] + 8]);
+      if (front) { rings(hip, knee, 5, 7, 'rgba(8,11,11,.6)'); rings(knee, ankle, 5, 5, 'rgba(8,11,11,.6)'); oval(c, 'rgba(142,156,150,.3)', knee[0] + 3, knee[1] - 1, 2.6, 4.4); line(c, 'rgba(198,210,202,.4)', 1.2, [hip[0] + 7, hip[1] + 6], [knee[0] + 6, knee[1] - 5]); }
+    };
+    const arm = (dx, dy, tones, front) => {
+      const shoulder = [front ? 1 : -1, -110 + bob], elbow = [dx * .5 - 4, -88 + dy * .45 + bob], hand = [dx, -66 + dy + bob];
+      limb(c, shoulder, elbow, 7.6, 5.2, tones); limb(c, elbow, hand, 5.8, 3.2, tones);
+      if (front) { rings(shoulder, elbow, 3, 6, 'rgba(8,11,11,.6)'); rings(elbow, hand, 3, 4.4, 'rgba(8,11,11,.6)'); oval(c, 'rgba(142,156,150,.28)', shoulder[0] + 2, shoulder[1] - 3, 5, 3.4); }
+      const pale = front ? '#e6ebe7' : '#8c9694', way = Math.sign(hand[0] - elbow[0]) || 1; oval(c, pale, hand[0] + way * 1.5, hand[1] + 3, 3.8, 4.8);
+      for (let i = 0; i < 3; i++) line(c, pale, 1.9, [hand[0] + way * (i * 1.5 - .5), hand[1] + 6], [hand[0] + way * (i * 1.7 + 1), hand[1] + 12]);
+    };
+    leg(-swing, far, false); arm(swing * .75 - 3, 0, far, false);
+    leg(swing, near, true);
+    // Torso: broad shoulders, narrow waist, ribs of the suit and the tubes that run down its side.
+    c.fillStyle = grad(c, -20, 0, 20, 0, '#14191a', '#434c4c', '#7a8480'); c.beginPath(); c.moveTo(-15, -117 + bob); c.quadraticCurveTo(-22, -106 + bob, -14, -86); c.quadraticCurveTo(-11, -74, -12, -64); c.lineTo(11, -64);
+    c.quadraticCurveTo(10, -76, 15, -88); c.quadraticCurveTo(22, -106 + bob, 14, -118 + bob); c.closePath(); c.fill();
+    for (let i = 0; i < 6; i++) { const at = -108 + i * 6.4 + bob, w = 17 - i * 1.3; c.strokeStyle = 'rgba(7,10,10,.7)'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(-w, at - 2); c.quadraticCurveTo(2, at + 6, w, at - 3); c.stroke(); c.strokeStyle = 'rgba(190,203,196,.22)'; c.lineWidth = .9; c.beginPath(); c.moveTo(0, at + 4); c.quadraticCurveTo(w * .6, at + 3, w, at - 1.4); c.stroke(); }
+    for (const dx of [-7, -3.5]) { c.strokeStyle = '#0d1112'; c.lineWidth = 2.4; c.beginPath(); c.moveTo(dx - 4, -114 + bob); c.bezierCurveTo(dx - 11, -98, dx - 3, -84, dx - 4, -66); c.stroke(); c.strokeStyle = 'rgba(150,164,158,.35)'; c.lineWidth = .8; c.stroke(); }
+    line(c, '#1a1f20', 3.4, [-12, -66], [11, -66]);
+    // Neck, ring of the suit, then the head: high skull, heavy brow, straight nose, small ear.
+    limb(c, [0, -114 + bob], [4, -126 + bob], 7, 5.6, skin); c.strokeStyle = '#0f1415'; c.lineWidth = 4.2; c.beginPath(); c.ellipse(1, -117 + bob, 10, 3.6, -.12, 0, Math.PI * 2); c.stroke(); c.strokeStyle = 'rgba(172,186,180,.45)'; c.lineWidth = 1; c.stroke();
+    c.save(); c.translate(4.6, -135.5 + bob); c.scale(.88, .9); c.fillStyle = grad(c, -11, 0, 12, 0, ...skin); c.beginPath(); c.moveTo(-9, 8); c.bezierCurveTo(-14, -2, -11, -15, 0, -15.5); c.bezierCurveTo(8, -15.5, 10.5, -9, 9.6, -4.4); c.lineTo(10.4, -2.6); c.lineTo(9.4, -1.4); c.lineTo(12.6, 3.8); c.lineTo(10, 5); c.lineTo(10.6, 7.4); c.lineTo(9.6, 8.4); c.lineTo(10, 11.6); c.quadraticCurveTo(7, 14.4, 2, 12.4); c.quadraticCurveTo(-4, 11, -9, 8); c.closePath(); c.fill();
+    c.fillStyle = 'rgba(70,82,86,.32)'; c.beginPath(); c.moveTo(-9, 8); c.bezierCurveTo(-13, -1, -10, -13, -3, -15); c.bezierCurveTo(-7, -7, -6, 2, -1, 11.6); c.closePath(); c.fill();
+    shape(c, 'rgba(52,62,66,.5)', [3.4, -4], [9.6, -4.4], [9, -.4], [5, .4]); oval(c, '#050606', 7, -1.6, 2.3, 1.7); oval(c, 'rgba(238,244,242,.85)', 7.7, -2.2, .5, .4); line(c, 'rgba(84,60,60,.65)', 1, [6.4, 8], [10, 7.6]);
+    oval(c, '#b9c2c0', -2.6, .6, 1.7, 3); line(c, 'rgba(66,76,80,.6)', .8, [-2.8, -1], [-2.4, 2]); line(c, 'rgba(255,255,255,.45)', 1, [2, -14], [7.4, -9.4]); c.restore();
+    if (strike > 0) arm(35, -40, near, true); else arm(-swing * .75 + 7, 0, near, true);
     if (hurt > 0) { c.globalAlpha = Math.min(.5, hurt); oval(c, '#dfe8e0', 0, -88, 22, 36); }
   } finally { c.restore(); }
 }
@@ -356,5 +387,32 @@ export function drawAnnexHudV188(ctx, { mission: m, lines, width = 1280 }) {
       ctx.font = '14px system-ui, sans-serif'; const words = m.message.text.split(' '), rows = ['']; for (const word of words) { if (rows.at(-1).length + word.length > 118) rows.push(''); rows[rows.length - 1] += `${rows.at(-1) ? ' ' : ''}${word}`; }
       const shown = rows.slice(0, 3), top = 628 - shown.length * 20; box(ctx, 'rgba(4,10,10,.8)', cx - 470, top - 17, 940, shown.length * 20 + 8); ctx.fillStyle = '#dbe7de'; shown.forEach((row, index) => ctx.fillText(row, cx, top + index * 20));
     }
+  } finally { ctx.restore(); }
+}
+
+/** A sliding wall of MIRE-9: a housefront on a greased rail, lowered from its housing; amber beacon before it moves. */
+export function drawAnnexWallV188(ctx, { x, ground, body, shut, warn, jammed }, time = 0) {
+  const { w, h } = body, left = body.x, top = ground - h;
+  ctx.save();
+  ctx.fillStyle = '#23211e'; ctx.fillRect(left - 9, top - 22, w + 18, 24); ctx.fillStyle = '#4b463d'; ctx.fillRect(left - 9, top - 22, w + 18, 4); // housing
+  ctx.fillStyle = '#2c2925'; ctx.fillRect(left - 5, top, 4, h); ctx.fillRect(left + w + 1, top, 4, h);                                       // rails
+  ctx.fillStyle = '#17150f'; ctx.fillRect(left - 6, ground - 3, w + 12, 3);
+  const drop = Math.max(6, h * shut);
+  ctx.beginPath(); ctx.rect(left, top, w, h); ctx.clip();
+  const y = top + drop - h;
+  ctx.fillStyle = '#8d8069'; ctx.fillRect(left, y, w, h); ctx.fillStyle = '#a59779'; ctx.fillRect(left, y, 5, h); ctx.fillStyle = '#675c4a'; ctx.fillRect(left + w - 5, y, 5, h);
+  ctx.fillStyle = '#6f6451'; for (let i = 1; i < 6; i++) ctx.fillRect(left, y + i * h / 6, w, 2);
+  for (let i = 0; i < 5; i++) { ctx.fillStyle = i % 2 ? '#1d1a14' : '#c79a33'; ctx.fillRect(left + i * w / 5, y + h - 9, w / 5, 9); }
+  ctx.restore();
+  ctx.fillStyle = jammed ? '#69c48a' : warn && Math.sin(time * 14) > 0 ? '#ffb43a' : '#5a4522'; ctx.fillRect(x - 5, top - 15, 10, 6);
+}
+/** The transport cage closed on a captured animal: floor, bars, a lock lamp. Drawn over it, feet on `y`. */
+export function drawAnnexCageV188(ctx, x, y, w = 80, h = 60) {
+  const wide = Math.max(70, w * .62), tall = Math.max(64, h * 1.08), left = x - wide, top = y - tall;
+  ctx.save();
+  try {
+    plate(ctx, left - 6, y - 9, wide * 2 + 12, 11); plate(ctx, left - 6, top - 8, wide * 2 + 12, 11);
+    for (let i = 0; i <= 8; i++) { const bx = left + wide * 2 * i / 8 - 2; box(ctx, '#12181a', bx, top, 5, tall - 6); box(ctx, 'rgba(178,192,186,.55)', bx, top, 1.4, tall - 6); }
+    plate(ctx, x - 12, top + tall * .42, 24, 18); box(ctx, '#5fd18b', x - 5, top + tall * .42 + 6, 10, 4); glow(ctx, 'rgba(95,209,139,.35)', x, top + tall * .42 + 8, 26);
   } finally { ctx.restore(); }
 }

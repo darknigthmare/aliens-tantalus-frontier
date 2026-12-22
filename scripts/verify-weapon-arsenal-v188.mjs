@@ -5,7 +5,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { WEAPONS, CONTENT_COUNTS, validateContent } from '../src/content-core-v50.js';
+import { CONTENT_COUNTS, validateContent } from '../src/content-core-v50.js';
+import { WEAPONS } from '../src/weapons-v188.js';
 import { WEAPON_CATALOG_ADDITIONS_V188, WEAPON_ADDITION_IDS_V188 } from '../src/weapon-catalog-additions-v188.js';
 import { WEAPON_RESEARCH_SUPPLEMENT_V188 } from '../src/weapon-catalog-franchise-v188.js';
 import { WEAPON_ARSENAL_PROFILES_V188, ARSENAL_SOURCE_ROWS_V188, ARSENAL_BRIDGED_WEAPON_IDS_V188,

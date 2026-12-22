@@ -2,7 +2,7 @@
  * never a renderer's box/drum label or documented-ammunition status.
  * All numbers remain catalogue gameplay values, not source measurements.
  */
-import { WEAPONS } from './content-core-v50.js';
+import { WEAPONS } from './weapons-v188.js';
 import { getSpecialFeedProfileV171 } from './weapon-special-feeds-v171.js';
 export const WEAPON_FEED_ADMISSION_SCHEMA_V193=193;
 const catalogue=new Map(WEAPONS.map(w=>[w.id,w]));

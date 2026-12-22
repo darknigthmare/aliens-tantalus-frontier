@@ -7,7 +7,7 @@
 // asked to perform its action (no ammunition).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { WEAPONS } from '../src/content-core-v50.js';
+import { WEAPONS } from '../src/weapons-v188.js';
 import { WEAPON_CATALOG_FRANCHISE_V188, WEAPON_CATALOG_FRANCHISE_LOT_C_V188, WEAPON_FRANCHISE_IDS_V188, WEAPON_FRANCHISE_LEDGER_V188 as WEAPON_FRANCHISE_LEDGER_ALL_V188,
   WEAPON_RESEARCH_SUPPLEMENT_V188, WEAPON_FRANCHISE_DESCRIPTIONS_EN_V188 } from '../src/weapon-catalog-franchise-v188.js';
 import { WEAPON_ADDITION_IDS_V188 } from '../src/weapon-catalog-additions-v188.js';

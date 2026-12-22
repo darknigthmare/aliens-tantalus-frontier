@@ -1,5 +1,6 @@
 import { canPaintV188, drawConsoleV188, drawDiveBellV188 } from './machine-paint-v188.js';
-import { VEHICLES, WEAPONS } from './content-core-v50.js';
+import { VEHICLES } from './content-core-v50.js';
+import { WEAPONS } from './weapons-v188.js';
 import { buildMissionLevelV52 } from './mission-levels-v52.js';
 import { sweepProjectileAabbV83 } from './projectile-collision-v83.js';
 import { resolveVehicleAnimation, resolveEnemyAnimation } from './sprite-animation-runtime.js';

@@ -17,7 +17,7 @@
  * `actor.shots` is NOT incremented by a secondary with its own feed: the primary
  * native feed (weapon-arsenal-runtime-v188.js) spends one unit per shot serial.
  */
-import { WEAPONS } from './content-core-v50.js';
+import { WEAPONS } from './weapons-v188.js';
 import { arsenalBaseIdV188, ARSENAL_STATUS_CARRIER_V188 } from './weapon-arsenal-v188.js';
 import { resolveWeaponActionProfileV131 } from './weapon-actions-v131.js';
 import { collectProjectileCollisionsV83 } from './projectile-collision-v83.js';

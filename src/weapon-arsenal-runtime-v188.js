@@ -19,7 +19,8 @@
  * placeholder silhouette (no image). Audio reuses existing original cues.
  */
 import { getArsenalProfileV188, ARSENAL_THROWN_DEVICES_V188, ARSENAL_STATUS_CARRIER_V188 } from './weapon-arsenal-v188.js';
-import { ARSENAL_PLACEHOLDER_SLOTS_V188 } from './weapon-provisional-plaque-v188.js';
+import { heldWeaponStandinV188 } from './held-weapon-standins-v188.js';
+import { ARSENAL_PLACEHOLDER_SLOTS_V188 } from './weapon-class-art-v188.js';
 import { recordTacticalReloadTransferV77, restoreTacticalReloadV77 } from './tactical-reload-v77.js';
 import { resolveWeaponActionProfileV131 } from './weapon-actions-v131.js';
 import { createSpecialFeedV171, fireSpecialFeedV171, cycleSpecialFeedV171, beginSpecialReloadV171,
@@ -355,13 +356,19 @@ export function withArsenalFeedsV188(Base) {
       ctx.restore();
     }
 
-    /** Pending-plaque weapons: a named Canvas silhouette along the aim, never an image. */
+    /** Without a plate of its own a weapon is held with its closest relative's (spec 022). */
+    heldWeaponDescriptorV125(actor = this.player) {
+      const held = super.heldWeaponDescriptorV125?.(actor) ?? null;
+      return heldWeaponStandinV188(held) || held;
+    }
+
+    /** Pending-plaque weapons: a named Canvas silhouette along the aim, only while no plate is in the hands. */
     drawArsenalPlaceholdersV188(ctx) {
       for (const actor of [this.player, this.coop]) {
         if (!ctx || !this.arsenalRoleV188(actor) || actor.alive === false) continue;
         const profile = this.arsenalProfileForV188(actor);
         const slot = profile?.held.placeholderSlot && ARSENAL_PLACEHOLDER_SLOTS_V188[profile.held.placeholderSlot];
-        if (!slot) continue;
+        if (!slot || heldWeaponStandinV188({ id: profile.weaponId }) && this.resolvePlayerWeaponRigV125?.(actor)) continue;
         const aim = actor.combatAimV83 || { x: actor.facing < 0 ? -1 : 1, y: 0 };
         const muzzle = this.resolvePlayerMuzzleV124?.(actor, aim);
         if (!muzzle || !Number.isFinite(muzzle.x)) continue;
@@ -369,7 +376,7 @@ export function withArsenalFeedsV188(Base) {
         ctx.save();
         ctx.translate(muzzle.x - Math.cos(angle) * length * 0.85, muzzle.y - Math.sin(angle) * length * 0.85);
         ctx.rotate(angle);
-        slot(ctx, length);
+        slot(ctx, length, profile.weaponId);
         ctx.restore();
         this.arsenalStatsV188.placeholders++;
       }

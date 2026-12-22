@@ -1,6 +1,6 @@
 import { getPlayerTorsoAxisV160 } from './player-human-proportions-v160.js';
 import { resolveSpriteDrawableV134 } from './sprite-alpha-policy-v134.js';
-import { WEAPONS } from './content-core-v50.js';
+import { WEAPONS } from './weapons-v188.js';
 import { getPlayerCostumeSkinV119 } from './player-costume-skins-v119.js';
 import { PLAYER_VISUAL_CONTRACT_V81 } from './player-visual-contract-v81.js';
 import { resolvePlayerBodyRigV125, resolvePlayerArmPoseV125 } from './player-body-rig-v125.js';

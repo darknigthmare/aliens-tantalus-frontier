@@ -27,7 +27,7 @@ const missions = [
     'Les murs mobiles se referment et isolent un quartier ; des organismes y sont lâchés. Guider les colons hors du labyrinthe.|The moving walls close in and isolate a district; organisms are released into it. Guide the colonists out of the maze.',
     'Asha Mbaye (radio) : « Ils viennent de sonner le couvre-feu. Il est midi. »|Asha Mbaye (radio): "They have just sounded the curfew. It is noon."',
     'Un haut-parleur a dit « Scénario treize, terminé » avant de se couper. Tout le monde l’a entendu.|A loudspeaker said "Scenario thirteen, complete" before cutting out. Everyone heard it.',
-    { roster: [DRONE, RUNNER], art: 'maze', phases: [
+    { roster: [DRONE, RUNNER], env: { walls: [[.32, 'gate'], [.52], [.66]] }, art: 'maze', phases: [
       phase('in', 'Rejoindre le quartier isolé|Reach the isolated district', [hold('gate', .32, 4, 'BLOQUER LE MUR|JAM THE WALL', 'Le mur force contre la cale. Il tient.|The wall strains against the wedge. It holds.'), reach('people-found', .76, 'Cinq colons, dos à dos, au milieu d’une rue sans issue.|Five colonists, back to back, in the middle of a dead-end street.')], [13, 3, 6]),
       phase('out', 'Guider les colons vers la sortie|Guide the colonists out', [escort('people', .76, .1, 5, 'Ils sont dehors. Derrière eux, la rue se referme.|They are out. Behind them, the street closes.')], [9, 4, 5]), back()] }),
   a1('bench-1-3-observation', '1.3', 'La salle d’observation|The Observation Room', 'recover black-box data', 'ship', 'tension',
@@ -42,7 +42,7 @@ const missions = [
     'Bloquer les murs mobiles et évacuer toute la colonie vers le Tantalus et Asphodèle.|Lock the moving walls and evacuate the whole colony to the Tantalus and Asphodèle.',
     'Mara Vega (radio) : « La clé ouvre tout, d’un coup. Les gens et le reste. Soyez prêts. »|Mara Vega (radio): "The key opens everything at once. The people, and the rest. Be ready."',
     'MIRE-9 est vide. Les murs sont ouverts sur le désert. Une ligne du registre dit : prochain test, transport Bonne-Espérance.|MIRE-9 is empty. The walls stand open onto the desert. One line in the register reads: next test, transport Bonne-Espérance.',
-    { roster: [DRONE, WARRIOR, RUNNER], art: 'maze', phases: [
+    { roster: [DRONE, WARRIOR, RUNNER], env: { walls: [[.36, 'w1'], [.52, 'w2'], [.74, 'w2']] }, art: 'maze', phases: [
       phase('walls', 'Bloquer les murs ouverts|Lock the walls open', [hold('w1', .36, 4, 'BLOQUER LE SECTEUR 1|LOCK SECTOR 1', 'Secteur 1 ouvert.|Sector 1 open.'), hold('w2', .74, 4, 'BLOQUER LE SECTEUR 2|LOCK SECTOR 2', 'Secteur 2 ouvert. Au loin, des cris de joie, puis des cris.|Sector 2 open. In the distance, cheers, then screams.')], [11, 3, 5]),
       phase('convoy', 'Escorter la colonne|Escort the column', [escort('column', .74, 0, 5, 'La colonne embarque.|The column boards.')], [8, 4, 4]),
       phase('last', 'Couvrir le dernier départ|Cover the last departure', [defend('last', .1, 35, 'Le dernier transport décolle.|The last transport takes off.')], [6, 5, 2]), back()] }),

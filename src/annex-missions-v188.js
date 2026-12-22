@@ -24,6 +24,10 @@ export const ANNEX_RULES_V188 = Object.freeze({
   ampoule: Object.freeze({ halfWidth: 20, height: 62, runSpeed: 180, runReach: 34, cloudRadius: 120, cloudSeconds: 22 }),
   cold: Object.freeze({ perSecond: 1.6, recoverPerSecond: 28, damagePerSecond: 5 }),
   stop: Object.freeze({ seconds: 1.1, reach: 105 }),
+  // Bible §18: the walls of MIRE-9 slide shut and open again on a cycle; they stop for whoever stands under them. [PROPOSÉ]
+  walls: Object.freeze({ open: 4.4, slide: .7, shut: 1.6, warn: 1.1, width: 30, height: 200, sense: 26, followers: 90 }),
+  // Live capture: weakened below `weak` of its health, then held on the catch pole. Squad fire never kills the animal.
+  capture: Object.freeze({ seconds: 3, reach: 120, weak: .4, slow: .45, spare: .22 }),
   sleepers: Object.freeze({ hearing: 760, grace: 1.5 }),
   // Spec 021: under water the body floats, and there is only so much air.
   water: Object.freeze({ gravity: .38, depth: 214, breathSeconds: 26, recoverPerSecond: 9, warnSeconds: 9, damagePerSecond: 14 }),

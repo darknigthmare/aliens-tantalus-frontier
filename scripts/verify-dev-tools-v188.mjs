@@ -445,7 +445,7 @@ test('range tuning: the [PROPOSÉ] table is applied to the catalogue, matches th
       assert.ok(['damage', 'fireRate'].includes(field), 'only damage or cadence is tuned');
       // Since the finish pass of 2026-11-28 a finish takes its base's damage + 5 / 10 / 15 % (the table row is history).
       if (weapon.finishV188) assert.equal(weapon[field], Math.round(WEAPONS.find(entry => entry.id === weapon.finishV188.baseId)[field] * (1 + weapon.finishV188.bonus)), `${id}.${field} derived`);
-      else assert.equal(weapon[field], value, `${id}.${field} applied`);
+      else if (!weapon.documentedV188) assert.equal(weapon[field], value, `${id}.${field} applied`); // spec 022 overrides the row of a corrected weapon
       assert.equal(change[field].to, value); assert.notEqual(change[field].from, value);
       assert.equal(row.before[field], change[field].from, 'the « from » value is the one the range measured before');
     }
@@ -462,7 +462,7 @@ test('range tuning: the [PROPOSÉ] table is applied to the catalogue, matches th
   assert.equal(report.baseline.length, 219, 'every weapon of the catalogue at the date of the pass was measured');
   for (const row of report.baseline) {
     const weapon = WEAPONS.find(entry => entry.id === row.id); assert.ok(weapon, row.id);
-    if (weapon.finishV188) continue; // finishes: derived from their base since 2026-11-28 (test below)
+    if (weapon.finishV188 || weapon.documentedV188) continue; // corrected by spec 022, or finishes: derived from their base since 2026-11-28 (test below)
     assert.equal(Math.round(weapon.reload * 100) / 100, row.reloadCatalogue, `${row.id}: reload unchanged`);
     if (!WEAPON_RANGE_TUNING_V188[row.id]) { assert.equal(weapon.damage, row.damage, `${row.id}: damage unchanged`); assert.equal(weapon.fireRate, row.fireRate, `${row.id}: cadence unchanged`); }
   }
@@ -489,8 +489,12 @@ test('finish pass (owner decision of 2026-11-28): every finish derived from its 
   }
   const pass = report.finishesV188; assert.equal(pass.status, 'PROPOSÉ');
   assert.deepEqual(pass.rows.map(row => row.id), WEAPONS.map(weapon => weapon.id), 'every catalogue weapon measured, ids and order kept');
+  // Spec 022: the weapons with a published magazine were measured again (documentedV188), base models and finishes.
+  const again = new Map(report.documentedV188.rows.map(row => [row.id, row.after]));
+  assert.deepEqual([...again.keys()], WEAPONS.filter(weapon => weapon.documentedV188).map(weapon => weapon.id));
+  for (const row of pass.rows) if (again.has(row.id)) row.after = again.get(row.id);
   const ceiling = pass.rows.find(row => row.id === WEAPON_CEILING_ID_V188).after;
-  assert.equal(pass.ceiling.sustainedDps, ceiling.sustainedDps);
+  assert.equal(report.documentedV188.ceiling.sustainedDps, ceiling.sustainedDps);
   const save = createDefaultSave();
   for (const row of pass.rows) {
     const weapon = WEAPONS.find(entry => entry.id === row.id);

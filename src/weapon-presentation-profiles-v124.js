@@ -1,4 +1,4 @@
-import { WEAPONS } from './content-core-v50.js';
+import { WEAPONS } from './weapons-v188.js';
 import { resolveWeaponMechanicsV122 } from './weapon-mechanics-weapons-v122.js';
 
 const freeze = value => {

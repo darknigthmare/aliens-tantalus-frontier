@@ -68,7 +68,8 @@ test('LD-5: a finish costs its base model price + 10 / 20 / 30 %; every other we
     const row = report.finishesV188.rows.find(entry => entry.id === weapon.id);
     if (!weapon.finishV188) { assert.equal(quote, row.price.after, `${weapon.id}: unchanged`); continue; }
     const base = WEAPONS.find(entry => entry.id === weapon.finishV188.baseId);
-    const raw = (140 + base.damage * 8 + base.magazine * 2 + base.penetration * 3) * ({ common: 1, uncommon: 1.22, rare: 1.58, epic: 2, legendary: 2.6 }[base.rarity] || 1.15);
+    const basis = base.priceBasisV188 || base; // spec 022: a corrected magazine does not move the price
+    const raw = (140 + basis.damage * 8 + basis.magazine * 2 + basis.penetration * 3) * ({ common: 1, uncommon: 1.22, rare: 1.58, epic: 2, legendary: 2.6 }[base.rarity] || 1.15);
     assert.equal(quote, Math.ceil(raw * (1 + WEAPON_FINISH_PRICE_BONUS_V188[weapon.mark]) / 10) * 10, weapon.id);
     const basePrice = getProcurementQuote(save, 'weapon', base).credits;
     assert.ok(quote >= basePrice * (1 + WEAPON_FINISH_PRICE_BONUS_V188[weapon.mark]) - 10 && quote <= basePrice * (1 + WEAPON_FINISH_PRICE_BONUS_V188[weapon.mark]) + 10, weapon.id);

@@ -1,5 +1,6 @@
 import { APP_RELEASE_V143 } from './release-info-v143.js';
 import { buildMireCampaignsV143, validateMireCampaignsV143 } from './mire-settings-v143.js';
+import { WEAPONS } from './weapons-v188.js'; // V188 spec 022: magazines with a published figure
 import { WORLDS } from './worlds-v188.js'; // V188 spec 016: the core catalogue and the places of the annex campaigns
 import {
   WORLDS as CORE_WORLDS,
@@ -27,7 +28,7 @@ import { ANNEX_CATALOG_V188 } from './annex-missions-v188.js';
 import { WORLD_MISSION_CATALOG_V188 } from './world-missions-v188.js';
 
 export * from './content-core-v50.js';
-export { WORLDS };
+export { WORLDS, WEAPONS };
 
 export const CAMPAIGNS = Object.freeze([...buildCampaignsWithSpecialOperationsV67(buildMireCampaignsV143(CORE_CAMPAIGNS, CORE_WORLDS)), BLACK_COCOON_CAMPAIGN_V121, APC_CONVOY_CAMPAIGN_V121, C12_HORDE_CAMPAIGN_V121, ARCHIVE_RELAY_CAMPAIGN_V122, ...NEW_SPECIAL_CAMPAIGNS_V131, ...STATION_CAMPAIGNS_V188, ...ASPHODELE_CAMPAIGNS_V188, ...ACT5_CAMPAIGNS_V188, ...COLONY_CAMPAIGNS_V188, ...ARBITER_CAMPAIGNS_V190, ...QUEENS_CAMPAIGNS_V188, FIORINA_CAMPAIGN_V114, ...ADDED_CAMPAIGNS_V188, ...ANNEX_CATALOG_V188, ...WORLD_MISSION_CATALOG_V188]);
 export const CONTENT_COUNTS = Object.freeze({ ...CORE_CONTENT_COUNTS, campaigns: CAMPAIGNS.length, worlds: WORLDS.length });

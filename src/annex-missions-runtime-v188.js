@@ -9,11 +9,11 @@ import { colonySpawnXV188 } from './colony-mission-levels-v188.js';
 import { currentLanguageV185 } from './i18n-v185.js';
 import { ANNEX_RULES_V188 as R, annexMissionSpecV188, annexTriageQueueV188, annexTriageRecordV188, stepAnnexExposureV188, annexGravityV188, annexWaterV188, annexResultRecordV188 } from './annex-missions-v188.js';
 import { MIRE_PROTOCOL_RULES_V188 as PROTOCOLS, mireProtocolDamageV188 } from './mire-protocols-v188.js';
-import { WEAPONS } from './content-core-v50.js';
+import { WEAPONS } from './weapons-v188.js';
 import { loadPlayerCostumeAssetsV119 } from './player-costume-skins-v119.js';
 import { getCostumeOutfitV165 } from './player-costume-outfits-v165.js';
 import { worldMissionSpecV188 } from './world-missions-v188.js';
-import { drawAnnexWorldV188, drawAnnexAdversaryV188, drawAnnexHudV188, drawAnnexLoaderV188 } from './annex-art-v188.js';
+import { drawAnnexWorldV188, drawAnnexAdversaryV188, drawAnnexHudV188, drawAnnexLoaderV188, drawAnnexCageV188, drawAnnexWallV188 } from './annex-art-v188.js';
 
 const clone = value => JSON.parse(JSON.stringify(value));
 const centre = actor => actor.x + (actor.w || 0) / 2;
@@ -23,9 +23,6 @@ const english = () => { try { return currentLanguageV185() === 'en'; } catch { r
 const PERSONA_COSTUME = 'franchise-nostromo-crew';
 /** Spec 021: weapons of the works that have no picture of their own yet are held with the picture of the nearest one of the
  * same family; without a picture the whole character falls back to the marine. Name, damage and ammunition stay theirs. */
-const HELD_LIKE_V188 = Object.freeze({ 'weapon-194-hicks-ithaca-37-shotgun': 'weapon-007-m37a2-pump-shotgun', 'weapon-195-sevastopol-pump-shotgun': 'weapon-007-m37a2-pump-shotgun', 'weapon-206-vriess-collapsible-shotgun': 'weapon-007-m37a2-pump-shotgun',
-  'weapon-196-sevastopol-flamethrower': 'weapon-006-m240-incinerator-unit', 'weapon-210-prometheus-flamethrower': 'weapon-006-m240-incinerator-unit',
-  'weapon-266-ripley-m41a-m240-combination': 'weapon-001-m41a-pulse-rifle', 'weapon-281-rain-jacksons-star-pulse-rifle': 'weapon-017-f44aa-pulse-rifle' });
 /** Spec 021: the power loader of a faithful archive (P-5000): a slow, sheltered body that strikes with its claws. [PROPOSÉ] values. */
 export const ANNEX_LOADER_V188 = Object.freeze({ reach: 190, period: .7, damage: 21, noise: 1500, taken: .45, speed: .72, push: 26, seat: 82 });
 /** The work's own people beside the player: crew records of the archive only, never those of the Tantalus. */
@@ -226,12 +223,6 @@ export function withAnnexMissionsV188(Base) {
     }
     melee(actor = this.player) { return this.annexLoaderV188(actor) ? this.strikeAnnexLoaderV188(actor) : super.melee(actor); }
     fire(actor = this.player) { return this.annexLoaderV188(actor) ? this.strikeAnnexLoaderV188(actor) : this.annexUnarmedV188(actor) ? false : this.repelAnnexHunterV188(actor, actor?.ammo, super.fire(actor)); }
-    heldWeaponDescriptorV125(actor = this.player) {
-      const held = super.heldWeaponDescriptorV125?.(actor) ?? null, like = this.annexMissionV188?.spec.env.persona && HELD_LIKE_V188[held?.id];
-      return like ? WEAPONS.find(entry => entry.id === like) || held : held;
-    }
-    /** The drawn stand-in replaces the arsenal's own placeholder: never both. */
-    drawArsenalPlaceholdersV188(ctx) { if (!(this.annexMissionV188?.spec.env.persona && HELD_LIKE_V188[this.annexMissionV188.spec.env.weapon])) return super.drawArsenalPlaceholdersV188?.(ctx); }
     repelAnnexHunterV188(actor, ammo, result) {
       const m = this.annexMissionV188, h = m?.runtime.hunter, reach = m?.spec.env.hunter?.repel;
       if (actor?.ammo < ammo && h && reach && (h.x - centre(actor)) * (actor.facing < 0 ? -1 : 1) > 0 && Math.abs(h.x - centre(actor)) < reach) h.flee = 1.6;
@@ -251,6 +242,7 @@ export function withAnnexMissionsV188(Base) {
       // A character of the work does not fall where the work keeps them standing.
       for (const actor of m.spec.env.squad ? this.squadActors || [] : []) if (actor.alive && !actor.downed) actor.health = Math.max(actor.health, actor.maxHealth * .4);
       if (m.message && (m.message.until -= dt) <= 0) m.message = null;
+      this.updateAnnexWallsV188(dt);
       this.stepAnnexHoldV188(dt); this.stepAnnexStopV188(dt);
       if (alive) { this.updateAnnexExposureV188(dt); this.updateAnnexColdV188(dt); this.updateAnnexBreathV188(dt); this.updateAnnexHunterV188(dt); }
       if (this.annexMissionV188 !== m || this.annexPhaseV188() !== ph) return result; // the phase moved on or started again
@@ -269,6 +261,27 @@ export function withAnnexMissionsV188(Base) {
         m.runtime.nextSpawnAt = m.runtime.phaseElapsed + (this.authoredSpawnIntervalV188?.(ph.spawn.every, false) ?? ph.spawn.every);
       }
       return result;
+    }
+    // —— Moving walls (§18) ——
+    updateAnnexWallsV188(dt) {
+      const m = this.annexMissionV188, list = m.spec.env.walls, W = R.walls;
+      if (!list) return;
+      m.walls ||= list.map(([at, step], index) => { const x = m.places.at(at), ground = m.places.groundAt(x);
+        return { step: step || null, x, ground, clock: index * 2.6, shut: 0, jammed: false, warn: false,
+          body: { id: `annex-wall-${index + 1}`, x: x - W.width / 2, y: ground - W.height, w: W.width, h: W.height, annexWallV188: true } }; });
+      const bodies = [this.player, this.coop, ...(this.squadActors || []), ...(this.enemies || [])].filter(actor => actor?.alive !== false && Number.isFinite(actor?.x));
+      const walking = m.progress.followers.filter(f => f.state === 'follow');
+      for (const wall of m.walls) {
+        wall.jammed ||= Boolean(wall.step && m.progress.done.includes(wall.step));
+        const under = bodies.some(actor => Math.abs(centre(actor) - wall.x) < (W.width + actor.w) / 2 + W.sense && feet(actor) > wall.body.y && actor.y < wall.ground);
+        const led = walking.some(f => Math.abs(f.x - wall.x) < W.followers);
+        wall.clock = (wall.clock + dt) % (W.open + W.shut);
+        const wanted = !wall.jammed && !led && wall.clock >= W.open && !(under && wall.shut < 1);
+        wall.warn = !wall.jammed && wall.clock >= W.open - W.warn;
+        wall.shut = Math.max(0, Math.min(1, wall.shut + (wanted ? dt : -dt) / W.slide));
+        const solid = wall.shut >= .5 && !(under && wall.shut < 1);
+        if (solid !== this.walls.includes(wall.body)) this.walls = solid ? [...this.walls, wall.body] : this.walls.filter(item => item !== wall.body);
+      }
     }
     annexContactsV188(tag = null) { return (this.enemies || []).filter(enemy => enemy.alive && enemy.annexV188 && (tag === null || enemy.annexV188.tag === tag)); }
 
@@ -294,9 +307,29 @@ export function withAnnexMissionsV188(Base) {
       const entry = this.annexPhaseV188().steps.find(item => item.key === holding.step);
       if (entry) this.completeAnnexStepV188(entry);
     }
+    // —— Live capture (§14, §16): the animal is worn down, not killed, then taken on the catch pole ——
+    annexSpecimenV188(actor = null) {
+      const open = this.annexMissionV188 && this.annexOpenStepV188();
+      if (!open?.live) return null;
+      const body = this.annexContactsV188(open.key)[0] || null;
+      return !actor || !body ? body : body.annexV188.weak && !(body.annexGraceV188 > 0) && Math.abs(centre(body) - centre(actor)) <= R.capture.reach && Math.abs(feet(body) - feet(actor)) < 60 ? body : null;
+    }
+    applyEnemyDamage(enemy, amount, source = {}) {
+      if (!enemy || !this.annexMissionV188 || enemy !== this.annexSpecimenV188()) return super.applyEnemyDamage(enemy, amount, source);
+      const mine = !source?.owner || source.owner === this.player || source.owner === this.coop;
+      const margin = enemy.health - enemy.maxHealth * R.capture.spare;
+      if (!mine && margin < 2) return 0; // a hit always takes at least one point
+      const result = super.applyEnemyDamage(enemy, mine ? amount : Math.min(amount, margin * .5), source);
+      if (enemy.alive && !enemy.annexV188.weak && enemy.health <= enemy.maxHealth * R.capture.weak) {
+        enemy.annexV188.weak = true; enemy.speed *= R.capture.slow; enemy.staggerClock = Math.max(enemy.staggerClock || 0, 1.2);
+        this.annexSayV188(pick('Il est à bout. Cessez le feu : la perche !', 'It is spent. Cease fire: the pole!'), 4);
+      }
+      return result;
+    }
     // —— Stop command (§15.10): a synthetic is shut down, standing, without being destroyed ——
     annexStoppableV188(actor) {
       const m = this.annexMissionV188;
+      if (actor?.alive && m && this.annexOpenStepV188()?.live) return this.annexSpecimenV188(actor);
       if (!m?.spec.env.stop || !actor?.alive) return null;
       return this.annexContactsV188().filter(enemy => enemy.biology === 'synthetic' && enemy.annexV188.tag !== 'boss' && !(enemy.annexGraceV188 > 0) && Math.abs(centre(enemy) - centre(actor)) <= R.stop.reach && Math.abs(feet(enemy) - feet(actor)) < 60)
         .sort((a, b) => Math.abs(centre(a) - centre(actor)) - Math.abs(centre(b) - centre(actor)))[0] || null;
@@ -307,15 +340,17 @@ export function withAnnexMissionsV188(Base) {
       const enemy = this.annexStoppableV188(this.player);
       if (!enemy || enemy.id !== stopping.id || !this.keys?.has('KeyE')) { m.runtime.stopping = null; return; }
       if (this.annexInterruptedV188()) { stopping.value = 0; return; }
-      if ((stopping.value += dt / R.stop.seconds) < 1) return;
+      const caged = Boolean(enemy.annexV188.weak);
+      if (caged) enemy.staggerClock = Math.max(enemy.staggerClock || 0, .3); // held at the end of the pole, it cannot strike
+      if ((stopping.value += dt / (caged ? R.capture : R.stop).seconds) < 1) return;
       m.runtime.stopping = null;
       enemy.alive = false; enemy.annexV188.stopped = true;
       this.enemies = this.enemies.filter(item => item !== enemy);
-      m.statues.push({ id: `stopped-${m.progress.stopped}`, x: centre(enemy), enemyId: enemy.annexV188.enemyId, off: true });
+      m.statues.push({ id: `stopped-${m.progress.stopped}`, x: centre(enemy), enemyId: enemy.annexV188.enemyId, off: true, caged });
       m.progress.stopped += 1;
       const wave = m.runtime.waves[enemy.annexV188.tag]; if (wave) wave.stopped = (wave.stopped || 0) + 1;
-      this.annexSayV188(pick('Unité à l’arrêt.', 'Unit shut down.'), 2);
-      this.onEvent?.({ type: 'annex-synthetic-stopped-v188', mission: m.id, total: m.progress.stopped });
+      this.annexSayV188(caged ? pick('Cage fermée. Vivant.', 'Cage closed. Alive.') : pick('Unité à l’arrêt.', 'Unit shut down.'), 2);
+      this.onEvent?.({ type: caged ? 'annex-specimen-captured-v188' : 'annex-synthetic-stopped-v188', mission: m.id, total: m.progress.stopped });
     }
 
     // —— Exposure, urns, cold ——
@@ -420,7 +455,7 @@ export function withAnnexMissionsV188(Base) {
     updateAnnexClearV188(entry) {
       const m = this.annexMissionV188, wave = m.runtime.waves[entry.key] ||= { spawned: 0, retry: 0 };
       const alive = this.annexContactsV188(entry.key).length, out = wave.spawned - alive, done = entry.stopOnly ? wave.stopped || 0 : out;
-      if (entry.stopOnly && out > (wave.stopped || 0) + (wave.broken || 0)) { wave.broken = (wave.broken || 0) + 1; this.annexSayV188(pick('Détruite. Il la fallait entière : une autre approche.', 'Destroyed. It was needed whole: another one is coming.'), 4); }
+      if (entry.stopOnly && out > (wave.stopped || 0) + (wave.broken || 0)) { wave.broken = (wave.broken || 0) + 1; this.annexSayV188(entry.live ? pick('Mort. Il le fallait vivant : un autre approche.', 'Dead. It was needed alive: another one is coming.') : pick('Détruite. Il la fallait entière : une autre approche.', 'Destroyed. It was needed whole: another one is coming.'), 4); }
       m.progress.counts[entry.key] = Math.min(entry.count, done);
       if (done >= entry.count) { this.completeAnnexStepV188(entry); return; }
       const wanted = entry.stopOnly ? entry.count + (wave.broken || 0) : entry.count;
@@ -530,7 +565,7 @@ export function withAnnexMissionsV188(Base) {
       }
       if (m.spec.env.decon && !m.spec.env.cold && (pr.exposure > 0 || pr.filter < m.filterMax)) for (const at of m.spec.env.decon) add('decon', p.at(at), `${pick('DÉCONTAMINATION', 'DECONTAMINATION')} · ${percent('decon')}`, { decon: true, seconds: R.exposure.deconSeconds }, R.exposure.deconReach);
       const unit = this.annexStoppableV188(actor);
-      if (unit) list.push({ kind: 'annex-mission-v188', category: 'action', key: `stop:${unit.id}`, target: unit, distance: Math.max(1, Math.abs(centre(unit) - centre(actor)) - 40), hold: true, prompt: `${pick('COMMANDE D’ARRÊT', 'STOP COMMAND')} · ${Math.round((m.runtime.stopping?.id === unit.id ? m.runtime.stopping.value : 0) * 100)} %`, data: { stop: unit.id } });
+      if (unit) list.push({ kind: 'annex-mission-v188', category: 'action', key: `stop:${unit.id}`, target: unit, distance: Math.max(1, Math.abs(centre(unit) - centre(actor)) - 40), hold: true, prompt: `${unit.annexV188.weak ? pick('PASSER LA PERCHE', 'USE THE CATCH POLE') : pick('COMMANDE D’ARRÊT', 'STOP COMMAND')} · ${Math.round((m.runtime.stopping?.id === unit.id ? m.runtime.stopping.value : 0) * 100)} %`, data: { stop: unit.id } });
       return list.sort((a, b) => a.distance - b.distance);
     }
     interactionCandidatesV188(actor = this.player) {
@@ -579,7 +614,9 @@ export function withAnnexMissionsV188(Base) {
       if (m.runtime.hunter && !m.runtime.hunter.passive) lines.push(m.runtime.hunter.cloak ? pick('NE VOUS RETOURNEZ PAS · FUYEZ', 'DO NOT TURN AROUND · RUN') : m.spec.env.hunter.repel ? pick('ELLE NE MEURT PAS · TIREZ POUR LA FAIRE RECULER', 'IT WILL NOT DIE · FIRE TO DRIVE IT BACK') : pick('AUCUNE ARME NE L’ARRÊTE · FUYEZ VERS LA PORTE', 'NO WEAPON STOPS HIM · RUN FOR THE DOOR'));
       const d = m.runtime.defence;
       if (d) lines.push(d.inside ? `${pick('TENIR', 'HOLD')} ${Math.ceil(d.remaining)} s` : pick('REVENEZ DANS LA ZONE À TENIR', 'GET BACK TO THE ZONE'));
-      if (open?.kind === 'clear') lines.push(`${open.stopOnly ? pick('UNITÉS ARRÊTÉES', 'UNITS STOPPED') : pick('CONTACTS', 'CONTACTS')} ${pr.counts[open.key] || 0}/${open.count}`);
+      const specimen = this.annexSpecimenV188();
+      if (specimen) lines.push(specimen.annexV188.weak ? pick('À BOUT · APPROCHEZ, MAINTENEZ E', 'SPENT · CLOSE IN, HOLD E') : `${pick('AFFAIBLIR SANS TUER', 'WEAKEN, DO NOT KILL')} · ${Math.round(specimen.health / specimen.maxHealth * 100)} %`);
+      if (open?.kind === 'clear') lines.push(`${open.live ? pick('CAPTURÉS', 'CAPTURED') : open.stopOnly ? pick('UNITÉS ARRÊTÉES', 'UNITS STOPPED') : pick('CONTACTS', 'CONTACTS')} ${pr.counts[open.key] || 0}/${open.count}`);
       if (open?.kind === 'escort') { const mine = pr.followers.filter(f => f.step === open.key); lines.push(`${pick('ARRIVÉS', 'ARRIVED')} ${mine.filter(f => f.state === 'aboard').length}/${mine.length}${open.limit ? ` · ${Math.max(0, Math.ceil(open.limit - m.runtime.escortClock))} s` : ''}`); }
       if (open?.kind === 'triage') lines.push(`${pick('EXAMINÉS', 'EXAMINED')} ${pr.queue.filter(q => q.state !== 'waiting' && q.state !== 'tested').length}/${pr.queue.length}`);
       if (m.spec.env.decon && !m.spec.env.cold) lines.push(`${pick('EXPOSITION', 'EXPOSURE')} ${Math.round(pr.exposure)} % · ${pick('FILTRE', 'FILTER')} ${Math.round(pr.filter / m.filterMax * 100)} %`);
@@ -604,6 +641,7 @@ export function withAnnexMissionsV188(Base) {
     drawForgeNpcsV158(ctx) {
       super.drawForgeNpcsV158?.(ctx);
       const m = this.annexMissionV188;
+      if (m?.walls && ctx) for (const wall of m.walls) drawAnnexWallV188(ctx, wall, this.animationTime || 0);
       if (m && ctx) drawAnnexWorldV188(ctx, { mission: m, phase: this.annexPhaseV188(), open: this.annexOpenStepV188(), time: this.animationTime || this.mission?.elapsed || 0, camera: this.camera, rules: R, english: english(),
         drawStatue: statue => this.drawAnnexStatueV188(ctx, statue), drawHunter: hunter => this.drawAnnexHunterV188(ctx, hunter) });
     }
@@ -615,6 +653,7 @@ export function withAnnexMissionsV188(Base) {
         Object.assign(statue.body, { vx: 0, alert: false, facing: statue.x % 2 ? 1 : -1 });
       }
       ctx.save(); try { if (statue.off) ctx.globalAlpha = .72; super.drawEnemy(ctx, statue.body); } finally { ctx.restore(); }
+      if (statue.caged) drawAnnexCageV188(ctx, statue.x, m.places.groundAt(statue.x), statue.body.w, statue.body.h);
     }
     /** Spec 021: a creature in pursuit, drawn with its own picture (the Queen by default). */
     drawAnnexHunterV188(ctx, hunter) {

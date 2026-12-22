@@ -50,6 +50,13 @@ garde la règle. Elles restent lisibles
 par le stand de tir. Les numéros 194–196
 évitent 191, réservé comme numéro inconnu par le test V124.
 
+**Spec 022 (22 décembre 2026).** Les onze silhouettes de classe sont redessinées. En mission,
+l’arme sans plaque est tenue avec la plaque de sa parente la plus proche
+(`src/held-weapon-standins-v188.js`, correspondances [PROPOSÉ]) : une seule arme dans les
+mains, au lieu du fusil intégré au corps sous une silhouette flottante. Nom, chiffres et sons
+restent ceux de l’arme ; sa forme exacte reste à dessiner. Huit modèles de base et leurs
+finitions portent les chargeurs publiés (`src/weapons-v188.js`).
+
 | ID | Arme | Source citée | Documenté | Adapté [PROPOSÉ] | À définir |
 | --- | --- | --- | --- | --- | --- |
 | weapon-194-hicks-ithaca-37-shotgun | Hicks Ithaca 37 Shotgun | *Aliens* (1986) à l’écran ; identification de l’accessoire par l’IMFDB (https://www.imfdb.org/wiki/Aliens, https://www.imfdb.org/wiki/Ithaca_37_%22Stakeout%22) et le wiki AVP — sources **secondaires** | fusil à pompe, alimentation tube (mécanisme de l’arme réelle) | capacité 4, cadence 1,5/s, dégâts, rechargement 2,6 s | Stakeout d’usine ou modèle long recoupé (débattu) ; chambrage 12 ga [À VÉRIFIER] ; plaque native |

@@ -5,7 +5,7 @@ import { originV188, ORIGIN_CLUES_V188 } from './run-options-v188.js';
 import { currentLanguageV185 } from './i18n-v185.js';
 import { measureThreatV188, registerAmmoFactorV188, registerResourcesV188, registerResourceLineV188,
   missionLoadoutVerdictV188, missionRegisterProfileV188 } from './mission-register-v188.js';
-import { WEAPONS } from './content-core-v50.js';
+import { WEAPONS } from './weapons-v188.js';
 import { getPlaceableDefinitionV86 } from './placeables-state-v86.js';
 
 const REGISTER_NAMES_V188 = Object.freeze({ horror: ['Horreur', 'Horror'], tension: ['Tension', 'Tension'], action: ['Action', 'Action'], calm: ['Calme', 'Calm'] });

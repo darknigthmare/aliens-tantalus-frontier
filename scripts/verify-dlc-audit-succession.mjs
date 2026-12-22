@@ -1346,6 +1346,9 @@ import { SAURIA_LANDSCAPE_BASELINE_20261224, SAURIA_LANDSCAPE_SUCCESSORS_2026122
 // BEGIN POST-PASSE-12 IMPORT ECHO_BASIN_AIR_SUCCESSORS_20261225
 import { ECHO_BASIN_AIR_BASELINE_20261225, ECHO_BASIN_AIR_SUCCESSORS_20261225, reviewedEchoBasinAir20261225 } from './audit-dlc-avp-2004-20261125.mjs';
 // END POST-PASSE-12 IMPORT ECHO_BASIN_AIR_SUCCESSORS_20261225
+// BEGIN POST-PASSE-12 IMPORT WEAPON_FIGURES_SUCCESSORS_20261226
+import { WEAPON_FIGURES_BASELINE_20261226, WEAPON_FIGURES_SUCCESSORS_20261226, reviewedWeaponFigures20261226 } from './audit-dlc-avp-2004-20261125.mjs';
+// END POST-PASSE-12 IMPORT WEAPON_FIGURES_SUCCESSORS_20261226
 function readCurrent(path) {
   const head = readLive(path);
   const bytes = Object.hasOwn(biblesPublishedRecovery, path) ? publishedBeforeBibles(path, head)
@@ -3702,3 +3705,33 @@ test('post-passe-12 tail link ECHO_BASIN_AIR_SUCCESSORS_20261225 admits exactly 
   assert.equal(verifyLatest().successors, verifiedPaths.length);
 });
 // END POST-PASSE-12 TEST ECHO_BASIN_AIR_SUCCESSORS_20261225
+
+// BEGIN POST-PASSE-12 TEST WEAPON_FIGURES_SUCCESSORS_20261226
+test('post-passe-12 tail link WEAPON_FIGURES_SUCCESSORS_20261226 admits exactly its reviewed bytes', () => {
+  assert.equal(WEAPON_FIGURES_BASELINE_20261226, 'afd791517fd35d8780078999f26cb538f82f720c');
+  assert.deepEqual(Object.keys(WEAPON_FIGURES_SUCCESSORS_20261226), ["docs/development/ARSENAL_COMPLETION_V188.md", "docs/development/QUESTIONS_PROPRIETAIRE_V188.md", "docs/narrative/CAMPAGNE_PRINCIPALE.md", "package.json", "scripts/verify-audit-v143.mjs", "scripts/verify-dev-tools-v188.mjs", "scripts/verify-owner-decisions-20261129-v188.mjs", "scripts/verify-public-release-v86.mjs", "scripts/verify-vfx-v188.mjs", "scripts/verify-weapon-arsenal-v188.mjs", "scripts/verify-weapon-franchise-v188.mjs", "src/catalog-ui-v62.js", "src/content.js", "src/legacy-operations-v131.js", "src/save.js", "src/vfx-slots-v188.js", "src/vfx-v188.js", "src/weapon-arsenal-runtime-v188.js", "src/weapon-feed-admission-v193.js", "src/weapon-presentation-profiles-v124.js", "sw.js"]);
+  for (const [path, receipt] of Object.entries(WEAPON_FIGURES_SUCCESSORS_20261226)) {
+    assert.ok(Object.isFrozen(receipt), path);
+    for (const predecessor of [receipt.previousSha256, ...(receipt.alternateSha256s || [])])
+      assert.equal(reviewedWeaponFigures20261226(path, predecessor), receipt.currentSha256, path);
+    for (const digest of [receipt.currentSha256, '0'.repeat(64), undefined])
+      assert.throws(() => reviewedWeaponFigures20261226(path, digest), /Broken weapon\-figures source chain/, path);
+    const live = sha(readHead(path)), before = beforeAfterPasse12(path, live);
+    assert.equal(sha(readBeforePostPasse12Links20261205(path, receipt.previousSha256)), receipt.previousSha256, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      assert.equal(sha(readCurrent(path)), before, path);
+      assert.equal(advanceAfterPasse12(path, before), live, path);
+    }
+    assert.equal(advancePostPasse12After20261205(path, receipt.previousSha256), live, path);
+    for (const predecessor of receipt.alternateSha256s || [])
+      assert.equal(sha(readBeforePostPasse12Links20261205(path, predecessor)), predecessor, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      for (const digest of [receipt.previousSha256, receipt.currentSha256])
+        assert.deepEqual(runtimeViewLatest({[path]: digest}), {[path]: live}, path);
+      assert.throws(() => verifyLatest(candidate => candidate === path ? Buffer.concat([readHead(candidate), Buffer.from(' ')]) : readHead(candidate)),
+        /Unreviewed/, path);
+    }
+  }
+  assert.equal(verifyLatest().successors, verifiedPaths.length);
+});
+// END POST-PASSE-12 TEST WEAPON_FIGURES_SUCCESSORS_20261226

@@ -1,4 +1,5 @@
-import { CREW, WEAPONS } from './content-core-v50.js';
+import { CREW } from './content-core-v50.js';
+import { WEAPONS } from './weapons-v188.js';
 import { RECRUIT_GEAR_CATALOG_V85, resolveCrewDefinitionV85 } from './crew-recruitment-v85.js';
 import { captureTacticalReloadV77, restoreTacticalReloadV77, updateTacticalReloadV77 } from './tactical-reload-v77.js';
 import { sanitizeEcho9AppearanceV110 } from './echo9-personnel-v110.js';

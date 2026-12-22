@@ -85,6 +85,11 @@ test('pool: preallocated, capped, recycled; decals capped, merged and evicted', 
   assert.equal(decals.decals.length, 1); assert.equal(decals.stats.decalsMerged, 1);
   for (let i = 0; i < 40; i++) addVfxDecalV188(decals, 1000 + i * 100, 500, 16);
   assert.equal(decals.decals.length, VFX_V188.decalCap); assert.ok(decals.stats.decalsEvicted > 0);
+  // White synthetic fluid pools apart from an acid burn at the same place, and never smokes.
+  const fluid = createVfxPoolV188(); let smoke = 0; addVfxDecalV188(fluid, 100, 500, 16, 'synthetic-pool'); addVfxDecalV188(fluid, 104, 500, 16);
+  assert.deepEqual(fluid.decals.map(d => d.slot), ['synthetic-pool', 'acid-burn']); fluid.decals.pop();
+  for (let i = 0; i < 60; i++) stepVfxPoolV188(fluid, 1 / 30, { onDecalSmoke: () => smoke++ });
+  assert.equal(smoke, 0); assert.equal(VFX_KINDS_V188.synthetic.lands, true); assert.equal(VFX_KINDS_V188.blood.lands, false);
   // A landing acid drop calls back exactly once.
   const landing = createVfxPoolV188(); let landed = 0;
   spawnVfxParticleV188(landing, 'acid', 0, 0, 0, 50, 2, 3, { floorY: 20 });

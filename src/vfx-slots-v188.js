@@ -34,6 +34,8 @@ export const VFX_SLOTS_V188 = Object.freeze([
     'Small dark red blood droplets, round, side view; transparent background.'),
   slot('impact-synthetic', 'world-fx', 16, 16, 'Synthetic hit: milky white fluid droplets.',
     'Milky white synthetic fluid droplets, as the android fluid of Alien (1979) and Aliens (1986); transparent background.'),
+  slot('synthetic-pool', 'decal', 48, 12, 'White fluid pooled under a synthetic; it spreads, then dries and fades.',
+    'Flat pool of milky white synthetic fluid seen from the side of a deck, soft highlights, as the android fluid of Alien (1979) and Aliens (1986); transparent background.'),
   slot('acid-burn', 'decal', 48, 12, 'Floor burn left where acid blood lands; smokes, then cools and fades.',
     'Top-down-ish strip of deck plate eaten through by acid: blackened pitted hole with a yellow-green bubbling rim, as acid blood burning through deck plates in Alien (1979) and Aliens (1986); transparent background.'),
   slot('acid-smoke', 'world-fx', 22, 22, 'Acrid smoke rising from an acid burn.',
@@ -117,6 +119,12 @@ export const VFX_FALLBACKS_V188 = Object.freeze({
   'impact-acid'(ctx, t, s) { ctx.fillStyle = '#c4e04a'; ctx.beginPath(); ctx.moveTo(0, -s); ctx.lineTo(s * .7, 0); ctx.lineTo(0, s); ctx.lineTo(-s * .7, 0); ctx.closePath(); ctx.fill(); },
   'impact-blood'(ctx, t, s) { ctx.fillStyle = '#7d1a16'; ctx.beginPath(); ctx.arc(0, 0, s, 0, TAU); ctx.fill(); },
   'impact-synthetic'(ctx, t, s) { ctx.fillStyle = '#ece8da'; ctx.beginPath(); ctx.arc(0, 0, s, 0, TAU); ctx.fill(); ctx.strokeStyle = '#8b8a80'; ctx.lineWidth = .8; ctx.stroke(); },
+  'synthetic-pool'(ctx, t, s) {
+    const w = s * (.6 + .4 * Math.min(1, t * 8)); // it spreads during the first two seconds
+    ctx.fillStyle = '#c9c5b6'; ctx.beginPath(); ctx.ellipse(0, .6, w * .5, 2.6, 0, 0, TAU); ctx.fill();
+    ctx.fillStyle = '#f1eee2'; ctx.beginPath(); ctx.ellipse(-w * .05, 0, w * .42, 1.7, 0, 0, TAU); ctx.fill();
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(-w * .26, -.9, w * .18, .8);
+  },
   'acid-burn'(ctx, t, s, p) {
     const w = s, glow = Math.max(0, 1 - t * 2.2);
     ctx.fillStyle = '#121310'; ctx.beginPath(); ctx.ellipse(0, 0, w / 2, 3.2, 0, 0, TAU); ctx.fill();

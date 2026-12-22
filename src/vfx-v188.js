@@ -22,7 +22,7 @@ export const VFX_V188 = Object.freeze({
 const TAU = Math.PI * 2;
 const finite = (n, fallback = 0) => Number.isFinite(n) ? n : fallback;
 
-// slot, gravity (px/s²), drag (1/s), base alpha, additive, oriented along velocity/angle, lands (acid burn)
+// slot, gravity (px/s²), drag (1/s), base alpha, additive, oriented along velocity/angle, lands (acid burn, synthetic pool)
 const kind = (slot, gravity, drag, alpha, additive = false, oriented = false, lands = false) => Object.freeze({ slot, gravity, drag, alpha, additive, oriented, lands });
 export const VFX_KINDS_V188 = Object.freeze({
   'muzzle-star': kind('muzzle-star', 0, 0, 1, true, true),
@@ -33,7 +33,7 @@ export const VFX_KINDS_V188 = Object.freeze({
   'panel-spark': kind('panel-spark', 520, .6, 1, true, true),
   acid: kind('impact-acid', 900, .4, 1, false, false, true),
   blood: kind('impact-blood', 900, .4, .95),
-  synthetic: kind('impact-synthetic', 900, .4, .95),
+  synthetic: kind('impact-synthetic', 900, .4, .95, false, false, true), // the white fluid pools where it lands
   'acid-smoke': kind('acid-smoke', -42, 1.2, .3),
   fireball: kind('explosion-fireball', 0, 0, 1, true),
   'explosion-smoke': kind('explosion-smoke', -26, 1.1, .5),
@@ -63,14 +63,14 @@ export function spawnVfxParticleV188(pool, type, x, y, vx = 0, vy = 0, life = .3
   pool.stats.spawned++; pool.stats.byKind[type] = (pool.stats.byKind[type] || 0) + 1; return p;
 }
 
-export function addVfxDecalV188(pool, x, y, width = 18) {
+export function addVfxDecalV188(pool, x, y, width = 18, slot = 'acid-burn') {
   if (!pool || !Number.isFinite(x) || !Number.isFinite(y) || pool.decalCap <= 0) return null;
-  const near = pool.decals.find(d => Math.abs(d.y - y) < 3 && Math.abs(d.x - x) < VFX_V188.decalMergePx + d.w / 2);
+  const near = pool.decals.find(d => d.slot === slot && Math.abs(d.y - y) < 3 && Math.abs(d.x - x) < VFX_V188.decalMergePx + d.w / 2);
   if (near) { // a second drop widens and re-heats the same burn instead of stacking a new one
     near.w = Math.min(VFX_V188.decalMaxWidth, near.w + width * .35); near.age = Math.min(near.age, 1); pool.stats.decalsMerged++; return near;
   }
   if (pool.decals.length >= pool.decalCap) { pool.decals.shift(); pool.stats.decalsEvicted++; }
-  const decal = { x, y, w: width, age: 0, smoke: 0, seed: ++pool.serial };
+  const decal = { slot, x, y, w: width, age: 0, smoke: 0, seed: ++pool.serial };
   pool.decals.push(decal); pool.stats.decals++; return decal;
 }
 
@@ -96,7 +96,7 @@ export function stepVfxPoolV188(pool, dt, { onLand = null, onDecalSmoke = null }
   for (let i = pool.decals.length - 1; i >= 0; i--) {
     const d = pool.decals[i]; d.age += dt;
     if (d.age >= VFX_V188.decalSeconds) { pool.decals.splice(i, 1); continue; }
-    if (d.age < VFX_V188.decalSmokeSeconds && (d.smoke -= dt) <= 0) { d.smoke = .28; onDecalSmoke?.(d); }
+    if (d.slot === 'acid-burn' && d.age < VFX_V188.decalSmokeSeconds && (d.smoke -= dt) <= 0) { d.smoke = .28; onDecalSmoke?.(d); }
   }
 }
 
@@ -138,7 +138,7 @@ export function drawVfxDecalsV188(ctx, pool, view, options = {}) {
     if (!inView(d.x, d.y, d.w + VFX_V188.viewportMargin, view)) { pool.stats.culled++; continue; }
     const t = d.age / VFX_V188.decalSeconds;
     ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(1, (1 - t) * 1.4)); ctx.translate(d.x, d.y);
-    drawVfxSlotV188(ctx, 'acid-burn', t, d.w, d, options); ctx.restore(); drawn++;
+    drawVfxSlotV188(ctx, d.slot, t, d.w, d, options); ctx.restore(); drawn++;
   }
   return drawn;
 }
@@ -294,7 +294,7 @@ export function withVfxV188(Base) {
       if (!this.vfxV188Enabled || !this.vfxV188 || !this.running || this.paused || !(delta > 0)) return result;
       const dt = Math.min(VFX_V188.maxStep, delta), reduced = this.vfxReducedV188();
       stepVfxPoolV188(this.vfxV188, dt, {
-        onLand: p => { addVfxDecalV188(this.vfxV188, p.x, p.y, 10 + p.size * 3); },
+        onLand: p => { addVfxDecalV188(this.vfxV188, p.x, p.y, 10 + p.size * 3, p.kind === 'synthetic' ? 'synthetic-pool' : 'acid-burn'); },
         onDecalSmoke: d => { if (!reduced || d.seed % 2) this.vfxEmitV188('acid-smoke', d.x + (this.vfxRandomV188() - .5) * d.w * .6, d.y - 2, { angle: -Math.PI / 2, spread: .5, speed: 24, life: .9, size: 5 }); }
       });
       const screen = this.vfxScreenV188; screen.vignette = Math.max(0, screen.vignette - dt); screen.strobe += dt;

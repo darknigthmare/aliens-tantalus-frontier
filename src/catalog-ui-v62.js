@@ -23,9 +23,9 @@ import { resolveAlienBaseDossierV1, resolveAlienBaseIdentityProposalV1, resolveA
 import { resolveWeaponReferenceCoverageV122 as resolveWeaponReferenceCoverageV120 } from './weapon-reference-coverage-v122.js';
 import { groupLabelV188, catalogValueLabelV188 } from './group-glossary-v188.js';
 import { currentLanguageV185 } from './i18n-v185.js';
-import { WEAPONS as WEAPONS_V188 } from './content-core-v50.js';
-import { mountProvisionalPlaqueV188 } from './weapon-provisional-plaque-v188.js';
-import { arsenalDocumentedRateV188 } from './weapon-arsenal-v188.js';
+import { WEAPONS as WEAPONS_V188 } from './weapons-v188.js';
+import { mountProvisionalPlaqueV188 } from './weapon-class-art-v188.js';
+import { arsenalDocumentedRateV188, getArsenalProfileV188 } from './weapon-arsenal-v188.js';
 
 const importWalkV107 = id => {
   const art = getEnemyStaticPoseV96(id), walk = getEnemyImportAnimationV107(art), attack = getEnemyImportAttackV109(art);
@@ -958,9 +958,12 @@ export class CatalogWorkbenchV62 {
       const gameplaySection = this.renderSection('STATISTIQUES DE GAMEPLAY', 'gameplay');
       const gameplayData = createElement(this.document, 'dl', 'catalog-v62__data-list');
       const walk = importWalkV107(record.id);
-      appendDefinitionRows(this.document, gameplayData, !technical ? playerCatalogStatsV110(record.gameplayStats) : walk
-        ? { ...record.gameplayStats, animationStatus: walk.label, visualMode: 'Aperçu fixe du dossier ; marche animée adaptée en jeu' }
-        : record.gameplayStats, { status: 'gameplay', ...valueOptions });
+      // Spec 022: the magazine shown is the one a mission loads (one rocket per tube, six chambers), not the catalogue figure.
+      const loaded = record.catalog === 'weapons' && getArsenalProfileV188(record.id)?.feed.runtimeCapacity;
+      const stats = loaded ? { ...record.gameplayStats, magazine: loaded } : record.gameplayStats;
+      appendDefinitionRows(this.document, gameplayData, !technical ? playerCatalogStatsV110(stats) : walk
+        ? { ...stats, animationStatus: walk.label, visualMode: 'Aperçu fixe du dossier ; marche animée adaptée en jeu' }
+        : stats, { status: 'gameplay', ...valueOptions });
       gameplaySection.append(gameplayData); this.detail.append(gameplaySection);
     }
     this.renderCombatBehaviorV89(record);

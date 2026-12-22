@@ -1236,11 +1236,11 @@ export function getProcurementQuote(save, kind, item) {
   const factor = rarityFactor(item.rarity);
   if (kind === 'weapon') {
     // LD-5 (2026-11-29): a derived finish costs its base model's price + 10 / 20 / 30 % (WEAPON_FINISH_PRICE_BONUS_V188).
+    // Spec 022: a weapon whose magazine was corrected keeps its price (priceBasisV188).
     const base = item.finishV188 && WEAPONS.find((weapon) => weapon.id === item.finishV188.baseId);
-    const bonus = base ? WEAPON_FINISH_PRICE_BONUS_V188[item.mark] : undefined;
-    if (base && Number.isFinite(bonus)) return { credits: Math.ceil(((140 + base.damage * 8 + base.magazine * 2 + base.penetration * 3)
-      * rarityFactor(base.rarity) * (1 + bonus) * discount) / 10) * 10 };
-    return { credits: Math.ceil(((140 + item.damage * 8 + item.magazine * 2 + item.penetration * 3) * factor * discount) / 10) * 10 };
+    const bonus = base ? WEAPON_FINISH_PRICE_BONUS_V188[item.mark] : undefined, priced = Number.isFinite(bonus) ? base : item, basis = priced.priceBasisV188 || priced;
+    return { credits: Math.ceil(((140 + basis.damage * 8 + basis.magazine * 2 + basis.penetration * 3)
+      * rarityFactor(priced.rarity) * (1 + (Number.isFinite(bonus) ? bonus : 0)) * discount) / 10) * 10 };
   }
   if (kind === 'equipment') return { credits: Math.ceil(((100 + item.charges * 80 + item.mass * 30) * factor * discount) / 10) * 10 };
   if (kind === 'vehicle') return {
