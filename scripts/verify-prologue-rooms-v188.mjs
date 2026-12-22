@@ -180,7 +180,7 @@ test('proving ground (P-2): nine human-sized targets in three lanes, 6 to 16 m d
 test('runtime: composed in the hub chain inside the depth rooms, idempotent, inert outside the prologue', () => {
   const app = read('src/app.js');
   assert.match(app, /withForgeShipRuntimeV141\(withHubPrologueRoomsV188\(withHubEcho8LockerV188\(NativeHubGame\)\)\)/);
-  assert.match(app, /const HubGame = withPortVisitV188\(withHubArmoryStorefrontV169\(withHubDepthRoomsV188\(withHubMotionTrackerV160\(/);
+  assert.match(app, /const HubGame = withHubArmoryStorefrontV169\(withHubDepthRoomsV188\(withHubMotionTrackerV160\(/);
   class Base { createNpcs() { return [{ crewId: 'crew-02-tamsin-velez', x: 1570, w: 44, h: 92, routinePhaseV62: 'onboarding-post' }]; } update() {} statusPrompt() { return 'E — ENTRER DANS ARCHIVES'; } }
   const Hub = withHubPrologueRoomsV188(Base); assert.equal(withHubPrologueRoomsV188(Hub), Hub);
   const hub = new Hub(); hub.state = { deck: 0 }; hub.running = true;

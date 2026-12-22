@@ -408,9 +408,9 @@ const NativeHubGame = [
   withHubDestinationSignsV138, withHubNpcInterdeckRoutesV165, withHubNpcInterdeckPassageV165, withHubNpcStationRelaysV166, withHubLiftTransitV163,
   withHubVoyageV188
 ].reduce((Game, decorate) => decorate(Game), HubGameV88);
-const HubGame = withPortVisitV188(withHubArmoryStorefrontV169(withHubDepthRoomsV188(withHubMotionTrackerV160(withHubInterludeHuntV188(withForgeDecorationV141(withForgeShipRuntimeV141(withHubPrologueRoomsV188(withHubEcho8LockerV188(NativeHubGame)))))))));
+const HubGame = withHubArmoryStorefrontV169(withHubDepthRoomsV188(withHubMotionTrackerV160(withHubInterludeHuntV188(withForgeDecorationV141(withForgeShipRuntimeV141(withHubPrologueRoomsV188(withHubEcho8LockerV188(NativeHubGame))))))));
 // V188 spec 007: the Asphodèle second hub owns the location while the marine is aboard the station (outermost, like a ground location).
-const StationHubGameV188 = withHubAsphodeleV188(HubGame);
+const StationHubGameV188 = withHubAsphodeleV188(withPortVisitV188(HubGame));
 const hubEngine = new StationHubGameV188(byId('hub-canvas'), {
   audio,
   onAction: handleHubAction,

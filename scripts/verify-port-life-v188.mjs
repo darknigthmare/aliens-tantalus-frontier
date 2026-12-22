@@ -86,7 +86,7 @@ test('the hub layer: contacts, no write to the quay state, and no effect outside
   hub.player.x = 166; assert.equal(hub.nearestInteraction().action, 'port-visit:return'); hub.player.x = 2288; assert.equal(hub.nearestInteraction().action, 'port-visit:board');
   hub.start({}, { portMeridienV90: { phase: 'triage' } }); assert.equal(hub.isPortVisitV188(), false); assert.equal(hub.nearestInteraction(), 'base'); assert.equal(hub.submitPortV90('x'), false);
   const app = read('src/app.js');
-  assert.match(app, /withPortVisitV188\(withHubArmoryStorefrontV169\(/); assert.match(app, /hubEngine\.isPortVisitV188\?\.\(\)\) return \{\}/); assert.match(app, /startsWith\('port-visit:'\)/);
+  assert.match(app, /withHubAsphodeleV188\(withPortVisitV188\(HubGame\)\)/); assert.match(app, /hubEngine\.isPortVisitV188\?\.\(\)\) return \{\}/); assert.match(app, /startsWith\('port-visit:'\)/);
 });
 
 test('at night an intrusion call comes before the others (§43.3)', () => {

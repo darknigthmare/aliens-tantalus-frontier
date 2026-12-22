@@ -72,7 +72,7 @@ export function withAnnexMissionsV188(Base) {
       this.enemies = [];
       if (spec.env.persona && this.player) { this.squadActors = (this.squadActors || []).filter(actor => spec.env.squad?.some(([id]) => actor.crewId === `mire-${id}`));
         for (const actor of this.squadActors) Object.assign(actor, { spriteId: 'player.echo9-marine.locomotion', archiveUniformV188: true, archiveWeaponV188: spec.env.squad.find(([id]) => actor.crewId === `mire-${id}`)[3] || null });
-        this.player.costumeId = spec.env.costume === 'marine' ? null : PERSONA_COSTUME; if (this.player.costumeId) loadPlayerCostumeAssetsV119(this.images, PERSONA_COSTUME); }
+        this.player.costumeId = spec.env.costume === 'marine' ? null : spec.env.costume || PERSONA_COSTUME; if (this.player.costumeId) loadPlayerCostumeAssetsV119(this.images, this.player.costumeId); }
       if (this.mission?.objectives) this.mission.objectives.boss = true;
       // Spec 021: the loader and the Queen need the open deck of the film, not the template's crates between them.
       if (spec.env.loader) for (const key of ['walls', 'covers']) if (Array.isArray(this[key])) this[key] = this[key].filter(o => !(o.h <= 60 && o.y + o.h > p.groundAt(o.x + o.w / 2) - 4 && o.x + o.w > p.at(.45) && o.x < p.at(.85)));
@@ -214,7 +214,12 @@ export function withAnnexMissionsV188(Base) {
       return true;
     }
     melee(actor = this.player) { return this.annexLoaderV188(actor) ? this.strikeAnnexLoaderV188(actor) : super.melee(actor); }
-    fire(actor = this.player) { return this.annexLoaderV188(actor) ? this.strikeAnnexLoaderV188(actor) : this.annexUnarmedV188(actor) ? false : super.fire(actor); }
+    fire(actor = this.player) { return this.annexLoaderV188(actor) ? this.strikeAnnexLoaderV188(actor) : this.annexUnarmedV188(actor) ? false : this.repelAnnexHunterV188(actor, super.fire(actor)); }
+    repelAnnexHunterV188(actor, fired) {
+      const m = this.annexMissionV188, h = m?.runtime.hunter, reach = m?.spec.env.hunter?.repel;
+      if (fired && h && reach && (h.x - centre(actor)) * (actor.facing < 0 ? -1 : 1) > 0 && Math.abs(h.x - centre(actor)) < reach) h.flee = 1.6;
+      return fired;
+    }
     reload(actor = this.player) { return this.annexUnarmedV188(actor) ? false : super.reload(actor); }
     update(delta) {
       this.annexUnarmedV188(this.player);
@@ -350,6 +355,8 @@ export function withAnnexMissionsV188(Base) {
       // Spec 017: someone who watches, or crosses the place on their own business. Never a target, never an attacker.
       if (h.passive) { if (conf.speed) h.x -= conf.speed * dt; else h.facing = Math.sign(centre(this.player) - h.x) || h.facing; return; }
       const gap = centre(this.player) - h.x; h.facing = Math.sign(gap) || h.facing;
+      // Spec 021: fire does not kill it, it makes it give ground for a moment.
+      if (h.flee > 0) { h.flee -= dt; h.facing = -h.facing; h.x += h.facing * conf.speed * 1.6 * dt; return; }
       if (Math.abs(gap) > R.hunter.reach * .7) h.x += h.facing * Math.min(Math.abs(gap), conf.speed * dt);
       h.clock = Math.max(0, h.clock - dt);
       if (Math.abs(gap) <= R.hunter.reach && h.clock <= 0) { h.clock = R.hunter.period; h.strike = .4; this.damagePlayer(this.player, conf.reachDamage, { source: 'sleeper-v188' }); }

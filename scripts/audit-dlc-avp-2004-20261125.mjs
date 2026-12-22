@@ -4517,6 +4517,10 @@ export const SAURIA_LANDSCAPE_SUCCESSORS_20261224 = Object.freeze({
     previousSha256: '6777002acd6f07dc583388b59aecf11a03e7e254aca7dab3c93c3b21d49522a4',
     currentSha256: '4e2904745423ebb27328e9c7f0ee3e885b9d1e343d224ac333544799c5627ccb'
   }),
+  'scripts/verify-act5-endings-v188.mjs': Object.freeze({
+    previousSha256: 'b99335b0ee1afe647b75561e3fbac7dc2990a605c3cddb66e16131c02fb30179',
+    currentSha256: 'dca99800074d8b51386c472eb45c824e25951daddff2358777846b649b399c96'
+  }),
   'scripts/verify-asphodele-hub-2-v188.mjs': Object.freeze({
     previousSha256: '7ad4418aac65adc50159683c59a96ddce452823ab09ef938cfb82066898bd469',
     currentSha256: 'c647d9f8a124addab3f5b93ca89e1a557ff0717f34bfad34d919dc941bd6206a'
@@ -4545,17 +4549,9 @@ export const SAURIA_LANDSCAPE_SUCCESSORS_20261224 = Object.freeze({
     previousSha256: '7fe94e462c3b9bfcee0165854254a0669ec61df3135f339e5c0cfc9ccfe4c26b',
     currentSha256: 'c5c293e7d320f0f5060cdcc6b5ed88c6035575681dfac7035184c684a81d3c6e'
   }),
-  'scripts/verify-hub-depth-rooms-v188.mjs': Object.freeze({
-    previousSha256: '8d6aada65dd1d9f2638665a54f2cc7cb346fadddb2bb5d9c083baa0a3a93af34',
-    currentSha256: 'fcbd85f4fe4d437ba49c146f99912cd3b5ebcbd096cb365a85e9dfb1ea6ed980'
-  }),
   'scripts/verify-mission-classes-v188.mjs': Object.freeze({
     previousSha256: 'd25effc206849831968e2848991723794c7d7b57c23a74d0abe4715b2166148b',
     currentSha256: 'c802e900f92c43ccff042bdc75a00c45d507f1d5397ff1629a55b56a52229338'
-  }),
-  'scripts/verify-prologue-rooms-v188.mjs': Object.freeze({
-    previousSha256: '4211b29c3a9e9e362d0687108b5a350f54c342c194d07c0cf1dd6998b17d5bcd',
-    currentSha256: '636b57ff8ad3e70105b99837a28e49336930762de35744767c8e0566a1ea3f77'
   }),
   'scripts/verify-public-release-v86.mjs': Object.freeze({
     previousSha256: '587f4b96517fecf1a54f8fff2a51c1a7635e36c2e8180922874bb167f3db0cef',
@@ -4583,7 +4579,7 @@ export const SAURIA_LANDSCAPE_SUCCESSORS_20261224 = Object.freeze({
   }),
   'src/app.js': Object.freeze({
     previousSha256: '572c55f77625186ec8acf2ce321592759ea48c28b4c3e5fb03039580b7872674',
-    currentSha256: '333bd1f4ec853e2861e977afa0ebb52196edc39f6a2cac6f8ca5d9b510d8e869'
+    currentSha256: '1ef175fd4438e11e10714c0fa0c70733d4b8a64e61a1977b03949b9e38b2224b'
   }),
   'src/content.js': Object.freeze({
     previousSha256: 'd44ce88086d728ece61c6196206aa70e93499e138726db2a9f0d51d48164987a',

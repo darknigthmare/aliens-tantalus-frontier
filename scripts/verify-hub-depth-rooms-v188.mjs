@@ -89,7 +89,7 @@ test('depth runtime: W/S drive depth and never call a lift in the hangar; other 
 
 test('depth runtime: composed under the armory, shipped offline, documented as the exception to visual-only depth', () => {
   const app = read('src/app.js'), sw = read('sw.js');
-  assert.match(app, /const HubGame = withPortVisitV188\(withHubArmoryStorefrontV169\(withHubDepthRoomsV188\(withHubMotionTrackerV160\(/);
+  assert.match(app, /const HubGame = withHubArmoryStorefrontV169\(withHubDepthRoomsV188\(withHubMotionTrackerV160\(/);
   for (const file of ['/src/hub-depth-rooms-v188.js', '/src/hub-depth-runtime-v188.js']) assert.ok(sw.includes(`'${file}'`), file);
   for (const file of ['src/hub-depth-presentation-v116.js', 'src/hub-room-projection-v139.js', 'src/hub-support-planes-v139.js'])
     assert.match(read(file), /hub-depth-rooms-v188/, `${file} names the depth-room exception`);

@@ -479,7 +479,7 @@ test('epilogue reflects CASSIUS, the colony, crew trust, the dossier, the locker
   erased.galaxy.completedCampaignIds = erased.galaxy.completedCampaignIds.filter(id => id !== 'station-s3');
   toEnding(erased, 'cede', { bridge: 'colonists' }); finishAct5EndingV188(erased);
   const other = Object.fromEntries(act5EpilogueV188(erased, 'en').map(fact => [fact.id, fact.text]));
-  assert.match(other.cassius, /by hand/); assert.match(other.colony, /company administration/); assert.match(other.crew, /Inez Harlow leaves/);
+  assert.match(other.cassius, /by hand/); assert.match(other.colony, /company administration/); assert.match(other.crew, /Inez Harlow resigns/);
   assert.match(other.locker, /POST VACATED/); assert.match(other.creature, /destroyed/); assert.match(other.dossier, /not|unestablished/);
   assert.match(other['echo-9'], /I still don’t know/, 'missing origin falls back to origin-20');
   assert.equal(act5RollCallV188(erased), 4, 'the late colonists were dropped at the bridge');
