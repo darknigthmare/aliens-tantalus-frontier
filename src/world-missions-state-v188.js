@@ -16,6 +16,7 @@ const ending = (id, value) => save => annexStateV188(save, id).ending === value;
 const after = title => t(`Après « ${title.fr} ».`, `After "${title.en}".`), QUEENS = t('La Saison des Reines', 'The Season of Queens'), SYNTH = t('Directive zéro', 'Zero Directive'), BUILDERS = t('Les Bâtisseurs', 'The Builders'), FEVER = t('Fièvre noire', 'Black Fever'), BENCH = t('Le banc d’essai', 'The Test Bench');
 const during = (title, arc) => t(`Après l’arc ${arc} de « ${title.fr} ».`, `After arc ${arc} of "${title.en}".`);
 const COND = {
+  console: [() => true, t('Depuis les consoles du Tantalus.', 'From the consoles of the Tantalus.')],
   visit: [() => true, t('Se rendre en orbite de ce monde.', 'Travel to this world’s orbit.')],
   main: [mainCampaignCompleteV188, t('Après la campagne principale (Acte V).', 'After the main campaign (Act V).')],
   act2: [save => has(save, 'special-archive-relay'), t('Après l’Acte II (QZ-18).', 'After Act II (QZ-18).')],
@@ -44,6 +45,8 @@ export const worldMissionVariantV188 = (save, id) => (ALT[worldMissionSpecV188(i
 /** §55.8: a new game + keeps the MIRE archives its first game had opened. */
 const met = (save, spec) => COND[spec.cond][0](save) || spec.group === 'archive' && carriedArchivesV188(save);
 export const mireArchivesOpenV188 = save => WORLD_MISSIONS_V188.some(spec => spec.group === 'archive' && met(save, spec));
+/** Both kinds of archive are played from the consoles of the Tantalus, wherever the ship is. */
+const atConsole = spec => spec.group === 'archive' || spec.group === 'faithful';
 const open = (save, spec) => met(save, spec) && (!spec.after || worldMissionDoneV188(save, spec.after));
 /** Why a mission cannot be launched: { reason, text } or null. */
 export function worldMissionLockV188(save, campaignId) {
@@ -54,7 +57,7 @@ export function worldMissionLockV188(save, campaignId) {
   if (spec.after && !worldMissionDoneV188(save, spec.after)) { const title = worldMissionSpecV188(spec.after).title; return lock('previous', t(`Terminez d’abord « ${title.fr} ».`, `Finish "${title.en}" first.`)); }
   if (!spec.catalog.replayableV188 && worldMissionDoneV188(save, spec.id)) return lock('done', t('Mission déjà accomplie.', 'Mission already completed.'));
   // §26.1: an archive is replayed from the consoles of the Tantalus, wherever the ship is.
-  if (spec.group !== 'archive' && shipWorld(save) !== spec.worldId) return lock('orbit', t(`Le Tantalus doit être en orbite de ce monde (${spec.place.fr}) : carte galactique, saut hyperspatial.`, `The Tantalus must be in orbit of this world (${spec.place.en}): galaxy map, hyperspace jump.`));
+  if (!atConsole(spec) && shipWorld(save) !== spec.worldId) return lock('orbit', t(`Le Tantalus doit être en orbite de ce monde (${spec.place.fr}) : carte galactique, saut hyperspatial.`, `The Tantalus must be in orbit of this world (${spec.place.en}): galaxy map, hyperspace jump.`));
   return null;
 }
 export const filterWorldMissionsV188 = (save, campaigns) => { const active = save?.strategy?.currentOperation?.campaignId; return campaigns.filter(entry => entry.id === active || !entry.worldMissionV188 || !worldMissionLockV188(save, entry.id)); };
@@ -86,7 +89,7 @@ export function readWorldMissionReturnV188(save) { const state = normalizeWorldM
 
 // —— Panel of the briefing table ——
 const KIND = Object.freeze({ A: t('Annexe', 'Side mission'), L: t('Contrat local', 'Local contract'), D: t('Défi', 'Challenge'), R: t('Archive', 'Archive') });
-export const WORLD_GROUPS_V188 = Object.freeze({ after: t('Après les campagnes', 'After the campaigns'), legacy: t('Héritage', 'Legacy'), sites: t('Contrats des mondes', 'World contracts'), archive: t('Archives MIRE originales', 'Original MIRE archives') });
+export const WORLD_GROUPS_V188 = Object.freeze({ after: t('Après les campagnes', 'After the campaigns'), legacy: t('Héritage', 'Legacy'), sites: t('Contrats des mondes', 'World contracts'), archive: t('Archives MIRE originales', 'Original MIRE archives'), faithful: t('Archives MIRE fidèles', 'Faithful MIRE archives') });
 /** What can be played here, and where the rest is waiting. Missions whose state is not reached are only counted. */
 export function worldMissionSnapshotV188(save, language = 'fr') {
   const lang = L(language), here = [], away = new Map(); let later = 0, sites = 0, finished = 0, total = 0;
@@ -95,8 +98,8 @@ export function worldMissionSnapshotV188(save, language = 'fr') {
     if (lock?.reason === 'closed' && !complete) continue; // a choice already made closed it
     total += 1; if (complete) finished += 1;
     if (!open(save, spec) && !complete) { later += 1; continue; }
-    if (spec.group === 'archive' ? !complete : shipWorld(save) === spec.worldId) here.push(Object.freeze({ id: spec.id, kind: KIND[spec.kind][lang], name: spec.title[lang], place: spec.place[lang], done: complete, open: !lock }));
-    else if (spec.group === 'archive') continue; // done: still listed among the operations
+    if (atConsole(spec) ? !complete : shipWorld(save) === spec.worldId) here.push(Object.freeze({ id: spec.id, kind: KIND[spec.kind][lang], name: spec.title[lang], place: spec.place[lang], done: complete, open: !lock }));
+    else if (atConsole(spec)) continue; // done: still listed among the operations
     else if (spec.cond === 'visit') { if (!complete) sites += 1; } // one contract waits on every world visited: counted, not listed
     else if (!lock || lock.reason === 'orbit') away.set(spec.worldId, { worldId: spec.worldId, place: spec.place[lang], count: (away.get(spec.worldId)?.count || 0) + 1 });
   }

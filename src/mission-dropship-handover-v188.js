@@ -40,14 +40,18 @@ const LEGACY = { 'special-nostromo-v131': 'Nostromo chronicle: a 2122 commercial
   'special-black-abyss-v131': 'underwater swim mission: the operator starts submerged, no landing zone',
   'special-broodstorm-v131': 'free flight: the player already flies the Cheyenne' };
 const MECHA_REASON = 'mecha arena duel: the operator starts in a mecha the UD-4L cannot carry at project scale';
+// Spec 021 (Aliens, 1986): where the work has no dropship at hand, none lands and none comes back.
+const ACHERON = n => `mire-fidele-acheron-${n}`, CARRIER = 'the platoon moves in its own carrier', LOST = 'the dropship has crashed: nobody is flown in or out';
 /** Mission kinds that keep their own arrival or departure, with the reason. */
 export const DROPSHIP_HANDOVER_SKIPS_V188 = Object.freeze({
   insertion: Object.freeze({
     'special-narrative-qz17': 'QZ-17 keeps its authored docks insertion (story cinematic) and its authored encounters',
     'special-archive-relay': 'QZ-18 keeps its authored relay insertion shots',
     'special-black-cocoon': 'the operator wakes cocooned in resin: the capture is the authored insertion',
-    ...Object.fromEntries(MECHA.map(id => [id, MECHA_REASON])), ...LEGACY }),
-  extraction: Object.freeze({ ...Object.fromEntries(MECHA.map(id => [id, MECHA_REASON])), ...LEGACY })
+    ...Object.fromEntries(MECHA.map(id => [id, MECHA_REASON])), ...LEGACY,
+    [ACHERON(2)]: CARRIER, [ACHERON(3)]: LOST, [ACHERON(4)]: 'the survivors are already inside the block' }),
+  extraction: Object.freeze({ [ACHERON(1)]: CARRIER, [ACHERON(2)]: CARRIER, [ACHERON(3)]: LOST, [ACHERON(6)]: 'the Sulaco is heading home',
+    ...Object.fromEntries(MECHA.map(id => [id, MECHA_REASON])), ...LEGACY })
 });
 
 // Seconds of each phase, full version; the short version scales them.
@@ -94,7 +98,7 @@ export function dropshipHandoverPolicyV188(options = {}) {
  *  colony-multiroute or planet-exterior template, never in 'space'. Otherwise 'foot'. */
 export const APC_HANDOVER_TEMPLATES_V188 = Object.freeze(['colony-multiroute', 'planet-exterior']);
 /** Owner decision 2026-11-22: no M577 in the Port-Méridien streets of C1, C3, C4 (colony-mission-levels-v188.js). */
-export const APC_HANDOVER_EXCLUDED_CAMPAIGNS_V188 = Object.freeze(['colony-c1', 'colony-c3', 'colony-c4']);
+export const APC_HANDOVER_EXCLUDED_CAMPAIGNS_V188 = Object.freeze(['colony-c1', 'colony-c3', 'colony-c4', ACHERON(5)]);
 export function apcHandoverAdmissibleV188({ placeType, templateId, vehicleId, campaignId = null } = {}) {
   return placeType !== 'space' && APC_HANDOVER_TEMPLATES_V188.includes(templateId) && /^vehicle-00[12]-/.test(String(vehicleId || ''))
     && !APC_HANDOVER_EXCLUDED_CAMPAIGNS_V188.includes(campaignId);
@@ -168,6 +172,7 @@ export function withMissionDropshipHandoverV188(Base) {
       this.handoverMotionV188 = { reduced: Boolean(access.reducedMotion || this.accessibilityRuntime?.reducedMotion),
         shake: !access.reducedMotion && access.screenShake !== false && access.screenShake !== 0 && access.screenShake !== 'off' };
       this.handoverWeatherV188 = policy?.placeType === 'airless' ? 'debris'
+        : this.annexIndoorsV188?.() || /^ship/.test(options.missionLevel?.templateId || '') ? 'dust' // no rain inside a hangar
         : /storm|rain/i.test(String(options.world?.atmosphere || '')) || this.missionLevelVisualState?.storm ? 'rain' : 'dust';
       const resumed = this.lastResumeResult?.applied === true, saved = resumed ? options.resumeState?.dropshipHandoverV188 : null;
       const key = [options.operationId || '', options.campaign?.id || '', options.seed ?? '', options.missionLevel?.signature || ''].join('|');

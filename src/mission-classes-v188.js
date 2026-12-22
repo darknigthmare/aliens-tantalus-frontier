@@ -37,14 +37,21 @@ export const MISSION_CLASS_FILTERS_V188 = Object.freeze([
 ]);
 
 // The two faithful reconstructions present in the catalogue (the work's characters are played or shown).
+// An archive told in chapters (spec 021): the last one files it and pays; the others only move the reconstruction on.
+const chapters = (id, count, entry) => Object.fromEntries(Array.from({ length: count }, (_, i) => [`${id}-${i + 1}`, Object.freeze({ ...entry, archive: id, chapter: i + 1, chapters: count })]));
 export const MIRE_FAITHFUL_CAMPAIGNS_V188 = Object.freeze({
   'special-alien3-fiorina-161': Object.freeze({ work: 'Alien 3 (1992)', workYear: 2179, title: t('Fiorina 161', 'Fiorina 161'),
     sheet: t('Archive MIRE versée au dossier : Fiorina 161, 2179. Reconstitution de la compagnie, pas un témoignage.',
       'MIRE archive filed: Fiorina 161, 2179. A company reconstruction, not a testimony.') }),
   'special-nostromo-v131': Object.freeze({ work: 'Alien (1979)', workYear: 2122, title: t('Nostromo', 'Nostromo'),
     sheet: t('Archive MIRE versée au dossier : USCSS Nostromo, 2122. Le journal de bord reconstitué s’arrête à l’ordre 937.',
-      'MIRE archive filed: USCSS Nostromo, 2122. The rebuilt logbook stops at order 937.') })
+      'MIRE archive filed: USCSS Nostromo, 2122. The rebuilt logbook stops at order 937.') }),
+  ...chapters('mire-fidele-acheron', 6, { work: 'Aliens (1986)', workYear: 2179, title: t('Hadley’s Hope', 'Hadley’s Hope'),
+    sheet: t('Archive MIRE versée au dossier : Hadley’s Hope, 2179. Quatre dormeurs à bord du Sulaco ; la suite n’est pas dans ce modèle.',
+      'MIRE archive filed: Hadley’s Hope, 2179. Four sleepers aboard the Sulaco; what follows is not in this model.') })
 });
+/** The chapter that pays: the only one of a single-mission archive, the last one of an archive in chapters. */
+const lastChapter = id => { const entry = MIRE_FAITHFUL_CAMPAIGNS_V188[id]; return Boolean(entry) && (!entry.chapters || entry.chapter === entry.chapters); };
 
 // Years of the works, as cited in bible §21.3 (« bible ») or from the work itself (« œuvre », [À VÉRIFIER] when not in §21.3).
 // `null`: no confirmed date; rule 6 of §21.2 forbids inventing one, the class defaults to heritage [PROPOSÉ].
@@ -125,7 +132,7 @@ export const mireArchiveRewardedV188 = (save, campaignId) => Boolean(normalizeMi
 
 /** Mutates the candidate save. Pays the reward once (success, faithful archive, not yet paid); returns what was paid or null. */
 export function applyMireArchiveRewardV188(save, { success = false, campaignId = null } = {}) {
-  if (!success || !save || !mireArchiveIsolatedV188(campaignId) || mireArchiveRewardedV188(save, campaignId)) return null;
+  if (!success || !save || !mireArchiveIsolatedV188(campaignId) || !lastChapter(campaignId) || mireArchiveRewardedV188(save, campaignId)) return null;
   const story = save.storyCampaignV188 && typeof save.storyCampaignV188 === 'object' ? save.storyCampaignV188 : null;
   const resources = save.galaxy?.resources;
   if (!story || !resources || typeof resources !== 'object') return null;
@@ -145,7 +152,10 @@ export function mireArchiveRewardTextV188(paid, language = 'fr') {
 /** Short line of the operation plan for a faithful archive. */
 export function mireArchivePlanNoticeV188(save, campaignId, language = 'fr') {
   if (!mireArchiveIsolatedV188(campaignId)) return '';
-  const paid = mireArchiveRewardedV188(save, campaignId), r = MIRE_ARCHIVE_REWARD_V188;
+  const paid = mireArchiveRewardedV188(save, campaignId), r = MIRE_ARCHIVE_REWARD_V188, entry = MIRE_FAITHFUL_CAMPAIGNS_V188[typeof campaignId === 'string' ? campaignId : campaignId?.id];
+  if (entry.chapters && !lastChapter(entry.archive + '-' + entry.chapter)) return L(language) === 'en'
+    ? `MIRE archive after ${entry.work}: chapter ${entry.chapter} of ${entry.chapters}, played apart from the campaign. The archive is filed, and paid once, at the last chapter.`
+    : `Archive MIRE d’après ${entry.work} : chapitre ${entry.chapter} sur ${entry.chapters}, joué à part de la campagne. L’archive est versée au dossier, et payée une seule fois, au dernier chapitre.`;
   return L(language) === 'en'
     ? (paid ? 'MIRE archive: already filed; a replay pays only the operation.' : `MIRE archive: played apart from the campaign. First completion: +${r.credits} credits, +${r.research} research and the archive sheet; nothing else is brought back.`)
     : (paid ? 'Archive MIRE : déjà versée au dossier ; une relecture ne paie que l’opération.' : `Archive MIRE : jouée à part de la campagne. Première réussite : +${r.credits} crédits, +${r.research} recherche et la fiche d’archive ; rien d’autre n’en revient.`);

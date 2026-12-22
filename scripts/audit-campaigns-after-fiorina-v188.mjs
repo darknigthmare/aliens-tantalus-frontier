@@ -298,7 +298,13 @@ export const TANTALUS_CAMPAIGNS_AFTER_FIORINA_V188 = freeze({
     { id: 'mire-katanga-1', sha256: '08687451ffdd0ad3cecd4e423bd7833043a0c23872d6cd90c1bbb83b3044edf2' },
     { id: 'mire-katanga-2', sha256: 'cbe2a1b74a945e15851520c4baf594b41fa1a58eaa49123a7dfc49209fcf7e1e' },
     { id: 'mire-katanga-3', sha256: '929a1ebcaa7b5a4a24ee29ba4ea85422b16120ed68af9770f027c06bad47e3ac' },
-    { id: 'mire-katanga-4', sha256: '593e16482867edc2ec8eb774324e1ec7a0b04935716461cb9780879ed70394f6' }
+    { id: 'mire-katanga-4', sha256: '593e16482867edc2ec8eb774324e1ec7a0b04935716461cb9780879ed70394f6' },
+    { id: 'mire-fidele-acheron-1', sha256: 'b66ef8944e81065758b80d87e77fec2e66a4ddd847e7dc8f1dfaab17a4dd7973' },
+    { id: 'mire-fidele-acheron-2', sha256: 'e19487ab8ae3eca1538e64cea5077d3d1da8d024dabacf1aa35e35e185cf6918' },
+    { id: 'mire-fidele-acheron-3', sha256: '72624bfb7f6b03438ee2b06edf5a39263900a540d40e5ed163b40c837c9395c9' },
+    { id: 'mire-fidele-acheron-4', sha256: '31c75c6949aa04869c8fa00fa1dce0a441e9e07ee1f4a29c33bbf85521df53f4' },
+    { id: 'mire-fidele-acheron-5', sha256: '31a4de6823c98bab42b6dfabffe31485c0c6e8225696af58137a361eedc68b3a' },
+    { id: 'mire-fidele-acheron-6', sha256: 'f7bd4a1223a7e1cdceae8e7754c00c69a615bb2f83d1485af7f398080dad5abb' }
   ]
 });
 // END REVIEWED CAMPAIGNS AFTER FIORINA

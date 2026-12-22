@@ -85,6 +85,7 @@ export function squadRigAppearanceV188(member) {
 /** The weapon the old atlas shows or the crew loadout issues; null when unarmed.
  * A named mate holds the weapon of its mission atlas (presentation only). */
 export function squadRigWeaponV188(member) {
+  if (member?.archiveWeaponV188) return resolveHeldWeaponProfileV125(member.archiveWeaponV188);
   const state = member?.crewV85;
   if (state?.personalEquipment) return state.weaponRuntime ? resolveHeldWeaponProfileV125(state.weaponRuntime) : null;
   return resolveHeldWeaponProfileV125(squadRigLikenessV188(member)?.weapon || ATLAS_RIFLE);

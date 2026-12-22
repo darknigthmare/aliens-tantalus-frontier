@@ -309,9 +309,9 @@ export function withLevelArchitectureV188(Base) {
     ownsArchitectureV188() { return Boolean(this.isAct5RaceV188?.() || this.isApcConvoyV121?.() || this.routeDepotExteriorV188?.() || this.isAlien3MissionV102?.() || this.legacyMissionV131?.kind === 'abyss' || (this.isBlackCocoonV121?.() && this.blackCocoonV121?.boarded) || this.isArchiveRelayV122?.()); }
     architectureV188() {
       const plan = this.missionLevelRuntime; if (!plan || this.levelArchitectureOffV188 || !LEVEL_ARCHITECTURE_V188.templates.includes(plan.templateId) || this.ownsArchitectureV188()) return null;
-      const decks = list(this.platforms), stamp = `${plan.signature}|${decks.length}|${decks.reduce((sum, p) => sum + (p.kind === 'lift' || p.controlledV130 ? 0 : p.x * 3 + p.y * 7 + p.w + (p.destroyed ? 1 : 0)), 0)}`, known = this.levelArchitectureV188;
+      const decks = list(this.platforms), stamp = `${plan.signature}|${this.annexIndoorsV188?.() ? 'in' : ''}|${decks.length}|${decks.reduce((sum, p) => sum + (p.kind === 'lift' || p.controlledV130 ? 0 : p.x * 3 + p.y * 7 + p.w + (p.destroyed ? 1 : 0)), 0)}`, known = this.levelArchitectureV188;
       if (known?.stamp === stamp) return known;
-      const built = new LevelArchitectureV188({ platforms: decks, ladders: this.ladders, lifts: this.lifts, templateId: this.isC12HordeV121?.() ? 'ship-interior-vertical' : plan.templateId, width: finite(this.missionLevelBounds?.width, 5200), height: finite(this.missionLevelBounds?.height, 720), groundY: finite(plan.anchors?.spawn?.y, 480), world: this.world, campaign: this.campaign, seed: finite(this.world?.number, 7) * 37 + 11,
+      const built = new LevelArchitectureV188({ platforms: decks, ladders: this.ladders, lifts: this.lifts, templateId: this.isC12HordeV121?.() || this.annexIndoorsV188?.() ? 'ship-interior-vertical' : plan.templateId, width: finite(this.missionLevelBounds?.width, 5200), height: finite(this.missionLevelBounds?.height, 720), groundY: finite(plan.anchors?.spawn?.y, 480), world: this.world, campaign: this.campaign, seed: finite(this.world?.number, 7) * 37 + 11,
         spaceZones: list(plan.biomeZones).filter(zone => /docking|extraction/.test(zone.id)) });
       built.stamp = stamp; return this.levelArchitectureV188 = built;
     }

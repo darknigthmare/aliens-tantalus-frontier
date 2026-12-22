@@ -10,6 +10,7 @@ export const CREW_APTITUDE_KEYS_V85 = Object.freeze(['tir', 'physique', 'mobilit
 
 // Visual identity is a separately declared shared uniform, never a borrowed NPC ID.
 export function hasCrewUniformV85(actor = {}) {
+  if (actor.archiveUniformV188 === true) return true; // spec 021: the marines of a faithful archive wear the shared uniform
   const state = actor.crewV85;
   return Boolean(state?.schema === 85 && /^recruit-v85-[0-9a-f]{8}-[0-9]{6}$/.test(state.crewId || '') && state.crewId === (actor.crewId || actor.operatorId)
     && state.visualProfileId === CREW_STANDARD_VISUAL_V85 && actor.visualProfileId === CREW_STANDARD_VISUAL_V85);

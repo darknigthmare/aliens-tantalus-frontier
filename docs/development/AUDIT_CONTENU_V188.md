@@ -84,6 +84,7 @@ Les statuts « À faire » du §53 (tir, tension, caste, accessibilité, répliq
 | Annexes (7) dont `colony-a-quai` (pièce Wren) | Partiel (lot colonie et équipage) | Les 7 jouables (gabarits génériques), effets uniques, décisions Grue et C4 ; pièce de Wren acquise ; art en placeholders |
 | Contrats locaux rejouables (8) | Partiel (lot colonie et équipage) | 8 contrats `colony-l-*` rejouables, chacun valide son chantier ; « chantier Eau » rattaché à l'Énergie |
 | Vie de la colonie : événements entre deux missions (Q29) | Fait (spec 019) | Six événements au Commandement, deux réponses chacun (`colony-life-v188.js`) |
+| Jour, nuit et habitants du port (§43) | Partiel (spec 020) | Visite du quai selon l'heure, douze habitants ; manquent le plan à 35° et les neuf quartiers |
 
 ## 4. Front station — Asphodèle (§7, §42)
 
@@ -131,7 +132,7 @@ Les statuts « À faire » du §53 (tir, tension, caste, accessibilité, répliq
 | --- | --- | --- |
 | Archive 001 Nostromo | Partiel | `mire-archive-001`, dettes `complete-nostromo-cast`, `complete-historical-campaign` |
 | Archives originales 002-006, `mire-nostromo-b` | Partiel (spec 017) | Q18 : originales d'abord *Mise à jour du 2026-12-22 : les 25 missions originales sont jouables.* |
-| Archives fidèles (8) | Manquant | Condition de licence à confirmer (Q18) |
+| Archives fidèles (8) | Partiel (spec 021) | Nostromo et Fiorina : un chapitre chacune ; Acheron : six chapitres. Manquent LV-223, Sevastopol, Renaissance, Katanga, Auriga. Condition de licence à confirmer (Q18) |
 | Protocoles MIRE (5, un seul à la fois, §26.9) | Fait (spec 017) | Q19 validée par défaut ; dépendent des archives 002-006 *Mise à jour du 2026-12-22 : choix au Commandement.* |
 
 Les 206 paires `pair-NNN-mire` sont des reconstitutions génériques, pas les archives du §26.

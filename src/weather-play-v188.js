@@ -44,7 +44,7 @@ export function withWeatherPlayV188(Base) {
 
     start(options = {}) {
       this.weatherPlayProfileV188 = null; this.weatherSightProfilesV188 = new Map();
-      const result = super.start(options), chase = this.isAct5RaceV188?.() || this.isApcConvoyV121?.();
+      const result = super.start(options), chase = this.annexIndoorsV188?.() || this.isAct5RaceV188?.() || this.isApcConvoyV121?.();
       // Levels built in the editor keep the rules their author tested; the two chases have no hearing nor hiding.
       if (this.missionLevelRuntime && !options.editorProject && !chase) this.weatherPlayProfileV188 = atmosphereProfileV188(this.world || options.world || {}, this.campaign || options.campaign || null, this.routeDepotExteriorV188?.() ? RAINY_NIGHT_V188 : null);
       return result;

@@ -16,7 +16,7 @@ La classe est **dérivée à la lecture** (`classifyMissionV188`) : aucun identi
 
 **Règles de classement, dans l'ordre :**
 
-1. Les deux reconstitutions fidèles du catalogue : `special-alien3-fiorina-161` (*Alien 3*, Ripley jouée) et `special-nostromo-v131` (*Alien*, Mire Archive 001, l'équipage du Nostromo).
+1. Les reconstitutions fidèles du catalogue : `mire-fidele-acheron-1` à `-6` (*Aliens*, spec 021, récompense au sixième chapitre), `special-alien3-fiorina-161` (*Alien 3*, Ripley jouée) et `special-nostromo-v131` (*Alien*, Mire Archive 001, l'équipage du Nostromo).
 2. Mode `MIRE` (206 reconstitutions générées `pair-NNN-mire`) : `contentStatusV143.cast = 'player-loadout'`, histoire non écrite → personnages originaux → `annex-archive`.
 3. Échos `pair-NNN-frontier` : œuvre postérieure à 2204 (*Alien Resurrection*, 2381) → `annex-prequel` ; sinon `annex-heritage`. Une œuvre sans date confirmée n'en reçoit pas (§21.2 règle 6) : héritage par défaut **[PROPOSÉ]**.
 4. Monde de la franchise (`screen-canon`, `licensed-continuity`) : LV-1201 (2230) et USM Auriga (2381) → préquelle ; les autres → héritage. Les mondes sous licence sans événement d'œuvre (§23 : Ceto, New Galveston, New Albion, Capua VII, Korari) sont classés héritage avec la règle `licensed-world-no-event`.

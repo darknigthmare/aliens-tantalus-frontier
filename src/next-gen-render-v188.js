@@ -62,7 +62,7 @@ export function withNextGenRenderV188(Base) {
       this.lightBackdropV188 = null; this.renderEffectsV188 = options.nextGenRenderV188 !== false;
       const result = super.start(options);
       const quality = this.renderQualityV188(); this.appliedQualityV188 = quality;
-      if (this.renderEffectsV188) this.atmosphereV188 = new AtmosphereV188({ forced: this.isAct5RaceV188?.() || this.routeDepotExteriorV188?.() ? RAINY_NIGHT_V188 : null, world: this.world || options.world || {}, campaign: this.campaign || options.campaign || null, seed: finite(options.seed, 188), quality });
+      if (this.renderEffectsV188 && !this.annexIndoorsV188?.()) this.atmosphereV188 = new AtmosphereV188({ forced: this.isAct5RaceV188?.() || this.routeDepotExteriorV188?.() ? RAINY_NIGHT_V188 : null, world: this.world || options.world || {}, campaign: this.campaign || options.campaign || null, seed: finite(options.seed, 188), quality });
       this.applyRendererV188(); this.applyRenderResolutionV188(quality); this.warmMissionPicturesV188();
       return result;
     }
