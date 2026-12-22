@@ -15,4 +15,4 @@ Demande du propriétaire (2026-12-22) : « Continue à fond tout ce que tu propo
 
 - Les habitants réutilisent des planches existantes (docker, marchande, technicien d'Asphodèle, figures du prologue) : plusieurs partagent un visage. Pas de portrait ni de voix propres.
 - Le plan à 35° de toute la colonie et ses neuf quartiers (§43.1) restent à faire.
-- `world-59-echo-basin-basin` garde une atmosphère « vide » alors que la bible y place un lac : question au propriétaire.
+- `world-59-echo-basin-basin` passe d'une atmosphère « vide » à « mince » : la bible y place un lac (accord du propriétaire, 2026-12-22).

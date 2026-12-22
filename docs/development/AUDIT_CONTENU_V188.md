@@ -132,7 +132,7 @@ Les statuts « À faire » du §53 (tir, tension, caste, accessibilité, répliq
 | --- | --- | --- |
 | Archive 001 Nostromo | Partiel | `mire-archive-001`, dettes `complete-nostromo-cast`, `complete-historical-campaign` |
 | Archives originales 002-006, `mire-nostromo-b` | Partiel (spec 017) | Q18 : originales d'abord *Mise à jour du 2026-12-22 : les 25 missions originales sont jouables.* |
-| Archives fidèles (8) | Jouables (spec 021) | Nostromo et Fiorina : un chapitre chacune ; Acheron et Sevastopol : six ; Renaissance, LV-223, Katanga, Auriga (hors chronologie) : cinq. Manquent portraits et voix. Condition de licence à confirmer (Q18) |
+| Archives fidèles (8) | Jouables (spec 021) | Nostromo et Fiorina : un chapitre chacune ; Acheron et Sevastopol : six ; Renaissance, LV-223, Katanga, Auriga (hors chronologie) : cinq. Manquent portraits et voix. Licence : confirmée par le propriétaire le 2026-12-22 (Q18), non vérifiée par le projet |
 | Protocoles MIRE (5, un seul à la fois, §26.9) | Fait (spec 017) | Q19 validée par défaut ; dépendent des archives 002-006 *Mise à jour du 2026-12-22 : choix au Commandement.* |
 
 Les 206 paires `pair-NNN-mire` sont des reconstitutions génériques, pas les archives du §26.

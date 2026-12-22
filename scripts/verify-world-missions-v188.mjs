@@ -113,3 +113,9 @@ for (const [index, [id, variant]] of runs.entries()) if (index % shards === shar
   const run = await annexRun(id, variant ? { annexCampaignsV188: { variant } } : {}); run.option = variant ? 1 : 0;
   const result = playMission(run); assert.equal(result.finished, true); assert.equal(result.campaignId, id);
 });
+
+test('Echo Basin: canyons and caves, thin air down to the lake, not a vacuum', () => {
+  for (const id of ['world-27-echo-basin', 'world-59-echo-basin-basin']) {
+    const world = WORLDS.find(entry => entry.id === id); assert.equal(world.atmosphere, 'thin'); assert.deepEqual([...world.biomes], ['badlands', 'caverns']);
+  }
+});

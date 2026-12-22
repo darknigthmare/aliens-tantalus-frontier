@@ -1064,3 +1064,17 @@ recovery.push([SAURIA_LANDSCAPE_SUCCESSORS_20261224, {
   }
 }]);
 // END POST-PASSE-12 RECOVERY SAURIA_LANDSCAPE_SUCCESSORS_20261224
+// BEGIN POST-PASSE-12 RECOVERY ECHO_BASIN_AIR_SUCCESSORS_20261225
+import { ECHO_BASIN_AIR_SUCCESSORS_20261225 } from './audit-dlc-avp-2004-20261125.mjs';
+recovery.push([ECHO_BASIN_AIR_SUCCESSORS_20261225, {
+  "docs/development/AUDIT_CONTENU_V188.md": {
+    "d200dcf95381f36838c5d19276c78fdf0978c0f7821cd11c56007681513fe011": [[0, 15668], "| Archives fidèles (8) | Jouables (spec 021) | Nostromo et Fiorina : un chapitre chacune ; Acheron et Sevastopol : six ; Renaissance, LV-223, Katanga, Auriga (hors chronologie) : cinq. Manquent portraits et voix. Condition de licence à confirmer (Q18) |\n", [15976, 191636]]
+  },
+  "docs/development/QUESTIONS_PROPRIETAIRE_V188.md": {
+    "af88740c6c68fc203dd47af2d0ea4c29c2c5aa9c9959bc7528578232fca53377": [[0, 11767], [11956, 97931], "- **QR-6. Biomes d'Echo Basin (T111).** Non modifiés : le monde généré porte encore `cryogenic` / `reactor`, et la ligne de zone du HUD affiche « cryogénie » dans les canyons. **Fait le 2026-12-22 (spec 020)** : `badlands` / `caverns`. Reste une question : `world-59-echo-basin-basin` a une atmosphère `vacuum` alors que §24 y place un lac souterrain ; recommandation : `thin`, comme Echo Basin.\n", [98269, 212025]]
+  },
+  "docs/narrative/CAMPAGNE_PRINCIPALE.md": {
+    "af1e96560b3e1bc39567bff231049de35b556fa1a23bec9d775fae80a448cf7d": [[0, 345536], "**Echo Basin (2026-12-22, spec 020) :** `world-27-echo-basin` et `world-59-echo-basin-basin` passent de `cryogenic` / `reactor` à `badlands` / `caverns`, conformément aux §14.5 et §24.\n", [345824, 724243]]
+  }
+}]);
+// END POST-PASSE-12 RECOVERY ECHO_BASIN_AIR_SUCCESSORS_20261225

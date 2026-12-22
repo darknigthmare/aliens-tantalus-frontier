@@ -172,6 +172,7 @@ Décisions prises hors questionnaire le même jour : grâce de 4 s seule pour QZ
 - A. Produire d'abord les archives originales et confirmer la licence avant toute archive fidèle. **(Recommandé)** — la condition juridique n'est pas vérifiée.
 - B. Commencer Hadley's Hope sans attendre.
 - C. Abandonner les archives fidèles.
+- **Réponse du 2026-12-22 :** le propriétaire répond « oui » à la question de la licence et accepte la publication des archives fidèles sur `main`. Le projet n'a pas vu de document.
 
 ### 19. Protocoles MIRE [PLUS TARD]
 *Contexte : §26.9 — un protocole à la fois, effets proposés à équilibrer.*
@@ -1029,7 +1030,7 @@ Questions ouvertes, avec la valeur appliquée en attendant :
 - **QR-3. Alerte de TR-0 (3.1, 3.2).** Appliqué : l'alerte ne fait jamais échouer la mission ; elle amène un Praetorian et des vagues tant que le bruit ne retombe pas. Une alerte qui fermerait la mission est possible si vous la préférez.
 - **QR-4. M577.** Appliqué : l'escouade est à pied dans les six niveaux (tour relais, route des mineurs, aiguille, croûte). À confirmer pour 2.2, dont l'objectif de base est une escorte de convoi.
 - **QR-5. Résultats des niveaux.** Lectures justes (2.1), plaques du convoi (2.2), chutes (2.4), pic de bruit (3.x) sont comptés mais ne changent ni récompense ni compte rendu. À décider.
-- **QR-6. Biomes d'Echo Basin (T111).** Non modifiés : le monde généré porte encore `cryogenic` / `reactor`, et la ligne de zone du HUD affiche « cryogénie » dans les canyons. **Fait le 2026-12-22 (spec 020)** : `badlands` / `caverns`. Reste une question : `world-59-echo-basin-basin` a une atmosphère `vacuum` alors que §24 y place un lac souterrain ; recommandation : `thin`, comme Echo Basin.
+- **QR-6. Biomes d'Echo Basin (T111).** Non modifiés : le monde généré porte encore `cryogenic` / `reactor`, et la ligne de zone du HUD affiche « cryogénie » dans les canyons. **Fait le 2026-12-22 (spec 020)** : `badlands` / `caverns`. `world-59-echo-basin-basin` passe de `vacuum` à `thin` (accord du propriétaire, 2026-12-22).
 
 ## Décisions du propriétaire (2026-11-23, tour 4)
 

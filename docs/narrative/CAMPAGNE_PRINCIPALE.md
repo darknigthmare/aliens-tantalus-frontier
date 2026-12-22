@@ -2769,7 +2769,7 @@ Chaque monde reçoit une **chaîne** de 2 à 4 missions, disponible après la ca
 
 ### 22.17 Biomes et atmosphères corrigés — [PROPOSÉ]
 
-**Echo Basin (2026-12-22, spec 020) :** `world-27-echo-basin` et `world-59-echo-basin-basin` passent de `cryogenic` / `reactor` à `badlands` / `caverns`, conformément aux §14.5 et §24.
+**Echo Basin (2026-12-22, spec 020) :** `world-27-echo-basin` et `world-59-echo-basin-basin` passent de `cryogenic` / `reactor` à `badlands` / `caverns`, conformément aux §14.5 et §24. Le fond du bassin passe de l'atmosphère `vacuum` à `thin` (accord du propriétaire, 2026-12-22).
 
 **Validé (2026-11-05) :** correction des mondes de la franchise. Les valeurs ci-dessous s'appuient sur la description du catalogue et sur l'œuvre. Une atmosphère marquée « à vérifier » n'est pas établie par nos sources : elle doit être confirmée avant d'être écrite dans le code.
 
