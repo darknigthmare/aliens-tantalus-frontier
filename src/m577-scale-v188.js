@@ -74,7 +74,7 @@ export function drawM577ScaledPlaceholderV188(ctx, x, footY, facing = 1, { w = M
   ctx.save(); ctx.translate(x + w / 2, footY); ctx.scale(facing < 0 ? -k : k, k); ctx.translate(-S.w / 2, 0); ctx.lineJoin = 'round'; ctx.lineWidth = 2; ctx.strokeStyle = '#12150f';
   // Shadow, chassis and running gear behind the wheels.
   ctx.fillStyle = 'rgba(0,0,0,.38)'; ctx.beginPath(); ctx.ellipse(S.w / 2, 0, S.w * .5, 6, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#10120e'; ctx.fillRect(20, sill - 6, S.w - 60, 14); for (const u of S.wheels) { const cx = u * S.w; ctx.fillStyle = '#080908'; ctx.beginPath(); ctx.arc(cx, -S.wheelRadius, S.wheelRadius + 7, Math.PI, 0); ctx.lineTo(cx + S.wheelRadius + 7, sill); ctx.lineTo(cx - S.wheelRadius - 7, sill); ctx.fill(); }
+  ctx.fillStyle = '#10120e'; ctx.fillRect(20, sill - 6, S.w - 60, 14); for (const u of S.wheels) { const cx = u * S.w; ctx.fillStyle = '#080908'; ctx.beginPath(); ctx.ellipse(cx, -S.wheelRadius, S.wheelRadius + 7, S.wheelRadius + 7, 0, Math.PI, 0); ctx.lineTo(cx + S.wheelRadius + 7, sill); ctx.lineTo(cx - S.wheelRadius - 7, sill); ctx.fill(); }
   // Long low wedge hull, arches cut for the wheels: flat rear, long roof, glacis sloped to the nose.
   const hull = () => { ctx.beginPath(); ctx.moveTo(2, sill); ctx.lineTo(2, -104); ctx.lineTo(18, -112); ctx.lineTo(330, -112); ctx.lineTo(392, -92); ctx.lineTo(S.w - 4, -60); ctx.lineTo(S.w - 2, sill - 6); ctx.lineTo(S.w - 22, sill);
     for (const u of [...S.wheels].reverse()) { const cx = u * S.w, r = S.wheelRadius + 6; ctx.lineTo(cx + r, sill); ctx.lineTo(cx + r * .74, -S.wheelRadius - r * .72); ctx.lineTo(cx - r * .74, -S.wheelRadius - r * .72); ctx.lineTo(cx - r, sill); } ctx.closePath(); };
