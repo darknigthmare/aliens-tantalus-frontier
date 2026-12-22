@@ -733,7 +733,12 @@ test('V188 verifies every reviewed successor and keeps the V187 chain intact', (
     assert.equal(Object.hasOwn(choirs.successors, path) || Object.hasOwn(choirs.addedSourceSuccessors, path)
       || Object.hasOwn(choirs.addedSources, path), false, 'An unchanged R or Q source needs no choir successor: ' + path);
   }
-  const noticeTest = read('scripts/verify-queen-mother-art-v188.mjs').toString();
+  // RN-7 (owner decision, 2026-12-22): the production note left the Hive World and Pangaea; the one assertion that
+  // required it is inverted. Undo exactly that change before comparing the historical bytes.
+  const noticeRN7 = read('scripts/verify-queen-mother-art-v188.mjs').toString();
+  const noticeTest = noticeRN7.replace('assert.ok(!notices.includes(historicalNotice));assert.ok(!notices.includes(queenNotice));',
+    'assert.ok(notices.includes(historicalNotice));assert.ok(!notices.includes(queenNotice));');
+  assert.notEqual(noticeTest, noticeRN7, 'The RN-7 assertion is present once.');
   const noticePattern = /^const queenNotice='[^'\r\n]*';$/gm;
   assert.equal([...noticeTest.matchAll(noticePattern)].length, 1);
   assert.equal(sha(noticeTest.replace(noticePattern, "const queenNotice='<reviewed R wording>';")),
@@ -885,7 +890,8 @@ test('V188 rejects mutated bytes and arbitrary predecessor endpoints', () => {
   }
   for (const [path, receipt] of Object.entries(TANTALUS_PRIORITIES_QUEEN_MOTHER_GUARD_V188.addedSourceSuccessors)) {
     assert.equal(reviewedTantalusPrioritiesDigestV188(path, TANTALUS_PRIORITIES_QUEEN_MOTHER_V188.addedSources[path]),
-      TANTALUS_PRIORITIES_QUEEN_MOTHER_CHOIR_V188.addedSourceSuccessors[path]?.currentSha256 || receipt.currentSha256);
+      // RN-7 (2026-12-22): the notice test has a later reviewed successor (the owner-approved assertion).
+      leadEndV188(path, TANTALUS_PRIORITIES_QUEEN_MOTHER_CHOIR_V188.addedSourceSuccessors[path]?.currentSha256 || receipt.currentSha256));
     assert.throws(() => reviewedTantalusPrioritiesDigestV188(path, '0'.repeat(64)), /Broken c1d4c636-to-queen-mother-guard/);
     assert.throws(() => reviewedTantalusPrioritiesDigestV188(path, receipt.currentSha256), /Broken c1d4c636-to-queen-mother-guard/);
   }
@@ -1035,7 +1041,7 @@ test('Queen Mother choir resolves through exact R predecessors and rejects bypas
   }
   const notice = 'scripts/verify-queen-mother-art-v188.mjs';
   assert.equal(reviewedTantalusPrioritiesDigestV188(notice, TANTALUS_PRIORITIES_QUEEN_MOTHER_V188.addedSources[notice]),
-    choir.addedSourceSuccessors[notice].currentSha256);
+    leadEndV188(notice, choir.addedSourceSuccessors[notice].currentSha256));
   for (const endpoint of [choir.addedSourceSuccessors[notice].previousSha256, choir.addedSourceSuccessors[notice].currentSha256]) {
     assert.throws(() => reviewedTantalusPrioritiesDigestV188(notice, endpoint), /Broken c1d4c636-to-queen-mother-guard/);
   }

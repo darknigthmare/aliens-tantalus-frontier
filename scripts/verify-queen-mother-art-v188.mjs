@@ -164,7 +164,7 @@ test('Queen Mother: Hive World and Pangaea keep their own eco131-boss and reques
     assert.equal(isQueenMotherArtOwnerV188(s.engine,s.queen),false);assert.equal(s.requested.length,0);assert.equal(artCalls(s.render()).length,0);
     s.drawing.calls.length=0;s.engine.drawHud(s.drawing.ctx);
     const notices=s.drawing.calls.filter(call=>call.kind==='text').map(call=>call.args[0]);
-    assert.ok(notices.includes(historicalNotice));assert.ok(!notices.includes(queenNotice));
+    assert.ok(!notices.includes(historicalNotice));assert.ok(!notices.includes(queenNotice));
   });
 });
 

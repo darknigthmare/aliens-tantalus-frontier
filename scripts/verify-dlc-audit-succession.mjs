@@ -3643,7 +3643,7 @@ test('post-passe-12 tail link WEATHER_PLAY_SUCCESSORS_20261223 admits exactly it
 // BEGIN POST-PASSE-12 TEST SAURIA_LANDSCAPE_SUCCESSORS_20261224
 test('post-passe-12 tail link SAURIA_LANDSCAPE_SUCCESSORS_20261224 admits exactly its reviewed bytes', () => {
   assert.equal(SAURIA_LANDSCAPE_BASELINE_20261224, '74cdce1eb55e7622a599f2e9694b61a5e2d9ede6');
-  assert.deepEqual(Object.keys(SAURIA_LANDSCAPE_SUCCESSORS_20261224), ["docs/development/QUESTIONS_PROPRIETAIRE_V188.md", "scripts/verify-audit-v143.mjs", "src/ecosystem-missions-v131.js", "sw.js"]);
+  assert.deepEqual(Object.keys(SAURIA_LANDSCAPE_SUCCESSORS_20261224), ["docs/development/QUESTIONS_PROPRIETAIRE_V188.md", "scripts/verify-audit-v143.mjs", "scripts/verify-queen-mother-art-v188.mjs", "scripts/verify-tantalus-priorities-v188.mjs", "src/ecosystem-missions-v131.js", "sw.js"]);
   for (const [path, receipt] of Object.entries(SAURIA_LANDSCAPE_SUCCESSORS_20261224)) {
     assert.ok(Object.isFrozen(receipt), path);
     for (const predecessor of [receipt.previousSha256, ...(receipt.alternateSha256s || [])])

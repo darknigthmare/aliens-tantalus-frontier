@@ -957,8 +957,14 @@ recovery.push([SAURIA_LANDSCAPE_SUCCESSORS_20261224, {
   "scripts/verify-audit-v143.mjs": {
     "a9ac97c2ef11a12d71448ba2726cdafa1c64114f70be7d2124d38b415b393128": [[0, 20062], "  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-revue-e-rendu-meteo-webgl-niveaux-eau-modeles');\n", [20286, 48659]]
   },
+  "scripts/verify-queen-mother-art-v188.mjs": {
+    "2bfd94395adcd5ca0b6d6b6ae9ed8dd9bf9d550e3cb90b3dc52b903e63de2b24": [[0, 12505], "    assert.ok(notices.includes(historicalNotice));assert.ok(!notices.includes(queenNotice));\n", [12599, 25272]]
+  },
+  "scripts/verify-tantalus-priorities-v188.mjs": {
+    "c4531a31c8d716050faeb1f16a527ad568d7b3e082754ebf32b99b8736bd2a11": [[0, 60558], "  const noticeTest = read('scripts/verify-queen-mother-art-v188.mjs').toString();\n", [61159, 76103], "      TANTALUS_PRIORITIES_QUEEN_MOTHER_CHOIR_V188.addedSourceSuccessors[path]?.currentSha256 || receipt.currentSha256);\n", [76349, 88355], "    choir.addedSourceSuccessors[notice].currentSha256);\n", [88432, 94117]]
+  },
   "src/ecosystem-missions-v131.js": {
-    "2ba0d226c219ad785cb3e28ea515e7b04de0fe100781196736c61ec19d7db43d": ["import { canPaintV188, drawConsoleV188, drawFernV188, drawSauriaV188 } from './machine-paint-v188.js';\n", [144, 56396], "        if (painted) drawSauriaV188(ctx, actor, { shape: caste?.shape, healthy, target, boss, windup: actor.windup > 0 }, (Number(this.animationTime) || 0) + actor.x * .013);\n", [56663, 61235]]
+    "2ba0d226c219ad785cb3e28ea515e7b04de0fe100781196736c61ec19d7db43d": ["import { canPaintV188, drawConsoleV188, drawFernV188, drawSauriaV188 } from './machine-paint-v188.js';\n", [144, 56396], "        if (painted) drawSauriaV188(ctx, actor, { shape: caste?.shape, healthy, target, boss, windup: actor.windup > 0 }, (Number(this.animationTime) || 0) + actor.x * .013);\n", [56663, 59750], "      ctx.save(); ctx.fillStyle = '#091819ed'; ctx.fillRect(18, 113, 1235, 87); ctx.fillStyle = '#d0dfd4'; ctx.font = '700 13px monospace';\n", [59939, 61001], "      ctx.fillText(state.operationId === 'queen-mother-song'\n        ? 'ADAPTATION ORIGINALE · REINE-MÈRE, GARDES ET CHŒURS ILLUSTRÉS'\n        : 'ADAPTATION ORIGINALE · PERSONNAGES VECTORIELS PROVISOIRES · PLANCHES DÉDIÉES À PRODUIRE', 30, 191); ctx.restore();\n", [61286, 61299]]
   },
   "sw.js": {
     "2bc0beddaada6711d8d99110a5322bf3486a7689e251340739a7ee411bd215ec": [[0, 91], "const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-revue-e-rendu-meteo-webgl-niveaux-eau-modeles';\n", [300, 34492], [34523, 73421]]

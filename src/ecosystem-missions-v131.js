@@ -755,7 +755,7 @@ export function withEcosystemMissionsV131(BaseEngine) {
     drawHud(ctx) {
       super.drawHud(ctx); if (!this.isEcosystemV131()) return;
       const state = this.ecosystemV131, dossier = ecosystemDossierV131(state);
-      ctx.save(); ctx.fillStyle = '#091819ed'; ctx.fillRect(18, 113, 1235, 87); ctx.fillStyle = '#d0dfd4'; ctx.font = '700 13px monospace';
+      ctx.save(); ctx.fillStyle = '#091819ed'; ctx.fillRect(18, 113, 1235, state.operationId === 'queen-mother-song' ? 87 : 70); ctx.fillStyle = '#d0dfd4'; ctx.font = '700 13px monospace';
       // V188: each part is translated on its own (the joined line has no catalog
       // entry) and the phase is named, not drawn as its internal id.
       const tr = autoTranslateV185;
@@ -765,9 +765,9 @@ export function withEcosystemMissionsV131(BaseEngine) {
         : state.operationId === 'queen-mother-song' ? `NURSERIE ${state.nursery.filter(Boolean).length}/3 · BALISES ${state.beacons.filter(Boolean).length}/2 · DÉFENSE ${Math.floor(state.defenceElapsed)}/22 S`
           : `HÔTES SAUVÉS ${state.rescued}/3 · VACCINS ${state.vaccineCharges} · SEPT CASTES : TRAQUEUR / BÉLIER / CRACHEUR / BOND / FOUISSEUR / NAGEUR / SENTINELLE`;
       ctx.fillText(extra, 30, 174); ctx.fillStyle = '#a5b8b5';
-      ctx.fillText(state.operationId === 'queen-mother-song'
-        ? 'ADAPTATION ORIGINALE · REINE-MÈRE, GARDES ET CHŒURS ILLUSTRÉS'
-        : 'ADAPTATION ORIGINALE · PERSONNAGES VECTORIELS PROVISOIRES · PLANCHES DÉDIÉES À PRODUIRE', 30, 191); ctx.restore();
+      // RN-7 (owner, 2026-12-22): no production note in the mission; only the Queen Mother keeps her adaptation line.
+      if (state.operationId === 'queen-mother-song') ctx.fillText('ADAPTATION ORIGINALE · REINE-MÈRE, GARDES ET CHŒURS ILLUSTRÉS', 30, 191);
+      ctx.restore();
     }
   };
 }

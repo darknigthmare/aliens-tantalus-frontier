@@ -4495,15 +4495,23 @@ export const SAURIA_LANDSCAPE_BASELINE_20261224 = '74cdce1eb55e7622a599f2e9694b6
 export const SAURIA_LANDSCAPE_SUCCESSORS_20261224 = Object.freeze({
   'docs/development/QUESTIONS_PROPRIETAIRE_V188.md': Object.freeze({
     previousSha256: '7889dbe5d3962bbc4dca78310b380d36812781b09fb2fe72de8a9b48c3b31997',
-    currentSha256: '628a45c410204b603f7e6d59e00606223f8348a8e4e692a7cad7c4ea694f1420'
+    currentSha256: '38cf16e14bace0f8edee5a7542a69e9091eb84ad04a466ed5bbbb22b2d161331'
   }),
   'scripts/verify-audit-v143.mjs': Object.freeze({
     previousSha256: 'a9ac97c2ef11a12d71448ba2726cdafa1c64114f70be7d2124d38b415b393128',
     currentSha256: 'b859ad42480275c0bd14251428f1db154d32e5c8a9320086ca90d6d5f050f885'
   }),
+  'scripts/verify-queen-mother-art-v188.mjs': Object.freeze({
+    previousSha256: '2bfd94395adcd5ca0b6d6b6ae9ed8dd9bf9d550e3cb90b3dc52b903e63de2b24',
+    currentSha256: '493521cbc55593eb9333e15a298a5958344b1305837d250191e1663c19607bf4'
+  }),
+  'scripts/verify-tantalus-priorities-v188.mjs': Object.freeze({
+    previousSha256: 'c4531a31c8d716050faeb1f16a527ad568d7b3e082754ebf32b99b8736bd2a11',
+    currentSha256: '474f5f6b10794ba0b3fe166fef7b1dffc272019c15c953dce8f88a24254bb1d3'
+  }),
   'src/ecosystem-missions-v131.js': Object.freeze({
     previousSha256: '2ba0d226c219ad785cb3e28ea515e7b04de0fe100781196736c61ec19d7db43d',
-    currentSha256: '8409dd9571e4faa7d2535a88a651a4d48168c5d2d430aa57e384268c5e56a01a'
+    currentSha256: 'f24312c116f25c4af841e258285e2e6c0e8dd672c905ca53a627f73a7899069e'
   }),
   'sw.js': Object.freeze({
     previousSha256: '2bc0beddaada6711d8d99110a5322bf3486a7689e251340739a7ee411bd215ec',
