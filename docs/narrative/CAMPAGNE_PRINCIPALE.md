@@ -3648,16 +3648,18 @@ Pour chaque élément à créer, un **lot de génération** type est indiqué :
 
 | Costume | Pour | Statut |
 | --- | --- | --- |
-| Tenue de colon de Port-Méridien (pluie) | Génériques, Adèle, Tomas | [À CRÉER] |
-| Tenue de technicien de station (Asphodèle, Kéos) | Génériques, Oyelaran | [À CRÉER] |
-| Blouse et tenue d'isolement médical | Ferro, Szabo, patients | Base `hazmat-suit` [PRÉSENT] ; variantes [À CRÉER] |
-| Tenue de détenu (archive 005) | Brennan, détenus | [À CRÉER] |
-| Combinaison de raffinerie | Ferreira, opérateurs | [À CRÉER] |
-| Tenue Seegson (archive 002) | Okonedo | [À CRÉER] |
-| Tenue de colon d'Hadley's Hope (archive 004) | Akintola, colons | [À CRÉER] (adaptation originale, pas une copie) |
-| Tenue d'expédition W-Y | Viret, Rask | Base `weyland-yutani-commando` [PRÉSENT] ; variantes [À CRÉER] |
-| Tenue de récupérateur Crucible | Grue, récupérateurs | [À CRÉER] |
+| Tenue de colon de Port-Méridien (pluie) | Génériques, Adèle, Tomas | **[PARTIEL]** V188 (2026-12-23) : « Ciré de Port-Méridien », portable à l'Armurerie ; les habitants du port gardent leurs planches |
+| Tenue de technicien de station (Asphodèle, Kéos) | Génériques, Oyelaran | **[PARTIEL]** V188 : « Technique d'Asphodèle », portable à l'Armurerie |
+| Blouse et tenue d'isolement médical | Ferro, Szabo, patients | **[PARTIEL]** V188 : « Isolement médical », portable ; blouse [À CRÉER] |
+| Tenue de détenu (archive 005) | Brennan, détenus | **[PRÉSENT]** V188 : tenue Fury 161 de la garde-robe (`archive-persona-looks-v188.js`) |
+| Combinaison de raffinerie | Ferreira, opérateurs | **[PRÉSENT]** V188 : portée par Ferreira et à l'Armurerie |
+| Tenue Seegson (archive 002) | Okonedo | **[PRÉSENT]** V188 : tenue de travail de Sevastopol (`archive-persona-looks-v188.js`) |
+| Tenue de colon d'Hadley's Hope (archive 004) | Akintola, colons | **[PRÉSENT]** V188 : portée par Akintola et à l'Armurerie (adaptation originale, pas une copie) |
+| Tenue d'expédition W-Y | Viret, Rask | **[PARTIEL]** V188 : « Expédition Weyland-Yutani », portable ; pas encore portée par Viret et Rask |
+| Tenue de récupérateur Crucible | Grue, récupérateurs | **[PARTIEL]** V188 : « Récupérateur du Crucible », portable ; les PNJ gardent leurs planches |
 | Scaphandre HADAL | Nacre-7 | Art modulaire [PRÉSENT] dans le chapitre local Abysse Noir ; arc Nacre-7 proposé distinct |
+
+Les tenues V188 n'ajoutent aucune image : `src/player-work-outfits-v188.js` compose des pièces séparées de la garde-robe et les reteint au moment du dessin (`src/player-outfit-dyes-v188.js`). Coupes et couleurs sont [PROPOSÉ].
 
 ### 38.8 Props — manques par famille
 

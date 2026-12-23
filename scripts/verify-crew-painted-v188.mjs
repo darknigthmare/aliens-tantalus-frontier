@@ -6,6 +6,9 @@ import { CREW_PAINTED_V188, crewPaintedSlotsV188, crewPaintedPainterV188, dyePix
 import { SQUAD_CREW_LIKENESS_V188 } from '../src/squad-crew-likeness-v188.js';
 import { normalizePlayerAppearanceV126, PLAYER_APPEARANCE_ITEMS_V126 } from '../src/player-appearance-v126.js';
 import { getPlayerCostumeTorsoV165 } from '../src/player-costume-parts-v165.js';
+import { WORK_OUTFIT_VARIANTS_V188 } from '../src/player-work-outfits-v188.js';
+// A dyed working garment (V188) is cut from another piece: its measures are those of that piece.
+const cutOf = id => WORK_OUTFIT_VARIANTS_V188[id]?.base || id;
 
 const inside = ([x, y], poly) => { let hit = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [ax, ay] = poly[i], [bx, by] = poly[j]; if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax) hit = !hit; } return hit; };
 
@@ -26,5 +29,5 @@ test('dye keeps the folds and the transparency, and tells cloth from skin', () =
 });
 
 test('every wardrobe torso cut with an open armhole says where it is, so that the sleeve fills it', () => {
-  for (const { id } of PLAYER_APPEARANCE_ITEMS_V126.filter(item => /^torso-.*-v1(65|8\d)$/.test(item.id))) for (const facing of [1, -1]) { const part = getPlayerCostumeTorsoV165(id, facing, 'upright')?.part; assert.ok(part?.apertures?.arm && part.apertures.neck, `${id} ${facing}`); assert.ok(Math.hypot(part.apertures.arm.x - part.joints.near.x, part.apertures.arm.y - part.joints.near.y) < 40, `${id}: near the shoulder`); }
+  for (const { id } of PLAYER_APPEARANCE_ITEMS_V126.filter(item => /^torso-.*-v1(65|8\d)$/.test(item.id))) for (const facing of [1, -1]) { const part = getPlayerCostumeTorsoV165(cutOf(id), facing, 'upright')?.part; assert.ok(part?.apertures?.arm && part.apertures.neck, `${id} ${facing}`); assert.ok(Math.hypot(part.apertures.arm.x - part.joints.near.x, part.apertures.arm.y - part.joints.near.y) < 40, `${id}: near the shoulder`); }
 });

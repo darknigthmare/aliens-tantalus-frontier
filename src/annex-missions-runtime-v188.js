@@ -15,6 +15,7 @@ import { WEAPONS } from './weapons-v188.js';
 import { holdSparksV188 } from './body-effort-v188.js';
 import { loadPlayerCostumeAssetsV119 } from './player-costume-skins-v119.js';
 import { getCostumeOutfitV165 } from './player-costume-outfits-v165.js';
+import { workOutfitV188 } from './player-work-outfits-v188.js';
 import { escortPaceV188, settleEscortV188, carriedGroupV188, shareCarriedMindV188, alignCarriedV188, dropCarriedV188 } from './escort-behaviour-v188.js';
 import { worldMissionSpecV188 } from './world-missions-v188.js';
 import { drawAnnexWorldV188, drawAnnexWallArtV188, drawAnnexAdversaryV188, drawAnnexHudV188, drawAnnexLoaderV188, drawAnnexCageV188, drawAnnexWallV188 } from './annex-art-v188.js';
@@ -69,7 +70,7 @@ export function withAnnexMissionsV188(Base) {
       const issued = spec?.env.weapon && WEAPONS.find(entry => entry.id === spec.env.weapon);
       if (issued) Object.assign(persona, { weapon: issued, equipment: null });
       // Its clothes too, never the player's own choices: a modular outfit of the catalogue, or the plain uniform.
-      if (spec?.env.persona) persona.playerAppearanceV126 = { schema: 126, slots: { ...getCostumeOutfitV165(spec.env.costume || archivePersonaV188(spec.env)?.costume)?.slots } };
+      if (spec?.env.persona) persona.playerAppearanceV126 = { schema: 126, slots: { ...(!spec.env.costume && workOutfitV188(archivePersonaV188(spec.env)?.outfit) || getCostumeOutfitV165(spec.env.costume || archivePersonaV188(spec.env)?.costume))?.slots } };
       const result = super.start(spec ? { ...options, ...persona, hordeDirectorV132: false } : options);
       if (!this.editorMode && Array.isArray(this.hazards)) this.hazards = groundHazardsV188(this.hazards, options.missionLevel?.templateId || options.campaign?.templateId, options.world?.biomes, Boolean(spec?.env.gravity || spec?.env.zero));
       if (!spec || !this.missionLevelRuntime || this.editorMode) return result;

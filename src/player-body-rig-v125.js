@@ -1,4 +1,5 @@
 import { normalizePlayerAppearanceV126 } from './player-appearance-v126.js';
+import { playerRigSlotsV188 } from './player-work-outfits-v188.js';
 import { resolveSpriteDrawableV134 } from './sprite-alpha-policy-v134.js';
 import { sampleHumanGaitV133 } from './player-gait-v133.js';
 import { PLAYER_HUMAN_PROPORTIONS_V160, PLAYER_MODULAR_SOURCE_ANCHORS_V160, getPlayerTorsoAxisV160 } from './player-human-proportions-v160.js';
@@ -426,7 +427,7 @@ export function resolvePlayerNativeBodyLayersV160(bodyRig, { images = null, appe
     || PLAYER_MODULAR_SOURCE_ANCHORS_V160[bodyRig?.atlas]?.[bodyRig?.frame];
   const layer = (id, matrix, extra = {}) => ({ id, asset: bodyRig.asset,
     sourceRect: bodyRig.source, matrix, ...extra });
-  const slots = normalizePlayerAppearanceV126(appearance).slots;
+  const slots = playerRigSlotsV188(normalizePlayerAppearanceV126(appearance).slots);
   const parts = bodyRig?.modularLowerLayersV128?.[slots.legs];
   const completeLower = Array.isArray(parts) && parts.length === 7
     && new Set(parts.map(part => part.id)).size === 7

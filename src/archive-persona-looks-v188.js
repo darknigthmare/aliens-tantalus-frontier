@@ -5,7 +5,8 @@
 // they are adaptations at the size of the sprite, not portraits. The six inhabitants of the generated archives are ours:
 // their look is [PROPOSÉ] and they borrow an outfit of the wardrobe that fits their trade.
 const F = Object.freeze;
-const who = (name, costume, look) => [name, F({ costume, look: F({ headgear: 'none', ...look }) })];
+// `outfit`: working clothes of the wardrobe (player-work-outfits-v188.js) worn over the same body; `costume` stays the picture used while they load.
+const who = (name, costume, look, outfit = null) => [name, F({ costume, outfit, look: F({ headgear: 'none', ...look }) })];
 export const ARCHIVE_PERSONAS_V188 = F(Object.fromEntries([
   // — Characters of the works —
   who('Ellen Ripley', null, { skin: '#dcb497', hair: '#3b2519', hairStyle: 'curly' }), // Aliens, 1986: short dark curls
@@ -17,9 +18,9 @@ export const ARCHIVE_PERSONAS_V188 = F(Object.fromEntries([
   who('Lev Marchetti', 'franchise-fireteam-nostromo-jacket', { skin: '#cf9f7c', hair: '#6f6a62', hairStyle: 'short', beard: '#77716a' }),
   who('Yara Okonedo', 'franchise-amanda-working', { skin: '#5b3b29', hair: '#18110d', hairStyle: 'braid-bun' }),
   who('Ilan Varga', 'franchise-andy-coveralls', { skin: '#d9b191', hair: '#241b16', hairStyle: 'swept' }),
-  who('Ruben Akintola', 'franchise-bishop-utility', { skin: '#4c3123', hair: '#120e0c', hairStyle: 'fade' }),
+  who('Ruben Akintola', 'franchise-bishop-utility', { skin: '#4c3123', hair: '#120e0c', hairStyle: 'fade' }, 'outfit-hadley-colonist-v188'),
   who('Silas Brennan', 'franchise-fury-inmate', { skin: '#cda083', hair: '#4a3a2e', hairStyle: 'shaved' }), // Fury 161: heads shaved against lice (Alien 3)
-  who('Nadia Ferreira', 'franchise-fireteam-seegson-maintenance', { skin: '#b98560', hair: '#241712', hairStyle: 'bun' })
+  who('Nadia Ferreira', 'franchise-fireteam-seegson-maintenance', { skin: '#b98560', hair: '#241712', hairStyle: 'bun' }, 'outfit-refinery-v188')
 ]));
 /** The character of an archive, or null (a marine without a name, a crew member, any other mission). */
 export function archivePersonaV188(env) { const name = String(env?.persona?.en || '').split(',')[0].trim(); return Object.hasOwn(ARCHIVE_PERSONAS_V188, name) ? ARCHIVE_PERSONAS_V188[name] : null; }

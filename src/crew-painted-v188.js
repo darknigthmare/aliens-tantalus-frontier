@@ -9,6 +9,8 @@
 import { resolveSpriteDrawableV134 } from './sprite-alpha-policy-v134.js';
 import { M56_HEAD_SIGHT_SLOT_V188 } from './held-grip-styles-v188.js';
 import { getCostumeOutfitV165 } from './player-costume-outfits-v165.js';
+import { dyePixelsV188, dyedPieceV188 as dyedPiece } from './player-outfit-dyes-v188.js';
+export { dyePixelsV188 };
 
 const F = Object.freeze, PACK = 'back-field-pack-v126';
 const one = (slug, outfit, dye, ear, nose, clip, slots = {}) => [slug, F({ slug, outfit, dye: F(dye), ear: F(ear), nose: F(nose), clip: F(clip.map(F)), slots: F(slots) })];
@@ -52,28 +54,11 @@ export function drawNeckV188(ctx, g, skin) {
 export const crewPaintedSlotsV188 = slug => { const entry = CREW_PAINTED_V188[slug]; return entry ? { ...getCostumeOutfitV165(entry.outfit).slots, helmet: null, mask: null, back: null, ...entry.slots } : null; };
 
 const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
-const isSkin = (r, g, b) => r > 84 && r > g * 1.18 && g > b * 1.05 && r - b > 34;
-/** Pure on `data` (RGBA). Dyes cloth to `cloth` and bare skin to `skin`, keeping folds and light; either may be null. */
-export function dyePixelsV188(data, cloth, skin) {
-  const sums = [0, 0], counts = [0, 0], light = i => data[i] * .3 + data[i + 1] * .59 + data[i + 2] * .11, kind = i => (skin && isSkin(data[i], data[i + 1], data[i + 2]) ? 1 : 0);
-  for (let i = 0; i < data.length; i += 4) { const l = data[i + 3] > 128 ? light(i) : 0; if (l > 26) { const k = kind(i); sums[k] += l; counts[k]++; } }
-  const tones = [cloth && rgb(cloth), skin && rgb(skin)], mean = sums.map((sum, k) => (counts[k] ? sum / counts[k] : 90));
-  for (let i = 0; i < data.length; i += 4) { if (!data[i + 3]) continue; const k = kind(i), tone = tones[k]; if (!tone) continue; const f = Math.min(2.6, light(i) / mean[k]); for (let c = 0; c < 3; c++) data[i + c] = Math.min(255, data[i + c] * .12 + tone[c] * f * .76); }
-  return data;
-}
-const dyed = new Map(), pictures = new Map(); // small canvases of one piece each: 16 people × about 14 pieces at most
+const pictures = new Map();
 function atlas(slug) {
   if (typeof globalThis.Image !== 'function') return null;
   let image = pictures.get(slug); if (!image) { image = new globalThis.Image(); image.decoding = 'async'; image.src = `/assets/openai/sprites/normalized/npcs/${slug}-mission-sheet.png`; pictures.set(slug, image); }
   return image.complete && image.naturalWidth ? image : null;
-}
-function dyedPiece(image, s, key, cloth, skin) {
-  if (dyed.has(key)) return dyed.get(key);
-  let canvas = null;
-  try { canvas = document.createElement('canvas'); canvas.width = Math.ceil(s.width); canvas.height = Math.ceil(s.height); const c = canvas.getContext('2d', { willReadFrequently: true });
-    c.drawImage(resolveSpriteDrawableV134(image), s.x, s.y, s.width, s.height, 0, 0, s.width, s.height); const px = c.getImageData(0, 0, canvas.width, canvas.height); dyePixelsV188(px.data, cloth, skin); c.putImageData(px, 0, 0); } catch { canvas = null; }
-  if (dyed.size > 224) dyed.delete(dyed.keys().next().value);
-  dyed.set(key, canvas); return canvas;
 }
 /** Painter for the articulated body (`identityV188`), or null while the atlas of the character is not there. */
 export function crewPaintedPainterV188(look, extraHead = null) {

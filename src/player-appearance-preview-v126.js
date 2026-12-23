@@ -1,4 +1,5 @@
 import { normalizePlayerAppearanceV126 } from './player-appearance-v126.js';
+import { playerRigSlotsV188 } from './player-work-outfits-v188.js';
 import { PLAYER_BODY_RIG_ASSETS_V125, resolvePlayerBodyRigV125 } from './player-body-rig-v125.js';
 import { resolvePlayerModularRigV126, drawPlayerModularRigV126 } from './player-modular-rig-v126.js';
 import { resolvePlayerLocomotionRigV129 } from './player-locomotion-rig-v129.js';
@@ -191,8 +192,8 @@ export function createPlayerAppearancePreviewV126(canvas, {
   // Keep only selected clothing. The two authored torso sides are kept warm
   // together so turning the preview never flashes a missing costume frame.
   const baseAssets = [...PLAYER_BODY_RIG_ASSETS_V125,
-    ...[-1,1].map(facing => (getPlayerCostumeTorsoV165(selected.slots.torso,facing)
-      || getPlayerColonialTorsoWithVariantsV141(selected.slots.torso,facing))?.asset).filter(Boolean),
+    ...[-1,1].map(facing => (getPlayerCostumeTorsoV165(playerRigSlotsV188(selected.slots).torso,facing)
+      || getPlayerColonialTorsoWithVariantsV141(playerRigSlotsV188(selected.slots).torso,facing))?.asset).filter(Boolean),
     ...(profile?.portable ? [profile] : [])];
   let disposed = false, frame = null, lastFrame = -Infinity, ready = false, loadEpoch = 0, pendingLoad = null;
   let currentAnimation = normalizePlayerAppearancePreviewAnimationV128(animation, weaponDescriptor);

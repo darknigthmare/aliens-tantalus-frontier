@@ -25,6 +25,9 @@ import { PLAYER_COLONIAL_RIG_ASSETS_V141 } from '../src/player-colonial-art-v141
 import { PLAYER_COSTUME_PART_ASSETS_V165, PLAYER_COSTUME_LEG_DEFINITIONS_V165 } from '../src/player-costume-parts-v165.js';
 import { PLAYER_TRANSIT_RIG_ASSETS_V128 } from '../src/player-transit-rig-v128.js';
 import { resolvePlayerLocomotionRigV129 } from '../src/player-locomotion-rig-v129.js';
+import { WORK_OUTFIT_VARIANTS_V188 } from '../src/player-work-outfits-v188.js';
+// A dyed working garment (V188) is cut from another piece: its measures are those of that piece.
+const cutOf = id => WORK_OUTFIT_VARIANTS_V188[id]?.base || id;
 
 const repository=fileURLToPath(new URL('../',import.meta.url));
 const assets=[...PLAYER_BODY_RIG_ASSETS_V125,...PLAYER_MODULAR_RIG_ASSETS_V126,
@@ -109,11 +112,11 @@ test('every clothing selection is independent and preserves body geometry and fi
     const pose=getHeldWeaponPoseV125({actor:subject,descriptor:rifle,bodyRig,aim:{x:facing,y:0},timeSeconds:4});
     for(const item of PLAYER_APPEARANCE_ITEMS_V126){
       const appearance=normalizePlayerAppearanceV126();appearance.slots[item.slot]=item.id;
-      const selectedBody=clothingLegDefinitions[item.id]
+      const selectedBody=clothingLegDefinitions[cutOf(item.id)]
         ? resolvePlayerLocomotionRigV129({actor:subject,bodyRig,appearance,images,
           legDefinitions:clothingLegDefinitions}).bodyRig : bodyRig;
       const r=resolvePlayerModularRigV126({bodyRig:selectedBody,appearance,images});
-      assert.equal(r.eligible,true,`${item.id}: ${r.reason}`);assert.equal(r.ready,true,`${item.id}: ${r.reason}`);assert.equal(r.effectiveSlots[item.slot],item.id);
+      assert.equal(r.eligible,true,`${item.id}: ${r.reason}`);assert.equal(r.ready,true,`${item.id}: ${r.reason}`);assert.equal(r.effectiveSlots[item.slot],cutOf(item.id));
       assert.equal(r.bodyRig,selectedBody);assert.equal(JSON.stringify(bodyRig),before);
       assert.equal(r.bodyRig.matrix,bodyRig.matrix);assert.equal(r.bodyRig.shoulders,bodyRig.shoulders);
       assert.deepEqual(getHeldWeaponPoseV125({actor:subject,descriptor:rifle,bodyRig:r.bodyRig,aim:{x:facing,y:0},timeSeconds:4}),pose);

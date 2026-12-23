@@ -25,6 +25,9 @@ import {advancePlayerLocomotionStateV129,resolvePlayerLocomotionRigV129} from '.
 import {WEAPONS} from '../src/content-core-v50.js';
 import {getHeldWeaponPoseV125} from '../src/held-weapon-renderer-v125.js';
 import {resolveHeldWeaponProfileV125} from '../src/held-weapon-profiles-v125.js';
+import { WORK_OUTFIT_VARIANTS_V188 } from '../src/player-work-outfits-v188.js';
+// A dyed working garment (V188) is cut from another piece: its measures are those of that piece.
+const cutOf = id => WORK_OUTFIT_VARIANTS_V188[id]?.base || id;
 
 const assets=[...PLAYER_BODY_RIG_ASSETS_V125,...PLAYER_MODULAR_RIG_ASSETS_V126,
   ...PLAYER_TRANSIT_RIG_ASSETS_V128,...PLAYER_COLONIAL_RIG_ASSETS_V129,...PLAYER_COLONIAL_RIG_ASSETS_V141,
@@ -109,9 +112,9 @@ test('every selected jacket keeps its full chest affine and separates above actu
     const original=resolvePlayerModularRigV126({bodyRig:{...resolved.bodyRig,modularBeltV142:undefined},appearance,images}).layers.find(l=>l.id==='torso');
     const jacket=modular.layers.find(l=>l.id==='torso'),pelvis=modular.layers.find(l=>l.id==='pelvis');
     assert.deepEqual(jacket.matrix,original.matrix,'Correct the common body pivot; never squash or shear its chest locally');
-    const def=getPlayerCostumeTorsoV165(torso,facing,jacket.part)?.part
-      ||getPlayerColonialTorsoWithVariantsV141(torso,facing,jacket.part)?.part
-      ||PLAYER_MODULAR_RIG_PARTS_V126.torso[torso]?.[jacket.part];
+    const def=getPlayerCostumeTorsoV165(cutOf(torso),facing,jacket.part)?.part
+      ||getPlayerColonialTorsoWithVariantsV141(cutOf(torso),facing,jacket.part)?.part
+      ||PLAYER_MODULAR_RIG_PARTS_V126.torso[cutOf(torso)]?.[jacket.part];
     assert.ok(def,`${torso}: selected jacket must have its own measured source definition.`);
     pointClose(transform(jacket.matrix,def.joints.near),body.shoulders.near,'Near shoulder socket');
     pointClose(transform(jacket.matrix,def.joints.far),body.shoulders.far,'Far shoulder socket');

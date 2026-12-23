@@ -5,6 +5,8 @@ import { getPlayerCostumeBackV183 } from './player-costume-parts-v183.js';
 import { getPlayerCostumeWaistPouchV181 } from './player-costume-parts-v181.js';
 import { resolveSpriteDrawableV134 } from './sprite-alpha-policy-v134.js';
 import { normalizePlayerAppearanceV126 } from './player-appearance-v126.js';
+import { playerRigSlotsV188 } from './player-work-outfits-v188.js';
+import { workOutfitDyeV188 } from './player-outfit-dyes-v188.js';
 import {
   PLAYER_BODY_RIG_ASSETS_V125, PLAYER_ARM_PARTS_V125,
   playerBodyRigImageReadyV125, resolvePlayerArmPoseV125
@@ -191,7 +193,7 @@ const NECK_COLUMN=freeze({ // on the head art, in source pixels: under the jaw, 
  * Readiness is all-or-nothing, independently of the numeric body geometry.
  */
 export function resolvePlayerModularRigV126({bodyRig,appearance,images}={}) {
-  const selected=normalizePlayerAppearanceV126(appearance), slots=selected.slots;
+  const selected=normalizePlayerAppearanceV126(appearance), slots=playerRigSlotsV188(selected.slots);
   const anatomical=bodyRig?.modularAnchorsV127 || PLAYER_MODULAR_RIG_ANCHORS_V126[bodyRig?.atlas]?.[bodyRig?.frame];
   const lowerLayers=bodyRig?.modularLowerLayersV128?.[slots.legs];
   const reason=!bodyRig?.eligible ? bodyRig?.reason || 'body-rig-ineligible'
@@ -431,7 +433,8 @@ export function drawPlayerModularRigV126(ctx,options={}) {
   const arms=resolvePlayerArmPoseV125(bodyRig,weaponPose);
   if(!arms)return {...resolved,drawn:false,fallback:true,reason:'arm-pose-invalid',fallbackReason:'arm-pose-invalid',layers:[]};
   const layers=[];
-  const draw=l=>{drawLayer(ctx,options.images,l,options.identityV188?.dye);layers.push(l);};
+  const dye=options.identityV188?.dye || workOutfitDyeV188(options.appearance?.slots);
+  const draw=l=>{drawLayer(ctx,options.images,l,dye);layers.push(l);};
   // V188 (owner decision Q-M5): an optional identity painter replaces the
   // bare head, helmet, mask, torso and arm pieces of a named squad mate with
   // its own likeness, in the same slots, order and solved geometry. Absent,
@@ -477,7 +480,7 @@ export function drawPlayerModularRigV126(ctx,options={}) {
   drawArm('far','upper');drawArm('far','fore');
   if(armhole) { // behind the cut shoulder, the same sleeve a little wider: its seam never opens on the scenery
     const p=resolved.armParts.near.upper,matrix=armMatrix(straightLimbV188(p,resolved.armAsset),point(armhole.x+bodyRig.facing*4*bodyRig.scale,armhole.y-8*bodyRig.scale),arms.near.elbow,19*bodyRig.scale,bodyRig.facing);
-    if(matrix)drawLayer(ctx,options.images,layer('near-upper-seam','arms',resolved.effectiveSlots?.arms || resolved.requestedSlots.arms,resolved.armAsset,'near-upper',p,matrix,{elbowV188:{from:armhole,elbow:arms.near.elbow,radius:8.8*bodyRig.scale}}),options.identityV188?.dye);
+    if(matrix)drawLayer(ctx,options.images,layer('near-upper-seam','arms',resolved.effectiveSlots?.arms || resolved.requestedSlots.arms,resolved.armAsset,'near-upper',p,matrix,{elbowV188:{from:armhole,elbow:arms.near.elbow,radius:8.8*bodyRig.scale}}),dye);
   }
   // A far hand that holds nothing hangs beyond the body; painted last it floated over the groin.
   const farTarget=arms.far.hand,farFree=hasAction
@@ -513,7 +516,7 @@ export function drawPlayerModularRigV126(ctx,options={}) {
     draw(l);
     if(openArmhole && l.id==='torso') {
       drawArm('near','upper');
-      if(plate)drawLayer(ctx,options.images,{...l,clipPolygon:plate,clipMatrix:l.matrix},options.identityV188?.dye);
+      if(plate)drawLayer(ctx,options.images,{...l,clipPolygon:plate,clipMatrix:l.matrix},dye);
     }
   }
   if(hasWeapon) {
