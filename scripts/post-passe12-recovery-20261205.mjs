@@ -1303,6 +1303,12 @@ recovery.push([COSTUME_LOCKER_SUCCESSORS_20261229, {
   "scripts/verify-audit-v143.mjs": {
     "40f2f1759896ce7b056193c025ff462ba4eb8e6830eb516ae4ad04acaf219e32": [[0, 20062], "  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-revue-e-rendu-meteo-webgl-niveaux-eau-modeles-sauria-paysage-campagnes-annexes-missions-hors-campagne-vie-a-bord-vie-du-port-jour-nuit-archives-fideles-chiffres-armes-creatures-formes-tenues');\n", [20555, 48928]]
   },
+  "scripts/verify-campaign-lethe-v163.mjs": {
+    "5eea0dbe953cf001c19e39b78059fb3a2e3db805da0e1a3b45d0ce4b00526815": [[64, 25833], "    ARCHIVE_RELAY_CAMPAIGN_V122: campaign('special-archive-relay'), escapeHtml: String, formatCost: () => '', playerEquipmentNameV188, currentLanguageV185: () => 'fr',\n", [26044, 35286]]
+  },
+  "scripts/verify-campaign-story-v160.mjs": {
+    "3d47352374bd20fc07dfe1cecd4b534af4064e97258f8c94d324d0417d981a84": [[64, 41269], "    ARCHIVE_RELAY_CAMPAIGN_V122: campaign, escapeHtml: String, formatCost: () => '', playerEquipmentNameV188, currentLanguageV185: () => 'fr',\n", [41455, 65440], "    ARCHIVE_RELAY_CAMPAIGN_V122: campaign, escapeHtml: String, formatCost: () => '', playerEquipmentNameV188, currentLanguageV185: () => 'fr',\n", [65626, 82486]]
+  },
   "scripts/verify-colony-levels-v188.mjs": {
     "c732f8371ee09b9cd6df007b16fc49b7f0ec8be2a50da92520505f10407ae83b": [[0, 24626], "    assert.equal(drawColonyLevelSlotV188(ctx, entry.id, 0, 100, { ImageCtor: class { set src(v) { throw Error('requested'); } } }), 'primitive');\n", [24875, 35850]]
   },
@@ -1315,17 +1321,23 @@ recovery.push([COSTUME_LOCKER_SUCCESSORS_20261229, {
   "scripts/verify-dev-tools-v188.mjs": {
     "e993cb31d25d994d63c95c8284ef15fb43522a829879f7e0e02831110f6427f8": [[0, 43033], "    const derived = Math.round(base.damage * (1 + WEAPON_FINISH_BONUS_V188[weapon.mark])), cap = WEAPON_FINISH_CEILING_CAP_V188[weapon.id];\n", [43302, 46110]]
   },
+  "scripts/verify-dropship-handover-v188.mjs": {
+    "1cb712063f02cae042c25a0e11fff4eaf4a491c567e5df70731485e33dcfc0a9": [[0, 44255], "  assert.match(source, /extends withMissionDropshipHandoverV188\\(withMissionDepthRoomsV188\\(/);\n", [44377, 49712]]
+  },
   "scripts/verify-gameplay-gaps-v188.mjs": {
     "b68aa56336fd6a92933806523949bd8fedd2e6256a1c91bba708d77f440eb09f": [[0, 18366], "  assert.match(runtime, /withRunOptionsRuntimeV188\\((?:withAsphodeleMissionDressingV188\\()?(?:withWaterV188\\()?(?:withLevelArchitectureV188\\()?(?:withNextGenRenderV188\\()?(?:withWeatherPlayV188\\()?(?:withVfxV188\\()?withFranchiseFidelityV188\\(withGameplayGapsV188\\(withCombatFeelV188\\(/);\n", [18629, 18938]]
   },
   "scripts/verify-legacy-operations-v131.mjs": {
     "a7428649d649187a5de4da7fc2fbfbcbcee198935e1d51868206a99274fbc528": [[0, 62055], "      assert.ok(!subject.paints.some(p => p.kind === 'text' && p.text.includes('CHAPITRE PARTIEL')));\n", [62055, 62305], [62483, 62905]]
   },
+  "scripts/verify-mission-depth-v188.mjs": {
+    "2bc35ec844bb44d57acea2bf63e2578de6e85436b5a9b3e10a82488c1bdf6d15": [[0, 8185], "  assert.match(read('src/game-production-runtime.js'), /export class GameEngine extends withMissionDropshipHandoverV188\\(withMissionDepthRoomsV188\\(withQz17LevelDressingV188\\(withCasteBehaviorsV188\\(/);\n", [8414, 8673]]
+  },
   "scripts/verify-port-life-v188.mjs": {
     "cfcfdd8ff5e3fe6e964c1cf306865b339a60b69c85fefcad407066e17513af70": [[0, 9351]]
   },
   "scripts/verify-public-release-v86.mjs": {
-    "c30478d70e442c410365ca82395b6de03da1d2932a1abed51d36479965d7c9f4": [[0, 33712], [33749, 45278], [45322, 46889], [47014, 54792], [55674, 148807]]
+    "c30478d70e442c410365ca82395b6de03da1d2932a1abed51d36479965d7c9f4": [[0, 33712], [33749, 45278], [45322, 46889], [47133, 54911], [55793, 148926]]
   },
   "scripts/verify-reload-presentation-v163.mjs": {
     "def69405f5d78344f89f54df94e8517d50b6cee90c792d99632f9ea00af77a5c": [[0, 16718], "      assert.equal(a.ammo + a.ammoReserve, historical.player.ammo + historical.player.ammoReserve);\n", [16922, 19286]]
@@ -1338,6 +1350,12 @@ recovery.push([COSTUME_LOCKER_SUCCESSORS_20261229, {
   },
   "scripts/verify-story-quai-nord-v188.mjs": {
     "de95d3d996b94273e9b5dcafc6ce4c9117ca80734ac15d95a958528be0860fe9": [[0, 10607], "  assert.match(runtime, /withColonySiegeV188\\(withAnnexMissionsV188\\(withStoryQuaiNordV188\\(withAddedMissionsV188\\(withFieldEquipmentV188\\(withMagazineRecoveryWorldV168\\(/);\n", [10800, 11749]]
+  },
+  "scripts/verify-voyage-art-v190.mjs": {
+    "5daddb9edc5c24939a3e6e8edf64ae45352a5488bb4ecc3eac2f6cb55d90b1f7": [[0, 8444], [8845, 9645], "  const first = player.play('cin-voyage-full'); assert.deepEqual(mock.requests, ['/assets/openai/hub/rooms/command-cryo.png']);\n  now = 7100; frames.shift()(); assert.deepEqual(mock.requests, ['/assets/openai/hub/rooms/command-cryo.png', art.base.path, VOYAGE_CANOPY_V191.path]);\n", [9941, 10563]]
+  },
+  "scripts/verify-voyage-canopy-v191.mjs": {
+    "0da233017ea71794d0aa02d10fac5206dc595b5769eedbdef7f23957ea0c4122": [[0, 7685], "  const first = player.play('cin-voyage-full'); assert.deepEqual(mock.requests, ['/assets/openai/hub/rooms/command-cryo.png']);\n", [7931, 8528]]
   },
   "scripts/verify-weapon-actions-v131.mjs": {
     "3be3458710bec1adbe4cddaf203d3d68decc1a339c81c3ab25771ce49e714681": [[0, 19298], "  assert.equal(engine.reload(actor), false); noGenericBullets(subject);\n", [19423, 37991]]

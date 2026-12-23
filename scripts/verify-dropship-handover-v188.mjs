@@ -645,7 +645,7 @@ test('Jeri infiltrates alone: only Jeri walks down the ramp', async () => {
 
 test('composition: outermost mission layer, guard in canPerformGameplayAction, sw.js admission', () => {
   const source = readFileSync(new URL('../src/game-production-runtime.js', import.meta.url), 'utf8');
-  assert.match(source, /extends withMissionDropshipHandoverV188\(withMissionDepthRoomsV188\(/);
+  assert.match(source, /extends (?:withSheetRepairV188\()?withMissionDropshipHandoverV188\(withMissionDepthRoomsV188\(/);
   assert.match(source, /!this\.dropshipHandoverBlocksV188\?\.\(\)/);
   const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
   for (const path of ['/src/mission-dropship-handover-v188.js', '/src/level-dropship-slots-v188.js']) assert.ok(sw.includes(`'${path}'`), path);

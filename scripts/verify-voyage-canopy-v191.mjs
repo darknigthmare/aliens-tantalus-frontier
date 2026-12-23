@@ -106,7 +106,8 @@ test('late old canopy decode and stale frame cannot redraw, advance or stop a re
     removeEventListener(type, cb) { if (listeners.get(type) === cb) listeners.delete(type); },
     createElement() { return { setAttribute() {}, append() {}, remove() {}, getContext() { return s.ctx; } }; } };
   const player = new CinematicPlayerV188({ document, now: () => now, requestFrame: cb => frames.push(cb), ImageCtor: mock.ImageCtor });
-  const first = player.play('cin-voyage-full'); assert.deepEqual(mock.requests, ['/assets/openai/hub/rooms/command-cryo.png']);
+  const first = player.play('cin-voyage-full'); assert.deepEqual(mock.requests.filter(path => path.includes('command-cryo') || path === art.path), [ // the other painted plates of the film aside
+    '/assets/openai/hub/rooms/command-cryo.png']);
   now = 7100; frames.shift()(); const oldFrame = frames.shift(), image = mock.objects.find(x => x.source === art.path); assert.ok(image);
   player.stop('skipped'); assert.equal(await first, 'skipped');
   const replacement = player.play('cin-voyage-short'), calls = s.calls.length, scheduled = frames.length;

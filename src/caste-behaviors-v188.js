@@ -322,7 +322,9 @@ export function withCasteBehaviorsV188(Base) {
       const section = this.missionDepthSectionV188;
       const candidates = [...(this.vents || []), ...this.crawlerAmbientVentsV188()].map(vent => ({ vent, x: finite(vent.x) + finite(vent.w) / 2, floorY: finite(vent.y) + finite(vent.h) }))
         .filter(entry => (this.platforms || []).some(p => !p.lift && entry.x >= p.x && entry.x <= p.x + p.w && Math.abs(finite(p.y) - entry.floorY) < 6))
-        .filter(entry => !section || entry.x < section.x0 - 60 || entry.x > section.x1 + 60)
+        .filter(entry => !section || entry.x < section.x0 - 60 || entry.x > section.x1 + 60
+          // A colony street runs under the whole level: only its own ground is a depth section, not the ducts of the floors above.
+          || /-street$/.test(section.id || '') && Math.abs(entry.floorY - section.floorY) > 80)
         .map(entry => ({ ...entry, distance: Math.min(...marines.map(actor => Math.hypot(centerX(actor) - entry.x, finite(actor.y) + finite(actor.h) - entry.floorY))) }))
         .filter(entry => entry.distance >= rules.safeZone)
         .sort((a, b) => (a.distance <= 1800) === (b.distance <= 1800) ? a.distance - b.distance : a.distance <= 1800 ? -1 : 1);

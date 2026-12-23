@@ -117,6 +117,9 @@ test('loaded art preserves native captions, plume, day count, sleeper, hood rota
   assert.equal(JSON.stringify(context), before);
 });
 
+// The speakers of the film are painted since 2026-12-23 (cinema-plates-v188.js): and the other painted plates of the film
+// are asked for at its start. The voyage art itself still waits for its phase: only it and the first room are compared.
+const places = requests => requests.filter(path => path.includes('command-cryo') || [art.base.path, art.ship.path, VOYAGE_CANOPY_V191.path].includes(path));
 test('the real cinematic player relays its constructor and a late old decode cannot redraw or advance a replacement', async () => {
   const mock = images(), frames = [], s = surface(), listeners = new Map(); let now = 0;
   const elements = [];
@@ -124,8 +127,8 @@ test('the real cinematic player relays its constructor and a late old decode can
     addEventListener(type, cb) { listeners.set(type, cb); }, removeEventListener(type, cb) { if (listeners.get(type) === cb) listeners.delete(type); },
     createElement(tag) { return { tag, children: [], setAttribute() {}, append(...nodes) { this.children.push(...nodes); }, remove() { this.removed = true; }, getContext() { return s.ctx; } }; } };
   const player = new CinematicPlayerV188({ document, now: () => now, requestFrame: cb => frames.push(cb), ImageCtor: mock.ImageCtor });
-  const first = player.play('cin-voyage-full'); assert.deepEqual(mock.requests, ['/assets/openai/hub/rooms/command-cryo.png']);
-  now = 7100; frames.shift()(); assert.deepEqual(mock.requests, ['/assets/openai/hub/rooms/command-cryo.png', art.base.path, VOYAGE_CANOPY_V191.path]);
+  const first = player.play('cin-voyage-full'); assert.deepEqual(places(mock.requests), ['/assets/openai/hub/rooms/command-cryo.png']);
+  now = 7100; frames.shift()(); assert.deepEqual(places(mock.requests), ['/assets/openai/hub/rooms/command-cryo.png', art.base.path, VOYAGE_CANOPY_V191.path]);
   const oldFrame = frames.shift(), oldImage = mock.objects.find(x => x.source === art.base.path);
   player.stop('skipped'); assert.equal(await first, 'skipped');
   const replacement = player.play('cin-voyage-short'); assert.ok(mock.requests.includes(art.ship.path));
