@@ -329,6 +329,8 @@ export function withWeaponActionsV130(Base) {
       let affected = 0;
       const damageAt = target => {
         if (!validBox(target)) return 0;
+        // V188 placed mines: a directional blast filters its targets (cone, placer spared).
+        if (profile.accepts && !profile.accepts(target, origin)) return 0;
         const point = nearest(origin, target), displacement = { x: point.x - origin.x, y: point.y - origin.y };
         const distance = Math.hypot(displacement.x, displacement.y);
         const obstruction = firstProjectileObstacleV83(origin, displacement, world(this));

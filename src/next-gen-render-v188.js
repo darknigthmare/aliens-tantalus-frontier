@@ -180,6 +180,7 @@ export function withNextGenRenderV188(Base) {
       const cam = this.camera, add = (x, y, radius, color, power, cone = null) => { if (x + radius > cam.x && x - radius < cam.x + W && y + radius > cam.y && y - radius < cam.y + H) out.push({ x, y, radius, color, power, cone }); };
       // Flashes first: they are short and must never be dropped by the cap.
       for (const light of list(this.weaponEffectsV124?.lights)) add(finite(light.x), finite(light.y), Math.max(260, finite(light.radius, 200) * 1.6), LIGHT.muzzle, calm ? .5 : 1);
+      for (const flare of list(this.flareLightsV188?.())) add(flare.x, flare.y, flare.radius, flare.color, flare.power);
       const pool = this.vfxV188; for (let i = 0; i < finite(pool?.count); i++) { const p = pool.items[i]; if (p.kind === 'fireball') add(p.x, p.y, 460, LIGHT.fire, 1.6 * Math.max(0, 1 - p.age / p.life)); }
       for (const bullet of list(this.bullets)) if (!bullet.hit && /flame|energy|electric/.test(String(bullet.family))) add(bullet.x, bullet.y, 200, bullet.family === 'flame' ? LIGHT.fire : LIGHT.arc, .6);
       const carrier = (actor, radius, power) => { if (!actor?.alive || actor.downed || actor.inVehicle || actor.ventTransit) return; const left = finite(actor.facing, 1) < 0; add(actor.x + actor.w / 2 + (left ? -10 : 10), actor.y + actor.h * .24, radius, LIGHT.shoulder, power, { angle: left ? Math.PI - .06 : .06, spread: .62 }); };

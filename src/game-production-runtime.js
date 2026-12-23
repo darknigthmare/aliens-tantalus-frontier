@@ -83,6 +83,8 @@ import { withFieldEquipmentV188 } from './field-equipment-v188.js';
 import { withWeatherPlayV188 } from './weather-play-v188.js';
 import { withWaterV188 } from './water-v188.js';
 import { withLevelArchitectureV188 } from './level-architecture-v188.js';
+import { withPlacedMinesV188 } from './placed-mines-v188.js';
+import { withFlaresV188 } from './flares-v188.js';
 import { withNextGenRenderV188 } from './next-gen-render-v188.js';
 import { withAddedMissionsV188 } from './added-missions-runtime-v188.js';
 import { withAnnexMissionsV188 } from './annex-missions-runtime-v188.js';
@@ -159,7 +161,9 @@ export function buildEnemyEncounterEligibility(enemy = {}, context = {}) {
 // mission-complete event of any mode until the boarding is over.
 // The missions of the annex campaigns 2-5 (V188, annex-missions-runtime-v188.js, spec 016) sit just outside the
 // north quay and the added missions, on the same terms: each layer only wakes for its own campaigns.
-export class GameEngine extends withMissionDropshipHandoverV188(withMissionDepthRoomsV188(withQz17LevelDressingV188(withCasteBehaviorsV188(withInsertionSafeZoneV188(withCampaignRewardsV188(withRunOptionsRuntimeV188(withAsphodeleMissionDressingV188(withWaterV188(withLevelArchitectureV188(withNextGenRenderV188(withWeatherPlayV188(withVfxV188(withFranchiseFidelityV188(withGameplayGapsV188(withCombatFeelV188(withCreatureScaleV188(withFootstepCuesV188(withColonyMissionLevelsV188(withMissionObjectivePanelV188(withStationMissionLevelsV188(withTensionDirectorV188(withQueensMissionLevelsV188(withArbiterCampaignRuntimeV190(withColonySiegeV188(withAnnexMissionsV188(withStoryQuaiNordV188(withAddedMissionsV188(withFieldEquipmentV188(withMagazineRecoveryWorldV168(withSecondaryFireV188(withArsenalFeedsV188(withMotionTrackerV160(withArchiveRelayPresentationV160(withAlien3ProductionV115(withForgeDecorationV141(withForgeMissionRuntimeV141(withMissionLayerMatteV188(V158ProductionEngine)))))))))))))))))))))))))))))))))))))) {
+// The placed mines and the hand flares (V188, spec 014 T409) sit just inside the VFX, above every level runtime:
+// the flares light what the night vignettes of those levels darken; nothing below depends on either.
+export class GameEngine extends withMissionDropshipHandoverV188(withMissionDepthRoomsV188(withQz17LevelDressingV188(withCasteBehaviorsV188(withInsertionSafeZoneV188(withCampaignRewardsV188(withRunOptionsRuntimeV188(withAsphodeleMissionDressingV188(withWaterV188(withLevelArchitectureV188(withNextGenRenderV188(withWeatherPlayV188(withVfxV188(withPlacedMinesV188(withFlaresV188(withFranchiseFidelityV188(withGameplayGapsV188(withCombatFeelV188(withCreatureScaleV188(withFootstepCuesV188(withColonyMissionLevelsV188(withMissionObjectivePanelV188(withStationMissionLevelsV188(withTensionDirectorV188(withQueensMissionLevelsV188(withArbiterCampaignRuntimeV190(withColonySiegeV188(withAnnexMissionsV188(withStoryQuaiNordV188(withAddedMissionsV188(withFieldEquipmentV188(withMagazineRecoveryWorldV168(withSecondaryFireV188(withArsenalFeedsV188(withMotionTrackerV160(withArchiveRelayPresentationV160(withAlien3ProductionV115(withForgeDecorationV141(withForgeMissionRuntimeV141(withMissionLayerMatteV188(V158ProductionEngine)))))))))))))))))))))))))))))))))))))))) {
   updateEnemy(actor, delta) {
     // Observe final accepted displacement after every existing wrapper,
     // including insertion grace and depth holds. Their order is unchanged.
