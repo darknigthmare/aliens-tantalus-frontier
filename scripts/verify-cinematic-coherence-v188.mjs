@@ -289,7 +289,8 @@ test('CIN01 art retains 03 open then 01/02/04 closed, David on the back deck, th
   assert.deepEqual(trace.calls.text.filter(entry => /^CAPSULE \d/.test(entry.value)).map(entry => entry.value),
     ['CAPSULE 03 · OUVERTE', 'CAPSULE 01', 'CAPSULE 02', 'CAPSULE 04']);
   const david = trace.calls.images.find(call => call.path === prologuePath('david'));
-  assert.deepEqual(sourcePoint(david, [128, 240]), [640, 510]);
+  // DAVID-8R speaks here: the pointing cell of his sheet (column 1, row 2), standing on the same spot.
+  assert.deepEqual(david.args.slice(0, 2), [323, 532]); assert.deepEqual(sourcePoint(david, [256 + 128, 512 + 240]).map(Math.round), [640, 510]);
   assert.ok(trace.calls.images.some(call => call.path === prologuePath('escape-bay-door')));
   assert.ok(trace.calls.text.some(entry => entry.value === 'CAPSULES DE SAUVETAGE'));
   assert.ok(strokes.some(stroke => stroke.color === '#e9d07a' && stroke.path.length === 4 && stroke.path.map(p => p[0]).join() === 'M,L,M,L'), 'the sealed locker still has both crossing bands');

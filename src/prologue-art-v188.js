@@ -1,6 +1,7 @@
 // Presentation for the opening, the first Tantalus briefing and Port-Méridien.
 // The script, physical set, clocks, messages, names and player belong to
 // story-cinematics-v188.js. This module only samples reviewed source images.
+import { resolveCrewSheetV188 } from './crew-sheet-holes-v188.js';
 import { ACT5_ART_SOURCE_RECTS_V188, ACT5_ART_ANCHORS_V188 } from './act5-slots-v188.js';
 import { STATION_CINEMATIC_ART_SOURCE_RECTS_V188, STATION_CINEMATIC_ART_ANCHORS_V188 } from './station-cinematics-v188.js';
 import { ASPHODELE_ACTOR_IMAGE_LAYOUTS_V188 } from './asphodele-hub-slots-v188.js';
@@ -125,23 +126,29 @@ function flat(ctx, color = '#081014') { ctx.fillStyle = color; ctx.fillRect(0, 0
 function text(ctx, value, x, y, size = 18, color = '#d9e4d9', width) {
   ctx.font = `600 ${size}px monospace`; ctx.fillStyle = color; ctx.fillText(String(value), x, y, width);
 }
-function actor(ctx, images, id, x, floor, height, facing = 1) {
+// The gesture cell of the same sheet: Velez raises a hand, Asha presents somebody, DAVID-8R points at the capsule.
+const GESTURES = Object.freeze({ velez: [2, [585, 530, 110, 223]], asha: [2, [582, 533, 118, 220]], david: [1, [323, 532, 122, 221]] });
+/** Up shortly after the line starts, held while it is being said, then down again. */
+const gestures = (id, speaking, time, still) => speaking && GESTURES[id] && (still || time > .35 && time < 3.6);
+function actor(ctx, images, id, x, floor, height, facing = 1, gesture = false) {
   const image = imageAt(images, id), rect = PROLOGUE_ART_SOURCE_RECTS_V188[id], foot = PROLOGUE_ART_ANCHORS_V188[id]?.foot;
   if (!image || !rect || !foot) return false;
   const scale = height / (foot[1] - rect[1]); ctx.save(); ctx.translate(x, floor); ctx.scale(scale * facing, scale);
-  ctx.drawImage(image, ...rect, rect[0] - foot[0], rect[1] - foot[1], rect[2], rect[3]); ctx.restore(); return true;
+  const [column, cell] = gesture ? GESTURES[id] : [], left = 256 * column + 128;
+  if (cell) { ctx.drawImage(resolveCrewSheetV188(image), ...cell, cell[0] - left, cell[1] - 752, cell[2], cell[3]); ctx.restore(); return true; }
+  ctx.drawImage(resolveCrewSheetV188(image), ...rect, rect[0] - foot[0], rect[1] - foot[1], rect[2], rect[3]); ctx.restore(); return true;
 }
 
 /** An image arrives independently of its neighbours; absent props continue
  * through the native set renderer, with identical labels and physical sizes. */
-export function drawPrologueSetArtV188(ctx, entry, { images, cinematicId, scene, layout, time = 0, reducedMotion = false } = {}) {
+export function drawPrologueSetArtV188(ctx, entry, { images, cinematicId, scene, layout, time = 0, reducedMotion = false, speakerId = null } = {}) {
   if (!PROLOGUE_CINEMATIC_ART_BY_ID_V188[cinematicId]) return false;
   const { x, w, h } = entry.px, floor = layout.floor + entry.px.drop;
   if (entry.kind === 'person' || entry.kind === 'resident') {
     const who = { 'DAVID-8R': 'david', 'INEZ HARLOW': 'inez', 'LT. MARA VEGA': 'vega', 'TAMSIN VELEZ': 'velez', 'ECHO-9': 'echo9-idle',
       'TOMAS WREN': 'tomas-wren-standing', 'LUCIA FERRO': 'lucia-ferro-standing', 'ASHA MBAYE': 'asha', 'ADÈLE SARRAZIN': 'adele-sarrazin-standing',
       'HABITANT 1': 'resident-docker', 'HABITANT 2': 'resident-merchant', 'HABITANT 3': 'resident-child-standing' }[entry.who];
-    return !!who && actor(ctx, images, who, x, floor, h, entry.who === 'ADÈLE SARRAZIN' ? -1 : 1);
+    return !!who && actor(ctx, images, who, x, floor, h, entry.who === 'ADÈLE SARRAZIN' || entry.who === 'TAMSIN VELEZ' ? -1 : 1, gestures(who, Boolean(speakerId) && entry.crewId === speakerId, time, reducedMotion));
   }
   if (entry.kind === 'locker') {
     const fit = paint(ctx, images, 'echo8-locker', [x, floor - h, w, h], { alignY: 1 }); if (!fit) return false;

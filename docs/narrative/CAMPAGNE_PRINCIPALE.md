@@ -3710,7 +3710,7 @@ Niveaux de la colonie, de la station et des Reines (2026-12-23) : résine, cocon
 | Chirurgie d'urgence (retrait d'embryon) | Campagne 5 | [EXISTANT] V188 : corps penché, écarteur immobile et pince (`bench-a-noor`) ; instruments et cadence [PROPOSÉ] |
 | Marche contre le vent | Archive 004 | [EXISTANT] V188 : corps penché, pas plus courts, en extérieur par vent fort |
 | Poses assises et au poste (équipage) | Quêtes du Tantalus | [PARTIEL] V188 : équipage assis au mess pendant le repas, parfois en passerelle, briefing et CIC (`hub-seated-crew-v188.js`) ; au poste, images de travail existantes. Équipiers armés et Inez Harlow debout. Durées [PROPOSÉ] |
-| Gestes de dialogue (pointer, désigner une carte) | Cinématiques | [PARTIEL] V188 : au hub, l'interlocuteur se tourne, ouvre la main ou pointe la console ou la table de la salle (cinq personnages) ; cinématiques [À CRÉER] |
+| Gestes de dialogue (pointer, désigner une carte) | Cinématiques | [PARTIEL] V188 : au hub, l'interlocuteur se tourne, ouvre la main ou pointe la console ou la table de la salle (cinq personnages) ; en cinématique, Tamsin Velez, Asha Mbaye et DAVID-8R font leur geste quand ils parlent dans le prologue et le port, durée [PROPOSÉ] ; les autres n'ont pas de pose de parole |
 | Civils escortés : suivre, s'arrêter, paniquer | Colonie, MIRE | [EXISTANT] V188 : marche à pieds posés, accroupis quand un ennemi approche ou qu'on tire, puis reprise plus rapide ; peur plafonnée, règle de réussite inchangée (`civilian-rig-v188.js`, `escort-behaviour-v188.js`). Seuils et durées [PROPOSÉ] |
 | Déplacement en plan au sol (8 directions) | Vues 2.5D (§40) | [PARTIEL] V188 : déplacement fait, silhouettes de profil ; planches de face et de dos [À CRÉER] |
 

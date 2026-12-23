@@ -3,6 +3,7 @@
 // is already published with the game. Franchise rooms stand in for places of our own that belong to the same maker
 // (Engineer halls, UD-4L bay, Seegson line); the places themselves stay ours. The old drawing remains the fallback
 // whenever one picture of a scene is missing or late, so no scene can lose its actors.
+import { resolveCrewSheetV188 } from './crew-sheet-holes-v188.js';
 import { ASPHODELE_ACTOR_IMAGE_LAYOUTS_V188 } from './asphodele-hub-slots-v188.js';
 import { drawAnnexPieceV188 } from './annex-art-v188.js';
 
@@ -42,7 +43,7 @@ export const CINEMA_PLATE_ART_V188 = Object.freeze({
   hugger: { src: '/assets/user/drive-v123/enemies/creature-lifecycle-facehugger-1979.png', rect: [40, 209, 1701, 581] }, 'royal-burster': { src: '/assets/user/castes-v87/film_queen_chestburster_alien3_1992.png', rect: [194, 74, 1148, 854] },
   docker: { src: A + 'asph-npc-docker.png' }, merchant: { src: A + 'asph-npc-merchant.png' }, technician: { src: A + 'asph-npc-technician.png' }
 });
-const get = (images, key) => { const image = images?.[CINEMA_PLATE_ART_V188[key]?.src]; return image?.complete && image.naturalWidth > 0 ? image : null; };
+const get = (images, key) => { const image = images?.[CINEMA_PLATE_ART_V188[key]?.src]; return image?.complete && image.naturalWidth > 0 ? resolveCrewSheetV188(image) : null; };
 const rnd = i => { const v = Math.sin(i * 127.1) * 43758.5453; return v - Math.floor(v); };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 

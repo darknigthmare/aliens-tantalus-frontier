@@ -175,6 +175,7 @@ import { APC_CONVOY_CAMPAIGN_V121, buildApcConvoyLevelV121 } from './apc-convoy-
 import { C12_HORDE_CAMPAIGN_V121, buildC12HordeLevelV121 } from './c12-horde-runtime-v121.js';
 import { ARCHIVE_RELAY_CAMPAIGN_V122, buildArchiveRelayLevelV122 } from './archive-relay-runtime-v122.js';
 import { ArchiveRelayReaderV122, renderArchiveRelayArchiveV122 } from './archive-relay-ui-v122.js';
+import { withCrewSheetHolesV188 } from './crew-sheet-holes-v188.js';
 import { HubGame as HubGameV88, HUB_DECKS, HUB_NPC_ROSTER } from './hub-opening-v88.js';
 import { withHubTrainingV132, validateHubLoaderReceiptV132 } from './hub-training-v132.js';
 import { bindHubControlV133 } from './hub-control-bindings-v133.js';
@@ -424,7 +425,7 @@ const NativeHubGame = [
 ].reduce((Game, decorate) => decorate(Game), HubGameV88);
 const HubGame = withHubArmoryStorefrontV169(withHubDepthRoomsV188(withHubMotionTrackerV160(withHubInterludeHuntV188(withForgeDecorationV141(withForgeShipRuntimeV141(withHubPrologueRoomsV188(withHubEcho8LockerV188(NativeHubGame))))))));
 // V188 spec 007: the Asphodèle second hub owns the location while the marine is aboard the station (outermost, like a ground location).
-const StationHubGameV188 = withHubAmbienceV188(withHubAsphodeleV188(withPortVisitV188(HubGame)));
+const StationHubGameV188 = withCrewSheetHolesV188(withHubAmbienceV188(withHubAsphodeleV188(withPortVisitV188(HubGame))));
 const hubEngine = new StationHubGameV188(byId('hub-canvas'), {
   audio,
   onAction: handleHubAction,

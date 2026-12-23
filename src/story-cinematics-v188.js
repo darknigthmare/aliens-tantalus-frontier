@@ -4,6 +4,7 @@
 // video: reviewed scenery and separate actors accompany native projections,
 // evidence text and physical sets; colony speakers retain their portraits. Every cinematic can be
 // skipped and replayed, and none grants a reward.
+import { resolveCrewSheetV188 } from './crew-sheet-holes-v188.js';
 import { cinemaPlateSourcesV188, drawCinemaPlateV188 } from './cinema-plates-v188.js';
 import { getNpcDialoguePortraitV168, drawNpcDialoguePortraitV168 } from './npc-dialogue-portraits-v168.js';
 import { getPlaceholderPortraitV188, drawPlaceholderPortraitV188 } from './placeholder-portraits-v188.js';
@@ -351,8 +352,9 @@ const SETS_V188 = Object.freeze({
     item('table', 299, 3.1, .9),
     item('person', 140, .5, PERSON_M, { who: 'INEZ HARLOW', crewId: 'crew-09-inez-harlow' }),
     item('person', 320, .5, PERSON_M, { who: 'LT. MARA VEGA', crewId: 'crew-01-mara-vega' }),
-    item('person', 960, .5, PERSON_M, { who: 'TAMSIN VELEZ', crewId: 'crew-02-tamsin-velez' }),
-    item('person', 1140, .5, PERSON_M, { who: 'ECHO-9' })
+    // Echo-9 at the table, Velez behind, both turned to it: their weapons no longer face each other.
+    item('person', 970, .5, PERSON_M, { who: 'ECHO-9' }),
+    item('person', 1165, .5, PERSON_M, { who: 'TAMSIN VELEZ', crewId: 'crew-02-tamsin-velez' })
   ]) }),
   triage: Object.freeze({ scale: 180, floor: 560, items: Object.freeze([
     item('person', 640, .5, 1.7, { who: 'LUCIA FERRO' }),
@@ -408,7 +410,7 @@ function drawSet(ctx, scene, { cast = null, time = 0, reducedMotion = false, spe
   for (const entry of layout.items) {
     const { x, w, h } = entry.px, top = floor - h;
     if (images && drawStationSetArtV188(ctx, entry, { images, x, w, h, top, floor, time, reducedMotion })) continue;
-    if (images && drawPrologueSetArtV188(ctx, entry, { images, cinematicId, scene, layout, time, reducedMotion })) continue;
+    if (images && drawPrologueSetArtV188(ctx, entry, { images, cinematicId, scene, layout, time, reducedMotion, speakerId })) continue;
     switch (entry.kind) {
       case 'locker': { // standalone steel locker, label plate, seal tape across the door
         ctx.fillStyle = '#1d2a2e'; ctx.fillRect(x, top, w, h); ctx.strokeStyle = 'rgba(160,200,205,.25)'; ctx.lineWidth = 2; ctx.strokeRect(x + .5, top + .5, w - 1, h - 1);
@@ -594,7 +596,7 @@ function portrait(ctx, images, crewId, name, x, y, size) {
   const profile = crewId ? getNpcDialoguePortraitV168(crewId) : null, image = profile ? images[profile.source] : null;
   if (profile && ready(image) && ctx.drawImage) {
     const crop = profile.crop; ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(image, crop.x, crop.y, crop.w, crop.h, x + 4, y + 4, size - 8, size - 8); return true;
+    ctx.drawImage(resolveCrewSheetV188(image), crop.x, crop.y, crop.w, crop.h, x + 4, y + 4, size - 8, size - 8); return true;
   }
   const colony = crewId ? null : getColonyPortraitV188(name);
   if (colony && drawColonyPortraitV188(ctx, images[colony.source], colony,

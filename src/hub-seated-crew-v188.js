@@ -4,7 +4,7 @@
 // only: nothing is saved, no service, schedule or dialogue changes. Durations and distances are [PROPOSÉ].
 import { getHubRoomLifePlanV136 } from './hub-room-life-v136.js';
 import { getHubInteractionPropBoundsV136 } from './hub-prop-placements-v136.js';
-import { resolveHumanSpriteDrawableV164 } from './npc-matte-apertures-v164.js';
+import { resolveCrewSheetV188 } from './crew-sheet-holes-v188.js';
 import { resolveHumanAtlasGeometryV133 } from './human-visual-contract-v133.js';
 import { clearRoomDoorwayPostV188 } from './npc-life-v136.js';
 import { CREW_SPRITE_IDS } from './sprite-animation-runtime.js';
@@ -60,7 +60,7 @@ function bone(ctx, image, source, s, from, to, a, b, half, breadth) { // the sou
 }
 /** Draws a crew member at `u` of sitting down, from one atlas cell. */
 export function drawSeatedCrewV188(ctx, image, geometry, slug, u, { seatHeight, breath = 0 } = {}) {
-  const S = HUB_SEATED_V188, { source, scale: s, flip, pivot } = geometry, pose = seatedPoseV188(slug, u, { scale: s, bottom: (pivot.y - geometry.sprite.y) / s, seatHeight }), k = smooth(u), breadth = 1 - (1 - S.breadth) * k, drawable = resolveHumanSpriteDrawableV164(image);
+  const S = HUB_SEATED_V188, { source, scale: s, flip, pivot } = geometry, pose = seatedPoseV188(slug, u, { scale: s, bottom: (pivot.y - geometry.sprite.y) / s, seatHeight }), k = smooth(u), breadth = 1 - (1 - S.breadth) * k, drawable = resolveCrewSheetV188(image);
   ctx.save(); ctx.translate(pivot.x, pivot.y); if (flip) ctx.scale(-1, 1); ctx.translate((pose.mid - source.width / 2) * s, 0);
   for (const leg of pose.legs) { 
     const boot = leg.from.ankle.y - 3; ctx.drawImage(drawable, source.x + leg.from.sole.x - leg.half, source.y + boot, 2 * leg.half, leg.from.sole.y - boot, leg.ankle.x - leg.half * s, -(leg.from.sole.y - boot) * s, 2 * leg.half * s, (leg.from.sole.y - boot) * s); // the boot stays flat and still

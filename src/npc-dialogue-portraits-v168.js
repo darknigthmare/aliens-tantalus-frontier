@@ -1,4 +1,5 @@
-import { setNpcPortraitSourceV164, resolveHumanSpriteDrawableV164 } from './npc-matte-apertures-v164.js';
+import { setNpcPortraitSourceV164 } from './npc-matte-apertures-v164.js';
+import { resolveCrewSheetV188 } from './crew-sheet-holes-v188.js';
 import { getPlaceholderPortraitV188, drawPlaceholderPortraitV188 } from './placeholder-portraits-v188.js';
 import { getColonyPortraitV188, drawColonyPortraitV188 } from './colony-portraits-v188.js';
 import { colorblindPaletteActiveV188 } from './colorblind-palette-v188.js';
@@ -59,7 +60,7 @@ export function drawNpcDialoguePortraitV168(ctx, image, profile, { width = 384, 
   const target = { x: Math.max(0, (width - crop.w * scale) / 2), y: Math.max(0, (height - crop.h * scale) / 2),
     w: crop.w * scale, h: crop.h * scale };
   ctx.clearRect(0, 0, width, height); ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(resolveHumanSpriteDrawableV164(image), crop.x, crop.y, crop.w, crop.h,
+  ctx.drawImage(resolveCrewSheetV188(image), crop.x, crop.y, crop.w, crop.h,
     target.x, target.y, target.w, target.h);
   return { crewId: profile.crewId, source: profile.source, crop: { ...crop }, target,
     framing: profile.framing, scaleX: scale, scaleY: scale, fullSpriteShown: false };
