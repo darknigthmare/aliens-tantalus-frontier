@@ -33,9 +33,9 @@ const ROWS = [
 
 /** New body at rest on its two boots. */
 export function createCivilianBodyV188(x = 0, facing = 1) {
-  return { x, facing: facing < 0 ? -1 : 1, v: 0, low: 0, lowV: 0, lean: 0, swing: null, lead: 'near', walked: 0, feet: { near: x - 4 * (facing < 0 ? -1 : 1), far: x + 5 * (facing < 0 ? -1 : 1) } };
+  return { x, facing: facing < 0 ? -1 : 1, v: 0, low: 0, lowV: 0, lean: 0, swing: null, lead: 'near', walked: 0, feet: { near: x + REST.near * (facing < 0 ? -1 : 1), far: x + REST.far * (facing < 0 ? -1 : 1) } };
 }
-const REST = { near: -4, far: 5 }, KNEELING = { near: -11, far: 10 };
+const REST = { near: -8, far: 9 }, KNEELING = { near: -11, far: 10 };
 const restAt = (body, side, k) => body.x + body.facing * lerp(REST[side], KNEELING[side], body.low) * k;
 
 /** One simulation step: the body has been moved by the mission; boots answer. `low` 0 standing, 1 crouched. */
@@ -111,10 +111,15 @@ function bake(picture, row, [x0, y0, x1, y1], { outline = null, column = 0, roun
   if (outline) outline.forEach(([px, py], i) => i ? g.lineTo(px - x0, py - y0) : g.moveTo(px - x0, py - y0));
   else { const r = Math.min(round, w / 2); g.moveTo(r, 0); g.arcTo(w, 0, w, h, r); g.arcTo(w, h, 0, h, r); g.arcTo(0, h, 0, 0, r); g.arcTo(0, 0, w, 0, r); }
   g.closePath(); g.clip(); g.drawImage(picture, column * C.cell + x0, row * C.cell + y0, w, h, 0, 0, w, h);
+  // What is left of the violet backdrop between an arm and the body is cleared.
+  const cells = g.getImageData?.(0, 0, w, h), px = cells?.data;
+  if (px?.length) { for (let i = 0; i < px.length; i += 4) if (px[i + 2] > 28 && px[i] > px[i + 1] * 1.7 + 8 && px[i + 2] > px[i + 1] * 1.7 + 8) px[i + 3] = 0; g.putImageData(cells, 0, 0); }
   if (shade) { g.globalCompositeOperation = 'source-atop'; g.fillStyle = `rgba(6,9,14,${shade})`; g.fillRect(0, 0, w, h); }
   return { canvas, x0, y0 };
 }
 const legPiece = (picture, row, name, far) => piece(picture, `${row}:${name}:${far}`, () => bake(picture, row, ROWS[row][name], { round: name === 'boot' ? 0 : 12, shade: far ? .34 : 0 }));
+// The seat of the trousers, behind both thighs: without it the jacket ended on a straight line over two thin legs.
+const seatPiece = (picture, row) => piece(picture, `${row}:seat`, () => { const [x, y] = ROWS[row].idle.hip; return bake(picture, row, [x - 13, y - 6, x + 25, y + 24], { round: 12 }); });
 const upperPiece = (picture, row, name) => piece(picture, `${row}:${name}`, () => { const { outline, column } = ROWS[row][name], xs = outline.map(p => p[0]), ys = outline.map(p => p[1]); return bake(picture, row, [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], { outline, column }); });
 
 function segment(ctx, part, from, to, sourceX, sourceY, k, f) { // source points down: turn it along from → to
@@ -130,7 +135,9 @@ export function drawCivilianBodyV188(ctx, picture, body, { x = body.x, feetY, ro
   const r = ((row % 3) + 3) % 3, look = ROWS[r], name = upper || civilianUpperV188(body), top = upperPiece(picture, r, name);
   if (!top) return false;
   const s = civilianSkeletonV188(body, { x, feetY, scale }), k = s.scale, f = s.facing;
+  const seat = legs && body.low < .3 ? seatPiece(picture, r) : null;
   if (legs) for (const side of ['far', 'near']) {
+    if (side === 'near' && seat) { ctx.save(); ctx.translate(s.hip.x, s.hip.y); ctx.scale(f * k, k); ctx.drawImage(seat.canvas, seat.x0 - look.idle.hip[0], seat.y0 - look.idle.hip[1]); ctx.restore(); }
     const leg = s.legs[side], far = side === 'far';
     segment(ctx, legPiece(picture, r, 'shin', far), leg.knee, leg.ankle, look.ankleX, C.sole - C.ankle - C.shin, k, f);
     const boot = legPiece(picture, r, 'boot', far);
