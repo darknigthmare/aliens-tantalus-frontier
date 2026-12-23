@@ -22,11 +22,14 @@ import { getVehicleShowroomV119 } from './vehicle-showroom-v119.js';
 import { resolveAlienBaseDossierV1, resolveAlienBaseIdentityProposalV1, resolveAlienBaseMasterEntityV1, resolveAlienBaseWeaponReferenceV1 } from './alien-base-bridge-v1.js';
 import { resolveWeaponReferenceCoverageV122 as resolveWeaponReferenceCoverageV120 } from './weapon-reference-coverage-v122.js';
 import { groupLabelV188, catalogValueLabelV188 } from './group-glossary-v188.js';
-import { currentLanguageV185 } from './i18n-v185.js';
+import { currentLanguageV185, registerCatalogPairsV188 } from './i18n-v185.js';
 import { WEAPONS as WEAPONS_V188 } from './weapons-v188.js';
+import { coreWeaponSheetV188, CORE_WEAPON_SHEETS_V188 } from './core-weapon-sheets-v188.js';
 import { playerCatalogTextV188 } from './player-catalog-text-v188.js';
 import { mountProvisionalPlaqueV188 } from './weapon-class-art-v188.js';
 import { arsenalDocumentedRateV188, getArsenalProfileV188 } from './weapon-arsenal-v188.js';
+
+registerCatalogPairsV188(CORE_WEAPON_SHEETS_V188.map(({ fr, en }) => [fr, en]));
 
 const importWalkV107 = id => {
   const art = getEnemyStaticPoseV96(id), walk = getEnemyImportAnimationV107(art), attack = getEnemyImportAttackV109(art);
@@ -968,7 +971,7 @@ export class CatalogWorkbenchV62 {
       gameplaySection.append(gameplayData); this.detail.append(gameplaySection);
     }
     // V188: what the weapon is, without the catalogue's research notes (RM-5); developer mode keeps the whole text.
-    const weaponText = record.catalog === 'weapons' && WEAPONS_V188.find(weapon => weapon.id === record.id)?.description;
+    const weaponText = record.catalog === 'weapons' && (WEAPONS_V188.find(weapon => weapon.id === record.id)?.description || coreWeaponSheetV188(record.id)?.fr);
     if (weaponText) { const sheet = this.renderSection('DESCRIPTION', 'description');
       sheet.append(createElement(this.document, 'p', 'catalog-v62__fact-note', this.developerModeV110 ? weaponText : playerCatalogTextV188(weaponText))); this.detail.append(sheet); }
     this.renderCombatBehaviorV89(record);

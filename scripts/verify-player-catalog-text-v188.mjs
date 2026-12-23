@@ -19,3 +19,9 @@ test('the sheets that predate placed mines and the M59/B switch say what the wea
   const of = part => playerCatalogTextV188(WEAPONS.find(weapon => weapon.id.includes(part)).description);
   assert.match(of('m20-claymore'), /se pose au sol.*cône/); assert.match(of('gem-80'), /projette ses éclats/); assert.match(of('m59-b'), /visée automatique et tir libre/); assert.match(of('emp-mine'), /fige les machines/);
 });
+
+test('the forty weapons of the first armoury have a sheet, shared by their grades, that no cleaning rule cuts', async () => {
+  const { CORE_WEAPON_SHEETS_V188, coreWeaponSheetV188 } = await import('../src/core-weapon-sheets-v188.js'), { WEAPONS } = await import('../src/weapons-v188.js'), { playerCatalogTextV188 } = await import('../src/player-catalog-text-v188.js');
+  assert.equal(CORE_WEAPON_SHEETS_V188.length, 40);
+  for (const weapon of WEAPONS.filter(entry => !entry.description)) { const sheet = coreWeaponSheetV188(weapon.id); assert.ok(sheet && weapon.id.includes(sheet.id), `${weapon.id} -> ${sheet?.id}`); assert.equal(playerCatalogTextV188(sheet.fr), sheet.fr); assert.ok(sheet.en.length > 40); }
+});
