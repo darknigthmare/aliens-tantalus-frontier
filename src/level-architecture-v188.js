@@ -6,6 +6,7 @@
 import { canPaintV188, drawConsoleV188, drawObstacleV188 } from './machine-paint-v188.js';
 import { atmosphereNoiseV188 } from './cloud-field-v188.js';
 import { insertionWorldProfileV188 } from './insertion-cinematic-v188.js';
+import { paintPlaceWallsV188, placeWallsV188 } from './place-walls-v188.js';
 
 const list = value => Array.isArray(value) ? value : [], finite = (value, fallback = 0) => Number.isFinite(Number(value)) ? Number(value) : fallback;
 const clamp = (n, low, high) => Math.max(low, Math.min(high, n)), clamp01 = n => clamp(n, 0, 1), TAU = Math.PI * 2;
@@ -228,13 +229,14 @@ export class LevelArchitectureV188 {
     // Service gallery and shafts: lined with concrete, with pipes and lamps.
     const hollow = () => { ctx.beginPath(); this.hollowPath(ctx, i0, i1); for (const s of this.shaftRects(i0, i1)) ctx.rect(s.x, s.y0, s.w, s.y1 - s.y0); };
     ctx.save(); hollow(); ctx.strokeStyle = css(scale(concrete, .7)); ctx.lineWidth = 22; ctx.stroke(); ctx.clip(); fillMaterial(ctx, 'concrete', mix(concrete, [50, 66, 70], .4), .44);
-    for (const [a, b] of this.runs(this.ceiling, 0)) { const from = Math.max(a, i0), to = Math.min(b, i1); if (from > to) continue; const x = from * S, w = (to - from + 1) * S, c = this.ceiling[from], u = this.under[from]; this.shaded(ctx, c, u, .55, .15); this.pipes(ctx, x, w, c + 20); for (let k = Math.floor(x / 260) * 260 - 260; k < x + w + 200; k += 260) if (k + 40 > a * S && k + 40 < (b + 1) * S) this.lamp(ctx, k + 40, c + 6, u, [255, 214, 150]); for (let k = Math.ceil(x / 190) * 190; k < x + w; k += 190) this.rib(ctx, k, c, u, concrete); }
+    for (const [a, b] of this.runs(this.ceiling, 0)) { const from = Math.max(a, i0), to = Math.min(b, i1); if (from > to) continue; const x = from * S, w = (to - from + 1) * S, c = this.ceiling[from], u = this.under[from]; if (this.options.walls) { this.lining(ctx, x, c, w, u - c, u); continue; } this.shaded(ctx, c, u, .55, .15); this.pipes(ctx, x, w, c + 20); for (let k = Math.floor(x / 260) * 260 - 260; k < x + w + 200; k += 260) if (k + 40 > a * S && k + 40 < (b + 1) * S) this.lamp(ctx, k + 40, c + 6, u, [255, 214, 150]); for (let k = Math.ceil(x / 190) * 190; k < x + w; k += 190) this.rib(ctx, k, c, u, concrete); }
     ctx.restore();
     for (const s of this.shaftRects(i0, i1)) { ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(s.x, s.y0, s.w, s.y1 - s.y0); }
   }
   building(ctx, { x, w }) {
     const i = clamp(Math.round((x + w / 2) / S), 0, this.columns.count - 1), top = (this.columns.above[i] ?? 160) + 30, ground = this.top[i], h = ground - top; if (h < 80) return;
     const seed = Math.round(x), wall = mix(this.concrete, this.metal, .5 + hash(seed) * .3); ctx.save(); ctx.beginPath(); ctx.rect(x, top, w, h); ctx.clip(); fillMaterial(ctx, hash(seed + 1) > .4 ? 'plate' : 'concrete', wall, .82); this.shaded(ctx, top, ground, .42, .05); { const g = ctx.createLinearGradient(x, 0, x + w, 0); g.addColorStop(0, 'rgba(210,225,230,.12)'); g.addColorStop(.3, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.35)'); ctx.fillStyle = g; ctx.fillRect(x, top, w, h); }
+    if (this.options.walls) { paintPlaceWallsV188(ctx, this.options.walls, x, top, w, h, { shift: x - (seed * 13 % 700), tone: .24 }); ctx.restore(); for (const px of [x - 4, x + w - 2]) { ctx.fillStyle = css(scale(wall, .5)); ctx.fillRect(px, top, 8, h); } return; }
     const floors = Math.max(1, Math.round(h / 165)), fh = h / floors, bays = Math.max(2, Math.round(w / 128)), bw = w / bays;
     for (let f = 0; f < floors; f++) { const y = top + f * fh; ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.fillRect(x, y + fh - 7, w, 7); ctx.fillStyle = css(scale(wall, .95), .7); ctx.fillRect(x, y + fh - 9, w, 2);
       for (let b = 0; b < bays; b++) { const bx = x + b * bw, r = hash(seed + f * 31 + b * 7), lit = r > .8; if (f === floors - 1) { if (r > .5) { const dw = 62, dh = 118, dx = bx + (bw - dw) / 2; ctx.fillStyle = css(scale(wall, .75)); ctx.fillRect(dx - 7, ground - dh - 8, dw + 14, dh + 8); ctx.fillStyle = '#0d1314'; ctx.fillRect(dx, ground - dh, dw, dh); ctx.fillStyle = css(scale(wall, .42)); ctx.fillRect(dx + 2, ground - dh + 3, dw / 2 - 3, dh); ctx.fillRect(dx + dw / 2 + 1, ground - dh + 3, dw / 2 - 3, dh); ctx.fillStyle = lit ? '#e0b368' : '#64301f'; ctx.fillRect(dx + dw / 2 - 5, ground - dh - 5, 10, 3); continue; } }
@@ -252,6 +254,8 @@ export class LevelArchitectureV188 {
   rib(ctx, x, c, u, color) { const g = ctx.createLinearGradient(x, 0, x + 18, 0); g.addColorStop(0, css(scale(color, .72))); g.addColorStop(.35, css(scale(color, .5))); g.addColorStop(1, css(scale(color, .2))); ctx.fillStyle = g; ctx.fillRect(x, c, 18, u - c); ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.fillRect(x + 18, c, 8, u - c); }
   lamp(ctx, x, y, floor, color) { ctx.fillStyle = '#12181a'; ctx.fillRect(x - 16, y, 32, 7); ctx.fillStyle = css(color); ctx.fillRect(x - 12, y + 6, 24, 3); const g = ctx.createRadialGradient(x, y + 8, 2, x, y + 8, 190); g.addColorStop(0, css(color, .3)); g.addColorStop(1, css(color, 0)); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g; ctx.fillRect(x - 190, y, 380, Math.min(200, floor - y)); ctx.globalCompositeOperation = 'source-over'; }
 
+  /** Painted wall of the place (place-walls-v188.js), with a frame where two stretches meet. */
+  lining(ctx, x, top, w, h, y) { paintPlaceWallsV188(ctx, this.options.walls, x, top, w, h, { shift: -(Math.round(y) * 7 % 900), seam: at => this.rib(ctx, at - 9, top, top + h, scale(this.metal, .9)) }); }
   /** A ship is closed: every deck has its structure below it and a ceiling above, the rest is machinery and hull. */
   paintShip(ctx, i0, i1) {
     const { above, ground, below } = this.columns, rows = [above, ground, below], metal = this.metal, bottom = this.bottom, rooms = [];
@@ -282,13 +286,14 @@ export class LevelArchitectureV188 {
   shipRows() { const { above, ground, below } = this.columns; if (this.rowsCache) return this.rowsCache; const middle = new Array(this.columns.count).fill(null), high = [...above]; for (const p of this.columns.parts.keys()) if (this.columns.parts.get(p) === 'above') { for (let i = Math.max(0, Math.round(p.x / S)); i < Math.min(high.length, Math.round((p.x + p.w) / S)); i++) if (above[i] !== null && p.y > above[i] + 120) middle[i] = middle[i] === null ? p.y : Math.min(middle[i], p.y); } return this.rowsCache = [high, middle, ground, below]; }
   solidParts(s, rooms) { let parts = [[s.y0, s.y1]]; for (const r of rooms) { if (r.x > s.x + s.w || r.x + r.w < s.x) continue; parts = parts.flatMap(([a, b]) => { const c = r.top, d = r.y; return c >= b || d <= a ? [[a, b]] : [[a, c], [d, b]].filter(([p, q]) => q - p > 2); }); } return parts; }
   room(ctx, r, metal) {
-    const { x, w, y, top, windowed } = r;
+    const { x, w, y, top } = r, dress = this.options.walls, windowed = r.windowed && !dress?.[0].organic, walls = !windowed && dress; // no human port in an Engineer hull
+    if (walls) this.lining(ctx, x, top, w, y - top, y); else
     if (windowed) { // open space is seen through ports, not through a missing wall
       ctx.save(); ctx.beginPath(); ctx.rect(x, top, w, y - top); for (let k = Math.floor(x / 420) - 1; k * 420 < x + w + 420; k++) { const wx = k * 420 + 70, wy = top + 66, ww = 280, wh = 118, c = 26; ctx.moveTo(wx + c, wy); ctx.lineTo(wx, wy + c); ctx.lineTo(wx, wy + wh - c); ctx.lineTo(wx + c, wy + wh); ctx.lineTo(wx + ww - c, wy + wh); ctx.lineTo(wx + ww, wy + wh - c); ctx.lineTo(wx + ww, wy + c); ctx.lineTo(wx + ww - c, wy); ctx.closePath(); } ctx.save(); ctx.clip('evenodd'); fillMaterial(ctx, 'plate', metal, .52); this.shaded(ctx, top, y, .45, .2); ctx.restore(); const frame = new Path2D(); frame.rect(x, top, w, y - top); ctx.clip(frame); ctx.strokeStyle = css(scale(metal, .95)); ctx.lineWidth = 6; ctx.stroke(); ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
     } else this.shaded(ctx, top, top + 90, .6, 0);
     if (windowed) this.shaded(ctx, top, top + 60, .5, 0); ctx.save(); ctx.beginPath(); ctx.rect(x, top, w, y - top); ctx.clip();
-    for (let k = Math.ceil((x - 30) / 420) * 420; k < x + w; k += 420) { this.rib(ctx, k, top, y, scale(metal, 1.15)); ctx.fillStyle = css(scale(metal, .5)); ctx.beginPath(); ctx.moveTo(k + 18, top); ctx.lineTo(k + 74, top); ctx.lineTo(k + 18, top + 56); ctx.fill(); ctx.beginPath(); ctx.moveTo(k, top); ctx.lineTo(k - 56, top); ctx.lineTo(k, top + 56); ctx.fill(); }
-    this.pipes(ctx, x, w, top + 8, .7); for (let k = Math.floor(x / 420) * 420 - 210; k < x + w + 200; k += 420) if (k > r.a * S && k < (r.b + 1) * S) this.lamp(ctx, k, top, y, [190, 222, 236]); ctx.restore(); if (r.wall) this.rib(ctx, x - 9, top, y, scale(metal, 1.5));
+    if (!walls) for (let k = Math.ceil((x - 30) / 420) * 420; k < x + w; k += 420) { this.rib(ctx, k, top, y, scale(metal, 1.15)); ctx.fillStyle = css(scale(metal, .5)); ctx.beginPath(); ctx.moveTo(k + 18, top); ctx.lineTo(k + 74, top); ctx.lineTo(k + 18, top + 56); ctx.fill(); ctx.beginPath(); ctx.moveTo(k, top); ctx.lineTo(k - 56, top); ctx.lineTo(k, top + 56); ctx.fill(); }
+    if (!walls) this.pipes(ctx, x, w, top + 8, .7); if (!walls) for (let k = Math.floor(x / 420) * 420 - 210; k < x + w + 200; k += 420) if (k > r.a * S && k < (r.b + 1) * S) this.lamp(ctx, k, top, y, [190, 222, 236]); ctx.restore(); if (r.wall) this.rib(ctx, x - 9, top, y, scale(metal, 1.5));
     // Floor beam under the grating, ceiling edge, and the end bulkheads of the deck.
     ctx.fillStyle = css(scale(metal, .32)); ctx.fillRect(x, y + 16, w, A.slab - 16); ctx.fillStyle = css(scale(metal, .75)); ctx.fillRect(x, y + A.slab - 3, w, 3); ctx.fillRect(x, top - 4, w, 4); for (let k = Math.ceil(x / 70) * 70; k < x + w; k += 70) { ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.fillRect(k, y + 18, 24, A.slab - 24); }
     for (const [i, edge] of [[r.a, r.a * S], [r.b, (r.b + 1) * S]]) if (i >= r.from && i <= r.to && !this.wells().some(s => Math.abs(s.x + s.w - edge) < 12 || Math.abs(s.x - edge) < 12) && !this.shafts.some(s => s.lift && Math.abs(edge - (i === r.a ? s.x + s.w : s.x)) < 90)) { ctx.fillStyle = css(scale(metal, .8)); ctx.fillRect(edge - 7, top, 14, y - top); ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.fillRect(edge - 2, top, 9, y - top); }
@@ -309,9 +314,9 @@ export function withLevelArchitectureV188(Base) {
     ownsArchitectureV188() { return Boolean(this.isAct5RaceV188?.() || this.isApcConvoyV121?.() || this.routeDepotExteriorV188?.() || this.isAlien3MissionV102?.() || this.legacyMissionV131?.kind === 'abyss' || (this.isBlackCocoonV121?.() && this.blackCocoonV121?.boarded) || this.isArchiveRelayV122?.()); }
     architectureV188() {
       const plan = this.missionLevelRuntime; if (!plan || this.levelArchitectureOffV188 || !LEVEL_ARCHITECTURE_V188.templates.includes(plan.templateId) || this.ownsArchitectureV188()) return null;
-      const decks = list(this.platforms), stamp = `${plan.signature}|${this.annexIndoorsV188?.() ? 'in' : ''}|${decks.length}|${decks.reduce((sum, p) => sum + (p.kind === 'lift' || p.controlledV130 ? 0 : p.x * 3 + p.y * 7 + p.w + (p.destroyed ? 1 : 0)), 0)}`, known = this.levelArchitectureV188;
+      const decks = list(this.platforms), dress = placeWallsV188(this), stamp = `${plan.signature}|${dress?.key || ''}|${this.annexIndoorsV188?.() ? 'in' : ''}|${decks.length}|${decks.reduce((sum, p) => sum + (p.kind === 'lift' || p.controlledV130 ? 0 : p.x * 3 + p.y * 7 + p.w + (p.destroyed ? 1 : 0)), 0)}`, known = this.levelArchitectureV188;
       if (known?.stamp === stamp) return known;
-      const built = new LevelArchitectureV188({ platforms: decks, ladders: this.ladders, lifts: this.lifts, templateId: this.isC12HordeV121?.() || this.annexIndoorsV188?.() ? 'ship-interior-vertical' : plan.templateId, width: finite(this.missionLevelBounds?.width, 5200), height: finite(this.missionLevelBounds?.height, 720), groundY: finite(plan.anchors?.spawn?.y, 480), world: this.world, campaign: this.campaign, seed: finite(this.world?.number, 7) * 37 + 11,
+      const built = new LevelArchitectureV188({ walls: dress?.walls || null, platforms: decks, ladders: this.ladders, lifts: this.lifts, templateId: this.isC12HordeV121?.() || this.annexIndoorsV188?.() ? 'ship-interior-vertical' : plan.templateId, width: finite(this.missionLevelBounds?.width, 5200), height: finite(this.missionLevelBounds?.height, 720), groundY: finite(plan.anchors?.spawn?.y, 480), world: this.world, campaign: this.campaign, seed: finite(this.world?.number, 7) * 37 + 11,
         spaceZones: list(plan.biomeZones).filter(zone => /docking|extraction/.test(zone.id)) });
       built.stamp = stamp; return this.levelArchitectureV188 = built;
     }
@@ -322,7 +327,7 @@ export function withLevelArchitectureV188(Base) {
     }
     drawBackdrop(ctx) {
       const result = super.drawBackdrop(ctx), built = this.architectureV188(); if (!built || !this.camera) return result;
-      ctx.save(); ctx.translate(-this.camera.x, -this.camera.y); built.draw(ctx, this.camera); ctx.restore(); if (this.isC12HordeV121?.()) this.drawC12FittingsV121?.(ctx); return result;
+      ctx.save(); ctx.translate(-this.camera.x, -this.camera.y); built.draw(ctx, this.camera); if (built.options.walls) this.drawAnnexWallArtV188?.(ctx); ctx.restore(); if (this.isC12HordeV121?.()) this.drawC12FittingsV121?.(ctx); return result;
     }
     /** Props of the cocoon operation: a console or the reviewed sheet, standing on the deck. */
     drawBlackCocoonPropV121(ctx, prop, label, color = '#9bbda9', sheetKey = null, readyCell = false) {

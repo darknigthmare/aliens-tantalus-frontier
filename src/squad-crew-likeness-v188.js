@@ -163,6 +163,8 @@ export function drawSquadCrewHeadV188(ctx, look, g) {
     'braid-bun': [[-.74, -.15], [-.62, -.98], [.1, -1.22], [.8, -.8], [.72, -.6], [.2, -.74], [-.05, -.35], [-.32, .22]],
     braid: [[-.74, -.12], [-.62, -.98], [.1, -1.22], [.78, -.82], [.7, -.62], [.2, -.74], [-.06, -.35], [-.34, .25]],
     short: [[-.74, -.2], [-.6, -.98], [.1, -1.2], [.76, -.84], [.66, -.66], [.2, -.8], [-.1, -.4], [-.3, .05]],
+    bob: [[-.8, -.15], [-.66, -1.0], [.1, -1.24], [.8, -.84], [.74, -.6], [.24, -.74], [.0, -.3], [-.04, .34], [-.2, .56], [-.78, .5]],
+    long: [[-.82, -.15], [-.68, -1.02], [.1, -1.26], [.8, -.84], [.74, -.6], [.24, -.74], [.0, -.3], [-.02, .4], [-.12, 1.3], [-.5, 1.62], [-.92, 1.3]],
     slick: [[-.76, -.1], [-.62, -1.0], [.12, -1.22], [.8, -.86], [.74, -.7], [.25, -.84], [-.12, -.42], [-.32, .1]],
     swept: [[-.76, -.12], [-.66, -1.02], [.0, -1.3], [.6, -1.3], [.86, -.92], [.74, -.7], [.25, -.84], [-.12, -.42], [-.32, .1]],
     curly: [[-.84, -.1], [-.82, -.82], [-.5, -1.22], [.05, -1.36], [.62, -1.16], [.88, -.78], [.72, -.6], [.2, -.76], [-.12, -.36], [-.36, .22]],
@@ -278,6 +280,14 @@ export function drawSquadCrewTorsoV188(ctx, look, g) {
   else if (look.insignia === 'medic') disc(ctx, { x: g.near.x, y: g.near.y + capR * .2 }, capR * .45, look.patch);
   if (look.trim && look.insignia === 'pilot') line(ctx, [{ x: g.near.x - capR * .7, y: g.near.y - capR * .2 }, { x: g.near.x + capR * .7, y: g.near.y - capR * .2 }], look.trim, .8, 'butt');
   return true;
+}
+
+const heads = new WeakMap();
+/** Painter of a head alone, for a character of an archive on the player's body: the clothes stay the worn ones. */
+export function personaHeadV188(look) {
+  if (!look) return null; let painter = heads.get(look);
+  if (!painter) heads.set(look, painter = { crewId: null, drawHead: (ctx, geometry) => drawSquadCrewHeadV188(ctx, look, geometry) });
+  return painter;
 }
 
 // —— Arms (slot crew.<slug>.arms.v188) ——

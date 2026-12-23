@@ -3736,7 +3736,7 @@ Pour chaque élément à créer, un **lot de génération** type est indiqué :
 
 ### 38.12 Films repris sur des décors peints (2026-12-23) — [EXISTANT]
 
-Quarante-quatre films étaient encore dessinés avec des formes simples : les trois Reines (CQ), les campagnes annexes (CS, CB, CF, CE), les missions ajoutées (CIN-10 arrière, CIN-21, CIN-59, CIN-73, CIN-A) et le voyage. Ils utilisent maintenant les décors et les planches déjà publiés avec le jeu (`src/cinema-plates-v188.js`). **Aucune image n'a été générée.** L'ancien dessin reste le secours si une image manque.
+Cinquante-deux films étaient encore dessinés avec des formes simples : les trois Reines (CQ), les campagnes annexes (CS, CB, CF, CE), les missions ajoutées (CIN-10 arrière, CIN-21, CIN-59, CIN-73, CIN-A) et le voyage. Ils utilisent maintenant les décors et les planches déjà publiés avec le jeu (`src/cinema-plates-v188.js`). **Aucune image n'a été générée.** L'ancien dessin reste le secours si une image manque.
 
 - Équipage, marines, commandos, Working Joe, Ingénieur, Reines et Chœurs : planches du jeu, posées au sol.
 - Lieux de la franchise réemployés pour des lieux du projet qui ont le même constructeur : salles d'Ingénieurs (LV-223, LV-895), chaîne de montage Seegson, soute de l'UD-4L. Le lieu du récit reste celui du projet ; c'est une adaptation, pas une reproduction.
@@ -3745,6 +3745,17 @@ Quarante-quatre films étaient encore dessinés avec des formes simples : les tr
 - CF-01 montre la main du médecin, pas son visage : aucun portrait n'existe pour lui.
 
 Test : `scripts/verify-cinema-plates-v188.mjs`.
+
+#### Lieux et personnages des missions annexes, des planètes et des archives (2026-12-23)
+
+Toutes ces missions se jouaient entre les mêmes parois grises calculées. Les salles portent maintenant la paroi peinte de leur lieu, prise dans les arènes déjà publiées (`src/place-walls-v188.js`) : un lieu des œuvres utilise sa propre image (Nostromo, Hadley's Hope, Fiorina 161, LV-223, Sevastopol, Katanga, Renaissance, Auriga) ; un lieu du projet emprunte celle du même constructeur ou du même usage [PROPOSÉ]. Les salles des Ingénieurs n'ont plus de membrures ni de hublots humains. Aucune image n'a été générée.
+
+- Vingt meubles et machines plats sont remplacés par des images existantes (`src/annex-art-v188.js`) ; les cocons et la fresque de LV-223 sont redessinés. Restent dessinés avec des formes simples : l'épave, la fonderie, les barrières et la végétation.
+- L'exosquelette P-5000 a été retiré de Fiorina 161 et de la raffinerie de 2122.
+- Archives MIRE : les six habitants sans arme portaient l'uniforme dont l'image contient un fusil à impulsion. Ils ont chacun une tenue de travail et une tête [PROPOSÉ]. Ellen Ripley, Amanda Ripley, Rain Carradine, Elizabeth Shaw et Ripley 8 n'ont plus la tête de l'opérateur : coupe et couleur de cheveux suivent les œuvres, à l'échelle du sprite, sans prétendre au portrait (`src/archive-persona-looks-v188.js`).
+- *Aliens* (1986) : Vasquez a son bandeau rouge et le M56 sur harnais, Drake le M56 tête nue, Hicks et Hudson leur armure ; Apone porte l'armure de Hicks, faute de pièces à son nom.
+
+Test : `scripts/verify-place-walls-v188.mjs`.
 ### 38.12 Gameplay et systèmes — manques
 
 | Système | Statut |

@@ -48,7 +48,10 @@ export const ANNEX_PIECES_V188 = Object.freeze({
   shelf: [230, 176, (c, w, h) => { plate(c, 0, 0, w, h, ['#4c4a42', '#2e2c27', '#181714'], { panels: 3 }); for (let r = 0; r < 4; r++) for (let i = 0; i < 19; i++) { const t = Math.abs(Math.sin(i * 3.7 + r * 9.1)); box(c, ['#8a6d47', '#5f6b62', '#7d5247', '#4e5a68', '#93865f'][(i * 3 + r) % 5], 8 + i * 11.3, 12 + r * 41 + t * 8, 9, 32 - t * 8); } }],
   arch: [300, 300, (c, w, h) => { box(c, grad(c, 0, 0, 0, h, 'rgba(20,24,22,.0)', 'rgba(16,20,18,.75)'), 0, 0, w, h); ribs(c, w, h, 7, '#39413b', 'rgba(150,166,150,.3)'); c.strokeStyle = '#4d564e'; c.lineWidth = 14; c.beginPath(); c.ellipse(w / 2, h * .62, w * .3, h * .56, 0, Math.PI, 0); c.stroke(); for (let i = 0; i < 10; i++) oval(c, '#5a645b', w / 2 - Math.cos(Math.PI * i / 9) * w * .3, h * .62 - Math.sin(Math.PI * i / 9) * h * .56, 9, 7); }],
   pilot: [360, 300, (c, w, h) => { shape(c, grad(c, 0, 0, 0, h, '#6f7467', '#454a41', '#22251f'), [20, h], [60, 236], [300, 236], [344, h]); line(c, '#5b6156', 26, [92, 240], [150, 120], [262, 40]); line(c, '#7d8475', 5, [84, 236], [142, 116], [254, 34]); for (let i = 0; i < 12; i++) line(c, 'rgba(20,24,18,.6)', 2, [98 + i * 13, 232 - i * 17], [112 + i * 13, 240 - i * 17]); oval(c, '#8d9383', 128, 118, 24, 30, -.4); oval(c, '#2c3029', 122, 114, 7, 9); line(c, '#8d9383', 16, [140, 128], [118, 178], [128, 232]); shape(c, '#767c6d', [120, 142], [178, 156], [176, 214], [122, 214]); oval(c, '#14100c', 148, 184, 15, 18); for (let i = 0; i < 5; i++) line(c, '#a3aa98', 3, [126 + i * 3, 152 + i * 11], [142 + i * 2, 160 + i * 9]); line(c, '#8d9383', 12, [170, 214], [220, 226], [262, 236]); glow(c, 'rgba(150,200,190,.18)', 262, 44, 90); }],
-  mural: [330, 210, (c, w, h) => { box(c, grad(c, 0, 0, w, h, '#5e6158', '#434740', '#2b2e29'), 0, 0, w, h); ribs(c, w, h, 2, 'rgba(30,34,30,.0)', 'rgba(0,0,0,0)'); const ink = '#8f9587'; for (const [x, s] of [[56, 1], [110, .9], [262, 1], [300, .8]]) { oval(c, ink, x, 74 + 20 * (1 - s), 10 * s, 13 * s); shape(c, ink, [x - 12 * s, 92], [x + 12 * s, 92], [x + 9 * s, 178], [x - 9 * s, 178]); line(c, ink, 5 * s, [x, 104], [x + (x < 160 ? 28 : -28), 118]); } oval(c, '#a5ab9a', 184, 58, 34, 13, -.25); line(c, '#a5ab9a', 9, [178, 72], [176, 124]); line(c, '#a5ab9a', 4, [176, 86], [140, 66], [132, 92]); line(c, '#a5ab9a', 4, [176, 86], [214, 68], [222, 94]); for (let i = 0; i < 6; i++) line(c, 'rgba(20,22,18,.55)', 1.5, [166, 84 + i * 7], [188, 84 + i * 7]); box(c, '#30332d', 0, h - 16, w, 16); line(c, 'rgba(20,22,20,.5)', 2, [90, 0], [74, 60], [96, 140], [82, h]); glow(c, 'rgba(180,200,170,.1)', 184, 90, 130); }],
+  // Painted on a standing stone, not on a board: figures looking up at a hand and its stars (Prometheus, 2012).
+  mural: [330, 210, (c, w, h) => { const ink = 'rgba(150,146,122,.62)', dark = 'rgba(14,16,15,.6)'; const edge = [[8, h], [14, 96], [30, 34], [84, 12], [150, 18], [212, 0], [286, 14], [312, 58], [306, 130], [322, h]]; shape(c, grad(c, 0, 0, w, h, '#4d5254', '#343839', '#191c1d'), ...edge); line(c, 'rgba(170,184,186,.3)', 2.5, ...edge.slice(1, 7)); for (let i = 0; i < 26; i++) { const x = 24 + i * 71 % 270, y = 34 + i * 47 % 160; line(c, i % 2 ? 'rgba(12,14,15,.4)' : 'rgba(150,160,160,.13)', 1.6, [x, y], [x + 8 + i % 5 * 4, y + 3 - i % 7]); }
+    for (const [dx, dy, tone] of [[2, 2, dark], [0, 0, ink]]) { c.save(); c.translate(dx, dy); for (const [x, s] of [[44, .78], [82, .86], [122, .8]]) { oval(c, tone, x, 128 - 44 * s, 8 * s, 10 * s); shape(c, tone, [x - 11 * s, 128 - 30 * s], [x + 11 * s, 128 - 30 * s], [x + 6 * s, 178], [x - 6 * s, 178]); line(c, tone, 4 * s, [x + 6, 108], [x + 24, 84]); } shape(c, tone, [196, 178], [232, 178], [228, 96], [238, 70], [226, 52], [208, 56], [202, 76], [206, 98]); line(c, tone, 10, [208, 104], [184, 78], [180, 46]); for (const [x, y, r] of [[172, 22, 7], [196, 14, 5], [216, 28, 4], [186, 36, 4], [206, 40, 6]]) oval(c, tone, x, y, r, r); c.restore(); }
+    for (const [x, y] of [[104, 40], [270, 60], [60, 130]]) line(c, dark, 1.4, [x, y], [x + 9, y + 30], [x - 4, y + 52]); }],
   module: [250, 146, (c, w, h) => { plate(c, 0, 24, w, 104, ['#8b7a52', '#5a4e34', '#2f291c'], { panels: 4 }); plate(c, 20, 0, 120, 26, ['#6a7377', '#3d4549', '#22282b']); box(c, '#12171a', 24, 50, 44, 78); box(c, 'rgba(236,190,110,.65)', 110, 48, 46, 24); glow(c, 'rgba(236,190,110,.25)', 133, 60, 50); label(c, 'CRUCIBLE', 164, 62, 'rgba(30,24,14,.8)', 12); for (const x of [20, 110, 210]) box(c, '#23282a', x, 128, 16, 18); }],
   rock: [260, 130, (c, w, h) => { shape(c, grad(c, 0, 0, 40, h, '#7c7468', '#4b453d', '#25211d'), [0, h], [24, 62], [70, 26], [128, 6], [190, 34], [236, 74], [w, h]); shape(c, 'rgba(255,240,215,.12)', [24, 62], [70, 26], [128, 6], [112, 48], [60, 78]); for (const [x, y, r] of [[92, 74, 13], [168, 62, 9], [196, 98, 12]]) { oval(c, 'rgba(12,10,8,.5)', x, y, r, r * .7); oval(c, 'rgba(255,240,220,.08)', x + 3, y + 4, r, r * .5); } }],
   monolith: [130, 290, (c, w, h) => { shape(c, grad(c, 10, 0, 120, 0, '#7a7f74', '#4b5049', '#23261f'), [22, h], [30, 20], [66, 0], [100, 22], [112, h]); for (let r = 0; r < 7; r++) for (let i = 0; i < 3; i++) { const x = 48 + i * 17, y = 50 + r * 29; c.strokeStyle = 'rgba(14,16,12,.7)'; c.lineWidth = 2; c.beginPath(); c.arc(x, y, 5, r + i, r + i + 4); c.stroke(); line(c, 'rgba(14,16,12,.7)', 2, [x - 4, y + 9], [x + 5, y + 8]); } oval(c, 'rgba(8,8,10,.9)', 66, h - 3, 60, 6); }],
@@ -90,7 +93,11 @@ export const ANNEX_PIECES_V188 = Object.freeze({
   welded: [180, 210, (c, w, h) => { plate(c, 0, 0, w, h, ['#6c7678', '#3b4446', '#1a1f21'], { panels: 2 }); plate(c, 18, 22, 144, 180, ['#8a9291', '#525a5a', '#24292a'], { panels: 2 }); for (const [y, a] of [[60, 8], [112, -10], [160, 6]]) { shape(c, '#4b4f4c', [6, y], [174, y + a], [174, y + a + 17], [6, y + 17]); line(c, 'rgba(255,170,90,.55)', 2, [6, y + 17], [174, y + a + 17]); } label(c, 'HADLEY’S HOPE', 40, 18, 'rgba(230,220,180,.75)', 11); }],
   acidhole: [170, 60, (c, w, h) => { shape(c, '#3f4749', [0, h], [6, 44], [164, 44], [w, h]); oval(c, '#070909', 85, 51, 56, 8); for (let i = 0; i < 9; i++) line(c, '#59624f', 3, [34 + i * 13, 50], [32 + i * 13 + (i % 3), 56 + i % 2 * 3]); glow(c, 'rgba(190,220,110,.2)', 85, 48, 60); }],
   turret: [90, 104, (c, w, h) => { line(c, '#3a4144', 6, [45, 52], [14, h]); line(c, '#3a4144', 6, [45, 52], [76, h]); line(c, '#2b3134', 6, [45, 52], [45, h]); plate(c, 18, 26, 52, 28, ['#6a7377', '#3d4549', '#1c2124']); box(c, '#22282b', 66, 34, 24, 7); box(c, '#2f3639', 2, 32, 18, 18); oval(c, '#e15b4f', 40, 22, 4, 4); glow(c, 'rgba(225,91,79,.5)', 40, 22, 18); }],
-  cocoon: [220, 236, (c, w, h) => { shape(c, grad(c, 0, 0, 0, h, '#37403c', '#1c2320', '#0a0d0c'), [0, h], [0, 40], [40, 12], [96, 26], [150, 4], [204, 30], [w, h]); for (let i = 0; i < 13; i++) line(c, i % 2 ? '#4a5650' : '#29312d', 6 - i % 3, [i * 18, h], [i * 18 + 9, 130 + Math.sin(i) * 24], [i * 17, 40 + i % 4 * 12]); for (const [x, y] of [[66, 92], [150, 108]]) { oval(c, '#a8947f', x, y, 9, 11); shape(c, '#565f5c', [x - 15, y + 12], [x + 15, y + 12], [x + 11, y + 62], [x - 11, y + 62]); for (let i = 0; i < 4; i++) line(c, 'rgba(140,156,146,.55)', 4, [x - 26, y + 20 + i * 12], [x, y + 25 + i * 11], [x + 26, y + 18 + i * 12]); } }],
+  // Two colonists held in the resin of the hive wall: no panel behind them, the edges melt into whatever wall is there.
+  cocoon: [220, 236, (c, w, h) => { for (const [x, y, s] of [[64, 74, 1], [154, 96, -1]]) { c.save(); c.translate(x, y); const halo = c.createRadialGradient(0, 56, 14, 0, 56, 84); halo.addColorStop(0, 'rgba(20,14,9,.96)'); halo.addColorStop(.62, 'rgba(24,17,11,.8)'); halo.addColorStop(1, 'rgba(24,17,11,0)'); c.fillStyle = halo; c.fillRect(-84, -40, 168, 190);
+    oval(c, '#7d6350', 4 * s, 0, 8, 10, .3 * s); oval(c, 'rgba(24,15,10,.85)', 1 * s, -5, 9, 7, .3 * s); oval(c, 'rgba(30,18,12,.7)', 7 * s, 2, 2, 2); shape(c, grad(c, -16, 12, 16, 70, '#6e5f4e', '#40372d', '#1d1813'), [-15, 13], [14, 11], [13, 54], [9, 96], [-10, 96], [-13, 54]); line(c, '#6b5442', 6, [-15 * s, 18], [-32 * s, -4], [-28 * s, -26]);
+    for (let i = 0; i < 6; i++) { const v = 20 + i * 15 + Math.sin(i * 5.1 + x) * 7, k = Math.sin(i * 2.3 + x), q = Math.cos(i * 3.7 + y); c.strokeStyle = i % 3 ? '#23170f' : '#3b2a1c'; c.lineWidth = 3 + (i * 7 % 5) * 1.6; c.beginPath(); c.moveTo(-62 + k * 14, v - 30 * q); c.bezierCurveTo(-20, v + 12 * k, 14, v - 9 * q, 60 - q * 12, v + 26 * k); c.stroke(); c.strokeStyle = 'rgba(214,176,128,.26)'; c.lineWidth = 1; c.beginPath(); c.moveTo(-26, v + 2 * k - 6 * q); c.quadraticCurveTo(0, v + 3 * k, 22, v + 4 * k - 3); c.stroke(); }
+    for (let i = 0; i < 6; i++) line(c, 'rgba(38,26,17,.9)', 4 - i % 3, [-34 + i * 14, -34 - (i % 2) * 10], [-20 + i * 9, 30], [-26 + i * 11, 138]); c.restore(); } }],
   eggs: [230, 92, (c, w, h) => { for (const [x, s] of [[34, .8], [84, 1], [138, .9], [192, 1.05]]) { shape(c, grad(c, x - 22 * s, 0, x + 22 * s, 0, '#4c4a3a', '#8f8764', '#35321f'), [x - 14 * s, h], [x - 24 * s, h - 34 * s], [x - 11 * s, h - 72 * s], [x + 11 * s, h - 72 * s], [x + 24 * s, h - 34 * s], [x + 14 * s, h]); line(c, '#2a2718', 2, [x - 9 * s, h - 71 * s], [x, h - 64 * s], [x + 9 * s, h - 71 * s]); line(c, 'rgba(210,204,160,.3)', 2, [x - 14 * s, h - 24 * s], [x - 9 * s, h - 60 * s]); } box(c, 'rgba(196,206,190,.1)', 0, h - 22, w, 22); }],
   bay: [420, 250, (c, w, h) => { plate(c, 0, 0, w, 236, ['#5c666a', '#353d41', '#171c1e'], { panels: 6 }); for (let i = 0; i < 5; i++) { box(c, 'rgba(8,11,12,.8)', 18 + i * 82, 26, 56, 128); line(c, '#6b767b', 3, [18 + i * 82, 26], [74 + i * 82, 154]); } box(c, '#c7a03c', 0, 176, w, 16); for (let i = 0; i < 16; i++) shape(c, '#17181a', [i * 27, 192], [i * 27 + 12, 176], [i * 27 + 24, 176], [i * 27 + 12, 192]); label(c, 'SULACO', 178, 220, 'rgba(230,226,204,.75)', 16); }],
   hangar: [420, 250, (c, w, h) => { plate(c, 0, 0, w, 236, ['#5c666a', '#353d41', '#171c1e'], { panels: 6 }); for (let i = 0; i < 5; i++) { box(c, 'rgba(8,11,12,.8)', 18 + i * 82, 26, 56, 128); line(c, '#6b767b', 3, [18 + i * 82, 26], [74 + i * 82, 154]); } box(c, '#c7a03c', 0, 176, w, 16); for (let i = 0; i < 16; i++) shape(c, '#17181a', [i * 27, 192], [i * 27 + 12, 176], [i * 27 + 24, 176], [i * 27 + 12, 192]); }],
@@ -194,11 +201,47 @@ export const ANNEX_SETS_V188 = Object.freeze({
 
 const cache = new Map();
 /** Draws a set piece standing on `bottom`, centred on x. Returns 'image' (blit) or 'primitive'. */
+// Pieces that the game already owns as pictures (props of the painted stages, vehicles, sentry): the picture, its crop
+// and its width on the ground. Same slot, same place; the drawn piece stays while the picture loads.
+const PROP = (path, rect, width, extra) => Object.freeze({ src: path.startsWith('../') ? `/assets/${path.slice(3)}.png` : `/assets/openai/${path}.png`, rect, width, ...extra }), ST = 'stages/xeno-trials-v', EQ = 'equipment/v12';
+export const ANNEX_PIECE_ART_V188 = Object.freeze({
+  crawler: PROP(EQ + '1-vehicles/crucible-caravan-crawler-native-v121', null, 316), drill: PROP(EQ + '1-vehicles/mining-bore-crawler-native-v121', null, 330), loader: PROP(EQ + '0-vehicles/p5000-work-loader-native-v120', null, 128), turret: PROP(EQ + '0-weapons/ua-571c-sentry-native-v120', null, 112),
+  desk: PROP(ST + '196/hadleys-hope-operations-props', [972, 551, 563, 300], 186), crates: PROP(ST + '198/hadleys-hope-service-corridor-props', [116, 330, 551, 371], 150), tank: PROP(ST + '198/hadleys-hope-service-corridor-props', [1359, 397, 540, 304], 230),
+  line: PROP(ST + '198/sevastopol-synthetic-line-props', [594, 467, 671, 478], 250), rack: PROP(ST + '198/nostromo-maintenance-props', [1629, 65, 501, 654], 108), vat: PROP(ST + '196/renaissance-laboratory-props', [8, 445, 703, 522], 200), screens: PROP(ST + '196/renaissance-laboratory-props', [825, 513, 704, 453], 216),
+  bed: PROP(ST + '194/hadleys-hope-medlab-props', [910, 600, 619, 411], 150), theatre: PROP(ST + '194/prometheus-medpod-props', [45, 403, 1061, 467], 268), glass: PROP(ST + '196/nostromo-infirmary-props', [1561, 208, 575, 507], 190), helm: PROP(ST + '196/nostromo-bridge-props', [16, 225, 1064, 492], 300), fire: PROP(ST + '196/hadleys-hope-operations-props', [3, 571, 448, 281], 170),
+  // The seat, seen in the depth of its hall: cut from the picture of the derelict, edges faded into the wall.
+  pilot: PROP(ST + '192/screen/lv426-derelict-pilot', [1090, 0, 510, 226], 640, { fade: true }),
+  eggs: PROP('../user/drive-v123/enemies/creature-lifecycle-egg-closed', null, 66, { repeat: [[0, .92], [58, 1.1], [124, .96], [180, 1.06]] }),
+  podBlue: PROP(ST + '194/nostromo-hypersleep-props', [1171, 300, 797, 380], 196, { glow: 'rgba(110,200,255,.34)' }), podGreen: PROP(ST + '194/nostromo-hypersleep-props', [1171, 300, 797, 380], 196, { glow: 'rgba(90,255,130,.42)' })
+});
+/** Pieces that only stood for the wall behind them: a room lined with its painted wall (place-walls-v188.js) drops them. */
+export const ANNEX_WALL_PIECES_V188 = Object.freeze(['pilot', 'arch', 'duct', 'resin', 'bay', 'hangar', 'furnace', 'engine']);
+const pieceImages = new Map();
+function pieceArt(id) {
+  const art = ANNEX_PIECE_ART_V188[id]; if (!art || typeof globalThis.Image !== 'function') return null;
+  let image = pieceImages.get(art.src); if (!image) { image = new globalThis.Image(); image.decoding = 'async'; image.src = art.src; pieceImages.set(art.src, image); }
+  if (!image.complete || !image.naturalWidth) return null;
+  const [sx, sy, sw, sh] = art.rect || opaqueBox(image);
+  if (art.repeat) { const tall = art.width * sh / sw; return [art.repeat.at(-1)[0] + Math.ceil(art.width * 1.1), Math.ceil(tall * 1.1), (c, w, h) => { c.imageSmoothingQuality = 'high'; for (const [x, s] of art.repeat) c.drawImage(image, sx, sy, sw, sh, x, h - tall * s, art.width * s, tall * s); }]; }
+  return [art.width, Math.round(art.width * sh / sw), (c, w, h) => { c.imageSmoothingQuality = 'high'; c.drawImage(image, sx, sy, sw, sh, 0, 0, w, h); if (art.glow) { c.globalCompositeOperation = 'lighter'; glow(c, art.glow, w * .5, h * .42, w * .4); c.globalCompositeOperation = 'source-over'; }
+    if (art.fade) { c.globalCompositeOperation = 'screen'; c.globalAlpha = .9; c.drawImage(image, sx, sy, sw, sh, 0, 0, w, h); c.globalAlpha = 1; c.globalCompositeOperation = 'destination-in'; c.save(); c.translate(w / 2, h * .62); c.scale(w / 2, h * .7); const g = c.createRadialGradient(0, 0, .62, 0, 0, 1); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(-1, -1, 2, 2); c.restore(); c.globalCompositeOperation = 'source-over'; } }];
+}
+/** Opaque part of a picture without a declared crop, read once at a small size. */
+const boxes = new WeakMap();
+function opaqueBox(image) {
+  if (boxes.has(image)) return boxes.get(image);
+  const w = image.naturalWidth, h = image.naturalHeight; let box = [0, 0, w, h];
+  try { const k = 256 / w, canvas = document.createElement('canvas'); canvas.width = 256; canvas.height = Math.round(h * k); const c = canvas.getContext('2d', { willReadFrequently: true }); c.drawImage(image, 0, 0, 256, canvas.height); const data = c.getImageData(0, 0, 256, canvas.height).data; let x0 = 256, x1 = 0, y0 = canvas.height, y1 = 0;
+    for (let y = 0; y < canvas.height; y++) for (let x = 0; x < 256; x++) if (data[(y * 256 + x) * 4 + 3] > 60) { x0 = Math.min(x0, x); x1 = Math.max(x1, x + 1); y0 = Math.min(y0, y); y1 = Math.max(y1, y + 1); }
+    if (x1 > x0) box = [x0 / k, y0 / k, (x1 - x0) / k, (y1 - y0) / k]; } catch { /* the whole picture then */ }
+  boxes.set(image, box); return box;
+}
+
 export function drawAnnexPieceV188(ctx, id, x, bottom, scale = 1, { shade = 0, tone = 0 } = {}) {
   const entry = ANNEX_PIECES_V188[id];
   if (!entry) throw new Error(`Unknown annex piece: ${id}`);
-  const [w, h, paint] = entry, dw = w * scale, dh = h * scale;
-  const key = tone ? `${id}|${tone}` : id;
+  const art = pieceArt(id), [w, h, paint] = art || entry, dw = w * scale, dh = h * scale;
+  const key = `${art ? 'art:' : ''}${tone ? `${id}|${tone}` : id}`;
   let baked = cache.get(key);
   if (baked === undefined) {
     baked = null;
@@ -212,7 +255,7 @@ export function drawAnnexPieceV188(ctx, id, x, bottom, scale = 1, { shade = 0, t
   }
   ctx.save();
   try {
-    ctx.fillStyle = 'rgba(0,0,0,.34)'; ctx.beginPath(); ctx.ellipse(x, bottom - 1, dw * .5, 6, 0, 0, TAU); ctx.fill();
+    if (id !== 'pilot') { ctx.fillStyle = 'rgba(0,0,0,.34)'; ctx.beginPath(); ctx.ellipse(x, bottom - 1, dw * .5, 6, 0, 0, TAU); ctx.fill(); }
     if (shade) ctx.globalAlpha *= 1 - shade;
     if (baked) { ctx.drawImage(baked, x - dw / 2, bottom - dh, dw, dh); return 'image'; }
     ctx.translate(x - dw / 2, bottom - dh); ctx.scale(scale, scale); paint(ctx, w, h); return 'primitive';
@@ -328,11 +371,18 @@ function flood(ctx, x0, x1, top, groundAt, time) {
   ctx.strokeStyle = 'rgba(206,242,238,.4)'; ctx.lineWidth = 1;
   for (let i = Math.ceil(x0 / 46); i * 46 < x1; i++) { const x = i * 46, ground = groundAt(x), y = ground - (i * 71 + time * (24 + i % 5 * 9)) % (ground - top - 8); ctx.beginPath(); ctx.arc(x + Math.sin(time * 2 + i) * 5, y, 1.5 + i % 4, 0, Math.PI * 2); ctx.stroke(); }
 }
-export function drawAnnexWorldV188(ctx, { mission: m, phase, open, time, camera, rules, english, reduced = false, weld = .5, drawStatue, drawHunter }) {
+/** In a lined room the seat of the pilot is part of the hall: painted on its wall, behind doors and people. */
+export function drawAnnexWallArtV188(ctx, m) {
+  if (typeof globalThis.Image !== 'function') return;
+  for (const [piece, at, scale] of ANNEX_SETS_V188[m.spec.art] || []) if (piece === 'pilot') { const p = m.places, x = p.x0 + (p.x1 - p.x0) * at; drawAnnexPieceV188(ctx, piece, x, p.groundAt(x), scale * .84, { tone: .3 }); }
+}
+/** No P-5000 on Fiorina 161 (Alien 3: a closed site, no machine left) nor on the refinery the Nostromo tows in 2122 (Alien). */
+const absent = (piece, spec) => piece === 'loader' && /fiorina|nostromo/.test(`${spec.worldId || ''} ${spec.id || ''}`);
+export function drawAnnexWorldV188(ctx, { mission: m, phase, open, time, camera, rules, english, reduced = false, weld = .5, lined = false, drawStatue, drawHunter }) {
   const p = m.places, pr = m.progress, env = m.spec.env, left = (camera?.x ?? 0) - 260, right = left + 1800, seen = (x, pad = 0) => x > left - pad && x < right + pad;
   ctx.save();
   try {
-    for (const [piece, at, scale] of ANNEX_SETS_V188[m.spec.art] || []) { const x = p.x0 + (p.x1 - p.x0) * at; if (!seen(x, 260)) continue; const ground = p.groundAt(x), [w, h] = ANNEX_PIECES_V188[piece], fall = storyShelfFallV188(m, piece, at, time);
+    for (const [piece, at, scale] of ANNEX_SETS_V188[m.spec.art] || []) { if (lined && ANNEX_WALL_PIECES_V188.includes(piece) || absent(piece, m.spec)) continue; const x = p.x0 + (p.x1 - p.x0) * at; if (!seen(x, 260)) continue; const ground = p.groundAt(x), [w, h] = ANNEX_PIECES_V188[piece], fall = storyShelfFallV188(m, piece, at, time);
       // A row of shelves that gives way leans, folds onto its own foot and stays down.
       if (fall) { ctx.save(); ctx.translate(x, ground); ctx.transform(1, 0, fall * .7, 1 - fall * .66, 0, 0); drawAnnexPieceV188(ctx, piece, 0, 0, scale, { tone: .44 }); ctx.restore(); continue; }
       drawAnnexPieceV188(ctx, piece, x, ground, scale, { tone: .44 });

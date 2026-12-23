@@ -400,7 +400,7 @@ export function drawPlayerModularRigV126(ctx,options={}) {
     const from=kind==='upper'?arm.shoulder:kind==='fore'?arm.elbow:arm.wrist;
     const to=kind==='upper'?arm.elbow:kind==='fore'?arm.wrist:arm.hand;
     const width=(kind==='upper'?15:kind==='fore'?11.5:10)*bodyRig.scale;
-    if(identity) {
+    if(identity?.drawArm) { // a character of an archive only brings a head: its clothes stay the real ones
       ctx.save();identity.drawArm(ctx,{side,kind,type,from,to,width,facing:bodyRig.facing,scale:bodyRig.scale});ctx.restore();
       layers.push({id:`${side}-${kind}`,slot:'arms',itemId:identity.slots?.arms||null,imageKey:null,part:`${side}-${type}`,identityV188:true});
       return;
@@ -423,7 +423,7 @@ export function drawPlayerModularRigV126(ctx,options={}) {
   let identityLegs=false;
   for(const l of resolved.layers) {
     if(l.id==='back')continue;
-    if(identity && l.slot==='legs' && bodyRig.locomotionV129?.legs) {
+    if(identity?.drawLegs && l.slot==='legs' && bodyRig.locomotionV129?.legs) {
       // The solved V129 legs (hip, knee, ankle, heel, toe on certified contacts).
       if(!identityLegs) {
         identityLegs=true;ctx.save();identity.drawLegs(ctx,{legs:bodyRig.locomotionV129.legs,facing:bodyRig.facing,scale:bodyRig.scale});ctx.restore();
@@ -431,7 +431,11 @@ export function drawPlayerModularRigV126(ctx,options={}) {
       }
       continue;
     }
-    if(identity &&['bare-head','helmet','mask','torso'].includes(l.id)) {
+    if(identity && !identity.drawTorso && l.id==='bare-head') {
+      ctx.save();identity.drawHead(ctx,identityGeometry());ctx.restore();
+      layers.push({...l,imageKey:null,identityV188:true});continue;
+    }
+    if(identity?.drawTorso &&['bare-head','helmet','mask','torso'].includes(l.id)) {
       if(l.id!=='torso')continue;
       const geometry=identityGeometry();
       for(const [id,slot,paint] of [['torso','torso',identity.drawTorso],['head','head',identity.drawHead]]) {

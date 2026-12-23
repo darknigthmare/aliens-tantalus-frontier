@@ -399,7 +399,7 @@ export function resolvePlayerActionRigV127(options = {}) {
 /** Preflight every component and implement before the first Canvas command.
  * The result remains schema126 for the persistent appearance status contract;
  * the action record is a separate transient V127 observation. */
-export function drawPlayerActionRigV127(ctx, { actionRig, appearance, images } = {}) {
+export function drawPlayerActionRigV127(ctx, { actionRig, appearance, images, identityV188 } = {}) {
   if (!actionRig?.eligible) return { schema: 126, drawn: false, fallback: true,
     reason: actionRig?.reason || 'action-unavailable', effectiveSlots: null, layers: [], actionV127: null };
   const unavailable = actionRig.requiredAssets.some(asset => !weaponImageReadyV125(imageFrom(images, asset.imageKey), asset));
@@ -414,7 +414,7 @@ export function drawPlayerActionRigV127(ctx, { actionRig, appearance, images } =
     }
   };
   const render = drawPlayerModularRigV126(ctx, { bodyRig: actionRig.bodyRig, handPose: actionRig.handPose,
-    appearance, images, drawActionProps: drawProps, actionPropLayers: actionRig.props });
+    appearance, images, identityV188, drawActionProps: drawProps, actionPropLayers: actionRig.props });
   return { ...render, visualStatus: render.drawn ? actionRig.visualStatus : render.visualStatus,
     actionV127: render.drawn ? { schema: 127, kind: actionRig.kind, mode: actionRig.mode,
       phase: actionRig.phase, progress: actionRig.progress, elapsed: actionRig.elapsed,

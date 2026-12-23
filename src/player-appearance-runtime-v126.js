@@ -1,3 +1,4 @@
+import { personaHeadV188 } from './squad-crew-likeness-v188.js';
 import { normalizePlayerAppearanceV126 } from './player-appearance-v126.js';
 import { PLAYER_BODY_RIG_ASSETS_V125, resolvePlayerBodyRigV125 } from './player-body-rig-v125.js';
 import { resolvePlayerModularRigV126,
@@ -332,7 +333,7 @@ export function withPlayerAppearanceV126(Base) {
 
     drawPlayerBodyCompositionV125(ctx, actor, options) {
       const bodyRig = this.decoratePlayerAppearanceBodyV129(actor, options.bodyRig);
-      const render = drawPlayerModularRigV126(ctx, { ...options, bodyRig, appearance: actor.appearanceV126 });
+      const render = drawPlayerModularRigV126(ctx, { ...options, bodyRig, appearance: actor.appearanceV126, identityV188: personaHeadV188(actor.personaLookV188) });
       actor.playerAppearanceVisualV126 = playerAppearanceStatusV126({ actor,
         bodyRig, images: this.images, render });
       actor.playerLocomotionVisualV129 = actor.playerAppearanceVisualV126.locomotion;
@@ -349,7 +350,7 @@ export function withPlayerAppearanceV126(Base) {
         this.preparePlayerWeaponAssetsV125();
         const readyTransit = this.resolvePlayerAppearanceTransitV128(actor, options);
         const render = drawPlayerTransitRigV128(ctx, { transitRig: readyTransit,
-          appearance: actor.appearanceV126, images: this.images });
+          appearance: actor.appearanceV126, images: this.images, identityV188: personaHeadV188(actor.personaLookV188) });
         const status = playerAppearanceStatusV126({ actor, bodyRig: readyTransit.bodyRig,
           images: this.images, render, transitRig: readyTransit });
         actor.playerAppearanceVisualV126 = status;
@@ -366,7 +367,7 @@ export function withPlayerAppearanceV126(Base) {
         this.preparePlayerWeaponAssetsV125();
         const readyAction = this.resolvePlayerAppearanceActionV127(actor, options);
         const render = drawPlayerActionRigV127(ctx, { actionRig: readyAction,
-          appearance: actor.appearanceV126, images: this.images });
+          appearance: actor.appearanceV126, images: this.images, identityV188: personaHeadV188(actor.personaLookV188) });
         const status = playerAppearanceStatusV126({ actor, bodyRig: readyAction.bodyRig,
           images: this.images, render, actionRig: readyAction });
         actor.playerAppearanceVisualV126 = status;
@@ -394,7 +395,7 @@ export function withPlayerAppearanceV126(Base) {
       this.preparePlayerWeaponAssetsV125();
       const readyBody = this.resolvePlayerAppearanceBodyV126(actor, options);
       const render = drawPlayerModularRigV126(ctx, { bodyRig: readyBody,
-        appearance: actor.appearanceV126, images: this.images });
+        appearance: actor.appearanceV126, images: this.images, identityV188: personaHeadV188(actor.personaLookV188) });
       actor.playerAppearanceVisualV126 = playerAppearanceStatusV126({ actor,
         bodyRig: readyBody, images: this.images, render });
       actor.playerLocomotionVisualV129 = actor.playerAppearanceVisualV126.locomotion;

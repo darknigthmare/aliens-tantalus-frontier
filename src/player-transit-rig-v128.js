@@ -439,10 +439,10 @@ export function resolvePlayerTransitRigV128({actor,appearance=actor?.appearanceV
     arms:resolvePlayerArmPoseV125(geometry.bodyRig,geometry.handPose),requiredAssets,missingAssets,firing:false});
 }
 
-export function drawPlayerTransitRigV128(ctx,{transitRig,appearance,images}={}) {
+export function drawPlayerTransitRigV128(ctx,{transitRig,appearance,images,identityV188}={}) {
   if(!transitRig?.eligible || !transitRig.ready)return {schema:126,drawn:false,fallback:true,
     reason:transitRig?.reason||'transit-unavailable',layers:[],effectiveSlots:null};
-  const render=drawPlayerModularRigV126(ctx,{bodyRig:transitRig.bodyRig,appearance,images,handPose:transitRig.handPose});
+  const render=drawPlayerModularRigV126(ctx,{bodyRig:transitRig.bodyRig,appearance,images,identityV188,handPose:transitRig.handPose});
   if(!render.drawn)return render;
   return {...render,transitV128:{schema:128,kind:transitRig.kind,mode:transitRig.mode,phase:transitRig.phase,
     progress:transitRig.progress,state:transitRig.state,legs:transitRig.legs,contacts:transitRig.contacts,firing:false}};

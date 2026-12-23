@@ -5,6 +5,7 @@
 // Its own mechanics: uneven ground of the planet template, exposure gauge with filters and decontamination posts,
 // breakable urns, cold and heaters, low gravity, motionless synthetics, the stop command, triage, a hunter that no
 // weapon stops, named adversaries, decisions taken on the spot.
+import { archivePersonaV188 } from './archive-persona-looks-v188.js';
 import { colonySpawnXV188 } from './colony-mission-levels-v188.js';
 import { currentLanguageV185 } from './i18n-v185.js';
 import { ANNEX_RULES_V188 as R, annexMissionSpecV188, annexTriageQueueV188, annexTriageRecordV188, stepAnnexExposureV188, annexGravityV188, annexWaterV188, annexResultRecordV188 } from './annex-missions-v188.js';
@@ -15,7 +16,7 @@ import { holdSparksV188 } from './body-effort-v188.js';
 import { loadPlayerCostumeAssetsV119 } from './player-costume-skins-v119.js';
 import { getCostumeOutfitV165 } from './player-costume-outfits-v165.js';
 import { worldMissionSpecV188 } from './world-missions-v188.js';
-import { drawAnnexWorldV188, drawAnnexAdversaryV188, drawAnnexHudV188, drawAnnexLoaderV188, drawAnnexCageV188, drawAnnexWallV188 } from './annex-art-v188.js';
+import { drawAnnexWorldV188, drawAnnexWallArtV188, drawAnnexAdversaryV188, drawAnnexHudV188, drawAnnexLoaderV188, drawAnnexCageV188, drawAnnexWallV188 } from './annex-art-v188.js';
 
 const clone = value => JSON.parse(JSON.stringify(value));
 const centre = actor => actor.x + (actor.w || 0) / 2;
@@ -67,7 +68,7 @@ export function withAnnexMissionsV188(Base) {
       const issued = spec?.env.weapon && WEAPONS.find(entry => entry.id === spec.env.weapon);
       if (issued) Object.assign(persona, { weapon: issued, equipment: null });
       // Its clothes too, never the player's own choices: a modular outfit of the catalogue, or the plain uniform.
-      if (spec?.env.persona) persona.playerAppearanceV126 = { schema: 126, slots: { ...getCostumeOutfitV165(spec.env.costume)?.slots } };
+      if (spec?.env.persona) persona.playerAppearanceV126 = { schema: 126, slots: { ...getCostumeOutfitV165(spec.env.costume || archivePersonaV188(spec.env)?.costume)?.slots } };
       const result = super.start(spec ? { ...options, ...persona, hordeDirectorV132: false } : options);
       if (!this.editorMode && Array.isArray(this.hazards)) this.hazards = groundHazardsV188(this.hazards, options.missionLevel?.templateId || options.campaign?.templateId, options.world?.biomes, Boolean(spec?.env.gravity || spec?.env.zero));
       if (!spec || !this.missionLevelRuntime || this.editorMode) return result;
@@ -79,9 +80,11 @@ export function withAnnexMissionsV188(Base) {
       this.enemies = [];
       // Spec 021: the rifle left on the way of ordinary missions belongs neither to the place nor to the time.
       if (spec.env.persona && this.weaponPickup) this.weaponPickup.taken = true;
+      // Its own head, on the player's body (archive-persona-looks-v188.js).
+      if (this.player) this.player.personaLookV188 = archivePersonaV188(spec.env)?.look || null;
       if (spec.env.persona && this.player) { this.squadActors = (this.squadActors || []).filter(actor => spec.env.squad?.some(([id]) => actor.crewId === `mire-${id}`));
         for (const actor of this.squadActors) Object.assign(actor, { spriteId: 'player.echo9-marine.locomotion', archiveUniformV188: true, archiveWeaponV188: spec.env.squad.find(([id]) => actor.crewId === `mire-${id}`)[3] || null });
-        this.player.costumeId = spec.env.costume === 'marine' ? null : spec.env.costume || PERSONA_COSTUME; if (this.player.costumeId) loadPlayerCostumeAssetsV119(this.images, this.player.costumeId); }
+        this.player.costumeId = spec.env.costume === 'marine' ? null : spec.env.costume || archivePersonaV188(spec.env)?.costume || PERSONA_COSTUME; if (this.player.costumeId) loadPlayerCostumeAssetsV119(this.images, this.player.costumeId); }
       if (this.mission?.objectives) this.mission.objectives.boss = true;
       // Spec 021: the loader and the Queen need the open deck of the film, not the template's crates between them.
       if (spec.env.loader) for (const key of ['walls', 'covers']) if (Array.isArray(this[key])) this[key] = this[key].filter(o => !(o.h <= 60 && o.y + o.h > p.groundAt(o.x + o.w / 2) - 4 && o.x + o.w > p.at(.45) && o.x < p.at(.85)));
@@ -647,11 +650,12 @@ export function withAnnexMissionsV188(Base) {
       return m ? { ...snapshot, annexMissionV188: { id: m.id, phase: this.annexPhaseV188().id, finished: m.finished, checkpoint: m.checkpointId, progress: clone({ ...m.progress, holdProgress: undefined }), missing: this.annexMissingV188() } } : snapshot;
     }
     // —— Drawing (behind the actors) ——
+    drawAnnexWallArtV188(ctx) { if (this.annexMissionV188) drawAnnexWallArtV188(ctx, this.annexMissionV188); }
     drawForgeNpcsV158(ctx) {
       super.drawForgeNpcsV158?.(ctx);
       const m = this.annexMissionV188;
       if (m?.walls && ctx) for (const wall of m.walls) drawAnnexWallV188(ctx, wall, this.animationTime || 0);
-      if (m && ctx) drawAnnexWorldV188(ctx, { reduced: Boolean(this.accessibilityRuntime?.reducedMotion), mission: m, phase: this.annexPhaseV188(), open: this.annexOpenStepV188(), time: this.animationTime || this.mission?.elapsed || 0, camera: this.camera, rules: R, english: english(), weld: holdSparksV188(this),
+      if (m && ctx) drawAnnexWorldV188(ctx, { reduced: Boolean(this.accessibilityRuntime?.reducedMotion), mission: m, phase: this.annexPhaseV188(), open: this.annexOpenStepV188(), time: this.animationTime || this.mission?.elapsed || 0, camera: this.camera, rules: R, english: english(), weld: holdSparksV188(this), lined: Boolean(this.levelArchitectureV188?.options.walls),
         drawStatue: statue => this.drawAnnexStatueV188(ctx, statue), drawHunter: hunter => this.drawAnnexHunterV188(ctx, hunter) });
     }
     /** A motionless synthetic (or a drone of the ring) is drawn with its own caste’s picture, idle. */

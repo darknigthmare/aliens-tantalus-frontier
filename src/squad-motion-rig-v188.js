@@ -14,7 +14,9 @@ import { playerAppearanceGroundSupportV129, PLAYER_APPEARANCE_IMAGE_LIMIT_V129 }
 import { PLAYER_COLONIAL_LEG_DEFINITIONS_V129 } from './player-colonial-art-v129.js';
 import { PLAYER_COSTUME_LEG_DEFINITIONS_V165 } from './player-costume-parts-v165.js';
 import { firstProjectileObstacleV83 } from './projectile-collision-v83.js';
-import { squadCrewLikenessV188, squadCrewIdentityPainterV188 } from './squad-crew-likeness-v188.js';
+import { squadCrewLikenessV188, squadCrewIdentityPainterV188, personaHeadV188 } from './squad-crew-likeness-v188.js';
+import { ARCHIVE_MARINES_V188 } from './archive-persona-looks-v188.js';
+import { getCostumeOutfitV165 } from './player-costume-outfits-v165.js';
 
 /** Squad mates on the player's modular rig (V188, owner decision Q-M4 of
  * 2026-11-28), behind a switch the owner can turn off.
@@ -71,10 +73,17 @@ export function squadRigEligibleIdentityV188(member) {
 }
 
 const NAMED_APPEARANCE = new Map();
+/** A named marine of a faithful archive (Aliens, 1986): own armour and head, or null. */
+const archiveMarineV188 = member => (member?.archiveUniformV188 && Object.hasOwn(ARCHIVE_MARINES_V188, member.crewId) ? ARCHIVE_MARINES_V188[member.crewId] : null);
 /** Cosmetic V126 selection: the Echo9 standard, or for a named mate no
  * helmet or mask (the likeness paints head, torso, arms and legs) and the
  * pack its atlas carries. */
 export function squadRigAppearanceV188(member) {
+  const marine = archiveMarineV188(member);
+  if (marine) {
+    if (!NAMED_APPEARANCE.has(member.crewId)) NAMED_APPEARANCE.set(member.crewId, normalizePlayerAppearanceV126({ schema: 126, slots: { ...getCostumeOutfitV165(marine.costume)?.slots, ...marine.slots } }));
+    return NAMED_APPEARANCE.get(member.crewId);
+  }
   const look = squadRigLikenessV188(member);
   if (!look) return SQUAD_APPEARANCE;
   if (!NAMED_APPEARANCE.has(look.crewId)) NAMED_APPEARANCE.set(look.crewId, normalizePlayerAppearanceV126({ schema: 126,
@@ -295,7 +304,7 @@ export function withSquadMotionRigV188(Base) {
       const atlasReady = this.drawSpriteSample(SILENT_CONTEXT, sample, member);
       ctx.save();
       // Q-M9: a mate holding the M56 on its harness (Sanaa Doyle) wears the smartgun sight.
-      const painter = squadCrewIdentityPainterV188(squadRigLikenessV188(member), { headSight: rig.pose?.gripStyleV188 === 'hip-harness' });
+      const painter = personaHeadV188(archiveMarineV188(member)?.look) || squadCrewIdentityPainterV188(squadRigLikenessV188(member), { headSight: rig.pose?.gripStyleV188 === 'hip-harness' });
       const render = drawPlayerModularRigV126(ctx, { bodyRig: rig.bodyRig, appearance: squadRigAppearanceV188(member), images: this.images,
         ...(painter ? { identityV188: painter } : {}),
         ...(rig.pose ? { weaponPose: rig.pose, drawWeapon: () => drawHeldWeaponV125(ctx, rig.image, rig.pose) } : {}) });
@@ -316,7 +325,7 @@ export function withSquadMotionRigV188(Base) {
           legs: rig.bodyRig.locomotionV129?.legs || null, contacts: rig.bodyRig.locomotionV129?.contacts || null,
           reachError: Math.max(finite(render.arms?.near?.reachError), finite(render.arms?.far?.reachError)),
           posture: rig.bodyRig.postureV188 || null, head: render.headV188 || null, time: finite(this.animationTime),
-          likeness: painter ? { crewId: painter.crewId, slots: { ...painter.slots } } : null,
+          likeness: painter?.slots ? { crewId: painter.crewId, slots: { ...painter.slots } } : null,
           ...(painter?.headSightV188 ? { headSightV188: painter.headSightV188 } : {}) };
       }
       // Health bar and telemetry, exactly as the old path draws them.
