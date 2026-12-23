@@ -4956,7 +4956,7 @@ export const COSTUME_LOCKER_BASELINE_20261229 = '1fa55767b33aaa20c1eb989bf71afe0
 export const COSTUME_LOCKER_SUCCESSORS_20261229 = Object.freeze({
   'docs/development/QUESTIONS_PROPRIETAIRE_V188.md': Object.freeze({
     previousSha256: '2eccbad8b2950c451cb5059123d4a9b94ec3058af325ff6a9461f5a128135155',
-    currentSha256: '7a63d9b6f9658c179fd2e2952fc606607ca93e57d371f0545a8a2539873a00cf'
+    currentSha256: 'c082293f76612c5c480d63ed85db20816ccf517e2c3329aca4de709c6c8b7a80'
   }),
   'index.html': Object.freeze({
     previousSha256: '130df48b70b5180379b89c6525b2861cdaa9778cc131d82a7e23529b4d1efd0f',
@@ -4968,11 +4968,27 @@ export const COSTUME_LOCKER_SUCCESSORS_20261229 = Object.freeze({
   }),
   'scripts/verify-audit-v143.mjs': Object.freeze({
     previousSha256: '40f2f1759896ce7b056193c025ff462ba4eb8e6830eb516ae4ad04acaf219e32',
-    currentSha256: '41e6b4d660f66327734d56a3a8b13625efe3dd8768c3071b6ade661137717853'
+    currentSha256: 'a30caf870ede0828b3981d4e1ec1725d24a651e865da2212e96f1ab6138b8cb6'
   }),
   'scripts/verify-public-release-v86.mjs': Object.freeze({
     previousSha256: 'c30478d70e442c410365ca82395b6de03da1d2932a1abed51d36479965d7c9f4',
     currentSha256: '05d9f4f220074283bba5f4e4e4bad4f846fe8567dd0ad7aadc3c4a5d3844b6e8'
+  }),
+  'scripts/verify-weapon-arsenal-v188.mjs': Object.freeze({
+    previousSha256: '43c03abe3f6e9b37634ed86d8d3ce2a59e65e0c979faaa86bdfb1096559b117e',
+    currentSha256: 'a4f2659a7a25b97bf5ebe50f86b4a8aadde7ebef1b0c64a5fd5d62b94498d281'
+  }),
+  'scripts/verify-weapon-feed-admission-v193.mjs': Object.freeze({
+    previousSha256: '0453f087c991dcc9b84c65c5761c882292a16d46b5e940fedefa4c5e52b98602',
+    currentSha256: '78d216412888a0785918583fddfc309c176fc985d65ea5e0f70851c4ee21692b'
+  }),
+  'scripts/verify-weapon-franchise-v188.mjs': Object.freeze({
+    previousSha256: '08f4599f3abe56bd8a5d58699e9b1e58cbc3239aa6edf17e053cc1dd1da22260',
+    currentSha256: '96ca094e682ac7284e5e1e847e73ed96d8472c05a2094d83779caf91cc695051'
+  }),
+  'scripts/verify-weapons-v188.mjs': Object.freeze({
+    previousSha256: 'cf7ec5329fbe7b54997e0096ed67d0fe92746631d5fc89b0bbeab52706598969',
+    currentSha256: '70f5d0a90916a350876e7839bdc60cc770297cac79bda9229232f4d7ba861aa0'
   }),
   'src/app.js': Object.freeze({
     previousSha256: '072d9478f940ba9afc4bacafd56a38806e5f9f2f9d0e172cb29c1496d679b942',
@@ -4982,9 +4998,17 @@ export const COSTUME_LOCKER_SUCCESSORS_20261229 = Object.freeze({
     previousSha256: '1977c1b7b51e9e96219847db3c207fe754b5ec4f563fa0b93dddf7128e55fc26',
     currentSha256: '433b21cbb530bdf295ca02d820209c1f05d97db057c940074957355ae7d4fd77'
   }),
+  'src/weapon-arsenal-v188.js': Object.freeze({
+    previousSha256: 'a85001d9fc428fbcf7a69341592131f61e69b1dfcbe8f4da4ca0463c145c2234',
+    currentSha256: 'f5e8a6e6384253175a0208f8d4fdc4097700ad2db18b943e07a6763caa355432'
+  }),
+  'src/weapon-feed-admission-v193.js': Object.freeze({
+    previousSha256: '7a8d9011b15b1ab021958e1a2976841e90c8a05930e7eacf48fb6eab836a2bad',
+    currentSha256: 'd9bed132a2aee3aff5a362d682751bf79daa1b1c8103d801f7cd83e15d2ed6a1'
+  }),
   'sw.js': Object.freeze({
     previousSha256: 'b3a736114310c0aa8d8ac8a7d8eeff5b75ac7f2e962608ce5db507d3d1f619fb',
-    currentSha256: '74fa088e372b7de4730446d9426ba11fa82872d6e87a62a2fa6cf024b1271073'
+    currentSha256: '9fa267c57dee58eff1816a030c2664ec5d3c3fd9bacd5849756992e2c03494b9'
   })
 });
 export function reviewedCostumeLocker20261229(path, endpoint) {

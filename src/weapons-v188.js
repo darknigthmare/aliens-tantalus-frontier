@@ -3,7 +3,7 @@
 // untouched (the Xeno Trials replay identity covers it); this layer corrects the models for which a figure is published.
 // Every source is SECONDARY (summaries of the Colonial Marines Technical Manual of 1995, game guides): no film, manual or
 // game was opened, so nothing here claims to be exact. Models without a published figure keep theirs.
-// Owner decisions kept (QUESTIONS_PROPRIETAIRE_V188.md): the VP70 stays at 52 (B-A5), the bolt gun is unchanged (B-A6),
+// Owner decision RN-9 (2026-12-23): the VP70 takes 18 rounds and the bolt gun one bolt at a time (they were 52 and 61);
 // launchers hold one rocket and the revolver six rounds through the arsenal rules (A2-A4), the surplus going to the reserve.
 //   magazine: the published figure; where sources disagree, the one kept is named.
 //   fireRate, reload, damage: [PROPOSÉ] (the M39 cadence is the published 500 a minute). Damage is set so that the
@@ -17,11 +17,13 @@ const fix = (magazine, fireRate, reload, damage, note, url) => Object.freeze({ m
 export const WEAPON_DOCUMENTED_FIGURES_V188 = Object.freeze({
   'weapon-002-m41a2-pulse-rifle': fix(69, 7.7, 1.5, 21, '69 (Aliens: Fireteam Elite) ; d’autres guides donnent 50 ou 60', HISTORY),
   'weapon-003-m4a3-service-pistol': fix(12, 4.6, 1.5, 41, '12', TM),
+  'weapon-004-vp70-combat-pistol': fix(18, 5.9, 1.5, 39, '18, le pistolet réel', 'https://en.wikipedia.org/wiki/Heckler_%26_Koch_VP70'),
   'weapon-005-m56-smartgun': fix(200, 10, 2.2, 36, 'sources en désaccord : 150, 200 ou 500 ; 200 gardé, comme l’entrée M56A2', 'https://alienanthology.fandom.com/wiki/Smartgun'),
   'weapon-006-m240-incinerator-unit': fix(200, 10, 2.4, 56, 'environ 20 secondes de feu', TM),
   'weapon-008-m39-submachine-gun': fix(48, 8.3, 1.8, 23, '48 et 500 coups par minute (Aliens: Colonial Marines)', 'https://weyland.fandom.com/wiki/M39_Submachine_Gun'),
   'weapon-009-m42a-scope-rifle': fix(15, 2, 1.6, 68, '15', TM),
   'weapon-015-ua-571-c-sentry-gun': fix(500, 12, 4, 32, '500', TM),
+  'weapon-022-bolt-gun': fix(8, 2, 1.4, 150, 'un boulon à la fois (Alien: Isolation) ; 8 boulons en dotation', null),
   'weapon-017-f44aa-pulse-rifle': fix(400, 11.8, 1.8, 29, 'sources en désaccord : 400 ou 450', 'https://www.hookandbarrel.com/shooting/m41a-pulse-rifle-alien-romulus')
 });
 const correct = (weapon, index) => {

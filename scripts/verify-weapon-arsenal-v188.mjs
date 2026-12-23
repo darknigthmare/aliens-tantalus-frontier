@@ -103,7 +103,7 @@ test('feed policy: physical detachable magazines stay limited to the reviewed M4
       assert.equal(profile.feed.kind, profile.feed.nativeBridge, 'the bridge follows the recorded feed: ' + profile.weaponId);
     }
   }
-  assert.equal(ARSENAL_BRIDGED_WEAPON_IDS_V188.length, 101); // 31 Lot-A ids + lot B (T104 bases with finishes, bridged franchise rows) + 19 bridged lot-C rows + 7 of lot D
+  assert.equal(ARSENAL_BRIDGED_WEAPON_IDS_V188.length, 105); // 31 Lot-A ids + lot B (T104 bases with finishes, bridged franchise rows) + 19 bridged lot-C rows + 7 of lot D + the 4 bolt guns (owner RN-9)
   assert.equal(getArsenalProfileV188('weapon-011-m83-sadar').feed.runtimeCapacity, 1);
   assert.equal(getArsenalProfileV188('weapon-021-357-magnum-revolver').feed.runtimeCapacity, 6);
   assert.equal(getArsenalProfileV188('weapon-005-m56-smartgun').vfx.ejection, 'none-caseless');

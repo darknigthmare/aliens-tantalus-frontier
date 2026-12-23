@@ -34,7 +34,7 @@ const vp70='weapon-004-vp70-combat-pistol';
 export const WEAPON_FEED_EVIDENCE_V188=Object.freeze({
   [vp70]:Object.freeze({model:'Heckler & Koch VP70',evidence:'real-firearm-prop-identified-by-secondary-database',
     identityUrl:'https://www.imfdb.org/wiki/William_Hope',mechanismUrl:'https://www.imfdb.org/wiki/Heckler_%26_Koch_VP70',
-    documentedCapacity:18,documentedCapacityStatus:'real-pistol-general-specification-not-applied-to-game-capacity',
+    documentedCapacity:18,documentedCapacityStatus:'real-pistol-general-specification-applied-to-game-capacity-owner-rn9',
     propMagazineInspected:false})
 });
 const sourceV188=(weaponId,baseWeaponId,sourceRow)=>Object.freeze({

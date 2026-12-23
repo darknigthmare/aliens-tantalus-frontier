@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { WEAPONS } from '../src/content-core-v50.js';
+import { WEAPONS } from '../src/content.js'; // the catalogue the missions load
 import { getWeaponPresentationProfileV124 } from '../src/weapon-presentation-profiles-v124.js';
 import { canInitializeDetachableFeedV193,inspectDetachableFeedV193 } from '../src/weapon-feed-admission-v193.js';
 import { createLegacyWeaponFeedV167,isDetachableMagazineFeedV177 } from '../src/weapon-magazine-inventory-v167.js';

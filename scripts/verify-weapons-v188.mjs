@@ -18,15 +18,16 @@ test('same weapons, same order, same identity: only the figures move', () => {
 });
 
 test('the magazine a player loads is the published one, on the base model and its finishes', () => {
-  const expected = { 'weapon-002-m41a2-pulse-rifle': 69, 'weapon-003-m4a3-service-pistol': 12, 'weapon-005-m56-smartgun': 200,
+  const expected = { 'weapon-002-m41a2-pulse-rifle': 69, 'weapon-003-m4a3-service-pistol': 12, 'weapon-004-vp70-combat-pistol': 18, 'weapon-005-m56-smartgun': 200,
     'weapon-008-m39-submachine-gun': 48, 'weapon-009-m42a-scope-rifle': 15,
     'weapon-015-ua-571-c-sentry-gun': 500, 'weapon-017-f44aa-pulse-rifle': 400 };
   for (const [id, magazine] of Object.entries(expected)) {
     const index = CORE.findIndex(weapon => weapon.id === id);
     for (let at = index; at < 146; at += 40) { assert.equal(WEAPONS[at].magazine, magazine, WEAPONS[at].id); assert.equal(getArsenalProfileV188(WEAPONS[at]).feed.runtimeCapacity, magazine, WEAPONS[at].id); }
   }
-  // Earlier owner decisions stand: VP70 at 52, one rocket per tube, six chambers.
-  for (const [id, runtime] of [['weapon-004-vp70-combat-pistol', 52], ['weapon-011-m83-sadar', 1], ['weapon-021-357-magnum-revolver', 6], ['weapon-022-bolt-gun', 61]]) { assert.equal(byId(id).documentedV188, undefined, id); assert.equal(getArsenalProfileV188(byId(id)).feed.runtimeCapacity, runtime, id); }
+  // Owner RN-9 (2026-12-23): VP70 at 18 (above), one bolt at a time on every finish. Earlier decisions stand: one rocket per tube, six chambers.
+  for (let at = 21; at < 146; at += 40) { const profile = getArsenalProfileV188(WEAPONS[at]); assert.match(WEAPONS[at].id, /bolt-gun/); assert.deepEqual([profile.feed.runtimeCapacity, profile.feed.nativeBridge], [1, 'single']); }
+  for (const [id, runtime] of [['weapon-011-m83-sadar', 1], ['weapon-021-357-magnum-revolver', 6]]) { assert.equal(byId(id).documentedV188, undefined, id); assert.equal(getArsenalProfileV188(byId(id)).feed.runtimeCapacity, runtime, id); }
   const tank = byId('weapon-006-m240-incinerator-unit'); assert.ok(Math.abs(tank.magazine / tank.fireRate - 20) < 1, 'about twenty seconds of fire');
 });
 

@@ -138,7 +138,7 @@ export const ARSENAL_FEED_TEMPLATES_V188 = freeze({
 const BRIDGED_BASES = freeze({
   'weapon-005-m56-smartgun': 'belt', 'weapon-006-m240-incinerator-unit': 'tank',
   'weapon-007-m37a2-pump-shotgun': 'tube', 'weapon-010-m6b-rocket-launcher': 'single',
-  'weapon-011-m83-sadar': 'single', 'weapon-012-m5-rpg': 'single', 'weapon-021-357-magnum-revolver': 'cylinder',
+  'weapon-011-m83-sadar': 'single', 'weapon-012-m5-rpg': 'single', 'weapon-022-bolt-gun': 'single', /* owner RN-9 */ 'weapon-021-357-magnum-revolver': 'cylinder',
   'weapon-194-hicks-ithaca-37-shotgun': 'tube', 'weapon-195-sevastopol-pump-shotgun': 'tube',
   'weapon-196-sevastopol-flamethrower': 'tank',
   // Lot B (T104): the CSV-recorded non-box feeds outside Lot A. Capacities stay the catalogue values.
@@ -153,11 +153,10 @@ const BRIDGED_BASES = freeze({
 });
 /** Recorded, deliberately NOT bridged (see ARSENAL_COMPLETION_V188.md): the stun baton spends no charge
  * (V130 contact action), the cutting torch is a V130 tool, arrows and harpoons are V131 recoverable
- * projectiles fed from the reserve, and a one-round bolt gun / sonic harpoon would be a balance change. */
+ * projectiles fed from the reserve, and a one-round sonic harpoon would be a balance change. */
 export const ARSENAL_UNBRIDGED_SPECIAL_FEEDS_V188 = freeze({
   'weapon-033-stun-baton': 'v130-contact-action-spends-no-charge', 'weapon-029-cutting-torch': 'v130-tool-action',
   'weapon-023-compound-bow': 'v131-recoverable-arrows-from-reserve', 'weapon-024-harpoon-gun': 'v131-recoverable-harpoons-from-reserve',
-  'weapon-022-bolt-gun': 'single-capacity-would-change-balance-owner-decision',
   'weapon-034-sonic-harpoon': 'single-capacity-would-change-balance-owner-decision'
 });
 export { ARSENAL_PLACEHOLDER_CATEGORIES_V188 };

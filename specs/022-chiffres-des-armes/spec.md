@@ -30,7 +30,7 @@ Toutes les sources sont **secondaires** (résumés du *Colonial Marines Technica
 
 Inchangées faute d'accord ou de source : M37A2 (4, dans la fourchette 4 à 8), Heavy Pulse Rifle, Type 88, AK-4047, ES-4, armes Yautja, industrielles et créations du projet. Cadences, temps de rechargement et dégâts restent [PROPOSÉ].
 
-Décisions antérieures du propriétaire conservées : VP70 à 52 (B-A5), boulonneuse à 61 (B-A6), une roquette par tube et six chambres (A2 à A4). L'armurerie affiche maintenant la contenance réellement chargée en mission.
+Décision RN-9 du propriétaire (2026-12-23) : VP70 à 18 coups, boulonneuse à un boulon à la fois (elles étaient à 52 et 61). VP70 : 39 dégâts, rechargement 1,5 s [PROPOSÉ], cadence inchangée. Boulonneuse : 150 dégâts, réarmement 1,4 s [PROPOSÉ]. Décisions antérieures conservées : une roquette par tube et six chambres (A2 à A4). L'armurerie affiche maintenant la contenance réellement chargée en mission.
 
 ## Capture d'un organisme vivant
 
