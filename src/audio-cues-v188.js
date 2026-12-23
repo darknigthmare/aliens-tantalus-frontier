@@ -76,7 +76,10 @@ export const AUDIO_CUES_V188 = Object.freeze([
   cue('cry-pathogen', 'cry', 1.1, 18924, { f: 170, hiss: .5, gurgle: 1 }),
   cue('cry-beast', 'cry', .9, 18925, { f: 110, hiss: .35, gurgle: 1 }),
   cue('cry-synthetic', 'cry', .9, 18926, { f: 150, hiss: .08, machine: 1 }),
-  cue('cry-ovomorph', 'cry', 1.2, 18927, { f: 65, hiss: .3, gurgle: 1, opening: 1 })
+  cue('cry-ovomorph', 'cry', 1.2, 18927, { f: 65, hiss: .3, gurgle: 1, opening: 1 }),
+  cue('ambience-wind', 'ambience', 6, 18931, { tone: 'wind' }),
+  cue('ambience-underwater', 'ambience', 6, 18932, { tone: 'deep' }),
+  cue('ambience-hive', 'ambience', 6, 18933, { tone: 'hive' })
 ]);
 
 export const AUDIO_CUE_IDS_V188 = Object.freeze(AUDIO_CUES_V188.map(entry => entry.id));
@@ -91,7 +94,7 @@ export function renderAudioCueV188(id, sampleRate = 22050) {
   const score = AUDIO_CUES_V188.find(entry => entry.id === id);
   if (!score || !Number.isSafeInteger(sampleRate) || sampleRate < 8000 || sampleRate > 96000) throw new Error('Invalid audio cue');
   const frames = Math.round(score.seconds * sampleRate), samples = new Float32Array(frames);
-  let seed = score.seed, low = 0, previous = 0;
+  let seed = score.seed, low = 0, previous = 0, deep = 0;
   const noise = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 2147483648 - 1; };
   const d = score.seconds, f = score.f || 200;
   for (let i = 0; i < frames; i++) {
@@ -146,6 +149,9 @@ export function renderAudioCueV188(id, sampleRate = 22050) {
         if (score.tone === 'rain') v = .45 * high * (.7 + .3 * Math.sin(tau * cycles(.5) * t)) + .1 * low;
         if (score.tone === 'roof') v = .3 * high + (n > .985 ? .8 * n : 0) + .12 * low;
         if (score.tone === 'vent') v = .5 * low + .08 * Math.sin(tau * cycles(60) * t) + .05 * Math.sin(tau * cycles(120) * t);
+        if (score.tone === 'wind') v = low * (.75 + .3 * Math.sin(tau * cycles(.17) * t) + .2 * Math.sin(tau * cycles(.5) * t + 1)) + .035 * high;
+        if (score.tone === 'deep') { deep += (low - deep) * .02; v = 3.2 * deep + .1 * Math.sin(tau * cycles(38) * t) * (.6 + .4 * Math.sin(tau * cycles(.33) * t)); }
+        if (score.tone === 'hive') v = .45 * low * (.45 + .4 * Math.sin(tau * cycles(.33) * t) ** 2) + .16 * Math.sin(tau * cycles(44) * t) * Math.max(0, Math.sin(tau * cycles(.83) * t)) ** 3;
         if (score.tone === 'hum') v = .25 * Math.sin(tau * cycles(50) * t) + .12 * Math.sin(tau * cycles(150) * t)
           + .06 * Math.sin(tau * cycles(1210) * t) * (.5 + .5 * Math.sin(tau * cycles(.75) * t)) + .05 * low;
         break;

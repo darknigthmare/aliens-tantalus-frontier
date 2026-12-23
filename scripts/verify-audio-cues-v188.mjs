@@ -9,16 +9,17 @@ import { AudioDirector } from '../src/audio.js';
 import { encodeWaveV132 } from './generate-audio-v132.mjs';
 import { ENEMIES } from '../src/content.js';
 import { getArsenalProfileV188 } from '../src/weapon-arsenal-v188.js';
+import { ambienceCueV188 } from '../src/ambience-loops-v188.js';
 import { fixture, tick } from './engine-host-v188.mjs';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
 test('the 40 cues follow the bible §56.4 families and extend the V184 slots', () => {
-  assert.equal(AUDIO_CUES_V188.length, 61); assert.equal(new Set(AUDIO_CUE_IDS_V188).size, 61);
+  assert.equal(AUDIO_CUES_V188.length, 64); assert.equal(new Set(AUDIO_CUE_IDS_V188).size, 64);
   assert.equal(AUDIO_CUE_IDS_V188[40], 'container-knock', 'Act III extra cue (bible §5.3)');
   const families = {}; for (const cue of AUDIO_CUES_V188) families[cue.family] = (families[cue.family] || 0) + 1;
-  assert.deepEqual(families, { tracker: 4, step: 5, door: 5, airlock: 2, lift: 2, alarm: 3, ambience: 4, cry: 15, weapon: 21 });
+  assert.deepEqual(families, { tracker: 4, step: 5, door: 5, airlock: 2, lift: 2, alarm: 3, ambience: 7, cry: 15, weapon: 21 });
   assert.deepEqual(AUDIO_SLOTS_V77.sfx.slice(0, 10), ['shot', 'tracker', 'hit', 'ui', 'alarm', 'checkpoint', 'locked', 'kill', 'pickup', 'victory']);
   assert.deepEqual(AUDIO_SLOTS_V77.sfx.slice(10), AUDIO_CUE_IDS_V188);
   assert.deepEqual(AUDIO_SLOTS_V77.music, ['menu', 'hub', 'mission', 'travel', 'briefing', 'archives', 'alert', 'boss', 'ending', 'calm']);
@@ -86,7 +87,7 @@ test('AudioDirector plays a known cue (file or synth) and changes mood without s
   assert.equal(audio.cue('not-a-cue'), false);
   let fallbacks = 0; audio.playEffect = (id, fallback) => { fallbacks += typeof fallback === 'function' ? 1 : 0; return id; };
   for (const id of AUDIO_CUE_IDS_V188) assert.equal(audio.cue(id), id);
-  assert.equal(fallbacks, 61);
+  assert.equal(fallbacks, 64);
   let stoppedEffects = 0; audio.stopEffects = () => { stoppedEffects++; }; audio.stopMusic = () => {}; audio.playScene = async () => true;
   assert.equal(audio.setMusicMoodV188('alert'), true); assert.equal(audio.scene, 'alert');
   assert.equal(audio.setMusicMoodV188('alert'), false); assert.equal(audio.setMusicMoodV188('nope'), false);
@@ -106,6 +107,30 @@ test('production engine: walking emits surface footsteps every stride, teleports
   const before = cues.length; engine.player.x += 1500; tick(engine, 1 / 60);
   assert.equal(cues.length, before, 'a teleport is not a step');
   engine.stop();
+});
+
+test('a mission has a continuous bed: weather outside, ventilation or relay inside, silence in vacuum', async () => {
+  const rain = { rain: 1, weather: 'rain' };
+  assert.equal(ambienceCueV188({ outdoor: true, profile: rain }), 'ambience-rain'); assert.equal(ambienceCueV188({ outdoor: true, profile: { rain: 0, weather: 'dust' } }), 'ambience-wind');
+  assert.equal(ambienceCueV188({ outdoor: true, profile: { airless: true } }), null); assert.equal(ambienceCueV188({ profile: rain, templateId: 'colony-multiroute' }), 'ambience-rain-roof');
+  assert.equal(ambienceCueV188({ templateId: 'ship-interior-vertical', profile: rain }), 'ambience-ventilation'); assert.equal(ambienceCueV188({ hive: true }), 'ambience-hive');
+  const { engine } = await fixture(), beds = [];
+  engine.audio = { cue() {}, shot() {}, tracker() {}, hit() {}, alarm() {}, ambience: id => beds.push(id) };
+  tick(engine, 1 / 60); assert.ok(AUDIO_CUE_IDS_V188.includes(beds[0])); const count = beds.length;
+  tick(engine, 1 / 60); assert.equal(beds.length, count, 'asked twice a second, not every frame');
+  engine.togglePause(); assert.equal(beds.at(-1), null, 'a pause is silent'); engine.togglePause(); tick(engine, 1 / 60); assert.ok(beds.at(-1));
+  engine.stop(); assert.equal(beds.at(-1), null);
+});
+
+test('AudioDirector loops one bed at a time and drops it with the effects', () => {
+  const made = [], param = () => ({ value: 0, setValueAtTime(v) { this.value = v; }, linearRampToValueAtTime(v) { this.value = v; } });
+  const audio = new AudioDirector({ fetchImpl: null, AudioContextCtor: null, AudioCtor: null });
+  audio.context = { state: 'running', currentTime: 0, createGain: () => ({ gain: param(), connect() {}, disconnect() {} }),
+    createBufferSource: () => { const node = { connect() {}, disconnect() {}, start() { node.started = true; }, stop() { node.stopped = true; } }; made.push(node); return node; } };
+  audio.master = {}; for (const id of ['ambience-rain', 'ambience-wind']) audio.effectBuffers.set(id, { length: 1, numberOfChannels: 1 });
+  assert.equal(audio.ambience('ambience-rain'), true); audio.ambience('ambience-rain'); assert.equal(made.length, 1); assert.equal(made[0].loop, true);
+  audio.ambience('ambience-wind'); assert.equal(made.length, 2); assert.equal(made[0].stopped, true);
+  audio.stopEffects(); assert.equal(made[1].stopped, true); assert.equal(audio.bedV188, null);
 });
 
 test('app routes cues and music moods from game events', () => {

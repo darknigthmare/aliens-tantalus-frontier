@@ -136,7 +136,26 @@ export class AudioDirector {
     this.effectVoices.add(source);
     source.onended = () => { source.disconnect(); this.effectVoices.delete(source); };
   }
+  /** V188: one looping bed under the live scene. Asked again every half second, so it recovers from a mute or a late file. */
+  ambience(id) {
+    const next = id && AUDIO_SLOTS_V77.sfx.includes(id) ? id : null, now = this.context?.currentTime || 0;
+    if (this.bedV188 && this.bedV188.id !== next) {
+      const { source, gain } = this.bedV188; this.bedV188 = null;
+      try { gain.gain.setValueAtTime(gain.gain.value, now); gain.gain.linearRampToValueAtTime(0, now + .8); source.stop(now + .85); } catch {}
+    }
+    if (!next || this.bedV188 || !this._enabled || this.disposed || this.context?.state !== 'running') return Boolean(this.bedV188);
+    const buffer = this.effectBuffers.get(next);
+    if (!buffer) { void this.prepare().then(() => this.warmEffect(next)); return false; }
+    try {
+      const source = this.context.createBufferSource(), gain = this.context.createGain();
+      source.buffer = buffer; source.loop = true; source.connect(gain); gain.connect(this.master);
+      gain.gain.setValueAtTime(0, now); gain.gain.linearRampToValueAtTime(.32, now + 1.2);
+      source.onended = () => { source.disconnect(); gain.disconnect(); };
+      source.start(); this.bedV188 = { id: next, source, gain }; return true;
+    } catch { return false; }
+  }
   stopEffects() {
+    this.ambience(null);
     for (const voice of this.effectVoices) { try { voice.stop(); voice.disconnect(); } catch {} }
     this.effectVoices.clear(); for (const timer of this.timers) clearTimeout(timer); this.timers.clear();
   }
