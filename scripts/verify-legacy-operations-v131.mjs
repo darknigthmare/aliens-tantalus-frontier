@@ -812,7 +812,7 @@ test('BROODSTORM station guidance leaves the Cheyenne visible and flight HUD occ
     if (kind === 'broodstorm') assert.ok(subject.drawings.some(d => /cheyenne|ud-4l/i.test(d.path)), 'The existing Cheyenne raster still renders.');
     subject.paints.length = 0;
     e.drawHud(subject.ctx);
-    const panelIndex = subject.paints.findIndex(p => p.kind === 'rect' && p.x === 18 && p.w === 1220);
+    const panelIndex = subject.paints.findIndex(p => p.kind === 'rect' && p.x === 18 && p.w === (kind === 'abyss' ? 640 : 1220));
     assert.ok(panelIndex >= 0);
     const panel = subject.paints[panelIndex];
     if (kind === 'broodstorm') {
@@ -823,9 +823,12 @@ test('BROODSTORM station guidance leaves the Cheyenne visible and flight HUD occ
       assert.ok(panel.y > 99, 'Native health/resource/track lines remain above the flight panel.');
       assert.ok(subject.paints.some(p => p.kind === 'text' && p.text === 'CHARGES LIMITÉES · Viser avant le largage et protéger l’escorte.'));
       assert.equal(e.getLegacyMissionDossierV131().limitations, limitations, 'Technical/art limitations remain in the dossier API.');
+    } else if (kind === 'abyss') {
+      assert.ok(panel.y > 134 + 92, 'The diver starts at the top of the water: the band leaves that place clear.'); assert.ok(panel.y + panel.h < 720);
     } else assert.deepEqual({ style: panel.style, y: panel.y, h: panel.h }, { style: '#071c24ed', y: 113, h: 89 });
     assert.ok(!subject.paints.some(p => p.kind === 'text' && (p.text.includes('CHAPITRE PARTIEL') || p.text.includes(limitations))), 'No production note on the player screen.');
-    assert.ok(subject.paints.slice(panelIndex + 1).some(p => p.kind === 'text' && p.text === prompt));
+    // In the abyss the native prompt at the foot of the screen already says it, once.
+    assert.ok(subject.paints.slice(kind === 'abyss' ? 0 : panelIndex + 1).some(p => p.kind === 'text' && p.text === prompt));
     assert.deepEqual(e.captureResumeState(), before, 'Rendering cannot alter mission state, hitboxes, counters or checkpoint.');
     keyboardHold(subject, .2);
     assert.ok(e.legacyMissionV131.hold > 0 && e.legacyMissionV131.hold < station.seconds, 'The same native E action still advances its finite hold.');

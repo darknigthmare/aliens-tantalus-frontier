@@ -264,7 +264,7 @@ export function withZeroGravityV188(Base) {
     }
     /** Costumes drawn from one complete image have no joints: the image leans as a whole. */
     drawActor(ctx, actor) {
-      const pose = actor?.bodyPoseV188; if (pose?.kind !== 'float' || !(getPlayerCostumeSkinV119(actor.costumeId) || actor.userEquipmentV95?.armorId)) return super.drawActor(ctx, actor);
+      const pose = actor?.bodyPoseV188; if (pose?.kind !== 'float' || pose.swim || !(getPlayerCostumeSkinV119(actor.costumeId) || actor.userEquipmentV95?.armorId)) return super.drawActor(ctx, actor);
       const x = centre(actor), y = actor.y + actor.h * .5;
       ctx.save(); try { ctx.translate(x, y); ctx.rotate((actor.facing < 0 ? -1 : 1) * pose.tilt); ctx.translate(-x, -y); return super.drawActor(ctx, actor); } finally { ctx.restore(); }
     }

@@ -315,6 +315,12 @@ export function solvePlayerArmIKV125(shoulder, target, lengths, bend = 1, jointL
 }
 
 function handTarget(bodyRig, pose, side) {
+  // V188: the free arm of a swimming diver lies along the body and sculls, instead of hanging to the sea bed.
+  const swim = bodyRig.diverSwimV188;
+  if (swim && side === 'far' && !validPoint(pose.support) && !validPoint(pose.serviceHand)) {
+    const angle = bodyRig.facing * swim.trunk, reach = 47 * bodyRig.scale, out = (6 + swim.scull * 5) * bodyRig.scale * bodyRig.facing;
+    return point(bodyRig.shoulders.far.x - Math.sin(angle) * reach + Math.cos(angle) * out, bodyRig.shoulders.far.y + Math.cos(angle) * reach + Math.sin(angle) * out);
+  }
   if (side === 'near') return pose.grip;
   if (validPoint(pose.support)) return pose.support;
   const shoulder = bodyRig.shoulders.far;

@@ -974,7 +974,7 @@ const FORGE_TOOLING_V140 = new Set([
   'scripts/verify-place-vfx-v188.mjs',
   'scripts/verify-pathogen-v188.mjs',
   'scripts/verify-decipher-v188.mjs',
-  'scripts/verify-zero-gravity-v188.mjs', 'scripts/verify-body-posture-v188.mjs', 'scripts/verify-work-outfits-v188.mjs', 'scripts/verify-mission-people-v188.mjs',
+  'scripts/verify-zero-gravity-v188.mjs', 'scripts/verify-body-posture-v188.mjs', 'scripts/verify-work-outfits-v188.mjs', 'scripts/verify-mission-people-v188.mjs', 'scripts/verify-diver-swim-v188.mjs',
   'scripts/verify-body-effort-v188.mjs',
   'scripts/verify-port-plan-v188.mjs',
   'scripts/verify-sheet-repair-v188.mjs',

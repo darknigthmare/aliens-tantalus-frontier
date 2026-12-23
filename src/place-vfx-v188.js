@@ -59,7 +59,8 @@ function drawWater(ctx, camera, player, time, reduced) {
   const bubble = (x, y, r, alpha) => { ctx.strokeStyle = `rgba(206,244,240,${alpha})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.stroke(); ctx.fillStyle = `rgba(240,255,252,${alpha * .8})`; ctx.fillRect(x - r * .45, y - r * .5, Math.max(1, r * .35), Math.max(1, r * .35)); };
   if (!reduced) for (let column = Math.floor(camera.x / 460); column <= Math.floor((camera.x + W) / 460); column++) for (let i = 0; i < 7; i++) { const k = (time * .16 + hash(column * 13 + i)) % 1; bubble(column * 460 + hash(column) * 300 + Math.sin(k * 20 + i) * 9 - camera.x, H + 20 - k * (H + 60), 1.5 + k * 3.4, .34 * (1 - k * .5)); }
   if (player?.alive) {
-    const fx = player.facing < 0 ? -1 : 1, x = player.x + player.w / 2 - camera.x, y = player.y + Math.min(26, player.h * .3) - camera.y;
+    const fx = player.facing < 0 ? -1 : 1, head = player.bodyPoseV188?.swim && player.playerAppearanceVisualV126?.hadal?.breathingPoint; // a swimming diver's visor leads the body
+    const x = (head ? head.x - fx * 6 : player.x + player.w / 2) - camera.x, y = (head ? head.y : player.y + Math.min(26, player.h * .3)) - camera.y;
     const breath = (time % 3.4) / 3.4; if (breath < .55) for (let i = 0; i < (reduced ? 2 : 6); i++) { const k = clamp(breath / .55 - i * .07); if (k > 0) bubble(x + fx * 8 + Math.sin(k * 14 + i * 2) * 7, y - k * 130, 1.6 + i * .5 + k * 2, .6 * (1 - k)); }
     // The helmet lamp: water scatters it, so the cone itself is visible.
     const beam = ctx.createLinearGradient(x, y, x + fx * 430, y); if (beam?.addColorStop) { ctx.globalCompositeOperation = 'lighter'; beam.addColorStop(0, 'rgba(180,236,226,.26)'); beam.addColorStop(1, 'rgba(120,200,200,0)'); ctx.fillStyle = beam; ctx.beginPath(); ctx.moveTo(x + fx * 6, y - 4); ctx.lineTo(x + fx * 430, y - 112); ctx.lineTo(x + fx * 430, y + 150); ctx.lineTo(x + fx * 6, y + 4); ctx.closePath(); ctx.fill(); }

@@ -215,16 +215,33 @@ export function adaptHadalPlayerBodyV188(bodyRig, { context, preserveContacts = 
     sprite:preserveContacts?bodyRig.sprite:bounds(matrix,bodyRig.source),hadalPresentationV188:marker};
 }
 
+/** A swimming diver lies forward: chest, neck seal and pelvis turn about the belt with the body; the helmet gives most
+ * of the angle back, so that the visor stays on the way ahead. Presentation only: the oxygen probe is not moved. */
+export function tiltHadalPresentationV188(marker, pivot, angle, look = .72) {
+  if (!marker || marker.preserveContacts || !(Math.abs(angle) > 1e-6)) return marker;
+  const turn = p => { const c = Math.cos(angle), s = Math.sin(angle), x = p.x - pivot.x, y = p.y - pivot.y; return point(pivot.x + c * x - s * y, pivot.y + s * x + c * y); };
+  const neckSeal = turn(marker.neckSeal), helmetMatrix = rotatedAt(rotatedAt(marker.helmetMatrix, angle, pivot), -angle * look, neckSeal);
+  return {...marker,torsoMatrix:rotatedAt(marker.torsoMatrix,angle,pivot),helmetMatrix,neckSeal,waist:turn(marker.waist),
+    pelvis:marker.pelvis && turn(marker.pelvis),
+    breathingPoint:transform(helmetMatrix,HADAL_PLAYER_PARTS_V188.helmet.respiratoryReference),
+    breathingBounds:bounds(helmetMatrix,HADAL_PLAYER_PARTS_V188.helmet.respiratoryRect),
+    helmetBounds:bounds(helmetMatrix,{x:261,y:146,width:731,height:915})};
+}
+
 /** V129 may carry the whole upper skeleton by a small supported weight shift.
  * Its pixels and the measured visor must follow that same final transform. */
 export function finalizeHadalPlayerBodyV188(bodyRig) {
   const marker=bodyRig?.hadalPresentationV188,shift=bodyRig?.weightTransferV160;
   if (!marker || !shift || marker.preserveContacts || marker.finalized) return bodyRig;
-  const dx=finite(shift.x),dy=finite(shift.y),move=p=>point(p.x+dx,p.y+dy),box=r=>({...r,x:r.x+dx,y:r.y+dy});
-  return {...bodyRig,hadalPresentationV188:{...marker,finalized:true,
+  return {...bodyRig,hadalPresentationV188:{...shiftHadalPresentationV188(marker,finite(shift.x),finite(shift.y)),finalized:true}};
+}
+/** The whole suit, moved without turning. */
+export function shiftHadalPresentationV188(marker,dx,dy) {
+  const move=p=>point(p.x+dx,p.y+dy),box=r=>({...r,x:r.x+dx,y:r.y+dy});
+  return {...marker,
     torsoMatrix:translated(marker.torsoMatrix,dx,dy),helmetMatrix:translated(marker.helmetMatrix,dx,dy),
     breathingPoint:move(marker.breathingPoint),breathingBounds:box(marker.breathingBounds),
-    helmetBounds:box(marker.helmetBounds),neckSeal:move(marker.neckSeal),waist:move(marker.waist)}};
+    helmetBounds:box(marker.helmetBounds),neckSeal:move(marker.neckSeal),waist:move(marker.waist)};
 }
 
 export function hadalPlayerKitStatusV188(bodyRig, images) {

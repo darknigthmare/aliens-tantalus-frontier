@@ -6,7 +6,7 @@ import { buildPlayerArticulatedLowerLayersV128 } from './player-transit-rig-v128
 import { HUMAN_LEG_DIMENSIONS_V136, HUMAN_PELVIS_HEIGHT_V136, humanFootSwingV136, humanFootTravelV136, humanMotionEnvelopeV136,
   smoothHumanStepV136 } from './human-motion-v136.js';
 import { PLAYER_HUMAN_PROPORTIONS_V160, getPlayerTorsoAxisV160 } from './player-human-proportions-v160.js';
-import { finalizeHadalPlayerBodyV188 } from './hadal-player-art-v188.js';
+import { finalizeHadalPlayerBodyV188, tiltHadalPresentationV188, shiftHadalPresentationV188 } from './hadal-player-art-v188.js';
 import { PLAYER_MOTION_V188, playerAirborneFeetV188, rollPlayerFootV188, samplePlayerMotionV188 } from './player-motion-v188.js';
 import { samplePlayerPostureOffsetV188, samplePlayerPostureFeetV188 } from './player-posture-v188.js';
 
@@ -338,11 +338,15 @@ function stepContact(actor, state, side, scale, facing, crouching, staticAction)
 function tiltPlayerBodyV188(bodyRig, anatomical, tilt, facing) {
   if (!(Math.abs(tilt) > 1e-6)) return bodyRig;
   const m = bodyRig.matrix, B = transform(m, anatomical.waist), angle = facing * tilt, cos = Math.cos(angle), sin = Math.sin(angle);
-  const turn = p => point(B.x + cos * (p.x - B.x) - sin * (p.y - B.y), B.y + sin * (p.x - B.x) + cos * (p.y - B.y));
+  // A diver turns about the visor, which stays on the oxygen probe: the body trails behind and never enters the wall ahead.
+  const hadal = tiltHadalPresentationV188(bodyRig.hadalPresentationV188, B, angle), breath = bodyRig.hadalPresentationV188?.breathingPoint;
+  const ox = hadal ? breath.x - hadal.breathingPoint.x : 0, oy = hadal ? breath.y - hadal.breathingPoint.y : 0;
+  const turn = p => point(ox + B.x + cos * (p.x - B.x) - sin * (p.y - B.y), oy + B.y + sin * (p.x - B.x) + cos * (p.y - B.y));
   const origin = turn(point(m.e, m.f)), matrix = { a: cos * m.a - sin * m.b, b: sin * m.a + cos * m.b,
     c: cos * m.c - sin * m.d, d: sin * m.c + cos * m.d, e: origin.x, f: origin.y };
   const shoulders = { near: turn(bodyRig.shoulders.near), far: turn(bodyRig.shoulders.far) };
   return { ...bodyRig, matrix, shoulders,
+    ...(bodyRig.hadalPresentationV188 ? { hadalPresentationV188: { ...shiftHadalPresentationV188(hadal, ox, oy), pelvis: hadal.pelvis && point(hadal.pelvis.x + ox, hadal.pelvis.y + oy) } } : {}),
     torsoAxisV160: getPlayerTorsoAxisV160(matrix, anatomical, facing) || bodyRig.torsoAxisV160,
     neutralGrip: validPoint(bodyRig.neutralGrip) ? turn(bodyRig.neutralGrip) : bodyRig.neutralGrip,
     // The eyes stay on the way ahead: the neck gives most of the angle back.
@@ -384,7 +388,7 @@ export function resolvePlayerLocomotionRigV129({ actor, bodyRig, appearance = ac
   const hadalPelvis = bodyRig.hadalPresentationV188?.preserveContacts === false
     && validPoint(bodyRig.hadalPresentationV188.pelvis) ? bodyRig.hadalPresentationV188.pelvis : null;
   const grounded = actor.grounded === true, nativeRig = bodyRig;
-  const pose = bodyPose?.schema === 188 && !bodyRig.hadalPresentationV188 && (bodyPose.kind === 'float') !== grounded ? bodyPose : null;
+  const pose = bodyPose?.schema === 188 && (!bodyRig.hadalPresentationV188 || bodyPose.swim === true && !bodyRig.hadalPresentationV188.preserveContacts) && (bodyPose.kind === 'float') !== grounded ? bodyPose : null;
   if (pose) bodyRig = tiltPlayerBodyV188(bodyRig, anatomical, finite(pose.tilt), f);
   const waist = transform(bodyRig.matrix, anatomical.waist);
   const crouching = Boolean(bodyRig.crouching || bodyRig.stance === 'working-kneel');
@@ -616,7 +620,7 @@ export function resolvePlayerLocomotionRigV129({ actor, bodyRig, appearance = ac
     stopRecoveryV165: state.stopRecoveryV165 ? { ...state.stopRecoveryV165,
       duration: C.stopRecoveryDurationV165, progress: clamp((state.time - state.stopRecoveryV165.startedAt) / C.stopRecoveryDurationV165),
       owner: 'single-observed-simulation-stop', collisionMoved: false } : null, legs, contacts };
-  const decorated = finalizeHadalPlayerBodyV188({ ...bodyRig, baseBodyRigV160: nativeRig, ...(pose ? { bodyPoseV188: pose.kind } : {}), matrix: bodyMatrix,
+  const decorated = finalizeHadalPlayerBodyV188({ ...bodyRig, baseBodyRigV160: nativeRig, ...(pose ? { bodyPoseV188: pose.kind } : {}), ...(pose?.swim ? { diverSwimV188: { trunk: finite(pose.tilt), scull: Math.sin(finite(pose.clock) * .5) } } : {}), matrix: bodyMatrix,
     torsoAxisV160: bodyRig.torsoAxisV160 || getPlayerTorsoAxisV160(bodyMatrix, anatomical, f),
     shoulders: bodyShoulders, neutralGrip: transfersWeight ? translated(bodyRig.neutralGrip) : bodyRig.neutralGrip,
     pouch: servicePouch,

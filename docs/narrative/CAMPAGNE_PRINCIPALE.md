@@ -3684,27 +3684,24 @@ Niveaux de la colonie, de la station et des Reines (2026-12-23) : résine, cocon
 
 ### 38.9 Décors — manques
 
-| Lieu | Zones (3 couches chacune) | Statut |
-| --- | --- | --- |
-| Cocyte : quais sous la pluie, relais QZ-18 extérieur, route et pont, sortie du complexe | 4 | [À CRÉER] |
-| Port-Méridien : quais, salle commune, infirmerie, processeur, mur nord, entrepôt, habitat | 7 (+ vue plan au sol, §43) | [À CRÉER] |
-| Asphodèle : anneau, pont de contrôle, laboratoire, ponts inférieurs, serre, relais, mémorial, quartiers | 8 (+ §42) | [À CRÉER] |
-| Campagne 1 : Sous-Récif, épave immergée, fossé, canyons, ville troglodyte, aiguille, TR-0, Base Ombelle | 8 | [À CRÉER] / TR-0 [DETTE] |
-| Campagne 2 : désert, Sel-Blanc, Kéos (accueil, halls, cuves, serveurs), Murmure | 7 | [À CRÉER] |
-| Campagne 3 : camp sur astéroïde, épave en croissant (3 zones), Pangaea (4 biomes), Hiéron (dôme, fresques, chambre) | 11 | [À CRÉER] / Pangaea [DETTE] |
-| Campagne 4 : fracture, réservoirs, cavité, *Clémence* (3 zones), Orphée (2 zones) | 8 | [À CRÉER] |
-| Campagne 5 : MIRE-9 (rues, observation), *Bonne-Espérance* (baies, passerelle), Khepri (fonderies, centre ATARAX, hangar) | 7 | [À CRÉER] |
-| Archives MIRE : 6 lieux × 2 à 4 zones | 18 | [À CRÉER] |
-| Missions par planète | ≈ 30 zones, dont une partie réutilise les fonds présents | ≈ 30 | [À CRÉER] |
+**État au 2026-12-23.** L'inventaire d'origine comptait environ 108 zones à créer ; tous ces lieux sont jouables depuis V188. Les fonds et les murs viennent d'images du jeu, sans génération nouvelle ; un lieu propre au projet emprunte celle d'un lieu de même constructeur ou de même usage.
 
-**Total : environ 108 zones de décor à créer, soit environ 324 couches** (hors vues en plan au sol des §41 à §43).
+| Lieu | Ce que le joueur voit | Statut |
+| --- | --- | --- |
+| Cocyte : quais, relais QZ-18, route et pont, sortie | Extérieurs peints et météo ; pont et barrages dessinés | [PARTIEL] |
+| Port-Méridien | Façades et intérieurs peints, plan au sol (§43) ; pupitres, volets et conteneur dessinés | [PARTIEL] |
+| Asphodèle | Neuf pièces, fonds peints ; commandes dessinées | [PARTIEL] |
+| Campagne 1 (Reines) | Cavernes et surfaces peintes, résine, nids et camion en images ; antenne, dalles et membrane dessinées | [PARTIEL] |
+| Campagnes 2 à 5, archives MIRE, missions par planète | Mur peint propre à chaque lieu (`src/place-walls-v188.js`), pièces posées en images ou habillées de matière (`src/annex-art-v188.js`) | [EXISTANT], emprunts entre lieux |
+
+**Reste à créer :** une image propre à chaque lieu inventé par le projet (Kéos, Hiéron, *Clémence*, Orphée, Khepri, Palimpste…), aujourd'hui empruntée ; les commandes et volets encore dessinés.
 
 ### 38.10 Animations du joueur et des PNJ — manques
 
 | Animation | Utilisée dans | Statut |
 | --- | --- | --- |
 | Gravité faible / apesanteur | Tyndare, Renaissance, Asphodèle | [EXISTANT] V188 : saut flottant ; apesanteur totale dans `mire-renaissance-2`, `mire-fidele-renaissance-4` et `story-moyeu` (`zero-gravity-v188.js`). Jets seulement avec une combinaison pressurisée (Kane/pluie, compression *Nostromo*, expédition *Prometheus*) ; sans elle, on se pousse aux parois et on dérive lentement au large. Créatures agrippées par les griffes, escouade par les semelles ; les corps lâchent prise et montent. Valeurs [PROPOSÉ] |
-| Nage en scaphandre | Nacre-7 | [DETTE] ; nage simple [CODE] |
+| Nage en scaphandre | Nacre-7 | [EXISTANT] V188 : corps allongé, battements de jambes, bras libre le long du corps, redressement à l'arrêt et en visée ; lampe et bulles suivent le casque (`src/diver-swim-v188.js`). Angles et cadence [PROPOSÉ] |
 | Brancardage à deux | Colonie, *Clémence* | [EXISTANT] V188 : civière entre le joueur et un équipier (ordre « porter à deux »), et entre civils dans `fever-a-szabo` et `orig-clemence-1` ; caisse à deux dans `world-legacy`. Les patients de *Clémence 1* marchent (`carried-things-v188.js`, `escort-behaviour-v188.js`). Formes et distances [PROPOSÉ] |
 | Portage d'un blessé, d'une tête synthétique | Plusieurs | [EXISTANT] V188 : blessé seul en travers des épaules ; tête à la ceinture dans un filet (`synth-1-3-tete`) ou un sac fermé (mission fidèle *Prometheus*), arme utilisable (`carried-things-v188.js`). Filet, sac et balancement [PROPOSÉ] |
 | Utilisation de la perche de capture | Interlude, campagnes 1 et 3 | [EXISTANT] V188 : pose dédiée à deux mains avec la planche d'outil, pour la capture d'une créature affaiblie et l'outil de terrain (`player-action-rig-v127.js`) ; posture [PROPOSÉ] |

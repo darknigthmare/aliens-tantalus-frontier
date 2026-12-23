@@ -7,12 +7,15 @@ import { resolveVehicleAnimation, resolveEnemyAnimation } from './sprite-animati
 import { getAnimationEntityKeyV57 } from './game-v52-runtime.js';
 import { loadPlayerCostumeAssetsV119 } from './player-costume-skins-v119.js';
 import { preloadMantaArtV188, drawMantaArtV188 } from './manta-art-v188.js';
+import { currentLanguageV185 } from './i18n-v185.js';
+import { advanceDiverSwimV188 } from './diver-swim-v188.js';
 import { hadalPlayerArtReadyV188 } from './hadal-player-art-v188.js';
 import { preloadBroodstormQueenArtV188, broodstormQueenArtReadyV188, isBroodstormQueenArtOwnerV188,
   broodstormQueenVisualBoundsV188, drawBroodstormQueenArtV188 } from './broodstorm-queen-art-v188.js';
 import { LEGACY_CAMPAIGNS_V131, LEGACY_STATIONS_V131, LEGACY_BOUNDS_V131,
   createLegacyOperationStateV131, validateLegacyOperationStateV131, legacyOperationDossierV131 } from './legacy-operation-state-v131.js';
 export { LEGACY_CAMPAIGNS_V131 } from './legacy-operation-state-v131.js';
+const HADAL_MODE_LABELS_V188 = Object.freeze({ neutral: 'neutre', weighted: 'lesté', magnetic: 'magnétique' });
 const clone = value => structuredClone(value);
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const center = actor => ({ x: actor.x + actor.w / 2, y: actor.y + actor.h / 2 });
@@ -302,6 +305,8 @@ export function withLegacyMissionsV131(BaseEngine) {
       if (body.vx) body.facing = Math.sign(body.vx);
       this.moveLegacyBodyV131(body, body.vx * delta, body.vy * delta);
       actor.grounded = !state.aboard && this.platforms.some(platform => Math.abs(actor.y + actor.h - platform.y) < 1);
+      if (state.kind === 'abyss') actor.bodyPoseV188 = state.aboard || actor.grounded ? null : advanceDiverSwimV188(actor.bodyPoseV188, { vx: actor.vx, vy: actor.vy, facing: actor.facing < 0 ? -1 : 1,
+        aiming: Boolean(actor.aimingV124 || actor.fireClock > 0 || actor.reloading || actor.tacticalReload), heavy: state.hadalMode !== 'neutral', reduced: Boolean(this.accessibilityRuntime?.reducedMotion), seconds: delta });
       actor.climbing = false; if (state.aboard) this.pinLegacyDriverV131();
       if (this.keys.has('KeyF') || this.keys.has('TouchFire')) this.fire(actor);
       this.advanceFieldActionV124?.(actor, delta);
@@ -655,16 +660,24 @@ export function withLegacyMissionsV131(BaseEngine) {
         if (state.kind !== 'broodstorm' && canPaintV188(ctx)) {
           const decks = (this.platforms || []).filter(p => p.x <= station.x && p.x + p.w >= station.x && p.y >= station.y - 4 && p.y < station.y + (state.kind === 'abyss' ? 2000 : 110)), inBell = state.kind === 'abyss' && bells.some(bell => station.x >= bell.x && station.x <= bell.x + bell.w && station.y >= bell.y && station.y <= bell.y + bell.h); drawConsoleV188(ctx, station.x - 18, station.y - 24, 36, 48, { floor: decks.length && !inBell ? Math.min(...decks.map(p => p.y)) : null, light: '#a2dfcc', time: (Number(this.animationTime) || 0) });
         }
-        ctx.fillStyle = '#a2dfcc'; ctx.fillText(station.label, station.x - 70, station.y - 36, 220);
+        // Two stops can share one console (the first bell): only the one of the current step is named.
+        const stops = LEGACY_STATIONS_V131[state.kind], shared = stops.some((other, index) => other !== station && other.x === station.x && other.y === station.y && Math.abs(index - state.stage) < Math.abs(stops.indexOf(station) - state.stage));
+        if (!shared) { ctx.fillStyle = '#a2dfcc'; ctx.fillText(station.label, station.x - 70, station.y - 36, 220); }
       }
       ctx.restore();
+      // The glass and the console of a bell are painted over the scene: the diver standing inside stays in front of them.
+      const diver = this.player; if (state.kind === 'abyss' && diver?.alive && !state.aboard && canPaintV188(ctx) && bells.some(bell => inside(diver, bell))) this.drawActor(ctx, diver);
     }
     drawHud(ctx) {
       super.drawHud(ctx); if (!this.isLegacyMissionV131()) return;
       const state = this.legacyMissionV131, dossier = this.getLegacyMissionDossierV131();
       const resources = state.kind === 'nostromo' ? `SYNCHRO ${Math.round(state.synchronization)}% · AUTO ${Math.ceil(state.countdown)} s`
-        : state.kind === 'abyss' ? `O₂ ${Math.ceil(state.oxygen)} · PRESSION ${Math.ceil(state.pressure)} · HADAL ${state.hadalMode} · MANTA ${Math.ceil(state.battery)}%`
+        : state.kind === 'abyss' ? `O₂ ${Math.ceil(state.oxygen)} · PRESSION ${Math.ceil(state.pressure)} · HADAL ${currentLanguageV185() === 'en' ? state.hadalMode : HADAL_MODE_LABELS_V188[state.hadalMode] || state.hadalMode} · MANTA ${Math.ceil(state.battery)}%`
           : `COQUE ${Math.ceil(state.hull)} · ESCORTE ${Math.ceil(state.escort.hull)} · CARB ${Math.ceil(state.fuel)} · BOMBES ${state.bombs} · AILE ${state.wingMode}`;
+      if (state.kind === 'abyss') { // the dive starts high in the water: a band across the top hid the diver; E is already prompted below
+        ctx.save(); ctx.fillStyle = '#071c24d9'; ctx.fillRect(18, 594, 640, 46); ctx.fillStyle = '#bce3dc'; ctx.font = 'bold 13px monospace'; ctx.fillText(resources, 30, 612, 616);
+        ctx.font = '11px monospace'; ctx.fillText(dossier.instruction, 30, 630, 616); ctx.restore(); return;
+      }
       // The inherited objective text occupies y103..135. A translucent
       // chapter band lets that text ghost through its own flight instructions.
       const flightHud = state.kind === 'broodstorm';
