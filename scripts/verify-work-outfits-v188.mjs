@@ -5,6 +5,8 @@ import { readFileSync } from 'node:fs';
 import { WORK_OUTFIT_ITEMS_V188, WORK_OUTFIT_PRESETS_V188, WORK_OUTFIT_VARIANTS_V188, WORK_OUTFIT_PAIRS_V188, playerRigSlotsV188, workOutfitV188 } from '../src/player-work-outfits-v188.js';
 import { workOutfitDyeV188, dyePixelsV188 } from '../src/player-outfit-dyes-v188.js';
 import { PLAYER_APPEARANCE_ITEMS_V126, equipPlayerAppearancePresetV129, getPlayerAppearanceItemV126, getPlayerAppearanceSelectedPresetV129, normalizePlayerAppearanceV126 } from '../src/player-appearance-v126.js';
+import { PORT_RESIDENT_LOOKS_V188, dressResidentV188 } from '../src/port-resident-looks-v188.js';
+import { PORT_RESIDENTS_V188 } from '../src/port-life-v188.js';
 import { ARCHIVE_PERSONAS_V188 } from '../src/archive-persona-looks-v188.js';
 
 test('every working outfit is complete, wearable, and survives a save', () => {
@@ -45,4 +47,14 @@ test('a character of an archive has their own hands: the skin of the face, on ev
       assert.ok(made.at(-1)[0] < 90 && made.at(-1)[0] > made.at(-1)[2], `${itemId}: ${made.at(-1)}`);
     }
   } finally { delete globalThis.document; }
+});
+test('no two named residents of the port look the same, and passers-by are none of them', () => {
+  const seen = PORT_RESIDENTS_V188.map(entry => `${entry.art}|${JSON.stringify(PORT_RESIDENT_LOOKS_V188[entry.id] || null)}`);
+  assert.equal(new Set(seen).size, seen.length);
+  for (const art of new Set(PORT_RESIDENTS_V188.map(entry => entry.art).filter(id => id.startsWith('asph-npc-')))) assert.ok(PORT_RESIDENT_LOOKS_V188[art], art);
+  for (const id of Object.keys(PORT_RESIDENT_LOOKS_V188)) assert.ok(id.startsWith('asph-npc-') || PORT_RESIDENTS_V188.some(entry => entry.id === id), id);
+  // One column of ten pixels, head to boots: the boots (last) stay as painted, transparent stays transparent.
+  const data = new Uint8ClampedArray(48); for (let i = 0; i < 44; i += 4) data.set([90, 88, 80, 255], i);
+  dressResidentV188(data, 1, 12, PORT_RESIDENT_LOOKS_V188['samuel-crane']);
+  assert.deepEqual([...data.slice(-4)], [0, 0, 0, 0]); assert.notDeepEqual([...data.slice(16, 19)], [90, 88, 80]); assert.deepEqual([...dressResidentV188(new Uint8ClampedArray([90, 88, 80, 255, 90, 88, 80, 255, 90, 88, 80, 255, 90, 88, 80, 255, 90, 88, 80, 255, 90, 88, 80, 255, 90, 88, 80, 255, 90, 88, 80, 255, 90, 88, 80, 255, 90, 88, 80, 255, 90, 88, 80, 255, 90, 88, 80, 255]), 1, 12, PORT_RESIDENT_LOOKS_V188['samuel-crane']).slice(-4)], [90, 88, 80, 255]);
 });

@@ -3648,7 +3648,7 @@ Pour chaque élément à créer, un **lot de génération** type est indiqué :
 
 | Costume | Pour | Statut |
 | --- | --- | --- |
-| Tenue de colon de Port-Méridien (pluie) | Génériques, Adèle, Tomas | **[PARTIEL]** V188 (2026-12-23) : « Ciré de Port-Méridien », portable à l'Armurerie ; les habitants du port gardent leurs planches |
+| Tenue de colon de Port-Méridien (pluie) | Génériques, Adèle, Tomas | **[PARTIEL]** V188 (2026-12-23) : « Ciré de Port-Méridien », portable à l'Armurerie ; les habitants du port ont chacun cheveux, peau et vêtements à eux (`src/port-resident-looks-v188.js`), sans porter le ciré |
 | Tenue de technicien de station (Asphodèle, Kéos) | Génériques, Oyelaran | **[PARTIEL]** V188 : « Technique d'Asphodèle », portable à l'Armurerie |
 | Blouse et tenue d'isolement médical | Ferro, Szabo, patients | **[PARTIEL]** V188 : « Isolement médical », portable ; blouse [À CRÉER] |
 | Tenue de détenu (archive 005) | Brennan, détenus | **[PRÉSENT]** V188 : tenue Fury 161 de la garde-robe (`archive-persona-looks-v188.js`) |

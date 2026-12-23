@@ -1,6 +1,7 @@
 // V188 spec 020 — the visit to Port-Méridien (bible §43.3). Outermost hub layer: it replays the finished quay
 // of `hub-port-meridien-v90.js` (same floor, props, colliders, shop) with the hour of the ship's clock and the
 // inhabitants of `port-life-v188.js`. The quay's own mission state is neither read nor written, nothing is saved.
+import { residentFrameV188 } from './port-resident-looks-v188.js';
 import { HubGame as PlayerRenderer } from './hub-game.js';
 import { HubGame as PhysicalHub } from './hub-v71-runtime.js';
 import { createPortMeridienV90, PORT_RECEIPT_V90, PORT_CIVILIANS_SAFE_V188 } from './port-meridien-v90.js';
@@ -214,7 +215,7 @@ export function withPortVisitV188(Base) {
     drawPortResidentV188(ctx, actor) { this.drawPortFigureV188(ctx, actor, actor.x, FLOOR + depthToScreenOffsetV188(actor.z)); }
     drawPortFigureV188(ctx, actor, x, feetY) {
       if (actor.art.startsWith('asph-npc-')) {
-        drawAsphodeleActorV188(ctx, this.portVisitLoaderV188, actor.art, x, feetY, { facing: actor.facing, phase: actor.phase, moving: actor.moving, still: Boolean(this.reducedMotion) });
+        drawAsphodeleActorV188(ctx, this.portVisitLoaderV188, actor.art, x, feetY, { facing: actor.facing, phase: actor.phase, moving: actor.moving, still: Boolean(this.reducedMotion), dressed: (image, fit, frame) => residentFrameV188(actor.id || actor.art, image, fit, frame) });
       } else {
         const image = this.portVisitImageV188(actor.art), rect = PROLOGUE_ART_SOURCE_RECTS_V188[actor.art], foot = PROLOGUE_ART_ANCHORS_V188[actor.art]?.foot;
         ctx.save();

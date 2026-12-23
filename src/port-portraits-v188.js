@@ -19,7 +19,7 @@ export function portPortraitLoaderV188(residentId, light, drawFigure, imageOf = 
       for (let row = 0; row < 2; row++) for (let i = 0; i < 6; i++) { const cw = w / 4.6, x = (i - .5 * row) * cw, y = h * (.58 + row * .21); ctx.fillStyle = ['rgba(92,62,46,.38)', 'rgba(58,76,72,.38)', 'rgba(70,72,60,.38)'][(i + row) % 3]; ctx.fillRect(x, y, cw - 4, h * .2); ctx.fillStyle = 'rgba(0,0,0,.12)'; for (let k = 0; k < 9; k++) ctx.fillRect(x + k * cw / 9, y, 4, h * .2); }
       const lamp = ctx.createRadialGradient(w * .8, h * .2, 0, w * .8, h * .2, h * .9); lamp.addColorStop(0, light === 'day' ? 'rgba(255,244,220,.22)' : 'rgba(255,196,120,.42)'); lamp.addColorStop(1, 'rgba(255,196,120,0)'); ctx.fillStyle = lamp; ctx.fillRect(0, 0, w, h);
       if (profile) { const image = imageOf(profile, () => repaint?.()); drawColonyPortraitV188(ctx, image, profile, { x: w / 2 - h / 2, y: 0, width: h, height: h }); }
-      else { ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.clip(); const zoom = h * .92 / (resident.h * .38); ctx.imageSmoothingQuality = 'high'; ctx.translate(w / 2, h * .08); ctx.scale(zoom, zoom); drawFigure(ctx, { art: resident.art, h: resident.h, facing: 1, phase: 0, moving: false }, 0, resident.h); }
+      else { ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.clip(); const zoom = h * .92 / (resident.h * .38); ctx.imageSmoothingQuality = 'high'; ctx.translate(w / 2, h * .08); ctx.scale(zoom, zoom); drawFigure(ctx, { id: resident.id, art: resident.art, h: resident.h, facing: 1, phase: 0, moving: false }, 0, resident.h); }
       ctx.restore();
     } };
 }

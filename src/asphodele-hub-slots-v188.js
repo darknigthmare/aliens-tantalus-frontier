@@ -533,7 +533,7 @@ export function drawAsphodeleCradlesV188(ctx, x, loader = null) {
 }
 
 /** Authored poses retain one scale and their measured foot pivot in both directions. */
-export function drawAsphodeleActorV188(ctx, loader, id, cx, feetY, { facing = 1, phase = 0, moving = false, still = false, role = null } = {}) {
+export function drawAsphodeleActorV188(ctx, loader, id, cx, feetY, { facing = 1, phase = 0, moving = false, still = false, role = null, dressed = null } = {}) {
   const slot = getAsphodeleHubSlotV188(id);
   if (slot?.layer !== 'actor') throw new Error(`Unknown Asphodèle actor art slot: ${id}`);
   const layout = ASPHODELE_ACTOR_IMAGE_LAYOUTS_V188[id], image = loader?.image(id);
@@ -557,7 +557,9 @@ export function drawAsphodeleActorV188(ctx, loader, id, cx, feetY, { facing = 1,
   ctx.fillStyle = id === 'asph-grue' ? 'rgba(0,0,0,.35)' : 'rgba(0,0,0,.32)';
   ctx.beginPath(); ctx.ellipse(cx, feetY + 1, id === 'asph-grue' ? 18 : 16, 4, 0, 0, Math.PI * 2); ctx.fill();
   ctx.translate(cx, feetY); ctx.scale((facing < 0 ? -1 : 1) * scale, scale);
-  ctx.drawImage(image, fit.sx, fit.sy, fit.sw, fit.sh, fit.sx - frame.foot[0], fit.sy - frame.foot[1], fit.sw, fit.sh);
+  const own = dressed?.(image, fit, frameIndex); // a named resident in their own clothes
+  if (own) ctx.drawImage(own, fit.sx - frame.foot[0], fit.sy - frame.foot[1], fit.sw, fit.sh);
+  else ctx.drawImage(image, fit.sx, fit.sy, fit.sw, fit.sh, fit.sx - frame.foot[0], fit.sy - frame.foot[1], fit.sw, fit.sh);
   ctx.restore(); loader.usage[id] = 'image'; return 'image';
 }
 
