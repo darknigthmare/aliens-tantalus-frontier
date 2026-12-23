@@ -1979,7 +1979,7 @@ function renderQueensPanelV188() {
 }
 registerCatalogPairsV188([...PLAYER_BRIEF_PAIRS_V188, ...SECONDARY_FIRE_PAIRS_V188, ...PLACED_MINE_PAIRS_V188, ...FLARE_PAIRS_V188, ...COSTUME_LOCKER_PAIRS_V188, ...WEAPON_LOT_D_PAIRS_V188, ...ANNEX_WORLD_PAIRS_V188, ...annexMissionPairsV188(), ...worldMissionPairsV188()]);
 const annexUiV188 = createAnnexCampaignsUiV188({ save: () => saveSystem.data, language: () => document.documentElement.lang, commitCandidate: mutate => commitCandidateV188(mutate),
-  openDialog: openContentSceneDialogV188, playCinematic: id => playStoryCinematicV188(id), pushMessage: pushCampaignTravelMessageV188, createCrisis: createForcedHubCrisisV188,
+  openDialog: openContentSceneDialogV188, playCinematic: (id, options) => playStoryCinematicV188(id, options), pushMessage: pushCampaignTravelMessageV188, createCrisis: createForcedHubCrisisV188,
   fuelTo: worldId => queensJumpFuelV188(worldId), daysTo: worldId => queensJumpDaysV188(worldId), toast, renderAll: () => renderAll(), afterClose: () => markStoryDebriefOnViewV188(),
   briefingVisible: () => ['operations', 'command'].includes(activeView), busy: () => Boolean(document.querySelector('.content-scene-v188') || cinematicPlayerV188.active) });
 const queensSceneLoaderV188 = new QueensSceneLoaderV188();

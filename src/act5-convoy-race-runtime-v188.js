@@ -13,6 +13,7 @@
 // 8.8 m [À VÉRIFIER] ≈ 449 px; Canvas placeholder behind the slot m577-mission-side-scale);
 // the trailers keep their own 4.6 m [PROPOSÉ] and hang on the M577's rear hitch.
 import { VEHICLES } from './vehicles-v188.js';
+import { drawDustV188 } from './story-vfx-v188.js';
 import { M577_SCALE_V188, applyM577MissionScaleV188, m577AnchorsV188, m577HitboxRuntimeV188, drawM577ScaledPlaceholderV188 } from './m577-scale-v188.js';
 import {
   ACT5_RACE_V188, ACT5_RACE_TEXT_V188, isAct5RaceCampaignV188, createAct5RaceStateV188, stepAct5RaceV188, engageAct5RaceV188,
@@ -440,6 +441,7 @@ export function withAct5ConvoyRaceV188(BaseEngine) {
         if (sx > view.x1 || sx + w < view.x0) return;
         const falling = segment.fall >= 0, drop = falling ? Math.min(400, 260 * segment.fall * segment.fall) : 0, tilt = falling ? Math.min(.6, segment.fall * .5) * (index % 2 ? 1 : -1) : 0;
         const middle = Math.sin(Math.PI * (index + .5) / bridge.segments.length) * sag;
+        if (falling) drawDustV188(ctx, sx + w / 2, GROUND + 34, segment.fall, { w: w * .8, seed: index * 7, color: '146,140,128', reduced: Boolean(this.reducedMotion || this.accessibilityRuntime?.reducedMotion) });
         if (falling && drop >= 400) return;
         ctx.save(); ctx.translate(sx + w / 2, GROUND + middle + drop); ctx.rotate(tilt);
         ctx.fillStyle = falling ? '#2a2f2f' : '#3a4446'; ctx.fillRect(-w / 2, 0, w - 1, 14);
