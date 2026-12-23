@@ -4956,7 +4956,7 @@ export const COSTUME_LOCKER_BASELINE_20261229 = '1fa55767b33aaa20c1eb989bf71afe0
 export const COSTUME_LOCKER_SUCCESSORS_20261229 = Object.freeze({
   'assets/audio/manifest.json': Object.freeze({
     previousSha256: 'd62af84b5e5732ae052f5d488790867880ec2cf16b22c15be5d4ae2570517edd',
-    currentSha256: 'b8c0612b2ceb5f368c891127456ad08dcaa149290c75d3fb7ab49c24c3495676'
+    currentSha256: '4c1c4523398b754bdee1957b7d6411b74495fd17938e0fd8c4e7f3c1da147204'
   }),
   'docs/development/QUESTIONS_PROPRIETAIRE_V188.md': Object.freeze({
     previousSha256: '2eccbad8b2950c451cb5059123d4a9b94ec3058af325ff6a9461f5a128135155',
@@ -4964,7 +4964,7 @@ export const COSTUME_LOCKER_SUCCESSORS_20261229 = Object.freeze({
   }),
   'docs/narrative/CAMPAGNE_PRINCIPALE.md': Object.freeze({
     previousSha256: '0b043fea927d64915d7b968efdaf2651fbd00514bfa1b9fc6b5da5909cd43c14',
-    currentSha256: '7532317c943ab10eee8bc8d1ef3dc742a9842c86eca409dd5339259f577b6a65'
+    currentSha256: '102c0c5413a7498390f36b0a0ef51a0b096e5d15be1ae4e8784c9e775debcd32'
   }),
   'index.html': Object.freeze({
     previousSha256: '130df48b70b5180379b89c6525b2861cdaa9778cc131d82a7e23529b4d1efd0f',
@@ -4976,11 +4976,11 @@ export const COSTUME_LOCKER_SUCCESSORS_20261229 = Object.freeze({
   }),
   'scripts/verify-audio-cues-v188.mjs': Object.freeze({
     previousSha256: 'a908c66cfc545d893dc71143b61191898661aa800a0d60af7ff2153f66c53b33',
-    currentSha256: '05977b061780e7e1fe7c6f11069a7fb4faddfa7022977d420accf06fc58c4629'
+    currentSha256: '0dee1388f0c19a80d5d5e93208786a3db979f165e76e3da25a40430ac6c138bc'
   }),
   'scripts/verify-audit-v143.mjs': Object.freeze({
     previousSha256: '40f2f1759896ce7b056193c025ff462ba4eb8e6830eb516ae4ad04acaf219e32',
-    currentSha256: '3b2662a1a29d56cc9300ea5da7ec66e1ad926ccc1bdc80d8f3cc6d603a3ae396'
+    currentSha256: '67399fadeb02912e5b3e87438f48f5670f029700ed2460f100df490538f90c41'
   }),
   'scripts/verify-dev-tools-v188.mjs': Object.freeze({
     previousSha256: 'e993cb31d25d994d63c95c8284ef15fb43522a829879f7e0e02831110f6427f8',
@@ -5020,7 +5020,7 @@ export const COSTUME_LOCKER_SUCCESSORS_20261229 = Object.freeze({
   }),
   'src/app.js': Object.freeze({
     previousSha256: '072d9478f940ba9afc4bacafd56a38806e5f9f2f9d0e172cb29c1496d679b942',
-    currentSha256: '07e0bc48c40b97f2bb7041bbb0665c33a4a14bd08b888b33cd56b6e2b3350fc0'
+    currentSha256: '2fdcf10532829d58b620d0641878df9d4f8586db6ba06bc1ed4d611ec7142530'
   }),
   'src/audio.js': Object.freeze({
     previousSha256: 'ec544d2e6975093041c94e8587f4191d60cfa2d2ce787a902e697c4bbeba37ca',
@@ -5052,7 +5052,7 @@ export const COSTUME_LOCKER_SUCCESSORS_20261229 = Object.freeze({
   }),
   'sw.js': Object.freeze({
     previousSha256: 'b3a736114310c0aa8d8ac8a7d8eeff5b75ac7f2e962608ce5db507d3d1f619fb',
-    currentSha256: '9bcf71dacee0e16d92f70d9145db925d1276a52b20ed3e32d726b15848e7941c'
+    currentSha256: '8af97e345bce4a21a148a365694b46ccc217695ea30d85fa9837bad7ac512362'
   })
 });
 export function reviewedCostumeLocker20261229(path, endpoint) {

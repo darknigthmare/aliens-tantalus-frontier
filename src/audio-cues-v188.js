@@ -79,7 +79,10 @@ export const AUDIO_CUES_V188 = Object.freeze([
   cue('cry-ovomorph', 'cry', 1.2, 18927, { f: 65, hiss: .3, gurgle: 1, opening: 1 }),
   cue('ambience-wind', 'ambience', 6, 18931, { tone: 'wind' }),
   cue('ambience-underwater', 'ambience', 6, 18932, { tone: 'deep' }),
-  cue('ambience-hive', 'ambience', 6, 18933, { tone: 'hive' })
+  cue('ambience-hive', 'ambience', 6, 18933, { tone: 'hive' }),
+  cue('ambience-reactor', 'ambience', 6, 18934, { tone: 'reactor' }),
+  cue('ambience-medical', 'ambience', 6, 18935, { tone: 'medical' }),
+  cue('ambience-greenhouse', 'ambience', 6, 18936, { tone: 'greenhouse' })
 ]);
 
 export const AUDIO_CUE_IDS_V188 = Object.freeze(AUDIO_CUES_V188.map(entry => entry.id));
@@ -152,6 +155,9 @@ export function renderAudioCueV188(id, sampleRate = 22050) {
         if (score.tone === 'wind') v = low * (.75 + .3 * Math.sin(tau * cycles(.17) * t) + .2 * Math.sin(tau * cycles(.5) * t + 1)) + .035 * high;
         if (score.tone === 'deep') { deep += (low - deep) * .02; v = 3.2 * deep + .1 * Math.sin(tau * cycles(38) * t) * (.6 + .4 * Math.sin(tau * cycles(.33) * t)); }
         if (score.tone === 'hive') v = .45 * low * (.45 + .4 * Math.sin(tau * cycles(.33) * t) ** 2) + .16 * Math.sin(tau * cycles(44) * t) * Math.max(0, Math.sin(tau * cycles(.83) * t)) ** 3;
+        if (score.tone === 'reactor') v = (.34 * Math.sin(tau * cycles(42) * t) + .16 * Math.sin(tau * cycles(84) * t)) * (.7 + .3 * Math.sin(tau * cycles(1) * t)) + .3 * low;
+        if (score.tone === 'medical') { const beat = t % 1.5; v = .22 * low + .05 * Math.sin(tau * cycles(100) * t) + (beat < .09 ? .11 * Math.sin(tau * 988 * beat) * Math.sin(Math.PI * beat / .09) : 0); }
+        if (score.tone === 'greenhouse') { const drop = (t + .35 * Math.sin(tau * cycles(.33) * t)) % 1; v = .26 * low + .03 * high + (drop < .07 ? .2 * Math.sin(tau * (900 + 5200 * drop) * drop) * Math.exp(-drop * 45) : 0); }
         if (score.tone === 'hum') v = .25 * Math.sin(tau * cycles(50) * t) + .12 * Math.sin(tau * cycles(150) * t)
           + .06 * Math.sin(tau * cycles(1210) * t) * (.5 + .5 * Math.sin(tau * cycles(.75) * t)) + .05 * low;
         break;
@@ -199,6 +205,10 @@ export function renderAudioCueV188(id, sampleRate = 22050) {
       default: break;
     }
     samples[i] = v;
+  }
+  // Noise beds: the end melts into the mirrored start, so the loop has no click.
+  if (/^(vent|wind|deep|hive|reactor|medical|greenhouse)$/.test(score.tone || '')) for (let i = 0, fade = Math.round(sampleRate * .3); i < fade; i++) {
+    const at = frames - fade + i, mix = i / fade; samples[at] = samples[at] * Math.sqrt(1 - mix) + samples[fade - i] * Math.sqrt(mix);
   }
   let peak = 0; for (const value of samples) peak = Math.max(peak, Math.abs(value));
   const target = score.family === 'ambience' ? .42 : score.family === 'step' ? .5 : .76;

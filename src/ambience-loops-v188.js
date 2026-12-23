@@ -41,3 +41,24 @@ export function withAmbienceLoopsV188(Base) {
     stop(...args) { this.audio?.ambience?.(null); return super.stop(...args); }
   };
 }
+
+const HUB_BEDS = [[/reactor/, 'ambience-reactor'], [/medical|medbay|quarantine|cryo-bay|-lab$/, 'ambience-medical'], [/greenhouse|life-support/, 'ambience-greenhouse'],
+  [/^bridge$|combat-information|sensor-array|relay|control/, 'ambience-relay-hum']];
+/** Pure: the bed of a room aboard the Tantalus or the Asphodèle station. */
+export const hubAmbienceCueV188 = roomId => HUB_BEDS.find(([rooms]) => rooms.test(roomId || ''))?.[1] || 'ambience-ventilation';
+
+export function withHubAmbienceV188(Base) {
+  if (Base.hubAmbienceV188) return Base;
+  return class HubAmbienceV188 extends Base {
+    static hubAmbienceV188 = true;
+    update(delta) {
+      const result = super.update(delta);
+      if (this.running && this.audio?.ambience && (this.ambienceClockV188 = (this.ambienceClockV188 || 0) - delta) <= 0) {
+        this.ambienceClockV188 = .5; this.audio.ambience(hubAmbienceCueV188(this.currentRoom()?.id));
+      }
+      return result;
+    }
+    pause(...args) { if (this.running) this.audio?.ambience?.(null); this.ambienceClockV188 = 0; return super.pause(...args); }
+    stop(...args) { if (this.running) this.audio?.ambience?.(null); this.ambienceClockV188 = 0; return super.stop(...args); }
+  };
+}

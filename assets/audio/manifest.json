@@ -325,7 +325,7 @@
             "path": "/assets/audio/sfx/ambience-ventilation.wav",
             "mime": "audio/wav",
             "bytes": 176444,
-            "sha256": "d204596d4d113d37d1ab7292bb264141492ed11b37926fbebfd7767becb29836"
+            "sha256": "9b5b7adf0924496daa5136f8a054dc4d8ca3be102cd344a576846fec4fc7ba6c"
           }
         ],
         "fallback": "synth"
@@ -754,7 +754,7 @@
             "path": "/assets/audio/sfx/ambience-wind.wav",
             "mime": "audio/wav",
             "bytes": 264644,
-            "sha256": "b0b8ef2652cf2778300236e6deb1beddfe13daeab84ed21940f61d32738f26cd"
+            "sha256": "e0a287f5ea11e70057b2bc758d5db7e737b560f6dce32a1e894f3e27e876769e"
           }
         ],
         "fallback": "synth"
@@ -765,7 +765,7 @@
             "path": "/assets/audio/sfx/ambience-underwater.wav",
             "mime": "audio/wav",
             "bytes": 264644,
-            "sha256": "4c408b4b12bf0673673258ccda8043dbb2b025c832868a82dc95726a842620e5"
+            "sha256": "e388e7a2ef408f2ebb809ec0de08329e14241f95037f361b61a38f8a2cb1f5b4"
           }
         ],
         "fallback": "synth"
@@ -776,7 +776,40 @@
             "path": "/assets/audio/sfx/ambience-hive.wav",
             "mime": "audio/wav",
             "bytes": 264644,
-            "sha256": "ceeeb54780e6aade14db9b23c7d31cf3ea4fe916220b589755b11bab1a8ea9cb"
+            "sha256": "dd5e115ac780153d19bbc1585dfbdd7eeeb919ad73341120e7ca62789741eefd"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "ambience-reactor": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/ambience-reactor.wav",
+            "mime": "audio/wav",
+            "bytes": 264644,
+            "sha256": "0d674abac4c86b46e13c5b8059dc28cd15e3aec95040dd5bee399f429b9353b8"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "ambience-medical": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/ambience-medical.wav",
+            "mime": "audio/wav",
+            "bytes": 264644,
+            "sha256": "df3bde4d5d8f94d943333377b4088d0b90d3d81190e859de7cf83042bdc29254"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "ambience-greenhouse": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/ambience-greenhouse.wav",
+            "mime": "audio/wav",
+            "bytes": 264644,
+            "sha256": "ad756302978d2929ecf886e3bbc0396e5b5100880eda41e7d8ad4c2d473b83c2"
           }
         ],
         "fallback": "synth"
