@@ -5279,6 +5279,10 @@ export const BODY_POSTURE_SUCCESSORS_20261230 = Object.freeze({
     previousSha256: '542ba6a0da7988ed264cd18db280c6f2da27d0ad6a5928212bc112a7b9581fd6',
     currentSha256: '2a582288a6d3e15bef15e9b459851663695520ab31230a84cad0f90e5b14c72c'
   }),
+  'scripts/verify-player-modular-rig-v126.mjs': Object.freeze({
+    previousSha256: '0b41e7b1af0a2d40ac9a26df63c455cfb9127eda4924f627db3d9f56d591d477',
+    currentSha256: '0a4deae9528bd7b4276468242fad67178b6bc627441bcdb0d3e924c17a8a7fe1'
+  }),
   'scripts/verify-player-motion-v188.mjs': Object.freeze({
     previousSha256: '6f62e7b3ef8ea774bf53383417db8dc0d4f9733db72f35f6f2fa8ca24647be2b',
     currentSha256: '928120c0d70af626d3aa51af2e1622db774fce7f0760a0749ff98591bd73f3fa'

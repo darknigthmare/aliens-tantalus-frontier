@@ -217,5 +217,7 @@ test('actual layer order keeps the optional pack behind the body and calls a hel
   const ids=r.layers.map(l=>l.id);assert.ok(ids.indexOf('back')<ids.indexOf('torso'));
   assert.ok(ids.indexOf('torso')<ids.indexOf('weapon'));assert.ok(ids.indexOf('weapon')<ids.indexOf('near-hand'));
   assert.equal(ids.filter(id=>id==='bare-head').length,1);assert.equal(ids.filter(id=>id==='torso').length,1);
-  assert.equal(h.draws.length,r.layers.length-1);assert.equal(h.stack.length,0);
+  // V188: the sleeve comes out in front of the armour; two passes are not layers, its seam under the armhole and the shoulder plate over it.
+  assert.ok(ids.indexOf('torso')<ids.indexOf('near-upper')&&ids.indexOf('near-upper')<ids.indexOf('weapon'));
+  assert.equal(h.draws.length,r.layers.length-1+2);assert.equal(h.stack.length,0);
 });

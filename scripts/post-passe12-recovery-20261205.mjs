@@ -1512,6 +1512,9 @@ recovery.push([BODY_POSTURE_SUCCESSORS_20261230, {
   "scripts/verify-player-locomotion-rig-v129.mjs": {
     "542ba6a0da7988ed264cd18db280c6f2da27d0ad6a5928212bc112a7b9581fd6": [[0, 1085], [1786, 22596], "        samePoint(transform(layer.matrix, part.proximal), from); samePoint(transform(layer.matrix, part.distal), to);\n", [22852, 26296]]
   },
+  "scripts/verify-player-modular-rig-v126.mjs": {
+    "0b41e7b1af0a2d40ac9a26df63c455cfb9127eda4924f627db3d9f56d591d477": [[0, 16309], "  assert.equal(h.draws.length,r.layers.length-1);assert.equal(h.stack.length,0);\n", [16644, 16648]]
+  },
   "scripts/verify-player-motion-v188.mjs": {
     "6f62e7b3ef8ea774bf53383417db8dc0d4f9733db72f35f6f2fa8ca24647be2b": [[0, 15535], "    const nearHand = hands.grip.x - drawn.shoulders.near.x - 8 * drawn.scale, farHand = hands.support.x - drawn.shoulders.far.x + 8 * drawn.scale;\n", [15682, 28310]]
   },
