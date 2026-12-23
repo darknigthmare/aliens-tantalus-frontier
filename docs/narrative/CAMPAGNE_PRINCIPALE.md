@@ -3912,12 +3912,12 @@ Reprises du contrat du homeworld de Yautja, adaptées à ce moteur Canvas 2D :
 
 | Tâche | Statut |
 | --- | --- |
-| Mode de pièce `ground-plane` distinct du « 2.5d » de présentation actuel | V3 : [EXISTANT] V188 (`port-plan-v188.js`) ; V2 : [À CRÉER] |
+| Mode de pièce `ground-plane` distinct du « 2.5d » de présentation actuel | V3 : [EXISTANT] V188 (`port-plan-v188.js`) ; V2 : [EXISTANT] V188 (rail + profondeur `z` : `hub-depth-rooms-v188.js` au hub, `depth-hold-sections-v188.js` en mission) |
 | Intégrateur de déplacement 8 directions avec collisions par empreinte | [EXISTANT] V188 |
 | Tri des sprites par pivot avant | [EXISTANT] V188 |
 | Routines des PNJ sur grille au sol | [EXISTANT] V188 (A* huit directions) |
 | Caméra V3 avec défilement en deux axes | [EXISTANT] V188 |
-| Transitions de porte V1 ↔ V2/V3 | V1 ↔ V3 : [EXISTANT] V188 (quai ↔ colonie) ; V2 : [À CRÉER] |
+| Transitions de porte V1 ↔ V2/V3 | V1 ↔ V3 : [EXISTANT] V188 (quai ↔ colonie) ; V1 ↔ V2 : [EXISTANT] V188 (portes du hub et sas des cales, sur le rail) |
 | Planches 8 directions pour le joueur et chaque PNJ présent en V2/V3 | [À CRÉER] |
 | Tests : empreintes sans chevauchement, chemins vers chaque porte et poste, aller-retour, reprise (sur le modèle de `audit-homeworld-geometry-v64.mjs` du dépôt Yautja) | V3 : [EXISTANT] V188 (`verify-port-plan-v188.mjs`) |
 
@@ -4089,6 +4089,8 @@ Construits : plan (anneau + rayon A, en V2, sans vue V3, Q23 A), quais (V2), pon
 | Props extérieurs (vue 35°) | ≈ 40 |
 | PNJ | 12 habitants nommés + génériques, en 8 directions |
 | Effets | Pluie, nuit, fumées de chantier, projecteurs, fusées éclairantes |
+
+> **Rues de mission V2 (2026-12-23) — [EXISTANT].** Quais : C1 et *Le quai nord* ; centre : C3 ; mur nord : les deux missions du siège (Acte V). Même constructeur que les cales (`depth-hold-sections-v188.js`), objets de rue et positions [PROPOSÉ] ; C4 garde la vue latérale (conduits). Les lieux de ces rues (infirmerie, sas B, portique, chambre froide, groupe, mur et brèche du siège, caisses) sont redessinés en tôles peintes (`colony-level-forms-v188.js`) ; Lucia Ferro et Noor Okafor y ont leur figure, et l'évacuation embarque dans un UD-4L à l'échelle. Restent à produire en images : décors dédiés et voix.
 
 ---
 

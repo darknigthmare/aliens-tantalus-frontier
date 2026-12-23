@@ -44,7 +44,7 @@ test('holds: one definition per hold, chosen by campaign; cargo-brutal and colon
   // V188 colony levels: the C1 port corridor is the fourth definition (verify-colony-levels-v188.mjs).
   // V188 station levels (owner decision 2026-11-23): the S1 docking collar is the fifth (verify-station-levels-v188.mjs).
   // V188 « La Saison des Reines » 2.4 (spec 011, T106): the eyrie of the flying Queen is the sixth (verify-queens-levels-v188.mjs).
-  assert.deepEqual(DEPTH_HOLD_IDS_V188, ['qz17-cargo-hold', 'freighter-cargo-hold', 'lethe-quarantine-hold', 'colony-c1-port-corridor', 'station-s1-docking-collar', 'queens-2-4-eyrie']);
+  assert.deepEqual(DEPTH_HOLD_IDS_V188, ['qz17-cargo-hold', 'freighter-cargo-hold', 'lethe-quarantine-hold', 'colony-c1-port-corridor', 'colony-north-quay-street', 'colony-c3-centre-street', 'colony-north-wall-street', 'station-s1-docking-collar', 'queens-2-4-eyrie']);
   assert.ok(FREIGHTERS.length >= 5, 'several procedural ship missions');
   for (const campaign of FREIGHTERS) assert.equal(resolveDepthHoldDefinitionV188({ campaign, world: worldOf(campaign) })?.id, 'freighter-cargo-hold', campaign.id);
   assert.equal(resolveDepthHoldDefinitionV188({ campaign: QZ17 })?.id, 'qz17-cargo-hold');
@@ -287,4 +287,19 @@ test('holds: an unready or failed raster keeps the fallback and a completed load
   const broken = new Proxy(rec.ctx, { get: (target, key) => key === 'drawImage' ? () => { throw Error('draw failed'); } : target[key] });
   assert.throws(() => drawDepthHoldSlotV188(broken, prop, box, { ImageCtor: DelayedImage }), /draw failed/);
   assert.equal(rec.ctx.globalAlpha, state.globalAlpha); assert.equal(rec.stack.length, 0);
+});
+
+test('the three mission streets of Port-Méridien (§43.3) are played in depth: lanes, passage, walk around, places on the rail', async () => {
+  const { CAMPAIGNS: ALL } = await import('../src/content.js'), { STORY_QUAI_NORD_CAMPAIGN_V188 } = await import('../src/story-quai-nord-v188.js');
+  for (const [id, sectionId] of [['story-quai-nord', 'colony-north-quay-street'], ['colony-c3', 'colony-c3-centre-street'], ['act5-port-walls', 'colony-north-wall-street'], ['act5-evacuation', 'colony-north-wall-street']]) {
+    const run = await mission(id === 'story-quai-nord' ? STORY_QUAI_NORD_CAMPAIGN_V188 : ALL.find(entry => entry.id === id)), { engine, section, p, place } = run;
+    assert.equal(section?.id, sectionId, id);
+    assert.deepEqual([depthLaneIssuesV188(section), section.skipped, section.containers.length], [[], [], 3], id);
+    const passage = depthPassageV188(section);
+    assert.deepEqual([passage.westDoor, passage.eastDoor, passage.pockets], [true, true, 0], id);
+    const features = holdWallFeaturesV188(engine, section);
+    for (const entry of section.containers) if (hidesWallV188(entry)) for (const feature of features) assert.ok(entry.x + entry.w <= feature.x0 || entry.x >= feature.x1, `${id}: ${entry.id} hides ${feature.id}`);
+    place(p, section.x0 + 120); engine.keys.add('KeyS'); tick(engine, .3); engine.keys.clear();
+    assert.ok(p.depthZ < -20, `${id}: the marine steps towards the camera (${p.depthZ})`);
+  }
 });

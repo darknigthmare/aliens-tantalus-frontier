@@ -14,6 +14,8 @@
 import { CARGO_BRUTAL_SURVIVORS_SHEET_V67 } from './cargo-brutal-visuals-v67.js';
 import { drawM577TransportV188 } from './level-dropship-slots-v188.js';
 import { M577_SCALE_V188 } from './m577-scale-v188.js';
+import { drawColonyFormV188, colonyFigureV188 } from './colony-level-forms-v188.js';
+import { drawOuterFormV188 } from './outer-level-forms-v188.js';
 
 export const COLONY_LEVEL_ART_ROOT_V188 = '/assets/colony/levels/v188/';
 const slot = (id, layer, width, height, purpose, fidelity) => Object.freeze({ id, layer, width, height, purpose, fidelity,
@@ -70,7 +72,15 @@ export function drawColonyLevelSlotV188(ctx, id, x, bottom, options = {}) {
   ctx.save();
   try {
     if (picture) { ctx.drawImage(picture, x, y, w, h); drawSlotOverlay(ctx, id, x, y, w, h, options); return 'image'; }
-    drawSlotPrimitive(ctx, id, x, y, w, h, options); drawSlotOverlay(ctx, id, x, y, w, h, options);
+    const figure = colonyFigureV188(id), body = figure && image(figure.path, ImageCtor);
+    if (body) {
+      const [rx, ry, rw, rh] = figure.rect, scale = h / (figure.foot[1] - ry);
+      ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(x + w / 2, bottom + 1, 16, 4, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.drawImage(body, rx, ry, rw, rh, x + w / 2 + (rx - figure.foot[0]) * scale, bottom + (ry - figure.foot[1]) * scale, rw * scale, rh * scale);
+      drawSlotOverlay(ctx, id, x, y, w, h, options); return 'figure';
+    }
+    if (!drawColonyFormV188(ctx, id, x, y, w, h, options) && !drawOuterFormV188(ctx, id, x, y, w, h, options)) drawSlotPrimitive(ctx, id, x, y, w, h, options);
+    drawSlotOverlay(ctx, id, x, y, w, h, options);
     return 'primitive';
   } finally { ctx.restore(); }
 }
@@ -115,54 +125,6 @@ function drawSlotPrimitive(ctx, id, x, y, w, h, o) {
       ctx.fillStyle = '#c9a54a'; ctx.fillRect(cx - 18, y + 6, 36, 4);
       break;
     }
-    case 'colony-infirmary-front': {
-      ctx.fillStyle = '#d8dcd6'; ctx.fillRect(x, y, w, h); ctx.fillStyle = '#9aa29c'; ctx.fillRect(x, y + h - 30, w, 30);
-      ctx.fillStyle = '#c23a33'; ctx.fillRect(x + 18, y + 18, 26, 8); ctx.fillRect(x + 27, y + 9, 8, 26);
-      ctx.fillStyle = '#1c2428'; ctx.fillRect(x + 64, y + 22, w - 84, 56);
-      break;
-    }
-    case 'colony-north-airlock': {
-      ctx.fillStyle = '#2d3336'; ctx.fillRect(x, y, w, h); ctx.fillStyle = '#4a5255'; ctx.fillRect(x + 8, y + 10, w - 16, h - 10);
-      ctx.fillStyle = '#c9a54a'; for (let i = 0; i < 5; i++) ctx.fillRect(x + 8 + i * ((w - 16) / 5), y + 4, (w - 16) / 10, 4);
-      ctx.fillStyle = '#20262a'; ctx.fillRect(x + w / 2 - 1, y + 10, 2, h - 10);
-      break;
-    }
-    case 'colony-scanner-arch': {
-      ctx.fillStyle = '#3a4448'; ctx.fillRect(x, y, 14, h); ctx.fillRect(x + w - 14, y, 14, h); ctx.fillRect(x, y, w, 16);
-      const tone = o.tone === 'alarm' ? 'rgba(225,91,79,.35)' : o.tone === 'clear' ? 'rgba(125,255,154,.25)' : 'rgba(143,179,168,.12)';
-      ctx.fillStyle = tone; ctx.fillRect(x + 14, y + 16, w - 28, h - 16);
-      break;
-    }
-    case 'colony-heat-exchanger': {
-      ctx.fillStyle = '#3b3530'; ctx.fillRect(x, y, w, h);
-      ctx.fillStyle = '#5b4f45'; for (let yy = y + 8; yy < y + h - 8; yy += 10) ctx.fillRect(x + 8, yy, w - 16, 5);
-      ctx.fillStyle = 'rgba(40,44,34,.75)'; ctx.beginPath(); ctx.moveTo(x, y + h); ctx.quadraticCurveTo(x + w * .3, y + h * .3, x + w * .6, y + h); ctx.fill();
-      break;
-    }
-    case 'colony-nest-resin': {
-      const burnt = o.burnt === true;
-      ctx.fillStyle = burnt ? '#1b1712' : '#2a2c24';
-      ctx.beginPath(); ctx.moveTo(x, y + h); ctx.quadraticCurveTo(x + w * .2, y, x + w * .5, y + h * .2); ctx.quadraticCurveTo(x + w * .8, y, x + w, y + h); ctx.fill();
-      ctx.fillStyle = burnt ? '#2a221a' : '#4b4a3a';
-      for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.ellipse(x + 30 + i * 46, y + h - 34 - (i % 2) * 18, 12, 24, 0, 0, Math.PI * 2); ctx.fill(); }
-      break;
-    }
-    case 'colony-breaker': {
-      ctx.fillStyle = '#2a3034'; ctx.fillRect(x, y, w, h); ctx.fillStyle = o.done ? '#7dff9a' : '#e15b4f'; ctx.fillRect(x + w / 2 - 4, y + 8, 8, 8);
-      ctx.fillStyle = '#9aa29c'; ctx.fillRect(x + w / 2 - 3, o.done ? y + 22 : y + 30, 6, 14);
-      break;
-    }
-    case 'colony-restart-console': {
-      ctx.fillStyle = '#20272a'; ctx.fillRect(x, y, w, h); ctx.fillStyle = o.done ? '#0c2a14' : '#06140b'; ctx.fillRect(x + 6, y + 6, w - 12, h - 26);
-      ctx.fillStyle = o.ready ? '#7dff9a' : '#5a6a5f'; ctx.fillRect(x + 10, y + h - 16, w - 20, 6);
-      break;
-    }
-    case 'colony-cocoon-elu': {
-      ctx.fillStyle = o.freed ? 'rgba(42,44,36,.55)' : '#2e3027';
-      ctx.beginPath(); ctx.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, Math.PI * 2); ctx.fill();
-      if (!o.freed) { ctx.fillStyle = '#6b5d4b'; ctx.beginPath(); ctx.ellipse(x + w / 2, y + 24, 9, 11, 0, 0, Math.PI * 2); ctx.fill(); }
-      break;
-    }
     case 'colony-cult-sign': ctx.fillStyle = '#2a201b'; ctx.fillRect(x, y, w, h); ctx.fillStyle = '#9b2f28'; ctx.fillRect(x + 4, y + h - 8, w - 8, 3); break;
     case 'colony-airlock-log': ctx.fillStyle = '#20272a'; ctx.fillRect(x, y, w, h); ctx.fillStyle = '#06140b'; ctx.fillRect(x + 4, y + 4, w - 8, h - 8); break;
     case 'colony-tampered-seal': ctx.fillStyle = '#3a4448'; ctx.fillRect(x, y, w, h); ctx.strokeStyle = '#d06b2a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x + 4, y + 4); ctx.lineTo(x + w - 4, y + h - 4); ctx.stroke(); break;
@@ -176,7 +138,6 @@ function drawSlotPrimitive(ctx, id, x, y, w, h, o) {
       const band = y + h - 70; for (let i = 0; i < 4; i++) { ctx.fillStyle = i % 2 ? '#1b1d1c' : '#d5a531'; ctx.fillRect(x + i * w / 4, band, w / 4, 10); }
       break;
     }
-    case 'colony-lore-cache': ctx.fillStyle = '#4a3a28'; ctx.fillRect(x, y + 6, w, h - 6); ctx.fillStyle = '#2b2219'; ctx.fillRect(x + 6, y, w - 12, 8); break;
     case 'colony-npc-noor': case 'colony-npc-lucia': {
       const coat = id === 'colony-npc-noor' ? '#d9dcd2' : '#c6d3d6';
       ctx.fillStyle = '#5b4535'; ctx.beginPath(); ctx.arc(x + w / 2, y + 10, 9, 0, Math.PI * 2); ctx.fill();
@@ -192,13 +153,13 @@ function drawSlotOverlay(ctx, id, x, y, w, h, o) {
   if (id === 'colony-qz17-04-container') label(ctx, 'QZ17-04', x + 6, y + 14, '#e2b53a');
   else if (id === 'colony-warehouse-shutter') label(ctx, 'ENTREPÔT DU QUAI', x + 4, y - 9, '#e2b53a');
   else if (id === 'colony-north-airlock') label(ctx, o.text || 'SAS B · MUR NORD', x - 4, y - 6, '#e2b53a');
-  else if (id === 'colony-infirmary-front') label(ctx, 'INFIRMERIE', x + 64, y + 16, '#c23a33');
+  else if (id === 'colony-infirmary-front') label(ctx, 'INFIRMERIE', x + 62, y + 19, '#8d2f2a');
   else if (id === 'colony-sentry-ua571c' && Number.isFinite(o.ammo)) label(ctx, String(Math.max(0, Math.round(o.ammo))).padStart(3, '0'), x + w / 2 - 10, y + 2, '#e15b4f');
   else if (id === 'colony-cult-sign') label(ctx, 'LES ÉLUS', x + 10, y + 26, '#d3b8a0', 12);
   else if (id === 'colony-airlock-log' && o.text) label(ctx, o.text, x + 6, y + 24, '#7dff9a', 8);
   else if (id === 'colony-npc-noor') label(ctx, 'NOOR OKAFOR', x - 18, y - 6, '#cfe0d2');
   else if (id === 'colony-npc-lucia') label(ctx, 'LUCIA FERRO', x - 16, y - 6, '#cfe0d2');
-  else if (id === 'colony-restart-console') label(ctx, 'PROCESSEUR', x + 8, y + 18, '#7dff9a', 8);
+  else if (id === 'colony-restart-console') label(ctx, 'PROCESSEUR', x + 11, y + 18, '#7dff9a', 8);
   else if (id === 'colony-scanner-arch') label(ctx, 'CONTRÔLE BIO', x + 4, y - 6, '#8fb3a8');
 }
 

@@ -41,6 +41,11 @@ import { createPlaceablesStateV86 } from './placeables-state-v86.js';
 import { drawColonyCivilianV188, drawWeldSparksV188 } from './colony-level-art-v188.js';
 import { act5StateV188 } from './story-act5-v188.js';
 import { colonyWallsLevelV188 } from './colony-missions-v188.js';
+import { drawColonyFormV188 } from './colony-level-forms-v188.js';
+import { UD4L_RAMP_FOOT_V188, drawUd4lHullV188, drawUd4lRampV188 } from './level-dropship-slots-v188.js';
+import { HUB_DROPSHIP_HANGAR_ART_V139 } from './hub-dropship-hangar-art-v139.js';
+let evacuationHull = null;
+const evacuationHullV188 = () => { if (!evacuationHull && typeof Image === 'function') { evacuationHull = new Image(); evacuationHull.src = HUB_DROPSHIP_HANGAR_ART_V139.asset; } return evacuationHull; };
 
 export const COLONY_SIEGE_IDS_V188 = Object.freeze(['act5-port-walls', 'act5-evacuation']);
 export const isColonySiegeCampaignV188 = id => COLONY_SIEGE_IDS_V188.includes(typeof id === 'string' ? id : id?.id);
@@ -136,7 +141,7 @@ export function colonySiegePlacesV188(engine) {
   const extraction = Math.round(anchors.extraction?.x ?? 4920), pad = node('colony-pad', 4210);
   return Object.freeze({ template: 'colony-multiroute', floorY, streetEnd, drop: Math.round(anchors.spawn?.x ?? 180), quay, plaza,
     streetB: node('colony-street-b', 2690), pad, extraction, gateDoor, mainGate,
-    wallX, north: streetA + 40, shelter: plaza, crate: wallX - 260, flares: wallX - 160, link: plaza - 300,
+    wallX, north: streetA + 130, shelter: plaza, crate: wallX - 260, flares: wallX - 160, link: plaza - 300,
     zone: Object.freeze({ x0: extraction - 260, x1: extraction + 40 }), shuttle: extraction + 60 });
 }
 
@@ -735,16 +740,16 @@ export function withColonySiegeV188(Base) {
       const s = this.colonySiegeV188, p = s.places, pr = s.progress, y = p.floorY;
       if (s.campaignId === 'act5-port-walls') {
         const north = pr.breaches[1];
-        ctx.fillStyle = '#3b3a35'; ctx.fillRect(north.x - 60, y - 150, 120, 150);
-        ctx.fillStyle = north.breached ? '#070807' : '#56544b'; ctx.fillRect(north.x - 42, y - 120, 84, 120 * (north.breached ? 1 : 1 - north.integrity / north.max));
-        ctx.strokeStyle = '#c9a54a'; ctx.lineWidth = 3; ctx.strokeRect(north.x - 60, y - 150, 120, 150);
-        ctx.fillStyle = '#6b5a2e'; ctx.fillRect(p.crate - 26, y - 34, 52, 34); ctx.fillStyle = '#d7c27a'; ctx.fillRect(p.crate - 20, y - 26, 8 * Math.min(5, pr.belts), 6);
-        ctx.fillStyle = '#6a2a22'; ctx.fillRect(p.flares - 16, y - 28, 32, 28); ctx.fillStyle = '#ff6a3d'; for (let i = 0; i < pr.flares; i++) ctx.fillRect(p.flares - 12 + i * 9, y - 40, 4, 12);
-        ctx.fillStyle = '#26323a'; ctx.fillRect(p.link - 18, y - 96, 36, 96); ctx.fillStyle = pr.recovery?.started && !pr.recovery.result ? '#e15b4f' : '#5fd18b'; ctx.fillRect(p.link - 10, y - 86, 20, 10);
+        drawColonyFormV188(ctx, 'siege-breach', north.x - 60, y - 150, 120, 150, { open: north.breached ? 1 : 1 - north.integrity / north.max });
+        drawColonyFormV188(ctx, 'siege-ammo', p.crate - 26, y - 34, 52, 34, { count: pr.belts });
+        drawColonyFormV188(ctx, 'siege-flares', p.flares - 16, y - 28, 32, 28, { count: pr.flares });
+        drawColonyFormV188(ctx, 'siege-link', p.link - 18, y - 96, 36, 96, { alarm: Boolean(pr.recovery?.started && !pr.recovery.result) });
       } else {
-        ctx.fillStyle = '#4a5058'; ctx.fillRect(p.shuttle - 90, y - 110, 180, 110); ctx.fillStyle = '#9aa7b4'; ctx.fillRect(p.shuttle - 70, y - 96, 50, 26);
-        ctx.fillStyle = '#c9a54a'; ctx.fillRect(p.zone.x0, y - 4, p.zone.x1 - p.zone.x0, 4);
-        ctx.fillStyle = '#6b5a2e'; ctx.fillRect(p.crate - 26, y - 34, 52, 34);
+        // The Cheyenne at its scale (870 px), nose towards the port, its rear ramp down in the boarding zone.
+        const ship = { tailX: p.zone.x0 + 170 + UD4L_RAMP_FOOT_V188, groundY: y, lift: 0, dir: 1, gear: 1 };
+        drawUd4lRampV188(ctx, ship, 1); drawUd4lHullV188(ctx, ship, { image: evacuationHullV188() });
+        drawColonyFormV188(ctx, 'boarding-line', p.zone.x0, y - 4, p.zone.x1 - p.zone.x0, 4);
+        drawColonyFormV188(ctx, 'siege-ammo', p.crate - 26, y - 34, 52, 34, { count: 0 });
       }
     }
     drawForgeNpcsV158(ctx) {
@@ -757,9 +762,7 @@ export function withColonySiegeV188(Base) {
         if (s.campaignId === 'act5-port-walls') {
           // Slot siege-wall-gate: the rebuilt wall across the street at the east gate, full height, integrity shown.
           const gate = pr.breaches[0], h = 420;
-          ctx.fillStyle = gate.breached ? 'rgba(58,56,50,.55)' : '#4b4a42'; ctx.fillRect(p.wallX - R.breach.face, y - h, R.breach.face * 2, h);
-          ctx.fillStyle = gate.breached ? '#070807' : '#2b2a26'; ctx.fillRect(p.wallX - R.breach.face + 6, y - 132, R.breach.face * 2 - 12, 132 * (gate.breached ? 1 : 1 - gate.integrity / gate.max));
-          ctx.strokeStyle = '#c9a54a'; ctx.lineWidth = 2; ctx.strokeRect(p.wallX - R.breach.face, y - h, R.breach.face * 2, h);
+          drawColonyFormV188(ctx, 'siege-wall', p.wallX - R.breach.face, y - h, R.breach.face * 2, h, { breached: gate.breached, open: gate.breached ? 1 : 1 - gate.integrity / gate.max });
           // The shelter: colonists huddled at the plaza (the people the wall protects).
           const people = Math.max(0, Math.ceil((R.shelter.people - pr.losses) / 2));
           for (let i = 0; i < Math.min(6, people); i++) drawColonyCivilianV188(ctx, { x: p.shelter - 110 + i * 44, feetY: y, row: i % 3, pose: 'cower', facing: i % 2 ? -1 : 1 });

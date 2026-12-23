@@ -295,7 +295,7 @@ test('colony levels: other missions keep their behaviour; composition, offline s
   for (const entry of COLONY_LEVEL_ART_SLOTS_V188) {
     assert.ok(['documented', 'adapted', 'to-define'].includes(entry.fidelity), entry.id);
     const calls = []; const ctx = new Proxy({}, { get: (_, key) => (...args) => { calls.push(key); return key === 'measureText' ? { width: 10 } : undefined; } });
-    assert.equal(drawColonyLevelSlotV188(ctx, entry.id, 0, 100, { ImageCtor: class { set src(v) { throw Error('requested'); } } }), 'primitive');
+    assert.equal(drawColonyLevelSlotV188(ctx, entry.id, 0, 100, { ImageCtor: class { set src(v) { if (!/\/assets\/(prologue\/v188\/lucia-ferro|openai\/sprites\/normalized\/npcs\/noor-okafor)/.test(v)) throw Error('requested'); } } }), 'primitive');
     assert.ok(calls.length > 2, entry.id);
   }
   const strings = ['E (MAINTENIR)  BAISSER LE RIDEAU DE L’ENTREPÔT', 'E  ESCORTER LES PATIENTS VERS LA PLATE-FORME', 'E  DÉPLOYER LA SENTINELLE ICI',

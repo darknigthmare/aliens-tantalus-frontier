@@ -11,6 +11,8 @@
 // Crucible are project creations; no slot claims a 1:1 franchise fidelity.
 import { ASPHODELE_HUB_IMAGE_SOURCE_RECTS_V188, ASPHODELE_ACTOR_IMAGE_LAYOUTS_V188, getAsphodeleHubSlotV188, ASPHODELE_HUB_FILES_PRESENT_V188 } from './asphodele-hub-slots-v188.js';
 import { ASPHODELE_MISSION_IMAGE_SOURCE_RECTS_V188 } from './asphodele-mission-dressing-v188.js';
+import { drawOuterFormV188 } from './outer-level-forms-v188.js';
+import { drawColonyCivilianV188 } from './colony-level-art-v188.js';
 
 export const STATION_LEVEL_ART_ROOT_V188 = '/assets/asphodele/levels/v188/';
 const slot = (id, layer, width, height, purpose, fidelity, source = null) => Object.freeze({ id, layer, width, height, purpose, fidelity, source,
@@ -81,6 +83,7 @@ function figure(ctx, x, y, w, h, coat, accent) {
   ctx.fillStyle = accent; ctx.fillRect(x + w * .25, y + h * .42, w * .5, 4);
 }
 function drawSlotPrimitive(ctx, id, x, y, w, h, o) {
+  if (drawOuterFormV188(ctx, id, x, y, w, h, o)) return;
   switch (id) {
     case 'station-echo8-dropship': {
       ctx.fillStyle = '#0a0d0f'; ctx.fillRect(x, y, w, h); ctx.fillStyle = '#3e4a3a'; ctx.beginPath(); ctx.moveTo(x + 30, y + h * .6); ctx.lineTo(x + w * .7, y + h * .35);
@@ -102,48 +105,10 @@ function drawSlotPrimitive(ctx, id, x, y, w, h, o) {
       break;
     }
     case 'station-pressure-valve': { ctx.fillStyle = '#121a1d'; ctx.fillRect(x, y, w, h); ctx.strokeStyle = '#8fb3a8'; ctx.lineWidth = 2; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(x + 30 + i * 46, y + 56, 16, 0, Math.PI * 2); ctx.stroke(); } break; }
-    case 'station-nest-resin': {
-      ctx.fillStyle = '#2a2a24'; ctx.beginPath(); ctx.moveTo(x, y + h); ctx.quadraticCurveTo(x + w * .3, y + 10, x + w * .55, y + h); ctx.quadraticCurveTo(x + w * .8, y + 20, x + w, y + h); ctx.fill();
-      ctx.fillStyle = 'rgba(70,76,60,.8)'; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.ellipse(x + 30 + i * 46, y + h - 34, 13, 26, 0, 0, Math.PI * 2); ctx.fill(); }
-      break;
-    }
     case 'station-technician': figure(ctx, x, y, w, h, '#556066', '#e0a33a'); break;
     case 'station-salvager': figure(ctx, x, y, w, h, '#5b4630', '#e0873a'); break;
     case 'station-grue': figure(ctx, x, y, w, h, '#4b4a3c', '#c9a54a'); break;
-    case 'station-volunteer-colonist': {
-      // Port-Méridien work clothes, a kit bag in one hand; three coats so that a group does not read as clones.
-      const coats = ['#6a5a48', '#4f5d52', '#5a4f63'], index = Math.abs(Math.floor(Number(o.index) || 0));
-      figure(ctx, x, y, w, h, coats[index % coats.length], '#b8c2b0'); ctx.fillStyle = '#3a3329'; ctx.fillRect(x + w * (index % 2 ? .02 : .76), y + h * .62, w * .22, h * .2); break;
-    }
-    case 'station-manual-crank': {
-      ctx.fillStyle = '#20272a'; ctx.fillRect(x, y, w, h); ctx.strokeStyle = '#c9a54a'; ctx.lineWidth = 4;
-      const a = (Number(o.progress) || 0) * Math.PI * 8; ctx.beginPath(); ctx.moveTo(x + w / 2, y + h / 2); ctx.lineTo(x + w / 2 + Math.cos(a) * 16, y + h / 2 + Math.sin(a) * 16); ctx.stroke(); break;
-    }
-    case 'station-ventilation-fan': {
-      ctx.fillStyle = '#15191b'; ctx.fillRect(x, y, w, h); ctx.strokeStyle = '#3d4649'; ctx.lineWidth = 3; ctx.strokeRect(x + 2, y + 2, w - 4, h - 4);
-      const a = (Number(o.time) || 0) * 9, cx = x + w / 2, cy = y + h / 2; ctx.fillStyle = '#4d5659';
-      for (let i = 0; i < 4; i++) { const b = a + i * Math.PI / 2; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, w * .4, b, b + .5); ctx.closePath(); ctx.fill(); }
-      break;
-    }
-    case 'station-chalk-marks': { ctx.strokeStyle = 'rgba(230,226,210,.85)'; ctx.lineWidth = 2; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.moveTo(x + 6 + i * 8, y + 8); ctx.lineTo(x + 6 + i * 8, y + h - 10); ctx.stroke(); } break; }
-    case 'station-sector-breaker': { ctx.fillStyle = '#2a3236'; ctx.fillRect(x, y, w, h); ctx.fillStyle = o.done ? '#7dff9a' : '#e15b4f'; ctx.fillRect(x + w / 2 - 4, y + 8, 8, 8); ctx.fillStyle = '#c9a54a'; ctx.fillRect(x + 8, y + (o.done ? 22 : 34), w - 16, 6); break; }
-    case 'station-reactor-restart': { ctx.fillStyle = '#20272a'; ctx.fillRect(x, y, w, h); ctx.fillStyle = '#06140b'; ctx.fillRect(x + 8, y + 8, w - 16, 24); ctx.fillStyle = o.done ? '#7dff9a' : '#e2b53a'; ctx.fillRect(x + 10, y + 40, (w - 20) * Math.max(0, Math.min(1, Number(o.progress) || 0)), 8); break; }
-    case 'station-airlock3-seal': { ctx.fillStyle = 'rgba(225,91,79,.25)'; ctx.fillRect(x, y, w, h); ctx.fillStyle = '#e15b4f'; ctx.fillRect(x + w / 2 - 6, y - 10, 12, 8); break; }
-    case 'station-xeno-egg': {
-      const state = o.state || 'closed';
-      ctx.fillStyle = state === 'spent' ? '#3a3a30' : '#5b5a48'; ctx.beginPath(); ctx.ellipse(x + w / 2, y + h * .55, w * .45, h * .45, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = state === 'opening' ? '#d5c56a' : '#2a2a20'; ctx.lineWidth = 2;
-      ctx.beginPath(); for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + Math.PI / 4; ctx.moveTo(x + w / 2, y + h * .2); ctx.lineTo(x + w / 2 + Math.cos(a) * w * .3, y + h * .2 + Math.sin(a) * 8 + (state === 'closed' ? 0 : -6)); } ctx.stroke();
-      if (o.burnt) { ctx.fillStyle = 'rgba(20,12,8,.7)'; ctx.fillRect(x, y + h * .2, w, h * .8); }
-      break;
-    }
-    case 'station-survivor-log': { ctx.fillStyle = '#20272a'; ctx.fillRect(x, y, w, h); ctx.fillStyle = '#06140b'; ctx.fillRect(x + 4, y + 4, w - 8, h - 14); break; }
-    case 'station-kessler-tag': { ctx.fillStyle = '#b8b8ae'; ctx.fillRect(x, y + 2, w - 6, h - 4); ctx.strokeStyle = '#8a8a80'; ctx.beginPath(); ctx.moveTo(x + w - 6, y + h / 2); ctx.lineTo(x + w, y); ctx.stroke(); break; }
-    case 'station-power-router': {
-      ctx.fillStyle = '#20272a'; ctx.fillRect(x, y, w, h);
-      ['airlock', 'lights', 'vents'].forEach((key, index) => { ctx.fillStyle = (o.routes || []).includes(key) ? '#7dff9a' : '#3a4448'; ctx.fillRect(x + 10 + index * 20, y + 14, 14, 30); });
-      break;
-    }
+    case 'station-volunteer-colonist': drawColonyCivilianV188(ctx, { x: x + w / 2, feetY: y + h, row: Math.abs(Math.floor(Number(o.index) || 0)), facing: 1 }, { ImageCtor: o.ImageCtor || globalThis.Image }); break;
     default: break;
   }
 }

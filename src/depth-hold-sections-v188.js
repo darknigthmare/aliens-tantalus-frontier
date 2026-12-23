@@ -17,7 +17,7 @@
 import { qz17HoldLayoutV188, unfitForHoldV188 } from './qz17-level-dressing-v188.js';
 import { blockedByFootprintV188 } from './hub-depth-rooms-v188.js';
 import { selectMissionTemplateV52 } from './mission-levels-v52.js';
-import { colonyC1PlacesV188 } from './colony-level-places-v188.js';
+import { colonyC1PlacesV188, colonyC3PlacesV188, colonyStreetPlacesV188 } from './colony-level-places-v188.js';
 import { stationS1PlacesV188 } from './station-level-places-v188.js';
 import { queensEyriePlacesV188 } from './queens-level-places-v188.js';
 
@@ -147,6 +147,29 @@ const isShipCampaignOfItsOwn = (campaign, world) => {
   return selectMissionTemplateV52({ campaign: { ...campaign, templateId: campaign.templateId }, world: world || {} }) === SHIP_TEMPLATE;
 };
 
+/** The street floor of the colony template between two x, or null when the generated level has none there. */
+function colonyStreetBoundsV188(engine, x0, x1, floorY) {
+  const floor = list(engine?.platforms).some(entry => Math.abs(entry.y - floorY) < 1 && entry.x <= x0 + 40 && entry.x + entry.w >= x0);
+  return floor && x1 - x0 > 300 ? { x0, x1, floorY } : null;
+}
+const STREET_CRATES = Object.freeze({ kind: 'crate-stack', slot: 'freighter-crate-stack', w: 61, h: 92, z: -47, z0: -60, z1: -34 });
+const STREET_DRUMS = Object.freeze({ kind: 'drum-rack', slot: 'freighter-drum-rack', w: 96, h: 52, z: -73, z0: -88, z1: -66 });
+const STREET_MEDICAL = Object.freeze({ kind: 'quarantine-crate', slot: 'quarantine-crate', w: 92, h: 61, z: -67, z0: -86, z1: -54 });
+const wallArt = (id, x0, x1) => ({ id: `colony:${id}`, kind: 'wall-art', x0, x1 });
+/** A street of Port-Méridien played in depth (bible §43.1 and §43.3: quays, centre, north wall). */
+const colonyStreetV188 = ({ id, campaignIds, span, dress }) => Object.freeze({
+  id, spec: 'colony-streets', campaignIds: Object.freeze(campaignIds), zoneId: null, zMin: -80, zMax: 0, doorBand: 20, interactBand: 24, speed: 150,
+  railCovers: true, railCoversAnyZone: true, bigCastes: 'span', deckPerspectiveSpan: 640,
+  bounds(engine) { const s = colonyStreetPlacesV188(engine), { x0, x1 } = span(s, engine); return colonyStreetBoundsV188(engine, x0, x1, s.floorY); },
+  layout(bounds, engine) {
+    const { features, objects } = dress(colonyStreetPlacesV188(engine), engine);
+    const { placed, skipped } = placeHoldPropsV188(objects.map(({ x, ...entry }) => Object.freeze({ ...entry, at: x - bounds.x0 })), bounds,
+      [...holdWallFeaturesV188(engine, bounds), ...features].sort((a, b) => a.x0 - b.x0), this);
+    return { props: placed, bay: null, skipped };
+  },
+  sleeperSlots: Object.freeze([])
+});
+
 // —— Definitions ——
 // z0..z1 footprints and draw z; widths/heights at 51 px/m, depths at ≈ 22 units/m.
 export const DEPTH_HOLD_DEFINITIONS_V188 = Object.freeze([
@@ -229,6 +252,27 @@ export const DEPTH_HOLD_DEFINITIONS_V188 = Object.freeze([
     },
     sleeperSlots: Object.freeze([])
   }),
+  // The three mission streets of §43.3. Objects are street freight of the port [PROPOSÉ positions]; what the levels hang on
+  // the wall (coldroom, scanner arch, infirmary, wall gate, breach) stays readable: tall objects never stand before it.
+  colonyStreetV188({ id: 'colony-north-quay-street', campaignIds: ['story-quai-nord'],
+    span: s => ({ x0: s.drop + 140, x1: s.extraction - 150 }),
+    dress: s => ({ features: [wallArt('shelters', s.warehouse - 160, s.warehouse + 160), wallArt('coldroom', s.streetB - 140, s.streetB + 140)], objects: [
+      { ...STREET_CRATES, id: 'north-quay-freight', labels: ['PM-41', 'PM-42'], x: s.quay - 230 },
+      { ...STREET_DRUMS, id: 'north-quay-drums', x: s.plaza + 170 },
+      { ...STREET_DRUMS, id: 'north-quay-fuel', x: s.streetB + 330 }] }) }),
+  colonyStreetV188({ id: 'colony-c3-centre-street', campaignIds: ['colony-c3'],
+    // From the rear door of the parked M577: the hull itself stands on the rail, outside the depth street.
+    span: (s, engine) => ({ x0: colonyC3PlacesV188(engine).m577 + 230, x1: s.extraction - 150 }),
+    dress: (s, engine) => { const c3 = colonyC3PlacesV188(engine); return { features: [wallArt('scanner', c3.scanner - 60, c3.scanner + 60), wallArt('infirmary', s.streetB - 160, s.streetB + 160)], objects: [
+      { ...STREET_CRATES, id: 'centre-freight', labels: ['PM-07', 'PM-08'], x: s.quay + 200 },
+      { ...STREET_MEDICAL, id: 'centre-triage-crate', x: c3.scanner + 130 },
+      { ...STREET_DRUMS, id: 'centre-drums', x: s.streetB + 330 }] }; } }),
+  colonyStreetV188({ id: 'colony-north-wall-street', campaignIds: ['act5-port-walls', 'act5-evacuation'],
+    span: s => ({ x0: s.drop + 140, x1: s.extraction - 150 }),
+    dress: s => { const wall = s.securityGate ? s.securityGate.x + s.securityGate.w / 2 : 3099; return { features: [wallArt('wall', wall - 60, wall + 60), wallArt('breach', s.warehouse + 60, s.warehouse + 200), wallArt('shelter', s.plaza - 340, s.plaza + 160)], objects: [
+      { ...STREET_CRATES, id: 'wall-freight', labels: ['PM-61', 'PM-62'], x: s.quay - 230 },
+      { ...STREET_DRUMS, id: 'wall-drums', x: s.plaza + 260 },
+      { ...STREET_DRUMS, id: 'wall-road-drums', x: s.pad - 200 }] }; } }),
   // V188 station levels, owner decision 2026-11-23 (S9-1): the docking collar of S1 « L’arrimage », from the west
   // end of the collar floor to the dock bulkhead (station-level-places-v188.js), is a depth corridor like C1; the
   // ring, the reactor deck and the control deck stay side view. Echo-8's dropship stays docked behind the collar

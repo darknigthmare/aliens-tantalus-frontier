@@ -21,6 +21,7 @@ import { colonySpawnXV188 } from './colony-mission-levels-v188.js';
 import { drawColonyCivilianV188, drawWeldSparksV188 } from './colony-level-art-v188.js';
 import { normalizeStoryQuaiNordV188, STORY_QUAI_NORD_MAX_SURVIVORS_V188 } from './story-quai-nord-state-v188.js';
 import { STORY_QUAI_NORD_CAMPAIGN_V188 } from './added-missions-catalog-v188.js';
+import { drawColonyFormV188 } from './colony-level-forms-v188.js';
 
 export { normalizeStoryQuaiNordV188 };
 
@@ -326,10 +327,9 @@ export function withStoryQuaiNordV188(Base) {
       const p = q.places, pr = q.progress, y = p.floorY;
       ctx.save();
       try {
-        if (!pr.stretcher) { ctx.fillStyle = '#8a8f86'; ctx.fillRect(p.stretcher - 40, y - 22, 80, 8); ctx.fillRect(p.stretcher - 36, y - 14, 4, 14); ctx.fillRect(p.stretcher + 32, y - 14, 4, 14); }
-        ctx.fillStyle = pr.opened ? '#1a2024' : '#5b6266'; ctx.fillRect(p.coldroom - 46, y - 130, 92, 130);
-        ctx.fillStyle = '#e8e6dc'; for (let i = 0; i < 4; i++) ctx.fillRect(p.coldroom - 34, y - 112 + i * 14, 50 - i * 6, 3);
-        ctx.fillStyle = '#2f3a2e'; ctx.fillRect(p.generator - 30, y - 70, 60, 70); ctx.fillStyle = pr.power >= 1 ? '#5fd18b' : '#e15b4f'; ctx.fillRect(p.generator - 8, y - 62, 16, 8);
+        if (!pr.stretcher) drawColonyFormV188(ctx, 'quay-stretcher', p.stretcher - 45, y - 26, 90, 26);
+        drawColonyFormV188(ctx, 'quay-coldroom', p.coldroom - 46, y - 130, 92, 130, { opened: pr.opened });
+        drawColonyFormV188(ctx, 'quay-generator', p.generator - 30, y - 70, 60, 70, { power: pr.power >= 1 });
         if (q.runtime.holding && !q.runtime.holding.paused) drawWeldSparksV188(ctx, p.generator, y - 50, this.mission?.elapsed || 0, .6);
         for (const entry of pr.survivors) if (entry.state === 'follow') drawColonyCivilianV188(ctx, { x: entry.x, feetY: y, row: entry.row, pose: entry.moving ? 'walk' : 'idle', facing: entry.facing || 1 });
       } finally { ctx.restore(); }
