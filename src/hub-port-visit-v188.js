@@ -2,6 +2,7 @@
 // of `hub-port-meridien-v90.js` (same floor, props, colliders, shop) with the hour of the ship's clock and the
 // inhabitants of `port-life-v188.js`. The quay's own mission state is neither read nor written, nothing is saved.
 import { HubGame as PlayerRenderer } from './hub-game.js';
+import { HubGame as PhysicalHub } from './hub-v71-runtime.js';
 import { createPortMeridienV90, PORT_RECEIPT_V90, PORT_CIVILIANS_SAFE_V188 } from './port-meridien-v90.js';
 import { PORT_SCENE_V188 } from './hub-port-meridien-v90.js';
 import { depthToScreenOffsetV188 } from './hub-depth-rooms-v188.js';
@@ -9,8 +10,10 @@ import { PROLOGUE_ART_V188, PROLOGUE_ART_SOURCE_RECTS_V188, PROLOGUE_ART_ANCHORS
 import { AsphodeleHubAssetLoaderV188, drawAsphodeleActorV188 } from './asphodele-hub-slots-v188.js';
 import { PORT_PHASES_V188, portPhaseV188, portClockTextV188, createPortCrowdV188, stepPortCrowdV188, nearestPortResidentV188, getPortResidentV188, portVisitTextV188 } from './port-life-v188.js';
 import { currentLanguageV185 } from './i18n-v185.js';
-import { PORT_PLAN_ENTRY_V188, PORT_PLAN_SPEED_V188, PORT_PLAN_SCALE_V188, createPortGridV188, createPortPlanCrowdV188, portPlanBlocksV188, portPlanContactV188, portPlanTextV188, stepPortPlanCrowdV188, stepPortWalkerV188 } from './port-plan-v188.js';
+import { getPortBuildingV188, portDoorV188, PORT_PLAN_ENTRY_V188, PORT_PLAN_SPEED_V188, PORT_PLAN_SCALE_V188, createPortGridV188, createPortPlanCrowdV188, portPlanBlocksV188, portPlanContactV188, portPlanTextV188, stepPortPlanCrowdV188, stepPortWalkerV188 } from './port-plan-v188.js';
 import { PORT_PLAN_WORLD_PX_V188, drawPortPlanHudV188, drawPortPlanLightV188, drawPortPlanRainV188, drawPortPlanV188, portPlanToScreenV188 } from './port-plan-art-v188.js';
+import { PORT_INTERIORS_V188, createPortInteriorCrowdV188, portInteriorContactV188, portInteriorDepthRoomV188, portInteriorGeometryV188, portInteriorStateV188 } from './port-interiors-v188.js';
+import { createPortInteriorArtV188 } from './port-interiors-art-v188.js';
 
 export const PORT_VISIT_RETURN_X_V188 = 188, PORT_VISIT_BOARD_X_V188 = 2310, PORT_VISIT_POST_REACH_V188 = 60;
 export const PORT_VISIT_COLONY_X_V188 = 2474; // the passage up to the colony, at the east end of the quay
@@ -29,7 +32,7 @@ export function withPortVisitV188(Base) {
     start(state = {}, options = {}) {
       const visit = options.portVisitV188 && !options.editorProject ? options.portVisitV188 : null;
       this.portVisitV188 = visit ? { hour: Number(visit.hour) || 0, phase: portPhaseV188(visit.hour) } : null;
-      this.portPlanV188 = null; this.portPlanViewV188 = visit?.plan || null;
+      this.portPlanV188 = this.portInteriorV188 = null; this.portPlanViewV188 = visit?.plan || null;
       this.portCrowdV188 = visit ? createPortCrowdV188(visit.hour) : null;
       if (visit) this.preloadPortVisitV188();
       super.start(state, visit ? { ...options, openingV88: { ...options.openingV88, phase: 'ready' }, onboardingV84: { ...options.onboardingV84, phase: 'complete' },
@@ -52,6 +55,8 @@ export function withPortVisitV188(Base) {
     portVisitContactV188() {
       if (this.isPortPlanV188()) { const contact = portPlanContactV188(this.portPlanV188.marine, this.portPlanV188.crowd, this.portPlanV188.view, language());
         return contact?.person ? { ...contact, description: `${portVisitTextV188('talk', language())} ${getPortResidentV188(contact.person).name.toUpperCase()}` } : contact; }
+      if (this.isPortInteriorV188()) { const { x, y, w, h, depthZ, grounded, climbing } = this.player;
+        return grounded && !climbing ? portInteriorContactV188(this.portInteriorV188.id, { x: x + w / 2, y: y + h, z: Number(depthZ) || 0 }, this.portInteriorV188.crowd, language()) : null; }
       if (!this.isPortVisitV188() || !this.player?.grounded || this.player.climbing || this.player.y + this.player.h < FLOOR - 5) return null;
       const marine = { x: this.player.x + this.player.w / 2, z: Number(this.player.depthZ) || 0 };
       const actor = nearestPortResidentV188(this.portCrowdV188, marine);
@@ -62,7 +67,7 @@ export function withPortVisitV188(Base) {
       return null;
     }
     // —— The colony on the ground plane (spec 026): same visit, other camera ——
-    isPortPlanV188() { return Boolean(this.portPlanV188 && this.isPortVisitV188()); }
+    isPortPlanV188() { return Boolean(this.portPlanV188 && !this.portInteriorV188 && this.isPortVisitV188()); }
     enterPortPlanV188() {
       if (!this.portPlanViewV188 || this.isPortPlanV188()) return false;
       const view = this.portPlanViewV188, blocks = portPlanBlocksV188(view), grid = createPortGridV188(blocks);
@@ -74,6 +79,27 @@ export function withPortVisitV188(Base) {
       if (!this.portPlanV188) return false; const { quay } = this.portPlanV188;
       Object.assign(this.player, { x: quay.x, depthZ: quay.depthZ, facing: -1, vx: 0 }); this.portPlanV188 = null; this.keys.clear(); this.statusKey = ''; this.emitStatus(); return true;
     }
+    // —— The five interiors (T2606): the hub's own side-on locomotion in another section; the plan waits outside ——
+    isPortInteriorV188() { return Boolean(this.portInteriorV188 && this.isPortVisitV188()); }
+    enterPortInteriorV188(id) {
+      const place = PORT_INTERIORS_V188[id]; if (!place || !this.isPortPlanV188()) return false;
+      const { view } = this.portPlanV188, state = portInteriorStateV188(id, view);
+      this.portInteriorV188 = { id, state, crowd: createPortInteriorCrowdV188(id, view), geometry: portInteriorGeometryV188(id), age: 0,
+        art: createPortInteriorArtV188(id, state, { light: this.portLightV188(), phase: this.portVisitV188.phase, language: language() }) };
+      this.placePortMarineV188(place.exit + 34, 1); this.annexCameraV71.x = 0; return true;
+    }
+    leavePortInteriorV188() {
+      if (!this.portInteriorV188) return false; const door = portDoorV188(getPortBuildingV188(this.portInteriorV188.id));
+      this.portInteriorV188 = null; Object.assign(this.portPlanV188.marine, { x: door.x, y: door.y, moving: false }); this.placePortMarineV188(PORT_VISIT_COLONY_X_V188, 1); return true;
+    }
+    placePortMarineV188(center, facing) {
+      Object.assign(this.player, { x: center - this.player.w / 2, y: FLOOR - this.player.h, depthZ: -30, facing, vx: 0, vy: 0, grounded: true, climbing: false, crouching: false });
+      this.keys.clear(); this.jumpQueued = 0; this.statusKey = ''; this.emitStatus();
+    }
+    currentAnnexV71() { return this.isPortInteriorV188() ? this.portInteriorV188.geometry : super.currentAnnexV71?.(); }
+    depthRoomV188() { return this.isPortInteriorV188() ? portInteriorDepthRoomV188(this.portInteriorV188.id) : super.depthRoomV188?.() ?? null; }
+    depthLadderV188() { if (!this.isPortInteriorV188()) return super.depthLadderV188?.() ?? null; const x = this.player.x + this.player.w / 2; return this.portInteriorV188.geometry.ladders.find(entry => x >= entry.x - 6 && x <= entry.x + entry.w + 6) || null; }
+    portArmoryShopContactV169() { return this.isPortInteriorV188() ? null : super.portArmoryShopContactV169?.() ?? null; }
     stepPortPlanV188(delta) {
       const dt = Math.max(0, Math.min(.1, Number(delta) || 0)), plan = this.portPlanV188, held = this.keys, on = (...codes) => codes.some(code => held.has(code));
       this.animationTime += dt; const dx = Number(on('KeyD', 'ArrowRight')) - Number(on('KeyA', 'ArrowLeft')), dy = Number(on('KeyS', 'ArrowDown')) - Number(on('KeyW', 'ArrowUp')), run = on('ShiftLeft', 'ShiftRight');
@@ -90,6 +116,8 @@ export function withPortVisitV188(Base) {
       const contact = this.portVisitContactV188();
       if (contact?.action === 'port-visit:colony') return this.enterPortPlanV188();
       if (contact?.action === 'port-visit:quay') return this.leavePortPlanV188();
+      if (contact?.action.startsWith('port-visit:inside:')) return this.enterPortInteriorV188(contact.action.slice(18));
+      if (contact?.action === 'port-visit:outside') return this.leavePortInteriorV188();
       if (contact) { this.onAction?.(contact); return true; }
       if (this.isPortPlanV188()) return false;
       return super.interact(); // the ladder and the open shop keep their own contact
@@ -103,6 +131,7 @@ export function withPortVisitV188(Base) {
     update(delta) {
       if (this.isPortPlanV188()) { if (this.running && this.player) this.stepPortPlanV188(delta); return; }
       super.update(delta);
+      if (this.isPortInteriorV188()) { const inside = this.portInteriorV188; if (this.running && this.player) { inside.age += Math.max(0, Number(delta) || 0); stepPortCrowdV188(inside.crowd, delta, { x: this.player.x + this.player.w / 2, z: Number(this.player.depthZ) || 0 }); } return; }
       if (this.isPortVisitV188() && this.running && this.player) stepPortCrowdV188(this.portCrowdV188, delta, { x: this.player.x + this.player.w / 2, z: Number(this.player.depthZ) || 0 });
     }
     statusPrompt() {
@@ -117,16 +146,18 @@ export function withPortVisitV188(Base) {
       if (!this.isPortVisitV188()) return super.emitStatus();
       if (!this.player) return;
       const lang = language();
-      this.onStatus({ deck: this.state.deck, deckName: portVisitTextV188('ground', lang), roomId: 'port-meridien-quay', roomName: this.isPortPlanV188() ? portPlanTextV188('room', lang) : portVisitTextV188('room', lang),
+      this.onStatus({ deck: this.state.deck, deckName: portVisitTextV188('ground', lang), roomId: this.isPortInteriorV188() ? this.portInteriorV188.geometry.id : 'port-meridien-quay', roomName: this.isPortInteriorV188() ? getPortBuildingV188(this.portInteriorV188.id).name[lang] : this.isPortPlanV188() ? portPlanTextV188('room', lang) : portVisitTextV188('room', lang),
         health: this.player.health, threats: 0, prompt: this.statusPrompt(), route: { source: 'PORT-MÉRIDIEN', nodeCount: 1 } });
     }
     getSnapshot() {
       if (!this.isPortVisitV188()) return super.getSnapshot();
+      if (this.isPortInteriorV188()) { const { id, state, crowd } = this.portInteriorV188; return { ...super.getSnapshot(), portInteriorV188: { id, ...state, people: crowd.map(actor => actor.id) } }; }
       const plan = this.portPlanV188; if (plan) return { ...super.getSnapshot(), portPlanV188: { x: plan.marine.x, y: plan.marine.y, people: plan.crowd.length } };
       return { ...super.getSnapshot(), portVisitV188: { ...this.portVisitV188, residents: this.portCrowdV188.map(({ id, x, z, moving }) => ({ id, x: Math.round(x), z, moving })) } };
     }
 
     draw() {
+      if (this.isPortInteriorV188()) return this.drawPortInteriorV188();
       if (!this.isPortPlanV188()) return super.draw();
       if (!this.ctx || !this.player) return;
       const ctx = this.ctx, plan = this.portPlanV188, light = this.portLightV188(), time = this.animationTime || 0, reduced = Boolean(this.reducedMotion), lang = language(), at = portPlanToScreenV188(plan.marine.x, plan.marine.y), { w, h } = PORT_PLAN_WORLD_PX_V188;
@@ -139,6 +170,19 @@ export function withPortVisitV188(Base) {
       if (Math.floor(plan.view.day) % 3 !== 0) drawPortPlanRainV188(ctx, camera, time, reduced);
       drawPortPlanHudV188(ctx, plan, { marine: plan.marine, title: portPlanTextV188('title', lang), line: this.portVisitHeaderV188().line, language: lang });
       this.drawSinglePromptV71(ctx, this.statusPrompt()); ctx.restore();
+    }
+
+    drawPortInteriorV188() {
+      if (!this.ctx || !this.player) return;
+      const ctx = this.ctx, { id, art, crowd, age } = this.portInteriorV188, camera = this.annexCameraV71.x, time = this.animationTime || 0, still = Boolean(this.reducedMotion), lang = language();
+      const items = crowd.map(actor => ({ z: actor.z, draw: () => this.drawPortFigureV188(ctx, actor, actor.x, FLOOR + depthToScreenOffsetV188(actor.z) + (actor.seated ? actor.h < 70 ? 8 : 21 : 0)) }));
+      items.push({ z: Number(this.player.depthZ) || 0, draw: () => { const offset = depthToScreenOffsetV188(this.player.depthZ); this.player.y += offset; try { PlayerRenderer.prototype.drawPlayer.call(this, ctx); } finally { this.player.y -= offset; } } });
+      ctx.save(); ctx.clearRect(0, 0, 1280, 720);
+      art.draw(ctx, { camera, time, still, items, images: this.portImagesV90, sky: this.portLightV188() === 'day' ? null : this.portVisitImageV188(NIGHT_SKY), rain: Math.floor(this.portPlanViewV188.day) % 3 !== 0 });
+      ctx.fillStyle = 'rgba(2,9,12,.90)'; ctx.fillRect(18, 18, 620, 66); ctx.font = '700 18px ui-monospace, monospace'; ctx.fillStyle = '#dce9dd'; ctx.fillText(`PORT-MÉRIDIEN // ${getPortBuildingV188(id).name[lang]}`, 34, 45);
+      ctx.font = '600 13px ui-monospace, monospace'; ctx.fillStyle = '#edcf92'; ctx.fillText(this.portVisitHeaderV188().line, 34, 69);
+      ctx.save(); if (this.player.y + this.player.h + depthToScreenOffsetV188(this.player.depthZ) >= 650) ctx.translate(0, 102 - 662); PhysicalHub.prototype.drawSinglePromptV71.call(this, ctx, this.statusPrompt()); ctx.restore();
+      if (age < .3 && !still) { ctx.fillStyle = `rgba(0,0,0,${1 - age / .3})`; ctx.fillRect(0, 0, 1280, 720); } ctx.restore();
     }
 
     // —— Drawing, called by the quay's own pass ——

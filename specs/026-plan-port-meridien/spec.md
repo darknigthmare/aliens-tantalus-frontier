@@ -9,6 +9,10 @@
 - **Lumière** : jour, soir, nuit ; réverbères sur batterie (un sur trois) avant le premier niveau d'énergie. Pluie deux jours sur trois.
 - **Sauvegarde** : rien n'est écrit. Le plan lit la colonie et l'horloge.
 
-Dimensions, disposition, postes, vitesses et textes sont [PROPOSÉ].
+- **Intérieurs (T2606)** : infirmerie, salle commune, processeur, entrepôt, abri. `E` à la porte entre, la sortie ramène devant cette porte. Coupe latérale à l'échelle du quai (51 px par mètre) ; longueur = façade + profondeur du bâtiment (la coupe tourne l'angle), hauteur = celle du bâtiment ; l'abri est sous terre. Déplacement du quai (marche, profondeur, saut, échelle). Fiche du bâtiment au panneau d'entrée, trois ou quatre choses à regarder par lieu.
+- **Qui est dedans** : `PORT_INTERIOR_POSTS_V188`, aux mêmes heures que les postes du plan ; une personne à l'intérieur n'est plus devant la porte.
+- **État vu dedans** : celui du chantier lié (abîmé, 1 à 3, travaux). La salle commune n'a pas de chantier : elle suit la moyenne des sept.
 
-**Limites.** Personnages dessinés de profil (les planches existantes) : il n'y a pas de vue de dos ni de face. Les bâtiments se regardent de l'extérieur ; leurs intérieurs V1 et les rues V2 restent à faire.
+Dimensions, disposition, postes, vitesses, décors et textes sont [PROPOSÉ].
+
+**Limites.** Personnages dessinés de profil (les planches existantes) : il n'y a pas de vue de dos ni de face. Les rues V2 restent à faire. Les autres bâtiments se regardent de l'extérieur. Le hub n'a pas de lecture de manette : clavier et tactile seulement, comme au quai.

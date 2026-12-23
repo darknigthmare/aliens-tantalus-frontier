@@ -5,12 +5,12 @@ import { PORT_PLAN_SCALE_V188 as M, PORT_PLAN_PITCH_V188 as P, PORT_PLAN_SIZE_V1
 const GY = M * P.ground, GZ = M * P.height, TAU = Math.PI * 2;
 export const portPlanToScreenV188 = (x, y, z = 0) => ({ x: x * M, y: y * GY - z * GZ });
 export const PORT_PLAN_WORLD_PX_V188 = Object.freeze({ w: SIZE.w * M, h: SIZE.h * GY });
-const hash = (a, b = 0) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return v - Math.floor(v); };
-const canvas = (w, h) => { const c = globalThis.document?.createElement?.('canvas'); if (!c) return null; c.width = Math.ceil(w); c.height = Math.ceil(h); return c; };
-const mix = (hex, k) => { const n = parseInt(hex.slice(1), 16), f = v => Math.max(0, Math.min(255, Math.round(v * k))); return `rgb(${f(n >> 16)},${f(n >> 8 & 255)},${f(n & 255)})`; };
-const rect = (c, color, x, y, w, h) => { c.fillStyle = color; c.fillRect(x, y, w, h); };
+export const hash = (a, b = 0) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return v - Math.floor(v); };
+export const canvas = (w, h) => { const c = globalThis.document?.createElement?.('canvas'); if (!c) return null; c.width = Math.ceil(w); c.height = Math.ceil(h); return c; };
+export const mix = (hex, k) => { const n = parseInt(hex.slice(1), 16), f = v => Math.max(0, Math.min(255, Math.round(v * k))); return `rgb(${f(n >> 16)},${f(n >> 8 & 255)},${f(n & 255)})`; };
+export const rect = (c, color, x, y, w, h) => { c.fillStyle = color; c.fillRect(x, y, w, h); };
 /** Grain, streaks and rust on a metal surface. */
-function weather(c, x, y, w, h, seed, amount = 1) {
+export function weather(c, x, y, w, h, seed, amount = 1) {
   for (let i = 0; i < w * h / 210 * amount; i++) { const a = hash(seed + i, 1), b = hash(seed + i, 2); rect(c, a > .5 ? 'rgba(0,0,0,.09)' : 'rgba(255,240,215,.05)', x + a * w, y + b * h, 1 + hash(i, seed) * 3, 1); }
   for (let i = 0; i < w / 26 * amount; i++) { const sx = x + hash(seed, i) * w, sh = h * (.2 + hash(i, seed + 3) * .7); const g = c.createLinearGradient(0, y, 0, y + sh); g.addColorStop(0, 'rgba(58,34,18,.36)'); g.addColorStop(1, 'rgba(58,34,18,0)'); c.fillStyle = g; c.fillRect(sx, y, 1.5 + hash(i, 9) * 2.5, sh); }
 }

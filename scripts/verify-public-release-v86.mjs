@@ -974,6 +974,7 @@ const FORGE_TOOLING_V140 = new Set([
   'scripts/verify-zero-gravity-v188.mjs',
   'scripts/verify-body-effort-v188.mjs',
   'scripts/verify-port-plan-v188.mjs',
+  'scripts/verify-port-interiors-v188.mjs',
   'specs/026-plan-port-meridien/spec.md', 'specs/026-plan-port-meridien/tasks.md',
   'scripts/verify-placed-mines-v188.mjs',
   'scripts/verify-secondary-fire-coop-v188.mjs',

@@ -144,6 +144,7 @@ import { advanceGalaxy, resolveHubCrisisEvent } from './world-crisis.js';
 import { withHubDepthRoomsV188 } from './hub-depth-runtime-v188.js';
 import { portPlanViewV188, portBuildingCardV188 } from './port-plan-v188.js';
 import { portPortraitLoaderV188 } from './port-portraits-v188.js';
+import { portInteriorLookCardV188 } from './port-interiors-v188.js';
 import { withPortVisitV188 } from './hub-port-visit-v188.js';
 import { portVisitStatusV188, portVisitTextV188, portResidentCardV188, portBoardV188 } from './port-life-v188.js';
 import { TitleVfxV188 } from './title-vfx-v188.js';
@@ -2247,7 +2248,7 @@ function handlePortVisitV188(interaction) {
     portVisitOwnerV188 = null; hubEngine.stop(false); showView('hub');
     toast(portVisitTextV188('returned', lang)); return true;
   }
-  const card = action === 'talk' ? portResidentCardV188(saveSystem.data, id, hubEngine.portVisitV188.hour, lang) : action === 'board' ? portBoardV188(saveSystem.data, lang) : action === 'building' ? portBuildingCardV188(saveSystem.data, id, lang) : null;
+  const card = action === 'talk' ? portResidentCardV188(saveSystem.data, id, hubEngine.portVisitV188.hour, lang) : action === 'board' ? portBoardV188(saveSystem.data, lang) : action === 'building' ? portBuildingCardV188(saveSystem.data, id, lang) : action === 'look' ? portInteriorLookCardV188(saveSystem.data, id, lang) : null;
   if (!card) return false;
   const portraitV188 = action === 'talk' ? portPortraitLoaderV188(id, hubEngine.portLightV188(), (ctx, actor, x, feetY) => hubEngine.drawPortFigureV188(ctx, actor, x, feetY)) : null;
   hubEngine.pause();
