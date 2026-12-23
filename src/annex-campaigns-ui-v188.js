@@ -3,7 +3,8 @@
 import { annexCampaignV188, annexSnapshotV188, annexBeatV188, settleAnnexBeatV188, annexCallDueV188, receiveAnnexCallV188, annexCallPendingV188, annexUpkeepDueV188, syncAnnexRoutesV188, syncAnnexCrisesV188 } from './annex-campaigns-v188.js';
 import { mireProtocolsOwnedV188, mireProtocolV188, chooseMireProtocolV188 } from './mire-protocols-v188.js';
 import { worldMissionSnapshotV188, worldMissionReturnV188, readWorldMissionReturnV188 } from './world-missions-state-v188.js';
-import { AnnexSceneLoaderV188, ANNEX_CALL_CINEMATICS_V188 } from './annex-cinematics-v188.js';
+import { ANNEX_CALL_CINEMATICS_V188 } from './annex-cinematics-v188.js';
+import { AnnexSceneLoaderV188 } from './annex-scene-plates-v188.js';
 
 const WORDS = { fr: { waiting: 'Un appel attend une réponse.', read: 'LIRE L’APPEL', close: 'FERMER', world: 'MISSIONS HORS CAMPAGNE', here: 'En orbite ici', none: 'Rien à faire dans cette orbite.', away: 'Ailleurs', later: 'à venir', protocol: 'PROTOCOLE MIRE', noProtocol: 'Aucun protocole', protocolHint: 'Un seul protocole à la fois. Il s’applique à la prochaine mission.', sites: 'mondes ont encore un contrat à offrir : un par monde visité.' },
   en: { waiting: 'A call is waiting for an answer.', read: 'READ THE CALL', close: 'CLOSE', world: 'MISSIONS OUTSIDE THE CAMPAIGNS', here: 'In this orbit', none: 'Nothing to do in this orbit.', away: 'Elsewhere', later: 'to come', protocol: 'MIRE PROTOCOL', noProtocol: 'No protocol', protocolHint: 'One protocol at a time. It applies to the next mission.', sites: 'worlds still have a contract to offer: one for each world you visit.' } };
@@ -96,7 +97,7 @@ export function createAnnexCampaignsUiV188({ document = globalThis.document, sav
     const entry = worldMissionReturnV188(save(), lang());
     if (!entry || !commitCandidate(readWorldMissionReturnV188)) return false;
     open = true;
-    const dialog = () => { if (!openDialog({ language: lang(), loader, slot: `annex-${entry.art}`, title: entry.title, text: tied(entry.text), options: [{ id: 'close', label: WORDS[lang()].close }], onChoose: () => null, onClose: done })) open = false; };
+    const dialog = () => { if (!openDialog({ language: lang(), loader, slot: `annex-${entry.art}@${entry.worldId || ''}`, title: entry.title, text: tied(entry.text), options: [{ id: 'close', label: WORDS[lang()].close }], onChoose: () => null, onClose: done })) open = false; };
     // §26.1 rule 2: the archives that end where their sources end cut to black first, every time.
     if (/^— (?:MODÈLE INTERROMPU|MODEL INTERRUPTED)/.test(entry.text)) void Promise.resolve(playCinematic('cin-mire-interrompu', { once: false, record: false })).then(dialog, dialog); else dialog();
     return true;

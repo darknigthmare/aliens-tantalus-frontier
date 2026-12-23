@@ -9,7 +9,8 @@ import { buildDevCatalogV188 } from '../devtools/dev-catalog-v188.js';
 import * as A from '../src/annex-campaigns-v188.js';
 import { ANNEX_CAMPAIGNS_V188, ANNEX_MISSIONS_V188, annexMissionPairsV188 } from '../src/annex-missions-v188.js';
 import { ANNEX_WORLDS_V188, ANNEX_WORLD_PAIRS_V188 } from '../src/annex-worlds-v188.js';
-import { ANNEX_CINEMATICS_V188, ANNEX_CINEMATIC_IDS_V188, ANNEX_CALL_CINEMATICS_V188, ANNEX_SCENE_IDS_V188, AnnexSceneLoaderV188, drawAnnexSceneV188 } from '../src/annex-cinematics-v188.js';
+import { ANNEX_CINEMATICS_V188, ANNEX_CINEMATIC_IDS_V188, ANNEX_CALL_CINEMATICS_V188, ANNEX_SCENE_IDS_V188, drawAnnexSceneV188 } from '../src/annex-cinematics-v188.js';
+import { AnnexSceneLoaderV188 } from '../src/annex-scene-plates-v188.js';
 import { CINEMATICS_V188 } from '../src/story-cinematics-v188.js';
 import { ANNEX_CREW_QUESTS_V188 } from '../src/annex-crew-quests-v188.js';
 import { acceptCrewQuestV188, answerCrewQuestStepV188, applyCrewQuestOperationResultV188, crewQuestActionsV188, turnInCrewQuestV188 } from '../src/crew-quests-v188.js';
@@ -151,7 +152,7 @@ test('every cinematic named by a campaign exists, is bilingual and draws; every 
   assert.deepEqual([...named].sort(), [...ANNEX_CINEMATIC_IDS_V188].sort(), 'none missing, none orphaned');
   for (const id of ANNEX_CINEMATIC_IDS_V188) { assert.equal(CINEMATICS_V188[id], ANNEX_CINEMATICS_V188[id]); for (const shot of CINEMATICS_V188[id].shots) { if (shot.caption) both(shot.caption, id); if (shot.line) both(shot.line.text, id); if (shot.kind === 'annex-shot') assert.ok(ANNEX_SCENE_IDS_V188.includes(shot.scene), shot.scene); } }
   for (const scene of ANNEX_SCENE_IDS_V188) for (const progress of [0, .5, 1]) { calls.length = 0; assert.equal(drawAnnexSceneV188(ctx, scene, progress, 1), true); assert.ok(calls.length > (progress ? 12 : 3), scene); for (const [key, args] of calls) for (const value of args) if (typeof value === 'number') assert.ok(Number.isFinite(value), `${scene} ${String(key)}`); }
-  const loader = new AnnexSceneLoaderV188(); for (const art of new Set(ANNEX_CAMPAIGNS_V188.flatMap(def => [def.art, def.ending.art, ...def.choices.map(choice => choice.art), ...def.missions.map(entry => entry.art)]).filter(Boolean))) { calls.length = 0; assert.equal(loader.draw(ctx, `annex-${art}`, 640, 280), true); assert.ok(calls.length > 20, art); }
+  const loader = new AnnexSceneLoaderV188({ ImageCtor: class { complete = true; naturalWidth = 1774; naturalHeight = 887; } }); for (const art of new Set(ANNEX_CAMPAIGNS_V188.flatMap(def => [def.art, def.ending.art, ...def.choices.map(choice => choice.art), ...def.missions.map(entry => entry.art)]).filter(Boolean))) { const slot = `annex-${art}`; loader.preload([slot]); calls.length = 0; assert.equal(loader.draw(ctx, slot, 640, 280), true); assert.ok(calls.some(([key]) => key === 'drawImage'), art); }
 });
 
 test('the English screens have a translation for every name and text of the campaigns and worlds', async () => {

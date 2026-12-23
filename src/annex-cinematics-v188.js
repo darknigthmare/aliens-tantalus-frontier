@@ -168,23 +168,3 @@ export function drawAnnexSceneV188(ctx, scene, progress, time, W = 1280, H = 720
   return true;
 }
 export const ANNEX_SCENE_IDS_V188 = Object.freeze(Object.keys(SCENES));
-
-// —— Pictures of the dialogs: the set pieces of the mission they talk about ——
-const BACKDROPS = Object.freeze({ caravan: ['#5b4027', '#c79a5a'], relay: ['#4a3522', '#a9773f'], farm: ['#5b4027', '#d2a566'], desert: ['#5b4027', '#c79a5a'], altar: ['#3c5344', '#a3b07e'], jungle: ['#33493c', '#93a676'], snow: ['#53656f', '#d5e0e6'], rift: ['#2a2118', '#7a5c3c'], asteroid: ['#05070b', '#141a22'], road: ['#1a2126', '#4d5a5e'], reef: ['#0c1c24', '#2f5a63'], burrow: ['#4a2a1c', '#b0683c'], deadhive: ['#1a1512', '#4a3c30'], overgrown: ['#1f2f26', '#6f8462'], temple: ['#26382c', '#82946a'], hunt: ['#3a2c22', '#8f7a56'], swamp: ['#2b3528', '#7f8a5e'], crater: ['#1b2024', '#525c60'], shaft: ['#53656f', '#cfdbe2'], pier: ['#1c2c36', '#5c7f8c'] });
-const ALIAS = Object.freeze({ desert: 'caravan', armoury: 'server' });
-export class AnnexSceneLoaderV188 {
-  preload() {}
-  subscribe() { return () => {}; }
-  draw(ctx, slot, width, height) {
-    if (!ctx?.fillRect) return false;
-    const art = String(slot || '').replace(/^annex-/, ''), set = ANNEX_SETS_V188[ALIAS[art] || art] || ANNEX_SETS_V188.relay, [top, low] = BACKDROPS[art] || ['#0a1012', '#273236'];
-    ctx.save();
-    try {
-      ctx.scale(width / 1280, height / 560); sky(ctx, 1280, 560, top, low); box(ctx, 'rgba(8,10,11,.72)', 0, 480, 1280, 80);
-      const seen = set.slice(0, 7), scale = 1.35;
-      for (const [index, [id, , size]] of seen.entries()) drawAnnexPieceV188(ctx, id, 90 + index * (1100 / Math.max(1, seen.length - 1)), 490 + (index % 2) * 26, (size || 1) * scale);
-      const g = ctx.createRadialGradient?.(640, 280, 200, 640, 280, 760); if (g) { g?.addColorStop(0, 'rgba(0,0,0,0)'); g?.addColorStop(1, 'rgba(0,0,0,.6)'); ctx.fillStyle = g; ctx.fillRect(0, 0, 1280, 560); }
-    } finally { ctx.restore(); }
-    return true;
-  }
-}

@@ -83,7 +83,7 @@ export function applyWorldMissionResultV188(save, { success = false, campaignId 
 /** The return line to show, or null: { id, art, title, text }. */
 export function worldMissionReturnV188(save, language = 'fr') {
   const id = normalizeWorldMissionsV188(save?.worldMissionsV188).unread, spec = id && worldMissionSpecV188(id, worldMissionVariantV188(save, id));
-  return spec?.returned ? Object.freeze({ id, art: spec.art, title: spec.title[L(language)], text: spec.returned[L(language)] }) : null;
+  return spec?.returned ? Object.freeze({ id, art: spec.art, worldId: spec.worldId, title: spec.title[L(language)], text: spec.returned[L(language)] }) : null;
 }
 export function readWorldMissionReturnV188(save) { const state = normalizeWorldMissionsV188(save.worldMissionsV188); if (!state.unread) return false; save.worldMissionsV188 = { ...state, unread: null }; return true; }
 

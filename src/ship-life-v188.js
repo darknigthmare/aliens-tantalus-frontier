@@ -97,35 +97,3 @@ export function crewTimeRecordV188(save, crewId, language = 'fr') {
   return en ? `${lived} days lived aboard, ${gap.sleptDays} in hypersleep. ${outside} days have passed in the colonies.`
     : `${lived} jours vécus à bord, ${gap.sleptDays} en hypersommeil. ${outside} jours ont passé dans les colonies.`;
 }
-
-// —— Pictures of the quests that had none: primitives, no bitmap ——
-const box = (ctx, color, x, y, w, h) => { ctx.fillStyle = color; ctx.fillRect(x, y, w, h); };
-const MOTIFS = Object.freeze({
-  'life-mess'(ctx, w, h) {
-    box(ctx, '#11181b', 0, 0, w, h); box(ctx, '#1b2529', 0, 0, w, h * .62);
-    for (let x = 0; x < w; x += 80) box(ctx, '#0d1315', x, 0, 3, h * .62);
-    for (const x of [w * .22, w * .5, w * .78]) { box(ctx, '#e8d9a8', x - 34, 14, 68, 5); ctx.fillStyle = 'rgba(232,217,168,.07)'; ctx.beginPath(); ctx.moveTo(x - 34, 19); ctx.lineTo(x + 34, 19); ctx.lineTo(x + 110, h); ctx.lineTo(x - 110, h); ctx.fill(); }
-    box(ctx, '#5a666a', w * .1, h * .66, w * .8, 12); box(ctx, '#2f393c', w * .16, h * .66 + 12, 10, h * .24); box(ctx, '#2f393c', w * .82, h * .66 + 12, 10, h * .24);
-    for (let i = 0; i < 5; i += 1) { const x = w * .16 + i * w * .145; box(ctx, i === 4 ? '#3e484b' : '#98a5a6', x, h * .66 - 7, 62, 7); if (i < 4) { box(ctx, '#7a5a34', x + 8, h * .66 - 13, 20, 6); box(ctx, '#c9cfc9', x + 40, h * .66 - 19, 11, 12); } }
-    box(ctx, '#313c40', w * .08, h * .84, w * .84, 9);
-  },
-  'life-armory'(ctx, w, h) {
-    box(ctx, '#0f1416', 0, 0, w, h); box(ctx, '#1d2629', 24, 24, w * .54, h - 48);
-    for (let row = 0; row < 3; row += 1) { const y = 46 + row * 66; box(ctx, '#33403f', 34, y + 40, w * .54 - 20, 6);
-      for (let i = 0; i < 9; i += 1) { box(ctx, '#56635f', 44 + i * 34, y + 6, 20, 34); box(ctx, '#c9b36a', 44 + i * 34, y + 6, 20, 5); box(ctx, '#7c8a84', 48 + i * 34, y + 16, 12, 3); } }
-    box(ctx, '#07100b', w * .62, 34, w * .33, h - 84); ctx.strokeStyle = '#2f7a4c'; ctx.lineWidth = 2; ctx.strokeRect(w * .62, 34, w * .33, h - 84);
-    for (let i = 0; i < 9; i += 1) box(ctx, i === 5 ? '#d8b24a' : 'rgba(125,255,154,.55)', w * .64, 52 + i * 18, w * (.1 + ((i * 7) % 5) * .035), 5);
-  },
-  'life-plates'(ctx, w, h) {
-    box(ctx, '#14171a', 0, 0, w, h); for (let i = 0; i < 8; i += 1) box(ctx, i % 2 ? '#20262a' : '#1a2023', i * w / 8, 0, w / 8 - 2, h);
-    box(ctx, '#3a4347', 0, h * .56, w, 34); for (let x = 20; x < w; x += 58) { ctx.fillStyle = '#5c676b'; ctx.beginPath(); ctx.arc(x, h * .56 + 17, 5, 0, Math.PI * 2); ctx.fill(); }
-    ctx.save(); ctx.translate(w * .5, h * .46); ctx.rotate(-.12); ctx.fillStyle = '#b9bfba'; ctx.beginPath(); ctx.ellipse(0, 0, 96, 46, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#14171a'; ctx.beginPath(); ctx.arc(-78, 0, 6, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#33393a'; ctx.font = '700 19px monospace'; ctx.textAlign = 'center'; ctx.fillText('A. DELORME', 8, 7); ctx.restore();
-  }
-});
-export const SHIP_LIFE_SLOTS_V188 = Object.freeze(Object.keys(MOTIFS));
-export class ShipLifeSceneLoaderV188 {
-  preload() {}
-  subscribe() { return () => {}; }
-  draw(ctx, slot, width, height) { const motif = MOTIFS[slot]; if (!motif || !ctx?.fillRect) return false; ctx.save(); try { motif(ctx, width, height); } finally { ctx.restore(); } return true; }
-}

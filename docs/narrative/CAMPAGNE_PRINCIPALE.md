@@ -3661,6 +3661,8 @@ Pour chaque élément à créer, un **lot de génération** type est indiqué :
 
 Les tenues V188 n'ajoutent aucune image : `src/player-work-outfits-v188.js` compose des pièces séparées de la garde-robe et les reteint au moment du dessin (`src/player-outfit-dyes-v188.js`). Coupes et couleurs sont [PROPOSÉ]. « Tenue de bureau » (Asch, Halloran, Burke, l'avocat de Gateway) complète la série ; seize rencontres où l'on parlait à une borne montrent désormais la personne (`src/mission-people-v188.js`).
 
+Écrans de retour (2026-12-23) : les quatorze scènes des Reines (`src/queens-scene-plates-v188.js`), les débriefings des quatre campagnes annexes et des missions de monde, et trois quêtes du vaisseau (`src/annex-scene-plates-v188.js`) montrent des images peintes déjà présentes dans le jeu ; les silhouettes et les étiquettes « provisoire » ont disparu.
+
 ### 38.8 Props — manques par famille
 
 | Famille | Exemples | Nombre approximatif | Statut |

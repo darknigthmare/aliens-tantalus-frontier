@@ -2,6 +2,7 @@
 // preload / subscribe). They were stick figures with a production label; they are now composed from pictures the game
 // already owns, on the stage of the cinematics (cinema-plates-v188.js). No image was generated.
 import { CINEMA_PLATE_ART_V188, CINEMA_BAND_V188, cinemaSceneKeysV188, drawCinemaStillV188 } from './cinema-plates-v188.js';
+import { ScenePictureLoaderV188, SCENE_STAGE_V188 } from './scene-picture-loader-v188.js';
 import { RASK_V188, missionPersonPictureV188, drawMissionPersonV188 } from './mission-people-v188.js';
 
 const FLOOR = CINEMA_BAND_V188.floor, TOP = CINEMA_BAND_V188.top, W = CINEMA_BAND_V188.width;
@@ -42,28 +43,10 @@ const SCENES = {
 export const QUEENS_SCENE_SLOTS_V188 = Object.freeze(Object.keys(SCENES));
 export const queensScenePictureKeysV188 = slot => SCENES[slot]?.keys || [];
 
-export class QueensSceneLoaderV188 {
-  constructor({ ImageCtor = null } = {}) { this.ImageCtor = ImageCtor; this.images = {}; this.listeners = new Map(); }
-  /** `{ slot → repaint }`: only the picture on screen is repainted. */
-  subscribe(slot, repaint) { const entry = [slot, repaint]; this.listeners.set(entry, entry); return () => this.listeners.delete(entry); }
-  notify() { for (const [slot, repaint] of this.listeners.values()) if (this.ready(slot)) repaint(); }
-  ready(slot) { return queensScenePictureKeysV188(slot).every(key => { const image = this.images[CINEMA_PLATE_ART_V188[key].src]; return image?.complete && image.naturalWidth > 0; }) && (!SCENES[slot]?.person || Boolean(missionPersonPictureV188(RASK_V188, -1))); }
-  preload(slots = []) {
-    const Ctor = this.ImageCtor || globalThis.Image; if (!Ctor) return;
-    for (const slot of slots) {
-      for (const key of queensScenePictureKeysV188(slot)) { const { src } = CINEMA_PLATE_ART_V188[key]; if (this.images[src]) continue; const image = this.images[src] = new Ctor(); image.onload = () => this.notify(); image.src = src; }
-      if (SCENES[slot]?.person && globalThis.document) { let tries = 60; const wait = () => { if (missionPersonPictureV188(RASK_V188, -1)) this.notify(); else if (tries-- > 0) setTimeout(wait, 100); }; wait(); }
-    }
-  }
-  draw(ctx, slot, width, height, { language = 'fr' } = {}) {
-    if (!ctx?.fillRect) return false;
-    const scale = Math.max(width / W, height / CINEMA_BAND_V188.height);
-    ctx.save();
-    try {
-      ctx.fillStyle = '#060b0d'; ctx.fillRect(0, 0, width, height); // the dark frame seen while the pictures arrive
-      ctx.translate((width - W * scale) / 2, (height - CINEMA_BAND_V188.height * scale) / 2 - TOP * scale); ctx.scale(scale, scale);
-      if (SCENES[slot]) drawCinemaStillV188(ctx, this.images, SCENES[slot].keys, SCENES[slot].paint, { lang: language });
-    } finally { ctx.restore(); }
-    return true;
+const BAND = CINEMA_BAND_V188.height, ZOOM = SCENE_STAGE_V188.height / BAND;
+export class QueensSceneLoaderV188 extends ScenePictureLoaderV188 {
+  constructor(options = {}) {
+    super({ ...options, sources: slot => queensScenePictureKeysV188(slot).map(key => CINEMA_PLATE_ART_V188[key].src), extra: slot => !SCENES[slot]?.person || Boolean(missionPersonPictureV188(RASK_V188, -1)),
+      paint: (ctx, slot, images, lang) => { ctx.translate((W - W * ZOOM) / 2, -TOP * ZOOM); ctx.scale(ZOOM, ZOOM); drawCinemaStillV188(ctx, images, SCENES[slot].keys, SCENES[slot].paint, { lang }); } });
   }
 }

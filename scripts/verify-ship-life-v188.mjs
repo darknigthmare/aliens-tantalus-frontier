@@ -11,7 +11,8 @@ import { CREW_QUESTS_ALL_V188, acceptCrewQuestV188, answerCrewQuestStepV188, cre
 import { SHIP_LIFE_QUESTS_V188, SHIP_MESS_GUESTS_V188 } from '../src/ship-life-quests-v188.js';
 import { firstPoolProfileV188, recruitAboardV188 } from '../src/crew-enlist-v188.js';
 import { applyShipLifeResultV188, campaignRewardsSnapshotV188, campaignRewardsV188, collapsedWorldV188, crewTimeLineV188, crewTimeRecordV188, navarreAboardV188,
-  normalizeShipLifeV188, SHIP_LIFE_SLOTS_V188, ShipLifeSceneLoaderV188, TR0_COLLAPSED_V188, wearHadalSuitV188 } from '../src/ship-life-v188.js';
+  normalizeShipLifeV188, TR0_COLLAPSED_V188, wearHadalSuitV188 } from '../src/ship-life-v188.js';
+import { AnnexSceneLoaderV188, SHIP_LIFE_SLOTS_V188 } from '../src/annex-scene-plates-v188.js';
 import { applyNewGamePlusV188, newGamePlusCarryV188, normalizeNewGamePlusV188 } from '../src/new-game-plus-v188.js';
 import { mireArchivesOpenV188, worldMissionLockV188 } from '../src/world-missions-state-v188.js';
 import { withCampaignRewardsV188 } from '../src/campaign-rewards-runtime-v188.js';
@@ -159,7 +160,8 @@ test('wiring: launch option, result transaction, panel, creator, service worker;
   const app = readFileSync(new URL('../src/app.js', import.meta.url), 'utf8'), sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
   for (const text of ['campaignRewardsV188: campaignRewardsV188(saveSystem.data)', 'applyShipLifeResultV188(candidate', 'data.hadalSuitV188', 'openPlayerCreatorV84(slot.profile, carry)', 'collapsedWorldV188(saveSystem.data, world.id)']) assert.ok(app.includes(text) || app.includes(text.replace('data.', 'dataset.')), text);
   for (const file of ['crew-enlist-v188', 'ship-life-quests-v188', 'ship-life-v188', 'campaign-rewards-runtime-v188', 'new-game-plus-v188']) assert.ok(sw.includes(`'/src/${file}.js'`), file);
-  const calls = []; const ctx = new Proxy({}, { get: (_, key) => key === 'fillRect' ? () => calls.push(1) : () => {}, set: () => true });
-  for (const slot of SHIP_LIFE_SLOTS_V188) { assert.equal(new ShipLifeSceneLoaderV188().draw(ctx, slot, 640, 280), true); assert.ok(SHIP_LIFE_QUESTS_V188.some(entry => entry.slot === slot), slot); }
-  assert.ok(calls.length > 40);
+  const calls = []; const ctx = new Proxy({}, { get: (_, key) => key === 'drawImage' ? () => calls.push(1) : () => {}, set: () => true });
+  const loader = new AnnexSceneLoaderV188({ ImageCtor: class { complete = true; naturalWidth = 1600; naturalHeight = 900; } });
+  for (const slot of SHIP_LIFE_SLOTS_V188) { loader.preload([slot]); assert.equal(loader.draw(ctx, slot, 640, 280), true); assert.ok(SHIP_LIFE_QUESTS_V188.some(entry => entry.slot === slot), slot); }
+  assert.equal(calls.length, SHIP_LIFE_SLOTS_V188.length);
 });
