@@ -181,6 +181,7 @@ import { withHubRoomParallaxV134 } from './hub-room-parallax-v134.js';
 import { withHubRoomDressingV134 } from './hub-room-dressing-v134.js';
 import { withHubArmoryStorefrontV169 } from './hub-armory-scene-v169.js';
 import { withHubNpcLifeV136 } from './npc-life-v136.js';
+import { withHubSeatedCrewV188 } from './hub-seated-crew-v188.js';
 import { withHubNpcCirculationV158 } from './npc-circulation-v158.js';
 import { withHubNpcAnnexCirculationV159 } from './npc-annex-circulation-v159.js';
 import { withHubNpcServiceRoutesV161 } from './npc-service-routes-v161.js';
@@ -413,7 +414,7 @@ const engine = new GameEngine(byId('game-canvas'), { audio, onEvent: handleGameE
 const NativeHubGame = [
   withHubTrainingV132, withHubAuthoredCompositionV133, withHubRoomParallaxV134,
   withHubSpatialDesignV136, withHubRoomDressingV134, withHubRoomLifeV136,
-  withHubNpcLifeV136, withHubNpcCirculationV158, withHubNpcAnnexCirculationV159, withHubNpcServiceRoutesV161, withHubNpcMedicalRouteV162, withHubNpcAnnexServiceRoutesV163, withHubNpcAnnexLeasesV163, withHubNpcAnnexWorkpostRoutesV165, withHubNpcCalLogisticsRouteV165,
+  withHubNpcLifeV136, withHubSeatedCrewV188, withHubNpcCirculationV158, withHubNpcAnnexCirculationV159, withHubNpcServiceRoutesV161, withHubNpcMedicalRouteV162, withHubNpcAnnexServiceRoutesV163, withHubNpcAnnexLeasesV163, withHubNpcAnnexWorkpostRoutesV165, withHubNpcCalLogisticsRouteV165,
   withHubCirculationV137, withHubRoomIdentityV137,
   withHubDestinationSignsV138, withHubNpcInterdeckRoutesV165, withHubNpcInterdeckPassageV165, withHubNpcStationRelaysV166, withHubLiftTransitV163,
   withHubVoyageV188

@@ -359,7 +359,7 @@ export function drawAnnexWorldV188(ctx, { mission: m, phase, open, time, camera,
       if (open.kind === 'defend') { const g = p.groundAt(x); ctx.strokeStyle = 'rgba(255,209,102,.5)'; ctx.lineWidth = 2; ctx.setLineDash?.([14, 10]); ctx.beginPath(); ctx.moveTo(x - rules.defendRadius, g - 3); ctx.lineTo(x + rules.defendRadius, g - 3); ctx.stroke(); ctx.setLineDash?.([]); }
     }
     const holding = m.runtime.holding;
-    if (holding && !holding.paused && !holding.person && !holding.decon) drawWeldSparksV188(ctx, holding.x, p.groundAt(holding.x) - 44, time, .5);
+    if (holding && !holding.paused && !holding.person && !holding.decon && m.art !== 'theatre' && m.spec.art !== 'theatre') drawWeldSparksV188(ctx, holding.x, p.groundAt(holding.x) - 44, time, .5);
     for (const person of pr.queue) { if (person.state === 'boarded' && m.spec.phases.some(item => item.steps.some(entry => entry.kind === 'escort')) || !seen(person.x)) continue; const y = p.groundAt(person.x);
       drawColonyCivilianV188(ctx, { x: person.x, feetY: y, row: person.row, pose: person.state === 'isolated' ? 'cower' : 'idle', facing: -1 });
       // The one who « shows it »: dark veins, faint while waiting, plain once the test has spoken.

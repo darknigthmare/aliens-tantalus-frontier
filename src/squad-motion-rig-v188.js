@@ -1,3 +1,4 @@
+import { limitTarget } from './player-action-rig-v127.js';
 import { resolvePlayerBodyRigV125 } from './player-body-rig-v125.js';
 import { advancePlayerLocomotionStateV129, resolvePlayerLocomotionRigV129 } from './player-locomotion-rig-v129.js';
 import { advancePlayerMotionStateV188 } from './player-motion-v188.js';
@@ -227,6 +228,11 @@ export function withSquadMotionRigV188(Base) {
       if (!this.squadRigActiveV188(member)) return null;
       const actor = this.squadRigActorV188(member), rig = this.resolveSquadRigBodyV188(member, actor), bodyRig = rig?.bodyRig;
       if (!rig?.eligible || !rig.ready || !bodyRig?.ready) return null;
+      const hands = member.squadRigHandsV188; // both hands on something else than the weapon (stretcher): set while drawing only
+      if (hands) {
+        const at = (side, target) => limitTarget(target, bodyRig.shoulders[side], bodyRig.armLengths[side]), near = at('near', hands.near), far = at('far', hands.far);
+        return { actor, bodyRig, pose: null, image: null, handPose: { schema: 127, action: 'carry-litter', grip: near, support: far, serviceHand: far, handKinds: { near: 'grip', far: 'grip' } } };
+      }
       const profile = squadRigWeaponV188(member);
       if (!profile) return { actor, bodyRig, pose: null, image: null };
       const image = this.images?.get?.(profile.imageKey) || null;
@@ -298,6 +304,7 @@ export function withSquadMotionRigV188(Base) {
       const painter = squadCrewIdentityPainterV188(squadRigLikenessV188(member), { headSight: rig.pose?.gripStyleV188 === 'hip-harness' });
       const render = drawPlayerModularRigV126(ctx, { bodyRig: rig.bodyRig, appearance: squadRigAppearanceV188(member), images: this.images,
         ...(painter ? { identityV188: painter } : {}),
+        ...(rig.handPose ? { handPose: rig.handPose } : {}),
         ...(rig.pose ? { weaponPose: rig.pose, drawWeapon: () => drawHeldWeaponV125(ctx, rig.image, rig.pose) } : {}) });
       if (render.drawn) drawEcho9MarkingV110(ctx, member);
       ctx.restore();

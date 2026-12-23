@@ -3,6 +3,7 @@
 // The wind is the one of the mission's weather (atmosphere-v188.js) and only under an open sky (weather-play-v188.js);
 // it blows towards the left, as the rain and the dust are drawn. Gestures are presentation only: they never hold
 // back a shot, a reload or a step, and grant nothing. Every value below is [PROPOSÉ]. Nothing is saved.
+import { carriedHeadV188, swingHeadBagV188, drawHeadBagV188, SQUAD_LITTER_V188, drawSquadLitterV188 } from './carried-things-v188.js';
 import { outdoorZoneV188 } from './weather-play-v188.js';
 
 const finite = (value, fallback = 0) => Number.isFinite(value) ? value : fallback;
@@ -19,6 +20,8 @@ export function windOnGroundV188(profile, storm = false) {
 }
 
 const GESTURES = Object.freeze([
+  ['surgery', /CHAMP OP[ÉE]RATOIRE|SURGICAL FIELD/],
+  ['catch-pole', /PERCHE|CATCH POLE/],
   ['cutting-torch', /SOUDER|D[ÉE]COUPER|\bWELD|CUT OPEN|CUT THROUGH/],
   ['valve-turn', /VANNE|VALVE|VOLANT|ROBINET|PURGE/],
   ['scanner-hold', /SCAN|TESTER|\bTEST\b|THERMOM|PR[ÉE]LEV|SAMPLE|EXAMIN|ANALY|MESUR|MEASUR/],
@@ -54,12 +57,25 @@ export function withBodyEffortV188(Base) {
         const holding = layer?.runtime?.holding;
         if (holding && !holding.paused && (holding.actor || this.player) === actor && this.keys?.has(actor === this.coop ? 'KeyY' : 'KeyE')) return holding;
       }
-      return null;
+      // The catch pole on a weakened creature: the annex layer times it apart from the held steps.
+      const stopping = this.annexMissionV188?.runtime?.stopping, enemy = stopping && actor === this.player && this.keys?.has('KeyE') && holdGestureForV188(actor.holdPromptV188) === 'catch-pole' && (this.enemies || []).find(entry => entry.id === stopping.id && entry.alive);
+      return enemy ? { x: enemy.x + enemy.w / 2 } : null;
+    }
+    /** The mate who holds the other end of the stretcher, close enough and on the same floor. */
+    litterHelperV188(actor) {
+      const S = SQUAD_LITTER_V188, id = actor === this.player ? 'player' : 'coop', carry = this.squadDoctrineV132?.carries.find(item => item.carrierId === id), helper = carry?.helperId && this.squadActorV132?.(carry.helperId), held = actor.holdGestureV188;
+      if (!helper?.alive || helper.downed || Math.abs(helper.y + helper.h - actor.y - actor.h) > 24) return null;
+      const gap = Math.abs(helper.x + helper.w / 2 - actor.x - actor.w / 2); return gap >= (held?.mode === 'carry-litter' ? S.near - 14 : S.near) && gap <= (held?.mode === 'carry-litter' ? S.release : S.far) ? helper : null;
+    }
+    drawActor(ctx, actor) {
+      const result = super.drawActor(ctx, actor), kind = ctx && actor === this.player && actor.alive && !actor.inVehicle ? carriedHeadV188(this.annexMissionV188) : null;
+      if (kind) drawHeadBagV188(ctx, actor, kind, actor.headBagV188); return result;
     }
 
     updatePlayer(actor, delta, controls) {
       const result = super.updatePlayer(actor, delta, controls);
-      if (actor && delta > 0) { this.observeWindWalkV188(actor, delta); this.observeHoldGestureV188(actor, delta, controls); }
+      if (actor && delta > 0) { this.observeWindWalkV188(actor, delta); this.observeHoldGestureV188(actor, delta, controls);
+        if (actor === this.player && carriedHeadV188(this.annexMissionV188)) actor.headBagV188 = this.accessibilityRuntime?.reducedMotion ? null : swingHeadBagV188(actor.headBagV188, finite(actor.vx), delta); }
       return result;
     }
     observeWindWalkV188(actor, delta) {
@@ -79,9 +95,24 @@ export function withBodyEffortV188(Base) {
     }
     /** The casualty lies over the shoulders of the operator: hips on the shoulder, legs held in front, trunk down the back. */
     drawSquadActor(ctx, member) {
-      const carrier = member?.carriedByV132 && [this.player, this.coop].find(actor => actor?.holdGestureV188?.mode === 'carry-casualty' && this.squadActorV132?.(member.carriedByV132) === actor);
-      if (!carrier) return super.drawSquadActor(ctx, member);
+      const carrier = member?.carriedByV132 && [this.player, this.coop].find(actor => ['carry-casualty', 'carry-litter'].includes(actor?.holdGestureV188?.mode) && this.squadActorV132?.(member.carriedByV132) === actor);
+      if (!carrier) { // the mate at the other end keeps facing the stretcher
+        const lead = [this.player, this.coop].find(actor => actor?.holdGestureV188?.mode === 'carry-litter' && this.litterHelperV188(actor) === member);
+        if (!lead) return super.drawSquadActor(ctx, member);
+        const facing = member.facing, motion = member.squadRigMotionV188; member.facing = lead.x < member.x ? -1 : 1; if (motion) member.squadRigMotionV188 = { ...motion, facing: member.facing };
+        const hold = { x: member.x + member.w / 2 + member.facing * 17, y: member.y + member.h * SQUAD_LITTER_V188.hand }; member.squadRigHandsV188 = { near: hold, far: { x: hold.x + member.facing * 4, y: hold.y - 1 } };
+        try { return super.drawSquadActor(ctx, member); } finally { member.facing = facing; delete member.squadRigHandsV188; if (motion) member.squadRigMotionV188 = motion; }
+      }
       const C = CARRY_V188, own = member.facing, side = carrier.facing < 0 ? -1 : 1, t = Math.min(1, carrier.holdGestureV188.elapsed / C.seconds), k = t * t * (3 - 2 * t);
+      const helper = carrier.holdGestureV188.mode === 'carry-litter' && this.litterHelperV188(carrier);
+      if (helper) { // on the back on the canvas, head towards the mate behind, lifted from the ground at the start
+        const u = Math.min(1, carrier.holdGestureV188.elapsed / SQUAD_LITTER_V188.seconds), up = u * u * (3 - 2 * u);
+        ctx.save();
+        try {
+          const bed = drawSquadLitterV188(ctx, carrier, helper), x = member.x + member.w / 2 + bed.side * C.hip.x, y = member.y + member.h - C.hip.y; member.facing = bed.side;
+          ctx.translate(x + (bed.x + bed.side * SQUAD_LITTER_V188.hips.x - x) * up, y + (bed.y + SQUAD_LITTER_V188.hips.y - y) * up); ctx.rotate(bed.side * (bed.angle - SQUAD_LITTER_V188.recline) * up); ctx.translate(-x, -y); return super.drawSquadActor(ctx, member);
+        } finally { ctx.restore(); member.facing = own; }
+      }
       const hipX = member.x + member.w / 2 + side * C.hip.x, hipY = member.y + member.h - C.hip.y, toX = carrier.x + carrier.w / 2 + side * C.shoulder.x, toY = carrier.y + C.shoulder.y;
       member.facing = -side; ctx.save();
       try { ctx.translate(hipX + (toX - hipX) * k, hipY + (toY - hipY) * k); ctx.rotate(-side * C.turn * k); ctx.translate(-hipX, -hipY); return super.drawSquadActor(ctx, member); } finally { ctx.restore(); member.facing = own; }
@@ -90,11 +121,11 @@ export function withBodyEffortV188(Base) {
       const free = actor.alive && !actor.downed && actor.grounded && !actor.inVehicle && !actor.climbing;
       const carrying = free && Boolean(this.isSquadCarrierV132?.(actor));
       const held = free && !carrying && !actor.reloading && !this.keys?.has(controls?.fire) && !(finite(actor.fireClock) > 0) && !actor.aimLockedV124 && Math.abs(finite(actor.vx)) < 12 ? this.heldWorkV188(actor) : null;
-      const mode = carrying ? 'carry-casualty' : held ? holdGestureForV188(actor.holdPromptV188) : null;
+      const mode = carrying ? this.litterHelperV188(actor) ? 'carry-litter' : 'carry-casualty' : held ? holdGestureForV188(actor.holdPromptV188) : null;
       if (!mode) { actor.holdGestureV188 = null; return; }
       const x = held?.x, side = Number.isFinite(x) && !actor.pointerAimV83 && !actor.gamepadAimV83 ? x - actor.x - actor.w / 2 : 0;
       if (Math.abs(side) > 14) actor.facing = Math.sign(side);
-      actor.holdGestureV188 = { schema: 188, mode, elapsed: actor.holdGestureV188?.mode === mode ? actor.holdGestureV188.elapsed + delta : 0 };
+      actor.holdGestureV188 = { schema: 188, mode, elapsed: actor.holdGestureV188?.mode === mode || carrying && String(actor.holdGestureV188?.mode).startsWith('carry-') ? actor.holdGestureV188.elapsed + delta : 0 };
     }
   };
 }

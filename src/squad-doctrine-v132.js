@@ -379,7 +379,7 @@ export function withSquadDoctrineV132(Base) {
       const alphaSize = list(this.activeSquadActors()).filter(peer => peer.squadTeamV132 === 'alpha').length;
       const offset = member.squadTeamV132 === 'bravo' ? state.formation === 'pairs' ? Math.ceil(alphaSize / 2) : alphaSize : 0;
       const row = (state.formation === 'pairs' ? Math.floor(slot / 2) + 1 : slot + 1) + offset;
-      let target = carrier ? { ...carrier, x: carrier.x - (carrier.facing || 1) * 70 }
+      let target = carrier ? { ...carrier, x: carrier.x - (carrier.facing || 1) * (carrier.squadMember ? 70 : 94) }
         : team.order === 'move' ? { ...leader, ...team.marker }
           : team.order === 'hold' ? { ...member, ...(state.holds[squadMapKeyV132(id)] || { x: member.x, y: member.y }) }
             : { ...leader, x: leader.x - (leader.facing || 1) * row * spacing + (state.formation === 'pairs' && slot % 2 ? 38 : 0) };
@@ -428,7 +428,9 @@ export function withSquadDoctrineV132(Base) {
           return;
         }
         member.climbing = false;
-        if (surface && Math.abs(target.x - member.x) > 12) this.moveEnemyOnMissionSurface(member, target.x, delta);
+        if (surface && Math.abs(target.x - member.x) > 12) { // V188: the real displacement is the walking speed, the drawn legs read it
+          const before = member.x; this.moveEnemyOnMissionSurface(member, target.x, delta); member.vx = delta > 0 ? (member.x - before) / delta : 0;
+        }
         else member.vx = 0;
         member.grounded = Boolean(surface); return;
       }
@@ -609,7 +611,7 @@ export function withSquadDoctrineV132(Base) {
       const result = super.drawWorld(ctx);
       for (const carry of list(this.squadDoctrineV132?.carries)) {
         const actor = this.squadActorV132(carry.carrierId), target = this.squadActorV132(carry.targetId); if (!actor || !target) continue;
-        ctx.save(); ctx.strokeStyle = '#d0b66d'; ctx.lineWidth = actor.holdGestureV188?.mode === 'carry-casualty' ? .001 : 3; ctx.beginPath(); // V188: the arms themselves show the hold
+        ctx.save(); ctx.strokeStyle = '#d0b66d'; ctx.lineWidth = String(actor.holdGestureV188?.mode).startsWith('carry-') ? .001 : 3; ctx.beginPath(); // V188: the arms themselves show the hold
         ctx.moveTo(actor.x + actor.w / 2, actor.y + actor.h * 0.4);
         ctx.lineTo(target.x + target.w / 2, target.y + target.h * 0.5); ctx.stroke();
         ctx.fillStyle = '#ecdfb2'; ctx.font = '10px monospace'; ctx.fillText('PORTAGE · MAINS OCCUPÉES', actor.x - 48, Math.min(actor.y, target.y) - 22); ctx.restore();
