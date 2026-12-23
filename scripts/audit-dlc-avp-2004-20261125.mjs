@@ -4911,7 +4911,7 @@ export const WEAPON_SHAPES_SUCCESSORS_20261228 = Object.freeze({
   }),
   'docs/narrative/CAMPAGNE_PRINCIPALE.md': Object.freeze({
     previousSha256: '91d2c48a79bc58aba03b05981e52866e6a02e4839e9ad0db760b7f5a2c2a1870',
-    currentSha256: '7c8aa93123dee60ce49e1c1b75f025acbe7d374fda319ed0ecf3b3b500e75626'
+    currentSha256: '0b043fea927d64915d7b968efdaf2651fbd00514bfa1b9fc6b5da5909cd43c14'
   }),
   'package.json': Object.freeze({
     previousSha256: 'c19c91d7763fd53ca641d9162ecbc74c9d739ac09e5ec70983b7e346bb131998',
@@ -4919,7 +4919,7 @@ export const WEAPON_SHAPES_SUCCESSORS_20261228 = Object.freeze({
   }),
   'scripts/verify-audit-v143.mjs': Object.freeze({
     previousSha256: '270e7550e95803a60c51df8628f877b698cca3ebab62b391a5eef70d0947a701',
-    currentSha256: 'a6059d6391365d9243eaa7f6a42bc25dd0ededaf772ed485b03122b50657547a'
+    currentSha256: '40f2f1759896ce7b056193c025ff462ba4eb8e6830eb516ae4ad04acaf219e32'
   }),
   'scripts/verify-public-release-v86.mjs': Object.freeze({
     previousSha256: '9b3f657655a5581812ca613a58f332004c1c6e3462826a10e21849b558c2cfd8',
@@ -4927,15 +4927,19 @@ export const WEAPON_SHAPES_SUCCESSORS_20261228 = Object.freeze({
   }),
   'src/catalog-ui-v62.js': Object.freeze({
     previousSha256: '308e7272af3e45b418065cefb15277e919307c34cc387d3d737993b50ddb6886',
-    currentSha256: 'accb01bd142fac4b573fba14a26544e80da7d41ddcf78ee984381b801305d77a'
+    currentSha256: '5af5b94de131a98489cdc75beab84c1dd2d2262752f4f6e535e183636fdd19c8'
   }),
   'src/game-v51-runtime.js': Object.freeze({
     previousSha256: '6fb2d11db3804a50dfbb9550bede2dde2200be8ab09e1464cfcf3a1ae34b8690',
     currentSha256: 'ebd5a58404abeb3a59d3778b67f8ca3231204ed4d2e443947b7ab4d2627f5c09'
   }),
+  'src/weapon-arsenal-runtime-v188.js': Object.freeze({
+    previousSha256: 'fb53c95cddefa105c902a5b01a621b88eac4cde929e56d395f13774aaa59ba33',
+    currentSha256: '84ad98562daf4fed22ab73066c42d017ee57c1ca9e8f6eed195f9373ecb9b60f'
+  }),
   'sw.js': Object.freeze({
     previousSha256: 'd4a708351bd03e3eae836368d6a4b5e154ff3a5d993bf10a7a7190c04970ab89',
-    currentSha256: '12c892d2305f4414549c040bc8d2b85675e02a5ec558e60e48c68c89259b5228'
+    currentSha256: 'b3a736114310c0aa8d8ac8a7d8eeff5b75ac7f2e962608ce5db507d3d1f619fb'
   })
 });
 export function reviewedWeaponShapes20261228(path, endpoint) {

@@ -8,7 +8,7 @@ Demande du propriétaire (2026-12-23, « continue ») : suite de la fidélité, 
 ## Résultat attendu
 - Chaque arme a son schéma, dessiné en Canvas (`src/weapon-shapes-v188.js`), sans image générée.
 - Chaque forme indique sur quoi elle repose : `R` arme réelle, `F` famille connue, `S` fait lu dans une source puis complété, `P` proposition. Le registre est dans le code, jamais à l'écran du joueur.
-- L'arme tenue en main garde l'image d'une arme proche (spec 022). Les chiffres des armes, les prix et les sauvegardes ne changent pas.
+- En mission, l'arme est tenue avec sa propre forme ; la prise, la bouche et la taille viennent de l'arme proche (spec 022). Les deux tourelles gardent l'image de l'arme proche. Les chiffres des armes, les prix et les sauvegardes ne changent pas.
 - Boss : le blindage n'arrête jamais plus de 60 % d'un coup **[PROPOSÉ]**. Avec la Reine à 400 (660 comme boss), une arme légère demandait plus de trois minutes de tir.
 
 ## Limites

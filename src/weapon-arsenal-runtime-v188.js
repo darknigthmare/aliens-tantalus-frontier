@@ -20,6 +20,7 @@
  */
 import { getArsenalProfileV188, ARSENAL_THROWN_DEVICES_V188, ARSENAL_STATUS_CARRIER_V188 } from './weapon-arsenal-v188.js';
 import { heldWeaponStandinV188 } from './held-weapon-standins-v188.js';
+import { heldWeaponShapeImageV188 } from './held-weapon-shapes-v188.js';
 import { ARSENAL_PLACEHOLDER_SLOTS_V188 } from './weapon-class-art-v188.js';
 import { recordTacticalReloadTransferV77, restoreTacticalReloadV77 } from './tactical-reload-v77.js';
 import { resolveWeaponActionProfileV131 } from './weapon-actions-v131.js';
@@ -360,6 +361,13 @@ export function withArsenalFeedsV188(Base) {
     heldWeaponDescriptorV125(actor = this.player) {
       const held = super.heldWeaponDescriptorV125?.(actor) ?? null;
       return heldWeaponStandinV188(held) || held;
+    }
+
+    /** Spec 024: the relative's plate places the hands; the weapon's own shape is what they hold. */
+    resolvePlayerWeaponRigV125(actor = this.player, options) {
+      const rig = super.resolvePlayerWeaponRigV125?.(actor, options) ?? null, held = rig?.weaponImage && super.heldWeaponDescriptorV125?.(actor);
+      const shape = held && heldWeaponStandinV188(held) ? heldWeaponShapeImageV188(held.id, rig.profile) : null;
+      return shape ? { ...rig, weaponImage: shape } : rig;
     }
 
     /** Pending-plaque weapons: a named Canvas silhouette along the aim, only while no plate is in the hands. */

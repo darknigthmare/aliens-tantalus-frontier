@@ -3775,7 +3775,7 @@ test('post-passe-12 tail link FRANCHISE_FIGURES_SUCCESSORS_20261227 admits exact
 // BEGIN POST-PASSE-12 TEST WEAPON_SHAPES_SUCCESSORS_20261228
 test('post-passe-12 tail link WEAPON_SHAPES_SUCCESSORS_20261228 admits exactly its reviewed bytes', () => {
   assert.equal(WEAPON_SHAPES_BASELINE_20261228, '14d93ea1443108eabd873586924d3dc357aecab0');
-  assert.deepEqual(Object.keys(WEAPON_SHAPES_SUCCESSORS_20261228), ["docs/development/QUESTIONS_PROPRIETAIRE_V188.md", "docs/narrative/CAMPAGNE_PRINCIPALE.md", "package.json", "scripts/verify-audit-v143.mjs", "scripts/verify-public-release-v86.mjs", "src/catalog-ui-v62.js", "src/game-v51-runtime.js", "sw.js"]);
+  assert.deepEqual(Object.keys(WEAPON_SHAPES_SUCCESSORS_20261228), ["docs/development/QUESTIONS_PROPRIETAIRE_V188.md", "docs/narrative/CAMPAGNE_PRINCIPALE.md", "package.json", "scripts/verify-audit-v143.mjs", "scripts/verify-public-release-v86.mjs", "src/catalog-ui-v62.js", "src/game-v51-runtime.js", "src/weapon-arsenal-runtime-v188.js", "sw.js"]);
   for (const [path, receipt] of Object.entries(WEAPON_SHAPES_SUCCESSORS_20261228)) {
     assert.ok(Object.isFrozen(receipt), path);
     for (const predecessor of [receipt.previousSha256, ...(receipt.alternateSha256s || [])])

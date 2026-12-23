@@ -1,7 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { WEAPONS } from '../src/content.js';
-import { WEAPON_SHAPES_LEDGER_V188, WEAPON_SHAPE_BASES_V188, drawWeaponShapeV188, weaponShapeBoundsV188 } from '../src/weapon-shapes-v188.js';
+import { WEAPON_SHAPES_LEDGER_V188, WEAPON_SHAPE_BASES_V188, drawWeaponShapeV188, weaponShapeBoundsV188, weaponShapeHoldV188 } from '../src/weapon-shapes-v188.js';
+import { heldWeaponShapePlacementV188, heldWeaponShapeImageV188 } from '../src/held-weapon-shapes-v188.js';
+import { heldWeaponStandinV188 } from '../src/held-weapon-standins-v188.js';
+import { resolveHeldWeaponProfileV125 } from '../src/held-weapon-profiles-v125.js';
 import { drawProvisionalPlaqueV188 } from '../src/weapon-class-art-v188.js';
 import { GameEngine } from '../src/game-v51-runtime.js';
 import { playerCanonicalNameV188 } from '../src/catalog-ui-v62.js';
@@ -45,4 +49,29 @@ test('a boss plate stops at most 60 % of a hit; other creatures keep the flat ru
 test('the armoury never shows the player a bracketed production note', () => {
   for (const weapon of WEAPONS) assert.doesNotMatch(playerCanonicalNameV188(weapon.canonicalName), /[[\]]/, weapon.id);
   assert.equal(playerCanonicalNameV188('Call’s zip gun [À VÉRIFIER]'), 'Call’s zip gun');
+});
+test('the vehicle dossier keeps illustration status and limits for the developer', async () => {
+  const source = await readFile(new URL('../src/catalog-ui-v62.js', import.meta.url), 'utf8');
+  assert.match(source, /if \(this\.developerModeV110\) showroom\.append\(label\);/);
+  assert.match(source, /if \(this\.developerModeV110 && !model\.canonExact && record\.visual\)/);
+});
+test('a held shape puts its grip under the hand and its bore on the line of fire, near the size of its relative', () => {
+  let held = 0; const off = [];
+  for (const weapon of plain) {
+    const profile = resolveHeldWeaponProfileV125(heldWeaponStandinV188(weapon)), hold = weaponShapeHoldV188(weapon), place = heldWeaponShapePlacementV188(weapon.id, profile);
+    if (hold === null) { assert.equal(place, null, weapon.id); continue; }
+    held++; assert.ok([place.x, place.y, place.scale].every(Number.isFinite) && place.scale > 0, weapon.id);
+    const [left, , right] = profile.alphaBounds, bounds = weaponShapeBoundsV188(weapon);
+    assert.ok((bounds[2] - bounds[0]) * place.scale <= (right - left) * 1.21, weapon.id);
+    if (hold === 'device') continue;
+    const on = (x, y) => [place.x + (x * Math.cos(place.angle) - y * Math.sin(place.angle)) * place.scale * place.flip, place.y + (x * Math.sin(place.angle) + y * Math.cos(place.angle)) * place.scale];
+    const grip = [profile.gripPivot.x * profile.sourceWidth, profile.gripPivot.y * profile.sourceHeight];
+    // The plate's grip lies on the drawn grip, between its top and its butt.
+    const best = Math.min(...Array.from({ length: 41 }, (_, i) => { const [x, y] = on(hold.grip[0], hold.grip[1] + (hold.grip[2] - hold.grip[1]) * i / 40); return Math.hypot(x - grip[0], y - grip[1]); }));
+    assert.ok(best < profile.sourceWidth * .01, `${weapon.id} grip ${best}`);
+    const muzzle = on(...hold.muzzle), gap = Math.hypot(muzzle[0] - profile.muzzlePivot.x * profile.sourceWidth, muzzle[1] - profile.muzzlePivot.y * profile.sourceHeight) / (right - left);
+    if (gap > .25) off.push(`${weapon.id} ${gap.toFixed(2)}`);
+  }
+  assert.equal(held, 128); assert.deepEqual(off, []);
+  assert.equal(heldWeaponShapeImageV188(plain[0].id, resolveHeldWeaponProfileV125(heldWeaponStandinV188(plain[0])), null), null, 'no canvas: the relative keeps its plate');
 });

@@ -153,7 +153,7 @@ const device = paint => k => paint(k, 33, 0);
 const can = (k, x, y, w, h, color) => { P(k, color, [x - w / 2, y - h / 2 + 1], [x - w / 2 + 1, y - h / 2], [x + w / 2 - 1, y - h / 2], [x + w / 2, y - h / 2 + 1], [x + w / 2, y + h / 2 - 1], [x + w / 2 - 1, y + h / 2], [x - w / 2 + 1, y + h / 2], [x - w / 2, y + h / 2 - 1]); B(k, k.light, x - w / 2 + 1.2, y - h / 2 + 1, .8, h - 2); };
 
 const pulse = o => ({ kind: long, a: -4, b: 17, t: 3.6, u: 3, m: 38, cal: 1.8, stock: 'tele', mag: 'box', mx: 7.6, mn: 5.4, top: 'shroud', under: 'gl', tip: 'none', vents: true, ...o });
-const smart = o => ({ kind: long, a: -8, b: 18, t: 5, u: 3.4, m: 47, cal: 2.4, stock: 'none', mag: 'drum', mx: -2, mn: 5, top: 'none', under: 'none', tip: 'cone', gx: 12, arm: true, vents: true, ...o });
+const smart = o => ({ kind: long, a: -8, b: 18, t: 5, u: 3.4, m: 47, cal: 2.4, stock: 'none', mag: 'drum', mx: -7, mn: 5, top: 'none', under: 'none', tip: 'cone', gx: 7, arm: true, vents: true, ...o });
 const incin = o => ({ kind: long, a: -4, b: 16, t: 4, u: 2.8, m: 40, cal: 2.8, stock: 'none', mag: 'tank', mx: 9, mn: 3.4, top: 'handle', under: 'none', tip: 'flame', vents: true, ...o });
 const sniper = o => ({ kind: long, a: -4, b: 17, t: 3.2, u: 2.8, m: 52, cal: 1.7, stock: 'thumb', mag: 'box', mx: 7, mn: 5, top: 'scope', under: 'bipod', tip: 'brake', ...o });
 const pumpGun = o => ({ kind: long, a: -3, b: 13, t: 3.6, u: 3.2, m: 40, cal: 2.2, stock: 'fixed', mag: 'none', top: 'iron', under: 'pump', tip: 'none', gx: null, extra: k => guard(k, 1.4, 3), ...o });
@@ -168,19 +168,19 @@ const ROWS = {
   195: ['white', 'S', 'carénage clair, zones noires, bandes rouges', pumpGun({ stock: 'straight', t: 4.6, m: 38, cal: 2.8, band: [15, 34], accent: '#b3402c' })],
   196: ['steel', 'S', 'lance-flammes improvisé de Sevastopol', incin({ mag: 'bottles', mx: -1, mn: 2, tank: '#8a8d80', m: 37, top: 'none', stock: 'wire' })],
   197: ['steel', 'S', 'accessoire à gaz avec veilleuse', incin({ mag: 'bottles', mx: 2, mn: 2.4, tank: '#6d7166', m: 46, cal: 2.2, top: 'none', stock: 'pad' })],
-  198: ['black', 'S', 'aiguillon assemblé par Brett', { kind: k => { tube(k, -10, -1.4, 48, 2.6, k.dark); for (let i = 0; i < 8; i++) B(k, '#7a5b34', -8 + i * 2, -1.8, 1.3, 3.4); B(k, k.body, 12, -3.4, 9, 6.6); B(k, '#c9a23f', 13, -2.4, 3, 4.4); L(k, '#9a4b33', .7, [21, 2], [28, 4.6], [36, 1]); B(k, k.light, 38, -2.6, 7, 1); B(k, k.light, 38, 1.4, 7, 1); O(k, '#9ad7ff', 45, -2.1, 1); O(k, '#9ad7ff', 45, 1.9, 1); } }],
+  198: ['black', 'S', 'aiguillon assemblé par Brett', { hold: { grip: [0, -1.4, 1], muzzle: [45, 0] }, kind: k => { tube(k, -10, -1.4, 48, 2.6, k.dark); for (let i = 0; i < 8; i++) B(k, '#7a5b34', -8 + i * 2, -1.8, 1.3, 3.4); B(k, k.body, 12, -3.4, 9, 6.6); B(k, '#c9a23f', 13, -2.4, 3, 4.4); L(k, '#9a4b33', .7, [21, 2], [28, 4.6], [36, 1]); B(k, k.light, 38, -2.6, 7, 1); B(k, k.light, 38, 1.4, 7, 1); O(k, '#9ad7ff', 45, -2.1, 1); O(k, '#9ad7ff', 45, 1.9, 1); } }],
   199: ['black', 'R', 'Rexim-Favor raccourci', side({ l: 15, h: 5, shroud: 8, stick: 24, stickN: 5, g: 9 })],
   200: ['wood', 'R', 'Smith & Wesson modèle 39', side({ l: 18, h: 3.8, t: 3.8, rake: 2.8 })],
   201: ['silver', 'S', 'chargeur dans la poignée, action à impulsions, accessoire halogène sous le canon', { kind: long, a: -4, b: 20, t: 4.6, u: 3, m: 36, cal: 2.4, stock: 'skeleton', mag: 'none', top: 'rail', under: 'lamp', tip: 'hider', gx: 5, vents: true, extra: k => B(k, k.dark, 2.4, 10, 5.4, 2.6) }],
   202: ['steel', 'S', 'trois modes ; tubes et câbles sortant de la crosse, compteur sur le dessus', { kind: long, a: -5, b: 20, t: 5.4, u: 3.6, m: 40, cal: 2.4, barrels: 2, by: -4, stock: 'skeleton', mag: 'drum', mx: 6, mn: 4.4, top: 'screen', under: 'gl', tip: 'flame', hoses: true }],
   203: ['silver', 'P', 'classe pistolet', side({ l: 17, h: 5.2, t: 4.6, lamp: true })],
   204: ['bronze', 'P', 'nom : pistolet de fortune', side({ l: 10, h: 3, t: 3, can: 11, g: 9, rake: 1.4 })],
-  205: ['silver', 'P', 'nom : pistolets de poignet', { kind: k => { P(k, k.wood, [18, -1], [36, -1], [38, 5], [18, 5]); for (const x of [20, 29]) B(k, k.dark, x, -1.6, 3, 7.2); for (const y of [-5, -2.4]) { tube(k, 22, y, 20, 2); B(k, k.dark, 40, y - .3, 2.4, 2.6); } L(k, k.light, .7, [24, 5], [21, 9], [30, 10], [33, 5]); } }],
+  205: ['silver', 'P', 'nom : pistolets de poignet', { hold: { grip: [24, -1, 5], muzzle: [42, -3] }, kind: k => { P(k, k.wood, [18, -1], [36, -1], [38, 5], [18, 5]); for (const x of [20, 29]) B(k, k.dark, x, -1.6, 3, 7.2); for (const y of [-5, -2.4]) { tube(k, 22, y, 20, 2); B(k, k.dark, 40, y - .3, 2.4, 2.6); } L(k, k.light, .7, [24, 5], [21, 9], [30, 10], [33, 5]); } }],
   206: ['steel', 'P', 'nom : fusil repliable', pumpGun({ stock: 'folded', m: 27, a: -2, b: 11, gx: 0, extra: null })],
   207: ['steel', 'P', 'nom : lance-grenades repliable', { kind: long, a: -3, b: 15, t: 5, u: 3.4, m: 28, cal: 5, by: -4.4, stock: 'folded', mag: 'drum', mx: 5, mn: 4, top: 'none', under: 'none', tip: 'none' }],
   208: ['silver', 'P', 'nom : revolver de cow-boy', side({ revolver: true, l: 27, g: 10, t: 4 })],
   209: ['black', 'R', 'Benelli M3T Super 90', pumpGun({ stock: 'skeleton', gx: 0, m: 38, t: 4, extra: k => { for (let i = 0; i < 4; i++) B(k, '#8a2d22', -1 + i * 2.4, -1, 1.6, 3); } })],
-  210: ['white', 'S', 'lance-flammes de l’expédition', incin({ stock: 'pad', mag: 'tank', mx: -6, mn: 4, tank: '#c9ccc2', m: 38, cal: 3.4, top: 'rail', gx: 13 })],
+  210: ['white', 'S', 'lance-flammes de l’expédition', incin({ stock: 'pad', mag: 'tank', mx: 7, mn: 4, tank: '#c9ccc2', m: 38, cal: 3.4, top: 'rail' })],
   211: ['black', 'S', 'bullpup', bull({ m: 41, top: 'dot', slope: 3 })],
   212: ['sand', 'R', 'Thales F90 et lance-grenades SL40', bull({ m: 42, top: 'dot', under: 'gl', mag: 'clear' })],
   213: ['black', 'R', 'Beretta 92FS Brigadier', side({ cut: 1, l: 20, h: 4.4, band: false })],
@@ -188,7 +188,7 @@ const ROWS = {
   215: ['black', 'R', 'AR-15', { kind: long, a: -4, b: 14, t: 3.2, u: 2.8, m: 40, cal: 1.4, stock: 'tele', mag: 'curved', mx: 5.4, mn: 8.4, top: 'dot', under: 'vert', tip: 'hider', port: 7 }],
   217: ['white', 'S', 'bullpup', bull({ m: 36, t: 4.6, top: 'dot', mag: 'box', mn: 8, slope: 5, panel: true, accent: '#2f5f86' })],
   218: ['black', 'R', 'SilencerCo Maxim 9, silencieux intégré', side({ l: 25, h: 6, t: 5, g: 10, extra: k => { L(k, k.dark, .5, [32, -4.6], [32, .8]); B(k, k.dark, 34, -2, 8, .6); } })],
-  219: ['black', 'R', 'Kel-Tec KSG', bull({ m: 37, cal: 2.2, barrels: 1, mag: 'none', under: 'pump', tip: 'none', t: 4.4, extra: k => tube(k, 18, 2.4, 17, 2, k.dark) })],
+  219: ['black', 'R', 'Kel-Tec KSG', bull({ m: 37, cal: 2.2, barrels: 1, mag: 'none', under: 'pump', tip: 'none', t: 4.4, gx: 4, extra: k => tube(k, 18, 2.4, 17, 2, k.dark) })],
   220: ['olive', 'R', 'Steyr AUG', bull({ m: 42, cal: 1.5, top: 'aug', mag: 'clear', mn: 9, under: 'vert', slope: 2, t: 3.4 })],
   221: ['black', 'R', 'KRISS Vector', { kind: long, a: 0, b: 17, t: 5.4, u: 1, m: 27, cal: 2, by: -1, stock: 'folded', mag: 'stick', mx: 14, mn: 13, top: 'rail', under: 'none', tip: 'none', gx: 2, extra: k => P(k, k.body, [7, 1], [18, 1], [18, 5.4], [13, 6]) }],
   222: ['steel', 'F', 'famille M39', { kind: long, a: 0, b: 19, t: 4, u: 2.8, m: 32, cal: 2, stock: 'wire', mag: 'stick', mx: 9, mn: 12, top: 'iron', under: 'fore', tip: 'none', vents: true }],
@@ -244,7 +244,7 @@ const ROWS = {
   273: ['silver', 'S', 'arme à plasma semi-automatique, surcharge', energy({ m: 37, cal: 3.4, by: -3, glow: '#c48bff', mag: 'drum', mx: 5, mn: 4.2, top: 'handle' })],
   274: ['steel', 'S', 'canon à plasma, refroidissement lent', energy({ m: 41, cal: 3.4, by: -3, glow: '#6ff0b8', stock: 'tele', extra: k => { for (let i = 0; i < 6; i++) B(k, k.light, 0 + i * 2.4, -8, 1, 3); } })],
   275: ['steel', 'S', 'fusil à chargeur, pas à tube', pumpGun({ under: 'fore', mag: 'box', mx: 5, mn: 8, stock: 'tele', gx: 0, extra: null, m: 38 })],
-  276: ['bronze', 'S', 'fusil à rafales Pranali', bull({ cal: 2.6, m: 34, mag: 'drum', mx: -11, mn: 4.2, top: 'iron', t: 4.8 })],
+  276: ['bronze', 'S', 'fusil à rafales Pranali', bull({ cal: 2.6, m: 34, mag: 'drum', mx: -11, mn: 4.2, top: 'iron', t: 4.8, gx: 2 })],
   277: ['white', 'P', 'nom : canon cryogénique', energy({ m: 36, cal: 3, glow: '#bfefff', mag: 'bottles', mx: 2, mn: 2.2, tank: '#a7c4cc', tip: 'cone', coils: false })],
   278: ['white', 'F', 'famille F44', pulse({ stock: 'skeleton', m: 34, under: 'fore', mag: 'box', mn: 7, tip: 'hider' })],
   279: ['bronze', 'S', 'fusil d’assaut Pranali à cadence variable', { kind: long, b: 20, m: 42, stock: 'skeleton', mag: 'clear', mx: 6, mn: 9, top: 'iron', under: 'vert', panel: true, accent: '#d08a3a' }],
@@ -300,6 +300,19 @@ export const WEAPON_SHAPE_BASES_V188 = Object.freeze({ R: 'arme réelle', F: 'fa
 /** Development ledger: number, basis and what the shape rests on. Never shown to the player. */
 export const WEAPON_SHAPES_LEDGER_V188 = Object.freeze(Object.entries(ROWS).map(([number, [, basis, note]]) => Object.freeze({ number: Number(number), basis, note })));
 export const hasWeaponShapeV188 = weapon => Object.hasOwn(ROWS, numberOf(weapon));
+/** What a hand closes on: { grip: [x, top, bottom], muzzle: [x, y] } in the drawing's units, 'device' for a thrown object,
+ * null for a mounted sentry. */
+export function weaponShapeHoldV188(weapon) {
+  const shape = ROWS[numberOf(weapon)]?.[3];
+  if (!shape || shape.kind === sentry) return null;
+  if (shape.kind === hand) { const { l = 19, t = 4.2, h = 4.4, g = 10, rear = 19 } = shape; return { grip: [rear + 1.6, 2, g - 1], muzzle: [rear + l + (shape.can || shape.shroud || 0), shape.revolver ? -t + 1.5 : -t + h / 2] }; }
+  if (shape.kind === tubeArm) { const { m = 40, r = 4.6, y = -1.4, gx = 4 } = shape; return { grip: [gx + 1.4, y + r + .6, y + r + 7], muzzle: [m, y] }; }
+  if (shape.kind === long) {
+    const { a = -4, t = 4, u = 2.8, m = 42, cal = 2, gx = a + 3 } = shape, bore = (shape.by ?? -1.2 - cal / 2) + cal / 2;
+    return { grip: gx === null ? [a - 1, -t + 2, u + 1.5] : [gx + 1.2, u + .4, u + 6.6], muzzle: [m, bore] };
+  }
+  return shape.hold || 'device';
+}
 const extents = new Map();
 /** [left, top, right, bottom] of a drawing in its own units, measured once by replaying it on a counting context. */
 export function weaponShapeBoundsV188(weapon) {

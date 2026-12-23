@@ -4,5 +4,6 @@
 - [x] Registre des bases de forme.
 - [x] Notes de production retirées du dossier d’arme (28 armes).
 - [x] Plancher de dégâts contre les boss.
-- [ ] Planches natives et images propres des armes tenues en main.
+- [x] Formes propres tenues en main (128 armes, hors deux tourelles).
+- [ ] Planches natives.
 - [ ] Contrôle des formes sur les livres, les films et les jeux.

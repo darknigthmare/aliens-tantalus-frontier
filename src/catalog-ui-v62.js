@@ -1116,12 +1116,13 @@ export class CatalogWorkbenchV62 {
         image.style.transform = `translate(${model.geometry.translateXPercent}%, ${model.geometry.translateYPercent}%)`;
         viewport.dataset.measuredCropV119 = 'true';
       }
-    } else visualHost.append(createElement(this.document, 'p', 'catalog-v119__showroom-missing', 'VISUEL DÉDIÉ À DÉFINIR'));
+    } else visualHost.append(createElement(this.document, 'p', 'catalog-v119__showroom-missing', this.developerModeV110 ? 'VISUEL DÉDIÉ À DÉFINIR' : 'AUCUNE IMAGE AUX ARCHIVES'));
     scene.append(visualHost); showroom.append(scene);
     const label = createElement(this.document, 'p', 'catalog-v119__showroom-status', model.visualLabel);
     label.dataset.showroomVisualStatus = model.visualStatus;
-    showroom.append(label);
-    if (!model.canonExact && record.visual) showroom.append(createElement(this.document, 'p', 'catalog-v119__showroom-limit',
+    // RM-5 (2026-12-05): what the illustration was made from, and its limits, is developer evidence.
+    if (this.developerModeV110) showroom.append(label);
+    if (this.developerModeV110 && !model.canonExact && record.visual) showroom.append(createElement(this.document, 'p', 'catalog-v119__showroom-limit',
       record.visual.identity?.fallbackReason || 'Adaptation visuelle du projet ; fidélité canonique 1:1 non certifiée.'));
     this.detail.append(showroom);
     return showroom;
