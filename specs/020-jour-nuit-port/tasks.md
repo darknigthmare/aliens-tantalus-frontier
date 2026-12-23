@@ -7,4 +7,5 @@
 - [x] T2005 Biomes d'Echo Basin (ferme T111)
 - [x] T2006 Tests et entrées de développement
 - [x] T2007 Plan à 35° et neuf quartiers (§43.1) → spec 026
-- [ ] T2008 Portraits et voix propres des neuf nouveaux habitants
+- [x] T2008a Portrait dans chaque dialogue : portraits présents, ou silhouette propre cadrée (`port-portraits-v188.js`)
+- [ ] T2008b Portraits dessinés et voix propres des neuf nouveaux habitants (images et enregistrements à fournir)

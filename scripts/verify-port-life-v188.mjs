@@ -103,3 +103,11 @@ test('free play: Vega relieved or Inez resigned stay aboard under a new status',
   assert.match(JSON.stringify(act5EpilogueV188(vega)), /reste à bord, sans commandement/); assert.match(JSON.stringify(act5EpilogueV188(inez)), /reste à bord, hors contrat/);
   assert.equal(act5CrewStatusV188(dev('life-free-convoy'), 'crew-01-mara-vega'), null, 'nothing changes when the relay speaks'); assert.equal(act5CrewStatusV188(createDefaultSave(1), 'crew-01-mara-vega'), null);
 });
+
+test('each resident shows a face when spoken to: the port portraits, or their own figure framed', async () => {
+  const { portPortraitLoaderV188 } = await import('../src/port-portraits-v188.js'), { PORT_RESIDENTS_V188 } = await import('../src/port-life-v188.js');
+  const ctx = new Proxy({}, { get: (target, key) => key in target ? target[key] : /Gradient/.test(String(key)) ? () => ({ addColorStop() {} }) : () => {}, set: (target, key, value) => { target[key] = value; return true; } });
+  let figures = 0, portraits = 0;
+  for (const resident of PORT_RESIDENTS_V188) portPortraitLoaderV188(resident.id, 'night', (c, actor, x, feet) => { figures++; assert.equal(actor.art, resident.art); assert.equal(feet, resident.h); }, profile => { portraits++; return { complete: false, src: profile.source }; }).draw(ctx, 'x', 640, 280);
+  assert.equal(portraits, 3); assert.equal(figures, PORT_RESIDENTS_V188.length - 3); assert.equal(portPortraitLoaderV188('nobody', 'day'), null);
+});

@@ -819,7 +819,7 @@ const SHELL = Object.freeze([
   '/src/world-faithful-works-v188.js', '/src/weapons-v188.js', '/src/held-weapon-standins-v188.js',
   '/src/world-missions-v188.js',
   '/src/world-missions-state-v188.js',
-  '/src/mire-protocols-v188.js', '/src/crew-enlist-v188.js', '/src/ship-life-quests-v188.js', '/src/ship-life-v188.js', '/src/campaign-rewards-runtime-v188.js', '/src/new-game-plus-v188.js', '/src/colony-life-v188.js', '/src/port-life-v188.js', '/src/hub-port-visit-v188.js', '/src/port-plan-v188.js', '/src/port-plan-art-v188.js',
+  '/src/mire-protocols-v188.js', '/src/crew-enlist-v188.js', '/src/ship-life-quests-v188.js', '/src/ship-life-v188.js', '/src/campaign-rewards-runtime-v188.js', '/src/new-game-plus-v188.js', '/src/colony-life-v188.js', '/src/port-life-v188.js', '/src/hub-port-visit-v188.js', '/src/port-plan-v188.js', '/src/port-plan-art-v188.js', '/src/port-portraits-v188.js',
   '/src/asphodele-missions-v188.js',
   '/src/asphodele-hub-v188.js',
   '/src/asphodele-hub-slots-v188.js',
