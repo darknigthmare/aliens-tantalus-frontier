@@ -1,11 +1,12 @@
 // V188 — drawn forms of the colony street places (bible §43.3), replacing the flat boxes: painted steel, seams, bolts, wear and
 // light from above, in the palette of the street template. No picture is generated; the two doctors use their committed figures.
+import { drawSteelSkinV188 } from './level-slot-pictures-v188.js';
 import { PROLOGUE_ART_V188, PROLOGUE_ART_SOURCE_RECTS_V188, PROLOGUE_ART_ANCHORS_V188 } from './prologue-art-v188.js';
 export const STEEL = Object.freeze({ hi: '#4c5558', mid: '#343c3f', lo: '#1f2527', edge: '#101415' });
 export const shade = (ctx, x, y, w, h, top, bottom) => { const g = ctx.createLinearGradient?.(0, y, 0, y + h); if (g?.addColorStop) { g.addColorStop(0, top); g.addColorStop(1, bottom); ctx.fillStyle = g; } else ctx.fillStyle = top; ctx.fillRect(x, y, w, h); };
 /** One plate: lit upper edge, dark lower edge, bolts at the corners. */
 export function steelPlateV188(ctx, x, y, w, h, { top = STEEL.mid, bottom = STEEL.lo, bolts = true } = {}) {
-  shade(ctx, x, y, w, h, top, bottom);
+  shade(ctx, x, y, w, h, top, bottom); drawSteelSkinV188(ctx, x, y, w, h);
   ctx.fillStyle = 'rgba(190,206,204,.22)'; ctx.fillRect(x, y, w, 1); ctx.fillRect(x, y, 1, h);
   ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.fillRect(x, y + h - 1, w, 1); ctx.fillRect(x + w - 1, y, 1, h);
   if (bolts && w > 14 && h > 14) for (const [bx, by] of [[4, 4], [w - 5, 4], [4, h - 5], [w - 5, h - 5]]) { ctx.fillStyle = '#0d1112'; ctx.fillRect(x + bx - 1, y + by - 1, 3, 3); ctx.fillStyle = '#6d797b'; ctx.fillRect(x + bx - 1, y + by - 1, 2, 1); }

@@ -16,7 +16,7 @@ import { drawM577TransportV188 } from './level-dropship-slots-v188.js';
 import { M577_SCALE_V188 } from './m577-scale-v188.js';
 import { drawColonyFormV188, colonyFigureV188 } from './colony-level-forms-v188.js';
 import { drawOuterFormV188 } from './outer-level-forms-v188.js';
-import { drawLevelPictureV188 } from './level-slot-pictures-v188.js';
+import { drawLevelPictureV188, drawShutterPictureV188, drawOpenContainerPictureV188 } from './level-slot-pictures-v188.js';
 
 export const COLONY_LEVEL_ART_ROOT_V188 = '/assets/colony/levels/v188/';
 const slot = (id, layer, width, height, purpose, fidelity) => Object.freeze({ id, layer, width, height, purpose, fidelity,
@@ -92,6 +92,7 @@ const label = (ctx, text, x, y, color = '#d8e2da', size = 9) => {
 function drawSlotPrimitive(ctx, id, x, y, w, h, o) {
   switch (id) {
     case 'colony-qz17-04-container': {
+      if (drawOpenContainerPictureV188(ctx, x, y, w, h)) break;
       ctx.fillStyle = '#5b4a2e'; ctx.fillRect(x, y, w, h); ctx.strokeStyle = '#2a2116'; ctx.lineWidth = 2; ctx.strokeRect(x + 1, y + 1, w - 2, h - 2);
       ctx.fillStyle = 'rgba(0,0,0,.25)'; for (let i = 8; i < w - 8; i += 12) ctx.fillRect(x + i, y + 6, 3, h - 12);
       ctx.fillStyle = '#0a0b0b'; ctx.fillRect(x + w * .35, y + 10, w * .5, h - 14); // the open mouth
@@ -101,6 +102,7 @@ function drawSlotPrimitive(ctx, id, x, y, w, h, o) {
     }
     case 'colony-warehouse-shutter': {
       const closed = Math.max(0, Math.min(1, Number(o.progress) || 0));
+      if (drawShutterPictureV188(ctx, x, y, w, h, closed)) { ctx.fillStyle = closed >= 1 ? '#7dff9a' : '#e15b4f'; ctx.fillRect(x + w + 25, y + h - 64, 4, 3); break; }
       ctx.fillStyle = '#111416'; ctx.fillRect(x, y, w, h);
       ctx.fillStyle = '#6d7376'; ctx.fillRect(x, y, w, h * closed);
       ctx.fillStyle = 'rgba(0,0,0,.35)'; for (let yy = y + 6; yy < y + h * closed; yy += 8) ctx.fillRect(x, yy, w, 2);
@@ -128,7 +130,7 @@ function drawSlotPrimitive(ctx, id, x, y, w, h, o) {
       break;
     }
     case 'colony-cult-sign': ctx.fillStyle = '#2a201b'; ctx.fillRect(x, y, w, h); ctx.fillStyle = '#9b2f28'; ctx.fillRect(x + 4, y + h - 8, w - 8, 3); break;
-    case 'colony-airlock-log': ctx.fillStyle = '#20272a'; ctx.fillRect(x, y, w, h); ctx.fillStyle = '#06140b'; ctx.fillRect(x + 4, y + 4, w - 8, h - 8); break;
+    case 'colony-airlock-log': if (drawLevelPictureV188(ctx, 'crt', x, y, w, h)) break; ctx.fillStyle = '#20272a'; ctx.fillRect(x, y, w, h); ctx.fillStyle = '#06140b'; ctx.fillRect(x + 4, y + 4, w - 8, h - 8); break;
     case 'colony-tampered-seal': ctx.fillStyle = '#3a4448'; ctx.fillRect(x, y, w, h); ctx.strokeStyle = '#d06b2a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x + 4, y + 4); ctx.lineTo(x + w - 4, y + h - 4); ctx.stroke(); break;
     case 'colony-utility-grate-sealed': case 'colony-roof-hatch-sealed': {
       // Frame, bars and weld beads; amber/black hazard band at hand height (no text: the prompt explains it).
@@ -153,12 +155,12 @@ function drawSlotPrimitive(ctx, id, x, y, w, h, o) {
 /** Native text and live indicators, drawn after the image or the primitive. */
 function drawSlotOverlay(ctx, id, x, y, w, h, o) {
   if (id === 'colony-qz17-04-container') label(ctx, 'QZ17-04', x + 6, y + 14, '#e2b53a');
-  else if (id === 'colony-warehouse-shutter') label(ctx, 'ENTREPÔT DU QUAI', x + 4, y - 9, '#e2b53a');
+  else if (id === 'colony-warehouse-shutter') label(ctx, 'ENTREPÔT DU QUAI', x + 4, y - 20, '#e2b53a');
   else if (id === 'colony-north-airlock') label(ctx, o.text || 'SAS B · MUR NORD', x - 4, y - 6, '#e2b53a');
   else if (id === 'colony-infirmary-front') label(ctx, 'INFIRMERIE', x + 62, y + 19, '#8d2f2a');
   else if (id === 'colony-sentry-ua571c' && Number.isFinite(o.ammo)) label(ctx, String(Math.max(0, Math.round(o.ammo))).padStart(3, '0'), x + w / 2 - 10, y + 2, '#e15b4f');
   else if (id === 'colony-cult-sign') label(ctx, 'LES ÉLUS', x + 10, y + 26, '#d3b8a0', 12);
-  else if (id === 'colony-airlock-log' && o.text) label(ctx, o.text, x + 6, y + 24, '#7dff9a', 8);
+  else if (id === 'colony-airlock-log' && o.text) label(ctx, o.text, x + 9, y + 25, '#7dff9a', 8);
   else if (id === 'colony-npc-noor') label(ctx, 'NOOR OKAFOR', x - 18, y - 6, '#cfe0d2');
   else if (id === 'colony-npc-lucia') label(ctx, 'LUCIA FERRO', x - 16, y - 6, '#cfe0d2');
   else if (id === 'colony-restart-console') label(ctx, 'PROCESSEUR', x + 11, y + 18, '#7dff9a', 8);

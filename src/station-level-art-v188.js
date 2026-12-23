@@ -126,6 +126,6 @@ function drawSlotOverlay(ctx, id, x, y, w, h, o) {
   if (id === 'station-sector-breaker' && o.text) label(ctx, o.text, x - 4, y - 4, '#d8e2da', 8);
   if (id === 'station-pressure-valve') label(ctx, o.done ? 'PRESSION OK' : 'DÉPRESSURISÉ', x + 10, y + 18, o.done ? '#7dff9a' : '#e15b4f', 9);
   if (id === 'station-airlock3-seal') label(ctx, o.text || 'SAS 3 · QUARANTAINE', x - 30, y - 14, '#e15b4f', 9);
-  if (id === 'station-survivor-log') label(ctx, 'J4', x + 8, y + 20, '#7dff9a', 9);
+  if (id === 'station-survivor-log') label(ctx, 'J4', x + 14, y + 26, '#7dff9a', 9);
   if (id === 'station-power-router') label(ctx, 'SAS · ÉCL · VENT', x + 2, y + h - 8, '#d8e2da', 7);
 }

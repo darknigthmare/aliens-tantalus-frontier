@@ -66,7 +66,7 @@ export function drawQueensLevelSlotV188(ctx, id, x, bottom, o = {}) {
   ctx.save();
   try {
     if (drawOuterFormV188(ctx, id, x, y, w, h, o)) {
-      if (id === 'queens-cave-town-gate') code(ctx, 'G-16', x + w / 2 - 12, y + 27, '#e6e2d2');
+      if (id === 'queens-cave-town-gate') code(ctx, 'G-16', x + w / 2 - 12, y + 22, '#e6e2d2');
       else if (id === 'queens-flight-register') code(ctx, 'TR-0', x + w * .62 + 14, y + 17, on);
       else if (id === 'queens-shipping-registers') code(ctx, 'QZ17', x + w * .62 + 14, y + 17, on);
       else if (id === 'queens-ombelle-marker') code(ctx, 'OMB', x + 5, y + 21, '#101416');
