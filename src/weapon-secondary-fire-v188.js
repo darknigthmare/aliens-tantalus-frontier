@@ -577,7 +577,10 @@ export function withSecondaryFireV188(Base) {
       // Right end of the fourth line of the status block (the area under the block belongs to the squad list).
       ctx.font = '12px monospace'; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
       ctx.fillStyle = '#f2e3a6'; if (text) ctx.fillText(text, 446, 99);
-      if (second) ctx.fillText(second, 798, 72); // right end of the co-op panel
+      if (second) { // under the objective box: the local map covers the line of the co-op panel
+        const line = `${this.secondaryInputV188?.language?.() === 'en' ? 'P2' : 'J2'} ${second}`, width = (ctx.measureText?.(line)?.width || line.length * 7.3) + 14;
+        ctx.fillStyle = 'rgba(3, 10, 8, .74)'; ctx.fillRect(806 - width, 150, width, 18); ctx.fillStyle = '#f2e3a6'; ctx.fillText(line, 799, 163);
+      }
       ctx.restore();
       return result;
     }
