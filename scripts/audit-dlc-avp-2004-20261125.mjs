@@ -5483,7 +5483,7 @@ export const PAINTED_RETURNS_SUCCESSORS_20270101 = Object.freeze({
   }),
   'docs/narrative/CAMPAGNE_PRINCIPALE.md': Object.freeze({
     previousSha256: 'a3ddf5101af172fe39a36920dec57d0680c028e1bc8d2d6ccabb1dfc1afb9ef9',
-    currentSha256: 'cd70062e094fa282536972fb8113467f7d89ec27970a0064784dea3fcad7204e'
+    currentSha256: '194cb14836df4569f02d7229759198f7aece093d200c7a76ddceab9fadc2832b'
   }),
   'package.json': Object.freeze({
     previousSha256: '19e5519be0eb09262530d5bad20699a9540eda6e348c61ba799b218c5f24fdc4',
@@ -5491,7 +5491,7 @@ export const PAINTED_RETURNS_SUCCESSORS_20270101 = Object.freeze({
   }),
   'scripts/verify-audit-v143.mjs': Object.freeze({
     previousSha256: 'e1bdd4cb958338dc30ea654a334458f0eb382046c58917fec79c1e5499e7c07f',
-    currentSha256: '445a4ef11af29ab448f5548d40cf759cb9321626eda11a439004759c873ce2bc'
+    currentSha256: '3ad750a5d93388f3e3e3378ca50e5d042380bd8a2cd555f778c6b3f7c3f54674'
   }),
   'scripts/verify-cinematic-coherence-v188.mjs': Object.freeze({
     previousSha256: '947ff56e984fd27bf9781ecb4ba03bc1116cc4c6b9a30198dd5287785299b67c',
@@ -5555,7 +5555,7 @@ export const PAINTED_RETURNS_SUCCESSORS_20270101 = Object.freeze({
   }),
   'sw.js': Object.freeze({
     previousSha256: '303dd6e55f044a2aa85c9e7fd4e305c281c1818b282cd510140738693698fc63',
-    currentSha256: 'a9540184b2f253cf7c016a2ab347208869a83dfcafe2b0cfa520b971e63f1d52'
+    currentSha256: '2d5677f603b8017bf36142ad416e6b23092e4e78903cb639fac1a7d504e808ca'
   })
 });
 export function reviewedPaintedReturns20270101(path, endpoint) {

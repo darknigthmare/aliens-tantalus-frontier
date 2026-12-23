@@ -3680,7 +3680,7 @@ Les tenues V188 n'ajoutent aucune image : `src/player-work-outfits-v188.js` comp
 | Tantalus | Voir §41 | 70 | [À CRÉER] |
 | Asphodèle et Port-Méridien | Voir §42 et §43 | 90 | [À CRÉER] |
 
-Niveaux de la colonie, de la station et des Reines (2026-12-23) : résine, cocons, nids, œufs, éboulis, camion des mineurs et tourelle UA 571-C montrent les images du jeu (`src/level-slot-pictures-v188.js`) ; mineurs, contremaître, volontaires et réfugiés ont chacun leur visage (`TOWNSPEOPLE_V188`). Conteneur QZ17-04 ouvert, rideau de l'entrepôt, volets, porte de Gorge-Seize et journaux de bord sont composés avec les pièces peintes du jeu (chapitre 1986, station) ; les pupitres, coffrets et sas gardent leur forme dessinée, habillée d'un acier peint. Restent dessinés : antenne, arche de contrôle, membrane.
+Niveaux de la colonie, de la station et des Reines (2026-12-23) : résine, cocons, nids, œufs, éboulis, camion des mineurs et tourelle UA 571-C montrent les images du jeu (`src/level-slot-pictures-v188.js`) ; mineurs, contremaître, volontaires et réfugiés ont chacun leur visage (`TOWNSPEOPLE_V188`). Conteneur QZ17-04 ouvert, rideau de l'entrepôt, volets, porte de Gorge-Seize et journaux de bord sont composés avec les pièces peintes du jeu (chapitre 1986, station) ; les pupitres, coffrets et sas gardent leur forme dessinée, habillée d'un acier peint. L’arche de contrôle et la membrane de résine sont en images. Reste dessinée : l’antenne du relais (aucune parabole dans les images du jeu).
 
 ### 38.9 Décors — manques
 
@@ -3691,7 +3691,7 @@ Niveaux de la colonie, de la station et des Reines (2026-12-23) : résine, cocon
 | Cocyte : quais, relais QZ-18, route et pont, sortie | Extérieurs peints et météo ; pont et barrages dessinés | [PARTIEL] |
 | Port-Méridien | Façades et intérieurs peints, plan au sol (§43) ; volets et conteneur en images, pupitres habillés d'acier peint | [PARTIEL] |
 | Asphodèle | Neuf pièces, fonds peints ; commandes habillées d'acier peint | [PARTIEL] |
-| Campagne 1 (Reines) | Cavernes et surfaces peintes, résine, nids et camion en images ; antenne, dalles et membrane dessinées | [PARTIEL] |
+| Campagne 1 (Reines) | Cavernes et surfaces peintes, résine, nids et camion en images ; membrane en image ; antenne et dalles dessinées | [PARTIEL] |
 | Campagnes 2 à 5, archives MIRE, missions par planète | Mur peint propre à chaque lieu (`src/place-walls-v188.js`), pièces posées en images ou habillées de matière (`src/annex-art-v188.js`) | [EXISTANT], emprunts entre lieux |
 
 **Reste à créer :** une image propre à chaque lieu inventé par le projet (Kéos, Hiéron, *Clémence*, Orphée, Khepri, Palimpste…), aujourd'hui empruntée ; la forme propre des pupitres et coffrets, aujourd'hui dessinée sous une matière peinte.

@@ -53,7 +53,7 @@ export function drawResinPictureV188(ctx, x, y, w, h, { burnt = false, mound = t
   ctx.drawImage(canvas, x - pad, y, bw + pad * 2, bh); return true;
 }
 /** A steel surround (two jambs, a lintel) cut from the 1986 door frame, at the thickness asked, around an opening of any width. */
-function drawSurround(ctx, x, y, w, h, side, top) {
+export function drawSurroundV188(ctx, x, y, w, h, side, top) {
   const canvas = bake(`frame|${w}|${h}|${side}|${top}`, 'frame', w, h, (c, picture) => {
     c.drawImage(picture, 79, 190, 172, 1296, 0, top * .6, side, h - top * .6); c.drawImage(picture, 773, 190, 172, 1296, w - side, top * .6, side, h - top * .6);
     c.drawImage(picture, 79, 52, 866, 128, 0, 0, w, top); c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(side, top, w - side * 2, 4);
@@ -70,7 +70,7 @@ export function drawShutterPictureV188(ctx, x, y, w, h, closed) {
   if (!curtain || !image('frame') || !image('box')) return false;
   const g = ctx.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, '#050607'); g.addColorStop(1, '#14181a'); ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
   const down = Math.round(h * closed); if (down > 0) { ctx.drawImage(curtain, 0, curtain.height - down * 2, curtain.width, down * 2, x, y, w, down); ctx.fillStyle = '#16191a'; ctx.fillRect(x, y + down - 4, w, 4); }
-  drawSurround(ctx, x - 13, y - 16, w + 26, h + 16, 15, 17); drawLevelPictureV188(ctx, 'box', x + w + 14, y + h - 78, 26, 34); return true;
+  drawSurroundV188(ctx, x - 13, y - 16, w + 26, h + 16, 15, 17); drawLevelPictureV188(ctx, 'box', x + w + 14, y + h - 78, 26, 34); return true;
 }
 /** Gate of a cave town: a steel surround held between stacked boulders, the dark of the tunnel behind it. */
 export function drawCaveGatePictureV188(ctx, x, y, w, h) {
@@ -79,7 +79,7 @@ export function drawCaveGatePictureV188(ctx, x, y, w, h) {
   const rows = 5, rh = h / rows * 1.5;
   for (let i = 0; i < rows; i++) for (const side of [0, 1]) { const rw = w * (.46 + ((i * 3 + side) % 3) * .05), cy = y - 12 + (h + 12 - rh) * i / (rows - 1); drawLevelPictureV188(ctx, 'rock', side ? x + w - rw * .52 : x - rw * .48, cy, rw, rh, { flip: Boolean((i + side) % 2), stretch: true, tint: 'rgba(64,34,18,.58)' }); }
   for (let i = 0; i < 3; i++) drawLevelPictureV188(ctx, 'rock', x + w * (.02 + i * .3), y - 24 + (i % 2) * 5, w * .38, 34, { flip: i === 1, stretch: true, tint: 'rgba(64,34,18,.58)' });
-  return drawSurround(ctx, x + 18, y + 8, w - 36, h - 8, 17, 19);
+  return drawSurroundV188(ctx, x + 18, y + 8, w - 36, h - 8, 17, 19);
 }
 /** The freight container of the films, opened: dark hold with its ribs, door leaf bent outwards, hive resin on the sill. */
 export function drawOpenContainerPictureV188(ctx, x, y, w, h) {
@@ -105,4 +105,15 @@ export function drawSteelSkinV188(ctx, x, y, w, h) {
 export function drawShutterCurtainV188(ctx, x, y, w, h, tint = 'rgba(70,46,26,.3)') {
   const slat = 9, rows = Math.max(1, Math.round(h / slat)), canvas = bake(`curtain|${w}|${h}|${tint}`, 'leaf', w, h, (c, picture) => slats(c, picture, w, rows, h / rows, tint));
   if (!canvas) return false; ctx.drawImage(canvas, x, y, w, h); return true;
+}
+/** A skin of resin stretched over a hole: the strands of the hive laid flat, from the rim to the middle, thin and lighter at the centre. */
+export function drawMembranePictureV188(ctx, x, y, w, h, ring = 0) {
+  const canvas = bake(`membrane|${w}`, 'resin', w, 48, (c, picture) => {
+    c.beginPath(); c.ellipse(w / 2, 24, w / 2, 24, 0, 0, Math.PI * 2); c.clip(); c.fillStyle = '#2a2118'; c.fillRect(0, 0, w, 48);
+    for (const side of [0, 1]) for (let i = 0; i < 3; i++) { c.save(); c.translate(side ? w : 0, i * 16); c.scale(side ? -1 : 1, 1); c.rotate(-Math.PI / 2); c.drawImage(picture, 89, 300 + i * 260, 701, 1000, -26, 0, 34, w * .54); c.restore(); }
+    const g = c.createRadialGradient(w / 2, 24, 4, w / 2, 24, w / 2); g.addColorStop(0, 'rgba(178,140,92,.5)'); g.addColorStop(.6, 'rgba(110,84,54,.2)'); g.addColorStop(1, 'rgba(8,6,4,.55)'); c.fillStyle = g; c.fillRect(0, 0, w, 48);
+  });
+  if (!canvas) return false; const tall = h + ring * 10; ctx.drawImage(canvas, x, y + (h - tall) / 2, w, tall);
+  if (ring > 0) { ctx.fillStyle = `rgba(224,180,118,${.4 * ring})`; ctx.beginPath(); ctx.ellipse(x + w / 2, y + h / 2, w * .4, tall * .35, 0, 0, Math.PI * 2); ctx.fill(); }
+  return true;
 }

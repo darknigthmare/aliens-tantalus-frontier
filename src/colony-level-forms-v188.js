@@ -1,6 +1,6 @@
 // V188 — drawn forms of the colony street places (bible §43.3), replacing the flat boxes: painted steel, seams, bolts, wear and
 // light from above, in the palette of the street template. No picture is generated; the two doctors use their committed figures.
-import { drawSteelSkinV188 } from './level-slot-pictures-v188.js';
+import { drawSteelSkinV188, drawSurroundV188 } from './level-slot-pictures-v188.js';
 import { PROLOGUE_ART_V188, PROLOGUE_ART_SOURCE_RECTS_V188, PROLOGUE_ART_ANCHORS_V188 } from './prologue-art-v188.js';
 export const STEEL = Object.freeze({ hi: '#4c5558', mid: '#343c3f', lo: '#1f2527', edge: '#101415' });
 export const shade = (ctx, x, y, w, h, top, bottom) => { const g = ctx.createLinearGradient?.(0, y, 0, y + h); if (g?.addColorStop) { g.addColorStop(0, top); g.addColorStop(1, bottom); ctx.fillStyle = g; } else ctx.fillStyle = top; ctx.fillRect(x, y, w, h); };
@@ -46,8 +46,9 @@ const FORMS = {
   'colony-scanner-arch'(ctx, x, y, w, h, o) {
     const rgb = o.tone === 'alarm' ? '225,91,79' : o.tone === 'clear' ? '125,255,154' : '143,200,190', busy = o.tone === 'scan';
     ctx.fillStyle = `rgba(${rgb},${o.tone === 'alarm' ? .3 : .13})`; ctx.fillRect(x + 14, y + 16, w - 28, h - 16);
-    for (const px of [x, x + w - 15]) { steelPlateV188(ctx, px, y + 6, 15, h - 6, { top: '#5a6466', bottom: '#272e30' }); ctx.fillStyle = `rgba(${rgb},.85)`; for (let i = 0; i < 7; i++) ctx.fillRect(px + (px === x ? 11 : 1), y + 24 + i * 15, 3, 8); steelPlateV188(ctx, px - 3, y + h - 7, 21, 7, { bolts: false }); }
-    steelPlateV188(ctx, x - 2, y, w + 4, 17, { top: '#5a6466', bottom: '#2c3335' }); ctx.fillStyle = '#06100c'; ctx.fillRect(x + w / 2 - 22, y + 4, 44, 9); ctx.fillStyle = `rgb(${rgb})`; for (let i = 0; i < 9; i++) ctx.fillRect(x + w / 2 - 19 + i * 4, y + 9 - (i * 5 % 4), 2, 2 + (i * 5 % 4));
+    const frame = drawSurroundV188(ctx, x - 3, y - 2, w + 6, h + 2, 17, 19);
+    for (const px of [x, x + w - 15]) { if (!frame) steelPlateV188(ctx, px, y + 6, 15, h - 6, { top: '#5a6466', bottom: '#272e30' }); ctx.fillStyle = `rgba(${rgb},.85)`; for (let i = 0; i < 7; i++) ctx.fillRect(px + (px === x ? 11 : 1), y + 24 + i * 15, 3, 8); if (!frame) steelPlateV188(ctx, px - 3, y + h - 7, 21, 7, { bolts: false }); }
+    if (!frame) steelPlateV188(ctx, x - 2, y, w + 4, 17, { top: '#5a6466', bottom: '#2c3335' }); ctx.fillStyle = '#06100c'; ctx.fillRect(x + w / 2 - 22, y + 4, 44, 9); ctx.fillStyle = `rgb(${rgb})`; for (let i = 0; i < 9; i++) ctx.fillRect(x + w / 2 - 19 + i * 4, y + 9 - (i * 5 % 4), 2, 2 + (i * 5 % 4));
     if (busy) { ctx.fillStyle = `rgba(${rgb},.5)`; ctx.fillRect(x + 14, y + h * .45, w - 28, 2); }
   },
   'colony-breaker'(ctx, x, y, w, h, o) {
