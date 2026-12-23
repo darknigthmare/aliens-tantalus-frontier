@@ -454,6 +454,7 @@ export function drawPlayerModularRigV126(ctx,options={}) {
     motionV188:bodyRig.presentedV188||null,drawnBodyRigV188:bodyRig===options.bodyRig?null:bodyRig,
     sheetId:`player.echo9-marine.modular-v126.${bodyRig.atlas}`,frame:bodyRig.frame,
     facing:bodyRig.facing,pivot:bodyRig.pivot,unarmed:!hasWeapon,
+    headV188:resolved.layers.some(l=>l.id==='bare-head')?identityGeometry():null, // where the drawn face is (pathogen-v188.js)
     ...(identity?{identityV188:identity.crewId||null}:{}),
     effectiveSlots:{...(resolved.effectiveSlots || resolved.requestedSlots)},hiddenBakedParts:['head','helmet','torso','arms','back']};
 }

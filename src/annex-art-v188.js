@@ -6,6 +6,7 @@
 // stencilled company panels and caged industry adapt Alien (1979) and Aliens (1986). The rest is original.
 import { annexWaterV188 } from './annex-missions-v188.js';
 import { drawColonyCivilianV188, drawWeldSparksV188 } from './colony-level-art-v188.js';
+import { civilianHeadV188, drawPathogenSkinV188 } from './pathogen-art-v188.js';
 
 const TAU = Math.PI * 2;
 const box = (c, color, x, y, w, h) => { c.fillStyle = color; c.fillRect(x, y, w, h); };
@@ -358,6 +359,8 @@ export function drawAnnexWorldV188(ctx, { mission: m, phase, open, time, camera,
     if (holding && !holding.paused && !holding.person && !holding.decon) drawWeldSparksV188(ctx, holding.x, p.groundAt(holding.x) - 44, time, .5);
     for (const person of pr.queue) { if (person.state === 'boarded' && m.spec.phases.some(item => item.steps.some(entry => entry.kind === 'escort')) || !seen(person.x)) continue; const y = p.groundAt(person.x);
       drawColonyCivilianV188(ctx, { x: person.x, feetY: y, row: person.row, pose: person.state === 'isolated' ? 'cower' : 'idle', facing: -1 });
+      // The one who « shows it »: dark veins, faint while waiting, plain once the test has spoken.
+      if (person.result === 'positive') drawPathogenSkinV188(ctx, civilianHeadV188(person.x, y, person.state === 'isolated' ? 'cower' : 'idle', -1, person.row), person.state === 'waiting' ? .5 : .9, time);
       if (person.state !== 'waiting') { ctx.font = '700 11px ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.fillStyle = { clear: '#7fe0a0', uncertain: '#ffd166', positive: '#ff7d6b' }[person.result]; ctx.fillText({ clear: english ? 'NEGATIVE' : 'NÉGATIF', uncertain: english ? 'INCONCLUSIVE' : 'INDÉTERMINÉ', positive: english ? 'POSITIVE' : 'POSITIF' }[person.result], person.x, y - 104); }
       if (person.state === 'tested') for (const [dx, color] of [[-rules.triage.decisionOffset, '#7fe0a0'], [rules.triage.decisionOffset, '#ff9f6b']]) { box(ctx, '#23292b', person.x + dx - 2, y - 40, 4, 40); box(ctx, color, person.x + dx - 10, y - 50, 20, 10); } }
     for (const f of pr.followers) if (f.state === 'follow' && seen(f.x)) {
@@ -376,11 +379,11 @@ export function drawAnnexWorldV188(ctx, { mission: m, phase, open, time, camera,
 }
 
 /** Gauges and message of the mission (the first line is already the objective of the shared HUD). */
-export function drawAnnexHudV188(ctx, { mission: m, lines, width = 1280 }) {
+export function drawAnnexHudV188(ctx, { mission: m, lines, urgent = 0, width = 1280 }) {
   const cx = width / 2; ctx.save();
   try {
     ctx.textAlign = 'center'; ctx.font = '700 12px ui-monospace, monospace';
-    lines.slice(0, 5).forEach((text, index) => { const y = 190 + index * 17, w = text.length * 7.4 + 18; box(ctx, 'rgba(5,9,9,.55)', cx - w / 2, y - 12, w, 16); ctx.fillStyle = m.progress.critical !== null && index === 0 ? '#ff8d7a' : '#e2d6a8'; ctx.fillText(text, cx, y); });
+    lines.slice(0, 5).forEach((text, index) => { const y = 190 + index * 17, w = text.length * 7.4 + 18; box(ctx, 'rgba(5,9,9,.55)', cx - w / 2, y - 12, w, 16); ctx.fillStyle = index < Math.max(urgent, Number(m.progress.critical !== null)) ? '#ff8d7a' : '#e2d6a8'; ctx.fillText(text, cx, y); });
     const danger = Math.max(m.progress.exposure, m.progress.cold) / 100;
     if (danger > .5) { const g = ctx.createRadialGradient(cx, 360, 260, cx, 360, 760); g?.addColorStop(0, 'rgba(0,0,0,0)'); g?.addColorStop(1, m.spec.env.cold ? `rgba(190,220,240,${(danger - .5) * .8})` : `rgba(26,28,8,${(danger - .5) * 1.4})`); ctx.fillStyle = g; ctx.fillRect(0, 0, width, 720); }
     if (m.message) { // wrapped on two lines at most

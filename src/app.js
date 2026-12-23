@@ -73,7 +73,7 @@ import { withHubEcho8LockerV188, echo8LockerNotesV188 } from './hub-echo8-locker
 import { withHubPrologueRoomsV188 } from './hub-prologue-rooms-v188.js';
 import { detectReactiveTriggersV188, selectReactiveLinesV188 } from './reactive-lines-v188.js';
 import { applyAccessibilityV188, installKeyRemapV188, mountKeyBindingsUiV188, normalizeKeyBindingsV188, soundCaptionV188 } from './accessibility-v188.js';
-import { spareCrewMemberV188, squadAvailabilityV188, squadUnavailableMessageV188, storyCrewRestoredNoticeV188, acknowledgeStoryCrewRestoredV188, normalizeStoryCrewRestoredV188, normalizeCrewPermadeathV188, normalizeCustomDifficultyV188, normalizeOriginV188, CUSTOM_DIFFICULTY_BOUNDS_V188 } from './run-options-v188.js';
+import { mortalCrewIdsV188, spareCrewMemberV188, squadAvailabilityV188, squadUnavailableMessageV188, storyCrewRestoredNoticeV188, acknowledgeStoryCrewRestoredV188, normalizeStoryCrewRestoredV188, normalizeCrewPermadeathV188, normalizeCustomDifficultyV188, normalizeOriginV188, CUSTOM_DIFFICULTY_BOUNDS_V188 } from './run-options-v188.js';
 import { missionLoadoutVerdictV188 } from './mission-register-v188.js';
 import { cueForGameEventV188, casteCueV188 } from './audio-cues-v188.js';
 import { deriveStoryCampaignV188, storyChapterDoneV188, markStoryDebriefSeenV188, markStoryCinematicSeenV188, STORY_RELAY_CAMPAIGN_ID_V188, storyEndingReachedV188, resolveM577ManifestV188, normalizeStoryCampaignV188, startInterludeV188, interludeCrisisDeckBoundV188, interludeCrisisClearedV188, resolveInterludeV188, rescueJunParkV188, interludeChoicePendingV188, interludeDueV188, markStoryBeatSeenV188, reconcileInterludeCrisisV188 } from './story-campaign-v188.js';
@@ -4428,6 +4428,7 @@ function startMissionRuntimeNowV62(context, insertionHandoverV188 = null) {
     addedMissionsV188: { completed: [...(saveSystem.data.galaxy?.completedCampaignIds || [])].filter(id => ADDED_MISSION_IDS_V188.includes(id)) },
     // V188 spec 016: improved filters, early-exposure treatments left, extra pressure at the test bench.
     annexCampaignsV188: annexStartOptionsV188(saveSystem.data, campaign.id) || worldMissionStartOptionsV188(saveSystem.data, campaign.id),
+    mortalCrewIdsV188: mortalCrewIdsV188(saveSystem.data),
     mireProtocolV188: mireProtocolV188(saveSystem.data),
     arbiterProgressV190: saveSystem.data.xenoArbiterV190,
     seed: levelSeed.seed,

@@ -5,7 +5,7 @@
 // detection, an objective or a save. Quality comes from the player's option (low, high, ultra).
 import { AtmosphereV188 } from './atmosphere-v188.js';
 import { SceneLightV188, backdropLightV188 } from './scene-light-v188.js';
-import { RAINY_NIGHT_V188 } from './weather-play-v188.js';
+import { BLACK_RAIN_SKY_V188, RAINY_NIGHT_V188 } from './weather-play-v188.js';
 import { sharedGpuAtmosphereV188 } from './gpu-atmosphere-v188.js';
 import { playThunderV188 } from './thunder-v188.js';
 import { skylineForImageV188 } from './skyline-v188.js';
@@ -62,7 +62,7 @@ export function withNextGenRenderV188(Base) {
       this.lightBackdropV188 = null; this.renderEffectsV188 = options.nextGenRenderV188 !== false;
       const result = super.start(options);
       const quality = this.renderQualityV188(); this.appliedQualityV188 = quality;
-      if (this.renderEffectsV188 && !this.annexIndoorsV188?.()) this.atmosphereV188 = new AtmosphereV188({ forced: this.isAct5RaceV188?.() || this.routeDepotExteriorV188?.() ? RAINY_NIGHT_V188 : null, world: this.world || options.world || {}, campaign: this.campaign || options.campaign || null, seed: finite(options.seed, 188), quality });
+      if (this.renderEffectsV188 && !this.annexIndoorsV188?.()) this.atmosphereV188 = new AtmosphereV188({ forced: this.isAct5RaceV188?.() || this.routeDepotExteriorV188?.() ? RAINY_NIGHT_V188 : this.blackRainV188?.() ? BLACK_RAIN_SKY_V188 : null, world: this.world || options.world || {}, campaign: this.campaign || options.campaign || null, seed: finite(options.seed, 188), quality });
       this.applyRendererV188(); this.applyRenderResolutionV188(quality); this.warmMissionPicturesV188();
       return result;
     }
@@ -134,6 +134,7 @@ export function withNextGenRenderV188(Base) {
       const rect = factor < .2 && probe.rect && !probe.rect.crop ? probe.rect : null;
       const result = super.drawMissionLevelCover(ctx, image, factor, alpha, overscan, yOffset, options);
       const air = this.atmosphereV188, points = air && factor < .2 ? skylineForImageV188(image) : null;
+      if (air && factor < .2 && this.blackRainV188?.()) air.seen = true; // the street of mission 1.1 is under the open sky from end to end
       if (factor < .2) { this.lightBackdropImageV188 = image; this.lightBackdropRectV188 = rect; }
       if (points) { const layer = air.skyLayer(points); if (layer) super.drawMissionLevelCover(ctx, layer, factor, Math.min(1, alpha / .94), overscan, yOffset, options); }
       return result;
@@ -157,7 +158,7 @@ export function withNextGenRenderV188(Base) {
     }
     drawForeground(ctx) {
       const result = super.drawForeground(ctx), level = this.renderLevelV188();
-      if (this.atmosphereV188?.outdoor && this.camera && level.front) { ctx.save(); this.levelArchitectureV188?.clipSky(ctx, this.camera); this.atmosphereV188.drawFront(ctx, this.camera); ctx.restore(); }
+      if (this.atmosphereV188?.outdoor && this.camera && (level.front || this.blackRainV188?.())) { ctx.save(); this.levelArchitectureV188?.clipSky(ctx, this.camera); this.atmosphereV188.drawFront(ctx, this.camera); ctx.restore(); }
       if (this.renderEffectsV188 && this.missionLevelRuntime && !this.ownsFrameV188() && this.camera && level.light && this.renderQualityV188() !== 'low') this.drawSceneLightV188(ctx, level);
       return result;
     }

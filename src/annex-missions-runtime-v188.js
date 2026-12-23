@@ -563,7 +563,7 @@ export function withAnnexMissionsV188(Base) {
         if (person.state === 'waiting') add(`test:${person.id}`, person.x, `${pick('TESTER', 'TEST')} · ${percent(`test:${person.id}`)}`, { person: person.id, seconds: R.triage.seconds }, 60);
         if (person.state === 'tested') { add(`board:${person.id}`, person.x - R.triage.decisionOffset, pick('EMBARQUER', 'BOARD'), { person: person.id, decision: 'boarded' }, 60); add(`isolate:${person.id}`, person.x + R.triage.decisionOffset, pick('ISOLER', 'ISOLATE'), { person: person.id, decision: 'isolated' }, 60); }
       }
-      if (m.spec.env.decon && !m.spec.env.cold && (pr.exposure > 0 || pr.filter < m.filterMax)) for (const at of m.spec.env.decon) add('decon', p.at(at), `${pick('DÉCONTAMINATION', 'DECONTAMINATION')} · ${percent('decon')}`, { decon: true, seconds: R.exposure.deconSeconds }, R.exposure.deconReach);
+      if (m.spec.env.decon && !m.spec.env.cold && (pr.exposure > 0 || pr.filter < m.filterMax || this.pathogenCrewAtPostV188?.(centre(actor)).length)) for (const at of m.spec.env.decon) add('decon', p.at(at), `${pick('DÉCONTAMINATION', 'DECONTAMINATION')} · ${percent('decon')}`, { decon: true, seconds: R.exposure.deconSeconds }, R.exposure.deconReach);
       const unit = this.annexStoppableV188(actor);
       if (unit) list.push({ kind: 'annex-mission-v188', category: 'action', key: `stop:${unit.id}`, target: unit, distance: Math.max(1, Math.abs(centre(unit) - centre(actor)) - 40), hold: true, prompt: `${unit.annexV188.weak ? pick('PASSER LA PERCHE', 'USE THE CATCH POLE') : pick('COMMANDE D’ARRÊT', 'STOP COMMAND')} · ${Math.round((m.runtime.stopping?.id === unit.id ? m.runtime.stopping.value : 0) * 100)} %`, data: { stop: unit.id } });
       return list.sort((a, b) => a.distance - b.distance);
@@ -609,7 +609,6 @@ export function withAnnexMissionsV188(Base) {
     }
     annexHudLinesV188() {
       const m = this.annexMissionV188, pr = m.progress, open = this.annexOpenStepV188(), lines = [];
-      if (pr.critical !== null) lines.push(`${pick('SEUIL ATTEINT · TRAITEMENT DANS', 'THRESHOLD · TREATMENT WITHIN')} ${Math.ceil(pr.critical)} s`);
       if (m.runtime.boss?.alive) lines.push(`${say(open?.label)} · ${Math.max(1, Math.round(m.runtime.boss.health / m.runtime.boss.maxHealth * 100))} %`);
       if (m.runtime.hunter && !m.runtime.hunter.passive) lines.push(m.runtime.hunter.cloak ? pick('NE VOUS RETOURNEZ PAS · FUYEZ', 'DO NOT TURN AROUND · RUN') : m.spec.env.hunter.repel ? pick('ELLE NE MEURT PAS · TIREZ POUR LA FAIRE RECULER', 'IT WILL NOT DIE · FIRE TO DRIVE IT BACK') : pick('AUCUNE ARME NE L’ARRÊTE · FUYEZ VERS LA PORTE', 'NO WEAPON STOPS HIM · RUN FOR THE DOOR'));
       const d = m.runtime.defence;
@@ -628,6 +627,7 @@ export function withAnnexMissionsV188(Base) {
       if (m.spec.env.unarmed && !m.spec.env.persona) lines.push(pick('SANS ARME', 'UNARMED'));
       if (m.spec.env.gravity) lines.push(`${pick('GRAVITÉ', 'GRAVITY')} ${Math.round(annexGravityV188(m.spec) * 100)} %`);
       if (!lines.length || (open && !['clear', 'escort', 'triage', 'defend', 'boss'].includes(open.kind) && lines.length < 3)) lines.unshift(this.annexMissingV188() || pick('RETOUR AU DROPSHIP', 'BACK TO THE DROPSHIP'));
+      if (pr.critical !== null) lines.unshift(`${pick('SEUIL ATTEINT · TRAITEMENT DANS', 'THRESHOLD · TREATMENT WITHIN')} ${Math.ceil(pr.critical)} s`);
       return lines;
     }
     /** §26.1 rule 3: the company rebuilt some places without knowing them. */
@@ -680,7 +680,7 @@ export function withAnnexMissionsV188(Base) {
     }
     drawHud(ctx) {
       const result = super.drawHud?.(ctx), m = this.annexMissionV188;
-      if (m && ctx && this.mission?.state === 'active') drawAnnexHudV188(ctx, { mission: m, lines: this.annexHudLinesV188(), width: this.canvas?.width || 1280 });
+      if (m && ctx && this.mission?.state === 'active') drawAnnexHudV188(ctx, { mission: m, lines: this.annexHudLinesV188(), urgent: this.pathogenUrgentV188?.() ?? 0, width: this.canvas?.width || 1280 });
       return result;
     }
   };

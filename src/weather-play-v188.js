@@ -13,6 +13,8 @@ export const WEATHER_PLAY_V188 = Object.freeze({
   fogFrom: .45, stormGain: .25, least: .55, notice: .1
 });
 export const CLEAR_WEATHER_V188 = Object.freeze({ noise: 1, sight: 1, weather: null });
+/** The sky of mission 1.1 « La pluie noire » (pathogen-v188.js). [PROPOSÉ] */
+export const BLACK_RAIN_SKY_V188 = Object.freeze({ weather: 'black-rain', timeOfDay: 'dusk', dim: .62, sky: Object.freeze(['#0a0c10', '#262b2c']) });
 /** The two story missions written as a rainy night, whatever the weather table says of their world. */
 export const RAINY_NIGHT_V188 = Object.freeze({ weather: 'rain', timeOfDay: 'night', dim: .7, sky: Object.freeze(['#080e13', '#16211f']) });
 
@@ -28,7 +30,7 @@ export function weatherPlayFactorsV188(profile, { storm = false } = {}) {
 /** Pure: is this zone of the level under an open sky? */
 export function outdoorZoneV188(templateId, zoneId) { return Boolean(skylineForImageV188({ src: MISSION_LEVEL_ZONE_LAYER_FILES_V58[templateId]?.[zoneId]?.far })); }
 
-const NAMES = Object.freeze({ storm: ['ORAGE', 'STORM'], rain: ['PLUIE', 'RAIN'], 'acid-rain': ['PLUIE ACIDE', 'ACID RAIN'], snow: ['NEIGE', 'SNOW'], dust: ['POUSSIÈRE', 'DUST'], haze: ['BRUME', 'HAZE'], overcast: ['PLUIE', 'RAIN'] });
+const NAMES = Object.freeze({ storm: ['ORAGE', 'STORM'], rain: ['PLUIE', 'RAIN'], 'acid-rain': ['PLUIE ACIDE', 'ACID RAIN'], 'black-rain': ['PLUIE NOIRE', 'BLACK RAIN'], snow: ['NEIGE', 'SNOW'], dust: ['POUSSIÈRE', 'DUST'], haze: ['BRUME', 'HAZE'], overcast: ['PLUIE', 'RAIN'] });
 /** The line shown to the player, or null when the air is clear enough. */
 export function weatherPlayLineV188(factors, english = false) {
   const quiet = Math.round((1 - factors.noise) * 100), blind = Math.round((1 - factors.sight) * 100), least = WEATHER_PLAY_V188.notice * 100, at = english ? 1 : 0, parts = [];
@@ -46,12 +48,12 @@ export function withWeatherPlayV188(Base) {
       this.weatherPlayProfileV188 = null; this.weatherSightProfilesV188 = new Map();
       const result = super.start(options), chase = this.annexIndoorsV188?.() || this.isAct5RaceV188?.() || this.isApcConvoyV121?.();
       // Levels built in the editor keep the rules their author tested; the two chases have no hearing nor hiding.
-      if (this.missionLevelRuntime && !options.editorProject && !chase) this.weatherPlayProfileV188 = atmosphereProfileV188(this.world || options.world || {}, this.campaign || options.campaign || null, this.routeDepotExteriorV188?.() ? RAINY_NIGHT_V188 : null);
+      if (this.missionLevelRuntime && !options.editorProject && !chase) this.weatherPlayProfileV188 = atmosphereProfileV188(this.world || options.world || {}, this.campaign || options.campaign || null, this.routeDepotExteriorV188?.() ? RAINY_NIGHT_V188 : this.blackRainV188?.() ? BLACK_RAIN_SKY_V188 : null);
       return result;
     }
     weatherPlayV188() {
       const profile = this.weatherPlayProfileV188; if (!profile) return CLEAR_WEATHER_V188;
-      if (!this.routeDepotExteriorV188?.() && !outdoorZoneV188(this.missionLevelRuntime?.templateId, this.missionLevelVisualState?.activeZoneId)) return CLEAR_WEATHER_V188;
+      if (!this.routeDepotExteriorV188?.() && !this.blackRainOpenV188?.(this.player) && !outdoorZoneV188(this.missionLevelRuntime?.templateId, this.missionLevelVisualState?.activeZoneId)) return CLEAR_WEATHER_V188;
       const storm = Boolean(this.missionLevelVisualState?.storm), key = storm ? 'stormy' : 'calm', cache = this.weatherFactorsV188?.profile === profile ? this.weatherFactorsV188 : this.weatherFactorsV188 = { profile };
       return cache[key] ||= weatherPlayFactorsV188(profile, { storm });
     }

@@ -191,6 +191,11 @@ export function storyCrewRestoredNoticeV188(record, language = 'fr', nameOf = (i
     : `Registre Echo-9 corrigé : ${names} ont survécu à leurs blessures. Les personnages du récit ne meurent plus au combat ; ils reviennent grièvement blessés et restent ${GRAVE_WOUND_CONVALESCENCE_DAYS_V188} jours en convalescence. Les recrues restent mortelles.`;
 }
 
+/** Those whom a mission can take for good: recruits, while permadeath is on (pathogen-v188.js). */
+export function mortalCrewIdsV188(save) {
+  return crewPermadeathEnabledV188(save) ? (Array.isArray(save?.crew) ? save.crew : []).filter((member) => member?.id && !storyCrewMemberV188(member)).map((member) => member.id) : [];
+}
+
 /** With permadeath off, or for a story character, a member at 0 HP survives with a grave wound.
  * Returns true when the member was spared (caller skips the memorial). */
 export function spareCrewMemberV188(save, member, { operationId = null } = {}) {

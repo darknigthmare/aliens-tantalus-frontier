@@ -315,7 +315,7 @@ export function withSquadMotionRigV188(Base) {
           muzzle: rig.pose ? { x: rig.pose.muzzle.x, y: rig.pose.muzzle.y } : null,
           legs: rig.bodyRig.locomotionV129?.legs || null, contacts: rig.bodyRig.locomotionV129?.contacts || null,
           reachError: Math.max(finite(render.arms?.near?.reachError), finite(render.arms?.far?.reachError)),
-          posture: rig.bodyRig.postureV188 || null, time: finite(this.animationTime),
+          posture: rig.bodyRig.postureV188 || null, head: render.headV188 || null, time: finite(this.animationTime),
           likeness: painter ? { crewId: painter.crewId, slots: { ...painter.slots } } : null,
           ...(painter?.headSightV188 ? { headSightV188: painter.headSightV188 } : {}) };
       }
