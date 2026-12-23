@@ -4976,7 +4976,7 @@ export const COSTUME_LOCKER_SUCCESSORS_20261229 = Object.freeze({
   }),
   'package.json': Object.freeze({
     previousSha256: '279dc4ea782c4668b50f5f5a420a452505bae252396157425eacec87b7c6e9b5',
-    currentSha256: '43c9db264066aae2a0aff992caa37333612de06d69e960032841d2303d002399'
+    currentSha256: '05e1f83daa9a311badeec4f8e094c775abed2c91068504c2a762d1203b8edf02'
   }),
   'scripts/verify-annex-campaigns-v188.mjs': Object.freeze({
     previousSha256: '9b91708904430862882a6c70845d3048529da1d4f32e9b08293f0bb2376d84fa',
@@ -5020,7 +5020,7 @@ export const COSTUME_LOCKER_SUCCESSORS_20261229 = Object.freeze({
   }),
   'scripts/verify-public-release-v86.mjs': Object.freeze({
     previousSha256: 'c30478d70e442c410365ca82395b6de03da1d2932a1abed51d36479965d7c9f4',
-    currentSha256: '3d9ffb647521c849d4157344d2cfb5d463e48f08cf9b941a272ad96f515e1eef'
+    currentSha256: '5980c41a1ef6798c33c8a5ce7c92d58c5c5d7e6938d6e034b0758ba7e2bbb0f5'
   }),
   'scripts/verify-reload-presentation-v163.mjs': Object.freeze({
     previousSha256: 'def69405f5d78344f89f54df94e8517d50b6cee90c792d99632f9ea00af77a5c',
@@ -5088,7 +5088,7 @@ export const COSTUME_LOCKER_SUCCESSORS_20261229 = Object.freeze({
   }),
   'src/game-production-runtime.js': Object.freeze({
     previousSha256: '9f46e38d008bbf57f27f1bf227c6446b2df95ae99044d55f109689fc6bb33938',
-    currentSha256: '3158b5fd030d6a5a1245b96e4f350d92ed8f1194aa27aef4abbf9fbfc8cb519e'
+    currentSha256: '08d237e3f747d6cc991530dbac618c7aaa7760d3eb2c551329455aa9a409e0ce'
   }),
   'src/game-v52-runtime.js': Object.freeze({
     previousSha256: '2ce0bf78145f0d918f0481c032955462df4f6a19cb314b84934e5f7287614516',
@@ -5156,7 +5156,7 @@ export const COSTUME_LOCKER_SUCCESSORS_20261229 = Object.freeze({
   }),
   'sw.js': Object.freeze({
     previousSha256: 'b3a736114310c0aa8d8ac8a7d8eeff5b75ac7f2e962608ce5db507d3d1f619fb',
-    currentSha256: '206923d2b7d9f9253b000c8019722f60ce0ad4bbf73569d3e757e8311e1a06d9'
+    currentSha256: '9693fc9485ace40f44809a9c35cd04e72effe3d825ad53aa84ae968730393ae4'
   })
 });
 export function reviewedCostumeLocker20261229(path, endpoint) {

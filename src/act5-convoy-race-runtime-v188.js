@@ -14,12 +14,12 @@
 // the trailers keep their own 4.6 m [PROPOSÉ] and hang on the M577's rear hitch.
 import { VEHICLES } from './vehicles-v188.js';
 import { drawDustV188 } from './story-vfx-v188.js';
+import { drawAct5GateV188, drawAct5QueenV188, drawAct5RoadV188, drawAct5RoadsideV188, drawAct5RunnerV188 } from './act5-race-art-v188.js';
 import { M577_SCALE_V188, applyM577MissionScaleV188, m577AnchorsV188, m577HitboxRuntimeV188, drawM577ScaledPlaceholderV188 } from './m577-scale-v188.js';
 import {
   ACT5_RACE_V188, ACT5_RACE_TEXT_V188, isAct5RaceCampaignV188, createAct5RaceStateV188, stepAct5RaceV188, engageAct5RaceV188,
   dropAct5TrailerV188, act5RacePhaseV188, act5RaceRearV188, act5RaceTargetV188, sanitizeAct5RaceStateV188, act5QueenAdmissibleV188,
-  act5RunnerAdmissibleV188, act5RaceSlotV188, ACT5_RACE_SOURCE_RECTS_V188, drawAct5QueenPlaceholderV188, drawAct5TrailerPlaceholderV188,
-  drawAct5RunnerPlaceholderV188
+  act5RunnerAdmissibleV188, act5RaceSlotV188, ACT5_RACE_SOURCE_RECTS_V188, drawAct5TrailerPlaceholderV188
 } from './act5-convoy-race-v188.js';
 
 export const ACT5_RACE_OPERATION_V188 = 'act5-convoy-race';
@@ -406,18 +406,13 @@ export function withAct5ConvoyRaceV188(BaseEngine) {
       const sky = ctx.createLinearGradient?.(0, 0, 0, 720);
       if (sky) { sky.addColorStop(0, '#05080b'); sky.addColorStop(.6, '#0c1418'); sky.addColorStop(1, '#141a18'); ctx.fillStyle = sky; } else ctx.fillStyle = '#0b1418';
       ctx.fillRect(0, 0, 1280, 720); this.drawOpenSkyV188?.(ctx);
-      // Far ridges and the atmosphere processor glow (parallax).
-      ctx.fillStyle = '#10191c';
-      for (let i = -1; i < 9; i++) { const x = i * 220 - (offset * .05) % 220; ctx.beginPath(); ctx.moveTo(x, 420); ctx.lineTo(x + 110, 330 - (i % 3) * 22); ctx.lineTo(x + 220, 420); ctx.fill(); }
-      ctx.fillStyle = '#172327';
-      for (let i = -1; i < 12; i++) { const x = i * 150 - (offset * .2) % 150; ctx.fillRect(x, 400 - (i % 2) * 30, 18, 170); ctx.fillRect(x - 20, 420, 58, 6); }
+      drawAct5RoadsideV188(ctx, offset);
       // Road or bridge under the convoy, framed with the world (chase framing, ACT5_CHASE_FRAMING_V188).
       const bridge = state.bridge, { x0: L, x1: R } = this.act5VisibleV188();
       ctx.save(); this.applyAct5FrameV188(ctx);
       const bx0 = bridge ? this.act5ScreenXV188(bridge.start) : Infinity, bx1 = bridge ? this.act5ScreenXV188(bridge.start + bridge.length) : -Infinity;
-      ctx.fillStyle = '#273238';
-      if (bx0 > L) ctx.fillRect(L, GROUND, Math.min(R, bx0) - L, 150);
-      if (bx1 < R) ctx.fillRect(Math.max(L, bx1), GROUND, R - Math.max(L, bx1), 150);
+      if (bx0 > L) drawAct5RoadV188(ctx, L, Math.min(R, bx0), GROUND, offset);
+      if (bx1 < R) drawAct5RoadV188(ctx, Math.max(L, bx1), R, GROUND, offset);
       if (bridge && bx1 > L && bx0 < R) this.drawAct5BridgeV188(ctx, bx0, bx1);
       ctx.fillStyle = '#a5a58a';
       for (let x = L - ((offset + L) % 150 + 150) % 150; x < R + 70; x += 150) if (x + 74 < bx0 || x > bx1) ctx.fillRect(x, GROUND + 19, 74, 4);
@@ -457,9 +452,7 @@ export function withAct5ConvoyRaceV188(BaseEngine) {
     drawAct5PortGateV188(ctx) {
       const state = this.act5RaceV188, x = this.act5ScreenXV188(state.length + 6);
       if (x > 1400 || x < -200) return;
-      ctx.fillStyle = '#1d282b'; ctx.fillRect(x, GROUND - 260, 160, 260);
-      ctx.fillStyle = '#e0b060'; for (let i = 0; i < 4; i++) ctx.fillRect(x + 20 + i * 34, GROUND - 230, 10, 6);
-      ctx.fillStyle = '#9fb7b0'; ctx.font = '700 13px monospace'; ctx.fillText(state.mode === 'chase' ? (lang() === 'en' ? 'PORT ROAD' : 'ROUTE DU PORT') : 'PORT-MÉRIDIEN', x + 6, GROUND - 270);
+      drawAct5GateV188(ctx, x, GROUND, state.mode === 'chase' ? (lang() === 'en' ? 'PORT ROAD' : 'ROUTE DU PORT') : 'PORT-MÉRIDIEN');
     }
     drawWorld(ctx) {
       if (!this.isAct5RaceV188()) return super.drawWorld(ctx);
@@ -487,11 +480,11 @@ export function withAct5ConvoyRaceV188(BaseEngine) {
       for (const runner of state.runners) {
         const x = this.act5ScreenXV188(runner.s), view = this.act5VisibleV188(); if (x < view.x0 - 100 || x > view.x1 + 100) continue;
         ctx.save(); if (!runner.alive) ctx.globalAlpha = Math.max(0, 1 - (runner.deadClock || 0));
-        drawAct5RunnerPlaceholderV188(ctx, x, GROUND + (runner.alive ? 0 : 10), { height: ACT5_RACE_V188.runner.height, gait: runner.gait }); ctx.restore();
+        drawAct5RunnerV188(ctx, x, GROUND + (runner.alive ? 0 : 10), { height: ACT5_RACE_V188.runner.height, gait: runner.gait }); ctx.restore();
       }
       if (state.queen && state.queen.state !== 'dead') {
         const x = this.act5ScreenXV188(state.queen.s), view = this.act5VisibleV188();
-        if (x > view.x0 - 300) drawAct5QueenPlaceholderV188(ctx, x, GROUND, { height: state.queen.height, gait: state.queen.gait, state: state.queen.state });
+        if (x > view.x0 - 300) drawAct5QueenV188(ctx, x, GROUND, { height: state.queen.height, gait: state.queen.gait, state: state.queen.state, clock: state.queen.clock });
         else {
           // The off-screen marker is a screen-edge cue: drawn in screen space, whatever the framing.
           const { z, b } = this.act5FrameV188(); ctx.save(); ctx.scale(1 / z, 1 / z); ctx.translate(-b, -GROUND * (1 - z));
