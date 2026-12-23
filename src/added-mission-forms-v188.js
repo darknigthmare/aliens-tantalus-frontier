@@ -66,7 +66,7 @@ export function drawAddedCommandoV188(ctx, x, y, facing = 1) {
   if (!image) { box(ctx, x - 10, y - 74, 20, 74, '#b9b39f'); ctx.fillStyle = '#2b2f30'; ctx.beginPath(); ctx.arc(x, y - 82, 9, 0, 7); ctx.fill(); return; }
   ctx.save(); ctx.translate(x, 0); if (facing < 0) ctx.scale(-1, 1); ctx.drawImage(image, ...COMMANDO_BOX, -w / 2, y - h, w, h); ctx.restore();
 }
-/** Company transport on its skids: hold open, floodlight, serial number. */
+/** The recovery transport on its skids: hold open, floodlight. No marking: « Pas de marquage, pas de pavillon » (CIN-59). */
 export function drawAddedTransportV188(ctx, x, y) {
   const top = y - 176; ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(x + 200, y + 2, 230, 8, 0, 0, 7); ctx.fill();
   poly(ctx, '#3a4448', [x - 10, top + 34], [x + 60, top], [x + 330, top], [x + 420, top + 60], [x + 410, y - 34], [x, y - 34]);
@@ -74,7 +74,6 @@ export function drawAddedTransportV188(ctx, x, y) {
   poly(ctx, '#12242b', [x + 336, top + 14], [x + 402, top + 58], [x + 350, top + 58]); poly(ctx, '#2f5561', [x + 340, top + 20], [x + 378, top + 46], [x + 348, top + 46]);
   box(ctx, x + 40, top + 62, 120, y - 34 - top - 62, '#080b0c'); lamp(ctx, x + 100, top + 84, 80, '230,205,150', .3); poly(ctx, '#4a5659', [x + 40, y - 34], [x + 160, y - 34], [x + 150, y], [x + 20, y]);
   for (const px of [180, 236, 292]) { ctx.strokeStyle = '#242c2f'; ctx.lineWidth = 1.5; ctx.strokeRect(x + px, top + 64, 50, 62); } hazard(ctx, x + 36, top + 56, 128, 6);
-  ctx.fillStyle = '#c8cfc8'; ctx.font = '700 15px monospace'; ctx.fillText('WEYLAND-YUTANI', x + 190, top + 40);
   steelPlateV188(ctx, x + 70, top - 14, 90, 24); steelPlateV188(ctx, x + 226, top - 14, 90, 24);
   for (const px of [30, 200, 350]) { box(ctx, x + px, y - 34, 8, 30, '#2b3335'); steelPlateV188(ctx, x + px - 16, y - 6, 40, 6, { bolts: false }); }
   light(ctx, x + 412, top + 92, false);

@@ -881,7 +881,7 @@ Statuts de production : **[PRÉSENT]** dans le dépôt, **[À CRÉER]**, comme a
 
 **Conséquences :** `story-quai-nord-survivors` = 0-4, ajoutés à la population de Port-Méridien ; ils apparaissent à l'appel de CIN-61. Aucune pièce de dossier.
 **Ancrage Alien :** ceux qu'une priorité de fret a laissés derrière.
-**Besoins :** décor du quai nord (dalle, abris, chambre froide) [À CRÉER] ; drones [PRÉSENT] ; civière, inscriptions à la craie, porte blindée [À CRÉER] ; CIN-21 [À CRÉER].
+**Besoins :** décor du quai nord (dalle, abris, chambre froide), civière, inscriptions à la craie, porte blindée [EXISTANT] V188 (`colony-level-forms-v188.js`, rue en profondeur `colony-north-quay-street`) ; drones [PRÉSENT] ; CIN-21 [EXISTANT].
 
 #### `story-route-depot` · La route du dépôt (Tension, ≈ 35 min) — [PARTIEL] V188 (couche jouable, §56.23)
 
@@ -894,7 +894,7 @@ Statuts de production : **[PRÉSENT]** dans le dépôt, **[À CRÉER]**, comme a
 
 **Conséquences :** ouvre l'Acte IV ; `story-depot-approach` = `drain` | `fence` change le point de départ de la sortie de l'Acte IV.
 **Ancrage Alien :** une installation de la compagnie qui n'existe sur aucune carte.
-**Besoins :** extérieur de surface pluvieux, clôture, bornes, ventilations [À CRÉER] ; drones [PRÉSENT] ; effet de dégradation de caméra casque [À CRÉER, partagé avec CIN-50].
+**Besoins :** extérieur de surface pluvieux, clôture, bornes, ventilations [EXISTANT] V188 (`route-depot-exterior-v188.js`) ; drones [PRÉSENT] ; effet de dégradation de caméra casque [EXISTANT] V188 (`added-cinematics-v188.js`).
 
 #### `story-moyeu` · Le moyeu (Horreur, ≈ 35 min) — [PARTIEL] V188 (couche jouable, gravité variable limitée à cette mission, §56.23)
 
@@ -907,7 +907,7 @@ Statuts de production : **[PRÉSENT]** dans le dépôt, **[À CRÉER]**, comme a
 
 **Conséquences :** S4 commence avec la remise en pression amorcée ; si CASSIUS a été conservé, il parle pendant la montée et indique les pièges de pression.
 **Ancrage Alien :** station tournante, IA de gestion, le détecteur qui ment.
-**Besoins :** rayon, échelle, moyeu en gravité faible [À CRÉER] ; mécanique de gravité variable [À CRÉER] ; débris flottants (VFX) [À CRÉER] ; CIN-73 [À CRÉER].
+**Besoins :** gravité variable et apesanteur au moyeu [EXISTANT] V188 (`zero-gravity-v188.js`) ; trappe du rayon, bloc de pressurisation, débris flottants [EXISTANT] V188 (`added-mission-forms-v188.js`) ; CIN-73 [EXISTANT].
 
 #### `story-recuperation` · L'atterrissage (Tension, ≈ 35 min) — [PARTIEL] V188 (couche jouable, observation sans être vu, §56.23)
 
@@ -920,7 +920,7 @@ Statuts de production : **[PRÉSENT]** dans le dépôt, **[À CRÉER]**, comme a
 
 **Conséquences :** chaque information rapportée devient un avantage au conseil de guerre (§5.6, étape 1) : effectifs connus, matériel connu, ordre écrit. ~~L'ordre écrit **n'est pas** une pièce du dossier.~~ **Décision du propriétaire MD-5 (2026-11-29) :** l'ordre écrit est **aussi** une pièce du dossier QZ17 (huitième pièce, `written-order`), présentée à l'audience du quai contre Halloran (manche « Mandat de l'équipe de récupération, article 2 ») ; il garde son effet au conseil (Vega suit dès 50). Il prouve l'intention de récupérer un actif biologique vivant ; il compte comme toute pièce dans la règle « 5 pièces ».
 **Ancrage Alien :** l'équipe de récupération de la compagnie et ses « actifs ».
-**Besoins :** commandos Weyland-Yutani [PRÉSENT au catalogue] ; transport de la compagnie [À CRÉER] ; mécanique d'observation (photographie, comptage) [À CRÉER] ; CIN-59 [À CRÉER].
+**Besoins :** commandos Weyland-Yutani [PRÉSENT au catalogue] ; transport de la compagnie [EXISTANT] V188, forme [PROPOSÉ] (`added-mission-forms-v188.js`) ; mécanique d'observation (photographie, comptage) [EXISTANT] V188 ; CIN-59 [EXISTANT].
 
 #### Annexes ajoutées
 
@@ -3120,6 +3120,16 @@ Le propriétaire veut **les deux** : des archives **fidèles à 100 % aux évén
 
 ### 28.1 Statuts
 
+> **État au 2026-12-23.** Les tableaux des §29 à §37 sont l'inventaire d'origine : chaque ligne garde le statut du jour où elle a été écrite. Presque tout ce qui y est marqué **[À CRÉER]** est jouable depuis V188 ; le tableau ci-dessous dit où. Ce qui reste vraiment ouvert est dans la dernière colonne. Aucune fidélité « 1:1 » n'est déclarée.
+>
+> | Partie | En jeu | Reste ouvert |
+> | --- | --- | --- |
+> | §29 Campagne principale, colonie, station | Spécifications 008 à 010, 026 : missions, niveaux dédiés, hubs, cinématiques peintes, chantiers, CASSIUS (`colony-*`, `asphodele-*`, `station-*`, `act5-*`, `port-*`) | Images dédiées de certains objets de quête (dessinés en Canvas) ; voix |
+> | §30 Les trois Reines | Spécification 011 : seize missions, niveaux des arcs 2 et 3, Reines illustrées, films CQ-01 à CQ-06 (`queens-*`) | Images dédiées des lieux (dessinés en Canvas) |
+> | §31 à §34 Campagnes annexes 2 à 5 | Spécification 016 (`annex-*`) ; films repris sur des décors peints (§38.12) | Personnages propres sans planche dédiée : Éloïse, Viret, Moreau, Asch, Oyelaran |
+> | §35 Archives MIRE | `world-archive-v188.js`, `world-faithful-v188.js`, `mire-protocols-v188.js`, écran `MODÈLE INTERROMPU` (`story-vfx-v188.js`) | Distribution complète des équipages d'origine |
+> | §36 Missions par planète | `world-missions-v188.js`, `worlds-v188.js`, `world-legacy-v188.js`, `world-after-v188.js` | Décors propres à chaque monde : les missions partagent des familles de lieux |
+
 | Statut | Signification |
 | --- | --- |
 | **[PRÉSENT]** | Un fichier portant ce nom existe dans `assets/` (chemin indiqué). **Sa présence ne prouve ni son intégration au runtime, ni sa validation** (pivots, pieds, échelle, animation). |
@@ -3724,6 +3734,17 @@ Pour chaque élément à créer, un **lot de génération** type est indiqué :
 | Projecteurs | [EXISTANT] V188 : deux projecteurs sur le mur est jusqu'à l'aube, phares de la MANTA-6 [PROPOSÉ] |
 | Feu, vapeur, eau, radiation, brèche de vide, givre, obscurité, arc électrique, acide au sol | [PRÉSENT] |
 
+### 38.12 Films repris sur des décors peints (2026-12-23) — [EXISTANT]
+
+Quarante-quatre films étaient encore dessinés avec des formes simples : les trois Reines (CQ), les campagnes annexes (CS, CB, CF, CE), les missions ajoutées (CIN-10 arrière, CIN-21, CIN-59, CIN-73, CIN-A) et le voyage. Ils utilisent maintenant les décors et les planches déjà publiés avec le jeu (`src/cinema-plates-v188.js`). **Aucune image n'a été générée.** L'ancien dessin reste le secours si une image manque.
+
+- Équipage, marines, commandos, Working Joe, Ingénieur, Reines et Chœurs : planches du jeu, posées au sol.
+- Lieux de la franchise réemployés pour des lieux du projet qui ont le même constructeur : salles d'Ingénieurs (LV-223, LV-895), chaîne de montage Seegson, soute de l'UD-4L. Le lieu du récit reste celui du projet ; c'est une adaptation, pas une reproduction.
+- CIN-59 : le transport de récupération n'a plus d'inscription, comme le dit Vega (« Pas de marquage, pas de pavillon »), dans le film comme dans la mission.
+- Éloïse et le Dr Viret empruntent une planche d'habitant d'Asphodèle : ils n'ont pas encore la leur. **[PROPOSÉ]**
+- CF-01 montre la main du médecin, pas son visage : aucun portrait n'existe pour lui.
+
+Test : `scripts/verify-cinema-plates-v188.mjs`.
 ### 38.12 Gameplay et systèmes — manques
 
 | Système | Statut |

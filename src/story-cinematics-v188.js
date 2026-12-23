@@ -4,6 +4,7 @@
 // video: reviewed scenery and separate actors accompany native projections,
 // evidence text and physical sets; colony speakers retain their portraits. Every cinematic can be
 // skipped and replayed, and none grants a reward.
+import { cinemaPlateSourcesV188, drawCinemaPlateV188 } from './cinema-plates-v188.js';
 import { getNpcDialoguePortraitV168, drawNpcDialoguePortraitV168 } from './npc-dialogue-portraits-v168.js';
 import { getPlaceholderPortraitV188, drawPlaceholderPortraitV188 } from './placeholder-portraits-v188.js';
 import { getColonyPortraitV188, drawColonyPortraitV188 } from './colony-portraits-v188.js';
@@ -489,8 +490,9 @@ function drawSet(ctx, scene, { cast = null, time = 0, reducedMotion = false, spe
   }
   return layout;
 }
-function background(ctx, images, scene, time, reducedMotion, { cast = null, speakerId = null, cinematicId = null } = {}) {
+function background(ctx, images, scene, time, reducedMotion, { cast = null, speakerId = null, cinematicId = null, plateShot = null, lang = 'fr' } = {}) {
   const set = { cast, time, reducedMotion, speakerId, cinematicId };
+  if (drawCinemaPlateV188(ctx, images, cinematicId, plateShot, { local: time, progress: .8, lang, reducedMotion })) return;
   if (drawAnnexSceneV188(ctx, scene, .8, reducedMotion ? 0 : time, W, H)) return;
   const prologue = () => drawPrologueBackgroundV188(ctx, images, cinematicId, scene, { time, reducedMotion });
   if (drawAddedCinematicBackgroundV188(ctx, images, cinematicId, scene, { time, reducedMotion, W, H })) return;
@@ -822,10 +824,11 @@ export function drawCinematicFrameV188(ctx, id, time, { images = {}, ImageCtor =
     }
     case 'dialogue': {
       if (id === 'cin-60' && current.scene === 'alarm') act5LoaderV188.draw(ctx, 'm577-rain-departure', W, H, { images, language: lang, time: local, progress: .45, reducedMotion });
-      else background(ctx, images, current.scene, local, reducedMotion, { cast: current.cast, speakerId: current.line?.crewId, cinematicId: id });
+      else background(ctx, images, current.scene, local, reducedMotion, { cast: current.cast, speakerId: current.line?.crewId, cinematicId: id, plateShot: current, lang });
       subtitle = current; break;
     }
     default:
+      if (drawCinemaPlateV188(ctx, images, id, current, { local, progress, lang, reducedMotion })) { caption(ctx, current.caption?.[lang]); break; } // painted plate, else the former drawing
       if (drawAddedCinematicShotV188(ctx, current, { images, local, progress, lang, reducedMotion, caption: (text, y) => caption(ctx, text, y), W, H })) break;
       if (drawQueensShotV188(ctx, current, { local, progress, lang, reducedMotion, caption: (text, y) => caption(ctx, text, y), W, H })) break;
       if (drawAnnexShotV188(ctx, current, { local, progress, lang, reducedMotion, caption: (text, y) => caption(ctx, text, y), W, H })) break;
@@ -882,6 +885,7 @@ export class CinematicPlayerV188 {
     const voyageSources = voyageCinematicSourcesV188(id); // The cryo room only; V190 sources load by phase.
     if (voyageSources) resetVoyageArtFailuresV190(this.images);
     const sources = new Set(stationSources || act5Sources || biologicalSources || prologueSources || queensSources || annexSources || voyageSources || addedSources || Object.values(CINEMATIC_IMAGES_V188));
+    for (const source of cinemaPlateSourcesV188(id, CINEMATICS_V188[id]?.shots)) sources.add(source);
     for (const entry of CINEMATICS_V188[id]?.shots || []) {
       const profile = entry.line?.crewId ? getNpcDialoguePortraitV168(entry.line.crewId) : null; if (profile) sources.add(profile.source);
       const colony = !entry.line?.crewId ? getColonyPortraitV188(entry.line?.speaker) : null;

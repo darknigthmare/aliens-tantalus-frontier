@@ -5,6 +5,7 @@
 // pod chassis has V190 art; all native motion, overlays and primitive fallbacks remain.
 // Cryo shots reuse the existing hub room picture. Captions read the trip from
 // the player's context (`context.voyage`). Lines [PROPOSÉ] (bible §13.8). No story-player import here.
+import { drawCinemaSleeperV188, drawCinemaSpaceV188, drawCinemaTantalusV188 } from './cinema-plates-v188.js';
 import { drawBodyV188, drawTantalusGlyphV188 } from './star-map-view-v188.js';
 import { voyageArtImageV190, drawVoyageShipV190, drawVoyagePodBaseV190 } from './voyage-art-v190.js';
 import { voyageCanopyImageV191, drawVoyageCanopyRimV191 } from './voyage-canopy-art-v191.js';
@@ -60,11 +61,11 @@ function cryoBay(ctx, images, W, H, dim = .45) {
     ctx.strokeStyle = '#27414a'; ctx.lineWidth = 3; for (let i = 0; i < 6; i++) ctx.strokeRect(120 + i * 180, H * .34, 130, H * .36); }
   ctx.fillStyle = `rgba(2,8,10,${dim})`; ctx.fillRect(0, 0, W, H);
 }
-function pod(ctx, x, y, w, h, lid, glow, base, canopy) { // a pod seen from the side: bed, canopy hinged at the head
+function pod(ctx, x, y, w, h, lid, glow, base, canopy, images) { // a pod seen from the side: bed, canopy hinged at the head
   ctx.save(); ctx.translate(x, y);
   if (!drawVoyagePodBaseV190(ctx, base, 0, 0, w, h)) { ctx.fillStyle = '#1c2c32'; ctx.fillRect(0, h * .55, w, h * .45); }
   ctx.fillStyle = glow; ctx.fillRect(w * .04, h * .5, w * .92, h * .08);
-  ctx.fillStyle = '#c9d2cc'; ctx.beginPath(); ctx.ellipse(w * .2, h * .46, h * .12, h * .1, 0, 0, Math.PI * 2); ctx.fill(); ctx.fillRect(w * .28, h * .4, w * .5, h * .12); // sleeper
+  if (!drawCinemaSleeperV188(ctx, images, w * .1, h * .56, w * .8)) { ctx.fillStyle = '#c9d2cc'; ctx.beginPath(); ctx.ellipse(w * .2, h * .46, h * .12, h * .1, 0, 0, Math.PI * 2); ctx.fill(); ctx.fillRect(w * .28, h * .4, w * .5, h * .12); } // sleeper
   ctx.translate(w * .02, h * .5); ctx.rotate(-lid * 1.1);
   ctx.strokeStyle = 'rgba(190,230,240,.8)'; ctx.fillStyle = 'rgba(150,210,225,.18)'; ctx.lineWidth = 3;
   ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(w * .1, -h * .5, w * .5, -h * .5); ctx.quadraticCurveTo(w * .9, -h * .5, w * .96, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -95,21 +96,22 @@ export function drawVoyageShotV188(ctx, current, { images = {}, ImageCtor = glob
     }
     case 'hypersleep': { // the canopy closes, frost spreads
       cryoBay(ctx, images, W, H, .6);
-      pod(ctx, W * .2, H * .32, W * .6, H * .46, 1 - p, 'rgba(120,220,240,.55)', art, canopy);
+      pod(ctx, W * .2, H * .32, W * .6, H * .46, 1 - p, 'rgba(120,220,240,.55)', art, canopy, images);
       ctx.fillStyle = `rgba(220,240,250,${.25 * p})`; for (let i = 0; i < 90; i++) ctx.fillRect(W * .22 + (i * 97) % (W * .56), H * .34 + (i * 61) % (H * .22), 3, 3);
       break;
     }
     case 'departure': { // the Tantalus leaves the orbit of its world
-      ctx.fillStyle = '#02060a'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = 'rgba(230,240,255,.7)'; for (let i = 0; i < 180; i++) ctx.fillRect((i * 7919) % W, (i * 6271) % H, 1, 1);
+      if (!drawCinemaSpaceV188(ctx, images)) { ctx.fillStyle = '#02060a'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = 'rgba(230,240,255,.7)'; for (let i = 0; i < 180; i++) ctx.fillRect((i * 7919) % W, (i * 6271) % H, 1, 1); }
       if (trip.originWorld) drawBodyV188(ctx, trip.originWorld, W * .22 - p * 120, H * .95 + p * 80, H * .62);
       const x = W * .3 + p * p * W * .6, y = H * .42 - p * 60;
+      if (drawCinemaTantalusV188(ctx, images, x, y, 420 - p * 90, .35 + p * .6)) break;
       ctx.fillStyle = `rgba(141,240,176,${.25 + p * .5})`; ctx.fillRect(x - 150 - p * 220, y - 5, 110 + p * 220, 10); // drive plume
       if (!drawVoyageShipV190(ctx, art, x, y, 3.2)) drawTantalusGlyphV188(ctx, x, y, 3.2);
       break;
     }
     case 'crossing': { // days pass between two stars
       ctx.fillStyle = '#010308'; ctx.fillRect(0, 0, W, H); streaks(ctx, W, H, time, reducedMotion ? 0 : 1);
-      if (!drawVoyageShipV190(ctx, art, W / 2, H / 2, 2.2)) drawTantalusGlyphV188(ctx, W / 2, H / 2, 2.2);
+      if (!drawCinemaTantalusV188(ctx, images, W / 2, H / 2, 380, .8) && !drawVoyageShipV190(ctx, art, W / 2, H / 2, 2.2)) drawTantalusGlyphV188(ctx, W / 2, H / 2, 2.2);
       const days = Math.max(0, Number(trip.days) || 0), counted = Math.round(days * p);
       ctx.fillStyle = '#8df0b0'; ctx.font = '600 30px monospace'; ctx.textAlign = 'center';
       ctx.fillText(lang === 'en' ? `DAY ${counted} / ${days}` : `JOUR ${counted} / ${days}`, W / 2, H * .72); ctx.textAlign = 'left';
@@ -119,7 +121,7 @@ export function drawVoyageShotV188(ctx, current, { images = {}, ImageCtor = glob
       const alarm = current.scene === 'alarm-wake';
       cryoBay(ctx, images, W, H, alarm ? .5 : .5 - p * .3);
       if (!alarm && trip.destinationWorld) { ctx.save(); ctx.globalAlpha = .35 + p * .4; drawBodyV188(ctx, trip.destinationWorld, W * .84, H * .2, H * .14); ctx.restore(); }
-      pod(ctx, W * .2, H * .32, W * .6, H * .46, p, alarm ? 'rgba(227,198,111,.7)' : 'rgba(255,214,160,.6)', art, canopy);
+      pod(ctx, W * .2, H * .32, W * .6, H * .46, p, alarm ? 'rgba(227,198,111,.7)' : 'rgba(255,214,160,.6)', art, canopy, images);
       if (alarm && (reducedMotion || Math.floor(time * 2) % 2 === 0)) { ctx.fillStyle = 'rgba(227,160,60,.16)'; ctx.fillRect(0, 0, W, H); }
       break;
     }
