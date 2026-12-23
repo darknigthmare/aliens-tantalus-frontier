@@ -571,7 +571,7 @@ test('a newly obstructed delayed charge or burst cannot commit a round or consum
     assert.equal(subject.engine.fire(subject.actor), true);
     assert.equal(subject.engine.weaponCyclesV131.has(subject.actor), true);
     const held = subject.engine.resolvePlayerWeaponPoseV125(subject.actor, RIGHT, { requireReady: false });
-    const edge = held.bodyRig.shoulders.near.x + 20;
+    const edge = held.bodyRig.shoulders.near.x + 34; // V188: hands reach farther, the weapon meets the wall here
     subject.engine.walls = [{ x: edge, y: 540, w: 4, h: 600 }];
     assert.equal(subject.engine.playerWeaponFireBlockedV160(subject.actor, RIGHT), true);
     const ammo = subject.actor.ammo, reserve = subject.actor.ammoReserve, shots = subject.actor.shots;
@@ -596,10 +596,12 @@ for (const name of ['Compound Bow', '4C2 Astra']) test(`left-facing ${name} comm
     // arms can hold the short bow here; a right-facing preview rejects it.
     const held = subject.engine.resolvePlayerWeaponPoseV125(subject.actor, aim,
       { requireReady: false, shotPreviewV160: true });
-    const edge = held.bodyRig.shoulders.near.x - 30;
+    const edge = held.bodyRig.shoulders.near.x - 39;
     assert.ok(edge < subject.actor.x);
     subject.engine.walls = [{ x: edge - 4, y: 540, w: 4, h: 600 }];
     assert.equal(subject.engine.playerWeaponFireBlockedV160(subject.actor, aim), false);
+    const drawnBack = subject.engine.resolvePlayerWeaponPoseV125(subject.actor, aim, { requireReady: false, shotPreviewV160: true });
+    assert.ok(drawnBack.visibleBounds.left >= edge && drawnBack.muzzle.x >= edge, 'the bow stays on the operator\'s side of the wall');
   }
   const profile = resolveWeaponActionProfileV131(weapon);
   const ammo = subject.actor.ammo, shots = subject.actor.shots;
@@ -678,7 +680,9 @@ test('the pure accepted-shot preview matches the real input, cover, injury and r
     assert.deepEqual(preview.bodyRig.shoulders, actual.bodyRig.shoulders, `${mode} authoritative shoulders`);
     if (mode === 'covered') {
       assert.equal(subject.actor.coverV124.peeking, true);
-      assert.equal(preview.weaponWithdrawalV160.active, true);
+      // V188: over a low cover the weapon is raised to the cheek; its barrel clears the edge instead of being withdrawn.
+      assert.equal(preview.weaponWithdrawalV160, undefined);
+      assert.ok(preview.muzzle.y < 867 && preview.visibleBounds.bottom <= 867.1 || preview.visibleBounds.right < 208.1, JSON.stringify([preview.muzzle, preview.visibleBounds]));
     }
   }
 });

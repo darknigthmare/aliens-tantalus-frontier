@@ -9,7 +9,7 @@ import {
   PLAYER_BODY_RIG_ASSETS_V125, PLAYER_ARM_PARTS_V125,
   playerBodyRigImageReadyV125, resolvePlayerArmPoseV125
 } from './player-body-rig-v125.js';
-import { getPlayerColonialArmsV129,
+import { getPlayerColonialArmsV129, shoulderPlateV188,
   getPlayerColonialHelmetV129, getPlayerColonialBackV129,
   PLAYER_COLONIAL_LEG_DEFINITIONS_V129 } from './player-colonial-art-v129.js';
 import { getPlayerColonialTorsoWithVariantsV141 } from './player-colonial-art-v141.js';
@@ -440,7 +440,10 @@ export function drawPlayerModularRigV126(ctx,options={}) {
   const torsoLayer=resolved.layers.find(l=>l.id==='torso'), torsoArt=torsoLayer && getPlayerCostumeTorsoV165(torsoLayer.itemId,bodyRig.facing,resolved.anatomical?.family)?.part;
   const aperture=name=>torsoArt?.apertures?.[name] ? transformPoint(torsoLayer.matrix,torsoArt.apertures[name]) : null;
   // Wardrobe torsos (V165 and later) are cut with an open armhole: the sleeve fills it and goes in front, not behind.
-  const openArmhole=!identity?.drawArm && ARMHOLE.test(torsoLayer?.itemId || ''), armhole=openArmhole ? aperture('arm') : null;
+  const plate=!identity?.drawArm && !identity?.drawTorso && torsoLayer && shoulderPlateV188(torsoLayer.itemId,bodyRig.facing,resolved.anatomical?.family,
+    (getPlayerColonialTorsoWithVariantsV141(torsoLayer.itemId,bodyRig.facing,resolved.anatomical?.family)?.part
+      || PLAYER_MODULAR_RIG_PARTS_V126.torso[torsoLayer.itemId]?.[resolved.anatomical?.family])?.joints.near);
+  const openArmhole=Boolean(plate) || !identity?.drawArm && ARMHOLE.test(torsoLayer?.itemId || ''), armhole=plate ? arms.near.shoulder : openArmhole ? aperture('arm') : null;
   const drawArm=(side,kind)=>{
     const arm=arms[side],isHand=kind==='hand';
     const type=isHand?(hasAction?options.handPose.handKinds?.[side]==='grip'?'grip':'service'
@@ -508,7 +511,10 @@ export function drawPlayerModularRigV126(ctx,options={}) {
       continue;
     }
     draw(l);
-    if(openArmhole && l.id==='torso')drawArm('near','upper');
+    if(openArmhole && l.id==='torso') {
+      drawArm('near','upper');
+      if(plate)drawLayer(ctx,options.images,{...l,clipPolygon:plate,clipMatrix:l.matrix},options.identityV188?.dye);
+    }
   }
   if(hasWeapon) {
     ctx.save();options.drawWeapon(ctx,weaponPose);ctx.restore();

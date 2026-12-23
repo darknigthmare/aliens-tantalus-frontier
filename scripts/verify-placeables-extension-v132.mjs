@@ -186,6 +186,7 @@ test('real stream, laser, plasma, bolt and shotgun actions damage the armature t
     const barrier = deploy(engine, 'Portable Quarantine', actor, 'barrier'), hidden = enemy(engine, barrier.x + barrier.w + 12), health = hidden.health, ammo = actor.ammo;
     if (['stream', 'bolt', 'scatter'].includes(kind)) {
       actor.fireClock = 0; engine.keys.add('ShiftLeft');
+      actor.x += 4; // V188: weapons are held nearer the body; the muzzle must still meet the armature
       // V188 (Q-M2): this harness never steps the simulation, so the aim posture transition never
       // settles. Inspect the settled aim pose (declared injection); admission checks it as well.
       const posture = actor.playerPostureStateV188; actor.playerPostureStateV188 = null;

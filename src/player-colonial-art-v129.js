@@ -106,6 +106,33 @@ export const PLAYER_COLONIAL_TORSOS_V129 = freeze(Object.fromEntries(torsoIds.ma
 export const getPlayerColonialTorsoV129 = (id, facing = 1, family = 'upright') =>
   PLAYER_COLONIAL_TORSOS_V129[id]?.[facing < 0 ? 'left' : 'right']?.[family] || null;
 
+// V188: the shoulder plate of the USCM armour, from the near shoulder joint, for the three postures. The armhole under it
+// is open: the sleeve comes out in front of the breastplate, and the plate lies over the sleeve.
+const PLATES = {
+  right: { upright: [[-74, -18], [-10, -8], [42, -57], [30, -100], [-2, -112], [-50, -90]],
+    forward: [[-70, -42], [-8, -25], [38, -50], [28, -95], [-4, -108], [-48, -88]],
+    compact: [[-68, -40], [-5, -14], [40, -54], [34, -92], [6, -104], [-45, -84]] },
+  left: { upright: [[66, -22], [2, -11], [-48, -60], [-32, -100], [2, -112], [46, -86]],
+    forward: [[54, -46], [-4, -22], [-61, -57], [-44, -108], [-12, -120], [40, -92]],
+    compact: [[68, -42], [0, -17], [-58, -61], [-42, -102], [-10, -114], [46, -84]] }
+};
+// The two first armours: one sheet for both sides, a rounded plate over a cuff, a soft pad over a dark sleeve root.
+const SHELLS = {
+  'torso-marine-v126': { upright: [[-56, -6], [-13, 3], [21, 12], [50, -6], [47, -46], [21, -70], [-11, -72], [-46, -48]],
+    forward: [[-54, -11], [-11, -3], [24, 9], [50, -18], [45, -50], [24, -71], [-8, -74], [-40, -52]],
+    compact: [[-46, -19], [-8, -9], [28, 4], [57, -27], [49, -62], [23, -79], [-11, -70], [-34, -45]] },
+  'torso-utility-v126': { upright: [[-48, -9], [-1, -4], [15, -47], [-5, -64], [-38, -54]],
+    forward: [[-64, -29], [-18, -9], [11, -50], [-8, -76], [-46, -65]],
+    compact: [[-8, -42], [37, -29], [63, -66], [45, -88], [12, -83]] }
+};
+const PLATED = new Set(['torso-uscm-v129', 'torso-hicks-v129', 'torso-hudson-v129', 'torso-hudson-calendar-v141']);
+export function shoulderPlateV188(id, facing, family, near) {
+  if (near && SHELLS[id]) return SHELLS[id][family]?.map(([x, y]) => point(near.x + x, near.y + y)) || null;
+  if (!PLATED.has(id) || !near) return null;
+  const scale = id === 'torso-hudson-calendar-v141' ? 1.365 : 1; // the same armour on a larger sheet
+  return PLATES[facing < 0 ? 'left' : 'right'][family]?.map(([x, y]) => point(near.x + x * scale, near.y + y * scale)) || null;
+}
+
 export const PLAYER_COLONIAL_ARM_PARTS_V129 = freeze({
   'arms-uscm-v129': {
     near: {

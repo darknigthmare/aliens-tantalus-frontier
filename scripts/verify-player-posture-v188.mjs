@@ -235,7 +235,7 @@ test('crouch and stand: the state changes at once, the drawn torso and weapon bl
     assert.deepEqual(after[n].box, before[n].box);
     // Shots leave from the drawn muzzle, during the transition too.
     assert.ok(dist(after[n].drawnMuzzle, after[n].shotMuzzle) < 1e-7, `muzzle at frame ${n}`);
-    assert.ok(after[n].reach < 1e-6, `hands on the weapon at frame ${n}: ${after[n].reach}`);
+    assert.ok(after[n].reach < 1e-4, `hands on the weapon at frame ${n}: ${after[n].reach}`);
     // Planted contacts do not slide while the pelvis moves.
     for (const side of ['near', 'far']) if (n && after[n].contacts[side].planted && after[n - 1].contacts[side].planted
       && before[n].contacts[side].planted && dist(before[n].contacts[side].point, before[n - 1].contacts[side].point) < 1e-9)

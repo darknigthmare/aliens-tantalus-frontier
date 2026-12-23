@@ -5229,7 +5229,7 @@ export const BODY_POSTURE_SUCCESSORS_20261230 = Object.freeze({
   }),
   'docs/narrative/CAMPAGNE_PRINCIPALE.md': Object.freeze({
     previousSha256: '29f7edc866815f8020908ec3178f1b1cfd9d6f2d35f610f7b33213a55b3b8639',
-    currentSha256: 'f568fad1c8ba3448a07b3084ad0a91c4f7fead6d84c844ec95ede4f272f3a3f2'
+    currentSha256: 'b38c8d68f0e0b83901c1d0f12c4bff69a8e21a5a879231f0c56fb827aac4b5b5'
   }),
   'package.json': Object.freeze({
     previousSha256: '94c306877717e1920b0bf2c22925f75ab0b28c26fd80029d5f61e66af09066d0',
@@ -5250,6 +5250,10 @@ export const BODY_POSTURE_SUCCESSORS_20261230 = Object.freeze({
   'scripts/verify-human-natural-gait-v139.mjs': Object.freeze({
     previousSha256: 'b993134c6123a2a57ef4af7b6a91f29cbcf99e7aa3abc14800018bcf71d9ce88',
     currentSha256: '52252a178415581bf35f8fa8fd63c84938aecf0dff034cde96975e2ba9d63b6a'
+  }),
+  'scripts/verify-placeables-extension-v132.mjs': Object.freeze({
+    previousSha256: '0cd9833eabc72346c9cf305ea7559ef5f2e078a0068ef49f7958ec60399d468a',
+    currentSha256: '8d8d5dbc8b75bacff291048f04004b06eb9f52bd0a3e264133a1a523304be7b9'
   }),
   'scripts/verify-player-allies-contacts-v165.mjs': Object.freeze({
     previousSha256: 'f7b66481301c443a84625d3d053d65e177d10fd8db25bd888027a7cea59adfed',
@@ -5279,9 +5283,17 @@ export const BODY_POSTURE_SUCCESSORS_20261230 = Object.freeze({
     previousSha256: '6f62e7b3ef8ea774bf53383417db8dc0d4f9733db72f35f6f2fa8ca24647be2b',
     currentSha256: '928120c0d70af626d3aa51af2e1622db774fce7f0760a0749ff98591bd73f3fa'
   }),
+  'scripts/verify-player-posture-v188.mjs': Object.freeze({
+    previousSha256: 'd23fe3dfcf4b6e07086c02308670ebeec40a7ddb69afe0041b0cd03d86f9d1fc',
+    currentSha256: '766ca6d53bd1e492c68963d3ca8f36caa4ff7464395f16d4b911abbdcb2c8e1e'
+  }),
   'scripts/verify-player-transit-rig-v128.mjs': Object.freeze({
     previousSha256: 'd56bc8303b7c699875da37c68a3ce0738587e01d88ae8c3fca89329d70b79bde',
     currentSha256: '53e82c77942dccaef640396ba34fe4c70126bec53f86de7be831bcd0285a49b8'
+  }),
+  'scripts/verify-player-weapon-rig-v125.mjs': Object.freeze({
+    previousSha256: '2cc74b21db33c540bc2466c444aca7a87f507e012e47d4895f38816bc16da98b',
+    currentSha256: 'a7e00e637328b77d0c115fa702f13cd4f230829cf599314d513b639f146f1f10'
   }),
   'scripts/verify-public-release-v86.mjs': Object.freeze({
     previousSha256: '6db8eccc7f35eb6d268f3770290f75d861d4b65558472185c1e4c5d17431f3cc',
@@ -5315,17 +5327,21 @@ export const BODY_POSTURE_SUCCESSORS_20261230 = Object.freeze({
     previousSha256: 'f437841aae4077020f3e23ce8b28180fd56f73096245be548bcbf26cb2f2bb1c',
     currentSha256: '944215b9c23f60cda0bfbd94ddd8cfab906bac6076be3fb40ccb5659328c3332'
   }),
+  'src/player-colonial-art-v129.js': Object.freeze({
+    previousSha256: '4bb1b75b9711c6349fcebb12bde4922e4f39a722706866b733027173e6dd2b10',
+    currentSha256: 'f36480e31fd5684fde59666fb73a7c5831f00800b5aed73de7d3142cf69d3ccd'
+  }),
   'src/player-human-proportions-v160.js': Object.freeze({
     previousSha256: 'e9dda6a8c2a79947eb6ba87461078bcc6be0b907bd7e04492f24927a842341e1',
     currentSha256: '8152697fa93acb3b0ccb7e17b123188d9440a5d43a10b641ca71f61013cf633a'
   }),
   'src/player-locomotion-rig-v129.js': Object.freeze({
     previousSha256: '1bde66a5a82b91f33a5dd317b0a457b7d81a71b1b9ab45c1a233ea37af52b80e',
-    currentSha256: '931dfa1f5320d1c8af856a4c38b93a2ebcc40f673af9d7e4184f132ef73e0780'
+    currentSha256: '20f65129cc667e93787221653892be3c739ef4d42a37273c82e84021b6944a52'
   }),
   'src/player-modular-rig-v126.js': Object.freeze({
     previousSha256: '1eb28b0a948c0d30dd0f4a2bc168cc608f67a26cd124e0261e46a8258f2fcad7',
-    currentSha256: 'c80949b1babdf7ec1e501af27a01ca5d93516291ddaed2ab03b8ac0854dd739b'
+    currentSha256: 'ed0b3c2b01e1b4110a86ee9e17324118f40ca1af414a0cc02fd1051068931c5c'
   }),
   'src/player-transit-rig-v128.js': Object.freeze({
     previousSha256: '83d7f6d65c6afe9231fed9aa3f5585b224bf746951b246c0cbed9589ab826fc6',

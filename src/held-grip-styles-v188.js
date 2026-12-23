@@ -92,7 +92,10 @@ export function heldRestTiltV188(profile) {
 export function oneHandGripV188(geometry, vector) {
   const rules = HELD_GRIP_STYLES_V188.oneHand, lengths = geometry.nearLengths;
   const arm = lengths?.upper > 0 && lengths?.fore > 0 ? (lengths.upper + lengths.fore) * rules.reach : geometry.standingHeight * rules.fallbackReach;
-  return point(geometry.shoulder.x + vector.x * arm, geometry.shoulder.y + vector.y * arm + geometry.standingHeight * rules.drop);
+  // Aimed at the ground, the arm stays half as low as the line of fire: the hand is ahead of the knees, not on the boots.
+  const f = geometry.facing < 0 ? -1 : 1, down = Math.max(0, Math.atan2(vector.y, vector.x * f)), turn = down > 0 ? down * .5 : 0;
+  const x = turn ? f * Math.cos(turn) : vector.x, y = turn ? Math.sin(turn) : vector.y;
+  return point(geometry.shoulder.x + x * arm, geometry.shoulder.y + y * arm + geometry.standingHeight * rules.drop);
 }
 
 /** Q-M7: the rear grip low at the hip; the aim lifts or lowers it a little (the weapon turns about the grip). */

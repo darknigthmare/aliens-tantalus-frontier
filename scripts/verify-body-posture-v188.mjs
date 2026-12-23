@@ -87,3 +87,14 @@ test('every held weapon: both hands reach it, the trigger hand is clear of the c
   }
   assert.ok(checked > 200, `${checked} poses`);
 });
+
+test('armour: the near sleeve comes out in front of the breastplate and its shoulder plate lies over it', async () => {
+  const { shoulderPlateV188 } = await import('../src/player-colonial-art-v129.js');
+  const near = { x: 100, y: 100 };
+  for (const id of ['torso-uscm-v129', 'torso-hicks-v129', 'torso-hudson-v129', 'torso-hudson-calendar-v141', 'torso-marine-v126', 'torso-utility-v126'])
+    for (const facing of [-1, 1]) for (const family of ['upright', 'forward', 'compact']) {
+      const plate = shoulderPlateV188(id, facing, family, near);
+      assert.ok(plate?.length >= 5, `${id}/${family}`); assert.ok(plate.every(p => p.y < 115 && Math.abs(p.x - 100) < 105), 'above the armhole');
+    }
+  assert.equal(shoulderPlateV188('torso-ripley-bomber-v165', 1, 'upright', near), null);
+});

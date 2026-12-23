@@ -420,6 +420,8 @@ export function resolvePlayerLocomotionRigV129({ actor, bodyRig, appearance = ac
     const height = crouching ? HUMAN_PELVIS_HEIGHT_V136.crouching : HUMAN_PELVIS_HEIGHT_V136.standing
       - (4 + 3 * smoothHumanStepV136((Math.abs(finite(actor.vx)) - 100) / 90)) * motionEnvelope;
     hips.near = point(center + f * hipOffset.near * s + postureOffset.x, (hadalPelvis?.y ?? floor - height * s) + pelvisBob * s + postureOffset.y);
+    // Standing up starts from the crouched pelvis: held lower for the shoulder's sake, the knees touched the ground.
+    if (posture && !crouching) hips.near.y = Math.min(hips.near.y, Math.max(floor - HUMAN_PELVIS_HEIGHT_V136.crouching * s, hips.near.y - postureOffset.y));
     hips.far = point(center + f * hipOffset.far * s + postureOffset.x, hips.near.y);
   }
   const legs = {}, requestedFeet = {}, contacts = { floorY: grounded ? floor : null, feet: { near: null, far: null } };
