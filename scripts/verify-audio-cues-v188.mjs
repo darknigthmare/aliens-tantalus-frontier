@@ -9,6 +9,7 @@ import { AudioDirector } from '../src/audio.js';
 import { encodeWaveV132 } from './generate-audio-v132.mjs';
 import { ENEMIES } from '../src/content.js';
 import { getArsenalProfileV188 } from '../src/weapon-arsenal-v188.js';
+import { AUDIO_MUSIC_SCORES_V188, renderMusicV188 } from '../src/audio-music-v188.js';
 import { ambienceCueV188, hubAmbienceCueV188, withHubAmbienceV188 } from '../src/ambience-loops-v188.js';
 import { fixture, tick } from './engine-host-v188.mjs';
 
@@ -140,6 +141,16 @@ test('AudioDirector loops one bed at a time and drops it with the effects', () =
   assert.equal(audio.ambience('ambience-rain'), true); audio.ambience('ambience-rain'); assert.equal(made.length, 1); assert.equal(made[0].loop, true);
   audio.ambience('ambience-wind'); assert.equal(made.length, 2); assert.equal(made[0].stopped, true);
   audio.stopEffects(); assert.equal(made[1].stopped, true); assert.equal(audio.bedV188, null);
+});
+
+test('every music slot has its own loop; a boss no longer borrows the mission track', async () => {
+  const manifest = JSON.parse(read('assets/audio/manifest.json')), hashes = new Set();
+  for (const id of AUDIO_SLOTS_V77.music) { const [source] = manifest.tracks.music[id].sources; assert.ok(source?.bytes > 100000, id); hashes.add(source.sha256); }
+  assert.equal(hashes.size, AUDIO_SLOTS_V77.music.length); assert.equal(AUDIO_MUSIC_SCORES_V188.length, 7);
+  // Rendered low for speed: finite, inside its ceiling, stereo, and continuous across the loop point.
+  const { samples, frames, channels } = renderMusicV188('alert', 8000); assert.equal(channels, 2); let peak = 0, step = 0;
+  for (let i = 0; i < samples.length; i++) { assert.ok(Number.isFinite(samples[i])); peak = Math.max(peak, Math.abs(samples[i])); if (i > 1) step = Math.max(step, Math.abs(samples[i] - samples[i - 2])); }
+  assert.ok(peak > .1 && peak <= .33); assert.ok(Math.abs(samples[(frames - 1) * 2] - samples[0]) <= step);
 });
 
 test('app routes cues and music moods from game events', () => {

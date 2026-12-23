@@ -13,10 +13,15 @@ créés pour ce projet par synthèse hors ligne. Ils n'utilisent aucun échantil
 de film, de jeu ou de bibliothèque commerciale. La partition et le générateur
 sont fournis dans `src/audio-score-v132.js` et `scripts/generate-audio-v132.mjs`.
 
-Les 40 bruitages prioritaires ajoutés en V188 (`assets/audio/sfx/`, détecteur,
+Les 67 bruitages ajoutés en V188 (`assets/audio/sfx/`, détecteur,
 pas, portes et sas, ascenseurs, alarmes, ambiances, cris et armes) sont eux aussi
 des sons originaux de synthèse hors ligne, sans échantillon. Leurs recettes et
 leur générateur sont `src/audio-cues-v188.js` et `scripts/generate-audio-v188.mjs`.
+
+Sept musiques de `assets/audio/music/` (calm, alert, boss, travel, briefing,
+archives, ending) sont aussi des compositions originales de synthèse, sans
+échantillon ni thème repris d'une œuvre. Partition et générateur :
+`src/audio-music-v188.js` et `scripts/generate-music-v188.mjs`.
 Les musiques que le propriétaire produira avec Google Flow Music devront être
 ajoutées ici avec l'outil et la date de génération.
 

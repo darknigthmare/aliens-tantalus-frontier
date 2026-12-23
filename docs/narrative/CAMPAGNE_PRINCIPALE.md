@@ -3745,7 +3745,7 @@ Pour chaque élément à créer, un **lot de génération** type est indiqué :
 
 ### 38.13 Audio — manques
 
-Liste d'origine. **État au 2026-12-23 [PARTIEL] V188 :** 67 bruitages de synthèse originaux (`audio-cues-v188.js`), sans extrait des œuvres. Toutes les créatures et tous les synthétiques du catalogue ont une voix par lignée ; les humains restent muets. Treize mécanismes de tir ont leur son. Une ambiance continue suit le lieu en mission (pluie, pluie sur toit, vent, ventilation, relais, ruche, eau profonde ; `ambience-loops-v188.js`). Dans les hubs, réacteur, infirmerie et laboratoires, serre, passerelle ont la leur. Restent les musiques, les véhicules, l'interface et les voix.
+Liste d'origine. **État au 2026-12-23 [PARTIEL] V188 :** 67 bruitages de synthèse originaux (`audio-cues-v188.js`), sans extrait des œuvres. Toutes les créatures et tous les synthétiques du catalogue ont une voix par lignée ; les humains restent muets. Treize mécanismes de tir ont leur son. Une ambiance continue suit le lieu en mission (pluie, pluie sur toit, vent, ventilation, relais, ruche, eau profonde ; `ambience-loops-v188.js`). Dans les hubs, réacteur, infirmerie et laboratoires, serre, passerelle ont la leur. Dix musiques originales, une par usage : menu, hub, mission, calme, alerte, boss, voyage, briefing, archives, fin (`audio-music-v188.js`). Restent une musique par campagne annexe et par lieu, les véhicules, l'interface et les voix.
 
 | Famille | Contenu à créer | Nombre approximatif |
 | --- | --- | --- |

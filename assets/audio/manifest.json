@@ -850,31 +850,80 @@
         "fallback": "silence"
       },
       "travel": {
-        "sources": [],
+        "sources": [
+          {
+            "path": "/assets/audio/music/travel.ogg",
+            "mime": "audio/ogg",
+            "bytes": 575356,
+            "sha256": "32ff8b04752cd9a49340c06b33d0f91a04fe776c02078d0778361b918e1037e0"
+          }
+        ],
         "fallback": "silence"
       },
       "briefing": {
-        "sources": [],
+        "sources": [
+          {
+            "path": "/assets/audio/music/briefing.ogg",
+            "mime": "audio/ogg",
+            "bytes": 480155,
+            "sha256": "443d5948cb285e8034b878c13d966c5c739479373b3c35e0766fc4d753211614"
+          }
+        ],
         "fallback": "silence"
       },
       "archives": {
-        "sources": [],
+        "sources": [
+          {
+            "path": "/assets/audio/music/archives.ogg",
+            "mime": "audio/ogg",
+            "bytes": 293755,
+            "sha256": "9665de2f567c7f2cf226a31ed6baaad26483ce12f7217a6010708aef32a44ad8"
+          }
+        ],
         "fallback": "silence"
       },
       "alert": {
-        "sources": [],
+        "sources": [
+          {
+            "path": "/assets/audio/music/alert.ogg",
+            "mime": "audio/ogg",
+            "bytes": 405986,
+            "sha256": "cad2be7d32305ee237f0e2e2f28dff48ebb457d6f2ddd581ded6edc4bbf6a75f"
+          }
+        ],
         "fallback": "silence"
       },
       "boss": {
-        "sources": [],
+        "sources": [
+          {
+            "path": "/assets/audio/music/boss.ogg",
+            "mime": "audio/ogg",
+            "bytes": 454331,
+            "sha256": "dc766fe83d4c7ecf0185ba4df07f0ba06d7e365a541575d8b6acaadcd079f729"
+          }
+        ],
         "fallback": "silence"
       },
       "ending": {
-        "sources": [],
+        "sources": [
+          {
+            "path": "/assets/audio/music/ending.ogg",
+            "mime": "audio/ogg",
+            "bytes": 388711,
+            "sha256": "2b00ac99b9a6c9c711a13f42316009791c3ed42221fd5cc7cfa63778c1ac412b"
+          }
+        ],
         "fallback": "silence"
       },
       "calm": {
-        "sources": [],
+        "sources": [
+          {
+            "path": "/assets/audio/music/calm.ogg",
+            "mime": "audio/ogg",
+            "bytes": 592070,
+            "sha256": "944e1e46cbcdbb540c565c393f05464d4c5a4b74571a4f922954f5c11e12abf0"
+          }
+        ],
         "fallback": "silence"
       }
     }

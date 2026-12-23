@@ -557,6 +557,7 @@ const FORGE_TOOLING_V140 = new Set([
   'scripts/verify-story-slice-v188.mjs',
   'scripts/engine-host-v188.mjs',
   'scripts/generate-audio-v188.mjs',
+  'scripts/generate-music-v188.mjs',
   'scripts/verify-audio-cues-v188.mjs',
   'scripts/verify-combat-feel-v188.mjs',
   'scripts/verify-run-options-v188.mjs',
