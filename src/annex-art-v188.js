@@ -204,27 +204,49 @@ const cache = new Map();
 /** Draws a set piece standing on `bottom`, centred on x. Returns 'image' (blit) or 'primitive'. */
 // Pieces that the game already owns as pictures (props of the painted stages, vehicles, sentry): the picture, its crop
 // and its width on the ground. Same slot, same place; the drawn piece stays while the picture loads.
-const PROP = (path, rect, width, extra) => Object.freeze({ src: path.startsWith('../') ? `/assets/${path.slice(3)}.png` : `/assets/openai/${path}.png`, rect, width, ...extra }), ST = 'stages/xeno-trials-v', EQ = 'equipment/v12';
+const PROP = (path, rect, width, extra) => Object.freeze({ src: path.startsWith('../') ? `/assets/${path.slice(3)}.png` : `/assets/openai/${path}.png`, rect, width, ...extra }), ST = 'stages/xeno-trials-v', EQ = 'equipment/v12', CV = 'sprites/alien-covenant-v';
 export const ANNEX_PIECE_ART_V188 = Object.freeze({
   crawler: PROP(EQ + '1-vehicles/crucible-caravan-crawler-native-v121', null, 316), drill: PROP(EQ + '1-vehicles/mining-bore-crawler-native-v121', null, 330), loader: PROP(EQ + '0-vehicles/p5000-work-loader-native-v120', null, 128), turret: PROP(EQ + '0-weapons/ua-571c-sentry-native-v120', null, 112),
   desk: PROP(ST + '196/hadleys-hope-operations-props', [972, 551, 563, 300], 186), crates: PROP(ST + '198/hadleys-hope-service-corridor-props', [116, 330, 551, 371], 150), tank: PROP(ST + '198/hadleys-hope-service-corridor-props', [1359, 397, 540, 304], 230),
   line: PROP(ST + '198/sevastopol-synthetic-line-props', [594, 467, 671, 478], 250), rack: PROP(ST + '198/nostromo-maintenance-props', [1629, 65, 501, 654], 108), vat: PROP(ST + '196/renaissance-laboratory-props', [8, 445, 703, 522], 200), screens: PROP(ST + '196/renaissance-laboratory-props', [825, 513, 704, 453], 216),
   bed: PROP(ST + '194/hadleys-hope-medlab-props', [910, 600, 619, 411], 150), theatre: PROP(ST + '194/prometheus-medpod-props', [45, 403, 1061, 467], 268), glass: PROP(ST + '196/nostromo-infirmary-props', [1561, 208, 575, 507], 190), helm: PROP(ST + '196/nostromo-bridge-props', [16, 225, 1064, 492], 300), fire: PROP(ST + '196/hadleys-hope-operations-props', [3, 571, 448, 281], 170),
+  // 2026-12-23: what was still drawn with flat shapes.
+  rock: PROP(CV + '016/world-planet4-shore-rock', null, 260), tree: PROP(CV + '016/world-juggernaut-broken-stump', null, 200), fern: PROP(CV + '016/world-planet4-scorched-grass', null, 230, { tint: 'rgba(38,74,34,.42)' }), stasis: PROP(CV + '016/prop-engineer-cryopod-reference', [99, 223, 1500, 372], 290),
+  module: PROP('../act5/v188/colonist-trailer', null, 280), farm: PROP('../asphodele/v188/asph-hydro-bays', null, 270), cage: PROP('hub/props/quarantine-unit', null, 168), shelf: PROP('../asphodele/v188/asph-relay-bays', null, 196), tube: PROP('../dlc/aliens-1986/v115/props/specimen-jar', null, 74),
+  well: PROP(ST + '196/bouvet-pyramid-entrance-props', [10, 379, 786, 592], 190), hull: PROP(ST + '196/fiorina-evac-shore-props', [6, 489, 952, 374], 380), cradle: PROP(ST + '198/covenant-maintenance-workshop-props', [1325, 12, 837, 687], 160), coral: PROP(ST + '194/auriga-nursery-props', [905, 472, 616, 531], 230),
+  resin: PROP(ST + '194/lv426-egg-hold-props', [1303, 231, 867, 477], 260, { tint: 'rgba(24,20,14,.55)' }), barrier: PROP('../asphodele/v188/asph-echo8-barricade', null, 240), duct: PROP('metroidvania/props/foreground-pipes', null, 150), engine: PROP('hub/props/life-support-scrubber', null, 250),
+  orbit: PROP('../insertion/v188/moon-limb', [11, 11, 1226, 1229], 260, { inset: [4, 4, 252, 130] }), // a real moon in the bay window
   // The seat, seen in the depth of its hall: cut from the picture of the derelict, edges faded into the wall.
   pilot: PROP(ST + '192/screen/lv426-derelict-pilot', [1090, 0, 510, 226], 640, { fade: true }),
   eggs: PROP('../user/drive-v123/enemies/creature-lifecycle-egg-closed', null, 66, { repeat: [[0, .92], [58, 1.1], [124, .96], [180, 1.06]] }),
   podBlue: PROP(ST + '194/nostromo-hypersleep-props', [1171, 300, 797, 380], 196, { glow: 'rgba(110,200,255,.34)' }), podGreen: PROP(ST + '194/nostromo-hypersleep-props', [1171, 300, 797, 380], 196, { glow: 'rgba(90,255,130,.42)' })
 });
+/** Pieces no picture replaces keep their drawing, but take a real surface: rock, bark or worn metal, cut from a picture. */
+const SKIN = (src, rect, strength, blend = 'overlay') => Object.freeze({ src: `/assets/${src}.png`, rect, strength, blend });
+const ROCK = SKIN('openai/sprites/alien-covenant-v016/world-planet4-shore-rock', [560, 340, 520, 360], .6), BARK = SKIN('openai/sprites/alien-covenant-v016/world-juggernaut-broken-stump', [420, 520, 270, 420], .65), WORN = SKIN('insertion/v188/moon-limb', [340, 340, 560, 560], .2);
+export const ANNEX_PIECE_SKINS_V188 = Object.freeze({ mural: ROCK, monolith: ROCK, arch: ROCK, dome: ROCK, trunk: BARK, wall: WORN, welded: WORN, train: WORN, hangar: WORN, bay: WORN, furnace: WORN, pour: WORN, mast: WORN, school: WORN, drift: WORN });
+function skinImage(id) {
+  const skin = ANNEX_PIECE_SKINS_V188[id]; if (!skin || typeof globalThis.Image !== 'function') return null;
+  const image = pieceImage(skin.src); return image.complete && image.naturalWidth ? image : null;
+}
+function applySkin(canvas, c, id, image) {
+  const { rect: [sx, sy, sw, sh], strength, blend } = ANNEX_PIECE_SKINS_V188[id], layer = document.createElement('canvas'), W = layer.width = canvas.width, H = layer.height = canvas.height, l = layer.getContext('2d'), side = Math.min(300, Math.max(W, H));
+  for (let y = 0, row = 0; y < H; y += side, row++) for (let x = 0, col = 0; x < W; x += side, col++) { l.save(); l.translate(x + (col & 1 ? side : 0), y + (row & 1 ? side : 0)); l.scale(col & 1 ? -1 : 1, row & 1 ? -1 : 1); l.drawImage(image, sx, sy, sw, sh, 0, 0, side + 1, side + 1); l.restore(); } // mirrored tiles: no seam
+  l.globalCompositeOperation = 'destination-in'; l.drawImage(canvas, 0, 0);
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = blend; c.globalAlpha = strength; c.drawImage(layer, 0, 0); c.restore();
+}
 /** Pieces that only stood for the wall behind them: a room lined with its painted wall (place-walls-v188.js) drops them. */
 export const ANNEX_WALL_PIECES_V188 = Object.freeze(['pilot', 'arch', 'duct', 'resin', 'bay', 'hangar', 'furnace', 'engine']);
 const pieceImages = new Map();
+function pieceImage(src) { let image = pieceImages.get(src); if (!image) { image = new globalThis.Image(); image.decoding = 'async'; image.src = src; pieceImages.set(src, image); } return image; }
 function pieceArt(id) {
   const art = ANNEX_PIECE_ART_V188[id]; if (!art || typeof globalThis.Image !== 'function') return null;
-  let image = pieceImages.get(art.src); if (!image) { image = new globalThis.Image(); image.decoding = 'async'; image.src = art.src; pieceImages.set(art.src, image); }
+  const image = pieceImage(art.src);
   if (!image.complete || !image.naturalWidth) return null;
   const [sx, sy, sw, sh] = art.rect || opaqueBox(image);
+  if (art.inset) { const [w, h, paint] = ANNEX_PIECES_V188[id], [x, y, iw, ih] = art.inset, size = iw * 1.15; return [w, h, c => { paint(c, w, h); c.save(); c.beginPath(); c.rect(x, y, iw, ih); c.clip(); c.imageSmoothingQuality = 'high'; c.drawImage(image, sx, sy, sw, sh, x + iw * .1, y + ih * .3, size, size); const g = c.createLinearGradient(x, 0, x + iw, 0); g.addColorStop(.1, 'rgba(2,5,9,.96)'); g.addColorStop(.75, 'rgba(2,5,9,.1)'); c.globalCompositeOperation = 'source-atop'; c.beginPath(); c.arc(x + iw * .1 + size / 2, y + ih * .3 + size / 2, size / 2 + 1, 0, TAU); c.fillStyle = g; c.fill(); c.restore(); }]; }
   if (art.repeat) { const tall = art.width * sh / sw; return [art.repeat.at(-1)[0] + Math.ceil(art.width * 1.1), Math.ceil(tall * 1.1), (c, w, h) => { c.imageSmoothingQuality = 'high'; for (const [x, s] of art.repeat) c.drawImage(image, sx, sy, sw, sh, x, h - tall * s, art.width * s, tall * s); }]; }
-  return [art.width, Math.round(art.width * sh / sw), (c, w, h) => { c.imageSmoothingQuality = 'high'; c.drawImage(image, sx, sy, sw, sh, 0, 0, w, h); if (art.glow) { c.globalCompositeOperation = 'lighter'; glow(c, art.glow, w * .5, h * .42, w * .4); c.globalCompositeOperation = 'source-over'; }
+  return [art.width, Math.round(art.width * sh / sw), (c, w, h) => { c.imageSmoothingQuality = 'high'; c.drawImage(image, sx, sy, sw, sh, 0, 0, w, h); if (art.tint) { c.globalCompositeOperation = 'source-atop'; c.fillStyle = art.tint; c.fillRect(0, 0, w, h); c.globalCompositeOperation = 'source-over'; } if (art.glow) { c.globalCompositeOperation = 'lighter'; glow(c, art.glow, w * .5, h * .42, w * .4); c.globalCompositeOperation = 'source-over'; }
     if (art.fade) { c.globalCompositeOperation = 'screen'; c.globalAlpha = .9; c.drawImage(image, sx, sy, sw, sh, 0, 0, w, h); c.globalAlpha = 1; c.globalCompositeOperation = 'destination-in'; c.save(); c.translate(w / 2, h * .62); c.scale(w / 2, h * .7); const g = c.createRadialGradient(0, 0, .62, 0, 0, 1); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(-1, -1, 2, 2); c.restore(); c.globalCompositeOperation = 'source-over'; } }];
 }
 /** Opaque part of a picture without a declared crop, read once at a small size. */
@@ -241,14 +263,14 @@ function opaqueBox(image) {
 export function drawAnnexPieceV188(ctx, id, x, bottom, scale = 1, { shade = 0, tone = 0 } = {}) {
   const entry = ANNEX_PIECES_V188[id];
   if (!entry) throw new Error(`Unknown annex piece: ${id}`);
-  const art = pieceArt(id), [w, h, paint] = art || entry, dw = w * scale, dh = h * scale;
-  const key = `${art ? 'art:' : ''}${tone ? `${id}|${tone}` : id}`;
+  const art = pieceArt(id), skin = art ? null : skinImage(id), [w, h, paint] = art || entry, dw = w * scale, dh = h * scale;
+  const key = `${art ? 'art:' : skin ? 'skin:' : ''}${tone ? `${id}|${tone}` : id}`;
   let baked = cache.get(key);
   if (baked === undefined) {
     baked = null;
     try {
       const canvas = globalThis.document?.createElement?.('canvas'), c = canvas?.getContext?.('2d');
-      if (c) { canvas.width = w * 2; canvas.height = h * 2; c.scale(2, 2); paint(c, w, h); baked = canvas;
+      if (c) { canvas.width = w * 2; canvas.height = h * 2; c.scale(2, 2); paint(c, w, h); if (skin) applySkin(canvas, c, id, skin); baked = canvas;
         // `tone`: the scene's own light. The piece is dimmed as a solid object, a little more towards the ground.
         if (tone && c.createLinearGradient) { const g = c.createLinearGradient(0, 0, 0, h); g?.addColorStop(0, `rgba(14,18,20,${tone * .8})`); g?.addColorStop(1, `rgba(8,10,12,${Math.min(.85, tone * 1.25)})`); c.globalCompositeOperation = 'source-atop'; c.fillStyle = g; c.fillRect(0, 0, w, h); } }
     } catch { baked = null; }

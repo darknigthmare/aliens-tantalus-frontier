@@ -3671,12 +3671,12 @@ Les tenues V188 n'ajoutent aucune image : `src/player-work-outfits-v188.js` comp
 | Fret et preuves | Conteneurs scellés (états), écran de manifeste, registres, PDA, plaques d'identité | 10 | Partiel (collectables V68 [CODE]) |
 | Colonie | Lits d'infirmerie, poste de triage, table de reconstruction, autel du culte, barricades, panneaux de quartier | 15 | [À CRÉER] |
 | Chantiers de reconstruction | 7 chantiers × 3 niveaux | 21 états | [À CRÉER] |
-| Station | Noyau de CASSIUS, consoles Seegson, baies hydroponiques, mémorial, quais d'arrimage, barricades d'Echo-8 | 14 | [À CRÉER] |
-| Usine de synthétiques | Chaînes de montage, cuves de liquide synthétique, baies de serveurs, têtes et membres | 10 | [À CRÉER] |
-| Ingénieurs | Ampoules (intactes, fendues, brisées), siège du pilote, fresques (6 panneaux minimum), caisson de stase, monolithe | 14 | [À CRÉER] |
-| Médical et pathogène | Scanner de triage, cuves de laboratoire, lits d'hôpital, chariots, vannes de réservoir | 12 | [À CRÉER] |
-| Compagnie | Consoles MIRE, murs mobiles, caméras démontables, caissons d'hypersommeil verts, centre ATARAX, cages d'élevage | 14 | [À CRÉER] |
-| Archives MIRE | Compteurs, ascenseur de quartier, caisses de rations, creuset, vannes de raffinerie, capsule de stockage | 12 | [À CRÉER] |
+| Station | Noyau de CASSIUS, consoles Seegson, baies hydroponiques, mémorial, quais d'arrimage, barricades d'Echo-8 | 14 | [EXISTANT] V188 (`assets/asphodele/v188`, `station-level-art-v188.js`) |
+| Usine de synthétiques | Chaînes de montage, cuves de liquide synthétique, baies de serveurs, têtes et membres | 10 | [EXISTANT] V188 : images et pièces du jeu réemployées (`src/annex-art-v188.js`), choix [PROPOSÉ] |
+| Ingénieurs | Ampoules (intactes, fendues, brisées), siège du pilote, fresques (6 panneaux minimum), caisson de stase, monolithe | 14 | [EXISTANT] V188 : images et pièces du jeu réemployées (`src/annex-art-v188.js`), choix [PROPOSÉ] |
+| Médical et pathogène | Scanner de triage, cuves de laboratoire, lits d'hôpital, chariots, vannes de réservoir | 12 | [EXISTANT] V188 : images et pièces du jeu réemployées (`src/annex-art-v188.js`), choix [PROPOSÉ] |
+| Compagnie | Consoles MIRE, murs mobiles, caméras démontables, caissons d'hypersommeil verts, centre ATARAX, cages d'élevage | 14 | [EXISTANT] V188 : images et pièces du jeu réemployées (`src/annex-art-v188.js`), choix [PROPOSÉ] |
+| Archives MIRE | Compteurs, ascenseur de quartier, caisses de rations, creuset, vannes de raffinerie, capsule de stockage | 12 | [EXISTANT] V188 : images et pièces du jeu réemployées (`src/annex-art-v188.js`), choix [PROPOSÉ] |
 | Tantalus | Voir §41 | 70 | [À CRÉER] |
 | Asphodèle et Port-Méridien | Voir §42 et §43 | 90 | [À CRÉER] |
 
@@ -3754,7 +3754,7 @@ Test : `scripts/verify-cinema-plates-v188.mjs`.
 
 Toutes ces missions se jouaient entre les mêmes parois grises calculées. Les salles portent maintenant la paroi peinte de leur lieu, prise dans les arènes déjà publiées (`src/place-walls-v188.js`) : un lieu des œuvres utilise sa propre image (Nostromo, Hadley's Hope, Fiorina 161, LV-223, Sevastopol, Katanga, Renaissance, Auriga) ; un lieu du projet emprunte celle du même constructeur ou du même usage [PROPOSÉ]. Les salles des Ingénieurs n'ont plus de membrures ni de hublots humains. Aucune image n'a été générée.
 
-- Vingt meubles et machines plats sont remplacés par des images existantes (`src/annex-art-v188.js`) ; les cocons et la fresque de LV-223 sont redessinés. Restent dessinés avec des formes simples : l'épave, la fonderie, les barrières et la végétation.
+- Vingt meubles et machines plats sont remplacés par des images existantes (`src/annex-art-v188.js`) ; les cocons et la fresque de LV-223 sont redessinés. Le 2026-12-23, vingt autres (épave, barricade, roches, végétation, remorque, treuil, bacs de culture, unité de quarantaine, baies d'archives, tuyaux, résine…) sont remplacés de la même façon ; quinze pièces sans équivalent (fresque, monolithe, dôme, arches, tronc, four, coulée, rame, cloisons) gardent leur dessin mais prennent une matière de roche, d'écorce ou de métal usé.
 - L'exosquelette P-5000 a été retiré de Fiorina 161 et de la raffinerie de 2122.
 - Archives MIRE : les six habitants sans arme portaient l'uniforme dont l'image contient un fusil à impulsion. Ils ont chacun une tenue de travail et une tête [PROPOSÉ]. Ellen Ripley, Amanda Ripley, Rain Carradine, Elizabeth Shaw et Ripley 8 n'ont plus la tête de l'opérateur : coupe et couleur de cheveux suivent les œuvres, à l'échelle du sprite, sans prétendre au portrait (`src/archive-persona-looks-v188.js`).
 - *Aliens* (1986) : Vasquez a son bandeau rouge et le M56 sur harnais, Drake le M56 tête nue, Hicks et Hudson leur armure ; Apone porte l'armure de Hicks, faute de pièces à son nom.

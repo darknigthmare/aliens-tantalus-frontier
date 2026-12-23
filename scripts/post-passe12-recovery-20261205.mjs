@@ -1648,3 +1648,23 @@ recovery.push([CIVILIAN_STANCE_SUCCESSORS_20261231, {
   }
 }]);
 // END POST-PASSE-12 RECOVERY CIVILIAN_STANCE_SUCCESSORS_20261231
+// BEGIN POST-PASSE-12 RECOVERY PAINTED_RETURNS_SUCCESSORS_20270101
+import { PAINTED_RETURNS_SUCCESSORS_20270101 } from './audit-dlc-avp-2004-20261125.mjs';
+recovery.push([PAINTED_RETURNS_SUCCESSORS_20270101, {
+  "docs/development/QUESTIONS_PROPRIETAIRE_V188.md": {
+    "2fe8d2a46d2c4fff94d7d8e97918f3c36935fe67c8d22138f3e20e2e70e5447c": [[0, 214543]]
+  },
+  "docs/narrative/CAMPAGNE_PRINCIPALE.md": {
+    "a3ddf5101af172fe39a36920dec57d0680c028e1bc8d2d6ccabb1dfc1afb9ef9": [[0, 450887], "| Station | Noyau de CASSIUS, consoles Seegson, baies hydroponiques, mémorial, quais d'arrimage, barricades d'Echo-8 | 14 | [À CRÉER] |\n| Usine de synthétiques | Chaînes de montage, cuves de liquide synthétique, baies de serveurs, têtes et membres | 10 | [À CRÉER] |\n| Ingénieurs | Ampoules (intactes, fendues, brisées), siège du pilote, fresques (6 panneaux minimum), caisson de stase, monolithe | 14 | [À CRÉER] |\n| Médical et pathogène | Scanner de triage, cuves de laboratoire, lits d'hôpital, chariots, vannes de réservoir | 12 | [À CRÉER] |\n| Compagnie | Consoles MIRE, murs mobiles, caméras démontables, caissons d'hypersommeil verts, centre ATARAX, cages d'élevage | 14 | [À CRÉER] |\n| Archives MIRE | Compteurs, ascenseur de quartier, caisses de rations, creuset, vannes de raffinerie, capsule de stockage | 12 | [À CRÉER] |\n", [452252, 462485], "- Vingt meubles et machines plats sont remplacés par des images existantes (`src/annex-art-v188.js`) ; les cocons et la fresque de LV-223 sont redessinés. Restent dessinés avec des formes simples : l'épave, la fonderie, les barrières et la végétation.\n", [463037, 743292]]
+  },
+  "scripts/verify-audit-v143.mjs": {
+    "e1bdd4cb958338dc30ea654a334458f0eb382046c58917fec79c1e5499e7c07f": [[0, 20062], "  assert.equal(h.api.CACHE, 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-revue-e-rendu-meteo-webgl-niveaux-eau-modeles-sauria-paysage-campagnes-annexes-missions-hors-campagne-vie-a-bord-vie-du-port-jour-nuit-archives-fideles-chiffres-armes-creatures-formes-tenues-vestiaire-vp70-boulons-ambiances-hub-cassius-musiques-vehicules-lieux-pathogene-mines-colonie-apesanteur-themes-films-murs-equipage-peints-postures-metiers-rencontres-retours');\n", [20598, 48971]]
+  },
+  "scripts/verify-place-walls-v188.mjs": {
+    "d32baeed01c45ac4655fc2bc644df05e90434d4b1811cf46e9b7e33f5cd127ec": [[0, 359], "import { ANNEX_PIECE_ART_V188, ANNEX_WALL_PIECES_V188, ANNEX_SETS_V188 } from '../src/annex-art-v188.js';\n", [489, 2757], [3257, 4948]]
+  },
+  "sw.js": {
+    "303dd6e55f044a2aa85c9e7fd4e305c281c1818b282cd510140738693698fc63": [[0, 91], "const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-revue-e-rendu-meteo-webgl-niveaux-eau-modeles-sauria-paysage-campagnes-annexes-missions-hors-campagne-vie-a-bord-vie-du-port-jour-nuit-archives-fideles-chiffres-armes-creatures-formes-tenues-vestiaire-vp70-boulons-ambiances-hub-cassius-musiques-vehicules-lieux-pathogene-mines-colonie-apesanteur-themes-films-murs-equipage-peints-postures-metiers-rencontres-retours';\n", [612, 76505]]
+  }
+}]);
+// END POST-PASSE-12 RECOVERY PAINTED_RETURNS_SUCCESSORS_20270101

@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, openSync, readSync, closeSync } from 'node:fs';
 import { PLACE_WALLS_V188, placeWallNamesV188, placeWallsV188 } from '../src/place-walls-v188.js';
-import { ANNEX_PIECE_ART_V188, ANNEX_WALL_PIECES_V188, ANNEX_SETS_V188 } from '../src/annex-art-v188.js';
+import { ANNEX_PIECE_SKINS_V188, ANNEX_PIECE_ART_V188, ANNEX_WALL_PIECES_V188, ANNEX_SETS_V188 } from '../src/annex-art-v188.js';
 import { WORLD_MISSIONS_V188 } from '../src/world-missions-v188.js';
 import { ARCHIVE_PERSONAS_V188, ARCHIVE_MARINES_V188, archivePersonaV188 } from '../src/archive-persona-looks-v188.js';
 import { squadRigAppearanceV188 } from '../src/squad-motion-rig-v188.js';
@@ -30,6 +30,12 @@ test('every prop picture exists, with its crop inside', () => {
   for (const [id, { src, rect, width }] of Object.entries(ANNEX_PIECE_ART_V188)) { assert.ok(existsSync(file(src)), `${id}: ${src}`); assert.ok(width > 40);
     if (rect) { const [w, h] = size(src); assert.ok(rect[0] + rect[2] <= w && rect[1] + rect[3] <= h, `${id} crop`); } }
   const used = new Set(Object.values(ANNEX_SETS_V188).flat().map(([piece]) => piece)); for (const id of ANNEX_WALL_PIECES_V188) assert.ok(used.has(id), id);
+});
+
+test('every set piece is a picture or carries a painted surface; the few plain ones are named', () => {
+  const plain = [...new Set(Object.values(ANNEX_SETS_V188).flat().map(([piece]) => piece))].filter(id => !ANNEX_PIECE_ART_V188[id] && !ANNEX_PIECE_SKINS_V188[id]).sort();
+  assert.deepEqual(plain, ['acidhole', 'cable', 'camera', 'cocoon', 'heater', 'stake', 'trophy']);
+  for (const [id, { src }] of Object.entries(ANNEX_PIECE_SKINS_V188)) assert.ok(existsSync(file(src)), `${id}: ${src}`);
 });
 
 test('nobody unarmed walks about an archive in the uniform that has a rifle painted in', () => {

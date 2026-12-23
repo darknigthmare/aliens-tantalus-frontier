@@ -1364,6 +1364,9 @@ import { BODY_POSTURE_BASELINE_20261230, BODY_POSTURE_SUCCESSORS_20261230, revie
 // BEGIN POST-PASSE-12 IMPORT CIVILIAN_STANCE_SUCCESSORS_20261231
 import { CIVILIAN_STANCE_BASELINE_20261231, CIVILIAN_STANCE_SUCCESSORS_20261231, reviewedCivilianStance20261231 } from './audit-dlc-avp-2004-20261125.mjs';
 // END POST-PASSE-12 IMPORT CIVILIAN_STANCE_SUCCESSORS_20261231
+// BEGIN POST-PASSE-12 IMPORT PAINTED_RETURNS_SUCCESSORS_20270101
+import { PAINTED_RETURNS_BASELINE_20270101, PAINTED_RETURNS_SUCCESSORS_20270101, reviewedPaintedReturns20270101 } from './audit-dlc-avp-2004-20261125.mjs';
+// END POST-PASSE-12 IMPORT PAINTED_RETURNS_SUCCESSORS_20270101
 function readCurrent(path) {
   const head = readLive(path);
   const bytes = Object.hasOwn(biblesPublishedRecovery, path) ? publishedBeforeBibles(path, head)
@@ -3900,3 +3903,33 @@ test('post-passe-12 tail link CIVILIAN_STANCE_SUCCESSORS_20261231 admits exactly
   assert.equal(verifyLatest().successors, verifiedPaths.length);
 });
 // END POST-PASSE-12 TEST CIVILIAN_STANCE_SUCCESSORS_20261231
+
+// BEGIN POST-PASSE-12 TEST PAINTED_RETURNS_SUCCESSORS_20270101
+test('post-passe-12 tail link PAINTED_RETURNS_SUCCESSORS_20270101 admits exactly its reviewed bytes', () => {
+  assert.equal(PAINTED_RETURNS_BASELINE_20270101, '1144ecadfc7552c32dd2a98cc59418f0e26d1b87');
+  assert.deepEqual(Object.keys(PAINTED_RETURNS_SUCCESSORS_20270101), ["docs/development/QUESTIONS_PROPRIETAIRE_V188.md", "docs/narrative/CAMPAGNE_PRINCIPALE.md", "scripts/verify-audit-v143.mjs", "scripts/verify-place-walls-v188.mjs", "sw.js"]);
+  for (const [path, receipt] of Object.entries(PAINTED_RETURNS_SUCCESSORS_20270101)) {
+    assert.ok(Object.isFrozen(receipt), path);
+    for (const predecessor of [receipt.previousSha256, ...(receipt.alternateSha256s || [])])
+      assert.equal(reviewedPaintedReturns20270101(path, predecessor), receipt.currentSha256, path);
+    for (const digest of [receipt.currentSha256, '0'.repeat(64), undefined])
+      assert.throws(() => reviewedPaintedReturns20270101(path, digest), /Broken painted\-returns source chain/, path);
+    const live = sha(readHead(path)), before = beforeAfterPasse12(path, live);
+    assert.equal(sha(readBeforePostPasse12Links20261205(path, receipt.previousSha256)), receipt.previousSha256, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      assert.equal(sha(readCurrent(path)), before, path);
+      assert.equal(advanceAfterPasse12(path, before), live, path);
+    }
+    assert.equal(advancePostPasse12After20261205(path, receipt.previousSha256), live, path);
+    for (const predecessor of receipt.alternateSha256s || [])
+      assert.equal(sha(readBeforePostPasse12Links20261205(path, predecessor)), predecessor, path);
+    if (Object.hasOwn(passe12Successors, path)) {
+      for (const digest of [receipt.previousSha256, receipt.currentSha256])
+        assert.deepEqual(runtimeViewLatest({[path]: digest}), {[path]: live}, path);
+      assert.throws(() => verifyLatest(candidate => candidate === path ? Buffer.concat([readHead(candidate), Buffer.from(' ')]) : readHead(candidate)),
+        /Unreviewed/, path);
+    }
+  }
+  assert.equal(verifyLatest().successors, verifiedPaths.length);
+});
+// END POST-PASSE-12 TEST PAINTED_RETURNS_SUCCESSORS_20270101
