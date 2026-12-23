@@ -32,6 +32,7 @@ const total = actor => actor.ammo + actor.ammoReserve;
 test('each of the three mines is put down in front of the boots, spends one device and throws nothing', () => {
   for (const id of Object.keys(PLACED_MINES_V188)) {
     const { engine, messages } = mission(id), p = engine.player, before = total(p);
+    assert.equal(before, R.maxCarried);
     assert.equal(place(engine), true, id);
     assert.equal(total(p), before - 1); assert.equal(engine.weaponProjectilesV130.length, 0);
     const [mine] = engine.getPlacedMinesStateV188().mines;

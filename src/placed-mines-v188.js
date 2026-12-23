@@ -18,7 +18,7 @@ import { drawWeaponShapeV188, weaponShapeBoundsV188 } from './weapon-shapes-v188
 
 const M = 51;
 export const PLACED_MINE_RULES_V188 = Object.freeze({
-  armSeconds: 1.2, graceSeconds: 3, maxPlaced: 6, minGap: 34, reach: 74, width: 26, height: 18, beamHeight: 12,
+  armSeconds: 1.2, graceSeconds: 3, maxPlaced: 6, maxCarried: 6, minGap: 34, reach: 74, width: 26, height: 18, beamHeight: 12,
   empHold: Object.freeze({ synthetic: 6, human: 2.5, bossShare: .35 }), pulseSeconds: .6
 });
 const R = PLACED_MINE_RULES_V188;
@@ -184,6 +184,9 @@ export function withPlacedMinesV188(Base) {
       const result = super.update(delta);
       if (!this.running || this.paused || this.enemyAtlasLoadingPausedV65 || this.userCasteLoadingV88 || this.mission?.state !== 'active') return result;
       const dt = clamp(finite(delta), 0, .1);
+      // The generic start reserve and the ammunition crates count cartridges: nobody carries 72 mines.
+      for (const actor of [this.player, this.coop]) if (actor && placedMineSpecV188(this.weaponActionProfileV130?.(actor)?.weaponId))
+        actor.ammoReserve = clamp(finite(actor.ammoReserve), 0, Math.max(0, R.maxCarried - finite(actor.ammo)));
       if (this.minesV188?.length) {
         const advance = () => this.advanceMinesV188(dt);
         if (this.withEnemySpriteCollisionGeometry) this.withEnemySpriteCollisionGeometry(advance); else advance();
@@ -195,7 +198,7 @@ export function withPlacedMinesV188(Base) {
     // —— Pick-up: the shared E selection. Only an operator who carries that mine can stow it again. ——
     recoverableMineV188(actor = this.player) {
       const profile = actor?.alive && !actor.downed && this.weaponActionProfileV130?.(actor);
-      if (!profile || !placedMineSpecV188(profile.weaponId)) return null;
+      if (!profile || !placedMineSpecV188(profile.weaponId) || finite(actor.ammo) + finite(actor.ammoReserve) >= R.maxCarried) return null;
       const x = actor.x + actor.w / 2, feet = actor.y + actor.h;
       return this.roomMinesV188().filter(mine => !mine.gone && mine.weaponId === profile.weaponId && Math.abs(mine.x - x) <= R.reach && Math.abs(mine.y - feet) < 40)
         .sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0] || null;

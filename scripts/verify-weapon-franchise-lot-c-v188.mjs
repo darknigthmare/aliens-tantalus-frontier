@@ -164,6 +164,7 @@ test('thrown devices: only the eight declared rows get the thrown action; each t
       const actor = engine.player, device = ARSENAL_THROWN_DEVICES_V188[id], profile = getArsenalProfileV188(id);
       assert.equal(profile.fire.actionKind, 'grenade'); assert.equal(profile.feed.kind, 'carried'); assert.equal(profile.feed.nativeBridge, null);
       assert.equal(resolveWeaponActionProfileV130(id).radius, device.radius); assert.equal(resolveWeaponActionProfileV130(id).fuse, device.fuse);
+      if (placedMineSpecV188(id)) { engine.update(STEP); assert.equal(total(actor), 6, id + ' six mines carried at most'); }
       const before = total(actor);
       // Declared injection: one hostile is placed two metres in front of the marine so the blast has a target.
       const enemy = engine.enemies.find(entry => entry.alive);

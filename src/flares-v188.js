@@ -65,15 +65,18 @@ export function withFlaresV188(Base) {
     flareDockItemV188(actor = this.player) {
       const role = roleOf(this, actor);
       if (!role || !this.flaresAllowedV188()) return null;
-      const left = this.flareStockV188[role], ready = fieldActorAvailableV124(this, actor, { stable: false }).ok;
+      const left = this.flareStockV188[role], ready = this.canThrowFlareV188(actor);
       return { id: FLARE_ITEM_ID_V188, name: 'Hand flare', reusable: false, active: false, physical: false, depleted: 0, available: left, remaining: left, maxCharges: R.carried,
         reason: left < 1 ? 'AUCUNE FUSÉE ÉCLAIRANTE' : '', disabled: !ready || left < 1 };
+    }
+    canThrowFlareV188(actor) {
+      return fieldActorAvailableV124(this, actor, { stable: false }).ok && this.canPerformGameplayAction?.(actor) !== false && !this.dropshipHandoverBlocksV188?.();
     }
     useEquipment(id, actor = this.player) { return id === FLARE_ITEM_ID_V188 ? this.throwFlareV188(actor) : super.useEquipment(id, actor); }
 
     throwFlareV188(actor = this.player) {
       const role = roleOf(this, actor);
-      if (!role || !this.flaresAllowedV188() || !fieldActorAvailableV124(this, actor, { stable: false }).ok
+      if (!role || !this.flaresAllowedV188() || !this.canThrowFlareV188(actor)
         || actor.reloading || actor.interactionClock > 0 || actor.toolUseClock > 0 || this.neuro?.active && actor === this.player) return false;
       if (this.flareStockV188[role] < 1) return this.locked?.('AUCUNE FUSÉE ÉCLAIRANTE') || false;
       if (this.flaresActiveV188.length >= R.maxActive) return this.locked?.('TROP DE FUSÉES ALLUMÉES') || false;
