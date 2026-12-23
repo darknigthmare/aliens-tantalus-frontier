@@ -890,6 +890,83 @@
           }
         ],
         "fallback": "synth"
+      },
+      "panel-cassius": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/panel-cassius.wav",
+            "mime": "audio/wav",
+            "bytes": 22094,
+            "sha256": "bbc565a343ca1f1ce14ee2903596efa5894fa0bdd7d5fbed3b3c31d09b66190f"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "panel-site": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/panel-site.wav",
+            "mime": "audio/wav",
+            "bytes": 30914,
+            "sha256": "9ef003f46a88c380bfe687cb27b0fdf8475f9d5422bff6ae694171ed1a41f5b4"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "panel-chart": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/panel-chart.wav",
+            "mime": "audio/wav",
+            "bytes": 19890,
+            "sha256": "29b7d99a422c4a2bdcb750c2623e8e7e8982876412ca522a9149c690808af6d7"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "panel-dossier": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/panel-dossier.wav",
+            "mime": "audio/wav",
+            "bytes": 22094,
+            "sha256": "c3e26a3671998c311946db85c918209ae890182ff8a1bd1bb67a56cddc6cc273"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "panel-mire": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/panel-mire.wav",
+            "mime": "audio/wav",
+            "bytes": 48554,
+            "sha256": "4aa2c76ee91780bee6d127e3077620e70b43e7e9924b800d87d2da2e59c41fc2"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "panel-refused": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/panel-refused.wav",
+            "mime": "audio/wav",
+            "bytes": 13274,
+            "sha256": "cc59a7896d175a4e1497b4ed5f570cda54adf053b2b3cd6f7318ffa08eb2644b"
+          }
+        ],
+        "fallback": "synth"
+      },
+      "step-loader": {
+        "sources": [
+          {
+            "path": "/assets/audio/sfx/step-loader.wav",
+            "mime": "audio/wav",
+            "bytes": 22094,
+            "sha256": "ddc5c5b12b65cca1d35ccdc23860082e0fe9597a6544066126c4157530d0257d"
+          }
+        ],
+        "fallback": "synth"
       }
     },
     "music": {
@@ -999,6 +1076,83 @@
             "mime": "audio/ogg",
             "bytes": 592070,
             "sha256": "944e1e46cbcdbb540c565c393f05464d4c5a4b74571a4f922954f5c11e12abf0"
+          }
+        ],
+        "fallback": "silence"
+      },
+      "queens": {
+        "sources": [
+          {
+            "path": "/assets/audio/music/queens.ogg",
+            "mime": "audio/ogg",
+            "bytes": 368852,
+            "sha256": "049311d7e4a26a99f49cd0f0d3428f2ebea3c2de8ceeeeaee2a7f03cf8555425"
+          }
+        ],
+        "fallback": "silence"
+      },
+      "synth": {
+        "sources": [
+          {
+            "path": "/assets/audio/music/synth.ogg",
+            "mime": "audio/ogg",
+            "bytes": 271475,
+            "sha256": "1c8a09231612e3d6c3b0ae4903d48dc38849908b2e60b174cf7e3740e0414304"
+          }
+        ],
+        "fallback": "silence"
+      },
+      "builders": {
+        "sources": [
+          {
+            "path": "/assets/audio/music/builders.ogg",
+            "mime": "audio/ogg",
+            "bytes": 653337,
+            "sha256": "b9da3161f452895f9d244ffc318a01d1992b8dbc3f403b76c0da970ee3c8ed5e"
+          }
+        ],
+        "fallback": "silence"
+      },
+      "fever": {
+        "sources": [
+          {
+            "path": "/assets/audio/music/fever.ogg",
+            "mime": "audio/ogg",
+            "bytes": 481849,
+            "sha256": "a237b23ddaa550cdf01dee19aea17fe320e953b6a00442e35c5b716d42d24a7f"
+          }
+        ],
+        "fallback": "silence"
+      },
+      "bench": {
+        "sources": [
+          {
+            "path": "/assets/audio/music/bench.ogg",
+            "mime": "audio/ogg",
+            "bytes": 498183,
+            "sha256": "7a7b05fb7975d3a6464b8ec5e1db8b3e8cae911c071142bd49a39249988462f8"
+          }
+        ],
+        "fallback": "silence"
+      },
+      "port": {
+        "sources": [
+          {
+            "path": "/assets/audio/music/port.ogg",
+            "mime": "audio/ogg",
+            "bytes": 507104,
+            "sha256": "7ca55a63d76a51cf90345f0cf0245afc7e218df2bb18085cb00aad1efc5b7470"
+          }
+        ],
+        "fallback": "silence"
+      },
+      "asphodele": {
+        "sources": [
+          {
+            "path": "/assets/audio/music/asphodele.ogg",
+            "mime": "audio/ogg",
+            "bytes": 330864,
+            "sha256": "c7fa639975be5677be16e0b715d0d6b7c28ad5faccecbdad645260dbc4e62813"
           }
         ],
         "fallback": "silence"

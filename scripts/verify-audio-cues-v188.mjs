@@ -17,13 +17,13 @@ const read = path => readFileSync(new URL('../' + path, import.meta.url));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
 test('the 40 cues follow the bible §56.4 families and extend the V184 slots', () => {
-  assert.equal(AUDIO_CUES_V188.length, 74); assert.equal(new Set(AUDIO_CUE_IDS_V188).size, 74);
+  assert.equal(AUDIO_CUES_V188.length, 81); assert.equal(new Set(AUDIO_CUE_IDS_V188).size, 81);
   assert.equal(AUDIO_CUE_IDS_V188[40], 'container-knock', 'Act III extra cue (bible §5.3)');
   const families = {}; for (const cue of AUDIO_CUES_V188) families[cue.family] = (families[cue.family] || 0) + 1;
-  assert.deepEqual(families, { tracker: 4, step: 5, door: 5, airlock: 2, lift: 2, alarm: 3, ambience: 11, vehicle: 6, cry: 15, weapon: 21 });
+  assert.deepEqual(families, { tracker: 4, step: 6, panel: 6, door: 5, airlock: 2, lift: 2, alarm: 3, ambience: 11, vehicle: 6, cry: 15, weapon: 21 });
   assert.deepEqual(AUDIO_SLOTS_V77.sfx.slice(0, 10), ['shot', 'tracker', 'hit', 'ui', 'alarm', 'checkpoint', 'locked', 'kill', 'pickup', 'victory']);
   assert.deepEqual(AUDIO_SLOTS_V77.sfx.slice(10), AUDIO_CUE_IDS_V188);
-  assert.deepEqual(AUDIO_SLOTS_V77.music, ['menu', 'hub', 'mission', 'travel', 'briefing', 'archives', 'alert', 'boss', 'ending', 'calm']);
+  assert.deepEqual(AUDIO_SLOTS_V77.music, ['menu', 'hub', 'mission', 'travel', 'briefing', 'archives', 'alert', 'boss', 'ending', 'calm', 'queens', 'synth', 'builders', 'fever', 'bench', 'port', 'asphodele']);
   assert.deepEqual(AUDIO_MUSIC_FALLBACK_V184, { travel: 'menu', briefing: 'menu', archives: 'menu', alert: 'mission', boss: 'mission', ending: 'menu', calm: 'hub' });
 });
 
@@ -88,7 +88,7 @@ test('AudioDirector plays a known cue (file or synth) and changes mood without s
   assert.equal(audio.cue('not-a-cue'), false);
   let fallbacks = 0; audio.playEffect = (id, fallback) => { fallbacks += typeof fallback === 'function' ? 1 : 0; return id; };
   for (const id of AUDIO_CUE_IDS_V188) assert.equal(audio.cue(id), id);
-  assert.equal(fallbacks, 74);
+  assert.equal(fallbacks, 81);
   let stoppedEffects = 0; audio.stopEffects = () => { stoppedEffects++; }; audio.stopMusic = () => {}; audio.playScene = async () => true;
   assert.equal(audio.setMusicMoodV188('alert'), true); assert.equal(audio.scene, 'alert');
   assert.equal(audio.setMusicMoodV188('alert'), false); assert.equal(audio.setMusicMoodV188('nope'), false);
@@ -146,7 +146,7 @@ test('AudioDirector loops one bed at a time and drops it with the effects', () =
 test('every music slot has its own loop; a boss no longer borrows the mission track', async () => {
   const manifest = JSON.parse(read('assets/audio/manifest.json')), hashes = new Set();
   for (const id of AUDIO_SLOTS_V77.music) { const [source] = manifest.tracks.music[id].sources; assert.ok(source?.bytes > 100000, id); hashes.add(source.sha256); }
-  assert.equal(hashes.size, AUDIO_SLOTS_V77.music.length); assert.equal(AUDIO_MUSIC_SCORES_V188.length, 7);
+  assert.equal(hashes.size, AUDIO_SLOTS_V77.music.length); assert.equal(AUDIO_MUSIC_SCORES_V188.length, 14);
   // Rendered low for speed: finite, inside its ceiling, stereo, and continuous across the loop point.
   const { samples, frames, channels } = renderMusicV188('alert', 8000); assert.equal(channels, 2); let peak = 0, step = 0;
   for (let i = 0; i < samples.length; i++) { assert.ok(Number.isFinite(samples[i])); peak = Math.max(peak, Math.abs(samples[i])); if (i > 1) step = Math.max(step, Math.abs(samples[i] - samples[i - 2])); }
@@ -158,4 +158,13 @@ test('app routes cues and music moods from game events', () => {
   assert.match(app, /const cueV188 = enemyV188 \? casteCueV188\(enemyV188\) : cueForGameEventV188\(event\);/);
   assert.match(app, /audio\.setMusicMoodV188\(event\.phase === 'peak' \? 'alert'/);
   assert.match(app, /audio\.setMusicMoodV188\('boss'\)/);
+});
+
+test('a campaign and a harbour bring their own loop in place of the mission or hub track', async () => {
+  const { missionThemeV188, hubThemeV188 } = await import('../src/audio-themes-v188.js'), { CAMPAIGNS } = await import('../src/content.js');
+  const of = id => missionThemeV188(CAMPAIGNS.find(entry => entry.id === id));
+  assert.equal(of('queens-1-1-quai'), 'queens'); assert.equal(of('fever-1-1-pluie'), 'fever'); assert.equal(of('builders-1-4-pilote'), 'builders'); assert.equal(of('synth-1-1-caravane'), 'synth'); assert.equal(of('bench-1-2-murs'), 'bench'); assert.equal(of('colony-c1'), 'port'); assert.equal(of('station-s1'), 'asphodele'); assert.equal(of('pair-001-frontier'), null);
+  assert.equal(hubThemeV188({ port: true }), 'port'); assert.equal(hubThemeV188({}), null);
+  const { AudioDirector } = await import('../src/audio.js'), audio = new AudioDirector({ fetchImpl: async () => ({ ok: false }) });
+  assert.equal(audio.setThemeV188('mission', 'queens'), true); assert.equal(audio.setThemeV188('mission', 'queens'), false); assert.equal(audio.setThemeV188('mission', 'nope'), true); assert.equal(audio.themesV188.mission, null); audio.dispose?.();
 });

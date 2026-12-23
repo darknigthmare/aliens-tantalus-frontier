@@ -1,12 +1,15 @@
-// V188 (bible §38.13) — seven original loops for the music slots that had no file and fell back to the three first
-// tracks: calm, alert, boss, travel, briefing, archives, ending. Offline synthesis; no sample, no quoted theme.
+// V188 (bible §38.13) — original loops: the seven music slots that fell back to the three first tracks (calm, alert,
+// boss, travel, briefing, archives, ending), then one theme per annex campaign and per harbour. Offline synthesis; no sample, no quoted theme.
 // Every note is written into a circular buffer, so tails and echoes cross the loop point and no seam is heard.
 // The browser plays the generated OGG files only (scripts/generate-music-v188.mjs); nothing here runs in the game.
 const TAU = Math.PI * 2, hz = midi => 440 * 2 ** ((midi - 69) / 12);
 const track = (id, bars, bpm, seed, target = .5) => Object.freeze({ id, bars, bpm, seed, target, seconds: bars * 240 / bpm });
 export const AUDIO_MUSIC_SCORES_V188 = Object.freeze([
   track('calm', 12, 60, 18801, .2), track('alert', 16, 120, 18802, .32), track('boss', 16, 100, 18803, .4), track('travel', 12, 60, 18804, .17),
-  track('briefing', 12, 72, 18805, .2), track('archives', 12, 72, 18806, .19), track('ending', 12, 60, 18807, .18)
+  track('briefing', 12, 72, 18805, .2), track('archives', 12, 72, 18806, .19), track('ending', 12, 60, 18807, .18),
+  // One theme per annex campaign and per harbour (bible §38.13); it replaces the mission or hub track there.
+  track('queens', 12, 66, 18811, .22), track('synth', 12, 80, 18812, .2), track('builders', 12, 54, 18813, .2), track('fever', 12, 63, 18814, .2), track('bench', 16, 96, 18815, .26),
+  track('port', 12, 66, 18816, .18), track('asphodele', 12, 60, 18817, .18)
 ]);
 
 function studio(score, rate) {
@@ -98,7 +101,30 @@ const COMPOSE = {
   ending(I) { const chords = [[38, 50, 57, 62, 65], [34, 46, 58, 62, 65], [41, 48, 57, 60, 65], [36, 48, 55, 64, 67], [43, 50, 58, 62, 67], [38, 50, 57, 62, 66]];
     chords.forEach((chord, c) => { const b = c * 8; I.sub(b, chord[0] - 12 + (chord[0] < 38 ? 12 : 0), 8, .12); chord.forEach((m, i) => I.strings(b, m, 7.7, .06, { attack: 1.8, bright: .5, pan: (i - 2) * .35 })); I.drum(b, .16, { f: 50, length: 1.4, wet: .7 }); });
     [[4, 57, 2], [6, 62, 2], [8, 65, 3], [11, 64, 1], [12, 62, 4], [18, 60, 2], [20, 65, 2], [22, 67, 2], [24, 64, 5], [32, 62, 2], [34, 67, 2], [36, 70, 2], [38, 69, 2], [40, 66, 6]].forEach(([b, m, n]) => I.brass(b, m - 12, n, .07, { attack: .3, bite: .3, wet: .7 }));
-    [[42, 81], [43, 78], [44, 74]].forEach(([b, m]) => I.glass(b, m, .04)); }
+    [[42, 81], [43, 78], [44, 74]].forEach(([b, m]) => I.glass(b, m, .04)); },
+  // The Queens: a slow procession under the rock. Skins far apart, a chant of low strings a tritone wide, a horn that kneels.
+  queens(I) { for (let bar = 0; bar < 12; bar++) { const b = bar * 4, root = [33, 33, 34, 33, 36, 34, 33, 33, 39, 38, 34, 33][bar]; I.drum(b, .42, { f: 46, length: 1.5 }); I.drum(b + 2.5, .2, { f: 58, pan: .4 }); if (bar % 3 === 2) I.drum(b + 3.25, .24, { f: 52, pan: -.4 });
+      I.strings(b, root + 5, 4, .07, { attack: 1.4, bright: .3, pan: -.4 }); I.strings(b, root + 11, 4, .05, { attack: 1.8, bright: .35, pan: .4 }); if (bar % 2 === 0) I.sub(b, root - 7, 8, .14); }
+    [[8, 45, 3], [11, 46, 1], [12, 45, 4], [28, 51, 2], [30, 50, 2], [32, 46, 3], [40, 45, 6]].forEach(([b, m, n]) => I.brass(b, m, n, .09, { attack: .6, bite: .3 })); [[6, 88], [21, 121], [37, 97]].forEach(([b, f]) => I.metal(b, .07, { f, length: 5, pan: .6 })); },
+  // Zero Directive: an assembly line that counts in sevens beneath chords too clean to be kind.
+  synth(I) { for (let i = 0; i < 96; i++) { const b = i / 2, k = i % 7; I.pulse(b, [50, 57, 62, 57, 65, 62, 57][k], k ? .028 : .05, { pan: k % 2 ? .5 : -.5 }); if (k === 0) I.metal(b, .025, { f: 410, length: .9, pan: .3 }); }
+    [[50, 57, 64], [49, 57, 64], [48, 55, 64], [47, 56, 62]].forEach((chord, c) => { const b = c * 12; I.sub(b, chord[0] - 24, 12, .12); chord.forEach((m, i) => I.strings(b, m, 11.5, .04, { attack: 3, bright: .2, pan: i - 1 })); I.glass(b + 5, chord[2] + 12, .035, { pan: .6 }); I.glass(b + 8, chord[1] + 12, .03, { pan: -.6 }); }); },
+  // The Builders: stacked fifths as wide as the ship, and one flute that asks the same question twice.
+  builders(I) { I.wind(.035); [[29, 36, 43, 50, 57], [31, 38, 45, 52, 59], [27, 34, 41, 48, 58], [29, 36, 43, 53, 60]].forEach((chord, c) => { const b = c * 12; I.sub(b, chord[0], 12, .15); chord.forEach((m, i) => { I.strings(b + i * .5, m, 10.5 - i * .5, .05, { attack: 3.6, bright: .35, pan: (i - 2) * .4 }); if (i < 3) I.brass(b + 4, m + 12, 5, .035, { attack: 2, bite: .15, pan: (1 - i) * .4 }); }); });
+    [[2, 72], [4, 74], [6, 79], [26, 72], [28, 74], [30, 78], [42, 72]].forEach(([b, m]) => I.flute(b, m, 1.7, .055, { echo: 4 })); [[12, 74], [36, 62]].forEach(([b, f]) => I.metal(b, .1, { f, length: 6 })); },
+  // Black Fever: a pulse slightly too fast, strings sliding into each other, water falling somewhere.
+  fever(I) { for (let b = 0; b < 48; b += 1.5) { I.drum(b, .2, { f: 52, length: .5, wet: .2 }); I.drum(b + .38, .11, { f: 48, length: .5, wet: .2 }); }
+    [[0, 45], [0, 46], [12, 44], [12, 46], [24, 47], [24, 48], [36, 44], [36, 45]].forEach(([b, m], i) => I.strings(b, m, 11.5, .055, { attack: 4, bright: .55, pan: i % 2 ? .6 : -.6 })); for (let b = 0; b < 48; b += 12) I.sub(b, 33 - (b === 24 ? 1 : 0), 12, .14);
+    [3, 7.5, 13, 18.5, 20, 27, 33.5, 38, 44.5].forEach((b, i) => I.glass(b, [81, 80, 84, 77, 82, 81, 79, 85, 80][i], .03, { pan: i % 2 ? .8 : -.8 })); [[10, 69], [34, 68]].forEach(([b, m]) => I.flute(b, m, 3, .05, { echo: 2 })); },
+  // The Test Bench: a march that belongs to someone else, measured, with a door that shuts at the end of each line.
+  bench(I) { for (let bar = 0; bar < 16; bar++) { const b = bar * 4, root = [36, 36, 39, 36, 41, 39, 36, 35][bar % 8]; for (let s = 0; s < 8; s++) I.pluck(b + s / 2, root + [0, 0, 7, 0, 0, 6, 0, 3][s], s % 4 ? .09 : .15, { pan: s % 2 ? .35 : -.35, decay: 9 }); [0, 2].forEach(x => I.drum(b + x, .3, { f: 56 })); [1, 3, 3.5].forEach(x => I.snare(b + x, .045));
+      I.strings(b, root + 12, 3.8, .045, { attack: .7, bright: .5, pan: .3 }); if (bar % 4 === 3) { I.metal(b + 3, .12, { f: 104, length: 2.5 }); I.brass(b, root + 13, 2.6, .1, { attack: .4, bite: .6 }); } } },
+  // Port-Méridien: rain, a tune anyone could hum while mending a wall, chords that hold.
+  port(I) { I.wind(.02); [[43, 50, 58, 62], [39, 46, 55, 62], [46, 53, 58, 65], [41, 48, 57, 60], [43, 50, 58, 62], [38, 50, 57, 60]].forEach((chord, c) => { const b = c * 8; I.sub(b, chord[0] - 12 + (chord[0] < 40 ? 12 : 0), 8, .1); chord.forEach((m, i) => { I.strings(b, m, 7.6, .05, { attack: 1.6, bright: .4, pan: (i - 1.5) * .4 }); [0, 2, 4, 6].forEach(x => I.pluck(b + x + i * .5, m + 12, .035, { pan: (i - 1.5) * .3, decay: 3, wet: .5 })); }); });
+    [[4, 67, 1], [5, 70, 1], [6, 69, 2], [12, 67, 1], [13, 65, 1], [14, 62, 3], [20, 70, 1], [21, 72, 1], [22, 74, 3], [28, 72, 1], [29, 69, 1], [30, 65, 2], [36, 67, 1], [37, 70, 1], [38, 69, 2], [44, 66, 3]].forEach(([b, m, n]) => I.brass(b, m - 12, n, .06, { attack: .2, bite: .2 })); },
+  // Asphodèle: a wheel that turns. Six glass notes come round, never quite where they were.
+  asphodele(I) { for (let i = 0; i < 64; i++) { const b = i * .75, turn = Math.floor(i / 16); I.glass(b, [62, 69, 71, 74, 69, 66][i % 6] + [0, -2, 1, 0][turn], .032, { pan: Math.sin(i / 16 * TAU) * .8 }); }
+    [[38, 45, 54, 61], [36, 43, 52, 59], [39, 46, 55, 62], [38, 45, 52, 59]].forEach((chord, c) => { const b = c * 12; I.sub(b, chord[0] - 12 + 12 * (chord[0] < 38), 12, .11); chord.forEach((m, i) => I.strings(b, m, 11.5, .048, { attack: 3.4, bright: .3, pan: (i - 1.5) * .45 })); }); [[11, 230], [29, 176], [46, 205]].forEach(([b, f]) => I.metal(b, .03, { f, pan: -.5 })); }
 };
 
 export function renderMusicV188(id, sampleRate = 44100) {

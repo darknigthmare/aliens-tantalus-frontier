@@ -3751,7 +3751,7 @@ Pour chaque élément à créer, un **lot de génération** type est indiqué :
 
 ### 38.13 Audio — manques
 
-Liste d'origine. **État au 2026-12-23 [PARTIEL] V188 :** 74 bruitages de synthèse originaux (`audio-cues-v188.js`), sans extrait des œuvres. Toutes les créatures et tous les synthétiques du catalogue ont une voix par lignée ; les humains restent muets. Treize mécanismes de tir ont leur son. Une ambiance continue suit le lieu en mission (pluie, pluie sur toit, vent, ventilation, relais, ruche, eau profonde ; `ambience-loops-v188.js`). Dans les hubs, réacteur, infirmerie et laboratoires, serre, passerelle ont la leur. Dix musiques originales, une par usage : menu, hub, mission, calme, alerte, boss, voyage, briefing, archives, fin (`audio-music-v188.js`). M577, dropship, amarrage, rentrée atmosphérique et saut ont leur son. Restent une musique par campagne annexe et par lieu, les autres véhicules, l'interface et les voix.
+Liste d'origine. **État au 2026-12-23 [PARTIEL] V188 :** 81 bruitages de synthèse originaux (`audio-cues-v188.js`), sans extrait des œuvres. Toutes les créatures et tous les synthétiques du catalogue ont une voix par lignée ; les humains restent muets. Treize mécanismes de tir ont leur son. Une ambiance continue suit le lieu en mission (pluie, pluie sur toit, vent, ventilation, relais, ruche, eau profonde ; `ambience-loops-v188.js`). Dans les hubs, réacteur, infirmerie et laboratoires, serre, passerelle ont la leur. Dix-sept musiques originales : une par usage (menu, hub, mission, calme, alerte, boss, voyage, briefing, archives, fin), une par campagne annexe et une pour Port-Méridien et pour Asphodèle (`audio-music-v188.js`, `audio-themes-v188.js`). CASSIUS, chantiers, carte galactique, dossier et MIRE ont leur son ; le chargeur P-5000 a son pas. M577, dropship, amarrage, rentrée atmosphérique et saut ont leur son. Restent les autres véhicules et les voix.
 
 | Famille | Contenu à créer | Nombre approximatif |
 | --- | --- | --- |
@@ -3770,7 +3770,7 @@ Liste d'origine. **État au 2026-12-23 [PARTIEL] V188 :** 74 bruitages de synth�
 | --- | --- |
 | Carte galactique avec temps et carburant | [EXISTANT] V188 |
 | Table de reconstruction de Port-Méridien | [EXISTANT] V188 |
-| Vue de gestion de la colonie (plan au sol, §43) | [À CRÉER] |
+| Vue de gestion de la colonie (plan au sol, §43) | [EXISTANT] V188 : le plan à 35° montre les chantiers et leurs fiches (spec 026) ; l'investissement reste à la table du Tantalus |
 | Interface de CASSIUS | [PARTIEL] V188 : terminal au pont de contrôle ; lignes de texte [PROPOSÉ] |
 | Tableau du dossier QZ17 | [EXISTANT] V188 |
 | Manifeste fret / passagers | [EXISTANT] V188 (`m577-manifest-ui-v188.js`) |

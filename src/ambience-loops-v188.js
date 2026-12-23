@@ -1,6 +1,7 @@
 // V188 (bible §38.13) — a continuous bed of sound under a mission, from where the operator stands: the weather of an open
 // zone, the ventilation of a hull, the hum of a relay, the pressure of deep water. Sound only; nothing is saved.
 import { outdoorZoneV188 } from './weather-play-v188.js';
+import { hubThemeV188, missionThemeV188 } from './audio-themes-v188.js';
 
 const INDOOR_RAIN = /colony|outpost|port|surface/i, RELAY = /relay|station|reactor|industrial/i;
 /** Pure: the bed for a place, or null for silence (vacuum). */
@@ -21,7 +22,7 @@ export function withAmbienceLoopsV188(Base) {
   if (Base.ambienceLoopsV188) return Base;
   return class AmbienceLoopsV188 extends Base {
     static ambienceLoopsV188 = true;
-    start(options = {}) { const result = super.start(options); this.ambienceClockV188 = 0; return result; }
+    start(options = {}) { const result = super.start(options); this.ambienceClockV188 = 0; this.audio?.setThemeV188?.('mission', missionThemeV188(this.campaign || options.campaign)); return result; }
     currentAmbienceV188() {
       const templateId = this.missionLevelRuntime?.templateId || '', visual = this.missionLevelVisualState;
       return ambienceCueV188({ templateId, profile: this.weatherPlayProfileV188, storm: Boolean(visual?.storm), hive: Boolean(this.isHiveMissionV131?.()),
@@ -56,6 +57,7 @@ export function withHubAmbienceV188(Base) {
       const result = super.update(delta);
       if (this.running && this.audio?.ambience && (this.ambienceClockV188 = (this.ambienceClockV188 || 0) - delta) <= 0) {
         this.ambienceClockV188 = .5; this.audio.ambience(hubAmbienceCueV188(this.currentRoom()?.id));
+        this.audio.setThemeV188?.('hub', hubThemeV188({ asphodele: Boolean(this.isAsphodeleV188?.()), port: Boolean(this.isPortMeridienV90?.()) }));
       }
       return result;
     }

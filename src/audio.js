@@ -215,6 +215,7 @@ export class AudioDirector {
       lift: () => this.tone(58, 0.4, 'triangle', 0.05, id === 'lift-arrive' ? -10 : 18),
       alarm: () => this.tone(id === 'alarm-countdown' ? 880 : 380, 0.25, 'sawtooth', 0.06, 40),
       ambience: () => false,
+      panel: () => this.tone(id === 'panel-refused' ? 190 : 640, 0.08, 'square', 0.03, id === 'panel-refused' ? -60 : 90),
       vehicle: () => this.tone(54, 0.6, 'sawtooth', 0.05, 20), travel: () => this.tone(44, 1.2, 'triangle', 0.07, 60),
       cry: () => this.tone(id === 'cry-queen' ? 210 : 520, 0.3, 'sawtooth', 0.05, -160),
       weapon: () => this.tone(id === 'weapon-reload' || id === 'weapon-dry-fire' ? 1800 : 120, 0.05, 'square', 0.06, -30),
@@ -256,6 +257,14 @@ export class AudioDirector {
     });
     return true;
   }
+  // V188 (§38.13): a campaign or a harbour has its own loop in place of the mission or hub track. The scene keeps its name.
+  setThemeV188(kind, theme = null) {
+    const next = AUDIO_SLOTS_V77.music.includes(theme) ? theme : null;
+    this.themesV188 ||= {}; if ((this.themesV188[kind] || null) === next) return false;
+    this.themesV188[kind] = next;
+    if (this.scene === kind) { this.sceneGeneration += 1; this.stopMusic(0.8); void this.playScene(); }
+    return true;
+  }
   // Mood changes inside a mission keep effects playing (unlike a view change).
   setMusicMoodV188(scene) {
     if (!AUDIO_SLOTS_V77.music.includes(scene) || this.scene === scene) return false;
@@ -284,7 +293,7 @@ export class AudioDirector {
     const current = () => !this.disposed && generation === this.sceneGeneration && this._enabled && this.volumes.music > 0 && this.volumes.master > 0;
     try {
       await this.prepare();
-      const own = this.sources('music', scene);
+      const theme = this.themesV188?.[scene], own = theme && this.sources('music', theme).length ? this.sources('music', theme) : this.sources('music', scene);
       const playlist = own.length || !AUDIO_MUSIC_FALLBACK_V184[scene] ? own : this.sources('music', AUDIO_MUSIC_FALLBACK_V184[scene]);
       for (const source of playlist) {
         const failureKey = `music:${source.path}:${source.sha256}`;

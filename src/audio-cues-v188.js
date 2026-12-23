@@ -90,7 +90,12 @@ export const AUDIO_CUES_V188 = Object.freeze([
   cue('vehicle-dropship', 'vehicle', 2.8, 18943, { tone: 'jet', rise: 0 }),
   cue('vehicle-dropship-liftoff', 'vehicle', 2.8, 18944, { tone: 'jet', rise: 1 }),
   cue('vehicle-entry', 'vehicle', 3, 18945, { tone: 'entry' }),
-  cue('travel-jump', 'vehicle', 3, 18946, { tone: 'jump' })
+  cue('travel-jump', 'vehicle', 3, 18946, { tone: 'jump' }),
+  // Panels of the ship and of the colony, and the walk of a power loader (7)
+  cue('panel-cassius', 'panel', .5, 18951, { f: 310, tone: 'teletype' }), cue('panel-site', 'panel', .7, 18952, { f: 96, tone: 'stamp' }),
+  cue('panel-chart', 'panel', .45, 18953, { f: 540, tone: 'plot' }), cue('panel-dossier', 'panel', .5, 18954, { tone: 'paper' }),
+  cue('panel-mire', 'panel', 1.1, 18955, { f: 220, tone: 'rebuild' }), cue('panel-refused', 'panel', .3, 18956, { f: 150, tone: 'refused' }),
+  cue('step-loader', 'step', .5, 18957, { f: 62, ring: .4, servo: 1 })
 ]);
 
 export const AUDIO_CUE_IDS_V188 = Object.freeze(AUDIO_CUES_V188.map(entry => entry.id));
@@ -118,7 +123,17 @@ export function renderAudioCueV188(id, sampleRate = 22050) {
           + (score.warble ? .08 * low * Math.exp(-t * 5) : 0);
         break;
       }
+      case 'panel': {
+        if (score.tone === 'teletype') { const k = Math.floor(t / .055), a = t % .055; v = (k * 7 % 5 > 1 ? .4 : .12) * Math.sign(Math.sin(tau * f * (1 + k * 3 % 4 * .25) * t)) * Math.exp(-a * 70) + .1 * high * Math.exp(-a * 160); v *= env(t, d); }
+        else if (score.tone === 'stamp') v = .8 * Math.sin(tau * f * t) * Math.exp(-t * 20) + .4 * high * Math.exp(-t * 55) + (t > .24 ? .3 * Math.sin(tau * f * 5.2 * (t - .24)) * Math.exp(-(t - .24) * 12) : 0);
+        else if (score.tone === 'plot') for (const [start, m] of [[0, 1], [.11, 1.5], [.22, 1.33]]) { const a = t - start; if (a >= 0) v += .35 * Math.sin(tau * f * m * a) * Math.exp(-a * 20); }
+        else if (score.tone === 'paper') v = (.5 * high + .3 * low) * (Math.exp(-((t - .1) ** 2) * 260) + .8 * Math.exp(-((t - .3) ** 2) * 420));
+        else if (score.tone === 'rebuild') { const k = Math.floor(t / .09); v = .3 * Math.sign(Math.sin(tau * f * (1 + k * .12) * t)) * (k * 5 % 7 < 1 + k * .55 ? 1 : .05) * env(t, d, .02) + .12 * low; }
+        else for (const start of [0, .14]) { const a = t - start; if (a >= 0) v += .3 * Math.sign(Math.sin(tau * f * a)) * Math.exp(-a * 24); }
+        break;
+      }
       case 'step': {
+        if (score.servo) { v = .8 * Math.sin(tau * (f - 40 * t) * t) * Math.exp(-t * 15) + .3 * high * Math.exp(-t * 40) + .16 * Math.sin(tau * (210 + 260 * t) * t) * env(t, d, .12) + .1 * low; break; }
         v = (.6 * high * Math.exp(-t * 60) + .4 * Math.sin(tau * f * t) * Math.exp(-t * 30)
           + score.ring * .25 * Math.sin(tau * f * 4.3 * t) * Math.exp(-t * 18)
           + (score.wet || 0) * .4 * low * Math.sin(tau * 3 * t / d) * Math.exp(-t * 9));
@@ -342,7 +357,7 @@ export function withFootstepCuesV188(Base) {
       if (this.footstepTravelV188 >= FOOTSTEP_STRIDE_V188) {
         this.footstepTravelV188 %= FOOTSTEP_STRIDE_V188;
         this.footstepsV188 = (this.footstepsV188 || 0) + 1;
-        this.audio?.cue?.(this.footstepSurfaceV188);
+        this.audio?.cue?.(this.annexLoaderV188?.() ? 'step-loader' : this.footstepSurfaceV188);
       }
       return result;
     }

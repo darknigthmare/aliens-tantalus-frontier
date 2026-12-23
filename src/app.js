@@ -1801,7 +1801,8 @@ function renderColonyReconstructionV188() {
       button.onclick = () => {
         try {
           const candidate = clone(saveSystem.data), result = investColonySiteV188(candidate, entry.id);
-          if (!result.ok) { toast(COLONY_REASONS_V188[lang][result.reason] || result.reason); return; }
+          if (!result.ok) { audio.cue('panel-refused'); toast(COLONY_REASONS_V188[lang][result.reason] || result.reason); return; }
+          audio.cue('panel-site');
           const localV188 = colonyMissionsSnapshotV188(candidate, lang).localValidation;
           saveSystem.commit(candidate); renderAll(); toast(localV188 ? (en ? 'Site work started; a local mission at Port-Méridien will validate it.' : 'Chantier lancé ; une mission locale réussie à Port-Méridien le validera.')
             : (en ? 'Site work started; an operation on Cocyte will validate it.' : 'Chantier lancé ; une opération réussie sur Cocyte le validera.'));
@@ -2501,7 +2502,7 @@ function openAct5CouncilV188() {
     onChoose: (id) => {
       if (id === 'continue' && page === 0) { page = 1; return { slot: 'war-council-table', text: [...council.advisors.map(entry => entry.text), ...council.extra].join('\n'), options: [next] }; }
       if (id === 'continue' && page === 1) {
-        page = 2; const live = act5CouncilV188(saveSystem.data, lang);
+        audio.cue('panel-dossier'); page = 2; const live = act5CouncilV188(saveSystem.data, lang);
         const header = `${en ? 'QZ17 FILE' : 'DOSSIER QZ17'} · ${live.dossier.count}/${live.dossier.total} · ${live.dossier.signerEstablished ? (en ? 'badge signer established' : 'signataire du badge établi') : (en ? 'badge signer not established' : 'signataire du badge non établi')}`;
         // Owner decision Q-IF-5 (2026-12-05): the council describes each line and its consequences; it does not name the ending before the choice.
         const lines = live.options.map(option => `${option.label} — ${option.description}${option.notes.length ? ` ${option.notes.join(' ')}` : ''}`);
@@ -2931,6 +2932,7 @@ function syncWorldSheetV188() {
   for (const node of all('.world-node')) node.setAttribute('aria-expanded', String(open && node.dataset.worldId === activeWorld.id));
 }
 function openWorldSheetV188() {
+  audio.cue('panel-chart');
   if (!isGalaxyPhoneV188()) return;
   worldSheetOpenV188 = true;
   syncWorldSheetV188();
@@ -4420,6 +4422,7 @@ function startMissionRuntimeNowV62(context, insertionHandoverV188 = null) {
       ? 'A/D · W/S · ESPACE · F : FUSÉE · E : INTERAGIR · C : CODEX · M : PLAN · P : PAUSE'
       : missionControlsV114.dataset.standardControlsV114;
   }
+  if (campaign.mode === 'MIRE') audio.cue('panel-mire');
   engine.setCoop(isFiorinaCampaignV114(campaign) ? false : saveSystem.data.settings.coop);
   missionOwnerV78 = { epoch: profileEpochV78, profile: saveSystem.profile, timeline: saveSystem.data.createdAt, operationId: saveSystem.data.strategy.currentOperation?.id };
   const landingSiteV188 = landingSiteRuntimeV188(campaign, missionLevel, selectedLandingSiteV188(saveSystem.data, campaign));

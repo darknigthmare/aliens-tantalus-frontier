@@ -1,5 +1,5 @@
 // Static offline shell. The release builder verifies local imports and stamps this cache.
-const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-revue-e-rendu-meteo-webgl-niveaux-eau-modeles-sauria-paysage-campagnes-annexes-missions-hors-campagne-vie-a-bord-vie-du-port-jour-nuit-archives-fideles-chiffres-armes-creatures-formes-tenues-vestiaire-vp70-boulons-ambiances-hub-cassius-musiques-vehicules-lieux-pathogene-mines-colonie-apesanteur';
+const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-revue-e-rendu-meteo-webgl-niveaux-eau-modeles-sauria-paysage-campagnes-annexes-missions-hors-campagne-vie-a-bord-vie-du-port-jour-nuit-archives-fideles-chiffres-armes-creatures-formes-tenues-vestiaire-vp70-boulons-ambiances-hub-cassius-musiques-vehicules-lieux-pathogene-mines-colonie-apesanteur-themes';
 const SHELL = Object.freeze([
   '/assets/openai/xeno-trials-v250/humanoid/drive-engineer-chair-suit-low-evade-atlas-v250.png',
   '/assets/openai/xeno-trials-v250/humanoid/engineer-armorsuit-heavy-guard-atlas-v250.png',
@@ -665,6 +665,7 @@ const SHELL = Object.freeze([
   '/src/place-vfx-v188.js',
   '/src/pathogen-v188.js',
   '/src/decipher-v188.js',
+  '/src/audio-themes-v188.js',
   '/src/zero-gravity-v188.js',
   '/src/body-effort-v188.js',
   '/src/placed-mines-v188.js',

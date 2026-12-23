@@ -68,7 +68,7 @@ export function openCassiusTerminalV188({ document = globalThis.document, save, 
     footer.replaceChildren(...view.tabs.map(tab => {
       const button = make('button', { type: 'button', textContent: tab.label }); button.dataset.cassiusPageV188 = tab.id;
       if (tab.id !== 'close') button.setAttribute('aria-pressed', String(tab.id === view.page));
-      button.addEventListener('click', () => { if (tab.id === 'close') close(); else { audio?.ui?.(); show(tab.id); } }); return button;
+      button.addEventListener('click', () => { if (tab.id === 'close') close(); else { if (!audio?.cue?.('panel-cassius')) audio?.ui?.(); show(tab.id); } }); return button;
     }));
     if (focus) footer.querySelector(`[data-cassius-page-v188="${view.page}"]`)?.focus?.();
   };
