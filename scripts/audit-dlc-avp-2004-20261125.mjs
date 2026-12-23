@@ -5483,19 +5483,23 @@ export const PAINTED_RETURNS_SUCCESSORS_20270101 = Object.freeze({
   }),
   'docs/narrative/CAMPAGNE_PRINCIPALE.md': Object.freeze({
     previousSha256: 'a3ddf5101af172fe39a36920dec57d0680c028e1bc8d2d6ccabb1dfc1afb9ef9',
-    currentSha256: '9fd9222db1dd5d3631c41f750de62a70a4b5839c74f56c671098cb49ad66d246'
+    currentSha256: 'f7187797e59024f30b9f55f05f2104ef48d390413b4e853984a442bab8b6f1db'
   }),
   'scripts/verify-audit-v143.mjs': Object.freeze({
     previousSha256: 'e1bdd4cb958338dc30ea654a334458f0eb382046c58917fec79c1e5499e7c07f',
-    currentSha256: '63c4c15c56952784df34de8d4a9bf2fc6549152a1a8f791375874b517f53b3df'
+    currentSha256: '4963cce327cc8874facf5ac360719f0148fbe76b9fd5ab2de01354a8ae761e6a'
   }),
   'scripts/verify-place-walls-v188.mjs': Object.freeze({
     previousSha256: 'd32baeed01c45ac4655fc2bc644df05e90434d4b1811cf46e9b7e33f5cd127ec',
     currentSha256: '39f92cede86c0ab88565dd79bbb139a11cc80d02f99840fb6c290a5ad69ccf5d'
   }),
+  'src/added-missions-runtime-v188.js': Object.freeze({
+    previousSha256: 'd2f807a65bc5d91c664a53df509c977400851182c92af3934822e4769e3d27da',
+    currentSha256: '4cccc20dfa68bd66844765fe5a8cb4b672bc376b6b9e83c1e0ef5bb6a86d3126'
+  }),
   'sw.js': Object.freeze({
     previousSha256: '303dd6e55f044a2aa85c9e7fd4e305c281c1818b282cd510140738693698fc63',
-    currentSha256: 'c1055eb15c1f1e9b285ce2b04cdcd8dd4fdb8fcf2b3985154e5d36bf134ea5eb'
+    currentSha256: 'c64d0c431c5c8854b004f07cf6df162eba4c8e3bf411bd757298a1ff38e44232'
   })
 });
 export function reviewedPaintedReturns20270101(path, endpoint) {

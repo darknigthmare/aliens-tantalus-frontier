@@ -3680,6 +3680,8 @@ Les tenues V188 n'ajoutent aucune image : `src/player-work-outfits-v188.js` comp
 | Tantalus | Voir §41 | 70 | [À CRÉER] |
 | Asphodèle et Port-Méridien | Voir §42 et §43 | 90 | [À CRÉER] |
 
+Niveaux de la colonie, de la station et des Reines (2026-12-23) : résine, cocons, nids, œufs, éboulis, camion des mineurs et tourelle UA 571-C montrent les images du jeu (`src/level-slot-pictures-v188.js`) ; mineurs, contremaître, volontaires et réfugiés ont chacun leur visage (`TOWNSPEOPLE_V188`). Restent dessinés : pupitres, coffrets électriques, volets, conteneur QZ17-04, antenne.
+
 ### 38.9 Décors — manques
 
 | Lieu | Zones (3 couches chacune) | Statut |

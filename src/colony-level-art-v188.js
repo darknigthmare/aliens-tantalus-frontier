@@ -16,6 +16,7 @@ import { drawM577TransportV188 } from './level-dropship-slots-v188.js';
 import { M577_SCALE_V188 } from './m577-scale-v188.js';
 import { drawColonyFormV188, colonyFigureV188 } from './colony-level-forms-v188.js';
 import { drawOuterFormV188 } from './outer-level-forms-v188.js';
+import { drawLevelPictureV188 } from './level-slot-pictures-v188.js';
 
 export const COLONY_LEVEL_ART_ROOT_V188 = '/assets/colony/levels/v188/';
 const slot = (id, layer, width, height, purpose, fidelity) => Object.freeze({ id, layer, width, height, purpose, fidelity,
@@ -118,6 +119,7 @@ function drawSlotPrimitive(ctx, id, x, y, w, h, o) {
     }
     case 'colony-sentry-ua571c': {
       const f = o.facing || 1, cx = x + w / 2;
+      if (drawLevelPictureV188(ctx, 'sentry', x - w * .35, y, w * 1.7, h, { flip: f < 0 })) break;
       ctx.strokeStyle = '#2b2f2a'; ctx.lineWidth = 4; ctx.beginPath();
       ctx.moveTo(cx, y + 30); ctx.lineTo(x + 4, y + h); ctx.moveTo(cx, y + 30); ctx.lineTo(x + w - 4, y + h); ctx.moveTo(cx, y + 30); ctx.lineTo(cx, y + h); ctx.stroke();
       ctx.fillStyle = '#4a5144'; ctx.fillRect(cx - 18, y + 10, 36, 22);

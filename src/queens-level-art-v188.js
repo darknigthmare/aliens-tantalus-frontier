@@ -8,6 +8,7 @@
 // claims a 1:1 franchise fidelity. Documented looks: resin over walls and openings, the ribbed hive
 // surface (Aliens, 1986); a company outpost with stencilled panels (Aliens, 1986; Alien 3, 1992).
 import { drawOuterFormV188 } from './outer-level-forms-v188.js';
+import { drawTownspersonV188 } from './mission-people-v188.js';
 import { lamp } from './colony-level-forms-v188.js';
 import { drawColonyCivilianV188 } from './colony-level-art-v188.js';
 export const QUEENS_LEVEL_ART_ROOT_V188 = '/assets/queens/levels/v188/';
@@ -74,8 +75,8 @@ export function drawQueensLevelSlotV188(ctx, id, x, bottom, o = {}) {
       return 'primitive';
     }
     switch (id) {
-      // The people of Gorge-Seize: colonists of the port sheet, a cap lamp lit beside the head.
-      case 'queens-miner': case 'queens-foreman': { drawColonyCivilianV188(ctx, { x: x + w / 2, feetY: y + h, row: id === 'queens-foreman' ? 1 : 2 - Math.abs(Math.floor(Number(o.index) || 0)) % 3, facing: 1 }, { ImageCtor: o.ImageCtor || globalThis.Image }); lamp(ctx, x + w / 2 + 6, y + 8, 14, '255,226,160', .5); break; }
+      // The people of Gorge-Seize: their own faces and work clothes, a lamp lit beside the head.
+      case 'queens-miner': case 'queens-foreman': { const facing = o.facing || 1; if (!drawTownspersonV188(ctx, id === 'queens-foreman' ? 'foreman' : 'miners', o.index, { x: x + w / 2, feetY: y + h, facing, time: Number(o.time) || 0 })) drawColonyCivilianV188(ctx, { x: x + w / 2, feetY: y + h, row: id === 'queens-foreman' ? 1 : 2 - Math.abs(Math.floor(Number(o.index) || 0)) % 3, facing: 1 }, { ImageCtor: o.ImageCtor || globalThis.Image }); lamp(ctx, x + w / 2 + 6 * facing, y + 8, 14, '255,226,160', .5); break; }
       case 'queens-tremor': {
         const pulse = .5 + .5 * Math.sin((Number(o.time) || 0) * 18); ctx.strokeStyle = `rgba(226,181,58,${.5 + .5 * pulse})`; ctx.lineWidth = 3;
         ctx.beginPath(); for (let i = 0; i < 6; i++) { ctx.moveTo(x + w / 2, y + h); ctx.lineTo(x + w / 2 + (i - 2.5) * w * .18, y + h - 10 - (i % 2) * 12); } ctx.stroke();

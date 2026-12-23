@@ -3907,7 +3907,7 @@ test('post-passe-12 tail link CIVILIAN_STANCE_SUCCESSORS_20261231 admits exactly
 // BEGIN POST-PASSE-12 TEST PAINTED_RETURNS_SUCCESSORS_20270101
 test('post-passe-12 tail link PAINTED_RETURNS_SUCCESSORS_20270101 admits exactly its reviewed bytes', () => {
   assert.equal(PAINTED_RETURNS_BASELINE_20270101, '1144ecadfc7552c32dd2a98cc59418f0e26d1b87');
-  assert.deepEqual(Object.keys(PAINTED_RETURNS_SUCCESSORS_20270101), ["docs/development/QUESTIONS_PROPRIETAIRE_V188.md", "docs/narrative/CAMPAGNE_PRINCIPALE.md", "scripts/verify-audit-v143.mjs", "scripts/verify-place-walls-v188.mjs", "sw.js"]);
+  assert.deepEqual(Object.keys(PAINTED_RETURNS_SUCCESSORS_20270101), ["docs/development/QUESTIONS_PROPRIETAIRE_V188.md", "docs/narrative/CAMPAGNE_PRINCIPALE.md", "scripts/verify-audit-v143.mjs", "scripts/verify-place-walls-v188.mjs", "src/added-missions-runtime-v188.js", "sw.js"]);
   for (const [path, receipt] of Object.entries(PAINTED_RETURNS_SUCCESSORS_20270101)) {
     assert.ok(Object.isFrozen(receipt), path);
     for (const predecessor of [receipt.previousSha256, ...(receipt.alternateSha256s || [])])

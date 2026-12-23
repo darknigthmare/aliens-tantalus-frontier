@@ -37,6 +37,7 @@
 // (*Aliens*, 1986, et son édition spéciale, 1991) ; adapté par le projet : mur
 // reconstruit, brèche nord, tourelles de Sanaa, liaison radio du quai, colonnes
 // d'évacuation ; à définir : l'art des emplacements (primitives Canvas nommées).
+import { drawTownspersonV188 } from './mission-people-v188.js';
 import { createPlaceablesStateV86 } from './placeables-state-v86.js';
 import { settleEscortV188, drawEscortedV188 } from './escort-behaviour-v188.js';
 import { drawColonyCivilianV188, drawWeldSparksV188 } from './colony-level-art-v188.js';
@@ -767,7 +768,7 @@ export function withColonySiegeV188(Base) {
           drawColonyFormV188(ctx, 'siege-wall', p.wallX - R.breach.face, y - h, R.breach.face * 2, h, { breached: gate.breached, open: gate.breached ? 1 : 1 - gate.integrity / gate.max });
           // The shelter: colonists huddled at the plaza (the people the wall protects).
           const people = Math.max(0, Math.ceil((R.shelter.people - pr.losses) / 2));
-          for (let i = 0; i < Math.min(6, people); i++) drawColonyCivilianV188(ctx, { x: p.shelter - 110 + i * 44, feetY: y, row: i % 3, pose: 'cower', facing: i % 2 ? -1 : 1 });
+          for (let i = 0; i < Math.min(6, people); i++) if (!drawTownspersonV188(ctx, 'colonists', i, { pose: 'crouch', x: p.shelter - 110 + i * 44, feetY: y, facing: p.wallX > p.shelter ? 1 : -1, time: this.animationTime || 0 })) drawColonyCivilianV188(ctx, { x: p.shelter - 110 + i * 44, feetY: y, row: i % 3, pose: 'cower', facing: i % 2 ? -1 : 1 });
           if (pr.flare) {
             const glow = ctx.createRadialGradient?.(pr.flare.x, y - 300, 10, pr.flare.x, y - 300, R.flare.radius);
             if (glow) { glow.addColorStop(0, 'rgba(255,120,70,.35)'); glow.addColorStop(1, 'rgba(255,120,70,0)'); ctx.fillStyle = glow; ctx.fillRect(pr.flare.x - R.flare.radius, y - 820, R.flare.radius * 2, 820); }

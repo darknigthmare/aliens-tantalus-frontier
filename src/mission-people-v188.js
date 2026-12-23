@@ -54,6 +54,19 @@ export const STATION_PEOPLE_V188 = F({
   technicians: F([one(null, 0, TECH, face('#dcb497', '#6a4527', 'swept')), one(null, 0, TECH, face('#84594a', '#1a1310', 'long')), one(null, 0, TECH, face('#c9a07f', '#55524c', 'shaved', { beard: '#6b665e' }))])
 });
 
+const PORT = 'port-rain-v188';
+/** People who stand about in the levels, by trade: the miners and the foreman of Gorge-Seize, colonists of Port-Méridien. */
+export const TOWNSPEOPLE_V188 = F({
+  miners: F([one(null, 0, REFINERY, face('#b98a68', '#2a2019', 'short', { beard: '#3a2c22' })), one(null, 0, REFINERY, face('#7a5544', '#17110e', 'bun')), one(null, 0, 'crucible-salvager-v188', face('#d6ab8c', '#7a4c2c', 'swept'))]),
+  foreman: F([one(null, 0, REFINERY, face('#a87c5e', '#8d8981', 'shaved', { beard: '#96928a' }))]),
+  colonists: F([one(null, 0, PORT, face('#dcb497', '#6a4527', 'long')), one(null, 0, COLONY, face('#7d5846', '#19120e', 'short')), one(null, 0, PORT, face('#c39a7c', '#a5a19a', 'swept', { beard: '#aca8a0' })), one(null, 0, COLONY, face('#e0bea4', '#8f5a30', 'bun')), one(null, 0, PORT, face('#96694f', '#241a14', 'curly')), one(null, 0, COLONY, face('#cfa585', '#4b3a2c', 'slick'))])
+});
+/** Stands or crouches one of them; false while the picture is not there (the caller keeps its former figure). */
+export function drawTownspersonV188(ctx, group, index, { pose = 'stand', ...at } = {}) {
+  const people = TOWNSPEOPLE_V188[group], person = people[Math.abs(Math.floor(Number(index) || 0)) % people.length];
+  return drawMissionPersonV188(ctx, pose === 'stand' ? person : { ...person, pose }, at);
+}
+
 const LEGS = F({ ...PLAYER_COLONIAL_LEG_DEFINITIONS_V129, ...PLAYER_COSTUME_LEG_DEFINITIONS_V165 });
 const W = 44, H = 92, ROOM = F({ w: 150, h: 128, foot: 118, density: 2 });
 const outfits = new Map(PLAYER_APPEARANCE_PRESETS_ALL_V165.map(preset => [preset.id, preset]));

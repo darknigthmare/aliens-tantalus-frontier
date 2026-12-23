@@ -11,6 +11,7 @@
 // Crucible are project creations; no slot claims a 1:1 franchise fidelity.
 import { ASPHODELE_HUB_IMAGE_SOURCE_RECTS_V188, ASPHODELE_ACTOR_IMAGE_LAYOUTS_V188, getAsphodeleHubSlotV188, ASPHODELE_HUB_FILES_PRESENT_V188 } from './asphodele-hub-slots-v188.js';
 import { ASPHODELE_MISSION_IMAGE_SOURCE_RECTS_V188 } from './asphodele-mission-dressing-v188.js';
+import { drawTownspersonV188 } from './mission-people-v188.js';
 import { drawOuterFormV188 } from './outer-level-forms-v188.js';
 import { drawColonyCivilianV188 } from './colony-level-art-v188.js';
 
@@ -108,7 +109,7 @@ function drawSlotPrimitive(ctx, id, x, y, w, h, o) {
     case 'station-technician': figure(ctx, x, y, w, h, '#556066', '#e0a33a'); break;
     case 'station-salvager': figure(ctx, x, y, w, h, '#5b4630', '#e0873a'); break;
     case 'station-grue': figure(ctx, x, y, w, h, '#4b4a3c', '#c9a54a'); break;
-    case 'station-volunteer-colonist': drawColonyCivilianV188(ctx, { x: x + w / 2, feetY: y + h, row: Math.abs(Math.floor(Number(o.index) || 0)), facing: 1 }, { ImageCtor: o.ImageCtor || globalThis.Image }); break;
+    case 'station-volunteer-colonist': if (!drawTownspersonV188(ctx, 'colonists', o.index, { x: x + w / 2, feetY: y + h })) drawColonyCivilianV188(ctx, { x: x + w / 2, feetY: y + h, row: Math.abs(Math.floor(Number(o.index) || 0)), facing: 1 }, { ImageCtor: o.ImageCtor || globalThis.Image }); break;
     default: break;
   }
 }

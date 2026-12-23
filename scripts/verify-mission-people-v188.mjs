@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { STATION_PEOPLE_V188, MISSION_PEOPLE_V188, RASK_V188, missionPersonOutfitV188, missionPeopleNowV188 } from '../src/mission-people-v188.js';
+import { TOWNSPEOPLE_V188, STATION_PEOPLE_V188, MISSION_PEOPLE_V188, RASK_V188, missionPersonOutfitV188, missionPeopleNowV188 } from '../src/mission-people-v188.js';
 import { annexMissionSpecV188 } from '../src/annex-missions-v188.js';
 import { worldMissionSpecV188 } from '../src/world-missions-v188.js';
 import { CINEMATICS_V188 } from '../src/story-cinematics-v188.js';
@@ -68,4 +68,11 @@ test('on the station, each salvager and each technician has their own face and r
   const people = [...STATION_PEOPLE_V188.salvagers, ...STATION_PEOPLE_V188.technicians];
   assert.equal(new Set(people.map(person => JSON.stringify(person.look))).size, people.length);
   for (const person of people) assert.ok(missionPersonOutfitV188(person), person.outfit);
+});
+
+test('townspeople have real clothes and distinct faces; level pictures exist and fall back without a browser', async () => {
+  for (const [group, people] of Object.entries(TOWNSPEOPLE_V188)) { assert.equal(new Set(people.map(person => JSON.stringify(person.look))).size, people.length, group); for (const person of people) assert.ok(missionPersonOutfitV188(person), person.outfit); }
+  const { LEVEL_PICTURES_V188, drawLevelPictureV188, drawResinPictureV188 } = await import('../src/level-slot-pictures-v188.js');
+  for (const [src] of Object.values(LEVEL_PICTURES_V188)) assert.ok(existsSync(new URL(`..${src}`, import.meta.url)), src);
+  assert.equal(drawLevelPictureV188({}, 'cocoon', 0, 0, 40, 90), false); assert.equal(drawResinPictureV188({}, 0, 0, 120, 90), false);
 });

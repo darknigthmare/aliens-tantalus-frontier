@@ -8,6 +8,7 @@
 // longer, slower jumps and slower walking, floating debris), unseen observation with sentry cones and
 // a detection meter (`story-recuperation`), drainage ditch or noisy fence (`story-route-depot`),
 // escort, defence of stalls, nest clearing. Every scenery element is a named Canvas primitive.
+import { drawTownspersonV188 } from './mission-people-v188.js';
 import { colonySpawnXV188 } from './colony-mission-levels-v188.js';
 import { drawAddedCommandoV188, drawAddedDebrisV188, drawAddedMissionFormV188, drawAddedStallV188, drawAddedTransportV188 } from './added-mission-forms-v188.js';
 import { escortPaceV188, settleEscortV188, drawEscortedV188 } from './escort-behaviour-v188.js';
@@ -663,7 +664,7 @@ export function withAddedMissionsV188(Base) {
           const x = p.at(item.at), doneStep = pr.done.includes(item.key) || pr.values[item.key];
           ctx.globalAlpha = phaseIndex === m.phase ? 1 : .45;
           if (drawAddedMissionFormV188(ctx, item.key, x, y, { done: Boolean(doneStep) })) continue;
-          if (item.key === 'family') { for (const [dx, row] of [[-26, 1], [2, 0], [28, 2]]) drawColonyCivilianV188(ctx, { x: x + dx, feetY: y, row, pose: 'idle', facing: dx > 10 ? -1 : 1 }); continue; }
+          if (item.key === 'family') { for (const [dx, row] of [[-26, 1], [2, 0], [28, 2]]) if (!drawTownspersonV188(ctx, 'colonists', row, { x: x + dx, feetY: y, facing: dx > 10 ? -1 : 1, time: this.animationTime || 0 })) drawColonyCivilianV188(ctx, { x: x + dx, feetY: y, row, pose: 'idle', facing: dx > 10 ? -1 : 1 }); continue; }
           ctx.fillStyle = doneStep ? '#3e4a40' : item.kind === 'choice' ? '#3a2f22' : '#55605a'; ctx.fillRect(x - 24, y - 54, 48, 54);
           ctx.fillStyle = doneStep ? '#5fd18b' : '#d8c27a'; ctx.fillRect(x - 6, y - 48, 12, 6);
         }
