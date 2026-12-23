@@ -268,6 +268,7 @@ import { resolvePlayerAppearancePreviewWeaponV127 } from './player-appearance-lo
 import { createUserReferenceEffectsGalleryV95 } from './user-reference-effects-v95.js';
 import { createUserReferenceLibraryV100 } from './user-reference-library-v100.js';
 import { createUserSpecimenBenchV106 } from './user-specimen-bench-v106.js';
+import { COSTUME_LOCKER_PAIRS_V188, COSTUME_LOCKER_TEXT_V188, costumeCombinationNameV188, costumeTermV188, costumeTermsHtmlV188 } from './costume-locker-v188.js';
 import { installAutoTranslationV185, registerCatalogPairsV188 } from './i18n-auto-v185.js';
 import { WEAPON_LOT_D_PAIRS_V188 } from './weapon-catalog-lot-d-v188.js';
 import { filterAddedMissionsV188, addedMissionLockReasonV188, addedMissionLockTextV188, applyAddedMissionResultV188, ADDED_MISSION_IDS_V188 } from './added-missions-v188.js';
@@ -1968,7 +1969,7 @@ function renderQueensPanelV188() {
   }
   host.replaceChildren(...parts);
 }
-registerCatalogPairsV188([...WEAPON_LOT_D_PAIRS_V188, ...ANNEX_WORLD_PAIRS_V188, ...annexMissionPairsV188(), ...worldMissionPairsV188()]);
+registerCatalogPairsV188([...COSTUME_LOCKER_PAIRS_V188, ...WEAPON_LOT_D_PAIRS_V188, ...ANNEX_WORLD_PAIRS_V188, ...annexMissionPairsV188(), ...worldMissionPairsV188()]);
 const annexUiV188 = createAnnexCampaignsUiV188({ save: () => saveSystem.data, language: () => document.documentElement.lang, commitCandidate: mutate => commitCandidateV188(mutate),
   openDialog: openContentSceneDialogV188, playCinematic: id => playStoryCinematicV188(id), pushMessage: pushCampaignTravelMessageV188, createCrisis: createForcedHubCrisisV188,
   fuelTo: worldId => queensJumpFuelV188(worldId), daysTo: worldId => queensJumpDaysV188(worldId), toast, renderAll: () => renderAll(), afterClose: () => markStoryDebriefOnViewV188(),
@@ -3620,7 +3621,7 @@ function ensureCostumeFilterOptions(id, field) {
   for (const value of values) {
     const option = document.createElement('option');
     option.value = value;
-    option.textContent = value;
+    option.textContent = costumeTermV188(value);
     select.append(option);
   }
 }
@@ -3662,19 +3663,20 @@ function renderCrew() {
     wear: byId('costume-wear-filter').value
   };
   const activeCostume = getCostumeV119(saveSystem.data.player.costumeId, COSTUMES) || COSTUMES[0];
-  byId('costume-preview-name').textContent = activeCostume.name;
-  byId('costume-preview-meta').textContent = `${activeCostume.body} · ${activeCostume.palette} · ${activeCostume.wear}`.toUpperCase();
+  byId('costume-preview-name').innerHTML = costumeTermsHtmlV188(costumeCombinationNameV188(activeCostume));
+  byId('costume-preview-meta').innerHTML = costumeTermsHtmlV188(activeCostume.collection === 'franchise' ? activeCostume.sourceWork
+    : [activeCostume.body, activeCostume.palette, activeCostume.wear].map(costumeTermV188).join(' · '));
   const term = byId('costume-search').value.trim().toLowerCase();
   const costumes = COSTUMES.filter((costume) => (
     (!filters.part || costume.part === filters.part)
     && (!filters.body || costume.body === filters.body)
     && (!filters.palette || costume.palette === filters.palette)
     && (!filters.wear || costume.wear === filters.wear)
-    && JSON.stringify(costume).toLowerCase().includes(term)
+    && `${JSON.stringify(costume)} ${costumeCombinationNameV188(costume)} ${costumeTermV188(costume.wear)}`.toLowerCase().includes(term)
   ));
   byId('costume-list').innerHTML = costumes.map((costume) => {
     const selected = saveSystem.data.player.costumeId === costume.id;
-    return `<article class="catalog-card ${selected ? 'selected' : ''}"><span class="eyebrow">${escapeHtml(costume.body)} · ${escapeHtml(costume.wear)}</span><h3>${escapeHtml(costume.name)}</h3><p>${escapeHtml(costume.part)} · palette ${escapeHtml(costume.palette)}</p><footer><span>${costume.id}</span><button class="button compact" data-costume-id="${costume.id}" ${selected || loadoutLocked ? 'disabled' : ''}${operationLockTitle}>${selected ? 'PORTÉE' : loadoutLocked ? 'OPÉRATION ACTIVE' : 'APPLIQUER'}</button></footer></article>`;
+    return `<article class="catalog-card ${selected ? 'selected' : ''}"><span class="eyebrow">${costumeTermsHtmlV188([costume.body, costume.wear].map(costumeTermV188).join(' · '))}</span><h3>${costumeTermsHtmlV188(costumeCombinationNameV188(costume))}</h3><footer>${developerModeV110 ? `<span>${costume.id}</span>` : ''}<button class="button compact" data-costume-id="${costume.id}" ${selected || loadoutLocked ? 'disabled' : ''}${operationLockTitle}>${selected ? COSTUME_LOCKER_TEXT_V188.worn : loadoutLocked ? 'OPÉRATION ACTIVE' : 'APPLIQUER'}</button></footer></article>`;
   }).join('') || '<article class="panel"><p>Aucune combinaison ne correspond à ces filtres.</p></article>';
 }
 
@@ -3949,7 +3951,7 @@ function renderAll() {
   renderEnemies();
   renderVehicles();
   renderCrew();
-  if (!costumeArchivesUiV119) costumeArchivesUiV119 = new CostumeArchivesUiV119({ root: byId('costume-archives-v119'), COSTUMES,
+  if (!costumeArchivesUiV119) costumeArchivesUiV119 = new CostumeArchivesUiV119({ root: byId('costume-archives-v119'), COSTUMES, developer: () => developerModeV110,
     onOpenAppearance: presetId => {
       appearanceOwnerV126 = 'player';
       showView('armory');
