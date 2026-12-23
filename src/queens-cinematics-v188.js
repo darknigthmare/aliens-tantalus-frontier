@@ -1,11 +1,11 @@
 // V188 — CQ-01 to CQ-06, the cinematics of « La Saison des Reines » (bible
 // §14.7, §30; spec 011). They join `CINEMATICS_V188` (story-cinematics-v188.js)
 // and play through the same Canvas player: skippable, replayable, no reward.
-// PLACEHOLDERS: every picture below is a Canvas primitive drawn behind a named
-// slot (`queens-*`); no image was generated or committed for this lot. The
+// Each picture is painted by cinema-plates-v188.js; the primitives below are what
+// is drawn while its files load (no image was generated for this lot). The
 // dialogue shots reuse the existing staged scenes (`lab`, `dropship`) and crew
-// portraits. Lines are [PROPOSÉ] (bible §14.11). This module also draws the
-// pictures of the campaign's return-scene dialogs (`QueensSceneLoaderV188`).
+// portraits. Lines are [PROPOSÉ] (bible §14.11). The pictures of the
+// return-scene dialogs are in queens-scene-plates-v188.js.
 // No story-player import here (the player imports this file).
 
 const t = (fr, en) => Object.freeze({ fr, en });
@@ -52,7 +52,7 @@ export const QUEENS_CINEMATICS_V188 = Object.freeze({
 export const QUEENS_CINEMATIC_IDS_V188 = Object.freeze(Object.keys(QUEENS_CINEMATICS_V188));
 // Played by the campaign (side-campaign-queens-v188.js: the call, and `QUEENS_SCENE_CINEMATICS_V188`).
 export const QUEENS_CINEMATICS_WIRED_V188 = Object.freeze(['cin-cq-01', 'cin-cq-02', 'cin-cq-03', 'cin-cq-04', 'cin-cq-05', 'cin-cq-06']);
-/** Named placeholder slots of each shot (no file behind any of them yet). */
+/** Named slot of each shot. */
 export const QUEENS_CINEMATIC_SLOTS_V188 = Object.freeze({
   eggs: 'queens-cin-three-shells', map: 'queens-cin-reach-map', trench: 'queens-cin-trench-queen', 'trench-dark': 'queens-cin-trench-queen',
   canyon: 'queens-cin-canyon-sunset', 'canyon-dive': 'queens-cin-canyon-sunset', 'tr0-orbit': 'queens-cin-tr0-orbit', choir: 'queens-cin-choir', collapse: 'queens-cin-collapse'
@@ -158,70 +158,5 @@ export function drawQueensShotV188(ctx, current, { local = 0, progress = 0, lang
     default: return false;
   }
   caption(current.caption?.[lang]);
-  ctx.fillStyle = 'rgba(233,208,122,.8)'; ctx.font = '12px monospace';
-  ctx.fillText(lang === 'en' ? 'PLACEHOLDER · CANVAS' : 'PROVISOIRE · CANVAS', 80, H - 120);
   return true;
-}
-
-// —— Return-scene pictures (content-gap-ui-v188 `loader` contract: draw / preload / subscribe) ——
-export const QUEENS_SCENE_SLOTS_V188 = Object.freeze(['queens-call', 'queens-quay', 'queens-pools', 'queens-trench', 'queens-rask', 'queens-debrief',
-  'queens-canyon', 'queens-eyrie', 'queens-tr0', 'queens-ombelle', 'queens-egg-crisis', 'queens-egg-facehugger', 'queens-egg-host', 'queens-egg-burst']);
-export class QueensSceneLoaderV188 {
-  preload() {}
-  subscribe() { return () => {}; }
-  draw(ctx, slot, width, height, { language = 'fr' } = {}) {
-    if (!ctx?.fillRect) return false;
-    ctx.save(); ctx.fillStyle = '#060b0d'; ctx.fillRect(0, 0, width, height);
-    const sx = width / 1280, sy = height / 720; ctx.scale(sx, sy);
-    const W = 1280, H = 720;
-    if (slot === 'queens-call') { EGG_TONES.forEach((tone, index) => egg(ctx, 380 + index * 260, 380, 1.6, tone)); }
-    else if (slot === 'queens-quay' || slot === 'queens-pools') { // stilts over black water, rain
-      ctx.fillStyle = '#02070a'; ctx.fillRect(0, 470, W, 250);
-      ctx.fillStyle = '#1d2a2e'; ctx.fillRect(80, 330, 1120, 30); for (let x = 120; x < 1200; x += 160) ctx.fillRect(x, 360, 18, 200);
-      if (slot === 'queens-pools') { ctx.fillStyle = '#14201f'; ctx.fillRect(260, 420, 300, 120); ctx.fillRect(700, 420, 300, 120);
-        ctx.fillStyle = '#4a5a62'; for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.ellipse(290 + (i % 3) * 110 + (i > 5 ? 440 : 0), 450 + Math.floor(i / 3) % 2 * 40, 16, 22, 0, 0, Math.PI * 2); ctx.fill(); } }
-      ctx.strokeStyle = 'rgba(160,190,200,.3)'; for (let i = 0; i < 120; i++) { const x = (i * 97) % W, y = (i * 53) % H; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 6, y + 24); ctx.stroke(); }
-    } else if (slot === 'queens-trench') { ctx.fillStyle = '#01060a'; ctx.fillRect(0, 0, W, H); queenSilhouette(ctx, 640, 470, 1, '#0d171b');
-      ctx.fillStyle = '#1a2a30'; ctx.fillRect(560, 60, 160, 30); }
-    else if (slot === 'queens-rask') { ctx.fillStyle = '#10171a'; ctx.fillRect(0, 500, W, 220); ctx.fillStyle = '#d8dccf'; ctx.fillRect(560, 390, 160, 110);
-      ctx.strokeStyle = '#e9d07a'; ctx.lineWidth = 4; ctx.strokeRect(566, 396, 148, 98); ctx.fillStyle = '#2b3438'; for (const x of [360, 420, 860, 920]) { ctx.fillRect(x, 330, 34, 170); ctx.beginPath(); ctx.arc(x + 17, 318, 16, 0, Math.PI * 2); ctx.fill(); } }
-    else if (slot === 'queens-canyon' || slot === 'queens-eyrie') { // red canyon walls, a relay tower or the needle and its nest
-      ctx.fillStyle = '#7a3420'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = '#1c0c08';
-      ctx.beginPath(); ctx.moveTo(0, H); ctx.lineTo(0, 300); ctx.lineTo(260, 340); ctx.lineTo(380, 560); ctx.lineTo(900, 560); ctx.lineTo(1020, 320); ctx.lineTo(W, 280); ctx.lineTo(W, H); ctx.fill();
-      if (slot === 'queens-eyrie') { ctx.beginPath(); ctx.moveTo(590, 560); ctx.lineTo(630, 150); ctx.lineTo(660, 150); ctx.lineTo(700, 560); ctx.fill(); queenSilhouette(ctx, 645, 130, .45, '#120806'); }
-      else { ctx.fillRect(628, 200, 24, 360); ctx.fillStyle = '#e9d07a'; ctx.fillRect(634, 186, 12, 12); ctx.fillStyle = '#1c0c08'; ctx.fillRect(590, 250, 100, 10); } }
-    else if (slot === 'queens-tr0' || slot === 'queens-ombelle') { // the living crust, or the company airlock caught in resin
-      ctx.fillStyle = '#050406'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = '#0f0b0d'; ctx.fillRect(0, 430, W, 290);
-      ctx.strokeStyle = 'rgba(150,40,40,.55)'; ctx.lineWidth = 3;
-      for (let i = 0; i < 14; i++) { ctx.beginPath(); ctx.moveTo(i * 100 - 40, 430 + (i % 3) * 30); ctx.bezierCurveTo(i * 100, 520, i * 100 + 80, 470, i * 100 + 140, 700); ctx.stroke(); }
-      if (slot === 'queens-ombelle') { ctx.fillStyle = '#c9cdbf'; ctx.fillRect(540, 300, 200, 180); ctx.fillStyle = '#16191a'; ctx.fillRect(590, 340, 100, 140);
-        ctx.fillStyle = 'rgba(20,10,12,.85)'; ctx.beginPath(); ctx.moveTo(520, 300); ctx.quadraticCurveTo(640, 380, 760, 300); ctx.lineTo(760, 330); ctx.quadraticCurveTo(640, 430, 520, 330); ctx.fill(); } }
-    else if (slot === 'queens-egg-crisis') { // the Tantalus quarantine deck: an open case, the alarm lamp
-      ctx.fillStyle = '#0a0d0f'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = '#151b1e'; ctx.fillRect(0, 520, W, 200);
-      ctx.fillStyle = '#d8dccf'; ctx.fillRect(540, 400, 200, 120); ctx.fillStyle = '#0a0d0f'; ctx.fillRect(560, 380, 160, 70); // lid forced open
-      ctx.strokeStyle = '#e9d07a'; ctx.lineWidth = 4; ctx.strokeRect(546, 406, 188, 108);
-      ctx.fillStyle = '#b3261e'; ctx.beginPath(); ctx.arc(640, 150, 26, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = 'rgba(179,38,30,.12)'; ctx.fillRect(0, 0, W, H); }
-    else if (slot === 'queens-egg-facehugger') { // RM-1: the opened egg under a hanging vent grille, a thin trail of slime
-      ctx.fillStyle = '#0a0d0f'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = '#151b1e'; ctx.fillRect(0, 520, W, 200);
-      egg(ctx, 520, 470, 1.4, EGG_TONES[0]); ctx.fillStyle = '#0a0d0f'; ctx.beginPath(); ctx.ellipse(520, 400, 34, 14, 0, 0, Math.PI * 2); ctx.fill(); // open lips
-      ctx.fillStyle = '#2b3438'; ctx.save(); ctx.translate(820, 120); ctx.rotate(.5); ctx.fillRect(0, 0, 160, 70); ctx.restore(); // grille on one screw
-      ctx.fillStyle = '#05080a'; ctx.fillRect(760, 90, 180, 70); ctx.strokeStyle = 'rgba(190,210,170,.35)'; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.moveTo(560, 470); ctx.bezierCurveTo(660, 420, 760, 300, 820, 160); ctx.stroke(); }
-    else if (slot === 'queens-egg-host') { // RM-1: a body on a bunk, the parasite clamped on the face, its tail round the throat
-      ctx.fillStyle = '#0b1012'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = '#1d2629'; ctx.fillRect(300, 420, 680, 60); // bunk
-      ctx.fillStyle = '#4a5358'; ctx.fillRect(360, 380, 520, 46); ctx.beginPath(); ctx.arc(360, 396, 34, 0, Math.PI * 2); ctx.fill(); // body, head
-      ctx.fillStyle = '#c8c0a4'; ctx.beginPath(); ctx.ellipse(352, 392, 30, 22, 0, 0, Math.PI * 2); ctx.fill(); // the parasite's body
-      ctx.strokeStyle = '#c8c0a4'; ctx.lineWidth = 6; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(352, 392); ctx.lineTo(310 + i * 26, 350 + (i % 2) * 90); ctx.stroke(); }
-      ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(372, 404); ctx.bezierCurveTo(420, 440, 380, 470, 340, 432); ctx.stroke(); }
-    else if (slot === 'queens-egg-burst') { // RM-1: the infirmary table, blood, an open duct grille at floor level
-      ctx.fillStyle = '#0d1214'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = '#d8dccf'; ctx.fillRect(380, 360, 520, 40); ctx.fillRect(420, 400, 20, 140); ctx.fillRect(840, 400, 20, 140);
-      ctx.fillStyle = '#6e1410'; ctx.beginPath(); ctx.ellipse(640, 362, 90, 10, 0, 0, Math.PI * 2); ctx.fill(); for (let i = 0; i < 6; i++) ctx.fillRect(600 + i * 14, 372, 4, 30 + i * 8);
-      ctx.fillStyle = '#05080a'; ctx.fillRect(1020, 560, 120, 60); ctx.strokeStyle = '#2b3438'; ctx.lineWidth = 3; ctx.strokeRect(1020, 560, 120, 60);
-      ctx.strokeStyle = 'rgba(110,20,16,.8)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(700, 560); ctx.bezierCurveTo(820, 600, 930, 580, 1020, 590); ctx.stroke(); }
-    else { ctx.fillStyle = '#0b1210'; ctx.fillRect(0, 0, W, H); ctx.strokeStyle = '#2f6d45'; ctx.strokeRect(200.5, 140.5, 880, 420);
-      ctx.fillStyle = 'rgba(141,240,176,.5)'; for (let i = 0; i < 8; i++) ctx.fillRect(240, 190 + i * 40, 300 + (i * 97) % 400, 6); }
-    ctx.fillStyle = 'rgba(233,208,122,.85)'; ctx.font = '600 22px monospace';
-    ctx.fillText(`${language === 'en' ? 'PLACEHOLDER' : 'PROVISOIRE'} · ${slot}`, 32, H - 32);
-    ctx.restore(); return true;
-  }
 }

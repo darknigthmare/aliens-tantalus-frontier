@@ -21,7 +21,7 @@ import { filterQueensCampaignsV188, queensLockReasonV188, queensLockTextV188, ap
   queensDebriefDueV188, queensDebriefV188, queensSnapshotV188, queensEncounterCatalogV188, queensCampaignNameV188, QUEENS_NACRE_WORLD_ID_V188,
   QUEENS_ARCS_V188, syncQueensRoutesV188, queensWorldHiddenV188, queensEggCrisisDueV188, startQueensEggCrisisV188, resolveQueensEggCrisisV188,
   reconcileQueensEggCrisisV188, queensCampaignUpkeepDueV188, QUEENS_EGG_CRISIS_NOTICE_V188 } from './side-campaign-queens-v188.js';
-import { QueensSceneLoaderV188 } from './queens-cinematics-v188.js';
+import { QueensSceneLoaderV188 } from './queens-scene-plates-v188.js';
 // V188 spec 016: the four other side campaigns (synthetics, Builders, Black Fever, test bench) share one state engine and one UI.
 import { filterAnnexCampaignsV188, annexLockV188, applyAnnexOperationResultV188, annexStartOptionsV188, recordAnnexArrivalsV188, syncAnnexCrisesV188, resolveAnnexCrisisV188 } from './annex-campaigns-v188.js';
 // V188 spec 017: the missions outside the campaigns (after a campaign, franchise worlds, sites) use the same layer.

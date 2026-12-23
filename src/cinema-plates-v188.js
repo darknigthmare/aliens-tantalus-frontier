@@ -38,6 +38,8 @@ export const CINEMA_PLATE_ART_V188 = Object.freeze({
   'inez-walk0': { src: `${N}npcs/inez-harlow-locomotion-sheet.png`, rect: [65, 286, 126, 210] }, 'inez-walk1': { src: `${N}npcs/inez-harlow-locomotion-sheet.png`, rect: [322, 285, 124, 211] }, 'inez-walk2': { src: `${N}npcs/inez-harlow-locomotion-sheet.png`, rect: [576, 285, 127, 211] }, 'inez-walk3': { src: `${N}npcs/inez-harlow-locomotion-sheet.png`, rect: [833, 286, 125, 210] },
   'noor-walk0': { src: `${N}npcs/noor-okafor-locomotion-sheet.png`, rect: [65, 288, 125, 208] }, 'noor-walk1': { src: `${N}npcs/noor-okafor-locomotion-sheet.png`, rect: [315, 289, 138, 207] }, 'noor-walk2': { src: `${N}npcs/noor-okafor-locomotion-sheet.png`, rect: [569, 290, 142, 206] }, 'noor-walk3': { src: `${N}npcs/noor-okafor-locomotion-sheet.png`, rect: [826, 290, 139, 206] },
   'vega-walk0': { src: `${N}npcs/mara-vega-locomotion-sheet.png`, rect: [62, 282, 132, 214] }, 'vega-walk1': { src: `${N}npcs/mara-vega-locomotion-sheet.png`, rect: [323, 282, 121, 214] }, 'vega-walk2': { src: `${N}npcs/mara-vega-locomotion-sheet.png`, rect: [577, 283, 125, 213] }, 'vega-walk3': { src: `${N}npcs/mara-vega-locomotion-sheet.png`, rect: [842, 282, 108, 214] },
+  shore: { src: X + '6/fiorina-evac-shore-base.png' }, boat: { src: O + 'equipment/v121-vehicles/reef-hydrofoil-native-v121.png', rect: [158, 280, 1223, 372] }, screen: { src: C + 'quest-directive.png' },
+  hugger: { src: '/assets/user/drive-v123/enemies/creature-lifecycle-facehugger-1979.png', rect: [40, 209, 1701, 581] }, 'royal-burster': { src: '/assets/user/castes-v87/film_queen_chestburster_alien3_1992.png', rect: [194, 74, 1148, 854] },
   docker: { src: A + 'asph-npc-docker.png' }, merchant: { src: A + 'asph-npc-merchant.png' }, technician: { src: A + 'asph-npc-technician.png' }
 });
 const get = (images, key) => { const image = images?.[CINEMA_PLATE_ART_V188[key]?.src]; return image?.complete && image.naturalWidth > 0 ? image : null; };
@@ -117,8 +119,8 @@ const SCENES = {
     s.put('clouds', 640 + p * 30, 230, 1700, { alpha: .34, filter: 'sepia(1) saturate(3) hue-rotate(-25deg) brightness(.75)' }); s.put('far-ground', 640, 470, 1500, { filter: 'brightness(.55) sepia(.6) saturate(1.8)' });
     const wall = (points, a, b) => { const g = ctx.createLinearGradient?.(0, 260, 0, 628); if (g) { g.addColorStop(0, a); g.addColorStop(1, b); } ctx.fillStyle = g || a; ctx.beginPath(); points.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); ctx.fill(); };
     const cliff = (side, base, a, b) => { const at = v => side < 0 ? v : W - v; const pts = [[at(-10), 640], [at(-10), base]]; for (let i = 0; i <= 12; i++) pts.push([at(i * 34 + (i % 2) * 14), base + i * i * 1.5 + rnd(i + base) * 26 + Math.floor(i / 3) * 16]); pts.push([at(470), 640]); wall(pts, a, b); ctx.strokeStyle = 'rgba(255,170,100,.16)'; ctx.lineWidth = 2; for (let k = 1; k < 6; k++) { ctx.beginPath(); ctx.moveTo(at(0), base + k * 44); ctx.lineTo(at(150 + k * 40), base + k * 44 + 14); ctx.stroke(); } };
-    cliff(-1, 330, '#5c281b', '#1a0a07'); cliff(1, 290, '#6a2f1e', '#1d0b07'); const x = dive ? 520 + p * 260 : 180 + p * 760, y = dive ? 200 + p * 330 : 250 - Math.sin(p * Math.PI) * 50; s.put(dive ? 'stoop' : 'flyer', x, y, dive ? 300 : 230, { flip: false, turn: dive ? .5 : 0, filter: 'brightness(.62) contrast(1.1)' }); } },
-  'tr0-orbit': { keys: () => ['space', 'moon'], paint: s => { const { ctx, p } = s, x = 820, y = 690, d = 900; s.sky(.3); s.world('moon', x, y, d, '#2a1d20'); ctx.save(); ctx.beginPath(); ctx.arc(x, y, d / 2 - 3, 0, TAU); ctx.clip();
+    cliff(-1, 330, '#5c281b', '#1a0a07'); cliff(1, 290, '#6a2f1e', '#1d0b07'); const x = dive ? 520 + p * 260 : 180 + p * 760, y = dive ? 200 + p * 330 : 250 - Math.sin(p * Math.PI) * 50; if (current.scene !== 'canyon-empty') s.put(dive ? 'stoop' : 'flyer', x, y, dive ? 300 : 230, { flip: false, turn: dive ? .5 : 0, filter: 'brightness(.62) contrast(1.1)' }); } },
+  'tr0-orbit': { keys: () => ['space', 'moon', 'tantalus'], paint: s => { const { ctx, p } = s, x = 820, y = 690, d = 900; s.sky(.3); s.world('moon', x, y, d, '#2a1d20'); ctx.save(); ctx.beginPath(); ctx.arc(x, y, d / 2 - 3, 0, TAU); ctx.clip();
     for (let i = 0; i < 26; i++) { let px = x - 380 + rnd(i) * 760, py = y - 400 + rnd(i + 11) * 330, a = rnd(i + 5) * TAU; ctx.strokeStyle = `rgba(190,44,38,${.3 + .3 * Math.sin(s.time * 1.4 + i)})`; ctx.lineWidth = 2.4 - (i % 3) * .6; ctx.beginPath(); ctx.moveTo(px, py); for (let k = 0; k < 7; k++) { a += (rnd(i * 9 + k) - .5) * 1.3; px += Math.cos(a) * 34; py += Math.sin(a) * 18; ctx.lineTo(px, py); } ctx.stroke(); } ctx.restore(); s.glow('rgba(200,50,40,.16)', x, y - 330, 420, 130); s.ship(250 + p * 90, 250, 210, { turn: .06 }); } },
   'three-choirs': { keys: () => ['hive', 'choirs'], paint: s => { const { ctx } = s; s.back('hive', { dark: .3, tint: 'rgba(70,8,8,.38)', zoom: 1.05 }); [300, 640, 980].forEach((x, i) => { const beat = s.reducedMotion ? .5 : .5 + .5 * Math.sin(s.time * (2 + i * .7)); s.glow(`rgba(230,70,56,${.2 + beat * .3})`, x, 420, 230); s.stand('choirs', x, 604 - (i === 1 ? 14 : 0), i === 1 ? 330 : 280);
       for (let r = 0; r < 4; r++) { const k = ((s.reducedMotion ? .4 : s.time * (.35 + i * .08)) + r / 4) % 1; ctx.strokeStyle = `rgba(240,110,90,${(1 - k) * .4})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(x, 380, 60 + k * 300, 22 + k * 110, 0, 0, TAU); ctx.stroke(); } }); } },
@@ -225,6 +227,16 @@ export function drawCinemaPlateV188(ctx, images, id, current, { local = 0, progr
   ctx.save(); try { ctx.beginPath(); ctx.rect(0, TOP - 2, W, BAND + 4); ctx.clip(); scene.paint(s, current, images); } finally { ctx.restore(); }
   return true;
 }
+/** A still picture for another module (return scenes): `paint(stage, scenes)` inside the same band, when every key is loaded. */
+export function drawCinemaStillV188(ctx, images, keys, paint, { lang = 'fr' } = {}) {
+  if (!ctx?.drawImage || !keys.every(key => get(images, key))) return false;
+  const s = stage(ctx, images, { p: .8, time: 0, lang, reducedMotion: true });
+  ctx.save(); try { ctx.beginPath(); ctx.rect(0, TOP, W, BAND); ctx.clip(); paint(s, SCENES); } finally { ctx.restore(); }
+  return true;
+}
+/** Pictures a scene of the cinematics needs (for a still that borrows it). */
+export const cinemaSceneKeysV188 = scene => SCENES[scene].keys({ scene });
+export const CINEMA_BAND_V188 = Object.freeze({ width: W, top: TOP, height: BAND, floor: FLOOR });
 /** The sleeper in the open pod, lying head to the left. */
 export function drawCinemaSleeperV188(ctx, images, x, y, w) {
   const image = get(images, 'patient'); if (!image) return false; const r = CINEMA_PLATE_ART_V188.patient.rect, h = w * r[3] / r[2];

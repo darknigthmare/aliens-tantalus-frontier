@@ -32,7 +32,8 @@ import { createHubCrisis, resolveHubCrisisEvent } from '../src/world-crisis-core
 import { advanceGalaxy } from '../src/world-crisis.js';
 import { INTERLUDE_CRISIS_V188 } from '../src/story-campaign-v188.js';
 import { CINEMATICS_V188, CINEMATIC_IDS_V188, cinematicDurationV188, drawCinematicFrameV188 } from '../src/story-cinematics-v188.js';
-import { QUEENS_CINEMATIC_IDS_V188, QUEENS_CINEMATICS_WIRED_V188, QueensSceneLoaderV188, QUEENS_SCENE_SLOTS_V188, queensCinematicSourcesV188 } from '../src/queens-cinematics-v188.js';
+import { QUEENS_CINEMATIC_IDS_V188, QUEENS_CINEMATICS_WIRED_V188, queensCinematicSourcesV188 } from '../src/queens-cinematics-v188.js';
+import { QueensSceneLoaderV188, QUEENS_SCENE_SLOTS_V188 } from '../src/queens-scene-plates-v188.js';
 import { CREW_QUESTS_ALL_V188, crewQuestActionsV188, acceptCrewQuestV188, crewQuestStepV188, answerCrewQuestStepV188, crewQuestNotesV188, crewQuestDoneV188,
   crewQuestsSnapshotV188, normalizeCrewQuestsV188 } from '../src/crew-quests-v188.js';
 import { QUEENS_CREW_QUESTS_V188, QUEENS_CREW_QUEST_IDS_V188 } from '../src/queens-crew-quests-v188.js';

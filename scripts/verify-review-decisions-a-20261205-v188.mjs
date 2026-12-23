@@ -13,7 +13,7 @@ import { createDefaultSave } from '../src/save.js';
 import { CAMPAIGNS, WORLDS } from '../src/content.js';
 import { WEAPONS, ENEMIES } from '../src/content-core-v50.js';
 import { queensSceneV188, QUEENS_EGG_HOST_V188 } from '../src/side-campaign-queens-v188.js';
-import { QUEENS_SCENE_SLOTS_V188 } from '../src/queens-cinematics-v188.js';
+import { QUEENS_SCENE_SLOTS_V188 } from '../src/queens-scene-plates-v188.js';
 import { LEGACY_CAMPAIGNS_V131, LEGACY_STATIONS_V131, validateLegacyOperationStateV131, createLegacyOperationStateV131 } from '../src/legacy-operation-state-v131.js';
 import { NOSTROMO_ARCHIVE_V188 } from '../src/legacy-operations-v131.js';
 import { buildAnnexMissionNamesV188, annexEraSuffixV188, annexPlaceNameV188, annexSettingNoteV188, ANNEX_NOSTROMO_SISTER_SHIP_V188 } from '../src/annex-mission-names-v188.js';

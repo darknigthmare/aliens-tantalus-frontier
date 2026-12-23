@@ -21,7 +21,11 @@ const SOURCES = [
   ['wy-expedition', 'Expédition Weyland-Yutani', 'Weyland-Yutani expedition', 'Tenue d’expédition anthracite à harnais, sans casque ni paquetage.', 'Charcoal expedition suit with harness, without helmet or pack.',
     { torso: ['torso-covenant-expedition-v183', '#3a4148'], arms: ['arms-covenant-expedition-v183', '#3a4148'], legs: ['legs-covenant-expedition-v183', '#30363c'] }],
   ['crucible-salvager', 'Récupérateur du Crucible', 'Crucible salvager', 'Cuir usé, pantalon renforcé aux genoux et sac de terrain, pour les découpeurs d’épaves.', 'Worn leather, trousers with reinforced knees and a field pack, for the wreck cutters.',
-    { torso: ['torso-navarro-jacket-v181', '#5a4a3a'], arms: ['arms-navarro-jacket-v181', '#5a4a3a'], legs: ['legs-sevastopol-security-v165', '#4a4638', '#26211d'], back: 'back-field-pack-v126' }]
+    { torso: ['torso-navarro-jacket-v181', '#5a4a3a'], arms: ['arms-navarro-jacket-v181', '#5a4a3a'], legs: ['legs-sevastopol-security-v165', '#4a4638', '#26211d'], back: 'back-field-pack-v126' }],
+  ['medical-tunic', 'Tenue de soins', 'Medical tunic', 'Chemise de soins claire à col et pantalon vert d’eau ; le personnel médical, hors isolement.', 'Pale collared care shirt and sea-green trousers; medical staff, outside isolation.',
+    { torso: ['torso-bishop-utility-v165', '#b4bcb6'], arms: ['arms-bishop-utility-v165', '#b4bcb6'], legs: ['legs-bishop-utility-v165', '#6f8f86', '#4a4e4e'] }],
+  ['company-office', 'Tenue de bureau', 'Office wear', 'Chemise grise boutonnée et pantalon sombre ; administrateurs, juristes et cadres de la Compagnie.', 'Buttoned grey shirt and dark trousers; administrators, lawyers and Company executives.',
+    { torso: ['torso-bishop-utility-v165', '#6b6f78'], arms: ['arms-bishop-utility-v165', '#6b6f78'], legs: ['legs-bishop-utility-v165', '#2c2e35', '#1c1a1a'] }]
 ];
 const items = [], presets = [], variants = {}, pairs = [];
 for (const [slug, name, nameEn, description, descriptionEn, pieces] of SOURCES) {

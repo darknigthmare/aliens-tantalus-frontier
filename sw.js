@@ -1,5 +1,5 @@
 // Static offline shell. The release builder verifies local imports and stamps this cache.
-const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-revue-e-rendu-meteo-webgl-niveaux-eau-modeles-sauria-paysage-campagnes-annexes-missions-hors-campagne-vie-a-bord-vie-du-port-jour-nuit-archives-fideles-chiffres-armes-creatures-formes-tenues-vestiaire-vp70-boulons-ambiances-hub-cassius-musiques-vehicules-lieux-pathogene-mines-colonie-apesanteur-themes-films-murs-equipage-peints-postures-metiers';
+const CACHE = 'atf-v143-bibles-continuation-pass7-fiorina-sprites-v117-cinematiques-20261205-decisions-a-revue-b-revue-c-xeno-trials-v250-revue-d-revue-e-rendu-meteo-webgl-niveaux-eau-modeles-sauria-paysage-campagnes-annexes-missions-hors-campagne-vie-a-bord-vie-du-port-jour-nuit-archives-fideles-chiffres-armes-creatures-formes-tenues-vestiaire-vp70-boulons-ambiances-hub-cassius-musiques-vehicules-lieux-pathogene-mines-colonie-apesanteur-themes-films-murs-equipage-peints-postures-metiers-rencontres';
 const SHELL = Object.freeze([
   '/assets/openai/xeno-trials-v250/humanoid/drive-engineer-chair-suit-low-evade-atlas-v250.png',
   '/assets/openai/xeno-trials-v250/humanoid/engineer-armorsuit-heavy-guard-atlas-v250.png',
@@ -666,7 +666,7 @@ const SHELL = Object.freeze([
   '/src/pathogen-v188.js',
   '/src/decipher-v188.js',
   '/src/added-mission-forms-v188.js',
-  '/src/sheet-repair-v188.js', '/src/cinema-plates-v188.js', '/src/place-walls-v188.js', '/src/player-work-outfits-v188.js', '/src/player-outfit-dyes-v188.js', '/src/port-resident-looks-v188.js', '/src/archive-persona-looks-v188.js', '/src/crew-painted-v188.js', '/src/player-limb-axes-v188.js', '/src/civilian-rig-v188.js', '/src/escort-behaviour-v188.js', '/src/squad-launcher-v188.js', '/src/carried-things-v188.js', '/src/hub-seated-crew-v188.js',
+  '/src/sheet-repair-v188.js', '/src/cinema-plates-v188.js', '/src/place-walls-v188.js', '/src/player-work-outfits-v188.js', '/src/player-outfit-dyes-v188.js', '/src/port-resident-looks-v188.js', '/src/mission-people-v188.js', '/src/queens-scene-plates-v188.js', '/src/archive-persona-looks-v188.js', '/src/crew-painted-v188.js', '/src/player-limb-axes-v188.js', '/src/civilian-rig-v188.js', '/src/escort-behaviour-v188.js', '/src/squad-launcher-v188.js', '/src/carried-things-v188.js', '/src/hub-seated-crew-v188.js',
   '/src/act5-race-art-v188.js',
   '/src/story-vfx-v188.js',
   '/src/port-interiors-v188.js',

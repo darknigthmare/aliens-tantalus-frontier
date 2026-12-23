@@ -5,6 +5,7 @@
 // Its own mechanics: uneven ground of the planet template, exposure gauge with filters and decontamination posts,
 // breakable urns, cold and heaters, low gravity, motionless synthetics, the stop command, triage, a hunter that no
 // weapon stops, named adversaries, decisions taken on the spot.
+import { missionPeopleNowV188, drawMissionPersonV188 } from './mission-people-v188.js';
 import { archivePersonaV188 } from './archive-persona-looks-v188.js';
 import { colonySpawnXV188 } from './colony-mission-levels-v188.js';
 import { currentLanguageV185 } from './i18n-v185.js';
@@ -664,6 +665,13 @@ export function withAnnexMissionsV188(Base) {
       if (m?.walls && ctx) for (const wall of m.walls) drawAnnexWallV188(ctx, wall, this.animationTime || 0);
       if (m && ctx) drawAnnexWorldV188(ctx, { reduced: Boolean(this.accessibilityRuntime?.reducedMotion), mission: m, phase: this.annexPhaseV188(), open: this.annexOpenStepV188(), time: this.animationTime || this.mission?.elapsed || 0, camera: this.camera, rules: R, english: english(), weld: holdSparksV188(this), lined: Boolean(this.levelArchitectureV188?.options.walls),
         drawStatue: statue => this.drawAnnexStatueV188(ctx, statue), drawHunter: hunter => this.drawAnnexHunterV188(ctx, hunter) });
+      if (m && ctx) this.drawMissionPeopleV188(ctx, m);
+    }
+    /** Those one talks to: painted when the place comes near, never before. */
+    drawMissionPeopleV188(ctx, m) {
+      const time = this.animationTime || 0, reduced = Boolean(this.accessibilityRuntime?.reducedMotion), left = this.camera?.x || 0;
+      for (const { person, x, facing } of missionPeopleNowV188(m.spec, { phaseIndex: m.phase, done: m.progress.done, place: m.places.at, playerX: this.player ? centre(this.player) : 0 }))
+        if (x > left - 700 && x < left + 1980) drawMissionPersonV188(ctx, person, { x, feetY: m.places.groundAt(x), facing, time, reduced });
     }
     /** A motionless synthetic (or a drone of the ring) is drawn with its own caste’s picture, idle. */
     drawAnnexStatueV188(ctx, statue) {
