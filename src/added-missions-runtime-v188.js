@@ -11,6 +11,8 @@
 import { colonySpawnXV188 } from './colony-mission-levels-v188.js';
 import { drawColonyCivilianV188, drawWeldSparksV188 } from './colony-level-art-v188.js';
 import { currentLanguageV185 } from './i18n-v185.js';
+import { holdSparksV188 } from './body-effort-v188.js';
+import { drawHelmetDegradeV188 } from './added-cinematics-v188.js';
 import { addedDepotExitV188, addedOutcomeRadioV188 } from './added-mission-outcomes-v188.js';
 import { isRouteDepotExteriorV188, drawRouteDepotBackdropV188, drawRouteDepotGroundV188, drawRouteDepotRainV188, routeDepotRoadLayoutV188,
   drawRouteDepotSetPiecesV188, drawRouteDepotRoadV188, drawRouteDepotPropV188, inRouteDepotDitchV188, drawRouteDepotDitchV188 } from './route-depot-exterior-v188.js';
@@ -660,7 +662,7 @@ export function withAddedMissionsV188(Base) {
           ctx.fillStyle = doneStep ? '#5fd18b' : '#d8c27a'; ctx.fillRect(x - 6, y - 48, 12, 6);
         }
         ctx.globalAlpha = 1;
-        if (m.runtime.holding && !m.runtime.holding.paused) { const item = ph.steps.find(s => s.key === m.runtime.holding.key); if (item) drawWeldSparksV188(ctx, p.at(item.at), y - 40, this.mission?.elapsed || 0, .5); }
+        if (m.runtime.holding && !m.runtime.holding.paused) { const item = ph.steps.find(s => s.key === m.runtime.holding.key); if (item) drawWeldSparksV188(ctx, p.at(item.at), y - 40, this.mission?.elapsed || 0, holdSparksV188(this)); }
         for (const stall of pr.stalls) { ctx.fillStyle = stall.integrity > 0 ? '#7a5b34' : '#2a2420'; ctx.fillRect(stall.x - 40, y - 46, 80, 46); ctx.fillStyle = '#c9a54a'; ctx.fillRect(stall.x - 40, y - 52, 80 * stall.integrity / R.defence.integrity, 4); }
         for (const f of pr.followers) if (f.state === 'follow') drawColonyCivilianV188(ctx, { x: f.x, feetY: y, row: f.row, pose: f.moving ? 'walk' : 'idle', facing: f.facing || 1 });
         if (ph?.observation || m.spec.phases.some(entry => entry.observation) && m.phase >= m.spec.phases.findIndex(entry => entry.observation)) {
@@ -770,7 +772,7 @@ export function withAddedMissionsV188(Base) {
       try {
         ctx.textAlign = 'center'; ctx.font = '700 12px monospace'; ctx.fillStyle = '#e2d6a8';
         this.addedHudLinesV188().slice(1).forEach((line, index) => ctx.fillText(line, 640, 190 + index * 16));
-        if (m.degrade > 0) { ctx.globalAlpha = Math.min(.8, m.degrade / 2.5); for (let i = 0; i < 40; i++) { ctx.fillStyle = i % 2 ? '#d8d8d8' : '#202020'; ctx.fillRect(0, (i * 37 + Math.floor((this.mission?.elapsed || 0) * 400)) % 720, 1280, 3); } ctx.globalAlpha = 1; }
+        if (m.degrade > 0) { ctx.save(); ctx.textAlign = 'left'; drawHelmetDegradeV188(ctx, { strength: Math.min(.8, m.degrade / 2), top: 0, bottom: 720, local: this.mission?.elapsed || 0, reducedMotion: Boolean(this.reducedMotion || this.accessibilityRuntime?.reducedMotion) }); ctx.restore(); }
         if (m.message) { ctx.font = '14px sans-serif'; ctx.fillStyle = 'rgba(4,12,9,.82)'; ctx.fillRect(140, 600, 1000, 28); ctx.fillStyle = '#d8e6d8'; ctx.fillText(m.message.text, 640, 619); }
       } finally { ctx.restore(); }
     }

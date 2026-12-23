@@ -5,6 +5,7 @@
 // adaptations of looks documented in Alien (1979), Prometheus (2012) and Alien: Covenant (2017); hypersleep pods,
 // stencilled company panels and caged industry adapt Alien (1979) and Aliens (1986). The rest is original.
 import { drawPlacePieceFxV188 } from './place-vfx-v188.js';
+import { storyShelfFallV188 } from './story-vfx-v188.js';
 import { annexWaterV188 } from './annex-missions-v188.js';
 import { drawColonyCivilianV188, drawWeldSparksV188 } from './colony-level-art-v188.js';
 import { civilianHeadV188, drawPathogenSkinV188 } from './pathogen-art-v188.js';
@@ -327,11 +328,14 @@ function flood(ctx, x0, x1, top, groundAt, time) {
   ctx.strokeStyle = 'rgba(206,242,238,.4)'; ctx.lineWidth = 1;
   for (let i = Math.ceil(x0 / 46); i * 46 < x1; i++) { const x = i * 46, ground = groundAt(x), y = ground - (i * 71 + time * (24 + i % 5 * 9)) % (ground - top - 8); ctx.beginPath(); ctx.arc(x + Math.sin(time * 2 + i) * 5, y, 1.5 + i % 4, 0, Math.PI * 2); ctx.stroke(); }
 }
-export function drawAnnexWorldV188(ctx, { mission: m, phase, open, time, camera, rules, english, reduced = false, drawStatue, drawHunter }) {
+export function drawAnnexWorldV188(ctx, { mission: m, phase, open, time, camera, rules, english, reduced = false, weld = .5, drawStatue, drawHunter }) {
   const p = m.places, pr = m.progress, env = m.spec.env, left = (camera?.x ?? 0) - 260, right = left + 1800, seen = (x, pad = 0) => x > left - pad && x < right + pad;
   ctx.save();
   try {
-    for (const [piece, at, scale] of ANNEX_SETS_V188[m.spec.art] || []) { const x = p.x0 + (p.x1 - p.x0) * at; if (!seen(x, 260)) continue; const ground = p.groundAt(x), [w, h] = ANNEX_PIECES_V188[piece]; drawAnnexPieceV188(ctx, piece, x, ground, scale, { tone: .44 });
+    for (const [piece, at, scale] of ANNEX_SETS_V188[m.spec.art] || []) { const x = p.x0 + (p.x1 - p.x0) * at; if (!seen(x, 260)) continue; const ground = p.groundAt(x), [w, h] = ANNEX_PIECES_V188[piece], fall = storyShelfFallV188(m, piece, at, time);
+      // A row of shelves that gives way leans, folds onto its own foot and stays down.
+      if (fall) { ctx.save(); ctx.translate(x, ground); ctx.transform(1, 0, fall * .7, 1 - fall * .66, 0, 0); drawAnnexPieceV188(ctx, piece, 0, 0, scale, { tone: .44 }); ctx.restore(); continue; }
+      drawAnnexPieceV188(ctx, piece, x, ground, scale, { tone: .44 });
       drawPlacePieceFxV188(ctx, piece, x, ground, scale, w, h, { time, mission: m, reduced }); }
     for (const [a, b] of env.model || []) modelGap(ctx, Math.max(left, p.at(a)), Math.min(right, p.at(b)), p.groundAt, time);
     for (const water of annexWaterV188(m)) { const x0 = Math.max(left, water.x0), x1 = Math.min(right, water.x1); if (x1 > x0) flood(ctx, x0, x1, water.top, p.groundAt, time);
@@ -358,7 +362,7 @@ export function drawAnnexWorldV188(ctx, { mission: m, phase, open, time, camera,
       if (open.kind === 'defend') { const g = p.groundAt(x); ctx.strokeStyle = 'rgba(255,209,102,.5)'; ctx.lineWidth = 2; ctx.setLineDash?.([14, 10]); ctx.beginPath(); ctx.moveTo(x - rules.defendRadius, g - 3); ctx.lineTo(x + rules.defendRadius, g - 3); ctx.stroke(); ctx.setLineDash?.([]); }
     }
     const holding = m.runtime.holding;
-    if (holding && !holding.paused && !holding.person && !holding.decon) drawWeldSparksV188(ctx, holding.x, p.groundAt(holding.x) - 44, time, .5);
+    if (holding && !holding.paused && !holding.person && !holding.decon) drawWeldSparksV188(ctx, holding.x, p.groundAt(holding.x) - 44, time, weld);
     for (const person of pr.queue) { if (person.state === 'boarded' && m.spec.phases.some(item => item.steps.some(entry => entry.kind === 'escort')) || !seen(person.x)) continue; const y = p.groundAt(person.x);
       drawColonyCivilianV188(ctx, { x: person.x, feetY: y, row: person.row, pose: person.state === 'isolated' ? 'cower' : 'idle', facing: -1 });
       // The one who « shows it »: dark veins, faint while waiting, plain once the test has spoken.

@@ -3709,19 +3709,19 @@ Pour chaque élément à créer, un **lot de génération** type est indiqué :
 | Liquide noir (coulures, flaque, croissance), spores en suspension, veines sur la peau | [EXISTANT] V188 : jauge d'exposition pour chaque membre de l'escouade et le joueur 2, 40 s pour décontaminer ou injecter une dose, sinon perte puis Néomorphe (spores) ou Abomination (liquide), ou évacuation d'un personnage du récit ; valeurs et formes [PROPOSÉ] (`src/pathogen-v188.js`, `src/pathogen-art-v188.js`) |
 | Liquide synthétique blanc | [EXISTANT] V188 : impact et flaque qui s'étale puis sèche (`impact-synthetic`, `synthetic-pool`, `vfx-slots-v188.js`), en Canvas |
 | Bulles, particules sous-marines, faisceau de lampe sous l'eau | [EXISTANT] V188, *Abysse Noir* (`src/place-vfx-v188.js`) |
-| Torpilles | [À CRÉER] |
+| Torpilles | Sans objet V188 : aucune scène n'en tire ; la MANTA-6 n'a qu'une tourelle rapide (160 coups). Ses tirs laissent un filet de bulles [PROPOSÉ] (`src/story-vfx-v188.js`) |
 | Métal en fusion, coulée, projections | [EXISTANT] V188, fonderies de Khepri (`src/place-vfx-v188.js`) |
-| Étincelles de soudure sur un chantier | [À CRÉER] |
+| Étincelles de soudure sur un chantier | [EXISTANT] V188 : arc bleu-blanc et gouttes qui tombent, rebondissent et refroidissent [PROPOSÉ] (`src/colony-level-art-v188.js`) ; éclats d'arc sur les bâtiments en travaux du plan (`src/port-plan-art-v188.js`) |
 | Fils organiques lumineux, ondes du Chœur | [EXISTANT] V188, missions du Chœur (`src/place-vfx-v188.js`) |
-| Pulsations de la ruche-monde | [À CRÉER] |
-| Carte stellaire projetée, glyphes qui s'allument | [À CRÉER] |
-| Balayage de scanner corporel, balayage de caméra | [À CRÉER] |
+| Pulsations de la ruche-monde | [EXISTANT] V188 : veines sous la croûte de TR-0, 0,48 à 1,1 battement par seconde selon le bruit ou l'alerte, arrêt à la mort du cœur [PROPOSÉ] (`src/story-vfx-v188.js`) |
+| Carte stellaire projetée, glyphes qui s'allument | [EXISTANT] V188 : chambre du pilote (Bâtisseurs 1.4), douze signes qui suivent la lecture ; un coup reçu en éteint ; un signe de plus si l'indice atteint 80. Structure d'après l'orrery de *Prometheus* (2012 ; entretien de Paul Butterworth, Fuel VFX, artofvfx.com) ; signes, couleurs et valeurs [PROPOSÉ] |
+| Balayage de scanner corporel, balayage de caméra | [EXISTANT] V188 : portique de C3 et tests de triage ; caméras de Kéos et de MIRE-9, éteintes une fois coupées, la troisième suit le joueur [PROPOSÉ] |
 | Filtre de modèle MIRE | [EXISTANT] V188 : assemblage de la scène à l'ouverture des archives fidèles, puis rares défauts (`src/place-vfx-v188.js`) |
-| Bruit vidéo de caméra casque, écran `MODÈLE INTERROMPU` | [À CRÉER] |
+| Bruit vidéo de caméra casque, écran `MODÈLE INTERROMPU` | [EXISTANT] V188 : bruit de CIN-50 repris à la grille de « La route du dépôt », trames perdues limitées à deux par seconde ; écran `MODÈLE INTERROMPU` avant le compte rendu des six archives qui s'arrêtent (§26.1) [PROPOSÉ] |
 | Explosion silencieuse dans l'espace | [EXISTANT] V188, navette de *Feu de quarantaine* vue du hublot (`src/place-vfx-v188.js`) |
-| Effondrement de terrain, poussière | [À CRÉER] |
+| Effondrement de terrain, poussière | [EXISTANT] V188 : TR-0 morte, dépôt de Cocyte, rayonnages de Palimpste, fuite de la ruche-monde ; poussière aux brèches d'Echo Basin et au pont de l'Acte V. Affichage seul, derrière la voie [PROPOSÉ] |
 | Fusées éclairantes | [EXISTANT] V188 : trois par opérateur, 20 s, lumière de scène [PROPOSÉ] (`src/flares-v188.js`) |
-| Projecteurs | [À CRÉER] |
+| Projecteurs | [EXISTANT] V188 : deux projecteurs sur le mur est jusqu'à l'aube, phares de la MANTA-6 [PROPOSÉ] |
 | Feu, vapeur, eau, radiation, brèche de vide, givre, obscurité, arc électrique, acide au sol | [PRÉSENT] |
 
 ### 38.12 Gameplay et systèmes — manques

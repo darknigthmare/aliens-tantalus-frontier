@@ -186,15 +186,24 @@ export function drawColonyCivilianV188(ctx, { x, feetY, row = 0, pose = 'idle', 
 export const COLONY_C3_M577_V188 = Object.freeze({ w: M577_SCALE_V188.w, drawnHeight: M577_SCALE_V188.drawnHeight, facing: -1, layer: 'world-back-wall', drivable: false });
 export function drawColonyM577V188(ctx, centre, bottom, facing = COLONY_C3_M577_V188.facing) { drawM577TransportV188(ctx, centre - COLONY_C3_M577_V188.w / 2, bottom, facing); }
 
-/** Welding sparks: deterministic from time and seed, never stored. */
-export function drawWeldSparksV188(ctx, x, y, time = 0, intensity = 1) {
-  ctx.save();
-  for (let i = 0; i < 10 * intensity; i++) {
-    const a = (i * 2.399 + time * 9) % (Math.PI * 2), r = 6 + ((i * 37 + Math.floor(time * 40)) % 22);
-    ctx.fillStyle = i % 3 ? '#ffd27a' : '#fff4d0';
-    ctx.fillRect(x + Math.cos(a) * r, y + Math.sin(a) * r * .6 + r * .3, 2, 2);
+/** Welding (bible §38.11): the arc, its steady blue-white light, and beads that fall, bounce and cool. Pure function of the
+ *  time, never stored. `intensity` 1 is a torch at work; under .6, beads only, without an arc to look away from. */
+const sparkHashV188 = n => { const v = Math.sin(n * 91.7 + 3.1) * 43758.5453; return v - Math.floor(v); };
+export function drawWeldSparksV188(ctx, x, y, time = 0, intensity = 1, floor = 46) {
+  if (!(intensity > 0)) return;
+  const arc = intensity >= .6; ctx.save();
+  if (arc) {
+    ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient?.(x, y, 0, x, y, 84), hum = .9 + .1 * Math.sin(time * 5.1);
+    if (g?.addColorStop) { g.addColorStop(0, `rgba(190,222,255,${.62 * hum})`); g.addColorStop(.25, `rgba(120,170,236,${.24 * hum})`); g.addColorStop(1, 'rgba(70,110,190,0)'); ctx.fillStyle = g; ctx.fillRect(x - 84, y - 84, 168, 168); }
+    ctx.fillStyle = '#f4faff'; ctx.beginPath(); ctx.arc(x, y, 3.4, 0, Math.PI * 2); ctx.fill();
   }
-  ctx.fillStyle = 'rgba(255,220,150,.35)'; ctx.beginPath(); ctx.arc(x, y, 10, 0, Math.PI * 2); ctx.fill();
+  ctx.lineCap = 'round';
+  for (let i = 0; i < Math.round(22 * Math.min(1.5, intensity)); i++) {
+    const life = .5 + sparkHashV188(i) * .55, turn = time / life + sparkHashV188(i + 40), k = turn % 1, n = i + Math.floor(turn) * 53, t = k * life;
+    const vx = (sparkHashV188(n) - .5) * 230, vy = -40 - sparkHashV188(n + 7) * 150, at = s => { let py = vy * s + 430 * s * s; if (py > floor) py = floor - Math.abs(Math.sin((py - floor) * .06)) * 7; return [x + vx * s, y + py]; };
+    const [x1, y1] = at(t), [x0, y0] = at(Math.max(0, t - .035));
+    ctx.strokeStyle = k < .3 ? '#fff6dc' : k < .65 ? '#ffc766' : '#e0752c'; ctx.globalAlpha = 1 - k * k; ctx.lineWidth = 1.9 - k; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+  }
   ctx.restore();
 }
 

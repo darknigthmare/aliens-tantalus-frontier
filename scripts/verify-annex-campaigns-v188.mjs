@@ -139,7 +139,7 @@ test('the twelve quests are offered at their moment, finish, and remember a deci
 test('every cinematic named by a campaign exists, is bilingual and draws; every dialog picture draws', () => {
   const calls = []; const gradient = { addColorStop() {} };
   const ctx = new Proxy({}, { get: (target, key) => key in target ? target[key] : /Gradient$/.test(String(key)) ? () => gradient : key === 'measureText' ? () => ({ width: 1 }) : (...args) => { calls.push([key, args]); }, set: (target, key, value) => { target[key] = value; return true; } });
-  const named = new Set(Object.values(ANNEX_CALL_CINEMATICS_V188));
+  const named = new Set([...Object.values(ANNEX_CALL_CINEMATICS_V188), 'cin-mire-interrompu']); // the last one: return of the archives (§26.1), annex-campaigns-ui-v188.js
   for (const def of ANNEX_CAMPAIGNS_V188) { Object.values(def.cinematics).forEach(id => named.add(id)); def.choices.forEach(choice => choice.cinematic && named.add(choice.cinematic)); Object.values(def.ending.options).forEach(option => named.add(option.cinematic)); }
   assert.deepEqual([...named].sort(), [...ANNEX_CINEMATIC_IDS_V188].sort(), 'none missing, none orphaned');
   for (const id of ANNEX_CINEMATIC_IDS_V188) { assert.equal(CINEMATICS_V188[id], ANNEX_CINEMATICS_V188[id]); for (const shot of CINEMATICS_V188[id].shots) { if (shot.caption) both(shot.caption, id); if (shot.line) both(shot.line.text, id); if (shot.kind === 'annex-shot') assert.ok(ANNEX_SCENE_IDS_V188.includes(shot.scene), shot.scene); } }

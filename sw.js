@@ -665,6 +665,7 @@ const SHELL = Object.freeze([
   '/src/place-vfx-v188.js',
   '/src/pathogen-v188.js',
   '/src/decipher-v188.js',
+  '/src/story-vfx-v188.js',
   '/src/port-interiors-v188.js',
   '/src/port-interiors-art-v188.js',
   '/src/outer-level-forms-v188.js',

@@ -11,6 +11,7 @@ import { ANNEX_RULES_V188 as R, annexMissionSpecV188, annexTriageQueueV188, anne
 import { MIRE_PROTOCOL_RULES_V188 as PROTOCOLS, mireProtocolDamageV188 } from './mire-protocols-v188.js';
 import { DECIPHER_RULES_V188 as READ, isDecipherHoldV188, isDecipherMapV188, decipherConfidenceV188, decipherMapConfidenceV188, decipherIndexV188 } from './decipher-v188.js';
 import { WEAPONS } from './weapons-v188.js';
+import { holdSparksV188 } from './body-effort-v188.js';
 import { loadPlayerCostumeAssetsV119 } from './player-costume-skins-v119.js';
 import { getCostumeOutfitV165 } from './player-costume-outfits-v165.js';
 import { worldMissionSpecV188 } from './world-missions-v188.js';
@@ -650,7 +651,7 @@ export function withAnnexMissionsV188(Base) {
       super.drawForgeNpcsV158?.(ctx);
       const m = this.annexMissionV188;
       if (m?.walls && ctx) for (const wall of m.walls) drawAnnexWallV188(ctx, wall, this.animationTime || 0);
-      if (m && ctx) drawAnnexWorldV188(ctx, { reduced: Boolean(this.accessibilityRuntime?.reducedMotion), mission: m, phase: this.annexPhaseV188(), open: this.annexOpenStepV188(), time: this.animationTime || this.mission?.elapsed || 0, camera: this.camera, rules: R, english: english(),
+      if (m && ctx) drawAnnexWorldV188(ctx, { reduced: Boolean(this.accessibilityRuntime?.reducedMotion), mission: m, phase: this.annexPhaseV188(), open: this.annexOpenStepV188(), time: this.animationTime || this.mission?.elapsed || 0, camera: this.camera, rules: R, english: english(), weld: holdSparksV188(this),
         drawStatue: statue => this.drawAnnexStatueV188(ctx, statue), drawHunter: hunter => this.drawAnnexHunterV188(ctx, hunter) });
     }
     /** A motionless synthetic (or a drone of the ring) is drawn with its own caste’s picture, idle. */

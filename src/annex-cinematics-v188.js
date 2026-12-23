@@ -2,6 +2,7 @@
 // dialogs. They join `CINEMATICS_V188` and play in the same Canvas player: skippable, replayable, no reward.
 // Everything is drawn in Canvas from the set pieces of annex-art-v188.js: no image was generated. Lines: [PROPOSÉ].
 import { ANNEX_SETS_V188, drawAnnexPieceV188, drawAnnexBuilderV188 } from './annex-art-v188.js';
+import { drawModelInterruptedV188 } from './story-vfx-v188.js';
 
 const t = text => { const cut = text.indexOf('|'); return Object.freeze({ fr: text.slice(0, cut), en: text.slice(cut + 1) }); };
 const shot = (seconds, scene, caption = null) => Object.freeze({ seconds, kind: 'annex-shot', scene, ...(caption ? { caption: t(caption) } : {}) });
@@ -48,7 +49,9 @@ export const ANNEX_CINEMATICS_V188 = Object.freeze(Object.fromEntries([
   film('cin-ce-05', 'Face à face|Face to Face', shot(7, 'commandos', 'KHEPRI FORGE · BUREAU DES LITIGES|KHEPRI FORGE · DISPUTES OFFICE'), say(8, 'relay-dark', 'DIRECTRICE HALLORAN', null, 'Vous êtes en infraction, commandante. Clause 14.|You are in breach, Commander. Clause 14.'), say(6, 'quarters', 'MARA VEGA', VEGA, 'J’ai lu les annexes.|I have read the appendices.')),
   film('cin-ce-06-a', 'Le dossier|The File', shot(10, 'contract'), shot(8, 'forge-off', 'KHEPRI FORGE · SOUS SCELLÉS DE L’ICC|KHEPRI FORGE · UNDER ICC SEAL')),
   film('cin-ce-06-b', 'La forge en flammes|The Forge in Flames', shot(12, 'forge-burn', 'KHEPRI FORGE · DEPUIS L’ORBITE|KHEPRI FORGE · FROM ORBIT')),
-  film('cin-ce-06-c', 'Clause 14|Clause 14', shot(12, 'leaving', 'SIX MOIS PLUS TARD, UN LOT DE FOURS INDUSTRIELS CHANGE DE PROPRIÉTAIRE|SIX MONTHS LATER, A LOT OF INDUSTRIAL FURNACES CHANGES HANDS'))
+  film('cin-ce-06-c', 'Clause 14|Clause 14', shot(12, 'leaving', 'SIX MOIS PLUS TARD, UN LOT DE FOURS INDUSTRIELS CHANGE DE PROPRIÉTAIRE|SIX MONTHS LATER, A LOT OF INDUSTRIAL FURNACES CHANGES HANDS')),
+  // §26.1 rule 2: an archive stops where its sources stop. No sound, no caption but the notice itself.
+  film('cin-mire-interrompu', 'Modèle interrompu|Model Interrupted', shot(5, 'model-interrupted'))
 ]));
 export const ANNEX_CINEMATIC_IDS_V188 = Object.freeze(Object.keys(ANNEX_CINEMATICS_V188));
 /** Canvas only: no picture to preload. Null means « not one of ours ». */
@@ -147,6 +150,7 @@ const SCENES = {
   commandos: (c, W, H, k) => { sky(c, W, H, '#1b1f20', '#3a4142'); pieces(c, 640, [['glass', 260, 1.8], ['glass', 1020, 1.8]]); box(c, '#2a3031', 0, 640, W, 80); for (const x of [360, 470, 810, 920]) person(c, x, 680, 330, { coat: '#22292b', skin: '#2d3436', light: x < 640 ? 1 : -1 }); person(c, 640, 700, 330 + k * 40, { coat: '#d4cfc3', skin: '#d9c3ad' }); },
   'forge-off': (c, W, H, k) => { sky(c, W, H, '#0e0d0d', '#1f1c1a'); pieces(c, 640, [['pour', 260, 1.6], ['furnace', 640, 1.5], ['pour', 1020, 1.6]]); box(c, `rgba(10,12,14,${Math.min(.72, k)})`, 0, 0, W, H); c.save(); c.translate(640, 420); c.rotate(-.08); box(c, '#d9b64c', -430, -18, 860, 36); c.fillStyle = '#1b1a14'; c.font = '800 20px monospace'; c.fillText('ICC · SCELLÉS · ICC · SEALED · ICC · SCELLÉS · ICC · SEALED', -400, 7); c.restore(); },
   'forge-burn': (c, W, H, k, time) => { sky(c, W, H, '#020305', '#080a10'); stars(c, W, H); planet(c, 560, 900, 620, '#5a3f2e', '#0e0907'); for (let i = 0; i < 26; i++) if (rnd(i) < k * 1.5) glow(c, `rgba(255,${120 + rnd(i) * 80},50,${.5 + .2 * Math.sin(time * 4 + i)})`, 380 + rnd(i + 2) * 420, 330 + rnd(i + 7) * 190, 24 + rnd(i) * 70); hull(c, 980 + k * 160, 190 - k * 40, .7); },
+  'model-interrupted': (c, W, H, k, time, lang) => drawModelInterruptedV188(c, k, { lang, width: W, height: H }),
   leaving: (c, W, H, k) => { sky(c, W, H, '#020305', '#070a10'); stars(c, W, H); planet(c, 220, 860, 460, '#6b4a34', '#120b08'); glow(c, 'rgba(255,150,70,.3)', 330, 470, 90); hull(c, 520 + k * 560, 330 - k * 130, 1.1 - k * .75); }
 };
 

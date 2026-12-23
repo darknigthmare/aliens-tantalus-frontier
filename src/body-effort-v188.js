@@ -30,6 +30,12 @@ export function holdGestureForV188(prompt) {
   return GESTURES.find(([, pattern]) => pattern.test(words))?.[0] || 'control-use';
 }
 
+/** Sparks a held action throws: a torch at work, a few beads for steel that is forced, none for a reading or a bare hand. */
+export function holdSparksV188(engine) {
+  const modes = [engine?.player, engine?.coopEnabled ? engine.coop : null].map(actor => actor?.holdGestureV188?.mode);
+  return modes.includes('cutting-torch') ? 1 : modes.includes('lever-pull') ? .3 : 0;
+}
+
 export function withBodyEffortV188(Base) {
   if (Base.bodyEffortV188) return Base;
   return class BodyEffortV188 extends Base {

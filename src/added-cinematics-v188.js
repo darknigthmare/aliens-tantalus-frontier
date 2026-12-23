@@ -422,24 +422,26 @@ function airlock7(ctx, { local, progress, reducedMotion, W, H }) {
 const ANNEX_SCENES_V188 = Object.freeze({ 'annex-classroom': classroom, 'annex-cisterns': cisterns, 'annex-harbour-office': harbourOffice, 'annex-greenhouses': greenhouses,
   'annex-echo8-hold': echo8Hold, 'annex-sealed-office': sealedOffice, 'annex-ring-market': ringMarket, 'annex-airlock-7': airlock7 });
 // —— CIN-50 helmet-camera degradation (shared with the grille of « La route du dépôt ») ——
+/** Pure: a lost frame lasts a tenth of a second and never comes back within two thirds of one: under two a second. */
+export function helmetDropoutV188(local, strength) { const turn = Math.floor(local * 1.5), v = Math.sin(turn * 78.233 + 4.1) * 43758.5453; return strength > .55 && local * 1.5 - turn < .16 && v - Math.floor(v) < .3 + strength * .4; }
 /** Draws the degradation over the helmet feed; `strength` 0..1 (more tears, blocks and dropouts as it grows). */
-export function drawHelmetDegradeV188(ctx, { strength = .5, local = 0, reducedMotion = false, W = 1280, H = 720 } = {}) {
-  const s = clamp(strength, 0, 1), seed = reducedMotion ? 5 : Math.floor(local * 15);
-  const rnd = n => ((n * 9301 + seed * 49297) % 233280) / 233280;
+export function drawHelmetDegradeV188(ctx, { strength = .5, local = 0, reducedMotion = false, W = 1280, H = 720, top = 92, bottom = 628 } = {}) {
+  const span = bottom - top, s = clamp(strength, 0, 1), seed = reducedMotion ? 5 : Math.floor(local * 8), held = reducedMotion ? 5 : Math.floor(local * 2);
+  const pick = (n, from) => ((n * 9301 + from * 49297) % 233280) / 233280, rnd = n => pick(n, seed), block = n => { const v = Math.sin(n * 127.1 + held * 311.7) * 43758.5453; return v - Math.floor(v); }; // blocks hold half a second
   // Horizontal tears: bands shifted sideways (the feed loses sync).
   const tears = Math.round(2 + s * (reducedMotion ? 3 : 9));
   for (let i = 0; i < tears; i++) {
-    const y = 92 + rnd(i * 3 + 1) * 536, h = 4 + rnd(i * 3 + 2) * 22 * s, shift = (rnd(i * 3 + 3) - .5) * 80 * s;
+    const y = top + rnd(i * 3 + 1) * span, h = 4 + rnd(i * 3 + 2) * 22 * s, shift = (rnd(i * 3 + 3) - .5) * 80 * s;
     ctx.fillStyle = `rgba(${i % 2 ? '120,255,170' : '255,90,120'},${.05 + .1 * s})`; ctx.fillRect(shift, y, W, h);
     ctx.fillStyle = `rgba(0,0,0,${.25 + .35 * s})`; ctx.fillRect(0, y + h, W, 2);
   }
   // Macroblocks: frozen squares of the last good frame.
   const blocks = Math.round(s * (reducedMotion ? 8 : 26));
-  for (let i = 0; i < blocks; i++) { const size = 16 + Math.floor(rnd(i + 40) * 3) * 16; ctx.fillStyle = `rgba(${40 + Math.floor(rnd(i + 70) * 60)},${70 + Math.floor(rnd(i + 90) * 80)},${60},${.35 + .3 * s})`;
-    ctx.fillRect(Math.floor(rnd(i + 11) * W / 16) * 16, 92 + Math.floor(rnd(i + 23) * 536 / 16) * 16, size, size); }
+  for (let i = 0; i < blocks; i++) { const size = 16 + Math.floor(block(i + 40) * 3) * 16; ctx.fillStyle = `rgba(${40 + Math.floor(block(i + 70) * 60)},${70 + Math.floor(block(i + 90) * 80)},${60},${.35 + .3 * s})`;
+    ctx.fillRect(Math.floor(block(i + 11) * W / 16) * 16, top + Math.floor(block(i + 23) * span / 16) * 16, size, size); }
   // A dropped frame now and then (not with reduced motion), and the decoder's own warning.
-  if (!reducedMotion && s > .55 && rnd(7) > .82) { ctx.fillStyle = 'rgba(0,0,0,.7)'; ctx.fillRect(0, 92, W, 536); }
-  if (s > .35) { ctx.fillStyle = `rgba(233,208,122,${reducedMotion ? .8 : (seed % 4 ? .85 : .3)})`; ctx.font = '700 14px monospace'; ctx.fillText(`TRAMES PERDUES ${Math.round(s * 100)} % · LOST FRAMES`, W - 380, 124); }
+  if (!reducedMotion && helmetDropoutV188(local, s)) { ctx.fillStyle = 'rgba(0,0,0,.7)'; ctx.fillRect(0, top, W, span); }
+  if (s > .35) { ctx.fillStyle = `rgba(233,208,122,${reducedMotion ? .8 : (held % 3 ? .85 : .45)})`; ctx.font = '700 14px monospace'; ctx.fillText(`TRAMES PERDUES ${Math.round(s * 100)} % · LOST FRAMES`, W - 380, 124); }
 }
 
 /** Draws one `added-shot`; returns false for any other kind (the caller keeps its own path). */

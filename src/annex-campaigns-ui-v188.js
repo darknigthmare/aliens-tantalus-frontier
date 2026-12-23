@@ -96,7 +96,9 @@ export function createAnnexCampaignsUiV188({ document = globalThis.document, sav
     const entry = worldMissionReturnV188(save(), lang());
     if (!entry || !commitCandidate(readWorldMissionReturnV188)) return false;
     open = true;
-    if (!openDialog({ language: lang(), loader, slot: `annex-${entry.art}`, title: entry.title, text: tied(entry.text), options: [{ id: 'close', label: WORDS[lang()].close }], onChoose: () => null, onClose: done })) open = false;
+    const dialog = () => { if (!openDialog({ language: lang(), loader, slot: `annex-${entry.art}`, title: entry.title, text: tied(entry.text), options: [{ id: 'close', label: WORDS[lang()].close }], onChoose: () => null, onClose: done })) open = false; };
+    // §26.1 rule 2: the archives that end where their sources end cut to black first, every time.
+    if (/^— (?:MODÈLE INTERROMPU|MODEL INTERRUPTED)/.test(entry.text)) void Promise.resolve(playCinematic('cin-mire-interrompu', { once: false, record: false })).then(dialog, dialog); else dialog();
     return true;
   }
 
