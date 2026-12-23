@@ -326,7 +326,7 @@ const rawEnumIdsV188 = (key, rawValue, catalog) => (Array.isArray(rawValue) ? ra
 
 /** RM-5 (2026-12-05): a canonical model name without its dated work citation, for the player's screen. */
 export function playerCanonicalNameV188(name) {
-  return String(name || '').replace(/\s*\(([^()]*)\)\s*$/u, (whole, inner) => {
+  return String(name || '').replace(/\s*\[[^\]]*\]/gu, '').replace(/\s*\(([^()]*)\)\s*$/u, (whole, inner) => {
     const kept = inner.split(/\s*,\s*/u).filter(part => !/\b(?:19|20|21|22)\d{2}\b/u.test(part));
     return kept.length ? ` (${kept.join(', ')})` : '';
   });

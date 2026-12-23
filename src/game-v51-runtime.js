@@ -1565,7 +1565,8 @@ export class GameEngine {
 
   applyEnemyDamage(enemy, rawDamage, source = {}) {
     if (!enemy?.alive) return 0;
-    const armoredDamage = Math.max(1, rawDamage - enemy.armor * 0.35);
+    // Spec 024 [PROPOSÉ]: a boss's plate never stops more than 60 % of a hit, or a light weapon would need minutes.
+    const armoredDamage = Math.max(1, rawDamage - enemy.armor * 0.35, enemy.isBoss ? rawDamage * 0.4 : 0);
     const damage = resolveDefenderGuardDamageV95(enemy, armoredDamage, source);
     const guarded = damage < armoredDamage;
     enemy.health -= damage;

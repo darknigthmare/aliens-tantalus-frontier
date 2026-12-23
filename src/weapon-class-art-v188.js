@@ -2,6 +2,7 @@
  * of weapon-provisional-plaque-v188.js, which belongs to the Xeno Trials replay identity and stays as it is.
  * Class schematics in Canvas, never the exact shape of a weapon. */
 import { provisionalPlaqueSlotV188, mountProvisionalPlaqueV188 as mountPlaque } from './weapon-provisional-plaque-v188.js';
+import { drawWeaponShapeV188, weaponShapeBoundsV188 } from './weapon-shapes-v188.js';
 
 /** Finish of a drawn weapon: [body, light edge, dark parts, furniture]. Picked by catalogue number, so two rifles of a rack differ. */
 const FINISHES = Object.freeze([['#40464a', '#7f8a8d', '#1f2326', '#2e3431'], ['#4a5140', '#88917a', '#23271f', '#33392b'], ['#565347', '#98937e', '#28261f', '#3c382c'], ['#363a40', '#707a86', '#191b1f', '#5d4530']]);
@@ -80,10 +81,17 @@ export const ARSENAL_PLACEHOLDER_SLOTS_V188 = Object.freeze({
 export function drawProvisionalPlaqueV188(ctx, weapon, width = 320, height = 160) {
   const draw = ARSENAL_PLACEHOLDER_SLOTS_V188[provisionalPlaqueSlotV188(weapon)];
   if (!ctx || !draw) return false;
+  const bounds = weaponShapeBoundsV188(weapon); // spec 024: the weapon's own schematic, before its class
   ctx.save();
-  ctx.fillStyle = '#2b383d'; ctx.fillRect(0, 0, width, height);
+  ctx.fillStyle = bounds ? '#3f4f55' : '#2b383d'; ctx.fillRect(0, 0, width, height);
   ctx.strokeStyle = '#5d6d68'; ctx.lineWidth = 2; ctx.setLineDash?.([8, 6]);
   ctx.strokeRect(6, 6, width - 12, height - 12); ctx.setLineDash?.([]);
+  if (bounds) { // framed on its real extent; a sidearm or a grenade comes nearer, never past twice a rifle's scale
+    const [x0, y0, x1, y1] = bounds, fit = Math.min(width * .86 / (x1 - x0), height * .76 / (y1 - y0), width / 38);
+    ctx.translate(width / 2 - (x0 + x1) / 2 * fit, height / 2 - (y0 + y1) / 2 * fit); ctx.scale(fit, fit);
+    drawWeaponShapeV188(ctx, weapon); ctx.restore();
+    return true;
+  }
   // A pistol or a device sits at the hand (x 19-39): nearer and centred on the plaque.
   const small = /pistol|device/.test(provisionalPlaqueSlotV188(weapon)), length = 46, scale = Math.min(width / 80, height / 34) * (small ? 1.6 : 1);
   ctx.translate(width / 2 - (small ? 28.6 : length * 0.35) * scale, height / 2 - (small ? 2 * scale : 0));
@@ -95,6 +103,7 @@ export function drawProvisionalPlaqueV188(ctx, weapon, width = 320, height = 160
 /** The armoury's figure of weapon-provisional-plaque-v188.js, with the drawing above. */
 export function mountProvisionalPlaqueV188(document, target, weapon, label = '', options = {}) {
   const figure = mountPlaque(document, target, weapon, label, options), canvas = figure?.children?.[0];
+  if (canvas?.getContext) { canvas.width = 640; canvas.height = 320; } // sharp on a dense screen
   if (canvas?.getContext) drawProvisionalPlaqueV188(canvas.getContext('2d'), weapon, canvas.width, canvas.height);
   return figure;
 }

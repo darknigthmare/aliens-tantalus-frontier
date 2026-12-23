@@ -5867,6 +5867,6 @@ Demande : porter à la fidélité tous les domaines qui ne l'étaient pas, comme
 - **Véhicules.** M577 à 150 km/h, Cheyenne à 16 t de charge utile, P-5000 à 4 t levées ; le reste est ordonné et **[PROPOSÉ]**.
 - **Équipement et modules.** Chaque objet est rangé selon son usage : un chalumeau ne donne plus de trousses de soins, un module médical soigne.
 - **Contrôle neural.** Une Reine est la créature la plus difficile à tenir.
-- **Armes.** 25 armes manquantes (302 à 326) ; le catalogue en compte 308. Planches provisoires.
-Restent à faire : dessin exact des armes sans planche, contrôle des chiffres dans les livres et les jeux.
-Vérification : `scripts/verify-franchise-figures-v188.mjs`.
+- **Armes.** 25 armes manquantes (302 à 326) ; le catalogue en compte 308. Un schéma propre à chaque arme sans planche depuis la spec 024 (130 armes) ; ce n'est pas la planche exacte.
+Restent à faire : planches exactes des armes, contrôle des chiffres dans les livres et les jeux.
+Vérifications : `scripts/verify-franchise-figures-v188.mjs`, `scripts/verify-weapon-shapes-v188.mjs`.
