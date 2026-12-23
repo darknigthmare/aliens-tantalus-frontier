@@ -10,7 +10,7 @@
 - [x] T008 Emplacements d'art nommés (PNG Asphodèle réemployés, primitives sinon), textes FR/EN, coque hors ligne, admission des sources
 - [x] T009 Tests moteur et parcours Chromium
 - [x] T013 S2 : interrogatoire de CASSIUS de la spec 010 raccordé (mission en pause, échanges enregistrés, issue au texte de la décision seulement)
-- [ ] T010 Art des emplacements en primitives (manivelle, ventilateur, craie, disjoncteur, panneau du réacteur, scellé du sas 3, œuf, journal, plaque, routeur, cadres scellés) — ouvert
+- [ ] T010 Art des emplacements en primitives (manivelle, ventilateur, craie, disjoncteur, panneau du réacteur, scellé du sas 3, œuf, journal, plaque, routeur, cadres scellés) — ouvert (images dédiées non produites ; formes dessinées)
 - [ ] T011 Voix de CASSIUS et d'Idris Kwan — ouvert
 - [x] T012 Enregistrer l'issue des récupérateurs de S1 (champ additif `stationV188.s1Salvagers`) pour le quai de S4 — décision du 2026-11-23 (S9-2) : `stationGrueAtDockV188`, alliée / hostile / absente, repli pour les sauvegardes antérieures
 

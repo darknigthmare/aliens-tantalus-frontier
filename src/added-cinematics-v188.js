@@ -86,7 +86,7 @@ export const ADDED_CINEMATICS_V188 = Object.freeze({
 });
 export const ADDED_CINEMATIC_IDS_V188 = Object.freeze(Object.keys(ADDED_CINEMATICS_V188));
 
-/** Named placeholder slots, one per scene (no file behind any of them yet). */
+/** Named placeholder slots, one per scene (painted since from existing pictures: cinema-plates-v188.js). */
 export const ADDED_CINEMATIC_SLOTS_V188 = Object.freeze({
   'qz17-aft-quay': 'added-cin-qz17-aft-quay', 'qz17-access-board': 'added-cin-qz17-access-board',
   'north-quay-landing': 'added-cin-north-quay-landing', 'north-quay-stretcher': 'added-cin-north-quay-stretcher',

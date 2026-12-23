@@ -4962,6 +4962,10 @@ export const COSTUME_LOCKER_SUCCESSORS_20261229 = Object.freeze({
     previousSha256: 'd62af84b5e5732ae052f5d488790867880ec2cf16b22c15be5d4ae2570517edd',
     currentSha256: 'e4abef7c0db4cb97d25b3386e23b2d84a1c7f2bf96d3fdea1dd276be0e4fc120'
   }),
+  'docs/development/AUDIT_CONTENU_V188.md': Object.freeze({
+    previousSha256: '767ddfb1375b21cd9608dc1cf500cc6b75ac47d0627c542bd27e05cebac51210',
+    currentSha256: '7b6918461db133abf98980edec292f0ef516aa2e55cb68d6aa804be4b056137e'
+  }),
   'docs/development/QUESTIONS_PROPRIETAIRE_V188.md': Object.freeze({
     previousSha256: '2eccbad8b2950c451cb5059123d4a9b94ec3058af325ff6a9461f5a128135155',
     currentSha256: '042120ce441c93aeb126191be864422215ede1d0ecd94bf03effa71922bdaf6c'
@@ -4988,7 +4992,7 @@ export const COSTUME_LOCKER_SUCCESSORS_20261229 = Object.freeze({
   }),
   'scripts/verify-audit-v143.mjs': Object.freeze({
     previousSha256: '40f2f1759896ce7b056193c025ff462ba4eb8e6830eb516ae4ad04acaf219e32',
-    currentSha256: '9f3eeb600a2479d0a1e8240d4123a55bd91fdfaf01d5d0911d42df42d206a668'
+    currentSha256: 'fd97b0d104b883cde583c9b487655eda9f608786525a7cf788846e966948414b'
   }),
   'scripts/verify-colony-levels-v188.mjs': Object.freeze({
     previousSha256: 'c732f8371ee09b9cd6df007b16fc49b7f0ec8be2a50da92520505f10407ae83b',
@@ -5180,7 +5184,7 @@ export const COSTUME_LOCKER_SUCCESSORS_20261229 = Object.freeze({
   }),
   'sw.js': Object.freeze({
     previousSha256: 'b3a736114310c0aa8d8ac8a7d8eeff5b75ac7f2e962608ce5db507d3d1f619fb',
-    currentSha256: '997ab0fe3ef8a85b70f72bbe2dec8d053e928ef1c6648a3b26946c2dfbf8a4c6'
+    currentSha256: 'e9238b99639e68acb171eb95c05c578d7d22db9288a46fa76bb5ba26b4950ca9'
   })
 });
 export function reviewedCostumeLocker20261229(path, endpoint) {

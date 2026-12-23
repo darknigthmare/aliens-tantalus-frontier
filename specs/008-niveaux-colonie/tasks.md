@@ -9,7 +9,7 @@
 - [x] T007 C4 : nuit, indices, conduits et cache, convertis (éviter, maîtriser, tuer), cocon, décision existante
 - [x] T008 Emplacements d'art nommés (primitives), textes FR/EN, coque hors ligne, admission des sources
 - [x] T009 Tests moteur et parcours Chromium
-- [ ] T010 Art des emplacements (aucune image produite) — ouvert
+- [ ] T010 Art des emplacements (aucune image produite) — ouvert ; 2026-12-23 : films repeints avec les planches existantes (`cinema-plates-v188.js`), formes de mission dessinées
 - [ ] T011 Voix et dialogues complets des PNJ (Jun Park, Lucia Ferro, Noor Okafor) — ouvert
 
 ## Décisions du propriétaire (2026-11-22)
