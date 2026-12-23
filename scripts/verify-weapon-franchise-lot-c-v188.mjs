@@ -38,6 +38,7 @@ const STEP = 1 / 60;
 function mission(id, extra = {}) {
   const fixture = missionV136({ weapon: named(id), ...extra });
   fixture.engine.player.ammoReserve = Math.max(fixture.engine.player.ammoReserve, 40); // declared injection
+  fixture.engine.syncArsenalFeedsV188(); // the carry limit applies to the injected rounds too (owner RN-12)
   return fixture;
 }
 const run = (engine, frames) => { for (let i = 0; i < frames; i++) engine.update(STEP); };

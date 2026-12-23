@@ -44,8 +44,8 @@
 - [ ] T102 Animations natives : pompe, barillet, bande, réservoir, chambrage de roquette
 - [ ] T103 Chargeurs physiques des armes « box » hors M41A, seulement avec preuve propre au modèle (CSV + V193) — **VP70 fait** (lot B, décision A6) ; M4A3 et F44AA sans preuve, autres inchangés
 - [x] T104 Pont natif hors lot A : cellules (ES-4, plasma, Neuro-Link, N79, P.649, EVI-87, EDS-93), réservoirs Tantalus, bandes L59/Thunderbolt, barillet Frontier, réservoirs Volcan/Type 99 (lot B)
-- [ ] T104b Reste de T104 : cutter et bâton (actions V130), arc et fusil-harpon (réserve récupérable V131), Bolt Gun et harpon sonique (capacité 1 = décision d’équilibrage)
-- [ ] T105 Sons propres par arme, sprites dédiés d’impact et de douilles
+- [x] T104b Bolt gun, arc, fusil-harpon et harpon sonique : un projectile à la fois, charge plafonnée (RN-9 et RN-12, 2026-12-23) ; flèches et harpons restent récupérables. Cutter et bâton gardent leurs actions V130.
+- [ ] T105 Sons : 13 mécanismes de tir ont leur son (2026-12-23, `audio-cues-v188.js`), pas encore un son par arme. Reste : sprites dédiés d’impact et de douilles
 - [x] T106 M41A sous-canon 30 mm natif (contrat V174) — fait au lot C : tir secondaire `m41a-u1-30mm-pump` (Royal Armouries ; U1 à pompe, 4 coups selon la liste *Dark Descent*)
 - [x] T107 Combinaison M41A + M240 de Ripley — fait au lot C (`weapon-266`, flammes du M240 en tir secondaire) ; **Nostromo fait** au lot B (197–199)
 - [ ] T108 Coop : le pont suit le second joueur, non couvert par le parcours Chromium

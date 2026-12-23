@@ -7,16 +7,18 @@ import { AUDIO_CUES_V188, AUDIO_CUE_IDS_V188, renderAudioCueV188, cueForGameEven
 import { AUDIO_SLOTS_V77, AUDIO_MUSIC_FALLBACK_V184, normalizeAudioManifestV77 } from '../src/audio-assets-v77.js';
 import { AudioDirector } from '../src/audio.js';
 import { encodeWaveV132 } from './generate-audio-v132.mjs';
+import { ENEMIES } from '../src/content.js';
+import { getArsenalProfileV188 } from '../src/weapon-arsenal-v188.js';
 import { fixture, tick } from './engine-host-v188.mjs';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
 test('the 40 cues follow the bible §56.4 families and extend the V184 slots', () => {
-  assert.equal(AUDIO_CUES_V188.length, 41); assert.equal(new Set(AUDIO_CUE_IDS_V188).size, 41);
-  assert.equal(AUDIO_CUE_IDS_V188.at(-1), 'container-knock', 'Act III extra cue (bible §5.3)');
+  assert.equal(AUDIO_CUES_V188.length, 61); assert.equal(new Set(AUDIO_CUE_IDS_V188).size, 61);
+  assert.equal(AUDIO_CUE_IDS_V188[40], 'container-knock', 'Act III extra cue (bible §5.3)');
   const families = {}; for (const cue of AUDIO_CUES_V188) families[cue.family] = (families[cue.family] || 0) + 1;
-  assert.deepEqual(families, { tracker: 4, step: 5, door: 5, airlock: 2, lift: 2, alarm: 3, ambience: 4, cry: 8, weapon: 8 });
+  assert.deepEqual(families, { tracker: 4, step: 5, door: 5, airlock: 2, lift: 2, alarm: 3, ambience: 4, cry: 15, weapon: 21 });
   assert.deepEqual(AUDIO_SLOTS_V77.sfx.slice(0, 10), ['shot', 'tracker', 'hit', 'ui', 'alarm', 'checkpoint', 'locked', 'kill', 'pickup', 'victory']);
   assert.deepEqual(AUDIO_SLOTS_V77.sfx.slice(10), AUDIO_CUE_IDS_V188);
   assert.deepEqual(AUDIO_SLOTS_V77.music, ['menu', 'hub', 'mission', 'travel', 'briefing', 'archives', 'alert', 'boss', 'ending', 'calm']);
@@ -64,12 +66,27 @@ test('game events map to cues; castes, weapons and surfaces resolve conservative
   assert.equal(surfaceCueV188({ biome: 'flooded' }), 'step-water');
 });
 
+test('lot B: every creature and synthetic has a voice, a variant keeps the voice of its caste, humans stay silent', () => {
+  const silent = new Set(ENEMIES.filter(enemy => !casteCueV188(enemy)).map(enemy => enemy.name.replace(/^(Albino|Armored|Acid-Blooded|Cryo-Adapted|Vacuum-Adapted|Hive Guard|Apex|Juvenile|Elder|Neuro-Linked) /, '')));
+  assert.deepEqual([...silent].sort(), ['ATARAX Controller', 'Colonial Raider', 'Seegson Security', 'UPP Vanguard', 'Weyland-Yutani Commando']);
+  const named = name => casteCueV188(ENEMIES.find(enemy => enemy.name === name));
+  assert.equal(named('Acid-Blooded Queen'), 'cry-queen'); assert.equal(named('Juvenile Warrior'), 'cry-warrior');
+  assert.equal(named('Praetorian'), 'cry-praetorian'); assert.equal(named('Working Joe'), 'cry-synthetic');
+});
+
+test('lot B: each firing mechanism has its own shot', () => {
+  const shot = id => getArsenalProfileV188(id).audio.shot;
+  assert.deepEqual(['weapon-008-m39-submachine-gun', 'weapon-022-bolt-gun', 'weapon-023-compound-bow', 'weapon-011-m83-sadar', 'weapon-025-plasma-rifle',
+    'weapon-034-sonic-harpoon', 'weapon-009-m42a-scope-rifle', 'weapon-150-l59-minigun', 'weapon-001-m41a-pulse-rifle'].map(shot),
+  ['weapon-smg', 'weapon-bolt', 'weapon-bow', 'weapon-rocket', 'weapon-plasma', 'weapon-sonic', 'weapon-heavy-rifle', 'weapon-rotary', null]);
+});
+
 test('AudioDirector plays a known cue (file or synth) and changes mood without stopping effects', () => {
   const audio = new AudioDirector({ fetchImpl: null, AudioContextCtor: null, AudioCtor: null });
   assert.equal(audio.cue('not-a-cue'), false);
   let fallbacks = 0; audio.playEffect = (id, fallback) => { fallbacks += typeof fallback === 'function' ? 1 : 0; return id; };
   for (const id of AUDIO_CUE_IDS_V188) assert.equal(audio.cue(id), id);
-  assert.equal(fallbacks, 41);
+  assert.equal(fallbacks, 61);
   let stoppedEffects = 0; audio.stopEffects = () => { stoppedEffects++; }; audio.stopMusic = () => {}; audio.playScene = async () => true;
   assert.equal(audio.setMusicMoodV188('alert'), true); assert.equal(audio.scene, 'alert');
   assert.equal(audio.setMusicMoodV188('alert'), false); assert.equal(audio.setMusicMoodV188('nope'), false);

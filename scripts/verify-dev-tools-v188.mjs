@@ -484,7 +484,7 @@ test('finish pass (owner decision of 2026-11-28): every finish derived from its 
     if (index < 40 || index >= 146) { assert.equal(weapon.finishV188, undefined, weapon.id); continue; }
     const base = WEAPONS[index % 40]; assert.equal(weapon.finishV188.baseId, base.id);
     for (const field of ['fireRate', 'magazine', 'reload', 'penetration']) assert.equal(weapon[field], base[field], `${weapon.id}.${field}`);
-    const derived = Math.round(base.damage * (1 + WEAPON_FINISH_BONUS_V188[weapon.mark])), cap = WEAPON_FINISH_CEILING_CAP_V188[weapon.id];
+    const derived = Math.round(base.damage * (1 + WEAPON_FINISH_BONUS_V188[weapon.mark])), cap = weapon.documentedV188 ? NaN : WEAPON_FINISH_CEILING_CAP_V188[weapon.id]; // the cap was set for the old rapid sonic harpoon; its new figures are measured below the ceiling
     assert.equal(weapon.damage, Number.isFinite(cap) ? Math.min(derived, cap) : derived, weapon.id);
   }
   const pass = report.finishesV188; assert.equal(pass.status, 'PROPOSÉ');

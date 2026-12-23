@@ -274,7 +274,7 @@ for (const [id, catalogueCapacity, nativeCapacity] of [
       assert.equal(historical.player.magazineSize, catalogueCapacity);
       assert.equal(engine.player.magazineSize, nativeCapacity);
       const a = engine.player, before = [a.ammo, a.ammoReserve];
-      assert.equal(a.ammo + a.ammoReserve, historical.player.ammo + historical.player.ammoReserve);
+      assert.equal(a.ammo + a.ammoReserve, Math.min(getArsenalProfileV188(weapon).feed.carryLimit ?? Infinity, historical.player.ammo + historical.player.ammoReserve)); // owner RN-12: 12 rockets carried
       const initial = { kind: engine.isArchiveRelayV122(), forge: Boolean(engine.forgeSessionV141),
         weaponId: engine.weaponDescriptorV124(a).id,
         // The browser draw observer stamps this same resolved pose profile ID.

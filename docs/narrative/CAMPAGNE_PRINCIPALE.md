@@ -3745,7 +3745,7 @@ Pour chaque élément à créer, un **lot de génération** type est indiqué :
 
 ### 38.13 Audio — manques
 
-Le dépôt ne contient que 3 musiques et 5 bruitages (compositions originales, `LICENSE_NOTICE.md`).
+Liste d'origine. **État au 2026-12-23 [PARTIEL] V188 :** 61 bruitages de synthèse originaux (`audio-cues-v188.js`), sans extrait des œuvres. Toutes les créatures et tous les synthétiques du catalogue ont une voix par lignée ; les humains restent muets. Treize mécanismes de tir ont leur son. Restent les musiques, les ambiances par pièce, les véhicules, l'interface et les voix.
 
 | Famille | Contenu à créer | Nombre approximatif |
 | --- | --- | --- |

@@ -127,8 +127,7 @@ export function withWeaponActionsV131(Base) {
       if (!aim.active && !actor.aimingV124 && this.performContextualMelee(actor)) return true;
       const thermal = this.thermalWeaponV131(actor, profile);
       if (thermal.overheated) return false;
-      if (!(actor.ammo > 0 || profile.resource === 'arrows' && actor.ammoReserve > 0
-        || profile.resource === 'harpoons' && actor.ammoReserve > 0)) { this.reload(actor); return false; }
+      if (!(actor.ammo > 0)) { this.reload(actor); return false; }
       if (profile.charge && (profile.kind !== 'rotary' || thermal.warm <= 0)) {
         actor.fireClock = profile.charge;
         this.weaponCyclesV131.set(actor, { weaponId: profile.weaponId, kind: 'charge', remaining: profile.charge,
@@ -145,7 +144,6 @@ export function withWeaponActionsV131(Base) {
 
     reload(actor = this.player) {
       const profile = this.weaponActionProfileV131(actor);
-      if (profile?.resource === 'arrows' || profile?.resource === 'harpoons') return false;
       if (profile) this.weaponCyclesV131?.delete(actor);
       return super.reload(actor);
     }
@@ -160,8 +158,7 @@ export function withWeaponActionsV131(Base) {
       const aim = { x: (to.x - from.x) / distance, y: (to.y - from.y) / distance };
       actor.facing = aim.x < 0 ? -1 : 1;
       const thermal = this.thermalWeaponV131(actor, profile);
-      const bag = ['arrows', 'harpoons'].includes(profile.resource);
-      if (thermal.overheated || !(actor.ammo > 0 || bag && actor.ammoReserve > 0)) return false;
+      if (thermal.overheated || !(actor.ammo > 0)) return false;
       if (profile.charge && (profile.kind !== 'rotary' || thermal.warm <= 0)) {
         actor.fireClock = profile.charge;
         this.weaponCyclesV131.set(actor, { weaponId: profile.weaponId, kind: 'charge', remaining: profile.charge,
@@ -179,7 +176,7 @@ export function withWeaponActionsV131(Base) {
       const bag = profile.resource === 'arrows' || profile.resource === 'harpoons';
       const count = profile.pellets || 1;
       if (!this.allowedWeaponV131(actor, true) || this.weaponProjectilesV131.length + count > LIMIT
-        || !(actor.ammo > 0 || bag && actor.ammoReserve > 0)) return false;
+        || !(actor.ammo > 0)) return false;
       const thermal = this.thermalWeaponV131(actor, profile);
       if (thermal.overheated) return false;
       const physical = actor.weaponFeedV167;
@@ -188,7 +185,7 @@ export function withWeaponActionsV131(Base) {
           || weaponFeedReserveRoundsV167(physical) !== actor.ammoReserve) actor.weaponFeedV167 = null;
         else if (!spendAcceptedRoundV167(physical, String(Math.floor(finite(actor.shots) + 1)))) return false;
       }
-      if (actor.ammo > 0) actor.ammo -= 1; else actor.ammoReserve -= 1;
+      actor.ammo -= 1;
       actor.shots = finite(actor.shots) + 1;
       actor.fireClock = profile.interval; actor.actionClock = .22; actor.v52FireClock = .34;
       if (actor.squadMember) actor.actions = finite(actor.actions) + 1;
@@ -455,7 +452,7 @@ export function withWeaponActionsV131(Base) {
       const thermal = this.weaponThermalV131?.get(actor)?.get(profile.weaponId);
       if (thermal?.overheated) return 'SURCHAUFFE';
       if (this.weaponCyclesV131?.get(actor)?.kind === 'charge') return 'CHARGE EN COURS';
-      if (profile.resource === 'arrows' || profile.resource === 'harpoons') return `${profile.resource === 'arrows' ? 'FLÈCHES' : 'HARPONS'} ${finite(actor.ammo) + finite(actor.ammoReserve)}`;
+      if (profile.resource === 'arrows' || profile.resource === 'harpoons') return `${profile.resource === 'arrows' ? 'FLÈCHES' : 'HARPONS'} ${finite(actor.ammo)}/${finite(actor.ammoReserve)}`;
       const label = profile.resource === 'fuel' ? 'CARB' : profile.resource === 'cells' ? 'CELL' : profile.resource === 'canister' ? 'RÉSERV' : 'MUN';
       return `${label} ${finite(actor.ammo)}/${finite(actor.ammoReserve)}${profile.heat ? ` · ${Math.round(finite(thermal?.heat) * 100)}%` : ''}`;
     }

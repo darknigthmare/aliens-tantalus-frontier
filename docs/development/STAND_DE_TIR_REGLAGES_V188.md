@@ -486,3 +486,29 @@ Mêmes conditions : tir tenu de 6 s sur une cible de 5 000 points, puis un Guerr
 | `weapon-324-skeeter-launcher` | 92 | 5 | 67,17 | 80,6 | 1,12 |
 | `weapon-325-mega-grenade` | 105 | 2 | 96,51 | 82,72 | 0,78 |
 | `weapon-326-pulse-bomb` | 160 | 1 | 89,79 | 0 | 0,78 |
+
+## VP70 et armes à projectile unique (23 décembre 2026)
+
+Décisions RN-9 et RN-12 du propriétaire : VP70 à 18 coups ; bolt gun, arc, harpon et harpon sonique chargés d'un projectile à la fois. Dégâts, cadence et rechargement [PROPOSÉ]. Mêmes conditions qu'au-dessus. Aucune de ces armes ne dépasse le M56.
+
+| Arme | Dégâts | Chargeur | DPS tenu avant | DPS tenu après | Rafale | Guerrier (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `weapon-004-vp70-combat-pistol` | 39 | 18 | 147,45 | 138,64 | 184,86 | 0,68 |
+| `weapon-022-bolt-gun` | 150 | 1 | 114,27 | 94,54 | 189,59 | 0 |
+| `weapon-023-compound-bow` | 95 | 1 | 54,41 | 57,87 | — | 1,6 |
+| `weapon-024-harpoon-gun` | 170 | 1 | 144,94 | 80,91 | 216,32 | 0 |
+| `weapon-034-sonic-harpoon` | 165 | 1 | 244,6 | 104,54 | 209,64 | 0 |
+| `weapon-044-vp70-combat-pistol-field` | 41 | 18 | 153,65 | 147,64 | 196,86 | 0,68 |
+| `weapon-062-bolt-gun-field` | 158 | 1 | 121,94 | 99,87 | 200,28 | 0 |
+| `weapon-063-compound-bow-field` | 100 | 1 | 57,08 | 61,21 | — | 1,6 |
+| `weapon-064-harpoon-gun-field` | 179 | 1 | 152,6 | 85,41 | 228,36 | 0 |
+| `weapon-074-sonic-harpoon-field` | 173 | 1 | 259,94 | 109,87 | 220,33 | 0 |
+| `weapon-084-vp70-combat-pistol-veteran` | 43 | 18 | 159,18 | 156,64 | 208,86 | 0,51 |
+| `weapon-102-bolt-gun-veteran` | 165 | 1 | 129,6 | 104,54 | 209,64 | 0 |
+| `weapon-103-compound-bow-veteran` | 105 | 1 | 61,08 | 64,54 | — | 1,6 |
+| `weapon-104-harpoon-gun-veteran` | 187 | 1 | 164,1 | 89,41 | 239,05 | 0 |
+| `weapon-114-sonic-harpoon-veteran` | 182 | 1 | 252,27 | 115,87 | 232,37 | 0 |
+| `weapon-124-vp70-combat-pistol-prototype` | 45 | 18 | 164,35 | 165,64 | 220,86 | 0,51 |
+| `weapon-142-bolt-gun-prototype` | 173 | 1 | 137,27 | 109,87 | 220,33 | 0 |
+| `weapon-143-compound-bow-prototype` | 109 | 1 | 63,75 | 67,21 | — | 1,6 |
+| `weapon-144-harpoon-gun-prototype` | 195 | 1 | 171,77 | 93,41 | 249,75 | 0 |

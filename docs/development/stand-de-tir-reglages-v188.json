@@ -26338,6 +26338,24 @@
     }
    },
    {
+    "id": "weapon-004-vp70-combat-pistol",
+    "after": {
+     "distanceM": 5,
+     "damage": 39,
+     "fireRate": 5.9,
+     "magazine": 18,
+     "reloadCatalogue": 1.5,
+     "observedRate": 5.88,
+     "perHit": 30.81,
+     "burstDps": 184.86,
+     "sustainedDps": 138.64,
+     "warriorTtk": 0.68,
+     "warriorKilled": true,
+     "shotsToKill": 6,
+     "reloadObserved": 1.53
+    }
+   },
+   {
     "id": "weapon-005-m56-smartgun",
     "after": {
      "distanceM": 5,
@@ -26446,6 +26464,78 @@
     }
    },
    {
+    "id": "weapon-022-bolt-gun",
+    "after": {
+     "distanceM": 5,
+     "damage": 150,
+     "fireRate": 1.4,
+     "magazine": 1,
+     "reloadCatalogue": 1.2,
+     "observedRate": null,
+     "perHit": 141.81,
+     "burstDps": 189.59,
+     "sustainedDps": 94.54,
+     "warriorTtk": 0,
+     "warriorKilled": true,
+     "shotsToKill": 1,
+     "reloadObserved": 1.22
+    }
+   },
+   {
+    "id": "weapon-023-compound-bow",
+    "after": {
+     "distanceM": 5,
+     "damage": 95,
+     "fireRate": 2.5,
+     "magazine": 1,
+     "reloadCatalogue": 0.8,
+     "observedRate": null,
+     "perHit": 86.81,
+     "burstDps": null,
+     "sustainedDps": 57.87,
+     "warriorTtk": 1.6,
+     "warriorKilled": true,
+     "shotsToKill": null,
+     "reloadObserved": 0.82
+    }
+   },
+   {
+    "id": "weapon-024-harpoon-gun",
+    "after": {
+     "distanceM": 5,
+     "damage": 170,
+     "fireRate": 1.4,
+     "magazine": 1,
+     "reloadCatalogue": 1.4,
+     "observedRate": null,
+     "perHit": 161.81,
+     "burstDps": 216.32,
+     "sustainedDps": 80.91,
+     "warriorTtk": 0,
+     "warriorKilled": true,
+     "shotsToKill": 1,
+     "reloadObserved": 1.43
+    }
+   },
+   {
+    "id": "weapon-034-sonic-harpoon",
+    "after": {
+     "distanceM": 5,
+     "damage": 165,
+     "fireRate": 1.4,
+     "magazine": 1,
+     "reloadCatalogue": 1.2,
+     "observedRate": null,
+     "perHit": 156.81,
+     "burstDps": 209.64,
+     "sustainedDps": 104.54,
+     "warriorTtk": 0,
+     "warriorKilled": true,
+     "shotsToKill": 1,
+     "reloadObserved": 1.22
+    }
+   },
+   {
     "id": "weapon-042-m41a2-pulse-rifle-field",
     "after": {
      "distanceM": 5,
@@ -26478,6 +26568,24 @@
      "warriorTtk": 0.71,
      "warriorKilled": true,
      "shotsToKill": 4,
+     "reloadObserved": 1.53
+    }
+   },
+   {
+    "id": "weapon-044-vp70-combat-pistol-field",
+    "after": {
+     "distanceM": 5,
+     "damage": 41,
+     "fireRate": 5.9,
+     "magazine": 18,
+     "reloadCatalogue": 1.5,
+     "observedRate": 5.88,
+     "perHit": 32.81,
+     "burstDps": 196.86,
+     "sustainedDps": 147.64,
+     "warriorTtk": 0.68,
+     "warriorKilled": true,
+     "shotsToKill": 6,
      "reloadObserved": 1.53
     }
    },
@@ -26590,6 +26698,78 @@
     }
    },
    {
+    "id": "weapon-062-bolt-gun-field",
+    "after": {
+     "distanceM": 5,
+     "damage": 158,
+     "fireRate": 1.4,
+     "magazine": 1,
+     "reloadCatalogue": 1.2,
+     "observedRate": null,
+     "perHit": 149.81,
+     "burstDps": 200.28,
+     "sustainedDps": 99.87,
+     "warriorTtk": 0,
+     "warriorKilled": true,
+     "shotsToKill": 1,
+     "reloadObserved": 1.22
+    }
+   },
+   {
+    "id": "weapon-063-compound-bow-field",
+    "after": {
+     "distanceM": 5,
+     "damage": 100,
+     "fireRate": 2.5,
+     "magazine": 1,
+     "reloadCatalogue": 0.8,
+     "observedRate": null,
+     "perHit": 91.81,
+     "burstDps": null,
+     "sustainedDps": 61.21,
+     "warriorTtk": 1.6,
+     "warriorKilled": true,
+     "shotsToKill": null,
+     "reloadObserved": 0.82
+    }
+   },
+   {
+    "id": "weapon-064-harpoon-gun-field",
+    "after": {
+     "distanceM": 5,
+     "damage": 179,
+     "fireRate": 1.4,
+     "magazine": 1,
+     "reloadCatalogue": 1.4,
+     "observedRate": null,
+     "perHit": 170.81,
+     "burstDps": 228.36,
+     "sustainedDps": 85.41,
+     "warriorTtk": 0,
+     "warriorKilled": true,
+     "shotsToKill": 1,
+     "reloadObserved": 1.43
+    }
+   },
+   {
+    "id": "weapon-074-sonic-harpoon-field",
+    "after": {
+     "distanceM": 5,
+     "damage": 173,
+     "fireRate": 1.4,
+     "magazine": 1,
+     "reloadCatalogue": 1.2,
+     "observedRate": null,
+     "perHit": 164.81,
+     "burstDps": 220.33,
+     "sustainedDps": 109.87,
+     "warriorTtk": 0,
+     "warriorKilled": true,
+     "shotsToKill": 1,
+     "reloadObserved": 1.22
+    }
+   },
+   {
     "id": "weapon-082-m41a2-pulse-rifle-veteran",
     "after": {
      "distanceM": 5,
@@ -26622,6 +26802,24 @@
      "warriorTtk": 0.71,
      "warriorKilled": true,
      "shotsToKill": 4,
+     "reloadObserved": 1.53
+    }
+   },
+   {
+    "id": "weapon-084-vp70-combat-pistol-veteran",
+    "after": {
+     "distanceM": 5,
+     "damage": 43,
+     "fireRate": 5.9,
+     "magazine": 18,
+     "reloadCatalogue": 1.5,
+     "observedRate": 5.88,
+     "perHit": 34.81,
+     "burstDps": 208.86,
+     "sustainedDps": 156.64,
+     "warriorTtk": 0.51,
+     "warriorKilled": true,
+     "shotsToKill": 5,
      "reloadObserved": 1.53
     }
    },
@@ -26734,6 +26932,78 @@
     }
    },
    {
+    "id": "weapon-102-bolt-gun-veteran",
+    "after": {
+     "distanceM": 5,
+     "damage": 165,
+     "fireRate": 1.4,
+     "magazine": 1,
+     "reloadCatalogue": 1.2,
+     "observedRate": null,
+     "perHit": 156.81,
+     "burstDps": 209.64,
+     "sustainedDps": 104.54,
+     "warriorTtk": 0,
+     "warriorKilled": true,
+     "shotsToKill": 1,
+     "reloadObserved": 1.22
+    }
+   },
+   {
+    "id": "weapon-103-compound-bow-veteran",
+    "after": {
+     "distanceM": 5,
+     "damage": 105,
+     "fireRate": 2.5,
+     "magazine": 1,
+     "reloadCatalogue": 0.8,
+     "observedRate": null,
+     "perHit": 96.81,
+     "burstDps": null,
+     "sustainedDps": 64.54,
+     "warriorTtk": 1.6,
+     "warriorKilled": true,
+     "shotsToKill": null,
+     "reloadObserved": 0.82
+    }
+   },
+   {
+    "id": "weapon-104-harpoon-gun-veteran",
+    "after": {
+     "distanceM": 5,
+     "damage": 187,
+     "fireRate": 1.4,
+     "magazine": 1,
+     "reloadCatalogue": 1.4,
+     "observedRate": null,
+     "perHit": 178.81,
+     "burstDps": 239.05,
+     "sustainedDps": 89.41,
+     "warriorTtk": 0,
+     "warriorKilled": true,
+     "shotsToKill": 1,
+     "reloadObserved": 1.43
+    }
+   },
+   {
+    "id": "weapon-114-sonic-harpoon-veteran",
+    "after": {
+     "distanceM": 5,
+     "damage": 182,
+     "fireRate": 1.4,
+     "magazine": 1,
+     "reloadCatalogue": 1.2,
+     "observedRate": null,
+     "perHit": 173.81,
+     "burstDps": 232.37,
+     "sustainedDps": 115.87,
+     "warriorTtk": 0,
+     "warriorKilled": true,
+     "shotsToKill": 1,
+     "reloadObserved": 1.22
+    }
+   },
+   {
     "id": "weapon-122-m41a2-pulse-rifle-prototype",
     "after": {
      "distanceM": 5,
@@ -26766,6 +27036,24 @@
      "warriorTtk": 0.71,
      "warriorKilled": true,
      "shotsToKill": 4,
+     "reloadObserved": 1.53
+    }
+   },
+   {
+    "id": "weapon-124-vp70-combat-pistol-prototype",
+    "after": {
+     "distanceM": 5,
+     "damage": 45,
+     "fireRate": 5.9,
+     "magazine": 18,
+     "reloadCatalogue": 1.5,
+     "observedRate": 5.88,
+     "perHit": 36.81,
+     "burstDps": 220.86,
+     "sustainedDps": 165.64,
+     "warriorTtk": 0.51,
+     "warriorKilled": true,
+     "shotsToKill": 5,
      "reloadObserved": 1.53
     }
    },
@@ -26875,6 +27163,60 @@
      "warriorKilled": true,
      "shotsToKill": 8,
      "reloadObserved": 1.8
+    }
+   },
+   {
+    "id": "weapon-142-bolt-gun-prototype",
+    "after": {
+     "distanceM": 5,
+     "damage": 173,
+     "fireRate": 1.4,
+     "magazine": 1,
+     "reloadCatalogue": 1.2,
+     "observedRate": null,
+     "perHit": 164.81,
+     "burstDps": 220.33,
+     "sustainedDps": 109.87,
+     "warriorTtk": 0,
+     "warriorKilled": true,
+     "shotsToKill": 1,
+     "reloadObserved": 1.22
+    }
+   },
+   {
+    "id": "weapon-143-compound-bow-prototype",
+    "after": {
+     "distanceM": 5,
+     "damage": 109,
+     "fireRate": 2.5,
+     "magazine": 1,
+     "reloadCatalogue": 0.8,
+     "observedRate": null,
+     "perHit": 100.81,
+     "burstDps": null,
+     "sustainedDps": 67.21,
+     "warriorTtk": 1.6,
+     "warriorKilled": true,
+     "shotsToKill": null,
+     "reloadObserved": 0.82
+    }
+   },
+   {
+    "id": "weapon-144-harpoon-gun-prototype",
+    "after": {
+     "distanceM": 5,
+     "damage": 195,
+     "fireRate": 1.4,
+     "magazine": 1,
+     "reloadCatalogue": 1.4,
+     "observedRate": null,
+     "perHit": 186.81,
+     "burstDps": 249.75,
+     "sustainedDps": 93.41,
+     "warriorTtk": 0,
+     "warriorKilled": true,
+     "shotsToKill": 1,
+     "reloadObserved": 1.43
     }
    }
   ]

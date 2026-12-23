@@ -108,7 +108,7 @@ export function withArsenalFeedsV188(Base) {
       return actor.arsenalFeedV188;
     }
 
-    /** Reconcile one actor with its numeric ammunition. Never creates rounds. */
+    /** Reconcile one actor with its numeric ammunition. Never creates rounds; drops what exceeds the carry limit. */
     syncArsenalFeedV188(actor) {
       const role = this.arsenalRoleV188(actor);
       if (!role) return null;
@@ -129,6 +129,10 @@ export function withArsenalFeedsV188(Base) {
         actor.ammoReserve = total - actor.ammo;
         this.arsenalStatsV188.capacityNormalized++;
         if (actor.arsenalFeedV188) delete actor.arsenalFeedV188;
+      }
+      const limit = profile.feed.carryLimit;
+      if (limit && !reloading && rounds(actor.ammo) + rounds(actor.ammoReserve) > limit) {
+        actor.ammoReserve = Math.max(0, limit - rounds(actor.ammo)); // owner RN-12: nobody carries 200 rockets
       }
       let record = actor.arsenalFeedV188;
       if (record && (record.weaponId !== profile.weaponId || !validateSpecialFeedV171(record.feed))) record = null;

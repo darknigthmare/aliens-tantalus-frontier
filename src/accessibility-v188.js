@@ -47,6 +47,10 @@ const SOUND_CAPTIONS = Object.freeze({
   'cry-runner': ['[Cri de rôdeur]', '[Runner cry]'], 'cry-spitter': ['[Cracheur, gargouillement]', '[Spitter gurgle]'],
   'cry-crusher': ['[Grondement de Crusher]', '[Crusher roar]'], 'cry-queen': ['[Hurlement de la Reine]', '[Queen shriek]'],
   'cry-facehugger': ['[Grattements rapides]', '[Fast skittering]'], 'cry-chestburster': ['[Cri aigu]', '[High-pitched shriek]'],
+  'cry-praetorian': ['[Rugissement de Prétorien]', '[Praetorian roar]'], 'cry-lurker': ['[Souffle tapi]', '[Lurking breath]'],
+  'cry-neomorph': ['[Cri de Néomorphe]', '[Neomorph screech]'], 'cry-pathogen': ['[Râle humide]', '[Wet rattle]'],
+  'cry-beast': ['[Grondement animal]', '[Animal growl]'], 'cry-synthetic': ['[Voix synthétique abîmée]', '[Damaged synthetic voice]'],
+  'cry-ovomorph': ['[Un œuf s’ouvre]', '[An egg opens]'],
   'weapon-dry-fire': ['[Clic à vide]', '[Dry fire click]']
 });
 export const CAPTIONED_SOUNDS_V188 = Object.freeze(Object.keys(SOUND_CAPTIONS));

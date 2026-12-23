@@ -1,4 +1,4 @@
-// V188 — 40 priority sound cues (bible §53.2, list §56.4). Original offline
+// V188 — 40 priority sound cues (bible §53.2, list §56.4) and lot B (§38.13: weapons, castes). Original offline
 // synthesis for Tantalus Frontier: no samples, no melody or sound taken from a
 // film, game or commercial library. Deterministic, rendered by
 // scripts/generate-audio-v188.mjs into assets/audio/sfx/<id>.wav.
@@ -55,7 +55,28 @@ export const AUDIO_CUES_V188 = Object.freeze([
   cue('weapon-reload', 'weapon', .5, 18877, { clack: 2 }),
   cue('weapon-dry-fire', 'weapon', .12, 18878, { clack: 1 }),
   // Act III (bible §5.3): a sealed container knocking from inside.
-  cue('container-knock', 'door', 1.3, 18881, { f: 70, knock: 1 })
+  cue('container-knock', 'door', 1.3, 18881, { f: 70, knock: 1 }),
+  // Lot B (2026-12-23) — weapon mechanisms that shared one shot sound, castes that were silent.
+  cue('weapon-smg', 'weapon', .3, 18901, { f: 190, rounds: 3 }),
+  cue('weapon-heavy-rifle', 'weapon', .7, 18902, { f: 105, rounds: 1, tail: 1 }),
+  cue('weapon-rotary', 'weapon', .5, 18903, { f: 135, rounds: 8 }),
+  cue('weapon-bolt', 'weapon', .4, 18904, { f: 95, pneumatic: 1 }),
+  cue('weapon-bow', 'weapon', .45, 18905, { f: 118, twang: 1 }),
+  cue('weapon-rocket', 'weapon', 1.1, 18906, { whoosh: 1 }),
+  cue('weapon-plasma', 'weapon', .42, 18907, { f: 620, beam: 1 }),
+  cue('weapon-laser', 'weapon', .3, 18908, { f: 1250, beam: .4 }),
+  cue('weapon-electric', 'weapon', .4, 18909, { arc: 1 }),
+  cue('weapon-sonic', 'weapon', .5, 18910, { f: 230, beam: 1.6 }),
+  cue('weapon-spray', 'weapon', .5, 18911, { spray: 1 }),
+  cue('weapon-throw', 'weapon', .3, 18912, { toss: 1 }),
+  cue('weapon-swing', 'weapon', .26, 18913, { toss: 1, blade: 1 }),
+  cue('cry-praetorian', 'cry', 1.2, 18921, { f: 260, hiss: .5 }),
+  cue('cry-lurker', 'cry', .8, 18922, { f: 600, hiss: .95, breath: 1 }),
+  cue('cry-neomorph', 'cry', .75, 18923, { f: 980, hiss: .45, breath: 1 }),
+  cue('cry-pathogen', 'cry', 1.1, 18924, { f: 170, hiss: .5, gurgle: 1 }),
+  cue('cry-beast', 'cry', .9, 18925, { f: 110, hiss: .35, gurgle: 1 }),
+  cue('cry-synthetic', 'cry', .9, 18926, { f: 150, hiss: .08, machine: 1 }),
+  cue('cry-ovomorph', 'cry', 1.2, 18927, { f: 65, hiss: .3, gurgle: 1, opening: 1 })
 ]);
 
 export const AUDIO_CUE_IDS_V188 = Object.freeze(AUDIO_CUES_V188.map(entry => entry.id));
@@ -131,10 +152,17 @@ export function renderAudioCueV188(id, sampleRate = 22050) {
       }
       case 'cry': {
         const shape = Math.sin(Math.PI * Math.min(1, t / d)) ** .7;
+        if (score.machine) { // three flat syllables of a damaged voice box, no words
+          const syllable = t % .3, step = 1 + .12 * Math.floor(t / .3);
+          v = (.3 * Math.sign(Math.sin(tau * f * step * t)) * (.6 + .4 * Math.sin(tau * 41 * t)) + .06 * high) * env(syllable, .22, .015);
+          break;
+        }
         const pitch = f * (1 + .25 * Math.sin(tau * 2.5 * t / d) - .2 * t / d);
         v = shape * (.32 * Math.sin(tau * pitch * t + 2 * Math.sin(tau * pitch * .5 * t))
           + score.hiss * .45 * high + (score.gurgle ? .2 * low * Math.sin(tau * 23 * t) : 0)
-          + (score.skitter ? .3 * high * (Math.sin(tau * 38 * t) > .6 ? 1 : 0) : 0));
+          + (score.skitter ? .3 * high * (Math.sin(tau * 38 * t) > .6 ? 1 : 0) : 0)
+          + (score.breath ? .35 * high * Math.sin(Math.PI * t / d) * (.5 + .5 * Math.sin(tau * 7 * t)) : 0));
+        if (score.opening) v = .5 * low * (.4 + .6 * Math.abs(Math.sin(tau * 2.4 * t))) * env(t, d, .1) + .3 * v;
         break;
       }
       case 'weapon': {
@@ -144,11 +172,21 @@ export function renderAudioCueV188(id, sampleRate = 22050) {
           for (const start of hits) { const a = t - start; if (a >= 0) v += .8 * high * Math.exp(-a * 90) + .3 * Math.sin(tau * 1800 * a) * Math.exp(-a * 70); }
           break;
         }
+        if (score.pneumatic) { v = .7 * Math.sin(tau * (f - 60 * t) * t) * Math.exp(-t * 16) + .5 * high * Math.exp(-t * 28) + .22 * low * Math.exp(-t * 6)
+          + (t > .22 ? .4 * high * Math.exp(-(t - .22) * 80) : 0); break; }
+        if (score.twang) { v = (.5 * Math.sin(tau * f * t) + .25 * Math.sin(tau * f * 2.02 * t) + .12 * Math.sin(tau * f * 3.05 * t)) * Math.exp(-t * 11)
+          + .35 * high * Math.exp(-t * 70); break; }
+        if (score.whoosh) { v = .7 * Math.sin(tau * 62 * t) * Math.exp(-t * 14) + (.5 * high + .4 * low) * Math.min(1, t / .05) * Math.exp(-t * 2.6); break; }
+        if (score.beam) { const drop = f * (1 - .45 * t / d); v = (.4 * Math.sin(tau * drop * t + score.beam * 3 * Math.sin(tau * drop * .51 * t)) + .1 * high) * env(t, d, .006) * Math.exp(-t * 5); break; }
+        if (score.arc) { v = (n > .55 ? high : .12 * high) * (.5 + .5 * Math.sign(Math.sin(tau * 53 * t))) * env(t, d, .003) + .2 * Math.sign(Math.sin(tau * 100 * t)) * Math.exp(-t * 7); break; }
+        if (score.spray) { v = (.35 * high + .5 * low * Math.sin(tau * 19 * t)) * env(t, d, .03); break; }
+        if (score.toss) { v = (.5 * high + .4 * low) * Math.sin(Math.PI * t / d) ** 3 + (score.blade ? .1 * Math.sin(tau * 2100 * t) * Math.exp(-t * 18) : 0); break; }
         const gap = d / (score.rounds + 1);
         for (let round = 0; round < score.rounds; round++) {
           const a = t - round * gap; if (a < 0) continue;
           v += (.5 * high * Math.exp(-a * (score.spread ? 22 : 45)) + .45 * Math.sin(tau * (f - 80 * a) * a) * Math.exp(-a * 24));
         }
+        if (score.tail) v += .9 * low * Math.exp(-t * 5) + .5 * Math.sin(tau * 58 * t) * Math.exp(-t * 6);
         if (score.thump) v += .6 * Math.sin(tau * (f - 30 * t) * t) * Math.exp(-t * 7) + .3 * low * Math.exp(-t * 5);
         break;
       }
@@ -165,13 +203,19 @@ export function renderAudioCueV188(id, sampleRate = 22050) {
 
 // —— Event → cue mapping (pure). Unknown events give no cue. ——
 const CASTE_CUES = [
+  [/ovomorph|\begg\b/i, 'cry-ovomorph'], [/praetorian/i, 'cry-praetorian'], [/neomorph/i, 'cry-neomorph'],
+  [/deacon|protomorph|pathogen|abomination|trilobite|offspring/i, 'cry-pathogen'],
+  [/working joe|combat synthetic|androïde|android/i, 'cry-synthetic'], [/\bhost\b|korari|vermin|reef predator|newborn/i, 'cry-beast'],
+  [/lurker|stalker|monica|specimen six|\bcrawler\b/i, 'cry-lurker'],
   [/queen|reine|royal/i, 'cry-queen'], [/crusher|charger|bélier/i, 'cry-crusher'], [/facehugger|parasite|hugger/i, 'cry-facehugger'],
   [/chestburster|juvenile|burster/i, 'cry-chestburster'], [/spitter|acid|cracheur/i, 'cry-spitter'],
-  [/runner|rôdeur|pouncer|prowler/i, 'cry-runner'], [/warrior|guerrier|soldier/i, 'cry-warrior'], [/drone|xeno|xénomorphe|alien/i, 'cry-drone']
+  [/runner|rôdeur|pouncer|prowler/i, 'cry-runner'], [/warrior|guerrier|soldier|ravager|salvage hive|atarax ripper|crucible hunter/i, 'cry-warrior'], [/carrier|boiler/i, 'cry-spitter'], [/drone|xeno|xénomorphe|alien/i, 'cry-drone']
 ];
 export function casteCueV188(enemy) {
   const text = [enemy?.family, enemy?.profileId, enemy?.behaviorProfile, enemy?.name, enemy?.id].filter(Boolean).join(' ');
-  for (const [pattern, id] of CASTE_CUES) if (pattern.test(text)) return id;
+  // A variant (« Acid-Blooded Queen », « Juvenile Drone ») keeps the voice of its caste.
+  const caste = text.replace(/acid[- ]blooded|juvenile[- ](?=\w)/gi, '');
+  for (const [pattern, id] of CASTE_CUES) if (pattern.test(caste)) return id;
   return null;
 }
 
@@ -179,7 +223,8 @@ export function weaponCueV188(weaponId = '', weaponClass = '') {
   const text = `${weaponId} ${weaponClass}`.toLowerCase();
   if (/flame|incinerator/.test(text)) return 'weapon-flamethrower';
   if (/smartgun|m56/.test(text)) return 'weapon-smartgun';
-  if (/shotgun|pompe|m37|m39/.test(text)) return 'weapon-shotgun';
+  if (/m39|submachine/.test(text)) return 'weapon-smg';
+  if (/shotgun|pompe|m37/.test(text)) return 'weapon-shotgun';
   if (/pistol|m4a3|revolver/.test(text)) return 'weapon-pistol';
   if (/m41a|pulse|rifle/.test(text)) return 'weapon-m41a-burst';
   return null;
@@ -223,7 +268,7 @@ export function surfaceCueV188({ template = '', biome = '', hive = false, wet = 
 export function shotCueV188(player, weapon) {
   if (player?.weaponMode === 'secondary') return 'weapon-pistol';
   const id = weaponCueV188(weapon?.id || '', weapon?.class || weapon?.category || '');
-  return ['weapon-pistol', 'weapon-shotgun', 'weapon-smartgun'].includes(id) ? id : null;
+  return ['weapon-pistol', 'weapon-shotgun', 'weapon-smartgun', 'weapon-smg'].includes(id) ? id : null;
 }
 
 export const FOOTSTEP_STRIDE_V188 = 72; // px of grounded travel between two steps

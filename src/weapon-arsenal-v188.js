@@ -138,7 +138,9 @@ export const ARSENAL_FEED_TEMPLATES_V188 = freeze({
 const BRIDGED_BASES = freeze({
   'weapon-005-m56-smartgun': 'belt', 'weapon-006-m240-incinerator-unit': 'tank',
   'weapon-007-m37a2-pump-shotgun': 'tube', 'weapon-010-m6b-rocket-launcher': 'single',
-  'weapon-011-m83-sadar': 'single', 'weapon-012-m5-rpg': 'single', 'weapon-022-bolt-gun': 'single', /* owner RN-9 */ 'weapon-021-357-magnum-revolver': 'cylinder',
+  'weapon-011-m83-sadar': 'single', 'weapon-012-m5-rpg': 'single', // Owner RN-9 and RN-12 (2026-12-23): one projectile at a time.
+  'weapon-022-bolt-gun': 'single', 'weapon-023-compound-bow': 'single', 'weapon-024-harpoon-gun': 'single', 'weapon-034-sonic-harpoon': 'single',
+  'weapon-021-357-magnum-revolver': 'cylinder',
   'weapon-194-hicks-ithaca-37-shotgun': 'tube', 'weapon-195-sevastopol-pump-shotgun': 'tube',
   'weapon-196-sevastopol-flamethrower': 'tank',
   // Lot B (T104): the CSV-recorded non-box feeds outside Lot A. Capacities stay the catalogue values.
@@ -152,12 +154,9 @@ const BRIDGED_BASES = freeze({
     .map(weapon => [weapon.id, weapon.feedV188.kind]))
 });
 /** Recorded, deliberately NOT bridged (see ARSENAL_COMPLETION_V188.md): the stun baton spends no charge
- * (V130 contact action), the cutting torch is a V130 tool, arrows and harpoons are V131 recoverable
- * projectiles fed from the reserve, and a one-round sonic harpoon would be a balance change. */
+ * (V130 contact action), the cutting torch is a V130 tool. */
 export const ARSENAL_UNBRIDGED_SPECIAL_FEEDS_V188 = freeze({
-  'weapon-033-stun-baton': 'v130-contact-action-spends-no-charge', 'weapon-029-cutting-torch': 'v130-tool-action',
-  'weapon-023-compound-bow': 'v131-recoverable-arrows-from-reserve', 'weapon-024-harpoon-gun': 'v131-recoverable-harpoons-from-reserve',
-  'weapon-034-sonic-harpoon': 'single-capacity-would-change-balance-owner-decision'
+  'weapon-033-stun-baton': 'v130-contact-action-spends-no-charge', 'weapon-029-cutting-torch': 'v130-tool-action'
 });
 export { ARSENAL_PLACEHOLDER_CATEGORIES_V188 };
 /** Lot C: a status applied by a thrown device or a secondary flame jet needs a V131 profile to tick; the M240
@@ -166,6 +165,10 @@ export const ARSENAL_STATUS_CARRIER_V188 = 'weapon-006-m240-incinerator-unit';
 /** Thrown devices (lot C): catalogue id → { radius, fuse, status }, all [PROPOSÉ]. */
 export const ARSENAL_THROWN_DEVICES_V188 = freeze(Object.fromEntries(WEAPON_CATALOG_ADDITIONS_V188
   .filter(weapon => weapon.thrownDeviceV188).map(weapon => [weapon.id, { ...weapon.thrownDeviceV188 }])));
+/** Owner RN-12 (2026-12-23): what a Marine carries for a one-projectile weapon, the loaded one included. 12 rockets and
+ * 24 bolts are the owner's figures; 24 arrows and 12 harpoons follow them [PROPOSÉ]. */
+export const ARSENAL_CARRY_V188 = freeze({ rocket: 12, 'weapon-022-bolt-gun': 24, 'weapon-023-compound-bow': 24,
+  'weapon-024-harpoon-gun': 12, 'weapon-034-sonic-harpoon': 12 });
 /** Capacities that the feed mechanism (or the CSV) settles; others keep the catalogue value. */
 const CAPACITY_RULES = freeze({
   single: { capacity: 1, source: 'mechanism: one projectile per tube (CSV Alimentation=single)' },
@@ -221,10 +224,24 @@ export function arsenalShotCueV188(profile) {
   if (!profile) return null;
   const kind = profile.fire.actionKind, mechanism = profile.vfx.mechanism;
   if (kind === 'stream' || mechanism === 'flamethrower') return 'weapon-flamethrower';
-  if (['rocket', 'launcher'].includes(kind) || mechanism === 'gel-projectile') return 'weapon-m41a-grenade';
-  if (profile.baseId === 'weapon-005-m56-smartgun') return 'weapon-smartgun';
+  if (kind === 'arrow') return 'weapon-bow';
+  if (kind === 'bolt') return /sonic/.test(profile.baseId) ? 'weapon-sonic' : 'weapon-bolt';
+  if (kind === 'rocket') return 'weapon-rocket';
+  if (kind === 'launcher' || mechanism === 'gel-projectile') return 'weapon-m41a-grenade';
+  if (/smart-?gun/.test(profile.baseId)) return 'weapon-smartgun';
   if (kind === 'scatter' || /shotgun/.test(mechanism)) return 'weapon-shotgun';
+  const family = catalogue.get(profile.weaponId)?.family, name = profile.baseId;
+  if (/sound-cannon/.test(name)) return 'weapon-sonic';
+  if (kind === 'laser' || /laser|directed-particle/.test(name)) return 'weapon-laser';
+  if (family === 'energy') return 'weapon-plasma';
+  if (family === 'electric') return 'weapon-electric';
+  if (['acid', 'cryo', 'chemical'].includes(family)) return 'weapon-spray';
+  if (family === 'explosive') return 'weapon-throw';
+  if (family === 'melee') return 'weapon-swing';
+  if (kind === 'rotary' || family === 'sentry' || /minigun/.test(name)) return 'weapon-rotary';
   if (['pistol', 'revolver'].includes(profile.held.type) || mechanism === 'revolver') return 'weapon-pistol';
+  if (/submachine|smg|mp11|p9/.test(name)) return 'weapon-smg';
+  if (/scope|sniper|marksman|dmr|anti-materiel|gauss|railgun/.test(name)) return 'weapon-heavy-rifle';
   return null; // legacy 'shot' (M41A keeps its historical single-shot sound)
 }
 
@@ -254,6 +271,7 @@ function feedFor(weapon, baseId, presentation) {
     detachableMagazine: detachable.detachable === true,
     detachableReason: detachable.reason,
     worldPickup: detachable.detachable === true ? 'v168-dropped-magazine-recovery' : 'none-non-detachable-or-unreviewed',
+    carryLimit: bridge === 'single' ? ARSENAL_CARRY_V188[baseId] || ARSENAL_CARRY_V188.rocket : null,
     nativeBridge: bridge, bridgeTemplateId: bridge ? ARSENAL_FEED_TEMPLATES_V188[bridge] : null,
     pumpCycleSeconds: bridge === 'tube' ? PUMP_CYCLE_SECONDS : null
   };

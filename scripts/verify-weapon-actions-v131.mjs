@@ -279,7 +279,7 @@ test('bow draw is a real delayed transaction, freezes while paused and launches 
   assert.equal(actor.ammo, ammo - 1); assert.equal(actor.shots, 1); assert.equal(engine.weaponProjectilesV131.length, 1);
   const arrow = engine.weaponProjectilesV131[0], vy = arrow.vy; physics(engine, .2);
   assert.ok(arrow.vy > vy); assert.equal(arrow.kind, 'arrow'); assert.equal(engine.weaponEffectsV124.casings.length, 0);
-  assert.equal(engine.reload(actor), false); noGenericBullets(subject);
+  assert.equal(engine.reload(actor), true, "the next arrow is nocked by a reload (owner RN-12)"); noGenericBullets(subject);
 });
 
 test('a bow charge interrupted by real field work, injury, ladder or a changed weapon spends no arrow', () => {

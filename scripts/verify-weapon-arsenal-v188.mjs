@@ -103,7 +103,7 @@ test('feed policy: physical detachable magazines stay limited to the reviewed M4
       assert.equal(profile.feed.kind, profile.feed.nativeBridge, 'the bridge follows the recorded feed: ' + profile.weaponId);
     }
   }
-  assert.equal(ARSENAL_BRIDGED_WEAPON_IDS_V188.length, 105); // 31 Lot-A ids + lot B (T104 bases with finishes, bridged franchise rows) + 19 bridged lot-C rows + 7 of lot D + the 4 bolt guns (owner RN-9)
+  assert.equal(ARSENAL_BRIDGED_WEAPON_IDS_V188.length, 116); // 31 Lot-A ids + lot B (T104 bases with finishes, bridged franchise rows) + 19 bridged lot-C rows + 7 of lot D + the 4 bolt guns, 4 bows, 4 harpoon guns and 3 sonic harpoons (owner RN-9, RN-12)
   assert.equal(getArsenalProfileV188('weapon-011-m83-sadar').feed.runtimeCapacity, 1);
   assert.equal(getArsenalProfileV188('weapon-021-357-magnum-revolver').feed.runtimeCapacity, 6);
   assert.equal(getArsenalProfileV188('weapon-005-m56-smartgun').vfx.ejection, 'none-caseless');
@@ -137,18 +137,32 @@ test('tube: one pump per accepted shot, shell-by-shell reload keeps inserted she
   } finally { engine.dispose?.(); }
 });
 
-test('single-shot launcher: mechanism capacity is one rocket, the surplus moves to reserve, total conserved', () => {
+test('single-shot launcher: mechanism capacity is one rocket, twelve rockets carried, total conserved while firing and reloading', () => {
   const { engine } = mission('weapon-011-m83-sadar');
   try {
     const actor = engine.player;
-    assert.equal(actor.magazineSize, 1); assert.equal(actor.ammo, 1);
-    const start = total(actor);
+    run(engine, 1); assert.equal(actor.magazineSize, 1); assert.equal(actor.ammo, 1);
+    const start = total(actor); assert.equal(start, 12, 'owner RN-12: twelve rockets carried, the loaded one included');
+    actor.ammoReserve += 60; run(engine, 1); assert.equal(total(actor), 12, 'a supply crate fills the load, it does not exceed it');
     assert.equal(fireUntil(engine, 1), 1);
     run(engine, 200); assert.equal(actor.ammo, 0); engine.reload(actor); run(engine, 400);
     assert.equal(actor.ammo, 1, 'one rocket re-chambered'); assert.equal(total(actor), start - 1);
     const state = engine.getArsenalStateV188();
     assert.ok(state.stats.trails > 0, 'rocket smoke trail'); assert.ok(state.stats.explosions >= 1, 'explosion VFX on impact');
   } finally { engine.dispose?.(); }
+});
+
+test('bow, harpoons and bolt gun: one projectile at a time, a reload between two shots, bounded load (owner RN-9, RN-12)', () => {
+  for (const [id, carried] of [['weapon-022-bolt-gun', 24], ['weapon-023-compound-bow', 24], ['weapon-024-harpoon-gun', 12], ['weapon-034-sonic-harpoon', 12]]) {
+    const { engine } = mission(id);
+    try {
+      const actor = engine.player; run(engine, 1);
+      assert.deepEqual([actor.magazineSize, actor.ammo, total(actor)], [1, 1, carried], id);
+      assert.equal(fireUntil(engine, 1), 1, id); run(engine, 60);
+      assert.equal(actor.ammo, 0, id); assert.equal(engine.fire(actor), false, id + ' cannot fire from the quiver');
+      run(engine, 200); assert.equal(actor.ammo, 1, id + ' the refused shot started the reload'); assert.equal(total(actor), carried - 1, id);
+    } finally { engine.dispose?.(); }
+  }
 });
 
 test('cylinder, belt and tank reloads conserve ammunition through completion and interruption', () => {
