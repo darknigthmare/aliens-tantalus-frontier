@@ -3756,6 +3756,14 @@ Toutes ces missions se jouaient entre les mêmes parois grises calculées. Les s
 - *Aliens* (1986) : Vasquez a son bandeau rouge et le M56 sur harnais, Drake le M56 tête nue, Hicks et Hudson leur armure ; Apone porte l'armure de Hicks, faute de pièces à son nom.
 
 Test : `scripts/verify-place-walls-v188.mjs`.
+
+#### Équipage nommé peint et emmanchures (2026-12-23)
+
+Les seize membres d'équipage étaient dessinés en aplats de couleur sur le corps articulé, en attendant des planches séparées (Q-M5). Chacun porte maintenant sa propre tête, découpée dans sa planche de mission, et les vêtements de la garde-robe les plus proches de cette planche, teints à ses couleurs (`src/crew-painted-v188.js`). Le choix des vêtements et les teintes sont [PROPOSÉ] ; les insignes de grade ne sont pas repris. Aucune image n'a été générée. Si une image manque, l'ancien dessin reste affiché.
+
+Toutes les tenues de la garde-robe découpées avec une emmanchure ouverte laissaient voir un trou à l'épaule, y compris sur le joueur : la manche part maintenant de l'emmanchure et passe devant le torse (`src/player-modular-rig-v126.js`).
+
+Tests : `scripts/verify-crew-painted-v188.mjs`, `scripts/verify-squad-motion-rig-v188.mjs`.
 ### 38.12 Gameplay et systèmes — manques
 
 | Système | Statut |

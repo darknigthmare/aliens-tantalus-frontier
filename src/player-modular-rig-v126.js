@@ -346,7 +346,8 @@ function armMatrix(p,from,to,width,facing) {
   const c=wx*along*uy-wy*across*ux,d=wy*along*uy+wx*across*ux;
   return {a,b,c,d,e:from.x-a*p.proximal.x-c*p.proximal.y,f:from.y-b*p.proximal.x-d*p.proximal.y};
 }
-function drawLayer(ctx,images,l) {
+const ARMHOLE=/^torso-(smartgunner-v129|.*-v1(65|8\d))$/;
+function drawLayer(ctx,images,l,dye=null) {
   ctx.save();
   if(l.clipPolygon) {
     const poly=l.clipPolygon.map(p=>transformPoint(l.clipMatrix,p));
@@ -356,7 +357,9 @@ function drawLayer(ctx,images,l) {
   }
   const {a,b,c,d,e,f}=l.matrix,s=l.sourceRect;
   ctx.transform(a,b,c,d,e,f);
-  ctx.drawImage(resolveSpriteDrawableV134(imageFrom(images, l.imageKey)),s.x,s.y,s.width,s.height,s.x,s.y,s.width,s.height);
+  const dyed=dye?.(l,imageFrom(images,l.imageKey)); // clothes of a named crew member (crew-painted-v188.js)
+  if(dyed)ctx.drawImage(dyed,s.x,s.y,s.width,s.height);
+  else ctx.drawImage(resolveSpriteDrawableV134(imageFrom(images, l.imageKey)),s.x,s.y,s.width,s.height,s.x,s.y,s.width,s.height);
   ctx.restore();
 }
 
@@ -386,20 +389,25 @@ export function drawPlayerModularRigV126(ctx,options={}) {
   const arms=resolvePlayerArmPoseV125(bodyRig,weaponPose);
   if(!arms)return {...resolved,drawn:false,fallback:true,reason:'arm-pose-invalid',fallbackReason:'arm-pose-invalid',layers:[]};
   const layers=[];
-  const draw=l=>{drawLayer(ctx,options.images,l);layers.push(l);};
+  const draw=l=>{drawLayer(ctx,options.images,l,options.identityV188?.dye);layers.push(l);};
   // V188 (owner decision Q-M5): an optional identity painter replaces the
   // bare head, helmet, mask, torso and arm pieces of a named squad mate with
   // its own likeness, in the same slots, order and solved geometry. Absent,
   // nothing below changes.
   const identity=options.identityV188 && resolved.layers.some(l=>l.id==='bare-head') ? options.identityV188 : null;
+  const torsoLayer=resolved.layers.find(l=>l.id==='torso'), torsoArt=torsoLayer && getPlayerCostumeTorsoV165(torsoLayer.itemId,bodyRig.facing,resolved.anatomical?.family)?.part;
+  const aperture=name=>torsoArt?.apertures?.[name] ? transformPoint(torsoLayer.matrix,torsoArt.apertures[name]) : null;
+  // Wardrobe torsos (V165 and later) are cut with an open armhole: the sleeve fills it and goes in front, not behind.
+  const openArmhole=!identity?.drawArm && ARMHOLE.test(torsoLayer?.itemId || ''), armhole=openArmhole ? aperture('arm') : null;
   const drawArm=(side,kind)=>{
     const arm=arms[side],isHand=kind==='hand';
     const type=isHand?(hasAction?options.handPose.handKinds?.[side]==='grip'?'grip':'service'
       :!hasWeapon || arm.service?'service':'grip'):kind;
     const p=resolved.armParts[side][type];
-    const from=kind==='upper'?arm.shoulder:kind==='fore'?arm.elbow:arm.wrist;
+    const sleeve=armhole && side==='near' && kind==='upper';
+    const from=sleeve?armhole:kind==='upper'?arm.shoulder:kind==='fore'?arm.elbow:arm.wrist;
     const to=kind==='upper'?arm.elbow:kind==='fore'?arm.wrist:arm.hand;
-    const width=(kind==='upper'?15:kind==='fore'?11.5:10)*bodyRig.scale;
+    const width=(sleeve?18:kind==='upper'?15:kind==='fore'?11.5:10)*bodyRig.scale;
     if(identity?.drawArm) { // a character of an archive only brings a head: its clothes stay the real ones
       ctx.save();identity.drawArm(ctx,{side,kind,type,from,to,width,facing:bodyRig.facing,scale:bodyRig.scale});ctx.restore();
       layers.push({id:`${side}-${kind}`,slot:'arms',itemId:identity.slots?.arms||null,imageKey:null,part:`${side}-${type}`,identityV188:true});
@@ -414,12 +422,13 @@ export function drawPlayerModularRigV126(ctx,options={}) {
     const hp=PLAYER_MODULAR_RIG_PARTS_V126.head[head?.part==='bare-head-upright'?'upright':'forward'];
     return {facing:bodyRig.facing,scale:bodyRig.scale,family:a.family,
       near:transformPoint(m,s.near),far:transformPoint(m,s.far),waist:transformPoint(m,a.waist),
-      neck:transformPoint(head.matrix,hp.neck),ear:transformPoint(head.matrix,hp.ear),nose:transformPoint(head.matrix,hp.nose),
+      neck:transformPoint(head.matrix,hp.neck),ear:transformPoint(head.matrix,hp.ear),nose:transformPoint(head.matrix,hp.nose),collar:aperture('neck'),
       belt:validPoint(bodyRig.modularBeltV142)?point(bodyRig.modularBeltV142.x,bodyRig.modularBeltV142.y):null};
   };
   ctx.save();
   const back=resolved.layers.find(l=>l.id==='back');if(back)draw(back);
-  drawArm('far','upper');drawArm('far','fore');drawArm('near','upper');
+  drawArm('far','upper');drawArm('far','fore');
+  if(!openArmhole)drawArm('near','upper');
   let identityLegs=false;
   for(const l of resolved.layers) {
     if(l.id==='back')continue;
@@ -445,6 +454,7 @@ export function drawPlayerModularRigV126(ctx,options={}) {
       continue;
     }
     draw(l);
+    if(openArmhole && l.id==='torso')drawArm('near','upper');
   }
   if(hasWeapon) {
     ctx.save();options.drawWeapon(ctx,weaponPose);ctx.restore();

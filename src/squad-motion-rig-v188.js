@@ -16,6 +16,8 @@ import { PLAYER_COLONIAL_LEG_DEFINITIONS_V129 } from './player-colonial-art-v129
 import { PLAYER_COSTUME_LEG_DEFINITIONS_V165 } from './player-costume-parts-v165.js';
 import { firstProjectileObstacleV83 } from './projectile-collision-v83.js';
 import { squadCrewLikenessV188, squadCrewIdentityPainterV188, personaHeadV188 } from './squad-crew-likeness-v188.js';
+import { crewPaintedPainterV188, crewPaintedSlotsV188 } from './crew-painted-v188.js';
+import { drawSmartgunHeadSightV188, smartgunHeadSightGeometryV188 } from './held-grip-styles-v188.js';
 import { ARCHIVE_MARINES_V188 } from './archive-persona-looks-v188.js';
 import { getCostumeOutfitV165 } from './player-costume-outfits-v165.js';
 
@@ -88,7 +90,7 @@ export function squadRigAppearanceV188(member) {
   const look = squadRigLikenessV188(member);
   if (!look) return SQUAD_APPEARANCE;
   if (!NAMED_APPEARANCE.has(look.crewId)) NAMED_APPEARANCE.set(look.crewId, normalizePlayerAppearanceV126({ schema: 126,
-    slots: { ...SQUAD_APPEARANCE.slots, helmet: null, mask: null, back: look.back || null } }));
+    slots: crewPaintedSlotsV188(look.slug) || { ...SQUAD_APPEARANCE.slots, helmet: null, mask: null, back: look.back || null } }));
   return NAMED_APPEARANCE.get(look.crewId);
 }
 
@@ -310,7 +312,8 @@ export function withSquadMotionRigV188(Base) {
       const atlasReady = this.drawSpriteSample(SILENT_CONTEXT, sample, member);
       ctx.save();
       // Q-M9: a mate holding the M56 on its harness (Sanaa Doyle) wears the smartgun sight.
-      const painter = personaHeadV188(archiveMarineV188(member)?.look) || squadCrewIdentityPainterV188(squadRigLikenessV188(member), { headSight: rig.pose?.gripStyleV188 === 'hip-harness' });
+      const sight = rig.pose?.gripStyleV188 === 'hip-harness' ? (g, geometry) => drawSmartgunHeadSightV188(g, smartgunHeadSightGeometryV188({ ear: geometry.ear, nose: geometry.nose, facing: geometry.facing })) : null;
+      const painter = personaHeadV188(archiveMarineV188(member)?.look) || crewPaintedPainterV188(squadRigLikenessV188(member), sight) || squadCrewIdentityPainterV188(squadRigLikenessV188(member), { headSight: rig.pose?.gripStyleV188 === 'hip-harness' });
       const render = drawPlayerModularRigV126(ctx, { bodyRig: rig.bodyRig, appearance: squadRigAppearanceV188(member), images: this.images,
         ...(painter ? { identityV188: painter } : {}),
         ...(rig.handPose ? { handPose: rig.handPose } : {}),

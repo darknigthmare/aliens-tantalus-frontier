@@ -15,6 +15,7 @@
  * not read or written here.
  */
 import { M56_HEAD_SIGHT_SLOT_V188, smartgunHeadSightGeometryV188, drawSmartgunHeadSightV188 } from './held-grip-styles-v188.js';
+import { drawNeckV188 } from './crew-painted-v188.js';
 import { drawHumanAtlasV133 } from './human-visual-contract-v133.js';
 
 const finite = (value, fallback = 0) => Number.isFinite(value) ? value : fallback;
@@ -286,7 +287,7 @@ const heads = new WeakMap();
 /** Painter of a head alone, for a character of an archive on the player's body: the clothes stay the worn ones. */
 export function personaHeadV188(look) {
   if (!look) return null; let painter = heads.get(look);
-  if (!painter) heads.set(look, painter = { crewId: null, drawHead: (ctx, geometry) => drawSquadCrewHeadV188(ctx, look, geometry) });
+  if (!painter) heads.set(look, painter = { crewId: null, drawHead: (ctx, geometry) => { drawNeckV188(ctx, geometry, look.skin); drawSquadCrewHeadV188(ctx, look, geometry); } });
   return painter;
 }
 

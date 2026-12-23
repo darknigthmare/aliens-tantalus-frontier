@@ -235,8 +235,11 @@ for (const [label, crew] of [['recruits', null], ['named crew (Q-M5)', NAMED_CRE
     const likeness = on.flatMap(frame => frame.members.map(member => member.visual?.likeness).filter(Boolean));
     assert.equal(likeness.length, rigFrames);
     assert.ok(likeness.every(entry => /^crew-\d\d-/.test(entry.crewId) && entry.slots.head === `crew.${entry.crewId.replace(/^crew-\d\d-/, '')}.head.v188`));
-    // The V126 field pack of Noor, Rook and Sanaa comes from the head/back sheet (the only V126 piece a likeness keeps).
-    assert.ok(on.every(frame => frame.draws.every(([source]) => !/\/npcs\/|rig-v12[56]|colonial|costume/.test(String(source || '').replace(/^.*echo9-head-back-parts-v126\.png$/, '')))), 'ON paints the likeness, not the atlas or the Echo9 pieces');
+    // Painted crew (crew-painted-v188.js, 2026-12-23): wardrobe pieces and the head cut from the character's own mission atlas.
+    // Never the walking atlas, nor the Echo9 body; the field pack (V126) and the smartgun harness (V129) are attachments.
+    const drawn = new Set(on.flatMap(frame => frame.draws.map(([source]) => String(source || ''))));
+    assert.ok([...drawn].some(source => /\/costume-parts-v1\d\d\//.test(source)) && [...drawn].some(source => /-mission-sheet\.png$/.test(source)), 'ON paints the clothes and the head');
+    assert.ok([...drawn].every(source => /head-back-parts-v126|uscm-head-back-v129/.test(source) || !/-locomotion-sheet|rig-v12[56]|colonial/.test(source)), `ON paints the likeness, not the walking atlas or the Echo9 body: ${[...drawn].join(' ')}`);
     assert.ok(off.some(frame => frame.draws.some(([source]) => /\/npcs\//.test(source || ''))), 'OFF draws the named atlases');
   }
   console.log(`# squad rig (${label}): ${rigFrames} member-frames, knee <= ${worstKnee.toFixed(1)} deg, contact slide ${slide.toExponential(1)} px, joint step <= ${worstStep.toFixed(2)} px/frame, hand error ${worstReach.toExponential(1)} px`);
