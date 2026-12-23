@@ -9,6 +9,7 @@ import { PLAYER_MODULAR_RIG_ANCHORS_V126, resolvePlayerModularRigV126,
 import { resolveHeldWeaponProfileV125 } from './held-weapon-profiles-v125.js';
 import { getHeldWeaponPoseV125 } from './held-weapon-renderer-v125.js';
 import { weaponImageReadyV125 } from './weapon-image-cache-v125.js';
+import { paintInstrumentV188 } from './carried-things-v188.js';
 import { getPlayerArmReachV160, nearestReachableWeaponGripV160 } from './player-arm-constraints-v160.js';
 
 const finite = (value, fallback = 0) => Number.isFinite(value) ? value : fallback;
@@ -41,13 +42,15 @@ const MEDKIT = sheet('tool.medkit', 'Medkit', 'playerActionMedkitV127',
 // Drawn with its window to the left: mirrored to look ahead.
 const SCANNER = Object.freeze({ ...sheet('tool.pathogen-scanner', 'Pathogen Scanner', 'playerActionScannerV188',
   'pathogen-scanner-use-sheet.png', '3e57ab30ddc5b4f83ba250fe7c51908fed5292e5cb04db82b4cc64cedd011f7c'), sourceFacing: -1 });
+const CATCH_POLE = sheet('tool.catch-pole', 'Catch Pole', 'playerActionCatchPoleV188',
+  'catch-pole-use-sheet.png', 'c78d629880a6665302079bf54af2d5b89cd5c87b6d2c399c59162d0de2ff3a8e');
 const native = name => resolveHeldWeaponProfileV125(WEAPONS.find(weapon => weapon.name === name));
 const TORCH = native('Cutting Torch'), KNIFE = native('Combat Knife');
 
 /** Inspected, already shipped independent tools. No action draws the tool-use
  * full person, no inventory icon is relabelled as another piece of equipment.
  * At most one of these images is needed per active operator action. */
-export const PLAYER_ACTION_PROP_ASSETS_V127 = freeze([TRACKER, TUNER, JACK, MEDKIT, TORCH, KNIFE, SCANNER]);
+export const PLAYER_ACTION_PROP_ASSETS_V127 = freeze([TRACKER, TUNER, JACK, MEDKIT, TORCH, KNIFE, SCANNER, CATCH_POLE]);
 
 const TOOL_IDS = freeze({
   'motion-tracker': 'motion-tracker', tracker: 'motion-tracker',
@@ -60,14 +63,14 @@ const FIELD_MODES = freeze({
   'synthetic-repair': 'maintenance-jack', breach: 'cutting-torch',
   'oxygen-reserve': 'self-service', 'protective-layer': 'self-service',
   'power-transfer': 'control-use', 'ammo-resupply': 'ground-interact',
-  'incendiary-load': 'self-service', 'live-restraint': 'force-interact',
+  'incendiary-load': 'self-service', 'live-restraint': 'catch-pole',
   'checkpoint-beacon': 'ground-interact', 'motion-pulse': 'motion-tracker',
   'deep-scan': 'motion-tracker', 'drone-recon': 'motion-tracker',
   'signal-jam': 'control-use', 'neuro-stabilize': 'self-service', 'field-support': 'self-service'
 });
 const GROUND_MODES = new Set(['medical', 'deploy', 'recover', 'ground-interact', 'maintenance-jack']);
 // V188 held gestures (body-effort-v188.js): observed simulation time, no clock on the actor, so they block nothing.
-const HELD_GESTURES = new Set(['valve-turn', 'lever-pull', 'scanner-hold', 'control-use', 'cutting-torch', 'carry-casualty']);
+const HELD_GESTURES = new Set(['valve-turn', 'lever-pull', 'scanner-hold', 'control-use', 'cutting-torch', 'carry-casualty', 'carry-litter', 'catch-pole', 'surgery']);
 const INTERACTIONS = new Set(['ground-interact', 'control-use', 'force-interact']);
 
 function identityRejection(actor, sample, surface, neuroActive) {
@@ -155,7 +158,7 @@ function poseActor(actor, action) {
     shockClock: 0, fieldActionV124: null, placeableActionV124: null, v52FireClock: 0,
     reloading: false, tacticalReload: null, aiming: true, aimingV124: true, coverV124: null,
     crouching: action.groundedPose || Boolean(actor.crouching),
-    vx: ['carry-casualty', 'hurt', 'knife-attack', 'rifle-bash', 'melee-defense', 'throw-grenade'].includes(action.mode) ? finite(actor.vx) : 0,
+    vx: ['carry-casualty', 'carry-litter', 'hurt', 'knife-attack', 'rifle-bash', 'melee-defense', 'throw-grenade'].includes(action.mode) ? finite(actor.vx) : 0,
     weaponRigMotionV125: { ...(actor.weaponRigMotionV125 || {}), shotAt: -Infinity } };
 }
 
@@ -172,7 +175,9 @@ function actionBody(actor, action, options) {
   const strike = Math.sin(Math.PI * smooth(clamp((p - .12) / .62)));
   const angle = action.mode === 'valve-turn' ? envelope * (.09 + (options.reducedMotion ? 0 : .05 * Math.sin(action.elapsed * 3.4)))
     : action.mode === 'lever-pull' ? envelope * (.17 - .3 * (options.reducedMotion ? .5 : leverPull(action.elapsed)))
-    : action.mode === 'carry-casualty' ? .1 : action.mode === 'hurt' ? -.16 * (1 - p)
+    : action.mode === 'carry-casualty' ? .1 : action.mode === 'carry-litter' ? .05
+    : action.mode === 'surgery' ? .2 * smooth(p / .18) : action.mode === 'catch-pole' ? envelope * (.12 + (options.reducedMotion ? 0 : .03 * Math.sin(action.elapsed * 7)))
+    : action.mode === 'hurt' ? -.16 * (1 - p)
     : action.mode === 'knife-attack' || action.mode === 'rifle-bash' ? .12 * strike
       : action.mode === 'force-interact' ? .12 * envelope : action.groundedPose ? .07 * envelope : 0;
   const waist = anatomical.waist, cos = Math.cos(angle), sin = Math.sin(angle);
@@ -190,7 +195,7 @@ function actionBody(actor, action, options) {
   return { bodyRig, observed };
 }
 
-function limitTarget(target, shoulder, lengths, ratio = .98) {
+export function limitTarget(target, shoulder, lengths, ratio = .98) {
   const reach = getPlayerArmReachV160(lengths);
   const radius = Math.min(reach.max - .001, (lengths.upper + lengths.fore) * ratio);
   const dx = target.x - shoulder.x, dy = target.y - shoulder.y, d = Math.hypot(dx, dy);
@@ -340,6 +345,21 @@ function actionHands(rig, observed, action, options) {
   } else if (mode === 'lever-pull') {
     const pull = options.reducedMotion ? .5 : leverPull(action.elapsed);
     near = local('near', 44 - 16 * pull, -6 + 38 * pull); far = local('far', 40 - 16 * pull, 4 + 38 * pull);
+  } else if (mode === 'catch-pole') {
+    // Both hands on the pole, thrust at arm's length, then held against what pulls on the other end.
+    const frame = p < .16 || p > .9 ? 1 : 2, pull = options.reducedMotion ? 0 : Math.sin(action.elapsed * 7) + .6 * Math.sin(action.elapsed * 11.3);
+    const [grip, support] = frame === 1 ? [point(290, 138), point(392, 116)] : [point(40, 392), point(142, 370)];
+    const prop = makeProp(CATCH_POLE, cell(frame), grip, support, local('near', 10 + 9 * envelope + 1.6 * pull * envelope, 34 - 6 * envelope), 1 / 205, .16 + .025 * pull * envelope, rig);
+    props = [prop]; near = prop.grip; far = prop.support; nearKind = farKind = 'grip';
+  } else if (mode === 'surgery') {
+    // The retractor does not move; the forceps go down, close, come up a little. Slow, small, both hands over the field.
+    const work = options.reducedMotion ? 0 : Math.sin(action.elapsed * 1.3), settle = 1 - smooth(p / .18);
+    near = local('near', 30 + 2 * work, 27 + 3 * work + 14 * settle); far = local('far', 35, 24 + 16 * settle); nearKind = farKind = 'grip';
+    near = limitTarget(near, rig.shoulders.near, rig.armLengths.near); far = limitTarget(far, rig.shoulders.far, rig.armLengths.far);
+    props = [['far', 'retractor', far], ['near', 'forceps', near]].map(([side, kind, grip]) => ({ id: `action-${kind}`, slot: 'action-prop', itemId: `instrument.${kind}`, name: kind, asset: null, imageKey: null,
+      paint: kind, elapsed: action.elapsed, matrix: { a: f * s, b: 0, c: 0, d: s, e: grip.x, f: grip.y }, part: 'independent-action-prop', grip, support: null, gripSide: side, firing: false }));
+  } else if (mode === 'carry-litter') {
+    near = local('near', -7, 58); far = local('far', -3, 58);
   } else if (mode === 'carry-casualty') {
     near = local('near', 27, 9); far = local('far', 31, 20);
   } else if (mode === 'control-use') {
@@ -385,7 +405,7 @@ export function resolvePlayerActionRigV127(options = {}) {
   if (gesture.reason) return freeze({ ...action, eligible: false, ready: false, reason: gesture.reason,
     bodyRig, handPose: null, props: [], requiredAssets: [] });
   const modular = resolvePlayerModularRigV126({ bodyRig, images, appearance });
-  const requiredAssets = [...new Map([...modular.requiredAssets, ...gesture.props.map(prop => prop.asset)].map(asset => [asset.imageKey, asset])).values()];
+  const requiredAssets = [...new Map([...modular.requiredAssets, ...gesture.props.map(prop => prop.asset).filter(Boolean)].map(asset => [asset.imageKey, asset])).values()];
   const missingAssets = requiredAssets.filter(asset => !weaponImageReadyV125(imageFrom(images, asset.imageKey), asset));
   const arms = resolvePlayerArmPoseV125(bodyRig, gesture.handPose);
   const valid = arms && ['near', 'far'].every(side => arms[side].reachError <= .01);
@@ -409,6 +429,7 @@ export function drawPlayerActionRigV127(ctx, { actionRig, appearance, images, id
     for (const prop of actionRig.props) {
       const { a, b, c, d, e, f } = prop.matrix, rect = prop.sourceRect;
       ctx.save(); ctx.transform(a, b, c, d, e, f);
+      if (prop.paint) { paintInstrumentV188(ctx, prop.paint, prop.elapsed); ctx.restore(); continue; }
       ctx.drawImage(resolveSpriteDrawableV134(imageFrom(images, prop.imageKey)), rect.x, rect.y, rect.width, rect.height,
         rect.x, rect.y, rect.width, rect.height); ctx.restore();
     }

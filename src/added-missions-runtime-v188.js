@@ -10,6 +10,7 @@
 // escort, defence of stalls, nest clearing. Every scenery element is a named Canvas primitive.
 import { colonySpawnXV188 } from './colony-mission-levels-v188.js';
 import { drawAddedCommandoV188, drawAddedDebrisV188, drawAddedMissionFormV188, drawAddedStallV188, drawAddedTransportV188 } from './added-mission-forms-v188.js';
+import { escortPaceV188, settleEscortV188, drawEscortedV188 } from './escort-behaviour-v188.js';
 import { drawColonyCivilianV188, drawWeldSparksV188 } from './colony-level-art-v188.js';
 import { currentLanguageV185 } from './i18n-v185.js';
 import { holdSparksV188 } from './body-effort-v188.js';
@@ -481,11 +482,13 @@ export function withAddedMissionsV188(Base) {
         const taker = (this.enemies || []).find(enemy => enemy.alive && !(enemy.addedGraceV188 > 0) && Math.abs(centre(enemy) - f.x) <= R.takeReach && Math.abs(feet(enemy) - p.floorY) < 60);
         if (taker) { f.state = 'lost'; taker.staggerClock = Math.max(taker.staggerClock || 0, 2); this.addedMessageV188(tx({ fr: 'Quelqu’un est emporté dans le noir.', en: 'Someone is dragged into the dark.' }), 3); continue; }
         if (Math.abs(f.x - p.dropship) <= R.homeRadius) { f.state = 'aboard'; continue; }
-        if (actor?.alive && Math.abs(centre(actor) - f.x) < 460) {
-          const goal = centre(actor) + (actor.facing >= 0 ? -1 : 1) * R.followGap * (index + 1), move = Math.sign(goal - f.x) * Math.min(Math.abs(goal - f.x), R.walkSpeed * dt);
+        const pace = escortPaceV188(this, f, { dt, rank: index, feetY: p.floorY }); f.moving = false;
+        if (pace && actor?.alive && Math.abs(centre(actor) - f.x) < 460) {
+          const goal = centre(actor) + (actor.facing >= 0 ? -1 : 1) * R.followGap * (index + 1), move = Math.sign(goal - f.x) * Math.min(Math.abs(goal - f.x), R.walkSpeed * pace * dt);
           if (Math.abs(goal - f.x) > 6) { f.x += move; f.moving = true; f.facing = Math.sign(move) || 1; } else f.moving = false;
         }
       }
+      settleEscortV188(mine.filter(f => f.state === 'follow'), dt);
       if (mine.every(f => f.state !== 'follow')) { pr.counts[entry.key] = mine.filter(f => f.state === 'aboard').length; this.addedCompleteStepV188(entry); }
     }
     updateAddedDefenceV188(dt, entry) {
@@ -667,7 +670,7 @@ export function withAddedMissionsV188(Base) {
         ctx.globalAlpha = 1;
         if (m.runtime.holding && !m.runtime.holding.paused) { const item = ph.steps.find(s => s.key === m.runtime.holding.key); if (item) drawWeldSparksV188(ctx, p.at(item.at), y - 40, this.mission?.elapsed || 0, holdSparksV188(this)); }
         for (const stall of pr.stalls) { drawAddedStallV188(ctx, stall.x, y, stall.integrity); ctx.fillStyle = '#c9a54a'; ctx.fillRect(stall.x - 40, y - 98, 80 * stall.integrity / R.defence.integrity, 4); }
-        for (const f of pr.followers) if (f.state === 'follow') drawColonyCivilianV188(ctx, { x: f.x, feetY: y, row: f.row, pose: f.moving ? 'walk' : 'idle', facing: f.facing || 1 });
+        for (const f of pr.followers) if (f.state === 'follow') drawEscortedV188(ctx, f, { feetY: y, time: this.mission?.elapsed || 0 });
         if (ph?.observation || m.spec.phases.some(entry => entry.observation) && m.phase >= m.spec.phases.findIndex(entry => entry.observation)) {
           const obs = m.spec.phases.find(entry => entry.observation);
           drawAddedTransportV188(ctx, p.at(.62) - 90, y);

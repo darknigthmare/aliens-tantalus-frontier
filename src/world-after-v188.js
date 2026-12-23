@@ -167,7 +167,7 @@ export const WORLD_AFTER_V188 = Object.freeze([
     { roster: [E.CARAVAN], art: 'caravan', phases: [
       phase('track', 'Suivre la caravane|Follow the caravan', [look('ruts', .28, 'LIRE LES ORNIÈRES|READ THE RUTS', 'Toujours les mêmes ornières, creusées de quatre ans.|The same ruts every time, four years deep.'), look('seat', .56, 'EXAMINER LA CABINE|EXAMINE THE CAB', 'Les ceintures sont bouclées. Sur personne.|The seat belts are fastened. On nobody.')], [18, 2, 8]),
       phase('unit', 'Relever le conducteur|Relieve the driver', [hold('unit', .78, 6, 'TRANSMETTRE LA FIN DE TOURNÉE|SEND THE END OF THE ROUND', '« Tournée terminée. Combien de passagers dois-je déposer ? »|"Round complete. How many passengers should I set down?"')], [11, 3, 5]),
-      phase('home', 'Ramener l’unité|Bring the unit back', [escort('driver', .76, 0, 1, 'L’unité monte la dernière, après avoir vérifié les sièges.|The unit boards last, after checking the seats.')], [13, 3, 6]), back()] }),
+      phase('home', 'Ramener l’unité|Bring the unit back', [escort('driver', .76, 0, 1, 'L’unité monte la dernière, après avoir vérifié les sièges.|The unit boards last, after checking the seats.', { actor: 'synthetic' })], [13, 3, 6]), back()] }),
   m('orig-keos-1', 'A', KEOS, 'synth2', 'La chaîne redémarre|The Line Restarts', 'recover a synthetic', 'ship', 'tension',
     'Seegson veut relancer la production. Inspecter les nouveaux synthétiques avant leur départ.|Seegson wants to restart production. Inspect the new synthetics before they ship.',
     'Marta Oyelaran (radio) : « Ils sont neufs, ils sont souriants, et l’un d’eux sait déjà votre nom. Commencez par celui-là. »|Marta Oyelaran (radio): "They are new, they are smiling, and one of them already knows your name. Start with that one."',
@@ -260,7 +260,7 @@ export const WORLD_AFTER_V188 = Object.freeze([
     'Quatre noms sur le tableau de service. Szabo les a écrits à la craie, lentement.|Four names on the duty board. Szabo wrote them in chalk, slowly.',
     { roster: [E.NEO, E.MIMIC], art: 'ward', env: { spores: [[.4, .47]], decon: [.03, .34, .6] }, reward: fx({ medical: 6, morale: 3 }), phases: [
       phase('sweep', 'Contrôler le trajet|Check the route', [look('seal', .4, 'CONTRÔLER LE SCELLÉ|CHECK THE SEAL', 'Le scellé du pont 5 suinte.|The seal of deck 5 is weeping.'), hold('patch', .42, 4, 'REFAIRE LE SCELLÉ|RENEW THE SEAL', 'Le scellé tient. Pour aujourd’hui.|The seal holds. For today.')], [18, 2, 9]),
-      phase('beds', 'Conduire les patients aux lits|Lead the patients to the beds', [escort('patients', .08, .84, 4, 'Quatre lits occupés. Quelqu’un a demandé une fenêtre.|Four beds taken. Someone asked for a window.')], [13, 3, 6]),
+      phase('beds', 'Conduire les patients aux lits|Lead the patients to the beds', [escort('patients', .08, .84, 4, 'Quatre lits occupés. Quelqu’un a demandé une fenêtre.|Four beds taken. Someone asked for a window.', { carried: 'litter' })], [13, 3, 6]),
       phase('ward', 'Défendre le service|Defend the ward', [defend('ward', .82, 28, 'Le service est calme. On entend des gens dormir.|The ward is quiet. You can hear people sleeping.')], [9, 3, 4]), back()] }),
   m('orig-clemence-2', 'L', CLEMENCE, 'feverAll', 'Ronde d’isolement|Isolation Round', 'escape the quarantine', 'ship', 'horror',
     'Vérifier les cellules d’isolement pendant un transfert. L’une des portes est restée ouverte onze secondes.|Check the isolation cells during a transfer. One of the doors was left open for eleven seconds.',

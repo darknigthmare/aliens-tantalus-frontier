@@ -35,7 +35,8 @@
 // checks: colonyC4AccessV188 and the walls themselves).
 import { depthToScreenOffsetV188 } from './hub-depth-rooms-v188.js';
 import { colonyC1PlacesV188, colonyC2PlacesV188, colonyC3PlacesV188, colonyC4PlacesV188 } from './colony-level-places-v188.js';
-import { drawColonyLevelSlotV188, drawColonyCivilianV188, drawColonyM577V188, drawWeldSparksV188, drawGuideLightV188 } from './colony-level-art-v188.js';
+import { escortPaceV188, settleEscortV188, drawEscortedV188 } from './escort-behaviour-v188.js';
+import { drawColonyLevelSlotV188, drawColonyM577V188, drawWeldSparksV188, drawGuideLightV188 } from './colony-level-art-v188.js';
 import { COLONY_WORLD_ID_V188 } from './colony-reconstruction-v188.js';
 
 export const COLONY_LEVEL_IDS_V188 = Object.freeze(['colony-c1', 'colony-c2', 'colony-c3', 'colony-c4']);
@@ -534,12 +535,16 @@ export function withColonyMissionLevelsV188(Base) {
         const k = following.indexOf(entry);
         if (!Number.isFinite(goal) && k >= 0 && actor?.alive && Math.abs(feet(actor) - floorY) < 40 && Math.abs(centre(actor) - entry.x) < R.sightPx)
           goal = centre(actor) - (actor.facing >= 0 ? 1 : -1) * R.followGap * (k + 1);
-        const speed = entry.state === 'scatter' ? R.runSpeed : R.walkSpeed;
-        if (Number.isFinite(goal) && Math.abs(goal - entry.x) > 6) {
+        // Only the people being led take fright; C3 keeps its own panic meter for the queue and the scan.
+        const pace = entry.state === 'follow' && dt > 0 ? escortPaceV188(this, entry, { dt, rank: k, feetY: floorY }) : 1;
+        const speed = entry.state === 'scatter' ? R.runSpeed : R.walkSpeed * pace;
+        if (pace && Number.isFinite(goal) && Math.abs(goal - entry.x) > 6) {
           const step = Math.sign(goal - entry.x) * Math.min(Math.abs(goal - entry.x), speed * dt);
           entry.x += step; entry.facing = Math.sign(step) || entry.facing || 1; entry.moving = true;
         } else entry.moving = false;
       });
+      const cowed = entry => entry.state === 'hold' || (entry.state === 'scan' && entry.result === null && level.runtime.scanClock > 0) || (entry.state === 'scatter' && !entry.moving);
+      settleEscortV188(level.progress.civilians, dt, { low: entry => cowed(entry) ? 1 : undefined });
     }
 
     // —— C1 « Tenir le port » ——
@@ -1000,10 +1005,8 @@ export function withColonyMissionLevelsV188(Base) {
         }
         for (const entry of pr.civilians || []) {
           if (id === 'colony-c4' && entry.state === 'cocoon') continue;
-          const pose = entry.state === 'scatter' ? 'run' : entry.state === 'hold' || (entry.state === 'scan' && entry.result === null && level.runtime.scanClock > 0) ? 'cower' : entry.moving ? 'walk' : 'idle';
           const z = this.missionDepthSectionV188 ? entry.z : 0, feetY = p.floorY + depthToScreenOffsetV188(z);
-          drawColonyCivilianV188(ctx, { x: entry.x, feetY, row: entry.row, pose: entry.state === 'scatter' && !entry.moving ? 'cower' : pose, facing: entry.facing || 1,
-            tint: entry.result === 'carrier' ? '#e15b4f' : null });
+          drawEscortedV188(ctx, entry, { feetY, time, tint: entry.result === 'carrier' ? '#e15b4f' : null });
         }
         const holding = level.runtime.holding;
         if (holding && !holding.paused && Number.isFinite(holding.x) && level.sparks > 0 && ['weldA', 'weldB', 'resin', 'shutter'].includes(holding.key))

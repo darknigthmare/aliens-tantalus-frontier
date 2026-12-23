@@ -55,7 +55,7 @@ const actionStatusV127 = (action, render) => !action?.eligible ? null : {
   serial: action.serial, source: action.source, firing: false,
   drawn: Boolean(render?.drawn && render.actionV127),
   props: action.props.map(prop => ({ itemId: prop.itemId, imageKey: prop.imageKey,
-    path: prop.asset.path, grip: { ...prop.grip }, support: prop.support ? { ...prop.support } : null, firing: false })),
+    path: prop.asset?.path || null, grip: { ...prop.grip }, support: prop.support ? { ...prop.support } : null, firing: false })),
   target: action.target ? { ...action.target } : null
 };
 const transitStatusV128 = (transit, render) => !transit?.eligible ? null : {

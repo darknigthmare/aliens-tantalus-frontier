@@ -163,6 +163,8 @@ function drawSlotOverlay(ctx, id, x, y, w, h, o) {
   else if (id === 'colony-scanner-arch') label(ctx, 'CONTRÔLE BIO', x + 4, y - 6, '#8fb3a8');
 }
 
+/** The survivors sheet once loaded, for the jointed colonists (civilian-rig-v188.js). */
+export function colonyCivilianPictureV188(ImageCtor = globalThis.Image) { return image(COLONY_CIVILIAN_SHEET_V188.path, ImageCtor); }
 /** One colonist of the reused survivors sheet; a silhouette while the sheet loads. */
 export function drawColonyCivilianV188(ctx, { x, feetY, row = 0, pose = 'idle', facing = 1, tint = null } = {}, { ImageCtor = globalThis.Image } = {}) {
   const sheet = COLONY_CIVILIAN_SHEET_V188, column = { idle: 0, walk: 1, cower: 2, run: 3 }[pose] ?? 0;

@@ -37,7 +37,7 @@
 - [ ] T404 Modes documentés d’un autre mécanisme : visée automatique, types de grenades, balles perforantes, projection de carburant, rotation à vide, surcharges, tir chargé, armes sous canon du M4RA / NSG 23 (sources contradictoires) ; fait : rotation à vide du M-90, visée automatique ou libre du M59/B
 - [ ] T408 Sourcer les 17 entrées « nom seul » et les capacités ; *Colonial Marines Technical Manual* ; armes notées hors suivi
 - [x] T409 Pose des M20, GEM-80 et mine IEM ; fusées éclairantes à main ; tir secondaire du second joueur ; recharge partielle et pompe manuelle du lance-grenades (`placed-mines-v188.js`, `flares-v188.js`, `weapon-secondary-fire-v188.js`)
-- [ ] T409b Tir secondaire des équipiers IA
+- [x] T409b Tir secondaire des équipiers IA : lance-grenades sous canon de l'arme réellement portée, 4 coups par équipier [PROPOSÉ], sauvegardés, annonce brève ; jamais près du joueur, d'un allié, d'un civil ou d'un véhicule, ni à bout portant, ni en doctrine discrète (`src/squad-launcher-v188.js`, `scripts/verify-squad-launcher-v188.mjs`)
 
 ## Reste (non livré, à ne pas déclarer terminé)
 

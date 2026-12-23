@@ -976,6 +976,7 @@ const FORGE_TOOLING_V140 = new Set([
   'scripts/verify-port-plan-v188.mjs',
   'scripts/verify-sheet-repair-v188.mjs',
   'scripts/verify-cinema-plates-v188.mjs', 'scripts/verify-place-walls-v188.mjs',
+  'scripts/verify-escort-behaviour-v188.mjs', 'scripts/verify-squad-launcher-v188.mjs', 'scripts/verify-crew-gestures-v188.mjs',
   'scripts/verify-story-vfx-v188.mjs',
   'scripts/verify-port-interiors-v188.mjs',
   'specs/026-plan-port-meridien/spec.md', 'specs/026-plan-port-meridien/tasks.md',

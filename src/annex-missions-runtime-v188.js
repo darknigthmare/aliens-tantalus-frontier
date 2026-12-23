@@ -15,6 +15,7 @@ import { WEAPONS } from './weapons-v188.js';
 import { holdSparksV188 } from './body-effort-v188.js';
 import { loadPlayerCostumeAssetsV119 } from './player-costume-skins-v119.js';
 import { getCostumeOutfitV165 } from './player-costume-outfits-v165.js';
+import { escortPaceV188, settleEscortV188, carriedGroupV188, shareCarriedMindV188, alignCarriedV188, dropCarriedV188 } from './escort-behaviour-v188.js';
 import { worldMissionSpecV188 } from './world-missions-v188.js';
 import { drawAnnexWorldV188, drawAnnexWallArtV188, drawAnnexAdversaryV188, drawAnnexHudV188, drawAnnexLoaderV188, drawAnnexCageV188, drawAnnexWallV188 } from './annex-art-v188.js';
 
@@ -496,19 +497,24 @@ export function withAnnexMissionsV188(Base) {
       const mine = pr.followers.filter(f => f.step === entry.key);
       m.runtime.escortClock += dt;
       if (entry.limit && m.runtime.escortClock > entry.limit) { this.failAnnexPhaseV188(pick('Trop tard : le seuil est dépassé. On recommence depuis le dernier point sûr.', 'Too late: the threshold has passed. Back to the last safe point.')); return; }
+      const group = carriedGroupV188(mine, entry.carried); shareCarriedMindV188(group); // two bearers and what they carry move as one
       for (const [index, f] of mine.filter(item => item.state === 'follow').entries()) {
         const y = p.groundAt(f.x);
         const taker = (this.enemies || []).find(enemy => enemy.alive && !(enemy.annexGraceV188 > 0) && Math.abs(centre(enemy) - f.x) <= R.takeReach && Math.abs(feet(enemy) - y) < 60);
         f.clawed = taker ? (f.clawed || 0) + dt : Math.max(0, (f.clawed || 0) - dt);
         if (f.clawed >= 1.2 * (this.mireProtocolV188 === 'colony' ? PROTOCOLS.holdOut : 1)) { f.state = 'lost'; taker.staggerClock = Math.max(taker.staggerClock || 0, 2); this.annexSayV188(mine.length > 1 ? pick('Quelqu’un est emporté.', 'Someone is taken.') : pick('Perdu.', 'Lost.'), 3); continue; }
-        if (Math.abs(f.x - goal) <= R.homeRadius) { f.state = 'aboard'; continue; }
+        if (group?.members.includes(f) && f !== group.lead) continue;
+        if (Math.abs((group && f === group.lead ? group.rear : f).x - goal) <= R.homeRadius) { if (group && f === group.lead) for (const person of group.members) person.state = 'aboard'; f.state = 'aboard'; continue; }
         f.moving = false;
+        const pace = entry.actor === 'herd' ? 1 : escortPaceV188(this, f, { dt, rank: index, feetY: y, limit: entry.limit, steady: entry.actor === 'synthetic' });
         if (Math.abs(centre(actor) - f.x) < R.followRange) {
           // Followers keep behind the marine, and walk on alone once the goal is close.
-          const ahead = Math.abs(centre(actor) - goal) < 460 ? goal : centre(actor) - (Math.sign(goal - f.x) || 1) * R.followGap * (index + 1), gap = ahead - f.x;
-          if (Math.abs(gap) > 6) { f.x += Math.sign(gap) * Math.min(Math.abs(gap), R.walkSpeed * (Math.abs(gap) > 200 ? 1.7 : 1) * dt); f.moving = true; f.facing = Math.sign(gap); }
+          const ahead = Math.abs(centre(actor) - goal) < 460 ? goal : centre(actor) - (Math.sign(goal - f.x) || 1) * R.followGap * (index + (group && f !== group.lead ? 2 : 1)), gap = ahead - f.x;
+          if (Math.abs(gap) > 6 && pace) { f.x += Math.sign(gap) * Math.min(Math.abs(gap), R.walkSpeed * Math.max(pace, Math.abs(gap) > 200 ? 1.7 : 1) * dt); f.moving = true; f.facing = Math.sign(gap); }
         }
       }
+      if (group && carriedGroupV188(mine, entry.carried)) alignCarriedV188(group, Math.sign(goal - p.at(entry.at)) || 1); else dropCarriedV188(group);
+      if (entry.actor !== 'herd') settleEscortV188(mine.filter(f => f.state === 'follow'), dt, { scale: entry.actor === 'child' ? .68 : 1 });
       if (mine.some(f => f.state === 'follow')) return;
       const saved = mine.filter(f => f.state === 'aboard').length;
       if (mine.length && !saved) { this.failAnnexPhaseV188(pick('Personne n’est arrivé. On recommence depuis le dernier point sûr.', 'Nobody made it. Back to the last safe point.')); return; }

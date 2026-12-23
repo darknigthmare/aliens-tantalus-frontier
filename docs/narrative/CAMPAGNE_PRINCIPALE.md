@@ -3699,16 +3699,16 @@ Pour chaque élément à créer, un **lot de génération** type est indiqué :
 | --- | --- | --- |
 | Gravité faible / apesanteur | Tyndare, Renaissance, Asphodèle | [EXISTANT] V188 : saut flottant ; apesanteur totale dans `mire-renaissance-2`, `mire-fidele-renaissance-4` et `story-moyeu` (`zero-gravity-v188.js`). Ennemis et escouade ne flottent pas |
 | Nage en scaphandre | Nacre-7 | [DETTE] ; nage simple [CODE] |
-| Brancardage à deux | Colonie, *Clémence* | [À CRÉER] |
-| Portage d'un blessé, d'une tête synthétique | Plusieurs | [EXISTANT] V188 : blessé porté en travers des épaules ; tête synthétique [À CRÉER] |
-| Utilisation de la perche de capture | Interlude, campagnes 1 et 3 | [PARTIEL] V188 : geste d'outil commun ; pose dédiée [À CRÉER] (planche d'outil présente) |
+| Brancardage à deux | Colonie, *Clémence* | [EXISTANT] V188 : civière entre le joueur et un équipier (ordre « porter à deux »), et entre civils dans `fever-a-szabo` et `orig-clemence-1` ; caisse à deux dans `world-legacy`. Les patients de *Clémence 1* marchent (`carried-things-v188.js`, `escort-behaviour-v188.js`). Formes et distances [PROPOSÉ] |
+| Portage d'un blessé, d'une tête synthétique | Plusieurs | [EXISTANT] V188 : blessé seul en travers des épaules ; tête à la ceinture dans un filet (`synth-1-3-tete`) ou un sac fermé (mission fidèle *Prometheus*), arme utilisable (`carried-things-v188.js`). Filet, sac et balancement [PROPOSÉ] |
+| Utilisation de la perche de capture | Interlude, campagnes 1 et 3 | [EXISTANT] V188 : pose dédiée à deux mains avec la planche d'outil, pour la capture d'une créature affaiblie et l'outil de terrain (`player-action-rig-v127.js`) ; posture [PROPOSÉ] |
 | Manœuvre de vanne, de levier lourd, soudure | Campagne 4, archive 006 | [EXISTANT] V188 (`body-effort-v188.js`), formes [PROPOSÉ] |
 | Test biologique (scanner tenu) | Campagnes 4, C3 | [EXISTANT] V188 (`body-effort-v188.js`) |
-| Chirurgie d'urgence (retrait d'embryon) | Campagne 5 | [À CRÉER] |
+| Chirurgie d'urgence (retrait d'embryon) | Campagne 5 | [EXISTANT] V188 : corps penché, écarteur immobile et pince (`bench-a-noor`) ; instruments et cadence [PROPOSÉ] |
 | Marche contre le vent | Archive 004 | [EXISTANT] V188 : corps penché, pas plus courts, en extérieur par vent fort |
-| Poses assises et au poste (équipage) | Quêtes du Tantalus | [À CRÉER] |
-| Gestes de dialogue (pointer, désigner une carte) | Cinématiques | [À CRÉER] |
-| Civils escortés : suivre, s'arrêter, paniquer | Colonie, MIRE | [À CRÉER] |
+| Poses assises et au poste (équipage) | Quêtes du Tantalus | [PARTIEL] V188 : équipage assis au mess pendant le repas, parfois en passerelle, briefing et CIC (`hub-seated-crew-v188.js`) ; au poste, images de travail existantes. Équipiers armés et Inez Harlow debout. Durées [PROPOSÉ] |
+| Gestes de dialogue (pointer, désigner une carte) | Cinématiques | [PARTIEL] V188 : au hub, l'interlocuteur se tourne, ouvre la main ou pointe la console ou la table de la salle (cinq personnages) ; cinématiques [À CRÉER] |
+| Civils escortés : suivre, s'arrêter, paniquer | Colonie, MIRE | [EXISTANT] V188 : marche à pieds posés, accroupis quand un ennemi approche ou qu'on tire, puis reprise plus rapide ; peur plafonnée, règle de réussite inchangée (`civilian-rig-v188.js`, `escort-behaviour-v188.js`). Seuils et durées [PROPOSÉ] |
 | Déplacement en plan au sol (8 directions) | Vues 2.5D (§40) | [PARTIEL] V188 : déplacement fait, silhouettes de profil ; planches de face et de dos [À CRÉER] |
 
 ### 38.11 VFX — manques

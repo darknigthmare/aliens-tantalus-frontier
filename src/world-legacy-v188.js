@@ -106,7 +106,7 @@ export const WORLD_LEGACY_V188 = Object.freeze([
     { after: 'legacy-sevastopol-1', roster: [E.JOE], art: 'workshop', env: { stop: true, sleepers: [.3, .5, 4] }, reward: fx({ research: 9, alloy: 6 }), phases: [
       phase('row', 'Passer la rangée d’unités|Pass the row of units', [look('tag', .28, 'LIRE L’ÉTIQUETTE|READ THE TAG', '« Hors service. » Au verso : « provisoirement ».|"Out of service." On the back: "temporarily".'), reach('past', .58, 'Une tête s’est tournée. Une seule.|One head turned. Only one.')]),
       phase('stop', 'Arrêter les unités sans les détruire|Stop the units without destroying them', [clear('stop', .7, 3, 'Trois unités à l’arrêt, entières.|Three units stopped, whole.', { stopOnly: true })]),
-      phase('home', 'Ramener l’unité réveillée|Bring the woken unit back', [escort('unit', .7, 0, 1, 'L’unité s’assoit et boucle sa ceinture. Sa ceinture n’existe pas.|The unit sits down and fastens its seat belt. There is no seat belt.')], [14, 2, 6]), back()] }),
+      phase('home', 'Ramener l’unité réveillée|Bring the woken unit back', [escort('unit', .7, 0, 1, 'L’unité s’assoit et boucle sa ceinture. Sa ceinture n’existe pas.|The unit sits down and fastens its seat belt. There is no seat belt.', { actor: 'synthetic' })], [14, 2, 6]), back()] }),
   // —— §22.5 the Zeta route ——
   m('legacy-nostromo-1', 'A', ZETA, 'main', 'La route de Zeta|The Zeta Route', 'recover black-box data', 'ship', 'tension',
     'Retrouver, le long de la route commerciale, une balise de navigation de l’époque du remorqueur. Elle contient un fragment de journal.|Find, along the commercial route, a navigation buoy from the days of the tug. It holds a fragment of a log.',
@@ -140,7 +140,7 @@ export const WORLD_LEGACY_V188 = Object.freeze([
     'Reçu signé, tampon sec, pas de poignée de main. La quille du chantier fait trois kilomètres.|Receipt signed, dry stamp, no handshake. The keel in the yard is three kilometres long.',
     { roster: [E.VERMIN, E.RAIDER], art: 'docks', reward: fx({ credits: 450 }), phases: [
       phase('dock', 'Présenter la cargaison|Present the cargo', [look('seal', .24, 'CONTRÔLER LES SCELLÉS|CHECK THE SEALS', 'Intacts. La caisse est froide au toucher.|Intact. The crate is cold to the touch.')], [22, 1, 14]),
-      phase('haul', 'Escorter les porteurs|Escort the porters', [escort('porters', .2, .84, 2, 'Les porteurs posent la caisse comme on pose un enfant.|The porters set the crate down the way you set down a child.')], [15, 2, 7]),
+      phase('haul', 'Escorter les porteurs|Escort the porters', [escort('porters', .2, .84, 2, 'Les porteurs posent la caisse comme on pose un enfant.|The porters set the crate down the way you set down a child.', { carried: 'crate' })], [15, 2, 7]),
       phase('look', 'Regarder avant de partir|Look before you leave', [look('window', .86, 'REGARDER PAR LA VITRE|LOOK THROUGH THE GLASS', 'Une salle blanche. Vingt cuves vides, numérotées. Elles attendent.|A white room. Twenty empty vats, numbered. They are waiting.')]), back()] }),
   m('prequel-auriga-2', 'A', YARD, 'main', 'Les premiers essais|The First Trials', 'escape the quarantine', 'ship', 'horror',
     'Alerte de confinement dans un module du chantier. L’éteindre sans que rien ne sorte ; le programme continuera.|Containment alert in a yard module. Put it out without anything escaping; the programme will go on.',

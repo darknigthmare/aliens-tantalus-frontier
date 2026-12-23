@@ -8,6 +8,7 @@ import { drawPlacePieceFxV188 } from './place-vfx-v188.js';
 import { storyShelfFallV188 } from './story-vfx-v188.js';
 import { annexWaterV188 } from './annex-missions-v188.js';
 import { drawColonyCivilianV188, drawWeldSparksV188 } from './colony-level-art-v188.js';
+import { carriedGroupV188, drawCarriedV188, drawEscortedV188 } from './escort-behaviour-v188.js';
 import { civilianHeadV188, drawPathogenSkinV188 } from './pathogen-art-v188.js';
 
 const TAU = Math.PI * 2;
@@ -412,7 +413,7 @@ export function drawAnnexWorldV188(ctx, { mission: m, phase, open, time, camera,
       if (open.kind === 'defend') { const g = p.groundAt(x); ctx.strokeStyle = 'rgba(255,209,102,.5)'; ctx.lineWidth = 2; ctx.setLineDash?.([14, 10]); ctx.beginPath(); ctx.moveTo(x - rules.defendRadius, g - 3); ctx.lineTo(x + rules.defendRadius, g - 3); ctx.stroke(); ctx.setLineDash?.([]); }
     }
     const holding = m.runtime.holding;
-    if (holding && !holding.paused && !holding.person && !holding.decon) drawWeldSparksV188(ctx, holding.x, p.groundAt(holding.x) - 44, time, weld);
+    if (holding && !holding.paused && !holding.person && !holding.decon && m.art !== 'theatre' && m.spec.art !== 'theatre') drawWeldSparksV188(ctx, holding.x, p.groundAt(holding.x) - 44, time, weld);
     for (const person of pr.queue) { if (person.state === 'boarded' && m.spec.phases.some(item => item.steps.some(entry => entry.kind === 'escort')) || !seen(person.x)) continue; const y = p.groundAt(person.x);
       drawColonyCivilianV188(ctx, { x: person.x, feetY: y, row: person.row, pose: person.state === 'isolated' ? 'cower' : 'idle', facing: -1 });
       // The one who « shows it »: dark veins, faint while waiting, plain once the test has spoken.
@@ -420,10 +421,12 @@ export function drawAnnexWorldV188(ctx, { mission: m, phase, open, time, camera,
       if (person.state !== 'waiting') { ctx.font = '700 11px ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.fillStyle = { clear: '#7fe0a0', uncertain: '#ffd166', positive: '#ff7d6b' }[person.result]; ctx.fillText({ clear: english ? 'NEGATIVE' : 'NÉGATIF', uncertain: english ? 'INCONCLUSIVE' : 'INDÉTERMINÉ', positive: english ? 'POSITIVE' : 'POSITIF' }[person.result], person.x, y - 104); }
       if (person.state === 'tested') for (const [dx, color] of [[-rules.triage.decisionOffset, '#7fe0a0'], [rules.triage.decisionOffset, '#ff9f6b']]) { box(ctx, '#23292b', person.x + dx - 2, y - 40, 4, 40); box(ctx, color, person.x + dx - 10, y - 50, 20, 10); } }
     for (const f of pr.followers) if (f.state === 'follow' && seen(f.x)) {
-      const actor = m.spec.phases.flatMap(entry => entry.steps).find(entry => entry.key === f.step)?.actor;
+      const step = m.spec.phases.flatMap(entry => entry.steps).find(entry => entry.key === f.step), actor = step?.actor;
+      const group = step?.carried ? carriedGroupV188(pr.followers.filter(item => item.step === f.step), step.carried) : null;
+      if (group?.members.includes(f)) { if (f === group.members.find(person => seen(person.x))) drawCarriedV188(ctx, group, { feetY: p.groundAt(f.x), time }); continue; }
       if (actor === 'herd') herdAnimal(ctx, f.x, p.groundAt(f.x), f.row, f.facing || 1, f.moving ? time * 5 : 0);
-      else if (actor === 'child') { const y = p.groundAt(f.x); ctx.save(); ctx.translate(f.x, y); ctx.scale(.68, .68); drawColonyCivilianV188(ctx, { x: 0, feetY: 0, row: 1, pose: f.clawed > .2 ? 'cower' : f.moving ? 'walk' : 'idle', facing: f.facing || 1 }); ctx.restore(); }
-      else drawColonyCivilianV188(ctx, { x: f.x, feetY: p.groundAt(f.x), row: f.row, pose: f.clawed > .2 ? 'cower' : f.moving ? 'walk' : 'idle', facing: f.facing || 1 });
+      // The child is the slight, fair-haired drawing of the sheet, to a child's height.
+      else drawEscortedV188(ctx, f, { feetY: p.groundAt(f.x), time, ...(actor === 'child' ? { row: 2, scale: .68 } : {}) });
     }
     const hunter = m.runtime.hunter;
     if (hunter?.cloak) { if (seen(hunter.x)) shimmer(ctx, hunter.x, p.groundAt(hunter.x), hunter.facing, time); }
