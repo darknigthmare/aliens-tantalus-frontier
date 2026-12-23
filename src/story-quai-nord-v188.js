@@ -18,7 +18,8 @@
 // détecteur de mouvement (*Aliens*, 1986) ; adapté : quai nord de QZ-18, chambre
 // froide, bruit du générateur ; à définir : l'art de tous les emplacements.
 import { colonySpawnXV188 } from './colony-mission-levels-v188.js';
-import { drawColonyCivilianV188, drawWeldSparksV188 } from './colony-level-art-v188.js';
+import { escortPaceV188, settleEscortV188, drawEscortedV188 } from './escort-behaviour-v188.js';
+import { drawWeldSparksV188 } from './colony-level-art-v188.js';
 import { normalizeStoryQuaiNordV188, STORY_QUAI_NORD_MAX_SURVIVORS_V188 } from './story-quai-nord-state-v188.js';
 import { STORY_QUAI_NORD_CAMPAIGN_V188 } from './added-missions-catalog-v188.js';
 
@@ -218,11 +219,13 @@ export function withStoryQuaiNordV188(Base) {
         const taker = (this.enemies || []).find(enemy => enemy.alive && !(enemy.storyQuaiNordGraceV188 > 0) && Math.abs(centre(enemy) - entry.x) <= R.takeReach && Math.abs(feet(enemy) - p.floorY) < 60);
         if (taker) { entry.state = 'lost'; taker.staggerClock = Math.max(taker.staggerClock || 0, 2); this.storyQuaiNordMessageV188('Un survivant est emporté dans le noir.', 3); this.onEvent?.({ type: 'story-quai-nord-lost-v188', id: entry.id }); continue; }
         if (Math.abs(entry.x - p.dropship) <= R.homeRadius) { entry.state = 'aboard'; this.onEvent?.({ type: 'story-quai-nord-aboard-v188', id: entry.id }); continue; }
-        if (actor?.alive && Math.abs(centre(actor) - entry.x) < 460) {
-          const goal = centre(actor) + (actor.facing >= 0 ? -1 : 1) * R.followGap * (index + 1), step = Math.sign(goal - entry.x) * Math.min(Math.abs(goal - entry.x), R.walkSpeed * dt);
+        const pace = escortPaceV188(this, entry, { dt, rank: index, feetY: p.floorY }); entry.moving = false;
+        if (pace && actor?.alive && Math.abs(centre(actor) - entry.x) < 460) {
+          const goal = centre(actor) + (actor.facing >= 0 ? -1 : 1) * R.followGap * (index + 1), step = Math.sign(goal - entry.x) * Math.min(Math.abs(goal - entry.x), R.walkSpeed * pace * dt);
           if (Math.abs(goal - entry.x) > 6) { entry.x += step; entry.moving = true; entry.facing = Math.sign(step) || 1; } else entry.moving = false;
         }
       }
+      settleEscortV188(following.filter(entry => entry.state === 'follow'), dt);
     }
     updateEnemy(enemy, delta) {
       if (enemy?.storyQuaiNordGraceV188 > 0) { enemy.storyQuaiNordGraceV188 = Math.max(0, enemy.storyQuaiNordGraceV188 - Math.max(0, Number(delta) || 0)); enemy.vx = 0; return; }
@@ -331,7 +334,7 @@ export function withStoryQuaiNordV188(Base) {
         ctx.fillStyle = '#e8e6dc'; for (let i = 0; i < 4; i++) ctx.fillRect(p.coldroom - 34, y - 112 + i * 14, 50 - i * 6, 3);
         ctx.fillStyle = '#2f3a2e'; ctx.fillRect(p.generator - 30, y - 70, 60, 70); ctx.fillStyle = pr.power >= 1 ? '#5fd18b' : '#e15b4f'; ctx.fillRect(p.generator - 8, y - 62, 16, 8);
         if (q.runtime.holding && !q.runtime.holding.paused) drawWeldSparksV188(ctx, p.generator, y - 50, this.mission?.elapsed || 0, .6);
-        for (const entry of pr.survivors) if (entry.state === 'follow') drawColonyCivilianV188(ctx, { x: entry.x, feetY: y, row: entry.row, pose: entry.moving ? 'walk' : 'idle', facing: entry.facing || 1 });
+        for (const entry of pr.survivors) if (entry.state === 'follow') drawEscortedV188(ctx, entry, { feetY: y, time: this.mission?.elapsed || 0 });
       } finally { ctx.restore(); }
     }
     drawHud(ctx) {

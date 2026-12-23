@@ -171,7 +171,7 @@ const missions = [
     { roster: [JOE], env: STOP, art: 'assembly', phases: [
       phase('meet', 'Trouver le modèle 3|Find the Model 3', [look('three-found', .38, 'RÉPONDRE AU MODÈLE 3|ANSWER THE MODEL 3', '« Merci de ne pas avoir tiré. C’est rare, cette semaine. »|"Thank you for not firing. That is rare, this week."')]),
       phase('crush', 'Arrêter la presse de recyclage|Stop the recycling press', [hold('press', .7, 5, 'BLOQUER LA PRESSE|JAM THE PRESS', 'La presse s’arrête à un mètre du quai.|The press stops one metre from the dock.')], [10, 3, 4]),
-      phase('out', 'Raccompagner le modèle 3|Walk the Model 3 out', [escort('three', .7, 0, 1, 'Le modèle 3 s’assoit dans le dropship et boucle sa ceinture.|The Model 3 sits down in the dropship and buckles its belt.')], [14, 3, 6]), back()] }),
+      phase('out', 'Raccompagner le modèle 3|Walk the Model 3 out', [escort('three', .7, 0, 1, 'Le modèle 3 s’assoit dans le dropship et boucle sa ceinture.|The Model 3 sits down in the dropship and buckles its belt.', { actor: 'synthetic' })], [14, 3, 6]), back()] }),
   a2('synth-l-pression', { local: 'pressure' }, 'Remise en pression|Repressurisation', 'restore atmospheric processing', 'ship', 'tension',
     'Remettre un module de Kéos en pression.|Repressurise a Kéos module.', 'Les ouvriers de Kéos veulent retrouver leurs quartiers. Un module fuit.|The Kéos workers want their quarters back. One module leaks.', null,
     { roster: [JOE], env: STOP, art: 'keos', phases: [phase('seal', 'Fermer les deux vannes|Close both valves', [hold('v1', .35, 4, 'FERMER LA VANNE A|CLOSE VALVE A', 'Vanne A fermée.|Valve A closed.'), hold('v2', .75, 4, 'FERMER LA VANNE B|CLOSE VALVE B', 'La pression remonte.|Pressure is rising.')], [13, 2, 7]), back()] }),
@@ -206,7 +206,7 @@ const missions = [
     'ECHO-A : « Elle ne donne pas d’ordres. Elle pose des questions. Je voudrais savoir lesquelles. »|ECHO-A: "She does not give orders. She asks questions. I would like to know which ones."',
     'ECHO-A n’a pas répété toute la conversation. « Elle a demandé si on l’aurait construite pour elle-même. Je n’ai pas su mentir. »|ECHO-A did not repeat the whole conversation. "She asked whether anyone would have built her for her own sake. I did not know how to lie."',
     { roster: [NEURO], env: STOP, art: 'choir', phases: [
-      phase('walk', 'Escorter ECHO-A jusqu’au mât|Escort ECHO-A to the mast', [escort('echoa', .1, .68, 1, 'ECHO-A pose la main sur le mât.|ECHO-A lays his hand on the mast.')], [13, 2, 8]),
+      phase('walk', 'Escorter ECHO-A jusqu’au mât|Escort ECHO-A to the mast', [escort('echoa', .1, .68, 1, 'ECHO-A pose la main sur le mât.|ECHO-A lays his hand on the mast.', { actor: 'synthetic' })], [13, 2, 8]),
       phase('talk', 'Tenir pendant qu’ils se parlent|Hold while they speak', [defend('talk', .68, 35, 'Le bourdonnement s’adoucit. ECHO-A retire sa main.|The hum softens. ECHO-A takes his hand away.')], [8, 3, 3]), back()] })
 ];
 

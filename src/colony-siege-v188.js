@@ -38,6 +38,7 @@
 // reconstruit, brèche nord, tourelles de Sanaa, liaison radio du quai, colonnes
 // d'évacuation ; à définir : l'art des emplacements (primitives Canvas nommées).
 import { createPlaceablesStateV86 } from './placeables-state-v86.js';
+import { settleEscortV188, drawEscortedV188 } from './escort-behaviour-v188.js';
 import { drawColonyCivilianV188, drawWeldSparksV188 } from './colony-level-art-v188.js';
 import { act5StateV188 } from './story-act5-v188.js';
 import { colonyWallsLevelV188 } from './colony-missions-v188.js';
@@ -499,6 +500,7 @@ export function withColonySiegeV188(Base) {
           if (entry.x >= p.zone.x0 + 20) { entry.state = 'board'; entry.moving = false; }
         }
       }
+      settleEscortV188(pr.civilians.filter(entry => ['walk', 'halt', 'board'].includes(entry.state)), dt, { low: entry => entry.state === 'halt' ? 1 : 0 });
       if (phase.startsWith('column') && pr.civilians.filter(entry => entry.group === group).every(entry => ['board', 'lost'].includes(entry.state))) {
         this.colonySiegeMessageV188('Colonne à la zone d’embarquement. Tenir la zone pendant l’embarquement.', 4);
         this.advanceColonySiegePhaseV188(); return;
@@ -770,7 +772,7 @@ export function withColonySiegeV188(Base) {
           }
         } else {
           for (const entry of pr.civilians) if (!['boarded', 'lost'].includes(entry.state))
-            drawColonyCivilianV188(ctx, { x: entry.x, feetY: y, row: entry.row, pose: entry.state === 'halt' ? 'cower' : entry.moving ? 'walk' : 'idle', facing: 1 });
+            drawEscortedV188(ctx, entry, { feetY: y, time });
         }
         const holding = s.runtime.holding;
         if (holding && !holding.paused && s.sparks > 0) drawWeldSparksV188(ctx, holding.x, y - 60, time, 1);

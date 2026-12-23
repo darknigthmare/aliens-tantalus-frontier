@@ -177,7 +177,7 @@ const missions = [
     { roster: [DEACON, MIMIC], env: { decon: [.03, .5] }, art: 'lab', phases: [
       phase('names', 'Ouvrir les cellules occupées|Open the occupied cells', [hold('c1', .46, 4, 'OUVRIR LA CELLULE 8|OPEN CELL 8', '« Tomas Lindt », répond une voix. Deux personnes derrière lui.|"Tomas Lindt," a voice answers. Two people behind him.'), hold('c2', .72, 4, 'OUVRIR LA CELLULE 21|OPEN CELL 21', 'Une femme sort en tenant son drap comme un manteau.|A woman comes out holding her sheet like a coat.')], [14, 2, 8]),
       phase('test', 'Tester les patients|Test the patients', [triage('patients-found', .7, 4, 'Ils sont testés. Aucun n’a protesté.|They have been tested. None of them protested.')]),
-      phase('out', 'Les conduire au dropship|Lead them to the dropship', [escort('patients', .7, 0, 4, 'Les patients de Szabo sont à bord.|Szabo’s patients are aboard.')], [11, 3, 5]), back()] })
+      phase('out', 'Les conduire au dropship|Lead them to the dropship', [escort('patients', .7, 0, 4, 'Les patients de Szabo sont à bord.|Szabo’s patients are aboard.', { carried: 'litter' })], [11, 3, 5]), back()] })
 ];
 
 export const FEVER_CAMPAIGN_V188 = Object.freeze({
