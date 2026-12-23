@@ -642,7 +642,7 @@ export function withAnnexMissionsV188(Base) {
       super.drawForgeNpcsV158?.(ctx);
       const m = this.annexMissionV188;
       if (m?.walls && ctx) for (const wall of m.walls) drawAnnexWallV188(ctx, wall, this.animationTime || 0);
-      if (m && ctx) drawAnnexWorldV188(ctx, { mission: m, phase: this.annexPhaseV188(), open: this.annexOpenStepV188(), time: this.animationTime || this.mission?.elapsed || 0, camera: this.camera, rules: R, english: english(),
+      if (m && ctx) drawAnnexWorldV188(ctx, { reduced: Boolean(this.accessibilityRuntime?.reducedMotion), mission: m, phase: this.annexPhaseV188(), open: this.annexOpenStepV188(), time: this.animationTime || this.mission?.elapsed || 0, camera: this.camera, rules: R, english: english(),
         drawStatue: statue => this.drawAnnexStatueV188(ctx, statue), drawHunter: hunter => this.drawAnnexHunterV188(ctx, hunter) });
     }
     /** A motionless synthetic (or a drone of the ring) is drawn with its own caste’s picture, idle. */

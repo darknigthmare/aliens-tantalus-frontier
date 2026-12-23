@@ -45,6 +45,7 @@ import { withHubInterludeHuntV188 } from './hub-interlude-hunt-v188.js';
 import { openContentSceneDialogV188 } from './content-gap-ui-v188.js';
 import { HUB_CRISIS_CLEARED_TOAST_V188, velezM41aReminderDueV188, markVelezM41aReminderV188, velezM41aReminderTextV188, destroyedSiteV188 } from './story-coherence-decisions-v188.js';
 import { openCassiusTerminalV188 } from './cassius-terminal-v188.js';
+import { PLAYER_BRIEF_PAIRS_V188, playerBriefV188 } from './player-briefs-v188.js';
 import { withHubAmbienceV188 } from './ambience-loops-v188.js';
 import { withHubAsphodeleV188 } from './hub-asphodele-v188.js';
 import { asphodeleSaveViewV188, asphodeleShuttleStatusV188, boardAsphodeleV188, returnToTantalusV188, leaveAsphodeleForOperationV188, normalizeAsphodeleHubV188,
@@ -1971,7 +1972,7 @@ function renderQueensPanelV188() {
   }
   host.replaceChildren(...parts);
 }
-registerCatalogPairsV188([...COSTUME_LOCKER_PAIRS_V188, ...WEAPON_LOT_D_PAIRS_V188, ...ANNEX_WORLD_PAIRS_V188, ...annexMissionPairsV188(), ...worldMissionPairsV188()]);
+registerCatalogPairsV188([...PLAYER_BRIEF_PAIRS_V188, ...COSTUME_LOCKER_PAIRS_V188, ...WEAPON_LOT_D_PAIRS_V188, ...ANNEX_WORLD_PAIRS_V188, ...annexMissionPairsV188(), ...worldMissionPairsV188()]);
 const annexUiV188 = createAnnexCampaignsUiV188({ save: () => saveSystem.data, language: () => document.documentElement.lang, commitCandidate: mutate => commitCandidateV188(mutate),
   openDialog: openContentSceneDialogV188, playCinematic: id => playStoryCinematicV188(id), pushMessage: pushCampaignTravelMessageV188, createCrisis: createForcedHubCrisisV188,
   fuelTo: worldId => queensJumpFuelV188(worldId), daysTo: worldId => queensJumpDaysV188(worldId), toast, renderAll: () => renderAll(), afterClose: () => markStoryDebriefOnViewV188(),
@@ -3175,7 +3176,7 @@ function renderOperationPlan() {
     ? '<button id="operation-abandon-v69" class="button danger-outline wide">ARCHIVER L’OPÉRATION PERDUE</button>'
     : '';
   const specialNoticeCopy = fiorinaV114
-    ? 'Reconstitution MIRE en solo : Ripley, outils de la prison, fusées de diversion et Runner unique. Les armes militaires de votre profil restent à bord. Cette adaptation reste partielle.'
+    ? 'Reconstitution MIRE en solo : Ripley, outils de la prison, fusées de diversion et Runner unique. Les armes militaires de votre profil restent à bord.'
     : specialOperation?.id === 'cargo-brutal'
     ? `Insertion à pied · ${escapeHtml(issuedVehicle?.name || 'matériel lourd')} fourni dans la zone de mission, sans modifier l’inventaire.`
     : specialOperation?.id === 'narrative-collectables'
@@ -3186,7 +3187,7 @@ function renderOperationPlan() {
           ? escapeHtml(JERI_SOLO_BRIEFING_V188)
         : specialOperation?.id === 'alien-survival-systems'
           ? 'Six systèmes physiques · énergie limitée, CCTV active, pression par salle, soudure temporisée, acide persistant et double autorisation d’autodestruction.'
-          : escapeHtml(campaign.description || campaign.summary || '');
+          : escapeHtml(playerBriefV188(campaign, developerModeV110));
   const soloNoticeV121 = soloOperationV121
     ? `<div class="special-operation-notice"><span>INSERTION SOLO</span><b>${convoyOperationV121 ? 'M577 FOURNI · CONVOI À UN OPÉRATEUR' : 'INSERTION À PIED · AUCUN VÉHICULE'}</b><p>${arbiterMissionV190 ? 'ARBITER : relevez les preuves locales dans l’ordre, puis confirmez l’extraction au sas. Tout module AB-40 retrouvé doit rester sous scellés.' : campaign.id === BLACK_COCOON_CAMPAIGN_V121.id ? 'Captivité, récupération du matériel, sortie du complexe puis confinement à bord.' : convoyOperationV121 ? 'Conduite et tourelle du M577 imposé. La sélection générale de véhicule ne remplace pas le convoi.' : campaign.id === ARCHIVE_RELAY_CAMPAIGN_V122.id ? 'Enquête originale du Tantalus : PDA, relais électrique, six documents départementaux et confrontation. Aucune identité personnelle ne peut être déduite du badge seul.' : 'Survivre au sas C-12, tenir la défense puis rejoindre l’extraction.'} Aucun binôme physique déployé. Les bonus dépendent du bilan réel.</p></div>`
     : '';

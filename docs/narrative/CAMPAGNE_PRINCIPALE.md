@@ -3708,13 +3708,18 @@ Pour chaque élément à créer, un **lot de génération** type est indiqué :
 | Pluie, neige, poussière, brouillard, vent | [EXISTANT] V188 (`skyline-v188.js`, effets en jeu `weather-play-v188.js`) ; pluie noire [À CRÉER] |
 | Liquide noir (écoulement, flaque, contamination), spores en suspension, éruptions cutanées | [À CRÉER] |
 | Liquide synthétique blanc | [EXISTANT] V188 : impact et flaque qui s'étale puis sèche (`impact-synthetic`, `synthetic-pool`, `vfx-slots-v188.js`), en Canvas |
-| Bulles, particules sous-marines, faisceau de lampe sous l'eau, torpilles | [À CRÉER] |
-| Étincelles de soudure, métal en fusion, coulée | [À CRÉER] |
-| Fils organiques lumineux, ondes du Chœur, pulsations de la ruche-monde | [À CRÉER] |
+| Bulles, particules sous-marines, faisceau de lampe sous l'eau | [EXISTANT] V188, *Abysse Noir* (`src/place-vfx-v188.js`) |
+| Torpilles | [À CRÉER] |
+| Métal en fusion, coulée, projections | [EXISTANT] V188, fonderies de Khepri (`src/place-vfx-v188.js`) |
+| Étincelles de soudure sur un chantier | [À CRÉER] |
+| Fils organiques lumineux, ondes du Chœur | [EXISTANT] V188, missions du Chœur (`src/place-vfx-v188.js`) |
+| Pulsations de la ruche-monde | [À CRÉER] |
 | Carte stellaire projetée, glyphes qui s'allument | [À CRÉER] |
 | Balayage de scanner corporel, balayage de caméra | [À CRÉER] |
-| Bruit vidéo de caméra casque, écran `MODÈLE INTERROMPU`, filtre de modèle MIRE | [À CRÉER] |
-| Explosion silencieuse dans l'espace, effondrement de terrain, poussière | [À CRÉER] |
+| Filtre de modèle MIRE | [EXISTANT] V188 : assemblage de la scène à l'ouverture des archives fidèles, puis rares défauts (`src/place-vfx-v188.js`) |
+| Bruit vidéo de caméra casque, écran `MODÈLE INTERROMPU` | [À CRÉER] |
+| Explosion silencieuse dans l'espace | [EXISTANT] V188, navette de *Feu de quarantaine* vue du hublot (`src/place-vfx-v188.js`) |
+| Effondrement de terrain, poussière | [À CRÉER] |
 | Fusées éclairantes, projecteurs | [À CRÉER] |
 | Feu, vapeur, eau, radiation, brèche de vide, givre, obscurité, arc électrique, acide au sol | [PRÉSENT] |
 

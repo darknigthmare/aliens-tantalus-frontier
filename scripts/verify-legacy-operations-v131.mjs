@@ -822,9 +822,9 @@ test('BROODSTORM station guidance leaves the Cheyenne visible and flight HUD occ
       assert.ok(inherited.every(p => panel.y <= p.y - 11 && panel.y + panel.h >= p.y + 2 && panel.x <= p.x));
       assert.ok(panel.y > 99, 'Native health/resource/track lines remain above the flight panel.');
       assert.ok(subject.paints.some(p => p.kind === 'text' && p.text === 'CHARGES LIMITÉES · Viser avant le largage et protéger l’escorte.'));
-      assert.ok(!subject.paints.some(p => p.kind === 'text' && p.text.includes('CHAPITRE PARTIEL')));
       assert.equal(e.getLegacyMissionDossierV131().limitations, limitations, 'Technical/art limitations remain in the dossier API.');
     } else assert.deepEqual({ style: panel.style, y: panel.y, h: panel.h }, { style: '#071c24ed', y: 113, h: 89 });
+    assert.ok(!subject.paints.some(p => p.kind === 'text' && (p.text.includes('CHAPITRE PARTIEL') || p.text.includes(limitations))), 'No production note on the player screen.');
     assert.ok(subject.paints.slice(panelIndex + 1).some(p => p.kind === 'text' && p.text === prompt));
     assert.deepEqual(e.captureResumeState(), before, 'Rendering cannot alter mission state, hitboxes, counters or checkpoint.');
     keyboardHold(subject, .2);

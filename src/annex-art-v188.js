@@ -4,6 +4,7 @@
 // Fidelity (no « 1:1 »): ribbed walls, urns, reclining giant pilot and pale builder in a ribbed suit are project
 // adaptations of looks documented in Alien (1979), Prometheus (2012) and Alien: Covenant (2017); hypersleep pods,
 // stencilled company panels and caged industry adapt Alien (1979) and Aliens (1986). The rest is original.
+import { drawPlacePieceFxV188 } from './place-vfx-v188.js';
 import { annexWaterV188 } from './annex-missions-v188.js';
 import { drawColonyCivilianV188, drawWeldSparksV188 } from './colony-level-art-v188.js';
 
@@ -325,11 +326,12 @@ function flood(ctx, x0, x1, top, groundAt, time) {
   ctx.strokeStyle = 'rgba(206,242,238,.4)'; ctx.lineWidth = 1;
   for (let i = Math.ceil(x0 / 46); i * 46 < x1; i++) { const x = i * 46, ground = groundAt(x), y = ground - (i * 71 + time * (24 + i % 5 * 9)) % (ground - top - 8); ctx.beginPath(); ctx.arc(x + Math.sin(time * 2 + i) * 5, y, 1.5 + i % 4, 0, Math.PI * 2); ctx.stroke(); }
 }
-export function drawAnnexWorldV188(ctx, { mission: m, phase, open, time, camera, rules, english, drawStatue, drawHunter }) {
+export function drawAnnexWorldV188(ctx, { mission: m, phase, open, time, camera, rules, english, reduced = false, drawStatue, drawHunter }) {
   const p = m.places, pr = m.progress, env = m.spec.env, left = (camera?.x ?? 0) - 260, right = left + 1800, seen = (x, pad = 0) => x > left - pad && x < right + pad;
   ctx.save();
   try {
-    for (const [piece, at, scale] of ANNEX_SETS_V188[m.spec.art] || []) { const x = p.x0 + (p.x1 - p.x0) * at; if (seen(x, 260)) drawAnnexPieceV188(ctx, piece, x, p.groundAt(x), scale, { tone: .44 }); }
+    for (const [piece, at, scale] of ANNEX_SETS_V188[m.spec.art] || []) { const x = p.x0 + (p.x1 - p.x0) * at; if (!seen(x, 260)) continue; const ground = p.groundAt(x), [w, h] = ANNEX_PIECES_V188[piece]; drawAnnexPieceV188(ctx, piece, x, ground, scale, { tone: .44 });
+      drawPlacePieceFxV188(ctx, piece, x, ground, scale, w, h, { time, mission: m, reduced }); }
     for (const [a, b] of env.model || []) modelGap(ctx, Math.max(left, p.at(a)), Math.min(right, p.at(b)), p.groundAt, time);
     for (const water of annexWaterV188(m)) { const x0 = Math.max(left, water.x0), x1 = Math.min(right, water.x1); if (x1 > x0) flood(ctx, x0, x1, water.top, p.groundAt, time);
       // The water stops at a lock, not in mid-air.
